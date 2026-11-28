@@ -2050,7 +2050,7 @@ Contenido C2 ×3
 - Nueva entrada en Juegos en vivo: "Bingo & Clue Hunt" (/events), con menú animado estilo caricatura de los años 30
   (mascota Bola Bo, bombo girando, bolas que rebotan, grano de película, música ragtime opcional) y filtro A1–C2.
 - Clue Hunt (QR) ahora admite cualquier actividad con su nivel, idioma y estilo propio:
-  · The Cellphone Case (B1): 16 preguntas de respuesta corta (una palabra o frase) en 4 partes de la historia.
+  · The Cellphone Case (B1, +16): 16 preguntas de respuesta corta (una palabra o frase) en 4 partes de la historia.
   · Short Circuit (B2): 16 preguntas de opción múltiple y verdadero/falso, un solo intento, pista 50/50.
   · Diwali Treasure & Clue Hunt (A2, EN/FR) sigue igual, como una opción más.
   El texto de cada parte se lee en el móvil al desbloquearla (se puede apagar). Al entrar con el código, el móvil

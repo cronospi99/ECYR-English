@@ -91,6 +91,7 @@
 .ev-card:active { transform: translateY(4px) scale(.97); box-shadow: 0 2px 0 var(--ink); transition-duration: .08s; }
 .ev-cover { position: relative; height: 150px; border: 5px solid var(--ink); border-radius: 20px; overflow: hidden; background: #333; }
 .ev-cover-svg { width: 100%; height: 100%; display: block; }
+.ev-age { position: absolute; top: 6px; left: 6px; padding: 1px 6px; border-radius: 6px; background: rgba(20,16,12,.78); color: #FBF6E6; font: 700 11px/1.4 Fredoka, system-ui, sans-serif; letter-spacing: .02em; }
 .ev-card h3 { font-size: max(21px, calc(var(--k) * 1.35)); line-height: 1.05; min-height: 2.1em; display: flex; align-items: center; }
 .ev-card p { margin: 0; font: 500 max(16px, calc(var(--k) * 1.15)) / 1.25 'Fredoka', sans-serif; color: #3b2d1a; }
 .ev-chips { display: flex; gap: 8px; flex-wrap: wrap; }

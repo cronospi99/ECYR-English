@@ -52,8 +52,8 @@ const Wavy = () => <svg className="ev-wavy" viewBox="0 0 400 14" preserveAspectR
 function Card({ ev, go }: { ev: EventItem; go: (to: string) => void }) {
   return (
     <Link to={ev.route} className={`ev-card ${ev.kind}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(ev.route); }}
-      aria-label={`${ev.title}. ${ev.kind === 'bingo' ? 'Bingo' : 'Clue hunt'}, level ${ev.level}, language ${ev.lang}. ${ev.blurb} Play.`}>
-      <div className="ev-cover"><Cover kind={ev.cover} />{ev.kind === 'hunt' && <Envelope />}</div>
+      aria-label={`${ev.title}.${ev.age ? ` For ages ${ev.age} and up.` : ''} ${ev.kind === 'bingo' ? 'Bingo' : 'Clue hunt'}, level ${ev.level}, language ${ev.lang}. ${ev.blurb} Play.`}>
+      <div className="ev-cover"><Cover kind={ev.cover} />{ev.kind === 'hunt' && <Envelope />}{ev.age ? <span className="ev-age" aria-hidden>+{ev.age}</span> : null}</div>
       <h3>{ev.title}</h3>
       <p>{ev.blurb}</p>
       <div className="ev-chips"><span className="lv">{ev.level}</span><span className="lg">{ev.lang}</span>{ev.qr && <span className="qr">QR</span>}</div>
