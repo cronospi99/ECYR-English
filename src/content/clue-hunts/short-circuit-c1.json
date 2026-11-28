@@ -1,0 +1,334 @@
+{
+  "id": "short-circuit-c1",
+  "version": 1,
+  "level": "C1",
+  "lang": ["en"],
+  "theme": "short-circuit",
+  "title": { "en": "Short Circuit" },
+  "subtitle": { "en": "C1 version" },
+  "scoring": { "correct": 100, "hintCost": 30, "minPerCard": 40 },
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "code": "JOULE",
+      "title": { "en": "Closed switch, live wire" },
+      "blurb": { "en": "Lucho meets Carolina in Buga: Nodes 01 and 02." },
+      "icon": "lantern",
+      "passage": {
+        "en": "Node 01 — Closed switch\n\nLucho had never lived far from home before. At twenty-five, with a diploma in electrical engineering and a suitcase that was too small for two years, he arrived in Buga to start his second job.\n\nThe town welcomed him the way small towns welcome strangers: politely, and slowly. He spent his first weeks measuring voltages, inspecting panels and learning the names of streets that all seemed to lead to the same church. Had anyone told him then that the most dangerous circuit in Buga was not inside a building, he would have laughed.\n\nIt was at work that he met Carolina.\n\nShe was forty-five, divorced, and she moved through the world as though nothing could surprise her any more. She spoke to engineers, to secretaries and to strangers with the same warm, tired confidence. Lucho, who had spent his adolescence with textbooks rather than with people, found this fascinating.\n\n“You're very young,” she said, that first afternoon.\n“I'm twenty-five,” he answered, as if the number were a defence.\n\nShe laughed — not cruelly — and something inside him closed, like a switch. Contact.\n\nNode 02 — Live wire\n\nHere is the thing nobody at the office knew: Lucho had never had a girlfriend. Not one. While other men his age had been learning how to argue, how to forgive and how to leave, he had been learning how current behaves when it meets resistance.\n\nSo he had no reference. Nothing to compare her to.\n\nWithin three months he was in love — or in whatever he believed love must be. He gave himself to Carolina completely, with the seriousness of a man wiring a hospital. If she called, he answered. If she was sad, he cancelled his plans.\n\nCarolina lived with her seventeen-year-old son in a house that technically belonged to a bank. She had a mortgage, a car loan and three credit cards, and whenever she talked about money, she talked about it the way people talk about the weather: as something that simply happens to you.\n\n“If I paid the minimum every month, I would never finish,” she told him once, laughing.\n\nHe should have listened to the sentence instead of to the voice that was saying it."
+      },
+      "cards": [
+        {
+          "id": "q1",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "The narrator says Lucho 'would have laughed' if told that 'the most dangerous circuit in Buga was not inside a building'. What does this foreshadow?" },
+          "options": [
+            "A serious accident that would happen at his workplace",
+            "A relationship that would turn out to be harmful to him",
+            "A flaw in the electrical system of the town church",
+            "A rivalry with the engineers he worked alongside"
+          ],
+          "correct": 1,
+          "hint": { "en": "Which 'circuit' is introduced in the very next lines?" },
+          "funFact": { "en": "Foreshadowing is a hint, early in a story, of what will happen later." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q2",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "tf",
+          "prompt": { "en": "Lucho's reply 'I'm twenty-five' sounds defensive rather than casual." },
+          "correct": true,
+          "hint": { "en": "Look at what the narrator compares the number to." },
+          "funFact": { "en": "'As if the number were a defence' shows that he used his age like a shield." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q3",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "mc",
+          "prompt": { "en": "'With the seriousness of a man wiring a hospital.' What does this simile suggest about Lucho's devotion?" },
+          "options": [
+            "It was a professional duty that he performed coldly",
+            "It was motivated by a hope of being rewarded",
+            "It was carefully limited to protect his own career",
+            "It was so earnest that failure seemed unthinkable"
+          ],
+          "correct": 3,
+          "hint": { "en": "What could happen if the wiring of a hospital failed?" },
+          "funFact": { "en": "A simile compares two things with 'like' or 'as': here, love and a high-stakes job." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q4",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "mc",
+          "prompt": { "en": "'He should have listened to the sentence instead of to the voice that was saying it.' What does this imply?" },
+          "options": [
+            "He let her charm distract him from what her words revealed",
+            "He misheard her words because she was laughing as she spoke",
+            "He should have asked a bank adviser to explain her mortgage",
+            "He should have answered her more honestly and more directly"
+          ],
+          "correct": 0,
+          "hint": { "en": "Compare the content of her sentence with the way she said it." },
+          "funFact": { "en": "The sentence is a warning that Lucho missed: the voice was warm, the message was not." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "code": "DIODE",
+      "title": { "en": "Resistance and open circuit" },
+      "blurb": { "en": "The cost of 'helping' grows: Nodes 03 and 04." },
+      "icon": "lantern",
+      "passage": {
+        "en": "Node 03 — Resistor\n\nHer whims started small: a dinner here, a weekend there, a phone that was newer than his own. Lucho paid, and paying felt like proof.\n\nBy the end of the first year he had asked for two advances on his salary and had had his credit limit raised twice. Not only did he cover his own expenses, but he also began to cover hers. Despite earning a good salary for his age, he finished every month with nothing.\n\nHe never called it debt. He called it helping.\n\nThere is a rule in electrical work: resistance produces heat, and heat, if you ignore it long enough, produces fire. Lucho knew the rule perfectly. He had explained it to technicians dozens of times. What he was unable to do was apply it to his own life.\n\nIf somebody had warned him, would he have listened? Probably not. Men in love are terrible engineers.\n\nNode 04 — Open circuit\n\nHis parents were waiting in Manizales.\n\nAt first he used to visit them every month; then every two months; then he stopped counting. Weekends were expensive, Carolina needed him, and the road was long. Each excuse was reasonable on its own; together, they formed a wall.\n\nHis mother phoned. He answered less and less. His father sent messages that were shorter each time, as though brevity could hide the disappointment.\n\nBy the time he noticed, more than a year had gone by without a single visit.\n\nAn open circuit is not dramatic. Nothing explodes. Nothing burns. The current simply stops arriving, and everything downstream goes dark, quietly, without anybody shouting.\n\nHe kept telling himself that he would go home soon. Soon became a word he no longer trusted."
+      },
+      "cards": [
+        {
+          "id": "q5",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "In Node 03, what does 'two advances on his salary' mean?" },
+          "options": [
+            "Two permanent increases in the money he earned each month",
+            "Two bonuses that he received for his excellent work",
+            "Two payments of his wages made before the usual date",
+            "Two loans that his relatives gave him for the house"
+          ],
+          "correct": 2,
+          "hint": { "en": "He was short of money before the end of the month." },
+          "funFact": { "en": "An advance is money paid earlier than normal; it must be balanced against later pay." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q6",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "mc",
+          "prompt": { "en": "'Men in love are terrible engineers.' What does the narrator mean?" },
+          "options": [
+            "Technicians who work with electricity rarely fall in love",
+            "Strong emotion can overrule even expert technical knowledge",
+            "Engineers who fall in love must stop working for a while",
+            "Lucho's technical training was weak from the very start"
+          ],
+          "correct": 1,
+          "hint": { "en": "Remember: Lucho knew the rule perfectly but could not apply it." },
+          "funFact": { "en": "The general statement in the present tense turns Lucho's case into a universal observation." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q7",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "tf",
+          "prompt": { "en": "Each excuse that Lucho gave for not visiting his parents was unreasonable when considered alone." },
+          "correct": false,
+          "hint": { "en": "Read the sentence with the semicolon in Node 04." },
+          "funFact": { "en": "The semicolon sets 'reasonable on its own' against 'together': the problem is the accumulation." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q8",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "tf",
+          "prompt": { "en": "The narrator suggests that Lucho no longer believed his own promise to go home soon." },
+          "correct": true,
+          "hint": { "en": "Read the last sentence of Node 04." },
+          "funFact": { "en": "A word that is 'no longer trusted' has become an empty promise." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "code": "FUSE",
+      "title": { "en": "Transfer and blown fuse" },
+      "blurb": { "en": "Distance and a phone call change everything: Nodes 05 and 06." },
+      "icon": "lantern",
+      "passage": {
+        "en": "Node 05 — Transfer\n\nAfter almost two years, Lucho was transferred to Ibagué.\n\nHe told himself that it was only a change of address. “If we organise the weekends, we'll be fine,” he said, and he believed it.\n\nHaving spent two years adapting himself to her schedule, her moods and her emergencies, he had almost forgotten how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He would rather have been exhausted than idle, so he worked late, called her at eleven, and counted days.\n\nDistance does not break a relationship on its own. What distance does is remove the noise, and in the silence you finally hear what the relationship actually sounds like.\n\nWhat Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it.\n\nShe did it on a Tuesday, over the phone, in the same calm voice she used for everything else. She said she needed her freedom; she said he deserved somebody his own age; she said several things that sounded reasonable and explained nothing.\n\nNo sooner had she finished than he was apologising — although he could not have said what for.\n\nHe hung up. Two years, a raised credit limit and a family he had stopped visiting: that was the invoice.\n\nA fuse is designed to break so that the rest of the system survives. Technically, then, he had been saved. He did not feel saved. He felt like a house at three in the morning, with everything switched off.\n\nIf he had understood, at twenty-three, what a whim really costs, his twenty-fifth year would look completely different today."
+      },
+      "cards": [
+        {
+          "id": "q9",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "Why does the narrator place 'unbearable' after the adjectives 'clean, quiet' in Node 05?" },
+          "options": [
+            "To show that its calm and order were exactly the problem",
+            "To show that Lucho had chosen it without enough care",
+            "To show that he preferred the old apartment in Buga",
+            "To show that the rent was too high for his salary"
+          ],
+          "correct": 0,
+          "hint": { "en": "Think about what a quiet, tidy place meant for a man who 'would rather have been exhausted'." },
+          "funFact": { "en": "A list that ends with a negative word makes the final item feel heavier." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q10",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "mc",
+          "prompt": { "en": "According to the narrator, what does distance do to a relationship?" },
+          "options": [
+            "It destroys the bond unless the couple meet each week",
+            "It makes each person's feelings stronger than before",
+            "It gives people time to find somebody more suitable",
+            "It removes the background noise so the real state is heard"
+          ],
+          "correct": 3,
+          "hint": { "en": "Read the first sentence after 'Distance does not break a relationship on its own'." },
+          "funFact": { "en": "'Noise' and 'silence' are used here as the opposite of what you would expect: silence reveals." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q11",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "tf",
+          "prompt": { "en": "Lucho apologised to Carolina because he understood exactly what he had done wrong." },
+          "correct": false,
+          "hint": { "en": "Read the end of the sentence that starts with 'No sooner'." },
+          "funFact": { "en": "'No sooner had she finished than ...' shows two actions happening almost at once." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q12",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "mc",
+          "prompt": { "en": "The last sentence of Node 06 ('If he had understood...') reflects which attitude?" },
+          "options": [
+            "Pride that Lucho had learned so much from the experience",
+            "Anger towards Carolina for the way she had treated him",
+            "Regret that this understanding had arrived much too late",
+            "Satisfaction that Lucho's mistakes were finally behind him"
+          ],
+          "correct": 2,
+          "hint": { "en": "A past unreal conditional ('If he had understood...') usually expresses what?" },
+          "funFact": { "en": "Third-conditional structures often express regret about the past." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "code": "SOCKET",
+      "title": { "en": "Second circuit, steady state" },
+      "blurb": { "en": "A new relationship and a quiet problem: Nodes 07 and 08." },
+      "icon": "lantern",
+      "passage": {
+        "en": "Node 07 — Parallel branch\n\nHe did not wait. Within a few weeks he was with Silvia, a twenty-two-year-old girl who laughed easily and, at the beginning, asked very few questions.\n\nThe relationship became physical almost immediately, and for a while Lucho mistook intensity for intimacy.\n\nBut something had been left behind in Buga. The patience. The small attentions. The ridiculous devotion. None of it ever appeared again. He was affectionate, but efficiently. Present, but not really.\n\nSilvia noticed. She had never met Carolina, yet she could feel her, the way you feel a wall in a dark room.\n\n“You treat me like an obligation,” she told him.\n“That's not true,” he said, and changed the subject — which is a way of admitting things.\n\nShe has threatened to leave him at least five times. She has never packed a single bag.\n\nNode 08 — Steady state\n\nThen, one night, she told him something she had clearly been carrying for weeks: her ex-boyfriend had come to the house once.\n\nNothing had happened, she said — and it probably hadn't. What she did not explain was why she had said nothing for so long.\n\nLucho understood more than he admitted. He must have felt it long before she confessed it; a man who has lived with silence learns its shape.\n\nAnd yet he did nothing. He did not shout. He did not investigate. He did not leave. He simply carried on as usual, as if the conversation had been a small maintenance issue in an otherwise functioning system.\n\nSilvia is tired. Not angry — tired, which is far more dangerous. Anger is current; exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.\n\nThe system is still running. All the lights are on. But if you put your hand on the wall, you can feel the heat."
+      },
+      "cards": [
+        {
+          "id": "q13",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "'He was affectionate, but efficiently.' What does the adverb suggest?" },
+          "options": [
+            "That Lucho showed his love in a quick and generous way",
+            "That his affection felt mechanical, performed like a task",
+            "That he was trying to save time for his work duties",
+            "That he knew exactly how to make Silvia feel special"
+          ],
+          "correct": 1,
+          "hint": { "en": "Efficiency belongs to machines and offices. The next sentence says 'Present, but not really'." },
+          "funFact": { "en": "An adverb that does not fit an emotion (efficiently + affectionate) creates a deliberate clash." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q14",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "tf",
+          "prompt": { "en": "By saying that Lucho 'changed the subject', the narrator implies that Silvia's accusation had no truth in it." },
+          "correct": false,
+          "hint": { "en": "Read the end of that sentence: 'which is a way of ...'." },
+          "funFact": { "en": "Avoiding a topic often signals that it is uncomfortably accurate." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q15",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "mc",
+          "prompt": { "en": "In Node 08, what does the narrator suggest is the real issue in Silvia's story about her ex-boyfriend?" },
+          "options": [
+            "The fact that he had come to the house uninvited",
+            "The suspicion that nothing had really happened there",
+            "Her reason for staying silent about it for so long",
+            "The risk that he might return to the house again"
+          ],
+          "correct": 2,
+          "hint": { "en": "Find the sentence that begins 'What she did not explain'." },
+          "funFact": { "en": "A cleft sentence ('What she did not explain was ...') puts the important idea at the end." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "q16",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "tf",
+          "prompt": { "en": "The narrator assumes that Lucho already sensed something before Silvia confessed." },
+          "correct": true,
+          "hint": { "en": "Look for 'must have felt it long before'." },
+          "funFact": { "en": "'Must have + past participle' expresses a strong deduction about the past." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    }
+  ],
+  "supportLinks": [],
+  "pending": [
+    "Passages are the literal B2 text. Node 06 ends with 'at twenty-three ... his twenty-fifth year', which is not consistent with Lucho being twenty-five when he arrives in Buga. No question depends on it.",
+    "Items q1, q3, q4, q9 and q13 test implied meaning and metaphor: the correct option is the best reading, so the teacher should be ready to justify it orally.",
+    "Node 07 still contains 'The relationship became physical almost immediately' (literal passage). No question asks about it."
+  ]
+}

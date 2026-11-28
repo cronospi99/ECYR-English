@@ -1,0 +1,19 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN warning.",
+  "c1": { "ok": ["saturday", "Saturday", "a Saturday", "It was Saturday", "on Saturday", "SATURDAY!", "saturdy"], "no": ["sunday", "friday", "monday", "weekend"], "nudge": ["sábado"] },
+  "c2": { "ok": ["eleven", "11", "Eleven minutes", "11 minutes", "elven", "Eleven!"], "no": ["ten", "twelve", "twenty", "one", "five"], "nudge": ["once"] },
+  "c3": { "ok": ["coffee", "a coffee", "cold coffee", "a cold coffee", "the coffee", "cofee"], "no": ["phone", "tea", "water", "bag", "umbrella"], "nudge": ["café", "cafe"] },
+  "c4": { "ok": ["three", "3", "Three men", "3 men", "thre", "she left three men"], "no": ["two", "four", "twenty three", "23", "eleven"], "nudge": ["tres"] },
+  "c5": { "ok": ["three", "3", "at three", "3 pm", "three pm", "three in the afternoon", "thre"], "no": ["two", "twelve", "midnight", "four", "morning"], "nudge": ["tres"] },
+  "c6": { "ok": ["balcony", "her balcony", "on her balcony", "the balcony", "balconi", "balcón"], "no": ["bedroom", "bar", "kitchen", "street", "mall"], "nudge": [] },
+  "c7": { "ok": ["April", "april", "in April", "APRIL", "aprill", "abril"], "no": ["march", "may", "june", "saturday", "january"], "nudge": [] },
+  "c8": { "ok": ["cousin", "her cousin", "my cousin", "the cousin", "cousins", "cosin"], "no": ["friend", "sister", "mother", "boss", "her friend"], "nudge": ["prima", "primo"] },
+  "c9": { "ok": ["two million", "2 million", "two million pesos", "2 million pesos", "2,000,000", "2000000", "two milion"], "no": ["three million", "two thousand", "2 thousand", "one million", "million"], "nudge": ["dos millones", "2 millones"] },
+  "c10": { "ok": ["shaking", "it was shaking", "was shaking", "shake", "trembling", "Shaking!", "shakin"], "no": ["crying", "laughing", "shouting", "singing", "whispering"], "nudge": ["temblando"] },
+  "c11": { "ok": ["watching", "watching her", "stop watching her", "watch her", "Watching!", "watchin"], "no": ["talking", "talking to her", "calling", "working", "drinking"], "nudge": ["mirando"] },
+  "c12": { "ok": ["wizard", "a wizard", "brujildo", "a brujildo", "He was a wizard", "wizzard"], "no": ["doctor", "teacher", "engineer", "brother", "cousin"], "nudge": ["brujo"] },
+  "c13": { "ok": ["Madrid", "madrid", "in Madrid", "MADRID", "madri"], "no": ["spain", "bogota", "barcelona", "paris", "london"], "nudge": [] },
+  "c14": { "ok": ["three", "3", "three million", "3 million", "three million pesos", "thre"], "no": ["two", "nine", "one", "five", "twenty"], "nudge": ["tres"] },
+  "c15": { "ok": ["screenshot", "a screenshot", "the screenshot", "screen shot", "screenshots", "screnshot"], "no": ["message", "photo", "number", "case", "money"], "nudge": ["captura", "pantallazo"] },
+  "c16": { "ok": ["delete", "deleted", "deleted it", "did not delete it", "erase", "deletd"], "no": ["answer", "answered", "read", "keep", "send"], "nudge": ["borrar", "borrado"] }
+}

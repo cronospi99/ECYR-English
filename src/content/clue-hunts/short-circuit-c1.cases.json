@@ -1,0 +1,3 @@
+{
+  "_note": "All cards in this pack are mc/tf: they are validated by the engine with correct, not by regexes, so there are no ok/no/nudge cases. The structure checks (4 distinct options, correct 0-3, boolean for tf) are done by test-clue-hunt.mjs."
+}
