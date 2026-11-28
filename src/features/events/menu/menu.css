@@ -189,3 +189,8 @@
 .ev-bar { z-index: 3; } .ev-levels, .ev-chip { position: relative; z-index: 3; }
 .ev-floor, .ev-floor .b { pointer-events: none; z-index: 0; }
 .ev-sec[hidden]{display:none}
+
+.ev-vers { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.ev-ver { min-width: 48px; min-height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border: 4px solid var(--ink); border-radius: 999px; background: var(--paper2); color: var(--ink); font: 400 18px 'Chango', Impact, sans-serif; text-decoration: none; box-shadow: 0 3px 0 var(--ink); }
+.ev-ver:hover { background: var(--yellow); transform: translateY(-2px); }
+.ev-ver:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }

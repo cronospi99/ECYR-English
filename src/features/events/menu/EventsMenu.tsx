@@ -65,6 +65,25 @@ function BingoCard({ ev, go }: { ev: EventItem; go: (to: string) => void }) {
   );
 }
 
+function HuntCard({ ev, go, level }: { ev: EventItem; go: (to: string) => void; level: string | null }) {
+  const vs = ev.versions ?? [];
+  const pick = level ? vs.find((v) => v.level === level) : undefined;
+  const main = pick?.route ?? ev.route;
+  const nav = (to: string) => (e: React.MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(to); };
+  return (
+    <div className={`ev-card ${ev.kind} two`} role="group" aria-label={`${ev.title}.${ev.age ? ` For ages ${ev.age} and up.` : ''} Clue hunt, ${vs.map((v) => v.level).join(', ')}, language ${ev.lang}. ${ev.blurb}`}>
+      <div className="ev-cover"><Cover kind={ev.cover} /><Envelope />{ev.age ? <span className="ev-age" aria-hidden>+{ev.age}</span> : null}</div>
+      <h3>{ev.title}</h3>
+      <p>{ev.blurb}</p>
+      <div className="ev-chips"><span className="lv">{pick ? pick.level : vs.map((v) => v.level).join(' · ')}</span><span className="lg">{ev.lang}</span>{ev.qr && <span className="qr">QR</span>}</div>
+      <div className="ev-modes">
+        {!level && vs.length > 1 && <div className="ev-vers" role="group" aria-label="Level versions">{vs.map((v) => <Link key={v.id} to={v.route} className="ev-ver" aria-label={`${ev.title}, level ${v.level}`} onClick={nav(v.route)}>{v.level}</Link>)}</div>}
+        <Link to={main} className="ev-play" onClick={nav(main)}>{level || vs.length <= 1 ? 'Play' : `Play ${vs[0]!.level}`}</Link>
+      </div>
+    </div>
+  );
+}
+
 function Card({ ev, go }: { ev: EventItem; go: (to: string) => void }) {
   return (
     <Link to={ev.route} className={`ev-card ${ev.kind}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(ev.route); }}
@@ -110,8 +129,8 @@ export default function EventsMenu() {
   const [leaving, setLeaving] = useState(false);
   const [join, setJoin] = useState(false);
   const [intro, setIntro] = useState(true);
-  const have = useMemo(() => new Set(EVENTS.map((e) => e.level)), []);
-  const shown = EVENTS.filter((e) => !level || e.level === level);
+  const have = useMemo(() => new Set(EVENTS.flatMap((e) => (e.versions ? e.versions.map((v) => v.level) : [e.level]))), []);
+  const shown = EVENTS.filter((e) => !level || (e.versions ? e.versions.some((v) => v.level === level) : e.level === level));
   const bingo = shown.filter((e) => e.kind === 'bingo'), hunt = shown.filter((e) => e.kind === 'hunt');
 
   useEffect(() => { const t = setTimeout(() => setIntro(false), reduced ? 250 : 1700); return () => clearTimeout(t); }, [reduced]);
@@ -176,7 +195,7 @@ export default function EventsMenu() {
           </section>
           <section hidden={!!level && bingo.length + hunt.length === 0} className="ev-sec hunt" aria-labelledby="sec-hunt">
             <div className="ev-sech"><span className="ic lupa"><Lupa /></span><h2 id="sec-hunt">CLUE HUNT</h2></div><Wavy />
-            <div className="ev-grid">{hunt.map((e) => <Card key={e.slug + e.kind} ev={e} go={go} />)}{hunt.length === 0 && <p className="ev-none">No clue hunt at this level yet.</p>}</div>
+            <div className="ev-grid">{hunt.map((e) => <HuntCard key={e.slug + e.kind} ev={e} go={go} level={level} />)}{hunt.length === 0 && <p className="ev-none">No clue hunt at this level yet.</p>}</div>
           </section>
         </main>
         <footer className="ev-foot"><Link to="/games" className="ev-btn ghost">Back to games</Link></footer>

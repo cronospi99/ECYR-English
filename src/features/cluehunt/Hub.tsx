@@ -30,7 +30,7 @@ function HubInner() {
         <div className="ch-top"><Link to="/events" className="ch-btn alt sm" aria-label={fr ? 'Back to events · Retour aux événements' : 'Back to events'}><ArrowLeft size={18} /><B en="Events" fr="Événements" /></Link></div>
         <div className="ch-hero" style={{ paddingTop: 8 }}>
           <HeroMark />
-          <h1 className="ch-gold">{pack.title.en}</h1>
+          <h1 className="ch-gold">{pack.title.en} · {pack.level}</h1>
           {pack.title.fr && fr && <h2>{pack.title.fr}</h2>}
           <p style={{ margin: '6px 0 0' }}><b className="ch-lvl">{pack.level}</b></p>
         </div>
