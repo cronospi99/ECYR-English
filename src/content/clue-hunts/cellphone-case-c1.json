@@ -25,9 +25,9 @@
           "kind": "mc",
           "prompt": { "en": "In the first paragraph, Valentina looks at Nicolás “for exactly one second longer than a stranger should”. What does this suggest?" },
           "options": [
-            "She had met him at some earlier point",
+            "She had met him somewhere before",
             "She was annoyed that he blocked the way",
-            "She felt a spark of interest she did not hide",
+            "She was openly interested in him",
             "She wanted to ask him about the mall"
           ],
           "correct": 2,
@@ -42,10 +42,10 @@
           "label": { "en": "Question 2" },
           "shortLabel": { "en": "Question 2" },
           "kind": "tf",
-          "prompt": { "en": "The narrator saw the first meeting in the mall with his own eyes." },
+          "prompt": { "en": "The narrator saw the first meeting in the mall with their own eyes." },
           "correct": false,
           "hint": { "en": "Look at the sentence that starts with “I have heard”." },
-          "funFact": { "en": "Skill: the narrator’s position." },
+          "funFact": { "en": "Skill: point of view." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -74,9 +74,9 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "tf",
-          "prompt": { "en": "Nicolás had already saved Valentina’s name in his contacts when the older friends’ warning reached him." },
+          "prompt": { "en": "Nicolás saved Valentina’s name in his contacts before the news of their meeting travelled." },
           "correct": false,
-          "hint": { "en": "Read the first words of the second paragraph." },
+          "hint": { "en": "Read the first sentence of the second paragraph." },
           "funFact": { "en": "Skill: time sequence." },
           "source": "planner",
           "enabled": true,
@@ -104,7 +104,7 @@
             "He was making a private joke about how they met",
             "He wanted to stop the narrator repeating the phrase",
             "He was quoting something Valentina once said to him",
-            "He was keeping a distance from his words without realising"
+            "He was unaware of distancing himself from the phrase"
           ],
           "correct": 3,
           "hint": { "en": "The text says he did not hear himself doing it." },
@@ -121,7 +121,7 @@
           "prompt": { "en": "In “She broke one evening in April”, the verb “broke” is best understood as meaning that she…" },
           "options": [
             "started shouting and told him to leave",
-            "finally stopped holding back what she had noticed",
+            "finally said what she had been holding back",
             "became ill after another sleepless night",
             "agreed to forgive him after a long talk"
           ],
@@ -139,10 +139,10 @@
           "kind": "mc",
           "prompt": { "en": "In “He called all of it care”, what does “all of it” refer to?" },
           "options": [
-            "the careful questions put to her cousin and friend",
-            "the nights he spent parked under her window",
-            "his tracking, memorising, questioning and waiting outside",
-            "the effort he made to travel to see her at first"
+            "the plans they made in their first two weeks",
+            "the long trip he made to see her at first",
+            "everything he did to keep track of her",
+            "the feelings he described as falling in love"
           ],
           "correct": 2,
           "hint": { "en": "Look at the list of things he did in the second paragraph." },
@@ -156,7 +156,7 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "tf",
-          "prompt": { "en": "Valentina’s words suggest that Nicolás only asked questions when he already knew the answers." },
+          "prompt": { "en": "Valentina’s words suggest that every question Nicolás asked her was one he already knew the answer to." },
           "correct": true,
           "hint": { "en": "Read her last sentence carefully." },
           "funFact": { "en": "Skill: inference." },
@@ -183,7 +183,7 @@
           "kind": "mc",
           "prompt": { "en": "“He had vanished for a month, and the first sentence he sent me was a number.” What does the narrator imply?" },
           "options": [
-            "Nicolás asked for money before explaining his silence",
+            "Nicolás asked for money without explaining his silence",
             "Nicolás sent the message to the wrong person",
             "Nicolás was too ashamed to write more than a figure",
             "Nicolás had kept a record of the days he was away"
@@ -205,7 +205,7 @@
             "Nicolás had sincerely promised to talk to Valentina",
             "Nicolás was too confused to understand the advice",
             "Nicolás was copying the narrator’s own way of agreeing",
-            "The narrator doubted that Nicolás would follow the advice"
+            "Nicolás was only pretending to accept the advice"
           ],
           "correct": 3,
           "hint": { "en": "Look at the words “already decided otherwise”." },
@@ -221,8 +221,8 @@
           "kind": "tf",
           "prompt": { "en": "When Nicolás’s message arrived, the narrator was awake and reading." },
           "correct": false,
-          "hint": { "en": "Read the second sentence of the first paragraph." },
-          "funFact": { "en": "Skill: detail." },
+          "hint": { "en": "Read the third sentence of the first paragraph." },
+          "funFact": { "en": "Skill: reading for detail." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -232,16 +232,16 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "mc",
-          "prompt": { "en": "“The man was a wizard — a brujildo, the people in her town called him.” What is the narrator’s stance?" },
+          "prompt": { "en": "Why does the narrator add “the people in her town called him” after “a brujildo”?" },
           "options": [
-            "He is certain that the man had supernatural powers",
-            "He passes on the label without vouching for it himself",
-            "He thinks the nickname was invented by Nicolás",
-            "He is mocking Valentina for believing in magic"
+            "To prove that the man really did have magic powers",
+            "To show it is the town’s word, not the narrator’s",
+            "To suggest that Nicolás invented the nickname",
+            "To mock Valentina for believing in magic"
           ],
           "correct": 1,
           "hint": { "en": "Who uses the word “wizard” in the sentence?" },
-          "funFact": { "en": "Skill: the writer’s attitude." },
+          "funFact": { "en": "Skill: the writer’s stance." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -265,9 +265,9 @@
           "kind": "mc",
           "prompt": { "en": "“He left the city with his things in the back seat, and that silence was the healthiest decision…” What does “that silence” refer to?" },
           "options": [
-            "the quiet drive after an argument with her",
-            "his refusal to speak to the narrator later",
-            "his decision to leave without confronting her again",
+            "the quiet of the long drive out of the city",
+            "his refusal to talk about it with the narrator",
+            "his choice to leave her without another word",
             "the long pause before she explained herself"
           ],
           "correct": 2,
@@ -282,10 +282,10 @@
           "label": { "en": "Question 2" },
           "shortLabel": { "en": "Question 2" },
           "kind": "tf",
-          "prompt": { "en": "The narrator is sure that Nicolás will eventually accept Valentina’s invitation." },
+          "prompt": { "en": "Nicolás was already living in Madrid when the money arrived." },
           "correct": false,
-          "hint": { "en": "Read the last four sentences." },
-          "funFact": { "en": "Skill: the writer’s certainty." },
+          "hint": { "en": "Look at where he was working last month." },
+          "funFact": { "en": "Skill: detail and inference." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -317,7 +317,7 @@
           "prompt": { "en": "Valentina’s message reached Nicolás together with a sum of money." },
           "correct": true,
           "hint": { "en": "Look at “three million pesos arrived … with nine words attached”." },
-          "funFact": { "en": "Skill: detail." },
+          "funFact": { "en": "Skill: reading for detail." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false

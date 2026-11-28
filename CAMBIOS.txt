@@ -2062,3 +2062,20 @@ Contenido C2 ×3
     ("Prince William's wife", "The Queen's uncle"…).
   · Diwali Bingo (A2, EN/FR): las 19 palabras del bingo, modo palabra o definición. El bingo clásico de pantalla
     grande sigue disponible.
+
+== Clue Hunt más simple, todas las historias en todos los niveles y bingo clásico ==
+- Clue Hunt sin material impreso: no hay pósters, palabras clave, descargas de QR/SVG ni enlaces fijos.
+  Ahora va por RONDAS que lleva el profe: la pantalla grande muestra "Round N of 4" con el texto de la
+  historia (donde están las respuestas) y el progreso de cada equipo; los móviles solo ven las preguntas
+  de esa ronda. Botón "Next round ▶" (se ilumina cuando todos terminan) y podio al final.
+- Botón "🔑 Answer key" en la pantalla grande y en la página de cada actividad (nunca llega a los móviles).
+  La clave completa también está en docs/claves-clue-hunt.md.
+- Nuevas versiones por nivel (revisadas por el corrector): The Cellphone Case en A1, C1 y C2; Short Circuit en
+  A1, C1 y C2. A1 = historia sencilla y respuestas de 1–2 palabras; C1/C2 = texto original con opción múltiple
+  y verdadero/falso de inferencia, tono e ironía. El A1 de The Cellphone Case omite las partes sensibles.
+- Menú /events: una tarjeta por historia con botones de nivel; los seis niveles A1–C2 siempre tienen actividad.
+  Las actividades nuevas que se añadan aparecen solas en el menú.
+- Bingo: cada bingo tiene dos modos, "📱 Phones + QR" y "🖥️ Classic big screen" (carrusel horizontal con botones
+  A/B/Y/X y teclado, como el bingo del Diwali), sobre la misma partida: los móviles y el anti-trampa siguen funcionando.
+- Royal Family Bingo: se quitaron los 5 bisnietos dibujados con código; quedan 25 miembros, todos con foto real.
+- Bola Bo con las manos bien unidas a los brazos; los botones de nivel ya no quedan tapados por las bolas.

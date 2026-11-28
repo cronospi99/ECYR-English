@@ -15,7 +15,7 @@
       "blurb": { "en": "Nicolás and Valentina meet in a big mall." },
       "icon": "lantern",
       "passage": {
-        "en": "It was a rainy Saturday in 2025. Nicolás was at a big mall. He had a cold coffee, because his friend did not come. Then Valentina walked past him. She was twenty-three. She stopped and looked at him. They talked for eleven minutes. They gave each other their phone numbers. I know this story well. Nicolás’s old friends said, “Be careful. We know this girl. She left three men.” But Nicolás smiled at his phone. He said, “You do not know her. You only heard a story.”"
+        "en": "It was a rainy Saturday in 2025. Nicolás was at a big mall. He had a cold coffee in his hand. His friend did not come. Then Valentina walked past him. She was twenty-three. She stopped and looked at him. They talked for eleven minutes. They gave each other their phone numbers. I know this story well. Nicolás’s old friends said, “Be careful. We know this girl. She left three men.” But Nicolás smiled at his phone. He said, “You do not know her. You only heard a story.”"
       },
       "cards": [
         {
@@ -41,7 +41,7 @@
           "kind": "question",
           "prompt": { "en": "How many minutes did they talk?" },
           "answer": { "en": "Eleven (11)" },
-          "accept": ["\\b(eleven|11)\\b"],
+          "accept": ["\\b(eleven|11)(min|mins)?\\b"],
           "fuzzy": ["eleven"],
           "nudge": ["\\bonce\\b"],
           "hint": { "en": "Look for \"They talked for ...\"." },
@@ -71,7 +71,7 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "question",
-          "prompt": { "en": "How many men did Valentina leave, according to his friends?" },
+          "prompt": { "en": "His old friends talked about Valentina. How many men did she leave?" },
           "answer": { "en": "Three (3)" },
           "accept": ["\\b(three|3)\\b"],
           "reject": ["\\b(twenty|23|27|eleven|11)\\b"],
@@ -92,7 +92,7 @@
       "blurb": { "en": "Nicolás travels to see Valentina." },
       "icon": "lantern",
       "passage": {
-        "en": "Nicolás went to see Valentina for the first time. He arrived at three in the afternoon. His bag was small, and he packed it two times. At midnight, they were on her balcony. After two months, Nicolás looked at her phone location every day. At night, he parked his car under her window and watched the light. One evening in April, Valentina was angry. She said, “You wrote to my cousin before you wrote to me. You do not trust me.” Nicolás said nothing."
+        "en": "Nicolás went to see Valentina for the first time. He arrived at three in the afternoon. He packed his bag two times. At midnight, they were on her balcony. After two months, Nicolás checked her location on his phone every day. Some nights, he parked his car under her window and watched the light in her room. One evening in April, Valentina was angry. She said, “You wrote to my cousin before you wrote to me. You do not trust me.” Nicolás said nothing."
       },
       "cards": [
         {
@@ -100,9 +100,9 @@
           "label": { "en": "Question 1" },
           "shortLabel": { "en": "Question 1" },
           "kind": "question",
-          "prompt": { "en": "At what time did Nicolás arrive?" },
+          "prompt": { "en": "What time did Nicolás arrive?" },
           "answer": { "en": "Three (3 pm)" },
-          "accept": ["\\b(three|3|15)\\b"],
+          "accept": ["\\b(three|3|15)(pm|p|h|hrs)?\\b"],
           "fuzzy": ["three"],
           "nudge": ["\\btres\\b"],
           "hint": { "en": "Look for \"He arrived at ...\"." },
@@ -168,7 +168,7 @@
       "blurb": { "en": "A message arrives in the middle of the night." },
       "icon": "lantern",
       "passage": {
-        "en": "Then Nicolás went away for one month. One night, at two o’clock, my phone made a light on the ceiling. Nicolás wrote, “Please give me two million pesos. It is for Valentina.” Two weeks later, he called me. His voice was shaking. He said, “I am afraid. I do not know what to do.” I said, “Stop watching her. Talk to her.” He said yes, but he did not stop. Valentina visited her ex-boyfriend every week. He was a wizard, and people called him “brujildo”."
+        "en": "Then Nicolás did not write to me for one month. One night, at two o’clock, my phone lit up. Nicolás wrote, “Please give me two million pesos. It is for Valentina.” Two weeks later, he called me. His voice was shaking. He said, “I am afraid. I do not know what to do.” I said, “Stop watching her. Talk to her.” He said yes, but he did not stop. Valentina visited her ex-boyfriend every week. He was a wizard, and people called him a “brujildo.”"
       },
       "cards": [
         {
@@ -180,10 +180,10 @@
           "answer": { "en": "Two million pesos" },
           "accept": ["\\b(two|2) millions?\\b", "\\b2 ?000 ?000\\b", "\\b2000000\\b"],
           "reject": ["\\b(three|3|one|1)\\b"],
-          "fuzzy": ["million", "pesos"],
+          "fuzzy": ["million", "pesos", "millions"],
           "nudge": ["\\b(dos|2) millones?\\b"],
           "hint": { "en": "It is a very big number. Read the message." },
-          "funFact": { "en": "Past simple: \"Nicolás wrote, Please give me two million pesos.\"" },
+          "funFact": { "en": "Past simple: \"Nicolás wrote.\" Imperative: \"Please give me two million pesos.\"" },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -209,7 +209,7 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "What did the narrator say Nicolás must stop doing?" },
+          "prompt": { "en": "Complete: “Stop ______ her. Talk to her.”" },
           "answer": { "en": "Watching her" },
           "accept": ["\\bwatch(ing)?\\b"],
           "reject": ["^(start )?talk(ing)?( to her)?$", "\\bstop talk(ing)?\\b"],
@@ -228,7 +228,7 @@
           "kind": "question",
           "prompt": { "en": "What was Valentina’s ex-boyfriend?" },
           "answer": { "en": "A wizard (brujildo)" },
-          "accept": ["\\b(wizards?|brujildo|warlock|sorcerers?|witch( ?doctor)?s?|shamans?)\\b"],
+          "accept": ["\\b(wizards?|magicians?|brujildo|warlock|sorcerers?|witch( ?doctor)?s?|shamans?)\\b"],
           "fuzzy": ["wizard", "brujildo"],
           "nudge": ["\\b(brujo|mago|hechicero)\\b"],
           "hint": { "en": "He does magic. People have a special word for him." },
@@ -243,10 +243,10 @@
       "id": "cp4",
       "code": "SCREEN",
       "title": { "en": "Madrid and the screenshot" },
-      "blurb": { "en": "The story reaches today." },
+      "blurb": { "en": "The story comes to the present." },
       "icon": "lantern",
       "passage": {
-        "en": "Valentina told Nicolás a big lie. When he learned it, he was very sad. He put his things in his car and left the city. Valentina went to Spain. Now she lives in Madrid. Last month, Nicolás worked a double shift in another city. Then three million pesos arrived in his bank account. There was a message: “Come to Madrid.” He did not answer. He did not delete the message. I have a screenshot on my phone. I keep it in a phone case."
+        "en": "Valentina told Nicolás a big lie. When he learned the truth, he was very sad. He put his things in his car and left the city. Valentina went to Spain. Now she lives in Madrid. Last month, Nicolás worked long hours in another city. Then three million pesos arrived in his bank account. There was a message: “Come to Madrid.” He did not answer. He did not delete the message. I have a screenshot of the message on my phone. My phone is in an old case."
       },
       "cards": [
         {
@@ -272,7 +272,7 @@
           "kind": "question",
           "prompt": { "en": "How many million pesos arrived in his account?" },
           "answer": { "en": "Three (3 million)" },
-          "accept": ["\\b(three|3)\\b"],
+          "accept": ["\\b(three|3)\\b", "\\b3 ?(000 ?000|millions?)\\b"],
           "reject": ["\\b(nine|9|two|2|twenty|23|27)\\b"],
           "fuzzy": ["three"],
           "nudge": ["\\btres\\b"],
@@ -287,13 +287,13 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "What does the narrator have on his phone?" },
+          "prompt": { "en": "Complete: “I have a ______ of the message on my phone.”" },
           "answer": { "en": "A screenshot" },
           "accept": ["\\bscreen ?shots?\\b", "\\bscreen ?captures?\\b"],
           "fuzzy": ["screenshot"],
           "nudge": ["\\b(captura|pantallazo)\\b"],
           "hint": { "en": "It is a picture of the message on the screen." },
-          "funFact": { "en": "Present simple: \"I have a screenshot on my phone.\"" },
+          "funFact": { "en": "Present simple: \"I have a screenshot of the message on my phone.\"" },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -303,10 +303,10 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "question",
-          "prompt": { "en": "Nicolás did not answer. What did he not do to the message?" },
+          "prompt": { "en": "Nicolás did not answer the message. What else did he not do?" },
           "answer": { "en": "Delete it" },
-          "accept": ["\\b(deleted?|erased?|removed?)\\b"],
-          "fuzzy": ["deleted"],
+          "accept": ["\\b(delet(e|ed|ing)?|eras(e|ed|ing)|remov(e|ed|ing))\\b"],
+          "fuzzy": ["deleted", "delete"],
           "nudge": ["\\b(borr(o|ado|ar|e)|elimin(o|ado|ar|e))\\b"],
           "hint": { "en": "What do you do to remove a message from a phone?" },
           "funFact": { "en": "Past simple negative: \"He did not delete the message.\"" },
@@ -320,7 +320,7 @@
   "supportLinks": [],
   "pending": [
     "A1 retelling of the B1 story in past simple. Sensitive content (surgery, pregnancy) is left out on purpose, so the plot is simplified: the money is only \"for Valentina\" and her big lie is not described.",
-    "Question cards only: answers are one or two words found in the passage. Passages are 87, 85, 85 and 84 words.",
+    "Question cards only: answers are one or two words found in the passage. Passages are 88, 85, 85 and 84 words.",
     "Test cases are in cellphone-case-a1.cases.json (ok / no / nudge for every card)."
   ]
 }
