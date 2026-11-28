@@ -244,14 +244,13 @@ function Board({ pack, round, prog, opts, api, onNext, last }: { pack: HuntPack;
   const cards = cardsOf(cp, opts);
   const done = cpDone(prog, cp, opts);
   const [story, setStory] = useState(true);
-  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false), [ttop, setTtop] = useState<number | undefined>();
+  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false);
   const [fx, setFx] = useState<{ kind: 'ok' | 'bad'; n: number } | null>(null);
   const tm = useRef(0);
   const say = useCallback<Say>((m, kind) => {
     if (kind && theme !== 'diwali') setFx({ kind, n: Date.now() });
     if (kind === 'bad' && theme === 'diwali') return;
     if (!m) return;
-    if (theme === 'cellphone-case') setTtop(Math.round((document.querySelector('.ch-bar')?.getBoundingClientRect().bottom ?? 0) + 8));
     setToast(m); setTbad(kind === 'bad'); window.clearTimeout(tm.current); tm.current = window.setTimeout(() => setToast(''), theme === 'cellphone-case' ? 3000 : 2600);
   }, [theme]);
   const was = useRef(done);
@@ -282,7 +281,7 @@ function Board({ pack, round, prog, opts, api, onNext, last }: { pack: HuntPack;
         )}
       </div>
       <Fx fx={fx} />
-      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status" style={ttop ? { top: ttop } : undefined}>{toast}</div>}
+      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status">{toast}</div>}
     </section>
   );
 }

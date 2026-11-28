@@ -360,7 +360,7 @@
 .ch[data-theme=cellphone-case] .ch-no{color:var(--ink);border-color:var(--ink)}
 .ch[data-theme=cellphone-case] .ch-opt{border-radius:18px 18px 18px 4px;font-family:var(--font-body);font-size:18px}
 .ch[data-theme=cellphone-case] .ch-opt .lt{background:var(--accent);color:var(--bg)}
-.ch[data-theme=cellphone-case] .ch-toast{top:12px;bottom:auto;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:18px;box-shadow:0 10px 30px var(--shadow);font:600 16px var(--font-body);animation:ch-banner .28s ease-out}
+.ch[data-theme=cellphone-case] .ch-toast{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:18px;box-shadow:0 10px 30px var(--shadow);font:600 16px var(--font-body);animation:ch-banner .28s ease-out}
 @keyframes ch-banner{from{transform:translate(-50%,-80px);opacity:0}}
 .ch[data-theme=cellphone-case] .ch-lock{background:var(--bg);border:1px dashed var(--rule);border-radius:18px}
 .ch[data-theme=cellphone-case] .ch-passage{background:var(--panel);border:1px solid var(--rule);border-radius:18px 18px 18px 4px}
