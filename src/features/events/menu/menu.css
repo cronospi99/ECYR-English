@@ -178,3 +178,14 @@
 .ev-mode:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .ev-mode:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .ev-mode:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.ev-card.two .ev-mode, .ev-card.two .ev-mode:hover, .ev-card.two .ev-mode:visited { color: #fff; opacity: 1; text-shadow: none; }
+.ev-card.two .ev-mode small { color: #fff; opacity: 1; }
+
+/* empty levels stay clickable: soft hint, not "broken" */
+.ev-chip.empty { background: transparent; color: #6b5a3a; box-shadow: none; border-color: rgba(20,16,12,.55); }
+.ev-chip.empty:hover { background: var(--paper2); transform: translateY(-2px); }
+.ev-chip.empty.on { background: var(--red); color: var(--glove); border-color: var(--ink); }
+.ev-soon { margin: 12px auto 24px; max-width: 640px; text-align: center; font: 600 max(22px, calc(var(--k) * 1.5)) 'Fredoka', sans-serif; padding: 18px 20px; border: 5px dashed var(--ink); border-radius: 24px; background: var(--paper); display: grid; gap: 12px; justify-items: center; position: relative; z-index: 2; }
+.ev-bar { z-index: 3; } .ev-levels, .ev-chip { position: relative; z-index: 3; }
+.ev-floor, .ev-floor .b { pointer-events: none; z-index: 0; }
+.ev-sec[hidden]{display:none}

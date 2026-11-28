@@ -160,7 +160,7 @@ export default function EventsMenu() {
             {LEVELS.map((l) => {
               const has = have.has(l), on = level === l;
               return (
-                <button key={l} type="button" className={`ev-chip ${on ? 'on' : ''} ${has ? '' : 'off'}`} aria-pressed={on} aria-disabled={!has} onClick={() => { if (has) setLevel(on ? null : l); }}>{l}{on && <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden><path d="M2,6 L5,9 L10,3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>}</button>
+                <button key={l} type="button" className={`ev-chip ${on ? 'on' : ''} ${has ? '' : 'empty'}`} aria-pressed={on} title={has ? undefined : `No activities at ${l} yet`} onClick={() => setLevel(on ? null : l)}>{l}{on && <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden><path d="M2,6 L5,9 L10,3" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>}</button>
               );
             })}
             {level && <button type="button" className="ev-clear" onClick={() => setLevel(null)}>All levels</button>}
@@ -169,11 +169,12 @@ export default function EventsMenu() {
         </div>
 
         <main className="ev-secs">
-          <section className="ev-sec bingo" aria-labelledby="sec-bingo">
+          {level && bingo.length + hunt.length === 0 && <p className="ev-soon" role="status">No activities at {level} yet — coming soon <button type="button" className="ev-clear" onClick={() => setLevel(null)}>Show all levels</button></p>}
+          <section hidden={!!level && bingo.length + hunt.length === 0} className="ev-sec bingo" aria-labelledby="sec-bingo">
             <div className="ev-sech"><span className="ic"><Ball size={64} num="B7" seed={2} /></span><h2 id="sec-bingo">BINGO</h2></div><Wavy />
             <div className="ev-grid">{bingo.map((e) => e.classicRoute ? <BingoCard key={e.slug + e.kind} ev={e} go={go} /> : <Card key={e.slug + e.kind} ev={e} go={go} />)}{bingo.length === 0 && <p className="ev-none">No bingo at this level yet.</p>}</div>
           </section>
-          <section className="ev-sec hunt" aria-labelledby="sec-hunt">
+          <section hidden={!!level && bingo.length + hunt.length === 0} className="ev-sec hunt" aria-labelledby="sec-hunt">
             <div className="ev-sech"><span className="ic lupa"><Lupa /></span><h2 id="sec-hunt">CLUE HUNT</h2></div><Wavy />
             <div className="ev-grid">{hunt.map((e) => <Card key={e.slug + e.kind} ev={e} go={go} />)}{hunt.length === 0 && <p className="ev-none">No clue hunt at this level yet.</p>}</div>
           </section>

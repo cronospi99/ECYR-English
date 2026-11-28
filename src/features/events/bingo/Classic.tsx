@@ -98,7 +98,7 @@ export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
         <div className="logo">{pack.theme === 'british-royal' ? <Crown size={34} /> : <img src="/modules/diwali/img/diya.webp" alt="" width={38} height={32} />} <span>{fr && pack.title.fr ? `${pack.title.en} · ${pack.title.fr}` : pack.title.en}</span></div>
         <div className="cl-chips">
           <span className="chip">Room <b>{host.code}</b></span>
-          <span className="chip">{host.players.size} {L('players', 'joueurs')}</span>
+          <span className="chip">{host.players.size} {host.players.size === 1 ? L('player', 'joueur') : L('players', 'joueurs')}</span>
           {host.net !== 'open' && <span className="chip bad" role="status">Connecting…</span>}
         </div>
         <div className="cl-top">

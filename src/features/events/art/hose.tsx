@@ -71,12 +71,12 @@ export function Ball({ size = 100, color = RED, num = 'B7', seed = 0, className,
   );
 }
 
-/** A 4-finger rubber-hose glove at (x,y), pointing "up" in its own frame (rotate with `rot`). */
+/** A 4-finger rubber-hose glove whose wrist is anchored at (x,y) (the arm's end point); fingers point "up" in its own frame (rotate with `rot`). */
 function Glove({ x, y, rot = 0, s }: { x: number; y: number; rot?: number; s: number }) {
   const r = rng(s + 40);
   const j = () => (r() - 0.5) * 1.6;
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`} fill={GLOVE} stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${x} ${y}) rotate(${rot}) translate(0 -20)`} fill={GLOVE} stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
       <path d={`M-13,${6 + j()} C-14,-6 -12,-14 -9,-17 C-7,-24 -3,-24 -2,-17 C0,-27 5,-27 5,-17 C8,-24 12,-22 11,-14 C16,-18 20,-12 14,-4 C13,4 10,12 ${6 + j()},16 L-6,16 C-10,12 -13,10 -13,6Z`} />
       <path d="M-4,-12 L-4,-4 M4,-12 L4,-4" strokeWidth="2" fill="none" opacity=".7" />
       <path d="M-9,18 L9,18 L9,24 L-9,24Z" />
@@ -116,7 +116,7 @@ export function Mascot({ className, style, hello = true }: { className?: string;
             {/* left arm (hangs) */}
             <path d={wob([[62, 215], [34, 244], [28, 272]], s + 6)} fill="none" stroke={INK} strokeWidth="15" />
             <path d={wob([[62, 215], [34, 244], [28, 272]], s + 6)} fill="none" stroke={RED} strokeWidth="6" />
-            <Glove x={27} y={284} rot={-8} s={s} />
+            <Glove x={28} y={272} rot={192} s={s} />
             {/* body */}
             <path d={blob(158, 208, 96, 96, s + 30, 2.2)} fill={RED_D} />
             <path d={blob(150, 200, 96, 96, s + 30, 2.2)} fill={RED} />
@@ -137,7 +137,7 @@ export function Mascot({ className, style, hello = true }: { className?: string;
             <g className={hello ? 'ev-wave' : ''} style={{ transformOrigin: '236px 208px', transformBox: 'view-box' } as CSSProperties}>
               <path d={wob([[236, 208], [270, 186], [272, 140]], s + 8)} fill="none" stroke={INK} strokeWidth="15" />
               <path d={wob([[236, 208], [270, 186], [272, 140]], s + 8)} fill="none" stroke={RED} strokeWidth="6" />
-              <Glove x={272} y={122} rot={8} s={s + 1} />
+              <Glove x={272} y={140} rot={6} s={s + 1} />
             </g>
           </g>
         )}</Boil>
