@@ -1,0 +1,28 @@
+/* Shared "rubber hose" animation kit (menu, drum in the bingo stage). 12 fps world clock = steps(1) at 83.3 ms. */
+@keyframes ev-boil { 0%, 33.32% { opacity: 1; } 33.33%, 100% { opacity: 0; } }
+.ev-boil { opacity: 0; animation: ev-boil 250ms steps(1) infinite; }
+.ev-boil[style*="--bi: 0"], .ev-boil[style*="--bi:0"] { animation-delay: 0ms; }
+.ev-boil[style*="--bi: 1"], .ev-boil[style*="--bi:1"] { animation-delay: -166.6ms; }
+.ev-boil[style*="--bi: 2"], .ev-boil[style*="--bi:2"] { animation-delay: -83.3ms; }
+
+@keyframes ev-wave { 0%, 30%, 100% { transform: rotate(0); } 5% { transform: rotate(-25deg); } 10% { transform: rotate(25deg); } 15% { transform: rotate(-25deg); } 20% { transform: rotate(25deg); } 25% { transform: rotate(-25deg); } }
+.ev-wave { animation: ev-wave 6s ease-in-out infinite; }
+@keyframes ev-bob { 0%, 100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+.ev-bob { animation: ev-bob 900ms ease-in-out infinite; }
+@keyframes ev-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+.ev-eye { animation: ev-blink 4s steps(1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ev-spin { to { transform: rotate(360deg); } }
+@keyframes ev-wobble { 0%, 100% { transform: translateY(0); } 33% { transform: translateY(-2px); } 66% { transform: translateY(2px); } }
+.ev-wobble { animation: ev-wobble 333ms steps(1) infinite; }
+
+.ev-drum { position: relative; flex: none; }
+.ev-drum > svg, .ev-drum > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ev-drum-cage { animation: ev-spin 12s linear infinite; transform-origin: 50% 48.9%; }
+.ev-crank { transform-origin: 180px 176px; animation: ev-spin 3.2s linear infinite; }
+.ev-drum-crank { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-boil { animation: none; opacity: 0; }
+  .ev-boil[style*="--bi: 0"], .ev-boil[style*="--bi:0"] { opacity: 1; }
+  .ev-wave, .ev-bob, .ev-eye, .ev-wobble, .ev-drum-cage, .ev-crank { animation: none; }
+}
