@@ -1,17 +1,19 @@
 /* Short WebAudio sound effects and an optional loop for the projector, in the style of the Bingo's
    synthesized audio (sitar pluck = Karplus-Strong, bells, tabla). No audio files. */
+import { ctx as sharedCtx } from '@/features/events/audio';
+import { duckSoundtrack, isPlaying as soundtrackOn, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '@/features/events/soundtracks';
+
 let C: AudioContext | null = null;
 let master: GainNode, sfxBus: GainNode, musicBus: GainNode, verb: ConvolverNode, noiseBuf: AudioBuffer;
 let muted = (() => { try { return localStorage.getItem('hunt:sfx') === '0'; } catch { return false; } })();
 export const isMuted = () => muted;
-export function setMuted(m: boolean) { muted = m; try { localStorage.setItem('hunt:sfx', m ? '0' : '1'); } catch { /* ignore */ } if (m) stopMusic(); }
+export function setMuted(m: boolean) { muted = m; try { localStorage.setItem('hunt:sfx', m ? '0' : '1'); } catch { /* ignore */ } setSoundtrackMuted(m); if (m) stopMusic(); }
 
 const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12);
 function ac(): AudioContext | null {
   if (!C) {
-    const A = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!A) return null;
-    C = new A();
+    C = sharedCtx(); // one AudioContext for the whole app (events audio + soundtracks + hunt sfx)
+    if (!C) return null;
     master = C.createGain(); master.gain.value = 0.85;
     const comp = C.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
     master.connect(comp); comp.connect(C.destination);
@@ -80,7 +82,7 @@ export const sfx = {
 
 /* ------- optional loop for the projector: drone + tabla + a sitar riff (D phrygian dominant) ------- */
 let playing = false, timer: ReturnType<typeof setInterval> | null = null, nextT = 0, step = 0, drone: OscillatorNode[] = [];
-export const musicOn = () => playing;
+export const musicOn = () => playing || soundtrackOn();
 const RIFF = [62, 0, 62, 66, 67, 0, 66, 63, 62, 0, 57, 0, 60, 58, 57, 0];
 function playStep(s: number, t: number) {
   const st = s % 16;
@@ -91,13 +93,19 @@ function playStep(s: number, t: number) {
   const m = RIFF[st]!;
   if (m) sitar(t, m, 0.2, musicBus);
 }
-export function startMusic() {
-  if (playing || muted || !ac()) return;
+/** Big reveals / podium: lower the theme soundtrack under the sfx (the Diwali loop keeps its own level). */
+export const duckMusic = (on: boolean) => duckSoundtrack(on);
+/** Start the projector music. Diwali keeps its original loop below; the other packs get their theme soundtrack. */
+export function startMusic(theme?: string) {
+  if (muted) return;
+  if (theme && theme !== 'diwali') { if (!ac()) return; startSoundtrack(theme as SoundtrackTheme); return; }
+  if (playing || !ac()) return;
   playing = true; nextT = C!.currentTime + 0.1; step = 0;
   drone = [50, 57, 62].map((m, i) => { const o = C!.createOscillator(), f = C!.createBiquadFilter(), g = C!.createGain(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = i * 3; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0.03; o.connect(f); f.connect(g); g.connect(musicBus); o.start(); return o; });
   timer = setInterval(() => { while (C && nextT < C.currentTime + 0.15) { playStep(step, nextT); nextT += 60 / 112 / 4; step++; } }, 25);
 }
 export function stopMusic() {
+  stopSoundtrack();
   if (!playing) return;
   playing = false; if (timer) clearInterval(timer);
   drone.forEach((o) => { try { o.stop(); } catch { /* ignore */ } }); drone = [];
