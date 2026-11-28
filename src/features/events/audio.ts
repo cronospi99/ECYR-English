@@ -69,3 +69,45 @@ export function sfx(kind: Sfx) {
     }
   }
 }
+
+/* ---- Classic big screen: the cues of public/modules/diwali/diwali-bingo.html (tick, whoosh, land, reveal) ---- */
+const ksCache = new Map<number, AudioBuffer>();
+function ksBuf(m: number): AudioBuffer {
+  const hit = ksCache.get(m); if (hit) return hit;
+  const c = C!, sr = c.sampleRate, N = Math.round(sr / mtof(m)), len = (sr * 1.6) | 0, b = c.createBuffer(1, len, sr), d = b.getChannelData(0), r = new Float32Array(N);
+  for (let i = 0; i < N; i++) r[i] = Math.random() * 2 - 1;
+  let p = 0;
+  for (let i = 0; i < len; i++) { const nx = (p + 1) % N, v = r[p]!; d[i] = v + 0.35 * Math.tanh(4 * v) * (i < sr * 0.6 ? 1 : 0); r[p] = 0.4985 * (v + r[nx]!); p = nx; }
+  ksCache.set(m, b); return b;
+}
+let verb: ConvolverNode | null = null;
+function reverb(): ConvolverNode {
+  if (verb) return verb;
+  const c = C!, L = (c.sampleRate * 2.2) | 0, ir = c.createBuffer(2, L, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / L) ** 3; }
+  verb = c.createConvolver(); verb.buffer = ir;
+  const vg = c.createGain(); vg.gain.value = 0.35; verb.connect(vg); vg.connect(master);
+  return verb;
+}
+function sitar(t: number, m: number, v: number) {
+  const c = C!, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = ksBuf(m); f.type = 'peaking'; f.frequency.value = 2400; f.gain.value = 8; f.Q.value = 2; g.gain.value = v;
+  s.connect(f); f.connect(g); g.connect(master);
+  const sd = c.createGain(); sd.gain.value = 0.4; g.connect(sd); sd.connect(reverb());
+  s.start(t); s.stop(t + 1.6);
+}
+function sweep(t: number, dur: number, type: BiquadFilterType, hz: number, q: number, peak: number, dec: number, to?: number) {
+  const c = C!, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = noise; f.type = type; f.frequency.value = hz; f.Q.value = q;
+  if (to) f.frequency.exponentialRampToValueAtTime(to, t + 1.4);
+  env(g, t, 0.002, peak, dec); s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.5); s.stop(t + dur);
+}
+export function sfxTick(v: number) { if (!sfxOn || !ctx()) return; tone(C!.currentTime, 'square', 1500 + Math.min(v, 14) * 40, 0, 0.025, 0.07, 0.003); }
+export function sfxWhoosh() { if (!sfxOn || !ctx()) return; sweep(C!.currentTime, 1.6, 'bandpass', 300, 1.5, 0.3, 1.4, 3200); }
+export function sfxLand() { if (!sfxOn || !ctx()) return; const t = C!.currentTime; [62, 66, 69, 74].forEach((m, i) => sitar(t + i * 0.06, m, 0.35)); }
+export function sfxReveal() {
+  if (!sfxOn || !ctx()) return; const t = C!.currentTime;
+  [1, 2.01, 2.76, 3.9, 5.4].forEach((r, i) => tone(t, 'sine', 146.8 * r, 0, 2.6 - i * 0.3, 0.22 / (i + 1), 0.003));
+  [74, 78, 81, 86].forEach((m, i) => sitar(t + 0.15 + i * 0.09, m, 0.3));
+  sweep(t, 2, 'highpass', 7000, 0.5, 0.12, 1.8);
+}
