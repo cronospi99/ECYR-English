@@ -4,11 +4,13 @@ import { Music, VolumeX, Volume2 } from 'lucide-react';
 import { relayConfigured } from '@/lib/relay';
 import { loadPack } from '@/lib/clueHunt/packs';
 import type { HuntPack } from '@/lib/clueHunt/types';
+import { cardsOf } from '@/lib/clueHunt/progress';
 import { JoinQr } from '@/components/ui/JoinQr';
-import { B, BiText, N, pn, Backdrop, Stage, Toggle, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
-import { HuntHost, MAX_TEAMS, type FeedItem, type PubTeam } from './live';
-import { THEMES, CpIcon, Emb, Meter, Shell, useFr, useTheme } from './themes';
-import { downloadQrPng, downloadQrSvg, envBase, joinUrl, publicBase, setPublicBase, shortUrl } from './url';
+import { B, BiText, N, Backdrop, Stage, useAppReady, useHuntFonts, useLive, useTick } from './ui';
+import { HuntHost, MAX_TEAMS, type PubTeam } from './live';
+import { THEMES, Emb, Meter, Shell, useFr, useTheme } from './themes';
+import { joinUrl, shortUrl } from './url';
+import { AnswerKeyButton } from './AnswerKey';
 import { Fireworks } from './Fireworks';
 import { isMuted, musicOn, setMuted, sfx, startMusic, stopMusic, unlockAudio } from './sfx';
 
@@ -43,7 +45,6 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
   });
   const was = useRef(ph);
   useEffect(() => { if (was.current !== 'ended' && ph === 'ended') sfx.win(); was.current = ph; }, [ph]);
-  const left = host.left();
   return (
     <div className="ch-hostroot" onPointerDown={unlockAudio}>
       <Backdrop lanterns={false} />
@@ -51,15 +52,15 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
         <div className="ch-host">
           <div className={`ch-hh ${ph === 'lobby' ? '' : 'compact'}`}>
             <div className="ttl">{ph !== 'ended' && <><h1 className="ch-gold">{p.title.en}</h1>{fr && p.title.fr && <h2>{p.title.fr}</h2>}</>}</div>
-            {ph !== 'lobby' && ph !== 'ended' && <div className={`ch-clock ${ph === 'live' && left < 60000 ? 'low' : ''}`} aria-live="off">{fmtTime(left)}{ph === 'paused' && <div style={{ fontSize: 22 }} className="ch-pulse"><B en="Paused" fr="En pause" /></div>}</div>}
             {ph !== 'lobby' && ph !== 'ended' && <Controls host={host} />}
             <div className="ch-ctl">
               <button type="button" className="ch-btn alt" aria-pressed={musicOn()} onClick={() => { unlockAudio(); if (musicOn()) stopMusic(); else startMusic(); force((n) => n + 1); }}><Music size={20} /><B en="Music" fr="Musique" /></button>
               <button type="button" className="ch-btn alt" aria-label="Sound · Son" aria-pressed={!isMuted()} onClick={() => { setMuted(!isMuted()); force((n) => n + 1); }}>{isMuted() ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>
+              <AnswerKeyButton pack={p} />
               <Link to={`/hunt/${slug}`} className="ch-btn alt"><B en="Exit" fr="Quitter" /></Link>
             </div>
           </div>
-          {ph === 'lobby' && <Lobby host={host} slug={slug} />}
+          {ph === 'lobby' && <Lobby host={host} />}
           {(ph === 'live' || ph === 'paused') && <Live host={host} />}
           {ph === 'ended' && <End host={host} slug={slug} />}
         </div>
@@ -69,23 +70,18 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
 }
 
 function Controls({ host }: { host: HuntHost }) {
-  const [sure, setSure] = useState(false);
-  useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 4000); return () => clearTimeout(t); }, [sure]);
   return (
     <div className="ch-ctl">
-      {host.phase === 'live' ? <button type="button" className="ch-btn alt" onClick={() => host.pause()}><B en="Pause" fr="Pause" /></button> : <button type="button" className="ch-btn" onClick={() => host.resume()}><B en="Resume" fr="Reprendre" /></button>}
-      <button type="button" className="ch-btn alt" onClick={() => host.addMinutes(5)}><B en="+5 min" fr="+5 min" /></button>
-      <button type="button" className="ch-btn danger sm" onClick={() => { if (sure) host.end(); else setSure(true); }}>{sure ? <B en="Confirm end" fr="Confirmer la fin" /> : <B en="End" fr="Terminer" />}</button>
+      {host.phase === 'live'
+        ? <button type="button" className="ch-btn alt" onClick={() => host.pause()}><B en="Pause" fr="Pause" /></button>
+        : <button type="button" className="ch-btn" onClick={() => host.resume()}><B en="Resume" fr="Reprendre" /></button>}
     </div>
   );
 }
 
-function Lobby({ host, slug }: { host: HuntHost; slug: string }) {
-  const url = joinUrl(host.code), set = host.set;
-  const [base, setBase] = useState(publicBase());
-  const drafts = host.pack.checkpoints.reduce((n, c) => n + c.cards.filter((k) => !k.enabled).length, 0);
+function Lobby({ host }: { host: HuntHost }) {
+  const url = joinUrl(host.code);
   const teams = host.list, many = teams.length > 12;
-  const applyBase = (v: string) => { setBase(v); setPublicBase(v); };
   return (
     <div className="ch-main ch-lobby">
       <div className="ch-panel ch-qrp">
@@ -107,75 +103,65 @@ function Lobby({ host, slug }: { host: HuntHost; slug: string }) {
             </div>
           ))}
         </div>
-      </div>
-      <div className="ch-panel ch-set">
-        <div className="ch-h"><B en="Settings" fr="Réglages" /></div>
-        <Toggle on={set.codes} onChange={(v) => host.configure({ codes: v })} en="Checkpoint secret words" fr="Mots secrets des étapes" />
-        <Toggle on={set.showText} onChange={(v) => host.configure({ showText: v })} en="Show the text on phones" fr="Afficher le texte sur les téléphones" disabled={!host.pack.checkpoints.some((c) => c.passage?.en)} />
-        <Toggle on={set.drafts} onChange={(v) => host.configure({ drafts: v })} en={`Include draft ${pn(drafts, ['card', 'cards'], ['carte', 'cartes']).en} (${drafts})`} fr={`Inclure ${drafts > 1 ? 'les cartes brouillon' : 'la carte brouillon'} (${drafts})`} disabled={!drafts} />
-        <div className="ch-step" role="group" aria-label="Minutes · Minutes">
-          <span style={{ flex: 1 }}><B stack en="Countdown (minutes)" fr="Compte à rebours (minutes)" /></span>
-          <button type="button" aria-label="−5" onClick={() => host.configure({ minutes: set.minutes - 5 })}>−</button><b>{set.minutes}</b><button type="button" aria-label="+5" onClick={() => host.configure({ minutes: set.minutes + 5 })}>+</button>
-        </div>
-        <div><label className="ch-lbl" htmlFor="ch-base"><B en="Public URL for the QR" fr="URL publique du QR" /></label>
-          <input id="ch-base" className="ch-in" value={base} onChange={(e) => applyBase(e.target.value)} placeholder={envBase()} inputMode="url" /></div>
-        <div className="row">
-          <button type="button" className="ch-btn alt sm" onClick={() => downloadQrSvg(url, `qr-${host.code}.svg`)}><B en="Download QR (SVG)" fr="Télécharger QR (SVG)" /></button>
-          <button type="button" className="ch-btn alt sm" onClick={() => downloadQrPng(url, `qr-${host.code}.png`)}><B en="PNG" fr="PNG" /></button>
-        </div>
-        <a className="ch-btn alt sm" href={`/hunt/${slug}/print`} target="_blank" rel="noreferrer"><B en="Print checkpoint posters" fr="Imprimer les affiches" /></a>
-        <button type="button" className="ch-btn" style={{ minHeight: 76, fontSize: 28, marginTop: 'auto' }} disabled={!teams.some((t) => t.online)} onClick={() => { unlockAudio(); host.start(); }}><B en="Start" fr="Commencer" /></button>
+        <button type="button" className="ch-btn" style={{ minHeight: 96, fontSize: 38, marginTop: 'auto' }} disabled={!teams.some((t) => t.online)} onClick={() => { unlockAudio(); host.start(); }}><B en="Start" fr="Commencer" /></button>
       </div>
     </div>
   );
 }
-
-const feedText = (f: FeedItem, th: (typeof THEMES)[keyof typeof THEMES]) => {
-  const c = f.card;
-  switch (f.kind) {
-    case 'join': return { en: `${f.team} joined`, fr: `${f.team} a rejoint` };
-    case 'unlock': return { en: `${f.team} opened “${c?.en}”`, fr: `${f.team} a ouvert « ${c?.fr} »` };
-    case 'solve': return { en: `${f.team} solved ${c?.en} ✨`, fr: `${f.team} a résolu ${c?.fr} ✨` };
-    case 'miss': return { en: `${f.team} missed ${c?.en}`, fr: `${f.team} a raté ${c?.fr}` };
-    case 'diya': return { en: `${f.team} ${th.feedLit.en}: ${c?.en}`, fr: `${f.team} ${th.feedLit.fr} : ${c?.fr}` };
-    case 'hint': return { en: `${f.team} used a hint on ${c?.en}`, fr: `${f.team} a pris un indice : ${c?.fr}` };
-    default: return { en: `${f.team} left`, fr: `${f.team} est partie` };
-  }
-};
 
 function Live({ host }: { host: HuntHost }) {
-  const rank = host.ranking(), p = host.pack, total = host.totalCards();
-  const n = rank.length, cols = n <= 10 ? 1 : n <= 20 ? 2 : 3, rows = Math.max(1, Math.ceil(n / cols)), dense = n > 6;
-  const feed = host.feed.slice(-7);
-  const th = THEMES[useTheme()], fr = useFr();
+  const fr = useFr();
+  const p = host.pack, cp = host.cp, rank = host.ranking(), total = host.pub().roundTotal;
+  const cards = cardsOf(cp, host.opts);
+  const clues = cards.filter((c) => c.hint?.en);
+  const hasPassage = !!cp.passage?.en;
+  const all = host.allDone, last = host.isLast;
+  const n = rank.length, dense = n > 8;
   return (
-    <div className="ch-main ch-live">
-      <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-        <div className="ch-cpleg">{p.checkpoints.map((cp, i) => <span key={cp.id} className="ch-chip"><CpIcon icon={cp.icon} index={i} size={30} />{cp.title.en}{fr && cp.title.fr && <em className="ch-fr"> · {cp.title.fr}</em>}</span>)}</div>
-        {!n && <div className="ch-panel" style={{ margin: 'auto', fontSize: 30 }}><B stack en="No teams yet" fr="Aucune équipe" /></div>}
-        <div className={`ch-board ${dense ? 'dense' : ''}`} style={{ ['--rows' as string]: rows, flex: 1 }}>
-          {rank.map((t, i) => <Row key={t.peer} t={t} i={i} total={total} choice={p.checkpoints.some((cp) => cp.cards.some((c) => c.kind === 'mc' || c.kind === 'tf'))} />)}
+    <div className="ch-main ch-round">
+      <div className="ch-panel ch-clue">
+        <h2 className="ch-roundtt ch-gold" data-testid="round-title">
+          <B en={`Round ${host.round + 1} of ${host.rounds} — ${cp.title.en}`} fr={cp.title.fr ? `Manche ${host.round + 1} sur ${host.rounds} — ${cp.title.fr}` : undefined} />
+        </h2>
+        <div className="ch-cluebox" data-testid="clue-area">
+          {hasPassage ? (
+            <>
+              {cp.passage!.en.split(/\n+/).filter(Boolean).map((x, k) => <p key={k} lang="en">{x}</p>)}
+              {fr && cp.passage!.fr && cp.passage!.fr.split(/\n+/).filter(Boolean).map((x, k) => <p key={'f' + k} className="fr" lang="fr">{x}</p>)}
+            </>
+          ) : (
+            <>
+              <p lang="en">{cp.blurb.en}</p>
+              {fr && cp.blurb.fr && <p className="fr" lang="fr">{cp.blurb.fr}</p>}
+              {clues.length > 0 && (
+                <>
+                  <h3><B en="Clues" fr="Indices" /></h3>
+                  <ol>{clues.map((c) => <li key={c.id}>{c.hint!.en}{fr && c.hint!.fr && <em className="fr"> · {c.hint!.fr}</em>}</li>)}</ol>
+                </>
+              )}
+            </>
+          )}
         </div>
       </div>
-      <div className="ch-panel" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-        <div className="ch-h" style={{ fontSize: 30 }}><B en="Live feed" fr="En direct" /></div>
-        <div className="ch-feed" aria-live="polite">
-          {feed.map((f) => { const x = feedText(f, th); return <div key={f.id} className={`it ${f.kind}`}><Emb id={f.emb} /><span>{x.en}{fr && <em className="ch-fr">{x.fr}</em>}</span></div>; })}
+      <div className="ch-panel ch-side">
+        <div className="ch-h" style={{ fontSize: 28 }}><B en="Progress" fr="Progression" /> · {p.checkpoints.length > 0 ? `${host.round + 1}/${host.rounds}` : ''}</div>
+        {!n && <div style={{ margin: 'auto', fontSize: 26 }}><B stack en="No teams yet" fr="Aucune équipe" /></div>}
+        <div className={`ch-mini ${dense ? 'dense' : ''}`} data-testid="round-board">
+          {rank.map((t) => {
+            const done = t.rd >= total && total > 0;
+            return (
+              <div key={t.peer} className={`ch-minirow ${done ? 'done' : ''}`} style={t.online ? undefined : { opacity: 0.55 }}>
+                <Emb id={t.emb} />
+                <span className="nm">{t.name}</span>
+                <span className="pr">{t.rd}/{total}{done ? ' ✓' : ''}</span>
+                <span className="sc">{t.score}</span>
+              </div>
+            );
+          })}
         </div>
-      </div>
-    </div>
-  );
-}
-
-function Row({ t, i, total, choice }: { t: PubTeam; i: number; total: number; choice: boolean }) {
-  return (
-    <div className={`ch-row ${i === 0 && t.score > 0 ? 'first' : ''}`} style={t.online ? undefined : { opacity: 0.6 }}>
-      <div className="rk">{i + 1}</div>
-      <div className="nm"><Emb id={t.emb} /><span>{t.name}</span></div>
-      <div className="sc">{t.score}<small><N n={t.hints} en={['hint', 'hints']} fr={['indice', 'indices']} /></small></div>
-      <div className="meta">
-        <div className="dy" aria-label={`${t.cps.filter(Boolean).length}/${t.cps.length}`}>{t.cps.map((on, k) => <Meter key={k} lit={on} size={44} />)}</div>
-        <div className="cd"><div className="ch-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={t.solved}><b style={{ width: `${total ? (t.solved / total) * 100 : 0}%` }} /></div>{t.solved}/{total}{choice && <span className="ch-score"><span className="ok">✓ {t.hits}</span><span className="no">✗ {t.misses}</span></span>}</div>
+        <button type="button" className={`ch-btn ch-next ${all ? 'ready' : ''}`} data-testid="next-round" onClick={() => { unlockAudio(); host.next(); }}>
+          {last ? <B en="Finish → podium" fr="Terminer → podium" /> : <B en="Next round ▶" fr="Manche suivante ▶" />}
+        </button>
       </div>
     </div>
   );
