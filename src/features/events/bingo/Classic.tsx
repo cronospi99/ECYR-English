@@ -53,7 +53,6 @@ function spinPos(s: Spin, t: number): [number, number] {
   const u = Math.min(1, (t - T1 - T2 - T3) / T4);
   return [D3 + vmax * T4 * (1 - (1 - u) ** (P + 1)) / (P + 1), vmax * (1 - u) ** P];
 }
-const PC = ['#ffd977', '#f6b42c', '#ff5fa2', '#7fe0d4', '#ffffff', '#ff8a3d', '#c58bff'];
 interface Part { x: number; y: number; vx: number; vy: number; life: number; dec: number; c: string; r: number }
 
 export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
@@ -89,6 +88,7 @@ export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
 
   /* ---- particles (burst at the reveal) ---- */
   const burst = (x: number, y: number, n: number, pw: number) => {
+    const PC = (getComputedStyle(stage.current ?? document.body).getPropertyValue('--rv-parts') || '#ffd977,#f6b42c,#ffffff').split(',').map((c) => c.trim()).filter(Boolean);
     for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = (0.3 + Math.random()) * pw; G.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1, life: 1, dec: 0.008 + Math.random() * 0.012, c: PC[(Math.random() * PC.length) | 0]!, r: 1.5 + Math.random() * 2.5 }); }
   };
   const fxStep = () => {

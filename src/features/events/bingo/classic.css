@@ -25,10 +25,13 @@
 .cl-shelf.focus .cl-slot:not(.center) { opacity: .12 !important; transition: opacity .5s; }
 .cl-empty { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; font: 600 clamp(20px, 2.2vw, 32px)/1.3 var(--font-display); color: var(--accent); pointer-events: none; }
 
+/* reveal palette per theme (backdrop, rays, particles) */
+.bg { --rv-dim1: rgba(31,78,140,.9); --rv-dim2: rgba(6,10,28,.97); --rv-ray: rgba(229,200,120,.38); --rv-parts: #E5C878,#C9A54A,#F6D98A,#FFFDF7,#ffffff,#d9b45a; }
+.bg[data-theme='diwali'] { --rv-dim1: rgba(60,16,90,.88); --rv-dim2: rgba(8,2,16,.96); --rv-ray: rgba(255,200,90,.35); --rv-parts: #ffd977,#f6b42c,#ff5fa2,#7fe0d4,#ffffff,#ff8a3d,#c58bff; }
 /* reveal overlay (diwali-bingo.html .ov / .rv / .side) */
 .cl-rv-ov { position: fixed; inset: 0; z-index: 30; }
-.cl-rv-ov .dim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(60,16,90,.88), rgba(8,2,16,.96)); }
-.cl-rv-ov .rays { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; opacity: .35; background: repeating-conic-gradient(from 0deg, rgba(255,200,90,.35) 0 6deg, transparent 6deg 18deg); animation: cl-spin 40s linear infinite; mask-image: radial-gradient(circle, #000 0, transparent 55%); }
+.cl-rv-ov .dim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, var(--rv-dim1), var(--rv-dim2)); }
+.cl-rv-ov .rays { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; opacity: .35; background: repeating-conic-gradient(from 0deg, var(--rv-ray) 0 6deg, transparent 6deg 18deg); animation: cl-spin 40s linear infinite; mask-image: radial-gradient(circle, #000 0, transparent 55%); }
 @keyframes cl-spin { to { transform: rotate(360deg); } }
 .cl-rv { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 4vw, 70px); padding: 3vh 4vw; }
 .cl-rv .cl-cover { --cw: min(50vh, 38vw); flex: none; box-shadow: 0 0 0 5px #ffd977, 0 0 80px 20px rgba(255,180,60,.45), 0 30px 60px rgba(0,0,0,.5); }
