@@ -11,6 +11,7 @@ import { BingoCard, Crown, Portrait } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
 import { ClassicLive } from './Classic';
+import { MusicButton, useBingoMusic, useDuck } from './music';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
@@ -40,13 +41,15 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
   useLive(host); useTick(500);
   const [snd, setSnd] = useState(sfxEnabled());
   const ph = host.phase;
+  const music = useBingoMusic(pack.theme);
+  useDuck(layout === 'phones' ? ph === 'ended' || !!host.winner : ph === 'ended');
   useEffect(() => {
     host.onCall = () => sfx('ball'); host.onWinner = () => sfx('win');
     return () => { host.onCall = null; host.onWinner = null; };
   }, [host]);
   const royal = pack.theme === 'british-royal';
   const winner = host.winner ? host.players.get(host.winner) : null;
-  if (layout === 'classic' && ph === 'live') return <ClassicLive host={host} pack={pack} />;
+  if (layout === 'classic' && ph === 'live') return <ClassicLive host={host} pack={pack} music={music} />;
   return (
     <div className="bh" onPointerDown={unlockAudio}>
       <div className="bh-top">
@@ -56,6 +59,7 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
         </div>
         <div className="bh-row">
           {ph !== 'lobby' && <span className="bh-badge" style={{ fontSize: 18 }}>Room {host.code}</span>}
+          <MusicButton playing={music.playing} toggle={music.toggle} label="Music" />
           <button type="button" className="bg-btn alt" aria-pressed={snd} onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? 'Sound on' : 'Sound off'}</button>
           {ph === 'live' && <button type="button" className="bg-btn danger" onClick={() => { if (confirm('End the game now?')) host.end(); }}>End game</button>}
           <Link to={`/bingo/${pack.slug}/${layout === 'classic' ? 'host' : 'classic'}`} className="bg-btn alt" data-testid="switch-layout">{layout === 'classic' ? '📱 Phones layout' : '🖥️ Classic big screen'}</Link>

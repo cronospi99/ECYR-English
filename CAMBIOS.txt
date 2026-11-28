@@ -2079,3 +2079,13 @@ Contenido C2 ×3
   A/B/Y/X y teclado, como el bingo del Diwali), sobre la misma partida: los móviles y el anti-trampa siguen funcionando.
 - Royal Family Bingo: se quitaron los 5 bisnietos dibujados con código; quedan 25 miembros, todos con foto real.
 - Bola Bo con las manos bien unidas a los brazos; los botones de nivel ya no quedan tapados por las bolas.
+
+== Bingo clásico con su animación original y soundtracks por actividad ==
+- Bingo "Classic big screen": vuelve la animación original del bingo del Diwali (arranca lento, las tarjetas
+  aceleran, frenan, la tarjeta cae y se ilumina, y se abre la pantalla grande con rayos y partículas) con sus
+  efectos de sonido originales (tic que acelera, whoosh, acorde al caer, brillo al revelar). Colores por actividad:
+  azul real y dorado en la familia británica, morado en el Diwali.
+- Soundtracks nuevos hechos en código, uno por actividad: Royal Family (marcha británica), The Cellphone Case
+  (pop/R&B suave) y Short Circuit (synthwave). El Diwali conserva su música original.
+  Suenan en el Clue Hunt (botón Music) y en los dos modos del bingo (botón Music; en el clásico también la tecla M);
+  la música baja durante la presentación de cada tarjeta y en el podio.

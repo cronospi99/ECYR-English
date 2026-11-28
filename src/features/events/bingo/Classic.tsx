@@ -12,6 +12,7 @@ import type { BingoHost } from './live';
 import { Portrait, Crown } from './Card';
 import { Winner, joinLink, Players } from './Host';
 import { useLive, useTick } from '../ui';
+import { MusicButton, useDuck } from './music';
 import { sfx, sfxEnabled, setSfx, sfxLand, sfxReveal, sfxTick, sfxWhoosh, unlockAudio } from '../audio';
 import './classic.css';
 
@@ -55,7 +56,7 @@ function spinPos(s: Spin, t: number): [number, number] {
 }
 interface Part { x: number; y: number; vx: number; vy: number; life: number; dec: number; c: string; r: number }
 
-export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
+export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPack; music: { playing: boolean; toggle: () => void } }) {
   useLive(host); useTick(500);
   const fr = pack.langs.includes('fr');
   const L = (en: string, f: string) => (fr ? `${en} · ${f}` : en);
@@ -213,15 +214,15 @@ export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rv]);
 
-  const act = useRef({ ov, rv, winner: false, closeReveal, startSpin, left, setOv, dismiss: () => {}, reveal: () => {} });
-  act.current = { ov, rv, winner: !!host.winner, closeReveal, startSpin, left, setOv, dismiss: () => host.dismissWinner(), reveal: () => host.reveal() };
+  const act = useRef({ music: music.toggle, ov, rv, winner: false, closeReveal, startSpin, left, setOv, dismiss: () => {}, reveal: () => {} });
+  act.current = { music: music.toggle, ov, rv, winner: !!host.winner, closeReveal, startSpin, left, setOv, dismiss: () => host.dismissWinner(), reveal: () => host.reveal() };
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
       const a = act.current, k = e.key.toLowerCase();
       if (a.winner) { if (k === ' ' || k === 'enter' || k === 'a') { e.preventDefault(); a.dismiss(); } return; }
-      if (k === 'm') { setSfxState(); return; }
+      if (k === 'm') { act.current.music(); return; }
       if (k === 'escape' || (k === 'b' && (a.rv || a.ov))) { if (a.rv) a.closeReveal(); else a.setOv(null); return; }
       if (a.rv && (k === ' ' || k === 'enter' || k === 'a')) { e.preventDefault(); if (G.fresh && a.left > 0) { a.closeReveal(); setTimeout(a.startSpin, 250); } else a.closeReveal(); return; }
       if (a.rv || a.ov) return;
@@ -230,12 +231,12 @@ export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
       else if (k === 'y' || k === 'w') { if (G.mode !== 'spin') a.setOv('win'); }
       else if (k === 'x' || k === 'r') a.reveal();
     };
-    const setSfxState = () => { setSfx(!sfxEnabled()); setSnd(sfxEnabled()); };
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useDuck(!!rv || !!host.winner);
   const ranking = host.ranking();
   const remain = !cur || host.revealed ? 0 : Math.max(0, Math.ceil((8000 - (Date.now() - host.calledAt)) / 1000));
   const shownTitle = title ? BY.get(title) : null;
@@ -251,7 +252,8 @@ export function ClassicLive({ host, pack }: { host: BingoHost; pack: BPack }) {
           {host.net !== 'open' && <span className="chip bad" role="status">Connecting…</span>}
         </div>
         <div className="cl-top">
-          <button type="button" className="ico" aria-pressed={snd} onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? '🔊' : '🔇'} <span>M</span></button>
+          <MusicButton playing={music.playing} toggle={music.toggle} hotkey="M" label={L('Music', 'Musique')} />
+          <button type="button" className="ico" aria-pressed={snd} aria-label="Sound effects" onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? '🔊' : '🔇'}</button>
           <Link to={`/bingo/${pack.slug}/host`} className="ico" data-testid="switch-layout">📱 {L('Phones layout', 'Mode téléphones')}</Link>
           <button type="button" className="ico danger" onClick={() => { if (confirm(L('End the game now?', 'Terminer la partie ?'))) host.end(); }}>{L('End', 'Fin')}</button>
         </div>
