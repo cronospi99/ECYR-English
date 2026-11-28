@@ -12,7 +12,7 @@ import { THEMES, Emb, Meter, Shell, useFr, useTheme } from './themes';
 import { joinUrl, shortUrl } from './url';
 import { AnswerKeyButton } from './AnswerKey';
 import { Fireworks } from './Fireworks';
-import { isMuted, musicOn, setMuted, sfx, startMusic, stopMusic, unlockAudio } from './sfx';
+import { duckMusic, isMuted, musicOn, setMuted, sfx, startMusic, stopMusic, unlockAudio } from './sfx';
 
 export default function HostRoute() {
   useHuntFonts(); useAppReady();
@@ -45,6 +45,7 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
   });
   const was = useRef(ph);
   useEffect(() => { if (was.current !== 'ended' && ph === 'ended') sfx.win(); was.current = ph; }, [ph]);
+  useEffect(() => { duckMusic(ph === 'ended'); return () => duckMusic(false); }, [ph]); // podium: music sits under the fanfare
   return (
     <div className="ch-hostroot" onPointerDown={unlockAudio}>
       <Backdrop lanterns={false} />
@@ -54,7 +55,7 @@ function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
             <div className="ttl">{ph !== 'ended' && <><h1 className="ch-gold">{p.title.en}</h1>{fr && p.title.fr && <h2>{p.title.fr}</h2>}</>}</div>
             {ph !== 'lobby' && ph !== 'ended' && <Controls host={host} />}
             <div className="ch-ctl">
-              <button type="button" className="ch-btn alt" aria-pressed={musicOn()} onClick={() => { unlockAudio(); if (musicOn()) stopMusic(); else startMusic(); force((n) => n + 1); }}><Music size={20} /><B en="Music" fr="Musique" /></button>
+              <button type="button" className="ch-btn alt" aria-pressed={musicOn()} onClick={() => { unlockAudio(); if (musicOn()) stopMusic(); else startMusic(p.theme); force((n) => n + 1); }}><Music size={20} /><B en="Music" fr="Musique" /></button>
               <button type="button" className="ch-btn alt" aria-label="Sound · Son" aria-pressed={!isMuted()} onClick={() => { setMuted(!isMuted()); force((n) => n + 1); }}>{isMuted() ? <VolumeX size={22} /> : <Volume2 size={22} />}</button>
               <AnswerKeyButton pack={p} />
               <Link to={`/hunt/${slug}`} className="ch-btn alt"><B en="Exit" fr="Quitter" /></Link>

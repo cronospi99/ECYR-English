@@ -105,11 +105,12 @@ export class BingoHost {
     if (this.phase !== 'lobby') return;
     this.phase = 'live'; this.lastCallAt = Date.now(); this.bump();
   }
-  callNext(): string | null {
+  /** `forceId`: the Classic big screen picks the card itself (the spin lands on it); it must still be in the pool. */
+  callNext(forceId?: string): string | null {
     if (this.phase !== 'live') return null;
     const pool = this.pool;
     if (!pool.length) return null;
-    const it = shuffle(pool)[0]!;
+    const it = (forceId ? pool.find((i) => i.id === forceId) : undefined) ?? shuffle(pool)[0]!;
     this.called.push(it.id); this.current = it.id; this.calledAt = Date.now(); this.lastCallAt = this.calledAt;
     this.revealed = this.set.showNow || (this.pack.theme === 'diwali' && this.set.mode === 'word');
     this.onCall?.(it.id);
