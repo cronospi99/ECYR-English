@@ -5,34 +5,42 @@ import { extrasOf, loadPack } from '@/lib/clueHunt/packs';
 import type { HuntPack } from '@/lib/clueHunt/types';
 import { B, BiText, Backdrop, useAppReady, useHuntFonts } from './ui';
 import { img } from './art';
+import { HeroMark, Shell, ThemeIcon, useFr, useTheme } from './themes';
 
 /* Teacher hub: pick the mode, support links (teacher-only ones too) and what is still pending confirmation. */
 export default function HuntHub() {
+  const { pack: slug0 = '' } = useParams();
+  const [pk, setPk] = useState<HuntPack | null | undefined>(undefined);
+  useEffect(() => { let on = true; void loadPack(slug0).then((p) => on && setPk(p)); return () => { on = false; }; }, [slug0]);
+  return <Shell pack={pk} className="scroll"><HubInner /></Shell>;
+}
+function HubInner() {
+  const theme = useTheme(), fr = useFr();
   useHuntFonts(); useAppReady();
   const { pack: slug = '' } = useParams();
   const [pack, setPack] = useState<HuntPack | null | undefined>(undefined);
   const [showPend, setShowPend] = useState(false);
   useEffect(() => { let on = true; void loadPack(slug).then((p) => on && setPack(p)); return () => { on = false; }; }, [slug]);
-  if (pack === null) return <div className="ch"><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></div>;
-  if (!pack) return <div className="ch"><Backdrop /></div>;
+  if (pack === null) return <><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></>;
+  if (!pack) return <Backdrop />;
   const ex = extrasOf(slug);
   const pendingCards = pack.checkpoints.flatMap((cp) => cp.cards.filter((c) => c.needsConfirmation || !c.enabled).map((c) => ({ cp, c })));
   const active = pack.checkpoints.reduce((n, cp) => n + cp.cards.filter((c) => c.enabled).length, 0);
   return (
-    <div className="ch scroll">
+    <>
       <Backdrop />
       <main className="ch-page" style={{ maxWidth: 1100 }}>
-        <div className="ch-top"><Link to="/games" className="ch-btn alt sm" aria-label="Back to games · Retour aux jeux"><ArrowLeft size={18} /><B en="Games" fr="Jeux" /></Link></div>
+        <div className="ch-top"><Link to="/events" className="ch-btn alt sm" aria-label={fr ? 'Back to events · Retour aux événements' : 'Back to events'}><ArrowLeft size={18} /><B en="Events" fr="Événements" /></Link></div>
         <div className="ch-hero" style={{ paddingTop: 8 }}>
-          <img className="orn" src={img('x_lotusorn')} alt="" />
+          <HeroMark />
           <h1 className="ch-gold">{pack.title.en}</h1>
-          <h2>{pack.title.fr}</h2>
+          {pack.title.fr && fr && <h2>{pack.title.fr}</h2>}
           <p style={{ maxWidth: '60ch' }}><BiText v={pack.subtitle} stack /></p>
         </div>
         <h2 className="ch-h" style={{ fontSize: 24 }}><B en="Choose a mode" fr="Choisissez un mode" /></h2>
         <div className="ch-hub">
           <Link to={`/hunt/${slug}/host`} className="ch-panel ch-mode">
-            <img src={img('diya')} alt="" />
+            {theme === 'diwali' ? <img src={img('diya')} alt="" /> : <span className="ch-modeico"><ThemeIcon name={theme === 'short-circuit' ? 'node-led' : 'chat-bubble'} theme={theme} size={96} /></span>}
             <h3><B stack en="Treasure & Clue Hunt (QR)" fr="Chasse au trésor et énigmes (QR)" /></h3>
             <p><B stack en={`Teams join from their phones with a QR code. ${active} ${active === 1 ? 'card' : 'cards'} in ${pack.checkpoints.length} ${pack.checkpoints.length === 1 ? 'checkpoint' : 'checkpoints'}, live scoreboard on the big screen.`} fr={`Les équipes rejoignent depuis leur téléphone avec un QR code. ${active} cartes dans ${pack.checkpoints.length} étapes, tableau en direct sur grand écran.`} /></p>
             <span className="ch-btn"><B en="Open the host screen" fr="Ouvrir l’écran de l’animateur" /></span>
@@ -56,7 +64,7 @@ export default function HuntHub() {
             <ul style={{ paddingLeft: 18, margin: '10px 0 0' }}>
               {pack.supportLinks.map((l) => (
                 <li key={l.url} style={{ margin: '8px 0' }}>
-                  <a href={l.url} target="_blank" rel="noreferrer">{l.label.en}</a><br /><em className="ch-fr" style={{ fontSize: 14 }}>{l.label.fr}</em>
+                  <a href={l.url} target="_blank" rel="noreferrer">{l.label.en}</a>{fr && l.label.fr && <><br /><em className="ch-fr" style={{ fontSize: 14 }}>{l.label.fr}</em></>}
                   {l.teacherOnly && <span className="ch-chip" style={{ marginLeft: 8, fontSize: 12, padding: '2px 10px' }}><B en="Teacher only" fr="Enseignants" /></span>}
                 </li>
               ))}
@@ -83,7 +91,7 @@ export default function HuntHub() {
           </section>
         </div>
       </main>
-    </div>
+    </>
   );
 }
 

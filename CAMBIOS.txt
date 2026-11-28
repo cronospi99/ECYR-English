@@ -2045,3 +2045,20 @@ Contenido C2 ×3
   para manejarlo en la pantalla grande; vuelve al hub.
 - Validación de respuestas en un solo lugar con pruebas: npm run test:hunt.
 - Plan para futuras actividades del mismo estilo: docs/plan-clue-hunts.md.
+
+== Bingo & Clue Hunt: menú nuevo, historias por nivel y bingo por QR anti-trampa ==
+- Nueva entrada en Juegos en vivo: "Bingo & Clue Hunt" (/events), con menú animado estilo caricatura de los años 30
+  (mascota Bola Bo, bombo girando, bolas que rebotan, grano de película, música ragtime opcional) y filtro A1–C2.
+- Clue Hunt (QR) ahora admite cualquier actividad con su nivel, idioma y estilo propio:
+  · The Cellphone Case (B1, +16): 16 preguntas de respuesta corta (una palabra o frase) en 4 partes de la historia.
+  · Short Circuit (B2): 16 preguntas de opción múltiple y verdadero/falso, un solo intento, pista 50/50.
+  · Diwali Treasure & Clue Hunt (A2, EN/FR) sigue igual, como una opción más.
+  El texto de cada parte se lee en el móvil al desbloquearla (se puede apagar). Al entrar con el código, el móvil
+  toma el estilo de la actividad (circuitos para Short Circuit, chat de móvil para The Cellphone Case).
+- Bingo por QR (sin material impreso): cada alumno recibe en su móvil un cartón aleatorio de 12 casillas (o 9/6).
+  El profe va sacando pistas en la pantalla grande; el alumno solo puede marcar lo que ya salió: si toca algo que no
+  ha salido se rechaza y el profe ve su contador de marcas falsas. El BINGO lo comprueba el sistema; podio de 3.
+  · Royal Family Bingo (A2): 30 miembros con los retratos del árbol del profe y pistas de parentesco
+    ("Prince William's wife", "The Queen's uncle"…).
+  · Diwali Bingo (A2, EN/FR): las 19 palabras del bingo, modo palabra o definición. El bingo clásico de pantalla
+    grande sigue disponible.

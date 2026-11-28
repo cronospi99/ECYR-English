@@ -5,9 +5,9 @@ import { relayConfigured } from '@/lib/relay';
 import { loadPack } from '@/lib/clueHunt/packs';
 import type { HuntPack } from '@/lib/clueHunt/types';
 import { JoinQr } from '@/components/ui/JoinQr';
-import { B, BiText, N, pn, Backdrop, Diya, Stage, Toggle, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
+import { B, BiText, N, pn, Backdrop, Stage, Toggle, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
 import { HuntHost, MAX_TEAMS, type FeedItem, type PubTeam } from './live';
-import { emblemOf, ICON_IMG, img } from './art';
+import { THEMES, CpIcon, Emb, Meter, Shell, useFr, useTheme } from './themes';
 import { downloadQrPng, downloadQrSvg, envBase, joinUrl, publicBase, setPublicBase, shortUrl } from './url';
 import { Fireworks } from './Fireworks';
 import { isMuted, musicOn, setMuted, sfx, startMusic, stopMusic, unlockAudio } from './sfx';
@@ -25,31 +25,32 @@ export default function HostRoute() {
     if (import.meta.env.DEV) (window as unknown as { __hh: unknown }).__hh = h;
     return () => { h.close(); stopMusic(); };
   }, [pack, slug]);
-  if (pack === null) return <div className="ch"><div className="ch-wait" style={{ paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></div>;
-  if (pack && !relayConfigured()) return <div className="ch"><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '28vh' }}><div className="big"><B stack en="The live server is not configured." fr="Le serveur en direct n’est pas configuré." /></div><p style={{ color: 'var(--muted)' }}><B stack en="Set VITE_RELAY_URL, or use the Bingo mode." fr="Définissez VITE_RELAY_URL, ou utilisez le mode Bingo." /></p><Link className="ch-btn" to={`/hunt/${slug}`}><B en="Back" fr="Retour" /></Link></div></div>;
-  if (!pack || !host) return <div className="ch"><Backdrop /></div>;
-  return <HostScreen host={host} slug={slug} />;
+  if (pack === null) return <Shell><div className="ch-wait" style={{ paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></Shell>;
+  if (pack && !relayConfigured()) return <Shell pack={pack}><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '28vh' }}><div className="big"><B stack en="The live server is not configured." fr="Le serveur en direct n’est pas configuré." /></div><p style={{ color: 'var(--muted)' }}><B stack en="Set VITE_RELAY_URL, or use the Bingo mode." fr="Définissez VITE_RELAY_URL, ou utilisez le mode Bingo." /></p><Link className="ch-btn" to={`/hunt/${slug}`}><B en="Back" fr="Retour" /></Link></div></Shell>;
+  if (!pack || !host) return <Shell pack={pack}><Backdrop /></Shell>;
+  return <Shell pack={pack}><HostScreen host={host} slug={slug} /></Shell>;
 }
 
 function HostScreen({ host, slug }: { host: HuntHost; slug: string }) {
   useLive(host); useTick(250);
+  const fr = useFr();
   const [, force] = useState(0);
   const p = host.pack, ph = host.phase;
   const seen = useRef(host.feed.reduce((n, f) => Math.max(n, f.id), 0));
   // sounds for what the teams do
   useEffect(() => {
-    for (const f of host.feed) if (f.id > seen.current) { seen.current = f.id; if (f.kind === 'solve') sfx.ok(); else if (f.kind === 'diya') sfx.diya(); else if (f.kind === 'join') sfx.join(); else if (f.kind === 'unlock') sfx.unlock(); }
+    for (const f of host.feed) if (f.id > seen.current) { seen.current = f.id; if (f.kind === 'solve') sfx.ok(); else if (f.kind === 'miss') sfx.bad(); else if (f.kind === 'diya') sfx.diya(); else if (f.kind === 'join') sfx.join(); else if (f.kind === 'unlock') sfx.unlock(); }
   });
   const was = useRef(ph);
   useEffect(() => { if (was.current !== 'ended' && ph === 'ended') sfx.win(); was.current = ph; }, [ph]);
   const left = host.left();
   return (
-    <div className="ch" onPointerDown={unlockAudio}>
+    <div className="ch-hostroot" onPointerDown={unlockAudio}>
       <Backdrop lanterns={false} />
       <Stage>
         <div className="ch-host">
           <div className={`ch-hh ${ph === 'lobby' ? '' : 'compact'}`}>
-            <div className="ttl">{ph !== 'ended' && <><h1 className="ch-gold">{p.title.en}</h1><h2>{p.title.fr}</h2></>}</div>
+            <div className="ttl">{ph !== 'ended' && <><h1 className="ch-gold">{p.title.en}</h1>{fr && p.title.fr && <h2>{p.title.fr}</h2>}</>}</div>
             {ph !== 'lobby' && ph !== 'ended' && <div className={`ch-clock ${ph === 'live' && left < 60000 ? 'low' : ''}`} aria-live="off">{fmtTime(left)}{ph === 'paused' && <div style={{ fontSize: 22 }} className="ch-pulse"><B en="Paused" fr="En pause" /></div>}</div>}
             {ph !== 'lobby' && ph !== 'ended' && <Controls host={host} />}
             <div className="ch-ctl">
@@ -100,7 +101,7 @@ function Lobby({ host, slug }: { host: HuntHost; slug: string }) {
         <div className="ch-teams" style={many ? { gridTemplateColumns: 'repeat(3,1fr)' } : undefined}>
           {teams.map((t) => (
             <div key={t.peer} className={`ch-team ${t.online ? '' : 'off'}`} style={many ? { height: 46, fontSize: 20 } : undefined}>
-              <img className="ch-emb" src={img(emblemOf(t.emb).img)} alt={emblemOf(t.emb).name.en} style={many ? { width: 32, height: 32 } : undefined} />
+              <Emb id={t.emb} style={many ? { width: 32, height: 32 } : undefined} />
               <span className="nm">{t.name}</span>
               <button type="button" className="x" onClick={() => host.kick(t.peer)} aria-label={`Remove ${t.name} · Retirer ${t.name}`}>✕</button>
             </div>
@@ -110,6 +111,7 @@ function Lobby({ host, slug }: { host: HuntHost; slug: string }) {
       <div className="ch-panel ch-set">
         <div className="ch-h"><B en="Settings" fr="Réglages" /></div>
         <Toggle on={set.codes} onChange={(v) => host.configure({ codes: v })} en="Checkpoint secret words" fr="Mots secrets des étapes" />
+        <Toggle on={set.showText} onChange={(v) => host.configure({ showText: v })} en="Show the text on phones" fr="Afficher le texte sur les téléphones" disabled={!host.pack.checkpoints.some((c) => c.passage?.en)} />
         <Toggle on={set.drafts} onChange={(v) => host.configure({ drafts: v })} en={`Include draft ${pn(drafts, ['card', 'cards'], ['carte', 'cartes']).en} (${drafts})`} fr={`Inclure ${drafts > 1 ? 'les cartes brouillon' : 'la carte brouillon'} (${drafts})`} disabled={!drafts} />
         <div className="ch-step" role="group" aria-label="Minutes · Minutes">
           <span style={{ flex: 1 }}><B stack en="Countdown (minutes)" fr="Compte à rebours (minutes)" /></span>
@@ -128,15 +130,16 @@ function Lobby({ host, slug }: { host: HuntHost; slug: string }) {
   );
 }
 
-const feedText = (f: FeedItem) => {
+const feedText = (f: FeedItem, th: (typeof THEMES)[keyof typeof THEMES]) => {
   const c = f.card;
   switch (f.kind) {
-    case 'join': return { en: `${f.team} joined`, fr: `${f.team} a rejoint`, mark: '🪔' };
-    case 'unlock': return { en: `${f.team} opened “${c?.en}”`, fr: `${f.team} a ouvert « ${c?.fr} »`, mark: '🔓' };
-    case 'solve': return { en: `${f.team} solved ${c?.en} ✨`, fr: `${f.team} a résolu ${c?.fr} ✨`, mark: '✨' };
-    case 'diya': return { en: `${f.team} lit a diya: ${c?.en}`, fr: `${f.team} a allumé un diya : ${c?.fr}`, mark: '🪔' };
-    case 'hint': return { en: `${f.team} used a hint on ${c?.en}`, fr: `${f.team} a pris un indice : ${c?.fr}`, mark: '💡' };
-    default: return { en: `${f.team} left`, fr: `${f.team} est partie`, mark: '' };
+    case 'join': return { en: `${f.team} joined`, fr: `${f.team} a rejoint` };
+    case 'unlock': return { en: `${f.team} opened “${c?.en}”`, fr: `${f.team} a ouvert « ${c?.fr} »` };
+    case 'solve': return { en: `${f.team} solved ${c?.en} ✨`, fr: `${f.team} a résolu ${c?.fr} ✨` };
+    case 'miss': return { en: `${f.team} missed ${c?.en}`, fr: `${f.team} a raté ${c?.fr}` };
+    case 'diya': return { en: `${f.team} ${th.feedLit.en}: ${c?.en}`, fr: `${f.team} ${th.feedLit.fr} : ${c?.fr}` };
+    case 'hint': return { en: `${f.team} used a hint on ${c?.en}`, fr: `${f.team} a pris un indice : ${c?.fr}` };
+    default: return { en: `${f.team} left`, fr: `${f.team} est partie` };
   }
 };
 
@@ -144,34 +147,35 @@ function Live({ host }: { host: HuntHost }) {
   const rank = host.ranking(), p = host.pack, total = host.totalCards();
   const n = rank.length, cols = n <= 10 ? 1 : n <= 20 ? 2 : 3, rows = Math.max(1, Math.ceil(n / cols)), dense = n > 6;
   const feed = host.feed.slice(-7);
+  const th = THEMES[useTheme()], fr = useFr();
   return (
     <div className="ch-main ch-live">
       <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-        <div className="ch-cpleg">{p.checkpoints.map((cp) => <span key={cp.id} className="ch-chip"><img className="ch-emb" src={img(ICON_IMG[cp.icon])} alt="" />{cp.title.en}<em className="ch-fr"> · {cp.title.fr}</em></span>)}</div>
+        <div className="ch-cpleg">{p.checkpoints.map((cp, i) => <span key={cp.id} className="ch-chip"><CpIcon icon={cp.icon} index={i} size={30} />{cp.title.en}{fr && cp.title.fr && <em className="ch-fr"> · {cp.title.fr}</em>}</span>)}</div>
         {!n && <div className="ch-panel" style={{ margin: 'auto', fontSize: 30 }}><B stack en="No teams yet" fr="Aucune équipe" /></div>}
         <div className={`ch-board ${dense ? 'dense' : ''}`} style={{ ['--rows' as string]: rows, flex: 1 }}>
-          {rank.map((t, i) => <Row key={t.peer} t={t} i={i} total={total} />)}
+          {rank.map((t, i) => <Row key={t.peer} t={t} i={i} total={total} choice={p.checkpoints.some((cp) => cp.cards.some((c) => c.kind === 'mc' || c.kind === 'tf'))} />)}
         </div>
       </div>
       <div className="ch-panel" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         <div className="ch-h" style={{ fontSize: 30 }}><B en="Live feed" fr="En direct" /></div>
         <div className="ch-feed" aria-live="polite">
-          {feed.map((f) => { const x = feedText(f); return <div key={f.id} className={`it ${f.kind}`}><img className="ch-emb" src={img(emblemOf(f.emb).img)} alt="" /><span>{x.en}<em className="ch-fr">{x.fr}</em></span></div>; })}
+          {feed.map((f) => { const x = feedText(f, th); return <div key={f.id} className={`it ${f.kind}`}><Emb id={f.emb} /><span>{x.en}{fr && <em className="ch-fr">{x.fr}</em>}</span></div>; })}
         </div>
       </div>
     </div>
   );
 }
 
-function Row({ t, i, total }: { t: PubTeam; i: number; total: number }) {
+function Row({ t, i, total, choice }: { t: PubTeam; i: number; total: number; choice: boolean }) {
   return (
     <div className={`ch-row ${i === 0 && t.score > 0 ? 'first' : ''}`} style={t.online ? undefined : { opacity: 0.6 }}>
       <div className="rk">{i + 1}</div>
-      <div className="nm"><img className="ch-emb" src={img(emblemOf(t.emb).img)} alt="" /><span>{t.name}</span></div>
+      <div className="nm"><Emb id={t.emb} /><span>{t.name}</span></div>
       <div className="sc">{t.score}<small><N n={t.hints} en={['hint', 'hints']} fr={['indice', 'indices']} /></small></div>
       <div className="meta">
-        <div className="dy" aria-label={`${t.cps.filter(Boolean).length}/${t.cps.length}`}>{t.cps.map((on, k) => <Diya key={k} lit={on} size={44} />)}</div>
-        <div className="cd"><div className="ch-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={t.solved}><b style={{ width: `${total ? (t.solved / total) * 100 : 0}%` }} /></div>{t.solved}/{total}</div>
+        <div className="dy" aria-label={`${t.cps.filter(Boolean).length}/${t.cps.length}`}>{t.cps.map((on, k) => <Meter key={k} lit={on} size={44} />)}</div>
+        <div className="cd"><div className="ch-prog" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={t.solved}><b style={{ width: `${total ? (t.solved / total) * 100 : 0}%` }} /></div>{t.solved}/{total}{choice && <span className="ch-score"><span className="ok">✓ {t.hits}</span><span className="no">✗ {t.misses}</span></span>}</div>
       </div>
     </div>
   );
@@ -179,17 +183,18 @@ function Row({ t, i, total }: { t: PubTeam; i: number; total: number }) {
 
 function End({ host, slug }: { host: HuntHost; slug: string }) {
   const rank = host.ranking(), top = rank.slice(0, 3), rest = rank.slice(3), cps = host.pack.checkpoints;
+  const th = THEMES[useTheme()], fr = useFr();
   const order = [top[1], top[0], top[2]].map((t, i) => (t ? { t, place: [2, 1, 3][i]! } : null)).filter(Boolean) as { t: PubTeam; place: number }[];
   return (
     <div className="ch-end">
-      <Fireworks />
-      <h1 className="ch-gold" style={{ font: '800 84px/1 Fraunces,serif', margin: '-90px 0 0', position: 'relative', zIndex: 2, textAlign: 'center' }}>Light up the celebration<em style={{ display: 'block', fontSize: 46, fontWeight: 600, color: '#ffd6ec', WebkitTextFillColor: '#ffd6ec', marginTop: 6 }}>Allumons la fête</em></h1>
-      <div style={{ display: 'flex', gap: 22, margin: '18px 0 0', position: 'relative', zIndex: 2 }}>{cps.map((cp) => <div key={cp.id} style={{ textAlign: 'center' }}><Diya lit size={96} /></div>)}</div>
+      <Fireworks theme={useTheme()} />
+      <h1 className="ch-gold ch-endtitle">{th.endTitle.en}{fr && <em>{th.endTitle.fr}</em>}</h1>
+      <div style={{ display: 'flex', gap: 22, margin: '18px 0 0', position: 'relative', zIndex: 2 }}>{cps.map((cp) => <div key={cp.id} style={{ textAlign: 'center' }}><Meter lit size={96} /></div>)}</div>
       <div className="ch-podium">
         {order.map(({ t, place }) => (
           <div key={t.peer} className={`ch-pod p${place}`}>
             <div className="pl">{place}</div>
-            <img className="ch-emb" src={img(emblemOf(t.emb).img)} alt="" />
+            <Emb id={t.emb} />
             <div className="nm">{t.name}</div>
             <div className="sc">{t.score}</div>
             <div style={{ fontSize: 22, color: 'var(--muted)' }}>{t.solved}/{host.totalCards()} <N n={host.totalCards()} bare en={['card', 'cards']} fr={['carte', 'cartes']} /> · <N n={t.hints} en={['hint', 'hints']} fr={['indice', 'indices']} /></div>
@@ -197,7 +202,7 @@ function End({ host, slug }: { host: HuntHost; slug: string }) {
         ))}
         {!order.length && <div className="ch-panel" style={{ fontSize: 34 }}><B stack en="No teams played" fr="Aucune équipe n’a joué" /></div>}
       </div>
-      {rest.length > 0 && <div className="ch-rest">{rest.slice(0, 14).map((t, i) => <span key={t.peer} className="ch-chip"><b>{i + 4}</b><img className="ch-emb" src={img(emblemOf(t.emb).img)} alt="" />{t.name} · {t.score}</span>)}</div>}
+      {rest.length > 0 && <div className="ch-rest">{rest.slice(0, 14).map((t, i) => <span key={t.peer} className="ch-chip"><b>{i + 4}</b><Emb id={t.emb} />{t.name} · {t.score}</span>)}</div>}
       <div className="ch-ctl" style={{ position: 'absolute', bottom: 0, right: 0, zIndex: 3 }}>
         <button type="button" className="ch-btn" onClick={() => { HuntHost.forget(slug); location.reload(); }}><B en="New hunt" fr="Nouvelle chasse" /></button>
         <Link to={`/hunt/${slug}`} className="ch-btn alt"><B en="Back to hub" fr="Retour" /></Link>

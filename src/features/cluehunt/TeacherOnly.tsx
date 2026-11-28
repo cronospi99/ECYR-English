@@ -11,10 +11,10 @@ export function TeacherOnly({ children }: { children: ReactNode }) {
   const profile = useAuth((s) => s.profile);
   const [waited, setWaited] = useState(false);
   useEffect(() => { const t = setTimeout(() => setWaited(true), 5000); return () => clearTimeout(t); }, []);
-  if (!ready || (session && !profile && !waited)) return <div className="ch"><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '30vh' }}>…</div></div>;
+  if (!ready || (session && !profile && !waited)) return <div className="ch" data-theme="diwali"><Backdrop /><div className="ch-wait" style={{ position: 'relative', paddingTop: '30vh' }}>…</div></div>;
   if (profile?.role === 'teacher') return <>{children}</>;
   return (
-    <div className="ch scroll">
+    <div className="ch scroll" data-theme="diwali">
       <Backdrop />
       <div className="ch-page" style={{ textAlign: 'center', paddingTop: '16vh' }}>
         <div style={{ fontSize: 56 }} aria-hidden>🔒</div>

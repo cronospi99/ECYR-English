@@ -67,7 +67,7 @@ export function match(card: MatchCard, raw: string): MatchResult {
   if (!base) return 'no';
   const text = fuzzyFix(base, card.fuzzy ?? []);
   for (const s of card.reject ?? []) if (rx(s)?.test(text) || rx(s)?.test(base)) return 'no';
-  if (card.accept.some((s) => !!rx(s)?.test(text))) return 'ok';
+  if ((card.accept ?? []).some((s) => !!rx(s)?.test(text))) return 'ok';
   if ((card.nudge ?? []).some((s) => !!rx(s)?.test(text) || !!rx(s)?.test(base))) return 'nudge';
   return 'no';
 }
