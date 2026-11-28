@@ -49,7 +49,7 @@ export const THEMES: Record<ThemeId, ThemeCfg> = {
 };
 
 /* ------------------------------------------------------------------ context: theme + language */
-interface Ctx { theme: ThemeId; fr: boolean }
+interface Ctx { theme: ThemeId; fr: boolean; neutral?: boolean }
 const HuntCtx = createContext<Ctx>({ theme: 'diwali', fr: true });
 export const useTheme = () => useContext(HuntCtx).theme;
 export const useFr = () => useContext(HuntCtx).fr;
@@ -69,9 +69,9 @@ function useThemeFonts(theme: ThemeId) {
 }
 
 /** Root of every hunt screen: `.ch` + data-theme + language context. `pack` unknown yet -> diwali / bilingual. */
-export function Shell({ pack, className = '', unknownFr = true, children, style }: { pack?: HuntPack | null; className?: string; unknownFr?: boolean; children: ReactNode; style?: React.CSSProperties }) {
+export function Shell({ pack, className = '', unknownFr = true, neutral, children, style }: { pack?: HuntPack | null; className?: string; unknownFr?: boolean; neutral?: boolean; children: ReactNode; style?: React.CSSProperties }) {
   const theme = themeOf(pack);
-  const fr = pack ? usesFr(pack) : unknownFr;
+  const fr = neutral ? false : pack ? usesFr(pack) : unknownFr;
   useThemeFonts(theme);
   const [mode, setMode] = useState<'' | 'light' | 'dark'>(() => { try { const m = localStorage.getItem('hunt:mode'); return m === 'light' || m === 'dark' ? m : ''; } catch { return ''; } });
   const flip = () => {
@@ -79,8 +79,8 @@ export function Shell({ pack, className = '', unknownFr = true, children, style 
     const n = dark ? 'light' : 'dark'; setMode(n); try { localStorage.setItem('hunt:mode', n); } catch { /* ignore */ }
   };
   return (
-    <HuntCtx.Provider value={{ theme, fr }}>
-      <div className={`ch ${className}`} data-theme={theme} data-mode={theme === 'cellphone-case' && mode ? mode : undefined} style={style}>
+    <HuntCtx.Provider value={{ theme, fr, neutral }}>
+      <div className={`ch ${className}`} data-theme={neutral ? 'neutral' : theme} data-mode={theme === 'cellphone-case' && mode ? mode : undefined} style={style}>
         {children}
         {theme === 'cellphone-case' && <button type="button" className="ch-modebtn" onClick={flip} aria-label={fr ? 'Light / dark mode · Mode clair / sombre' : 'Light / dark mode'}>◐</button>}
       </div>
@@ -178,6 +178,7 @@ export function HeroMark({ size = 64 }: { size?: number }) {
 const BOKEH = Array.from({ length: 16 }, (_, i) => ({ l: (i * 37 + 7) % 100, s: 10 + ((i * 13) % 26), d: 9 + ((i * 7) % 11), de: -((i * 5) % 14) }));
 export function Backdrop({ lanterns = true }: { lanterns?: boolean }) {
   const theme = useTheme();
+  if (useContext(HuntCtx).neutral) return null;
   if (theme === 'short-circuit') {
     return (
       <div className="ch-pcb" aria-hidden>

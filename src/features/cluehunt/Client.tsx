@@ -3,11 +3,11 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { makeId } from '@/lib/relay';
 import { loadPack, packSlugs } from '@/lib/clueHunt/packs';
 import type { HuntCard, HuntCheckpoint, HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
-import { allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, isUnlocked, lastSolveAt, missCount, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
+import { usesFr, allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, isUnlocked, lastSolveAt, missCount, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
 import { B, BiText, N, Backdrop, fmtElapsed, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
-import { EMBLEMS, img, shortLabel } from './art';
+import { EMBLEMS, shortLabel } from './art';
 import { THEMES, CpIcon, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
-import { HuntClient, cleanName } from './live';
+import { HuntClient, cleanName, probeRoom } from './live';
 import { sfx, unlockAudio } from './sfx';
 
 const ls = {
@@ -18,50 +18,92 @@ const savedName = () => ls.get('hunt:name');
 const savedEmb = () => { const e = ls.get('hunt:emb'); return EMBLEMS.some((x) => x.id === e) ? e : 'diya'; };
 
 /* ------------------------------------------------------------------ join */
+type Probe = { code: string; state: 'wait' | 'err' | 'ok'; pack?: HuntPack };
 export function HuntJoin() {
   useHuntFonts(); useAppReady();
   const { code: param } = useParams();
   const nav = useNavigate();
   const [code, setCode] = useState((param ?? '').toUpperCase());
+  const [probe, setProbe] = useState<Probe | null>(() => (/^[A-Z0-9]{4,8}$/.test((param ?? '').toUpperCase()) ? { code: (param ?? '').toUpperCase(), state: 'wait' } : null));
   const [name, setName] = useState(savedName());
   const [emb, setEmb] = useState(savedEmb());
-  const ok = /^[A-Z0-9]{4,8}$/.test(code) && cleanName(name).length >= 2;
-  const go = () => { if (!ok) return; unlockAudio(); ls.set('hunt:name', cleanName(name)); ls.set('hunt:emb', emb); nav(`/hunt/play/${code}`); };
-  const slugs = packSlugs();
+  const [list, setList] = useState<{ slug: string; title: string; level: string }[]>([]);
+  useEffect(() => {
+    let on = true;
+    void Promise.all(packSlugs().map((s) => loadPack(s).then((p) => (p ? { slug: s, title: p.title.en, level: p.level ?? 'A2' } : null)))).then((r) => on && setList(r.filter((x): x is { slug: string; title: string; level: string } => !!x)));
+    return () => { on = false; };
+  }, []);
+  const waitCode = probe?.state === 'wait' ? probe.code : '';
+  useEffect(() => {
+    if (!waitCode) return;
+    return probeRoom(waitCode, (slug) => {
+      if (!slug) { setProbe({ code: waitCode, state: 'err' }); return; }
+      void loadPack(slug).then((p) => setProbe(p ? { code: waitCode, state: 'ok', pack: p } : { code: waitCode, state: 'err' }));
+    });
+  }, [waitCode]);
+  const codeOk = /^[A-Z0-9]{4,8}$/.test(code);
+  const nameOk = cleanName(name).length >= 2;
+  const go = () => { if (!nameOk || !probe) return; unlockAudio(); ls.set('hunt:name', cleanName(name)); ls.set('hunt:emb', emb); nav(`/hunt/play/${probe.code}`); };
+
+  if (probe?.state === 'ok' && probe.pack) {
+    const pk = probe.pack, diwali = pk.theme === 'diwali' || !pk.theme, fr = usesFr(pk);
+    return (
+      <Shell pack={pk} className="scroll">
+        <Backdrop />
+        <main className="ch-page">
+          <div className="ch-hero">
+            <HeroMark />
+            <h1 className="ch-gold">{pk.title.en}</h1>
+            {fr && pk.title.fr && <h2>{pk.title.fr}</h2>}
+            <p style={{ margin: '8px auto 0' }}><B en={`Room ${probe.code}`} fr={`Salle ${probe.code}`} /></p>
+          </div>
+          <form className="ch-panel" onSubmit={(e) => { e.preventDefault(); go(); }} style={{ display: 'grid', gap: 14 }}>
+            <div>
+              <label className="ch-lbl" htmlFor="h-name"><B en="Team name" fr="Nom de l’équipe" /></label>
+              <input id="h-name" className="ch-in" value={name} onChange={(e) => setName(e.target.value.slice(0, 18))} placeholder={diwali ? 'Team Lotus' : 'Team Spark'} autoComplete="off" autoFocus />
+            </div>
+            <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+              <legend className="ch-lbl"><B en="Team emblem" fr="Emblème de l’équipe" /></legend>
+              <div className="ch-emgrid">
+                {EMBLEMS.map((e) => (
+                  <button key={e.id} type="button" className="ch-em" aria-pressed={emb === e.id} aria-label={diwali ? e.name.en : `Emblem ${EMBLEMS.indexOf(e) + 1}`} onClick={() => setEmb(e.id)}>
+                    <Emb id={e.id} className="ch-emb ch-embpick" />{diwali && <span>{e.name.en}{fr && <em className="ch-fr" style={{ display: 'block' }}>{e.name.fr}</em>}</span>}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+            <button type="submit" className="ch-btn" style={{ minHeight: 60, fontSize: 22 }} disabled={!nameOk}><B en="Join" fr="Rejoindre" /></button>
+            <button type="button" className="ch-link" onClick={() => setProbe(null)}><B en="Use a different code" fr="Utiliser un autre code" /></button>
+          </form>
+        </main>
+      </Shell>
+    );
+  }
   return (
-    <Shell className="scroll">
-      <Backdrop />
+    <Shell neutral className="scroll">
       <main className="ch-page">
         <div className="ch-hero">
-          <HeroMark />
-          <h1 className="ch-gold">Diwali Treasure &amp; Clue Hunt</h1>
-          <h2>Chasse au Trésor et Énigmes</h2>
+          <h1>Join a game</h1>
+          <p>Type the room code shown on the big screen.</p>
         </div>
-        <form className="ch-panel" onSubmit={(e) => { e.preventDefault(); go(); }} style={{ display: 'grid', gap: 14 }}>
+        <form className="ch-panel" onSubmit={(e) => { e.preventDefault(); if (codeOk) setProbe({ code, state: 'wait' }); }} style={{ display: 'grid', gap: 14 }}>
           <div>
-            <label className="ch-lbl" htmlFor="h-code"><B en="Room code" fr="Code de la salle" /></label>
-            <input id="h-code" className="ch-in" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))} placeholder="ABCD" autoCapitalize="characters" autoComplete="off" inputMode="text" style={{ textAlign: 'center', letterSpacing: '.2em', fontSize: 30, fontWeight: 800, minHeight: 64 }} />
+            <label className="ch-lbl" htmlFor="h-code">Room code</label>
+            <input id="h-code" className="ch-in" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8)); if (probe?.state === 'err') setProbe(null); }} placeholder="ABCD" autoCapitalize="characters" autoComplete="off" inputMode="text" autoFocus={!param} style={{ textAlign: 'center', letterSpacing: '.2em', fontSize: 30, fontWeight: 800, minHeight: 64 }} />
           </div>
-          <div>
-            <label className="ch-lbl" htmlFor="h-name"><B en="Team name" fr="Nom de l’équipe" /></label>
-            <input id="h-name" className="ch-in" value={name} onChange={(e) => setName(e.target.value.slice(0, 18))} placeholder="Team Lotus" autoComplete="off" autoFocus={!!param} />
-          </div>
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-            <legend className="ch-lbl"><B en="Team emblem" fr="Emblème de l’équipe" /></legend>
-            <div className="ch-emgrid">
-              {EMBLEMS.map((e) => (
-                <button key={e.id} type="button" className="ch-em" aria-pressed={emb === e.id} onClick={() => setEmb(e.id)}>
-                  <img src={img(e.img)} alt="" /><span>{e.name.en}<em className="ch-fr" style={{ display: 'block' }}>{e.name.fr}</em></span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <button type="submit" className="ch-btn" style={{ minHeight: 60, fontSize: 22 }} disabled={!ok}><B en="Join" fr="Rejoindre" /></button>
+          {probe?.state === 'wait' && <div role="status" className="ch-pulse" style={{ textAlign: 'center', fontWeight: 700 }}>Connecting to room {probe.code}…</div>}
+          {probe?.state === 'err' && <div role="alert" style={{ color: 'var(--bad)', fontWeight: 700 }}>No game found with code {probe.code}. Check the code on the big screen, or ask your teacher to start the game.</div>}
+          <button type="submit" className="ch-btn" style={{ minHeight: 60, fontSize: 22 }} disabled={!codeOk || probe?.state === 'wait'}>Continue</button>
         </form>
-        <div style={{ display: 'grid', gap: 10, marginTop: 18 }}>
-          {slugs.map((s) => <Link key={s} to={`/hunt/local/${s}`} className="ch-btn alt" onClick={unlockAudio}><B en="Play on this device" fr="Jouer sur cet appareil" /></Link>)}
-          <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 14, margin: 0 }}><B stack en="No room? Your progress stays on this phone." fr="Pas de salle ? Ta progression reste sur ce téléphone." /></p>
-        </div>
+        {list.length > 0 && (
+          <section style={{ marginTop: 22 }} aria-labelledby="hl">
+            <h2 id="hl" className="ch-h" style={{ fontSize: 20 }}>No room? Play on this device</h2>
+            <div style={{ display: 'grid', gap: 10, marginTop: 10 }}>
+              {list.map((p) => <Link key={p.slug} to={`/hunt/local/${p.slug}`} className="ch-btn alt ch-localbtn" onClick={unlockAudio}><span>{p.title}</span><b className="ch-lvl">{p.level}</b></Link>)}
+              <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 14, margin: 0 }}>Your progress stays on this phone.</p>
+            </div>
+          </section>
+        )}
       </main>
     </Shell>
   );
@@ -198,13 +240,14 @@ function Board({ pack, prog, opts, api }: { pack: HuntPack; prog: TeamProg; opts
   const first = pack.checkpoints.find((c) => isUnlocked(prog, c, opts) && !cpDone(prog, c, opts)) ?? pack.checkpoints[0];
   const [open, setOpen] = useState<string | null>(null);
   const cur = open ?? first?.id ?? null;
-  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false);
+  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false), [ttop, setTtop] = useState<number | undefined>();
   const [fx, setFx] = useState<{ kind: 'ok' | 'bad'; n: number } | null>(null);
   const tm = useRef(0);
   const say = useCallback<Say>((m, kind) => {
     if (kind && theme !== 'diwali') setFx({ kind, n: Date.now() });
     if (kind === 'bad' && theme === 'diwali') return;
     if (!m) return;
+    if (theme === 'cellphone-case') setTtop(Math.round((document.querySelector('.ch-bar')?.getBoundingClientRect().bottom ?? 0) + 8));
     setToast(m); setTbad(kind === 'bad'); window.clearTimeout(tm.current); tm.current = window.setTimeout(() => setToast(''), theme === 'cellphone-case' ? 3000 : 2600);
   }, [theme]);
   return (
@@ -213,7 +256,7 @@ function Board({ pack, prog, opts, api }: { pack: HuntPack; prog: TeamProg; opts
         <Checkpoint key={cp.id} cp={cp} index={i} pack={pack} prog={prog} opts={opts} api={api} open={cur === cp.id} onToggle={() => setOpen(cur === cp.id ? '' : cp.id)} say={say} />
       ))}
       <Fx fx={fx} />
-      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status">{toast}</div>}
+      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status" style={ttop ? { top: ttop } : undefined}>{toast}</div>}
     </>
   );
 }

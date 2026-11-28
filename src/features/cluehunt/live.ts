@@ -1,7 +1,7 @@
 /* Treasure & Clue Hunt — live mode over the shared relay (same shape as English Racers' live.ts).
    HuntHost (projector, authoritative) and HuntClient (phone, with instant local feedback by running the
    same pure rules from src/lib/clueHunt). Plain classes with subscribe(), no React. */
-import { Relay, makeCode, type Envelope, type NetStatus } from '@/lib/relay';
+import { Relay, makeCode, makeId, type Envelope, type NetStatus } from '@/lib/relay';
 import type { HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
 import { allCards, cleanProg, cpDone, emptyProg, findCard, hintCount, hitCount, lastSolveAt, missCount, normalizePack, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
 import { loadPack } from '@/lib/clueHunt/packs';
@@ -138,6 +138,7 @@ export class HuntHost {
         this.bump();
         break;
       }
+      case 'peek': this.relay.send({ k: 'pub', st: this.pub() }, peer); break; // join page: which pack is this room? (does not register a team)
       case 'need': this.relay.send({ k: 'pack', pack: this.pack }, peer); break;
       case 'code': {
         const t = this.teams.get(peer);
@@ -249,4 +250,17 @@ export class HuntClient {
       case 'full': this.status = 'full'; this.relay.close(); this.bump(); break;
     }
   }
+}
+
+/** Join page: connect to a room only to learn its pack slug (no team is created). cb(null) = no host answered. */
+export function probeRoom(code: string, cb: (slug: string | null) => void): () => void {
+  const relay = new Relay(code, 'q' + makeId(), 'player');
+  let done = false, retry: ReturnType<typeof setInterval> | undefined, to: ReturnType<typeof setTimeout> | undefined;
+  const finish = (v: string | null) => { if (done) return; done = true; clearInterval(retry); clearTimeout(to); relay.close(); cb(v); };
+  const offs = [
+    relay.on((e) => { const d = e.d as Wire; if (e.f.startsWith('host-') && d?.k === 'pub' && typeof (d.st as Pub | undefined)?.pack === 'string') finish((d.st as Pub).pack); }),
+    relay.onStatus((s) => { if (s === 'open') { relay.send({ k: 'peek' }, 'host'); clearInterval(retry); retry = setInterval(() => relay.send({ k: 'peek' }, 'host'), 1500); } }),
+  ];
+  to = setTimeout(() => finish(null), 7000);
+  return () => { offs.forEach((f) => f()); if (!done) { done = true; clearInterval(retry); clearTimeout(to); relay.close(); } };
 }
