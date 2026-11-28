@@ -167,3 +167,14 @@
   .ev-card, .ev-chip, .ev-btn { transition: none; }
   .ev-floor .b { transform: none; }
 }
+
+/* Bingo cards with two host modes */
+.ev-card.two:hover { transform: translateY(-3px); }
+.ev-modes { margin-top: auto; display: grid; gap: 8px; }
+.ev-mode { min-height: 56px; border: 5px solid var(--ink); border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 12px; text-decoration: none; font: 400 21px/1.1 'Chango', Impact, sans-serif; box-shadow: 0 4px 0 var(--ink); transition: transform .12s, filter .12s; text-align: center; }
+.ev-mode small { font: 500 13px/1.1 'Fredoka', sans-serif; opacity: .85; }
+.ev-mode.phones { background: var(--red); color: var(--glove); }
+.ev-mode.classic { background: var(--blue-d); color: var(--glove); }
+.ev-mode:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.ev-mode:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.ev-mode:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }

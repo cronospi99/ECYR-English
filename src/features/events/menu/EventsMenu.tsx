@@ -49,6 +49,22 @@ function FilmFx({ onFlicker }: { onFlicker: (on: boolean) => void }) {
 const Lupa = () => <svg viewBox="0 0 48 48" width="100%" height="100%" aria-hidden><circle cx="20" cy="20" r="13" fill="#FBF6E6" stroke="#14100C" strokeWidth="5" /><path d="M30,30 L43,43" stroke="#14100C" strokeWidth="8" strokeLinecap="round" /><path d="M13,16 a8,8 0 0 1 7,-5" stroke="#5B7C99" strokeWidth="3" fill="none" strokeLinecap="round" /></svg>;
 const Wavy = () => <svg className="ev-wavy" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden><path d="M0,7 Q25,-3 50,7 T100,7 T150,7 T200,7 T250,7 T300,7 T350,7 T400,7" fill="none" stroke="#14100C" strokeWidth="4" strokeLinecap="round" /></svg>;
 
+function BingoCard({ ev, go }: { ev: EventItem; go: (to: string) => void }) {
+  const fr = ev.lang.includes('FR');
+  return (
+    <div className={`ev-card ${ev.kind} two`} role="group" aria-label={`${ev.title}. Bingo, level ${ev.level}, language ${ev.lang}. ${ev.blurb} Choose how to play.`}>
+      <div className="ev-cover"><Cover kind={ev.cover} />{ev.age ? <span className="ev-age" aria-hidden>+{ev.age}</span> : null}</div>
+      <h3>{ev.title}</h3>
+      <p>{ev.blurb}</p>
+      <div className="ev-chips"><span className="lv">{ev.level}</span><span className="lg">{ev.lang}</span>{ev.qr && <span className="qr">QR</span>}</div>
+      <div className="ev-modes">
+        <Link to={ev.route} className="ev-mode phones" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(ev.route); }}><span aria-hidden>📱</span> Phones + QR{fr && <small>Téléphones + QR</small>}</Link>
+        <Link to={ev.classicRoute!} className="ev-mode classic" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(ev.classicRoute!); }}><span aria-hidden>🖥️</span> Classic big screen{fr && <small>Grand écran classique</small>}</Link>
+      </div>
+    </div>
+  );
+}
+
 function Card({ ev, go }: { ev: EventItem; go: (to: string) => void }) {
   return (
     <Link to={ev.route} className={`ev-card ${ev.kind}`} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(ev.route); }}
@@ -155,7 +171,7 @@ export default function EventsMenu() {
         <main className="ev-secs">
           <section className="ev-sec bingo" aria-labelledby="sec-bingo">
             <div className="ev-sech"><span className="ic"><Ball size={64} num="B7" seed={2} /></span><h2 id="sec-bingo">BINGO</h2></div><Wavy />
-            <div className="ev-grid">{bingo.map((e) => <Card key={e.slug + e.kind} ev={e} go={go} />)}{bingo.length === 0 && <p className="ev-none">No bingo at this level yet.</p>}</div>
+            <div className="ev-grid">{bingo.map((e) => e.classicRoute ? <BingoCard key={e.slug + e.kind} ev={e} go={go} /> : <Card key={e.slug + e.kind} ev={e} go={go} />)}{bingo.length === 0 && <p className="ev-none">No bingo at this level yet.</p>}</div>
           </section>
           <section className="ev-sec hunt" aria-labelledby="sec-hunt">
             <div className="ev-sech"><span className="ic lupa"><Lupa /></span><h2 id="sec-hunt">CLUE HUNT</h2></div><Wavy />
