@@ -12,7 +12,7 @@ import { createJiti } from 'jiti';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'src/content/clue-hunts');
 const jiti = createJiti(import.meta.url, { interopDefault: true });
-const { match, matchAnswer, matchCode, normalize, compileRx } = await jiti.import(path.join(ROOT, 'src/lib/clueHunt/match.ts'));
+const { match, matchAnswer, normalize, compileRx } = await jiti.import(path.join(ROOT, 'src/lib/clueHunt/match.ts'));
 
 const { trySolve, emptyProg, fiftyFifty, cpDone, hitCount, missCount, normalizePack } = await jiti.import(path.join(ROOT, 'src/lib/clueHunt/progress.ts'));
 
@@ -39,12 +39,11 @@ for (const f of files) {
   const usesPassage = (p.checkpoints ?? []).some((cp) => cp.passage);
   ok(p.scoring && p.scoring.correct > 0 && p.scoring.hintCost >= 0 && p.scoring.minPerCard >= 0, `${slug}: scoring`);
   ok(Array.isArray(p.supportLinks) && Array.isArray(p.pending), `${slug}: supportLinks/pending`);
-  const cpIds = new Set(), codes = new Set(), cardIds = new Set();
+  const cpIds = new Set(), cardIds = new Set();
   const cards = [];
   for (const cp of p.checkpoints ?? []) {
     ok(!cpIds.has(cp.id), `${slug}: checkpoint id repetido ${cp.id}`); cpIds.add(cp.id);
-    ok(/^[A-Z0-9]{3,12}$/.test(cp.code), `${slug}/${cp.id}: code en MAYÚSCULAS`);
-    ok(!codes.has(cp.code), `${slug}: code repetido ${cp.code}`); codes.add(cp.code);
+    ok(Array.isArray(cp.cards) && cp.cards.some((c) => c.enabled), `${slug}/${cp.id}: la ronda necesita tarjetas activas`);
     ok(bi2(cp.title) && bi2(cp.blurb), `${slug}/${cp.id}: title/blurb idioma`);
     if (usesPassage) ok(bi2(cp.passage), `${slug}/${cp.id}: falta passage (el paquete lo usa)`);
     ok(typeof cp.icon === 'string' && cp.icon, `${slug}/${cp.id}: icon ${cp.icon}`);
@@ -70,7 +69,7 @@ for (const f of files) {
     }
   }
   const cf = path.join(DIR, `${slug}.cases.json`);
-  if (!fs.existsSync(cf)) { if (cards.some((c) => c.kind !== 'mc' && c.kind !== 'tf')) bad(`${slug}: falta ${slug}.cases.json`); else for (const cp of p.checkpoints) ok(matchCode(cp.code, cp.code), `${slug}/${cp.id}: code`); continue; }
+  if (!fs.existsSync(cf)) { if (cards.some((c) => c.kind !== 'mc' && c.kind !== 'tf')) bad(`${slug}: falta ${slug}.cases.json`); continue; }
   const cases = JSON.parse(fs.readFileSync(cf, 'utf8'));
   for (const c of cards) {
     const k = cases[c.id];
@@ -79,15 +78,12 @@ for (const f of files) {
     for (const s of k.no ?? []) ok(!matchAnswer(c, s), `${slug}/${c.id}: debía RECHAZAR ${JSON.stringify(s)}`);
     for (const s of k.nudge ?? []) ok(match(c, s) === 'nudge', `${slug}/${c.id}: debía dar 'nudge' ${JSON.stringify(s)} (dio ${match(c, s)})`);
   }
-  for (const cp of p.checkpoints) {
-    ok(matchCode(cp.code, cp.code) && matchCode(cp.code, ` ${cp.code.toLowerCase()}! `), `${slug}/${cp.id}: code no se valida a sí mismo`);
-  }
 }
 // motor mc/tf: un intento, fallo = 0 pts y cuenta como respondida, 50/50 quita 2 incorrectas
 {
   const mc = { id: 'x1', kind: 'mc', enabled: true, options: ['a', 'b', 'c', 'd'], correct: 2, label: { en: 'x' }, prompt: { en: 'x' }, funFact: { en: 'x' } };
   const tf = { id: 'x2', kind: 'tf', enabled: true, correct: false, label: { en: 'x' }, prompt: { en: 'x' }, funFact: { en: 'x' } };
-  const pk = normalizePack({ id: 't', version: 1, scoring: { correct: 100, hintCost: 30, minPerCard: 40 }, checkpoints: [{ id: 'k', code: 'ABC', cards: [mc, tf] }] });
+  const pk = normalizePack({ id: 't', version: 1, scoring: { correct: 100, hintCost: 30, minPerCard: 40 }, checkpoints: [{ id: 'k', cards: [mc, tf] }] });
   const o = { codes: false, drafts: false };
   ok(pk.theme === 'diwali' && pk.level === 'A2' && pk.lang.includes('fr'), 'normalizePack defaults');
   const g = emptyProg();

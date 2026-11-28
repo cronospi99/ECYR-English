@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { makeId } from '@/lib/relay';
 import { loadPack, packSlugs } from '@/lib/clueHunt/packs';
-import type { HuntCard, HuntCheckpoint, HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
-import { usesFr, allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, isUnlocked, lastSolveAt, missCount, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
-import { B, BiText, N, Backdrop, fmtElapsed, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
+import type { HuntCard, HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
+import { usesFr, allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, lastSolveAt, missCount, score, solvedCount, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
+import { B, BiText, N, Backdrop, fmtElapsed, useAppReady, useHuntFonts, useLive, useTick } from './ui';
 import { EMBLEMS, shortLabel } from './art';
-import { THEMES, CpIcon, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
+import { THEMES, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
 import { HuntClient, cleanName, probeRoom } from './live';
 import { sfx, unlockAudio } from './sfx';
 
@@ -137,7 +137,6 @@ export function HuntPlay() {
   }
   const ph = client.phase, pack = client.pack;
   const waiting = !client.pub || !pack;
-  const finished = !!pack && ph !== 'lobby' && allCards(pack, client.opts).length > 0 && solvedCount(client.prog, pack, client.opts) === allCards(pack, client.opts).length;
   return (
     <Shell pack={pack} className="scroll" unknownFr={false}>
       <Backdrop lanterns={false} />
@@ -153,11 +152,11 @@ export function HuntPlay() {
             <div className="ch-diyas">{pack!.checkpoints.map((c) => <Meter key={c.id} lit={false} size={44} />)}</div>
           </div>
         )}
-        {!waiting && ph !== 'lobby' && (ph === 'ended' || finished) && <Final pack={pack!} prog={client.prog} opts={client.opts} name={client.name} emb={client.emb} total={client.elapsed()} ended={ph === 'ended'} />}
-        {!waiting && (ph === 'live' || ph === 'paused') && !finished && (
+        {!waiting && ph !== 'lobby' && ph === 'ended' && <Final pack={pack!} prog={client.prog} opts={client.opts} name={client.name} emb={client.emb} total={client.elapsed()} ended={ph === 'ended'} />}
+        {!waiting && (ph === 'live' || ph === 'paused') && (
           <>
-            <TopBar name={client.name} emb={client.emb} pack={pack!} prog={client.prog} opts={client.opts} time={fmtTime(client.left())} rank={client.rank()} />
-            <Board pack={pack!} prog={client.prog} opts={client.opts} api={{ unlock: (c, t) => client.unlock(c, t), answer: (c, t) => client.answer(c, t), hint: (c) => client.hint(c) }} />
+            <TopBar name={client.name} emb={client.emb} pack={pack!} prog={client.prog} opts={client.opts} rank={client.rank()} round={client.round} />
+            <Board pack={pack!} round={client.round} prog={client.prog} opts={client.opts} api={{ answer: (c, t) => client.answer(c, t), hint: (c) => client.hint(c) }} />
           </>
         )}
       </main>
@@ -185,23 +184,25 @@ function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
   useTick(1000);
   const persist = () => { ls.set(key, JSON.stringify(st.current)); force((n) => n + 1); };
   const api = useMemo(() => ({
-    unlock: (cp: string, text: string) => { const ok = tryUnlock(pack, st.current.prog, cp, text); persist(); return ok; },
     answer: (card: string, text: string) => { const r = trySolve(pack, st.current.prog, card, text, LOCAL_OPTS, Date.now() - st.current.start); persist(); return r; },
     hint: (card: string) => { useHint(pack, st.current.prog, card, LOCAL_OPTS); persist(); },
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [pack]);
+  const firstOpen = Math.max(0, pack.checkpoints.findIndex((cp) => !cpDone(st.current.prog, cp, LOCAL_OPTS)));
+  const [rd, setRd] = useState(firstOpen);
+  const [finishedLocal, setFinishedLocal] = useState(false);
   const name = savedName() || 'Your team';
   const emb = savedEmb();
-  const total = allCards(pack, LOCAL_OPTS).length, done = solvedCount(st.current.prog, pack, LOCAL_OPTS) === total;
+  const total = allCards(pack, LOCAL_OPTS).length, done = solvedCount(st.current.prog, pack, LOCAL_OPTS) === total && rd >= pack.checkpoints.length - 1 && finishedLocal;
   return (
     <Shell pack={pack} className="scroll">
       <Backdrop lanterns={false} />
       <main className="ch-page">
-        {done ? <Final pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} name={name} emb={emb} total={lastSolveAt(st.current.prog)} ended local onReset={() => { st.current = { prog: emptyProg(), start: Date.now() }; persist(); }} />
+        {done ? <Final pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} name={name} emb={emb} total={lastSolveAt(st.current.prog)} ended local onReset={() => { st.current = { prog: emptyProg(), start: Date.now() }; setRd(0); setFinishedLocal(false); persist(); }} />
           : (
             <>
-              <TopBar name={name} emb={emb} pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} time={fmtElapsed(Date.now() - st.current.start)} local />
-              <Board pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} api={api} />
+              <TopBar name={name} emb={emb} pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} time={fmtElapsed(Date.now() - st.current.start)} round={rd} />
+              <Board pack={pack} round={rd} prog={st.current.prog} opts={LOCAL_OPTS} api={api} last={rd >= pack.checkpoints.length - 1} onNext={() => { if (rd < pack.checkpoints.length - 1) setRd(rd + 1); else { setFinishedLocal(true); persist(); } }} />
               <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 14 }}><B stack en="Your progress is saved on this device." fr="Ta progression est sauvegardée sur cet appareil." /></p>
             </>
           )}
@@ -212,16 +213,17 @@ function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
 }
 
 /* ------------------------------------------------------------------ shared pieces */
-function TopBar({ name, emb, pack, prog, opts, time, rank, local }: { name: string; emb: string; pack: HuntPack; prog: TeamProg; opts: HuntOpts; time: string; rank?: number; local?: boolean }) {
+function TopBar({ name, emb, pack, prog, opts, time, rank, round }: { name: string; emb: string; pack: HuntPack; prog: TeamProg; opts: HuntOpts; time?: string; rank?: number; local?: boolean; round: number }) {
   const t = useBi();
-  const total = allCards(pack, opts).length, done = solvedCount(prog, pack, opts);
+  const rc = cardsOf(pack.checkpoints[round] ?? pack.checkpoints[0]!, opts);
+  const total = rc.length, done = rc.filter((c) => prog.solved[c.id]).length;
   const hits = hitCount(prog, pack, opts), misses = missCount(prog, pack, opts);
   const choice = allCards(pack, opts).some((c) => c.kind === 'mc' || c.kind === 'tf');
   return (
     <header className="ch-bar" style={{ flexWrap: 'wrap' }}>
       <div className="nm"><Emb id={emb} size={34} /><span>{name}</span></div>
       <span className="ch-chip" aria-label="Points"><b>{score(prog)}</b> pts</span>
-      <span className="ch-chip" aria-label={local ? t('Time', 'Temps') : t('Time left', 'Temps restant')}>⏱ {time}</span>
+      {time && <span className="ch-chip" aria-label={t('Time', 'Temps')}>⏱ {time}</span>}
       <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', gap: 10 }}>
         <div className="ch-prog" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t('Cards', 'Cartes')}><b style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
         <span style={{ fontWeight: 700, fontSize: 14 }}>{done}/{total} <N n={total} bare en={['card', 'cards']} fr={['carte', 'cartes']} />{rank ? <> · #{rank}</> : null}</span>
@@ -233,87 +235,60 @@ function TopBar({ name, emb, pack, prog, opts, time, rank, local }: { name: stri
 }
 
 type Say = (m: string, fx?: 'ok' | 'bad') => void;
-interface Api { unlock: (cp: string, text: string) => boolean; answer: (card: string, text: string) => SolveResult; hint: (card: string) => void }
+interface Api { answer: (card: string, text: string) => SolveResult; hint: (card: string) => void }
 
-function Board({ pack, prog, opts, api }: { pack: HuntPack; prog: TeamProg; opts: HuntOpts; api: Api }) {
-  const theme = useTheme();
-  const first = pack.checkpoints.find((c) => isUnlocked(prog, c, opts) && !cpDone(prog, c, opts)) ?? pack.checkpoints[0];
-  const [open, setOpen] = useState<string | null>(null);
-  const cur = open ?? first?.id ?? null;
-  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false), [ttop, setTtop] = useState<number | undefined>();
+/** One round: its questions only, numbered 1/4, 2/4…, plus the "Read the story" panel. */
+function Board({ pack, round, prog, opts, api, onNext, last }: { pack: HuntPack; round: number; prog: TeamProg; opts: HuntOpts; api: Api; onNext?: () => void; last?: boolean }) {
+  const theme = useTheme(), fr = useFr(), th = THEMES[theme];
+  const cp = pack.checkpoints[Math.max(0, Math.min(pack.checkpoints.length - 1, round))]!;
+  const cards = cardsOf(cp, opts);
+  const done = cpDone(prog, cp, opts);
+  const [story, setStory] = useState(true);
+  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false);
   const [fx, setFx] = useState<{ kind: 'ok' | 'bad'; n: number } | null>(null);
   const tm = useRef(0);
   const say = useCallback<Say>((m, kind) => {
     if (kind && theme !== 'diwali') setFx({ kind, n: Date.now() });
     if (kind === 'bad' && theme === 'diwali') return;
     if (!m) return;
-    if (theme === 'cellphone-case') setTtop(Math.round((document.querySelector('.ch-bar')?.getBoundingClientRect().bottom ?? 0) + 8));
     setToast(m); setTbad(kind === 'bad'); window.clearTimeout(tm.current); tm.current = window.setTimeout(() => setToast(''), theme === 'cellphone-case' ? 3000 : 2600);
   }, [theme]);
-  return (
-    <>
-      {pack.checkpoints.map((cp, i) => (
-        <Checkpoint key={cp.id} cp={cp} index={i} pack={pack} prog={prog} opts={opts} api={api} open={cur === cp.id} onToggle={() => setOpen(cur === cp.id ? '' : cp.id)} say={say} />
-      ))}
-      <Fx fx={fx} />
-      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status" style={ttop ? { top: ttop } : undefined}>{toast}</div>}
-    </>
-  );
-}
-
-function Checkpoint({ cp, index, pack, prog, opts, api, open, onToggle, say }: { cp: HuntCheckpoint; index: number; pack: HuntPack; prog: TeamProg; opts: HuntOpts; api: Api; open: boolean; onToggle: () => void; say: Say }) {
-  const theme = useTheme(), fr = useFr(), th = THEMES[theme];
-  const unlocked = isUnlocked(prog, cp, opts), done = cpDone(prog, cp, opts), cards = cardsOf(cp, opts);
-  const solved = cards.filter((c) => prog.solved[c.id]).length;
-  const [code, setCode] = useState(''), [bad, setBad] = useState(false);
-  const [story, setStory] = useState(solved === 0);
   const was = useRef(done);
   useEffect(() => { if (done && !was.current) { sfx.diya(); say(fr ? `${th.litMsg.en} · ${th.litMsg.fr}` : th.litMsg.en, 'ok'); } was.current = done; }, [done, say, th, fr]);
-  const tryCode = () => {
-    unlockAudio();
-    if (api.unlock(cp.id, code)) { sfx.unlock(); setStory(true); say(fr ? '🔓 Checkpoint opened! · Étape ouverte !' : '🔓 Checkpoint opened!'); setBad(false); setCode(''); } else { sfx.bad(); setBad(true); }
-  };
-  const showPassage = unlocked && !!cp.passage?.en && opts.showText !== false;
+  useEffect(() => { setStory(true); }, [round]);
+  const hasPassage = !!cp.passage?.en && opts.showText !== false;
   return (
-    <section className={`ch-cp ${done ? 'done' : ''}`} aria-label={cp.title.en}>
-      <button type="button" className="hd" aria-expanded={open} onClick={onToggle}>
-        <CpIcon icon={cp.icon} index={index} locked={!unlocked} />
-        <span className="tt"><B stack en={cp.title.en} fr={cp.title.fr} /></span>
-        <span className="st">{!unlocked ? <B stack en="🔒 Locked" fr="Verrouillé" /> : done ? <B stack en="✓ Done" fr="Terminé" /> : <>{solved}/{cards.length}</>}<Meter lit={done} size={30} /></span>
-      </button>
-      {open && (
-        <div className="body">
-          <p style={{ margin: 0, color: 'var(--muted)' }}><BiText v={cp.blurb} stack /></p>
-          {!unlocked ? (
-            <form className="ch-lock" onSubmit={(e) => { e.preventDefault(); tryCode(); }}>
-              <p><B stack en="Find the poster hidden in the room and type its secret word." fr="Trouvez l’affiche cachée dans la salle et tapez son mot secret." /></p>
-              <div><label className="ch-lbl" htmlFor={`cd-${cp.id}`}><B en="Secret word" fr="Mot secret" /></label>
-                <input id={`cd-${cp.id}`} className="ch-in" value={code} onChange={(e) => { setCode(e.target.value); setBad(false); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} aria-invalid={bad} aria-describedby={bad ? `cde-${cp.id}` : undefined} style={{ textTransform: 'uppercase', letterSpacing: '.12em', fontWeight: 800 }} /></div>
-              {bad && <div id={`cde-${cp.id}`} role="alert" style={{ color: 'var(--bad)', fontWeight: 700 }}><B stack en="That is not the secret word. Look again!" fr="Ce n’est pas le mot secret. Cherche encore !" /></div>}
-              <button type="submit" className="ch-btn" disabled={!code.trim()}><B en="Unlock" fr="Débloquer" /></button>
-            </form>
-          ) : (
-            <>
-              {showPassage && (
-                <div className="ch-passage" data-open={story}>
-                  <button type="button" className="ph" aria-expanded={story} aria-controls={`ps-${cp.id}`} onClick={() => setStory(!story)}>
-                    <span aria-hidden>📖</span><B en="Read the story" fr="Lire l’histoire" /><span className="chev" aria-hidden>{story ? '▲' : '▼'}</span>
-                  </button>
-                  {story && <div id={`ps-${cp.id}`} className="pt" lang="en">{cp.passage!.en.split(/\n+/).filter(Boolean).map((x, k) => <p key={k}>{x}</p>)}{fr && cp.passage!.fr && cp.passage!.fr.split(/\n+/).filter(Boolean).map((x, k) => <p key={'f' + k} className="fr" lang="fr">{x}</p>)}</div>}
-                </div>
-              )}
-              {cards.map((c) => <Card key={c.id} c={c} pack={pack} prog={prog} api={api} say={say} />)}
-            </>
-          )}
-        </div>
-      )}
+    <section className={`ch-cp ${done ? 'done' : ''}`} aria-label={cp.title.en} data-testid="phone-round">
+      <div className="ch-roundhd">
+        <div className="ch-qnum"><B en={`Round ${round + 1} of ${pack.checkpoints.length}`} fr={`Manche ${round + 1} sur ${pack.checkpoints.length}`} /></div>
+        <h1><BiText v={cp.title} stack /></h1>
+      </div>
+      <div className="body">
+        {hasPassage ? (
+          <div className="ch-passage" data-open={story}>
+            <button type="button" className="ph" aria-expanded={story} aria-controls={`ps-${cp.id}`} onClick={() => setStory(!story)}>
+              <span aria-hidden>📖</span><B en="Read the story" fr="Lire l’histoire" /><span className="chev" aria-hidden>{story ? '▲' : '▼'}</span>
+            </button>
+            {story && <div id={`ps-${cp.id}`} className="pt" lang="en">{cp.passage!.en.split(/\n+/).filter(Boolean).map((x, k) => <p key={k}>{x}</p>)}{fr && cp.passage!.fr && cp.passage!.fr.split(/\n+/).filter(Boolean).map((x, k) => <p key={'f' + k} className="fr" lang="fr">{x}</p>)}</div>}
+          </div>
+        ) : <p style={{ margin: 0, color: 'var(--muted)' }}><BiText v={cp.blurb} stack /></p>}
+        {cards.map((c, i) => <Card key={c.id} c={c} num={`${i + 1}/${cards.length}`} pack={pack} prog={prog} api={api} say={say} />)}
+        {done && (
+          <div className="ch-rounddone" role="status" data-testid="round-done">
+            <B stack en="Round done! Look at the big screen for the next clue." fr="Manche terminée ! Regarde le grand écran pour le prochain indice." />
+            {onNext && <button type="button" className="ch-btn" style={{ marginTop: 14 }} onClick={onNext}>{last ? <B en="See my result" fr="Voir mon résultat" /> : <B en="Next round ▶" fr="Manche suivante ▶" />}</button>}
+          </div>
+        )}
+      </div>
+      <Fx fx={fx} />
+      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status">{toast}</div>}
     </section>
   );
 }
 
 type Fb = { kind: 'ok' | 'bad' | 'nudge' | 'empty'; n: number } | null;
 const LETTERS = ['A', 'B', 'C', 'D'];
-function Card({ c, pack, prog, api, say }: { c: HuntCard; pack: HuntPack; prog: TeamProg; api: Api; say: Say }) {
+function Card({ c, num, pack, prog, api, say }: { c: HuntCard; num: string; pack: HuntPack; prog: TeamProg; api: Api; say: Say }) {
   const fr = useFr(), theme = useTheme();
   const s = prog.solved[c.id];
   const [val, setVal] = useState(''), [fb, setFb] = useState<Fb>(null), [ask, setAsk] = useState(false), [picked, setPicked] = useState<string | null>(null);
@@ -342,7 +317,7 @@ function Card({ c, pack, prog, api, say }: { c: HuntCard; pack: HuntPack; prog: 
   const hasHint = !!c.hint?.en;
   return (
     <article className={`ch-card ${s ? (s.miss ? 'missed' : 'solved') : ''} ${shake ? 'shake' : ''}`} key={shake} aria-label={label.en} data-kind={c.kind}>
-      <div className="lb"><span>{label.en}{fr && label.fr && <em className="ch-fr"> · {label.fr}</em>}</span>{s && (s.miss ? <span className="pts miss">0</span> : <span className="pts">+{s.pts}</span>)}</div>
+      <div className="lb"><span><b className="ch-qnum" style={{ display: 'inline', marginRight: 8 }}>{num}</b>{label.en}{fr && label.fr && <em className="ch-fr"> · {label.fr}</em>}</span>{s && (s.miss ? <span className="pts miss">0</span> : <span className="pts">+{s.pts}</span>)}</div>
       <p className="en" lang="en">{c.prompt.en}</p>
       {fr && c.prompt.fr && <p className="fr" lang="fr">{c.prompt.fr}</p>}
       {choice && (

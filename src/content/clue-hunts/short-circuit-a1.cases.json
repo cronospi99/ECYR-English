@@ -1,0 +1,19 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN warning.",
+  "a1": { "ok": ["Buga", "buga", "in Buga", "BUGA!", "a town called Buga", "He goes to Buga"], "no": ["Manizales", "Ibagué", "Bogota", "Cali"], "nudge": ["pueblo", "ciudad"] },
+  "a2": { "ok": ["25", "twenty-five", "twenty five", "He is 25", "25 years old", "Twenty-five years old"], "no": ["45", "forty-five", "17", "seventeen", "twenty", "22", "52"], "nudge": ["veinticinco"] },
+  "a3": { "ok": ["engineer", "an engineer", "electrical engineer", "Engineer!", "engeneer", "engineers"], "no": ["teacher", "doctor", "electrician", "student", "worker"], "nudge": ["ingeniero", "ingeniera"] },
+  "a4": { "ok": ["Carolina", "carolina", "Carolina!", "He meets Carolina", "caroline"], "no": ["Silvia", "Lucho", "his mother", "Buga", "Carolina and Silvia"], "nudge": ["una mujer", "ella"] },
+  "a5": { "ok": ["phone", "a phone", "a new phone", "cellphone", "cell phone", "mobile", "Phone!"], "no": ["car", "dinner", "house", "trip", "money"], "nudge": ["telefono", "teléfono", "celular"] },
+  "a6": { "ok": ["Manizales", "manizales", "in Manizales", "manizalez", "They live in Manizales"], "no": ["Buga", "Ibagué", "Bogota", "Carolina"], "nudge": ["casa", "ciudad"] },
+  "a7": { "ok": ["2", "two", "two times", "2 times", "twice", "He asks two times"], "no": ["1", "one", "three", "3", "once", "four", "4", "two or three"], "nudge": ["dos", "dos veces"] },
+  "a8": { "ok": ["father", "his father", "dad", "Father!", "his dad"], "no": ["mother", "mom", "Carolina", "Lucho", "boss"], "nudge": ["padre", "papa", "papá"] },
+  "a9": { "ok": ["Ibagué", "ibague", "to Ibagué", "Ibague!", "ibage"], "no": ["Buga", "Manizales", "Bogota"], "nudge": ["ciudad"] },
+  "a10": { "ok": ["eleven", "11", "at eleven", "11 pm", "11:00", "Eleven o'clock", "eleven pm", "23:00", "11h", "elevn"], "no": ["three", "3", "ten", "10", "twelve", "two", "three in the morning"], "nudge": ["once"] },
+  "a11": { "ok": ["Tuesday", "tuesday", "On Tuesday", "One Tuesday", "tuesdy", "Tues"], "no": ["Monday", "Sunday", "Friday", "Wednesday"], "nudge": ["martes"] },
+  "a12": { "ok": ["freedom", "her freedom", "She needs her freedom", "Freedom!", "fredom"], "no": ["money", "time", "phone", "love", "a girl"], "nudge": ["libertad"] },
+  "a13": { "ok": ["Silvia", "silvia", "He meets Silvia", "Silvia!", "silva"], "no": ["Carolina", "Lucho", "her mother", "Carolina and Silvia"], "nudge": ["novia", "la nueva novia"] },
+  "a14": { "ok": ["22", "twenty-two", "twenty two", "She is 22", "22 years old", "Twenty-two years old"], "no": ["25", "twenty-five", "45", "forty-five", "17", "seventeen", "20", "twenty", "2"], "nudge": ["veintidos", "veintidós"] },
+  "a15": { "ok": ["ex-boyfriend", "her ex-boyfriend", "boyfriend", "her ex", "The ex boyfriend", "ex boy friend"], "no": ["Lucho", "Carolina", "her friend", "her father", "a man"], "nudge": ["exnovio", "novio"] },
+  "a16": { "ok": ["wall", "the wall", "The wall is hot", "walls", "Wall!"], "no": ["house", "lights", "fire", "room", "Silvia"], "nudge": ["pared", "muro"] }
+}

@@ -1,0 +1,334 @@
+{
+  "id": "cellphone-case-c2",
+  "version": 1,
+  "level": "C2",
+  "lang": ["en"],
+  "theme": "cellphone-case",
+  "title": { "en": "The Cellphone Case" },
+  "subtitle": { "en": "C2 version" },
+  "scoring": { "correct": 100, "hintCost": 30, "minPerCard": 40 },
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "code": "STORY",
+      "title": { "en": "Saturday at the mall" },
+      "blurb": { "en": "Two strangers meet, and the story comes to us second-hand." },
+      "icon": "lantern",
+      "passage": {
+        "en": "It was a Saturday in 2025, and the rain was hammering the glass roof of the shopping mall so hard that nobody was hearing the music. Nicolás, twenty-seven, was standing by the escalators with a cold coffee in his hand, because his friend had cancelled on him twenty minutes earlier. Valentina, twenty-three, walked past him, stopped, and looked at him for exactly one second longer than a stranger should. They talked for eleven minutes. They exchanged numbers. I have heard this scene so many times that I can describe the colour of the tiles.\n\nBefore he had even saved her name in his contacts, the news had already travelled. Some older friends — the ones who were always drinking in the same corner of the same bar — warned us. “We have known that girl for years,” they said. “She has left three men in pieces already.” He was smiling at his screen while I was reading the warning out loud, and he answered without lifting his eyes: “You people have not met her. You have only heard a story.”"
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "“I have heard this scene so many times that I can describe the colour of the tiles.” What does this admit about the account?" },
+          "options": [
+            "Its precision comes from having been there",
+            "Its vividness is borrowed from retellings",
+            "It deliberately hides the narrator’s own role",
+            "It was checked later against the real place"
+          ],
+          "correct": 1,
+          "hint": { "en": "Think about the words “I have heard”." },
+          "funFact": { "en": "Skill: narrator reliability." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c2",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "mc",
+          "prompt": { "en": "How does the friends’ phrase “left three men in pieces” colour the picture of Valentina?" },
+          "options": [
+            "It presents her as a woman who was wronged herself",
+            "It suggests she had physically harmed her partners",
+            "It portrays her as careless with other people’s money",
+            "It paints her as emotionally destructive to men"
+          ],
+          "correct": 3,
+          "hint": { "en": "Is “in pieces” literal or figurative here?" },
+          "funFact": { "en": "Skill: connotation." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c3",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "tf",
+          "prompt": { "en": "The comment about “exactly one second longer than a stranger should” is a literal measurement." },
+          "correct": false,
+          "hint": { "en": "Could anyone really measure that?" },
+          "funFact": { "en": "Skill: tone and exaggeration." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c4",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "tf",
+          "prompt": { "en": "The repetition in “the same corner of the same bar” presents the older friends as creatures of habit." },
+          "correct": true,
+          "hint": { "en": "What does repeating “the same” suggest about their lives?" },
+          "funFact": { "en": "Skill: effect of repetition." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "code": "ACCOUNT",
+      "title": { "en": "The first trip" },
+      "blurb": { "en": "Nicolás travels to see her, and the details pile up." },
+      "icon": "lantern",
+      "passage": {
+        "en": "He had not slept the night before he travelled to see her for the first time. He arrived at three in the afternoon with a bag he had packed twice, and at midnight they were still talking on her balcony while the neighbour's television was leaking through the wall. That night they fell in love — he used that exact phrase, and he put quotation marks around it with his fingers, and he did not hear himself doing it. In two weeks they had chosen nicknames, a neighbourhood and the number of children.\n\nBy the second month he was checking her location every eleven minutes. He had memorised her schedule, her bus, the name of the girl who was working beside her on Fridays. He contacted her cousin, her best friend and a woman she had blocked a year earlier, and he asked them small, careful questions, the kind that never sound like questions. Some nights he parked under her window, he turned off the engine, and he was watching the light in her room until it went out. He called all of it care, and he said the word like a man who had practised it.\n\nShe broke one evening in April. “You were sitting outside my building at midnight on Tuesday,” she said, “and you had already written to my cousin before you wrote to me. You have never trusted me. You have not asked me one single question that you didn't know the answer to.” He said nothing. He told me later that the silence lasted so long that he counted the neighbour's footsteps upstairs."
+      },
+      "cards": [
+        {
+          "id": "c5",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "How would you describe the narrator’s tone in “In two weeks they had chosen nicknames, a neighbourhood and the number of children”?" },
+          "options": [
+            "Wryly ironic about how fast they moved",
+            "Wistful about a simple and happy couple",
+            "Neutral and factual, with no judgement at all",
+            "Openly angry at their lack of seriousness"
+          ],
+          "correct": 0,
+          "hint": { "en": "Ask yourself how fast two weeks is for such choices." },
+          "funFact": { "en": "Skill: tone." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c6",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "mc",
+          "prompt": { "en": "“He called all of it care, and he said the word like a man who had practised it.” What does the comparison imply?" },
+          "options": [
+            "He spoke about his feelings with unusual skill",
+            "He had picked up the word from her cousin",
+            "He was using a rehearsed justification",
+            "He was nervous about pronouncing the word well"
+          ],
+          "correct": 2,
+          "hint": { "en": "What do people do when they practise a speech?" },
+          "funFact": { "en": "Skill: figurative language." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c7",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "mc",
+          "prompt": { "en": "“The silence lasted so long that he counted the neighbour’s footsteps upstairs.” What does this detail suggest?" },
+          "options": [
+            "He was calmly weighing up what she had said",
+            "He was fixating on trivia to avoid her words",
+            "He wanted to know if her cousin was at home",
+            "He was deliberately punishing her with silence"
+          ],
+          "correct": 1,
+          "hint": { "en": "He could say nothing, yet his attention went somewhere else." },
+          "funFact": { "en": "Skill: implied meaning." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c8",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "tf",
+          "prompt": { "en": "The narrator personally observed the silence that followed Valentina’s accusation." },
+          "correct": false,
+          "hint": { "en": "Look at “He told me later”." },
+          "funFact": { "en": "Skill: narrator reliability." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "code": "FIGURE",
+      "title": { "en": "Money and worry" },
+      "blurb": { "en": "A message arrives in the middle of the night." },
+      "icon": "lantern",
+      "passage": {
+        "en": "Then he disappeared. Three months of relationship, and one month of grey checkmarks. I was sleeping when the phone lit the ceiling at two in the morning, and the message was not an explanation — he asked me for two million pesos. “It's for Valentina,” he wrote. “She has decided to get her breasts done and she has already booked the date. I have never asked you for anything.” He had vanished for a month, and the first sentence he sent me was a number.\n\nTwo weeks later he called, and his voice was shaking in a way I had never heard before. Valentina had told him she was pregnant. “I have never been this afraid,” he said. “I have not saved anything, I have not told my father, and she was crying when she told me, and I didn't know if she was crying because she was happy.” I told him to stop watching her and start talking to her. He agreed the way people agree when they have already decided otherwise.\n\nHe did not stop, and that was how he found the other thing. While she was planning a family with him, she was visiting her ex-boyfriend every single week. The man was a wizard — a brujildo, the people in her town called him — and she had been in that house on the same day she had sent Nicolás a photograph of a baby's name written on a napkin. From that week they were fighting about everything: the money, the surgery, the phone, the candles, the child."
+      },
+      "cards": [
+        {
+          "id": "c9",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "“Three months of relationship, and one month of grey checkmarks.” What effect does counting time this way create?" },
+          "options": [
+            "A warm sense of the couple’s shared history",
+            "A neutral summary with no feeling behind it",
+            "A precise timeline of when they broke up",
+            "A curt tally hinting at the narrator’s hurt"
+          ],
+          "correct": 3,
+          "hint": { "en": "Compare how the two periods are described." },
+          "funFact": { "en": "Skill: tone." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c10",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "mc",
+          "prompt": { "en": "How does the line “I have never asked you for anything” work in Nicolás’s message?" },
+          "options": [
+            "It makes a huge request sound like a rare exception",
+            "It apologises for having been a burden before",
+            "It shows that he thinks the request is unimportant",
+            "It reminds the narrator of an old debt"
+          ],
+          "correct": 0,
+          "hint": { "en": "Compare the line with the amount he asks for." },
+          "funFact": { "en": "Skill: implied meaning and persuasion." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c11",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "tf",
+          "prompt": { "en": "The narrator suggests that Nicolás found out about the ex-boyfriend precisely because he ignored the advice." },
+          "correct": true,
+          "hint": { "en": "Read “He did not stop, and that was how he found the other thing.”" },
+          "funFact": { "en": "Skill: cause and effect." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c12",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "mc",
+          "prompt": { "en": "The narrator says “stop watching her and start talking to her”. What does this contrast imply?" },
+          "options": [
+            "Nicolás had been talking to her far too much",
+            "Nicolás ought to follow her more discreetly",
+            "Nicolás was spying instead of communicating",
+            "Valentina was secretly the one watching him"
+          ],
+          "correct": 2,
+          "hint": { "en": "Compare the two verbs “watching” and “talking”." },
+          "funFact": { "en": "Skill: connotation." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "code": "OUTLIVED",
+      "title": { "en": "Madrid and the screenshot" },
+      "blurb": { "en": "The story reaches the present, and the narrator has the last word." },
+      "icon": "lantern",
+      "passage": {
+        "en": "In the fourth month the floor opened. There was no pregnancy, and there had not been one for a long time: she had ended it at three and a half months and she had said nothing, while he was choosing names, borrowing money and apologising to his father in advance. When she finally explained herself, she did not soften one syllable: “I did it because I was thinking about my child. I wanted my son to be from my love, not from a poor guy.” Nicolás repeated that sentence to me twice, and the second time he laughed, which was worse than crying.\n\nHe left the city with his things in the back seat, and that silence was the healthiest decision he had made all year. She travelled to Spain, and she has started a new life in Madrid: a balcony, a coat, a cold light in every photograph. Last month, while he was working a double shift in another city, three million pesos arrived in his account with nine words attached — “Come here to Madrid and make me pregnant again.” He has not answered her. He has not deleted it either. I have kept the screenshot on my phone, inside a case that has outlived the entire story."
+      },
+      "cards": [
+        {
+          "id": "c13",
+          "label": { "en": "Question 1" },
+          "shortLabel": { "en": "Question 1" },
+          "kind": "mc",
+          "prompt": { "en": "“…inside a case that has outlived the entire story.” What does this closing image suggest?" },
+          "options": [
+            "The narrator is about to give the case to Nicolás",
+            "The case was damaged by everything that happened",
+            "The narrator has lost interest in the whole story",
+            "Something ordinary has lasted longer than the drama"
+          ],
+          "correct": 3,
+          "hint": { "en": "Think about what “outlived” means for an object." },
+          "funFact": { "en": "Skill: figurative language." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c14",
+          "label": { "en": "Question 2" },
+          "shortLabel": { "en": "Question 2" },
+          "kind": "tf",
+          "prompt": { "en": "By calling that silence “the healthiest decision he had made all year”, the narrator implicitly criticises Nicolás’s earlier choices." },
+          "correct": true,
+          "hint": { "en": "Think about what a superlative implies about the other decisions." },
+          "funFact": { "en": "Skill: implication." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c15",
+          "label": { "en": "Question 3" },
+          "shortLabel": { "en": "Question 3" },
+          "kind": "mc",
+          "prompt": { "en": "In “a balcony, a coat, a cold light in every photograph”, what does “cold” suggest?" },
+          "options": [
+            "It shows that the narrator envies her new life",
+            "It hints at an emotional chill behind the images",
+            "It suggests she is happier now than ever before",
+            "It shows the photographs were badly taken"
+          ],
+          "correct": 1,
+          "hint": { "en": "Think about the feeling of the whole list, not only the weather." },
+          "funFact": { "en": "Skill: connotation." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c16",
+          "label": { "en": "Question 4" },
+          "shortLabel": { "en": "Question 4" },
+          "kind": "tf",
+          "prompt": { "en": "“The floor opened” suggests that the truth came out slowly, bit by bit." },
+          "correct": false,
+          "hint": { "en": "How fast does a floor open under your feet?" },
+          "funFact": { "en": "Skill: figurative language." },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    }
+  ],
+  "supportLinks": [],
+  "pending": [
+    "Passages are literal (same as the B1 and C1 packs) and include sensitive content (surgery, pregnancy). No question asks about it.",
+    "Cards are mc/tf only (10 mc + 6 tf), correct options spread over positions 0-3. No cases file, as in short-circuit.json.",
+    "Skills tested: irony, tone, narrator reliability, connotation, implication and figurative language. Wording differs from the C1 pack."
+  ]
+}

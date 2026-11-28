@@ -10,11 +10,12 @@ import { BingoHost } from './live';
 import { BingoCard, Crown, Portrait } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
+import { ClassicLive } from './Classic';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
 
-export default function BingoHostRoute() {
+export default function BingoHostRoute({ layout = 'phones' }: { layout?: 'phones' | 'classic' }) {
   const { pack: slug = '' } = useParams();
   const [pack, setPack] = useState<BPack | null | undefined>(undefined);
   const [host, setHost] = useState<BingoHost | null>(null);
@@ -30,12 +31,12 @@ export default function BingoHostRoute() {
   if (pack === null) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>Bingo not found</h1><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
   if (pack && !relayConfigured()) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>The live server is not configured.</h1><p>Set VITE_RELAY_URL.</p><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
   if (!pack || !host) return <Themed theme={theme}><div /></Themed>;
-  return <Themed theme={pack.theme}><MotionConfig reducedMotion="user"><HostScreen host={host} pack={pack} /></MotionConfig></Themed>;
+  return <Themed theme={pack.theme}><MotionConfig reducedMotion="user"><HostScreen host={host} pack={pack} layout={layout} /></MotionConfig></Themed>;
 }
 
-const joinLink = (code: string) => `${publicBase()}/bingo/join/${code}`;
+export const joinLink = (code: string) => `${publicBase()}/bingo/join/${code}`;
 
-function HostScreen({ host, pack }: { host: BingoHost; pack: BPack }) {
+function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layout: 'phones' | 'classic' }) {
   useLive(host); useTick(500);
   const [snd, setSnd] = useState(sfxEnabled());
   const ph = host.phase;
@@ -45,6 +46,7 @@ function HostScreen({ host, pack }: { host: BingoHost; pack: BPack }) {
   }, [host]);
   const royal = pack.theme === 'british-royal';
   const winner = host.winner ? host.players.get(host.winner) : null;
+  if (layout === 'classic' && ph === 'live') return <ClassicLive host={host} pack={pack} />;
   return (
     <div className="bh" onPointerDown={unlockAudio}>
       <div className="bh-top">
@@ -56,6 +58,7 @@ function HostScreen({ host, pack }: { host: BingoHost; pack: BPack }) {
           {ph !== 'lobby' && <span className="bh-badge" style={{ fontSize: 18 }}>Room {host.code}</span>}
           <button type="button" className="bg-btn alt" aria-pressed={snd} onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? 'Sound on' : 'Sound off'}</button>
           {ph === 'live' && <button type="button" className="bg-btn danger" onClick={() => { if (confirm('End the game now?')) host.end(); }}>End game</button>}
+          <Link to={`/bingo/${pack.slug}/${layout === 'classic' ? 'host' : 'classic'}`} className="bg-btn alt" data-testid="switch-layout">{layout === 'classic' ? '📱 Phones layout' : '🖥️ Classic big screen'}</Link>
           <Link to="/events" className="bg-btn alt" onClick={() => { if (ph === 'ended') BingoHost.forget(pack.slug); }}>Exit</Link>
         </div>
       </div>
@@ -114,7 +117,7 @@ function Lobby({ host, pack }: { host: BingoHost; pack: BPack }) {
 }
 
 /* ------------------------------------------------------------------ players */
-function Players({ host, total }: { host: BingoHost; total: number }) {
+export function Players({ host, total }: { host: BingoHost; total: number }) {
   const list = host.ranking();
   return (
     <ul className="bh-players" aria-live="off">
@@ -205,7 +208,7 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
 const CONF = ['#C9A54A', '#8C1D2F', '#1F4E8C', '#FFFDF7', '#F6B42C', '#C2185B'];
 const ord = (n: number) => (n === 1 ? '1st' : n === 2 ? '2nd' : n === 3 ? '3rd' : `${n}th`);
 
-function Winner({ host, pack, peer }: { host: BingoHost; pack: BPack; peer: string }) {
+export function Winner({ host, pack, peer }: { host: BingoHost; pack: BPack; peer: string }) {
   const p = host.players.get(peer);
   if (!p) return null;
   const done = host.winners.length >= 3;

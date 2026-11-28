@@ -30,11 +30,6 @@
     { "id": "sophie", "name": "Sophie, Duchess of Edinburgh", "years": "1965 – present", "rel": "Daughter-in-law", "call": { "en": "Prince Edward's wife." }, "extra": { "en": "She married Prince Edward in 1999." } },
     { "id": "louise", "name": "Lady Louise Windsor", "years": "2003 – present", "rel": "Granddaughter", "call": { "en": "Prince Edward and Sophie's daughter." }, "extra": { "en": "She is older than her brother, James." } },
     { "id": "james", "name": "James, Earl of Wessex", "years": "2007 – present", "rel": "Grandson", "call": { "en": "Prince Edward and Sophie's son. He is the Queen's youngest grandchild." }, "extra": { "en": "He is younger than his sister, Louise." } },
-    { "id": "mark-phillips", "name": "Captain Mark Phillips", "years": "1948 – present", "rel": "Son-in-law", "call": { "en": "Princess Anne's first husband. He is Peter and Zara's father." }, "extra": { "en": "He won an Olympic gold medal in horse riding in 1972." } },
-    { "id": "george", "name": "Prince George", "years": "2013 – present", "rel": "Great-grandson", "call": { "en": "Prince William and Catherine's oldest child." }, "extra": { "en": "Born in 2013, he is a great-grandson of the Queen." } },
-    { "id": "charlotte", "name": "Princess Charlotte", "years": "2015 – present", "rel": "Great-granddaughter", "call": { "en": "Prince William and Catherine's daughter." }, "extra": { "en": "Born in 2015, she is a great-granddaughter of the Queen." } },
-    { "id": "louis", "name": "Prince Louis", "years": "2018 – present", "rel": "Great-grandson", "call": { "en": "Prince William and Catherine's youngest child." }, "extra": { "en": "Born in 2018, he is a great-grandson of the Queen." } },
-    { "id": "archie", "name": "Prince Archie", "years": "2019 – present", "rel": "Great-grandson", "call": { "en": "Prince Harry and Meghan's son." }, "extra": { "en": "Born in 2019, he is a great-grandson of the Queen." } },
-    { "id": "lilibet", "name": "Princess Lilibet", "years": "2021 – present", "rel": "Great-granddaughter", "call": { "en": "Prince Harry and Meghan's daughter." }, "extra": { "en": "Born in 2021, she is a great-granddaughter of the Queen." } }
+    { "id": "mark-phillips", "name": "Captain Mark Phillips", "years": "1948 – present", "rel": "Son-in-law", "call": { "en": "Princess Anne's first husband. He is Peter and Zara's father." }, "extra": { "en": "He won an Olympic gold medal in horse riding in 1972." } }
   ]
 }

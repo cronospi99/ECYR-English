@@ -4,7 +4,8 @@ import { BingoJoin, BingoPlay } from './Client';
 import BingoHostRoute from './Host';
 
 /* Bingo by QR (anti-cheat: the host only accepts a mark if the item was already called).
-   /bingo/:pack/host      projector (teacher)
+   /bingo/:pack/host      projector (teacher), phones + QR layout
+   /bingo/:pack/classic   same live engine, "Classic big screen" layout (carousel + A/B/Y buttons)
    /bingo/join[/:code]    public: join with a code     /bingo/play/:code   the phone's card */
 export default function BingoApp() {
   return (
@@ -13,6 +14,7 @@ export default function BingoApp() {
       <Route path="join/:code" element={<BingoJoin />} />
       <Route path="play/:code" element={<BingoPlay />} />
       <Route path=":pack/host" element={<TeacherOnly><BingoHostRoute /></TeacherOnly>} />
+      <Route path=":pack/classic" element={<TeacherOnly><BingoHostRoute layout="classic" /></TeacherOnly>} />
       <Route path="*" element={<Navigate to="/events" replace />} />
     </Routes>
   );

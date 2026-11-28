@@ -3,21 +3,23 @@
    same pure rules from src/lib/clueHunt). Plain classes with subscribe(), no React. */
 import { Relay, makeCode, makeId, type Envelope, type NetStatus } from '@/lib/relay';
 import type { HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
-import { allCards, cleanProg, cpDone, emptyProg, findCard, hintCount, hitCount, lastSolveAt, missCount, normalizePack, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
+import { allCards, cardsOf, cleanProg, cpDone, emptyProg, findCard, hintCount, hitCount, lastSolveAt, missCount, normalizePack, score, solvedCount, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
 import { loadPack } from '@/lib/clueHunt/packs';
-import { isEmblem, shortLabel, shortOf } from './art';
+import { isEmblem, shortLabel } from './art';
 
 export const MAX_TEAMS = 30;
+/** Rounds replace the secret code words: every card is always open, the host decides which round is current. */
+const ROUND_OPTS: HuntOpts = { codes: false, drafts: false, showText: true };
 export const cleanName = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 18);
 
 export type Phase = 'lobby' | 'live' | 'paused' | 'ended';
-export interface PubTeam { peer: string; name: string; emb: string; online: boolean; score: number; solved: number; cps: boolean[]; hints: number; last: number; hits: number; misses: number }
-export interface Pub { pack: string; phase: Phase; opts: HuntOpts; minutes: number; /** ms left at `at` */ left: number; elapsed: number; total: number; teams: PubTeam[] }
+export interface PubTeam { peer: string; name: string; emb: string; online: boolean; score: number; solved: number; cps: boolean[]; hints: number; last: number; hits: number; misses: number; /** cards answered in the current round */ rd: number }
+export interface Pub { pack: string; phase: Phase; /** current round, 0-based */ round: number; /** cards in the current round */ roundTotal: number; opts: HuntOpts; minutes: number; /** ms left at `at` */ left: number; elapsed: number; total: number; teams: PubTeam[] }
 export interface FeedItem { id: number; at: number; kind: 'join' | 'unlock' | 'solve' | 'miss' | 'diya' | 'hint' | 'leave'; team: string; emb: string; card?: { en: string; fr?: string } }
 export interface HostSettings { codes: boolean; drafts: boolean; showText: boolean; minutes: number }
 
 interface Team { peer: string; name: string; emb: string; online: boolean; joinedAt: number; prog: TeamProg }
-interface Saved { code: string; set: HostSettings; phase: Phase; remaining: number; elapsed: number; since: number; teams: { peer: string; name: string; emb: string; joinedAt: number; prog: TeamProg }[]; feed: FeedItem[] }
+interface Saved { code: string; round: number; set: HostSettings; phase: Phase; remaining: number; elapsed: number; since: number; teams: { peer: string; name: string; emb: string; joinedAt: number; prog: TeamProg }[]; feed: FeedItem[] }
 const KEY = (slug: string) => `hunt:host:${slug}`;
 type Wire = { k: string; [x: string]: unknown };
 
@@ -26,12 +28,13 @@ export class HuntHost {
   readonly code: string;
   readonly slug: string;
   readonly pack: HuntPack;
-  set: HostSettings = { codes: true, drafts: false, showText: true, minutes: 30 };
+  set: HostSettings = { codes: true, drafts: false, showText: true, minutes: 180 };
   phase: Phase = 'lobby';
+  round = 0;
   net: NetStatus = 'connecting';
   teams = new Map<string, Team>();
   feed: FeedItem[] = [];
-  private remaining = 30 * 60000;
+  private remaining = 180 * 60000;
   private elapsedBase = 0;
   private since = 0;
   private feedId = 1;
@@ -45,6 +48,7 @@ export class HuntHost {
     this.slug = slug; this.pack = pack;
     this.code = saved?.code ?? makeCode();
     if (saved) {
+      this.round = Math.max(0, Math.min(pack.checkpoints.length - 1, Math.round(saved.round)));
       this.set = { ...this.set, ...saved.set };
       this.phase = saved.phase; this.remaining = saved.remaining; this.elapsedBase = saved.elapsed; this.since = saved.since;
       for (const t of saved.teams) this.teams.set(t.peer, { ...t, online: false, prog: cleanProg(t.prog) });
@@ -58,11 +62,18 @@ export class HuntHost {
     this.persist();
   }
   static restore(slug: string): Saved | null {
-    try { const v = JSON.parse(localStorage.getItem(KEY(slug)) ?? 'null') as Saved | null; return v && typeof v.code === 'string' ? v : null; } catch { return null; }
+    try { const v = JSON.parse(localStorage.getItem(KEY(slug)) ?? 'null') as Saved | null; return v && typeof v.code === 'string' && typeof v.round === 'number' && Array.isArray(v.teams) && v.set && typeof v.set === 'object' ? v : null; /* old code-based saves have no round: start from the lobby */ } catch { return null; }
   }
   static forget(slug: string) { try { localStorage.removeItem(KEY(slug)); } catch { /* ignore */ } }
 
-  get opts(): HuntOpts { return { codes: this.set.codes, drafts: this.set.drafts, showText: this.set.showText !== false }; }
+  get opts(): HuntOpts { return ROUND_OPTS; }
+  get cp() { return this.pack.checkpoints[this.round]!; }
+  get rounds() { return this.pack.checkpoints.length; }
+  get isLast() { return this.round >= this.rounds - 1; }
+  /** Cards answered by a team in the current round. */
+  roundSolved(t: Team | TeamProg) { const g = 'prog' in t ? t.prog : t; return cardsOf(this.cp, this.opts).filter((c) => g.solved[c.id]).length; }
+  /** Every online team has answered all the cards of this round. */
+  get allDone() { const on = this.list.filter((t) => t.online); const n = cardsOf(this.cp, this.opts).length; return on.length > 0 && on.every((t) => this.roundSolved(t) >= n); }
   get list(): Team[] { return [...this.teams.values()].sort((a, b) => a.joinedAt - b.joinedAt); }
   get running() { return this.phase === 'live'; }
   left() { return this.phase === 'live' ? Math.max(0, this.remaining - (Date.now() - this.since)) : this.remaining; }
@@ -73,7 +84,7 @@ export class HuntHost {
   close() { clearInterval(this.loop); this.offs.forEach((f) => f()); this.relay.close(); }
 
   private persist() {
-    const s: Saved = { code: this.code, set: this.set, phase: this.phase, remaining: this.remaining, elapsed: this.elapsedBase, since: this.since, teams: this.list.map(({ peer, name, emb, joinedAt, prog }) => ({ peer, name, emb, joinedAt, prog })), feed: this.feed.slice(-40) };
+    const s: Saved = { code: this.code, round: this.round, set: this.set, phase: this.phase, remaining: this.remaining, elapsed: this.elapsedBase, since: this.since, teams: this.list.map(({ peer, name, emb, joinedAt, prog }) => ({ peer, name, emb, joinedAt, prog })), feed: this.feed.slice(-40) };
     try { localStorage.setItem(KEY(this.slug), JSON.stringify(s)); } catch { /* ignore */ }
   }
   private log(kind: FeedItem['kind'], t: Team, card?: FeedItem['card']) {
@@ -85,9 +96,9 @@ export class HuntHost {
     const o = this.opts;
     const teams: PubTeam[] = this.list.map((t) => ({
       peer: t.peer, name: t.name, emb: t.emb, online: t.online, score: score(t.prog), solved: solvedCount(t.prog, this.pack, o),
-      cps: this.pack.checkpoints.map((cp) => cpDone(t.prog, cp, o)), hints: hintCount(t.prog), last: lastSolveAt(t.prog), hits: hitCount(t.prog, this.pack, o), misses: missCount(t.prog, this.pack, o),
+      cps: this.pack.checkpoints.map((cp) => cpDone(t.prog, cp, o)), hints: hintCount(t.prog), last: lastSolveAt(t.prog), rd: this.roundSolved(t), hits: hitCount(t.prog, this.pack, o), misses: missCount(t.prog, this.pack, o),
     }));
-    return { pack: this.slug, phase: this.phase, opts: o, minutes: this.set.minutes, left: this.left(), elapsed: this.elapsed(), total: this.totalCards(), teams };
+    return { pack: this.slug, phase: this.phase, round: this.round, roundTotal: cardsOf(this.cp, o).length, opts: o, minutes: this.set.minutes, left: this.left(), elapsed: this.elapsed(), total: this.totalCards(), teams };
   }
   /** Teams ranked: points, then fewer hints, then who finished first. */
   ranking(): PubTeam[] { return this.pub().teams.sort((a, b) => b.score - a.score || b.hits - a.hits || a.hints - b.hints || a.last - b.last); }
@@ -103,6 +114,8 @@ export class HuntHost {
   pause() { if (this.phase !== 'live') return; this.freeze(); this.phase = 'paused'; this.bump(); }
   resume() { if (this.phase !== 'paused') return; this.phase = 'live'; this.since = Date.now(); this.bump(); }
   addMinutes(n: number) { if (this.phase === 'live') { this.freeze(); this.since = Date.now(); this.remaining += n * 60000; } else if (this.phase === 'paused') this.remaining += n * 60000; this.bump(); }
+  /** Next round, or (on the last one) finish → podium. */
+  next() { if (this.phase !== 'live' && this.phase !== 'paused') return; if (this.isLast) { this.end(); return; } this.round++; this.bump(); }
   end() { if (this.phase === 'ended' || this.phase === 'lobby') return; this.freeze(); this.phase = 'ended'; this.remaining = Math.max(0, this.remaining); this.bump(); this.onEnd?.(); }
   kick(peer: string) { this.relay.send({ k: 'kick' }, peer); this.teams.delete(peer); this.bump(); }
 
@@ -140,17 +153,10 @@ export class HuntHost {
       }
       case 'peek': this.relay.send({ k: 'pub', st: this.pub() }, peer); break; // join page: which pack is this room? (does not register a team)
       case 'need': this.relay.send({ k: 'pack', pack: this.pack }, peer); break;
-      case 'code': {
-        const t = this.teams.get(peer);
-        if (!t || this.phase !== 'live' || !o.codes) return;
-        const had = t.prog.unlocked.length;
-        if (tryUnlock(this.pack, t.prog, String(d.cp), String(d.text ?? '').slice(0, 60)) && t.prog.unlocked.length > had) this.log('unlock', t, shortOf(this.pack.checkpoints.find((c) => c.id === d.cp)!.title));
-        this.sendMe(peer); this.bump();
-        break;
-      }
       case 'ans': {
         const t = this.teams.get(peer);
         if (!t || this.phase !== 'live') return;
+        if (!cardsOf(this.cp, o).some((c) => c.id === String(d.card))) return; // only the current round
         const r = trySolve(this.pack, t.prog, String(d.card), String(d.text ?? '').slice(0, 200), o, this.elapsed());
         const card = r.ok ? r.card : r.reason === 'miss' ? r.card : null;
         if (card) {
@@ -202,20 +208,14 @@ export class HuntClient {
   close() { this.offs.forEach((f) => f()); this.relay.close(); }
   private hello() { this.relay.send({ k: 'hi', name: this.name, emb: this.emb, fresh: this.fresh }, 'host'); this.fresh = false; }
   setEmblem(id: string) { this.emb = id; this.hello(); }
-  get opts(): HuntOpts { return this.pub?.opts ?? { codes: true, drafts: false, showText: true }; }
+  get opts(): HuntOpts { return this.pub?.opts ?? ROUND_OPTS; }
+  get round() { return this.pub?.round ?? 0; }
   get phase(): Phase { return this.pub?.phase ?? 'lobby'; }
   /** ms left now (counts down locally between messages). */
   left() { return !this.pub ? 0 : this.pub.phase === 'live' ? Math.max(0, this.pub.left - (Date.now() - this.pubAt)) : this.pub.left; }
   elapsed() { return !this.pub ? 0 : this.pub.elapsed + (this.pub.phase === 'live' ? Date.now() - this.pubAt : 0); }
   rank() { const ts = [...(this.pub?.teams ?? [])].sort((a, b) => b.score - a.score || a.last - b.last); const i = ts.findIndex((t) => t.peer === this.peer); return i < 0 ? 0 : i + 1; }
 
-  unlock(cpId: string, text: string): boolean {
-    if (!this.pack) return false;
-    const ok = tryUnlock(this.pack, this.prog, cpId, text);
-    this.relay.send({ k: 'code', cp: cpId, text }, 'host');
-    this.bump();
-    return ok;
-  }
   answer(cardId: string, text: string): SolveResult {
     if (!this.pack) return { ok: false, reason: 'unknown' };
     const r = trySolve(this.pack, this.prog, cardId, text, this.opts, this.elapsed());

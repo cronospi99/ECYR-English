@@ -1,40 +1,11 @@
-import { useId, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import type { BItem, BPack } from '@/lib/eventBingo/types';
 import { colsOf } from '@/lib/eventBingo/types';
 
-/** The five great-grandchildren have no photo in the family tree: they are drawn in code. */
-const NO_PHOTO = new Set(['george', 'charlotte', 'louis', 'archie', 'lilibet']);
-export const royalPhoto = (id: string) => (NO_PHOTO.has(id) ? null : `/modules/events/royal/${id}.webp`);
+export const royalPhoto = (id: string) => `/modules/events/royal/${id}.webp`;
 
-const KID: Record<string, { hair: string; long: boolean; bow?: string; boy: boolean }> = {
-  george: { hair: '#7a5230', long: false, boy: true }, charlotte: { hair: '#8a6035', long: true, bow: '#C9A54A', boy: false },
-  louis: { hair: '#9a7440', long: false, boy: true }, archie: { hair: '#b8581f', long: false, boy: true }, lilibet: { hair: '#c0692a', long: true, bow: '#8C1D2F', boy: false },
-};
-function KidPortrait({ id }: { id: string }) {
-  const k = KID[id] ?? KID.george!;
-  const u = useId().replace(/:/g, '');
-  return (
-    <svg viewBox="0 0 130 100" className="bc-photo" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <defs><linearGradient id={`kb${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d8fb8" /><stop offset="1" stopColor="#1F3A63" /></linearGradient></defs>
-      <rect width="130" height="100" fill={`url(#kb${u})`} />
-      <ellipse cx="65" cy="52" rx="46" ry="44" fill="#fff" opacity=".12" />
-      {k.long && <path d="M40,46 C36,80 44,92 52,94 L78,94 C86,92 94,80 90,46 Z" fill={k.hair} />}
-      <path d="M26,100 C28,78 46,72 65,72 C84,72 102,78 104,100Z" fill={k.boy ? '#1F4E8C' : '#8C1D2F'} />
-      <path d="M52,72 L65,86 L78,72Z" fill="#FFFDF7" />
-      <rect x="58" y="62" width="14" height="14" rx="5" fill="#f0c9a4" />
-      <ellipse cx="65" cy="46" rx="24" ry="26" fill="#f6d3b3" />
-      <path d={k.long ? 'M41,44 C40,22 56,18 65,19 C76,18 90,24 89,44 C84,34 74,30 65,30 C56,30 46,34 41,44Z' : 'M41,44 C39,22 54,17 66,18 C80,18 91,26 89,44 C86,34 80,28 68,30 C58,28 46,32 41,44Z'} fill={k.hair} />
-      <circle cx="56" cy="48" r="3" fill="#1D2433" /><circle cx="74" cy="48" r="3" fill="#1D2433" />
-      <circle cx="57" cy="47" r="1" fill="#fff" /><circle cx="75" cy="47" r="1" fill="#fff" />
-      <ellipse cx="50" cy="56" rx="5" ry="3" fill="#e8908a" opacity=".5" /><ellipse cx="80" cy="56" rx="5" ry="3" fill="#e8908a" opacity=".5" />
-      <path d="M58,59 C62,64 68,64 72,59" stroke="#8a3b3b" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {k.bow && <g><path d="M62,22 L50,16 L50,28Z M68,22 L80,16 L80,28Z" fill={k.bow} /><circle cx="65" cy="22" r="3.5" fill={k.bow} /></g>}
-    </svg>
-  );
-}
 export function Portrait({ item, className }: { item: BItem; className?: string }) {
-  const src = royalPhoto(item.id);
-  return src ? <img src={src} alt="" className={`bc-photo ${className ?? ''}`} draggable={false} loading="lazy" /> : <KidPortrait id={item.id} />;
+  return <img src={royalPhoto(item.id)} alt="" className={`bc-photo ${className ?? ''}`} draggable={false} loading="lazy" />;
 }
 
 /** Wax seal: irregular burgundy disc with an engraved crown. */
