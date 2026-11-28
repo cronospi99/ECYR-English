@@ -15,9 +15,9 @@ function KidPortrait({ id }: { id: string }) {
   const u = useId().replace(/:/g, '');
   return (
     <svg viewBox="0 0 130 100" className="bc-photo" preserveAspectRatio="xMidYMid slice" aria-hidden>
-      <defs><linearGradient id={`kb${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b5f8f" /><stop offset="1" stopColor="#14213D" /></linearGradient></defs>
+      <defs><linearGradient id={`kb${u}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6d8fb8" /><stop offset="1" stopColor="#1F3A63" /></linearGradient></defs>
       <rect width="130" height="100" fill={`url(#kb${u})`} />
-      <circle cx="104" cy="22" r="22" fill="#C9A54A" opacity=".18" />
+      <ellipse cx="65" cy="52" rx="46" ry="44" fill="#fff" opacity=".12" />
       {k.long && <path d="M40,46 C36,80 44,92 52,94 L78,94 C86,92 94,80 90,46 Z" fill={k.hair} />}
       <path d="M26,100 C28,78 46,72 65,72 C84,72 102,78 104,100Z" fill={k.boy ? '#1F4E8C' : '#8C1D2F'} />
       <path d="M52,72 L65,86 L78,72Z" fill="#FFFDF7" />

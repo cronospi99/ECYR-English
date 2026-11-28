@@ -34,7 +34,7 @@
 .bg[data-theme='british-royal'] .bc-frame .bc-photo { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 2px; }
 .bg[data-theme='british-royal'] .bc-name { font-family: 'Cinzel', serif; font-weight: 700; font-size: 10.5px; text-transform: uppercase; line-height: 1.08; max-width: 100%; height: 2.16em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #1D2433; padding: 0 1px; flex: none; }
 .bg[data-theme='british-royal'] .bc-cell.is-marked .bc-photo { filter: saturate(.6); }
-.bg[data-theme='british-royal'] .bc-stamp { position: absolute; right: 2px; bottom: 22px; width: 34px; height: 34px; opacity: .92; animation: bc-seal .22s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+.bg[data-theme='british-royal'] .bc-stamp { position: absolute; right: 5px; top: 5px; width: 28px; height: 28px; margin: 0; opacity: .92; animation: bc-seal .22s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
 .bg[data-theme='british-royal'] .bc-cell.is-marked { animation: bc-gold .5s ease-out; }
 @keyframes bc-seal { from { transform: scale(1.8); opacity: 0; } to { transform: scale(1); opacity: .92; } }
 @keyframes bc-gold { from { box-shadow: 0 0 0 0 rgba(201,165,74,.7), 0 2px 0 #9C7A2B; } 60% { box-shadow: 0 0 24px 8px rgba(201,165,74,.55), 0 2px 0 #9C7A2B; } to { box-shadow: 0 2px 0 #9C7A2B; } }
@@ -153,8 +153,9 @@
 .bh-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: calc(var(--k) * 1); }
 
 /* winner */
-.bw { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto; gap: calc(var(--k) * 3); align-items: center; padding: calc(var(--k) * 3); background: color-mix(in srgb, var(--bg) 92%, transparent); animation: bw-iris .7s cubic-bezier(.22,.9,.3,1) both; overflow: auto; }
+.bw { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto; gap: calc(var(--k) * 3); align-items: center; padding: calc(var(--k) * 3); background: #0b1226f2; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: bw-iris .7s cubic-bezier(.22,.9,.3,1) both; overflow: auto; }
 @keyframes bw-iris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(150% at 50% 50%); } }
+.bw[data-theme='diwali'] { background: #12051fF2; }
 .bw h1 { font: 400 calc(var(--k) * 11.5) / 1 'Chango', Impact, sans-serif; color: var(--accent); -webkit-text-stroke: 8px #14100C; paint-order: stroke fill; text-shadow: 6px 6px 0 #14100C; text-transform: none; letter-spacing: 0; animation: bw-pop .7s cubic-bezier(.34,1.56,.64,1) both; }
 .bw[data-theme='british-royal'] h1 { font-family: 'Cinzel', serif; font-weight: 700; }
 .bw .name { font: 800 calc(var(--k) * 5) / 1.1 var(--font-display); margin: calc(var(--k) * 1) 0; overflow-wrap: anywhere; }
