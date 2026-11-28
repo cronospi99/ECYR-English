@@ -60,7 +60,7 @@
             "It was a professional duty that he performed coldly",
             "It was motivated by a hope of being rewarded",
             "It was carefully limited to protect his own career",
-            "It was so earnest that failure seemed unthinkable"
+            "It was intense and total, as if any mistake could be fatal"
           ],
           "correct": 3,
           "hint": { "en": "What could happen if the wiring of a hospital failed?" },
@@ -114,7 +114,7 @@
           ],
           "correct": 2,
           "hint": { "en": "He was short of money before the end of the month." },
-          "funFact": { "en": "An advance is money paid earlier than normal; it must be balanced against later pay." },
+          "funFact": { "en": "An advance is money paid earlier than normal; it is later taken out of your pay." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -127,7 +127,7 @@
           "prompt": { "en": "'Men in love are terrible engineers.' What does the narrator mean?" },
           "options": [
             "Technicians who work with electricity rarely fall in love",
-            "Strong emotion can overrule even expert technical knowledge",
+            "Strong emotion can override even expert technical knowledge",
             "Engineers who fall in love must stop working for a while",
             "Lucho's technical training was weak from the very start"
           ],
@@ -173,7 +173,7 @@
       "blurb": { "en": "Distance and a phone call change everything: Nodes 05 and 06." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 05 — Transfer\n\nAfter almost two years, Lucho was transferred to Ibagué.\n\nHe told himself that it was only a change of address. “If we organise the weekends, we'll be fine,” he said, and he believed it.\n\nHaving spent two years adapting himself to her schedule, her moods and her emergencies, he had almost forgotten how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He would rather have been exhausted than idle, so he worked late, called her at eleven, and counted days.\n\nDistance does not break a relationship on its own. What distance does is remove the noise, and in the silence you finally hear what the relationship actually sounds like.\n\nWhat Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it.\n\nShe did it on a Tuesday, over the phone, in the same calm voice she used for everything else. She said she needed her freedom; she said he deserved somebody his own age; she said several things that sounded reasonable and explained nothing.\n\nNo sooner had she finished than he was apologising — although he could not have said what for.\n\nHe hung up. Two years, a raised credit limit and a family he had stopped visiting: that was the invoice.\n\nA fuse is designed to break so that the rest of the system survives. Technically, then, he had been saved. He did not feel saved. He felt like a house at three in the morning, with everything switched off.\n\nIf he had understood, at twenty-three, what a whim really costs, his twenty-fifth year would look completely different today."
+        "en": "Node 05 — Transfer\n\nAfter almost two years, Lucho was transferred to Ibagué.\n\nHe told himself that it was only a change of address. “If we organise the weekends, we'll be fine,” he said, and he believed it.\n\nHaving spent two years adapting himself to her schedule, her moods and her emergencies, he had almost forgotten how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He would rather have been exhausted than idle, so he worked late, called her at eleven, and counted days.\n\nDistance does not break a relationship on its own. What distance does is remove the noise, and in the silence you finally hear what the relationship actually sounds like.\n\nWhat Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it.\n\nShe did it on a Tuesday, over the phone, in the same calm voice she used for everything else. She said she needed her freedom; she said he deserved somebody his own age; she said several things that sounded reasonable and explained nothing.\n\nNo sooner had she finished than he was apologising — although he could not have said what for.\n\nHe hung up. Two years, a raised credit limit and a family he had stopped visiting: that was the invoice.\n\nA fuse is designed to break so that the rest of the system survives. Technically, then, he had been saved. He did not feel saved. He felt like a house at three in the morning, with everything switched off.\n\nIf he had understood, at twenty-five, what a whim really costs, his life would look completely different today."
       },
       "cards": [
         {
@@ -181,12 +181,12 @@
           "label": { "en": "Question 1" },
           "shortLabel": { "en": "Question 1" },
           "kind": "mc",
-          "prompt": { "en": "Why does the narrator place 'unbearable' after the adjectives 'clean, quiet' in Node 05?" },
+          "prompt": { "en": "'His new apartment was clean, quiet and unbearable.' What is the effect of ending the list with 'unbearable'?" },
           "options": [
-            "To show that its calm and order were exactly the problem",
-            "To show that Lucho had chosen it without enough care",
-            "To show that he preferred the old apartment in Buga",
-            "To show that the rent was too high for his salary"
+            "It shows that the calm and order were exactly the problem",
+            "It shows that the noise of the city kept him awake at night",
+            "It shows that the place was dirty and needed many repairs",
+            "It shows that the rent was far too high for his salary"
           ],
           "correct": 0,
           "hint": { "en": "Think about what a quiet, tidy place meant for a man who 'would rather have been exhausted'." },
@@ -205,7 +205,7 @@
             "It destroys the bond unless the couple meet each week",
             "It makes each person's feelings stronger than before",
             "It gives people time to find somebody more suitable",
-            "It removes the background noise so the real state is heard"
+            "It lets you hear what the relationship is really like"
           ],
           "correct": 3,
           "hint": { "en": "Read the first sentence after 'Distance does not break a relationship on its own'." },
@@ -240,8 +240,8 @@
             "Satisfaction that Lucho's mistakes were finally behind him"
           ],
           "correct": 2,
-          "hint": { "en": "A past unreal conditional ('If he had understood...') usually expresses what?" },
-          "funFact": { "en": "Third-conditional structures often express regret about the past." },
+          "hint": { "en": "An unreal past condition ('If he had understood...') usually expresses what?" },
+          "funFact": { "en": "This is a mixed conditional: an unreal past condition with a present result ('would look ... today'). It often expresses regret." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -255,7 +255,7 @@
       "blurb": { "en": "A new relationship and a quiet problem: Nodes 07 and 08." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 07 — Parallel branch\n\nHe did not wait. Within a few weeks he was with Silvia, a twenty-two-year-old girl who laughed easily and, at the beginning, asked very few questions.\n\nThe relationship became physical almost immediately, and for a while Lucho mistook intensity for intimacy.\n\nBut something had been left behind in Buga. The patience. The small attentions. The ridiculous devotion. None of it ever appeared again. He was affectionate, but efficiently. Present, but not really.\n\nSilvia noticed. She had never met Carolina, yet she could feel her, the way you feel a wall in a dark room.\n\n“You treat me like an obligation,” she told him.\n“That's not true,” he said, and changed the subject — which is a way of admitting things.\n\nShe has threatened to leave him at least five times. She has never packed a single bag.\n\nNode 08 — Steady state\n\nThen, one night, she told him something she had clearly been carrying for weeks: her ex-boyfriend had come to the house once.\n\nNothing had happened, she said — and it probably hadn't. What she did not explain was why she had said nothing for so long.\n\nLucho understood more than he admitted. He must have felt it long before she confessed it; a man who has lived with silence learns its shape.\n\nAnd yet he did nothing. He did not shout. He did not investigate. He did not leave. He simply carried on as usual, as if the conversation had been a small maintenance issue in an otherwise functioning system.\n\nSilvia is tired. Not angry — tired, which is far more dangerous. Anger is current; exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.\n\nThe system is still running. All the lights are on. But if you put your hand on the wall, you can feel the heat."
+        "en": "Node 07 — Parallel branch\n\nHe did not wait. Within a few weeks he was with Silvia, a twenty-two-year-old woman who laughed easily and, at the beginning, asked very few questions.\n\nThe relationship became physical almost immediately, and for a while Lucho mistook intensity for intimacy.\n\nBut something had been left behind in Buga. The patience. The small attentions. The ridiculous devotion. None of it ever appeared again. He was affectionate, but efficiently. Present, but not really.\n\nSilvia noticed. She had never met Carolina, yet she could feel her, the way you feel a wall in a dark room.\n\n“You treat me like an obligation,” she told him.\n“That's not true,” he said, and changed the subject — which is a way of admitting things.\n\nShe has threatened to leave him at least five times. She has never packed a single bag.\n\nNode 08 — Steady state\n\nThen, one night, she told him something she had clearly been carrying for weeks: her ex-boyfriend had come to the house once.\n\nNothing had happened, she said — and it probably hadn't. What she did not explain was why she had said nothing for so long.\n\nLucho understood more than he admitted. He must have felt it long before she confessed it; a man who has lived with silence learns its shape.\n\nAnd yet he did nothing. He did not shout. He did not investigate. He did not leave. He simply carried on as usual, as if the conversation had been a small maintenance issue in an otherwise functioning system.\n\nSilvia is tired. Not angry — tired, which is far more dangerous. Anger is current; exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.\n\nThe system is still running. All the lights are on. But if you put your hand on the wall, you can feel the heat."
       },
       "cards": [
         {
@@ -298,7 +298,7 @@
           "prompt": { "en": "In Node 08, what does the narrator suggest is the real issue in Silvia's story about her ex-boyfriend?" },
           "options": [
             "The fact that he had come to the house uninvited",
-            "The suspicion that nothing had really happened there",
+            "The suspicion that something had happened between them",
             "Her reason for staying silent about it for so long",
             "The risk that he might return to the house again"
           ],
@@ -314,7 +314,7 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "tf",
-          "prompt": { "en": "The narrator assumes that Lucho already sensed something before Silvia confessed." },
+          "prompt": { "en": "The narrator concludes that Lucho had already sensed something before Silvia confessed." },
           "correct": true,
           "hint": { "en": "Look for 'must have felt it long before'." },
           "funFact": { "en": "'Must have + past participle' expresses a strong deduction about the past." },
@@ -327,7 +327,7 @@
   ],
   "supportLinks": [],
   "pending": [
-    "Passages are the literal B2 text. Node 06 ends with 'at twenty-three ... his twenty-fifth year', which is not consistent with Lucho being twenty-five when he arrives in Buga. No question depends on it.",
+    "Passages are the literal B2 text. The last line of Node 06 was corrected to 'at twenty-five ... his life would look completely different today' (and 'girl' became 'woman' in Node 07) so that the age is consistent with Node 01. The B2 pack has the same two changes.",
     "Items q1, q3, q4, q9 and q13 test implied meaning and metaphor: the correct option is the best reading, so the teacher should be ready to justify it orally.",
     "Node 07 still contains 'The relationship became physical almost immediately' (literal passage). No question asks about it."
   ]

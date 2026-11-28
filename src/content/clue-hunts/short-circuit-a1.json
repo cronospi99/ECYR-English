@@ -26,6 +26,7 @@
           "prompt": { "en": "Which town does Lucho go to?" },
           "answer": { "en": "Buga" },
           "accept": ["\\bbuga\\b"],
+          "fuzzy": ["buga"],
           "nudge": ["pueblo", "ciudad"],
           "hint": { "en": "Read the first paragraph. The town has a short name." },
           "funFact": { "en": "We say 'a town called Buga' to give the name of a place." },
@@ -41,9 +42,11 @@
           "prompt": { "en": "How old is Lucho?" },
           "answer": { "en": "Twenty-five" },
           "accept": ["(^| )(25|twenty ?five)( |$)"],
+          "reject": ["\\b(45|17|22|forty|seventeen)\\b"],
+          "fuzzy": ["twenty", "five"],
           "nudge": ["veinticinco"],
           "hint": { "en": "Look for his age in the second sentence." },
-          "funFact": { "en": "We say 'He is twenty-five years old' or just 'He is twenty-five'." },
+          "funFact": { "en": "We say 'He is twenty-five years old' or just 'He is twenty-five'. Not 'He has twenty-five years'." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -59,7 +62,7 @@
           "fuzzy": ["engineer"],
           "nudge": ["ingeniero", "ingeniera"],
           "hint": { "en": "The first sentence says what he is." },
-          "funFact": { "en": "Engineer is a job word. We say 'an engineer' because the word starts with a vowel sound." },
+          "funFact": { "en": "Engineer is a job." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -72,6 +75,7 @@
           "prompt": { "en": "Who does Lucho meet at work?" },
           "answer": { "en": "Carolina" },
           "accept": ["\\bcarolina\\b"],
+          "reject": ["\\bsilvia\\b"],
           "fuzzy": ["carolina"],
           "nudge": ["mujer", "ella"],
           "hint": { "en": "It is a woman. She is forty-five." },
@@ -89,7 +93,7 @@
       "blurb": { "en": "Carolina wants many things, and Lucho forgets his parents." },
       "icon": "lantern",
       "passage": {
-        "en": "Carolina wants many things. She wants dinners, trips and a new phone. Lucho pays for everything. He asks his boss for money two times. Every month, he has no money left. He says, “I am not paying. I am helping.”\n\nLucho's parents live in Manizales. First, he visits them every month. Then he visits them every two months. His mother calls, but he does not answer. His father writes short messages. After more than a year, Lucho does not visit them."
+        "en": "Carolina wants many things. She wants dinners, trips and a new phone. Lucho pays for everything. He asks his boss for money two times. Every month, he has no money left. He says, “It is OK. I am only helping her.”\n\nLucho's parents live in Manizales. At first, he visits them every month. Then he visits them every two months. His mother calls, but he does not answer. His father writes short messages. Then he stops. For more than a year, he does not visit them."
       },
       "cards": [
         {
@@ -97,9 +101,10 @@
           "label": { "en": "Question 1" },
           "shortLabel": { "en": "Question 1" },
           "kind": "question",
-          "prompt": { "en": "Carolina wants a new thing. What is it?" },
+          "prompt": { "en": "What new thing does Carolina want?" },
           "answer": { "en": "A phone" },
           "accept": ["\\b(phone|cell ?phone|mobile|smartphone|telephone)\\b"],
+          "fuzzy": ["phone"],
           "nudge": ["telefono", "celular", "movil"],
           "hint": { "en": "Look at the list: dinners, trips and a new ... ?" },
           "funFact": { "en": "Phone is short for telephone. Many people also say cellphone or mobile." },
@@ -131,6 +136,7 @@
           "prompt": { "en": "How many times does Lucho ask his boss for money?" },
           "answer": { "en": "Two times" },
           "accept": ["(^| )(2|two|twice)( |$)"],
+          "reject": ["\\b(one|1|three|3|four|4)\\b"],
           "nudge": ["dos"],
           "hint": { "en": "Read the sentence that begins 'He asks his boss'." },
           "funFact": { "en": "Two times and twice mean the same thing." },
@@ -146,6 +152,7 @@
           "prompt": { "en": "Who writes short messages to Lucho?" },
           "answer": { "en": "His father" },
           "accept": ["\\b(father|dad|daddy)\\b"],
+          "fuzzy": ["father"],
           "nudge": ["padre", "papa"],
           "hint": { "en": "His mother calls. Who writes?" },
           "funFact": { "en": "Father and dad mean the same. Dad is more informal." },
@@ -188,7 +195,9 @@
           "kind": "question",
           "prompt": { "en": "What time does Lucho call Carolina every night?" },
           "answer": { "en": "At eleven" },
-          "accept": ["(^| )(11|eleven)(pm| |$)"],
+          "accept": ["(^| )(11|23|eleven)(h|pm| |$)"],
+          "reject": ["\\b(three|3)\\b"],
+          "fuzzy": ["eleven"],
           "nudge": ["once"],
           "hint": { "en": "He works late and then he calls. Find the time in the first paragraph." },
           "funFact": { "en": "We use 'at' with clock times: at eleven, at three, at noon." },
@@ -201,7 +210,7 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "On which day does Carolina call him?" },
+          "prompt": { "en": "What day does Carolina call him?" },
           "answer": { "en": "Tuesday" },
           "accept": ["\\b(tuesday|tues|tue)\\b"],
           "fuzzy": ["tuesday"],
@@ -237,7 +246,7 @@
       "blurb": { "en": "Lucho has a new girlfriend, but something is not right." },
       "icon": "lantern",
       "passage": {
-        "en": "Lucho does not wait. He meets Silvia. She is twenty-two years old and she laughs a lot. But Lucho is different now. He is nice, but he is not really with her.\n\nSilvia says, “You treat me like an obligation.” Lucho changes the subject. One night, she says her ex-boyfriend came to the house once. Nothing happened, she says. Lucho knows something, but he does nothing.\n\nSilvia is tired. The lights are on, but the wall is hot."
+        "en": "Lucho does not wait. He meets Silvia. She is twenty-two years old and she laughs a lot. But Lucho is different now. He is nice to her, but his mind is far away.\n\nSilvia says, “For you, I am just a job.” Lucho talks about something else. One night, she says her ex-boyfriend came to the house once. Nothing happened, she says. Lucho knows something, but he does nothing.\n\nSilvia is tired. The lights are on, but the wall is hot."
       },
       "cards": [
         {
@@ -248,6 +257,7 @@
           "prompt": { "en": "What is the name of Lucho's new girlfriend?" },
           "answer": { "en": "Silvia" },
           "accept": ["\\bsilvia\\b"],
+          "reject": ["\\bcarolina\\b"],
           "fuzzy": ["silvia"],
           "nudge": ["novia"],
           "hint": { "en": "Look at the second sentence." },
@@ -264,6 +274,8 @@
           "prompt": { "en": "How old is Silvia?" },
           "answer": { "en": "Twenty-two" },
           "accept": ["(^| )(22|twenty ?two)( |$)"],
+          "reject": ["\\b(25|45|17|forty|seventeen)\\b", "twenty five"],
+          "fuzzy": ["twenty"],
           "nudge": ["veintidos"],
           "hint": { "en": "Her age is in the third sentence." },
           "funFact": { "en": "Twenty-two is written with a hyphen: twenty-two." },
@@ -276,12 +288,13 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "Who came to Silvia's house once?" },
+          "prompt": { "en": "Who came to the house once?" },
           "answer": { "en": "Her ex-boyfriend" },
           "accept": ["boy ?friend", "(^| )ex( |$)"],
+          "fuzzy": ["boyfriend"],
           "nudge": ["exnovio", "novio"],
-          "hint": { "en": "Read the second paragraph. It is a man from her past." },
-          "funFact": { "en": "Ex- means 'before': an ex-boyfriend is a former boyfriend." },
+          "hint": { "en": "Read the second paragraph. Who is from Silvia's past?" },
+          "funFact": { "en": "Ex- means 'former': an ex-boyfriend was your boyfriend before." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false

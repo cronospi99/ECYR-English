@@ -27,12 +27,12 @@
           "options": [
             "Respect for the strong religious tradition of the community",
             "Worry that Lucho might lose his way in an unfamiliar place",
-            "Gentle irony about the sameness of a small, closed world",
+            "Gentle humour about the sameness of small-town life",
             "Bitter criticism of the power the church held over people"
           ],
           "correct": 2,
           "hint": { "en": "Streets that all lead to one place: is that variety or sameness?" },
-          "funFact": { "en": "'All seemed to' is a hedge: the narrator gently mocks Lucho's first impressions." },
+          "funFact": { "en": "The detail gently teases small-town life and echoes the saying 'All roads lead to Rome'." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -46,7 +46,7 @@
           "options": [
             "He masters resistance in circuits but not in human relationships",
             "His technical patience makes him better in love than others",
-            "His training gave him the emotional skills other men lacked",
+            "He prefers machines to people and never wants to fall in love",
             "His knowledge of current will help him leave Carolina in time"
           ],
           "correct": 0,
@@ -64,7 +64,7 @@
           "prompt": { "en": "The comparison 'the way people talk about the weather' suggests that Carolina saw her debts as something beyond her control." },
           "correct": true,
           "hint": { "en": "Read what follows the colon in that sentence." },
-          "funFact": { "en": "Weather is something nobody controls: the simile hides a fatalistic attitude to money." },
+          "funFact": { "en": "Weather is something nobody controls: the simile reveals a fatalistic attitude to money." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -78,8 +78,8 @@
           "options": [
             "With open contempt for his inexperience and naivety",
             "With admiration for the depth of his dedication",
-            "With amusement at how foolish his choices were",
-            "With sympathy mixed with regret at his vulnerability"
+            "With cool detachment, simply reporting events without comment",
+            "With sympathy, mixed with regret for what he could not see"
           ],
           "correct": 3,
           "hint": { "en": "Notice the narrator's comments such as 'Not one.' and 'He should have listened...'." },
@@ -127,7 +127,7 @@
           "prompt": { "en": "In the open-circuit image, who is 'downstream' when the current stops arriving?" },
           "options": [
             "Carolina, who no longer received any money from him",
-            "Lucho himself, who is left alone far from his home town",
+            "The people of Buga, who suffer a real power cut",
             "The colleagues whom Lucho had trained at work earlier",
             "His parents in Manizales, who are left without him"
           ],
@@ -156,10 +156,10 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "tf",
-          "prompt": { "en": "The verb 'felt' in 'paying felt like proof' hints that the narrator doubts that the paying proved anything." },
+          "prompt": { "en": "The verb 'felt' in 'paying felt like proof' hints that the narrator doubts that paying really proved anything." },
           "correct": true,
           "hint": { "en": "Compare 'felt like proof' with 'was proof'." },
-          "funFact": { "en": "Verbs of perception (felt, seemed) often signal that the narrator does not share the character's view." },
+          "funFact": { "en": "Linking verbs such as feel and seem often show a character's impression, which the narrator may not share." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -173,7 +173,7 @@
       "blurb": { "en": "Listen to what is not said in Nodes 05 and 06." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 05 — Transfer\n\nAfter almost two years, Lucho was transferred to Ibagué.\n\nHe told himself that it was only a change of address. “If we organise the weekends, we'll be fine,” he said, and he believed it.\n\nHaving spent two years adapting himself to her schedule, her moods and her emergencies, he had almost forgotten how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He would rather have been exhausted than idle, so he worked late, called her at eleven, and counted days.\n\nDistance does not break a relationship on its own. What distance does is remove the noise, and in the silence you finally hear what the relationship actually sounds like.\n\nWhat Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it.\n\nShe did it on a Tuesday, over the phone, in the same calm voice she used for everything else. She said she needed her freedom; she said he deserved somebody his own age; she said several things that sounded reasonable and explained nothing.\n\nNo sooner had she finished than he was apologising — although he could not have said what for.\n\nHe hung up. Two years, a raised credit limit and a family he had stopped visiting: that was the invoice.\n\nA fuse is designed to break so that the rest of the system survives. Technically, then, he had been saved. He did not feel saved. He felt like a house at three in the morning, with everything switched off.\n\nIf he had understood, at twenty-three, what a whim really costs, his twenty-fifth year would look completely different today."
+        "en": "Node 05 — Transfer\n\nAfter almost two years, Lucho was transferred to Ibagué.\n\nHe told himself that it was only a change of address. “If we organise the weekends, we'll be fine,” he said, and he believed it.\n\nHaving spent two years adapting himself to her schedule, her moods and her emergencies, he had almost forgotten how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He would rather have been exhausted than idle, so he worked late, called her at eleven, and counted days.\n\nDistance does not break a relationship on its own. What distance does is remove the noise, and in the silence you finally hear what the relationship actually sounds like.\n\nWhat Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it.\n\nShe did it on a Tuesday, over the phone, in the same calm voice she used for everything else. She said she needed her freedom; she said he deserved somebody his own age; she said several things that sounded reasonable and explained nothing.\n\nNo sooner had she finished than he was apologising — although he could not have said what for.\n\nHe hung up. Two years, a raised credit limit and a family he had stopped visiting: that was the invoice.\n\nA fuse is designed to break so that the rest of the system survives. Technically, then, he had been saved. He did not feel saved. He felt like a house at three in the morning, with everything switched off.\n\nIf he had understood, at twenty-five, what a whim really costs, his life would look completely different today."
       },
       "cards": [
         {
@@ -204,7 +204,7 @@
           "options": [
             "That he wanted to end the call as quickly as possible",
             "That he was secretly relieved by what Carolina decided",
-            "That apologising had become an automatic reflex for him",
+            "That apologising had become an automatic habit for him",
             "That he knew exactly which of his actions had hurt her"
           ],
           "correct": 2,
@@ -255,7 +255,7 @@
       "blurb": { "en": "What the narrator hints but does not say: Nodes 07 and 08." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 07 — Parallel branch\n\nHe did not wait. Within a few weeks he was with Silvia, a twenty-two-year-old girl who laughed easily and, at the beginning, asked very few questions.\n\nThe relationship became physical almost immediately, and for a while Lucho mistook intensity for intimacy.\n\nBut something had been left behind in Buga. The patience. The small attentions. The ridiculous devotion. None of it ever appeared again. He was affectionate, but efficiently. Present, but not really.\n\nSilvia noticed. She had never met Carolina, yet she could feel her, the way you feel a wall in a dark room.\n\n“You treat me like an obligation,” she told him.\n“That's not true,” he said, and changed the subject — which is a way of admitting things.\n\nShe has threatened to leave him at least five times. She has never packed a single bag.\n\nNode 08 — Steady state\n\nThen, one night, she told him something she had clearly been carrying for weeks: her ex-boyfriend had come to the house once.\n\nNothing had happened, she said — and it probably hadn't. What she did not explain was why she had said nothing for so long.\n\nLucho understood more than he admitted. He must have felt it long before she confessed it; a man who has lived with silence learns its shape.\n\nAnd yet he did nothing. He did not shout. He did not investigate. He did not leave. He simply carried on as usual, as if the conversation had been a small maintenance issue in an otherwise functioning system.\n\nSilvia is tired. Not angry — tired, which is far more dangerous. Anger is current; exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.\n\nThe system is still running. All the lights are on. But if you put your hand on the wall, you can feel the heat."
+        "en": "Node 07 — Parallel branch\n\nHe did not wait. Within a few weeks he was with Silvia, a twenty-two-year-old woman who laughed easily and, at the beginning, asked very few questions.\n\nThe relationship became physical almost immediately, and for a while Lucho mistook intensity for intimacy.\n\nBut something had been left behind in Buga. The patience. The small attentions. The ridiculous devotion. None of it ever appeared again. He was affectionate, but efficiently. Present, but not really.\n\nSilvia noticed. She had never met Carolina, yet she could feel her, the way you feel a wall in a dark room.\n\n“You treat me like an obligation,” she told him.\n“That's not true,” he said, and changed the subject — which is a way of admitting things.\n\nShe has threatened to leave him at least five times. She has never packed a single bag.\n\nNode 08 — Steady state\n\nThen, one night, she told him something she had clearly been carrying for weeks: her ex-boyfriend had come to the house once.\n\nNothing had happened, she said — and it probably hadn't. What she did not explain was why she had said nothing for so long.\n\nLucho understood more than he admitted. He must have felt it long before she confessed it; a man who has lived with silence learns its shape.\n\nAnd yet he did nothing. He did not shout. He did not investigate. He did not leave. He simply carried on as usual, as if the conversation had been a small maintenance issue in an otherwise functioning system.\n\nSilvia is tired. Not angry — tired, which is far more dangerous. Anger is current; exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.\n\nThe system is still running. All the lights are on. But if you put your hand on the wall, you can feel the heat."
       },
       "cards": [
         {
@@ -282,7 +282,7 @@
           "label": { "en": "Question 2" },
           "shortLabel": { "en": "Question 2" },
           "kind": "tf",
-          "prompt": { "en": "The change to the present tense near the end of Nodes 07 and 08 ('She has threatened...', 'Silvia is tired') gives the impression that the situation is still unresolved." },
+          "prompt": { "en": "The shift from past forms to present forms ('She has threatened...', 'Silvia is tired') gives the impression that the situation is still unresolved." },
           "correct": true,
           "hint": { "en": "Compare the tenses of the last lines with those of the rest of the story." },
           "funFact": { "en": "Shifting to the present makes the story feel as if it is still happening as we read." },
@@ -297,14 +297,14 @@
           "kind": "mc",
           "prompt": { "en": "'Exhaustion is a circuit that has already been switched off and is only waiting for somebody to notice.' What is implied?" },
           "options": [
-            "The relationship is already over, but Lucho has not noticed",
+            "Silvia has already given up, but Lucho has not noticed",
             "Silvia is waiting for Lucho to switch the power back on",
             "Silvia plans to make Lucho notice by shouting at him soon",
             "The circuit will start working again after a short rest"
           ],
           "correct": 0,
           "hint": { "en": "Who is 'waiting for somebody to notice', and what has already happened to the circuit?" },
-          "funFact": { "en": "The tense shift is key: 'has already been switched off' means the damage is done." },
+          "funFact": { "en": "The present perfect with 'already' is key: 'has already been switched off' means the damage is done." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -327,7 +327,7 @@
   ],
   "supportLinks": [],
   "pending": [
-    "Passages are the literal B2 text. Node 06 ends with 'at twenty-three ... his twenty-fifth year', which is not consistent with Lucho being twenty-five when he arrives in Buga. No question depends on it.",
+    "Passages are the literal B2 text. The last line of Node 06 was corrected to 'at twenty-five ... his life would look completely different today' (and 'girl' became 'woman' in Node 07) so that the age is consistent with Node 01. The B2 pack has the same two changes.",
     "All C2 items test inference, tone, irony or extended metaphor: the correct option is the best reading, so the teacher should be ready to justify it orally. Items q4, q9 and q13 are the most interpretive.",
     "Node 07 still contains 'The relationship became physical almost immediately' (literal passage). No question asks about it."
   ]
