@@ -1,6 +1,7 @@
 /* Registry of clue-hunt packs: every src/content/clue-hunts/<slug>.json. `modes` says what else a pack offers
    (the Diwali pack also has the Bingo). Adding an event = adding a JSON (+ optional entry in EXTRAS). */
 import type { Bi, HuntPack } from './types';
+import { normalizePack } from './progress';
 
 const loaders = import.meta.glob<HuntPack>(['/src/content/clue-hunts/*.json', '!/src/content/clue-hunts/*.cases.json'], { import: 'default' });
 
@@ -28,6 +29,6 @@ export function loadPack(slug: string): Promise<HuntPack | null> {
   const key = Object.keys(loaders).find((k) => k.endsWith(`/${slug}.json`));
   if (!key) return Promise.resolve(null);
   let p = cache.get(slug);
-  if (!p) { p = loaders[key]!().then((m) => m, () => null); cache.set(slug, p); }
+  if (!p) { p = loaders[key]!().then((m) => normalizePack(m), () => null); cache.set(slug, p); }
   return p;
 }

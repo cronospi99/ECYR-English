@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
+import type { ThemeId } from '@/lib/clueHunt/types';
 import { sfx } from './sfx';
+
+const HUES: Record<ThemeId, number[]> = { diwali: [38, 45, 330, 290, 175, 22], 'short-circuit': [170, 45, 22, 190], 'cellphone-case': [345, 210, 140, 320] };
 
 interface P { x: number; y: number; vx: number; vy: number; life: number; max: number; hue: number; r: number }
 
 /** Canvas fireworks (celebration). Fewer bursts when the user prefers reduced motion. */
-export function Fireworks({ sound = true }: { sound?: boolean }) {
+export function Fireworks({ sound = true, theme = 'diwali' }: { sound?: boolean; theme?: ThemeId }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext('2d')!;
@@ -14,7 +17,7 @@ export function Fireworks({ sound = true }: { sound?: boolean }) {
     const fit = () => { cv.width = cv.clientWidth; cv.height = cv.clientHeight; };
     fit();
     const burst = () => {
-      const x = cv.width * (0.1 + Math.random() * 0.8), y = cv.height * (0.12 + Math.random() * 0.4), hue = [38, 45, 330, 290, 175, 22][Math.floor(Math.random() * 6)]!;
+      const x = cv.width * (0.1 + Math.random() * 0.8), y = cv.height * (0.12 + Math.random() * 0.4), hue = HUES[theme][Math.floor(Math.random() * HUES[theme].length)]!;
       const n = reduce ? 20 : 70;
       for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, v = (0.7 + Math.random() * 0.9) * cv.width * 0.0016 * 60; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: 1.1 + Math.random() * 0.8, hue: hue + (Math.random() * 20 - 10), r: 2 + Math.random() * 2.2 }); }
       if (sound && Math.random() < 0.5) sfx.boom();
@@ -35,6 +38,6 @@ export function Fireworks({ sound = true }: { sound?: boolean }) {
     raf = requestAnimationFrame(frame);
     addEventListener('resize', fit);
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', fit); };
-  }, [sound]);
+  }, [sound, theme]);
   return <canvas ref={ref} aria-hidden />;
 }

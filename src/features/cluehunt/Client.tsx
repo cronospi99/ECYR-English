@@ -3,9 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { makeId } from '@/lib/relay';
 import { loadPack, packSlugs } from '@/lib/clueHunt/packs';
 import type { HuntCard, HuntCheckpoint, HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
-import { allCards, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, hintCount, isUnlocked, lastSolveAt, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
-import { B, BiText, N, Backdrop, Diya, fmtElapsed, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
-import { EMBLEMS, ICON_IMG, emblemOf, img, shortLabel } from './art';
+import { allCards, answerOf, cardsOf, cleanProg, cpDone, cpDoneCount, emptyProg, fiftyFifty, hintCount, hitCount, isUnlocked, lastSolveAt, missCount, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
+import { B, BiText, N, Backdrop, fmtElapsed, fmtTime, useAppReady, useHuntFonts, useLive, useTick } from './ui';
+import { EMBLEMS, img, shortLabel } from './art';
+import { THEMES, CpIcon, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
 import { HuntClient, cleanName } from './live';
 import { sfx, unlockAudio } from './sfx';
 
@@ -28,11 +29,11 @@ export function HuntJoin() {
   const go = () => { if (!ok) return; unlockAudio(); ls.set('hunt:name', cleanName(name)); ls.set('hunt:emb', emb); nav(`/hunt/play/${code}`); };
   const slugs = packSlugs();
   return (
-    <div className="ch scroll">
+    <Shell className="scroll">
       <Backdrop />
       <main className="ch-page">
         <div className="ch-hero">
-          <img className="orn" src={img('x_lotusorn')} alt="" />
+          <HeroMark />
           <h1 className="ch-gold">Diwali Treasure &amp; Clue Hunt</h1>
           <h2>Chasse au Trésor et Énigmes</h2>
         </div>
@@ -62,7 +63,7 @@ export function HuntJoin() {
           <p style={{ textAlign: 'center', color: 'var(--muted)', fontSize: 14, margin: 0 }}><B stack en="No room? Your progress stays on this phone." fr="Pas de salle ? Ta progression reste sur ce téléphone." /></p>
         </div>
       </main>
-    </div>
+    </Shell>
   );
 }
 
@@ -85,29 +86,29 @@ export function HuntPlay() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
   useLive(client); useTick(1000);
-  if (!client) return <div className="ch"><Backdrop /></div>;
+  if (!client) return <Shell unknownFr={false}><Backdrop /></Shell>;
   if (client.status !== 'ok') {
     return (
-      <div className="ch"><Backdrop /><div className="ch-page ch-wait"><div className="big"><B stack en={client.status === 'kicked' ? 'You were removed from the room.' : 'The room is full.'} fr={client.status === 'kicked' ? 'Tu as été retiré de la salle.' : 'La salle est pleine.'} /></div>
-        <Link to="/hunt/join" className="ch-btn" style={{ marginTop: 20 }}><B en="Back" fr="Retour" /></Link></div></div>
+      <Shell unknownFr={false}><Backdrop /><div className="ch-page ch-wait"><div className="big"><B stack en={client.status === 'kicked' ? 'You were removed from the room.' : 'The room is full.'} fr={client.status === 'kicked' ? 'Tu as été retiré de la salle.' : 'La salle est pleine.'} /></div>
+        <Link to="/hunt/join" className="ch-btn" style={{ marginTop: 20 }}><B en="Back" fr="Retour" /></Link></div></Shell>
     );
   }
   const ph = client.phase, pack = client.pack;
   const waiting = !client.pub || !pack;
   const finished = !!pack && ph !== 'lobby' && allCards(pack, client.opts).length > 0 && solvedCount(client.prog, pack, client.opts) === allCards(pack, client.opts).length;
   return (
-    <div className="ch scroll">
+    <Shell pack={pack} className="scroll" unknownFr={false}>
       <Backdrop lanterns={false} />
       <main className="ch-page">
         {client.net !== 'open' && <div role="status" className="ch-chip ch-pulse" style={{ marginBottom: 8 }}><B en="Connecting…" fr="Connexion…" /></div>}
         {waiting && <div className="ch-wait"><div className="big ch-pulse"><B stack en="Joining the room…" fr="Connexion à la salle…" /></div></div>}
         {!waiting && ph === 'lobby' && (
           <div className="ch-wait">
-            <img src={img(emblemOf(client.emb).img)} alt="" style={{ width: 120, height: 120, objectFit: 'contain' }} />
+            <Emb id={client.emb} className="ch-bigemb" size={120} style={{ objectFit: 'contain' }} />
             <h1 className="serif" style={{ margin: '8px 0', fontSize: 34 }}>{client.name}</h1>
             <div className="big ch-pulse"><B stack en="Waiting for the teacher to start…" fr="En attente du départ de l’enseignant…" /></div>
             <p style={{ color: 'var(--muted)' }}><><N n={client.pub!.teams.length} en={['team', 'teams']} fr={['équipe', 'équipes']} /> <B en="in the room" fr="dans la salle" /></></p>
-            <div className="ch-diyas">{pack!.checkpoints.map((c) => <Diya key={c.id} lit={false} size={44} />)}</div>
+            <div className="ch-diyas">{pack!.checkpoints.map((c) => <Meter key={c.id} lit={false} size={44} />)}</div>
           </div>
         )}
         {!waiting && ph !== 'lobby' && (ph === 'ended' || finished) && <Final pack={pack!} prog={client.prog} opts={client.opts} name={client.name} emb={client.emb} total={client.elapsed()} ended={ph === 'ended'} />}
@@ -119,7 +120,7 @@ export function HuntPlay() {
         )}
       </main>
       {ph === 'paused' && <div className="ch-pause" role="alert"><div><div style={{ fontSize: 60 }} aria-hidden>⏸</div><B stack en="Paused by your teacher" fr="En pause par ton enseignant" /></div></div>}
-    </div>
+    </Shell>
   );
 }
 
@@ -129,11 +130,11 @@ export function HuntLocal() {
   const { pack: slug = '' } = useParams();
   const [pack, setPack] = useState<HuntPack | null | undefined>(undefined);
   useEffect(() => { let on = true; void loadPack(slug).then((p) => on && setPack(p)); return () => { on = false; }; }, [slug]);
-  if (pack === null) return <div className="ch"><div className="ch-wait" style={{ paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></div>;
-  if (!pack) return <div className="ch"><Backdrop /></div>;
+  if (pack === null) return <Shell><div className="ch-wait" style={{ paddingTop: '30vh' }}><B stack en="Hunt not found" fr="Chasse introuvable" /></div></Shell>;
+  if (!pack) return <Shell unknownFr={false}><Backdrop /></Shell>;
   return <LocalGame pack={pack} slug={slug} />;
 }
-const LOCAL_OPTS: HuntOpts = { codes: false, drafts: false };
+const LOCAL_OPTS: HuntOpts = { codes: false, drafts: false, showText: true };
 function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
   const key = `hunt:local:${slug}`;
   const load = () => { try { const v = JSON.parse(ls.get(key) || 'null') as { prog: TeamProg; start: number } | null; return v ? { prog: cleanProg(v.prog), start: Number(v.start) || Date.now() } : { prog: emptyProg(), start: Date.now() }; } catch { return { prog: emptyProg(), start: Date.now() }; } };
@@ -151,7 +152,7 @@ function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
   const emb = savedEmb();
   const total = allCards(pack, LOCAL_OPTS).length, done = solvedCount(st.current.prog, pack, LOCAL_OPTS) === total;
   return (
-    <div className="ch scroll">
+    <Shell pack={pack} className="scroll">
       <Backdrop lanterns={false} />
       <main className="ch-page">
         {done ? <Final pack={pack} prog={st.current.prog} opts={LOCAL_OPTS} name={name} emb={emb} total={lastSolveAt(st.current.prog)} ended local onReset={() => { st.current = { prog: emptyProg(), start: Date.now() }; persist(); }} />
@@ -164,61 +165,78 @@ function LocalGame({ pack, slug }: { pack: HuntPack; slug: string }) {
           )}
         <Link to="/hunt/join" className="ch-btn alt" style={{ marginTop: 12, display: 'flex' }}><B en="Back" fr="Retour" /></Link>
       </main>
-    </div>
+    </Shell>
   );
 }
 
 /* ------------------------------------------------------------------ shared pieces */
 function TopBar({ name, emb, pack, prog, opts, time, rank, local }: { name: string; emb: string; pack: HuntPack; prog: TeamProg; opts: HuntOpts; time: string; rank?: number; local?: boolean }) {
+  const t = useBi();
   const total = allCards(pack, opts).length, done = solvedCount(prog, pack, opts);
+  const hits = hitCount(prog, pack, opts), misses = missCount(prog, pack, opts);
+  const choice = allCards(pack, opts).some((c) => c.kind === 'mc' || c.kind === 'tf');
   return (
     <header className="ch-bar" style={{ flexWrap: 'wrap' }}>
-      <div className="nm"><img className="ch-emb" src={img(emblemOf(emb).img)} alt="" style={{ width: 34, height: 34 }} /><span>{name}</span></div>
+      <div className="nm"><Emb id={emb} size={34} /><span>{name}</span></div>
       <span className="ch-chip" aria-label="Points"><b>{score(prog)}</b> pts</span>
-      <span className="ch-chip" aria-label={local ? 'Time · Temps' : 'Time left · Temps restant'}>⏱ {time}</span>
+      <span className="ch-chip" aria-label={local ? t('Time', 'Temps') : t('Time left', 'Temps restant')}>⏱ {time}</span>
       <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', gap: 10 }}>
-        <div className="ch-prog" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="Cards · Cartes"><b style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
+        <div className="ch-prog" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t('Cards', 'Cartes')}><b style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
         <span style={{ fontWeight: 700, fontSize: 14 }}>{done}/{total} <N n={total} bare en={['card', 'cards']} fr={['carte', 'cartes']} />{rank ? <> · #{rank}</> : null}</span>
-        <span style={{ display: 'flex', gap: 2 }}>{pack.checkpoints.map((cp) => <Diya key={cp.id} lit={cpDone(prog, cp, opts)} size={26} />)}</span>
+        <span style={{ display: 'flex', gap: 2 }}>{pack.checkpoints.map((cp) => <Meter key={cp.id} lit={cpDone(prog, cp, opts)} size={26} />)}</span>
       </div>
+      {choice && <div className="ch-score" style={{ flexBasis: '100%' }} aria-label={t(`${hits} right, ${misses} wrong`, `${hits} justes, ${misses} fausses`)}><span className="ok">✓ {hits}</span><span className="no">✗ {misses}</span></div>}
     </header>
   );
 }
 
+type Say = (m: string, fx?: 'ok' | 'bad') => void;
 interface Api { unlock: (cp: string, text: string) => boolean; answer: (card: string, text: string) => SolveResult; hint: (card: string) => void }
 
 function Board({ pack, prog, opts, api }: { pack: HuntPack; prog: TeamProg; opts: HuntOpts; api: Api }) {
+  const theme = useTheme();
   const first = pack.checkpoints.find((c) => isUnlocked(prog, c, opts) && !cpDone(prog, c, opts)) ?? pack.checkpoints[0];
   const [open, setOpen] = useState<string | null>(null);
   const cur = open ?? first?.id ?? null;
-  const [toast, setToast] = useState('');
-  const say = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); }, []);
+  const [toast, setToast] = useState(''), [tbad, setTbad] = useState(false);
+  const [fx, setFx] = useState<{ kind: 'ok' | 'bad'; n: number } | null>(null);
+  const tm = useRef(0);
+  const say = useCallback<Say>((m, kind) => {
+    if (kind && theme !== 'diwali') setFx({ kind, n: Date.now() });
+    if (kind === 'bad' && theme === 'diwali') return;
+    if (!m) return;
+    setToast(m); setTbad(kind === 'bad'); window.clearTimeout(tm.current); tm.current = window.setTimeout(() => setToast(''), theme === 'cellphone-case' ? 3000 : 2600);
+  }, [theme]);
   return (
     <>
-      {pack.checkpoints.map((cp) => (
-        <Checkpoint key={cp.id} cp={cp} pack={pack} prog={prog} opts={opts} api={api} open={cur === cp.id} onToggle={() => setOpen(cur === cp.id ? '' : cp.id)} say={say} />
+      {pack.checkpoints.map((cp, i) => (
+        <Checkpoint key={cp.id} cp={cp} index={i} pack={pack} prog={prog} opts={opts} api={api} open={cur === cp.id} onToggle={() => setOpen(cur === cp.id ? '' : cp.id)} say={say} />
       ))}
-      {toast && <div className="ch-toast" role="status">{toast}</div>}
+      <Fx fx={fx} />
+      {toast && <div className={`ch-toast ${tbad ? 'bad' : ''}`} role="status">{toast}</div>}
     </>
   );
 }
 
-function Checkpoint({ cp, pack, prog, opts, api, open, onToggle, say }: { cp: HuntCheckpoint; pack: HuntPack; prog: TeamProg; opts: HuntOpts; api: Api; open: boolean; onToggle: () => void; say: (m: string) => void }) {
+function Checkpoint({ cp, index, pack, prog, opts, api, open, onToggle, say }: { cp: HuntCheckpoint; index: number; pack: HuntPack; prog: TeamProg; opts: HuntOpts; api: Api; open: boolean; onToggle: () => void; say: Say }) {
+  const theme = useTheme(), fr = useFr(), th = THEMES[theme];
   const unlocked = isUnlocked(prog, cp, opts), done = cpDone(prog, cp, opts), cards = cardsOf(cp, opts);
   const solved = cards.filter((c) => prog.solved[c.id]).length;
   const [code, setCode] = useState(''), [bad, setBad] = useState(false);
+  const [story, setStory] = useState(solved === 0);
   const was = useRef(done);
-  useEffect(() => { if (done && !was.current) { sfx.diya(); say('🪔 Diya lit! · Diya allumé !'); } was.current = done; }, [done, say]);
+  useEffect(() => { if (done && !was.current) { sfx.diya(); say(fr ? `${th.litMsg.en} · ${th.litMsg.fr}` : th.litMsg.en, 'ok'); } was.current = done; }, [done, say, th, fr]);
   const tryCode = () => {
     unlockAudio();
-    if (api.unlock(cp.id, code)) { sfx.unlock(); say('🔓 Checkpoint opened! · Étape ouverte !'); setBad(false); setCode(''); } else { sfx.bad(); setBad(true); }
+    if (api.unlock(cp.id, code)) { sfx.unlock(); setStory(true); say(fr ? '🔓 Checkpoint opened! · Étape ouverte !' : '🔓 Checkpoint opened!'); setBad(false); setCode(''); } else { sfx.bad(); setBad(true); }
   };
+  const showPassage = unlocked && !!cp.passage?.en && opts.showText !== false;
   return (
     <section className={`ch-cp ${done ? 'done' : ''}`} aria-label={cp.title.en}>
       <button type="button" className="hd" aria-expanded={open} onClick={onToggle}>
-        <img className="ico" src={img(ICON_IMG[cp.icon])} alt="" style={unlocked ? undefined : { filter: 'grayscale(1) brightness(.5)' }} />
+        <CpIcon icon={cp.icon} index={index} locked={!unlocked} />
         <span className="tt"><B stack en={cp.title.en} fr={cp.title.fr} /></span>
-        <span className="st">{!unlocked ? <B stack en="🔒 Locked" fr="Verrouillé" /> : done ? <B stack en="✓ Done" fr="Terminé" /> : <>{solved}/{cards.length}</>}<Diya lit={done} size={30} /></span>
+        <span className="st">{!unlocked ? <B stack en="🔒 Locked" fr="Verrouillé" /> : done ? <B stack en="✓ Done" fr="Terminé" /> : <>{solved}/{cards.length}</>}<Meter lit={done} size={30} /></span>
       </button>
       {open && (
         <div className="body">
@@ -231,7 +249,19 @@ function Checkpoint({ cp, pack, prog, opts, api, open, onToggle, say }: { cp: Hu
               {bad && <div id={`cde-${cp.id}`} role="alert" style={{ color: 'var(--bad)', fontWeight: 700 }}><B stack en="That is not the secret word. Look again!" fr="Ce n’est pas le mot secret. Cherche encore !" /></div>}
               <button type="submit" className="ch-btn" disabled={!code.trim()}><B en="Unlock" fr="Débloquer" /></button>
             </form>
-          ) : cards.map((c) => <Card key={c.id} c={c} pack={pack} prog={prog} api={api} say={say} />)}
+          ) : (
+            <>
+              {showPassage && (
+                <div className="ch-passage" data-open={story}>
+                  <button type="button" className="ph" aria-expanded={story} aria-controls={`ps-${cp.id}`} onClick={() => setStory(!story)}>
+                    <span aria-hidden>📖</span><B en="Read the story" fr="Lire l’histoire" /><span className="chev" aria-hidden>{story ? '▲' : '▼'}</span>
+                  </button>
+                  {story && <div id={`ps-${cp.id}`} className="pt" lang="en">{cp.passage!.en.split(/\n+/).filter(Boolean).map((x, k) => <p key={k}>{x}</p>)}{fr && cp.passage!.fr && cp.passage!.fr.split(/\n+/).filter(Boolean).map((x, k) => <p key={'f' + k} className="fr" lang="fr">{x}</p>)}</div>}
+                </div>
+              )}
+              {cards.map((c) => <Card key={c.id} c={c} pack={pack} prog={prog} api={api} say={say} />)}
+            </>
+          )}
         </div>
       )}
     </section>
@@ -239,79 +269,123 @@ function Checkpoint({ cp, pack, prog, opts, api, open, onToggle, say }: { cp: Hu
 }
 
 type Fb = { kind: 'ok' | 'bad' | 'nudge' | 'empty'; n: number } | null;
-function Card({ c, pack, prog, api, say }: { c: HuntCard; pack: HuntPack; prog: TeamProg; api: Api; say: (m: string) => void }) {
+const LETTERS = ['A', 'B', 'C', 'D'];
+function Card({ c, pack, prog, api, say }: { c: HuntCard; pack: HuntPack; prog: TeamProg; api: Api; say: Say }) {
+  const fr = useFr(), theme = useTheme();
   const s = prog.solved[c.id];
-  const [val, setVal] = useState(''), [fb, setFb] = useState<Fb>(null), [ask, setAsk] = useState(false);
+  const [val, setVal] = useState(''), [fb, setFb] = useState<Fb>(null), [ask, setAsk] = useState(false), [picked, setPicked] = useState<string | null>(null);
+  const [shake, setShake] = useState(0);
   const hinted = prog.hints.includes(c.id);
   const label = s ? c.label : shortLabel(c);
+  const choice = c.kind === 'mc' || c.kind === 'tf';
+  const ans = answerOf(c);
+  const handle = (r: SolveResult) => {
+    if (r.ok) { sfx.ok(); setFb(null); say(`+${r.pts} pts ✨`, 'ok'); }
+    else if (r.reason === 'miss') { sfx.bad(); setShake(Date.now()); say(fr ? 'Not this time · Pas cette fois' : 'Not this time', 'bad'); }
+    else if (r.reason === 'nudge') { sfx.tap(); setFb({ kind: 'nudge', n: Date.now() }); }
+    else { sfx.bad(); setShake(Date.now()); setFb({ kind: 'bad', n: Date.now() }); say(fr ? 'Not yet… · Pas encore…' : 'Not yet…', 'bad'); }
+  };
   const check = () => {
     unlockAudio();
     if (!val.trim()) { setFb({ kind: 'empty', n: Date.now() }); return; }
-    const r = api.answer(c.id, val);
-    if (r.ok) { sfx.ok(); setFb(null); say(`+${r.pts} pts ✨`); }
-    else if (r.reason === 'nudge') { sfx.tap(); setFb({ kind: 'nudge', n: Date.now() }); }
-    else { sfx.bad(); setFb({ kind: 'bad', n: Date.now() }); }
+    handle(api.answer(c.id, val));
   };
+  const choose = (v: string) => { unlockAudio(); setPicked(v); handle(api.answer(c.id, v)); };
+  const gone = c.kind === 'mc' && hinted ? new Set(fiftyFifty(c)) : new Set<number>();
+  const rightKey = c.kind === 'mc' ? String(c.correct) : String(c.correct === true);
+  const choices: { key: string; en: string }[] = c.kind === 'mc'
+    ? (c.options ?? []).map((o, i) => ({ key: String(i), en: o }))
+    : [{ key: 'true', en: 'True' }, { key: 'false', en: 'False' }];
+  const hasHint = !!c.hint?.en;
   return (
-    <article className={`ch-card ${s ? 'solved' : ''}`} aria-label={label.en}>
-      <div className="lb"><span>{label.en}<em className="ch-fr"> · {label.fr}</em></span>{s && <span className="pts">+{s.pts}</span>}</div>
+    <article className={`ch-card ${s ? (s.miss ? 'missed' : 'solved') : ''} ${shake ? 'shake' : ''}`} key={shake} aria-label={label.en} data-kind={c.kind}>
+      <div className="lb"><span>{label.en}{fr && label.fr && <em className="ch-fr"> · {label.fr}</em>}</span>{s && (s.miss ? <span className="pts miss">0</span> : <span className="pts">+{s.pts}</span>)}</div>
       <p className="en" lang="en">{c.prompt.en}</p>
-      <p className="fr" lang="fr">{c.prompt.fr}</p>
+      {fr && c.prompt.fr && <p className="fr" lang="fr">{c.prompt.fr}</p>}
+      {choice && (
+        <>
+          {!s && <div className="ch-once"><B en="One try only. Choose carefully!" fr="Un seul essai. Choisis bien !" /></div>}
+          <div className={`ch-opts ${c.kind}`} role="group" aria-label="Options">
+            {choices.map((o, i) => {
+              const state = s ? (o.key === rightKey ? 'right' : picked === o.key ? 'wrong' : '') : '';
+              if (!s && c.kind === 'mc' && gone.has(i)) return null;
+              return (
+                <button key={o.key} type="button" className={`ch-opt ${state}`} disabled={!!s} aria-pressed={picked === o.key} onClick={() => choose(o.key)}>
+                  {c.kind === 'mc' && <span className="lt">{LETTERS[i]}</span>}
+                  <span className="tx">{o.en}{c.kind === 'tf' && fr && <em className="ch-fr"> · {o.key === 'true' ? 'Vrai' : 'Faux'}</em>}</span>
+                  {state === 'right' && <span className="mk" aria-label="correct">✓</span>}
+                  {state === 'wrong' && <span className="mk" aria-label="wrong">✗</span>}
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
       {s ? (
-        <div className="ch-ans" role="status">
-          <b>✓ {c.answer.en}</b>{c.answer.fr !== c.answer.en && <em className="ch-fr" style={{ fontFamily: 'Fraunces,serif' }}> · {c.answer.fr}</em>}
-          <div className="ff">💡 {c.funFact.en}<br /><em>{c.funFact.fr}</em></div>
+        <div className={`ch-ans ${s.miss ? 'miss' : ''}`} role="status">
+          {s.miss && <div className="mm"><B en="Not this time." fr="Pas cette fois." /></div>}
+          <b>{s.miss ? <B en="The correct answer: " fr="La bonne réponse : " /> : '✓ '}{ans.en}</b>{fr && ans.fr && ans.fr !== ans.en && <em className="ch-fr" style={{ fontFamily: 'var(--font-display)' }}> · {ans.fr}</em>}
+          <div className="ff">💡 {c.funFact.en}{fr && c.funFact.fr && <><br /><em>{c.funFact.fr}</em></>}</div>
         </div>
       ) : (
         <>
-          <form onSubmit={(e) => { e.preventDefault(); check(); }}>
-            <label className="ch-lbl" htmlFor={`a-${c.id}`} style={{ marginTop: 12, color: '#6b3a8a' }}><B en="Your answer" fr="Ta réponse" /></label>
-            <div className="row" style={{ marginTop: 0 }}>
-              <input id={`a-${c.id}`} className="ch-in" value={val} onChange={(e) => { setVal(e.target.value); setFb(null); }} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="send" />
-              <button type="submit" className="ch-btn"><B stack en="Check" fr="Vérifier" /></button>
-            </div>
-          </form>
-          <div className={`ch-fb ${fb?.kind === 'bad' || fb?.kind === 'empty' ? 'bad' : ''}`} role="status" aria-live="polite">
-            {fb?.kind === 'bad' && <B en="Not yet. Try again!" fr="Pas encore. Essaie encore !" />}
-            {fb?.kind === 'nudge' && <span style={{ color: '#7a4a00' }}><B en="Almost! Write it in English or French" fr="Presque ! Écris-le en anglais ou en français" /></span>}
-            {fb?.kind === 'empty' && <B en="Write an answer" fr="Écris une réponse" />}
-          </div>
-          {hinted ? (
-            <div className="ch-hint" role="note">💡 {c.hint.en}<br /><span className="fr">{c.hint.fr}</span></div>
-          ) : ask ? (
+          {!choice && (
+            <>
+              <form onSubmit={(e) => { e.preventDefault(); check(); }}>
+                <label className="ch-lbl" htmlFor={`a-${c.id}`} style={{ marginTop: 12 }}><B en="Your answer" fr="Ta réponse" /></label>
+                <div className="row" style={{ marginTop: 0 }}>
+                  <input id={`a-${c.id}`} className="ch-in" value={val} onChange={(e) => { setVal(e.target.value); setFb(null); }} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="send" />
+                  <button type="submit" className="ch-btn"><B stack en="Check" fr="Vérifier" /></button>
+                </div>
+              </form>
+              <div className={`ch-fb ${fb?.kind === 'bad' || fb?.kind === 'empty' ? 'bad' : ''}`} role="status" aria-live="polite">
+                {fb?.kind === 'bad' && <B en="Not yet. Try again!" fr="Pas encore. Essaie encore !" />}
+                {fb?.kind === 'nudge' && <span style={{ color: 'var(--warn, #7a4a00)' }}><B en="Almost! Write it in English or French" fr="Presque ! Écris-le en anglais ou en français" /></span>}
+                {fb?.kind === 'empty' && <B en="Write an answer" fr="Écris une réponse" />}
+              </div>
+            </>
+          )}
+          {hinted && (c.kind === 'mc' ? <div className="ch-hint" role="note">💡 <B en="50/50: two wrong answers were removed." fr="50/50 : deux mauvaises réponses ont été retirées." /></div>
+            : hasHint ? <div className="ch-hint" role="note">💡 {c.hint!.en}{fr && c.hint!.fr && <><br /><span className="fr">{c.hint!.fr}</span></>}</div> : null)}
+          {!hinted && (c.kind !== 'tf' || hasHint) && (ask ? (
             <div className="ch-hint" role="alert">
               <B stack en={`A hint costs ${pack.scoring.hintCost} points. Use it?`} fr={`Un indice coûte ${pack.scoring.hintCost} points. L’utiliser ?`} />
               <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                 <button type="button" className="ch-btn sm" onClick={() => { api.hint(c.id); setAsk(false); }}><B en="Yes" fr="Oui" /></button>
-                <button type="button" className="ch-btn sm alt" style={{ color: '#4a1a00', borderColor: '#4a1a00' }} onClick={() => setAsk(false)}><B en="No" fr="Non" /></button>
+                <button type="button" className="ch-btn sm alt ch-no" onClick={() => setAsk(false)}><B en="No" fr="Non" /></button>
               </div>
             </div>
           ) : (
-            <button type="button" className="ch-link" onClick={() => setAsk(true)}>💡 <B en="Hint" fr="Indice" /> (−{pack.scoring.hintCost})</button>
-          )}
+            <button type="button" className="ch-link" onClick={() => setAsk(true)}>💡 {c.kind === 'mc' ? <B en="50/50" fr="50/50" /> : <B en="Hint" fr="Indice" />} (−{pack.scoring.hintCost})</button>
+          ))}
         </>
       )}
+      {theme === 'cellphone-case' && <span className="ch-time" aria-hidden>{s ? (s.miss ? '!' : '✓✓') : '…'}</span>}
     </article>
   );
 }
 
 function Final({ pack, prog, opts, name, emb, total, ended, local, onReset }: { pack: HuntPack; prog: TeamProg; opts: HuntOpts; name: string; emb: string; total: number; ended: boolean; local?: boolean; onReset?: () => void }) {
+  const th = THEMES[useTheme()];
   const done = solvedCount(prog, pack, opts), n = allCards(pack, opts).length;
+  const hits = hitCount(prog, pack, opts), misses = missCount(prog, pack, opts);
   const t = lastSolveAt(prog) || total;
   useEffect(() => { if (ended) sfx.win(); }, [ended]);
+  const cpn = cpDoneCount(prog, pack, opts), lit = th.lit(cpn);
   return (
     <div className="ch-final" aria-live="polite">
-      <div className="ch-diyas">{pack.checkpoints.map((cp) => <Diya key={cp.id} lit={cpDone(prog, cp, opts)} size={56} />)}</div>
-      <h1 className="ch-gold" style={{ font: '800 30px/1.1 Fraunces,serif', margin: 0 }}>{ended ? <B stack en="Well done!" fr="Bien joué !" /> : <B stack en="All cards solved!" fr="Toutes les cartes résolues !" />}</h1>
-      <img src={img(emblemOf(emb).img)} alt="" style={{ width: 96, height: 96, objectFit: 'contain', marginTop: 8 }} />
+      <div className="ch-diyas">{pack.checkpoints.map((cp) => <Meter key={cp.id} lit={cpDone(prog, cp, opts)} size={56} />)}</div>
+      <h1 className="ch-gold ch-ftitle" style={{ margin: 0 }}>{ended ? <B stack en="Well done!" fr="Bien joué !" /> : <B stack en="All cards answered!" fr="Toutes les cartes sont traitées !" />}</h1>
+      <Emb id={emb} className="ch-bigemb" size={96} style={{ objectFit: 'contain', marginTop: 8 }} />
       <div className="nm">{name}</div>
       <div className="sc ch-gold">{score(prog)}</div>
       <div style={{ color: 'var(--muted)', fontWeight: 700 }}><B en="points" fr="points" /></div>
       <div className="stats">
         <div><b>{done}/{n}</b><span><N n={n} bare en={['card', 'cards']} fr={['carte', 'cartes']} /></span></div>
-        <div><b>{cpDoneCount(prog, pack, opts)}/{pack.checkpoints.length}</b><span><B stack en={cpDoneCount(prog, pack, opts) === 1 ? 'diya lit' : 'diyas lit'} fr={cpDoneCount(prog, pack, opts) < 2 ? 'diya allumé' : 'diyas allumés'} /></span></div>
+        <div><b>{cpn}/{pack.checkpoints.length}</b><span><B stack en={lit.en} fr={lit.fr} /></span></div>
         <div><b>{fmtElapsed(t)}</b><span><B stack en="time" fr="temps" /></span></div>
       </div>
+      {(misses > 0 || pack.checkpoints.some((cp) => cp.cards.some((c) => c.kind === 'mc' || c.kind === 'tf'))) && <div className="ch-score" style={{ justifyContent: 'center' }}><span className="ok">✓ {hits}</span><span className="no">✗ {misses}</span></div>}
       <div style={{ color: 'var(--muted)' }}><B en={`${hintCount(prog)} ${hintCount(prog) === 1 ? 'hint' : 'hints'} used`} fr={`${hintCount(prog)} ${hintCount(prog) < 2 ? 'indice utilisé' : 'indices utilisés'}`} /></div>
       <div className="ch-show"><B stack en="Show this screen to your teacher" fr="Montre cet écran à ton enseignant" /></div>
       {local && onReset && <button type="button" className="ch-btn alt" style={{ marginTop: 14 }} onClick={onReset}><B en="Start over" fr="Recommencer" /></button>}

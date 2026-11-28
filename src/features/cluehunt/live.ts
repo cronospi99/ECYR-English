@@ -3,7 +3,7 @@
    same pure rules from src/lib/clueHunt). Plain classes with subscribe(), no React. */
 import { Relay, makeCode, type Envelope, type NetStatus } from '@/lib/relay';
 import type { HuntOpts, HuntPack, TeamProg } from '@/lib/clueHunt/types';
-import { allCards, cleanProg, cpDone, emptyProg, findCard, hintCount, lastSolveAt, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
+import { allCards, cleanProg, cpDone, emptyProg, findCard, hintCount, hitCount, lastSolveAt, missCount, normalizePack, score, solvedCount, tryUnlock, trySolve, useHint, type SolveResult } from '@/lib/clueHunt/progress';
 import { loadPack } from '@/lib/clueHunt/packs';
 import { isEmblem, shortLabel, shortOf } from './art';
 
@@ -11,10 +11,10 @@ export const MAX_TEAMS = 30;
 export const cleanName = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 18);
 
 export type Phase = 'lobby' | 'live' | 'paused' | 'ended';
-export interface PubTeam { peer: string; name: string; emb: string; online: boolean; score: number; solved: number; cps: boolean[]; hints: number; last: number }
+export interface PubTeam { peer: string; name: string; emb: string; online: boolean; score: number; solved: number; cps: boolean[]; hints: number; last: number; hits: number; misses: number }
 export interface Pub { pack: string; phase: Phase; opts: HuntOpts; minutes: number; /** ms left at `at` */ left: number; elapsed: number; total: number; teams: PubTeam[] }
-export interface FeedItem { id: number; at: number; kind: 'join' | 'unlock' | 'solve' | 'diya' | 'hint' | 'leave'; team: string; emb: string; card?: { en: string; fr: string } }
-export interface HostSettings { codes: boolean; drafts: boolean; minutes: number }
+export interface FeedItem { id: number; at: number; kind: 'join' | 'unlock' | 'solve' | 'miss' | 'diya' | 'hint' | 'leave'; team: string; emb: string; card?: { en: string; fr?: string } }
+export interface HostSettings { codes: boolean; drafts: boolean; showText: boolean; minutes: number }
 
 interface Team { peer: string; name: string; emb: string; online: boolean; joinedAt: number; prog: TeamProg }
 interface Saved { code: string; set: HostSettings; phase: Phase; remaining: number; elapsed: number; since: number; teams: { peer: string; name: string; emb: string; joinedAt: number; prog: TeamProg }[]; feed: FeedItem[] }
@@ -26,7 +26,7 @@ export class HuntHost {
   readonly code: string;
   readonly slug: string;
   readonly pack: HuntPack;
-  set: HostSettings = { codes: true, drafts: false, minutes: 30 };
+  set: HostSettings = { codes: true, drafts: false, showText: true, minutes: 30 };
   phase: Phase = 'lobby';
   net: NetStatus = 'connecting';
   teams = new Map<string, Team>();
@@ -62,7 +62,7 @@ export class HuntHost {
   }
   static forget(slug: string) { try { localStorage.removeItem(KEY(slug)); } catch { /* ignore */ } }
 
-  get opts(): HuntOpts { return { codes: this.set.codes, drafts: this.set.drafts }; }
+  get opts(): HuntOpts { return { codes: this.set.codes, drafts: this.set.drafts, showText: this.set.showText !== false }; }
   get list(): Team[] { return [...this.teams.values()].sort((a, b) => a.joinedAt - b.joinedAt); }
   get running() { return this.phase === 'live'; }
   left() { return this.phase === 'live' ? Math.max(0, this.remaining - (Date.now() - this.since)) : this.remaining; }
@@ -85,12 +85,12 @@ export class HuntHost {
     const o = this.opts;
     const teams: PubTeam[] = this.list.map((t) => ({
       peer: t.peer, name: t.name, emb: t.emb, online: t.online, score: score(t.prog), solved: solvedCount(t.prog, this.pack, o),
-      cps: this.pack.checkpoints.map((cp) => cpDone(t.prog, cp, o)), hints: hintCount(t.prog), last: lastSolveAt(t.prog),
+      cps: this.pack.checkpoints.map((cp) => cpDone(t.prog, cp, o)), hints: hintCount(t.prog), last: lastSolveAt(t.prog), hits: hitCount(t.prog, this.pack, o), misses: missCount(t.prog, this.pack, o),
     }));
     return { pack: this.slug, phase: this.phase, opts: o, minutes: this.set.minutes, left: this.left(), elapsed: this.elapsed(), total: this.totalCards(), teams };
   }
   /** Teams ranked: points, then fewer hints, then who finished first. */
-  ranking(): PubTeam[] { return this.pub().teams.sort((a, b) => b.score - a.score || b.solved - a.solved || a.hints - b.hints || a.last - b.last); }
+  ranking(): PubTeam[] { return this.pub().teams.sort((a, b) => b.score - a.score || b.hits - a.hits || a.hints - b.hints || a.last - b.last); }
 
   configure(p: Partial<HostSettings>) {
     if (this.phase !== 'lobby') return;
@@ -151,9 +151,10 @@ export class HuntHost {
         const t = this.teams.get(peer);
         if (!t || this.phase !== 'live') return;
         const r = trySolve(this.pack, t.prog, String(d.card), String(d.text ?? '').slice(0, 200), o, this.elapsed());
-        if (r.ok) {
-          this.log('solve', t, shortLabel(r.card));
-          const f = findCard(this.pack, r.card.id, o);
+        const card = r.ok ? r.card : r.reason === 'miss' ? r.card : null;
+        if (card) {
+          this.log(r.ok ? 'solve' : 'miss', t, shortLabel(card));
+          const f = findCard(this.pack, card.id, o);
           if (f && cpDone(t.prog, f.cp, o)) this.log('diya', t, f.cp.title);
         }
         this.sendMe(peer); this.bump();
@@ -200,7 +201,7 @@ export class HuntClient {
   close() { this.offs.forEach((f) => f()); this.relay.close(); }
   private hello() { this.relay.send({ k: 'hi', name: this.name, emb: this.emb, fresh: this.fresh }, 'host'); this.fresh = false; }
   setEmblem(id: string) { this.emb = id; this.hello(); }
-  get opts(): HuntOpts { return this.pub?.opts ?? { codes: true, drafts: false }; }
+  get opts(): HuntOpts { return this.pub?.opts ?? { codes: true, drafts: false, showText: true }; }
   get phase(): Phase { return this.pub?.phase ?? 'lobby'; }
   /** ms left now (counts down locally between messages). */
   left() { return !this.pub ? 0 : this.pub.phase === 'live' ? Math.max(0, this.pub.left - (Date.now() - this.pubAt)) : this.pub.left; }
@@ -242,7 +243,7 @@ export class HuntClient {
         this.bump();
         break;
       }
-      case 'pack': if (!this.pack && d.pack && typeof d.pack === 'object') { this.pack = d.pack as HuntPack; this.bump(); } break;
+      case 'pack': if (!this.pack && d.pack && typeof d.pack === 'object') { this.pack = normalizePack(d.pack as HuntPack); this.bump(); } break;
       case 'me': this.prog = cleanProg(d.prog); this.bump(); break;
       case 'kick': this.status = 'kicked'; this.relay.close(); this.bump(); break;
       case 'full': this.status = 'full'; this.relay.close(); this.bump(); break;

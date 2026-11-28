@@ -1,6 +1,9 @@
 {
   "id": "diwali-2026",
   "version": 1,
+  "level": "A2",
+  "lang": ["en", "fr"],
+  "theme": "diwali",
   "title": {
     "en": "Diwali Treasure & Clue Hunt",
     "fr": "Chasse au trésor et énigmes de Diwali"
