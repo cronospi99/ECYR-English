@@ -82,16 +82,31 @@ a:hover { color:#8be9ff; }
 @keyframes sgShoot { 0%,86% { translate:0 0; opacity:0; } 88% { opacity:1; } 100% { translate:22cqw 10cqw; opacity:0; } }
 @keyframes sgMote { 0% { translate:0 0; opacity:0; } 15% { opacity:.9; } 100% { translate:var(--dx) -9cqw; opacity:0; } }
 @keyframes sgEnter { 0%,100% { filter:drop-shadow(0 0 .6cqw rgba(60,200,255,.5)); } 50% { filter:drop-shadow(0 0 1.7cqw rgba(90,225,255,.95)); } }
+
+/* ---- Animated space background + board life ---- */
+#sgt-bg { position:fixed; inset:0; width:100vw; height:100vh; z-index:1; pointer-events:none; display:block; }
+.sgt-tile { overflow:hidden; will-change:transform; }
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) { .sgt-tile { -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); } }
+.sgt-tile > span { filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)); }
+.sgt-tile::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(closest-side at 50% 50%,rgba(4,8,36,.38),transparent 85%); }
+.sgt-tile::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; pointer-events:none; background:linear-gradient(105deg,transparent,rgba(255,255,255,.22),transparent); transform:translateX(0) skewX(-18deg); opacity:0; animation:sgtSweep 11s ease-in-out var(--sd,0s) infinite; }
+@keyframes sgtSweep { 0%{transform:translateX(0) skewX(-18deg); opacity:0;} 3%{opacity:1;} 12%{transform:translateX(480%) skewX(-18deg); opacity:1;} 14%,100%{transform:translateX(480%) skewX(-18deg); opacity:0;} }
+.sgt-used { animation:sgtWarp .9s ease-out both; }
+.sgt-used::before, .sgt-used::after { content:""; position:absolute; left:50%; top:50%; width:10px; height:10px; margin:-5px; border-radius:50%; pointer-events:none; opacity:0; background:radial-gradient(closest-side,#fff,rgba(120,210,255,.9) 45%,transparent); box-shadow:-40px -18px 0 -2px #bfe6ff, 46px -24px 0 -3px #ffe9a0, -26px 26px 0 -3px #c9a6ff, 34px 22px 0 -2px #bfe6ff; animation:sgtSpark .9s ease-out both; }
+.sgt-used::after { transform:rotate(40deg) scale(1.4); animation-delay:.08s; }
+@keyframes sgtWarp { 0%{filter:brightness(2.6) saturate(1.6); transform:scale(1.12);} 35%{filter:brightness(1.8) blur(2px); transform:scale(.96);} 100%{filter:none; transform:none;} }
+@keyframes sgtSpark { 0%{opacity:1; transform:scale(.3);} 100%{opacity:0; transform:scale(3);} }
+.sgt-team1, .sgt-team2 { position:relative; }
+.sgt-team1::after, .sgt-team2::after { content:""; position:absolute; inset:-2px; border-radius:14px; pointer-events:none; opacity:0; }
+.sgt-team1[data-active="1"]::after, .sgt-team2[data-active="1"]::after { animation:sgtPulse 2.4s ease-in-out infinite; }
+@keyframes sgtPulse { 0%,100%{opacity:0;} 50%{opacity:1; box-shadow:0 0 22px 3px rgba(255,212,71,.5), inset 0 0 14px rgba(255,212,71,.18);} }
+@media (prefers-reduced-motion: reduce) { .sgt-tile::after, .sgt-team1::after, .sgt-team2::after, .sgt-used, .sgt-used::before, .sgt-used::after { animation:none !important; } }
 </style>
 </helmet>
 
 <div style="position:relative; height:100vh; overflow:hidden; font-family:'Rajdhani',system-ui,sans-serif; color:#eaf2ff; background:radial-gradient(1200px 620px at 50% -12%, rgba(60,120,255,.34), transparent 60%), radial-gradient(900px 500px at 90% 110%, rgba(170,70,255,.26), transparent 60%), linear-gradient(180deg, rgba(6,10,40,.55), rgba(8,8,44,.7)), url(./art/board-bg.webp) center/cover #070a26;">
 
-  <div style="position:absolute; inset:0; z-index:0; pointer-events:none;">
-    <sc-for list="{{ stars }}" as="st" hint-placeholder-count="40">
-      <div style="position:absolute; left:{{ st.left }}; top:{{ st.top }}; width:{{ st.size }}px; height:{{ st.size }}px; border-radius:50%; background:#dff3ff; box-shadow:0 0 6px #9fd8ff; animation:twinkle {{ st.dur }} ease-in-out {{ st.delay }} infinite;"></div>
-    </sc-for>
-  </div>
+  
 
   <!-- ===== BOARD (always mounted) ===== -->
   <div style="position:relative; z-index:5; height:100%; max-width:1600px; margin:0 auto; padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px;">
@@ -109,7 +124,7 @@ a:hover { color:#8be9ff; }
       </div>
 
       <div style="display:flex; align-items:stretch; gap:14px;">
-        <div onClick="{{ setT1 }}" title="Set Team 1's turn" style="min-width:150px; cursor:pointer; border-radius:14px; padding:12px 18px; background:linear-gradient(160deg,rgba(20,60,140,.55),rgba(8,20,52,.85)); border:2px solid {{ t1Border }}; box-shadow:{{ t1Glow }}; transition:all .25s;">
+        <div class="sgt-team1" data-active="{{ t1Act }}" onClick="{{ setT1 }}" title="Set Team 1's turn" style="min-width:150px; cursor:pointer; border-radius:14px; padding:12px 18px; background:linear-gradient(160deg,rgba(20,60,140,.55),rgba(8,20,52,.85)); border:2px solid {{ t1Border }}; box-shadow:{{ t1Glow }}; transition:all .25s;">
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="width:11px; height:11px; border-radius:50%; background:#45a6ff; box-shadow:0 0 10px #45a6ff;"></span>
             <span style="font-family:'Orbitron'; font-size:13px; font-weight:700; letter-spacing:1px; color:#cfe4ff;">{{ t1Name }}</span>
@@ -117,7 +132,7 @@ a:hover { color:#8be9ff; }
           </div>
           <div style="font-family:'Orbitron'; font-weight:900; font-size:clamp(24px,2.4vw,32px); line-height:1.05; color:#8fd0ff; text-shadow:0 0 16px rgba(69,166,255,.5); margin-top:2px;">{{ t1Score }}</div>
         </div>
-        <div onClick="{{ setT2 }}" title="Set Team 2's turn" style="min-width:150px; cursor:pointer; border-radius:14px; padding:12px 18px; background:linear-gradient(160deg,rgba(80,30,140,.5),rgba(18,8,44,.85)); border:2px solid {{ t2Border }}; box-shadow:{{ t2Glow }}; transition:all .25s;">
+        <div class="sgt-team2" data-active="{{ t2Act }}" onClick="{{ setT2 }}" title="Set Team 2's turn" style="min-width:150px; cursor:pointer; border-radius:14px; padding:12px 18px; background:linear-gradient(160deg,rgba(80,30,140,.5),rgba(18,8,44,.85)); border:2px solid {{ t2Border }}; box-shadow:{{ t2Glow }}; transition:all .25s;">
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="width:11px; height:11px; border-radius:50%; background:#c06bff; box-shadow:0 0 10px #c06bff;"></span>
             <span style="font-family:'Orbitron'; font-size:13px; font-weight:700; letter-spacing:1px; color:#ecdcff;">{{ t2Name }}</span>
@@ -147,18 +162,18 @@ a:hover { color:#8be9ff; }
 
     <div style="flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:auto repeat(5,minmax(0,1fr)); gap:9px;">
       <sc-for list="{{ cats }}" as="cat" hint-placeholder-count="5">
-        <div style="min-height:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px 6px; border-radius:10px; background:linear-gradient(180deg,#2a2fa8,#141a66); border:1px solid rgba(190,130,255,.7); box-shadow:0 0 12px rgba(150,90,255,.4); font-family:'Orbitron'; font-weight:700; font-size:clamp(10px,1.15vw,15px); letter-spacing:1px; color:#ffd447; text-transform:uppercase;">{{ cat.name }}</div>
+        <div style="min-height:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px 6px; border-radius:10px; background:linear-gradient(180deg,rgba(42,47,168,.66),rgba(20,26,102,.72)); border:1px solid rgba(190,130,255,.7); box-shadow:0 0 12px rgba(150,90,255,.4); font-family:'Orbitron'; font-weight:700; font-size:clamp(10px,1.15vw,15px); letter-spacing:1px; color:#ffd447; text-transform:uppercase;">{{ cat.name }}</div>
       </sc-for>
 
       <sc-for list="{{ boardCards }}" as="card" hint-placeholder-count="25">
         <div style="position:relative; min-height:0;">
           <sc-if value="{{ card.avail }}" hint-placeholder-val="{{ true }}">
-            <div onClick="{{ card.onOpen }}" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:12px; background:linear-gradient(160deg,#1b47c4,#101f78 70%,#1a1470); border:2px solid rgba(110,205,255,.8); box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 14px rgba(60,170,255,.45), inset 0 0 22px rgba(50,130,255,.5); transition:transform .18s, box-shadow .18s, filter .18s;" style-hover="transform:translateY(-4px) scale(1.035); box-shadow:0 14px 30px rgba(20,80,200,.6), inset 0 0 26px rgba(60,150,255,.6); filter:brightness(1.12);">
+            <div class="sgt-tile" onClick="{{ card.onOpen }}" style="--sd:{{ card.sd }}; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:12px; background:linear-gradient(160deg,rgba(27,71,196,.58),rgba(16,31,120,.66) 70%,rgba(26,20,112,.7)); border:2px solid rgba(110,205,255,.8); box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 14px rgba(60,170,255,.45), inset 0 0 22px rgba(50,130,255,.5); transition:transform .18s, box-shadow .18s, filter .18s;" style-hover="transform:translateY(-4px) scale(1.035); box-shadow:0 14px 30px rgba(20,80,200,.6), inset 0 0 26px rgba(60,150,255,.6); filter:brightness(1.12);">
               <span style="font-family:'Orbitron'; font-weight:900; font-size:clamp(20px,2.9vw,40px); background:linear-gradient(180deg,#fff2c2,#ffd447 60%,#e39c12); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 0 rgba(0,0,0,.2);"><span style="opacity:.75;">$</span>{{ card.value }}</span>
             </div>
           </sc-if>
           <sc-if value="{{ card.used }}" hint-placeholder-val="{{ false }}">
-            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(10,18,40,.4); border:1px dashed rgba(90,150,255,.18);">
+            <div class="sgt-used" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(10,18,40,.16); border:1px dashed rgba(90,150,255,.18);">
               <span style="font-family:'Orbitron'; font-weight:700; font-size:16px; color:rgba(140,180,255,.28); text-decoration:line-through;">${{ card.value }}</span>
             </div>
           </sc-if>
@@ -921,13 +936,13 @@ class Component extends DCLogic {
       showIntro: s.intro,
       stars: this.stars,
       t1Name: s.t1.name, t1Score: s.t1.score, t2Name: s.t2.name, t2Score: s.t2.score,
-      t1Active: s.active === 1, t2Active: s.active === 2,
+      t1Active: s.active === 1, t1Act: s.active === 1 ? "1" : "0", t2Active: s.active === 2, t2Act: s.active === 2 ? "1" : "0",
       t1Border: s.active === 1 ? "#ffd447" : "rgba(90,150,255,.35)",
       t2Border: s.active === 2 ? "#ffd447" : "rgba(150,110,255,.35)",
       t1Glow: s.active === 1 ? "0 0 26px rgba(255,212,71,.45)" : "0 6px 16px rgba(0,0,0,.4)",
       t2Glow: s.active === 2 ? "0 0 26px rgba(255,212,71,.45)" : "0 6px 16px rgba(0,0,0,.4)",
       cats: s.cats.map(n => ({ name: n })),
-      boardCards: s.cards.map(c => ({ id: c.id, value: c.value, used: c.used, avail: !c.used, onOpen: c.used ? null : () => this.open(c.id) })),
+      boardCards: s.cards.map((c, i) => ({ sd: ((i * 1.37) % 11).toFixed(2) + "s", id: c.id, value: c.value, used: c.used, avail: !c.used, onOpen: c.used ? null : () => this.open(c.id) })),
       begin: () => this.begin(), games: () => { this.stop(); window.ECYRFx ? window.ECYRFx.exit() : (location.href = '/games'); }, reset: () => this.reset(), menu: () => this.menu(),
       setT1: () => this.setActive(1), setT2: () => this.setActive(2),
       onName1: (e) => this.setName(1, e.target.value), onName2: (e) => this.setName(2, e.target.value),
@@ -1019,6 +1034,118 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+/* Animated space background: one canvas, one rAF loop, DPR<=1.5, paused when hidden. */
+(function () {
+  var cv = document.createElement('canvas'); cv.id = 'sgt-bg'; cv.setAttribute('aria-hidden', 'true');
+  var ctx = cv.getContext('2d'); if (!ctx) return;
+  var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var W = 0, H = 0, dpr = 1, layers = [], neb = [], planets = [], comet = null, ship = null, nextComet = 0, nextShip = 0, raf = 0, last = 0, t = 0;
+  var R = Math.random;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(60, Math.min(260, Math.round(W * H / 6500)));
+    var cfg = [[.5, .5, .30, .08], [.3, 1.0, .45, .16], [.2, 1.6, .7, .30]];
+    layers = cfg.map(function (c) {
+      var arr = [], k = Math.round(n * c[0]);
+      for (var i = 0; i < k; i++) arr.push({ x: R() * W, y: R() * H, r: c[1] * (.6 + R() * .6), a: c[2] * (.6 + R() * .4), tw: R() * 6.28, ts: .5 + R() * 1.5, h: R() < .25 ? 1 : 0 });
+      return { s: c[3], p: arr };
+    });
+    var m = Math.max(W, H);
+    neb = [
+      { x: W * .25, y: H * .2, r: m * .55, c: '110,70,255', a: .26, vx: 3, vy: 1.2, rot: 0, rs: .012 },
+      { x: W * .8, y: H * .85, r: m * .5, c: '60,140,255', a: .24, vx: -2.5, vy: -1.5, rot: 2, rs: -.01 },
+      { x: W * .55, y: H * .5, r: m * .4, c: '170,70,230', a: .15, vx: 1.5, vy: -2, rot: 4, rs: .008 }
+    ];
+    if (!planets.length) {
+      planets = [
+        { x: -.1, y: .28, r: 46, v: 3.2, c1: '#7fb4ff', c2: '#1b2f7a', ring: false },
+        { x: .6, y: .72, r: 30, v: 2.2, c1: '#d9a6ff', c2: '#3a1a6e', ring: true }
+      ];
+    }
+  }
+  function wrapPl(p) { if (p.x * W > W + 200) { p.x = -.15; p.y = .15 + R() * .7; } }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    var still = mq.matches; if (!still) t += dt;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    var i, j, g, n, p;
+    for (i = 0; i < neb.length; i++) {
+      n = neb[i];
+      if (!still) { n.x += n.vx * dt; n.y += n.vy * dt; n.rot += n.rs * dt; }
+      if (n.x < -n.r * .3 || n.x > W + n.r * .3) n.vx = -n.vx;
+      if (n.y < -n.r * .3 || n.y > H + n.r * .3) n.vy = -n.vy;
+      ctx.save(); ctx.translate(n.x, n.y); ctx.rotate(n.rot); ctx.scale(1.5, 1);
+      g = ctx.createRadialGradient(0, 0, 0, 0, 0, n.r);
+      g.addColorStop(0, 'rgba(' + n.c + ',' + n.a + ')'); g.addColorStop(.5, 'rgba(' + n.c + ',' + (n.a * .4) + ')'); g.addColorStop(1, 'rgba(' + n.c + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(-n.r, -n.r, n.r * 2, n.r * 2); ctx.restore();
+    }
+    for (i = 0; i < layers.length; i++) {
+      var L = layers[i];
+      for (j = 0; j < L.p.length; j++) {
+        p = L.p[j];
+        if (!still) { p.x -= L.s * 60 * dt * .25; if (p.x < -2) { p.x = W + 2; p.y = R() * H; } }
+        var a = Math.min(1, p.a * 1.5) * (still ? .8 : .65 + .35 * Math.sin(t * p.ts + p.tw));
+        ctx.fillStyle = p.h ? 'rgba(170,215,255,' + a + ')' : 'rgba(235,245,255,' + a + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    for (i = 0; i < planets.length; i++) {
+      p = planets[i]; if (!still) { p.x += p.v * dt / W; wrapPl(p); }
+      var px = p.x * W, py = p.y * H + Math.sin(t * .05 + i) * 6, r = p.r;
+      ctx.globalAlpha = .8;
+      if (p.ring) { ctx.save(); ctx.translate(px, py); ctx.rotate(-.35); ctx.strokeStyle = 'rgba(220,190,255,.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.9, r * .45, 0, Math.PI, 6.2832); ctx.stroke(); ctx.restore(); }
+      g = ctx.createRadialGradient(px - r * .35, py - r * .35, r * .1, px, py, r);
+      g.addColorStop(0, p.c1); g.addColorStop(1, p.c2);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill();
+      if (p.ring) { ctx.save(); ctx.translate(px, py); ctx.rotate(-.35); ctx.strokeStyle = 'rgba(235,215,255,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.9, r * .45, 0, 0, Math.PI); ctx.stroke(); ctx.restore(); }
+      ctx.globalAlpha = 1;
+    }
+    if (!still) {
+      if (!comet && t > nextComet) {
+        var ang = .35 + R() * .3; comet = { x: R() * W * .7, y: -20, vx: Math.cos(ang) * 620, vy: Math.sin(ang) * 620, life: 0 };
+        nextComet = t + 5 + R() * 5;
+      }
+      if (comet) {
+        comet.x += comet.vx * dt; comet.y += comet.vy * dt; comet.life += dt;
+        var l = Math.hypot(comet.vx, comet.vy), ux = comet.vx / l, uy = comet.vy / l;
+        g = ctx.createLinearGradient(comet.x, comet.y, comet.x - ux * 150, comet.y - uy * 150);
+        g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(120,180,255,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(comet.x, comet.y); ctx.lineTo(comet.x - ux * 150, comet.y - uy * 150); ctx.stroke();
+        if (comet.x > W + 160 || comet.y > H + 160) comet = null;
+      }
+      if (!ship && t > nextShip) { ship = { x: -80, y: H * (.15 + R() * .5), v: 38 + R() * 20 }; nextShip = t + 25 + R() * 25; }
+      if (ship) {
+        ship.x += ship.v * dt;
+        ctx.save(); ctx.translate(ship.x, ship.y + Math.sin(t) * 2); ctx.globalAlpha = .6;
+        ctx.fillStyle = '#1a2250'; ctx.strokeStyle = 'rgba(140,180,255,.5)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(34, 0); ctx.lineTo(-6, -7); ctx.lineTo(-22, -4); ctx.lineTo(-22, 4); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill(); ctx.stroke();
+        g = ctx.createRadialGradient(-24, 0, 0, -24, 0, 12); g.addColorStop(0, 'rgba(120,230,255,.95)'); g.addColorStop(1, 'rgba(80,140,255,0)');
+        ctx.globalAlpha = .95; ctx.fillStyle = g; ctx.fillRect(-36, -12, 24, 24); ctx.restore();
+        if (ship.x > W + 100) ship = null;
+      }
+    }
+    /* darken under the grid so text and tiles stay readable */
+    g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,6,22,.04)'); g.addColorStop(.25, 'rgba(4,6,22,.12)'); g.addColorStop(1, 'rgba(4,6,22,.16)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function start() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function init() {
+    document.body.appendChild(cv); resize(); nextComet = 2 + R() * 3; nextShip = 8 + R() * 10; start();
+    var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(resize, 150); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) { stop(); frame(performance.now()); stop(); } else start(); });
+  }
+  if (document.body) init(); else addEventListener('DOMContentLoaded', init);
+})();
 </script>
 </body>
 </html>
