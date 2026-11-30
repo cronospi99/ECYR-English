@@ -18,8 +18,21 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [02-shops-services-a2.md](02-shops-services-a2.md) | Shops & services (A2) | 20 | 3 |
 | [03-animals.md](03-animals.md) | Animals (Fast Match y alfabeto) | 30 | 4 |
 | [04-food.md](04-food.md) | Food (Fast Match) | 30 | 4 |
+| [03b-animals-faltantes.md](03b-animals-faltantes.md) | Animals: camel, penguin, octopus (faltó `animals-4`) | 3 | 1 |
+| [05-jobs.md](05-jobs.md) | Jobs | 26 | 3 |
+| [06-house.md](06-house.md) | House & objects | 27 | 3 |
+| [07-clothes.md](07-clothes.md) | Clothes | 25 | 3 |
+| [08-body.md](08-body.md) | Body | 22 | 3 |
+| [09-feelings.md](09-feelings.md) | Feelings (siempre el mismo personaje: Lucía) | 23 | 3 |
+| [10-travel.md](10-travel.md) | Travel & places | 26 | 3 |
+| [11-verbs.md](11-verbs.md) | Verbs (siempre Mateo, el hijo de la familia) | 30 | 4 |
+| [12-adjectives.md](12-adjectives.md) | Adjectives | 30 | 4 |
 
-Recomendación: haz **primero solo `family-1`** y pásamela. Así revisamos el estilo antes de seguir. Si hay que ajustarlo (más infantil, más realista, otros colores), cambio todos los prompts de una vez.
+Las tandas 1–4 ya están hechas (solo falta `animals-4`).
+
+**Truco para que todo salga igual:** en cada chat nuevo, adjunta `family-1.png` como referencia de estilo antes de pegar el prompt.
+
+Recomendación original: haz **primero solo `family-1`** y pásamela. Así revisamos el estilo antes de seguir. Si hay que ajustarlo (más infantil, más realista, otros colores), cambio todos los prompts de una vez.
 
 Las siguientes tandas las genero cuando terminemos estas. Van en el orden de `docs/plan-vocabulario-visual.md`: jobs, house, clothes, body, feelings, travel, verbs, adjectives, ciudad y salud, edificios del Taxi, B1–C2…
 
