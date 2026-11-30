@@ -1,0 +1,37 @@
+# Prompts de vocabulario visual: listos para copiar
+
+Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
+
+## Cómo hacerlo
+
+1. En ChatGPT, copia **todo** el contenido de un recuadro, pégalo y envíalo.
+2. Cada imagen trae 9 dibujos (una cuadrícula de 3×3). Yo la corto en 9 piezas automáticamente.
+3. Descarga la imagen y pásamela diciendo su nombre (por ejemplo, `family-1`).
+4. Si un dibujo sale mal, en el mismo chat pide: *"Redraw only item N, same style, same white background, no text."*
+5. Te muestro cómo queda dentro de la app y lo subo.
+
+## Tandas
+
+| Archivo | Tanda | Palabras | Imágenes |
+|---|---|---|---|
+| [01-family-a1.md](01-family-a1.md) | Family (A1) | 18 | 2 |
+| [02-shops-services-a2.md](02-shops-services-a2.md) | Shops & services (A2) | 20 | 3 |
+| [03-animals.md](03-animals.md) | Animals (Fast Match y alfabeto) | 30 | 4 |
+| [04-food.md](04-food.md) | Food (Fast Match) | 30 | 4 |
+
+Recomendación: haz **primero solo `family-1`** y pásamela. Así revisamos el estilo antes de seguir. Si hay que ajustarlo (más infantil, más realista, otros colores), cambio todos los prompts de una vez.
+
+Las siguientes tandas las genero cuando terminemos estas. Van en el orden de `docs/plan-vocabulario-visual.md`: jobs, house, clothes, body, feelings, travel, verbs, adjectives, ciudad y salud, edificios del Taxi, B1–C2…
+
+## ¿ChatGPT o Canva?
+
+| | ChatGPT (modelo de imagen) | Canva (conector) |
+|---|---|---|
+| Cuadrícula de 9 dibujos iguales | Bien | Irregular: suele hacer un solo dibujo o una composición |
+| Mantener los mismos personajes (familia) | Bien dentro del mismo chat | Débil: cada imagen sale independiente |
+| Seguir "sin texto" | Bien | Regular |
+| Quién lo lanza | Tú | Yo, pero solo con tus palabras exactas como prompt (regla del conector): tendrías que dictarme o pegarme el prompt |
+
+**Recomendación: ChatGPT** para estas tandas.
+
+Canva sirve para piezas sueltas, como una portada o una escena grande. Si algún día quieres usarlo, escríbeme: *"genera en Canva: …"* seguido del prompt, y lo lanzo.

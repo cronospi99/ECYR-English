@@ -11,6 +11,7 @@
 <script src="./impostor-words-3.js?v=1"></script>
 <script src="./impostor-words-4.js?v=1"></script>
 <script src="./impostor-words-5.js?v=1"></script>
+<script src="./tgtbt-difficulty.js?v=1"></script>
 <script src="../_arcade/loopmusic.js?v=3" data-tune="groove"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +104,18 @@ input.team { background: var(--card); border: 2px solid var(--line); color: var(
 .hero p.lead { max-width: 520px; margin-bottom: 4px; font-size: clamp(14px, 1.25vw, 17px); }
 .hero .label { margin: 12px 0 6px; }
 .hero .chip { padding: 7px 15px; font-size: 15px; }
+.dsl-wrap { max-width: 460px; }
+.dsl { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border-radius: 999px; margin: 8px 0 0; outline: none; cursor: pointer;
+  background: linear-gradient(90deg, var(--blue) 0 var(--p, 0%), var(--card) var(--p, 0%) 100%); border: 2px solid var(--line); }
+.dsl::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); border: 3px solid #2a1d00; box-shadow: 0 3px 0 #12062e; }
+.dsl::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 3px solid #2a1d00; box-shadow: 0 3px 0 #12062e; }
+.dsl:focus-visible { box-shadow: 0 0 0 3px rgba(255,200,61,.5); }
+.dsl-lab { display: flex; justify-content: space-between; margin-top: 6px; font-weight: 800; font-size: 13px; color: var(--dim); }
+.dsl-lab span { flex: 1; text-align: center; cursor: pointer; }
+.dsl-lab span:first-child { text-align: left; } .dsl-lab span:last-child { text-align: right; }
+.dsl-lab span.on { color: var(--gold); }
+.dsl-cap { margin-top: 6px; font-size: 14px; color: #C8D1E0; min-height: 20px; }
+.meta .pill.dif { border-color: var(--gold); color: var(--gold); }
 .hero .chip.wide { padding-inline: 13px; }
 .btn.play { margin-top: 20px; font-size: clamp(20px, 2vw, 26px); padding: 14px 34px 14px 26px; background: linear-gradient(180deg, #FF4F7B, #F0245C); box-shadow: 0 7px 0 #9C1340, 0 14px 30px rgba(240,36,92,.35); display: inline-flex; align-items: center; gap: 12px; }
 .btn.play:active { transform: translateY(4px); box-shadow: 0 3px 0 #9C1340; }
@@ -295,6 +308,17 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 (function () {
   var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var BANK = window.TGTBT_BANK;
+  // Difficulty: easy = the built-in bank; the others come from tgtbt-difficulty.js (window.TGTBT_DIFF), optional.
+  var DIFFS = ['easy', 'medium', 'hard', 'extreme'];
+  var DIFF_INFO = {
+    easy: ['Easy', 'Everyday words and obvious fakes'],
+    medium: ['Medium', 'A few less common words and fakes that look more real'],
+    hard: ['Hard', 'Less common words, trickier fakes'],
+    extreme: ['Extreme', 'Rare words and fakes that are almost impossible to tell apart']
+  };
+  // Mix of word tiers per difficulty (weights add up to 1; tiers that are missing or run dry are skipped).
+  var MIX = { medium: [['medium', 0.6], ['easy', 0.4]], hard: [['hard', 0.7], ['medium', 0.3]], extreme: [['extreme', 1], ['hard', 0]] };
+  var KINDK = { real: 'r', alike: 'a', fake: 'f' };
   var SOLO = (function () { try { return new URLSearchParams(location.search).get('mode') === 'solo'; } catch (e) { return false; } })();
   var HIT = 100, MISS = 50;
   var FAKES = ['auto', 3, 4, 5, 6, 8], BOARDS = [1, 2, 3, 4, 5];
@@ -304,9 +328,9 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   var flash = document.getElementById('flash'), fade = document.getElementById('fade');
   var app = document.getElementById('app');
 
-  var st = { phase: 'setup', level: 'B1', nTeams: SOLO ? 1 : 2, names: ['Team A', 'Team B', 'Team C', 'Team D'],
+  var st = { phase: 'setup', level: 'B1', diff: 'easy', nTeams: SOLO ? 1 : 2, names: ['Team A', 'Team B', 'Team C', 'Team D'],
     members: ['', '', '', ''], fakes: 'auto', boards: 3, wagerOn: false, multOn: false, mult: 1, wager: 0, teams: [], turn: 0, board: 0, cards: [], pending: null, tl: 15, used: {}, rep: null, found: 0, missed: 0 };
-  try { var saved = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null'); if (saved) { st.level = saved.level || st.level; st.nTeams = SOLO ? 1 : saved.nTeams || 2; st.names = saved.names || st.names;
+  try { var saved = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null'); if (saved) { st.level = saved.level || st.level; if (DIFFS.indexOf(saved.diff) >= 0) st.diff = saved.diff; st.nTeams = SOLO ? 1 : saved.nTeams || 2; st.names = saved.names || st.names;
     if (FAKES.indexOf(saved.fakes) >= 0) st.fakes = saved.fakes; if (BOARDS.indexOf(saved.boards) >= 0) st.boards = saved.boards;
     if (!Array.isArray(st.names) || st.names.length < 4) st.names = ['Team A', 'Team B', 'Team C', 'Team D'];
     if (Array.isArray(saved.members) && saved.members.length === 4) st.members = saved.members.map(function (m) { return String(m || ''); }); } } catch (e) {}
@@ -329,11 +353,51 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   function progress(k) { return st.boards > 1 ? Math.min(1, k / (st.boards - 1)) : 0.6; }
   function impFor(k) { return st.fakes === 'auto' ? Math.round(3 + 4 * progress(k)) : st.fakes; }
   function lastBoard() { return st.board + 1 >= st.boards; }
+  // ---- Difficulty word pools ----
+  var NORM = {};
+  function tierBank(level, tier) {
+    if (tier === 'easy') return BANK[level];
+    var k = level + ':' + tier; if (NORM[k]) return NORM[k];
+    var out = { real: [], alike: [], fake: [] };
+    try {
+      var src = window.TGTBT_DIFF && window.TGTBT_DIFF[level] && window.TGTBT_DIFF[level][tier];
+      if (Array.isArray(src)) src.forEach(function (s) { if (typeof s !== 'string') return; var n = s.split('|').length - 1; (n >= 2 ? out.real : n === 1 ? out.alike : out.fake).push(s); });
+      else if (src) ['real', 'alike', 'fake'].forEach(function (x) { if (Array.isArray(src[x])) out[x] = src[x].filter(function (s) { return typeof s === 'string'; }); });
+    } catch (e) {}
+    return (NORM[k] = out);
+  }
+  var ALL_TIERS = ['easy', 'medium', 'hard', 'extreme'];
+  function tierKey(kind, tier) { return st.level + KINDK[kind] + (tier === 'easy' ? '' : ':' + tier); }
+  function markUsed(kind, s) { ALL_TIERS.forEach(function (t) { var k = tierKey(kind, t); (st.used[k] || (st.used[k] = {}))[s] = 1; }); }
+  // Fresh words of one kind, ordered so that any prefix follows the difficulty's ratios.
+  function freshMix(kind) {
+    var plan = (MIX[st.diff] || []).slice(); if (!plan.some(function (t) { return t[0] === 'easy'; })) plan.push(['easy', 0]);
+    var tiers = plan.map(function (t) { return { w: t[1], n: 0, list: freshOf(tierBank(st.level, t[0])[kind], tierKey(kind, t[0])) }; });
+    var out = [], seen = {}, j = 0;
+    function add(w) { var h = String(w).split('|')[0].toLowerCase(); if (seen[h]) return false; seen[h] = 1; out.push(w); return true; }
+    for (;;) {
+      var best = null, bd = -1e9;
+      tiers.forEach(function (t) { if (t.w > 0 && t.list.length) { var d = t.w * (j + 1) - t.n + Math.random() * 0.3; if (d > bd) { bd = d; best = t; } } });
+      if (!best) break;
+      var w = best.list.shift(); if (add(w)) { best.n++; j++; }
+    }
+    tiers.forEach(function (t) { t.list.forEach(add); });
+    return out;
+  }
+  // n words of one kind; easy keeps the original behaviour exactly.
+  function draw(kind, n) {
+    if (st.diff === 'easy') return take(BANK[st.level][kind], n, st.level + KINDK[kind]);
+    var m = freshMix(kind);
+    if (m.length < n) { ALL_TIERS.forEach(function (t) { st.used[tierKey(kind, t)] = {}; }); m = freshMix(kind); }
+    var out = m.slice(0, n); out.forEach(function (w) { markUsed(kind, w); });
+    return out;
+  }
+
   function newBoard() {
-    var b = BANK[st.level], nImp = impFor(st.board), nAlike = Math.round(nImp * (0.5 + 0.45 * progress(st.board)));
-    var alike = take(b.alike, nAlike, st.level + 'a').map(function (s) { var p = s.split('|'); return { word: p[0], fake: true, alikeOf: p[1] }; });
-    var fakes = take(b.fake, nImp - alike.length, st.level + 'f').map(function (w) { return { word: w, fake: true }; });
-    var real = take(b.real, 16 - nImp, st.level + 'r').map(function (s) { var r = parseReal(s); r.fake = false; return r; });
+    var nImp = impFor(st.board), nAlike = Math.round(nImp * (0.5 + 0.45 * progress(st.board)));
+    var alike = draw('alike', nAlike).map(function (s) { var p = s.split('|'); return { word: p[0], fake: true, alikeOf: p[1] }; });
+    var fakes = draw('fake', nImp - alike.length).map(function (w) { return { word: w, fake: true }; });
+    var real = draw('real', 16 - nImp).map(function (s) { var r = parseReal(s); r.fake = false; return r; });
     st.cards = shuffle(real.concat(fakes, alike)).map(function (c, i) { c.id = i; c.open = false; return c; });
     st.pending = null;
   }
@@ -385,7 +449,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   }, 200);
 
   function start() {
-    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards })); } catch (e) {}
+    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
     st.teams = []; for (var i = 0; i < st.nTeams; i++) st.teams.push({ name: (st.names[i] || '').trim() || 'Team ' + 'ABCD'[i], members: st.nTeams > 1 ? parseMembers(st.members[i]) : [], mi: 0, score: 0, hits: 0, misses: 0 });
     if (st.nTeams === 1) st.teams[0].name = SOLO ? 'You' : 'The class';
     st.turn = 0; st.board = 0; st.used = {}; st.found = 0; st.missed = 0;
@@ -416,15 +480,14 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     var closed = st.cards.filter(function (c) { return !c.open; });
     var out = n === 'all' ? closed : shuffle(closed).slice(0, Math.min(n, closed.length));
     if (!out.length) return;
-    var b = BANK[st.level];
     var onBoard = {}; st.cards.forEach(function (c) { onBoard[c.word.toLowerCase()] = 1; });
-    var fresh = function (list, key, mk) { for (var k = 0; k < 6; k++) { var c = mk(take(list, 1, key)[0]); if (!onBoard[c.word.toLowerCase()]) { onBoard[c.word.toLowerCase()] = 1; return c; } } return mk(take(list, 1, key)[0]); };
+    var fresh = function (kind, mk) { for (var k = 0; k < 6; k++) { var c = mk(draw(kind, 1)[0]); if (!onBoard[c.word.toLowerCase()]) { onBoard[c.word.toLowerCase()] = 1; return c; } } return mk(draw(kind, 1)[0]); };
     out.forEach(function (c) { var el = app.querySelector('[data-card="' + c.id + '"]'); if (el) el.classList.add('swapout'); });
     setTimeout(function () {
       out.forEach(function (old) {
-        var nc = !old.fake ? fresh(b.real, st.level + 'r', function (s) { var r = parseReal(s); r.fake = false; return r; })
-          : old.alikeOf ? fresh(b.alike, st.level + 'a', function (s) { var p = s.split('|'); return { word: p[0], fake: true, alikeOf: p[1] }; })
-          : fresh(b.fake, st.level + 'f', function (w) { return { word: w, fake: true }; });
+        var nc = !old.fake ? fresh('real', function (s) { var r = parseReal(s); r.fake = false; return r; })
+          : old.alikeOf ? fresh('alike', function (s) { var p = s.split('|'); return { word: p[0], fake: true, alikeOf: p[1] }; })
+          : fresh('fake', function (w) { return { word: w, fake: true }; });
         nc.id = old.id; nc.open = false; nc.swapin = true;
         st.cards[st.cards.indexOf(old)] = nc;
       });
@@ -435,7 +498,9 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   // (never one already used in this game), mixing real words and impostors. Opened cards and scores stay as they are.
   function freshOf(list, key) { var u = st.used[key] || {}; return shuffle(list.filter(function (x) { return !u[x]; })); }
   function planWords(n, nF) {
-    var b = BANK[st.level], R = freshOf(b.real, st.level + 'r'), A = freshOf(b.alike, st.level + 'a'), F = freshOf(b.fake, st.level + 'f');
+    var b = BANK[st.level], R, A, F;
+    if (st.diff === 'easy') { R = freshOf(b.real, st.level + 'r'); A = freshOf(b.alike, st.level + 'a'); F = freshOf(b.fake, st.level + 'f'); }
+    else { R = freshMix('real'); A = freshMix('alike'); F = freshMix('fake'); }
     var nR = n - nF, nA = Math.min(A.length, Math.round(nF * 0.6)), nP = nF - nA;
     if (nR > R.length || nP > F.length) return null;
     return { n: n, real: R.slice(0, nR), alike: A.slice(0, nA), fake: F.slice(0, nP) };
@@ -449,9 +514,9 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   function addFakes(n) { return Math.max(Math.ceil(n / 4), Math.round(n * impFor(st.board) / 16)); }
   function takePicks(p) {
     var fresh = [];
-    p.real.forEach(function (s) { var r = parseReal(s); r.fake = false; fresh.push(r); st.used[st.level + 'r'][s] = 1; });
-    p.alike.forEach(function (s) { var q = s.split('|'); fresh.push({ word: q[0], fake: true, alikeOf: q[1] }); st.used[st.level + 'a'][s] = 1; });
-    p.fake.forEach(function (w) { fresh.push({ word: w, fake: true }); st.used[st.level + 'f'][w] = 1; });
+    p.real.forEach(function (s) { var r = parseReal(s); r.fake = false; fresh.push(r); markUsed('real', s); });
+    p.alike.forEach(function (s) { var q = s.split('|'); fresh.push({ word: q[0], fake: true, alikeOf: q[1] }); markUsed('alike', s); });
+    p.fake.forEach(function (w) { fresh.push({ word: w, fake: true }); markUsed('fake', w); });
     return shuffle(fresh);
   }
   // Teacher tool "Add words": n brand-new cards are appended to the current board (existing ones stay).
@@ -526,6 +591,20 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     setTimeout(function () { then(); window.scrollTo(0, 0); fade.className = 'out'; busy = false; }, 700);
   }
 
+  function diffCap(d) { return DIFF_INFO[d][0] + ': ' + DIFF_INFO[d][1].charAt(0).toLowerCase() + DIFF_INFO[d][1].slice(1); }
+  function diffView() {
+    var i = DIFFS.indexOf(st.diff);
+    return '<div class="label">Difficulty</div><div class="dsl-wrap"><input type="range" class="dsl" id="dsl" data-df="1" min="0" max="3" step="1" value="' + i + '" style="--p:' + (i * 100 / 3) + '%" aria-label="Difficulty" aria-valuetext="' + DIFF_INFO[st.diff][0] + '">' +
+      '<div class="dsl-lab">' + DIFFS.map(function (d, k) { return '<span data-dfl="' + k + '"' + (k === i ? ' class="on"' : '') + '>' + DIFF_INFO[d][0] + '</span>'; }).join('') + '</div>' +
+      '<div class="dsl-cap" id="dslcap" aria-live="polite">' + diffCap(st.diff) + '</div></div>';
+  }
+  function setDiff(i) {
+    i = Math.max(0, Math.min(3, i | 0)); st.diff = DIFFS[i];
+    var sl = document.getElementById('dsl'); if (sl) { sl.value = i; sl.style.setProperty('--p', (i * 100 / 3) + '%'); sl.setAttribute('aria-valuetext', DIFF_INFO[st.diff][0]); }
+    var cap = document.getElementById('dslcap'); if (cap) cap.textContent = diffCap(st.diff);
+    [].forEach.call(app.querySelectorAll('[data-dfl]'), function (el) { el.classList.toggle('on', Number(el.dataset.dfl) === i); });
+    try { var o = JSON.parse(localStorage.getItem('tgtbt:setup') || 'null') || {}; o.diff = st.diff; localStorage.setItem('tgtbt:setup', JSON.stringify(o)); } catch (e) {}
+  }
   function setupView() {
     var lv = LEVELS.map(function (l) { return '<button class="chip' + (st.level === l ? ' on' : '') + '" data-lv="' + l + '">' + l + '</button>'; }).join('');
     var tn = SOLO ? '' : '<div class="label">Teams</div><div class="row">' + [1, 2, 3, 4].map(function (n) {
@@ -539,7 +618,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     return '<div class="hero"><div class="col"><div class="kicker">Impostor words · English A1 – C2</div>' +
       '<img class="logo" src="tgtbt/logo.webp" width="590" height="258" alt="Too Good to Be True — Impostor Words">' +
       '<p class="lead">16 words appear on the board. Some of them are impostors: invented words, or fakes that look a lot like real English words. Find them all!</p>' +
-      '<div class="label">Level</div><div class="row">' + lv + '</div>' + tn +
+      '<div class="label">Level</div><div class="row">' + lv + '</div>' + diffView() + tn +
       '<div class="label">Impostors per board</div><div class="row">' + fk + '</div>' +
       '<div class="label">Boards in this game</div><div class="row">' + bd + '</div>' +
       '<button class="btn play" data-act="start">Let’s play</button></div>' +
@@ -586,7 +665,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     var left = '', right = '';
     st.teams.forEach(function (tm, i) { var h = teamPanel(tm, i) + (i === st.turn ? timerView() : ''); if (i % 2 === 0) left += h; else right += h; });
     var center = (many ? '' : timerView()) + (st.pending ? '' : banner) + stakeView() + '<div class="board' + (st.cards.length > 16 ? ' big' : '') + (st.cards.length >= 30 ? ' g6' : '') + '">' + cards + '</div>' + panelView() + tools;
-    return '<div class="top"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
+    return '<div class="top"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill dif" title="Difficulty">' + DIFF_INFO[st.diff][0] + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
       '<span class="pill imp">' + impLeft() + ' of ' + nImp() + ' impostors left</span></div>' +
       '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + '</div></div>'; }).join('') + '</div>') +
       '<button class="btn ghost" data-act="end">End game</button></div></div>' +
@@ -693,6 +772,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   }
 
   app.addEventListener('click', function (e) {
+    var dl = e.target.closest('[data-dfl]'); if (dl) { setDiff(Number(dl.dataset.dfl)); return; }
     var el = e.target.closest('button'); if (!el) return;
     if (el.dataset.lv) { st.level = el.dataset.lv; render(); }
     else if (el.dataset.nt) { st.nTeams = Number(el.dataset.nt); render(); }
@@ -720,6 +800,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   });
   app.addEventListener('input', function (e) {
     var d = e.target.dataset || {};
+    if (d.df != null) { setDiff(Number(e.target.value)); return; }
     if (d.tn != null) st.names[Number(d.tn)] = e.target.value;
     if (d.tm != null) st.members[Number(d.tm)] = e.target.value;
   });
