@@ -1,6 +1,8 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Expand, Headphones, Image as ImageIcon, PenLine, Shuffle, Sparkles, Volume2, X } from 'lucide-react';
+import { VocabPic } from '@/components/ui/VocabPic';
+import { vocabArt } from '@/content/vocabArt';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Chip, LevelChip } from '@/components/ui/Misc';
@@ -42,13 +44,7 @@ const said = (w: VisualWord) => w.say ?? w.en.replace(/\s*\(.*?\)\s*/g, ' ').spl
 export function Picture({ w, className, size = 'md', eager }: { w: VisualWord; className?: string; size?: 'sm' | 'md' | 'lg'; eager?: boolean }) {
   return (
     <div className={cn('relative flex items-center justify-center overflow-hidden rounded-[14px] bg-white', className)}>
-      {w.img ? (
-        <img src={w.img} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} className="h-full w-full object-contain p-1.5" />
-      ) : (
-        <span className={cn('leading-none select-none', size === 'lg' ? 'text-[64px]' : size === 'sm' ? 'text-[34px]' : 'text-[46px]')} aria-hidden>
-          {w.emoji ?? '🖼️'}
-        </span>
-      )}
+      <VocabPic word={w.en} emoji={w.emoji} img={w.img} size={size} eager={eager} className={w.img || vocabArt(w.en) ? 'p-1.5' : undefined} />
       {w.flag && (
         <img src={w.flag} alt="" loading="lazy" className="absolute right-1.5 bottom-1.5 h-[30%] max-h-12 w-auto rounded-[4px] object-contain drop-shadow" />
       )}

@@ -10,12 +10,14 @@ import { loadVisualTopics, VISUAL_LEVELS, type VisualTopic } from '@/content/voc
 import type { CefrLevel } from '@/content/types';
 import { currentLevel, useProgress } from '@/store/progress';
 import { ink } from '@/lib/color';
+import { VocabPic } from '@/components/ui/VocabPic';
+import { vocabArt } from '@/content/vocabArt';
 import { VisualLesson } from './VisualLesson';
 
 const LEVEL_ES: Record<CefrLevel, string> = { A1: 'Beginner', A2: 'Basic', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery' };
 
 function TopicCard({ t, onOpen, i }: { t: VisualTopic; onOpen: () => void; i: number }) {
-  const preview = t.items.filter((x) => x.img || x.emoji).slice(0, 4);
+  const preview = t.items.filter((x) => x.img || x.emoji || vocabArt(x.en)).slice(0, 4);
   return (
     <motion.button
       type="button"
@@ -38,7 +40,7 @@ function TopicCard({ t, onOpen, i }: { t: VisualTopic; onOpen: () => void; i: nu
         <div className="col-span-2 grid min-h-0 grid-cols-2 grid-rows-2 gap-1">
           {preview.map((w) => (
             <div key={w.id} className="flex min-h-0 items-center justify-center overflow-hidden rounded-[9px] bg-white">
-              {w.img ? <img src={w.img} alt="" loading="lazy" className="h-full w-full object-contain p-0.5" /> : <span className="text-[22px]">{w.emoji}</span>}
+              <VocabPic word={w.en} emoji={w.emoji} img={w.img} size="xs" className={w.img || vocabArt(w.en) ? 'p-0.5' : 'text-[22px]'} />
             </div>
           ))}
         </div>

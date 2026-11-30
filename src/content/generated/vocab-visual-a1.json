@@ -1203,7 +1203,8 @@
      "ex": "My mother is a nurse.",
      "emoji": "👩",
      "group": "Parents",
-     "form": "mother"
+     "form": "mother",
+     "img": "/visuals/vocab/family/mother.webp"
     },
     {
      "id": "father",
@@ -1212,7 +1213,8 @@
      "ex": "My father cooks on Sundays.",
      "emoji": "👨",
      "group": "Parents",
-     "form": "father"
+     "form": "father",
+     "img": "/visuals/vocab/family/father.webp"
     },
     {
      "id": "parents",
@@ -1222,7 +1224,8 @@
      "emoji": "👫",
      "group": "Parents",
      "note": "Parents ≠ relatives (parientes).",
-     "form": "parents"
+     "form": "parents",
+     "img": "/visuals/vocab/family/parents.webp"
     },
     {
      "id": "son",
@@ -1231,7 +1234,8 @@
      "ex": "Their son is five years old.",
      "emoji": "👦",
      "group": "Children",
-     "form": "son"
+     "form": "son",
+     "img": "/visuals/vocab/family/son.webp"
     },
     {
      "id": "daughter",
@@ -1240,7 +1244,8 @@
      "ex": "Their daughter plays the piano.",
      "emoji": "👧",
      "group": "Children",
-     "form": "daughter"
+     "form": "daughter",
+     "img": "/visuals/vocab/family/daughter.webp"
     },
     {
      "id": "baby",
@@ -1249,7 +1254,8 @@
      "ex": "The baby is sleeping right now.",
      "emoji": "👶",
      "group": "Children",
-     "form": "baby"
+     "form": "baby",
+     "img": "/visuals/vocab/family/baby.webp"
     },
     {
      "id": "brother",
@@ -1258,7 +1264,8 @@
      "ex": "My brother is older than me.",
      "emoji": "🧑",
      "group": "Brothers & sisters",
-     "form": "brother"
+     "form": "brother",
+     "img": "/visuals/vocab/family/brother.webp"
     },
     {
      "id": "sister",
@@ -1267,7 +1274,8 @@
      "ex": "My sister lives in Medellín.",
      "emoji": "👩‍🦱",
      "group": "Brothers & sisters",
-     "form": "sister"
+     "form": "sister",
+     "img": "/visuals/vocab/family/sister.webp"
     },
     {
      "id": "twins",
@@ -1276,7 +1284,8 @@
      "ex": "Ana and Luisa are twins.",
      "emoji": "👯",
      "group": "Brothers & sisters",
-     "form": "twins"
+     "form": "twins",
+     "img": "/visuals/vocab/family/twins.webp"
     },
     {
      "id": "grandmother",
@@ -1285,7 +1294,8 @@
      "ex": "My grandmother makes the best arepas.",
      "emoji": "👵",
      "group": "Grandparents",
-     "form": "grandmother"
+     "form": "grandmother",
+     "img": "/visuals/vocab/family/grandmother.webp"
     },
     {
      "id": "grandfather",
@@ -1294,7 +1304,8 @@
      "ex": "My grandfather tells funny stories.",
      "emoji": "👴",
      "group": "Grandparents",
-     "form": "grandfather"
+     "form": "grandfather",
+     "img": "/visuals/vocab/family/grandfather.webp"
     },
     {
      "id": "grandchildren",
@@ -1303,7 +1314,8 @@
      "ex": "She has six grandchildren.",
      "emoji": "🧒",
      "group": "Grandparents",
-     "form": "grandchildren"
+     "form": "grandchildren",
+     "img": "/visuals/vocab/family/grandchildren.webp"
     },
     {
      "id": "aunt",
@@ -1312,7 +1324,8 @@
      "ex": "My aunt is my mother’s sister.",
      "emoji": "👩‍🦰",
      "group": "Other relatives",
-     "form": "aunt"
+     "form": "aunt",
+     "img": "/visuals/vocab/family/aunt.webp"
     },
     {
      "id": "uncle",
@@ -1321,7 +1334,8 @@
      "ex": "My uncle has a farm in Huila.",
      "emoji": "🧔",
      "group": "Other relatives",
-     "form": "uncle"
+     "form": "uncle",
+     "img": "/visuals/vocab/family/uncle.webp"
     },
     {
      "id": "cousin",
@@ -1330,7 +1344,8 @@
      "ex": "My cousin and I are in the same class.",
      "emoji": "🧑‍🤝‍🧑",
      "group": "Other relatives",
-     "form": "cousin"
+     "form": "cousin",
+     "img": "/visuals/vocab/family/cousin.webp"
     },
     {
      "id": "husband",
@@ -1339,7 +1354,8 @@
      "ex": "Her husband is a teacher.",
      "emoji": "🤵",
      "group": "Couples",
-     "form": "husband"
+     "form": "husband",
+     "img": "/visuals/vocab/family/husband.webp"
     },
     {
      "id": "wife",
@@ -1348,7 +1364,8 @@
      "ex": "His wife works at a bank.",
      "emoji": "👰",
      "group": "Couples",
-     "form": "wife"
+     "form": "wife",
+     "img": "/visuals/vocab/family/wife.webp"
     },
     {
      "id": "pet",
@@ -1357,7 +1374,8 @@
      "ex": "Our pet is a big brown dog.",
      "emoji": "🐶",
      "group": "Couples",
-     "form": "pet"
+     "form": "pet",
+     "img": "/visuals/vocab/family/pet.webp"
     }
    ]
   },

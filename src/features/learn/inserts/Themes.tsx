@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Check, Shuffle, Volume2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
+import { VocabPic } from '@/components/ui/VocabPic';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Misc';
 import { QuestionSet } from '@/components/learning/QuestionSet';
@@ -267,10 +268,10 @@ export function SpellingDictation() {
 // ----------------------------------------------------------------- weather --
 
 /** A small picture tile on white (icons and photos from the class decks). */
-function Pic({ src, emoji, className }: { src?: string; emoji?: string; className?: string }) {
+function Pic({ src, emoji, word, className }: { src?: string; emoji?: string; word?: string; className?: string }) {
   return (
     <span className={cn('flex shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white', className)}>
-      {src ? <img src={src} alt="" loading="lazy" className="h-full w-full object-contain p-1" /> : <span className="text-[28px] leading-none">{emoji}</span>}
+      <VocabPic word={word} emoji={emoji} img={src} size="xs" fallback="" />
     </span>
   );
 }

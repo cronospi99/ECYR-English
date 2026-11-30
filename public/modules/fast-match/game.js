@@ -176,6 +176,12 @@
     return st.deck[st.di++];
   }
 
+  // Own illustration (art.js) when we have one for this word, else the emoji.
+  function art(x) {
+    var u = window.FM_ART && window.FM_ART[x.en];
+    return u ? '<img class="art" src="' + u + '" alt="" draggable="false">' : A.esc(x.emoji);
+  }
+
   function nextQuestion() {
     if (!st.running) return;
     var item = draw();
@@ -206,7 +212,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt' + (useEmoji ? ' emoji' : '');
-      b.innerHTML = '<span class="k">' + (k + 1) + '</span>' + A.esc(o[key]);
+      b.innerHTML = '<span class="k">' + (k + 1) + '</span>' + (useEmoji ? art(o) : A.esc(o[key]));
       if (useEmoji) b.setAttribute('aria-label', 'Opción ' + (k + 1));
       b.addEventListener('click', function () {
         choose(k);
@@ -344,7 +350,7 @@
         ? '<ul class="review">' +
           misses
             .map(function (x) {
-              return '<li class="ko"><span class="m">' + x.emoji + '</span><span><b>' + A.esc(x.en) + '</b> = ' + A.esc(x.es) + '</span></li>';
+              return '<li class="ko"><span class="m">' + art(x) + '</span><span><b>' + A.esc(x.en) + '</b> = ' + A.esc(x.es) + '</span></li>';
             })
             .join('') +
           '</ul>'
