@@ -50,10 +50,10 @@
         ],
         "questions": [
           { "type": "mc", "clip": 0, "q": "What should the man wear to the dinner?", "options": ["Jeans and a T-shirt.", "A shirt and trousers.", "A suit and tie."], "answer": 1, "explain_es": "Beth dice que debe vestir bien: camisa y pantalón; no necesita corbata." },
-          { "type": "mc", "clip": 1, "q": "What does the receptionist say about the shower?", "options": ["A plumber will check it.", "It will be replaced tomorrow.", "Nobody can repair it."], "answer": 0, "explain_es": "«I'll ask the plumber to check the shower»." },
+          { "type": "mc", "clip": 1, "q": "What does the receptionist say about the shower?", "options": ["A plumber will check it.", "It will be replaced tomorrow.", "Nobody can repair it."], "answer": 0, "explain_es": "\"I'll ask the plumber to check the shower\"." },
           { "type": "mc", "clip": 2, "q": "What does Nora suggest?", "options": ["Taking it back to the shop.", "Buying a new phone.", "Fixing it himself."], "answer": 0, "explain_es": "Como todavía tiene garantía, le sugiere llevarlo a la tienda." },
-          { "type": "mc", "clip": 3, "q": "What is the custom for parties in this country?", "options": ["Arriving very early.", "Arriving on time.", "Arriving a little late."], "answer": 2, "explain_es": "«It's the custom to arrive about fifteen minutes late»." },
-          { "type": "mc", "clip": 4, "q": "What is Rob thinking of doing?", "options": ["Repairing the machine a third time.", "Asking for a refund.", "Buying a new machine."], "answer": 2, "explain_es": "«I'm thinking of buying a new one»." }
+          { "type": "mc", "clip": 3, "q": "What is the custom for parties in this country?", "options": ["Arriving very early.", "Arriving on time.", "Arriving a little late."], "answer": 2, "explain_es": "\"It's the custom to arrive about fifteen minutes late\"." },
+          { "type": "mc", "clip": 4, "q": "What is Rob thinking of doing?", "options": ["Repairing the machine a third time.", "Asking for a refund.", "Buying a new machine."], "answer": 2, "explain_es": "\"I'm thinking of buying a new one\"." }
         ]
       },
       {
@@ -81,10 +81,10 @@
         ],
         "questions": [
           { "type": "gap", "q": "Customer's last name: ___", "answer": "Torres", "explain_es": "Daniel lo deletrea: T-O-R-R-E-S." },
-          { "type": "gap", "q": "Problem with the screen: it is ___ in the corner.", "answer": "cracked", "explain_es": "«The screen is cracked in the corner»." },
-          { "type": "gap", "q": "Age of the laptop: ___ years", "answer": "3", "accept": ["three", "three years", "3 years"], "explain_es": "«About three years old»." },
-          { "type": "gap", "q": "Total cost: £___", "answer": "85", "accept": ["eighty-five", "eighty five", "£85"], "explain_es": "«About eighty-five pounds in total»." },
-          { "type": "gap", "q": "It will be ready by ___ afternoon.", "answer": "Thursday", "explain_es": "«It will be repaired by Thursday afternoon»." }
+          { "type": "gap", "q": "Problem with the screen: it is ___ in the corner.", "answer": "cracked", "explain_es": "\"The screen is cracked in the corner\"." },
+          { "type": "gap", "q": "Age of the laptop: ___ years", "answer": "3", "accept": ["three", "three years", "3 years"], "explain_es": "\"About three years old\"." },
+          { "type": "gap", "q": "Total cost: £___", "answer": "85", "accept": ["eighty-five", "eighty five", "£85"], "explain_es": "\"About eighty-five pounds in total\"." },
+          { "type": "gap", "q": "It will be ready by ___ afternoon.", "answer": "Thursday", "explain_es": "\"It will be repaired by Thursday afternoon\"." }
         ]
       },
       {
@@ -112,11 +112,11 @@
         ],
         "questions": [
           { "type": "mc", "q": "What surprised Mei in her first week?", "options": ["Colleagues greet everyone individually.", "Nobody speaks to newcomers.", "The office is too noisy."], "answer": 0, "explain_es": "Mei no sabía que se espera saludar a todos uno por uno." },
-          { "type": "tf", "q": "Mei brought a cake on her first day.", "answer": "F", "explain_es": "Falso. «I came with nothing»." },
-          { "type": "mc", "q": "What does Mei say about eating at your desk?", "options": ["It is against the law.", "In her country it is acceptable, but here it is frowned on.", "People here do it every day."], "answer": 1, "explain_es": "«In my country it's acceptable … Here it's frowned on»." },
-          { "type": "mc", "q": "What is wrong with the coffee machine?", "options": ["It leaks.", "It is too old.", "It keeps breaking down."], "answer": 2, "explain_es": "«The coffee machine keeps breaking down»." },
-          { "type": "tf", "q": "The engineer's phone number is on the fridge.", "answer": "T", "explain_es": "Verdadero. «His number is on the fridge»." },
-          { "type": "mc", "q": "According to Pablo, what is not acceptable?", "options": ["Arriving late for the Monday meeting.", "Eating in the kitchen.", "Speaking to the engineer."], "answer": 0, "explain_es": "«Never be late for the Monday meeting. Even five minutes is not acceptable»." }
+          { "type": "tf", "q": "Mei brought a cake on her first day.", "answer": "F", "explain_es": "Falso. \"I came with nothing\"." },
+          { "type": "mc", "q": "What does Mei say about eating at your desk?", "options": ["It is against the law.", "It is frowned on here.", "Everyone does it here."], "answer": 1, "explain_es": "\"In my country it's acceptable … Here it's frowned on\"." },
+          { "type": "mc", "q": "What is wrong with the coffee machine?", "options": ["It leaks.", "It is too old.", "It keeps breaking down."], "answer": 2, "explain_es": "\"The coffee machine keeps breaking down\"." },
+          { "type": "tf", "q": "The engineer's phone number is on the fridge.", "answer": "T", "explain_es": "Verdadero. \"His number is on the fridge\"." },
+          { "type": "mc", "q": "According to Pablo, what is not acceptable?", "options": ["Arriving late for the Monday meeting.", "Eating in the kitchen.", "Speaking to the engineer."], "answer": 0, "explain_es": "\"Never be late for the Monday meeting. Even five minutes is not acceptable\"." }
         ]
       }
     ]
@@ -130,11 +130,11 @@
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "GUESTS: In this house, visitors are expected to take off their shoes at the door. Slippers are provided. Thank you for your understanding.", "style": "sign" }, "q": "What are guests expected to do?", "options": ["Bring their own slippers.", "Take off their shoes at the door.", "Leave their shoes in the car."], "answer": 1, "explain_es": "«Expected to take off their shoes at the door». Las pantuflas ya las ofrecen." },
+          { "type": "mc", "notice": { "text": "GUESTS: In this house, visitors are expected to take off their shoes at the door. Slippers are provided. Thank you for your understanding.", "style": "sign" }, "q": "What are guests expected to do?", "options": ["Bring their own slippers.", "Take off their shoes at the door.", "Leave their shoes in the car."], "answer": 1, "explain_es": "\"Expected to take off their shoes at the door\". Las pantuflas ya las ofrecen." },
           { "type": "mc", "notice": { "text": "Hi Sara, the dishwasher keeps leaking and the repairman says it can't be fixed. We need to buy a new one, so I'll be late tonight. Pete", "style": "message" }, "q": "Why will Pete be late?", "options": ["He has to buy a new dishwasher.", "He is waiting for the repairman.", "He is repairing it himself."], "answer": 0, "explain_es": "No se puede arreglar, así que tiene que comprar uno nuevo." },
-          { "type": "mc", "notice": { "text": "WARNING: The lift is faulty and needs to be repaired. Please use the stairs until further notice.", "style": "sign" }, "q": "What should people do?", "options": ["Call the manager.", "Wait for the repairman.", "Use the stairs."], "answer": 2, "explain_es": "«Please use the stairs»." },
-          { "type": "mc", "notice": { "text": "Hi Tom, the sofa we ordered arrived with a big stain on one side and a loose leg. It's still under warranty, so I've asked the shop to replace it. Rita", "style": "message" }, "q": "What has Rita done?", "options": ["Asked the shop to replace the sofa.", "Cleaned the stain herself.", "Repaired the leg."], "answer": 0, "explain_es": "«I've asked the shop to replace it»." },
-          { "type": "mc", "notice": { "text": "RESTAURANT: Tipping is not necessary, but it is the custom to leave a few coins for the waiter if the service was good.", "style": "sign" }, "q": "What does the notice say about tipping?", "options": ["It is never accepted.", "It is not required, but it is usual when the service is good.", "It is already included in the bill."], "answer": 1, "explain_es": "No es obligatorio, pero es costumbre cuando el servicio es bueno." }
+          { "type": "mc", "notice": { "text": "WARNING: The lift is faulty and needs to be repaired. Please use the stairs until further notice.", "style": "sign" }, "q": "What should people do?", "options": ["Call the manager.", "Wait for the repairman.", "Use the stairs."], "answer": 2, "explain_es": "\"Please use the stairs\"." },
+          { "type": "mc", "notice": { "text": "Hi Tom, the sofa we ordered arrived with a big stain on one side and a loose leg. It's still under warranty, so I've asked the shop to replace it. Rita", "style": "message" }, "q": "What has Rita done?", "options": ["Asked the shop to replace the sofa.", "Cleaned the stain herself.", "Repaired the leg."], "answer": 0, "explain_es": "\"I've asked the shop to replace it\"." },
+          { "type": "mc", "notice": { "text": "RESTAURANT: Tipping is not necessary, but it is the custom to leave a few coins for the waiter if the service was good.", "style": "sign" }, "q": "What does the notice say about tipping?", "options": ["It is never accepted.", "It is usual if the service is good.", "It is already included in the bill."], "answer": 1, "explain_es": "No es obligatorio, pero es costumbre cuando el servicio es bueno." }
         ]
       },
       {
@@ -147,7 +147,7 @@
           "paragraphs": [
             "Moving to a new country is exciting, but there are always unwritten rules. The kind of behaviour (1) ___ is normal in one place can be rude in another.",
             "For example, in some places it is the custom (2) ___ bring a small gift when you visit someone's home. Guests are (3) ___ to arrive a few minutes late, not early, and it is not (4) ___ to answer your phone during dinner.",
-            "Nobody will tell you these rules, so it is a good idea to ask somebody (5) ___ has lived there for a long time. Most newcomers can get away (6) ___ a few mistakes in the first month, but people are usually very kind."
+            "Nobody will tell you these rules, so it is a good idea to ask somebody (5) ___ has lived there for a long time. Most newcomers can get away (6) ___ a few mistakes in the first month, because people are usually very kind."
           ],
           "glossary": [["rude", "grosero"], ["gift", "regalo"], ["newcomer", "recién llegado"]]
         },
@@ -176,12 +176,12 @@
           "glossary": [["landlord", "propietario"], ["leak", "gotera, fuga"], ["heating", "calefacción"], ["contract", "contrato"]]
         },
         "questions": [
-          { "type": "mc", "q": "What was wrong with the flat when Anna arrived?", "options": ["The heating was broken.", "The window was cracked and the sink was leaking.", "The furniture was dirty."], "answer": 1, "explain_es": "«The kitchen window was cracked, and there was a leak under the sink»." },
+          { "type": "mc", "q": "What was wrong with the flat when Anna arrived?", "options": ["The heating was broken.", "The window was cracked and the sink was leaking.", "The furniture was dirty."], "answer": 1, "explain_es": "\"The kitchen window was cracked, and there was a leak under the sink\"." },
           { "type": "tf", "q": "The sink was repaired within a week.", "answer": "F", "explain_es": "Falso. Hubo que reemplazarlo y tuvo que esperar un mes." },
           { "type": "mc", "q": "Why did the neighbour knock on Anna's door?", "options": ["She was playing music loudly.", "She had lost her keys.", "She was using the washing machine late at night."], "answer": 2, "explain_es": "No debía usar la lavadora después de las diez de la noche." },
-          { "type": "tf", "q": "Mrs Doyle is a student.", "answer": "NG", "explain_es": "No se dice a qué se dedica Mrs Doyle." },
-          { "type": "mc", "q": "What did Mrs Doyle tell Anna?", "options": ["The landlord should be called only in the morning.", "The heating never works.", "Visitors must bring a gift."], "answer": 0, "explain_es": "«It's the custom to call the landlord only in the morning»." },
-          { "type": "tf", "q": "Anna thinks most problems can be avoided by asking questions.", "answer": "T", "explain_es": "Verdadero. «Most problems can be avoided if you ask questions»." }
+          { "type": "tf", "q": "Anna paid for the new sink herself.", "answer": "NG", "explain_es": "No se dice quién pagó el nuevo fregadero." },
+          { "type": "mc", "q": "What did Mrs Doyle tell Anna?", "options": ["The landlord should be called only in the morning.", "The heating never works.", "Visitors must bring a gift."], "answer": 0, "explain_es": "\"It's the custom to call the landlord only in the morning\"." },
+          { "type": "tf", "q": "Anna thinks most problems can be avoided by asking questions.", "answer": "T", "explain_es": "Verdadero. \"Most problems can be avoided if you ask questions\"." }
         ]
       }
     ]
@@ -223,7 +223,7 @@
           { "type": "error", "q": "The filter needs to replace.", "answer": "The filter needs to be replaced.", "accept": ["The filter needs replacing.", "The filter needs to be replaced", "The filter needs replacing"], "explain_es": "Con una cosa como sujeto: needs replacing / needs to be replaced." },
           { "type": "order", "q": "supposed / are / you / smoke / not / to / here", "answer": "You are not supposed to smoke here.", "accept": ["You are not supposed to smoke here", "You're not supposed to smoke here.", "You aren't supposed to smoke here.", "You aren't supposed to smoke here"], "explain_es": "be not supposed to + verbo." },
           { "type": "transform", "q": "Rewrite with a past participle: There is a crack in the screen. (The screen ...)", "answer": "The screen is cracked.", "accept": ["The screen is cracked"], "explain_es": "El estado de daño se expresa con el participio: is cracked." },
-          { "type": "error", "q": "The list of rules that arrived are very long.", "answer": "The list of rules that arrived is very long.", "accept": ["The list of rules that arrived is very long"], "explain_es": "El verbo concuerda con el núcleo (list), no con rules." }
+          { "type": "error", "q": "The rules that everyone has to follow is on the wall.", "answer": "The rules that everyone has to follow are on the wall.", "accept": ["The rules that everyone has to follow are on the wall"], "explain_es": "El núcleo es rules (plural), así que el verbo es are." }
         ]
       }
     ]

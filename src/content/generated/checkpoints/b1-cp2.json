@@ -51,11 +51,11 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What does the woman ask the man to do?", "options": ["Open the window.", "Close the window.", "Change seats."], "answer": 1, "explain_es": "«Would you mind closing the window?»: le pide que cierre la ventana." },
-          { "type": "mc", "clip": 1, "q": "Where is the museum?", "options": ["Next to the station.", "Opposite the bank.", "Opposite the post office."], "answer": 2, "explain_es": "«Turn left at the bank. It's opposite the post office»." },
-          { "type": "mc", "clip": 2, "q": "What was Luke doing when Hannah phoned?", "options": ["Cooking dinner.", "Watching TV.", "Cleaning the kitchen."], "answer": 0, "explain_es": "«I was cooking dinner when you phoned»." },
-          { "type": "mc", "clip": 3, "q": "Why did Irene miss the start of the meeting?", "options": ["She forgot her laptop.", "Her train stopped working.", "She went to the wrong office."], "answer": 1, "explain_es": "«My train broke down»: el portátil lo olvidó después." },
-          { "type": "mc", "clip": 4, "q": "Why can't Sam help Carla?", "options": ["He has a dentist appointment.", "He is working until six.", "He doesn't know the school."], "answer": 0, "explain_es": "Sam dice: «I'm at the dentist at half past five»." }
+          { "type": "mc", "clip": 0, "q": "What does the woman ask the man to do?", "options": ["Open the window.", "Close the window.", "Change seats."], "answer": 1, "explain_es": "\"Would you mind closing the window?\": le pide que cierre la ventana." },
+          { "type": "mc", "clip": 1, "q": "Where is the museum?", "options": ["Next to the station.", "Opposite the bank.", "Opposite the post office."], "answer": 2, "explain_es": "\"Turn left at the bank. It's opposite the post office\"." },
+          { "type": "mc", "clip": 2, "q": "What was Luke doing when Hannah phoned?", "options": ["Cooking dinner.", "Watching TV.", "Cleaning the kitchen."], "answer": 0, "explain_es": "\"I was cooking dinner when you phoned\"." },
+          { "type": "mc", "clip": 3, "q": "Why did Irene miss the start of the meeting?", "options": ["She forgot her laptop.", "Her train stopped working.", "She went to the wrong office."], "answer": 1, "explain_es": "\"My train broke down\": el portátil lo olvidó después." },
+          { "type": "mc", "clip": 4, "q": "Why can't Sam help Carla?", "options": ["He has a dentist appointment.", "He is working until six.", "He doesn't know the school."], "answer": 0, "explain_es": "Sam dice: \"I'm at the dentist at half past five\"." }
         ]
       },
       {
@@ -79,11 +79,11 @@
             ] }
         ],
         "questions": [
-          { "type": "gap", "q": "Mrs Green was walking along ___ Road.", "answer": "Station", "explain_es": "«Walking home along Station Road»." },
-          { "type": "gap", "q": "She saw the man at about ___.", "answer": "7:45", "accept": ["7.45", "quarter to eight", "a quarter to eight", "seven forty-five", "745", "19:45"], "explain_es": "«A quarter to eight» = 7:45." },
-          { "type": "gap", "q": "The bicycle was ___.", "answer": "red", "explain_es": "«A red bicycle»." },
-          { "type": "gap", "q": "The man was wearing a ___ jacket.", "answer": "green", "explain_es": "«A green jacket»." },
-          { "type": "gap", "q": "He had been waiting for about ___ minutes.", "answer": "10", "accept": ["ten", "ten minutes", "10 minutes"], "explain_es": "«He'd been waiting there for about ten minutes»." }
+          { "type": "gap", "q": "Mrs Green was walking along ___ Road.", "answer": "Station", "explain_es": "\"Walking home along Station Road\"." },
+          { "type": "gap", "q": "She saw the man at about ___.", "answer": "7:45", "accept": ["7.45", "quarter to eight", "a quarter to eight", "seven forty-five", "745", "19:45"], "explain_es": "\"A quarter to eight\" = 7:45." },
+          { "type": "gap", "q": "The bicycle was ___.", "answer": "red", "explain_es": "\"A red bicycle\"." },
+          { "type": "gap", "q": "The man was wearing a ___ jacket.", "answer": "green", "explain_es": "\"A green jacket\"." },
+          { "type": "gap", "q": "He had been waiting for about ___ minutes.", "answer": "10", "accept": ["ten", "ten minutes", "10 minutes"], "explain_es": "\"He'd been waiting there for about ten minutes\"." }
         ]
       },
       {
@@ -110,12 +110,12 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "q": "What was the first problem on Lena's trip?", "options": ["Her flight was cancelled.", "Her taxi stopped working.", "She lost her passport."], "answer": 1, "explain_es": "«My taxi broke down on the way to the airport»." },
-          { "type": "tf", "q": "When the second taxi arrived, Lena had already missed the check-in.", "answer": "T", "explain_es": "Verdadero. «By the time it arrived, I had already missed the check-in»." },
-          { "type": "mc", "q": "What did Lena ask the woman at the information desk?", "options": ["Where the check-in desk was.", "What time the first flight left.", "Whether there was another flight that afternoon."], "answer": 2, "explain_es": "Preguntó: «Could you tell me if there's another flight this afternoon?»." },
-          { "type": "mc", "q": "What was Lena doing when they announced the delay?", "options": ["Reading a book.", "Talking to Clara.", "Having lunch."], "answer": 0, "explain_es": "«I was reading a book when they announced it»." },
+          { "type": "mc", "q": "What was the first problem on Lena's trip?", "options": ["Her flight was cancelled.", "Her taxi stopped working.", "She lost her passport."], "answer": 1, "explain_es": "\"My taxi broke down on the way to the airport\"." },
+          { "type": "tf", "q": "When the second taxi arrived, Lena had already missed the check-in.", "answer": "T", "explain_es": "Verdadero. \"By the time it arrived, I had already missed the check-in\"." },
+          { "type": "mc", "q": "What did Lena ask the woman at the information desk?", "options": ["Where the check-in desk was.", "What time the first flight left.", "Whether there was another flight that afternoon."], "answer": 2, "explain_es": "Preguntó: \"Could you tell me if there's another flight this afternoon?\"." },
+          { "type": "mc", "q": "What was Lena doing when they announced the delay?", "options": ["Reading a book.", "Talking to Clara.", "Having lunch."], "answer": 0, "explain_es": "\"I was reading a book when they announced it\"." },
           { "type": "tf", "q": "Lena's phone was working when she tried to call Clara.", "answer": "F", "explain_es": "Falso. Su teléfono se había quedado sin batería (had run out of battery)." },
-          { "type": "mc", "q": "How long had Clara been waiting at the airport?", "options": ["Two hours.", "Four hours.", "Ten hours."], "answer": 1, "explain_es": "«Clara had been waiting for four hours». Las dos horas son el retraso del vuelo." }
+          { "type": "mc", "q": "How long had Clara been waiting at the airport?", "options": ["Two hours.", "Four hours.", "Ten hours."], "answer": 1, "explain_es": "\"Clara had been waiting for four hours\". Las dos horas son el retraso del vuelo." }
         ]
       }
     ]
@@ -130,10 +130,10 @@
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
           { "type": "mc", "notice": { "text": "NOTICE TO RESIDENTS: Building work is taking place until Friday. Would you mind keeping the corridor quiet after ten at night? We would appreciate it if you could use the back stairs.", "style": "sign" }, "q": "What are residents asked to do?", "options": ["Use the lift after ten.", "Be quiet in the corridor at night.", "Leave the building by Friday."], "answer": 1, "explain_es": "Piden silencio en el pasillo después de las diez de la noche." },
-          { "type": "mc", "notice": { "text": "Hi Kate, could you do me a favour? I was wondering whether you could pick up the parcel from the post office. I'm tied up in meetings all afternoon. Thanks! Dan", "style": "message" }, "q": "What does Dan want Kate to do?", "options": ["Collect a parcel.", "Go to a meeting.", "Post a letter."], "answer": 0, "explain_es": "«Pick up the parcel from the post office» = recoger el paquete." },
+          { "type": "mc", "notice": { "text": "Hi Kate, could you do me a favour? I was wondering whether you could pick up the parcel from the post office. I'm tied up in meetings all afternoon. Thanks! Dan", "style": "message" }, "q": "What does Dan want Kate to do?", "options": ["Collect a parcel.", "Go to a meeting.", "Post a letter."], "answer": 0, "explain_es": "\"Pick up the parcel from the post office\" = recoger el paquete." },
           { "type": "mc", "notice": { "text": "RESTAURANT: Because of a delay in delivery, our new menu will be available from next Monday. In the meantime, please ask our staff about today's specials.", "style": "sign" }, "q": "What does the notice say?", "options": ["The new menu is available now.", "The restaurant is closed until Monday.", "Customers can ask about today's specials until Monday."], "answer": 2, "explain_es": "El menú nuevo llega el lunes; mientras tanto (in the meantime) se pregunta por los platos del día." },
-          { "type": "mc", "notice": { "text": "Sorry I missed your call. I was driving when it rang, and by the time I stopped, you had hung up. I'll phone you back as soon as I get home. Ben", "style": "message" }, "q": "Why did Ben miss the call?", "options": ["His phone was off.", "He was driving.", "He was at home."], "answer": 1, "explain_es": "«I was driving when it rang»." },
-          { "type": "mc", "notice": { "text": "TRAIN INFORMATION: The 9.15 to Leeds has been delayed. We are afraid we cannot say when it will leave. Passengers who need help can ask at the information desk.", "style": "sign" }, "q": "What does the notice tell passengers?", "options": ["The train to Leeds has left.", "The information desk is closed.", "The leaving time is not known yet."], "answer": 2, "explain_es": "«We cannot say when it will leave»: aún no se sabe la hora de salida." }
+          { "type": "mc", "notice": { "text": "Sorry I missed your call. I was driving when it rang, and by the time I stopped, you had hung up. I'll phone you back as soon as I get home. Ben", "style": "message" }, "q": "Why did Ben miss the call?", "options": ["His phone was off.", "He was driving.", "He was at home."], "answer": 1, "explain_es": "\"I was driving when it rang\"." },
+          { "type": "mc", "notice": { "text": "TRAIN INFORMATION: The 9.15 to Leeds has been delayed. We are afraid we cannot say when it will leave. Passengers who need help can ask at the information desk.", "style": "sign" }, "q": "What does the notice tell passengers?", "options": ["The train to Leeds has left.", "The information desk is closed.", "The leaving time is not known yet."], "answer": 2, "explain_es": "\"We cannot say when it will leave\": aún no se sabe la hora de salida." }
         ]
       },
       {
@@ -177,11 +177,11 @@
         },
         "questions": [
           { "type": "mc", "q": "What was Ivan doing when the lights went out?", "options": ["Washing the dishes.", "Watching television.", "Cooking pasta."], "answer": 2, "explain_es": "Ivan llevaba veinte minutos cocinando pasta." },
-          { "type": "tf", "q": "The power cut affected the whole street.", "answer": "T", "explain_es": "Verdadero. «The whole street was dark»." },
-          { "type": "mc", "q": "Why couldn't they find the torch?", "options": ["It was broken.", "Ivan had lent it to a neighbour.", "It was in the other room."], "answer": 1, "explain_es": "«He had lent it to his neighbour a week before»." },
+          { "type": "tf", "q": "The power cut affected the whole street.", "answer": "T", "explain_es": "Verdadero. \"The whole street was dark\"." },
+          { "type": "mc", "q": "Why couldn't they find the torch?", "options": ["It was broken.", "Ivan had lent it to a neighbour.", "It was in the other room."], "answer": 1, "explain_es": "\"He had lent it to his neighbour a week before\"." },
           { "type": "tf", "q": "Mrs Alvarez was worried about her husband.", "answer": "F", "explain_es": "Falso. Estaba preocupada por su gata." },
           { "type": "tf", "q": "Mrs Alvarez has had her cat for ten years.", "answer": "NG", "explain_es": "No se dice cuánto tiempo tiene la gata." },
-          { "type": "mc", "q": "What does the writer think about the evening?", "options": ["It was one of the best of the winter.", "It was a waste of time.", "It was frightening."], "answer": 0, "explain_es": "«One of the best evenings of the whole winter»." }
+          { "type": "mc", "q": "What does the writer think about the evening?", "options": ["It was one of the best of the winter.", "It was a waste of time.", "It was frightening."], "answer": 0, "explain_es": "\"One of the best evenings of the whole winter\"." }
         ]
       }
     ]
@@ -207,10 +207,10 @@
         "instructions": "Write ONE word in each gap.",
         "instructions_es": "Escribe UNA palabra en cada espacio.",
         "questions": [
-          { "type": "gap", "q": "Do you know ___ the bank opens on Saturdays?", "answer": "if", "accept": ["whether"], "explain_es": "Una pregunta de sí/no indirecta se introduce con if o whether." },
+          { "type": "gap", "q": "Do you know ___ or not the bank opens on Saturdays?", "answer": "whether", "explain_es": "Con or not usamos whether en una pregunta indirecta de sí/no." },
           { "type": "gap", "q": "By the time we arrived, the concert ___ already started.", "answer": "had", "explain_es": "Lo anterior a un momento pasado va en pasado perfecto: had started." },
           { "type": "gap", "q": "The woman ___ lives next door is a nurse.", "answer": "who", "accept": ["that"], "explain_es": "Pronombre relativo sujeto para personas (repaso)." },
-          { "type": "gap", "q": "Excuse me, could you tell me ___ the nearest station is?", "answer": "where", "explain_es": "Pregunta indirecta con where + orden de afirmación." }
+          { "type": "gap", "q": "Excuse me, could you tell me ___ the nearest station is? Is it far from here?", "answer": "where", "explain_es": "Pregunta indirecta con where + orden de afirmación." }
         ]
       },
       {
@@ -223,7 +223,7 @@
           { "type": "error", "q": "I was knowing the answer when the teacher asked me.", "answer": "I knew the answer when the teacher asked me.", "accept": ["I knew the answer when the teacher asked me"], "explain_es": "Know es un verbo de estado y no se usa en continuo." },
           { "type": "order", "q": "mind / would / you / me / helping / ?", "answer": "Would you mind helping me?", "accept": ["Would you mind helping me"], "explain_es": "Would you mind + gerundio + complemento." },
           { "type": "transform", "q": "Begin with 'Do you know': What time does the shop close?", "answer": "Do you know what time the shop closes?", "accept": ["Do you know what time the shop closes"], "explain_es": "Desaparece does y el verbo toma la -s: closes." },
-          { "type": "transform", "q": "Write one sentence with 'By the time': The train left. Then I arrived at the station.", "answer": "By the time I arrived at the station, the train had left.", "accept": ["By the time I arrived at the station the train had left.", "By the time I got to the station, the train had left.", "By the time I got to the station the train had left."], "explain_es": "El hecho anterior (the train left) va en pasado perfecto." }
+          { "type": "transform", "q": "Write one sentence with 'By the time': The train left. Then I arrived at the station.", "answer": "By the time I arrived at the station, the train had left.", "accept": ["By the time I arrived at the station the train had left.", "By the time I got to the station, the train had left.", "By the time I got to the station the train had left.", "By the time I arrived at the station, the train had already left.", "By the time I arrived at the station the train had already left."], "explain_es": "El hecho anterior (the train left) va en pasado perfecto." }
         ]
       }
     ]
@@ -240,7 +240,7 @@
           { "type": "mc", "q": "Could you do me a ___? I need to borrow your car for an hour.", "options": ["favour", "hand", "chance", "wish"], "answer": 0, "explain_es": "Do someone a favour = hacerle un favor." },
           { "type": "mc", "q": "I'm sorry, but I'm ___ up all afternoon. Can we meet tomorrow?", "options": ["caught", "held", "tied", "kept"], "answer": 2, "explain_es": "Be tied up = estar muy ocupado." },
           { "type": "mc", "q": "The police are ___ the accident. They want to know what caused it.", "options": ["looking after", "looking for", "looking at", "looking into"], "answer": 3, "explain_es": "Look into = investigar." },
-          { "type": "mc", "q": "We waited for two hours and ___ the bus arrived.", "options": ["possibly", "eventually", "actually", "exactly"], "answer": 1, "explain_es": "Eventually = por fin, al final (no significa «eventualmente»)." }
+          { "type": "mc", "q": "We waited for two hours and ___ the bus arrived.", "options": ["possibly", "eventually", "actually", "exactly"], "answer": 1, "explain_es": "Eventually = por fin, al final (no significa \"eventualmente\")." }
         ]
       },
       {
@@ -309,8 +309,8 @@
         "title": "Part 3 · Compare the pictures",
         "instructions": "Look at the two pictures. They show two places where people often need help or information. Compare them and answer the questions.",
         "instructions_es": "Mira los dos dibujos. Muestran dos lugares donde la gente suele necesitar ayuda o información. Compáralos y responde las preguntas.",
-        "images": ["airport", "train"],
-        "scope": "travel",
+        "images": ["airport", "train-station"],
+        "scope": "city",
         "prompts": ["Compare the two places. What problems can happen in each one?", "Tell me about a time when you asked someone for information. What did you say?"],
         "tips": ["In both places people …", "At an airport there can be a delay …", "I asked, 'Could you tell me where …?'"]
       },

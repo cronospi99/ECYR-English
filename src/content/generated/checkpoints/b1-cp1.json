@@ -54,11 +54,11 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What does Dan say about Carla?", "options": ["She is often late.", "She is reliable.", "She is very quiet."], "answer": 1, "explain_es": "Dan dice: «Everyone says she's really reliable». Lo de llegar tarde es del temporal anterior." },
-          { "type": "mc", "clip": 1, "q": "What is Ana's pet peeve?", "options": ["Phones in the cinema.", "People who talk during films.", "People who eat noisily."], "answer": 2, "explain_es": "Ana dice: «It gets on my nerves when someone eats noisily». Hablar y los teléfonos son de Ben." },
-          { "type": "mc", "clip": 2, "q": "Why does Ella want her book back?", "options": ["Her sister wants to read it.", "She wants to lend it to Tom again.", "She lost her bookmark."], "answer": 0, "explain_es": "«My sister wants to read it». El marcador lo perdió Tom." },
+          { "type": "mc", "clip": 0, "q": "What does Dan say about Carla?", "options": ["She is often late.", "She is reliable.", "She is very quiet."], "answer": 1, "explain_es": "Dan dice: \"Everyone says she's really reliable\". Lo de llegar tarde es del temporal anterior." },
+          { "type": "mc", "clip": 1, "q": "What is Ana's pet peeve?", "options": ["Phones in the cinema.", "People who talk during films.", "People who eat noisily."], "answer": 2, "explain_es": "Ana dice: \"It gets on my nerves when someone eats noisily\". Hablar y los teléfonos son de Ben." },
+          { "type": "mc", "clip": 2, "q": "Why does Ella want her book back?", "options": ["Her sister wants to read it.", "She wants to lend it to Tom again.", "She lost her bookmark."], "answer": 0, "explain_es": "\"My sister wants to read it\". El marcador lo perdió Tom." },
           { "type": "mc", "clip": 3, "q": "Why does the man choose the blue laptop?", "options": ["It has a bigger screen.", "It is easier to carry.", "It has a better camera."], "answer": 1, "explain_es": "El portátil azul es más ligero (lighter) y él lo lleva en el tren todos los días." },
-          { "type": "mc", "clip": 4, "q": "Why does Sara want to stop going to the gym?", "options": ["The exercise is too hard.", "It is too expensive.", "The journey takes too long."], "answer": 2, "explain_es": "«Getting there takes forty minutes on the bus». Ella dice que no es el ejercicio." }
+          { "type": "mc", "clip": 4, "q": "Why does Sara want to stop going to the gym?", "options": ["The exercise is too hard.", "It is too expensive.", "The journey takes too long."], "answer": 2, "explain_es": "\"Getting there takes forty minutes on the bus\". Ella dice que no es el ejercicio." }
         ]
       },
       {
@@ -84,11 +84,11 @@
             ] }
         ],
         "questions": [
-          { "type": "gap", "q": "Riverside costs £___ a month.", "answer": "28", "accept": ["twenty-eight", "twenty eight", "£28"], "explain_es": "«Twenty-eight pounds a month». Fitzone cuesta cuarenta y cinco." },
-          { "type": "gap", "q": "It is ___ minutes on foot from the office.", "answer": "10", "accept": ["ten", "10 minutes", "ten minutes"], "explain_es": "«Only ten minutes on foot»." },
+          { "type": "gap", "q": "Riverside costs £___ a month.", "answer": "28", "accept": ["twenty-eight", "twenty eight", "£28"], "explain_es": "\"Twenty-eight pounds a month\". Fitzone cuesta cuarenta y cinco." },
+          { "type": "gap", "q": "It is ___ minutes on foot from the office.", "answer": "10", "accept": ["ten", "10 minutes", "ten minutes"], "explain_es": "\"Only ten minutes on foot\"." },
           { "type": "gap", "q": "It stays open until ___ p.m.", "answer": "11", "accept": ["eleven", "11 pm", "11 p.m.", "23:00"], "explain_es": "Riverside cierra a las once; Fitzone cierra a las nueve." },
-          { "type": "gap", "q": "It has a big ___ wall.", "answer": "climbing", "explain_es": "«A very big climbing wall». No tiene piscina." },
-          { "type": "gap", "q": "The Monday class for beginners starts at ___.", "answer": "6:30", "accept": ["6.30", "half past six", "six thirty", "630", "18:30", "6:30 pm"], "explain_es": "«At half past six» = 6:30." }
+          { "type": "gap", "q": "It has a big ___ wall.", "answer": "climbing", "explain_es": "\"A very big climbing wall\". No tiene piscina." },
+          { "type": "gap", "q": "The Monday class for beginners starts at ___.", "answer": "6:30", "accept": ["6.30", "half past six", "six thirty", "630", "18:30", "6:30 pm"], "explain_es": "\"At half past six\" = 6:30." }
         ]
       },
       {
@@ -105,7 +105,7 @@
               { "s": 1, "text": "So how do you get to work now?" },
               { "s": 0, "text": "I take the train. It's more expensive than I expected, but it's much less stressful." },
               { "s": 1, "text": "Is it faster than driving?" },
-              { "s": 0, "text": "Not by far. It takes fifty minutes, so it's actually ten minutes slower. But I don't have to find a parking space, and that was the thing that annoyed me most." },
+              { "s": 0, "text": "No, not at all. It takes fifty minutes, so it's actually ten minutes slower. But I don't have to find a parking space, and that was the thing that annoyed me most." },
               { "s": 1, "text": "I understand. It gets on my nerves when I can't park near the office, too." },
               { "s": 0, "text": "Exactly! And there's another advantage. I've joined a book club with two people from the train. One of them works in the same building as you." },
               { "s": 1, "text": "Oh? What's her name?" },
@@ -117,12 +117,12 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "q": "Why did Jake sell his car?", "options": ["He didn't like driving to work.", "It was too expensive to keep.", "He wanted a newer car."], "answer": 0, "explain_es": "«Driving to the office was driving me crazy»: le molestaba conducir al trabajo." },
+          { "type": "mc", "q": "Why did Jake sell his car?", "options": ["He didn't like driving to work.", "It was too expensive to keep.", "He wanted a newer car."], "answer": 0, "explain_es": "\"Driving to the office was driving me crazy\": le molestaba conducir al trabajo." },
           { "type": "tf", "q": "The train journey is shorter than the car journey.", "answer": "F", "explain_es": "Falso. El tren tarda cincuenta minutos y el coche cuarenta." },
-          { "type": "mc", "q": "What annoyed Jake most about driving?", "options": ["The cost of fuel.", "The speed of the traffic.", "Finding a parking space."], "answer": 2, "explain_es": "«I don't have to find a parking space, and that was the thing that annoyed me most»." },
+          { "type": "mc", "q": "What annoyed Jake most about driving?", "options": ["The cost of fuel.", "The speed of the traffic.", "Finding a parking space."], "answer": 2, "explain_es": "\"I don't have to find a parking space, and that was the thing that annoyed me most\"." },
           { "type": "mc", "q": "Who is Helen?", "options": ["Rosa's neighbour.", "A woman from the book club.", "Rosa's manager."], "answer": 1, "explain_es": "Helen es una de las personas del club de lectura que Jake conoció en el tren." },
-          { "type": "tf", "q": "Rosa admires Helen.", "answer": "T", "explain_es": "Verdadero. Rosa dice: «I look up to her»." },
-          { "type": "mc", "q": "What time is the next book club meeting?", "options": ["At half past seven.", "At seven.", "At eight."], "answer": 0, "explain_es": "«The club meets at half past seven». Las siete es la hora hasta la que Rosa está ocupada." }
+          { "type": "tf", "q": "Rosa admires Helen.", "answer": "T", "explain_es": "Verdadero. Rosa dice: \"I look up to her\"." },
+          { "type": "mc", "q": "What time is the next book club meeting?", "options": ["At half past seven.", "At seven.", "At eight."], "answer": 0, "explain_es": "\"The club meets at half past seven\". Las siete es la hora hasta la que Rosa está ocupada." }
         ]
       }
     ]
@@ -136,10 +136,10 @@
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "STAFF NOTICE: Anyone who wants to take part in the office quiz should write their name on the list in the kitchen before Friday. There is no need to pay.", "style": "sign" }, "q": "What should people do to join the quiz?", "options": ["Pay in the kitchen before Friday.", "Write their name on the list before Friday.", "Speak to the manager."], "answer": 1, "explain_es": "«Write their name on the list … before Friday». No hay que pagar." },
-          { "type": "mc", "notice": { "text": "Hi Jo, sorry, I can't give you a lift tomorrow. The car I borrowed from my brother has broken down. Could you take the bus instead? Mark", "style": "message" }, "q": "Why can't Mark give Jo a lift?", "options": ["The car he borrowed is not working.", "His brother needs the car.", "He is going to work early."], "answer": 0, "explain_es": "«The car I borrowed … has broken down»: el coche no funciona." },
+          { "type": "mc", "notice": { "text": "STAFF NOTICE: Anyone who wants to take part in the office quiz should write their name on the list in the kitchen before Friday. There is no need to pay.", "style": "sign" }, "q": "What should people do to join the quiz?", "options": ["Pay in the kitchen before Friday.", "Write their name on the list before Friday.", "Speak to the manager."], "answer": 1, "explain_es": "\"Write their name on the list … before Friday\". No hay que pagar." },
+          { "type": "mc", "notice": { "text": "Hi Jo, sorry, I can't give you a lift tomorrow. The car I borrowed from my brother has broken down. Could you take the bus instead? Mark", "style": "message" }, "q": "Why can't Mark give Jo a lift?", "options": ["The car he borrowed is not working.", "His brother needs the car.", "He is going to work early."], "answer": 0, "explain_es": "\"The car I borrowed … has broken down\": el coche no funciona." },
           { "type": "mc", "notice": { "text": "LIBRARY: Readers who need to make phone calls must use the area near the entrance. Talking on the phone anywhere else gets on other readers' nerves.", "style": "sign" }, "q": "What does the notice say?", "options": ["Phones are not allowed in the library.", "Readers can talk anywhere on the ground floor.", "Phone calls should be made near the entrance."], "answer": 2, "explain_es": "Las llamadas deben hacerse en la zona de la entrada; no están prohibidos los teléfonos en general." },
-          { "type": "mc", "notice": { "text": "Anna, thanks for recommending the café, but it was closed when we got there, so we went to the pizza place next door. It was fine, and the kids loved it! Lucy", "style": "message" }, "q": "Why did Lucy go to the pizza place?", "options": ["The children wanted pizza.", "The café was closed.", "Anna recommended it."], "answer": 1, "explain_es": "«It was closed when we got there, so we went to the pizza place»." },
+          { "type": "mc", "notice": { "text": "Anna, thanks for recommending the café, but it was closed when we got there, so we went to the pizza place next door. It was fine, and the kids loved it! Lucy", "style": "message" }, "q": "Why did Lucy go to the pizza place?", "options": ["The children wanted pizza.", "The café was closed.", "Anna recommended it."], "answer": 1, "explain_es": "\"It was closed when we got there, so we went to the pizza place\"." },
           { "type": "mc", "notice": { "text": "VISITORS: Please wear a badge at all times. It is annoying when people forget, because security has to stop them at the door. Badges are available from reception.", "style": "sign" }, "q": "What should visitors do?", "options": ["Leave a badge at reception.", "Show their badge to security only if asked.", "Get a badge from reception and wear it."], "answer": 2, "explain_es": "Deben llevar la credencial siempre y se obtiene en recepción." }
         ]
       },
@@ -151,7 +151,7 @@
         "text": {
           "title": "My first month at the new studio", "genre": "blog post",
           "paragraphs": [
-            "I started working at a design studio a month ago, and I love it. My manager is someone (1) ___ really listens to people. My colleagues are friendly and very (2) ___. Last week a woman I had never met brought me a cup of tea on my first day!",
+            "I started working at a design studio a month ago, and I love it. My manager is someone (1) ___ really listens to people. My colleagues are friendly and very (2) ___. On my first day, a woman I didn't know brought me a cup of tea!",
             "There is only one thing that gets on my (3) ___: the office is very noisy at lunchtime. It drives me crazy (4) ___ people talk loudly on the phone, but I try to (5) ___ up with it because the job is so interesting. (6) ___ in a team is much more fun than working alone."
           ],
           "glossary": [["design studio", "estudio de diseño"], ["brought", "trajo"], ["noisy", "ruidoso"]]
@@ -181,12 +181,12 @@
           "glossary": [["flexible", "flexible"], ["self-motivated", "que se motiva solo"], ["drawback", "desventaja"], ["benefit", "beneficio"]]
         },
         "questions": [
-          { "type": "mc", "q": "According to the article, what is an advantage of online courses?", "options": ["They have better teachers.", "You can study at any time.", "You make friends easily."], "answer": 1, "explain_es": "«You can learn at six in the morning or at midnight»." },
+          { "type": "mc", "q": "According to the article, what is an advantage of online courses?", "options": ["They have better teachers.", "You can study at any time.", "You make friends easily."], "answer": 1, "explain_es": "\"You can learn at six in the morning or at midnight\"." },
           { "type": "tf", "q": "Marta finished her online course.", "answer": "F", "explain_es": "Falso. Lo dejó (gave it up) después de dos meses." },
-          { "type": "mc", "q": "Why did Marta stop her online course?", "options": ["It was too expensive.", "She had no free time.", "Nobody answered her questions."], "answer": 2, "explain_es": "«It drove me crazy when nobody answered my questions»." },
+          { "type": "mc", "q": "Why did Marta stop her online course?", "options": ["It was too expensive.", "She had no free time.", "Nobody answered her questions."], "answer": 2, "explain_es": "\"It drove me crazy when nobody answered my questions\"." },
           { "type": "tf", "q": "Daniel's classmates are younger than he is.", "answer": "NG", "explain_es": "No se dice. Solo sabemos que trabajan mucho después de un día largo." },
-          { "type": "mc", "q": "What is the main drawback of Daniel's class?", "options": ["Travelling to class takes a long time.", "The classes are too big.", "The teacher is not friendly."], "answer": 0, "explain_es": "«The main drawback … is the time. Getting to class takes him almost an hour»." },
-          { "type": "tf", "q": "The article says that learners who need contact with people should choose a class.", "answer": "T", "explain_es": "Verdadero. «Those who need contact with other people should choose a class»." }
+          { "type": "mc", "q": "What is the main drawback of Daniel's class?", "options": ["Travelling to class takes a long time.", "The classes are too big.", "The teacher is not friendly."], "answer": 0, "explain_es": "\"The main drawback … is the time. Getting to class takes him almost an hour\"." },
+          { "type": "tf", "q": "The article says that learners who need contact with people should choose a class.", "answer": "T", "explain_es": "Verdadero. \"Those who need contact with other people should choose a class\"." }
         ]
       }
     ]
@@ -242,9 +242,9 @@
         "instructions": "Choose the word or phrase that best completes each sentence.",
         "instructions_es": "Elige la palabra o frase que mejor completa cada oración.",
         "questions": [
-          { "type": "mc", "q": "My manager is very ___. She always thinks about how other people feel.", "options": ["considerable", "considerate", "consistent", "conscious"], "answer": 1, "explain_es": "Considerate = atento con los sentimientos de los demás." },
+          { "type": "mc", "q": "Helen works so hard. She's someone I really look ___ to.", "options": ["up", "on", "after", "into"], "answer": 0, "explain_es": "Look up to = admirar." },
           { "type": "mc", "q": "I can't ___ the noise from the street any more.", "options": ["look up to", "give up", "take up", "put up with"], "answer": 3, "explain_es": "Put up with = soportar algo desagradable." },
-          { "type": "mc", "q": "Learning a language isn't easy, but it is ___ because it opens many doors.", "options": ["worthwhile", "time-consuming", "reliable", "similar"], "answer": 0, "explain_es": "Worthwhile = vale la pena." },
+          { "type": "mc", "q": "Learning a language isn't easy, but it is ___ because it opens many doors.", "options": ["time-consuming", "worthwhile", "reliable", "similar"], "answer": 1, "explain_es": "Worthwhile = vale la pena." },
           { "type": "mc", "q": "The ___ of living in the city is that everything is expensive.", "options": ["advantage", "progress", "drawback", "favour"], "answer": 2, "explain_es": "Drawback = desventaja; la frase siguiente es negativa." }
         ]
       },
