@@ -4,214 +4,996 @@
   "level": "A2",
   "kind": "checkpoint",
   "n": 7,
-  "units": [13, 14],
-  "covers": [13, 14],
+  "units": [
+    13,
+    14
+  ],
+  "covers": [
+    13,
+    14
+  ],
   "after": 14,
   "classes": "59–60",
   "title": "Checkpoint exam 7 · Units 13–14",
   "intro_es": "Evalúa las unidades 13 y 14: los adjetivos en -ing y -ed (boring / bored), las cláusulas relativas con who, which, that y whose, los modales de certeza (must, might, can't) y los de permiso, obligación y prohibición (can, be allowed to, have to, mustn't, don't have to). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, un correo corto y 5 partes de speaking (30 % de la nota).",
   "minutes": 75,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "us" }, { "name": "Sam", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "How was the film, Sam?" }, { "s": 1, "text": "Honestly, it was boring. I was so bored that I almost fell asleep." }] },
-          { "speakers": [{ "name": "Tom", "voice": "male", "accent": "uk" }, { "name": "Eva", "voice": "female", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Do you know the woman who is talking to the teacher?" }, { "s": 1, "text": "Yes. She's the mother of the boy whose bike is broken." }] },
-          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Luis", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Where is Carlos? The lights are on in his office." }, { "s": 1, "text": "He must be working late. He always stays until nine." }] },
-          { "speakers": [{ "name": "Kim", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Can we bring our phones into the exam room?" }, { "s": 1, "text": "No, you mustn't. You have to leave them in a bag outside." }] },
-          { "speakers": [{ "name": "Paul", "voice": "male", "accent": "us" }, { "name": "Rosa", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Is that Miguel over there?" }, { "s": 1, "text": "It can't be Miguel. He's on holiday in Peru this week." }] }
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How was the film, Sam?"
+              },
+              {
+                "s": 1,
+                "text": "Honestly, it was boring. I was so bored that I almost fell asleep."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Do you know the woman who is talking to the teacher?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. She's the mother of the boy whose bike is broken."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Where is Carlos? The lights are on in his office."
+              },
+              {
+                "s": 1,
+                "text": "He must be working late. He always stays until nine."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Can we bring our phones into the exam room?"
+              },
+              {
+                "s": 1,
+                "text": "No, you mustn't. You have to leave them in a bag outside."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Paul",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Is that Miguel over there?"
+              },
+              {
+                "s": 1,
+                "text": "It can't be Miguel. He's on holiday in Peru this week."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What did Sam think of the film?", "options": ["It was fascinating.", "It was boring.", "It was confusing."], "answer": 1, "explain_es": "«It was boring»: la película causa el aburrimiento; Sam estaba bored." },
-          { "type": "mc", "clip": 1, "q": "Who is the woman talking to the teacher?", "options": ["The mother of a boy.", "The teacher's sister.", "A new student."], "answer": 0, "explain_es": "«She's the mother of the boy whose bike is broken»." },
-          { "type": "mc", "clip": 2, "q": "What does Luis think?", "options": ["Carlos has gone home.", "Carlos is on holiday.", "Carlos is working late."], "answer": 2, "explain_es": "«He must be working late»: must expresa una deducción segura." },
-          { "type": "mc", "clip": 3, "q": "What must students do with their phones?", "options": ["Take them into the room.", "Leave them in a bag outside.", "Give them to the teacher."], "answer": 1, "explain_es": "«You have to leave them in a bag outside»." },
-          { "type": "mc", "clip": 4, "q": "Why does Rosa think the man isn't Miguel?", "options": ["He is on holiday in Peru.", "He is ill.", "He has a different car."], "answer": 0, "explain_es": "«It can't be Miguel. He's on holiday in Peru»: can't = deducción negativa." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What did Sam think of the film?",
+            "options": [
+              "It was fascinating.",
+              "It was boring.",
+              "It was confusing."
+            ],
+            "answer": 1,
+            "explain_es": "«It was boring»: la película causa el aburrimiento; Sam estaba bored."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "Who is the woman talking to the teacher?",
+            "options": [
+              "The mother of a boy.",
+              "The teacher's sister.",
+              "A new student."
+            ],
+            "answer": 0,
+            "explain_es": "«She's the mother of the boy whose bike is broken»."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What does Luis think?",
+            "options": [
+              "Carlos has gone home.",
+              "Carlos is on holiday.",
+              "Carlos is working late."
+            ],
+            "answer": 2,
+            "explain_es": "«He must be working late»: must expresa una deducción segura."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What must students do with their phones?",
+            "options": [
+              "Take them into the room.",
+              "Leave them in a bag outside.",
+              "Give them to the teacher."
+            ],
+            "answer": 1,
+            "explain_es": "«You have to leave them in a bag outside»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Why does Rosa think the man isn't Miguel?",
+            "options": [
+              "He is on holiday in Peru.",
+              "He is ill.",
+              "He has a different car."
+            ],
+            "answer": 0,
+            "explain_es": "«It can't be Miguel. He's on holiday in Peru»: can't = deducción negativa."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the notes",
         "instructions": "You will hear a teacher talking about a school trip. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a una profesora hablando de una excursión escolar. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "A school trip",
-            "speakers": [{ "name": "Ms Gómez", "voice": "female", "accent": "uk" }, { "name": "Student", "voice": "male", "accent": "us" }],
+          {
+            "title": "A school trip",
+            "speakers": [
+              {
+                "name": "Ms Gómez",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Student",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Listen, everybody. This is about Friday's trip to the science museum. You have to be at school at eight o'clock." },
-              { "s": 1, "text": "What do we have to bring?" },
-              { "s": 0, "text": "Bring a packed lunch, but you don't have to bring any money. The tickets are already paid." },
-              { "s": 1, "text": "Are we allowed to take photos?" },
-              { "s": 0, "text": "Yes, you can. But you mustn't run in the museum. The guide is a man whose name is Mr Ramos. He's the person who will show you the laboratory." },
-              { "s": 1, "text": "Great, thanks." }
-            ] }
+              {
+                "s": 0,
+                "text": "Listen, everybody. This is about Friday's trip to the science museum. You have to be at school at eight o'clock."
+              },
+              {
+                "s": 1,
+                "text": "What do we have to bring?"
+              },
+              {
+                "s": 0,
+                "text": "Bring a packed lunch, but you don't have to bring any money. The tickets are already paid."
+              },
+              {
+                "s": 1,
+                "text": "Are we allowed to take photos?"
+              },
+              {
+                "s": 0,
+                "text": "Yes, you can. But you mustn't run in the museum. The guide is a man whose name is Mr Ramos. He's the person who will show you the laboratory."
+              },
+              {
+                "s": 1,
+                "text": "Great, thanks."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "Day of the trip: ___", "answer": "Friday", "accept": ["friday"], "explain_es": "«Friday's trip»." },
-          { "type": "gap", "q": "You have to be at school at: ___", "answer": "8:00", "accept": ["8", "eight", "8.00", "8 o'clock", "eight o'clock", "8am", "8 am"], "explain_es": "«At eight o'clock»." },
-          { "type": "gap", "q": "You don't have to bring any ___.", "answer": "money", "explain_es": "«You don't have to bring any money»: los boletos ya están pagados." },
-          { "type": "gap", "q": "You mustn't ___ in the museum.", "answer": "run", "explain_es": "«You mustn't run in the museum»: prohibición." },
-          { "type": "gap", "q": "The guide's name is Mr ___.", "answer": "Ramos", "accept": ["ramos"], "explain_es": "«A man whose name is Mr Ramos»." }
+          {
+            "type": "gap",
+            "q": "Day of the trip: ___",
+            "answer": "Friday",
+            "accept": [
+              "friday"
+            ],
+            "explain_es": "«Friday's trip»."
+          },
+          {
+            "type": "gap",
+            "q": "You have to be at school at: ___",
+            "answer": "8:00",
+            "accept": [
+              "8",
+              "eight",
+              "8.00",
+              "8 o'clock",
+              "eight o'clock",
+              "8am",
+              "8 am"
+            ],
+            "explain_es": "«At eight o'clock»."
+          },
+          {
+            "type": "gap",
+            "q": "You don't have to bring any ___.",
+            "answer": "money",
+            "explain_es": "«You don't have to bring any money»: los boletos ya están pagados."
+          },
+          {
+            "type": "gap",
+            "q": "You mustn't ___ in the museum.",
+            "answer": "run",
+            "explain_es": "«You mustn't run in the museum»: prohibición."
+          },
+          {
+            "type": "gap",
+            "q": "The guide's name is Mr ___.",
+            "answer": "Ramos",
+            "accept": [
+              "ramos"
+            ],
+            "explain_es": "«A man whose name is Mr Ramos»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Elena and Carlos",
         "instructions": "You will hear two neighbours talking about a new man in their building. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos vecinos hablando de un hombre nuevo en su edificio. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "The new neighbour",
-            "speakers": [{ "name": "Elena", "voice": "female", "accent": "us" }, { "name": "Carlos", "voice": "male", "accent": "uk" }],
+          {
+            "title": "The new neighbour",
+            "speakers": [
+              {
+                "name": "Elena",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Carlos",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Carlos, did you see the new man in the building? The one who has a big black dog?" },
-              { "s": 1, "text": "I think I know him. His name is Mr Vega. He might be a teacher, because he always carries a lot of books." },
-              { "s": 0, "text": "Maybe. But his dog was barking all night. It can't be allowed in the building." },
-              { "s": 1, "text": "Actually, you can keep a small pet here, but you have to ask the manager first. His dog is huge, so it must be a problem." },
-              { "s": 0, "text": "It is for my sister, whose flat is next to his. She's exhausted." },
-              { "s": 1, "text": "Poor her. Is she going to complain?" },
-              { "s": 0, "text": "She's supposed to write to the manager first. She doesn't have to, but it's the best way. Honestly, I think he's quite a fascinating man. He told me he used to be a pilot." },
-              { "s": 1, "text": "A pilot? That can't be true! He looks too shy." },
-              { "s": 0, "text": "Well, perhaps we should ask him ourselves." }
-            ] }
+              {
+                "s": 0,
+                "text": "Carlos, did you see the new man in the building? The one who has a big black dog?"
+              },
+              {
+                "s": 1,
+                "text": "I think I know him. His name is Mr Vega. He might be a teacher, because he always carries a lot of books."
+              },
+              {
+                "s": 0,
+                "text": "Maybe. But his dog was barking all night. It can't be allowed in the building."
+              },
+              {
+                "s": 1,
+                "text": "Actually, you can keep a small pet here, but you have to ask the manager first. His dog is huge, so it must be a problem."
+              },
+              {
+                "s": 0,
+                "text": "It is for my sister, whose flat is next to his. She's exhausted."
+              },
+              {
+                "s": 1,
+                "text": "Poor her. Is she going to complain?"
+              },
+              {
+                "s": 0,
+                "text": "She could write to the manager first. She doesn't have to, but it's the best way. Honestly, I think he's quite a fascinating man. He told me he used to be a pilot."
+              },
+              {
+                "s": 1,
+                "text": "A pilot? That can't be true! He looks too shy."
+              },
+              {
+                "s": 0,
+                "text": "Well, perhaps we should ask him ourselves."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "Why does Carlos think Mr Vega might be a teacher?", "options": ["He talks a lot.", "He carries many books.", "He wears a uniform."], "answer": 1, "explain_es": "«He might be a teacher, because he always carries a lot of books»." },
-          { "type": "tf", "q": "Carlos says you can keep a small pet if you ask the manager first.", "answer": "T", "explain_es": "Verdadero. «You can keep a small pet here, but you have to ask the manager first»." },
-          { "type": "mc", "q": "Who is exhausted because of the dog?", "options": ["Carlos.", "Elena.", "Elena's sister."], "answer": 2, "explain_es": "«My sister, whose flat is next to his. She's exhausted»." },
-          { "type": "tf", "q": "Elena's sister has to write to the manager.", "answer": "F", "explain_es": "Falso. «She doesn't have to, but it's the best way»." },
-          { "type": "mc", "q": "What did Mr Vega say about his old job?", "options": ["He used to be a pilot.", "He was a teacher.", "He was a doctor."], "answer": 0, "explain_es": "«He told me he used to be a pilot». Carlos solo imaginó que era profesor." }
+          {
+            "type": "mc",
+            "q": "Why does Carlos think Mr Vega might be a teacher?",
+            "options": [
+              "He talks a lot.",
+              "He carries many books.",
+              "He wears a uniform."
+            ],
+            "answer": 1,
+            "explain_es": "«He might be a teacher, because he always carries a lot of books»."
+          },
+          {
+            "type": "tf",
+            "q": "Carlos says you can keep a small pet if you ask the manager first.",
+            "answer": "T",
+            "explain_es": "Verdadero. «You can keep a small pet here, but you have to ask the manager first»."
+          },
+          {
+            "type": "mc",
+            "q": "Who is exhausted because of the dog?",
+            "options": [
+              "Carlos.",
+              "Elena.",
+              "Elena's sister."
+            ],
+            "answer": 2,
+            "explain_es": "«My sister, whose flat is next to his. She's exhausted»."
+          },
+          {
+            "type": "tf",
+            "q": "Elena's sister has to write to the manager.",
+            "answer": "F",
+            "explain_es": "Falso. «She doesn't have to, but it's the best way»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Mr Vega say about his old job?",
+            "options": [
+              "He used to be a pilot.",
+              "He was a teacher.",
+              "He was a doctor."
+            ],
+            "answer": 0,
+            "explain_es": "«He told me he used to be a pilot». Carlos solo imaginó que era profesor."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "STAFF ONLY: You mustn't enter this room without a badge.", "style": "sign" }, "q": "What does the sign say?", "options": ["You must buy a badge here.", "Everybody can enter.", "You can't enter without a badge."], "answer": 2, "explain_es": "«Mustn't» = prohibido: sin tarjeta no se puede entrar." },
-          { "type": "mc", "notice": { "text": "Hi Sara. You don't have to bring food to the party. We'll have plenty! Just bring a friend. Lucía", "style": "message" }, "q": "What does Lucía say?", "options": ["Sara must bring food.", "Sara doesn't need to bring food.", "Sara can't bring a friend."], "answer": 1, "explain_es": "«Don't have to» = no es obligatorio." },
-          { "type": "mc", "notice": { "text": "EXAM TODAY: Mobile phones are not allowed in the room. Please leave them at the desk.", "style": "sign" }, "q": "What must students do with their phones?", "options": ["Leave them at the desk.", "Use them quietly.", "Keep them in their pockets."], "answer": 0, "explain_es": "Los teléfonos no están permitidos; se dejan en el escritorio." },
-          { "type": "mc", "notice": { "text": "Dad, the lights are on at home and the door is open. It can't be a burglar. I think Gran is back early! Tomás", "style": "message" }, "q": "What does Tomás think?", "options": ["A burglar is in the house.", "He left the door open.", "Gran has arrived early."], "answer": 2, "explain_es": "«It can't be a burglar» descarta al ladrón; piensa que es la abuela." },
-          { "type": "mc", "notice": { "text": "CINEMA: You are supposed to show your ticket at the door. Without it, you can't go in.", "style": "sign" }, "q": "What do you have to do?", "options": ["Buy a ticket at the door.", "Show your ticket at the door.", "Leave your ticket at home."], "answer": 1, "explain_es": "«Supposed to show your ticket» = se espera que muestres el boleto." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "STAFF ONLY: You mustn't enter this room without a badge.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "You must buy a badge here.",
+              "Everybody can enter.",
+              "You can't enter without a badge."
+            ],
+            "answer": 2,
+            "explain_es": "«Mustn't» = prohibido: sin tarjeta no se puede entrar."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Sara. You don't have to bring food to the party. We'll have plenty! Just bring a friend. Lucía",
+              "style": "message"
+            },
+            "q": "What does Lucía say?",
+            "options": [
+              "Sara must bring food.",
+              "Sara doesn't need to bring food.",
+              "Sara can't bring a friend."
+            ],
+            "answer": 1,
+            "explain_es": "«Don't have to» = no es obligatorio."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "EXAM TODAY: Mobile phones are not allowed in the room. Please leave them at the desk.",
+              "style": "sign"
+            },
+            "q": "What must students do with their phones?",
+            "options": [
+              "Leave them at the desk.",
+              "Use them quietly.",
+              "Keep them in their pockets."
+            ],
+            "answer": 0,
+            "explain_es": "Los teléfonos no están permitidos; se dejan en el escritorio."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Dad, the lights are on at home and the door is open. It can't be a burglar. I think Gran is back early! Tomás",
+              "style": "message"
+            },
+            "q": "What does Tomás think?",
+            "options": [
+              "A burglar is in the house.",
+              "He left the door open.",
+              "Gran has arrived early."
+            ],
+            "answer": 2,
+            "explain_es": "«It can't be a burglar» descarta al ladrón; piensa que es la abuela."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CINEMA: You are supposed to show your ticket at the door. Without it, you can't go in.",
+              "style": "sign"
+            },
+            "q": "What do you have to do?",
+            "options": [
+              "Buy a ticket at the door.",
+              "Show your ticket at the door.",
+              "Leave your ticket at home."
+            ],
+            "answer": 1,
+            "explain_es": "«Supposed to show your ticket» = se espera que muestres el boleto."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the email",
         "instructions": "Read the email. Choose the correct word for each gap.",
         "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "An email from Ana", "genre": "email",
+          "title": "An email from Ana",
+          "genre": "email",
           "paragraphs": [
             "Hi Emma,",
             "Yesterday I went to a restaurant (1) ___ is very famous in our city. The food was (2) ___, and I was really (3) ___ by the chef. The waiter, (4) ___ name was Hugo, was very friendly. The restaurant was full, so it (5) ___ be very popular. You (6) ___ book a table, but it's a good idea. Come with me next time!",
             "Ana"
           ],
-          "glossary": [["famous", "famoso"], ["chef", "jefe de cocina"], ["waiter", "mesero"], ["book a table", "reservar una mesa"]]
+          "glossary": [
+            [
+              "famous",
+              "famoso"
+            ],
+            [
+              "chef",
+              "jefe de cocina"
+            ],
+            [
+              "waiter",
+              "mesero"
+            ],
+            [
+              "book a table",
+              "reservar una mesa"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["which", "who", "whose"], "answer": 0, "explain_es": "Para cosas (a restaurant) usamos which o that." },
-          { "type": "mc", "q": "(2)", "options": ["impressing", "impressive", "impressed"], "answer": 1, "explain_es": "La comida causa la impresión: -ive/-ing, no -ed." },
-          { "type": "mc", "q": "(3)", "options": ["impressed", "impressive", "impressing"], "answer": 0, "explain_es": "La persona siente la impresión: impressed by." },
-          { "type": "mc", "q": "(4)", "options": ["who's", "who", "whose"], "answer": 2, "explain_es": "Posesión: the waiter whose name was Hugo." },
-          { "type": "mc", "q": "(5)", "options": ["can't", "must", "mustn't"], "answer": 1, "explain_es": "Restaurante lleno: conclusión segura, must be." },
-          { "type": "mc", "q": "(6)", "options": ["mustn't", "can't", "don't have to"], "answer": 2, "explain_es": "No es obligatorio pero es buena idea: don't have to." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "which",
+              "who",
+              "whose"
+            ],
+            "answer": 0,
+            "explain_es": "Para cosas (a restaurant) usamos which o that."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "impressing",
+              "impressive",
+              "impressed"
+            ],
+            "answer": 1,
+            "explain_es": "La comida causa la impresión: -ive/-ing, no -ed."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "impressed",
+              "impressive",
+              "impressing"
+            ],
+            "answer": 0,
+            "explain_es": "La persona siente la impresión: impressed by."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "who's",
+              "who",
+              "whose"
+            ],
+            "answer": 2,
+            "explain_es": "Posesión: the waiter whose name was Hugo."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "can't",
+              "must",
+              "mustn't"
+            ],
+            "answer": 1,
+            "explain_es": "Restaurante lleno: conclusión segura, must be."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "mustn't",
+              "can't",
+              "don't have to"
+            ],
+            "answer": 2,
+            "explain_es": "No es obligatorio pero es buena idea: don't have to."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · The missing keys",
         "instructions": "Read the story. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee la historia. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "The missing keys", "genre": "story",
+          "title": "The missing keys",
+          "genre": "story",
           "paragraphs": [
             "Every morning, Mr Díaz, who is the caretaker of our school, opens the main door at seven o'clock. But last Monday his keys were not in his bag. He was worried and annoyed because forty students were waiting outside in the rain.",
             "“They must be at home,” said one teacher. “They can't be at school. You opened the door on Friday,” said another. “They might be in your car,” said a student whose father works at the school. Mr Díaz looked everywhere, but he couldn't find them.",
-            "At nine o'clock, a girl called Nora found the keys in the garden. They were lying under a tree. Mr Díaz was very surprised, but also relieved. “You're a fascinating detective!” he told her.",
+            "At nine o'clock, a girl called Nora found the keys in the garden. They were lying under a tree. Mr Díaz was very surprised, but also relieved. “You're a great detective!” he told her.",
             "Now there is a new rule. Keys are not allowed to leave the office, and the caretaker has to put them in a box at night. “It's supposed to be simple,” he says."
           ],
-          "glossary": [["caretaker", "conserje"], ["relieved", "aliviado"], ["detective", "detective"], ["lying", "tirados"]]
+          "glossary": [
+            [
+              "caretaker",
+              "conserje"
+            ],
+            [
+              "relieved",
+              "aliviado"
+            ],
+            [
+              "detective",
+              "detective"
+            ],
+            [
+              "lying",
+              "tirados"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "Why couldn't Mr Díaz open the door on Monday?", "options": ["The door was broken.", "He couldn't find his keys.", "He was late."], "answer": 1, "explain_es": "«His keys were not in his bag»." },
-          { "type": "tf", "q": "One teacher thought the keys were at home.", "answer": "T", "explain_es": "Verdadero. «They must be at home»." },
-          { "type": "mc", "q": "Where did Nora find the keys?", "options": ["In the car.", "In the office.", "In the garden."], "answer": 2, "explain_es": "«Nora found the keys in the garden»." },
-          { "type": "tf", "q": "Mr Díaz was angry with Nora.", "answer": "F", "explain_es": "Falso. Estaba sorprendido (surprised) y aliviado (relieved)." },
-          { "type": "mc", "q": "What is the new rule?", "options": ["Keys are not allowed to leave the office.", "Students have to bring keys.", "The caretaker can take keys home."], "answer": 0, "explain_es": "«Keys are not allowed to leave the office»." }
+          {
+            "type": "mc",
+            "q": "Why couldn't Mr Díaz open the door on Monday?",
+            "options": [
+              "The door was broken.",
+              "He couldn't find his keys.",
+              "He was late."
+            ],
+            "answer": 1,
+            "explain_es": "«His keys were not in his bag»."
+          },
+          {
+            "type": "tf",
+            "q": "One teacher thought the keys were at home.",
+            "answer": "T",
+            "explain_es": "Verdadero. «They must be at home»."
+          },
+          {
+            "type": "mc",
+            "q": "Where did Nora find the keys?",
+            "options": [
+              "In the car.",
+              "In the office.",
+              "In the garden."
+            ],
+            "answer": 2,
+            "explain_es": "«Nora found the keys in the garden»."
+          },
+          {
+            "type": "tf",
+            "q": "Mr Díaz was angry with Nora.",
+            "answer": "F",
+            "explain_es": "Falso. Estaba sorprendido (surprised) y aliviado (relieved)."
+          },
+          {
+            "type": "mc",
+            "q": "What is the new rule?",
+            "options": [
+              "Keys are not allowed to leave the office.",
+              "Students have to bring keys.",
+              "The caretaker can take keys home."
+            ],
+            "answer": 0,
+            "explain_es": "«Keys are not allowed to leave the office»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 13 and 14.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 13 y 14.",
         "questions": [
-          { "type": "mc", "q": "The lecture was ___, so everyone looked bored.", "options": ["bored", "boring", "bore", "borer"], "answer": 1, "explain_es": "La cosa que causa el sentimiento lleva -ing: boring." },
-          { "type": "mc", "q": "That's the engineer ___ designed the system.", "options": ["which", "where", "who", "whose"], "answer": 2, "explain_es": "Para personas usamos who (o that)." },
-          { "type": "mc", "q": "The client ___ order was lost called again.", "options": ["who's", "who", "which", "whose"], "answer": 3, "explain_es": "Posesión: whose order. «Who's» es «who is»." },
-          { "type": "mc", "q": "She isn't answering her phone. She ___ be in a meeting.", "options": ["must", "can't", "mustn't", "doesn't have to"], "answer": 0, "explain_es": "Deducción segura a partir de la evidencia: must be." },
-          { "type": "mc", "q": "That ___ be Ana. She's in Lima this week.", "options": ["mustn't", "can't", "has to", "isn't"], "answer": 1, "explain_es": "La deducción negativa segura usa can't, no mustn't." },
-          { "type": "mc", "q": "You ___ pay now. You can do it online later.", "options": ["mustn't", "can't", "don't have to", "aren't allow"], "answer": 2, "explain_es": "No es obligatorio ahora: don't have to." },
-          { "type": "gap", "q": "I'm very ___ in photography. (interest)", "answer": "interested", "explain_es": "La persona siente el interés: interested in." },
-          { "type": "gap", "q": "Is that the man ___ car was stolen?", "answer": "whose", "explain_es": "Posesión dentro de una cláusula relativa: whose." },
-          { "type": "gap", "q": "Are we ___ to take photos in the museum?", "answer": "allowed", "explain_es": "Be allowed to + verbo = tener permiso." },
-          { "type": "gap", "q": "I'm not sure why it doesn't work. It ___ be the cable.", "answer": "might", "accept": ["may", "could"], "explain_es": "Posibilidad abierta: might, may o could." },
-          { "type": "error", "q": "Find and correct the mistake: “I'm very boring in this class.”", "answer": "I'm very bored in this class.", "accept": ["I am very bored in this class.", "I'm very bored in this class", "I am very bored in this class"], "explain_es": "Si describes cómo te sientes, usas -ed: bored." },
-          { "type": "error", "q": "Find and correct the mistake: “That's the book who I told you about.”", "answer": "That's the book which I told you about.", "accept": ["That's the book that I told you about.", "That's the book I told you about.", "That is the book which I told you about.", "That is the book that I told you about.", "That is the book I told you about."], "explain_es": "Para cosas se usa which o that, nunca who." },
-          { "type": "order", "q": "Put the words in order: must / she / tired / be / very", "answer": "She must be very tired.", "accept": ["She must be very tired"], "explain_es": "Sujeto + must + be + adjetivo." },
-          { "type": "transform", "q": "Join the sentences with “who”: I have a friend. She speaks four languages. → I have a friend ...", "answer": "I have a friend who speaks four languages.", "accept": ["I have a friend who speaks four languages", "I have a friend that speaks four languages.", "I have a friend that speaks four languages"], "explain_es": "Who sustituye al sujeto she: a friend who speaks four languages." }
+          {
+            "type": "mc",
+            "q": "The lecture was ___, so everyone looked bored.",
+            "options": [
+              "bored",
+              "boring",
+              "bore",
+              "borer"
+            ],
+            "answer": 1,
+            "explain_es": "La cosa que causa el sentimiento lleva -ing: boring."
+          },
+          {
+            "type": "mc",
+            "q": "That's the engineer ___ designed the system.",
+            "options": [
+              "which",
+              "where",
+              "who",
+              "whose"
+            ],
+            "answer": 2,
+            "explain_es": "Para personas usamos who (o that)."
+          },
+          {
+            "type": "mc",
+            "q": "The client ___ order was lost called again.",
+            "options": [
+              "who's",
+              "who",
+              "which",
+              "whose"
+            ],
+            "answer": 3,
+            "explain_es": "Posesión: whose order. «Who's» es «who is»."
+          },
+          {
+            "type": "mc",
+            "q": "She isn't answering her phone. She ___ be in a meeting.",
+            "options": [
+              "must",
+              "can't",
+              "mustn't",
+              "doesn't have to"
+            ],
+            "answer": 0,
+            "explain_es": "Deducción segura a partir de la evidencia: must be."
+          },
+          {
+            "type": "mc",
+            "q": "That ___ be Ana. She's in Lima this week.",
+            "options": [
+              "mustn't",
+              "can't",
+              "has to",
+              "isn't"
+            ],
+            "answer": 1,
+            "explain_es": "La deducción negativa segura usa can't, no mustn't."
+          },
+          {
+            "type": "mc",
+            "q": "You ___ pay now. You can do it online later.",
+            "options": [
+              "mustn't",
+              "can't",
+              "don't have to",
+              "aren't allow"
+            ],
+            "answer": 2,
+            "explain_es": "No es obligatorio ahora: don't have to."
+          },
+          {
+            "type": "gap",
+            "q": "I'm very ___ in photography. (interest)",
+            "answer": "interested",
+            "explain_es": "La persona siente el interés: interested in."
+          },
+          {
+            "type": "gap",
+            "q": "Is that the man ___ car was stolen?",
+            "answer": "whose",
+            "explain_es": "Posesión dentro de una cláusula relativa: whose."
+          },
+          {
+            "type": "gap",
+            "q": "Are we ___ to take photos in the museum?",
+            "answer": "allowed",
+            "explain_es": "Be allowed to + verbo = tener permiso."
+          },
+          {
+            "type": "gap",
+            "q": "I'm not sure why it doesn't work. It ___ be the cable.",
+            "answer": "might",
+            "accept": [
+              "may",
+              "could"
+            ],
+            "explain_es": "Posibilidad abierta: might, may o could."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “I'm very boring in this class.”",
+            "answer": "I'm very bored in this class.",
+            "accept": [
+              "I am very bored in this class.",
+              "I'm very bored in this class",
+              "I am very bored in this class"
+            ],
+            "explain_es": "Si describes cómo te sientes, usas -ed: bored."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “That's the book who I told you about.”",
+            "answer": "That's the book which I told you about.",
+            "accept": [
+              "That's the book that I told you about.",
+              "That's the book I told you about.",
+              "That is the book which I told you about.",
+              "That is the book that I told you about.",
+              "That is the book I told you about."
+            ],
+            "explain_es": "Para cosas se usa which o that, nunca who."
+          },
+          {
+            "type": "order",
+            "q": "Put the words in order: must / she / tired / be / very",
+            "answer": "She must be very tired.",
+            "accept": [
+              "She must be very tired"
+            ],
+            "explain_es": "Sujeto + must + be + adjetivo."
+          },
+          {
+            "type": "transform",
+            "q": "Join the sentences with “who”: I have a friend. She speaks four languages. → I have a friend ...",
+            "answer": "I have a friend who speaks four languages.",
+            "accept": [
+              "I have a friend who speaks four languages",
+              "I have a friend that speaks four languages.",
+              "I have a friend that speaks four languages"
+            ],
+            "explain_es": "Who sustituye al sujeto she: a friend who speaks four languages."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "mc", "image": "television", "q": "That programme was really ___. I loved it.", "options": ["fascinated", "fascinating", "fascinate", "fascination"], "answer": 1, "explain_es": "El programa causa el interés: fascinating." },
-          { "type": "mc", "image": "key", "q": "The door is ___. I can't open it without the key.", "options": ["reliable", "impressive", "strictly", "locked"], "answer": 3, "explain_es": "Locked = cerrado con llave; un participio usado como adjetivo." },
-          { "type": "mc", "image": "car", "q": "My old car isn't ___ any more. It breaks down all the time.", "options": ["reliable", "impressive", "annoyed", "certain"], "answer": 0, "explain_es": "Reliable = confiable, que funciona bien." },
-          { "type": "mc", "q": "I'm not ___ about the time. Maybe the film starts at six.", "options": ["strictly", "annoying", "certain", "obligatory"], "answer": 2, "explain_es": "Certain = seguro; «I'm not certain» = no estoy seguro." },
-          { "type": "mc", "q": "It's ___ that he'll agree. He has already said no twice.", "options": ["probably", "unlikely", "certain", "strictly"], "answer": 1, "explain_es": "Unlikely = poco probable." },
-          { "type": "mc", "q": "Smoking is ___ prohibited in this building.", "options": ["strictly", "gradually", "lately", "eventually"], "answer": 0, "explain_es": "Strictly prohibited = terminantemente prohibido." },
-          { "type": "mc", "q": "She comes ___ as very confident in interviews.", "options": ["up", "down", "into", "across"], "answer": 3, "explain_es": "Come across as = dar la impresión de ser." },
-          { "type": "gap", "q": "I can't ___ out why the printer doesn't work. (find the answer)", "answer": "figure", "explain_es": "Figure out = descubrir, resolver." },
-          { "type": "gap", "q": "Who is in ___ of the project? (responsible for)", "answer": "charge", "explain_es": "In charge of = a cargo de." },
-          { "type": "gap", "q": "Don't a_____ that he knows. Ask him first. (accept something without checking)", "answer": "assume", "explain_es": "Assume = dar algo por cierto sin comprobarlo." },
-          { "type": "gap", "q": "There's no ___ that he took the money. (facts that show something is true)", "answer": "evidence", "explain_es": "Evidence = pruebas; es incontable." },
-          { "type": "mc", "q": "Which word is NOT about rules?", "options": ["allowed", "forbidden", "obligation", "annoying"], "answer": 3, "explain_es": "Allowed, forbidden y obligation hablan de reglas; annoying describe algo molesto." }
+          {
+            "type": "mc",
+            "image": "television",
+            "q": "That programme was really ___. I loved it.",
+            "options": [
+              "fascinated",
+              "fascinating",
+              "fascinate",
+              "fascination"
+            ],
+            "answer": 1,
+            "explain_es": "El programa causa el interés: fascinating."
+          },
+          {
+            "type": "mc",
+            "image": "key",
+            "q": "The door is ___. I can't open it without the key.",
+            "options": [
+              "reliable",
+              "impressive",
+              "strictly",
+              "locked"
+            ],
+            "answer": 3,
+            "explain_es": "Locked = cerrado con llave; un participio usado como adjetivo."
+          },
+          {
+            "type": "mc",
+            "image": "car",
+            "q": "My old car isn't ___ any more. It breaks down all the time.",
+            "options": [
+              "reliable",
+              "impressive",
+              "annoyed",
+              "certain"
+            ],
+            "answer": 0,
+            "explain_es": "Reliable = confiable, que funciona bien."
+          },
+          {
+            "type": "mc",
+            "q": "I'm not ___ about the time. Maybe the film starts at six.",
+            "options": [
+              "strictly",
+              "annoying",
+              "certain",
+              "obligatory"
+            ],
+            "answer": 2,
+            "explain_es": "Certain = seguro; «I'm not certain» = no estoy seguro."
+          },
+          {
+            "type": "mc",
+            "q": "It's ___ that he'll agree. He has already said no twice.",
+            "options": [
+              "probably",
+              "unlikely",
+              "certain",
+              "strictly"
+            ],
+            "answer": 1,
+            "explain_es": "Unlikely = poco probable."
+          },
+          {
+            "type": "mc",
+            "q": "Smoking is ___ prohibited in this building.",
+            "options": [
+              "strictly",
+              "gradually",
+              "lately",
+              "eventually"
+            ],
+            "answer": 0,
+            "explain_es": "Strictly prohibited = terminantemente prohibido."
+          },
+          {
+            "type": "mc",
+            "q": "She comes ___ as very confident in interviews.",
+            "options": [
+              "up",
+              "down",
+              "into",
+              "across"
+            ],
+            "answer": 3,
+            "explain_es": "Come across as = dar la impresión de ser."
+          },
+          {
+            "type": "gap",
+            "q": "I can't ___ out why the printer doesn't work. (find the answer)",
+            "answer": "figure",
+            "explain_es": "Figure out = descubrir, resolver."
+          },
+          {
+            "type": "gap",
+            "q": "Who is in ___ of the project? (responsible for)",
+            "answer": "charge",
+            "explain_es": "In charge of = a cargo de."
+          },
+          {
+            "type": "gap",
+            "q": "Don't a_____ that he knows. Ask him first. (accept something without checking)",
+            "answer": "assume",
+            "explain_es": "Assume = dar algo por cierto sin comprobarlo."
+          },
+          {
+            "type": "gap",
+            "q": "There's no ___ that he took the money. (facts that show something is true)",
+            "answer": "evidence",
+            "explain_es": "Evidence = pruebas; es incontable."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT about rules?",
+            "options": [
+              "allowed",
+              "forbidden",
+              "obligation",
+              "annoying"
+            ],
+            "answer": 3,
+            "explain_es": "Allowed, forbidden y obligation hablan de reglas; annoying describe algo molesto."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
@@ -219,7 +1001,11 @@
         "prompt": "Your friend Sam is going to study at your school. Write an email to Sam. Say: 1) one rule at your school (something you have to do or mustn't do); 2) a teacher or student who helps everybody (use who or whose); 3) an interesting or boring class, and how you feel about it.",
         "prompt_es": "Tu amigo Sam va a estudiar en tu colegio. Escríbele un correo: 1) una regla de tu colegio (algo que tienes que hacer o que no debes hacer); 2) un profesor o estudiante que ayuda a todos (usa who o whose); 3) una clase interesante o aburrida y cómo te sientes.",
         "genre_es": "Correo informal",
-        "contentPoints": ["one school rule (have to / mustn't)", "a person who helps everybody (who / whose)", "an interesting or boring class and how you feel"],
+        "contentPoints": [
+          "one school rule (have to / mustn't)",
+          "a person who helps everybody (who / whose)",
+          "an interesting or boring class and how you feel"
+        ],
         "minWords": 35,
         "maxWords": 60,
         "criteria": [
@@ -233,64 +1019,160 @@
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 75,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 75,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
         "questions": [
-          { "text": "Who is the most interesting person you know? Why?", "seconds": 15 },
-          { "text": "What is the most boring thing you do? How do you feel?", "seconds": 15 },
-          { "text": "Tell me about a person who helps you.", "seconds": 15 },
-          { "text": "What do you have to do at home every day?", "seconds": 15 },
-          { "text": "What mustn't students do at your school?", "seconds": 15 }
+          {
+            "text": "Who is the most interesting person you know? Why?",
+            "seconds": 15
+          },
+          {
+            "text": "What is the most boring thing you do? How do you feel?",
+            "seconds": 15
+          },
+          {
+            "text": "Tell me about a person who helps you.",
+            "seconds": 15
+          },
+          {
+            "text": "What do you have to do at home every day?",
+            "seconds": 15
+          },
+          {
+            "text": "What mustn't students do at your school?",
+            "seconds": 15
+          }
         ],
-        "tips": ["He / She is … He / She is a person who …", "I'm bored when …", "I have to … / I mustn't …"]
+        "tips": [
+          "He / She is … He / She is a person who …",
+          "I'm bored when …",
+          "I have to … / I mustn't …"
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 40,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "My neighbour is a woman who works at a hospital. Her job is tiring, but she is never bored. She must be very busy, because she comes home late. On Sundays she is allowed to rest, so she cooks for her family. It can't be easy, but she says it is the best day of the week."
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 20, "seconds": 45,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures. Say what you can see. Then say who the owner might be and what he or she must do.",
         "instructions_es": "Mira los dibujos. Di qué ves. Después di quién podría ser el dueño y qué debe hacer.",
-        "images": ["suitcase", "ticket"],
-        "prompts": ["What can you see in the pictures?", "Who might own these things? What must he or she do before the trip? What mustn't he or she forget?"],
-        "tips": ["I can see …", "It might be … / It must be …", "He has to … / He mustn't forget …"]
+        "images": [
+          "suitcase",
+          "ticket"
+        ],
+        "prompts": [
+          "What can you see in the pictures?",
+          "Who might own these things? What must he or she do before the trip? What mustn't he or she forget?"
+        ],
+        "tips": [
+          "I can see …",
+          "It might be … / It must be …",
+          "He has to … / He mustn't forget …"
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 40, "seconds": 60,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
         "title": "Part 4 · A person I find fascinating",
         "instructions": "Talk about a person you find fascinating. Use the pictures and the three points. You have 40 seconds to think.",
         "instructions_es": "Habla de una persona que te parece fascinante. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
         "topic": "A person I find fascinating",
-        "bullets": ["Who is the person? Use who or whose.", "Why is he or she fascinating? How do you feel when you listen to him or her?", "What does he or she have to do every day?"],
-        "images": ["singer", "teacher"],
-        "tips": ["He / She is a person who …", "He / She is fascinating because … I'm interested in …", "He / She has to … every day."]
+        "bullets": [
+          "Who is the person? Use who or whose.",
+          "Why is he or she fascinating? How do you feel when you listen to him or her?",
+          "What does he or she have to do every day?"
+        ],
+        "images": [
+          "singer",
+          "teacher"
+        ],
+        "tips": [
+          "He / She is a person who …",
+          "He / She is fascinating because … I'm interested in …",
+          "He / She has to … every day."
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 90,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
         "title": "Part 5 · At the sports centre",
         "instructions": "You are at the reception of a sports centre. The receptionist talks to you. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Estás en la recepción de un centro deportivo. La recepcionista te habla. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Sports centre reception. The examiner is the receptionist.",
         "turns": [
-          { "say": "Hello! Can I help you?", "kind": "answer", "seconds": 15, "expect": "I'd like to join the sports centre. / I want to use the pool." },
-          { "kind": "ask", "cue": "pool / open / time", "expect": "What time does the pool open?", "reply": "It opens at seven o'clock.", "seconds": 15 },
-          { "say": "You have to show your card at the door. Do you have one?", "kind": "answer", "seconds": 15, "expect": "No, I don't. / Yes, I do." },
-          { "kind": "ask", "cue": "children / allowed / pool", "expect": "Are children allowed in the pool?", "reply": "Yes, but they have to be with an adult.", "seconds": 15 },
-          { "say": "Our teacher, who is very good, gives classes on Monday. Are you interested?", "kind": "answer", "seconds": 15, "expect": "Yes, I'm interested in … / No, I'm not interested in …" },
-          { "kind": "ask", "cue": "phones / allowed / gym", "expect": "Are phones allowed in the gym?", "reply": "Yes, but you mustn't take photos.", "seconds": 15 }
+          {
+            "say": "Hello! Can I help you?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "I'd like to join the sports centre. / I want to use the pool."
+          },
+          {
+            "kind": "ask",
+            "cue": "pool / open / time",
+            "expect": "What time does the pool open?",
+            "reply": "It opens at seven o'clock.",
+            "seconds": 15
+          },
+          {
+            "say": "You have to show your card at the door. Do you have one?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "No, I don't. / Yes, I do."
+          },
+          {
+            "kind": "ask",
+            "cue": "children / allowed / pool",
+            "expect": "Are children allowed in the pool?",
+            "reply": "Yes, but they have to be with an adult.",
+            "seconds": 15
+          },
+          {
+            "say": "Our teacher, who is very good, gives classes on Monday. Are you interested?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "Yes, I'm interested in … / No, I'm not interested in …"
+          },
+          {
+            "kind": "ask",
+            "cue": "phones / allowed / gym",
+            "expect": "Are phones allowed in the gym?",
+            "reply": "Yes, but you mustn't take photos.",
+            "seconds": 15
+          }
         ],
-        "tips": ["Are … allowed …?", "What time does …?", "I'm interested in …"]
+        "tips": [
+          "Are … allowed …?",
+          "What time does …?",
+          "I'm interested in …"
+        ]
       }
     ]
   }

@@ -4,216 +4,994 @@
   "level": "A2",
   "kind": "checkpoint",
   "n": 6,
-  "units": [11, 12],
-  "covers": [11, 12],
+  "units": [
+    11,
+    12
+  ],
+  "covers": [
+    11,
+    12
+  ],
   "after": 12,
   "classes": "50–51",
   "title": "Checkpoint exam 6 · Units 11–12",
   "intro_es": "Evalúa las unidades 11 y 12: la voz pasiva en pasado (was built by) y en presente (is grown), el pasado continuo frente al pasado simple (I was cooking when the phone rang) y el presente perfecto continuo con for y since. Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una historia corta y 5 partes de speaking (30 % de la nota).",
   "minutes": 75,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "us" }, { "name": "Sam", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "That's a beautiful picture, Sam. Did you paint it?" }, { "s": 1, "text": "No, it was painted by my grandmother. She was a teacher, but she loved painting." }] },
-          { "speakers": [{ "name": "Tom", "voice": "male", "accent": "uk" }, { "name": "Eva", "voice": "female", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "This coffee is delicious, Eva. Where is it from?" }, { "s": 1, "text": "It's grown in Huila, and it's roasted here in the shop every morning." }] },
-          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Luis", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Why were you late this morning, Luis?" }, { "s": 1, "text": "I was waiting for the bus when it started to rain, and then the bus didn't come." }] },
-          { "speakers": [{ "name": "Kim", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "You look tired, Dan." }, { "s": 1, "text": "I am. I've been studying since six o'clock this morning, and it's only two now." }] },
-          { "speakers": [{ "name": "Paul", "voice": "male", "accent": "us" }, { "name": "Rosa", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Can I take my dog to the museum, Rosa?" }, { "s": 1, "text": "I'm afraid not. Pets aren't allowed in the museum, but they are allowed in the garden." }] }
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "That's a beautiful picture, Sam. Did you paint it?"
+              },
+              {
+                "s": 1,
+                "text": "No, it was painted by my grandmother. She was a teacher, but she loved painting."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "This coffee is delicious, Eva. Where is it from?"
+              },
+              {
+                "s": 1,
+                "text": "It's grown in Huila, and it's roasted here in the shop every morning."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Why were you late this morning, Luis?"
+              },
+              {
+                "s": 1,
+                "text": "I was waiting for the bus when it started to rain, and then the bus didn't come."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "You look tired, Dan."
+              },
+              {
+                "s": 1,
+                "text": "I am. I've been studying since six o'clock this morning, and it's only two now."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Paul",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Can I take my dog to the museum, Rosa?"
+              },
+              {
+                "s": 1,
+                "text": "I'm afraid not. Pets aren't allowed in the museum, but they are allowed in the garden."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "Who painted the picture?", "options": ["Sam.", "His grandmother.", "A famous artist."], "answer": 1, "explain_es": "«It was painted by my grandmother»: el agente va con by." },
-          { "type": "mc", "clip": 1, "q": "Where is the coffee grown?", "options": ["In Huila.", "In the shop.", "In a factory."], "answer": 0, "explain_es": "«It's grown in Huila». En la tienda solo se tuesta (roasted)." },
-          { "type": "mc", "clip": 2, "q": "What was Luis doing when it started to rain?", "options": ["Having breakfast.", "Walking to school.", "Waiting for the bus."], "answer": 2, "explain_es": "«I was waiting for the bus when it started to rain»." },
-          { "type": "mc", "clip": 3, "q": "When did Dan start studying?", "options": ["At two o'clock.", "At six o'clock.", "At ten o'clock."], "answer": 1, "explain_es": "«Since six o'clock this morning». Las dos son la hora actual." },
-          { "type": "mc", "clip": 4, "q": "Where are pets allowed?", "options": ["In the garden.", "In the museum.", "In the shop."], "answer": 0, "explain_es": "«Pets aren't allowed in the museum, but they are allowed in the garden»." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "Who painted the picture?",
+            "options": [
+              "Sam.",
+              "His grandmother.",
+              "A famous artist."
+            ],
+            "answer": 1,
+            "explain_es": "«It was painted by my grandmother»: el agente va con by."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "Where is the coffee grown?",
+            "options": [
+              "In Huila.",
+              "In the shop.",
+              "In a factory."
+            ],
+            "answer": 0,
+            "explain_es": "«It's grown in Huila». En la tienda solo se tuesta (roasted)."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What was Luis doing when it started to rain?",
+            "options": [
+              "Having breakfast.",
+              "Walking to school.",
+              "Waiting for the bus."
+            ],
+            "answer": 2,
+            "explain_es": "«I was waiting for the bus when it started to rain»."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "When did Dan start studying?",
+            "options": [
+              "At two o'clock.",
+              "At six o'clock.",
+              "At ten o'clock."
+            ],
+            "answer": 1,
+            "explain_es": "«Since six o'clock this morning». Las dos son la hora actual."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Where are pets allowed?",
+            "options": [
+              "In the garden.",
+              "In the museum.",
+              "In the shop."
+            ],
+            "answer": 0,
+            "explain_es": "«Pets aren't allowed in the museum, but they are allowed in the garden»."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the notes",
         "instructions": "You will hear a guide at a chocolate factory. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a una guía en una fábrica de chocolate. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "A factory tour",
-            "speakers": [{ "name": "Guide", "voice": "female", "accent": "us" }, { "name": "Visitor", "voice": "male", "accent": "uk" }],
+          {
+            "title": "A factory tour",
+            "speakers": [
+              {
+                "name": "Guide",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Visitor",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Welcome to Dulce Cacao, everyone. Our factory was built in nineteen fifty-two." },
-              { "s": 1, "text": "Where does the cacao come from?" },
-              { "s": 0, "text": "It's grown in Santander, and it's delivered here every week. First, the beans are washed. Then they are dried for three days." },
-              { "s": 1, "text": "Is the chocolate made by machines?" },
-              { "s": 0, "text": "Mostly, yes. But the boxes are made by hand. And please remember, photos aren't allowed in the packing room." },
-              { "s": 1, "text": "No problem. Can we taste the chocolate?" },
-              { "s": 0, "text": "Of course! At the end of the tour." }
-            ] }
+              {
+                "s": 0,
+                "text": "Welcome to Dulce Cacao, everyone. Our factory was built in nineteen fifty-two."
+              },
+              {
+                "s": 1,
+                "text": "Where does the cacao come from?"
+              },
+              {
+                "s": 0,
+                "text": "It's grown in Santander, and it's delivered here every week. First, the beans are washed. Then they are dried for three days."
+              },
+              {
+                "s": 1,
+                "text": "Is the chocolate made by machines?"
+              },
+              {
+                "s": 0,
+                "text": "Mostly, yes. But the boxes are made by hand. And please remember, photos aren't allowed in the packing room."
+              },
+              {
+                "s": 1,
+                "text": "No problem. Can we taste the chocolate?"
+              },
+              {
+                "s": 0,
+                "text": "Of course! At the end of the tour."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "The factory was built in: ___", "answer": "1952", "accept": ["nineteen fifty-two", "nineteen fifty two"], "explain_es": "«Built in nineteen fifty-two» = 1952." },
-          { "type": "gap", "q": "The cacao is grown in ___.", "answer": "Santander", "accept": ["santander"], "explain_es": "«It's grown in Santander»." },
-          { "type": "gap", "q": "The beans are dried for ___ days.", "answer": "3", "accept": ["three"], "explain_es": "«Then they are dried for three days»." },
-          { "type": "gap", "q": "The boxes are made by ___.", "answer": "hand", "explain_es": "«The boxes are made by hand»." },
-          { "type": "gap", "q": "You can't take ___ in the packing room.", "answer": "photos", "accept": ["photo", "photographs", "pictures"], "explain_es": "«Photos aren't allowed in the packing room»." }
+          {
+            "type": "gap",
+            "q": "The factory was built in: ___",
+            "answer": "1952",
+            "accept": [
+              "nineteen fifty-two",
+              "nineteen fifty two"
+            ],
+            "explain_es": "«Built in nineteen fifty-two» = 1952."
+          },
+          {
+            "type": "gap",
+            "q": "The cacao is grown in ___.",
+            "answer": "Santander",
+            "accept": [
+              "santander"
+            ],
+            "explain_es": "«It's grown in Santander»."
+          },
+          {
+            "type": "gap",
+            "q": "The beans are dried for ___ days.",
+            "answer": "3",
+            "accept": [
+              "three"
+            ],
+            "explain_es": "«Then they are dried for three days»."
+          },
+          {
+            "type": "gap",
+            "q": "The boxes are made by ___.",
+            "answer": "hand",
+            "explain_es": "«The boxes are made by hand»."
+          },
+          {
+            "type": "gap",
+            "q": "You can't take ___ in the packing room.",
+            "answer": "photos",
+            "accept": [
+              "photo",
+              "photographs",
+              "pictures"
+            ],
+            "explain_es": "«Photos aren't allowed in the packing room»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Jorge and Marta",
         "instructions": "You will hear two friends talking about a school project. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos amigos hablando de un proyecto escolar. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "A lost file",
-            "speakers": [{ "name": "Jorge", "voice": "male", "accent": "uk" }, { "name": "Marta", "voice": "female", "accent": "us" }],
+          {
+            "title": "A lost file",
+            "speakers": [
+              {
+                "name": "Jorge",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Marta",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Marta, you look exhausted. What's wrong?" },
-              { "s": 1, "text": "I've been working on my school project since Monday, and it still isn't finished." },
-              { "s": 0, "text": "Poor you. Did you finish the report yesterday?" },
-              { "s": 1, "text": "Almost. I was writing the last page when the computer suddenly turned off. I lost everything." },
-              { "s": 0, "text": "Oh no! Wasn't the file saved?" },
-              { "s": 1, "text": "No, it wasn't. I always forget to save it." },
-              { "s": 0, "text": "That's terrible. Have you been using the old laptop?" },
-              { "s": 1, "text": "Yes. It was bought five years ago, and it's very slow. My father says he's ordered a new one. It arrives next week." },
-              { "s": 0, "text": "Good. In the meantime you can use mine. I've been studying at the library all week, so I don't need it at home." },
-              { "s": 1, "text": "Thanks, Jorge! You're a hero." }
-            ] }
+              {
+                "s": 0,
+                "text": "Marta, you look exhausted. What's wrong?"
+              },
+              {
+                "s": 1,
+                "text": "I've been working on my school project since Monday, and it still isn't finished."
+              },
+              {
+                "s": 0,
+                "text": "Poor you. Did you finish the report yesterday?"
+              },
+              {
+                "s": 1,
+                "text": "Almost. I was writing the last page when the computer suddenly turned off. I lost everything."
+              },
+              {
+                "s": 0,
+                "text": "Oh no! Wasn't the file saved?"
+              },
+              {
+                "s": 1,
+                "text": "No, it wasn't. I always forget to save it."
+              },
+              {
+                "s": 0,
+                "text": "That's terrible. Have you been using the old laptop?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. It was bought five years ago, and it's very slow. My father says he's ordered a new one. It arrives next week."
+              },
+              {
+                "s": 0,
+                "text": "Good. In the meantime you can use mine. I've been studying at the library all week, so I don't need it at home."
+              },
+              {
+                "s": 1,
+                "text": "Thanks, Jorge! You're a hero."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "How long has Marta been working on the project?", "options": ["Since last month.", "Since Friday.", "Since Monday."], "answer": 2, "explain_es": "«I've been working on my school project since Monday»." },
-          { "type": "mc", "q": "What was Marta doing when the computer turned off?", "options": ["Saving the file.", "Writing the last page.", "Sending an email."], "answer": 1, "explain_es": "«I was writing the last page when the computer suddenly turned off»." },
-          { "type": "tf", "q": "The file was saved.", "answer": "F", "explain_es": "Falso. Jorge pregunta «Wasn't the file saved?» y ella responde «No, it wasn't»." },
-          { "type": "tf", "q": "Marta's new laptop arrives next week.", "answer": "T", "explain_es": "Verdadero. «He's ordered a new one. It arrives next week»." },
-          { "type": "mc", "q": "Where has Jorge been studying all week?", "options": ["At the library.", "At home.", "At school."], "answer": 0, "explain_es": "«I've been studying at the library all week»." }
+          {
+            "type": "mc",
+            "q": "How long has Marta been working on the project?",
+            "options": [
+              "Since last month.",
+              "Since Friday.",
+              "Since Monday."
+            ],
+            "answer": 2,
+            "explain_es": "«I've been working on my school project since Monday»."
+          },
+          {
+            "type": "mc",
+            "q": "What was Marta doing when the computer turned off?",
+            "options": [
+              "Saving the file.",
+              "Writing the last page.",
+              "Sending an email."
+            ],
+            "answer": 1,
+            "explain_es": "«I was writing the last page when the computer suddenly turned off»."
+          },
+          {
+            "type": "tf",
+            "q": "The file was saved.",
+            "answer": "F",
+            "explain_es": "Falso. Jorge pregunta «Wasn't the file saved?» y ella responde «No, it wasn't»."
+          },
+          {
+            "type": "tf",
+            "q": "Marta's new laptop arrives next week.",
+            "answer": "T",
+            "explain_es": "Verdadero. «He's ordered a new one. It arrives next week»."
+          },
+          {
+            "type": "mc",
+            "q": "Where has Jorge been studying all week?",
+            "options": [
+              "At the library.",
+              "At home.",
+              "At school."
+            ],
+            "answer": 0,
+            "explain_es": "«I've been studying at the library all week»."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "VISITORS: Photos are allowed, but flash is not allowed.", "style": "sign" }, "q": "What does the sign say?", "options": ["You can't take photos.", "You must use flash.", "You can take photos without flash."], "answer": 2, "explain_es": "Las fotos están permitidas, el flash no." },
-          { "type": "mc", "notice": { "text": "Hi Lola, I was waiting for you at the station when the train arrived, so I took it. I'm at the café now. Carlos", "style": "message" }, "q": "Where is Carlos now?", "options": ["At the café.", "At the station.", "On the train."], "answer": 0, "explain_es": "«I'm at the café now». El resto es lo que ocurrió antes." },
-          { "type": "mc", "notice": { "text": "FACTORY SHOP: All our bread is baked every morning by local bakers.", "style": "label" }, "q": "Who bakes the bread?", "options": ["Local bakers.", "Visitors.", "A big company."], "answer": 0, "explain_es": "«Is baked … by local bakers»: el agente de la pasiva." },
-          { "type": "mc", "notice": { "text": "Mum, I've been waiting for the plumber since nine, but he hasn't come yet. Call me. Ana", "style": "message" }, "q": "What is the problem?", "options": ["Ana is ill.", "The plumber is at home.", "The plumber hasn't arrived."], "answer": 2, "explain_es": "«He hasn't come yet» = todavía no ha llegado." },
-          { "type": "mc", "notice": { "text": "CLOSED: The bridge was damaged by the storm. Please use the road to the north.", "style": "sign" }, "q": "Why is the bridge closed?", "options": ["It was built yesterday.", "A storm damaged it.", "It is too old."], "answer": 1, "explain_es": "«Was damaged by the storm» = la tormenta lo dañó." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "VISITORS: Photos are allowed, but flash is not allowed.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "You can't take photos.",
+              "You must use flash.",
+              "You can take photos without flash."
+            ],
+            "answer": 2,
+            "explain_es": "Las fotos están permitidas, el flash no."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Lola, I was waiting for you at the station when the train arrived, so I took it. I'm at the café now. Carlos",
+              "style": "message"
+            },
+            "q": "Where is Carlos now?",
+            "options": [
+              "At the café.",
+              "At the station.",
+              "On the train."
+            ],
+            "answer": 0,
+            "explain_es": "«I'm at the café now». El resto es lo que ocurrió antes."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "FACTORY SHOP: All our bread is baked every morning by local bakers.",
+              "style": "label"
+            },
+            "q": "Who bakes the bread?",
+            "options": [
+              "Local bakers.",
+              "Visitors.",
+              "A big company."
+            ],
+            "answer": 0,
+            "explain_es": "«Is baked … by local bakers»: el agente de la pasiva."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Mum, I've been waiting for the plumber since nine, but he hasn't come yet. Call me. Ana",
+              "style": "message"
+            },
+            "q": "What is the problem?",
+            "options": [
+              "Ana is ill.",
+              "The plumber is at home.",
+              "The plumber hasn't arrived."
+            ],
+            "answer": 2,
+            "explain_es": "«He hasn't come yet» = todavía no ha llegado."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CLOSED: The bridge was damaged by the storm. Please use the road to the north.",
+              "style": "sign"
+            },
+            "q": "Why is the bridge closed?",
+            "options": [
+              "It was built yesterday.",
+              "A storm damaged it.",
+              "It is too old."
+            ],
+            "answer": 1,
+            "explain_es": "«Was damaged by the storm» = la tormenta lo dañó."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the email",
         "instructions": "Read the email. Choose the correct word for each gap.",
         "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "An email from Elena", "genre": "email",
+          "title": "An email from Elena",
+          "genre": "email",
           "paragraphs": [
             "Hi Paula,",
             "Last Saturday I (1) ___ to the old castle near Cartagena. It (2) ___ in 1600, and today it (3) ___ by thousands of visitors every year. While I (4) ___ around the museum, I met an old friend. Photos (5) ___ allowed inside, so I took pictures outside only. Since then I (6) ___ about the trip all the time. You must come with me next time!",
             "Elena"
           ],
-          "glossary": [["castle", "castillo"], ["thousands", "miles"], ["museum", "museo"], ["outside", "afuera"]]
+          "glossary": [
+            [
+              "castle",
+              "castillo"
+            ],
+            [
+              "thousands",
+              "miles"
+            ],
+            [
+              "museum",
+              "museo"
+            ],
+            [
+              "outside",
+              "afuera"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["go", "have gone", "went"], "answer": 2, "explain_es": "«Last Saturday» es un tiempo terminado: pasado simple." },
-          { "type": "mc", "q": "(2)", "options": ["was built", "built", "is built"], "answer": 0, "explain_es": "Pasiva en pasado con una fecha: was built in 1600." },
-          { "type": "mc", "q": "(3)", "options": ["visits", "is visited", "was visited"], "answer": 1, "explain_es": "Hecho general en el presente: is visited by thousands of visitors." },
-          { "type": "mc", "q": "(4)", "options": ["walked", "have been walking", "was walking"], "answer": 2, "explain_es": "Acción de fondo interrumpida por met: past continuous." },
-          { "type": "mc", "q": "(5)", "options": ["aren't", "don't", "isn't"], "answer": 0, "explain_es": "Photos es plural: aren't allowed." },
-          { "type": "mc", "q": "(6)", "options": ["was thinking", "have been thinking", "think"], "answer": 1, "explain_es": "«Since then» pide el presente perfecto continuo." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "go",
+              "have gone",
+              "went"
+            ],
+            "answer": 2,
+            "explain_es": "«Last Saturday» es un tiempo terminado: pasado simple."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "was built",
+              "built",
+              "is built"
+            ],
+            "answer": 0,
+            "explain_es": "Pasiva en pasado con una fecha: was built in 1600."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "visits",
+              "is visited",
+              "was visited"
+            ],
+            "answer": 1,
+            "explain_es": "Hecho general en el presente: is visited by thousands of visitors."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "walk",
+              "have been walking",
+              "was walking"
+            ],
+            "answer": 2,
+            "explain_es": "Acción de fondo interrumpida por met: past continuous."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "aren't",
+              "don't",
+              "isn't"
+            ],
+            "answer": 0,
+            "explain_es": "Photos es plural: aren't allowed."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "was thinking",
+              "have been thinking",
+              "think"
+            ],
+            "answer": 1,
+            "explain_es": "«Since then» pide el presente perfecto continuo."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · A new life for an old station",
         "instructions": "Read the article. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee el artículo. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "A new life for an old station", "genre": "article",
+          "title": "A new life for an old station",
+          "genre": "article",
           "paragraphs": [
             "The old train station in Zipaquirá was built in 1920. Coffee was carried from there to the coast by train. In 1985, the line was closed, and the station was left empty for many years.",
             "Last year, a group of students started to repair it. “We were walking past the station one day when we saw a broken window,” says Camila, “and we decided to do something.” Since then, they have been working there every Saturday.",
             "Today the station is used as a community centre. Books are lent to children, and music classes are given on Tuesdays. Mobile phones aren't allowed in the reading room. The students have been collecting money for a new roof, and many neighbours have been helping them.",
             "Camila says, “I've been learning so much. I was a shy girl before, but now I talk to everyone!”"
           ],
-          "glossary": [["repair", "reparar"], ["lent", "prestados"], ["roof", "techo"], ["empty", "vacío"], ["shy", "tímida"]]
+          "glossary": [
+            [
+              "repair",
+              "reparar"
+            ],
+            [
+              "lent",
+              "prestados"
+            ],
+            [
+              "roof",
+              "techo"
+            ],
+            [
+              "empty",
+              "vacío"
+            ],
+            [
+              "shy",
+              "tímida"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "When was the station built?", "options": ["In 1985.", "In 1920.", "Last year."], "answer": 1, "explain_es": "«The old train station … was built in 1920»." },
-          { "type": "tf", "q": "Trains still carry coffee from the station today.", "answer": "F", "explain_es": "Falso. En 1985 la línea fue cerrada (the line was closed)." },
-          { "type": "mc", "q": "What were the students doing when they saw the broken window?", "options": ["Playing music.", "Repairing the roof.", "Walking past the station."], "answer": 2, "explain_es": "«We were walking past the station one day when we saw a broken window»." },
-          { "type": "tf", "q": "The students have been working at the station since last year.", "answer": "T", "explain_es": "Verdadero. Empezaron el año pasado y desde entonces trabajan allí los sábados." },
-          { "type": "mc", "q": "What isn't allowed in the reading room?", "options": ["Mobile phones.", "Books.", "Children."], "answer": 0, "explain_es": "«Mobile phones aren't allowed in the reading room»." }
+          {
+            "type": "mc",
+            "q": "When was the station built?",
+            "options": [
+              "In 1985.",
+              "In 1920.",
+              "Last year."
+            ],
+            "answer": 1,
+            "explain_es": "«The old train station … was built in 1920»."
+          },
+          {
+            "type": "tf",
+            "q": "Trains still carry coffee from the station today.",
+            "answer": "F",
+            "explain_es": "Falso. En 1985 la línea fue cerrada (the line was closed)."
+          },
+          {
+            "type": "mc",
+            "q": "What were the students doing when they saw the broken window?",
+            "options": [
+              "Playing music.",
+              "Repairing the roof.",
+              "Walking past the station."
+            ],
+            "answer": 2,
+            "explain_es": "«We were walking past the station one day when we saw a broken window»."
+          },
+          {
+            "type": "tf",
+            "q": "The students have been working at the station since last year.",
+            "answer": "T",
+            "explain_es": "Verdadero. Empezaron el año pasado y desde entonces trabajan allí los sábados."
+          },
+          {
+            "type": "mc",
+            "q": "What isn't allowed in the reading room?",
+            "options": [
+              "Mobile phones.",
+              "Books.",
+              "Children."
+            ],
+            "answer": 0,
+            "explain_es": "«Mobile phones aren't allowed in the reading room»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 11 and 12.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 11 y 12.",
         "questions": [
-          { "type": "mc", "q": "The mural ___ by a local artist in 2019.", "options": ["painted", "was paint", "was painted", "is painted"], "answer": 2, "explain_es": "Pasiva en pasado: was + participio (painted); el agente va con by." },
-          { "type": "mc", "q": "Coffee ___ in this region.", "options": ["grows by", "is grown", "was growing", "grown"], "answer": 1, "explain_es": "Hecho general en pasiva: is + participio." },
-          { "type": "mc", "q": "Dogs ___ in the library.", "options": ["don't allow", "aren't allow", "not allowed", "aren't allowed"], "answer": 3, "explain_es": "Pasiva presente negativa: aren't + participio (allowed)." },
-          { "type": "mc", "q": "I ___ dinner when the lights went out.", "options": ["was cooking", "cooked", "have been cooking", "am cooking"], "answer": 0, "explain_es": "Acción de fondo en progreso: past continuous; la interrupción va en pasado simple." },
-          { "type": "mc", "q": "She has been working here ___ 2019.", "options": ["for", "since", "from", "during"], "answer": 1, "explain_es": "Since + punto de inicio (2019); for + duración." },
-          { "type": "mc", "q": "How long ___ you been waiting?", "options": ["did", "were", "have", "are"], "answer": 2, "explain_es": "Presente perfecto continuo: have + been + -ing." },
-          { "type": "gap", "q": "The letters ___ delivered every morning.", "answer": "are", "explain_es": "Pasiva presente con sujeto plural: are + participio." },
-          { "type": "gap", "q": "This photo ___ taken by my grandmother in 1975.", "answer": "was", "explain_es": "Pasiva en pasado con sujeto singular: was taken." },
-          { "type": "gap", "q": "She was reading when the phone ___. (ring)", "answer": "rang", "explain_es": "La acción corta que interrumpe va en pasado simple." },
-          { "type": "gap", "q": "I've been learning English ___ two years.", "answer": "for", "explain_es": "For + duración (two years)." },
-          { "type": "error", "q": "Find and correct the mistake: “The report was write by an intern.”", "answer": "The report was written by an intern.", "accept": ["The report was written by an intern"], "explain_es": "La pasiva necesita el participio pasado: written." },
-          { "type": "order", "q": "Put the words in order: was / the / by / bridge / built / engineer / an", "answer": "The bridge was built by an engineer.", "accept": ["The bridge was built by an engineer"], "explain_es": "Sujeto + was + participio + by + agente." },
-          { "type": "transform", "q": "Write the sentence in the passive: Someone stole my bike. → My bike ...", "answer": "My bike was stolen.", "accept": ["My bike was stolen", "My bike was stolen by someone.", "My bike was stolen by someone"], "explain_es": "Cuando no importa quién lo hizo, se omite el agente: was stolen." },
-          { "type": "error", "q": "Find and correct the mistake: “I've been waiting here since two hours.”", "answer": "I've been waiting here for two hours.", "accept": ["I have been waiting here for two hours.", "I've been waiting here for two hours", "I have been waiting here for two hours"], "explain_es": "Two hours es una duración, así que va con for, no con since." }
+          {
+            "type": "mc",
+            "q": "The mural ___ by a local artist in 2019.",
+            "options": [
+              "painted",
+              "was paint",
+              "was painted",
+              "is painted"
+            ],
+            "answer": 2,
+            "explain_es": "Pasiva en pasado: was + participio (painted); el agente va con by."
+          },
+          {
+            "type": "mc",
+            "q": "Coffee ___ in this region.",
+            "options": [
+              "grows by",
+              "is grown",
+              "was growing",
+              "grown"
+            ],
+            "answer": 1,
+            "explain_es": "Hecho general en pasiva: is + participio."
+          },
+          {
+            "type": "mc",
+            "q": "Dogs ___ in the library.",
+            "options": [
+              "don't allow",
+              "aren't allow",
+              "not allowed",
+              "aren't allowed"
+            ],
+            "answer": 3,
+            "explain_es": "Pasiva presente negativa: aren't + participio (allowed)."
+          },
+          {
+            "type": "mc",
+            "q": "I ___ dinner when the lights went out.",
+            "options": [
+              "was cooking",
+              "cooked",
+              "have been cooking",
+              "am cooking"
+            ],
+            "answer": 0,
+            "explain_es": "Acción de fondo en progreso: past continuous; la interrupción va en pasado simple."
+          },
+          {
+            "type": "mc",
+            "q": "She has been working here ___ 2019.",
+            "options": [
+              "for",
+              "since",
+              "from",
+              "during"
+            ],
+            "answer": 1,
+            "explain_es": "Since + punto de inicio (2019); for + duración."
+          },
+          {
+            "type": "mc",
+            "q": "How long ___ you been waiting?",
+            "options": [
+              "did",
+              "were",
+              "have",
+              "are"
+            ],
+            "answer": 2,
+            "explain_es": "Presente perfecto continuo: have + been + -ing."
+          },
+          {
+            "type": "gap",
+            "q": "The letters ___ delivered every morning.",
+            "answer": "are",
+            "explain_es": "Pasiva presente con sujeto plural: are + participio."
+          },
+          {
+            "type": "gap",
+            "q": "This photo ___ taken by my grandmother in 1975.",
+            "answer": "was",
+            "explain_es": "Pasiva en pasado con sujeto singular: was taken."
+          },
+          {
+            "type": "gap",
+            "q": "She was reading when the phone ___. (ring)",
+            "answer": "rang",
+            "explain_es": "La acción corta que interrumpe va en pasado simple."
+          },
+          {
+            "type": "gap",
+            "q": "I've been learning English ___ two years.",
+            "answer": "for",
+            "explain_es": "For + duración (two years)."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “The report was write by an intern.”",
+            "answer": "The report was written by an intern.",
+            "accept": [
+              "The report was written by an intern"
+            ],
+            "explain_es": "La pasiva necesita el participio pasado: written."
+          },
+          {
+            "type": "order",
+            "q": "Put the words in order: was / the / by / bridge / built / engineer / an",
+            "answer": "The bridge was built by an engineer.",
+            "accept": [
+              "The bridge was built by an engineer"
+            ],
+            "explain_es": "Sujeto + was + participio + by + agente."
+          },
+          {
+            "type": "transform",
+            "q": "Write the sentence in the passive: Someone stole my bike. → My bike ...",
+            "answer": "My bike was stolen.",
+            "accept": [
+              "My bike was stolen",
+              "My bike was stolen by someone.",
+              "My bike was stolen by someone"
+            ],
+            "explain_es": "Cuando no importa quién lo hizo, se omite el agente: was stolen."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “I've been waiting here since two hours.”",
+            "answer": "I've been waiting here for two hours.",
+            "accept": [
+              "I have been waiting here for two hours.",
+              "I've been waiting here for two hours",
+              "I have been waiting here for two hours"
+            ],
+            "explain_es": "Two hours es una duración, así que va con for, no con since."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "gap", "image": "bridge", "q": "The bridge was ___ in 1932. (past participle of build)", "answer": "built", "explain_es": "Build – built – built: the bridge was built." },
-          { "type": "mc", "image": "flood", "q": "The flood ___ many houses in the village.", "options": ["delivered", "invented", "damaged", "allowed"], "answer": 2, "explain_es": "Damage = dañar, causar daño físico." },
-          { "type": "mc", "image": "bread", "q": "Bread is ___ in this factory every day.", "options": ["invented", "damaged", "required", "produced"], "answer": 3, "explain_es": "Produce = producir, hacer algo en cantidad." },
-          { "type": "mc", "q": "Please ___ the parcel to this address before Friday.", "options": ["invent", "deliver", "interrupt", "require"], "answer": 1, "explain_es": "Deliver = entregar, llevar algo a un lugar." },
-          { "type": "mc", "q": "Sorry to ___ you, but there's a phone call for you.", "options": ["interrupt", "deal with", "look into", "warn"], "answer": 0, "explain_es": "Interrupt = interrumpir a alguien." },
-          { "type": "mc", "q": "I'm ___ after a ten-hour shift. I can't move.", "options": ["urgent", "exhausted", "progress", "lately"], "answer": 1, "explain_es": "Exhausted = agotado, muy cansado." },
-          { "type": "mc", "q": "We're making good ___ with the project. We're nearly finished.", "options": ["agent", "trend", "progress", "experience"], "answer": 2, "explain_es": "Make progress = avanzar, hacer progreso." },
-          { "type": "gap", "q": "The telephone was ___ by Alexander Bell. (create something new)", "answer": "invented", "explain_es": "Invent = inventar; en pasiva: was invented." },
-          { "type": "gap", "q": "Smoking is not ___ here. (permitted)", "answer": "allowed", "explain_es": "Not allowed = no permitido." },
-          { "type": "gap", "q": "I've been very busy l_____ . (in the last few weeks)", "answer": "lately", "explain_es": "Lately = últimamente; pide presente perfecto." },
-          { "type": "gap", "q": "Can you keep an ___ on my bag for a minute?", "answer": "eye", "explain_es": "Keep an eye on = vigilar algo." },
-          { "type": "mc", "q": "Which word is different?", "options": ["built", "invented", "produced", "exhausted"], "answer": 3, "explain_es": "Built, invented y produced son verbos de hacer algo; exhausted es un adjetivo." }
+          {
+            "type": "gap",
+            "image": "bridge",
+            "q": "The bridge was ___ in 1932. (past participle of build)",
+            "answer": "built",
+            "explain_es": "Build – built – built: the bridge was built."
+          },
+          {
+            "type": "mc",
+            "image": "flood",
+            "q": "The flood ___ many houses in the village.",
+            "options": [
+              "delivered",
+              "invented",
+              "damaged",
+              "allowed"
+            ],
+            "answer": 2,
+            "explain_es": "Damage = dañar, causar daño físico."
+          },
+          {
+            "type": "mc",
+            "image": "bread",
+            "q": "Bread is ___ in this factory every day.",
+            "options": [
+              "invented",
+              "damaged",
+              "required",
+              "produced"
+            ],
+            "answer": 3,
+            "explain_es": "Produce = producir, hacer algo en cantidad."
+          },
+          {
+            "type": "mc",
+            "q": "Please ___ the parcel to this address before Friday.",
+            "options": [
+              "invent",
+              "deliver",
+              "interrupt",
+              "require"
+            ],
+            "answer": 1,
+            "explain_es": "Deliver = entregar, llevar algo a un lugar."
+          },
+          {
+            "type": "mc",
+            "q": "Sorry to ___ you, but there's a phone call for you.",
+            "options": [
+              "interrupt",
+              "deal with",
+              "look into",
+              "warn"
+            ],
+            "answer": 0,
+            "explain_es": "Interrupt = interrumpir a alguien."
+          },
+          {
+            "type": "mc",
+            "q": "I'm ___ after a ten-hour shift. I can't move.",
+            "options": [
+              "urgent",
+              "exhausted",
+              "progress",
+              "lately"
+            ],
+            "answer": 1,
+            "explain_es": "Exhausted = agotado, muy cansado."
+          },
+          {
+            "type": "mc",
+            "q": "We're making good ___ with the project. We're nearly finished.",
+            "options": [
+              "agent",
+              "trend",
+              "progress",
+              "experience"
+            ],
+            "answer": 2,
+            "explain_es": "Make progress = avanzar, hacer progreso."
+          },
+          {
+            "type": "gap",
+            "q": "The telephone was ___ by Alexander Bell. (create something new)",
+            "answer": "invented",
+            "explain_es": "Invent = inventar; en pasiva: was invented."
+          },
+          {
+            "type": "gap",
+            "q": "Smoking is not ___ here. (permitted)",
+            "answer": "allowed",
+            "explain_es": "Not allowed = no permitido."
+          },
+          {
+            "type": "gap",
+            "q": "I've been very busy l_____ . (in the last few weeks)",
+            "answer": "lately",
+            "explain_es": "Lately = últimamente; pide presente perfecto."
+          },
+          {
+            "type": "gap",
+            "q": "Can you keep an ___ on my bag for a minute?",
+            "answer": "eye",
+            "explain_es": "Keep an eye on = vigilar algo."
+          },
+          {
+            "type": "mc",
+            "q": "Which word describes how a person feels?",
+            "options": [
+              "built",
+              "invented",
+              "produced",
+              "exhausted"
+            ],
+            "answer": 3,
+            "explain_es": "Built, invented y produced son verbos de hacer algo; exhausted es un adjetivo."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
@@ -221,7 +999,11 @@
         "prompt": "Write a short story called “A surprising day”. Say: 1) what you were doing when it happened; 2) what happened; 3) how you have been feeling since then.",
         "prompt_es": "Escribe una historia corta titulada «Un día sorprendente»: 1) qué estabas haciendo cuando ocurrió; 2) qué pasó; 3) cómo te has sentido desde entonces.",
         "genre_es": "Historia corta",
-        "contentPoints": ["what you were doing when it happened", "what happened", "how you have been feeling since then"],
+        "contentPoints": [
+          "what you were doing when it happened",
+          "what happened",
+          "how you have been feeling since then"
+        ],
         "minWords": 35,
         "maxWords": 60,
         "criteria": [
@@ -235,64 +1017,159 @@
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 75,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 75,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
         "questions": [
-          { "text": "What were you doing at nine o'clock last night?", "seconds": 15 },
-          { "text": "How long have you been studying English?", "seconds": 15 },
-          { "text": "What have you been doing a lot lately?", "seconds": 15 },
-          { "text": "Is coffee grown in your country? Where is it grown?", "seconds": 15 },
-          { "text": "Is there an old building in your town? When was it built?", "seconds": 15 }
+          {
+            "text": "What were you doing at nine o'clock last night?",
+            "seconds": 15
+          },
+          {
+            "text": "How long have you been studying English?",
+            "seconds": 15
+          },
+          {
+            "text": "What have you been doing a lot lately?",
+            "seconds": 15
+          },
+          {
+            "text": "Is coffee grown in your country? Where is it grown?",
+            "seconds": 15
+          },
+          {
+            "text": "Is there an old building in your town? When was it built?",
+            "seconds": 15
+          }
         ],
-        "tips": ["I was … at nine.", "I've been studying English for / since …", "It was built in …"]
+        "tips": [
+          "I was … at nine.",
+          "I've been studying English for / since …",
+          "It was built in …"
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 40,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "The old bridge in my town was built in 1950. It was damaged by a storm last year, so it was closed for six months. Cars aren't allowed on it now, but people can walk across. Workers have been repairing it since March. While they were working, they found an old coin under the road."
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 20, "seconds": 45,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures. Say what you can see. Then say what you think happened.",
         "instructions_es": "Mira los dibujos. Di qué ves. Después di qué crees que pasó.",
-        "images": ["bridge", "flood"],
-        "prompts": ["What can you see in the pictures?", "What do you think happened? What was damaged, and what was closed?"],
-        "tips": ["I can see …", "The bridge was damaged by …", "It was closed because …"]
+        "images": [
+          "bridge",
+          "flood"
+        ],
+        "prompts": [
+          "What can you see in the pictures?",
+          "What do you think happened? What was damaged, and what was closed?"
+        ],
+        "tips": [
+          "I can see …",
+          "The bridge was damaged by …",
+          "It was closed because …"
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 40, "seconds": 60,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
         "title": "Part 4 · A place in my town",
         "instructions": "Talk about an important place in your town. Use the pictures and the three points. You have 40 seconds to think.",
         "instructions_es": "Habla de un lugar importante de tu ciudad. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
         "topic": "An important place in my town",
-        "bullets": ["When was it built, and what is it used for?", "What were you doing the last time you were there?", "What have you been doing there lately?"],
-        "images": ["library", "park"],
-        "tips": ["It was built in … It is used for …", "I was … when …", "I've been going there since / for …"]
+        "bullets": [
+          "When was it built, and what is it used for?",
+          "What were you doing the last time you were there?",
+          "What have you been doing there lately?"
+        ],
+        "images": [
+          "library",
+          "park"
+        ],
+        "tips": [
+          "It was built in … It is used for …",
+          "I was … when …",
+          "I've been going there since / for …"
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 90,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
         "title": "Part 5 · At the lost property office",
         "instructions": "You lost your bag at a train station. The assistant asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Perdiste tu maleta en una estación. El empleado te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Lost property office at a train station. The examiner is the assistant.",
         "turns": [
-          { "say": "Good morning. How can I help you?", "kind": "answer", "seconds": 15, "expect": "I've lost my bag." },
-          { "say": "What were you doing when you lost it?", "kind": "answer", "seconds": 15, "expect": "I was waiting for the train. / I was buying a coffee." },
-          { "kind": "ask", "cue": "bag / found / where", "expect": "Where was it found?", "reply": "It was found near platform two.", "seconds": 15 },
-          { "say": "How long have you been looking for it?", "kind": "answer", "seconds": 15, "expect": "I've been looking for it for an hour." },
-          { "kind": "ask", "cue": "lost bags / kept / where", "expect": "Where are lost bags kept?", "reply": "They are kept in the office on platform one.", "seconds": 15 },
-          { "say": "We'll call you when it is found. What's your phone number?", "kind": "answer", "seconds": 15, "expect": "My number is …" }
+          {
+            "say": "Good morning. How can I help you?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "I've lost my bag."
+          },
+          {
+            "say": "What were you doing when you lost it?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "I was waiting for the train. / I was buying a coffee."
+          },
+          {
+            "kind": "ask",
+            "cue": "bag / found / where",
+            "expect": "Where was it found?",
+            "reply": "It was found near platform two.",
+            "seconds": 15
+          },
+          {
+            "say": "How long have you been looking for it?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "I've been looking for it for an hour."
+          },
+          {
+            "kind": "ask",
+            "cue": "lost bags / kept / where",
+            "expect": "Where are lost bags kept?",
+            "reply": "They are kept in the office on platform one.",
+            "seconds": 15
+          },
+          {
+            "say": "We'll call you when it is found. What's your phone number?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "My number is …"
+          }
         ],
-        "tips": ["Where was … found?", "Where are … kept?", "I've been … for …"]
+        "tips": [
+          "Where was … found?",
+          "Where are … kept?",
+          "I've been … for …"
+        ]
       }
     ]
   }
