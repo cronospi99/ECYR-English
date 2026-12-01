@@ -1,0 +1,327 @@
+{
+  "id": "b1-cp5",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 5,
+  "units": [9, 10],
+  "covers": [9, 10],
+  "after": 10,
+  "classes": "41–42",
+  "title": "Checkpoint exam 5 · Units 9–10",
+  "intro_es": "Evalúa las unidades 9 y 10: la causativa (have / get something done), las sugerencias, el futuro con will, el futuro continuo y el futuro perfecto, y las expresiones de tiempo en el pasado (during, in, ago, from…to, for, since). Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Your hair looks different, Dan. Did you cut it yourself?" },
+              { "s": 1, "text": "No way! I had it cut yesterday. My cousin works at a salon, so she did it for free. I only paid for the shampoo." }
+            ] },
+          { "speakers": [{ "name": "Tom", "voice": "male", "accent": "us" }, { "name": "Ana", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Our team meeting always runs late. What can we do?" },
+              { "s": 1, "text": "How about starting at nine instead of ten? Then we would finish before lunch." },
+              { "s": 0, "text": "Good idea. Let's try it next Monday." }
+            ] },
+          { "speakers": [{ "name": "Sara", "voice": "female", "accent": "uk" }, { "name": "Leo", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Will you be at the conference on Friday, Leo?" },
+              { "s": 1, "text": "Not in the morning. At ten I'll be giving a workshop. But by noon I'll have finished, so I can join you for lunch." }
+            ] },
+          { "speakers": [{ "name": "Nina", "voice": "female", "accent": "us" }, { "name": "Paul", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "How long have you worked at the bank, Paul?" },
+              { "s": 1, "text": "Since 2021. Before that I studied in Spain, from 2017 to 2020, and then I travelled for a year." }
+            ] },
+          { "speakers": [{ "name": "Mr Ortiz", "voice": "male", "accent": "us" }, { "name": "Painter", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "I'd like to get my kitchen repainted. How much would it cost?" },
+              { "s": 1, "text": "I can't tell you over the phone. I need to see the room first, and then I'll give you a proper quote. I can come on Thursday." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "Who cut Dan's hair?", "options": ["Dan did it himself.", "His cousin did it.", "A friend from work did it."], "answer": 1, "explain_es": "Dan dice «I had it cut… My cousin… did it for free»: lo hizo su prima (causativa)." },
+          { "type": "mc", "clip": 1, "q": "What does Ana suggest?", "options": ["Meeting on Mondays.", "Finishing the meeting after lunch.", "Starting the meeting earlier."], "answer": 2, "explain_es": "«How about starting at nine instead of ten?» = empezar más temprano." },
+          { "type": "mc", "clip": 2, "q": "What will Leo be doing at ten on Friday?", "options": ["Giving a workshop.", "Having lunch with Sara.", "Finishing a report."], "answer": 0, "explain_es": "«At ten I'll be giving a workshop» (futuro continuo). Almorzará con Sara después, al mediodía." },
+          { "type": "mc", "clip": 3, "q": "When did Paul start working at the bank?", "options": ["In 2017.", "In 2020.", "In 2021."], "answer": 2, "explain_es": "«Since 2021» indica el punto de inicio. 2017 y 2020 son las fechas de sus estudios en España." },
+          { "type": "mc", "clip": 4, "q": "Why won't the painter give a price now?", "options": ["She is too busy this week.", "She wants to see the room first.", "The price changes every month."], "answer": 1, "explain_es": "«I need to see the room first, and then I'll give you a proper quote»." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the booking form",
+        "instructions": "You will hear a man calling a home services company. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un hombre que llama a una empresa de servicios para el hogar. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "Booking a visit",
+            "speakers": [{ "name": "Receptionist", "voice": "female", "accent": "uk" }, { "name": "Mr Hill", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Good afternoon, Bright Home Services. How can I help you?" },
+              { "s": 1, "text": "Hello. I'd like to have some new windows installed in my flat." },
+              { "s": 0, "text": "Of course. Can I take your name, please?" },
+              { "s": 1, "text": "It's Hill. Peter Hill." },
+              { "s": 0, "text": "And how many windows do you want to replace, Mr Hill?" },
+              { "s": 1, "text": "Six. Four in the living room and two in the kitchen." },
+              { "s": 0, "text": "Fine. We can send someone to measure them on Wednesday. Would nine in the morning suit you?" },
+              { "s": 1, "text": "I'm tied up until ten, I'm afraid. Could we say eleven?" },
+              { "s": 0, "text": "Yes, that's fine. The quote is free. If you decide to go ahead, the installation itself takes two days." },
+              { "s": 1, "text": "That's perfect. Thank you for your help." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Customer's last name: ___", "answer": "Hill", "accept": ["hill"], "explain_es": "«It's Hill. Peter Hill»." },
+          { "type": "gap", "q": "Number of windows: ___", "answer": "6", "accept": ["six"], "explain_es": "«Six. Four in the living room and two in the kitchen»." },
+          { "type": "gap", "q": "Day of the visit: ___", "answer": "Wednesday", "accept": ["wednesday"], "explain_es": "«We can send someone to measure them on Wednesday»." },
+          { "type": "gap", "q": "Time of the visit: ___", "answer": "11:00", "accept": ["11", "11.00", "eleven", "11 o'clock", "eleven o'clock", "11am", "11 am"], "explain_es": "Nueve no le sirve; acuerdan «eleven»." },
+          { "type": "gap", "q": "The installation takes ___ days.", "answer": "2", "accept": ["two"], "explain_es": "«The installation itself takes two days»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Emma and Jack",
+        "instructions": "You will hear two colleagues talking about an office move. Choose the right answer, A, B, C or D, or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos compañeros hablando de una mudanza de oficina. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "The office move",
+            "speakers": [{ "name": "Emma", "voice": "female", "accent": "uk" }, { "name": "Jack", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Hi, Jack. Have you got a minute? I'd like to talk about the office move." },
+              { "s": 1, "text": "Sure. When is it happening?" },
+              { "s": 0, "text": "The movers come on the first of June. By then we'll have packed everything, so the building will be almost empty." },
+              { "s": 1, "text": "What about the new phone lines? They aren't installed yet, are they?" },
+              { "s": 0, "text": "No. We're having them installed the week before the move. The technician said it takes about three days." },
+              { "s": 1, "text": "Good. And what are we doing for the time being? The old office still has that broken heating." },
+              { "s": 0, "text": "Facilities have promised to get it fixed on Monday. Honestly, I've been waiting for that repair since February." },
+              { "s": 1, "text": "Since February! That's ridiculous. How about writing a complaint to the manager?" },
+              { "s": 0, "text": "I already complained to him, during the meeting last Tuesday. He said he's looking into it." },
+              { "s": 1, "text": "Well, it's worth a try. Why don't we ask the staff to bring blankets until then?" },
+              { "s": 0, "text": "Ha! Good idea. Now, on the day of the move I'll be working from home, because I'm waiting for the new desks to be delivered. So at ten o'clock you'll be leading the team here." },
+              { "s": 1, "text": "No problem. By lunchtime we'll have loaded the first trucks." },
+              { "s": 0, "text": "Perfect. I'm sure the whole thing will go well." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "When do the movers arrive?", "options": ["Next Monday.", "In February.", "The week before the move.", "On the first of June."], "answer": 3, "explain_es": "«The movers come on the first of June»." },
+          { "type": "mc", "q": "What will happen the week before the move?", "options": ["The heating will be repaired.", "The phone lines will be installed.", "The desks will be delivered.", "The manager will visit the office."], "answer": 1, "explain_es": "«We're having them (the phone lines) installed the week before the move»." },
+          { "type": "tf", "q": "The heating has been broken since January.", "answer": "F", "explain_es": "Falso. Emma espera la reparación «since February»." },
+          { "type": "mc", "q": "When did Emma complain about the heating?", "options": ["Last Tuesday.", "Last February.", "On Monday.", "On the first of June."], "answer": 0, "explain_es": "«I already complained to him, during the meeting last Tuesday»." },
+          { "type": "mc", "q": "What does Jack suggest for the cold weather?", "options": ["Working from home.", "Writing a second complaint.", "Asking the staff to bring blankets.", "Moving the office earlier."], "answer": 2, "explain_es": "«Why don't we ask the staff to bring blankets until then?»" },
+          { "type": "tf", "q": "On the day of the move, Jack will lead the team at ten o'clock.", "answer": "T", "explain_es": "Verdadero. Emma: «at ten o'clock you'll be leading the team here»." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "SHOE REPAIR: New heels fitted while you wait. Leave your shoes for a day and we will clean them as well. Closed on Sundays.", "style": "sign" }, "q": "What can customers do at this shop?", "options": ["Buy new shoes at a lower price.", "Have their shoes repaired quickly.", "Learn how to repair shoes."], "answer": 1, "explain_es": "«New heels fitted while you wait»: se arreglan los zapatos en el momento (causativa)." },
+          { "type": "mc", "notice": { "text": "Hi Carla, I got the car serviced this morning, so you can borrow it tonight. The keys are in the kitchen. How about picking me up at six?", "style": "message" }, "q": "What does the writer suggest?", "options": ["Carla should collect the writer at six.", "Carla should have the car serviced.", "The writer will collect Carla at six."], "answer": 0, "explain_es": "«How about picking me up at six?»: Carla recoge a quien escribe." },
+          { "type": "mc", "notice": { "text": "NOTICE: By the end of March, IT will have upgraded every computer in this building. For the time being, please save your work every hour.", "style": "sign" }, "q": "What should staff do now?", "options": ["Wait until March to use the computers.", "Upgrade their own computers.", "Save their work regularly."], "answer": 2, "explain_es": "«For the time being, please save your work every hour»." },
+          { "type": "mc", "notice": { "text": "Dan, the plumber is coming at ten tomorrow, but I'll be teaching then. Could you be at home? He is very busy this month, so we can't change the day.", "style": "message" }, "q": "Why does the writer ask Dan to be at home?", "options": ["The writer will be in class.", "The plumber needs help.", "The class is at Dan's house."], "answer": 0, "explain_es": "«I'll be teaching then»: estará dando clase a esa hora (futuro continuo)." },
+          { "type": "mc", "notice": { "text": "WORKSHOP OFFER: If you have your bike serviced before 30 June, you will get a free helmet. This offer is not valid for electric bikes.", "style": "sign" }, "q": "How can you get a free helmet?", "options": ["By buying an electric bike.", "By servicing your own bike at home.", "By having your bike serviced before 30 June."], "answer": 2, "explain_es": "«If you have your bike serviced before 30 June, you will get a free helmet»." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "News from Lucía", "genre": "email",
+          "paragraphs": [
+            "Hi Marta,",
+            "I'm writing to tell you about our new flat. We (1) ___ the kitchen painted last week, and it looks fantastic. Next Friday we're getting the new cooker (2) ___. I've been very busy (3) ___ three months, so I haven't got round to the bathroom yet.",
+            "(4) ___ don't you come over next weekend? By then, we (5) ___ already finished the bathroom, and you can see everything. (6) ___ the move, I stayed with my sister for two weeks, and we talked every night!",
+            "Write soon,",
+            "Lucía"
+          ],
+          "glossary": [["get round to", "encontrar el momento de hacer algo"], ["cooker", "estufa / cocina"], ["move", "mudanza"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["did", "made", "had", "were"], "answer": 2, "explain_es": "Causativa: have + objeto + participio (had the kitchen painted)." },
+          { "type": "mc", "q": "(2)", "options": ["install", "installed", "installing", "to install"], "answer": 1, "explain_es": "Get + objeto + participio pasado: getting the cooker installed." },
+          { "type": "mc", "q": "(3)", "options": ["for", "since", "during", "ago"], "answer": 0, "explain_es": "For + duración (for three months); since pediría un punto de inicio." },
+          { "type": "mc", "q": "(4)", "options": ["Why", "How", "What", "When"], "answer": 0, "explain_es": "Sugerencia en forma de pregunta negativa: Why don't you come…?" },
+          { "type": "mc", "q": "(5)", "options": ["will", "will have", "had", "have"], "answer": 1, "explain_es": "By then + acción terminada en el futuro: will have already finished." },
+          { "type": "mc", "q": "(6)", "options": ["For", "Since", "From", "During"], "answer": 3, "explain_es": "During + sustantivo de un periodo: during the move." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · The community centre",
+        "instructions": "Read Priya's email. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not Given (NG).",
+        "instructions_es": "Lee el correo de Priya. En las preguntas 1–3 elige la respuesta correcta. En las 4–6 di si es verdadero, falso o si el texto no lo dice.",
+        "text": {
+          "title": "News from the community centre", "genre": "email",
+          "paragraphs": [
+            "Hi Jonas,",
+            "Thanks for your message! You asked how the community centre project is going, so here is the news.",
+            "We started planning in March, and during the summer we raised enough money for the first stage. Since then, a lot has happened. A local builder has already had the old roof repaired, and last week we got the windows replaced. The quote for the new floor was very high, so we asked for two more estimates. For the time being, we are using the main hall for classes, which isn't ideal, but nobody has complained so far.",
+            "Looking ahead, we are on track to finish by the end of October. By then we will have installed a new kitchen, and the volunteers will have painted every room. In September I will be running the first cooking class, so I'm already looking for recipes! At the opening party on 31 October, the mayor will be giving a short speech.",
+            "Our team leader, Hana, would like a bigger garden, too. She suggested asking the local schools to help. I think it's worth a try, though we haven't talked about the cost yet.",
+            "Why don't you visit in October? You could see everything before the party.",
+            "Love,",
+            "Priya"
+          ],
+          "glossary": [["raise money", "recaudar dinero"], ["estimate", "presupuesto"], ["volunteer", "voluntario"], ["mayor", "alcalde"], ["on track", "según lo previsto"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What has already been done at the community centre?", "options": ["The kitchen has been installed.", "Every room has been painted.", "The roof has been repaired and the windows replaced.", "The floor has been changed."], "answer": 2, "explain_es": "«A local builder has already had the old roof repaired… we got the windows replaced». Cocina y pintura son planes futuros." },
+          { "type": "mc", "q": "Why did the team ask for two more estimates?", "options": ["The first quote for the floor was very high.", "The builder was too busy.", "The windows were broken again.", "The mayor asked them to."], "answer": 0, "explain_es": "«The quote for the new floor was very high, so we asked for two more estimates»." },
+          { "type": "mc", "q": "What will Priya be doing in September?", "options": ["Giving a speech.", "Running a cooking class.", "Painting the rooms.", "Looking for volunteers."], "answer": 1, "explain_es": "«In September I will be running the first cooking class»." },
+          { "type": "tf", "q": "At the moment, the team is using the main hall for classes.", "answer": "T", "explain_es": "Verdadero. «For the time being, we are using the main hall for classes»." },
+          { "type": "tf", "q": "The local schools have already agreed to help.", "answer": "NG", "explain_es": "No se dice. Hana solo sugirió pedir ayuda a los colegios." },
+          { "type": "tf", "q": "The centre will open in September.", "answer": "F", "explain_es": "Falso. La fiesta de apertura es el 31 de octubre." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 9 and 10.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 9 y 10.",
+        "questions": [
+          { "type": "mc", "q": "I can't fix the heating myself, so I'm going to ___ it repaired.", "options": ["do", "have", "make", "let"], "answer": 1, "explain_es": "Causativa: have + objeto + participio pasado." },
+          { "type": "mc", "q": "How about ___ a second quote before we decide?", "options": ["to get", "get", "getting", "got"], "answer": 2, "explain_es": "How about + gerundio." },
+          { "type": "mc", "q": "By next June, I ___ in this company for ten years.", "options": ["will work", "have worked", "will be work", "will have worked"], "answer": 3, "explain_es": "By + fecha futura: futuro perfecto (will have worked)." },
+          { "type": "mc", "q": "We lived in Madrid ___ 2015 to 2018.", "options": ["from", "since", "during", "for"], "answer": 0, "explain_es": "From … to … marca el inicio y el final de un periodo cerrado." },
+          { "type": "gap", "q": "We didn't have time to paint the room ourselves, so we had it ___ by a professional.", "answer": "painted", "explain_es": "Have + objeto + participio pasado." },
+          { "type": "gap", "q": "I haven't seen Carlos ___ last March.", "answer": "since", "explain_es": "Since + punto de inicio, con presente perfecto." },
+          { "type": "gap", "q": "I started this course three months ___.", "answer": "ago", "explain_es": "Ago va después del periodo y con pasado simple." },
+          { "type": "gap", "q": "How about ___ the kitchen painted green?", "answer": "having", "accept": ["getting"], "explain_es": "How about + gerundio; con la causativa: having / getting the kitchen painted." },
+          { "type": "error", "q": "I'm going to have my car repair next week.", "answer": "I'm going to have my car repaired next week.", "explain_es": "La causativa lleva participio pasado: repaired." },
+          { "type": "error", "q": "By the time you will arrive, we'll have started.", "answer": "By the time you arrive, we'll have started.", "explain_es": "Después de by the time no se usa will: se usa el presente simple." },
+          { "type": "order", "q": "had / the / we / roof / repaired / last winter / .", "answer": "We had the roof repaired last winter.", "accept": ["Last winter we had the roof repaired.", "Last winter we had the roof repaired"], "explain_es": "Have + objeto + participio: we had the roof repaired." },
+          { "type": "transform", "q": "Write the sentence with the word in brackets: Somebody cut my hair yesterday. (had)", "answer": "I had my hair cut yesterday.", "accept": ["I had my hair cut yesterday", "Yesterday I had my hair cut"], "explain_es": "I had + my hair + cut: otra persona lo hizo por mí." },
+          { "type": "transform", "q": "Rewrite with 'How about': Why don't we ask the manager?", "answer": "How about asking the manager?", "accept": ["How about asking the manager"], "explain_es": "How about + gerundio." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Choose the correct word or write the missing word.",
+        "instructions_es": "Elige la palabra correcta o escribe la palabra que falta.",
+        "questions": [
+          { "type": "mc", "q": "I never ___ round to fixing the shelf, so it's still broken.", "options": ["took", "went", "came", "got"], "answer": 3, "explain_es": "Get round to + gerundio = encontrar el momento de hacer algo." },
+          { "type": "mc", "q": "Can you give me a rough ___ of the cost before we start?", "options": ["estimate", "service", "milestone", "favour"], "answer": 0, "explain_es": "An estimate = un cálculo aproximado del precio." },
+          { "type": "mc", "q": "The project is on ___ to finish by the end of June.", "options": ["road", "track", "way", "time"], "answer": 1, "explain_es": "On track = avanzando según lo planeado." },
+          { "type": "mc", "q": "I didn't want a new phone, but the salesman talked me ___ buying one.", "options": ["up", "off", "into", "out"], "answer": 2, "explain_es": "Talk someone into + gerundio = convencer a alguien de hacer algo." },
+          { "type": "gap", "q": "We're having the new software i__________ next week. (first letter given)", "answer": "installed", "explain_es": "Install = instalar; con la causativa va en participio: installed." },
+          { "type": "mc", "q": "We reached an important ___ when the first stage was finished.", "options": ["quote", "service", "milestone", "estimate"], "answer": 2, "explain_es": "Reach a milestone = alcanzar un hito." },
+          { "type": "mc", "q": "Three of these words are about the cost of a job. Which one is NOT?", "options": ["quote", "estimate", "install", "price"], "answer": 2, "explain_es": "Install es una acción; quote, estimate y price hablan del coste." },
+          { "type": "gap", "q": "If you want to sign the contract today, we can go ___ with the plan.", "answer": "ahead", "explain_es": "Go ahead (with) = seguir adelante con algo." },
+          { "type": "gap", "q": "The repair took months, but e__________ the heating worked again. (first letter given)", "answer": "eventually", "explain_es": "Eventually = al final, después de un tiempo (no significa «eventualmente»)." },
+          { "type": "gap", "q": "Prices are l_____ to rise next year. (first letter given)", "answer": "likely", "explain_es": "Be likely to + verbo = ser probable que." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have received this email from your English friend Sam: \"I'm thinking of having my small flat redecorated before my brother visits in the summer. I've never done it before. Can you give me some advice? What are you doing these days?\" Write an email to Sam (about 100 words). Say: 1) what you had done in your home or school recently and how long ago; 2) two suggestions for Sam's flat; 3) what you will be doing this time next month; 4) what you will have achieved by the end of the year.",
+        "prompt_es": "Recibes este correo de tu amigo Sam: va a hacer redecorar su apartamento y te pide consejo. Escríbele un correo de unas 100 palabras. Di: 1) qué hiciste hacer recientemente en tu casa o colegio y hace cuánto; 2) dos sugerencias para el apartamento de Sam; 3) qué estarás haciendo dentro de un mes a esta hora; 4) qué habrás logrado a finales de año.",
+        "genre_es": "Correo informal",
+        "contentPoints": ["something you had done recently and how long ago", "two suggestions for Sam", "what you will be doing this time next month", "what you will have achieved by the end of the year"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use the causative (had my … painted) with a past time expression (last month, two weeks ago).",
+          "Make two suggestions (How about + -ing, Why don't you…, You could…).",
+          "Use the future continuous and the future perfect (will be working / will have passed).",
+          "Start with Hi Sam, and finish with Write soon and your name."
+        ],
+        "model": "Hi Sam,\nThanks for your message. A redecorated flat is a great idea! Last month I had my bedroom painted, and the painter finished two days later. I'd recommend getting two quotes first. Why don't you ask your brother to help with the furniture? You could also have the floor sanded, which makes a big difference.\nThis time next month I'll be working in a new office, so I'll be very busy. By the end of the year I'll have passed my B1 exam, and I'd like to have visited you by then, too.\nWrite soon!\nMarta"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "Have you ever had something repaired or serviced? What was it, and when?", "seconds": 20 },
+          { "text": "What will you be doing at this time tomorrow?", "seconds": 20 },
+          { "text": "How long have you lived in your town or city? Where did you live before?", "seconds": 20 },
+          { "text": "Do you think it is better to repair things yourself or to have a professional do it? Why?", "seconds": 20 },
+          { "text": "What do you think life will be like in your city in ten years?", "seconds": 20 }
+        ],
+        "tips": ["I had my … repaired … ago.", "At this time tomorrow I'll be …", "I've lived here since / for …", "I think … because …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "Last year, we had the old kitchen redesigned by a local company. During the work, we stayed with my aunt for three weeks. The builders were very professional, and the final result was better than we expected. Since then, we've been cooking at home much more often. By next summer, we'll have paid for everything, and we'd like to have the garden redone as well. Honestly, it was worth the trouble."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare them: say what these people do and why people use their services. Then tell me about a service you have used.",
+        "instructions_es": "Mira los dos dibujos. Compáralos: di qué hacen estas personas y por qué la gente usa sus servicios. Después cuéntame de un servicio que hayas usado.",
+        "images": ["mechanic", "hairdresser"],
+        "scope": "jobs",
+        "prompts": ["How are these two jobs similar and how are they different?", "Tell me about a service you have had done recently. What happened, and were you happy with it?"],
+        "tips": ["Both pictures show … but …", "People have their … done because …", "Last month I had my … done."]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · My next five years",
+        "instructions": "Talk about your plans for the next five years. Use the three points. You have one minute to think.",
+        "instructions_es": "Habla de tus planes para los próximos cinco años. Usa los tres puntos. Tienes un minuto para pensar.",
+        "topic": "My next five years",
+        "bullets": ["What will you be doing at this time next year?", "What will you have achieved by the end of five years?", "What would you like to have done for you by a professional, and why?"],
+        "images": ["clock", "map"],
+        "tips": ["This time next year I'll be …-ing.", "By then I'll have …", "I'd like to have my … done because …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · At the repair shop",
+        "instructions": "You are at a repair shop. The mechanic asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en un taller de reparación. El mecánico te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Bicycle repair shop. The examiner is the mechanic.",
+        "turns": [
+          { "say": "Good morning! How can I help you?", "kind": "answer", "seconds": 20, "expect": "I'd like to have my bike serviced. / I need to get my bike fixed." },
+          { "say": "When did you last have it checked?", "kind": "answer", "seconds": 20, "expect": "I had it checked … ago. / I haven't had it checked since …" },
+          { "kind": "ask", "cue": "cost / service", "expect": "How much will the service cost?", "reply": "A rough estimate is about thirty euros. I can give you an exact quote tomorrow.", "seconds": 20 },
+          { "kind": "ask", "cue": "ready / when", "expect": "When will it be ready?", "reply": "By Friday. By then we'll have finished everything.", "seconds": 20 },
+          { "say": "We could also replace the old brakes. What do you think?", "kind": "answer", "seconds": 20, "expect": "Yes, let's do it. / How about … ? / I'd rather not because …" },
+          { "kind": "ask", "cue": "pick up / Saturday", "expect": "Could I pick it up on Saturday?", "reply": "Yes, of course. We're open until two o'clock on Saturdays.", "seconds": 20 }
+        ],
+        "tips": ["I'd like to have … done.", "How much …? / When will …?", "Could I …?"]
+      }
+    ]
+  }
+}

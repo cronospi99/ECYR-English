@@ -1,0 +1,320 @@
+{
+  "id": "b1-cp8",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 8,
+  "units": [15, 16],
+  "covers": [15, 16],
+  "after": 16,
+  "classes": "68–69",
+  "title": "Checkpoint exam 8 · Units 15–16",
+  "intro_es": "Evalúa las unidades 15 y 16: las recomendaciones con modales pasivos (should be, ought to be, must be, has to be, has got to be), las tag questions, los logros con pasado simple y presente perfecto, y las metas con el futuro perfecto y would like to have + participio. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Boss", "voice": "female", "accent": "uk" }, { "name": "Pedro", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 1, "text": "The safety manual is very old, isn't it?" },
+              { "s": 0, "text": "It is. It ought to be updated, and it has to be ready before the inspection next month." }
+            ] },
+          { "speakers": [{ "name": "Man", "voice": "male", "accent": "us" }, { "name": "Woman", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Excuse me, this is the right bus for the station, isn't it?" },
+              { "s": 1, "text": "No, I'm afraid it isn't. You need the number twelve. It stops just across the road." }
+            ] },
+          { "speakers": [{ "name": "Interviewer", "voice": "female", "accent": "us" }, { "name": "Hugo", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Have you ever worked abroad?" },
+              { "s": 1, "text": "Yes. I lived in Canada for two years. I moved there in 2019, and I came back in 2021." }
+            ] },
+          { "speakers": [{ "name": "Ines", "voice": "female", "accent": "uk" }, { "name": "Marta", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "What are your goals for this year, Marta?" },
+              { "s": 1, "text": "By December I'll have finished my degree. And I'd like to have found a job by then too, but that depends on the economy." }
+            ] },
+          { "speakers": [{ "name": "Receptionist", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Welcome to the laboratory. All visitors have to be registered at the desk. Coats should be left in the cloakroom, and mobile phones must be switched off." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What does the woman say about the manual?", "options": ["It was updated last month.", "It isn't necessary.", "It ought to be updated."], "answer": 2, "explain_es": "«It ought to be updated»: recomendación con modal pasivo." },
+          { "type": "mc", "clip": 1, "q": "What does the woman say?", "options": ["The man is on the right bus.", "The man needs a different bus.", "The station is closed."], "answer": 1, "explain_es": "«No, I'm afraid it isn't. You need the number twelve»." },
+          { "type": "mc", "clip": 2, "q": "When did Hugo come back from Canada?", "options": ["In 2021.", "In 2019.", "In 2020."], "answer": 0, "explain_es": "«I moved there in 2019, and I came back in 2021»." },
+          { "type": "mc", "clip": 3, "q": "What will Marta definitely have done by December?", "options": ["Found a job.", "Moved abroad.", "Finished her degree."], "answer": 2, "explain_es": "«I'll have finished my degree» es seguro; el empleo es solo un deseo («I'd like to have found»)." },
+          { "type": "mc", "clip": 4, "q": "What must visitors do with their mobile phones?", "options": ["Leave them in the cloakroom.", "Switch them off.", "Give them to the receptionist."], "answer": 1, "explain_es": "«Mobile phones must be switched off». Los abrigos van al guardarropa." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a career advisor talking to a young nurse. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un asesor profesional hablando con una joven enfermera. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "A career meeting",
+            "speakers": [{ "name": "Advisor", "voice": "male", "accent": "uk" }, { "name": "Carmen", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Thanks for coming, Carmen. Let's start with what you have achieved so far." },
+              { "s": 1, "text": "Well, I've studied nursing for three years, and I qualified as an assistant in 2022." },
+              { "s": 0, "text": "And where do you work now?" },
+              { "s": 1, "text": "At the City Hospital. I've worked there since last summer, and so far I've looked after more than two hundred patients." },
+              { "s": 0, "text": "That's impressive. What goals have you set for next year?" },
+              { "s": 1, "text": "By next June I'll have passed my English exam, which is a requirement for the job abroad that I'm applying for. I'd also like to have saved enough money for a course in Spain by then." },
+              { "s": 0, "text": "Those are realistic goals. Let's make a plan." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Carmen has studied ___.", "answer": "nursing", "accept": ["Nursing"], "explain_es": "«I've studied nursing for three years»." },
+          { "type": "gap", "q": "She qualified as an assistant in ___.", "answer": "2022", "accept": ["twenty twenty-two", "twenty twenty two"], "explain_es": "«I qualified as an assistant in 2022»." },
+          { "type": "gap", "q": "She works at the ___ Hospital.", "answer": "City", "accept": ["city"], "explain_es": "«At the City Hospital»." },
+          { "type": "gap", "q": "So far she has looked after more than ___ patients.", "answer": "200", "accept": ["two hundred"], "explain_es": "«More than two hundred patients»." },
+          { "type": "gap", "q": "By next June she will have passed her ___ exam.", "answer": "English", "accept": ["english"], "explain_es": "«By next June I'll have passed my English exam»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Ms Reed and Dev",
+        "instructions": "You will hear a teacher talking to a student about a school science fair. Choose the right answer, A, B, C or D, or say True (T) or False (F).",
+        "instructions_es": "Escucharás a una profesora hablando con un estudiante sobre una feria de ciencias. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "Planning the science fair",
+            "speakers": [{ "name": "Ms Reed", "voice": "female", "accent": "uk" }, { "name": "Dev", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Dev, you've organised the science fair, haven't you?" },
+              { "s": 1, "text": "Yes, Ms Reed. I've booked the hall, and I've invited twenty teams." },
+              { "s": 0, "text": "Good. The posters should be printed by Friday, shouldn't they?" },
+              { "s": 1, "text": "They've already been printed. But there's a problem with the projectors. They haven't been checked yet." },
+              { "s": 0, "text": "That has got to be done today. Safety is the priority. Who's going to do it?" },
+              { "s": 1, "text": "I think the technician should do it. He fixed the lights last year, didn't he?" },
+              { "s": 0, "text": "He did. And the judges? Surely they ought to be told the schedule in advance." },
+              { "s": 1, "text": "I'll email them tomorrow. By next week I'll have sent all the invitations." },
+              { "s": 0, "text": "Excellent. You've achieved a lot since September. When did you start organising it?" },
+              { "s": 1, "text": "In October. I'd like to have finished everything two weeks earlier, but it was harder than I expected." },
+              { "s": 0, "text": "Don't worry. The fair doesn't open until the twelfth, and the winners must be announced by five o'clock. Remember, the prizes have to be bought before then." },
+              { "s": 1, "text": "I know. I'll have bought them by Wednesday." },
+              { "s": 0, "text": "Perfect. Bear in mind that the hall must be left clean afterwards." },
+              { "s": 1, "text": "Of course. Thanks, Ms Reed." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What problem does Dev mention?", "options": ["The posters haven't been printed.", "The projectors haven't been checked.", "The hall hasn't been booked.", "The judges haven't arrived."], "answer": 1, "explain_es": "«There's a problem with the projectors. They haven't been checked yet»." },
+          { "type": "mc", "q": "What does Ms Reed say has got to be done today?", "options": ["Printing the posters.", "Emailing the judges.", "Buying the prizes.", "Checking the projectors."], "answer": 3, "explain_es": "«That has got to be done today»: revisar los proyectores." },
+          { "type": "tf", "q": "The technician fixed the lights last year.", "answer": "T", "explain_es": "Verdadero. «He fixed the lights last year, didn't he? — He did»." },
+          { "type": "mc", "q": "When did Dev start organising the fair?", "options": ["In October.", "In September.", "Two weeks ago.", "Last year."], "answer": 0, "explain_es": "«In October». Septiembre es cuando empezó el curso." },
+          { "type": "tf", "q": "The winners will be announced at four o'clock.", "answer": "F", "explain_es": "Falso. Deben anunciarse «by five o'clock»." },
+          { "type": "mc", "q": "What will Dev have done by Wednesday?", "options": ["Sent the invitations.", "Cleaned the hall.", "Bought the prizes.", "Finished the posters."], "answer": 2, "explain_es": "«I'll have bought them by Wednesday». Las invitaciones estarán enviadas la próxima semana." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "FIRE SAFETY: All doors must be kept closed. Corridors should be kept clear at all times, and bags must not be left on the stairs.", "style": "sign" }, "q": "What should be kept clear?", "options": ["The stairs.", "The corridors.", "The doors."], "answer": 1, "explain_es": "«Corridors should be kept clear at all times»." },
+          { "type": "mc", "notice": { "text": "Hi Tom, the report has to be finished by Friday, doesn't it? I've already done the first part. I'd like to have started the graphs by now, but I'm still waiting for the data.", "style": "message" }, "q": "What does the writer want to know?", "options": ["If Tom has started the graphs.", "When the data will arrive.", "Whether the report is due on Friday."], "answer": 2, "explain_es": "«The report has to be finished by Friday, doesn't it?»: confirma la fecha." },
+          { "type": "mc", "notice": { "text": "STAFF RECOMMENDATION: Passwords ought to be changed every three months, and they should never be shared. Ask IT if you need help.", "style": "sign" }, "q": "What are staff advised to do?", "options": ["Change passwords regularly.", "Share passwords with IT.", "Ask IT for new computers."], "answer": 0, "explain_es": "«Passwords ought to be changed every three months»." },
+          { "type": "mc", "notice": { "text": "Dear parents, so far this term the school has raised 800 euros for the library. By the end of June we hope to have raised 1,500. Thank you for your help!", "style": "message" }, "q": "What has the school done so far?", "options": ["Bought books for the library.", "Raised 1,500 euros.", "Raised 800 euros."], "answer": 2, "explain_es": "«So far this term the school has raised 800 euros». 1,500 es la meta." },
+          { "type": "mc", "notice": { "text": "Congratulations, Class 3B! You have won the school recycling prize. The certificate must be collected from the office before Friday.", "style": "sign" }, "q": "What must the class do?", "options": ["Win the prize again.", "Collect the certificate before Friday.", "Recycle on Friday."], "answer": 1, "explain_es": "«The certificate must be collected from the office before Friday»." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Elena", "genre": "email",
+          "paragraphs": [
+            "Hi Daniel,",
+            "Great news: I (1) ___ my driving test last month! I've taken a lot of lessons (2) ___ January, so it was a big achievement. By the end of the year, I (3) ___ visited at least five new cities, I hope.",
+            "You haven't taken yours yet, (4) ___ you? Here's some advice. The exam fee must (5) ___ at least a week before the test, and your documents ought to (6) ___ to the office early.",
+            "Good luck!",
+            "Elena"
+          ],
+          "glossary": [["driving test", "examen de conducción"], ["fee", "tarifa / costo"], ["documents", "documentos"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["had passed", "passed", "have passed", "was passing"], "answer": 1, "explain_es": "«Last month» es un tiempo terminado: pasado simple." },
+          { "type": "mc", "q": "(2)", "options": ["since", "for", "during", "ago"], "answer": 0, "explain_es": "Since + punto de inicio (January) con presente perfecto." },
+          { "type": "mc", "q": "(3)", "options": ["will", "am", "will have", "would"], "answer": 2, "explain_es": "By the end of the year: futuro perfecto (will have visited)." },
+          { "type": "mc", "q": "(4)", "options": ["do", "have", "did", "are"], "answer": 1, "explain_es": "La tag repite el auxiliar y cambia la polaridad: haven't … have you?" },
+          { "type": "mc", "q": "(5)", "options": ["pay", "paid", "be paying", "be paid"], "answer": 3, "explain_es": "Modal pasivo: must be paid." },
+          { "type": "mc", "q": "(6)", "options": ["be sent", "send", "be sending", "sent"], "answer": 0, "explain_es": "Ought to be sent: modal pasivo." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · A young entrepreneur",
+        "instructions": "Read the article. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not Given (NG).",
+        "instructions_es": "Lee el artículo. En las preguntas 1–3 elige la respuesta correcta. En las 4–6 di si es verdadero, falso o si el texto no lo dice.",
+        "text": {
+          "title": "Lucía's recycled jewellery", "genre": "article",
+          "paragraphs": [
+            "At seventeen, Lucía Ramos has achieved more than most adults. In 2022, she started making jewellery from recycled materials, and last year she opened her own online shop. So far she has sold more than 400 pieces to customers in six countries.",
+            "Her success didn't come easily. “I should have asked for advice earlier,” she says. “My first designs fell short of my expectations, and I almost gave up.” Then a local business owner, who had read about her project, offered to help. Since then, Lucía has attended three workshops on marketing.",
+            "Next year, she will finish school, and she would like to have saved enough money to study design abroad. “By then I'll have been running the shop for two years,” she explains. She also hopes to have hired two employees before she leaves. However, her mother thinks she should not take too many risks. “It ought to be a gradual process,” she says. “Every decision has to be considered carefully, doesn't it?”",
+            "Lucía isn't worried. “In the long run, I think it will be worth it,” she says. “When I look back on these years, I want to feel proud.” Her next milestone is a stand at the city's craft fair, which takes place in May. The place has already been reserved, and she is busy preparing."
+          ],
+          "glossary": [["jewellery", "joyería / bisutería"], ["fall short of", "no alcanzar"], ["gradual", "gradual / paso a paso"], ["stand", "puesto / stand"], ["craft fair", "feria de artesanías"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What has Lucía done so far?", "options": ["Won a national prize.", "Studied design abroad.", "Sold over 400 pieces to customers in six countries.", "Hired two employees."], "answer": 2, "explain_es": "«So far she has sold more than 400 pieces to customers in six countries»." },
+          { "type": "mc", "q": "Why did Lucía almost give up?", "options": ["Her first designs weren't as good as she expected.", "Her mother asked her to stop.", "She had no money for materials.", "Nobody bought her jewellery."], "answer": 0, "explain_es": "«My first designs fell short of my expectations, and I almost gave up»." },
+          { "type": "mc", "q": "What is Lucía's mother's opinion?", "options": ["Lucía should work faster.", "Lucía should avoid taking too many risks.", "Lucía should stop the shop.", "Lucía should study abroad now."], "answer": 1, "explain_es": "«Her mother thinks she should not take too many risks»." },
+          { "type": "tf", "q": "A business owner offered to help Lucía after reading about her project.", "answer": "T", "explain_es": "Verdadero. «A local business owner, who had read about her project, offered to help»." },
+          { "type": "tf", "q": "The shop will be three years old when Lucía finishes school.", "answer": "F", "explain_es": "Falso. Dice «By then I'll have been running the shop for two years»." },
+          { "type": "tf", "q": "Lucía's mother helps with the marketing of the shop.", "answer": "NG", "explain_es": "No se dice. Solo se menciona la opinión de la madre sobre los riesgos." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 15 and 16.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 15 y 16.",
+        "questions": [
+          { "type": "mc", "q": "The old manual ___ updated before the next audit.", "options": ["should", "should have", "is should", "should be"], "answer": 3, "explain_es": "Modal pasivo: should be + participio." },
+          { "type": "mc", "q": "You've seen the report, ___ ?", "options": ["have you", "haven't you", "did you", "don't you"], "answer": 1, "explain_es": "Afirmativa con have: la tag es negativa, haven't you?" },
+          { "type": "mc", "q": "I ___ my degree in 2021, and I've worked here since then.", "options": ["have finished", "was finishing", "finished", "had been finishing"], "answer": 2, "explain_es": "Con un año concreto (2021) se usa el pasado simple." },
+          { "type": "mc", "q": "By next June, I ___ already completed three modules.", "options": ["will have", "will", "would", "have"], "answer": 0, "explain_es": "By + fecha futura: futuro perfecto (will have completed)." },
+          { "type": "gap", "q": "This has got to ___ done today.", "answer": "be", "explain_es": "Has got to be + participio: obligación enfática." },
+          { "type": "gap", "q": "She isn't here yet, ___ she?", "answer": "is", "explain_es": "Negativa con isn't: la tag es afirmativa, is she?" },
+          { "type": "gap", "q": "I'd like to ___ finished the project by December.", "answer": "have", "explain_es": "Would like to have + participio: logro deseado." },
+          { "type": "gap", "q": "So far this year, we ___ visited three countries.", "answer": "have", "explain_es": "So far + periodo abierto: presente perfecto." },
+          { "type": "error", "q": "The documents should send to the office.", "answer": "The documents should be sent to the office.", "explain_es": "Modal pasivo: should + be + participio." },
+          { "type": "error", "q": "I have finished my degree in 2021.", "answer": "I finished my degree in 2021.", "explain_es": "Con un tiempo terminado (in 2021) no se usa el presente perfecto." },
+          { "type": "order", "q": "have / by / I'll / June / finished / the / course / .", "answer": "By June I'll have finished the course.", "accept": ["I'll have finished the course by June."], "explain_es": "By + fecha + will have + participio." },
+          { "type": "transform", "q": "Add a question tag to the sentence: They haven't arrived yet,", "answer": "have they?", "accept": ["have they"], "explain_es": "Negativa con haven't: tag afirmativa, have they?" },
+          { "type": "transform", "q": "Rewrite with a passive modal: You must send the form by Friday. (be)", "answer": "The form must be sent by Friday.", "accept": ["The form must be sent by Friday", "The form has to be sent by Friday.", "The form has to be sent by Friday"], "explain_es": "Modal + be + participio, sin agente." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Choose the correct word or write the missing word.",
+        "instructions_es": "Elige la palabra correcta o escribe la palabra que falta.",
+        "questions": [
+          { "type": "mc", "q": "This problem is very ___; it has to be solved today.", "options": ["feasible", "urgent", "realistic", "plausible"], "answer": 1, "explain_es": "Urgent = que necesita atención inmediata." },
+          { "type": "mc", "q": "Finding a hundred new customers in a week isn't ___ for a small shop.", "options": ["urgent", "grateful", "ongoing", "realistic"], "answer": 3, "explain_es": "Realistic = razonable y posible en la práctica." },
+          { "type": "mc", "q": "I'm looking forward ___ seeing you next week.", "options": ["to", "for", "at", "on"], "answer": 0, "explain_es": "Look forward to + gerundio." },
+          { "type": "mc", "q": "We fell ___ of our target by two per cent.", "options": ["low", "away", "short", "back"], "answer": 2, "explain_es": "Fall short of = no alcanzar una meta." },
+          { "type": "gap", "q": "In the long r__, the investment will pay off. (first letter given)", "answer": "run", "explain_es": "In the long run = a largo plazo." },
+          { "type": "gap", "q": "Finishing the course was a real a_____________ for her. (first letter given)", "answer": "accomplishment", "accept": ["achievement"], "explain_es": "Accomplishment / achievement = logro." },
+          { "type": "gap", "q": "Bear in m___ that the parts take a week to arrive. (first letter given)", "answer": "mind", "explain_es": "Bear in mind = tener en cuenta." },
+          { "type": "mc", "q": "Which expression means 'until now'?", "options": ["by then", "so far", "in the long run", "for the time being"], "answer": 1, "explain_es": "So far = hasta ahora." },
+          { "type": "gap", "q": "She q________ as an engineer in 2019. (first letter given)", "answer": "qualified", "explain_es": "Qualify as = obtener el título para ejercer una profesión." },
+          { "type": "gap", "q": "The committee will l___ into the complaint next week. (first letter given)", "answer": "look", "explain_es": "Look into = investigar." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have received this email from your friend Alex: \"My company wants me to write a short guide for new employees, and I'm also applying for a promotion. Can you give me some advice? What have you achieved recently?\" Write an email to Alex (about 100 words). Say: 1) what you have achieved so far this year, and one achievement from last year with its date; 2) two recommendations for new employees (use passive modals); 3) what you will have achieved by the end of next year; 4) one thing you would like to have done by the age of thirty, and ask Alex a question with a tag.",
+        "prompt_es": "Recibes este correo de tu amigo Alex: debe escribir una guía para empleados nuevos y quiere un ascenso. Escríbele un correo de unas 100 palabras. Di: 1) qué has logrado este año y un logro del año pasado con su fecha; 2) dos recomendaciones para empleados nuevos (modales pasivos); 3) qué habrás logrado a finales del próximo año; 4) algo que te gustaría haber hecho a los treinta años y una pregunta con tag.",
+        "genre_es": "Correo informal",
+        "contentPoints": ["achievements so far this year and one dated achievement from last year", "two recommendations with passive modals", "what you will have achieved by the end of next year", "something you would like to have done by thirty, with a tag question"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use the present perfect for this year and the simple past for a dated event.",
+          "Use two passive modals (should be, must be, ought to be, has to be).",
+          "Use the future perfect and would like to have + past participle.",
+          "Include one correct question tag.",
+          "Start with Hi Alex, and finish with your name."
+        ],
+        "model": "Hi Alex,\nCongratulations on your promotion! This year I have finished two courses and I have made new friends. Last year I qualified as a swimming coach, which was a big achievement.\nFor new employees, I think the rules should be explained on the first day. Safety equipment must be checked daily, and new colleagues ought to be introduced to everyone, shouldn't they?\nBy the end of next year I'll have saved enough money for a long trip. I'd like to have learned Italian by the time I'm thirty.\nTell me how the interview goes!\nWrite soon,\nLucas"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "What have you achieved this year that you are proud of?", "seconds": 20 },
+          { "text": "When did you start learning English, and what have you done since then?", "seconds": 20 },
+          { "text": "What will you have done by the end of this year?", "seconds": 20 },
+          { "text": "What do you think should be done to improve your school or workplace?", "seconds": 20 },
+          { "text": "Setting goals is very important, isn't it? Do you agree? Why?", "seconds": 20 }
+        ],
+        "tips": ["I've … this year. / Last year I …", "I started … in … and since then I've …", "By the end of the year I'll have …", "… should be / ought to be … , isn't it?"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "My name is Daniela, and I qualified as a dentist in 2021. Since then, I have worked in three different clinics. So far this year, I have treated more than five hundred patients. By next December, I will have saved enough money to open my own office. The equipment should be bought carefully, and the rules must be followed. I'd like to have started earlier, but I'm happy with my progress."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare these two places: say what people do there and what rules should be followed. Then tell me about a place where you have learned something important.",
+        "instructions_es": "Mira los dos dibujos. Compara los dos lugares: di qué hace la gente allí y qué reglas deberían seguirse. Después cuéntame de un lugar donde hayas aprendido algo importante.",
+        "images": ["library", "school"],
+        "scope": "city",
+        "prompts": ["How are these two places similar and different? What rules should be followed in each of them?", "Tell me about a place where you have learned something important. What did you learn, and when?"],
+        "tips": ["Both places are … but …", "Silence should be kept / Books must be returned …", "I have learned … and I learned … in …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · My achievements and goals",
+        "instructions": "Talk about your achievements and goals. Use the three points. You have one minute to think.",
+        "instructions_es": "Habla de tus logros y metas. Usa los tres puntos. Tienes un minuto para pensar.",
+        "topic": "My achievements and goals",
+        "bullets": ["What have you achieved so far, and when did you do it?", "What will you have achieved by the end of next year?", "What would you like to have done by the time you are thirty?"],
+        "images": ["compass", "map"],
+        "tips": ["So far I've … I finished … in …", "By the end of next year I'll have …", "I'd like to have … by the time I'm thirty."]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · A job interview",
+        "instructions": "You are at a job interview. The interviewer asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en una entrevista de trabajo. El entrevistador te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "A job interview in an office. The examiner is the interviewer.",
+        "turns": [
+          { "say": "Good morning. Tell me about yourself. What have you achieved so far?", "kind": "answer", "seconds": 20, "expect": "I've … / I qualified as … in …" },
+          { "say": "You finished your studies in 2022, didn't you?", "kind": "answer", "seconds": 20, "expect": "Yes, I did. / No, I finished in …" },
+          { "kind": "ask", "cue": "start / when", "expect": "When would I start?", "reply": "In September, if everything is arranged by then.", "seconds": 20 },
+          { "kind": "ask", "cue": "training / provided", "expect": "Will training be provided?", "reply": "Yes. All new staff are trained during the first month.", "seconds": 20 },
+          { "say": "Where do you see yourself in five years?", "kind": "answer", "seconds": 20, "expect": "By then I'll have … / I'd like to have …" },
+          { "kind": "ask", "cue": "salary / discussed", "expect": "When will the salary be discussed?", "reply": "It will be discussed at the second interview.", "seconds": 20 }
+        ],
+        "tips": ["I've … so far. / I qualified in …", "When would I …? / Will … be provided?", "By then I'll have … / I'd like to have …"]
+      }
+    ]
+  }
+}

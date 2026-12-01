@@ -1,0 +1,321 @@
+{
+  "id": "b1-cp6",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 6,
+  "units": [11, 12],
+  "covers": [11, 12],
+  "after": 12,
+  "classes": "50–51",
+  "title": "Checkpoint exam 6 · Units 11–12",
+  "intro_es": "Evalúa las unidades 11 y 12: las cláusulas de tiempo (before, after, once, the moment, as soon as, until, by the time), el arrepentimiento con should have, el tercer condicional, el propósito (to, in order to, so as to, so that, for + objeto + infinitivo) y las razones (because, since, because of, due to, the reason is that). Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Lena", "voice": "female", "accent": "uk" }, { "name": "Marc", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Can you phone me when you land, Marc?" },
+              { "s": 1, "text": "I'll text you the moment I turn my phone on. But I won't phone you until I've collected my suitcase. That usually takes about an hour." }
+            ] },
+          { "speakers": [{ "name": "Ben", "voice": "male", "accent": "uk" }, { "name": "Zoe", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "I turned down the job in Paris last year. In hindsight, I should have accepted it." },
+              { "s": 1, "text": "Why did you refuse?" },
+              { "s": 0, "text": "I was worried about the language. If I had known how friendly the team was, I would have gone." }
+            ] },
+          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "us" }, { "name": "Man", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Why are you taking the whole sofa apart?" },
+              { "s": 1, "text": "So it will fit through the front door. It's too big to go through in one piece, so we'll put it back together inside the flat." }
+            ] },
+          { "speakers": [{ "name": "Announcer", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Attention, passengers. Owing to heavy snow, the nine fifteen train to Leeds has been cancelled. The next train leaves at ten forty. Passengers can have a free coffee at the station café." }
+            ] },
+          { "speakers": [{ "name": "Kim", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Did you check the report before you sent it?" },
+              { "s": 1, "text": "Only once. If I had checked it twice, I would have seen the mistake. I was in a hurry, that's the problem." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "When will Marc phone Lena?", "options": ["When he turns on his phone.", "After he collects his suitcase.", "As soon as the plane lands."], "answer": 1, "explain_es": "Texteará al encender el móvil, pero no llamará «until I've collected my suitcase»." },
+          { "type": "mc", "clip": 1, "q": "What does Ben say about the job in Paris?", "options": ["He wishes he had accepted it.", "He was offered it twice.", "He plans to apply again."], "answer": 0, "explain_es": "«I should have accepted it» expresa arrepentimiento." },
+          { "type": "mc", "clip": 2, "q": "Why is the man taking the sofa apart?", "options": ["To clean it.", "To sell the parts.", "So it will fit through the door."], "answer": 2, "explain_es": "«So it will fit through the front door»: propósito." },
+          { "type": "mc", "clip": 3, "q": "Why was the train cancelled?", "options": ["A staff strike.", "Bad weather.", "A technical fault."], "answer": 1, "explain_es": "«Owing to heavy snow»: mal tiempo." },
+          { "type": "mc", "clip": 4, "q": "Why didn't Dan see the mistake?", "options": ["He didn't read the report at all.", "Kim sent him the wrong file.", "He read the report only once."], "answer": 2, "explain_es": "«Only once. If I had checked it twice, I would have seen the mistake»." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the message",
+        "instructions": "You will hear a voicemail message from a printing company. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás un mensaje de voz de una imprenta. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "A voicemail from Delta Print",
+            "speakers": [{ "name": "Anna", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Good morning, Mr Kent. This is Anna Silva from Delta Print. I'm calling about your order of one hundred and fifty posters." },
+              { "s": 0, "text": "I'm afraid there will be a delay owing to a problem with our printing machine. It stopped working on Monday, and the engineer can't come until Thursday." },
+              { "s": 0, "text": "Once it is repaired, we will start your job straight away, so the posters will be ready on the twentieth of June." },
+              { "s": 0, "text": "To say sorry, we are giving you ten extra posters for free. Please call me back on extension forty-two if that is a problem. Thank you." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Company name: ___ Print", "answer": "Delta", "accept": ["delta"], "explain_es": "«This is Anna Silva from Delta Print»." },
+          { "type": "gap", "q": "Number of posters ordered: ___", "answer": "150", "accept": ["one hundred and fifty", "a hundred and fifty", "one hundred fifty"], "explain_es": "«An order of one hundred and fifty posters». Diez son los extra." },
+          { "type": "gap", "q": "Problem with the ___ machine.", "answer": "printing", "accept": ["print", "printer"], "explain_es": "«A problem with our printing machine»." },
+          { "type": "gap", "q": "The engineer will come on: ___", "answer": "Thursday", "accept": ["thursday"], "explain_es": "«The engineer can't come until Thursday»." },
+          { "type": "gap", "q": "The posters will be ready on ___ June.", "answer": "20", "accept": ["20th", "twentieth", "the twentieth", "twenty", "the 20th"], "explain_es": "«Ready on the twentieth of June»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Carla and Luis",
+        "instructions": "You will hear two friends talking about a trip. Choose the right answer, A, B, C or D, or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando de un viaje. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "A trip to the mountains",
+            "speakers": [{ "name": "Carla", "voice": "female", "accent": "us" }, { "name": "Luis", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "How was your trip to the mountains, Luis?" },
+              { "s": 1, "text": "Honestly, a disaster. We missed our bus because we left the hotel too late." },
+              { "s": 0, "text": "Oh no! What happened?" },
+              { "s": 1, "text": "We stopped for breakfast. If we had skipped it, we would have caught the bus. We should have left an hour earlier." },
+              { "s": 0, "text": "So what did you do?" },
+              { "s": 1, "text": "We waited until the next bus came, but it was three hours later. In the meantime we walked around the town to see the market." },
+              { "s": 0, "text": "That sounds nice, actually." },
+              { "s": 1, "text": "It was. Then the bus broke down, so we got to the lodge after midnight. Owing to the late hour, the kitchen was closed, and we went to bed hungry." },
+              { "s": 0, "text": "Poor you. Who else went with you?" },
+              { "s": 1, "text": "My cousins, Pablo and Inés. Pablo wanted to cancel the whole thing when the bus broke down, but we talked him out of it." },
+              { "s": 0, "text": "Did you at least enjoy the walks?" },
+              { "s": 1, "text": "Yes! The moment we saw the lake, we forgot everything. We took lots of photos so that we could show them to our parents." },
+              { "s": 0, "text": "Would you go again?" },
+              { "s": 1, "text": "Definitely. But next time I'll book a hotel in the town, in order not to depend on the buses. Once I've saved some money, I'll plan it properly." },
+              { "s": 0, "text": "Send me the photos as soon as you get home." },
+              { "s": 1, "text": "I will, the moment I've uploaded them." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "Why did Luis and his friends miss the first bus?", "options": ["They lost their tickets.", "The bus left early.", "They stopped for breakfast.", "They walked around the market."], "answer": 2, "explain_es": "«If we had skipped it (breakfast), we would have caught the bus»." },
+          { "type": "mc", "q": "What did they do while they waited for the next bus?", "options": ["They walked around the town.", "They had breakfast.", "They took photos of the lake.", "They called the hotel."], "answer": 0, "explain_es": "«In the meantime we walked around the town to see the market»." },
+          { "type": "tf", "q": "They arrived at the lodge before midnight.", "answer": "F", "explain_es": "Falso. Llegaron «after midnight»." },
+          { "type": "mc", "q": "Why was the kitchen closed when they arrived?", "options": ["The cook was ill.", "The lodge was full.", "There was no food.", "It was too late at night."], "answer": 3, "explain_es": "«Owing to the late hour, the kitchen was closed»." },
+          { "type": "mc", "q": "Why did they take lots of photos?", "options": ["To sell them online.", "To show them to their parents.", "To remember the bus trip.", "To send them to Carla."], "answer": 1, "explain_es": "«So that we could show them to our parents»." },
+          { "type": "tf", "q": "Next time, Luis will stay in the town so that he doesn't depend on the buses.", "answer": "T", "explain_es": "Verdadero. «I'll book a hotel in the town, in order not to depend on the buses»." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "PLEASE WAIT here until your number is called. Once you have paid, take your receipt to the desk on the second floor.", "style": "sign" }, "q": "What must customers do after they pay?", "options": ["Wait for their number to be called.", "Take the receipt to the second floor.", "Pay at the second floor."], "answer": 1, "explain_es": "«Once you have paid, take your receipt to the desk on the second floor»." },
+          { "type": "mc", "notice": { "text": "Hi Jo, owing to a train strike I won't be at the meeting. I've sent you my notes so that you can present them. Call me the moment it finishes!", "style": "message" }, "q": "Why won't the writer go to the meeting?", "options": ["The writer is ill.", "The notes are not ready.", "There is a train strike."], "answer": 2, "explain_es": "«Owing to a train strike I won't be at the meeting»." },
+          { "type": "mc", "notice": { "text": "THIS DOOR IS KEPT LOCKED in order to protect the laboratory equipment. Staff should use the main entrance.", "style": "sign" }, "q": "Why is the door locked?", "options": ["To protect the equipment.", "Because nobody works in the laboratory.", "To stop staff using the main entrance."], "answer": 0, "explain_es": "«In order to protect the laboratory equipment» expresa el propósito." },
+          { "type": "mc", "notice": { "text": "Dad, I should have called you earlier. The match finished late, so I'll be home at eleven. I'll ring you the moment I leave the stadium.", "style": "message" }, "q": "What does the writer say about calling?", "options": ["He called earlier.", "He won't call tonight.", "He will call when he leaves the stadium."], "answer": 2, "explain_es": "«I'll ring you the moment I leave the stadium»." },
+          { "type": "mc", "notice": { "text": "RETURNS: You may return an item within 14 days if you have the receipt. If you do not have the receipt, we can only offer a credit note.", "style": "sign" }, "q": "What can a customer without a receipt get?", "options": ["A full refund.", "A credit note.", "A new item."], "answer": 1, "explain_es": "«If you do not have the receipt, we can only offer a credit note»." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Nuria", "genre": "email",
+          "paragraphs": [
+            "Hi Alex,",
+            "Thanks for your email. I'm sorry the trip didn't work out. If you (1) ___ earlier, you would have found cheaper flights.",
+            "Don't worry! I'll send you the new dates as soon as I (2) ___ them, and we can't decide anything (3) ___ we know the final price.",
+            "The reason I'm writing is (4) ___ the hotel needs a deposit. They asked for it (5) ___ confirm the booking. (6) ___ the hotel's mistake, the first night will be free.",
+            "Speak soon,",
+            "Nuria"
+          ],
+          "glossary": [["work out", "salir bien"], ["deposit", "depósito / anticipo"], ["mistake", "error"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["booked", "had booked", "would book", "have booked"], "answer": 1, "explain_es": "Tercer condicional: if + past perfect, would have + participio." },
+          { "type": "mc", "q": "(2)", "options": ["will get", "am getting", "get", "would get"], "answer": 2, "explain_es": "Tras as soon as se usa el presente simple, no will." },
+          { "type": "mc", "q": "(3)", "options": ["while", "since", "until", "by"], "answer": 2, "explain_es": "Until marca el punto hasta el que no se puede decidir." },
+          { "type": "mc", "q": "(4)", "options": ["because", "that", "because of", "why"], "answer": 1, "explain_es": "The reason … is that + cláusula (no «is because»)." },
+          { "type": "mc", "q": "(5)", "options": ["to", "for", "for to", "so"], "answer": 0, "explain_es": "El propósito se expresa con to + verbo: to confirm." },
+          { "type": "mc", "q": "(6)", "options": ["Due to", "Because", "Since", "So that"], "answer": 0, "explain_es": "Due to + sustantivo (the hotel's mistake)." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · A lesson learned",
+        "instructions": "Read the article. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not Given (NG).",
+        "instructions_es": "Lee el artículo. En las preguntas 1–3 elige la respuesta correcta. En las 4–6 di si es verdadero, falso o si el texto no lo dice.",
+        "text": {
+          "title": "The charity concert", "genre": "article",
+          "paragraphs": [
+            "Last month our school organised a charity concert to raise money for a local hospital. The idea was simple: we sold tickets so that families could enjoy an evening of music, and every euro would go to the hospital's new children's ward.",
+            "We started preparing in September. Once the date was fixed, we booked the main hall and asked three bands to play. By the time the posters were ready, we had already sold fifty tickets, which made us very happy.",
+            "Unfortunately, things went wrong on the day. Owing to heavy rain, the electricity failed just before the first band started. We waited until the lights came back, but it took almost an hour, and many people left. If we had checked the weather forecast, we would have moved the concert to the sports centre, which has its own generator. In hindsight, we should have prepared a second plan.",
+            "Even so, the evening wasn't a complete failure. As soon as the lights returned, the bands played for two hours, and the audience stayed to the end. We raised 1,200 euros, which is less than we hoped, but it will help the hospital.",
+            "Our teacher says the most important lesson is to think about possible problems before an event, not after it. Next year, we will organise the concert again, in order to do it better."
+          ],
+          "glossary": [["charity", "obra benéfica"], ["ward", "sala de hospital"], ["generator", "generador eléctrico"], ["forecast", "pronóstico"], ["audience", "público"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What was the purpose of the concert?", "options": ["To find new bands.", "To celebrate the end of the school year.", "To raise money for a children's ward.", "To pay for new school equipment."], "answer": 2, "explain_es": "«Every euro would go to the hospital's new children's ward»." },
+          { "type": "mc", "q": "Why did many people leave?", "options": ["The electricity failed for almost an hour.", "The bands refused to play.", "The tickets were too expensive.", "The hall was too small."], "answer": 0, "explain_es": "«The electricity failed… it took almost an hour, and many people left»." },
+          { "type": "mc", "q": "What would the students have done if they had checked the forecast?", "options": ["Cancelled the concert.", "Moved the concert to the sports centre.", "Sold fewer tickets.", "Asked the hospital for help."], "answer": 1, "explain_es": "Tercer condicional: «we would have moved the concert to the sports centre»." },
+          { "type": "tf", "q": "The students had sold fifty tickets by the time the posters were ready.", "answer": "T", "explain_es": "Verdadero. «By the time the posters were ready, we had already sold fifty tickets»." },
+          { "type": "tf", "q": "The concert raised more money than the students hoped.", "answer": "F", "explain_es": "Falso. Recaudaron «less than we hoped»." },
+          { "type": "tf", "q": "The same three bands will play next year.", "answer": "NG", "explain_es": "No se dice. Solo se dice que organizarán el concierto otra vez." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 11 and 12.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 11 y 12.",
+        "questions": [
+          { "type": "mc", "q": "I'll call you as soon as I ___ the airport.", "options": ["leave", "will leave", "would leave", "am leaving"], "answer": 0, "explain_es": "En una cláusula de tiempo se usa el presente simple, no will." },
+          { "type": "mc", "q": "If we ___ earlier, we wouldn't have missed the train.", "options": ["left", "would have left", "had left", "would leave"], "answer": 2, "explain_es": "Tercer condicional: if + past perfect (had left)." },
+          { "type": "mc", "q": "I'm sorry I shouted at you. I ___ stayed calm.", "options": ["should", "should have", "must have", "have"], "answer": 1, "explain_es": "Should have + participio expresa arrepentimiento." },
+          { "type": "mc", "q": "The flight was delayed ___ the heavy fog.", "options": ["because", "since", "so that", "because of"], "answer": 3, "explain_es": "Because of + sustantivo; because + cláusula." },
+          { "type": "gap", "q": "We stayed in the café ___ the rain stopped.", "answer": "until", "accept": ["till"], "explain_es": "Until marca el momento hasta el cual duró la acción." },
+          { "type": "gap", "q": "She spoke quietly in order ___ to wake the baby.", "answer": "not", "explain_es": "Propósito negativo: in order not to + verbo." },
+          { "type": "gap", "q": "The reason I'm late is ___ my car wouldn't start.", "answer": "that", "explain_es": "The reason … is that + cláusula." },
+          { "type": "gap", "q": "If I ___ known about the meeting, I would have come.", "answer": "had", "explain_es": "If + past perfect: had known." },
+          { "type": "error", "q": "When I will arrive, I'll call you.", "answer": "When I arrive, I'll call you.", "explain_es": "Nunca se usa will dentro de una cláusula de tiempo." },
+          { "type": "error", "q": "If I would have known, I would have helped.", "answer": "If I had known, I would have helped.", "explain_es": "Would no aparece en la cláusula con if; se usa had + participio." },
+          { "type": "order", "q": "bought / extra / so / that / we / some / food / everyone / eat / could / .", "answer": "We bought some extra food so that everyone could eat.", "explain_es": "So that + sujeto + modal expresa el propósito con sujeto distinto." },
+          { "type": "transform", "q": "Rewrite with the words in brackets: We cancelled the picnic because it rained. (because of)", "answer": "We cancelled the picnic because of the rain.", "accept": ["We cancelled the picnic because of the rain", "Because of the rain, we cancelled the picnic"], "explain_es": "Because of + sustantivo (the rain)." },
+          { "type": "transform", "q": "Write a sentence with 'should have': You didn't book early, and now there are no tickets. (You)", "answer": "You should have booked early.", "accept": ["You should have booked early", "You should have booked earlier", "You should have booked earlier."], "explain_es": "Should have + participio: crítica de algo que no se hizo." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Choose the correct word or write the missing word.",
+        "instructions_es": "Elige la palabra correcta o escribe la palabra que falta.",
+        "questions": [
+          { "type": "mc", "q": "The deal ___ through at the last minute, so we lost the contract.", "options": ["went", "came", "fell", "got"], "answer": 2, "explain_es": "Fall through = fracasar un plan o acuerdo." },
+          { "type": "mc", "q": "I should have asked for it in writing. In ___, it was an expensive lesson.", "options": ["hindsight", "advance", "detail", "general"], "answer": 0, "explain_es": "In hindsight = mirando atrás, con lo que sabemos ahora." },
+          { "type": "mc", "q": "We left early to ___ the traffic.", "options": ["justify", "avoid", "regret", "blame"], "answer": 1, "explain_es": "Avoid = evitar." },
+          { "type": "mc", "q": "Nobody was to ___ for the delay; it was just bad luck.", "options": ["fault", "guilty", "blame", "sorry"], "answer": 2, "explain_es": "To blame = culpable." },
+          { "type": "gap", "q": "Write it down; ___ you'll forget.", "answer": "otherwise", "explain_es": "Otherwise = si no, de lo contrario." },
+          { "type": "gap", "q": "I'll text you the m_____ I arrive. (first letter given)", "answer": "moment", "explain_es": "The moment + cláusula = en cuanto." },
+          { "type": "mc", "q": "Which phrase means 'on purpose'?", "options": ["deliberately", "in order to", "in the meantime", "in hindsight"], "answer": 0, "explain_es": "Deliberately = a propósito, intencionalmente." },
+          { "type": "gap", "q": "He tried to j_______ the high price by saying the product was unique. (first letter given)", "answer": "justify", "explain_es": "Justify = justificar." },
+          { "type": "mc", "q": "This software is intended ___ professional use only.", "options": ["to", "for", "with", "by"], "answer": 1, "explain_es": "Be intended for + sustantivo." },
+          { "type": "gap", "q": "We turned the offer d___ because the salary was too low. (first letter given)", "answer": "down", "explain_es": "Turn down = rechazar una oferta." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have received this email from your English friend Jamie: \"I missed my flight yesterday because I left home too late. I'm so annoyed with myself! Have you ever had something similar? What should I do now?\" Write an email to Jamie (about 100 words). Say: 1) what you regret about a past situation and what you should have done; 2) what would have happened if you had acted differently; 3) what Jamie should do now and why (use a purpose clause); 4) when you will phone Jamie (use a time clause).",
+        "prompt_es": "Recibes este correo de tu amigo Jamie: perdió un vuelo por salir tarde de casa. Escríbele un correo de unas 100 palabras. Di: 1) qué lamentas de una situación pasada y qué debiste hacer; 2) qué habría pasado si hubieras actuado distinto; 3) qué debe hacer Jamie ahora y para qué (cláusula de propósito); 4) cuándo lo llamarás (cláusula de tiempo).",
+        "genre_es": "Correo informal",
+        "contentPoints": ["something you regret and what you should have done", "what would have happened if you had acted differently", "what Jamie should do now and why", "when you will phone Jamie"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use should have + past participle and one complete third conditional.",
+          "Use a purpose clause (to, so that, in order not to).",
+          "Use a time clause with the present simple (as soon as, once, the moment, until).",
+          "Start with Hi Jamie, and finish with your name."
+        ],
+        "model": "Hi Jamie,\nI'm so sorry about your flight! Something similar happened to me last year. I arrived at the station ten minutes late because I stopped to buy a coffee. I should have left home earlier, and if I had skipped the coffee, I would have caught the train.\nNow you should contact the airline to ask for a new ticket. Call them so that they can find you a seat, and take your booking number in order not to waste time.\nI'll phone you as soon as I finish work tonight. Until then, don't worry!\nTake care,\nNuria"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "Tell me about the last time you were late for something. What happened?", "seconds": 20 },
+          { "text": "What will you do as soon as you get home today?", "seconds": 20 },
+          { "text": "Why are you learning English? What do you want to do with it?", "seconds": 20 },
+          { "text": "Some people say we should learn from our mistakes. Do you agree? Why?", "seconds": 20 },
+          { "text": "What is one thing you should have done differently last year? What would have happened if you had done it?", "seconds": 20 }
+        ],
+        "tips": ["I was late because … / due to …", "As soon as I get home, I'll …", "I'm learning English in order to …", "I should have … If I had …, I would have …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "Last Saturday, I missed the bus because I left home too late. I waited until the next one came, so I arrived at the party an hour late. If I had set my alarm, I would have been there on time. In order not to repeat the mistake, I've bought a new clock. As soon as I wake up tomorrow, I'll check the time carefully. Honestly, it was an expensive lesson, and I won't forget it."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare them: say what can go wrong in these places. Then tell me about a journey when something went wrong.",
+        "instructions_es": "Mira los dos dibujos. Compáralos: di qué puede salir mal en estos lugares. Después cuéntame de un viaje en el que algo salió mal.",
+        "images": ["airport", "train"],
+        "scope": "travel",
+        "prompts": ["How are these two ways of travelling similar and different? What can cause delays?", "Tell me about a journey when something went wrong. What should have happened?"],
+        "tips": ["Both pictures show … but …", "Delays happen because of … / due to …", "I should have … / If I had …, I would have …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · A decision I regret",
+        "instructions": "Talk about a decision you regret. Use the three points. You have one minute to think.",
+        "instructions_es": "Habla de una decisión de la que te arrepientes. Usa los tres puntos. Tienes un minuto para pensar.",
+        "topic": "A decision I regret",
+        "bullets": ["What happened and when?", "What should you have done, and why?", "What would have happened if you had done it differently?"],
+        "images": ["clock", "suitcase"],
+        "tips": ["Last year I decided to … because …", "I should have … in order to …", "If I had …, I would have …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · At the airport desk",
+        "instructions": "Your flight was cancelled. You are at the airline desk. The agent asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Tu vuelo fue cancelado. Estás en el mostrador de la aerolínea. La agente te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Airline desk at an airport. The examiner is the agent.",
+        "turns": [
+          { "say": "Good evening. How can I help you?", "kind": "answer", "seconds": 20, "expect": "My flight was cancelled owing to … I'd like to change my ticket." },
+          { "say": "Why did you arrive so late at the airport?", "kind": "answer", "seconds": 20, "expect": "Because … / Due to … I should have left earlier." },
+          { "kind": "ask", "cue": "next flight / when", "expect": "When is the next flight?", "reply": "There is one at seven tomorrow morning.", "seconds": 20 },
+          { "kind": "ask", "cue": "hotel / free", "expect": "Is the hotel free?", "reply": "Yes. The airline pays for it because of the cancellation.", "seconds": 20 },
+          { "say": "Do you want me to book you on the seven o'clock flight?", "kind": "answer", "seconds": 20, "expect": "Yes, please. I'll call my family as soon as I get to the hotel." },
+          { "kind": "ask", "cue": "check in / what time", "expect": "What time do I have to check in?", "reply": "Two hours before the flight, so as not to miss it.", "seconds": 20 }
+        ],
+        "tips": ["My flight was … because of …", "When is …? / Is the … free?", "As soon as I … I'll …"]
+      }
+    ]
+  }
+}

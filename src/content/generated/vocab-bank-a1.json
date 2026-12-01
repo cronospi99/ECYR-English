@@ -1,0 +1,207 @@
+{
+ "level": "A1",
+ "version": 1,
+ "_TEST_FILE": "TEMPORARY: 2 test lessons written to test the Vocabulary Bank player. The content writer REPLACES this whole file with the real A1 lessons (plan section 4.2). Do not extend it.",
+ "lessons": [
+  {
+   "id": "a1-vb-01",
+   "order": 1,
+   "cefr": "A1",
+   "title": {
+    "en": "[TEST] Jobs",
+    "es": "[PRUEBA] Profesiones"
+   },
+   "theme": "jobs",
+   "unit": {
+    "level": "A1",
+    "n": 1
+   },
+   "refs": [
+    {
+     "source": "fastmatch",
+     "pack": "jobs",
+     "keys": [
+      "doctor",
+      "teacher",
+      "police officer",
+      "firefighter",
+      "cook",
+      "farmer",
+      "pilot",
+      "mechanic",
+      "waiter",
+      "dentist",
+      "taxi driver",
+      "cashier",
+      "builder",
+      "vet"
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "key": "fastmatch:jobs:doctor",
+     "ex": "The doctor works at the hospital.",
+     "exEs": "El doctor trabaja en el hospital."
+    },
+    {
+     "key": "fastmatch:jobs:teacher",
+     "ex": "My teacher is very kind.",
+     "exEs": "Mi profesora es muy amable."
+    },
+    {
+     "key": "fastmatch:jobs:cook",
+     "ex": "The cook makes soup every day."
+    },
+    {
+     "key": "fastmatch:jobs:farmer",
+     "ex": "The farmer has twenty cows."
+    }
+   ],
+   "activities": [
+    "cards",
+    "listen",
+    "match",
+    "gap",
+    "speak",
+    "quiz"
+   ],
+   "size": 14,
+   "tip_es": "[PRUEBA] Esta lección existe solo para probar el reproductor."
+  },
+  {
+   "id": "a1-vb-25",
+   "order": 25,
+   "cefr": "A1",
+   "title": {
+    "en": "[TEST] Sports and hobbies",
+    "es": "[PRUEBA] Deportes y pasatiempos"
+   },
+   "theme": "sports",
+   "unit": {
+    "level": "A1",
+    "n": 6
+   },
+   "refs": [],
+   "words": [
+    {
+     "id": "a1-vb-25:football",
+     "w": "football",
+     "es": "fútbol",
+     "pos": "n",
+     "emoji": "⚽",
+     "ex": "My brother plays football every Saturday.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:tennis",
+     "w": "tennis",
+     "es": "tenis",
+     "pos": "n",
+     "emoji": "🎾",
+     "ex": "We play tennis in the park after school.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:basketball",
+     "w": "basketball",
+     "es": "baloncesto",
+     "pos": "n",
+     "emoji": "🏀",
+     "ex": "She is tall, so she is good at basketball.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:swimming",
+     "w": "swimming",
+     "es": "natación",
+     "pos": "n",
+     "emoji": "🏊",
+     "ex": "Swimming is my favourite sport in summer.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:cycling",
+     "w": "cycling",
+     "es": "ciclismo",
+     "pos": "n",
+     "emoji": "🚴",
+     "ex": "My dad likes cycling on Sundays.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:running",
+     "w": "running",
+     "es": "correr, atletismo",
+     "pos": "n",
+     "emoji": "🏃",
+     "ex": "Running every morning makes me feel good.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:volleyball",
+     "w": "volleyball",
+     "es": "voleibol",
+     "pos": "n",
+     "emoji": "🏐",
+     "ex": "They play volleyball on the beach.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:skiing",
+     "w": "skiing",
+     "es": "esquí",
+     "pos": "n",
+     "emoji": "⛷️",
+     "ex": "Skiing is fun, but it is cold.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:golf",
+     "w": "golf",
+     "es": "golf",
+     "pos": "n",
+     "emoji": "⛳",
+     "ex": "My grandfather plays golf with his friends.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:gymnastics",
+     "w": "gymnastics",
+     "es": "gimnasia",
+     "pos": "n",
+     "emoji": "🤸",
+     "ex": "She has gymnastics classes on Tuesdays.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:skating",
+     "w": "skating",
+     "es": "patinaje",
+     "pos": "n",
+     "emoji": "⛸️",
+     "ex": "Skating is easy when you practise a lot.",
+     "level": "A1"
+    },
+    {
+     "id": "a1-vb-25:baseball",
+     "w": "baseball",
+     "es": "béisbol",
+     "pos": "n",
+     "emoji": "⚾",
+     "ex": "He wants to watch a baseball game this weekend.",
+     "level": "A1"
+    }
+   ],
+   "activities": [
+    "cards",
+    "listen",
+    "match",
+    "gap",
+    "speak",
+    "quiz"
+   ],
+   "size": 12
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "b1-cp7",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 7,
+  "units": [13, 14],
+  "covers": [13, 14],
+  "after": 14,
+  "classes": "59–60",
+  "title": "Checkpoint exam 7 · Units 13–14",
+  "intro_es": "Evalúa las unidades 13 y 14: los modales en pasado para deducir (must / might / can't have) y para juzgar (should / could / would have), la pasiva para describir procesos (incluidos los modales pasivos) y las cláusulas de relativo especificativas y explicativas. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Anna", "voice": "female", "accent": "us" }, { "name": "Ravi", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "The office lights are still on, and it's midnight." },
+              { "s": 1, "text": "Somebody must have forgotten to switch them off. Or maybe the cleaners are working late. It can't have been Joe, though. He's on holiday this week." }
+            ] },
+          { "speakers": [{ "name": "Kate", "voice": "female", "accent": "uk" }, { "name": "Sam", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "The delivery arrived damaged again." },
+              { "s": 1, "text": "They should have packed it better. I would have used more boxes. But they couldn't have known the road was so bad." }
+            ] },
+          { "speakers": [{ "name": "Guide", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "First, the bottles are washed, then they are filled and sealed. After that, each box must be checked by a supervisor before it leaves the factory." }
+            ] },
+          { "speakers": [{ "name": "Rosa", "voice": "female", "accent": "us" }, { "name": "Eli", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "That's Mr Alvarez, the engineer who designed the bridge." },
+              { "s": 1, "text": "The one whose son plays for the city team?" },
+              { "s": 0, "text": "Yes. His son, who is only seventeen, scored twice yesterday." }
+            ] },
+          { "speakers": [{ "name": "Man", "voice": "male", "accent": "us" }, { "name": "Woman", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Did Mara get my message?" },
+              { "s": 1, "text": "She can't have seen it. Her phone was switched off all day. She might have read it this evening, though." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What does Ravi believe about Joe?", "options": ["He might have forgotten the lights.", "He can't be responsible.", "He works with the cleaners."], "answer": 1, "explain_es": "«It can't have been Joe, though. He's on holiday»: Ravi descarta a Joe." },
+          { "type": "mc", "clip": 1, "q": "What does Sam think the company should have done?", "options": ["Used a different road.", "Sent a second delivery.", "Packed the delivery better."], "answer": 2, "explain_es": "«They should have packed it better»." },
+          { "type": "mc", "clip": 2, "q": "What happens right after the bottles are filled?", "options": ["They are washed.", "They are put in boxes.", "They are sealed."], "answer": 2, "explain_es": "«They are filled and sealed»: después del llenado, se sellan." },
+          { "type": "mc", "clip": 3, "q": "How old is Mr Alvarez's son?", "options": ["Fifteen.", "Seventeen.", "Twenty."], "answer": 1, "explain_es": "«His son, who is only seventeen»." },
+          { "type": "mc", "clip": 4, "q": "What does the woman say about Mara?", "options": ["She probably didn't see the message.", "She read the message at work.", "She ignored the message."], "answer": 0, "explain_es": "«She can't have seen it»: deducción negativa." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a guide talking to visitors at a chocolate factory. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un guía hablando con visitantes en una fábrica de chocolate. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "How our chocolate is made",
+            "speakers": [{ "name": "Guide", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Welcome to our chocolate factory. I'll tell you how our chocolate is made." },
+              { "s": 0, "text": "First, the cocoa beans are sorted by size. Then they are roasted for forty minutes at a high temperature." },
+              { "s": 0, "text": "After that, the beans are crushed, and sugar and milk are added. The mixture must be stirred for twelve hours." },
+              { "s": 0, "text": "Finally, the chocolate is poured into moulds, and each bar is labelled with a date. Quality control checks every batch before it leaves the factory." },
+              { "s": 0, "text": "Visitors may take photos, but flash must not be used." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "The beans are sorted by ___.", "answer": "size", "accept": ["Size"], "explain_es": "«Sorted by size»." },
+          { "type": "gap", "q": "The beans are roasted for ___ minutes.", "answer": "40", "accept": ["forty"], "explain_es": "«Roasted for forty minutes»." },
+          { "type": "gap", "q": "Sugar and ___ are added to the crushed beans.", "answer": "milk", "accept": ["Milk"], "explain_es": "«Sugar and milk are added»." },
+          { "type": "gap", "q": "The mixture must be stirred for ___ hours.", "answer": "12", "accept": ["twelve"], "explain_es": "«Stirred for twelve hours»." },
+          { "type": "gap", "q": "Each bar is labelled with a ___.", "answer": "date", "accept": ["Date"], "explain_es": "«Each bar is labelled with a date»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Mia and Omar",
+        "instructions": "You will hear two colleagues talking about a problem at work. Choose the right answer, A, B, C or D, or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos compañeros hablando de un problema en el trabajo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "A problem on line three",
+            "speakers": [{ "name": "Mia", "voice": "female", "accent": "uk" }, { "name": "Omar", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Omar, have you seen the report about line three? Nothing was produced last night." },
+              { "s": 1, "text": "I have. The machine stopped at two in the morning. Somebody must have forgotten to refill the oil." },
+              { "s": 0, "text": "It can't have been the night shift. The oil is checked before every shift. It's in the procedure." },
+              { "s": 1, "text": "True. Then it might have been the new sensor, which was installed last week." },
+              { "s": 0, "text": "The sensor that Raúl fitted? He's the engineer whose team won the safety award." },
+              { "s": 1, "text": "Exactly. He wouldn't have made a basic mistake. But maybe the sensor was faulty from the start." },
+              { "s": 0, "text": "Could be. The supplier, who has been reliable for years, sent us a damaged batch once before." },
+              { "s": 1, "text": "They should have inspected every unit. I would have asked for a refund the first time." },
+              { "s": 0, "text": "Anyway, what has to be done now? The machine must be cleaned, then the parts are inspected, and finally the sensor is replaced." },
+              { "s": 1, "text": "And the product from last night should be thrown away, shouldn't it?" },
+              { "s": 0, "text": "Yes, it must be disposed of safely. Quality control can't release it." },
+              { "s": 1, "text": "Fine. I'll write the report, and you can call the supplier. They couldn't have known about the fault, but we need an answer by Friday." },
+              { "s": 0, "text": "Agreed. I'll phone them first thing tomorrow." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What does Omar first think caused the problem?", "options": ["A power cut.", "The night shift left early.", "Somebody forgot to refill the oil.", "A broken sensor."], "answer": 2, "explain_es": "«Somebody must have forgotten to refill the oil»." },
+          { "type": "tf", "q": "Mia thinks the night shift is responsible.", "answer": "F", "explain_es": "Falso. Mia dice «It can't have been the night shift»." },
+          { "type": "mc", "q": "Who is Raúl?", "options": ["The supplier's manager.", "An engineer whose team won a safety award.", "The night shift supervisor.", "A technician from quality control."], "answer": 1, "explain_es": "«He's the engineer whose team won the safety award»." },
+          { "type": "mc", "q": "What does Omar think the supplier should have done?", "options": ["Replaced the sensor.", "Called Mia.", "Stopped the line.", "Inspected every unit."], "answer": 3, "explain_es": "«They should have inspected every unit»." },
+          { "type": "tf", "q": "The product from last night must be thrown away.", "answer": "T", "explain_es": "Verdadero. «It must be disposed of safely»." },
+          { "type": "mc", "q": "What will Mia do tomorrow?", "options": ["Phone the supplier.", "Write the report.", "Clean the machine.", "Replace the sensor."], "answer": 0, "explain_es": "«I'll phone them first thing tomorrow». Omar escribe el informe." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "STAFF ONLY: All samples must be labelled and stored in the fridge. Samples that are not labelled will be thrown away.", "style": "sign" }, "q": "What happens to samples with no label?", "options": ["They are moved to the fridge.", "They are thrown away.", "They are returned to the staff."], "answer": 1, "explain_es": "«Samples that are not labelled will be thrown away»." },
+          { "type": "mc", "notice": { "text": "Hi Sara, the new batch has been inspected, so you can start packing. Every box must be labelled before it is stored.", "style": "message" }, "q": "What must Sara do?", "options": ["Inspect the batch.", "Store the labels.", "Label every box before storing it."], "answer": 2, "explain_es": "«Every box must be labelled before it is stored»." },
+          { "type": "mc", "notice": { "text": "WARNING: The red door must not be opened while the machine is working. It can be opened only when the green light is on.", "style": "sign" }, "q": "When can the red door be opened?", "options": ["When the green light is on.", "When the machine is working.", "When the red light is on."], "answer": 0, "explain_es": "«It can be opened only when the green light is on»." },
+          { "type": "mc", "notice": { "text": "Tom, the thief can't have come through the window; it was locked from inside. Somebody who had a key must have opened the back door. Call me!", "style": "message" }, "q": "What does the writer think?", "options": ["The thief used the window.", "Someone with a key opened the back door.", "Tom locked the window."], "answer": 1, "explain_es": "«Somebody who had a key must have opened the back door»." },
+          { "type": "mc", "notice": { "text": "Mr Lee, whose office is on the third floor, is away until Monday. Please leave any messages with reception.", "style": "sign" }, "q": "What should visitors do?", "options": ["Go to the third floor.", "Wait in his office until Monday.", "Leave messages with reception."], "answer": 2, "explain_es": "«Please leave any messages with reception»." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the leaflet",
+        "instructions": "Read the leaflet. Choose the correct word for each gap.",
+        "instructions_es": "Lee el folleto. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "How we make our bread", "genre": "leaflet",
+          "paragraphs": [
+            "Our bakery, (1) ___ opened in 1990, is famous for its bread. Here is how it is made.",
+            "First, the flour (2) ___ and mixed with water. Then the dough must (3) ___ for two hours. After that, it (4) ___ into small loaves.",
+            "The baker, (5) ___ has worked here for thirty years, checks every batch. The bread (6) ___ to the shops before seven o'clock."
+          ],
+          "glossary": [["flour", "harina"], ["dough", "masa"], ["loaf", "pan (una pieza)"], ["batch", "tanda / lote"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["that", "which", "who", "what"], "answer": 1, "explain_es": "Cláusula explicativa entre comas sobre una cosa: which (nunca that)." },
+          { "type": "mc", "q": "(2)", "options": ["sifts", "is sifted", "is sifting", "has sift"], "answer": 1, "explain_es": "Pasiva de proceso: is + participio (is sifted)." },
+          { "type": "mc", "q": "(3)", "options": ["leave", "be leaving", "be left", "left"], "answer": 2, "explain_es": "Modal pasivo: must be left." },
+          { "type": "mc", "q": "(4)", "options": ["shapes", "has shaped", "is shaping", "is shaped"], "answer": 3, "explain_es": "El sujeto (it = the dough) recibe la acción: is shaped." },
+          { "type": "mc", "q": "(5)", "options": ["who", "whose", "which", "that"], "answer": 0, "explain_es": "Cláusula explicativa sobre una persona: who (con comas no se usa that)." },
+          { "type": "mc", "q": "(6)", "options": ["is delivered", "delivers", "is delivering", "delivered"], "answer": 0, "explain_es": "Paso de un proceso rutinario: pasiva simple (is delivered)." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · The missing painting",
+        "instructions": "Read the article. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not Given (NG).",
+        "instructions_es": "Lee el artículo. En las preguntas 1–3 elige la respuesta correcta. En las 4–6 di si es verdadero, falso o si el texto no lo dice.",
+        "text": {
+          "title": "The case of the missing painting", "genre": "article",
+          "paragraphs": [
+            "On Monday morning, staff at the City Art Museum made a shocking discovery: a small painting by Elena Ruiz, which had been in the main hall for ten years, was missing. The museum, whose security system had been upgraded only last month, called the police at once.",
+            "Detective Park, who arrived within twenty minutes, examined the room. The alarm had not rung, and the cameras showed nothing unusual. “Somebody must have switched the system off,” she said. “It can't have been a stranger, because the code is only known by three people.”",
+            "The three people were the director, the night guard and a technician. The director had been abroad all weekend, so he couldn't have taken the painting. The technician, who had fitted the new cameras, might have made a mistake while installing them, but he insisted that everything was working perfectly.",
+            "In the end, the answer was surprisingly simple. The painting had not been stolen at all. It had been taken to the repair room, where it was being cleaned. The director, who had given the order before his trip, had simply forgotten to tell the guard. “We should have written it down,” he admitted. “Every change must be recorded in the log, and I didn't do it.”",
+            "Since then, the museum has introduced a new rule: any object that leaves a room must be registered at the desk."
+          ],
+          "glossary": [["shocking", "impactante"], ["code", "código"], ["insist", "insistir"], ["log", "registro"], ["abroad", "en el extranjero"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "Why did Detective Park think a stranger was not responsible?", "options": ["The cameras showed the thief's face.", "The museum was closed that day.", "The painting was too heavy to carry.", "Only three people knew the code."], "answer": 3, "explain_es": "«It can't have been a stranger, because the code is only known by three people»." },
+          { "type": "mc", "q": "Why couldn't the director have taken the painting?", "options": ["He was abroad all weekend.", "He didn't know the code.", "He was ill on Monday.", "He had never liked it."], "answer": 0, "explain_es": "«The director had been abroad all weekend, so he couldn't have taken the painting»." },
+          { "type": "mc", "q": "What had really happened to the painting?", "options": ["It had been sold.", "It had been taken to be cleaned.", "It had been hidden by the guard.", "It had been damaged by the cameras."], "answer": 1, "explain_es": "«It had been taken to the repair room, where it was being cleaned»." },
+          { "type": "tf", "q": "The painting had been in the main hall for ten years.", "answer": "T", "explain_es": "Verdadero. «Which had been in the main hall for ten years»." },
+          { "type": "tf", "q": "The technician admitted that he had made a mistake.", "answer": "F", "explain_es": "Falso. «He insisted that everything was working perfectly»." },
+          { "type": "tf", "q": "The director was abroad because of a business meeting.", "answer": "NG", "explain_es": "No se dice. El texto solo dice que estuvo en el extranjero el fin de semana." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 13 and 14.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 13 y 14.",
+        "questions": [
+          { "type": "mc", "q": "The report is missing. Somebody ___ it by mistake.", "options": ["should have thrown away", "can't have thrown away", "must have thrown away", "must throw away"], "answer": 2, "explain_es": "Deducción afirmativa sobre el pasado: must have + participio." },
+          { "type": "mc", "q": "He ___ the answer. He looked completely surprised when I told him.", "options": ["can't have known", "mustn't have known", "shouldn't have known", "wouldn't know"], "answer": 0, "explain_es": "La deducción negativa es can't have; mustn't have no se usa así." },
+          { "type": "mc", "q": "Each part ___ in three baths before it is dried.", "options": ["cleans", "is cleaned", "is cleaning", "cleaned"], "answer": 1, "explain_es": "En la descripción de un proceso se usa la pasiva: is cleaned." },
+          { "type": "mc", "q": "The engineer, ___ team won the award, will present the new design.", "options": ["who", "which", "that", "whose"], "answer": 3, "explain_es": "Whose indica posesión: the engineer's team." },
+          { "type": "gap", "q": "Waste must ___ disposed of safely.", "answer": "be", "explain_es": "Modal pasivo: must be + participio." },
+          { "type": "gap", "q": "The keys are still in her bag, so she ___ have left them at home.", "answer": "can't", "accept": ["cannot", "couldn't", "could not"], "explain_es": "Deducción negativa: can't have + participio." },
+          { "type": "gap", "q": "They ___ have saved a lot of money if they had checked the prices first.", "answer": "could", "accept": ["would", "might"], "explain_es": "Posibilidad no realizada en el pasado: could have + participio." },
+          { "type": "gap", "q": "My sister, ___ lives in Quito, is a doctor.", "answer": "who", "explain_es": "Cláusula explicativa sobre una persona: who." },
+          { "type": "error", "q": "Every unit must tested before it leaves the factory.", "answer": "Every unit must be tested before it leaves the factory.", "explain_es": "Modal pasivo: must + be + participio." },
+          { "type": "error", "q": "Ana Ruiz who signed the report has left.", "answer": "Ana Ruiz, who signed the report, has left.", "explain_es": "Una cláusula explicativa sobre una persona ya identificada va entre comas." },
+          { "type": "order", "q": "should / the / have / checked / they / locks / .", "answer": "They should have checked the locks.", "explain_es": "Should have + participio: crítica de una decisión pasada." },
+          { "type": "transform", "q": "Rewrite with the word in brackets: I'm sure the alarm didn't ring last night. (can't)", "answer": "The alarm can't have rung last night.", "accept": ["The alarm can't have rung last night", "The alarm cannot have rung last night", "The alarm cannot have rung last night."], "explain_es": "Seguridad de que algo no ocurrió: can't have + participio." },
+          { "type": "transform", "q": "Join the sentences with 'whose': I met a woman. Her car was stolen.", "answer": "I met a woman whose car was stolen.", "accept": ["I met a woman whose car was stolen"], "explain_es": "Whose sustituye al posesivo her dentro de la cláusula de relativo." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Choose the correct word or write the missing word.",
+        "instructions_es": "Elige la palabra correcta o escribe la palabra que falta.",
+        "questions": [
+          { "type": "mc", "q": "There's no ___ that anyone broke into the house; all the doors were locked.", "options": ["assumption", "explanation", "evidence", "negligence"], "answer": 2, "explain_es": "Evidence = pruebas (no se usa en plural)." },
+          { "type": "mc", "q": "The fire was caused by ___, not sabotage: somebody forgot to check the wires.", "options": ["evidence", "batch", "benefit", "negligence"], "answer": 3, "explain_es": "Negligence = descuido, falta de cuidado." },
+          { "type": "mc", "q": "It's the most ___ explanation: the machine was old and overheated.", "options": ["plausible", "unlikely", "raw", "labelled"], "answer": 0, "explain_es": "Plausible = creíble, razonable." },
+          { "type": "mc", "q": "Waste must be disposed ___ safely.", "options": ["off", "of", "from", "for"], "answer": 1, "explain_es": "Dispose of = deshacerse de algo." },
+          { "type": "gap", "q": "Each unit is i_________ by quality control before it is shipped. (first letter given)", "answer": "inspected", "explain_es": "Inspect = examinar con cuidado; aquí en pasiva." },
+          { "type": "gap", "q": "The beans are s______ by size and colour. (first letter given)", "answer": "sorted", "explain_es": "Sort = clasificar." },
+          { "type": "mc", "q": "Which word is NOT used to order the steps of a process?", "options": ["first", "finally", "guess", "after that"], "answer": 2, "explain_es": "First, after that y finally ordenan los pasos; guess no." },
+          { "type": "gap", "q": "They have no proof, so we should give her the benefit of the d_____. (first letter given)", "answer": "doubt", "explain_es": "Give someone the benefit of the doubt = suponer su inocencia." },
+          { "type": "gap", "q": "We can't r___ out a software error yet. (first letter given)", "answer": "rule", "explain_es": "Rule out = descartar." },
+          { "type": "gap", "q": "The factory sends each b_____ of products to the lab for checking. (first letter given)", "answer": "batch", "explain_es": "Batch = lote, tanda de productos." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have received this email from your friend Chris: \"Something strange happened at school. The new laptops disappeared from the classroom on Monday! What do you think happened? Also, our new students want to know how the laptops are looked after in your school.\" Write an email to Chris (about 100 words). Say: 1) what you think happened (use must have, might have or can't have); 2) what should have been done differently; 3) how things are looked after in your school, in two or three steps (use the passive); 4) who can help, with a non-defining relative clause.",
+        "prompt_es": "Recibes este correo de tu amigo Chris: los portátiles nuevos desaparecieron del salón. Escríbele un correo de unas 100 palabras. Di: 1) qué crees que pasó (must have, might have o can't have); 2) qué se debió hacer distinto; 3) cómo se cuidan los equipos en tu colegio, en dos o tres pasos (pasiva); 4) quién puede ayudar, con una cláusula de relativo explicativa.",
+        "genre_es": "Correo informal",
+        "contentPoints": ["what you think happened", "what should have been done differently", "how things are looked after in your school (two or three steps)", "who can help, with a non-defining relative clause"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use two past modals of deduction (must have, might have, can't have).",
+          "Use should have or could have + past participle to judge a decision.",
+          "Describe a process with the present passive and sequencers (then, finally).",
+          "Use one non-defining relative clause with commas.",
+          "Start with Hi Chris, and finish with your name."
+        ],
+        "model": "Hi Chris,\nI was shocked by your news! The laptops can't have been stolen during the day, because the door was locked. Somebody must have borrowed them without telling the teacher. They might have taken them to the repair room.\nThe teacher should have checked the list on Monday morning. In my school, the laptops are counted, then they are signed out, and finally they are locked in the cupboard.\nWhy don't you speak to Mr Gil, who looks after the equipment? He's always helpful. I'm sure it will be solved soon, and nobody was to blame, in my opinion.\nLet me know what happens!\nPablo"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "Have you ever lost something important? What do you think happened to it?", "seconds": 20 },
+          { "text": "How is your favourite food or drink made?", "seconds": 20 },
+          { "text": "Tell me about a person you admire. Who is he or she, and what does this person do?", "seconds": 20 },
+          { "text": "Do you think people should always check things twice? Why, or why not?", "seconds": 20 },
+          { "text": "Think about something that went wrong recently at school or work. What should people have done differently?", "seconds": 20 }
+        ],
+        "tips": ["It must have / might have / can't have …", "First … then … finally … is / are …", "He's the person who … / She, who …, …", "They should have … / They could have …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "The painting was missing on Monday morning. The guard must have seen something, but he said he hadn't. The director, who was abroad, couldn't have taken it. In the end, the painting was found in the repair room, where it is cleaned every year. Every object that leaves a room must be registered, and the staff should have remembered that. Honestly, nobody was to blame, and the museum, which opens at nine, now keeps a daily log."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare these two places: say how things are made or prepared there and what could go wrong. Then explain how something is made or done in a place you know.",
+        "instructions_es": "Mira los dos dibujos. Compara los dos lugares: di cómo se prepara algo allí y qué podría salir mal. Después explica cómo se hace algo en un lugar que conozcas.",
+        "images": ["bakery", "restaurant"],
+        "scope": "city",
+        "prompts": ["How are these two places similar and different? What can go wrong in each of them?", "Explain how something is made or done in a place you know. Use first, then, after that and finally."],
+        "tips": ["Both places are … but …", "The food is prepared / cooked / checked …", "It must be … / It should be …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · A mystery or a problem",
+        "instructions": "Talk about a mystery or a problem you tried to understand. Use the three points. You have one minute to think.",
+        "instructions_es": "Habla de un misterio o un problema que intentaste entender. Usa los tres puntos. Tienes un minuto para pensar.",
+        "topic": "A mystery or a problem I tried to understand",
+        "bullets": ["What happened?", "What do you think must, might or can't have caused it?", "What should people have done differently?"],
+        "images": ["clock", "key"],
+        "tips": ["Something strange happened when …", "It must have been … / It can't have been …", "They should have … / If they had …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · A problem at work",
+        "instructions": "A machine has stopped at work. You talk to your manager. The manager asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Una máquina se detuvo en el trabajo. Hablas con tu jefe. El jefe te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "A factory office. The examiner is the manager.",
+        "turns": [
+          { "say": "Good morning. I heard there was a problem with the machine. What happened?", "kind": "answer", "seconds": 20, "expect": "The machine stopped at … Somebody must have … / It might have been …" },
+          { "say": "Who do you think is responsible?", "kind": "answer", "seconds": 20, "expect": "It can't have been … because … / It might have been …" },
+          { "kind": "ask", "cue": "who / checked / last", "expect": "Who checked the machine last?", "reply": "Raúl, the engineer whose team fitted the new sensor.", "seconds": 20 },
+          { "kind": "ask", "cue": "what / now / done", "expect": "What has to be done now?", "reply": "The machine must be cleaned and the sensor must be replaced.", "seconds": 20 },
+          { "say": "Should we tell the customers about the delay?", "kind": "answer", "seconds": 20, "expect": "Yes, they should be told. / We should have called them earlier." },
+          { "kind": "ask", "cue": "when / ready", "expect": "When will the machine be ready?", "reply": "By Friday, if the new parts arrive.", "seconds": 20 }
+        ],
+        "tips": ["It must / might / can't have …", "What has to be done …?", "We should have …"]
+      }
+    ]
+  }
+}
