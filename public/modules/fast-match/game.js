@@ -176,10 +176,22 @@
     return st.deck[st.di++];
   }
 
-  // Own illustration (art.js) when we have one for this word, else the emoji.
+  // Own illustration (shared VOCAB_ART map) when we have one for this word in this pack, else the emoji.
+  // The scoped key ("verbs:fish", "jobs:dentist") wins; verbs/adjectives/feelings never fall back to a
+  // global drawing of another meaning (same rule as vocabArt() in src/content/vocabArt.ts).
+  var STRICT = { verbs: 1, adjectives: 1, feelings: 1 };
+  function artUrl(x) {
+    var map = window.FM_ART;
+    if (!map) return '';
+    var w = x.en.toLowerCase();
+    var keys = [w, w.replace(/ /g, '-')];
+    for (var i = 0; i < keys.length; i++) if (map[x.pack + ':' + keys[i]]) return map[x.pack + ':' + keys[i]];
+    if (STRICT[x.pack]) return '';
+    for (var j = 0; j < keys.length; j++) if (map[keys[j]]) return map[keys[j]];
+    return '';
+  }
   function art(x) {
-    // Not for verbs/jobs: the shared map is nouns (e.g. 'fish' the animal, 'dentist' the shop).
-    var u = x.pack !== 'verbs' && x.pack !== 'jobs' && window.FM_ART && window.FM_ART[x.en];
+    var u = artUrl(x);
     return u ? '<img class="art" src="' + u + '" alt="" draggable="false">' : A.esc(x.emoji);
   }
 

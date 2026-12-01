@@ -2,7 +2,7 @@
 """Slice an AI-generated sheet of vocabulary illustrations into transparent 512px WebP files.
 
 Usage:
-  python3 scripts/slice-vocab-sheet.py SHEET.png COLS ROWS GROUP name1,name2,... [--out public/visuals/vocab] [--force]
+  python3 scripts/slice-vocab-sheet.py SHEET.png COLS ROWS GROUP name1,name2,... [--out public/visuals/vocab] [--force] [--auto --grow N]
   python3 scripts/slice-vocab-sheet.py --contact OUT.png FILE.webp [FILE.webp ...]
 
 Names are in left-to-right, top-to-bottom order; use "_" to skip a cell. Output goes to
@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image
 
 INK = 245      # a pixel is "ink" if any channel <= INK
+CELL_INK = 215  # grid mode: threshold used to find the drawing and its neighbours' tips
 FLOOD = 238    # background flood-fills through pixels whose min channel > FLOOD
 SIZE = 512
 
@@ -56,8 +57,8 @@ def find_bbox(arr, cell):
     """Bounding box (x0,y0,x1,y1) in arr coords of the drawing that belongs to `cell`."""
     cx0, cy0, cx1, cy1 = cell
     sub = arr[cy0:cy1, cx0:cx1]
-    ink = sub.min(axis=2) <= INK
-    lab, step, n = components(ink)
+    ink = sub.min(axis=2) <= CELL_INK  # stricter than INK: the pale sticker halo must not glue neighbours together
+    lab, step, n = components(ink, grow=0)
     if n == 0:
         raise ValueError('empty cell')
     h, w = ink.shape
@@ -72,23 +73,22 @@ def find_bbox(arr, cell):
         if i == main:
             keep[i] = True
             continue
-        if areas[i] < 0.02 * areas[main]:
+        if areas[i] < 0.003 * areas[main]:
             continue  # speck
         ys, xs = np.nonzero(lab == i)
-        # a piece of a neighbour touches the cell border and sits mostly outside the main drawing's centre
         touches = xs.min() == 0 or ys.min() == 0 or xs.max() == lab.shape[1] - 1 or ys.max() == lab.shape[0] - 1
+        # a small piece touching the cell border is the tip of a neighbour drawing (the grid is never
+        # exact), e.g. a giraffe's head poking into the cell above. Small pieces inside (sparkles) stay.
+        if touches and areas[i] < 0.25 * areas[main]:
+            continue
         far = abs(xs.mean() - mcx) > lab.shape[1] * 0.3 or abs(ys.mean() - mcy) > lab.shape[0] * 0.3
         if touches and far:
-            continue
-        # a smallish piece sitting in the outer band of the cell is the tip of a neighbour drawing
-        # (the grid is never exact), e.g. a giraffe's head poking into the cell above
-        fy, fx = ys.mean() / lab.shape[0], xs.mean() / lab.shape[1]
-        if areas[i] < 0.25 * areas[main] and (min(fy, 1 - fy) < 0.22 or min(fx, 1 - fx) < 0.22):
             continue
         keep[i] = True
     full = np.kron(keep[lab], np.ones((step, step), bool))[:h, :w] & ink
     ys, xs = np.nonzero(full)
-    return cx0 + xs.min(), cy0 + ys.min(), cx0 + xs.max() + 1, cy0 + ys.max() + 1
+    box = (cx0 + xs.min(), cy0 + ys.min(), cx0 + xs.max() + 1, cy0 + ys.max() + 1)
+    return box, ~np.kron(keep[lab], np.ones((step, step), bool))[:h, :w]  # box, pixels of dropped pieces
 
 
 def make_alpha(rgb):
@@ -96,15 +96,14 @@ def make_alpha(rgb):
     h, w, _ = rgb.shape
     white = rgb.min(axis=2) > FLOOD
     bg = np.zeros((h, w), bool)
-    st = [(y, x) for y in (0, h - 1) for x in range(w) if white[y, x]] + [(y, x) for x in (0, w - 1) for y in range(h) if white[y, x]]
-    for y, x in st:
-        bg[y, x] = True
-    while st:
-        y, x = st.pop()
-        for ny, nx in ((y+1, x), (y-1, x), (y, x+1), (y, x-1)):
-            if 0 <= ny < h and 0 <= nx < w and white[ny, nx] and not bg[ny, nx]:
-                bg[ny, nx] = True
-                st.append((ny, nx))
+    bg[0, :] = white[0, :]; bg[-1, :] = white[-1, :]; bg[:, 0] = white[:, 0]; bg[:, -1] = white[:, -1]
+    while True:  # propagate the background inward through near-white pixels
+        d = bg.copy()
+        d[1:] |= bg[:-1]; d[:-1] |= bg[1:]; d[:, 1:] |= bg[:, :-1]; d[:, :-1] |= bg[:, 1:]
+        d &= white
+        if (d == bg).all():
+            break
+        bg = d
     ring = bg.copy()
     for _ in range(2):
         d = ring.copy()
@@ -123,39 +122,103 @@ def make_alpha(rgb):
     return np.dstack([np.clip(out, 0, 255), alpha * 255]).astype(np.uint8)
 
 
+def emit(arr, bbox, bounds, dest, other=None):
+    """Crop bbox (+margin, never beyond `bounds`), make it transparent, square, 512, save."""
+    x0, y0, x1, y1 = bbox
+    m = round(0.025 * max(x1 - x0, y1 - y0))
+    bx0, by0, bx1, by1 = max(x0 - m, bounds[0]), max(y0 - m, bounds[1]), min(x1 + m, bounds[2]), min(y1 + m, bounds[3])
+    crop = arr[by0:by1, bx0:bx1].copy()
+    if other is not None:  # whiten pixels that belong to neighbouring drawings
+        crop[other[by0:by1, bx0:bx1]] = 255
+    rgba = Image.fromarray(make_alpha(crop), 'RGBA')
+    side = max(rgba.size)
+    sq = Image.new('RGBA', (side, side), (255, 255, 255, 0))
+    sq.paste(rgba, ((side - rgba.width) // 2, (side - rgba.height) // 2))
+    sq = sq.resize((SIZE, SIZE), Image.LANCZOS)
+    sq.save(dest, 'WEBP', quality=86, method=6)
+    print(f'{dest}: {SIZE}x{SIZE} bbox=({x0},{y0},{x1},{y1}) {dest.stat().st_size // 1024}KB')
+
+
+def emit_cell(arr, cell, dest):
+    box, dropped = find_bbox(arr, cell)
+    other = np.zeros(arr.shape[:2], bool)
+    other[cell[1]:cell[3], cell[0]:cell[2]] = dropped  # neighbour tips / specks inside the cell: whiten
+    emit(arr, box, cell, dest, other=other)
+
+
+def auto_boxes(arr, grow, min_frac=0.04):
+    """Drawings as connected components of the whole sheet, in reading order (rows may be short/centred)."""
+    ink = arr.min(axis=2) <= INK
+    lab, step, n = components(ink, grow=grow)
+    areas = np.bincount(lab.ravel(), minlength=n + 1)
+    areas[0] = 0
+    big = [i for i in range(1, n + 1) if areas[i] >= min_frac * areas.max()]
+    full = np.kron(lab, np.ones((step, step), int))[: ink.shape[0], : ink.shape[1]]
+    boxes = []
+    for i in big:
+        ys, xs = np.nonzero((full == i) & ink)
+        boxes.append((i, (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)))
+    # reading order: cluster by vertical centre, then left to right
+    boxes.sort(key=lambda b: (b[1][1] + b[1][3]) / 2)
+    med_h = float(np.median([b[1][3] - b[1][1] for b in boxes]))
+    rows, cur = [], [boxes[0]]
+    for b in boxes[1:]:
+        if abs((b[1][1] + b[1][3]) / 2 - np.mean([(c[1][1] + c[1][3]) / 2 for c in cur])) < 0.45 * med_h:
+            cur.append(b)
+        else:
+            rows.append(cur); cur = [b]
+    rows.append(cur)
+    ordered = [b for r in rows for b in sorted(r, key=lambda b: b[1][0])]
+    return ordered, full, [len(r) for r in rows]
+
+
 def slice_sheet(a):
     names = a.names.split(',')
-    if len(names) != a.cols * a.rows:
-        sys.exit(f'{len(names)} names for a {a.cols}x{a.rows} grid')
     im = Image.open(a.sheet).convert('RGB')
     arr = np.asarray(im)
     H, W, _ = arr.shape
-    cw, ch = W / a.cols, H / a.rows
     outdir = Path(a.out) / a.group
     outdir.mkdir(parents=True, exist_ok=True)
-    made = []
+
+    def dest_of(name):
+        d = outdir / f'{name}.webp'
+        if d.exists() and not a.force:
+            print(f'SKIP {d} exists (use --force)')
+            return None
+        return d
+
+    if a.auto:
+        ordered, full, rowlens = auto_boxes(arr, a.grow)
+        print(f'auto: {len(ordered)} drawings, rows {rowlens}, expected {len(names)}')
+        if len(ordered) != len(names):
+            sys.exit('count mismatch: tune --grow or use the grid mode')
+        for (i, bbox), name in zip(ordered, names):
+            if name == '_' or (d := dest_of(name)) is None:
+                continue
+            emit(arr, bbox, (0, 0, W, H), d, other=(full != i) & (full > 0))
+        return
+    if a.rowcounts:  # irregular grid: e.g. 3,3,2 = three rows with 3, 3 and 2 drawings (each row split evenly)
+        rc = [int(v) for v in a.rowcounts.split(',')]
+        if sum(rc) != len(names):
+            sys.exit(f'{len(names)} names for rowcounts {rc}')
+        k = 0
+        for r, n in enumerate(rc):
+            for c in range(n):
+                name, k = names[k], k + 1
+                if name == '_' or (d := dest_of(name)) is None:
+                    continue
+                cell = (round(c * W / n), round(r * H / len(rc)), round((c + 1) * W / n), round((r + 1) * H / len(rc)))
+                emit_cell(arr, cell, d)
+        return
+    if a.cols * a.rows != len(names):
+        sys.exit(f'{len(names)} names for a {a.cols}x{a.rows} grid')
+    cw, ch = W / a.cols, H / a.rows
     for i, name in enumerate(names):
-        if name == "_":
-            continue
-        dest = outdir / f'{name}.webp'
-        if dest.exists() and not a.force:
-            print(f'SKIP {dest} exists (use --force)')
+        if name == '_' or (d := dest_of(name)) is None:
             continue
         r, c = divmod(i, a.cols)
         cell = (round(c * cw), round(r * ch), round((c + 1) * cw), round((r + 1) * ch))
-        x0, y0, x1, y1 = find_bbox(arr, cell)
-        m = round(0.025 * max(x1 - x0, y1 - y0))
-        # never pad beyond the cell (would pull in neighbours)
-        bx0, by0, bx1, by1 = max(x0 - m, cell[0]), max(y0 - m, cell[1]), min(x1 + m, cell[2]), min(y1 + m, cell[3])
-        rgba = Image.fromarray(make_alpha(arr[by0:by1, bx0:bx1]), 'RGBA')
-        side = max(rgba.size)
-        sq = Image.new('RGBA', (side, side), (255, 255, 255, 0))
-        sq.paste(rgba, ((side - rgba.width) // 2, (side - rgba.height) // 2))
-        sq = sq.resize((SIZE, SIZE), Image.LANCZOS)
-        sq.save(dest, 'WEBP', quality=86, method=6)
-        made.append(dest)
-        print(f'{dest}: {SIZE}x{SIZE} bbox=({x0},{y0},{x1},{y1}) cell={cell} {dest.stat().st_size // 1024}KB')
-    return made
+        emit_cell(arr, cell, d)
 
 
 def contact(out, files, cols=9, tile=160):
@@ -181,4 +244,7 @@ if __name__ == '__main__':
         p.add_argument('sheet'); p.add_argument('cols', type=int); p.add_argument('rows', type=int)
         p.add_argument('group'); p.add_argument('names')
         p.add_argument('--out', default='public/visuals/vocab'); p.add_argument('--force', action='store_true')
+        p.add_argument('--auto', action='store_true', help='irregular sheet: detect drawings as connected components (COLS/ROWS ignored)')
+        p.add_argument('--rowcounts', help='irregular rows split evenly, e.g. 3,3,2 (COLS/ROWS ignored)')
+        p.add_argument('--grow', type=int, default=2, help='auto mode: gap (in 4px steps x2) merged into one drawing')
         slice_sheet(p.parse_args())

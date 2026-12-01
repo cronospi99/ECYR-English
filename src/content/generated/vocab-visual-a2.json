@@ -76,7 +76,7 @@
      "en": "scarf",
      "es": "bufanda",
      "ex": "Wrap your scarf around your neck. It’s freezing!",
-     "img": "/visuals/clothing/winter-13.webp",
+     "img": "/visuals/vocab/clothes-art/scarf.webp",
      "group": "Winter",
      "form": "scarf"
     },
@@ -85,7 +85,7 @@
      "en": "gloves",
      "es": "guantes",
      "ex": "I can’t find my gloves and my hands are cold.",
-     "img": "/visuals/clothing/winter-14.webp",
+     "img": "/visuals/vocab/clothes-art/gloves.webp",
      "group": "Winter",
      "form": "gloves"
     },
@@ -200,7 +200,7 @@
      "en": "sunglasses",
      "es": "gafas de sol",
      "ex": "Put on your sunglasses. The sun is very strong.",
-     "img": "/visuals/clothing/spring-22.webp",
+     "img": "/visuals/vocab/clothes-art/sunglasses.webp",
      "group": "Spring",
      "form": "sunglasses"
     },
@@ -227,7 +227,7 @@
      "en": "swimsuit",
      "es": "vestido de baño",
      "ex": "Pack your swimsuit — the hotel has a pool.",
-     "img": "/visuals/clothing/summer-08.webp",
+     "img": "/visuals/vocab/clothes-art/swimsuit.webp",
      "group": "Summer",
      "note": "UK: swimming costume.",
      "form": "swimsuit"

@@ -9,6 +9,7 @@ const EMOJI_SIZE = { xs: 'text-[28px]', sm: 'text-[34px]', md: 'text-[46px]', lg
  */
 export function VocabPic({
   word,
+  scope,
   emoji,
   img,
   size = 'md',
@@ -17,6 +18,8 @@ export function VocabPic({
   fallback = '🖼️',
 }: {
   word?: string;
+  /** pack/topic the word is shown in (jobs, verbs, feelings...) to pick the right drawing of an ambiguous word */
+  scope?: string;
   emoji?: string;
   img?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -24,7 +27,7 @@ export function VocabPic({
   eager?: boolean;
   fallback?: string;
 }) {
-  const src = img ?? vocabArt(word);
+  const src = img ?? vocabArt(word, scope);
   if (src) {
     return <img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} className={cn('h-full w-full object-contain p-1', className)} />;
   }

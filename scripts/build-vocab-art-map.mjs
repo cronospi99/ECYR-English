@@ -17,10 +17,21 @@ const block = (name) => {
 };
 const str = (s) => s.replace(/\\'/g, "'");
 const art = {};
+const folders = {};
+for (const m of block('FOLDERS').matchAll(/^\s*(\w+): '([^']+)',/gm)) folders[m[1]] = m[2];
+const scopedOnly = [...(/const SCOPED_ONLY = \[(.*?)\];/.exec(src)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const variants = (n) => (n.includes('-') ? [n, n.replace(/-/g, ' ')] : [n]);
 for (const line of block('GROUPS').split('\n')) {
   const m = /^\s*(\w+): \[(.*)\],?\s*$/.exec(line);
   if (!m) continue;
-  for (const n of m[2].matchAll(/'((?:[^'\\]|\\.)*)'/g)) art[str(n[1])] = `${BASE}/${m[1]}/${str(n[1])}.webp`;
+  for (const n of m[2].matchAll(/'((?:[^'\\]|\\.)*)'/g)) {
+    const name = str(n[1]);
+    const url = `${BASE}/${folders[m[1]] ?? m[1]}/${name}.webp`;
+    for (const v of variants(name)) {
+      art[`${m[1]}:${v}`] = url; // scoped key, e.g. "verbs:fish"
+      if (!scopedOnly.includes(m[1]) && !art[v]) art[v] = url; // global key: first group wins
+    }
+  }
 }
 const aliases = [...block('ALIASES').matchAll(/^\s*(?:'((?:[^'\\]|\\.)*)'|(\w+)): '((?:[^'\\]|\\.)*)',/gm)];
 for (const m of aliases) {

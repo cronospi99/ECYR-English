@@ -19,7 +19,7 @@
      "en": "cap",
      "es": "gorra",
      "ex": "He always wears a cap when he plays football.",
-     "img": "/visuals/vocab/clothes/cap.webp",
+     "img": "/visuals/vocab/clothes-art/cap.webp",
      "group": "Head & accessories",
      "form": "cap"
     },
@@ -38,7 +38,7 @@
      "en": "glasses",
      "es": "gafas",
      "ex": "My sister wears glasses to read.",
-     "img": "/visuals/vocab/clothes/glasses.webp",
+     "img": "/visuals/vocab/clothes-art/glasses.webp",
      "group": "Head & accessories",
      "note": "Siempre en plural: my glasses are…",
      "form": "glasses"
@@ -75,7 +75,7 @@
      "en": "T-shirt",
      "es": "camiseta",
      "ex": "I usually wear a black T-shirt and jeans.",
-     "img": "/visuals/vocab/clothes/t-shirt.webp",
+     "img": "/visuals/vocab/clothes-art/t-shirt.webp",
      "group": "Upper body",
      "form": "T-shirt"
     },
@@ -131,7 +131,7 @@
      "en": "pants",
      "es": "pantalón",
      "ex": "These pants are too long for me.",
-     "img": "/visuals/vocab/clothes/pants.webp",
+     "img": "/visuals/vocab/clothes-art/pants.webp",
      "group": "Legs",
      "note": "UK: trousers. Siempre plural: these pants.",
      "form": "pants"
@@ -169,7 +169,7 @@
      "en": "shorts",
      "es": "pantaloneta, shorts",
      "ex": "The players wear blue shorts.",
-     "img": "/visuals/vocab/clothes/shorts.webp",
+     "img": "/visuals/vocab/clothes-art/shorts.webp",
      "group": "Legs",
      "form": "shorts"
     },
@@ -187,7 +187,7 @@
      "en": "sneakers",
      "es": "tenis",
      "ex": "These sneakers are very comfortable.",
-     "img": "/visuals/vocab/clothes/sneakers.webp",
+     "img": "/visuals/vocab/clothes-art/sneakers.webp",
      "group": "Feet",
      "note": "UK: trainers.",
      "form": "sneakers"
@@ -197,7 +197,7 @@
      "en": "high heels",
      "es": "tacones",
      "ex": "She can’t walk fast in high heels.",
-     "img": "/visuals/vocab/clothes/high-heels.webp",
+     "img": "/visuals/vocab/clothes-art/high-heels.webp",
      "group": "Feet",
      "form": "high heels"
     },
@@ -206,7 +206,7 @@
      "en": "boots",
      "es": "botas",
      "ex": "I need new boots for the mountains.",
-     "img": "/visuals/vocab/clothes/boots.webp",
+     "img": "/visuals/vocab/clothes-art/boots.webp",
      "group": "Feet",
      "form": "boots"
     },
@@ -243,7 +243,7 @@
      "en": "dress",
      "es": "vestido",
      "ex": "She’s wearing a long purple dress to the party.",
-     "img": "/visuals/vocab/clothes/dress.webp",
+     "img": "/visuals/vocab/clothes-art/dress.webp",
      "group": "Full body",
      "form": "dress"
     },
@@ -1404,7 +1404,7 @@
      "en": "bed",
      "es": "cama",
      "ex": "My bed is next to the window.",
-     "img": "/visuals/vocab/house/bed.webp",
+     "img": "/visuals/vocab/house-art/bed.webp",
      "group": "Furniture",
      "form": "bed"
     },
@@ -1423,7 +1423,7 @@
      "en": "sofa",
      "es": "sofá",
      "ex": "We watch TV on the sofa.",
-     "img": "/visuals/vocab/house/sofa.webp",
+     "img": "/visuals/vocab/house-art/sofa.webp",
      "group": "Furniture",
      "note": "También couch.",
      "form": "sofa"
@@ -1442,7 +1442,7 @@
      "en": "chair",
      "es": "silla",
      "ex": "There are six chairs in the dining room.",
-     "img": "/visuals/vocab/house/chair.webp",
+     "img": "/visuals/vocab/house-art/chair.webp",
      "group": "Furniture",
      "form": "chairs"
     },
@@ -1554,7 +1554,7 @@
      "en": "television",
      "es": "televisor",
      "ex": "The television is in the living room.",
-     "img": "/visuals/vocab/house/television.webp",
+     "img": "/visuals/vocab/house-art/television.webp",
      "group": "Appliances",
      "note": "Informal: TV.",
      "form": "television"
@@ -1694,7 +1694,8 @@
      "ex": "H is for house.",
      "emoji": "🏠",
      "say": "H. H is for house.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/house-art/house.webp"
     },
     {
      "id": "i",
@@ -1750,7 +1751,8 @@
      "ex": "N is for nose.",
      "emoji": "👃",
      "say": "N. N is for nose.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/body/nose.webp"
     },
     {
      "id": "o",
@@ -1832,7 +1834,8 @@
      "ex": "W is for watch.",
      "emoji": "⌚",
      "say": "W. W is for watch.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/clothes-art/watch.webp"
     },
     {
      "id": "x",
