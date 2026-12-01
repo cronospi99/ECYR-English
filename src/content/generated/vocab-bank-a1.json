@@ -1,207 +1,690 @@
 {
  "level": "A1",
  "version": 1,
- "_TEST_FILE": "TEMPORARY: 2 test lessons written to test the Vocabulary Bank player. The content writer REPLACES this whole file with the real A1 lessons (plan section 4.2). Do not extend it.",
  "lessons": [
   {
-   "id": "a1-vb-01",
-   "order": 1,
-   "cefr": "A1",
-   "title": {
-    "en": "[TEST] Jobs",
-    "es": "[PRUEBA] Profesiones"
-   },
+   "id": "a1-vb-01", "order": 1, "cefr": "A1",
+   "title": { "en": "Jobs", "es": "Profesiones" },
    "theme": "jobs",
-   "unit": {
-    "level": "A1",
-    "n": 1
-   },
-   "refs": [
-    {
-     "source": "fastmatch",
-     "pack": "jobs",
-     "keys": [
-      "doctor",
-      "teacher",
-      "police officer",
-      "firefighter",
-      "cook",
-      "farmer",
-      "pilot",
-      "mechanic",
-      "waiter",
-      "dentist",
-      "taxi driver",
-      "cashier",
-      "builder",
-      "vet"
-     ]
-    }
-   ],
+   "unit": { "level": "A1", "n": 1 },
+   "refs": [{ "source": "fastmatch", "pack": "jobs", "keys": ["doctor", "teacher", "police officer", "firefighter", "cook", "farmer", "pilot", "mechanic", "waiter", "dentist", "taxi driver", "cashier", "builder", "vet"] }],
    "examples": [
-    {
-     "key": "fastmatch:jobs:doctor",
-     "ex": "The doctor works at the hospital.",
-     "exEs": "El doctor trabaja en el hospital."
-    },
-    {
-     "key": "fastmatch:jobs:teacher",
-     "ex": "My teacher is very kind.",
-     "exEs": "Mi profesora es muy amable."
-    },
-    {
-     "key": "fastmatch:jobs:cook",
-     "ex": "The cook makes soup every day."
-    },
-    {
-     "key": "fastmatch:jobs:farmer",
-     "ex": "The farmer has twenty cows."
-    }
+    { "key": "fastmatch:jobs:doctor", "ex": "The doctor works at the hospital.", "exEs": "El médico trabaja en el hospital." },
+    { "key": "fastmatch:jobs:teacher", "ex": "My teacher is very kind.", "exEs": "Mi profesora es muy amable." },
+    { "key": "fastmatch:jobs:police officer", "ex": "The police officer helps people in the street." },
+    { "key": "fastmatch:jobs:firefighter", "ex": "A firefighter drives a big red truck." },
+    { "key": "fastmatch:jobs:cook", "ex": "The cook makes soup every day." },
+    { "key": "fastmatch:jobs:farmer", "ex": "The farmer has twenty cows." },
+    { "key": "fastmatch:jobs:pilot", "ex": "My uncle is a pilot." },
+    { "key": "fastmatch:jobs:mechanic", "ex": "The mechanic fixes cars." },
+    { "key": "fastmatch:jobs:waiter", "ex": "The waiter brings the menu." },
+    { "key": "fastmatch:jobs:dentist", "ex": "I go to the dentist twice a year." },
+    { "key": "fastmatch:jobs:taxi driver", "ex": "The taxi driver knows the city well." },
+    { "key": "fastmatch:jobs:cashier", "ex": "The cashier gives me the bag." },
+    { "key": "fastmatch:jobs:builder", "ex": "The builder wears a yellow helmet." },
+    { "key": "fastmatch:jobs:vet", "ex": "The vet looks after my dog." }
    ],
-   "activities": [
-    "cards",
-    "listen",
-    "match",
-    "gap",
-    "speak",
-    "quiz"
-   ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
    "size": 14,
-   "tip_es": "[PRUEBA] Esta lección existe solo para probar el reproductor."
+   "tip_es": "Para preguntar por una profesión: What do you do? Responde: I'm a teacher."
   },
   {
-   "id": "a1-vb-25",
-   "order": 25,
-   "cefr": "A1",
-   "title": {
-    "en": "[TEST] Sports and hobbies",
-    "es": "[PRUEBA] Deportes y pasatiempos"
-   },
+   "id": "a1-vb-02", "order": 2, "cefr": "A1",
+   "title": { "en": "Countries and nationalities", "es": "Países y nacionalidades" },
+   "theme": "countries",
+   "unit": { "level": "A1", "n": 1 },
+   "refs": [{ "source": "visual", "level": "A1", "topic": "countries" }],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
+   "size": 26,
+   "tip_es": "La traducción muestra la nacionalidad: Colombia - colombiano/a. En inglés: I'm Colombian."
+  },
+  {
+   "id": "a1-vb-03", "order": 3, "cefr": "A1",
+   "title": { "en": "Clothes and accessories", "es": "Ropa y accesorios" },
+   "theme": "clothes",
+   "unit": { "level": "A1", "n": 9 },
+   "refs": [{ "source": "fastmatch", "pack": "clothes", "keys": ["T-shirt", "shirt and tie", "dress", "pants", "socks", "coat", "scarf", "gloves", "top hat", "cap", "shoes", "sneakers", "boots", "sandals", "high heels", "swimsuit", "glasses", "sunglasses", "handbag", "backpack", "ring", "watch", "shorts", "lab coat", "crown"] }],
+   "examples": [
+    { "key": "fastmatch:clothes:t-shirt", "ex": "My T-shirt is blue." },
+    { "key": "fastmatch:clothes:shirt and tie", "ex": "My father wears a shirt and tie to work." },
+    { "key": "fastmatch:clothes:dress", "ex": "She has a new red dress." },
+    { "key": "fastmatch:clothes:pants", "ex": "These pants are too long." },
+    { "key": "fastmatch:clothes:socks", "ex": "I have two pairs of white socks." },
+    { "key": "fastmatch:clothes:coat", "ex": "Take your coat. It is cold." },
+    { "key": "fastmatch:clothes:scarf", "ex": "She wears a warm scarf in winter." },
+    { "key": "fastmatch:clothes:gloves", "ex": "My gloves are in my bag." },
+    { "key": "fastmatch:clothes:top hat", "ex": "The magician has a black top hat." },
+    { "key": "fastmatch:clothes:cap", "ex": "He wears a cap when he plays." },
+    { "key": "fastmatch:clothes:shoes", "ex": "Where are my shoes?" },
+    { "key": "fastmatch:clothes:sneakers", "ex": "I wear sneakers in the gym." },
+    { "key": "fastmatch:clothes:boots", "ex": "I need boots for the rain." },
+    { "key": "fastmatch:clothes:sandals", "ex": "We wear sandals on the beach." },
+    { "key": "fastmatch:clothes:high heels", "ex": "She can't run in high heels." },
+    { "key": "fastmatch:clothes:swimsuit", "ex": "I take my swimsuit to the pool." },
+    { "key": "fastmatch:clothes:glasses", "ex": "My grandmother wears glasses to read." },
+    { "key": "fastmatch:clothes:sunglasses", "ex": "He puts on his sunglasses. It is sunny." },
+    { "key": "fastmatch:clothes:handbag", "ex": "Her handbag is brown." },
+    { "key": "fastmatch:clothes:backpack", "ex": "My backpack is heavy today." },
+    { "key": "fastmatch:clothes:ring", "ex": "She has a gold ring." },
+    { "key": "fastmatch:clothes:watch", "ex": "My watch is ten minutes late." },
+    { "key": "fastmatch:clothes:shorts", "ex": "I wear shorts in summer." },
+    { "key": "fastmatch:clothes:lab coat", "ex": "The scientist wears a white lab coat." },
+    { "key": "fastmatch:clothes:crown", "ex": "The queen has a gold crown." }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
+   "size": 25,
+   "tip_es": "Pants, shorts, glasses y scissors siempre van en plural en inglés."
+  },
+  {
+   "id": "a1-vb-04", "order": 4, "cefr": "A1",
+   "title": { "en": "Everyday actions 1", "es": "Acciones cotidianas 1" },
+   "theme": "actions-1",
+   "unit": { "level": "A1", "n": 2 },
+   "refs": [{ "source": "fastmatch", "pack": "verbs", "keys": ["run", "swim", "read", "write", "sleep", "cook", "dance", "sing", "drink", "drive", "cry", "laugh", "climb", "ride a bike", "paint"] }],
+   "examples": [
+    { "key": "fastmatch:verbs:run", "ex": "I run in the park every morning." },
+    { "key": "fastmatch:verbs:swim", "ex": "We swim on Saturdays." },
+    { "key": "fastmatch:verbs:read", "ex": "She reads a book before bed." },
+    { "key": "fastmatch:verbs:write", "ex": "I write my name on the page." },
+    { "key": "fastmatch:verbs:sleep", "ex": "The baby sleeps all afternoon." },
+    { "key": "fastmatch:verbs:cook", "ex": "My dad cooks dinner on Sundays." },
+    { "key": "fastmatch:verbs:dance", "ex": "They dance at the party." },
+    { "key": "fastmatch:verbs:sing", "ex": "She sings in the shower." },
+    { "key": "fastmatch:verbs:drink", "ex": "I drink water after class." },
+    { "key": "fastmatch:verbs:drive", "ex": "My mother drives to work." },
+    { "key": "fastmatch:verbs:cry", "ex": "The baby cries at night." },
+    { "key": "fastmatch:verbs:laugh", "ex": "We laugh at his jokes." },
+    { "key": "fastmatch:verbs:climb", "ex": "The boys climb the big tree." },
+    { "key": "fastmatch:verbs:ride a bike", "ex": "I ride a bike to school." },
+    { "key": "fastmatch:verbs:paint", "ex": "She paints pictures of flowers." }
+   ],
+   "activities": ["cards", "listen", "match", "forms", "gap", "quiz"],
+   "size": 15
+  },
+  {
+   "id": "a1-vb-05", "order": 5, "cefr": "A1",
+   "title": { "en": "Everyday actions 2", "es": "Acciones cotidianas 2" },
+   "theme": "actions-2",
+   "unit": { "level": "A1", "n": 6 },
+   "refs": [{ "source": "fastmatch", "pack": "verbs", "keys": ["listen", "look", "think", "call", "buy", "walk", "study", "play", "surf", "lift", "fish", "clean", "wave", "hug", "pray"] }],
+   "examples": [
+    { "key": "fastmatch:verbs:listen", "ex": "Listen to the teacher, please." },
+    { "key": "fastmatch:verbs:look", "ex": "Look at the board." },
+    { "key": "fastmatch:verbs:think", "ex": "I think the answer is B." },
+    { "key": "fastmatch:verbs:call", "ex": "I call my grandmother every Sunday." },
+    { "key": "fastmatch:verbs:buy", "ex": "We buy fruit at the market." },
+    { "key": "fastmatch:verbs:walk", "ex": "I walk to school with my friends." },
+    { "key": "fastmatch:verbs:study", "ex": "She studies English every night." },
+    { "key": "fastmatch:verbs:play", "ex": "The children play in the garden." },
+    { "key": "fastmatch:verbs:surf", "ex": "He surfs on the weekend." },
+    { "key": "fastmatch:verbs:lift", "ex": "I can lift this box." },
+    { "key": "fastmatch:verbs:fish", "ex": "My uncle fishes at the river." },
+    { "key": "fastmatch:verbs:clean", "ex": "I clean my room on Saturdays." },
+    { "key": "fastmatch:verbs:wave", "ex": "The children wave at the bus." },
+    { "key": "fastmatch:verbs:hug", "ex": "I hug my mother every morning." },
+    { "key": "fastmatch:verbs:pray", "ex": "Many people pray before dinner." }
+   ],
+   "activities": ["cards", "listen", "match", "forms", "gap", "quiz"],
+   "size": 15
+  },
+  {
+   "id": "a1-vb-06", "order": 6, "cefr": "A1",
+   "title": { "en": "Opposites 1", "es": "Opuestos 1" },
+   "theme": "opposites-1",
+   "unit": { "level": "A1", "n": 3 },
+   "refs": [{ "source": "fastmatch", "pack": "adjectives", "keys": ["big", "small", "hot", "cold", "fast", "slow", "old", "young", "tall", "strong", "heavy", "new", "clean", "wet", "dry"] }],
+   "examples": [
+    { "key": "fastmatch:adjectives:big", "ex": "This is a big house." },
+    { "key": "fastmatch:adjectives:small", "ex": "My room is small." },
+    { "key": "fastmatch:adjectives:hot", "ex": "The soup is very hot." },
+    { "key": "fastmatch:adjectives:cold", "ex": "The water is cold." },
+    { "key": "fastmatch:adjectives:fast", "ex": "The train is fast." },
+    { "key": "fastmatch:adjectives:slow", "ex": "The bus is slow today." },
+    { "key": "fastmatch:adjectives:old", "ex": "My grandfather is old." },
+    { "key": "fastmatch:adjectives:young", "ex": "My sister is young." },
+    { "key": "fastmatch:adjectives:tall", "ex": "My brother is tall." },
+    { "key": "fastmatch:adjectives:strong", "ex": "He is strong." },
+    { "key": "fastmatch:adjectives:heavy", "ex": "This bag is heavy." },
+    { "key": "fastmatch:adjectives:new", "ex": "I have a new phone." },
+    { "key": "fastmatch:adjectives:clean", "ex": "My room is clean." },
+    { "key": "fastmatch:adjectives:wet", "ex": "My shoes are wet." },
+    { "key": "fastmatch:adjectives:dry", "ex": "The towel is dry." }
+   ],
+   "activities": ["cards", "listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 15,
+   "tip_es": "Busca las parejas de opuestos: big - small, hot - cold, fast - slow."
+  },
+  {
+   "id": "a1-vb-07", "order": 7, "cefr": "A1",
+   "title": { "en": "Opposites 2", "es": "Opuestos 2" },
+   "theme": "opposites-2",
+   "unit": { "level": "A1", "n": 11 },
+   "refs": [{ "source": "fastmatch", "pack": "adjectives", "keys": ["beautiful", "scary", "rich", "loud", "quiet", "sweet", "sour", "sharp", "dark", "bright", "broken", "spicy", "round", "soft", "expensive"] }],
+   "examples": [
+    { "key": "fastmatch:adjectives:beautiful", "ex": "The garden is beautiful." },
+    { "key": "fastmatch:adjectives:scary", "ex": "The movie is scary." },
+    { "key": "fastmatch:adjectives:rich", "ex": "He is a rich man." },
+    { "key": "fastmatch:adjectives:loud", "ex": "The music is too loud." },
+    { "key": "fastmatch:adjectives:quiet", "ex": "The library is quiet." },
+    { "key": "fastmatch:adjectives:sweet", "ex": "This cake is very sweet." },
+    { "key": "fastmatch:adjectives:sour", "ex": "The lemon is sour." },
+    { "key": "fastmatch:adjectives:sharp", "ex": "Be careful. The knife is sharp." },
+    { "key": "fastmatch:adjectives:dark", "ex": "It is dark at night." },
+    { "key": "fastmatch:adjectives:bright", "ex": "The room is bright." },
+    { "key": "fastmatch:adjectives:broken", "ex": "My phone is broken." },
+    { "key": "fastmatch:adjectives:spicy", "ex": "I don't like spicy food." },
+    { "key": "fastmatch:adjectives:round", "ex": "The table is round." },
+    { "key": "fastmatch:adjectives:soft", "ex": "The bed is soft." },
+    { "key": "fastmatch:adjectives:expensive", "ex": "This bag is too expensive." }
+   ],
+   "activities": ["cards", "listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 15
+  },
+  {
+   "id": "a1-vb-08", "order": 8, "cefr": "A1",
+   "title": { "en": "How do you feel?", "es": "¿Cómo te sientes?" },
+   "theme": "feelings",
+   "unit": { "level": "A1", "n": 5 },
+   "refs": [{ "source": "fastmatch", "pack": "feelings", "keys": ["happy", "sad", "angry", "scared", "surprised", "tired", "sleepy", "bored", "sick", "worried", "excited", "nervous"] }],
+   "examples": [
+    { "key": "fastmatch:feelings:happy", "ex": "I am happy today." },
+    { "key": "fastmatch:feelings:sad", "ex": "She is sad because her dog is sick." },
+    { "key": "fastmatch:feelings:angry", "ex": "He is angry with his brother." },
+    { "key": "fastmatch:feelings:scared", "ex": "The little boy is scared of the dark." },
+    { "key": "fastmatch:feelings:surprised", "ex": "We are surprised by the news." },
+    { "key": "fastmatch:feelings:tired", "ex": "I am tired after school." },
+    { "key": "fastmatch:feelings:sleepy", "ex": "The baby is sleepy." },
+    { "key": "fastmatch:feelings:bored", "ex": "I am bored. There is nothing to do." },
+    { "key": "fastmatch:feelings:sick", "ex": "My mother is sick today." },
+    { "key": "fastmatch:feelings:worried", "ex": "She is worried about the exam." },
+    { "key": "fastmatch:feelings:excited", "ex": "We are excited about the trip." },
+    { "key": "fastmatch:feelings:nervous", "ex": "I am nervous before a test." }
+   ],
+   "activities": ["cards", "listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 12,
+   "tip_es": "Para preguntar: How are you? Para responder: I'm happy / I'm tired."
+  },
+  {
+   "id": "a1-vb-09", "order": 9, "cefr": "A1",
+   "title": { "en": "Transport and travel", "es": "Transporte y viajes" },
+   "theme": "transport",
+   "unit": { "level": "A1", "n": 8 },
+   "refs": [{ "source": "fastmatch", "pack": "travel", "keys": ["plane", "train", "bus", "ship", "bicycle", "car", "airport", "passport", "ticket", "suitcase", "map", "motorcycle", "station", "traffic light", "gas station", "bridge"] }],
+   "examples": [
+    { "key": "fastmatch:travel:plane", "ex": "The plane leaves at nine." },
+    { "key": "fastmatch:travel:train", "ex": "I take the train to the city." },
+    { "key": "fastmatch:travel:bus", "ex": "The bus stops near my house." },
+    { "key": "fastmatch:travel:ship", "ex": "The ship is very big." },
+    { "key": "fastmatch:travel:bicycle", "ex": "I go to school by bicycle." },
+    { "key": "fastmatch:travel:car", "ex": "Our car is old but good." },
+    { "key": "fastmatch:travel:airport", "ex": "We arrive at the airport at six." },
+    { "key": "fastmatch:travel:passport", "ex": "Show your passport, please." },
+    { "key": "fastmatch:travel:ticket", "ex": "I need a ticket for the train." },
+    { "key": "fastmatch:travel:suitcase", "ex": "My suitcase is very heavy." },
+    { "key": "fastmatch:travel:map", "ex": "Look at the map. We are here." },
+    { "key": "fastmatch:travel:motorcycle", "ex": "My uncle has a red motorcycle." },
+    { "key": "fastmatch:travel:station", "ex": "The station is near the park." },
+    { "key": "fastmatch:travel:traffic light", "ex": "Stop at the traffic light." },
+    { "key": "fastmatch:travel:gas station", "ex": "The gas station is on the corner." },
+    { "key": "fastmatch:travel:bridge", "ex": "We cross the bridge to the town." }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
+   "size": 16
+  },
+  {
+   "id": "a1-vb-10", "order": 10, "cefr": "A1",
+   "title": { "en": "Places in town", "es": "Lugares de la ciudad" },
+   "theme": "places-town",
+   "unit": { "level": "A1", "n": 8 },
+   "refs": [{ "source": "places", "types": ["a bakery", "a bank", "a bookstore", "a church", "a cinema", "a clothing store", "a coffee shop", "a fire station", "a gym", "a hair salon", "a hospital", "a hotel", "a library", "a museum", "a pet shop", "a pharmacy", "a pizzeria", "a police station", "a post office", "a restaurant", "a school", "a shoe store", "a shopping mall", "a supermarket", "a swimming pool", "a toy store", "a train station", "a zoo", "a stadium", "a flower shop"] }],
+   "examples": [
+    { "key": "places:taxi:bakery", "es": "panadería", "ex": "I buy fresh bread at the bakery." },
+    { "key": "places:taxi:bank", "es": "banco", "ex": "The bank opens at nine." },
+    { "key": "places:taxi:bookstore", "es": "librería", "ex": "I buy my books at the bookstore." },
+    { "key": "places:taxi:church", "es": "iglesia", "ex": "The church is next to the park." },
+    { "key": "places:taxi:cinema", "es": "cine", "ex": "We go to the cinema on Friday." },
+    { "key": "places:taxi:clothing store", "es": "tienda de ropa", "ex": "There is a sale at the clothing store." },
+    { "key": "places:taxi:coffee shop", "es": "cafetería", "ex": "Let's meet at the coffee shop." },
+    { "key": "places:taxi:fire station", "es": "estación de bomberos", "ex": "The fire station is on Main Street." },
+    { "key": "places:taxi:gym", "es": "gimnasio", "ex": "My sister goes to the gym after work." },
+    { "key": "places:taxi:hair salon", "es": "peluquería", "ex": "She goes to the hair salon on Saturday." },
+    { "key": "places:taxi:hospital", "es": "hospital", "ex": "My mother works at the hospital." },
+    { "key": "places:taxi:hotel", "es": "hotel", "ex": "Our hotel is near the beach." },
+    { "key": "places:taxi:library", "es": "biblioteca", "ex": "I read books at the library." },
+    { "key": "places:taxi:museum", "es": "museo", "ex": "The museum is open today." },
+    { "key": "places:taxi:pet shop", "es": "tienda de mascotas", "ex": "We buy dog food at the pet shop." },
+    { "key": "places:taxi:pharmacy", "es": "farmacia", "ex": "I need medicine from the pharmacy." },
+    { "key": "places:taxi:pizzeria", "es": "pizzería", "ex": "We eat pizza at the pizzeria." },
+    { "key": "places:taxi:police station", "es": "estación de policía", "ex": "The police station is behind the bank." },
+    { "key": "places:taxi:post office", "es": "oficina de correos", "ex": "I send a letter at the post office." },
+    { "key": "places:taxi:restaurant", "es": "restaurante", "ex": "We have dinner at a restaurant." },
+    { "key": "places:taxi:school", "es": "colegio, escuela", "ex": "My school is near my house." },
+    { "key": "places:taxi:shoe store", "es": "zapatería", "ex": "I need new shoes from the shoe store." },
+    { "key": "places:taxi:shopping mall", "es": "centro comercial", "ex": "The shopping mall is very big." },
+    { "key": "places:taxi:supermarket", "es": "supermercado", "ex": "We buy milk at the supermarket." },
+    { "key": "places:taxi:swimming pool", "es": "piscina", "ex": "The swimming pool is open in summer." },
+    { "key": "places:taxi:toy store", "es": "juguetería", "ex": "The children love the toy store." },
+    { "key": "places:taxi:train station", "es": "estación de tren", "ex": "The train station is far from here." },
+    { "key": "places:taxi:zoo", "es": "zoológico", "ex": "We see lions at the zoo." },
+    { "key": "places:taxi:stadium", "es": "estadio", "ex": "The football stadium is huge." },
+    { "key": "places:taxi:flower shop", "es": "floristería", "ex": "He buys roses at the flower shop." }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 30,
+   "tip_es": "Pide un lugar con: Where is the bank? Respuesta: It is next to the school."
+  },
+  {
+   "id": "a1-vb-11", "order": 11, "cefr": "A1",
+   "title": { "en": "Weather and seasons", "es": "Clima y estaciones" },
+   "theme": "weather",
+   "unit": { "level": "A1", "n": 14 },
+   "refs": [{ "source": "visual", "level": "A1", "topic": "weather" }],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 20,
+   "tip_es": "Para el clima usa It's + adjetivo: It's sunny. It's cold."
+  },
+  {
+   "id": "a1-vb-12", "order": 12, "cefr": "A1",
+   "title": { "en": "Adjectives: people and character", "es": "Adjetivos: personas y carácter" },
+   "theme": "adjectives-people",
+   "unit": { "level": "A1", "n": 9 },
+   "refs": [{ "source": "adjectives", "category": ["personality", "appearance"], "level": "A1" }],
+   "activities": ["listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 14
+  },
+  {
+   "id": "a1-vb-13", "order": 13, "cefr": "A1",
+   "title": { "en": "Adjectives: size, age, quantity", "es": "Adjetivos: tamaño, edad y cantidad" },
+   "theme": "adjectives-size-age",
+   "unit": { "level": "A1", "n": 3 },
+   "refs": [{ "source": "adjectives", "category": ["size-shape", "age-condition", "quantity-time"], "level": "A1" }],
+   "activities": ["listen", "match", "sort", "gap", "quiz"],
+   "size": 17
+  },
+  {
+   "id": "a1-vb-14", "order": 14, "cefr": "A1",
+   "title": { "en": "Adjectives: food, weather, opinion, senses", "es": "Adjetivos: comida, clima, opinión y sentidos" },
+   "theme": "adjectives-senses",
+   "unit": { "level": "A1", "n": 11 },
+   "refs": [{ "source": "adjectives", "category": ["food-taste", "weather", "opinion", "texture-touch", "sound", "materials", "places-cities"], "level": "A1" }],
+   "activities": ["listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 27
+  },
+  {
+   "id": "a1-vb-15", "order": 15, "cefr": "A1",
+   "title": { "en": "Adjectives: feelings", "es": "Adjetivos: sentimientos" },
+   "theme": "adjectives-feelings",
+   "unit": { "level": "A1", "n": 5 },
+   "refs": [{ "source": "adjectives", "category": ["feelings", "ed-ing"], "level": "A1" }],
+   "activities": ["listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 14,
+   "tip_es": "-ed describe cómo te sientes (I am bored); -ing describe lo que causa el sentimiento (The film is boring)."
+  },
+  {
+   "id": "a1-vb-16", "order": 16, "cefr": "A1",
+   "title": { "en": "Adverbs: how often, when", "es": "Adverbios de frecuencia y tiempo" },
+   "theme": "adverbs-frequency-time",
+   "unit": { "level": "A1", "n": 6 },
+   "refs": [
+    { "source": "adverbs", "type": ["frequency", "time", "focusing"], "level": "A1" },
+    { "source": "linking", "category": "sequence", "level": "A1" }
+   ],
+   "activities": ["listen", "match", "sort", "gap", "speak", "quiz"],
+   "size": 25
+  },
+  {
+   "id": "a1-vb-17", "order": 17, "cefr": "A1",
+   "title": { "en": "Adverbs: how, how much, where", "es": "Adverbios de modo, grado y lugar" },
+   "theme": "adverbs-manner-degree",
+   "unit": { "level": "A1", "n": 11 },
+   "refs": [{ "source": "adverbs", "type": ["manner", "degree", "place", "certainty"], "level": "A1" }],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 18
+  },
+  {
+   "id": "a1-vb-18", "order": 18, "cefr": "A1",
+   "title": { "en": "Linking words: and, but, because, so", "es": "Conectores básicos" },
+   "theme": "linking-basic",
+   "unit": { "level": "A1", "n": 7 },
+   "refs": [{ "source": "linking", "category": ["addition", "contrast", "condition", "reason", "result", "time", "choice"], "level": "A1" }],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 12
+  },
+  {
+   "id": "a1-vb-19", "order": 19, "cefr": "A1",
+   "title": { "en": "Verbs: daily routine", "es": "Verbos: rutina diaria" },
+   "theme": "verbs-routine",
+   "unit": { "level": "A1", "n": 2 },
+   "refs": [{ "source": "verbs", "file": "verb-lab", "keys": ["begin", "start", "finish", "arrive", "leave", "wait", "wash", "work", "live", "stay", "sit", "stand", "open", "close", "get", "go", "come", "have", "do", "eat"] }],
+   "activities": ["listen", "match", "forms", "gap", "speak", "quiz"],
+   "size": 20
+  },
+  {
+   "id": "a1-vb-20", "order": 20, "cefr": "A1",
+   "title": { "en": "Verbs: home and family", "es": "Verbos: casa y familia" },
+   "theme": "verbs-home",
+   "unit": { "level": "A1", "n": 5 },
+   "refs": [{ "source": "verbs", "file": "verb-lab", "keys": ["be", "need", "want", "like", "love", "hate", "help", "make", "keep", "put", "bring", "give", "take", "use", "show", "teach", "learn", "enjoy", "practice", "remember", "wear"] }],
+   "activities": ["listen", "match", "forms", "gap", "quiz"],
+   "size": 21
+  },
+  {
+   "id": "a1-vb-21", "order": 21, "cefr": "A1",
+   "title": { "en": "Verbs: town and shopping", "es": "Verbos: ciudad y compras" },
+   "theme": "verbs-town",
+   "unit": { "level": "A1", "n": 8 },
+   "refs": [
+    { "source": "verbs", "file": "verb-lab", "keys": ["visit", "travel", "shop", "sell", "pay", "spend", "send", "phone", "move", "stop", "try", "change", "turn", "jump", "fly", "find", "rain", "plan"] },
+    { "source": "verbs", "file": "verb-lab-extra", "keys": ["park", "watch", "snow"] }
+   ],
+   "examples": [
+    { "key": "verbs:verb-lab-extra:park", "ex": "I park my bike near the school." },
+    { "key": "verbs:verb-lab-extra:watch", "ex": "We watch a film on Friday night." },
+    { "key": "verbs:verb-lab-extra:snow", "ex": "It snows a lot in the mountains." }
+   ],
+   "activities": ["listen", "match", "forms", "gap", "quiz"],
+   "size": 21
+  },
+  {
+   "id": "a1-vb-22", "order": 22, "cefr": "A1",
+   "title": { "en": "Verbs: talking and past stories", "es": "Verbos: hablar y contar" },
+   "theme": "verbs-talking",
+   "unit": { "level": "A1", "n": 7 },
+   "refs": [
+    { "source": "verbs", "file": "verb-lab", "keys": ["say", "tell", "speak", "talk", "ask", "answer", "hear", "know", "understand", "forget", "feel", "meet", "see", "thank", "draw", "break", "cut", "fall"] },
+    { "source": "verbs", "file": "verb-lab-extra", "keys": ["smile", "add"] }
+   ],
+   "examples": [
+    { "key": "verbs:verb-lab-extra:smile", "ex": "She smiles when she sees her friends." },
+    { "key": "verbs:verb-lab-extra:add", "ex": "Please add some sugar to the tea." }
+   ],
+   "activities": ["listen", "match", "forms", "gap", "speak", "quiz"],
+   "size": 20
+  },
+  {
+   "id": "a1-vb-23", "order": 23, "cefr": "A1",
+   "title": { "en": "Phrasal verbs 1: routine and home", "es": "Phrasal verbs: rutina y casa" },
+   "theme": "phrasal-routine",
+   "unit": { "level": "A1", "n": 2 },
+   "refs": [{ "source": "phrasal", "level": "A1", "family": ["wake", "get", "eat", "sleep", "tidy", "switch", "wash", "clean", "drink", "stay", "lie", "put"] }],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 24
+  },
+  {
+   "id": "a1-vb-24", "order": 24, "cefr": "A1",
+   "title": { "en": "Phrasal verbs 2: going out", "es": "Phrasal verbs: salir y moverse" },
+   "theme": "phrasal-going-out",
+   "unit": { "level": "A1", "n": 15 },
+   "refs": [{ "source": "phrasal", "level": "A1", "family": ["come", "go", "turn", "take", "check", "call", "lock", "open", "pay"] },
+    { "source": "phrasal", "level": "A1", "family": "pick", "limit": 1 }
+   ],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 22
+  },
+  {
+   "id": "a1-vb-25", "order": 25, "cefr": "A1",
+   "title": { "en": "Sports and hobbies", "es": "Deportes y pasatiempos" },
    "theme": "sports",
-   "unit": {
-    "level": "A1",
-    "n": 6
-   },
+   "unit": { "level": "A1", "n": 6 },
    "refs": [],
    "words": [
-    {
-     "id": "a1-vb-25:football",
-     "w": "football",
-     "es": "fútbol",
-     "pos": "n",
-     "emoji": "⚽",
-     "ex": "My brother plays football every Saturday.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:tennis",
-     "w": "tennis",
-     "es": "tenis",
-     "pos": "n",
-     "emoji": "🎾",
-     "ex": "We play tennis in the park after school.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:basketball",
-     "w": "basketball",
-     "es": "baloncesto",
-     "pos": "n",
-     "emoji": "🏀",
-     "ex": "She is tall, so she is good at basketball.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:swimming",
-     "w": "swimming",
-     "es": "natación",
-     "pos": "n",
-     "emoji": "🏊",
-     "ex": "Swimming is my favourite sport in summer.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:cycling",
-     "w": "cycling",
-     "es": "ciclismo",
-     "pos": "n",
-     "emoji": "🚴",
-     "ex": "My dad likes cycling on Sundays.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:running",
-     "w": "running",
-     "es": "correr, atletismo",
-     "pos": "n",
-     "emoji": "🏃",
-     "ex": "Running every morning makes me feel good.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:volleyball",
-     "w": "volleyball",
-     "es": "voleibol",
-     "pos": "n",
-     "emoji": "🏐",
-     "ex": "They play volleyball on the beach.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:skiing",
-     "w": "skiing",
-     "es": "esquí",
-     "pos": "n",
-     "emoji": "⛷️",
-     "ex": "Skiing is fun, but it is cold.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:golf",
-     "w": "golf",
-     "es": "golf",
-     "pos": "n",
-     "emoji": "⛳",
-     "ex": "My grandfather plays golf with his friends.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:gymnastics",
-     "w": "gymnastics",
-     "es": "gimnasia",
-     "pos": "n",
-     "emoji": "🤸",
-     "ex": "She has gymnastics classes on Tuesdays.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:skating",
-     "w": "skating",
-     "es": "patinaje",
-     "pos": "n",
-     "emoji": "⛸️",
-     "ex": "Skating is easy when you practise a lot.",
-     "level": "A1"
-    },
-    {
-     "id": "a1-vb-25:baseball",
-     "w": "baseball",
-     "es": "béisbol",
-     "pos": "n",
-     "emoji": "⚾",
-     "ex": "He wants to watch a baseball game this weekend.",
-     "level": "A1"
-    }
+    { "id": "a1-vb-25:golf", "w": "golf", "es": "golf", "pos": "n", "emoji": "⛳", "ex": "My grandfather plays golf with his friends.", "level": "A1" },
+    { "id": "a1-vb-25:volleyball", "w": "volleyball", "es": "voleibol", "pos": "n", "emoji": "🏐", "ex": "They play volleyball on the beach.", "level": "A1" },
+    { "id": "a1-vb-25:baseball", "w": "baseball", "es": "béisbol", "pos": "n", "emoji": "⚾", "ex": "He wants to watch a baseball game this weekend.", "level": "A1" },
+    { "id": "a1-vb-25:skiing", "w": "skiing", "es": "esquí", "pos": "n", "emoji": "⛷️", "ex": "Skiing is fun, but it is cold.", "level": "A1" },
+    { "id": "a1-vb-25:skating", "w": "skating", "es": "patinaje", "pos": "n", "emoji": "⛸️", "ex": "Skating is easy when you practise a lot.", "level": "A1" },
+    { "id": "a1-vb-25:gymnastics", "w": "gymnastics", "es": "gimnasia", "pos": "n", "emoji": "🤸", "ex": "She has gymnastics classes on Tuesdays.", "level": "A1" },
+    { "id": "a1-vb-25:hiking", "w": "hiking", "es": "senderismo, caminatas", "pos": "n", "emoji": "🥾", "ex": "We go hiking in the mountains.", "level": "A1" },
+    { "id": "a1-vb-25:chess", "w": "chess", "es": "ajedrez", "pos": "n", "emoji": "♟️", "ex": "My grandfather plays chess with me.", "level": "A1" },
+    { "id": "a1-vb-25:rugby", "w": "rugby", "es": "rugby", "pos": "n", "emoji": "🏉", "ex": "Rugby is a popular sport in England.", "level": "A1" },
+    { "id": "a1-vb-25:boxing", "w": "boxing", "es": "boxeo", "pos": "n", "emoji": "🥊", "ex": "He does boxing three times a week.", "level": "A1" },
+    { "id": "a1-vb-25:karate", "w": "karate", "es": "karate", "pos": "n", "emoji": "🥋", "ex": "My cousin learns karate after school.", "level": "A1" },
+    { "id": "a1-vb-25:yoga", "w": "yoga", "es": "yoga", "pos": "n", "emoji": "🧘", "ex": "My mother does yoga every morning.", "level": "A1" },
+    { "id": "a1-vb-25:team", "w": "team", "es": "equipo", "pos": "n", "emoji": "👥", "ex": "Our team is very good.", "level": "A1" },
+    { "id": "a1-vb-25:player", "w": "player", "es": "jugador", "pos": "n", "emoji": "🏃", "ex": "He is the best player in the team.", "level": "A1" }
    ],
-   "activities": [
-    "cards",
-    "listen",
-    "match",
-    "gap",
-    "speak",
-    "quiz"
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 14
+  },
+  {
+   "id": "a1-vb-26", "order": 26, "cefr": "A1",
+   "title": { "en": "Food and the restaurant", "es": "Comida y restaurante" },
+   "theme": "food-restaurant",
+   "unit": { "level": "A1", "n": 4 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-26:lunch", "w": "lunch", "es": "almuerzo", "pos": "n", "emoji": "🍱", "ex": "We have lunch at twelve.", "level": "A1" },
+    { "id": "a1-vb-26:dinner", "w": "dinner", "es": "cena, comida de la noche", "pos": "n", "emoji": "🍽️", "ex": "Dinner is ready.", "level": "A1" },
+    { "id": "a1-vb-26:sandwich", "w": "sandwich", "es": "sándwich", "pos": "n", "emoji": "🥪", "ex": "I would like a cheese sandwich.", "level": "A1" },
+    { "id": "a1-vb-26:pizza", "w": "pizza", "es": "pizza", "pos": "n", "emoji": "🍕", "ex": "We eat pizza on Fridays.", "level": "A1" },
+    { "id": "a1-vb-26:pasta", "w": "pasta", "es": "pasta", "pos": "n", "emoji": "🍝", "ex": "My sister loves pasta with tomato.", "level": "A1" },
+    { "id": "a1-vb-26:hamburger", "w": "hamburger", "es": "hamburguesa", "pos": "n", "emoji": "🍔", "ex": "He orders a hamburger and a juice.", "level": "A1" },
+    { "id": "a1-vb-26:dessert", "w": "dessert", "es": "postre", "pos": "n", "emoji": "🍮", "ex": "What is the dessert today?", "level": "A1" },
+    { "id": "a1-vb-26:juice", "w": "juice", "es": "jugo", "pos": "n", "emoji": "🧃", "ex": "I drink orange juice in the morning.", "level": "A1" },
+    { "id": "a1-vb-26:tea", "w": "tea", "es": "té", "pos": "n", "emoji": "🍵", "ex": "My grandmother drinks tea with milk.", "level": "A1" },
+    { "id": "a1-vb-26:sugar", "w": "sugar", "es": "azúcar", "pos": "n", "emoji": "🍬", "ex": "Do you want sugar in your tea?", "level": "A1" },
+    { "id": "a1-vb-26:salt", "w": "salt", "es": "sal", "pos": "n", "emoji": "🧂", "ex": "Please pass the salt.", "level": "A1" },
+    { "id": "a1-vb-26:menu", "w": "menu", "es": "carta, menú", "pos": "n", "emoji": "📋", "ex": "Can I see the menu, please?", "level": "A1" },
+    { "id": "a1-vb-26:bill", "w": "bill", "es": "cuenta", "pos": "n", "emoji": "🧾", "ex": "The bill, please.", "level": "A1" },
+    { "id": "a1-vb-26:fork", "w": "fork", "es": "tenedor", "pos": "n", "emoji": "🍴", "ex": "I eat pasta with a fork.", "level": "A1" },
+    { "id": "a1-vb-26:knife", "w": "knife", "es": "cuchillo", "pos": "n", "emoji": "🔪", "ex": "Use a knife to cut the meat.", "level": "A1" },
+    { "id": "a1-vb-26:spoon", "w": "spoon", "es": "cuchara", "pos": "n", "emoji": "🥄", "ex": "I eat soup with a spoon.", "level": "A1" },
+    { "id": "a1-vb-26:bowl", "w": "bowl", "es": "tazón, plato hondo", "pos": "n", "emoji": "🥣", "ex": "She has a bowl of soup.", "level": "A1" }
    ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 17,
+   "tip_es": "En el restaurante: Can I have the menu, please? I'd like a pizza. The bill, please."
+  },
+  {
+   "id": "a1-vb-27", "order": 27, "cefr": "A1",
+   "title": { "en": "Shopping, money and prices", "es": "Compras, dinero y precios" },
+   "theme": "shopping-money",
+   "unit": { "level": "A1", "n": 4 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-27:money", "w": "money", "es": "dinero", "pos": "n", "emoji": "💰", "ex": "I don't have much money.", "level": "A1" },
+    { "id": "a1-vb-27:cash", "w": "cash", "es": "efectivo", "pos": "n", "emoji": "💵", "ex": "Do you pay in cash?", "level": "A1" },
+    { "id": "a1-vb-27:coin", "w": "coin", "es": "moneda", "pos": "n", "emoji": "🪙", "ex": "I have a coin in my pocket.", "level": "A1" },
+    { "id": "a1-vb-27:wallet", "w": "wallet", "es": "billetera", "pos": "n", "emoji": "👛", "ex": "My wallet is in my bag.", "level": "A1" },
+    { "id": "a1-vb-27:price", "w": "price", "es": "precio", "pos": "n", "emoji": "🏷️", "ex": "What is the price of this shirt?", "level": "A1" },
+    { "id": "a1-vb-27:sale", "w": "sale", "es": "oferta, rebajas", "pos": "n", "emoji": "🛍️", "ex": "There is a sale in the shop today.", "level": "A1" },
+    { "id": "a1-vb-27:customer", "w": "customer", "es": "cliente", "pos": "n", "emoji": "🧑‍💼", "ex": "The customer asks for a bigger size.", "level": "A1" },
+    { "id": "a1-vb-27:receipt", "w": "receipt", "es": "recibo, factura", "pos": "n", "emoji": "🧾", "ex": "Keep the receipt, please.", "level": "A1" },
+    { "id": "a1-vb-27:bag", "w": "bag", "es": "bolsa", "pos": "n", "emoji": "🛍️", "ex": "Do you want a bag?", "level": "A1" },
+    { "id": "a1-vb-27:credit-card", "w": "credit card", "es": "tarjeta de crédito", "pos": "n", "emoji": "💳", "ex": "Can I pay by credit card?", "level": "A1" },
+    { "id": "a1-vb-27:dollar", "w": "dollar", "es": "dólar", "pos": "n", "emoji": "💲", "ex": "This book is ten dollars.", "level": "A1" },
+    { "id": "a1-vb-27:euro", "w": "euro", "es": "euro", "pos": "n", "emoji": "💶", "ex": "The ticket is five euros.", "level": "A1" },
+    { "id": "a1-vb-27:pound", "w": "pound", "es": "libra", "pos": "n", "emoji": "💷", "ex": "A coffee is three pounds in London.", "level": "A1" },
+    { "id": "a1-vb-27:cent", "w": "cent", "es": "centavo", "pos": "n", "emoji": "🪙", "ex": "One dollar has one hundred cents.", "level": "A1" },
+    { "id": "a1-vb-27:peso", "w": "peso", "es": "peso", "pos": "n", "emoji": "💰", "ex": "In Colombia we pay with pesos.", "level": "A1" }
+   ],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 15,
+   "tip_es": "Para preguntar un precio: How much is it? How much are they?"
+  },
+  {
+   "id": "a1-vb-28", "order": 28, "cefr": "A1",
+   "title": { "en": "Household chores", "es": "Tareas del hogar" },
+   "theme": "chores",
+   "unit": { "level": "A1", "n": 2 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-28:housework", "w": "housework", "es": "oficios de la casa", "pos": "n", "emoji": "🧹", "ex": "I do housework on Saturday.", "level": "A1" },
+    { "id": "a1-vb-28:chore", "w": "chore", "es": "tarea doméstica", "pos": "n", "emoji": "📋", "ex": "Washing the dishes is my chore.", "level": "A1" },
+    { "id": "a1-vb-28:dishes", "w": "dishes", "es": "platos, loza", "pos": "n", "emoji": "🍽️", "ex": "I wash the dishes after dinner.", "level": "A1" },
+    { "id": "a1-vb-28:laundry", "w": "laundry", "es": "ropa sucia, lavado", "pos": "n", "emoji": "🧺", "ex": "My mother does the laundry on Sunday.", "level": "A1" },
+    { "id": "a1-vb-28:trash", "w": "trash", "es": "basura", "pos": "n", "emoji": "🗑️", "ex": "Take out the trash, please.", "level": "A1" },
+    { "id": "a1-vb-28:bin", "w": "bin", "es": "caneca, bote de basura", "pos": "n", "emoji": "🗑️", "ex": "Put the paper in the bin.", "level": "A1" },
+    { "id": "a1-vb-28:floor", "w": "floor", "es": "piso, suelo", "pos": "n", "emoji": "🟫", "ex": "The floor is wet.", "level": "A1" },
+    { "id": "a1-vb-28:rubbish", "w": "rubbish", "es": "basura", "pos": "n", "emoji": "🗑️", "ex": "Put the rubbish in the bin.", "level": "A1" },
+    { "id": "a1-vb-28:cupboard", "w": "cupboard", "es": "alacena, armario de cocina", "pos": "n", "emoji": "🗄️", "ex": "The plates are in the cupboard.", "level": "A1" },
+    { "id": "a1-vb-28:shelf", "w": "shelf", "es": "estante", "pos": "n", "emoji": "📚", "ex": "The books are on the shelf.", "level": "A1" },
+    { "id": "a1-vb-28:bathroom", "w": "bathroom", "es": "baño", "pos": "n", "emoji": "🛁", "ex": "I clean the bathroom on Saturday.", "level": "A1" },
+    { "id": "a1-vb-28:dishwasher", "w": "dishwasher", "es": "lavaplatos", "pos": "n", "emoji": "🍽️", "ex": "The dishwasher is full.", "level": "A1" },
+    { "id": "a1-vb-28:towel", "w": "towel", "es": "toalla", "pos": "n", "emoji": "🧖", "ex": "Put the towel in the bathroom.", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
+   "size": 13
+  },
+  {
+   "id": "a1-vb-29", "order": 29, "cefr": "A1",
+   "title": { "en": "Nature and landscape", "es": "Naturaleza y paisaje" },
+   "theme": "nature",
+   "unit": { "level": "A1", "n": 14 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-29:tree", "w": "tree", "es": "árbol", "pos": "n", "emoji": "🌳", "ex": "There is a big tree in the garden.", "level": "A1" },
+    { "id": "a1-vb-29:flower", "w": "flower", "es": "flor", "pos": "n", "emoji": "🌸", "ex": "She gives me a red flower.", "level": "A1" },
+    { "id": "a1-vb-29:river", "w": "river", "es": "río", "pos": "n", "emoji": "🏞️", "ex": "We swim in the river.", "level": "A1" },
+    { "id": "a1-vb-29:lake", "w": "lake", "es": "lago", "pos": "n", "emoji": "🏞️", "ex": "The lake is very quiet.", "level": "A1" },
+    { "id": "a1-vb-29:sea", "w": "sea", "es": "mar", "pos": "n", "emoji": "🌊", "ex": "The sea is blue today.", "level": "A1" },
+    { "id": "a1-vb-29:forest", "w": "forest", "es": "bosque", "pos": "n", "emoji": "🌲", "ex": "We walk in the forest.", "level": "A1" },
+    { "id": "a1-vb-29:grass", "w": "grass", "es": "pasto, césped", "pos": "n", "emoji": "🌱", "ex": "The cow eats the grass.", "level": "A1" },
+    { "id": "a1-vb-29:sky", "w": "sky", "es": "cielo", "pos": "n", "emoji": "☁️", "ex": "The sky is blue and clear.", "level": "A1" },
+    { "id": "a1-vb-29:hill", "w": "hill", "es": "colina", "pos": "n", "emoji": "⛰️", "ex": "Our house is on a hill.", "level": "A1" },
+    { "id": "a1-vb-29:field", "w": "field", "es": "campo", "pos": "n", "emoji": "🌾", "ex": "The farmer works in the field.", "level": "A1" },
+    { "id": "a1-vb-29:leaf", "w": "leaf", "es": "hoja", "pos": "n", "emoji": "🍃", "ex": "A green leaf falls from the tree.", "level": "A1" },
+    { "id": "a1-vb-29:rock", "w": "rock", "es": "roca, piedra", "pos": "n", "emoji": "🪨", "ex": "The boy sits on a big rock.", "level": "A1" },
+    { "id": "a1-vb-29:sand", "w": "sand", "es": "arena", "pos": "n", "emoji": "🏖️", "ex": "The children play in the sand.", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
+   "size": 13
+  },
+  {
+   "id": "a1-vb-30", "order": 30, "cefr": "A1",
+   "title": { "en": "Phone and technology", "es": "Teléfono y tecnología" },
+   "theme": "technology",
+   "unit": { "level": "A1", "n": 15 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-30:smartphone", "w": "smartphone", "es": "teléfono inteligente, celular", "pos": "n", "emoji": "📱", "ex": "My smartphone is new.", "level": "A1" },
+    { "id": "a1-vb-30:internet", "w": "internet", "es": "internet", "pos": "n", "emoji": "🌐", "ex": "We have internet at home.", "level": "A1" },
+    { "id": "a1-vb-30:website", "w": "website", "es": "sitio web", "pos": "n", "emoji": "💻", "ex": "This website is very useful.", "level": "A1" },
+    { "id": "a1-vb-30:app", "w": "app", "es": "aplicación", "pos": "n", "emoji": "📲", "ex": "I use an app to learn English.", "level": "A1" },
+    { "id": "a1-vb-30:screen", "w": "screen", "es": "pantalla", "pos": "n", "emoji": "🖥️", "ex": "The screen of my phone is broken.", "level": "A1" },
+    { "id": "a1-vb-30:keyboard", "w": "keyboard", "es": "teclado", "pos": "n", "emoji": "⌨️", "ex": "I type on the keyboard.", "level": "A1" },
+    { "id": "a1-vb-30:charger", "w": "charger", "es": "cargador", "pos": "n", "emoji": "🔌", "ex": "Where is my phone charger?", "level": "A1" },
+    { "id": "a1-vb-30:password", "w": "password", "es": "contraseña", "pos": "n", "emoji": "🔐", "ex": "Don't tell anyone your password.", "level": "A1" },
+    { "id": "a1-vb-30:laptop", "w": "laptop", "es": "portátil, computador portátil", "pos": "n", "emoji": "💻", "ex": "My laptop is on the desk.", "level": "A1" },
+    { "id": "a1-vb-30:tablet", "w": "tablet", "es": "tableta", "pos": "n", "emoji": "📱", "ex": "She reads books on her tablet.", "level": "A1" },
+    { "id": "a1-vb-30:headphones", "w": "headphones", "es": "audífonos", "pos": "n", "emoji": "🎧", "ex": "I listen to music with my headphones.", "level": "A1" },
+    { "id": "a1-vb-30:battery", "w": "battery", "es": "batería, pila", "pos": "n", "emoji": "🔋", "ex": "My phone battery is low.", "level": "A1" },
+    { "id": "a1-vb-30:wifi", "w": "wifi", "es": "wifi", "pos": "n", "emoji": "📶", "ex": "What is the wifi password?", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 13
+  },
+  {
+   "id": "a1-vb-31", "order": 31, "cefr": "A1",
+   "title": { "en": "Big numbers and measurements", "es": "Números grandes y medidas" },
+   "theme": "measurements",
+   "unit": { "level": "A1", "n": 14 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-31:thousand", "w": "thousand", "es": "mil", "pos": "n", "emoji": "🔢", "ex": "The ticket costs two thousand pesos.", "level": "A1" },
+    { "id": "a1-vb-31:million", "w": "million", "es": "millón", "pos": "n", "emoji": "🔢", "ex": "Bogotá has about eight million people.", "level": "A1" },
+    { "id": "a1-vb-31:half", "w": "half", "es": "mitad, medio", "pos": "n", "emoji": "➗", "ex": "I eat half of the pizza.", "level": "A1" },
+    { "id": "a1-vb-31:quarter", "w": "quarter", "es": "cuarto", "pos": "n", "emoji": "🕐", "ex": "It is a quarter past three.", "level": "A1" },
+    { "id": "a1-vb-31:kilo", "w": "kilo", "es": "kilo", "pos": "n", "emoji": "⚖️", "ex": "I want a kilo of apples.", "level": "A1" },
+    { "id": "a1-vb-31:gram", "w": "gram", "es": "gramo", "pos": "n", "emoji": "⚖️", "ex": "Add two hundred grams of rice.", "level": "A1" },
+    { "id": "a1-vb-31:litre", "w": "litre", "es": "litro", "pos": "n", "emoji": "🧴", "ex": "I drink two litres of water a day.", "level": "A1" },
+    { "id": "a1-vb-31:metre", "w": "metre", "es": "metro", "pos": "n", "emoji": "📏", "ex": "The room is four metres long.", "level": "A1" },
+    { "id": "a1-vb-31:centimetre", "w": "centimetre", "es": "centímetro", "pos": "n", "emoji": "📏", "ex": "This pencil is fifteen centimetres long.", "level": "A1" },
+    { "id": "a1-vb-31:kilometre", "w": "kilometre", "es": "kilómetro", "pos": "n", "emoji": "🛣️", "ex": "The school is one kilometre from here.", "level": "A1" },
+    { "id": "a1-vb-31:mile", "w": "mile", "es": "milla", "pos": "n", "emoji": "🛣️", "ex": "The airport is ten miles away.", "level": "A1" },
+    { "id": "a1-vb-31:height", "w": "height", "es": "estatura, altura", "pos": "n", "emoji": "📐", "ex": "What is your height?", "level": "A1" },
+    { "id": "a1-vb-31:weight", "w": "weight", "es": "peso (medida)", "pos": "n", "emoji": "⚖️", "ex": "The weight of the box is five kilos.", "level": "A1" },
+    { "id": "a1-vb-31:length", "w": "length", "es": "longitud, largo", "pos": "n", "emoji": "📏", "ex": "What is the length of the table?", "level": "A1" },
+    { "id": "a1-vb-31:distance", "w": "distance", "es": "distancia", "pos": "n", "emoji": "🧭", "ex": "The distance to the beach is short.", "level": "A1" }
+   ],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 15,
+   "tip_es": "En inglés británico se escribe litre y metre; en inglés americano, liter y meter."
+  },
+  {
+   "id": "a1-vb-32", "order": 32, "cefr": "A1",
+   "title": { "en": "Music and instruments", "es": "Música e instrumentos" },
+   "theme": "music",
+   "unit": { "level": "A1", "n": 6 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-32:music", "w": "music", "es": "música", "pos": "n", "emoji": "🎵", "ex": "I listen to music on the bus.", "level": "A1" },
+    { "id": "a1-vb-32:song", "w": "song", "es": "canción", "pos": "n", "emoji": "🎶", "ex": "This is my favourite song.", "level": "A1" },
+    { "id": "a1-vb-32:band", "w": "band", "es": "banda, grupo musical", "pos": "n", "emoji": "🎸", "ex": "My brother plays in a band.", "level": "A1" },
+    { "id": "a1-vb-32:guitar", "w": "guitar", "es": "guitarra", "pos": "n", "emoji": "🎸", "ex": "He plays the guitar very well.", "level": "A1" },
+    { "id": "a1-vb-32:piano", "w": "piano", "es": "piano", "pos": "n", "emoji": "🎹", "ex": "She has a piano lesson on Monday.", "level": "A1" },
+    { "id": "a1-vb-32:drums", "w": "drums", "es": "batería (instrumento)", "pos": "n", "emoji": "🥁", "ex": "The drums are very loud.", "level": "A1" },
+    { "id": "a1-vb-32:violin", "w": "violin", "es": "violín", "pos": "n", "emoji": "🎻", "ex": "My cousin plays the violin.", "level": "A1" },
+    { "id": "a1-vb-32:trumpet", "w": "trumpet", "es": "trompeta", "pos": "n", "emoji": "🎺", "ex": "He plays the trumpet in the school band.", "level": "A1" },
+    { "id": "a1-vb-32:flute", "w": "flute", "es": "flauta", "pos": "n", "emoji": "🪈", "ex": "She plays the flute at school.", "level": "A1" },
+    { "id": "a1-vb-32:concert", "w": "concert", "es": "concierto", "pos": "n", "emoji": "🎤", "ex": "We go to a concert on Saturday.", "level": "A1" },
+    { "id": "a1-vb-32:musician", "w": "musician", "es": "músico", "pos": "n", "emoji": "🧑‍🎤", "ex": "My uncle is a musician.", "level": "A1" },
+    { "id": "a1-vb-32:microphone", "w": "microphone", "es": "micrófono", "pos": "n", "emoji": "🎙️", "ex": "The singer has a microphone.", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "quiz"],
    "size": 12
+  },
+  {
+   "id": "a1-vb-33", "order": 33, "cefr": "A1",
+   "title": { "en": "Parties and celebrations", "es": "Fiestas y celebraciones" },
+   "theme": "parties",
+   "unit": { "level": "A1", "n": 12 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-33:party", "w": "party", "es": "fiesta", "pos": "n", "emoji": "🎉", "ex": "We have a party on Saturday.", "level": "A1" },
+    { "id": "a1-vb-33:birthday", "w": "birthday", "es": "cumpleaños", "pos": "n", "emoji": "🎂", "ex": "My birthday is in May.", "level": "A1" },
+    { "id": "a1-vb-33:gift", "w": "gift", "es": "regalo", "pos": "n", "emoji": "🎁", "ex": "I have a gift for you.", "level": "A1" },
+    { "id": "a1-vb-33:costume", "w": "costume", "es": "disfraz", "pos": "n", "emoji": "🎭", "ex": "She wears a funny costume to the party.", "level": "A1" },
+    { "id": "a1-vb-33:decoration", "w": "decoration", "es": "decoración, adorno", "pos": "n", "emoji": "🪅", "ex": "The decorations are red and gold.", "level": "A1" },
+    { "id": "a1-vb-33:photo", "w": "photo", "es": "foto", "pos": "n", "emoji": "📸", "ex": "Let's take a photo of the cake.", "level": "A1" },
+    { "id": "a1-vb-33:balloon", "w": "balloon", "es": "globo", "pos": "n", "emoji": "🎈", "ex": "The children have red balloons.", "level": "A1" },
+    { "id": "a1-vb-33:card", "w": "card", "es": "tarjeta", "pos": "n", "emoji": "💌", "ex": "She writes a birthday card.", "level": "A1" },
+    { "id": "a1-vb-33:invitation", "w": "invitation", "es": "invitación", "pos": "n", "emoji": "✉️", "ex": "Thank you for the invitation.", "level": "A1" },
+    { "id": "a1-vb-33:guest", "w": "guest", "es": "invitado", "pos": "n", "emoji": "🧑‍🤝‍🧑", "ex": "The guests arrive at seven.", "level": "A1" },
+    { "id": "a1-vb-33:christmas", "w": "Christmas", "es": "Navidad", "pos": "n", "emoji": "🎄", "ex": "We have dinner with family at Christmas.", "level": "A1" },
+    { "id": "a1-vb-33:wedding", "w": "wedding", "es": "boda", "pos": "n", "emoji": "💒", "ex": "My cousin has a wedding in June.", "level": "A1" },
+    { "id": "a1-vb-33:fireworks", "w": "fireworks", "es": "pólvora, fuegos artificiales", "pos": "n", "emoji": "🎆", "ex": "We watch the fireworks at midnight.", "level": "A1" },
+    { "id": "a1-vb-33:holiday", "w": "holiday", "es": "día festivo, vacaciones", "pos": "n", "emoji": "🏖️", "ex": "Monday is a holiday.", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 14
+  },
+  {
+   "id": "a1-vb-34", "order": 34, "cefr": "A1",
+   "title": { "en": "Hair, face and appearance", "es": "Cabello, cara y aspecto" },
+   "theme": "face-hair",
+   "unit": { "level": "A1", "n": 9 },
+   "refs": [],
+   "words": [
+    { "id": "a1-vb-34:head", "w": "head", "es": "cabeza", "pos": "n", "emoji": "🗣️", "ex": "My head hurts.", "level": "A1" },
+    { "id": "a1-vb-34:neck", "w": "neck", "es": "cuello", "pos": "n", "emoji": "🦒", "ex": "The giraffe has a long neck.", "level": "A1" },
+    { "id": "a1-vb-34:shoulder", "w": "shoulder", "es": "hombro", "pos": "n", "emoji": "🤷", "ex": "My shoulder is sore.", "level": "A1" },
+    { "id": "a1-vb-34:chin", "w": "chin", "es": "barbilla, mentón", "pos": "n", "emoji": "🙂", "ex": "He has a small chin.", "level": "A1" },
+    { "id": "a1-vb-34:cheek", "w": "cheek", "es": "mejilla", "pos": "n", "emoji": "😊", "ex": "She has red cheeks in the cold.", "level": "A1" },
+    { "id": "a1-vb-34:forehead", "w": "forehead", "es": "frente", "pos": "n", "emoji": "🤕", "ex": "Put a cold towel on your forehead.", "level": "A1" },
+    { "id": "a1-vb-34:eyebrow", "w": "eyebrow", "es": "ceja", "pos": "n", "emoji": "🤨", "ex": "He has thick black eyebrows.", "level": "A1" },
+    { "id": "a1-vb-34:eyelash", "w": "eyelash", "es": "pestaña", "pos": "n", "emoji": "👁️", "ex": "She has long eyelashes.", "level": "A1" },
+    { "id": "a1-vb-34:lips", "w": "lips", "es": "labios", "pos": "n", "emoji": "👄", "ex": "My lips are dry in winter.", "level": "A1" },
+    { "id": "a1-vb-34:moustache", "w": "moustache", "es": "bigote", "pos": "n", "emoji": "🥸", "ex": "My grandfather has a grey moustache.", "level": "A1" },
+    { "id": "a1-vb-34:ponytail", "w": "ponytail", "es": "cola de caballo", "pos": "n", "emoji": "👩", "ex": "She wears her hair in a ponytail.", "level": "A1" },
+    { "id": "a1-vb-34:freckles", "w": "freckles", "es": "pecas", "pos": "n", "emoji": "🧒", "ex": "The little girl has freckles on her nose.", "level": "A1" },
+    { "id": "a1-vb-34:hairstyle", "w": "hairstyle", "es": "peinado", "pos": "n", "emoji": "💇", "ex": "I like your new hairstyle.", "level": "A1" },
+    { "id": "a1-vb-34:braid", "w": "braid", "es": "trenza", "pos": "n", "emoji": "👧", "ex": "She has a long braid.", "level": "A1" }
+   ],
+   "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+   "size": 14
+  },
+  {
+   "id": "a1-vb-35", "order": 35, "cefr": "A1",
+   "title": { "en": "Phrasal verbs 3: in class and everyday orders", "es": "Phrasal verbs: en clase y órdenes cotidianas" },
+   "theme": "phrasal-class",
+   "unit": { "level": "A1", "n": 4 },
+   "refs": [{ "source": "phrasal", "level": "A1", "family": ["look", "sit", "stand", "talk", "throw", "write", "hurry", "wait", "point", "shut", "line", "climb", "jump", "think"] },
+    { "source": "phrasal", "level": "A1", "family": "pick", "limit": 1, "offset": 1 }
+   ],
+   "activities": ["listen", "match", "gap", "speak", "quiz"],
+   "size": 22,
+   "tip_es": "Cuidado: shut up es descortés. Mejor dile a alguien: Please be quiet."
   }
  ]
 }

@@ -131,7 +131,7 @@ const resolvedByLesson = [];
 for (const { file, lesson: l } of lessons) {
   const at = `${file} ${l.id ?? '(sin id)'}`;
   if (!ID_RE.test(l.id ?? '')) err(at, 'id no cumple ^(pre|a1|a2|b1|b2|c1|c2)-vb-\\d{2}$');
-  else if (cefrFromSlug(l.id.split('-vb-')[0]) !== l.cefr) err(at, `el id no corresponde al nivel ${l.cefr}`);
+  else if (cefrFromSlug(l.id.split('-vb-')[0].replace(/^pre$/, 'prea1')) !== l.cefr) err(at, `el id no corresponde al nivel ${l.cefr}`);
   if (seenIds.has(l.id)) err(at, `id duplicado (tambien en ${seenIds.get(l.id)})`);
   seenIds.set(l.id, file);
   if (!l.title?.en?.trim() || !l.title?.es?.trim()) err(at, 'title.en o title.es vacio');
