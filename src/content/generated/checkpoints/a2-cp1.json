@@ -1,0 +1,307 @@
+{
+  "id": "a2-cp1",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 1,
+  "units": [1, 2],
+  "covers": [1, 2],
+  "after": 2,
+  "classes": "5–6",
+  "title": "Checkpoint exam 1 · Units 1–2",
+  "intro_es": "Evalúa las unidades 1 y 2: el pasado simple (verbos regulares, irregulares y to be), used to, los cuantificadores (much, many, a few, a little, enough, plenty) y las preguntas indirectas. Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (correo de 35–45 palabras) y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Dan", "voice": "male", "accent": "uk" }, { "name": "Mia", "voice": "female", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "Did you go to the party on Saturday, Mia?" }, { "s": 1, "text": "No, I didn't. I wanted to go, but I was ill. I stayed at home and watched a film." }] },
+          { "speakers": [{ "name": "Customer", "voice": "male", "accent": "us" }, { "name": "Waitress", "voice": "female", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Excuse me, could you tell me where the toilets are, please?" }, { "s": 1, "text": "Of course. They're on the first floor, next to the stairs." }] },
+          { "speakers": [{ "name": "Sam", "voice": "male", "accent": "us" }, { "name": "Lena", "voice": "female", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Do you want sugar in your tea, Lena?" }, { "s": 1, "text": "Just a little, please. And a lot of milk. I'm very thirsty." }] },
+          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "us" }, { "name": "Tom", "voice": "male", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Do you like living in Bogotá, Tom?" }, { "s": 1, "text": "Yes, but I used to live in a small village by the sea. I moved here ten years ago." }] },
+          { "speakers": [{ "name": "Guest", "voice": "female", "accent": "uk" }, { "name": "Receptionist", "voice": "male", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "Excuse me, do you know what time the museum opens?" }, { "s": 1, "text": "I think it opens at nine, but let me check. Oh, no. It opens at half past nine." }] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "Why did Mia miss the party?", "options": ["She was at work.", "She was ill.", "She was on holiday."], "answer": 1, "explain_es": "Mia dice: «I was ill». Pasado simple de to be." },
+          { "type": "mc", "clip": 1, "q": "Where are the toilets?", "options": ["On the ground floor.", "Outside the café.", "On the first floor."], "answer": 2, "explain_es": "La camarera dice: «They're on the first floor»." },
+          { "type": "mc", "clip": 2, "q": "How much sugar does Lena want?", "options": ["A little.", "A lot.", "None."], "answer": 0, "explain_es": "Lena dice «Just a little». «A lot» se refiere a la leche." },
+          { "type": "mc", "clip": 3, "q": "When did Tom move to the city?", "options": ["Last year.", "Ten years ago.", "When he was ten."], "answer": 1, "explain_es": "Tom dice: «I moved here ten years ago»." },
+          { "type": "mc", "clip": 4, "q": "What time does the museum open?", "options": ["9:00", "9:15", "9:30"], "answer": 2, "explain_es": "Se corrige: «It opens at half past nine» = 9:30. Las nueve era su primera suposición." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a teacher and a student talking about a class party. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un profesor y a una estudiante hablando de una fiesta de clase. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "Planning the class party",
+            "speakers": [{ "name": "Mr Ortiz", "voice": "male", "accent": "us" }, { "name": "Julia", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Julia, can you help me with the class party? We need food and drinks." },
+              { "s": 1, "text": "Of course. How many students are coming?" },
+              { "s": 0, "text": "Twenty-four. And two teachers." },
+              { "s": 1, "text": "Is the party on Thursday?" },
+              { "s": 0, "text": "No, it's on Friday. Thursday is the exam." },
+              { "s": 1, "text": "Do we need a lot of juice?" },
+              { "s": 0, "text": "Not really. Two bottles is enough. But we need some cookies. Three boxes, please." },
+              { "s": 1, "text": "And where is the party?" },
+              { "s": 0, "text": "In Room twelve, next to the library." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Number of students: ___", "answer": "24", "accept": ["twenty-four", "twenty four", "twentyfour"], "explain_es": "«Twenty-four. And two teachers»: 24 estudiantes." },
+          { "type": "gap", "q": "Day of the party: ___", "answer": "Friday", "accept": ["friday"], "explain_es": "«No, it's on Friday». El jueves es el examen." },
+          { "type": "gap", "q": "Bottles of juice: ___", "answer": "2", "accept": ["two"], "explain_es": "«Two bottles is enough»." },
+          { "type": "gap", "q": "Boxes of cookies: ___", "answer": "3", "accept": ["three"], "explain_es": "«Three boxes, please»." },
+          { "type": "gap", "q": "The party is in Room ___", "answer": "12", "accept": ["twelve"], "explain_es": "«In Room twelve»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Mia and her grandfather",
+        "instructions": "You will hear a girl asking her grandfather about his childhood. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a una niña preguntándole a su abuelo por su infancia. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "A school project",
+            "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Grandpa", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Grandpa, can I ask you some questions for my school project?" },
+              { "s": 1, "text": "Of course, Mia. What do you want to know?" },
+              { "s": 0, "text": "Where did you live when you were a child?" },
+              { "s": 1, "text": "We lived on a farm near Salento. I used to get up at five every morning to help my father." },
+              { "s": 0, "text": "At five! Did you use to go to school by bus?" },
+              { "s": 1, "text": "No, there weren't any buses. I used to walk for an hour. When it rained, it took even longer." },
+              { "s": 0, "text": "And what did you use to do in the evenings? There wasn't a television, right?" },
+              { "s": 1, "text": "Right. We didn't have a television or a phone. We used to play cards and listen to the radio." },
+              { "s": 0, "text": "When did you move to the city?" },
+              { "s": 1, "text": "I moved to Bogotá when I was twenty. Suddenly everything was different. There were so many cars and so much noise!" },
+              { "s": 0, "text": "Do you miss the farm?" },
+              { "s": 1, "text": "Sometimes. I look back on those years with a smile." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What time did Grandpa get up on the farm?", "options": ["At five.", "At six.", "At seven."], "answer": 0, "explain_es": "«I used to get up at five every morning»." },
+          { "type": "tf", "q": "Grandpa used to go to school by bus.", "answer": "F", "explain_es": "Falso. «There weren't any buses. I used to walk for an hour»." },
+          { "type": "mc", "q": "What did the family use to do in the evenings?", "options": ["Watch television.", "Play cards and listen to the radio.", "Talk on the phone."], "answer": 1, "explain_es": "No tenían televisión ni teléfono: jugaban a las cartas y oían la radio." },
+          { "type": "mc", "q": "How old was Grandpa when he moved to Bogotá?", "options": ["Ten.", "Twenty.", "Thirty."], "answer": 1, "explain_es": "«I moved to Bogotá when I was twenty»." },
+          { "type": "tf", "q": "Grandpa looks back on his years on the farm with a smile.", "answer": "T", "explain_es": "Verdadero. «I look back on those years with a smile»." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "SUPERMARKET: We have run out of fresh bread today. New bread arrives tomorrow at 8 a.m.", "style": "sign" }, "q": "What does the notice say?", "options": ["There is no fresh bread today.", "There is a lot of bread today.", "The shop opens at 8 a.m. today."], "answer": 0, "explain_es": "«Run out of» = quedarse sin. Hoy no hay pan fresco." },
+          { "type": "mc", "notice": { "text": "Hi Lucía. Sorry, I didn't reply last night. My phone suddenly stopped working. I'll buy a new one on Saturday. Call me then! Marta", "style": "message" }, "q": "Why didn't Marta reply?", "options": ["She was at the cinema.", "She lost her friend's number.", "Her phone stopped working."], "answer": 2, "explain_es": "«My phone suddenly stopped working»." },
+          { "type": "mc", "notice": { "text": "LIBRARY: Please take only a few books at a time. Students can borrow up to three books for two weeks.", "style": "sign" }, "q": "How many books can students borrow?", "options": ["Only one.", "Up to three.", "As many as they want."], "answer": 1, "explain_es": "«Up to three books» = hasta tres libros." },
+          { "type": "mc", "notice": { "text": "INFORMATION: If you want to know when the next bus leaves, please ask at desk 2.", "style": "sign" }, "q": "Where can you find out the bus time?", "options": ["At desk 2.", "On the bus.", "At the café."], "answer": 0, "explain_es": "El aviso dice «ask at desk 2»." },
+          { "type": "mc", "notice": { "text": "Dear neighbours, there is little water in the building this week. Please don't use too much. Thank you. The manager", "style": "message" }, "q": "What does the manager want people to do?", "options": ["Call the manager.", "Wash the building.", "Use less water."], "answer": 2, "explain_es": "«Don't use too much» = usar menos agua." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word or words for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra o palabras correctas para cada espacio.",
+        "text": {
+          "title": "A message from Nico", "genre": "email",
+          "paragraphs": [
+            "Hi Sara,",
+            "Last weekend I (1) ___ to my grandparents' farm. I (2) ___ go there every summer when I was a child, so I have many happy memories. We (3) ___ lots of photos under the big tree. There wasn't (4) ___ noise, so it was very quiet. My grandmother made sandwiches for lunch, but there weren't (5) ___ for everybody.",
+            "Could you tell me (6) ___ free next Saturday? I want to show you the photos!",
+            "Nico"
+          ],
+          "glossary": [["farm", "finca, granja"], ["photo", "foto"], ["quiet", "tranquilo, silencioso"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["went", "go", "gone"], "answer": 0, "explain_es": "«Last weekend» pide pasado simple: went." },
+          { "type": "mc", "q": "(2)", "options": ["use to", "am used to", "used to"], "answer": 2, "explain_es": "Hábito pasado: used to + verbo base." },
+          { "type": "mc", "q": "(3)", "options": ["took", "made", "did"], "answer": 0, "explain_es": "Se dice «take photos» (tomar fotos); took es el pasado." },
+          { "type": "mc", "q": "(4)", "options": ["many", "much", "few"], "answer": 1, "explain_es": "Noise es incontable: much. En negativas: wasn't much noise." },
+          { "type": "mc", "q": "(5)", "options": ["too", "much", "enough"], "answer": 2, "explain_es": "«Weren't enough» = no había suficientes." },
+          { "type": "mc", "q": "(6)", "options": ["are you", "if you are", "you are"], "answer": 1, "explain_es": "Pregunta indirecta: Could you tell me if you are free…? Orden de afirmación." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · A new life in the city",
+        "instructions": "Read Laura's email. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de Laura. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "Moving to a new city", "genre": "email",
+          "paragraphs": [
+            "Hi Tom,",
+            "Thanks for your message. Here is my news from Medellín.",
+            "I moved here three months ago. When I was a child, I used to live in a small town with my grandparents. There weren't many shops, and we didn't have much noise or traffic. Every Sunday we used to eat lunch together at my grandmother's house.",
+            "Now my life is very different. I live in a small flat near the centre with two friends. We don't have much space, but the flat is cheap. I work in a bookshop from Monday to Friday. Last Saturday I noticed a nice café near my work, so I went there and had a coffee. Suddenly I met an old school friend! We talked for two hours.",
+            "I miss my grandmother, but I phone her every day. Could you tell me when you want to visit? There are a few good restaurants I want to show you.",
+            "Best wishes,",
+            "Laura"
+          ],
+          "glossary": [["bookshop", "librería"], ["flat", "apartamento"], ["miss", "extrañar"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "When did Laura move to Medellín?", "options": ["Last Saturday.", "Three months ago.", "When she was a child."], "answer": 1, "explain_es": "«I moved here three months ago»." },
+          { "type": "tf", "q": "There used to be a lot of traffic in Laura's old town.", "answer": "F", "explain_es": "Falso. «We didn't have much noise or traffic»." },
+          { "type": "mc", "q": "Who does Laura live with now?", "options": ["Two friends.", "Her grandparents.", "Her brother."], "answer": 0, "explain_es": "«I live in a small flat… with two friends»." },
+          { "type": "mc", "q": "What happened at the café?", "options": ["She got a new job.", "She lost her phone.", "She met an old friend."], "answer": 2, "explain_es": "«Suddenly I met an old school friend»." },
+          { "type": "tf", "q": "Laura phones her grandmother every day.", "answer": "T", "explain_es": "Verdadero. «I phone her every day»." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 1 and 2.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 1 y 2.",
+        "questions": [
+          { "type": "mc", "q": "I ___ my keys at the café yesterday.", "options": ["lose", "lost", "loses", "was lost"], "answer": 1, "explain_es": "«Yesterday» pide pasado simple: lost." },
+          { "type": "mc", "q": "They ___ at home last night. They were at the cinema.", "options": ["didn't", "don't", "aren't", "weren't"], "answer": 3, "explain_es": "Pasado negativo de to be: weren't." },
+          { "type": "mc", "q": "When I was young, I ___ play football every day.", "options": ["used to", "use to", "am used to", "used"], "answer": 0, "explain_es": "Hábito pasado: used to + verbo base." },
+          { "type": "mc", "q": "How ___ water do you drink every day?", "options": ["many", "few", "much", "little"], "answer": 2, "explain_es": "Water es incontable: how much." },
+          { "type": "mc", "q": "We haven't got ___ time. The film starts in five minutes.", "options": ["much", "many", "a few", "few"], "answer": 0, "explain_es": "Time es incontable y la frase es negativa: much." },
+          { "type": "mc", "q": "Could you tell me where ___?", "options": ["is the station", "the station does", "does the station", "the station is"], "answer": 3, "explain_es": "En pregunta indirecta el orden es de afirmación: where the station is." },
+          { "type": "gap", "q": "My parents ___ in Cali when I was a baby, but now they live in Pasto.", "answer": "lived", "explain_es": "Situación pasada terminada: lived." },
+          { "type": "gap", "q": "___ you use to play video games when you were ten?", "answer": "Did", "accept": ["did"], "explain_es": "Pregunta con used to: Did + sujeto + use to." },
+          { "type": "gap", "q": "There isn't ___ milk in the fridge. Can you buy some?", "answer": "much", "accept": ["any"], "explain_es": "Milk es incontable: much (o any) en negativas." },
+          { "type": "gap", "q": "Do you know what time the bank ___?", "answer": "opens", "explain_es": "Pregunta indirecta: sin do/does y con el verbo en -s." },
+          { "type": "error", "q": "Did you went to the party on Saturday?", "answer": "Did you go to the party on Saturday?", "accept": ["Did you go to the party on Saturday"], "explain_es": "Después de did el verbo va en forma base: go." },
+          { "type": "error", "q": "Could you tell me where is the post office?", "answer": "Could you tell me where the post office is?", "accept": ["Could you tell me where the post office is"], "explain_es": "En la pregunta indirecta el sujeto va antes del verbo." },
+          { "type": "order", "q": "to / long / used / have / hair / I .", "answer": "I used to have long hair.", "accept": ["I used to have long hair"], "explain_es": "Sujeto + used to + verbo base + complemento." },
+          { "type": "transform", "q": "Make the question polite. Start with «Do you know»: Where is the bus stop?", "answer": "Do you know where the bus stop is?", "accept": ["Do you know where the bus stop is"], "explain_es": "Do you know + where + sujeto + verbo." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          { "type": "mc", "image": "box", "q": "A box is a kind of ___.", "options": ["container", "memory", "quantity"], "answer": 0, "explain_es": "Container = recipiente." },
+          { "type": "gap", "image": "milk", "q": "We haven't got any more milk. We ran ___ of it.", "answer": "out", "explain_es": "Run out of = quedarse sin." },
+          { "type": "mc", "image": "clock", "q": "Class started a few minutes ___.", "options": ["before", "ago", "back"], "answer": 1, "explain_es": "Ago = hace (después de un periodo de tiempo)." },
+          { "type": "mc", "q": "Something strange ___ at school today. The lights went out.", "options": ["noticed", "wondered", "happened", "quit"], "answer": 2, "explain_es": "Happen = ocurrir, pasar." },
+          { "type": "mc", "q": "I ___ my job last month because I wanted to study.", "options": ["noticed", "quit", "remembered", "moved"], "answer": 1, "explain_es": "Quit a job = dejar un trabajo." },
+          { "type": "mc", "q": "I'm not sure if I have time. I ___ whether I can come.", "options": ["happen", "notice", "quit", "wonder"], "answer": 3, "explain_es": "I wonder whether = me pregunto si." },
+          { "type": "mc", "q": "Please be ___ to older people on the bus.", "options": ["enough", "plenty", "polite", "early"], "answer": 2, "explain_es": "Polite = educado, cortés." },
+          { "type": "gap", "q": "I have good memories of my c_________. I lived in a small town.", "answer": "childhood", "explain_es": "Childhood = infancia." },
+          { "type": "mc", "q": "Which word is NOT about time?", "options": ["ago", "back then", "at the time", "quantity"], "answer": 3, "explain_es": "Quantity = cantidad; las otras son expresiones de tiempo." },
+          { "type": "gap", "q": "He didn't want to ___ house, but the job was in another city.", "answer": "move", "explain_es": "Move house = mudarse." },
+          { "type": "gap", "q": "We have p_____ of food for the party. Nobody will be hungry.", "answer": "plenty", "explain_es": "Plenty of = mucho, de sobra." },
+          { "type": "mc", "q": "«A couple of» means about ___.", "options": ["two", "ten", "a hundred", "none"], "answer": 0, "explain_es": "A couple of = un par de, dos." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have a new friend, Alex, in your online English class. Write an email to Alex. Say: 1) what you did last weekend; 2) one thing you used to do when you were a child; 3) ask Alex a polite question with «Could you tell me …?».",
+        "prompt_es": "Tienes un nuevo amigo, Alex, en tu clase de inglés en línea. Escríbele un correo. Di: 1) qué hiciste el fin de semana pasado; 2) algo que solías hacer de niño/a; 3) hazle una pregunta cortés con «Could you tell me …?».",
+        "genre_es": "Correo informal",
+        "contentPoints": ["what you did last weekend", "something you used to do as a child", "one polite indirect question for Alex"],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use the simple past (visited, cooked, went).",
+          "Use used to + verb for a past habit.",
+          "Use an indirect question: Could you tell me + where / what / if + subject + verb.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Alex,\nLast weekend I visited my grandparents and we cooked lunch together. When I was a child, I used to play football every Saturday. Could you tell me what you did last weekend? Write soon!\nBest wishes,\nDaniel"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 90,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          { "text": "What did you do last weekend?", "seconds": 15 },
+          { "text": "Where did you live when you were a child?", "seconds": 15 },
+          { "text": "What did you use to do after school when you were younger?", "seconds": 15 },
+          { "text": "How much water do you drink every day?", "seconds": 15 },
+          { "text": "How many people are there in your family?", "seconds": 15 }
+        ],
+        "tips": ["I went to … / I visited …", "I used to … when I was a child.", "I drink a lot of / a little water."]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "Last Saturday I went to the supermarket with my mother. We bought a lot of fruit, but there wasn't much bread. A few years ago, I used to go there every day after school. Now I go only at the weekend with my friends. Could you tell me where the bakery is?"
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 20, "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Describe the places. Then answer the questions.",
+        "instructions_es": "Mira los dibujos. Describe los lugares. Después responde las preguntas.",
+        "images": ["supermarket", "bakery"],
+        "scope": "city",
+        "prompts": ["What can you see in the pictures? What can you buy in these places?", "What did you buy the last time you went shopping? How much did you buy?"],
+        "tips": ["This is a … / You can buy …", "I bought … last …", "I bought a lot of / a few / a little …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 40, "seconds": 60,
+        "title": "Part 4 · When I was a child",
+        "instructions": "Talk about your childhood. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de tu infancia. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "When I was a child",
+        "bullets": ["Where did you live and who did you live with?", "What did you use to do for fun?", "What do you remember most? Why?"],
+        "images": ["house", "school"],
+        "tips": ["I lived in … with …", "I used to play … / go to …", "I remember … because …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 90,
+        "title": "Part 5 · At a hotel reception",
+        "instructions": "You are at the reception of a hotel. The receptionist asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en la recepción de un hotel. El recepcionista te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Hotel reception. The examiner is the receptionist.",
+        "turns": [
+          { "say": "Good evening! Did you have a good journey?", "kind": "answer", "seconds": 15, "expect": "Yes, I did. / No, it was long. …" },
+          { "kind": "ask", "cue": "where / breakfast", "expect": "Could you tell me where I can have breakfast?", "reply": "Breakfast is on the first floor, from seven to ten.", "seconds": 15 },
+          { "say": "How many nights are you staying?", "kind": "answer", "seconds": 15, "expect": "I'm staying … nights." },
+          { "kind": "ask", "cue": "if / swimming pool", "expect": "Do you know if there is a swimming pool?", "reply": "Yes, there is. It's on the roof.", "seconds": 15 },
+          { "kind": "ask", "cue": "what time / restaurant / open", "expect": "Could you tell me what time the restaurant opens?", "reply": "It opens at seven in the evening.", "seconds": 15 }
+        ],
+        "tips": ["Could you tell me where …?", "Do you know if …?", "Could you tell me what time …?"]
+      }
+    ]
+  }
+}

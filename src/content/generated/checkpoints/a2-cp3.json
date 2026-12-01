@@ -1,0 +1,304 @@
+{
+  "id": "a2-cp3",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 3,
+  "units": [5, 6],
+  "covers": [5, 6],
+  "after": 6,
+  "classes": "23–24",
+  "title": "Checkpoint exam 3 · Units 5–6",
+  "intro_es": "Evalúa las unidades 5 y 6: el futuro con be going to y will, los modales de obligación y consejo (have to, should, had better), los phrasal verbs y las peticiones (Can / Could / Would you mind …?). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (correo de 35–45 palabras) y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Kate", "voice": "female", "accent": "us" }, { "name": "Leo", "voice": "male", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "What are you going to do on Saturday, Leo?" }, { "s": 1, "text": "I'm going to visit my grandmother. My brother is going to play football." }] },
+          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "uk" }, { "name": "Man", "voice": "male", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "It's very hot in here." }, { "s": 1, "text": "I'll open the window. Do you want me to turn off the fan too?" }, { "s": 0, "text": "No, leave it on, thanks." }] },
+          { "speakers": [{ "name": "Visitor", "voice": "male", "accent": "uk" }, { "name": "Clerk", "voice": "female", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "Excuse me, could you help me? I can't find the form." }, { "s": 1, "text": "Of course. You have to fill it out at desk 3. Then you hand it in at desk 5." }] },
+          { "speakers": [{ "name": "Ruth", "voice": "female", "accent": "uk" }, { "name": "Paul", "voice": "male", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "You should see a doctor, Paul. You look terrible." }, { "s": 1, "text": "I know. But I have to study tonight. I have an exam tomorrow." }, { "s": 0, "text": "You'd better go to bed early, then." }] },
+          { "speakers": [{ "name": "Neighbour", "voice": "female", "accent": "us" }, { "name": "Boy", "voice": "male", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Would you mind turning down the music? I'm trying to sleep." }, { "s": 1, "text": "Oh, I'm sorry! Of course. I'll turn it off right away." }] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What is Leo going to do on Saturday?", "options": ["Visit his grandmother.", "Play football.", "Go shopping."], "answer": 0, "explain_es": "Leo: «I'm going to visit my grandmother». El fútbol es de su hermano." },
+          { "type": "mc", "clip": 1, "q": "What will the man do?", "options": ["Turn off the fan.", "Close the door.", "Open the window."], "answer": 2, "explain_es": "«I'll open the window». La mujer dice que el ventilador se queda encendido." },
+          { "type": "mc", "clip": 2, "q": "Where must the man hand in the form?", "options": ["Desk 3.", "Desk 5.", "Desk 1."], "answer": 1, "explain_es": "Lo rellena en el mostrador 3 y lo entrega en el 5." },
+          { "type": "mc", "clip": 3, "q": "What does Ruth advise Paul to do?", "options": ["Go to bed early.", "Study all night.", "Miss the exam."], "answer": 0, "explain_es": "«You'd better go to bed early»." },
+          { "type": "mc", "clip": 4, "q": "What does the boy say he will do?", "options": ["Go to sleep.", "Go outside.", "Turn the music off."], "answer": 2, "explain_es": "«I'll turn it off right away»." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a teacher talking to a student about a school trip. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una profesora hablando con un estudiante sobre una excursión escolar. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "School trip information",
+            "speakers": [{ "name": "Ms Vega", "voice": "female", "accent": "uk" }, { "name": "Leo", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Leo, here is the information for the school trip. We're going to visit the science museum." },
+              { "s": 1, "text": "When are we going?" },
+              { "s": 0, "text": "Next Thursday. The bus leaves at a quarter past eight, so you have to be at school at eight o'clock." },
+              { "s": 1, "text": "What do I have to bring?" },
+              { "s": 0, "text": "Bring a packed lunch and a notebook. You'd better leave your phone at home." },
+              { "s": 1, "text": "Is it free?" },
+              { "s": 0, "text": "No, it costs nine dollars. Please give me the money by Tuesday. And fill out this form and hand it in right away." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Day of the trip: ___", "answer": "Thursday", "accept": ["thursday"], "explain_es": "«Next Thursday»." },
+          { "type": "gap", "q": "Be at school at: ___", "answer": "8:00", "accept": ["8", "eight", "8.00", "8 o'clock", "eight o'clock"], "explain_es": "«You have to be at school at eight o'clock». El autobús sale a las 8:15." },
+          { "type": "gap", "q": "Bring a packed ___ and a notebook.", "answer": "lunch", "accept": ["a lunch"], "explain_es": "«Bring a packed lunch and a notebook»." },
+          { "type": "gap", "q": "Cost of the trip: $ ___", "answer": "9", "accept": ["nine", "$9", "9 dollars"], "explain_es": "«It costs nine dollars»." },
+          { "type": "gap", "q": "Give the money to the teacher by: ___", "answer": "Tuesday", "accept": ["tuesday"], "explain_es": "«Give me the money by Tuesday»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Alex and Sofia",
+        "instructions": "You will hear two flatmates talking before a trip. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos compañeros de piso hablando antes de un viaje. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "Before the trip",
+            "speakers": [{ "name": "Sofia", "voice": "female", "accent": "us" }, { "name": "Alex", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Hi Alex! Are you ready for your trip to Lima?" },
+              { "s": 1, "text": "Almost. I'm flying tomorrow morning, so I have a lot to do tonight." },
+              { "s": 0, "text": "What are you going to do first?" },
+              { "s": 1, "text": "First I'm going to pack my suitcase. Then I have to fill out an online form for the airline. It's urgent. The deadline is tonight." },
+              { "s": 0, "text": "You'd better do it right away, then. Can I help?" },
+              { "s": 1, "text": "Actually, yes. Would you mind looking after my plants for a week?" },
+              { "s": 0, "text": "Of course not. I'll water them every Monday." },
+              { "s": 1, "text": "Thanks! And could you pick up my parcel from the post office? I think it's going to arrive on Wednesday." },
+              { "s": 0, "text": "Sure. Is there anything else?" },
+              { "s": 1, "text": "Just one thing. Please turn off the heating when you leave the flat." },
+              { "s": 0, "text": "No problem. I'll do it. Have a great trip!" }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "When is Alex flying to Lima?", "options": ["Tonight.", "Tomorrow morning.", "On Wednesday."], "answer": 1, "explain_es": "«I'm flying tomorrow morning»." },
+          { "type": "tf", "q": "Alex has to fill out a form before tonight is over.", "answer": "T", "explain_es": "Verdadero. «It's urgent. The deadline is tonight»." },
+          { "type": "mc", "q": "What does Alex want Sofia to do when she leaves the flat?", "options": ["Water the plants.", "Pick up the parcel.", "Turn off the heating."], "answer": 2, "explain_es": "«Please turn off the heating when you leave the flat»." },
+          { "type": "mc", "q": "When is the parcel going to arrive?", "options": ["On Monday.", "On Wednesday.", "Tomorrow."], "answer": 1, "explain_es": "«It's going to arrive on Wednesday». El lunes es para regar las plantas." },
+          { "type": "tf", "q": "Sofia says she can't help Alex.", "answer": "F", "explain_es": "Falso. Sofia acepta todo: «Of course not», «Sure», «No problem»." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "STAFF ONLY: Please put away all tools after use and turn off the lights when you leave.", "style": "sign" }, "q": "What must staff do when they leave?", "options": ["Turn off the lights.", "Turn on the lights.", "Leave the tools out."], "answer": 0, "explain_es": "«Turn off the lights when you leave»." },
+          { "type": "mc", "notice": { "text": "Hi Eva, could you pick up Tom from school today? I'm about to go into a meeting and I can't leave. I'll be home at six. Thanks! Mum", "style": "message" }, "q": "What does Mum want Eva to do?", "options": ["Go to a meeting.", "Collect Tom from school.", "Come home at six."], "answer": 1, "explain_es": "«Pick up Tom from school» = recoger a Tom." },
+          { "type": "mc", "notice": { "text": "LIBRARY: Please hand in your books before 5 p.m. on the last day of the month. Late books cost one dollar a day.", "style": "sign" }, "q": "What do you have to do before 5 p.m.?", "options": ["Pay one dollar.", "Take out books.", "Return your books."], "answer": 2, "explain_es": "«Hand in» = entregar, devolver." },
+          { "type": "mc", "notice": { "text": "Sorry, I'm afraid I can't come tonight. I have to look after my little brother. Let's meet tomorrow. Dani", "style": "message" }, "q": "Why can't Dani come tonight?", "options": ["He is ill.", "He has to look after his brother.", "He has a test tomorrow."], "answer": 1, "explain_es": "«I have to look after my little brother»." },
+          { "type": "mc", "notice": { "text": "Please fill out this form and give it to the receptionist. You'd better do it before you see the doctor.", "style": "sign" }, "q": "What should patients do?", "options": ["Take the form home.", "See the doctor first.", "Fill in a form before they see the doctor."], "answer": 2, "explain_es": "«You'd better do it before you see the doctor»." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word or words for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra o palabras correctas para cada espacio.",
+        "text": {
+          "title": "A message from Nico", "genre": "email",
+          "paragraphs": [
+            "Hi Marta,",
+            "Thanks for your help today. I have to (1) ___ my project tomorrow morning, so it is urgent. I'm going (2) ___ stay at the office tonight. Could you please (3) ___ up the report from the printer? Would you mind (4) ___ the window? It's cold.",
+            "I'm (5) ___ that I can't help you on Friday. When you leave, please turn (6) ___ the lights.",
+            "Thanks,",
+            "Nico"
+          ],
+          "glossary": [["project", "proyecto"], ["printer", "impresora"], ["cold", "frío"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["hand up", "hand on", "hand in"], "answer": 2, "explain_es": "Hand in = entregar un trabajo." },
+          { "type": "mc", "q": "(2)", "options": ["for", "to", "will"], "answer": 1, "explain_es": "Be going to + verbo base." },
+          { "type": "mc", "q": "(3)", "options": ["pick", "put", "turn"], "answer": 0, "explain_es": "Pick up = recoger." },
+          { "type": "mc", "q": "(4)", "options": ["closing", "close", "to close"], "answer": 0, "explain_es": "Would you mind + -ing." },
+          { "type": "mc", "q": "(5)", "options": ["fear", "afraid", "scare"], "answer": 1, "explain_es": "I'm afraid (that) = temo que, lo siento pero." },
+          { "type": "mc", "q": "(6)", "options": ["on", "over", "off"], "answer": 2, "explain_es": "Al salir se apagan las luces: turn off." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · The school festival",
+        "instructions": "Read the email from a teacher. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de una profesora. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "Our school festival", "genre": "email",
+          "paragraphs": [
+            "Dear students,",
+            "Our school festival is going to be on Saturday. It is going to be a big day, so we all have to work together.",
+            "The deadline for the posters is Wednesday. You should hand them in right away if they are ready. Mr Díaz is in charge of the music, and Ms Torres is going to look after the food stand.",
+            "Some things are urgent. You have to fill out the permission form and bring it back before Friday. You'd better do it today, because we are not going to accept late forms. You don't have to bring money, because the tickets are free.",
+            "If it rains, we will move the festival to the sports hall. Please put away your chairs after the event. If you have any questions, I'll get back to you tomorrow.",
+            "Ms Rojas"
+          ],
+          "glossary": [["festival", "festival, feria"], ["poster", "afiche, cartel"], ["event", "evento"], ["sports hall", "coliseo, gimnasio"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "When is the deadline for the posters?", "options": ["Friday.", "Saturday.", "Wednesday."], "answer": 2, "explain_es": "«The deadline for the posters is Wednesday»." },
+          { "type": "mc", "q": "Who is going to look after the food stand?", "options": ["Ms Torres.", "Mr Díaz.", "The students."], "answer": 0, "explain_es": "Mr Díaz se encarga de la música; Ms Torres de la comida." },
+          { "type": "tf", "q": "Students have to pay to come to the festival.", "answer": "F", "explain_es": "Falso. «The tickets are free»." },
+          { "type": "mc", "q": "What do students have to bring back before Friday?", "options": ["Money.", "The permission form.", "Their posters."], "answer": 1, "explain_es": "«Fill out the permission form and bring it back before Friday». Los afiches son para el miércoles." },
+          { "type": "tf", "q": "The festival will be in the sports hall if it rains.", "answer": "T", "explain_es": "Verdadero. «If it rains, we will move the festival to the sports hall»." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 5 and 6.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 5 y 6.",
+        "questions": [
+          { "type": "mc", "q": "My parents ___ a new car next month. They saved the money last year.", "options": ["are going buy", "going to buy", "are go to buy", "are going to buy"], "answer": 3, "explain_es": "Plan ya decidido: be going to + verbo base." },
+          { "type": "mc", "q": "You ___ wear a uniform at this school. It's the rule.", "options": ["have to", "should to", "had better to", "can to"], "answer": 0, "explain_es": "Obligación: have to + verbo base." },
+          { "type": "mc", "q": "It's cold outside. You ___ take a coat.", "options": ["have better", "had better", "would better", "better to"], "answer": 1, "explain_es": "Consejo fuerte: had better + verbo base." },
+          { "type": "mc", "q": "The shop is open until ten, so we ___ hurry.", "options": ["doesn't have to", "don't have to", "mustn't to", "have not to"], "answer": 1, "explain_es": "Ausencia de obligación: don't have to." },
+          { "type": "mc", "q": "Would you mind ___ the door, please?", "options": ["close", "to close", "closing", "closed"], "answer": 2, "explain_es": "Would you mind + -ing." },
+          { "type": "mc", "q": "The music is too loud. Please turn ___.", "options": ["off it", "off to it", "it of", "it off"], "answer": 3, "explain_es": "Con un pronombre, el phrasal verb se separa: turn it off." },
+          { "type": "gap", "q": "I can't talk now. I'm about ___ start a meeting.", "answer": "to", "explain_es": "Be about to + verbo base = estar a punto de." },
+          { "type": "gap", "q": "You ___ better see a doctor. You look ill.", "answer": "had", "explain_es": "Had better + verbo base." },
+          { "type": "gap", "q": "Could you ___ me a favour, please?", "answer": "do", "explain_es": "Do someone a favour = hacerle un favor a alguien." },
+          { "type": "gap", "q": "«It's very hot in here.» «I ___ open the window.»", "answer": "will", "accept": ["'ll", "’ll"], "explain_es": "Decisión espontánea u oferta: will." },
+          { "type": "error", "q": "Could you to help me with this form?", "answer": "Could you help me with this form?", "accept": ["Could you help me with this form"], "explain_es": "Después de could va el verbo base, sin to." },
+          { "type": "error", "q": "Please turn off it.", "answer": "Please turn it off.", "accept": ["Please turn it off"], "explain_es": "El pronombre va entre el verbo y la partícula." },
+          { "type": "order", "q": "going / to / what / are / do / you / this / weekend / ?", "answer": "What are you going to do this weekend?", "accept": ["What are you going to do this weekend"], "explain_es": "Wh- + be + sujeto + going to + verbo base." },
+          { "type": "transform", "q": "Make a polite request with «Would you mind»: Open the window, please.", "answer": "Would you mind opening the window?", "accept": ["Would you mind opening the window", "Would you mind opening the window, please?"], "explain_es": "Would you mind + -ing." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          { "type": "mc", "image": "baby", "q": "I look ___ my baby brother when my mum is at work.", "options": ["for", "at", "after"], "answer": 2, "explain_es": "Look after = cuidar." },
+          { "type": "gap", "image": "computer", "q": "Before you leave, please turn ___ the computer.", "answer": "off", "explain_es": "Turn off = apagar." },
+          { "type": "mc", "image": "box", "q": "When you finish playing, put your toys ___.", "options": ["away", "off", "up", "out"], "answer": 0, "explain_es": "Put away = guardar, recoger." },
+          { "type": "mc", "q": "Can I ask you a ___? Could you lend me your pen?", "options": ["plan", "deadline", "favour", "backup"], "answer": 2, "explain_es": "Ask a favour = pedir un favor." },
+          { "type": "mc", "q": "Don't worry. I'll call the plumber ___.", "options": ["so far", "right away", "in case", "back then"], "answer": 1, "explain_es": "Right away = de inmediato." },
+          { "type": "mc", "q": "The meeting isn't important, so let's ___ it until next week.", "options": ["require", "warn", "achieve", "postpone"], "answer": 3, "explain_es": "Postpone = aplazar." },
+          { "type": "mc", "q": "Ms Ruiz is ___ the school library. She decides everything.", "options": ["in case of", "in charge of", "in front of", "in spite of"], "answer": 1, "explain_es": "In charge of = encargada de." },
+          { "type": "gap", "q": "Please f___ out this form with your name and address.", "answer": "fill", "explain_es": "Fill out a form = rellenar un formulario." },
+          { "type": "mc", "q": "Which word is different?", "options": ["pick up", "turn off", "fill out", "deadline"], "answer": 3, "explain_es": "Deadline es un sustantivo; las otras son phrasal verbs." },
+          { "type": "gap", "q": "I need to s___ out a problem with my bank card.", "answer": "sort", "explain_es": "Sort out = resolver, arreglar." },
+          { "type": "gap", "q": "I'm sorry, I'm a_____ the shop is closed.", "answer": "afraid", "explain_es": "I'm afraid (that) = lamento decirte que." },
+          { "type": "mc", "q": "Make a ___ of your files in case the computer breaks.", "options": ["plan", "favour", "backup", "deadline"], "answer": 2, "explain_es": "Backup = copia de seguridad." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You are going to have a small party at your house. Write an email to your friend Lucas. Say: 1) what you are going to do; 2) ask Lucas for a favour with «Could you …?» or «Would you mind …?»; 3) one thing you have to do first.",
+        "prompt_es": "Vas a hacer una fiesta pequeña en tu casa. Escríbele un correo a tu amigo Lucas. Di: 1) qué vas a hacer; 2) pídele un favor con «Could you …?» o «Would you mind …?»; 3) algo que tienes que hacer primero.",
+        "genre_es": "Correo informal",
+        "contentPoints": ["your plan (going to)", "a favour with Could you / Would you mind", "one thing you have to do first"],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use be going to for the plan.",
+          "Use Could you + base verb or Would you mind + -ing.",
+          "Use have to or had better for the thing you must do.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Lucas,\nI'm going to have a small party on Saturday. Could you bring some music, please? Would you mind helping me on Friday? I have to clean the house and put away my books. I'll send you my address tonight.\nThanks,\nSara"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 90,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          { "text": "What are you going to do this weekend?", "seconds": 15 },
+          { "text": "What do you have to do at home every week?", "seconds": 15 },
+          { "text": "What should people do to stay healthy?", "seconds": 15 },
+          { "text": "Who looks after you when you are ill?", "seconds": 15 },
+          { "text": "What do you turn off or turn on before you go to bed?", "seconds": 15 }
+        ],
+        "tips": ["I'm going to …", "I have to … every week.", "People should …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "I'm going to move to a new flat next month, so I have a lot to do. Today I'm going to pick up my boxes and put away my books. Would you mind helping me on Saturday? I'll make lunch for everyone. You'd better come early, because we have to finish before dark."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 20, "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say what you can see. Then answer the questions.",
+        "instructions_es": "Mira los dibujos. Di qué ves. Después responde las preguntas.",
+        "images": ["suitcase", "airport"],
+        "scope": "travel",
+        "prompts": ["What can you see in the pictures?", "Imagine you are going to travel tomorrow. What are you going to take, and what do you have to do first?"],
+        "tips": ["I can see a … / This is …", "I'm going to take …", "First I have to …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 40, "seconds": 60,
+        "title": "Part 4 · Planning a party",
+        "instructions": "Talk about a party you want to have. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de una fiesta que quieres hacer. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "Planning a party",
+        "bullets": ["What are you going to do? Who are you going to invite?", "What do you have to do before the party?", "What favour can you ask a friend?"],
+        "images": ["cake", "house", "telephone"],
+        "tips": ["I'm going to have a party at …", "I have to buy … / clean …", "Could you … ? / Would you mind …-ing?"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 90,
+        "title": "Part 5 · At the school office",
+        "instructions": "You are at the office of a school. The secretary asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en la oficina de un colegio. La secretaria te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "School office. The examiner is the secretary.",
+        "turns": [
+          { "say": "Hello. How can I help you?", "kind": "answer", "seconds": 15, "expect": "I need to … / I have to …" },
+          { "kind": "ask", "cue": "help / form", "expect": "Could you help me with this form?", "reply": "Of course. You have to fill out this part first.", "seconds": 15 },
+          { "say": "Can you hand in the form today?", "kind": "answer", "seconds": 15, "expect": "Yes, I'll … / I'm afraid I can't …" },
+          { "kind": "ask", "cue": "mind / open the window / hot", "expect": "Would you mind opening the window? It's hot.", "reply": "Not at all. I'll open it right away.", "seconds": 15 },
+          { "say": "What are you going to do after this?", "kind": "answer", "seconds": 15, "expect": "I'm going to …" }
+        ],
+        "tips": ["Could you …?", "Would you mind …-ing?", "I'm afraid I can't …"]
+      }
+    ]
+  }
+}
