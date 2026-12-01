@@ -5,6 +5,7 @@ import { ACMSG, BOOK_TITLES, mcqBank, missionDefs, orderBank, sortBank, spotBank
 import { rooms, type Station } from "./map";
 import { sfx } from "./sfx";
 import { Fit } from "../shared/Fit";
+import { vocabArt } from "@/content/vocabArt";
 
 type Props = { station: Station; level: string; lang: Lang; fake: boolean; onDone: () => void; onClose: () => void };
 
@@ -96,6 +97,8 @@ function McqTask({ id, tiers, onWin, onMiss, lang }: TaskProps & { id: string; l
   const [heard, setHeard] = useState(false);
   const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
   const emoji = /\p{Extended_Pictographic}/u.test(q.q) && q.q.length <= 6;
+  // Picture cards: our own drawing of the answer word when we have one, else the emoji.
+  const art = emoji ? vocabArt(q.options[q.a]) : undefined;
 
   const choose = (o: { o: string; ok: boolean }) => {
     if (o.ok) onWin();
@@ -114,7 +117,9 @@ function McqTask({ id, tiers, onWin, onMiss, lang }: TaskProps & { id: string; l
           {(!canSpeak || heard) && <span style={{ fontSize: 13, color: "rgba(242,239,230,0.55)" }}>{canSpeak ? (lang === "es" ? "Puedes repetirlo." : "You can play it again.") : `“${q.say}”`}</span>}
         </div>
       ) : (
-        <div style={{ textAlign: "center", margin: "4px 0 16px", font: emoji ? "400 64px sans-serif" : "700 19px Archivo,sans-serif", lineHeight: 1.3 }}>{q.q}</div>
+        <div style={{ textAlign: "center", margin: "4px 0 16px", font: emoji ? "400 64px sans-serif" : "700 19px Archivo,sans-serif", lineHeight: 1.3 }}>
+          {art ? <img src={art} alt="" draggable={false} style={{ width: 76, height: 76, objectFit: "contain", verticalAlign: "middle" }} /> : q.q}
+        </div>
       )}
       <div style={{ display: "grid", gridTemplateColumns: opts.every((o) => o.o.length < 14) ? "1fr 1fr" : "1fr", gap: 8 }}>
         {opts.map((o) => (

@@ -178,7 +178,8 @@
 
   // Own illustration (art.js) when we have one for this word, else the emoji.
   function art(x) {
-    var u = window.FM_ART && window.FM_ART[x.en];
+    // Not for verbs/jobs: the shared map is nouns (e.g. 'fish' the animal, 'dentist' the shop).
+    var u = x.pack !== 'verbs' && x.pack !== 'jobs' && window.FM_ART && window.FM_ART[x.en];
     return u ? '<img class="art" src="' + u + '" alt="" draggable="false">' : A.esc(x.emoji);
   }
 

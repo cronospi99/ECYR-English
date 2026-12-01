@@ -8,6 +8,7 @@ import { SpeakButton } from '@/components/learning/SpeakButton';
 import { speak, speakSequence, stopSpeaking } from '@/lib/speech';
 import { ink, tint } from '@/lib/color';
 import { cn } from '@/lib/cn';
+import { vocabArt } from '@/content/vocabArt';
 import { arr, str, Es, Section } from './kit';
 import { cardinal } from './numbers';
 
@@ -304,6 +305,7 @@ export function SceneBlock({ b }: { b: CourseBlock }) {
   };
   const tile = (slot: Slot) => {
     const [e, , es] = s.items[slot];
+    const art = vocabArt(s.items[slot][1]);
     const far = slot.startsWith('f');
     const many = slot.endsWith('p');
     return (
@@ -317,9 +319,17 @@ export function SceneBlock({ b }: { b: CourseBlock }) {
           sel === slot ? 'ring-ios-blue bg-card shadow-card ring-2' : 'bg-card/60 hover:bg-card',
         )}
       >
-        <span className={cn('leading-none tracking-tight whitespace-nowrap', far ? (many ? 'text-[18px] opacity-80' : 'text-[26px] opacity-80') : many ? 'text-[28px]' : 'text-[46px]')} aria-hidden>
-          {many ? `${e}${e}${e}` : e}
-        </span>
+        {art ? (
+          <span className={cn('flex items-center justify-center', far ? 'opacity-80' : '')} aria-hidden>
+            {Array.from({ length: many ? 3 : 1 }, (_, i) => (
+              <img key={i} src={art} alt="" draggable={false} className={cn('object-contain', many ? (far ? 'h-[26px] w-[26px]' : 'h-[40px] w-[40px]') : far ? 'h-[36px] w-[36px]' : 'h-[60px] w-[60px]', i > 0 && '-ml-1')} />
+            ))}
+          </span>
+        ) : (
+          <span className={cn('leading-none tracking-tight whitespace-nowrap', far ? (many ? 'text-[18px] opacity-80' : 'text-[26px] opacity-80') : many ? 'text-[28px]' : 'text-[46px]')} aria-hidden>
+            {many ? `${e}${e}${e}` : e}
+          </span>
+        )}
         <span className="text-label-2 mt-2 text-[12px]">{es}</span>
       </button>
     );

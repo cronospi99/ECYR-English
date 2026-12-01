@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { vocabArt } from '@/content/vocabArt';
 import { Segmented } from '@/components/ui/Segmented';
 import type { DiagramEntry } from '@/content/diagrams';
 import { deep, ink, tint } from '@/lib/color';
@@ -400,7 +401,17 @@ function Jars() {
       </div>
       <div className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[13px]">
         <span>
-          <b style={{ color: ink(ORANGE, 70) }}>Count</b> 🍎🍎🍎 How <b>many</b> apples?
+          <b style={{ color: ink(ORANGE, 70) }}>Count</b>{' '}
+          {vocabArt('apple') ? (
+            <span className="inline-flex align-middle" aria-hidden>
+              {[0, 1, 2].map((i) => (
+                <img key={i} src={vocabArt('apple')} alt="" draggable={false} className="-ml-0.5 h-[22px] w-[22px] object-contain first:ml-0" />
+              ))}
+            </span>
+          ) : (
+            '🍎🍎🍎'
+          )}{' '}
+          How <b>many</b> apples?
         </span>
         <span>
           <b style={{ color: ink(BLUE, 70) }}>Noncount</b> 💧 How <b>much</b> water?

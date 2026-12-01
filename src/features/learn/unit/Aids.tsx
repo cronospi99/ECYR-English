@@ -3,6 +3,7 @@
  * changes step by step, words on a scale, a "¿cuál uso?" decision, picture cards
  * and minimal pairs. Text inside **double asterisks** is highlighted.
  */
+import { vocabArt } from '@/content/vocabArt';
 import { Es } from './Es';
 import { Fragment, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -266,9 +267,13 @@ function Pictures({ aid, color }: { aid: Extract<Aid, { kind: 'pictures' }>; col
     <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
       {aid.items.map((x, k) => (
         <Appear as="li" key={k} i={k} className="bg-card shadow-card relative flex flex-col items-center rounded-[16px] px-2 pt-3 pb-2.5 text-center">
-          <span className="text-[40px] leading-none" aria-hidden>
-            {x.emoji}
-          </span>
+          {vocabArt(plain(x.en)) ? (
+            <img src={vocabArt(plain(x.en))} alt="" draggable={false} className="h-[48px] w-[48px] object-contain" />
+          ) : (
+            <span className="text-[40px] leading-none" aria-hidden>
+              {x.emoji}
+            </span>
+          )}
           <span className="mt-2 text-[16px] leading-tight font-bold text-balance">
             <Marked text={x.en} color={color} />
           </span>

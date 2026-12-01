@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/visuals/vocab/art-map.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -225,7 +226,12 @@
                     <div style="background:#FFF;border:3px solid #14100E;box-shadow:4px 4px 0 rgba(20,16,14,0.8);padding:12px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px">
                       <div style="font-family:Bangers,cursive;font-size:34px;line-height:1;color:#D6202B">{{ p.k }}</div>
                       <div style="background:#14100E;color:#F5C518;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:20px">{{ p.s }}</div>
-                      <div style="font-size:24px;line-height:1.1">{{ p.e }}</div>
+                      <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
+                        <img src="{{ p.img }}" alt="" draggable="false" style="width:28px;height:28px;object-fit:contain;display:block">
+                      </sc-if>
+                      <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}">
+                        <div style="font-size:24px;line-height:1.1">{{ p.e }}</div>
+                      </sc-if>
                       <div style="font-size:11.5px;font-weight:900;color:#4A4238;letter-spacing:0.3px">{{ p.w }}</div>
                       <sc-if value="{{ p.speakable }}" hint-placeholder-val="{{ false }}">
                         <button onClick="{{ p.onSpeak }}" title="Oír la pronunciación" style="margin-top:3px;background:#1B4EA8;color:#FFF8E7;border:2px solid #14100E;width:26px;height:26px;border-radius:50%;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0" style-hover="background:#D6202B">🔊</button>
@@ -652,8 +658,10 @@ class Component extends DCLogic {
     if (b.t === "phonics") {
       o.isPhonics = true;
       o.items = b.items.map(function (p) {
+        // Own illustration (shared /visuals/vocab/art-map.js) when we have one for the keyword, else the emoji.
+        var img = (window.VOCAB_ART || {})[p.w.split("–").pop().trim().toLowerCase()] || "";
         return {
-          k: p.k, s: p.s, e: p.e, w: p.w, speakable: speakOn,
+          k: p.k, s: p.s, e: p.e, w: p.w, speakable: speakOn, img: img, noImg: !img,
           onSpeak: function () { self.speak(p.k + ". " + p.w.split("–").pop().trim()); }
         };
       });

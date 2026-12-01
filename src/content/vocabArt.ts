@@ -1,8 +1,10 @@
 /**
  * Registry of our own vocabulary illustrations: English word -> image URL.
  * One drawing serves every screen (visual vocabulary, lessons, games). Anything not listed
- * keeps its emoji. New batches: run scripts/slice-vocab-sheet.py and add the names below.
- * The standalone Fast Match game has its own copy in public/modules/fast-match/art.js.
+ * keeps its emoji. New batches: run scripts/slice-vocab-sheet.py, add the names to GROUPS/ALIASES
+ * below, then run `npm run vocab:art`. That regenerates public/visuals/vocab/art-map.js
+ * (window.VOCAB_ART), the single map used by every standalone HTML game in public/modules/*.
+ * Keep GROUPS/ALIASES one-array-per-group / one-alias-per-line: the script parses this file.
  */
 const BASE = '/visuals/vocab';
 
@@ -55,6 +57,10 @@ const ALIASES: Record<string, string> = {
   cattle: 'cow',
   sheeps: 'sheep',
   grape: 'grapes',
+  apples: 'apple',
+  bananas: 'banana',
+  dogs: 'dog',
+  cats: 'cat',
   cherry: 'cherries',
   potatoes: 'potato',
   tomatoes: 'tomato',

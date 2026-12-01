@@ -1623,6 +1623,7 @@
      "es": "se dice «ei»",
      "ex": "A is for apple.",
      "emoji": "🍎",
+     "img": "/visuals/vocab/food/apple.webp",
      "say": "A. A is for apple.",
      "nogap": true
     },
@@ -1632,6 +1633,7 @@
      "es": "se dice «bi»",
      "ex": "B is for banana.",
      "emoji": "🍌",
+     "img": "/visuals/vocab/food/banana.webp",
      "say": "B. B is for banana.",
      "nogap": true
     },
@@ -1641,6 +1643,7 @@
      "es": "se dice «si»",
      "ex": "C is for cat.",
      "emoji": "🐱",
+     "img": "/visuals/vocab/animals/cat.webp",
      "say": "C. C is for cat.",
      "nogap": true
     },
@@ -1650,6 +1653,7 @@
      "es": "se dice «di»",
      "ex": "D is for dog.",
      "emoji": "🐶",
+     "img": "/visuals/vocab/animals/dog.webp",
      "say": "D. D is for dog.",
      "nogap": true
     },
@@ -1659,6 +1663,7 @@
      "es": "se dice «i»",
      "ex": "E is for egg.",
      "emoji": "🥚",
+     "img": "/visuals/vocab/food/egg.webp",
      "say": "E. E is for egg.",
      "nogap": true
     },
@@ -1668,6 +1673,7 @@
      "es": "se dice «ef»",
      "ex": "F is for fish.",
      "emoji": "🐟",
+     "img": "/visuals/vocab/animals/fish.webp",
      "say": "F. F is for fish.",
      "nogap": true
     },
@@ -1677,6 +1683,7 @@
      "es": "se dice «yi»",
      "ex": "G is for giraffe.",
      "emoji": "🦒",
+     "img": "/visuals/vocab/animals/giraffe.webp",
      "say": "G. G is for giraffe.",
      "nogap": true
     },
@@ -1695,6 +1702,7 @@
      "es": "se dice «ai»",
      "ex": "I is for ice cream.",
      "emoji": "🍦",
+     "img": "/visuals/vocab/food/ice-cream.webp",
      "say": "I. I is for ice cream.",
      "nogap": true
     },
@@ -1722,6 +1730,7 @@
      "es": "se dice «el»",
      "ex": "L is for lemon.",
      "emoji": "🍋",
+     "img": "/visuals/vocab/food/lemon.webp",
      "say": "L. L is for lemon.",
      "nogap": true
     },
@@ -1794,6 +1803,7 @@
      "es": "se dice «ti»",
      "ex": "T is for tiger.",
      "emoji": "🐯",
+     "img": "/visuals/vocab/animals/tiger.webp",
      "say": "T. T is for tiger.",
      "nogap": true
     },
@@ -1848,6 +1858,7 @@
      "es": "se dice «zi / zed»",
      "ex": "Z is for zebra.",
      "emoji": "🦓",
+     "img": "/visuals/vocab/animals/zebra.webp",
      "say": "Z. Z is for zebra.",
      "nogap": true
     }
