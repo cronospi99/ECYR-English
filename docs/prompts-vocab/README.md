@@ -32,6 +32,11 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [11b-verbs-faltantes.md](11b-verbs-faltantes.md) | Verbs que faltan (run, swim, read…) | 9 | 1 |
 | [14-clothes-a1-unificar.md](14-clothes-a1-unificar.md) | Clothes A1: reemplazar fotos antiguas | 17 | 2 |
 | [15-house-a1-unificar.md](15-house-a1-unificar.md) | House A1: reemplazar fotos antiguas | 16 | 2 |
+| [16-city-places.md](16-city-places.md) | City places A1 (sustituye fotos con letreros) | 29 | 4 |
+| [17-health-a2.md](17-health-a2.md) | Health A2 (Mateo con síntomas) | 18 | 2 |
+| [18-weather-a1-a2.md](18-weather-a1-a2.md) | Weather A1 + Forecast A2 | 39 | 5 |
+| [19-city-problems-b1.md](19-city-problems-b1.md) | City problems B1 | 18 | 2 |
+| [20-extreme-weather-b1.md](20-extreme-weather-b1.md) | Extreme weather B1 | 18 | 2 |
 
 Las tandas 1–4 ya están hechas (solo falta `animals-4`).
 
