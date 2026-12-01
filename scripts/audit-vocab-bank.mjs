@@ -126,6 +126,8 @@ const seenIds = new Map();
 const covered = new Map(); // key -> [lessonId]
 const newSeen = new Map(); // palabra nueva -> lessonId
 const allSourceWords = new Set(Object.values(items).flat().map((i) => i.w.toLowerCase()));
+// Proper nouns (months, days) may share a lemma with a common word (March / march): compare them case-sensitively.
+const allSourceWordsCased = new Set(Object.values(items).flat().map((i) => i.w));
 const resolvedByLesson = [];
 
 for (const { file, lesson: l } of lessons) {
@@ -174,7 +176,8 @@ for (const { file, lesson: l } of lessons) {
     if (!BANK_LEVELS.includes(nw.level)) err(wat, `level invalido "${nw.level}"`);
     if (nw.pos === 'n' && /^(a|an|the)\s/i.test(nw.w ?? '')) err(wat, `sustantivo con articulo ("${nw.w}"): escribe el sustantivo solo`);
     const lw = String(nw.w ?? '').toLowerCase();
-    if (allSourceWords.has(lw)) err(wat, `"${nw.w}" ya existe en una fuente de la app`);
+    const properNoun = /^[A-Z][a-z]/.test(nw.w) && !allSourceWordsCased.has(nw.w);
+    if (allSourceWords.has(lw) && !properNoun) err(wat, `"${nw.w}" ya existe en una fuente de la app`);
     if (unitVocab.has(lw)) err(wat, `"${nw.w}" ya esta en el vocab de una unidad`);
     if (newSeen.has(lw)) err(wat, `"${nw.w}" ya es palabra nueva de ${newSeen.get(lw)}`);
     newSeen.set(lw, l.id);
