@@ -1,0 +1,296 @@
+{
+  "id": "a1-cp8",
+  "version": 2,
+  "level": "A1",
+  "kind": "checkpoint",
+  "n": 8,
+  "units": [15, 16],
+  "covers": [15, 16],
+  "after": 16,
+  "classes": "68–69",
+  "title": "Checkpoint exam 8 · Units 15–16",
+  "intro_es": "Evalúa las unidades 15 y 16: los planes con be going to y el presente continuo, los mensajes con say y tell, cómo cambia la vida (used to, nowadays) y los verbos seguidos de infinitivo (hope to, want to, would like to). Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "minutes": 65,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Leo", "voice": "male", "accent": "us" }, { "name": "Mia", "voice": "female", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Are you free on Saturday, Mia?" }, { "s": 1, "text": "No, I'm busy. I'm going to the library with my cousin." }] },
+          { "speakers": [{ "name": "Receptionist", "voice": "female", "accent": "us" }, { "name": "Caller", "voice": "female", "accent": "uk" }],
+            "lines": [{ "s": 1, "text": "Hello, can I speak to Mr Ruiz?" }, { "s": 0, "text": "He isn't here. Can I take a message?" }, { "s": 1, "text": "Yes. Tell him to call me back at six." }] },
+          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "us" }, { "name": "Tom", "voice": "male", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Where are you, Tom? The class starts at nine." }, { "s": 1, "text": "Sorry, I'm running late. I'm on the bus." }] },
+          { "speakers": [{ "name": "Sam", "voice": "male", "accent": "uk" }, { "name": "Pablo", "voice": "male", "accent": "us" }],
+            "lines": [{ "s": 0, "text": "What are you going to do after school, Pablo?" }, { "s": 1, "text": "First I'm going to study for the test. Then I'm going to play tennis." }] },
+          { "speakers": [{ "name": "Eva", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
+            "lines": [{ "s": 0, "text": "Do you live in a small town, Dan?" }, { "s": 1, "text": "I used to live in a small town, but now I live in Medellín." }] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "Where is Mia going on Saturday?", "options": ["to the beach", "to the library", "to the park"], "optionImages": ["beach", "library", "park"], "answer": 1, "explain_es": "Mia dice: «I'm going to the library with my cousin»." },
+          { "type": "mc", "clip": 1, "q": "What does the woman want Mr Ruiz to do?", "options": ["Meet her at six.", "Come to the office at six.", "Call her back at six."], "answer": 2, "explain_es": "«Tell him to call me back at six»." },
+          { "type": "mc", "clip": 2, "q": "Where is Tom?", "options": ["on the bus", "at home", "in class"], "answer": 0, "explain_es": "Tom dice: «I'm on the bus»." },
+          { "type": "mc", "clip": 3, "q": "What is Pablo going to do first?", "options": ["study for the test", "play tennis", "watch TV"], "answer": 0, "explain_es": "«First I'm going to study for the test»." },
+          { "type": "mc", "clip": 4, "q": "Where does Dan live now?", "options": ["in a small town", "in Cali", "in Medellín"], "answer": 2, "explain_es": "«I used to live in a small town, but now I live in Medellín»." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the message",
+        "instructions": "You will hear a woman leaving a message at a school. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una mujer dejando un mensaje en una escuela. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "A phone message",
+            "speakers": [{ "name": "Receptionist", "voice": "male", "accent": "uk" }, { "name": "Mrs Silva", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Good morning, Lincoln School." },
+              { "s": 1, "text": "Hello. Can I leave a message for Mr Torres, please? T-O-R-R-E-S." },
+              { "s": 0, "text": "Of course. Who is calling?" },
+              { "s": 1, "text": "This is Mrs Silva. My son Pablo is sick, so he isn't going to come to class today." },
+              { "s": 0, "text": "OK. Anything else?" },
+              { "s": 1, "text": "Yes. Please tell Mr Torres to call me back at three thirty. My number is five five five, zero one four seven." },
+              { "s": 0, "text": "Thank you, Mrs Silva. I'm going to give him the message." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Message for: Mr ___", "answer": "Torres", "explain_es": "La señora deletrea T-O-R-R-E-S." },
+          { "type": "gap", "q": "Caller: Mrs ___", "answer": "Silva", "explain_es": "«This is Mrs Silva»." },
+          { "type": "gap", "q": "Student's name: ___", "answer": "Pablo", "explain_es": "«My son Pablo»." },
+          { "type": "gap", "q": "Call back at: ___", "answer": "3:30", "accept": ["3.30", "three thirty", "half past three", "330"], "explain_es": "«Call me back at three thirty»." },
+          { "type": "gap", "q": "Phone number: 555-___", "answer": "0147", "accept": ["147", "zero one four seven", "oh one four seven"], "explain_es": "Los números son «zero one four seven»." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Rita and Mauro",
+        "instructions": "You will hear two old friends talking. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos viejos amigos conversando. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "Old friends",
+            "speakers": [{ "name": "Rita", "voice": "female", "accent": "us" }, { "name": "Mauro", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Mauro! I haven't seen you for years. How are you?" },
+              { "s": 1, "text": "I'm great! I live in Bogotá now. I used to live in Pasto." },
+              { "s": 0, "text": "Really? Why Bogotá?" },
+              { "s": 1, "text": "I decided to study engineering. Nowadays I work for a big company." },
+              { "s": 0, "text": "That's great. Back then, you used to be very shy." },
+              { "s": 1, "text": "Yes, I know! Now I'm not. And you? What are you doing these days?" },
+              { "s": 0, "text": "I teach English in a school. I hope to open my own school one day." },
+              { "s": 1, "text": "That's a good goal. Let's have coffee. What are you doing this weekend?" },
+              { "s": 0, "text": "I'm meeting my sister on Saturday. But I'm free on Sunday." },
+              { "s": 1, "text": "Perfect. I'm going to call you on Sunday morning." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "Where does Mauro live now?", "options": ["in Pasto", "in Bogotá", "in Cali"], "answer": 1, "explain_es": "«I live in Bogotá now»." },
+          { "type": "tf", "q": "Mauro used to be shy.", "answer": "T", "explain_es": "Verdadero. Rita dice: «You used to be very shy»." },
+          { "type": "mc", "q": "What does Rita hope to do?", "options": ["study engineering", "work for a big company", "open her own school"], "answer": 2, "explain_es": "«I hope to open my own school one day»." },
+          { "type": "tf", "q": "Rita is meeting her sister on Sunday.", "answer": "F", "explain_es": "Falso. Se encuentra con su hermana el sábado." },
+          { "type": "mc", "q": "What is Mauro going to do on Sunday morning?", "options": ["call Rita", "meet Rita's sister", "study"], "answer": 0, "explain_es": "«I'm going to call you on Sunday morning»." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "DENTIST: Dr Rivas is not available today. Please call back tomorrow after 9 a.m.", "style": "sign" }, "q": "What should you do?", "options": ["Call tomorrow after nine.", "Come back today.", "Leave a message at nine."], "answer": 0, "explain_es": "«Call back tomorrow after 9 a.m.»." },
+          { "type": "mc", "notice": { "text": "Hi Ana, I'm running late. I'm going to arrive at 6:30, not at 6:00. Please tell Sofia. Dan", "style": "message" }, "q": "What time is Dan going to arrive?", "options": ["At six.", "At half past six.", "At seven."], "answer": 1, "explain_es": "«6:30» = half past six." },
+          { "type": "mc", "notice": { "text": "REMINDER: Your appointment with Dr Lara is on Monday at 10 a.m.", "style": "sign" }, "q": "When is the appointment?", "options": ["Friday at ten.", "Monday at two.", "Monday at ten."], "answer": 2, "explain_es": "«Monday at 10 a.m.»." },
+          { "type": "mc", "notice": { "text": "Mum, I'm going to stay at Pedro's house tonight. See you tomorrow! Leo", "style": "message" }, "q": "What is Leo going to do?", "options": ["Stay at Pedro's house.", "Come home tonight.", "Go to school tomorrow."], "answer": 0, "explain_es": "«I'm going to stay at Pedro's house tonight»." },
+          { "type": "mc", "notice": { "text": "BUS STOP: Bus 5 used to go to the airport. Now it stops at the station.", "style": "sign" }, "q": "Where does bus 5 go now?", "options": ["To the airport.", "To the station.", "To the park."], "answer": 1, "explain_es": "Used to go = antes iba; ahora llega a la estación." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Daniel", "genre": "email",
+          "paragraphs": [
+            "Hi Marcos,",
+            "I'm very busy this month! On Monday I'm (1) ___ to start a new course. My mother (2) ___ me to say hello to you. She (3) ___ that she wants to see you. Nowadays I don't have much time, but I hope (4) ___ you next week. Are you (5) ___ on Saturday?",
+            "Write soon!",
+            "Daniel"
+          ],
+          "glossary": [["busy", "ocupado"], ["say hello", "saludar"], ["nowadays", "hoy en día"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["go", "goes", "going"], "answer": 2, "explain_es": "I'm going to + verbo: plan para el futuro." },
+          { "type": "mc", "q": "(2)", "options": ["tells", "says", "speaks"], "answer": 0, "explain_es": "Tell + persona + to + verbo." },
+          { "type": "mc", "q": "(3)", "options": ["tells", "speaks", "says"], "answer": 2, "explain_es": "Say + that (sin persona): says that…" },
+          { "type": "mc", "q": "(4)", "options": ["to see", "seeing", "see"], "answer": 0, "explain_es": "Hope + to + verbo." },
+          { "type": "mc", "q": "(5)", "options": ["early", "available", "together"], "answer": 1, "explain_es": "Available = disponible." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · How my life changed",
+        "instructions": "Read Dina's email. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de Dina. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "Life is different now", "genre": "email",
+          "paragraphs": [
+            "Hi Alex,",
+            "Life is very different now. When I was young, I used to live in a small village. I used to walk to school every day. Nowadays I live in a big city and I take the bus.",
+            "These days I'm busy, but I'm happy. I want to improve my English, so I study every night. I hope to get a good job next year. I'm going to take an English exam in June, and I'm looking forward to it!",
+            "Write soon,",
+            "Dina"
+          ],
+          "glossary": [["village", "aldea"], ["improve", "mejorar"], ["exam", "examen"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "Where did Dina use to live?", "options": ["In a small village.", "In a big city.", "In a small town."], "answer": 0, "explain_es": "«I used to live in a small village»." },
+          { "type": "tf", "q": "Dina used to take the bus to school.", "answer": "F", "explain_es": "Falso. Antes caminaba al colegio; ahora toma el bus." },
+          { "type": "mc", "q": "What does Dina do every night?", "options": ["She takes a bus.", "She studies English.", "She calls Alex."], "answer": 1, "explain_es": "«I study every night»." },
+          { "type": "tf", "q": "Dina hopes to get a good job next year.", "answer": "T", "explain_es": "Verdadero. «I hope to get a good job next year»." },
+          { "type": "mc", "q": "What is Dina going to do in June?", "options": ["Move to a village.", "Visit Alex.", "Take an English exam."], "answer": 2, "explain_es": "«I'm going to take an English exam in June»." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 15 and 16.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 15 y 16.",
+        "questions": [
+          { "type": "mc", "q": "I'm ___ to study tonight. I have a test tomorrow.", "options": ["going", "go", "goes"], "answer": 0, "explain_es": "Plan: be going to + verbo." },
+          { "type": "mc", "q": "Please tell Ana ___ me at six.", "options": ["call", "to call", "calling"], "answer": 1, "explain_es": "Tell + persona + to + verbo." },
+          { "type": "mc", "q": "He ___ that he is late.", "options": ["tells", "speaks", "says"], "answer": 2, "explain_es": "Say + that, sin persona." },
+          { "type": "mc", "q": "I ___ to play the guitar when I was a child.", "options": ["used", "use", "using"], "answer": 0, "explain_es": "Hábito pasado: used to + verbo." },
+          { "type": "mc", "q": "I hope ___ a new job next year.", "options": ["finding", "find", "to find"], "answer": 2, "explain_es": "Hope + to + verbo." },
+          { "type": "mc", "q": "Nowadays I ___ in a big city.", "options": ["lived", "live", "used to live"], "answer": 1, "explain_es": "Nowadays pide presente simple." },
+          { "type": "gap", "q": "I'm ___ my teacher at ten tomorrow. (meet)", "answer": "meeting", "explain_es": "Presente continuo para un plan acordado: I'm meeting." },
+          { "type": "gap", "q": "Tell him ___ call me back.", "answer": "to", "explain_es": "Tell + persona + to + verbo." },
+          { "type": "gap", "q": "I ___ to live in Pasto, but now I live in Bogotá.", "answer": "used", "explain_es": "Used to = antes yo… (ya no)." },
+          { "type": "error", "q": "I'm going to meeting my friend tonight.", "answer": "I'm going to meet my friend tonight.", "accept": ["I am going to meet my friend tonight."], "explain_es": "Be going to + verbo base." },
+          { "type": "order", "q": "to / hope / I / English / improve / my / .", "answer": "I hope to improve my English.", "accept": ["I hope to improve my English"], "explain_es": "Sujeto + hope + to + verbo." },
+          { "type": "transform", "q": "Rewrite with «used to»: When I was a child, I played in the park every day.", "answer": "When I was a child, I used to play in the park every day.", "accept": ["When I was a child I used to play in the park every day."], "explain_es": "Used to + verbo base." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          { "type": "mc", "image": "telephone", "q": "Ring, ring! The ___ is ringing.", "options": ["television", "telephone", "computer"], "answer": 1, "explain_es": "El dibujo muestra un teléfono (telephone)." },
+          { "type": "mc", "image": "suitcase", "q": "I'm going on a trip. I need a ___.", "options": ["suitcase", "sofa", "soup"], "answer": 0, "explain_es": "Suitcase = maleta." },
+          { "type": "gap", "image": "ticket", "q": "She has a bus ___ in her hand.", "answer": "ticket", "explain_es": "Ticket = boleto." },
+          { "type": "mc", "q": "I can't talk now. I'm ___. Call me back later.", "options": ["deep", "humid", "busy"], "answer": 2, "explain_es": "Busy = ocupado." },
+          { "type": "mc", "q": "Please ___ me at six. I always forget meetings.", "options": ["remind", "borrow", "wear"], "answer": 0, "explain_es": "Remind = recordar a alguien." },
+          { "type": "mc", "q": "I have an ___ with the dentist at ten.", "options": ["opinion", "appointment", "advice"], "answer": 1, "explain_es": "Appointment = cita." },
+          { "type": "mc", "q": "I'm ___ late. Please start without me.", "options": ["going", "taking", "running"], "answer": 2, "explain_es": "Be running late = ir con retraso." },
+          { "type": "mc", "q": "My goal is to ___ my English this year.", "options": ["borrow", "improve", "wear"], "answer": 1, "explain_es": "Improve = mejorar." },
+          { "type": "mc", "q": "Which word is NOT about the future?", "options": ["tomorrow", "next year", "back then"], "answer": 2, "explain_es": "Back then = en aquel tiempo (pasado)." },
+          { "type": "gap", "q": "N_______ I use my phone a lot. (= these days)", "answer": "nowadays", "explain_es": "Nowadays = hoy en día." },
+          { "type": "gap", "q": "I want to leave a m______ for Mr Ruiz.", "answer": "message", "explain_es": "Leave a message = dejar un mensaje." },
+          { "type": "gap", "q": "I'm looking f______ to the holiday!", "answer": "forward", "explain_es": "Look forward to = esperar con ganas." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "It is the end of your English course. Write a short text for your teacher. Say: 1) one thing you used to do when you were a child; 2) what you do nowadays; 3) one plan or hope for next year.",
+        "prompt_es": "Es el final de tu curso de inglés. Escribe un texto corto para tu profesor: 1) algo que hacías de niño o niña; 2) qué haces hoy en día; 3) un plan o esperanza para el próximo año.",
+        "genre_es": "Texto personal corto",
+        "contentPoints": ["one thing you used to do", "what you do nowadays", "one plan or hope for next year"],
+        "minWords": 25,
+        "maxWords": 45,
+        "criteria": [
+          "Answer the three points.",
+          "Use used to + verb for the past habit.",
+          "Use nowadays or these days for the present.",
+          "Use going to, hope to or want to for the future."
+        ],
+        "model": "When I was a child, I used to play football every day. Nowadays I study English and work in a shop. Next year I'm going to travel to Canada, and I hope to learn a lot."
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 60,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
+        "questions": [
+          { "text": "What are you going to do this weekend?", "seconds": 12 },
+          { "text": "What did you use to do when you were a child?", "seconds": 12 },
+          { "text": "What do you do nowadays?", "seconds": 12 },
+          { "text": "What do you hope to do next year?", "seconds": 12 }
+        ],
+        "tips": ["I'm going to …", "I used to …", "Nowadays I …", "I hope to …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 30,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "I used to live in a small town. Nowadays I live in a big city. This weekend I'm going to visit my family. I hope to see my grandparents too. I'm looking forward to it."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 30,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say the names of the things. Then tell me about a trip you are going to take or hope to take.",
+        "instructions_es": "Mira los dibujos. Di los nombres de las cosas. Después cuéntame de un viaje que vas a hacer o esperas hacer.",
+        "images": ["suitcase", "ticket", "map", "bus", "plane", "passport"],
+        "scope": "travel",
+        "prompts": ["What can you see?", "Tell me about a trip you are going to take or hope to take."],
+        "tips": ["I can see …", "I'm going to travel to …", "I hope to …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 45,
+        "title": "Part 4 · My life and my plans",
+        "instructions": "Talk about how your life changes. Use the pictures and the three points. You have 30 seconds to think.",
+        "instructions_es": "Habla de cómo cambia tu vida. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
+        "topic": "My life and my plans",
+        "bullets": ["What did you use to do when you were a child?", "What do you do nowadays?", "What are you going to do or hope to do next year?"],
+        "images": ["school", "bus", "suitcase"],
+        "tips": ["I used to …", "Nowadays I …", "Next year I'm going to … / I hope to …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 60,
+        "title": "Part 5 · A phone call",
+        "instructions": "You phone your friend Carla. The examiner is Carla's brother. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Llamas a tu amiga Carla. El examinador es el hermano de Carla. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "A phone call. The examiner is Carla's brother.",
+        "turns": [
+          { "say": "Hello, this is Carla's brother. Carla isn't here. Can I take a message?", "kind": "answer", "seconds": 12, "expect": "Yes, please. Tell her to call me back." },
+          { "kind": "ask", "cue": "Carla / when / back", "expect": "When is she coming back?", "reply": "She's coming back at six.", "seconds": 12 },
+          { "say": "What is the message?", "kind": "answer", "seconds": 12, "expect": "Tell her I'm running late. / Tell her I'm going to …" },
+          { "kind": "ask", "cue": "you / going / party", "expect": "Are you going to the party?", "reply": "Yes, I'm going with Carla.", "seconds": 12 },
+          { "say": "OK. I'm going to tell her. Goodbye!", "kind": "answer", "seconds": 12, "expect": "Thank you. Goodbye." }
+        ],
+        "tips": ["Tell her to …", "When is she …?", "Are you going to …?"]
+      }
+    ]
+  }
+}
