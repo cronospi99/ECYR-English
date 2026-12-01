@@ -4,227 +4,981 @@
   "level": "A1",
   "kind": "checkpoint",
   "n": 5,
-  "units": [9, 10],
-  "covers": [9, 10],
+  "units": [
+    9,
+    10
+  ],
+  "covers": [
+    9,
+    10
+  ],
   "after": 10,
   "classes": "41–42",
   "title": "Checkpoint exam 5 · Units 9–10",
   "intro_es": "Evalúa las unidades 9 y 10: describir personas (look like, be like, the one wearing) y el presente perfecto con already, yet, just y ever. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
   "minutes": 65,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Leo", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Which man is your father, Leo?" }, { "s": 1, "text": "He's the one with glasses. He doesn't have a beard." }] },
-          { "speakers": [{ "name": "Ben", "voice": "male", "accent": "us" }, { "name": "Mia", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "What is your sister like, Mia?" }, { "s": 1, "text": "She's very friendly and funny. She looks like my mother." }] },
-          { "speakers": [{ "name": "Sara", "voice": "female", "accent": "us" }, { "name": "Tom", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 1, "text": "Have you packed your bag yet, Sara?" }, { "s": 0, "text": "Not yet. But I've already booked the hotel." }] },
-          { "speakers": [{ "name": "Eva", "voice": "female", "accent": "uk" }, { "name": "Tom", "voice": "male", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Have you ever been to Peru, Tom?" }, { "s": 1, "text": "No, never. But my sister has been there twice." }] },
-          { "speakers": [{ "name": "Dan", "voice": "male", "accent": "uk" }, { "name": "Kim", "voice": "female", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Which girl is Carla?" }, { "s": 1, "text": "The girl wearing the red dress. She's talking to the tall boy." }] }
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Leo",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Which man is your father, Leo?"
+              },
+              {
+                "s": 1,
+                "text": "He's the one with glasses. He doesn't have a beard."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What is your sister like, Mia?"
+              },
+              {
+                "s": 1,
+                "text": "She's very friendly and funny. She looks like my mother."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Sara",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 1,
+                "text": "Have you packed your bag yet, Sara?"
+              },
+              {
+                "s": 0,
+                "text": "Not yet. But I've already booked the hotel."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Have you ever been to Peru, Tom?"
+              },
+              {
+                "s": 1,
+                "text": "No, never. But my sister has been there twice."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Which girl is Carla?"
+              },
+              {
+                "s": 1,
+                "text": "The girl wearing the red dress. She's talking to the tall boy."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "Which man is Leo's father?", "options": ["the man with a beard", "the man with glasses", "the man with a hat"], "optionImages": ["beard", "glasses", "hat"], "answer": 1, "explain_es": "Leo dice: «He's the one with glasses. He doesn't have a beard»." },
-          { "type": "mc", "clip": 1, "q": "What is Mia's sister like?", "options": ["She is tall and slim.", "She looks like her father.", "She is friendly and funny."], "answer": 2, "explain_es": "«What is she like?» pregunta por el carácter: friendly and funny." },
-          { "type": "mc", "clip": 2, "q": "What has Sara already done?", "options": ["She has packed her bag.", "She has booked the hotel.", "She has bought the tickets."], "answer": 1, "explain_es": "Sara dice: «I've already booked the hotel». Todavía no ha hecho la maleta." },
-          { "type": "mc", "clip": 3, "q": "Who has been to Peru?", "options": ["Tom", "Tom and his sister", "Tom's sister"], "answer": 2, "explain_es": "Tom: «No, never». Su hermana ha ido dos veces." },
-          { "type": "mc", "clip": 4, "q": "Which girl is Carla?", "options": ["the girl in the dress", "the girl in the skirt", "the girl in the jacket"], "optionImages": ["dress", "skirt", "jacket"], "answer": 0, "explain_es": "«The girl wearing the red dress» = la chica con el vestido rojo." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "Which man is Leo's father?",
+            "options": [
+              "the man with a beard",
+              "the man with glasses",
+              "the man with a hat"
+            ],
+            "optionImages": [
+              "beard",
+              "glasses",
+              "hat"
+            ],
+            "answer": 1,
+            "explain_es": "Leo dice: «He's the one with glasses. He doesn't have a beard»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What is Mia's sister like?",
+            "options": [
+              "She is tall and slim.",
+              "She looks like her father.",
+              "She is friendly and funny."
+            ],
+            "answer": 2,
+            "explain_es": "«What is she like?» pregunta por el carácter: friendly and funny."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What has Sara already done?",
+            "options": [
+              "She has packed her bag.",
+              "She has booked the hotel.",
+              "She has bought the tickets."
+            ],
+            "answer": 1,
+            "explain_es": "Sara dice: «I've already booked the hotel». Todavía no ha hecho la maleta."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "Who has been to Peru?",
+            "options": [
+              "Tom",
+              "Tom and his sister",
+              "Tom's sister"
+            ],
+            "answer": 2,
+            "explain_es": "Tom: «No, never». Su hermana ha ido dos veces."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Which girl is Carla?",
+            "options": [
+              "the girl in the dress",
+              "the girl in the skirt",
+              "the girl in the jacket"
+            ],
+            "optionImages": [
+              "dress",
+              "skirt",
+              "jacket"
+            ],
+            "answer": 0,
+            "explain_es": "«The girl wearing the red dress» = la chica con el vestido rojo."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the form",
         "instructions": "You will hear a man at an airport information desk. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a un hombre en el mostrador de información de un aeropuerto. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "At the information desk",
-            "speakers": [{ "name": "Assistant", "voice": "female", "accent": "us" }, { "name": "Mr Reyes", "voice": "male", "accent": "uk" }],
+          {
+            "title": "At the information desk",
+            "speakers": [
+              {
+                "name": "Assistant",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Mr Reyes",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Information desk. Can I help you?" },
-              { "s": 1, "text": "Yes, please. I'm waiting for my friend, but I can't see her." },
-              { "s": 0, "text": "What's her last name?" },
-              { "s": 1, "text": "It's Mendez. M-E-N-D-E-Z." },
-              { "s": 0, "text": "What does she look like?" },
-              { "s": 1, "text": "She's tall, and she has long, curly black hair." },
-              { "s": 0, "text": "What is she wearing?" },
-              { "s": 1, "text": "I think she's wearing a yellow coat. And she has a big blue bag." },
-              { "s": 0, "text": "How old is she?" },
-              { "s": 1, "text": "She's thirty-five." },
-              { "s": 0, "text": "Thank you. Please wait here." }
-            ] }
+              {
+                "s": 0,
+                "text": "Information desk. Can I help you?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, please. I'm waiting for my friend, but I can't see her."
+              },
+              {
+                "s": 0,
+                "text": "What's her last name?"
+              },
+              {
+                "s": 1,
+                "text": "It's Mendez. M-E-N-D-E-Z."
+              },
+              {
+                "s": 0,
+                "text": "What does she look like?"
+              },
+              {
+                "s": 1,
+                "text": "She's tall, and she has long, curly black hair."
+              },
+              {
+                "s": 0,
+                "text": "What is she wearing?"
+              },
+              {
+                "s": 1,
+                "text": "I think she's wearing a yellow coat. And she has a big blue bag."
+              },
+              {
+                "s": 0,
+                "text": "How old is she?"
+              },
+              {
+                "s": 1,
+                "text": "She's thirty-five."
+              },
+              {
+                "s": 0,
+                "text": "Thank you. Please wait here."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "Friend's last name: ___", "answer": "Mendez", "explain_es": "El hombre deletrea M-E-N-D-E-Z." },
-          { "type": "gap", "q": "Hair: long, ___ and black", "answer": "curly", "explain_es": "«Long, curly black hair»." },
-          { "type": "gap", "q": "She is wearing a yellow ___", "answer": "coat", "accept": ["a coat"], "explain_es": "«A yellow coat»." },
-          { "type": "gap", "q": "Colour of her bag: ___", "answer": "blue", "explain_es": "«A big blue bag»." },
-          { "type": "gap", "q": "Age: ___", "answer": "35", "accept": ["thirty-five", "thirty five", "thirtyfive"], "explain_es": "«She's thirty-five»." }
+          {
+            "type": "gap",
+            "q": "Friend's last name: ___",
+            "answer": "Mendez",
+            "explain_es": "El hombre deletrea M-E-N-D-E-Z."
+          },
+          {
+            "type": "gap",
+            "q": "Hair: long, ___ and black",
+            "answer": "curly",
+            "explain_es": "«Long, curly black hair»."
+          },
+          {
+            "type": "gap",
+            "q": "She is wearing a yellow ___",
+            "answer": "coat",
+            "accept": [
+              "a coat"
+            ],
+            "explain_es": "«A yellow coat»."
+          },
+          {
+            "type": "gap",
+            "q": "Colour of her bag: ___",
+            "answer": "blue",
+            "explain_es": "«A big blue bag»."
+          },
+          {
+            "type": "gap",
+            "q": "Age: ___",
+            "answer": "35",
+            "accept": [
+              "thirty-five",
+              "thirty five",
+              "thirtyfive"
+            ],
+            "explain_es": "«She's thirty-five»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Pedro and Lucy",
         "instructions": "You will hear two friends talking about a trip. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos amigos hablando de un viaje. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "Before the trip",
-            "speakers": [{ "name": "Lucy", "voice": "female", "accent": "us" }, { "name": "Pedro", "voice": "male", "accent": "uk" }],
+          {
+            "title": "Before the trip",
+            "speakers": [
+              {
+                "name": "Lucy",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Pedro",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Pedro, are you ready for the trip?" },
-              { "s": 1, "text": "Almost! I've already booked the hotel and I've bought the tickets." },
-              { "s": 0, "text": "Great. Have you packed your bag yet?" },
-              { "s": 1, "text": "No, not yet. I'm going to pack tonight." },
-              { "s": 0, "text": "Have you ever been to Cartagena?" },
-              { "s": 1, "text": "No, never. But my brother has been there. He went last year and he loved it." },
-              { "s": 0, "text": "Is he going with you?" },
-              { "s": 1, "text": "No, he isn't. I'm going with my cousin Tina. She's tall, with curly hair. You know her." },
-              { "s": 0, "text": "Oh yes! The girl wearing glasses." },
-              { "s": 1, "text": "That's right!" }
-            ] }
+              {
+                "s": 0,
+                "text": "Pedro, are you ready for the trip?"
+              },
+              {
+                "s": 1,
+                "text": "Almost! I've already booked the hotel and I've bought the tickets."
+              },
+              {
+                "s": 0,
+                "text": "Great. Have you packed your bag yet?"
+              },
+              {
+                "s": 1,
+                "text": "No, not yet. I haven't had time."
+              },
+              {
+                "s": 0,
+                "text": "Have you ever been to Cartagena?"
+              },
+              {
+                "s": 1,
+                "text": "No, never. But my brother has been there. He went last year and he loved it."
+              },
+              {
+                "s": 0,
+                "text": "Does he want to come?"
+              },
+              {
+                "s": 1,
+                "text": "No, he doesn't. My cousin Tina wants to come with me. She's tall, with curly hair. You know her."
+              },
+              {
+                "s": 0,
+                "text": "Oh yes! The girl wearing glasses."
+              },
+              {
+                "s": 1,
+                "text": "That's right!"
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "What has Pedro already done?", "options": ["He has booked the hotel and bought the tickets.", "He has packed his bag.", "He has visited Cartagena."], "answer": 0, "explain_es": "«I've already booked the hotel and I've bought the tickets»." },
-          { "type": "tf", "q": "Pedro has packed his bag.", "answer": "F", "explain_es": "Falso. «No, not yet»." },
-          { "type": "mc", "q": "Who has been to Cartagena?", "options": ["Pedro", "Pedro's brother", "Pedro's cousin"], "answer": 1, "explain_es": "«My brother has been there»." },
-          { "type": "tf", "q": "Pedro's brother liked Cartagena.", "answer": "T", "explain_es": "Verdadero. «He loved it»." },
-          { "type": "mc", "q": "Who is Tina?", "options": ["Pedro's sister", "Lucy's cousin", "Pedro's cousin"], "answer": 2, "explain_es": "«My cousin Tina»." }
+          {
+            "type": "mc",
+            "q": "What has Pedro already done?",
+            "options": [
+              "He has booked the hotel and bought the tickets.",
+              "He has packed his bag.",
+              "He has visited Cartagena."
+            ],
+            "answer": 0,
+            "explain_es": "«I've already booked the hotel and I've bought the tickets»."
+          },
+          {
+            "type": "tf",
+            "q": "Pedro has packed his bag.",
+            "answer": "F",
+            "explain_es": "Falso. «No, not yet»."
+          },
+          {
+            "type": "mc",
+            "q": "Who has been to Cartagena?",
+            "options": [
+              "Pedro",
+              "Pedro's brother",
+              "Pedro's cousin"
+            ],
+            "answer": 1,
+            "explain_es": "«My brother has been there»."
+          },
+          {
+            "type": "tf",
+            "q": "Pedro's brother liked Cartagena.",
+            "answer": "T",
+            "explain_es": "Verdadero. «He loved it»."
+          },
+          {
+            "type": "mc",
+            "q": "Who is Tina?",
+            "options": [
+              "Pedro's sister",
+              "Lucy's cousin",
+              "Pedro's cousin"
+            ],
+            "answer": 2,
+            "explain_es": "«My cousin Tina»."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "MISSING: Our cat, Bobby. He is small and white, with a black nose. Please call 555-0198.", "style": "sign" }, "q": "What does Bobby look like?", "options": ["He is small and white.", "He is big and black.", "He is small and brown."], "answer": 0, "explain_es": "«Small and white, with a black nose»." },
-          { "type": "mc", "notice": { "text": "Hi Mum, I've already bought the bread and the milk. I haven't bought the eggs yet. See you at six. Tom", "style": "message" }, "q": "What hasn't Tom bought?", "options": ["The bread.", "The eggs.", "The milk."], "answer": 1, "explain_es": "«I haven't bought the eggs yet»." },
-          { "type": "mc", "notice": { "text": "TOUR GUIDE: Our guide is the woman wearing a yellow jacket. Please meet her at Door 2 at nine.", "style": "sign" }, "q": "Who is the guide?", "options": ["The man in a yellow jacket.", "The woman at Door 9.", "The woman in a yellow jacket."], "answer": 2, "explain_es": "«The woman wearing a yellow jacket»." },
-          { "type": "mc", "notice": { "text": "Hi Laura! Have you finished your homework yet? I've just finished mine. Call me! Ana", "style": "message" }, "q": "What has Ana done?", "options": ["She has called Laura.", "She has finished her homework.", "She has lost her homework."], "answer": 1, "explain_es": "«I've just finished mine» = acabo de terminar la mía." },
-          { "type": "mc", "notice": { "text": "HOTEL NOTICE: Breakfast is from 7 to 10. The rooms aren't ready yet. Please wait in the café.", "style": "sign" }, "q": "What does the notice say about the rooms?", "options": ["They aren't ready yet.", "They are ready now.", "They are closed for breakfast."], "answer": 0, "explain_es": "«Aren't ready yet» = todavía no están listas." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "MISSING: Our cat, Bobby. He is small and white, with a black nose. Please call 555-0198.",
+              "style": "sign"
+            },
+            "q": "What does Bobby look like?",
+            "options": [
+              "He is small and white.",
+              "He is big and black.",
+              "He is small and brown."
+            ],
+            "answer": 0,
+            "explain_es": "«Small and white, with a black nose»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Mum, I've already bought the bread and the milk. I haven't bought the eggs yet. See you at six. Tom",
+              "style": "message"
+            },
+            "q": "What hasn't Tom bought?",
+            "options": [
+              "The bread.",
+              "The eggs.",
+              "The milk."
+            ],
+            "answer": 1,
+            "explain_es": "«I haven't bought the eggs yet»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "TOUR GUIDE: Our guide is the woman wearing a yellow jacket. Please meet her at Door 2 at nine.",
+              "style": "sign"
+            },
+            "q": "Who is the guide?",
+            "options": [
+              "The man in a yellow jacket.",
+              "The woman at Door 9.",
+              "The woman in a yellow jacket."
+            ],
+            "answer": 2,
+            "explain_es": "«The woman wearing a yellow jacket»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Laura! Have you finished your homework yet? I've just finished mine. Call me! Ana",
+              "style": "message"
+            },
+            "q": "What has Ana done?",
+            "options": [
+              "She has called Laura.",
+              "She has finished her homework.",
+              "She has lost her homework."
+            ],
+            "answer": 1,
+            "explain_es": "«I've just finished mine» = acabo de terminar la mía."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "HOTEL NOTICE: Breakfast is from 7 to 10. The rooms aren't ready yet. Please wait in the café.",
+              "style": "sign"
+            },
+            "q": "What does the notice say about the rooms?",
+            "options": [
+              "They aren't ready yet.",
+              "They are ready now.",
+              "They are closed for breakfast."
+            ],
+            "answer": 0,
+            "explain_es": "«Aren't ready yet» = todavía no están listas."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the email",
         "instructions": "Read the email. Choose the correct word for each gap.",
         "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "A message from Pablo", "genre": "email",
+          "title": "A message from Pablo",
+          "genre": "email",
           "paragraphs": [
             "Hi Nina,",
-            "My trip is next week! I (1) ___ already booked the hotel, but I haven't bought my ticket (2) ___. My friend Dani is going with me. She is tall and slim, and she (3) ___ long straight hair. What (4) ___ your friends look like? (5) ___ you ever been to a beach?",
+            "My trip is next week! I (1) ___ already booked the hotel, but I haven't bought my ticket (2) ___. My friend Dani wants to come too. She is tall and slim, and she (3) ___ long straight hair. What (4) ___ your friends look like? (5) ___ you ever been to a beach?",
             "Write soon!",
             "Pablo"
           ],
-          "glossary": [["trip", "viaje"], ["ticket", "boleto"], ["write soon", "escríbeme pronto"]]
+          "glossary": [
+            [
+              "trip",
+              "viaje"
+            ],
+            [
+              "ticket",
+              "boleto"
+            ],
+            [
+              "write soon",
+              "escríbeme pronto"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["have", "has", "am"], "answer": 0, "explain_es": "Con I el presente perfecto usa have: I have booked." },
-          { "type": "mc", "q": "(2)", "options": ["already", "yet", "just"], "answer": 1, "explain_es": "En frases negativas decimos yet: haven't … yet." },
-          { "type": "mc", "q": "(3)", "options": ["has", "have", "is"], "answer": 0, "explain_es": "Con she usamos has: she has long hair." },
-          { "type": "mc", "q": "(4)", "options": ["is", "does", "do"], "answer": 2, "explain_es": "Your friends es plural: What do your friends look like?" },
-          { "type": "mc", "q": "(5)", "options": ["Do", "Have", "Did"], "answer": 1, "explain_es": "Have you ever been …? es la pregunta de experiencia." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "have",
+              "has",
+              "am"
+            ],
+            "answer": 0,
+            "explain_es": "Con I el presente perfecto usa have: I have booked."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "already",
+              "yet",
+              "just"
+            ],
+            "answer": 1,
+            "explain_es": "En frases negativas decimos yet: haven't … yet."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "has",
+              "have",
+              "is"
+            ],
+            "answer": 0,
+            "explain_es": "Con she usamos has: she has long hair."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "is",
+              "does",
+              "do"
+            ],
+            "answer": 2,
+            "explain_es": "Your friends es plural: What do your friends look like?"
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "Do",
+              "Have",
+              "Did"
+            ],
+            "answer": 1,
+            "explain_es": "Have you ever been …? es la pregunta de experiencia."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · My cousin Rita",
         "instructions": "Read Marta's email. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee el correo de Marta. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "My cousin Rita", "genre": "email",
+          "title": "My cousin Rita",
+          "genre": "email",
           "paragraphs": [
             "Hi Jack,",
             "This email is about my cousin, Rita. She is twenty-five and she's tall and slim. She has long, curly brown hair and she always wears glasses. She looks like her mother, but she isn't like her: Rita is very funny and friendly, and her mother is quiet.",
-            "Rita loves travel. She has visited three countries: Peru, Chile and Ecuador. She hasn't been to Argentina yet. She wants to go there, but she hasn't booked a ticket. Last year she went to Cusco and she took a lot of photos.",
+            "Rita loves travelling. She has visited three countries: Peru, Chile and Ecuador. She hasn't been to Argentina yet. She wants to go there, but she hasn't booked a ticket. Last year she went to Cusco and she took a lot of photos.",
             "Write soon,",
             "Marta"
           ],
-          "glossary": [["visited", "visitó / ha visitado"], ["photos", "fotos"], ["quiet", "callado/a"]]
+          "glossary": [
+            [
+              "visited",
+              "visitó / ha visitado"
+            ],
+            [
+              "photos",
+              "fotos"
+            ],
+            [
+              "quiet",
+              "callado/a"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "What does Rita look like?", "options": ["She is short, with straight hair.", "She is tall, with long curly hair and glasses.", "She is tall, with a beard."], "answer": 1, "explain_es": "Es alta, con pelo largo y rizado, y usa gafas." },
-          { "type": "tf", "q": "Rita is quiet, like her mother.", "answer": "F", "explain_es": "Falso. Rita es divertida y amable; su mamá es callada." },
-          { "type": "mc", "q": "Which country has Rita visited?", "options": ["Argentina", "Colombia", "Chile"], "answer": 2, "explain_es": "Ha visitado Peru, Chile y Ecuador. Argentina todavía no." },
-          { "type": "tf", "q": "Rita has been to Argentina.", "answer": "F", "explain_es": "Falso. «She hasn't been to Argentina yet»." },
-          { "type": "mc", "q": "When did Rita go to Cusco?", "options": ["Last year.", "This year.", "Last month."], "answer": 0, "explain_es": "«Last year she went to Cusco»." }
+          {
+            "type": "mc",
+            "q": "What does Rita look like?",
+            "options": [
+              "She is short, with straight hair.",
+              "She is tall, with long curly hair and glasses.",
+              "She is tall, with a beard."
+            ],
+            "answer": 1,
+            "explain_es": "Es alta, con pelo largo y rizado, y usa gafas."
+          },
+          {
+            "type": "tf",
+            "q": "Rita is quiet, like her mother.",
+            "answer": "F",
+            "explain_es": "Falso. Rita es divertida y amable; su mamá es callada."
+          },
+          {
+            "type": "mc",
+            "q": "Which country has Rita visited?",
+            "options": [
+              "Argentina",
+              "Colombia",
+              "Chile"
+            ],
+            "answer": 2,
+            "explain_es": "Ha visitado Peru, Chile y Ecuador. Argentina todavía no."
+          },
+          {
+            "type": "tf",
+            "q": "Rita has been to Argentina.",
+            "answer": "F",
+            "explain_es": "Falso. «She hasn't been to Argentina yet»."
+          },
+          {
+            "type": "mc",
+            "q": "When did Rita go to Cusco?",
+            "options": [
+              "Last year.",
+              "This year.",
+              "Last month."
+            ],
+            "answer": 0,
+            "explain_es": "«Last year she went to Cusco»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 9 and 10.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 9 y 10.",
         "questions": [
-          { "type": "mc", "q": "What does your sister ___ like?", "options": ["look", "looks", "looking"], "answer": 0, "explain_es": "Después de does el verbo va en forma base: look." },
-          { "type": "mc", "q": "What's your teacher ___? — She's kind and funny.", "options": ["look like", "looks like", "like"], "answer": 2, "explain_es": "What is she like? pregunta por el carácter." },
-          { "type": "mc", "q": "My brother is the boy ___ a blue cap.", "options": ["wear", "wearing", "wears"], "answer": 1, "explain_es": "Para identificar a alguien usamos the boy + wearing." },
-          { "type": "mc", "q": "I've ___ finished my homework. Now I can play.", "options": ["yet", "ever", "already"], "answer": 2, "explain_es": "Already = ya, en frases afirmativas." },
-          { "type": "mc", "q": "Have you ___ been to Medellín?", "options": ["ever", "ago", "since"], "answer": 0, "explain_es": "Have you ever…? pregunta por experiencias en la vida." },
-          { "type": "mc", "q": "I ___ to the beach last summer.", "options": ["have gone", "went", "have been"], "answer": 1, "explain_es": "Con last summer (un momento terminado) usamos pasado simple: went." },
-          { "type": "gap", "q": "Nina ___ finished her book yet.", "answer": "hasn't", "accept": ["has not", "hasnt"], "explain_es": "Negativo con she: hasn't + participio." },
-          { "type": "gap", "q": "What ___ your cousin look like? — He is tall and slim.", "answer": "does", "explain_es": "Con he/she/it el auxiliar es does." },
-          { "type": "gap", "q": "Have you called Ana? — No, I haven't called her ___.", "answer": "yet", "explain_es": "En negativas y preguntas usamos yet." },
-          { "type": "error", "q": "She look like her mother.", "answer": "She looks like her mother.", "explain_es": "Con she, el verbo look lleva -s." },
-          { "type": "order", "q": "have / the / we / booked / hotel / already / .", "answer": "We have already booked the hotel.", "accept": ["We have already booked the hotel"], "explain_es": "Sujeto + have + already + participio." },
-          { "type": "transform", "q": "Write a question with the word in brackets: You have visited Cartagena. (ever)", "answer": "Have you ever visited Cartagena?", "accept": ["Have you ever visited Cartagena"], "explain_es": "Have + sujeto + ever + participio." }
+          {
+            "type": "mc",
+            "q": "What does your sister ___ like?",
+            "options": [
+              "look",
+              "looks",
+              "looking"
+            ],
+            "answer": 0,
+            "explain_es": "Después de does el verbo va en forma base: look."
+          },
+          {
+            "type": "mc",
+            "q": "What's your teacher ___? — She's kind and funny.",
+            "options": [
+              "look like",
+              "looks like",
+              "like"
+            ],
+            "answer": 2,
+            "explain_es": "What is she like? pregunta por el carácter."
+          },
+          {
+            "type": "mc",
+            "q": "My brother is the boy ___ a blue cap.",
+            "options": [
+              "wear",
+              "wearing",
+              "wears"
+            ],
+            "answer": 1,
+            "explain_es": "Para identificar a alguien usamos the boy + wearing."
+          },
+          {
+            "type": "mc",
+            "q": "I've ___ finished my homework. Now I can play.",
+            "options": [
+              "yet",
+              "ever",
+              "already"
+            ],
+            "answer": 2,
+            "explain_es": "Already = ya, en frases afirmativas."
+          },
+          {
+            "type": "mc",
+            "q": "Have you ___ been to Medellín?",
+            "options": [
+              "ever",
+              "ago",
+              "since"
+            ],
+            "answer": 0,
+            "explain_es": "Have you ever…? pregunta por experiencias en la vida."
+          },
+          {
+            "type": "mc",
+            "q": "I ___ to the beach last summer.",
+            "options": [
+              "have gone",
+              "went",
+              "have been"
+            ],
+            "answer": 1,
+            "explain_es": "Con last summer (un momento terminado) usamos pasado simple: went."
+          },
+          {
+            "type": "gap",
+            "q": "Nina ___ finished her book yet.",
+            "answer": "hasn't",
+            "accept": [
+              "has not",
+              "hasnt"
+            ],
+            "explain_es": "Negativo con she: hasn't + participio."
+          },
+          {
+            "type": "gap",
+            "q": "What ___ your cousin look like? — He is tall and slim.",
+            "answer": "does",
+            "explain_es": "Con he/she/it el auxiliar es does."
+          },
+          {
+            "type": "gap",
+            "q": "Have you called Ana? — No, I haven't called her ___.",
+            "answer": "yet",
+            "explain_es": "En negativas y preguntas usamos yet."
+          },
+          {
+            "type": "error",
+            "q": "She look like her mother.",
+            "answer": "She looks like her mother.",
+            "explain_es": "Con she, el verbo look lleva -s."
+          },
+          {
+            "type": "order",
+            "q": "have / the / we / booked / hotel / already / .",
+            "answer": "We have already booked the hotel.",
+            "accept": [
+              "We have already booked the hotel"
+            ],
+            "explain_es": "Sujeto + have + already + participio."
+          },
+          {
+            "type": "transform",
+            "q": "Write a question with the word in brackets: You have visited Cartagena. (ever)",
+            "answer": "Have you ever visited Cartagena?",
+            "accept": [
+              "Have you ever visited Cartagena"
+            ],
+            "explain_es": "Have + sujeto + ever + participio."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "mc", "image": "beard", "q": "What does the man have on his face?", "options": ["a hat", "a beard", "a watch"], "answer": 1, "explain_es": "El dibujo muestra una barba (beard)." },
-          { "type": "mc", "image": "glasses", "q": "She is wearing ___.", "options": ["glasses", "gloves", "boots"], "answer": 0, "explain_es": "El dibujo muestra gafas (glasses)." },
-          { "type": "gap", "image": "scarf", "q": "She has a warm ___ around her neck.", "answer": "scarf", "explain_es": "Scarf = bufanda." },
-          { "type": "mc", "q": "Which word describes an age?", "options": ["middle-aged", "curly", "slim"], "answer": 0, "explain_es": "Middle-aged = de mediana edad." },
-          { "type": "mc", "q": "She has long, ___ hair. It isn't straight.", "options": ["straight", "curly", "slim"], "answer": 1, "explain_es": "Curly = rizado; lo contrario de straight." },
-          { "type": "mc", "q": "I want to ___ a room in a hotel.", "options": ["pack", "finish", "book"], "answer": 2, "explain_es": "Book = reservar." },
-          { "type": "mc", "q": "I need to ___ my bag. The taxi comes at six.", "options": ["pack", "book", "wear"], "answer": 0, "explain_es": "Pack = hacer la maleta." },
-          { "type": "mc", "q": "My sister ___ our mother. They are both tall, with brown eyes.", "options": ["gets up", "takes after", "looks for"], "answer": 1, "explain_es": "Take after = parecerse a un familiar." },
-          { "type": "mc", "q": "Which word is NOT used to describe hair?", "options": ["curly", "already", "straight"], "answer": 1, "explain_es": "Already es un adverbio de tiempo, no describe el pelo." },
-          { "type": "gap", "q": "The opposite of «tall» is s____.", "answer": "short", "explain_es": "Tall ≠ short." },
-          { "type": "gap", "q": "I want to b___ a table at the restaurant.", "answer": "book", "explain_es": "Book a table = reservar una mesa." },
-          { "type": "gap", "q": "She has visited five countries so ___.", "answer": "far", "explain_es": "So far = hasta ahora." }
+          {
+            "type": "mc",
+            "image": "beard",
+            "q": "What does the man have on his face?",
+            "options": [
+              "a hat",
+              "a beard",
+              "a watch"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra una barba (beard)."
+          },
+          {
+            "type": "mc",
+            "image": "glasses",
+            "q": "She is wearing ___.",
+            "options": [
+              "glasses",
+              "gloves",
+              "boots"
+            ],
+            "answer": 0,
+            "explain_es": "El dibujo muestra gafas (glasses)."
+          },
+          {
+            "type": "gap",
+            "image": "scarf",
+            "q": "She has a warm ___ around her neck.",
+            "answer": "scarf",
+            "explain_es": "Scarf = bufanda."
+          },
+          {
+            "type": "mc",
+            "q": "Which word describes an age?",
+            "options": [
+              "middle-aged",
+              "curly",
+              "slim"
+            ],
+            "answer": 0,
+            "explain_es": "Middle-aged = de mediana edad."
+          },
+          {
+            "type": "mc",
+            "q": "She has long, ___ hair. It isn't straight.",
+            "options": [
+              "straight",
+              "curly",
+              "slim"
+            ],
+            "answer": 1,
+            "explain_es": "Curly = rizado; lo contrario de straight."
+          },
+          {
+            "type": "mc",
+            "q": "I want to ___ a room in a hotel.",
+            "options": [
+              "pack",
+              "finish",
+              "book"
+            ],
+            "answer": 2,
+            "explain_es": "Book = reservar."
+          },
+          {
+            "type": "mc",
+            "q": "I need to ___ my bag. The taxi comes at six.",
+            "options": [
+              "pack",
+              "book",
+              "wear"
+            ],
+            "answer": 0,
+            "explain_es": "Pack = hacer la maleta."
+          },
+          {
+            "type": "mc",
+            "q": "My sister ___ our mother. They are both tall, with brown eyes.",
+            "options": [
+              "gets up",
+              "takes after",
+              "looks for"
+            ],
+            "answer": 1,
+            "explain_es": "Take after = parecerse a un familiar."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT used to describe hair?",
+            "options": [
+              "curly",
+              "straight",
+              "already"
+            ],
+            "answer": 2,
+            "explain_es": "Already es un adverbio de tiempo, no describe el pelo."
+          },
+          {
+            "type": "gap",
+            "q": "The opposite of \"tall\" is s____.",
+            "answer": "short",
+            "explain_es": "Tall ≠ short."
+          },
+          {
+            "type": "gap",
+            "q": "Oh no! We've r__ out of milk. Please buy some.",
+            "answer": "run",
+            "explain_es": "Run out of = quedarse sin algo.",
+            "accept": [
+              "Run"
+            ]
+          },
+          {
+            "type": "gap",
+            "q": "She has visited five countries so ___.",
+            "answer": "far",
+            "explain_es": "So far = hasta ahora."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
         "id": "w1",
-        "prompt": "Your friend Sam is going to meet your cousin at the airport. Write a message to Sam. Say: 1) what your cousin looks like; 2) what he or she is wearing today; 3) one thing you have already done and one thing you haven't done yet for the trip.",
-        "prompt_es": "Tu amigo Sam va a recibir a tu primo o prima en el aeropuerto. Escríbele un mensaje: 1) cómo es físicamente; 2) qué lleva puesto hoy; 3) una cosa que ya hiciste y una que todavía no hiciste para el viaje.",
+        "prompt": "Your cousin arrives at the airport today. Your friend Sam wants to meet him or her there. Write a message to Sam. Say: 1) what your cousin looks like; 2) what he or she is wearing today; 3) one thing you have already done for the visit and one thing you haven't done yet.",
+        "prompt_es": "Tu primo o prima llega hoy al aeropuerto y tu amigo Sam quiere recibirlo. Escríbele un mensaje: 1) cómo es físicamente; 2) qué lleva puesto hoy; 3) una cosa que ya hiciste para la visita y una que todavía no.",
         "genre_es": "Mensaje informal",
-        "contentPoints": ["what your cousin looks like", "what he or she is wearing today", "one thing already done and one thing not done yet"],
+        "contentPoints": [
+          "what your cousin looks like",
+          "what he or she is wearing today",
+          "one thing already done and one thing not done yet for the visit"
+        ],
         "minWords": 25,
         "maxWords": 45,
         "criteria": [
@@ -233,67 +987,160 @@
           "Use wearing and the present perfect with already and yet.",
           "Start with Hi … and finish with your name."
         ],
-        "model": "Hi Sam,\nMy cousin Rita is at the airport at five. She is tall and slim, with long curly hair. Today she is wearing a red coat and glasses. I've already bought the tickets, but I haven't booked the hotel yet.\nBye,\nAna"
+        "model": "Hi Sam,\nMy cousin Rita arrives at the airport at five. She is tall and slim, with long curly hair. Today she is wearing a red coat and glasses. I've already cleaned her room, but I haven't bought the food yet.\nBye,\nAna"
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 60,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
         "questions": [
-          { "text": "What do you look like?", "seconds": 12 },
-          { "text": "Who do you look like in your family?", "seconds": 12 },
-          { "text": "What is your best friend like?", "seconds": 12 },
-          { "text": "Have you ever travelled to another city? Where?", "seconds": 12 }
+          {
+            "text": "What do you look like?",
+            "seconds": 12
+          },
+          {
+            "text": "Who do you look like in your family?",
+            "seconds": 12
+          },
+          {
+            "text": "What is your best friend like?",
+            "seconds": 12
+          },
+          {
+            "text": "Have you ever travelled to another city? Where?",
+            "seconds": 12
+          }
         ],
-        "tips": ["I'm tall / short. I have … hair.", "I look like my …", "My friend is … and …", "Yes, I have. I've been to …"]
+        "tips": [
+          "I'm tall / short. I have … hair.",
+          "I look like my …",
+          "My friend is … and …",
+          "Yes, I have. I've been to …"
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 30,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "My friend Tom is tall and slim. He is wearing a green jacket today. He has already booked his flight, but he hasn't packed his bag yet. We are very excited."
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 30,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures. Say the names of the things. Then describe a person you know: what does he or she look like and what does he or she wear?",
         "instructions_es": "Mira los dibujos. Di los nombres de las cosas. Después describe a una persona que conoces: cómo es físicamente y qué ropa usa.",
-        "images": ["glasses", "cap", "scarf", "jeans", "watch", "jacket"],
+        "images": [
+          "glasses",
+          "cap",
+          "scarf",
+          "jeans",
+          "watch",
+          "jacket"
+        ],
         "scope": "clothes",
-        "prompts": ["What can you see?", "Describe a person you know: what does he or she look like? What does he or she wear?"],
-        "tips": ["I can see …", "He / She is tall … and has … hair.", "He / She is wearing …"]
+        "prompts": [
+          "What can you see?",
+          "Describe a person you know: what does he or she look like? What does he or she wear?"
+        ],
+        "tips": [
+          "I can see …",
+          "He / She is tall … and has … hair.",
+          "He / She is wearing …"
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 45,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
         "title": "Part 4 · A person I know",
         "instructions": "Talk about a person in your family or a friend. Use the pictures and the three points. You have 30 seconds to think.",
         "instructions_es": "Habla de una persona de tu familia o de un amigo. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
         "topic": "A person I know",
-        "bullets": ["What does he or she look like?", "What is he or she like?", "Who does he or she look like in your family?"],
-        "images": ["mother", "father", "sister"],
-        "tips": ["He / She is tall / short and has … hair.", "He / She is friendly and …", "He / She looks like my …"]
+        "bullets": [
+          "What does he or she look like?",
+          "What is he or she like?",
+          "Who does he or she look like in your family?"
+        ],
+        "images": [
+          "mother",
+          "father",
+          "sister"
+        ],
+        "tips": [
+          "He / She is tall / short and has … hair.",
+          "He / She is friendly and …",
+          "He / She looks like my …"
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 60,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
         "title": "Part 5 · At the airport",
         "instructions": "You are at the airport and you phone your friend Ben. The examiner is Ben. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Estás en el aeropuerto y llamas a tu amigo Ben. El examinador es Ben. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Airport. You phone your friend Ben. The examiner is Ben.",
         "turns": [
-          { "say": "Hi! Where are you?", "kind": "answer", "seconds": 12, "expect": "I'm at the airport." },
-          { "kind": "ask", "cue": "Ben / look like", "expect": "What do you look like?", "reply": "I'm tall, with short brown hair.", "seconds": 12 },
-          { "kind": "ask", "cue": "wearing / what", "expect": "What are you wearing?", "reply": "A blue jacket and jeans.", "seconds": 12 },
-          { "say": "Have you already bought your ticket?", "kind": "answer", "seconds": 12, "expect": "Yes, I have. / No, not yet." },
-          { "say": "Have you ever been to this airport?", "kind": "answer", "seconds": 12, "expect": "Yes, I have. / No, never." }
+          {
+            "say": "Hi! Where are you?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I'm at the airport."
+          },
+          {
+            "kind": "ask",
+            "cue": "Ben / look like",
+            "expect": "What do you look like?",
+            "reply": "I'm tall, with short brown hair.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "wearing / what",
+            "expect": "What are you wearing?",
+            "reply": "A blue jacket and jeans.",
+            "seconds": 12
+          },
+          {
+            "say": "Have you already bought your ticket?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, I have. / No, not yet."
+          },
+          {
+            "say": "Have you ever been to this airport?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, I have. / No, never."
+          }
         ],
-        "tips": ["What do you look like?", "What are you wearing?", "Yes, I have. / No, not yet."]
+        "tips": [
+          "What do you look like?",
+          "What are you wearing?",
+          "Yes, I have. / No, not yet."
+        ]
       }
     ]
   }

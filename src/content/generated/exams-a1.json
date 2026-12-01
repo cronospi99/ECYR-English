@@ -1931,7 +1931,14 @@
     "title": "Final exam · Level A1",
     "intro_es": "Evalúa todo el nivel A1, de la unidad 1 a la 16: to be y el presente simple, el presente continuo, el pasado, el presente perfecto, comparativos y superlativos, recomendaciones y sugerencias y los planes para el futuro. Incluye escucha, lectura, gramática, vocabulario, dos tareas de escritura (un mensaje y una historia de 3 dibujos) y 5 partes de speaking (30 % de la nota).",
     "minutes": 110,
-    "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+    "weights": {
+      "speaking": 30,
+      "writing": 15,
+      "listening": 15,
+      "reading": 15,
+      "grammar": 15,
+      "vocabulary": 10
+    },
     "grammar": [
       {
         "type": "mc",
@@ -3192,7 +3199,11 @@
           "prompt": "Your friend Leo wants to know about you. Write a message to Leo. Say: 1) where you live and who you live with; 2) what you did last weekend; 3) one plan for next month.",
           "prompt_es": "Tu amigo Leo quiere saber de ti. Escríbele un mensaje: 1) dónde vives y con quién; 2) qué hiciste el fin de semana pasado; 3) un plan para el próximo mes.",
           "genre_es": "Mensaje informal",
-          "contentPoints": ["where you live and who you live with", "what you did last weekend", "one plan for next month"],
+          "contentPoints": [
+            "where you live and who you live with",
+            "what you did last weekend",
+            "one plan for next month"
+          ],
           "minWords": 25,
           "maxWords": 40,
           "criteria": [
@@ -3209,8 +3220,16 @@
           "prompt": "Look at the three pictures. Write a short story about a day in the city. Use the past simple. Say where you went, what happened and how the day ended.",
           "prompt_es": "Mira los tres dibujos. Escribe una historia corta sobre un día en la ciudad. Usa el pasado simple. Di adónde fuiste, qué pasó y cómo terminó el día.",
           "genre_es": "Historia corta con 3 dibujos",
-          "images": ["bus", "bakery", "cake"],
-          "contentPoints": ["picture 1: the bus", "picture 2: the bakery", "picture 3: the cake"],
+          "images": [
+            "bus",
+            "bakery",
+            "cake"
+          ],
+          "contentPoints": [
+            "picture 1: the bus",
+            "picture 2: the bakery",
+            "picture 3: the cake"
+          ],
           "minWords": 35,
           "maxWords": 60,
           "criteria": [
@@ -3226,65 +3245,184 @@
     "speaking": {
       "parts": [
         {
-          "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 80,
+          "id": "s1",
+          "type": "interview",
+          "weight": 15,
+          "prepSeconds": 0,
+          "seconds": 80,
           "title": "Part 1 · Questions about you",
           "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
           "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
           "questions": [
-            { "text": "What is your name and where are you from?", "seconds": 12 },
-            { "text": "Who is in your family? What does one person look like?", "seconds": 12 },
-            { "text": "What do you usually do at the weekend?", "seconds": 12 },
-            { "text": "What did you do last weekend?", "seconds": 12 },
-            { "text": "Have you ever travelled to another city or country? Where?", "seconds": 12 },
-            { "text": "What are you going to do next year?", "seconds": 12 }
+            {
+              "text": "What is your name and where are you from?",
+              "seconds": 12
+            },
+            {
+              "text": "Who is in your family? What does one person look like?",
+              "seconds": 15
+            },
+            {
+              "text": "What do you usually do at the weekend?",
+              "seconds": 12
+            },
+            {
+              "text": "What did you do last weekend?",
+              "seconds": 12
+            },
+            {
+              "text": "Have you ever travelled to another city or country? Where?",
+              "seconds": 12
+            },
+            {
+              "text": "What are you going to do next year?",
+              "seconds": 12
+            }
           ],
-          "tips": ["My name is … I'm from …", "I usually …", "Last weekend I …", "Yes, I have. / No, never.", "I'm going to …"]
+          "tips": [
+            "My name is … I'm from …",
+            "I usually …",
+            "Last weekend I …",
+            "Yes, I have. / No, never.",
+            "I'm going to …"
+          ]
         },
         {
-          "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 25, "seconds": 40,
+          "id": "s2",
+          "type": "readAloud",
+          "weight": 10,
+          "prepSeconds": 25,
+          "seconds": 40,
           "title": "Part 2 · Read aloud",
           "instructions": "Read the text out loud. Speak clearly. You have 25 seconds to read it silently first.",
           "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 25 segundos para leerlo en silencio.",
           "text": "My name is Laura and I am from Pasto. I usually get up at six and I take the bus to work. Yesterday I visited my grandparents. Next year I'm going to travel to Peru. I think the coast is hotter than the mountains."
         },
         {
-          "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 35,
+          "id": "s3",
+          "type": "picture",
+          "weight": 20,
+          "prepSeconds": 15,
+          "seconds": 35,
           "title": "Part 3 · Talk about the pictures",
           "instructions": "Look at the two pictures. Say what you can see in each picture. Then say which place you prefer and why.",
           "instructions_es": "Mira los dos dibujos. Di qué ves en cada uno. Después di qué lugar prefieres y por qué.",
-          "images": ["beach", "mountain"],
+          "images": [
+            "beach",
+            "mountain"
+          ],
           "scope": "travel",
-          "prompts": ["What can you see in each picture?", "Which place do you prefer? Why?"],
-          "tips": ["I can see …", "The … is hotter / quieter than the …", "I prefer the … because …"]
+          "prompts": [
+            "What can you see in each picture?",
+            "Which place do you prefer? Why?"
+          ],
+          "tips": [
+            "I can see …",
+            "The … is hotter / quieter than the …",
+            "I prefer the … because …"
+          ]
         },
         {
-          "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 60,
+          "id": "s4",
+          "type": "longTurn",
+          "weight": 25,
+          "prepSeconds": 30,
+          "seconds": 60,
           "title": "Part 4 · Choose one topic",
           "instructions": "Choose ONE topic, A or B. Talk about it and answer the three points. You have 30 seconds to think.",
           "instructions_es": "Elige UN tema, A o B. Habla de él y responde los tres puntos. Tienes 30 segundos para pensar.",
           "topic": "Choose ONE: A) A person I know  B) A trip I remember",
-          "bullets": ["Who or where is it?", "What is he, she or it like? What happened or what do you do?", "What do you hope or plan to do next?"],
+          "bullets": [],
           "choices": [
-            { "topic": "A person I know", "bullets": ["Who is he or she, and what does he or she look like?", "What does he or she do every day?", "What are you going to do together next?"], "images": ["mother", "father", "teacher"] },
-            { "topic": "A trip I remember", "bullets": ["Where did you go and who with?", "What did you do there? How was the weather?", "Would you like to go back? Why?"], "images": ["bus", "suitcase", "map"] }
+            {
+              "topic": "A person I know",
+              "bullets": [
+                "Who is he or she, and what does he or she look like?",
+                "What does he or she do every day?",
+                "What are you going to do together next?"
+              ],
+              "images": [
+                "mother",
+                "father",
+                "teacher"
+              ]
+            },
+            {
+              "topic": "A trip I remember",
+              "bullets": [
+                "Where did you go and who with?",
+                "What did you do there? How was the weather?",
+                "Would you like to go back? Why?"
+              ],
+              "images": [
+                "bus",
+                "suitcase",
+                "map"
+              ]
+            }
           ],
-          "tips": ["He / She is … and has … hair.", "Last year I went to …", "I'd like to … / I hope to …"]
+          "tips": [
+            "He / She is … and has … hair.",
+            "Last year I went to …",
+            "I'd like to … / I hope to …"
+          ]
         },
         {
-          "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 80,
+          "id": "s5",
+          "type": "roleplay",
+          "weight": 30,
+          "prepSeconds": 10,
+          "seconds": 80,
           "title": "Part 5 · At the travel agency",
           "instructions": "You are at a travel agency. The examiner is the agent. Sometimes YOU must ask a question. Use the words on the card.",
           "instructions_es": "Estás en una agencia de viajes. El examinador es el agente. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
           "situation": "Travel agency. The examiner is the agent.",
           "turns": [
-            { "say": "Good morning! Where would you like to go?", "kind": "answer", "seconds": 12, "expect": "I'd like to go to …" },
-            { "say": "When are you going to travel?", "kind": "answer", "seconds": 12, "expect": "I'm going to travel on / in …" },
-            { "kind": "ask", "cue": "hotel / how much", "expect": "How much is the hotel?", "reply": "It's fifty dollars a night.", "seconds": 12 },
-            { "kind": "ask", "cue": "beach / far", "expect": "Is the beach far?", "reply": "No, it's quite near. It's ten minutes by bus.", "seconds": 12 },
-            { "say": "Would you mind showing me your passport?", "kind": "answer", "seconds": 12, "expect": "No problem. Here you are." },
-            { "say": "Have you ever been to our city?", "kind": "answer", "seconds": 12, "expect": "Yes, I have. / No, never." }
+            {
+              "say": "Good morning! Where would you like to go?",
+              "kind": "answer",
+              "seconds": 12,
+              "expect": "I'd like to go to …"
+            },
+            {
+              "say": "When are you going to travel?",
+              "kind": "answer",
+              "seconds": 12,
+              "expect": "I'm going to travel on / in …"
+            },
+            {
+              "kind": "ask",
+              "cue": "hotel / how much",
+              "expect": "How much is the hotel?",
+              "reply": "It's fifty dollars a night.",
+              "seconds": 12
+            },
+            {
+              "kind": "ask",
+              "cue": "beach / far",
+              "expect": "Is the beach far?",
+              "reply": "No, it's quite near. It's ten minutes by bus.",
+              "seconds": 12
+            },
+            {
+              "say": "Would you mind showing me your passport?",
+              "kind": "answer",
+              "seconds": 12,
+              "expect": "No problem. Here you are."
+            },
+            {
+              "say": "Have you ever been there before?",
+              "kind": "answer",
+              "seconds": 12,
+              "expect": "Yes, I have. / No, never."
+            }
           ],
-          "tips": ["I'd like to …", "How much is …?", "Is the … far?", "No problem."]
+          "tips": [
+            "I'd like to …",
+            "How much is …?",
+            "Is the … far?",
+            "No problem."
+          ]
         }
       ],
       "prompts": [

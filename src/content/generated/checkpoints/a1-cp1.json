@@ -179,16 +179,16 @@
             "clip": 1,
             "q": "What is Ana's job?",
             "options": [
-              "teacher",
               "doctor",
-              "cook"
+              "cook",
+              "teacher"
             ],
             "optionImages": [
-              "teacher",
               "doctor",
-              "cook"
+              "cook",
+              "teacher"
             ],
-            "answer": 0,
+            "answer": 2,
             "explain_es": "Ana dice: «I'm a teacher»."
           },
           {
@@ -536,16 +536,16 @@
           {
             "type": "mc",
             "notice": {
-              "text": "Hello! My name is JORGE. Call me «Jorgito».",
+              "text": "Hello! My name is JORGE. Call me \"Jorgito\".",
               "style": "label"
             },
             "q": "What do Jorge's friends call him?",
             "options": [
               "Jorge",
-              "Jorgito",
-              "Mr Jorge"
+              "Mr Jorge",
+              "Jorgito"
             ],
-            "answer": 1,
+            "answer": 2,
             "explain_es": "Jorgito es su apodo (nickname)."
           }
         ]
@@ -607,22 +607,22 @@
             "type": "mc",
             "q": "(3)",
             "options": [
-              "My",
               "Her",
+              "My",
               "His"
             ],
-            "answer": 0,
+            "answer": 1,
             "explain_es": "Mariana habla de su propio trabajo: my job."
           },
           {
             "type": "mc",
             "q": "(4)",
             "options": [
-              "get",
               "gets",
-              "getting"
+              "getting",
+              "get"
             ],
-            "answer": 0,
+            "answer": 2,
             "explain_es": "Con I el presente simple no lleva -s: I get up."
           },
           {
@@ -692,11 +692,11 @@
             "type": "mc",
             "q": "What time does Mr Gómez start work?",
             "options": [
-              "At four.",
               "At five.",
+              "At four.",
               "At two."
             ],
-            "answer": 1,
+            "answer": 0,
             "explain_es": "Despierta a las cuatro, empieza a las cinco."
           },
           {
@@ -856,11 +856,11 @@
             "image": "sister",
             "q": "She is my ___.",
             "options": [
-              "sister",
               "brother",
+              "sister",
               "father"
             ],
-            "answer": 0,
+            "answer": 1,
             "explain_es": "El dibujo muestra a una hermana (sister)."
           },
           {
@@ -868,11 +868,11 @@
             "image": "teacher",
             "q": "What is her job?",
             "options": [
-              "She is a teacher.",
               "She is a nurse.",
-              "She is a cook."
+              "She is a cook.",
+              "She is a teacher."
             ],
-            "answer": 0,
+            "answer": 2,
             "explain_es": "El dibujo es una profesora."
           },
           {
@@ -908,22 +908,22 @@
             "type": "mc",
             "q": "My ___ lives in the house next to mine.",
             "options": [
-              "neighbour",
+              "country",
               "nickname",
-              "country"
+              "neighbour"
             ],
-            "answer": 0,
+            "answer": 2,
             "explain_es": "Neighbour = vecino."
           },
           {
             "type": "mc",
             "q": "Maria is not married. She is ___.",
             "options": [
-              "single",
               "early",
+              "single",
               "late"
             ],
-            "answer": 0,
+            "answer": 1,
             "explain_es": "Single = soltero/a."
           },
           {
@@ -954,21 +954,21 @@
             "q": "Which word is NOT a meal?",
             "options": [
               "lunch",
-              "early",
-              "dinner"
+              "dinner",
+              "weekend"
             ],
-            "answer": 1,
-            "explain_es": "Early = temprano (adverbio); lunch y dinner son comidas."
+            "answer": 2,
+            "explain_es": "Weekend = fin de semana; lunch y dinner son comidas."
           },
           {
             "type": "mc",
             "q": "My name is Alexander, but my ___ is Alex.",
             "options": [
-              "nickname",
               "neighbour",
+              "nickname",
               "family"
             ],
-            "answer": 0,
+            "answer": 1,
             "explain_es": "Nickname = apodo."
           }
         ]
@@ -1131,8 +1131,8 @@
           },
           {
             "kind": "ask",
-            "cue": "your teacher / name",
-            "expect": "What is your teacher's name?",
+            "cue": "teacher / name",
+            "expect": "What is the teacher's name?",
             "reply": "Her name is Ms Torres.",
             "seconds": 12
           },

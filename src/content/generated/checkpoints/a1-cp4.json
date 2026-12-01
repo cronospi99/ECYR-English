@@ -4,122 +4,551 @@
   "level": "A1",
   "kind": "checkpoint",
   "n": 4,
-  "units": [7, 8],
-  "covers": [7, 8],
+  "units": [
+    7,
+    8
+  ],
+  "covers": [
+    7,
+    8
+  ],
   "after": 8,
   "classes": "32–33",
   "title": "Checkpoint exam 4 · Units 7–8",
   "intro_es": "Evalúa las unidades 7 y 8: el pasado simple (did, was/were), there is / there are con preposiciones de lugar y how much / how many con cuantificadores. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
   "minutes": 65,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Where did you go yesterday, Dan?" }, { "s": 1, "text": "I went to the beach with my cousins. We didn't swim, but we played football." }] },
-          { "speakers": [{ "name": "Tourist", "voice": "male", "accent": "us" }, { "name": "Woman", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Excuse me, is there a pharmacy near here?" }, { "s": 1, "text": "Yes, there is one across from the bank, next to the bakery." }] },
-          { "speakers": [{ "name": "Eva", "voice": "female", "accent": "uk" }, { "name": "Tom", "voice": "male", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "How many rooms are there in your flat?" }, { "s": 1, "text": "There are three rooms and a very small kitchen." }] },
-          { "speakers": [{ "name": "Clerk", "voice": "female", "accent": "us" }, { "name": "Pedro", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "When did your train arrive, Pedro?" }, { "s": 1, "text": "It arrived ten minutes ago, at half past four." }] },
-          { "speakers": [{ "name": "Kim", "voice": "female", "accent": "us" }, { "name": "Ben", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Was the hotel good?" }, { "s": 1, "text": "Yes, it was. It was quiet, but it was a bit expensive." }] }
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Where did you go yesterday, Dan?"
+              },
+              {
+                "s": 1,
+                "text": "I went to the beach with my cousins. We didn't swim, but we played football."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tourist",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Woman",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Excuse me, is there a pharmacy near here?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, there is one across from the bank, next to the bakery."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How many rooms are there in your flat?"
+              },
+              {
+                "s": 1,
+                "text": "There are three rooms and a very small kitchen."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Clerk",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Pedro",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "When did your train arrive, Pedro?"
+              },
+              {
+                "s": 1,
+                "text": "It arrived ten minutes ago, at half past four."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Was the hotel good?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, it was. It was quiet, but it was a bit expensive."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "Where did Dan go yesterday?", "options": ["school", "beach", "park"], "optionImages": ["school", "beach", "park"], "answer": 1, "explain_es": "Dan dice: «I went to the beach»." },
-          { "type": "mc", "clip": 1, "q": "What is the pharmacy across from?", "options": ["the school", "the bakery", "the bank"], "optionImages": ["school", "bakery", "bank"], "answer": 2, "explain_es": "«Across from the bank». La panadería está al lado (next to)." },
-          { "type": "mc", "clip": 2, "q": "How many rooms are there in the flat?", "options": ["three", "four", "two"], "answer": 0, "explain_es": "«There are three rooms» y una cocina pequeña." },
-          { "type": "mc", "clip": 3, "q": "What time did the train arrive?", "options": ["4:10", "4:30", "4:00"], "answer": 1, "explain_es": "«At half past four» = 4:30." },
-          { "type": "mc", "clip": 4, "q": "What was the problem with the hotel?", "options": ["It was noisy.", "It was crowded.", "It was a bit expensive."], "answer": 2, "explain_es": "Ben dice «it was a bit expensive»; el hotel era tranquilo (quiet)." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "Where did Dan go yesterday?",
+            "options": [
+              "school",
+              "beach",
+              "park"
+            ],
+            "optionImages": [
+              "school",
+              "beach",
+              "park"
+            ],
+            "answer": 1,
+            "explain_es": "Dan dice: «I went to the beach»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What is the pharmacy across from?",
+            "options": [
+              "the school",
+              "the bakery",
+              "the bank"
+            ],
+            "optionImages": [
+              "school",
+              "bakery",
+              "bank"
+            ],
+            "answer": 2,
+            "explain_es": "«Across from the bank». La panadería está al lado (next to)."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "How many rooms are there in the flat?",
+            "options": [
+              "three",
+              "four",
+              "two"
+            ],
+            "answer": 0,
+            "explain_es": "«There are three rooms» y una cocina pequeña."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What time did the train arrive?",
+            "options": [
+              "4:10",
+              "4:30",
+              "4:00"
+            ],
+            "answer": 1,
+            "explain_es": "«At half past four» = 4:30."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What was the problem with the hotel?",
+            "options": [
+              "It was noisy.",
+              "It was crowded.",
+              "It was a bit expensive."
+            ],
+            "answer": 2,
+            "explain_es": "Ben dice «it was a bit expensive»; el hotel era tranquilo (quiet)."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the form",
         "instructions": "You will hear a man at a hotel desk. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a un hombre en la recepción de un hotel. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "At the hotel desk",
-            "speakers": [{ "name": "Receptionist", "voice": "female", "accent": "uk" }, { "name": "Sam", "voice": "male", "accent": "us" }],
+          {
+            "title": "At the hotel desk",
+            "speakers": [
+              {
+                "name": "Receptionist",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Welcome to Hotel Mar. What's your last name, please?" },
-              { "s": 1, "text": "It's Lopez. Sam Lopez." },
-              { "s": 0, "text": "When did you arrive in the city?" },
-              { "s": 1, "text": "Yesterday, at nine in the evening." },
-              { "s": 0, "text": "How many nights are you staying?" },
-              { "s": 1, "text": "Three nights." },
-              { "s": 0, "text": "Your room is on the second floor, number fourteen." },
-              { "s": 1, "text": "Thank you. Is there a restaurant in the hotel?" },
-              { "s": 0, "text": "Yes, there is. Breakfast is at seven, next to the front door." }
-            ] }
+              {
+                "s": 0,
+                "text": "Welcome to Hotel Mar. What's your last name, please?"
+              },
+              {
+                "s": 1,
+                "text": "It's Lopez. L-O-P-E-Z. Sam Lopez."
+              },
+              {
+                "s": 0,
+                "text": "When did you arrive in the city?"
+              },
+              {
+                "s": 1,
+                "text": "Yesterday, at nine in the evening."
+              },
+              {
+                "s": 0,
+                "text": "How many nights are you staying?"
+              },
+              {
+                "s": 1,
+                "text": "Three nights."
+              },
+              {
+                "s": 0,
+                "text": "Your room is on the second floor, number fourteen."
+              },
+              {
+                "s": 1,
+                "text": "Thank you. Is there a restaurant in the hotel?"
+              },
+              {
+                "s": 0,
+                "text": "Yes, there is. It's next to the front door. Breakfast is at seven."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "Last name: ___", "answer": "Lopez", "accept": ["lopez", "López"], "explain_es": "«It's Lopez»." },
-          { "type": "gap", "q": "Arrived in the city: ___", "answer": "yesterday", "accept": ["Yesterday"], "explain_es": "«Yesterday, at nine in the evening»." },
-          { "type": "gap", "q": "Number of nights: ___", "answer": "three", "accept": ["3", "Three"], "explain_es": "«Three nights»." },
-          { "type": "gap", "q": "Room number: ___", "answer": "14", "accept": ["fourteen", "Fourteen"], "explain_es": "«Number fourteen» (second floor es el piso)." },
-          { "type": "gap", "q": "Breakfast at: ___", "answer": "7:00", "accept": ["7", "seven", "7.00", "7 o'clock", "seven o'clock"], "explain_es": "«Breakfast is at seven»." }
+          {
+            "type": "gap",
+            "q": "Last name: ___",
+            "answer": "Lopez",
+            "accept": [
+              "lopez",
+              "López"
+            ],
+            "explain_es": "«It's Lopez»."
+          },
+          {
+            "type": "gap",
+            "q": "Arrived in the city: ___",
+            "answer": "yesterday",
+            "accept": [
+              "Yesterday"
+            ],
+            "explain_es": "«Yesterday, at nine in the evening»."
+          },
+          {
+            "type": "gap",
+            "q": "Number of nights: ___",
+            "answer": "three",
+            "accept": [
+              "3",
+              "Three"
+            ],
+            "explain_es": "«Three nights»."
+          },
+          {
+            "type": "gap",
+            "q": "Room number: ___",
+            "answer": "14",
+            "accept": [
+              "fourteen",
+              "Fourteen"
+            ],
+            "explain_es": "«Number fourteen» (second floor es el piso)."
+          },
+          {
+            "type": "gap",
+            "q": "Breakfast at: ___",
+            "answer": "7:00",
+            "accept": [
+              "7",
+              "seven",
+              "7.00",
+              "7 o'clock",
+              "seven o'clock"
+            ],
+            "explain_es": "«Breakfast is at seven»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Amy and Leo",
         "instructions": "You will hear two friends talking about the weekend. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos amigos hablando del fin de semana. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "How was your weekend?",
-            "speakers": [{ "name": "Amy", "voice": "female", "accent": "uk" }, { "name": "Leo", "voice": "male", "accent": "us" }],
+          {
+            "title": "How was your weekend?",
+            "speakers": [
+              {
+                "name": "Amy",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Leo",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Hi, Leo! How was your weekend?" },
-              { "s": 1, "text": "It was great! On Saturday I stayed with my grandparents. Their house is in a quiet neighbourhood." },
-              { "s": 0, "text": "What did you do there?" },
-              { "s": 1, "text": "We had lunch, and then I played cards with my grandfather. There was a small park on the corner, so we walked there." },
-              { "s": 0, "text": "Was it crowded?" },
-              { "s": 1, "text": "No, it wasn't. There were only a few people. On Sunday I travelled home by bus." },
-              { "s": 0, "text": "Did you buy anything?" },
-              { "s": 1, "text": "Yes. I bought a present for my sister at a shop across from the station." }
-            ] }
+              {
+                "s": 0,
+                "text": "Hi, Leo! How was your weekend?"
+              },
+              {
+                "s": 1,
+                "text": "It was great! On Saturday I stayed with my grandparents. Their house is in a quiet neighbourhood."
+              },
+              {
+                "s": 0,
+                "text": "What did you do there?"
+              },
+              {
+                "s": 1,
+                "text": "We had lunch, and then I played cards with my grandfather. There was a small park on the corner, so we walked there."
+              },
+              {
+                "s": 0,
+                "text": "Was it crowded?"
+              },
+              {
+                "s": 1,
+                "text": "No, it wasn't. There were only a few people. On Sunday I travelled home by bus."
+              },
+              {
+                "s": 0,
+                "text": "Did you buy anything?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. I bought a present for my sister at a shop across from the station."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "Where did Leo stay on Saturday?", "options": ["with his sister", "with his grandparents", "at a hotel"], "answer": 1, "explain_es": "«I stayed with my grandparents»." },
-          { "type": "tf", "q": "The neighbourhood is noisy.", "answer": "F", "explain_es": "Falso. «Their house is in a quiet neighbourhood»." },
-          { "type": "mc", "q": "What did Leo play with his grandfather?", "options": ["football", "music", "cards"], "answer": 2, "explain_es": "«I played cards with my grandfather»." },
-          { "type": "tf", "q": "There was a park near the house.", "answer": "T", "explain_es": "Verdadero. «There was a small park on the corner»." },
-          { "type": "mc", "q": "Where did Leo buy the present?", "options": ["across from the station", "in the park", "next to the school"], "answer": 0, "explain_es": "«At a shop across from the station»." }
+          {
+            "type": "mc",
+            "q": "Where did Leo stay on Saturday?",
+            "options": [
+              "with his sister",
+              "with his grandparents",
+              "at a hotel"
+            ],
+            "answer": 1,
+            "explain_es": "«I stayed with my grandparents»."
+          },
+          {
+            "type": "tf",
+            "q": "The neighbourhood is noisy.",
+            "answer": "F",
+            "explain_es": "Falso. «Their house is in a quiet neighbourhood»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Leo play with his grandfather?",
+            "options": [
+              "football",
+              "music",
+              "cards"
+            ],
+            "answer": 2,
+            "explain_es": "«I played cards with my grandfather»."
+          },
+          {
+            "type": "tf",
+            "q": "There was a park near the house.",
+            "answer": "T",
+            "explain_es": "Verdadero. «There was a small park on the corner»."
+          },
+          {
+            "type": "mc",
+            "q": "Where did Leo buy the present?",
+            "options": [
+              "across from the station",
+              "in the park",
+              "next to the school"
+            ],
+            "answer": 0,
+            "explain_es": "«At a shop across from the station»."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "PHARMACY: Open from 8 a.m. to 8 p.m. Closed on Sundays.", "style": "sign" }, "q": "Which day is the pharmacy closed?", "options": ["On Sundays.", "On Saturdays.", "On Mondays."], "answer": 0, "explain_es": "«Closed on Sundays» = cerrado los domingos." },
-          { "type": "mc", "notice": { "text": "Hi Nico! I arrived in Cali two hours ago. The hotel is between the bank and the park. See you soon! Elena", "style": "message" }, "q": "Where is the hotel?", "options": ["Across from the bank.", "Next to the park.", "Between the bank and the park."], "answer": 2, "explain_es": "«Between the bank and the park» = entre el banco y el parque." },
-          { "type": "mc", "notice": { "text": "SHOP: Today we have only a little milk and a few eggs. Please come early.", "style": "sign" }, "q": "What does the sign say?", "options": ["There is a lot of milk and many eggs.", "There is only a little milk and a few eggs.", "There is no milk or eggs."], "answer": 1, "explain_es": "A little + incontable, a few + contable: hay poco." },
-          { "type": "mc", "notice": { "text": "Yesterday we stayed at home. It rained all day, so we didn't go to the beach. Mum", "style": "message" }, "q": "Why did they stay at home?", "options": ["It was raining.", "The beach was crowded.", "The car was broken."], "answer": 0, "explain_es": "«It rained all day»: llovió todo el día." },
-          { "type": "mc", "notice": { "text": "SCHOOL: The library is across from Room 5. Quiet, please!", "style": "sign" }, "q": "Where is the library?", "options": ["Next to Room 5.", "Behind Room 5.", "Across from Room 5."], "answer": 2, "explain_es": "«Across from Room 5» = frente a la sala 5." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "PHARMACY: Open from 8 a.m. to 8 p.m. Closed on Sundays.",
+              "style": "sign"
+            },
+            "q": "Which day is the pharmacy closed?",
+            "options": [
+              "On Sundays.",
+              "On Saturdays.",
+              "On Mondays."
+            ],
+            "answer": 0,
+            "explain_es": "«Closed on Sundays» = cerrado los domingos."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Nico! I arrived in Cali two hours ago. The hotel is between the bank and the park. See you soon! Elena",
+              "style": "message"
+            },
+            "q": "Where is the hotel?",
+            "options": [
+              "Across from the bank.",
+              "Next to the park.",
+              "Between the bank and the park."
+            ],
+            "answer": 2,
+            "explain_es": "«Between the bank and the park» = entre el banco y el parque."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SHOP: Today we have only a little milk and a few eggs. Please come early.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "There is a lot of milk and many eggs.",
+              "There is only a little milk and a few eggs.",
+              "There is no milk or eggs."
+            ],
+            "answer": 1,
+            "explain_es": "A little + incontable, a few + contable: hay poco."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Yesterday we stayed at home. It rained all day, so we didn't go to the beach. Mum",
+              "style": "message"
+            },
+            "q": "Why did they stay at home?",
+            "options": [
+              "It rained all day.",
+              "The beach was crowded.",
+              "The car was broken."
+            ],
+            "answer": 0,
+            "explain_es": "«It rained all day»: llovió todo el día."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SCHOOL: The library is across from Room 5. Quiet, please!",
+              "style": "sign"
+            },
+            "q": "Where is the library?",
+            "options": [
+              "Next to Room 5.",
+              "Behind Room 5.",
+              "Across from Room 5."
+            ],
+            "answer": 2,
+            "explain_es": "«Across from Room 5» = frente a la sala 5."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the message",
         "instructions": "Read the message. Choose the correct word for each gap.",
         "instructions_es": "Lee el mensaje. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "A message from Julia", "genre": "email",
+          "title": "A message from Julia",
+          "genre": "email",
           "paragraphs": [
             "Hi Mark,",
             "Yesterday we (1) ___ to a small town near the sea. The town (2) ___ very quiet, but there (3) ___ a lot of people on the beach.",
@@ -127,23 +556,88 @@
             "Write soon!",
             "Julia"
           ],
-          "glossary": [["sea", "mar"], ["beach", "playa"], ["write soon", "escríbeme pronto"]]
+          "glossary": [
+            [
+              "sea",
+              "mar"
+            ],
+            [
+              "beach",
+              "playa"
+            ],
+            [
+              "write soon",
+              "escríbeme pronto"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["went", "go", "goed"], "answer": 0, "explain_es": "Yesterday pide pasado; go es irregular: went." },
-          { "type": "mc", "q": "(2)", "options": ["is", "were", "was"], "answer": 2, "explain_es": "The town es singular: was." },
-          { "type": "mc", "q": "(3)", "options": ["was", "were", "are"], "answer": 1, "explain_es": "A lot of people es plural y pasado: there were." },
-          { "type": "mc", "q": "(4)", "options": ["had", "have", "has"], "answer": 0, "explain_es": "Pasado de have: had." },
-          { "type": "mc", "q": "(5)", "options": ["wasn't", "weren't", "aren't"], "answer": 1, "explain_es": "Any tables es plural y pasado negativo: there weren't." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "went",
+              "go",
+              "goed"
+            ],
+            "answer": 0,
+            "explain_es": "Yesterday pide pasado; go es irregular: went."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "are",
+              "were",
+              "was"
+            ],
+            "answer": 2,
+            "explain_es": "The town es singular: was."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "was",
+              "were",
+              "are"
+            ],
+            "answer": 1,
+            "explain_es": "A lot of people es plural y pasado: there were."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "had",
+              "have",
+              "has"
+            ],
+            "answer": 0,
+            "explain_es": "Pasado de have: had."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "wasn't",
+              "weren't",
+              "aren't"
+            ],
+            "answer": 1,
+            "explain_es": "Any tables es plural y pasado negativo: there weren't."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · A weekend in Medellín",
         "instructions": "Read Leo's email. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee el correo de Leo. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "A weekend in Medellín", "genre": "email",
+          "title": "A weekend in Medellín",
+          "genre": "email",
           "paragraphs": [
             "Hi Ana,",
             "Last week my brother and I travelled to Medellín. We arrived on Friday evening and stayed in a small hotel. The neighbourhood was very quiet, and there was a park next to the hotel. There was also a supermarket across from it, so we bought some water and fruit there.",
@@ -151,69 +645,349 @@
             "See you soon,",
             "Leo"
           ],
-          "glossary": [["fruit", "fruta"], ["market", "mercado"], ["great", "estupendo"]]
+          "glossary": [
+            [
+              "fruit",
+              "fruta"
+            ],
+            [
+              "market",
+              "mercado"
+            ],
+            [
+              "great",
+              "estupendo"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "Where did they stay?", "options": ["With friends.", "In a big flat.", "In a small hotel."], "answer": 2, "explain_es": "«Stayed in a small hotel»." },
-          { "type": "tf", "q": "The hotel was in a noisy neighbourhood.", "answer": "F", "explain_es": "Falso. «The neighbourhood was very quiet»." },
-          { "type": "mc", "q": "What was across from the hotel?", "options": ["A park.", "A supermarket.", "A café."], "answer": 1, "explain_es": "«A supermarket across from it». El parque estaba al lado y el café en la esquina." },
-          { "type": "mc", "q": "Why did they leave the market early?", "options": ["It was too crowded.", "It was closed.", "It was too expensive."], "answer": 0, "explain_es": "«It was too crowded, so we stayed only one hour»." },
-          { "type": "tf", "q": "They had lunch in a café.", "answer": "T", "explain_es": "Verdadero. «We had lunch in a café on the corner»." }
+          {
+            "type": "mc",
+            "q": "Where did they stay?",
+            "options": [
+              "With friends.",
+              "In a big flat.",
+              "In a small hotel."
+            ],
+            "answer": 2,
+            "explain_es": "«Stayed in a small hotel»."
+          },
+          {
+            "type": "tf",
+            "q": "The hotel was in a noisy neighbourhood.",
+            "answer": "F",
+            "explain_es": "Falso. «The neighbourhood was very quiet»."
+          },
+          {
+            "type": "mc",
+            "q": "What was across from the hotel?",
+            "options": [
+              "A park.",
+              "A supermarket.",
+              "A café."
+            ],
+            "answer": 1,
+            "explain_es": "«A supermarket across from it». El parque estaba al lado y el café en la esquina."
+          },
+          {
+            "type": "mc",
+            "q": "Why did they leave the market early?",
+            "options": [
+              "It was too crowded.",
+              "It was closed.",
+              "It was too expensive."
+            ],
+            "answer": 0,
+            "explain_es": "«It was too crowded, so we stayed only one hour»."
+          },
+          {
+            "type": "tf",
+            "q": "They had lunch in a café.",
+            "answer": "T",
+            "explain_es": "Verdadero. «We had lunch in a café on the corner»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 7 and 8.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 7 y 8.",
         "questions": [
-          { "type": "mc", "q": "I ___ to the cinema last night.", "options": ["go", "went", "goed"], "answer": 1, "explain_es": "Last night pide pasado; go es irregular: went." },
-          { "type": "mc", "q": "___ you see the film yesterday? — No, I didn't.", "options": ["Did", "Were", "Do"], "answer": 0, "explain_es": "Pregunta en pasado con un verbo ordinario: Did + sujeto + verbo base." },
-          { "type": "mc", "q": "They ___ at home yesterday. They were at work.", "options": ["wasn't", "didn't", "weren't"], "answer": 2, "explain_es": "Con to be en pasado, they → weren't." },
-          { "type": "mc", "q": "There ___ two banks on this street.", "options": ["is", "has", "are"], "answer": 2, "explain_es": "Plural: there are." },
-          { "type": "mc", "q": "___ any restaurants near here?", "options": ["Is there", "Are there", "There are"], "answer": 1, "explain_es": "Restaurants es plural y es una pregunta: Are there any…?" },
-          { "type": "mc", "q": "How ___ water is there in the bottle?", "options": ["much", "many", "long"], "answer": 0, "explain_es": "Water es incontable: how much." },
-          { "type": "gap", "q": "A: Where ___ you yesterday? B: I was at the doctor's.", "answer": "were", "accept": ["Were"], "explain_es": "Pasado de to be con you: were." },
-          { "type": "gap", "q": "We didn't ___ to the party. We stayed at home.", "answer": "go", "accept": ["Go"], "explain_es": "Después de didn't, el verbo va en forma base: go." },
-          { "type": "gap", "q": "There ___ a lot of traffic in the morning.", "answer": "is", "accept": ["Is", "'s"], "explain_es": "Traffic es incontable: there is." },
-          { "type": "error", "q": "I didn't went to school yesterday.", "answer": "I didn't go to school yesterday.", "accept": ["I didn't go to school yesterday", "I did not go to school yesterday."], "explain_es": "Después de didn't el verbo vuelve a la forma base: go." },
-          { "type": "order", "q": "there / parks / any / are / here / near / ?", "answer": "Are there any parks near here?", "accept": ["Are there any parks near here"], "explain_es": "Pregunta: Are there + any + sustantivo plural + lugar." },
-          { "type": "transform", "q": "Make the sentence negative: She called me yesterday.", "answer": "She didn't call me yesterday.", "accept": ["She didn't call me yesterday", "She did not call me yesterday", "She did not call me yesterday."], "explain_es": "Negativo del pasado: didn't + verbo base." }
+          {
+            "type": "mc",
+            "q": "I ___ to the cinema last night.",
+            "options": [
+              "go",
+              "went",
+              "goed"
+            ],
+            "answer": 1,
+            "explain_es": "Last night pide pasado; go es irregular: went."
+          },
+          {
+            "type": "mc",
+            "q": "___ you see the film yesterday? — No, I didn't.",
+            "options": [
+              "Did",
+              "Were",
+              "Do"
+            ],
+            "answer": 0,
+            "explain_es": "Pregunta en pasado con un verbo ordinario: Did + sujeto + verbo base."
+          },
+          {
+            "type": "mc",
+            "q": "They ___ at home yesterday. They were at work.",
+            "options": [
+              "wasn't",
+              "didn't",
+              "weren't"
+            ],
+            "answer": 2,
+            "explain_es": "Con to be en pasado, they → weren't."
+          },
+          {
+            "type": "mc",
+            "q": "There ___ two banks on this street.",
+            "options": [
+              "is",
+              "has",
+              "are"
+            ],
+            "answer": 2,
+            "explain_es": "Plural: there are."
+          },
+          {
+            "type": "mc",
+            "q": "___ any restaurants near here?",
+            "options": [
+              "Is there",
+              "Are there",
+              "There are"
+            ],
+            "answer": 1,
+            "explain_es": "Restaurants es plural y es una pregunta: Are there any…?"
+          },
+          {
+            "type": "mc",
+            "q": "How ___ water is there in the bottle?",
+            "options": [
+              "much",
+              "many",
+              "long"
+            ],
+            "answer": 0,
+            "explain_es": "Water es incontable: how much."
+          },
+          {
+            "type": "gap",
+            "q": "A: Where ___ you yesterday? B: I was at the doctor's.",
+            "answer": "were",
+            "accept": [
+              "Were"
+            ],
+            "explain_es": "Pasado de to be con you: were."
+          },
+          {
+            "type": "gap",
+            "q": "We didn't ___ to the party. We stayed at home.",
+            "answer": "go",
+            "accept": [
+              "Go"
+            ],
+            "explain_es": "Después de didn't, el verbo va en forma base: go."
+          },
+          {
+            "type": "gap",
+            "q": "Look! There ___ a lot of traffic on the road right now.",
+            "answer": "is",
+            "accept": [
+              "Is",
+              "'s"
+            ],
+            "explain_es": "Traffic es incontable: there is."
+          },
+          {
+            "type": "error",
+            "q": "I didn't went to school yesterday.",
+            "answer": "I didn't go to school yesterday.",
+            "accept": [
+              "I didn't go to school yesterday",
+              "I did not go to school yesterday."
+            ],
+            "explain_es": "Después de didn't el verbo vuelve a la forma base: go."
+          },
+          {
+            "type": "order",
+            "q": "there / parks / any / are / here / near / ?",
+            "answer": "Are there any parks near here?",
+            "accept": [
+              "Are there any parks near here"
+            ],
+            "explain_es": "Pregunta: Are there + any + sustantivo plural + lugar."
+          },
+          {
+            "type": "transform",
+            "q": "Make the sentence negative: She called me yesterday.",
+            "answer": "She didn't call me yesterday.",
+            "accept": [
+              "She didn't call me yesterday",
+              "She did not call me yesterday",
+              "She did not call me yesterday."
+            ],
+            "explain_es": "Negativo del pasado: didn't + verbo base."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "mc", "image": "pharmacy", "q": "I buy medicine at the ___.", "options": ["bakery", "pharmacy", "library"], "answer": 1, "explain_es": "El dibujo muestra una farmacia (pharmacy)." },
-          { "type": "mc", "image": "bakery", "q": "Where can you buy bread?", "options": ["at the bank", "at the station", "at the bakery"], "answer": 2, "explain_es": "El dibujo muestra una panadería (bakery)." },
-          { "type": "gap", "image": "station", "q": "The train stops at the ___.", "answer": "station", "accept": ["Station", "train station"], "explain_es": "El dibujo muestra una estación (station)." },
-          { "type": "mc", "q": "Our flat is quiet, but the next flat is very ___. There is always loud music.", "options": ["noisy", "quiet", "crowded"], "answer": 0, "explain_es": "Noisy = ruidoso." },
-          { "type": "mc", "q": "The bank is on the ___ of Main Street and Green Street.", "options": ["block", "corner", "between"], "answer": 1, "explain_es": "On the corner = en la esquina." },
-          { "type": "mc", "q": "We arrived in Cali two days ___.", "options": ["last", "yesterday", "ago"], "answer": 2, "explain_es": "Two days ago = hace dos días." },
-          { "type": "mc", "q": "My house is ___ the bank and the park.", "options": ["between", "across", "behind"], "answer": 0, "explain_es": "Between A and B = entre A y B." },
-          { "type": "mc", "q": "I ___ a new phone last week. It cost a lot.", "options": ["brought", "borrowed", "bought"], "answer": 2, "explain_es": "Buy → bought = comprar." },
-          { "type": "gap", "q": "A place with a lot of people is c______.", "answer": "crowded", "accept": ["Crowded"], "explain_es": "Crowded = lleno de gente." },
-          { "type": "gap", "q": "There is only a l_____ milk in the bottle.", "answer": "little", "accept": ["Little"], "explain_es": "A little + sustantivo incontable." },
-          { "type": "gap", "q": "The supermarket is w_____ walking distance of my house.", "answer": "within", "accept": ["Within"], "explain_es": "Within walking distance = a una distancia que se puede caminar." },
-          { "type": "mc", "q": "Which word is NOT a place?", "options": ["yesterday", "park", "bank"], "answer": 0, "explain_es": "Park y bank son lugares; yesterday es una expresión de tiempo." }
+          {
+            "type": "mc",
+            "image": "pharmacy",
+            "q": "I buy medicine at the ___.",
+            "options": [
+              "bakery",
+              "pharmacy",
+              "library"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra una farmacia (pharmacy)."
+          },
+          {
+            "type": "mc",
+            "image": "bakery",
+            "q": "Where can you buy bread?",
+            "options": [
+              "at the bank",
+              "at the station",
+              "at the bakery"
+            ],
+            "answer": 2,
+            "explain_es": "El dibujo muestra una panadería (bakery)."
+          },
+          {
+            "type": "gap",
+            "image": "station",
+            "q": "The train stops at the ___.",
+            "answer": "station",
+            "accept": [
+              "Station",
+              "train station"
+            ],
+            "explain_es": "El dibujo muestra una estación (station)."
+          },
+          {
+            "type": "mc",
+            "q": "Our flat is quiet, but the next flat is very ___. There is always loud music.",
+            "options": [
+              "noisy",
+              "quiet",
+              "crowded"
+            ],
+            "answer": 0,
+            "explain_es": "Noisy = ruidoso."
+          },
+          {
+            "type": "mc",
+            "q": "The bank is on the ___ of Main Street and Green Street.",
+            "options": [
+              "block",
+              "corner",
+              "side"
+            ],
+            "answer": 1,
+            "explain_es": "On the corner = en la esquina."
+          },
+          {
+            "type": "mc",
+            "q": "We arrived in Cali two days ___.",
+            "options": [
+              "last",
+              "yesterday",
+              "ago"
+            ],
+            "answer": 2,
+            "explain_es": "Two days ago = hace dos días."
+          },
+          {
+            "type": "mc",
+            "q": "My house is ___ the bank and the park.",
+            "options": [
+              "between",
+              "across",
+              "behind"
+            ],
+            "answer": 0,
+            "explain_es": "Between A and B = entre A y B."
+          },
+          {
+            "type": "mc",
+            "q": "I ___ a new phone at the shop last week. I paid 300,000 pesos.",
+            "options": [
+              "brought",
+              "bought",
+              "buyed"
+            ],
+            "answer": 1,
+            "explain_es": "Buy → bought = comprar."
+          },
+          {
+            "type": "gap",
+            "q": "A place with a lot of people is c______.",
+            "answer": "crowded",
+            "accept": [
+              "Crowded"
+            ],
+            "explain_es": "Crowded = lleno de gente."
+          },
+          {
+            "type": "gap",
+            "q": "There is only a l_____ milk in the bottle.",
+            "answer": "little",
+            "accept": [
+              "Little"
+            ],
+            "explain_es": "A little + sustantivo incontable."
+          },
+          {
+            "type": "gap",
+            "q": "The supermarket is w_____ walking distance of my house.",
+            "answer": "within",
+            "accept": [
+              "Within"
+            ],
+            "explain_es": "Within walking distance = a una distancia que se puede caminar."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a place?",
+            "options": [
+              "yesterday",
+              "park",
+              "bank"
+            ],
+            "answer": 0,
+            "explain_es": "Park y bank son lugares; yesterday es una expresión de tiempo."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
@@ -221,7 +995,11 @@
         "prompt": "You stayed in a small hotel last weekend. Write a message to your friend. Say: 1) where you stayed and where it was (next to, across from, between); 2) what there was near the hotel (there was / there were); 3) one thing you did on Saturday.",
         "prompt_es": "El fin de semana pasado te quedaste en un hotel pequeño. Escribe un mensaje a tu amiga o amigo: 1) dónde te quedaste y dónde estaba (next to, across from, between); 2) qué había cerca del hotel (there was / there were); 3) una cosa que hiciste el sábado.",
         "genre_es": "Mensaje informal",
-        "contentPoints": ["where you stayed and where it was", "what there was near the hotel", "one thing you did on Saturday"],
+        "contentPoints": [
+          "where you stayed and where it was",
+          "what there was near the hotel",
+          "one thing you did on Saturday"
+        ],
         "minWords": 25,
         "maxWords": 45,
         "criteria": [
@@ -234,63 +1012,155 @@
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 60,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
         "questions": [
-          { "text": "What did you do last weekend?", "seconds": 12 },
-          { "text": "Where were you yesterday evening?", "seconds": 12 },
-          { "text": "Is there a park near your house? What else is there in your neighbourhood?", "seconds": 12 },
-          { "text": "How many people live in your house?", "seconds": 12 }
+          {
+            "text": "What did you do last weekend?",
+            "seconds": 12
+          },
+          {
+            "text": "Where were you yesterday evening?",
+            "seconds": 12
+          },
+          {
+            "text": "Is there a park near your house? What else is there in your neighbourhood?",
+            "seconds": 12
+          },
+          {
+            "text": "How many people live in your house?",
+            "seconds": 12
+          }
         ],
-        "tips": ["I went to … / I stayed at …", "I was at …", "There is a … There are two …", "… people live in my house."]
+        "tips": [
+          "I went to … / I stayed at …",
+          "I was at …",
+          "There is a … There are two …",
+          "… people live in my house."
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 30,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "Yesterday I went to the bank. There was a pharmacy across from it. There were only a few people in the park. I bought bread and then I went home."
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 30,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures of places in a town. Name the places. Then say where they are: next to, across from or between.",
         "instructions_es": "Mira los dibujos de lugares de una ciudad. Nombra los lugares. Después di dónde están: next to, across from o between.",
-        "images": ["house", "bank", "pharmacy", "bakery", "school", "park"],
+        "images": [
+          "house",
+          "bank",
+          "pharmacy",
+          "bakery",
+          "school",
+          "park"
+        ],
         "scope": "city",
-        "prompts": ["Name the places you can see.", "Tell me about your neighbourhood: what is there near your house?"],
-        "tips": ["This is a … / These are …", "The … is next to the …", "There is a … near my house."]
+        "prompts": [
+          "Name the places you can see.",
+          "Tell me about your neighbourhood: what is there near your house?"
+        ],
+        "tips": [
+          "This is a … / These are …",
+          "The … is next to the …",
+          "There is a … near my house."
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 45,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
         "title": "Part 4 · My last weekend",
         "instructions": "Talk about your last weekend. Use the pictures and the three points. You have 30 seconds to think.",
         "instructions_es": "Habla de tu último fin de semana. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
         "topic": "My last weekend",
-        "bullets": ["Where did you go and who did you go with?", "What did you do? Use two or three past verbs.", "Was it a good weekend? Why?"],
-        "images": ["bus", "beach", "restaurant"],
-        "tips": ["I went to … with …", "I bought … / I had … / I stayed …", "It was great because …"]
+        "bullets": [
+          "Where did you go and who did you go with?",
+          "What did you do? Use two or three past verbs.",
+          "Was it a good weekend? Why?"
+        ],
+        "images": [
+          "bus",
+          "beach",
+          "restaurant"
+        ],
+        "tips": [
+          "I went to … with …",
+          "I bought … / I had … / I stayed …",
+          "It was great because …"
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 60,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
         "title": "Part 5 · At the hotel",
         "instructions": "You arrive at a hotel in a new town. The receptionist asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Llegas a un hotel en una ciudad nueva. La recepcionista te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Hotel reception. The examiner is the receptionist.",
         "turns": [
-          { "say": "Welcome! When did you arrive in the city?", "kind": "answer", "seconds": 12, "expect": "I arrived yesterday / this morning / … ago." },
-          { "say": "Did you travel by bus or by train?", "kind": "answer", "seconds": 12, "expect": "I travelled by … / I came by …" },
-          { "kind": "ask", "cue": "pharmacy / near here", "expect": "Is there a pharmacy near here?", "reply": "Yes, there is one across from the bank.", "seconds": 12 },
-          { "kind": "ask", "cue": "restaurants / how many", "expect": "How many restaurants are there near here?", "reply": "There are about five.", "seconds": 12 },
-          { "say": "Did you have a good trip?", "kind": "answer", "seconds": 12, "expect": "Yes, it was … / No, it wasn't …" }
+          {
+            "say": "Welcome! When did you arrive in the city?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I arrived yesterday / this morning / … ago."
+          },
+          {
+            "say": "Did you travel by bus or by train?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I travelled by … / I came by …"
+          },
+          {
+            "kind": "ask",
+            "cue": "pharmacy / near here",
+            "expect": "Is there a pharmacy near here?",
+            "reply": "Yes, there is one across from the bank.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "restaurants / how many",
+            "expect": "How many restaurants are there near here?",
+            "reply": "There are about five.",
+            "seconds": 12
+          },
+          {
+            "say": "Did you have a good trip?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, it was … / No, it wasn't …"
+          }
         ],
-        "tips": ["Is there a …?", "How many … are there?"]
+        "tips": [
+          "Is there a …?",
+          "How many … are there?"
+        ]
       }
     ]
   }

@@ -4,145 +4,636 @@
   "level": "A1",
   "kind": "checkpoint",
   "n": 6,
-  "units": [11, 12],
-  "covers": [11, 12],
+  "units": [
+    11,
+    12
+  ],
+  "covers": [
+    11,
+    12
+  ],
   "after": 12,
   "classes": "50–51",
   "title": "Checkpoint exam 6 · Units 11–12",
   "intro_es": "Evalúa las unidades 11 y 12: adverbios de grado y conectores (really, quite, but, so, because, however), recomendaciones con can y should, sugerencias (let's, why don't we, how about) y peticiones con can y could. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
   "minutes": 65,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "us" }, { "name": "Sam", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "How is the soup, Sam?" }, { "s": 1, "text": "It's really good, but it's a bit expensive." }] },
-          { "speakers": [{ "name": "Eva", "voice": "female", "accent": "uk" }, { "name": "Tom", "voice": "male", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Could you lend me your key, Tom? I don't have mine." }, { "s": 1, "text": "Sure. Here you are." }] },
-          { "speakers": [{ "name": "Leo", "voice": "male", "accent": "us" }, { "name": "Mia", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Why don't we go to the beach on Saturday?" }, { "s": 1, "text": "It's quite far. How about going to the park?" }, { "s": 0, "text": "Good idea!" }] },
-          { "speakers": [{ "name": "Kim", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Should I try the salad or the fish soup?" }, { "s": 1, "text": "You should try the fish soup. It's really good." }] },
-          { "speakers": [{ "name": "Rosa", "voice": "female", "accent": "uk" }, { "name": "Ben", "voice": "male", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Is Cali a good place to visit, Ben?" }, { "s": 1, "text": "Yes, it's a great city. But it's pretty hot in the afternoon." }] }
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How is the soup, Sam?"
+              },
+              {
+                "s": 1,
+                "text": "It's really good, but it's a bit expensive."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Could you lend me your key, Tom? I don't have mine."
+              },
+              {
+                "s": 1,
+                "text": "Sure. Here you are."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Leo",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Why don't we go to the beach on Saturday?"
+              },
+              {
+                "s": 1,
+                "text": "It's quite far. How about going to the park?"
+              },
+              {
+                "s": 0,
+                "text": "Good idea!"
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Should I try the salad or the fish soup?"
+              },
+              {
+                "s": 1,
+                "text": "You should try the fish soup. It's really good."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Is Cali a good place to visit, Ben?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, it's a great city. But it's pretty hot in the afternoon."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What does Sam say about the soup?", "options": ["It is good but a bit expensive.", "It is bad and cheap.", "It is cold but cheap."], "answer": 0, "explain_es": "«Really good, but a bit expensive»." },
-          { "type": "mc", "clip": 1, "q": "What does Eva want to borrow?", "options": ["an umbrella", "a key", "a pencil"], "optionImages": ["umbrella", "key", "pencil"], "answer": 1, "explain_es": "Eva dice: «Could you lend me your key?»." },
-          { "type": "mc", "clip": 2, "q": "Where do they decide to go?", "options": ["to the beach", "to the library", "to the park"], "optionImages": ["beach", "library", "park"], "answer": 2, "explain_es": "El mar queda lejos; Mia propone el parque y Leo dice «Good idea!»." },
-          { "type": "mc", "clip": 3, "q": "What does Dan recommend?", "options": ["the salad", "the fish soup", "the cake"], "answer": 1, "explain_es": "«You should try the fish soup»." },
-          { "type": "mc", "clip": 4, "q": "What is Cali like in the afternoon?", "options": ["It's very cold.", "It's quite quiet.", "It's pretty hot."], "answer": 2, "explain_es": "«It's pretty hot in the afternoon»." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What does Sam say about the soup?",
+            "options": [
+              "It is good but a bit expensive.",
+              "It is bad and cheap.",
+              "It is cold but cheap."
+            ],
+            "answer": 0,
+            "explain_es": "«Really good, but a bit expensive»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What does Eva want to borrow?",
+            "options": [
+              "an umbrella",
+              "a key",
+              "a pencil"
+            ],
+            "optionImages": [
+              "umbrella",
+              "key",
+              "pencil"
+            ],
+            "answer": 1,
+            "explain_es": "Eva dice: «Could you lend me your key?»."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "Where do they decide to go?",
+            "options": [
+              "to the beach",
+              "to the library",
+              "to the park"
+            ],
+            "optionImages": [
+              "beach",
+              "library",
+              "park"
+            ],
+            "answer": 2,
+            "explain_es": "El mar queda lejos; Mia propone el parque y Leo dice «Good idea!»."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What does Dan recommend?",
+            "options": [
+              "the salad",
+              "the fish soup",
+              "the cake"
+            ],
+            "answer": 1,
+            "explain_es": "«You should try the fish soup»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What is Cali like in the afternoon?",
+            "options": [
+              "It's very cold.",
+              "It's quite quiet.",
+              "It's pretty hot."
+            ],
+            "answer": 2,
+            "explain_es": "«It's pretty hot in the afternoon»."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the notes",
         "instructions": "You will hear a visitor at a tourist office. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a un visitante en una oficina de turismo. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "At the tourist office",
-            "speakers": [{ "name": "Assistant", "voice": "female", "accent": "us" }, { "name": "Visitor", "voice": "male", "accent": "uk" }],
+          {
+            "title": "At the tourist office",
+            "speakers": [
+              {
+                "name": "Assistant",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Visitor",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Welcome to the tourist office. How can I help you?" },
-              { "s": 1, "text": "Hello. I'm here for two days. What do you recommend?" },
-              { "s": 0, "text": "You should visit the old castle. It's open from nine to five. The ticket is twelve dollars." },
-              { "s": 1, "text": "Great. And where can I have lunch?" },
-              { "s": 0, "text": "Why don't you try Café Luna? The fish soup is really good." },
-              { "s": 1, "text": "Is the beach near here?" },
-              { "s": 0, "text": "It's quite far. You can take bus number forty." },
-              { "s": 1, "text": "Thank you very much!" }
-            ] }
+              {
+                "s": 0,
+                "text": "Welcome to the tourist office. How can I help you?"
+              },
+              {
+                "s": 1,
+                "text": "Hello. I'm here for two days. What do you recommend?"
+              },
+              {
+                "s": 0,
+                "text": "You should visit the old castle. It's open from nine to five. The ticket is twelve dollars."
+              },
+              {
+                "s": 1,
+                "text": "Great. And where can I have lunch?"
+              },
+              {
+                "s": 0,
+                "text": "Why don't you try Café Luna? The fish soup is really good."
+              },
+              {
+                "s": 1,
+                "text": "Is the beach near here?"
+              },
+              {
+                "s": 0,
+                "text": "It's quite far. You can take bus number forty."
+              },
+              {
+                "s": 1,
+                "text": "Thank you very much!"
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "Place to visit: the old ___", "answer": "castle", "explain_es": "«You should visit the old castle»." },
-          { "type": "gap", "q": "Open until: ___", "answer": "5:00", "accept": ["5", "five", "5.00", "five o'clock", "5 o'clock", "5 pm", "5pm"], "explain_es": "«Open from nine to five»." },
-          { "type": "gap", "q": "Ticket price: $___", "answer": "12", "accept": ["twelve"], "explain_es": "«The ticket is twelve dollars»." },
-          { "type": "gap", "q": "Restaurant: Café ___", "answer": "Luna", "explain_es": "«Why don't you try Café Luna?»." },
-          { "type": "gap", "q": "Bus to the beach: number ___", "answer": "40", "accept": ["forty"], "explain_es": "«Take bus number forty»." }
+          {
+            "type": "gap",
+            "q": "Place to visit: the old ___",
+            "answer": "castle",
+            "explain_es": "«You should visit the old castle»."
+          },
+          {
+            "type": "gap",
+            "q": "Open until: ___",
+            "answer": "5:00",
+            "accept": [
+              "5",
+              "five",
+              "5.00",
+              "five o'clock",
+              "5 o'clock",
+              "5 pm",
+              "5pm"
+            ],
+            "explain_es": "«Open from nine to five»."
+          },
+          {
+            "type": "gap",
+            "q": "Ticket price: $___",
+            "answer": "12",
+            "accept": [
+              "twelve"
+            ],
+            "explain_es": "«The ticket is twelve dollars»."
+          },
+          {
+            "type": "gap",
+            "q": "Restaurant: Café ___",
+            "answer": "Luna",
+            "explain_es": "«Why don't you try Café Luna?»."
+          },
+          {
+            "type": "gap",
+            "q": "Bus to the beach: number ___",
+            "answer": "40",
+            "accept": [
+              "forty"
+            ],
+            "explain_es": "«Take bus number forty»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Nora and Eric",
         "instructions": "You will hear two friends planning a weekend. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos amigos planeando un fin de semana. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "A favour",
-            "speakers": [{ "name": "Nora", "voice": "female", "accent": "us" }, { "name": "Eric", "voice": "male", "accent": "uk" }],
+          {
+            "title": "A favour",
+            "speakers": [
+              {
+                "name": "Nora",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Eric",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Eric, can you do me a favour?" },
-              { "s": 1, "text": "Sure. What is it?" },
-              { "s": 0, "text": "Could you lend me your bike on Saturday? I want to go to the lake." },
-              { "s": 1, "text": "Of course. But it's quite far. You should take water and a hat." },
-              { "s": 0, "text": "Good idea. Why don't you come with me?" },
-              { "s": 1, "text": "I'd love to, but I have a football game on Saturday. How about Sunday?" },
-              { "s": 0, "text": "Sunday is perfect! Let's go in the morning. It's extremely hot in the afternoon." },
-              { "s": 1, "text": "OK. Let's meet at eight." },
-              { "s": 0, "text": "Great. See you on Sunday!" }
-            ] }
+              {
+                "s": 0,
+                "text": "Eric, can you do me a favour?"
+              },
+              {
+                "s": 1,
+                "text": "Sure. What is it?"
+              },
+              {
+                "s": 0,
+                "text": "Could you lend me your bike on Saturday? I want to go to the lake."
+              },
+              {
+                "s": 1,
+                "text": "Of course. But it's quite far. You should take water and a hat."
+              },
+              {
+                "s": 0,
+                "text": "Good idea. Why don't you come with me?"
+              },
+              {
+                "s": 1,
+                "text": "I'd love to, but I have a football game on Saturday. How about Sunday?"
+              },
+              {
+                "s": 0,
+                "text": "Sunday is perfect! Let's go in the morning. It's extremely hot in the afternoon."
+              },
+              {
+                "s": 1,
+                "text": "OK. Let's meet at eight."
+              },
+              {
+                "s": 0,
+                "text": "Great. See you on Sunday!"
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "What does Nora want to borrow?", "options": ["Eric's hat", "Eric's bike", "Eric's water"], "answer": 1, "explain_es": "«Could you lend me your bike?»." },
-          { "type": "tf", "q": "The lake is very close.", "answer": "F", "explain_es": "Falso. Eric dice: «It's quite far»." },
-          { "type": "mc", "q": "What should Nora take?", "options": ["water and a hat", "a coat and food", "a bike and sandwiches"], "answer": 0, "explain_es": "«You should take water and a hat»." },
-          { "type": "tf", "q": "Eric can go to the lake on Saturday.", "answer": "F", "explain_es": "Falso. Tiene un partido de fútbol el sábado." },
-          { "type": "mc", "q": "When do they decide to go?", "options": ["Saturday morning", "Sunday afternoon", "Sunday morning"], "answer": 2, "explain_es": "Acuerdan el domingo por la mañana; en la tarde hace mucho calor." }
+          {
+            "type": "mc",
+            "q": "What does Nora want to borrow?",
+            "options": [
+              "Eric's hat",
+              "Eric's bike",
+              "Eric's water"
+            ],
+            "answer": 1,
+            "explain_es": "«Could you lend me your bike?»."
+          },
+          {
+            "type": "tf",
+            "q": "The lake is very close.",
+            "answer": "F",
+            "explain_es": "Falso. Eric dice: «It's quite far»."
+          },
+          {
+            "type": "mc",
+            "q": "What should Nora take?",
+            "options": [
+              "water and a hat",
+              "a coat and food",
+              "a bike and sandwiches"
+            ],
+            "answer": 0,
+            "explain_es": "«You should take water and a hat»."
+          },
+          {
+            "type": "tf",
+            "q": "Eric can go to the lake on Saturday.",
+            "answer": "F",
+            "explain_es": "Falso. Tiene un partido de fútbol el sábado."
+          },
+          {
+            "type": "mc",
+            "q": "When do they decide to go?",
+            "options": [
+              "Saturday morning",
+              "Sunday afternoon",
+              "Sunday morning"
+            ],
+            "answer": 2,
+            "explain_es": "Acuerdan el domingo por la mañana; en la tarde hace mucho calor."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "CAFÉ LUNA: Really good coffee, quite cheap! Try our cakes. Open every day from 8 to 6.", "style": "sign" }, "q": "What does the sign say?", "options": ["The coffee is good and not expensive.", "The coffee is bad but cheap.", "The café is closed on Sundays."], "answer": 0, "explain_es": "«Really good coffee, quite cheap»." },
-          { "type": "mc", "notice": { "text": "Hi Paula, can you bring your notebook tomorrow? I'd like to borrow it. Thanks, Marco", "style": "message" }, "q": "What does Marco want?", "options": ["To lend his notebook.", "To borrow Paula's notebook.", "To buy a notebook."], "answer": 1, "explain_es": "Borrow = pedir prestado: quiere el cuaderno de Paula." },
-          { "type": "mc", "notice": { "text": "LAKE PARK: It's a good idea to arrive early on weekends. The park is very crowded after 11.", "style": "sign" }, "q": "What does the sign say?", "options": ["The park closes at 11.", "You can't go to the park on weekends.", "You should arrive early on weekends."], "answer": 2, "explain_es": "«It's a good idea to arrive early» = es buena idea llegar temprano." },
-          { "type": "mc", "notice": { "text": "Why don't we go to the cinema on Friday? How about the 7 o'clock film? Let me know. Rosa", "style": "message" }, "q": "What does Rosa suggest?", "options": ["Going to the cinema on Friday.", "Staying at home on Friday.", "Going to the park on Friday."], "answer": 0, "explain_es": "«Why don't we go to the cinema on Friday?» es una sugerencia." },
-          { "type": "mc", "notice": { "text": "SHOP: Sorry, we are closed today. Please try the shop on Main Street instead.", "style": "sign" }, "q": "What should you do?", "options": ["Come back this evening.", "Go to the shop on Main Street.", "Wait outside."], "answer": 1, "explain_es": "Instead = en su lugar: hay que ir a la tienda de Main Street." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CAFÉ LUNA: Really good coffee, quite cheap! Try our cakes. Open every day from 8 to 6.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "The coffee is good and not expensive.",
+              "The coffee is bad but cheap.",
+              "The café is closed on Sundays."
+            ],
+            "answer": 0,
+            "explain_es": "«Really good coffee, quite cheap»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Paula, can you bring your notebook tomorrow? I'd like to borrow it. Thanks, Marco",
+              "style": "message"
+            },
+            "q": "What does Marco want?",
+            "options": [
+              "To lend his notebook.",
+              "To borrow Paula's notebook.",
+              "To buy a notebook."
+            ],
+            "answer": 1,
+            "explain_es": "Borrow = pedir prestado: quiere el cuaderno de Paula."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "LAKE PARK: It's a good idea to arrive early on weekends. The park is very crowded after 11.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "The park closes at 11.",
+              "You can't go to the park on weekends.",
+              "You should arrive early on weekends."
+            ],
+            "answer": 2,
+            "explain_es": "«It's a good idea to arrive early» = es buena idea llegar temprano."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Why don't we go to the cinema on Friday? How about the 7 o'clock film? Let me know. Rosa",
+              "style": "message"
+            },
+            "q": "What does Rosa suggest?",
+            "options": [
+              "Going to the cinema on Friday.",
+              "Staying at home on Friday.",
+              "Going to the park on Friday."
+            ],
+            "answer": 0,
+            "explain_es": "«Why don't we go to the cinema on Friday?» es una sugerencia."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SHOP: Sorry, we are closed today. Please try the shop on Main Street instead.",
+              "style": "sign"
+            },
+            "q": "What should you do?",
+            "options": [
+              "Come back this evening.",
+              "Go to the shop on Main Street.",
+              "Wait outside."
+            ],
+            "answer": 1,
+            "explain_es": "Instead = en su lugar: hay que ir a la tienda de Main Street."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the email",
         "instructions": "Read the email. Choose the correct word for each gap.",
         "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "A message from Omar", "genre": "email",
+          "title": "A message from Omar",
+          "genre": "email",
           "paragraphs": [
             "Hi Tina,",
-            "I'm writing about the new restaurant near my house. The food is (1) ___ good, and the waiters are very friendly. It's a bit expensive, (2) ___ you should try the chicken soup. (3) ___ about going together on Saturday? It's a good idea (4) ___ book a table because it is always crowded. (5) ___ don't we meet at seven?",
+            "I'm writing about the new restaurant near my house. The food is (1) ___ good, and the waiters are very friendly. It's a bit expensive, (2) ___ it's really worth it. (3) ___ about going together on Saturday? It's a good idea (4) ___ book a table because it is always crowded. (5) ___ don't we meet at seven?",
             "Write soon!",
             "Omar"
           ],
-          "glossary": [["waiter", "mesero"], ["crowded", "lleno de gente"], ["book a table", "reservar una mesa"]]
+          "glossary": [
+            [
+              "waiter",
+              "mesero"
+            ],
+            [
+              "crowded",
+              "lleno de gente"
+            ],
+            [
+              "book a table",
+              "reservar una mesa"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["really", "much", "well"], "answer": 0, "explain_es": "Really + adjetivo = muy: really good." },
-          { "type": "mc", "q": "(2)", "options": ["so", "but", "because"], "answer": 1, "explain_es": "But une una idea contraria: es un poco caro, pero deberías probarla." },
-          { "type": "mc", "q": "(3)", "options": ["Why", "How", "What"], "answer": 1, "explain_es": "How about + -ing sugiere un plan." },
-          { "type": "mc", "q": "(4)", "options": ["to", "for", "at"], "answer": 0, "explain_es": "It's a good idea + to + verbo." },
-          { "type": "mc", "q": "(5)", "options": ["How", "What", "Why"], "answer": 2, "explain_es": "Why don't we + verbo base sugiere algo." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "really",
+              "much",
+              "well"
+            ],
+            "answer": 0,
+            "explain_es": "Really + adjetivo = muy: really good."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "so",
+              "but",
+              "because"
+            ],
+            "answer": 1,
+            "explain_es": "But une una idea contraria: es un poco caro, pero vale la pena."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "Why",
+              "How",
+              "Who"
+            ],
+            "answer": 1,
+            "explain_es": "How about + -ing sugiere un plan."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "to",
+              "for",
+              "at"
+            ],
+            "answer": 0,
+            "explain_es": "It's a good idea + to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "How",
+              "What",
+              "Why"
+            ],
+            "answer": 2,
+            "explain_es": "Why don't we + verbo base sugiere algo."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · Advice for a visit",
         "instructions": "Read Julia's email. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee el correo de Julia. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "My town, Salento", "genre": "email",
+          "title": "My town, Salento",
+          "genre": "email",
           "paragraphs": [
             "Hi Kate,",
             "Here is some advice for your visit to my town, Salento. It is quite small, but it's really beautiful. You should stay for two days. It's a good idea to arrive early in the morning because the town is extremely crowded at the weekend.",
@@ -150,69 +641,328 @@
             "See you soon,",
             "Julia"
           ],
-          "glossary": [["advice", "consejo"], ["farm", "finca"], ["once", "una vez"]]
+          "glossary": [
+            [
+              "advice",
+              "consejo"
+            ],
+            [
+              "farm",
+              "finca"
+            ],
+            [
+              "once",
+              "una vez"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "What is Salento like?", "options": ["It's very big and noisy.", "It's pretty cold and boring.", "It's quite small and really beautiful."], "answer": 2, "explain_es": "«Quite small, but really beautiful»." },
-          { "type": "tf", "q": "Julia thinks Kate should stay for a week.", "answer": "F", "explain_es": "Falso. «You should stay for two days»." },
-          { "type": "mc", "q": "Why should Kate arrive early?", "options": ["The coffee farm is closed on Monday.", "The town is crowded at the weekend.", "The fish is expensive."], "answer": 1, "explain_es": "Llegar temprano porque el pueblo está muy lleno el fin de semana." },
-          { "type": "tf", "q": "Kate can go to the coffee farm on Monday.", "answer": "F", "explain_es": "Falso. El lunes está cerrada." },
-          { "type": "mc", "q": "What does Julia say about the fish?", "options": ["It's expensive, but you should try it.", "It's cheap and boring.", "It's closed on Monday."], "answer": 0, "explain_es": "«It's expensive, but you should try it once»." }
+          {
+            "type": "mc",
+            "q": "What is Salento like?",
+            "options": [
+              "It's very big and noisy.",
+              "It's pretty cold and boring.",
+              "It's quite small and really beautiful."
+            ],
+            "answer": 2,
+            "explain_es": "«Quite small, but really beautiful»."
+          },
+          {
+            "type": "tf",
+            "q": "Julia thinks Kate should stay for a week.",
+            "answer": "F",
+            "explain_es": "Falso. «You should stay for two days»."
+          },
+          {
+            "type": "mc",
+            "q": "Why should Kate arrive early?",
+            "options": [
+              "The coffee farm is closed on Monday.",
+              "The town is crowded at the weekend.",
+              "The fish is expensive."
+            ],
+            "answer": 1,
+            "explain_es": "Llegar temprano porque el pueblo está muy lleno el fin de semana."
+          },
+          {
+            "type": "tf",
+            "q": "Kate can go to the coffee farm on Monday.",
+            "answer": "F",
+            "explain_es": "Falso. El lunes está cerrada."
+          },
+          {
+            "type": "mc",
+            "q": "What does Julia say about the fish?",
+            "options": [
+              "It's expensive, but you should try it.",
+              "It's cheap and boring.",
+              "It's closed on Monday."
+            ],
+            "answer": 0,
+            "explain_es": "«It's expensive, but you should try it once»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 11 and 12.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 11 y 12.",
         "questions": [
-          { "type": "mc", "q": "The hotel is ___ expensive. I can't pay for it.", "options": ["many", "really", "much"], "answer": 1, "explain_es": "Really + adjetivo = muy." },
-          { "type": "mc", "q": "The shop is closed, ___ we can't buy bread.", "options": ["because", "but", "so"], "answer": 2, "explain_es": "So introduce el resultado." },
-          { "type": "mc", "q": "You ___ drink a lot of water when it's hot.", "options": ["should", "to", "are"], "answer": 0, "explain_es": "Should + verbo base da un consejo." },
-          { "type": "mc", "q": "___ about going to the park?", "options": ["How", "Why", "Who"], "answer": 0, "explain_es": "How about + -ing sugiere un plan." },
-          { "type": "mc", "q": "It's a good idea ___ early for the concert.", "options": ["arrive", "to arrive", "arriving"], "answer": 1, "explain_es": "It's a good idea + to + verbo." },
-          { "type": "mc", "q": "___ you lend me your pen, please?", "options": ["Are", "Do", "Could"], "answer": 2, "explain_es": "Could you…? es una petición cortés." },
-          { "type": "gap", "q": "Why ___ we go to the park?", "answer": "don't", "accept": ["do not", "dont"], "explain_es": "Why don't we + verbo base sugiere algo." },
-          { "type": "gap", "q": "You ___ eat fast food every day. It isn't healthy.", "answer": "shouldn't", "accept": ["should not", "shouldnt"], "explain_es": "Shouldn't = no deberías." },
-          { "type": "gap", "q": "Do you want to come? — I'd love ___, but I'm busy.", "answer": "to", "explain_es": "I'd love to = me encantaría." },
-          { "type": "error", "q": "You should to try the soup.", "answer": "You should try the soup.", "explain_es": "Después de should va el verbo base, sin to." },
-          { "type": "order", "q": "about / how / going / to / the / cinema / ?", "answer": "How about going to the cinema?", "accept": ["How about going to the cinema"], "explain_es": "How about + -ing." },
-          { "type": "transform", "q": "Rewrite with «Why don't we»: Let's go to the park.", "answer": "Why don't we go to the park?", "accept": ["Why don't we go to the park", "Why do not we go to the park?"], "explain_es": "Why don't we + verbo base." }
+          {
+            "type": "mc",
+            "q": "The hotel is ___ expensive. I can't pay for it.",
+            "options": [
+              "many",
+              "really",
+              "much"
+            ],
+            "answer": 1,
+            "explain_es": "Really + adjetivo = muy."
+          },
+          {
+            "type": "mc",
+            "q": "The shop is closed, ___ we can't buy bread.",
+            "options": [
+              "because",
+              "but",
+              "so"
+            ],
+            "answer": 2,
+            "explain_es": "So introduce el resultado."
+          },
+          {
+            "type": "mc",
+            "q": "You ___ drink a lot of water when it's hot.",
+            "options": [
+              "should",
+              "to",
+              "are"
+            ],
+            "answer": 0,
+            "explain_es": "Should + verbo base da un consejo."
+          },
+          {
+            "type": "mc",
+            "q": "___ about going to the park?",
+            "options": [
+              "How",
+              "Why",
+              "Who"
+            ],
+            "answer": 0,
+            "explain_es": "How about + -ing sugiere un plan."
+          },
+          {
+            "type": "mc",
+            "q": "It's a good idea ___ early for the concert.",
+            "options": [
+              "arrive",
+              "to arrive",
+              "arriving"
+            ],
+            "answer": 1,
+            "explain_es": "It's a good idea + to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "___ you lend me your pen, please?",
+            "options": [
+              "Are",
+              "Do",
+              "Could"
+            ],
+            "answer": 2,
+            "explain_es": "Could you…? es una petición cortés."
+          },
+          {
+            "type": "gap",
+            "q": "Let's do something fun! Why ___ we go to the park?",
+            "answer": "don't",
+            "accept": [
+              "do not",
+              "dont"
+            ],
+            "explain_es": "Why don't we + verbo base sugiere algo."
+          },
+          {
+            "type": "gap",
+            "q": "You ___ eat fast food every day. It isn't healthy.",
+            "answer": "shouldn't",
+            "accept": [
+              "should not",
+              "shouldnt"
+            ],
+            "explain_es": "Shouldn't = no deberías."
+          },
+          {
+            "type": "gap",
+            "q": "Do you want to come? — I'd love ___, but I'm busy.",
+            "answer": "to",
+            "explain_es": "I'd love to = me encantaría."
+          },
+          {
+            "type": "error",
+            "q": "You should to try the soup.",
+            "answer": "You should try the soup.",
+            "explain_es": "Después de should va el verbo base, sin to."
+          },
+          {
+            "type": "order",
+            "q": "about / how / going / to / the / cinema / ?",
+            "answer": "How about going to the cinema?",
+            "accept": [
+              "How about going to the cinema"
+            ],
+            "explain_es": "How about + -ing."
+          },
+          {
+            "type": "transform",
+            "q": "Rewrite with \"Why don't we\": Let's go to the park.",
+            "answer": "Why don't we go to the park?",
+            "accept": [
+              "Why don't we go to the park"
+            ],
+            "explain_es": "Why don't we + verbo base."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "mc", "image": "umbrella", "q": "It's raining. Can I borrow your ___?", "options": ["umbrella", "scissors", "blender"], "answer": 0, "explain_es": "El dibujo muestra un paraguas (umbrella)." },
-          { "type": "mc", "image": "key", "q": "I can't open the door. I don't have my ___.", "options": ["kite", "key", "clock"], "answer": 1, "explain_es": "El dibujo muestra una llave (key)." },
-          { "type": "gap", "image": "map", "q": "I'm lost. I need a ___ of the city.", "answer": "map", "explain_es": "Map = mapa." },
-          { "type": "mc", "q": "I like tea, but I ___ coffee.", "options": ["borrow", "prefer", "suggest"], "answer": 1, "explain_es": "Prefer = preferir." },
-          { "type": "mc", "q": "Can I ___ your pen? I don't have one.", "options": ["lend", "suggest", "borrow"], "answer": 2, "explain_es": "Borrow = pedir prestado; lend = prestar." },
-          { "type": "mc", "q": "The film isn't good. It isn't ___ it.", "options": ["worth", "free", "early"], "answer": 0, "explain_es": "Worth it = vale la pena." },
-          { "type": "mc", "q": "The soup is ___ hot. Be careful!", "options": ["instead", "extremely", "maybe"], "answer": 1, "explain_es": "Extremely + adjetivo = muy, muy." },
-          { "type": "mc", "q": "Can you do me a ___? Please open the door.", "options": ["idea", "favour", "friend"], "answer": 1, "explain_es": "Do me a favour = hazme un favor." },
-          { "type": "mc", "q": "Which word is NOT a degree word (like «very»)?", "options": ["really", "extremely", "borrow"], "answer": 2, "explain_es": "Borrow es un verbo; really y extremely acompañan a un adjetivo." },
-          { "type": "gap", "q": "I have a good i___: let's go to the beach.", "answer": "idea", "explain_es": "Idea = idea." },
-          { "type": "gap", "q": "I don't like fish. Can I have chicken i______?", "answer": "instead", "explain_es": "Instead = en lugar de eso." },
-          { "type": "gap", "q": "We are friends. We study t_______ every day.", "answer": "together", "explain_es": "Together = juntos." }
+          {
+            "type": "mc",
+            "image": "umbrella",
+            "q": "It's raining. Can I borrow your ___?",
+            "options": [
+              "umbrella",
+              "scissors",
+              "blender"
+            ],
+            "answer": 0,
+            "explain_es": "El dibujo muestra un paraguas (umbrella)."
+          },
+          {
+            "type": "mc",
+            "image": "key",
+            "q": "I can't open the door. I don't have my ___.",
+            "options": [
+              "kite",
+              "key",
+              "clock"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra una llave (key)."
+          },
+          {
+            "type": "gap",
+            "image": "map",
+            "q": "I'm lost. I need a ___ of the city.",
+            "answer": "map",
+            "explain_es": "Map = mapa."
+          },
+          {
+            "type": "mc",
+            "q": "I like tea, but I ___ coffee.",
+            "options": [
+              "borrow",
+              "prefer",
+              "suggest"
+            ],
+            "answer": 1,
+            "explain_es": "Prefer = preferir."
+          },
+          {
+            "type": "mc",
+            "q": "Can I ___ your pen? I don't have one.",
+            "options": [
+              "lend",
+              "suggest",
+              "borrow"
+            ],
+            "answer": 2,
+            "explain_es": "Borrow = pedir prestado; lend = prestar."
+          },
+          {
+            "type": "mc",
+            "q": "The film isn't good. It isn't ___ it.",
+            "options": [
+              "worth",
+              "free",
+              "early"
+            ],
+            "answer": 0,
+            "explain_es": "Worth it = vale la pena."
+          },
+          {
+            "type": "mc",
+            "q": "The soup is ___ hot. Be careful!",
+            "options": [
+              "instead",
+              "extremely",
+              "maybe"
+            ],
+            "answer": 1,
+            "explain_es": "Extremely + adjetivo = muy, muy."
+          },
+          {
+            "type": "mc",
+            "q": "Can you do me a ___? Please open the door.",
+            "options": [
+              "favour",
+              "idea",
+              "friend"
+            ],
+            "answer": 0,
+            "explain_es": "Do me a favour = hazme un favor."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a degree word (like \"very\")?",
+            "options": [
+              "really",
+              "extremely",
+              "borrow"
+            ],
+            "answer": 2,
+            "explain_es": "Borrow es un verbo; really y extremely acompañan a un adjetivo."
+          },
+          {
+            "type": "gap",
+            "q": "I have a good i___: let's go to the beach.",
+            "answer": "idea",
+            "explain_es": "Idea = idea."
+          },
+          {
+            "type": "gap",
+            "q": "I don't like fish. Can I have chicken i______?",
+            "answer": "instead",
+            "explain_es": "Instead = en lugar de eso."
+          },
+          {
+            "type": "gap",
+            "q": "We are friends. We study t_______ every day.",
+            "answer": "together",
+            "explain_es": "Together = juntos."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
@@ -220,7 +970,11 @@
         "prompt": "Write a short review of a place in your town for your English class website. Say: 1) what the place is and what it is like; 2) one thing you recommend there; 3) one problem or negative point.",
         "prompt_es": "Escribe una reseña corta de un lugar de tu ciudad para la página de tu clase de inglés. Di: 1) qué lugar es y cómo es; 2) algo que recomiendas; 3) un problema o punto negativo.",
         "genre_es": "Reseña corta",
-        "contentPoints": ["the place and what it is like", "one thing you recommend", "one problem or negative point"],
+        "contentPoints": [
+          "the place and what it is like",
+          "one thing you recommend",
+          "one problem or negative point"
+        ],
         "minWords": 25,
         "maxWords": 45,
         "criteria": [
@@ -233,63 +987,156 @@
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 60,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
         "questions": [
-          { "text": "What is your favourite place in your town? What is it like?", "seconds": 12 },
-          { "text": "What do you recommend for a visitor to your town?", "seconds": 12 },
-          { "text": "What can you do in your town at the weekend?", "seconds": 12 },
-          { "text": "Do you prefer the beach or the mountains? Why?", "seconds": 12 }
+          {
+            "text": "What is your favourite place in your town? What is it like?",
+            "seconds": 12
+          },
+          {
+            "text": "What do you recommend for a visitor to your town?",
+            "seconds": 12
+          },
+          {
+            "text": "What can you do in your town at the weekend?",
+            "seconds": 12
+          },
+          {
+            "text": "Do you prefer the beach or the mountains? Why?",
+            "seconds": 12
+          }
         ],
-        "tips": ["It's really … and quite …", "You should visit … / try …", "You can …", "I prefer … because …"]
+        "tips": [
+          "It's really … and quite …",
+          "You should visit … / try …",
+          "You can …",
+          "I prefer … because …"
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 30,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "My town is quite small, but it's really beautiful. You should visit the park and try the fish soup. It's a good idea to arrive early, because it's crowded at the weekend. Why don't we go together?"
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 30,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures. Say the names of the places. Then say which place you recommend to a visitor and why.",
         "instructions_es": "Mira los dibujos. Di los nombres de los lugares. Después di qué lugar recomiendas a un visitante y por qué.",
-        "images": ["park", "library", "restaurant", "hotel", "bank", "school"],
+        "images": [
+          "park",
+          "library",
+          "restaurant",
+          "hotel",
+          "bank",
+          "school"
+        ],
         "scope": "city",
-        "prompts": ["Which places can you see?", "Which place do you recommend to a visitor? Why?"],
-        "tips": ["I can see …", "You should go to the …", "It's really … because …"]
+        "prompts": [
+          "Which places can you see?",
+          "Which place do you recommend to a visitor? Why?"
+        ],
+        "tips": [
+          "I can see …",
+          "You should go to the …",
+          "It's really … because …"
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 45,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
         "title": "Part 4 · Advice for a visitor",
         "instructions": "Give advice to a visitor in your town. Use the pictures and the three points. You have 30 seconds to think.",
         "instructions_es": "Da consejos a un visitante de tu ciudad. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
         "topic": "Advice for a visitor to my town",
-        "bullets": ["Where should the visitor go?", "What should the visitor eat or do?", "What is a good idea to do before the visit?"],
-        "images": ["map", "suitcase", "ticket"],
-        "tips": ["You should go to …", "You can try …", "It's a good idea to …"]
+        "bullets": [
+          "Where should the visitor go?",
+          "What should the visitor eat or do?",
+          "What is it a good idea to take or book before the visit?"
+        ],
+        "images": [
+          "map",
+          "suitcase",
+          "ticket"
+        ],
+        "tips": [
+          "You should go to …",
+          "You can try …",
+          "It's a good idea to …"
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 60,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
         "title": "Part 5 · At the tourist office",
         "instructions": "You are at a tourist office. The examiner is the assistant. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Estás en una oficina de turismo. El examinador es el asistente. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Tourist office. The examiner is the assistant.",
         "turns": [
-          { "say": "Welcome! How can I help you?", "kind": "answer", "seconds": 12, "expect": "Hello. I need some advice." },
-          { "kind": "ask", "cue": "beach / far", "expect": "Is the beach far?", "reply": "It's quite far. You can take the bus.", "seconds": 12 },
-          { "kind": "ask", "cue": "recommend / restaurant", "expect": "Can you recommend a restaurant?", "reply": "Yes. You should try Café Luna.", "seconds": 12 },
-          { "say": "It's a good idea to visit the castle in the morning. Why don't you go at nine?", "kind": "answer", "seconds": 12, "expect": "OK, good idea. / Thank you." },
-          { "say": "Would you like a map?", "kind": "answer", "seconds": 12, "expect": "Yes, please. / No, thank you." }
+          {
+            "say": "Welcome! How can I help you?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Hello. I need some advice."
+          },
+          {
+            "kind": "ask",
+            "cue": "beach / far",
+            "expect": "Is the beach far?",
+            "reply": "It's quite far. You can take the bus.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "recommend / restaurant",
+            "expect": "Can you recommend a restaurant?",
+            "reply": "Yes. You should try Café Luna.",
+            "seconds": 12
+          },
+          {
+            "say": "It's a good idea to visit the castle in the morning. Why don't you go at nine?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "OK, good idea. / Thank you."
+          },
+          {
+            "say": "Would you like a map?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, please. / No, thank you."
+          }
         ],
-        "tips": ["Is the … far?", "Can you recommend …?", "Yes, please."]
+        "tips": [
+          "Is the … far?",
+          "Can you recommend …?",
+          "Yes, please."
+        ]
       }
     ]
   }

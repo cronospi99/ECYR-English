@@ -4,124 +4,567 @@
   "level": "A1",
   "kind": "checkpoint",
   "n": 2,
-  "units": [3, 4],
-  "covers": [3, 4],
+  "units": [
+    3,
+    4
+  ],
+  "covers": [
+    3,
+    4
+  ],
   "after": 4,
   "classes": "14–15",
   "title": "Checkpoint exam 2 · Units 3–4",
   "intro_es": "Evalúa las unidades 3 y 4: this/that/these/those, los comparativos, las preguntas con pronombres de objeto y las ofertas e invitaciones con would like. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
   "minutes": 65,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
-
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
   "listening": {
     "parts": [
       {
-        "id": "l1", "type": "listenSelect", "plays": 2,
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
         "title": "Part 1 · Listen and choose",
         "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
         "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
         "clips": [
-          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "us" }, { "name": "Assistant", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "How much are these shoes, please?" }, { "s": 1, "text": "They are forty thousand pesos. The hats are cheaper, only ten thousand." }] },
-          { "speakers": [{ "name": "Waiter", "voice": "male", "accent": "us" }, { "name": "Customer", "voice": "female", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Would you like a coffee or a juice?" }, { "s": 1, "text": "A juice, please. And a piece of cake." }] },
-          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Leo", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Is the red bag cheaper than the blue bag?" }, { "s": 1, "text": "No, the blue one is cheaper. The red one is thirty thousand and the blue one is twenty-five thousand." }] },
-          { "speakers": [{ "name": "Anna", "voice": "female", "accent": "us" }, { "name": "Tom", "voice": "male", "accent": "uk" }],
-            "lines": [{ "s": 0, "text": "Would you like to come to the cinema on Saturday?" }, { "s": 1, "text": "I'd love to! What time do we meet?" }, { "s": 0, "text": "The film starts at half past seven. We meet at six thirty and have dinner first." }] },
-          { "speakers": [{ "name": "Rosa", "voice": "female", "accent": "uk" }, { "name": "Carlos", "voice": "male", "accent": "us" }],
-            "lines": [{ "s": 0, "text": "Can you give this book to Camila? I never see her." }, { "s": 1, "text": "No problem. I study with her on Tuesdays." }] }
+          {
+            "speakers": [
+              {
+                "name": "Woman",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Assistant",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How much are these shoes, please?"
+              },
+              {
+                "s": 1,
+                "text": "They are forty thousand pesos. The hats are cheaper, only ten thousand."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Waiter",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Customer",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Would you like a coffee or a juice?"
+              },
+              {
+                "s": 1,
+                "text": "A juice, please. And a piece of cake."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Leo",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Is the red bag cheaper than the blue bag?"
+              },
+              {
+                "s": 1,
+                "text": "No, the blue one is cheaper. The red one is thirty thousand and the blue one is twenty-five thousand."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Anna",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Would you like to come to the cinema on Saturday?"
+              },
+              {
+                "s": 1,
+                "text": "I'd love to! What time do we meet?"
+              },
+              {
+                "s": 0,
+                "text": "The film starts at half past seven. We meet at six thirty and have dinner first."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Carlos",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Can you give this book to Camila? I never see her."
+              },
+              {
+                "s": 1,
+                "text": "No problem. I study with her on Tuesdays."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What does the woman ask about?", "options": ["a jacket", "shoes", "a hat"], "optionImages": ["jacket", "shoes", "hat"], "answer": 1, "explain_es": "La mujer pregunta: «How much are these shoes?». Los sombreros son solo una información extra." },
-          { "type": "mc", "clip": 1, "q": "What does the customer want to drink?", "options": ["juice", "water", "coffee"], "optionImages": ["juice", "water", "coffee"], "answer": 0, "explain_es": "Responde «A juice, please». El pastel no es una bebida." },
-          { "type": "mc", "clip": 2, "q": "Which bag is cheaper?", "options": ["both bags", "the red bag", "the blue bag"], "answer": 2, "explain_es": "«The blue one is cheaper»: 25 000 contra 30 000." },
-          { "type": "mc", "clip": 3, "q": "What time do they meet?", "options": ["7:30", "6:00", "6:30"], "answer": 2, "explain_es": "«We meet at six thirty». La película empieza a las 7:30." },
-          { "type": "mc", "clip": 4, "q": "Why does Rosa ask Carlos to give Camila the book?", "options": ["She is Camila's sister.", "She never sees Camila.", "She works with Camila."], "answer": 1, "explain_es": "Rosa dice: «I never see her». Carlos es quien estudia con Camila." }
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What does the woman ask about?",
+            "options": [
+              "a jacket",
+              "shoes",
+              "a hat"
+            ],
+            "optionImages": [
+              "jacket",
+              "shoes",
+              "hat"
+            ],
+            "answer": 1,
+            "explain_es": "La mujer pregunta: «How much are these shoes?». Los sombreros son solo una información extra."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What does the customer want to drink?",
+            "options": [
+              "juice",
+              "water",
+              "coffee"
+            ],
+            "optionImages": [
+              "juice",
+              "water",
+              "coffee"
+            ],
+            "answer": 0,
+            "explain_es": "Responde «A juice, please». El pastel no es una bebida."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "Which bag is cheaper?",
+            "options": [
+              "both bags",
+              "the red bag",
+              "the blue bag"
+            ],
+            "answer": 2,
+            "explain_es": "«The blue one is cheaper»: 25 000 contra 30 000."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What time do they meet?",
+            "options": [
+              "7:30",
+              "6:00",
+              "6:30"
+            ],
+            "answer": 2,
+            "explain_es": "«We meet at six thirty». La película empieza a las 7:30."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Why does Rosa ask Carlos to give Camila the book?",
+            "options": [
+              "She is Camila's sister.",
+              "She never sees Camila.",
+              "She works with Camila."
+            ],
+            "answer": 1,
+            "explain_es": "Rosa dice: «I never see her». Carlos es quien estudia con Camila."
+          }
         ]
       },
       {
-        "id": "l2", "type": "listenNotes", "plays": 2,
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
         "title": "Part 2 · Complete the notes",
         "instructions": "You will hear a woman in a clothes shop. Write ONE word or number in each gap.",
         "instructions_es": "Escucharás a una mujer en una tienda de ropa. Escribe UNA palabra o un número en cada espacio.",
         "clips": [
-          { "title": "In the shop",
-            "speakers": [{ "name": "Assistant", "voice": "male", "accent": "uk" }, { "name": "Nora", "voice": "female", "accent": "us" }],
+          {
+            "title": "In the shop",
+            "speakers": [
+              {
+                "name": "Assistant",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Nora",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Good afternoon. Can I help you?" },
-              { "s": 1, "text": "Yes, please. I'm looking for a jacket." },
-              { "s": 0, "text": "What size are you?" },
-              { "s": 1, "text": "I'm a medium." },
-              { "s": 0, "text": "This green jacket is nice. It costs ninety thousand pesos." },
-              { "s": 1, "text": "That's too expensive. Do you have a cheaper one?" },
-              { "s": 0, "text": "Yes, this grey jacket is seventy thousand." },
-              { "s": 1, "text": "Can I try it on?" },
-              { "s": 0, "text": "Of course. The changing room is over there." },
-              { "s": 1, "text": "It's more comfortable than the green one. I'll take it." }
-            ] }
+              {
+                "s": 0,
+                "text": "Good afternoon. Can I help you?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, please. I'm looking for a jacket."
+              },
+              {
+                "s": 0,
+                "text": "What size are you?"
+              },
+              {
+                "s": 1,
+                "text": "I'm a medium."
+              },
+              {
+                "s": 0,
+                "text": "This green jacket is nice. It costs ninety thousand pesos."
+              },
+              {
+                "s": 1,
+                "text": "That's too expensive. Do you have a cheaper one?"
+              },
+              {
+                "s": 0,
+                "text": "Yes, this grey jacket is seventy thousand."
+              },
+              {
+                "s": 1,
+                "text": "Can I try it on?"
+              },
+              {
+                "s": 0,
+                "text": "Of course. The changing room is over there."
+              },
+              {
+                "s": 1,
+                "text": "It's more comfortable than the green one. I'll take it."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "gap", "q": "Nora wants a: ___", "answer": "jacket", "accept": ["a jacket"], "explain_es": "«I'm looking for a jacket»." },
-          { "type": "gap", "q": "Size: ___", "answer": "medium", "accept": ["m"], "explain_es": "«I'm a medium»." },
-          { "type": "gap", "q": "Price of the green jacket: ___ pesos", "answer": "90,000", "accept": ["90000", "90 000", "90.000", "ninety thousand"], "explain_es": "«It costs ninety thousand pesos»." },
-          { "type": "gap", "q": "Colour of the jacket she buys: ___", "answer": "grey", "accept": ["gray"], "explain_es": "Compra «this grey jacket», más cómoda y más barata." },
-          { "type": "gap", "q": "Price of the jacket she buys: ___ pesos", "answer": "70,000", "accept": ["70000", "70 000", "70.000", "seventy thousand"], "explain_es": "«This grey jacket is seventy thousand»." }
+          {
+            "type": "gap",
+            "q": "Item: ___",
+            "answer": "jacket",
+            "accept": [
+              "a jacket"
+            ],
+            "explain_es": "«I'm looking for a jacket»."
+          },
+          {
+            "type": "gap",
+            "q": "Size: ___",
+            "answer": "medium",
+            "accept": [
+              "m"
+            ],
+            "explain_es": "«I'm a medium»."
+          },
+          {
+            "type": "gap",
+            "q": "Price of the green jacket: ___ pesos",
+            "answer": "90,000",
+            "accept": [
+              "90000",
+              "90 000",
+              "90.000",
+              "ninety thousand"
+            ],
+            "explain_es": "«It costs ninety thousand pesos»."
+          },
+          {
+            "type": "gap",
+            "q": "Colour of the jacket she buys: ___",
+            "answer": "grey",
+            "accept": [
+              "gray"
+            ],
+            "explain_es": "Compra «this grey jacket», más cómoda y más barata."
+          },
+          {
+            "type": "gap",
+            "q": "Price of the jacket she buys: ___ pesos",
+            "answer": "70,000",
+            "accept": [
+              "70000",
+              "70 000",
+              "70.000",
+              "seventy thousand"
+            ],
+            "explain_es": "«This grey jacket is seventy thousand»."
+          }
         ]
       },
       {
-        "id": "l3", "type": "listenLong", "plays": 2,
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
         "title": "Part 3 · Listen to Sara and Pablo",
         "instructions": "You will hear two friends talking about a dinner. Choose the right answer or say True (T) or False (F).",
         "instructions_es": "Escucharás a dos amigos hablando de una cena. Elige la respuesta correcta o di si es verdadero o falso.",
         "clips": [
-          { "title": "A birthday dinner",
-            "speakers": [{ "name": "Sara", "voice": "female", "accent": "uk" }, { "name": "Pablo", "voice": "male", "accent": "us" }],
+          {
+            "title": "A birthday dinner",
+            "speakers": [
+              {
+                "name": "Sara",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Pablo",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
             "lines": [
-              { "s": 0, "text": "Hi, Pablo! Are you free on Saturday?" },
-              { "s": 1, "text": "Yes, I am. Why?" },
-              { "s": 0, "text": "I'd like to invite you to my sister's birthday dinner. Would you like to come?" },
-              { "s": 1, "text": "I'd love to! Where is it?" },
-              { "s": 0, "text": "At a café near the park. It's smaller than the old restaurant, but it's much cheaper." },
-              { "s": 1, "text": "Great. What can I buy for her?" },
-              { "s": 0, "text": "She likes books. The shop on the corner has some nice ones, and they are cheaper than the books in the centre." },
-              { "s": 1, "text": "Can you help me choose one?" },
-              { "s": 0, "text": "Of course. We meet there at four on Friday." }
-            ] }
+              {
+                "s": 0,
+                "text": "Hi, Pablo! Are you free on Saturday?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, I am. Why?"
+              },
+              {
+                "s": 0,
+                "text": "I'd like to invite you to my sister's birthday dinner. Would you like to come?"
+              },
+              {
+                "s": 1,
+                "text": "I'd love to! Where is it?"
+              },
+              {
+                "s": 0,
+                "text": "At a café near the park. It's smaller than the old restaurant, but it's much cheaper."
+              },
+              {
+                "s": 1,
+                "text": "Great. What can I buy for her?"
+              },
+              {
+                "s": 0,
+                "text": "She likes books. The shop on the corner has some nice ones, and they are cheaper than the books in the centre."
+              },
+              {
+                "s": 1,
+                "text": "Can you help me choose one?"
+              },
+              {
+                "s": 0,
+                "text": "Of course. We meet there at four on Friday."
+              }
+            ]
+          }
         ],
         "questions": [
-          { "type": "mc", "q": "What day is the dinner?", "options": ["Friday", "Saturday", "Sunday"], "answer": 1, "explain_es": "«Are you free on Saturday?». El viernes es solo el día para comprar el regalo." },
-          { "type": "tf", "q": "The dinner is at a restaurant.", "answer": "F", "explain_es": "Falso. Es en un café cerca del parque." },
-          { "type": "mc", "q": "What does Sara's sister like?", "options": ["clothes", "music", "books"], "answer": 2, "explain_es": "«She likes books»." },
-          { "type": "tf", "q": "The books in the shop on the corner are cheaper than the books in the centre.", "answer": "T", "explain_es": "Verdadero. «They are cheaper than the books in the centre»." },
-          { "type": "mc", "q": "What does Pablo ask Sara to do?", "options": ["pay for the dinner", "buy a book for him", "help him choose a present"], "answer": 2, "explain_es": "Pablo pregunta: «Can you help me choose one?»." }
+          {
+            "type": "mc",
+            "q": "What day is the dinner?",
+            "options": [
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "answer": 1,
+            "explain_es": "«Are you free on Saturday?». El viernes es solo el día para comprar el regalo."
+          },
+          {
+            "type": "mc",
+            "q": "Where is the dinner?",
+            "answer": 0,
+            "explain_es": "La cena es en un café cerca del parque.",
+            "options": [
+              "at a café near the park",
+              "at a restaurant in the centre",
+              "at the shop on the corner"
+            ]
+          },
+          {
+            "type": "mc",
+            "q": "What does Sara's sister like?",
+            "options": [
+              "clothes",
+              "music",
+              "books"
+            ],
+            "answer": 2,
+            "explain_es": "«She likes books»."
+          },
+          {
+            "type": "tf",
+            "q": "The books in the shop on the corner are cheaper than the books in the centre.",
+            "answer": "T",
+            "explain_es": "Verdadero. «They are cheaper than the books in the centre»."
+          },
+          {
+            "type": "mc",
+            "q": "What does Pablo ask Sara to do?",
+            "options": [
+              "pay for the dinner",
+              "buy a book for him",
+              "help him choose a present"
+            ],
+            "answer": 2,
+            "explain_es": "Pablo pregunta: «Can you help me choose one?»."
+          }
         ]
       }
     ]
   },
-
   "reading": {
     "parts": [
       {
-        "id": "r1", "type": "readSelect",
+        "id": "r1",
+        "type": "readSelect",
         "title": "Part 1 · What does it say?",
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "SHOE SHOP: All shoes are half price today! Please try them on before you buy.", "style": "sign" }, "q": "What does the sign say?", "options": ["Shoes are cheaper today.", "You must buy two pairs.", "You can't try on shoes."], "answer": 0, "explain_es": "«Half price» = a mitad de precio, es decir, más baratos." },
-          { "type": "mc", "notice": { "text": "Hi Marta. I'm at the market. Do you want a bigger bag or a smaller bag? Tell me, please. Dad", "style": "message" }, "q": "What does Dad want to know?", "options": ["Where Marta is.", "Which bag Marta wants.", "How much the bag costs."], "answer": 1, "explain_es": "Pregunta si quiere una bolsa más grande o más pequeña." },
-          { "type": "mc", "notice": { "text": "CAFÉ: Would you like a free drink? Buy two cakes and ask for your free juice.", "style": "sign" }, "q": "What does the notice say?", "options": ["You get a cake if you buy two juices.", "All drinks are free.", "You get a juice if you buy two cakes."], "answer": 2, "explain_es": "Compras dos pasteles y pides el jugo gratis." },
-          { "type": "mc", "notice": { "text": "SIZE: LARGE. This jacket is heavier than a normal jacket. Wash it in cold water.", "style": "label" }, "q": "What does the label say?", "options": ["The jacket is heavier than a normal one.", "Wash it in hot water.", "It is a small size."], "answer": 0, "explain_es": "«Heavier than a normal jacket» = más pesada que una chaqueta normal." },
-          { "type": "mc", "notice": { "text": "Hi Lola! Can you give me a hand? I need help with my bags at the station at six. Thanks! Rosa", "style": "message" }, "q": "What does Rosa want?", "options": ["Lola to meet her at six.", "Lola to help her with her bags.", "Lola to buy a ticket."], "answer": 1, "explain_es": "«Give me a hand» = ayudarme; necesita ayuda con las bolsas." }
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SHOE SHOP: All shoes are half price today! Please try them on before you buy.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "Shoes are cheaper today.",
+              "You must buy two pairs.",
+              "You can't try on shoes."
+            ],
+            "answer": 0,
+            "explain_es": "«Half price» = a mitad de precio, es decir, más baratos."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Marta. I'm at the market. Do you want a bigger bag or a smaller bag? Tell me, please. Dad",
+              "style": "message"
+            },
+            "q": "What does Dad want to know?",
+            "options": [
+              "Where Marta is.",
+              "Which bag Marta wants.",
+              "How much the bag costs."
+            ],
+            "answer": 1,
+            "explain_es": "Pregunta si quiere una bolsa más grande o más pequeña."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CAFÉ: Would you like a free drink? Buy two cakes and ask for your free juice.",
+              "style": "sign"
+            },
+            "q": "What does the notice say?",
+            "options": [
+              "You get a cake if you buy two juices.",
+              "All drinks are free.",
+              "You get a juice if you buy two cakes."
+            ],
+            "answer": 2,
+            "explain_es": "Compras dos pasteles y pides el jugo gratis."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SIZE: LARGE. This jacket is heavier than a normal jacket. Wash it in cold water.",
+              "style": "label"
+            },
+            "q": "What does the label say?",
+            "options": [
+              "The jacket is heavier than a normal one.",
+              "Wash it in hot water.",
+              "It is a small size."
+            ],
+            "answer": 0,
+            "explain_es": "«Heavier than a normal jacket» = más pesada que una chaqueta normal."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Lola! Can you give me a hand? I need help with my bags at the station at six. Thanks! Rosa",
+              "style": "message"
+            },
+            "q": "What does Rosa want?",
+            "options": [
+              "Lola to call her at six.",
+              "Lola to help her with her bags.",
+              "Lola to buy a ticket."
+            ],
+            "answer": 1,
+            "explain_es": "«Give me a hand» = ayudarme; necesita ayuda con las bolsas."
+          }
         ]
       },
       {
-        "id": "r2", "type": "clozeMc",
+        "id": "r2",
+        "type": "clozeMc",
         "title": "Part 2 · Complete the message",
         "instructions": "Read the message. Choose the correct word for each gap.",
         "instructions_es": "Lee el mensaje. Elige la palabra correcta para cada espacio.",
         "text": {
-          "title": "A message from Lucía", "genre": "email",
+          "title": "A message from Lucía",
+          "genre": "email",
           "paragraphs": [
             "Hi Carla,",
             "I'm in a clothes shop with my sister. (1) ___ jeans here are very nice, but those jeans over there are cheaper. This shop is (2) ___ than the market, but the clothes are better.",
@@ -129,23 +572,88 @@
             "Call me tonight!",
             "Lucía"
           ],
-          "glossary": [["shop assistant", "vendedor/a"], ["dress", "vestido"], ["call me", "llámame"]]
+          "glossary": [
+            [
+              "shop assistant",
+              "vendedor/a"
+            ],
+            [
+              "dress",
+              "vestido"
+            ],
+            [
+              "call me",
+              "llámame"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "(1)", "options": ["This", "These", "That"], "answer": 1, "explain_es": "Jeans es plural y está cerca (here): these." },
-          { "type": "mc", "q": "(2)", "options": ["expensiver", "more expensive", "most expensive"], "answer": 1, "explain_es": "Adjetivo largo + than: more expensive than." },
-          { "type": "mc", "q": "(3)", "options": ["we", "our", "us"], "answer": 2, "explain_es": "Después del verbo usamos el pronombre de objeto: helps us." },
-          { "type": "mc", "q": "(4)", "options": ["Would", "Are", "Does"], "answer": 0, "explain_es": "Ofrecer algo: Would you like to…?" },
-          { "type": "mc", "q": "(5)", "options": ["try", "trying", "tried"], "answer": 0, "explain_es": "I'd like to + verbo base: try it on." }
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "This",
+              "These",
+              "That"
+            ],
+            "answer": 1,
+            "explain_es": "Jeans es plural y está cerca (here): these."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "expensiver",
+              "more expensive",
+              "most expensive"
+            ],
+            "answer": 1,
+            "explain_es": "Adjetivo largo + than: more expensive than."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "we",
+              "our",
+              "us"
+            ],
+            "answer": 2,
+            "explain_es": "Después del verbo usamos el pronombre de objeto: helps us."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "Would",
+              "Are",
+              "Does"
+            ],
+            "answer": 0,
+            "explain_es": "Ofrecer algo: Would you like to…?"
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "try",
+              "trying",
+              "tried"
+            ],
+            "answer": 0,
+            "explain_es": "I'd like to + verbo base: try it on."
+          }
         ]
       },
       {
-        "id": "r3", "type": "readExtended",
+        "id": "r3",
+        "type": "readExtended",
         "title": "Part 3 · Which phone?",
         "instructions": "Read Tomás's email. Choose the correct answer or say True (T) or False (F).",
         "instructions_es": "Lee el correo de Tomás. Elige la respuesta correcta o di si es verdadero o falso.",
         "text": {
-          "title": "Which phone?", "genre": "email",
+          "title": "Which phone?",
+          "genre": "email",
           "paragraphs": [
             "Hi Diego,",
             "I want a new phone. Today I'm at a shop with my mother. There are two phones that I like. The black phone is cheaper than the white phone. It costs 400,000 pesos, but the white one costs 600,000. The white phone is bigger and lighter, so it is more comfortable.",
@@ -153,69 +661,341 @@
             "See you soon,",
             "Tomás"
           ],
-          "glossary": [["phone", "teléfono"], ["light", "ligero"], ["happy", "feliz"]]
+          "glossary": [
+            [
+              "phone",
+              "teléfono"
+            ],
+            [
+              "light",
+              "ligero"
+            ],
+            [
+              "happy",
+              "feliz"
+            ]
+          ]
         },
         "questions": [
-          { "type": "mc", "q": "Which phone is cheaper?", "options": ["The black one.", "The white one.", "Both cost the same."], "answer": 0, "explain_es": "El negro cuesta 400 000 y el blanco 600 000." },
-          { "type": "tf", "q": "The white phone is smaller than the black phone.", "answer": "F", "explain_es": "Falso. «The white phone is bigger and lighter»." },
-          { "type": "mc", "q": "How much is the white phone today?", "options": ["400,000 pesos", "500,000 pesos", "600,000 pesos"], "answer": 1, "explain_es": "El vendedor dice: «500,000 pesos today»." },
-          { "type": "mc", "q": "Why is Tomás's mother not happy at first?", "options": ["The black phone is too small.", "The shop is too crowded.", "The white phone is too expensive."], "answer": 2, "explain_es": "«She is not happy because it is too expensive»." },
-          { "type": "tf", "q": "Tomás is at a shop with his mother.", "answer": "T", "explain_es": "Verdadero. «Today I'm at a shop with my mother»." }
+          {
+            "type": "mc",
+            "q": "Which phone is cheaper?",
+            "options": [
+              "The black one.",
+              "The white one.",
+              "Both cost the same."
+            ],
+            "answer": 0,
+            "explain_es": "El negro cuesta 400 000 y el blanco 600 000."
+          },
+          {
+            "type": "tf",
+            "q": "The white phone is smaller than the black phone.",
+            "answer": "F",
+            "explain_es": "Falso. «The white phone is bigger and lighter»."
+          },
+          {
+            "type": "mc",
+            "q": "How much is the white phone today?",
+            "options": [
+              "400,000 pesos",
+              "500,000 pesos",
+              "600,000 pesos"
+            ],
+            "answer": 1,
+            "explain_es": "El vendedor dice: «500,000 pesos today»."
+          },
+          {
+            "type": "mc",
+            "q": "Why is Tomás's mother not happy at first?",
+            "options": [
+              "The black phone is too small.",
+              "The shop is too crowded.",
+              "The white phone is too expensive."
+            ],
+            "answer": 2,
+            "explain_es": "«She is not happy because it is too expensive»."
+          },
+          {
+            "type": "tf",
+            "q": "Tomás is at a shop with his mother.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Today I'm at a shop with my mother»."
+          }
         ]
       }
     ]
   },
-
   "grammar": {
     "parts": [
       {
-        "id": "g1", "type": "useOfEnglish",
+        "id": "g1",
+        "type": "useOfEnglish",
         "title": "Part 1 · Grammar",
         "instructions": "Choose, write or correct. Use the grammar of Units 3 and 4.",
         "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 3 y 4.",
         "questions": [
-          { "type": "mc", "q": "___ shoes are too small. I need a bigger size.", "options": ["These", "This", "That"], "answer": 0, "explain_es": "Shoes es plural, así que usamos these." },
-          { "type": "mc", "q": "My bag is ___ than yours.", "options": ["more heavy", "heavier", "the heaviest"], "answer": 1, "explain_es": "Heavy termina en -y: heavy → heavier + than." },
-          { "type": "mc", "q": "This hotel is ___ than that one.", "options": ["comfortabler", "the most comfortable", "more comfortable"], "answer": 2, "explain_es": "Adjetivo largo: more comfortable than." },
-          { "type": "mc", "q": "Do you know Ana? I often talk to ___.", "options": ["her", "she", "hers"], "answer": 0, "explain_es": "Después de una preposición usamos el pronombre de objeto: her." },
-          { "type": "mc", "q": "I'd like ___ the menu, please.", "options": ["seeing", "see", "to see"], "answer": 2, "explain_es": "Would like + to + verbo." },
-          { "type": "mc", "q": "Would you ___ a drink?", "options": ["to like", "like", "likes"], "answer": 1, "explain_es": "Después de would va el verbo base: Would you like…?" },
-          { "type": "gap", "q": "How much are ___ shoes over there?", "answer": "those", "accept": ["Those"], "explain_es": "Plural y lejos (over there): those." },
-          { "type": "gap", "q": "Your phone is ___ than mine. (good)", "answer": "better", "accept": ["Better"], "explain_es": "Good es irregular: good → better." },
-          { "type": "gap", "q": "Ana and Luis are my friends. We study with ___.", "answer": "them", "accept": ["Them"], "explain_es": "Ana y Luis = they; como objeto: them." },
-          { "type": "error", "q": "She is more tall than her brother.", "answer": "She is taller than her brother.", "accept": ["She is taller than her brother"], "explain_es": "Tall es corto: se usa -er, no more." },
-          { "type": "order", "q": "this / shirt / than / is / more / expensive / that / one / .", "answer": "This shirt is more expensive than that one.", "accept": ["This shirt is more expensive than that one"], "explain_es": "Sujeto + is + more + adjetivo + than + segundo elemento." },
-          { "type": "transform", "q": "Write the sentence with a pronoun instead of the underlined words: I invite Sam and Ana to dinner.", "answer": "I invite them to dinner.", "accept": ["I invite them to dinner"], "explain_es": "Sam and Ana = them (pronombre de objeto)." }
+          {
+            "type": "mc",
+            "q": "___ shoes are too small. I need a bigger size.",
+            "options": [
+              "These",
+              "This",
+              "That"
+            ],
+            "answer": 0,
+            "explain_es": "Shoes es plural, así que usamos these."
+          },
+          {
+            "type": "mc",
+            "q": "My bag is ___ than yours.",
+            "options": [
+              "more heavy",
+              "heavier",
+              "the heaviest"
+            ],
+            "answer": 1,
+            "explain_es": "Heavy termina en -y: heavy → heavier + than."
+          },
+          {
+            "type": "mc",
+            "q": "This hotel is ___ than that one.",
+            "options": [
+              "comfortabler",
+              "the most comfortable",
+              "more comfortable"
+            ],
+            "answer": 2,
+            "explain_es": "Adjetivo largo: more comfortable than."
+          },
+          {
+            "type": "mc",
+            "q": "Do you know Ana? I often talk to ___.",
+            "options": [
+              "her",
+              "she",
+              "hers"
+            ],
+            "answer": 0,
+            "explain_es": "Después de una preposición usamos el pronombre de objeto: her."
+          },
+          {
+            "type": "mc",
+            "q": "I'd like ___ the menu, please.",
+            "options": [
+              "seeing",
+              "see",
+              "to see"
+            ],
+            "answer": 2,
+            "explain_es": "Would like + to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "Would you ___ a drink?",
+            "options": [
+              "to like",
+              "like",
+              "likes"
+            ],
+            "answer": 1,
+            "explain_es": "Después de would va el verbo base: Would you like…?"
+          },
+          {
+            "type": "gap",
+            "q": "How much are ___ shoes over there? (this / that / these / those)",
+            "answer": "those",
+            "accept": [
+              "Those"
+            ],
+            "explain_es": "Plural y lejos (over there): those."
+          },
+          {
+            "type": "gap",
+            "q": "Your phone is ___ than mine. (good)",
+            "answer": "better",
+            "accept": [
+              "Better"
+            ],
+            "explain_es": "Good es irregular: good → better."
+          },
+          {
+            "type": "gap",
+            "q": "Ana and Luis are my friends. We study with ___.",
+            "answer": "them",
+            "accept": [
+              "Them"
+            ],
+            "explain_es": "Ana y Luis = they; como objeto: them."
+          },
+          {
+            "type": "error",
+            "q": "She is more tall than her brother.",
+            "answer": "She is taller than her brother.",
+            "accept": [
+              "She is taller than her brother"
+            ],
+            "explain_es": "Tall es corto: se usa -er, no more."
+          },
+          {
+            "type": "order",
+            "q": "this / shirt / than / is / more / expensive / that / one / .",
+            "answer": "This shirt is more expensive than that one.",
+            "accept": [
+              "This shirt is more expensive than that one"
+            ],
+            "explain_es": "Sujeto + is + more + adjetivo + than + segundo elemento."
+          },
+          {
+            "type": "transform",
+            "q": "Write the sentence again. Use a pronoun for 'Sam and Ana': I invite Sam and Ana to dinner.",
+            "answer": "I invite them to dinner.",
+            "accept": [
+              "I invite them to dinner"
+            ],
+            "explain_es": "Sam and Ana = them (pronombre de objeto)."
+          }
         ]
       }
     ]
   },
-
   "vocabulary": {
     "parts": [
       {
-        "id": "v1", "type": "vocabMixed",
+        "id": "v1",
+        "type": "vocabMixed",
         "title": "Part 1 · Words",
         "instructions": "Look, read and choose or write the word.",
         "instructions_es": "Mira, lee y elige o escribe la palabra.",
         "questions": [
-          { "type": "mc", "image": "shoes", "q": "These are my new ___.", "options": ["hats", "shoes", "jeans"], "answer": 1, "explain_es": "El dibujo muestra zapatos (shoes)." },
-          { "type": "mc", "image": "jacket", "q": "What is it?", "options": ["hat", "watch", "jacket"], "answer": 2, "explain_es": "El dibujo es una chaqueta (jacket)." },
-          { "type": "gap", "image": "coffee", "q": "A: What would you like? B: A cup of ___, please.", "answer": "coffee", "explain_es": "El dibujo muestra café (coffee)." },
-          { "type": "mc", "q": "This shirt costs 500,000 pesos. It is very ___.", "options": ["comfortable", "expensive", "crowded"], "answer": 1, "explain_es": "Cuesta mucho dinero: expensive." },
-          { "type": "mc", "q": "What ___ are you? — I'm a medium.", "options": ["size", "price", "bargain"], "answer": 0, "explain_es": "Medium es una talla: size." },
-          { "type": "mc", "q": "Can I ___ these jeans on? I want to see if they fit.", "options": ["take", "wear", "try"], "answer": 2, "explain_es": "Try on = probarse ropa en la tienda." },
-          { "type": "mc", "q": "The market is full of people on Saturdays. It is very ___.", "options": ["quiet", "crowded", "light"], "answer": 1, "explain_es": "Crowded = lleno de gente." },
-          { "type": "mc", "q": "There is cake on the table. Please ___ yourself.", "options": ["help", "give", "take"], "answer": 0, "explain_es": "Help yourself = sírvete tú mismo." },
-          { "type": "gap", "q": "Something that does not cost much is c____.", "answer": "cheap", "accept": ["Cheap"], "explain_es": "Cheap = barato." },
-          { "type": "gap", "q": "Can you do me a f_____? I need a pen.", "answer": "favour", "accept": ["favor", "Favour", "Favor"], "explain_es": "Do me a favour = hacerme un favor." },
-          { "type": "mc", "q": "Which word is different?", "options": ["cheap", "coat", "jacket"], "answer": 0, "explain_es": "Coat y jacket son ropa; cheap es un adjetivo." },
-          { "type": "gap", "q": "Are you f___ on Friday evening? I'd like to invite you to dinner.", "answer": "free", "accept": ["Free"], "explain_es": "Free = libre, sin ocupaciones." }
+          {
+            "type": "mc",
+            "image": "shoes",
+            "q": "These are my new ___.",
+            "options": [
+              "hats",
+              "shoes",
+              "jeans"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra zapatos (shoes)."
+          },
+          {
+            "type": "mc",
+            "image": "jacket",
+            "q": "What is it?",
+            "options": [
+              "hat",
+              "watch",
+              "jacket"
+            ],
+            "answer": 2,
+            "explain_es": "El dibujo es una chaqueta (jacket)."
+          },
+          {
+            "type": "gap",
+            "image": "coffee",
+            "q": "A: What would you like? B: A cup of ___, please.",
+            "answer": "coffee",
+            "explain_es": "El dibujo muestra café (coffee)."
+          },
+          {
+            "type": "mc",
+            "q": "This shirt costs 500,000 pesos. It is very ___.",
+            "options": [
+              "comfortable",
+              "expensive",
+              "crowded"
+            ],
+            "answer": 1,
+            "explain_es": "Cuesta mucho dinero: expensive."
+          },
+          {
+            "type": "mc",
+            "q": "What ___ are you? — I'm a medium.",
+            "options": [
+              "size",
+              "price",
+              "bargain"
+            ],
+            "answer": 0,
+            "explain_es": "Medium es una talla: size."
+          },
+          {
+            "type": "mc",
+            "q": "Can I ___ these jeans on? I want to see if they fit.",
+            "options": [
+              "take",
+              "wear",
+              "try"
+            ],
+            "answer": 2,
+            "explain_es": "Try on = probarse ropa en la tienda."
+          },
+          {
+            "type": "mc",
+            "q": "The market is full of people on Saturdays. It is very ___.",
+            "options": [
+              "quiet",
+              "crowded",
+              "light"
+            ],
+            "answer": 1,
+            "explain_es": "Crowded = lleno de gente."
+          },
+          {
+            "type": "mc",
+            "q": "There is cake on the table. Please ___ yourself.",
+            "options": [
+              "help",
+              "give",
+              "take"
+            ],
+            "answer": 0,
+            "explain_es": "Help yourself = sírvete tú mismo."
+          },
+          {
+            "type": "gap",
+            "q": "Something that does not cost much is c____.",
+            "answer": "cheap",
+            "accept": [
+              "Cheap"
+            ],
+            "explain_es": "Cheap = barato."
+          },
+          {
+            "type": "gap",
+            "q": "M____ we can meet on Friday. I'm not sure.",
+            "answer": "maybe",
+            "accept": [
+              "Maybe"
+            ],
+            "explain_es": "Maybe = tal vez."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is different?",
+            "options": [
+              "cheap",
+              "coat",
+              "jacket"
+            ],
+            "answer": 0,
+            "explain_es": "Coat y jacket son ropa; cheap es un adjetivo."
+          },
+          {
+            "type": "gap",
+            "q": "Are you f___ on Friday evening? I'd like to invite you to dinner.",
+            "answer": "free",
+            "accept": [
+              "Free"
+            ],
+            "explain_es": "Free = libre, sin ocupaciones."
+          }
         ]
       }
     ]
   },
-
   "writing": {
     "tasks": [
       {
@@ -223,7 +1003,11 @@
         "prompt": "You are in a shop and you see two jackets. Write a message to your friend. Say: 1) which jacket you like (use this or that); 2) which jacket is cheaper or more expensive; 3) invite your friend to come to the shop with you.",
         "prompt_es": "Estás en una tienda y ves dos chaquetas. Escribe un mensaje a tu amiga o amigo: 1) qué chaqueta te gusta (usa this o that); 2) cuál es más barata o más cara; 3) invítale a ir contigo a la tienda.",
         "genre_es": "Mensaje informal",
-        "contentPoints": ["which jacket you like (this / that)", "a comparison: cheaper / more expensive", "an invitation to come to the shop"],
+        "contentPoints": [
+          "which jacket you like (this / that)",
+          "a comparison: cheaper / more expensive",
+          "an invitation to come to the shop"
+        ],
         "minWords": 25,
         "maxWords": 45,
         "criteria": [
@@ -236,63 +1020,154 @@
       }
     ]
   },
-
   "speaking": {
     "parts": [
       {
-        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 60,
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
         "title": "Part 1 · Questions about you",
         "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
         "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
         "questions": [
-          { "text": "Do you like shopping? Where do you go?", "seconds": 12 },
-          { "text": "Which is more expensive in your city, a taxi or a bus?", "seconds": 12 },
-          { "text": "Who do you call every day?", "seconds": 12 },
-          { "text": "What would you like to drink now?", "seconds": 12 }
+          {
+            "text": "Do you like shopping? Where do you go?",
+            "seconds": 12
+          },
+          {
+            "text": "Which is more expensive in your city, a taxi or a bus?",
+            "seconds": 12
+          },
+          {
+            "text": "Who do you call every day?",
+            "seconds": 12
+          },
+          {
+            "text": "What would you like to drink now?",
+            "seconds": 12
+          }
         ],
-        "tips": ["I like / I don't like … I go to …", "A taxi is more expensive than …", "I call my … / I'd like a …"]
+        "tips": [
+          "I like / I don't like … I go to …",
+          "A taxi is more expensive than …",
+          "I call my … / I'd like a …"
+        ]
       },
       {
-        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 30,
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
         "title": "Part 2 · Read aloud",
         "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
         "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
         "text": "These shoes are nice, but those shoes are cheaper. This jacket is more comfortable than that one. Would you like to try it on? Yes, please. I'd like to see the size."
       },
       {
-        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 15, "seconds": 30,
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
         "title": "Part 3 · Talk about the pictures",
         "instructions": "Look at the pictures. Name the clothes. Then compare two things: which one is cheaper or more comfortable?",
         "instructions_es": "Mira los dibujos. Nombra la ropa. Después compara dos cosas: ¿cuál es más barata o más cómoda?",
-        "images": ["shirt", "jeans", "shoes", "jacket", "hat", "watch"],
+        "images": [
+          "shirt",
+          "jeans",
+          "shoes",
+          "jacket",
+          "hat",
+          "watch"
+        ],
         "scope": "clothes",
-        "prompts": ["What can you see? Name the things.", "Choose two things. Which one is cheaper? Which one would you like to buy?"],
-        "tips": ["This … is … than that …", "These … are …", "I'd like to buy …"]
+        "prompts": [
+          "What can you see? Name the things.",
+          "Choose two things. Which one is cheaper? Which one would you like to buy?"
+        ],
+        "tips": [
+          "This … is … than that …",
+          "These … are …",
+          "I'd like to buy …"
+        ]
       },
       {
-        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 30, "seconds": 45,
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
         "title": "Part 4 · Going shopping",
         "instructions": "Talk about going shopping. Use the pictures and the three points. You have 30 seconds to think.",
         "instructions_es": "Habla de ir de compras. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
         "topic": "Going shopping",
-        "bullets": ["What do you want to buy and where do you go?", "Compare two things: which one is cheaper, better or more comfortable?", "Invite a friend to go with you. Use Would you like to…?"],
-        "images": ["shoes", "jacket", "supermarket"],
-        "tips": ["I want to buy … at …", "This one is … than that one.", "Would you like to come with me?"]
+        "bullets": [
+          "What do you want to buy and where do you go?",
+          "Compare two things: which one is cheaper, better or more comfortable?",
+          "Invite a friend to go with you. Use Would you like to…?"
+        ],
+        "images": [
+          "shoes",
+          "jacket",
+          "supermarket"
+        ],
+        "tips": [
+          "I want to buy … at …",
+          "This one is … than that one.",
+          "Would you like to come with me?"
+        ]
       },
       {
-        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 60,
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
         "title": "Part 5 · In a clothes shop",
         "instructions": "You are in a clothes shop. The shop assistant asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
         "instructions_es": "Estás en una tienda de ropa. La vendedora te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
         "situation": "Clothes shop. The examiner is the shop assistant.",
         "turns": [
-          { "say": "Good afternoon! Can I help you?", "kind": "answer", "seconds": 12, "expect": "Yes, please. I'd like … / I'm looking for …" },
-          { "say": "What size are you?", "kind": "answer", "seconds": 12, "expect": "I'm a medium / small / large." },
-          { "kind": "ask", "cue": "price / this jacket", "expect": "How much is this jacket?", "reply": "It's seventy thousand pesos.", "seconds": 12 },
-          { "kind": "ask", "cue": "try on / these jeans", "expect": "Can I try on these jeans?", "reply": "Of course. The changing room is over there.", "seconds": 12 },
-          { "say": "Would you like anything else?", "kind": "answer", "seconds": 12, "expect": "No, thank you. / Yes, please. I'd like …" }
+          {
+            "say": "Good afternoon! Can I help you?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, please. I'd like … / I'm looking for …"
+          },
+          {
+            "say": "What size are you?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I'm a medium / small / large."
+          },
+          {
+            "kind": "ask",
+            "cue": "price / this jacket",
+            "expect": "How much is this jacket?",
+            "reply": "It's seventy thousand pesos.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "try on / these jeans",
+            "expect": "Can I try on these jeans?",
+            "reply": "Of course. The changing room is over there.",
+            "seconds": 12
+          },
+          {
+            "say": "Would you like anything else?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "No, thank you. / Yes, please. I'd like …"
+          }
         ],
-        "tips": ["How much is / are …?", "Can I try on …?"]
+        "tips": [
+          "How much is / are …?",
+          "Can I try on …?"
+        ]
       }
     ]
   }
