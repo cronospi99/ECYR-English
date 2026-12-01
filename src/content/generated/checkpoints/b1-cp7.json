@@ -48,11 +48,11 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "clip": 0, "q": "What does Ravi believe about Joe?", "options": ["He might have forgotten the lights.", "He can't be responsible.", "He works with the cleaners."], "answer": 1, "explain_es": "«It can't have been Joe, though. He's on holiday»: Ravi descarta a Joe." },
-          { "type": "mc", "clip": 1, "q": "What does Sam think the company should have done?", "options": ["Used a different road.", "Sent a second delivery.", "Packed the delivery better."], "answer": 2, "explain_es": "«They should have packed it better»." },
-          { "type": "mc", "clip": 2, "q": "What happens right after the bottles are filled?", "options": ["They are washed.", "They are put in boxes.", "They are sealed."], "answer": 2, "explain_es": "«They are filled and sealed»: después del llenado, se sellan." },
-          { "type": "mc", "clip": 3, "q": "How old is Mr Alvarez's son?", "options": ["Fifteen.", "Seventeen.", "Twenty."], "answer": 1, "explain_es": "«His son, who is only seventeen»." },
-          { "type": "mc", "clip": 4, "q": "What does the woman say about Mara?", "options": ["She probably didn't see the message.", "She read the message at work.", "She ignored the message."], "answer": 0, "explain_es": "«She can't have seen it»: deducción negativa." }
+          { "type": "mc", "clip": 0, "q": "What does Ravi believe about Joe?", "options": ["He might have forgotten the lights.", "He can't be responsible.", "He works with the cleaners."], "answer": 1, "explain_es": "'It can't have been Joe, though. He's on holiday': Ravi descarta a Joe." },
+          { "type": "mc", "clip": 1, "q": "What does Sam think the company should have done?", "options": ["Used a different road.", "Sent a second delivery.", "Packed the delivery better."], "answer": 2, "explain_es": "'They should have packed it better'." },
+          { "type": "mc", "clip": 2, "q": "What happens right after the bottles are filled?", "options": ["They are washed.", "They are put in boxes.", "They are sealed."], "answer": 2, "explain_es": "'They are filled and sealed': después del llenado, se sellan." },
+          { "type": "mc", "clip": 3, "q": "How old is Mr Alvarez's son?", "options": ["Fifteen.", "Seventeen.", "Twenty."], "answer": 1, "explain_es": "'His son, who is only seventeen'." },
+          { "type": "mc", "clip": 4, "q": "What does the woman say about Mara?", "options": ["She didn't see it during the day.", "She read it at work.", "She ignored it."], "answer": 0, "explain_es": "'She can't have seen it': deducción negativa." }
         ]
       },
       {
@@ -72,11 +72,11 @@
             ] }
         ],
         "questions": [
-          { "type": "gap", "q": "The beans are sorted by ___.", "answer": "size", "accept": ["Size"], "explain_es": "«Sorted by size»." },
-          { "type": "gap", "q": "The beans are roasted for ___ minutes.", "answer": "40", "accept": ["forty"], "explain_es": "«Roasted for forty minutes»." },
-          { "type": "gap", "q": "Sugar and ___ are added to the crushed beans.", "answer": "milk", "accept": ["Milk"], "explain_es": "«Sugar and milk are added»." },
-          { "type": "gap", "q": "The mixture must be stirred for ___ hours.", "answer": "12", "accept": ["twelve"], "explain_es": "«Stirred for twelve hours»." },
-          { "type": "gap", "q": "Each bar is labelled with a ___.", "answer": "date", "accept": ["Date"], "explain_es": "«Each bar is labelled with a date»." }
+          { "type": "gap", "q": "The beans are sorted by ___.", "answer": "size", "accept": ["Size"], "explain_es": "'Sorted by size'." },
+          { "type": "gap", "q": "The beans are roasted for ___ minutes.", "answer": "40", "accept": ["forty"], "explain_es": "'Roasted for forty minutes'." },
+          { "type": "gap", "q": "Sugar and ___ are added to the crushed beans.", "answer": "milk", "accept": ["Milk"], "explain_es": "'Sugar and milk are added'." },
+          { "type": "gap", "q": "The mixture must be stirred for ___ hours.", "answer": "12", "accept": ["twelve"], "explain_es": "'Stirred for twelve hours'." },
+          { "type": "gap", "q": "Each bar is labelled with a ___.", "answer": "date", "accept": ["Date"], "explain_es": "'Each bar is labelled with a date'." }
         ]
       },
       {
@@ -104,12 +104,12 @@
             ] }
         ],
         "questions": [
-          { "type": "mc", "q": "What does Omar first think caused the problem?", "options": ["A power cut.", "The night shift left early.", "Somebody forgot to refill the oil.", "A broken sensor."], "answer": 2, "explain_es": "«Somebody must have forgotten to refill the oil»." },
-          { "type": "tf", "q": "Mia thinks the night shift is responsible.", "answer": "F", "explain_es": "Falso. Mia dice «It can't have been the night shift»." },
-          { "type": "mc", "q": "Who is Raúl?", "options": ["The supplier's manager.", "An engineer whose team won a safety award.", "The night shift supervisor.", "A technician from quality control."], "answer": 1, "explain_es": "«He's the engineer whose team won the safety award»." },
-          { "type": "mc", "q": "What does Omar think the supplier should have done?", "options": ["Replaced the sensor.", "Called Mia.", "Stopped the line.", "Inspected every unit."], "answer": 3, "explain_es": "«They should have inspected every unit»." },
-          { "type": "tf", "q": "The product from last night must be thrown away.", "answer": "T", "explain_es": "Verdadero. «It must be disposed of safely»." },
-          { "type": "mc", "q": "What will Mia do tomorrow?", "options": ["Phone the supplier.", "Write the report.", "Clean the machine.", "Replace the sensor."], "answer": 0, "explain_es": "«I'll phone them first thing tomorrow». Omar escribe el informe." }
+          { "type": "mc", "q": "What does Omar first think caused the problem?", "options": ["A power cut.", "The night shift left early.", "Somebody forgot to refill the oil.", "A broken sensor."], "answer": 2, "explain_es": "'Somebody must have forgotten to refill the oil'." },
+          { "type": "tf", "q": "Mia thinks the night shift is responsible.", "answer": "F", "explain_es": "Falso. Mia dice 'It can't have been the night shift'." },
+          { "type": "mc", "q": "Who is Raúl?", "options": ["The supplier's manager.", "An engineer whose team won a safety award.", "The night shift supervisor.", "A technician from quality control."], "answer": 1, "explain_es": "'He's the engineer whose team won the safety award'." },
+          { "type": "mc", "q": "What does Omar think the supplier should have done?", "options": ["Replaced the sensor.", "Called Mia.", "Stopped the line.", "Inspected every unit."], "answer": 3, "explain_es": "'They should have inspected every unit'." },
+          { "type": "tf", "q": "The product from last night must be thrown away.", "answer": "T", "explain_es": "Verdadero. 'It must be disposed of safely'." },
+          { "type": "mc", "q": "What will Mia do tomorrow?", "options": ["Phone the supplier.", "Write the report.", "Clean the machine.", "Replace the sensor."], "answer": 0, "explain_es": "'I'll phone them first thing tomorrow'. Omar escribe el informe." }
         ]
       }
     ]
@@ -123,11 +123,11 @@
         "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
         "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
         "questions": [
-          { "type": "mc", "notice": { "text": "STAFF ONLY: All samples must be labelled and stored in the fridge. Samples that are not labelled will be thrown away.", "style": "sign" }, "q": "What happens to samples with no label?", "options": ["They are moved to the fridge.", "They are thrown away.", "They are returned to the staff."], "answer": 1, "explain_es": "«Samples that are not labelled will be thrown away»." },
-          { "type": "mc", "notice": { "text": "Hi Sara, the new batch has been inspected, so you can start packing. Every box must be labelled before it is stored.", "style": "message" }, "q": "What must Sara do?", "options": ["Inspect the batch.", "Store the labels.", "Label every box before storing it."], "answer": 2, "explain_es": "«Every box must be labelled before it is stored»." },
-          { "type": "mc", "notice": { "text": "WARNING: The red door must not be opened while the machine is working. It can be opened only when the green light is on.", "style": "sign" }, "q": "When can the red door be opened?", "options": ["When the green light is on.", "When the machine is working.", "When the red light is on."], "answer": 0, "explain_es": "«It can be opened only when the green light is on»." },
-          { "type": "mc", "notice": { "text": "Tom, the thief can't have come through the window; it was locked from inside. Somebody who had a key must have opened the back door. Call me!", "style": "message" }, "q": "What does the writer think?", "options": ["The thief used the window.", "Someone with a key opened the back door.", "Tom locked the window."], "answer": 1, "explain_es": "«Somebody who had a key must have opened the back door»." },
-          { "type": "mc", "notice": { "text": "Mr Lee, whose office is on the third floor, is away until Monday. Please leave any messages with reception.", "style": "sign" }, "q": "What should visitors do?", "options": ["Go to the third floor.", "Wait in his office until Monday.", "Leave messages with reception."], "answer": 2, "explain_es": "«Please leave any messages with reception»." }
+          { "type": "mc", "notice": { "text": "STAFF ONLY: All samples must be labelled and stored in the fridge. Samples that are not labelled will be thrown away.", "style": "sign" }, "q": "What happens to samples with no label?", "options": ["They are moved to the fridge.", "They are thrown away.", "They are returned to the staff."], "answer": 1, "explain_es": "'Samples that are not labelled will be thrown away'." },
+          { "type": "mc", "notice": { "text": "Hi Sara, the new batch has been inspected, so you can start packing. Every box must be labelled before it is stored.", "style": "message" }, "q": "What must Sara do?", "options": ["Inspect the batch.", "Store the labels.", "Label every box before storing it."], "answer": 2, "explain_es": "'Every box must be labelled before it is stored'." },
+          { "type": "mc", "notice": { "text": "WARNING: The red door must not be opened while the machine is working. It can be opened only when the green light is on.", "style": "sign" }, "q": "When can the red door be opened?", "options": ["When the green light is on.", "When the machine is working.", "When the red light is on."], "answer": 0, "explain_es": "'It can be opened only when the green light is on'." },
+          { "type": "mc", "notice": { "text": "Tom, the thief can't have come through the window; it was locked from inside. Somebody who had a key must have opened the back door. Call me!", "style": "message" }, "q": "What does the writer think?", "options": ["The thief used the window.", "Someone with a key opened the back door.", "Tom locked the window."], "answer": 1, "explain_es": "'Somebody who had a key must have opened the back door'." },
+          { "type": "mc", "notice": { "text": "Mr Lee, whose office is on the third floor, is away until Monday. Please leave any messages with reception.", "style": "sign" }, "q": "What should visitors do?", "options": ["Go to the third floor.", "Wait in his office until Monday.", "Leave messages with reception."], "answer": 2, "explain_es": "'Please leave any messages with reception'." }
         ]
       },
       {
@@ -142,7 +142,7 @@
             "First, the flour (2) ___ and mixed with water. Then the dough must (3) ___ for two hours. After that, it (4) ___ into small loaves.",
             "The baker, (5) ___ has worked here for thirty years, checks every batch. The bread (6) ___ to the shops before seven o'clock."
           ],
-          "glossary": [["flour", "harina"], ["dough", "masa"], ["loaf", "pan (una pieza)"], ["batch", "tanda / lote"]]
+          "glossary": [["sift", "tamizar"], ["flour", "harina"], ["dough", "masa"], ["loaf", "pan (una pieza)"], ["batch", "tanda / lote"]]
         },
         "questions": [
           { "type": "mc", "q": "(1)", "options": ["that", "which", "who", "what"], "answer": 1, "explain_es": "Cláusula explicativa entre comas sobre una cosa: which (nunca that)." },
@@ -156,7 +156,7 @@
       {
         "id": "r3", "type": "readExtended",
         "title": "Part 3 · The missing painting",
-        "instructions": "Read the article. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not Given (NG).",
+        "instructions": "Read the article. For questions 1–3, choose the correct answer. For questions 4–6, say if the sentence is True (T), False (F) or Not stated (NG).",
         "instructions_es": "Lee el artículo. En las preguntas 1–3 elige la respuesta correcta. En las 4–6 di si es verdadero, falso o si el texto no lo dice.",
         "text": {
           "title": "The case of the missing painting", "genre": "article",
@@ -170,11 +170,11 @@
           "glossary": [["shocking", "impactante"], ["code", "código"], ["insist", "insistir"], ["log", "registro"], ["abroad", "en el extranjero"]]
         },
         "questions": [
-          { "type": "mc", "q": "Why did Detective Park think a stranger was not responsible?", "options": ["The cameras showed the thief's face.", "The museum was closed that day.", "The painting was too heavy to carry.", "Only three people knew the code."], "answer": 3, "explain_es": "«It can't have been a stranger, because the code is only known by three people»." },
-          { "type": "mc", "q": "Why couldn't the director have taken the painting?", "options": ["He was abroad all weekend.", "He didn't know the code.", "He was ill on Monday.", "He had never liked it."], "answer": 0, "explain_es": "«The director had been abroad all weekend, so he couldn't have taken the painting»." },
-          { "type": "mc", "q": "What had really happened to the painting?", "options": ["It had been sold.", "It had been taken to be cleaned.", "It had been hidden by the guard.", "It had been damaged by the cameras."], "answer": 1, "explain_es": "«It had been taken to the repair room, where it was being cleaned»." },
-          { "type": "tf", "q": "The painting had been in the main hall for ten years.", "answer": "T", "explain_es": "Verdadero. «Which had been in the main hall for ten years»." },
-          { "type": "tf", "q": "The technician admitted that he had made a mistake.", "answer": "F", "explain_es": "Falso. «He insisted that everything was working perfectly»." },
+          { "type": "mc", "q": "Why did Detective Park think a stranger was not responsible?", "options": ["The cameras showed the thief's face.", "The museum was closed that day.", "The painting was too heavy to carry.", "Only three people knew the code."], "answer": 3, "explain_es": "'It can't have been a stranger, because the code is only known by three people'." },
+          { "type": "mc", "q": "Why couldn't the director have taken the painting?", "options": ["He was abroad all weekend.", "He didn't know the code.", "He was ill on Monday.", "He had never liked it."], "answer": 0, "explain_es": "'The director had been abroad all weekend, so he couldn't have taken the painting'." },
+          { "type": "mc", "q": "What had really happened to the painting?", "options": ["It had been sold.", "It had been taken to be cleaned.", "It had been hidden by the guard.", "It had been damaged by the cameras."], "answer": 1, "explain_es": "'It had been taken to the repair room, where it was being cleaned'." },
+          { "type": "tf", "q": "The painting had been in the main hall for ten years.", "answer": "T", "explain_es": "Verdadero. 'Which had been in the main hall for ten years'." },
+          { "type": "tf", "q": "The technician admitted that he had made a mistake.", "answer": "F", "explain_es": "Falso. 'He insisted that everything was working perfectly'." },
           { "type": "tf", "q": "The director was abroad because of a business meeting.", "answer": "NG", "explain_es": "No se dice. El texto solo dice que estuvo en el extranjero el fin de semana." }
         ]
       }
@@ -191,7 +191,7 @@
         "questions": [
           { "type": "mc", "q": "The report is missing. Somebody ___ it by mistake.", "options": ["should have thrown away", "can't have thrown away", "must have thrown away", "must throw away"], "answer": 2, "explain_es": "Deducción afirmativa sobre el pasado: must have + participio." },
           { "type": "mc", "q": "He ___ the answer. He looked completely surprised when I told him.", "options": ["can't have known", "mustn't have known", "shouldn't have known", "wouldn't know"], "answer": 0, "explain_es": "La deducción negativa es can't have; mustn't have no se usa así." },
-          { "type": "mc", "q": "Each part ___ in three baths before it is dried.", "options": ["cleans", "is cleaned", "is cleaning", "cleaned"], "answer": 1, "explain_es": "En la descripción de un proceso se usa la pasiva: is cleaned." },
+          { "type": "mc", "q": "Each part ___ three times before it is dried.", "options": ["cleans", "is cleaned", "is cleaning", "cleaned"], "answer": 1, "explain_es": "En la descripción de un proceso se usa la pasiva: is cleaned." },
           { "type": "mc", "q": "The engineer, ___ team won the award, will present the new design.", "options": ["who", "which", "that", "whose"], "answer": 3, "explain_es": "Whose indica posesión: the engineer's team." },
           { "type": "gap", "q": "Waste must ___ disposed of safely.", "answer": "be", "explain_es": "Modal pasivo: must be + participio." },
           { "type": "gap", "q": "The keys are still in her bag, so she ___ have left them at home.", "answer": "can't", "accept": ["cannot", "couldn't", "could not"], "explain_es": "Deducción negativa: can't have + participio." },
@@ -219,12 +219,12 @@
           { "type": "mc", "q": "The fire was caused by ___, not sabotage: somebody forgot to check the wires.", "options": ["evidence", "batch", "benefit", "negligence"], "answer": 3, "explain_es": "Negligence = descuido, falta de cuidado." },
           { "type": "mc", "q": "It's the most ___ explanation: the machine was old and overheated.", "options": ["plausible", "unlikely", "raw", "labelled"], "answer": 0, "explain_es": "Plausible = creíble, razonable." },
           { "type": "mc", "q": "Waste must be disposed ___ safely.", "options": ["off", "of", "from", "for"], "answer": 1, "explain_es": "Dispose of = deshacerse de algo." },
-          { "type": "gap", "q": "Each unit is i_________ by quality control before it is shipped. (first letter given)", "answer": "inspected", "explain_es": "Inspect = examinar con cuidado; aquí en pasiva." },
-          { "type": "gap", "q": "The beans are s______ by size and colour. (first letter given)", "answer": "sorted", "explain_es": "Sort = clasificar." },
+          { "type": "gap", "q": "Each unit is i________ by quality control before it is shipped. (first letter given)", "answer": "inspected", "explain_es": "Inspect = examinar con cuidado; aquí en pasiva." },
+          { "type": "gap", "q": "The beans are s_____ by size and colour. (first letter given)", "answer": "sorted", "explain_es": "Sort = clasificar." },
           { "type": "mc", "q": "Which word is NOT used to order the steps of a process?", "options": ["first", "finally", "guess", "after that"], "answer": 2, "explain_es": "First, after that y finally ordenan los pasos; guess no." },
-          { "type": "gap", "q": "They have no proof, so we should give her the benefit of the d_____. (first letter given)", "answer": "doubt", "explain_es": "Give someone the benefit of the doubt = suponer su inocencia." },
+          { "type": "gap", "q": "They have no proof, so we should give her the benefit of the d____. (first letter given)", "answer": "doubt", "explain_es": "Give someone the benefit of the doubt = suponer su inocencia." },
           { "type": "gap", "q": "We can't r___ out a software error yet. (first letter given)", "answer": "rule", "explain_es": "Rule out = descartar." },
-          { "type": "gap", "q": "The factory sends each b_____ of products to the lab for checking. (first letter given)", "answer": "batch", "explain_es": "Batch = lote, tanda de productos." }
+          { "type": "gap", "q": "The factory sends each b____ of products to the lab for checking. (first letter given)", "answer": "batch", "explain_es": "Batch = lote, tanda de productos." }
         ]
       }
     ]

@@ -3363,7 +3363,7 @@
         },
         {
           "id": "w2",
-          "prompt": "Your English teacher has asked you to write a story (about 100 words) for the school magazine. Your story must begin with this sentence: \"The train was already leaving when I arrived at the station.\"",
+          "prompt": "Your English teacher has asked you to write a story (about 100 words) for the school magazine. Your story must begin with this sentence: \"The train was already leaving when I arrived at the station.\" In your story, say: 1) what was happening around you; 2) what had happened before; 3) what went wrong or surprised you; 4) how the story ended.",
           "prompt_es": "Tu profesor de inglés te pide escribir una historia de unas 100 palabras para la revista del colegio. Debe empezar con la frase: «The train was already leaving when I arrived at the station.»",
           "genre_es": "Historia (narración)",
           "contentPoints": ["what was happening when the story began", "what had happened before", "what went wrong or surprised you", "how the story ended"],
@@ -3419,14 +3419,12 @@
           "title": "Part 4 · Long turn and discussion",
           "instructions": "Choose ONE topic and talk about it using the three points. You have one minute to think. After your talk, answer the two follow-up questions.",
           "instructions_es": "Elige UN tema y habla sobre él con los tres puntos. Tienes un minuto para pensar. Después de tu intervención, responde las dos preguntas de seguimiento.",
-          "topic": "Choose ONE: (A) A decision I regret, or (B) My goals for the next five years",
-          "bullets": [
-            "A: What happened, and what should you have done?   B: What will you be doing in five years?",
-            "A: What would have happened if you had acted differently?   B: What will you have achieved by then?",
-            "A: What did you learn from it?   B: What would you like to have done by then?"
+          "choices": [
+            { "topic": "A decision I regret", "bullets": ["What happened, and what should you have done?", "What would have happened if you had acted differently?", "What did you learn from it?"] },
+            { "topic": "My goals for the next five years", "bullets": ["What will you be doing in five years?", "What will you have achieved by then?", "What would you like to have done by then?"] }
           ],
           "images": ["clock", "map"],
-          "prompts": ["Discussion: Is it better to plan everything carefully or to decide quickly? Why?", "Discussion: Should people always be told what is going to happen in advance? You agree, don't you?"],
+          "prompts": ["Discussion: Is it better to plan everything carefully or to decide quickly? Why?", "Discussion: Should people always be told in advance what is going to happen? Why or why not?"],
           "tips": ["I should have … / If I had …, I would have …", "In five years I'll be …-ing. By then I'll have …", "I'd like to have … I think … because …"]
         },
         {
@@ -3439,9 +3437,9 @@
             { "say": "Hello! I hear you are organising the class trip. What are your ideas?", "kind": "answer", "seconds": 20, "expect": "How about …-ing? / Why don't we …?" },
             { "say": "Would you rather go by bus or by train?", "kind": "answer", "seconds": 20, "expect": "I'd rather … than … because …" },
             { "kind": "ask", "cue": "tickets / cost", "expect": "Could you tell me how much the tickets cost?", "reply": "They cost about fifteen euros per student.", "seconds": 20 },
-            { "kind": "ask", "cue": "leave / time", "expect": "Do you know what time we leave?", "reply": "At eight o'clock. The bus has to be booked this week.", "seconds": 20 },
+            { "kind": "ask", "cue": "leave / time", "expect": "Do you know what time we leave?", "reply": "At eight o'clock. The tickets have to be booked this week.", "seconds": 20 },
             { "say": "Some students aren't keen on the idea. What should we do?", "kind": "answer", "seconds": 20, "expect": "It should be explained … / We could … / Why don't we …?" },
-            { "kind": "ask", "cue": "pay / next week", "expect": "Would you mind if I paid next week?", "reply": "No, not at all, as long as the money has been paid by Friday.", "seconds": 20 }
+            { "kind": "ask", "cue": "pay / next week", "expect": "Would you mind if I paid next week?", "reply": "No, not at all. The money has to be paid by next Friday.", "seconds": 20 }
           ],
           "tips": ["Could you tell me …? / Do you know …?", "Would you mind if I …?", "I'd rather … / We could …"]
         }
