@@ -76,7 +76,7 @@
      "en": "scarf",
      "es": "bufanda",
      "ex": "Wrap your scarf around your neck. It’s freezing!",
-     "img": "/visuals/clothing/winter-13.webp",
+     "img": "/visuals/vocab/clothes-art/scarf.webp",
      "group": "Winter",
      "form": "scarf"
     },
@@ -85,7 +85,7 @@
      "en": "gloves",
      "es": "guantes",
      "ex": "I can’t find my gloves and my hands are cold.",
-     "img": "/visuals/clothing/winter-14.webp",
+     "img": "/visuals/vocab/clothes-art/gloves.webp",
      "group": "Winter",
      "form": "gloves"
     },
@@ -151,7 +151,7 @@
      "en": "umbrella",
      "es": "paraguas",
      "ex": "Don’t forget your umbrella. It’s going to rain.",
-     "img": "/visuals/clothing/autumn-25.webp",
+     "img": "/visuals/vocab/alphabet-art/umbrella.webp",
      "group": "Autumn",
      "note": "UK informal: brolly.",
      "form": "umbrella"
@@ -200,7 +200,7 @@
      "en": "sunglasses",
      "es": "gafas de sol",
      "ex": "Put on your sunglasses. The sun is very strong.",
-     "img": "/visuals/clothing/spring-22.webp",
+     "img": "/visuals/vocab/clothes-art/sunglasses.webp",
      "group": "Spring",
      "form": "sunglasses"
     },
@@ -227,7 +227,7 @@
      "en": "swimsuit",
      "es": "vestido de baño",
      "ex": "Pack your swimsuit — the hotel has a pool.",
-     "img": "/visuals/clothing/summer-08.webp",
+     "img": "/visuals/vocab/clothes-art/swimsuit.webp",
      "group": "Summer",
      "note": "UK: swimming costume.",
      "form": "swimsuit"
@@ -256,7 +256,7 @@
      "en": "flip-flops",
      "es": "chanclas",
      "ex": "You can’t wear flip-flops in the office.",
-     "img": "/visuals/clothing/summer-22.webp",
+     "img": "/visuals/vocab/clothes-art/flip-flops.webp",
      "group": "Summer",
      "form": "flip-flops"
     },
@@ -669,7 +669,8 @@
      "emoji": "💇",
      "group": "Personal services",
      "note": "Barber’s = barbería.",
-     "form": "hairdresser’s"
+     "form": "hairdresser’s",
+     "img": "/visuals/vocab/shops/hairdresser.webp"
     },
     {
      "id": "barber",
@@ -678,7 +679,8 @@
      "ex": "My brother goes to the barber’s every two weeks.",
      "emoji": "💈",
      "group": "Personal services",
-     "form": "barber’s"
+     "form": "barber’s",
+     "img": "/visuals/vocab/shops/barber.webp"
     },
     {
      "id": "dry-cleaner",
@@ -687,7 +689,8 @@
      "ex": "Take your suit to the dry cleaner’s.",
      "emoji": "👔",
      "group": "Personal services",
-     "form": "dry cleaner’s"
+     "form": "dry cleaner’s",
+     "img": "/visuals/vocab/shops/dry-cleaner.webp"
     },
     {
      "id": "laundromat",
@@ -697,7 +700,8 @@
      "emoji": "🧺",
      "group": "Personal services",
      "note": "UK: launderette.",
-     "form": "laundromat"
+     "form": "laundromat",
+     "img": "/visuals/vocab/shops/laundromat.webp"
     },
     {
      "id": "optician",
@@ -706,7 +710,8 @@
      "ex": "I need new glasses from the optician’s.",
      "emoji": "👓",
      "group": "Personal services",
-     "form": "optician’s"
+     "form": "optician’s",
+     "img": "/visuals/vocab/shops/optician.webp"
     },
     {
      "id": "dentist",
@@ -715,7 +720,8 @@
      "ex": "I have an appointment at the dentist’s on Friday.",
      "emoji": "🦷",
      "group": "Personal services",
-     "form": "dentist’s"
+     "form": "dentist’s",
+     "img": "/visuals/vocab/shops/dentist.webp"
     },
     {
      "id": "butcher",
@@ -724,7 +730,8 @@
      "ex": "We buy chicken and beef at the butcher’s.",
      "emoji": "🥩",
      "group": "Food shops",
-     "form": "butcher’s"
+     "form": "butcher’s",
+     "img": "/visuals/vocab/shops/butcher.webp"
     },
     {
      "id": "greengrocer",
@@ -733,7 +740,8 @@
      "ex": "The greengrocer’s has fresh mangoes today.",
      "emoji": "🥬",
      "group": "Food shops",
-     "form": "greengrocer’s"
+     "form": "greengrocer’s",
+     "img": "/visuals/vocab/shops/greengrocer.webp"
     },
     {
      "id": "fishmonger",
@@ -742,7 +750,8 @@
      "ex": "The fishmonger’s near the port sells fresh fish.",
      "emoji": "🐟",
      "group": "Food shops",
-     "form": "fishmonger’s"
+     "form": "fishmonger’s",
+     "img": "/visuals/vocab/shops/fishmonger.webp"
     },
     {
      "id": "corner-shop",
@@ -752,7 +761,8 @@
      "emoji": "🏪",
      "group": "Food shops",
      "note": "US: convenience store.",
-     "form": "corner shop"
+     "form": "corner shop",
+     "img": "/visuals/vocab/shops/corner-shop.webp"
     },
     {
      "id": "hardware-store",
@@ -761,7 +771,8 @@
      "ex": "Buy some nails at the hardware store.",
      "emoji": "🔨",
      "group": "Other shops",
-     "form": "hardware store"
+     "form": "hardware store",
+     "img": "/visuals/vocab/shops/hardware-store.webp"
     },
     {
      "id": "stationery",
@@ -770,7 +781,8 @@
      "ex": "I print my homework at the stationery shop.",
      "emoji": "✏️",
      "group": "Other shops",
-     "form": "stationery shop"
+     "form": "stationery shop",
+     "img": "/visuals/vocab/shops/stationery.webp"
     },
     {
      "id": "florist",
@@ -779,7 +791,8 @@
      "ex": "He bought roses at the florist’s.",
      "emoji": "💐",
      "group": "Other shops",
-     "form": "florist’s"
+     "form": "florist’s",
+     "img": "/visuals/vocab/shops/florist.webp"
     },
     {
      "id": "jeweller",
@@ -789,7 +802,8 @@
      "emoji": "💍",
      "group": "Other shops",
      "note": "US: jeweler’s.",
-     "form": "jeweller’s"
+     "form": "jeweller’s",
+     "img": "/visuals/vocab/shops/jeweller.webp"
     },
     {
      "id": "toy-shop",
@@ -798,7 +812,8 @@
      "ex": "The toy shop is full of children in December.",
      "emoji": "🧸",
      "group": "Other shops",
-     "form": "toy shop"
+     "form": "toy shop",
+     "img": "/visuals/vocab/shops/toy-shop.webp"
     },
     {
      "id": "gas-station",
@@ -808,7 +823,8 @@
      "emoji": "⛽",
      "group": "Services",
      "note": "UK: petrol station.",
-     "form": "gas station"
+     "form": "gas station",
+     "img": "/visuals/vocab/shops/gas-station.webp"
     },
     {
      "id": "garage",
@@ -817,7 +833,8 @@
      "ex": "My car is at the garage. The brakes are broken.",
      "emoji": "🔧",
      "group": "Services",
-     "form": "garage"
+     "form": "garage",
+     "img": "/visuals/vocab/shops/garage.webp"
     },
     {
      "id": "atm",
@@ -827,7 +844,8 @@
      "emoji": "🏧",
      "group": "Services",
      "note": "UK: cash machine.",
-     "form": "ATM"
+     "form": "ATM",
+     "img": "/visuals/vocab/shops/atm.webp"
     },
     {
      "id": "gym",
@@ -836,7 +854,8 @@
      "ex": "She goes to the gym three times a week.",
      "emoji": "🏋️",
      "group": "Services",
-     "form": "gym"
+     "form": "gym",
+     "img": "/visuals/vocab/shops/gym.webp"
     },
     {
      "id": "vet",
@@ -845,7 +864,8 @@
      "ex": "We took the dog to the vet’s.",
      "emoji": "🐕",
      "group": "Services",
-     "form": "vet’s"
+     "form": "vet’s",
+     "img": "/visuals/vocab/shops/vet.webp"
     }
    ]
   },

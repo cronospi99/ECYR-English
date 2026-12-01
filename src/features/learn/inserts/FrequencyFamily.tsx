@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Eye, Lightbulb, RotateCcw, Shuffle, Undo2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { VocabPic } from '@/components/ui/VocabPic';
 import { Segmented } from '@/components/ui/Segmented';
 import { QuestionSet } from '@/components/learning/QuestionSet';
 import type { LibQuestion } from '@/content/library';
@@ -151,7 +152,10 @@ export function FrequencyDetective() {
           return (
             <div key={`${seed}-${i}`} className="bg-fill-2 rounded-[14px] p-3">
               <div className="text-[15px] font-semibold">
-                {c.emoji} {c.who} ____ {c.act}.
+                <span className="mr-1 inline-flex h-9 w-9 items-center justify-center align-middle">
+                  <VocabPic word={c.who.replace(/^My /, '')} emoji={c.emoji} size="xs" className="text-[24px]" />
+                </span>
+                {c.who} ____ {c.act}.
               </div>
               <div className="mt-2 grid grid-cols-7 gap-1">
                 {['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].map((d, k) => (
@@ -418,7 +422,9 @@ export function FamilyTreePuzzle() {
                 )}
                 style={{ left: n.x - NODE_W / 2, top: n.y - NODE_H / 2, width: NODE_W, height: NODE_H }}
               >
-                <span className="text-[28px] leading-none">{n.emoji}</span>
+                <span className="flex h-9 w-9 items-center justify-center">
+                  <VocabPic word={n.id === 'me' ? undefined : n.answer} emoji={n.emoji} size="xs" />
+                </span>
                 <span className="text-[15px] font-bold">{n.name}</span>
                 <span className={cn('text-[13px] leading-tight font-semibold', checked && !ok ? 'text-ink-red' : 'text-ink-blue')}>{n.id === 'me' ? '' : a || '?'}</span>
               </button>

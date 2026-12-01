@@ -18,8 +18,31 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [02-shops-services-a2.md](02-shops-services-a2.md) | Shops & services (A2) | 20 | 3 |
 | [03-animals.md](03-animals.md) | Animals (Fast Match y alfabeto) | 30 | 4 |
 | [04-food.md](04-food.md) | Food (Fast Match) | 30 | 4 |
+| [03b-animals-faltantes.md](03b-animals-faltantes.md) | Animals: camel, penguin, octopus (faltó `animals-4`) | 3 | 1 |
+| [05-jobs.md](05-jobs.md) | Jobs | 26 | 3 |
+| [06-house.md](06-house.md) | House & objects | 27 | 3 |
+| [07-clothes.md](07-clothes.md) | Clothes | 25 | 3 |
+| [08-body.md](08-body.md) | Body | 22 | 3 |
+| [09-feelings.md](09-feelings.md) | Feelings (siempre el mismo personaje: Lucía) | 23 | 3 |
+| [10-travel.md](10-travel.md) | Travel & places | 26 | 3 |
+| [11-verbs.md](11-verbs.md) | Verbs (siempre Mateo, el hijo de la familia) | 30 | 4 |
+| [12-adjectives.md](12-adjectives.md) | Adjectives | 30 | 4 |
+| [01b-family-repetir.md](01b-family-repetir.md) | Family: repetir husband, wife, grandchildren | 3 | 1 |
+| [13-alphabet-phonics.md](13-alphabet-phonics.md) | Alphabet & phonics (completa el A–Z) | 20 | 3 |
+| [11b-verbs-faltantes.md](11b-verbs-faltantes.md) | Verbs que faltan (run, swim, read…) | 9 | 1 |
+| [14-clothes-a1-unificar.md](14-clothes-a1-unificar.md) | Clothes A1: reemplazar fotos antiguas | 17 | 2 |
+| [15-house-a1-unificar.md](15-house-a1-unificar.md) | House A1: reemplazar fotos antiguas | 16 | 2 |
+| [16-city-places.md](16-city-places.md) | City places A1 (sustituye fotos con letreros) | 29 | 4 |
+| [17-health-a2.md](17-health-a2.md) | Health A2 (Mateo con síntomas) | 18 | 2 |
+| [18-weather-a1-a2.md](18-weather-a1-a2.md) | Weather A1 + Forecast A2 | 39 | 5 |
+| [19-city-problems-b1.md](19-city-problems-b1.md) | City problems B1 | 18 | 2 |
+| [20-extreme-weather-b1.md](20-extreme-weather-b1.md) | Extreme weather B1 | 18 | 2 |
 
-Recomendación: haz **primero solo `family-1`** y pásamela. Así revisamos el estilo antes de seguir. Si hay que ajustarlo (más infantil, más realista, otros colores), cambio todos los prompts de una vez.
+Las tandas 1–4 ya están hechas (solo falta `animals-4`).
+
+**Truco para que todo salga igual:** en cada chat nuevo, adjunta `family-1.png` como referencia de estilo antes de pegar el prompt.
+
+Recomendación original: haz **primero solo `family-1`** y pásamela. Así revisamos el estilo antes de seguir. Si hay que ajustarlo (más infantil, más realista, otros colores), cambio todos los prompts de una vez.
 
 Las siguientes tandas las genero cuando terminemos estas. Van en el orden de `docs/plan-vocabulario-visual.md`: jobs, house, clothes, body, feelings, travel, verbs, adjectives, ciudad y salud, edificios del Taxi, B1–C2…
 

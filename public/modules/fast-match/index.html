@@ -31,6 +31,8 @@
     border: 3px solid transparent; transition: transform .12s, background .2s, border-color .2s;
   }
   .opt.emoji { font-size: 58px; }
+  .opt img.art { width: 76px; height: 76px; object-fit: contain; pointer-events: none; }
+  .ko .m img.art { width: 1.4em; height: 1.4em; object-fit: contain; vertical-align: middle; }
   .opt:active { transform: scale(.95); }
   .opt .k { position: absolute; top: 8px; left: 10px; font-size: 12px; font-weight: 800; color: var(--label-3); }
   .opt.right { background: color-mix(in srgb, var(--green) 22%, var(--card)); border-color: var(--green); }
@@ -51,7 +53,7 @@
   .best { font-size: 14px; color: var(--label-2); text-align: center; }
   .flash-ok { animation: flashok .35s; }
   @keyframes flashok { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 50%, transparent), var(--shadow); } }
-  @media (max-width: 380px) { .opt { min-height: 92px; font-size: 18px; } .opt.emoji { font-size: 50px; } }
+  @media (max-width: 380px) { .opt { min-height: 92px; font-size: 18px; } .opt.emoji { font-size: 50px; } .opt img.art { width: 64px; height: 64px; } }
 </style>
 </head>
 <body>
@@ -119,6 +121,8 @@
 <script src="../_bridge/ecyr-fx.js" data-nav="bl" data-compact="1"></script>
 <script src="../_arcade/arcade.js"></script>
 <script src="data.js"></script>
+<script src="/visuals/vocab/art-map.js"></script>
+<script src="art.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

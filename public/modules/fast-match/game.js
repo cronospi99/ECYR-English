@@ -176,6 +176,25 @@
     return st.deck[st.di++];
   }
 
+  // Own illustration (shared VOCAB_ART map) when we have one for this word in this pack, else the emoji.
+  // The scoped key ("verbs:fish", "jobs:dentist") wins; verbs/adjectives/feelings never fall back to a
+  // global drawing of another meaning (same rule as vocabArt() in src/content/vocabArt.ts).
+  var STRICT = { verbs: 1, adjectives: 1, feelings: 1 };
+  function artUrl(x) {
+    var map = window.FM_ART;
+    if (!map) return '';
+    var w = x.en.toLowerCase();
+    var keys = [w, w.replace(/ /g, '-')];
+    for (var i = 0; i < keys.length; i++) if (map[x.pack + ':' + keys[i]]) return map[x.pack + ':' + keys[i]];
+    if (STRICT[x.pack]) return '';
+    for (var j = 0; j < keys.length; j++) if (map[keys[j]]) return map[keys[j]];
+    return '';
+  }
+  function art(x) {
+    var u = artUrl(x);
+    return u ? '<img class="art" src="' + u + '" alt="" draggable="false">' : A.esc(x.emoji);
+  }
+
   function nextQuestion() {
     if (!st.running) return;
     var item = draw();
@@ -206,7 +225,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt' + (useEmoji ? ' emoji' : '');
-      b.innerHTML = '<span class="k">' + (k + 1) + '</span>' + A.esc(o[key]);
+      b.innerHTML = '<span class="k">' + (k + 1) + '</span>' + (useEmoji ? art(o) : A.esc(o[key]));
       if (useEmoji) b.setAttribute('aria-label', 'Opción ' + (k + 1));
       b.addEventListener('click', function () {
         choose(k);
@@ -344,7 +363,7 @@
         ? '<ul class="review">' +
           misses
             .map(function (x) {
-              return '<li class="ko"><span class="m">' + x.emoji + '</span><span><b>' + A.esc(x.en) + '</b> = ' + A.esc(x.es) + '</span></li>';
+              return '<li class="ko"><span class="m">' + art(x) + '</span><span><b>' + A.esc(x.en) + '</b> = ' + A.esc(x.es) + '</span></li>';
             })
             .join('') +
           '</ul>'

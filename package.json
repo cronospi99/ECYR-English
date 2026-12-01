@@ -14,7 +14,8 @@
     "content:extract": "node scripts/extract-content.mjs",
     "db:bundle": "node scripts/bundle-sql.mjs",
     "relay": "node scripts/relay-dev.mjs",
-    "test:hunt": "node scripts/test-clue-hunt.mjs"
+    "test:hunt": "node scripts/test-clue-hunt.mjs",
+    "vocab:art": "node scripts/build-vocab-art-map.mjs"
   },
   "engines": {
     "node": ">=20"

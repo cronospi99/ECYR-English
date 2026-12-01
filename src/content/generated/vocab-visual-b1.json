@@ -173,7 +173,8 @@
      "ex": "After the storm, a double rainbow appeared over the valley.",
      "emoji": "🌈",
      "group": "Wonders of nature",
-     "form": "rainbow"
+     "form": "rainbow",
+     "img": "/visuals/vocab/alphabet-art/rainbow.webp"
     }
    ]
   },
@@ -297,7 +298,8 @@
      "emoji": "🏜️",
      "group": "Landscape",
      "note": "Dessert (doble s) = postre.",
-     "form": "Desert"
+     "form": "Desert",
+     "img": "/visuals/vocab/travel/desert.webp"
     },
     {
      "id": "coastline",
@@ -316,7 +318,8 @@
      "emoji": "🏝️",
      "group": "Landscape",
      "note": "La s no se pronuncia: /ˈaɪlənd/.",
-     "form": "island"
+     "form": "island",
+     "img": "/visuals/vocab/travel/island.webp"
     },
     {
      "id": "waterfall",
@@ -343,7 +346,8 @@
      "ex": "You can climb the volcano with a local guide.",
      "emoji": "🌋",
      "group": "Landscape",
-     "form": "volcano"
+     "form": "volcano",
+     "img": "/visuals/vocab/travel/volcano.webp"
     },
     {
      "id": "border",

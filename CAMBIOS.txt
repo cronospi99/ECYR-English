@@ -2101,3 +2101,28 @@ Contenido C2 ×3
 - Planes nuevos en docs/: plan-vocabulario-visual.md (cómo reemplazar los emojis por ilustraciones propias),
   prompts-vocab/ (prompts listos para ChatGPT, tandas 1–4) y plan-juegos-futuros.md (juego de preposiciones de lugar
   y juego de buscar personajes por rasgos físicos).
+
+== Vocabulario visual: primeras 98 ilustraciones propias (adiós a los emojis, tanda 1) ==
+- Family (A1, 18) y Shops & services (A2, 20) ya tienen dibujos propios en Vocabulario visual (antes eran emojis).
+  La familia es siempre la misma en todas las tarjetas.
+- Fast Match: los packs Animales (30) y Comida (30) muestran ilustraciones en vez de emojis.
+- El árbol de familia y el detective de frecuencia usan los nuevos dibujos donde coincide la palabra.
+- Nuevo sistema para seguir migrando: cada imagen nueva se registra una vez y aparece en toda la app; si no hay
+  imagen, se sigue viendo el emoji. Prompts de las siguientes tandas en docs/prompts-vocab/.
+
+== Vocabulario visual, tanda 2: 201 ilustraciones más ==
+- Nuevos dibujos: adjetivos (30), cuerpo (22), ropa (25), sentimientos (23, siempre Lucía), casa (27), trabajos (26),
+  viajes (26) y verbos (21, siempre Mateo). Corregidos husband, wife y grandchildren de la familia.
+- Fast Match: 260 de 269 palabras ya tienen dibujo (faltan 9 verbos: run, swim, read, write, sleep, cook, dance,
+  sing, drink).
+- Palabras con dos significados muestran el dibujo correcto según el tema: "hot" (sopa caliente / Lucía con calor),
+  "fish" (pez / pescar), "dentist" (consultorio / profesión), etc.
+- Vocabulario visual: alfabeto (house, nose, watch), viajes B1 (desert, island, volcano) y algunas fotos de ropa y
+  casa A1/A2 se cambiaron por los dibujos nuevos.
+
+== Vocabulario visual, tanda 3: alfabeto completo, ropa y casa A1 unificadas, todos los verbos ==
+- Alfabeto A1 y tarjetas de phonics del curso A1 Foundations: las 26 letras con ilustración.
+- Lecciones A1 de ropa y de casa: ya no queda ninguna foto antigua, todo en el mismo estilo (33 fotos reemplazadas).
+- Fast Match: las 269 palabras de todos los packs tienen dibujo (se añadieron run, swim, read, write, sleep, cook,
+  dance, sing y drink).
+- Otros: umbrella y flip-flops (A2 estaciones), rainbow (B1 clima extremo).
