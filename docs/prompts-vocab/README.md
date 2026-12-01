@@ -29,6 +29,9 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [12-adjectives.md](12-adjectives.md) | Adjectives | 30 | 4 |
 | [01b-family-repetir.md](01b-family-repetir.md) | Family: repetir husband, wife, grandchildren | 3 | 1 |
 | [13-alphabet-phonics.md](13-alphabet-phonics.md) | Alphabet & phonics (completa el A–Z) | 20 | 3 |
+| [11b-verbs-faltantes.md](11b-verbs-faltantes.md) | Verbs que faltan (run, swim, read…) | 9 | 1 |
+| [14-clothes-a1-unificar.md](14-clothes-a1-unificar.md) | Clothes A1: reemplazar fotos antiguas | 17 | 2 |
+| [15-house-a1-unificar.md](15-house-a1-unificar.md) | House A1: reemplazar fotos antiguas | 16 | 2 |
 
 Las tandas 1–4 ya están hechas (solo falta `animals-4`).
 
