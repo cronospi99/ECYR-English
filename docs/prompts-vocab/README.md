@@ -27,6 +27,8 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [10-travel.md](10-travel.md) | Travel & places | 26 | 3 |
 | [11-verbs.md](11-verbs.md) | Verbs (siempre Mateo, el hijo de la familia) | 30 | 4 |
 | [12-adjectives.md](12-adjectives.md) | Adjectives | 30 | 4 |
+| [01b-family-repetir.md](01b-family-repetir.md) | Family: repetir husband, wife, grandchildren | 3 | 1 |
+| [13-alphabet-phonics.md](13-alphabet-phonics.md) | Alphabet & phonics (completa el A–Z) | 20 | 3 |
 
 Las tandas 1–4 ya están hechas (solo falta `animals-4`).
 
