@@ -1049,6 +1049,17 @@
             "whistle",
             "snack"
           ]
+        },
+        {
+          "source": "fastmatch",
+          "pack": "body",
+          "keys": [
+            "brain",
+            "skull",
+            "blood",
+            "fist",
+            "lungs"
+          ]
         }
       ],
       "activities": [
@@ -1058,7 +1069,34 @@
         "gap",
         "quiz"
       ],
-      "size": 13
+      "size": 18,
+      "examples": [
+        {
+          "key": "fastmatch:body:brain",
+          "ex": "Your brain controls everything your body does.",
+          "exEs": "Tu cerebro controla todo lo que hace tu cuerpo."
+        },
+        {
+          "key": "fastmatch:body:skull",
+          "ex": "A helmet protects your skull when you ride a bike.",
+          "exEs": "El casco protege tu cráneo cuando montas en bicicleta."
+        },
+        {
+          "key": "fastmatch:body:blood",
+          "ex": "The nurse took some blood for a test.",
+          "exEs": "La enfermera tomó un poco de sangre para un examen."
+        },
+        {
+          "key": "fastmatch:body:fist",
+          "ex": "He hit the table with his fist because he was angry.",
+          "exEs": "Golpeó la mesa con el puño porque estaba enojado."
+        },
+        {
+          "key": "fastmatch:body:lungs",
+          "ex": "Smoking damages your lungs.",
+          "exEs": "Fumar daña tus pulmones."
+        }
+      ]
     },
     {
       "id": "b1-vb-28",
@@ -1855,7 +1893,6 @@
             "a radio station",
             "a courier office",
             "a copy shop",
-            "a laundromat",
             "an optician",
             "a health centre",
             "a language school",
@@ -1928,11 +1965,6 @@
           "ex": "Can you print twenty pages at the copy shop?"
         },
         {
-          "key": "places:taxi:laundromat",
-          "es": "lavandería automática",
-          "ex": "He washes his clothes at the laundromat on Sundays."
-        },
-        {
           "key": "places:taxi:optician",
           "es": "óptica",
           "ex": "I need new glasses, so I have an appointment at the optician."
@@ -1976,7 +2008,7 @@
         "speak",
         "quiz"
       ],
-      "size": 20
+      "size": 19
     },
     {
       "id": "b1-vb-46",
