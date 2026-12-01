@@ -2119,3 +2119,10 @@ Contenido C2 ×3
   "fish" (pez / pescar), "dentist" (consultorio / profesión), etc.
 - Vocabulario visual: alfabeto (house, nose, watch), viajes B1 (desert, island, volcano) y algunas fotos de ropa y
   casa A1/A2 se cambiaron por los dibujos nuevos.
+
+== Vocabulario visual, tanda 3: alfabeto completo, ropa y casa A1 unificadas, todos los verbos ==
+- Alfabeto A1 y tarjetas de phonics del curso A1 Foundations: las 26 letras con ilustración.
+- Lecciones A1 de ropa y de casa: ya no queda ninguna foto antigua, todo en el mismo estilo (33 fotos reemplazadas).
+- Fast Match: las 269 palabras de todos los packs tienen dibujo (se añadieron run, swim, read, write, sleep, cook,
+  dance, sing y drink).
+- Otros: umbrella y flip-flops (A2 estaciones), rainbow (B1 clima extremo).

@@ -8,7 +8,7 @@
    "titleEs": "Ropa y accesorios",
    "emoji": "👕",
    "color": "var(--pink)",
-   "cover": "/visuals/vocab/clothes/rack.webp",
+   "cover": "/visuals/vocab/clothes-art/shirt-and-tie.webp",
    "intro_es": "La ropa de la cabeza a los pies, con las fotos de la clase. Recuerda los tres verbos: <b>wear</b> (llevar puesto), <b>put on</b> (ponerse) y <b>take off</b> (quitarse).",
    "tip_es": "Muchas prendas de las piernas van siempre en plural: pants, jeans, shorts, joggers. Para contarlas: <i>a pair of jeans</i>, <i>two pairs of shorts</i>.",
    "credit": "freepik",
@@ -28,7 +28,7 @@
      "en": "beanie",
      "es": "gorro de lana",
      "ex": "It’s cold. Put on your beanie!",
-     "img": "/visuals/vocab/clothes/beanie.webp",
+     "img": "/visuals/vocab/clothes-art/beanie.webp",
      "group": "Head & accessories",
      "note": "UK: bobble hat (con pompón).",
      "form": "beanie"
@@ -48,7 +48,7 @@
      "en": "earrings",
      "es": "aretes",
      "ex": "She has beautiful gold earrings.",
-     "img": "/visuals/vocab/clothes/earrings.webp",
+     "img": "/visuals/vocab/clothes-art/earrings.webp",
      "group": "Head & accessories",
      "form": "earrings"
     },
@@ -57,7 +57,7 @@
      "en": "necklace",
      "es": "collar",
      "ex": "This necklace was a present from my grandmother.",
-     "img": "/visuals/vocab/clothes/necklace.webp",
+     "img": "/visuals/vocab/clothes-art/necklace.webp",
      "group": "Head & accessories",
      "form": "necklace"
     },
@@ -66,7 +66,7 @@
      "en": "face mask",
      "es": "tapabocas",
      "ex": "Please wear a face mask in the hospital.",
-     "img": "/visuals/vocab/clothes/face-mask.webp",
+     "img": "/visuals/vocab/clothes-art/face-mask.webp",
      "group": "Head & accessories",
      "form": "face mask"
     },
@@ -84,7 +84,7 @@
      "en": "polo shirt",
      "es": "camiseta tipo polo",
      "ex": "The waiters wear red polo shirts.",
-     "img": "/visuals/vocab/clothes/polo-shirt.webp",
+     "img": "/visuals/vocab/clothes-art/polo-shirt.webp",
      "group": "Upper body",
      "form": "polo shirts"
     },
@@ -93,7 +93,7 @@
      "en": "blouse",
      "es": "blusa",
      "ex": "She’s wearing a pink blouse today.",
-     "img": "/visuals/vocab/clothes/blouse.webp",
+     "img": "/visuals/vocab/clothes-art/blouse.webp",
      "group": "Upper body",
      "form": "blouse"
     },
@@ -102,7 +102,7 @@
      "en": "shirt",
      "es": "camisa (de botones)",
      "ex": "He wears a blue shirt to the office.",
-     "img": "/visuals/vocab/clothes/shirt.webp",
+     "img": "/visuals/vocab/clothes-art/shirt.webp",
      "group": "Upper body",
      "note": "También button-up shirt o button-down shirt.",
      "form": "shirt"
@@ -112,7 +112,7 @@
      "en": "tank top",
      "es": "esqueleto, camiseta sin mangas",
      "ex": "It’s hot, so I’m wearing a tank top.",
-     "img": "/visuals/vocab/clothes/tank-top.webp",
+     "img": "/visuals/vocab/clothes-art/tank-top.webp",
      "group": "Upper body",
      "note": "UK: vest.",
      "form": "tank top"
@@ -122,7 +122,7 @@
      "en": "jacket",
      "es": "chaqueta",
      "ex": "Take your jacket. It’s going to rain.",
-     "img": "/visuals/vocab/clothes/jacket.webp",
+     "img": "/visuals/vocab/clothes-art/jacket.webp",
      "group": "Upper body",
      "form": "jacket"
     },
@@ -141,7 +141,7 @@
      "en": "jeans",
      "es": "jean, bluyín",
      "ex": "My favourite jeans are very old.",
-     "img": "/visuals/vocab/clothes/jeans.webp",
+     "img": "/visuals/vocab/clothes-art/jeans.webp",
      "group": "Legs",
      "form": "jeans"
     },
@@ -150,7 +150,7 @@
      "en": "joggers",
      "es": "sudadera (pantalón)",
      "ex": "I wear joggers when I go running.",
-     "img": "/visuals/vocab/clothes/joggers.webp",
+     "img": "/visuals/vocab/clothes-art/joggers.webp",
      "group": "Legs",
      "note": "También sweatpants (US) o tracksuit bottoms (UK).",
      "form": "joggers"
@@ -160,7 +160,7 @@
      "en": "skirt",
      "es": "falda",
      "ex": "Her school uniform has a blue skirt.",
-     "img": "/visuals/vocab/clothes/skirt.webp",
+     "img": "/visuals/vocab/clothes-art/skirt.webp",
      "group": "Legs",
      "form": "skirt"
     },
@@ -178,7 +178,7 @@
      "en": "denim shorts",
      "es": "shorts de jean",
      "ex": "On holiday I only wear denim shorts.",
-     "img": "/visuals/vocab/clothes/denim-shorts.webp",
+     "img": "/visuals/vocab/clothes-art/denim-shorts.webp",
      "group": "Legs",
      "form": "denim shorts"
     },
@@ -215,7 +215,7 @@
      "en": "flip-flops",
      "es": "chanclas",
      "ex": "Take your flip-flops to the beach.",
-     "img": "/visuals/vocab/clothes/flip-flops.webp",
+     "img": "/visuals/vocab/clothes-art/flip-flops.webp",
      "group": "Feet",
      "note": "Son un tipo de sandals (sandalias).",
      "form": "flip-flops"
@@ -225,7 +225,7 @@
      "en": "slippers",
      "es": "pantuflas",
      "ex": "At home I wear my pink slippers.",
-     "img": "/visuals/vocab/clothes/slippers.webp",
+     "img": "/visuals/vocab/clothes-art/slippers.webp",
      "group": "Feet",
      "form": "slippers"
     },
@@ -234,7 +234,7 @@
      "en": "loafers",
      "es": "mocasines",
      "ex": "My dad wears brown loafers to work.",
-     "img": "/visuals/vocab/clothes/loafers.webp",
+     "img": "/visuals/vocab/clothes-art/loafers.webp",
      "group": "Feet",
      "form": "loafers"
     },
@@ -252,7 +252,7 @@
      "en": "suit",
      "es": "traje, vestido de hombre",
      "ex": "He wears a black suit for important meetings.",
-     "img": "/visuals/vocab/clothes/suit.webp",
+     "img": "/visuals/vocab/clothes-art/suit.webp",
      "group": "Full body",
      "form": "suit"
     }
@@ -1386,7 +1386,7 @@
    "titleEs": "Muebles y electrodomésticos",
    "emoji": "🛋️",
    "color": "var(--indigo)",
-   "cover": "/visuals/vocab/house/sofa.webp",
+   "cover": "/visuals/vocab/house-art/sofa.webp",
    "intro_es": "Lo que hay en una casa: muebles (<i>furniture</i>, siempre singular) y electrodomésticos (<i>appliances</i>).",
    "tip_es": "<b>Furniture</b> no tiene plural: <i>a piece of furniture</i>, <i>a lot of furniture</i> (nunca «furnitures»).",
    "figures": [
@@ -1413,7 +1413,7 @@
      "en": "wardrobe",
      "es": "clóset, armario",
      "ex": "I keep my clothes in the wardrobe.",
-     "img": "/visuals/vocab/house/wardrobe.webp",
+     "img": "/visuals/vocab/house-art/wardrobe.webp",
      "group": "Furniture",
      "note": "US: closet.",
      "form": "wardrobe"
@@ -1433,7 +1433,7 @@
      "en": "table",
      "es": "mesa",
      "ex": "The family has dinner at the table.",
-     "img": "/visuals/vocab/house/table.webp",
+     "img": "/visuals/vocab/house-art/table.webp",
      "group": "Furniture",
      "form": "table"
     },
@@ -1451,7 +1451,7 @@
      "en": "desk",
      "es": "escritorio",
      "ex": "I do my homework at my desk.",
-     "img": "/visuals/vocab/house/desk.webp",
+     "img": "/visuals/vocab/house-art/desk.webp",
      "group": "Furniture",
      "form": "desk"
     },
@@ -1460,7 +1460,7 @@
      "en": "bookshelf",
      "es": "biblioteca, estante",
      "ex": "The bookshelf is full of comics.",
-     "img": "/visuals/vocab/house/bookshelf.webp",
+     "img": "/visuals/vocab/house-art/bookshelf.webp",
      "group": "Furniture",
      "form": "bookshelf"
     },
@@ -1469,7 +1469,7 @@
      "en": "nightstand",
      "es": "mesa de noche",
      "ex": "My phone is on the nightstand.",
-     "img": "/visuals/vocab/house/nightstand.webp",
+     "img": "/visuals/vocab/house-art/nightstand.webp",
      "group": "Furniture",
      "note": "UK: bedside table.",
      "form": "nightstand"
@@ -1479,7 +1479,7 @@
      "en": "coffee table",
      "es": "mesa de centro",
      "ex": "Put your cup on the coffee table.",
-     "img": "/visuals/vocab/house/coffee-table.webp",
+     "img": "/visuals/vocab/house-art/coffee-table.webp",
      "group": "Furniture",
      "form": "coffee table"
     },
@@ -1488,7 +1488,7 @@
      "en": "chest of drawers",
      "es": "cómoda",
      "ex": "My socks are in the chest of drawers.",
-     "img": "/visuals/vocab/house/chest-of-drawers.webp",
+     "img": "/visuals/vocab/house-art/chest-of-drawers.webp",
      "group": "Furniture",
      "note": "US: dresser.",
      "form": "chest of drawers"
@@ -1498,7 +1498,7 @@
      "en": "refrigerator",
      "es": "nevera",
      "ex": "The milk is in the refrigerator.",
-     "img": "/visuals/vocab/house/refrigerator.webp",
+     "img": "/visuals/vocab/house-art/refrigerator.webp",
      "group": "Appliances",
      "note": "Informal: fridge.",
      "form": "refrigerator"
@@ -1508,7 +1508,7 @@
      "en": "washing machine",
      "es": "lavadora",
      "ex": "The washing machine is in the laundry room.",
-     "img": "/visuals/vocab/house/washing-machine.webp",
+     "img": "/visuals/vocab/house-art/washing-machine.webp",
      "group": "Appliances",
      "form": "washing machine"
     },
@@ -1517,7 +1517,7 @@
      "en": "microwave",
      "es": "microondas",
      "ex": "Heat the soup in the microwave.",
-     "img": "/visuals/vocab/house/microwave.webp",
+     "img": "/visuals/vocab/house-art/microwave.webp",
      "group": "Appliances",
      "form": "microwave"
     },
@@ -1526,7 +1526,7 @@
      "en": "oven",
      "es": "horno, estufa",
      "ex": "The cake is in the oven.",
-     "img": "/visuals/vocab/house/oven.webp",
+     "img": "/visuals/vocab/house-art/oven.webp",
      "group": "Appliances",
      "note": "La estufa (hornillas) es stove o cooker.",
      "form": "oven"
@@ -1536,7 +1536,7 @@
      "en": "vacuum cleaner",
      "es": "aspiradora",
      "ex": "I use the vacuum cleaner on Saturdays.",
-     "img": "/visuals/vocab/house/vacuum-cleaner.webp",
+     "img": "/visuals/vocab/house-art/vacuum-cleaner.webp",
      "group": "Appliances",
      "form": "vacuum cleaner"
     },
@@ -1545,7 +1545,7 @@
      "en": "air conditioner",
      "es": "aire acondicionado",
      "ex": "Turn on the air conditioner, please. It’s hot!",
-     "img": "/visuals/vocab/house/air-conditioner.webp",
+     "img": "/visuals/vocab/house-art/air-conditioner.webp",
      "group": "Appliances",
      "form": "air conditioner"
     },
@@ -1564,7 +1564,7 @@
      "en": "blender",
      "es": "licuadora",
      "ex": "I make juice in the blender.",
-     "img": "/visuals/vocab/house/blender.webp",
+     "img": "/visuals/vocab/house-art/blender.webp",
      "group": "Appliances",
      "form": "blender"
     },
@@ -1573,7 +1573,7 @@
      "en": "kettle",
      "es": "hervidor",
      "ex": "Put the kettle on for some tea.",
-     "img": "/visuals/vocab/house/kettle.webp",
+     "img": "/visuals/vocab/house-art/kettle.webp",
      "group": "Appliances",
      "form": "kettle"
     },
@@ -1582,7 +1582,7 @@
      "en": "toaster",
      "es": "tostadora",
      "ex": "The bread is in the toaster.",
-     "img": "/visuals/vocab/house/toaster.webp",
+     "img": "/visuals/vocab/house-art/toaster.webp",
      "group": "Appliances",
      "form": "toaster"
     }
@@ -1633,7 +1633,7 @@
      "es": "se dice «bi»",
      "ex": "B is for banana.",
      "emoji": "🍌",
-     "img": "/visuals/vocab/food/banana.webp",
+     "img": "/visuals/vocab/alphabet-art/ball.webp",
      "say": "B. B is for banana.",
      "nogap": true
     },
@@ -1714,7 +1714,8 @@
      "ex": "J is for juice.",
      "emoji": "🧃",
      "say": "J. J is for juice.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/juice.webp"
     },
     {
      "id": "k",
@@ -1723,7 +1724,8 @@
      "ex": "K is for kite.",
      "emoji": "🪁",
      "say": "K. K is for kite.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/kite.webp"
     },
     {
      "id": "l",
@@ -1742,7 +1744,8 @@
      "ex": "M is for moon.",
      "emoji": "🌙",
      "say": "M. M is for moon.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/moon.webp"
     },
     {
      "id": "n",
@@ -1761,7 +1764,8 @@
      "ex": "O is for orange.",
      "emoji": "🍊",
      "say": "O. O is for orange.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/orange.webp"
     },
     {
      "id": "p",
@@ -1770,7 +1774,8 @@
      "ex": "P is for pizza.",
      "emoji": "🍕",
      "say": "P. P is for pizza.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/pizza.webp"
     },
     {
      "id": "q",
@@ -1779,7 +1784,8 @@
      "ex": "Q is for queen.",
      "emoji": "👑",
      "say": "Q. Q is for queen.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/queen.webp"
     },
     {
      "id": "r",
@@ -1788,7 +1794,8 @@
      "ex": "R is for rainbow.",
      "emoji": "🌈",
      "say": "R. R is for rainbow.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/rainbow.webp"
     },
     {
      "id": "s",
@@ -1797,7 +1804,8 @@
      "ex": "S is for sun.",
      "emoji": "☀️",
      "say": "S. S is for sun.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/sun.webp"
     },
     {
      "id": "t",
@@ -1816,7 +1824,8 @@
      "ex": "U is for umbrella.",
      "emoji": "☂️",
      "say": "U. U is for umbrella.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/umbrella.webp"
     },
     {
      "id": "v",
@@ -1825,7 +1834,8 @@
      "ex": "V is for violin.",
      "emoji": "🎻",
      "say": "V. V is for violin.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/violin.webp"
     },
     {
      "id": "w",
@@ -1844,7 +1854,8 @@
      "ex": "X is in fox.",
      "emoji": "🦊",
      "say": "X. X is in fox.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/fox.webp"
     },
     {
      "id": "y",
@@ -1853,7 +1864,8 @@
      "ex": "Y is for yellow.",
      "emoji": "💛",
      "say": "Y. Y is for yellow.",
-     "nogap": true
+     "nogap": true,
+     "img": "/visuals/vocab/alphabet-art/yellow.webp"
     },
     {
      "id": "z",

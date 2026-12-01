@@ -658,8 +658,9 @@ class Component extends DCLogic {
     if (b.t === "phonics") {
       o.isPhonics = true;
       o.items = b.items.map(function (p) {
-        // Own illustration (shared /visuals/vocab/art-map.js) when we have one for the keyword, else the emoji.
-        var img = (window.VOCAB_ART || {})[p.w.split("–").pop().trim().toLowerCase()] || "";
+        // Own illustration (shared /visuals/vocab/art-map.js; the alphabet-scoped drawing wins, e.g. the brown hat) when we have one for the keyword, else the emoji.
+        var art = window.VOCAB_ART || {}, kw = p.w.split("–").pop().trim().toLowerCase();
+        var img = art["alphabet:" + kw] || art[kw] || "";
         return {
           k: p.k, s: p.s, e: p.e, w: p.w, speakable: speakOn, img: img, noImg: !img,
           onSpeak: function () { self.speak(p.k + ". " + p.w.split("–").pop().trim()); }

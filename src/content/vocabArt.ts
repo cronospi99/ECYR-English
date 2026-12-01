@@ -15,12 +15,13 @@ const GROUPS: Record<string, string[]> = {
   food: ['apple', 'banana', 'grapes', 'strawberry', 'watermelon', 'pineapple', 'lemon', 'carrot', 'tomato', 'potato', 'corn', 'bread', 'cheese', 'egg', 'rice', 'meat', 'soup', 'cake', 'ice-cream', 'cookie', 'milk', 'coffee', 'salad', 'honey', 'mushroom', 'onion', 'avocado', 'cherries', 'pear', 'peach'],
   adjectives: ['big', 'small', 'hot', 'cold', 'fast', 'slow', 'old', 'young', 'tall', 'strong', 'heavy', 'new', 'clean', 'wet', 'dry', 'beautiful', 'scary', 'rich', 'loud', 'quiet', 'sweet', 'sour', 'sharp', 'dark', 'bright', 'broken', 'spicy', 'round', 'soft', 'expensive'],
   body: ['eye', 'ear', 'nose', 'mouth', 'tongue', 'tooth', 'hand', 'foot', 'leg', 'arm', 'brain', 'heart', 'bone', 'finger', 'thumb', 'nail', 'face', 'skull', 'blood', 'beard', 'fist', 'lungs'],
-  clothes: ['t-shirt', 'shirt-and-tie', 'dress', 'pants', 'socks', 'coat', 'scarf', 'gloves', 'top-hat', 'cap', 'shoes', 'sneakers', 'boots', 'sandals', 'high-heels', 'swimsuit', 'glasses', 'sunglasses', 'handbag', 'backpack', 'ring', 'watch', 'shorts', 'lab-coat', 'crown'],
+  clothes: ['t-shirt', 'shirt-and-tie', 'dress', 'pants', 'socks', 'coat', 'scarf', 'gloves', 'top-hat', 'cap', 'shoes', 'sneakers', 'boots', 'sandals', 'high-heels', 'swimsuit', 'glasses', 'sunglasses', 'handbag', 'backpack', 'ring', 'watch', 'shorts', 'lab-coat', 'crown', 'beanie', 'earrings', 'necklace', 'face-mask', 'polo-shirt', 'blouse', 'shirt', 'tank-top', 'jacket', 'jeans', 'joggers', 'skirt', 'denim-shorts', 'flip-flops', 'slippers', 'loafers', 'suit'],
   feelings: ['happy', 'sad', 'angry', 'scared', 'surprised', 'tired', 'sleepy', 'bored', 'sick', 'worried', 'excited', 'nervous', 'confused', 'embarrassed', 'relaxed', 'in-love', 'cold', 'hot', 'disgusted', 'silly', 'thoughtful', 'furious', 'disappointed'],
-  house: ['bed', 'chair', 'door', 'window', 'sofa', 'bathtub', 'shower', 'toilet', 'key', 'light-bulb', 'clock', 'mirror', 'television', 'candle', 'broom', 'soap', 'basket', 'plate', 'cup', 'telephone', 'computer', 'scissors', 'bucket', 'sponge', 'box', 'picture', 'house'],
+  house: ['bed', 'chair', 'door', 'window', 'sofa', 'bathtub', 'shower', 'toilet', 'key', 'light-bulb', 'clock', 'mirror', 'television', 'candle', 'broom', 'soap', 'basket', 'plate', 'cup', 'telephone', 'computer', 'scissors', 'bucket', 'sponge', 'box', 'picture', 'house', 'wardrobe', 'table', 'desk', 'bookshelf', 'nightstand', 'coffee-table', 'chest-of-drawers', 'refrigerator', 'washing-machine', 'microwave', 'oven', 'vacuum-cleaner', 'air-conditioner', 'blender', 'kettle', 'toaster'],
   jobs: ['doctor', 'teacher', 'police-officer', 'firefighter', 'cook', 'farmer', 'pilot', 'astronaut', 'mechanic', 'scientist', 'painter', 'singer', 'judge', 'builder', 'waiter', 'dentist', 'photographer', 'programmer', 'mail-carrier', 'hairdresser', 'detective', 'guard', 'vet', 'taxi-driver', 'fisherman', 'cashier'],
   travel: ['plane', 'train', 'bus', 'ship', 'bicycle', 'car', 'airport', 'passport', 'ticket', 'suitcase', 'map', 'beach', 'mountain', 'tent', 'camera', 'compass', 'island', 'bridge', 'motorcycle', 'helicopter', 'station', 'traffic-light', 'gas-station', 'volcano', 'castle', 'desert'],
-  verbs: ['drive', 'cry', 'laugh', 'climb', 'ride-a-bike', 'paint', 'listen', 'look', 'think', 'call', 'buy', 'walk', 'study', 'play', 'surf', 'lift', 'fish', 'clean', 'wave', 'hug', 'pray'],
+  verbs: ['drive', 'cry', 'laugh', 'climb', 'ride-a-bike', 'paint', 'listen', 'look', 'think', 'call', 'buy', 'walk', 'study', 'play', 'surf', 'lift', 'fish', 'clean', 'wave', 'hug', 'pray', 'run', 'swim', 'read', 'write', 'sleep', 'cook', 'dance', 'sing', 'drink'],
+  alphabet: ['ball', 'hat', 'jam', 'kite', 'moon', 'nest', 'orange', 'pencil', 'queen', 'rainbow', 'sun', 'umbrella', 'violin', 'water', 'x-ray', 'yellow', 'juice', 'pizza', 'fox', 'box'],
 };
 
 /**
@@ -30,6 +31,7 @@ const GROUPS: Record<string, string[]> = {
 const FOLDERS: Record<string, string> = {
   clothes: 'clothes-art',
   house: 'house-art',
+  alphabet: 'alphabet-art', // the ABC keyword drawings (A is for apple...); "alphabet:hat" is the brown hat, not the top hat
 };
 
 /**
@@ -144,6 +146,11 @@ const ALIASES: Record<string, string> = {
   feet: 'foot',
   lung: 'lungs',
   trafficlight: 'traffic-light',
+  fridge: 'refrigerator',
+  cooker: 'oven',
+  couch: 'sofa',
+  hoover: 'vacuum-cleaner',
+  'xray': 'x-ray',
 };
 
 const ART: Record<string, string> = {};
