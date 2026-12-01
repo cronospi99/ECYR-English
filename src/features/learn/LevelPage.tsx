@@ -10,6 +10,7 @@ import { PageLoader } from '@/components/ui/Misc';
 import { Card } from '@/components/ui/Card';
 import { useAsync } from '@/hooks/useAsync';
 import { loadLevel, levelMeta } from '@/content/levels';
+import { usesCheckpoints } from '@/content/exams';
 import { useProgress, levelCompletion } from '@/store/progress';
 import NotFound from '../NotFound';
 import { cn } from '@/lib/cn';
@@ -53,7 +54,7 @@ export default function LevelPage() {
       {loading || !data ? (
         <PageLoader />
       ) : (
-        <ListGroup header={`${data.units.length} units · midterm every 4 units`}>
+        <ListGroup header={`${data.units.length} units · ${usesCheckpoints(meta.id) ? 'checkpoint every 2 units' : 'midterm every 4 units'}`}>
           {data.units.map((u) => {
             const done = units[`${meta.id}-${u.n}`];
             const exam = exams.after.get(u.n);
@@ -83,7 +84,7 @@ export default function LevelPage() {
               />
               {exam && (
                 <div className="px-3 py-2.5">
-                  <ExamRow exam={exam} color={meta.color} />
+                  <ExamRow exam={exam} color={meta.color} classes={exam.kind === 'checkpoint' ? u.classes : undefined} />
                 </div>
               )}
               </Fragment>

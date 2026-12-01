@@ -1,11 +1,14 @@
 /**
  * AI marking of an exam's production sections (writing text, spoken answers)
- * through the class's `gemini` Edge Function: Gemini returns a 0–100 score with
- * feedback in Spanish. Text only out — audio goes in only to be transcribed.
+ * through the class's `gemini` Edge Function. Checkpoint/final exams: Gemini
+ * returns 0–5 bands per rubric criterion and the code converts them to % (all
+ * speaking parts in ONE call). Old exams: a 0–100 score per task. Feedback is in
+ * Spanish; text only out — audio goes in only to be transcribed.
  */
 import { supabase } from './supabase';
 import { track } from './usage';
 import { audioMime } from './speakingAi';
+import { BAND_LABEL, SPEAKING_CRITERIA, WRITING_CRITERIA, clampBand, speakingPartScore, writingScore, type SpeakingPart, type WritingTask } from '@/content/exams';
 
 export interface ExamMark {
   /** 0–100 for this task at the exam's level. */
@@ -15,6 +18,8 @@ export interface ExamMark {
   corrections: { original: string; correction: string; why: string }[];
   /** Speaking only: what the learner said. */
   transcript?: string;
+  /** 0–5 per rubric criterion (gv, pron, ic, ga / content, communicative, organisation, language). */
+  bands?: Record<string, number>;
 }
 
 export async function generate(parts: unknown[]): Promise<string> {
@@ -105,6 +110,93 @@ Respond ONLY with raw JSON, no markdown: ${SHAPE}`,
   return { ...parse(text), transcript: o.transcript };
 }
 
+// ------------------------------------------------------------ bands (v2 exams) --
+
+const BAND_SCALE = `Bands 0–5 judged against the exam level, not a native speaker: 5 = meets the level clearly, errors rare, understood without effort; 3 = meets the level with noticeable errors that do not stop understanding; 1 = understood only with effort, task partly done; 4 and 2 sit between; 0 = no answer, off topic, in Spanish or unintelligible. A repeated error counts once.`;
+
+const feedbackOf = (o: Record<string, unknown>) => ({
+  level: String(o.level ?? ''),
+  summary: String(o.summary ?? ''),
+  corrections: (Array.isArray(o.corrections) ? (o.corrections as Record<string, unknown>[]) : []).slice(0, 6).map((c) => ({ original: String(c.original ?? ''), correction: String(c.correction ?? ''), why: String(c.why ?? '') })),
+});
+
+function json(text: string): Record<string, unknown> {
+  try {
+    return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)) as Record<string, unknown>;
+  } catch {
+    throw new Error('The AI replied in an unexpected format.');
+  }
+}
+
+/** One writing task: the AI gives bands, the code the %. */
+export async function markWritingBands(o: { text: string; task: WritingTask; level: string }): Promise<ExamMark> {
+  const t = o.task;
+  const text = await generate([
+    {
+      text: `You are marking a writing task of an English exam for a Spanish-speaking learner (exam level ${o.level}).
+Task: "${t.prompt}"
+Content points that must be covered: ${t.contentPoints.length ? t.contentPoints.join(' | ') : '(see the task)'}.${t.images?.length ? ` The task shows ${t.images.length} pictures (${t.images.join(', ')}) to tell a story about.` : ''} Expected length: ${t.minWords}–${t.maxWords} words. Checklist given to the student: ${t.criteria.join(' | ')}.
+Criteria, each a band 0–5: content (covers the points asked), communicative (tone and format: greeting, closing, register), organisation (order and linking words of the level), language (grammar and vocabulary of the units covered).
+${BAND_SCALE}
+The student's text:
+"""${o.text.slice(0, 6000)}"""
+Respond ONLY with raw JSON, no markdown: {"bands":{"content":0,"communicative":0,"organisation":0,"language":0},"level":"A1|A2|B1|B2|C1|C2","summary":"3 sentences in Spanish: what went well, what lowered the bands, the one thing to practise","corrections":[{"original":"exact words","correction":"corrected","why":"short reason in Spanish"}]}
+At most 6 corrections, the most important first.`,
+    },
+  ]);
+  const j = json(text);
+  const raw = (j.bands ?? {}) as Record<string, unknown>;
+  const { score, bands } = writingScore(Object.fromEntries(WRITING_CRITERIA.map((k) => [k, clampBand(raw[k])])), o.text.trim().split(/\s+/).filter(Boolean).length, t.minWords);
+  return { score, bands, ...feedbackOf(j) };
+}
+
+const describePart = (p: SpeakingPart) => {
+  switch (p.type) {
+    case 'interview':
+      return `Interview. The examiner asked: ${(p.questions ?? []).map((q, i) => `${i + 1}) ${q.text}`).join(' ')}`;
+    case 'readAloud':
+      return `Read aloud. Text given to the student: "${p.text ?? ''}". Judge only pronunciation and reading fluency; the text was given.`;
+    case 'picture':
+      return `Describe the pictures (${(p.images ?? []).join(', ')}). Guide questions: ${(p.prompts ?? []).join(' | ')}.`;
+    case 'longTurn':
+      return `Long turn on "${p.topic ?? p.instructions}". Points to cover: ${(p.bullets ?? []).join(' | ') || p.instructions}.${p.choices?.length ? ` The student chose ONE of these topics: ${p.choices.map((c) => `${c.topic} (${c.bullets.join(' | ')})`).join(' // ')}.` : ''}`;
+    case 'roleplay':
+      return `Role play. ${p.situation ?? ''} Turns: ${(p.turns ?? []).map((t, i) => `${i + 1}) ${t.kind === 'ask' ? `the student must ASK (cue: ${t.cue}; expected like: "${t.expect}")` : `examiner: "${t.say}"`}`).join(' ')}`;
+  }
+};
+
+/**
+ * All the spoken parts in ONE call. Parts with audio send it (and get a
+ * transcript); parts with only the browser's transcript are marked without
+ * pronunciation. Returns one mark per input part (same order).
+ */
+export async function markSpeakingParts(o: { level: string; items: { part: SpeakingPart; audio?: Blob; transcript?: string }[] }): Promise<ExamMark[]> {
+  const parts: unknown[] = [
+    {
+      text: `You are marking the speaking section of an English exam for a Spanish-speaking learner (exam level ${o.level}). There are ${o.items.length} parts, each recorded separately; they follow.
+${BAND_SCALE}
+Criteria: gv = grammar & vocabulary range and accuracy; pron = pronunciation (sounds, word stress, intonation, intelligibility); ic = interactive communication (answers what is asked, keeps the turn, asks and gives information); ga = global achievement (does the task, is understood, connects ideas, fluency). For each part return ONLY the criteria listed for it.`,
+    },
+  ];
+  for (const { part, audio, transcript } of o.items) {
+    const keys = Object.keys(SPEAKING_CRITERIA[part.type]).filter((k) => audio || k !== 'pron');
+    parts.push({ text: `--- PART id="${part.id}": ${describePart(part)} Return bands for: ${keys.join(', ')}. ${audio ? 'Audio follows; transcribe exactly what was said, keeping mistakes — never correct the transcript.' : `No audio: this is the browser's live transcript (it may miss words; do not judge pronunciation): """${(transcript ?? '').slice(0, 3000)}"""`}` });
+    if (audio) parts.push({ inline_data: { mime_type: audioMime(audio), data: await blobToBase64(audio) } });
+  }
+  parts.push({
+    text: `Respond ONLY with raw JSON, no markdown: {"parts":[{"id":"s1","transcript":"","bands":{"gv":0},"level":"A1|A2|B1|B2|C1|C2","summary":"2 sentences in Spanish: what went well and the one thing to practise","corrections":[{"original":"exact words","correction":"corrected","why":"short reason in Spanish"}]}]} with one entry per part, same ids. At most 4 corrections per part. If a part has no intelligible speech: transcript "" and every band 0.`,
+  });
+  const j = json(await generate(parts));
+  const got = (Array.isArray(j.parts) ? (j.parts as Record<string, unknown>[]) : []) as Record<string, unknown>[];
+  return o.items.map(({ part, audio, transcript }) => {
+    const r = got.find((g) => g.id === part.id);
+    if (!r) throw new Error(`The AI did not return part ${part.id}.`);
+    const raw = (r.bands ?? {}) as Record<string, unknown>;
+    const bands = Object.fromEntries(Object.keys(SPEAKING_CRITERIA[part.type]).filter((k) => audio || k !== 'pron').map((k) => [k, clampBand(raw[k])]));
+    return { score: speakingPartScore(part.type, bands, !!audio), bands, transcript: audio ? String(r.transcript ?? '') : transcript, ...feedbackOf(r) };
+  });
+}
+
 function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -114,8 +206,16 @@ function blobToBase64(blob: Blob): Promise<string> {
   });
 }
 
+export const bandsLine = (b?: Record<string, number>) =>
+  b
+    ? Object.entries(b)
+        .map(([k, v]) => `${BAND_LABEL[k] ?? k} ${v}/5`)
+        .join(' · ')
+    : '';
+
 export function markMarkdown(m: ExamMark): string {
   const out = [`**Puntaje IA:** ${m.score}/100${m.level ? ` · nivel estimado ${m.level}` : ''}`];
+  if (m.bands) out.push(bandsLine(m.bands));
   if (m.summary) out.push(m.summary);
   if (m.corrections.length) {
     out.push('### Correcciones');

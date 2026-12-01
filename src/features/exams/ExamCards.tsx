@@ -7,9 +7,11 @@ import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
 
 /** One exam as a row: placed after the units it covers in a level's list. */
-export function ExamRow({ exam, color = 'var(--orange)' }: { exam: Exam; color?: string }) {
+export function ExamRow({ exam, color = 'var(--orange)', classes }: { exam: Exam; color?: string; /** class numbers of the unit it follows ("5–6") */ classes?: string }) {
   const r = useExamResults((s) => s.results[exam.id]);
   const final = exam.kind === 'final';
+  const range = exam.covers ?? [exam.units[0], exam.units[exam.units.length - 1]];
+  const cls = classes ?? exam.classes;
   return (
     <Link
       to={`/exams/${exam.id}`}
@@ -25,7 +27,9 @@ export function ExamRow({ exam, color = 'var(--orange)' }: { exam: Exam; color?:
       <span className="min-w-0 flex-1">
         <span className="block text-[15.5px] font-bold">{exam.title}</span>
         <span className={cn('block text-[12.5px]', final ? 'opacity-85' : 'text-label-2')}>
-          Listening · Reading · Writing · Speaking · Grammar · Vocabulary · {exam.minutes} min
+          {exam.kind === 'checkpoint'
+            ? `Units ${range[0]}–${range[1]}${cls ? ` · Classes ${cls}` : ''} · ${exam.minutes} min`
+            : `Listening · Reading · Writing · Speaking · Grammar · Vocabulary · ${exam.minutes} min`}
         </span>
       </span>
       {r ? (
@@ -46,7 +50,7 @@ export function useLevelExams(level: ExamLevel | null) {
   let final: Exam | undefined;
   for (const e of data ?? []) {
     if (e.kind === 'final') final = e;
-    else after.set(Math.max(...e.units), e);
+    else after.set(e.after ?? Math.max(...e.units), e);
   }
   return { after, final, all: data ?? [] };
 }

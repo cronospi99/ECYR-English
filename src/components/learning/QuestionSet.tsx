@@ -7,6 +7,7 @@ import { checkTyped, type LibQuestion } from '@/content/library';
 import type { WsSection } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
+import { VocabPic } from '@/components/ui/VocabPic';
 
 export type Answer = number | string | string[] | undefined;
 export type Verdict = 'right' | 'almost' | 'wrong';
@@ -215,7 +216,39 @@ export function QuestionList({
   );
 }
 
-function Body({ q, a, set, checked, ng, color }: { q: LibQuestion; a: Answer; set: (a: Answer) => void; checked: boolean; ng: boolean; color: string }) {
+/** "teacher" or "jobs:teacher" (scope:key) → the drawing of a vocabArt key. */
+export function KeyPic({ k, className }: { k: string; className?: string }) {
+  const [scope, word] = k.includes(':') ? (k.split(':') as [string, string]) : [undefined, k];
+  return (
+    <div className={cn('bg-fill-2 flex shrink-0 items-center justify-center overflow-hidden rounded-[12px]', className)}>
+      <VocabPic word={word.replace(/-/g, ' ')} scope={scope} size="sm" fallback="❓" />
+    </div>
+  );
+}
+
+const NOTICE_STYLE = {
+  sign: 'border-2 border-ink-orange/60 bg-[color-mix(in_srgb,var(--orange)_9%,var(--card))] text-center font-bold tracking-wide uppercase',
+  message: 'bg-[color-mix(in_srgb,var(--blue)_8%,var(--card))] italic',
+  label: 'border border-dashed border-separator bg-fill-2 text-center font-semibold',
+} as const;
+
+/** Notice and picture of a question (exams: read & select, vocabulary by picture). */
+function Body(props: { q: LibQuestion; a: Answer; set: (a: Answer) => void; checked: boolean; ng: boolean; color: string }) {
+  const { q } = props;
+  return (
+    <>
+      {q.notice && (
+        <div data-testid="notice" className={cn('mb-2.5 rounded-[12px] px-4 py-3 text-[15px] leading-snug', NOTICE_STYLE[q.notice.style ?? 'sign'])}>
+          {q.notice.text}
+        </div>
+      )}
+      {q.image && <KeyPic k={q.image} className="mb-2.5 h-28 w-28" />}
+      <BodyInner {...props} />
+    </>
+  );
+}
+
+function BodyInner({ q, a, set, checked, ng, color }: { q: LibQuestion; a: Answer; set: (a: Answer) => void; checked: boolean; ng: boolean; color: string }) {
   switch (q.type) {
     case 'mc':
     case 'vocab':
@@ -238,6 +271,7 @@ function Body({ q, a, set, checked, ng, color }: { q: LibQuestion; a: Answer; se
                   )}
                   style={on && !checked ? { background: color } : undefined}
                 >
+                  {q.optionImages?.[k] && <KeyPic k={q.optionImages[k]!} className="mb-1.5 h-20 w-full !bg-white/70" />}
                   <b className="mr-1.5 opacity-70">{'abcdef'[k]})</b>
                   {o}
                 </button>

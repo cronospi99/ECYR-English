@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, FileText, Headphones, Loader2, Mic, RotateCcw, Send, Square, Trophy, Volume2 } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, FileText, Headphones, Loader2, RotateCcw, Send, Square, Trophy, Volume2 } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -9,49 +9,82 @@ import { PageLoader } from '@/components/ui/Misc';
 import { ProgressBar } from '@/components/ui/Progress';
 import { QuestionList, grade, type Answer } from '@/components/learning/QuestionSet';
 import { useAsync } from '@/hooks/useAsync';
-import { EXAM_SECTIONS, PASS_PCT, levelName, levelPath, loadExam, toGrade, wordCount, type Exam, type ExamSection } from '@/content/exams';
-import type { LibQuestion } from '@/content/library';
-import { getRecognition, speakSequence, stopSpeaking } from '@/lib/speech';
-import { markMarkdown, markSpeaking, markWriting, type ExamMark } from '@/lib/examAi';
+import {
+  EXAM_SECTIONS,
+  PASS_PCT,
+  examLabel,
+  levelName,
+  levelPath,
+  loadExam,
+  questionsOfParts,
+  sectionShares,
+  toGrade,
+  wordCount,
+  type Exam,
+  type ExamPart,
+  type ExamSection,
+  type ListeningPart,
+  type ReadingPart,
+  type ReadingText as ReadingTextData,
+  type WritingTask as WritingTaskData,
+} from '@/content/exams';
+import { speakSequence, stopSpeaking } from '@/lib/speech';
+import { bandsLine, markMarkdown, markSpeaking, markSpeakingParts, markWriting, markWritingBands, type ExamMark } from '@/lib/examAi';
 import { saveWork } from '@/lib/work';
 import { useExamResults, type ExamResult } from '@/store/exams';
 import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
+import { KeyPic } from '@/components/learning/QuestionSet';
+import { SpeakingSection, type Take } from './SpeakingParts';
 import NotFound from '../NotFound';
 
 type Objective = 'listening' | 'reading' | 'grammar' | 'vocabulary';
 const OBJECTIVE: Objective[] = ['listening', 'reading', 'grammar', 'vocabulary'];
-const MAX_PLAYS = 2;
+const DEFAULT_PLAYS = 2;
 
 interface Draft {
   answers: Record<Objective, Answer[]>;
-  writing: string;
-  /** Live transcripts of the spoken answers (the audio itself is not stored). */
+  /** One text per writing task. */
+  writing: string[];
+  /** Live transcripts of the spoken parts (the audio itself is not stored). */
   spoken: string[];
-  plays: number;
+  /** Plays used per listening clip ("l1:0"). */
+  plays: Record<string, number>;
   startedAt: number;
 }
 
 const draftKey = (id: string) => `ecyr:exam-draft:${id}`;
+const partsOf = (e: Exam, s: Objective): ExamPart[] => e[s].parts;
+const questionsOf = (e: Exam, s: Objective) => questionsOfParts(partsOf(e, s));
 const blankDraft = (e: Exam): Draft => ({
-  answers: { listening: e.listening.questions.map(() => undefined), reading: e.reading.questions.map(() => undefined), grammar: e.grammar.map(() => undefined), vocabulary: e.vocabulary.map(() => undefined) },
-  writing: '',
-  spoken: e.speaking.prompts.map(() => ''),
-  plays: 0,
+  answers: Object.fromEntries(OBJECTIVE.map((s) => [s, questionsOf(e, s).map(() => undefined)])) as Draft['answers'],
+  writing: e.writing.tasks.map(() => ''),
+  spoken: e.speaking.parts.map(() => ''),
+  plays: {},
   startedAt: Date.now(),
 });
 function readDraft(e: Exam): Draft | null {
   try {
     const d = JSON.parse(localStorage.getItem(draftKey(e.id)) ?? 'null') as Draft | null;
-    return d && d.answers ? d : null;
+    // A draft saved by an older layout of the exam is dropped, not guessed at.
+    const ok =
+      d &&
+      d.answers &&
+      Array.isArray(d.writing) &&
+      d.writing.length === e.writing.tasks.length &&
+      Array.isArray(d.spoken) &&
+      d.spoken.length === e.speaking.parts.length &&
+      d.plays &&
+      typeof d.plays === 'object' &&
+      OBJECTIVE.every((s) => Array.isArray(d.answers[s]) && d.answers[s].length === questionsOf(e, s).length);
+    return ok ? d : null;
   } catch {
     return null;
   }
 }
 
-const questionsOf = (e: Exam, s: Objective): LibQuestion[] => (s === 'listening' ? e.listening.questions : s === 'reading' ? e.reading.questions : e[s]);
 const answered = (a: Answer[]) => a.filter((x) => x !== undefined && x !== '' && !(Array.isArray(x) && !x.length)).length;
 const objectiveScore = (e: Exam, s: Objective, a: Answer[]) => {
   const qs = questionsOf(e, s);
@@ -67,29 +100,30 @@ export default function ExamPage() {
 }
 
 type Phase = 'intro' | 'taking' | 'marking' | 'done';
-interface Take {
-  blob?: Blob;
-  url?: string;
-}
 interface Outcome {
   result: ExamResult;
-  writing: ExamMark | null;
+  writing: (ExamMark | null)[];
   speaking: (ExamMark | null)[];
   errors: string[];
 }
+
+const mean = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0);
 
 function ExamRunner({ exam }: { exam: Exam }) {
   const saved = useMemo(() => readDraft(exam), [exam]);
   const [phase, setPhase] = useState<Phase>('intro');
   const [draft, setDraft] = useState<Draft>(() => saved ?? blankDraft(exam));
   const [sec, setSec] = useState<ExamSection>('listening');
-  const [takes, setTakes] = useState<Take[]>(() => exam.speaking.prompts.map(() => ({})));
+  const [takes, setTakes] = useState<Take[]>(() => exam.speaking.parts.map(() => ({})));
+  const takesRef = useRef(takes);
+  takesRef.current = takes;
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [confirm, setConfirm] = useState(false);
   const best = useExamResults((s) => s.results[exam.id]);
   const record = useExamResults((s) => s.record);
   const award = useProgress((s) => s.award);
   const sandbox = useSettings((s) => s.practiceSandbox);
+  const shares = sectionShares(exam);
 
   useEffect(() => {
     if (phase !== 'taking') return;
@@ -100,8 +134,16 @@ function ExamRunner({ exam }: { exam: Exam }) {
     }
   }, [draft, phase, exam.id]);
   useEffect(() => () => void stopSpeaking(), []);
-  useEffect(() => () => takes.forEach((t) => t.url && URL.revokeObjectURL(t.url)), [takes]);
+  useEffect(() => () => takesRef.current.forEach((t) => t.url && URL.revokeObjectURL(t.url)), []);
 
+  const setTake = (i: number, t: Take) =>
+    setTakes((all) =>
+      all.map((x, k) => {
+        if (k !== i) return x;
+        if (x.url && x.url !== t.url) URL.revokeObjectURL(x.url);
+        return t;
+      }),
+    );
   const setAnswer = (s: Objective) => (i: number, a: Answer) => setDraft((d) => ({ ...d, answers: { ...d.answers, [s]: d.answers[s].map((x, k) => (k === i ? a : x)) } }));
   const start = (fresh: boolean) => {
     if (fresh) setDraft(blankDraft(exam));
@@ -112,9 +154,9 @@ function ExamRunner({ exam }: { exam: Exam }) {
 
   const progressOf = (s: ExamSection): [number, number] =>
     s === 'writing'
-      ? [draft.writing.trim() ? 1 : 0, 1]
+      ? [draft.writing.filter((t) => t.trim()).length, exam.writing.tasks.length]
       : s === 'speaking'
-        ? [takes.filter((t, i) => t.blob || draft.spoken[i]?.trim()).length, exam.speaking.prompts.length]
+        ? [exam.speaking.parts.filter((_, i) => takes[i]?.blob || draft.spoken[i]?.trim()).length, exam.speaking.parts.length]
         : [answered(draft.answers[s]), questionsOf(exam, s).length];
 
   const submit = async () => {
@@ -127,36 +169,82 @@ function ExamRunner({ exam }: { exam: Exam }) {
     for (const s of OBJECTIVE) sections[s] = objectiveScore(exam, s, draft.answers[s]);
 
     const level = levelName(exam.level) === 'Pre-A1' ? 'Pre-A1 (absolute beginner)' : exam.level;
-    let writing: ExamMark | null = null;
-    if (draft.writing.trim()) {
-      try {
-        writing = await markWriting({ text: draft.writing, prompt: exam.writing.prompt, level, criteria: exam.writing.criteria, minWords: exam.writing.minWords, maxWords: exam.writing.maxWords });
-        sections.writing = writing.score;
-      } catch (e) {
-        errors.push(`Writing: ${(e as Error).message}`);
-        sections.writing = null;
-      }
-    } else sections.writing = 0;
 
-    const speaking = await Promise.all(
-      exam.speaking.prompts.map(async (p, i) => {
-        const t = takes[i]!;
-        const transcript = draft.spoken[i]?.trim();
-        if (!t.blob && !transcript) return null;
+    // Writing: every task is marked on its own; an empty one scores 0, one the AI could not mark leaves the section to the teacher.
+    const tasks = exam.writing.tasks;
+    const written = await Promise.all(
+      tasks.map(async (t, k): Promise<{ score: number | null; mark: ExamMark | null }> => {
+        const text = draft.writing[k]?.trim() ?? '';
+        if (!text) return { score: 0, mark: null };
         try {
-          return await markSpeaking({ audio: t.blob, transcript, prompt: p.text, level, seconds: p.seconds });
+          const mark = exam.legacyWriting
+            ? await markWriting({ text, prompt: t.prompt, level, criteria: t.criteria, minWords: t.minWords, maxWords: t.maxWords })
+            : await markWritingBands({ text, task: t, level });
+          return { score: mark.score, mark };
         } catch (e) {
-          errors.push(`Speaking ${i + 1}: ${(e as Error).message}`);
-          return undefined;
+          errors.push(`Writing${tasks.length > 1 ? ` ${k + 1}` : ''}: ${(e as Error).message}`);
+          return { score: null, mark: null };
         }
       }),
     );
-    // A prompt left unanswered scores 0; one the AI could not mark leaves the section to the teacher.
-    sections.speaking = speaking.some((m) => m === undefined) ? null : Math.round(speaking.reduce((n, m) => n + (m?.score ?? 0), 0) / exam.speaking.prompts.length);
+    const writing = written.map((w) => w.mark);
+    sections.writing = !tasks.length ? 0 : written.some((w) => w.score === null) ? null : mean(written.map((w) => w.score!));
 
-    const marked = Object.values(sections).filter((v): v is number => typeof v === 'number');
-    const pct = Math.round(marked.reduce((a, b) => a + b, 0) / Math.max(1, marked.length));
-    const result: ExamResult = { pct, grade: toGrade(pct), sections, at: new Date().toISOString() };
+    // Speaking.
+    const sparts = exam.speaking.parts;
+    const given = sparts.map((part, i) => ({ part, audio: takes[i]?.blob, transcript: draft.spoken[i]?.trim() || undefined }));
+    const has = (i: number) => !!(given[i]!.audio || given[i]!.transcript);
+    let speaking: (ExamMark | null | undefined)[]; // null = not answered, undefined = AI failed
+    if (exam.legacySpeaking) {
+      speaking = await Promise.all(
+        given.map(async (g, i) => {
+          if (!has(i)) return null;
+          try {
+            return await markSpeaking({ audio: g.audio, transcript: g.transcript, prompt: g.part.instructions, level, seconds: g.part.seconds });
+          } catch (e) {
+            errors.push(`Speaking ${i + 1}: ${(e as Error).message}`);
+            return undefined;
+          }
+        }),
+      );
+    } else {
+      speaking = sparts.map(() => null);
+      const idx = sparts.map((_, i) => i).filter(has);
+      if (idx.length) {
+        try {
+          // One call for every part (the blueprint's batch).
+          const marks = await markSpeakingParts({ level, items: idx.map((i) => given[i]!) });
+          idx.forEach((i, k) => (speaking[i] = marks[k]!));
+        } catch (e) {
+          errors.push(`Speaking: ${(e as Error).message}`);
+          idx.forEach((i) => (speaking[i] = undefined));
+        }
+      }
+    }
+    if (!sparts.length) sections.speaking = 0;
+    else if (speaking.some((m) => m === undefined)) sections.speaking = null;
+    else if (exam.legacySpeaking) sections.speaking = mean(speaking.map((m) => m?.score ?? 0));
+    else {
+      const wsum = sparts.reduce((n, p) => n + p.weight, 0) || 1;
+      sections.speaking = Math.round(sparts.reduce((n, p, i) => n + p.weight * (speaking[i]?.score ?? 0), 0) / wsum);
+    }
+
+    // Weighted grade over the sections that are marked (the others wait for the teacher).
+    const marked = EXAM_SECTIONS.filter((s) => typeof sections[s.id] === 'number');
+    const wsum = marked.reduce((n, s) => n + shares[s.id], 0);
+    const pct = Math.round(marked.reduce((n, s) => n + shares[s.id] * (sections[s.id] as number), 0) / (wsum || 1));
+
+    // Average band per rubric criterion, for the student's profile.
+    const bands: Record<string, number> = {};
+    const add = (prefix: string, marks: (ExamMark | null | undefined)[]) => {
+      const acc: Record<string, number[]> = {};
+      for (const m of marks) for (const [k, v] of Object.entries(m?.bands ?? {})) (acc[k] ??= []).push(v);
+      for (const [k, v] of Object.entries(acc)) bands[`${prefix}.${k}`] = Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10;
+    };
+    add('writing', writing);
+    add('speaking', speaking);
+
+    const result: ExamResult = { pct, grade: toGrade(pct), sections, at: new Date().toISOString(), ...(Object.keys(bands).length ? { bands } : {}) };
     const speakingMarks = speaking.map((m) => m ?? null);
     record(exam.id, result);
     award({ kind: 'exam', title: `${exam.title} · ${levelName(exam.level)}`, skill: 'grammar', xp: 30 + Math.round(pct / 4), score: pct, level: exam.level === 'PreA1' ? 'A1' : exam.level, ref: `exam:${exam.id}` });
@@ -173,10 +261,12 @@ function ExamRunner({ exam }: { exam: Exam }) {
   const idx = EXAM_SECTIONS.findIndex((s) => s.id === sec);
   const meta = EXAM_SECTIONS[idx]!;
   const back = { to: levelPath(exam.level), label: levelName(exam.level) };
+  const eyebrow = `${levelName(exam.level)} · ${examLabel(exam)}`;
+  const range = exam.covers ?? [exam.units[0], exam.units[exam.units.length - 1]];
 
   if (phase === 'intro')
     return (
-      <Page back={back} eyebrow={`${levelName(exam.level)} · ${exam.kind === 'final' ? 'Final exam' : `Parcial ${exam.n}`}`} title={exam.title} subtitle={exam.intro_es}>
+      <Page back={back} eyebrow={eyebrow} title={exam.title} subtitle={exam.intro_es}>
         <div className="mx-auto max-w-2xl space-y-4">
           <Card className="p-5">
             <div className="flex flex-wrap gap-4 text-[15px]">
@@ -184,23 +274,27 @@ function ExamRunner({ exam }: { exam: Exam }) {
                 <Clock size={17} className="text-ink-blue" /> {exam.minutes} suggested minutes
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <FileText size={17} className="text-ink-blue" /> Units {exam.units[0]}–{exam.units[exam.units.length - 1]}
+                <FileText size={17} className="text-ink-blue" /> Units {range[0]}–{range[1]}
+                {exam.classes ? ` · Classes ${exam.classes}` : ''}
               </span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {EXAM_SECTIONS.map((s) => (
                 <div key={s.id} className="rounded-[14px] p-3" style={{ background: tint(s.color, 12) }}>
                   <div className="text-[20px]">{s.emoji}</div>
-                  <div className="text-[14px] font-bold" style={{ color: ink(s.color) }}>
-                    {s.label}
+                  <div className="flex items-center justify-between text-[14px] font-bold" style={{ color: ink(s.color) }}>
+                    <span>{s.label}</span>
+                    <span className="tabular-nums">{Math.round(shares[s.id] * 100)}%</span>
                   </div>
                   <div className="text-label-2 text-[12px]">{sectionSize(exam, s.id)}</div>
                 </div>
               ))}
             </div>
             <ul className="text-label-2 mt-4 list-disc space-y-1 pl-5 text-[14px]">
-              <li>Each skill is worth the same (1/6 of the grade). Grade out of 5.0: you pass with 3.0 ({PASS_PCT}%).</li>
-              <li>The listening audio can be played {MAX_PLAYS} times, as in a real exam.</li>
+              <li>
+                {exam.weights ? 'Each section counts for the percentage shown above.' : 'Each skill is worth the same (1/6 of the grade).'} Grade out of 5.0: you pass with 3.0 ({PASS_PCT}%).
+              </li>
+              <li>Each listening recording can be played {Math.max(...exam.listening.parts.map((p) => p.plays ?? DEFAULT_PLAYS), DEFAULT_PLAYS)} times, as in a real exam.</li>
               <li>Writing and speaking are graded by the AI on submit (when signed in); your teacher receives your answers.</li>
               <li>Your answers are saved in this browser while you take the exam.</li>
             </ul>
@@ -241,10 +335,10 @@ function ExamRunner({ exam }: { exam: Exam }) {
       </Page>
     );
 
-  if (phase === 'done' && outcome) return <Results exam={exam} draft={draft} outcome={outcome} back={back} onRetry={() => (setOutcome(null), setTakes(exam.speaking.prompts.map(() => ({}))), start(true))} />;
+  if (phase === 'done' && outcome) return <Results exam={exam} draft={draft} outcome={outcome} back={back} onRetry={() => (setOutcome(null), setTakes(exam.speaking.parts.map(() => ({}))), start(true))} />;
 
   return (
-    <Page back={back} eyebrow={`${levelName(exam.level)} · ${exam.kind === 'final' ? 'Final exam' : `Parcial ${exam.n}`}`} title={exam.title}>
+    <Page back={back} eyebrow={eyebrow} title={exam.title}>
       <div className="material sticky top-12 z-20 -mx-4 mb-5 px-4 py-2 sm:-mx-6 sm:px-6 lg:top-0 lg:mx-0 lg:rounded-[14px] lg:px-2">
         <div className="flex items-center gap-2">
           <div className="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto">
@@ -272,36 +366,39 @@ function ExamRunner({ exam }: { exam: Exam }) {
         <h2 className="text-title-2 mb-3 flex items-center gap-2" style={{ color: ink(meta.color) }}>
           <span>{meta.emoji}</span> {meta.label}
         </h2>
-        {sec === 'listening' && (
-          <>
-            <ListeningPlayer exam={exam} plays={draft.plays} onPlay={() => setDraft((d) => ({ ...d, plays: d.plays + 1 }))} />
-            <QuestionList questions={exam.listening.questions} answers={draft.answers.listening} onAnswer={setAnswer('listening')} checked={false} color={meta.color} />
-          </>
+        {OBJECTIVE.includes(sec as Objective) && (
+          <ObjectiveParts
+            exam={exam}
+            sec={sec as Objective}
+            answers={draft.answers[sec as Objective]}
+            onAnswer={setAnswer(sec as Objective)}
+            checked={false}
+            color={meta.color}
+            plays={draft.plays}
+            onPlay={(key) => setDraft((d) => ({ ...d, plays: { ...d.plays, [key]: (d.plays[key] ?? 0) + 1 } }))}
+          />
         )}
-        {sec === 'reading' && (
-          <>
-            <ReadingText exam={exam} />
-            <QuestionList questions={exam.reading.questions} answers={draft.answers.reading} onAnswer={setAnswer('reading')} checked={false} color={meta.color} />
-          </>
-        )}
-        {(sec === 'grammar' || sec === 'vocabulary') && (
-          <QuestionList questions={exam[sec]} answers={draft.answers[sec]} onAnswer={setAnswer(sec)} checked={false} color={meta.color} />
-        )}
-        {sec === 'writing' && <WritingTask exam={exam} text={draft.writing} onChange={(writing) => setDraft((d) => ({ ...d, writing }))} />}
-        {sec === 'speaking' && (
+        {sec === 'writing' && (
           <div className="space-y-4">
-            {exam.speaking.prompts.map((p, i) => (
-              <SpeakingPrompt
-                key={i}
-                n={i + 1}
-                prompt={p}
-                take={takes[i]!}
-                transcript={draft.spoken[i] ?? ''}
-                onTake={(t) => setTakes((all) => all.map((x, k) => (k === i ? t : x)))}
-                onTranscript={(text) => setDraft((d) => ({ ...d, spoken: d.spoken.map((x, k) => (k === i ? text : x)) }))}
+            {exam.writing.tasks.map((t, k) => (
+              <WritingTask
+                key={t.id}
+                task={t}
+                heading={exam.writing.tasks.length > 1 ? `Task ${k + 1}` : undefined}
+                text={draft.writing[k] ?? ''}
+                onChange={(text) => setDraft((d) => ({ ...d, writing: d.writing.map((x, j) => (j === k ? text : x)) }))}
               />
             ))}
           </div>
+        )}
+        {sec === 'speaking' && (
+          <SpeakingSection
+            parts={exam.speaking.parts}
+            takes={takes}
+            spoken={draft.spoken}
+            onTake={setTake}
+            onTranscript={(i, text) => setDraft((d) => ({ ...d, spoken: d.spoken.map((x, k) => (k === i ? text : x)) }))}
+          />
         )}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -358,18 +455,67 @@ function ExamRunner({ exam }: { exam: Exam }) {
 function sectionSize(e: Exam, s: ExamSection) {
   switch (s) {
     case 'listening':
-      return `${e.listening.questions.length} questions`;
     case 'reading':
-      return `${e.reading.questions.length} questions`;
     case 'grammar':
-      return `${e.grammar.length} questions`;
     case 'vocabulary':
-      return `${e.vocabulary.length} questions`;
-    case 'writing':
-      return `${e.writing.minWords}–${e.writing.maxWords} words`;
+      return `${questionsOf(e, s).length} questions`;
+    case 'writing': {
+      const t = e.writing.tasks;
+      return t.length > 1 ? `${t.length} tasks` : t[0] ? `${t[0].minWords}–${t[0].maxWords} words` : '—';
+    }
     case 'speaking':
-      return `${e.speaking.prompts.length} respuestas orales`;
+      return e.speaking.parts.length > 1 || !e.legacySpeaking ? `${e.speaking.parts.length} ${e.legacySpeaking ? 'respuestas orales' : 'speaking parts'}` : '1 respuesta oral';
   }
+}
+
+/** The parts of a listening / reading / grammar / vocabulary section: instructions header, media, questions. */
+function ObjectiveParts({
+  exam,
+  sec,
+  answers,
+  onAnswer,
+  checked,
+  color,
+  plays,
+  onPlay,
+}: {
+  exam: Exam;
+  sec: Objective;
+  answers: Answer[];
+  onAnswer: (i: number, a: Answer) => void;
+  checked: boolean;
+  color?: string;
+  plays: Record<string, number>;
+  onPlay?: (key: string) => void;
+}) {
+  let off = 0;
+  return (
+    <div className="space-y-8">
+      {partsOf(exam, sec).map((part) => {
+        const start = off;
+        off += part.questions.length;
+        const text = sec === 'reading' ? (part as ReadingPart).text : undefined;
+        return (
+          <section key={part.id} data-testid={`part-${part.id}`}>
+            {part.title && <h3 className="text-title-3 mb-1">{part.title}</h3>}
+            {part.instructions && <p className="text-[15px] leading-snug font-semibold">{part.instructions}</p>}
+            {part.instructions_es && <p className="text-label-2 mb-3 text-[13.5px]">{part.instructions_es}</p>}
+            {(part.title || part.instructions) && !part.instructions_es && <div className="mb-3" />}
+            {sec === 'listening' && <ListeningPlayer part={part as ListeningPart} plays={plays} onPlay={onPlay} reveal={checked} />}
+            {text && <ReadingText text={text} />}
+            <QuestionList
+              questions={part.questions}
+              answers={answers.slice(start, off)}
+              onAnswer={(i, a) => onAnswer(start + i, a)}
+              checked={checked}
+              color={color}
+              numberFrom={start + 1}
+            />
+          </section>
+        );
+      })}
+    </div>
+  );
 }
 
 function Timer({ startedAt, minutes }: { startedAt: number; minutes: number }) {
@@ -389,26 +535,37 @@ function Timer({ startedAt, minutes }: { startedAt: number; minutes: number }) {
   );
 }
 
-function ListeningPlayer({ exam, plays, onPlay, reveal = false }: { exam: Exam; plays: number; onPlay?: () => void; reveal?: boolean }) {
-  const [playing, setPlaying] = useState(false);
-  const [line, setLine] = useState(-1);
-  const left = MAX_PLAYS - plays;
-  const L = exam.listening;
-  const play = () => {
-    if (playing) {
+function ListeningPlayer({ part, plays, onPlay, reveal = false }: { part: ListeningPart; plays: Record<string, number>; onPlay?: (key: string) => void; reveal?: boolean }) {
+  const [playing, setPlaying] = useState<number | null>(null);
+  const [line, setLine] = useState<[number, number]>([-1, -1]);
+  const max = part.plays ?? DEFAULT_PLAYS;
+  const key = (ci: number) => `${part.id}:${ci}`;
+  const left = (ci: number) => max - (plays[key(ci)] ?? 0);
+  const clips = part.clips;
+  const play = (ci: number) => {
+    if (playing === ci) {
       stopSpeaking();
-      setPlaying(false);
-      setLine(-1);
+      setPlaying(null);
+      setLine([-1, -1]);
       return;
     }
-    if (!reveal && left <= 0) return;
-    onPlay?.();
-    setPlaying(true);
+    if (!reveal && left(ci) <= 0) return;
+    stopSpeaking();
+    const c = clips[ci];
+    if (!c) return;
+    onPlay?.(key(ci));
+    setPlaying(ci);
     speakSequence(
-      L.lines.map((l) => ({ text: l.text, speaker: L.speakers[l.s] ?? L.speakers[0]! })),
-      { gapMs: 320, onLine: setLine, onEnd: () => (setPlaying(false), setLine(-1)) },
+      c.lines.map((l) => ({ text: l.text, speaker: c.speakers[l.s] ?? c.speakers[0]! })),
+      { gapMs: 320, onLine: (n) => setLine([ci, n]), onEnd: () => (setPlaying(null), setLine([-1, -1])) },
     );
   };
+  const btn = (ci: number, label: string) => (
+    <Button key={ci} onClick={() => play(ci)} disabled={playing !== ci && !reveal && left(ci) <= 0} variant={playing === ci ? 'gray' : 'filled'}>
+      {playing === ci ? <Square size={15} fill="currentColor" /> : <Volume2 size={17} />} {playing === ci ? 'Stop' : reveal ? label : left(ci) > 0 ? `${label} (${left(ci)})` : 'No plays'}
+    </Button>
+  );
+  const single = clips.length === 1;
   return (
     <Card className="mb-4 p-5">
       <div className="flex flex-wrap items-center gap-3">
@@ -416,20 +573,24 @@ function ListeningPlayer({ exam, plays, onPlay, reveal = false }: { exam: Exam; 
           <Headphones size={22} />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="text-headline">{L.title}</div>
-          <div className="text-label-2 text-[13px]">{L.speakers.map((s) => s.name).join(' · ')}</div>
+          <div className="text-headline">{(single && clips[0]?.title) || part.title || 'Listening'}</div>
+          <div className="text-label-2 text-[13px]">{single ? clips[0]!.speakers.map((s) => s.name).join(' · ') : `${clips.length} recordings`}</div>
         </div>
-        <Button onClick={play} disabled={!playing && !reveal && left <= 0} variant={playing ? 'gray' : 'filled'}>
-          {playing ? <Square size={15} fill="currentColor" /> : <Volume2 size={17} />} {playing ? 'Stop' : reveal ? 'Listen' : left > 0 ? `Escuchar (${left})` : 'No plays'}
-        </Button>
+        {single && btn(0, reveal ? 'Listen' : 'Escuchar')}
       </div>
-      {!reveal && <p className="text-label-2 mt-3 text-[13px]">Read the questions before listening. You can play the audio {MAX_PLAYS} times; stopping it counts as a play.</p>}
+      {!single && <div className="mt-3 flex flex-wrap gap-2">{clips.map((_, ci) => btn(ci, `Recording ${ci + 1}`))}</div>}
+      {!reveal && <p className="text-label-2 mt-3 text-[13px]">Read the questions before listening. You can play {single ? 'the audio' : 'each recording'} {max} times; stopping it counts as a play.</p>}
       {reveal && (
-        <div className="mt-4 space-y-1.5">
-          {L.lines.map((l, i) => (
-            <p key={i} className={cn('rounded-[10px] px-2 py-1 text-[15px]', line === i && 'bg-[color-mix(in_srgb,var(--purple)_10%,transparent)]')}>
-              <b>{L.speakers[l.s]?.name}:</b> {l.text}
-            </p>
+        <div className="mt-4 space-y-3">
+          {clips.map((c, ci) => (
+            <div key={ci} className="space-y-1.5">
+              {!single && <div className="text-label-2 text-[12px] font-bold uppercase">Recording {ci + 1}</div>}
+              {c.lines.map((l, i) => (
+                <p key={i} className={cn('rounded-[10px] px-2 py-1 text-[15px]', line[0] === ci && line[1] === i && 'bg-[color-mix(in_srgb,var(--purple)_10%,transparent)]')}>
+                  <b>{c.speakers[l.s]?.name}:</b> {l.text}
+                </p>
+              ))}
+            </div>
           ))}
         </div>
       )}
@@ -437,8 +598,7 @@ function ListeningPlayer({ exam, plays, onPlay, reveal = false }: { exam: Exam; 
   );
 }
 
-function ReadingText({ exam }: { exam: Exam }) {
-  const R = exam.reading;
+function ReadingText({ text: R }: { text: ReadingTextData }) {
   return (
     <Card className="mb-4 p-5 sm:p-6">
       <div className="text-label-2 text-[12px] font-bold tracking-wide uppercase">{R.genre}</div>
@@ -469,17 +629,39 @@ function ReadingText({ exam }: { exam: Exam }) {
   );
 }
 
-function WritingTask({ exam, text, onChange }: { exam: Exam; text: string; onChange: (t: string) => void }) {
-  const W = exam.writing;
+function WritingTask({ task: W, heading, text, onChange }: { task: WritingTaskData; heading?: string; text: string; onChange: (t: string) => void }) {
   const n = wordCount(text);
   const inRange = n >= W.minWords && n <= W.maxWords;
   return (
     <Card className="p-5">
-      <span className="rounded-full px-2 py-0.5 text-[12px] font-bold" style={{ background: tint('var(--orange)', 14), color: ink('var(--orange)') }}>
-        {W.genre_es}
-      </span>
+      <div className="flex flex-wrap items-center gap-2">
+        {heading && <span className="text-headline">{heading}</span>}
+        <span className="rounded-full px-2 py-0.5 text-[12px] font-bold" style={{ background: tint('var(--orange)', 14), color: ink('var(--orange)') }}>
+          {W.genre_es}
+        </span>
+      </div>
       <p className="mt-2 text-[16px] leading-snug font-semibold whitespace-pre-line text-pretty">{W.prompt}</p>
       <p className="text-label-2 mt-1 text-[14px]">{W.prompt_es}</p>
+      {W.images && W.images.length > 0 && (
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {W.images.map((k, i) => (
+            <div key={k + i} className="text-center">
+              <KeyPic k={k} className="aspect-square w-full" />
+              <span className="text-label-2 text-[12px] font-bold">{i + 1}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {W.contentPoints.length > 0 && (
+        <div className="mt-3 text-[14px]">
+          <div className="text-label-2 text-[12px] font-bold tracking-wide uppercase">Write about</div>
+          <ol className="mt-1 list-decimal space-y-0.5 pl-5">
+            {W.contentPoints.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ol>
+        </div>
+      )}
       <ul className="mt-3 space-y-1 text-[14px]">
         {W.criteria.map((c) => (
           <li key={c} className="flex gap-2">
@@ -490,7 +672,7 @@ function WritingTask({ exam, text, onChange }: { exam: Exam; text: string; onCha
       <textarea
         value={text}
         onChange={(e) => onChange(e.target.value)}
-        rows={10}
+        rows={W.maxWords > 80 ? 12 : 8}
         spellCheck={false}
         autoCorrect="off"
         placeholder="Write your answer here…"
@@ -500,119 +682,6 @@ function WritingTask({ exam, text, onChange }: { exam: Exam; text: string; onCha
         {n} words · target {W.minWords}–{W.maxWords}
       </div>
       <p className="text-label-2 mt-2 text-[12.5px]">There is no translator or spell-checker in the exam: write with what you know.</p>
-    </Card>
-  );
-}
-
-function SpeakingPrompt({
-  n,
-  prompt,
-  take,
-  transcript,
-  onTake,
-  onTranscript,
-}: {
-  n: number;
-  prompt: Exam['speaking']['prompts'][number];
-  take: Take;
-  transcript: string;
-  onTake: (t: Take) => void;
-  onTranscript: (t: string) => void;
-}) {
-  const [rec, setRec] = useState(false);
-  const [secs, setSecs] = useState(0);
-  const [error, setError] = useState<string | null>(null);
-  const media = useRef<MediaRecorder | null>(null);
-  const recog = useRef<{ stop(): void } | null>(null);
-  const Recognition = getRecognition();
-  const canRecord = typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
-
-  useEffect(() => {
-    if (!rec) return;
-    const t = setInterval(() => setSecs((s) => s + 1), 1000);
-    return () => clearInterval(t);
-  }, [rec]);
-  useEffect(
-    () => () => {
-      recog.current?.stop();
-      if (media.current?.state === 'recording') media.current.stop();
-    },
-    [],
-  );
-
-  const stop = () => {
-    recog.current?.stop();
-    if (media.current?.state === 'recording') media.current.stop();
-    setRec(false);
-  };
-  const start = async () => {
-    setError(null);
-    setSecs(0);
-    onTranscript('');
-    if (canRecord) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const mr = new MediaRecorder(stream);
-        const chunks: Blob[] = [];
-        mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
-        mr.onstop = () => {
-          stream.getTracks().forEach((t) => t.stop());
-          if (!chunks.length) return;
-          const blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
-          onTake({ blob, url: URL.createObjectURL(blob) });
-        };
-        media.current = mr;
-        mr.start();
-      } catch {
-        setError('Allow microphone access to answer.');
-        return;
-      }
-    }
-    if (Recognition) {
-      const r = new Recognition();
-      r.lang = 'en-US';
-      r.interimResults = true;
-      r.continuous = true;
-      r.onresult = (e) => {
-        let text = '';
-        for (let k = 0; k < e.results.length; k++) text += e.results[k]![0]!.transcript;
-        onTranscript(text);
-      };
-      r.onend = () => !media.current && setRec(false);
-      recog.current = r;
-      r.start();
-    }
-    if (!canRecord && !Recognition) {
-      setError('This browser can’t record audio. Try an up-to-date Chrome or Safari.');
-      return;
-    }
-    setRec(true);
-  };
-
-  return (
-    <Card className="p-5">
-      <div className="flex gap-3">
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white" style={{ background: 'var(--pink)' }}>
-          {n}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-[16px] leading-snug font-semibold text-pretty">{prompt.text}</p>
-          <p className="text-label-2 mt-0.5 text-[13.5px]">{prompt.text_es}</p>
-          {prompt.tips && prompt.tips.length > 0 && <p className="text-label-2 mt-1.5 text-[13px]">💡 {prompt.tips.join(' · ')}</p>}
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <Button onClick={rec ? stop : start} variant={rec ? 'destructive' : take.blob || transcript ? 'gray' : 'filled'}>
-              {rec ? <Square size={14} fill="currentColor" /> : take.blob || transcript ? <RotateCcw size={15} /> : <Mic size={16} />}
-              {rec ? 'Finish' : take.blob || transcript ? 'Record again' : 'Record answer'}
-            </Button>
-            <span className={cn('text-[13px] font-semibold tabular-nums', secs > prompt.seconds ? 'text-ink-orange' : 'text-label-2')}>
-              {rec ? `● ${secs}s` : ''} / ~{prompt.seconds}s
-            </span>
-            {take.url && !rec && <audio src={take.url} controls className="h-9 max-w-full" />}
-          </div>
-          {transcript && <p className="bg-fill-2 mt-3 rounded-[12px] px-3 py-2 text-[14px] italic">“{transcript}”</p>}
-          {error && <p className="text-ink-red mt-2 text-[13px]">{error}</p>}
-        </div>
-      </div>
     </Card>
   );
 }
@@ -671,28 +740,30 @@ function Results({ exam, draft, outcome, back, onRetry }: { exam: Exam; draft: D
         {review && OBJECTIVE.includes(review as Objective) && (
           <div>
             <h3 className="text-title-3 mb-2">Review · {EXAM_SECTIONS.find((s) => s.id === review)!.label}</h3>
-            {review === 'listening' && <ListeningPlayer exam={exam} plays={0} reveal />}
-            {review === 'reading' && <ReadingText exam={exam} />}
-            <QuestionList questions={questionsOf(exam, review as Objective)} answers={draft.answers[review as Objective]} onAnswer={() => undefined} checked />
+            <ObjectiveParts exam={exam} sec={review as Objective} answers={draft.answers[review as Objective]} onAnswer={() => undefined} checked plays={{}} />
           </div>
         )}
         {review === 'writing' && (
-          <Card className="space-y-3 p-5">
-            <h3 className="text-title-3">Your writing</h3>
-            <p className="bg-fill-2 rounded-[12px] p-3 text-[15px] whitespace-pre-wrap">{draft.writing || '— (sin respuesta)'}</p>
-            {writing && <Feedback m={writing} />}
-            <details>
-              <summary className="text-ink-blue cursor-pointer text-[14px] font-semibold">See a model answer</summary>
-              <p className="mt-2 text-[15px] whitespace-pre-wrap">{exam.writing.model}</p>
-            </details>
-          </Card>
+          <div className="space-y-3">
+            {exam.writing.tasks.map((t, k) => (
+              <Card key={t.id} className="space-y-3 p-5">
+                <h3 className="text-title-3">{exam.writing.tasks.length > 1 ? `Your writing · Task ${k + 1}` : 'Your writing'}</h3>
+                <p className="bg-fill-2 rounded-[12px] p-3 text-[15px] whitespace-pre-wrap">{draft.writing[k] || '— (sin respuesta)'}</p>
+                {writing[k] && <Feedback m={writing[k]!} />}
+                <details>
+                  <summary className="text-ink-blue cursor-pointer text-[14px] font-semibold">See a model answer</summary>
+                  <p className="mt-2 text-[15px] whitespace-pre-wrap">{t.model}</p>
+                </details>
+              </Card>
+            ))}
+          </div>
         )}
         {review === 'speaking' && (
           <div className="space-y-3">
-            {exam.speaking.prompts.map((p, i) => (
-              <Card key={i} className="space-y-2 p-5">
+            {exam.speaking.parts.map((p, i) => (
+              <Card key={p.id} className="space-y-2 p-5">
                 <div className="text-headline">
-                  {i + 1}. {p.text}
+                  {i + 1}. {p.title}
                 </div>
                 <p className="bg-fill-2 rounded-[12px] p-3 text-[14.5px] italic">{speaking[i]?.transcript || draft.spoken[i] || '— (sin respuesta)'}</p>
                 {speaking[i] && <Feedback m={speaking[i]!} />}
@@ -721,6 +792,7 @@ function Feedback({ m }: { m: ExamMark }) {
       <div className="font-semibold">
         AI: {m.score}/100{m.level ? ` · nivel estimado ${m.level}` : ''}
       </div>
+      {m.bands && <div className="text-label-2 mt-0.5 text-[13px]">{bandsLine(m.bands)}</div>}
       {m.summary && <p className="text-label-2 mt-1">{m.summary}</p>}
       {m.corrections.length > 0 && (
         <ul className="mt-2 space-y-1">
@@ -736,8 +808,8 @@ function Feedback({ m }: { m: ExamMark }) {
   );
 }
 
-/** The attempt for the teacher: the writing (with the whole score sheet) and each spoken answer. */
-async function sendToTeacher(exam: Exam, draft: Draft, result: ExamResult, writing: ExamMark | null, speaking: (ExamMark | null)[]) {
+/** The attempt for the teacher: each writing task (the first with the whole score sheet) and each spoken part. */
+async function sendToTeacher(exam: Exam, draft: Draft, result: ExamResult, writing: (ExamMark | null)[], speaking: (ExamMark | null)[]) {
   const sheet = [
     `## ${exam.title} · ${levelName(exam.level)}`,
     `**Grade:** ${result.grade.toFixed(1)} / 5,0 (${result.pct}%)`,
@@ -745,22 +817,26 @@ async function sendToTeacher(exam: Exam, draft: Draft, result: ExamResult, writi
       const v = result.sections[s.id];
       return `- ${s.label}: ${v === null || v === undefined ? 'pending grading' : `${v}%`}`;
     }),
+    ...(result.bands ? ['', ...Object.entries(result.bands).map(([k, v]) => `- ${k}: ${v}/5`)] : []),
   ].join('\n');
-  const report = { exam: exam.id, level: exam.level, pct: result.pct, grade: result.grade, sections: result.sections };
-  await saveWork({
-    module: 'writing',
-    task: `exam:${exam.id}`,
-    prompt: `${exam.title} — Writing: ${exam.writing.prompt}`,
-    content: draft.writing.trim() || '(The student did not write the writing.)',
-    report: { ...report, feedback: [sheet, writing ? `### Writing\n${markMarkdown(writing)}` : ''].filter(Boolean).join('\n\n') },
-  });
-  for (const [i, p] of exam.speaking.prompts.entries()) {
+  const report = { exam: exam.id, level: exam.level, pct: result.pct, grade: result.grade, sections: result.sections, bands: result.bands };
+  const tasks = exam.writing.tasks;
+  for (const [k, t] of tasks.entries()) {
+    await saveWork({
+      module: 'writing',
+      task: k === 0 ? `exam:${exam.id}` : `exam:${exam.id}:writing-${k + 1}`,
+      prompt: `${exam.title} — Writing${tasks.length > 1 ? ` ${k + 1}` : ''}: ${t.prompt}`,
+      content: draft.writing[k]?.trim() || '(The student did not write the writing.)',
+      report: { ...report, feedback: [k === 0 ? sheet : '', writing[k] ? `### Writing${tasks.length > 1 ? ` ${k + 1}` : ''}\n${markMarkdown(writing[k]!)}` : ''].filter(Boolean).join('\n\n') },
+    });
+  }
+  for (const [i, p] of exam.speaking.parts.entries()) {
     const text = speaking[i]?.transcript?.trim() || draft.spoken[i]?.trim();
     if (!text) continue;
     await saveWork({
       module: 'speaking',
       task: `exam:${exam.id}:speaking-${i + 1}`,
-      prompt: `${exam.title} — Speaking ${i + 1}: ${p.text}`,
+      prompt: `${exam.title} — Speaking ${i + 1}: ${p.title ? `${p.title}. ` : ''}${p.instructions}`,
       content: text,
       report: { ...report, feedback: speaking[i] ? markMarkdown(speaking[i]!) : undefined },
     });

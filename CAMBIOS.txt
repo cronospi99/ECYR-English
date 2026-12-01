@@ -2135,3 +2135,18 @@ Contenido C2 ×3
 - Faltan "shopping mall" e "industrial area" (no salieron en esta tanda): van en la tanda 21.
 - Prompts nuevos en docs/prompts-vocab/: tandas 21–27 (lugares del Taxi Rush y todas las palabras de B1–C2 que aún
   dependen de un emoji).
+
+== Checkpoint exams (A1, A2, B1) y Vocabulary Bank ==
+- A1, A2 y B1: los "parciales" ahora se llaman Checkpoint exam y hay uno cada 2 unidades (después de las clases
+  5–6, 14–15, 23–24, 32–33, 41–42, 50–51, 59–60 y 68–69), 8 por nivel, y luego el examen final.
+  B2, C1 y C2 no cambian.
+- Cada checkpoint tiene unas 55 preguntas (antes 32), al estilo Cambridge A2 Key / B1 Preliminary / Linguaskill:
+  avisos con imagen, huecos, lectura larga, varias partes de listening y un writing de nivel.
+- El speaking pesa el 30 % y va en 5 partes guiadas: entrevista, leer en voz alta, describir un dibujo, turno largo
+  y role-play (el alumno también tiene que preguntar). Cada parte tiene tiempo de preparación y de respuesta.
+  La IA califica con bandas 0–5 por criterio (gramática y vocabulario, pronunciación, interacción, logro global).
+- Los finales de A1–B1 conservan todas sus preguntas y suman el speaking en 5 partes y 2 tareas de writing.
+- Vocabulary Bank (nuevo, en cada unidad y en Práctica › Vocabulario): lecciones de vocabulario ligadas a una
+  unidad, con tarjetas, escuchar y repetir, emparejar, completar, hablar y mini quiz. Las lecciones de cada nivel
+  se irán agregando (plan completo en docs/plan-vocabulary-bank.md).
+- Diseño de los exámenes: docs/plan-checkpoint-exams.md.
