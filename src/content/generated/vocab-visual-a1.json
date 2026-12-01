@@ -265,10 +265,9 @@
    "titleEs": "El clima y las estaciones",
    "emoji": "⛅",
    "color": "var(--blue)",
-   "cover": "/visuals/vocab/weather/partly-cloudy.webp",
+   "cover": "/visuals/vocab/weather-art/sunny.webp",
    "intro_es": "Para hablar del clima usamos <b>it</b>: <i>It’s sunny. It’s cold. It’s raining.</i> Nunca «Is sunny» ni «It’s doing 12 degrees».",
    "tip_es": "Muchas palabras del clima son sustantivo + <b>-y</b>: sun → sunny, cloud → cloudy, rain → rainy, wind → windy, snow → snowy.",
-   "credit": "freepik",
    "extra": "weather",
    "items": [
     {
@@ -276,7 +275,7 @@
      "en": "spring",
      "es": "primavera",
      "ex": "In spring the flowers come back.",
-     "img": "/visuals/vocab/weather/spring.webp",
+     "img": "/visuals/vocab/weather-art/spring.webp",
      "group": "Seasons",
      "form": "spring"
     },
@@ -285,7 +284,7 @@
      "en": "summer",
      "es": "verano",
      "ex": "In summer the days are long and hot.",
-     "img": "/visuals/vocab/weather/summer.webp",
+     "img": "/visuals/vocab/weather-art/summer.webp",
      "group": "Seasons",
      "form": "summer"
     },
@@ -294,7 +293,7 @@
      "en": "autumn / fall",
      "es": "otoño",
      "ex": "In autumn the trees lose their leaves.",
-     "img": "/visuals/vocab/weather/autumn.webp",
+     "img": "/visuals/vocab/weather-art/autumn.webp",
      "group": "Seasons",
      "note": "Fall en EE. UU., autumn en el Reino Unido.",
      "form": "autumn"
@@ -304,7 +303,7 @@
      "en": "winter",
      "es": "invierno",
      "ex": "In winter it snows in Canada.",
-     "img": "/visuals/vocab/weather/winter.webp",
+     "img": "/visuals/vocab/weather-art/winter.webp",
      "group": "Seasons",
      "form": "winter"
     },
@@ -313,7 +312,7 @@
      "en": "hot",
      "es": "caluroso (28–35 °C)",
      "ex": "It’s hot in Cartagena today.",
-     "img": "/visuals/vocab/weather/hot.webp",
+     "img": "/visuals/vocab/weather-art/hot.webp",
      "group": "Temperature",
      "form": "hot"
     },
@@ -322,7 +321,7 @@
      "en": "warm",
      "es": "templado, cálido (23–28 °C)",
      "ex": "Cali is a warm city.",
-     "img": "/visuals/vocab/weather/warm.webp",
+     "img": "/visuals/vocab/weather-art/warm.webp",
      "group": "Temperature",
      "form": "warm"
     },
@@ -331,7 +330,7 @@
      "en": "cool",
      "es": "fresco (17–23 °C)",
      "ex": "It’s cool in Medellín in the evening.",
-     "img": "/visuals/vocab/weather/cool.webp",
+     "img": "/visuals/vocab/weather-art/cool.webp",
      "group": "Temperature",
      "form": "cool"
     },
@@ -340,7 +339,7 @@
      "en": "cold",
      "es": "frío (5–17 °C)",
      "ex": "Bogotá is cold at night.",
-     "img": "/visuals/vocab/weather/cold.webp",
+     "img": "/visuals/vocab/weather-art/cold.webp",
      "group": "Temperature",
      "form": "cold"
     },
@@ -349,7 +348,7 @@
      "en": "sunny",
      "es": "soleado",
      "ex": "It’s a sunny day. Let’s go to the beach!",
-     "img": "/visuals/vocab/weather/sunny.webp",
+     "img": "/visuals/vocab/weather-art/sunny.webp",
      "group": "Weather words",
      "form": "sunny"
     },
@@ -358,7 +357,7 @@
      "en": "cloudy",
      "es": "nublado",
      "ex": "It’s cloudy today. I can’t see the sun.",
-     "img": "/visuals/vocab/weather/cloudy.webp",
+     "img": "/visuals/vocab/weather-art/cloudy.webp",
      "group": "Weather words",
      "form": "cloudy"
     },
@@ -367,7 +366,7 @@
      "en": "rainy",
      "es": "lluvioso",
      "ex": "It’s a rainy day. Take an umbrella.",
-     "img": "/visuals/vocab/weather/rainy.webp",
+     "img": "/visuals/vocab/weather-art/rainy.webp",
      "group": "Weather words",
      "form": "rainy"
     },
@@ -376,7 +375,7 @@
      "en": "windy",
      "es": "ventoso",
      "ex": "It’s windy. We can fly a kite.",
-     "img": "/visuals/vocab/weather/windy.webp",
+     "img": "/visuals/vocab/weather-art/windy.webp",
      "group": "Weather words",
      "form": "windy"
     },
@@ -385,7 +384,7 @@
      "en": "snowy",
      "es": "nevado, con nieve",
      "ex": "It’s snowy. Let’s make a snowman!",
-     "img": "/visuals/vocab/weather/snowy.webp",
+     "img": "/visuals/vocab/weather-art/snowy.webp",
      "group": "Weather words",
      "form": "snowy"
     },
@@ -394,7 +393,7 @@
      "en": "foggy",
      "es": "con niebla",
      "ex": "It’s foggy. Drive slowly, please.",
-     "img": "/visuals/vocab/weather/foggy.webp",
+     "img": "/visuals/vocab/weather-art/foggy.webp",
      "group": "Weather words",
      "note": "fog → foggy (doble g).",
      "form": "foggy"
@@ -404,7 +403,7 @@
      "en": "stormy",
      "es": "tormentoso",
      "ex": "It’s stormy. There’s a lot of thunder.",
-     "img": "/visuals/vocab/weather/stormy.webp",
+     "img": "/visuals/vocab/weather-art/stormy.webp",
      "group": "Weather words",
      "form": "stormy"
     },
@@ -413,7 +412,7 @@
      "en": "drizzly",
      "es": "con llovizna",
      "ex": "It’s drizzly — just a little rain.",
-     "img": "/visuals/vocab/weather/drizzly.webp",
+     "img": "/visuals/vocab/weather-art/drizzly.webp",
      "group": "Weather words",
      "form": "drizzly"
     },
@@ -422,7 +421,7 @@
      "en": "clear",
      "es": "despejado",
      "ex": "It’s a clear night. Look at the stars!",
-     "img": "/visuals/vocab/weather/clear.webp",
+     "img": "/visuals/vocab/weather-art/clear.webp",
      "group": "Weather words",
      "form": "clear"
     },
@@ -431,7 +430,7 @@
      "en": "freezing",
      "es": "helado, bajo cero",
      "ex": "It’s freezing! I need my jumper.",
-     "img": "/visuals/vocab/weather/freezing.webp",
+     "img": "/visuals/vocab/weather-art/freezing.webp",
      "group": "Weather words",
      "form": "freezing"
     },
@@ -442,14 +441,15 @@
      "ex": "It’s breezy by the sea. That’s great.",
      "emoji": "🍃",
      "group": "Weather words",
-     "form": "breezy"
+     "form": "breezy",
+     "img": "/visuals/vocab/weather-art/breezy.webp"
     },
     {
      "id": "misty",
      "en": "misty",
      "es": "brumoso",
      "ex": "It’s a misty morning in the mountains.",
-     "img": "/visuals/vocab/weather/misty.webp",
+     "img": "/visuals/vocab/weather-art/misty.webp",
      "group": "Weather words",
      "form": "misty"
     }
@@ -746,7 +746,7 @@
    "titleEs": "Lugares de la ciudad",
    "emoji": "🏙️",
    "color": "var(--green)",
-   "cover": "/visuals/vocab/city/bakery.webp",
+   "cover": "/visuals/vocab/city-art/bakery.webp",
    "intro_es": "Tiendas, servicios y partes de la calle. Con lugares usamos <b>the</b> y <b>to</b>: <i>I go to the bakery to buy bread.</i>",
    "tip_es": "Sin <b>the</b>: <i>go home</i>, <i>go to work</i>, <i>go to school</i>, <i>go to bed</i>.",
    "figures": [
@@ -764,7 +764,7 @@
      "en": "bakery",
      "es": "panadería",
      "ex": "I go to the bakery to buy fresh bread.",
-     "img": "/visuals/vocab/city/bakery.webp",
+     "img": "/visuals/vocab/city-art/bakery.webp",
      "group": "Shops",
      "form": "bakery"
     },
@@ -773,7 +773,7 @@
      "en": "coffee shop",
      "es": "cafetería",
      "ex": "Let’s meet at the coffee shop at four.",
-     "img": "/visuals/vocab/city/coffee-shop.webp",
+     "img": "/visuals/vocab/city-art/coffee-shop.webp",
      "group": "Shops",
      "form": "coffee shop"
     },
@@ -782,7 +782,7 @@
      "en": "bookstore",
      "es": "librería",
      "ex": "You can buy notebooks at the bookstore.",
-     "img": "/visuals/vocab/city/bookstore.webp",
+     "img": "/visuals/vocab/city-art/bookstore.webp",
      "group": "Shops",
      "note": "UK: bookshop. Library = biblioteca.",
      "form": "bookstore"
@@ -792,7 +792,7 @@
      "en": "pharmacy",
      "es": "droguería, farmacia",
      "ex": "I need some medicine from the pharmacy.",
-     "img": "/visuals/vocab/city/pharmacy.webp",
+     "img": "/visuals/vocab/city-art/pharmacy.webp",
      "group": "Shops",
      "form": "pharmacy"
     },
@@ -801,7 +801,7 @@
      "en": "supermarket",
      "es": "supermercado",
      "ex": "We buy fruit and milk at the supermarket.",
-     "img": "/visuals/vocab/city/supermarket.webp",
+     "img": "/visuals/vocab/city-art/supermarket.webp",
      "group": "Shops",
      "form": "supermarket"
     },
@@ -810,7 +810,7 @@
      "en": "clothing store",
      "es": "tienda de ropa",
      "ex": "There’s a sale at the clothing store.",
-     "img": "/visuals/vocab/city/clothing-store.webp",
+     "img": "/visuals/vocab/city-art/clothing-store.webp",
      "group": "Shops",
      "form": "clothing store"
     },
@@ -819,7 +819,7 @@
      "en": "house",
      "es": "casa",
      "ex": "My house is near the park.",
-     "img": "/visuals/vocab/city/house.webp",
+     "img": "/visuals/vocab/city-art/house.webp",
      "group": "Basic",
      "form": "house"
     },
@@ -828,7 +828,7 @@
      "en": "building",
      "es": "edificio",
      "ex": "I live in a tall building.",
-     "img": "/visuals/vocab/city/building.webp",
+     "img": "/visuals/vocab/city-art/building.webp",
      "group": "Basic",
      "form": "building"
     },
@@ -837,7 +837,7 @@
      "en": "road",
      "es": "calle, carretera",
      "ex": "Be careful when you cross the road.",
-     "img": "/visuals/vocab/city/road.webp",
+     "img": "/visuals/vocab/city-art/road.webp",
      "group": "Basic",
      "form": "road"
     },
@@ -846,7 +846,7 @@
      "en": "sidewalk",
      "es": "andén, acera",
      "ex": "Walk on the sidewalk, not on the road.",
-     "img": "/visuals/vocab/city/sidewalk.webp",
+     "img": "/visuals/vocab/city-art/sidewalk.webp",
      "group": "Basic",
      "note": "UK: pavement.",
      "form": "sidewalk"
@@ -856,7 +856,7 @@
      "en": "park",
      "es": "parque",
      "ex": "The children play in the park.",
-     "img": "/visuals/vocab/city/park.webp",
+     "img": "/visuals/vocab/city-art/park.webp",
      "group": "Basic",
      "form": "park"
     },
@@ -865,7 +865,7 @@
      "en": "traffic light",
      "es": "semáforo",
      "ex": "Stop! The traffic light is red.",
-     "img": "/visuals/vocab/city/traffic-light.webp",
+     "img": "/visuals/vocab/city-art/traffic-light.webp",
      "group": "Basic",
      "form": "traffic light"
     },
@@ -874,7 +874,7 @@
      "en": "crosswalk",
      "es": "cebra, paso peatonal",
      "ex": "Cross the street at the crosswalk.",
-     "img": "/visuals/vocab/city/crosswalk.webp",
+     "img": "/visuals/vocab/city-art/crosswalk.webp",
      "group": "Basic",
      "note": "UK: zebra crossing.",
      "form": "crosswalk"
@@ -884,7 +884,7 @@
      "en": "street light",
      "es": "poste de luz",
      "ex": "The street lights go on at six.",
-     "img": "/visuals/vocab/city/street-light.webp",
+     "img": "/visuals/vocab/city-art/street-light.webp",
      "group": "Basic",
      "form": "street lights"
     },
@@ -893,7 +893,7 @@
      "en": "bus stop",
      "es": "paradero",
      "ex": "I wait at the bus stop every morning.",
-     "img": "/visuals/vocab/city/bus-stop.webp",
+     "img": "/visuals/vocab/city-art/bus-stop.webp",
      "group": "Basic",
      "form": "bus stop"
     },
@@ -902,7 +902,7 @@
      "en": "school",
      "es": "colegio, escuela",
      "ex": "My school is two blocks from here.",
-     "img": "/visuals/vocab/city/school.webp",
+     "img": "/visuals/vocab/city-art/school.webp",
      "group": "Services",
      "form": "school"
     },
@@ -911,7 +911,7 @@
      "en": "hospital",
      "es": "hospital",
      "ex": "The hospital is open 24 hours.",
-     "img": "/visuals/vocab/city/hospital.webp",
+     "img": "/visuals/vocab/city-art/hospital.webp",
      "group": "Services",
      "form": "hospital"
     },
@@ -920,7 +920,7 @@
      "en": "police station",
      "es": "estación de policía",
      "ex": "Go to the police station to report a crime.",
-     "img": "/visuals/vocab/city/police-station.webp",
+     "img": "/visuals/vocab/city-art/police-station.webp",
      "group": "Services",
      "form": "police station"
     },
@@ -929,7 +929,7 @@
      "en": "fire station",
      "es": "estación de bomberos",
      "ex": "The fire station has two red trucks.",
-     "img": "/visuals/vocab/city/fire-station.webp",
+     "img": "/visuals/vocab/city-art/fire-station.webp",
      "group": "Services",
      "form": "fire station"
     },
@@ -938,7 +938,7 @@
      "en": "library",
      "es": "biblioteca",
      "ex": "You can borrow books from the library.",
-     "img": "/visuals/vocab/city/library.webp",
+     "img": "/visuals/vocab/city-art/library.webp",
      "group": "Services",
      "form": "library"
     },
@@ -947,7 +947,7 @@
      "en": "bank",
      "es": "banco",
      "ex": "I need to go to the bank to get money.",
-     "img": "/visuals/vocab/city/bank.webp",
+     "img": "/visuals/vocab/city-art/bank.webp",
      "group": "Services",
      "form": "bank"
     },
@@ -956,7 +956,7 @@
      "en": "post office",
      "es": "oficina de correos",
      "ex": "Send the package from the post office.",
-     "img": "/visuals/vocab/city/post-office.webp",
+     "img": "/visuals/vocab/city-art/post-office.webp",
      "group": "Services",
      "form": "post office"
     },
@@ -965,7 +965,7 @@
      "en": "restaurant",
      "es": "restaurante",
      "ex": "We have dinner at an Italian restaurant.",
-     "img": "/visuals/vocab/city/restaurant.webp",
+     "img": "/visuals/vocab/city-art/restaurant.webp",
      "group": "Services",
      "form": "restaurant"
     },
@@ -974,7 +974,7 @@
      "en": "hotel",
      "es": "hotel",
      "ex": "Our hotel is next to the beach.",
-     "img": "/visuals/vocab/city/hotel.webp",
+     "img": "/visuals/vocab/city-art/hotel.webp",
      "group": "Services",
      "form": "hotel"
     }

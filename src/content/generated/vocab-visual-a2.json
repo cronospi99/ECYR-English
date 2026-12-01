@@ -456,10 +456,9 @@
    "titleEs": "Pronóstico del tiempo y temperatura",
    "emoji": "📺",
    "color": "var(--cyan)",
-   "cover": "/visuals/vocab/weather/presenter.webp",
+   "cover": "/visuals/vocab/weather-art/forecast.webp",
    "intro_es": "Los verbos del clima, los fenómenos naturales y cómo presentar el pronóstico: <i>Tomorrow it will rain in Bogotá, with a high of 18 degrees.</i>",
    "tip_es": "Ojo con el calco del español: <i>Hace 12 grados</i> = <b>It’s 12 degrees</b> (no «It’s doing 12 degrees»). <i>Está lloviendo</i> = <b>It’s raining</b>.",
-   "credit": "freepik",
    "extra": "forecast",
    "items": [
     {
@@ -467,7 +466,7 @@
      "en": "rain",
      "es": "llover",
      "ex": "It’s raining, so take your umbrella.",
-     "img": "/visuals/vocab/weather/verb-rain.webp",
+     "img": "/visuals/vocab/weather-art/verb-rain.webp",
      "group": "Weather verbs",
      "note": "rain – rained – rained",
      "form": "raining"
@@ -477,7 +476,7 @@
      "en": "snow",
      "es": "nevar",
      "ex": "It snowed a lot in Toronto last night.",
-     "img": "/visuals/vocab/weather/verb-snow.webp",
+     "img": "/visuals/vocab/weather-art/verb-snow.webp",
      "group": "Weather verbs",
      "note": "snow – snowed – snowed",
      "form": "snowed"
@@ -487,7 +486,7 @@
      "en": "hail",
      "es": "granizar",
      "ex": "It hailed in Bogotá yesterday afternoon.",
-     "img": "/visuals/vocab/weather/verb-hail.webp",
+     "img": "/visuals/vocab/weather-art/verb-hail.webp",
      "group": "Weather verbs",
      "note": "hail – hailed – hailed",
      "form": "hailed"
@@ -497,7 +496,7 @@
      "en": "shine",
      "es": "brillar (el sol)",
      "ex": "The sun is shining. What a beautiful day!",
-     "img": "/visuals/vocab/weather/verb-shine.webp",
+     "img": "/visuals/vocab/weather-art/verb-shine.webp",
      "group": "Weather verbs",
      "note": "shine – shone – shone",
      "form": "shining"
@@ -507,7 +506,7 @@
      "en": "blow",
      "es": "soplar (el viento)",
      "ex": "The wind blew all night and broke a window.",
-     "img": "/visuals/vocab/weather/verb-blow.webp",
+     "img": "/visuals/vocab/weather-art/verb-blow.webp",
      "group": "Weather verbs",
      "form": "blew",
      "note": "blow – blew – blown"
@@ -517,7 +516,7 @@
      "en": "heat up",
      "es": "calentar(se)",
      "ex": "The city heats up quickly in the afternoon.",
-     "img": "/visuals/vocab/weather/verb-heat.webp",
+     "img": "/visuals/vocab/weather-art/verb-heat.webp",
      "group": "Weather verbs",
      "form": "heats up"
     },
@@ -526,7 +525,7 @@
      "en": "lightning",
      "es": "relámpago, rayo",
      "ex": "The lightning lit up the whole sky.",
-     "img": "/visuals/vocab/weather/lightning.webp",
+     "img": "/visuals/vocab/weather-art/lightning.webp",
      "group": "Natural phenomena",
      "note": "Thunder = trueno (el sonido).",
      "form": "lightning"
@@ -536,7 +535,7 @@
      "en": "thunder",
      "es": "trueno",
      "ex": "The thunder was so loud that the baby woke up.",
-     "img": "/visuals/vocab/weather/stormy.webp",
+     "img": "/visuals/vocab/weather-art/thunder.webp",
      "group": "Natural phenomena",
      "form": "thunder"
     },
@@ -545,7 +544,7 @@
      "en": "raindrops",
      "es": "gotas de lluvia",
      "ex": "Big raindrops are falling on the window.",
-     "img": "/visuals/vocab/weather/raindrops.webp",
+     "img": "/visuals/vocab/weather-art/raindrops.webp",
      "group": "Natural phenomena",
      "form": "raindrops"
     },
@@ -554,7 +553,7 @@
      "en": "snowflakes",
      "es": "copos de nieve",
      "ex": "No two snowflakes are exactly the same.",
-     "img": "/visuals/vocab/weather/snowflakes.webp",
+     "img": "/visuals/vocab/weather-art/snowflakes.webp",
      "group": "Natural phenomena",
      "form": "snowflakes"
     },
@@ -563,7 +562,7 @@
      "en": "tornado",
      "es": "tornado",
      "ex": "A tornado destroyed three houses in the town.",
-     "img": "/visuals/vocab/weather/tornado.webp",
+     "img": "/visuals/vocab/extreme-weather/tornado.webp",
      "group": "Natural phenomena",
      "form": "tornado"
     },
@@ -572,7 +571,7 @@
      "en": "wind",
      "es": "viento",
      "ex": "The wind is very strong on the coast today.",
-     "img": "/visuals/vocab/weather/wind.webp",
+     "img": "/visuals/vocab/weather-art/wind.webp",
      "group": "Natural phenomena",
      "form": "wind"
     },
@@ -581,7 +580,7 @@
      "en": "sunlight",
      "es": "luz del sol",
      "ex": "Plants need sunlight to grow.",
-     "img": "/visuals/vocab/weather/sunlight.webp",
+     "img": "/visuals/vocab/weather-art/sunlight.webp",
      "group": "Natural phenomena",
      "form": "sunlight"
     },
@@ -593,7 +592,8 @@
      "emoji": "🌡️",
      "group": "The forecast",
      "note": "26 °C = twenty-six degrees Celsius. −4 = minus four.",
-     "form": "degrees"
+     "form": "degrees",
+     "img": "/visuals/vocab/weather-art/degrees.webp"
     },
     {
      "id": "high-low",
@@ -602,7 +602,8 @@
      "ex": "Tomorrow: a high of 20 and a low of 9 degrees.",
      "emoji": "📊",
      "group": "The forecast",
-     "form": "high"
+     "form": "high",
+     "img": "/visuals/vocab/weather-art/high-low.webp"
     },
     {
      "id": "humid",
@@ -611,14 +612,15 @@
      "ex": "Barranquilla is hot and humid in August.",
      "emoji": "💦",
      "group": "The forecast",
-     "form": "humid"
+     "form": "humid",
+     "img": "/visuals/vocab/weather-art/humid.webp"
     },
     {
      "id": "forecast",
      "en": "forecast",
      "es": "pronóstico",
      "ex": "The forecast says it will be sunny tomorrow.",
-     "img": "/visuals/vocab/weather/presenter.webp",
+     "img": "/visuals/vocab/weather-art/forecast.webp",
      "group": "The forecast",
      "form": "forecast"
     },
@@ -629,7 +631,8 @@
      "ex": "There’s an 80% chance of rain this afternoon.",
      "emoji": "☔",
      "group": "The forecast",
-     "form": "chance of rain"
+     "form": "chance of rain",
+     "img": "/visuals/vocab/weather-art/chance-of-rain.webp"
     },
     {
      "id": "heatwave",
@@ -638,7 +641,8 @@
      "ex": "Spain is having a heatwave this week.",
      "emoji": "🥵",
      "group": "The forecast",
-     "form": "heatwave"
+     "form": "heatwave",
+     "img": "/visuals/vocab/extreme-weather/heatwave.webp"
     }
    ]
   },
@@ -1044,7 +1048,7 @@
    "titleEs": "Salud y síntomas",
    "emoji": "🤒",
    "color": "var(--red)",
-   "cover": "/visuals/vocab/health/headache.webp",
+   "cover": "/visuals/vocab/health-art/headache.webp",
    "intro_es": "Cómo decir qué te duele: <b>I have a…</b> (<i>I have a headache</i>) o <b>I feel…</b> (<i>I feel dizzy</i>). Y cómo dar consejos con <i>should</i>.",
    "tip_es": "Los dolores con <b>-ache</b> (headache, stomachache, backache, earache, toothache) van con <b>a</b>: <i>I have a headache</i>. Pero <i>I have muscle aches</i>.",
    "figures": [
@@ -1062,7 +1066,7 @@
      "en": "headache",
      "es": "dolor de cabeza",
      "ex": "I have a headache. I need some water.",
-     "img": "/visuals/vocab/health/headache.webp",
+     "img": "/visuals/vocab/health-art/headache.webp",
      "group": "Symptoms",
      "form": "headache"
     },
@@ -1071,7 +1075,7 @@
      "en": "fever",
      "es": "fiebre",
      "ex": "She has a fever, so she’s staying in bed.",
-     "img": "/visuals/vocab/health/fever.webp",
+     "img": "/visuals/vocab/health-art/fever.webp",
      "group": "Symptoms",
      "form": "fever"
     },
@@ -1080,7 +1084,7 @@
      "en": "sore throat",
      "es": "dolor de garganta",
      "ex": "I have a sore throat and I can’t sing.",
-     "img": "/visuals/vocab/health/sore-throat.webp",
+     "img": "/visuals/vocab/health-art/sore-throat.webp",
      "group": "Symptoms",
      "form": "sore throat"
     },
@@ -1089,7 +1093,7 @@
      "en": "cough",
      "es": "tos",
      "ex": "He has a bad cough. He should see a doctor.",
-     "img": "/visuals/vocab/health/cough.webp",
+     "img": "/visuals/vocab/health-art/cough.webp",
      "group": "Symptoms",
      "form": "cough"
     },
@@ -1098,7 +1102,7 @@
      "en": "runny nose",
      "es": "moqueo",
      "ex": "I have a runny nose. Can I have a tissue?",
-     "img": "/visuals/vocab/health/runny-nose.webp",
+     "img": "/visuals/vocab/health-art/runny-nose.webp",
      "group": "Symptoms",
      "form": "runny nose"
     },
@@ -1107,7 +1111,7 @@
      "en": "stomachache",
      "es": "dolor de estómago",
      "ex": "I ate too much and now I have a stomachache.",
-     "img": "/visuals/vocab/health/stomachache.webp",
+     "img": "/visuals/vocab/health-art/stomachache.webp",
      "group": "Symptoms",
      "form": "stomachache"
     },
@@ -1116,7 +1120,7 @@
      "en": "nauseous",
      "es": "con náuseas",
      "ex": "I feel nauseous on long bus trips.",
-     "img": "/visuals/vocab/health/nausea.webp",
+     "img": "/visuals/vocab/health-art/nauseous.webp",
      "group": "Symptoms",
      "note": "Sustantivo: nausea.",
      "form": "nauseous"
@@ -1126,7 +1130,7 @@
      "en": "dizzy",
      "es": "mareado",
      "ex": "Sit down if you feel dizzy.",
-     "img": "/visuals/vocab/health/dizziness.webp",
+     "img": "/visuals/vocab/health-art/dizzy.webp",
      "group": "Symptoms",
      "note": "Sustantivo: dizziness.",
      "form": "dizzy"
@@ -1136,7 +1140,7 @@
      "en": "tired",
      "es": "cansado",
      "ex": "I feel tired because I slept badly.",
-     "img": "/visuals/vocab/health/tiredness.webp",
+     "img": "/visuals/vocab/health-art/tired.webp",
      "group": "Symptoms",
      "note": "Sustantivo: tiredness.",
      "form": "tired"
@@ -1146,7 +1150,7 @@
      "en": "backache",
      "es": "dolor de espalda",
      "ex": "Carrying heavy boxes gave me a backache.",
-     "img": "/visuals/vocab/health/backache.webp",
+     "img": "/visuals/vocab/health-art/backache.webp",
      "group": "Symptoms",
      "form": "backache"
     },
@@ -1155,7 +1159,7 @@
      "en": "muscle ache",
      "es": "dolor muscular",
      "ex": "After the marathon I had muscle aches everywhere.",
-     "img": "/visuals/vocab/health/muscle-ache.webp",
+     "img": "/visuals/vocab/health-art/muscle-ache.webp",
      "group": "Symptoms",
      "form": "muscle aches"
     },
@@ -1164,7 +1168,7 @@
      "en": "earache",
      "es": "dolor de oído",
      "ex": "Children often get an earache after swimming.",
-     "img": "/visuals/vocab/health/earache.webp",
+     "img": "/visuals/vocab/health-art/earache.webp",
      "group": "Symptoms",
      "form": "earache"
     },
@@ -1173,7 +1177,7 @@
      "en": "doctor",
      "es": "médico",
      "ex": "You should see a doctor about that cough.",
-     "img": "/visuals/vocab/health/doctor.webp",
+     "img": "/visuals/vocab/health-art/doctor.webp",
      "group": "Health words",
      "form": "doctor"
     },
@@ -1182,7 +1186,7 @@
      "en": "medicine",
      "es": "medicamento",
      "ex": "Take this medicine twice a day.",
-     "img": "/visuals/vocab/health/medicine.webp",
+     "img": "/visuals/vocab/health-art/medicine.webp",
      "group": "Health words",
      "form": "medicine"
     },
@@ -1191,7 +1195,7 @@
      "en": "stay hydrated",
      "es": "mantenerse hidratado",
      "ex": "It’s hot, so stay hydrated and drink lots of water.",
-     "img": "/visuals/vocab/health/water.webp",
+     "img": "/visuals/vocab/health-art/stay-hydrated.webp",
      "group": "Health words",
      "form": "stay hydrated"
     },
@@ -1200,7 +1204,7 @@
      "en": "clinic",
      "es": "clínica, consultorio",
      "ex": "The clinic opens at seven in the morning.",
-     "img": "/visuals/vocab/health/hospital.webp",
+     "img": "/visuals/vocab/health-art/clinic.webp",
      "group": "Health words",
      "form": "clinic"
     },
@@ -1211,7 +1215,8 @@
      "ex": "You should rest for a couple of days.",
      "emoji": "🛌",
      "group": "Health words",
-     "form": "rest"
+     "form": "rest",
+     "img": "/visuals/vocab/health-art/rest.webp"
     },
     {
      "id": "get-better",
@@ -1220,7 +1225,8 @@
      "ex": "I hope you get better soon!",
      "emoji": "💪",
      "group": "Health words",
-     "form": "get better"
+     "form": "get better",
+     "img": "/visuals/vocab/health-art/get-better.webp"
     }
    ]
   }

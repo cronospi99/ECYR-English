@@ -2126,3 +2126,12 @@ Contenido C2 ×3
 - Fast Match: las 269 palabras de todos los packs tienen dibujo (se añadieron run, swim, read, write, sleep, cook,
   dance, sing y drink).
 - Otros: umbrella y flip-flops (A2 estaciones), rainbow (B1 clima extremo).
+
+== Vocabulario visual, tanda 4: ciudad, clima, salud y problemas urbanos (100 ilustraciones) ==
+- Ya no quedan fotos ni emojis en seis temas completos: Places in a city (A1, 24), Weather & seasons (A1, 20),
+  Weather forecast (A2, 19), Health & symptoms (A2, 18, siempre Mateo), City problems (B1, 18) y Extreme weather
+  (B1, 18). Las fotos antiguas de la ciudad tenían texto en los letreros; las nuevas no.
+- La lección "Ciudad, salud y casas" muestra los lugares y los síntomas con los dibujos nuevos (también el quiz).
+- Faltan "shopping mall" e "industrial area" (no salieron en esta tanda): van en la tanda 21.
+- Prompts nuevos en docs/prompts-vocab/: tandas 21–27 (lugares del Taxi Rush y todas las palabras de B1–C2 que aún
+  dependen de un emoji).

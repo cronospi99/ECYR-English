@@ -8,17 +8,16 @@
    "titleEs": "Clima extremo y fenómenos naturales",
    "emoji": "🌪️",
    "color": "var(--indigo)",
-   "cover": "/visuals/vocab/weather/stormy.webp",
+   "cover": "/visuals/vocab/extreme-weather/thunderstorm.webp",
    "intro_es": "Cuando el clima se vuelve peligroso: tormentas, inundaciones, sequías… y los verbos y colocaciones para contar lo que pasó en las noticias.",
    "tip_es": "Colocaciones de noticias: <i>a storm <b>hits</b></i>, <i>a hurricane <b>makes landfall</b></i>, <i>heavy / torrential rain</i>, <i>to be <b>hit by</b> floods</i>, <i>gale-force winds</i>.",
-   "credit": "freepik",
    "items": [
     {
      "id": "thunderstorm",
      "en": "thunderstorm",
      "es": "tormenta eléctrica",
      "ex": "A violent thunderstorm hit the city last night.",
-     "img": "/visuals/vocab/weather/lightning.webp",
+     "img": "/visuals/vocab/extreme-weather/thunderstorm.webp",
      "group": "Storms",
      "form": "thunderstorm"
     },
@@ -27,7 +26,7 @@
      "en": "tornado",
      "es": "tornado",
      "ex": "The tornado tore the roofs off several houses.",
-     "img": "/visuals/vocab/weather/tornado.webp",
+     "img": "/visuals/vocab/extreme-weather/tornado.webp",
      "group": "Storms",
      "form": "tornado"
     },
@@ -38,14 +37,15 @@
      "ex": "The hurricane is expected to reach the coast on Monday.",
      "emoji": "🌀",
      "group": "Storms",
-     "form": "hurricane"
+     "form": "hurricane",
+     "img": "/visuals/vocab/extreme-weather/hurricane.webp"
     },
     {
      "id": "hailstorm",
      "en": "hailstorm",
      "es": "granizada",
      "ex": "A sudden hailstorm covered the streets of Bogotá in ice.",
-     "img": "/visuals/vocab/weather/verb-hail.webp",
+     "img": "/visuals/vocab/extreme-weather/hailstorm.webp",
      "group": "Storms",
      "form": "hailstorm"
     },
@@ -54,7 +54,7 @@
      "en": "blizzard",
      "es": "ventisca, tormenta de nieve",
      "ex": "Flights were cancelled because of the blizzard.",
-     "img": "/visuals/vocab/weather/snowflakes.webp",
+     "img": "/visuals/vocab/extreme-weather/blizzard.webp",
      "group": "Storms",
      "form": "blizzard"
     },
@@ -63,7 +63,7 @@
      "en": "gale",
      "es": "vendaval",
      "ex": "Gale-force winds knocked down trees all over the island.",
-     "img": "/visuals/vocab/weather/wind.webp",
+     "img": "/visuals/vocab/extreme-weather/gale.webp",
      "group": "Storms",
      "form": "Gale"
     },
@@ -74,7 +74,8 @@
      "ex": "Heavy rain caused floods in the south of the country.",
      "emoji": "🌊",
      "group": "Water",
-     "form": "floods"
+     "form": "floods",
+     "img": "/visuals/vocab/extreme-weather/flood.webp"
     },
     {
      "id": "landslide",
@@ -83,14 +84,15 @@
      "ex": "A landslide blocked the road to the town for two days.",
      "emoji": "⛰️",
      "group": "Water",
-     "form": "landslide"
+     "form": "landslide",
+     "img": "/visuals/vocab/extreme-weather/landslide.webp"
     },
     {
      "id": "downpour",
      "en": "downpour",
      "es": "aguacero",
      "ex": "We got caught in a downpour on the way home.",
-     "img": "/visuals/vocab/weather/rainy.webp",
+     "img": "/visuals/vocab/extreme-weather/downpour.webp",
      "group": "Water",
      "form": "downpour"
     },
@@ -101,14 +103,15 @@
      "ex": "The long drought destroyed most of the crops.",
      "emoji": "🏜️",
      "group": "Heat and dry",
-     "form": "drought"
+     "form": "drought",
+     "img": "/visuals/vocab/extreme-weather/drought.webp"
     },
     {
      "id": "heatwave",
      "en": "heatwave",
      "es": "ola de calor",
      "ex": "During the heatwave, temperatures reached 44 degrees.",
-     "img": "/visuals/vocab/weather/hot.webp",
+     "img": "/visuals/vocab/extreme-weather/heatwave.webp",
      "group": "Heat and dry",
      "form": "heatwave"
     },
@@ -119,7 +122,8 @@
      "ex": "Firefighters spent a week fighting the wildfire.",
      "emoji": "🔥",
      "group": "Heat and dry",
-     "form": "wildfire"
+     "form": "wildfire",
+     "img": "/visuals/vocab/extreme-weather/wildfire.webp"
     },
     {
      "id": "earthquake",
@@ -128,7 +132,8 @@
      "ex": "The earthquake measured 6.2 on the Richter scale.",
      "emoji": "🫨",
      "group": "Earth",
-     "form": "earthquake"
+     "form": "earthquake",
+     "img": "/visuals/vocab/extreme-weather/earthquake.webp"
     },
     {
      "id": "volcanic-eruption",
@@ -137,7 +142,8 @@
      "ex": "The volcanic eruption sent ash ten kilometres into the sky.",
      "emoji": "🌋",
      "group": "Earth",
-     "form": "volcanic eruption"
+     "form": "volcanic eruption",
+     "img": "/visuals/vocab/extreme-weather/volcanic-eruption.webp"
     },
     {
      "id": "avalanche",
@@ -146,7 +152,8 @@
      "ex": "Skiers were warned about the risk of an avalanche.",
      "emoji": "🏔️",
      "group": "Earth",
-     "form": "avalanche"
+     "form": "avalanche",
+     "img": "/visuals/vocab/extreme-weather/avalanche.webp"
     },
     {
      "id": "tsunami",
@@ -155,14 +162,15 @@
      "ex": "The tsunami warning was cancelled after an hour.",
      "emoji": "🌊",
      "group": "Earth",
-     "form": "tsunami"
+     "form": "tsunami",
+     "img": "/visuals/vocab/extreme-weather/tsunami.webp"
     },
     {
      "id": "northern-lights",
      "en": "northern lights",
      "es": "auroras boreales",
      "ex": "We travelled to Sweden to see the northern lights.",
-     "img": "/visuals/vocab/geography/northern-lights.webp",
+     "img": "/visuals/vocab/extreme-weather/northern-lights.webp",
      "group": "Wonders of nature",
      "form": "northern lights"
     },
@@ -174,7 +182,7 @@
      "emoji": "🌈",
      "group": "Wonders of nature",
      "form": "rainbow",
-     "img": "/visuals/vocab/alphabet-art/rainbow.webp"
+     "img": "/visuals/vocab/extreme-weather/rainbow.webp"
     }
    ]
   },
@@ -582,7 +590,7 @@
    "titleEs": "Problemas de la ciudad",
    "emoji": "🚦",
    "color": "var(--orange)",
-   "cover": "/visuals/vocab/city/advanced.webp",
+   "cover": "/visuals/vocab/city-problems/traffic-jam.webp",
    "intro_es": "Lo que funciona mal en una ciudad y cómo quejarte o proponer soluciones: <i>There’s too much traffic. The city should build more bike lanes.</i>",
    "tip_es": "Para quejarte: <i>There’s too much / There are too many…</i>, <i>There isn’t enough…</i>. Para proponer: <i>The council should… · Why don’t they…? · It would be better if…</i>",
    "figures": [
@@ -602,7 +610,8 @@
      "ex": "I was stuck in a traffic jam for an hour.",
      "emoji": "🚗",
      "group": "Transport",
-     "form": "traffic jam"
+     "form": "traffic jam",
+     "img": "/visuals/vocab/city-problems/traffic-jam.webp"
     },
     {
      "id": "rush-hour",
@@ -611,7 +620,8 @@
      "ex": "Avoid the metro at rush hour.",
      "emoji": "⏰",
      "group": "Transport",
-     "form": "rush hour"
+     "form": "rush hour",
+     "img": "/visuals/vocab/city-problems/rush-hour.webp"
     },
     {
      "id": "pothole",
@@ -620,7 +630,8 @@
      "ex": "My bike tyre burst because of a pothole.",
      "emoji": "🕳️",
      "group": "Transport",
-     "form": "pothole"
+     "form": "pothole",
+     "img": "/visuals/vocab/city-problems/pothole.webp"
     },
     {
      "id": "overcrowded",
@@ -629,7 +640,8 @@
      "ex": "The buses are always overcrowded in the morning.",
      "emoji": "🚌",
      "group": "Transport",
-     "form": "overcrowded"
+     "form": "overcrowded",
+     "img": "/visuals/vocab/city-problems/overcrowded.webp"
     },
     {
      "id": "air-pollution",
@@ -638,7 +650,8 @@
      "ex": "Air pollution is a serious problem in big cities.",
      "emoji": "🏭",
      "group": "Environment",
-     "form": "Air pollution"
+     "form": "Air pollution",
+     "img": "/visuals/vocab/city-problems/air-pollution.webp"
     },
     {
      "id": "noise",
@@ -647,7 +660,8 @@
      "ex": "The noise from the bars keeps us awake at night.",
      "emoji": "📢",
      "group": "Environment",
-     "form": "noise"
+     "form": "noise",
+     "img": "/visuals/vocab/city-problems/noise.webp"
     },
     {
      "id": "litter",
@@ -657,7 +671,8 @@
      "emoji": "🗑️",
      "group": "Environment",
      "note": "Verbo: to litter = tirar basura.",
-     "form": "litter"
+     "form": "litter",
+     "img": "/visuals/vocab/city-problems/litter.webp"
     },
     {
      "id": "green-spaces",
@@ -666,7 +681,8 @@
      "ex": "Our neighbourhood needs more green spaces.",
      "emoji": "🌳",
      "group": "Environment",
-     "form": "green spaces"
+     "form": "green spaces",
+     "img": "/visuals/vocab/city-problems/green-spaces.webp"
     },
     {
      "id": "graffiti",
@@ -675,7 +691,8 @@
      "ex": "Some people think graffiti is art; others think it’s vandalism.",
      "emoji": "🎨",
      "group": "Environment",
-     "form": "graffiti"
+     "form": "graffiti",
+     "img": "/visuals/vocab/city-problems/graffiti.webp"
     },
     {
      "id": "crime",
@@ -684,7 +701,8 @@
      "ex": "Crime has gone down since they installed more street lights.",
      "emoji": "🚨",
      "group": "Society",
-     "form": "Crime"
+     "form": "Crime",
+     "img": "/visuals/vocab/city-problems/crime.webp"
     },
     {
      "id": "homelessness",
@@ -693,7 +711,8 @@
      "ex": "The city opened two new shelters to fight homelessness.",
      "emoji": "⛺",
      "group": "Society",
-     "form": "homelessness"
+     "form": "homelessness",
+     "img": "/visuals/vocab/city-problems/homelessness.webp"
     },
     {
      "id": "high-rents",
@@ -702,7 +721,8 @@
      "ex": "Young people leave the centre because of high rents.",
      "emoji": "💸",
      "group": "Society",
-     "form": "high rents"
+     "form": "high rents",
+     "img": "/visuals/vocab/city-problems/high-rents.webp"
     },
     {
      "id": "power-cut",
@@ -712,7 +732,8 @@
      "emoji": "🔌",
      "group": "Services",
      "note": "US: power outage.",
-     "form": "power cut"
+     "form": "power cut",
+     "img": "/visuals/vocab/city-problems/power-cut.webp"
     },
     {
      "id": "water-shortage",
@@ -721,7 +742,8 @@
      "ex": "The water shortage lasted for three weeks.",
      "emoji": "🚰",
      "group": "Services",
-     "form": "water shortage"
+     "form": "water shortage",
+     "img": "/visuals/vocab/city-problems/water-shortage.webp"
     },
     {
      "id": "bike-lane",
@@ -730,7 +752,8 @@
      "ex": "The new bike lane goes all the way to the university.",
      "emoji": "🚲",
      "group": "Solutions",
-     "form": "bike lane"
+     "form": "bike lane",
+     "img": "/visuals/vocab/city-problems/bike-lane.webp"
     },
     {
      "id": "pedestrian-zone",
@@ -739,7 +762,8 @@
      "ex": "The old town is now a pedestrian zone.",
      "emoji": "🚶",
      "group": "Solutions",
-     "form": "pedestrian zone"
+     "form": "pedestrian zone",
+     "img": "/visuals/vocab/city-problems/pedestrian-zone.webp"
     },
     {
      "id": "recycling",
@@ -748,7 +772,8 @@
      "ex": "Recycling bins are now on every corner.",
      "emoji": "♻️",
      "group": "Solutions",
-     "form": "Recycling"
+     "form": "Recycling",
+     "img": "/visuals/vocab/city-problems/recycling.webp"
     },
     {
      "id": "public-transport",
@@ -758,7 +783,8 @@
      "emoji": "🚇",
      "group": "Solutions",
      "note": "US: public transportation.",
-     "form": "public transport"
+     "form": "public transport",
+     "img": "/visuals/vocab/city-problems/public-transport.webp"
     }
    ]
   }

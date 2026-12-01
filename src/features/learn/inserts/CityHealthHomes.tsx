@@ -3,6 +3,7 @@ import { Shuffle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Misc';
+import { VocabPic } from '@/components/ui/VocabPic';
 import { Segmented } from '@/components/ui/Segmented';
 import { QuestionSet } from '@/components/learning/QuestionSet';
 import { SpeakButton } from '@/components/learning/SpeakButton';
@@ -12,6 +13,9 @@ import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
 import { HEALTH_WORDS, HOMES, HOUSING_QUIZ, LEVEL_ES, MODAL_QUIZ, MODALS, PAIRS, PLACES, SYMPTOMS, cop, type Home } from './cityHealthHomes';
+
+/** Symptom noun in the data -> the word our illustration is filed under. */
+const SYMPTOM_ART: Record<string, string> = { nausea: 'nauseous', dizziness: 'dizzy', tiredness: 'tired' };
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -57,7 +61,9 @@ export function CityPlaces() {
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {PLACES.filter((p) => p.level === lvl).map((p) => (
             <button key={p.place} type="button" onClick={() => speak(`The ${p.place}. You go to the ${p.place} to ${p.what}.`)} className="bg-fill-2 rounded-[14px] p-3 text-left">
-              <div className="text-[26px] leading-none">{p.emoji}</div>
+              <div className="h-[72px] w-[72px]">
+                <VocabPic word={p.place} scope="city" emoji={p.emoji} size="md" className="rounded-[12px] p-0" />
+              </div>
               <div className="mt-1 text-[15px] font-bold capitalize">{p.place}</div>
               <div className="text-label-2 text-[12.5px]">to {p.what}</div>
             </button>
@@ -115,7 +121,9 @@ export function HealthAdvice() {
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {SYMPTOMS.map((x) => (
             <button key={x.en} type="button" onClick={() => speak(x.say)} className="bg-fill-2 rounded-[14px] p-3 text-left">
-              <div className="text-[26px] leading-none">{x.emoji}</div>
+              <div className="h-[84px] w-[84px]">
+                <VocabPic word={SYMPTOM_ART[x.en] ?? x.en} scope="health" emoji={x.emoji} size="md" className="p-0" />
+              </div>
               <div className="mt-1 text-[15px] font-bold capitalize">{x.en}</div>
               <div className="text-[13px] italic">{x.say}</div>
               <div className="text-label-2 text-[12px]">{x.es}</div>
@@ -165,7 +173,9 @@ export function HealthAdvice() {
         {s ? (
           <div className="mt-4">
             <button type="button" onClick={() => speak(s.say)} className="bg-fill-2 flex items-center gap-3 rounded-[16px] px-4 py-3 text-left">
-              <span className="text-[34px]">{s.emoji}</span>
+              <span className="h-[72px] w-[72px] shrink-0">
+                <VocabPic word={SYMPTOM_ART[s.en] ?? s.en} scope="health" emoji={s.emoji} size="md" className="p-0" />
+              </span>
               <span className="text-[18px] font-bold">“{s.say}”</span>
             </button>
             <div className="mt-3 grid gap-2">
