@@ -98,6 +98,10 @@ export interface WordItem {
   group?: string;
   groupLabel?: string;
   forms?: { past: string; part: string };
+  /** Irregular past/participle of the head verb of a phrasal verb (only used to find it in sentences). */
+  headForms?: string[];
+  /** Other words in the lesson with the same spelling but another meaning (never in the same match round or as distractors). */
+  twin?: boolean;
   /** Taxi: what a passenger says to ask for this place. */
   clues?: string[];
   /** True for words written in the lesson (`words`). */
@@ -135,7 +139,7 @@ export function rawNeeds(source: Ref['source']): (keyof RawSources)[] {
     case 'adjectives': return ['adjectives'];
     case 'adverbs': return ['adverbs'];
     case 'linking': return ['linking'];
-    case 'phrasal': return ['phrasal', 'phrasalExamples'];
+    case 'phrasal': return ['phrasal', 'phrasalExamples', 'verbLab', 'verbExtra'];
     case 'verbs': return ['verbLab', 'verbExamples', 'verbExtra', 'academic'];
     case 'fastmatch': return ['fastmatch'];
     case 'places': return ['places'];
@@ -192,13 +196,17 @@ export function sourceItems(source: Ref['source'], raw: RawSources): WordItem[] 
           })),
         ),
       );
-    case 'phrasal':
+    case 'phrasal': {
+      const heads = new Map<string, string[]>();
+      for (const v of [...(raw.verbLab?.verbs ?? []), ...(raw.verbExtra?.verbs ?? [])]) heads.set(norm(v.en), [v.past, v.part]);
       return unique(
         (raw.phrasal ?? []).map((p): WordItem => ({
+          headForms: heads.get(norm(p.pv).split(' ')[0]!),
           key: `phrasal:${norm(p.family)}:${norm(p.pv)}`, source, w: p.pv, es: p.es, pos: 'v', emoji: p.emoji,
           ex: p.ex ?? raw.phrasalExamples?.[`${p.pv}|${p.def}`]?.[0], level: p.level as Cefr, group: norm(p.family), groupLabel: p.family,
         })),
       );
+    }
     case 'verbs': {
       const row = (file: VerbFile, v: VerbRow, ex?: { base?: string; past?: string; part?: string }): WordItem => ({
         key: `verbs:${file}:${norm(v.en)}`, source, w: v.en, es: v.es, pos: 'v', emoji: v.emoji, art: v.en, scope: 'verbs',
@@ -293,6 +301,13 @@ export function resolveRef(ref: Ref, items: WordItem[]): { items: WordItem[]; un
   }
 }
 
+/** Same lemma and same meaning (phrasal verbs with another sense, e.g. make up / make up#2, are different). */
+export function sameMeaning(a: WordItem, b: WordItem): boolean {
+  if (a.key === b.key) return true;
+  if (norm(a.w) === norm(b.w) && norm(a.es) === norm(b.es)) return true;
+  return a.source !== 'phrasal' && b.source !== 'phrasal' && norm(a.w) === norm(b.w) && a.pos === b.pos;
+}
+
 /** A lesson's own words as items (key = the word id). */
 export function newWordItem(w: BankWord): WordItem {
   return { key: w.id, source: 'new', w: w.w, es: w.es, pos: w.pos, ex: w.ex, exEs: w.exEs, emoji: w.emoji, art: w.art ?? w.w, level: w.level, isNew: true };
@@ -309,6 +324,8 @@ export function resolveLesson(lesson: BankLesson, itemsOf: (s: Ref['source']) =>
   const unknown: string[] = [];
   const push = (it: WordItem) => {
     if (seen.has(it.key)) return;
+    // Same word with the same meaning from two sources: teach it once.
+    if (words.some((x) => sameMeaning(x, it))) return;
     seen.add(it.key);
     words.push(it);
   };
@@ -318,6 +335,8 @@ export function resolveLesson(lesson: BankLesson, itemsOf: (s: Ref['source']) =>
     r.items.forEach((i) => push({ ...i }));
   }
   (lesson.words ?? []).forEach((w) => push(newWordItem(w)));
+  // Same spelling, different meaning (make up / make up#2): flag both so the player keeps them apart.
+  for (const a of words) if (words.some((b) => b !== a && norm(b.w) === norm(a.w))) a.twin = true;
   const extra = new Map((lesson.examples ?? []).map((e) => [e.key, e]));
   for (const w of words) {
     const e = extra.get(w.key);
@@ -331,18 +350,73 @@ export function resolveLesson(lesson: BankLesson, itemsOf: (s: Ref['source']) =>
   return { words, unknown };
 }
 
-/** Does `ex` contain the lemma or an inflected form? Returns the matched text, or undefined. */
-export function findInSentence(ex: string, w: string): string | undefined {
-  const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const clean = w.replace(/\s*\(.*?\)\s*/g, ' ').replace(/^(an?|the|to)\s+/i, '').trim();
-  const direct = new RegExp(`(?<![\\p{L}'])${esc(clean)}(?![\\p{L}])`, 'iu').exec(ex);
+/** Irregular past / participle forms to accept for the head verb of a word (phrasal verbs, verbs). */
+export const formsOf = (it: WordItem): string[] => it.headForms ?? (it.forms ? [it.forms.past, it.forms.part] : []);
+/** `findInSentence` for an item: uses its irregular forms. */
+export const findWordIn = (ex: string, it: WordItem) => findInSentence(ex, it.w, formsOf(it));
+
+const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const cleanPart = (w: string) => w.replace(/\s*\(.*?\)\s*/g, ' ').replace(/^(an?|the|to)\s+/i, '').trim();
+
+/** One token as a regex source: inflected endings, y -> ies, and the irregular forms for the head verb. */
+function tokenRe(t: string, head: boolean, forms: string[]): string {
+  const alt: string[] = [];
+  if (t.length >= 5 && /y$/i.test(t)) alt.push(`${escRe(t.slice(0, -1))}(?:y|ie|i)\\p{L}*`);
+  else if (t.length >= 5) alt.push(`${escRe(t.slice(0, t.length - (/[ed]$/i.test(t) ? 2 : 1)))}\\p{L}*`);
+  else if (t.length === 4) alt.push(`${escRe(/y$/i.test(t) ? t.slice(0, 3) : t.slice(0, 3))}\\p{L}*`);
+  else if (/y$/i.test(t) && t.length === 3) alt.push(`${escRe(t.slice(0, 2))}(?:y|ie|i)\\p{L}*`);
+  else alt.push(`${escRe(t)}\\p{L}*`);
+  if (/ie$/i.test(t)) alt.push(`${escRe(t.slice(0, -2))}y\\p{L}*`);
+  if (head) for (const f of forms) for (const x of f.split('/')) if (x.trim()) alt.push(escRe(x.trim()));
+  return `(?:${alt.join('|')})`;
+}
+
+function matchPart(ex: string, part: string, forms: string[]): string | undefined {
+  const direct = new RegExp(`(?<![\\p{L}'])${escRe(part)}(?![\\p{L}])`, 'iu').exec(ex);
   if (direct) return direct[0];
-  const tokens = clean.split(/\s+/).filter(Boolean);
-  const stem = (t: string) => (t.length >= 5 ? t.slice(0, t.length - (/[eyd]$/i.test(t) ? 2 : 1)) : t.length === 4 ? t.slice(0, 3) : t);
-  const inflected = tokens.map((t, k) => (k === 0 || tokens.length === 1 ? `${esc(stem(t))}\\p{L}*` : `\\p{L}*${esc(t)}`));
-  const loose = new RegExp(`(?<![\\p{L}'])${inflected.join("(?:\\s+\\p{L}+){0,2}?\\s+")}(?![\\p{L}])`, 'iu').exec(ex);
-  return loose?.[0];
+  const tokens = part.split(/\s+/).filter(Boolean);
+  const re = tokens.map((t, k) => (k === 0 ? tokenRe(t, true, forms) : `\\p{L}*${escRe(t)}`)).join('(?:\\s+\\p{L}+){0,2}?\\s+');
+  return new RegExp(`(?<![\\p{L}'])${re}(?![\\p{L}])`, 'iu').exec(ex)?.[0];
+}
+
+/**
+ * Does `ex` contain the word, an inflected form or an irregular form of its head verb (`forms`)?
+ * Handles "a / b" variants and discontinuous words written with "…" (all parts must appear).
+ * Returns the matched text of the first part, or undefined.
+ */
+export function findInSentence(ex: string, w: string, forms: string[] = []): string | undefined {
+  for (const alt of w.split('/')) {
+    const parts = alt.split(/…|\.\.\./).map(cleanPart).filter(Boolean);
+    if (!parts.length) continue;
+    let first: string | undefined;
+    let ok = true;
+    for (const [k, p] of parts.entries()) {
+      const m = matchPart(ex, p, k === 0 ? forms : []);
+      if (!m) { ok = false; break; }
+      if (k === 0) first = m;
+    }
+    if (ok) return first;
+  }
+  return undefined;
 }
 
 /** Lemma used to spot the same word taught from two sources (clean/adjective vs fast match...). */
 export const lemmaOf = (it: WordItem) => `${it.pos === 'v' ? 'v' : it.pos === 'adj' ? 'a' : 'o'}:${norm(it.w).replace(/^to /, '')}`;
+
+/**
+ * All lessons of one level file, in `order`: a word (same lemma, same meaning) that an earlier lesson of the
+ * level already teaches is dropped from the later one. `words.length` is the effective size.
+ */
+export function resolveLevel(lessons: BankLesson[], itemsOf: (s: Ref['source']) => WordItem[]): Map<string, { words: WordItem[]; dropped: WordItem[]; unknown: string[] }> {
+  const out = new Map<string, { words: WordItem[]; dropped: WordItem[]; unknown: string[] }>();
+  const seen: WordItem[] = [];
+  for (const l of [...lessons].sort((a, b) => a.order - b.order)) {
+    const r = resolveLesson(l, itemsOf);
+    const words: WordItem[] = [];
+    const dropped: WordItem[] = [];
+    for (const w of r.words) (seen.some((x) => sameMeaning(x, w)) ? dropped : words).push(w);
+    seen.push(...words);
+    out.set(l.id, { words, dropped, unknown: r.unknown });
+  }
+  return out;
+}

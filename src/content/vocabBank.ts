@@ -12,7 +12,7 @@ import { loadAdjectives, loadAdverbs, loadLinking } from './library';
 import { loadAcademicVerbs, loadPhrasalExamples, loadPhrasalVerbs } from './levels';
 import { loadVisualTopics } from './vocabVisual';
 import {
-  BANK_LEVELS, cefrFromSlug, levelSlug, rawNeeds, resolveLesson, sourceItems,
+  BANK_LEVELS, cefrFromSlug, levelSlug, rawNeeds, resolveLevel, sourceItems,
   type BankFile, type BankLesson, type Cefr, type Ref, type RawSources, type WordItem,
 } from './vocabBankCore';
 
@@ -101,9 +101,21 @@ export function loadSource(source: Ref['source']): Promise<WordItem[]> {
   });
 }
 
-/** The concrete words of a lesson (sources are loaded lazily, only those its refs use). */
+/**
+ * The concrete words of every lesson of a level (sources loaded lazily, only those the level's refs use).
+ * Words an earlier lesson of the level already teaches are dropped from later ones: `words.length` is the effective size.
+ */
+export function resolveBankLevel(c: Cefr): Promise<Map<string, { words: WordItem[]; dropped: WordItem[]; unknown: string[] }>> {
+  return once(`bank-level:${c}`, async () => {
+    const lessons = await loadBankLessons(c);
+    const sources = [...new Set(lessons.flatMap((l) => l.refs.map((r) => r.source)))];
+    const loaded = new Map(await Promise.all(sources.map(async (s) => [s, await loadSource(s)] as const)));
+    return resolveLevel(lessons, (s) => loaded.get(s) ?? []);
+  });
+}
+
+/** The concrete words of one lesson (after dropping what earlier lessons of the level teach). */
 export async function resolveBankLesson(lesson: BankLesson): Promise<{ words: WordItem[]; unknown: string[] }> {
-  const sources = [...new Set(lesson.refs.map((r) => r.source))];
-  const loaded = new Map(await Promise.all(sources.map(async (s) => [s, await loadSource(s)] as const)));
-  return resolveLesson(lesson, (s) => loaded.get(s) ?? []);
+  const r = (await resolveBankLevel(lesson.cefr)).get(lesson.id);
+  return { words: r?.words ?? [], unknown: r?.unknown ?? [] };
 }

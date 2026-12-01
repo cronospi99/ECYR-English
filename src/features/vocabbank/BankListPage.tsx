@@ -7,7 +7,7 @@ import { PageLoader, EmptyState } from '@/components/ui/Misc';
 import { ProgressBar } from '@/components/ui/Progress';
 import { Card } from '@/components/ui/Card';
 import { useAsync } from '@/hooks/useAsync';
-import { cefrFromSlug, loadBankLessons, type BankLesson, type Cefr } from '@/content/vocabBank';
+import { cefrFromSlug, loadBankLessons, resolveBankLevel, type BankLesson, type Cefr } from '@/content/vocabBank';
 import { loadLevel, loadPreA1 } from '@/content/levels';
 import type { CefrLevel } from '@/content/types';
 import { useProgress } from '@/store/progress';
@@ -23,7 +23,7 @@ export default function BankListPage() {
   const { level = '' } = useParams();
   const cefr = cefrFromSlug(level);
   const { data, loading } = useAsync(
-    async () => (cefr ? { lessons: await loadBankLessons(cefr), titles: await loadUnitTitles(cefr) } : null),
+    async () => (cefr ? { lessons: await loadBankLessons(cefr), titles: await loadUnitTitles(cefr), sizes: await resolveBankLevel(cefr) } : null),
     [cefr],
   );
   const bank = useProgress((s) => s.bank ?? {});
@@ -71,7 +71,7 @@ export default function BankListPage() {
                         to={lessonPath(l)}
                         leading={<span className="flex h-9 w-9 items-center justify-center text-[22px]" aria-hidden>{themeEmoji(l)}</span>}
                         title={l.title.en}
-                        subtitle={`${l.title.es} · ${l.size} words`}
+                        subtitle={`${l.title.es} · ${data.sizes.get(l.id)?.words.length ?? l.size} words`}
                         trailing={ok ? <CheckCircle2 size={20} className="text-ink-green" aria-label="Done" /> : bank[l.id] ? <span className="text-[13px]">{bank[l.id]!.score}%</span> : undefined}
                       />
                     );

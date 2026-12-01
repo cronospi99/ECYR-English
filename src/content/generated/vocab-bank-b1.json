@@ -1,555 +1,4686 @@
 {
- "level": "B1",
- "version": 1,
- "lessons": [
-  {"id":"b1-vb-01","order":1,"cefr":"B1","title":{"en":"Personality","es":"Personalidad"},"theme":"personality","unit":{"level":"B1","n":5},
-   "refs":[{"source":"adjectives","category":"personality","level":"B1","limit":22,"offset":0}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":22},
-  {"id":"b1-vb-02","order":2,"cefr":"B1","title":{"en":"Feelings and character","es":"Sentimientos y carácter"},"theme":"feelings","unit":{"level":"B1","n":11},
-   "refs":[{"source":"adjectives","category":"feelings","level":"B1"},{"source":"adjectives","category":"personality","level":"B1","offset":22}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":28},
-  {"id":"b1-vb-03","order":3,"cefr":"B1","title":{"en":"-ed and -ing adjectives","es":"Adjetivos en -ed y -ing"},"theme":"ed-ing","unit":{"level":"B1","n":11},
-   "refs":[{"source":"adjectives","category":"ed-ing","level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":21},
-  {"id":"b1-vb-04","order":4,"cefr":"B1","title":{"en":"Appearance, size and shape","es":"Aspecto, tamaño y forma"},"theme":"appearance","unit":{"level":"B1","n":5},
-   "refs":[{"source":"adjectives","category":["appearance","size-shape"],"level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":28},
-  {"id":"b1-vb-05","order":5,"cefr":"B1","title":{"en":"Colour, pattern and materials","es":"Color, estampado y materiales"},"theme":"colour-materials","unit":{"level":"B1","n":2},
-   "refs":[{"source":"adjectives","category":["colour-pattern","materials"],"level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":23},
-  {"id":"b1-vb-06","order":6,"cefr":"B1","title":{"en":"Age and condition","es":"Edad y estado"},"theme":"age-condition","unit":{"level":"B1","n":6},
-   "refs":[{"source":"adjectives","category":"age-condition","level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":16},
-  {"id":"b1-vb-07","order":7,"cefr":"B1","title":{"en":"Opinion and extreme adjectives","es":"Opinión y adjetivos extremos"},"theme":"opinion-extreme","unit":{"level":"B1","n":8},
-   "refs":[{"source":"adjectives","category":["opinion","extreme"],"level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":26},
-  {"id":"b1-vb-08","order":8,"cefr":"B1","title":{"en":"Food, taste, sound and touch","es":"Comida, sabor, sonido y tacto"},"theme":"food-taste-touch","unit":{"level":"B1","n":9},
-   "refs":[{"source":"adjectives","category":"food-taste","level":"B1"},{"source":"adjectives","category":"sound","level":"B1"},{"source":"adjectives","category":"texture-touch","level":"B1","limit":11,"offset":0}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":30},
-  {"id":"b1-vb-09","order":9,"cefr":"B1","title":{"en":"Weather, places and cities","es":"Clima, lugares y ciudades"},"theme":"weather-places","unit":{"level":"B1","n":10},
-   "refs":[{"source":"adjectives","category":["weather","places-cities"],"level":"B1"},{"source":"adjectives","category":"texture-touch","level":"B1","offset":11}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":18},
-  {"id":"b1-vb-10","order":10,"cefr":"B1","title":{"en":"Work and skills","es":"Trabajo y habilidades"},"theme":"work-skills","unit":{"level":"B1","n":14},
-   "refs":[{"source":"adjectives","category":"work-skills","level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":17},
-  {"id":"b1-vb-11","order":11,"cefr":"B1","title":{"en":"Quantity and time","es":"Cantidad y tiempo"},"theme":"quantity-time","unit":{"level":"B1","n":15},
-   "refs":[{"source":"adjectives","category":"quantity-time","level":"B1"}],
-   "activities":["listen","match","gap","sort","speak","quiz"],"size":14},
-
-  {"id":"b1-vb-12","order":12,"cefr":"B1","title":{"en":"Adverbs of manner and focus","es":"Adverbios de modo y enfoque"},"theme":"adverbs-manner","unit":{"level":"B1","n":8},
-   "refs":[{"source":"adverbs","type":["manner","focusing"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":23},
-  {"id":"b1-vb-13","order":13,"cefr":"B1","title":{"en":"Adverbs of frequency and time","es":"Adverbios de frecuencia y tiempo"},"theme":"adverbs-time","unit":{"level":"B1","n":4},
-   "refs":[{"source":"adverbs","type":["frequency","time"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":22},
-  {"id":"b1-vb-14","order":14,"cefr":"B1","title":{"en":"Adverbs of degree, place and linking","es":"Adverbios de grado, lugar y enlace"},"theme":"adverbs-degree","unit":{"level":"B1","n":2},
-   "refs":[{"source":"adverbs","type":["degree","place","conjunctive"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":27},
-  {"id":"b1-vb-15","order":15,"cefr":"B1","title":{"en":"Certainty and comment adverbs","es":"Adverbios de certeza y comentario"},"theme":"adverbs-certainty","unit":{"level":"B1","n":15},
-   "refs":[{"source":"adverbs","type":["certainty","comment"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":18},
-
-  {"id":"b1-vb-16","order":16,"cefr":"B1","title":{"en":"Linking: addition, comparison, emphasis","es":"Conectores: adición, comparación, énfasis"},"theme":"linking-addition","unit":{"level":"B1","n":14},
-   "refs":[{"source":"linking","category":["addition","compare","emphasis"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":20},
-  {"id":"b1-vb-17","order":17,"cefr":"B1","title":{"en":"Linking: contrast, clarification, choice","es":"Conectores: contraste, aclaración, elección"},"theme":"linking-contrast","unit":{"level":"B1","n":5},
-   "refs":[{"source":"linking","category":["contrast","clarification","restatement","choice"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":22},
-  {"id":"b1-vb-18","order":18,"cefr":"B1","title":{"en":"Linking: reason, result, condition","es":"Conectores: causa, resultado, condición"},"theme":"linking-reason","unit":{"level":"B1","n":12},
-   "refs":[{"source":"linking","category":["reason","result","condition"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":20},
-  {"id":"b1-vb-19","order":19,"cefr":"B1","title":{"en":"Linking: sequence, time, example, conclusion","es":"Conectores: secuencia, tiempo, ejemplo, conclusión"},"theme":"linking-sequence","unit":{"level":"B1","n":4},
-   "refs":[{"source":"linking","category":["sequence","time","example","conclusion"],"level":"B1"}],
-   "activities":["listen","match","gap","speak","quiz"],"size":21},
-
-  {"id":"b1-vb-20","order":20,"cefr":"B1","title":{"en":"Verbs: communication","es":"Verbos: comunicación"},"theme":"verbs-communication","unit":{"level":"B1","n":3},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["apologize","communicate","congratulate","disagree","argue","mention","suggest","recommend","persuade","warn","interrupt","translate","express"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["complain","announce","inform","advise","remind","whisper","scream","pronounce","joke","interview","contact"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":24},
-  {"id":"b1-vb-21","order":21,"cefr":"B1","title":{"en":"Verbs: thinking and opinion","es":"Verbos: pensamiento y opinión"},"theme":"verbs-thinking","unit":{"level":"B1","n":2},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["consider","expect","belong","realize","recognize","misunderstand","fear"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["admire","mind","matter","pretend","respect","trust","seem","care","interest","depend"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":17},
-  {"id":"b1-vb-22","order":22,"cefr":"B1","title":{"en":"Verbs: movement and change","es":"Verbos: movimiento y cambio"},"theme":"verbs-movement","unit":{"level":"B1","n":10},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["dive","wander","rise","raise","drop","swing","sink","increase","reduce","double"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["appear","disappear","escape","roll","step","land","melt","jog","chase","nod"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":20},
-  {"id":"b1-vb-23","order":23,"cefr":"B1","title":{"en":"Verbs: work and business","es":"Verbos: trabajo y negocios"},"theme":"verbs-work","unit":{"level":"B1","n":9},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["manage","produce","serve","perform","apply","develop","compete","participate","organise","design","report","project","lead"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["arrange","attend","present","provide","achieve","act","succeed","score","vote"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":22},
-  {"id":"b1-vb-24","order":24,"cefr":"B1","title":{"en":"Verbs: technology and machines","es":"Verbos: tecnología y máquinas"},"theme":"verbs-technology","unit":{"level":"B1","n":6},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["install","upload","update","connect","search","fix","control","model"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["click","browse","delete","post","press","text","store","repair","invent","vacuum","iron"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":19},
-  {"id":"b1-vb-25","order":25,"cefr":"B1","title":{"en":"Verbs: money and trade","es":"Verbos: dinero y comercio"},"theme":"verbs-money","unit":{"level":"B1","n":12},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["rent","charge","waste","own","deal","list","advertise"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["afford","owe","exchange","place","hire"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-  {"id":"b1-vb-26","order":26,"cefr":"B1","title":{"en":"Verbs: law and rules","es":"Verbos: ley y normas"},"theme":"verbs-rules","unit":{"level":"B1","n":15},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["allow","prevent","protect","behave","confirm","cause","refuse","cancel","accept"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["avoid","ignore","include"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-  {"id":"b1-vb-27","order":27,"cefr":"B1","title":{"en":"Verbs: health and body","es":"Verbos: salud y cuerpo"},"theme":"verbs-health","unit":{"level":"B1","n":13},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["breathe","cough","bite","bend","feed","clap","freeze","weigh"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["ache","calm","sunbathe","whistle","snack"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":13},
-  {"id":"b1-vb-28","order":28,"cefr":"B1","title":{"en":"Verbs: emotions and relationships","es":"Verbos: emociones y relaciones"},"theme":"verbs-emotions","unit":{"level":"B1","n":11},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["forgive","hug","upset","excite","attract","date","support"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["babysit","wave","encourage","please","suit","face"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":13},
-  {"id":"b1-vb-29","order":29,"cefr":"B1","title":{"en":"Verbs: making and creating","es":"Verbos: hacer y crear"},"theme":"verbs-making","unit":{"level":"B1","n":14},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["decorate","fold","tie","gather","pair"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["create","fry","boil","peel","pour","heat","cool"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-  {"id":"b1-vb-30","order":30,"cefr":"B1","title":{"en":"Verbs: travel and transport","es":"Verbos: viajes y transporte"},"theme":"verbs-travel","unit":{"level":"B1","n":8},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["sightsee","queue","explore","experience"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["camp","hike","sail","tour","unpack","skateboard","snowboard","guide","hunt"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":13},
-  {"id":"b1-vb-31","order":31,"cefr":"B1","title":{"en":"Verbs: environment and nature","es":"Verbos: medio ambiente y naturaleza"},"theme":"verbs-nature","unit":{"level":"B1","n":7},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["blow","dig","hang","shine","exist","last","remain","remove","replace"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["pollute","recycle","bark"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-  {"id":"b1-vb-32","order":32,"cefr":"B1","title":{"en":"Verbs: learning and study","es":"Verbos: aprendizaje y estudio"},"theme":"verbs-learning","unit":{"level":"B1","n":4},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["solve","note","separate","prove","predict","measure","compare"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["clear","divide","concentrate","notice","wonder","confuse"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":13},
-  {"id":"b1-vb-33","order":33,"cefr":"B1","title":{"en":"Verbs: conflict and problems","es":"Verbos: conflicto y problemas"},"theme":"verbs-conflict","unit":{"level":"B1","n":16},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["beat","lie","result","shoot","tear"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["delay","attack","cheat","destroy","damage","crash","fail"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-  {"id":"b1-vb-34","order":34,"cefr":"B1","title":{"en":"Verbs: everyday actions","es":"Verbos: acciones cotidianas"},"theme":"verbs-everyday","unit":{"level":"B1","n":1},
-   "refs":[{"source":"verbs","file":"verb-lab","keys":["set","stick","empty","knock","point"]},
-           {"source":"verbs","file":"verb-lab-extra","keys":["fit","hand","lift","pick","tidy","cover","mark"]}],
-   "activities":["listen","match","forms","gap","quiz"],"size":12},
-
-  {"id":"b1-vb-35","order":35,"cefr":"B1","title":{"en":"Phrasal verbs: get and go","es":"Phrasal verbs: get y go"},"theme":"phrasal-get-go","unit":{"level":"B1","n":1},
-   "refs":[{"source":"phrasal","level":"B1","family":["GET","GO"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":27},
-  {"id":"b1-vb-36","order":36,"cefr":"B1","title":{"en":"Phrasal verbs: take, put, pick and more","es":"Phrasal verbs: take, put, pick y más"},"theme":"phrasal-take-put","unit":{"level":"B1","n":2},
-   "refs":[{"source":"phrasal","level":"B1","family":["TAKE","PUT","PICK","CATCH","CUT","HOLD","TUCK","TOP","FIT"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":29},
-  {"id":"b1-vb-37","order":37,"cefr":"B1","title":{"en":"Phrasal verbs: look, turn, check and more","es":"Phrasal verbs: look, turn, check y más"},"theme":"phrasal-look-turn","unit":{"level":"B1","n":3},
-   "refs":[{"source":"phrasal","level":"B1","family":["LOOK","TURN","WATCH","SEE","CHECK","FIND","FIGURE","SHOW","POINT","THINK","COUNT","SORT","MARK","SUM","JOT"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":30},
-  {"id":"b1-vb-38","order":38,"cefr":"B1","title":{"en":"Phrasal verbs: give, set, pass and more","es":"Phrasal verbs: give, set, pass y más"},"theme":"phrasal-give-set","unit":{"level":"B1","n":5},
-   "refs":[{"source":"phrasal","level":"B1","family":["GIVE","SET","HAND","SEND","PASS","DROP","SELL","ORDER","BOOK","SHOP","STOCK","DEAL"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":26},
-  {"id":"b1-vb-39","order":39,"cefr":"B1","title":{"en":"Phrasal verbs: come, break, fall and more","es":"Phrasal verbs: come, break, fall y más"},"theme":"phrasal-come-break","unit":{"level":"B1","n":6},
-   "refs":[{"source":"phrasal","level":"B1","family":["COME","BREAK","FALL","BLOW","BURN","DIE","TEAR","BUMP","SLIP","BEAT","RIP"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":30},
-  {"id":"b1-vb-40","order":40,"cefr":"B1","title":{"en":"Phrasal verbs: make, bring, keep and more","es":"Phrasal verbs: make, bring, keep y más"},"theme":"phrasal-make-bring","unit":{"level":"B1","n":9},
-   "refs":[{"source":"phrasal","level":"B1","family":["MAKE","BRING","KEEP","STAY","BUILD","MIX","ADD","COVER","WRAP","PLAN","FOLLOW","BOIL","POUR","FRESHEN","BUNDLE"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":30},
-  {"id":"b1-vb-41","order":41,"cefr":"B1","title":{"en":"Phrasal verbs: work, carry, run and more","es":"Phrasal verbs: work, carry, run y más"},"theme":"phrasal-work-run","unit":{"level":"B1","n":11},
-   "refs":[{"source":"phrasal","level":"B1","family":["WORK","CARRY","RUN","PULL","PUSH","THROW","MOVE","STEP","RUSH","ROLL","KICK","ROUND"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":30},
-  {"id":"b1-vb-42","order":42,"cefr":"B1","title":{"en":"Phrasal verbs: people and relationships","es":"Phrasal verbs: personas y relaciones"},"theme":"phrasal-people","unit":{"level":"B1","n":12},
-   "refs":[{"source":"phrasal","level":"B1","family":["TALK","CALL","ASK","TELL","SPEAK","LET","LEAVE","SETTLE","CHEER","SPLIT","FOOL","CHEAT","BOSS","LIE","STAND","DINE"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":27},
-  {"id":"b1-vb-43","order":43,"cefr":"B1","title":{"en":"Phrasal verbs: technology, travel and daily life","es":"Phrasal verbs: tecnología, viajes y vida diaria"},"theme":"phrasal-tech-travel","unit":{"level":"B1","n":14},
-   "refs":[{"source":"phrasal","level":"B1","family":["PLUG","SWITCH","TYPE","BOOT","TUNE","LOCK","SHUT","SIGN","WRITE","CROSS","RIDE","WEAR","DRESS","CLOSE","CLEAR","CLEAN","BACK","WAIT","SIT","READ","LIGHT","PLAY"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":28},
-  {"id":"b1-vb-44","order":44,"cefr":"B1","title":{"en":"Phrasal verbs: informal and spoken","es":"Phrasal verbs: informales y hablados"},"theme":"phrasal-informal","unit":{"level":"B1","n":16},
-   "refs":[{"source":"phrasal","level":"B1","family":["KNOCK","GROW","COOL","END","HANG","STICK","DIG","FREAK","MESS","POP","CHILL","DOZE","LEVEL"]}],
-   "activities":["listen","match","gap","speak","quiz"],"size":23},
-
-  {"id":"b1-vb-45","order":45,"cefr":"B1","title":{"en":"Services and institutions","es":"Servicios e instituciones"},"theme":"services-institutions","unit":{"level":"B1","n":3},
-   "refs":[{"source":"places","types":["a courthouse","a city hall","a recycling center","a customs office","a travel agency","a tourist office","an observatory","a planetarium","a science lab","a radio station","a courier office","a copy shop","a laundromat","an optician","a health centre","a language school","a ferry dock","a hostel","a car rental","an office tower"]}],
-   "examples":[
-    {"key":"places:taxi:courthouse","es":"juzgado","ex":"The judge is working at the courthouse today."},
-    {"key":"places:taxi:city hall","es":"ayuntamiento","ex":"You can get a new ID card at the city hall."},
-    {"key":"places:taxi:recycling center","es":"centro de reciclaje","ex":"We take old bottles to the recycling center every month."},
-    {"key":"places:taxi:customs office","es":"oficina de aduanas","ex":"The package is waiting for you at the customs office."},
-    {"key":"places:taxi:travel agency","es":"agencia de viajes","ex":"We booked our holiday at a travel agency."},
-    {"key":"places:taxi:tourist office","es":"oficina de turismo","ex":"The tourist office gave us a free map of the town."},
-    {"key":"places:taxi:observatory","es":"observatorio","ex":"From the observatory you can see the stars very clearly."},
-    {"key":"places:taxi:planetarium","es":"planetario","ex":"Our class visited the planetarium to learn about the planets."},
-    {"key":"places:taxi:science lab","es":"laboratorio de ciencias","ex":"The students wear safety glasses in the science lab."},
-    {"key":"places:taxi:radio station","es":"emisora de radio","ex":"She reads the news at the local radio station."},
-    {"key":"places:taxi:courier office","es":"oficina de mensajería","ex":"I sent the documents from the courier office this morning."},
-    {"key":"places:taxi:copy shop","es":"copistería","ex":"Can you print twenty pages at the copy shop?"},
-    {"key":"places:taxi:laundromat","es":"lavandería automática","ex":"He washes his clothes at the laundromat on Sundays."},
-    {"key":"places:taxi:optician","es":"óptica","ex":"I need new glasses, so I have an appointment at the optician."},
-    {"key":"places:taxi:health centre","es":"centro de salud","ex":"My grandmother goes to the health centre for her check-ups."},
-    {"key":"places:taxi:language school","es":"academia de idiomas","ex":"She studies German at a language school after work."},
-    {"key":"places:taxi:ferry dock","es":"muelle del ferri","ex":"The ferry dock is full of people on summer weekends."},
-    {"key":"places:taxi:hostel","es":"albergue","ex":"We stayed in a cheap hostel near the station."},
-    {"key":"places:taxi:car rental","es":"alquiler de coches","ex":"We picked up a small car at the car rental near the airport."},
-    {"key":"places:taxi:office tower","es":"torre de oficinas","ex":"Her company is on the top floor of the tallest office tower."}
-   ],
-   "activities":["cards","listen","match","gap","speak","quiz"],"size":20},
-
-  {"id":"b1-vb-46","order":46,"cefr":"B1","title":{"en":"Media and news","es":"Medios y noticias"},"theme":"media-news","unit":{"level":"B1","n":15},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-46:headline","w":"headline","es":"titular","pos":"n","ex":"The headline said that the city will build a new park.","level":"B1"},
-    {"id":"b1-vb-46:journalist","w":"journalist","es":"periodista","pos":"n","ex":"The journalist asked the mayor three difficult questions.","level":"B1"},
-    {"id":"b1-vb-46:article","w":"article","es":"artículo","pos":"n","ex":"I read an interesting article about robots yesterday.","level":"B1"},
-    {"id":"b1-vb-46:documentary","w":"documentary","es":"documental","pos":"n","ex":"We watched a documentary about life in the ocean.","level":"B1"},
-    {"id":"b1-vb-46:reporter","w":"reporter","es":"reportero","pos":"n","ex":"A reporter was standing outside the school with a microphone.","level":"B1"},
-    {"id":"b1-vb-46:editor","w":"editor","es":"editor, redactor jefe","pos":"n","ex":"The editor decided to change the title of the story.","level":"B1"},
-    {"id":"b1-vb-46:channel","w":"channel","es":"canal de televisión","pos":"n","ex":"My brother always changes the channel during the break.","level":"B1"},
-    {"id":"b1-vb-46:episode","w":"episode","es":"episodio","pos":"n","ex":"I missed the last episode of my favourite series.","level":"B1"},
-    {"id":"b1-vb-46:audience","w":"audience","es":"público, audiencia","pos":"n","ex":"The audience clapped for a long time after the show.","level":"B1"},
-    {"id":"b1-vb-46:advertisement","w":"advertisement","es":"anuncio publicitario","pos":"n","ex":"This advertisement makes the product look very exciting.","level":"B1"},
-    {"id":"b1-vb-46:magazine","w":"magazine","es":"revista","pos":"n","ex":"She buys a fashion magazine every month.","level":"B1"},
-    {"id":"b1-vb-46:columnist","w":"columnist","es":"columnista","pos":"n","ex":"The columnist writes about food in the weekend paper.","level":"B1"},
-    {"id":"b1-vb-46:scandal","w":"scandal","es":"escándalo","pos":"n","ex":"The scandal made the minister lose his job.","level":"B1"},
-    {"id":"b1-vb-46:bulletin","w":"bulletin","es":"boletín de noticias","pos":"n","ex":"The news bulletin starts at six o'clock.","level":"B1"},
-    {"id":"b1-vb-46:subscriber","w":"subscriber","es":"suscriptor","pos":"n","ex":"He is a subscriber to an online science magazine.","level":"B1"},
-    {"id":"b1-vb-46:viewer","w":"viewer","es":"telespectador","pos":"n","ex":"Millions of viewers watched the final on television.","level":"B1"},
-    {"id":"b1-vb-46:tabloid","w":"tabloid","es":"periódico sensacionalista","pos":"n","ex":"The tabloid printed a photo of the singer on holiday.","level":"B1"},
-    {"id":"b1-vb-46:caption","w":"caption","es":"pie de foto","pos":"n","ex":"The caption under the photo gave the name of the village.","level":"B1"},
-    {"id":"b1-vb-46:front page","w":"front page","es":"portada","pos":"n","ex":"The accident was on the front page of every newspaper.","level":"B1"},
-    {"id":"b1-vb-46:newsletter","w":"newsletter","es":"boletín informativo","pos":"n","ex":"Our school sends a newsletter to parents every month.","level":"B1"},
-    {"id":"b1-vb-46:newsreader","w":"newsreader","es":"presentador de noticias","pos":"n","ex":"The newsreader looked serious when she read the story.","level":"B1"},
-    {"id":"b1-vb-46:celebrity","w":"celebrity","es":"famoso, celebridad","pos":"n","ex":"The celebrity arrived in a black car and waved to the fans.","level":"B1"},
-    {"id":"b1-vb-46:paparazzi","w":"paparazzi","es":"paparazzi","pos":"n","ex":"The paparazzi followed the actor everywhere he went.","level":"B1"},
-    {"id":"b1-vb-46:censorship","w":"censorship","es":"censura","pos":"n","ex":"Many people are against censorship on the internet.","level":"B1"},
-    {"id":"b1-vb-46:press conference","w":"press conference","es":"rueda de prensa","pos":"n","ex":"The coach answered questions at the press conference.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-47","order":47,"cefr":"B1","title":{"en":"Environment and pollution","es":"Medio ambiente y contaminación"},"theme":"environment-pollution","unit":{"level":"B1","n":7},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-47:landfill","w":"landfill","es":"vertedero","pos":"n","ex":"Most of our rubbish ends up in a landfill outside the city.","level":"B1"},
-    {"id":"b1-vb-47:emissions","w":"emissions","es":"emisiones","pos":"n","ex":"Cars produce emissions that harm the air.","level":"B1"},
-    {"id":"b1-vb-47:climate change","w":"climate change","es":"cambio climático","pos":"n","ex":"Climate change is making summers hotter.","level":"B1"},
-    {"id":"b1-vb-47:solar panel","w":"solar panel","es":"panel solar","pos":"n","ex":"They put a solar panel on the roof of the school.","level":"B1"},
-    {"id":"b1-vb-47:wind farm","w":"wind farm","es":"parque eólico","pos":"n","ex":"There is a big wind farm near the coast.","level":"B1"},
-    {"id":"b1-vb-47:wind turbine","w":"wind turbine","es":"aerogenerador","pos":"n","ex":"Each wind turbine can give power to hundreds of homes.","level":"B1"},
-    {"id":"b1-vb-47:rubbish","w":"rubbish","es":"basura","pos":"n","ex":"Please put your rubbish in the bin.","level":"B1"},
-    {"id":"b1-vb-47:oil spill","w":"oil spill","es":"derrame de petróleo","pos":"n","ex":"The oil spill killed thousands of sea birds.","level":"B1"},
-    {"id":"b1-vb-47:endangered species","w":"endangered species","es":"especie en peligro","pos":"n","ex":"The panda is an endangered species.","level":"B1"},
-    {"id":"b1-vb-47:ozone layer","w":"ozone layer","es":"capa de ozono","pos":"n","ex":"The ozone layer protects us from the sun's rays.","level":"B1"},
-    {"id":"b1-vb-47:exhaust fumes","w":"exhaust fumes","es":"gases de escape","pos":"n","ex":"Exhaust fumes make it hard to breathe on busy roads.","level":"B1"},
-    {"id":"b1-vb-47:smog","w":"smog","es":"smog, niebla contaminante","pos":"n","ex":"Thick smog covered the city this morning.","level":"B1"},
-    {"id":"b1-vb-47:sewage","w":"sewage","es":"aguas residuales","pos":"n","ex":"Sewage must be cleaned before it goes into the river.","level":"B1"},
-    {"id":"b1-vb-47:wildlife","w":"wildlife","es":"fauna y flora silvestres","pos":"n","ex":"The park is a safe place for local wildlife.","level":"B1"},
-    {"id":"b1-vb-47:nature reserve","w":"nature reserve","es":"reserva natural","pos":"n","ex":"We walked through a nature reserve and saw some deer.","level":"B1"},
-    {"id":"b1-vb-47:compost","w":"compost","es":"abono orgánico, compost","pos":"n","ex":"We put fruit skins and leaves in the compost.","level":"B1"},
-    {"id":"b1-vb-47:bottle bank","w":"bottle bank","es":"contenedor de vidrio","pos":"n","ex":"Glass bottles go in the bottle bank.","level":"B1"},
-    {"id":"b1-vb-47:single-use plastic","w":"single-use plastic","es":"plástico de un solo uso","pos":"n","ex":"Many shops now ban single-use plastic.","level":"B1"},
-    {"id":"b1-vb-47:pesticide","w":"pesticide","es":"pesticida","pos":"n","ex":"Farmers use less pesticide on organic vegetables.","level":"B1"},
-    {"id":"b1-vb-47:extinction","w":"extinction","es":"extinción","pos":"n","ex":"Many animals are close to extinction because of hunting.","level":"B1"},
-    {"id":"b1-vb-47:natural resources","w":"natural resources","es":"recursos naturales","pos":"n","ex":"Water and wood are important natural resources.","level":"B1"},
-    {"id":"b1-vb-47:reusable bag","w":"reusable bag","es":"bolsa reutilizable","pos":"n","ex":"I always take a reusable bag to the supermarket.","level":"B1"},
-    {"id":"b1-vb-47:recycling bin","w":"recycling bin","es":"contenedor de reciclaje","pos":"n","ex":"The yellow recycling bin is for plastic and cans.","level":"B1"},
-    {"id":"b1-vb-47:toxic waste","w":"toxic waste","es":"residuos tóxicos","pos":"n","ex":"The factory dumped toxic waste in the lake.","level":"B1"},
-    {"id":"b1-vb-47:food chain","w":"food chain","es":"cadena alimentaria","pos":"n","ex":"Small fish are at the bottom of the food chain.","level":"B1"}
-   ],
-   "activities":["cards","listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-48","order":48,"cefr":"B1","title":{"en":"Crime and law","es":"Delito y ley"},"theme":"crime-law","unit":{"level":"B1","n":13},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-48:burglar","w":"burglar","es":"ladrón (de casas)","pos":"n","ex":"A burglar broke into the house while the family was away.","level":"B1"},
-    {"id":"b1-vb-48:burglary","w":"burglary","es":"robo con allanamiento","pos":"n","ex":"The burglary happened while everyone was on holiday.","level":"B1"},
-    {"id":"b1-vb-48:thief","w":"thief","es":"ladrón","pos":"n","ex":"The thief ran away with my bag.","level":"B1"},
-    {"id":"b1-vb-48:theft","w":"theft","es":"robo, hurto","pos":"n","ex":"The theft of the painting shocked the whole town.","level":"B1"},
-    {"id":"b1-vb-48:robbery","w":"robbery","es":"atraco","pos":"n","ex":"There was a robbery at the bank on Friday.","level":"B1"},
-    {"id":"b1-vb-48:shoplifting","w":"shoplifting","es":"hurto en tiendas","pos":"n","ex":"Shoplifting costs shops a lot of money every year.","level":"B1"},
-    {"id":"b1-vb-48:vandalism","w":"vandalism","es":"vandalismo","pos":"n","ex":"Vandalism in the park made the neighbours angry.","level":"B1"},
-    {"id":"b1-vb-48:fraud","w":"fraud","es":"fraude","pos":"n","ex":"He was sent to prison for tax fraud.","level":"B1"},
-    {"id":"b1-vb-48:fingerprint","w":"fingerprint","es":"huella dactilar","pos":"n","ex":"The police found a fingerprint on the window.","level":"B1"},
-    {"id":"b1-vb-48:victim","w":"victim","es":"víctima","pos":"n","ex":"The victim was not hurt, but she was very scared.","level":"B1"},
-    {"id":"b1-vb-48:jury","w":"jury","es":"jurado","pos":"n","ex":"The jury listened carefully to both sides.","level":"B1"},
-    {"id":"b1-vb-48:verdict","w":"verdict","es":"veredicto","pos":"n","ex":"The jury gave its verdict after two days.","level":"B1"},
-    {"id":"b1-vb-48:sentence","w":"sentence","es":"condena, sentencia","pos":"n","ex":"The judge gave him a sentence of five years.","level":"B1"},
-    {"id":"b1-vb-48:prison","w":"prison","es":"prisión, cárcel","pos":"n","ex":"The man spent three years in prison.","level":"B1"},
-    {"id":"b1-vb-48:prisoner","w":"prisoner","es":"preso, prisionero","pos":"n","ex":"The prisoner was allowed to call his family.","level":"B1"},
-    {"id":"b1-vb-48:lawyer","w":"lawyer","es":"abogado","pos":"n","ex":"Her lawyer said that she was not guilty.","level":"B1"},
-    {"id":"b1-vb-48:trial","w":"trial","es":"juicio","pos":"n","ex":"The trial will start next Monday.","level":"B1"},
-    {"id":"b1-vb-48:offence","w":"offence","es":"delito, infracción","pos":"n","ex":"Driving without a licence is a serious offence.","level":"B1"},
-    {"id":"b1-vb-48:criminal","w":"criminal","es":"criminal","pos":"n","ex":"The police caught the criminal near the station.","level":"B1"},
-    {"id":"b1-vb-48:weapon","w":"weapon","es":"arma","pos":"n","ex":"The police never found the weapon.","level":"B1"},
-    {"id":"b1-vb-48:mugging","w":"mugging","es":"atraco callejero","pos":"n","ex":"There was a mugging near the bus stop last night.","level":"B1"},
-    {"id":"b1-vb-48:security camera","w":"security camera","es":"cámara de seguridad","pos":"n","ex":"A security camera filmed the man leaving the shop.","level":"B1"},
-    {"id":"b1-vb-48:pickpocket","w":"pickpocket","es":"carterista","pos":"n","ex":"Be careful, there are pickpockets in crowded places.","level":"B1"},
-    {"id":"b1-vb-48:kidnapping","w":"kidnapping","es":"secuestro","pos":"n","ex":"The film is about the kidnapping of a rich man's son.","level":"B1"},
-    {"id":"b1-vb-48:handcuffs","w":"handcuffs","es":"esposas","pos":"n","ex":"The officer put handcuffs on the thief.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-49","order":49,"cefr":"B1","title":{"en":"Money and finance","es":"Dinero y finanzas"},"theme":"money-finance","unit":{"level":"B1","n":9},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-49:salary","w":"salary","es":"sueldo","pos":"n","ex":"Her salary is paid on the last day of the month.","level":"B1"},
-    {"id":"b1-vb-49:wage","w":"wage","es":"salario por horas","pos":"n","ex":"The minimum wage went up this year.","level":"B1"},
-    {"id":"b1-vb-49:income","w":"income","es":"ingresos","pos":"n","ex":"His main income comes from teaching.","level":"B1"},
-    {"id":"b1-vb-49:savings","w":"savings","es":"ahorros","pos":"n","ex":"I'm using my savings to buy a new laptop.","level":"B1"},
-    {"id":"b1-vb-49:debt","w":"debt","es":"deuda","pos":"n","ex":"They have a lot of debt after buying the house.","level":"B1"},
-    {"id":"b1-vb-49:loan","w":"loan","es":"préstamo","pos":"n","ex":"He asked the bank for a loan to start a business.","level":"B1"},
-    {"id":"b1-vb-49:mortgage","w":"mortgage","es":"hipoteca","pos":"n","ex":"They pay the mortgage every month.","level":"B1"},
-    {"id":"b1-vb-49:interest rate","w":"interest rate","es":"tipo de interés","pos":"n","ex":"A low interest rate makes loans cheaper.","level":"B1"},
-    {"id":"b1-vb-49:credit card","w":"credit card","es":"tarjeta de crédito","pos":"n","ex":"Can I pay by credit card?","level":"B1"},
-    {"id":"b1-vb-49:bank account","w":"bank account","es":"cuenta bancaria","pos":"n","ex":"She opened a bank account when she started working.","level":"B1"},
-    {"id":"b1-vb-49:cash","w":"cash","es":"dinero en efectivo","pos":"n","ex":"I only have cash, no card.","level":"B1"},
-    {"id":"b1-vb-49:cashpoint","w":"cashpoint","es":"cajero automático","pos":"n","ex":"There is a cashpoint outside the supermarket.","level":"B1"},
-    {"id":"b1-vb-49:cheque","w":"cheque","es":"cheque","pos":"n","ex":"My grandfather still pays some bills with a cheque.","level":"B1"},
-    {"id":"b1-vb-49:tax","w":"tax","es":"impuesto","pos":"n","ex":"You pay tax on the money you earn.","level":"B1"},
-    {"id":"b1-vb-49:receipt","w":"receipt","es":"recibo, ticket de compra","pos":"n","ex":"Keep the receipt in case you want to return the shirt.","level":"B1"},
-    {"id":"b1-vb-49:invoice","w":"invoice","es":"factura","pos":"n","ex":"The company sent us an invoice for the repair.","level":"B1"},
-    {"id":"b1-vb-49:pension","w":"pension","es":"pensión, jubilación","pos":"n","ex":"My grandmother gets a small pension every month.","level":"B1"},
-    {"id":"b1-vb-49:bill","w":"bill","es":"factura, cuenta","pos":"n","ex":"The electricity bill was higher than usual this winter.","level":"B1"},
-    {"id":"b1-vb-49:currency","w":"currency","es":"moneda, divisa","pos":"n","ex":"The euro is the currency of many European countries.","level":"B1"},
-    {"id":"b1-vb-49:profit","w":"profit","es":"beneficio, ganancia","pos":"n","ex":"The shop made a small profit last month.","level":"B1"},
-    {"id":"b1-vb-49:exchange rate","w":"exchange rate","es":"tipo de cambio","pos":"n","ex":"The exchange rate is better at the bank than at the airport.","level":"B1"},
-    {"id":"b1-vb-49:banknote","w":"banknote","es":"billete","pos":"n","ex":"He found a ten-euro banknote in his jacket.","level":"B1"},
-    {"id":"b1-vb-49:coin","w":"coin","es":"moneda (pieza)","pos":"n","ex":"I need a coin for the shopping trolley.","level":"B1"},
-    {"id":"b1-vb-49:price tag","w":"price tag","es":"etiqueta de precio","pos":"n","ex":"The price tag was still on the new jacket.","level":"B1"},
-    {"id":"b1-vb-49:fee","w":"fee","es":"cuota, tarifa","pos":"n","ex":"There is a small fee to enter the museum.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-50","order":50,"cefr":"B1","title":{"en":"Social media and technology","es":"Redes sociales y tecnología"},"theme":"social-media-tech","unit":{"level":"B1","n":6},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-50:username","w":"username","es":"nombre de usuario","pos":"n","ex":"Choose a username that is easy to remember.","level":"B1"},
-    {"id":"b1-vb-50:password","w":"password","es":"contraseña","pos":"n","ex":"Never share your password with anyone.","level":"B1"},
-    {"id":"b1-vb-50:profile","w":"profile","es":"perfil","pos":"n","ex":"She changed her profile photo yesterday.","level":"B1"},
-    {"id":"b1-vb-50:follower","w":"follower","es":"seguidor","pos":"n","ex":"The singer has two million followers online.","level":"B1"},
-    {"id":"b1-vb-50:hashtag","w":"hashtag","es":"etiqueta (#)","pos":"n","ex":"Add a hashtag so that people can find your video.","level":"B1"},
-    {"id":"b1-vb-50:notification","w":"notification","es":"notificación","pos":"n","ex":"I turned off the notification sounds on my phone.","level":"B1"},
-    {"id":"b1-vb-50:selfie","w":"selfie","es":"selfi, autofoto","pos":"n","ex":"They took a selfie in front of the castle.","level":"B1"},
-    {"id":"b1-vb-50:influencer","w":"influencer","es":"influencer","pos":"n","ex":"The influencer shows her favourite books to her fans.","level":"B1"},
-    {"id":"b1-vb-50:app","w":"app","es":"aplicación","pos":"n","ex":"This app helps me learn new words every day.","level":"B1"},
-    {"id":"b1-vb-50:login","w":"login","es":"inicio de sesión","pos":"n","ex":"I forgot my login details for the school website.","level":"B1"},
-    {"id":"b1-vb-50:keyboard","w":"keyboard","es":"teclado","pos":"n","ex":"The keyboard on my old laptop is broken.","level":"B1"},
-    {"id":"b1-vb-50:battery","w":"battery","es":"batería","pos":"n","ex":"My phone battery dies by the afternoon.","level":"B1"},
-    {"id":"b1-vb-50:charger","w":"charger","es":"cargador","pos":"n","ex":"Can I borrow your charger for a few minutes?","level":"B1"},
-    {"id":"b1-vb-50:headphones","w":"headphones","es":"auriculares","pos":"n","ex":"He wears headphones on the bus to listen to music.","level":"B1"},
-    {"id":"b1-vb-50:webcam","w":"webcam","es":"cámara web","pos":"n","ex":"Turn on your webcam so the teacher can see you.","level":"B1"},
-    {"id":"b1-vb-50:memory stick","w":"memory stick","es":"memoria USB","pos":"n","ex":"I saved my homework on a memory stick.","level":"B1"},
-    {"id":"b1-vb-50:wi-fi","w":"wi-fi","es":"wifi","pos":"n","ex":"The café has free wi-fi for customers.","level":"B1"},
-    {"id":"b1-vb-50:attachment","w":"attachment","es":"archivo adjunto","pos":"n","ex":"I could not open the attachment in your email.","level":"B1"},
-    {"id":"b1-vb-50:inbox","w":"inbox","es":"bandeja de entrada","pos":"n","ex":"My inbox is full of messages from work.","level":"B1"},
-    {"id":"b1-vb-50:spam","w":"spam","es":"correo basura","pos":"n","ex":"Most of these emails are spam, so I delete them.","level":"B1"},
-    {"id":"b1-vb-50:cyberbullying","w":"cyberbullying","es":"ciberacoso","pos":"n","ex":"Cyberbullying can make young people feel very lonely.","level":"B1"},
-    {"id":"b1-vb-50:streaming","w":"streaming","es":"transmisión en línea","pos":"n","ex":"Streaming has changed the way we watch films.","level":"B1"},
-    {"id":"b1-vb-50:software","w":"software","es":"programa informático","pos":"n","ex":"You need to install new software on the computer.","level":"B1"},
-    {"id":"b1-vb-50:laptop","w":"laptop","es":"portátil","pos":"n","ex":"She carries her laptop to class every day.","level":"B1"},
-    {"id":"b1-vb-50:gadget","w":"gadget","es":"aparato, artilugio","pos":"n","ex":"He loves buying every new gadget he sees.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-51","order":51,"cefr":"B1","title":{"en":"Education and exams","es":"Educación y exámenes"},"theme":"education-exams","unit":{"level":"B1","n":16},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-51:assignment","w":"assignment","es":"trabajo, tarea asignada","pos":"n","ex":"Our last assignment was a short essay about the future.","level":"B1"},
-    {"id":"b1-vb-51:diploma","w":"diploma","es":"diploma","pos":"n","ex":"She received a diploma after finishing the course.","level":"B1"},
-    {"id":"b1-vb-51:certificate","w":"certificate","es":"certificado","pos":"n","ex":"He has a certificate in first aid.","level":"B1"},
-    {"id":"b1-vb-51:scholarship","w":"scholarship","es":"beca","pos":"n","ex":"She won a scholarship to study abroad.","level":"B1"},
-    {"id":"b1-vb-51:tuition fees","w":"tuition fees","es":"matrícula, tasas académicas","pos":"n","ex":"Tuition fees are very high at some universities.","level":"B1"},
-    {"id":"b1-vb-51:lecture","w":"lecture","es":"clase magistral, conferencia","pos":"n","ex":"The lecture on history lasted two hours.","level":"B1"},
-    {"id":"b1-vb-51:lecturer","w":"lecturer","es":"profesor universitario","pos":"n","ex":"The lecturer gave us a long list of books to read.","level":"B1"},
-    {"id":"b1-vb-51:seminar","w":"seminar","es":"seminario","pos":"n","ex":"We talk about the reading in a small seminar every week.","level":"B1"},
-    {"id":"b1-vb-51:campus","w":"campus","es":"campus universitario","pos":"n","ex":"Many students live on campus in their first year.","level":"B1"},
-    {"id":"b1-vb-51:semester","w":"semester","es":"semestre","pos":"n","ex":"The second semester starts in February.","level":"B1"},
-    {"id":"b1-vb-51:timetable","w":"timetable","es":"horario de clases","pos":"n","ex":"I check my timetable every Sunday night.","level":"B1"},
-    {"id":"b1-vb-51:syllabus","w":"syllabus","es":"programa de estudios","pos":"n","ex":"The syllabus lists all the topics for the course.","level":"B1"},
-    {"id":"b1-vb-51:essay","w":"essay","es":"redacción, ensayo","pos":"n","ex":"I have to write an essay about my town by Friday.","level":"B1"},
-    {"id":"b1-vb-51:dissertation","w":"dissertation","es":"tesina, trabajo final","pos":"n","ex":"He spent six months on his dissertation.","level":"B1"},
-    {"id":"b1-vb-51:tutor","w":"tutor","es":"tutor","pos":"n","ex":"My tutor gave me good advice about my project.","level":"B1"},
-    {"id":"b1-vb-51:textbook","w":"textbook","es":"libro de texto","pos":"n","ex":"The textbook has a lot of pictures and exercises.","level":"B1"},
-    {"id":"b1-vb-51:revision","w":"revision","es":"repaso (para un examen)","pos":"n","ex":"I'm doing revision for my science test.","level":"B1"},
-    {"id":"b1-vb-51:curriculum","w":"curriculum","es":"plan de estudios","pos":"n","ex":"Music is part of the school curriculum in this country.","level":"B1"},
-    {"id":"b1-vb-51:coursework","w":"coursework","es":"trabajo de curso","pos":"n","ex":"Coursework counts for forty percent of the final mark.","level":"B1"},
-    {"id":"b1-vb-51:plagiarism","w":"plagiarism","es":"plagio","pos":"n","ex":"Plagiarism means copying someone else's work.","level":"B1"},
-    {"id":"b1-vb-51:undergraduate","w":"undergraduate","es":"estudiante de grado","pos":"n","ex":"As an undergraduate, she studied biology.","level":"B1"},
-    {"id":"b1-vb-51:headteacher","w":"headteacher","es":"director de colegio","pos":"n","ex":"The headteacher spoke to the students in the hall.","level":"B1"},
-    {"id":"b1-vb-51:report card","w":"report card","es":"boletín de notas","pos":"n","ex":"My parents were happy with my report card.","level":"B1"},
-    {"id":"b1-vb-51:entrance exam","w":"entrance exam","es":"examen de ingreso","pos":"n","ex":"He is studying hard for the university entrance exam.","level":"B1"},
-    {"id":"b1-vb-51:multiple choice","w":"multiple choice","es":"de opción múltiple","pos":"phr","ex":"The test has twenty multiple choice questions.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-52","order":52,"cefr":"B1","title":{"en":"Health and lifestyle","es":"Salud y estilo de vida"},"theme":"health-lifestyle","unit":{"level":"B1","n":8},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-52:symptom","w":"symptom","es":"síntoma","pos":"n","ex":"A high temperature is a common symptom of flu.","level":"B1"},
-    {"id":"b1-vb-52:diagnosis","w":"diagnosis","es":"diagnóstico","pos":"n","ex":"The doctor gave her diagnosis after the tests.","level":"B1"},
-    {"id":"b1-vb-52:prescription","w":"prescription","es":"receta médica","pos":"n","ex":"You need a prescription to buy this medicine.","level":"B1"},
-    {"id":"b1-vb-52:injection","w":"injection","es":"inyección","pos":"n","ex":"The nurse gave me an injection in my arm.","level":"B1"},
-    {"id":"b1-vb-52:vaccine","w":"vaccine","es":"vacuna","pos":"n","ex":"Scientists worked fast to make a new vaccine.","level":"B1"},
-    {"id":"b1-vb-52:allergy","w":"allergy","es":"alergia","pos":"n","ex":"My brother has an allergy to nuts.","level":"B1"},
-    {"id":"b1-vb-52:infection","w":"infection","es":"infección","pos":"n","ex":"The cut got an infection because it was dirty.","level":"B1"},
-    {"id":"b1-vb-52:injury","w":"injury","es":"lesión, herida","pos":"n","ex":"He missed the match because of a knee injury.","level":"B1"},
-    {"id":"b1-vb-52:bruise","w":"bruise","es":"moretón","pos":"n","ex":"I fell off my bike and got a big bruise on my leg.","level":"B1"},
-    {"id":"b1-vb-52:sprain","w":"sprain","es":"esguince","pos":"n","ex":"She has a sprain in her ankle, so she can't run.","level":"B1"},
-    {"id":"b1-vb-52:nutrition","w":"nutrition","es":"nutrición","pos":"n","ex":"Good nutrition is important for growing children.","level":"B1"},
-    {"id":"b1-vb-52:calorie","w":"calorie","es":"caloría","pos":"n","ex":"A chocolate bar has about two hundred calories.","level":"B1"},
-    {"id":"b1-vb-52:vitamin","w":"vitamin","es":"vitamina","pos":"n","ex":"Oranges are full of vitamin C.","level":"B1"},
-    {"id":"b1-vb-52:protein","w":"protein","es":"proteína","pos":"n","ex":"Eggs and fish are a good source of protein.","level":"B1"},
-    {"id":"b1-vb-52:workout","w":"workout","es":"sesión de ejercicio","pos":"n","ex":"My workout at the gym lasts about an hour.","level":"B1"},
-    {"id":"b1-vb-52:insomnia","w":"insomnia","es":"insomnio","pos":"n","ex":"Stress can cause insomnia.","level":"B1"},
-    {"id":"b1-vb-52:wellbeing","w":"wellbeing","es":"bienestar","pos":"n","ex":"Spending time outdoors is good for your wellbeing.","level":"B1"},
-    {"id":"b1-vb-52:check-up","w":"check-up","es":"revisión médica","pos":"n","ex":"I go to the dentist for a check-up twice a year.","level":"B1"},
-    {"id":"b1-vb-52:ambulance","w":"ambulance","es":"ambulancia","pos":"n","ex":"An ambulance arrived at the scene in five minutes.","level":"B1"},
-    {"id":"b1-vb-52:surgery","w":"surgery","es":"cirugía, operación","pos":"n","ex":"He needed surgery after the accident.","level":"B1"},
-    {"id":"b1-vb-52:painkiller","w":"painkiller","es":"analgésico","pos":"n","ex":"Take a painkiller if the pain gets worse.","level":"B1"},
-    {"id":"b1-vb-52:bandage","w":"bandage","es":"venda","pos":"n","ex":"The nurse put a bandage on his hand.","level":"B1"},
-    {"id":"b1-vb-52:stomach ache","w":"stomach ache","es":"dolor de estómago","pos":"n","ex":"I had a stomach ache after eating too much cake.","level":"B1"},
-    {"id":"b1-vb-52:flu","w":"flu","es":"gripe","pos":"n","ex":"Half of my class is at home with the flu.","level":"B1"},
-    {"id":"b1-vb-52:first aid","w":"first aid","es":"primeros auxilios","pos":"n","ex":"Everyone in the team learned first aid last summer.","level":"B1"}
-   ],
-   "activities":["cards","listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-53","order":53,"cefr":"B1","title":{"en":"Travel and tourism","es":"Viajes y turismo"},"theme":"travel-tourism","unit":{"level":"B1","n":10},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-53:accommodation","w":"accommodation","es":"alojamiento","pos":"n","ex":"The price includes flights and accommodation.","level":"B1"},
-    {"id":"b1-vb-53:reservation","w":"reservation","es":"reserva","pos":"n","ex":"I made a reservation for four people at eight o'clock.","level":"B1"},
-    {"id":"b1-vb-53:check-in","w":"check-in","es":"registro (en aeropuerto u hotel)","pos":"n","ex":"The check-in desk opens three hours before the flight.","level":"B1"},
-    {"id":"b1-vb-53:boarding pass","w":"boarding pass","es":"tarjeta de embarque","pos":"n","ex":"Show your boarding pass at the gate.","level":"B1"},
-    {"id":"b1-vb-53:departure","w":"departure","es":"salida","pos":"n","ex":"The departure time is half past seven.","level":"B1"},
-    {"id":"b1-vb-53:arrival","w":"arrival","es":"llegada","pos":"n","ex":"After our arrival, we took a taxi to the hotel.","level":"B1"},
-    {"id":"b1-vb-53:luggage","w":"luggage","es":"equipaje","pos":"n","ex":"My luggage was heavy, so I paid extra.","level":"B1"},
-    {"id":"b1-vb-53:baggage","w":"baggage","es":"equipaje (aeropuerto)","pos":"n","ex":"Please wait for your baggage near belt number three.","level":"B1"},
-    {"id":"b1-vb-53:souvenir","w":"souvenir","es":"recuerdo","pos":"n","ex":"I bought a small souvenir for my grandmother.","level":"B1"},
-    {"id":"b1-vb-53:excursion","w":"excursion","es":"excursión","pos":"n","ex":"We went on an excursion to a famous castle.","level":"B1"},
-    {"id":"b1-vb-53:guidebook","w":"guidebook","es":"guía de viaje","pos":"n","ex":"The guidebook recommends a cheap restaurant near the beach.","level":"B1"},
-    {"id":"b1-vb-53:brochure","w":"brochure","es":"folleto","pos":"n","ex":"The hotel sent us a colourful brochure.","level":"B1"},
-    {"id":"b1-vb-53:destination","w":"destination","es":"destino","pos":"n","ex":"Spain is a popular holiday destination.","level":"B1"},
-    {"id":"b1-vb-53:visa","w":"visa","es":"visado","pos":"n","ex":"You need a visa to enter some countries.","level":"B1"},
-    {"id":"b1-vb-53:tourist","w":"tourist","es":"turista","pos":"n","ex":"The old town is full of tourists in August.","level":"B1"},
-    {"id":"b1-vb-53:resort","w":"resort","es":"complejo turístico","pos":"n","ex":"We stayed at a beach resort with three pools.","level":"B1"},
-    {"id":"b1-vb-53:package holiday","w":"package holiday","es":"viaje organizado","pos":"n","ex":"A package holiday includes flights, hotel and meals.","level":"B1"},
-    {"id":"b1-vb-53:terminal","w":"terminal","es":"terminal","pos":"n","ex":"Our flight leaves from terminal two.","level":"B1"},
-    {"id":"b1-vb-53:gate","w":"gate","es":"puerta de embarque","pos":"n","ex":"The plane leaves from gate twelve.","level":"B1"},
-    {"id":"b1-vb-53:passenger","w":"passenger","es":"pasajero","pos":"n","ex":"Every passenger must wear a seat belt.","level":"B1"},
-    {"id":"b1-vb-53:journey","w":"journey","es":"viaje, trayecto","pos":"n","ex":"The journey from Madrid to Paris takes about two hours by plane.","level":"B1"},
-    {"id":"b1-vb-53:backpacker","w":"backpacker","es":"mochilero","pos":"n","ex":"The backpacker travelled around Asia for six months.","level":"B1"},
-    {"id":"b1-vb-53:campsite","w":"campsite","es":"camping","pos":"n","ex":"The campsite is next to a quiet lake.","level":"B1"},
-    {"id":"b1-vb-53:jet lag","w":"jet lag","es":"desfase horario","pos":"n","ex":"I had terrible jet lag after the long flight.","level":"B1"},
-    {"id":"b1-vb-53:sunscreen","w":"sunscreen","es":"protector solar","pos":"n","ex":"Don't forget to put on sunscreen at the beach.","level":"B1"}
-   ],
-   "activities":["cards","listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-54","order":54,"cefr":"B1","title":{"en":"Work and careers","es":"Trabajo y carrera profesional"},"theme":"work-careers","unit":{"level":"B1","n":12},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-54:CV","w":"CV","es":"currículum","pos":"n","ex":"Send your CV and a short letter to the manager.","level":"B1"},
-    {"id":"b1-vb-54:application form","w":"application form","es":"formulario de solicitud","pos":"n","ex":"Please fill in the application form in capital letters.","level":"B1"},
-    {"id":"b1-vb-54:vacancy","w":"vacancy","es":"puesto vacante","pos":"n","ex":"There is a vacancy for a receptionist at the hotel.","level":"B1"},
-    {"id":"b1-vb-54:employer","w":"employer","es":"empleador","pos":"n","ex":"My employer gives us a day off on our birthday.","level":"B1"},
-    {"id":"b1-vb-54:employee","w":"employee","es":"empleado","pos":"n","ex":"The company has more than two hundred employees.","level":"B1"},
-    {"id":"b1-vb-54:promotion","w":"promotion","es":"ascenso","pos":"n","ex":"She got a promotion after two years in the company.","level":"B1"},
-    {"id":"b1-vb-54:career","w":"career","es":"carrera profesional","pos":"n","ex":"He started his career as a waiter.","level":"B1"},
-    {"id":"b1-vb-54:qualification","w":"qualification","es":"titulación, cualificación","pos":"n","ex":"You need a teaching qualification for this job.","level":"B1"},
-    {"id":"b1-vb-54:overtime","w":"overtime","es":"horas extra","pos":"n","ex":"We worked overtime to finish the project.","level":"B1"},
-    {"id":"b1-vb-54:shift","w":"shift","es":"turno de trabajo","pos":"n","ex":"My shift starts at six in the morning.","level":"B1"},
-    {"id":"b1-vb-54:resignation","w":"resignation","es":"dimisión","pos":"n","ex":"He gave his resignation to the boss on Monday.","level":"B1"},
-    {"id":"b1-vb-54:unemployment","w":"unemployment","es":"desempleo","pos":"n","ex":"Unemployment is high in the north of the country.","level":"B1"},
-    {"id":"b1-vb-54:trainee","w":"trainee","es":"persona en prácticas","pos":"n","ex":"The trainee learns how to use the machines.","level":"B1"},
-    {"id":"b1-vb-54:apprenticeship","w":"apprenticeship","es":"formación de aprendiz","pos":"n","ex":"He is doing an apprenticeship as an electrician.","level":"B1"},
-    {"id":"b1-vb-54:internship","w":"internship","es":"prácticas profesionales","pos":"n","ex":"She did an internship at a news company last summer.","level":"B1"},
-    {"id":"b1-vb-54:workplace","w":"workplace","es":"lugar de trabajo","pos":"n","ex":"A friendly workplace makes people happier.","level":"B1"},
-    {"id":"b1-vb-54:job offer","w":"job offer","es":"oferta de trabajo","pos":"n","ex":"She accepted the job offer from the hospital.","level":"B1"},
-    {"id":"b1-vb-54:reference","w":"reference","es":"carta de referencia","pos":"n","ex":"My old boss wrote me a good reference.","level":"B1"},
-    {"id":"b1-vb-54:workload","w":"workload","es":"carga de trabajo","pos":"n","ex":"Her workload is very heavy before the holidays.","level":"B1"},
-    {"id":"b1-vb-54:department","w":"department","es":"departamento","pos":"n","ex":"He works in the sales department.","level":"B1"},
-    {"id":"b1-vb-54:headquarters","w":"headquarters","es":"sede central","pos":"n","ex":"The company's headquarters are in London.","level":"B1"},
-    {"id":"b1-vb-54:team leader","w":"team leader","es":"jefe de equipo","pos":"n","ex":"The team leader explained the plan to everyone.","level":"B1"},
-    {"id":"b1-vb-54:working hours","w":"working hours","es":"horario laboral","pos":"n","ex":"Our working hours are from nine to five.","level":"B1"},
-    {"id":"b1-vb-54:payslip","w":"payslip","es":"nómina","pos":"n","ex":"Check your payslip to see how much tax you paid.","level":"B1"},
-    {"id":"b1-vb-54:pay rise","w":"pay rise","es":"aumento de sueldo","pos":"n","ex":"He asked his boss for a pay rise.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-55","order":55,"cefr":"B1","title":{"en":"Relationships and life events","es":"Relaciones y acontecimientos de la vida"},"theme":"relationships-life-events","unit":{"level":"B1","n":11},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-55:wedding","w":"wedding","es":"boda","pos":"n","ex":"Their wedding was on a sunny day in June.","level":"B1"},
-    {"id":"b1-vb-55:bride","w":"bride","es":"novia (el día de la boda)","pos":"n","ex":"The bride wore a long white dress.","level":"B1"},
-    {"id":"b1-vb-55:groom","w":"groom","es":"novio (el día de la boda)","pos":"n","ex":"The groom was very nervous before the ceremony.","level":"B1"},
-    {"id":"b1-vb-55:engagement","w":"engagement","es":"compromiso matrimonial","pos":"n","ex":"They announced their engagement at a family dinner.","level":"B1"},
-    {"id":"b1-vb-55:anniversary","w":"anniversary","es":"aniversario","pos":"n","ex":"My parents celebrate their anniversary every year.","level":"B1"},
-    {"id":"b1-vb-55:funeral","w":"funeral","es":"funeral","pos":"n","ex":"The whole family went to the funeral.","level":"B1"},
-    {"id":"b1-vb-55:newborn","w":"newborn","es":"recién nacido","pos":"n","ex":"The newborn slept for most of the day.","level":"B1"},
-    {"id":"b1-vb-55:graduation","w":"graduation","es":"graduación","pos":"n","ex":"We took many photos at her graduation.","level":"B1"},
-    {"id":"b1-vb-55:reunion","w":"reunion","es":"reencuentro","pos":"n","ex":"There is a school reunion next month.","level":"B1"},
-    {"id":"b1-vb-55:flatmate","w":"flatmate","es":"compañero de piso","pos":"n","ex":"My flatmate cooks dinner on Tuesdays.","level":"B1"},
-    {"id":"b1-vb-55:partner","w":"partner","es":"pareja","pos":"n","ex":"She moved to Italy to be with her partner.","level":"B1"},
-    {"id":"b1-vb-55:in-laws","w":"in-laws","es":"familia política","pos":"n","ex":"We visit my in-laws every Sunday.","level":"B1"},
-    {"id":"b1-vb-55:stepfather","w":"stepfather","es":"padrastro","pos":"n","ex":"My stepfather taught me how to play chess.","level":"B1"},
-    {"id":"b1-vb-55:godmother","w":"godmother","es":"madrina","pos":"n","ex":"My godmother sends me a card on my birthday.","level":"B1"},
-    {"id":"b1-vb-55:ancestor","w":"ancestor","es":"antepasado","pos":"n","ex":"One of my ancestors was a sailor.","level":"B1"},
-    {"id":"b1-vb-55:sibling","w":"sibling","es":"hermano o hermana","pos":"n","ex":"Do you have any siblings?","level":"B1"},
-    {"id":"b1-vb-55:widow","w":"widow","es":"viuda","pos":"n","ex":"The widow lives alone in a small house.","level":"B1"},
-    {"id":"b1-vb-55:honeymoon","w":"honeymoon","es":"luna de miel","pos":"n","ex":"They spent their honeymoon on a tropical island.","level":"B1"},
-    {"id":"b1-vb-55:best man","w":"best man","es":"padrino de boda","pos":"n","ex":"The best man gave a funny speech at the party.","level":"B1"},
-    {"id":"b1-vb-55:fiancé","w":"fiancé","es":"prometido","pos":"n","ex":"She introduced her fiancé to her grandparents.","level":"B1"},
-    {"id":"b1-vb-55:retirement","w":"retirement","es":"jubilación","pos":"n","ex":"After his retirement, he started painting.","level":"B1"},
-    {"id":"b1-vb-55:adoption","w":"adoption","es":"adopción","pos":"n","ex":"The adoption made their family complete.","level":"B1"},
-    {"id":"b1-vb-55:pregnancy","w":"pregnancy","es":"embarazo","pos":"n","ex":"During her pregnancy, she walked every morning.","level":"B1"},
-    {"id":"b1-vb-55:couple","w":"couple","es":"pareja (dos personas)","pos":"n","ex":"The young couple bought a small flat.","level":"B1"},
-    {"id":"b1-vb-55:ceremony","w":"ceremony","es":"ceremonia","pos":"n","ex":"The ceremony was short but very emotional.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-56","order":56,"cefr":"B1","title":{"en":"Arts and entertainment","es":"Arte y espectáculos"},"theme":"arts-entertainment","unit":{"level":"B1","n":4},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-56:sculpture","w":"sculpture","es":"escultura","pos":"n","ex":"There is a huge sculpture in front of the museum.","level":"B1"},
-    {"id":"b1-vb-56:exhibition","w":"exhibition","es":"exposición","pos":"n","ex":"We went to an exhibition of modern photography.","level":"B1"},
-    {"id":"b1-vb-56:masterpiece","w":"masterpiece","es":"obra maestra","pos":"n","ex":"Many people think this film is a masterpiece.","level":"B1"},
-    {"id":"b1-vb-56:portrait","w":"portrait","es":"retrato","pos":"n","ex":"The portrait of the queen hangs in the main hall.","level":"B1"},
-    {"id":"b1-vb-56:rehearsal","w":"rehearsal","es":"ensayo","pos":"n","ex":"The band has a rehearsal every Thursday evening.","level":"B1"},
-    {"id":"b1-vb-56:novel","w":"novel","es":"novela","pos":"n","ex":"I'm reading a long novel about a family in Chile.","level":"B1"},
-    {"id":"b1-vb-56:author","w":"author","es":"autor","pos":"n","ex":"The author signed copies of her new book.","level":"B1"},
-    {"id":"b1-vb-56:poem","w":"poem","es":"poema","pos":"n","ex":"We learned a short poem about the sea.","level":"B1"},
-    {"id":"b1-vb-56:melody","w":"melody","es":"melodía","pos":"n","ex":"The melody of that song is easy to remember.","level":"B1"},
-    {"id":"b1-vb-56:orchestra","w":"orchestra","es":"orquesta","pos":"n","ex":"The orchestra played a piece by Mozart.","level":"B1"},
-    {"id":"b1-vb-56:composer","w":"composer","es":"compositor","pos":"n","ex":"The composer wrote the music for three films.","level":"B1"},
-    {"id":"b1-vb-56:soundtrack","w":"soundtrack","es":"banda sonora","pos":"n","ex":"The soundtrack of the film is fantastic.","level":"B1"},
-    {"id":"b1-vb-56:trailer","w":"trailer","es":"tráiler","pos":"n","ex":"I watched the trailer, and now I want to see the film.","level":"B1"},
-    {"id":"b1-vb-56:screenplay","w":"screenplay","es":"guion de cine","pos":"n","ex":"She wrote the screenplay in just three weeks.","level":"B1"},
-    {"id":"b1-vb-56:thriller","w":"thriller","es":"película o novela de suspense","pos":"n","ex":"This thriller kept me awake until midnight.","level":"B1"},
-    {"id":"b1-vb-56:sequel","w":"sequel","es":"secuela","pos":"n","ex":"The sequel is not as good as the first film.","level":"B1"},
-    {"id":"b1-vb-56:applause","w":"applause","es":"aplauso","pos":"n","ex":"The singer left the stage to loud applause.","level":"B1"},
-    {"id":"b1-vb-56:curtain","w":"curtain","es":"telón","pos":"n","ex":"The curtain went up and the play began.","level":"B1"},
-    {"id":"b1-vb-56:special effects","w":"special effects","es":"efectos especiales","pos":"n","ex":"The special effects in this film look very real.","level":"B1"},
-    {"id":"b1-vb-56:stand-up comedy","w":"stand-up comedy","es":"monólogo cómico","pos":"n","ex":"We laughed a lot at the stand-up comedy show.","level":"B1"},
-    {"id":"b1-vb-56:playwright","w":"playwright","es":"dramaturgo","pos":"n","ex":"The playwright watched the first night from the back row.","level":"B1"},
-    {"id":"b1-vb-56:choir","w":"choir","es":"coro","pos":"n","ex":"She sings in the school choir.","level":"B1"},
-    {"id":"b1-vb-56:illustration","w":"illustration","es":"ilustración","pos":"n","ex":"Every page of the book has a beautiful illustration.","level":"B1"},
-    {"id":"b1-vb-56:backstage","w":"backstage","es":"entre bastidores","pos":"n","ex":"The actors waited backstage before the show.","level":"B1"},
-    {"id":"b1-vb-56:paintbrush","w":"paintbrush","es":"pincel","pos":"n","ex":"He cleaned the paintbrush with water.","level":"B1"}
-   ],
-   "activities":["listen","match","gap","speak","quiz"],"size":25},
-
-  {"id":"b1-vb-57","order":57,"cefr":"B1","title":{"en":"Housing and property","es":"Vivienda y propiedad"},"theme":"housing-property","unit":{"level":"B1","n":9},
-   "refs":[],
-   "words":[
-    {"id":"b1-vb-57:landlord","w":"landlord","es":"propietario (que alquila)","pos":"n","ex":"The landlord fixed the broken window yesterday.","level":"B1"},
-    {"id":"b1-vb-57:tenant","w":"tenant","es":"inquilino","pos":"n","ex":"The new tenant moves in on Saturday.","level":"B1"},
-    {"id":"b1-vb-57:lease","w":"lease","es":"contrato de alquiler","pos":"n","ex":"We signed a one-year lease for the flat.","level":"B1"},
-    {"id":"b1-vb-57:apartment","w":"apartment","es":"apartamento","pos":"n","ex":"They live in a small apartment near the park.","level":"B1"},
-    {"id":"b1-vb-57:estate agent","w":"estate agent","es":"agente inmobiliario","pos":"n","ex":"The estate agent showed us three houses today.","level":"B1"},
-    {"id":"b1-vb-57:property","w":"property","es":"propiedad, inmueble","pos":"n","ex":"Property is very expensive in the city centre.","level":"B1"},
-    {"id":"b1-vb-57:balcony","w":"balcony","es":"balcón","pos":"n","ex":"We have breakfast on the balcony in summer.","level":"B1"},
-    {"id":"b1-vb-57:attic","w":"attic","es":"desván, ático","pos":"n","ex":"Old boxes and toys are in the attic.","level":"B1"},
-    {"id":"b1-vb-57:basement","w":"basement","es":"sótano","pos":"n","ex":"The washing machine is in the basement.","level":"B1"},
-    {"id":"b1-vb-57:chimney","w":"chimney","es":"chimenea","pos":"n","ex":"Smoke was coming out of the chimney.","level":"B1"},
-    {"id":"b1-vb-57:fence","w":"fence","es":"valla","pos":"n","ex":"They built a wooden fence around the garden.","level":"B1"},
-    {"id":"b1-vb-57:lawn","w":"lawn","es":"césped","pos":"n","ex":"My dad cuts the lawn every Saturday.","level":"B1"},
-    {"id":"b1-vb-57:driveway","w":"driveway","es":"entrada para coches","pos":"n","ex":"Her car is parked in the driveway.","level":"B1"},
-    {"id":"b1-vb-57:ground floor","w":"ground floor","es":"planta baja","pos":"n","ex":"The kitchen is on the ground floor.","level":"B1"},
-    {"id":"b1-vb-57:central heating","w":"central heating","es":"calefacción central","pos":"n","ex":"The central heating comes on at six o'clock.","level":"B1"},
-    {"id":"b1-vb-57:air conditioning","w":"air conditioning","es":"aire acondicionado","pos":"n","ex":"The flat has air conditioning in every room.","level":"B1"},
-    {"id":"b1-vb-57:radiator","w":"radiator","es":"radiador","pos":"n","ex":"Put your wet gloves on the radiator.","level":"B1"},
-    {"id":"b1-vb-57:cupboard","w":"cupboard","es":"armario de cocina","pos":"n","ex":"The plates are in the cupboard above the sink.","level":"B1"},
-    {"id":"b1-vb-57:carpet","w":"carpet","es":"alfombra, moqueta","pos":"n","ex":"They put a new carpet in the living room.","level":"B1"},
-    {"id":"b1-vb-57:ceiling","w":"ceiling","es":"techo","pos":"n","ex":"There is a big crack in the ceiling.","level":"B1"},
-    {"id":"b1-vb-57:staircase","w":"staircase","es":"escalera","pos":"n","ex":"The old house has a beautiful wooden staircase.","level":"B1"},
-    {"id":"b1-vb-57:doorbell","w":"doorbell","es":"timbre","pos":"n","ex":"Someone rang the doorbell at midnight.","level":"B1"},
-    {"id":"b1-vb-57:rooftop","w":"rooftop","es":"azotea","pos":"n","ex":"We watched the fireworks from the rooftop.","level":"B1"},
-    {"id":"b1-vb-57:hallway","w":"hallway","es":"pasillo, vestíbulo","pos":"n","ex":"Leave your shoes in the hallway, please.","level":"B1"},
-    {"id":"b1-vb-57:letterbox","w":"letterbox","es":"buzón","pos":"n","ex":"The postman put the letter in the letterbox.","level":"B1"}
-   ],
-   "activities":["cards","listen","match","gap","speak","quiz"],"size":25}
- ]
+  "level": "B1",
+  "version": 1,
+  "lessons": [
+    {
+      "id": "b1-vb-01",
+      "order": 1,
+      "cefr": "B1",
+      "title": {
+        "en": "Personality",
+        "es": "Personalidad"
+      },
+      "theme": "personality",
+      "unit": {
+        "level": "B1",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "personality",
+          "level": "B1",
+          "limit": 22,
+          "offset": 0
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 22
+    },
+    {
+      "id": "b1-vb-02",
+      "order": 2,
+      "cefr": "B1",
+      "title": {
+        "en": "Feelings and character",
+        "es": "Sentimientos y carácter"
+      },
+      "theme": "feelings",
+      "unit": {
+        "level": "B1",
+        "n": 11
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "feelings",
+          "level": "B1"
+        },
+        {
+          "source": "adjectives",
+          "category": "personality",
+          "level": "B1",
+          "offset": 22
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 28
+    },
+    {
+      "id": "b1-vb-03",
+      "order": 3,
+      "cefr": "B1",
+      "title": {
+        "en": "-ed and -ing adjectives",
+        "es": "Adjetivos en -ed y -ing"
+      },
+      "theme": "ed-ing",
+      "unit": {
+        "level": "B1",
+        "n": 11
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "ed-ing",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "b1-vb-04",
+      "order": 4,
+      "cefr": "B1",
+      "title": {
+        "en": "Appearance, size and shape",
+        "es": "Aspecto, tamaño y forma"
+      },
+      "theme": "appearance",
+      "unit": {
+        "level": "B1",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "appearance",
+            "size-shape"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 28
+    },
+    {
+      "id": "b1-vb-05",
+      "order": 5,
+      "cefr": "B1",
+      "title": {
+        "en": "Colour, pattern and materials",
+        "es": "Color, estampado y materiales"
+      },
+      "theme": "colour-materials",
+      "unit": {
+        "level": "B1",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "colour-pattern",
+            "materials"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 23
+    },
+    {
+      "id": "b1-vb-06",
+      "order": 6,
+      "cefr": "B1",
+      "title": {
+        "en": "Age and condition",
+        "es": "Edad y estado"
+      },
+      "theme": "age-condition",
+      "unit": {
+        "level": "B1",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "age-condition",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "b1-vb-07",
+      "order": 7,
+      "cefr": "B1",
+      "title": {
+        "en": "Opinion and extreme adjectives",
+        "es": "Opinión y adjetivos extremos"
+      },
+      "theme": "opinion-extreme",
+      "unit": {
+        "level": "B1",
+        "n": 8
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "opinion",
+            "extreme"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 26
+    },
+    {
+      "id": "b1-vb-08",
+      "order": 8,
+      "cefr": "B1",
+      "title": {
+        "en": "Food, taste, sound and touch",
+        "es": "Comida, sabor, sonido y tacto"
+      },
+      "theme": "food-taste-touch",
+      "unit": {
+        "level": "B1",
+        "n": 9
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "food-taste",
+          "level": "B1"
+        },
+        {
+          "source": "adjectives",
+          "category": "sound",
+          "level": "B1"
+        },
+        {
+          "source": "adjectives",
+          "category": "texture-touch",
+          "level": "B1",
+          "limit": 11,
+          "offset": 0
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "b1-vb-09",
+      "order": 9,
+      "cefr": "B1",
+      "title": {
+        "en": "Weather, places and cities",
+        "es": "Clima, lugares y ciudades"
+      },
+      "theme": "weather-places",
+      "unit": {
+        "level": "B1",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "weather",
+            "places-cities"
+          ],
+          "level": "B1"
+        },
+        {
+          "source": "adjectives",
+          "category": "texture-touch",
+          "level": "B1",
+          "offset": 11
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "b1-vb-10",
+      "order": 10,
+      "cefr": "B1",
+      "title": {
+        "en": "Work and skills",
+        "es": "Trabajo y habilidades"
+      },
+      "theme": "work-skills",
+      "unit": {
+        "level": "B1",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "work-skills",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "b1-vb-11",
+      "order": 11,
+      "cefr": "B1",
+      "title": {
+        "en": "Quantity and time",
+        "es": "Cantidad y tiempo"
+      },
+      "theme": "quantity-time",
+      "unit": {
+        "level": "B1",
+        "n": 15
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": "quantity-time",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 14
+    },
+    {
+      "id": "b1-vb-12",
+      "order": 12,
+      "cefr": "B1",
+      "title": {
+        "en": "Adverbs of manner and focus",
+        "es": "Adverbios de modo y enfoque"
+      },
+      "theme": "adverbs-manner",
+      "unit": {
+        "level": "B1",
+        "n": 8
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "manner",
+            "focusing"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 23
+    },
+    {
+      "id": "b1-vb-13",
+      "order": 13,
+      "cefr": "B1",
+      "title": {
+        "en": "Adverbs of frequency and time",
+        "es": "Adverbios de frecuencia y tiempo"
+      },
+      "theme": "adverbs-time",
+      "unit": {
+        "level": "B1",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "frequency",
+            "time"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 22
+    },
+    {
+      "id": "b1-vb-14",
+      "order": 14,
+      "cefr": "B1",
+      "title": {
+        "en": "Adverbs of degree, place and linking",
+        "es": "Adverbios de grado, lugar y enlace"
+      },
+      "theme": "adverbs-degree",
+      "unit": {
+        "level": "B1",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "degree",
+            "place",
+            "conjunctive"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 27
+    },
+    {
+      "id": "b1-vb-15",
+      "order": 15,
+      "cefr": "B1",
+      "title": {
+        "en": "Certainty and comment adverbs",
+        "es": "Adverbios de certeza y comentario"
+      },
+      "theme": "adverbs-certainty",
+      "unit": {
+        "level": "B1",
+        "n": 15
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "certainty",
+            "comment"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "b1-vb-16",
+      "order": 16,
+      "cefr": "B1",
+      "title": {
+        "en": "Linking: addition, comparison, emphasis",
+        "es": "Conectores: adición, comparación, énfasis"
+      },
+      "theme": "linking-addition",
+      "unit": {
+        "level": "B1",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "linking",
+          "category": [
+            "addition",
+            "compare",
+            "emphasis"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 20
+    },
+    {
+      "id": "b1-vb-17",
+      "order": 17,
+      "cefr": "B1",
+      "title": {
+        "en": "Linking: contrast, clarification, choice",
+        "es": "Conectores: contraste, aclaración, elección"
+      },
+      "theme": "linking-contrast",
+      "unit": {
+        "level": "B1",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "linking",
+          "category": [
+            "contrast",
+            "clarification",
+            "restatement",
+            "choice"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 20
+    },
+    {
+      "id": "b1-vb-18",
+      "order": 18,
+      "cefr": "B1",
+      "title": {
+        "en": "Linking: reason, result, condition",
+        "es": "Conectores: causa, resultado, condición"
+      },
+      "theme": "linking-reason",
+      "unit": {
+        "level": "B1",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "linking",
+          "category": [
+            "reason",
+            "result",
+            "condition"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "b1-vb-19",
+      "order": 19,
+      "cefr": "B1",
+      "title": {
+        "en": "Linking: sequence, time, example, conclusion",
+        "es": "Conectores: secuencia, tiempo, ejemplo, conclusión"
+      },
+      "theme": "linking-sequence",
+      "unit": {
+        "level": "B1",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "linking",
+          "category": [
+            "sequence",
+            "time",
+            "example",
+            "conclusion"
+          ],
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "b1-vb-20",
+      "order": 20,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: communication",
+        "es": "Verbos: comunicación"
+      },
+      "theme": "verbs-communication",
+      "unit": {
+        "level": "B1",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "apologize",
+            "communicate",
+            "congratulate",
+            "disagree",
+            "argue",
+            "mention",
+            "suggest",
+            "recommend",
+            "persuade",
+            "warn",
+            "interrupt",
+            "translate",
+            "express"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "complain",
+            "announce",
+            "inform",
+            "advise",
+            "remind",
+            "whisper",
+            "scream",
+            "pronounce",
+            "joke",
+            "interview",
+            "contact"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "b1-vb-21",
+      "order": 21,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: thinking and opinion",
+        "es": "Verbos: pensamiento y opinión"
+      },
+      "theme": "verbs-thinking",
+      "unit": {
+        "level": "B1",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "consider",
+            "expect",
+            "belong",
+            "realize",
+            "recognize",
+            "misunderstand",
+            "fear"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "admire",
+            "mind",
+            "matter",
+            "pretend",
+            "respect",
+            "trust",
+            "seem",
+            "care",
+            "interest",
+            "depend"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "b1-vb-22",
+      "order": 22,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: movement and change",
+        "es": "Verbos: movimiento y cambio"
+      },
+      "theme": "verbs-movement",
+      "unit": {
+        "level": "B1",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "dive",
+            "wander",
+            "rise",
+            "raise",
+            "drop",
+            "swing",
+            "sink",
+            "increase",
+            "reduce",
+            "double"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "appear",
+            "disappear",
+            "escape",
+            "roll",
+            "step",
+            "land",
+            "melt",
+            "jog",
+            "chase",
+            "nod"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 20
+    },
+    {
+      "id": "b1-vb-23",
+      "order": 23,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: work and business",
+        "es": "Verbos: trabajo y negocios"
+      },
+      "theme": "verbs-work",
+      "unit": {
+        "level": "B1",
+        "n": 9
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "manage",
+            "produce",
+            "serve",
+            "perform",
+            "apply",
+            "develop",
+            "compete",
+            "participate",
+            "organise",
+            "design",
+            "report",
+            "project",
+            "lead"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "arrange",
+            "attend",
+            "present",
+            "provide",
+            "achieve",
+            "act",
+            "succeed",
+            "score",
+            "vote"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 22
+    },
+    {
+      "id": "b1-vb-24",
+      "order": 24,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: technology and machines",
+        "es": "Verbos: tecnología y máquinas"
+      },
+      "theme": "verbs-technology",
+      "unit": {
+        "level": "B1",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "install",
+            "upload",
+            "update",
+            "connect",
+            "search",
+            "fix",
+            "control",
+            "model"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "click",
+            "browse",
+            "delete",
+            "post",
+            "press",
+            "text",
+            "store",
+            "repair",
+            "invent",
+            "vacuum",
+            "iron"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "b1-vb-25",
+      "order": 25,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: money and trade",
+        "es": "Verbos: dinero y comercio"
+      },
+      "theme": "verbs-money",
+      "unit": {
+        "level": "B1",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "rent",
+            "charge",
+            "waste",
+            "own",
+            "deal",
+            "list",
+            "advertise"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "afford",
+            "owe",
+            "exchange",
+            "place",
+            "hire"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-26",
+      "order": 26,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: law and rules",
+        "es": "Verbos: ley y normas"
+      },
+      "theme": "verbs-rules",
+      "unit": {
+        "level": "B1",
+        "n": 15
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "allow",
+            "prevent",
+            "protect",
+            "behave",
+            "confirm",
+            "cause",
+            "refuse",
+            "cancel",
+            "accept"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "avoid",
+            "ignore",
+            "include"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-27",
+      "order": 27,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: health and body",
+        "es": "Verbos: salud y cuerpo"
+      },
+      "theme": "verbs-health",
+      "unit": {
+        "level": "B1",
+        "n": 13
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "breathe",
+            "cough",
+            "bite",
+            "bend",
+            "feed",
+            "clap",
+            "freeze",
+            "weigh"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "ache",
+            "calm",
+            "sunbathe",
+            "whistle",
+            "snack"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 13
+    },
+    {
+      "id": "b1-vb-28",
+      "order": 28,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: emotions and relationships",
+        "es": "Verbos: emociones y relaciones"
+      },
+      "theme": "verbs-emotions",
+      "unit": {
+        "level": "B1",
+        "n": 11
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "forgive",
+            "hug",
+            "upset",
+            "excite",
+            "attract",
+            "date",
+            "support"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "babysit",
+            "wave",
+            "encourage",
+            "please",
+            "suit",
+            "face"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 13
+    },
+    {
+      "id": "b1-vb-29",
+      "order": 29,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: making and creating",
+        "es": "Verbos: hacer y crear"
+      },
+      "theme": "verbs-making",
+      "unit": {
+        "level": "B1",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "decorate",
+            "fold",
+            "tie",
+            "gather",
+            "pair"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "create",
+            "fry",
+            "boil",
+            "peel",
+            "pour",
+            "heat",
+            "cool"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-30",
+      "order": 30,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: travel and transport",
+        "es": "Verbos: viajes y transporte"
+      },
+      "theme": "verbs-travel",
+      "unit": {
+        "level": "B1",
+        "n": 8
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "sightsee",
+            "queue",
+            "explore",
+            "experience"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "camp",
+            "hike",
+            "sail",
+            "tour",
+            "unpack",
+            "skateboard",
+            "snowboard",
+            "guide",
+            "hunt"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 13
+    },
+    {
+      "id": "b1-vb-31",
+      "order": 31,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: environment and nature",
+        "es": "Verbos: medio ambiente y naturaleza"
+      },
+      "theme": "verbs-nature",
+      "unit": {
+        "level": "B1",
+        "n": 7
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "blow",
+            "dig",
+            "hang",
+            "shine",
+            "exist",
+            "last",
+            "remain",
+            "remove",
+            "replace"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "pollute",
+            "recycle",
+            "bark"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-32",
+      "order": 32,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: learning and study",
+        "es": "Verbos: aprendizaje y estudio"
+      },
+      "theme": "verbs-learning",
+      "unit": {
+        "level": "B1",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "solve",
+            "note",
+            "separate",
+            "prove",
+            "predict",
+            "measure",
+            "compare"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "clear",
+            "divide",
+            "concentrate",
+            "notice",
+            "wonder",
+            "confuse"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 13
+    },
+    {
+      "id": "b1-vb-33",
+      "order": 33,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: conflict and problems",
+        "es": "Verbos: conflicto y problemas"
+      },
+      "theme": "verbs-conflict",
+      "unit": {
+        "level": "B1",
+        "n": 16
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "beat",
+            "lie",
+            "result",
+            "shoot",
+            "tear"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "delay",
+            "attack",
+            "cheat",
+            "destroy",
+            "damage",
+            "crash",
+            "fail"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-34",
+      "order": 34,
+      "cefr": "B1",
+      "title": {
+        "en": "Verbs: everyday actions",
+        "es": "Verbos: acciones cotidianas"
+      },
+      "theme": "verbs-everyday",
+      "unit": {
+        "level": "B1",
+        "n": 1
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "set",
+            "stick",
+            "empty",
+            "knock",
+            "point"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "fit",
+            "hand",
+            "lift",
+            "pick",
+            "tidy",
+            "cover",
+            "mark"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "b1-vb-35",
+      "order": 35,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: get and go",
+        "es": "Phrasal verbs: get y go"
+      },
+      "theme": "phrasal-get-go",
+      "unit": {
+        "level": "B1",
+        "n": 1
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "GET",
+            "GO"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 27
+    },
+    {
+      "id": "b1-vb-36",
+      "order": 36,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: take, put, pick and more",
+        "es": "Phrasal verbs: take, put, pick y más"
+      },
+      "theme": "phrasal-take-put",
+      "unit": {
+        "level": "B1",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "TAKE",
+            "PUT",
+            "PICK",
+            "CATCH",
+            "CUT",
+            "HOLD",
+            "TUCK",
+            "TOP",
+            "FIT"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 29
+    },
+    {
+      "id": "b1-vb-37",
+      "order": 37,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: look, turn, check and more",
+        "es": "Phrasal verbs: look, turn, check y más"
+      },
+      "theme": "phrasal-look-turn",
+      "unit": {
+        "level": "B1",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "LOOK",
+            "TURN",
+            "WATCH",
+            "SEE",
+            "CHECK",
+            "FIND",
+            "FIGURE",
+            "SHOW",
+            "POINT",
+            "THINK",
+            "COUNT",
+            "SORT",
+            "MARK",
+            "SUM",
+            "JOT"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "b1-vb-38",
+      "order": 38,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: give, set, pass and more",
+        "es": "Phrasal verbs: give, set, pass y más"
+      },
+      "theme": "phrasal-give-set",
+      "unit": {
+        "level": "B1",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "GIVE",
+            "SET",
+            "HAND",
+            "SEND",
+            "PASS",
+            "DROP",
+            "SELL",
+            "ORDER",
+            "BOOK",
+            "SHOP",
+            "STOCK",
+            "DEAL"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 26
+    },
+    {
+      "id": "b1-vb-39",
+      "order": 39,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: come, break, fall and more",
+        "es": "Phrasal verbs: come, break, fall y más"
+      },
+      "theme": "phrasal-come-break",
+      "unit": {
+        "level": "B1",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "COME",
+            "BREAK",
+            "FALL",
+            "BLOW",
+            "BURN",
+            "DIE",
+            "TEAR",
+            "BUMP",
+            "SLIP",
+            "BEAT",
+            "RIP"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "b1-vb-40",
+      "order": 40,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: make, bring, keep and more",
+        "es": "Phrasal verbs: make, bring, keep y más"
+      },
+      "theme": "phrasal-make-bring",
+      "unit": {
+        "level": "B1",
+        "n": 9
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "MAKE",
+            "BRING",
+            "KEEP",
+            "STAY",
+            "BUILD",
+            "MIX",
+            "ADD",
+            "COVER",
+            "WRAP",
+            "PLAN",
+            "FOLLOW",
+            "BOIL",
+            "POUR",
+            "FRESHEN",
+            "BUNDLE"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "b1-vb-41",
+      "order": 41,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: work, carry, run and more",
+        "es": "Phrasal verbs: work, carry, run y más"
+      },
+      "theme": "phrasal-work-run",
+      "unit": {
+        "level": "B1",
+        "n": 11
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "WORK",
+            "CARRY",
+            "RUN",
+            "PULL",
+            "PUSH",
+            "THROW",
+            "MOVE",
+            "STEP",
+            "RUSH",
+            "ROLL",
+            "KICK",
+            "ROUND"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "b1-vb-42",
+      "order": 42,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: people and relationships",
+        "es": "Phrasal verbs: personas y relaciones"
+      },
+      "theme": "phrasal-people",
+      "unit": {
+        "level": "B1",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "TALK",
+            "CALL",
+            "ASK",
+            "TELL",
+            "SPEAK",
+            "LET",
+            "LEAVE",
+            "SETTLE",
+            "CHEER",
+            "SPLIT",
+            "FOOL",
+            "CHEAT",
+            "BOSS",
+            "LIE",
+            "STAND",
+            "DINE"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 27
+    },
+    {
+      "id": "b1-vb-43",
+      "order": 43,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: technology, travel and daily life",
+        "es": "Phrasal verbs: tecnología, viajes y vida diaria"
+      },
+      "theme": "phrasal-tech-travel",
+      "unit": {
+        "level": "B1",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "PLUG",
+            "SWITCH",
+            "TYPE",
+            "BOOT",
+            "TUNE",
+            "LOCK",
+            "SHUT",
+            "SIGN",
+            "WRITE",
+            "CROSS",
+            "RIDE",
+            "WEAR",
+            "DRESS",
+            "CLOSE",
+            "CLEAR",
+            "CLEAN",
+            "BACK",
+            "WAIT",
+            "SIT",
+            "READ",
+            "LIGHT",
+            "PLAY"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 28
+    },
+    {
+      "id": "b1-vb-44",
+      "order": 44,
+      "cefr": "B1",
+      "title": {
+        "en": "Phrasal verbs: informal and spoken",
+        "es": "Phrasal verbs: informales y hablados"
+      },
+      "theme": "phrasal-informal",
+      "unit": {
+        "level": "B1",
+        "n": 16
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "B1",
+          "family": [
+            "KNOCK",
+            "GROW",
+            "COOL",
+            "END",
+            "HANG",
+            "STICK",
+            "DIG",
+            "FREAK",
+            "MESS",
+            "POP",
+            "CHILL",
+            "DOZE",
+            "LEVEL"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 23
+    },
+    {
+      "id": "b1-vb-45",
+      "order": 45,
+      "cefr": "B1",
+      "title": {
+        "en": "Services and institutions",
+        "es": "Servicios e instituciones"
+      },
+      "theme": "services-institutions",
+      "unit": {
+        "level": "B1",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "places",
+          "types": [
+            "a courthouse",
+            "a city hall",
+            "a recycling center",
+            "a customs office",
+            "a travel agency",
+            "a tourist office",
+            "an observatory",
+            "a planetarium",
+            "a science lab",
+            "a radio station",
+            "a courier office",
+            "a copy shop",
+            "a laundromat",
+            "an optician",
+            "a health centre",
+            "a language school",
+            "a ferry dock",
+            "a hostel",
+            "a car rental",
+            "an office tower"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "key": "places:taxi:courthouse",
+          "es": "juzgado",
+          "ex": "The judge is working at the courthouse today."
+        },
+        {
+          "key": "places:taxi:city hall",
+          "es": "ayuntamiento",
+          "ex": "You can get a new ID card at the city hall."
+        },
+        {
+          "key": "places:taxi:recycling center",
+          "es": "centro de reciclaje",
+          "ex": "We take old bottles to the recycling center every month."
+        },
+        {
+          "key": "places:taxi:customs office",
+          "es": "oficina de aduanas",
+          "ex": "The package is waiting for you at the customs office."
+        },
+        {
+          "key": "places:taxi:travel agency",
+          "es": "agencia de viajes",
+          "ex": "We booked our holiday at a travel agency."
+        },
+        {
+          "key": "places:taxi:tourist office",
+          "es": "oficina de turismo",
+          "ex": "The tourist office gave us a free map of the town."
+        },
+        {
+          "key": "places:taxi:observatory",
+          "es": "observatorio",
+          "ex": "From the observatory you can see the stars very clearly."
+        },
+        {
+          "key": "places:taxi:planetarium",
+          "es": "planetario",
+          "ex": "Our class visited the planetarium to learn about the planets."
+        },
+        {
+          "key": "places:taxi:science lab",
+          "es": "laboratorio de ciencias",
+          "ex": "The students wear safety glasses in the science lab."
+        },
+        {
+          "key": "places:taxi:radio station",
+          "es": "emisora de radio",
+          "ex": "She reads the news at the local radio station."
+        },
+        {
+          "key": "places:taxi:courier office",
+          "es": "oficina de mensajería",
+          "ex": "I sent the documents from the courier office this morning."
+        },
+        {
+          "key": "places:taxi:copy shop",
+          "es": "copistería",
+          "ex": "Can you print twenty pages at the copy shop?"
+        },
+        {
+          "key": "places:taxi:laundromat",
+          "es": "lavandería automática",
+          "ex": "He washes his clothes at the laundromat on Sundays."
+        },
+        {
+          "key": "places:taxi:optician",
+          "es": "óptica",
+          "ex": "I need new glasses, so I have an appointment at the optician."
+        },
+        {
+          "key": "places:taxi:health centre",
+          "es": "centro de salud",
+          "ex": "My grandmother goes to the health centre for her check-ups."
+        },
+        {
+          "key": "places:taxi:language school",
+          "es": "academia de idiomas",
+          "ex": "She studies German at a language school after work."
+        },
+        {
+          "key": "places:taxi:ferry dock",
+          "es": "muelle del ferri",
+          "ex": "The ferry dock is full of people on summer weekends."
+        },
+        {
+          "key": "places:taxi:hostel",
+          "es": "albergue",
+          "ex": "We stayed in a cheap hostel near the station."
+        },
+        {
+          "key": "places:taxi:car rental",
+          "es": "alquiler de coches",
+          "ex": "We picked up a small car at the car rental near the airport."
+        },
+        {
+          "key": "places:taxi:office tower",
+          "es": "torre de oficinas",
+          "ex": "Her company is on the top floor of the tallest office tower."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 20
+    },
+    {
+      "id": "b1-vb-46",
+      "order": 46,
+      "cefr": "B1",
+      "title": {
+        "en": "Media and news",
+        "es": "Medios y noticias"
+      },
+      "theme": "media-news",
+      "unit": {
+        "level": "B1",
+        "n": 15
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-46:headline",
+          "w": "headline",
+          "es": "titular",
+          "pos": "n",
+          "ex": "The headline said that the city will build a new park.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:journalist",
+          "w": "journalist",
+          "es": "periodista",
+          "pos": "n",
+          "ex": "The journalist asked the mayor three difficult questions.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:article",
+          "w": "article",
+          "es": "artículo",
+          "pos": "n",
+          "ex": "I read an interesting article about robots yesterday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:documentary",
+          "w": "documentary",
+          "es": "documental",
+          "pos": "n",
+          "ex": "We watched a documentary about life in the ocean.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:reporter",
+          "w": "reporter",
+          "es": "reportero",
+          "pos": "n",
+          "ex": "A reporter was standing outside the school with a microphone.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:editor",
+          "w": "editor",
+          "es": "editor, redactor jefe",
+          "pos": "n",
+          "ex": "The editor decided to change the title of the story.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:channel",
+          "w": "channel",
+          "es": "canal de televisión",
+          "pos": "n",
+          "ex": "My brother always changes the channel during the break.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:episode",
+          "w": "episode",
+          "es": "episodio",
+          "pos": "n",
+          "ex": "I missed the last episode of my favourite series.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:audience",
+          "w": "audience",
+          "es": "público, audiencia",
+          "pos": "n",
+          "ex": "The audience clapped for a long time after the show.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:advertisement",
+          "w": "advertisement",
+          "es": "anuncio publicitario",
+          "pos": "n",
+          "ex": "This advertisement makes the product look very exciting.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:magazine",
+          "w": "magazine",
+          "es": "revista",
+          "pos": "n",
+          "ex": "She buys a fashion magazine every month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:columnist",
+          "w": "columnist",
+          "es": "columnista",
+          "pos": "n",
+          "ex": "The columnist writes about food in the weekend paper.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:scandal",
+          "w": "scandal",
+          "es": "escándalo",
+          "pos": "n",
+          "ex": "The scandal made the minister lose his job.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:bulletin",
+          "w": "bulletin",
+          "es": "boletín de noticias",
+          "pos": "n",
+          "ex": "The news bulletin starts at six o'clock.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:subscriber",
+          "w": "subscriber",
+          "es": "suscriptor",
+          "pos": "n",
+          "ex": "He is a subscriber to an online science magazine.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:viewer",
+          "w": "viewer",
+          "es": "telespectador",
+          "pos": "n",
+          "ex": "Millions of viewers watched the final on television.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:tabloid",
+          "w": "tabloid",
+          "es": "periódico sensacionalista",
+          "pos": "n",
+          "ex": "The tabloid printed a photo of the singer on holiday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:caption",
+          "w": "caption",
+          "es": "pie de foto",
+          "pos": "n",
+          "ex": "The caption under the photo gave the name of the village.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:front page",
+          "w": "front page",
+          "es": "portada",
+          "pos": "n",
+          "ex": "The accident was on the front page of every newspaper.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:newsletter",
+          "w": "newsletter",
+          "es": "boletín informativo",
+          "pos": "n",
+          "ex": "Our school sends a newsletter to parents every month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:newsreader",
+          "w": "newsreader",
+          "es": "presentador de noticias",
+          "pos": "n",
+          "ex": "The newsreader looked serious when she read the story.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:celebrity",
+          "w": "celebrity",
+          "es": "famoso, celebridad",
+          "pos": "n",
+          "ex": "The celebrity arrived in a black car and waved to the fans.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:paparazzi",
+          "w": "paparazzi",
+          "es": "paparazzi",
+          "pos": "n",
+          "ex": "The paparazzi followed the actor everywhere he went.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:censorship",
+          "w": "censorship",
+          "es": "censura",
+          "pos": "n",
+          "ex": "Many people are against censorship on the internet.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-46:press conference",
+          "w": "press conference",
+          "es": "rueda de prensa",
+          "pos": "n",
+          "ex": "The coach answered questions at the press conference.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-47",
+      "order": 47,
+      "cefr": "B1",
+      "title": {
+        "en": "Environment and pollution",
+        "es": "Medio ambiente y contaminación"
+      },
+      "theme": "environment-pollution",
+      "unit": {
+        "level": "B1",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-47:landfill",
+          "w": "landfill",
+          "es": "vertedero",
+          "pos": "n",
+          "ex": "Most of our rubbish ends up in a landfill outside the city.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:emissions",
+          "w": "emissions",
+          "es": "emisiones",
+          "pos": "n",
+          "ex": "Cars produce emissions that harm the air.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:climate change",
+          "w": "climate change",
+          "es": "cambio climático",
+          "pos": "n",
+          "ex": "Climate change is making summers hotter.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:solar panel",
+          "w": "solar panel",
+          "es": "panel solar",
+          "pos": "n",
+          "ex": "They put a solar panel on the roof of the school.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:wind farm",
+          "w": "wind farm",
+          "es": "parque eólico",
+          "pos": "n",
+          "ex": "There is a big wind farm near the coast.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:wind turbine",
+          "w": "wind turbine",
+          "es": "aerogenerador",
+          "pos": "n",
+          "ex": "Each wind turbine can give power to hundreds of homes.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:rubbish",
+          "w": "rubbish",
+          "es": "basura",
+          "pos": "n",
+          "ex": "Please put your rubbish in the bin.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:oil spill",
+          "w": "oil spill",
+          "es": "derrame de petróleo",
+          "pos": "n",
+          "ex": "The oil spill killed thousands of sea birds.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:endangered species",
+          "w": "endangered species",
+          "es": "especie en peligro",
+          "pos": "n",
+          "ex": "The panda is an endangered species.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:ozone layer",
+          "w": "ozone layer",
+          "es": "capa de ozono",
+          "pos": "n",
+          "ex": "The ozone layer protects us from the sun's rays.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:exhaust fumes",
+          "w": "exhaust fumes",
+          "es": "gases de escape",
+          "pos": "n",
+          "ex": "Exhaust fumes make it hard to breathe on busy roads.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:smog",
+          "w": "smog",
+          "es": "smog, niebla contaminante",
+          "pos": "n",
+          "ex": "Thick smog covered the city this morning.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:sewage",
+          "w": "sewage",
+          "es": "aguas residuales",
+          "pos": "n",
+          "ex": "Sewage must be cleaned before it goes into the river.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:wildlife",
+          "w": "wildlife",
+          "es": "fauna y flora silvestres",
+          "pos": "n",
+          "ex": "The park is a safe place for local wildlife.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:nature reserve",
+          "w": "nature reserve",
+          "es": "reserva natural",
+          "pos": "n",
+          "ex": "We walked through a nature reserve and saw some deer.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:compost",
+          "w": "compost",
+          "es": "abono orgánico, compost",
+          "pos": "n",
+          "ex": "We put fruit skins and leaves in the compost.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:bottle bank",
+          "w": "bottle bank",
+          "es": "contenedor de vidrio",
+          "pos": "n",
+          "ex": "Glass bottles go in the bottle bank.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:single-use plastic",
+          "w": "single-use plastic",
+          "es": "plástico de un solo uso",
+          "pos": "n",
+          "ex": "Many shops now ban single-use plastic.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:pesticide",
+          "w": "pesticide",
+          "es": "pesticida",
+          "pos": "n",
+          "ex": "Farmers use less pesticide on organic vegetables.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:extinction",
+          "w": "extinction",
+          "es": "extinción",
+          "pos": "n",
+          "ex": "Many animals are close to extinction because of hunting.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:natural resources",
+          "w": "natural resources",
+          "es": "recursos naturales",
+          "pos": "n",
+          "ex": "Water and wood are important natural resources.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:reusable bag",
+          "w": "reusable bag",
+          "es": "bolsa reutilizable",
+          "pos": "n",
+          "ex": "I always take a reusable bag to the supermarket.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:recycling bin",
+          "w": "recycling bin",
+          "es": "contenedor de reciclaje",
+          "pos": "n",
+          "ex": "The yellow recycling bin is for plastic and cans.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:toxic waste",
+          "w": "toxic waste",
+          "es": "residuos tóxicos",
+          "pos": "n",
+          "ex": "The factory dumped toxic waste in the lake.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-47:food chain",
+          "w": "food chain",
+          "es": "cadena alimentaria",
+          "pos": "n",
+          "ex": "Small fish are at the bottom of the food chain.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-48",
+      "order": 48,
+      "cefr": "B1",
+      "title": {
+        "en": "Crime and law",
+        "es": "Delito y ley"
+      },
+      "theme": "crime-law",
+      "unit": {
+        "level": "B1",
+        "n": 13
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-48:burglar",
+          "w": "burglar",
+          "es": "ladrón (de casas)",
+          "pos": "n",
+          "ex": "A burglar broke into the house while the family was away.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:burglary",
+          "w": "burglary",
+          "es": "robo con allanamiento",
+          "pos": "n",
+          "ex": "The burglary happened while everyone was on holiday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:thief",
+          "w": "thief",
+          "es": "ladrón",
+          "pos": "n",
+          "ex": "The thief ran away with my bag.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:theft",
+          "w": "theft",
+          "es": "robo, hurto",
+          "pos": "n",
+          "ex": "The theft of the painting shocked the whole town.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:robbery",
+          "w": "robbery",
+          "es": "atraco",
+          "pos": "n",
+          "ex": "There was a robbery at the bank on Friday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:shoplifting",
+          "w": "shoplifting",
+          "es": "hurto en tiendas",
+          "pos": "n",
+          "ex": "Shoplifting costs shops a lot of money every year.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:vandalism",
+          "w": "vandalism",
+          "es": "vandalismo",
+          "pos": "n",
+          "ex": "Vandalism in the park made the neighbours angry.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:fraud",
+          "w": "fraud",
+          "es": "fraude",
+          "pos": "n",
+          "ex": "He was sent to prison for tax fraud.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:fingerprint",
+          "w": "fingerprint",
+          "es": "huella dactilar",
+          "pos": "n",
+          "ex": "The police found a fingerprint on the window.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:victim",
+          "w": "victim",
+          "es": "víctima",
+          "pos": "n",
+          "ex": "The victim was not hurt, but she was very scared.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:jury",
+          "w": "jury",
+          "es": "jurado",
+          "pos": "n",
+          "ex": "The jury listened carefully to both sides.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:verdict",
+          "w": "verdict",
+          "es": "veredicto",
+          "pos": "n",
+          "ex": "The jury gave its verdict after two days.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:sentence",
+          "w": "sentence",
+          "es": "condena, sentencia",
+          "pos": "n",
+          "ex": "The judge gave him a sentence of five years.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:prison",
+          "w": "prison",
+          "es": "prisión, cárcel",
+          "pos": "n",
+          "ex": "The man spent three years in prison.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:prisoner",
+          "w": "prisoner",
+          "es": "preso, prisionero",
+          "pos": "n",
+          "ex": "The prisoner was allowed to call his family.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:lawyer",
+          "w": "lawyer",
+          "es": "abogado",
+          "pos": "n",
+          "ex": "Her lawyer said that she was not guilty.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:trial",
+          "w": "trial",
+          "es": "juicio",
+          "pos": "n",
+          "ex": "The trial will start next Monday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:offence",
+          "w": "offence",
+          "es": "delito, infracción",
+          "pos": "n",
+          "ex": "Driving without a licence is a serious offence.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:criminal",
+          "w": "criminal",
+          "es": "criminal",
+          "pos": "n",
+          "ex": "The police caught the criminal near the station.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:weapon",
+          "w": "weapon",
+          "es": "arma",
+          "pos": "n",
+          "ex": "The police never found the weapon.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:mugging",
+          "w": "mugging",
+          "es": "atraco callejero",
+          "pos": "n",
+          "ex": "There was a mugging near the bus stop last night.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:security camera",
+          "w": "security camera",
+          "es": "cámara de seguridad",
+          "pos": "n",
+          "ex": "A security camera filmed the man leaving the shop.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:pickpocket",
+          "w": "pickpocket",
+          "es": "carterista",
+          "pos": "n",
+          "ex": "Be careful, there are pickpockets in crowded places.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:kidnapping",
+          "w": "kidnapping",
+          "es": "secuestro",
+          "pos": "n",
+          "ex": "The film is about the kidnapping of a rich man's son.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-48:handcuffs",
+          "w": "handcuffs",
+          "es": "esposas",
+          "pos": "n",
+          "ex": "The officer put handcuffs on the thief.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-49",
+      "order": 49,
+      "cefr": "B1",
+      "title": {
+        "en": "Money and finance",
+        "es": "Dinero y finanzas"
+      },
+      "theme": "money-finance",
+      "unit": {
+        "level": "B1",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-49:salary",
+          "w": "salary",
+          "es": "sueldo",
+          "pos": "n",
+          "ex": "Her salary is paid on the last day of the month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:wage",
+          "w": "wage",
+          "es": "salario por horas",
+          "pos": "n",
+          "ex": "The minimum wage went up this year.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:income",
+          "w": "income",
+          "es": "ingresos",
+          "pos": "n",
+          "ex": "His main income comes from teaching.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:savings",
+          "w": "savings",
+          "es": "ahorros",
+          "pos": "n",
+          "ex": "I'm using my savings to buy a new laptop.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:debt",
+          "w": "debt",
+          "es": "deuda",
+          "pos": "n",
+          "ex": "They have a lot of debt after buying the house.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:loan",
+          "w": "loan",
+          "es": "préstamo",
+          "pos": "n",
+          "ex": "He asked the bank for a loan to start a business.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:mortgage",
+          "w": "mortgage",
+          "es": "hipoteca",
+          "pos": "n",
+          "ex": "They pay the mortgage every month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:interest rate",
+          "w": "interest rate",
+          "es": "tipo de interés",
+          "pos": "n",
+          "ex": "A low interest rate makes loans cheaper.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:credit card",
+          "w": "credit card",
+          "es": "tarjeta de crédito",
+          "pos": "n",
+          "ex": "Can I pay by credit card?",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:bank account",
+          "w": "bank account",
+          "es": "cuenta bancaria",
+          "pos": "n",
+          "ex": "She opened a bank account when she started working.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:cash",
+          "w": "cash",
+          "es": "dinero en efectivo",
+          "pos": "n",
+          "ex": "I only have cash, no card.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:cashpoint",
+          "w": "cashpoint",
+          "es": "cajero automático",
+          "pos": "n",
+          "ex": "There is a cashpoint outside the supermarket.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:cheque",
+          "w": "cheque",
+          "es": "cheque",
+          "pos": "n",
+          "ex": "My grandfather still pays some bills with a cheque.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:tax",
+          "w": "tax",
+          "es": "impuesto",
+          "pos": "n",
+          "ex": "You pay tax on the money you earn.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:receipt",
+          "w": "receipt",
+          "es": "recibo, ticket de compra",
+          "pos": "n",
+          "ex": "Keep the receipt in case you want to return the shirt.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:invoice",
+          "w": "invoice",
+          "es": "factura",
+          "pos": "n",
+          "ex": "The company sent us an invoice for the repair.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:pension",
+          "w": "pension",
+          "es": "pensión, jubilación",
+          "pos": "n",
+          "ex": "My grandmother gets a small pension every month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:bill",
+          "w": "bill",
+          "es": "factura, cuenta",
+          "pos": "n",
+          "ex": "The electricity bill was higher than usual this winter.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:currency",
+          "w": "currency",
+          "es": "moneda, divisa",
+          "pos": "n",
+          "ex": "The euro is the currency of many European countries.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:profit",
+          "w": "profit",
+          "es": "beneficio, ganancia",
+          "pos": "n",
+          "ex": "The shop made a small profit last month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:exchange rate",
+          "w": "exchange rate",
+          "es": "tipo de cambio",
+          "pos": "n",
+          "ex": "The exchange rate is better at the bank than at the airport.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:banknote",
+          "w": "banknote",
+          "es": "billete",
+          "pos": "n",
+          "ex": "He found a ten-euro banknote in his jacket.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:coin",
+          "w": "coin",
+          "es": "moneda (pieza)",
+          "pos": "n",
+          "ex": "I need a coin for the shopping trolley.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:price tag",
+          "w": "price tag",
+          "es": "etiqueta de precio",
+          "pos": "n",
+          "ex": "The price tag was still on the new jacket.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:fee",
+          "w": "fee",
+          "es": "cuota, tarifa",
+          "pos": "n",
+          "ex": "There is a small fee to enter the museum.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-50",
+      "order": 50,
+      "cefr": "B1",
+      "title": {
+        "en": "Social media and technology",
+        "es": "Redes sociales y tecnología"
+      },
+      "theme": "social-media-tech",
+      "unit": {
+        "level": "B1",
+        "n": 6
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-50:username",
+          "w": "username",
+          "es": "nombre de usuario",
+          "pos": "n",
+          "ex": "Choose a username that is easy to remember.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:password",
+          "w": "password",
+          "es": "contraseña",
+          "pos": "n",
+          "ex": "Never share your password with anyone.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:profile",
+          "w": "profile",
+          "es": "perfil",
+          "pos": "n",
+          "ex": "She changed her profile photo yesterday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:follower",
+          "w": "follower",
+          "es": "seguidor",
+          "pos": "n",
+          "ex": "The singer has two million followers online.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:hashtag",
+          "w": "hashtag",
+          "es": "etiqueta (#)",
+          "pos": "n",
+          "ex": "Add a hashtag so that people can find your video.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:notification",
+          "w": "notification",
+          "es": "notificación",
+          "pos": "n",
+          "ex": "I turned off the notification sounds on my phone.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:selfie",
+          "w": "selfie",
+          "es": "selfi, autofoto",
+          "pos": "n",
+          "ex": "They took a selfie in front of the castle.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:influencer",
+          "w": "influencer",
+          "es": "influencer",
+          "pos": "n",
+          "ex": "The influencer shows her favourite books to her fans.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:app",
+          "w": "app",
+          "es": "aplicación",
+          "pos": "n",
+          "ex": "This app helps me learn new words every day.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:login",
+          "w": "login",
+          "es": "inicio de sesión",
+          "pos": "n",
+          "ex": "I forgot my login details for the school website.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:keyboard",
+          "w": "keyboard",
+          "es": "teclado",
+          "pos": "n",
+          "ex": "The keyboard on my old laptop is broken.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:battery",
+          "w": "battery",
+          "es": "batería",
+          "pos": "n",
+          "ex": "My phone battery dies by the afternoon.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:charger",
+          "w": "charger",
+          "es": "cargador",
+          "pos": "n",
+          "ex": "Can I borrow your charger for a few minutes?",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:headphones",
+          "w": "headphones",
+          "es": "auriculares",
+          "pos": "n",
+          "ex": "He wears headphones on the bus to listen to music.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:webcam",
+          "w": "webcam",
+          "es": "cámara web",
+          "pos": "n",
+          "ex": "Turn on your webcam so the teacher can see you.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:memory stick",
+          "w": "memory stick",
+          "es": "memoria USB",
+          "pos": "n",
+          "ex": "I saved my homework on a memory stick.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:wi-fi",
+          "w": "wi-fi",
+          "es": "wifi",
+          "pos": "n",
+          "ex": "The café has free wi-fi for customers.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:attachment",
+          "w": "attachment",
+          "es": "archivo adjunto",
+          "pos": "n",
+          "ex": "I could not open the attachment in your email.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:inbox",
+          "w": "inbox",
+          "es": "bandeja de entrada",
+          "pos": "n",
+          "ex": "My inbox is full of messages from work.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:spam",
+          "w": "spam",
+          "es": "correo basura",
+          "pos": "n",
+          "ex": "Most of these emails are spam, so I delete them.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:cyberbullying",
+          "w": "cyberbullying",
+          "es": "ciberacoso",
+          "pos": "n",
+          "ex": "Cyberbullying can make young people feel very lonely.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:streaming",
+          "w": "streaming",
+          "es": "transmisión en línea",
+          "pos": "n",
+          "ex": "Streaming has changed the way we watch films.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:software",
+          "w": "software",
+          "es": "programa informático",
+          "pos": "n",
+          "ex": "You need to install new software on the computer.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:laptop",
+          "w": "laptop",
+          "es": "portátil",
+          "pos": "n",
+          "ex": "She carries her laptop to class every day.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-50:gadget",
+          "w": "gadget",
+          "es": "aparato, artilugio",
+          "pos": "n",
+          "ex": "He loves buying every new gadget he sees.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-51",
+      "order": 51,
+      "cefr": "B1",
+      "title": {
+        "en": "Education and exams",
+        "es": "Educación y exámenes"
+      },
+      "theme": "education-exams",
+      "unit": {
+        "level": "B1",
+        "n": 16
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-51:assignment",
+          "w": "assignment",
+          "es": "trabajo, tarea asignada",
+          "pos": "n",
+          "ex": "Our last assignment was a short essay about the future.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:diploma",
+          "w": "diploma",
+          "es": "diploma",
+          "pos": "n",
+          "ex": "She received a diploma after finishing the course.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:certificate",
+          "w": "certificate",
+          "es": "certificado",
+          "pos": "n",
+          "ex": "He has a certificate in first aid.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:scholarship",
+          "w": "scholarship",
+          "es": "beca",
+          "pos": "n",
+          "ex": "She won a scholarship to study abroad.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:tuition fees",
+          "w": "tuition fees",
+          "es": "matrícula, tasas académicas",
+          "pos": "n",
+          "ex": "Tuition fees are very high at some universities.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:lecture",
+          "w": "lecture",
+          "es": "clase magistral, conferencia",
+          "pos": "n",
+          "ex": "The lecture on history lasted two hours.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:lecturer",
+          "w": "lecturer",
+          "es": "profesor universitario",
+          "pos": "n",
+          "ex": "The lecturer gave us a long list of books to read.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:seminar",
+          "w": "seminar",
+          "es": "seminario",
+          "pos": "n",
+          "ex": "We talk about the reading in a small seminar every week.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:campus",
+          "w": "campus",
+          "es": "campus universitario",
+          "pos": "n",
+          "ex": "Many students live on campus in their first year.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:semester",
+          "w": "semester",
+          "es": "semestre",
+          "pos": "n",
+          "ex": "The second semester starts in February.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:timetable",
+          "w": "timetable",
+          "es": "horario de clases",
+          "pos": "n",
+          "ex": "I check my timetable every Sunday night.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:syllabus",
+          "w": "syllabus",
+          "es": "programa de estudios",
+          "pos": "n",
+          "ex": "The syllabus lists all the topics for the course.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:essay",
+          "w": "essay",
+          "es": "redacción, ensayo",
+          "pos": "n",
+          "ex": "I have to write an essay about my town by Friday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:dissertation",
+          "w": "dissertation",
+          "es": "tesina, trabajo final",
+          "pos": "n",
+          "ex": "He spent six months on his dissertation.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:tutor",
+          "w": "tutor",
+          "es": "tutor",
+          "pos": "n",
+          "ex": "My tutor gave me good advice about my project.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:textbook",
+          "w": "textbook",
+          "es": "libro de texto",
+          "pos": "n",
+          "ex": "The textbook has a lot of pictures and exercises.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:revision",
+          "w": "revision",
+          "es": "repaso (para un examen)",
+          "pos": "n",
+          "ex": "I'm doing revision for my science test.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:curriculum",
+          "w": "curriculum",
+          "es": "plan de estudios",
+          "pos": "n",
+          "ex": "Music is part of the school curriculum in this country.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:coursework",
+          "w": "coursework",
+          "es": "trabajo de curso",
+          "pos": "n",
+          "ex": "Coursework counts for forty percent of the final mark.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:plagiarism",
+          "w": "plagiarism",
+          "es": "plagio",
+          "pos": "n",
+          "ex": "Plagiarism means copying someone else's work.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:undergraduate",
+          "w": "undergraduate",
+          "es": "estudiante de grado",
+          "pos": "n",
+          "ex": "As an undergraduate, she studied biology.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:headteacher",
+          "w": "headteacher",
+          "es": "director de colegio",
+          "pos": "n",
+          "ex": "The headteacher spoke to the students in the hall.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:report card",
+          "w": "report card",
+          "es": "boletín de notas",
+          "pos": "n",
+          "ex": "My parents were happy with my report card.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:entrance exam",
+          "w": "entrance exam",
+          "es": "examen de ingreso",
+          "pos": "n",
+          "ex": "He is studying hard for the university entrance exam.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:multiple choice",
+          "w": "multiple choice",
+          "es": "de opción múltiple",
+          "pos": "phr",
+          "ex": "The test has twenty multiple choice questions.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-52",
+      "order": 52,
+      "cefr": "B1",
+      "title": {
+        "en": "Health and lifestyle",
+        "es": "Salud y estilo de vida"
+      },
+      "theme": "health-lifestyle",
+      "unit": {
+        "level": "B1",
+        "n": 8
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-52:symptom",
+          "w": "symptom",
+          "es": "síntoma",
+          "pos": "n",
+          "ex": "A high temperature is a common symptom of flu.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:diagnosis",
+          "w": "diagnosis",
+          "es": "diagnóstico",
+          "pos": "n",
+          "ex": "The doctor gave her diagnosis after the tests.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:prescription",
+          "w": "prescription",
+          "es": "receta médica",
+          "pos": "n",
+          "ex": "You need a prescription to buy this medicine.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:injection",
+          "w": "injection",
+          "es": "inyección",
+          "pos": "n",
+          "ex": "The nurse gave me an injection in my arm.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:vaccine",
+          "w": "vaccine",
+          "es": "vacuna",
+          "pos": "n",
+          "ex": "Scientists worked fast to make a new vaccine.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:allergy",
+          "w": "allergy",
+          "es": "alergia",
+          "pos": "n",
+          "ex": "My brother has an allergy to nuts.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:infection",
+          "w": "infection",
+          "es": "infección",
+          "pos": "n",
+          "ex": "The cut got an infection because it was dirty.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:injury",
+          "w": "injury",
+          "es": "lesión, herida",
+          "pos": "n",
+          "ex": "He missed the match because of a knee injury.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:bruise",
+          "w": "bruise",
+          "es": "moretón",
+          "pos": "n",
+          "ex": "I fell off my bike and got a big bruise on my leg.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:sprain",
+          "w": "sprain",
+          "es": "esguince",
+          "pos": "n",
+          "ex": "She has a sprain in her ankle, so she can't run.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:nutrition",
+          "w": "nutrition",
+          "es": "nutrición",
+          "pos": "n",
+          "ex": "Good nutrition is important for growing children.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:calorie",
+          "w": "calorie",
+          "es": "caloría",
+          "pos": "n",
+          "ex": "A chocolate bar has about two hundred calories.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:vitamin",
+          "w": "vitamin",
+          "es": "vitamina",
+          "pos": "n",
+          "ex": "Oranges are full of vitamin C.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:protein",
+          "w": "protein",
+          "es": "proteína",
+          "pos": "n",
+          "ex": "Eggs and fish are a good source of protein.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:workout",
+          "w": "workout",
+          "es": "sesión de ejercicio",
+          "pos": "n",
+          "ex": "My workout at the gym lasts about an hour.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:insomnia",
+          "w": "insomnia",
+          "es": "insomnio",
+          "pos": "n",
+          "ex": "Stress can cause insomnia.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:wellbeing",
+          "w": "wellbeing",
+          "es": "bienestar",
+          "pos": "n",
+          "ex": "Spending time outdoors is good for your wellbeing.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:check-up",
+          "w": "check-up",
+          "es": "revisión médica",
+          "pos": "n",
+          "ex": "I go to the dentist for a check-up twice a year.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:ambulance",
+          "w": "ambulance",
+          "es": "ambulancia",
+          "pos": "n",
+          "ex": "An ambulance arrived at the scene in five minutes.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:surgery",
+          "w": "surgery",
+          "es": "cirugía, operación",
+          "pos": "n",
+          "ex": "He needed surgery after the accident.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:painkiller",
+          "w": "painkiller",
+          "es": "analgésico",
+          "pos": "n",
+          "ex": "Take a painkiller if the pain gets worse.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:bandage",
+          "w": "bandage",
+          "es": "venda",
+          "pos": "n",
+          "ex": "The nurse put a bandage on his hand.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:stomach ache",
+          "w": "stomach ache",
+          "es": "dolor de estómago",
+          "pos": "n",
+          "ex": "I had a stomach ache after eating too much cake.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:flu",
+          "w": "flu",
+          "es": "gripe",
+          "pos": "n",
+          "ex": "Half of my class is at home with the flu.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-52:first aid",
+          "w": "first aid",
+          "es": "primeros auxilios",
+          "pos": "n",
+          "ex": "Everyone in the team learned first aid last summer.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-53",
+      "order": 53,
+      "cefr": "B1",
+      "title": {
+        "en": "Travel and tourism",
+        "es": "Viajes y turismo"
+      },
+      "theme": "travel-tourism",
+      "unit": {
+        "level": "B1",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-53:accommodation",
+          "w": "accommodation",
+          "es": "alojamiento",
+          "pos": "n",
+          "ex": "The price includes flights and accommodation.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:reservation",
+          "w": "reservation",
+          "es": "reserva",
+          "pos": "n",
+          "ex": "I made a reservation for four people at eight o'clock.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:check-in",
+          "w": "check-in",
+          "es": "registro (en aeropuerto u hotel)",
+          "pos": "n",
+          "ex": "The check-in desk opens three hours before the flight.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:boarding pass",
+          "w": "boarding pass",
+          "es": "tarjeta de embarque",
+          "pos": "n",
+          "ex": "Show your boarding pass at the gate.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:departure",
+          "w": "departure",
+          "es": "salida",
+          "pos": "n",
+          "ex": "The departure time is half past seven.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:arrival",
+          "w": "arrival",
+          "es": "llegada",
+          "pos": "n",
+          "ex": "After our arrival, we took a taxi to the hotel.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:luggage",
+          "w": "luggage",
+          "es": "equipaje",
+          "pos": "n",
+          "ex": "My luggage was heavy, so I paid extra.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:baggage",
+          "w": "baggage",
+          "es": "equipaje (aeropuerto)",
+          "pos": "n",
+          "ex": "Please wait for your baggage near belt number three.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:souvenir",
+          "w": "souvenir",
+          "es": "recuerdo",
+          "pos": "n",
+          "ex": "I bought a small souvenir for my grandmother.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:excursion",
+          "w": "excursion",
+          "es": "excursión",
+          "pos": "n",
+          "ex": "We went on an excursion to a famous castle.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:guidebook",
+          "w": "guidebook",
+          "es": "guía de viaje",
+          "pos": "n",
+          "ex": "The guidebook recommends a cheap restaurant near the beach.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:brochure",
+          "w": "brochure",
+          "es": "folleto",
+          "pos": "n",
+          "ex": "The hotel sent us a colourful brochure.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:destination",
+          "w": "destination",
+          "es": "destino",
+          "pos": "n",
+          "ex": "Spain is a popular holiday destination.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:visa",
+          "w": "visa",
+          "es": "visado",
+          "pos": "n",
+          "ex": "You need a visa to enter some countries.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:tourist",
+          "w": "tourist",
+          "es": "turista",
+          "pos": "n",
+          "ex": "The old town is full of tourists in August.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:resort",
+          "w": "resort",
+          "es": "complejo turístico",
+          "pos": "n",
+          "ex": "We stayed at a beach resort with three pools.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:package holiday",
+          "w": "package holiday",
+          "es": "viaje organizado",
+          "pos": "n",
+          "ex": "A package holiday includes flights, hotel and meals.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:terminal",
+          "w": "terminal",
+          "es": "terminal",
+          "pos": "n",
+          "ex": "Our flight leaves from terminal two.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:gate",
+          "w": "gate",
+          "es": "puerta de embarque",
+          "pos": "n",
+          "ex": "The plane leaves from gate twelve.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:passenger",
+          "w": "passenger",
+          "es": "pasajero",
+          "pos": "n",
+          "ex": "Every passenger must wear a seat belt.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:journey",
+          "w": "journey",
+          "es": "viaje, trayecto",
+          "pos": "n",
+          "ex": "The journey from Madrid to Paris takes about two hours by plane.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:backpacker",
+          "w": "backpacker",
+          "es": "mochilero",
+          "pos": "n",
+          "ex": "The backpacker travelled around Asia for six months.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:campsite",
+          "w": "campsite",
+          "es": "camping",
+          "pos": "n",
+          "ex": "The campsite is next to a quiet lake.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:jet lag",
+          "w": "jet lag",
+          "es": "desfase horario",
+          "pos": "n",
+          "ex": "I had terrible jet lag after the long flight.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-53:sunscreen",
+          "w": "sunscreen",
+          "es": "protector solar",
+          "pos": "n",
+          "ex": "Don't forget to put on sunscreen at the beach.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-54",
+      "order": 54,
+      "cefr": "B1",
+      "title": {
+        "en": "Work and careers",
+        "es": "Trabajo y carrera profesional"
+      },
+      "theme": "work-careers",
+      "unit": {
+        "level": "B1",
+        "n": 12
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-54:CV",
+          "w": "CV",
+          "es": "currículum",
+          "pos": "n",
+          "ex": "Send your CV and a short letter to the manager.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:application form",
+          "w": "application form",
+          "es": "formulario de solicitud",
+          "pos": "n",
+          "ex": "Please fill in the application form in capital letters.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:vacancy",
+          "w": "vacancy",
+          "es": "puesto vacante",
+          "pos": "n",
+          "ex": "There is a vacancy for a receptionist at the hotel.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:employer",
+          "w": "employer",
+          "es": "empleador",
+          "pos": "n",
+          "ex": "My employer gives us a day off on our birthday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:employee",
+          "w": "employee",
+          "es": "empleado",
+          "pos": "n",
+          "ex": "The company has more than two hundred employees.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:promotion",
+          "w": "promotion",
+          "es": "ascenso",
+          "pos": "n",
+          "ex": "She got a promotion after two years in the company.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:career",
+          "w": "career",
+          "es": "carrera profesional",
+          "pos": "n",
+          "ex": "He started his career as a waiter.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:qualification",
+          "w": "qualification",
+          "es": "titulación, cualificación",
+          "pos": "n",
+          "ex": "You need a teaching qualification for this job.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:overtime",
+          "w": "overtime",
+          "es": "horas extra",
+          "pos": "n",
+          "ex": "We worked overtime to finish the project.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:shift",
+          "w": "shift",
+          "es": "turno de trabajo",
+          "pos": "n",
+          "ex": "My shift starts at six in the morning.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:resignation",
+          "w": "resignation",
+          "es": "dimisión",
+          "pos": "n",
+          "ex": "He gave his resignation to the boss on Monday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:unemployment",
+          "w": "unemployment",
+          "es": "desempleo",
+          "pos": "n",
+          "ex": "Unemployment is high in the north of the country.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:trainee",
+          "w": "trainee",
+          "es": "persona en prácticas",
+          "pos": "n",
+          "ex": "The trainee learns how to use the machines.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:apprenticeship",
+          "w": "apprenticeship",
+          "es": "formación de aprendiz",
+          "pos": "n",
+          "ex": "He is doing an apprenticeship as an electrician.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:internship",
+          "w": "internship",
+          "es": "prácticas profesionales",
+          "pos": "n",
+          "ex": "She did an internship at a news company last summer.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:workplace",
+          "w": "workplace",
+          "es": "lugar de trabajo",
+          "pos": "n",
+          "ex": "A friendly workplace makes people happier.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:job offer",
+          "w": "job offer",
+          "es": "oferta de trabajo",
+          "pos": "n",
+          "ex": "She accepted the job offer from the hospital.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:reference",
+          "w": "reference",
+          "es": "carta de referencia",
+          "pos": "n",
+          "ex": "My old boss wrote me a good reference.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:workload",
+          "w": "workload",
+          "es": "carga de trabajo",
+          "pos": "n",
+          "ex": "Her workload is very heavy before the holidays.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:department",
+          "w": "department",
+          "es": "departamento",
+          "pos": "n",
+          "ex": "He works in the sales department.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:headquarters",
+          "w": "headquarters",
+          "es": "sede central",
+          "pos": "n",
+          "ex": "The company's headquarters are in London.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:team leader",
+          "w": "team leader",
+          "es": "jefe de equipo",
+          "pos": "n",
+          "ex": "The team leader explained the plan to everyone.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:working hours",
+          "w": "working hours",
+          "es": "horario laboral",
+          "pos": "n",
+          "ex": "Our working hours are from nine to five.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:payslip",
+          "w": "payslip",
+          "es": "nómina",
+          "pos": "n",
+          "ex": "Check your payslip to see how much tax you paid.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-54:pay rise",
+          "w": "pay rise",
+          "es": "aumento de sueldo",
+          "pos": "n",
+          "ex": "He asked his boss for a pay rise.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-55",
+      "order": 55,
+      "cefr": "B1",
+      "title": {
+        "en": "Relationships and life events",
+        "es": "Relaciones y acontecimientos de la vida"
+      },
+      "theme": "relationships-life-events",
+      "unit": {
+        "level": "B1",
+        "n": 11
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-55:wedding",
+          "w": "wedding",
+          "es": "boda",
+          "pos": "n",
+          "ex": "Their wedding was on a sunny day in June.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:bride",
+          "w": "bride",
+          "es": "novia (el día de la boda)",
+          "pos": "n",
+          "ex": "The bride wore a long white dress.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:groom",
+          "w": "groom",
+          "es": "novio (el día de la boda)",
+          "pos": "n",
+          "ex": "The groom was very nervous before the ceremony.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:engagement",
+          "w": "engagement",
+          "es": "compromiso matrimonial",
+          "pos": "n",
+          "ex": "They announced their engagement at a family dinner.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:anniversary",
+          "w": "anniversary",
+          "es": "aniversario",
+          "pos": "n",
+          "ex": "My parents celebrate their anniversary every year.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:funeral",
+          "w": "funeral",
+          "es": "funeral",
+          "pos": "n",
+          "ex": "The whole family went to the funeral.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:newborn",
+          "w": "newborn",
+          "es": "recién nacido",
+          "pos": "n",
+          "ex": "The newborn slept for most of the day.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:graduation",
+          "w": "graduation",
+          "es": "graduación",
+          "pos": "n",
+          "ex": "We took many photos at her graduation.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:reunion",
+          "w": "reunion",
+          "es": "reencuentro",
+          "pos": "n",
+          "ex": "There is a school reunion next month.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:flatmate",
+          "w": "flatmate",
+          "es": "compañero de piso",
+          "pos": "n",
+          "ex": "My flatmate cooks dinner on Tuesdays.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:partner",
+          "w": "partner",
+          "es": "pareja",
+          "pos": "n",
+          "ex": "She moved to Italy to be with her partner.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:in-laws",
+          "w": "in-laws",
+          "es": "familia política",
+          "pos": "n",
+          "ex": "We visit my in-laws every Sunday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:stepfather",
+          "w": "stepfather",
+          "es": "padrastro",
+          "pos": "n",
+          "ex": "My stepfather taught me how to play chess.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:godmother",
+          "w": "godmother",
+          "es": "madrina",
+          "pos": "n",
+          "ex": "My godmother sends me a card on my birthday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:ancestor",
+          "w": "ancestor",
+          "es": "antepasado",
+          "pos": "n",
+          "ex": "One of my ancestors was a sailor.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:sibling",
+          "w": "sibling",
+          "es": "hermano o hermana",
+          "pos": "n",
+          "ex": "Do you have any siblings?",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:widow",
+          "w": "widow",
+          "es": "viuda",
+          "pos": "n",
+          "ex": "The widow lives alone in a small house.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:honeymoon",
+          "w": "honeymoon",
+          "es": "luna de miel",
+          "pos": "n",
+          "ex": "They spent their honeymoon on a tropical island.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:best man",
+          "w": "best man",
+          "es": "padrino de boda",
+          "pos": "n",
+          "ex": "The best man gave a funny speech at the party.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:fiancé",
+          "w": "fiancé",
+          "es": "prometido",
+          "pos": "n",
+          "ex": "She introduced her fiancé to her grandparents.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:retirement",
+          "w": "retirement",
+          "es": "jubilación",
+          "pos": "n",
+          "ex": "After his retirement, he started painting.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:adoption",
+          "w": "adoption",
+          "es": "adopción",
+          "pos": "n",
+          "ex": "The adoption made their family complete.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:pregnancy",
+          "w": "pregnancy",
+          "es": "embarazo",
+          "pos": "n",
+          "ex": "During her pregnancy, she walked every morning.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:couple",
+          "w": "couple",
+          "es": "pareja (dos personas)",
+          "pos": "n",
+          "ex": "The young couple bought a small flat.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-55:ceremony",
+          "w": "ceremony",
+          "es": "ceremonia",
+          "pos": "n",
+          "ex": "The ceremony was short but very emotional.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-56",
+      "order": 56,
+      "cefr": "B1",
+      "title": {
+        "en": "Arts and entertainment",
+        "es": "Arte y espectáculos"
+      },
+      "theme": "arts-entertainment",
+      "unit": {
+        "level": "B1",
+        "n": 4
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-56:sculpture",
+          "w": "sculpture",
+          "es": "escultura",
+          "pos": "n",
+          "ex": "There is a huge sculpture in front of the museum.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:exhibition",
+          "w": "exhibition",
+          "es": "exposición",
+          "pos": "n",
+          "ex": "We went to an exhibition of modern photography.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:masterpiece",
+          "w": "masterpiece",
+          "es": "obra maestra",
+          "pos": "n",
+          "ex": "Many people think this film is a masterpiece.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:portrait",
+          "w": "portrait",
+          "es": "retrato",
+          "pos": "n",
+          "ex": "The portrait of the queen hangs in the main hall.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:rehearsal",
+          "w": "rehearsal",
+          "es": "ensayo",
+          "pos": "n",
+          "ex": "The band has a rehearsal every Thursday evening.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:novel",
+          "w": "novel",
+          "es": "novela",
+          "pos": "n",
+          "ex": "I'm reading a long novel about a family in Chile.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:author",
+          "w": "author",
+          "es": "autor",
+          "pos": "n",
+          "ex": "The author signed copies of her new book.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:poem",
+          "w": "poem",
+          "es": "poema",
+          "pos": "n",
+          "ex": "We learned a short poem about the sea.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:melody",
+          "w": "melody",
+          "es": "melodía",
+          "pos": "n",
+          "ex": "The melody of that song is easy to remember.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:orchestra",
+          "w": "orchestra",
+          "es": "orquesta",
+          "pos": "n",
+          "ex": "The orchestra played a piece by Mozart.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:composer",
+          "w": "composer",
+          "es": "compositor",
+          "pos": "n",
+          "ex": "The composer wrote the music for three films.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:soundtrack",
+          "w": "soundtrack",
+          "es": "banda sonora",
+          "pos": "n",
+          "ex": "The soundtrack of the film is fantastic.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:trailer",
+          "w": "trailer",
+          "es": "tráiler",
+          "pos": "n",
+          "ex": "I watched the trailer, and now I want to see the film.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:screenplay",
+          "w": "screenplay",
+          "es": "guion de cine",
+          "pos": "n",
+          "ex": "She wrote the screenplay in just three weeks.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:thriller",
+          "w": "thriller",
+          "es": "película o novela de suspense",
+          "pos": "n",
+          "ex": "This thriller kept me awake until midnight.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:sequel",
+          "w": "sequel",
+          "es": "secuela",
+          "pos": "n",
+          "ex": "The sequel is not as good as the first film.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:applause",
+          "w": "applause",
+          "es": "aplauso",
+          "pos": "n",
+          "ex": "The singer left the stage to loud applause.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:curtain",
+          "w": "curtain",
+          "es": "telón",
+          "pos": "n",
+          "ex": "The curtain went up and the play began.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:special effects",
+          "w": "special effects",
+          "es": "efectos especiales",
+          "pos": "n",
+          "ex": "The special effects in this film look very real.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:stand-up comedy",
+          "w": "stand-up comedy",
+          "es": "monólogo cómico",
+          "pos": "n",
+          "ex": "We laughed a lot at the stand-up comedy show.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:playwright",
+          "w": "playwright",
+          "es": "dramaturgo",
+          "pos": "n",
+          "ex": "The playwright watched the first night from the back row.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:choir",
+          "w": "choir",
+          "es": "coro",
+          "pos": "n",
+          "ex": "She sings in the school choir.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:illustration",
+          "w": "illustration",
+          "es": "ilustración",
+          "pos": "n",
+          "ex": "Every page of the book has a beautiful illustration.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:backstage",
+          "w": "backstage",
+          "es": "entre bastidores",
+          "pos": "n",
+          "ex": "The actors waited backstage before the show.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-56:paintbrush",
+          "w": "paintbrush",
+          "es": "pincel",
+          "pos": "n",
+          "ex": "He cleaned the paintbrush with water.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "b1-vb-57",
+      "order": 57,
+      "cefr": "B1",
+      "title": {
+        "en": "Housing and property",
+        "es": "Vivienda y propiedad"
+      },
+      "theme": "housing-property",
+      "unit": {
+        "level": "B1",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-57:landlord",
+          "w": "landlord",
+          "es": "propietario (que alquila)",
+          "pos": "n",
+          "ex": "The landlord fixed the broken window yesterday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:tenant",
+          "w": "tenant",
+          "es": "inquilino",
+          "pos": "n",
+          "ex": "The new tenant moves in on Saturday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:lease",
+          "w": "lease",
+          "es": "contrato de alquiler",
+          "pos": "n",
+          "ex": "We signed a one-year lease for the flat.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:apartment",
+          "w": "apartment",
+          "es": "apartamento",
+          "pos": "n",
+          "ex": "They live in a small apartment near the park.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:estate agent",
+          "w": "estate agent",
+          "es": "agente inmobiliario",
+          "pos": "n",
+          "ex": "The estate agent showed us three houses today.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:property",
+          "w": "property",
+          "es": "propiedad, inmueble",
+          "pos": "n",
+          "ex": "Property is very expensive in the city centre.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:balcony",
+          "w": "balcony",
+          "es": "balcón",
+          "pos": "n",
+          "ex": "We have breakfast on the balcony in summer.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:attic",
+          "w": "attic",
+          "es": "desván, ático",
+          "pos": "n",
+          "ex": "Old boxes and toys are in the attic.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:basement",
+          "w": "basement",
+          "es": "sótano",
+          "pos": "n",
+          "ex": "The washing machine is in the basement.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:chimney",
+          "w": "chimney",
+          "es": "chimenea",
+          "pos": "n",
+          "ex": "Smoke was coming out of the chimney.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:fence",
+          "w": "fence",
+          "es": "valla",
+          "pos": "n",
+          "ex": "They built a wooden fence around the garden.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:lawn",
+          "w": "lawn",
+          "es": "césped",
+          "pos": "n",
+          "ex": "My dad cuts the lawn every Saturday.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:driveway",
+          "w": "driveway",
+          "es": "entrada para coches",
+          "pos": "n",
+          "ex": "Her car is parked in the driveway.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:ground floor",
+          "w": "ground floor",
+          "es": "planta baja",
+          "pos": "n",
+          "ex": "The kitchen is on the ground floor.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:central heating",
+          "w": "central heating",
+          "es": "calefacción central",
+          "pos": "n",
+          "ex": "The central heating comes on at six o'clock.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:air conditioning",
+          "w": "air conditioning",
+          "es": "aire acondicionado",
+          "pos": "n",
+          "ex": "The flat has air conditioning in every room.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:radiator",
+          "w": "radiator",
+          "es": "radiador",
+          "pos": "n",
+          "ex": "Put your wet gloves on the radiator.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:cupboard",
+          "w": "cupboard",
+          "es": "armario de cocina",
+          "pos": "n",
+          "ex": "The plates are in the cupboard above the sink.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:carpet",
+          "w": "carpet",
+          "es": "alfombra, moqueta",
+          "pos": "n",
+          "ex": "They put a new carpet in the living room.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:ceiling",
+          "w": "ceiling",
+          "es": "techo",
+          "pos": "n",
+          "ex": "There is a big crack in the ceiling.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:staircase",
+          "w": "staircase",
+          "es": "escalera",
+          "pos": "n",
+          "ex": "The old house has a beautiful wooden staircase.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:doorbell",
+          "w": "doorbell",
+          "es": "timbre",
+          "pos": "n",
+          "ex": "Someone rang the doorbell at midnight.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:rooftop",
+          "w": "rooftop",
+          "es": "azotea",
+          "pos": "n",
+          "ex": "We watched the fireworks from the rooftop.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:hallway",
+          "w": "hallway",
+          "es": "pasillo, vestíbulo",
+          "pos": "n",
+          "ex": "Leave your shoes in the hallway, please.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-57:letterbox",
+          "w": "letterbox",
+          "es": "buzón",
+          "pos": "n",
+          "ex": "The postman put the letter in the letterbox.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    }
+  ]
 }

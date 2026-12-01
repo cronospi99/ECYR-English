@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSnapshots } from './lib/bank-snapshots.mjs';
 import {
-  ACTIVITIES, BANK_LEVELS, cefrFromSlug, findInSentence, lemmaOf, levelSlug, resolveLesson, sourceItems,
+  ACTIVITIES, BANK_LEVELS, cefrFromSlug, findWordIn, lemmaOf, levelSlug, resolveLesson, resolveLevel, sourceItems,
 } from '../src/content/vocabBankCore.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -156,9 +156,9 @@ for (const { file, lesson: l } of lessons) {
     if (!w.w?.trim()) err(at, `palabra vacia (${w.key})`);
     if (!w.es?.trim()) err(at, `sin traduccion al espanol: ${w.key}${w.source === 'places' ? ' (los lugares de Taxi necesitan examples[].es)' : ''}`);
     const lk = w.w.toLowerCase();
-    if (lemmas.has(lk)) warn(at, `"${w.w}" aparece dos veces en la leccion (${lemmas.get(lk)} y ${w.key})`);
+    if (lemmas.has(lk) && !w.twin) warn(at, `"${w.w}" aparece dos veces en la leccion (${lemmas.get(lk)} y ${w.key})`);
     lemmas.set(lk, w.key);
-    if (w.ex && w.source !== 'places' && !findInSentence(w.ex, w.w)) (w.isNew ? err : warn)(at, `el ejemplo de "${w.w}" no contiene la palabra ni una forma flexionada: "${w.ex}"`);
+    if (w.ex && w.source !== 'places' && !findWordIn(w.ex, w)) (w.isNew ? err : warn)(at, `el ejemplo de "${w.w}" no contiene la palabra ni una forma flexionada: "${w.ex}"`);
     if (!w.ex && !w.isNew) { /* informativo: la actividad "completar" la omite */ }
     if (!w.isNew) { const c = covered.get(w.key) ?? []; c.push(l.id); covered.set(w.key, c); }
   }
@@ -183,6 +183,12 @@ for (const { file, lesson: l } of lessons) {
     if (!ex.key || !(ex.ex || ex.es)) err(at, `examples con key o texto vacio (${JSON.stringify(ex)})`);
     else if (!words.some((w) => w.key === ex.key)) err(at, `examples: la clave ${ex.key} no esta en la leccion`);
   }
+}
+
+// Tamano efectivo: lo que queda al quitar lo que ensena una leccion anterior del mismo nivel.
+for (const c of files) {
+  const ls = lessons.filter((x) => x.lesson.cefr === c && Array.isArray(x.lesson.refs)).map((x) => x.lesson);
+  for (const [id, r] of resolveLevel(ls, itemsOf)) if (r.words.length < 10) warn(`${id}`, `tamano efectivo ${r.words.length} (< 10): ${r.dropped.length} palabras ya estan en lecciones anteriores del nivel${VERBOSE ? ': ' + r.dropped.map((w) => w.key).join(', ') : ''}`);
 }
 
 // ------------------------------------------------------------------ cobertura --

@@ -14,7 +14,7 @@ import {
   CardsStage, ChoiceStage, FormsStage, ListenStage, MatchStage, SpeakStage,
   gapQuestion, reviewQuestion, sortQuestion, distractors, type Choice, type StageProps,
 } from './stages';
-import { findInSentence } from '@/content/vocabBank';
+import { findWordIn } from '@/content/vocabBank';
 import type { CefrLevel } from '@/content/types';
 
 type Kind = Exclude<Activity, 'quiz'> | 'review' | 'quiz';
@@ -139,7 +139,7 @@ function Player({ lesson, words, next }: { lesson: BankLesson; words: WordItem[]
   return (
     <Page
       back={{ to: bankPath(lesson.cefr), label: 'Vocabulary Bank' }}
-      eyebrow={`${lesson.cefr} · Unit ${lesson.unit.n} · ${lesson.size} words`}
+      eyebrow={`${lesson.cefr} · Unit ${lesson.unit.n} · ${words.length} words`}
       title={lesson.title.en}
       subtitle={lesson.title.es}
     >
@@ -182,10 +182,10 @@ function buildQuiz(words: WordItem[], missed: Set<string>): QuizItem[] {
     if (items.length >= Math.min(QUIZ_SIZE, words.length)) break;
     const kind = t++ % 3;
     const ctx = w.emoji && !w.img ? w.emoji : undefined;
-    const gap = kind === 2 && w.ex && findInSentence(w.ex, w.w) ? w : null;
+    const gap = kind === 2 && w.ex && findWordIn(w.ex, w) ? w : null;
     if (gap) {
       const opts = shuffle([gap.w, ...distractors(gap, words, (x) => x.w)]);
-      items.push({ q: gap.ex!.replace(findInSentence(gap.ex!, gap.w)!, '_____'), options: opts, answer: opts.indexOf(gap.w), explain: gap.ex });
+      items.push({ q: gap.ex!.replace(findWordIn(gap.ex!, gap)!, '_____'), options: opts, answer: opts.indexOf(gap.w), explain: gap.ex });
     } else if (kind === 1 && w.es && withEs.length >= 4) {
       const opts = shuffle([w.w, ...distractors(w, words, (x) => x.w)]);
       items.push({ q: `How do you say “${w.es}” in English?`, options: opts, answer: opts.indexOf(w.w), context: ctx });

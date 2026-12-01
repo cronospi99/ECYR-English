@@ -3,7 +3,7 @@ import { Check, Mic, Square, Volume2, X } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import { VocabPic } from '@/components/ui/VocabPic';
-import { findInSentence, type WordItem } from '@/content/vocabBank';
+import { findWordIn, type WordItem } from '@/content/vocabBank';
 import { getRecognition, speak } from '@/lib/speech';
 import { useSettings } from '@/store/settings';
 import { checkTyped } from '@/content/library';
@@ -47,6 +47,7 @@ export function CardsStage({ words, onDone }: StageProps) {
         <SpeakButton text={w.w} size={24} />
       </div>
       {esOf(w) && <p className="text-label-2 text-[20px]">{esOf(w)}</p>}
+      {w.twin && <p className="text-label-3 text-[13px]">This word has more than one meaning in this lesson.</p>}
       {w.forms && <p className="text-label-2 mt-1 text-[14px]">{w.w} · {w.forms.past} · {w.forms.part}</p>}
       {w.ex && (
         <div className="bg-fill-2 mt-5 flex max-w-xl items-start gap-2 rounded-[14px] p-3 text-left">
@@ -153,10 +154,14 @@ export function ListenStage({ words, onDone }: StageProps) {
 export function MatchStage({ words, onDone }: StageProps) {
   const usable = useMemo(() => words.filter((w) => esOf(w)), [words]);
   const pages = useMemo(() => {
-    const out: WordItem[][] = [];
-    for (let k = 0; k < usable.length; k += 5) out.push(usable.slice(k, k + 5));
-    if (out.length > 1 && out[out.length - 1]!.length < 3) out[out.length - 2] = out[out.length - 2]!.concat(out.pop()!);
-    return out;
+    // Pages of 5; words spelled the same (make up / make up#2) never share a page.
+    const n = Math.ceil(usable.length / 5);
+    const out: WordItem[][] = Array.from({ length: n }, () => []);
+    for (const w of usable) {
+      const page = out.find((pg) => pg.length < 5 && !pg.some((x) => x.w.toLowerCase() === w.w.toLowerCase())) ?? out.find((pg) => pg.length < 6 && !pg.some((x) => x.w.toLowerCase() === w.w.toLowerCase())) ?? out[out.length - 1]!;
+      page.push(w);
+    }
+    return out.filter((pg) => pg.length);
   }, [usable]);
   const [page, setPage] = useState(0);
   const missed = useRef(new Set<string>());
@@ -314,7 +319,7 @@ export function ChoiceStage({ questions, onDone, label }: { questions: Choice[];
 /** Four options: the answer plus three other words (same part of speech first). */
 export function distractors(w: WordItem, all: WordItem[], pick: (x: WordItem) => string, n = 3): string[] {
   const right = pick(w);
-  const pool = all.filter((x) => x.key !== w.key && pick(x) && pick(x) !== right);
+  const pool = all.filter((x) => x.key !== w.key && x.w.toLowerCase() !== w.w.toLowerCase() && pick(x) && pick(x) !== right);
   const same = shuffle(pool.filter((x) => x.pos === w.pos));
   const rest = shuffle(pool.filter((x) => x.pos !== w.pos));
   const seen = new Set<string>([right]);
@@ -339,7 +344,7 @@ const BLANK = '_____';
 /** A gap question for a word, or null when it has no usable sentence. Places use the passenger's need instead. */
 export function gapQuestion(w: WordItem, all: WordItem[]): Choice | null {
   if (!w.ex) return null;
-  const hit = findInSentence(w.ex, w.w);
+  const hit = findWordIn(w.ex, w);
   const pick = (x: WordItem) => x.w;
   if (hit) {
     const sentence = w.ex.replace(hit, BLANK);
