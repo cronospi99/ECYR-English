@@ -701,7 +701,7 @@
      "emoji": "💡",
      "x": 0.22,
      "y": 0.46,
-     "w": 0.04,
+     "w": 0.08,
      "h": 0.16,
      "z": 1,
      "surface": false,
@@ -713,7 +713,7 @@
      "art": "traffic light",
      "x": 0.62,
      "y": 0.46,
-     "w": 0.04,
+     "w": 0.08,
      "h": 0.16,
      "z": 1,
      "surface": false,
@@ -721,7 +721,7 @@
     },
     {
      "id": "crosswalk",
-     "word": "crosswalk",
+     "word": "zebra crossing",
      "art": "crosswalk",
      "x": 0.4,
      "y": 0.5,
@@ -908,7 +908,7 @@
      "emoji": "🗑️",
      "x": 0.48,
      "y": 0.5,
-     "w": 0.06,
+     "w": 0.09,
      "h": 0.12,
      "z": 1,
      "surface": false,
@@ -1231,21 +1231,9 @@
   {
    "id": "lr-16",
    "scene": "living-room",
-   "level": "A2",
-   "mode": "follow",
-   "text": "Put the dog opposite the TV.",
-   "object": "dog",
-   "relation": "opposite",
-   "anchors": [
-    "tv"
-   ]
-  },
-  {
-   "id": "lr-17",
-   "scene": "living-room",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the ball among the sofa, the table and the armchair.",
+   "text": "Put the ball among the furniture.",
    "object": "ball",
    "relation": "among",
    "anchors": [
@@ -1255,7 +1243,7 @@
    ]
   },
   {
-   "id": "lr-18",
+   "id": "lr-17",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1267,19 +1255,19 @@
    ]
   },
   {
-   "id": "lr-19",
+   "id": "lr-18",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the cat beneath the table.",
-   "object": "cat",
+   "text": "Put the ball beneath the picture.",
+   "object": "ball",
    "relation": "beneath",
    "anchors": [
-    "table"
+    "picture"
    ]
   },
   {
-   "id": "lr-20",
+   "id": "lr-19",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1291,7 +1279,7 @@
    ]
   },
   {
-   "id": "lr-21",
+   "id": "lr-20",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1303,19 +1291,7 @@
    ]
   },
   {
-   "id": "lr-22",
-   "scene": "living-room",
-   "level": "B1",
-   "mode": "follow",
-   "text": "Put the cat across from the sofa.",
-   "object": "cat",
-   "relation": "across from",
-   "anchors": [
-    "sofa"
-   ]
-  },
-  {
-   "id": "lr-23",
+   "id": "lr-21",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1327,7 +1303,7 @@
    ]
   },
   {
-   "id": "lr-24",
+   "id": "lr-22",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1339,7 +1315,7 @@
    ]
   },
   {
-   "id": "lr-25",
+   "id": "lr-23",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1351,7 +1327,7 @@
    ]
   },
   {
-   "id": "lr-26",
+   "id": "lr-24",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1363,7 +1339,7 @@
    ]
   },
   {
-   "id": "lr-27",
+   "id": "lr-25",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1375,7 +1351,7 @@
    ]
   },
   {
-   "id": "lr-28",
+   "id": "lr-26",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1387,7 +1363,7 @@
    ]
   },
   {
-   "id": "lr-29",
+   "id": "lr-27",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1399,23 +1375,11 @@
    ]
   },
   {
-   "id": "lr-30",
+   "id": "lr-28",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the key beyond the table.",
-   "object": "key",
-   "relation": "beyond",
-   "anchors": [
-    "table"
-   ]
-  },
-  {
-   "id": "lr-31",
-   "scene": "living-room",
-   "level": "B2",
-   "mode": "follow",
-   "text": "Put the key within the chest of drawers.",
+   "text": "Put the key somewhere within the chest of drawers.",
    "object": "key",
    "relation": "within",
    "anchors": [
@@ -1423,7 +1387,7 @@
    ]
   },
   {
-   "id": "lr-32",
+   "id": "lr-29",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
@@ -1435,11 +1399,11 @@
    ]
   },
   {
-   "id": "lr-33",
+   "id": "lr-30",
    "scene": "living-room",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the teddy bear so that the armchair and the sofa are on either side of it.",
+   "text": "Put the teddy bear with the armchair and the sofa on either side of it.",
    "object": "teddy",
    "relation": "on either side of",
    "anchors": [
@@ -1448,7 +1412,7 @@
    ]
   },
   {
-   "id": "lr-34",
+   "id": "lr-31",
    "scene": "living-room",
    "level": "A2",
    "mode": "follow",
@@ -1471,7 +1435,7 @@
    ]
   },
   {
-   "id": "lr-35",
+   "id": "lr-32",
    "scene": "living-room",
    "level": "B1",
    "mode": "follow",
@@ -1494,7 +1458,7 @@
    ]
   },
   {
-   "id": "lr-36",
+   "id": "lr-33",
    "scene": "living-room",
    "level": "A1",
    "mode": "describe",
@@ -1511,7 +1475,7 @@
    "answer": 1
   },
   {
-   "id": "lr-37",
+   "id": "lr-34",
    "scene": "living-room",
    "level": "A1",
    "mode": "describe",
@@ -1528,7 +1492,7 @@
    "answer": 0
   },
   {
-   "id": "lr-38",
+   "id": "lr-35",
    "scene": "living-room",
    "level": "A1",
    "mode": "describe",
@@ -1545,7 +1509,7 @@
    "answer": 2
   },
   {
-   "id": "lr-39",
+   "id": "lr-36",
    "scene": "living-room",
    "level": "A1",
    "mode": "describe",
@@ -1562,7 +1526,7 @@
    "answer": 1
   },
   {
-   "id": "lr-40",
+   "id": "lr-37",
    "scene": "living-room",
    "level": "A2",
    "mode": "describe",
@@ -1579,7 +1543,7 @@
    "answer": 0
   },
   {
-   "id": "lr-41",
+   "id": "lr-38",
    "scene": "living-room",
    "level": "A2",
    "mode": "describe",
@@ -1596,7 +1560,7 @@
    "answer": 2
   },
   {
-   "id": "lr-42",
+   "id": "lr-39",
    "scene": "living-room",
    "level": "A2",
    "mode": "describe",
@@ -1613,7 +1577,7 @@
    "answer": 1
   },
   {
-   "id": "lr-43",
+   "id": "lr-40",
    "scene": "living-room",
    "level": "A2",
    "mode": "describe",
@@ -1630,7 +1594,7 @@
    "answer": 0
   },
   {
-   "id": "lr-44",
+   "id": "lr-41",
    "scene": "living-room",
    "level": "B1",
    "mode": "describe",
@@ -1647,7 +1611,7 @@
    "answer": 2
   },
   {
-   "id": "lr-45",
+   "id": "lr-42",
    "scene": "living-room",
    "level": "B1",
    "mode": "describe",
@@ -1664,7 +1628,7 @@
    "answer": 1
   },
   {
-   "id": "lr-46",
+   "id": "lr-43",
    "scene": "living-room",
    "level": "B1",
    "mode": "describe",
@@ -1681,7 +1645,7 @@
    "answer": 0
   },
   {
-   "id": "lr-47",
+   "id": "lr-44",
    "scene": "living-room",
    "level": "B1",
    "mode": "describe",
@@ -1698,7 +1662,7 @@
    "answer": 2
   },
   {
-   "id": "lr-48",
+   "id": "lr-45",
    "scene": "living-room",
    "level": "B2",
    "mode": "describe",
@@ -1715,7 +1679,7 @@
    "answer": 1
   },
   {
-   "id": "lr-49",
+   "id": "lr-46",
    "scene": "living-room",
    "level": "B2",
    "mode": "describe",
@@ -1732,24 +1696,24 @@
    "answer": 0
   },
   {
-   "id": "lr-50",
+   "id": "lr-47",
    "scene": "living-room",
    "level": "B2",
    "mode": "describe",
-   "object": "key",
-   "relation": "beyond",
+   "object": "dog",
+   "relation": "alongside",
    "anchors": [
-    "table"
+    "sofa"
    ],
    "options": [
-    "The key is in front of the table.",
-    "The key is next to the table.",
-    "The key is beyond the table."
+    "The dog is across from the sofa.",
+    "The dog is on top of the sofa.",
+    "The dog is alongside the sofa."
    ],
    "answer": 2
   },
   {
-   "id": "lr-51",
+   "id": "lr-48",
    "scene": "living-room",
    "level": "B2",
    "mode": "describe",
@@ -1761,7 +1725,7 @@
    "options": [
     "The cat is at the front of the room.",
     "The cat is at the back of the room.",
-    "The cat is on top of the room."
+    "The cat is in the corner of the room."
    ],
    "answer": 1
   },
@@ -1794,11 +1758,11 @@
    "scene": "kitchen",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the cat under the table.",
+   "text": "Put the cat under the left chair.",
    "object": "cat",
    "relation": "under",
    "anchors": [
-    "table"
+    "chair-l"
    ]
   },
   {
@@ -1961,22 +1925,10 @@
   {
    "id": "k-17",
    "scene": "kitchen",
-   "level": "A2",
-   "mode": "follow",
-   "text": "Put the cat opposite the oven.",
-   "object": "cat",
-   "relation": "opposite",
-   "anchors": [
-    "oven"
-   ]
-  },
-  {
-   "id": "k-18",
-   "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the plate among the left chair, the table and the right chair.",
-   "object": "plate",
+   "text": "Put the cat among the furniture.",
+   "object": "cat",
    "relation": "among",
    "anchors": [
     "chair-l",
@@ -1985,7 +1937,7 @@
    ]
   },
   {
-   "id": "k-19",
+   "id": "k-18",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -1997,19 +1949,19 @@
    ]
   },
   {
-   "id": "k-20",
+   "id": "k-19",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the cat beneath the table.",
+   "text": "Put the cat beneath the sink.",
    "object": "cat",
    "relation": "beneath",
    "anchors": [
-    "table"
+    "sink"
    ]
   },
   {
-   "id": "k-21",
+   "id": "k-20",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -2021,7 +1973,7 @@
    ]
   },
   {
-   "id": "k-22",
+   "id": "k-21",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -2033,19 +1985,7 @@
    ]
   },
   {
-   "id": "k-23",
-   "scene": "kitchen",
-   "level": "B1",
-   "mode": "follow",
-   "text": "Put the plate across from the counter.",
-   "object": "plate",
-   "relation": "across from",
-   "anchors": [
-    "counter"
-   ]
-  },
-  {
-   "id": "k-24",
+   "id": "k-22",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -2057,7 +1997,7 @@
    ]
   },
   {
-   "id": "k-25",
+   "id": "k-23",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -2069,7 +2009,7 @@
    ]
   },
   {
-   "id": "k-26",
+   "id": "k-24",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2081,7 +2021,7 @@
    ]
   },
   {
-   "id": "k-27",
+   "id": "k-25",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2093,7 +2033,7 @@
    ]
   },
   {
-   "id": "k-28",
+   "id": "k-26",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2105,7 +2045,7 @@
    ]
   },
   {
-   "id": "k-29",
+   "id": "k-27",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2117,7 +2057,7 @@
    ]
   },
   {
-   "id": "k-30",
+   "id": "k-28",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2129,23 +2069,11 @@
    ]
   },
   {
-   "id": "k-31",
+   "id": "k-29",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the apple beyond the table.",
-   "object": "apple",
-   "relation": "beyond",
-   "anchors": [
-    "table"
-   ]
-  },
-  {
-   "id": "k-32",
-   "scene": "kitchen",
-   "level": "B2",
-   "mode": "follow",
-   "text": "Put the milk within the fridge.",
+   "text": "Put the milk somewhere within the fridge.",
    "object": "milk",
    "relation": "within",
    "anchors": [
@@ -2153,7 +2081,7 @@
    ]
   },
   {
-   "id": "k-33",
+   "id": "k-30",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
@@ -2165,11 +2093,11 @@
    ]
   },
   {
-   "id": "k-34",
+   "id": "k-31",
    "scene": "kitchen",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the plate so that the left chair and the right chair are on either side of it.",
+   "text": "Put the plate with the left chair and the right chair on either side of it.",
    "object": "plate",
    "relation": "on either side of",
    "anchors": [
@@ -2178,11 +2106,11 @@
    ]
   },
   {
-   "id": "k-35",
+   "id": "k-32",
    "scene": "kitchen",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the cat under the table, next to the bin.",
+   "text": "Put the cat under the table, next to the right chair.",
    "steps": [
     {
      "object": "cat",
@@ -2195,13 +2123,13 @@
      "object": "cat",
      "relation": "next to",
      "anchors": [
-      "bin"
+      "chair-r"
      ]
     }
    ]
   },
   {
-   "id": "k-36",
+   "id": "k-33",
    "scene": "kitchen",
    "level": "B1",
    "mode": "follow",
@@ -2224,7 +2152,7 @@
    ]
   },
   {
-   "id": "k-37",
+   "id": "k-34",
    "scene": "kitchen",
    "level": "A1",
    "mode": "describe",
@@ -2241,7 +2169,7 @@
    "answer": 1
   },
   {
-   "id": "k-38",
+   "id": "k-35",
    "scene": "kitchen",
    "level": "A1",
    "mode": "describe",
@@ -2258,7 +2186,7 @@
    "answer": 0
   },
   {
-   "id": "k-39",
+   "id": "k-36",
    "scene": "kitchen",
    "level": "A1",
    "mode": "describe",
@@ -2275,7 +2203,7 @@
    "answer": 2
   },
   {
-   "id": "k-40",
+   "id": "k-37",
    "scene": "kitchen",
    "level": "A1",
    "mode": "describe",
@@ -2292,7 +2220,7 @@
    "answer": 1
   },
   {
-   "id": "k-41",
+   "id": "k-38",
    "scene": "kitchen",
    "level": "A2",
    "mode": "describe",
@@ -2309,7 +2237,7 @@
    "answer": 0
   },
   {
-   "id": "k-42",
+   "id": "k-39",
    "scene": "kitchen",
    "level": "A2",
    "mode": "describe",
@@ -2326,7 +2254,7 @@
    "answer": 2
   },
   {
-   "id": "k-43",
+   "id": "k-40",
    "scene": "kitchen",
    "level": "A2",
    "mode": "describe",
@@ -2343,7 +2271,7 @@
    "answer": 1
   },
   {
-   "id": "k-44",
+   "id": "k-41",
    "scene": "kitchen",
    "level": "A2",
    "mode": "describe",
@@ -2360,24 +2288,24 @@
    "answer": 0
   },
   {
-   "id": "k-45",
+   "id": "k-42",
    "scene": "kitchen",
    "level": "B1",
    "mode": "describe",
    "object": "cat",
    "relation": "beneath",
    "anchors": [
-    "table"
+    "sink"
    ],
    "options": [
-    "The cat is above the table.",
-    "The cat is on top of the table.",
-    "The cat is beneath the table."
+    "The cat is above the sink.",
+    "The cat is on top of the sink.",
+    "The cat is beneath the sink."
    ],
    "answer": 2
   },
   {
-   "id": "k-46",
+   "id": "k-43",
    "scene": "kitchen",
    "level": "B1",
    "mode": "describe",
@@ -2394,11 +2322,11 @@
    "answer": 1
   },
   {
-   "id": "k-47",
+   "id": "k-44",
    "scene": "kitchen",
    "level": "B1",
    "mode": "describe",
-   "object": "plate",
+   "object": "cat",
    "relation": "among",
    "anchors": [
     "chair-l",
@@ -2406,14 +2334,14 @@
     "chair-r"
    ],
    "options": [
-    "The plate is among the left chair, the table and the right chair.",
-    "The plate is between the left chair and the table.",
-    "The plate is behind the left chair."
+    "The cat is among the furniture.",
+    "The cat is on the left chair.",
+    "The cat is under the table."
    ],
    "answer": 0
   },
   {
-   "id": "k-48",
+   "id": "k-45",
    "scene": "kitchen",
    "level": "B1",
    "mode": "describe",
@@ -2430,7 +2358,7 @@
    "answer": 2
   },
   {
-   "id": "k-49",
+   "id": "k-46",
    "scene": "kitchen",
    "level": "B2",
    "mode": "describe",
@@ -2447,7 +2375,7 @@
    "answer": 1
   },
   {
-   "id": "k-50",
+   "id": "k-47",
    "scene": "kitchen",
    "level": "B2",
    "mode": "describe",
@@ -2464,24 +2392,24 @@
    "answer": 0
   },
   {
-   "id": "k-51",
+   "id": "k-48",
    "scene": "kitchen",
    "level": "B2",
    "mode": "describe",
-   "object": "apple",
-   "relation": "beyond",
+   "object": "cat",
+   "relation": "underneath",
    "anchors": [
     "table"
    ],
    "options": [
-    "The apple is in front of the table.",
-    "The apple is next to the table.",
-    "The apple is beyond the table."
+    "The cat is on top of the table.",
+    "The cat is beside the table.",
+    "The cat is underneath the table."
    ],
    "answer": 2
   },
   {
-   "id": "k-52",
+   "id": "k-49",
    "scene": "kitchen",
    "level": "B2",
    "mode": "describe",
@@ -2671,11 +2599,11 @@
    "scene": "classroom",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the ruler at the teacher's desk.",
-   "object": "ruler",
+   "text": "Put the backpack at the door.",
+   "object": "backpack",
    "relation": "at",
    "anchors": [
-    "tdesk"
+    "door"
    ]
   },
   {
@@ -2693,21 +2621,9 @@
   {
    "id": "cl-17",
    "scene": "classroom",
-   "level": "A2",
-   "mode": "follow",
-   "text": "Put the book opposite the whiteboard.",
-   "object": "book",
-   "relation": "opposite",
-   "anchors": [
-    "whiteboard"
-   ]
-  },
-  {
-   "id": "cl-18",
-   "scene": "classroom",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the backpack among the left desk, the right desk and the teacher's desk.",
+   "text": "Put the backpack among the desks.",
    "object": "backpack",
    "relation": "among",
    "anchors": [
@@ -2717,7 +2633,7 @@
    ]
   },
   {
-   "id": "cl-19",
+   "id": "cl-18",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2729,7 +2645,7 @@
    ]
   },
   {
-   "id": "cl-20",
+   "id": "cl-19",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2741,7 +2657,7 @@
    ]
   },
   {
-   "id": "cl-21",
+   "id": "cl-20",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2753,7 +2669,7 @@
    ]
   },
   {
-   "id": "cl-22",
+   "id": "cl-21",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2765,19 +2681,7 @@
    ]
   },
   {
-   "id": "cl-23",
-   "scene": "classroom",
-   "level": "B1",
-   "mode": "follow",
-   "text": "Put the book across from the left desk.",
-   "object": "book",
-   "relation": "across from",
-   "anchors": [
-    "ldesk"
-   ]
-  },
-  {
-   "id": "cl-24",
+   "id": "cl-22",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2789,7 +2693,7 @@
    ]
   },
   {
-   "id": "cl-25",
+   "id": "cl-23",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2801,7 +2705,7 @@
    ]
   },
   {
-   "id": "cl-26",
+   "id": "cl-24",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2813,7 +2717,7 @@
    ]
   },
   {
-   "id": "cl-27",
+   "id": "cl-25",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2825,7 +2729,7 @@
    ]
   },
   {
-   "id": "cl-28",
+   "id": "cl-26",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2837,7 +2741,7 @@
    ]
   },
   {
-   "id": "cl-29",
+   "id": "cl-27",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2849,7 +2753,7 @@
    ]
   },
   {
-   "id": "cl-30",
+   "id": "cl-28",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2861,23 +2765,11 @@
    ]
   },
   {
-   "id": "cl-31",
+   "id": "cl-29",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the ball beyond the right desk.",
-   "object": "ball",
-   "relation": "beyond",
-   "anchors": [
-    "rdesk"
-   ]
-  },
-  {
-   "id": "cl-32",
-   "scene": "classroom",
-   "level": "B2",
-   "mode": "follow",
-   "text": "Put the pencil within the cupboard.",
+   "text": "Put the pencil somewhere within the cupboard.",
    "object": "pencil",
    "relation": "within",
    "anchors": [
@@ -2885,7 +2777,7 @@
    ]
   },
   {
-   "id": "cl-33",
+   "id": "cl-30",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
@@ -2897,11 +2789,11 @@
    ]
   },
   {
-   "id": "cl-34",
+   "id": "cl-31",
    "scene": "classroom",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the ball so that the left desk and the right desk are on either side of it.",
+   "text": "Put the ball with the left desk and the right desk on either side of it.",
    "object": "ball",
    "relation": "on either side of",
    "anchors": [
@@ -2910,11 +2802,11 @@
    ]
   },
   {
-   "id": "cl-35",
+   "id": "cl-32",
    "scene": "classroom",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the backpack under the left desk, next to the bookshelf.",
+   "text": "Put the backpack under the left desk, next to the right desk.",
    "steps": [
     {
      "object": "backpack",
@@ -2927,13 +2819,13 @@
      "object": "backpack",
      "relation": "next to",
      "anchors": [
-      "bookshelf"
+      "rdesk"
      ]
     }
    ]
   },
   {
-   "id": "cl-36",
+   "id": "cl-33",
    "scene": "classroom",
    "level": "B1",
    "mode": "follow",
@@ -2956,7 +2848,7 @@
    ]
   },
   {
-   "id": "cl-37",
+   "id": "cl-34",
    "scene": "classroom",
    "level": "A1",
    "mode": "describe",
@@ -2973,7 +2865,7 @@
    "answer": 1
   },
   {
-   "id": "cl-38",
+   "id": "cl-35",
    "scene": "classroom",
    "level": "A1",
    "mode": "describe",
@@ -2990,7 +2882,7 @@
    "answer": 0
   },
   {
-   "id": "cl-39",
+   "id": "cl-36",
    "scene": "classroom",
    "level": "A1",
    "mode": "describe",
@@ -3007,7 +2899,7 @@
    "answer": 2
   },
   {
-   "id": "cl-40",
+   "id": "cl-37",
    "scene": "classroom",
    "level": "A1",
    "mode": "describe",
@@ -3024,7 +2916,7 @@
    "answer": 1
   },
   {
-   "id": "cl-41",
+   "id": "cl-38",
    "scene": "classroom",
    "level": "A2",
    "mode": "describe",
@@ -3041,7 +2933,7 @@
    "answer": 0
   },
   {
-   "id": "cl-42",
+   "id": "cl-39",
    "scene": "classroom",
    "level": "A2",
    "mode": "describe",
@@ -3051,14 +2943,14 @@
     "cupboard"
    ],
    "options": [
-    "The scissors is outside the cupboard.",
-    "The scissors is on the cupboard.",
-    "The scissors is inside the cupboard."
+    "The scissors are outside the cupboard.",
+    "The scissors are on the cupboard.",
+    "The scissors are inside the cupboard."
    ],
    "answer": 2
   },
   {
-   "id": "cl-43",
+   "id": "cl-40",
    "scene": "classroom",
    "level": "A2",
    "mode": "describe",
@@ -3075,24 +2967,24 @@
    "answer": 1
   },
   {
-   "id": "cl-44",
+   "id": "cl-41",
    "scene": "classroom",
    "level": "A2",
    "mode": "describe",
-   "object": "ruler",
+   "object": "backpack",
    "relation": "at",
    "anchors": [
-    "tdesk"
+    "door"
    ],
    "options": [
-    "The ruler is at the teacher's desk.",
-    "The ruler is in the teacher's desk.",
-    "The ruler is under the teacher's desk."
+    "The backpack is at the door.",
+    "The backpack is on the door.",
+    "The backpack is behind the door."
    ],
    "answer": 0
   },
   {
-   "id": "cl-45",
+   "id": "cl-42",
    "scene": "classroom",
    "level": "B1",
    "mode": "describe",
@@ -3109,7 +3001,7 @@
    "answer": 2
   },
   {
-   "id": "cl-46",
+   "id": "cl-43",
    "scene": "classroom",
    "level": "B1",
    "mode": "describe",
@@ -3126,7 +3018,7 @@
    "answer": 1
   },
   {
-   "id": "cl-47",
+   "id": "cl-44",
    "scene": "classroom",
    "level": "B1",
    "mode": "describe",
@@ -3143,7 +3035,7 @@
    "answer": 0
   },
   {
-   "id": "cl-48",
+   "id": "cl-45",
    "scene": "classroom",
    "level": "B1",
    "mode": "describe",
@@ -3160,7 +3052,7 @@
    "answer": 2
   },
   {
-   "id": "cl-49",
+   "id": "cl-46",
    "scene": "classroom",
    "level": "B2",
    "mode": "describe",
@@ -3177,24 +3069,24 @@
    "answer": 1
   },
   {
-   "id": "cl-50",
+   "id": "cl-47",
    "scene": "classroom",
    "level": "B2",
    "mode": "describe",
-   "object": "ball",
-   "relation": "beyond",
+   "object": "ruler",
+   "relation": "alongside",
    "anchors": [
-    "rdesk"
+    "bookshelf"
    ],
    "options": [
-    "The ball is beyond the right desk.",
-    "The ball is in front of the right desk.",
-    "The ball is next to the right desk."
+    "The ruler is alongside the bookshelf.",
+    "The ruler is across from the bookshelf.",
+    "The ruler is on top of the bookshelf."
    ],
    "answer": 0
   },
   {
-   "id": "cl-51",
+   "id": "cl-48",
    "scene": "classroom",
    "level": "B2",
    "mode": "describe",
@@ -3211,7 +3103,7 @@
    "answer": 2
   },
   {
-   "id": "cl-52",
+   "id": "cl-49",
    "scene": "classroom",
    "level": "B2",
    "mode": "describe",
@@ -3223,7 +3115,7 @@
    "options": [
     "The class frog is at the front of the classroom.",
     "The class frog is at the back of the classroom.",
-    "The class frog is on top of the classroom."
+    "The class frog is in the corner of the classroom."
    ],
    "answer": 1
   },
@@ -3256,7 +3148,7 @@
    "scene": "street",
    "level": "A1",
    "mode": "follow",
-   "text": "Put the ball on the crosswalk.",
+   "text": "Put the ball on the zebra crossing.",
    "object": "ball",
    "relation": "on",
    "anchors": [
@@ -3353,11 +3245,12 @@
    "scene": "street",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the car opposite the bank.",
+   "text": "Put the car opposite the bank, across the road.",
    "object": "car",
    "relation": "opposite",
    "anchors": [
-    "bank"
+    "bank",
+    "crosswalk"
    ]
   },
   {
@@ -3365,15 +3258,29 @@
    "scene": "street",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the dog opposite the bakery.",
+   "text": "Put the dog opposite the bakery, across the road.",
    "object": "dog",
    "relation": "opposite",
    "anchors": [
-    "bakery"
+    "bakery",
+    "crosswalk"
    ]
   },
   {
    "id": "st-13",
+   "scene": "street",
+   "level": "A2",
+   "mode": "follow",
+   "text": "Put the cat opposite the supermarket, across the road.",
+   "object": "cat",
+   "relation": "opposite",
+   "anchors": [
+    "supermarket",
+    "crosswalk"
+   ]
+  },
+  {
+   "id": "st-14",
    "scene": "street",
    "level": "A2",
    "mode": "follow",
@@ -3385,7 +3292,7 @@
    ]
   },
   {
-   "id": "st-14",
+   "id": "st-15",
    "scene": "street",
    "level": "A2",
    "mode": "follow",
@@ -3397,7 +3304,7 @@
    ]
   },
   {
-   "id": "st-15",
+   "id": "st-16",
    "scene": "street",
    "level": "A2",
    "mode": "follow",
@@ -3409,7 +3316,7 @@
    ]
   },
   {
-   "id": "st-16",
+   "id": "st-17",
    "scene": "street",
    "level": "A2",
    "mode": "follow",
@@ -3421,7 +3328,7 @@
    ]
   },
   {
-   "id": "st-17",
+   "id": "st-18",
    "scene": "street",
    "level": "A2",
    "mode": "follow",
@@ -3430,20 +3337,6 @@
    "relation": "outside",
    "anchors": [
     "bank"
-   ]
-  },
-  {
-   "id": "st-18",
-   "scene": "street",
-   "level": "B1",
-   "mode": "follow",
-   "text": "Put the ball among the bus stop, the street light and the traffic light.",
-   "object": "ball",
-   "relation": "among",
-   "anchors": [
-    "bus-stop",
-    "street-light",
-    "traffic-light"
    ]
   },
   {
@@ -3499,11 +3392,12 @@
    "scene": "street",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the car across from the supermarket.",
+   "text": "Put the car across from the supermarket, on the other side of the road.",
    "object": "car",
    "relation": "across from",
    "anchors": [
-    "supermarket"
+    "supermarket",
+    "crosswalk"
    ]
   },
   {
@@ -3523,11 +3417,11 @@
    "scene": "street",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the hat in the corner of the street.",
+   "text": "Put the hat in the corner of the café.",
    "object": "hat",
    "relation": "in the corner of",
    "anchors": [
-    "room"
+    "cafe"
    ]
   },
   {
@@ -3535,7 +3429,7 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the bike over the crosswalk.",
+   "text": "Put the bike over the zebra crossing.",
    "object": "bicycle",
    "relation": "over",
    "anchors": [
@@ -3583,11 +3477,12 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the car facing the school.",
+   "text": "Put the car across the road, facing the school.",
    "object": "car",
    "relation": "facing",
    "anchors": [
-    "school"
+    "school",
+    "crosswalk"
    ]
   },
   {
@@ -3595,7 +3490,7 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the car beyond the crosswalk.",
+   "text": "Put the car beyond the zebra crossing.",
    "object": "car",
    "relation": "beyond",
    "anchors": [
@@ -3607,7 +3502,7 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the dog within the library.",
+   "text": "Put the dog somewhere within the library.",
    "object": "dog",
    "relation": "within",
    "anchors": [
@@ -3619,11 +3514,11 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the hat at the back of the street.",
+   "text": "Put the hat at the back of the library.",
    "object": "hat",
    "relation": "at the back of",
    "anchors": [
-    "room"
+    "library"
    ]
   },
   {
@@ -3631,12 +3526,12 @@
    "scene": "street",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the backpack so that the bakery and the supermarket are on either side of it.",
+   "text": "Put the backpack with the street light and the traffic light on either side of it.",
    "object": "backpack",
    "relation": "on either side of",
    "anchors": [
-    "bakery",
-    "supermarket"
+    "street-light",
+    "traffic-light"
    ]
   },
   {
@@ -3667,7 +3562,7 @@
    "scene": "street",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the cat on the crosswalk and the car near the bus stop.",
+   "text": "Put the cat on the zebra crossing and the car near the bus stop.",
    "steps": [
     {
      "object": "cat",
@@ -3747,9 +3642,9 @@
     "crosswalk"
    ],
    "options": [
-    "The ball is under the crosswalk.",
-    "The ball is on the crosswalk.",
-    "The ball is behind the crosswalk."
+    "The ball is next to the zebra crossing.",
+    "The ball is on the zebra crossing.",
+    "The ball is behind the zebra crossing."
    ],
    "answer": 1
   },
@@ -3761,10 +3656,11 @@
    "object": "car",
    "relation": "opposite",
    "anchors": [
-    "bank"
+    "bank",
+    "crosswalk"
    ],
    "options": [
-    "The car is opposite the bank.",
+    "The car is opposite the bank, across the road.",
     "The car is next to the bank.",
     "The car is behind the bank."
    ],
@@ -3846,11 +3742,12 @@
    "object": "car",
    "relation": "across from",
    "anchors": [
-    "supermarket"
+    "supermarket",
+    "crosswalk"
    ],
    "options": [
     "The car is next to the supermarket.",
-    "The car is across from the supermarket.",
+    "The car is across from the supermarket, on the other side of the road.",
     "The car is behind the supermarket."
    ],
    "answer": 1
@@ -3900,9 +3797,9 @@
     "crosswalk"
    ],
    "options": [
-    "The car is in front of the crosswalk.",
-    "The car is beyond the crosswalk.",
-    "The car is next to the crosswalk."
+    "The car is in front of the zebra crossing.",
+    "The car is beyond the zebra crossing.",
+    "The car is next to the zebra crossing."
    ],
    "answer": 1
   },
@@ -3914,10 +3811,11 @@
    "object": "car",
    "relation": "facing",
    "anchors": [
-    "school"
+    "school",
+    "crosswalk"
    ],
    "options": [
-    "The car is facing the school.",
+    "The car is across the road, facing the school.",
     "The car is behind the school.",
     "The car is under the school."
    ],
@@ -4155,29 +4053,16 @@
    "scene": "park",
    "level": "A2",
    "mode": "follow",
-   "text": "Put the ball opposite the swings.",
+   "text": "Put the ball opposite the bench, across the pond.",
    "object": "ball",
    "relation": "opposite",
    "anchors": [
-    "swings"
+    "bench",
+    "pond"
    ]
   },
   {
    "id": "pk-18",
-   "scene": "park",
-   "level": "B1",
-   "mode": "follow",
-   "text": "Put the ball among the bench, the bin and the flower bed.",
-   "object": "ball",
-   "relation": "among",
-   "anchors": [
-    "bench",
-    "bin",
-    "flower-bed"
-   ]
-  },
-  {
-   "id": "pk-19",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4189,7 +4074,7 @@
    ]
   },
   {
-   "id": "pk-20",
+   "id": "pk-19",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4201,7 +4086,7 @@
    ]
   },
   {
-   "id": "pk-21",
+   "id": "pk-20",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4213,7 +4098,7 @@
    ]
   },
   {
-   "id": "pk-22",
+   "id": "pk-21",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4225,19 +4110,20 @@
    ]
   },
   {
-   "id": "pk-23",
+   "id": "pk-22",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
-   "text": "Put the dog across from the kiosk.",
+   "text": "Put the dog across from the bench, on the other side of the pond.",
    "object": "dog",
    "relation": "across from",
    "anchors": [
-    "kiosk"
+    "bench",
+    "pond"
    ]
   },
   {
-   "id": "pk-24",
+   "id": "pk-23",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4249,7 +4135,7 @@
    ]
   },
   {
-   "id": "pk-25",
+   "id": "pk-24",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4261,7 +4147,7 @@
    ]
   },
   {
-   "id": "pk-26",
+   "id": "pk-25",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4273,7 +4159,7 @@
    ]
   },
   {
-   "id": "pk-27",
+   "id": "pk-26",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4285,7 +4171,7 @@
    ]
   },
   {
-   "id": "pk-28",
+   "id": "pk-27",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4297,7 +4183,7 @@
    ]
   },
   {
-   "id": "pk-29",
+   "id": "pk-28",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4309,7 +4195,7 @@
    ]
   },
   {
-   "id": "pk-30",
+   "id": "pk-29",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4321,7 +4207,7 @@
    ]
   },
   {
-   "id": "pk-31",
+   "id": "pk-30",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4333,11 +4219,11 @@
    ]
   },
   {
-   "id": "pk-32",
+   "id": "pk-31",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the umbrella within the flower bed.",
+   "text": "Put the umbrella somewhere within the flower bed.",
    "object": "umbrella",
    "relation": "within",
    "anchors": [
@@ -4345,7 +4231,7 @@
    ]
   },
   {
-   "id": "pk-33",
+   "id": "pk-32",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
@@ -4357,11 +4243,11 @@
    ]
   },
   {
-   "id": "pk-34",
+   "id": "pk-33",
    "scene": "park",
    "level": "B2",
    "mode": "follow",
-   "text": "Put the dog so that the bench and the bin are on either side of it.",
+   "text": "Put the dog with the bench and the bin on either side of it.",
    "object": "dog",
    "relation": "on either side of",
    "anchors": [
@@ -4370,7 +4256,7 @@
    ]
   },
   {
-   "id": "pk-35",
+   "id": "pk-34",
    "scene": "park",
    "level": "A2",
    "mode": "follow",
@@ -4393,7 +4279,7 @@
    ]
   },
   {
-   "id": "pk-36",
+   "id": "pk-35",
    "scene": "park",
    "level": "B1",
    "mode": "follow",
@@ -4416,7 +4302,7 @@
    ]
   },
   {
-   "id": "pk-37",
+   "id": "pk-36",
    "scene": "park",
    "level": "A1",
    "mode": "describe",
@@ -4426,14 +4312,14 @@
     "pond"
    ],
    "options": [
-    "The duck is on the pond.",
+    "The duck is next to the pond.",
     "The duck is in the pond.",
     "The duck is behind the pond."
    ],
    "answer": 1
   },
   {
-   "id": "pk-38",
+   "id": "pk-37",
    "scene": "park",
    "level": "A1",
    "mode": "describe",
@@ -4450,7 +4336,7 @@
    "answer": 0
   },
   {
-   "id": "pk-39",
+   "id": "pk-38",
    "scene": "park",
    "level": "A1",
    "mode": "describe",
@@ -4467,7 +4353,7 @@
    "answer": 2
   },
   {
-   "id": "pk-40",
+   "id": "pk-39",
    "scene": "park",
    "level": "A1",
    "mode": "describe",
@@ -4484,7 +4370,7 @@
    "answer": 1
   },
   {
-   "id": "pk-41",
+   "id": "pk-40",
    "scene": "park",
    "level": "A2",
    "mode": "describe",
@@ -4501,7 +4387,7 @@
    "answer": 0
   },
   {
-   "id": "pk-42",
+   "id": "pk-41",
    "scene": "park",
    "level": "A2",
    "mode": "describe",
@@ -4518,7 +4404,7 @@
    "answer": 2
   },
   {
-   "id": "pk-43",
+   "id": "pk-42",
    "scene": "park",
    "level": "A2",
    "mode": "describe",
@@ -4535,43 +4421,42 @@
    "answer": 1
   },
   {
-   "id": "pk-44",
+   "id": "pk-43",
    "scene": "park",
    "level": "A2",
    "mode": "describe",
    "object": "ball",
    "relation": "opposite",
    "anchors": [
-    "swings"
+    "bench",
+    "pond"
    ],
    "options": [
-    "The ball is opposite the swings.",
-    "The ball is next to the swings.",
-    "The ball is behind the swings."
+    "The ball is opposite the bench, across the pond.",
+    "The ball is next to the bench.",
+    "The ball is behind the bench."
    ],
    "answer": 0
   },
   {
-   "id": "pk-45",
+   "id": "pk-44",
    "scene": "park",
    "level": "B1",
    "mode": "describe",
-   "object": "ball",
-   "relation": "among",
+   "object": "dog",
+   "relation": "beside",
    "anchors": [
-    "bench",
-    "bin",
-    "flower-bed"
+    "pond"
    ],
    "options": [
-    "The ball is between the bench and the bin.",
-    "The ball is behind the bench.",
-    "The ball is among the bench, the bin and the flower bed."
+    "The dog is on the pond.",
+    "The dog is behind the pond.",
+    "The dog is beside the pond."
    ],
    "answer": 2
   },
   {
-   "id": "pk-46",
+   "id": "pk-45",
    "scene": "park",
    "level": "B1",
    "mode": "describe",
@@ -4588,7 +4473,7 @@
    "answer": 1
   },
   {
-   "id": "pk-47",
+   "id": "pk-46",
    "scene": "park",
    "level": "B1",
    "mode": "describe",
@@ -4605,7 +4490,7 @@
    "answer": 0
   },
   {
-   "id": "pk-48",
+   "id": "pk-47",
    "scene": "park",
    "level": "B1",
    "mode": "describe",
@@ -4622,7 +4507,7 @@
    "answer": 2
   },
   {
-   "id": "pk-49",
+   "id": "pk-48",
    "scene": "park",
    "level": "B2",
    "mode": "describe",
@@ -4639,7 +4524,7 @@
    "answer": 1
   },
   {
-   "id": "pk-50",
+   "id": "pk-49",
    "scene": "park",
    "level": "B2",
    "mode": "describe",
@@ -4656,7 +4541,7 @@
    "answer": 0
   },
   {
-   "id": "pk-51",
+   "id": "pk-50",
    "scene": "park",
    "level": "B2",
    "mode": "describe",
@@ -4673,7 +4558,7 @@
    "answer": 2
   },
   {
-   "id": "pk-52",
+   "id": "pk-51",
    "scene": "park",
    "level": "B2",
    "mode": "describe",
@@ -4691,10 +4576,10 @@
   }
  ],
  "tips_es": {
-  "in front of vs opposite": "\"In front of\" es delante de algo, en su mismo lado y pegado a él. \"Opposite\" es al otro lado de algo (de la calle, de la mesa), mirándolo de frente.",
-  "above vs over": "\"Above\" es más alto, sin tocar y sin que haya nada entre medias (above the sofa). \"Over\" es justo encima, cubriendo o pasando por encima (a lamp over the table, a bridge over the river).",
-  "below vs under / beneath": "\"Below\" es más bajo que algo, pero no necesariamente justo debajo. \"Under\", \"beneath\" y \"underneath\" indican que algo queda cubierto o tapado por lo de arriba; \"beneath\" y \"underneath\" son más formales.",
-  "between vs among": "\"Between\" se usa con dos cosas (between the sofa and the lamp). \"Among\" se usa con tres o más, o con un grupo (among the trees).",
+  "in front of vs opposite": "\"In front of\" es delante de la parte delantera de algo (puede haber espacio). \"Opposite\" o \"across from\" es al otro lado de algo que queda en medio, como una calle o una mesa: The bank is opposite the hotel. Ojo: «enfrente de» suele ser opposite; «delante de» es in front of.",
+  "above vs over": "\"Above\" es más alto que algo, no necesariamente justo encima (the clouds above the city). \"Over\" suele ser justo encima, a veces cubriendo o cruzando (a blanket over the bed, a bridge over the river). Si algo está justo encima sin tocar, valen los dos: a lamp above/over the table.",
+  "below vs under / beneath": "\"Below\" es más bajo que algo, pero no necesariamente justo debajo. \"Under\", \"beneath\" y \"underneath\" indican que algo queda cubierto o tapado por lo de arriba; \"beneath\" es más formal o literario; \"underneath\" es neutro y subraya que algo queda tapado.",
+  "between vs among": "\"Between\" se usa con cosas concretas que nombras una a una, sean dos o más (between the sofa and the lamp). \"Among\" se usa con un grupo de cosas parecidas sin nombrarlas (among the trees, among the desks).",
   "near vs next to": "\"Next to\" significa pegado, justo al lado. \"Near\" significa cerca, pero no tiene por qué tocar: puede haber algo de espacio.",
   "in vs at": "\"In\" es dentro de un espacio o contenedor (in the box, in the fridge). \"At\" es un punto o lugar de actividad (at the desk, at the bus stop, at the window)."
  }
