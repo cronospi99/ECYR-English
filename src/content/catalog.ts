@@ -41,6 +41,23 @@ export const MODULES: ModuleEntry[] = [
     emoji: '🏙️',
   },
   {
+    slug: 'where-is-it',
+    title: 'Where Is It?',
+    subtitle: 'Prepositions of place · Drag, describe, learn',
+    description:
+      'Follow spoken and written instructions by dragging objects into a lively scene (put the cat under the table, between the sofa and the lamp), or look at a pulsing object and choose the right sentence. If you are wrong, the game shows where your preposition really is. 10-item rounds, streaks and tips in Spanish for confusing pairs (in front of / opposite, above / over).',
+    kind: 'game',
+    src: '/games/where-is-it',
+    cover: '/covers/where-is-it.webp',
+    levels: ['A1', 'A2', 'B1', 'B2'],
+    skills: ['vocabulary', 'grammar', 'listening'],
+    topics: ['Prepositions of place'],
+    mode: 'solo',
+    minutes: 10,
+    accent: 'var(--teal)',
+    emoji: '📍',
+  },
+  {
     slug: 'taxi-rush',
     title: 'Taxi Rush',
     subtitle: 'Racing taxi · Listen, drive, deliver',
