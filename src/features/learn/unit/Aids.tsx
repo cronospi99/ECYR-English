@@ -268,7 +268,7 @@ function Pictures({ aid, color }: { aid: Extract<Aid, { kind: 'pictures' }>; col
       {aid.items.map((x, k) => (
         <Appear as="li" key={k} i={k} className="bg-card shadow-card relative flex flex-col items-center rounded-[16px] px-2 pt-3 pb-2.5 text-center">
           {vocabArt(plain(x.en)) ? (
-            <img src={vocabArt(plain(x.en))} alt="" draggable={false} className="h-[48px] w-[48px] object-contain" />
+            <img src={vocabArt(plain(x.en))} alt="" draggable={false} className="h-[64px] w-[64px] object-contain" />
           ) : (
             <span className="text-[40px] leading-none" aria-hidden>
               {x.emoji}

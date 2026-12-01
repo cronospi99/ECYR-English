@@ -118,7 +118,7 @@ function McqTask({ id, tiers, onWin, onMiss, lang }: TaskProps & { id: string; l
         </div>
       ) : (
         <div style={{ textAlign: "center", margin: "4px 0 16px", font: emoji ? "400 64px sans-serif" : "700 19px Archivo,sans-serif", lineHeight: 1.3 }}>
-          {art ? <img src={art} alt="" draggable={false} style={{ width: 76, height: 76, objectFit: "contain", verticalAlign: "middle" }} /> : q.q}
+          {art ? <img src={art} alt="" draggable={false} style={{ width: 96, height: 96, objectFit: "contain", verticalAlign: "middle" }} /> : q.q}
         </div>
       )}
       <div style={{ display: "grid", gridTemplateColumns: opts.every((o) => o.o.length < 14) ? "1fr 1fr" : "1fr", gap: 8 }}>

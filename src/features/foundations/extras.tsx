@@ -322,7 +322,7 @@ export function SceneBlock({ b }: { b: CourseBlock }) {
         {art ? (
           <span className={cn('flex items-center justify-center', far ? 'opacity-80' : '')} aria-hidden>
             {Array.from({ length: many ? 3 : 1 }, (_, i) => (
-              <img key={i} src={art} alt="" draggable={false} className={cn('object-contain', many ? (far ? 'h-[26px] w-[26px]' : 'h-[40px] w-[40px]') : far ? 'h-[36px] w-[36px]' : 'h-[60px] w-[60px]', i > 0 && '-ml-1')} />
+              <img key={i} src={art} alt="" draggable={false} className={cn('object-contain', many ? (far ? 'h-[38px] w-[38px]' : 'h-[56px] w-[56px]') : far ? 'h-[52px] w-[52px]' : 'h-[84px] w-[84px]', i > 0 && '-ml-1')} />
             ))}
           </span>
         ) : (
