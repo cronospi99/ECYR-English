@@ -1,0 +1,2315 @@
+{
+  "level": "C2",
+  "version": 1,
+  "lessons": [
+    {
+      "id": "c2-vb-01",
+      "order": 1,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: argument and evidence",
+        "es": "Verbos: argumentación y pruebas"
+      },
+      "theme": "verbs-argument",
+      "unit": {
+        "level": "C2",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "affirm",
+            "allege",
+            "allude",
+            "ascribe",
+            "attest",
+            "concede",
+            "concur",
+            "construe",
+            "contend",
+            "corroborate",
+            "critique",
+            "deconstruct",
+            "deem",
+            "discredit",
+            "disprove",
+            "elucidate",
+            "endorse",
+            "equate",
+            "espouse",
+            "infer",
+            "liken",
+            "posit",
+            "postulate",
+            "rebut",
+            "refute",
+            "restate",
+            "reiterate",
+            "repudiate",
+            "substantiate",
+            "vindicate"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "c2-vb-02",
+      "order": 2,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: analysis and method",
+        "es": "Verbos: análisis y método"
+      },
+      "theme": "verbs-analysis",
+      "unit": {
+        "level": "C2",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "appraise",
+            "ascertain",
+            "calibrate",
+            "collate",
+            "conceptualise",
+            "correlate",
+            "decipher",
+            "delineate",
+            "denote",
+            "discern",
+            "dissect",
+            "distil",
+            "enumerate",
+            "extrapolate",
+            "gauge",
+            "generalise",
+            "hypothesize",
+            "juxtapose",
+            "pinpoint",
+            "probe",
+            "quantify",
+            "replicate",
+            "scrutinize",
+            "signify",
+            "synthesize",
+            "tabulate",
+            "theorise"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "academic-verbs",
+          "keys": [
+            "hypothesise",
+            "scrutinise",
+            "synthesise"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "c2-vb-03",
+      "order": 3,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: cause and effect",
+        "es": "Verbos: causa y efecto"
+      },
+      "theme": "verbs-cause-effect",
+      "unit": {
+        "level": "C2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "aggravate",
+            "alleviate",
+            "catalyse",
+            "culminate",
+            "engender",
+            "entail",
+            "exacerbate",
+            "induce",
+            "necessitate",
+            "precipitate",
+            "instigate",
+            "perpetuate",
+            "warrant",
+            "precede",
+            "supersede",
+            "elicit",
+            "exert",
+            "escalate",
+            "proliferate",
+            "mitigate",
+            "neutralize",
+            "rectify",
+            "reconcile",
+            "converge",
+            "diverge",
+            "deviate"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 26
+    },
+    {
+      "id": "c2-vb-04",
+      "order": 4,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: trends, growth and limits",
+        "es": "Verbos: tendencias, crecimiento y límites"
+      },
+      "theme": "verbs-trends",
+      "unit": {
+        "level": "C2",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "dwindle",
+            "deplete",
+            "depreciate",
+            "erode",
+            "plateau",
+            "plummet",
+            "plunge",
+            "rebound",
+            "slump",
+            "stagnate",
+            "surge",
+            "spur",
+            "outnumber",
+            "outperform",
+            "outstrip",
+            "outweigh",
+            "surpass",
+            "rival",
+            "approximate",
+            "augment",
+            "amplify",
+            "consolidate",
+            "elevate",
+            "curb",
+            "curtail",
+            "constrain",
+            "hamper",
+            "hinder",
+            "impede",
+            "inhibit"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 30
+    },
+    {
+      "id": "c2-vb-05",
+      "order": 5,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: structure, style and presentation",
+        "es": "Verbos: estructura, estilo y presentación"
+      },
+      "theme": "verbs-style",
+      "unit": {
+        "level": "C2",
+        "n": 7
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "accentuate",
+            "accord",
+            "aggregate",
+            "articulate",
+            "compound",
+            "echo",
+            "embellish",
+            "encapsulate",
+            "encompass",
+            "epitomise",
+            "exemplify",
+            "fabricate",
+            "illuminate",
+            "obscure",
+            "orchestrate",
+            "parallel",
+            "preface",
+            "render",
+            "segment",
+            "signpost",
+            "underscore"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "c2-vb-06",
+      "order": 6,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: power, law and justice",
+        "es": "Verbos: poder, ley y justicia"
+      },
+      "theme": "verbs-power-law",
+      "unit": {
+        "level": "C2",
+        "n": 8
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "arbitrate",
+            "assassinate",
+            "confiscate",
+            "emancipate",
+            "infiltrate",
+            "intimidate",
+            "jeopardize",
+            "legislate",
+            "liquidate",
+            "mediate",
+            "persecute",
+            "prosecute",
+            "retaliate",
+            "sabotage",
+            "segregate",
+            "stigmatize",
+            "subjugate",
+            "vandalize",
+            "delegate",
+            "relinquish",
+            "remunerate",
+            "capitulate",
+            "disregard",
+            "banish",
+            "rehabilitate",
+            "perpetrate",
+            "bolster",
+            "deter"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "academic-verbs",
+          "keys": [
+            "jeopardise"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 29
+    },
+    {
+      "id": "c2-vb-07",
+      "order": 7,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: thought, feeling and reaction",
+        "es": "Verbos: pensamiento, emoción y reacción"
+      },
+      "theme": "verbs-mind-emotion",
+      "unit": {
+        "level": "C2",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "ponder",
+            "contemplate",
+            "rationalize",
+            "perplex",
+            "captivate",
+            "exasperate",
+            "exhilarate",
+            "infuriate",
+            "cherish",
+            "procrastinate",
+            "reciprocate",
+            "outwit",
+            "assimilate",
+            "ridicule",
+            "transcend",
+            "envisage"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "applaud",
+            "scold",
+            "tickle",
+            "unlearn",
+            "mute"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "c2-vb-08",
+      "order": 8,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: nature, weather and physical change",
+        "es": "Verbos: naturaleza, clima y cambio físico"
+      },
+      "theme": "verbs-nature",
+      "unit": {
+        "level": "C2",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "wither",
+            "perish",
+            "nourish",
+            "tarnish",
+            "suffocate",
+            "saturate",
+            "permeate",
+            "radiate",
+            "levitate",
+            "contaminate",
+            "excavate",
+            "domesticate",
+            "resuscitate"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "drizzle",
+            "hail",
+            "thaw",
+            "simmer",
+            "flush",
+            "dribble"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "c2-vb-09",
+      "order": 9,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: destruction, danger and force",
+        "es": "Verbos: destrucción, peligro y fuerza"
+      },
+      "theme": "verbs-destruction",
+      "unit": {
+        "level": "C2",
+        "n": 9
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "annihilate",
+            "eradicate",
+            "obliterate",
+            "decimate",
+            "mutilate",
+            "fortify"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "befall",
+            "beset",
+            "outlive",
+            "bust",
+            "sack",
+            "whip",
+            "fling",
+            "sling",
+            "tug"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 15
+    },
+    {
+      "id": "c2-vb-10",
+      "order": 10,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: home, work and daily life",
+        "es": "Verbos: hogar, trabajo y vida diaria"
+      },
+      "theme": "verbs-daily-life",
+      "unit": {
+        "level": "C2",
+        "n": 1
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "furnish",
+            "relay"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "floss",
+            "grate",
+            "haggle",
+            "honk",
+            "mislay",
+            "renovate",
+            "streamline",
+            "declutter",
+            "outsmart",
+            "slink"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "c2-vb-11",
+      "order": 11,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: literary and archaic irregulars (1)",
+        "es": "Verbos: irregulares literarios y arcaicos (1)"
+      },
+      "theme": "verbs-literary-1",
+      "unit": {
+        "level": "C2",
+        "n": 7
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "shear",
+            "sow",
+            "stink",
+            "stride",
+            "thrust",
+            "tread",
+            "wring",
+            "abide",
+            "alight",
+            "beget",
+            "behold",
+            "bereave",
+            "beseech",
+            "bespeak",
+            "chide",
+            "cleave",
+            "dwell"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "c2-vb-12",
+      "order": 12,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: literary and archaic irregulars (2)",
+        "es": "Verbos: irregulares literarios y arcaicos (2)"
+      },
+      "theme": "verbs-literary-2",
+      "unit": {
+        "level": "C2",
+        "n": 7
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "forsake",
+            "forgo",
+            "forswear",
+            "gird",
+            "heave",
+            "hew",
+            "inlay",
+            "lade",
+            "slay",
+            "slit",
+            "smite",
+            "strew",
+            "string",
+            "unbend",
+            "wed",
+            "rend",
+            "stave"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "c2-vb-13",
+      "order": 13,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs with over-, under- and out-",
+        "es": "Verbos con over-, under- y out-"
+      },
+      "theme": "verbs-over-under-out",
+      "unit": {
+        "level": "C2",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "overdraw",
+            "overhang",
+            "overlay",
+            "overthrow",
+            "underbid",
+            "undercut",
+            "underfeed",
+            "underlie",
+            "underpay",
+            "undersell",
+            "underwrite",
+            "underspend",
+            "undergird",
+            "overlie",
+            "overfly",
+            "overbid",
+            "outbid",
+            "outshine",
+            "outsell",
+            "outspend",
+            "outfight",
+            "outswim",
+            "outdrink",
+            "outthink",
+            "outshoot",
+            "outbuild"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 26
+    },
+    {
+      "id": "c2-vb-14",
+      "order": 14,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs with mis-, un- and re-",
+        "es": "Verbos con mis-, un- y re-"
+      },
+      "theme": "verbs-mis-un-re",
+      "unit": {
+        "level": "C2",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "mishear",
+            "miscast",
+            "misspend",
+            "miswrite",
+            "unbind",
+            "unmake",
+            "unsay",
+            "unstick",
+            "unclothe",
+            "recast",
+            "refit",
+            "rehear",
+            "retread"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 13
+    },
+    {
+      "id": "c2-vb-15",
+      "order": 15,
+      "cefr": "C2",
+      "title": {
+        "en": "Verbs: rare compound irregulars",
+        "es": "Verbos: irregulares compuestos poco frecuentes"
+      },
+      "theme": "verbs-compound-irregulars",
+      "unit": {
+        "level": "C2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "foretell",
+            "partake",
+            "interweave",
+            "sublet",
+            "spellbind",
+            "spoon-feed",
+            "crossbreed",
+            "interbreed",
+            "telecast",
+            "typecast",
+            "gainsay",
+            "hamstring",
+            "backslide",
+            "floodlight",
+            "browbeat",
+            "forbear",
+            "bestride"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "c2-vb-16",
+      "order": 16,
+      "cefr": "C2",
+      "title": {
+        "en": "Idioms and proverbial expressions",
+        "es": "Modismos y expresiones proverbiales"
+      },
+      "theme": "idioms",
+      "unit": {
+        "level": "C2",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-16:pull the wool over … eyes",
+          "w": "pull the wool over … eyes",
+          "es": "engañar a alguien",
+          "pos": "phr",
+          "ex": "The salesman tried to pull the wool over the customers' eyes.",
+          "exEs": "El vendedor intentó engañar a los clientes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:double-edged sword",
+          "w": "double-edged sword",
+          "es": "arma de doble filo",
+          "pos": "phr",
+          "ex": "Social media is a double-edged sword for young artists.",
+          "exEs": "Las redes sociales son un arma de doble filo para los artistas jóvenes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:bite the bullet",
+          "w": "bite the bullet",
+          "es": "apretar los dientes y afrontar lo inevitable",
+          "pos": "phr",
+          "ex": "We will have to bite the bullet and cut the budget.",
+          "exEs": "Tendremos que apretar los dientes y recortar el presupuesto.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:cross the Rubicon",
+          "w": "cross the Rubicon",
+          "es": "pasar el punto de no retorno",
+          "pos": "phr",
+          "ex": "Once the board signed the contract, it had crossed the Rubicon.",
+          "exEs": "Cuando la junta firmó el contrato, ya no había vuelta atrás.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:throw caution to the wind",
+          "w": "throw caution to the wind",
+          "es": "dejar la prudencia a un lado",
+          "pos": "phr",
+          "ex": "It is unwise to throw caution to the wind when you invest.",
+          "exEs": "No es sensato dejar la prudencia a un lado al invertir.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:elephant in the room",
+          "w": "elephant in the room",
+          "es": "tema incómodo que todos evitan",
+          "pos": "phr",
+          "ex": "Nobody mentioned the elephant in the room: the company's debts.",
+          "exEs": "Nadie mencionó el tema incómodo: las deudas de la empresa.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:swim against the tide",
+          "w": "swim against the tide",
+          "es": "ir contra la corriente",
+          "pos": "phr",
+          "ex": "She chose to swim against the tide and question the popular view.",
+          "exEs": "Eligió ir contra la corriente y cuestionar la opinión popular.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:turn a blind eye",
+          "w": "turn a blind eye",
+          "es": "hacer la vista gorda",
+          "pos": "phr",
+          "ex": "The manager turned a blind eye to the mistakes in the report.",
+          "exEs": "El director hizo la vista gorda ante los errores del informe.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:play devil's advocate",
+          "w": "play devil's advocate",
+          "es": "hacer de abogado del diablo",
+          "pos": "phr",
+          "ex": "Let me play devil's advocate for a moment.",
+          "exEs": "Déjame hacer de abogado del diablo un momento.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:hit the nail on the head",
+          "w": "hit the nail on the head",
+          "es": "dar en el clavo",
+          "pos": "phr",
+          "ex": "You hit the nail on the head when you called it a lack of trust.",
+          "exEs": "Diste en el clavo al llamarlo falta de confianza.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:wild goose chase",
+          "w": "wild goose chase",
+          "es": "búsqueda inútil",
+          "pos": "phr",
+          "ex": "The search for the missing file turned into a wild goose chase.",
+          "exEs": "La búsqueda del archivo perdido se convirtió en una búsqueda inútil.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:lesser of two evils",
+          "w": "lesser of two evils",
+          "es": "mal menor",
+          "pos": "phr",
+          "ex": "Voters often feel they must choose the lesser of two evils.",
+          "exEs": "Los votantes suelen sentir que deben elegir el mal menor.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:leave no stone unturned",
+          "w": "leave no stone unturned",
+          "es": "no dejar piedra sin remover",
+          "pos": "phr",
+          "ex": "The investigators promised to leave no stone unturned.",
+          "exEs": "Los investigadores prometieron no dejar piedra sin remover.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:baptism of fire",
+          "w": "baptism of fire",
+          "es": "bautismo de fuego",
+          "pos": "phr",
+          "ex": "Her first week as a nurse was a real baptism of fire.",
+          "exEs": "Su primera semana como enfermera fue un auténtico bautismo de fuego.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:fall on deaf ears",
+          "w": "fall on deaf ears",
+          "es": "caer en saco roto",
+          "pos": "phr",
+          "ex": "Our advice may fall on deaf ears if nobody listens.",
+          "exEs": "Nuestro consejo puede caer en saco roto si nadie escucha.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:Trojan horse",
+          "w": "Trojan horse",
+          "es": "caballo de Troya",
+          "pos": "phr",
+          "ex": "The free software was a Trojan horse that carried a virus.",
+          "exEs": "El software gratuito era un caballo de Troya que llevaba un virus.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:Achilles' heel",
+          "w": "Achilles' heel",
+          "es": "talón de Aquiles",
+          "pos": "phr",
+          "ex": "Poor communication is the team's Achilles' heel.",
+          "exEs": "La mala comunicación es el talón de Aquiles del equipo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:get cold feet",
+          "w": "get cold feet",
+          "es": "echarse atrás por miedo",
+          "pos": "phr",
+          "ex": "Many investors get cold feet when the market shakes.",
+          "exEs": "Muchos inversores se echan atrás cuando el mercado tiembla.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:cut corners",
+          "w": "cut corners",
+          "es": "escatimar esfuerzos o recursos",
+          "pos": "phr",
+          "ex": "The firm cut corners on safety to save money.",
+          "exEs": "La empresa escatimó en seguridad para ahorrar dinero.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:red herring",
+          "w": "red herring",
+          "es": "pista falsa",
+          "pos": "phr",
+          "ex": "The detective realised the letter was a red herring.",
+          "exEs": "El detective se dio cuenta de que la carta era una pista falsa.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:Pyrrhic victory",
+          "w": "Pyrrhic victory",
+          "es": "victoria pírrica",
+          "pos": "phr",
+          "ex": "Winning the case but losing the company was a Pyrrhic victory.",
+          "exEs": "Ganar el caso pero perder la empresa fue una victoria pírrica.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:beat around the bush",
+          "w": "beat around the bush",
+          "es": "andarse por las ramas",
+          "pos": "phr",
+          "ex": "Stop beating around the bush and tell me the truth.",
+          "exEs": "Deja de andarte por las ramas y dime la verdad.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:bear the brunt",
+          "w": "bear the brunt",
+          "es": "llevarse la peor parte",
+          "pos": "phr",
+          "ex": "Small shops often bear the brunt of an economic crisis.",
+          "exEs": "Las tiendas pequeñas suelen llevarse la peor parte de una crisis económica.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:moot point",
+          "w": "moot point",
+          "es": "cuestión discutible o ya irrelevante",
+          "pos": "phr",
+          "ex": "Whether we could have won is now a moot point: the match is over.",
+          "exEs": "Si podríamos haber ganado ya es irrelevante: el partido terminó.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-16:vicious circle",
+          "w": "vicious circle",
+          "es": "círculo vicioso",
+          "pos": "phr",
+          "ex": "Debt and stress form a vicious circle that is hard to break.",
+          "exEs": "La deuda y el estrés forman un círculo vicioso difícil de romper.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "c2-vb-17",
+      "order": 17,
+      "cefr": "C2",
+      "title": {
+        "en": "Literary and rhetorical devices",
+        "es": "Recursos literarios y retóricos"
+      },
+      "theme": "literary-devices",
+      "unit": {
+        "level": "C2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-17:hyperbole",
+          "w": "hyperbole",
+          "es": "hipérbole",
+          "pos": "n",
+          "ex": "Saying you have told me a million times is pure hyperbole.",
+          "exEs": "Decir que me lo has dicho un millón de veces es pura hipérbole.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:oxymoron",
+          "w": "oxymoron",
+          "es": "oxímoron",
+          "pos": "n",
+          "ex": "'Deafening silence' is a well-known oxymoron.",
+          "exEs": "'Silencio ensordecedor' es un conocido oxímoron.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:allegory",
+          "w": "allegory",
+          "es": "alegoría",
+          "pos": "n",
+          "ex": "The novel is an allegory of power and greed.",
+          "exEs": "La novela es una alegoría del poder y la codicia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:alliteration",
+          "w": "alliteration",
+          "es": "aliteración",
+          "pos": "n",
+          "ex": "'Peter Piper picked a peck' is a classic case of alliteration.",
+          "exEs": "'Peter Piper picked a peck' es un caso clásico de aliteración.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:anaphora",
+          "w": "anaphora",
+          "es": "anáfora",
+          "pos": "n",
+          "ex": "The speech uses anaphora: every sentence begins with 'We will'.",
+          "exEs": "El discurso usa la anáfora: cada frase empieza con 'We will'.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:personification",
+          "w": "personification",
+          "es": "personificación",
+          "pos": "n",
+          "ex": "Describing the wind as angry is personification.",
+          "exEs": "Describir el viento como enfadado es personificación.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:paradox",
+          "w": "paradox",
+          "es": "paradoja",
+          "pos": "n",
+          "ex": "It is a paradox that the more we connect, the lonelier we feel.",
+          "exEs": "Es una paradoja que cuanto más nos conectamos, más solos nos sentimos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:synecdoche",
+          "w": "synecdoche",
+          "es": "sinécdoque",
+          "pos": "n",
+          "ex": "Calling a crew 'all hands' is a synecdoche.",
+          "exEs": "Llamar 'todas las manos' a una tripulación es una sinécdoque.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:metonymy",
+          "w": "metonymy",
+          "es": "metonimia",
+          "pos": "n",
+          "ex": "'The crown' is metonymy for the monarchy.",
+          "exEs": "'La corona' es una metonimia de la monarquía.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:pathos",
+          "w": "pathos",
+          "es": "patetismo; emoción que mueve a la compasión",
+          "pos": "n",
+          "ex": "The closing scene of the film is full of pathos.",
+          "exEs": "La escena final de la película está llena de patetismo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:bathos",
+          "w": "bathos",
+          "es": "anticlímax cómico",
+          "pos": "n",
+          "ex": "The solemn poem ends in bathos with a joke about lunch.",
+          "exEs": "El solemne poema termina en anticlímax con una broma sobre el almuerzo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:motif",
+          "w": "motif",
+          "es": "motivo (tema recurrente)",
+          "pos": "n",
+          "ex": "Water is a recurring motif in the author's novels.",
+          "exEs": "El agua es un motivo recurrente en las novelas de la autora.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:foreshadowing",
+          "w": "foreshadowing",
+          "es": "presagio narrativo",
+          "pos": "n",
+          "ex": "The storm in chapter one is foreshadowing of the tragedy.",
+          "exEs": "La tormenta del capítulo uno es un presagio de la tragedia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:soliloquy",
+          "w": "soliloquy",
+          "es": "soliloquio",
+          "pos": "n",
+          "ex": "The prince delivers a famous soliloquy alone on stage.",
+          "exEs": "El príncipe pronuncia un famoso soliloquio solo en el escenario.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:epigraph",
+          "w": "epigraph",
+          "es": "epígrafe",
+          "pos": "n",
+          "ex": "Each chapter opens with an epigraph from a different poet.",
+          "exEs": "Cada capítulo se abre con un epígrafe de un poeta distinto.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:denouement",
+          "w": "denouement",
+          "es": "desenlace",
+          "pos": "n",
+          "ex": "The denouement of the play ties up every loose end.",
+          "exEs": "El desenlace de la obra resuelve todos los cabos sueltos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:vignette",
+          "w": "vignette",
+          "es": "viñeta (escena breve)",
+          "pos": "n",
+          "ex": "The book is a series of short vignettes about village life.",
+          "exEs": "El libro es una serie de viñetas breves sobre la vida en el pueblo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:innuendo",
+          "w": "innuendo",
+          "es": "insinuación",
+          "pos": "n",
+          "ex": "The comedian's jokes were full of innuendo.",
+          "exEs": "Los chistes del cómico estaban llenos de insinuaciones.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:pun",
+          "w": "pun",
+          "es": "juego de palabras",
+          "pos": "n",
+          "ex": "'I used to be a banker, but I lost interest' is a pun.",
+          "exEs": "'I used to be a banker, but I lost interest' es un juego de palabras.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:trope",
+          "w": "trope",
+          "es": "tópico literario",
+          "pos": "n",
+          "ex": "The lone hero is a familiar trope in adventure stories.",
+          "exEs": "El héroe solitario es un tópico habitual en las historias de aventuras.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:archetype",
+          "w": "archetype",
+          "es": "arquetipo",
+          "pos": "n",
+          "ex": "The wise old mentor is a classic archetype.",
+          "exEs": "El viejo mentor sabio es un arquetipo clásico.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:caricature",
+          "w": "caricature",
+          "es": "caricatura",
+          "pos": "n",
+          "ex": "The cartoon was a cruel caricature of the prime minister.",
+          "exEs": "La viñeta era una cruel caricatura del primer ministro.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:couplet",
+          "w": "couplet",
+          "es": "pareado",
+          "pos": "n",
+          "ex": "The sonnet ends with a rhyming couplet.",
+          "exEs": "El soneto termina con un pareado rimado.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:epilogue",
+          "w": "epilogue",
+          "es": "epílogo",
+          "pos": "n",
+          "ex": "In the epilogue, we learn what became of the characters.",
+          "exEs": "En el epílogo sabemos qué fue de los personajes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-17:stanza",
+          "w": "stanza",
+          "es": "estrofa",
+          "pos": "n",
+          "ex": "The first stanza of the poem describes a quiet morning.",
+          "exEs": "La primera estrofa del poema describe una mañana tranquila.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "c2-vb-18",
+      "order": 18,
+      "cefr": "C2",
+      "title": {
+        "en": "Sophisticated collocations",
+        "es": "Colocaciones sofisticadas"
+      },
+      "theme": "collocations",
+      "unit": {
+        "level": "C2",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-18:staunch ally",
+          "w": "staunch ally",
+          "es": "aliado incondicional",
+          "pos": "phr",
+          "ex": "She has been a staunch ally of the reform movement.",
+          "exEs": "Ha sido una aliada incondicional del movimiento reformista.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:scathing critique",
+          "w": "scathing critique",
+          "es": "crítica mordaz",
+          "pos": "phr",
+          "ex": "The newspaper published a scathing critique of the plan.",
+          "exEs": "El periódico publicó una crítica mordaz del plan.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:sweeping reforms",
+          "w": "sweeping reforms",
+          "es": "reformas de gran alcance",
+          "pos": "phr",
+          "ex": "The government promised sweeping reforms of the school system.",
+          "exEs": "El gobierno prometió reformas de gran alcance del sistema escolar.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:vested interest",
+          "w": "vested interest",
+          "es": "interés personal o creado",
+          "pos": "phr",
+          "ex": "Companies have a vested interest in keeping prices high.",
+          "exEs": "Las empresas tienen un interés creado en mantener los precios altos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:tacit agreement",
+          "w": "tacit agreement",
+          "es": "acuerdo tácito",
+          "pos": "phr",
+          "ex": "There was a tacit agreement not to mention the dispute.",
+          "exEs": "Había un acuerdo tácito de no mencionar la disputa.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:pervasive influence",
+          "w": "pervasive influence",
+          "es": "influencia omnipresente",
+          "pos": "phr",
+          "ex": "The pervasive influence of advertising shapes our habits.",
+          "exEs": "La influencia omnipresente de la publicidad moldea nuestros hábitos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:profound ramifications",
+          "w": "profound ramifications",
+          "es": "repercusiones profundas",
+          "pos": "phr",
+          "ex": "The ruling could have profound ramifications for small businesses.",
+          "exEs": "La sentencia podría tener repercusiones profundas para las pequeñas empresas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:unwavering commitment",
+          "w": "unwavering commitment",
+          "es": "compromiso inquebrantable",
+          "pos": "phr",
+          "ex": "Her unwavering commitment to justice inspired the team.",
+          "exEs": "Su compromiso inquebrantable con la justicia inspiró al equipo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:grave misgivings",
+          "w": "grave misgivings",
+          "es": "serias dudas",
+          "pos": "phr",
+          "ex": "Several members expressed grave misgivings about the merger.",
+          "exEs": "Varios miembros expresaron serias dudas sobre la fusión.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:formidable obstacle",
+          "w": "formidable obstacle",
+          "es": "obstáculo formidable",
+          "pos": "phr",
+          "ex": "Language was a formidable obstacle for the new arrivals.",
+          "exEs": "El idioma era un obstáculo formidable para los recién llegados.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:cautious optimism",
+          "w": "cautious optimism",
+          "es": "optimismo cauto",
+          "pos": "phr",
+          "ex": "Doctors spoke of cautious optimism about the new treatment.",
+          "exEs": "Los médicos hablaron de un optimismo cauto sobre el nuevo tratamiento.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:mounting pressure",
+          "w": "mounting pressure",
+          "es": "presión creciente",
+          "pos": "phr",
+          "ex": "The minister resigned under mounting pressure from the press.",
+          "exEs": "El ministro dimitió bajo la creciente presión de la prensa.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:uphill struggle",
+          "w": "uphill struggle",
+          "es": "lucha cuesta arriba",
+          "pos": "phr",
+          "ex": "Changing public opinion was an uphill struggle.",
+          "exEs": "Cambiar la opinión pública fue una lucha cuesta arriba.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:glaring omission",
+          "w": "glaring omission",
+          "es": "omisión flagrante",
+          "pos": "phr",
+          "ex": "The report has one glaring omission: the cost.",
+          "exEs": "El informe tiene una omisión flagrante: el coste.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:token gesture",
+          "w": "token gesture",
+          "es": "gesto simbólico",
+          "pos": "phr",
+          "ex": "The small donation seemed a mere token gesture.",
+          "exEs": "La pequeña donación parecía un mero gesto simbólico.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:stark contrast",
+          "w": "stark contrast",
+          "es": "contraste marcado",
+          "pos": "phr",
+          "ex": "The calm village was in stark contrast to the busy capital.",
+          "exEs": "El tranquilo pueblo contrastaba marcadamente con la bulliciosa capital.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:scant regard",
+          "w": "scant regard",
+          "es": "poca consideración",
+          "pos": "phr",
+          "ex": "The company showed scant regard for the environment.",
+          "exEs": "La empresa mostró poca consideración por el medio ambiente.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:bitter dispute",
+          "w": "bitter dispute",
+          "es": "disputa agria",
+          "pos": "phr",
+          "ex": "A bitter dispute over land divided the two families.",
+          "exEs": "Una agria disputa por unas tierras dividió a las dos familias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:sheer folly",
+          "w": "sheer folly",
+          "es": "pura locura",
+          "pos": "phr",
+          "ex": "Sailing into the storm was sheer folly.",
+          "exEs": "Navegar hacia la tormenta fue una pura locura.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:unbridled enthusiasm",
+          "w": "unbridled enthusiasm",
+          "es": "entusiasmo desbordado",
+          "pos": "phr",
+          "ex": "The crowd greeted the band with unbridled enthusiasm.",
+          "exEs": "El público recibió a la banda con un entusiasmo desbordado.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:tenuous link",
+          "w": "tenuous link",
+          "es": "vínculo débil",
+          "pos": "phr",
+          "ex": "Critics found only a tenuous link between the two events.",
+          "exEs": "Los críticos solo encontraron un vínculo débil entre los dos hechos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:overwhelming evidence",
+          "w": "overwhelming evidence",
+          "es": "pruebas abrumadoras",
+          "pos": "phr",
+          "ex": "The jury saw overwhelming evidence of fraud.",
+          "exEs": "El jurado vio pruebas abrumadoras de fraude.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:prevailing wisdom",
+          "w": "prevailing wisdom",
+          "es": "opinión dominante",
+          "pos": "phr",
+          "ex": "Prevailing wisdom says that younger workers prefer remote jobs.",
+          "exEs": "La opinión dominante dice que los trabajadores jóvenes prefieren el teletrabajo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:gross negligence",
+          "w": "gross negligence",
+          "es": "negligencia grave",
+          "pos": "phr",
+          "ex": "The doctor was accused of gross negligence.",
+          "exEs": "Acusaron al médico de negligencia grave.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-18:harsh reality",
+          "w": "harsh reality",
+          "es": "dura realidad",
+          "pos": "phr",
+          "ex": "Graduates soon face the harsh reality of the job market.",
+          "exEs": "Los graduados pronto afrontan la dura realidad del mercado laboral.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "c2-vb-19",
+      "order": 19,
+      "cefr": "C2",
+      "title": {
+        "en": "Low-frequency adjectives and adverbs",
+        "es": "Adjetivos y adverbios poco frecuentes"
+      },
+      "theme": "rare-adjectives-adverbs",
+      "unit": {
+        "level": "C2",
+        "n": 3
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-19:ubiquitous",
+          "w": "ubiquitous",
+          "es": "omnipresente",
+          "pos": "adj",
+          "ex": "Smartphones have become ubiquitous in modern life.",
+          "exEs": "Los teléfonos inteligentes se han vuelto omnipresentes en la vida moderna.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:pernicious",
+          "w": "pernicious",
+          "es": "pernicioso",
+          "pos": "adj",
+          "ex": "The pernicious effects of misinformation spread quickly.",
+          "exEs": "Los perniciosos efectos de la desinformación se extienden rápido.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:sanguine",
+          "w": "sanguine",
+          "es": "optimista",
+          "pos": "adj",
+          "ex": "She remained sanguine about the outcome of the talks.",
+          "exEs": "Siguió siendo optimista sobre el resultado de las negociaciones.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:taciturn",
+          "w": "taciturn",
+          "es": "taciturno",
+          "pos": "adj",
+          "ex": "My taciturn uncle rarely said more than a few words.",
+          "exEs": "Mi taciturno tío rara vez decía más de unas pocas palabras.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:obdurate",
+          "w": "obdurate",
+          "es": "obstinado",
+          "pos": "adj",
+          "ex": "The obdurate director refused every compromise.",
+          "exEs": "El obstinado director rechazó todo compromiso.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:recalcitrant",
+          "w": "recalcitrant",
+          "es": "reacio, rebelde",
+          "pos": "adj",
+          "ex": "The recalcitrant student ignored every warning.",
+          "exEs": "El estudiante rebelde ignoró todas las advertencias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:fastidious",
+          "w": "fastidious",
+          "es": "meticuloso, quisquilloso",
+          "pos": "adj",
+          "ex": "He is fastidious about how his notes are arranged.",
+          "exEs": "Es muy quisquilloso con la forma en que ordena sus apuntes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:laconic",
+          "w": "laconic",
+          "es": "lacónico",
+          "pos": "adj",
+          "ex": "His laconic reply, 'Fine,' ended the discussion.",
+          "exEs": "Su lacónica respuesta, 'Bien', puso fin a la discusión.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:quixotic",
+          "w": "quixotic",
+          "es": "quijotesco, idealista y poco realista",
+          "pos": "adj",
+          "ex": "Their quixotic plan to end poverty in a year failed.",
+          "exEs": "Su quijotesco plan para acabar con la pobreza en un año fracasó.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:inscrutable",
+          "w": "inscrutable",
+          "es": "inescrutable",
+          "pos": "adj",
+          "ex": "The judge's inscrutable face gave nothing away.",
+          "exEs": "El rostro inescrutable del juez no revelaba nada.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:mercurial",
+          "w": "mercurial",
+          "es": "voluble",
+          "pos": "adj",
+          "ex": "The mercurial manager could be charming or furious in minutes.",
+          "exEs": "El voluble director podía pasar del encanto a la furia en minutos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:insidious",
+          "w": "insidious",
+          "es": "insidioso",
+          "pos": "adj",
+          "ex": "Insidious rumours slowly damaged her reputation.",
+          "exEs": "Los rumores insidiosos dañaron poco a poco su reputación.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:ostentatious",
+          "w": "ostentatious",
+          "es": "ostentoso",
+          "pos": "adj",
+          "ex": "The ostentatious mansion had three fountains.",
+          "exEs": "La ostentosa mansión tenía tres fuentes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:parsimonious",
+          "w": "parsimonious",
+          "es": "tacaño",
+          "pos": "adj",
+          "ex": "The parsimonious landlord never fixed anything.",
+          "exEs": "El tacaño casero nunca arreglaba nada.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:truculent",
+          "w": "truculent",
+          "es": "agresivo, desafiante",
+          "pos": "adj",
+          "ex": "A truculent fan shouted at the referee.",
+          "exEs": "Un aficionado agresivo gritó al árbitro.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:sycophantic",
+          "w": "sycophantic",
+          "es": "adulador",
+          "pos": "adj",
+          "ex": "The sycophantic assistant agreed with everything the boss said.",
+          "exEs": "El ayudante adulador estaba de acuerdo con todo lo que decía el jefe.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:equivocal",
+          "w": "equivocal",
+          "es": "ambiguo, poco claro",
+          "pos": "adj",
+          "ex": "The results were equivocal, so the team ran another test.",
+          "exEs": "Los resultados eran ambiguos, así que el equipo hizo otra prueba.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:ineffable",
+          "w": "ineffable",
+          "es": "indescriptible",
+          "pos": "adj",
+          "ex": "The view from the summit left her with an ineffable calm.",
+          "exEs": "La vista desde la cumbre le dejó una calma indescriptible.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:ostensibly",
+          "w": "ostensibly",
+          "es": "aparentemente",
+          "pos": "adv",
+          "ex": "He went abroad ostensibly to study, but he had other reasons.",
+          "exEs": "Se fue al extranjero aparentemente para estudiar, pero tenía otros motivos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:inexorably",
+          "w": "inexorably",
+          "es": "inexorablemente",
+          "pos": "adv",
+          "ex": "Sea levels are rising inexorably.",
+          "exEs": "El nivel del mar sube inexorablemente.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:surreptitiously",
+          "w": "surreptitiously",
+          "es": "a escondidas",
+          "pos": "adv",
+          "ex": "She surreptitiously checked her phone during the lecture.",
+          "exEs": "Miró el móvil a escondidas durante la clase.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:scrupulously",
+          "w": "scrupulously",
+          "es": "escrupulosamente",
+          "pos": "adv",
+          "ex": "The accountant scrupulously checked every figure.",
+          "exEs": "El contable comprobó escrupulosamente cada cifra.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:tacitly",
+          "w": "tacitly",
+          "es": "tácitamente",
+          "pos": "adv",
+          "ex": "The board tacitly approved the plan by saying nothing.",
+          "exEs": "La junta aprobó tácitamente el plan al no decir nada.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:vicariously",
+          "w": "vicariously",
+          "es": "a través de la experiencia ajena",
+          "pos": "adv",
+          "ex": "She lived vicariously through her daughter's adventures.",
+          "exEs": "Vivía las aventuras de su hija a través de ella.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-19:irrevocably",
+          "w": "irrevocably",
+          "es": "irrevocablemente",
+          "pos": "adv",
+          "ex": "The decision irrevocably changed the course of her life.",
+          "exEs": "La decisión cambió irrevocablemente el rumbo de su vida.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "c2-vb-20",
+      "order": 20,
+      "cefr": "C2",
+      "title": {
+        "en": "Discourse markers and hedging",
+        "es": "Marcadores del discurso y atenuación"
+      },
+      "theme": "discourse-hedging",
+      "unit": {
+        "level": "C2",
+        "n": 8
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-20:so to speak",
+          "w": "so to speak",
+          "es": "por así decirlo",
+          "pos": "phr",
+          "ex": "He was, so to speak, the heart of the company.",
+          "exEs": "Era, por así decirlo, el corazón de la empresa.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to a certain extent",
+          "w": "to a certain extent",
+          "es": "hasta cierto punto",
+          "pos": "phr",
+          "ex": "To a certain extent, I agree with your analysis.",
+          "exEs": "Hasta cierto punto, estoy de acuerdo con tu análisis.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:in a manner of speaking",
+          "w": "in a manner of speaking",
+          "es": "en cierto modo",
+          "pos": "phr",
+          "ex": "She is a teacher, in a manner of speaking.",
+          "exEs": "Es profesora, en cierto modo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:for what it's worth",
+          "w": "for what it's worth",
+          "es": "por si sirve de algo",
+          "pos": "phr",
+          "ex": "For what it's worth, I think you made the right choice.",
+          "exEs": "Por si sirve de algo, creo que tomaste la decisión correcta.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to put it mildly",
+          "w": "to put it mildly",
+          "es": "por decirlo suavemente",
+          "pos": "phr",
+          "ex": "The results were disappointing, to put it mildly.",
+          "exEs": "Los resultados fueron decepcionantes, por decirlo suavemente.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:needless to say",
+          "w": "needless to say",
+          "es": "ni que decir tiene",
+          "pos": "phr",
+          "ex": "Needless to say, the whole team was thrilled.",
+          "exEs": "Ni que decir tiene que todo el equipo estaba encantado.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:as far as I can tell",
+          "w": "as far as I can tell",
+          "es": "por lo que puedo ver",
+          "pos": "phr",
+          "ex": "As far as I can tell, the data is accurate.",
+          "exEs": "Por lo que puedo ver, los datos son exactos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to the best of my knowledge",
+          "w": "to the best of my knowledge",
+          "es": "que yo sepa",
+          "pos": "phr",
+          "ex": "To the best of my knowledge, the file was never sent.",
+          "exEs": "Que yo sepa, el archivo nunca se envió.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:strictly speaking",
+          "w": "strictly speaking",
+          "es": "hablando con propiedad",
+          "pos": "phr",
+          "ex": "Strictly speaking, a tomato is a fruit.",
+          "exEs": "Hablando con propiedad, el tomate es una fruta.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:in no small measure",
+          "w": "in no small measure",
+          "es": "en gran medida",
+          "pos": "phr",
+          "ex": "Her success is due in no small measure to her teachers.",
+          "exEs": "Su éxito se debe en gran medida a sus profesores.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to all appearances",
+          "w": "to all appearances",
+          "es": "según todas las apariencias",
+          "pos": "phr",
+          "ex": "To all appearances, the deal was safe.",
+          "exEs": "Según todas las apariencias, el trato era seguro.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:all things considered",
+          "w": "all things considered",
+          "es": "considerándolo todo",
+          "pos": "phr",
+          "ex": "All things considered, the trip went well.",
+          "exEs": "Considerándolo todo, el viaje salió bien.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:on balance",
+          "w": "on balance",
+          "es": "sopesándolo todo",
+          "pos": "phr",
+          "ex": "On balance, the benefits are greater than the risks.",
+          "exEs": "Sopesándolo todo, los beneficios son mayores que los riesgos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:if you will",
+          "w": "if you will",
+          "es": "si se quiere",
+          "pos": "phr",
+          "ex": "It was a kind of revolution, if you will.",
+          "exEs": "Fue una especie de revolución, si se quiere.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:by all accounts",
+          "w": "by all accounts",
+          "es": "según todos los testimonios",
+          "pos": "phr",
+          "ex": "By all accounts, the concert was a triumph.",
+          "exEs": "Según todos los testimonios, el concierto fue un triunfo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:as a rule",
+          "w": "as a rule",
+          "es": "por regla general",
+          "pos": "phr",
+          "ex": "As a rule, I avoid working at weekends.",
+          "exEs": "Por regla general, evito trabajar los fines de semana.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:in essence",
+          "w": "in essence",
+          "es": "en esencia",
+          "pos": "phr",
+          "ex": "In essence, the two theories say the same thing.",
+          "exEs": "En esencia, las dos teorías dicen lo mismo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:at face value",
+          "w": "at face value",
+          "es": "al pie de la letra",
+          "pos": "phr",
+          "ex": "Do not take his promises at face value.",
+          "exEs": "No tomes sus promesas al pie de la letra.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:for all intents and purposes",
+          "w": "for all intents and purposes",
+          "es": "a todos los efectos",
+          "pos": "phr",
+          "ex": "For all intents and purposes, the project is finished.",
+          "exEs": "A todos los efectos, el proyecto está terminado.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:more often than not",
+          "w": "more often than not",
+          "es": "la mayoría de las veces",
+          "pos": "phr",
+          "ex": "More often than not, delays are caused by poor planning.",
+          "exEs": "La mayoría de las veces, los retrasos se deben a una mala planificación.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to a large extent",
+          "w": "to a large extent",
+          "es": "en gran medida",
+          "pos": "phr",
+          "ex": "The outcome depended to a large extent on luck.",
+          "exEs": "El resultado dependió en gran medida de la suerte.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:to some degree",
+          "w": "to some degree",
+          "es": "en cierta medida",
+          "pos": "phr",
+          "ex": "We are all shaped to some degree by our families.",
+          "exEs": "Todos estamos moldeados en cierta medida por nuestras familias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:as things stand",
+          "w": "as things stand",
+          "es": "tal como están las cosas",
+          "pos": "phr",
+          "ex": "As things stand, we cannot afford a new office.",
+          "exEs": "Tal como están las cosas, no podemos permitirnos una oficina nueva.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:in broad terms",
+          "w": "in broad terms",
+          "es": "a grandes rasgos",
+          "pos": "phr",
+          "ex": "In broad terms, the plan has three stages.",
+          "exEs": "A grandes rasgos, el plan tiene tres etapas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-20:within reason",
+          "w": "within reason",
+          "es": "dentro de lo razonable",
+          "pos": "phr",
+          "ex": "You can ask for anything within reason.",
+          "exEs": "Puedes pedir cualquier cosa dentro de lo razonable.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "c2-vb-21",
+      "order": 21,
+      "cefr": "C2",
+      "title": {
+        "en": "Humanities and abstract nouns",
+        "es": "Humanidades y sustantivos abstractos"
+      },
+      "theme": "humanities",
+      "unit": {
+        "level": "C2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-21:zeitgeist",
+          "w": "zeitgeist",
+          "es": "espíritu de la época",
+          "pos": "n",
+          "ex": "The film captured the zeitgeist of the 1960s.",
+          "exEs": "La película captó el espíritu de la época de los años sesenta.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:paradigm",
+          "w": "paradigm",
+          "es": "paradigma",
+          "pos": "n",
+          "ex": "Darwin's work caused a paradigm shift in biology.",
+          "exEs": "La obra de Darwin provocó un cambio de paradigma en la biología.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:dichotomy",
+          "w": "dichotomy",
+          "es": "dicotomía",
+          "pos": "n",
+          "ex": "The dichotomy between work and life is too simple.",
+          "exEs": "La dicotomía entre trabajo y vida es demasiado simple.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:hegemony",
+          "w": "hegemony",
+          "es": "hegemonía",
+          "pos": "n",
+          "ex": "The empire's hegemony lasted for two centuries.",
+          "exEs": "La hegemonía del imperio duró dos siglos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:ethos",
+          "w": "ethos",
+          "es": "ethos, carácter distintivo",
+          "pos": "n",
+          "ex": "The school's ethos is based on respect and curiosity.",
+          "exEs": "El ethos de la escuela se basa en el respeto y la curiosidad.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:ambivalence",
+          "w": "ambivalence",
+          "es": "ambivalencia",
+          "pos": "n",
+          "ex": "She felt deep ambivalence about leaving her hometown.",
+          "exEs": "Sentía una profunda ambivalencia por dejar su ciudad natal.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:provenance",
+          "w": "provenance",
+          "es": "procedencia",
+          "pos": "n",
+          "ex": "The museum checked the provenance of the painting.",
+          "exEs": "El museo comprobó la procedencia del cuadro.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:schism",
+          "w": "schism",
+          "es": "cisma",
+          "pos": "n",
+          "ex": "A schism split the party into two camps.",
+          "exEs": "Un cisma dividió al partido en dos bandos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:vestige",
+          "w": "vestige",
+          "es": "vestigio",
+          "pos": "n",
+          "ex": "The old wall is the last vestige of the medieval town.",
+          "exEs": "El viejo muro es el último vestigio de la ciudad medieval.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:hubris",
+          "w": "hubris",
+          "es": "soberbia",
+          "pos": "n",
+          "ex": "His hubris led him to ignore every warning.",
+          "exEs": "Su soberbia le llevó a ignorar todas las advertencias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:catharsis",
+          "w": "catharsis",
+          "es": "catarsis",
+          "pos": "n",
+          "ex": "Writing the poem was a catharsis for her.",
+          "exEs": "Escribir el poema fue una catarsis para ella.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:canon",
+          "w": "canon",
+          "es": "canon (obras reconocidas)",
+          "pos": "n",
+          "ex": "Few women were included in the literary canon.",
+          "exEs": "Pocas mujeres se incluían en el canon literario.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:epistemology",
+          "w": "epistemology",
+          "es": "epistemología",
+          "pos": "n",
+          "ex": "Epistemology asks how we know what we know.",
+          "exEs": "La epistemología se pregunta cómo sabemos lo que sabemos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:empiricism",
+          "w": "empiricism",
+          "es": "empirismo",
+          "pos": "n",
+          "ex": "Empiricism holds that knowledge comes from experience.",
+          "exEs": "El empirismo sostiene que el conocimiento viene de la experiencia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:dogma",
+          "w": "dogma",
+          "es": "dogma",
+          "pos": "n",
+          "ex": "The group rejected religious dogma.",
+          "exEs": "El grupo rechazó el dogma religioso.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:pluralism",
+          "w": "pluralism",
+          "es": "pluralismo",
+          "pos": "n",
+          "ex": "Cultural pluralism enriches a society.",
+          "exEs": "El pluralismo cultural enriquece a una sociedad.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:subjectivity",
+          "w": "subjectivity",
+          "es": "subjetividad",
+          "pos": "n",
+          "ex": "Critics debated the subjectivity of aesthetic taste.",
+          "exEs": "Los críticos debatieron la subjetividad del gusto estético.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:taxonomy",
+          "w": "taxonomy",
+          "es": "taxonomía",
+          "pos": "n",
+          "ex": "The taxonomy sorts plants into families.",
+          "exEs": "La taxonomía clasifica las plantas en familias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:anachronism",
+          "w": "anachronism",
+          "es": "anacronismo",
+          "pos": "n",
+          "ex": "A mobile phone in the medieval film was an anachronism.",
+          "exEs": "Un móvil en la película medieval era un anacronismo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:tenet",
+          "w": "tenet",
+          "es": "principio, dogma",
+          "pos": "n",
+          "ex": "Non-violence is a central tenet of the movement.",
+          "exEs": "La no violencia es un principio central del movimiento.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:juxtaposition",
+          "w": "juxtaposition",
+          "es": "yuxtaposición",
+          "pos": "n",
+          "ex": "The juxtaposition of rich and poor shocked visitors.",
+          "exEs": "La yuxtaposición de ricos y pobres impactó a los visitantes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:lexicon",
+          "w": "lexicon",
+          "es": "léxico",
+          "pos": "n",
+          "ex": "New slang quickly enters the lexicon of teenagers.",
+          "exEs": "La jerga nueva entra rápido en el léxico de los adolescentes.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:polemic",
+          "w": "polemic",
+          "es": "polémica; texto polémico",
+          "pos": "n",
+          "ex": "His essay was a fierce polemic against censorship.",
+          "exEs": "Su ensayo fue una feroz polémica contra la censura.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:ontology",
+          "w": "ontology",
+          "es": "ontología",
+          "pos": "n",
+          "ex": "Ontology studies the nature of being.",
+          "exEs": "La ontología estudia la naturaleza del ser.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-21:dialectic",
+          "w": "dialectic",
+          "es": "dialéctica",
+          "pos": "n",
+          "ex": "The dialectic between tradition and change drives the plot.",
+          "exEs": "La dialéctica entre tradición y cambio mueve la trama.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    }
+  ]
+}
