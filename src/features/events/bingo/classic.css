@@ -28,6 +28,7 @@
 /* reveal palette per theme (backdrop, rays, particles) */
 .bg { --rv-dim1: rgba(31,78,140,.9); --rv-dim2: rgba(6,10,28,.97); --rv-ray: rgba(229,200,120,.38); --rv-parts: #E5C878,#C9A54A,#F6D98A,#FFFDF7,#ffffff,#d9b45a; }
 .bg[data-theme='diwali'] { --rv-dim1: rgba(60,16,90,.88); --rv-dim2: rgba(8,2,16,.96); --rv-ray: rgba(255,200,90,.35); --rv-parts: #ffd977,#f6b42c,#ff5fa2,#7fe0d4,#ffffff,#ff8a3d,#c58bff; }
+.bg[data-theme='medical'] { --rv-dim1: rgba(15,107,115,.9); --rv-dim2: rgba(3,28,32,.97); --rv-ray: rgba(143,211,206,.35); --rv-parts: #ffffff,#8FD3CE,#0F8B8D,#D9485A,#F6D3D7,#BFE3E0; }
 /* reveal overlay (diwali-bingo.html .ov / .rv / .side) */
 .cl-rv-ov { position: fixed; inset: 0; z-index: 30; }
 .cl-rv-ov .dim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, var(--rv-dim1), var(--rv-dim2)); }
@@ -57,8 +58,8 @@
 .cl-cover .fr { font: italic 500 calc(var(--cw) * .068)/1.1 var(--font-body); color: #7a4a14; }
 .cl-cover .yr { font: 600 calc(var(--cw) * .06)/1 var(--font-body); color: #6B5A35; }
 .bg[data-theme='british-royal'] .cl-cover .nm { text-transform: uppercase; letter-spacing: .03em; font-size: calc(var(--cw) * .075); }
-.bg[data-theme='diwali'] .cl-cover { border-radius: 14px; background: linear-gradient(#fff8e8, var(--cream)); }
-.bg[data-theme='diwali'] .cl-cover .pic { background: #FFD977; border-radius: 12px; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .cl-cover { border-radius: 14px; background: linear-gradient(#fff8e8, var(--cream)); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .cl-cover .pic { background: #FFD977; border-radius: 12px; }
 
 .cl-bar { flex: none; z-index: 5; background: linear-gradient(rgba(30,30,40,.55), rgba(20,20,28,.88)); border-top: 1px solid rgba(255,255,255,.16); }
 .cl-info { text-align: center; padding: 10px 16px 4px; }
@@ -83,3 +84,6 @@
 .cl-ov .hgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 18px; --cw: 130px; }
 .cl-ov .hc { position: relative; }
 .cl-ov .hc .n { position: absolute; top: -8px; left: -8px; z-index: 2; min-width: 28px; height: 28px; border-radius: 14px; background: var(--accent); color: #14213D; font: 800 14px/28px var(--font-display); text-align: center; }
+/* medical cover (after the diwali-style rules it shares) */
+.bg[data-theme='medical'] .cl-cover { background: #FFFFFF; }
+.bg[data-theme='medical'] .cl-cover .pic { background: #D7F3EF; }

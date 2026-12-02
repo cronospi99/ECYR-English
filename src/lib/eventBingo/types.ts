@@ -1,6 +1,6 @@
 /* Event bingo (QR): shared types + pure rules. The host is authoritative; clients only send intents. */
 export type BLang = 'en' | 'fr';
-export type BTheme = 'british-royal' | 'diwali';
+export type BTheme = 'british-royal' | 'diwali' | 'medical';
 export type Bi = { en: string; fr?: string };
 
 export interface BItem {
@@ -18,6 +18,8 @@ export interface BItem {
 }
 export interface BPack {
   slug: string;
+  /** Family of packs that are the same game at other levels (british-family, diwali, medical...). */
+  series: string;
   title: Bi;
   subtitle?: Bi;
   level: string;

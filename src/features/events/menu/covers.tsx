@@ -90,10 +90,28 @@ function Circuit() {
     </>
   );
 }
+function Medical() {
+  return (
+    <>
+      <defs><linearGradient id="med-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#138A92" /><stop offset="1" stopColor="#08333A" /></linearGradient></defs>
+      <rect width="360" height="150" fill="url(#med-bg)" />
+      {[[30, 24], [96, 112], [262, 22], [330, 100], [316, 30], [60, 70]].map(([x, y], i) => <path key={i} transform={`translate(${x} ${y})`} d="M-3,-9 h6 v6 h6 v6 h-6 v6 h-6 v-6 h-6 v-6 h6z" fill="#fff" opacity=".13" />)}
+      <path d="M0,128 H92 L106,128 L116,100 L130,146 L142,118 L152,128 H360" fill="none" stroke="#BFE3E0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".75" />
+      {/* stethoscope */}
+      <g fill="none" stroke="#E6F6F4" strokeWidth="5" strokeLinecap="round"><path d="M254,30 v26 a22,22 0 0 0 44,0 v-26" /><path d="M276,78 v14 a20,20 0 0 0 40,0 v-8" /></g>
+      <circle cx="316" cy="78" r="9" fill="#fff" stroke="#8FD3CE" strokeWidth="4" /><circle cx="254" cy="28" r="4" fill="#fff" /><circle cx="298" cy="28" r="4" fill="#fff" />
+      {/* doctor's bag */}
+      <path d="M150,52 v-8 a10,10 0 0 1 10,-10 h40 a10,10 0 0 1 10,10 v8" fill="none" stroke="#E6F6F4" strokeWidth="7" strokeLinecap="round" />
+      <rect x="116" y="50" width="128" height="76" rx="14" fill="#FFFFFF" stroke="#0A4E55" strokeWidth="4" />
+      <path d="M116,78 H244" stroke="#BFE3E0" strokeWidth="3" /><rect x="166" y="72" width="28" height="12" rx="4" fill="#8FD3CE" stroke="#0A4E55" strokeWidth="2" />
+      <path d="M171,86 h18 v9 h9 v18 h-9 v9 h-18 v-9 h-9 v-18 h9z" fill="#D9485A" transform="translate(0 -2)" />
+    </>
+  );
+}
 export function Cover({ kind }: { kind: EventCover }) {
   return (
     <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" className="ev-cover-svg" aria-hidden>
-      {kind === 'royal' && <Royal />}{kind === 'diwali' && <Diwali />}{kind === 'diwali-tv' && <Diwali tv />}{kind === 'cellphone' && <Cellphone />}{kind === 'circuit' && <Circuit />}
+      {kind === 'royal' && <Royal />}{kind === 'diwali' && <Diwali />}{kind === 'diwali-tv' && <Diwali tv />}{kind === 'cellphone' && <Cellphone />}{kind === 'circuit' && <Circuit />}{kind === 'medical' && <Medical />}
     </svg>
   );
 }

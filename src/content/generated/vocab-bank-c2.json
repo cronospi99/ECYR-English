@@ -108,15 +108,6 @@
             "tabulate",
             "theorise"
           ]
-        },
-        {
-          "source": "verbs",
-          "file": "academic-verbs",
-          "keys": [
-            "hypothesise",
-            "scrutinise",
-            "synthesise"
-          ]
         }
       ],
       "activities": [
@@ -126,7 +117,7 @@
         "gap",
         "quiz"
       ],
-      "size": 30
+      "size": 27
     },
     {
       "id": "c2-vb-03",
@@ -342,13 +333,6 @@
             "bolster",
             "deter"
           ]
-        },
-        {
-          "source": "verbs",
-          "file": "academic-verbs",
-          "keys": [
-            "jeopardise"
-          ]
         }
       ],
       "activities": [
@@ -358,7 +342,7 @@
         "gap",
         "quiz"
       ],
-      "size": 29
+      "size": 28
     },
     {
       "id": "c2-vb-07",
@@ -922,7 +906,7 @@
           "es": "búsqueda inútil",
           "pos": "phr",
           "ex": "The search for the missing file turned into a wild goose chase.",
-          "exEs": "La búsqueda del archivo perdido se convirtió en una búsqueda inútil.",
+          "exEs": "Buscar el archivo perdido acabó siendo una pérdida de tiempo.",
           "level": "C2"
         },
         {
@@ -937,10 +921,10 @@
         {
           "id": "c2-vb-16:leave no stone unturned",
           "w": "leave no stone unturned",
-          "es": "no dejar piedra sin remover",
+          "es": "remover cielo y tierra",
           "pos": "phr",
           "ex": "The investigators promised to leave no stone unturned.",
-          "exEs": "Los investigadores prometieron no dejar piedra sin remover.",
+          "exEs": "Los investigadores prometieron remover cielo y tierra.",
           "level": "C2"
         },
         {
@@ -957,8 +941,8 @@
           "w": "fall on deaf ears",
           "es": "caer en saco roto",
           "pos": "phr",
-          "ex": "Our advice may fall on deaf ears if nobody listens.",
-          "exEs": "Nuestro consejo puede caer en saco roto si nadie escucha.",
+          "ex": "I'm afraid our warnings about the budget will fall on deaf ears.",
+          "exEs": "Me temo que nuestras advertencias sobre el presupuesto caerán en saco roto.",
           "level": "C2"
         },
         {
@@ -984,8 +968,8 @@
           "w": "get cold feet",
           "es": "echarse atrás por miedo",
           "pos": "phr",
-          "ex": "Many investors get cold feet when the market shakes.",
-          "exEs": "Muchos inversores se echan atrás cuando el mercado tiembla.",
+          "ex": "Many investors get cold feet when the market becomes volatile.",
+          "exEs": "Muchos inversores se echan atrás cuando el mercado se vuelve inestable.",
           "level": "C2"
         },
         {
@@ -1081,8 +1065,8 @@
           "w": "hyperbole",
           "es": "hipérbole",
           "pos": "n",
-          "ex": "Saying you have told me a million times is pure hyperbole.",
-          "exEs": "Decir que me lo has dicho un millón de veces es pura hipérbole.",
+          "ex": "Saying 'I've told you a million times' is pure hyperbole.",
+          "exEs": "Decir 'te lo he dicho un millón de veces' es pura hipérbole.",
           "level": "C2"
         },
         {
@@ -1118,7 +1102,7 @@
           "es": "personificación",
           "pos": "n",
           "ex": "Describing the wind as angry is personification.",
-          "exEs": "Describir el viento como enfadado es personificación.",
+          "exEs": "Describir el viento como furioso es personificación.",
           "level": "C2"
         },
         {
@@ -1135,8 +1119,8 @@
           "w": "synecdoche",
           "es": "sinécdoque",
           "pos": "n",
-          "ex": "Calling a crew 'all hands' is a synecdoche.",
-          "exEs": "Llamar 'todas las manos' a una tripulación es una sinécdoque.",
+          "ex": "Using 'hands' to mean sailors, as in 'all hands on deck', is a synecdoche.",
+          "exEs": "Usar 'hands' (manos) para referirse a los marineros, como en 'all hands on deck', es una sinécdoque.",
           "level": "C2"
         },
         {
@@ -1144,8 +1128,8 @@
           "w": "metonymy",
           "es": "metonimia",
           "pos": "n",
-          "ex": "'The crown' is metonymy for the monarchy.",
-          "exEs": "'La corona' es una metonimia de la monarquía.",
+          "ex": "Using 'the Crown' to mean the monarchy is an example of metonymy.",
+          "exEs": "Usar 'the Crown' (la Corona) para referirse a la monarquía es un ejemplo de metonimia.",
           "level": "C2"
         },
         {
@@ -1169,10 +1153,10 @@
         {
           "id": "c2-vb-17:foreshadowing",
           "w": "foreshadowing",
-          "es": "presagio narrativo",
+          "es": "prefiguración, anticipación narrativa",
           "pos": "n",
-          "ex": "The storm in chapter one is foreshadowing of the tragedy.",
-          "exEs": "La tormenta del capítulo uno es un presagio de la tragedia.",
+          "ex": "The storm in chapter one is a clear example of foreshadowing.",
+          "exEs": "La tormenta del capítulo uno es un claro ejemplo de prefiguración.",
           "level": "C2"
         },
         {
@@ -1214,7 +1198,7 @@
         {
           "id": "c2-vb-17:innuendo",
           "w": "innuendo",
-          "es": "insinuación",
+          "es": "insinuación, doble sentido",
           "pos": "n",
           "ex": "The comedian's jokes were full of innuendo.",
           "exEs": "Los chistes del cómico estaban llenos de insinuaciones.",
@@ -1253,7 +1237,7 @@
           "es": "caricatura",
           "pos": "n",
           "ex": "The cartoon was a cruel caricature of the prime minister.",
-          "exEs": "La viñeta era una cruel caricatura del primer ministro.",
+          "exEs": "El dibujo era una cruel caricatura del primer ministro.",
           "level": "C2"
         },
         {
@@ -1394,7 +1378,7 @@
           "w": "cautious optimism",
           "es": "optimismo cauto",
           "pos": "phr",
-          "ex": "Doctors spoke of cautious optimism about the new treatment.",
+          "ex": "Doctors expressed cautious optimism about the new treatment.",
           "exEs": "Los médicos hablaron de un optimismo cauto sobre el nuevo tratamiento.",
           "level": "C2"
         },
@@ -1410,10 +1394,10 @@
         {
           "id": "c2-vb-18:uphill struggle",
           "w": "uphill struggle",
-          "es": "lucha cuesta arriba",
+          "es": "tarea ardua, batalla cuesta arriba",
           "pos": "phr",
           "ex": "Changing public opinion was an uphill struggle.",
-          "exEs": "Cambiar la opinión pública fue una lucha cuesta arriba.",
+          "exEs": "Cambiar la opinión pública fue una tarea muy ardua.",
           "level": "C2"
         },
         {
@@ -1422,7 +1406,7 @@
           "es": "omisión flagrante",
           "pos": "phr",
           "ex": "The report has one glaring omission: the cost.",
-          "exEs": "El informe tiene una omisión flagrante: el coste.",
+          "exEs": "El informe tiene una omisión flagrante: el costo.",
           "level": "C2"
         },
         {
@@ -1502,8 +1486,8 @@
           "w": "prevailing wisdom",
           "es": "opinión dominante",
           "pos": "phr",
-          "ex": "Prevailing wisdom says that younger workers prefer remote jobs.",
-          "exEs": "La opinión dominante dice que los trabajadores jóvenes prefieren el teletrabajo.",
+          "ex": "The prevailing wisdom is that younger workers prefer remote jobs.",
+          "exEs": "La opinión dominante es que los trabajadores jóvenes prefieren el teletrabajo.",
           "level": "C2"
         },
         {
@@ -1561,7 +1545,7 @@
         {
           "id": "c2-vb-19:pernicious",
           "w": "pernicious",
-          "es": "pernicioso",
+          "es": "pernicioso/a",
           "pos": "adj",
           "ex": "The pernicious effects of misinformation spread quickly.",
           "exEs": "Los perniciosos efectos de la desinformación se extienden rápido.",
@@ -1579,25 +1563,25 @@
         {
           "id": "c2-vb-19:taciturn",
           "w": "taciturn",
-          "es": "taciturno",
+          "es": "taciturno/a",
           "pos": "adj",
           "ex": "My taciturn uncle rarely said more than a few words.",
-          "exEs": "Mi taciturno tío rara vez decía más de unas pocas palabras.",
+          "exEs": "Mi tío, muy taciturno, rara vez decía más de unas pocas palabras.",
           "level": "C2"
         },
         {
           "id": "c2-vb-19:obdurate",
           "w": "obdurate",
-          "es": "obstinado",
+          "es": "obstinado/a",
           "pos": "adj",
-          "ex": "The obdurate director refused every compromise.",
-          "exEs": "El obstinado director rechazó todo compromiso.",
+          "ex": "The obdurate director refused to compromise on anything.",
+          "exEs": "El obstinado director se negó a hacer cualquier concesión.",
           "level": "C2"
         },
         {
           "id": "c2-vb-19:recalcitrant",
           "w": "recalcitrant",
-          "es": "reacio, rebelde",
+          "es": "reacio/a, rebelde",
           "pos": "adj",
           "ex": "The recalcitrant student ignored every warning.",
           "exEs": "El estudiante rebelde ignoró todas las advertencias.",
@@ -1606,7 +1590,7 @@
         {
           "id": "c2-vb-19:fastidious",
           "w": "fastidious",
-          "es": "meticuloso, quisquilloso",
+          "es": "meticuloso/a, quisquilloso/a",
           "pos": "adj",
           "ex": "He is fastidious about how his notes are arranged.",
           "exEs": "Es muy quisquilloso con la forma en que ordena sus apuntes.",
@@ -1615,7 +1599,7 @@
         {
           "id": "c2-vb-19:laconic",
           "w": "laconic",
-          "es": "lacónico",
+          "es": "lacónico/a",
           "pos": "adj",
           "ex": "His laconic reply, 'Fine,' ended the discussion.",
           "exEs": "Su lacónica respuesta, 'Bien', puso fin a la discusión.",
@@ -1624,7 +1608,7 @@
         {
           "id": "c2-vb-19:quixotic",
           "w": "quixotic",
-          "es": "quijotesco, idealista y poco realista",
+          "es": "quijotesco/a, idealista y poco realista",
           "pos": "adj",
           "ex": "Their quixotic plan to end poverty in a year failed.",
           "exEs": "Su quijotesco plan para acabar con la pobreza en un año fracasó.",
@@ -1644,14 +1628,14 @@
           "w": "mercurial",
           "es": "voluble",
           "pos": "adj",
-          "ex": "The mercurial manager could be charming or furious in minutes.",
+          "ex": "The mercurial manager could switch from charming to furious in minutes.",
           "exEs": "El voluble director podía pasar del encanto a la furia en minutos.",
           "level": "C2"
         },
         {
           "id": "c2-vb-19:insidious",
           "w": "insidious",
-          "es": "insidioso",
+          "es": "insidioso/a",
           "pos": "adj",
           "ex": "Insidious rumours slowly damaged her reputation.",
           "exEs": "Los rumores insidiosos dañaron poco a poco su reputación.",
@@ -1660,7 +1644,7 @@
         {
           "id": "c2-vb-19:ostentatious",
           "w": "ostentatious",
-          "es": "ostentoso",
+          "es": "ostentoso/a",
           "pos": "adj",
           "ex": "The ostentatious mansion had three fountains.",
           "exEs": "La ostentosa mansión tenía tres fuentes.",
@@ -1669,16 +1653,16 @@
         {
           "id": "c2-vb-19:parsimonious",
           "w": "parsimonious",
-          "es": "tacaño",
+          "es": "tacaño/a",
           "pos": "adj",
           "ex": "The parsimonious landlord never fixed anything.",
-          "exEs": "El tacaño casero nunca arreglaba nada.",
+          "exEs": "El dueño tacaño nunca arreglaba nada.",
           "level": "C2"
         },
         {
           "id": "c2-vb-19:truculent",
           "w": "truculent",
-          "es": "agresivo, desafiante",
+          "es": "agresivo/a, desafiante",
           "pos": "adj",
           "ex": "A truculent fan shouted at the referee.",
           "exEs": "Un aficionado agresivo gritó al árbitro.",
@@ -1687,7 +1671,7 @@
         {
           "id": "c2-vb-19:sycophantic",
           "w": "sycophantic",
-          "es": "adulador",
+          "es": "adulador/a",
           "pos": "adj",
           "ex": "The sycophantic assistant agreed with everything the boss said.",
           "exEs": "El ayudante adulador estaba de acuerdo con todo lo que decía el jefe.",
@@ -1696,7 +1680,7 @@
         {
           "id": "c2-vb-19:equivocal",
           "w": "equivocal",
-          "es": "ambiguo, poco claro",
+          "es": "ambiguo/a, poco claro/a",
           "pos": "adj",
           "ex": "The results were equivocal, so the team ran another test.",
           "exEs": "Los resultados eran ambiguos, así que el equipo hizo otra prueba.",
@@ -1735,7 +1719,7 @@
           "es": "a escondidas",
           "pos": "adv",
           "ex": "She surreptitiously checked her phone during the lecture.",
-          "exEs": "Miró el móvil a escondidas durante la clase.",
+          "exEs": "Miró el teléfono a escondidas durante la clase.",
           "level": "C2"
         },
         {
@@ -1744,7 +1728,7 @@
           "es": "escrupulosamente",
           "pos": "adv",
           "ex": "The accountant scrupulously checked every figure.",
-          "exEs": "El contable comprobó escrupulosamente cada cifra.",
+          "exEs": "El contador comprobó escrupulosamente cada cifra.",
           "level": "C2"
         },
         {
@@ -1762,7 +1746,7 @@
           "es": "a través de la experiencia ajena",
           "pos": "adv",
           "ex": "She lived vicariously through her daughter's adventures.",
-          "exEs": "Vivía las aventuras de su hija a través de ella.",
+          "exEs": "Vivía indirectamente a través de las aventuras de su hija.",
           "level": "C2"
         },
         {
@@ -1782,7 +1766,8 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 25,
+      "tip_es": "Falsos amigos: truculent ≠ truculento, fastidious ≠ fastidioso, sanguine ≠ sanguíneo, equivocal ≠ equivocado."
     },
     {
       "id": "c2-vb-20",
@@ -1800,12 +1785,12 @@
       "refs": [],
       "words": [
         {
-          "id": "c2-vb-20:so to speak",
-          "w": "so to speak",
-          "es": "por así decirlo",
+          "id": "c2-vb-20:if need be",
+          "w": "if need be",
+          "es": "si hace falta, de ser necesario",
           "pos": "phr",
-          "ex": "He was, so to speak, the heart of the company.",
-          "exEs": "Era, por así decirlo, el corazón de la empresa.",
+          "ex": "We can work over the weekend if need be.",
+          "exEs": "Podemos trabajar el fin de semana si hace falta.",
           "level": "C2"
         },
         {
@@ -1818,12 +1803,12 @@
           "level": "C2"
         },
         {
-          "id": "c2-vb-20:in a manner of speaking",
-          "w": "in a manner of speaking",
-          "es": "en cierto modo",
+          "id": "c2-vb-20:by the same token",
+          "w": "by the same token",
+          "es": "del mismo modo, por la misma razón",
           "pos": "phr",
-          "ex": "She is a teacher, in a manner of speaking.",
-          "exEs": "Es profesora, en cierto modo.",
+          "ex": "He wants freedom; by the same token, he must accept responsibility.",
+          "exEs": "Quiere libertad; del mismo modo, debe aceptar la responsabilidad.",
           "level": "C2"
         },
         {
@@ -1847,10 +1832,10 @@
         {
           "id": "c2-vb-20:needless to say",
           "w": "needless to say",
-          "es": "ni que decir tiene",
+          "es": "huelga decir, no hace falta decir",
           "pos": "phr",
           "ex": "Needless to say, the whole team was thrilled.",
-          "exEs": "Ni que decir tiene que todo el equipo estaba encantado.",
+          "exEs": "No hace falta decir que todo el equipo estaba encantado.",
           "level": "C2"
         },
         {
@@ -1883,7 +1868,7 @@
         {
           "id": "c2-vb-20:in no small measure",
           "w": "in no small measure",
-          "es": "en gran medida",
+          "es": "en buena medida, en no poca medida",
           "pos": "phr",
           "ex": "Her success is due in no small measure to her teachers.",
           "exEs": "Su éxito se debe en gran medida a sus profesores.",
@@ -1892,19 +1877,19 @@
         {
           "id": "c2-vb-20:to all appearances",
           "w": "to all appearances",
-          "es": "según todas las apariencias",
+          "es": "a juzgar por las apariencias",
           "pos": "phr",
           "ex": "To all appearances, the deal was safe.",
-          "exEs": "Según todas las apariencias, el trato era seguro.",
+          "exEs": "A juzgar por las apariencias, el trato era seguro.",
           "level": "C2"
         },
         {
-          "id": "c2-vb-20:all things considered",
-          "w": "all things considered",
-          "es": "considerándolo todo",
+          "id": "c2-vb-20:if anything",
+          "w": "if anything",
+          "es": "si acaso, más bien",
           "pos": "phr",
-          "ex": "All things considered, the trip went well.",
-          "exEs": "Considerándolo todo, el viaje salió bien.",
+          "ex": "The new version isn't worse. If anything, it's faster.",
+          "exEs": "La nueva versión no es peor. Si acaso, es más rápida.",
           "level": "C2"
         },
         {
@@ -1928,10 +1913,10 @@
         {
           "id": "c2-vb-20:by all accounts",
           "w": "by all accounts",
-          "es": "según todos los testimonios",
+          "es": "según dicen todos",
           "pos": "phr",
           "ex": "By all accounts, the concert was a triumph.",
-          "exEs": "Según todos los testimonios, el concierto fue un triunfo.",
+          "exEs": "Según dicen todos, el concierto fue un triunfo.",
           "level": "C2"
         },
         {
@@ -1955,10 +1940,10 @@
         {
           "id": "c2-vb-20:at face value",
           "w": "at face value",
-          "es": "al pie de la letra",
+          "es": "tal cual, sin cuestionar",
           "pos": "phr",
           "ex": "Do not take his promises at face value.",
-          "exEs": "No tomes sus promesas al pie de la letra.",
+          "exEs": "No te creas sus promesas sin más.",
           "level": "C2"
         },
         {
@@ -1980,21 +1965,21 @@
           "level": "C2"
         },
         {
-          "id": "c2-vb-20:to a large extent",
-          "w": "to a large extent",
-          "es": "en gran medida",
+          "id": "c2-vb-20:in all likelihood",
+          "w": "in all likelihood",
+          "es": "con toda probabilidad",
           "pos": "phr",
-          "ex": "The outcome depended to a large extent on luck.",
-          "exEs": "El resultado dependió en gran medida de la suerte.",
+          "ex": "In all likelihood, the meeting will be postponed.",
+          "exEs": "Con toda probabilidad, la reunión se aplazará.",
           "level": "C2"
         },
         {
-          "id": "c2-vb-20:to some degree",
-          "w": "to some degree",
-          "es": "en cierta medida",
+          "id": "c2-vb-20:be that as it may",
+          "w": "be that as it may",
+          "es": "sea como sea, aun así",
           "pos": "phr",
-          "ex": "We are all shaped to some degree by our families.",
-          "exEs": "Todos estamos moldeados en cierta medida por nuestras familias.",
+          "ex": "The plan is expensive. Be that as it may, we have no alternative.",
+          "exEs": "El plan es caro. Sea como sea, no tenemos alternativa.",
           "level": "C2"
         },
         {
@@ -2127,7 +2112,7 @@
           "es": "soberbia",
           "pos": "n",
           "ex": "His hubris led him to ignore every warning.",
-          "exEs": "Su soberbia le llevó a ignorar todas las advertencias.",
+          "exEs": "Su soberbia lo llevó a ignorar todas las advertencias.",
           "level": "C2"
         },
         {
@@ -2208,13 +2193,13 @@
           "es": "anacronismo",
           "pos": "n",
           "ex": "A mobile phone in the medieval film was an anachronism.",
-          "exEs": "Un móvil en la película medieval era un anacronismo.",
+          "exEs": "Un teléfono móvil en la película medieval era un anacronismo.",
           "level": "C2"
         },
         {
           "id": "c2-vb-21:tenet",
           "w": "tenet",
-          "es": "principio, dogma",
+          "es": "principio fundamental, precepto",
           "pos": "n",
           "ex": "Non-violence is a central tenet of the movement.",
           "exEs": "La no violencia es un principio central del movimiento.",
@@ -2241,10 +2226,10 @@
         {
           "id": "c2-vb-21:polemic",
           "w": "polemic",
-          "es": "polémica; texto polémico",
+          "es": "alegato, diatriba",
           "pos": "n",
           "ex": "His essay was a fierce polemic against censorship.",
-          "exEs": "Su ensayo fue una feroz polémica contra la censura.",
+          "exEs": "Su ensayo fue un feroz alegato contra la censura.",
           "level": "C2"
         },
         {

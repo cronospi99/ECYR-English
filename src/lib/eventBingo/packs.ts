@@ -12,7 +12,7 @@ const bi = (v: unknown): Bi => {
 function imgUrl(v: unknown): string | undefined {
   if (typeof v !== 'string' || !v) return undefined;
   if (v.startsWith('/') || v.startsWith('http')) return v;
-  return `/modules/diwali/img/${v.replace(/\.webp$/, '')}.webp`;
+  return `/modules/diwali/img/${v.replace(/\.webp$/, '')}.webp`; // bare names are Diwali pictures; other packs give a full /path
 }
 
 export function normalizePack(slug: string, raw: unknown): BPack | null {
@@ -27,9 +27,11 @@ export function normalizePack(slug: string, raw: unknown): BPack | null {
       img: imgUrl(o.img), call: bi(o.call), extra: o.extra ? bi(o.extra) : undefined,
     };
   }).filter((i) => i.id && i.id !== 'undefined');
-  const theme: BTheme = head.theme === 'diwali' ? 'diwali' : head.theme === 'british-royal' ? 'british-royal' : slug.includes('diwali') ? 'diwali' : 'british-royal';
+  const theme: BTheme = head.theme === 'diwali' || head.theme === 'medical' || head.theme === 'british-royal' ? head.theme
+    : slug.includes('diwali') ? 'diwali' : slug.startsWith('medical') ? 'medical' : 'british-royal';
+  const series = typeof head.series === 'string' && head.series ? head.series : slug.replace(/-(a1|a2|b1|b2|c1|c2)$/, '');
   const langs = (Array.isArray(head.langs) ? head.langs : head.lang ? String(head.lang).split(/[+,\s]+/) : items.some((i) => i.name.fr) ? ['en', 'fr'] : ['en']).filter((l) => l === 'en' || l === 'fr') as BLang[];
-  return { slug, title: bi(head.title ?? head.name ?? slug), subtitle: head.subtitle ? bi(head.subtitle) : undefined, level: String(head.level ?? 'A2'), theme, langs: langs.length ? langs : ['en'], items };
+  return { slug, series, title: bi(head.title ?? head.name ?? slug), subtitle: head.subtitle ? bi(head.subtitle) : undefined, level: String(head.level ?? 'A2'), theme, langs: langs.length ? langs : ['en'], items };
 }
 
 export const bingoSlugs = (): string[] => Object.keys(loaders).map((k) => k.replace(/^.*\//, '').replace(/\.json$/, '')).sort();

@@ -1,0 +1,11 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. Only the question cards (c1, c2, c5, c6, c9, c10, c13, c14) are listed: mc/tf cards are validated with correct. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN warning.",
+  "c1": { "ok": ["twenty", "20", "twenty minutes", "20 minutes", "twenty minutes earlier", "Twenty!", "twenty mins", "20min"], "no": ["twenty-three", "twenty three", "27", "eleven", "ten", "two", "one hour"], "nudge": ["veinte"] },
+  "c2": { "ok": ["three", "3", "Three men", "3 men", "thre", "they said three"], "no": ["two", "four", "twenty three", "23", "eleven"], "nudge": ["tres"] },
+  "c5": { "ok": ["eleven", "11", "every eleven minutes", "every 11 minutes", "Eleven minutes", "elven", "11min"], "no": ["twenty", "five", "ten", "every hour", "every day"], "nudge": ["once"] },
+  "c6": { "ok": ["April", "april", "in April", "APRIL", "aprill", "It was April", "abril"], "no": ["march", "may", "june", "tuesday", "january"], "nudge": [] },
+  "c9": { "ok": ["two million", "2 million", "two million pesos", "2 million pesos", "2,000,000", "2000000", "two milion"], "no": ["three million", "two thousand", "2 thousand", "one million", "million"], "nudge": ["dos millones", "2 millones"] },
+  "c10": { "ok": ["wizard", "a wizard", "brujildo", "a brujildo", "He was said to be a wizard", "wizzard", "a sorcerer"], "no": ["doctor", "engineer", "teacher", "brother", "cousin"], "nudge": ["brujo"] },
+  "c13": { "ok": ["Madrid", "madrid", "in Madrid", "MADRID", "madri", "She lives in Madrid"], "no": ["spain", "bogota", "barcelona", "paris", "london"], "nudge": [] },
+  "c14": { "ok": ["three", "3", "three million", "3 million", "three million pesos", "thre", "3000000", "3million"], "no": ["two", "nine", "one", "five", "twenty"], "nudge": ["tres"] }
+}

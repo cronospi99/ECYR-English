@@ -15,15 +15,15 @@
   "after": 12,
   "classes": "50–51",
   "title": "Checkpoint exam 6 · Units 11–12",
-  "intro_es": "Evalúa las unidades 11 y 12: la voz pasiva en pasado (was built by) y en presente (is grown), el pasado continuo frente al pasado simple (I was cooking when the phone rang) y el presente perfecto continuo con for y since. Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una historia corta y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 11 y 12: la voz pasiva en pasado (was built by) y en presente (is grown), el pasado continuo frente al pasado simple (I was cooking when the phone rang) y el presente perfecto continuo con for y since. Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una historia corta y 5 partes de speaking (10 % de la nota).",
   "minutes": 75,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

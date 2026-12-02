@@ -2169,3 +2169,34 @@ Contenido C2 ×3
 - Nuevo juego "Find Them!" (Juegos): multitudes de 30 a 100 personajes generados (parque, estación, festival,
   playa). Modos "Who is it?" (descripción leída en voz alta, tocas a la persona), "Describe to find" (por parejas)
   y "Guess who" (preguntas de sí o no). Vocabulario de descripción física de A1 a C1 con glosario en español.
+
+== Modo por equipos con QR en "Where Is It?" y "Find Them!" ==
+- Nuevo botón "Jugar por equipos (QR)" en ambos juegos. El profe abre la pantalla grande (/games/where-is-it/live o /games/find-them/live) y los equipos se unen escaneando el QR con el móvil (hasta 30 equipos).
+- Where Is It?: un objeto queda escondido en la escena; cada equipo arma desde el móvil "It's ___ the ___" y lo envía. Se aceptan todas las respuestas geométricamente correctas. Puntos 100/70/50/30 por orden de llegada, 45 s por ronda; al cerrar se ven las respuestas de cada equipo y el consejo en español si confundieron un par típico.
+- Find Them!: todos ven la misma multitud (misma semilla). El profe lee la descripción en voz alta (TTS) y los equipos tocan a la persona en el móvil con zoom. Puntos por rapidez (1000 → 100).
+- Marcador siempre visible, botón "Siguiente ronda", podio final. Un intento por ronda y equipo.
+- Probado: typecheck, build, tests de ambos juegos y partida completa con 1 host + 2 móviles en cada juego, 0 errores de consola.
+
+== Vocabulary Bank A2–C2: revisión lingüística aplicada ==
+- Corregidos los errores encontrados por el corrector: ejemplos con inglés poco natural ("gets his haircut", "a public service", "foreshadowing of"), datos falsos (Francia república desde 1870, voto femenino en Gran Bretaña en 1928), falsos amigos (compromise ≠ compromiso, at face value ≠ al pie de la letra, polemic ≠ polémica) y traducciones repetidas que dejaban dos respuestas correctas al emparejar.
+- Español neutro latinoamericano en todo el banco (alcaldía, autos, tasa de interés, renuncia, suspenso, computadoras…) y formas "/a" en profesiones y adjetivos.
+- Palabras ubicadas en su nivel real: p. ej. invoice, mortgage, verdict, censorship pasan a B2; plagiarism, dissertation, insomnia, screenplay, lease pasan a C1; las de nivel inferior se sustituyeron por vocabulario propio del nivel (A2: presenter, soap opera, stove, cutlery; B2: data breach, comfort zone; C1: complacency, pseudonym; C2: be that as it may, in all likelihood).
+- Los verbos con grafía británica y americana (emphasise/emphasize, analyse/analyze…) cuentan como una sola palabra y ya no se repiten.
+- Traducción de cada ejemplo (exEs) completada en B1 y B2; títulos de lecciones ajustados a su contenido; avisos de registro en phrasal verbs informales y falsos amigos de C2.
+- Verificado: auditoría estricta con 0 errores y 0 palabras sin lección, typecheck, build y páginas del banco sin errores.
+
+== Checkpoints, Fast Match, Clue Hunt y Bingo de A1 a C2, Medical Bingo y mejoras del modo por equipos ==
+- Checkpoints A1–B1: el speaking vale 30 % solo en los checkpoints 3, 5 y 8 (y en el examen final); en los checkpoints 1, 2, 4, 6 y 7 vale 10 % y el resto se reparte entre escucha, lectura, gramática y vocabulario. Los checkpoints con más speaking llevan la etiqueta "Speaking focus".
+- Fast Match: casillas de respuesta e imágenes mucho más grandes (≈230 px en pantalla grande, 140 px en el móvil), sin scroll.
+- Clue Hunt: las tres historias existen ahora de A1 a C2 (nuevas: Cellphone Case A2 y B2, Short Circuit A2 y B1, Diwali A1, B1, B2, C1 y C2). El Bingo de Diwali está enlazado en todas sus versiones.
+- Bingo: cada bingo tiene una sola tarjeta con selector de nivel A1–C2 (Royal Family y Diwali con 5 versiones nuevas cada uno).
+- Nuevo Medical Bingo (A1–C2): de partes del cuerpo y síntomas hasta términos clínicos; tema propio (verde azulado, cruz roja), portada nueva e ilustraciones de salud en los niveles bajos.
+- Modo por equipos (Where Is It? y Find Them!): si se recarga la pantalla del profe, la partida se recupera (equipos, puntos, ronda y tiempo) y los móviles siguen conectados. Aviso claro en la pantalla y en el móvil si el servidor en vivo no está configurado.
+- Probado: typecheck, build, tests de Clue Hunt (5387 ok), Bingo (1492 ok), Where Is It? y Find Them!, y pruebas en navegador sin errores.
+
+== Find Them!: gráficos 3D de alta calidad (personas y escenarios) ==
+- Las personas ahora se generan en 3D (three.js) con materiales PBR: piel con relieve, telas con textura (punto, mezclilla, algodón, estampados), pelo largo, rizado y ondulado de verdad, barba, gafas, sombreros, mochilas, relojes y tatuajes. Brazos y manos con volumen, poses naturales y diferencias de edad (niños, adultos, mayores). Guiado por la skill abierta threejs-aaa-graphics-builder (licencia MIT).
+- Los cuatro escenarios (parque, estación, festival y playa) son ahora 3D con luz de atardecer o de día, sombras, cielo y niebla de profundidad: noria y escenario en el festival, mar, palmeras, sombrillas y torre de socorrista en la playa, andenes y trenes en la estación.
+- Animación al acertar (anillo y salto) y al fallar (sacudida), y nueva barra de ronda (ronda, tiempo, puntos y racha).
+- Rendimiento: un solo contexto WebGL que pinta cada persona una vez y la reutiliza como imagen; versión ligera automática en el móvil; si el dispositivo no tiene WebGL se usa el dibujo anterior. Se mantienen zoom, toque y modo por equipos.
+- Probado: typecheck, build, test de Find Them! (12711 ok) y prueba 3D en navegador (47 ok, 0 errores de consola, sin fugas de memoria WebGL).

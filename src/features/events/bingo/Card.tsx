@@ -19,6 +19,16 @@ export function Seal({ size = 40 }: { size?: number }) {
     </svg>
   );
 }
+/** Clinic mark: red cross on a white disc (medical theme). */
+export function MedCross({ size = 24 }: { size?: number }) {
+  return <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden><circle cx="16" cy="16" r="15" fill="#fff" stroke="#0F8B8D" strokeWidth="2" /><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#D9485A" /></svg>;
+}
+/** The pack's little logo: crown, diya or cross. */
+export function ThemeIcon({ theme, size = 24 }: { theme: BPack['theme']; size?: number }) {
+  if (theme === 'british-royal') return <Crown size={size} />;
+  if (theme === 'medical') return <MedCross size={size} />;
+  return <img src="/modules/diwali/img/diya.webp" alt="" width={Math.round(size * 1.18)} height={size} />;
+}
 export function Crown({ size = 24, color = '#C9A54A' }: { size?: number; color?: string }) {
   return <svg viewBox="0 0 32 24" width={size} height={size * 0.75} aria-hidden><path d="M2,20 L4,6 L11,13 L16,3 L21,13 L28,6 L30,20Z" fill={color} stroke="#9C7A2B" strokeWidth="1.2" strokeLinejoin="round" /><rect x="2" y="20" width="28" height="3" rx="1" fill={color} stroke="#9C7A2B" strokeWidth="1" /><circle cx="4" cy="5" r="1.6" fill="#8C1D2F" /><circle cx="16" cy="2.5" r="1.8" fill="#8C1D2F" /><circle cx="28" cy="5" r="1.6" fill="#8C1D2F" /></svg>;
 }
@@ -68,7 +78,7 @@ export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
           <span className="bc-word"><span>{clean(item.name.en)}</span>{item.name.fr && <em>{clean(item.name.fr)}</em>}</span>
         </>
       )}
-      {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp"><img src="/modules/diwali/img/diya.webp" alt="" draggable={false} /></span>)}
+      {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp">{theme === 'medical' ? <MedCross size={26} /> : <img src="/modules/diwali/img/diya.webp" alt="" draggable={false} />}</span>)}
       {marked && <span className="bc-tick" aria-hidden>✓</span>}
       {rej && <span className="bc-x" aria-hidden>×</span>}
       {rej && royal && <span className="bc-not">Not on the list</span>}

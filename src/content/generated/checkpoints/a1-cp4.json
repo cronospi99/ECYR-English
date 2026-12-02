@@ -15,15 +15,15 @@
   "after": 8,
   "classes": "32–33",
   "title": "Checkpoint exam 4 · Units 7–8",
-  "intro_es": "Evalúa las unidades 7 y 8: el pasado simple (did, was/were), there is / there are con preposiciones de lugar y how much / how many con cuantificadores. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 7 y 8: el pasado simple (did, was/were), there is / there are con preposiciones de lugar y how much / how many con cuantificadores. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (10 % de la nota).",
   "minutes": 65,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

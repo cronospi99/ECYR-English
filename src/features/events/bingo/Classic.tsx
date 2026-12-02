@@ -9,7 +9,7 @@ import { shuffle } from '@/lib/eventBingo/types';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { shortUrl } from '@/features/cluehunt/url';
 import type { BingoHost } from './live';
-import { Portrait, Crown } from './Card';
+import { Portrait, ThemeIcon } from './Card';
 import { Winner, joinLink, Players } from './Host';
 import { useLive, useTick } from '../ui';
 import { MusicButton, useDuck } from './music';
@@ -245,7 +245,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
   return (
     <div className="cl" onPointerDown={unlockAudio}>
       <header className="cl-head">
-        <div className="logo">{pack.theme === 'british-royal' ? <Crown size={34} /> : <img src="/modules/diwali/img/diya.webp" alt="" width={38} height={32} />} <span>{fr && pack.title.fr ? `${pack.title.en} · ${pack.title.fr}` : pack.title.en}</span></div>
+        <div className="logo"><ThemeIcon theme={pack.theme} size={34} /> <span>{fr && pack.title.fr ? `${pack.title.en} · ${pack.title.fr}` : pack.title.en}</span></div>
         <div className="cl-chips">
           <span className="chip">Room <b>{host.code}</b></span>
           <span className="chip">{host.players.size} {host.players.size === 1 ? L('player', 'joueur') : L('players', 'joueurs')}</span>

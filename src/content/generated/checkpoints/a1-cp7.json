@@ -15,15 +15,15 @@
   "after": 14,
   "classes": "59–60",
   "title": "Checkpoint exam 7 · Units 13–14",
-  "intro_es": "Evalúa las unidades 13 y 14: estar de acuerdo o en desacuerdo (so do I, me too, neither do I, I don't either), las peticiones con would, los comparativos y superlativos y las preguntas de medidas con how + adjetivo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 13 y 14: estar de acuerdo o en desacuerdo (so do I, me too, neither do I, I don't either), las peticiones con would, los comparativos y superlativos y las preguntas de medidas con how + adjetivo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (10 % de la nota).",
   "minutes": 65,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

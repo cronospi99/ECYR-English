@@ -9,9 +9,9 @@
   "after": 8,
   "classes": "32–33",
   "title": "Checkpoint exam 4 · Units 7–8",
-  "intro_es": "Evalúa las unidades 7 y 8: voz pasiva en presente continuo y presente perfecto, preposiciones de causa (because of, due to, as a result of, thanks to), oraciones de propósito con infinitivo, would rather / would prefer y by + gerundio. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un artículo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 7 y 8: voz pasiva en presente continuo y presente perfecto, preposiciones de causa (because of, due to, as a result of, thanks to), oraciones de propósito con infinitivo, would rather / would prefer y by + gerundio. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un artículo de unas 100 palabras y 5 partes de speaking (10 % de la nota).",
   "minutes": 85,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+  "weights": { "speaking": 10, "writing": 15, "listening": 20, "reading": 20, "grammar": 20, "vocabulary": 15 },
 
   "listening": {
     "parts": [

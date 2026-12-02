@@ -3,20 +3,54 @@ import { Maximize2, Minus, Plus } from 'lucide-react';
 import { renderCharacterSVG } from './render';
 import type { Placed, World } from './layout';
 import { SceneBg, SceneFg, type SceneId } from './Scenes';
+import { groundShadow } from './Character';
+import { crowdSpriteRes, useCrowdSprites, useSceneImage } from './gfx/hooks';
 
 const CSS = `
 @keyframes ft-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
 @keyframes ft-walk{0%{transform:translateX(0)}100%{transform:translateX(var(--ft-dx))}}
 .ft-walk{animation:ft-walk var(--ft-wd) ease-in-out infinite alternate}
 .ft-bob{animation:ft-bob var(--ft-bd) ease-in-out infinite;animation-delay:var(--ft-bl)}
-@media (prefers-reduced-motion: reduce){.ft-walk,.ft-bob{animation:none}}
+@keyframes ft-jump{0%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.07,.9)}34%{transform:translateY(-18%) scale(.96,1.05)}54%{transform:translateY(0) scale(1.06,.93)}68%{transform:translateY(-6%) scale(.99,1.01)}82%,100%{transform:translateY(0) scale(1,1)}}
+.ft-jump{animation:ft-jump .85s cubic-bezier(.3,.7,.4,1) 2;transform-origin:50% 100%}
+@keyframes ft-shake{0%,100%{transform:translateX(0) rotate(0)}18%{transform:translateX(-8%) rotate(-3deg)}38%{transform:translateX(7%) rotate(3deg)}58%{transform:translateX(-4%) rotate(-1.5deg)}78%{transform:translateX(2%) rotate(.5deg)}}
+.ft-shake{animation:ft-shake .5s ease-in-out 1;transform-origin:50% 100%}
+@keyframes ft-ring{0%{transform:scale(.3);opacity:0}45%{opacity:1}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.ft-ring{animation:ft-ring .5s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes ft-ripple{0%{transform:scale(.7);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+.ft-ripple{animation:ft-ripple 1.3s ease-out infinite}
+@keyframes ft-spark{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1) rotate(160deg);opacity:0}}
+.ft-spark{animation:ft-spark .9s ease-out both}
+@keyframes ft-dim{to{opacity:.42}}
+.ft-dim{animation:ft-dim .3s ease-out .45s both}
+@media (prefers-reduced-motion: reduce){.ft-walk,.ft-bob,.ft-jump,.ft-shake,.ft-ripple,.ft-ring,.ft-spark{animation:none}.ft-dim{animation:none;opacity:.42}.ft-spark{display:none}}
 `;
 
-const Person = memo(function Person({ p, mark, glow }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean }) {
-  const html = useMemo(() => renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }), [p.traits, p.id]);
+const SPARKS = [[-1, -0.55], [1, -0.6], [-0.75, -1], [0.8, -1.05], [-1.15, -0.15], [1.2, -0.2], [0, -1.25], [-0.35, -1.15]] as const;
+
+/** Anillo dorado en el suelo bajo la persona (acierto o "Show me"), con onda que se expande. */
+function GroundRing({ w, ripple }: { w: number; ripple: boolean }) {
+  const bw = Math.max(3, w * 0.045);
+  const ring: React.CSSProperties = {
+    position: 'absolute', left: '-24%', right: '-24%', bottom: '-6%', height: '15%', borderRadius: '50%',
+    border: `${bw}px solid #ffd23f`, pointerEvents: 'none',
+  };
+  return (
+    <>
+      <div className="ft-ring" style={{ ...ring, background: 'radial-gradient(closest-side, rgba(255,226,110,.55), rgba(255,210,63,0))', boxShadow: `0 0 ${bw * 3}px ${bw}px rgba(255,210,63,.75), inset 0 0 ${bw * 2}px rgba(255,236,160,.8)` }} />
+      {ripple && <div className="ft-ripple" style={{ ...ring, borderWidth: bw * 0.7, borderColor: '#fff3b0' }} />}
+    </>
+  );
+}
+
+const Person = memo(function Person({ p, mark, glow, url, svg }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean }) {
+  const html = useMemo(() => (svg ? renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }) : ''), [svg, p.traits, p.id]);
+  const found = mark === 'right' && !glow;
+  const bob: React.CSSProperties = { width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, pointerEvents: 'none' };
   return (
     <div
       data-cid={p.id}
+      data-mark={mark}
       className={p.walker ? 'ft-walk' : undefined}
       style={{
         position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, cursor: 'pointer',
@@ -24,18 +58,35 @@ const Person = memo(function Person({ p, mark, glow }: { p: Placed; mark?: 'wron
         filter: glow ? 'drop-shadow(0 0 14px #ffd23f) drop-shadow(0 0 6px #fff)' : undefined,
       }}
     >
-      <div
-        className="ft-bob"
-        style={{ width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, opacity: mark === 'wrong' ? 0.4 : 1, pointerEvents: 'none' }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      {!svg && <div style={groundShadow(58)} />}
+      {(mark === 'right' || glow) && <GroundRing w={p.w} ripple />}
+      <div className={mark === 'wrong' ? 'ft-shake' : found ? 'ft-jump' : undefined} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+        <div className={mark === 'wrong' ? 'ft-dim' : undefined} style={{ width: '100%', height: '100%' }}>
+          {svg ? (
+            <div className="ft-bob" style={bob} dangerouslySetInnerHTML={{ __html: html }} />
+          ) : (
+            <div className="ft-bob" style={bob}>
+              {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block' }} />}
+            </div>
+          )}
+        </div>
+      </div>
+      {found && SPARKS.map(([sx, sy], i) => (
+        <span
+          key={i}
+          className="ft-spark"
+          style={{
+            position: 'absolute', left: '50%', top: '42%', width: p.w * 0.22, height: p.w * 0.22, pointerEvents: 'none', filter: 'drop-shadow(0 0 3px rgba(255,200,60,.9))',
+            ['--sx' as string]: `${sx * p.w * 0.9}px`, ['--sy' as string]: `${sy * p.w * 0.9}px`, animationDelay: `${0.15 + (i % 4) * 0.06}s`,
+            background: i % 2 ? '#ffd23f' : '#fff6c8', clipPath: 'polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)',
+          }}
+        />
+      ))}
       {mark === 'wrong' && (
-        <svg viewBox="0 0 10 10" style={{ position: 'absolute', inset: '25% 10%', pointerEvents: 'none' }}>
-          <path d="M1 1L9 9M9 1L1 9" stroke="#d33" strokeWidth={1.6} strokeLinecap="round" />
+        <svg viewBox="0 0 10 10" className="ft-ring" style={{ position: 'absolute', inset: '25% 10%', pointerEvents: 'none', animationDelay: '.35s' }}>
+          <path d="M1 1L9 9M9 1L1 9" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
+          <path d="M1 1L9 9M9 1L1 9" stroke="#e0383e" strokeWidth={1.6} strokeLinecap="round" />
         </svg>
-      )}
-      {(mark === 'right' || glow) && (
-        <div style={{ position: 'absolute', left: '-25%', right: '-25%', top: '-4%', bottom: '-2%', border: '4px solid #ffd23f', borderRadius: '50%', pointerEvents: 'none' }} />
       )}
     </div>
   );
@@ -49,10 +100,21 @@ interface Props {
   marks: Record<number, 'wrong' | 'right'>;
   highlightId?: number | null;
   disabled?: boolean;
+  /** Se llama una vez cuando la escena y todos los sprites están listos (para arrancar el reloj). */
+  onReady?: () => void;
 }
 
 /** Escena con zoom (rueda / pellizco) y arrastre. Los toques sin movimiento eligen al personaje. */
-export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled }: Props) {
+export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady }: Props) {
+  const traitsList = useMemo(() => world.items.map((p) => p.traits), [world]);
+  const resList = useMemo(() => crowdSpriteRes(world), [world]);
+  const sprites = useCrowdSprites(traitsList, resList);
+  const bg3d = useSceneImage(scene, world.w, world.h, seed);
+  const ready = sprites.ready && !bg3d.pending;
+  const readyFired = useRef(false);
+  useEffect(() => {
+    if (ready && !readyFired.current) { readyFired.current = true; onReady?.(); }
+  }, [ready, onReady]);
   const vp = useRef<HTMLDivElement>(null);
   const wd = useRef<HTMLDivElement>(null);
   const view = useRef({ x: 0, y: 0, k: 1 });
@@ -169,13 +231,25 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       >
         <div ref={wd} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, transformOrigin: '0 0' }}>
-          <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />
-          {world.items.map((p) => (
-            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} />
+          {bg3d.img ? (
+            <img src={bg3d.img.bg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, pointerEvents: 'none' }} />
+          ) : !bg3d.pending && <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />}
+          {ready && world.items.map((p, i) => (
+            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[i]} svg={sprites.svg} />
           ))}
-          <SceneFg scene={scene} w={world.w} h={world.h} />
+          {bg3d.img ? (
+            bg3d.img.fg && <img src={bg3d.img.fg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: world.h * bg3d.img.fgTop, width: world.w, height: world.h * (1 - bg3d.img.fgTop), pointerEvents: 'none' }} />
+          ) : !bg3d.pending && <SceneFg scene={scene} w={world.w} h={world.h} />}
         </div>
       </div>
+      {!ready && (
+        <div data-testid="ft-loading" role="status" aria-live="polite" className="absolute inset-0 grid place-items-center bg-[#dbe9f3]">
+          <div className="flex flex-col items-center gap-2 rounded-2xl bg-white/95 px-5 py-4 text-[#10204a] shadow-md">
+            <div className="text-[15px] font-black">Preparing the crowd… <span className="tabular-nums">{sprites.done}/{sprites.total}</span></div>
+            <div className="h-2 w-48 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full bg-[#2f7df0] transition-[width] duration-200" style={{ width: `${Math.round((100 * (sprites.done + (bg3d.pending ? 0 : 4))) / (sprites.total + 4))}%` }} /></div>
+          </div>
+        </div>
+      )}
       <div className="absolute right-2 top-2 flex flex-col gap-1.5">
         {[
           { l: 'Zoom in', i: <Plus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k * 1.4) },

@@ -1,0 +1,86 @@
+/** "Find Them!" 3D — hooks de React sobre el motor de sprites y los fondos horneados. */
+import { useEffect, useMemo, useState } from 'react';
+import type { Traits } from '../traits';
+import type { SceneId } from '../sceneList';
+import { acquire, canRender3D, peekSprite, release, requestSprite, spriteResFor, type SpriteRes } from './engine';
+import type { World } from '../layout';
+import { bakeScene, has3DScene, peekScene, type BakedScene } from './scenes3d';
+
+/** Sprite de una persona: `url` cuando está listo, `svg` si hay que usar el fallback SVG. */
+export function useSprite(t: Traits, res: SpriteRes = 'std'): { url?: string; svg: boolean } {
+  const can = useMemo(() => canRender3D(), []);
+  const [url, setUrl] = useState<string | undefined>(() => (can ? peekSprite(t, res) : undefined));
+  const [svg, setSvg] = useState(!can);
+  useEffect(() => {
+    if (!can) return;
+    acquire();
+    let live = true;
+    const hit = peekSprite(t, res);
+    if (hit) setUrl(hit);
+    else {
+      setUrl(undefined);
+      requestSprite(t, res).then((u) => live && setUrl(u)).catch(() => live && setSvg(true));
+    }
+    return () => { live = false; release(); };
+  }, [t, res, can]);
+  return { url, svg };
+}
+
+/** Resolución de sprite por persona de la multitud (según su franja de profundidad). */
+export function crowdSpriteRes(world: World): SpriteRes[] {
+  return world.items.map((p) => spriteResFor(p.h));
+}
+
+export interface CrowdSprites { urls: (string | undefined)[]; done: number; total: number; ready: boolean; svg: boolean }
+
+/** Sprites de toda una multitud (con progreso para el indicador de carga). */
+export function useCrowdSprites(list: Traits[], res?: SpriteRes[]): CrowdSprites {
+  const can = useMemo(() => canRender3D(), []);
+  const resOf = (i: number): SpriteRes => res?.[i] ?? 'std';
+  const initial = useMemo(() => (can ? list.map((t, i) => peekSprite(t, res?.[i] ?? 'std')) : []), [list, res, can]);
+  const [urls, setUrls] = useState<(string | undefined)[]>(initial);
+  const [svg, setSvg] = useState(!can);
+  useEffect(() => {
+    if (!can) return;
+    acquire();
+    let live = true;
+    const cur = list.map((t, i) => peekSprite(t, resOf(i)));
+    setUrls(cur);
+    let pend = cur.filter((u) => !u).length;
+    if (pend) {
+      list.forEach((t, i) => {
+        if (cur[i]) return;
+        requestSprite(t, resOf(i)).then((u) => {
+          if (!live) return;
+          cur[i] = u;
+          pend--;
+          // agrupa actualizaciones para no re-renderizar 100 veces
+          if (pend === 0 || pend % 6 === 0) setUrls([...cur]);
+        }).catch(() => live && setSvg(true));
+      });
+    }
+    return () => { live = false; release(); };
+  }, [list, res, can]);
+  const done = urls.filter(Boolean).length;
+  return { urls, done, total: list.length, ready: svg || done === list.length, svg };
+}
+
+/** Fondo 3D horneado (o `null` → usar el SVG). `pending` mientras se genera. */
+export function useSceneImage(scene: SceneId, w: number, h: number, seed: number): { img: BakedScene | null; pending: boolean } {
+  const want = useMemo(() => has3DScene(scene) && canRender3D(), [scene]);
+  const [img, setImg] = useState<BakedScene | null>(() => (want ? peekScene(scene, w, h, seed) ?? null : null));
+  const [pending, setPending] = useState(want && !img);
+  useEffect(() => {
+    if (!want) { setImg(null); setPending(false); return; }
+    acquire();
+    let live = true;
+    const hit = peekScene(scene, w, h, seed);
+    if (hit) { setImg(hit); setPending(false); }
+    else {
+      setPending(true);
+      bakeScene(scene, w, h, seed).then((r) => { if (live) { setImg(r); setPending(false); } });
+    }
+    return () => { live = false; release(); };
+  }, [want, scene, w, h, seed]);
+  return { img, pending };
+}

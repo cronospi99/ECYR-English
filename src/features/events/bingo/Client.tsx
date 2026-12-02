@@ -4,12 +4,12 @@ import { makeId } from '@/lib/relay';
 import { loadBingoPack } from '@/lib/eventBingo/packs';
 import { cleanName, type BItem, type BPack, type BTheme } from '@/lib/eventBingo/types';
 import { BingoClient } from './live';
-import { BingoCard, Bunting, Crown, Shield } from './Card';
+import { BingoCard, Bunting, ThemeIcon, Shield } from './Card';
 import { Confetti, FONTS_DIWALI, FONTS_ROYAL, useAppReady, useFonts, useLive, useTick, useTyped } from '../ui';
 import { sfx, unlockAudio } from '../audio';
 import './bingo.css';
 
-export const themeOfSlug = (s?: string | null): BTheme => (s && s.includes('diwali') ? 'diwali' : 'british-royal');
+export const themeOfSlug = (s?: string | null): BTheme => (s && s.includes('diwali') ? 'diwali' : s && s.startsWith('medical') ? 'medical' : 'british-royal');
 const ls = {
   get: (k: string) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
@@ -17,7 +17,7 @@ const ls = {
 
 /** Fonts + theme wrapper shared by host and phone. */
 export function Themed({ theme, children, className }: { theme: BTheme; children: React.ReactNode; className?: string }) {
-  useFonts(theme, theme === 'diwali' ? FONTS_DIWALI : FONTS_ROYAL);
+  useFonts(theme, theme === 'british-royal' ? FONTS_ROYAL : FONTS_DIWALI);
   useAppReady();
   return <div className={`bg ${className ?? ''}`} data-theme={theme}>{children}</div>;
 }
@@ -53,7 +53,7 @@ export function BingoJoin() {
 
 /* ------------------------------------------------------------------ phone */
 function clueOf(item: BItem, pack: BPack, mode: 'word' | 'def'): { main: string; fr?: string; sub?: string } {
-  if (pack.theme === 'diwali' && mode === 'word') return { main: item.name.en, fr: item.name.fr };
+  if (pack.theme !== 'british-royal' && mode === 'word') return { main: item.name.en, fr: item.name.fr };
   return { main: item.call.en, fr: item.call.fr };
 }
 
@@ -117,7 +117,7 @@ export function BingoPlay() {
         {pub && pack && n > 0 && (
           <>
             <header className="bp-head">
-              <h1>{theme === 'british-royal' ? <Crown size={24} /> : <img src="/modules/diwali/img/diya.webp" alt="" width={26} height={22} />}<span>{pack.title.en}</span></h1>
+              <h1><ThemeIcon theme={theme} size={24} /><span>{pack.title.en}</span></h1>
               <span className="bp-prog" aria-label={`${client.marks.length} of ${n} marked`}>{client.marks.length}/{n}</span>
             </header>
             <div className="bp-clue" aria-live="polite">

@@ -645,13 +645,11 @@
             "define",
             "judge",
             "suspect",
-            "emphasize",
             "evaluate",
             "indicate",
             "interpret",
             "justify",
             "assume",
-            "criticise",
             "determine",
             "distinguish",
             "doubt",
@@ -677,7 +675,7 @@
         "gap",
         "quiz"
       ],
-      "size": 23
+      "size": 21
     },
     {
       "id": "b2-vb-19",
@@ -874,8 +872,8 @@
       "order": 22,
       "cefr": "B2",
       "title": {
-        "en": "Verbs: finance",
-        "es": "Verbos: finanzas"
+        "en": "Verbs: money and numbers",
+        "es": "Verbos: dinero y números"
       },
       "theme": "verbs-finance",
       "unit": {
@@ -1120,8 +1118,8 @@
       "order": 26,
       "cefr": "B2",
       "title": {
-        "en": "Verbs: creating and building",
-        "es": "Verbos: crear y construir"
+        "en": "Verbs: making, cooking and building",
+        "es": "Verbos: crear, cocinar y construir"
       },
       "theme": "verbs-creating",
       "unit": {
@@ -1182,8 +1180,8 @@
       "order": 27,
       "cefr": "B2",
       "title": {
-        "en": "Verbs: travel and transport",
-        "es": "Verbos: viajes y transporte"
+        "en": "Verbs: travel and movement",
+        "es": "Verbos: viajes y movimiento"
       },
       "theme": "verbs-travel",
       "unit": {
@@ -1335,13 +1333,6 @@
         },
         {
           "source": "verbs",
-          "file": "academic-verbs",
-          "keys": [
-            "analyse"
-          ]
-        },
-        {
-          "source": "verbs",
           "file": "verb-lab-extra",
           "keys": [
             "graduate",
@@ -1358,7 +1349,7 @@
         "gap",
         "quiz"
       ],
-      "size": 30
+      "size": 29
     },
     {
       "id": "b2-vb-30",
@@ -2275,6 +2266,7 @@
           "es": "ayuntamiento, consejo",
           "pos": "n",
           "ex": "The town council voted to build a new cycle path.",
+          "exEs": "El ayuntamiento votó construir una nueva ciclovía.",
           "level": "B2"
         },
         {
@@ -2283,6 +2275,7 @@
           "es": "alcalde/alcaldesa",
           "pos": "n",
           "ex": "The mayor opened the new library on Friday.",
+          "exEs": "El alcalde inauguró la nueva biblioteca el viernes.",
           "level": "B2"
         },
         {
@@ -2291,6 +2284,7 @@
           "es": "ciudadano/a",
           "pos": "n",
           "ex": "Every citizen has the right to vote at eighteen.",
+          "exEs": "Todo ciudadano tiene derecho a votar a los dieciocho años.",
           "level": "B2"
         },
         {
@@ -2299,6 +2293,7 @@
           "es": "residente, vecino/a",
           "pos": "n",
           "ex": "Local residents complained about the noise from the building site.",
+          "exEs": "Los vecinos se quejaron del ruido de la obra.",
           "level": "B2"
         },
         {
@@ -2307,6 +2302,7 @@
           "es": "municipio",
           "pos": "n",
           "ex": "Each municipality is responsible for collecting rubbish.",
+          "exEs": "Cada municipio es responsable de recoger la basura.",
           "level": "B2"
         },
         {
@@ -2315,6 +2311,7 @@
           "es": "organización benéfica",
           "pos": "n",
           "ex": "My sister works for a charity that helps homeless people.",
+          "exEs": "Mi hermana trabaja en una organización benéfica que ayuda a personas sin hogar.",
           "level": "B2"
         },
         {
@@ -2323,6 +2320,7 @@
           "es": "censo",
           "pos": "n",
           "ex": "The census is carried out every ten years.",
+          "exEs": "El censo se realiza cada diez años.",
           "level": "B2"
         },
         {
@@ -2331,6 +2329,7 @@
           "es": "autoridad",
           "pos": "n",
           "ex": "The local authority is responsible for schools and roads.",
+          "exEs": "La autoridad local es responsable de los colegios y las carreteras.",
           "level": "B2"
         },
         {
@@ -2339,6 +2338,7 @@
           "es": "burocracia",
           "pos": "n",
           "ex": "There is too much bureaucracy when you want to open a business.",
+          "exEs": "Hay demasiada burocracia cuando quieres abrir un negocio.",
           "level": "B2"
         },
         {
@@ -2346,15 +2346,17 @@
           "w": "public service",
           "es": "servicio público",
           "pos": "n",
-          "ex": "Buses and hospitals are a public service paid for by taxes.",
+          "ex": "A good bus network is an important public service paid for by taxes.",
+          "exEs": "Una buena red de autobuses es un servicio público importante que se paga con impuestos.",
           "level": "B2"
         },
         {
           "id": "b2-vb-51:community centre",
           "w": "community centre",
-          "es": "centro cívico",
+          "es": "centro comunitario, centro cívico",
           "pos": "n",
           "ex": "The community centre offers free classes for older people.",
+          "exEs": "El centro comunitario ofrece clases gratis para personas mayores.",
           "level": "B2"
         },
         {
@@ -2363,6 +2365,7 @@
           "es": "petición, recogida de firmas",
           "pos": "n",
           "ex": "Over a thousand people signed the petition against the new road.",
+          "exEs": "Más de mil personas firmaron la petición contra la nueva carretera.",
           "level": "B2"
         },
         {
@@ -2371,6 +2374,7 @@
           "es": "comité",
           "pos": "n",
           "ex": "A committee of parents will decide how to spend the money.",
+          "exEs": "Un comité de padres decidirá cómo gastar el dinero.",
           "level": "B2"
         }
       ],
@@ -2400,11 +2404,12 @@
       "refs": [],
       "words": [
         {
-          "id": "b2-vb-52:experiment",
-          "w": "experiment",
-          "es": "experimento",
+          "id": "b2-vb-52:genetic engineering",
+          "w": "genetic engineering",
+          "es": "ingeniería genética",
           "pos": "n",
-          "ex": "The students repeated the experiment three times to check the result.",
+          "ex": "Genetic engineering can make crops resistant to disease.",
+          "exEs": "La ingeniería genética puede hacer que los cultivos resistan las enfermedades.",
           "level": "B2"
         },
         {
@@ -2413,6 +2418,7 @@
           "es": "hipótesis",
           "pos": "n",
           "ex": "Our hypothesis was that plants grow faster with more light.",
+          "exEs": "Nuestra hipótesis era que las plantas crecen más rápido con más luz.",
           "level": "B2"
         },
         {
@@ -2421,6 +2427,7 @@
           "es": "microscopio",
           "pos": "n",
           "ex": "You can see tiny cells under a microscope.",
+          "exEs": "Con un microscopio se pueden ver células diminutas.",
           "level": "B2"
         },
         {
@@ -2429,6 +2436,7 @@
           "es": "molécula",
           "pos": "n",
           "ex": "A water molecule has two hydrogen atoms and one oxygen atom.",
+          "exEs": "Una molécula de agua tiene dos átomos de hidrógeno y uno de oxígeno.",
           "level": "B2"
         },
         {
@@ -2437,6 +2445,7 @@
           "es": "átomo",
           "pos": "n",
           "ex": "Everything around us is made of atoms.",
+          "exEs": "Todo lo que nos rodea está hecho de átomos.",
           "level": "B2"
         },
         {
@@ -2445,6 +2454,7 @@
           "es": "gen",
           "pos": "n",
           "ex": "Scientists found a gene that is linked to this illness.",
+          "exEs": "Los científicos encontraron un gen vinculado a esta enfermedad.",
           "level": "B2"
         },
         {
@@ -2453,22 +2463,25 @@
           "es": "partícula",
           "pos": "n",
           "ex": "Dust particles in the air can cause allergies.",
+          "exEs": "Las partículas de polvo en el aire pueden causar alergias.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-52:theory",
-          "w": "theory",
-          "es": "teoría",
+          "id": "b2-vb-52:data breach",
+          "w": "data breach",
+          "es": "filtración de datos",
           "pos": "n",
-          "ex": "Einstein's theory changed the way we think about time.",
+          "ex": "A data breach exposed the personal details of millions of users.",
+          "exEs": "Una filtración de datos expuso la información personal de millones de usuarios.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-52:invention",
-          "w": "invention",
-          "es": "invento",
+          "id": "b2-vb-52:firewall",
+          "w": "firewall",
+          "es": "cortafuegos cibernético",
           "pos": "n",
-          "ex": "The invention of the printing press changed the world.",
+          "ex": "A firewall blocks unwanted traffic from the internet.",
+          "exEs": "Un cortafuegos bloquea el tráfico no deseado de internet.",
           "level": "B2"
         },
         {
@@ -2477,6 +2490,7 @@
           "es": "prototipo",
           "pos": "n",
           "ex": "The engineers tested the first prototype of the electric bike.",
+          "exEs": "Los ingenieros probaron el primer prototipo de la bicicleta eléctrica.",
           "level": "B2"
         },
         {
@@ -2485,6 +2499,7 @@
           "es": "algoritmo",
           "pos": "n",
           "ex": "The app uses an algorithm to suggest songs you might like.",
+          "exEs": "La aplicación usa un algoritmo para sugerir canciones que te podrían gustar.",
           "level": "B2"
         },
         {
@@ -2493,6 +2508,7 @@
           "es": "base de datos",
           "pos": "n",
           "ex": "The school keeps all student records in a secure database.",
+          "exEs": "El colegio guarda todos los registros de los estudiantes en una base de datos segura.",
           "level": "B2"
         },
         {
@@ -2501,6 +2517,7 @@
           "es": "inteligencia artificial",
           "pos": "n",
           "ex": "Artificial intelligence can now translate speech in real time.",
+          "exEs": "La inteligencia artificial ya puede traducir el habla en tiempo real.",
           "level": "B2"
         },
         {
@@ -2509,6 +2526,7 @@
           "es": "robótica",
           "pos": "n",
           "ex": "She wants to study robotics at university.",
+          "exEs": "Ella quiere estudiar robótica en la universidad.",
           "level": "B2"
         },
         {
@@ -2517,6 +2535,7 @@
           "es": "satélite",
           "pos": "n",
           "ex": "A weather satellite sends pictures of the clouds every hour.",
+          "exEs": "Un satélite meteorológico envía fotos de las nubes cada hora.",
           "level": "B2"
         },
         {
@@ -2525,6 +2544,7 @@
           "es": "circuito",
           "pos": "n",
           "ex": "The lamp did not work because the circuit was broken.",
+          "exEs": "La lámpara no funcionaba porque el circuito estaba roto.",
           "level": "B2"
         },
         {
@@ -2533,6 +2553,7 @@
           "es": "innovación",
           "pos": "n",
           "ex": "The company is famous for its innovation in medical devices.",
+          "exEs": "La empresa es famosa por su innovación en dispositivos médicos.",
           "level": "B2"
         },
         {
@@ -2541,6 +2562,7 @@
           "es": "sensor",
           "pos": "n",
           "ex": "A sensor turns the lights on when someone enters the room.",
+          "exEs": "Un sensor enciende las luces cuando alguien entra al cuarto.",
           "level": "B2"
         },
         {
@@ -2549,6 +2571,7 @@
           "es": "telescopio",
           "pos": "n",
           "ex": "With a good telescope you can see the rings of Saturn.",
+          "exEs": "Con un buen telescopio se pueden ver los anillos de Saturno.",
           "level": "B2"
         },
         {
@@ -2557,6 +2580,7 @@
           "es": "ecuación",
           "pos": "n",
           "ex": "The teacher showed us how to solve the equation step by step.",
+          "exEs": "El profesor nos mostró cómo resolver la ecuación paso a paso.",
           "level": "B2"
         },
         {
@@ -2565,14 +2589,16 @@
           "es": "gravedad",
           "pos": "n",
           "ex": "There is much less gravity on the Moon than on Earth.",
+          "exEs": "Hay mucha menos gravedad en la Luna que en la Tierra.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-52:cyber attack",
-          "w": "cyber attack",
+          "id": "b2-vb-52:cyberattack",
+          "w": "cyberattack",
           "es": "ciberataque",
           "pos": "n",
-          "ex": "The hospital's computers stopped working after a cyber attack.",
+          "ex": "The hospital's computers stopped working after a cyberattack.",
+          "exEs": "Los computadores del hospital dejaron de funcionar tras un ciberataque.",
           "level": "B2"
         },
         {
@@ -2581,6 +2607,7 @@
           "es": "nanotecnología",
           "pos": "n",
           "ex": "Nanotechnology could make medicines work more precisely.",
+          "exEs": "La nanotecnología podría hacer que los medicamentos actúen con más precisión.",
           "level": "B2"
         }
       ],
@@ -2614,6 +2641,7 @@
           "es": "crecimiento económico",
           "pos": "n",
           "ex": "Economic growth was slower than the experts expected this year.",
+          "exEs": "El crecimiento económico fue más lento de lo que esperaban los expertos este año.",
           "level": "B2"
         },
         {
@@ -2622,6 +2650,7 @@
           "es": "facturación",
           "pos": "n",
           "ex": "The company's turnover rose by ten per cent last year.",
+          "exEs": "La facturación de la empresa subió un diez por ciento el año pasado.",
           "level": "B2"
         },
         {
@@ -2630,6 +2659,7 @@
           "es": "gasto",
           "pos": "n",
           "ex": "Government spending on health has increased every year.",
+          "exEs": "El gasto del gobierno en salud ha aumentado cada año.",
           "level": "B2"
         },
         {
@@ -2638,6 +2668,7 @@
           "es": "inversor/a",
           "pos": "n",
           "ex": "The new investor put a lot of money into the project.",
+          "exEs": "El nuevo inversor puso mucho dinero en el proyecto.",
           "level": "B2"
         },
         {
@@ -2646,6 +2677,7 @@
           "es": "accionista",
           "pos": "n",
           "ex": "Shareholders will vote on the proposal at the annual meeting.",
+          "exEs": "Los accionistas votarán la propuesta en la reunión anual.",
           "level": "B2"
         },
         {
@@ -2654,6 +2686,7 @@
           "es": "pequeña empresa",
           "pos": "n",
           "ex": "A small business often struggles during an economic crisis.",
+          "exEs": "Una pequeña empresa suele tener dificultades durante una crisis económica.",
           "level": "B2"
         },
         {
@@ -2662,6 +2695,7 @@
           "es": "emprendedor/a",
           "pos": "n",
           "ex": "The young entrepreneur started her company from her bedroom.",
+          "exEs": "La joven emprendedora fundó su empresa desde su cuarto.",
           "level": "B2"
         },
         {
@@ -2669,7 +2703,8 @@
           "w": "merger",
           "es": "fusión (de empresas)",
           "pos": "n",
-          "ex": "The merger of the two banks created thousands of redundancies.",
+          "ex": "The merger of the two banks led to thousands of redundancies.",
+          "exEs": "La fusión de los dos bancos llevó a miles de despidos.",
           "level": "B2"
         },
         {
@@ -2678,6 +2713,7 @@
           "es": "inflación",
           "pos": "n",
           "ex": "High inflation means that prices go up faster than wages.",
+          "exEs": "Una inflación alta significa que los precios suben más rápido que los salarios.",
           "level": "B2"
         },
         {
@@ -2686,6 +2722,7 @@
           "es": "recesión",
           "pos": "n",
           "ex": "Many people lost their jobs during the recession.",
+          "exEs": "Mucha gente perdió su trabajo durante la recesión.",
           "level": "B2"
         },
         {
@@ -2694,6 +2731,7 @@
           "es": "proveedor/a",
           "pos": "n",
           "ex": "We changed our supplier because the old one was always late.",
+          "exEs": "Cambiamos de proveedor porque el anterior siempre llegaba tarde.",
           "level": "B2"
         },
         {
@@ -2702,6 +2740,7 @@
           "es": "almacén",
           "pos": "n",
           "ex": "The goods are stored in a warehouse near the port.",
+          "exEs": "La mercancía se guarda en un almacén cerca del puerto.",
           "level": "B2"
         },
         {
@@ -2710,6 +2749,7 @@
           "es": "marca registrada",
           "pos": "n",
           "ex": "The company protected its trademark in twenty countries.",
+          "exEs": "La empresa protegió su marca registrada en veinte países.",
           "level": "B2"
         },
         {
@@ -2718,6 +2758,7 @@
           "es": "competidor/a",
           "pos": "n",
           "ex": "Our main competitor has just lowered its prices.",
+          "exEs": "Nuestro principal competidor acaba de bajar sus precios.",
           "level": "B2"
         },
         {
@@ -2726,6 +2767,7 @@
           "es": "bolsa de valores",
           "pos": "n",
           "ex": "The stock market fell sharply after the announcement.",
+          "exEs": "La bolsa de valores cayó bruscamente tras el anuncio.",
           "level": "B2"
         },
         {
@@ -2734,6 +2776,7 @@
           "es": "consumidor/a",
           "pos": "n",
           "ex": "Consumers are buying more products online than ever before.",
+          "exEs": "Los consumidores compran más productos en línea que nunca.",
           "level": "B2"
         },
         {
@@ -2742,14 +2785,52 @@
           "es": "venta al por menor",
           "pos": "n",
           "ex": "She has worked in retail for ten years.",
+          "exEs": "Ella trabaja en el comercio minorista desde hace diez años.",
           "level": "B2"
         },
         {
           "id": "b2-vb-53:workforce",
           "w": "workforce",
-          "es": "plantilla, mano de obra",
+          "es": "personal, plantilla, mano de obra",
           "pos": "n",
           "ex": "The factory has a workforce of about five hundred people.",
+          "exEs": "La fábrica tiene un personal de unas quinientas personas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-53:mortgage",
+          "w": "mortgage",
+          "es": "hipoteca",
+          "pos": "n",
+          "ex": "They pay the mortgage every month.",
+          "exEs": "Ellos pagan la hipoteca cada mes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-53:direct debit",
+          "w": "direct debit",
+          "es": "débito automático",
+          "pos": "n",
+          "ex": "I pay my phone bill by direct debit every month.",
+          "exEs": "Pago la factura del celular con débito automático cada mes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-53:invoice",
+          "w": "invoice",
+          "es": "factura",
+          "pos": "n",
+          "ex": "The company sent us an invoice for the work.",
+          "exEs": "La empresa nos envió una factura por el trabajo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-53:apprenticeship",
+          "w": "apprenticeship",
+          "es": "formación de aprendiz, aprendizaje de un oficio",
+          "pos": "n",
+          "ex": "He is doing an apprenticeship as an electrician.",
+          "exEs": "Está haciendo una formación como aprendiz de electricista.",
           "level": "B2"
         }
       ],
@@ -2760,7 +2841,7 @@
         "speak",
         "quiz"
       ],
-      "size": 18
+      "size": 22
     },
     {
       "id": "b2-vb-54",
@@ -2778,11 +2859,12 @@
       "refs": [],
       "words": [
         {
-          "id": "b2-vb-54:election",
-          "w": "election",
-          "es": "elecciones",
+          "id": "b2-vb-54:head of state",
+          "w": "head of state",
+          "es": "jefe/a de Estado",
           "pos": "n",
-          "ex": "The general election will be held in November.",
+          "ex": "In many countries, the president is also the head of state.",
+          "exEs": "En muchos países, el presidente también es el jefe de Estado.",
           "level": "B2"
         },
         {
@@ -2791,6 +2873,7 @@
           "es": "candidato/a",
           "pos": "n",
           "ex": "Each candidate gave a short speech before the vote.",
+          "exEs": "Cada candidato dio un breve discurso antes de la votación.",
           "level": "B2"
         },
         {
@@ -2799,6 +2882,7 @@
           "es": "campaña electoral",
           "pos": "n",
           "ex": "The election campaign lasted six weeks.",
+          "exEs": "La campaña electoral duró seis semanas.",
           "level": "B2"
         },
         {
@@ -2806,7 +2890,8 @@
           "w": "parliament",
           "es": "parlamento",
           "pos": "n",
-          "ex": "Parliament will debate the new law next week.",
+          "ex": "Parliament will debate the new bill next week.",
+          "exEs": "El Parlamento debatirá el nuevo proyecto de ley la próxima semana.",
           "level": "B2"
         },
         {
@@ -2815,14 +2900,16 @@
           "es": "ministro/a",
           "pos": "n",
           "ex": "The minister for education answered questions from journalists.",
+          "exEs": "La ministra de educación respondió preguntas de los periodistas.",
           "level": "B2"
         },
         {
           "id": "b2-vb-54:prime minister",
           "w": "prime minister",
-          "es": "primer ministro/a",
+          "es": "primer/a ministro/a",
           "pos": "n",
           "ex": "The prime minister met the president at the airport.",
+          "exEs": "El primer ministro se reunió con el presidente en el aeropuerto.",
           "level": "B2"
         },
         {
@@ -2831,6 +2918,7 @@
           "es": "política (medida), normativa",
           "pos": "n",
           "ex": "The party's policy on housing is very popular with young voters.",
+          "exEs": "La política de vivienda del partido es muy popular entre los votantes jóvenes.",
           "level": "B2"
         },
         {
@@ -2839,6 +2927,7 @@
           "es": "legislación",
           "pos": "n",
           "ex": "New legislation will protect workers from unfair dismissal.",
+          "exEs": "La nueva legislación protegerá a los trabajadores del despido injustificado.",
           "level": "B2"
         },
         {
@@ -2847,6 +2936,7 @@
           "es": "democracia",
           "pos": "n",
           "ex": "In a democracy, citizens choose their leaders freely.",
+          "exEs": "En una democracia, los ciudadanos eligen libremente a sus líderes.",
           "level": "B2"
         },
         {
@@ -2855,6 +2945,7 @@
           "es": "dictadura",
           "pos": "n",
           "ex": "The country lived under a dictatorship for thirty years.",
+          "exEs": "El país vivió bajo una dictadura durante treinta años.",
           "level": "B2"
         },
         {
@@ -2863,6 +2954,7 @@
           "es": "régimen",
           "pos": "n",
           "ex": "The old regime fell after months of protests.",
+          "exEs": "El antiguo régimen cayó tras meses de protestas.",
           "level": "B2"
         },
         {
@@ -2871,6 +2963,7 @@
           "es": "referéndum",
           "pos": "n",
           "ex": "Voters will decide in a referendum next spring.",
+          "exEs": "Los votantes decidirán en un referéndum la próxima primavera.",
           "level": "B2"
         },
         {
@@ -2879,6 +2972,7 @@
           "es": "coalición",
           "pos": "n",
           "ex": "No party won enough seats, so they formed a coalition.",
+          "exEs": "Ningún partido obtuvo suficientes escaños, así que formaron una coalición.",
           "level": "B2"
         },
         {
@@ -2887,6 +2981,7 @@
           "es": "oposición",
           "pos": "n",
           "ex": "The opposition criticised the government's plan.",
+          "exEs": "La oposición criticó el plan del gobierno.",
           "level": "B2"
         },
         {
@@ -2895,6 +2990,7 @@
           "es": "programa electoral",
           "pos": "n",
           "ex": "The party promised free public transport in its manifesto.",
+          "exEs": "El partido prometió transporte público gratuito en su programa electoral.",
           "level": "B2"
         },
         {
@@ -2903,6 +2999,7 @@
           "es": "votante",
           "pos": "n",
           "ex": "Many young voters stayed at home on election day.",
+          "exEs": "Muchos votantes jóvenes se quedaron en casa el día de las elecciones.",
           "level": "B2"
         },
         {
@@ -2911,6 +3008,7 @@
           "es": "papeleta, votación",
           "pos": "n",
           "ex": "The ballot is secret, so nobody knows how you voted.",
+          "exEs": "La votación es secreta, así que nadie sabe cómo votaste.",
           "level": "B2"
         },
         {
@@ -2919,6 +3017,7 @@
           "es": "diplomático/a",
           "pos": "n",
           "ex": "The diplomat helped the two countries reach an agreement.",
+          "exEs": "El diplomático ayudó a los dos países a llegar a un acuerdo.",
           "level": "B2"
         },
         {
@@ -2927,6 +3026,7 @@
           "es": "embajada",
           "pos": "n",
           "ex": "I went to the embassy to renew my passport.",
+          "exEs": "Fui a la embajada a renovar mi pasaporte.",
           "level": "B2"
         },
         {
@@ -2935,6 +3035,7 @@
           "es": "tratado",
           "pos": "n",
           "ex": "The two countries signed a peace treaty in 1998.",
+          "exEs": "Los dos países firmaron un tratado de paz en 1998.",
           "level": "B2"
         },
         {
@@ -2943,6 +3044,7 @@
           "es": "sanciones",
           "pos": "n",
           "ex": "Several countries imposed sanctions on the regime.",
+          "exEs": "Varios países impusieron sanciones al régimen.",
           "level": "B2"
         },
         {
@@ -2951,14 +3053,16 @@
           "es": "corrupción",
           "pos": "n",
           "ex": "The new president promised to fight corruption.",
+          "exEs": "El nuevo presidente prometió combatir la corrupción.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-54:politician",
-          "w": "politician",
-          "es": "político/a",
+          "id": "b2-vb-54:polling station",
+          "w": "polling station",
+          "es": "centro de votación, colegio electoral",
           "pos": "n",
-          "ex": "Many people no longer trust politicians.",
+          "ex": "The polling station opens at seven in the morning.",
+          "exEs": "El centro de votación abre a las siete de la mañana.",
           "level": "B2"
         },
         {
@@ -2967,6 +3071,7 @@
           "es": "gabinete, consejo de ministros",
           "pos": "n",
           "ex": "The cabinet meets every Tuesday morning.",
+          "exEs": "El gabinete se reúne todos los martes por la mañana.",
           "level": "B2"
         },
         {
@@ -2974,7 +3079,8 @@
           "w": "republic",
           "es": "república",
           "pos": "n",
-          "ex": "France has been a republic since the eighteenth century.",
+          "ex": "France has been a republic since 1870.",
+          "exEs": "Francia es una república desde 1870.",
           "level": "B2"
         }
       ],
@@ -3008,6 +3114,7 @@
           "es": "cadena perpetua",
           "pos": "n",
           "ex": "He received a life sentence for the crime.",
+          "exEs": "Recibió cadena perpetua por el crimen.",
           "level": "B2"
         },
         {
@@ -3016,6 +3123,7 @@
           "es": "prueba",
           "pos": "n",
           "ex": "The police had no proof that he was at the scene.",
+          "exEs": "La policía no tenía pruebas de que él estuviera en la escena.",
           "level": "B2"
         },
         {
@@ -3024,6 +3132,7 @@
           "es": "absolución",
           "pos": "n",
           "ex": "The acquittal came as a relief to his whole family.",
+          "exEs": "La absolución fue un alivio para toda su familia.",
           "level": "B2"
         },
         {
@@ -3032,6 +3141,7 @@
           "es": "acusado/a, demandado/a",
           "pos": "n",
           "ex": "The defendant said he was innocent.",
+          "exEs": "El acusado dijo que era inocente.",
           "level": "B2"
         },
         {
@@ -3040,6 +3150,7 @@
           "es": "fiscal",
           "pos": "n",
           "ex": "The prosecutor asked the witness several difficult questions.",
+          "exEs": "El fiscal le hizo varias preguntas difíciles al testigo.",
           "level": "B2"
         },
         {
@@ -3047,7 +3158,8 @@
           "w": "appeal",
           "es": "apelación, recurso",
           "pos": "n",
-          "ex": "His lawyer made an appeal against the decision.",
+          "ex": "His lawyer lodged an appeal against the decision.",
+          "exEs": "Su abogado presentó una apelación contra la decisión.",
           "level": "B2"
         },
         {
@@ -3056,6 +3168,7 @@
           "es": "fianza",
           "pos": "n",
           "ex": "The judge allowed him to go home on bail.",
+          "exEs": "El juez le permitió irse a casa bajo fianza.",
           "level": "B2"
         },
         {
@@ -3064,6 +3177,7 @@
           "es": "demanda judicial",
           "pos": "n",
           "ex": "The company faces a lawsuit from angry customers.",
+          "exEs": "La empresa enfrenta una demanda de clientes enojados.",
           "level": "B2"
         },
         {
@@ -3072,6 +3186,7 @@
           "es": "derechos humanos",
           "pos": "n",
           "ex": "The organisation defends human rights around the world.",
+          "exEs": "La organización defiende los derechos humanos en todo el mundo.",
           "level": "B2"
         },
         {
@@ -3080,6 +3195,7 @@
           "es": "testimonio, declaración",
           "pos": "n",
           "ex": "Her testimony helped to prove that he was innocent.",
+          "exEs": "Su testimonio ayudó a probar que él era inocente.",
           "level": "B2"
         },
         {
@@ -3088,6 +3204,7 @@
           "es": "fuerzas del orden",
           "pos": "n",
           "ex": "Law enforcement agencies are working together on the case.",
+          "exEs": "Las fuerzas del orden trabajan juntas en el caso.",
           "level": "B2"
         },
         {
@@ -3096,6 +3213,7 @@
           "es": "recluso/a",
           "pos": "n",
           "ex": "Inmates can take courses while they are in prison.",
+          "exEs": "Los reclusos pueden tomar cursos mientras están en prisión.",
           "level": "B2"
         },
         {
@@ -3104,6 +3222,7 @@
           "es": "libertad condicional",
           "pos": "n",
           "ex": "He was released on parole after five years.",
+          "exEs": "Lo liberaron en libertad condicional después de cinco años.",
           "level": "B2"
         },
         {
@@ -3112,6 +3231,7 @@
           "es": "orden de detención",
           "pos": "n",
           "ex": "The police have issued an arrest warrant for the suspect.",
+          "exEs": "La policía emitió una orden de detención contra el sospechoso.",
           "level": "B2"
         },
         {
@@ -3120,6 +3240,25 @@
           "es": "laguna legal",
           "pos": "n",
           "ex": "Some companies use a loophole in the law to avoid paying tax.",
+          "exEs": "Algunas empresas usan un vacío legal para evitar pagar impuestos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-55:verdict",
+          "w": "verdict",
+          "es": "veredicto",
+          "pos": "n",
+          "ex": "The jury gave its verdict after two days.",
+          "exEs": "El jurado dio su veredicto después de dos días.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-55:fraud",
+          "w": "fraud",
+          "es": "fraude",
+          "pos": "n",
+          "ex": "He was sent to prison for tax fraud.",
+          "exEs": "Lo enviaron a prisión por fraude fiscal.",
           "level": "B2"
         }
       ],
@@ -3130,7 +3269,7 @@
         "speak",
         "quiz"
       ],
-      "size": 15
+      "size": 17
     },
     {
       "id": "b2-vb-56",
@@ -3153,6 +3292,7 @@
           "es": "afección médica",
           "pos": "n",
           "ex": "He has a medical condition that makes him tire easily.",
+          "exEs": "Tiene una afección médica que lo cansa con facilidad.",
           "level": "B2"
         },
         {
@@ -3161,6 +3301,7 @@
           "es": "cirujano/a",
           "pos": "n",
           "ex": "The surgeon explained the operation to the family.",
+          "exEs": "El cirujano le explicó la operación a la familia.",
           "level": "B2"
         },
         {
@@ -3169,6 +3310,7 @@
           "es": "virus",
           "pos": "n",
           "ex": "The virus spreads quickly in crowded places.",
+          "exEs": "El virus se propaga rápido en lugares con mucha gente.",
           "level": "B2"
         },
         {
@@ -3177,6 +3319,7 @@
           "es": "terapia",
           "pos": "n",
           "ex": "Physical therapy helped him walk again after the injury.",
+          "exEs": "La terapia física lo ayudó a volver a caminar después de la lesión.",
           "level": "B2"
         },
         {
@@ -3185,14 +3328,16 @@
           "es": "efecto secundario",
           "pos": "n",
           "ex": "One side effect of this medicine is headaches.",
+          "exEs": "Un efecto secundario de esta medicina es el dolor de cabeza.",
           "level": "B2"
         },
         {
           "id": "b2-vb-56:outpatient",
           "w": "outpatient",
-          "es": "paciente ambulatorio",
+          "es": "paciente ambulatorio/a",
           "pos": "n",
           "ex": "As an outpatient, she goes home the same day.",
+          "exEs": "Como paciente ambulatoria, ella se va a casa el mismo día.",
           "level": "B2"
         },
         {
@@ -3200,7 +3345,8 @@
           "w": "waiting list",
           "es": "lista de espera",
           "pos": "n",
-          "ex": "The waiting list for this operation is over six months.",
+          "ex": "There is a waiting list of over six months for this operation.",
+          "exEs": "Hay una lista de espera de más de seis meses para esta operación.",
           "level": "B2"
         },
         {
@@ -3209,14 +3355,16 @@
           "es": "presión arterial",
           "pos": "n",
           "ex": "The nurse measured my blood pressure.",
+          "exEs": "La enfermera me midió la presión arterial.",
           "level": "B2"
         },
         {
           "id": "b2-vb-56:immune system",
           "w": "immune system",
-          "es": "sistema inmunitario",
+          "es": "sistema inmunitario (inmunológico)",
           "pos": "n",
           "ex": "Sleep and good food help your immune system.",
+          "exEs": "Dormir bien y comer bien ayudan a tu sistema inmunológico.",
           "level": "B2"
         },
         {
@@ -3225,6 +3373,7 @@
           "es": "salud mental",
           "pos": "n",
           "ex": "Schools now pay more attention to students' mental health.",
+          "exEs": "Los colegios ahora prestan más atención a la salud mental de los estudiantes.",
           "level": "B2"
         },
         {
@@ -3233,6 +3382,7 @@
           "es": "obesidad",
           "pos": "n",
           "ex": "Obesity is becoming a serious problem in many countries.",
+          "exEs": "La obesidad se está volviendo un problema grave en muchos países.",
           "level": "B2"
         },
         {
@@ -3241,6 +3391,7 @@
           "es": "dosis",
           "pos": "n",
           "ex": "Do not take more than one dose a day.",
+          "exEs": "No tomes más de una dosis al día.",
           "level": "B2"
         },
         {
@@ -3249,6 +3400,7 @@
           "es": "antibiótico",
           "pos": "n",
           "ex": "The doctor prescribed an antibiotic for the infection.",
+          "exEs": "El médico recetó un antibiótico para la infección.",
           "level": "B2"
         },
         {
@@ -3257,6 +3409,25 @@
           "es": "epidemia",
           "pos": "n",
           "ex": "The epidemic spread to three other regions.",
+          "exEs": "La epidemia se extendió a otras tres regiones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-56:ointment",
+          "w": "ointment",
+          "es": "pomada, ungüento",
+          "pos": "n",
+          "ex": "Put this ointment on the red skin twice a day.",
+          "exEs": "Ponte esta pomada en la piel enrojecida dos veces al día.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-56:vaccine",
+          "w": "vaccine",
+          "es": "vacuna",
+          "pos": "n",
+          "ex": "Children get a vaccine to stay healthy.",
+          "exEs": "Los niños reciben una vacuna para mantenerse sanos.",
           "level": "B2"
         }
       ],
@@ -3267,7 +3438,7 @@
         "speak",
         "quiz"
       ],
-      "size": 14
+      "size": 16
     },
     {
       "id": "b2-vb-57",
@@ -3290,6 +3461,7 @@
           "es": "reportaje",
           "pos": "n",
           "ex": "The magazine published a long feature article about climate change.",
+          "exEs": "La revista publicó un largo reportaje sobre el cambio climático.",
           "level": "B2"
         },
         {
@@ -3298,6 +3470,7 @@
           "es": "noticias falsas",
           "pos": "n",
           "ex": "Fake news spreads quickly on social media.",
+          "exEs": "Las noticias falsas se difunden rápido en las redes sociales.",
           "level": "B2"
         },
         {
@@ -3306,6 +3479,7 @@
           "es": "editorial, editor/a",
           "pos": "n",
           "ex": "The publisher sent the author a contract for the book.",
+          "exEs": "La editorial le envió al autor un contrato para el libro.",
           "level": "B2"
         },
         {
@@ -3313,7 +3487,8 @@
           "w": "clickbait",
           "es": "titular engañoso (cebo de clics)",
           "pos": "n",
-          "ex": "The title was clickbait, and the article was disappointing.",
+          "ex": "The headline was clickbait, and the article was disappointing.",
+          "exEs": "El titular era un cebo de clics y el artículo fue decepcionante.",
           "level": "B2"
         },
         {
@@ -3322,6 +3497,7 @@
           "es": "sesgo, parcialidad",
           "pos": "n",
           "ex": "Readers noticed a clear bias in the way the story was told.",
+          "exEs": "Los lectores notaron un claro sesgo en la forma de contar la historia.",
           "level": "B2"
         },
         {
@@ -3330,6 +3506,7 @@
           "es": "propaganda",
           "pos": "n",
           "ex": "During the war, posters were used as propaganda.",
+          "exEs": "Durante la guerra, los afiches se usaron como propaganda.",
           "level": "B2"
         },
         {
@@ -3338,6 +3515,7 @@
           "es": "cobertura informativa",
           "pos": "n",
           "ex": "The channel offers live coverage of the election.",
+          "exEs": "El canal ofrece cobertura en vivo de las elecciones.",
           "level": "B2"
         },
         {
@@ -3346,6 +3524,7 @@
           "es": "comunicado de prensa",
           "pos": "n",
           "ex": "The company sent a press release about its new product.",
+          "exEs": "La empresa envió un comunicado de prensa sobre su nuevo producto.",
           "level": "B2"
         },
         {
@@ -3372,7 +3551,7 @@
           "es": "corresponsal",
           "pos": "n",
           "ex": "Our correspondent in Brazil sent a report this morning.",
-          "exEs": "Nuestro corresponsal en Brasil envió un reportaje esta mañana.",
+          "exEs": "Nuestro corresponsal en Brasil envió una crónica esta mañana.",
           "level": "B2"
         },
         {
@@ -3387,7 +3566,7 @@
         {
           "id": "b2-vb-57:news anchor",
           "w": "news anchor",
-          "es": "presentador de noticias",
+          "es": "presentador/a de noticias",
           "pos": "n",
           "ex": "The news anchor read the main stories at nine o'clock.",
           "exEs": "El presentador de noticias leyó las noticias principales a las nueve.",
@@ -3401,6 +3580,42 @@
           "ex": "Press freedom is essential in a democracy.",
           "exEs": "La libertad de prensa es esencial en una democracia.",
           "level": "B2"
+        },
+        {
+          "id": "b2-vb-57:censorship",
+          "w": "censorship",
+          "es": "censura",
+          "pos": "n",
+          "ex": "Many people are against censorship on the internet.",
+          "exEs": "Mucha gente está en contra de la censura en internet.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-57:tabloid",
+          "w": "tabloid",
+          "es": "periódico sensacionalista",
+          "pos": "n",
+          "ex": "The tabloid printed a photo of the singer on holiday.",
+          "exEs": "El periódico sensacionalista publicó una foto de la cantante de vacaciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-57:columnist",
+          "w": "columnist",
+          "es": "columnista",
+          "pos": "n",
+          "ex": "The columnist writes about food in the weekend paper.",
+          "exEs": "El columnista escribe sobre comida en el periódico del fin de semana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-57:paparazzi",
+          "w": "paparazzi",
+          "es": "paparazzi",
+          "pos": "n",
+          "ex": "The paparazzi followed the actor everywhere he went.",
+          "exEs": "Los paparazzi siguieron al actor a todas partes.",
+          "level": "B2"
         }
       ],
       "activities": [
@@ -3410,7 +3625,7 @@
         "speak",
         "quiz"
       ],
-      "size": 14
+      "size": 18
     },
     {
       "id": "b2-vb-58",
@@ -3428,11 +3643,12 @@
       "refs": [],
       "words": [
         {
-          "id": "b2-vb-58:pollution",
-          "w": "pollution",
-          "es": "contaminación",
+          "id": "b2-vb-58:water supply",
+          "w": "water supply",
+          "es": "suministro de agua",
           "pos": "n",
-          "ex": "Air pollution is a serious problem in big cities.",
+          "ex": "Drought has put the city's water supply at risk.",
+          "exEs": "La sequía ha puesto en riesgo el suministro de agua de la ciudad.",
           "level": "B2"
         },
         {
@@ -3441,6 +3657,7 @@
           "es": "hábitat natural",
           "pos": "n",
           "ex": "Pandas are rarely seen in their natural habitat.",
+          "exEs": "Rara vez se ve a los pandas en su hábitat natural.",
           "level": "B2"
         },
         {
@@ -3449,6 +3666,7 @@
           "es": "energía limpia",
           "pos": "n",
           "ex": "The city wants to use only clean energy by 2040.",
+          "exEs": "La ciudad quiere usar solo energía limpia para 2040.",
           "level": "B2"
         },
         {
@@ -3457,6 +3675,7 @@
           "es": "inundación repentina",
           "pos": "n",
           "ex": "A flash flood swept away several cars in the valley.",
+          "exEs": "Una inundación repentina arrastró varios carros en el valle.",
           "level": "B2"
         },
         {
@@ -3465,6 +3684,7 @@
           "es": "incendio forestal",
           "pos": "n",
           "ex": "A forest fire destroyed hundreds of hectares last summer.",
+          "exEs": "Un incendio forestal destruyó cientos de hectáreas el verano pasado.",
           "level": "B2"
         },
         {
@@ -3473,6 +3693,7 @@
           "es": "erosión",
           "pos": "n",
           "ex": "Cutting down trees increases soil erosion.",
+          "exEs": "Talar árboles aumenta la erosión del suelo.",
           "level": "B2"
         },
         {
@@ -3481,6 +3702,7 @@
           "es": "residuos plásticos",
           "pos": "n",
           "ex": "Plastic waste is polluting our oceans.",
+          "exEs": "Los residuos plásticos están contaminando nuestros océanos.",
           "level": "B2"
         },
         {
@@ -3489,6 +3711,7 @@
           "es": "sostenibilidad",
           "pos": "n",
           "ex": "The company has a strong policy on sustainability.",
+          "exEs": "La empresa tiene una política firme de sostenibilidad.",
           "level": "B2"
         },
         {
@@ -3497,6 +3720,7 @@
           "es": "agricultura ecológica",
           "pos": "n",
           "ex": "Organic farming avoids chemical fertilisers.",
+          "exEs": "La agricultura ecológica evita los fertilizantes químicos.",
           "level": "B2"
         },
         {
@@ -3505,6 +3729,7 @@
           "es": "reforestación",
           "pos": "n",
           "ex": "Reforestation projects plant millions of trees each year.",
+          "exEs": "Los proyectos de reforestación plantan millones de árboles cada año.",
           "level": "B2"
         },
         {
@@ -3513,6 +3738,7 @@
           "es": "vehículo eléctrico",
           "pos": "n",
           "ex": "An electric vehicle produces no exhaust fumes.",
+          "exEs": "Un vehículo eléctrico no produce gases de escape.",
           "level": "B2"
         },
         {
@@ -3521,6 +3747,34 @@
           "es": "ecologista",
           "pos": "n",
           "ex": "Environmentalists protested against the new motorway.",
+          "exEs": "Los ecologistas protestaron contra la nueva autopista.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-58:sewage",
+          "w": "sewage",
+          "es": "aguas residuales",
+          "pos": "n",
+          "ex": "Sewage must be cleaned before it goes into the river.",
+          "exEs": "Las aguas residuales deben limpiarse antes de llegar al río.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-58:pesticide",
+          "w": "pesticide",
+          "es": "pesticida, plaguicida",
+          "pos": "n",
+          "ex": "Farmers use less pesticide on organic vegetables.",
+          "exEs": "Los agricultores usan menos pesticida en las verduras orgánicas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-58:landfill",
+          "w": "landfill",
+          "es": "vertedero, relleno sanitario",
+          "pos": "n",
+          "ex": "Most of our rubbish ends up in a landfill outside the city.",
+          "exEs": "La mayor parte de nuestra basura termina en un relleno sanitario a las afueras de la ciudad.",
           "level": "B2"
         }
       ],
@@ -3532,7 +3786,7 @@
         "speak",
         "quiz"
       ],
-      "size": 12
+      "size": 15
     },
     {
       "id": "b2-vb-59",
@@ -3550,11 +3804,12 @@
       "refs": [],
       "words": [
         {
-          "id": "b2-vb-59:behaviour",
-          "w": "behaviour",
-          "es": "comportamiento",
+          "id": "b2-vb-59:comfort zone",
+          "w": "comfort zone",
+          "es": "zona de confort",
           "pos": "n",
-          "ex": "The teacher praised the children for their good behaviour.",
+          "ex": "Learning a new language takes you out of your comfort zone.",
+          "exEs": "Aprender un idioma nuevo te saca de tu zona de confort.",
           "level": "B2"
         },
         {
@@ -3563,6 +3818,7 @@
           "es": "motivación",
           "pos": "n",
           "ex": "Lack of motivation is the biggest problem for many students.",
+          "exEs": "La falta de motivación es el mayor problema de muchos estudiantes.",
           "level": "B2"
         },
         {
@@ -3571,6 +3827,7 @@
           "es": "ansiedad",
           "pos": "n",
           "ex": "Exams often cause anxiety in teenagers.",
+          "exEs": "Los exámenes suelen causar ansiedad en los adolescentes.",
           "level": "B2"
         },
         {
@@ -3579,6 +3836,7 @@
           "es": "depresión",
           "pos": "n",
           "ex": "Depression is an illness, not just a bad mood.",
+          "exEs": "La depresión es una enfermedad, no solo un mal humor.",
           "level": "B2"
         },
         {
@@ -3587,6 +3845,7 @@
           "es": "autoestima",
           "pos": "n",
           "ex": "Praise from parents can build a child's self-esteem.",
+          "exEs": "Los elogios de los padres pueden fortalecer la autoestima de un niño.",
           "level": "B2"
         },
         {
@@ -3595,14 +3854,16 @@
           "es": "confianza en uno mismo",
           "pos": "n",
           "ex": "She spoke with confidence in front of the whole school.",
+          "exEs": "Habló con confianza frente a todo el colegio.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-59:habit",
-          "w": "habit",
-          "es": "hábito",
+          "id": "b2-vb-59:mental block",
+          "w": "mental block",
+          "es": "bloqueo mental",
           "pos": "n",
-          "ex": "Biting your nails is a hard habit to break.",
+          "ex": "I had a mental block in the exam and forgot everything.",
+          "exEs": "Tuve un bloqueo mental en el examen y olvidé todo.",
           "level": "B2"
         },
         {
@@ -3611,6 +3872,7 @@
           "es": "instinto",
           "pos": "n",
           "ex": "My instinct told me that something was wrong.",
+          "exEs": "Mi instinto me dijo que algo andaba mal.",
           "level": "B2"
         },
         {
@@ -3619,6 +3881,7 @@
           "es": "memoria a corto plazo",
           "pos": "n",
           "ex": "Short-term memory can only hold a few items at a time.",
+          "exEs": "La memoria a corto plazo solo puede retener unos pocos elementos a la vez.",
           "level": "B2"
         },
         {
@@ -3627,22 +3890,25 @@
           "es": "percepción",
           "pos": "n",
           "ex": "Our perception of risk is often wrong.",
+          "exEs": "Nuestra percepción del riesgo suele ser errónea.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-59:attitude",
-          "w": "attitude",
-          "es": "actitud",
+          "id": "b2-vb-59:gut feeling",
+          "w": "gut feeling",
+          "es": "corazonada, presentimiento",
           "pos": "n",
-          "ex": "A positive attitude can help you learn faster.",
+          "ex": "I had a gut feeling that he was lying.",
+          "exEs": "Tenía la corazonada de que estaba mintiendo.",
           "level": "B2"
         },
         {
-          "id": "b2-vb-59:emotion",
-          "w": "emotion",
-          "es": "emoción",
+          "id": "b2-vb-59:coping skills",
+          "w": "coping skills",
+          "es": "estrategias para sobrellevar el estrés",
           "pos": "n",
-          "ex": "He could not hide his emotion when he heard the news.",
+          "ex": "Good coping skills help you deal with stress.",
+          "exEs": "Buenas estrategias para sobrellevar el estrés te ayudan a manejarlo.",
           "level": "B2"
         },
         {
@@ -3651,6 +3917,7 @@
           "es": "trauma",
           "pos": "n",
           "ex": "The soldiers needed help to deal with their trauma.",
+          "exEs": "Los soldados necesitaron ayuda para superar su trauma.",
           "level": "B2"
         },
         {
@@ -3659,6 +3926,7 @@
           "es": "fobia",
           "pos": "n",
           "ex": "She has a phobia of spiders and screams when she sees one.",
+          "exEs": "Ella tiene fobia a las arañas y grita cuando ve una.",
           "level": "B2"
         },
         {
@@ -3667,6 +3935,7 @@
           "es": "presión de grupo",
           "pos": "n",
           "ex": "Peer pressure can push teenagers to try risky things.",
+          "exEs": "La presión de grupo puede empujar a los adolescentes a probar cosas arriesgadas.",
           "level": "B2"
         },
         {
@@ -3675,6 +3944,7 @@
           "es": "mentalidad",
           "pos": "n",
           "ex": "A growth mindset means believing that you can improve.",
+          "exEs": "Una mentalidad de crecimiento significa creer que puedes mejorar.",
           "level": "B2"
         },
         {
@@ -3683,6 +3953,7 @@
           "es": "fuerza de voluntad",
           "pos": "n",
           "ex": "It takes a lot of willpower to give up sugar.",
+          "exEs": "Se necesita mucha fuerza de voluntad para dejar el azúcar.",
           "level": "B2"
         },
         {
@@ -3691,6 +3962,7 @@
           "es": "procrastinación",
           "pos": "n",
           "ex": "Procrastination makes you stressed at the last minute.",
+          "exEs": "La procrastinación te estresa a último minuto.",
           "level": "B2"
         },
         {
@@ -3698,7 +3970,8 @@
           "w": "empathy",
           "es": "empatía",
           "pos": "n",
-          "ex": "A good nurse shows empathy for her patients.",
+          "ex": "Good nurses show empathy for their patients.",
+          "exEs": "Las buenas enfermeras muestran empatía por sus pacientes.",
           "level": "B2"
         },
         {
@@ -3707,6 +3980,7 @@
           "es": "adicción",
           "pos": "n",
           "ex": "Phone addiction is a growing worry for parents.",
+          "exEs": "La adicción al celular es una preocupación creciente para los padres.",
           "level": "B2"
         },
         {
@@ -3715,6 +3989,7 @@
           "es": "cambios de humor",
           "pos": "n",
           "ex": "Teenagers often have mood swings during puberty.",
+          "exEs": "Los adolescentes suelen tener cambios de humor durante la pubertad.",
           "level": "B2"
         },
         {
@@ -3723,6 +3998,7 @@
           "es": "subconsciente",
           "pos": "n",
           "ex": "Many of our fears come from the subconscious.",
+          "exEs": "Muchos de nuestros miedos vienen del subconsciente.",
           "level": "B2"
         },
         {
@@ -3731,6 +4007,7 @@
           "es": "autocontrol",
           "pos": "n",
           "ex": "He lost his self-control and shouted at the referee.",
+          "exEs": "Perdió el autocontrol y le gritó al árbitro.",
           "level": "B2"
         },
         {
@@ -3738,7 +4015,8 @@
           "w": "exhaustion",
           "es": "agotamiento",
           "pos": "n",
-          "ex": "After the long exams she was in a state of exhaustion.",
+          "ex": "After the long exams she was suffering from exhaustion.",
+          "exEs": "Después de los largos exámenes sufría de agotamiento.",
           "level": "B2"
         },
         {
@@ -3747,6 +4025,7 @@
           "es": "temperamento",
           "pos": "n",
           "ex": "The two brothers have very different temperaments.",
+          "exEs": "Los dos hermanos tienen temperamentos muy diferentes.",
           "level": "B2"
         }
       ],
@@ -3780,6 +4059,7 @@
           "es": "pobreza",
           "pos": "n",
           "ex": "Millions of children still live in poverty.",
+          "exEs": "Millones de niños todavía viven en la pobreza.",
           "level": "B2"
         },
         {
@@ -3788,6 +4068,7 @@
           "es": "desigualdad",
           "pos": "n",
           "ex": "Income inequality is growing in many countries.",
+          "exEs": "La desigualdad de ingresos está creciendo en muchos países.",
           "level": "B2"
         },
         {
@@ -3796,6 +4077,7 @@
           "es": "discriminación",
           "pos": "n",
           "ex": "The law protects workers from discrimination.",
+          "exEs": "La ley protege a los trabajadores de la discriminación.",
           "level": "B2"
         },
         {
@@ -3804,6 +4086,7 @@
           "es": "prejuicio",
           "pos": "n",
           "ex": "Prejudice against foreigners can be reduced through education.",
+          "exEs": "El prejuicio contra los extranjeros se puede reducir con educación.",
           "level": "B2"
         },
         {
@@ -3812,6 +4095,7 @@
           "es": "crisis de la vivienda",
           "pos": "n",
           "ex": "The housing crisis means young people cannot afford to rent.",
+          "exEs": "La crisis de la vivienda hace que los jóvenes no puedan pagar un alquiler.",
           "level": "B2"
         },
         {
@@ -3820,6 +4104,7 @@
           "es": "inmigración",
           "pos": "n",
           "ex": "Immigration is a hot topic in the election.",
+          "exEs": "La inmigración es un tema candente en las elecciones.",
           "level": "B2"
         },
         {
@@ -3828,6 +4113,7 @@
           "es": "inmigrante",
           "pos": "n",
           "ex": "Her grandparents came to the country as immigrants.",
+          "exEs": "Sus abuelos llegaron al país como inmigrantes.",
           "level": "B2"
         },
         {
@@ -3836,6 +4122,7 @@
           "es": "refugiado/a",
           "pos": "n",
           "ex": "The town welcomed refugees who had escaped from the war.",
+          "exEs": "El pueblo recibió a refugiados que habían escapado de la guerra.",
           "level": "B2"
         },
         {
@@ -3844,6 +4131,7 @@
           "es": "minoría",
           "pos": "n",
           "ex": "Several minority languages are spoken in this region.",
+          "exEs": "En esta región se hablan varias lenguas minoritarias.",
           "level": "B2"
         },
         {
@@ -3852,6 +4140,7 @@
           "es": "identidad cultural",
           "pos": "n",
           "ex": "Food and music are an important part of our cultural identity.",
+          "exEs": "La comida y la música son una parte importante de nuestra identidad cultural.",
           "level": "B2"
         },
         {
@@ -3860,6 +4149,7 @@
           "es": "igualdad de género",
           "pos": "n",
           "ex": "Gender equality means equal pay for equal work.",
+          "exEs": "La igualdad de género significa igual salario por igual trabajo.",
           "level": "B2"
         },
         {
@@ -3868,6 +4158,7 @@
           "es": "clase social",
           "pos": "n",
           "ex": "In the past, social class decided what job you could have.",
+          "exEs": "Antes, la clase social decidía qué trabajo podías tener.",
           "level": "B2"
         },
         {
@@ -3876,6 +4167,7 @@
           "es": "bienestar social, ayudas sociales",
           "pos": "n",
           "ex": "The welfare system helps people who lose their jobs.",
+          "exEs": "El sistema de ayudas sociales apoya a las personas que pierden su empleo.",
           "level": "B2"
         },
         {
@@ -3884,6 +4176,7 @@
           "es": "brecha de riqueza",
           "pos": "n",
           "ex": "The wealth gap between rich and poor keeps getting wider.",
+          "exEs": "La brecha de riqueza entre ricos y pobres sigue ampliándose.",
           "level": "B2"
         },
         {
@@ -3892,6 +4185,7 @@
           "es": "envejecimiento de la población",
           "pos": "n",
           "ex": "An ageing population puts pressure on hospitals and pensions.",
+          "exEs": "El envejecimiento de la población presiona a los hospitales y las pensiones.",
           "level": "B2"
         },
         {
@@ -3900,6 +4194,7 @@
           "es": "urbanización",
           "pos": "n",
           "ex": "Rapid urbanisation has created huge cities in Asia.",
+          "exEs": "La rápida urbanización ha creado enormes ciudades en Asia.",
           "level": "B2"
         },
         {
@@ -3908,6 +4203,7 @@
           "es": "racismo",
           "pos": "n",
           "ex": "Schools must teach children that racism is wrong.",
+          "exEs": "Los colegios deben enseñar a los niños que el racismo está mal.",
           "level": "B2"
         },
         {
@@ -3916,6 +4212,7 @@
           "es": "diversidad",
           "pos": "n",
           "ex": "The school celebrates the diversity of its students.",
+          "exEs": "El colegio celebra la diversidad de sus estudiantes.",
           "level": "B2"
         },
         {
@@ -3924,6 +4221,7 @@
           "es": "privilegio",
           "pos": "n",
           "ex": "Having a good education is a privilege that many people do not have.",
+          "exEs": "Tener una buena educación es un privilegio que mucha gente no tiene.",
           "level": "B2"
         },
         {
@@ -3932,14 +4230,16 @@
           "es": "trabajo infantil",
           "pos": "n",
           "ex": "Child labour is still common in some parts of the world.",
+          "exEs": "El trabajo infantil sigue siendo común en algunas partes del mundo.",
           "level": "B2"
         },
         {
           "id": "b2-vb-60:slum",
           "w": "slum",
-          "es": "barrio marginal, chabolas",
+          "es": "barrio marginal, asentamiento informal",
           "pos": "n",
           "ex": "Thousands of families live in a slum on the edge of the city.",
+          "exEs": "Miles de familias viven en un barrio marginal a las afueras de la ciudad.",
           "level": "B2"
         },
         {
@@ -3948,6 +4248,7 @@
           "es": "nivel de vida",
           "pos": "n",
           "ex": "The standard of living has improved a lot in the last fifty years.",
+          "exEs": "El nivel de vida ha mejorado mucho en los últimos cincuenta años.",
           "level": "B2"
         },
         {
@@ -3956,6 +4257,7 @@
           "es": "justicia social",
           "pos": "n",
           "ex": "Many young people campaign for social justice.",
+          "exEs": "Muchos jóvenes hacen campaña por la justicia social.",
           "level": "B2"
         },
         {
@@ -3964,6 +4266,7 @@
           "es": "voluntariado",
           "pos": "n",
           "ex": "Volunteering at a food bank taught me a lot about my community.",
+          "exEs": "Hacer voluntariado en un banco de alimentos me enseñó mucho sobre mi comunidad.",
           "level": "B2"
         }
       ],

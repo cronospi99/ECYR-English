@@ -24,7 +24,10 @@ const TARGET = {
 const TOLERANCE = 2;
 const SPEAKING_ORDER = ['interview', 'readAloud', 'picture', 'longTurn', 'roleplay'];
 const SECTIONS = ['listening', 'reading', 'grammar', 'vocabulary', 'writing', 'speaking'];
-const WEIGHTS = { speaking: 30, writing: 15, listening: 15, reading: 15, grammar: 15, vocabulary: 10 };
+// Speaking-focus checkpoints (3, 5, 8) keep speaking at 30 %; the rest weigh it 10 %.
+const WEIGHTS_FOCUS = { speaking: 30, writing: 15, listening: 15, reading: 15, grammar: 15, vocabulary: 10 };
+const WEIGHTS_LIGHT = { speaking: 10, writing: 15, listening: 20, reading: 20, grammar: 20, vocabulary: 15 };
+const SPEAKING_FOCUS = new Set([3, 5, 8]);
 const Q_TYPES = ['mc', 'vocab', 'heading', 'tf', 'gap', 'transform', 'error', 'order'];
 
 // ---- vocabArt keys (public/visuals/vocab/art-map.js) -----------------------------------------
@@ -96,6 +99,7 @@ function check(file) {
   else {
     const sum = SECTIONS.reduce((a, s) => a + (num(e.weights[s]) ? e.weights[s] : 0), 0);
     if (sum !== 100) err('weights', `sum is ${sum}, must be 100`);
+    const WEIGHTS = SPEAKING_FOCUS.has(n) ? WEIGHTS_FOCUS : WEIGHTS_LIGHT;
     for (const s of SECTIONS) if (e.weights[s] !== WEIGHTS[s]) warn('weights', `${s} is ${e.weights[s]}, blueprint says ${WEIGHTS[s]}`);
   }
 

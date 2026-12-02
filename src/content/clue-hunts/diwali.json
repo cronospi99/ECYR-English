@@ -380,12 +380,12 @@
             "fila|hilera"
           ],
           "hint": {
-            "en": "Deepa means light. Vali means a line of things, one next to the other.",
-            "fr": "Deepa veut dire lumière. Vali veut dire une ligne de choses, côte à côte."
+            "en": "Deepa means light. Avali means a line of things, one next to the other.",
+            "fr": "Deepa veut dire lumière. Avali veut dire une ligne de choses, côte à côte."
           },
           "funFact": {
-            "en": "Diwali comes from the Sanskrit word Deepavali (Deepa = light/lamp, Vali = row).",
-            "fr": "Diwali vient du mot sanskrit Deepavali (Deepa = lumière/lampe, Vali = rangée)."
+            "en": "Diwali comes from the Sanskrit word Deepavali (Deepa = light/lamp, Avali = row).",
+            "fr": "Diwali vient du mot sanskrit Deepavali (Deepa = lumière/lampe, Avali = rangée)."
           },
           "source": "template",
           "enabled": true,

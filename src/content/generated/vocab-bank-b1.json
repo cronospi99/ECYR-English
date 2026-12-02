@@ -7,8 +7,8 @@
       "order": 1,
       "cefr": "B1",
       "title": {
-        "en": "Personality",
-        "es": "Personalidad"
+        "en": "Adjectives: personality",
+        "es": "Adjetivos: personalidad"
       },
       "theme": "personality",
       "unit": {
@@ -39,8 +39,8 @@
       "order": 2,
       "cefr": "B1",
       "title": {
-        "en": "Feelings and character",
-        "es": "Sentimientos y carácter"
+        "en": "Adjectives: feelings and character",
+        "es": "Adjetivos: sentimientos y carácter"
       },
       "theme": "feelings",
       "unit": {
@@ -75,8 +75,8 @@
       "order": 3,
       "cefr": "B1",
       "title": {
-        "en": "-ed and -ing adjectives",
-        "es": "Adjetivos en -ed y -ing"
+        "en": "Adjectives: -ed and -ing endings",
+        "es": "Adjetivos: terminaciones -ed y -ing"
       },
       "theme": "ed-ing",
       "unit": {
@@ -105,8 +105,8 @@
       "order": 4,
       "cefr": "B1",
       "title": {
-        "en": "Appearance, size and shape",
-        "es": "Aspecto, tamaño y forma"
+        "en": "Adjectives: appearance, size and shape",
+        "es": "Adjetivos: aspecto, tamaño y forma"
       },
       "theme": "appearance",
       "unit": {
@@ -138,8 +138,8 @@
       "order": 5,
       "cefr": "B1",
       "title": {
-        "en": "Colour, pattern and materials",
-        "es": "Color, estampado y materiales"
+        "en": "Adjectives: colour, pattern and materials",
+        "es": "Adjetivos: color, estampado y materiales"
       },
       "theme": "colour-materials",
       "unit": {
@@ -171,8 +171,8 @@
       "order": 6,
       "cefr": "B1",
       "title": {
-        "en": "Age and condition",
-        "es": "Edad y estado"
+        "en": "Adjectives: age and condition",
+        "es": "Adjetivos: edad y estado"
       },
       "theme": "age-condition",
       "unit": {
@@ -201,8 +201,8 @@
       "order": 7,
       "cefr": "B1",
       "title": {
-        "en": "Opinion and extreme adjectives",
-        "es": "Opinión y adjetivos extremos"
+        "en": "Adjectives: opinion and extremes",
+        "es": "Adjetivos: opinión y extremos"
       },
       "theme": "opinion-extreme",
       "unit": {
@@ -234,8 +234,8 @@
       "order": 8,
       "cefr": "B1",
       "title": {
-        "en": "Food, taste, sound and touch",
-        "es": "Comida, sabor, sonido y tacto"
+        "en": "Adjectives: food, taste, sound and touch",
+        "es": "Adjetivos: comida, sabor, sonido y tacto"
       },
       "theme": "food-taste-touch",
       "unit": {
@@ -276,8 +276,8 @@
       "order": 9,
       "cefr": "B1",
       "title": {
-        "en": "Weather, places and cities",
-        "es": "Clima, lugares y ciudades"
+        "en": "Adjectives: weather, places and texture",
+        "es": "Adjetivos: clima, lugares y texturas"
       },
       "theme": "weather-places",
       "unit": {
@@ -1862,7 +1862,8 @@
         "speak",
         "quiz"
       ],
-      "size": 23
+      "size": 23,
+      "tip_es": "Estos phrasal verbs son informales (freak out, mess up, chill out): úsalos con amigos, no en textos formales."
     },
     {
       "id": "b1-vb-45",
@@ -1911,7 +1912,7 @@
         },
         {
           "key": "places:taxi:city hall",
-          "es": "ayuntamiento",
+          "es": "alcaldía, ayuntamiento",
           "ex": "You can get a new ID card at the city hall."
         },
         {
@@ -1961,13 +1962,13 @@
         },
         {
           "key": "places:taxi:copy shop",
-          "es": "copistería",
+          "es": "centro de copiado, fotocopiadora",
           "ex": "Can you print twenty pages at the copy shop?"
         },
         {
           "key": "places:taxi:optician",
           "es": "óptica",
-          "ex": "I need new glasses, so I have an appointment at the optician."
+          "ex": "I need new glasses, so I have an appointment at the optician's."
         },
         {
           "key": "places:taxi:health centre",
@@ -1991,7 +1992,7 @@
         },
         {
           "key": "places:taxi:car rental",
-          "es": "alquiler de coches",
+          "es": "alquiler de autos",
           "ex": "We picked up a small car at the car rental near the airport."
         },
         {
@@ -2031,14 +2032,16 @@
           "es": "periodista",
           "pos": "n",
           "ex": "The journalist asked the mayor three difficult questions.",
+          "exEs": "El periodista le hizo tres preguntas difíciles al alcalde.",
           "level": "B1"
         },
         {
           "id": "b1-vb-46:editor",
           "w": "editor",
-          "es": "editor, redactor jefe",
+          "es": "editor/a (de un medio)",
           "pos": "n",
           "ex": "The editor decided to change the title of the story.",
+          "exEs": "El editor decidió cambiar el título de la noticia.",
           "level": "B1"
         },
         {
@@ -2047,14 +2050,16 @@
           "es": "anuncio publicitario",
           "pos": "n",
           "ex": "This advertisement makes the product look very exciting.",
+          "exEs": "Este anuncio hace que el producto parezca muy emocionante.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-46:columnist",
-          "w": "columnist",
-          "es": "columnista",
+          "id": "b1-vb-46:sitcom",
+          "w": "sitcom",
+          "es": "comedia de situación",
           "pos": "n",
-          "ex": "The columnist writes about food in the weekend paper.",
+          "ex": "My parents watch a funny sitcom every evening.",
+          "exEs": "Mis padres ven una comedia de situación divertida cada noche.",
           "level": "B1"
         },
         {
@@ -2063,38 +2068,43 @@
           "es": "escándalo",
           "pos": "n",
           "ex": "The scandal made the minister lose his job.",
+          "exEs": "El escándalo hizo que el ministro perdiera su trabajo.",
           "level": "B1"
         },
         {
           "id": "b1-vb-46:bulletin",
           "w": "bulletin",
-          "es": "boletín de noticias",
+          "es": "noticiero, avance informativo",
           "pos": "n",
           "ex": "The news bulletin starts at six o'clock.",
+          "exEs": "El avance informativo empieza a las seis en punto.",
           "level": "B1"
         },
         {
           "id": "b1-vb-46:subscriber",
           "w": "subscriber",
-          "es": "suscriptor",
+          "es": "suscriptor/a",
           "pos": "n",
           "ex": "He is a subscriber to an online science magazine.",
+          "exEs": "Él es suscriptor de una revista científica en línea.",
           "level": "B1"
         },
         {
           "id": "b1-vb-46:viewer",
           "w": "viewer",
-          "es": "telespectador",
+          "es": "espectador/a, televidente",
           "pos": "n",
           "ex": "Millions of viewers watched the final on television.",
+          "exEs": "Millones de televidentes vieron la final por televisión.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-46:tabloid",
-          "w": "tabloid",
-          "es": "periódico sensacionalista",
+          "id": "b1-vb-46:commercial break",
+          "w": "commercial break",
+          "es": "pausa publicitaria",
           "pos": "n",
-          "ex": "The tabloid printed a photo of the singer on holiday.",
+          "ex": "I make a snack during the commercial break.",
+          "exEs": "Preparo algo de comer durante la pausa publicitaria.",
           "level": "B1"
         },
         {
@@ -2103,6 +2113,7 @@
           "es": "pie de foto",
           "pos": "n",
           "ex": "The caption under the photo gave the name of the village.",
+          "exEs": "El pie de foto bajo la imagen daba el nombre del pueblo.",
           "level": "B1"
         },
         {
@@ -2111,6 +2122,7 @@
           "es": "portada",
           "pos": "n",
           "ex": "The accident was on the front page of every newspaper.",
+          "exEs": "El accidente salió en la portada de todos los periódicos.",
           "level": "B1"
         },
         {
@@ -2119,14 +2131,16 @@
           "es": "boletín informativo",
           "pos": "n",
           "ex": "Our school sends a newsletter to parents every month.",
+          "exEs": "Nuestro colegio envía un boletín a los padres cada mes.",
           "level": "B1"
         },
         {
           "id": "b1-vb-46:newsreader",
           "w": "newsreader",
-          "es": "presentador de noticias",
+          "es": "presentador/a de noticias",
           "pos": "n",
           "ex": "The newsreader looked serious when she read the story.",
+          "exEs": "La presentadora de noticias se veía seria cuando leyó la noticia.",
           "level": "B1"
         },
         {
@@ -2135,22 +2149,25 @@
           "es": "famoso, celebridad",
           "pos": "n",
           "ex": "The celebrity arrived in a black car and waved to the fans.",
+          "exEs": "La celebridad llegó en un carro negro y saludó a sus admiradores.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-46:paparazzi",
-          "w": "paparazzi",
-          "es": "paparazzi",
+          "id": "b1-vb-46:billboard",
+          "w": "billboard",
+          "es": "valla publicitaria, cartelera",
           "pos": "n",
-          "ex": "The paparazzi followed the actor everywhere he went.",
+          "ex": "A huge billboard for the new film stands next to the motorway.",
+          "exEs": "Una enorme valla publicitaria de la nueva película está junto a la autopista.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-46:censorship",
-          "w": "censorship",
-          "es": "censura",
+          "id": "b1-vb-46:breaking news",
+          "w": "breaking news",
+          "es": "noticia de última hora",
           "pos": "n",
-          "ex": "Many people are against censorship on the internet.",
+          "ex": "The TV channel stopped the show for some breaking news.",
+          "exEs": "El canal interrumpió el programa por una noticia de última hora.",
           "level": "B1"
         },
         {
@@ -2159,6 +2176,7 @@
           "es": "rueda de prensa",
           "pos": "n",
           "ex": "The coach answered questions at the press conference.",
+          "exEs": "El entrenador respondió preguntas en la rueda de prensa.",
           "level": "B1"
         }
       ],
@@ -2187,11 +2205,12 @@
       "refs": [],
       "words": [
         {
-          "id": "b1-vb-47:landfill",
-          "w": "landfill",
-          "es": "vertedero",
+          "id": "b1-vb-47:acid rain",
+          "w": "acid rain",
+          "es": "lluvia ácida",
           "pos": "n",
-          "ex": "Most of our rubbish ends up in a landfill outside the city.",
+          "ex": "Acid rain can damage forests and old buildings.",
+          "exEs": "La lluvia ácida puede dañar los bosques y los edificios antiguos.",
           "level": "B1"
         },
         {
@@ -2199,7 +2218,8 @@
           "w": "emissions",
           "es": "emisiones",
           "pos": "n",
-          "ex": "Cars produce emissions that harm the air.",
+          "ex": "Cars produce emissions that pollute the air.",
+          "exEs": "Los carros producen emisiones que contaminan el aire.",
           "level": "B1"
         },
         {
@@ -2208,6 +2228,7 @@
           "es": "cambio climático",
           "pos": "n",
           "ex": "Climate change is making summers hotter.",
+          "exEs": "El cambio climático está haciendo los veranos más calurosos.",
           "level": "B1"
         },
         {
@@ -2216,6 +2237,7 @@
           "es": "panel solar",
           "pos": "n",
           "ex": "They put a solar panel on the roof of the school.",
+          "exEs": "Pusieron un panel solar en el techo del colegio.",
           "level": "B1"
         },
         {
@@ -2224,6 +2246,7 @@
           "es": "parque eólico",
           "pos": "n",
           "ex": "There is a big wind farm near the coast.",
+          "exEs": "Hay un gran parque eólico cerca de la costa.",
           "level": "B1"
         },
         {
@@ -2231,7 +2254,8 @@
           "w": "wind turbine",
           "es": "aerogenerador",
           "pos": "n",
-          "ex": "Each wind turbine can give power to hundreds of homes.",
+          "ex": "Each wind turbine can power hundreds of homes.",
+          "exEs": "Cada aerogenerador puede abastecer de energía a cientos de hogares.",
           "level": "B1"
         },
         {
@@ -2240,14 +2264,16 @@
           "es": "derrame de petróleo",
           "pos": "n",
           "ex": "The oil spill killed thousands of sea birds.",
+          "exEs": "El derrame de petróleo mató a miles de aves marinas.",
           "level": "B1"
         },
         {
           "id": "b1-vb-47:endangered species",
           "w": "endangered species",
-          "es": "especie en peligro",
+          "es": "especie en peligro de extinción",
           "pos": "n",
           "ex": "The panda is an endangered species.",
+          "exEs": "El panda es una especie en peligro de extinción.",
           "level": "B1"
         },
         {
@@ -2256,6 +2282,7 @@
           "es": "capa de ozono",
           "pos": "n",
           "ex": "The ozone layer protects us from the sun's rays.",
+          "exEs": "La capa de ozono nos protege de los rayos del sol.",
           "level": "B1"
         },
         {
@@ -2264,6 +2291,7 @@
           "es": "gases de escape",
           "pos": "n",
           "ex": "Exhaust fumes make it hard to breathe on busy roads.",
+          "exEs": "Los gases de escape dificultan la respiración en las calles con mucho tráfico.",
           "level": "B1"
         },
         {
@@ -2272,22 +2300,25 @@
           "es": "smog, niebla contaminante",
           "pos": "n",
           "ex": "Thick smog covered the city this morning.",
+          "exEs": "Un smog espeso cubrió la ciudad esta mañana.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-47:sewage",
-          "w": "sewage",
-          "es": "aguas residuales",
+          "id": "b1-vb-47:greenhouse effect",
+          "w": "greenhouse effect",
+          "es": "efecto invernadero",
           "pos": "n",
-          "ex": "Sewage must be cleaned before it goes into the river.",
+          "ex": "The greenhouse effect keeps the Earth warm, but too much heat is a problem.",
+          "exEs": "El efecto invernadero mantiene caliente la Tierra, pero demasiado calor es un problema.",
           "level": "B1"
         },
         {
           "id": "b1-vb-47:wildlife",
           "w": "wildlife",
-          "es": "fauna y flora silvestres",
+          "es": "vida silvestre, fauna silvestre",
           "pos": "n",
           "ex": "The park is a safe place for local wildlife.",
+          "exEs": "El parque es un lugar seguro para la vida silvestre local.",
           "level": "B1"
         },
         {
@@ -2296,6 +2327,7 @@
           "es": "reserva natural",
           "pos": "n",
           "ex": "We walked through a nature reserve and saw some deer.",
+          "exEs": "Caminamos por una reserva natural y vimos unos venados.",
           "level": "B1"
         },
         {
@@ -2303,7 +2335,8 @@
           "w": "compost",
           "es": "abono orgánico, compost",
           "pos": "n",
-          "ex": "We put fruit skins and leaves in the compost.",
+          "ex": "We put fruit peel and leaves on the compost heap.",
+          "exEs": "Echamos cáscaras de fruta y hojas en la compostera.",
           "level": "B1"
         },
         {
@@ -2312,6 +2345,7 @@
           "es": "contenedor de vidrio",
           "pos": "n",
           "ex": "Glass bottles go in the bottle bank.",
+          "exEs": "Las botellas de vidrio van en el contenedor de vidrio.",
           "level": "B1"
         },
         {
@@ -2319,15 +2353,17 @@
           "w": "single-use plastic",
           "es": "plástico de un solo uso",
           "pos": "n",
-          "ex": "Many shops now ban single-use plastic.",
+          "ex": "Many countries now ban single-use plastic.",
+          "exEs": "Muchos países ahora prohíben el plástico de un solo uso.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-47:pesticide",
-          "w": "pesticide",
-          "es": "pesticida",
+          "id": "b1-vb-47:power station",
+          "w": "power station",
+          "es": "central eléctrica",
           "pos": "n",
-          "ex": "Farmers use less pesticide on organic vegetables.",
+          "ex": "The old power station burns coal and makes a lot of smoke.",
+          "exEs": "La vieja central eléctrica quema carbón y produce mucho humo.",
           "level": "B1"
         },
         {
@@ -2336,6 +2372,7 @@
           "es": "extinción",
           "pos": "n",
           "ex": "Many animals are close to extinction because of hunting.",
+          "exEs": "Muchos animales están cerca de la extinción por la caza.",
           "level": "B1"
         },
         {
@@ -2344,6 +2381,7 @@
           "es": "recursos naturales",
           "pos": "n",
           "ex": "Water and wood are important natural resources.",
+          "exEs": "El agua y la madera son recursos naturales importantes.",
           "level": "B1"
         },
         {
@@ -2352,6 +2390,7 @@
           "es": "bolsa reutilizable",
           "pos": "n",
           "ex": "I always take a reusable bag to the supermarket.",
+          "exEs": "Siempre llevo una bolsa reutilizable al supermercado.",
           "level": "B1"
         },
         {
@@ -2360,6 +2399,7 @@
           "es": "contenedor de reciclaje",
           "pos": "n",
           "ex": "The yellow recycling bin is for plastic and cans.",
+          "exEs": "El contenedor amarillo de reciclaje es para plástico y latas.",
           "level": "B1"
         },
         {
@@ -2368,6 +2408,7 @@
           "es": "residuos tóxicos",
           "pos": "n",
           "ex": "The factory dumped toxic waste in the lake.",
+          "exEs": "La fábrica arrojó residuos tóxicos al lago.",
           "level": "B1"
         },
         {
@@ -2376,6 +2417,7 @@
           "es": "cadena alimentaria",
           "pos": "n",
           "ex": "Small fish are at the bottom of the food chain.",
+          "exEs": "Los peces pequeños están en la base de la cadena alimentaria.",
           "level": "B1"
         }
       ],
@@ -2410,6 +2452,7 @@
           "es": "ladrón (de casas)",
           "pos": "n",
           "ex": "A burglar broke into the house while the family was away.",
+          "exEs": "Un ladrón entró a la casa mientras la familia estaba de viaje.",
           "level": "B1"
         },
         {
@@ -2418,6 +2461,7 @@
           "es": "robo con allanamiento",
           "pos": "n",
           "ex": "The burglary happened while everyone was on holiday.",
+          "exEs": "El robo ocurrió mientras todos estaban de vacaciones.",
           "level": "B1"
         },
         {
@@ -2426,6 +2470,7 @@
           "es": "ladrón",
           "pos": "n",
           "ex": "The thief ran away with my bag.",
+          "exEs": "El ladrón salió corriendo con mi bolso.",
           "level": "B1"
         },
         {
@@ -2434,14 +2479,16 @@
           "es": "robo, hurto",
           "pos": "n",
           "ex": "The theft of the painting shocked the whole town.",
+          "exEs": "El robo de la pintura conmocionó a todo el pueblo.",
           "level": "B1"
         },
         {
           "id": "b1-vb-48:robbery",
           "w": "robbery",
-          "es": "atraco",
+          "es": "robo (con violencia), asalto",
           "pos": "n",
           "ex": "There was a robbery at the bank on Friday.",
+          "exEs": "Hubo un asalto al banco el viernes.",
           "level": "B1"
         },
         {
@@ -2450,6 +2497,7 @@
           "es": "hurto en tiendas",
           "pos": "n",
           "ex": "Shoplifting costs shops a lot of money every year.",
+          "exEs": "El hurto en tiendas les cuesta mucho dinero a los comercios cada año.",
           "level": "B1"
         },
         {
@@ -2458,14 +2506,16 @@
           "es": "vandalismo",
           "pos": "n",
           "ex": "Vandalism in the park made the neighbours angry.",
+          "exEs": "El vandalismo en el parque enojó a los vecinos.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-48:fraud",
-          "w": "fraud",
-          "es": "fraude",
+          "id": "b1-vb-48:court case",
+          "w": "court case",
+          "es": "juicio, caso judicial",
           "pos": "n",
-          "ex": "He was sent to prison for tax fraud.",
+          "ex": "The court case lasted three weeks.",
+          "exEs": "El juicio duró tres semanas.",
           "level": "B1"
         },
         {
@@ -2474,6 +2524,7 @@
           "es": "huella dactilar",
           "pos": "n",
           "ex": "The police found a fingerprint on the window.",
+          "exEs": "La policía encontró una huella dactilar en la ventana.",
           "level": "B1"
         },
         {
@@ -2482,6 +2533,7 @@
           "es": "víctima",
           "pos": "n",
           "ex": "The victim was not hurt, but she was very scared.",
+          "exEs": "La víctima no resultó herida, pero estaba muy asustada.",
           "level": "B1"
         },
         {
@@ -2490,14 +2542,16 @@
           "es": "jurado",
           "pos": "n",
           "ex": "The jury listened carefully to both sides.",
+          "exEs": "El jurado escuchó con atención a ambas partes.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-48:verdict",
-          "w": "verdict",
-          "es": "veredicto",
+          "id": "b1-vb-48:crime scene",
+          "w": "crime scene",
+          "es": "escena del crimen",
           "pos": "n",
-          "ex": "The jury gave its verdict after two days.",
+          "ex": "Nobody was allowed near the crime scene.",
+          "exEs": "No dejaron que nadie se acercara a la escena del crimen.",
           "level": "B1"
         },
         {
@@ -2506,6 +2560,7 @@
           "es": "condena, sentencia",
           "pos": "n",
           "ex": "The judge gave him a sentence of five years.",
+          "exEs": "El juez lo condenó a cinco años de prisión.",
           "level": "B1"
         },
         {
@@ -2514,6 +2569,7 @@
           "es": "prisión, cárcel",
           "pos": "n",
           "ex": "The man spent three years in prison.",
+          "exEs": "El hombre pasó tres años en prisión.",
           "level": "B1"
         },
         {
@@ -2522,6 +2578,7 @@
           "es": "preso, prisionero",
           "pos": "n",
           "ex": "The prisoner was allowed to call his family.",
+          "exEs": "Al preso le permitieron llamar a su familia.",
           "level": "B1"
         },
         {
@@ -2530,6 +2587,7 @@
           "es": "juicio",
           "pos": "n",
           "ex": "The trial will start next Monday.",
+          "exEs": "El juicio empezará el próximo lunes.",
           "level": "B1"
         },
         {
@@ -2538,6 +2596,7 @@
           "es": "delito, infracción",
           "pos": "n",
           "ex": "Driving without a licence is a serious offence.",
+          "exEs": "Conducir sin licencia es una infracción grave.",
           "level": "B1"
         },
         {
@@ -2546,6 +2605,7 @@
           "es": "criminal",
           "pos": "n",
           "ex": "The police caught the criminal near the station.",
+          "exEs": "La policía atrapó al criminal cerca de la estación.",
           "level": "B1"
         },
         {
@@ -2554,6 +2614,7 @@
           "es": "arma",
           "pos": "n",
           "ex": "The police never found the weapon.",
+          "exEs": "La policía nunca encontró el arma.",
           "level": "B1"
         },
         {
@@ -2562,6 +2623,7 @@
           "es": "atraco callejero",
           "pos": "n",
           "ex": "There was a mugging near the bus stop last night.",
+          "exEs": "Hubo un atraco cerca de la parada del bus anoche.",
           "level": "B1"
         },
         {
@@ -2570,6 +2632,7 @@
           "es": "cámara de seguridad",
           "pos": "n",
           "ex": "A security camera filmed the man leaving the shop.",
+          "exEs": "Una cámara de seguridad filmó al hombre saliendo de la tienda.",
           "level": "B1"
         },
         {
@@ -2577,7 +2640,8 @@
           "w": "pickpocket",
           "es": "carterista",
           "pos": "n",
-          "ex": "Be careful, there are pickpockets in crowded places.",
+          "ex": "Be careful: there are pickpockets in crowded places.",
+          "exEs": "Ten cuidado: hay carteristas en los lugares con mucha gente.",
           "level": "B1"
         },
         {
@@ -2586,6 +2650,7 @@
           "es": "secuestro",
           "pos": "n",
           "ex": "The film is about the kidnapping of a rich man's son.",
+          "exEs": "La película trata del secuestro del hijo de un hombre rico.",
           "level": "B1"
         },
         {
@@ -2594,6 +2659,7 @@
           "es": "esposas",
           "pos": "n",
           "ex": "The officer put handcuffs on the thief.",
+          "exEs": "El oficial le puso las esposas al ladrón.",
           "level": "B1"
         }
       ],
@@ -2627,22 +2693,25 @@
           "es": "ingresos",
           "pos": "n",
           "ex": "His main income comes from teaching.",
+          "exEs": "Sus ingresos principales vienen de la enseñanza.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:mortgage",
-          "w": "mortgage",
-          "es": "hipoteca",
+          "id": "b1-vb-49:debit card",
+          "w": "debit card",
+          "es": "tarjeta de débito",
           "pos": "n",
-          "ex": "They pay the mortgage every month.",
+          "ex": "I paid for the shoes with my debit card.",
+          "exEs": "Pagué los zapatos con mi tarjeta de débito.",
           "level": "B1"
         },
         {
           "id": "b1-vb-49:interest rate",
           "w": "interest rate",
-          "es": "tipo de interés",
+          "es": "tasa de interés",
           "pos": "n",
           "ex": "A low interest rate makes loans cheaper.",
+          "exEs": "Una tasa de interés baja hace más baratos los préstamos.",
           "level": "B1"
         },
         {
@@ -2651,6 +2720,7 @@
           "es": "cajero automático",
           "pos": "n",
           "ex": "There is a cashpoint outside the supermarket.",
+          "exEs": "Hay un cajero automático afuera del supermercado.",
           "level": "B1"
         },
         {
@@ -2659,6 +2729,7 @@
           "es": "pensión, jubilación",
           "pos": "n",
           "ex": "My grandmother gets a small pension every month.",
+          "exEs": "Mi abuela recibe una pequeña pensión cada mes.",
           "level": "B1"
         },
         {
@@ -2667,6 +2738,7 @@
           "es": "beneficio, ganancia",
           "pos": "n",
           "ex": "The shop made a small profit last month.",
+          "exEs": "La tienda obtuvo una pequeña ganancia el mes pasado.",
           "level": "B1"
         },
         {
@@ -2675,6 +2747,7 @@
           "es": "tipo de cambio",
           "pos": "n",
           "ex": "The exchange rate is better at the bank than at the airport.",
+          "exEs": "El tipo de cambio es mejor en el banco que en el aeropuerto.",
           "level": "B1"
         },
         {
@@ -2683,13 +2756,14 @@
           "es": "etiqueta de precio",
           "pos": "n",
           "ex": "The price tag was still on the new jacket.",
+          "exEs": "La etiqueta con el precio todavía estaba en la chaqueta nueva.",
           "level": "B1"
         },
         {
           "id": "b1-vb-49:cost of living",
           "w": "cost of living",
           "es": "costo de vida",
-          "pos": "phr",
+          "pos": "n",
           "ex": "The cost of living in big cities is very high.",
           "exEs": "El costo de vida en las ciudades grandes es muy alto.",
           "level": "B1"
@@ -2704,12 +2778,12 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:direct debit",
-          "w": "direct debit",
-          "es": "débito automático",
+          "id": "b1-vb-49:bank statement",
+          "w": "bank statement",
+          "es": "extracto bancario, estado de cuenta",
           "pos": "n",
-          "ex": "I pay my phone bill by direct debit every month.",
-          "exEs": "Pago la factura del celular con débito automático cada mes.",
+          "ex": "I check my bank statement at the end of every month.",
+          "exEs": "Reviso mi estado de cuenta al final de cada mes.",
           "level": "B1"
         },
         {
@@ -2738,6 +2812,24 @@
           "ex": "I opened a savings account to save for university.",
           "exEs": "Abrí una cuenta de ahorros para ahorrar para la universidad.",
           "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:loan",
+          "w": "loan",
+          "es": "préstamo",
+          "pos": "n",
+          "ex": "My uncle took a loan to buy a small car.",
+          "exEs": "Mi tío pidió un préstamo para comprar un carro pequeño.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:debt",
+          "w": "debt",
+          "es": "deuda",
+          "pos": "n",
+          "ex": "They want to pay their debt before next year.",
+          "exEs": "Ellos quieren pagar su deuda antes del próximo año.",
+          "level": "B1"
         }
       ],
       "activities": [
@@ -2747,7 +2839,7 @@
         "speak",
         "quiz"
       ],
-      "size": 14
+      "size": 16
     },
     {
       "id": "b1-vb-50",
@@ -2770,14 +2862,16 @@
           "es": "perfil",
           "pos": "n",
           "ex": "She changed her profile photo yesterday.",
+          "exEs": "Ella cambió su foto de perfil ayer.",
           "level": "B1"
         },
         {
           "id": "b1-vb-50:follower",
           "w": "follower",
-          "es": "seguidor",
+          "es": "seguidor/a",
           "pos": "n",
           "ex": "The singer has two million followers online.",
+          "exEs": "La cantante tiene dos millones de seguidores en línea.",
           "level": "B1"
         },
         {
@@ -2786,6 +2880,7 @@
           "es": "etiqueta (#)",
           "pos": "n",
           "ex": "Add a hashtag so that people can find your video.",
+          "exEs": "Agrega una etiqueta para que la gente pueda encontrar tu video.",
           "level": "B1"
         },
         {
@@ -2794,6 +2889,7 @@
           "es": "influencer",
           "pos": "n",
           "ex": "The influencer shows her favourite books to her fans.",
+          "exEs": "La influencer les muestra sus libros favoritos a sus fans.",
           "level": "B1"
         },
         {
@@ -2802,6 +2898,7 @@
           "es": "inicio de sesión",
           "pos": "n",
           "ex": "I forgot my login details for the school website.",
+          "exEs": "Olvidé mis datos de inicio de sesión del sitio web del colegio.",
           "level": "B1"
         },
         {
@@ -2810,6 +2907,7 @@
           "es": "cámara web",
           "pos": "n",
           "ex": "Turn on your webcam so the teacher can see you.",
+          "exEs": "Enciende tu cámara web para que el profesor te vea.",
           "level": "B1"
         },
         {
@@ -2818,6 +2916,7 @@
           "es": "memoria USB",
           "pos": "n",
           "ex": "I saved my homework on a memory stick.",
+          "exEs": "Guardé mi tarea en una memoria USB.",
           "level": "B1"
         },
         {
@@ -2826,6 +2925,7 @@
           "es": "bandeja de entrada",
           "pos": "n",
           "ex": "My inbox is full of messages from work.",
+          "exEs": "Mi bandeja de entrada está llena de mensajes del trabajo.",
           "level": "B1"
         },
         {
@@ -2834,6 +2934,7 @@
           "es": "correo basura",
           "pos": "n",
           "ex": "Most of these emails are spam, so I delete them.",
+          "exEs": "La mayoría de estos correos son basura, así que los borro.",
           "level": "B1"
         },
         {
@@ -2842,6 +2943,7 @@
           "es": "ciberacoso",
           "pos": "n",
           "ex": "Cyberbullying can make young people feel very lonely.",
+          "exEs": "El ciberacoso puede hacer que los jóvenes se sientan muy solos.",
           "level": "B1"
         },
         {
@@ -2850,6 +2952,7 @@
           "es": "transmisión en línea",
           "pos": "n",
           "ex": "Streaming has changed the way we watch films.",
+          "exEs": "La transmisión en línea ha cambiado la forma en que vemos películas.",
           "level": "B1"
         },
         {
@@ -2858,6 +2961,7 @@
           "es": "programa informático",
           "pos": "n",
           "ex": "You need to install new software on the computer.",
+          "exEs": "Necesitas instalar un programa nuevo en el computador.",
           "level": "B1"
         },
         {
@@ -2866,6 +2970,7 @@
           "es": "aparato, artilugio",
           "pos": "n",
           "ex": "He loves buying every new gadget he sees.",
+          "exEs": "Le encanta comprar cada aparato nuevo que ve.",
           "level": "B1"
         }
       ],
@@ -2899,6 +3004,7 @@
           "es": "diploma",
           "pos": "n",
           "ex": "She received a diploma after finishing the course.",
+          "exEs": "Ella recibió un diploma después de terminar el curso.",
           "level": "B1"
         },
         {
@@ -2907,14 +3013,16 @@
           "es": "matrícula, tasas académicas",
           "pos": "n",
           "ex": "Tuition fees are very high at some universities.",
+          "exEs": "La matrícula es muy cara en algunas universidades.",
           "level": "B1"
         },
         {
           "id": "b1-vb-51:lecturer",
           "w": "lecturer",
-          "es": "profesor universitario",
+          "es": "profesor/a universitario/a",
           "pos": "n",
           "ex": "The lecturer gave us a long list of books to read.",
+          "exEs": "El profesor nos dio una larga lista de libros para leer.",
           "level": "B1"
         },
         {
@@ -2923,22 +3031,25 @@
           "es": "seminario",
           "pos": "n",
           "ex": "We talk about the reading in a small seminar every week.",
+          "exEs": "Hablamos de la lectura en un seminario pequeño cada semana.",
           "level": "B1"
         },
         {
           "id": "b1-vb-51:syllabus",
           "w": "syllabus",
-          "es": "programa de estudios",
+          "es": "temario (de una asignatura)",
           "pos": "n",
           "ex": "The syllabus lists all the topics for the course.",
+          "exEs": "El temario enumera todos los temas del curso.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:dissertation",
-          "w": "dissertation",
-          "es": "tesina, trabajo final",
+          "id": "b1-vb-51:scholarship",
+          "w": "scholarship",
+          "es": "beca",
           "pos": "n",
-          "ex": "He spent six months on his dissertation.",
+          "ex": "He won a scholarship to study in Canada.",
+          "exEs": "Él ganó una beca para estudiar en Canadá.",
           "level": "B1"
         },
         {
@@ -2947,6 +3058,7 @@
           "es": "repaso (para un examen)",
           "pos": "n",
           "ex": "I'm doing revision for my science test.",
+          "exEs": "Estoy repasando para mi examen de ciencias.",
           "level": "B1"
         },
         {
@@ -2955,30 +3067,34 @@
           "es": "plan de estudios",
           "pos": "n",
           "ex": "Music is part of the school curriculum in this country.",
+          "exEs": "La música es parte del plan de estudios escolar en este país.",
           "level": "B1"
         },
         {
           "id": "b1-vb-51:coursework",
           "w": "coursework",
-          "es": "trabajo de curso",
+          "es": "trabajos de evaluación continua",
           "pos": "n",
           "ex": "Coursework counts for forty percent of the final mark.",
+          "exEs": "Los trabajos de evaluación continua valen el cuarenta por ciento de la nota final.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:plagiarism",
-          "w": "plagiarism",
-          "es": "plagio",
+          "id": "b1-vb-51:assignment",
+          "w": "assignment",
+          "es": "trabajo, tarea asignada",
           "pos": "n",
-          "ex": "Plagiarism means copying someone else's work.",
+          "ex": "The teacher gave us a long assignment for the weekend.",
+          "exEs": "El profesor nos dejó un trabajo largo para el fin de semana.",
           "level": "B1"
         },
         {
           "id": "b1-vb-51:undergraduate",
           "w": "undergraduate",
-          "es": "estudiante de grado",
+          "es": "estudiante universitario/a (de pregrado)",
           "pos": "n",
           "ex": "As an undergraduate, she studied biology.",
+          "exEs": "Como estudiante de pregrado, ella estudió biología.",
           "level": "B1"
         },
         {
@@ -2987,6 +3103,7 @@
           "es": "examen de ingreso",
           "pos": "n",
           "ex": "He is studying hard for the university entrance exam.",
+          "exEs": "Él está estudiando mucho para el examen de ingreso a la universidad.",
           "level": "B1"
         },
         {
@@ -2995,6 +3112,16 @@
           "es": "de opción múltiple",
           "pos": "phr",
           "ex": "The test has twenty multiple choice questions.",
+          "exEs": "El examen tiene veinte preguntas de opción múltiple.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-51:campus",
+          "w": "campus",
+          "es": "campus universitario",
+          "pos": "n",
+          "ex": "The university campus has a big library and a park.",
+          "exEs": "El campus de la universidad tiene una biblioteca grande y un parque.",
           "level": "B1"
         }
       ],
@@ -3005,7 +3132,7 @@
         "speak",
         "quiz"
       ],
-      "size": 13
+      "size": 14
     },
     {
       "id": "b1-vb-52",
@@ -3027,7 +3154,8 @@
           "w": "diagnosis",
           "es": "diagnóstico",
           "pos": "n",
-          "ex": "The doctor gave her diagnosis after the tests.",
+          "ex": "After the tests, the doctor explained the diagnosis to her.",
+          "exEs": "Después de los exámenes, el médico le explicó el diagnóstico.",
           "level": "B1"
         },
         {
@@ -3036,6 +3164,7 @@
           "es": "inyección",
           "pos": "n",
           "ex": "The nurse gave me an injection in my arm.",
+          "exEs": "La enfermera me puso una inyección en el brazo.",
           "level": "B1"
         },
         {
@@ -3043,7 +3172,8 @@
           "w": "infection",
           "es": "infección",
           "pos": "n",
-          "ex": "The cut got an infection because it was dirty.",
+          "ex": "She got an infection because the cut was dirty.",
+          "exEs": "Le dio una infección porque la herida estaba sucia.",
           "level": "B1"
         },
         {
@@ -3052,6 +3182,7 @@
           "es": "moretón",
           "pos": "n",
           "ex": "I fell off my bike and got a big bruise on my leg.",
+          "exEs": "Me caí de la bicicleta y me salió un moretón grande en la pierna.",
           "level": "B1"
         },
         {
@@ -3059,7 +3190,8 @@
           "w": "sprain",
           "es": "esguince",
           "pos": "n",
-          "ex": "She has a sprain in her ankle, so she can't run.",
+          "ex": "She has a bad ankle sprain, so she can't run.",
+          "exEs": "Tiene un esguince fuerte en el tobillo, así que no puede correr.",
           "level": "B1"
         },
         {
@@ -3068,6 +3200,7 @@
           "es": "nutrición",
           "pos": "n",
           "ex": "Good nutrition is important for growing children.",
+          "exEs": "Una buena nutrición es importante para los niños en crecimiento.",
           "level": "B1"
         },
         {
@@ -3076,6 +3209,7 @@
           "es": "caloría",
           "pos": "n",
           "ex": "A chocolate bar has about two hundred calories.",
+          "exEs": "Una barra de chocolate tiene unas doscientas calorías.",
           "level": "B1"
         },
         {
@@ -3084,6 +3218,7 @@
           "es": "vitamina",
           "pos": "n",
           "ex": "Oranges are full of vitamin C.",
+          "exEs": "Las naranjas están llenas de vitamina C.",
           "level": "B1"
         },
         {
@@ -3092,6 +3227,7 @@
           "es": "proteína",
           "pos": "n",
           "ex": "Eggs and fish are a good source of protein.",
+          "exEs": "Los huevos y el pescado son una buena fuente de proteína.",
           "level": "B1"
         },
         {
@@ -3100,14 +3236,16 @@
           "es": "sesión de ejercicio",
           "pos": "n",
           "ex": "My workout at the gym lasts about an hour.",
+          "exEs": "Mi sesión de ejercicio en el gimnasio dura casi una hora.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-52:insomnia",
-          "w": "insomnia",
-          "es": "insomnio",
+          "id": "b1-vb-52:treatment",
+          "w": "treatment",
+          "es": "tratamiento",
           "pos": "n",
-          "ex": "Stress can cause insomnia.",
+          "ex": "The doctor changed her treatment because it did not work.",
+          "exEs": "El médico le cambió el tratamiento porque no funcionaba.",
           "level": "B1"
         },
         {
@@ -3116,14 +3254,16 @@
           "es": "bienestar",
           "pos": "n",
           "ex": "Spending time outdoors is good for your wellbeing.",
+          "exEs": "Pasar tiempo al aire libre es bueno para tu bienestar.",
           "level": "B1"
         },
         {
           "id": "b1-vb-52:check-up",
           "w": "check-up",
-          "es": "revisión médica",
+          "es": "chequeo, revisión médica",
           "pos": "n",
           "ex": "I go to the dentist for a check-up twice a year.",
+          "exEs": "Voy al dentista a hacerme un chequeo dos veces al año.",
           "level": "B1"
         },
         {
@@ -3132,6 +3272,7 @@
           "es": "cirugía, operación",
           "pos": "n",
           "ex": "He needed surgery after the accident.",
+          "exEs": "Necesitó una operación después del accidente.",
           "level": "B1"
         },
         {
@@ -3140,6 +3281,7 @@
           "es": "analgésico",
           "pos": "n",
           "ex": "Take a painkiller if the pain gets worse.",
+          "exEs": "Toma un analgésico si el dolor empeora.",
           "level": "B1"
         },
         {
@@ -3148,6 +3290,7 @@
           "es": "dolor de estómago",
           "pos": "n",
           "ex": "I had a stomach ache after eating too much cake.",
+          "exEs": "Me dolió el estómago después de comer demasiado pastel.",
           "level": "B1"
         },
         {
@@ -3156,6 +3299,7 @@
           "es": "primeros auxilios",
           "pos": "n",
           "ex": "Everyone in the team learned first aid last summer.",
+          "exEs": "Todos en el equipo aprendieron primeros auxilios el verano pasado.",
           "level": "B1"
         }
       ],
@@ -3190,6 +3334,7 @@
           "es": "alojamiento",
           "pos": "n",
           "ex": "The price includes flights and accommodation.",
+          "exEs": "El precio incluye vuelos y alojamiento.",
           "level": "B1"
         },
         {
@@ -3198,6 +3343,7 @@
           "es": "registro (en aeropuerto u hotel)",
           "pos": "n",
           "ex": "The check-in desk opens three hours before the flight.",
+          "exEs": "El mostrador de registro abre tres horas antes del vuelo.",
           "level": "B1"
         },
         {
@@ -3206,6 +3352,7 @@
           "es": "tarjeta de embarque",
           "pos": "n",
           "ex": "Show your boarding pass at the gate.",
+          "exEs": "Muestra tu tarjeta de embarque en la puerta.",
           "level": "B1"
         },
         {
@@ -3214,6 +3361,7 @@
           "es": "equipaje (aeropuerto)",
           "pos": "n",
           "ex": "Please wait for your baggage near belt number three.",
+          "exEs": "Por favor, espera tu equipaje cerca de la banda número tres.",
           "level": "B1"
         },
         {
@@ -3222,6 +3370,7 @@
           "es": "guía de viaje",
           "pos": "n",
           "ex": "The guidebook recommends a cheap restaurant near the beach.",
+          "exEs": "La guía de viaje recomienda un restaurante barato cerca de la playa.",
           "level": "B1"
         },
         {
@@ -3230,14 +3379,16 @@
           "es": "destino",
           "pos": "n",
           "ex": "Spain is a popular holiday destination.",
+          "exEs": "España es un destino de vacaciones popular.",
           "level": "B1"
         },
         {
           "id": "b1-vb-53:visa",
           "w": "visa",
-          "es": "visado",
+          "es": "visa, visado",
           "pos": "n",
           "ex": "You need a visa to enter some countries.",
+          "exEs": "Necesitas una visa para entrar a algunos países.",
           "level": "B1"
         },
         {
@@ -3246,14 +3397,16 @@
           "es": "complejo turístico",
           "pos": "n",
           "ex": "We stayed at a beach resort with three pools.",
+          "exEs": "Nos alojamos en un complejo turístico de playa con tres piscinas.",
           "level": "B1"
         },
         {
           "id": "b1-vb-53:package holiday",
           "w": "package holiday",
-          "es": "viaje organizado",
+          "es": "paquete turístico, viaje organizado",
           "pos": "n",
           "ex": "A package holiday includes flights, hotel and meals.",
+          "exEs": "Un paquete turístico incluye vuelos, hotel y comidas.",
           "level": "B1"
         },
         {
@@ -3262,6 +3415,7 @@
           "es": "terminal",
           "pos": "n",
           "ex": "Our flight leaves from terminal two.",
+          "exEs": "Nuestro vuelo sale de la terminal dos.",
           "level": "B1"
         },
         {
@@ -3270,22 +3424,25 @@
           "es": "puerta de embarque",
           "pos": "n",
           "ex": "The plane leaves from gate twelve.",
+          "exEs": "El avión sale de la puerta doce.",
           "level": "B1"
         },
         {
           "id": "b1-vb-53:passenger",
           "w": "passenger",
-          "es": "pasajero",
+          "es": "pasajero/a",
           "pos": "n",
           "ex": "Every passenger must wear a seat belt.",
+          "exEs": "Cada pasajero debe usar el cinturón de seguridad.",
           "level": "B1"
         },
         {
           "id": "b1-vb-53:backpacker",
           "w": "backpacker",
-          "es": "mochilero",
+          "es": "mochilero/a",
           "pos": "n",
           "ex": "The backpacker travelled around Asia for six months.",
+          "exEs": "El mochilero viajó por Asia durante seis meses.",
           "level": "B1"
         },
         {
@@ -3294,6 +3451,7 @@
           "es": "desfase horario",
           "pos": "n",
           "ex": "I had terrible jet lag after the long flight.",
+          "exEs": "Tuve un terrible desfase horario después del largo vuelo.",
           "level": "B1"
         }
       ],
@@ -3328,6 +3486,7 @@
           "es": "currículum",
           "pos": "n",
           "ex": "Send your CV and a short letter to the manager.",
+          "exEs": "Envía tu currículum y una carta corta al gerente.",
           "level": "B1"
         },
         {
@@ -3336,6 +3495,7 @@
           "es": "formulario de solicitud",
           "pos": "n",
           "ex": "Please fill in the application form in capital letters.",
+          "exEs": "Por favor, llena el formulario de solicitud con letra mayúscula.",
           "level": "B1"
         },
         {
@@ -3344,14 +3504,16 @@
           "es": "puesto vacante",
           "pos": "n",
           "ex": "There is a vacancy for a receptionist at the hotel.",
+          "exEs": "Hay una vacante de recepcionista en el hotel.",
           "level": "B1"
         },
         {
           "id": "b1-vb-54:employer",
           "w": "employer",
-          "es": "empleador",
+          "es": "empleador/a",
           "pos": "n",
           "ex": "My employer gives us a day off on our birthday.",
+          "exEs": "Mi empleador nos da un día libre en nuestro cumpleaños.",
           "level": "B1"
         },
         {
@@ -3360,6 +3522,7 @@
           "es": "ascenso",
           "pos": "n",
           "ex": "She got a promotion after two years in the company.",
+          "exEs": "Ella obtuvo un ascenso después de dos años en la empresa.",
           "level": "B1"
         },
         {
@@ -3368,6 +3531,7 @@
           "es": "carrera profesional",
           "pos": "n",
           "ex": "He started his career as a waiter.",
+          "exEs": "Él empezó su carrera profesional como mesero.",
           "level": "B1"
         },
         {
@@ -3376,6 +3540,7 @@
           "es": "titulación, cualificación",
           "pos": "n",
           "ex": "You need a teaching qualification for this job.",
+          "exEs": "Necesitas una titulación en docencia para este trabajo.",
           "level": "B1"
         },
         {
@@ -3384,14 +3549,16 @@
           "es": "horas extra",
           "pos": "n",
           "ex": "We worked overtime to finish the project.",
+          "exEs": "Trabajamos horas extra para terminar el proyecto.",
           "level": "B1"
         },
         {
           "id": "b1-vb-54:resignation",
           "w": "resignation",
-          "es": "dimisión",
+          "es": "renuncia",
           "pos": "n",
-          "ex": "He gave his resignation to the boss on Monday.",
+          "ex": "He handed in his resignation on Monday.",
+          "exEs": "Él presentó su renuncia el lunes.",
           "level": "B1"
         },
         {
@@ -3400,6 +3567,7 @@
           "es": "desempleo",
           "pos": "n",
           "ex": "Unemployment is high in the north of the country.",
+          "exEs": "El desempleo es alto en el norte del país.",
           "level": "B1"
         },
         {
@@ -3408,14 +3576,16 @@
           "es": "persona en prácticas",
           "pos": "n",
           "ex": "The trainee learns how to use the machines.",
+          "exEs": "El practicante aprende a usar las máquinas.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-54:apprenticeship",
-          "w": "apprenticeship",
-          "es": "formación de aprendiz",
+          "id": "b1-vb-54:night shift",
+          "w": "night shift",
+          "es": "turno de noche",
           "pos": "n",
-          "ex": "He is doing an apprenticeship as an electrician.",
+          "ex": "Nurses often work the night shift.",
+          "exEs": "Los enfermeros a menudo trabajan en el turno de noche.",
           "level": "B1"
         },
         {
@@ -3424,6 +3594,7 @@
           "es": "prácticas profesionales",
           "pos": "n",
           "ex": "She did an internship at a news company last summer.",
+          "exEs": "Ella hizo unas prácticas en una empresa de noticias el verano pasado.",
           "level": "B1"
         },
         {
@@ -3432,6 +3603,7 @@
           "es": "lugar de trabajo",
           "pos": "n",
           "ex": "A friendly workplace makes people happier.",
+          "exEs": "Un lugar de trabajo amable hace más felices a las personas.",
           "level": "B1"
         },
         {
@@ -3440,6 +3612,7 @@
           "es": "oferta de trabajo",
           "pos": "n",
           "ex": "She accepted the job offer from the hospital.",
+          "exEs": "Ella aceptó la oferta de trabajo del hospital.",
           "level": "B1"
         },
         {
@@ -3448,6 +3621,7 @@
           "es": "carta de referencia",
           "pos": "n",
           "ex": "My old boss wrote me a good reference.",
+          "exEs": "Mi antiguo jefe me escribió una buena carta de referencia.",
           "level": "B1"
         },
         {
@@ -3456,6 +3630,7 @@
           "es": "carga de trabajo",
           "pos": "n",
           "ex": "Her workload is very heavy before the holidays.",
+          "exEs": "Su carga de trabajo es muy pesada antes de las vacaciones.",
           "level": "B1"
         },
         {
@@ -3464,6 +3639,7 @@
           "es": "departamento",
           "pos": "n",
           "ex": "He works in the sales department.",
+          "exEs": "Él trabaja en el departamento de ventas.",
           "level": "B1"
         },
         {
@@ -3472,14 +3648,16 @@
           "es": "sede central",
           "pos": "n",
           "ex": "The company's headquarters are in London.",
+          "exEs": "La sede central de la empresa está en Londres.",
           "level": "B1"
         },
         {
           "id": "b1-vb-54:team leader",
           "w": "team leader",
-          "es": "jefe de equipo",
+          "es": "jefe/a de equipo",
           "pos": "n",
           "ex": "The team leader explained the plan to everyone.",
+          "exEs": "El jefe de equipo les explicó el plan a todos.",
           "level": "B1"
         },
         {
@@ -3488,14 +3666,16 @@
           "es": "horario laboral",
           "pos": "n",
           "ex": "Our working hours are from nine to five.",
+          "exEs": "Nuestro horario laboral es de nueve a cinco.",
           "level": "B1"
         },
         {
           "id": "b1-vb-54:payslip",
           "w": "payslip",
-          "es": "nómina",
+          "es": "recibo de sueldo, colilla de pago",
           "pos": "n",
           "ex": "Check your payslip to see how much tax you paid.",
+          "exEs": "Revisa tu recibo de sueldo para ver cuántos impuestos pagaste.",
           "level": "B1"
         },
         {
@@ -3504,6 +3684,7 @@
           "es": "aumento de sueldo",
           "pos": "n",
           "ex": "He asked his boss for a pay rise.",
+          "exEs": "Él le pidió un aumento de sueldo a su jefe.",
           "level": "B1"
         }
       ],
@@ -3537,6 +3718,7 @@
           "es": "novia (el día de la boda)",
           "pos": "n",
           "ex": "The bride wore a long white dress.",
+          "exEs": "La novia llevaba un largo vestido blanco.",
           "level": "B1"
         },
         {
@@ -3545,6 +3727,7 @@
           "es": "novio (el día de la boda)",
           "pos": "n",
           "ex": "The groom was very nervous before the ceremony.",
+          "exEs": "El novio estaba muy nervioso antes de la ceremonia.",
           "level": "B1"
         },
         {
@@ -3553,6 +3736,7 @@
           "es": "compromiso matrimonial",
           "pos": "n",
           "ex": "They announced their engagement at a family dinner.",
+          "exEs": "Anunciaron su compromiso en una cena familiar.",
           "level": "B1"
         },
         {
@@ -3561,6 +3745,7 @@
           "es": "funeral",
           "pos": "n",
           "ex": "The whole family went to the funeral.",
+          "exEs": "Toda la familia fue al funeral.",
           "level": "B1"
         },
         {
@@ -3569,6 +3754,7 @@
           "es": "recién nacido",
           "pos": "n",
           "ex": "The newborn slept for most of the day.",
+          "exEs": "El recién nacido durmió casi todo el día.",
           "level": "B1"
         },
         {
@@ -3577,14 +3763,16 @@
           "es": "reencuentro",
           "pos": "n",
           "ex": "There is a school reunion next month.",
+          "exEs": "Hay un reencuentro de excompañeros del colegio el próximo mes.",
           "level": "B1"
         },
         {
           "id": "b1-vb-55:flatmate",
           "w": "flatmate",
-          "es": "compañero de piso",
+          "es": "compañero/a de apartamento",
           "pos": "n",
           "ex": "My flatmate cooks dinner on Tuesdays.",
+          "exEs": "Mi compañero de apartamento cocina la cena los martes.",
           "level": "B1"
         },
         {
@@ -3593,6 +3781,7 @@
           "es": "pareja",
           "pos": "n",
           "ex": "She moved to Italy to be with her partner.",
+          "exEs": "Ella se mudó a Italia para estar con su pareja.",
           "level": "B1"
         },
         {
@@ -3601,6 +3790,7 @@
           "es": "familia política",
           "pos": "n",
           "ex": "We visit my in-laws every Sunday.",
+          "exEs": "Visitamos a mi familia política todos los domingos.",
           "level": "B1"
         },
         {
@@ -3609,6 +3799,7 @@
           "es": "padrastro",
           "pos": "n",
           "ex": "My stepfather taught me how to play chess.",
+          "exEs": "Mi padrastro me enseñó a jugar al ajedrez.",
           "level": "B1"
         },
         {
@@ -3617,6 +3808,7 @@
           "es": "madrina",
           "pos": "n",
           "ex": "My godmother sends me a card on my birthday.",
+          "exEs": "Mi madrina me manda una tarjeta en mi cumpleaños.",
           "level": "B1"
         },
         {
@@ -3625,6 +3817,7 @@
           "es": "antepasado",
           "pos": "n",
           "ex": "One of my ancestors was a sailor.",
+          "exEs": "Uno de mis antepasados fue marinero.",
           "level": "B1"
         },
         {
@@ -3633,6 +3826,7 @@
           "es": "hermano o hermana",
           "pos": "n",
           "ex": "Do you have any siblings?",
+          "exEs": "¿Tienes hermanos?",
           "level": "B1"
         },
         {
@@ -3641,6 +3835,7 @@
           "es": "viuda",
           "pos": "n",
           "ex": "The widow lives alone in a small house.",
+          "exEs": "La viuda vive sola en una casa pequeña.",
           "level": "B1"
         },
         {
@@ -3649,6 +3844,7 @@
           "es": "luna de miel",
           "pos": "n",
           "ex": "They spent their honeymoon on a tropical island.",
+          "exEs": "Pasaron su luna de miel en una isla tropical.",
           "level": "B1"
         },
         {
@@ -3657,14 +3853,16 @@
           "es": "padrino de boda",
           "pos": "n",
           "ex": "The best man gave a funny speech at the party.",
+          "exEs": "El padrino de boda dio un discurso gracioso en la fiesta.",
           "level": "B1"
         },
         {
           "id": "b1-vb-55:fiancé",
           "w": "fiancé",
-          "es": "prometido",
+          "es": "prometido/a",
           "pos": "n",
           "ex": "She introduced her fiancé to her grandparents.",
+          "exEs": "Ella le presentó su prometido a sus abuelos.",
           "level": "B1"
         },
         {
@@ -3673,6 +3871,7 @@
           "es": "jubilación",
           "pos": "n",
           "ex": "After his retirement, he started painting.",
+          "exEs": "Después de su jubilación, empezó a pintar.",
           "level": "B1"
         },
         {
@@ -3680,7 +3879,8 @@
           "w": "adoption",
           "es": "adopción",
           "pos": "n",
-          "ex": "The adoption made their family complete.",
+          "ex": "They had a big party to celebrate the adoption.",
+          "exEs": "Hicieron una gran fiesta para celebrar la adopción.",
           "level": "B1"
         },
         {
@@ -3689,14 +3889,16 @@
           "es": "embarazo",
           "pos": "n",
           "ex": "During her pregnancy, she walked every morning.",
+          "exEs": "Durante su embarazo, caminaba todas las mañanas.",
           "level": "B1"
         },
         {
           "id": "b1-vb-55:couple",
           "w": "couple",
-          "es": "pareja (dos personas)",
+          "es": "pareja (los dos), matrimonio",
           "pos": "n",
           "ex": "The young couple bought a small flat.",
+          "exEs": "La joven pareja compró un apartamento pequeño.",
           "level": "B1"
         }
       ],
@@ -3730,6 +3932,7 @@
           "es": "escultura",
           "pos": "n",
           "ex": "There is a huge sculpture in front of the museum.",
+          "exEs": "Hay una enorme escultura frente al museo.",
           "level": "B1"
         },
         {
@@ -3738,6 +3941,7 @@
           "es": "exposición",
           "pos": "n",
           "ex": "We went to an exhibition of modern photography.",
+          "exEs": "Fuimos a una exposición de fotografía moderna.",
           "level": "B1"
         },
         {
@@ -3746,6 +3950,7 @@
           "es": "obra maestra",
           "pos": "n",
           "ex": "Many people think this film is a masterpiece.",
+          "exEs": "Mucha gente piensa que esta película es una obra maestra.",
           "level": "B1"
         },
         {
@@ -3754,6 +3959,7 @@
           "es": "retrato",
           "pos": "n",
           "ex": "The portrait of the queen hangs in the main hall.",
+          "exEs": "El retrato de la reina cuelga en el salón principal.",
           "level": "B1"
         },
         {
@@ -3762,6 +3968,7 @@
           "es": "ensayo",
           "pos": "n",
           "ex": "The band has a rehearsal every Thursday evening.",
+          "exEs": "La banda tiene un ensayo todos los jueves por la tarde.",
           "level": "B1"
         },
         {
@@ -3770,14 +3977,16 @@
           "es": "novela",
           "pos": "n",
           "ex": "I'm reading a long novel about a family in Chile.",
+          "exEs": "Estoy leyendo una novela larga sobre una familia en Chile.",
           "level": "B1"
         },
         {
           "id": "b1-vb-56:author",
           "w": "author",
-          "es": "autor",
+          "es": "autor/a",
           "pos": "n",
           "ex": "The author signed copies of her new book.",
+          "exEs": "La autora firmó ejemplares de su nuevo libro.",
           "level": "B1"
         },
         {
@@ -3786,6 +3995,7 @@
           "es": "poema",
           "pos": "n",
           "ex": "We learned a short poem about the sea.",
+          "exEs": "Aprendimos un poema corto sobre el mar.",
           "level": "B1"
         },
         {
@@ -3794,6 +4004,7 @@
           "es": "melodía",
           "pos": "n",
           "ex": "The melody of that song is easy to remember.",
+          "exEs": "La melodía de esa canción es fácil de recordar.",
           "level": "B1"
         },
         {
@@ -3802,14 +4013,16 @@
           "es": "orquesta",
           "pos": "n",
           "ex": "The orchestra played a piece by Mozart.",
+          "exEs": "La orquesta tocó una pieza de Mozart.",
           "level": "B1"
         },
         {
           "id": "b1-vb-56:composer",
           "w": "composer",
-          "es": "compositor",
+          "es": "compositor/a",
           "pos": "n",
           "ex": "The composer wrote the music for three films.",
+          "exEs": "El compositor escribió la música de tres películas.",
           "level": "B1"
         },
         {
@@ -3818,6 +4031,7 @@
           "es": "banda sonora",
           "pos": "n",
           "ex": "The soundtrack of the film is fantastic.",
+          "exEs": "La banda sonora de la película es fantástica.",
           "level": "B1"
         },
         {
@@ -3826,22 +4040,25 @@
           "es": "tráiler",
           "pos": "n",
           "ex": "I watched the trailer, and now I want to see the film.",
+          "exEs": "Vi el tráiler y ahora quiero ver la película.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-56:screenplay",
-          "w": "screenplay",
-          "es": "guion de cine",
+          "id": "b1-vb-56:audition",
+          "w": "audition",
+          "es": "audición, prueba (de actuación o canto)",
           "pos": "n",
-          "ex": "She wrote the screenplay in just three weeks.",
+          "ex": "She was nervous before her audition for the school play.",
+          "exEs": "Estaba nerviosa antes de su audición para la obra del colegio.",
           "level": "B1"
         },
         {
           "id": "b1-vb-56:thriller",
           "w": "thriller",
-          "es": "película o novela de suspense",
+          "es": "película o novela de suspenso",
           "pos": "n",
           "ex": "This thriller kept me awake until midnight.",
+          "exEs": "Este thriller me mantuvo despierto hasta la medianoche.",
           "level": "B1"
         },
         {
@@ -3850,14 +4067,16 @@
           "es": "secuela",
           "pos": "n",
           "ex": "The sequel is not as good as the first film.",
+          "exEs": "La secuela no es tan buena como la primera película.",
           "level": "B1"
         },
         {
           "id": "b1-vb-56:applause",
           "w": "applause",
-          "es": "aplauso",
+          "es": "aplausos",
           "pos": "n",
           "ex": "The singer left the stage to loud applause.",
+          "exEs": "La cantante dejó el escenario entre fuertes aplausos.",
           "level": "B1"
         },
         {
@@ -3866,6 +4085,7 @@
           "es": "efectos especiales",
           "pos": "n",
           "ex": "The special effects in this film look very real.",
+          "exEs": "Los efectos especiales de esta película se ven muy reales.",
           "level": "B1"
         },
         {
@@ -3874,14 +4094,16 @@
           "es": "monólogo cómico",
           "pos": "n",
           "ex": "We laughed a lot at the stand-up comedy show.",
+          "exEs": "Nos reímos mucho en el espectáculo de monólogos cómicos.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-56:playwright",
-          "w": "playwright",
-          "es": "dramaturgo",
+          "id": "b1-vb-56:box office",
+          "w": "box office",
+          "es": "taquilla",
           "pos": "n",
-          "ex": "The playwright watched the first night from the back row.",
+          "ex": "The film was a big hit at the box office.",
+          "exEs": "La película fue un gran éxito de taquilla.",
           "level": "B1"
         },
         {
@@ -3890,6 +4112,7 @@
           "es": "coro",
           "pos": "n",
           "ex": "She sings in the school choir.",
+          "exEs": "Ella canta en el coro del colegio.",
           "level": "B1"
         },
         {
@@ -3898,14 +4121,16 @@
           "es": "ilustración",
           "pos": "n",
           "ex": "Every page of the book has a beautiful illustration.",
+          "exEs": "Cada página del libro tiene una hermosa ilustración.",
           "level": "B1"
         },
         {
           "id": "b1-vb-56:backstage",
           "w": "backstage",
           "es": "entre bastidores",
-          "pos": "n",
+          "pos": "adv",
           "ex": "The actors waited backstage before the show.",
+          "exEs": "Los actores esperaron entre bastidores antes del espectáculo.",
           "level": "B1"
         },
         {
@@ -3914,6 +4139,7 @@
           "es": "pincel",
           "pos": "n",
           "ex": "He cleaned the paintbrush with water.",
+          "exEs": "Él limpió el pincel con agua.",
           "level": "B1"
         }
       ],
@@ -3947,38 +4173,43 @@
           "es": "propietario (que alquila)",
           "pos": "n",
           "ex": "The landlord fixed the broken window yesterday.",
+          "exEs": "El propietario arregló la ventana rota ayer.",
           "level": "B1"
         },
         {
           "id": "b1-vb-57:tenant",
           "w": "tenant",
-          "es": "inquilino",
+          "es": "inquilino/a",
           "pos": "n",
           "ex": "The new tenant moves in on Saturday.",
+          "exEs": "El nuevo inquilino se muda el sábado.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-57:lease",
-          "w": "lease",
-          "es": "contrato de alquiler",
+          "id": "b1-vb-57:garden shed",
+          "w": "garden shed",
+          "es": "cobertizo (del jardín)",
           "pos": "n",
-          "ex": "We signed a one-year lease for the flat.",
+          "ex": "We keep our bikes in the garden shed.",
+          "exEs": "Guardamos las bicis en el cobertizo del jardín.",
           "level": "B1"
         },
         {
-          "id": "b1-vb-57:apartment",
-          "w": "apartment",
-          "es": "apartamento",
+          "id": "b1-vb-57:spare room",
+          "w": "spare room",
+          "es": "cuarto de huéspedes",
           "pos": "n",
-          "ex": "They live in a small apartment near the park.",
+          "ex": "You can sleep in our spare room this weekend.",
+          "exEs": "Puedes dormir en nuestro cuarto de huéspedes este fin de semana.",
           "level": "B1"
         },
         {
           "id": "b1-vb-57:estate agent",
           "w": "estate agent",
-          "es": "agente inmobiliario",
+          "es": "agente inmobiliario/a",
           "pos": "n",
           "ex": "The estate agent showed us three houses today.",
+          "exEs": "El agente inmobiliario nos mostró tres casas hoy.",
           "level": "B1"
         },
         {
@@ -3987,6 +4218,7 @@
           "es": "propiedad, inmueble",
           "pos": "n",
           "ex": "Property is very expensive in the city centre.",
+          "exEs": "Las propiedades son muy caras en el centro de la ciudad.",
           "level": "B1"
         },
         {
@@ -3995,6 +4227,7 @@
           "es": "desván, ático",
           "pos": "n",
           "ex": "Old boxes and toys are in the attic.",
+          "exEs": "Hay cajas y juguetes viejos en el desván.",
           "level": "B1"
         },
         {
@@ -4003,6 +4236,7 @@
           "es": "sótano",
           "pos": "n",
           "ex": "The washing machine is in the basement.",
+          "exEs": "La lavadora está en el sótano.",
           "level": "B1"
         },
         {
@@ -4011,14 +4245,16 @@
           "es": "chimenea",
           "pos": "n",
           "ex": "Smoke was coming out of the chimney.",
+          "exEs": "Salía humo de la chimenea.",
           "level": "B1"
         },
         {
           "id": "b1-vb-57:fence",
           "w": "fence",
-          "es": "valla",
+          "es": "cerca, valla",
           "pos": "n",
           "ex": "They built a wooden fence around the garden.",
+          "exEs": "Construyeron una cerca de madera alrededor del jardín.",
           "level": "B1"
         },
         {
@@ -4026,15 +4262,17 @@
           "w": "lawn",
           "es": "césped",
           "pos": "n",
-          "ex": "My dad cuts the lawn every Saturday.",
+          "ex": "My dad mows the lawn every Saturday.",
+          "exEs": "Mi papá corta el césped todos los sábados.",
           "level": "B1"
         },
         {
           "id": "b1-vb-57:driveway",
           "w": "driveway",
-          "es": "entrada para coches",
+          "es": "entrada para autos",
           "pos": "n",
           "ex": "Her car is parked in the driveway.",
+          "exEs": "Su carro está estacionado en la entrada para autos.",
           "level": "B1"
         },
         {
@@ -4043,6 +4281,7 @@
           "es": "planta baja",
           "pos": "n",
           "ex": "The kitchen is on the ground floor.",
+          "exEs": "La cocina está en la planta baja.",
           "level": "B1"
         },
         {
@@ -4051,6 +4290,7 @@
           "es": "calefacción central",
           "pos": "n",
           "ex": "The central heating comes on at six o'clock.",
+          "exEs": "La calefacción central se enciende a las seis en punto.",
           "level": "B1"
         },
         {
@@ -4059,6 +4299,7 @@
           "es": "aire acondicionado",
           "pos": "n",
           "ex": "The flat has air conditioning in every room.",
+          "exEs": "El apartamento tiene aire acondicionado en todas las habitaciones.",
           "level": "B1"
         },
         {
@@ -4067,6 +4308,7 @@
           "es": "techo",
           "pos": "n",
           "ex": "There is a big crack in the ceiling.",
+          "exEs": "Hay una gran grieta en el techo.",
           "level": "B1"
         },
         {
@@ -4075,6 +4317,7 @@
           "es": "escalera",
           "pos": "n",
           "ex": "The old house has a beautiful wooden staircase.",
+          "exEs": "La casa antigua tiene una hermosa escalera de madera.",
           "level": "B1"
         },
         {
@@ -4083,6 +4326,7 @@
           "es": "azotea",
           "pos": "n",
           "ex": "We watched the fireworks from the rooftop.",
+          "exEs": "Vimos los fuegos artificiales desde la azotea.",
           "level": "B1"
         },
         {
@@ -4091,6 +4335,7 @@
           "es": "pasillo, vestíbulo",
           "pos": "n",
           "ex": "Leave your shoes in the hallway, please.",
+          "exEs": "Deja tus zapatos en el pasillo, por favor.",
           "level": "B1"
         },
         {
@@ -4099,6 +4344,7 @@
           "es": "buzón",
           "pos": "n",
           "ex": "The postman put the letter in the letterbox.",
+          "exEs": "El cartero puso la carta en el buzón.",
           "level": "B1"
         }
       ],

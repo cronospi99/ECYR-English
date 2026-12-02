@@ -31,6 +31,32 @@ for (const level of ['A1', 'B1', 'C1']) for (let seed = 1; seed <= 40; seed++) {
   ok(w.items.length === p.crowd.length && visibleFraction(w, 0) >= 0.8, `layout ${level} ${seed}: target visible ${visibleFraction(w, 0).toFixed(2)}`);
 }
 ok(maxKb < 7, `SVG max ${maxKb.toFixed(1)} KB`);
+// modo equipos (QR): rondas = semillas; mismo mundo en host y móviles; puntuación y validación
+{
+  const core = await jiti.import(path.join(ROOT, 'src/features/teamplay/core.ts'));
+  const tm = await jiti.import(path.join(ROOT, 'src/features/findthem/team.ts'));
+  ok(core.speedPoints(0, 90000) === 1000 && core.speedPoints(90000, 90000) === 100 && core.speedPoints(45000, 90000) === 550, 'speedPoints');
+  {
+    const r = core.scoreRound('speed', [{ peer: 'a', ok: true, ms: 9000 }, { peer: 'b', ok: false, ms: 1000 }, { peer: 'c', ok: true, ms: 3000 }, { peer: 'a', ok: false, ms: 9500 }], 60000);
+    const by = Object.fromEntries(r.map((x) => [x.peer, x]));
+    ok(by.b.pts === 0 && by.c.pts === 955 && by.a.pts === 865 && by.c.rank === 1 && by.a.rank === 2 && by.b.rank === 0, `scoreRound speed ${JSON.stringify(by)}`);
+  }
+  ok(tm.judgeFt({}, { id: 0 }) && !tm.judgeFt({}, { id: 7 }), 'judgeFt');
+  ok(tm.parseFtAns({ id: 3 }).id === 3 && tm.parseFtAns({ id: -1 }) === null && tm.parseFtAns({ id: 1.5 }) === null && tm.parseFtAns({ id: '0' }) === null && tm.parseFtAns(null) === null, 'parseFtAns');
+  for (const level of LEVELS) {
+    const plan = tm.planFt({ scene: 'random', level, rounds: 5 }, 12345);
+    ok(plan.length === 5 && new Set(plan.map((q) => q.seed)).size === 5, `${level}: plan`);
+    ok(tm.planFt({ scene: 'random', level, rounds: 5 }, 12345).every((q, i) => q.seed === plan[i].seed && q.text === plan[i].text && q.scene === plan[i].scene), `${level}: plan deterministic`);
+    for (const q of plan) {
+      const p = makePuzzle(q.seed, q.level, q.diff), p2 = makePuzzle(q.seed, q.level, q.diff);
+      ok(countMatches(p) === 1 && p.text === q.text, `${level} ${q.seed}: text/unique`);
+      const w1 = layoutCrowd(p.crowd, q.seed), w2 = layoutCrowd(p2.crowd, q.seed);
+      ok(JSON.stringify(w1.items.map((i) => [i.id, i.x, i.y, i.band])) === JSON.stringify(w2.items.map((i) => [i.id, i.x, i.y, i.band])), `${level} ${q.seed}: same crowd on every phone`);
+      ok(w1.items.find((i) => i.id === 0).isTarget && tm.ftLimit(q) >= 60000, `${level} ${q.seed}: target / limit`);
+    }
+  }
+  ok(tm.planFt({ scene: 'beach', level: 'B1', rounds: 3 }, 1).every((q) => q.scene === 'beach'), 'fixed scene');
+}
 for (const [l, s] of Object.entries(samples)) console.log(l, s.join('\n   '));
 console.log(`max SVG ${maxKb.toFixed(1)} KB`);
 console.log(`${pass} passed, ${fail} failed`);

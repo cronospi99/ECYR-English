@@ -1,0 +1,455 @@
+{
+  "id": "diwali-2026-b2",
+  "version": 1,
+  "level": "B2",
+  "lang": ["en", "fr"],
+  "theme": "diwali",
+  "title": {
+    "en": "Diwali Treasure & Clue Hunt",
+    "fr": "Chasse au trésor et énigmes de Diwali"
+  },
+  "subtitle": {
+    "en": "Find the code words, solve the clues and riddles, and light up the treasure map as a team.",
+    "fr": "Trouvez les mots secrets, résolvez les indices et les énigmes, et illuminez la carte au trésor en équipe."
+  },
+  "scoring": { "correct": 100, "hintCost": 30, "minPerCard": 40 },
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "code": "SPARK",
+      "title": { "en": "Lights and colors", "fr": "Lumières et couleurs" },
+      "blurb": { "en": "Name three bright symbols of Diwali.", "fr": "Nommez trois symboles colorés de Diwali." },
+      "icon": "fireworks",
+      "passage": {
+        "en": "On the night of Diwali, homes, streets and skies are transformed by light and color. Some of these traditions are centuries old, while others are being reconsidered today. Three of them are hidden in the clues below.",
+        "fr": "La nuit de Diwali, les maisons, les rues et le ciel sont transformés par la lumière et la couleur. Certaines de ces traditions sont vieilles de plusieurs siècles, tandis que d'autres sont aujourd'hui remises en question. Trois d'entre elles se cachent dans les indices ci-dessous."
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "label": { "en": "Card 1 — Clue", "fr": "Carte 1 — Indice" },
+          "shortLabel": { "en": "Card 1", "fr": "Carte 1" },
+          "kind": "clue",
+          "prompt": {
+            "en": "These are launched into the sky after dark and are admired for their colors and noise. In some places their use is being reduced because of noise and air pollution. What are they?",
+            "fr": "On les lance dans le ciel après la tombée de la nuit et on les admire pour leurs couleurs et leur bruit. À certains endroits, leur usage est réduit à cause du bruit et de la pollution de l'air. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Fireworks", "fr": "Feux d'artifice" },
+          "accept": ["\\bfire ?works?\\b", "\\bfeux? ?d ?artifices?\\b", "\\bfire ?crackers?\\b"],
+          "fuzzy": ["fireworks", "artifice"],
+          "nudge": ["fuegos artificiales|cohetes|polvora"],
+          "hint": {
+            "en": "They are set off at night, and some families now choose quieter ways to celebrate instead.",
+            "fr": "On les tire la nuit, et certaines familles choisissent aujourd'hui des façons plus calmes de célébrer."
+          },
+          "funFact": {
+            "en": "Many communities now encourage lamps and rangoli instead of loud fireworks, to protect people, pets and air quality.",
+            "fr": "De nombreuses communautés encouragent désormais les lampes et les rangoli plutôt que les feux d'artifice bruyants, pour protéger les personnes, les animaux et la qualité de l'air."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c2",
+          "label": { "en": "Card 2 — Clue", "fr": "Carte 2 — Indice" },
+          "shortLabel": { "en": "Card 2", "fr": "Carte 2" },
+          "kind": "clue",
+          "prompt": {
+            "en": "This art form is made on the ground at entrances, using colored powder, rice flour or flower petals. It is meant to welcome guests and is believed to attract good fortune. What is it called?",
+            "fr": "Cet art est réalisé sur le sol, aux entrées, avec de la poudre colorée, de la farine de riz ou des pétales de fleurs. Il est censé accueillir les invités et l'on pense qu'il attire la bonne fortune. Comment s'appelle-t-il ?"
+          },
+          "answer": { "en": "Rangoli", "fr": "Rangoli" },
+          "accept": ["\\brangolis?\\b"],
+          "fuzzy": ["rangoli"],
+          "nudge": [],
+          "hint": {
+            "en": "It is created on the floor at the threshold, so you look down at it; it is never hung on a wall.",
+            "fr": "Il est créé sur le sol, au seuil : on le regarde en baissant les yeux, on ne l'accroche jamais au mur."
+          },
+          "funFact": {
+            "en": "Rangoli is often made fresh each day during the festival, and in many homes the designs are passed down from mothers and grandmothers.",
+            "fr": "Le rangoli est souvent refait chaque jour pendant la fête, et dans beaucoup de foyers les motifs se transmettent de mère en fille et de grand-mère en petite-fille."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c3",
+          "label": { "en": "Card 3 — Clue", "fr": "Carte 3 — Indice" },
+          "shortLabel": { "en": "Card 3", "fr": "Carte 3" },
+          "kind": "clue",
+          "prompt": {
+            "en": "Traditionally made from baked clay, this small lamp is filled with oil or ghee and lit at dusk. It is placed along windowsills, doorways and paths, and its cotton wick is replaced whenever it burns down. What is it?",
+            "fr": "Traditionnellement fabriquée en terre cuite, cette petite lampe est remplie d'huile ou de ghee et allumée au crépuscule. On la place sur les rebords de fenêtres, aux portes et le long des chemins, et sa mèche en coton est remplacée quand elle est consumée. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Diya", "fr": "Lampe à huile" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b", "\\bdee?pa(m)?s?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "It is the most traditional kind of lamp: clay, oil and a wick.",
+            "fr": "C'est la sorte de lampe la plus traditionnelle : terre cuite, huile et mèche."
+          },
+          "funFact": {
+            "en": "Diyas are lit in rows along windows, doors and paths, and the festival's own name is linked to them.",
+            "fr": "Les diyas sont allumées en rangées le long des fenêtres, des portes et des chemins, et le nom même de la fête leur est lié."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "code": "LOTUS",
+      "title": { "en": "Rama's return", "fr": "Le retour de Rama" },
+      "blurb": {
+        "en": "Follow Rama's story back to Ayodhya on a dark night.",
+        "fr": "Suivez l'histoire du retour de Rama à Ayodhya par une nuit sombre."
+      },
+      "icon": "rama",
+      "passage": {
+        "en": "According to the Ramayana, Rama was exiled for fourteen years, and during this time his wife Sita was abducted by the demon king Ravana. After Ravana had been defeated, Rama, Sita and Lakshmana were welcomed back to Ayodhya. Because the night was moonless, thousands of clay lamps are said to have been lit by the citizens to guide them home. This return is remembered by many Hindus as the origin of Diwali, although other regions link the festival to different stories, such as Krishna's victory over the demon Narakasura. For many people, the lamps stand for hope and for knowledge overcoming ignorance.",
+        "fr": "Selon le Ramayana, Rama a été exilé pendant quatorze ans, et pendant ce temps sa femme Sita a été enlevée par le roi-démon Ravana. Après la défaite de Ravana, Rama, Sita et Lakshmana ont été accueillis à leur retour à Ayodhya. Comme la nuit était sans lune, des milliers de lampes en terre cuite auraient été allumées par les habitants pour les guider jusqu'à chez eux. Beaucoup d'hindous se souviennent de ce retour comme de l'origine de Diwali, même si d'autres régions relient la fête à d'autres histoires, comme la victoire de Krishna sur le démon Narakasura. Pour beaucoup de gens, les lampes représentent l'espoir et la connaissance qui l'emporte sur l'ignorance."
+      },
+      "cards": [
+        {
+          "id": "c8",
+          "label": { "en": "Extra card — Lighting the Path", "fr": "Carte supplémentaire — Éclairer le chemin" },
+          "shortLabel": { "en": "Bonus card", "fr": "Carte bonus" },
+          "kind": "question",
+          "prompt": {
+            "en": "According to the passage, how was the city of Ayodhya prepared for Rama's return on that moonless night?",
+            "fr": "Selon le texte, comment la ville d'Ayodhya a-t-elle été préparée pour le retour de Rama cette nuit sans lune ?"
+          },
+          "answer": {
+            "en": "Thousands of clay lamps (diyas) were lit.",
+            "fr": "Des milliers de lampes en terre cuite (diyas) ont été allumées."
+          },
+          "accept": [
+            "\\b(diyas?|lamps?|lampes?|lumieres?|lights|candles?|bougies?)\\b",
+            "\\b(lit|light|lighted|illuminated|illuminate)\\b.{0,30}\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b",
+            "\\b(allume\\w*|illumine\\w*|eclaire\\w*)\\b.{0,30}\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b",
+            "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
+            "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
+          ],
+          "reject": [
+            "\\b(didn t|didnt|did not|never|not) (light|lit|line|lined|illuminat\\w*)\\b",
+            "\\b(n ont pas|n ont jamais|ne l ont pas) (allum|eclair|illumin|bord)\\w*"
+          ],
+          "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
+          "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
+          "hint": {
+            "en": "Find the passive sentence that begins with \"Because the night was moonless\".",
+            "fr": "Cherchez la phrase au passif qui commence par « Comme la nuit était sans lune »."
+          },
+          "funFact": {
+            "en": "Lord Rama returned to Ayodhya after defeating the demon king Ravana and completing 14 years of exile. The citizens welcomed him by lighting thousands of clay lamps (diyas).",
+            "fr": "Le seigneur Rama est retourné à Ayodhya après avoir vaincu le roi-démon Ravana et accompli 14 ans d'exil. Les habitants l'ont accueilli en allumant des milliers de lampes en terre cuite (diyas)."
+          },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": true
+        },
+        {
+          "id": "c4",
+          "label": { "en": "Card 4 — The Symbol of Good over Evil", "fr": "Carte 4 — Le symbole du bien sur le mal" },
+          "shortLabel": { "en": "Card 4", "fr": "Carte 4" },
+          "kind": "mc",
+          "prompt": {
+            "en": "Which opinion is best justified by the story of Rama's return?",
+            "fr": "Quelle opinion est la mieux justifiée par l'histoire du retour de Rama ?"
+          },
+          "options": [
+            "The lamps had only a practical purpose: to help the travelers see the road.",
+            "Lighting lamps expresses joy and hope, because the story is about good triumphing over evil.",
+            "The story is mainly about winning a war, because the soldiers of Ayodhya are the heroes.",
+            "The story is mostly a warning about traveling at night without a moon."
+          ],
+          "correct": 1,
+          "hint": {
+            "en": "Ask yourself what Rama's victory over Ravana is supposed to symbolize.",
+            "fr": "Demandez-vous ce que la victoire de Rama sur Ravana est censée symboliser."
+          },
+          "funFact": {
+            "en": "It symbolizes the victory of light over darkness and good over evil.",
+            "fr": "Il symbolise la victoire de la lumière sur les ténèbres et du bien sur le mal."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c9",
+          "label": { "en": "Riddle — What am I?", "fr": "Énigme — Qui suis-je ?" },
+          "shortLabel": { "en": "Riddle 1", "fr": "Énigme 1" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I was lit in my thousands so that a returning prince could be guided home. No bigger than a palm, I made a whole city bright. What am I?",
+            "fr": "On m'a allumée par milliers pour guider un prince jusqu'à chez lui. Pas plus grande qu'une paume, j'ai éclairé toute une ville. Qui suis-je ?"
+          },
+          "answer": { "en": "Diya", "fr": "Diya" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b", "\\bdee?pa(m)?s?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "I am made of clay and I burn oil.",
+            "fr": "Je suis en terre cuite et je brûle de l'huile."
+          },
+          "funFact": {
+            "en": "The people of Ayodhya lit so many diyas that the dark night became bright.",
+            "fr": "Les habitants d'Ayodhya ont allumé tant de diyas que la nuit sombre est devenue lumineuse."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "code": "GLOW",
+      "title": { "en": "Festival facts", "fr": "Tout sur Diwali" },
+      "blurb": {
+        "en": "Discover what Diwali means, how long the festival lasts and who the goddess of wealth is.",
+        "fr": "Découvrez ce que veut dire Diwali, combien de temps dure la fête et qui est la déesse de la richesse."
+      },
+      "icon": "lakshmi",
+      "passage": {
+        "en": "The word Diwali is a shortened form of Deepavali, a Sanskrit compound meaning a row of lights (deepa = lamp, avali = row). The festival is traditionally celebrated over five days. The third day, the darkest night of the lunar month, is dedicated to Lakshmi, the goddess of wealth and prosperity, who is believed to visit homes that are clean and well lit. Because of this belief, houses are cleaned, doors are left open and lamps are lit.",
+        "fr": "Le mot Diwali est une forme abrégée de Deepavali, un composé sanskrit qui signifie une rangée de lumières (deepa = lampe, avali = rangée). La fête est traditionnellement célébrée pendant cinq jours. Le troisième jour, la nuit la plus sombre du mois lunaire, est consacré à Lakshmi, la déesse de la richesse et de la prospérité, dont on croit qu'elle rend visite aux maisons propres et bien éclairées. À cause de cette croyance, on nettoie les maisons, on laisse les portes ouvertes et on allume des lampes."
+      },
+      "cards": [
+        {
+          "id": "c5",
+          "label": { "en": "Card 5 — \"Diwali\" / \"Deepavali\"", "fr": "Carte 5 — « Diwali » / « Deepavali »" },
+          "shortLabel": { "en": "Card 5", "fr": "Carte 5" },
+          "kind": "mc",
+          "prompt": {
+            "en": "What does Deepavali literally mean?",
+            "fr": "Que signifie littéralement Deepavali ?"
+          },
+          "options": [
+            "A festival of the new moon",
+            "A night of prayers",
+            "The victory of the gods",
+            "A row of lights"
+          ],
+          "correct": 3,
+          "hint": {
+            "en": "Combine the two Sanskrit parts given in brackets in the text.",
+            "fr": "Combinez les deux parties sanskrites données entre parenthèses dans le texte."
+          },
+          "funFact": {
+            "en": "Diwali comes from the Sanskrit word Deepavali (deepa = lamp, avali = row).",
+            "fr": "Diwali vient du mot sanskrit Deepavali (deepa = lampe, avali = rangée)."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c6",
+          "label": { "en": "Card 6 — Festival Duration & Calendar", "fr": "Carte 6 — Durée et calendrier du festival" },
+          "shortLabel": { "en": "Card 6", "fr": "Carte 6" },
+          "kind": "question",
+          "prompt": {
+            "en": "Over how many days is the festival traditionally celebrated?",
+            "fr": "Sur combien de jours la fête est-elle traditionnellement célébrée ?"
+          },
+          "answer": { "en": "5 days", "fr": "5 jours" },
+          "accept": ["(?<!\\d)5(?!\\d)", "\\bfive\\b", "\\bcinq\\b"],
+          "reject": [
+            "(?<!\\d)([0-46-9]|[1-9]\\d+)(?!\\d)",
+            "\\b(weeks?|months?|years?|hours?|minutes?|semaines?|mois|ans|annees?|heures?|semanas?|meses|anos|horas?)\\b",
+            "\\b(zero|one|two|three|four|six|seven|eight|nine|ten|deux|trois|quatre|sept|huit|neuf|dix|dos|tres|cuatro|seis|siete|ocho|nueve|diez)\\b"
+          ],
+          "fuzzy": ["five", "cinq"],
+          "nudge": ["cinco"],
+          "hint": {
+            "en": "Look at the second sentence of the passage.",
+            "fr": "Regardez la deuxième phrase du texte."
+          },
+          "funFact": {
+            "en": "Traditional Diwali celebrations last for five days.",
+            "fr": "Diwali est une célébration de cinq jours."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c7",
+          "label": { "en": "Card 7 — The Deity of Wealth (Lakshmi)", "fr": "Carte 7 — La déesse de la richesse" },
+          "shortLabel": { "en": "Card 7", "fr": "Carte 7" },
+          "kind": "mc",
+          "prompt": {
+            "en": "Who is believed to visit clean, well-lit homes on the third night of Diwali?",
+            "fr": "Qui est censée rendre visite aux maisons propres et bien éclairées la troisième nuit de Diwali ?"
+          },
+          "options": [
+            "Saraswati, goddess of learning",
+            "Ganga, goddess of the sacred river",
+            "Lakshmi, goddess of wealth and prosperity",
+            "Durga, a warrior goddess"
+          ],
+          "correct": 2,
+          "hint": {
+            "en": "She is linked to wealth and prosperity.",
+            "fr": "Elle est liée à la richesse et à la prospérité."
+          },
+          "funFact": {
+            "en": "On the main day (Lakshmi Puja), families light lamps and open their doors to invite her blessings for the coming year.",
+            "fr": "Le jour principal (Lakshmi Puja), les familles allument des lampes et ouvrent leurs portes pour inviter ses bénédictions pour l'année à venir."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "code": "MANGO",
+      "title": { "en": "Indian sweets", "fr": "Douceurs indiennes" },
+      "blurb": {
+        "en": "Solve the sweet riddles and name the Indian sweets.",
+        "fr": "Résolvez les énigmes gourmandes et nommez les douceurs indiennes."
+      },
+      "icon": "sweets",
+      "passage": {
+        "en": "Sweets are exchanged between neighbors, colleagues and relatives throughout the festival. Many are prepared at home from recipes that have been handed down for generations, while others are bought in boxes from specialist shops. Four of them are described in the riddles below.",
+        "fr": "Pendant toute la fête, on échange des friandises entre voisins, collègues et parents. Beaucoup sont préparées à la maison selon des recettes transmises depuis des générations, d'autres sont achetées en boîtes dans des boutiques spécialisées. Quatre d'entre elles sont décrites dans les énigmes ci-dessous."
+      },
+      "cards": [
+        {
+          "id": "c10",
+          "label": { "en": "Sweet riddle 1", "fr": "Énigme sucrée 1" },
+          "shortLabel": { "en": "Riddle 2", "fr": "Énigme 2" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "Made from milk solids and flour, I am deep-fried until golden brown and then soaked in a cardamom-flavored syrup. I am often served warm. What am I?",
+            "fr": "Faite à partir de lait réduit et de farine, je suis frite jusqu'à être dorée, puis trempée dans un sirop parfumé à la cardamome. On me sert souvent chaude. Qui suis-je ?"
+          },
+          "answer": { "en": "Gulab jamun", "fr": "Gulab jamun" },
+          "accept": ["\\bgulaa?b\\b", "\\bgulaa?b ?jam(u|oo|o|a|i)ns?\\b"],
+          "fuzzy": ["gulab"],
+          "nudge": [],
+          "hint": {
+            "en": "Its name starts with G, and it is soaked in syrup.",
+            "fr": "Son nom commence par G et elle est trempée dans du sirop."
+          },
+          "funFact": {
+            "en": "Indian sweets are a big part of Diwali: they are shared with friends and neighbors.",
+            "fr": "Les friandises indiennes sont très importantes à Diwali : on les partage avec ses amis et ses voisins."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c11",
+          "label": { "en": "Sweet riddle 2", "fr": "Énigme sucrée 2" },
+          "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am made by deep-frying batter in a spiral shape, after which I am dipped in saffron-colored syrup. I am crisp on the outside and full of syrup inside. What am I?",
+            "fr": "On me fait en faisant frire de la pâte en forme de spirale, puis on me plonge dans un sirop couleur safran. Je suis croustillante à l'extérieur et pleine de sirop à l'intérieur. Qui suis-je ?"
+          },
+          "answer": { "en": "Jalebi", "fr": "Jalebi" },
+          "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],
+          "fuzzy": ["jalebi"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with J.", "fr": "Son nom commence par J." },
+          "funFact": {
+            "en": "Jalebi is made by frying a spiral of batter and putting it in sweet syrup.",
+            "fr": "La jalebi se fait en faisant frire une spirale de pâte puis en la plongeant dans du sirop sucré."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c12",
+          "label": { "en": "Sweet riddle 3", "fr": "Énigme sucrée 3" },
+          "shortLabel": { "en": "Riddle 4", "fr": "Énigme 4" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am rolled by hand into a ball from gram flour, ghee and sugar. Unlike my syrupy cousins, I am not soaked in anything. I am often given as a gift when good news is shared. What am I?",
+            "fr": "On me roule à la main en boule avec de la farine de pois chiche, du ghee et du sucre. Contrairement à mes cousines au sirop, je ne suis trempée dans rien. On m'offre souvent quand on partage une bonne nouvelle. Qui suis-je ?"
+          },
+          "answer": { "en": "Ladoo", "fr": "Ladoo" },
+          "accept": ["\\bla+d{1,2}(oo|u)s?\\b"],
+          "fuzzy": ["ladoo", "laddu"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with L.", "fr": "Son nom commence par L." },
+          "funFact": {
+            "en": "Ladoos are often shared with family and friends when there is something to celebrate.",
+            "fr": "Les ladoos sont souvent partagés en famille et entre amis quand il y a quelque chose à fêter."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c13",
+          "label": { "en": "Sweet riddle 4", "fr": "Énigme sucrée 4" },
+          "shortLabel": { "en": "Riddle 5", "fr": "Énigme 5" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am made from cashew paste and sugar, rolled thin and cut into diamonds. I am sometimes decorated with edible silver leaf. I am a kind of Indian fudge. What am I?",
+            "fr": "Je suis faite de pâte de noix de cajou et de sucre, étalée finement et coupée en losanges. Je suis parfois décorée d'une feuille d'argent comestible. Je suis une sorte de confiserie indienne proche du fudge. Qui suis-je ?"
+          },
+          "answer": { "en": "Kaju katli (barfi)", "fr": "Kaju katli (barfi)" },
+          "accept": ["\\bkaju ?kat+li\\b", "\\bkatli\\b", "\\b(barfi|burfi|barfee)\\b"],
+          "fuzzy": ["barfi", "katli", "kaju"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with K.", "fr": "Son nom commence par K." },
+          "funFact": {
+            "en": "Barfi is a family of sweets; kaju katli is one of the most famous, made with cashew nuts.",
+            "fr": "Le barfi est une famille de friandises ; le kaju katli est l'une des plus célèbres, faite avec des noix de cajou."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    }
+  ],
+  "supportLinks": [
+    {
+      "label": {
+        "en": "National Geographic: Diwali, the Hindu festival of lights and sweets (photos)",
+        "fr": "National Geographic : Diwali, la fête hindoue des lumières et des douceurs (photos)"
+      },
+      "url": "https://www.nationalgeographic.com/culture/article/diwali-the-hindu-festival-of-lights-and-sweets-in-pictures",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "National Geographic: Diwali history and customs",
+        "fr": "National Geographic : histoire et coutumes de Diwali"
+      },
+      "url": "https://www.nationalgeographic.com/history/article/diwali-history-customs-indian-festival-of-lights",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "Diwali Treasure Hunt: printable card template (Google Docs)",
+        "fr": "Chasse au trésor de Diwali : modèle de cartes imprimables (Google Docs)"
+      },
+      "url": "https://docs.google.com/document/d/1C1pDFvwYcXjHj2X5c1k_KvMXd8p2DdDYfByKB5gTS-o/edit",
+      "kind": "doc",
+      "teacherOnly": true
+    }
+  ],
+  "pending": [
+    "Versión B2: mismos 4 checkpoints, code words (SPARK, LOTUS, GLOW, MANGO) y soluciones que la versión A2; voz pasiva, opinión justificada y vocabulario cultural más preciso. Las tarjetas c4, c5 y c7 son de opción múltiple (opciones solo en inglés).",
+    "Las respuestas en español no puntúan: se muestra un aviso para escribir en EN/FR."
+  ]
+}

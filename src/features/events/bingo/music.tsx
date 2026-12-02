@@ -4,7 +4,10 @@ import type { BTheme } from '@/lib/eventBingo/types';
 import { duckSoundtrack, isPlaying, isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack } from '../soundtracks';
 
 /** Starts the pack's soundtrack (the API waits for the first gesture by itself) and stops it on unmount. */
-export function useBingoMusic(theme: BTheme) {
+/** The medical theme has no soundtrack of its own yet: it borrows the light one. */
+const trackOf = (t: BTheme) => (t === 'medical' ? 'cellphone-case' : t);
+export function useBingoMusic(bt: BTheme) {
+  const theme = trackOf(bt);
   const [, force] = useState(0);
   const refresh = useCallback(() => force((n) => n + 1), []);
   useEffect(() => {

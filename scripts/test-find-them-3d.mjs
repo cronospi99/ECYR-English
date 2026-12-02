@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+/**
+ * "Find Them!" 3D — prueba en navegador (Playwright + Chromium preinstalado, SwiftShader).
+ *   node scripts/test-find-them-3d.mjs            (arranca Vite y el relay local si hace falta)
+ *   FT_URL=http://localhost:5317 node scripts/test-find-them-3d.mjs   (usa un servidor ya arrancado)
+ *   FT_SWEEP=300  FT_SKIP_TIMING=1
+ *
+ * Comprueba: 0 errores de consola; galería y Guess Who con sprites; barrido de ≥ 300 combinaciones
+ * de rasgos sin excepciones ni sprites vacíos; tiempos 30/60/100 sprites (referencia relativa: en
+ * SwiftShader la GPU es la CPU); modos who / describe / guess; toque, zoom y arrastre; modo por
+ * equipos (móvil real contra un anfitrión simulado por el relay local); y que el renderer se libera
+ * al salir del juego.
+ */
+import { spawn } from 'node:child_process';
+import net from 'node:net';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { createJiti } from 'jiti';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { chromium } = require('playwright');
+const WebSocket = require('ws');
+const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
+
+const SWEEP = Number(process.env.FT_SWEEP || 300);
+const procs = [];
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) { pass++; console.log('  ok  ', m); } else { fail++; console.log('  FAIL', m); } };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const portBusy = (port) => new Promise((res) => {
+  const s = net.connect(port, '127.0.0.1', () => { s.end(); res(true); });
+  s.on('error', () => res(false));
+});
+
+async function startServers() {
+  let base = process.env.FT_URL;
+  if (!base) {
+    const port = 5391;
+    const p = spawn(process.execPath, [path.join(ROOT, 'node_modules/vite/bin/vite.js'), '--port', String(port), '--strictPort'], { cwd: ROOT, stdio: 'pipe' });
+    procs.push(p);
+    for (let i = 0; i < 120 && !(await portBusy(port)); i++) await sleep(250);
+    base = `http://localhost:${port}`;
+  }
+  if (!(await portBusy(8787))) {
+    const r = spawn(process.execPath, [path.join(ROOT, 'scripts/relay-dev.mjs')], { cwd: ROOT, stdio: 'pipe' });
+    procs.push(r);
+    for (let i = 0; i < 40 && !(await portBusy(8787)); i++) await sleep(150);
+  }
+  return base;
+}
+
+const ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+const errors = [];
+async function newPage(browser, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
+  await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
+  const page = await ctx.newPage();
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const t = m.text();
+    if (/supabase|Failed to load resource|ERR_|net::/i.test(t)) return; // red externa (sin conexión en CI)
+    errors.push(t);
+  });
+  page.on('pageerror', (e) => errors.push(String(e.stack || e)));
+  return { ctx, page };
+}
+const waitCrowd = (page) => page.waitForFunction(() => !document.querySelector('[data-testid="ft-loading"]') && document.querySelectorAll('[data-cid] img').length > 0, null, { timeout: 300000 });
+/** Punto del objetivo que no tapa nadie: busca en su caja un píxel cuyo elemento sea él mismo. */
+async function tapPerson(page, id) {
+  const pt = await page.evaluate((cid) => {
+    const el = document.querySelector(`[data-cid="${cid}"]`);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    for (const fy of [0.3, 0.45, 0.2, 0.6, 0.15, 0.75]) for (const fx of [0.5, 0.35, 0.65]) {
+      const x = r.left + r.width * fx, y = r.top + r.height * fy;
+      const hit = document.elementFromPoint(x, y)?.closest('[data-cid]');
+      if (hit === el) return { x, y };
+    }
+    return null;
+  }, id);
+  if (!pt) return false;
+  await page.mouse.click(pt.x, pt.y);
+  return true;
+}
+
+async function main() {
+  const base = await startServers();
+  console.log('servidor', base);
+  const browser = await chromium.launch({ args: ARGS });
+  const report = {};
+
+  // ── 1. galería: sprites, barrido y tiempos ──
+  {
+    const { ctx, page } = await newPage(browser);
+    const t0 = Date.now();
+    await page.goto(`${base}/games/find-them/gallery`);
+    await page.waitForFunction(() => window.__ft3d && document.querySelectorAll('[data-testid="random"] img').length >= 60 && !document.querySelector('[data-ft-pending]'), null, { timeout: 600000 });
+    report.galleryMs = Date.now() - t0;
+    const st = await page.evaluate(() => window.__ft3d.stats());
+    report.gallery = st;
+    ok(st.alive && st.sprites > 100 && !st.failed, `galería con sprites 3D (${st.sprites} sprites, ${report.galleryMs} ms)`);
+    ok(await page.locator('svg[viewBox="0 -16 100 236"]').count() === 0, 'galería sin fallback SVG');
+    const sw = await page.evaluate((n) => window.__ft3d.sweep(n, 99), SWEEP);
+    report.sweep = sw;
+    ok(sw.n === SWEEP && (sw.n >= 300 || !!process.env.FT_SWEEP) && sw.errors.length === 0 && sw.blank === 0 && sw.ok === sw.n, `barrido de ${sw.n} combinaciones: ${sw.ok} ok, ${sw.errors.length} excepciones, ${sw.blank} vacíos (${sw.ms} ms)`);
+    if (!process.env.FT_SKIP_TIMING) {
+      report.timing = {};
+      for (const n of [30, 60, 100]) {
+        const r = await page.evaluate((k) => window.__ft3d.time(k, k + 3), n);
+        const ph = await page.evaluate(() => window.__ft3d.stats().phaseMs);
+        report.timing[n] = { ...r, phaseMs: ph };
+        console.log(`        ${n} sprites: ${r.ms} ms (${r.msPerSprite} ms/sprite) fases ${JSON.stringify(ph)}`);
+      }
+      ok(true, 'tiempos medidos');
+    }
+    // fugas WebGL: generar más sprites y hornear el fondo no debe dejar geometrías/texturas vivas
+    const m0 = await page.evaluate(() => window.__ft3d.memory());
+    await page.evaluate(() => window.__ft3d.time(30, 991));
+    const m1 = await page.evaluate(() => window.__ft3d.memory());
+    const bakes = {};
+    for (const sc of ['park', 'station', 'festival', 'beach']) bakes[sc] = await page.evaluate((sc) => window.__ft3dBake(5, 2900, 1450, sc), sc);
+    const m2 = await page.evaluate(() => window.__ft3d.memory());
+    report.leak = { m0, m1, m2, bakes };
+    ok(m1.geometries <= m0.geometries + 2 && m1.textures <= m0.textures + 2, `sin fugas al generar sprites (geo ${m0.geometries}→${m1.geometries}, tex ${m0.textures}→${m1.textures})`);
+    ok(m2.geometries <= m1.geometries + 2 && m2.textures <= m1.textures + 2, `sin fugas al hornear las 4 escenas (geo ${m1.geometries}→${m2.geometries}, tex ${m1.textures}→${m2.textures})`);
+    for (const [sc, b] of Object.entries(bakes)) ok(!!b && b.tiles > 0, `horneado ${sc}: ${b?.ms} ms, ${b?.tiles} teselas, ${b?.calls} draw calls, ${b?.triangles} triángulos`);
+    report.galleryAfter = await page.evaluate(() => window.__ft3d.stats());
+    await ctx.close();
+  }
+
+  // ── 2. modo "who" en el parque (60): toque correcto/incorrecto, zoom, arrastre, dispose al salir ──
+  {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?seed=4242&level=B1`);
+    await page.getByTestId('mode-who').click();
+    await page.getByRole('button', { name: '60', exact: true }).click();
+    await page.getByRole('button', { name: /Park/ }).click();
+    const t0 = Date.now();
+    await page.getByTestId('ft-start').click();
+    const sawLoading = await page.getByTestId('ft-loading').isVisible().catch(() => false);
+    await waitCrowd(page);
+    report.parkReadyMs = Date.now() - t0;
+    ok(sawLoading, 'indicador de carga visible mientras se generan los sprites');
+    ok(await page.locator('[data-cid]').count() === 60 && await page.locator('[data-cid] img').count() === 60, '60 personas con sprite');
+    report.park = await page.evaluate(() => ({ stats: window.__ft3d.stats(), scene: window.__ft3dScene }));
+    ok(!!report.park.scene && report.park.scene.tiles > 0, `fondo 3D del parque horneado (${JSON.stringify(report.park.scene)})`);
+    const timer0 = await page.getByTestId('ft-time').textContent();
+    ok(/0:0[0-2]/.test(timer0 || ''), `el reloj arranca al estar lista la multitud (${timer0})`);
+    // toque erróneo
+    const wrongId = await page.evaluate(() => [...document.querySelectorAll('[data-cid]')].map((e) => Number(e.getAttribute('data-cid'))).find((i) => i !== 0));
+    ok(await tapPerson(page, wrongId), `toque sobre la persona ${wrongId}`);
+    await page.waitForTimeout(300);
+    ok(/^\s*No\b/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'toque incorrecto → mensaje "No…"');
+    ok(await page.locator(`[data-cid="${wrongId}"][data-mark="wrong"] .ft-shake`).count() === 1, 'fallo: la persona se sacude y queda marcada');
+    const heights = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-cid] img')].map((i) => i.naturalHeight))].sort());
+    report.spriteHeights = heights;
+    ok(heights.length >= 2 && heights.includes(264), `sprites a resolución según la franja (altos ${heights.join(', ')} px)`);
+    // zoom (botón) y arrastre
+    const tf0 = await page.evaluate(() => document.querySelector('[data-testid="ft-viewport"] > div').style.transform);
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    const tf1 = await page.evaluate(() => document.querySelector('[data-testid="ft-viewport"] > div').style.transform);
+    ok(tf0 !== tf1 && /scale/.test(tf1), `zoom cambia la transformación (${tf0} → ${tf1})`);
+    const vb = await page.getByTestId('ft-viewport').boundingBox();
+    await page.mouse.move(vb.x + vb.width / 2, vb.y + vb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(vb.x + vb.width / 2 - 120, vb.y + vb.height / 2 - 40, { steps: 6 });
+    await page.mouse.up();
+    const tf2 = await page.evaluate(() => document.querySelector('[data-testid="ft-viewport"] > div').style.transform);
+    ok(tf2 !== tf1, 'arrastre desplaza la vista');
+    await page.getByRole('button', { name: 'Fit' }).click();
+    await page.waitForTimeout(200);
+    ok(await tapPerson(page, 0), 'toque sobre el objetivo');
+    await page.waitForTimeout(300);
+    ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'toque correcto → "Found!"');
+    ok(await page.locator('[data-cid="0"][data-mark="right"] .ft-jump').count() === 1 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1 && await page.locator('[data-cid="0"] .ft-spark').count() > 0, 'acierto: anillo en el suelo, salto y chispas');
+    ok(await page.getByTestId('ft-hud').isVisible(), 'barra de ronda visible');
+    // salir: navegación SPA fuera del juego → el renderer se libera
+    const aliveBefore = await page.evaluate(() => window.__ft3d.stats().alive);
+    await page.getByRole('link', { name: /Games/ }).first().click();
+    await page.waitForTimeout(5500);
+    const after = await page.evaluate(() => window.__ft3d.stats());
+    report.afterExit = after;
+    ok(aliveBefore && !after.alive && after.textures === 0 && after.materials === 0, `renderer liberado al salir (alive ${aliveBefore}→${after.alive}, texturas ${after.textures}, materiales ${after.materials})`);
+    await ctx.close();
+  }
+
+  // ── 2b. estación, festival y playa: fondo 3D horneado y multitud jugable ──
+  for (const [label, sc] of [['Station', 'station'], ['Festival', 'festival'], ['Beach', 'beach']]) {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?seed=99&level=A2`);
+    await page.getByTestId('mode-who').click();
+    await page.getByRole('button', { name: '30', exact: true }).click();
+    await page.getByRole('button', { name: new RegExp(label) }).click();
+    await page.getByTestId('ft-start').click();
+    await waitCrowd(page);
+    const info = await page.evaluate(() => window.__ft3dScene);
+    report[sc] = info;
+    ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 30, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 30 personas con sprite`);
+    ok(await tapPerson(page, 0), `${sc}: toque sobre el objetivo`);
+    await page.waitForTimeout(300);
+    ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), `${sc}: encontrado`);
+    await ctx.close();
+  }
+
+  // ── 3. modo "describe" (30) y "guess" ──
+  {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?seed=777&level=A1`);
+    await page.getByTestId('mode-describe').click();
+    await page.getByRole('button', { name: '30', exact: true }).click();
+    await page.getByRole('button', { name: /Park/ }).click();
+    await page.getByTestId('ft-start').click();
+    await page.getByTestId('ft-reveal').click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="ft-show"] img'), null, { timeout: 120000 });
+    ok(true, 'describe: el descriptor ve a la persona en 3D');
+    await page.getByTestId('ft-hide').click();
+    await waitCrowd(page);
+    ok(await tapPerson(page, 0), 'describe: toque sobre el objetivo');
+    await page.waitForTimeout(300);
+    ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'describe: encontrado');
+    await page.goto(`${base}/games/find-them?level=A2`);
+    await page.getByTestId('mode-guess').click();
+    await page.getByTestId('ft-start').click();
+    await page.waitForFunction(() => document.querySelectorAll('[data-testid="gw-cards"] img').length === 16, null, { timeout: 300000 });
+    ok(true, 'guess: 16 cartas con sprite 3D');
+    await page.locator('[data-testid^="chip-"]').first().click();
+    ok((await page.getByTestId('gw-asked').textContent())?.includes('1'), 'guess: pregunta registrada');
+    await ctx.close();
+  }
+
+  // ── 4. modo por equipos: móvil real + anfitrión simulado en el relay local ──
+  {
+    const { makePuzzle } = await jiti.import(path.join(ROOT, 'src/features/findthem/describe.ts'));
+    const { planFt } = await jiti.import(path.join(ROOT, 'src/features/findthem/team.ts'));
+    const q = planFt({ scene: 'park', level: 'A1', rounds: 1 }, 31337)[0];
+    ok(makePuzzle(q.seed, q.level, q.diff).text === q.text, 'equipos: plan determinista');
+    const code = 'FTQA' + Math.floor(Math.random() * 9000 + 1000);
+    const hostId = 'host-qa' + Date.now();
+    const host = new WebSocket(`ws://127.0.0.1:8787/room/${code}?id=${hostId}&role=host`);
+    let answer = null;
+    const teams = [];
+    const pub = (peer) => ({ game: 'find-them', phase: 'round', set: { scene: 'park', level: 'A1', rounds: 1 }, round: 0, total: 1, q, limitMs: 60000, left: 60000, teams: teams.map((t) => ({ peer: t.peer, name: t.name, online: true, score: 0, answered: !!answer })), res: [], rev: null });
+    host.on('message', (raw) => {
+      const env = JSON.parse(String(raw));
+      const d = env.d;
+      if (env.f === '_sys' || !d) return;
+      if (d.k === 'hi') { teams.push({ peer: env.f, name: d.name }); host.send(JSON.stringify({ t: env.f, d: { k: 'pub', st: pub(env.f) } })); }
+      if (d.k === 'ans') { answer = d.a; host.send(JSON.stringify({ t: env.f, d: { k: 'ack', r: 0 } })); }
+    });
+    await new Promise((r, j) => { host.on('open', r); host.on('error', j); });
+    const { ctx, page } = await newPage(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await page.goto(`${base}/teams/find-them/join/${code}`);
+    await page.getByTestId('tj-name').fill('QA Team');
+    await page.getByTestId('tj-go').click();
+    await page.getByTestId('ft-phone').waitFor({ timeout: 60000 });
+    await waitCrowd(page);
+    ok(await page.locator('[data-cid] img').count() === 30, 'equipos (móvil 390×844): 30 personas con sprite');
+    ok(await page.getByTestId('ft-confirm').isDisabled(), 'equipos: confirmar desactivado hasta tocar');
+    // en móvil la vista arranca ampliada (2,6×): aleja del todo para que el objetivo esté en pantalla
+    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Zoom out' }).click();
+    const tapped = await tapPerson(page, 0);
+    ok(tapped, 'equipos: toque sobre el objetivo');
+    await page.waitForTimeout(300);
+    ok(await page.getByTestId('ft-confirm').isEnabled(), 'equipos: el toque selecciona a la persona');
+    await page.getByTestId('ft-confirm').click();
+    for (let i = 0; i < 40 && !answer; i++) await sleep(100);
+    ok(answer && answer.id === 0, `equipos: el anfitrión recibe la respuesta ${JSON.stringify(answer)}`);
+    host.close();
+    await ctx.close();
+  }
+
+  // ── 5. host de equipos (pantalla de profesor) carga sin errores ──
+  {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them/live`);
+    await page.waitForTimeout(1500);
+    ok(true, '/games/find-them/live carga');
+    await ctx.close();
+  }
+
+  ok(errors.length === 0, `0 errores de consola${errors.length ? ': ' + errors.slice(0, 5).join(' | ') : ''}`);
+  console.log('\nINFORME', JSON.stringify(report, null, 1));
+  await browser.close();
+}
+
+main()
+  .catch((e) => { fail++; console.error(e); })
+  .finally(() => {
+    procs.forEach((p) => p.kill());
+    console.log(`\n${pass} passed, ${fail} failed`);
+    process.exit(fail ? 1 : 0);
+  });

@@ -401,7 +401,12 @@ export function findInSentence(ex: string, w: string, forms: string[] = []): str
 }
 
 /** Lemma used to spot the same word taught from two sources (clean/adjective vs fast match...). */
-export const lemmaOf = (it: WordItem) => `${it.pos === 'v' ? 'v' : it.pos === 'adj' ? 'a' : 'o'}:${norm(it.w).replace(/^to /, '')}`;
+// UK/US verb spellings (emphasise/emphasize, analyse/analyze) count as one lemma, so they never repeat in a lesson or level.
+const spellingKey = (w: string) => w.replace(/is(e|es|ed|ing)$/, 'iz$1').replace(/ys(e|es|ed|ing)$/, 'yz$1');
+export const lemmaOf = (it: WordItem) => {
+  const w = norm(it.w).replace(/^to /, '');
+  return `${it.pos === 'v' ? 'v' : it.pos === 'adj' ? 'a' : 'o'}:${it.pos === 'v' ? spellingKey(w) : w}`;
+};
 
 /**
  * All lessons of one level file, in `order`: a word (same lemma, same meaning) that an earlier lesson of the
