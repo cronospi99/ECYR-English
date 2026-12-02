@@ -1,8 +1,8 @@
 import raw from '@/content/generated/where-is-it.json';
 import { isRelation, RELATIONS, ROOM, type Box, type Relation } from './relations';
 
-export interface AnchorDef { id: string; word: string; art: string | null; emoji?: string; x: number; y: number; w: number; h: number; z: number; surface: boolean; container: boolean }
-export interface ObjectDef { id: string; word: string; art: string | null; emoji?: string; w: number; h: number }
+export interface AnchorDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; prop?: string; x: number; y: number; w: number; h: number; z: number; surface: boolean; container: boolean }
+export interface ObjectDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; w: number; h: number }
 export interface SceneDef { id: string; title: string; title_es: string; levels: string[]; anchors: AnchorDef[]; objects: ObjectDef[] }
 export interface Step { object: string; relation: string; anchors: string[] }
 export interface ItemDef extends Step {
@@ -23,8 +23,8 @@ export const shuffle = <T,>(a: readonly T[]): T[] => {
 };
 
 /** Items for a round: the chosen level first, then easier levels, then anything left. */
-export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH): ItemDef[] {
-  const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene));
+export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: string | null): ItemDef[] {
+  const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene) && (!scene || i.scene === scene));
   const rank = (l: string) => LEVELS.indexOf(l as (typeof LEVELS)[number]);
   const target = rank(level);
   const same = valid.filter((i) => i.level === level);

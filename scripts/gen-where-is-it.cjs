@@ -20,8 +20,19 @@ const D = {
   'over':['under','next to'],'underneath':['on top of','beside'],'alongside':['across from','on top of'],'adjacent to':['far from','on top of'],'facing':['behind','under'],'beyond':['in front of','next to'],'within':['outside','behind'],'at the back of':['at the front of','in the corner of']
 };
 
-const A = (id, word, art, x, y, w, h, z, surface, container, emoji) => ({ id, word, art, ...(art ? {} : { emoji }), x, y, w, h, z, surface: !!surface, container: !!container });
-const O = (id, word, art, emoji) => ({ id, word, art, ...(art ? {} : { emoji }), w: 0.08, h: 0.08 });
+// Art is square with transparent padding: DIMS holds each drawing's opaque bounding box (fractions) so a box can match its picture exactly.
+const DIMS = JSON.parse(fs.readFileSync(path.join(__dirname, 'where-is-it-art-dims.json'), 'utf8'));
+const r3 = v => Math.round(v * 1000) / 1000;
+const aspect = art => { const b = DIMS[art]; return (b[2] - b[0]) / (b[3] - b[1]); };
+// scene is 16:10, so a box of h (fraction of height) and picture aspect ar is w = h * 10 * ar / 16 wide
+// F: picture anchor by centre-x, bottom and height (width follows the drawing).  S: simple SVG prop drawn in Scene.tsx by name.
+const F = (id, word, art, cx, bottom, h, z, surface, container) => { const w = r3(h * 10 * aspect(art) / 16); return { id, word, art, crop: DIMS[art], x: r3(cx - w / 2), y: r3(bottom - h), w, h, z, surface: !!surface, container: !!container }; };
+const S = (id, word, prop, cx, bottom, w, h, z, surface, container) => ({ id, word, art: null, prop, x: r3(cx - w / 2), y: r3(bottom - h), w, h, z, surface: !!surface, container: !!container });
+const O = (id, word, art, emoji) => {
+  if (!art) return { id, word, art: null, emoji, w: 0.07, h: 0.11 };
+  const w = Math.min(0.09, r3(0.115 * 10 * aspect(art) / 16));
+  return { id, word, art, crop: DIMS[art], w, h: r3(w * 16 / (10 * aspect(art))) };
+};
 
 const PL = new Set(['scissors']); // plural object words take "are"
 const scenes = [];
@@ -82,17 +93,17 @@ function build(s) {
 // ---------- LIVING ROOM
 build({ p: 'lr', id: 'living-room', title: 'Living room', title_es: 'Sala', room: 'the room',
   anchors: [
-    A('window','window','window',.06,.08,.16,.22,0,0,0),
-    A('picture','picture','picture',.40,.10,.12,.14,0,0,0),
-    A('bookshelf','bookshelf','bookshelf',.80,.06,.16,.30,0,1,0),
-    A('chest','chest of drawers','chest of drawers',.04,.34,.14,.20,1,1,1),
-    A('sofa','sofa','sofa',.30,.55,.30,.22,1,1,0),
-    A('armchair','armchair','chair',.04,.60,.18,.22,1,1,1),
-    A('table','table','table',.34,.80,.22,.14,2,1,0),
-    A('lamp','lamp',null,.64,.40,.07,.30,1,0,0,'💡'),
-    A('tv','TV','tv',.74,.54,.18,.16,1,1,0),
-    A('plant','plant',null,.86,.76,.08,.14,2,0,0,'🪴'),
-    A('box','box','box',.64,.84,.12,.12,2,1,1)],
+    F('window','window','window',.14,.30,.22,0),
+    F('picture','picture','picture',.45,.26,.17,0),
+    F('bookshelf','bookshelf','bookshelf',.88,.50,.40,0,1),
+    F('chest','chest of drawers','chest of drawers',.10,.58,.22,1,1,1),
+    F('sofa','sofa','sofa',.46,.74,.25,1,1),
+    F('armchair','armchair','chair',.10,.88,.28,1,1,1),
+    F('table','table','table',.50,.93,.19,2,1),
+    S('lamp','lamp','lamp',.69,.70,.05,.30,1),
+    F('tv','TV','tv',.84,.78,.22,1,1),
+    S('plant','plant','plant',.93,.96,.07,.14,2),
+    F('box','box','box',.72,.96,.13,2,1,1)],
   objects: [O('cat','cat','cat'),O('dog','dog','dog'),O('ball','ball','ball'),O('cup','cup','cup'),O('key','key','key'),O('hat','hat','hat'),O('book','book',null,'📘'),O('teddy','teddy bear',null,'🧸')],
   follow: ['A1|cat|under|table','A1|ball|on|sofa','A1|key|in|box','A1|dog|next to|armchair','A1|teddy|behind|sofa','A1|hat|in front of|tv','A1|cup|on|table','A1|cat|between|armchair,sofa','A1|dog|in front of|table',
     'A2|book|near|lamp','A2|teddy|above|sofa','A2|ball|below|picture','A2|cup|inside|box','A2|key|outside|box','A2|cat|by|window',
@@ -107,17 +118,17 @@ build({ p: 'lr', id: 'living-room', title: 'Living room', title_es: 'Sala', room
 // ---------- KITCHEN
 build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the kitchen',
   anchors: [
-    A('window','window','window',.04,.08,.16,.20,0,0,0),
-    A('cupboard','cupboard',null,.26,.06,.30,.20,0,1,1,'🗄️'),
-    A('clock','clock','clock',.64,.08,.07,.10,0,0,0),
-    A('fridge','fridge','fridge',.80,.14,.16,.52,1,1,1),
-    A('counter','counter',null,.06,.42,.20,.16,1,1,0,'🍴'),
-    A('oven','oven','oven',.28,.42,.14,.16,1,1,0),
-    A('sink','sink',null,.44,.42,.16,.16,1,0,1,'🚰'),
-    A('table','table','table',.30,.72,.30,.14,2,1,0),
-    A('chair-l','left chair','chair',.12,.66,.12,.22,2,1,0),
-    A('chair-r','right chair','chair',.66,.66,.12,.22,2,1,0),
-    A('bin','bin',null,.86,.74,.08,.16,2,0,1,'🗑️')],
+    F('window','window','window',.10,.30,.22,0),
+    S('cupboard','cupboard','cupboard',.40,.22,.30,.18,0,1,1),
+    F('clock','clock','clock',.66,.20,.10,0),
+    F('fridge','fridge','fridge',.88,.70,.56,1,1,1),
+    S('counter','counter','counter',.16,.62,.22,.20,1,1),
+    F('oven','oven','oven',.36,.62,.20,1,1),
+    S('sink','sink','sink',.56,.62,.18,.20,1,0,1),
+    F('table','table','table',.46,.96,.22,2,1),
+    F('chair-l','left chair','chair',.24,.96,.26,2,1),
+    F('chair-r','right chair','chair',.68,.96,.26,2,1),
+    S('bin','bin','bin',.90,.96,.10,.17,2,0,1)],
   objects: [O('cup','cup','cup'),O('plate','plate','plate'),O('apple','apple','apple'),O('bread','bread','bread'),O('milk','milk','milk'),O('egg','egg','egg'),O('cheese','cheese','cheese'),O('cat','cat','cat')],
   follow: ['A1|milk|in|fridge','A1|cup|on|table','A1|cat|under|chair-l','A1|apple|on|counter','A1|cat|in front of|fridge','A1|egg|next to|oven','A1|bread|behind|table','A1|cheese|between|sink,fridge','A1|cheese|in|cupboard',
     'A2|apple|near|fridge','A2|cup|above|oven','A2|plate|below|cupboard','A2|bread|inside|cupboard','A2|egg|outside|fridge','A2|cat|at|table','A2|cat|by|window',
@@ -132,17 +143,17 @@ build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the 
 // ---------- CLASSROOM
 build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 'the classroom',
   anchors: [
-    A('whiteboard','whiteboard',null,.28,.06,.36,.24,0,0,0,'⬜'),
-    A('clock','clock','clock',.70,.08,.07,.10,0,0,0),
-    A('window','window','window',.82,.08,.14,.24,0,0,0),
-    A('door','door','door',.04,.10,.10,.40,0,0,0),
-    A('tdesk',"teacher's desk",'desk',.40,.40,.24,.14,1,1,0),
-    A('tchair',"teacher's chair",'chair',.68,.38,.10,.20,1,1,0),
-    A('bookshelf','bookshelf','bookshelf',.04,.56,.14,.30,1,1,1),
-    A('cupboard','cupboard',null,.82,.36,.14,.30,1,1,1,'🗄️'),
-    A('ldesk','left desk','desk',.26,.64,.18,.12,2,1,0),
-    A('rdesk','right desk','desk',.54,.64,.18,.12,2,1,0),
-    A('bin','bin',null,.86,.74,.08,.16,2,0,1,'🗑️')],
+    S('whiteboard','whiteboard','whiteboard',.46,.30,.36,.24,0),
+    F('clock','clock','clock',.74,.18,.10,0),
+    F('window','window','window',.90,.30,.22,0),
+    F('door','door','door',.09,.58,.46,0),
+    F('tdesk',"teacher's desk",'desk',.45,.56,.20,1,1),
+    F('tchair',"teacher's chair",'chair',.60,.56,.20,1,1),
+    S('cupboard','cupboard','cupboard',.74,.60,.12,.26,1,1,1),
+    F('bookshelf','bookshelf','bookshelf',.92,.66,.32,1,1,1),
+    F('ldesk','left desk','desk',.36,.90,.24,2,1),
+    F('rdesk','right desk','desk',.56,.90,.24,2,1),
+    S('bin','bin','bin',.94,.96,.09,.15,2,0,1)],
   objects: [O('pencil','pencil','pencil'),O('backpack','backpack','backpack'),O('book','book',null,'📘'),O('ruler','ruler',null,'📏'),O('scissors','scissors','scissors'),O('ball','ball','ball'),O('hat','hat','hat'),O('frog','class frog','frog')],
   follow: ['A1|pencil|on|ldesk','A1|backpack|under|rdesk','A1|ball|in|bin','A1|book|on|tdesk','A1|hat|next to|door','A1|hat|in front of|whiteboard','A1|ruler|behind|ldesk','A1|scissors|in|cupboard','A1|pencil|between|ldesk,rdesk',
     'A2|ball|near|door','A2|hat|above|cupboard','A2|book|below|window','A2|pencil|inside|cupboard','A2|backpack|outside|cupboard','A2|backpack|at|door','A2|ball|by|door',
@@ -157,18 +168,18 @@ build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 't
 // ---------- STREET
 build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the street',
   anchors: [
-    A('bank','bank','bank',.02,.14,.20,.30,0,0,1),
-    A('bakery','bakery','bakery',.24,.18,.16,.26,0,0,1),
-    A('supermarket','supermarket','supermarket',.42,.14,.22,.30,0,0,1),
-    A('post-office','post office','post office',.66,.18,.14,.26,0,0,1),
-    A('bus-stop','bus stop','bus stop',.84,.28,.12,.18,1,0,0),
-    A('street-light','street light',null,.22,.46,.08,.16,1,0,0,'💡'),
-    A('traffic-light','traffic light','traffic light',.62,.46,.08,.16,1,0,0),
-    A('crosswalk','zebra crossing','crosswalk',.40,.50,.20,.08,0,1,0),
-    A('hotel','hotel','hotel',.02,.64,.20,.30,2,0,1),
-    A('library','library','library',.26,.64,.20,.30,2,0,1),
-    A('cafe','café','coffee shop',.50,.68,.18,.26,2,0,1),
-    A('school','school','school',.72,.62,.24,.32,2,0,1)],
+    F('bank','bank','bank',.11,.40,.30,0,0,1),
+    F('bakery','bakery','bakery',.33,.40,.26,0,0,1),
+    F('supermarket','supermarket','supermarket',.55,.40,.30,0,0,1),
+    F('post-office','post office','post office',.77,.40,.26,0,0,1),
+    F('bus-stop','bus stop','bus stop',.94,.50,.20,1),
+    S('street-light','street light','streetlight',.27,.58,.06,.17,1),
+    F('traffic-light','traffic light','traffic-light',.62,.56,.16,1),
+    S('crosswalk','zebra crossing','crosswalk',.45,.68,.26,.10,0,1),
+    F('hotel','hotel','hotel',.11,.98,.24,2,0,1),
+    F('library','library','library',.33,.98,.24,2,0,1),
+    F('cafe','café','coffee shop',.55,.98,.24,2,0,1),
+    F('school','school','school',.80,.98,.24,2,0,1)],
   objects: [O('bicycle','bike','bicycle'),O('car','car','car'),O('dog','dog','dog'),O('cat','cat','cat'),O('ball','ball','ball'),O('umbrella','umbrella','umbrella'),O('backpack','backpack','backpack'),O('hat','hat','hat')],
   follow: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|ball|on|crosswalk','A1|umbrella|under|street-light','A1|cat|behind|bus-stop','A1|car|in front of|supermarket','A1|hat|next to|school','A1|backpack|between|street-light,traffic-light','A1|dog|behind|cafe',
     'A2|car|near|bus-stop','A2|car|opposite|bank,crosswalk|the road','A2|dog|opposite|bakery,crosswalk|the road','A2|cat|opposite|supermarket,crosswalk|the road','A2|umbrella|outside|school','A2|cat|inside|bakery','A2|dog|at|bus-stop','A2|bicycle|by|traffic-light','A2|hat|outside|bank',
@@ -183,16 +194,16 @@ build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the st
 // ---------- PARK
 build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park',
   anchors: [
-    A('big-tree','big tree',null,.04,.12,.18,.42,1,0,0,'🌳'),
-    A('small-tree','small tree',null,.82,.14,.14,.38,1,0,0,'🌲'),
-    A('kiosk','kiosk','coffee shop',.40,.14,.18,.28,0,0,1),
-    A('bench','bench',null,.26,.52,.18,.10,1,1,0,'🪑'),
-    A('bin','bin',null,.48,.50,.09,.12,1,0,1,'🗑️'),
-    A('flower-bed','flower bed',null,.60,.52,.16,.10,1,0,1,'🌷'),
-    A('swings','swings',null,.04,.62,.16,.30,2,0,0,'🎠'),
-    A('pond','pond',null,.30,.74,.22,.14,0,0,1,'💧'),
-    A('picnic-table','picnic table','table',.54,.74,.14,.12,2,1,0),
-    A('slide','slide',null,.72,.66,.22,.26,2,1,0,'🛝')],
+    S('big-tree','big tree','tree',.10,.60,.17,.46,1),
+    S('small-tree','small tree','tree',.90,.60,.12,.34,1),
+    S('kiosk','kiosk','kiosk',.50,.45,.16,.25,0,0,1),
+    S('bench','bench','bench',.30,.62,.17,.12,1,1),
+    S('bin','bin','bin',.52,.62,.09,.13,1,0,1),
+    S('flower-bed','flower bed','flower-bed',.68,.62,.16,.10,1,0,1),
+    S('swings','swings','swings',.12,.94,.19,.30,2),
+    S('pond','pond','pond',.40,.84,.26,.13,0,0,1),
+    F('picnic-table','picnic table','table',.66,.96,.20,2,1),
+    S('slide','slide','slide',.89,.94,.20,.26,2,1)],
   objects: [O('ball','ball','ball'),O('dog','dog','dog'),O('cat','cat','cat'),O('kite','kite','kite'),O('bicycle','bike','bicycle'),O('hat','hat','hat'),O('backpack','backpack','backpack'),O('duck','duck','duck'),O('umbrella','umbrella','umbrella')],
   follow: ['A1|ball|under|big-tree','A1|hat|on|bench','A1|duck|in|pond','A1|dog|next to|bench','A1|cat|behind|small-tree','A1|bicycle|in front of|kiosk','A1|backpack|on|picnic-table','A1|kite|between|big-tree,kiosk','A1|dog|under|picnic-table',
     'A2|dog|near|pond','A2|kite|above|small-tree','A2|umbrella|below|kiosk','A2|ball|inside|bin','A2|hat|outside|flower-bed','A2|dog|by|pond','A2|cat|at|swings','A2|ball|opposite|bench,pond',
@@ -219,7 +230,7 @@ const objSet = {}; scenes.forEach(s => objSet[s.id] = new Set(s.objects.map(a =>
 const ids = new Set(); const errs = [];
 const chk = (c, m) => { if (!c) errs.push(m); };
 for (const s of scenes) {
-  for (const x of [...s.anchors, ...s.objects]) { if (x.art) chk(ART.has(x.art), `${s.id}:${x.id} art ${x.art} missing`); else chk(x.emoji, `${s.id}:${x.id} no emoji`); }
+  for (const x of [...s.anchors, ...s.objects]) { if (x.art) chk(ART.has(x.art), `${s.id}:${x.id} art ${x.art} missing`); else chk(x.emoji || x.prop, `${s.id}:${x.id} no emoji/prop`); }
   const seen = new Set(); s.anchors.forEach(a => { chk(!seen.has(a.id), 'dup anchor ' + a.id); seen.add(a.id); });
   chk(s.anchors.length >= 8 && s.anchors.length <= 14, s.id + ' anchors count');
   chk(s.objects.length >= 6 && s.objects.length <= 10, s.id + ' objects count');

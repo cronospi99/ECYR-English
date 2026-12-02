@@ -33,7 +33,7 @@ export default function WhereIsItPage() {
   const [round, setRound] = useState<RoundState | null>(null);
 
   const start = () => {
-    const items = buildRound(level, mode);
+    const items = buildRound(level, mode, undefined, new URLSearchParams(window.location.search).get('scene'));
     if (!items.length) return;
     setRound(newRound(items));
     setPhase('play');
@@ -247,7 +247,7 @@ function Follow({ item, scene, done, onFeedback }: { item: ItemDef; scene: Scene
       </div>
       {drag && dragDef && (
         <div aria-hidden className="pointer-events-none fixed z-[9999] drop-shadow-[0_8px_8px_rgb(0_0_0/0.35)]" style={{ left: drag.px - drag.pw / 2, top: drag.py - drag.ph / 2, width: drag.pw, height: drag.ph }}>
-          <Pic word={dragDef.word} art={dragDef.art} emoji={dragDef.emoji} pw={drag.pw} ph={drag.ph} />
+          <Pic word={dragDef.word} art={dragDef.art} emoji={dragDef.emoji} crop={dragDef.crop} pw={drag.pw} ph={drag.ph} />
         </div>
       )}
     </div>
