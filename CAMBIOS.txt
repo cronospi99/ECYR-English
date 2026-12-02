@@ -2176,3 +2176,11 @@ Contenido C2 ×3
 - Find Them!: todos ven la misma multitud (misma semilla). El profe lee la descripción en voz alta (TTS) y los equipos tocan a la persona en el móvil con zoom. Puntos por rapidez (1000 → 100).
 - Marcador siempre visible, botón "Siguiente ronda", podio final. Un intento por ronda y equipo.
 - Probado: typecheck, build, tests de ambos juegos y partida completa con 1 host + 2 móviles en cada juego, 0 errores de consola.
+
+== Vocabulary Bank A2–C2: revisión lingüística aplicada ==
+- Corregidos los errores encontrados por el corrector: ejemplos con inglés poco natural ("gets his haircut", "a public service", "foreshadowing of"), datos falsos (Francia república desde 1870, voto femenino en Gran Bretaña en 1928), falsos amigos (compromise ≠ compromiso, at face value ≠ al pie de la letra, polemic ≠ polémica) y traducciones repetidas que dejaban dos respuestas correctas al emparejar.
+- Español neutro latinoamericano en todo el banco (alcaldía, autos, tasa de interés, renuncia, suspenso, computadoras…) y formas "/a" en profesiones y adjetivos.
+- Palabras ubicadas en su nivel real: p. ej. invoice, mortgage, verdict, censorship pasan a B2; plagiarism, dissertation, insomnia, screenplay, lease pasan a C1; las de nivel inferior se sustituyeron por vocabulario propio del nivel (A2: presenter, soap opera, stove, cutlery; B2: data breach, comfort zone; C1: complacency, pseudonym; C2: be that as it may, in all likelihood).
+- Los verbos con grafía británica y americana (emphasise/emphasize, analyse/analyze…) cuentan como una sola palabra y ya no se repiten.
+- Traducción de cada ejemplo (exEs) completada en B1 y B2; títulos de lecciones ajustados a su contenido; avisos de registro en phrasal verbs informales y falsos amigos de C2.
+- Verificado: auditoría estricta con 0 errores y 0 palabras sin lección, typecheck, build y páginas del banco sin errores.
