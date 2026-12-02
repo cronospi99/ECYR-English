@@ -1,0 +1,11 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. Only the question cards (s1, s2, s5, s6, s9, s10, s13, s14) are listed: mc/tf cards are validated with correct. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN warning.",
+  "s1": { "ok": ["cancelled", "canceled", "cancel", "He cancelled them", "he cancelled his plans", "canselled"], "no": ["paid", "called", "cooked", "travelled", "forgot"], "nudge": ["canceló", "cancelar"] },
+  "s2": { "ok": ["three", "3", "three cards", "She had three", "3 credit cards", "thre"], "no": ["two", "one", "17", "seventeen", "45", "four", "2"], "nudge": ["tres"] },
+  "s5": { "ok": ["Manizales", "manizales", "in Manizales", "manizalez", "They were waiting in Manizales"], "no": ["Buga", "Ibagué", "Bogota", "Carolina"], "nudge": ["casa", "ciudad"] },
+  "s6": { "ok": ["helping", "help", "He called it helping", "Helping!", "helpin"], "no": ["paying", "loving", "gift", "work", "caring"], "nudge": ["ayudando", "ayuda"] },
+  "s9": { "ok": ["Ibagué", "ibague", "to Ibagué", "Ibague!", "ibage"], "no": ["Buga", "Manizales", "Bogota"], "nudge": ["ciudad"] },
+  "s10": { "ok": ["eleven", "11", "at eleven", "11 pm", "11:00", "Eleven o'clock", "elevn"], "no": ["three", "3", "ten", "10", "twelve", "two"], "nudge": ["once"] },
+  "s13": { "ok": ["22", "twenty-two", "twenty two", "She was 22", "22 years old", "Twenty-two years old"], "no": ["25", "twenty-five", "45", "forty-five", "17", "seventeen", "twenty five"], "nudge": ["veintidos", "veintidós"] },
+  "s14": { "ok": ["ex-boyfriend", "her ex-boyfriend", "boyfriend", "her ex", "The ex boyfriend", "ex boy friend"], "no": ["Lucho", "Carolina", "her friend", "her father", "a man"], "nudge": ["exnovio", "novio"] }
+}

@@ -1,0 +1,19 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN warning.",
+  "a1": { "ok": ["Buga", "buga", "in Buga", "BUGA!", "a town called Buga", "He started in Buga"], "no": ["Manizales", "Ibagué", "Bogota", "Cali"], "nudge": ["pueblo", "ciudad"] },
+  "a2": { "ok": ["young", "very young", "Young!", "You're very young", "yung"], "no": ["old", "nice", "tall", "smart", "pretty"], "nudge": ["joven"] },
+  "a3": { "ok": ["the bank", "bank", "The bank owned it", "a bank", "banks", "bnk"], "no": ["Carolina", "her son", "Lucho", "the company", "her mother"], "nudge": ["banco", "el banco"] },
+  "a4": { "ok": ["three", "3", "three cards", "She had three", "3 credit cards", "thre"], "no": ["two", "one", "17", "seventeen", "45", "four", "2"], "nudge": ["tres"] },
+  "a5": { "ok": ["helping", "help", "helping her", "I'm only helping her", "Helping!", "helpin"], "no": ["paying", "loving", "watching", "calling", "debt"], "nudge": ["ayudando"] },
+  "a6": { "ok": ["Manizales", "manizales", "in Manizales", "manizalez", "They lived in Manizales"], "no": ["Buga", "Ibagué", "Bogota", "Carolina"], "nudge": ["casa", "ciudad"] },
+  "a7": { "ok": ["every month", "each month", "once a month", "monthly", "Every month!", "He visited every month"], "no": ["every two months", "two months", "every week", "every year", "never"], "nudge": ["cada mes", "mensual"] },
+  "a8": { "ok": ["short", "shorter", "They were short", "Short!", "brief", "shrt"], "no": ["long", "happy", "angry", "funny", "many"], "nudge": ["corto", "cortos", "breve"] },
+  "a9": { "ok": ["Ibagué", "ibague", "to Ibagué", "Ibague!", "ibage"], "no": ["Buga", "Manizales", "Bogota"], "nudge": ["ciudad"] },
+  "a10": { "ok": ["freedom", "her freedom", "She needed her freedom", "Freedom!", "fredom"], "no": ["money", "time", "phone", "love", "a girl"], "nudge": ["libertad"] },
+  "a11": { "ok": ["on the phone", "phone", "by phone", "over the phone", "a phone call", "telephone"], "no": ["text", "a letter", "in person", "message", "by email"], "nudge": ["telefono", "llamada"] },
+  "a12": { "ok": ["house", "a house", "dark house", "a dark house", "Houses", "hous"], "no": ["room", "night", "wall", "car", "hospital"], "nudge": ["casa"] },
+  "a13": { "ok": ["22", "twenty-two", "twenty two", "She was 22", "22 years old", "Twenty-two years old"], "no": ["25", "twenty-five", "45", "forty-five", "17", "seventeen", "twenty five"], "nudge": ["veintidos", "veintidós"] },
+  "a14": { "ok": ["obligation", "an obligation", "obligations", "Obligation!"], "no": ["problem", "friend", "girlfriend", "job", "duty"], "nudge": ["obligacion", "obligación"] },
+  "a15": { "ok": ["ex-boyfriend", "her ex-boyfriend", "boyfriend", "her ex", "The ex boyfriend", "ex boy friend"], "no": ["Lucho", "Carolina", "her friend", "her father", "a man"], "nudge": ["exnovio", "novio"] },
+  "a16": { "ok": ["tired", "She was tired", "Tired!", "exhausted", "tird"], "no": ["angry", "happy", "sad", "hungry", "hot"], "nudge": ["cansada", "cansado"] }
+}
