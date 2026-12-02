@@ -16,6 +16,7 @@
     "relay": "node scripts/relay-dev.mjs",
     "test:hunt": "node scripts/test-clue-hunt.mjs",
     "test:whereisit": "node scripts/test-where-is-it.mjs",
+    "test:findthem": "node scripts/test-find-them.mjs",
     "vocab:art": "node scripts/build-vocab-art-map.mjs",
     "audit:vocab-bank": "node scripts/audit-vocab-bank.mjs",
     "bank:snapshots": "node scripts/build-bank-snapshots.mjs",

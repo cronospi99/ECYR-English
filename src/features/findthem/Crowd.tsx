@@ -1,0 +1,192 @@
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Maximize2, Minus, Plus } from 'lucide-react';
+import { renderCharacterSVG } from './render';
+import type { Placed, World } from './layout';
+import { SceneBg, SceneFg, type SceneId } from './Scenes';
+
+const CSS = `
+@keyframes ft-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
+@keyframes ft-walk{0%{transform:translateX(0)}100%{transform:translateX(var(--ft-dx))}}
+.ft-walk{animation:ft-walk var(--ft-wd) ease-in-out infinite alternate}
+.ft-bob{animation:ft-bob var(--ft-bd) ease-in-out infinite;animation-delay:var(--ft-bl)}
+@media (prefers-reduced-motion: reduce){.ft-walk,.ft-bob{animation:none}}
+`;
+
+const Person = memo(function Person({ p, mark, glow }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean }) {
+  const html = useMemo(() => renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }), [p.traits, p.id]);
+  return (
+    <div
+      data-cid={p.id}
+      className={p.walker ? 'ft-walk' : undefined}
+      style={{
+        position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, cursor: 'pointer',
+        ['--ft-dx' as string]: `${p.dir * (60 + (p.id % 5) * 12)}px`, ['--ft-wd' as string]: `${p.walkDur}s`,
+        filter: glow ? 'drop-shadow(0 0 14px #ffd23f) drop-shadow(0 0 6px #fff)' : undefined,
+      }}
+    >
+      <div
+        className="ft-bob"
+        style={{ width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, opacity: mark === 'wrong' ? 0.4 : 1, pointerEvents: 'none' }}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      {mark === 'wrong' && (
+        <svg viewBox="0 0 10 10" style={{ position: 'absolute', inset: '25% 10%', pointerEvents: 'none' }}>
+          <path d="M1 1L9 9M9 1L1 9" stroke="#d33" strokeWidth={1.6} strokeLinecap="round" />
+        </svg>
+      )}
+      {(mark === 'right' || glow) && (
+        <div style={{ position: 'absolute', left: '-25%', right: '-25%', top: '-4%', bottom: '-2%', border: '4px solid #ffd23f', borderRadius: '50%', pointerEvents: 'none' }} />
+      )}
+    </div>
+  );
+});
+
+interface Props {
+  world: World;
+  scene: SceneId;
+  seed: number;
+  onPick: (id: number) => void;
+  marks: Record<number, 'wrong' | 'right'>;
+  highlightId?: number | null;
+  disabled?: boolean;
+}
+
+/** Escena con zoom (rueda / pellizco) y arrastre. Los toques sin movimiento eligen al personaje. */
+export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled }: Props) {
+  const vp = useRef<HTMLDivElement>(null);
+  const wd = useRef<HTMLDivElement>(null);
+  const view = useRef({ x: 0, y: 0, k: 1 });
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const pts = useRef(new Map<number, { x: number; y: number }>());
+  const gest = useRef<{ moved: boolean; sx: number; sy: number; cid: string | null; dist0: number; k0: number } | null>(null);
+
+  const limits = useCallback(() => {
+    const { w, h } = size;
+    return { min: Math.min(w / world.w, h / world.h), max: 1.6 };
+  }, [size, world.w, world.h]);
+
+  const apply = useCallback(() => {
+    const v = view.current;
+    const { w, h } = size;
+    const ww = world.w * v.k, wh = world.h * v.k;
+    v.x = ww <= w ? (w - ww) / 2 : Math.min(0, Math.max(w - ww, v.x));
+    v.y = wh <= h ? (h - wh) / 2 : Math.min(0, Math.max(h - wh, v.y));
+    if (wd.current) wd.current.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.k})`;
+  }, [size, world.w, world.h]);
+
+  const fit = useCallback(() => {
+    const { w } = size;
+    if (!w) return;
+    const k = Math.min(limits().max, limits().min * (w < 700 ? 2.6 : 1));
+    view.current = { x: 0, y: 0, k };
+    apply();
+  }, [size, world.w, limits, apply]);
+
+  useLayoutEffect(() => {
+    const el = vp.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
+    setSize({ w: el.clientWidth, h: el.clientHeight });
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => { fit(); }, [fit, world]);
+
+  const zoomAt = (cx: number, cy: number, nk: number) => {
+    const v = view.current;
+    const { min, max } = limits();
+    const k = Math.min(max, Math.max(min, nk));
+    v.x = cx - ((cx - v.x) / v.k) * k;
+    v.y = cy - ((cy - v.y) / v.k) * k;
+    v.k = k;
+    apply();
+  };
+  const rel = (e: { clientX: number; clientY: number }) => {
+    const r = vp.current?.getBoundingClientRect();
+    return { x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) };
+  };
+
+  useEffect(() => {
+    const el = vp.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const p = rel(e);
+      zoomAt(p.x, p.y, view.current.k * Math.exp(-e.deltaY * 0.0016));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  });
+
+  const down = (e: React.PointerEvent) => {
+    pts.current.set(e.pointerId, rel(e));
+    const cid = (e.target as HTMLElement).closest?.('[data-cid]')?.getAttribute('data-cid') ?? null;
+    if (pts.current.size === 1) gest.current = { moved: false, sx: e.clientX, sy: e.clientY, cid, dist0: 0, k0: view.current.k };
+    else if (gest.current) {
+      const [a, b] = [...pts.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
+      gest.current = { ...gest.current, moved: true, dist0: Math.hypot(a.x - b.x, a.y - b.y), k0: view.current.k };
+    }
+  };
+  const move = (e: React.PointerEvent) => {
+    const prev = pts.current.get(e.pointerId);
+    if (!prev || !gest.current) return;
+    const cur = rel(e);
+    pts.current.set(e.pointerId, cur);
+    if (pts.current.size >= 2) {
+      const [a, b] = [...pts.current.values()] as [{ x: number; y: number }, { x: number; y: number }];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (gest.current.dist0 > 0) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, gest.current.k0 * (d / gest.current.dist0));
+      return;
+    }
+    if (!gest.current.moved && Math.hypot(e.clientX - gest.current.sx, e.clientY - gest.current.sy) > 7) {
+      gest.current.moved = true;
+      try { vp.current?.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    }
+    if (gest.current.moved) {
+      view.current.x += cur.x - prev.x;
+      view.current.y += cur.y - prev.y;
+      apply();
+    }
+  };
+  const up = (e: React.PointerEvent) => {
+    const g = gest.current;
+    pts.current.delete(e.pointerId);
+    if (pts.current.size === 0) {
+      if (g && !g.moved && g.cid !== null && !disabled) onPick(Number(g.cid));
+      gest.current = null;
+    }
+  };
+
+  const center = () => ({ x: size.w / 2, y: size.h / 2 });
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-sky-100 select-none" style={{ aspectRatio: `${world.w} / ${world.h}`, maxHeight: '74vh', width: '100%', minHeight: 300 }}>
+      <style>{CSS}</style>
+      <div
+        ref={vp}
+        data-testid="ft-viewport"
+        className="absolute inset-0"
+        style={{ touchAction: 'none', cursor: 'grab' }}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+      >
+        <div ref={wd} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, transformOrigin: '0 0' }}>
+          <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />
+          {world.items.map((p) => (
+            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} />
+          ))}
+          <SceneFg scene={scene} w={world.w} h={world.h} />
+        </div>
+      </div>
+      <div className="absolute right-2 top-2 flex flex-col gap-1.5">
+        {[
+          { l: 'Zoom in', i: <Plus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k * 1.4) },
+          { l: 'Zoom out', i: <Minus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k / 1.4) },
+          { l: 'Fit', i: <Maximize2 size={16} />, f: fit },
+        ].map((b) => (
+          <button key={b.l} type="button" aria-label={b.l} onClick={b.f} className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/10 active:scale-95">
+            {b.i}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

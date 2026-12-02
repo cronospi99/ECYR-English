@@ -58,6 +58,23 @@ export const MODULES: ModuleEntry[] = [
     emoji: '📍',
   },
   {
+    slug: 'find-them',
+    title: 'Find Them!',
+    subtitle: 'Describe people · Find them in the crowd',
+    description:
+      'Listen to a description (She\'s tall and slim, with curly red hair, glasses and a striped scarf) and tap the right person in a busy park, station, festival or beach. Three modes: Who is it? with timer and streak, Describe to find for pairs, and Guess who with yes/no questions. Wrong taps show what does not match, and a glossary gives the Spanish for every word.',
+    kind: 'game',
+    src: '/games/find-them',
+    cover: '/covers/find-them.webp',
+    levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+    skills: ['vocabulary', 'listening', 'speaking'],
+    topics: ['Describing people'],
+    mode: 'both',
+    minutes: 10,
+    accent: 'var(--teal)',
+    emoji: '🔎',
+  },
+  {
     slug: 'taxi-rush',
     title: 'Taxi Rush',
     subtitle: 'Racing taxi · Listen, drive, deliver',

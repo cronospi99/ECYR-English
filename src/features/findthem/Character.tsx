@@ -18,7 +18,7 @@ export const Character = memo(function Character({ traits, id, height = 120, tit
   return (
     <div
       className={className}
-      style={{ height, width: (height * 100) / 220, flex: 'none' }}
+      style={{ height, width: (height * 100) / 236, flex: 'none' }}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

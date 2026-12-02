@@ -59,6 +59,7 @@ export const router = createBrowserRouter([
       { path: 'games', element: page(() => import('./features/games/GamesPage')) },
       { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')) },
       { path: 'games/cards', element: page(() => import('./features/cards/CardsPage')) },
+      { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')) },
       { path: 'games/find-them/gallery', element: page(() => import('./features/findthem/Gallery')) },
       { path: 'ielts/:mod?', element: page(() => import('./features/ielts/IeltsPage')) },
       { path: 'legal', element: page(() => import('./features/legal/LegalPage')) },

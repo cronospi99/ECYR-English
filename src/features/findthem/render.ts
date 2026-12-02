@@ -31,15 +31,16 @@ const BOT: Record<string, string> = {
   blue: '#3f6fb0', black: '#2b2b33', grey: '#8d9099', brown: '#7a5230', khaki: '#c2ae78', navy: '#23365e',
 };
 const BUILD = {
-  slim: { s: 19, w: 17, a: 8, bg: 0 },
-  medium: { s: 22, w: 20, a: 10, bg: 0 },
-  muscular: { s: 27, w: 19, a: 13, bg: 0 },
-  stocky: { s: 28, w: 24, a: 14, bg: 3 },
-  lanky: { s: 18, w: 16, a: 7, bg: 0 },
+  slim: { s: 19, w: 16, a: 8, bg: 0 },
+  medium: { s: 22, w: 19, a: 10, bg: 0 },
+  muscular: { s: 27, w: 18, a: 13, bg: 0 },
+  stocky: { s: 24, w: 22, a: 11.5, bg: 6 },
+  lanky: { s: 18, w: 15, a: 7, bg: 0 },
 } as const;
 const H_SCALE = { short: 0.8, average: 0.9, tall: 0.99 } as const;
 const A_SCALE = { child: 0.65, teen: 0.92, adult: 1, middle: 1, senior: 0.97 } as const;
-const HEAD_K = { child: 34 / 26, teen: 30 / 26, adult: 1, middle: 1, senior: 1 } as const;
+/** Cabeza grande de dibujo amable: 1,32× el spec original (más legible en multitudes). */
+const HEAD_K = { child: 1.65, teen: 1.43, adult: 1.32, middle: 1.32, senior: 1.32 } as const;
 
 const f = (x: number): string => String(Math.round(x * 10) / 10);
 
@@ -99,11 +100,12 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   if (t.age === 'middle') bg += 2;
   if (fem) { s -= 1.5; w -= 2; }
   const hem = w + bg * 0.6;
-  const hh = w + bg + 2.5; // medio ancho de cadera
+  const hh = hem + 2; // medio ancho de cadera
   const lanky = t.build === 'lanky';
   const ext = lanky ? 9.5 : 0;
   const S = H_SCALE[t.height] * A_SCALE[t.age] * (lanky ? 214 / 223.5 : 1);
   const k = HEAD_K[t.age];
+  const headT = `translate(50 37) scale(${Math.round(k * 1000) / 1000}) translate(-50 -37)`;
   const longSleeve = !(t.top === 'tshirt' || t.top === 'dress');
   const ye = longSleeve ? 86 : 60; // final de manga
 
@@ -117,19 +119,18 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   // ── torso + mangas (+ falda del vestido) ──
   const R = cx + s;
   const L = cx - s;
+  const xb = cx + w + bg;
   const torsoD =
-    `M44.5 41C48 42.6 52 42.6 55.5 41L${f(R - 3.5)} 43Q${f(R)} 43.5 ${f(R)} 49C${f(R)} 72 ${f(cx + w + bg * 0.6)} 84 ${f(cx + w + bg)} 100L${f(cx + hem)} 110H${f(cx - hem)}L${f(cx - w - bg)} 100C${f(cx - w - bg * 0.6)} 84 ${f(L)} 72 ${f(L)} 49Q${f(L)} 43.5 ${f(L + 3.5)} 43Z`;
-  const armXR = R - 1.5;
-  const armXL = L + 1.5 - a;
-  const armCR = armXR + a / 2;
-  const armCL = armXL + a / 2;
+    `M44.5 41C48 42.6 52 42.6 55.5 41L${f(R - 3.5)} 43Q${f(R)} 43.5 ${f(R)} 49C${f(R)} 66 ${f(xb)} 70 ${f(xb)} 88C${f(xb)} 98 ${f(cx + hem)} 104 ${f(cx + hem)} 110H${f(cx - hem)}C${f(cx - hem)} 104 ${f(cx - w - bg)} 98 ${f(cx - w - bg)} 88C${f(cx - w - bg)} 70 ${f(L)} 66 ${f(L)} 49Q${f(L)} 43.5 ${f(L + 3.5)} 43Z`;
+  const cA = (sg: number) => cx + sg * (s + a / 2 - 3);
+  const ARM = 6; // grados hacia fuera
+  const handY = 99;
+  const armCL = cA(-1);
   let tp = '';
   if (t.top === 'dress') {
     tp += `<path d="M${f(cx - hem)} 106L${f(cx - hem - 13)} 150Q50 156 ${f(cx + hem + 13)} 150L${f(cx + hem)} 106Z"/>`;
   }
   tp += `<path d="${torsoD}"/>`;
-  tp += `<rect x="${f(armXR)}" y="43" width="${a}" height="${ye - 43}" rx="${a / 2}"/>`;
-  tp += `<rect x="${f(armXL)}" y="43" width="${a}" height="${ye - 43}" rx="${a / 2}"/>`;
   defs.push(`<g id="${p}t">${tp}</g>`);
 
   // ── patrón de ropa ──
@@ -208,12 +209,6 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   };
   shoes += oneShoe(footL, midL) + oneShoe(footR, midR);
 
-  // ── brazos desnudos y manos ──
-  const handY = 92.5;
-  const armSkin = (xx: number, cxm: number) =>
-    `<rect x="${f(xx)}" y="${ye - 6}" width="${a}" height="${91 - ye + 6}" rx="${a / 2}"/><circle cx="${f(cxm)}" cy="${handY}" r="${f(a / 2 + 1)}"/>`;
-  const arms = `<g fill="${skin}">${armSkin(armXR, armCR)}${armSkin(armXL, armCL)}</g>`;
-
   // ── capa 1/2: mochila, paraguas, pelo trasero ──
   const hasAcc = (x: string) => (t.accessories as string[]).includes(x);
   let back = '';
@@ -223,18 +218,17 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   }
   let umbrellaFront = '';
   if (hasAcc('umbrella')) {
-    const ux = armCL;
+    const ux = armCL - Math.sin((ARM * Math.PI) / 180) * (handY - 45);
     back +=
       `<path d="M${f(ux)} 84V206" stroke-width="4.6"/><path d="M${f(ux)} 84V206" stroke="#7d7d86" stroke-width="2"/>` +
       `<path d="M${f(ux)} 100c-6 8-6 44-4.2 66h8.4c1.8-22 1.8-58-4.2-66z" fill="${accHex}"/>` +
       `<path d="M${f(ux - 4.6)} 150h9.2" stroke-width="1.6" fill="none"/>`;
-    umbrellaFront = `<circle cx="${f(armCL)}" cy="${handY}" r="${f(a / 2 + 1)}" fill="${skin}"/>`;
   }
   const curlBack = [[35, 19, 6.5], [41, 10, 6.5], [50, 7.5, 6.5], [59, 10, 6.5], [65, 19, 6.5], [34, 29, 5.5], [66, 29, 5.5]];
   const curlFront = [[41.5, 11, 4.5], [50, 9.8, 4.5], [58.5, 11, 4.5], [38, 21, 3.8], [62, 21, 3.8]];
   const cloud = (id: string, pts: number[][]) => {
     defs.push(`<g id="${id}">${pts.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}</g>`);
-    return `<g fill="${hairHex}"><use href="#${id}" stroke-width="5"/><use href="#${id}" stroke="none"/></g>`;
+    return `<g fill="${hairHex}"><use href="#${id}" stroke-width="${f(5 / k)}"/><use href="#${id}" stroke="none"/></g>`;
   };
   const hairFill = `fill="${hairHex}"`;
   let hairBack = '';
@@ -252,21 +246,29 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   torso += shade(`${p}t`, `${p}mt`);
   defs.push(mask(`${p}mt`, `${p}t`));
   const dk = darker(topHex, 0.22);
-  let sleeveEx = '';
-  if (longSleeve) {
-    const cuff = (xx: number) => `<rect x="${f(xx)}" y="${ye - 4}" width="${a}" height="4" rx="1.5" fill="${dk}" stroke-width="1.4"/>`;
-    sleeveEx = cuff(armXR) + cuff(armXL);
-  }
-  let tattoo = '';
-  if (t.tattoo && !longSleeve) {
-    const x1 = armCR - a * 0.3;
-    const x2 = armCR + a * 0.3;
-    tattoo = `<path d="M${f(x1)} 65L${f(x2)} 68L${f(x1)} 71L${f(x2)} 74L${f(x1)} 77L${f(x2)} 80" fill="none" stroke="#2b4f6e" stroke-width="1.8"/>`;
-  }
-  let watch = '';
-  if (t.watch) {
-    watch = `<rect x="${f(armXL - 0.7)}" y="84.5" width="${a + 1.4}" height="5" rx="1.6" fill="#3a3a44" stroke-width="1.4"/><circle cx="${f(armCL)}" cy="87" r="2.1" fill="#f6f6f0" stroke-width="1.2"/>`;
-  }
+  const arm = (sg: number): string => {
+    const c = cA(sg);
+    const x0 = c - a / 2;
+    const hr = a / 2 + 1.8;
+    let g = `<rect x="${f(x0)}" y="${ye - 6}" width="${a}" height="${f(handY - ye + 6)}" rx="${a / 2}" fill="${skin}"/>`;
+    g += `<circle cx="${f(c)}" cy="${handY + 1}" r="${f(hr)}" fill="${skin}"/>`;
+    g += `<path d="M${f(c + sg * hr * 0.35)} ${handY + 1}l${f(sg * hr * 0.45)} ${f(hr * 0.5)}" stroke-width="1.1" fill="none"/>`;
+    if (t.tattoo && !longSleeve && sg > 0) {
+      const x1 = c - a * 0.28;
+      const x2 = c + a * 0.28;
+      g += `<path d="M${f(x1)} 66L${f(x2)} 69L${f(x1)} 72L${f(x2)} 75L${f(x1)} 78L${f(x2)} 81" fill="none" stroke="#2b4f6e" stroke-width="1.8"/>`;
+    }
+    if (t.watch && sg < 0) {
+      g += `<rect x="${f(x0 - 0.7)}" y="88" width="${f(a + 1.4)}" height="5" rx="1.6" fill="#3a3a44" stroke-width="1.4"/><circle cx="${f(c)}" cy="90.5" r="2.1" fill="#f6f6f0" stroke-width="1.2"/>`;
+    }
+    const sl = `<rect x="${f(x0)}" y="41" width="${a}" height="${ye - 41}" rx="${a / 2}"`;
+    g += `${sl} fill="${topHex}"/>`;
+    if (hasPat) g += `${sl} fill="url(#${p}p)" stroke="none"/>`;
+    g += `<rect x="${f(c + a / 2 - 3)}" y="46" width="2.6" height="${ye - 50}" rx="1.3" fill="#000" fill-opacity=".12" stroke="none"/>`;
+    if (longSleeve) g += `<rect x="${f(x0)}" y="${ye - 4}" width="${a}" height="4" rx="1.5" fill="${dk}" stroke-width="1.4"/>`;
+    return `<g transform="rotate(${-sg * ARM} ${f(c)} 45)">${g}</g>`;
+  };
+  const arms = arm(-1) + arm(1);
   const neck = `<path d="M44.5 36V42Q50 47.5 55.5 42V36Z" fill="${skin}"/>`;
 
   // detalles por tipo de prenda (después del cuello)
@@ -389,7 +391,7 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
       head.push(`<ellipse cx="50" cy="11.6" rx="23.5" ry="4.8" fill="${hc}"/><path d="M38.5 12C37 -3 63 -3 61.5 12Z" fill="${hc}" stroke-width="2.2"/><path d="M38.2 9.8C45 12 55 12 61.8 9.8L61.6 12.4C55 14.6 45 14.6 38.4 12.4Z" fill="${band}" stroke-width="1.5"/>`);
     }
   }
-  const headGroup = `<g transform="translate(50 37) scale(${Math.round(k * 1000) / 1000}) translate(-50 -37)">${head.join('')}</g>`;
+  const headGroup = `<g transform="${headT}" stroke-width="${f(2.5 / k)}">${head.join('')}</g>`;
 
   // bufanda y parte delantera de mochila / paraguas
   let front = '';
@@ -414,13 +416,13 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   const tx = f(cx * (1 - S));
   const ty = f(216 * (1 - S));
   const body =
-    up(back + hairBack) + legs + shoes +
-    up(arms + torso + sleeveEx + tattoo + watch + neck + detail + headGroup + front);
+    up(back + (hairBack ? `<g transform="${headT}" stroke-width="${f(2.5 / k)}">${hairBack}</g>` : '')) + legs + shoes +
+    up(torso + arms + neck + detail + headGroup + front);
 
   const title = o.title ? `<title>${o.title.replace(/[<&>]/g, '')}</title>` : '';
   const size = o.fit ? ' width="100%" height="100%"' : '';
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 220"${size}${o.title ? ' role="img"' : ' aria-hidden="true"'} preserveAspectRatio="xMidYMax meet">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 100 236"${size}${o.title ? ' role="img"' : ' aria-hidden="true"'} preserveAspectRatio="xMidYMax meet">` +
     title +
     `<defs>${defs.join('')}</defs>` +
     `<g transform="translate(${tx} ${ty}) scale(${sc})" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`
