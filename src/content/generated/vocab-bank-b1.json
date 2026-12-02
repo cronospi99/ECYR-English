@@ -2026,43 +2026,11 @@
       "refs": [],
       "words": [
         {
-          "id": "b1-vb-46:headline",
-          "w": "headline",
-          "es": "titular",
-          "pos": "n",
-          "ex": "The headline said that the city will build a new park.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-46:journalist",
           "w": "journalist",
           "es": "periodista",
           "pos": "n",
           "ex": "The journalist asked the mayor three difficult questions.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:article",
-          "w": "article",
-          "es": "artículo",
-          "pos": "n",
-          "ex": "I read an interesting article about robots yesterday.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:documentary",
-          "w": "documentary",
-          "es": "documental",
-          "pos": "n",
-          "ex": "We watched a documentary about life in the ocean.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:reporter",
-          "w": "reporter",
-          "es": "reportero",
-          "pos": "n",
-          "ex": "A reporter was standing outside the school with a microphone.",
           "level": "B1"
         },
         {
@@ -2074,43 +2042,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-46:channel",
-          "w": "channel",
-          "es": "canal de televisión",
-          "pos": "n",
-          "ex": "My brother always changes the channel during the break.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:episode",
-          "w": "episode",
-          "es": "episodio",
-          "pos": "n",
-          "ex": "I missed the last episode of my favourite series.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:audience",
-          "w": "audience",
-          "es": "público, audiencia",
-          "pos": "n",
-          "ex": "The audience clapped for a long time after the show.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-46:advertisement",
           "w": "advertisement",
           "es": "anuncio publicitario",
           "pos": "n",
           "ex": "This advertisement makes the product look very exciting.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-46:magazine",
-          "w": "magazine",
-          "es": "revista",
-          "pos": "n",
-          "ex": "She buys a fashion magazine every month.",
           "level": "B1"
         },
         {
@@ -2233,7 +2169,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 17
     },
     {
       "id": "b1-vb-47",
@@ -2296,14 +2232,6 @@
           "es": "aerogenerador",
           "pos": "n",
           "ex": "Each wind turbine can give power to hundreds of homes.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-47:rubbish",
-          "w": "rubbish",
-          "es": "basura",
-          "pos": "n",
-          "ex": "Please put your rubbish in the bin.",
           "level": "B1"
         },
         {
@@ -2459,7 +2387,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     },
     {
       "id": "b1-vb-48",
@@ -2597,14 +2525,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-48:lawyer",
-          "w": "lawyer",
-          "es": "abogado",
-          "pos": "n",
-          "ex": "Her lawyer said that she was not guilty.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-48:trial",
           "w": "trial",
           "es": "juicio",
@@ -2684,7 +2604,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     },
     {
       "id": "b1-vb-49",
@@ -2702,51 +2622,11 @@
       "refs": [],
       "words": [
         {
-          "id": "b1-vb-49:salary",
-          "w": "salary",
-          "es": "sueldo",
-          "pos": "n",
-          "ex": "Her salary is paid on the last day of the month.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:wage",
-          "w": "wage",
-          "es": "salario por horas",
-          "pos": "n",
-          "ex": "The minimum wage went up this year.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-49:income",
           "w": "income",
           "es": "ingresos",
           "pos": "n",
           "ex": "His main income comes from teaching.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:savings",
-          "w": "savings",
-          "es": "ahorros",
-          "pos": "n",
-          "ex": "I'm using my savings to buy a new laptop.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:debt",
-          "w": "debt",
-          "es": "deuda",
-          "pos": "n",
-          "ex": "They have a lot of debt after buying the house.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:loan",
-          "w": "loan",
-          "es": "préstamo",
-          "pos": "n",
-          "ex": "He asked the bank for a loan to start a business.",
           "level": "B1"
         },
         {
@@ -2766,30 +2646,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:credit card",
-          "w": "credit card",
-          "es": "tarjeta de crédito",
-          "pos": "n",
-          "ex": "Can I pay by credit card?",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:bank account",
-          "w": "bank account",
-          "es": "cuenta bancaria",
-          "pos": "n",
-          "ex": "She opened a bank account when she started working.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:cash",
-          "w": "cash",
-          "es": "dinero en efectivo",
-          "pos": "n",
-          "ex": "I only have cash, no card.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-49:cashpoint",
           "w": "cashpoint",
           "es": "cajero automático",
@@ -2798,59 +2654,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:cheque",
-          "w": "cheque",
-          "es": "cheque",
-          "pos": "n",
-          "ex": "My grandfather still pays some bills with a cheque.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:tax",
-          "w": "tax",
-          "es": "impuesto",
-          "pos": "n",
-          "ex": "You pay tax on the money you earn.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:receipt",
-          "w": "receipt",
-          "es": "recibo, ticket de compra",
-          "pos": "n",
-          "ex": "Keep the receipt in case you want to return the shirt.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:invoice",
-          "w": "invoice",
-          "es": "factura",
-          "pos": "n",
-          "ex": "The company sent us an invoice for the repair.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-49:pension",
           "w": "pension",
           "es": "pensión, jubilación",
           "pos": "n",
           "ex": "My grandmother gets a small pension every month.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:bill",
-          "w": "bill",
-          "es": "factura, cuenta",
-          "pos": "n",
-          "ex": "The electricity bill was higher than usual this winter.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:currency",
-          "w": "currency",
-          "es": "moneda, divisa",
-          "pos": "n",
-          "ex": "The euro is the currency of many European countries.",
           "level": "B1"
         },
         {
@@ -2870,22 +2678,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:banknote",
-          "w": "banknote",
-          "es": "billete",
-          "pos": "n",
-          "ex": "He found a ten-euro banknote in his jacket.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-49:coin",
-          "w": "coin",
-          "es": "moneda (pieza)",
-          "pos": "n",
-          "ex": "I need a coin for the shopping trolley.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-49:price tag",
           "w": "price tag",
           "es": "etiqueta de precio",
@@ -2894,11 +2686,57 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-49:fee",
-          "w": "fee",
-          "es": "cuota, tarifa",
+          "id": "b1-vb-49:cost of living",
+          "w": "cost of living",
+          "es": "costo de vida",
+          "pos": "phr",
+          "ex": "The cost of living in big cities is very high.",
+          "exEs": "El costo de vida en las ciudades grandes es muy alto.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:bank transfer",
+          "w": "bank transfer",
+          "es": "transferencia bancaria",
           "pos": "n",
-          "ex": "There is a small fee to enter the museum.",
+          "ex": "You can pay by bank transfer or in cash.",
+          "exEs": "Puedes pagar por transferencia bancaria o en efectivo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:direct debit",
+          "w": "direct debit",
+          "es": "débito automático",
+          "pos": "n",
+          "ex": "I pay my phone bill by direct debit every month.",
+          "exEs": "Pago la factura del celular con débito automático cada mes.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:loose change",
+          "w": "loose change",
+          "es": "monedas sueltas",
+          "pos": "n",
+          "ex": "Have you got any loose change for the bus?",
+          "exEs": "¿Tienes monedas sueltas para el bus?",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:cash back",
+          "w": "cash back",
+          "es": "devolución de dinero, reembolso por compras",
+          "pos": "n",
+          "ex": "This card gives you cash back when you shop online.",
+          "exEs": "Esta tarjeta te devuelve dinero cuando compras en línea.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-49:savings account",
+          "w": "savings account",
+          "es": "cuenta de ahorros",
+          "pos": "n",
+          "ex": "I opened a savings account to save for university.",
+          "exEs": "Abrí una cuenta de ahorros para ahorrar para la universidad.",
           "level": "B1"
         }
       ],
@@ -2909,7 +2747,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 14
     },
     {
       "id": "b1-vb-50",
@@ -2926,22 +2764,6 @@
       },
       "refs": [],
       "words": [
-        {
-          "id": "b1-vb-50:username",
-          "w": "username",
-          "es": "nombre de usuario",
-          "pos": "n",
-          "ex": "Choose a username that is easy to remember.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:password",
-          "w": "password",
-          "es": "contraseña",
-          "pos": "n",
-          "ex": "Never share your password with anyone.",
-          "level": "B1"
-        },
         {
           "id": "b1-vb-50:profile",
           "w": "profile",
@@ -2967,22 +2789,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-50:notification",
-          "w": "notification",
-          "es": "notificación",
-          "pos": "n",
-          "ex": "I turned off the notification sounds on my phone.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:selfie",
-          "w": "selfie",
-          "es": "selfi, autofoto",
-          "pos": "n",
-          "ex": "They took a selfie in front of the castle.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-50:influencer",
           "w": "influencer",
           "es": "influencer",
@@ -2991,51 +2797,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-50:app",
-          "w": "app",
-          "es": "aplicación",
-          "pos": "n",
-          "ex": "This app helps me learn new words every day.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-50:login",
           "w": "login",
           "es": "inicio de sesión",
           "pos": "n",
           "ex": "I forgot my login details for the school website.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:keyboard",
-          "w": "keyboard",
-          "es": "teclado",
-          "pos": "n",
-          "ex": "The keyboard on my old laptop is broken.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:battery",
-          "w": "battery",
-          "es": "batería",
-          "pos": "n",
-          "ex": "My phone battery dies by the afternoon.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:charger",
-          "w": "charger",
-          "es": "cargador",
-          "pos": "n",
-          "ex": "Can I borrow your charger for a few minutes?",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:headphones",
-          "w": "headphones",
-          "es": "auriculares",
-          "pos": "n",
-          "ex": "He wears headphones on the bus to listen to music.",
           "level": "B1"
         },
         {
@@ -3052,22 +2818,6 @@
           "es": "memoria USB",
           "pos": "n",
           "ex": "I saved my homework on a memory stick.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:wi-fi",
-          "w": "wi-fi",
-          "es": "wifi",
-          "pos": "n",
-          "ex": "The café has free wi-fi for customers.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-50:attachment",
-          "w": "attachment",
-          "es": "archivo adjunto",
-          "pos": "n",
-          "ex": "I could not open the attachment in your email.",
           "level": "B1"
         },
         {
@@ -3111,14 +2861,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-50:laptop",
-          "w": "laptop",
-          "es": "portátil",
-          "pos": "n",
-          "ex": "She carries her laptop to class every day.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-50:gadget",
           "w": "gadget",
           "es": "aparato, artilugio",
@@ -3134,7 +2876,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 13
     },
     {
       "id": "b1-vb-51",
@@ -3152,14 +2894,6 @@
       "refs": [],
       "words": [
         {
-          "id": "b1-vb-51:assignment",
-          "w": "assignment",
-          "es": "trabajo, tarea asignada",
-          "pos": "n",
-          "ex": "Our last assignment was a short essay about the future.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-51:diploma",
           "w": "diploma",
           "es": "diploma",
@@ -3168,35 +2902,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:certificate",
-          "w": "certificate",
-          "es": "certificado",
-          "pos": "n",
-          "ex": "He has a certificate in first aid.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:scholarship",
-          "w": "scholarship",
-          "es": "beca",
-          "pos": "n",
-          "ex": "She won a scholarship to study abroad.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-51:tuition fees",
           "w": "tuition fees",
           "es": "matrícula, tasas académicas",
           "pos": "n",
           "ex": "Tuition fees are very high at some universities.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:lecture",
-          "w": "lecture",
-          "es": "clase magistral, conferencia",
-          "pos": "n",
-          "ex": "The lecture on history lasted two hours.",
           "level": "B1"
         },
         {
@@ -3216,30 +2926,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:campus",
-          "w": "campus",
-          "es": "campus universitario",
-          "pos": "n",
-          "ex": "Many students live on campus in their first year.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:semester",
-          "w": "semester",
-          "es": "semestre",
-          "pos": "n",
-          "ex": "The second semester starts in February.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:timetable",
-          "w": "timetable",
-          "es": "horario de clases",
-          "pos": "n",
-          "ex": "I check my timetable every Sunday night.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-51:syllabus",
           "w": "syllabus",
           "es": "programa de estudios",
@@ -3248,35 +2934,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:essay",
-          "w": "essay",
-          "es": "redacción, ensayo",
-          "pos": "n",
-          "ex": "I have to write an essay about my town by Friday.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-51:dissertation",
           "w": "dissertation",
           "es": "tesina, trabajo final",
           "pos": "n",
           "ex": "He spent six months on his dissertation.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:tutor",
-          "w": "tutor",
-          "es": "tutor",
-          "pos": "n",
-          "ex": "My tutor gave me good advice about my project.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:textbook",
-          "w": "textbook",
-          "es": "libro de texto",
-          "pos": "n",
-          "ex": "The textbook has a lot of pictures and exercises.",
           "level": "B1"
         },
         {
@@ -3320,22 +2982,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-51:headteacher",
-          "w": "headteacher",
-          "es": "director de colegio",
-          "pos": "n",
-          "ex": "The headteacher spoke to the students in the hall.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-51:report card",
-          "w": "report card",
-          "es": "boletín de notas",
-          "pos": "n",
-          "ex": "My parents were happy with my report card.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-51:entrance exam",
           "w": "entrance exam",
           "es": "examen de ingreso",
@@ -3359,7 +3005,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 13
     },
     {
       "id": "b1-vb-52",
@@ -3377,27 +3023,11 @@
       "refs": [],
       "words": [
         {
-          "id": "b1-vb-52:symptom",
-          "w": "symptom",
-          "es": "síntoma",
-          "pos": "n",
-          "ex": "A high temperature is a common symptom of flu.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-52:diagnosis",
           "w": "diagnosis",
           "es": "diagnóstico",
           "pos": "n",
           "ex": "The doctor gave her diagnosis after the tests.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-52:prescription",
-          "w": "prescription",
-          "es": "receta médica",
-          "pos": "n",
-          "ex": "You need a prescription to buy this medicine.",
           "level": "B1"
         },
         {
@@ -3409,35 +3039,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-52:vaccine",
-          "w": "vaccine",
-          "es": "vacuna",
-          "pos": "n",
-          "ex": "Scientists worked fast to make a new vaccine.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-52:allergy",
-          "w": "allergy",
-          "es": "alergia",
-          "pos": "n",
-          "ex": "My brother has an allergy to nuts.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-52:infection",
           "w": "infection",
           "es": "infección",
           "pos": "n",
           "ex": "The cut got an infection because it was dirty.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-52:injury",
-          "w": "injury",
-          "es": "lesión, herida",
-          "pos": "n",
-          "ex": "He missed the match because of a knee injury.",
           "level": "B1"
         },
         {
@@ -3521,14 +3127,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-52:ambulance",
-          "w": "ambulance",
-          "es": "ambulancia",
-          "pos": "n",
-          "ex": "An ambulance arrived at the scene in five minutes.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-52:surgery",
           "w": "surgery",
           "es": "cirugía, operación",
@@ -3545,27 +3143,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-52:bandage",
-          "w": "bandage",
-          "es": "venda",
-          "pos": "n",
-          "ex": "The nurse put a bandage on his hand.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-52:stomach ache",
           "w": "stomach ache",
           "es": "dolor de estómago",
           "pos": "n",
           "ex": "I had a stomach ache after eating too much cake.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-52:flu",
-          "w": "flu",
-          "es": "gripe",
-          "pos": "n",
-          "ex": "Half of my class is at home with the flu.",
           "level": "B1"
         },
         {
@@ -3585,7 +3167,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 17
     },
     {
       "id": "b1-vb-53",
@@ -3611,14 +3193,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-53:reservation",
-          "w": "reservation",
-          "es": "reserva",
-          "pos": "n",
-          "ex": "I made a reservation for four people at eight o'clock.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-53:check-in",
           "w": "check-in",
           "es": "registro (en aeropuerto u hotel)",
@@ -3635,30 +3209,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-53:departure",
-          "w": "departure",
-          "es": "salida",
-          "pos": "n",
-          "ex": "The departure time is half past seven.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:arrival",
-          "w": "arrival",
-          "es": "llegada",
-          "pos": "n",
-          "ex": "After our arrival, we took a taxi to the hotel.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:luggage",
-          "w": "luggage",
-          "es": "equipaje",
-          "pos": "n",
-          "ex": "My luggage was heavy, so I paid extra.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-53:baggage",
           "w": "baggage",
           "es": "equipaje (aeropuerto)",
@@ -3667,35 +3217,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-53:souvenir",
-          "w": "souvenir",
-          "es": "recuerdo",
-          "pos": "n",
-          "ex": "I bought a small souvenir for my grandmother.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:excursion",
-          "w": "excursion",
-          "es": "excursión",
-          "pos": "n",
-          "ex": "We went on an excursion to a famous castle.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-53:guidebook",
           "w": "guidebook",
           "es": "guía de viaje",
           "pos": "n",
           "ex": "The guidebook recommends a cheap restaurant near the beach.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:brochure",
-          "w": "brochure",
-          "es": "folleto",
-          "pos": "n",
-          "ex": "The hotel sent us a colourful brochure.",
           "level": "B1"
         },
         {
@@ -3712,14 +3238,6 @@
           "es": "visado",
           "pos": "n",
           "ex": "You need a visa to enter some countries.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:tourist",
-          "w": "tourist",
-          "es": "turista",
-          "pos": "n",
-          "ex": "The old town is full of tourists in August.",
           "level": "B1"
         },
         {
@@ -3763,14 +3281,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-53:journey",
-          "w": "journey",
-          "es": "viaje, trayecto",
-          "pos": "n",
-          "ex": "The journey from Madrid to Paris takes about two hours by plane.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-53:backpacker",
           "w": "backpacker",
           "es": "mochilero",
@@ -3779,27 +3289,11 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-53:campsite",
-          "w": "campsite",
-          "es": "camping",
-          "pos": "n",
-          "ex": "The campsite is next to a quiet lake.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-53:jet lag",
           "w": "jet lag",
           "es": "desfase horario",
           "pos": "n",
           "ex": "I had terrible jet lag after the long flight.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-53:sunscreen",
-          "w": "sunscreen",
-          "es": "protector solar",
-          "pos": "n",
-          "ex": "Don't forget to put on sunscreen at the beach.",
           "level": "B1"
         }
       ],
@@ -3811,7 +3305,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 14
     },
     {
       "id": "b1-vb-54",
@@ -3861,14 +3355,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-54:employee",
-          "w": "employee",
-          "es": "empleado",
-          "pos": "n",
-          "ex": "The company has more than two hundred employees.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-54:promotion",
           "w": "promotion",
           "es": "ascenso",
@@ -3898,14 +3384,6 @@
           "es": "horas extra",
           "pos": "n",
           "ex": "We worked overtime to finish the project.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-54:shift",
-          "w": "shift",
-          "es": "turno de trabajo",
-          "pos": "n",
-          "ex": "My shift starts at six in the morning.",
           "level": "B1"
         },
         {
@@ -4036,7 +3514,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 23
     },
     {
       "id": "b1-vb-55",
@@ -4053,14 +3531,6 @@
       },
       "refs": [],
       "words": [
-        {
-          "id": "b1-vb-55:wedding",
-          "w": "wedding",
-          "es": "boda",
-          "pos": "n",
-          "ex": "Their wedding was on a sunny day in June.",
-          "level": "B1"
-        },
         {
           "id": "b1-vb-55:bride",
           "w": "bride",
@@ -4086,14 +3556,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-55:anniversary",
-          "w": "anniversary",
-          "es": "aniversario",
-          "pos": "n",
-          "ex": "My parents celebrate their anniversary every year.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-55:funeral",
           "w": "funeral",
           "es": "funeral",
@@ -4107,14 +3569,6 @@
           "es": "recién nacido",
           "pos": "n",
           "ex": "The newborn slept for most of the day.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-55:graduation",
-          "w": "graduation",
-          "es": "graduación",
-          "pos": "n",
-          "ex": "We took many photos at her graduation.",
           "level": "B1"
         },
         {
@@ -4244,14 +3698,6 @@
           "pos": "n",
           "ex": "The young couple bought a small flat.",
           "level": "B1"
-        },
-        {
-          "id": "b1-vb-55:ceremony",
-          "w": "ceremony",
-          "es": "ceremonia",
-          "pos": "n",
-          "ex": "The ceremony was short but very emotional.",
-          "level": "B1"
         }
       ],
       "activities": [
@@ -4261,7 +3707,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 21
     },
     {
       "id": "b1-vb-56",
@@ -4415,14 +3861,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-56:curtain",
-          "w": "curtain",
-          "es": "telón",
-          "pos": "n",
-          "ex": "The curtain went up and the play began.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-56:special effects",
           "w": "special effects",
           "es": "efectos especiales",
@@ -4486,7 +3924,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     },
     {
       "id": "b1-vb-57",
@@ -4549,14 +3987,6 @@
           "es": "propiedad, inmueble",
           "pos": "n",
           "ex": "Property is very expensive in the city centre.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-57:balcony",
-          "w": "balcony",
-          "es": "balcón",
-          "pos": "n",
-          "ex": "We have breakfast on the balcony in summer.",
           "level": "B1"
         },
         {
@@ -4632,30 +4062,6 @@
           "level": "B1"
         },
         {
-          "id": "b1-vb-57:radiator",
-          "w": "radiator",
-          "es": "radiador",
-          "pos": "n",
-          "ex": "Put your wet gloves on the radiator.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-57:cupboard",
-          "w": "cupboard",
-          "es": "armario de cocina",
-          "pos": "n",
-          "ex": "The plates are in the cupboard above the sink.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-57:carpet",
-          "w": "carpet",
-          "es": "alfombra, moqueta",
-          "pos": "n",
-          "ex": "They put a new carpet in the living room.",
-          "level": "B1"
-        },
-        {
           "id": "b1-vb-57:ceiling",
           "w": "ceiling",
           "es": "techo",
@@ -4669,14 +4075,6 @@
           "es": "escalera",
           "pos": "n",
           "ex": "The old house has a beautiful wooden staircase.",
-          "level": "B1"
-        },
-        {
-          "id": "b1-vb-57:doorbell",
-          "w": "doorbell",
-          "es": "timbre",
-          "pos": "n",
-          "ex": "Someone rang the doorbell at midnight.",
           "level": "B1"
         },
         {
@@ -4712,7 +4110,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 20
     }
   ]
 }

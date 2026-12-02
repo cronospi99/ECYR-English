@@ -1135,31 +1135,147 @@
         }
       ],
       "examples": [
-        { "key": "places:taxi:barber shop", "es": "barbería", "ex": "My dad gets his haircut at the barber shop." },
-        { "key": "places:taxi:butcher's", "es": "carnicería", "ex": "We buy chicken at the butcher's on Saturdays." },
-        { "key": "places:taxi:grocery store", "es": "tienda de comestibles", "ex": "The grocery store is open until ten at night." },
-        { "key": "places:taxi:hardware store", "es": "ferretería", "ex": "We need some nails from the hardware store." },
-        { "key": "places:taxi:jewelry store", "es": "joyería", "ex": "The jewelry store sells gold rings and silver chains." },
-        { "key": "places:taxi:candy store", "es": "dulcería", "ex": "The candy store sells chocolate and lollipops." },
-        { "key": "places:taxi:electronics store", "es": "tienda de electrónica", "ex": "My brother works at an electronics store." },
-        { "key": "places:taxi:nail salon", "es": "salón de uñas", "ex": "She paints her nails at the nail salon." },
-        { "key": "places:taxi:laundromat", "es": "lavandería (de autoservicio)", "ex": "I wash my clothes at the laundromat on Sundays." },
-        { "key": "places:taxi:bike shop", "es": "tienda de bicicletas", "ex": "Can you take me to the bike shop, please?", "exEs": "¿Puede llevarme a la tienda de bicicletas, por favor?" },
-        { "key": "places:taxi:camping store", "es": "tienda de camping", "ex": "I need a tent, so I'm going to the camping store.", "exEs": "Necesito una carpa, así que voy a la tienda de camping." },
-        { "key": "places:taxi:car wash", "es": "lavadero de carros", "ex": "My car is very dirty. Take me to the car wash, please.", "exEs": "Mi carro está muy sucio. Lléveme al lavadero de carros, por favor." },
-        { "key": "places:taxi:comic shop", "es": "tienda de cómics", "ex": "I want to buy the new comic at the comic shop.", "exEs": "Quiero comprar el cómic nuevo en la tienda de cómics." },
-        { "key": "places:taxi:garden center", "es": "vivero, centro de jardinería", "ex": "I need some plants from the garden center.", "exEs": "Necesito unas plantas del centro de jardinería." },
-        { "key": "places:taxi:music store", "es": "tienda de música", "ex": "I'm looking for a guitar at the music store.", "exEs": "Estoy buscando una guitarra en la tienda de música." },
-        { "key": "places:taxi:newsstand", "es": "quiosco de periódicos", "ex": "Stop at the newsstand, please. I want a magazine.", "exEs": "Pare en el quiosco, por favor. Quiero una revista." },
-        { "key": "places:taxi:outdoor store", "es": "tienda de artículos al aire libre", "ex": "I need hiking boots from the outdoor store.", "exEs": "Necesito botas de senderismo de la tienda de artículos al aire libre." },
-        { "key": "places:taxi:record shop", "es": "tienda de discos", "ex": "My dad loves old music, so we're going to the record shop.", "exEs": "A mi papá le encanta la música antigua, así que vamos a la tienda de discos." },
-        { "key": "places:taxi:repair shop", "es": "taller de reparaciones", "ex": "My phone is broken. Please take me to the repair shop.", "exEs": "Mi teléfono está dañado. Por favor, lléveme al taller de reparaciones." },
-        { "key": "places:taxi:spice shop", "es": "tienda de especias", "ex": "I want to buy some pepper at the spice shop.", "exEs": "Quiero comprar pimienta en la tienda de especias." },
-        { "key": "places:taxi:stationery shop", "es": "papelería", "ex": "I need pens and paper from the stationery shop.", "exEs": "Necesito bolígrafos y papel de la papelería." },
-        { "key": "places:taxi:surf shop", "es": "tienda de surf", "ex": "Can you take me to the surf shop near the beach?", "exEs": "¿Puede llevarme a la tienda de surf cerca de la playa?" },
-        { "key": "places:taxi:watchmaker's", "es": "relojería", "ex": "My watch stopped, so I'm going to the watchmaker's.", "exEs": "Mi reloj se detuvo, así que voy a la relojería." },
-        { "key": "places:taxi:vet clinic", "es": "clínica veterinaria", "ex": "My dog is sick. Please hurry to the vet clinic!", "exEs": "Mi perro está enfermo. ¡Por favor, apúrese a la clínica veterinaria!" },
-        { "key": "places:taxi:dental clinic", "es": "clínica dental", "ex": "I have a toothache. Take me to the dental clinic, please.", "exEs": "Tengo dolor de muelas. Lléveme a la clínica dental, por favor." }
+        {
+          "key": "places:taxi:barber shop",
+          "es": "barbería",
+          "ex": "My dad gets his haircut at the barber shop."
+        },
+        {
+          "key": "places:taxi:butcher's",
+          "es": "carnicería",
+          "ex": "We buy chicken at the butcher's on Saturdays."
+        },
+        {
+          "key": "places:taxi:grocery store",
+          "es": "tienda de comestibles",
+          "ex": "The grocery store is open until ten at night."
+        },
+        {
+          "key": "places:taxi:hardware store",
+          "es": "ferretería",
+          "ex": "We need some nails from the hardware store."
+        },
+        {
+          "key": "places:taxi:jewelry store",
+          "es": "joyería",
+          "ex": "The jewelry store sells gold rings and silver chains."
+        },
+        {
+          "key": "places:taxi:candy store",
+          "es": "dulcería",
+          "ex": "The candy store sells chocolate and lollipops."
+        },
+        {
+          "key": "places:taxi:electronics store",
+          "es": "tienda de electrónica",
+          "ex": "My brother works at an electronics store."
+        },
+        {
+          "key": "places:taxi:nail salon",
+          "es": "salón de uñas",
+          "ex": "She paints her nails at the nail salon."
+        },
+        {
+          "key": "places:taxi:laundromat",
+          "es": "lavandería (de autoservicio)",
+          "ex": "I wash my clothes at the laundromat on Sundays."
+        },
+        {
+          "key": "places:taxi:bike shop",
+          "es": "tienda de bicicletas",
+          "ex": "Can you take me to the bike shop, please?",
+          "exEs": "¿Puede llevarme a la tienda de bicicletas, por favor?"
+        },
+        {
+          "key": "places:taxi:camping store",
+          "es": "tienda de camping",
+          "ex": "I need a tent, so I'm going to the camping store.",
+          "exEs": "Necesito una carpa, así que voy a la tienda de camping."
+        },
+        {
+          "key": "places:taxi:car wash",
+          "es": "lavadero de carros",
+          "ex": "My car is very dirty. Take me to the car wash, please.",
+          "exEs": "Mi carro está muy sucio. Lléveme al lavadero de carros, por favor."
+        },
+        {
+          "key": "places:taxi:comic shop",
+          "es": "tienda de cómics",
+          "ex": "I want to buy the new comic at the comic shop.",
+          "exEs": "Quiero comprar el cómic nuevo en la tienda de cómics."
+        },
+        {
+          "key": "places:taxi:garden center",
+          "es": "vivero, centro de jardinería",
+          "ex": "I need some plants from the garden center.",
+          "exEs": "Necesito unas plantas del centro de jardinería."
+        },
+        {
+          "key": "places:taxi:music store",
+          "es": "tienda de música",
+          "ex": "I'm looking for a guitar at the music store.",
+          "exEs": "Estoy buscando una guitarra en la tienda de música."
+        },
+        {
+          "key": "places:taxi:newsstand",
+          "es": "quiosco de periódicos",
+          "ex": "Stop at the newsstand, please. I want a magazine.",
+          "exEs": "Pare en el quiosco, por favor. Quiero una revista."
+        },
+        {
+          "key": "places:taxi:outdoor store",
+          "es": "tienda de artículos al aire libre",
+          "ex": "I need hiking boots from the outdoor store.",
+          "exEs": "Necesito botas de senderismo de la tienda de artículos al aire libre."
+        },
+        {
+          "key": "places:taxi:record shop",
+          "es": "tienda de discos",
+          "ex": "My dad loves old music, so we're going to the record shop.",
+          "exEs": "A mi papá le encanta la música antigua, así que vamos a la tienda de discos."
+        },
+        {
+          "key": "places:taxi:repair shop",
+          "es": "taller de reparaciones",
+          "ex": "My phone is broken. Please take me to the repair shop.",
+          "exEs": "Mi teléfono está dañado. Por favor, lléveme al taller de reparaciones."
+        },
+        {
+          "key": "places:taxi:spice shop",
+          "es": "tienda de especias",
+          "ex": "I want to buy some pepper at the spice shop.",
+          "exEs": "Quiero comprar pimienta en la tienda de especias."
+        },
+        {
+          "key": "places:taxi:stationery shop",
+          "es": "papelería",
+          "ex": "I need pens and paper from the stationery shop.",
+          "exEs": "Necesito bolígrafos y papel de la papelería."
+        },
+        {
+          "key": "places:taxi:surf shop",
+          "es": "tienda de surf",
+          "ex": "Can you take me to the surf shop near the beach?",
+          "exEs": "¿Puede llevarme a la tienda de surf cerca de la playa?"
+        },
+        {
+          "key": "places:taxi:watchmaker's",
+          "es": "relojería",
+          "ex": "My watch stopped, so I'm going to the watchmaker's.",
+          "exEs": "Mi reloj se detuvo, así que voy a la relojería."
+        },
+        {
+          "key": "places:taxi:vet clinic",
+          "es": "clínica veterinaria",
+          "ex": "My dog is sick. Please hurry to the vet clinic!",
+          "exEs": "Mi perro está enfermo. ¡Por favor, apúrese a la clínica veterinaria!"
+        },
+        {
+          "key": "places:taxi:dental clinic",
+          "es": "clínica dental",
+          "ex": "I have a toothache. Take me to the dental clinic, please.",
+          "exEs": "Tengo dolor de muelas. Lléveme a la clínica dental, por favor."
+        }
       ],
       "activities": [
         "cards",
@@ -1418,16 +1534,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-27:customer",
-          "w": "customer",
-          "es": "cliente",
-          "pos": "n",
-          "emoji": "🛒",
-          "ex": "The customer asked for a bigger size.",
-          "exEs": "El cliente pidió una talla más grande.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-27:office",
           "w": "office",
           "es": "oficina",
@@ -1566,7 +1672,7 @@
         "speak",
         "quiz"
       ],
-      "size": 30
+      "size": 29
     },
     {
       "id": "a2-vb-28",
@@ -1691,16 +1797,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-28:holiday",
-          "w": "holiday",
-          "es": "vacaciones",
-          "pos": "n",
-          "emoji": "🏖️",
-          "ex": "We always go to the coast for our summer holiday.",
-          "exEs": "Siempre vamos a la costa en nuestras vacaciones de verano.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-28:flight",
           "w": "flight",
           "es": "vuelo",
@@ -1801,7 +1897,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     },
     {
       "id": "a2-vb-29",
@@ -1819,30 +1915,12 @@
       "refs": [],
       "words": [
         {
-          "id": "a2-vb-29:wallet",
-          "w": "wallet",
-          "es": "billetera",
-          "pos": "n",
-          "ex": "I keep my cash and my cards in my wallet.",
-          "exEs": "Guardo mi efectivo y mis tarjetas en la billetera.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-29:purse",
           "w": "purse",
           "es": "monedero, cartera (de mujer)",
           "pos": "n",
           "ex": "She put her keys and her phone in her purse.",
           "exEs": "Ella puso las llaves y el teléfono en su cartera.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:coin",
-          "w": "coin",
-          "es": "moneda",
-          "pos": "n",
-          "ex": "He found a coin on the street and kept it.",
-          "exEs": "Él encontró una moneda en la calle y se la quedó.",
           "level": "A2"
         },
         {
@@ -1855,66 +1933,12 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-29:cash",
-          "w": "cash",
-          "es": "efectivo",
-          "pos": "n",
-          "ex": "I only have cash today, no cards.",
-          "exEs": "Hoy solo tengo efectivo, no tarjetas.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:credit card",
-          "w": "credit card",
-          "es": "tarjeta de crédito",
-          "pos": "n",
-          "ex": "Can I pay by credit card here?",
-          "exEs": "¿Puedo pagar con tarjeta de crédito aquí?",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:price",
-          "w": "price",
-          "es": "precio",
-          "pos": "n",
-          "ex": "The price of this jacket is too high.",
-          "exEs": "El precio de esta chaqueta es demasiado alto.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:sale",
-          "w": "sale",
-          "es": "rebaja, oferta",
-          "pos": "n",
-          "ex": "There is a sale at the shoe store this week.",
-          "exEs": "Esta semana hay rebajas en la zapatería.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-29:coupon",
           "w": "coupon",
           "es": "cupón",
           "pos": "n",
           "ex": "I have a coupon for a free coffee at the café.",
           "exEs": "Tengo un cupón para un café gratis en la cafetería.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:receipt",
-          "w": "receipt",
-          "es": "recibo, factura de compra",
-          "pos": "n",
-          "ex": "Keep the receipt in case you want to return it.",
-          "exEs": "Guarda el recibo por si quieres devolverlo.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-29:euro",
-          "w": "euro",
-          "es": "euro",
-          "pos": "n",
-          "ex": "We paid in euro because we were in Spain.",
-          "exEs": "Pagamos en euros porque estábamos en España.",
           "level": "A2"
         },
         {
@@ -2051,7 +2075,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 17
     },
     {
       "id": "a2-vb-30",
@@ -2068,116 +2092,6 @@
       },
       "refs": [],
       "words": [
-        {
-          "id": "a2-vb-30:laptop",
-          "w": "laptop",
-          "es": "computador portátil",
-          "pos": "n",
-          "emoji": "💻",
-          "ex": "I do my homework on my laptop at night.",
-          "exEs": "Hago mi tarea en el portátil por la noche.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:tablet",
-          "w": "tablet",
-          "es": "tableta",
-          "pos": "n",
-          "emoji": "📱",
-          "ex": "My grandfather reads the news on his tablet.",
-          "exEs": "Mi abuelo lee las noticias en su tableta.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:smartphone",
-          "w": "smartphone",
-          "es": "teléfono inteligente",
-          "pos": "n",
-          "emoji": "📱",
-          "ex": "Most teenagers have a smartphone these days.",
-          "exEs": "La mayoría de los adolescentes tiene un teléfono inteligente hoy en día.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:screen",
-          "w": "screen",
-          "es": "pantalla",
-          "pos": "n",
-          "emoji": "🖥️",
-          "ex": "The screen of my phone is cracked.",
-          "exEs": "La pantalla de mi teléfono está rota.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:keyboard",
-          "w": "keyboard",
-          "es": "teclado",
-          "pos": "n",
-          "emoji": "⌨️",
-          "ex": "This keyboard is quiet, so I can type at night.",
-          "exEs": "Este teclado es silencioso, así que puedo escribir de noche.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:charger",
-          "w": "charger",
-          "es": "cargador",
-          "pos": "n",
-          "emoji": "🔌",
-          "ex": "Can I borrow your charger? My phone is dead.",
-          "exEs": "¿Me prestas tu cargador? Mi teléfono se apagó.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:headphones",
-          "w": "headphones",
-          "es": "audífonos, auriculares",
-          "pos": "n",
-          "emoji": "🎧",
-          "ex": "I wear headphones on the bus to listen to music.",
-          "exEs": "Uso audífonos en el bus para escuchar música.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:battery",
-          "w": "battery",
-          "es": "batería, pila",
-          "pos": "n",
-          "emoji": "🔋",
-          "ex": "The battery of my phone lasts one whole day.",
-          "exEs": "La batería de mi teléfono dura un día entero.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:website",
-          "w": "website",
-          "es": "sitio web",
-          "pos": "n",
-          "emoji": "🌐",
-          "ex": "The school website has all the class times.",
-          "exEs": "El sitio web del colegio tiene todos los horarios de clase.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:app",
-          "w": "app",
-          "es": "aplicación",
-          "pos": "n",
-          "emoji": "📲",
-          "ex": "I use an app to learn new English words.",
-          "exEs": "Uso una aplicación para aprender palabras nuevas en inglés.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-30:password",
-          "w": "password",
-          "es": "contraseña",
-          "pos": "n",
-          "emoji": "🔑",
-          "ex": "Never tell anyone your password.",
-          "exEs": "Nunca le digas tu contraseña a nadie.",
-          "level": "A2"
-        },
         {
           "id": "a2-vb-30:username",
           "w": "username",
@@ -2327,7 +2241,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 14
     },
     {
       "id": "a2-vb-31",
@@ -2455,16 +2369,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-31:band",
-          "w": "band",
-          "es": "banda, grupo musical",
-          "pos": "n",
-          "emoji": "🎸",
-          "ex": "My favourite band is playing in the city next week.",
-          "exEs": "Mi banda favorita toca en la ciudad la próxima semana.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-31:album",
           "w": "album",
           "es": "álbum",
@@ -2553,7 +2457,7 @@
         "speak",
         "quiz"
       ],
-      "size": 20
+      "size": 19
     },
     {
       "id": "a2-vb-32",
@@ -2631,26 +2535,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-32:shelf",
-          "w": "shelf",
-          "es": "estante",
-          "pos": "n",
-          "emoji": "📚",
-          "ex": "Put the books on the shelf above the desk.",
-          "exEs": "Pon los libros en el estante sobre el escritorio.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-32:cupboard",
-          "w": "cupboard",
-          "es": "alacena, armario de cocina",
-          "pos": "n",
-          "emoji": "🚪",
-          "ex": "The plates are in the kitchen cupboard.",
-          "exEs": "Los platos están en la alacena de la cocina.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-32:fridge",
           "w": "fridge",
           "es": "nevera, refrigerador",
@@ -2678,16 +2562,6 @@
           "emoji": "🛌",
           "ex": "It's cold; can I have another blanket?",
           "exEs": "Hace frío; ¿puedo tener otra cobija?",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-32:towel",
-          "w": "towel",
-          "es": "toalla",
-          "pos": "n",
-          "emoji": "🧖",
-          "ex": "Take a clean towel from the bathroom shelf.",
-          "exEs": "Toma una toalla limpia del estante del baño.",
           "level": "A2"
         },
         {
@@ -2738,16 +2612,6 @@
           "emoji": "🔔",
           "ex": "The doorbell rang, so I opened the door.",
           "exEs": "Sonó el timbre, así que abrí la puerta.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-32:dishwasher",
-          "w": "dishwasher",
-          "es": "lavaplatos",
-          "pos": "n",
-          "emoji": "🍽️",
-          "ex": "We put the dirty plates in the dishwasher.",
-          "exEs": "Ponemos los platos sucios en el lavaplatos.",
           "level": "A2"
         },
         {
@@ -2828,7 +2692,7 @@
         "gap",
         "quiz"
       ],
-      "size": 25
+      "size": 21
     },
     {
       "id": "a2-vb-33",
@@ -2845,15 +2709,6 @@
       },
       "refs": [],
       "words": [
-        {
-          "id": "a2-vb-33:homework",
-          "w": "homework",
-          "es": "tarea",
-          "pos": "n",
-          "ex": "I do my homework before dinner every day.",
-          "exEs": "Hago mi tarea antes de la cena todos los días.",
-          "level": "A2"
-        },
         {
           "id": "a2-vb-33:exam",
           "w": "exam",
@@ -2888,15 +2743,6 @@
           "pos": "n",
           "ex": "The headteacher spoke to all the students today.",
           "exEs": "La directora habló con todos los estudiantes hoy.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-33:classmate",
-          "w": "classmate",
-          "es": "compañero/a de clase",
-          "pos": "n",
-          "ex": "My classmate lent me a pen.",
-          "exEs": "Mi compañero de clase me prestó un bolígrafo.",
           "level": "A2"
         },
         {
@@ -3033,7 +2879,7 @@
         "speak",
         "quiz"
       ],
-      "size": 20
+      "size": 18
     },
     {
       "id": "a2-vb-34",
@@ -3108,16 +2954,6 @@
           "emoji": "🍶",
           "ex": "I put oil and vinegar on my salad.",
           "exEs": "Le echo aceite y vinagre a mi ensalada.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-34:pasta",
-          "w": "pasta",
-          "es": "pasta",
-          "pos": "n",
-          "emoji": "🍝",
-          "ex": "We eat pasta with tomato sauce on Sundays.",
-          "exEs": "Los domingos comemos pasta con salsa de tomate.",
           "level": "A2"
         },
         {
@@ -3306,7 +3142,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     },
     {
       "id": "a2-vb-35",
@@ -3520,16 +3356,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-36:team",
-          "w": "team",
-          "es": "equipo",
-          "pos": "n",
-          "emoji": "👥",
-          "ex": "I play in the school football team.",
-          "exEs": "Juego en el equipo de fútbol del colegio.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-36:penalty",
           "w": "penalty",
           "es": "penalti",
@@ -3680,16 +3506,6 @@
           "level": "A2"
         },
         {
-          "id": "a2-vb-36:yoga",
-          "w": "yoga",
-          "es": "yoga",
-          "pos": "n",
-          "emoji": "🧘",
-          "ex": "My mother does yoga before breakfast.",
-          "exEs": "Mi madre hace yoga antes del desayuno.",
-          "level": "A2"
-        },
-        {
           "id": "a2-vb-36:pitch",
           "w": "pitch",
           "es": "cancha, campo de juego",
@@ -3708,7 +3524,7 @@
         "speak",
         "quiz"
       ],
-      "size": 20
+      "size": 18
     },
     {
       "id": "a2-vb-37",
@@ -3743,26 +3559,6 @@
           "emoji": "🎺",
           "ex": "We watched the parade from our balcony.",
           "exEs": "Vimos el desfile desde nuestro balcón.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-37:fireworks",
-          "w": "fireworks",
-          "es": "fuegos artificiales",
-          "pos": "n",
-          "emoji": "🎆",
-          "ex": "The fireworks lit up the sky at midnight.",
-          "exEs": "Los fuegos artificiales iluminaron el cielo a medianoche.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-37:costume",
-          "w": "costume",
-          "es": "disfraz",
-          "pos": "n",
-          "emoji": "👗",
-          "ex": "She wore a red costume to the party.",
-          "exEs": "Ella llevó un disfraz rojo a la fiesta.",
           "level": "A2"
         },
         {
@@ -3803,16 +3599,6 @@
           "emoji": "🏛️",
           "ex": "The opening ceremony starts at six o'clock.",
           "exEs": "La ceremonia de apertura empieza a las seis en punto.",
-          "level": "A2"
-        },
-        {
-          "id": "a2-vb-37:wedding",
-          "w": "wedding",
-          "es": "boda",
-          "pos": "n",
-          "emoji": "💒",
-          "ex": "My cousin's wedding is in June.",
-          "exEs": "La boda de mi primo es en junio.",
           "level": "A2"
         },
         {
@@ -3884,38 +3670,185 @@
         "speak",
         "quiz"
       ],
-      "size": 15
+      "size": 12
     },
     {
-      "id": "a2-vb-38", "order": 38, "cefr": "A2",
-      "title": { "en": "Places to go: travel, fun and learning", "es": "Lugares a donde ir: viajes, diversión y aprendizaje" },
+      "id": "a2-vb-38",
+      "order": 38,
+      "cefr": "A2",
+      "title": {
+        "en": "Places to go: travel, fun and learning",
+        "es": "Lugares a donde ir: viajes, diversión y aprendizaje"
+      },
       "theme": "places-leisure",
-      "unit": { "level": "A2", "n": 5 },
-      "refs": [{ "source": "places", "types": ["an airport", "an aquarium", "an arcade", "an art gallery", "a bike rental", "a boat rental", "a botanical garden", "a bowling alley", "a bus terminal", "a concert hall", "a dance studio", "a flea market", "a gas station", "an ice rink", "a kindergarten", "a photo studio", "a playground", "a pottery studio", "a taxi station", "a theatre", "a university"] }],
-      "examples": [
-        { "key": "places:taxi:airport", "es": "aeropuerto", "ex": "Can you take me to the airport, please?", "exEs": "¿Puede llevarme al aeropuerto, por favor?" },
-        { "key": "places:taxi:aquarium", "es": "acuario", "ex": "Can you take me to the aquarium, please?", "exEs": "¿Puede llevarme al acuario, por favor?" },
-        { "key": "places:taxi:arcade", "es": "sala de videojuegos", "ex": "I want to play video games at the arcade.", "exEs": "Quiero jugar videojuegos en la sala de videojuegos." },
-        { "key": "places:taxi:art gallery", "es": "galería de arte", "ex": "We want to see some paintings at the art gallery.", "exEs": "Queremos ver unas pinturas en la galería de arte." },
-        { "key": "places:taxi:bike rental", "es": "alquiler de bicicletas", "ex": "I want to rent a bike at the bike rental.", "exEs": "Quiero alquilar una bicicleta en el alquiler de bicicletas." },
-        { "key": "places:taxi:boat rental", "es": "alquiler de botes", "ex": "We are going to the boat rental to go on the lake.", "exEs": "Vamos al alquiler de botes para pasear por el lago." },
-        { "key": "places:taxi:botanical garden", "es": "jardín botánico", "ex": "I want to see the flowers in the botanical garden.", "exEs": "Quiero ver las flores en el jardín botánico." },
-        { "key": "places:taxi:bowling alley", "es": "bolera", "ex": "My friends are waiting for me at the bowling alley.", "exEs": "Mis amigos me esperan en la bolera." },
-        { "key": "places:taxi:bus terminal", "es": "terminal de buses", "ex": "I need to catch a bus at the bus terminal.", "exEs": "Necesito tomar un bus en la terminal de buses." },
-        { "key": "places:taxi:concert hall", "es": "sala de conciertos", "ex": "The show starts soon. Take me to the concert hall, please.", "exEs": "El espectáculo empieza pronto. Lléveme a la sala de conciertos, por favor." },
-        { "key": "places:taxi:dance studio", "es": "estudio de baile", "ex": "I have a salsa class at the dance studio.", "exEs": "Tengo una clase de salsa en el estudio de baile." },
-        { "key": "places:taxi:flea market", "es": "mercado de las pulgas", "ex": "I want to find old things at the flea market.", "exEs": "Quiero encontrar cosas antiguas en el mercado de las pulgas." },
-        { "key": "places:taxi:gas station", "es": "estación de gasolina", "ex": "We need gas. Please stop at the gas station.", "exEs": "Necesitamos gasolina. Por favor, pare en la estación de gasolina." },
-        { "key": "places:taxi:ice rink", "es": "pista de patinaje sobre hielo", "ex": "I want to go skating at the ice rink.", "exEs": "Quiero ir a patinar en la pista de hielo." },
-        { "key": "places:taxi:kindergarten", "es": "jardín infantil", "ex": "My little sister is at the kindergarten. Please take me there.", "exEs": "Mi hermanita está en el jardín infantil. Por favor, lléveme allí." },
-        { "key": "places:taxi:photo studio", "es": "estudio fotográfico", "ex": "I need a passport photo from the photo studio.", "exEs": "Necesito una foto de pasaporte del estudio fotográfico." },
-        { "key": "places:taxi:playground", "es": "parque infantil", "ex": "The children want to play at the playground.", "exEs": "Los niños quieren jugar en el parque infantil." },
-        { "key": "places:taxi:pottery studio", "es": "taller de cerámica", "ex": "I have a class at the pottery studio today.", "exEs": "Hoy tengo una clase en el taller de cerámica." },
-        { "key": "places:taxi:taxi station", "es": "estación de taxis", "ex": "Please wait for me at the taxi station.", "exEs": "Por favor, espéreme en la estación de taxis." },
-        { "key": "places:taxi:theatre", "es": "teatro", "ex": "We have tickets for the theatre tonight.", "exEs": "Tenemos entradas para el teatro esta noche." },
-        { "key": "places:taxi:university", "es": "universidad", "ex": "I'm late for my class at the university.", "exEs": "Voy tarde a mi clase en la universidad." }
+      "unit": {
+        "level": "A2",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "places",
+          "types": [
+            "an airport",
+            "an aquarium",
+            "an arcade",
+            "an art gallery",
+            "a bike rental",
+            "a boat rental",
+            "a botanical garden",
+            "a bowling alley",
+            "a bus terminal",
+            "a concert hall",
+            "a dance studio",
+            "a flea market",
+            "a gas station",
+            "an ice rink",
+            "a kindergarten",
+            "a photo studio",
+            "a playground",
+            "a pottery studio",
+            "a taxi station",
+            "a theatre",
+            "a university"
+          ]
+        }
       ],
-      "activities": ["cards", "listen", "match", "gap", "speak", "quiz"],
+      "examples": [
+        {
+          "key": "places:taxi:airport",
+          "es": "aeropuerto",
+          "ex": "Can you take me to the airport, please?",
+          "exEs": "¿Puede llevarme al aeropuerto, por favor?"
+        },
+        {
+          "key": "places:taxi:aquarium",
+          "es": "acuario",
+          "ex": "Can you take me to the aquarium, please?",
+          "exEs": "¿Puede llevarme al acuario, por favor?"
+        },
+        {
+          "key": "places:taxi:arcade",
+          "es": "sala de videojuegos",
+          "ex": "I want to play video games at the arcade.",
+          "exEs": "Quiero jugar videojuegos en la sala de videojuegos."
+        },
+        {
+          "key": "places:taxi:art gallery",
+          "es": "galería de arte",
+          "ex": "We want to see some paintings at the art gallery.",
+          "exEs": "Queremos ver unas pinturas en la galería de arte."
+        },
+        {
+          "key": "places:taxi:bike rental",
+          "es": "alquiler de bicicletas",
+          "ex": "I want to rent a bike at the bike rental.",
+          "exEs": "Quiero alquilar una bicicleta en el alquiler de bicicletas."
+        },
+        {
+          "key": "places:taxi:boat rental",
+          "es": "alquiler de botes",
+          "ex": "We are going to the boat rental to go on the lake.",
+          "exEs": "Vamos al alquiler de botes para pasear por el lago."
+        },
+        {
+          "key": "places:taxi:botanical garden",
+          "es": "jardín botánico",
+          "ex": "I want to see the flowers in the botanical garden.",
+          "exEs": "Quiero ver las flores en el jardín botánico."
+        },
+        {
+          "key": "places:taxi:bowling alley",
+          "es": "bolera",
+          "ex": "My friends are waiting for me at the bowling alley.",
+          "exEs": "Mis amigos me esperan en la bolera."
+        },
+        {
+          "key": "places:taxi:bus terminal",
+          "es": "terminal de buses",
+          "ex": "I need to catch a bus at the bus terminal.",
+          "exEs": "Necesito tomar un bus en la terminal de buses."
+        },
+        {
+          "key": "places:taxi:concert hall",
+          "es": "sala de conciertos",
+          "ex": "The show starts soon. Take me to the concert hall, please.",
+          "exEs": "El espectáculo empieza pronto. Lléveme a la sala de conciertos, por favor."
+        },
+        {
+          "key": "places:taxi:dance studio",
+          "es": "estudio de baile",
+          "ex": "I have a salsa class at the dance studio.",
+          "exEs": "Tengo una clase de salsa en el estudio de baile."
+        },
+        {
+          "key": "places:taxi:flea market",
+          "es": "mercado de las pulgas",
+          "ex": "I want to find old things at the flea market.",
+          "exEs": "Quiero encontrar cosas antiguas en el mercado de las pulgas."
+        },
+        {
+          "key": "places:taxi:gas station",
+          "es": "estación de gasolina",
+          "ex": "We need gas. Please stop at the gas station.",
+          "exEs": "Necesitamos gasolina. Por favor, pare en la estación de gasolina."
+        },
+        {
+          "key": "places:taxi:ice rink",
+          "es": "pista de patinaje sobre hielo",
+          "ex": "I want to go skating at the ice rink.",
+          "exEs": "Quiero ir a patinar en la pista de hielo."
+        },
+        {
+          "key": "places:taxi:kindergarten",
+          "es": "jardín infantil",
+          "ex": "My little sister is at the kindergarten. Please take me there.",
+          "exEs": "Mi hermanita está en el jardín infantil. Por favor, lléveme allí."
+        },
+        {
+          "key": "places:taxi:photo studio",
+          "es": "estudio fotográfico",
+          "ex": "I need a passport photo from the photo studio.",
+          "exEs": "Necesito una foto de pasaporte del estudio fotográfico."
+        },
+        {
+          "key": "places:taxi:playground",
+          "es": "parque infantil",
+          "ex": "The children want to play at the playground.",
+          "exEs": "Los niños quieren jugar en el parque infantil."
+        },
+        {
+          "key": "places:taxi:pottery studio",
+          "es": "taller de cerámica",
+          "ex": "I have a class at the pottery studio today.",
+          "exEs": "Hoy tengo una clase en el taller de cerámica."
+        },
+        {
+          "key": "places:taxi:taxi station",
+          "es": "estación de taxis",
+          "ex": "Please wait for me at the taxi station.",
+          "exEs": "Por favor, espéreme en la estación de taxis."
+        },
+        {
+          "key": "places:taxi:theatre",
+          "es": "teatro",
+          "ex": "We have tickets for the theatre tonight.",
+          "exEs": "Tenemos entradas para el teatro esta noche."
+        },
+        {
+          "key": "places:taxi:university",
+          "es": "universidad",
+          "ex": "I'm late for my class at the university.",
+          "exEs": "Voy tarde a mi clase en la universidad."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
       "size": 21
     }
   ]

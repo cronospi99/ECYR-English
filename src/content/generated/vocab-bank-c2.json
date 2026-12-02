@@ -1095,15 +1095,6 @@
           "level": "C2"
         },
         {
-          "id": "c2-vb-17:allegory",
-          "w": "allegory",
-          "es": "alegoría",
-          "pos": "n",
-          "ex": "The novel is an allegory of power and greed.",
-          "exEs": "La novela es una alegoría del poder y la codicia.",
-          "level": "C2"
-        },
-        {
           "id": "c2-vb-17:alliteration",
           "w": "alliteration",
           "es": "aliteración",
@@ -1173,15 +1164,6 @@
           "pos": "n",
           "ex": "The solemn poem ends in bathos with a joke about lunch.",
           "exEs": "El solemne poema termina en anticlímax con una broma sobre el almuerzo.",
-          "level": "C2"
-        },
-        {
-          "id": "c2-vb-17:motif",
-          "w": "motif",
-          "es": "motivo (tema recurrente)",
-          "pos": "n",
-          "ex": "Water is a recurring motif in the author's novels.",
-          "exEs": "El agua es un motivo recurrente en las novelas de la autora.",
           "level": "C2"
         },
         {
@@ -1291,15 +1273,6 @@
           "ex": "In the epilogue, we learn what became of the characters.",
           "exEs": "En el epílogo sabemos qué fue de los personajes.",
           "level": "C2"
-        },
-        {
-          "id": "c2-vb-17:stanza",
-          "w": "stanza",
-          "es": "estrofa",
-          "pos": "n",
-          "ex": "The first stanza of the poem describes a quiet morning.",
-          "exEs": "La primera estrofa del poema describe una mañana tranquila.",
-          "level": "C2"
         }
       ],
       "activities": [
@@ -1309,7 +1282,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 22
     },
     {
       "id": "c2-vb-18",
@@ -2086,15 +2059,6 @@
           "level": "C2"
         },
         {
-          "id": "c2-vb-21:paradigm",
-          "w": "paradigm",
-          "es": "paradigma",
-          "pos": "n",
-          "ex": "Darwin's work caused a paradigm shift in biology.",
-          "exEs": "La obra de Darwin provocó un cambio de paradigma en la biología.",
-          "level": "C2"
-        },
-        {
           "id": "c2-vb-21:dichotomy",
           "w": "dichotomy",
           "es": "dicotomía",
@@ -2309,7 +2273,7 @@
         "speak",
         "quiz"
       ],
-      "size": 25
+      "size": 24
     }
   ]
 }

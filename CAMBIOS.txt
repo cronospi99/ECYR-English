@@ -2150,3 +2150,22 @@ Contenido C2 ×3
   unidad, con tarjetas, escuchar y repetir, emparejar, completar, hablar y mini quiz. Las lecciones de cada nivel
   se irán agregando (plan completo en docs/plan-vocabulary-bank.md).
 - Diseño de los exámenes: docs/plan-checkpoint-exams.md.
+
+== Vocabulary Bank completo (Pre-A1 a C2), checkpoints revisados y dos juegos nuevos ==
+- Vocabulary Bank: 269 lecciones nuevas, cada una ligada a una unidad ("Study with this unit") y también en
+  Práctica › Vocabulario. Usan TODO el vocabulario de la app: Fast Match (269), adjetivos (831), adverbios (266),
+  conectores (194), los 1.534 verbos de Verb Lab, los 1.273 phrasal verbs, los 110 lugares del Taxi y los temas
+  visuales de países y clima. Más 1.182 palabras nuevas para cubrir temas que traen los libros de ESL (English File,
+  Headway, Empower, Interchange, Kid's Box, A2 Key, B1 Preliminary): números, días, colores, colegio, tecnología,
+  dinero, medios, trabajo, salud, medio ambiente, modismos, etc. Por nivel: Pre-A1 13 · A1 34 · A2 38 · B1 57 ·
+  B2 63 · C1 43 · C2 21.
+- Ninguna palabra se repite entre lecciones ni entre niveles; un script (npm run audit:vocab-bank) lo comprueba.
+- Checkpoints A1, A2 y B1 revisados por el corrector (respuestas únicas, claves equilibradas, inglés natural,
+  writing que alterna correo / historia / artículo en B1). Los finales de A2 y B1 se llaman "Final exam".
+- Nuevo juego "Where Is It?" (Juegos): preposiciones de lugar de A1 a B2 en 5 escenas (sala, cocina, aula, calle,
+  parque). Modo "Follow the instructions" (arrastrar; si te equivocas te dice qué preposición formaste) y modo
+  "Describe it" (eliges la frase; el objeto se mueve para mostrar lo que elegiste). Consejos en español para las
+  parejas confusas (in front of / opposite, above / over, between / among…).
+- Nuevo juego "Find Them!" (Juegos): multitudes de 30 a 100 personajes generados (parque, estación, festival,
+  playa). Modos "Who is it?" (descripción leída en voz alta, tocas a la persona), "Describe to find" (por parejas)
+  y "Guess who" (preguntas de sí o no). Vocabulario de descripción física de A1 a C1 con glosario en español.
