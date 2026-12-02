@@ -1,9 +1,9 @@
-/** "Find Them!" — colocación de la multitud en 3 franjas de profundidad (escala 0,5 / 0,75 / 1). */
+/** "Find Them!" — colocación de la multitud en 3 franjas de profundidad (escala 0,6 / 0,8 / 1). */
 import { mulberry32, type Traits } from './traits';
 
-export const CHAR_H = 200; // alto en mundo del personaje más cercano (viewBox 100:236)
+export const CHAR_H = 220; // alto en mundo del personaje más cercano (viewBox 100:236)
 export const CHAR_RATIO = 100 / 236;
-export const BAND_SCALE = [0.5, 0.75, 1] as const;
+export const BAND_SCALE = [0.6, 0.8, 1] as const;
 
 export interface Placed {
   id: number;
@@ -21,11 +21,11 @@ export interface Placed {
 export interface World { w: number; h: number; items: Placed[] }
 
 export function worldSize(n: number): { w: number; h: number } {
-  return n <= 30 ? { w: 2000, h: 1100 } : n <= 60 ? { w: 2600, h: 1300 } : { w: 3200, h: 1600 };
+  return n <= 30 ? { w: 2200, h: 1200 } : n <= 60 ? { w: 2900, h: 1450 } : { w: 3600, h: 1800 };
 }
 
 /** Rangos de línea de suelo (fracción del alto del mundo) por franja. */
-export const BAND_Y: ReadonlyArray<readonly [number, number]> = [[0.42, 0.52], [0.56, 0.7], [0.74, 0.96]];
+export const BAND_Y: ReadonlyArray<readonly [number, number]> = [[0.4, 0.54], [0.57, 0.72], [0.75, 0.97]];
 
 export function layoutCrowd(crowd: Traits[], seed: number): World {
   const rng = mulberry32(seed ^ 0x9e3779b9);

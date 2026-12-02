@@ -33,7 +33,7 @@ export function chipsFor(level: Level): Chip[] {
 
 type Known = 'female' | 'male' | null;
 export function questionText(c: Chip, known: Known): string {
-  const s = known === 'female' ? 'she' : known === 'male' ? 'he' : 'the person';
+  const s = known === 'female' ? 'she' : known === 'male' ? 'he' : 'this person';
   if (c.id.startsWith('gender')) return `Is it ${c.text}?`;
   if (c.kind === 'has') return `Has ${s} got ${c.text}?`;
   if (c.kind === 'wearing') return `Is ${s} wearing ${c.text}?`;

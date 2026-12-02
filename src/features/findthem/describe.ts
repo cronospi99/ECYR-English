@@ -152,11 +152,11 @@ for (const k of ['tshirt', 'shirt', 'hoodie', 'jacket', 'dress', 'sweater'] as c
   add({ id: `topType:${k}`, slot: 'topType', part: { topType: wd.word }, rank: cr(wd.cefr), safe: false, words: [wd.word], test: (t) => t.top === k, q: { kind: 'wearing', text: an(wd.word) }, actual: topActual, simple: k !== 'hoodie' && k !== 'jacket' && k !== 'sweater' });
 }
 for (const c of Object.keys(V.topColor) as (keyof typeof V.topColor)[]) {
-  add({ id: `topColor:${c}`, slot: 'topColor', part: { topColor: c }, rank: 0, safe: true, words: [c], test: (t) => t.topColor === c, q: { kind: 'wearing', text: `a ${c} top` }, actual: topActual });
+  add({ id: `topColor:${c}`, slot: 'topColor', part: { topColor: c }, rank: 0, safe: true, words: [c], test: (t) => t.topColor === c, q: { kind: 'wearing', text: an(`${c} top`) }, actual: topActual });
 }
 for (const pt of ['stripes', 'dots', 'checks', 'flowers'] as const) {
   const wd = V.topPattern[pt];
-  add({ id: `topPattern:${pt}`, slot: 'topPattern', part: { topPattern: wd.word }, rank: cr(wd.cefr), safe: wd.safe, words: [wd.word], test: (t) => t.topPattern === pt, q: { kind: 'wearing', text: `a ${wd.word} top` }, actual: topActual });
+  add({ id: `topPattern:${pt}`, slot: 'topPattern', part: { topPattern: wd.word }, rank: cr(wd.cefr), safe: wd.safe, words: [wd.word], test: (t) => t.topPattern === pt, q: { kind: 'wearing', text: an(`${wd.word} top`) }, actual: topActual });
 }
 // parte de abajo
 const BOT_ES: Record<string, string> = { blue: 'blue', black: 'black', grey: 'grey', brown: 'brown', khaki: 'khaki', navy: 'navy blue' };

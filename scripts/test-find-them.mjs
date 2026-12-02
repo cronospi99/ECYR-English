@@ -7,6 +7,7 @@ import { createJiti } from 'jiti';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
 const { makePuzzle, countMatches, LEVELS, mismatch, wordsOf, ES, CROWD_SIZE } = await jiti.import(path.join(ROOT, 'src/features/findthem/describe.ts'));
+const { layoutCrowd, visibleFraction } = await jiti.import(path.join(ROOT, 'src/features/findthem/layout.ts'));
 const { renderCharacterSVG } = await jiti.import(path.join(ROOT, 'src/features/findthem/render.ts'));
 
 let pass = 0, fail = 0;
@@ -24,6 +25,10 @@ for (const level of LEVELS) {
     if (seed <= 40) maxKb = Math.max(maxKb, renderCharacterSVG(p.target, { id: 'x' }).length / 1024);
     if (seed <= 2) (samples[level] ??= []).push(p.text);
   }
+}
+for (const level of ['A1', 'B1', 'C1']) for (let seed = 1; seed <= 40; seed++) {
+  const p = makePuzzle(seed, level); const w = layoutCrowd(p.crowd, seed);
+  ok(w.items.length === p.crowd.length && visibleFraction(w, 0) >= 0.8, `layout ${level} ${seed}: target visible ${visibleFraction(w, 0).toFixed(2)}`);
 }
 ok(maxKb < 7, `SVG max ${maxKb.toFixed(1)} KB`);
 for (const [l, s] of Object.entries(samples)) console.log(l, s.join('\n   '));
