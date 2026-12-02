@@ -9,9 +9,9 @@
   "after": 2,
   "classes": "5–6",
   "title": "Checkpoint exam 1 · Units 1–2",
-  "intro_es": "Evalúa las unidades 1 y 2: oraciones de relativo (who, that, which, omisión del pronombre), frases con it + when, gerundios como sujeto y objeto, y comparaciones con adjetivos, sustantivos y verbos. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 1 y 2: oraciones de relativo (who, that, which, omisión del pronombre), frases con it + when, gerundios como sujeto y objeto, y comparaciones con adjetivos, sustantivos y verbos. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (10 % de la nota).",
   "minutes": 85,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+  "weights": { "speaking": 10, "writing": 15, "listening": 20, "reading": 20, "grammar": 20, "vocabulary": 15 },
 
   "listening": {
     "parts": [

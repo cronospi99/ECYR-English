@@ -15,15 +15,15 @@
   "after": 2,
   "classes": "5–6",
   "title": "Checkpoint exam 1 · Units 1–2",
-  "intro_es": "Evalúa las unidades 1 y 2: el verbo to be con adjetivos posesivos, las preguntas con to be, las preguntas del presente simple con do/does y las expresiones de tiempo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 1 y 2: el verbo to be con adjetivos posesivos, las preguntas con to be, las preguntas del presente simple con do/does y las expresiones de tiempo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (10 % de la nota).",
   "minutes": 65,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

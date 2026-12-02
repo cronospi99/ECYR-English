@@ -9,9 +9,9 @@
   "after": 4,
   "classes": "14–15",
   "title": "Checkpoint exam 2 · Units 3–4",
-  "intro_es": "Evalúa las unidades 3 y 4: peticiones educadas (modales, Do you mind if, Would you mind + -ing), preguntas indirectas, pasado continuo frente a pasado simple y pasado perfecto. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, una historia de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 3 y 4: peticiones educadas (modales, Do you mind if, Would you mind + -ing), preguntas indirectas, pasado continuo frente a pasado simple y pasado perfecto. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, una historia de unas 100 palabras y 5 partes de speaking (10 % de la nota).",
   "minutes": 85,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+  "weights": { "speaking": 10, "writing": 15, "listening": 20, "reading": 20, "grammar": 20, "vocabulary": 15 },
 
   "listening": {
     "parts": [

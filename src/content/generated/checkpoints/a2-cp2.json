@@ -15,15 +15,15 @@
   "after": 4,
   "classes": "14–15",
   "title": "Checkpoint exam 2 · Units 3–4",
-  "intro_es": "Evalúa las unidades 3 y 4: too / enough / as … as, los deseos con wish, el pasado simple frente al presente perfecto (for, since, yet, already, so far) y los conectores de secuencia (first, then, after that, finally). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (historia de 35–45 palabras) y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 3 y 4: too / enough / as … as, los deseos con wish, el pasado simple frente al presente perfecto (for, since, yet, already, so far) y los conectores de secuencia (first, then, after that, finally). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (historia de 35–45 palabras) y 5 partes de speaking (10 % de la nota).",
   "minutes": 75,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

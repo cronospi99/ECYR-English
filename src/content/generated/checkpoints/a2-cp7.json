@@ -15,15 +15,15 @@
   "after": 14,
   "classes": "59–60",
   "title": "Checkpoint exam 7 · Units 13–14",
-  "intro_es": "Evalúa las unidades 13 y 14: los adjetivos en -ing y -ed (boring / bored), las cláusulas relativas con who, which, that y whose, los modales de certeza (must, might, can't) y los de permiso, obligación y prohibición (can, be allowed to, have to, mustn't, don't have to). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, un correo corto y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 13 y 14: los adjetivos en -ing y -ed (boring / bored), las cláusulas relativas con who, which, that y whose, los modales de certeza (must, might, can't) y los de permiso, obligación y prohibición (can, be allowed to, have to, mustn't, don't have to). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, un correo corto y 5 partes de speaking (10 % de la nota).",
   "minutes": 75,
   "weights": {
-    "speaking": 30,
+    "speaking": 10,
     "writing": 15,
-    "listening": 15,
-    "reading": 15,
-    "grammar": 15,
-    "vocabulary": 10
+    "listening": 20,
+    "reading": 20,
+    "grammar": 20,
+    "vocabulary": 15
   },
   "listening": {
     "parts": [

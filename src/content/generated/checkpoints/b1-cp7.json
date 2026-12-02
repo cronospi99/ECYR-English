@@ -9,9 +9,9 @@
   "after": 14,
   "classes": "59–60",
   "title": "Checkpoint exam 7 · Units 13–14",
-  "intro_es": "Evalúa las unidades 13 y 14: los modales en pasado para deducir (must / might / can't have) y para juzgar (should / could / would have), la pasiva para describir procesos (incluidos los modales pasivos) y las cláusulas de relativo especificativas y explicativas. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 13 y 14: los modales en pasado para deducir (must / might / can't have) y para juzgar (should / could / would have), la pasiva para describir procesos (incluidos los modales pasivos) y las cláusulas de relativo especificativas y explicativas. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (10 % de la nota).",
   "minutes": 85,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+  "weights": { "speaking": 10, "writing": 15, "listening": 20, "reading": 20, "grammar": 20, "vocabulary": 15 },
 
   "listening": {
     "parts": [

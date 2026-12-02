@@ -9,9 +9,9 @@
   "after": 12,
   "classes": "50–51",
   "title": "Checkpoint exam 6 · Units 11–12",
-  "intro_es": "Evalúa las unidades 11 y 12: las cláusulas de tiempo (before, after, once, the moment, as soon as, until, by the time), el arrepentimiento con should have, el tercer condicional, el propósito (to, in order to, so as to, so that, for + objeto + infinitivo) y las razones (because, since, because of, due to, the reason is that). Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, una historia de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "intro_es": "Evalúa las unidades 11 y 12: las cláusulas de tiempo (before, after, once, the moment, as soon as, until, by the time), el arrepentimiento con should have, el tercer condicional, el propósito (to, in order to, so as to, so that, for + objeto + infinitivo) y las razones (because, since, because of, due to, the reason is that). Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, una historia de unas 100 palabras y 5 partes de speaking (10 % de la nota).",
   "minutes": 85,
-  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+  "weights": { "speaking": 10, "writing": 15, "listening": 20, "reading": 20, "grammar": 20, "vocabulary": 15 },
 
   "listening": {
     "parts": [
