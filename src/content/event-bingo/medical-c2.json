@@ -9,9 +9,9 @@
   "items": [
     { "id": "prognosis", "name": "prognosis", "call": { "en": "A doctor's estimate of how an illness is likely to develop and how likely you are to recover." }, "extra": { "en": "Unlike a diagnosis, it looks forward." } },
     { "id": "contraindication", "name": "contraindication", "call": { "en": "A specific condition or factor that makes a particular treatment inadvisable because of the risk of harm." }, "extra": { "en": "Pregnancy is one for many drugs." } },
-    { "id": "palliative-care", "name": "palliative care", "call": { "en": "Care that focuses on comfort and quality of life for people with serious illness, rather than on cure." }, "extra": { "en": "It also supports the patient's family." } },
+    { "id": "palliative-care", "name": "palliative care", "call": { "en": "Treatment that focuses on comfort and quality of life for people with serious illness, rather than on cure." }, "extra": { "en": "It also supports the patient's family." } },
     { "id": "benign", "name": "benign", "call": { "en": "Describes a growth that is not cancerous and does not spread to other parts of the body." }, "extra": { "en": "Most moles are of this kind." } },
-    { "id": "malignant", "name": "malignant", "call": { "en": "Describes a tumour that can invade nearby tissue and spread, the term used for cancerous growths." }, "extra": { "en": "Doctors need a biopsy to tell the difference." } },
+    { "id": "malignant", "name": "malignant", "call": { "en": "Describes a tumour that is cancerous and can invade nearby tissue and spread." }, "extra": { "en": "Doctors need a biopsy to tell the difference." } },
     { "id": "comorbidity", "name": "comorbidity", "call": { "en": "The presence of one or more additional conditions occurring alongside a primary illness." }, "extra": { "en": "Diabetes and high blood pressure are common examples." } },
     { "id": "idiopathic", "name": "idiopathic", "call": { "en": "Describes a disease that arises with no known cause." }, "extra": { "en": "From Greek: idios, 'own', and pathos, 'suffering'." } },
     { "id": "asymptomatic", "name": "asymptomatic", "call": { "en": "Showing no outward signs of a disease despite being infected." }, "extra": { "en": "Such carriers can unknowingly spread infections." } },
@@ -21,8 +21,8 @@
     { "id": "prophylaxis", "name": "prophylaxis", "call": { "en": "Action taken to prevent a disease rather than to treat it, such as a vaccine or a preventive drug." }, "extra": { "en": "Malaria tablets for travellers are an example." } },
     { "id": "placebo", "name": "placebo", "call": { "en": "An inactive substance given in a trial that looks like the real treatment but contains no active ingredient." }, "extra": { "en": "People may feel better simply because they expect to." } },
     { "id": "adverse-reaction", "name": "adverse reaction", "call": { "en": "An unexpected and harmful response to a drug taken at the normal dose." }, "extra": { "en": "In the UK, it should be reported through the Yellow Card scheme." } },
-    { "id": "bedside-manner", "name": "bedside manner", "call": { "en": "The way in which a doctor behaves toward and communicates with patients, particularly with sensitivity." }, "extra": { "en": "A doctor can be brilliant yet lack a good one." } },
-    { "id": "congenital", "name": "congenital", "call": { "en": "Describes a condition that is present from birth, whether or not it is inherited." }, "extra": { "en": "It does not necessarily run in families." } },
+    { "id": "bedside-manner", "name": "bedside manner", "call": { "en": "The way in which a doctor behaves towards and communicates with patients, particularly with sensitivity." }, "extra": { "en": "A doctor can be brilliant yet lack a good one." } },
+    { "id": "congenital", "name": "congenital", "call": { "en": "Describes a condition that is present from birth, whether or not it runs in the family." }, "extra": { "en": "Some heart conditions are present at birth." } },
     { "id": "hereditary", "name": "hereditary", "call": { "en": "Passed down from parents to children through genes, though it may not appear until later in life." }, "extra": { "en": "A family history can show whether you are at risk." } },
     { "id": "pathogen", "name": "pathogen", "call": { "en": "A microorganism, such as a virus or a bacterium, that causes disease." }, "extra": { "en": "Hand-washing reduces exposure to them." } },
     { "id": "autoimmune", "name": "autoimmune", "call": { "en": "Describes a disease in which the body's defences mistakenly attack its own healthy tissue." }, "extra": { "en": "Type 1 diabetes and rheumatoid arthritis are examples." } },
@@ -30,6 +30,6 @@
     { "id": "antibiotic-resistance", "name": "antibiotic resistance", "call": { "en": "The ability of bacteria to survive drugs that once killed them, a growing global concern." }, "extra": { "en": "Overprescribing contributes to it." } },
     { "id": "differential-diagnosis", "name": "differential diagnosis", "call": { "en": "The process of distinguishing one disease from others that present with similar symptoms." }, "extra": { "en": "Doctors list possible causes and rule them out one by one." } },
     { "id": "evidence-based-medicine", "name": "evidence-based medicine", "call": { "en": "The practice of making clinical decisions using the best available research rather than tradition alone." }, "extra": { "en": "It combines research, expertise and patient preferences." } },
-    { "id": "holistic", "name": "holistic", "call": { "en": "Describes an approach that treats the whole person, physical, emotional and social, not just the symptoms." }, "extra": { "en": "It is often used in nursing and primary care." } }
+    { "id": "holistic", "name": "holistic", "call": { "en": "Describes an approach that treats the whole person – physical, emotional and social – not just the symptoms." }, "extra": { "en": "It is often used in nursing and primary care." } }
   ]
 }
