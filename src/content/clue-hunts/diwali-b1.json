@@ -82,7 +82,7 @@
           "kind": "clue",
           "prompt": {
             "en": "This is smaller and older than an electric light. It is made of clay and has a cotton wick. People fill it with oil and put it in windows and along paths to light up the night. What is it?",
-            "fr": "C'est plus petit et plus ancien qu'une lampe électrique. C'est en terre cuite et cela a une mèche en coton. On le remplit d'huile et on le pose aux fenêtres et le long des chemins pour éclairer la nuit. Qu'est-ce que c'est ?"
+            "fr": "Cet objet est plus petit et plus ancien qu'une lampe électrique. Il est en terre cuite et il a une mèche en coton. On le remplit d'huile et on le pose aux fenêtres et le long des chemins pour éclairer la nuit. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Diya", "fr": "Lampe à huile" },
           "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b"],
@@ -93,7 +93,7 @@
             "fr": "Sa flamme est plus petite que celle d'une bougie, mais il y en a beaucoup."
           },
           "funFact": {
-            "en": "At Diwali, people placed diyas in rows along windows, doors and paths.",
+            "en": "At Diwali, people place diyas in rows along windows, doors and paths.",
             "fr": "À Diwali, les gens placent des diyas en rangées le long des fenêtres, des portes et des chemins."
           },
           "source": "template",
@@ -112,8 +112,8 @@
       },
       "icon": "rama",
       "passage": {
-        "en": "Many years ago, Prince Rama lived in a forest for fourteen years. During that time, the demon king Ravana took his wife, Sita. Rama fought Ravana and won. After the war, Rama, Sita and his brother Lakshmana walked back to their city, Ayodhya. It was a very dark night because there was no moon. The people of Ayodhya wanted to show Rama the way, so they lit thousands of clay lamps. The city was brighter than ever.",
-        "fr": "Il y a très longtemps, le prince Rama a vécu quatorze ans dans une forêt. Pendant ce temps, le roi-démon Ravana a pris sa femme, Sita. Rama a combattu Ravana et il a gagné. Après la guerre, Rama, Sita et son frère Lakshmana sont rentrés à pied dans leur ville, Ayodhya. C'était une nuit très sombre parce qu'il n'y avait pas de lune. Les habitants d'Ayodhya voulaient montrer le chemin à Rama, alors ils ont allumé des milliers de lampes en terre cuite. La ville était plus lumineuse que jamais."
+        "en": "Many years ago, Prince Rama lived in a forest for fourteen years. During that time, the demon king Ravana took his wife, Sita. Rama fought Ravana and won. After the war, Rama, Sita and his brother Lakshmana returned to their city, Ayodhya. It was a very dark night because there was no moon. The people of Ayodhya wanted to show Rama the way, so they lit thousands of clay lamps. The city was brighter than ever.",
+        "fr": "Il y a très longtemps, le prince Rama a vécu quatorze ans dans une forêt. Pendant ce temps, le roi-démon Ravana a pris sa femme, Sita. Rama a combattu Ravana et il a gagné. Après la guerre, Rama, Sita et son frère Lakshmana sont rentrés dans leur ville, Ayodhya. C'était une nuit très sombre parce qu'il n'y avait pas de lune. Les habitants d'Ayodhya voulaient montrer le chemin à Rama, alors ils ont allumé des milliers de lampes en terre cuite. La ville était plus lumineuse que jamais."
       },
       "cards": [
         {
@@ -136,7 +136,10 @@
             "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
             "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
           ],
-          "reject": ["\\b(didn t|didnt|did not|n ont pas|ne l ont pas|not|never|jamais)\\b"],
+          "reject": [
+            "\\b(didn t|didnt|did not|never|not) (light|lit|line|lined|illuminat\\w*)\\b",
+            "\\b(n ont pas|n ont jamais|ne l ont pas) (allum|eclair|illumin|bord)\\w*"
+          ],
           "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
           "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
           "hint": {
@@ -170,7 +173,13 @@
             "\\b(victoire|triomphe) (du|de la) (bien|lumiere)\\b",
             "\\blumiere (sur|contre|vs|versus|vainc|l emporte sur|triomphe (sur|des|de l))( les| l)? (tenebres|obscurite)\\b",
             "\\bgood (and|n) ev[ie]l\\b",
-            "\\bbien (et|y) (le )?mal\\b"
+            "\\bbien (et|y) (le )?mal\\b",
+            "\\bgood(ness)? (always |will )?(wins?|triumphs?|prevails?)\\b",
+            "\\bev[ie]l (is |was )?(defeated|beaten|destroyed|loses?)\\b",
+            "\\b(defeat|end) of (the )?ev[ie]l\\b",
+            "\\bgood(ness)? is stronger than ev[ie]l\\b",
+            "\\b(le )?bien (gagne|triomphe|l emporte)\\b",
+            "\\b(le )?mal est vaincu\\b"
           ],
           "reject": [
             "\\bev[ie]l (over|vs|v|versus|against|beats?|defeats?|conquers?)( the)? good\\b",
@@ -197,7 +206,7 @@
           "shortLabel": { "en": "Riddle 1", "fr": "Énigme 1" },
           "kind": "riddle",
           "prompt": {
-            "en": "I was small, but I was brighter than the dark night. People put me in the street to guide Rama home. What am I?",
+            "en": "I was small, but thousands of us lit up the dark night. People put me in the street to guide Rama home. What am I?",
             "fr": "J'étais petite, mais j'étais plus brillante que la nuit sombre. On m'a posée dans la rue pour guider Rama jusqu'à chez lui. Qui suis-je ?"
           },
           "answer": { "en": "Diya", "fr": "Diya" },
@@ -238,8 +247,8 @@
           "shortLabel": { "en": "Card 5", "fr": "Carte 5" },
           "kind": "question",
           "prompt": {
-            "en": "What does the word Diwali mean, and what does the name describe?",
-            "fr": "Que signifie le mot Diwali, et que décrit ce nom ?"
+            "en": "What does the word Diwali literally mean?",
+            "fr": "Que signifie littéralement le mot Diwali ?"
           },
           "answer": { "en": "A row or series of lights", "fr": "Une rangée de lumières" },
           "accept": [
@@ -298,8 +307,8 @@
           "shortLabel": { "en": "Card 7", "fr": "Carte 7" },
           "kind": "question",
           "prompt": {
-            "en": "Why do families open their doors on the main night? Name the goddess they hope will visit them.",
-            "fr": "Pourquoi les familles ouvrent-elles leurs portes la nuit principale ? Nommez la déesse qu'elles espèrent accueillir."
+            "en": "On the main night, families open their doors. Which goddess do they hope will visit them?",
+            "fr": "La nuit principale, les familles ouvrent leurs portes. Quelle déesse espèrent-elles accueillir ?"
           },
           "answer": { "en": "Goddess Lakshmi", "fr": "Lakshmi" },
           "accept": ["\\b(maha ?)?(lakshmi|laxmi|laksmi|lakshmee|lackshmi)\\b"],
@@ -351,7 +360,7 @@
             "fr": "C'est une friandise indienne. Son nom commence par G."
           },
           "funFact": {
-            "en": "Indian sweets are a big part of Diwali: families shared them with friends and neighbors.",
+            "en": "Indian sweets are a big part of Diwali: families share them with friends and neighbors.",
             "fr": "Les friandises indiennes sont très importantes à Diwali : les familles les partagent avec leurs amis et leurs voisins."
           },
           "source": "canva",
@@ -386,8 +395,8 @@
           "shortLabel": { "en": "Riddle 4", "fr": "Énigme 4" },
           "kind": "riddle",
           "prompt": {
-            "en": "I am a round ball, often yellow. I am drier than a gulab jamun because nobody put me in syrup. People gave me to friends to celebrate. What am I?",
-            "fr": "Je suis une boule ronde, souvent jaune. Je suis plus sèche qu'un gulab jamun parce qu'on ne m'a pas mise dans du sirop. On m'offrait à ses amis pour fêter quelque chose. Qui suis-je ?"
+            "en": "I am a round ball, often yellow. I am drier than a gulab jamun because I am not soaked in syrup. People give me to friends when they celebrate. What am I?",
+            "fr": "Je suis une boule ronde, souvent jaune. Je suis plus sèche qu'un gulab jamun parce qu'on ne me trempe pas dans du sirop. On m'offre à ses amis pour fêter quelque chose. Qui suis-je ?"
           },
           "answer": { "en": "Ladoo", "fr": "Ladoo" },
           "accept": ["\\bla+d{1,2}(oo|u)s?\\b"],

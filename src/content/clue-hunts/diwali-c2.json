@@ -17,7 +17,7 @@
     {
       "id": "cp1",
       "code": "SPARK",
-      "title": { "en": "Lights and colors", "fr": "Lumières et couleurs" },
+      "title": { "en": "Lights and colours", "fr": "Lumières et couleurs" },
       "blurb": { "en": "Name three bright symbols of Diwali.", "fr": "Nommez trois symboles colorés de Diwali." },
       "icon": "fireworks",
       "passage": {
@@ -43,8 +43,8 @@
             "fr": "Le jeu de mots se cache dans le verbe : que fait-on à une mèche ?"
           },
           "funFact": {
-            "en": "Where bans or restrictions apply, many households have turned to lamps and rangoli, proving that the spirit of the night does not depend on the noise.",
-            "fr": "Là où des interdictions ou des restrictions s'appliquent, de nombreux foyers se sont tournés vers les lampes et les rangoli, prouvant que l'esprit de la nuit ne dépend pas du bruit."
+            "en": "Where bans or restrictions apply, many households have turned to lamps and rangoli, suggesting that, for many, the spirit of the night does not depend on the noise.",
+            "fr": "Là où des interdictions ou des restrictions s'appliquent, de nombreux foyers se sont tournés vers les lampes et les rangoli, signe que, pour beaucoup, l'esprit de la nuit ne dépend pas du bruit."
           },
           "source": "template",
           "enabled": true,
@@ -56,8 +56,8 @@
           "shortLabel": { "en": "Card 2", "fr": "Carte 2" },
           "kind": "clue",
           "prompt": {
-            "en": "More a gesture than a decoration: threshold art laid in coloured powder, rice flour or petals, trampled, scattered or blown away within days, and no one minds, because the point is the welcome, not the permanence. What is it?",
-            "fr": "Plus un geste qu'une décoration : un art du seuil fait de poudre colorée, de farine de riz ou de pétales, piétiné, dispersé ou emporté par le vent en quelques jours, et personne ne s'en soucie, car l'essentiel est l'accueil, pas la durée. Qu'est-ce que c'est ?"
+            "en": "More a gesture than a decoration: threshold art laid in coloured powder, rice flour or petals, scuffed, scattered or blown away within days, and no one minds, because the point is the welcome, not the permanence. What is it?",
+            "fr": "Plus un geste qu'une décoration : un art du seuil fait de poudre colorée, de farine de riz ou de pétales, effacé, dispersé ou emporté par le vent en quelques jours, et personne ne s'en soucie, car l'essentiel est l'accueil, pas la durée. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Rangoli", "fr": "Rangoli" },
           "accept": ["\\brangolis?\\b"],
@@ -81,7 +81,7 @@
           "shortLabel": { "en": "Card 3", "fr": "Carte 3" },
           "kind": "clue",
           "prompt": {
-            "en": "It is the proverbial small light: a clay vessel, a pinch of oil, a thread of cotton, and, as the saying goes, a single one can disperse a great deal of darkness. Name this humble hero of the festival.",
+            "en": "It is the proverbial small light: a clay vessel, a few drops of oil, a thread of cotton, and, as the saying goes, a single one can disperse a great deal of darkness. Name this humble hero of the festival.",
             "fr": "C'est la petite lumière proverbiale : un récipient d'argile, un soupçon d'huile, un brin de coton, et, comme on dit, une seule peut dissiper beaucoup d'obscurité. Nommez ce modeste héros de la fête."
           },
           "answer": { "en": "Diya", "fr": "Lampe à huile" },
@@ -89,8 +89,8 @@
           "fuzzy": ["lampe", "lamps", "diya", "diyas"],
           "nudge": ["lampara|vela"],
           "hint": {
-            "en": "Think of the proverb about lighting one of these rather than cursing the dark.",
-            "fr": "Pensez au proverbe qui conseille d'en allumer une plutôt que de maudire l'obscurité."
+            "en": "Clay, oil and a cotton wick: the festival's name means a row of these.",
+            "fr": "Terre cuite, huile, mèche : le nom de la fête signifie une rangée de ces objets."
           },
           "funFact": {
             "en": "The festival's very name means a row of these.",
@@ -112,8 +112,8 @@
       },
       "icon": "rama",
       "passage": {
-        "en": "Ask a dozen people why Diwali is celebrated and you may well receive a dozen answers. In much of northern India the festival is bound up with Rama's return to Ayodhya after fourteen years of exile, having vanquished Ravana; the citizens, so the telling goes, refused to let him arrive in the dark and lit every street. In Bengal the same night belongs to Kali; in parts of the south, the day before is tied to Krishna's defeat of Narakasura; Jains remember Mahavira's attainment of liberation; Sikhs mark Bandi Chhor Divas. It would be naive to treat these as rival versions of one truth. The recurring motif, a flame set against the night, seems to matter more than any single plot, which may explain why the festival has travelled so well beyond the communities that first celebrated it.",
-        "fr": "Demandez à une douzaine de personnes pourquoi on célèbre Diwali et vous recevrez sans doute une douzaine de réponses. Dans une grande partie du nord de l'Inde, la fête est liée au retour de Rama à Ayodhya après quatorze ans d'exil, ayant vaincu Ravana ; les habitants, dit-on, refusèrent de le laisser arriver dans le noir et illuminèrent chaque rue. Au Bengale, la même nuit appartient à Kali ; dans certaines régions du sud, la veille est liée à la victoire de Krishna sur Narakasura ; les jaïns se souviennent de l'accession de Mahavira à la libération ; les sikhs célèbrent Bandi Chhor Divas. Il serait naïf d'y voir des versions rivales d'une même vérité. Le motif récurrent, une flamme dressée contre la nuit, semble compter plus que n'importe quelle intrigue, ce qui peut expliquer pourquoi la fête a si bien voyagé au-delà des communautés qui l'ont d'abord célébrée."
+        "en": "Ask a dozen people why Diwali is celebrated and you may well receive a dozen answers. In much of northern India the festival is bound up with Rama's return to Ayodhya after fourteen years of exile and his victory over Ravana; the citizens, so the telling goes, refused to let him arrive in the dark and lit every street. In Bengal the same night belongs to Kali; in parts of the south, the day before is tied to Krishna's defeat of Narakasura; Jains remember Mahavira's attainment of liberation; Sikhs mark Bandi Chhor Divas. It would be naive to treat these as rival versions of one truth. The recurring motif, a flame set against the night, seems to matter more than any single plot, which may explain why the festival has travelled so well beyond the communities that first celebrated it.",
+        "fr": "Demandez à une douzaine de personnes pourquoi on célèbre Diwali et vous recevrez sans doute une douzaine de réponses. Dans une grande partie du nord de l'Inde, la fête est liée au retour de Rama à Ayodhya après quatorze ans d'exil et à sa victoire sur Ravana ; les habitants, dit-on, refusèrent de le laisser arriver dans le noir et illuminèrent chaque rue. Au Bengale, la même nuit appartient à Kali ; dans certaines régions du sud, la veille est liée à la victoire de Krishna sur Narakasura ; les jaïns se souviennent de l'accession de Mahavira à la libération ; les sikhs célèbrent Bandi Chhor Divas. Il serait naïf d'y voir des versions rivales d'une même vérité. Le motif récurrent, une flamme dressée contre la nuit, semble compter plus que n'importe quelle intrigue, ce qui peut expliquer pourquoi la fête a si bien voyagé au-delà des communautés qui l'ont d'abord célébrée."
       },
       "cards": [
         {
@@ -156,7 +156,7 @@
           "options": [
             "That most of the accounts are historically inaccurate.",
             "That Rama's story is considered the least authentic.",
-            "That the festival originated outside India.",
+            "That the different communities disagree about which story is true.",
             "That its meaning is anchored more in a shared symbol than in a single narrative."
           ],
           "correct": 3,
@@ -186,7 +186,7 @@
           "fuzzy": ["lampe", "lamps", "diya", "diyas"],
           "nudge": ["lampara|vela"],
           "hint": {
-            "en": "Deepavali: what is the second half of the translation, a row of what?",
+            "en": "Deepavali means \"a row of ...\" what?",
             "fr": "Deepavali : une rangée de quoi, dans la traduction ?"
           },
           "funFact": {
@@ -209,8 +209,8 @@
       },
       "icon": "lakshmi",
       "passage": {
-        "en": "\"Diwali\" is the everyday contraction of Deepavali, which parses as deepa (lamp) and avali (row): a row of lamps. The festival is conventionally spread over five days, though regional practice bends the calendar. Its pivotal night, the new-moon amavasya, is given to Lakshmi, goddess of wealth and prosperity, whose favour is sought by scrubbing homes, settling debts and leaving doors ajar. It is a nice irony that the festival's most luminous night should fall on the moonless one; and a nicer one that a holiday ostensibly about fortune is, in practice, so much about hospitality and giving.",
-        "fr": "« Diwali » est la contraction courante de Deepavali, qui se décompose en deepa (lampe) et avali (rangée) : une rangée de lampes. La fête s'étale conventionnellement sur cinq jours, bien que les pratiques régionales plient le calendrier. Sa nuit pivot, l'amavasya de la nouvelle lune, est consacrée à Lakshmi, déesse de la richesse et de la prospérité, dont on recherche la faveur en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes. C'est une belle ironie que la nuit la plus lumineuse de la fête tombe précisément la nuit sans lune ; et une plus belle encore qu'une fête censée parler de fortune parle en pratique autant d'hospitalité et de don."
+        "en": "\"Diwali\" is the everyday contraction of Deepavali, which parses as deepa (lamp) and avali (row): a row of lamps. The festival is conventionally spread over five days, though regional practice bends the calendar. Its pivotal night, amavasya, the new-moon night, is given to Lakshmi, goddess of wealth and prosperity, whose favour is sought by scrubbing homes, settling debts and leaving doors ajar. It is a nice irony that the festival's most luminous night should fall on the moonless one; and a nicer one that a holiday ostensibly about fortune is, in practice, so much about hospitality and giving.",
+        "fr": "« Diwali » est la contraction courante de Deepavali, qui se décompose en deepa (lampe) et avali (rangée) : une rangée de lampes. La fête s'étale conventionnellement sur cinq jours, bien que les pratiques régionales prennent des libertés avec le calendrier. Sa nuit centrale, l'amavasya, la nuit de la nouvelle lune, est consacrée à Lakshmi, déesse de la richesse et de la prospérité, dont on recherche la faveur en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes. C'est une belle ironie que la nuit la plus lumineuse de la fête tombe précisément la nuit sans lune ; et une plus belle encore qu'une fête censée parler de fortune parle en pratique autant d'hospitalité et de don."
       },
       "cards": [
         {
@@ -247,8 +247,8 @@
           "shortLabel": { "en": "Card 6", "fr": "Carte 6" },
           "kind": "question",
           "prompt": {
-            "en": "Counting the night devoted to Lakshmi as its centrepiece, over how many days is the festival conventionally spread? Give a number.",
-            "fr": "En comptant la nuit consacrée à Lakshmi comme point central, sur combien de jours la fête s'étale-t-elle conventionnellement ? Donnez un nombre."
+            "en": "Over how many days is the festival conventionally spread? Give a number.",
+            "fr": "Sur combien de jours la fête s'étale-t-elle conventionnellement ? Donnez un nombre."
           },
           "answer": { "en": "5 days", "fr": "5 jours" },
           "accept": ["(?<!\\d)5(?!\\d)", "\\bfive\\b", "\\bcinq\\b"],
@@ -278,7 +278,7 @@
           "kind": "question",
           "prompt": {
             "en": "Which goddess of wealth and prosperity is invoked on the pivotal night, her favour being sought by scrubbing homes, settling debts and leaving doors ajar?",
-            "fr": "Quelle déesse de la richesse et de la prospérité est invoquée la nuit pivot, sa faveur étant recherchée en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes ?"
+            "fr": "Quelle déesse de la richesse et de la prospérité est invoquée la nuit centrale, sa faveur étant recherchée en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes ?"
           },
           "answer": { "en": "Goddess Lakshmi", "fr": "Lakshmi" },
           "accept": ["\\b(maha ?)?(lakshmi|laxmi|laksmi|lakshmee|lackshmi)\\b"],
@@ -318,8 +318,8 @@
           "shortLabel": { "en": "Riddle 2", "fr": "Énigme 2" },
           "kind": "riddle",
           "prompt": {
-            "en": "Dark, glossy and drowned in syrup, these dumplings of reduced milk are the sweet that most reliably divides a room into those who can eat one and those who cannot stop at three.",
-            "fr": "Sombres, brillants et noyés de sirop, ces beignets de lait réduit sont la friandise qui divise le plus sûrement une pièce entre ceux qui peuvent en manger une et ceux qui ne s'arrêtent pas à trois. Lesquels ?"
+            "en": "Dark, glossy and drowned in syrup, these dumplings of reduced milk are the sweet that most reliably divides a room into those who can manage only one and those who cannot stop at three. What are they?",
+            "fr": "Sombres, brillants et noyés de sirop, ces beignets de lait réduit sont la friandise qui divise le plus sûrement une pièce entre ceux qui ne peuvent en manger qu'un et ceux qui ne s'arrêtent pas à trois. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Gulab jamun", "fr": "Gulab jamun" },
           "accept": ["\\bgulaa?b\\b", "\\bgulaa?b ?jam(u|oo|o|a|i)ns?\\b"],
@@ -343,8 +343,8 @@
           "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
           "kind": "riddle",
           "prompt": {
-            "en": "A swirl that looks improvised but is anything but: batter piped into hot oil in concentric coils, then dunked in sugar syrup, so crisp-yet-sticky that eating it neatly is a lost cause. In colloquial speech its tangled shape is a byword for anything convoluted. What is it?",
-            "fr": "Une volute qui semble improvisée mais qui ne l'est pas du tout : de la pâte versée dans l'huile chaude en spirales concentriques, puis plongée dans du sirop de sucre, si croustillante et collante qu'il est vain d'espérer la manger proprement. Dans le langage familier, sa forme enchevêtrée évoque tout ce qui est compliqué. Qu'est-ce que c'est ?"
+            "en": "A swirl that looks improvised but is anything but: batter piped into hot oil in looping spirals, then dunked in sugar syrup, so crisp-yet-sticky that eating it neatly is a lost cause. In colloquial Hindi its tangled shape is a byword for anything convoluted. What is it?",
+            "fr": "Une volute qui semble improvisée mais qui ne l'est pas du tout : de la pâte versée dans l'huile chaude en spirales entrelacées, puis plongée dans du sirop de sucre, si croustillante et collante qu'il est vain d'espérer la manger proprement. En hindi familier, sa forme enchevêtrée évoque tout ce qui est compliqué. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Jalebi", "fr": "Jalebi" },
           "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],

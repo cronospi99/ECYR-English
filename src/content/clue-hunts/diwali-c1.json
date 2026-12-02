@@ -17,11 +17,11 @@
     {
       "id": "cp1",
       "code": "SPARK",
-      "title": { "en": "Lights and colors", "fr": "Lumières et couleurs" },
+      "title": { "en": "Lights and colours", "fr": "Lumières et couleurs" },
       "blurb": { "en": "Name three bright symbols of Diwali.", "fr": "Nommez trois symboles colorés de Diwali." },
       "icon": "fireworks",
       "passage": {
-        "en": "Diwali night is, above all, a spectacle of light and colour, yet not every part of it is uncontested. Some customs are cherished for their continuity; others are being quietly reconsidered. The three clues below concern customs from each camp.",
+        "en": "Diwali night is, above all, a spectacle of light and colour, yet not every part of it goes unquestioned. Some customs are cherished for their continuity; others are being quietly reconsidered. The three clues below concern customs from both camps.",
         "fr": "La nuit de Diwali est avant tout un spectacle de lumière et de couleur, mais tout n'y fait pas consensus. Certaines coutumes sont chéries pour leur continuité ; d'autres sont discrètement remises en question. Les trois indices ci-dessous concernent des coutumes des deux camps."
       },
       "cards": [
@@ -81,8 +81,8 @@
           "shortLabel": { "en": "Card 3", "fr": "Carte 3" },
           "kind": "clue",
           "prompt": {
-            "en": "A shallow vessel of baked clay holding oil or ghee and a cotton wick, it is the humblest yet most emblematic source of light at the festival; its Sanskrit root, deepa, even gives the festival its name. What is it?",
-            "fr": "Un petit récipient peu profond en terre cuite contenant de l'huile ou du ghee et une mèche en coton : c'est la source de lumière la plus modeste, mais la plus emblématique, de la fête ; sa racine sanskrite, deepa, donne même son nom au festival. Qu'est-ce que c'est ?"
+            "en": "A shallow vessel of baked clay holding oil or ghee and a cotton wick, it is the humblest yet most emblematic source of light at the festival; its Sanskrit name, deepa, even supplies the first half of the festival's name. What is it?",
+            "fr": "Un petit récipient peu profond en terre cuite contenant de l'huile ou du ghee et une mèche en coton : c'est la source de lumière la plus modeste, mais la plus emblématique, de la fête ; son nom sanskrit, deepa, fournit même la première moitié du nom de la fête. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Diya", "fr": "Lampe à huile" },
           "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b", "\\bdee?pa(m)?s?\\b"],
@@ -113,7 +113,7 @@
       "icon": "rama",
       "passage": {
         "en": "In the version of events most widely told in northern India, Rama returned to Ayodhya after fourteen years of exile, having defeated Ravana, who had abducted his wife, Sita. The night was moonless; the citizens, unwilling to let their prince arrive in darkness, are said to have lined every street with thousands of clay lamps. Yet the festival is by no means the property of a single narrative. In parts of southern India the emphasis falls on Krishna's defeat of the demon Narakasura; for Jains the day marks Mahavira's nirvana; and Sikhs observe Bandi Chhor Divas, commemorating Guru Hargobind's release. What unites these accounts is less a shared plot than a shared image: light confronting darkness.",
-        "fr": "Dans la version la plus répandue dans le nord de l'Inde, Rama est revenu à Ayodhya après quatorze ans d'exil, ayant vaincu Ravana, qui avait enlevé sa femme, Sita. La nuit était sans lune ; les habitants, refusant de laisser leur prince arriver dans l'obscurité, auraient bordé chaque rue de milliers de lampes en terre cuite. Pourtant, la fête n'est en aucun cas la propriété d'un seul récit. Dans certaines régions du sud de l'Inde, l'accent est mis sur la victoire de Krishna sur le démon Narakasura ; pour les jaïns, ce jour marque le nirvana de Mahavira ; et les sikhs célèbrent Bandi Chhor Divas, en souvenir de la libération du gourou Hargobind. Ce qui unit ces récits n'est pas tant une intrigue commune qu'une image commune : la lumière face à l'obscurité."
+        "fr": "Dans la version la plus répandue dans le nord de l'Inde, Rama est revenu à Ayodhya après quatorze ans d'exil, ayant vaincu Ravana, qui avait enlevé sa femme, Sita. La nuit était sans lune ; les habitants, refusant de laisser leur prince arriver dans l'obscurité, auraient bordé chaque rue de milliers de lampes en terre cuite. Pourtant, la fête n'est en aucun cas la propriété d'un seul récit. Dans certaines régions du sud de l'Inde, l'accent est mis sur la victoire de Krishna sur le démon Narakasura ; pour les jaïns, ce jour marque le nirvana de Mahavira ; et les sikhs célèbrent Bandi Chhor Divas, en souvenir de la libération du Guru Hargobind. Ce qui unit ces récits n'est pas tant une intrigue commune qu'une image commune : la lumière face à l'obscurité."
       },
       "cards": [
         {
@@ -136,7 +136,10 @@
             "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
             "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
           ],
-          "reject": ["\\b(didn t|didnt|did not|n ont pas|ne l ont pas|not|never|jamais)\\b"],
+          "reject": [
+            "\\b(didn t|didnt|did not|never|not) (light|lit|line|lined|illuminat\\w*)\\b",
+            "\\b(n ont pas|n ont jamais|ne l ont pas) (allum|eclair|illumin|bord)\\w*"
+          ],
           "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
           "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
           "hint": {
@@ -161,10 +164,10 @@
             "fr": "Que laisse entendre le texte au sujet de l'histoire du retour de Rama ?"
           },
           "options": [
-            "It is the only account of Diwali's origins accepted across India.",
-            "It is a modern invention that replaced older traditions.",
+            "It is the only account of Diwali's origins that is accepted in every region of India.",
+            "It is a fairly recent invention that gradually replaced older regional traditions.",
             "It is one of several traditions, linked to the others by the imagery of light overcoming darkness.",
-            "It has little to do with the lighting of lamps."
+            "It explains the festival's name but has little to do with lighting lamps."
           ],
           "correct": 2,
           "hint": {
@@ -216,8 +219,8 @@
       },
       "icon": "lakshmi",
       "passage": {
-        "en": "\"Diwali\" is the colloquial contraction of the Sanskrit Deepavali, literally \"a row of lamps\" (deepa, lamp; avali, row). Although the main festivities are conventionally spread over five days, regional customs vary, and in some communities the celebrations are condensed or extended. The third day, falling on the new-moon night, is devoted to Lakshmi, goddess of wealth and prosperity. Her worship is bound up with an ethos of renewal: debts are settled, homes are scrubbed and thresholds adorned, in the belief that she favours households that are clean and welcoming. It would be a mistake, however, to read the festival as a celebration of money alone; for many families the emphasis falls on gratitude and generosity.",
-        "fr": "« Diwali » est la contraction courante du mot sanskrit Deepavali, littéralement « une rangée de lampes » (deepa, lampe ; avali, rangée). Bien que les principales festivités s'étalent conventionnellement sur cinq jours, les coutumes régionales varient, et dans certaines communautés les célébrations sont condensées ou prolongées. Le troisième jour, qui tombe la nuit de la nouvelle lune, est consacré à Lakshmi, déesse de la richesse et de la prospérité. Son culte est lié à un esprit de renouveau : on règle ses dettes, on récure la maison et on orne les seuils, car on croit qu'elle favorise les foyers propres et accueillants. Ce serait pourtant une erreur de voir dans la fête une simple célébration de l'argent ; pour beaucoup de familles, l'accent est mis sur la gratitude et la générosité."
+        "en": "\"Diwali\" is the Hindi form of the Sanskrit Deepavali, literally \"a row of lamps\" (deepa, lamp; avali, row). Although the main festivities are conventionally spread over five days, regional customs vary, and in some communities the celebrations are condensed or extended. The third day, falling on the new-moon night, is devoted to Lakshmi, goddess of wealth and prosperity. Her worship is bound up with an ethos of renewal: debts are settled, homes are scrubbed and thresholds adorned, in the belief that she favours households that are clean and welcoming. It would be a mistake, however, to read the festival as a celebration of money alone; for many families the emphasis falls on gratitude and generosity.",
+        "fr": "« Diwali » est la forme hindi du mot sanskrit Deepavali, littéralement « une rangée de lampes » (deepa, lampe ; avali, rangée). Bien que les principales festivités s'étalent conventionnellement sur cinq jours, les coutumes régionales varient, et dans certaines communautés les célébrations sont condensées ou prolongées. Le troisième jour, qui tombe la nuit de la nouvelle lune, est consacré à Lakshmi, déesse de la richesse et de la prospérité. Son culte est lié à un esprit de renouveau : on règle ses dettes, on récure la maison et on orne les seuils, car on croit qu'elle favorise les foyers propres et accueillants. Ce serait pourtant une erreur de voir dans la fête une simple célébration de l'argent ; pour beaucoup de familles, l'accent est mis sur la gratitude et la générosité."
       },
       "cards": [
         {
@@ -314,7 +317,7 @@
       "icon": "sweets",
       "passage": {
         "en": "To exchange sweets at Diwali is to do more than indulge: it is a small ritual of goodwill, repeated from doorstep to doorstep. Each region has its favourites, and the debate over whose recipe is best is, for many families, part of the pleasure. Four of the best known are described in the riddles below.",
-        "fr": "Échanger des friandises à Diwali, c'est faire plus que se faire plaisir : c'est un petit rituel de bonne volonté, répété de seuil en seuil. Chaque région a ses favorites, et le débat sur la meilleure recette fait, pour beaucoup de familles, partie du plaisir. Quatre des plus connues sont décrites dans les énigmes ci-dessous."
+        "fr": "Échanger des friandises à Diwali, c'est faire plus que se faire plaisir : c'est un petit rituel de bienveillance, répété de seuil en seuil. Chaque région a ses favorites, et le débat sur la meilleure recette fait, pour beaucoup de familles, partie du plaisir. Quatre des plus connues sont décrites dans les énigmes ci-dessous."
       },
       "cards": [
         {
@@ -336,7 +339,7 @@
           },
           "funFact": {
             "en": "Indian sweets are a big part of Diwali: sharing them is as much a gesture of goodwill as a treat.",
-            "fr": "Les friandises indiennes sont très importantes à Diwali : les partager est autant un geste de bonne volonté qu'une gourmandise."
+            "fr": "Les friandises indiennes sont très importantes à Diwali : les partager est autant un geste d'amitié qu'une gourmandise."
           },
           "source": "canva",
           "enabled": true,
@@ -348,8 +351,8 @@
           "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
           "kind": "riddle",
           "prompt": {
-            "en": "A coil of fermented batter, fried and then dunked in saffron-tinged syrup: crisp at the edge, sticky at the centre, and unmistakably orange. Its winding shape has lent itself to colloquial comparisons for anything convoluted. What is it?",
-            "fr": "Une spirale de pâte fermentée, frite puis plongée dans un sirop teinté de safran : croustillante sur les bords, collante au centre, et résolument orange. Sa forme sinueuse prête à des comparaisons familières pour tout ce qui est compliqué. Qu'est-ce que c'est ?"
+            "en": "A coil of fermented batter, fried and then dunked in saffron-tinged syrup: crisp at the edge, sticky at the centre, and unmistakably orange. In colloquial Hindi, its winding shape is a byword for anything convoluted. What is it?",
+            "fr": "Une spirale de pâte fermentée, frite puis plongée dans un sirop teinté de safran : croustillante sur les bords, collante au centre, et résolument orange. En hindi familier, sa forme sinueuse évoque tout ce qui est compliqué. Qu'est-ce que c'est ?"
           },
           "answer": { "en": "Jalebi", "fr": "Jalebi" },
           "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],

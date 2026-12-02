@@ -40,7 +40,7 @@
           "nudge": ["fuegos artificiales|cohetes|polvora"],
           "hint": {
             "en": "Look at the sky at night. Boom! Red, green, gold.",
-            "fr": "Regarde le ciel la nuit. Boum ! Rouge, vert, doré."
+            "fr": "Regardez le ciel la nuit. Boum ! Rouge, vert, doré."
           },
           "funFact": {
             "en": "There are fireworks in the sky at Diwali.",
@@ -112,8 +112,8 @@
       },
       "icon": "rama",
       "passage": {
-        "en": "Rama is a prince. Sita is his wife. Lakshmana is his brother. Ravana is a bad king. Rama wins. Then Rama, Sita and Lakshmana go home to Ayodhya. It is a dark night. The people of Ayodhya are happy. There are many small lights in the street.",
-        "fr": "Rama est un prince. Sita est sa femme. Lakshmana est son frère. Ravana est un mauvais roi. Rama gagne. Puis Rama, Sita et Lakshmana rentrent à Ayodhya. C'est une nuit sombre. Les habitants d'Ayodhya sont contents. Il y a beaucoup de petites lumières dans la rue."
+        "en": "Rama is a prince. Sita is his wife. Lakshmana is his brother. Ravana is a bad king. Rama fights Ravana and wins. Then Rama, Sita and Lakshmana go home to Ayodhya. It is a dark night. The people of Ayodhya are happy. There are many small lights in the street.",
+        "fr": "Rama est un prince. Sita est sa femme. Lakshmana est son frère. Ravana est un mauvais roi. Rama combat Ravana et gagne. Puis Rama, Sita et Lakshmana rentrent à Ayodhya. C'est une nuit sombre. Les habitants d'Ayodhya sont contents. Il y a beaucoup de petites lumières dans la rue."
       },
       "cards": [
         {
@@ -123,7 +123,7 @@
           "kind": "question",
           "prompt": {
             "en": "It is a dark night. What do the people of Ayodhya light for Rama?",
-            "fr": "C'est une nuit sombre. Que font briller les habitants d'Ayodhya pour Rama ?"
+            "fr": "C'est une nuit sombre. Qu'est-ce que les habitants d'Ayodhya allument pour Rama ?"
           },
           "answer": {
             "en": "Diyas (clay lamps)",
@@ -136,12 +136,15 @@
             "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
             "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
           ],
-          "reject": ["\\b(didn t|didnt|did not|n ont pas|ne l ont pas|not|never|jamais)\\b"],
+          "reject": [
+            "\\b(didn t|didnt|did not|never|not) (light|lit|line|lined|illuminat\\w*)\\b",
+            "\\b(n ont pas|n ont jamais|ne l ont pas) (allum|eclair|illumin|bord)\\w*"
+          ],
           "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
           "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
           "hint": {
             "en": "Read the last sentence. There are many small lights in the street.",
-            "fr": "Lis la dernière phrase. Il y a beaucoup de petites lumières dans la rue."
+            "fr": "Lisez la dernière phrase. Il y a beaucoup de petites lumières dans la rue."
           },
           "funFact": {
             "en": "Rama comes home to Ayodhya after 14 years. The people light thousands of clay lamps (diyas).",
@@ -160,8 +163,8 @@
             "en": "Rama is good. Ravana is bad. Who wins in the story: good or bad?",
             "fr": "Rama est bon. Ravana est mauvais. Qui gagne dans l'histoire : le bien ou le mal ?"
           },
-          "answer": { "en": "Good wins over bad", "fr": "Le bien gagne sur le mal" },
-          "accept": ["\\b(good|goodness|bien|light|lumiere|rama)\\b"],
+          "answer": { "en": "Good wins over bad", "fr": "Le bien l'emporte sur le mal" },
+          "accept": ["\\b(good|goodness|bien|bon|light|lumiere|rama)\\b"],
           "reject": [
             "^(the |le )?(bad|evil|mal|ravana)\\b",
             "\\b(bad|evil|mal|ravana) (wins?|beats?|over|sur|gagne)\\b",
@@ -170,8 +173,8 @@
           "fuzzy": ["lumiere"],
           "nudge": ["\\b(bueno|buenos)\\b"],
           "hint": {
-            "en": "Rama is the hero. Who is the hero: good or bad?",
-            "fr": "Rama est le héros. Qui est le héros : le bien ou le mal ?"
+            "en": "Rama is the hero. Is Rama good or bad?",
+            "fr": "Rama est le héros. Est-il bon ou mauvais ?"
           },
           "funFact": {
             "en": "The story shows good over evil, and light over darkness.",
@@ -218,8 +221,8 @@
       },
       "icon": "lakshmi",
       "passage": {
-        "en": "Diwali is a festival of lights. The word Diwali is short for Deepavali. Deepa is light. Vali is row. Diwali is a five-day festival. On the big night, families clean the house. They light lamps and open the door. They say hello to Lakshmi. She is the goddess of money and good luck.",
-        "fr": "Diwali est la fête des lumières. Le mot Diwali est la forme courte de Deepavali. Deepa veut dire lumière. Vali veut dire rangée. Diwali est une fête de cinq jours. Le grand soir, les familles nettoient la maison. Elles allument des lampes et ouvrent la porte. Elles disent bonjour à Lakshmi. C'est la déesse de l'argent et de la chance."
+        "en": "Diwali is a festival of lights. The word Diwali is short for Deepavali. Deepa means light. Avali means row. Diwali is a five-day festival. On the big night, families clean the house. They light lamps and open the door. They welcome Lakshmi. She is the goddess of money and good luck.",
+        "fr": "Diwali est la fête des lumières. Le mot Diwali est la forme courte de Deepavali. Deepa veut dire lumière. Avali veut dire rangée. Diwali est une fête de cinq jours. Le grand soir, les familles nettoient la maison. Elles allument des lampes et ouvrent la porte. Elles accueillent Lakshmi. C'est la déesse de l'argent et de la chance."
       },
       "cards": [
         {
@@ -241,8 +244,8 @@
             "fr": "Deepa veut dire lumière. Une rangée est une ligne de choses."
           },
           "funFact": {
-            "en": "Diwali comes from the word Deepavali (deepa = light, vali = row).",
-            "fr": "Diwali vient du mot Deepavali (deepa = lumière, vali = rangée)."
+            "en": "Diwali comes from the word Deepavali (deepa = light, avali = row).",
+            "fr": "Diwali vient du mot Deepavali (deepa = lumière, avali = rangée)."
           },
           "source": "template",
           "enabled": true,
@@ -292,8 +295,8 @@
           "fuzzy": ["lakshmi", "laksmi", "laxmi"],
           "nudge": [],
           "hint": {
-            "en": "Read the last sentence of the text. Her name starts with L.",
-            "fr": "Lis la dernière phrase du texte. Son nom commence par L."
+            "en": "Read the last two sentences of the text. Her name starts with L.",
+            "fr": "Lisez les deux dernières phrases du texte. Son nom commence par L."
           },
           "funFact": {
             "en": "On the big night, families light lamps and open the door for Lakshmi.",
@@ -372,8 +375,8 @@
           "shortLabel": { "en": "Riddle 4", "fr": "Énigme 4" },
           "kind": "riddle",
           "prompt": {
-            "en": "I am a small, round, yellow sweet. I am not in syrup. People give me at parties. What am I?",
-            "fr": "Je suis une petite friandise ronde et jaune. Je ne suis pas dans du sirop. On m'offre pendant les fêtes. Qui suis-je ?"
+            "en": "I am a small, round, yellow sweet. I am not in syrup. People share me at parties. What am I?",
+            "fr": "Je suis une petite friandise ronde et jaune. Je ne suis pas dans du sirop. On me partage pendant les fêtes. Qui suis-je ?"
           },
           "answer": { "en": "Ladoo", "fr": "Ladoo" },
           "accept": ["\\bla+d{1,2}(oo|u)s?\\b"],

@@ -40,7 +40,7 @@
           "nudge": ["fuegos artificiales|cohetes|polvora"],
           "hint": {
             "en": "They are set off at night, and some families now choose quieter ways to celebrate instead.",
-            "fr": "On les tire la nuit, et certaines familles choisissent aujourd'hui des façons plus calmes de fêter."
+            "fr": "On les tire la nuit, et certaines familles choisissent aujourd'hui des façons plus calmes de célébrer."
           },
           "funFact": {
             "en": "Many communities now encourage lamps and rangoli instead of loud fireworks, to protect people, pets and air quality.",
@@ -56,16 +56,16 @@
           "shortLabel": { "en": "Card 2", "fr": "Carte 2" },
           "kind": "clue",
           "prompt": {
-            "en": "This art form is made on the ground at entrances, using colored powder, rice flour or flower petals. It is believed to welcome guests and attract good fortune. What is it called?",
-            "fr": "Cet art est réalisé sur le sol, aux entrées, avec de la poudre colorée, de la farine de riz ou des pétales de fleurs. On pense qu'il accueille les invités et attire la bonne fortune. Comment s'appelle-t-il ?"
+            "en": "This art form is made on the ground at entrances, using colored powder, rice flour or flower petals. It is meant to welcome guests and is believed to attract good fortune. What is it called?",
+            "fr": "Cet art est réalisé sur le sol, aux entrées, avec de la poudre colorée, de la farine de riz ou des pétales de fleurs. Il est censé accueillir les invités et l'on pense qu'il attire la bonne fortune. Comment s'appelle-t-il ?"
           },
           "answer": { "en": "Rangoli", "fr": "Rangoli" },
           "accept": ["\\brangolis?\\b"],
           "fuzzy": ["rangoli"],
           "nudge": [],
           "hint": {
-            "en": "It is created at the threshold, and it is meant to be walked over, not hung on a wall.",
-            "fr": "Il est créé sur le seuil et on peut marcher autour ; ce n'est pas un tableau accroché au mur."
+            "en": "It is created on the floor at the threshold, so you look down at it; it is never hung on a wall.",
+            "fr": "Il est créé sur le sol, au seuil : on le regarde en baissant les yeux, on ne l'accroche jamais au mur."
           },
           "funFact": {
             "en": "Rangoli is often made fresh each day during the festival, and in many homes the designs are passed down from mothers and grandmothers.",
@@ -89,8 +89,8 @@
           "fuzzy": ["lampe", "lamps", "diya", "diyas"],
           "nudge": ["lampara|vela"],
           "hint": {
-            "en": "It is the oldest kind of lamp in this story: clay, oil and a wick.",
-            "fr": "C'est la plus ancienne sorte de lampe de cette histoire : terre cuite, huile et mèche."
+            "en": "It is the most traditional kind of lamp: clay, oil and a wick.",
+            "fr": "C'est la sorte de lampe la plus traditionnelle : terre cuite, huile et mèche."
           },
           "funFact": {
             "en": "Diyas are lit in rows along windows, doors and paths, and the festival's own name is linked to them.",
@@ -112,8 +112,8 @@
       },
       "icon": "rama",
       "passage": {
-        "en": "According to the Ramayana, Rama was exiled for fourteen years, and during this time his wife Sita was abducted by the demon king Ravana. After Ravana had been defeated, Rama, Sita and Lakshmana were welcomed back to Ayodhya. Because the night was moonless, thousands of clay lamps were lit by the citizens to guide them home. This return is remembered by many Hindus as the origin of Diwali, although other regions link the festival to different stories, such as Krishna's victory over the demon Narakasura. For many people, the lamps stand for hope and for knowledge overcoming ignorance.",
-        "fr": "Selon le Ramayana, Rama a été exilé pendant quatorze ans, et pendant ce temps sa femme Sita a été enlevée par le roi-démon Ravana. Après la défaite de Ravana, Rama, Sita et Lakshmana ont été accueillis à leur retour à Ayodhya. Comme la nuit était sans lune, des milliers de lampes en terre cuite ont été allumées par les habitants pour les guider jusqu'à chez eux. Beaucoup d'hindous se souviennent de ce retour comme de l'origine de Diwali, même si d'autres régions relient la fête à d'autres histoires, comme la victoire de Krishna sur le démon Narakasura. Pour beaucoup de gens, les lampes représentent l'espoir et la connaissance qui l'emporte sur l'ignorance."
+        "en": "According to the Ramayana, Rama was exiled for fourteen years, and during this time his wife Sita was abducted by the demon king Ravana. After Ravana had been defeated, Rama, Sita and Lakshmana were welcomed back to Ayodhya. Because the night was moonless, thousands of clay lamps are said to have been lit by the citizens to guide them home. This return is remembered by many Hindus as the origin of Diwali, although other regions link the festival to different stories, such as Krishna's victory over the demon Narakasura. For many people, the lamps stand for hope and for knowledge overcoming ignorance.",
+        "fr": "Selon le Ramayana, Rama a été exilé pendant quatorze ans, et pendant ce temps sa femme Sita a été enlevée par le roi-démon Ravana. Après la défaite de Ravana, Rama, Sita et Lakshmana ont été accueillis à leur retour à Ayodhya. Comme la nuit était sans lune, des milliers de lampes en terre cuite auraient été allumées par les habitants pour les guider jusqu'à chez eux. Beaucoup d'hindous se souviennent de ce retour comme de l'origine de Diwali, même si d'autres régions relient la fête à d'autres histoires, comme la victoire de Krishna sur le démon Narakasura. Pour beaucoup de gens, les lampes représentent l'espoir et la connaissance qui l'emporte sur l'ignorance."
       },
       "cards": [
         {
@@ -136,7 +136,10 @@
             "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
             "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
           ],
-          "reject": ["\\b(didn t|didnt|did not|n ont pas|ne l ont pas|not|never|jamais)\\b"],
+          "reject": [
+            "\\b(didn t|didnt|did not|never|not) (light|lit|line|lined|illuminat\\w*)\\b",
+            "\\b(n ont pas|n ont jamais|ne l ont pas) (allum|eclair|illumin|bord)\\w*"
+          ],
           "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
           "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
           "hint": {
@@ -158,13 +161,13 @@
           "kind": "mc",
           "prompt": {
             "en": "Which opinion is best justified by the story of Rama's return?",
-            "fr": "Quelle opinion est le mieux justifiée par l'histoire du retour de Rama ?"
+            "fr": "Quelle opinion est la mieux justifiée par l'histoire du retour de Rama ?"
           },
           "options": [
-            "The lamps were only decorative, because the night was too dark to see anything else.",
+            "The lamps had only a practical purpose: to help the travelers see the road.",
             "Lighting lamps expresses joy and hope, because the story is about good triumphing over evil.",
             "The story is mainly about winning a war, because the soldiers of Ayodhya are the heroes.",
-            "The celebration is mostly about the weather, because that night had no moon."
+            "The story is mostly a warning about traveling at night without a moon."
           ],
           "correct": 1,
           "hint": {
@@ -289,7 +292,7 @@
           },
           "options": [
             "Saraswati, goddess of learning",
-            "Sita, the wife of Rama",
+            "Ganga, goddess of the sacred river",
             "Lakshmi, goddess of wealth and prosperity",
             "Durga, a warrior goddess"
           ],
@@ -353,8 +356,8 @@
           "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
           "kind": "riddle",
           "prompt": {
-            "en": "I am made by deep-frying batter in a spiral shape, after which I am dipped in saffron-colored syrup. I am crisp on the outside and sticky inside. What am I?",
-            "fr": "On me fait en faisant frire de la pâte en forme de spirale, puis on me plonge dans un sirop au safran. Je suis croustillante à l'extérieur et collante à l'intérieur. Qui suis-je ?"
+            "en": "I am made by deep-frying batter in a spiral shape, after which I am dipped in saffron-colored syrup. I am crisp on the outside and full of syrup inside. What am I?",
+            "fr": "On me fait en faisant frire de la pâte en forme de spirale, puis on me plonge dans un sirop couleur safran. Je suis croustillante à l'extérieur et pleine de sirop à l'intérieur. Qui suis-je ?"
           },
           "answer": { "en": "Jalebi", "fr": "Jalebi" },
           "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],
@@ -397,8 +400,8 @@
           "shortLabel": { "en": "Riddle 5", "fr": "Énigme 5" },
           "kind": "riddle",
           "prompt": {
-            "en": "I am made from cashew paste and sugar, rolled thin and cut into diamonds. I am sometimes decorated with edible silver leaf. I belong to the burfi family. What am I?",
-            "fr": "Je suis faite de pâte de noix de cajou et de sucre, étalée finement et coupée en losanges. Je suis parfois décorée d'une feuille d'argent comestible. J'appartiens à la famille des burfi. Qui suis-je ?"
+            "en": "I am made from cashew paste and sugar, rolled thin and cut into diamonds. I am sometimes decorated with edible silver leaf. I am a kind of Indian fudge. What am I?",
+            "fr": "Je suis faite de pâte de noix de cajou et de sucre, étalée finement et coupée en losanges. Je suis parfois décorée d'une feuille d'argent comestible. Je suis une sorte de confiserie indienne proche du fudge. Qui suis-je ?"
           },
           "answer": { "en": "Kaju katli (barfi)", "fr": "Kaju katli (barfi)" },
           "accept": ["\\bkaju ?kat+li\\b", "\\bkatli\\b", "\\b(barfi|burfi|barfee)\\b"],
