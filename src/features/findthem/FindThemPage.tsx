@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Clock, Eye, EyeOff, Flame, Volume2, X } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
@@ -13,6 +13,8 @@ import { Glossary } from './Glossary';
 import GuessWho from './GuessWho';
 import { layoutCrowd } from './layout';
 import { SCENES, type SceneId } from './Scenes';
+import { acquire, canRender3D, release, requestSprite, warmup } from './gfx/engine';
+import { bakeScene } from './gfx/scenes3d';
 
 type Mode = 'who' | 'describe' | 'guess';
 const ROUNDS = 5;
@@ -40,6 +42,13 @@ export default function FindThemPage() {
   const [baseSeed, setBaseSeed] = useState(0);
   const [stats, setStats] = useState({ score: 0, found: 0, streak: 0, best: 0, time: 0 });
   useEffect(() => () => stopSpeaking(), []);
+  // motor 3D: vive mientras se está en la página; se precalienta (shaders) en reposo desde el menú
+  useEffect(() => {
+    if (!canRender3D()) return;
+    acquire();
+    const id = setTimeout(() => { void warmup(); }, 250);
+    return () => { clearTimeout(id); release(); };
+  }, []);
 
   const diff: Difficulty = diffSel === 'auto' ? defaultDifficulty(level) : diffSel;
   const start = () => {
@@ -170,14 +179,23 @@ function RoundView({ mode, round, index, stats, onDone, onExit }: {
   const [elapsed, setElapsed] = useState(0);
   const t0 = useRef(Date.now());
   const words = useMemo(() => wordsOf(puzzle.clauses, puzzle.target), [puzzle]);
+  // el reloj arranca cuando la multitud 3D está lista (la generación de sprites no penaliza)
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+  useEffect(() => {
+    // modo "describe": precalienta sprites y fondo mientras el buscador mira hacia otro lado
+    if (mode !== 'describe' || !canRender3D()) return;
+    world.items.forEach((p) => { requestSprite(p.traits).catch(() => {}); });
+    void bakeScene(scene, world.w, world.h, seed);
+  }, [mode, world, scene, seed]);
 
   useEffect(() => {
-    if (stage !== 'search' || over) return;
+    if (stage !== 'search' || over || !ready) return;
     t0.current = Date.now();
     const iv = setInterval(() => setElapsed((Date.now() - t0.current) / 1000), 250);
     if (mode === 'who') say(puzzle.text);
     return () => clearInterval(iv);
-  }, [stage, over, mode, puzzle.text]);
+  }, [stage, over, mode, puzzle.text, ready]);
 
   const finish = (found: boolean) => {
     const time = (Date.now() - t0.current) / 1000;
@@ -253,7 +271,7 @@ function RoundView({ mode, round, index, stats, onDone, onExit }: {
       {mode === 'describe' && !over && (
         <div className="rounded-2xl bg-white p-3 text-[15px] font-bold shadow-sm ring-1 ring-black/10">{t('Finder: listen to your partner and tap the person!', 'Buscador: escucha a tu compañero/a y toca a la persona.')}</div>
       )}
-      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : null} disabled={!!over} onPick={pick} />
+      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : null} disabled={!!over} onPick={pick} onReady={onReady} />
       <div aria-live="polite" className="min-h-[44px]" data-testid="ft-msg">
         {msg && (
           <div className={cn('flex items-center gap-2 rounded-2xl px-4 py-2 text-[16px] font-black', msg.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900')}>

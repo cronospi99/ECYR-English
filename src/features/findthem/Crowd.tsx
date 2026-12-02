@@ -3,6 +3,8 @@ import { Maximize2, Minus, Plus } from 'lucide-react';
 import { renderCharacterSVG } from './render';
 import type { Placed, World } from './layout';
 import { SceneBg, SceneFg, type SceneId } from './Scenes';
+import { groundShadow } from './Character';
+import { useCrowdSprites, useSceneImage } from './gfx/hooks';
 
 const CSS = `
 @keyframes ft-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
@@ -12,8 +14,8 @@ const CSS = `
 @media (prefers-reduced-motion: reduce){.ft-walk,.ft-bob{animation:none}}
 `;
 
-const Person = memo(function Person({ p, mark, glow }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean }) {
-  const html = useMemo(() => renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }), [p.traits, p.id]);
+const Person = memo(function Person({ p, mark, glow, url, svg }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean }) {
+  const html = useMemo(() => (svg ? renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }) : ''), [svg, p.traits, p.id]);
   return (
     <div
       data-cid={p.id}
@@ -24,11 +26,21 @@ const Person = memo(function Person({ p, mark, glow }: { p: Placed; mark?: 'wron
         filter: glow ? 'drop-shadow(0 0 14px #ffd23f) drop-shadow(0 0 6px #fff)' : undefined,
       }}
     >
-      <div
-        className="ft-bob"
-        style={{ width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, opacity: mark === 'wrong' ? 0.4 : 1, pointerEvents: 'none' }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      {!svg && <div style={groundShadow(58)} />}
+      {svg ? (
+        <div
+          className="ft-bob"
+          style={{ width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, opacity: mark === 'wrong' ? 0.4 : 1, pointerEvents: 'none' }}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      ) : (
+        <div
+          className="ft-bob"
+          style={{ width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, opacity: mark === 'wrong' ? 0.4 : 1, pointerEvents: 'none' }}
+        >
+          {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block' }} />}
+        </div>
+      )}
       {mark === 'wrong' && (
         <svg viewBox="0 0 10 10" style={{ position: 'absolute', inset: '25% 10%', pointerEvents: 'none' }}>
           <path d="M1 1L9 9M9 1L1 9" stroke="#d33" strokeWidth={1.6} strokeLinecap="round" />
@@ -49,10 +61,20 @@ interface Props {
   marks: Record<number, 'wrong' | 'right'>;
   highlightId?: number | null;
   disabled?: boolean;
+  /** Se llama una vez cuando la escena y todos los sprites están listos (para arrancar el reloj). */
+  onReady?: () => void;
 }
 
 /** Escena con zoom (rueda / pellizco) y arrastre. Los toques sin movimiento eligen al personaje. */
-export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled }: Props) {
+export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady }: Props) {
+  const traitsList = useMemo(() => world.items.map((p) => p.traits), [world]);
+  const sprites = useCrowdSprites(traitsList);
+  const bg3d = useSceneImage(scene, world.w, world.h, seed);
+  const ready = sprites.ready && !bg3d.pending;
+  const readyFired = useRef(false);
+  useEffect(() => {
+    if (ready && !readyFired.current) { readyFired.current = true; onReady?.(); }
+  }, [ready, onReady]);
   const vp = useRef<HTMLDivElement>(null);
   const wd = useRef<HTMLDivElement>(null);
   const view = useRef({ x: 0, y: 0, k: 1 });
@@ -169,13 +191,25 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
       >
         <div ref={wd} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, transformOrigin: '0 0' }}>
-          <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />
-          {world.items.map((p) => (
-            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} />
+          {bg3d.img ? (
+            <img src={bg3d.img.bg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, pointerEvents: 'none' }} />
+          ) : !bg3d.pending && <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />}
+          {ready && world.items.map((p, i) => (
+            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[i]} svg={sprites.svg} />
           ))}
-          <SceneFg scene={scene} w={world.w} h={world.h} />
+          {bg3d.img ? (
+            bg3d.img.fg && <img src={bg3d.img.fg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: world.h * bg3d.img.fgTop, width: world.w, height: world.h * (1 - bg3d.img.fgTop), pointerEvents: 'none' }} />
+          ) : !bg3d.pending && <SceneFg scene={scene} w={world.w} h={world.h} />}
         </div>
       </div>
+      {!ready && (
+        <div data-testid="ft-loading" role="status" aria-live="polite" className="absolute inset-0 grid place-items-center bg-[#dbe9f3]">
+          <div className="flex flex-col items-center gap-2 rounded-2xl bg-white/95 px-5 py-4 text-[#10204a] shadow-md">
+            <div className="text-[15px] font-black">Preparing the crowd… <span className="tabular-nums">{sprites.done}/{sprites.total}</span></div>
+            <div className="h-2 w-48 overflow-hidden rounded-full bg-black/10"><div className="h-full rounded-full bg-[#2f7df0] transition-[width] duration-200" style={{ width: `${Math.round((100 * (sprites.done + (bg3d.pending ? 0 : 4))) / (sprites.total + 4))}%` }} /></div>
+          </div>
+        </div>
+      )}
       <div className="absolute right-2 top-2 flex flex-col gap-1.5">
         {[
           { l: 'Zoom in', i: <Plus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k * 1.4) },
