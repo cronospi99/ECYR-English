@@ -1,13 +1,8 @@
 import { memo, type ReactNode } from 'react';
 import { mulberry32 } from './traits';
 
-export type SceneId = 'park' | 'station' | 'festival' | 'beach';
-export const SCENES: { id: SceneId; label: string; emoji: string }[] = [
-  { id: 'park', label: 'Park', emoji: '🌳' },
-  { id: 'station', label: 'Station', emoji: '🚉' },
-  { id: 'festival', label: 'Festival', emoji: '🎪' },
-  { id: 'beach', label: 'Beach', emoji: '🏖️' },
-];
+export { SCENES, type SceneId } from './sceneList';
+import type { SceneId } from './sceneList';
 
 interface P { scene: SceneId; w: number; h: number; seed: number }
 const OUT = '#3b2a20';

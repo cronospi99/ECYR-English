@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Check, Clock, Eye, EyeOff, Flame, Volume2, X } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -105,6 +106,7 @@ export default function FindThemPage() {
             className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
             {t('Play', 'Jugar')}
           </button>
+          <Link to="/games/find-them/live" data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card">📱 Jugar por equipos (QR)</Link>
         </div>
       )}
 

@@ -2169,3 +2169,10 @@ Contenido C2 ×3
 - Nuevo juego "Find Them!" (Juegos): multitudes de 30 a 100 personajes generados (parque, estación, festival,
   playa). Modos "Who is it?" (descripción leída en voz alta, tocas a la persona), "Describe to find" (por parejas)
   y "Guess who" (preguntas de sí o no). Vocabulario de descripción física de A1 a C1 con glosario en español.
+
+== Modo por equipos con QR en "Where Is It?" y "Find Them!" ==
+- Nuevo botón "Jugar por equipos (QR)" en ambos juegos. El profe abre la pantalla grande (/games/where-is-it/live o /games/find-them/live) y los equipos se unen escaneando el QR con el móvil (hasta 30 equipos).
+- Where Is It?: un objeto queda escondido en la escena; cada equipo arma desde el móvil "It's ___ the ___" y lo envía. Se aceptan todas las respuestas geométricamente correctas. Puntos 100/70/50/30 por orden de llegada, 45 s por ronda; al cerrar se ven las respuestas de cada equipo y el consejo en español si confundieron un par típico.
+- Find Them!: todos ven la misma multitud (misma semilla). El profe lee la descripción en voz alta (TTS) y los equipos tocan a la persona en el móvil con zoom. Puntos por rapidez (1000 → 100).
+- Marcador siempre visible, botón "Siguiente ronda", podio final. Un intento por ronda y equipo.
+- Probado: typecheck, build, tests de ambos juegos y partida completa con 1 host + 2 móviles en cada juego, 0 errores de consola.
