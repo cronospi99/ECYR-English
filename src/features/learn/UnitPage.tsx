@@ -37,6 +37,7 @@ import { UnitGrammarTools } from '../grammar/unitTools';
 import { UnitInserts } from './inserts';
 import { UnitOverview } from './unit/UnitOverview';
 import { VocabGrid } from './unit/VocabGrid';
+import { UnitBankCard } from '@/features/vocabbank/BankEntry';
 import { GrammarLessons } from './unit/GrammarLesson';
 import { tint, ink } from './unit/ui';
 import { deep } from '@/lib/color';
@@ -117,6 +118,7 @@ export default function UnitPage() {
           <div className="space-y-6">
             <Vocabulary items={u.vocab} visuals={plan?.vocab} color={u.color} />
             <UnitInserts unitKey={`${meta.id}-${u.n}`} section="vocab" />
+            <UnitBankCard level={meta.id} unit={Number(u.n)} />
           </div>
         )}
         {tab === 'grammar' && (

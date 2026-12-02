@@ -639,6 +639,7 @@ export function parseEcyrProgress(input: unknown): { ok: true; file: EcyrProgres
     units: completions(v.units, (k) => /^(A1|A2|B1|B2|C1)-\d{1,3}$/.test(k)),
     topics: completions(v.topics, keyStr),
     readings: completions(v.readings, keyStr),
+    bank: completions(v.bank, (k) => /^(pre|a1|a2|b1|b2|c1|c2)-vb-\d{2}$/.test(k)),
     games,
     activity,
     targetLevel: (LEVELS as readonly unknown[]).includes(v.targetLevel) ? (v.targetLevel as CefrLevel) : 'B2',

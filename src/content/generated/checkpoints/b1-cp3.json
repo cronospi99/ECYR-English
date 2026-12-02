@@ -1,0 +1,344 @@
+{
+  "id": "b1-cp3",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 3,
+  "units": [5, 6],
+  "covers": [5, 6],
+  "after": 6,
+  "classes": "23–24",
+  "title": "Checkpoint exam 3 · Units 5–6",
+  "intro_es": "Evalúa las unidades 5 y 6: frases nominales con oraciones de relativo (the kind of ... that), costumbres y expectativas (it's the custom to, be supposed to, be expected to, it's not acceptable to), participios como adjetivos y sustantivos de problemas, need + gerundio / infinitivo pasivo y keep + gerundio. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Jon", "voice": "male", "accent": "us" }, { "name": "Beth", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Is it OK if I wear jeans to the dinner on Saturday?" },
+              { "s": 1, "text": "Honestly, you're supposed to dress smartly. It's the custom here. A shirt and trousers would be fine, and you don't need a tie." }
+            ] },
+          { "speakers": [{ "name": "Guest", "voice": "male", "accent": "uk" }, { "name": "Receptionist", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Excuse me, the shower in my room is leaking, and the door handle is loose." },
+              { "s": 1, "text": "I'm very sorry. The handle needs tightening, and I'll ask the plumber to check the shower. Could you wait until six?" }
+            ] },
+          { "speakers": [{ "name": "Kyle", "voice": "male", "accent": "us" }, { "name": "Nora", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "My phone keeps freezing. I think it needs a new battery." },
+              { "s": 1, "text": "It's still under warranty, isn't it? Take it back to the shop. They'll probably repair it for free." }
+            ] },
+          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "us" }, { "name": "Man", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "On my first day here, I arrived exactly on time for the party, and nobody was there!" },
+              { "s": 1, "text": "In this country it's the custom to arrive about fifteen minutes late. Arriving early is frowned on." }
+            ] },
+          { "speakers": [{ "name": "Rob", "voice": "male", "accent": "uk" }, { "name": "Eva", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "The washing machine keeps stopping in the middle of the cycle." },
+              { "s": 1, "text": "Has it been repaired before?" },
+              { "s": 0, "text": "Twice. Now the engineer says the pump needs to be replaced. That will cost a lot, so I'm thinking of buying a new one." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What should the man wear to the dinner?", "options": ["Jeans and a T-shirt.", "A shirt and trousers.", "A suit and tie."], "answer": 1, "explain_es": "Beth dice que debe vestir bien: camisa y pantalón; no necesita corbata." },
+          { "type": "mc", "clip": 1, "q": "What does the receptionist say about the shower?", "options": ["A plumber will check it.", "It will be replaced tomorrow.", "Nobody can repair it."], "answer": 0, "explain_es": "\"I'll ask the plumber to check the shower\"." },
+          { "type": "mc", "clip": 2, "q": "What does Nora suggest?", "options": ["Taking it back to the shop.", "Buying a new phone.", "Fixing it himself."], "answer": 0, "explain_es": "Como todavía tiene garantía, le sugiere llevarlo a la tienda." },
+          { "type": "mc", "clip": 3, "q": "What is the custom for parties in this country?", "options": ["Arriving very early.", "Arriving on time.", "Arriving a little late."], "answer": 2, "explain_es": "\"It's the custom to arrive about fifteen minutes late\"." },
+          { "type": "mc", "clip": 4, "q": "What is Rob thinking of doing?", "options": ["Repairing the machine a third time.", "Asking for a refund.", "Buying a new machine."], "answer": 2, "explain_es": "\"I'm thinking of buying a new one\"." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the repair form",
+        "instructions": "You will hear a customer phoning a repair workshop. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un cliente llamando a un taller de reparaciones. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "At the Fix-It Workshop",
+            "speakers": [{ "name": "Assistant", "voice": "female", "accent": "uk" }, { "name": "Daniel", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Good morning, Fix-It Workshop. How can I help you?" },
+              { "s": 1, "text": "Hello. I'd like to have my laptop repaired, please." },
+              { "s": 0, "text": "Of course. Can I take your name?" },
+              { "s": 1, "text": "Daniel Torres. That's T-O-R-R-E-S." },
+              { "s": 0, "text": "Thank you, Mr Torres. What's wrong with it?" },
+              { "s": 1, "text": "The screen is cracked in the corner, and the fan keeps making a strange noise." },
+              { "s": 0, "text": "How old is the laptop?" },
+              { "s": 1, "text": "About three years old, so it isn't under warranty any more." },
+              { "s": 0, "text": "I see. The screen needs to be replaced, and the fan needs cleaning. I'd say about eighty-five pounds in total." },
+              { "s": 1, "text": "That's fine. When will it be ready?" },
+              { "s": 0, "text": "If you bring it today, it will be repaired by Thursday afternoon." },
+              { "s": 1, "text": "Perfect. I'll come now." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Customer's last name: ___", "answer": "Torres", "explain_es": "Daniel lo deletrea: T-O-R-R-E-S." },
+          { "type": "gap", "q": "Problem with the screen: it is ___ in the corner.", "answer": "cracked", "explain_es": "\"The screen is cracked in the corner\"." },
+          { "type": "gap", "q": "Age of the laptop: ___ years", "answer": "3", "accept": ["three", "three years", "3 years"], "explain_es": "\"About three years old\"." },
+          { "type": "gap", "q": "Total cost: £___", "answer": "85", "accept": ["eighty-five", "eighty five", "£85"], "explain_es": "\"About eighty-five pounds in total\"." },
+          { "type": "gap", "q": "It will be ready by ___ afternoon.", "answer": "Thursday", "explain_es": "\"It will be repaired by Thursday afternoon\"." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Mei and Pablo",
+        "instructions": "You will hear two colleagues talking about a new job. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos compañeros hablando de un trabajo nuevo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "Unwritten rules at the office",
+            "speakers": [{ "name": "Pablo", "voice": "male", "accent": "us" }, { "name": "Mei", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "So Mei, how is your first week at the new office?" },
+              { "s": 1, "text": "Good, thanks, but there are so many unwritten rules! Nobody told me that you're expected to say good morning to everybody individually." },
+              { "s": 0, "text": "Yes, it's the custom here. The kind of person who walks in without greeting anyone is remembered for it." },
+              { "s": 1, "text": "Also, I was supposed to bring something for the team on my first day, like cake or biscuits. I didn't know, so I came with nothing." },
+              { "s": 0, "text": "Don't worry. Nobody expects it from newcomers, but it's a nice gesture. What else has surprised you?" },
+              { "s": 1, "text": "Lunch. In my country it's acceptable to eat at your desk. Here it's frowned on." },
+              { "s": 0, "text": "True. People like to eat together in the kitchen. By the way, the coffee machine keeps breaking down. It needs to be repaired, but nobody has called the engineer." },
+              { "s": 1, "text": "I could call him. I'm not sure my English is good enough, though." },
+              { "s": 0, "text": "Your English is excellent! And the engineer is a man who speaks slowly. His name is Raul. His number is on the fridge." },
+              { "s": 1, "text": "Great. I'll phone him this afternoon. Anything else I should know?" },
+              { "s": 0, "text": "Just one thing. Never be late for the Monday meeting. Even five minutes is not acceptable." },
+              { "s": 1, "text": "Thanks, Pablo. I'm starting to feel at home." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What surprised Mei in her first week?", "options": ["Colleagues greet everyone individually.", "Nobody speaks to newcomers.", "The office is too noisy."], "answer": 0, "explain_es": "Mei no sabía que se espera saludar a todos uno por uno." },
+          { "type": "tf", "q": "Mei brought a cake on her first day.", "answer": "F", "explain_es": "Falso. \"I came with nothing\"." },
+          { "type": "mc", "q": "What does Mei say about eating at your desk?", "options": ["It is against the law.", "It is frowned on here.", "Everyone does it here."], "answer": 1, "explain_es": "\"In my country it's acceptable … Here it's frowned on\"." },
+          { "type": "mc", "q": "What is wrong with the coffee machine?", "options": ["It leaks.", "It is too old.", "It keeps breaking down."], "answer": 2, "explain_es": "\"The coffee machine keeps breaking down\"." },
+          { "type": "tf", "q": "The engineer's phone number is on the fridge.", "answer": "T", "explain_es": "Verdadero. \"His number is on the fridge\"." },
+          { "type": "mc", "q": "According to Pablo, what is not acceptable?", "options": ["Arriving late for the Monday meeting.", "Eating in the kitchen.", "Speaking to the engineer."], "answer": 0, "explain_es": "\"Never be late for the Monday meeting. Even five minutes is not acceptable\"." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "GUESTS: In this house, visitors are expected to take off their shoes at the door. Slippers are provided. Thank you for your understanding.", "style": "sign" }, "q": "What are guests expected to do?", "options": ["Bring their own slippers.", "Take off their shoes at the door.", "Leave their shoes in the car."], "answer": 1, "explain_es": "\"Expected to take off their shoes at the door\". Las pantuflas ya las ofrecen." },
+          { "type": "mc", "notice": { "text": "Hi Sara, the dishwasher keeps leaking and the repairman says it can't be fixed. We need to buy a new one, so I'll be late tonight. Pete", "style": "message" }, "q": "Why will Pete be late?", "options": ["He has to buy a new dishwasher.", "He is waiting for the repairman.", "He is repairing it himself."], "answer": 0, "explain_es": "No se puede arreglar, así que tiene que comprar uno nuevo." },
+          { "type": "mc", "notice": { "text": "WARNING: The lift is faulty and needs to be repaired. Please use the stairs until further notice.", "style": "sign" }, "q": "What should people do?", "options": ["Call the manager.", "Wait for the repairman.", "Use the stairs."], "answer": 2, "explain_es": "\"Please use the stairs\"." },
+          { "type": "mc", "notice": { "text": "Hi Tom, the sofa we ordered arrived with a big stain on one side and a loose leg. It's still under warranty, so I've asked the shop to replace it. Rita", "style": "message" }, "q": "What has Rita done?", "options": ["Asked the shop to replace the sofa.", "Cleaned the stain herself.", "Repaired the leg."], "answer": 0, "explain_es": "\"I've asked the shop to replace it\"." },
+          { "type": "mc", "notice": { "text": "RESTAURANT: Tipping is not necessary, but it is the custom to leave a few coins for the waiter if the service was good.", "style": "sign" }, "q": "What does the notice say about tipping?", "options": ["It is never accepted.", "It is usual if the service is good.", "It is already included in the bill."], "answer": 1, "explain_es": "No es obligatorio, pero es costumbre cuando el servicio es bueno." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the article",
+        "instructions": "Read the article. Choose the correct word for each gap.",
+        "instructions_es": "Lee el artículo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "Unwritten rules", "genre": "article",
+          "paragraphs": [
+            "Moving to a new country is exciting, but there are always unwritten rules. The kind of behaviour (1) ___ is normal in one place can be rude in another.",
+            "For example, in some places it is the custom (2) ___ bring a small gift when you visit someone's home. Guests are (3) ___ to arrive a few minutes late, not early, and it is not (4) ___ to answer your phone during dinner.",
+            "Nobody will tell you these rules, so it is a good idea to ask somebody (5) ___ has lived there for a long time. Most newcomers can get away (6) ___ a few mistakes in the first month, because people are usually very kind."
+          ],
+          "glossary": [["rude", "grosero"], ["gift", "regalo"], ["newcomer", "recién llegado"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["who", "what", "that", "whose"], "answer": 2, "explain_es": "Para una cosa (behaviour) usamos that / which: the kind of behaviour that is normal." },
+          { "type": "mc", "q": "(2)", "options": ["for", "to", "of", "that"], "answer": 1, "explain_es": "La estructura es it is the custom to + verbo." },
+          { "type": "mc", "q": "(3)", "options": ["expected", "waited", "expecting", "expect"], "answer": 0, "explain_es": "Guests are expected to + verbo." },
+          { "type": "mc", "q": "(4)", "options": ["acceptance", "acceptable", "accepted", "accepting"], "answer": 1, "explain_es": "It is not acceptable to + verbo." },
+          { "type": "mc", "q": "(5)", "options": ["which", "whose", "who", "what"], "answer": 2, "explain_es": "Pronombre relativo sujeto para una persona: who." },
+          { "type": "mc", "q": "(6)", "options": ["with", "from", "by", "for"], "answer": 0, "explain_es": "Get away with = salirse con la suya sin castigo." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · Renting a flat abroad",
+        "instructions": "Read the article. Choose the correct answer, or say if each statement is True (T), False (F) or Not stated (NG).",
+        "instructions_es": "Lee el artículo. Elige la respuesta correcta o di si cada afirmación es verdadera (T), falsa (F) o no se dice (NG).",
+        "text": {
+          "title": "Renting a flat abroad: what nobody tells you", "genre": "magazine article",
+          "paragraphs": [
+            "Moving into a rented flat in another country can be exciting, but it often brings surprises. Anna Costa, a student from Brazil, rented a flat in Dublin last autumn. 'The pictures online looked perfect,' she says. 'But when I arrived, the kitchen window was cracked, and there was a leak under the sink. The landlord promised that the sink would be repaired within a week. In the end, it needed replacing completely, and I had to wait a month.'",
+            "Anna also discovered some unwritten rules. 'In my building, you're not supposed to use the washing machine after ten at night. Nobody told me, so one evening a neighbour knocked on my door and asked me, very politely, to stop. It's not acceptable to make noise late in the evening, and people frown on it.'",
+            "She says the most useful thing she did was to ask her neighbours for advice. 'The kind of person who lives next door often knows everything about the building,' she explains. 'My neighbour, Mrs Doyle, told me that the heating keeps stopping in cold weather and that it's the custom to call the landlord only in the morning.'",
+            "Anna's advice for newcomers is simple. Before signing a contract, check that everything works, and take photos of any damage. After that, learn the local customs. 'Most problems can be avoided,' she says, 'if you ask questions and take your time.'"
+          ],
+          "glossary": [["landlord", "propietario"], ["leak", "gotera, fuga"], ["heating", "calefacción"], ["contract", "contrato"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What was wrong with the flat when Anna arrived?", "options": ["The heating was broken.", "The window was cracked and the sink was leaking.", "The furniture was dirty."], "answer": 1, "explain_es": "\"The kitchen window was cracked, and there was a leak under the sink\"." },
+          { "type": "tf", "q": "The sink was repaired within a week.", "answer": "F", "explain_es": "Falso. Hubo que reemplazarlo y tuvo que esperar un mes." },
+          { "type": "mc", "q": "Why did the neighbour knock on Anna's door?", "options": ["She was playing music loudly.", "She had lost her keys.", "She was using the washing machine late at night."], "answer": 2, "explain_es": "No debía usar la lavadora después de las diez de la noche." },
+          { "type": "tf", "q": "Anna paid for the new sink herself.", "answer": "NG", "explain_es": "No se dice quién pagó el nuevo fregadero." },
+          { "type": "mc", "q": "What did Mrs Doyle tell Anna?", "options": ["The landlord should be called only in the morning.", "The heating never works.", "Visitors must bring a gift."], "answer": 0, "explain_es": "\"It's the custom to call the landlord only in the morning\"." },
+          { "type": "tf", "q": "Anna thinks most problems can be avoided by asking questions.", "answer": "T", "explain_es": "Verdadero. \"Most problems can be avoided if you ask questions\"." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Choose the correct answer",
+        "instructions": "Choose the correct word or phrase, A, B, C or D.",
+        "instructions_es": "Elige la palabra o frase correcta.",
+        "questions": [
+          { "type": "mc", "q": "The air filter ___ every three months.", "options": ["needs replace", "needs to replacing", "need replacing", "needs replacing"], "answer": 3, "explain_es": "Con una cosa como sujeto: needs + gerundio (o needs to be replaced)." },
+          { "type": "mc", "q": "The one thing ___ visitors always get wrong is the greeting.", "options": ["that", "what", "who", "where"], "answer": 0, "explain_es": "Después de the one thing usamos that." },
+          { "type": "mc", "q": "You ___ to take your shoes off at the door.", "options": ["suppose", "supposed", "are supposed", "are suppose"], "answer": 2, "explain_es": "La estructura es be supposed to + verbo." },
+          { "type": "mc", "q": "The printer keeps ___ in the middle of a page.", "options": ["to stop", "stopping", "stop", "stopped"], "answer": 1, "explain_es": "Keep siempre va seguido de gerundio." }
+        ]
+      },
+      {
+        "id": "g2", "type": "useOfEnglish",
+        "title": "Part 2 · Write one word",
+        "instructions": "Write ONE word in each gap.",
+        "instructions_es": "Escribe UNA palabra en cada espacio.",
+        "questions": [
+          { "type": "gap", "q": "It's the custom ___ bring a small gift when you visit.", "answer": "to", "explain_es": "It's the custom to + infinitivo." },
+          { "type": "gap", "q": "This laptop needs to ___ repaired before Friday.", "answer": "be", "explain_es": "Infinitivo pasivo: needs to be repaired." },
+          { "type": "gap", "q": "Arriving early is frowned ___ in many places.", "answer": "on", "accept": ["upon"], "explain_es": "Frown on / upon = desaprobar." },
+          { "type": "gap", "q": "Anything ___ saves time is worth trying.", "answer": "that", "accept": ["which"], "explain_es": "Después de anything usamos that." }
+        ]
+      },
+      {
+        "id": "g3", "type": "useOfEnglish",
+        "title": "Part 3 · Correct, order or rewrite",
+        "instructions": "Do what each question asks. Write the complete sentence.",
+        "instructions_es": "Haz lo que pide cada pregunta. Escribe la oración completa.",
+        "questions": [
+          { "type": "error", "q": "The door keeps to stick in wet weather.", "answer": "The door keeps sticking in wet weather.", "accept": ["The door keeps sticking in wet weather"], "explain_es": "Keep va seguido de gerundio." },
+          { "type": "error", "q": "The filter needs to replace.", "answer": "The filter needs to be replaced.", "accept": ["The filter needs replacing.", "The filter needs to be replaced", "The filter needs replacing"], "explain_es": "Con una cosa como sujeto: needs replacing / needs to be replaced." },
+          { "type": "order", "q": "supposed / are / you / smoke / not / to / here", "answer": "You are not supposed to smoke here.", "accept": ["You are not supposed to smoke here", "You're not supposed to smoke here.", "You aren't supposed to smoke here.", "You aren't supposed to smoke here"], "explain_es": "be not supposed to + verbo." },
+          { "type": "transform", "q": "Rewrite with a past participle: There is a crack in the screen. (The screen ...)", "answer": "The screen is cracked.", "accept": ["The screen is cracked"], "explain_es": "El estado de daño se expresa con el participio: is cracked." },
+          { "type": "error", "q": "The rules that everyone has to follow is on the wall.", "answer": "The rules that everyone has to follow are on the wall.", "accept": ["The rules that everyone has to follow are on the wall"], "explain_es": "El núcleo es rules (plural), así que el verbo es are." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words in context",
+        "instructions": "Choose the word or phrase that best completes each sentence.",
+        "instructions_es": "Elige la palabra o frase que mejor completa cada oración.",
+        "questions": [
+          { "type": "mc", "q": "It is the ___ in this country to give flowers when you visit someone.", "options": ["rule", "habit", "custom", "law"], "answer": 2, "explain_es": "Custom = costumbre de una sociedad." },
+          { "type": "mc", "q": "Eating loudly in a restaurant is not ___ in most places.", "options": ["acceptable", "reliable", "efficient", "worthwhile"], "answer": 0, "explain_es": "Not acceptable = no aceptable socialmente." },
+          { "type": "mc", "q": "The car door is ___ where another car hit it.", "options": ["cracked", "dented", "stained", "loose"], "answer": 1, "explain_es": "Dented = abollado." },
+          { "type": "mc", "q": "Your shoes are completely ___. You need new ones.", "options": ["taken up", "given up", "carried out", "worn out"], "answer": 3, "explain_es": "Worn out = gastado por el uso." }
+        ]
+      },
+      {
+        "id": "v2", "type": "vocabMixed",
+        "title": "Part 2 · Words and phrases",
+        "instructions": "Complete the sentence with the word that begins with the letter given, or choose the correct answer.",
+        "instructions_es": "Completa la oración con la palabra que empieza con la letra dada, o elige la respuesta correcta.",
+        "questions": [
+          { "type": "gap", "q": "The car is still under w_______, so the repair is free.", "answer": "warranty", "explain_es": "Warranty = garantía." },
+          { "type": "gap", "q": "There is a l___ under the sink, and the floor is wet.", "answer": "leak", "explain_es": "A leak = una fuga, una gotera." },
+          { "type": "mc", "q": "Which word is NOT a type of damage?", "options": ["dent", "scratch", "norm", "stain"], "answer": 2, "explain_es": "Norm = norma social, no un daño." },
+          { "type": "gap", "q": "I didn't want to o_____ my host, so I ate everything on my plate.", "answer": "offend", "explain_es": "Offend = ofender." },
+          { "type": "mc", "q": "Good business ___ is important when you visit a company abroad.", "options": ["etiquette", "leak", "stain", "warranty"], "answer": 0, "explain_es": "Etiquette = reglas de comportamiento educado." },
+          { "type": "gap", "q": "Let's talk about the main d_______ of this plan, not only the advantages.", "answer": "drawback", "explain_es": "Drawback = desventaja (repaso de la unidad 2)." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your English friend Alex is going to stay with your family next month. Alex has written: 'I'm so excited! Are there any customs I should know about? Am I supposed to bring anything? Is there anything that isn't acceptable? Also, my phone screen is badly cracked and the phone keeps freezing. Do you know where I can get it fixed?' Write your email to Alex in about 100 words. Answer all four points.",
+        "prompt_es": "Tu amigo inglés Alex va a quedarse con tu familia el mes próximo y te pregunta: 1) por las costumbres que debe conocer, 2) si debe llevar algo, 3) si hay algo que no es aceptable, 4) dónde puede arreglar su teléfono con la pantalla rota. Respóndele con un correo de unas 100 palabras.",
+        "genre_es": "Correo informal (respuesta a un mensaje)",
+        "contentPoints": ["customs a visitor should know", "something a visitor is expected or supposed to bring", "something that is not acceptable", "where Alex can get the phone repaired"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use it's the custom to, be supposed to / be expected to, and it's (not) acceptable to.",
+          "Use need + gerund or a passive infinitive, and keep + gerund for the phone.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Alex,\nGreat news that you're coming! Here are some things you should know. It's the custom to greet everyone individually, and guests are expected to arrive a few minutes late, not early. You aren't supposed to bring anything big, but a small gift is always nice. It's not acceptable to answer your phone during dinner, and it is frowned on to leave the table before the others finish.\nAbout your phone: the screen needs replacing, and there's a good repair shop near my house. It keeps freezing, so they should check it too. I can go with you.\nSee you soon!\nMarta"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "What is a custom in your country that visitors often find surprising?", "seconds": 20 },
+          { "text": "How are you supposed to behave when you are invited to someone's home?", "seconds": 20 },
+          { "text": "Tell me about something at home or at school that is broken or needs fixing.", "seconds": 20 },
+          { "text": "Do you think it is important to follow unwritten rules? Why or why not?", "seconds": 20 },
+          { "text": "What kind of behaviour is not acceptable in your opinion?", "seconds": 20 }
+        ],
+        "tips": ["It's the custom to …", "You're supposed to …", "It needs fixing. / It keeps …ing."]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly and not too fast. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad y sin prisa. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "In my country it is the custom to greet everyone individually when you arrive. Guests are expected to bring a small gift, and it is not acceptable to answer your phone at the table. Last week the printer at my office kept stopping, and one of the trays was cracked. It needed to be replaced, but nobody wanted to call the engineer. In the end I called him myself, and the problem was fixed in an hour."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare what can go wrong with each one. Then answer the question.",
+        "instructions_es": "Mira los dos dibujos. Compara lo que puede fallar en cada uno. Después responde la pregunta.",
+        "images": ["car", "phone"],
+        "prompts": ["Compare what can go wrong with a car and with a phone. Which one is more expensive to repair?", "Tell me about something you have had to repair or replace."],
+        "tips": ["The screen is cracked / The engine keeps stopping.", "It needs repairing / It needs to be replaced.", "It's more expensive to … than …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · Rules and customs",
+        "instructions": "Talk about unwritten rules and customs. Use the three points and the pictures. You have one minute to think.",
+        "instructions_es": "Habla de reglas no escritas y costumbres. Usa los tres puntos y los dibujos. Tienes un minuto para pensar.",
+        "topic": "Unwritten rules and customs",
+        "bullets": ["Describe a custom or unwritten rule in your country or workplace (use 'the kind of … that …').", "Say what people are supposed or expected to do, and what is not acceptable.", "Explain what a visitor might do wrong and how people would react."],
+        "images": ["restaurant", "house"],
+        "tips": ["The kind of behaviour that …", "You're supposed to … / It's not acceptable to …", "People would probably …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · At a repair shop",
+        "instructions": "You take a broken laptop to a repair shop. The examiner is the shop assistant. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Llevas un portátil dañado a un taller. El examinador es el vendedor. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "A computer repair shop. The examiner is the shop assistant.",
+        "turns": [
+          { "say": "Good morning. How can I help you?", "kind": "answer", "seconds": 20, "expect": "My laptop is … / It keeps … / The screen is …" },
+          { "kind": "ask", "cue": "how much / repair", "expect": "How much will the repair cost?", "reply": "It will be about forty pounds.", "seconds": 20 },
+          { "say": "Is the laptop still under warranty?", "kind": "answer", "seconds": 20, "expect": "Yes, it is. / No, I bought it two years ago." },
+          { "kind": "ask", "cue": "ready / when", "expect": "When will it be ready?", "reply": "It will be ready on Thursday afternoon.", "seconds": 20 },
+          { "say": "Some people say it's better to buy a new laptop than to repair an old one. What do you think?", "kind": "answer", "seconds": 20, "expect": "I think … because …" },
+          { "say": "Are there any customs or rules in shops in your country that visitors often find surprising?", "kind": "answer", "seconds": 20, "expect": "It's the custom to … / You're supposed to …" }
+        ],
+        "tips": ["How much …?", "When will it be …?", "I think … is better than … because …"]
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { loadFoundations, loadPreA1 } from '@/content/levels';
 import { useProgress } from '@/store/progress';
 import { deep } from '@/lib/color';
+import { PreA1BankLink } from '@/features/vocabbank/BankEntry';
 import { cn } from '@/lib/cn';
 import { FOUNDATION_MAP, PREA1, unitPath } from './meta';
 import { ExamRow, useLevelExams } from '@/features/exams/ExamCards';
@@ -90,6 +91,8 @@ export default function FoundationsPage() {
               </ListGroup>
             ))}
           </div>
+
+          <PreA1BankLink />
 
           {exams.all.length > 0 && (
             <div className="mt-8">

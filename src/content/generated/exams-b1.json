@@ -2041,9 +2041,10 @@
       15,
       16
     ],
-    "title": "Parcial final · Nivel B1",
+    "title": "Final exam · Level B1",
     "intro_es": "Evalúa todo el nivel B1 (unidades 1 a 16): cláusulas relativas, narración en pasado, peticiones, la pasiva, causativa, futuro, condicionales, modales en pasado, tag questions, logros y metas. Incluye las cuatro habilidades, vocabulario y gramática.",
-    "minutes": 125,
+    "minutes": 135,
+    "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
     "grammar": [
       {
         "type": "mc",
@@ -3340,9 +3341,109 @@
         "Give reasons and purpose with because, due to, so that or in order to, and state your preference with would rather.",
         "Use linking words for an essay: first, second, on the other hand, in conclusion."
       ],
-      "model": "These days, buying a new phone is often cheaper than repairing an old one. However, I believe that repairing things is usually the better option.\n\nFirst, repairing is better for the planet. Every year, millions of devices that could be fixed are thrown away, which creates huge amounts of waste. Old electronics should be recycled properly, but most of them end up in landfills.\n\nSecond, fixing things teaches us useful skills. When my laptop kept switching off last year, I watched a few videos and replaced the battery myself. I could have bought a new laptop, but I saved a lot of money by doing the repair.\n\nOn the other hand, some products are designed so that they cannot be opened easily. In my opinion, companies ought to be required to sell spare parts for at least five years.\n\nIn conclusion, I would rather repair something than replace it, because it is cheaper, more responsible and surprisingly satisfying."
+      "model": "These days, buying a new phone is often cheaper than repairing an old one. However, I believe that repairing things is usually the better option.\n\nFirst, repairing is better for the planet. Every year, millions of devices that could be fixed are thrown away, which creates huge amounts of waste. Old electronics should be recycled properly, but most of them end up in landfills.\n\nSecond, fixing things teaches us useful skills. When my laptop kept switching off last year, I watched a few videos and replaced the battery myself. I could have bought a new laptop, but I saved a lot of money by doing the repair.\n\nOn the other hand, some products are designed so that they cannot be opened easily. In my opinion, companies ought to be required to sell spare parts for at least five years.\n\nIn conclusion, I would rather repair something than replace it, because it is cheaper, more responsible and surprisingly satisfying.",
+      "tasks": [
+        {
+          "id": "w1",
+          "prompt": "You have received this email from your English friend Sam: \"I'm starting a new job next month and I'm a bit nervous. Have you ever started something new? Can you give me some advice?\" Write an email to Sam (about 100 words). Say: 1) what you have achieved so far and when you did one of those things; 2) a mistake you made and what you should have done (or what would have happened if you had acted differently); 3) two pieces of advice for Sam, using a passive modal or a suggestion; 4) what you will have achieved by this time next year.",
+          "prompt_es": "Recibes este correo de tu amigo Sam: empieza un trabajo nuevo y está nervioso. Escríbele un correo de unas 100 palabras. Di: 1) qué has logrado hasta ahora y cuándo hiciste una de esas cosas; 2) un error que cometiste y qué debiste hacer (o qué habría pasado si hubieras actuado distinto); 3) dos consejos para Sam, con un modal pasivo o una sugerencia; 4) qué habrás logrado dentro de un año.",
+          "genre_es": "Correo informal",
+          "contentPoints": ["what you have achieved so far and one dated achievement", "a mistake and what you should have done or what would have happened", "two pieces of advice (passive modal or suggestion)", "what you will have achieved by this time next year"],
+          "minWords": 90,
+          "maxWords": 110,
+          "criteria": [
+            "Answer the four points.",
+            "Use the present perfect for results so far and the simple past for a dated event.",
+            "Use should have or a third conditional for the mistake.",
+            "Give advice with a passive modal (should be, must be) or a suggestion (How about…, Why don't you…).",
+            "Use the future perfect for next year.",
+            "Start with Hi Sam, and finish with your name."
+          ],
+          "model": "Hi Sam,\nCongratulations on your new job! I know you're nervous, but you'll be fine.\nLast year I started a course, and so far I have passed three exams. I should have studied more for the first one, because if I had prepared better, I wouldn't have failed it.\nMy advice is simple: every task should be checked twice, and why don't you ask your colleagues for help? People who are friendly will always help you.\nBy next year you will have learned a lot, and I will have finished my course. Write and tell me how your first day goes.\nGood luck!\nMarta"
+        },
+        {
+          "id": "w2",
+          "prompt": "Your English teacher has asked you to write a story (about 100 words) for the school magazine. Your story must begin with this sentence: \"The train was already leaving when I arrived at the station.\" In your story, say: 1) what was happening around you; 2) what had happened before; 3) what went wrong or surprised you; 4) how the story ended.",
+          "prompt_es": "Tu profesor de inglés te pide escribir una historia de unas 100 palabras para la revista del colegio. Debe empezar con la frase: «The train was already leaving when I arrived at the station.»",
+          "genre_es": "Historia (narración)",
+          "contentPoints": ["what was happening when the story began", "what had happened before", "what went wrong or surprised you", "how the story ended"],
+          "minWords": 90,
+          "maxWords": 110,
+          "criteria": [
+            "Begin with the sentence given.",
+            "Use the past continuous for the background and the past perfect for an earlier event.",
+            "Use a past modal (should have, could have) or a third conditional.",
+            "Use a relative clause and linkers of time (while, when, in the end).",
+            "Give the story a clear ending."
+          ],
+          "model": "The train was already leaving when I arrived at the station. I had forgotten my ticket at home, so I ran back to get it. While I was searching my room, my phone rang. It was my brother, who had already boarded the train. \"You should have checked your bag before you left,\" he laughed. In the end, I took the next train. If I had left five minutes earlier, I would have arrived on time. But I met a nice woman on the platform, and we talked all the way to the city."
+        }
+      ]
     },
     "speaking": {
+      "parts": [
+        {
+          "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 130,
+          "title": "Part 1 · Questions about you",
+          "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+          "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+          "questions": [
+            { "text": "Tell me about a person you admire. Who is he or she, and why do you admire this person?", "seconds": 20 },
+            { "text": "What have you achieved this year, and what did you achieve last year?", "seconds": 20 },
+            { "text": "Have you ever had something repaired or serviced? What happened?", "seconds": 20 },
+            { "text": "What will you be doing at this time next year?", "seconds": 20 },
+            { "text": "What would you rather do on a free weekend: stay at home or go out? Why?", "seconds": 20 },
+            { "text": "Some people say we should repair things instead of throwing them away. What do you think?", "seconds": 20 }
+          ],
+          "tips": ["He / She is someone who …", "I've … this year. Last year I …", "I had my … repaired …", "I'd rather … than …"]
+        },
+        {
+          "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+          "title": "Part 2 · Read aloud",
+          "instructions": "Read the text out loud. Speak clearly. You have 30 seconds to read it silently first.",
+          "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 30 segundos para leerlo en silencio.",
+          "text": "Last summer, I was walking home when it started to rain heavily. By the time I arrived, my clothes were completely wet, and I had forgotten my keys. If I had checked the weather forecast, I would have taken an umbrella. Since then, I always read it before leaving, and I've had my old bag repaired. Honestly, it was a good lesson, which I will remember for a very long time."
+        },
+        {
+          "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+          "title": "Part 3 · Compare the pictures",
+          "instructions": "Look at the two pictures. Compare these two ways of travelling: say what is good and bad about each one. Then say which one you would rather use and why.",
+          "instructions_es": "Mira los dos dibujos. Compara estas dos formas de viajar: di qué tiene de bueno y de malo cada una. Después di cuál preferirías usar y por qué.",
+          "images": ["bus", "bicycle"],
+          "scope": "travel",
+          "prompts": ["How are these two ways of travelling similar and different?", "Which one would you rather use every day? Explain your reasons."],
+          "tips": ["Both are … but …", "The advantage of … is that …", "I'd rather … because … / due to …"]
+        },
+        {
+          "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 130,
+          "title": "Part 4 · Long turn and discussion",
+          "instructions": "Choose ONE topic and talk about it using the three points. You have one minute to think. After your talk, answer the two follow-up questions.",
+          "instructions_es": "Elige UN tema y habla sobre él con los tres puntos. Tienes un minuto para pensar. Después de tu intervención, responde las dos preguntas de seguimiento.",
+          "choices": [
+            { "topic": "A decision I regret", "bullets": ["What happened, and what should you have done?", "What would have happened if you had acted differently?", "What did you learn from it?"] },
+            { "topic": "My goals for the next five years", "bullets": ["What will you be doing in five years?", "What will you have achieved by then?", "What would you like to have done by then?"] }
+          ],
+          "images": ["clock", "map"],
+          "prompts": ["Discussion: Is it better to plan everything carefully or to decide quickly? Why?", "Discussion: Should people always be told in advance what is going to happen? Why or why not?"],
+          "tips": ["I should have … / If I had …, I would have …", "In five years I'll be …-ing. By then I'll have …", "I'd like to have … I think … because …"]
+        },
+        {
+          "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+          "title": "Part 5 · Planning a class trip",
+          "instructions": "You are planning a class trip with your teacher. The teacher asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+          "instructions_es": "Estás organizando una excursión de clase con tu profesor. El profesor te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+          "situation": "A school office. The examiner is the teacher.",
+          "turns": [
+            { "say": "Hello! I hear you are organising the class trip. What are your ideas?", "kind": "answer", "seconds": 20, "expect": "How about …-ing? / Why don't we …?" },
+            { "say": "Would you rather go by bus or by train?", "kind": "answer", "seconds": 20, "expect": "I'd rather … than … because …" },
+            { "kind": "ask", "cue": "tickets / cost", "expect": "Could you tell me how much the tickets cost?", "reply": "They cost about fifteen euros per student.", "seconds": 20 },
+            { "kind": "ask", "cue": "leave / time", "expect": "Do you know what time we leave?", "reply": "At eight o'clock. The tickets have to be booked this week.", "seconds": 20 },
+            { "say": "Some students aren't keen on the idea. What should we do?", "kind": "answer", "seconds": 20, "expect": "It should be explained … / We could … / Why don't we …?" },
+            { "kind": "ask", "cue": "pay / next week", "expect": "Would you mind if I paid next week?", "reply": "No, not at all. The money has to be paid by next Friday.", "seconds": 20 }
+          ],
+          "tips": ["Could you tell me …? / Do you know …?", "Would you mind if I …?", "I'd rather … / We could …"]
+        }
+      ],
       "prompts": [
         {
           "text": "Talk about how you have changed as a learner of English this year. What have you achieved so far, and what would you like to have achieved by the end of next year?",

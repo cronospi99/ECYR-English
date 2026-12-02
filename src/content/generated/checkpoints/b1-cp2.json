@@ -1,0 +1,345 @@
+{
+  "id": "b1-cp2",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 2,
+  "units": [3, 4],
+  "covers": [3, 4],
+  "after": 4,
+  "classes": "14–15",
+  "title": "Checkpoint exam 2 · Units 3–4",
+  "intro_es": "Evalúa las unidades 3 y 4: peticiones educadas (modales, Do you mind if, Would you mind + -ing), preguntas indirectas, pasado continuo frente a pasado simple y pasado perfecto. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, una historia de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "uk" }, { "name": "Man", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Excuse me, would you mind closing the window? It's a bit cold in here." },
+              { "s": 1, "text": "Of course, sorry. I'm hot because I've just come from the gym. Shall I swap seats with you?" },
+              { "s": 0, "text": "No, thanks. I'm fine here once the window is closed." }
+            ] },
+          { "speakers": [{ "name": "Tourist", "voice": "female", "accent": "us" }, { "name": "Local", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Excuse me, could you tell me where the museum is?" },
+              { "s": 1, "text": "It's not far. Go straight on, then turn left at the bank. It's opposite the post office." },
+              { "s": 0, "text": "Do you know what time it closes?" },
+              { "s": 1, "text": "I think it closes at five, but I'm not sure. There's a sign on the door." }
+            ] },
+          { "speakers": [{ "name": "Hannah", "voice": "female", "accent": "us" }, { "name": "Luke", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Why didn't you answer my call last night?" },
+              { "s": 1, "text": "I was cooking dinner when you phoned, and then the smoke alarm went off. By the time I switched it off, I'd forgotten to call you back." }
+            ] },
+          { "speakers": [{ "name": "Paul", "voice": "male", "accent": "uk" }, { "name": "Irene", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Why were you late for the meeting?" },
+              { "s": 1, "text": "My train broke down outside the city. By the time it started again, the meeting had already begun. And then I realised I'd left my laptop on the platform." }
+            ] },
+          { "speakers": [{ "name": "Carla", "voice": "female", "accent": "uk" }, { "name": "Sam", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Could you do me a favour? I'm tied up until six, and I need someone to collect my daughter from school." },
+              { "s": 1, "text": "I'd love to help, but I'm afraid I'm at the dentist at half past five. Why don't you ask Paula? She finishes work early on Fridays." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What does the woman ask the man to do?", "options": ["Open the window.", "Close the window.", "Change seats."], "answer": 1, "explain_es": "\"Would you mind closing the window?\": le pide que cierre la ventana." },
+          { "type": "mc", "clip": 1, "q": "Where is the museum?", "options": ["Next to the station.", "Opposite the bank.", "Opposite the post office."], "answer": 2, "explain_es": "\"Turn left at the bank. It's opposite the post office\"." },
+          { "type": "mc", "clip": 2, "q": "What was Luke doing when Hannah phoned?", "options": ["Cooking dinner.", "Watching TV.", "Cleaning the kitchen."], "answer": 0, "explain_es": "\"I was cooking dinner when you phoned\"." },
+          { "type": "mc", "clip": 3, "q": "Why did Irene miss the start of the meeting?", "options": ["She forgot her laptop.", "Her train stopped working.", "She went to the wrong office."], "answer": 1, "explain_es": "\"My train broke down\": el portátil lo olvidó después." },
+          { "type": "mc", "clip": 4, "q": "Why can't Sam help Carla?", "options": ["He has a dentist appointment.", "He is working until six.", "He doesn't know the school."], "answer": 0, "explain_es": "Sam dice: \"I'm at the dentist at half past five\"." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the police notes",
+        "instructions": "You will hear a police officer talking to a witness. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un policía hablando con una testigo. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "What the witness saw",
+            "speakers": [{ "name": "Officer", "voice": "male", "accent": "uk" }, { "name": "Mrs Green", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Good afternoon, Mrs Green. Thank you for coming in. Could you tell me what you saw yesterday evening?" },
+              { "s": 1, "text": "Of course. I was walking home along Station Road at about a quarter to eight. I had just left my sister's house." },
+              { "s": 0, "text": "And what happened?" },
+              { "s": 1, "text": "A young man was standing outside the café, next to a red bicycle. At first I thought it was his, but he kept looking round nervously." },
+              { "s": 0, "text": "Can you describe him?" },
+              { "s": 1, "text": "He was quite tall, and he was wearing a green jacket. I think he'd been waiting there for about ten minutes before I arrived." },
+              { "s": 0, "text": "What did he do next?" },
+              { "s": 1, "text": "Well, while I was crossing the road, he got on the bicycle and rode away very fast. Then the café owner came out and shouted that it was her bicycle." },
+              { "s": 0, "text": "Thank you. That's very helpful. If you remember anything else, don't hesitate to call me." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Mrs Green was walking along ___ Road.", "answer": "Station", "explain_es": "\"Walking home along Station Road\"." },
+          { "type": "gap", "q": "She saw the man at about ___.", "answer": "7:45", "accept": ["7.45", "quarter to eight", "a quarter to eight", "seven forty-five", "745", "19:45"], "explain_es": "\"A quarter to eight\" = 7:45." },
+          { "type": "gap", "q": "The bicycle was ___.", "answer": "red", "explain_es": "\"A red bicycle\"." },
+          { "type": "gap", "q": "The man was wearing a ___ jacket.", "answer": "green", "explain_es": "\"A green jacket\"." },
+          { "type": "gap", "q": "He had been waiting for about ___ minutes.", "answer": "10", "accept": ["ten", "ten minutes", "10 minutes"], "explain_es": "\"He'd been waiting there for about ten minutes\"." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Lena and Omar",
+        "instructions": "You will hear two friends talking about a journey. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando de un viaje. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "A difficult trip",
+            "speakers": [{ "name": "Omar", "voice": "male", "accent": "uk" }, { "name": "Lena", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Lena, you look tired. How was your trip to Madrid?" },
+              { "s": 1, "text": "Don't ask! It was a nightmare. First, my taxi broke down on the way to the airport." },
+              { "s": 0, "text": "Oh no. What did you do?" },
+              { "s": 1, "text": "I was talking to the driver when the engine stopped, so I called another taxi. By the time it arrived, I had already missed the check-in." },
+              { "s": 0, "text": "Did you catch the flight?" },
+              { "s": 1, "text": "Eventually. I went to the information desk and asked, 'Could you tell me if there's another flight this afternoon?' The woman was really kind. She found me a seat on a flight at four o'clock." },
+              { "s": 0, "text": "That was lucky." },
+              { "s": 1, "text": "Yes, but then there was a delay of two hours. I was reading a book when they announced it. Meanwhile, my friend Clara was waiting for me at the airport in Madrid." },
+              { "s": 0, "text": "Did you tell her?" },
+              { "s": 1, "text": "I tried, but my phone had run out of battery. I asked a man next to me, 'Would you mind lending me your charger?' He was very helpful, and I called Clara right away." },
+              { "s": 0, "text": "So you arrived in the end?" },
+              { "s": 1, "text": "At ten at night. Clara had been waiting for four hours, but she wasn't angry. We had dinner at the airport and talked until midnight." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What was the first problem on Lena's trip?", "options": ["Her flight was cancelled.", "Her taxi stopped working.", "She lost her passport."], "answer": 1, "explain_es": "\"My taxi broke down on the way to the airport\"." },
+          { "type": "tf", "q": "When the second taxi arrived, Lena had already missed the check-in.", "answer": "T", "explain_es": "Verdadero. \"By the time it arrived, I had already missed the check-in\"." },
+          { "type": "mc", "q": "What did Lena ask the woman at the information desk?", "options": ["Where the check-in desk was.", "What time the first flight left.", "Whether there was another flight that afternoon."], "answer": 2, "explain_es": "Preguntó: \"Could you tell me if there's another flight this afternoon?\"." },
+          { "type": "mc", "q": "What was Lena doing when they announced the delay?", "options": ["Reading a book.", "Talking to Clara.", "Having lunch."], "answer": 0, "explain_es": "\"I was reading a book when they announced it\"." },
+          { "type": "tf", "q": "Lena's phone was working when she tried to call Clara.", "answer": "F", "explain_es": "Falso. Su teléfono se había quedado sin batería (had run out of battery)." },
+          { "type": "mc", "q": "How long had Clara been waiting at the airport?", "options": ["Two hours.", "Four hours.", "Ten hours."], "answer": 1, "explain_es": "\"Clara had been waiting for four hours\". Las dos horas son el retraso del vuelo." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "NOTICE TO RESIDENTS: Building work is taking place until Friday. Would you mind keeping the corridor quiet after ten at night? We would appreciate it if you could use the back stairs.", "style": "sign" }, "q": "What are residents asked to do?", "options": ["Use the lift after ten.", "Be quiet in the corridor at night.", "Leave the building by Friday."], "answer": 1, "explain_es": "Piden silencio en el pasillo después de las diez de la noche." },
+          { "type": "mc", "notice": { "text": "Hi Kate, could you do me a favour? I was wondering whether you could pick up the parcel from the post office. I'm tied up in meetings all afternoon. Thanks! Dan", "style": "message" }, "q": "What does Dan want Kate to do?", "options": ["Collect a parcel.", "Go to a meeting.", "Post a letter."], "answer": 0, "explain_es": "\"Pick up the parcel from the post office\" = recoger el paquete." },
+          { "type": "mc", "notice": { "text": "RESTAURANT: Because of a delay in delivery, our new menu will be available from next Monday. In the meantime, please ask our staff about today's specials.", "style": "sign" }, "q": "What does the notice say?", "options": ["The new menu is available now.", "The restaurant is closed until Monday.", "Customers can ask about today's specials until Monday."], "answer": 2, "explain_es": "El menú nuevo llega el lunes; mientras tanto (in the meantime) se pregunta por los platos del día." },
+          { "type": "mc", "notice": { "text": "Sorry I missed your call. I was driving when it rang, and by the time I stopped, you had hung up. I'll phone you back as soon as I get home. Ben", "style": "message" }, "q": "Why did Ben miss the call?", "options": ["His phone was off.", "He was driving.", "He was at home."], "answer": 1, "explain_es": "\"I was driving when it rang\"." },
+          { "type": "mc", "notice": { "text": "TRAIN INFORMATION: The 9.15 to Leeds has been delayed. We are afraid we cannot say when it will leave. Passengers who need help can ask at the information desk.", "style": "sign" }, "q": "What does the notice tell passengers?", "options": ["The train to Leeds has left.", "The information desk is closed.", "The leaving time is not known yet."], "answer": 2, "explain_es": "\"We cannot say when it will leave\": aún no se sabe la hora de salida." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "An email to Mark", "genre": "email",
+          "paragraphs": [
+            "Hi Mark,",
+            "Thanks for your email. I'm sorry I didn't reply sooner. I (1) ___ for an exam when your message arrived, and then my laptop broke (2) ___. I (3) ___ a lot of work to catch up on, so I forgot to write back. By the time I finally opened the email, ten days (4) ___ passed!",
+            "Anyway, would you mind (5) ___ me your notes from last week's lesson? I'd really appreciate (6) ___ if you could send them before Friday.",
+            "Sofia"
+          ],
+          "glossary": [["catch up on", "ponerse al día con"], ["notes", "apuntes"], ["reply", "responder"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["studied", "study", "was studying", "had studied"], "answer": 2, "explain_es": "Acción en progreso interrumpida por otra: was studying." },
+          { "type": "mc", "q": "(2)", "options": ["off", "down", "out", "away"], "answer": 1, "explain_es": "Break down = dejar de funcionar." },
+          { "type": "mc", "q": "(3)", "options": ["have", "was having", "would have", "had"], "answer": 3, "explain_es": "Have es un verbo de estado y usa el pasado simple: had." },
+          { "type": "mc", "q": "(4)", "options": ["had", "have", "were", "would"], "answer": 0, "explain_es": "Con by the time + pasado simple, lo anterior va en pasado perfecto." },
+          { "type": "mc", "q": "(5)", "options": ["lend", "to lend", "lending", "lent"], "answer": 2, "explain_es": "Would you mind + gerundio." },
+          { "type": "mc", "q": "(6)", "options": ["it", "that", "this", "them"], "answer": 0, "explain_es": "La estructura fija es I'd appreciate it if you could." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · A strange evening",
+        "instructions": "Read the story. Choose the correct answer, or say if each statement is True (T), False (F) or Not stated (NG).",
+        "instructions_es": "Lee la historia. Elige la respuesta correcta o di si cada afirmación es verdadera (T), falsa (F) o no se dice (NG).",
+        "text": {
+          "title": "A strange evening", "genre": "blog story",
+          "paragraphs": [
+            "Last winter my friend Ivan and I were preparing dinner in his flat when all the lights went out. At first we thought it was only our building, but when we looked out of the window, the whole street was dark. Ivan had been cooking pasta for twenty minutes, so he was upset.",
+            "'Could you pass me the torch?' he asked. I looked in the kitchen drawer, but I couldn't find it. He had lent it to his neighbour a week before and had never got it back. Meanwhile, we heard somebody knocking at the door. It was Mrs Alvarez, who lives on the second floor. She was holding a candle. 'Would you mind helping me?' she asked. 'My cat has been hiding under the sofa since the lights went out, and I can't find her.'",
+            "We went upstairs and, by the time we arrived, the cat had come out by herself. She was sitting on the kitchen table, looking very calm. We all laughed. Then, while we were drinking tea by candlelight, the electricity came back. It had been off for almost two hours.",
+            "Ivan's pasta was cold and sticky, so we ordered pizza. Eventually, we ate it with Mrs Alvarez, and she told us stories about the neighbourhood. In the end it was one of the best evenings of the whole winter."
+          ],
+          "glossary": [["torch", "linterna"], ["candle", "vela"], ["upset", "disgustado"], ["sticky", "pegajoso"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What was Ivan doing when the lights went out?", "options": ["Washing the dishes.", "Watching television.", "Cooking pasta."], "answer": 2, "explain_es": "Ivan llevaba veinte minutos cocinando pasta." },
+          { "type": "tf", "q": "The power cut affected the whole street.", "answer": "T", "explain_es": "Verdadero. \"The whole street was dark\"." },
+          { "type": "mc", "q": "Why couldn't they find the torch?", "options": ["It was broken.", "Ivan had lent it to a neighbour.", "It was in the other room."], "answer": 1, "explain_es": "\"He had lent it to his neighbour a week before\"." },
+          { "type": "tf", "q": "Mrs Alvarez was worried about her husband.", "answer": "F", "explain_es": "Falso. Estaba preocupada por su gata." },
+          { "type": "tf", "q": "Mrs Alvarez has had her cat for ten years.", "answer": "NG", "explain_es": "No se dice cuánto tiempo tiene la gata." },
+          { "type": "mc", "q": "What does the writer think about the evening?", "options": ["It was one of the best of the winter.", "It was a waste of time.", "It was frightening."], "answer": 0, "explain_es": "\"One of the best evenings of the whole winter\"." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Choose the correct answer",
+        "instructions": "Choose the correct word or phrase, A, B, C or D.",
+        "instructions_es": "Elige la palabra o frase correcta.",
+        "questions": [
+          { "type": "mc", "q": "Would you mind ___ the door, please?", "options": ["to close", "close", "closing", "closed"], "answer": 2, "explain_es": "Would you mind va seguido de gerundio." },
+          { "type": "mc", "q": "Could you tell me where ___?", "options": ["the post office is", "is the post office", "the post office does", "does the post office"], "answer": 0, "explain_es": "En una pregunta indirecta el orden es el de una afirmación." },
+          { "type": "mc", "q": "I was watching TV when my sister ___ home.", "options": ["was coming", "has come", "had come", "came"], "answer": 3, "explain_es": "La acción corta que interrumpe va en pasado simple." },
+          { "type": "mc", "q": "When we got to the cinema, the film ___.", "options": ["already started", "had already started", "has already started", "was already starting"], "answer": 1, "explain_es": "Empezó antes de que llegáramos: pasado perfecto." }
+        ]
+      },
+      {
+        "id": "g2", "type": "useOfEnglish",
+        "title": "Part 2 · Write one word",
+        "instructions": "Write ONE word in each gap.",
+        "instructions_es": "Escribe UNA palabra en cada espacio.",
+        "questions": [
+          { "type": "gap", "q": "Do you know ___ or not the bank opens on Saturdays?", "answer": "whether", "explain_es": "Con or not usamos whether en una pregunta indirecta de sí/no." },
+          { "type": "gap", "q": "By the time we arrived, the concert ___ already started.", "answer": "had", "explain_es": "Lo anterior a un momento pasado va en pasado perfecto: had started." },
+          { "type": "gap", "q": "The woman ___ lives next door is a nurse.", "answer": "who", "accept": ["that"], "explain_es": "Pronombre relativo sujeto para personas (repaso)." },
+          { "type": "gap", "q": "Excuse me, could you tell me ___ the nearest station is? Is it far from here?", "answer": "where", "explain_es": "Pregunta indirecta con where + orden de afirmación." }
+        ]
+      },
+      {
+        "id": "g3", "type": "useOfEnglish",
+        "title": "Part 3 · Correct, order or rewrite",
+        "instructions": "Do what each question asks. Write the complete sentence.",
+        "instructions_es": "Haz lo que pide cada pregunta. Escribe la oración completa.",
+        "questions": [
+          { "type": "error", "q": "Could you tell me where is the station?", "answer": "Could you tell me where the station is?", "accept": ["Could you tell me where the station is"], "explain_es": "Dentro de una pregunta indirecta el sujeto va antes del verbo." },
+          { "type": "error", "q": "I was knowing the answer when the teacher asked me.", "answer": "I knew the answer when the teacher asked me.", "accept": ["I knew the answer when the teacher asked me"], "explain_es": "Know es un verbo de estado y no se usa en continuo." },
+          { "type": "order", "q": "mind / would / you / me / helping / ?", "answer": "Would you mind helping me?", "accept": ["Would you mind helping me"], "explain_es": "Would you mind + gerundio + complemento." },
+          { "type": "transform", "q": "Begin with 'Do you know': What time does the shop close?", "answer": "Do you know what time the shop closes?", "accept": ["Do you know what time the shop closes"], "explain_es": "Desaparece does y el verbo toma la -s: closes." },
+          { "type": "transform", "q": "Write one sentence with 'By the time': The train left. Then I arrived at the station.", "answer": "By the time I arrived at the station, the train had left.", "accept": ["By the time I arrived at the station the train had left.", "By the time I got to the station, the train had left.", "By the time I got to the station the train had left.", "By the time I arrived at the station, the train had already left.", "By the time I arrived at the station the train had already left."], "explain_es": "El hecho anterior (the train left) va en pasado perfecto." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words in context",
+        "instructions": "Choose the word or phrase that best completes each sentence.",
+        "instructions_es": "Elige la palabra o frase que mejor completa cada oración.",
+        "questions": [
+          { "type": "mc", "q": "Could you do me a ___? I need to borrow your car for an hour.", "options": ["favour", "hand", "chance", "wish"], "answer": 0, "explain_es": "Do someone a favour = hacerle un favor." },
+          { "type": "mc", "q": "I'm sorry, but I'm ___ up all afternoon. Can we meet tomorrow?", "options": ["caught", "held", "tied", "kept"], "answer": 2, "explain_es": "Be tied up = estar muy ocupado." },
+          { "type": "mc", "q": "The police are ___ the accident. They want to know what caused it.", "options": ["looking after", "looking for", "looking at", "looking into"], "answer": 3, "explain_es": "Look into = investigar." },
+          { "type": "mc", "q": "We waited for two hours and ___ the bus arrived.", "options": ["possibly", "eventually", "actually", "exactly"], "answer": 1, "explain_es": "Eventually = por fin, al final (no significa \"eventualmente\")." }
+        ]
+      },
+      {
+        "id": "v2", "type": "vocabMixed",
+        "title": "Part 2 · Words and phrases",
+        "instructions": "Complete the sentence with the word that begins with the letter given, or choose the correct answer.",
+        "instructions_es": "Completa la oración con la palabra que empieza con la letra dada, o elige la respuesta correcta.",
+        "questions": [
+          { "type": "gap", "q": "I'm a_____ I can't help you today. I have a meeting.", "answer": "afraid", "explain_es": "I'm afraid = fórmula cortés para suavizar una negativa." },
+          { "type": "gap", "q": "The fire alarm w___ off at three o'clock in the morning.", "answer": "went", "explain_es": "Go off = sonar (una alarma)." },
+          { "type": "mc", "q": "Which phrase is NOT a polite way to start a request?", "options": ["Would you mind", "I was wondering if", "Give me", "Could you possibly"], "answer": 2, "explain_es": "Give me es una orden directa." },
+          { "type": "gap", "q": "There was a long d____ at the airport, so we missed our connection.", "answer": "delay", "explain_es": "A delay = un retraso." },
+          { "type": "mc", "q": "Could you give me a ___ with these heavy boxes?", "options": ["hand", "arm", "foot", "finger"], "answer": 0, "explain_es": "Give someone a hand = ayudar a alguien." },
+          { "type": "gap", "q": "My c________ and I share an office.", "answer": "colleague", "explain_es": "Colleague = compañero de trabajo (repaso de la unidad 1)." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your English teacher has asked you to write a story for the class magazine. Your story must begin with this sentence: 'I was walking home when I heard a strange noise.' Write your story in about 100 words. In your story: 1) say what was happening around you at that moment; 2) say what interrupted you; 3) explain something that had happened before; 4) say how the story ended.",
+        "prompt_es": "Tu profesor te pide una historia para la revista de la clase. Debe empezar con la frase dada. Escríbela en unas 100 palabras e incluye: 1) lo que estaba pasando en ese momento, 2) lo que te interrumpió, 3) algo que había pasado antes, 4) cómo terminó la historia.",
+        "genre_es": "Historia corta (narración)",
+        "contentPoints": ["what was happening at that moment", "what interrupted you", "something that had happened before", "how the story ended"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points and begin with the given sentence.",
+          "Use the past continuous for the background and the simple past for events.",
+          "Use the past perfect at least twice for earlier events.",
+          "Use time words: when, while, by the time, eventually, meanwhile."
+        ],
+        "model": "I was walking home when I heard a strange noise. It was coming from a small garden near my house. I stopped and looked over the wall. A little dog was crying in the grass. It had run away from its owner and had got stuck under a bench. While I was trying to help it, a woman ran into the garden. 'Max!' she shouted. She had searched for him for two hours. Eventually, I pulled the dog out. The woman was so happy that she invited me for tea. I got home late, but I felt great."
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "What were you doing at eight o'clock last night?", "seconds": 20 },
+          { "text": "Tell me about a day when everything went wrong.", "seconds": 20 },
+          { "text": "Who do you ask for help when you have a problem, and what do you say?", "seconds": 20 },
+          { "text": "Is it difficult to ask strangers for help? Why or why not?", "seconds": 20 },
+          { "text": "Do you think it is important to be very polite when you ask for something? Why?", "seconds": 20 }
+        ],
+        "tips": ["At eight I was … when …", "I had … before …", "I usually say 'Could you …?' / 'Would you mind …?'"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly and not too fast. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad y sin prisa. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "Last Saturday I was waiting for a bus when a tourist came up to me. 'Excuse me, could you tell me where the museum is?' he asked. I had never been there, so I checked the map on my phone. Meanwhile, the bus arrived, but I decided to help him. By the time we found the museum, it had already closed, but he thanked me anyway. I realised that helping people can be more important than catching a bus."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. They show two places where people often need help or information. Compare them and answer the questions.",
+        "instructions_es": "Mira los dos dibujos. Muestran dos lugares donde la gente suele necesitar ayuda o información. Compáralos y responde las preguntas.",
+        "images": ["airport", "train-station"],
+        "scope": "city",
+        "prompts": ["Compare the two places. What problems can happen in each one?", "Tell me about a time when you asked someone for information. What did you say?"],
+        "tips": ["In both places people …", "At an airport there can be a delay …", "I asked, 'Could you tell me where …?'"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · A day when something went wrong",
+        "instructions": "Talk about a day when something went wrong. Use the three points and the pictures. You have one minute to think.",
+        "instructions_es": "Habla de un día en que algo salió mal. Usa los tres puntos y los dibujos. Tienes un minuto para pensar.",
+        "topic": "A day when something went wrong",
+        "bullets": ["Say what you were doing when the problem started.", "Explain what had happened before that.", "Say how you asked someone for help and what that person did (use polite requests or indirect questions)."],
+        "images": ["broken", "phone"],
+        "tips": ["I was … when …", "By the time …, I had already …", "I asked, 'Could you tell me … ?' / 'Would you mind … ?'"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · At a hotel reception",
+        "instructions": "You arrive at a hotel. The examiner is the receptionist. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Llegas a un hotel. El examinador es el recepcionista. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "A hotel reception desk in the evening. The examiner is the receptionist.",
+        "turns": [
+          { "say": "Good evening. How can I help you?", "kind": "answer", "seconds": 20, "expect": "I have a reservation. / Could you …?" },
+          { "kind": "ask", "cue": "breakfast / what time / tell me", "expect": "Could you tell me what time breakfast is?", "reply": "Breakfast is from seven to ten in the restaurant.", "seconds": 20 },
+          { "say": "I'm afraid your room isn't ready yet. Would you mind waiting for twenty minutes?", "kind": "answer", "seconds": 20, "expect": "No, not at all. / Of course …" },
+          { "kind": "ask", "cue": "wifi / password / know", "expect": "Do you know what the wifi password is?", "reply": "Yes, it's on the card in your room.", "seconds": 20 },
+          { "say": "Did anything go wrong on your journey today?", "kind": "answer", "seconds": 20, "expect": "My train broke down … By the time … had …" },
+          { "say": "Some people say hotels should offer a free drink when guests have to wait. What do you think?", "kind": "answer", "seconds": 20, "expect": "I think … because …" }
+        ],
+        "tips": ["Could you tell me … ?", "Do you know … ?", "I think … because …"]
+      }
+    ]
+  }
+}

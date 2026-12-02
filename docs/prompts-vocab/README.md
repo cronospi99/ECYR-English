@@ -37,8 +37,17 @@ Cada archivo es una **tanda**, y dentro hay un recuadro por **imagen**.
 | [18-weather-a1-a2.md](18-weather-a1-a2.md) | Weather A1 + Forecast A2 | 39 | 5 |
 | [19-city-problems-b1.md](19-city-problems-b1.md) | City problems B1 | 18 | 2 |
 | [20-extreme-weather-b1.md](20-extreme-weather-b1.md) | Extreme weather B1 | 18 | 2 |
+| [21-taxi-places.md](21-taxi-places.md) | Lugares de Taxi Rush + shopping mall e industrial area | 39 | 5 |
+| [22-travel-fashion-b1.md](22-travel-fashion-b1.md) | Travel & geography + Fashion & style (B1) | 22 | 3 |
+| [23-b2-climate-urban.md](23-b2-climate-urban.md) | Climate change + Urban planning (B2) | 23 | 3 |
+| [24-b2-idioms-fashion.md](24-b2-idioms-fashion.md) | Weather idioms + Fashion industry (B2) | 15 | 2 |
+| [25-c1.md](25-c1.md) | Geopolitics, architecture, fashion criticism (C1) | 28 | 4 |
+| [26-c2-idioms-identity.md](26-c2-idioms-identity.md) | Nature idioms + Identity (C2) | 21 | 3 |
+| [27-c2-arts-criticism.md](27-c2-arts-criticism.md) | Arts criticism (C2) | 16 | 2 |
 
-Las tandas 1–4 ya están hechas (solo falta `animals-4`).
+Las tandas 1–20 ya están hechas. Con las tandas 21–27 ya no queda ninguna palabra de Vocabulario visual (A1–C2) que dependa solo de un emoji. Después vendrá rehacer las fotos de catálogo que aún quedan.
+
+**Una imagen por recuadro:** cada recuadro es una sola imagen. Si ChatGPT ofrece variantes o hojas extra, no hacen falta (las de la tanda 18 sirvieron, pero así ahorras tiempo).
 
 **Truco para que todo salga igual:** en cada chat nuevo, adjunta `family-1.png` como referencia de estilo antes de pegar el prompt.
 

@@ -1,0 +1,343 @@
+{
+  "id": "b1-cp4",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 4,
+  "units": [7, 8],
+  "covers": [7, 8],
+  "after": 8,
+  "classes": "32–33",
+  "title": "Checkpoint exam 4 · Units 7–8",
+  "intro_es": "Evalúa las unidades 7 y 8: voz pasiva en presente continuo y presente perfecto, preposiciones de causa (because of, due to, as a result of, thanks to), oraciones de propósito con infinitivo, would rather / would prefer y by + gerundio. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un artículo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Man", "voice": "male", "accent": "uk" }, { "name": "Woman", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Excuse me, why is the road closed?" },
+              { "s": 1, "text": "Because of the flooding after last night's storm. The road is being cleaned now, and the workers have already removed most of the water. It should reopen this afternoon." }
+            ] },
+          { "speakers": [{ "name": "Ana", "voice": "female", "accent": "uk" }, { "name": "Jo", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Has the report been finished?" },
+              { "s": 1, "text": "Not yet. The figures are still being checked, but the introduction has been written. I'd rather send it tomorrow than send it with mistakes." }
+            ] },
+          { "speakers": [{ "name": "Ella", "voice": "female", "accent": "us" }, { "name": "Max", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Shall we go by bus or take a taxi to the restaurant?" },
+              { "s": 1, "text": "I'd rather walk. It's a lovely day, and the restaurant is only ten minutes away." },
+              { "s": 0, "text": "OK, but I'd prefer to take my umbrella. It looks like rain." }
+            ] },
+          { "speakers": [{ "name": "Woman", "voice": "female", "accent": "uk" }, { "name": "Man", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "How did you save so much money this year?" },
+              { "s": 1, "text": "By cutting down on takeaway food and by cycling to work instead of taking the bus. It wasn't difficult." }
+            ] },
+          { "speakers": [{ "name": "Manager", "voice": "male", "accent": "uk" }, { "name": "Clerk", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Why were the trains cancelled this morning?" },
+              { "s": 1, "text": "Due to a problem with the signals. Engineers have been working since six, and the trains are expected to run again at noon. In the meantime, buses are being used." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "Why is the road closed?", "options": ["An accident happened.", "It was flooded by a storm.", "Workers are repairing the bridge."], "answer": 1, "explain_es": "\"Because of the flooding after last night's storm\"." },
+          { "type": "mc", "clip": 1, "q": "What is still being done to the report?", "options": ["The introduction is being written.", "The figures are being checked.", "The report is being printed."], "answer": 1, "explain_es": "\"The figures are still being checked\"; la introducción ya está escrita." },
+          { "type": "mc", "clip": 2, "q": "What does Max want to do?", "options": ["Take a taxi.", "Go by bus.", "Walk to the restaurant."], "answer": 2, "explain_es": "\"I'd rather walk\"." },
+          { "type": "mc", "clip": 3, "q": "How did the man save money?", "options": ["By eating less takeaway food and cycling to work.", "By working extra hours.", "By selling his car."], "answer": 0, "explain_es": "\"By cutting down on takeaway food and by cycling to work\"." },
+          { "type": "mc", "clip": 4, "q": "What is being used instead of the trains?", "options": ["Buses.", "Taxis.", "Bicycles."], "answer": 0, "explain_es": "\"In the meantime, buses are being used\"." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a radio interview about a new library. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás una entrevista de radio sobre una nueva biblioteca. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "The new library project",
+            "speakers": [{ "name": "Presenter", "voice": "male", "accent": "uk" }, { "name": "Ms Park", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Today we are talking about the new library project with Ms Park from the council. Ms Park, what's happening at the moment?" },
+              { "s": 1, "text": "Well, the old library is being rebuilt, and the work is being carried out by a local company. The building was closed last March because of damage to the roof." },
+              { "s": 0, "text": "When will it open again?" },
+              { "s": 1, "text": "We hope to open in September. A temporary library has already been opened in the sports centre, so that people can still borrow books." },
+              { "s": 0, "text": "And what will be new?" },
+              { "s": 1, "text": "There will be forty new computers and a café for readers. The project is costing the council two million pounds in total." },
+              { "s": 0, "text": "And how can people help?" },
+              { "s": 1, "text": "By giving us their ideas. There's a form on our website." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "The old library was closed last ___.", "answer": "March", "explain_es": "\"The building was closed last March\"." },
+          { "type": "gap", "q": "The reason was damage to the ___.", "answer": "roof", "explain_es": "\"Because of damage to the roof\"." },
+          { "type": "gap", "q": "The temporary library is in the sports ___.", "answer": "centre", "accept": ["center"], "explain_es": "\"In the sports centre\"." },
+          { "type": "gap", "q": "The new library will have ___ new computers.", "answer": "40", "accept": ["forty"], "explain_es": "\"Forty new computers\"." },
+          { "type": "gap", "q": "The project will cost £___ million in total.", "answer": "2", "accept": ["two"], "explain_es": "\"Two million pounds in total\"." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Kate and Dan",
+        "instructions": "You will hear two students talking about a school concert. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos estudiantes hablando de un concierto escolar. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "The charity concert",
+            "speakers": [{ "name": "Kate", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Dan, how is the school charity concert going?" },
+              { "s": 1, "text": "Quite well. The posters have been printed, and the tickets are being sold at the school office right now." },
+              { "s": 0, "text": "Great. Have the bands been chosen?" },
+              { "s": 1, "text": "Yes, five bands have been invited. We chose them in order to have different kinds of music. The only problem is the hall. It's being painted this week, so we can't use it until Friday." },
+              { "s": 0, "text": "Why are they painting it now?" },
+              { "s": 1, "text": "The school wanted to finish before the winter, so they started last Monday. I'd rather they painted it after the concert, but nobody asked me." },
+              { "s": 0, "text": "So where will we rehearse?" },
+              { "s": 1, "text": "The head teacher has said we can use the gym. I'd prefer to use the music room, but it's too small for five bands." },
+              { "s": 0, "text": "And how are we going to advertise it?" },
+              { "s": 1, "text": "By putting posters in the shops and by using social media. Last year we got three hundred people thanks to a short video that a student made." },
+              { "s": 0, "text": "Brilliant. I'll ask Marta to make another one. She's good at editing." },
+              { "s": 1, "text": "Good idea. We should also invite the local radio station, so that more people hear about it." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "What is being done at the moment?", "options": ["The tickets are being sold.", "The bands are being chosen.", "The posters are being printed."], "answer": 0, "explain_es": "\"The tickets are being sold at the school office right now\"." },
+          { "type": "tf", "q": "Five bands have been invited to play.", "answer": "T", "explain_es": "Verdadero. \"Five bands have been invited\"." },
+          { "type": "mc", "q": "Why can't they use the hall this week?", "options": ["It is too small.", "It is being used for exams.", "It is being painted."], "answer": 2, "explain_es": "\"It's being painted this week\"." },
+          { "type": "mc", "q": "What would Dan prefer to use for rehearsals?", "options": ["The gym.", "The music room.", "The hall."], "answer": 1, "explain_es": "\"I'd prefer to use the music room\", pero es muy pequeño." },
+          { "type": "tf", "q": "Dan decided to paint the hall.", "answer": "F", "explain_es": "Falso. La escuela decidió pintarlo; Dan dice que nadie le preguntó." },
+          { "type": "mc", "q": "How did last year's concert get three hundred people?", "options": ["Thanks to a short video.", "Thanks to the local radio.", "Thanks to cheap tickets."], "answer": 0, "explain_es": "\"Thanks to a short video that a student made\"." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "TEMPORARY ENTRANCE: The main entrance is being repaired. In order to reach the shop, please use the door at the back of the building.", "style": "sign" }, "q": "Why should customers use the back door?", "options": ["The shop is closed.", "The main entrance is being repaired.", "The back door is bigger."], "answer": 1, "explain_es": "\"The main entrance is being repaired\"." },
+          { "type": "mc", "notice": { "text": "Hi Lola, I'd rather meet at the café than at the station because of the rain. Could you bring the documents so that I can check them before the meeting? Paul", "style": "message" }, "q": "Where would Paul prefer to meet Lola?", "options": ["At the café.", "At the station.", "At her office."], "answer": 0, "explain_es": "\"I'd rather meet at the café than at the station\"." },
+          { "type": "mc", "notice": { "text": "NOTICE: Due to a power cut, the library is closed today. Books that have been borrowed can be returned tomorrow.", "style": "sign" }, "q": "What does the notice say?", "options": ["The library is open until six.", "Readers must pay for late books.", "Books can be returned tomorrow."], "answer": 2, "explain_es": "Los libros prestados se pueden devolver mañana." },
+          { "type": "mc", "notice": { "text": "Dear parents, the school trip has been postponed because of the weather forecast. A new date is being discussed, and we will email you as soon as it has been decided.", "style": "message" }, "q": "What will the school do next?", "options": ["Cancel the trip.", "Tell parents the new date when it is decided.", "Ask parents to choose the date."], "answer": 1, "explain_es": "Enviarán un correo cuando se haya decidido la nueva fecha." },
+          { "type": "mc", "notice": { "text": "SAVE ENERGY: Please turn off the lights when you leave the room, so as not to waste electricity. Thank you!", "style": "sign" }, "q": "Why should people turn off the lights?", "options": ["To avoid wasting electricity.", "To make the room cooler.", "To clean the windows."], "answer": 0, "explain_es": "So as not to waste = para no desperdiciar." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A complaint", "genre": "email",
+          "paragraphs": [
+            "Dear Mr Evans,",
+            "I am writing to complain about the late delivery of my parcel. I ordered a jacket three weeks ago, but it (1) ___ been delivered yet. I was told that the delay was (2) ___ to a problem at your warehouse, but nobody has explained exactly what happened.",
+            "Last week I called your office (3) ___ get some information, but the line was busy. I (4) ___ rather get my money back than wait any longer. Please let me know what is (5) ___ done about this. I would be grateful (6) ___ you could reply by Friday.",
+            "Yours sincerely,",
+            "Laura Chen"
+          ],
+          "glossary": [["complain", "quejarse"], ["warehouse", "almacén"], ["parcel", "paquete"], ["yours sincerely", "atentamente"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["hasn't", "isn't", "wasn't", "didn't"], "answer": 0, "explain_es": "Presente perfecto pasivo: it hasn't been delivered yet." },
+          { "type": "mc", "q": "(2)", "options": ["because", "due", "so", "in"], "answer": 1, "explain_es": "Due to + sustantivo (a problem)." },
+          { "type": "mc", "q": "(3)", "options": ["for", "so", "to", "that"], "answer": 2, "explain_es": "El propósito se expresa con to + verbo." },
+          { "type": "mc", "q": "(4)", "options": ["would", "will", "could", "do"], "answer": 0, "explain_es": "I would rather + verbo base." },
+          { "type": "mc", "q": "(5)", "options": ["be", "being", "been", "to be"], "answer": 1, "explain_es": "Presente continuo pasivo: what is being done." },
+          { "type": "mc", "q": "(6)", "options": ["that", "when", "than", "if"], "answer": 3, "explain_es": "I would be grateful if you could …" }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · Cutting plastic at school",
+        "instructions": "Read the article. Choose the correct answer, or say if each statement is True (T), False (F) or Not stated (NG).",
+        "instructions_es": "Lee el artículo. Elige la respuesta correcta o di si cada afirmación es verdadera (T), falsa (F) o no se dice (NG).",
+        "text": {
+          "title": "Cutting plastic at school", "genre": "magazine article",
+          "paragraphs": [
+            "Last year, students at Greenfield School in Wales became worried about the amount of plastic that was being thrown away in the canteen. Every day, hundreds of bottles and plastic cups were put in the bins, and many of them had never been recycled. As a result of this problem, a group of students started a campaign.",
+            "First, the group carried out a survey to find out what students would rather use. Most people said they would rather drink from a metal bottle than from a plastic cup. In order to make this possible, the school has installed free water fountains in three places. Thanks to a local company, every student has also been given a metal bottle.",
+            "The results have been impressive. By choosing refillable bottles, the school has reduced its plastic waste by sixty per cent in just one year. The canteen has also stopped using plastic straws, and the money that has been saved is being used to plant a garden behind the gym.",
+            "Not everything has gone smoothly. Some students keep forgetting their bottles, and a few fountains have been broken because of careless use. However, the head teacher says the school is making good progress. 'We would rather solve these problems slowly than give up,' she says. 'Change takes time, and it is worthwhile.'"
+          ],
+          "glossary": [["campaign", "campaña"], ["survey", "encuesta"], ["refillable", "rellenable"], ["straw", "pajilla"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "What worried the students at Greenfield School?", "options": ["The price of food in the canteen.", "The amount of plastic that was thrown away.", "The number of broken fountains."], "answer": 1, "explain_es": "Les preocupaba la cantidad de plástico que se tiraba en la cafetería." },
+          { "type": "tf", "q": "Most students said they would rather drink from plastic cups.", "answer": "F", "explain_es": "Falso. Preferían una botella de metal." },
+          { "type": "mc", "q": "Why were the water fountains installed?", "options": ["So that students could use metal bottles.", "To save money for the canteen.", "Because the old ones were broken."], "answer": 0, "explain_es": "Se instalaron para hacer posible beber de una botella de metal." },
+          { "type": "tf", "q": "The school has reduced its plastic waste by sixty per cent.", "answer": "T", "explain_es": "Verdadero. \"Reduced its plastic waste by sixty per cent in just one year\"." },
+          { "type": "mc", "q": "How is the money that has been saved being used?", "options": ["To buy more bottles.", "To repair the fountains.", "To plant a garden."], "answer": 2, "explain_es": "\"The money … is being used to plant a garden behind the gym\"." },
+          { "type": "tf", "q": "The local company that gave the bottles is the biggest in Wales.", "answer": "NG", "explain_es": "No se dice qué tan grande es la empresa." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Choose the correct answer",
+        "instructions": "Choose the correct word or phrase, A, B, C or D.",
+        "instructions_es": "Elige la palabra o frase correcta.",
+        "questions": [
+          { "type": "mc", "q": "The bridge ___ at the moment, so the road is closed.", "options": ["is repairing", "is being repaired", "has repaired", "repairs"], "answer": 1, "explain_es": "Trabajo en curso sobre el sujeto: presente continuo pasivo." },
+          { "type": "mc", "q": "Two of the three tests ___ already.", "options": ["have completed", "were completing", "have being completed", "have been completed"], "answer": 3, "explain_es": "Resultado hasta ahora: presente perfecto pasivo (have been + participio)." },
+          { "type": "mc", "q": "I'd rather you ___ say anything about it yet.", "options": ["didn't", "don't", "won't", "haven't"], "answer": 0, "explain_es": "Una preferencia sobre otra persona usa el pasado: I'd rather you didn't." },
+          { "type": "mc", "q": "She improved her English ___ films every day.", "options": ["for watching", "by to watch", "by watching", "with watch"], "answer": 2, "explain_es": "By + gerundio expresa el método." }
+        ]
+      },
+      {
+        "id": "g2", "type": "useOfEnglish",
+        "title": "Part 2 · Write one word",
+        "instructions": "Write ONE word in each gap.",
+        "instructions_es": "Escribe UNA palabra en cada espacio.",
+        "questions": [
+          { "type": "gap", "q": "We stayed at home in order ___ finish the project.", "answer": "to", "explain_es": "In order to + verbo expresa propósito." },
+          { "type": "gap", "q": "You can learn faster ___ practising every day.", "answer": "by", "explain_es": "By + gerundio = método." },
+          { "type": "gap", "q": "I'd prefer tea ___ coffee.", "answer": "to", "explain_es": "Prefer ... to ... (no than)." },
+          { "type": "gap", "q": "The flight was delayed ___ to a technical fault.", "answer": "due", "accept": ["owing"], "explain_es": "Due to / owing to + sustantivo." }
+        ]
+      },
+      {
+        "id": "g3", "type": "useOfEnglish",
+        "title": "Part 3 · Correct, order or rewrite",
+        "instructions": "Do what each question asks. Write the complete sentence.",
+        "instructions_es": "Haz lo que pide cada pregunta. Escribe la oración completa.",
+        "questions": [
+          { "type": "error", "q": "The bridge is repairing at the moment.", "answer": "The bridge is being repaired at the moment.", "accept": ["The bridge is being repaired at the moment"], "explain_es": "El puente recibe la acción: is being + participio." },
+          { "type": "error", "q": "I called for confirm the booking.", "answer": "I called to confirm the booking.", "accept": ["I called to confirm the booking"], "explain_es": "El propósito usa to + verbo, nunca for + verbo." },
+          { "type": "order", "q": "rather / I'd / not / go / out / tonight", "answer": "I'd rather not go out tonight.", "accept": ["I'd rather not go out tonight", "I would rather not go out tonight.", "I would rather not go out tonight"], "explain_es": "I'd rather + not + verbo base." },
+          { "type": "transform", "q": "Write one sentence with 'by': We saved money. We bought fruit in bulk.", "answer": "We saved money by buying fruit in bulk.", "accept": ["We saved money by buying fruit in bulk"], "explain_es": "By + gerundio explica cómo se logró el resultado." },
+          { "type": "transform", "q": "Rewrite with 'because of': The train was late because there was a strike.", "answer": "The train was late because of a strike.", "accept": ["The train was late because of the strike.", "The train was late because of a strike", "The train was late because of the strike"], "explain_es": "Because of va seguido de un sustantivo, no de una cláusula." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words in context",
+        "instructions": "Choose the word or phrase that best completes each sentence.",
+        "instructions_es": "Elige la palabra o frase que mejor completa cada oración.",
+        "questions": [
+          { "type": "mc", "q": "Repairs to the bridge are already ___ and should finish in May.", "options": ["worn out", "under way", "taken in", "set off"], "answer": 1, "explain_es": "Be under way = estar en marcha." },
+          { "type": "mc", "q": "An investigation is being ___ to find out what caused the fire.", "options": ["taken out", "made out", "looked out", "carried out"], "answer": 3, "explain_es": "Carry out an investigation = llevar a cabo una investigación." },
+          { "type": "mc", "q": "The storm had a serious ___ on the whole region.", "options": ["effect", "affect", "result", "cause"], "answer": 0, "explain_es": "Effect es el sustantivo: have an effect on." },
+          { "type": "mc", "q": "I'd like to ___ down on sugar this year.", "options": ["take", "put", "cut", "give"], "answer": 2, "explain_es": "Cut down on = reducir." }
+        ]
+      },
+      {
+        "id": "v2", "type": "vocabMixed",
+        "title": "Part 2 · Words and phrases",
+        "instructions": "Complete the sentence with the word that begins with the letter given, or choose the correct answer.",
+        "instructions_es": "Completa la oración con la palabra que empieza con la letra dada, o elige la respuesta correcta.",
+        "questions": [
+          { "type": "gap", "q": "The bus was late as a r_____ of the traffic jam.", "answer": "result", "explain_es": "As a result of = como resultado de." },
+          { "type": "gap", "q": "Ignoring the rules can have serious c__________s.", "answer": "consequences", "accept": ["consequence"], "explain_es": "Consequence = consecuencia." },
+          { "type": "mc", "q": "Which phrase does NOT show a cause?", "options": ["due to", "because of", "in order to", "thanks to"], "answer": 2, "explain_es": "In order to expresa propósito, no causa." },
+          { "type": "gap", "q": "I'm not k___ on flying; I prefer going by train.", "answer": "keen", "explain_es": "Be keen on = estar entusiasmado por." },
+          { "type": "mc", "q": "Please think of a faster ___ of solving this problem.", "options": ["method", "favour", "custom", "warranty"], "answer": 0, "explain_es": "Method = método, manera de hacer algo." },
+          { "type": "gap", "q": "Learning a language is w_________ because it opens many doors.", "answer": "worthwhile", "explain_es": "Worthwhile = vale la pena (repaso de la unidad 2)." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You see this announcement in an English-language magazine: 'ARTICLES WANTED: A place that is changing. Write about a place you know well, such as a park, a school or a street.' Write your article in about 100 words. Say: 1) what is being done there now; 2) what has already been done, and why; 3) what you would rather see there; 4) how people can help.",
+        "prompt_es": "Una revista en inglés pide artículos sobre un lugar que está cambiando (un parque, un colegio, una calle). Escribe un artículo de unas 100 palabras y di: 1) qué se está haciendo ahora, 2) qué se ha hecho ya y por qué, 3) qué preferirías ver allí, 4) cómo puede ayudar la gente.",
+        "genre_es": "Artículo",
+        "contentPoints": ["what is being done now", "what has already been done and why", "what you would rather see there", "how people can help"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use the present continuous passive and the present perfect passive.",
+          "Use because of / due to / thanks to for causes and to / in order to for purposes.",
+          "Use would rather or would prefer, and by + gerund."
+        ],
+        "model": "Our local park is changing. At the moment, new paths are being built, and the old playground is being replaced because of safety problems. Several trees have already been planted to make the park greener, and a small café has been opened thanks to the help of local people. Due to the work, part of the park is closed, but it will reopen soon. Personally, I'd rather have more sports fields than shops. People can help by volunteering at weekends and by not leaving rubbish on the grass. I'm sure it will be a wonderful place for everyone."
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "What is being built or repaired near your home or school at the moment?", "seconds": 20 },
+          { "text": "How do you usually travel to places? Why do you choose that way?", "seconds": 20 },
+          { "text": "What do you do to save money or time?", "seconds": 20 },
+          { "text": "Would you rather live in a big city or in a small town? Why?", "seconds": 20 },
+          { "text": "Do you think schools should do more to protect the environment? Why or why not?", "seconds": 20 }
+        ],
+        "tips": ["… is being built / repaired.", "I save money by …", "I'd rather … than … because …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly and not too fast. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad y sin prisa. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "At the moment our school is being repaired because of the storm last month. The roof has already been replaced, and the windows are being cleaned. In order to keep students safe, the gym has been closed. I would rather have classes in the library than in the corridor, but nobody asked me. By working together, the teachers have solved most problems. Thanks to their help, we can start lessons again on Monday, and everybody is very happy."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare travelling by ship and by plane. Then say which you would rather take.",
+        "instructions_es": "Mira los dos dibujos. Compara viajar en barco y en avión. Después di cuál preferirías.",
+        "images": ["ship", "plane"],
+        "scope": "travel",
+        "prompts": ["Compare the two ways of travelling. What are the advantages and drawbacks of each?", "Which would you rather take for a long journey, and why? How could people travel in a way that is better for the environment?"],
+        "tips": ["I'd rather travel by … than by …", "It is faster / cheaper / more comfortable …", "People can reduce pollution by …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · A change I would like to see",
+        "instructions": "Talk about a change in your town, school or workplace. Use the three points and the pictures. You have one minute to think.",
+        "instructions_es": "Habla de un cambio en tu ciudad, colegio o trabajo. Usa los tres puntos y los dibujos. Tienes un minuto para pensar.",
+        "topic": "A change in my town, school or workplace",
+        "bullets": ["Say what is being done at the moment and what has already been done.", "Explain why it is being done (use because of, due to, in order to).", "Say what you would rather see happen and how it could be achieved (by + -ing)."],
+        "images": ["park", "library"],
+        "tips": ["A new … is being built.", "It has been done because of / in order to …", "I'd rather … People could help by …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · Planning a trip",
+        "instructions": "You and a friend are planning a day at the beach. The examiner is your friend. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Tú y un amigo planean un día en la playa. El examinador es tu amigo. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Two friends planning a trip to the beach next Saturday. The examiner is your friend, Sam.",
+        "turns": [
+          { "say": "We need to decide how to get to the beach next Saturday. Would you rather go by bus or by car?", "kind": "answer", "seconds": 20, "expect": "I'd rather … because …" },
+          { "kind": "ask", "cue": "time / leave / prefer", "expect": "What time would you prefer to leave?", "reply": "I'd prefer to leave early, at eight o'clock.", "seconds": 20 },
+          { "say": "Tell me how we can save money on this trip.", "kind": "answer", "seconds": 20, "expect": "We can save money by …" },
+          { "kind": "ask", "cue": "food / bring / rather", "expect": "Would you rather bring food or buy it there?", "reply": "I'd rather bring sandwiches than eat in a restaurant.", "seconds": 20 },
+          { "say": "What has already been organised for the trip, and what is still being decided?", "kind": "answer", "seconds": 20, "expect": "The tickets have been … / … is being …" },
+          { "say": "Some people say holidays are more relaxing when everything is planned in advance. Do you agree? Why?", "kind": "answer", "seconds": 20, "expect": "I agree / I don't agree because …" }
+        ],
+        "tips": ["Would you rather … or …?", "What time would you prefer to …?", "I think … because …"]
+      }
+    ]
+  }
+}

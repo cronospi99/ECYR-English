@@ -8,10 +8,24 @@ import type { CefrLevel } from './types';
 
 // --------------------------------------------------------------- questions --
 
-export type LibQuestion =
+/** Optional extras used by the exams (Checkpoints); every existing question stays valid. */
+export interface LibQuestionExtra {
+  /** Read & select: the sign / message / label the question is about. */
+  notice?: { text: string; style?: 'sign' | 'message' | 'label' };
+  /** vocabArt key shown above the question ("scope:key" disambiguates). */
+  image?: string;
+  /** mc: vocabArt keys, one per option (`options` stays the text answer). */
+  optionImages?: string[];
+  /** Listening: index of the clip this question belongs to (default 0). */
+  clip?: number;
+}
+
+export type LibQuestion = (
   | { type: 'mc' | 'vocab' | 'heading'; q: string; options: string[]; answer: number; explain_es?: string }
   | { type: 'tf'; q: string; answer: 'T' | 'F' | 'NG'; explain_es?: string }
-  | { type: 'gap' | 'transform' | 'error' | 'order'; q: string; answer: string; accept?: string[]; explain_es?: string };
+  | { type: 'gap' | 'transform' | 'error' | 'order'; q: string; answer: string; accept?: string[]; explain_es?: string }
+) &
+  LibQuestionExtra;
 
 // ----------------------------------------------------------------- reading --
 

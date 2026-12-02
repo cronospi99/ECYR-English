@@ -15,6 +15,8 @@ import { useAsync } from '@/hooks/useAsync';
 import { loadAdjectives, loadAdverbs, loadLinking, type AdjectiveCategory, type AdverbType, type LibQuestion, type LinkingCategory } from '@/content/library';
 import { cutsWhere } from '@/content/visuals';
 import { useProgress } from '@/store/progress';
+import { BankLevelCards } from '@/features/vocabbank/BankEntry';
+import { bankLevels } from '@/content/vocabBank';
 import { useSettings } from '@/store/settings';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
@@ -22,9 +24,10 @@ import { ink } from '@/lib/color';
 
 const VisualVocab = lazy(() => import('./VisualVocab').then((m) => ({ default: m.VisualVocab })));
 
-type Tab = 'visual' | 'linking' | 'adjectives' | 'adverbs';
+type Tab = 'visual' | 'bank' | 'linking' | 'adjectives' | 'adverbs';
 const TABS: { value: Tab; label: string }[] = [
   { value: 'visual', label: '🖼️ Visual vocabulary' },
+  { value: 'bank', label: '🏦 Vocabulary Bank' },
   { value: 'linking', label: '🔗 Linking words' },
   { value: 'adjectives', label: '🎨 Adjectives' },
   { value: 'adverbs', label: '⚡ Adverbs' },
@@ -32,7 +35,8 @@ const TABS: { value: Tab; label: string }[] = [
 
 export default function VocabularyPage() {
   const [params, setParams] = useSearchParams();
-  const tab = (TABS.find((t) => t.value === params.get('tab'))?.value ?? 'visual') as Tab;
+  const tabs = bankLevels().length ? TABS : TABS.filter((t) => t.value !== 'bank');
+  const tab = (tabs.find((t) => t.value === params.get('tab'))?.value ?? 'visual') as Tab;
   return (
     <Page
       back={{ to: '/practice', label: 'Practice' }}
@@ -42,12 +46,18 @@ export default function VocabularyPage() {
       wide
     >
       <div className="no-scrollbar mb-5 overflow-x-auto">
-        <Segmented<Tab> value={tab} onChange={(t) => setParams({ tab: t })} options={TABS} />
+        <Segmented<Tab> value={tab} onChange={(t) => setParams({ tab: t })} options={tabs} />
       </div>
       {tab === 'visual' && (
         <Suspense fallback={<PageLoader />}>
           <VisualVocab />
         </Suspense>
+      )}
+      {tab === 'bank' && (
+        <div className="space-y-3">
+          <p className="text-label-2 text-[15px]">Short lessons that cover all the app’s vocabulary: pictures, audio, matching, gap-fill, speaking and a mini quiz. Choose a level.</p>
+          <BankLevelCards />
+        </div>
       )}
       {tab === 'linking' && <Linking />}
       {tab === 'adjectives' && <Adjectives />}

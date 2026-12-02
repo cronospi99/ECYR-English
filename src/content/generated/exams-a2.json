@@ -2023,9 +2023,17 @@
       15,
       16
     ],
-    "title": "Parcial final · Nivel A2",
+    "title": "Final exam · Level A2",
     "intro_es": "Examen integrador de las 16 unidades del nivel A2: tiempos pasados, presentes y futuros, condicionales, voz pasiva, modales, cláusulas relativas y estilo indirecto, con el vocabulario de todo el nivel. Evalúa gramática, vocabulario, lectura, escucha, escritura y expresión oral.",
     "minutes": 125,
+    "weights": {
+      "speaking": 30,
+      "writing": 15,
+      "listening": 15,
+      "reading": 15,
+      "grammar": 15,
+      "vocabulary": 10
+    },
     "grammar": [
       {
         "type": "mc",
@@ -3314,7 +3322,42 @@
         "Give advice or a regret with should, had better or should have.",
         "Use a relative clause (who, which, that) and linkers: because, so, first, then."
       ],
-      "model": "Hi Manuela,\n\nGuess what? I’ve changed jobs! I used to work in a call centre, and I didn’t enjoy it at all. One day I was talking to an angry customer when I decided to quit. First, I looked for courses online, and then I studied web design for six months. I’ve been working at a small agency in Medellín since March, and so far I love it. The people who work with me are friendly. Next year I’m going to take an English course, because if I speak English well, I’ll get better clients. You should come and visit me soon!\n\nLove,\nPaula"
+      "model": "Hi Manuela,\n\nGuess what? I’ve changed jobs! I used to work in a call centre, and I didn’t enjoy it at all. One day I was talking to an angry customer when I decided to quit. First, I looked for courses online, and then I studied web design for six months. I’ve been working at a small agency in Medellín since March, and so far I love it. The people who work with me are friendly. Next year I’m going to take an English course, because if I speak English well, I’ll get better clients. You should come and visit me soon!\n\nLove,\nPaula",
+      "tasks": [
+        {
+          "id": "w1",
+          "prompt": "Your friend Alex wants to visit you. Write an email to Alex. Say: 1) what you were doing when Alex's email arrived; 2) what you have been doing lately; 3) what you will do together if the weather is good.",
+          "prompt_es": "Tu amigo Alex quiere visitarte. Escríbele un correo: 1) qué estabas haciendo cuando llegó su correo; 2) qué has estado haciendo últimamente; 3) qué harán juntos si hace buen tiempo.",
+          "genre_es": "Correo informal",
+          "contentPoints": ["what you were doing when the email arrived", "what you have been doing lately", "what you will do together if the weather is good"],
+          "minWords": 35,
+          "maxWords": 60,
+          "criteria": [
+            "Answer the three points.",
+            "Use the past continuous (I was … when …) and the present perfect continuous (I have been … -ing).",
+            "Use a first conditional: if + present simple, will + verb.",
+            "Start with Hi … and finish with your name."
+          ],
+          "model": "Hi Alex,\nYour email arrived while I was cooking dinner. I have been studying English for six months, so I can help you. If the weather is good, we'll go to the park. We could have lunch there too.\nSee you soon,\nMia"
+        },
+        {
+          "id": "w2",
+          "prompt": "Look at the three pictures. Write a short story about them. Say: 1) what the person was doing at the start; 2) what happened (the problem); 3) how the story ended and what he or she learned.",
+          "prompt_es": "Mira los tres dibujos y escribe una historia: 1) qué hacía la persona al comienzo; 2) qué pasó (el problema); 3) cómo terminó y qué aprendió.",
+          "genre_es": "Historia de 3 imágenes",
+          "images": ["bicycle", "umbrella", "bakery"],
+          "contentPoints": ["what the person was doing at the start", "what happened", "how the story ended and what he or she learned"],
+          "minWords": 50,
+          "maxWords": 70,
+          "criteria": [
+            "Cover the three pictures in order.",
+            "Use the past continuous for the background and the simple past for the events.",
+            "Use at least one passive sentence or one past modal (should have).",
+            "Use linkers: when, while, then, so, because, in the end."
+          ],
+          "model": "Last Saturday Tomás was riding his bicycle to the bakery when it started to rain. He had no umbrella, so he got very wet. A kind woman who worked at the shop gave him a towel and a hot chocolate. In the end, he bought two loaves of bread. Now he always takes an umbrella, because he should have checked the weather that morning."
+        }
+      ]
     },
     "speaking": {
       "prompts": [
@@ -3344,6 +3387,67 @@
             "If I could live anywhere, I would…",
             "Use have to, might and because to develop your answer."
           ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 90,
+          "title": "Part 1 · Questions about you",
+          "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+          "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+          "questions": [
+            { "text": "What did you use to do when you were a child?", "seconds": 15 },
+            { "text": "How long have you been studying English? Why are you studying it?", "seconds": 15 },
+            { "text": "What are you going to do next weekend? What will you do if it rains?", "seconds": 15 },
+            { "text": "What do you enjoy doing? What can't you stand?", "seconds": 15 },
+            { "text": "Tell me about your last holiday. What were you doing when it ended?", "seconds": 15 },
+            { "text": "What would you change in your town if you could?", "seconds": 15 }
+          ],
+          "tips": ["I used to … / I've been … for …", "I'm going to … / If it rains, I'll …", "If I could, I would …"]
+        },
+        {
+          "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 20, "seconds": 40,
+          "title": "Part 2 · Read aloud",
+          "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+          "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+          "text": "Last summer I visited Cartagena with my family. We were walking near the old castle when it started to rain. Luckily, I had an umbrella, so we didn't get wet. The city was built hundreds of years ago, and it is visited by many tourists. If I have enough money, I'll go back next year."
+        },
+        {
+          "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 20, "seconds": 45,
+          "title": "Part 3 · Talk about the pictures",
+          "instructions": "Look at the two pictures. Say what you can see and what is happening. Then answer the second question.",
+          "instructions_es": "Mira los dos dibujos. Di qué ves y qué pasa. Después responde la segunda pregunta.",
+          "images": ["bridge", "suitcase"],
+          "prompts": ["What can you see in each picture? What might be happening?", "Which place would you like to visit, and why? What would you do there?"],
+          "tips": ["I can see … It might be …", "I'd like to visit … because …", "If I went there, I would …"]
+        },
+        {
+          "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 40, "seconds": 60,
+          "title": "Part 4 · Choose one topic",
+          "instructions": "Choose ONE topic. Talk about it using the three points. You have 40 seconds to think.",
+          "instructions_es": "Elige UN tema. Habla de él usando los tres puntos. Tienes 40 segundos para pensar.",
+          "topic": "Choose topic A or topic B",
+          "choices": [
+            { "topic": "A · A big change in my life", "bullets": ["What was your life like before? (used to)", "What happened, and what were you doing when it happened?", "What will you do if things change again?"], "images": ["suitcase", "bus"] },
+            { "topic": "B · My ideal city", "bullets": ["What is it like, and what is it famous for?", "What rules do people have to follow, and what mustn't they do?", "What would you do if you were the mayor?"], "images": ["park", "library"] }
+          ],
+          "tips": ["It used to be … Then … Now …", "People have to … / mustn't …", "If I were the mayor, I would …"]
+        },
+        {
+          "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 90,
+          "title": "Part 5 · At a hotel reception",
+          "instructions": "You are at the reception of a hotel. The receptionist talks to you. Sometimes YOU must ask a question. Use the words on the card.",
+          "instructions_es": "Estás en la recepción de un hotel. El recepcionista te habla. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+          "situation": "Hotel reception. The examiner is the receptionist.",
+          "turns": [
+            { "say": "Good morning! How can I help you?", "kind": "answer", "seconds": 15, "expect": "I'd like to book a room. / I have a reservation." },
+            { "kind": "ask", "cue": "breakfast / included", "expect": "Is breakfast included?", "reply": "Yes, it's included in the price.", "seconds": 15 },
+            { "say": "Could you tell me your name and where you are from?", "kind": "answer", "seconds": 15, "expect": "My name is … and I'm from …" },
+            { "kind": "ask", "cue": "tell me / pool / opens / time", "expect": "Could you tell me what time the pool opens?", "reply": "It opens at seven in the morning.", "seconds": 15 },
+            { "say": "Our hotel was built in 1950. Have you ever stayed in an old hotel?", "kind": "answer", "seconds": 15, "expect": "Yes, I have. / No, I haven't." },
+            { "kind": "ask", "cue": "mind / look after / my bag", "expect": "Would you mind looking after my bag?", "reply": "Not at all. I'll keep it here for you.", "seconds": 15 }
+          ],
+          "tips": ["Is … included?", "Could you tell me what time …?", "Would you mind …-ing?"]
         }
       ]
     }

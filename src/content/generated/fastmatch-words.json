@@ -1,0 +1,1417 @@
+[
+ {
+  "id": "animals",
+  "name": "Animales",
+  "icon": "🦁",
+  "items": [
+   {
+    "w": "dog",
+    "emoji": "🐶",
+    "es": "perro"
+   },
+   {
+    "w": "cat",
+    "emoji": "🐱",
+    "es": "gato"
+   },
+   {
+    "w": "horse",
+    "emoji": "🐴",
+    "es": "caballo"
+   },
+   {
+    "w": "cow",
+    "emoji": "🐮",
+    "es": "vaca"
+   },
+   {
+    "w": "pig",
+    "emoji": "🐷",
+    "es": "cerdo"
+   },
+   {
+    "w": "sheep",
+    "emoji": "🐑",
+    "es": "oveja"
+   },
+   {
+    "w": "chicken",
+    "emoji": "🐔",
+    "es": "gallina"
+   },
+   {
+    "w": "duck",
+    "emoji": "🦆",
+    "es": "pato"
+   },
+   {
+    "w": "rabbit",
+    "emoji": "🐰",
+    "es": "conejo"
+   },
+   {
+    "w": "mouse",
+    "emoji": "🐭",
+    "es": "ratón"
+   },
+   {
+    "w": "lion",
+    "emoji": "🦁",
+    "es": "león"
+   },
+   {
+    "w": "tiger",
+    "emoji": "🐯",
+    "es": "tigre"
+   },
+   {
+    "w": "elephant",
+    "emoji": "🐘",
+    "es": "elefante"
+   },
+   {
+    "w": "monkey",
+    "emoji": "🐒",
+    "es": "mono"
+   },
+   {
+    "w": "bear",
+    "emoji": "🐻",
+    "es": "oso"
+   },
+   {
+    "w": "snake",
+    "emoji": "🐍",
+    "es": "serpiente"
+   },
+   {
+    "w": "frog",
+    "emoji": "🐸",
+    "es": "rana"
+   },
+   {
+    "w": "fish",
+    "emoji": "🐟",
+    "es": "pez"
+   },
+   {
+    "w": "whale",
+    "emoji": "🐳",
+    "es": "ballena"
+   },
+   {
+    "w": "shark",
+    "emoji": "🦈",
+    "es": "tiburón"
+   },
+   {
+    "w": "turtle",
+    "emoji": "🐢",
+    "es": "tortuga"
+   },
+   {
+    "w": "bee",
+    "emoji": "🐝",
+    "es": "abeja"
+   },
+   {
+    "w": "butterfly",
+    "emoji": "🦋",
+    "es": "mariposa"
+   },
+   {
+    "w": "spider",
+    "emoji": "🕷️",
+    "es": "araña"
+   },
+   {
+    "w": "owl",
+    "emoji": "🦉",
+    "es": "búho"
+   },
+   {
+    "w": "giraffe",
+    "emoji": "🦒",
+    "es": "jirafa"
+   },
+   {
+    "w": "zebra",
+    "emoji": "🦓",
+    "es": "cebra"
+   },
+   {
+    "w": "camel",
+    "emoji": "🐫",
+    "es": "camello"
+   },
+   {
+    "w": "penguin",
+    "emoji": "🐧",
+    "es": "pingüino"
+   },
+   {
+    "w": "octopus",
+    "emoji": "🐙",
+    "es": "pulpo"
+   }
+  ]
+ },
+ {
+  "id": "food",
+  "name": "Comida",
+  "icon": "🍎",
+  "items": [
+   {
+    "w": "apple",
+    "emoji": "🍎",
+    "es": "manzana"
+   },
+   {
+    "w": "banana",
+    "emoji": "🍌",
+    "es": "banano"
+   },
+   {
+    "w": "grapes",
+    "emoji": "🍇",
+    "es": "uvas"
+   },
+   {
+    "w": "strawberry",
+    "emoji": "🍓",
+    "es": "fresa"
+   },
+   {
+    "w": "watermelon",
+    "emoji": "🍉",
+    "es": "sandía"
+   },
+   {
+    "w": "pineapple",
+    "emoji": "🍍",
+    "es": "piña"
+   },
+   {
+    "w": "lemon",
+    "emoji": "🍋",
+    "es": "limón"
+   },
+   {
+    "w": "carrot",
+    "emoji": "🥕",
+    "es": "zanahoria"
+   },
+   {
+    "w": "tomato",
+    "emoji": "🍅",
+    "es": "tomate"
+   },
+   {
+    "w": "potato",
+    "emoji": "🥔",
+    "es": "papa"
+   },
+   {
+    "w": "corn",
+    "emoji": "🌽",
+    "es": "maíz"
+   },
+   {
+    "w": "bread",
+    "emoji": "🍞",
+    "es": "pan"
+   },
+   {
+    "w": "cheese",
+    "emoji": "🧀",
+    "es": "queso"
+   },
+   {
+    "w": "egg",
+    "emoji": "🥚",
+    "es": "huevo"
+   },
+   {
+    "w": "rice",
+    "emoji": "🍚",
+    "es": "arroz"
+   },
+   {
+    "w": "meat",
+    "emoji": "🥩",
+    "es": "carne"
+   },
+   {
+    "w": "soup",
+    "emoji": "🍲",
+    "es": "sopa"
+   },
+   {
+    "w": "cake",
+    "emoji": "🍰",
+    "es": "pastel"
+   },
+   {
+    "w": "ice cream",
+    "emoji": "🍦",
+    "es": "helado"
+   },
+   {
+    "w": "cookie",
+    "emoji": "🍪",
+    "es": "galleta"
+   },
+   {
+    "w": "milk",
+    "emoji": "🥛",
+    "es": "leche"
+   },
+   {
+    "w": "coffee",
+    "emoji": "☕",
+    "es": "café"
+   },
+   {
+    "w": "salad",
+    "emoji": "🥗",
+    "es": "ensalada"
+   },
+   {
+    "w": "honey",
+    "emoji": "🍯",
+    "es": "miel"
+   },
+   {
+    "w": "mushroom",
+    "emoji": "🍄",
+    "es": "champiñón"
+   },
+   {
+    "w": "onion",
+    "emoji": "🧅",
+    "es": "cebolla"
+   },
+   {
+    "w": "avocado",
+    "emoji": "🥑",
+    "es": "aguacate"
+   },
+   {
+    "w": "cherries",
+    "emoji": "🍒",
+    "es": "cerezas"
+   },
+   {
+    "w": "pear",
+    "emoji": "🍐",
+    "es": "pera"
+   },
+   {
+    "w": "peach",
+    "emoji": "🍑",
+    "es": "durazno"
+   }
+  ]
+ },
+ {
+  "id": "jobs",
+  "name": "Profesiones",
+  "icon": "🧑‍🚒",
+  "items": [
+   {
+    "w": "doctor",
+    "emoji": "🧑‍⚕️",
+    "es": "médico"
+   },
+   {
+    "w": "teacher",
+    "emoji": "🧑‍🏫",
+    "es": "profesor"
+   },
+   {
+    "w": "police officer",
+    "emoji": "👮",
+    "es": "policía"
+   },
+   {
+    "w": "firefighter",
+    "emoji": "🧑‍🚒",
+    "es": "bombero"
+   },
+   {
+    "w": "cook",
+    "emoji": "🧑‍🍳",
+    "es": "cocinero"
+   },
+   {
+    "w": "farmer",
+    "emoji": "🧑‍🌾",
+    "es": "granjero"
+   },
+   {
+    "w": "pilot",
+    "emoji": "🧑‍✈️",
+    "es": "piloto"
+   },
+   {
+    "w": "astronaut",
+    "emoji": "🧑‍🚀",
+    "es": "astronauta"
+   },
+   {
+    "w": "mechanic",
+    "emoji": "🧑‍🔧",
+    "es": "mecánico"
+   },
+   {
+    "w": "scientist",
+    "emoji": "🧑‍🔬",
+    "es": "científico"
+   },
+   {
+    "w": "painter",
+    "emoji": "🧑‍🎨",
+    "es": "pintor"
+   },
+   {
+    "w": "singer",
+    "emoji": "🧑‍🎤",
+    "es": "cantante"
+   },
+   {
+    "w": "judge",
+    "emoji": "🧑‍⚖️",
+    "es": "juez"
+   },
+   {
+    "w": "builder",
+    "emoji": "👷",
+    "es": "obrero de construcción"
+   },
+   {
+    "w": "waiter",
+    "emoji": "🍽️",
+    "es": "mesero"
+   },
+   {
+    "w": "dentist",
+    "emoji": "🦷",
+    "es": "dentista"
+   },
+   {
+    "w": "photographer",
+    "emoji": "📸",
+    "es": "fotógrafo"
+   },
+   {
+    "w": "programmer",
+    "emoji": "🧑‍💻",
+    "es": "programador"
+   },
+   {
+    "w": "mail carrier",
+    "emoji": "📬",
+    "es": "cartero"
+   },
+   {
+    "w": "hairdresser",
+    "emoji": "💇",
+    "es": "peluquero"
+   },
+   {
+    "w": "detective",
+    "emoji": "🕵️",
+    "es": "detective"
+   },
+   {
+    "w": "guard",
+    "emoji": "💂",
+    "es": "guardia"
+   },
+   {
+    "w": "vet",
+    "emoji": "🐾",
+    "es": "veterinario"
+   },
+   {
+    "w": "taxi driver",
+    "emoji": "🚕",
+    "es": "taxista"
+   },
+   {
+    "w": "fisherman",
+    "emoji": "🎣",
+    "es": "pescador"
+   },
+   {
+    "w": "cashier",
+    "emoji": "🧾",
+    "es": "cajero"
+   }
+  ]
+ },
+ {
+  "id": "house",
+  "name": "La casa",
+  "icon": "🏠",
+  "items": [
+   {
+    "w": "bed",
+    "emoji": "🛏️",
+    "es": "cama"
+   },
+   {
+    "w": "chair",
+    "emoji": "🪑",
+    "es": "silla"
+   },
+   {
+    "w": "door",
+    "emoji": "🚪",
+    "es": "puerta"
+   },
+   {
+    "w": "window",
+    "emoji": "🪟",
+    "es": "ventana"
+   },
+   {
+    "w": "sofa",
+    "emoji": "🛋️",
+    "es": "sofá"
+   },
+   {
+    "w": "bathtub",
+    "emoji": "🛁",
+    "es": "bañera"
+   },
+   {
+    "w": "shower",
+    "emoji": "🚿",
+    "es": "ducha"
+   },
+   {
+    "w": "toilet",
+    "emoji": "🚽",
+    "es": "inodoro"
+   },
+   {
+    "w": "key",
+    "emoji": "🔑",
+    "es": "llave"
+   },
+   {
+    "w": "light bulb",
+    "emoji": "💡",
+    "es": "bombillo"
+   },
+   {
+    "w": "clock",
+    "emoji": "🕰️",
+    "es": "reloj"
+   },
+   {
+    "w": "mirror",
+    "emoji": "🪞",
+    "es": "espejo"
+   },
+   {
+    "w": "television",
+    "emoji": "📺",
+    "es": "televisor"
+   },
+   {
+    "w": "candle",
+    "emoji": "🕯️",
+    "es": "vela"
+   },
+   {
+    "w": "broom",
+    "emoji": "🧹",
+    "es": "escoba"
+   },
+   {
+    "w": "soap",
+    "emoji": "🧼",
+    "es": "jabón"
+   },
+   {
+    "w": "basket",
+    "emoji": "🧺",
+    "es": "canasta"
+   },
+   {
+    "w": "plate",
+    "emoji": "🍽️",
+    "es": "plato"
+   },
+   {
+    "w": "cup",
+    "emoji": "☕",
+    "es": "taza"
+   },
+   {
+    "w": "telephone",
+    "emoji": "☎️",
+    "es": "teléfono"
+   },
+   {
+    "w": "computer",
+    "emoji": "💻",
+    "es": "computador"
+   },
+   {
+    "w": "scissors",
+    "emoji": "✂️",
+    "es": "tijeras"
+   },
+   {
+    "w": "bucket",
+    "emoji": "🪣",
+    "es": "balde"
+   },
+   {
+    "w": "sponge",
+    "emoji": "🧽",
+    "es": "esponja"
+   },
+   {
+    "w": "box",
+    "emoji": "📦",
+    "es": "caja"
+   },
+   {
+    "w": "picture",
+    "emoji": "🖼️",
+    "es": "cuadro"
+   },
+   {
+    "w": "house",
+    "emoji": "🏠",
+    "es": "casa"
+   }
+  ]
+ },
+ {
+  "id": "clothes",
+  "name": "Ropa",
+  "icon": "👕",
+  "items": [
+   {
+    "w": "T-shirt",
+    "emoji": "👕",
+    "es": "camiseta"
+   },
+   {
+    "w": "shirt and tie",
+    "emoji": "👔",
+    "es": "camisa y corbata"
+   },
+   {
+    "w": "dress",
+    "emoji": "👗",
+    "es": "vestido"
+   },
+   {
+    "w": "pants",
+    "emoji": "👖",
+    "es": "pantalones"
+   },
+   {
+    "w": "socks",
+    "emoji": "🧦",
+    "es": "medias"
+   },
+   {
+    "w": "coat",
+    "emoji": "🧥",
+    "es": "abrigo"
+   },
+   {
+    "w": "scarf",
+    "emoji": "🧣",
+    "es": "bufanda"
+   },
+   {
+    "w": "gloves",
+    "emoji": "🧤",
+    "es": "guantes"
+   },
+   {
+    "w": "top hat",
+    "emoji": "🎩",
+    "es": "sombrero de copa"
+   },
+   {
+    "w": "cap",
+    "emoji": "🧢",
+    "es": "gorra"
+   },
+   {
+    "w": "shoes",
+    "emoji": "👞",
+    "es": "zapatos"
+   },
+   {
+    "w": "sneakers",
+    "emoji": "👟",
+    "es": "tenis"
+   },
+   {
+    "w": "boots",
+    "emoji": "👢",
+    "es": "botas"
+   },
+   {
+    "w": "sandals",
+    "emoji": "👡",
+    "es": "sandalias"
+   },
+   {
+    "w": "high heels",
+    "emoji": "👠",
+    "es": "tacones"
+   },
+   {
+    "w": "swimsuit",
+    "emoji": "🩱",
+    "es": "vestido de baño"
+   },
+   {
+    "w": "glasses",
+    "emoji": "👓",
+    "es": "gafas"
+   },
+   {
+    "w": "sunglasses",
+    "emoji": "🕶️",
+    "es": "gafas de sol"
+   },
+   {
+    "w": "handbag",
+    "emoji": "👜",
+    "es": "bolso"
+   },
+   {
+    "w": "backpack",
+    "emoji": "🎒",
+    "es": "morral"
+   },
+   {
+    "w": "ring",
+    "emoji": "💍",
+    "es": "anillo"
+   },
+   {
+    "w": "watch",
+    "emoji": "⌚",
+    "es": "reloj de pulsera"
+   },
+   {
+    "w": "shorts",
+    "emoji": "🩳",
+    "es": "pantalones cortos"
+   },
+   {
+    "w": "lab coat",
+    "emoji": "🥼",
+    "es": "bata"
+   },
+   {
+    "w": "crown",
+    "emoji": "👑",
+    "es": "corona"
+   }
+  ]
+ },
+ {
+  "id": "feelings",
+  "name": "Emociones",
+  "icon": "😀",
+  "items": [
+   {
+    "w": "happy",
+    "emoji": "😀",
+    "es": "feliz"
+   },
+   {
+    "w": "sad",
+    "emoji": "😢",
+    "es": "triste"
+   },
+   {
+    "w": "angry",
+    "emoji": "😠",
+    "es": "enojado"
+   },
+   {
+    "w": "scared",
+    "emoji": "😱",
+    "es": "asustado"
+   },
+   {
+    "w": "surprised",
+    "emoji": "😮",
+    "es": "sorprendido"
+   },
+   {
+    "w": "tired",
+    "emoji": "😩",
+    "es": "cansado"
+   },
+   {
+    "w": "sleepy",
+    "emoji": "😴",
+    "es": "con sueño"
+   },
+   {
+    "w": "bored",
+    "emoji": "🥱",
+    "es": "aburrido"
+   },
+   {
+    "w": "sick",
+    "emoji": "🤒",
+    "es": "enfermo"
+   },
+   {
+    "w": "worried",
+    "emoji": "😟",
+    "es": "preocupado"
+   },
+   {
+    "w": "excited",
+    "emoji": "🤩",
+    "es": "emocionado"
+   },
+   {
+    "w": "nervous",
+    "emoji": "😬",
+    "es": "nervioso"
+   },
+   {
+    "w": "confused",
+    "emoji": "😕",
+    "es": "confundido"
+   },
+   {
+    "w": "embarrassed",
+    "emoji": "😳",
+    "es": "avergonzado"
+   },
+   {
+    "w": "relaxed",
+    "emoji": "😌",
+    "es": "relajado"
+   },
+   {
+    "w": "in love",
+    "emoji": "😍",
+    "es": "enamorado"
+   },
+   {
+    "w": "cold",
+    "emoji": "🥶",
+    "es": "con frío"
+   },
+   {
+    "w": "hot",
+    "emoji": "🥵",
+    "es": "acalorado"
+   },
+   {
+    "w": "disgusted",
+    "emoji": "🤢",
+    "es": "asqueado"
+   },
+   {
+    "w": "silly",
+    "emoji": "🤪",
+    "es": "payaso, bobo"
+   },
+   {
+    "w": "thoughtful",
+    "emoji": "🤔",
+    "es": "pensativo"
+   },
+   {
+    "w": "furious",
+    "emoji": "🤬",
+    "es": "furioso"
+   },
+   {
+    "w": "disappointed",
+    "emoji": "😞",
+    "es": "decepcionado"
+   }
+  ]
+ },
+ {
+  "id": "verbs",
+  "name": "Verbos",
+  "icon": "🏃",
+  "items": [
+   {
+    "w": "run",
+    "emoji": "🏃",
+    "es": "correr"
+   },
+   {
+    "w": "swim",
+    "emoji": "🏊",
+    "es": "nadar"
+   },
+   {
+    "w": "read",
+    "emoji": "📖",
+    "es": "leer"
+   },
+   {
+    "w": "write",
+    "emoji": "✍️",
+    "es": "escribir"
+   },
+   {
+    "w": "sleep",
+    "emoji": "🛌",
+    "es": "dormir"
+   },
+   {
+    "w": "cook",
+    "emoji": "🍳",
+    "es": "cocinar"
+   },
+   {
+    "w": "dance",
+    "emoji": "💃",
+    "es": "bailar"
+   },
+   {
+    "w": "sing",
+    "emoji": "🎤",
+    "es": "cantar"
+   },
+   {
+    "w": "drink",
+    "emoji": "🥤",
+    "es": "beber"
+   },
+   {
+    "w": "drive",
+    "emoji": "🚗",
+    "es": "manejar"
+   },
+   {
+    "w": "cry",
+    "emoji": "😭",
+    "es": "llorar"
+   },
+   {
+    "w": "laugh",
+    "emoji": "😂",
+    "es": "reír"
+   },
+   {
+    "w": "climb",
+    "emoji": "🧗",
+    "es": "escalar"
+   },
+   {
+    "w": "ride a bike",
+    "emoji": "🚴",
+    "es": "montar en bici"
+   },
+   {
+    "w": "paint",
+    "emoji": "🎨",
+    "es": "pintar"
+   },
+   {
+    "w": "listen",
+    "emoji": "👂",
+    "es": "escuchar"
+   },
+   {
+    "w": "look",
+    "emoji": "👀",
+    "es": "mirar"
+   },
+   {
+    "w": "think",
+    "emoji": "🤔",
+    "es": "pensar"
+   },
+   {
+    "w": "call",
+    "emoji": "📞",
+    "es": "llamar"
+   },
+   {
+    "w": "buy",
+    "emoji": "🛒",
+    "es": "comprar"
+   },
+   {
+    "w": "walk",
+    "emoji": "🚶",
+    "es": "caminar"
+   },
+   {
+    "w": "study",
+    "emoji": "📚",
+    "es": "estudiar"
+   },
+   {
+    "w": "play",
+    "emoji": "🎮",
+    "es": "jugar"
+   },
+   {
+    "w": "surf",
+    "emoji": "🏄",
+    "es": "surfear"
+   },
+   {
+    "w": "lift",
+    "emoji": "🏋️",
+    "es": "levantar"
+   },
+   {
+    "w": "fish",
+    "emoji": "🎣",
+    "es": "pescar"
+   },
+   {
+    "w": "clean",
+    "emoji": "🧹",
+    "es": "limpiar"
+   },
+   {
+    "w": "wave",
+    "emoji": "👋",
+    "es": "saludar con la mano"
+   },
+   {
+    "w": "hug",
+    "emoji": "🤗",
+    "es": "abrazar"
+   },
+   {
+    "w": "pray",
+    "emoji": "🙏",
+    "es": "rezar"
+   }
+  ]
+ },
+ {
+  "id": "adjectives",
+  "name": "Adjetivos",
+  "icon": "🐘",
+  "items": [
+   {
+    "w": "big",
+    "emoji": "🐘",
+    "es": "grande"
+   },
+   {
+    "w": "small",
+    "emoji": "🐜",
+    "es": "pequeño"
+   },
+   {
+    "w": "hot",
+    "emoji": "🔥",
+    "es": "caliente"
+   },
+   {
+    "w": "cold",
+    "emoji": "🧊",
+    "es": "frío"
+   },
+   {
+    "w": "fast",
+    "emoji": "🚀",
+    "es": "rápido"
+   },
+   {
+    "w": "slow",
+    "emoji": "🐢",
+    "es": "lento"
+   },
+   {
+    "w": "old",
+    "emoji": "👴",
+    "es": "viejo"
+   },
+   {
+    "w": "young",
+    "emoji": "👶",
+    "es": "joven"
+   },
+   {
+    "w": "tall",
+    "emoji": "🦒",
+    "es": "alto"
+   },
+   {
+    "w": "strong",
+    "emoji": "💪",
+    "es": "fuerte"
+   },
+   {
+    "w": "heavy",
+    "emoji": "🏋️",
+    "es": "pesado"
+   },
+   {
+    "w": "new",
+    "emoji": "✨",
+    "es": "nuevo"
+   },
+   {
+    "w": "clean",
+    "emoji": "🧼",
+    "es": "limpio"
+   },
+   {
+    "w": "wet",
+    "emoji": "💧",
+    "es": "mojado"
+   },
+   {
+    "w": "dry",
+    "emoji": "🏜️",
+    "es": "seco"
+   },
+   {
+    "w": "beautiful",
+    "emoji": "🌸",
+    "es": "hermoso"
+   },
+   {
+    "w": "scary",
+    "emoji": "👻",
+    "es": "aterrador"
+   },
+   {
+    "w": "rich",
+    "emoji": "💰",
+    "es": "rico"
+   },
+   {
+    "w": "loud",
+    "emoji": "📢",
+    "es": "ruidoso"
+   },
+   {
+    "w": "quiet",
+    "emoji": "🤫",
+    "es": "callado"
+   },
+   {
+    "w": "sweet",
+    "emoji": "🍬",
+    "es": "dulce"
+   },
+   {
+    "w": "sour",
+    "emoji": "🍋",
+    "es": "ácido"
+   },
+   {
+    "w": "sharp",
+    "emoji": "🔪",
+    "es": "afilado"
+   },
+   {
+    "w": "dark",
+    "emoji": "🌑",
+    "es": "oscuro"
+   },
+   {
+    "w": "bright",
+    "emoji": "☀️",
+    "es": "brillante"
+   },
+   {
+    "w": "broken",
+    "emoji": "💔",
+    "es": "roto"
+   },
+   {
+    "w": "spicy",
+    "emoji": "🌶️",
+    "es": "picante"
+   },
+   {
+    "w": "round",
+    "emoji": "⚽",
+    "es": "redondo"
+   },
+   {
+    "w": "soft",
+    "emoji": "🧸",
+    "es": "suave"
+   },
+   {
+    "w": "expensive",
+    "emoji": "💎",
+    "es": "caro"
+   }
+  ]
+ },
+ {
+  "id": "travel",
+  "name": "Viajes",
+  "icon": "✈️",
+  "items": [
+   {
+    "w": "plane",
+    "emoji": "✈️",
+    "es": "avión"
+   },
+   {
+    "w": "train",
+    "emoji": "🚆",
+    "es": "tren"
+   },
+   {
+    "w": "bus",
+    "emoji": "🚌",
+    "es": "bus"
+   },
+   {
+    "w": "ship",
+    "emoji": "🚢",
+    "es": "barco"
+   },
+   {
+    "w": "bicycle",
+    "emoji": "🚲",
+    "es": "bicicleta"
+   },
+   {
+    "w": "car",
+    "emoji": "🚗",
+    "es": "carro"
+   },
+   {
+    "w": "airport",
+    "emoji": "🛫",
+    "es": "aeropuerto"
+   },
+   {
+    "w": "passport",
+    "emoji": "🛂",
+    "es": "pasaporte"
+   },
+   {
+    "w": "ticket",
+    "emoji": "🎫",
+    "es": "tiquete"
+   },
+   {
+    "w": "suitcase",
+    "emoji": "🧳",
+    "es": "maleta"
+   },
+   {
+    "w": "map",
+    "emoji": "🗺️",
+    "es": "mapa"
+   },
+   {
+    "w": "beach",
+    "emoji": "🏖️",
+    "es": "playa"
+   },
+   {
+    "w": "mountain",
+    "emoji": "⛰️",
+    "es": "montaña"
+   },
+   {
+    "w": "tent",
+    "emoji": "⛺",
+    "es": "carpa"
+   },
+   {
+    "w": "camera",
+    "emoji": "📷",
+    "es": "cámara"
+   },
+   {
+    "w": "compass",
+    "emoji": "🧭",
+    "es": "brújula"
+   },
+   {
+    "w": "island",
+    "emoji": "🏝️",
+    "es": "isla"
+   },
+   {
+    "w": "bridge",
+    "emoji": "🌉",
+    "es": "puente"
+   },
+   {
+    "w": "motorcycle",
+    "emoji": "🏍️",
+    "es": "moto"
+   },
+   {
+    "w": "helicopter",
+    "emoji": "🚁",
+    "es": "helicóptero"
+   },
+   {
+    "w": "station",
+    "emoji": "🚉",
+    "es": "estación"
+   },
+   {
+    "w": "traffic light",
+    "emoji": "🚦",
+    "es": "semáforo"
+   },
+   {
+    "w": "gas station",
+    "emoji": "⛽",
+    "es": "gasolinera"
+   },
+   {
+    "w": "volcano",
+    "emoji": "🌋",
+    "es": "volcán"
+   },
+   {
+    "w": "castle",
+    "emoji": "🏰",
+    "es": "castillo"
+   },
+   {
+    "w": "desert",
+    "emoji": "🏜️",
+    "es": "desierto"
+   }
+  ]
+ },
+ {
+  "id": "body",
+  "name": "El cuerpo",
+  "icon": "💪",
+  "items": [
+   {
+    "w": "eye",
+    "emoji": "👁️",
+    "es": "ojo"
+   },
+   {
+    "w": "ear",
+    "emoji": "👂",
+    "es": "oreja"
+   },
+   {
+    "w": "nose",
+    "emoji": "👃",
+    "es": "nariz"
+   },
+   {
+    "w": "mouth",
+    "emoji": "👄",
+    "es": "boca"
+   },
+   {
+    "w": "tongue",
+    "emoji": "👅",
+    "es": "lengua"
+   },
+   {
+    "w": "tooth",
+    "emoji": "🦷",
+    "es": "diente"
+   },
+   {
+    "w": "hand",
+    "emoji": "✋",
+    "es": "mano"
+   },
+   {
+    "w": "foot",
+    "emoji": "🦶",
+    "es": "pie"
+   },
+   {
+    "w": "leg",
+    "emoji": "🦵",
+    "es": "pierna"
+   },
+   {
+    "w": "arm",
+    "emoji": "💪",
+    "es": "brazo"
+   },
+   {
+    "w": "brain",
+    "emoji": "🧠",
+    "es": "cerebro"
+   },
+   {
+    "w": "heart",
+    "emoji": "❤️",
+    "es": "corazón"
+   },
+   {
+    "w": "bone",
+    "emoji": "🦴",
+    "es": "hueso"
+   },
+   {
+    "w": "finger",
+    "emoji": "☝️",
+    "es": "dedo"
+   },
+   {
+    "w": "thumb",
+    "emoji": "👍",
+    "es": "pulgar"
+   },
+   {
+    "w": "nail",
+    "emoji": "💅",
+    "es": "uña"
+   },
+   {
+    "w": "face",
+    "emoji": "🙂",
+    "es": "cara"
+   },
+   {
+    "w": "skull",
+    "emoji": "💀",
+    "es": "cráneo"
+   },
+   {
+    "w": "blood",
+    "emoji": "🩸",
+    "es": "sangre"
+   },
+   {
+    "w": "beard",
+    "emoji": "🧔",
+    "es": "barba"
+   },
+   {
+    "w": "fist",
+    "emoji": "✊",
+    "es": "puño"
+   },
+   {
+    "w": "lungs",
+    "emoji": "🫁",
+    "es": "pulmones"
+   }
+  ]
+ }
+]

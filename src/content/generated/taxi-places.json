@@ -1,0 +1,1287 @@
+{
+ "types": [
+  {
+   "type": "an airport",
+   "lemma": "airport",
+   "emoji": "✈️",
+   "clues": [
+    "My flight leaves in two hours!",
+    "I’m flying to London today."
+   ],
+   "places": [
+    "El Dorado Airport",
+    "International Airport"
+   ]
+  },
+  {
+   "type": "an aquarium",
+   "lemma": "aquarium",
+   "emoji": "🐠",
+   "clues": [
+    "I want to see sharks and jellyfish."
+   ],
+   "places": [
+    "Palma Aquarium",
+    "Ocean World Aquarium"
+   ]
+  },
+  {
+   "type": "an arcade",
+   "lemma": "arcade",
+   "emoji": "🕹️",
+   "clues": [
+    "I want to play video games."
+   ],
+   "places": [
+    "Game Over Arcade"
+   ]
+  },
+  {
+   "type": "an art gallery",
+   "lemma": "art gallery",
+   "emoji": "🖼️",
+   "clues": [
+    "I love paintings and sculptures."
+   ],
+   "places": [
+    "Palma Art Gallery",
+    "Louvre Art Gallery",
+    "Botero Square Gallery"
+   ]
+  },
+  {
+   "type": "a bakery",
+   "lemma": "bakery",
+   "emoji": "🥖",
+   "clues": [
+    "I want to buy some fresh bread.",
+    "I need a birthday cake."
+   ],
+   "places": [
+    "Pepe's Bakery",
+    "Vienna Bakery"
+   ]
+  },
+  {
+   "type": "a bank",
+   "lemma": "bank",
+   "emoji": "🏦",
+   "clues": [
+    "I need to take out some money.",
+    "I want to open a savings account."
+   ],
+   "places": [
+    "City Bank",
+    "Wall Street Bank"
+   ]
+  },
+  {
+   "type": "a barber shop",
+   "lemma": "barber shop",
+   "emoji": "💈",
+   "clues": [
+    "I need a haircut and a shave.",
+    "My beard is too long!"
+   ],
+   "places": [
+    "Lucho's Barber Shop",
+    "Brooklyn Barber Shop"
+   ]
+  },
+  {
+   "type": "a bike rental",
+   "lemma": "bike rental",
+   "emoji": "🚴",
+   "clues": [
+    "I want to ride a bike around the city today."
+   ],
+   "places": [
+    "Río Bike Rental"
+   ]
+  },
+  {
+   "type": "a bike shop",
+   "lemma": "bike shop",
+   "emoji": "🚲",
+   "clues": [
+    "My bicycle has a flat tyre."
+   ],
+   "places": [
+    "Sofía's Bike Shop"
+   ]
+  },
+  {
+   "type": "a boat rental",
+   "lemma": "boat rental",
+   "emoji": "⛵",
+   "clues": [
+    "I want to sail a boat today."
+   ],
+   "places": [
+    "Marina Boat Rental"
+   ]
+  },
+  {
+   "type": "a bookstore",
+   "lemma": "bookstore",
+   "emoji": "📚",
+   "clues": [
+    "I want to buy a new novel.",
+    "I need a dictionary for my English class."
+   ],
+   "places": [
+    "Bogotá Books",
+    "Shakespeare Bookshop",
+    "Campus Bookshop"
+   ]
+  },
+  {
+   "type": "a botanical garden",
+   "lemma": "botanical garden",
+   "emoji": "🌺",
+   "clues": [
+    "I want to see exotic plants and flowers."
+   ],
+   "places": [
+    "Botanical Garden"
+   ]
+  },
+  {
+   "type": "a bowling alley",
+   "lemma": "bowling alley",
+   "emoji": "🎳",
+   "clues": [
+    "I want to play ten-pin bowling with my friends."
+   ],
+   "places": [
+    "Sunset Bowling"
+   ]
+  },
+  {
+   "type": "a burger place",
+   "lemma": "burger place",
+   "emoji": "🍔",
+   "clues": [
+    "I’m hungry. I want a burger and fries!"
+   ],
+   "places": [
+    "Burger Bros"
+   ]
+  },
+  {
+   "type": "a bus terminal",
+   "lemma": "bus terminal",
+   "emoji": "🚌",
+   "clues": [
+    "I have to catch a long-distance bus."
+   ],
+   "places": [
+    "Bus Terminal"
+   ]
+  },
+  {
+   "type": "a butcher's",
+   "lemma": "butcher's",
+   "emoji": "🍖",
+   "clues": [
+    "I need to buy some meat for dinner."
+   ],
+   "places": [
+    "Don Beto's Butcher"
+   ]
+  },
+  {
+   "type": "a camping store",
+   "lemma": "camping store",
+   "emoji": "⛺",
+   "clues": [
+    "I need a tent and a sleeping bag."
+   ],
+   "places": [
+    "Andes Camping Store"
+   ]
+  },
+  {
+   "type": "a candy store",
+   "lemma": "candy store",
+   "emoji": "🍫",
+   "clues": [
+    "I want some sweets and chocolate!"
+   ],
+   "places": [
+    "Chocolate Dreams"
+   ]
+  },
+  {
+   "type": "a canteen",
+   "lemma": "canteen",
+   "emoji": "🍱",
+   "clues": [
+    "I want a cheap lunch on campus."
+   ],
+   "places": [
+    "Student Canteen"
+   ]
+  },
+  {
+   "type": "a car rental",
+   "lemma": "car rental",
+   "emoji": "🚗",
+   "clues": [
+    "I want to rent a car for the weekend."
+   ],
+   "places": [
+    "Airport Car Rental"
+   ]
+  },
+  {
+   "type": "a car wash",
+   "lemma": "car wash",
+   "emoji": "🚿",
+   "clues": [
+    "My car is really dirty."
+   ],
+   "places": [
+    "Sparkle Car Wash"
+   ]
+  },
+  {
+   "type": "a church",
+   "lemma": "church",
+   "emoji": "⛪",
+   "clues": [
+    "My cousin is getting married this morning.",
+    "I want to go to Mass."
+   ],
+   "places": [
+    "St. Mary's Church",
+    "La Candelaria Church"
+   ]
+  },
+  {
+   "type": "a cinema",
+   "lemma": "cinema",
+   "emoji": "🎬",
+   "clues": [
+    "I want to watch the new film.",
+    "Let’s see a movie on the big screen!"
+   ],
+   "places": [
+    "Cine Estrella",
+    "Times Square Cinema"
+   ]
+  },
+  {
+   "type": "a city hall",
+   "lemma": "city hall",
+   "emoji": "🏢",
+   "clues": [
+    "I need to talk to the mayor."
+   ],
+   "places": [
+    "City Hall"
+   ]
+  },
+  {
+   "type": "a clothing store",
+   "lemma": "clothing store",
+   "emoji": "👗",
+   "clues": [
+    "I need a new jacket and some jeans."
+   ],
+   "places": [
+    "Bella Moda Clothing"
+   ]
+  },
+  {
+   "type": "a coffee shop",
+   "lemma": "coffee shop",
+   "emoji": "☕",
+   "clues": [
+    "I need a cup of coffee, now!",
+    "I’m meeting a friend for a cappuccino."
+   ],
+   "places": [
+    "Doña Rosa's Café",
+    "Café de Paris",
+    "Boardwalk Café"
+   ]
+  },
+  {
+   "type": "a comic shop",
+   "lemma": "comic shop",
+   "emoji": "🦸",
+   "clues": [
+    "I collect superhero comics."
+   ],
+   "places": [
+    "Comic Kingdom"
+   ]
+  },
+  {
+   "type": "a concert hall",
+   "lemma": "concert hall",
+   "emoji": "🎼",
+   "clues": [
+    "I have a ticket for the orchestra tonight."
+   ],
+   "places": [
+    "Palma Concert Hall"
+   ]
+  },
+  {
+   "type": "a copy shop",
+   "lemma": "copy shop",
+   "emoji": "🖨️",
+   "clues": [
+    "I need to print twenty copies of my report."
+   ],
+   "places": [
+    "Copy Center"
+   ]
+  },
+  {
+   "type": "a courier office",
+   "lemma": "courier office",
+   "emoji": "📦",
+   "clues": [
+    "I need to send a package by express."
+   ],
+   "places": [
+    "Global Express Courier"
+   ]
+  },
+  {
+   "type": "a courthouse",
+   "lemma": "courthouse",
+   "emoji": "⚖️",
+   "clues": [
+    "I have to see the judge at ten o’clock."
+   ],
+   "places": [
+    "City Courthouse"
+   ]
+  },
+  {
+   "type": "a customs office",
+   "lemma": "customs office",
+   "emoji": "🛃",
+   "clues": [
+    "I need to collect a package from abroad."
+   ],
+   "places": [
+    "Port Customs Office"
+   ]
+  },
+  {
+   "type": "a dance studio",
+   "lemma": "dance studio",
+   "emoji": "💃",
+   "clues": [
+    "I take salsa lessons every Friday.",
+    "I want to learn to dance."
+   ],
+   "places": [
+    "Salsa Dance Studio",
+    "Rio Samba Dance Club"
+   ]
+  },
+  {
+   "type": "a delicatessen",
+   "lemma": "delicatessen",
+   "emoji": "🧀",
+   "clues": [
+    "I want some cheese and ham for a picnic."
+   ],
+   "places": [
+    "Cheese & Deli"
+   ]
+  },
+  {
+   "type": "a dental clinic",
+   "lemma": "dental clinic",
+   "emoji": "🦷",
+   "clues": [
+    "I have a terrible toothache!",
+    "I need a check-up for my teeth."
+   ],
+   "places": [
+    "Palma Dental Clinic",
+    "Smile Dental Clinic"
+   ]
+  },
+  {
+   "type": "a diner",
+   "lemma": "diner",
+   "emoji": "🍳",
+   "clues": [
+    "I want pancakes and a milkshake."
+   ],
+   "places": [
+    "Sunset Diner"
+   ]
+  },
+  {
+   "type": "an electronics store",
+   "lemma": "electronics store",
+   "emoji": "💻",
+   "clues": [
+    "I need a new laptop charger."
+   ],
+   "places": [
+    "Mundo Tech"
+   ]
+  },
+  {
+   "type": "an empanada shop",
+   "lemma": "empanada shop",
+   "emoji": "🥟",
+   "clues": [
+    "I want some hot empanadas!"
+   ],
+   "places": [
+    "Empanadas Doña Luz"
+   ]
+  },
+  {
+   "type": "a farmers market",
+   "lemma": "farmers market",
+   "emoji": "🥕",
+   "clues": [
+    "I want to buy fresh fruit from the farmers."
+   ],
+   "places": [
+    "Palma Farmers Market",
+    "Paloquemao Market"
+   ]
+  },
+  {
+   "type": "a fast food restaurant",
+   "lemma": "fast food restaurant",
+   "emoji": "🫓",
+   "clues": [
+    "I want a quick, cheap lunch."
+   ],
+   "places": [
+    "Arepas La 70"
+   ]
+  },
+  {
+   "type": "a ferry dock",
+   "lemma": "ferry dock",
+   "emoji": "⛴️",
+   "clues": [
+    "I have to catch the boat to the island."
+   ],
+   "places": [
+    "River Ferry Dock",
+    "Sydney Harbour Ferry"
+   ]
+  },
+  {
+   "type": "a fire station",
+   "lemma": "fire station",
+   "emoji": "🚒",
+   "clues": [
+    "I want to visit the firefighters."
+   ],
+   "places": [
+    "Fire Station"
+   ]
+  },
+  {
+   "type": "a fish and chip shop",
+   "lemma": "fish and chip shop",
+   "emoji": "🐟",
+   "clues": [
+    "I’d like some fried fish and chips, please."
+   ],
+   "places": [
+    "Harbour Fish & Chips"
+   ]
+  },
+  {
+   "type": "a fish market",
+   "lemma": "fish market",
+   "emoji": "🐟",
+   "clues": [
+    "I want to buy some fresh fish."
+   ],
+   "places": [
+    "Fresh Fish Market",
+    "Cartagena Fish Market"
+   ]
+  },
+  {
+   "type": "a flea market",
+   "lemma": "flea market",
+   "emoji": "🧳",
+   "clues": [
+    "I love old, second-hand things."
+   ],
+   "places": [
+    "Usaquén Flea Market"
+   ]
+  },
+  {
+   "type": "a flower shop",
+   "lemma": "flower shop",
+   "emoji": "💐",
+   "clues": [
+    "I want to buy roses for my mum."
+   ],
+   "places": [
+    "Camila's Flowers",
+    "Medellín Flower Shop"
+   ]
+  },
+  {
+   "type": "a garden center",
+   "lemma": "garden center",
+   "emoji": "🪴",
+   "clues": [
+    "I need some plants and seeds for my garden."
+   ],
+   "places": [
+    "Green Garden Center",
+    "Green Thumb Garden Centre"
+   ]
+  },
+  {
+   "type": "a gas station",
+   "lemma": "gas station",
+   "emoji": "⛽",
+   "clues": [
+    "My car needs petrol."
+   ],
+   "places": [
+    "Gas Station",
+    "Jet Fuel Gas Station"
+   ]
+  },
+  {
+   "type": "a greengrocer's",
+   "lemma": "greengrocer's",
+   "emoji": "🍎",
+   "clues": [
+    "I need some vegetables for a soup."
+   ],
+   "places": [
+    "Tolima Fruits"
+   ]
+  },
+  {
+   "type": "a grocery store",
+   "lemma": "grocery store",
+   "emoji": "🥬",
+   "clues": [
+    "I need milk, eggs and rice."
+   ],
+   "places": [
+    "Verde Grocery"
+   ]
+  },
+  {
+   "type": "a gym",
+   "lemma": "gym",
+   "emoji": "🏋️",
+   "clues": [
+    "I want to work out and lift weights."
+   ],
+   "places": [
+    "Fit Zone Gym",
+    "Manhattan Gym"
+   ]
+  },
+  {
+   "type": "a hair salon",
+   "lemma": "hair salon",
+   "emoji": "💇",
+   "clues": [
+    "I want to dye my hair blue!"
+   ],
+   "places": [
+    "Karol's Hair Salon"
+   ]
+  },
+  {
+   "type": "a hardware store",
+   "lemma": "hardware store",
+   "emoji": "🔧",
+   "clues": [
+    "I need a hammer and some nails."
+   ],
+   "places": [
+    "Don Pipe's Hardware",
+    "Mega Hardware"
+   ]
+  },
+  {
+   "type": "a health centre",
+   "lemma": "health centre",
+   "emoji": "🩺",
+   "clues": [
+    "I have an appointment with the doctor."
+   ],
+   "places": [
+    "Family Health Centre"
+   ]
+  },
+  {
+   "type": "a hospital",
+   "lemma": "hospital",
+   "emoji": "🏥",
+   "clues": [
+    "Quick! My friend broke his leg!",
+    "I’m visiting my grandma — she’s sick."
+   ],
+   "places": [
+    "San José Hospital"
+   ]
+  },
+  {
+   "type": "a hostel",
+   "lemma": "hostel",
+   "emoji": "🛏️",
+   "clues": [
+    "I need a cheap bed for the night."
+   ],
+   "places": [
+    "Sunset Hostel"
+   ]
+  },
+  {
+   "type": "a hotel",
+   "lemma": "hotel",
+   "emoji": "🏨",
+   "clues": [
+    "I need a room for two nights.",
+    "I have a reservation for tonight."
+   ],
+   "places": [
+    "Golden Llama Hotel",
+    "Grand Plaza Hotel",
+    "Hotel Tequendama",
+    "Skyline Airport Hotel",
+    "Hotel Playa Azul"
+   ]
+  },
+  {
+   "type": "an ice cream shop",
+   "lemma": "ice cream shop",
+   "emoji": "🍦",
+   "clues": [
+    "It’s so hot! I want an ice cream."
+   ],
+   "places": [
+    "Nevado Ice Cream",
+    "Santa Marta Ice Cream",
+    "Seaside Ice Cream"
+   ]
+  },
+  {
+   "type": "an ice rink",
+   "lemma": "ice rink",
+   "emoji": "⛸️",
+   "clues": [
+    "I want to go ice skating."
+   ],
+   "places": [
+    "Sunset Ice Rink",
+    "Ice Palace Skating Rink"
+   ]
+  },
+  {
+   "type": "a jewelry store",
+   "lemma": "jewelry store",
+   "emoji": "💍",
+   "clues": [
+    "I want to buy a ring for my girlfriend."
+   ],
+   "places": [
+    "Luna Jewelry"
+   ]
+  },
+  {
+   "type": "a juice bar",
+   "lemma": "juice bar",
+   "emoji": "🥤",
+   "clues": [
+    "I want a mango smoothie."
+   ],
+   "places": [
+    "Lula's Juice Bar"
+   ]
+  },
+  {
+   "type": "a kindergarten",
+   "lemma": "kindergarten",
+   "emoji": "🧸",
+   "clues": [
+    "I’m picking up my little daughter."
+   ],
+   "places": [
+    "Sunny Days Kindergarten"
+   ]
+  },
+  {
+   "type": "a language school",
+   "lemma": "language school",
+   "emoji": "🗣️",
+   "clues": [
+    "I have my English class in ten minutes!"
+   ],
+   "places": [
+    "Oxford Language School"
+   ]
+  },
+  {
+   "type": "a laundromat",
+   "lemma": "laundromat",
+   "emoji": "🧺",
+   "clues": [
+    "I need to wash my clothes."
+   ],
+   "places": [
+    "Lupe's Laundry",
+    "Corner Laundromat"
+   ]
+  },
+  {
+   "type": "a library",
+   "lemma": "library",
+   "emoji": "📖",
+   "clues": [
+    "I want to borrow some books.",
+    "I need a quiet place to study."
+   ],
+   "places": [
+    "Public Library",
+    "Cambridge Library"
+   ]
+  },
+  {
+   "type": "a museum",
+   "lemma": "museum",
+   "emoji": "🏛️",
+   "clues": [
+    "I want to see ancient gold objects.",
+    "I love history and dinosaurs."
+   ],
+   "places": [
+    "City Museum",
+    "Museo del Oro"
+   ]
+  },
+  {
+   "type": "a music store",
+   "lemma": "music store",
+   "emoji": "🎸",
+   "clues": [
+    "I want to buy a guitar."
+   ],
+   "places": [
+    "Music Box"
+   ]
+  },
+  {
+   "type": "a nail salon",
+   "lemma": "nail salon",
+   "emoji": "💅",
+   "clues": [
+    "I want to paint my nails."
+   ],
+   "places": [
+    "Sweet Nails Studio"
+   ]
+  },
+  {
+   "type": "a newsstand",
+   "lemma": "newsstand",
+   "emoji": "📰",
+   "clues": [
+    "I want today’s newspaper."
+   ],
+   "places": [
+    "Palma Newsstand"
+   ]
+  },
+  {
+   "type": "an observatory",
+   "lemma": "observatory",
+   "emoji": "🔭",
+   "clues": [
+    "I want to look through a big telescope."
+   ],
+   "places": [
+    "Sunset Observatory"
+   ]
+  },
+  {
+   "type": "an office tower",
+   "lemma": "office tower",
+   "emoji": "🏢",
+   "clues": [
+    "I have a business meeting on the 30th floor.",
+    "I work in an office downtown."
+   ],
+   "places": [
+    "Empire Tower",
+    "Torre Colpatria Offices"
+   ]
+  },
+  {
+   "type": "an optician",
+   "lemma": "optician",
+   "emoji": "👓",
+   "clues": [
+    "I need new glasses."
+   ],
+   "places": [
+    "Optica Visión"
+   ]
+  },
+  {
+   "type": "an outdoor store",
+   "lemma": "outdoor store",
+   "emoji": "🥾",
+   "clues": [
+    "I need hiking boots for the mountains."
+   ],
+   "places": [
+    "Mountain Gear Outfitters"
+   ]
+  },
+  {
+   "type": "a pet shop",
+   "lemma": "pet shop",
+   "emoji": "🐶",
+   "clues": [
+    "I want to buy food for my cat."
+   ],
+   "places": [
+    "Happy Paws Pet Shop"
+   ]
+  },
+  {
+   "type": "a pharmacy",
+   "lemma": "pharmacy",
+   "emoji": "💊",
+   "clues": [
+    "I need some medicine for my headache.",
+    "I need cough syrup."
+   ],
+   "places": [
+    "María's Pharmacy"
+   ]
+  },
+  {
+   "type": "a photo studio",
+   "lemma": "photo studio",
+   "emoji": "📸",
+   "clues": [
+    "I need a passport photo."
+   ],
+   "places": [
+    "Foto Estudio Flash"
+   ]
+  },
+  {
+   "type": "a pizzeria",
+   "lemma": "pizzeria",
+   "emoji": "🍕",
+   "clues": [
+    "I’m starving — I want a pizza!"
+   ],
+   "places": [
+    "Andrés' Pizza",
+    "Roma Pizzeria"
+   ]
+  },
+  {
+   "type": "a planetarium",
+   "lemma": "planetarium",
+   "emoji": "🪐",
+   "clues": [
+    "I want to look at the stars and the planets."
+   ],
+   "places": [
+    "Astro Planetarium",
+    "Planetarium of Bogotá"
+   ]
+  },
+  {
+   "type": "a playground",
+   "lemma": "playground",
+   "emoji": "🛝",
+   "clues": [
+    "My kids want to play on the swings."
+   ],
+   "places": [
+    "Kids Adventure Park"
+   ]
+  },
+  {
+   "type": "a police station",
+   "lemma": "police station",
+   "emoji": "🚓",
+   "clues": [
+    "Someone stole my wallet!",
+    "I want to report a crime."
+   ],
+   "places": [
+    "Police Station"
+   ]
+  },
+  {
+   "type": "a post office",
+   "lemma": "post office",
+   "emoji": "📮",
+   "clues": [
+    "I need to post a letter.",
+    "I have to send a parcel to Spain."
+   ],
+   "places": [
+    "Post Office",
+    "Old Town Post Office"
+   ]
+  },
+  {
+   "type": "a pottery studio",
+   "lemma": "pottery studio",
+   "emoji": "🏺",
+   "clues": [
+    "I want to make a bowl with clay."
+   ],
+   "places": [
+    "Handmade Pottery"
+   ]
+  },
+  {
+   "type": "a radio station",
+   "lemma": "radio station",
+   "emoji": "📻",
+   "clues": [
+    "I’m the DJ on the morning show!"
+   ],
+   "places": [
+    "Andes Radio Station",
+    "City News Radio"
+   ]
+  },
+  {
+   "type": "a record shop",
+   "lemma": "record shop",
+   "emoji": "💿",
+   "clues": [
+    "I collect old vinyl records."
+   ],
+   "places": [
+    "Sound Wave Records"
+   ]
+  },
+  {
+   "type": "a recycling center",
+   "lemma": "recycling center",
+   "emoji": "♻️",
+   "clues": [
+    "I have a lot of bottles and paper to recycle."
+   ],
+   "places": [
+    "Green Cycle Recycling"
+   ]
+  },
+  {
+   "type": "a repair shop",
+   "lemma": "repair shop",
+   "emoji": "🛠️",
+   "clues": [
+    "My phone screen is broken."
+   ],
+   "places": [
+    "Quick Fix Repairs"
+   ]
+  },
+  {
+   "type": "a restaurant",
+   "lemma": "restaurant",
+   "emoji": "🍽️",
+   "clues": [
+    "I have a dinner reservation for two.",
+    "Let’s have a nice meal."
+   ],
+   "places": [
+    "El Dorado Restaurant",
+    "Lighthouse Seafood",
+    "Mexico City Taquería"
+   ]
+  },
+  {
+   "type": "a school",
+   "lemma": "school",
+   "emoji": "🏫",
+   "clues": [
+    "I’m late for my class!",
+    "I teach maths there."
+   ],
+   "places": [
+    "Central School",
+    "Valley High School"
+   ]
+  },
+  {
+   "type": "a science lab",
+   "lemma": "science lab",
+   "emoji": "🔬",
+   "clues": [
+    "I need to do an experiment with my microscope."
+   ],
+   "places": [
+    "Einstein Science Lab"
+   ]
+  },
+  {
+   "type": "a shoe store",
+   "lemma": "shoe store",
+   "emoji": "👟",
+   "clues": [
+    "I need new trainers for running."
+   ],
+   "places": [
+    "Rojas Shoe Store",
+    "London Shoe Store"
+   ]
+  },
+  {
+   "type": "a shopping mall",
+   "lemma": "shopping mall",
+   "emoji": "🛍️",
+   "clues": [
+    "I want to go shopping all afternoon."
+   ],
+   "places": [
+    "Mega Mall",
+    "Duty Free Outlet"
+   ]
+  },
+  {
+   "type": "a spice shop",
+   "lemma": "spice shop",
+   "emoji": "🧂",
+   "clues": [
+    "I need cinnamon, pepper and curry."
+   ],
+   "places": [
+    "Istanbul Spice Bazaar"
+   ]
+  },
+  {
+   "type": "a stadium",
+   "lemma": "stadium",
+   "emoji": "🏟️",
+   "clues": [
+    "There’s a big football match today!"
+   ],
+   "places": [
+    "National Stadium",
+    "Simón Bolívar Stadium"
+   ]
+  },
+  {
+   "type": "a stationery shop",
+   "lemma": "stationery shop",
+   "emoji": "✏️",
+   "clues": [
+    "I need pens, notebooks and glue."
+   ],
+   "places": [
+    "Paper & Pen"
+   ]
+  },
+  {
+   "type": "a steakhouse",
+   "lemma": "steakhouse",
+   "emoji": "🥩",
+   "clues": [
+    "I want a big steak for dinner."
+   ],
+   "places": [
+    "La Vaca Steakhouse"
+   ]
+  },
+  {
+   "type": "a supermarket",
+   "lemma": "supermarket",
+   "emoji": "🛒",
+   "clues": [
+    "I need to do the weekly shopping."
+   ],
+   "places": [
+    "Zipa Supermarket"
+   ]
+  },
+  {
+   "type": "a surf shop",
+   "lemma": "surf shop",
+   "emoji": "🏄",
+   "clues": [
+    "I need a new surfboard."
+   ],
+   "places": [
+    "Blue Wave Surf Shop",
+    "Caribbean Surf Shop",
+    "Sunset Surf Shop"
+   ]
+  },
+  {
+   "type": "a sushi bar",
+   "lemma": "sushi bar",
+   "emoji": "🍣",
+   "clues": [
+    "I want to eat Japanese food."
+   ],
+   "places": [
+    "Río Sushi",
+    "Tokyo Sushi House"
+   ]
+  },
+  {
+   "type": "a swimming pool",
+   "lemma": "swimming pool",
+   "emoji": "🏊",
+   "clues": [
+    "I want to go swimming."
+   ],
+   "places": [
+    "Public Swimming Pool",
+    "Olympic Swimming Pool"
+   ]
+  },
+  {
+   "type": "a taxi station",
+   "lemma": "taxi station",
+   "emoji": "🚕",
+   "clues": [
+    "I start my shift as a taxi driver now."
+   ],
+   "places": [
+    "Taxi Central"
+   ]
+  },
+  {
+   "type": "a tea house",
+   "lemma": "tea house",
+   "emoji": "🍵",
+   "clues": [
+    "I want a cup of green tea."
+   ],
+   "places": [
+    "Sunrise Tea House"
+   ]
+  },
+  {
+   "type": "a theatre",
+   "lemma": "theatre",
+   "emoji": "🎭",
+   "clues": [
+    "I have tickets for a play tonight.",
+    "I want to see the actors on stage."
+   ],
+   "places": [
+    "Broadway Theatre",
+    "Teatro Colón"
+   ]
+  },
+  {
+   "type": "a tourist office",
+   "lemma": "tourist office",
+   "emoji": "ℹ️",
+   "clues": [
+    "I need a map of the city."
+   ],
+   "places": [
+    "City Tourist Office"
+   ]
+  },
+  {
+   "type": "a toy store",
+   "lemma": "toy store",
+   "emoji": "🧸",
+   "clues": [
+    "I want a present for my little brother."
+   ],
+   "places": [
+    "Toy Planet"
+   ]
+  },
+  {
+   "type": "a train station",
+   "lemma": "train station",
+   "emoji": "🚉",
+   "clues": [
+    "I have to catch the train to the coast."
+   ],
+   "places": [
+    "Central Train Station"
+   ]
+  },
+  {
+   "type": "a travel agency",
+   "lemma": "travel agency",
+   "emoji": "🌎",
+   "clues": [
+    "I want to book a holiday."
+   ],
+   "places": [
+    "Dream Travel Agency"
+   ]
+  },
+  {
+   "type": "a university",
+   "lemma": "university",
+   "emoji": "🎓",
+   "clues": [
+    "I study engineering there.",
+    "I have an exam at the university."
+   ],
+   "places": [
+    "Universidad Nacional"
+   ]
+  },
+  {
+   "type": "a vet clinic",
+   "lemma": "vet clinic",
+   "emoji": "🩺",
+   "clues": [
+    "My dog is sick.",
+    "My cat needs an injection."
+   ],
+   "places": [
+    "Vet Clinic Los Andes",
+    "Happy Paws Vet"
+   ]
+  },
+  {
+   "type": "a watchmaker's",
+   "lemma": "watchmaker's",
+   "emoji": "⌚",
+   "clues": [
+    "My watch stopped working."
+   ],
+   "places": [
+    "Watch & Clock Shop"
+   ]
+  },
+  {
+   "type": "a zoo",
+   "lemma": "zoo",
+   "emoji": "🦁",
+   "clues": [
+    "I want to see lions and giraffes!"
+   ],
+   "places": [
+    "Hyde Park Zoo"
+   ]
+  }
+ ]
+}

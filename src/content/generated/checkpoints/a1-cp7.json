@@ -1,0 +1,1120 @@
+{
+  "id": "a1-cp7",
+  "version": 2,
+  "level": "A1",
+  "kind": "checkpoint",
+  "n": 7,
+  "units": [
+    13,
+    14
+  ],
+  "covers": [
+    13,
+    14
+  ],
+  "after": 14,
+  "classes": "59–60",
+  "title": "Checkpoint exam 7 · Units 13–14",
+  "intro_es": "Evalúa las unidades 13 y 14: estar de acuerdo o en desacuerdo (so do I, me too, neither do I, I don't either), las peticiones con would, los comparativos y superlativos y las preguntas de medidas con how + adjetivo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "minutes": 65,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "I really like football."
+              },
+              {
+                "s": 1,
+                "text": "So do I! I play every Sunday."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How long is the river, Mia?"
+              },
+              {
+                "s": 1,
+                "text": "It's about two hundred kilometres."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 1,
+                "text": "It's very hot in here. Would you mind opening the window?"
+              },
+              {
+                "s": 0,
+                "text": "No problem."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Sara",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Leo",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "I don't like crowded buses."
+              },
+              {
+                "s": 1,
+                "text": "I don't either. I always take a taxi."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Is Medellín bigger than Cali?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, it is. But Bogotá is the biggest city in Colombia."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What do Tom and Eva both like?",
+            "options": [
+              "tennis",
+              "music",
+              "football"
+            ],
+            "answer": 2,
+            "explain_es": "Tom dice que le gusta el fútbol y Eva responde «So do I»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "How long is the river?",
+            "options": [
+              "20 kilometres",
+              "200 kilometres",
+              "2,000 kilometres"
+            ],
+            "answer": 1,
+            "explain_es": "«About two hundred kilometres»."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What does Dan ask Kim to do?",
+            "options": [
+              "open the window",
+              "close the door",
+              "turn off the light"
+            ],
+            "answer": 0,
+            "explain_es": "«Would you mind opening the window?»."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What does Leo always take?",
+            "options": [
+              "a bus",
+              "a taxi",
+              "a train"
+            ],
+            "answer": 1,
+            "explain_es": "«I always take a taxi»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Which is the biggest city in Colombia?",
+            "options": [
+              "Cali",
+              "Medellín",
+              "Bogotá"
+            ],
+            "answer": 2,
+            "explain_es": "Ben dice que Bogotá es la ciudad más grande."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the fact file",
+        "instructions": "You will hear a tourist talking to a guide about Colombia. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un turista hablando con un guía sobre Colombia. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "Facts about Colombia",
+            "speakers": [
+              {
+                "name": "Tourist",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Guide",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Excuse me, what is the longest river in Colombia?"
+              },
+              {
+                "s": 1,
+                "text": "It's the Magdalena. It's one thousand five hundred kilometres long."
+              },
+              {
+                "s": 0,
+                "text": "Wow! And is there a big lake?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. Lake Tota is the biggest lake in the country. It's about sixty metres deep."
+              },
+              {
+                "s": 0,
+                "text": "How is the weather on the coast?"
+              },
+              {
+                "s": 1,
+                "text": "It's hot and humid. The desert in La Guajira is hot and dry."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "Longest river: the ___",
+            "answer": "Magdalena",
+            "explain_es": "«It's the Magdalena»."
+          },
+          {
+            "type": "gap",
+            "q": "Length of the river: ___ kilometres",
+            "answer": "1500",
+            "accept": [
+              "1,500",
+              "1.500",
+              "one thousand five hundred",
+              "fifteen hundred"
+            ],
+            "explain_es": "«One thousand five hundred kilometres»."
+          },
+          {
+            "type": "gap",
+            "q": "Lake Tota is the ___ lake in the country.",
+            "answer": "biggest",
+            "accept": [
+              "largest"
+            ],
+            "explain_es": "«The biggest lake in the country»."
+          },
+          {
+            "type": "gap",
+            "q": "Depth of Lake Tota: ___ metres",
+            "answer": "60",
+            "accept": [
+              "sixty"
+            ],
+            "explain_es": "«About sixty metres deep»."
+          },
+          {
+            "type": "gap",
+            "q": "The coast is hot and ___.",
+            "answer": "humid",
+            "explain_es": "«Hot and humid». El desierto es seco (dry)."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · Listen to Ana and Jorge",
+        "instructions": "You will hear two friends choosing a holiday. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos eligiendo unas vacaciones. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "Where to go?",
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Jorge",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Let's choose a place for our holiday. I think the coast is better than the mountains."
+              },
+              {
+                "s": 1,
+                "text": "I prefer the mountains. They are quieter."
+              },
+              {
+                "s": 0,
+                "text": "Hmm. But I don't like cold weather."
+              },
+              {
+                "s": 1,
+                "text": "Neither do I, actually. OK, the coast!"
+              },
+              {
+                "s": 0,
+                "text": "Great! Cartagena is the most famous city on the coast. Would you mind booking the hotel?"
+              },
+              {
+                "s": 1,
+                "text": "No problem. I'd like a hotel near the beach."
+              },
+              {
+                "s": 0,
+                "text": "Me too. How long is the trip by bus?"
+              },
+              {
+                "s": 1,
+                "text": "It's about twelve hours. It's quite long."
+              },
+              {
+                "s": 0,
+                "text": "I don't mind. I like buses."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "Where do they decide to go?",
+            "options": [
+              "to the coast",
+              "to the mountains",
+              "to the desert"
+            ],
+            "answer": 0,
+            "explain_es": "Jorge dice: «OK, the coast!»."
+          },
+          {
+            "type": "tf",
+            "q": "Jorge likes cold weather.",
+            "answer": "F",
+            "explain_es": "Falso. «Neither do I»: a él tampoco le gusta el frío."
+          },
+          {
+            "type": "mc",
+            "q": "What does Ana ask Jorge to do?",
+            "options": [
+              "Buy the tickets.",
+              "Call a taxi.",
+              "Book the hotel."
+            ],
+            "answer": 2,
+            "explain_es": "«Would you mind booking the hotel?»."
+          },
+          {
+            "type": "tf",
+            "q": "Ana wants a hotel near the beach.",
+            "answer": "T",
+            "explain_es": "Verdadero. Dice «Me too» cuando su amigo pide un hotel cerca de la playa."
+          },
+          {
+            "type": "mc",
+            "q": "How long is the trip by bus?",
+            "options": [
+              "about two hours",
+              "about twelve hours",
+              "about six hours"
+            ],
+            "answer": 1,
+            "explain_es": "«It's about twelve hours»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "MUSEUM: Would you mind turning off your phone? Thank you.",
+              "style": "sign"
+            },
+            "q": "What does the sign ask you to do?",
+            "options": [
+              "Turn off your phone.",
+              "Take photos.",
+              "Buy a ticket."
+            ],
+            "answer": 0,
+            "explain_es": "«Would you mind turning off your phone?» es una petición cortés."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Marta, I don't like crowded places. Neither does my brother. Let's meet in the quiet park. Lucas",
+              "style": "message"
+            },
+            "q": "Where does Lucas want to meet?",
+            "options": [
+              "In a crowded place.",
+              "In the quiet park.",
+              "At his brother's house."
+            ],
+            "answer": 1,
+            "explain_es": "«Let's meet in the quiet park»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "LAKE: This is the deepest lake in the area. It is 80 metres deep. Please don't swim here.",
+              "style": "sign"
+            },
+            "q": "How deep is the lake?",
+            "options": [
+              "8 metres",
+              "18 metres",
+              "80 metres"
+            ],
+            "answer": 2,
+            "explain_es": "«80 metres deep»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Dan, the new hotel is bigger than the old one, but it isn't more expensive. Would you like to see photos? Eva",
+              "style": "message"
+            },
+            "q": "What does Eva say about the new hotel?",
+            "options": [
+              "It is smaller than the old hotel.",
+              "It is bigger than the old hotel.",
+              "It is more expensive than the old hotel."
+            ],
+            "answer": 1,
+            "explain_es": "«Bigger than the old one, but it isn't more expensive»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "BUS 12: Would you mind giving your seat to older people? Thank you!",
+              "style": "sign"
+            },
+            "q": "What does the sign ask?",
+            "options": [
+              "Give your seat to older people.",
+              "Sit at the back.",
+              "Pay at the door."
+            ],
+            "answer": 0,
+            "explain_es": "«Giving your seat to older people»."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Nico",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Paul,",
+            "Colombia is a great country! Bogotá is (1) ___ than Cali, but Cali is hotter. (2) ___ is the Magdalena River? It's about 1,500 kilometres. It is the (3) ___ river in the country. I love the beach. When I say, \"I like warm weather,\" my brother says, \"So (4) ___ I!\" Would you (5) ___ to visit us next year?",
+            "Write soon!",
+            "Nico"
+          ],
+          "glossary": [
+            [
+              "great",
+              "genial"
+            ],
+            [
+              "warm",
+              "cálido"
+            ],
+            [
+              "write soon",
+              "escríbeme pronto"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "bigger",
+              "biggest",
+              "more big"
+            ],
+            "answer": 0,
+            "explain_es": "Comparación con than: bigger than."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "How tall",
+              "How long",
+              "How many"
+            ],
+            "answer": 1,
+            "explain_es": "Para la longitud de un río: How long?"
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "long",
+              "longer",
+              "longest"
+            ],
+            "answer": 2,
+            "explain_es": "Con the + río en el país: superlativo longest."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "am",
+              "do",
+              "does"
+            ],
+            "answer": 1,
+            "explain_es": "«I like» → So do I."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "like",
+              "likes",
+              "liking"
+            ],
+            "answer": 0,
+            "explain_es": "Would you like to + verbo: invitación."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · Facts about Colombia",
+        "instructions": "Read Nico's email. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de Nico. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "Facts about my country",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Tom,",
+            "You want to know about my country. Here are some facts. Colombia is not the biggest country in South America, but it is very interesting. The longest river is the Magdalena. It is about 1,500 kilometres long. The highest mountain is about 5,700 metres high.",
+            "The coast is hot and humid, but the desert in La Guajira is hot and dry. Bogotá is the biggest city. About eight million people live there. Cartagena is smaller, but I think it is more beautiful. Would you like to visit?",
+            "Write soon,",
+            "Nico"
+          ],
+          "glossary": [
+            [
+              "facts",
+              "datos"
+            ],
+            [
+              "million",
+              "millón"
+            ],
+            [
+              "desert",
+              "desierto"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "How long is the Magdalena?",
+            "options": [
+              "about 150 kilometres",
+              "about 1,500 kilometres",
+              "about 5,700 kilometres"
+            ],
+            "answer": 1,
+            "explain_es": "«About 1,500 kilometres long»."
+          },
+          {
+            "type": "tf",
+            "q": "The highest mountain is about 5,700 metres high.",
+            "answer": "T",
+            "explain_es": "Verdadero. «About 5,700 metres high»."
+          },
+          {
+            "type": "mc",
+            "q": "What is the desert like?",
+            "options": [
+              "hot and humid",
+              "cold and wet",
+              "hot and dry"
+            ],
+            "answer": 2,
+            "explain_es": "«The desert in La Guajira is hot and dry»."
+          },
+          {
+            "type": "tf",
+            "q": "Cartagena is the biggest city in Colombia.",
+            "answer": "F",
+            "explain_es": "Falso. La más grande es Bogotá."
+          },
+          {
+            "type": "mc",
+            "q": "What does Nico think about Cartagena?",
+            "options": [
+              "It is smaller but more beautiful.",
+              "It is bigger and more beautiful.",
+              "It is smaller and not beautiful."
+            ],
+            "answer": 0,
+            "explain_es": "«Smaller, but I think it is more beautiful»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 13 and 14.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 13 y 14.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "I love chocolate. — So ___ I.",
+            "options": [
+              "am",
+              "do",
+              "does"
+            ],
+            "answer": 1,
+            "explain_es": "«I love» (presente simple) → So do I."
+          },
+          {
+            "type": "mc",
+            "q": "I don't like crowded buses. — I don't ___.",
+            "options": [
+              "too",
+              "neither",
+              "either"
+            ],
+            "answer": 2,
+            "explain_es": "Con negativa usamos either al final: I don't either."
+          },
+          {
+            "type": "mc",
+            "q": "Would you mind ___ the window, please?",
+            "options": [
+              "to open",
+              "opening",
+              "open"
+            ],
+            "answer": 1,
+            "explain_es": "Would you mind + -ing."
+          },
+          {
+            "type": "mc",
+            "q": "The Amazon is ___ than the Magdalena.",
+            "options": [
+              "longer",
+              "long",
+              "longest"
+            ],
+            "answer": 0,
+            "explain_es": "Comparación con than: comparativo longer."
+          },
+          {
+            "type": "mc",
+            "q": "This is the ___ beautiful beach in Colombia.",
+            "options": [
+              "most",
+              "more",
+              "much"
+            ],
+            "answer": 0,
+            "explain_es": "Adjetivo largo: the most + adjetivo."
+          },
+          {
+            "type": "mc",
+            "q": "___ is Lake Tota? — About sixty metres.",
+            "options": [
+              "How old",
+              "How much",
+              "How deep"
+            ],
+            "answer": 2,
+            "explain_es": "Profundidad = How deep."
+          },
+          {
+            "type": "gap",
+            "q": "A bike is ___ than a car. (slow)",
+            "answer": "slower",
+            "explain_es": "Slow + -er: slower."
+          },
+          {
+            "type": "gap",
+            "q": "The Amazon is the ___ river in the world. (long)",
+            "answer": "longest",
+            "explain_es": "The + adjetivo corto + -est: longest."
+          },
+          {
+            "type": "gap",
+            "q": "I can't swim. — Neither ___ I.",
+            "answer": "can",
+            "explain_es": "El auxiliar repite can: Neither can I."
+          },
+          {
+            "type": "transform",
+            "q": "A: I don't like cold weather. B: Me too. (Correct B's answer.)",
+            "answer": "Me neither.",
+            "accept": [
+              "Me neither",
+              "Neither do I.",
+              "Neither do I",
+              "I don't either.",
+              "I don't either"
+            ],
+            "explain_es": "Después de una frase negativa decimos me neither, no me too."
+          },
+          {
+            "type": "order",
+            "q": "river / the / is / longest / Magdalena / the / .",
+            "answer": "The Magdalena is the longest river.",
+            "accept": [
+              "The Magdalena is the longest river",
+              "The longest river is the Magdalena.",
+              "The longest river is the Magdalena"
+            ],
+            "explain_es": "The Magdalena is the longest river."
+          },
+          {
+            "type": "transform",
+            "q": "Write a question with How: The lake is sixty metres deep.",
+            "answer": "How deep is the lake?",
+            "accept": [
+              "How deep is the lake"
+            ],
+            "explain_es": "How + adjetivo + be + sujeto."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "mountain",
+            "q": "What is it?",
+            "options": [
+              "a river",
+              "a mountain",
+              "a coast"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra una montaña (mountain)."
+          },
+          {
+            "type": "mc",
+            "image": "desert",
+            "q": "This place is hot and dry. It's a ___.",
+            "options": [
+              "desert",
+              "lake",
+              "rainforest"
+            ],
+            "answer": 0,
+            "explain_es": "Desert = desierto."
+          },
+          {
+            "type": "gap",
+            "image": "island",
+            "q": "She lives on an ___ in the sea.",
+            "answer": "island",
+            "explain_es": "Island = isla."
+          },
+          {
+            "type": "mc",
+            "q": "Bogotá has a big ___: about eight million people.",
+            "options": [
+              "coast",
+              "opinion",
+              "population"
+            ],
+            "answer": 2,
+            "explain_es": "Population = población."
+          },
+          {
+            "type": "mc",
+            "q": "The rainforest is hot and ___.",
+            "options": [
+              "humid",
+              "deep",
+              "light"
+            ],
+            "answer": 0,
+            "explain_es": "Humid = húmedo."
+          },
+          {
+            "type": "mc",
+            "q": "I think the film is boring. What's your ___?",
+            "options": [
+              "population",
+              "coast",
+              "opinion"
+            ],
+            "answer": 2,
+            "explain_es": "Opinion = opinión."
+          },
+          {
+            "type": "mc",
+            "q": "Do you like jazz? — ___! I love it.",
+            "options": [
+              "Neither",
+              "Of course",
+              "Either"
+            ],
+            "answer": 1,
+            "explain_es": "Of course = claro que sí."
+          },
+          {
+            "type": "mc",
+            "q": "Would you ___ closing the door? It's cold.",
+            "options": [
+              "mind",
+              "agree",
+              "order"
+            ],
+            "answer": 0,
+            "explain_es": "Would you mind + -ing es una petición cortés."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a place in nature?",
+            "options": [
+              "river",
+              "opinion",
+              "lake"
+            ],
+            "answer": 1,
+            "explain_es": "Opinion no es un lugar."
+          },
+          {
+            "type": "gap",
+            "q": "The lake is 200 metres d___.",
+            "answer": "deep",
+            "explain_es": "Deep = profundo."
+          },
+          {
+            "type": "gap",
+            "q": "I'm not sure. The river is r______ 100 kilometres long.",
+            "answer": "roughly",
+            "explain_es": "Roughly = aproximadamente."
+          },
+          {
+            "type": "gap",
+            "q": "Cartagena is on the Caribbean c____.",
+            "answer": "coast",
+            "explain_es": "Coast = costa."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your friend Chris wants to visit your country. Write a message to Chris. Say: 1) what the biggest city is and how it is different from another city; 2) one famous place (the highest, the longest, the most beautiful…); 3) ask Chris a question with Would you like…?",
+        "prompt_es": "Tu amigo Chris quiere visitar tu país. Escríbele un mensaje: 1) cuál es la ciudad más grande y en qué se diferencia de otra; 2) un lugar famoso (el más alto, el más largo, el más bonito…); 3) hazle una pregunta con Would you like…?",
+        "genre_es": "Mensaje informal",
+        "contentPoints": [
+          "the biggest city and a comparison with another city",
+          "one famous place with a superlative",
+          "a question with Would you like"
+        ],
+        "minWords": 25,
+        "maxWords": 45,
+        "criteria": [
+          "Answer the three points.",
+          "Use a comparative (bigger than, hotter than).",
+          "Use a superlative (the biggest, the longest).",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Chris,\nBogotá is the biggest city in Colombia. It is bigger than Cali, but Cali is hotter. The Magdalena is the longest river. Would you like to visit Colombia next year?\nBye,\nSofía"
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "What is the biggest city in your country?",
+            "seconds": 12
+          },
+          {
+            "text": "What is the highest mountain or the longest river in your country?",
+            "seconds": 12
+          },
+          {
+            "text": "What is your opinion: is the coast better than the mountains?",
+            "seconds": 12
+          },
+          {
+            "text": "Would you like to visit another country? Which one?",
+            "seconds": 12
+          }
+        ],
+        "tips": [
+          "The biggest city is …",
+          "The longest river is …",
+          "I think the … is better than …",
+          "Yes, I would. I'd like to visit …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "Bogotá is bigger than Cali, but Cali is hotter. The Magdalena is the longest river in Colombia. It is about fifteen hundred kilometres long. Would you like to visit?"
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say the names of the places. Then compare two places: which one is bigger, higher or more beautiful?",
+        "instructions_es": "Mira los dibujos. Di los nombres de los lugares. Después compara dos lugares: ¿cuál es más grande, más alto o más bonito?",
+        "images": [
+          "mountain",
+          "desert",
+          "island",
+          "beach",
+          "bridge",
+          "volcano"
+        ],
+        "scope": "travel",
+        "prompts": [
+          "Which places can you see?",
+          "Compare two places. Which one is more beautiful? Why?"
+        ],
+        "tips": [
+          "I can see …",
+          "The … is bigger / higher than the …",
+          "I think the … is the most beautiful."
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
+        "title": "Part 4 · My country",
+        "instructions": "Talk about your country. Use the pictures and the three points. You have 30 seconds to think.",
+        "instructions_es": "Habla de tu país. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
+        "topic": "My country",
+        "bullets": [
+          "What is the biggest city, the longest river or the highest mountain?",
+          "Compare two places in your country.",
+          "Invite a friend to visit. Ask: Would you like to …?"
+        ],
+        "images": [
+          "map",
+          "passport",
+          "ticket"
+        ],
+        "tips": [
+          "The biggest … is …",
+          "… is bigger / hotter than …",
+          "Would you like to visit …?"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
+        "title": "Part 5 · Planning a holiday",
+        "instructions": "You are planning a holiday with a friend. The examiner is your friend. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Planeas unas vacaciones con un amigo. El examinador es tu amigo. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Planning a holiday. The examiner is your friend.",
+        "turns": [
+          {
+            "say": "I love the beach.",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "So do I. / Me too."
+          },
+          {
+            "say": "I don't like crowded places.",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Neither do I. / I don't either."
+          },
+          {
+            "kind": "ask",
+            "cue": "how far / beach",
+            "expect": "How far is the beach?",
+            "reply": "It's about ten kilometres.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "would you like / hotel",
+            "expect": "Would you like a hotel near the beach?",
+            "reply": "Yes, I would.",
+            "seconds": 12
+          },
+          {
+            "say": "Would you mind booking the hotel?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "No problem. / Of course."
+          }
+        ],
+        "tips": [
+          "So do I. / Neither do I.",
+          "How far is …?",
+          "Would you like …?",
+          "No problem."
+        ]
+      }
+    ]
+  }
+}

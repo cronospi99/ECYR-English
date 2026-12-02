@@ -1,0 +1,1184 @@
+{
+  "id": "a2-cp4",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 4,
+  "units": [
+    7,
+    8
+  ],
+  "covers": [
+    7,
+    8
+  ],
+  "after": 8,
+  "classes": "32–33",
+  "title": "Checkpoint exam 4 · Units 7–8",
+  "intro_es": "Evalúa las unidades 7 y 8: el propósito con to + verbo, for + -ing e in order to, las instrucciones y sugerencias (imperativo, It's a good idea to, Try + -ing) y las cláusulas de tiempo (when, while, until, as soon as, by the time, the day when). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (historia de 35–45 palabras) y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Girl",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dad",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What is this used for, Dad?"
+              },
+              {
+                "s": 1,
+                "text": "It's used to cut paper. Be careful, it's very sharp."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Anna",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Mark",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "When are you going to call me?"
+              },
+              {
+                "s": 1,
+                "text": "As soon as I get home. Maybe at about seven."
+              },
+              {
+                "s": 0,
+                "text": "Okay. But please call before eight. I go out then."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Teacher",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Boy",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What did you do last night?"
+              },
+              {
+                "s": 1,
+                "text": "I did my homework while my brother cooked dinner. After dinner, we watched a film."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Why are you taking that map, Tom?"
+              },
+              {
+                "s": 1,
+                "text": "In order to find the museum. My phone doesn't work here."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Did you enjoy the film?"
+              },
+              {
+                "s": 1,
+                "text": "I don't know. By the time I got there, it was over."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What is the object used for?",
+            "options": [
+              "Opening bottles.",
+              "Cutting paper.",
+              "Cleaning windows."
+            ],
+            "answer": 1,
+            "explain_es": "«It's used to cut paper»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "When will Mark call Anna?",
+            "options": [
+              "At about seven.",
+              "At eight.",
+              "At nine."
+            ],
+            "answer": 0,
+            "explain_es": "«As soon as I get home. Maybe at about seven». Las ocho es cuando ella sale."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What did the boy do while his brother cooked dinner?",
+            "options": [
+              "He watched a film.",
+              "He went out.",
+              "He did his homework."
+            ],
+            "answer": 2,
+            "explain_es": "«I did my homework while my brother cooked dinner»."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "Why does Tom take a map?",
+            "options": [
+              "To buy tickets.",
+              "To find a museum.",
+              "To call a friend."
+            ],
+            "answer": 1,
+            "explain_es": "«In order to find the museum» = para encontrar el museo."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What happened to Eva?",
+            "options": [
+              "She lost her ticket.",
+              "She saw only the end of the film.",
+              "She was too late for the film."
+            ],
+            "answer": 2,
+            "explain_es": "«By the time I got there, it was over» = llegó cuando ya había terminado."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a teacher explaining the rules of the computer room. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un profesor explicando las reglas de la sala de computadores. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "The computer room",
+            "speakers": [
+              {
+                "name": "Mr Silva",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Welcome to the computer room, Ana. I'll explain the rules before you start."
+              },
+              {
+                "s": 1,
+                "text": "Thanks. What time does the room close?"
+              },
+              {
+                "s": 0,
+                "text": "It's open until five o'clock. By the time the last class finishes, it's usually empty."
+              },
+              {
+                "s": 1,
+                "text": "Okay. How do I turn on a computer?"
+              },
+              {
+                "s": 0,
+                "text": "Press the green button. Then wait until the screen turns blue."
+              },
+              {
+                "s": 1,
+                "text": "And where do I save my work?"
+              },
+              {
+                "s": 0,
+                "text": "In the folder called Class. Please don't use the folder called Teachers. Make sure you save often."
+              },
+              {
+                "s": 1,
+                "text": "Can I print my homework?"
+              },
+              {
+                "s": 0,
+                "text": "Yes. It costs ten cents a page. If you have a problem, call extension twenty-four."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "The room is open until ___ o'clock.",
+            "answer": "5",
+            "accept": [
+              "five",
+              "5:00",
+              "5.00"
+            ],
+            "explain_es": "«It's open until five o'clock»."
+          },
+          {
+            "type": "gap",
+            "q": "Press the ___ button to turn on the computer.",
+            "answer": "green",
+            "accept": [
+              "Green"
+            ],
+            "explain_es": "«Press the green button». Azul es el color de la pantalla."
+          },
+          {
+            "type": "gap",
+            "q": "Save your work in the folder called ___.",
+            "answer": "Class",
+            "accept": [
+              "class"
+            ],
+            "explain_es": "«In the folder called Class»."
+          },
+          {
+            "type": "gap",
+            "q": "Printing costs ___ cents a page.",
+            "answer": "10",
+            "accept": [
+              "ten"
+            ],
+            "explain_es": "«It costs ten cents a page»."
+          },
+          {
+            "type": "gap",
+            "q": "For help, call extension ___.",
+            "answer": "24",
+            "accept": [
+              "twenty-four",
+              "twenty four"
+            ],
+            "explain_es": "«Call extension twenty-four»."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · A turning point",
+        "instructions": "You will hear a radio interview with a man called Diego. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás una entrevista de radio con un hombre llamado Diego. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "Radio interview",
+            "speakers": [
+              {
+                "name": "Presenter",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Diego",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Welcome, Diego. Today we're talking about turning points. What was yours?"
+              },
+              {
+                "s": 1,
+                "text": "It was a Tuesday afternoon, the day when I lost my job."
+              },
+              {
+                "s": 0,
+                "text": "Oh no. What did you do?"
+              },
+              {
+                "s": 1,
+                "text": "At first I was very sad. I stayed at home until my sister called me. She said, why don't you try something new?"
+              },
+              {
+                "s": 0,
+                "text": "And did you?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. While I looked for a new job, I took a photography course. By the time the course finished, I knew I loved it."
+              },
+              {
+                "s": 0,
+                "text": "And now?"
+              },
+              {
+                "s": 1,
+                "text": "Eventually I started my own small business. As soon as I get a new camera, I'll take photos of weddings full time."
+              },
+              {
+                "s": 0,
+                "text": "That's great. What advice do you have for our listeners?"
+              },
+              {
+                "s": 1,
+                "text": "Don't wait until things are perfect. And try to learn something new every day."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What happened on the Tuesday afternoon?",
+            "options": [
+              "He started a course.",
+              "He lost his job.",
+              "He bought a camera."
+            ],
+            "answer": 1,
+            "explain_es": "«The day when I lost my job»."
+          },
+          {
+            "type": "mc",
+            "q": "Who gave Diego the idea to try something new?",
+            "options": [
+              "His sister.",
+              "His boss.",
+              "The presenter."
+            ],
+            "answer": 0,
+            "explain_es": "Su hermana: «why don't you try something new?»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Diego do while he looked for a job?",
+            "options": [
+              "He sold his camera.",
+              "He moved to another city.",
+              "He took a photography course."
+            ],
+            "answer": 2,
+            "explain_es": "«While I looked for a new job, I took a photography course»."
+          },
+          {
+            "type": "tf",
+            "q": "Diego already works as a photographer full time.",
+            "answer": "F",
+            "explain_es": "Falso. Trabajará a tiempo completo «as soon as I get a new camera»."
+          },
+          {
+            "type": "tf",
+            "q": "Diego says people should not wait until things are perfect.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Don't wait until things are perfect»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SWIMMING POOL: Children must be with an adult. Please take a shower before you get in the water.",
+              "style": "sign"
+            },
+            "q": "What must you do before you swim?",
+            "options": [
+              "Take a shower.",
+              "Pay at the desk.",
+              "Find an adult."
+            ],
+            "answer": 0,
+            "explain_es": "«Take a shower before you get in the water»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Jo, I'll be late. I'm going to wait until the rain stops, so please start dinner without me. I'll call you as soon as I leave. Mark",
+              "style": "message"
+            },
+            "q": "What does Mark ask Jo to do?",
+            "options": [
+              "Wait for him.",
+              "Start dinner without him.",
+              "Call him now."
+            ],
+            "answer": 1,
+            "explain_es": "«Please start dinner without me»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "WARNING: This tool is only used for cutting wood. Wear gloves and make sure the area is clean.",
+              "style": "sign"
+            },
+            "q": "What is the tool used for?",
+            "options": [
+              "Cleaning floors.",
+              "Painting wood.",
+              "Cutting wood."
+            ],
+            "answer": 2,
+            "explain_es": "«Used for cutting wood»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Keep this device away from water. It's a good idea to turn it off when you aren't using it.",
+              "style": "label"
+            },
+            "q": "What is a good idea?",
+            "options": [
+              "Turn it off when you aren't using it.",
+              "Wash it in water.",
+              "Leave it on all day."
+            ],
+            "answer": 0,
+            "explain_es": "«It's a good idea to turn it off»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Dear parents, the school trip is on Friday. Children must arrive before 8 a.m. The bus leaves at 8:15 and doesn't wait for anyone.",
+              "style": "message"
+            },
+            "q": "When must children arrive?",
+            "options": [
+              "After 8:15.",
+              "At 8:15.",
+              "Before 8 a.m."
+            ],
+            "answer": 2,
+            "explain_es": "«Must arrive before 8 a.m.»; el autobús sale a las 8:15."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word or words for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra o palabras correctas para cada espacio.",
+        "text": {
+          "title": "A message from Lola",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Carla,",
+            "Last Saturday I went to the market (1) ___ buy fruit. I went early (2) ___ I didn't want to wait in a long line. (3) ___ I left the market, I met my old teacher at the door! We talked (4) ___ the people started to go home.",
+            "By the (5) ___ I got home, it was one o'clock. I'll call you (6) ___ I find the photos, and I'll send them to you.",
+            "Bye,",
+            "Lola"
+          ],
+          "glossary": [
+            [
+              "market",
+              "mercado"
+            ],
+            [
+              "line",
+              "fila"
+            ],
+            [
+              "photos",
+              "fotos"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "for",
+              "to",
+              "at"
+            ],
+            "answer": 1,
+            "explain_es": "Propósito: to + verbo base (to buy)."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "so",
+              "but",
+              "because"
+            ],
+            "answer": 2,
+            "explain_es": "Da la razón de ir temprano: because."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "Meanwhile",
+              "Until",
+              "When"
+            ],
+            "answer": 2,
+            "explain_es": "Cláusula de tiempo: When I left the market, … (dos verbos en la misma oración)."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "until",
+              "since",
+              "because"
+            ],
+            "answer": 0,
+            "explain_es": "Until = hasta que: hablaron hasta que la gente se fue."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "moment",
+              "time",
+              "period"
+            ],
+            "answer": 1,
+            "explain_es": "Expresión fija: by the time + cláusula."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "as soon as",
+              "until",
+              "while"
+            ],
+            "answer": 0,
+            "explain_es": "As soon as = en cuanto; el verbo va en presente (find)."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · The day my life changed",
+        "instructions": "Read Ben's blog. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el blog de Ben. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "The day when my life changed",
+          "genre": "blog",
+          "paragraphs": [
+            "My turning point was the day when I started university. Before that, I lived in a small town and I never travelled alone.",
+            "When I arrived in the big city, everything was new. I didn't know anybody, and I was nervous. During my first classes, I sat alone. Then a student called Ana asked me, why don't you sit here? We became friends.",
+            "In the first year I studied hard, but I also found time to play basketball. While I was in the team, I met many people and I realised I could do new things.",
+            "Eventually I graduated and got a job in a bank. Now, as soon as I finish work, I go to the gym. I'm saving money, and when I have enough, I'm going to visit Ana. She lives in Canada now, and I miss her.",
+            "My advice? Don't wait until you feel ready. Try new things!"
+          ],
+          "glossary": [
+            [
+              "university",
+              "universidad"
+            ],
+            [
+              "basketball",
+              "baloncesto"
+            ],
+            [
+              "bank",
+              "banco"
+            ],
+            [
+              "save money",
+              "ahorrar dinero"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "When was Ben's turning point?",
+            "options": [
+              "The day he graduated.",
+              "The day he started university.",
+              "The day he got a job."
+            ],
+            "answer": 1,
+            "explain_es": "«My turning point was the day when I started university»."
+          },
+          {
+            "type": "tf",
+            "q": "Ben knew many people when he arrived in the city.",
+            "answer": "F",
+            "explain_es": "Falso. «I didn't know anybody»."
+          },
+          {
+            "type": "mc",
+            "q": "Who invited Ben to sit with her?",
+            "options": [
+              "A basketball player.",
+              "His teacher.",
+              "A student called Ana."
+            ],
+            "answer": 2,
+            "explain_es": "«A student called Ana asked me, why don't you sit here?»."
+          },
+          {
+            "type": "mc",
+            "q": "What does Ben do as soon as he finishes work?",
+            "options": [
+              "He goes to the gym.",
+              "He visits Ana.",
+              "He plays basketball."
+            ],
+            "answer": 0,
+            "explain_es": "«As soon as I finish work, I go to the gym»."
+          },
+          {
+            "type": "tf",
+            "q": "Ben is going to visit Ana when he has enough money.",
+            "answer": "T",
+            "explain_es": "Verdadero. «When I have enough, I'm going to visit Ana»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 7 and 8.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 7 y 8.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "A knife is a tool ___ cutting food.",
+            "options": [
+              "to",
+              "for",
+              "in order to",
+              "by"
+            ],
+            "answer": 1,
+            "explain_es": "For + -ing indica la función de un objeto."
+          },
+          {
+            "type": "mc",
+            "q": "I took an umbrella ___ stay dry.",
+            "options": [
+              "for",
+              "in order",
+              "to",
+              "so"
+            ],
+            "answer": 2,
+            "explain_es": "Propósito: to + verbo base."
+          },
+          {
+            "type": "mc",
+            "q": "It's a good idea ___ back up your files.",
+            "options": [
+              "to",
+              "for",
+              "that",
+              "of"
+            ],
+            "answer": 0,
+            "explain_es": "It's a good idea + to + verbo base."
+          },
+          {
+            "type": "mc",
+            "q": "The file doesn't open? ___ restarting the computer.",
+            "options": [
+              "To try",
+              "Trying",
+              "Tries",
+              "Try"
+            ],
+            "answer": 3,
+            "explain_es": "Imperativo para una sugerencia: Try + -ing."
+          },
+          {
+            "type": "mc",
+            "q": "I'll call you as soon as I ___ home.",
+            "options": [
+              "will get",
+              "get",
+              "got",
+              "am going to get"
+            ],
+            "answer": 1,
+            "explain_es": "En cláusulas de tiempo no se usa will: presente simple."
+          },
+          {
+            "type": "mc",
+            "q": "Wait here ___ I come back.",
+            "options": [
+              "when",
+              "while",
+              "until",
+              "after"
+            ],
+            "answer": 2,
+            "explain_es": "Until = hasta que."
+          },
+          {
+            "type": "gap",
+            "q": "The knife is used ___ cut bread.",
+            "answer": "to",
+            "explain_es": "Be used to + verbo base indica propósito."
+          },
+          {
+            "type": "gap",
+            "q": "I'll tell you the news as ___ as I know it.",
+            "answer": "soon",
+            "explain_es": "As soon as = en cuanto."
+          },
+          {
+            "type": "gap",
+            "q": "By the ___ we arrived, the film was over.",
+            "answer": "time",
+            "explain_es": "By the time = cuando… ya."
+          },
+          {
+            "type": "gap",
+            "q": "I remember the day ___ I lost my phone.",
+            "answer": "when",
+            "accept": [
+              "that"
+            ],
+            "explain_es": "Cláusula relativa de tiempo: the day when…"
+          },
+          {
+            "type": "error",
+            "q": "I'll call you when I will arrive.",
+            "answer": "I'll call you when I arrive.",
+            "accept": [
+              "I'll call you when I arrive"
+            ],
+            "explain_es": "Después de when no usamos will; presente simple."
+          },
+          {
+            "type": "error",
+            "q": "I called him for ask about the homework.",
+            "answer": "I called him to ask about the homework.",
+            "accept": [
+              "I called him to ask about the homework"
+            ],
+            "explain_es": "Propósito con verbo: to + verbo base, no for."
+          },
+          {
+            "type": "order",
+            "q": "as / I'll / soon / email / as / can / you / I",
+            "answer": "I'll email you as soon as I can.",
+            "accept": [
+              "I'll email you as soon as I can",
+              "As soon as I can, I'll email you",
+              "As soon as I can I'll email you"
+            ],
+            "explain_es": "As soon as + sujeto + verbo en presente."
+          },
+          {
+            "type": "transform",
+            "q": "Make a suggestion with \"It's a good idea\": Back up your files.",
+            "answer": "It's a good idea to back up your files.",
+            "accept": [
+              "It's a good idea to back up your files",
+              "It is a good idea to back up your files"
+            ],
+            "explain_es": "It's a good idea + to + verbo base."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "scissors",
+            "q": "Scissors are a ___ for cutting paper.",
+            "options": [
+              "moment",
+              "period",
+              "tool",
+              "purpose"
+            ],
+            "answer": 2,
+            "explain_es": "Tool = herramienta."
+          },
+          {
+            "type": "gap",
+            "image": "clock",
+            "q": "Wait a m_____. I'm not ready.",
+            "answer": "moment",
+            "explain_es": "Wait a moment = espera un momento."
+          },
+          {
+            "type": "gap",
+            "image": "school",
+            "q": "I'm going to g________ from school next year.",
+            "answer": "graduate",
+            "explain_es": "Graduate = graduarse."
+          },
+          {
+            "type": "mc",
+            "q": "What is the ___ of this button? What does it do?",
+            "options": [
+              "period",
+              "purpose",
+              "moment",
+              "trend"
+            ],
+            "answer": 1,
+            "explain_es": "Purpose = propósito, finalidad."
+          },
+          {
+            "type": "mc",
+            "q": "Read the ___ before you use the machine.",
+            "options": [
+              "memories",
+              "instructions",
+              "amounts",
+              "containers"
+            ],
+            "answer": 1,
+            "explain_es": "Instructions = instrucciones."
+          },
+          {
+            "type": "mc",
+            "q": "Please ___ you switch off the stove before you leave.",
+            "options": [
+              "avoid",
+              "realise",
+              "graduate",
+              "make sure"
+            ],
+            "answer": 3,
+            "explain_es": "Make sure = asegurarse de que."
+          },
+          {
+            "type": "mc",
+            "q": "That old torch really came in ___ during the power cut.",
+            "options": [
+              "handy",
+              "hand",
+              "handed",
+              "hands"
+            ],
+            "answer": 0,
+            "explain_es": "Come in handy = resultar útil."
+          },
+          {
+            "type": "gap",
+            "q": "Try to a_____ eating too much sugar.",
+            "answer": "avoid",
+            "explain_es": "Avoid + -ing = evitar."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT about time?",
+            "options": [
+              "moment",
+              "period",
+              "meanwhile",
+              "device"
+            ],
+            "answer": 3,
+            "explain_es": "Device = aparato; las otras palabras son de tiempo."
+          },
+          {
+            "type": "gap",
+            "q": "This is the turning ___ of my life: the day I moved here.",
+            "answer": "point",
+            "explain_es": "Turning point = punto de inflexión."
+          },
+          {
+            "type": "gap",
+            "q": "He didn't know the answer, but e__________ he found it.",
+            "answer": "eventually",
+            "explain_es": "Eventually = finalmente, con el tiempo."
+          },
+          {
+            "type": "mc",
+            "q": "The film was not ___ the money.",
+            "options": [
+              "worth",
+              "value",
+              "cost",
+              "worthy"
+            ],
+            "answer": 0,
+            "explain_es": "Worth + sustantivo = que vale la pena."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Write a short story about a day when something surprising happened. Say: 1) where you went and why (to + verb); 2) what happened as soon as you arrived; 3) what you did meanwhile, and how the story ended.",
+        "prompt_es": "Escribe una historia corta sobre un día en que pasó algo sorprendente. Di: 1) adónde fuiste y por qué (to + verbo); 2) qué pasó en cuanto llegaste; 3) qué hiciste mientras tanto y cómo terminó la historia.",
+        "genre_es": "Historia corta",
+        "contentPoints": [
+          "where you went and why (to + verb)",
+          "what happened as soon as you arrived",
+          "what you did meanwhile and how it ended"
+        ],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use the simple past for the story.",
+          "Use a purpose with to + verb.",
+          "Use as soon as, while, until, when or by the time.",
+          "Use meanwhile, eventually or finally to order the events."
+        ],
+        "model": "Last Friday I went to the station to take a train. As soon as I arrived, I realised I didn't have my ticket. Meanwhile, I called my mother. She brought it, and I waited until the next train came."
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 90,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "What do you use your phone for?",
+            "seconds": 15
+          },
+          {
+            "text": "What do you do as soon as you get home?",
+            "seconds": 15
+          },
+          {
+            "text": "What do you do while you have breakfast?",
+            "seconds": 15
+          },
+          {
+            "text": "What are you going to do when this exam finishes?",
+            "seconds": 15
+          },
+          {
+            "text": "Tell me about a day when something special happened to you.",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "I use it to … / I use it for …-ing.",
+          "As soon as I get home, I …",
+          "The day when …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "I use my phone to listen to music and to learn English. As soon as I wake up, I check the weather. While I eat breakfast, I read the news. It's a good idea to turn it off before you sleep. I'll call you when I get home, and we can talk until dinner."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say what each thing is used for. Then answer the questions.",
+        "instructions_es": "Mira los dibujos. Di para qué se usa cada cosa. Después responde las preguntas.",
+        "images": [
+          "computer",
+          "telephone"
+        ],
+        "scope": "house",
+        "prompts": [
+          "What are these things used for?",
+          "Which one do you use more? Why?"
+        ],
+        "tips": [
+          "It's used to … / It's used for …-ing.",
+          "I use it to …",
+          "It's a good idea to …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
+        "title": "Part 4 · A useful object",
+        "instructions": "Talk about a useful object. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de un objeto útil. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "A useful object",
+        "bullets": [
+          "What is it and what is it used for?",
+          "When did you get it and how often do you use it?",
+          "Why is it a good idea to have one? Give a suggestion on how to use it."
+        ],
+        "images": [
+          "key",
+          "scissors",
+          "camera"
+        ],
+        "tips": [
+          "It's used to … / It's used for …-ing.",
+          "I got it when … / I use it every …",
+          "It's a good idea to … / Try …-ing."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
+        "title": "Part 5 · Tech support",
+        "instructions": "You call a shop because your new device has a problem. The assistant asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Llamas a una tienda porque tu nuevo aparato tiene un problema. El asistente te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Tech support by phone. The examiner is the assistant.",
+        "turns": [
+          {
+            "say": "Hello, Tech Help. What's the problem?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "My … doesn't work. / I can't …"
+          },
+          {
+            "kind": "ask",
+            "cue": "what / this button / used for",
+            "expect": "What is this button used for?",
+            "reply": "It's used to turn the volume up.",
+            "seconds": 15
+          },
+          {
+            "say": "Try turning it off and on again. What happens?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "It works now. / Nothing happens."
+          },
+          {
+            "kind": "ask",
+            "cue": "when / shop / open",
+            "expect": "When does the shop open?",
+            "reply": "It opens at nine in the morning.",
+            "seconds": 15
+          },
+          {
+            "say": "I'll send you the instructions as soon as we finish. Is that okay?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "Yes, thank you. / Yes, please send them to …"
+          }
+        ],
+        "tips": [
+          "What is this … used for?",
+          "When does … open?",
+          "Thank you for your help."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1176 @@
+{
+  "id": "a2-cp5",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 5,
+  "units": [
+    9,
+    10
+  ],
+  "covers": [
+    9,
+    10
+  ],
+  "after": 10,
+  "classes": "41–42",
+  "title": "Checkpoint exam 5 · Units 9–10",
+  "intro_es": "Evalúa las unidades 9 y 10: el contraste pasado–presente–futuro (used to, nowadays, going to), el primer condicional con if, unless, as long as y in case, los gerundios después de like, enjoy, can't stand y prefer, las respuestas cortas (so do I, neither do I) y las razones con because, because of y so. Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, un correo corto y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Did your town change a lot, Sam?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, it did. It used to be quiet. Nowadays there are cars and shops everywhere."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Are you taking an umbrella, Eva? It's sunny."
+              },
+              {
+                "s": 1,
+                "text": "Yes, in case it rains later. The weather here changes very fast."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Do you like cooking, Luis?"
+              },
+              {
+                "s": 1,
+                "text": "I don't mind it, but I can't stand washing the dishes afterwards."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "I really enjoy hiking on Sundays."
+              },
+              {
+                "s": 1,
+                "text": "So do I. I prefer walking in the mountains to walking on the beach, though."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Paul",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Can I borrow your laptop tonight, Rosa?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, as long as you bring it back before eight. I need it tomorrow morning."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What was Sam's town like in the past?",
+            "options": [
+              "Busy.",
+              "Quiet.",
+              "Dirty."
+            ],
+            "answer": 1,
+            "explain_es": "Sam dice «It used to be quiet»; ahora (nowadays) hay autos y tiendas."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "Why is Eva taking an umbrella?",
+            "options": [
+              "It might rain later.",
+              "It is raining now.",
+              "Tom asked her to."
+            ],
+            "answer": 0,
+            "explain_es": "«In case it rains later» = por si llueve más tarde; ahora hace sol."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "What can't Luis stand?",
+            "options": [
+              "Cooking.",
+              "Eating out.",
+              "Washing the dishes."
+            ],
+            "answer": 2,
+            "explain_es": "«I can't stand washing the dishes». Cocinar no le molesta (don't mind)."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What does Dan prefer?",
+            "options": [
+              "Walking on the beach.",
+              "Walking in the mountains.",
+              "Walking in the city."
+            ],
+            "answer": 1,
+            "explain_es": "«I prefer walking in the mountains to walking on the beach»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What must Paul do?",
+            "options": [
+              "Return the laptop before eight.",
+              "Buy a new laptop.",
+              "Come back tomorrow morning."
+            ],
+            "answer": 0,
+            "explain_es": "«As long as you bring it back before eight» = con la condición de devolverlo antes de las ocho."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a reporter talking to Mr Ortiz about his neighbourhood. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a un reportero hablando con el señor Ortiz sobre su barrio. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "A neighbourhood survey",
+            "speakers": [
+              {
+                "name": "Reporter",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Mr Ortiz",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Good morning, Mr Ortiz. I'm doing a survey about this neighbourhood. How long have you lived here?"
+              },
+              {
+                "s": 1,
+                "text": "For twenty years. It used to be very quiet."
+              },
+              {
+                "s": 0,
+                "text": "What has changed?"
+              },
+              {
+                "s": 1,
+                "text": "Now there's a big shopping centre. It opened in twenty nineteen."
+              },
+              {
+                "s": 0,
+                "text": "Do you like it?"
+              },
+              {
+                "s": 1,
+                "text": "Mostly, yes. But it's too noisy on Saturdays. If it gets worse, I'll move to the country."
+              },
+              {
+                "s": 0,
+                "text": "And what do you do on Sundays?"
+              },
+              {
+                "s": 1,
+                "text": "I enjoy riding my bicycle in the park. I don't mind the cold, as long as it isn't raining."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "Years in the neighbourhood: ___",
+            "answer": "20",
+            "accept": [
+              "twenty",
+              "20 years",
+              "twenty years"
+            ],
+            "explain_es": "«For twenty years»."
+          },
+          {
+            "type": "gap",
+            "q": "The neighbourhood used to be very ___.",
+            "answer": "quiet",
+            "explain_es": "«It used to be very quiet»."
+          },
+          {
+            "type": "gap",
+            "q": "The shopping centre opened in: ___",
+            "answer": "2019",
+            "accept": [
+              "twenty nineteen",
+              "two thousand nineteen",
+              "two thousand and nineteen"
+            ],
+            "explain_es": "«It opened in twenty nineteen» = 2019."
+          },
+          {
+            "type": "gap",
+            "q": "The problem on Saturdays: it is too ___.",
+            "answer": "noisy",
+            "explain_es": "«It's too noisy on Saturdays»."
+          },
+          {
+            "type": "gap",
+            "q": "On Sundays he enjoys riding his ___ in the park.",
+            "answer": "bicycle",
+            "accept": [
+              "bike"
+            ],
+            "explain_es": "«I enjoy riding my bicycle in the park»."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · Listen to Laura and Pedro",
+        "instructions": "You will hear two friends talking about Pedro's new life. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando de la nueva vida de Pedro. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "Pedro's new city",
+            "speakers": [
+              {
+                "name": "Laura",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Pedro",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Hi, Pedro! I heard you moved to Medellín. How is it?"
+              },
+              {
+                "s": 1,
+                "text": "Great, thanks. Life is very different now. In Cali I used to spend two hours in traffic every day."
+              },
+              {
+                "s": 0,
+                "text": "Two hours? That's terrible."
+              },
+              {
+                "s": 1,
+                "text": "I know. Now I work from home, so I save a lot of time. Nowadays I go running every morning. I can't stand gyms, so I run in the park."
+              },
+              {
+                "s": 0,
+                "text": "Do you miss anything about Cali?"
+              },
+              {
+                "s": 1,
+                "text": "My friends, mostly. If I have a free weekend next month, I'll visit them. And you? Are you going to move too?"
+              },
+              {
+                "s": 0,
+                "text": "Maybe. I'll stay here unless I find a better job. I prefer working with a team to working alone, so I don't want to work from home."
+              },
+              {
+                "s": 1,
+                "text": "That's fair. Honestly, I'm a bit bored of my own kitchen sometimes!"
+              },
+              {
+                "s": 0,
+                "text": "Then come to the office with me one day. You can use my desk, as long as you bring the coffee."
+              },
+              {
+                "s": 1,
+                "text": "Deal!"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "How long did Pedro spend in traffic every day in Cali?",
+            "options": [
+              "One hour.",
+              "Two hours.",
+              "Three hours."
+            ],
+            "answer": 1,
+            "explain_es": "«I used to spend two hours in traffic every day»."
+          },
+          {
+            "type": "tf",
+            "q": "Pedro likes going to the gym.",
+            "answer": "F",
+            "explain_es": "Falso. «I can't stand gyms, so I run in the park»."
+          },
+          {
+            "type": "mc",
+            "q": "What will Pedro do if he has a free weekend next month?",
+            "options": [
+              "Visit his friends in Cali.",
+              "Look for a new job.",
+              "Run in the park."
+            ],
+            "answer": 0,
+            "explain_es": "«If I have a free weekend next month, I'll visit them» (sus amigos de Cali)."
+          },
+          {
+            "type": "tf",
+            "q": "Pedro works from home now.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Now I work from home»."
+          },
+          {
+            "type": "mc",
+            "q": "What must Pedro bring to use Laura's desk?",
+            "options": [
+              "His laptop.",
+              "Some lunch.",
+              "The coffee."
+            ],
+            "answer": 2,
+            "explain_es": "«You can use my desk, as long as you bring the coffee»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "POOL: You can swim here as long as you take a shower first.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "Showers are closed.",
+              "You can't swim today.",
+              "You must shower before you swim."
+            ],
+            "answer": 2,
+            "explain_es": "«As long as» = con la condición de; la condición es ducharse antes."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Ana, take a coat in case it gets cold tonight. We'll be outside until ten. Pablo",
+              "style": "message"
+            },
+            "q": "Why should Ana take a coat?",
+            "options": [
+              "It is very cold now.",
+              "It may get cold later.",
+              "Pablo has no coat."
+            ],
+            "answer": 1,
+            "explain_es": "«In case it gets cold tonight» = por si hace frío esta noche."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "LIBRARY: Unless you have a card, you can't borrow books. Cards are free at the desk.",
+              "style": "sign"
+            },
+            "q": "What do you need to borrow books?",
+            "options": [
+              "A library card.",
+              "Some money.",
+              "A friend."
+            ],
+            "answer": 0,
+            "explain_es": "«Unless you have a card» = si no tienes tarjeta; sin ella no puedes llevar libros."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Dad, I enjoy my new school, but I'm fed up with the bus. It takes an hour! See you at six. Marta",
+              "style": "message"
+            },
+            "q": "What is Marta's problem?",
+            "options": [
+              "She can't see her dad.",
+              "She doesn't like her school.",
+              "She is tired of the long bus trip."
+            ],
+            "answer": 2,
+            "explain_es": "«Fed up with the bus. It takes an hour» = harta del bus; la escuela sí le gusta."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CAFÉ: Because of the heavy rain, the garden is closed today. Please sit inside.",
+              "style": "sign"
+            },
+            "q": "Why is the garden closed?",
+            "options": [
+              "Because of a party.",
+              "Because of the weather.",
+              "Because of cleaning."
+            ],
+            "answer": 1,
+            "explain_es": "«Because of the heavy rain» = por la lluvia fuerte, es decir, por el clima."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "An email from Marcos",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Julia,",
+            "Thanks for your email! My city has changed a lot. It (1) ___ be a small town, but nowadays it (2) ___ full of tourists. I really enjoy (3) ___ to the new cafés, but I can't stand the noise (4) ___ the traffic. (5) ___ the council builds more bus lanes, the traffic will stay terrible. Next year I'm going to move to the countryside, (6) ___ I prefer quiet places.",
+            "Write soon!",
+            "Marcos"
+          ],
+          "glossary": [
+            [
+              "tourists",
+              "turistas"
+            ],
+            [
+              "council",
+              "alcaldía / concejo"
+            ],
+            [
+              "bus lanes",
+              "carriles para buses"
+            ],
+            [
+              "countryside",
+              "campo"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "use to",
+              "was used to",
+              "used to"
+            ],
+            "answer": 2,
+            "explain_es": "Estado pasado que ya no es cierto: used to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "was",
+              "is",
+              "will be"
+            ],
+            "answer": 1,
+            "explain_es": "Nowadays pide el presente: it is full of tourists."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "to go",
+              "go",
+              "going"
+            ],
+            "answer": 2,
+            "explain_es": "Después de enjoy el verbo va en -ing."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "because of",
+              "because",
+              "so"
+            ],
+            "answer": 0,
+            "explain_es": "Because of + sustantivo (the traffic)."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "If",
+              "Unless",
+              "Because of"
+            ],
+            "answer": 1,
+            "explain_es": "Unless = if not: si no construyen carriles, el tráfico seguirá mal."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "because",
+              "because of",
+              "so"
+            ],
+            "answer": 0,
+            "explain_es": "Because + cláusula (I prefer quiet places) da la razón."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · My street, then and now",
+        "instructions": "Read the blog post. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee la entrada del blog. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "My street, then and now",
+          "genre": "blog",
+          "paragraphs": [
+            "I live on Calle Real in Pasto. Twenty years ago, this street used to be very quiet. There were only a few houses, and children used to ride their bikes in the road. Nowadays it is busy, and there are shops, a bank and two cafés.",
+            "Some changes are good. I enjoy having a bakery near my house, and I don't mind the new buses because they are cheap. But I can't stand the noise at night. Many people complain about it, and my neighbours are fed up with it too.",
+            "Next year, the city is going to build a small park at the end of the street. If the weather is good, we will have a street party to open it. We need volunteers, so please tell your friends. Unless more people help, the party won't happen!",
+            "I think the street will get quieter because of the park. I hope so!"
+          ],
+          "glossary": [
+            [
+              "complain",
+              "quejarse"
+            ],
+            [
+              "volunteers",
+              "voluntarios"
+            ],
+            [
+              "road",
+              "calle, vía"
+            ],
+            [
+              "fed up with",
+              "harto de"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What did children use to do on the street?",
+            "options": [
+              "Play football.",
+              "Ride their bikes.",
+              "Sell bread."
+            ],
+            "answer": 1,
+            "explain_es": "«Children used to ride their bikes in the road»."
+          },
+          {
+            "type": "tf",
+            "q": "Today the street is quiet.",
+            "answer": "F",
+            "explain_es": "Falso. «Nowadays it is busy»."
+          },
+          {
+            "type": "mc",
+            "q": "Why does the writer like the new buses?",
+            "options": [
+              "They are fast.",
+              "They are quiet.",
+              "They are cheap."
+            ],
+            "answer": 2,
+            "explain_es": "«I don't mind the new buses because they are cheap»."
+          },
+          {
+            "type": "tf",
+            "q": "The city is going to build a park next year.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Next year, the city is going to build a small park»."
+          },
+          {
+            "type": "mc",
+            "q": "What will happen unless more people help?",
+            "options": [
+              "The party won't happen.",
+              "The park will close.",
+              "The buses will stop."
+            ],
+            "answer": 0,
+            "explain_es": "«Unless more people help, the party won't happen»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 9 and 10.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 9 y 10.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "When I was a child, we ___ in a small flat.",
+            "options": [
+              "use to live",
+              "are used to live",
+              "used to live",
+              "used living"
+            ],
+            "answer": 2,
+            "explain_es": "Un estado pasado que ya cambió: used to + verbo base."
+          },
+          {
+            "type": "mc",
+            "q": "If you ___ the bus, you'll be late for school.",
+            "options": [
+              "will miss",
+              "would miss",
+              "missed",
+              "miss"
+            ],
+            "answer": 3,
+            "explain_es": "Primer condicional: if + presente simple, will en la otra cláusula."
+          },
+          {
+            "type": "mc",
+            "q": "We'll cancel the picnic ___ the weather gets better.",
+            "options": [
+              "if",
+              "because",
+              "so",
+              "unless"
+            ],
+            "answer": 3,
+            "explain_es": "Unless = if not: cancelamos si el clima no mejora."
+          },
+          {
+            "type": "mc",
+            "q": "I can't stand ___ in long queues.",
+            "options": [
+              "to wait",
+              "waiting",
+              "wait",
+              "waited"
+            ],
+            "answer": 1,
+            "explain_es": "Después de can't stand usamos el gerundio (-ing)."
+          },
+          {
+            "type": "mc",
+            "q": "“I love pizza.” — “___ do I.”",
+            "options": [
+              "So",
+              "Neither",
+              "Too",
+              "Also"
+            ],
+            "answer": 0,
+            "explain_es": "Para estar de acuerdo con una frase afirmativa: So + auxiliar + sujeto."
+          },
+          {
+            "type": "mc",
+            "q": "We didn't go out ___ the heavy rain.",
+            "options": [
+              "because",
+              "because of",
+              "although",
+              "so"
+            ],
+            "answer": 1,
+            "explain_es": "Because of + sustantivo (the heavy rain); because va con una cláusula."
+          },
+          {
+            "type": "gap",
+            "q": "She didn't ___ to like coffee, but now she drinks it every day.",
+            "answer": "use",
+            "explain_es": "Después de didn't, used to pierde la -d: didn't use to."
+          },
+          {
+            "type": "gap",
+            "q": "Take a coat ___ case it gets cold.",
+            "answer": "in",
+            "explain_es": "In case = por si acaso."
+          },
+          {
+            "type": "gap",
+            "q": "“I don't like getting up early.” — “Neither ___ I.”",
+            "answer": "do",
+            "explain_es": "La frase usa el auxiliar do, así que la respuesta repite do."
+          },
+          {
+            "type": "gap",
+            "q": "She was late ___ of the traffic jam.",
+            "answer": "because",
+            "explain_es": "Because of + sustantivo."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “If it will rain tomorrow, we'll stay at home.”",
+            "answer": "If it rains tomorrow, we'll stay at home.",
+            "accept": [
+              "If it rains tomorrow, we will stay at home.",
+              "If it rains tomorrow, we'll stay at home",
+              "If it rains tomorrow, we will stay at home"
+            ],
+            "explain_es": "Después de if no se usa will: if it rains."
+          },
+          {
+            "type": "order",
+            "q": "Put the words in order: enjoy / I / to / music / listening / really",
+            "answer": "I really enjoy listening to music.",
+            "accept": [
+              "I really enjoy listening to music"
+            ],
+            "explain_es": "Sujeto + adverbio + enjoy + gerundio: I really enjoy listening to music."
+          },
+          {
+            "type": "transform",
+            "q": "Write the sentence with “unless”: I'll go out if it doesn't rain. → I'll go out ...",
+            "answer": "I'll go out unless it rains.",
+            "accept": [
+              "I will go out unless it rains.",
+              "I'll go out unless it rains",
+              "I will go out unless it rains"
+            ],
+            "explain_es": "Unless = if not, así que el verbo siguiente va en afirmativo: unless it rains."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “I stayed home because of I was ill.”",
+            "answer": "I stayed home because I was ill.",
+            "accept": [
+              "I stayed home because I was ill"
+            ],
+            "explain_es": "Because of lleva un sustantivo; con una cláusula (I was ill) usamos because."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "umbrella",
+            "q": "Take an umbrella ___ it rains.",
+            "options": [
+              "unless",
+              "because of",
+              "in case",
+              "as long as"
+            ],
+            "answer": 2,
+            "explain_es": "In case = por si acaso; es una precaución antes de que llueva."
+          },
+          {
+            "type": "mc",
+            "image": "camera",
+            "q": "My brother is really ___ photography. He takes photos every day.",
+            "options": [
+              "on",
+              "at",
+              "for",
+              "into"
+            ],
+            "answer": 3,
+            "explain_es": "Be into = estar muy interesado en algo (informal)."
+          },
+          {
+            "type": "gap",
+            "image": "coffee",
+            "q": "I prefer coffee ___ tea.",
+            "answer": "to",
+            "explain_es": "Prefer A to B = preferir A a B."
+          },
+          {
+            "type": "mc",
+            "q": "More people work from home now. It's a growing ___ in many cities.",
+            "options": [
+              "reason",
+              "trend",
+              "consequence",
+              "moment"
+            ],
+            "answer": 1,
+            "explain_es": "Trend = tendencia, una dirección general de cambio."
+          },
+          {
+            "type": "mc",
+            "q": "I think my English will ___ if I practise every day.",
+            "options": [
+              "expect",
+              "enjoy",
+              "improve",
+              "prefer"
+            ],
+            "answer": 2,
+            "explain_es": "Improve = mejorar."
+          },
+          {
+            "type": "mc",
+            "q": "He stayed up late all week. As a ___, he was very tired on Friday.",
+            "options": [
+              "trend",
+              "memory",
+              "purpose",
+              "consequence"
+            ],
+            "answer": 3,
+            "explain_es": "As a consequence = como consecuencia."
+          },
+          {
+            "type": "mc",
+            "q": "The film was so ___ that I fell asleep.",
+            "options": [
+              "boring",
+              "bored",
+              "fed up",
+              "gradually"
+            ],
+            "answer": 0,
+            "explain_es": "Boring describe la cosa (la película); bored describe a la persona."
+          },
+          {
+            "type": "gap",
+            "q": "I'm fed ___ with the noise from the street.",
+            "answer": "up",
+            "explain_es": "Fed up with = harto de."
+          },
+          {
+            "type": "gap",
+            "q": "Our city is getting bigger slowly, little by little: g________ (9 letters)",
+            "answer": "gradually",
+            "explain_es": "Gradually = poco a poco."
+          },
+          {
+            "type": "gap",
+            "q": "The course was expensive, but it was worth ___.",
+            "answer": "it",
+            "explain_es": "To be worth it = valer la pena."
+          },
+          {
+            "type": "mc",
+            "q": "Which word or phrase is about the PAST?",
+            "options": [
+              "back then",
+              "nowadays",
+              "these days",
+              "at the moment"
+            ],
+            "answer": 0,
+            "explain_es": "Back then = en aquel tiempo; las otras tres hablan del presente."
+          },
+          {
+            "type": "gap",
+            "q": "I really can't ___ waiting in long queues. (I hate it.)",
+            "answer": "stand",
+            "explain_es": "Can't stand + -ing = no soportar algo."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your friend Chris is writing about how towns change. Write an email to Chris. Say: 1) what your town used to be like; 2) one thing you enjoy or can't stand about it now, and why; 3) what you will do on Saturday if the weather is good.",
+        "prompt_es": "Tu amigo Chris escribe sobre cómo cambian las ciudades. Escríbele un correo: 1) cómo era tu ciudad antes; 2) algo que disfrutas o no soportas hoy, y por qué; 3) qué harás el sábado si hace buen tiempo.",
+        "genre_es": "Correo informal",
+        "contentPoints": [
+          "what your town used to be like",
+          "something you enjoy or can't stand now, with a reason",
+          "what you will do on Saturday if the weather is good"
+        ],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use used to for the past and nowadays / now for the present.",
+          "Use enjoy / can't stand + -ing and because or because of.",
+          "Use a first conditional: if + present simple, will + verb.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Chris,\nMy town used to be small and quiet. Now there are big shops and many cars. I enjoy going to the cinema, but I can't stand the noise because of the traffic. If it's sunny on Saturday, I'll go cycling.\nBye,\nLucía"
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 75,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "What did you use to do when you were a child?",
+            "seconds": 15
+          },
+          {
+            "text": "How has your town or city changed in the last ten years?",
+            "seconds": 15
+          },
+          {
+            "text": "What do you enjoy doing at the weekend, and why?",
+            "seconds": 15
+          },
+          {
+            "text": "What can't you stand? Tell me why.",
+            "seconds": 15
+          },
+          {
+            "text": "If it rains this weekend, what will you do?",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "I used to … but now I …",
+          "I enjoy … because …",
+          "If it rains, I'll …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "Nowadays my town is very busy. It used to be quiet, and few families had a car. Children used to play in the street. I enjoy living here because I have many friends. But I can't stand the traffic. If the council builds more parks, the town will be a better place."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say what you can see. Then say which one you prefer and why.",
+        "instructions_es": "Mira los dibujos. Di qué ves. Después di cuál prefieres y por qué.",
+        "images": [
+          "traffic-jam",
+          "bicycle"
+        ],
+        "prompts": [
+          "What can you see in each picture?",
+          "Which one do you prefer, and why? Say what you enjoy or can't stand."
+        ],
+        "tips": [
+          "I can see …",
+          "I prefer … to …",
+          "I can't stand … because …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
+        "title": "Part 4 · How my town is changing",
+        "instructions": "Talk about your town or city. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de tu ciudad. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "How my town is changing",
+        "bullets": [
+          "What was your town like in the past?",
+          "What do you enjoy or can't you stand about it now? Give a reason.",
+          "What will happen if more people use cars? Use if."
+        ],
+        "images": [
+          "bus",
+          "park"
+        ],
+        "tips": [
+          "It used to be … Nowadays it is …",
+          "I enjoy … because …",
+          "If there are more cars, the air will …"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
+        "title": "Part 5 · Talking to a new classmate",
+        "instructions": "You are talking to a new classmate. Sometimes your classmate asks you a question. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Hablas con un compañero nuevo. A veces él te pregunta. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Break time at school. The examiner is your new classmate.",
+        "turns": [
+          {
+            "say": "Hi! I love watching films at home. What about you?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "So do I. / I don't, I prefer … ing."
+          },
+          {
+            "kind": "ask",
+            "cue": "weekend / plans",
+            "expect": "What are you going to do this weekend?",
+            "reply": "I'm going to visit my grandmother.",
+            "seconds": 15
+          },
+          {
+            "say": "I can't stand getting up early. Do you?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "Neither can I. / I don't mind it."
+          },
+          {
+            "kind": "ask",
+            "cue": "if / rains / Saturday",
+            "expect": "What will we do if it rains on Saturday?",
+            "reply": "We'll watch a film at my house.",
+            "seconds": 15
+          },
+          {
+            "say": "Why do you study English?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "Because I want to …"
+          },
+          {
+            "kind": "ask",
+            "cue": "your town / before",
+            "expect": "What did your town use to be like?",
+            "reply": "It used to be a small village.",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "What are you going to …?",
+          "What will we do if …?",
+          "What did … use to be like?"
+        ]
+      }
+    ]
+  }
+}

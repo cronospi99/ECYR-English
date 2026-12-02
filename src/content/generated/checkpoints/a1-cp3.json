@@ -1,0 +1,1163 @@
+{
+  "id": "a1-cp3",
+  "version": 2,
+  "level": "A1",
+  "kind": "checkpoint",
+  "n": 3,
+  "units": [
+    5,
+    6
+  ],
+  "covers": [
+    5,
+    6
+  ],
+  "after": 6,
+  "classes": "23–24",
+  "title": "Checkpoint exam 3 · Units 5–6",
+  "intro_es": "Evalúa las unidades 5 y 6: el presente continuo, la familia, los cuantificadores (a lot of, nearly all, no one), los adverbios de frecuencia y las preguntas con how. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "minutes": 65,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Rita",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Who are the people in your photo, Rita?"
+              },
+              {
+                "s": 1,
+                "text": "This is my grandmother, and this is my mother. The baby is my little sister."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Girl",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dad",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What are you doing, Dad?"
+              },
+              {
+                "s": 1,
+                "text": "I'm cooking lunch. Your brother is sleeping and your sister is watching TV."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "uk"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How often do you go to the gym, Sam?"
+              },
+              {
+                "s": 1,
+                "text": "Twice a week, on Monday and Thursday. But I hardly ever go at the weekend."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How well do you play the guitar, Eva?"
+              },
+              {
+                "s": 1,
+                "text": "Not very well, but I practise every evening. I'm better at the piano."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Do all the students in your class study at night?"
+              },
+              {
+                "s": 1,
+                "text": "No. Nearly all of us study in the afternoon. Only two students study at night."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "Who is the baby?",
+            "options": [
+              "sister",
+              "mother",
+              "grandmother"
+            ],
+            "answer": 0,
+            "explain_es": "Rita dice: «The baby is my little sister»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What is the brother doing?",
+            "options": [
+              "cooking",
+              "sleeping",
+              "watching TV"
+            ],
+            "optionImages": [
+              "verbs:cook",
+              "verbs:sleep",
+              "television"
+            ],
+            "answer": 1,
+            "explain_es": "«Your brother is sleeping». El papá cocina y la hermana ve televisión."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "How often does Sam go to the gym?",
+            "options": [
+              "every day",
+              "once a week",
+              "twice a week"
+            ],
+            "answer": 2,
+            "explain_es": "«Twice a week, on Monday and Thursday»."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What does Eva say about the guitar?",
+            "options": [
+              "She practises it every evening.",
+              "She plays it very well.",
+              "She never practises."
+            ],
+            "answer": 0,
+            "explain_es": "Eva dice: «Not very well, but I practise every evening»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "When do nearly all the students study?",
+            "options": [
+              "in the morning",
+              "in the afternoon",
+              "at night"
+            ],
+            "answer": 1,
+            "explain_es": "«Nearly all of us study in the afternoon». Solo dos estudian de noche."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the form",
+        "instructions": "You will hear a woman on the phone to a sports club. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una mujer llamando a un club deportivo. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "Joining a sports club",
+            "speakers": [
+              {
+                "name": "Receptionist",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Julia",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Hello, Sunset Sports Club."
+              },
+              {
+                "s": 1,
+                "text": "Hi, I'd like to join the club."
+              },
+              {
+                "s": 0,
+                "text": "Great. What's your last name, please?"
+              },
+              {
+                "s": 1,
+                "text": "It's Mendes. M-E-N-D-E-S."
+              },
+              {
+                "s": 0,
+                "text": "Thank you. What sport do you like?"
+              },
+              {
+                "s": 1,
+                "text": "Swimming. I swim twice a week."
+              },
+              {
+                "s": 0,
+                "text": "How long do you swim each time?"
+              },
+              {
+                "s": 1,
+                "text": "About one hour."
+              },
+              {
+                "s": 0,
+                "text": "Our swimming classes are on Tuesday and Friday."
+              },
+              {
+                "s": 1,
+                "text": "Friday is good for me. I hardly ever work on Fridays."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "Last name: ___",
+            "answer": "Mendes",
+            "accept": [
+              "mendes"
+            ],
+            "explain_es": "Julia deletrea M-E-N-D-E-S."
+          },
+          {
+            "type": "gap",
+            "q": "Sport: ___",
+            "answer": "swimming",
+            "accept": [
+              "swim"
+            ],
+            "explain_es": "«Swimming. I swim twice a week»."
+          },
+          {
+            "type": "gap",
+            "q": "Number of times a week: ___",
+            "answer": "twice",
+            "accept": [
+              "2",
+              "two",
+              "two times"
+            ],
+            "explain_es": "«I swim twice a week»."
+          },
+          {
+            "type": "gap",
+            "q": "Swims each time for: ___ hour",
+            "answer": "one",
+            "accept": [
+              "1",
+              "an",
+              "a"
+            ],
+            "explain_es": "«About one hour»."
+          },
+          {
+            "type": "gap",
+            "q": "Class day she chooses: ___",
+            "answer": "Friday",
+            "accept": [
+              "friday"
+            ],
+            "explain_es": "«Friday is good for me»."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · Listen to Ben and Rita",
+        "instructions": "You will hear two friends on the phone. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando por teléfono. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "A Sunday at home",
+            "speakers": [
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Rita",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Hi, Rita! What are you doing?"
+              },
+              {
+                "s": 1,
+                "text": "Hi, Ben! I'm at home. My mother is cooking, and my father is reading in the living room."
+              },
+              {
+                "s": 0,
+                "text": "And your brothers?"
+              },
+              {
+                "s": 1,
+                "text": "My little brother is playing in the garden. My big brother isn't at home. He's working today."
+              },
+              {
+                "s": 0,
+                "text": "Is your grandmother there too?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, she is. She's looking after the baby, my cousin Ana. Nearly all my family is here on Sundays."
+              },
+              {
+                "s": 0,
+                "text": "Nice! Do you usually have lunch together?"
+              },
+              {
+                "s": 1,
+                "text": "Almost always. And you? How often do you see your grandparents?"
+              },
+              {
+                "s": 0,
+                "text": "Hardly ever. They live in another city, so I see them twice a year."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "Where is Rita's father?",
+            "options": [
+              "in the garden",
+              "at work",
+              "in the living room"
+            ],
+            "answer": 2,
+            "explain_es": "«My father is reading in the living room»."
+          },
+          {
+            "type": "tf",
+            "q": "Rita's big brother is at home.",
+            "answer": "F",
+            "explain_es": "Falso. «He isn't at home. He's working today»."
+          },
+          {
+            "type": "mc",
+            "q": "Who is looking after the baby?",
+            "options": [
+              "Rita's grandmother",
+              "Rita's mother",
+              "Rita's cousin"
+            ],
+            "answer": 0,
+            "explain_es": "«She's looking after the baby»: habla de la abuela."
+          },
+          {
+            "type": "mc",
+            "q": "How often does Ben see his grandparents?",
+            "options": [
+              "Every Sunday.",
+              "Hardly ever.",
+              "Almost always."
+            ],
+            "answer": 1,
+            "explain_es": "Ben dice «Hardly ever». «Almost always» lo dice Rita sobre el almuerzo."
+          },
+          {
+            "type": "tf",
+            "q": "Rita's family usually has lunch together.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Do you usually have lunch together?» — «Almost always»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SPORTS CENTRE: Swimming classes are on Monday and Wednesday. No classes at the weekend.",
+              "style": "sign"
+            },
+            "q": "When can you go to a swimming class?",
+            "options": [
+              "On Saturday.",
+              "On Wednesday.",
+              "On Sunday."
+            ],
+            "answer": 1,
+            "explain_es": "Las clases son lunes y miércoles; no hay clases el fin de semana."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Mum, I'm studying at Laura's house. Her brother is helping us. I'm coming home at eight. Pablo",
+              "style": "message"
+            },
+            "q": "What is Pablo doing?",
+            "options": [
+              "Studying with a friend.",
+              "Playing football.",
+              "Helping his mum."
+            ],
+            "answer": 0,
+            "explain_es": "«I'm studying at Laura's house»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "LIBRARY: Please be quiet. People are studying.",
+              "style": "sign"
+            },
+            "q": "What must you do in the library?",
+            "options": [
+              "Study at home.",
+              "Talk to people.",
+              "Be quiet."
+            ],
+            "answer": 2,
+            "explain_es": "«Please be quiet» = por favor, guarda silencio."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SWIMMING POOL: Family ticket: two adults and two children, 30,000 pesos. One child alone: 5,000 pesos.",
+              "style": "sign"
+            },
+            "q": "How much is a family ticket?",
+            "options": [
+              "30,000 pesos",
+              "5,000 pesos",
+              "10,000 pesos"
+            ],
+            "answer": 0,
+            "explain_es": "El billete familiar cuesta 30 000 pesos."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Sam! I always walk to school, but today I'm taking the bus. It's raining. See you at nine! Eva",
+              "style": "message"
+            },
+            "q": "Why is Eva taking the bus today?",
+            "options": [
+              "Because she is late.",
+              "Because it is raining.",
+              "Because she is tired."
+            ],
+            "answer": 1,
+            "explain_es": "«It's raining» explica por qué toma el bus."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the message",
+        "instructions": "Read the message. Choose the correct word for each gap.",
+        "instructions_es": "Lee el mensaje. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Julia",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Ben,",
+            "It's Sunday and I'm at my grandmother's house. My mother (1) ___ lunch in the kitchen, and my father is (2) ___ TV.",
+            "(3) ___ my cousins are here today: nearly all of them! At the moment, they (4) ___ in the garden. My aunt is (5) ___ after the baby.",
+            "See you tomorrow!",
+            "Julia"
+          ],
+          "glossary": [
+            [
+              "kitchen",
+              "cocina"
+            ],
+            [
+              "garden",
+              "jardín"
+            ],
+            [
+              "baby",
+              "bebé"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "is cooking",
+              "cooks",
+              "cooking"
+            ],
+            "answer": 0,
+            "explain_es": "Acción en curso: is + verbo-ing."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "watch",
+              "watching",
+              "watches"
+            ],
+            "answer": 1,
+            "explain_es": "Después de is: watching."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "Much",
+              "No one",
+              "A lot of"
+            ],
+            "answer": 2,
+            "explain_es": "A lot of + sustantivo plural: a lot of my cousins."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "play",
+              "are playing",
+              "is playing"
+            ],
+            "answer": 1,
+            "explain_es": "At the moment pide presente continuo; they → are."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "looking",
+              "looks",
+              "look"
+            ],
+            "answer": 0,
+            "explain_es": "Is looking after = está cuidando."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · A photo of my family",
+        "instructions": "Read Pablo's email. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de Pablo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "A photo of my family",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Lena,",
+            "This is a photo of my family. In the photo, my grandparents are cooking lunch in the kitchen. My grandfather is very good at cooking! My mother is not in the photo because she is working today. My father is reading a book, and my cousins are playing football in the garden.",
+            "I'm an only child, so my cousins are very important to me. Nearly all of them live in our street, and I see them twice a week. No one in my family is quiet. We are always talking!",
+            "Love,",
+            "Pablo"
+          ],
+          "glossary": [
+            [
+              "only child",
+              "hijo único"
+            ],
+            [
+              "important",
+              "importante"
+            ],
+            [
+              "street",
+              "calle"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "Who is cooking lunch?",
+            "options": [
+              "His mother.",
+              "His grandparents.",
+              "His cousins."
+            ],
+            "answer": 1,
+            "explain_es": "«My grandparents are cooking lunch»."
+          },
+          {
+            "type": "tf",
+            "q": "Pablo's mother is in the photo.",
+            "answer": "F",
+            "explain_es": "Falso. «My mother is not in the photo»."
+          },
+          {
+            "type": "mc",
+            "q": "What is Pablo's father doing?",
+            "options": [
+              "Playing football.",
+              "Working.",
+              "Reading a book."
+            ],
+            "answer": 2,
+            "explain_es": "«My father is reading a book»."
+          },
+          {
+            "type": "mc",
+            "q": "How often does Pablo see his cousins?",
+            "options": [
+              "Twice a week.",
+              "Every day.",
+              "Once a month."
+            ],
+            "answer": 0,
+            "explain_es": "«I see them twice a week»."
+          },
+          {
+            "type": "tf",
+            "q": "Pablo is an only child.",
+            "answer": "T",
+            "explain_es": "Verdadero. «I'm an only child»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 5 and 6.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 5 y 6.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What ___ your sister doing now?",
+            "options": [
+              "do",
+              "is",
+              "does"
+            ],
+            "answer": 1,
+            "explain_es": "Presente continuo: is + sujeto singular + verbo-ing."
+          },
+          {
+            "type": "mc",
+            "q": "Look! The baby ___.",
+            "options": [
+              "sleeps",
+              "sleeping",
+              "is sleeping"
+            ],
+            "answer": 2,
+            "explain_es": "Acción que pasa ahora: is + sleeping."
+          },
+          {
+            "type": "mc",
+            "q": "My father ___ tired in the evening.",
+            "options": [
+              "is usually",
+              "usually is",
+              "does usually"
+            ],
+            "answer": 0,
+            "explain_es": "Con to be, el adverbio de frecuencia va después: is usually."
+          },
+          {
+            "type": "mc",
+            "q": "___ do you go to the gym? — Twice a week.",
+            "options": [
+              "How well",
+              "How often",
+              "How long"
+            ],
+            "answer": 1,
+            "explain_es": "Twice a week responde a How often."
+          },
+          {
+            "type": "mc",
+            "q": "No one ___ at home right now.",
+            "options": [
+              "are",
+              "do",
+              "is"
+            ],
+            "answer": 2,
+            "explain_es": "No one lleva verbo singular: is."
+          },
+          {
+            "type": "mc",
+            "q": "She sings very ___.",
+            "options": [
+              "well",
+              "good",
+              "goodly"
+            ],
+            "answer": 0,
+            "explain_es": "Con un verbo usamos el adverbio well."
+          },
+          {
+            "type": "gap",
+            "q": "She ___ cooking dinner now.",
+            "answer": "is",
+            "accept": [
+              "'s",
+              "Is"
+            ],
+            "explain_es": "She + is + cooking."
+          },
+          {
+            "type": "gap",
+            "q": "My brother is always late. He n____ arrives on time.",
+            "answer": "never",
+            "accept": [
+              "Never"
+            ],
+            "explain_es": "Never = nunca; va antes del verbo principal."
+          },
+          {
+            "type": "gap",
+            "q": "How ___ do you practise every day? — For an hour.",
+            "answer": "long",
+            "accept": [
+              "Long"
+            ],
+            "explain_es": "For an hour responde a How long."
+          },
+          {
+            "type": "error",
+            "q": "What you are doing now?",
+            "answer": "What are you doing now?",
+            "accept": [
+              "What are you doing now"
+            ],
+            "explain_es": "En preguntas, are va antes del sujeto."
+          },
+          {
+            "type": "order",
+            "q": "never / is / late / my / father / for / work / .",
+            "answer": "My father is never late for work.",
+            "accept": [
+              "My father is never late for work"
+            ],
+            "explain_es": "Con is, never va después del verbo."
+          },
+          {
+            "type": "transform",
+            "q": "Write a question with the words in brackets: You go to the gym. (How often)",
+            "answer": "How often do you go to the gym?",
+            "accept": [
+              "How often do you go to the gym"
+            ],
+            "explain_es": "How often + do + sujeto + verbo base."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "grandmother",
+            "q": "She is my ___.",
+            "options": [
+              "grandmother",
+              "aunt",
+              "mother"
+            ],
+            "answer": 0,
+            "explain_es": "El dibujo muestra a una abuela (grandmother)."
+          },
+          {
+            "type": "mc",
+            "image": "baby",
+            "q": "A very small child is a ___.",
+            "options": [
+              "cousin",
+              "baby",
+              "neighbour"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo es un bebé (baby)."
+          },
+          {
+            "type": "gap",
+            "image": "gym",
+            "q": "I go to the ___ twice a week to do exercise.",
+            "answer": "gym",
+            "accept": [
+              "Gym"
+            ],
+            "explain_es": "El dibujo muestra un gimnasio (gym)."
+          },
+          {
+            "type": "mc",
+            "q": "My mother's brother is my ___.",
+            "options": [
+              "cousin",
+              "grandparents",
+              "uncle"
+            ],
+            "answer": 2,
+            "explain_es": "El hermano de tu madre es tu tío (uncle)."
+          },
+          {
+            "type": "mc",
+            "q": "My mother and father are my ___.",
+            "options": [
+              "parents",
+              "cousins",
+              "neighbours"
+            ],
+            "answer": 0,
+            "explain_es": "Parents = padres."
+          },
+          {
+            "type": "mc",
+            "q": "I have no brothers or sisters. I'm the ___ child in my family.",
+            "options": [
+              "one",
+              "only",
+              "alone"
+            ],
+            "answer": 1,
+            "explain_es": "Only child = hijo único."
+          },
+          {
+            "type": "mc",
+            "q": "Playing the guitar is my ___. I do it in my free time.",
+            "options": [
+              "job",
+              "hobby",
+              "size"
+            ],
+            "answer": 1,
+            "explain_es": "Hobby = pasatiempo."
+          },
+          {
+            "type": "mc",
+            "q": "I'm studying English ___ the moment.",
+            "options": [
+              "on",
+              "for",
+              "at"
+            ],
+            "answer": 2,
+            "explain_es": "At the moment = ahora mismo."
+          },
+          {
+            "type": "gap",
+            "q": "I go swimming t____ a week: on Monday and Friday.",
+            "answer": "twice",
+            "accept": [
+              "Twice"
+            ],
+            "explain_es": "Twice = dos veces."
+          },
+          {
+            "type": "gap",
+            "q": "How o____ do you play football? — Every Saturday.",
+            "answer": "often",
+            "accept": [
+              "Often"
+            ],
+            "explain_es": "How often = con qué frecuencia."
+          },
+          {
+            "type": "gap",
+            "q": "My aunt looks a____ the baby when my parents work.",
+            "answer": "after",
+            "accept": [
+              "After"
+            ],
+            "explain_es": "Look after = cuidar."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a family member?",
+            "options": [
+              "hobby",
+              "aunt",
+              "cousin"
+            ],
+            "answer": 0,
+            "explain_es": "Aunt y cousin son familiares; hobby es un pasatiempo."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your English friend wants to know about your family and free time. Write a short message. Say: 1) who is at home with you now and what they are doing; 2) how often you do a hobby; 3) how well you do it.",
+        "prompt_es": "Tu amiga o amigo de inglés quiere saber de tu familia y tu tiempo libre. Escribe un mensaje corto: 1) quién está en casa contigo ahora y qué está haciendo; 2) con qué frecuencia haces un pasatiempo; 3) qué tan bien lo haces.",
+        "genre_es": "Mensaje informal",
+        "contentPoints": [
+          "who is at home and what they are doing now",
+          "how often you do a hobby",
+          "how well you do it"
+        ],
+        "minWords": 25,
+        "maxWords": 45,
+        "criteria": [
+          "Answer the three points.",
+          "Use the present continuous (is cooking, are watching).",
+          "Use a frequency expression (twice a week, usually) and well / good at.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Jack,\nMy mother is cooking and my brother is watching TV. My father is reading a book. I play football twice a week. I play well, but my brother plays better.\nBye,\nTom"
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "Who is at home with you right now? What are they doing?",
+            "seconds": 12
+          },
+          {
+            "text": "How often do you go out with your family?",
+            "seconds": 12
+          },
+          {
+            "text": "What do you do in your free time?",
+            "seconds": 12
+          },
+          {
+            "text": "How often do you practise English?",
+            "seconds": 12
+          }
+        ],
+        "tips": [
+          "My … is … -ing",
+          "Twice a week. / Hardly ever.",
+          "I play … / I like …",
+          "I practise … every day."
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "My family is big. Right now my mother is cooking and my father is reading. Nearly all my cousins live near us. I see them twice a week. We always have lunch together on Sundays."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures of a family at home. Name the people and things. Then say what each person is doing right now.",
+        "instructions_es": "Mira los dibujos de una familia en casa. Nombra a las personas y las cosas. Después di qué está haciendo cada persona ahora mismo.",
+        "images": [
+          "mother",
+          "father",
+          "grandmother",
+          "baby",
+          "television",
+          "sofa"
+        ],
+        "scope": "family",
+        "prompts": [
+          "Who are these people? Name the things you can see.",
+          "Imagine this is your house now. What is each person doing?"
+        ],
+        "tips": [
+          "This is my … / These are …",
+          "My … is -ing …",
+          "The baby is …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
+        "title": "Part 4 · My free time",
+        "instructions": "Talk about your free time. Use the pictures and the three points. You have 30 seconds to think.",
+        "instructions_es": "Habla de tu tiempo libre. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
+        "topic": "My free time",
+        "bullets": [
+          "What do you do in your free time? How often?",
+          "How well do you do it?",
+          "Who do you do it with?"
+        ],
+        "images": [
+          "gym",
+          "bicycle",
+          "television"
+        ],
+        "tips": [
+          "In my free time I …",
+          "I … twice a week. / I usually …",
+          "I'm good at … / I play well."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
+        "title": "Part 5 · At the sports club",
+        "instructions": "You are at the office of a sports club. The receptionist asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en la oficina de un club deportivo. El recepcionista te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Sports club office. The examiner is the receptionist.",
+        "turns": [
+          {
+            "say": "Hello! What's your name?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "My name is …"
+          },
+          {
+            "say": "What sport do you like? How often do you play?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I like … I play … twice a week."
+          },
+          {
+            "kind": "ask",
+            "cue": "days / classes",
+            "expect": "What days are the classes?",
+            "reply": "They are on Tuesday and Thursday.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "how long / class",
+            "expect": "How long is the class?",
+            "reply": "It's one hour.",
+            "seconds": 12
+          },
+          {
+            "say": "Are you good at sports?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "Yes, I'm good at … / No, I'm not very good at …"
+          }
+        ],
+        "tips": [
+          "What days …?",
+          "How long …?"
+        ]
+      }
+    ]
+  }
+}

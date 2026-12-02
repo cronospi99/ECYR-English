@@ -43,8 +43,8 @@ export function humanTask(module: string, task: string | null): string {
   if (!t) return MODULES.includes(module) ? `IELTS Simulator · ${skill}` : skill;
   if ((m = /^unit:(.+)$/i.exec(t))) return `Curso · ${refDetail(m[1]!)}`;
   if ((m = /^practice:(writing|speaking|reading|listening)(?::(.+))?$/i.exec(t))) return `Practice: ${cap(m[1]!)}${m[2] ? ` · ${refDetail(m[2])}` : ''}`;
-  if ((m = /^exam:(prea1|a1|a2|b1|b2|c1|c2)-(m(\d)|final)(?::speaking-(\d))?$/i.exec(t)))
-    return `${m[2]!.toLowerCase() === 'final' ? 'Final midterm' : `Parcial ${m[3]}`} · ${m[1]!.toLowerCase() === 'prea1' ? 'Pre-A1' : m[1]!.toUpperCase()}${m[4] ? ` · Speaking ${m[4]}` : ''}`;
+  if ((m = /^exam:(prea1|a1|a2|b1|b2|c1|c2)-(m(\d)|cp(\d)|final)(?::(?:speaking|writing)-(\d))?$/i.exec(t)))
+    return `${m[2]!.toLowerCase() === 'final' ? 'Final midterm' : m[4] ? `Checkpoint ${m[4]}` : `Parcial ${m[3]}`} · ${m[1]!.toLowerCase() === 'prea1' ? 'Pre-A1' : m[1]!.toUpperCase()}${m[5] ? ` · ${/writing-/i.test(t) ? 'Writing' : 'Speaking'} ${m[5]}` : ''}`;
   if (t === 'coach:live') return 'AI Coach · live conversation';
   if ((m = /^coach(?::(.+))?$/i.exec(t))) return `AI Coach${m[1] ? ` · ${m[1].replace(/[-_]+/g, ' ')}` : ''}`;
   if ((m = /^task\s*([12])$/i.exec(t))) return `IELTS · Writing Task ${m[1]}`;

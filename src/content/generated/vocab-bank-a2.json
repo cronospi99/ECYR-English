@@ -1,0 +1,3855 @@
+{
+  "level": "A2",
+  "version": 1,
+  "lessons": [
+    {
+      "id": "a2-vb-01",
+      "order": 1,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: personality and appearance",
+        "es": "Adjetivos: personalidad y aspecto"
+      },
+      "theme": "personality-appearance",
+      "unit": {
+        "level": "A2",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "personality",
+            "appearance"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 23
+    },
+    {
+      "id": "a2-vb-02",
+      "order": 2,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: feelings and reactions",
+        "es": "Adjetivos: sentimientos y reacciones"
+      },
+      "theme": "feelings",
+      "unit": {
+        "level": "A2",
+        "n": 13
+      },
+      "refs": [
+        {
+          "source": "fastmatch",
+          "pack": "feelings",
+          "keys": [
+            "confused",
+            "embarrassed",
+            "relaxed",
+            "in love",
+            "cold",
+            "hot",
+            "disgusted",
+            "silly",
+            "thoughtful",
+            "furious",
+            "disappointed"
+          ]
+        },
+        {
+          "source": "adjectives",
+          "category": "feelings",
+          "level": "A2"
+        }
+      ],
+      "examples": [
+        {
+          "key": "fastmatch:feelings:confused",
+          "ex": "I felt confused when the teacher changed the plan."
+        },
+        {
+          "key": "fastmatch:feelings:embarrassed",
+          "ex": "He was embarrassed when he forgot her name."
+        },
+        {
+          "key": "fastmatch:feelings:relaxed",
+          "ex": "I feel relaxed after a walk in the park."
+        },
+        {
+          "key": "fastmatch:feelings:in love",
+          "ex": "They are in love and want to get married."
+        },
+        {
+          "key": "fastmatch:feelings:cold",
+          "ex": "I'm cold; can you close the window?"
+        },
+        {
+          "key": "fastmatch:feelings:hot",
+          "ex": "I'm hot, so I'm drinking cold water."
+        },
+        {
+          "key": "fastmatch:feelings:disgusted",
+          "ex": "She looked disgusted when she smelled the old milk."
+        },
+        {
+          "key": "fastmatch:feelings:silly",
+          "ex": "My brother makes silly faces to make me laugh."
+        },
+        {
+          "key": "fastmatch:feelings:thoughtful",
+          "ex": "He looked thoughtful before he answered the question."
+        },
+        {
+          "key": "fastmatch:feelings:furious",
+          "ex": "My dad was furious when the dog broke the lamp."
+        },
+        {
+          "key": "fastmatch:feelings:disappointed",
+          "ex": "We were disappointed because the concert was cancelled."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "a2-vb-03",
+      "order": 3,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: size, colour, condition and extremes",
+        "es": "Adjetivos: tamaño, color, estado y extremos"
+      },
+      "theme": "size-colour-condition",
+      "unit": {
+        "level": "A2",
+        "n": 11
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "size-shape",
+            "colour-pattern",
+            "age-condition",
+            "extreme"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "quiz"
+      ],
+      "size": 22
+    },
+    {
+      "id": "a2-vb-04",
+      "order": 4,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: weather, food, touch and sound",
+        "es": "Adjetivos: clima, comida, tacto y sonido"
+      },
+      "theme": "weather-food-senses",
+      "unit": {
+        "level": "A2",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "weather",
+            "food-taste",
+            "texture-touch",
+            "sound"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "a2-vb-05",
+      "order": 5,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: places, work, materials and time",
+        "es": "Adjetivos: lugares, trabajo, materiales y tiempo"
+      },
+      "theme": "places-work-materials",
+      "unit": {
+        "level": "A2",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "places-cities",
+            "work-skills",
+            "materials",
+            "quantity-time"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "a2-vb-06",
+      "order": 6,
+      "cefr": "A2",
+      "title": {
+        "en": "Adjectives: opinions and -ed / -ing",
+        "es": "Adjetivos: opiniones y terminaciones -ed / -ing"
+      },
+      "theme": "opinion-ed-ing",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "adjectives",
+          "category": [
+            "opinion",
+            "ed-ing"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 28
+    },
+    {
+      "id": "a2-vb-07",
+      "order": 7,
+      "cefr": "A2",
+      "title": {
+        "en": "Adverbs: manner, degree and connectors",
+        "es": "Adverbios: modo, grado y conectores"
+      },
+      "theme": "adverbs-manner-degree",
+      "unit": {
+        "level": "A2",
+        "n": 3
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "manner",
+            "degree",
+            "conjunctive"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "a2-vb-08",
+      "order": 8,
+      "cefr": "A2",
+      "title": {
+        "en": "Adverbs: time and frequency",
+        "es": "Adverbios: tiempo y frecuencia"
+      },
+      "theme": "adverbs-time-frequency",
+      "unit": {
+        "level": "A2",
+        "n": 8
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "frequency",
+            "time"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "a2-vb-09",
+      "order": 9,
+      "cefr": "A2",
+      "title": {
+        "en": "Adverbs: place, certainty, comment and focus",
+        "es": "Adverbios: lugar, certeza, comentario y énfasis"
+      },
+      "theme": "adverbs-place-comment",
+      "unit": {
+        "level": "A2",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "adverbs",
+          "type": [
+            "place",
+            "certainty",
+            "comment",
+            "focusing"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "a2-vb-10",
+      "order": 10,
+      "cefr": "A2",
+      "title": {
+        "en": "Linking words: order, reason, example",
+        "es": "Conectores: orden, causa y ejemplo"
+      },
+      "theme": "linking-words",
+      "unit": {
+        "level": "A2",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "linking",
+          "category": [
+            "addition",
+            "compare",
+            "emphasis",
+            "conclusion",
+            "example",
+            "condition",
+            "sequence",
+            "reason",
+            "clarification",
+            "result",
+            "time",
+            "restatement",
+            "choice"
+          ],
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "a2-vb-11",
+      "order": 11,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: movement and sport",
+        "es": "Verbos: movimiento y deporte"
+      },
+      "theme": "verbs-movement",
+      "unit": {
+        "level": "A2",
+        "n": 7
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "climb",
+            "follow",
+            "hurry",
+            "ride",
+            "throw",
+            "return",
+            "enter",
+            "pass"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "cross",
+            "cycle",
+            "skate",
+            "ski",
+            "surf",
+            "kick",
+            "race",
+            "reach"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-12",
+      "order": 12,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: communication",
+        "es": "Verbos: comunicación"
+      },
+      "theme": "verbs-communication",
+      "unit": {
+        "level": "A2",
+        "n": 16
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "chat",
+            "discuss",
+            "describe",
+            "explain",
+            "introduce",
+            "repeat",
+            "question",
+            "invite"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "reply",
+            "shout",
+            "message",
+            "email",
+            "promise",
+            "agree",
+            "offer",
+            "welcome"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-13",
+      "order": 13,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: thinking and feeling",
+        "es": "Verbos: pensar y sentir"
+      },
+      "theme": "verbs-thinking-feeling",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "dream",
+            "guess",
+            "imagine",
+            "wish",
+            "worry",
+            "surprise",
+            "miss",
+            "mean"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "believe",
+            "hope",
+            "prefer",
+            "dislike",
+            "decide",
+            "discover",
+            "kiss",
+            "cry"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-14",
+      "order": 14,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: home and daily life",
+        "es": "Verbos: hogar y vida diaria"
+      },
+      "theme": "verbs-home",
+      "unit": {
+        "level": "A2",
+        "n": 1
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "bake",
+            "burn",
+            "dress",
+            "fill",
+            "shut",
+            "smell",
+            "taste",
+            "wake",
+            "water",
+            "plant"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "brush",
+            "dry",
+            "lock",
+            "mix",
+            "shower",
+            "warm"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-15",
+      "order": 15,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: work and study",
+        "es": "Verbos: trabajo y estudio"
+      },
+      "theme": "verbs-work-study",
+      "unit": {
+        "level": "A2",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "book",
+            "check",
+            "collect",
+            "continue",
+            "copy",
+            "count",
+            "improve",
+            "prepare",
+            "record",
+            "spell",
+            "test",
+            "train",
+            "name",
+            "end"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "complete",
+            "correct"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-16",
+      "order": 16,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: money, shopping and devices",
+        "es": "Verbos: dinero, compras y aparatos"
+      },
+      "theme": "verbs-money",
+      "unit": {
+        "level": "A2",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "cost",
+            "earn",
+            "lend",
+            "lose",
+            "order",
+            "steal",
+            "win",
+            "download"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "borrow",
+            "receive",
+            "save",
+            "share",
+            "pack",
+            "sign",
+            "print",
+            "type"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-17",
+      "order": 17,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: body, health and actions",
+        "es": "Verbos: cuerpo, salud y acciones"
+      },
+      "theme": "verbs-body",
+      "unit": {
+        "level": "A2",
+        "n": 14
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "fight",
+            "hit",
+            "hurt",
+            "hold",
+            "shake",
+            "push",
+            "pull",
+            "catch",
+            "hide",
+            "kill",
+            "exercise"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "touch",
+            "carry",
+            "die",
+            "relax",
+            "rest"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-18",
+      "order": 18,
+      "cefr": "A2",
+      "title": {
+        "en": "Verbs: leisure and life events",
+        "es": "Verbos: ocio y momentos de la vida"
+      },
+      "theme": "verbs-leisure",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "verbs",
+          "file": "verb-lab",
+          "keys": [
+            "become",
+            "build",
+            "choose",
+            "grow",
+            "let",
+            "ring",
+            "join",
+            "match",
+            "happen",
+            "smoke"
+          ]
+        },
+        {
+          "source": "verbs",
+          "file": "verb-lab-extra",
+          "keys": [
+            "celebrate",
+            "film",
+            "marry",
+            "picnic",
+            "sound"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "forms",
+        "gap",
+        "quiz"
+      ],
+      "size": 15
+    },
+    {
+      "id": "a2-vb-19",
+      "order": 19,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: getting around (get, go, come, run, move)",
+        "es": "Phrasal verbs: moverse (get, go, come, run, move)"
+      },
+      "theme": "phrasal-getting-around",
+      "unit": {
+        "level": "A2",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "GET",
+            "GO",
+            "COME",
+            "RUN",
+            "MOVE",
+            "LEAVE",
+            "STAY",
+            "DRIVE"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "a2-vb-20",
+      "order": 20,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: take, put, turn, give, hold",
+        "es": "Phrasal verbs: take, put, turn, give, hold"
+      },
+      "theme": "phrasal-take-put-turn",
+      "unit": {
+        "level": "A2",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "TAKE",
+            "PUT",
+            "TURN",
+            "GIVE",
+            "KEEP",
+            "HOLD",
+            "PICK",
+            "HAND",
+            "DROP",
+            "CARRY",
+            "THROW",
+            "SET",
+            "SHOW"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "a2-vb-21",
+      "order": 21,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: look, check, work out, write",
+        "es": "Phrasal verbs: look, check, work out, write"
+      },
+      "theme": "phrasal-look-check",
+      "unit": {
+        "level": "A2",
+        "n": 6
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "LOOK",
+            "CHECK",
+            "WATCH",
+            "WORK",
+            "THINK",
+            "COUNT",
+            "READ",
+            "WRITE",
+            "SIGN",
+            "TRY",
+            "PLAN",
+            "TYPE",
+            "DIG"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "a2-vb-22",
+      "order": 22,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: home and daily routine",
+        "es": "Phrasal verbs: casa y rutina diaria"
+      },
+      "theme": "phrasal-home",
+      "unit": {
+        "level": "A2",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "DRESS",
+            "WASH",
+            "WIPE",
+            "FILL",
+            "SHUT",
+            "LOCK",
+            "SLEEP",
+            "BREAK",
+            "CUT",
+            "HANG",
+            "STIR",
+            "MIX",
+            "HEAT",
+            "WARM",
+            "COOL",
+            "CALM",
+            "FIT"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 29
+    },
+    {
+      "id": "a2-vb-23",
+      "order": 23,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: people and feelings",
+        "es": "Phrasal verbs: personas y sentimientos"
+      },
+      "theme": "phrasal-people",
+      "unit": {
+        "level": "A2",
+        "n": 12
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "TALK",
+            "CALL",
+            "KNOCK",
+            "ASK",
+            "JOIN",
+            "PAY",
+            "LET",
+            "SEND",
+            "FALL",
+            "WAIT",
+            "CHEER",
+            "GROW",
+            "SAVE",
+            "SLOW",
+            "SPEED",
+            "BLOW",
+            "WRAP",
+            "TIE",
+            "ROLL",
+            "TEAR",
+            "USE"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 28
+    },
+    {
+      "id": "a2-vb-24",
+      "order": 24,
+      "cefr": "A2",
+      "title": {
+        "en": "Phrasal verbs: travel and technology",
+        "es": "Phrasal verbs: viajes y tecnología"
+      },
+      "theme": "phrasal-travel-tech",
+      "unit": {
+        "level": "A2",
+        "n": 16
+      },
+      "refs": [
+        {
+          "source": "phrasal",
+          "level": "A2",
+          "family": [
+            "LOG",
+            "PLUG",
+            "PRINT",
+            "SCROLL",
+            "SWIPE",
+            "ZOOM",
+            "PUMP",
+            "PACK",
+            "RING",
+            "ZIP",
+            "BUCKLE",
+            "PIN",
+            "CLIMB",
+            "JUMP",
+            "CROSS"
+          ]
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 23
+    },
+    {
+      "id": "a2-vb-25",
+      "order": 25,
+      "cefr": "A2",
+      "title": {
+        "en": "Shops and services",
+        "es": "Tiendas y servicios"
+      },
+      "theme": "shops-services",
+      "unit": {
+        "level": "A2",
+        "n": 2
+      },
+      "refs": [
+        {
+          "source": "places",
+          "types": [
+            "a barber shop",
+            "a butcher's",
+            "a grocery store",
+            "a hardware store",
+            "a jewelry store",
+            "a candy store",
+            "an electronics store",
+            "a nail salon",
+            "a laundromat",
+            "a bike shop",
+            "a camping store",
+            "a car wash",
+            "a comic shop",
+            "a garden center",
+            "a music store",
+            "a newsstand",
+            "an outdoor store",
+            "a record shop",
+            "a repair shop",
+            "a spice shop",
+            "a stationery shop",
+            "a surf shop",
+            "a watchmaker's",
+            "a vet clinic",
+            "a dental clinic"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "key": "places:taxi:barber shop",
+          "es": "barbería",
+          "ex": "My dad gets his haircut at the barber shop."
+        },
+        {
+          "key": "places:taxi:butcher's",
+          "es": "carnicería",
+          "ex": "We buy chicken at the butcher's on Saturdays."
+        },
+        {
+          "key": "places:taxi:grocery store",
+          "es": "tienda de comestibles",
+          "ex": "The grocery store is open until ten at night."
+        },
+        {
+          "key": "places:taxi:hardware store",
+          "es": "ferretería",
+          "ex": "We need some nails from the hardware store."
+        },
+        {
+          "key": "places:taxi:jewelry store",
+          "es": "joyería",
+          "ex": "The jewelry store sells gold rings and silver chains."
+        },
+        {
+          "key": "places:taxi:candy store",
+          "es": "dulcería",
+          "ex": "The candy store sells chocolate and lollipops."
+        },
+        {
+          "key": "places:taxi:electronics store",
+          "es": "tienda de electrónica",
+          "ex": "My brother works at an electronics store."
+        },
+        {
+          "key": "places:taxi:nail salon",
+          "es": "salón de uñas",
+          "ex": "She paints her nails at the nail salon."
+        },
+        {
+          "key": "places:taxi:laundromat",
+          "es": "lavandería (de autoservicio)",
+          "ex": "I wash my clothes at the laundromat on Sundays."
+        },
+        {
+          "key": "places:taxi:bike shop",
+          "es": "tienda de bicicletas",
+          "ex": "Can you take me to the bike shop, please?",
+          "exEs": "¿Puede llevarme a la tienda de bicicletas, por favor?"
+        },
+        {
+          "key": "places:taxi:camping store",
+          "es": "tienda de camping",
+          "ex": "I need a tent, so I'm going to the camping store.",
+          "exEs": "Necesito una carpa, así que voy a la tienda de camping."
+        },
+        {
+          "key": "places:taxi:car wash",
+          "es": "lavadero de carros",
+          "ex": "My car is very dirty. Take me to the car wash, please.",
+          "exEs": "Mi carro está muy sucio. Lléveme al lavadero de carros, por favor."
+        },
+        {
+          "key": "places:taxi:comic shop",
+          "es": "tienda de cómics",
+          "ex": "I want to buy the new comic at the comic shop.",
+          "exEs": "Quiero comprar el cómic nuevo en la tienda de cómics."
+        },
+        {
+          "key": "places:taxi:garden center",
+          "es": "vivero, centro de jardinería",
+          "ex": "I need some plants from the garden center.",
+          "exEs": "Necesito unas plantas del centro de jardinería."
+        },
+        {
+          "key": "places:taxi:music store",
+          "es": "tienda de música",
+          "ex": "I'm looking for a guitar at the music store.",
+          "exEs": "Estoy buscando una guitarra en la tienda de música."
+        },
+        {
+          "key": "places:taxi:newsstand",
+          "es": "quiosco de periódicos",
+          "ex": "Stop at the newsstand, please. I want a magazine.",
+          "exEs": "Pare en el quiosco, por favor. Quiero una revista."
+        },
+        {
+          "key": "places:taxi:outdoor store",
+          "es": "tienda de artículos al aire libre",
+          "ex": "I need hiking boots from the outdoor store.",
+          "exEs": "Necesito botas de senderismo de la tienda de artículos al aire libre."
+        },
+        {
+          "key": "places:taxi:record shop",
+          "es": "tienda de discos",
+          "ex": "My dad loves old music, so we're going to the record shop.",
+          "exEs": "A mi papá le encanta la música antigua, así que vamos a la tienda de discos."
+        },
+        {
+          "key": "places:taxi:repair shop",
+          "es": "taller de reparaciones",
+          "ex": "My phone is broken. Please take me to the repair shop.",
+          "exEs": "Mi teléfono está dañado. Por favor, lléveme al taller de reparaciones."
+        },
+        {
+          "key": "places:taxi:spice shop",
+          "es": "tienda de especias",
+          "ex": "I want to buy some pepper at the spice shop.",
+          "exEs": "Quiero comprar pimienta en la tienda de especias."
+        },
+        {
+          "key": "places:taxi:stationery shop",
+          "es": "papelería",
+          "ex": "I need pens and paper from the stationery shop.",
+          "exEs": "Necesito bolígrafos y papel de la papelería."
+        },
+        {
+          "key": "places:taxi:surf shop",
+          "es": "tienda de surf",
+          "ex": "Can you take me to the surf shop near the beach?",
+          "exEs": "¿Puede llevarme a la tienda de surf cerca de la playa?"
+        },
+        {
+          "key": "places:taxi:watchmaker's",
+          "es": "relojería",
+          "ex": "My watch stopped, so I'm going to the watchmaker's.",
+          "exEs": "Mi reloj se detuvo, así que voy a la relojería."
+        },
+        {
+          "key": "places:taxi:vet clinic",
+          "es": "clínica veterinaria",
+          "ex": "My dog is sick. Please hurry to the vet clinic!",
+          "exEs": "Mi perro está enfermo. ¡Por favor, apúrese a la clínica veterinaria!"
+        },
+        {
+          "key": "places:taxi:dental clinic",
+          "es": "clínica dental",
+          "ex": "I have a toothache. Take me to the dental clinic, please.",
+          "exEs": "Tengo dolor de muelas. Lléveme a la clínica dental, por favor."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 25
+    },
+    {
+      "id": "a2-vb-26",
+      "order": 26,
+      "cefr": "A2",
+      "title": {
+        "en": "Food and drink places",
+        "es": "Dónde comer y beber"
+      },
+      "theme": "food-places",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [
+        {
+          "source": "places",
+          "types": [
+            "a burger place",
+            "a canteen",
+            "a diner",
+            "an empanada shop",
+            "a fast food restaurant",
+            "a fish and chip shop",
+            "an ice cream shop",
+            "a juice bar",
+            "a steakhouse",
+            "a sushi bar",
+            "a tea house",
+            "a delicatessen",
+            "a farmers market",
+            "a fish market",
+            "a greengrocer's"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "key": "places:taxi:burger place",
+          "es": "hamburguesería",
+          "ex": "We had lunch at a burger place near the school."
+        },
+        {
+          "key": "places:taxi:canteen",
+          "es": "comedor, cafetería",
+          "ex": "The school canteen serves rice and chicken."
+        },
+        {
+          "key": "places:taxi:diner",
+          "es": "restaurante sencillo (tipo cafetería)",
+          "ex": "The diner serves breakfast all day."
+        },
+        {
+          "key": "places:taxi:empanada shop",
+          "es": "tienda de empanadas",
+          "ex": "The empanada shop has meat and cheese empanadas."
+        },
+        {
+          "key": "places:taxi:fast food restaurant",
+          "es": "restaurante de comida rápida",
+          "ex": "The fast food restaurant is always busy at lunchtime."
+        },
+        {
+          "key": "places:taxi:fish and chip shop",
+          "es": "tienda de pescado frito con papas",
+          "ex": "We ate hot fish and chips at the fish and chip shop."
+        },
+        {
+          "key": "places:taxi:ice cream shop",
+          "es": "heladería",
+          "ex": "There is a long line at the ice cream shop today."
+        },
+        {
+          "key": "places:taxi:juice bar",
+          "es": "juguería",
+          "ex": "I ordered an orange juice at the juice bar."
+        },
+        {
+          "key": "places:taxi:steakhouse",
+          "es": "restaurante de carnes",
+          "ex": "My father likes the steakhouse on the main street."
+        },
+        {
+          "key": "places:taxi:sushi bar",
+          "es": "restaurante de sushi",
+          "ex": "We sat at the sushi bar and watched the chef."
+        },
+        {
+          "key": "places:taxi:tea house",
+          "es": "casa de té",
+          "ex": "The tea house has a quiet garden."
+        },
+        {
+          "key": "places:taxi:delicatessen",
+          "es": "charcutería, tienda gourmet",
+          "ex": "The delicatessen sells cheese, ham and fresh salads."
+        },
+        {
+          "key": "places:taxi:farmers market",
+          "es": "mercado de agricultores",
+          "ex": "We buy fruit at the farmers market on Saturdays."
+        },
+        {
+          "key": "places:taxi:fish market",
+          "es": "mercado de pescado",
+          "ex": "The fish market opens at five in the morning."
+        },
+        {
+          "key": "places:taxi:greengrocer's",
+          "es": "verdulería, frutería",
+          "ex": "I get tomatoes and onions at the greengrocer's."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 15
+    },
+    {
+      "id": "a2-vb-27",
+      "order": 27,
+      "cefr": "A2",
+      "title": {
+        "en": "Work and workplaces",
+        "es": "Trabajo y lugares de trabajo"
+      },
+      "theme": "work",
+      "unit": {
+        "level": "A2",
+        "n": 4
+      },
+      "refs": [
+        {
+          "source": "fastmatch",
+          "pack": "jobs",
+          "keys": [
+            "astronaut",
+            "scientist",
+            "painter",
+            "singer",
+            "judge",
+            "photographer",
+            "programmer",
+            "mail carrier",
+            "hairdresser",
+            "detective",
+            "guard",
+            "fisherman"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "a2-vb-27:nurse",
+          "w": "nurse",
+          "es": "enfermero/a",
+          "pos": "n",
+          "emoji": "👩‍⚕️",
+          "ex": "The nurse checked my temperature and gave me some water.",
+          "exEs": "La enfermera me tomó la temperatura y me dio agua.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:engineer",
+          "w": "engineer",
+          "es": "ingeniero/a",
+          "pos": "n",
+          "emoji": "👷",
+          "ex": "My uncle is an engineer and builds bridges for the city.",
+          "exEs": "Mi tío es ingeniero y construye puentes para la ciudad.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:lawyer",
+          "w": "lawyer",
+          "es": "abogado/a",
+          "pos": "n",
+          "emoji": "⚖️",
+          "ex": "A lawyer helped my family with the papers for the house.",
+          "exEs": "Un abogado ayudó a mi familia con los papeles de la casa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:electrician",
+          "w": "electrician",
+          "es": "electricista",
+          "pos": "n",
+          "emoji": "🔌",
+          "ex": "The electrician fixed the lights in our kitchen yesterday.",
+          "exEs": "El electricista arregló las luces de nuestra cocina ayer.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:plumber",
+          "w": "plumber",
+          "es": "plomero/a, fontanero/a",
+          "pos": "n",
+          "emoji": "🔧",
+          "ex": "We called a plumber because the sink was leaking.",
+          "exEs": "Llamamos a un plomero porque el lavamanos tenía una fuga.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:receptionist",
+          "w": "receptionist",
+          "es": "recepcionista",
+          "pos": "n",
+          "emoji": "🛎️",
+          "ex": "The receptionist at the hotel gave us a map of the town.",
+          "exEs": "La recepcionista del hotel nos dio un mapa del pueblo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:manager",
+          "w": "manager",
+          "es": "gerente",
+          "pos": "n",
+          "emoji": "👔",
+          "ex": "Our manager is friendly and always listens to new ideas.",
+          "exEs": "Nuestro gerente es amable y siempre escucha ideas nuevas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:boss",
+          "w": "boss",
+          "es": "jefe/a",
+          "pos": "n",
+          "emoji": "🧑‍💼",
+          "ex": "My boss wants the report by Friday afternoon.",
+          "exEs": "Mi jefe quiere el informe para el viernes por la tarde.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:coworker",
+          "w": "coworker",
+          "es": "compañero/a de trabajo",
+          "pos": "n",
+          "emoji": "🤝",
+          "ex": "I have lunch with a coworker every Tuesday.",
+          "exEs": "Almuerzo con un compañero de trabajo todos los martes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:office",
+          "w": "office",
+          "es": "oficina",
+          "pos": "n",
+          "emoji": "🏢",
+          "ex": "She works in a small office near the station.",
+          "exEs": "Ella trabaja en una oficina pequeña cerca de la estación.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:factory",
+          "w": "factory",
+          "es": "fábrica",
+          "pos": "n",
+          "emoji": "🏭",
+          "ex": "My father works in a factory that makes shoes.",
+          "exEs": "Mi padre trabaja en una fábrica de zapatos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:salary",
+          "w": "salary",
+          "es": "sueldo, salario",
+          "pos": "n",
+          "emoji": "💵",
+          "ex": "He gets his salary on the last day of the month.",
+          "exEs": "Él recibe su sueldo el último día del mes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:uniform",
+          "w": "uniform",
+          "es": "uniforme",
+          "pos": "n",
+          "emoji": "🎽",
+          "ex": "The waiters wear a black uniform at this restaurant.",
+          "exEs": "Los meseros usan uniforme negro en este restaurante.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:meeting",
+          "w": "meeting",
+          "es": "reunión",
+          "pos": "n",
+          "emoji": "🗓️",
+          "ex": "We have a short meeting every morning at nine.",
+          "exEs": "Tenemos una reunión corta todas las mañanas a las nueve.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:company",
+          "w": "company",
+          "es": "empresa",
+          "pos": "n",
+          "emoji": "🏬",
+          "ex": "She works for a company that sells computers.",
+          "exEs": "Ella trabaja en una empresa que vende computadores.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:shift",
+          "w": "shift",
+          "es": "turno (de trabajo)",
+          "pos": "n",
+          "emoji": "⏰",
+          "ex": "I work the night shift on Saturdays.",
+          "exEs": "Trabajo el turno de la noche los sábados.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-27:employee",
+          "w": "employee",
+          "es": "empleado/a",
+          "pos": "n",
+          "emoji": "🪪",
+          "ex": "Every employee gets a free lunch on Fridays.",
+          "exEs": "Cada empleado recibe un almuerzo gratis los viernes.",
+          "level": "A2"
+        }
+      ],
+      "examples": [
+        {
+          "key": "fastmatch:jobs:astronaut",
+          "ex": "The astronaut sees the Earth from space."
+        },
+        {
+          "key": "fastmatch:jobs:scientist",
+          "ex": "The scientist studies tiny animals in the lab."
+        },
+        {
+          "key": "fastmatch:jobs:painter",
+          "ex": "The painter is making a picture of the sea."
+        },
+        {
+          "key": "fastmatch:jobs:singer",
+          "ex": "The singer has a beautiful voice."
+        },
+        {
+          "key": "fastmatch:jobs:judge",
+          "ex": "The judge listens to both sides before she decides."
+        },
+        {
+          "key": "fastmatch:jobs:photographer",
+          "ex": "The photographer takes pictures at weddings."
+        },
+        {
+          "key": "fastmatch:jobs:programmer",
+          "ex": "The programmer writes code for a new game."
+        },
+        {
+          "key": "fastmatch:jobs:mail carrier",
+          "ex": "The mail carrier brings letters every morning."
+        },
+        {
+          "key": "fastmatch:jobs:hairdresser",
+          "ex": "My hairdresser cuts my hair every two months."
+        },
+        {
+          "key": "fastmatch:jobs:detective",
+          "ex": "The detective is looking for clues."
+        },
+        {
+          "key": "fastmatch:jobs:guard",
+          "ex": "The guard stands at the door of the museum."
+        },
+        {
+          "key": "fastmatch:jobs:fisherman",
+          "ex": "The fisherman catches fish early in the morning."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 29
+    },
+    {
+      "id": "a2-vb-28",
+      "order": 28,
+      "cefr": "A2",
+      "title": {
+        "en": "Holidays and accommodation",
+        "es": "Vacaciones y alojamiento"
+      },
+      "theme": "holidays",
+      "unit": {
+        "level": "A2",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "fastmatch",
+          "pack": "travel",
+          "keys": [
+            "beach",
+            "mountain",
+            "tent",
+            "camera",
+            "compass",
+            "island",
+            "helicopter",
+            "volcano",
+            "castle",
+            "desert"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "id": "a2-vb-28:luggage",
+          "w": "luggage",
+          "es": "equipaje",
+          "pos": "n",
+          "emoji": "🧳",
+          "ex": "Please keep your luggage with you at the airport.",
+          "exEs": "Por favor, mantén tu equipaje contigo en el aeropuerto.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:reservation",
+          "w": "reservation",
+          "es": "reserva",
+          "pos": "n",
+          "emoji": "📝",
+          "ex": "I made a reservation for two nights at the hostel.",
+          "exEs": "Hice una reserva de dos noches en el hostal.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:tourist",
+          "w": "tourist",
+          "es": "turista",
+          "pos": "n",
+          "emoji": "📸",
+          "ex": "Many tourists visit the old town in summer.",
+          "exEs": "Muchos turistas visitan el casco antiguo en verano.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:excursion",
+          "w": "excursion",
+          "es": "excursión",
+          "pos": "n",
+          "emoji": "🚌",
+          "ex": "On Saturday we took an excursion to a small island.",
+          "exEs": "El sábado hicimos una excursión a una isla pequeña.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:souvenir",
+          "w": "souvenir",
+          "es": "recuerdo (de viaje)",
+          "pos": "n",
+          "emoji": "🎁",
+          "ex": "I bought a small souvenir for my grandmother.",
+          "exEs": "Compré un pequeño recuerdo para mi abuela.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:postcard",
+          "w": "postcard",
+          "es": "postal",
+          "pos": "n",
+          "emoji": "💌",
+          "ex": "She sent me a postcard from the beach.",
+          "exEs": "Ella me envió una postal desde la playa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:campsite",
+          "w": "campsite",
+          "es": "zona de camping",
+          "pos": "n",
+          "emoji": "⛺",
+          "ex": "The campsite is next to a quiet river.",
+          "exEs": "La zona de camping está junto a un río tranquilo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:sunscreen",
+          "w": "sunscreen",
+          "es": "protector solar",
+          "pos": "n",
+          "emoji": "🧴",
+          "ex": "Put on sunscreen before you go to the beach.",
+          "exEs": "Ponte protector solar antes de ir a la playa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:journey",
+          "w": "journey",
+          "es": "viaje (trayecto)",
+          "pos": "n",
+          "emoji": "🛣️",
+          "ex": "The journey from the city to the coast takes three hours.",
+          "exEs": "El viaje de la ciudad a la costa dura tres horas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:flight",
+          "w": "flight",
+          "es": "vuelo",
+          "pos": "n",
+          "emoji": "✈️",
+          "ex": "Our flight to Madrid leaves at seven in the morning.",
+          "exEs": "Nuestro vuelo a Madrid sale a las siete de la mañana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:view",
+          "w": "view",
+          "es": "vista",
+          "pos": "n",
+          "emoji": "🏞️",
+          "ex": "The hotel room has a beautiful view of the mountains.",
+          "exEs": "La habitación del hotel tiene una hermosa vista de las montañas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:brochure",
+          "w": "brochure",
+          "es": "folleto",
+          "pos": "n",
+          "emoji": "📄",
+          "ex": "The travel agent gave us a brochure with hotel prices.",
+          "exEs": "El agente de viajes nos dio un folleto con precios de hoteles.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:departure",
+          "w": "departure",
+          "es": "salida (de un viaje)",
+          "pos": "n",
+          "emoji": "🛫",
+          "ex": "The departure time is on your ticket.",
+          "exEs": "La hora de salida está en tu boleto.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-28:arrival",
+          "w": "arrival",
+          "es": "llegada",
+          "pos": "n",
+          "emoji": "🛬",
+          "ex": "Our arrival at the hotel was very late.",
+          "exEs": "Nuestra llegada al hotel fue muy tarde.",
+          "level": "A2"
+        }
+      ],
+      "examples": [
+        {
+          "key": "fastmatch:travel:beach",
+          "ex": "We swim at the beach every summer."
+        },
+        {
+          "key": "fastmatch:travel:mountain",
+          "ex": "Many people climb the mountain in July."
+        },
+        {
+          "key": "fastmatch:travel:tent",
+          "ex": "We slept in a tent near the lake."
+        },
+        {
+          "key": "fastmatch:travel:camera",
+          "ex": "I took the photo with my new camera."
+        },
+        {
+          "key": "fastmatch:travel:compass",
+          "ex": "A compass shows you where north is."
+        },
+        {
+          "key": "fastmatch:travel:island",
+          "ex": "The island is small, but it has a beautiful beach."
+        },
+        {
+          "key": "fastmatch:travel:helicopter",
+          "ex": "A helicopter flew over the city this morning."
+        },
+        {
+          "key": "fastmatch:travel:volcano",
+          "ex": "The volcano is not active now."
+        },
+        {
+          "key": "fastmatch:travel:castle",
+          "ex": "We visited an old castle on the hill."
+        },
+        {
+          "key": "fastmatch:travel:desert",
+          "ex": "It is very hot and dry in the desert."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "a2-vb-29",
+      "order": 29,
+      "cefr": "A2",
+      "title": {
+        "en": "Money and banking",
+        "es": "Dinero y banco"
+      },
+      "theme": "money",
+      "unit": {
+        "level": "A2",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-29:purse",
+          "w": "purse",
+          "es": "monedero, cartera (de mujer)",
+          "pos": "n",
+          "ex": "She put her keys and her phone in her purse.",
+          "exEs": "Ella puso las llaves y el teléfono en su cartera.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:banknote",
+          "w": "banknote",
+          "es": "billete",
+          "pos": "n",
+          "ex": "I paid with a banknote and got some coins back.",
+          "exEs": "Pagué con un billete y me devolvieron algunas monedas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:coupon",
+          "w": "coupon",
+          "es": "cupón",
+          "pos": "n",
+          "ex": "I have a coupon for a free coffee at the café.",
+          "exEs": "Tengo un cupón para un café gratis en la cafetería.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:bank account",
+          "w": "bank account",
+          "es": "cuenta bancaria",
+          "pos": "n",
+          "ex": "My parents opened a bank account for me last year.",
+          "exEs": "Mis padres me abrieron una cuenta bancaria el año pasado.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:savings",
+          "w": "savings",
+          "es": "ahorros",
+          "pos": "n",
+          "ex": "I put my savings in the bank every month.",
+          "exEs": "Pongo mis ahorros en el banco cada mes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:pocket money",
+          "w": "pocket money",
+          "es": "dinero de bolsillo, mesada",
+          "pos": "n",
+          "ex": "I get ten dollars of pocket money every week.",
+          "exEs": "Recibo diez dólares de mesada cada semana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:piggy bank",
+          "w": "piggy bank",
+          "es": "alcancía",
+          "pos": "n",
+          "ex": "My little brother puts every coin in his piggy bank.",
+          "exEs": "Mi hermanito pone cada moneda en su alcancía.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:allowance",
+          "w": "allowance",
+          "es": "mesada, asignación",
+          "pos": "n",
+          "ex": "Her weekly allowance is five dollars.",
+          "exEs": "Su mesada semanal es de cinco dólares.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:loan",
+          "w": "loan",
+          "es": "préstamo",
+          "pos": "n",
+          "ex": "My uncle took a loan to buy a small car.",
+          "exEs": "Mi tío pidió un préstamo para comprar un carro pequeño.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:debt",
+          "w": "debt",
+          "es": "deuda",
+          "pos": "n",
+          "ex": "They want to pay their debt before next year.",
+          "exEs": "Ellos quieren pagar su deuda antes del próximo año.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:tax",
+          "w": "tax",
+          "es": "impuesto",
+          "pos": "n",
+          "ex": "You pay tax on most things you buy.",
+          "exEs": "Pagas impuestos por la mayoría de las cosas que compras.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:fee",
+          "w": "fee",
+          "es": "tarifa, cuota",
+          "pos": "n",
+          "ex": "The museum charges a small fee for children.",
+          "exEs": "El museo cobra una pequeña tarifa a los niños.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:wage",
+          "w": "wage",
+          "es": "sueldo (por hora o semana)",
+          "pos": "n",
+          "ex": "His wage is low, but the hours are good.",
+          "exEs": "Su sueldo es bajo, pero el horario es bueno.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:currency",
+          "w": "currency",
+          "es": "moneda (de un país), divisa",
+          "pos": "n",
+          "ex": "The currency of Japan is the yen.",
+          "exEs": "La moneda de Japón es el yen.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:cheque",
+          "w": "cheque",
+          "es": "cheque",
+          "pos": "n",
+          "ex": "He wrote a cheque for the school trip.",
+          "exEs": "Él escribió un cheque para el viaje del colegio.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:cash machine",
+          "w": "cash machine",
+          "es": "cajero automático",
+          "pos": "n",
+          "ex": "I need to find a cash machine near here.",
+          "exEs": "Necesito encontrar un cajero automático cerca de aquí.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-29:invoice",
+          "w": "invoice",
+          "es": "factura",
+          "pos": "n",
+          "ex": "The company sent us an invoice for the work.",
+          "exEs": "La empresa nos envió una factura por el trabajo.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "a2-vb-30",
+      "order": 30,
+      "cefr": "A2",
+      "title": {
+        "en": "Technology and the internet",
+        "es": "Tecnología e internet"
+      },
+      "theme": "technology",
+      "unit": {
+        "level": "A2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-30:username",
+          "w": "username",
+          "es": "nombre de usuario",
+          "pos": "n",
+          "emoji": "👤",
+          "ex": "Choose a username that is easy to remember.",
+          "exEs": "Elige un nombre de usuario fácil de recordar.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:attachment",
+          "w": "attachment",
+          "es": "archivo adjunto",
+          "pos": "n",
+          "emoji": "📎",
+          "ex": "I sent the photos as an attachment in my email.",
+          "exEs": "Envié las fotos como archivo adjunto en mi correo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:social media",
+          "w": "social media",
+          "es": "redes sociales",
+          "pos": "n",
+          "emoji": "💬",
+          "ex": "She shares photos of her dog on social media.",
+          "exEs": "Ella comparte fotos de su perro en las redes sociales.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:video call",
+          "w": "video call",
+          "es": "videollamada",
+          "pos": "n",
+          "emoji": "📹",
+          "ex": "We have a video call with our cousins every Sunday.",
+          "exEs": "Hacemos una videollamada con nuestros primos todos los domingos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:text message",
+          "w": "text message",
+          "es": "mensaje de texto",
+          "pos": "n",
+          "emoji": "✉️",
+          "ex": "I sent her a text message, but she didn't reply.",
+          "exEs": "Le envié un mensaje de texto, pero no respondió.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:selfie",
+          "w": "selfie",
+          "es": "selfi, autofoto",
+          "pos": "n",
+          "emoji": "🤳",
+          "ex": "He took a selfie in front of the castle.",
+          "exEs": "Él se tomó una selfi frente al castillo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:wifi",
+          "w": "wifi",
+          "es": "wifi, internet inalámbrico",
+          "pos": "n",
+          "emoji": "📶",
+          "ex": "Is there free wifi in this café?",
+          "exEs": "¿Hay wifi gratis en esta cafetería?",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:search engine",
+          "w": "search engine",
+          "es": "buscador",
+          "pos": "n",
+          "emoji": "🔍",
+          "ex": "I looked for the answer with a search engine.",
+          "exEs": "Busqué la respuesta con un buscador.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:file",
+          "w": "file",
+          "es": "archivo",
+          "pos": "n",
+          "emoji": "📁",
+          "ex": "I saved the file on my computer.",
+          "exEs": "Guardé el archivo en mi computador.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:printer",
+          "w": "printer",
+          "es": "impresora",
+          "pos": "n",
+          "emoji": "🖨️",
+          "ex": "The printer is out of paper again.",
+          "exEs": "La impresora se quedó sin papel otra vez.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:speaker",
+          "w": "speaker",
+          "es": "parlante, altavoz",
+          "pos": "n",
+          "emoji": "🔊",
+          "ex": "She connected her phone to the speaker and played music.",
+          "exEs": "Ella conectó su teléfono al parlante y puso música.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:cable",
+          "w": "cable",
+          "es": "cable",
+          "pos": "n",
+          "emoji": "🔌",
+          "ex": "I need a new cable for my phone.",
+          "exEs": "Necesito un cable nuevo para mi teléfono.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:notification",
+          "w": "notification",
+          "es": "notificación",
+          "pos": "n",
+          "emoji": "🔔",
+          "ex": "I got a notification from my English class app.",
+          "exEs": "Recibí una notificación de la aplicación de mi clase de inglés.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-30:account",
+          "w": "account",
+          "es": "cuenta (de usuario)",
+          "pos": "n",
+          "emoji": "👤",
+          "ex": "You need an account to play this game online.",
+          "exEs": "Necesitas una cuenta para jugar este juego en línea.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 14
+    },
+    {
+      "id": "a2-vb-31",
+      "order": 31,
+      "cefr": "A2",
+      "title": {
+        "en": "Media and entertainment",
+        "es": "Medios y entretenimiento"
+      },
+      "theme": "media",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-31:series",
+          "w": "series",
+          "es": "serie (de televisión)",
+          "pos": "n",
+          "emoji": "📺",
+          "ex": "We watch a funny series after dinner.",
+          "exEs": "Vemos una serie divertida después de la cena.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:episode",
+          "w": "episode",
+          "es": "episodio, capítulo",
+          "pos": "n",
+          "emoji": "🎞️",
+          "ex": "I missed the last episode of my favourite show.",
+          "exEs": "Me perdí el último capítulo de mi programa favorito.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:channel",
+          "w": "channel",
+          "es": "canal",
+          "pos": "n",
+          "emoji": "📡",
+          "ex": "This channel shows football matches every Sunday.",
+          "exEs": "Este canal muestra partidos de fútbol todos los domingos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:newspaper",
+          "w": "newspaper",
+          "es": "periódico",
+          "pos": "n",
+          "emoji": "📰",
+          "ex": "My grandfather reads the newspaper every morning.",
+          "exEs": "Mi abuelo lee el periódico todas las mañanas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:magazine",
+          "w": "magazine",
+          "es": "revista",
+          "pos": "n",
+          "emoji": "📖",
+          "ex": "She bought a magazine about animals at the station.",
+          "exEs": "Ella compró una revista sobre animales en la estación.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:article",
+          "w": "article",
+          "es": "artículo",
+          "pos": "n",
+          "emoji": "📄",
+          "ex": "I read an interesting article about space today.",
+          "exEs": "Hoy leí un artículo interesante sobre el espacio.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:headline",
+          "w": "headline",
+          "es": "titular (de noticia)",
+          "pos": "n",
+          "emoji": "🗞️",
+          "ex": "The headline said that the team won the cup.",
+          "exEs": "El titular decía que el equipo ganó la copa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:actor",
+          "w": "actor",
+          "es": "actor",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "That actor is also a very good singer.",
+          "exEs": "Ese actor también es muy buen cantante.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:actress",
+          "w": "actress",
+          "es": "actriz",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "The actress won a prize for her new film.",
+          "exEs": "La actriz ganó un premio por su nueva película.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:director",
+          "w": "director",
+          "es": "director/a (de cine)",
+          "pos": "n",
+          "emoji": "🎬",
+          "ex": "The director of the film is from Mexico.",
+          "exEs": "El director de la película es de México.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:audience",
+          "w": "audience",
+          "es": "público, audiencia",
+          "pos": "n",
+          "emoji": "👏",
+          "ex": "The audience clapped for a long time.",
+          "exEs": "El público aplaudió durante mucho tiempo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:album",
+          "w": "album",
+          "es": "álbum",
+          "pos": "n",
+          "emoji": "💿",
+          "ex": "Their new album has twelve songs.",
+          "exEs": "Su nuevo álbum tiene doce canciones.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:subtitles",
+          "w": "subtitles",
+          "es": "subtítulos",
+          "pos": "n",
+          "emoji": "💬",
+          "ex": "I watch English films with Spanish subtitles.",
+          "exEs": "Veo películas en inglés con subtítulos en español.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:playlist",
+          "w": "playlist",
+          "es": "lista de reproducción",
+          "pos": "n",
+          "emoji": "🎶",
+          "ex": "I made a playlist for our trip.",
+          "exEs": "Hice una lista de reproducción para nuestro viaje.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:advert",
+          "w": "advert",
+          "es": "anuncio publicitario",
+          "pos": "n",
+          "emoji": "📢",
+          "ex": "There is a funny advert for chocolate on TV.",
+          "exEs": "Hay un anuncio divertido de chocolate en la tele.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:cartoon",
+          "w": "cartoon",
+          "es": "dibujos animados",
+          "pos": "n",
+          "emoji": "🐭",
+          "ex": "My little sister watches cartoons on Saturday mornings.",
+          "exEs": "Mi hermanita ve dibujos animados los sábados por la mañana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:comedy",
+          "w": "comedy",
+          "es": "comedia",
+          "pos": "n",
+          "emoji": "😂",
+          "ex": "We laughed a lot at the comedy last night.",
+          "exEs": "Nos reímos mucho con la comedia anoche.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:documentary",
+          "w": "documentary",
+          "es": "documental",
+          "pos": "n",
+          "emoji": "🎥",
+          "ex": "The documentary about whales was very interesting.",
+          "exEs": "El documental sobre ballenas fue muy interesante.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-31:reporter",
+          "w": "reporter",
+          "es": "reportero/a",
+          "pos": "n",
+          "emoji": "🎙️",
+          "ex": "A reporter asked the mayor some questions.",
+          "exEs": "Un reportero le hizo algunas preguntas al alcalde.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 19
+    },
+    {
+      "id": "a2-vb-32",
+      "order": 32,
+      "cefr": "A2",
+      "title": {
+        "en": "Furniture and household",
+        "es": "Muebles y hogar"
+      },
+      "theme": "household",
+      "unit": {
+        "level": "A2",
+        "n": 12
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-32:armchair",
+          "w": "armchair",
+          "es": "sillón",
+          "pos": "n",
+          "emoji": "🛋️",
+          "ex": "Grandpa sleeps in the armchair after lunch.",
+          "exEs": "El abuelo duerme en el sillón después del almuerzo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:carpet",
+          "w": "carpet",
+          "es": "alfombra",
+          "pos": "n",
+          "emoji": "🟫",
+          "ex": "There is a soft carpet in the living room.",
+          "exEs": "Hay una alfombra suave en la sala.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:curtain",
+          "w": "curtain",
+          "es": "cortina",
+          "pos": "n",
+          "emoji": "🪟",
+          "ex": "Please close the curtain; the sun is too bright.",
+          "exEs": "Por favor, cierra la cortina; el sol está muy fuerte.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:cushion",
+          "w": "cushion",
+          "es": "cojín",
+          "pos": "n",
+          "emoji": "🛋️",
+          "ex": "She put a red cushion on the sofa.",
+          "exEs": "Ella puso un cojín rojo en el sofá.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:lamp",
+          "w": "lamp",
+          "es": "lámpara",
+          "pos": "n",
+          "emoji": "💡",
+          "ex": "I read in bed with a small lamp.",
+          "exEs": "Leo en la cama con una lámpara pequeña.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:drawer",
+          "w": "drawer",
+          "es": "cajón",
+          "pos": "n",
+          "emoji": "🗄️",
+          "ex": "The scissors are in the top drawer.",
+          "exEs": "Las tijeras están en el cajón de arriba.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:fridge",
+          "w": "fridge",
+          "es": "nevera, refrigerador",
+          "pos": "n",
+          "emoji": "🧊",
+          "ex": "There is some milk in the fridge.",
+          "exEs": "Hay algo de leche en la nevera.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:pillow",
+          "w": "pillow",
+          "es": "almohada",
+          "pos": "n",
+          "emoji": "🛏️",
+          "ex": "I need a softer pillow for my bed.",
+          "exEs": "Necesito una almohada más suave para mi cama.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:blanket",
+          "w": "blanket",
+          "es": "manta, cobija",
+          "pos": "n",
+          "emoji": "🛌",
+          "ex": "It's cold; can I have another blanket?",
+          "exEs": "Hace frío; ¿puedo tener otra cobija?",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:vase",
+          "w": "vase",
+          "es": "jarrón",
+          "pos": "n",
+          "emoji": "🏺",
+          "ex": "She put the flowers in a vase on the table.",
+          "exEs": "Ella puso las flores en un jarrón sobre la mesa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:balcony",
+          "w": "balcony",
+          "es": "balcón",
+          "pos": "n",
+          "emoji": "🏙️",
+          "ex": "We have breakfast on the balcony in summer.",
+          "exEs": "Desayunamos en el balcón en verano.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:stairs",
+          "w": "stairs",
+          "es": "escaleras",
+          "pos": "n",
+          "emoji": "🪜",
+          "ex": "My room is at the top of the stairs.",
+          "exEs": "Mi cuarto está al final de las escaleras.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:fireplace",
+          "w": "fireplace",
+          "es": "chimenea",
+          "pos": "n",
+          "emoji": "🔥",
+          "ex": "The cat sleeps in front of the fireplace.",
+          "exEs": "El gato duerme frente a la chimenea.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:doorbell",
+          "w": "doorbell",
+          "es": "timbre",
+          "pos": "n",
+          "emoji": "🔔",
+          "ex": "The doorbell rang, so I opened the door.",
+          "exEs": "Sonó el timbre, así que abrí la puerta.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:mattress",
+          "w": "mattress",
+          "es": "colchón",
+          "pos": "n",
+          "emoji": "🛏️",
+          "ex": "This mattress is hard, but my back feels fine.",
+          "exEs": "Este colchón es duro, pero mi espalda está bien.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:sideboard",
+          "w": "sideboard",
+          "es": "aparador",
+          "pos": "n",
+          "emoji": "🗄️",
+          "ex": "The sideboard in the dining room is full of old photos.",
+          "exEs": "El aparador del comedor está lleno de fotos antiguas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:radiator",
+          "w": "radiator",
+          "es": "calefactor, radiador",
+          "pos": "n",
+          "emoji": "♨️",
+          "ex": "The radiator is hot, so don't touch it.",
+          "exEs": "El radiador está caliente, así que no lo toques.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:ironing board",
+          "w": "ironing board",
+          "es": "tabla de planchar",
+          "pos": "n",
+          "emoji": "👔",
+          "ex": "Put the shirt on the ironing board, please.",
+          "exEs": "Pon la camisa en la tabla de planchar, por favor.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:hairdryer",
+          "w": "hairdryer",
+          "es": "secador de pelo",
+          "pos": "n",
+          "emoji": "💇",
+          "ex": "My sister dries her hair with a hairdryer.",
+          "exEs": "Mi hermana se seca el pelo con un secador.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:freezer",
+          "w": "freezer",
+          "es": "congelador",
+          "pos": "n",
+          "emoji": "❄️",
+          "ex": "The ice cream is in the freezer.",
+          "exEs": "El helado está en el congelador.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-32:bedside table",
+          "w": "bedside table",
+          "es": "mesita de noche",
+          "pos": "n",
+          "emoji": "🛏️",
+          "ex": "My phone is on the bedside table.",
+          "exEs": "Mi teléfono está en la mesita de noche.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "quiz"
+      ],
+      "size": 21
+    },
+    {
+      "id": "a2-vb-33",
+      "order": 33,
+      "cefr": "A2",
+      "title": {
+        "en": "School and education",
+        "es": "Escuela y educación"
+      },
+      "theme": "school",
+      "unit": {
+        "level": "A2",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-33:exam",
+          "w": "exam",
+          "es": "examen",
+          "pos": "n",
+          "ex": "I have an English exam on Monday.",
+          "exEs": "Tengo un examen de inglés el lunes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:timetable",
+          "w": "timetable",
+          "es": "horario",
+          "pos": "n",
+          "ex": "Check the timetable to see when your class starts.",
+          "exEs": "Mira el horario para saber cuándo empieza tu clase.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:textbook",
+          "w": "textbook",
+          "es": "libro de texto",
+          "pos": "n",
+          "ex": "Please open your textbook at page twenty.",
+          "exEs": "Por favor, abran su libro de texto en la página veinte.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:headteacher",
+          "w": "headteacher",
+          "es": "director/a del colegio",
+          "pos": "n",
+          "ex": "The headteacher spoke to all the students today.",
+          "exEs": "La directora habló con todos los estudiantes hoy.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:report card",
+          "w": "report card",
+          "es": "boletín de notas",
+          "pos": "n",
+          "ex": "I got my report card and showed it to my parents.",
+          "exEs": "Recibí mi boletín de notas y se lo mostré a mis padres.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:exam paper",
+          "w": "exam paper",
+          "es": "hoja de examen",
+          "pos": "n",
+          "ex": "Write your name on the exam paper first.",
+          "exEs": "Escribe primero tu nombre en la hoja del examen.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:presentation",
+          "w": "presentation",
+          "es": "presentación, exposición",
+          "pos": "n",
+          "ex": "Our presentation about animals lasts five minutes.",
+          "exEs": "Nuestra presentación sobre animales dura cinco minutos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:essay",
+          "w": "essay",
+          "es": "ensayo, redacción",
+          "pos": "n",
+          "ex": "We must write a short essay about our town.",
+          "exEs": "Debemos escribir un ensayo corto sobre nuestro pueblo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:course",
+          "w": "course",
+          "es": "curso",
+          "pos": "n",
+          "ex": "She is taking an English course at night.",
+          "exEs": "Ella está tomando un curso de inglés por la noche.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:degree",
+          "w": "degree",
+          "es": "título universitario",
+          "pos": "n",
+          "ex": "My aunt has a degree in biology.",
+          "exEs": "Mi tía tiene un título en biología.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:scholarship",
+          "w": "scholarship",
+          "es": "beca",
+          "pos": "n",
+          "ex": "He won a scholarship to study in Canada.",
+          "exEs": "Él ganó una beca para estudiar en Canadá.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:semester",
+          "w": "semester",
+          "es": "semestre",
+          "pos": "n",
+          "ex": "The second semester starts in August.",
+          "exEs": "El segundo semestre empieza en agosto.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:certificate",
+          "w": "certificate",
+          "es": "certificado",
+          "pos": "n",
+          "ex": "You get a certificate when you finish the course.",
+          "exEs": "Recibes un certificado cuando terminas el curso.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:assignment",
+          "w": "assignment",
+          "es": "trabajo, tarea asignada",
+          "pos": "n",
+          "ex": "The teacher gave us a long assignment for the weekend.",
+          "exEs": "El profesor nos dejó un trabajo largo para el fin de semana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:tutor",
+          "w": "tutor",
+          "es": "tutor/a",
+          "pos": "n",
+          "ex": "I have a tutor who helps me with maths.",
+          "exEs": "Tengo un tutor que me ayuda con las matemáticas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:lecture",
+          "w": "lecture",
+          "es": "conferencia, clase magistral",
+          "pos": "n",
+          "ex": "The lecture about history was long but interesting.",
+          "exEs": "La conferencia sobre historia fue larga pero interesante.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:campus",
+          "w": "campus",
+          "es": "campus universitario",
+          "pos": "n",
+          "ex": "The university campus has a big library and a park.",
+          "exEs": "El campus de la universidad tiene una biblioteca grande y un parque.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-33:graduation",
+          "w": "graduation",
+          "es": "graduación",
+          "pos": "n",
+          "ex": "The whole family came to my graduation.",
+          "exEs": "Toda la familia vino a mi graduación.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "a2-vb-34",
+      "order": 34,
+      "cefr": "A2",
+      "title": {
+        "en": "Cooking and recipes",
+        "es": "Cocinar y recetas"
+      },
+      "theme": "cooking",
+      "unit": {
+        "level": "A2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-34:recipe",
+          "w": "recipe",
+          "es": "receta",
+          "pos": "n",
+          "emoji": "📖",
+          "ex": "This recipe needs three eggs and some flour.",
+          "exEs": "Esta receta necesita tres huevos y algo de harina.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:ingredient",
+          "w": "ingredient",
+          "es": "ingrediente",
+          "pos": "n",
+          "emoji": "🧂",
+          "ex": "Sugar is the main ingredient in this cake.",
+          "exEs": "El azúcar es el ingrediente principal de este pastel.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:flour",
+          "w": "flour",
+          "es": "harina",
+          "pos": "n",
+          "emoji": "🌾",
+          "ex": "Mix the flour with milk and two eggs.",
+          "exEs": "Mezcla la harina con leche y dos huevos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:butter",
+          "w": "butter",
+          "es": "mantequilla",
+          "pos": "n",
+          "emoji": "🧈",
+          "ex": "Spread some butter on your bread.",
+          "exEs": "Unta algo de mantequilla en tu pan.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:oil",
+          "w": "oil",
+          "es": "aceite",
+          "pos": "n",
+          "emoji": "🫒",
+          "ex": "Heat a little oil in the pan.",
+          "exEs": "Calienta un poco de aceite en la sartén.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:vinegar",
+          "w": "vinegar",
+          "es": "vinagre",
+          "pos": "n",
+          "emoji": "🍶",
+          "ex": "I put oil and vinegar on my salad.",
+          "exEs": "Le echo aceite y vinagre a mi ensalada.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:sauce",
+          "w": "sauce",
+          "es": "salsa",
+          "pos": "n",
+          "emoji": "🥫",
+          "ex": "The sauce is too spicy for the children.",
+          "exEs": "La salsa es demasiado picante para los niños.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:frying pan",
+          "w": "frying pan",
+          "es": "sartén",
+          "pos": "n",
+          "emoji": "🍳",
+          "ex": "Cook the eggs in a hot frying pan.",
+          "exEs": "Cocina los huevos en una sartén caliente.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:saucepan",
+          "w": "saucepan",
+          "es": "olla pequeña, cacerola",
+          "pos": "n",
+          "emoji": "🍲",
+          "ex": "Boil the water in a small saucepan.",
+          "exEs": "Hierve el agua en una olla pequeña.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:chopping board",
+          "w": "chopping board",
+          "es": "tabla de cortar",
+          "pos": "n",
+          "emoji": "🔪",
+          "ex": "Use a wooden chopping board for the vegetables.",
+          "exEs": "Usa una tabla de cortar de madera para las verduras.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:tablespoon",
+          "w": "tablespoon",
+          "es": "cucharada",
+          "pos": "n",
+          "emoji": "🥄",
+          "ex": "Add one tablespoon of honey to the tea.",
+          "exEs": "Añade una cucharada de miel al té.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:teaspoon",
+          "w": "teaspoon",
+          "es": "cucharadita",
+          "pos": "n",
+          "emoji": "🥄",
+          "ex": "Put a teaspoon of salt in the soup.",
+          "exEs": "Pon una cucharadita de sal en la sopa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:dough",
+          "w": "dough",
+          "es": "masa",
+          "pos": "n",
+          "emoji": "🫓",
+          "ex": "Roll out the dough and cut it into circles.",
+          "exEs": "Extiende la masa y córtala en círculos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:cookbook",
+          "w": "cookbook",
+          "es": "libro de cocina",
+          "pos": "n",
+          "emoji": "📕",
+          "ex": "My mother has an old cookbook from her mother.",
+          "exEs": "Mi madre tiene un libro de cocina antiguo de su mamá.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:grater",
+          "w": "grater",
+          "es": "rallador",
+          "pos": "n",
+          "emoji": "🧀",
+          "ex": "Use a grater to make small pieces of cheese.",
+          "exEs": "Usa un rallador para hacer trocitos pequeños de queso.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:rolling pin",
+          "w": "rolling pin",
+          "es": "rodillo de cocina",
+          "pos": "n",
+          "ex": "She used a rolling pin to make the dough flat.",
+          "exEs": "Ella usó un rodillo para aplanar la masa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:tray",
+          "w": "tray",
+          "es": "bandeja",
+          "pos": "n",
+          "emoji": "🍽️",
+          "ex": "Put the cookies on the tray and bake them.",
+          "exEs": "Pon las galletas en la bandeja y hornéalas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:lid",
+          "w": "lid",
+          "es": "tapa",
+          "pos": "n",
+          "ex": "Put the lid on the pot so the soup stays hot.",
+          "exEs": "Ponle la tapa a la olla para que la sopa siga caliente.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:jar",
+          "w": "jar",
+          "es": "frasco",
+          "pos": "n",
+          "emoji": "🫙",
+          "ex": "There is a jar of jam in the cupboard.",
+          "exEs": "Hay un frasco de mermelada en la alacena.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:ladle",
+          "w": "ladle",
+          "es": "cucharón",
+          "pos": "n",
+          "emoji": "🥄",
+          "ex": "Use a ladle to put the soup in the bowls.",
+          "exEs": "Usa un cucharón para servir la sopa en los platos hondos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:peeler",
+          "w": "peeler",
+          "es": "pelador",
+          "pos": "n",
+          "emoji": "🥕",
+          "ex": "A peeler helps you take the skin off a potato.",
+          "exEs": "Un pelador te ayuda a quitarle la cáscara a una papa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:oven glove",
+          "w": "oven glove",
+          "es": "guante de cocina",
+          "pos": "n",
+          "emoji": "🧤",
+          "ex": "Wear an oven glove; the tray is very hot.",
+          "exEs": "Ponte un guante de cocina; la bandeja está muy caliente.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:mixing bowl",
+          "w": "mixing bowl",
+          "es": "bol para mezclar",
+          "pos": "n",
+          "emoji": "🥣",
+          "ex": "Break the eggs into a big mixing bowl.",
+          "exEs": "Rompe los huevos en un bol grande para mezclar.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-34:colander",
+          "w": "colander",
+          "es": "colador",
+          "pos": "n",
+          "ex": "Pour the pasta into a colander to remove the water.",
+          "exEs": "Echa la pasta en un colador para quitarle el agua.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 24
+    },
+    {
+      "id": "a2-vb-35",
+      "order": 35,
+      "cefr": "A2",
+      "title": {
+        "en": "Health and medicine",
+        "es": "Salud y medicinas"
+      },
+      "theme": "health",
+      "unit": {
+        "level": "A2",
+        "n": 14
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-35:pill",
+          "w": "pill",
+          "es": "pastilla",
+          "pos": "n",
+          "emoji": "💊",
+          "ex": "Take one pill after breakfast and one after dinner.",
+          "exEs": "Toma una pastilla después del desayuno y otra después de la cena.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:bandage",
+          "w": "bandage",
+          "es": "venda",
+          "pos": "n",
+          "emoji": "🩹",
+          "ex": "The nurse put a bandage on my knee.",
+          "exEs": "La enfermera me puso una venda en la rodilla.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:plaster",
+          "w": "plaster",
+          "es": "curita, tirita",
+          "pos": "n",
+          "emoji": "🩹",
+          "ex": "I put a plaster on my finger after I cut it.",
+          "exEs": "Me puse una curita en el dedo después de cortarme.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:thermometer",
+          "w": "thermometer",
+          "es": "termómetro",
+          "pos": "n",
+          "emoji": "🌡️",
+          "ex": "Use the thermometer to check your temperature.",
+          "exEs": "Usa el termómetro para medir tu temperatura.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:prescription",
+          "w": "prescription",
+          "es": "receta médica",
+          "pos": "n",
+          "emoji": "📝",
+          "ex": "The doctor gave me a prescription for the cough.",
+          "exEs": "El médico me dio una receta para la tos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:waiting room",
+          "w": "waiting room",
+          "es": "sala de espera",
+          "pos": "n",
+          "emoji": "🪑",
+          "ex": "We sat in the waiting room for twenty minutes.",
+          "exEs": "Nos sentamos veinte minutos en la sala de espera.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:ambulance",
+          "w": "ambulance",
+          "es": "ambulancia",
+          "pos": "n",
+          "emoji": "🚑",
+          "ex": "An ambulance arrived in five minutes.",
+          "exEs": "Una ambulancia llegó en cinco minutos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:symptom",
+          "w": "symptom",
+          "es": "síntoma",
+          "pos": "n",
+          "emoji": "🤒",
+          "ex": "A sore throat is a common symptom of a cold.",
+          "exEs": "El dolor de garganta es un síntoma común del resfriado.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:injury",
+          "w": "injury",
+          "es": "lesión, herida",
+          "pos": "n",
+          "emoji": "🤕",
+          "ex": "He missed the game because of a knee injury.",
+          "exEs": "Él se perdió el partido por una lesión de rodilla.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:allergy",
+          "w": "allergy",
+          "es": "alergia",
+          "pos": "n",
+          "emoji": "🤧",
+          "ex": "She has an allergy to nuts.",
+          "exEs": "Ella tiene alergia a las nueces.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:ointment",
+          "w": "ointment",
+          "es": "pomada, ungüento",
+          "pos": "n",
+          "emoji": "🧴",
+          "ex": "Put this ointment on the red skin twice a day.",
+          "exEs": "Ponte esta pomada en la piel enrojecida dos veces al día.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:flu",
+          "w": "flu",
+          "es": "gripe",
+          "pos": "n",
+          "emoji": "🤧",
+          "ex": "Half of my class has the flu this week.",
+          "exEs": "La mitad de mi clase tiene gripe esta semana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:vaccine",
+          "w": "vaccine",
+          "es": "vacuna",
+          "pos": "n",
+          "emoji": "💉",
+          "ex": "Children get a vaccine to stay healthy.",
+          "exEs": "Los niños reciben una vacuna para mantenerse sanos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:crutches",
+          "w": "crutches",
+          "es": "muletas",
+          "pos": "n",
+          "emoji": "🩼",
+          "ex": "He walked with crutches after the accident.",
+          "exEs": "Él caminó con muletas después del accidente.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-35:pharmacist",
+          "w": "pharmacist",
+          "es": "farmacéutico/a",
+          "pos": "n",
+          "emoji": "👩‍⚕️",
+          "ex": "The pharmacist explained how to use the medicine.",
+          "exEs": "El farmacéutico explicó cómo usar la medicina.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 15
+    },
+    {
+      "id": "a2-vb-36",
+      "order": 36,
+      "cefr": "A2",
+      "title": {
+        "en": "Sport and fitness",
+        "es": "Deporte y forma física"
+      },
+      "theme": "sport",
+      "unit": {
+        "level": "A2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-36:referee",
+          "w": "referee",
+          "es": "árbitro",
+          "pos": "n",
+          "emoji": "🟨",
+          "ex": "The referee blew the whistle and the game began.",
+          "exEs": "El árbitro pitó y el partido comenzó.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:captain",
+          "w": "captain",
+          "es": "capitán/a",
+          "pos": "n",
+          "emoji": "🧢",
+          "ex": "Our captain scored two goals today.",
+          "exEs": "Nuestro capitán marcó dos goles hoy.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:penalty",
+          "w": "penalty",
+          "es": "penalti",
+          "pos": "n",
+          "emoji": "🥅",
+          "ex": "He scored a penalty in the last minute.",
+          "exEs": "Él metió un penalti en el último minuto.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:scoreboard",
+          "w": "scoreboard",
+          "es": "marcador",
+          "pos": "n",
+          "emoji": "📊",
+          "ex": "The scoreboard shows two goals for each team.",
+          "exEs": "El marcador muestra dos goles para cada equipo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:champion",
+          "w": "champion",
+          "es": "campeón/campeona",
+          "pos": "n",
+          "emoji": "🏆",
+          "ex": "Our school is the champion of the city this year.",
+          "exEs": "Nuestro colegio es el campeón de la ciudad este año.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:tournament",
+          "w": "tournament",
+          "es": "torneo",
+          "pos": "n",
+          "emoji": "🏅",
+          "ex": "The tennis tournament starts on Friday.",
+          "exEs": "El torneo de tenis empieza el viernes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:racket",
+          "w": "racket",
+          "es": "raqueta",
+          "pos": "n",
+          "emoji": "🎾",
+          "ex": "I need a new racket for tomorrow's match.",
+          "exEs": "Necesito una raqueta nueva para el partido de mañana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:helmet",
+          "w": "helmet",
+          "es": "casco",
+          "pos": "n",
+          "emoji": "⛑️",
+          "ex": "Always wear a helmet when you ride a bike.",
+          "exEs": "Usa siempre un casco cuando montes en bicicleta.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:medal",
+          "w": "medal",
+          "es": "medalla",
+          "pos": "n",
+          "emoji": "🥇",
+          "ex": "He won a gold medal at the swimming race.",
+          "exEs": "Él ganó una medalla de oro en la carrera de natación.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:trophy",
+          "w": "trophy",
+          "es": "trofeo",
+          "pos": "n",
+          "emoji": "🏆",
+          "ex": "The winners lifted the trophy above their heads.",
+          "exEs": "Los ganadores levantaron el trofeo sobre sus cabezas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:training",
+          "w": "training",
+          "es": "entrenamiento",
+          "pos": "n",
+          "emoji": "🏋️",
+          "ex": "We have training every Tuesday and Thursday.",
+          "exEs": "Tenemos entrenamiento todos los martes y jueves.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:warm-up",
+          "w": "warm-up",
+          "es": "calentamiento",
+          "pos": "n",
+          "emoji": "🤸",
+          "ex": "A short warm-up helps you avoid injuries.",
+          "exEs": "Un calentamiento corto te ayuda a evitar lesiones.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:marathon",
+          "w": "marathon",
+          "es": "maratón",
+          "pos": "n",
+          "emoji": "🏃",
+          "ex": "My uncle ran a marathon in under four hours.",
+          "exEs": "Mi tío corrió un maratón en menos de cuatro horas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:athlete",
+          "w": "athlete",
+          "es": "atleta, deportista",
+          "pos": "n",
+          "emoji": "🏃‍♀️",
+          "ex": "An athlete must sleep well and eat healthy food.",
+          "exEs": "Un atleta debe dormir bien y comer comida saludable.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:supporter",
+          "w": "supporter",
+          "es": "hincha, seguidor/a",
+          "pos": "n",
+          "emoji": "📣",
+          "ex": "He is a big supporter of the local team.",
+          "exEs": "Él es un gran hincha del equipo local.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:treadmill",
+          "w": "treadmill",
+          "es": "cinta de correr",
+          "pos": "n",
+          "emoji": "🏃",
+          "ex": "I run on the treadmill when it rains.",
+          "exEs": "Corro en la cinta cuando llueve.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:dumbbell",
+          "w": "dumbbell",
+          "es": "mancuerna, pesa",
+          "pos": "n",
+          "emoji": "🏋️",
+          "ex": "She lifts a small dumbbell every morning.",
+          "exEs": "Ella levanta una mancuerna pequeña todas las mañanas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-36:pitch",
+          "w": "pitch",
+          "es": "cancha, campo de juego",
+          "pos": "n",
+          "emoji": "🏟️",
+          "ex": "The players walked onto the pitch.",
+          "exEs": "Los jugadores salieron a la cancha.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "a2-vb-37",
+      "order": 37,
+      "cefr": "A2",
+      "title": {
+        "en": "Festivals and traditions",
+        "es": "Festivales y tradiciones"
+      },
+      "theme": "festivals",
+      "unit": {
+        "level": "A2",
+        "n": 4
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-37:carnival",
+          "w": "carnival",
+          "es": "carnaval",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "People dance in the streets during the carnival.",
+          "exEs": "La gente baila en las calles durante el carnaval.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:parade",
+          "w": "parade",
+          "es": "desfile",
+          "pos": "n",
+          "emoji": "🎺",
+          "ex": "We watched the parade from our balcony.",
+          "exEs": "Vimos el desfile desde nuestro balcón.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:mask",
+          "w": "mask",
+          "es": "máscara, antifaz",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "He wore a funny mask at the carnival.",
+          "exEs": "Él llevó una máscara graciosa en el carnaval.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:lantern",
+          "w": "lantern",
+          "es": "farol, linterna decorativa",
+          "pos": "n",
+          "emoji": "🏮",
+          "ex": "The children carried paper lanterns in the dark.",
+          "exEs": "Los niños llevaron faroles de papel en la oscuridad.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:procession",
+          "w": "procession",
+          "es": "procesión",
+          "pos": "n",
+          "emoji": "🕯️",
+          "ex": "A long procession walked slowly through the town.",
+          "exEs": "Una larga procesión caminó despacio por el pueblo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:ceremony",
+          "w": "ceremony",
+          "es": "ceremonia",
+          "pos": "n",
+          "emoji": "🏛️",
+          "ex": "The opening ceremony starts at six o'clock.",
+          "exEs": "La ceremonia de apertura empieza a las seis en punto.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:anniversary",
+          "w": "anniversary",
+          "es": "aniversario",
+          "pos": "n",
+          "emoji": "💍",
+          "ex": "My parents celebrate their anniversary every May.",
+          "exEs": "Mis padres celebran su aniversario todos los mayos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:tradition",
+          "w": "tradition",
+          "es": "tradición",
+          "pos": "n",
+          "emoji": "🏺",
+          "ex": "Eating together on Sunday is a family tradition.",
+          "exEs": "Comer juntos los domingos es una tradición familiar.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:greeting card",
+          "w": "greeting card",
+          "es": "tarjeta de felicitación",
+          "pos": "n",
+          "emoji": "💌",
+          "ex": "I wrote a greeting card for my grandmother's birthday.",
+          "exEs": "Escribí una tarjeta de felicitación para el cumpleaños de mi abuela.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:festival",
+          "w": "festival",
+          "es": "festival",
+          "pos": "n",
+          "emoji": "🎪",
+          "ex": "There is a music festival in our town every summer.",
+          "exEs": "Hay un festival de música en nuestro pueblo cada verano.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:feast",
+          "w": "feast",
+          "es": "banquete, festín",
+          "pos": "n",
+          "emoji": "🍽️",
+          "ex": "On New Year's Eve, we have a big feast.",
+          "exEs": "En Nochevieja hacemos un gran banquete.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-37:bonfire",
+          "w": "bonfire",
+          "es": "fogata",
+          "pos": "n",
+          "emoji": "🔥",
+          "ex": "We sat around the bonfire and sang songs.",
+          "exEs": "Nos sentamos alrededor de la fogata y cantamos canciones.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 12
+    },
+    {
+      "id": "a2-vb-38",
+      "order": 38,
+      "cefr": "A2",
+      "title": {
+        "en": "Places to go: travel, fun and learning",
+        "es": "Lugares a donde ir: viajes, diversión y aprendizaje"
+      },
+      "theme": "places-leisure",
+      "unit": {
+        "level": "A2",
+        "n": 5
+      },
+      "refs": [
+        {
+          "source": "places",
+          "types": [
+            "an airport",
+            "an aquarium",
+            "an arcade",
+            "an art gallery",
+            "a bike rental",
+            "a boat rental",
+            "a botanical garden",
+            "a bowling alley",
+            "a bus terminal",
+            "a concert hall",
+            "a dance studio",
+            "a flea market",
+            "a gas station",
+            "an ice rink",
+            "a kindergarten",
+            "a photo studio",
+            "a playground",
+            "a pottery studio",
+            "a taxi station",
+            "a theatre",
+            "a university"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "key": "places:taxi:airport",
+          "es": "aeropuerto",
+          "ex": "Can you take me to the airport, please?",
+          "exEs": "¿Puede llevarme al aeropuerto, por favor?"
+        },
+        {
+          "key": "places:taxi:aquarium",
+          "es": "acuario",
+          "ex": "Can you take me to the aquarium, please?",
+          "exEs": "¿Puede llevarme al acuario, por favor?"
+        },
+        {
+          "key": "places:taxi:arcade",
+          "es": "sala de videojuegos",
+          "ex": "I want to play video games at the arcade.",
+          "exEs": "Quiero jugar videojuegos en la sala de videojuegos."
+        },
+        {
+          "key": "places:taxi:art gallery",
+          "es": "galería de arte",
+          "ex": "We want to see some paintings at the art gallery.",
+          "exEs": "Queremos ver unas pinturas en la galería de arte."
+        },
+        {
+          "key": "places:taxi:bike rental",
+          "es": "alquiler de bicicletas",
+          "ex": "I want to rent a bike at the bike rental.",
+          "exEs": "Quiero alquilar una bicicleta en el alquiler de bicicletas."
+        },
+        {
+          "key": "places:taxi:boat rental",
+          "es": "alquiler de botes",
+          "ex": "We are going to the boat rental to go on the lake.",
+          "exEs": "Vamos al alquiler de botes para pasear por el lago."
+        },
+        {
+          "key": "places:taxi:botanical garden",
+          "es": "jardín botánico",
+          "ex": "I want to see the flowers in the botanical garden.",
+          "exEs": "Quiero ver las flores en el jardín botánico."
+        },
+        {
+          "key": "places:taxi:bowling alley",
+          "es": "bolera",
+          "ex": "My friends are waiting for me at the bowling alley.",
+          "exEs": "Mis amigos me esperan en la bolera."
+        },
+        {
+          "key": "places:taxi:bus terminal",
+          "es": "terminal de buses",
+          "ex": "I need to catch a bus at the bus terminal.",
+          "exEs": "Necesito tomar un bus en la terminal de buses."
+        },
+        {
+          "key": "places:taxi:concert hall",
+          "es": "sala de conciertos",
+          "ex": "The show starts soon. Take me to the concert hall, please.",
+          "exEs": "El espectáculo empieza pronto. Lléveme a la sala de conciertos, por favor."
+        },
+        {
+          "key": "places:taxi:dance studio",
+          "es": "estudio de baile",
+          "ex": "I have a salsa class at the dance studio.",
+          "exEs": "Tengo una clase de salsa en el estudio de baile."
+        },
+        {
+          "key": "places:taxi:flea market",
+          "es": "mercado de las pulgas",
+          "ex": "I want to find old things at the flea market.",
+          "exEs": "Quiero encontrar cosas antiguas en el mercado de las pulgas."
+        },
+        {
+          "key": "places:taxi:gas station",
+          "es": "estación de gasolina",
+          "ex": "We need gas. Please stop at the gas station.",
+          "exEs": "Necesitamos gasolina. Por favor, pare en la estación de gasolina."
+        },
+        {
+          "key": "places:taxi:ice rink",
+          "es": "pista de patinaje sobre hielo",
+          "ex": "I want to go skating at the ice rink.",
+          "exEs": "Quiero ir a patinar en la pista de hielo."
+        },
+        {
+          "key": "places:taxi:kindergarten",
+          "es": "jardín infantil",
+          "ex": "My little sister is at the kindergarten. Please take me there.",
+          "exEs": "Mi hermanita está en el jardín infantil. Por favor, lléveme allí."
+        },
+        {
+          "key": "places:taxi:photo studio",
+          "es": "estudio fotográfico",
+          "ex": "I need a passport photo from the photo studio.",
+          "exEs": "Necesito una foto de pasaporte del estudio fotográfico."
+        },
+        {
+          "key": "places:taxi:playground",
+          "es": "parque infantil",
+          "ex": "The children want to play at the playground.",
+          "exEs": "Los niños quieren jugar en el parque infantil."
+        },
+        {
+          "key": "places:taxi:pottery studio",
+          "es": "taller de cerámica",
+          "ex": "I have a class at the pottery studio today.",
+          "exEs": "Hoy tengo una clase en el taller de cerámica."
+        },
+        {
+          "key": "places:taxi:taxi station",
+          "es": "estación de taxis",
+          "ex": "Please wait for me at the taxi station.",
+          "exEs": "Por favor, espéreme en la estación de taxis."
+        },
+        {
+          "key": "places:taxi:theatre",
+          "es": "teatro",
+          "ex": "We have tickets for the theatre tonight.",
+          "exEs": "Tenemos entradas para el teatro esta noche."
+        },
+        {
+          "key": "places:taxi:university",
+          "es": "universidad",
+          "ex": "I'm late for my class at the university.",
+          "exEs": "Voy tarde a mi clase en la universidad."
+        }
+      ],
+      "activities": [
+        "cards",
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 21
+    }
+  ]
+}

@@ -22,6 +22,11 @@ const GROUPS: Record<string, string[]> = {
   travel: ['plane', 'train', 'bus', 'ship', 'bicycle', 'car', 'airport', 'passport', 'ticket', 'suitcase', 'map', 'beach', 'mountain', 'tent', 'camera', 'compass', 'island', 'bridge', 'motorcycle', 'helicopter', 'station', 'traffic-light', 'gas-station', 'volcano', 'castle', 'desert'],
   verbs: ['drive', 'cry', 'laugh', 'climb', 'ride-a-bike', 'paint', 'listen', 'look', 'think', 'call', 'buy', 'walk', 'study', 'play', 'surf', 'lift', 'fish', 'clean', 'wave', 'hug', 'pray', 'run', 'swim', 'read', 'write', 'sleep', 'cook', 'dance', 'sing', 'drink'],
   alphabet: ['ball', 'hat', 'jam', 'kite', 'moon', 'nest', 'orange', 'pencil', 'queen', 'rainbow', 'sun', 'umbrella', 'violin', 'water', 'x-ray', 'yellow', 'juice', 'pizza', 'fox', 'box'],
+  city: ['bakery', 'coffee-shop', 'bookstore', 'pharmacy', 'supermarket', 'clothing-store', 'house', 'building', 'road', 'sidewalk', 'park', 'traffic-light', 'crosswalk', 'street-light', 'bus-stop', 'school', 'hospital', 'police-station', 'fire-station', 'library', 'bank', 'post-office', 'restaurant', 'hotel', 'airport', 'train-station', 'stadium'],
+  health: ['backache', 'muscle-ache', 'earache', 'doctor', 'medicine', 'stay-hydrated', 'clinic', 'rest', 'get-better', 'headache', 'fever', 'sore-throat', 'cough', 'runny-nose', 'stomachache', 'nauseous', 'dizzy', 'tired'],
+  weather: ['spring', 'summer', 'autumn', 'winter', 'hot', 'warm', 'cool', 'cold', 'sunny', 'cloudy', 'rainy', 'windy', 'snowy', 'foggy', 'stormy', 'drizzly', 'clear', 'freezing', 'breezy', 'misty', 'verb-rain', 'verb-snow', 'verb-hail', 'verb-shine', 'verb-blow', 'verb-heat', 'lightning', 'raindrops', 'sunlight', 'snowflakes', 'thunder', 'wind', 'degrees', 'high-low', 'humid', 'forecast', 'chance-of-rain'],
+  problems: ['traffic-jam', 'rush-hour', 'pothole', 'overcrowded', 'air-pollution', 'noise', 'litter', 'green-spaces', 'graffiti', 'crime', 'homelessness', 'high-rents', 'power-cut', 'water-shortage', 'bike-lane', 'pedestrian-zone', 'recycling', 'public-transport'],
+  extreme: ['thunderstorm', 'tornado', 'hurricane', 'hailstorm', 'blizzard', 'gale', 'flood', 'landslide', 'downpour', 'drought', 'heatwave', 'wildfire', 'earthquake', 'volcanic-eruption', 'avalanche', 'tsunami', 'northern-lights', 'rainbow'],
 };
 
 /**
@@ -32,6 +37,11 @@ const FOLDERS: Record<string, string> = {
   clothes: 'clothes-art',
   house: 'house-art',
   alphabet: 'alphabet-art', // the ABC keyword drawings (A is for apple...); "alphabet:hat" is the brown hat, not the top hat
+  city: 'city-art',
+  health: 'health-art',
+  weather: 'weather-art',
+  problems: 'city-problems',
+  extreme: 'extreme-weather',
 };
 
 /**
@@ -40,7 +50,7 @@ const FOLDERS: Record<string, string> = {
  * fish, shop gas station, adjective hot/cold/clean). The SCOPED_ONLY groups skip the global key
  * (a bare "look" or "happy" is too ambiguous outside its own pack).
  */
-const SCOPED_ONLY = ['verbs', 'feelings'];
+const SCOPED_ONLY = ['verbs', 'feelings', 'weather', 'health'];
 /** With one of these scopes only the scoped key counts: never fall back to a drawing of another meaning. */
 const STRICT_SCOPES = ['verbs', 'adjectives', 'feelings'];
 

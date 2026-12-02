@@ -1,0 +1,1180 @@
+{
+  "id": "a2-cp2",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 2,
+  "units": [
+    3,
+    4
+  ],
+  "covers": [
+    3,
+    4
+  ],
+  "after": 4,
+  "classes": "14–15",
+  "title": "Checkpoint exam 2 · Units 3–4",
+  "intro_es": "Evalúa las unidades 3 y 4: too / enough / as … as, los deseos con wish, el pasado simple frente al presente perfecto (for, since, yet, already, so far) y los conectores de secuencia (first, then, after that, finally). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta (historia de 35–45 palabras) y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Agent",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Client",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What do you think of the flat?"
+              },
+              {
+                "s": 1,
+                "text": "It's nice, but it's too small for four people. And it isn't big enough for my piano!"
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Carla",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Ben",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Have you ever been to Cartagena, Ben?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, I've been twice. I went last year with my sister, and I went again in March."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Joe",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Rita",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How long have you lived here, Rita?"
+              },
+              {
+                "s": 1,
+                "text": "I've lived here since 2019. Before that, I lived in Cali for ten years."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Boss",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Emma",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Have you finished the report yet, Emma?"
+              },
+              {
+                "s": 1,
+                "text": "Almost. I've already written the first two parts, but I haven't done the last one. I'll finish it after lunch."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Dad",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Lily",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Why are you sad, Lily?"
+              },
+              {
+                "s": 1,
+                "text": "I wish I had a bigger room. My sister and I share one, and it's very small."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What is the problem with the flat?",
+            "options": [
+              "It's too noisy.",
+              "It's too expensive.",
+              "It's too small."
+            ],
+            "answer": 2,
+            "explain_es": "«It's too small for four people»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "When did Ben last go to Cartagena?",
+            "options": [
+              "In March.",
+              "Last year.",
+              "Two years ago."
+            ],
+            "answer": 0,
+            "explain_es": "«I went again in March»: fue por última vez en marzo. «Last year» fue la primera vez."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "How long has Rita lived in this city?",
+            "options": [
+              "Since she was a child.",
+              "Since 2019.",
+              "For ten years."
+            ],
+            "answer": 1,
+            "explain_es": "«I've lived here since 2019». Los diez años son en Cali."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What hasn't Emma done yet?",
+            "options": [
+              "The first part.",
+              "The second part.",
+              "The last part."
+            ],
+            "answer": 2,
+            "explain_es": "«I haven't done the last one»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What does Lily wish?",
+            "options": [
+              "She had a bigger room.",
+              "She had her own phone.",
+              "She lived in a city."
+            ],
+            "answer": 0,
+            "explain_es": "«I wish I had a bigger room»."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a woman talking to a man about a flat. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una mujer hablando con un hombre sobre un apartamento. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "A flat to rent",
+            "speakers": [
+              {
+                "name": "Agent",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Mr Reyes",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Good morning, Mr Reyes. I have a flat that I think you will like."
+              },
+              {
+                "s": 1,
+                "text": "Great! Where is it?"
+              },
+              {
+                "s": 0,
+                "text": "It's on Green Street, near the park. It's very convenient for the bus."
+              },
+              {
+                "s": 1,
+                "text": "How many bedrooms has it got?"
+              },
+              {
+                "s": 0,
+                "text": "Two. It's big enough for a small family. The rent is four hundred and fifty dollars a month."
+              },
+              {
+                "s": 1,
+                "text": "That's not too expensive. Is there any drawback?"
+              },
+              {
+                "s": 0,
+                "text": "Only one. There's a lot of noise from the road in the morning."
+              },
+              {
+                "s": 1,
+                "text": "I can put up with that. Can I see it?"
+              },
+              {
+                "s": 0,
+                "text": "Of course. How about Saturday at half past eleven? Friday is already full."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "The flat is on ___ Street.",
+            "answer": "Green",
+            "accept": [
+              "green"
+            ],
+            "explain_es": "«It's on Green Street»."
+          },
+          {
+            "type": "gap",
+            "q": "Number of bedrooms: ___",
+            "answer": "2",
+            "accept": [
+              "two"
+            ],
+            "explain_es": "«Two»."
+          },
+          {
+            "type": "gap",
+            "q": "Rent per month: $ ___",
+            "answer": "450",
+            "accept": [
+              "$450",
+              "four hundred and fifty",
+              "four hundred fifty",
+              "450 dollars"
+            ],
+            "explain_es": "«Four hundred and fifty dollars a month»."
+          },
+          {
+            "type": "gap",
+            "q": "The drawback is the ___ from the road.",
+            "answer": "noise",
+            "accept": [
+              "road noise"
+            ],
+            "explain_es": "«There's a lot of noise from the road»."
+          },
+          {
+            "type": "gap",
+            "q": "Viewing on Saturday at: ___",
+            "answer": "11:30",
+            "accept": [
+              "11.30",
+              "half past eleven",
+              "eleven thirty",
+              "1130"
+            ],
+            "explain_es": "«Saturday at half past eleven» = 11:30."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · A job interview",
+        "instructions": "You will hear an interview for a summer job. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás una entrevista para un trabajo de verano. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "Working at a summer camp",
+            "speakers": [
+              {
+                "name": "Nora",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Marco",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Hello, Marco. Thanks for coming. Please tell me about your experience with children."
+              },
+              {
+                "s": 1,
+                "text": "Well, I've worked with children for two years. I've been a football coach at my school since last year."
+              },
+              {
+                "s": 0,
+                "text": "Great. Have you ever worked at a summer camp?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, I have. Last summer I worked at a camp in Santa Marta for six weeks."
+              },
+              {
+                "s": 0,
+                "text": "And what have you done recently?"
+              },
+              {
+                "s": 1,
+                "text": "Recently I've finished a first-aid course. I got my certificate last month."
+              },
+              {
+                "s": 0,
+                "text": "Excellent! Can you drive?"
+              },
+              {
+                "s": 1,
+                "text": "Not yet, but I've already had ten driving lessons. My test is in May."
+              },
+              {
+                "s": 0,
+                "text": "Fine. The job starts in July. First there is a training day. Then you work with a group of eight children. After that, you help with the sports."
+              },
+              {
+                "s": 1,
+                "text": "That sounds perfect. Thank you very much."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "How long has Marco worked with children?",
+            "options": [
+              "Since last year.",
+              "For two years.",
+              "For six weeks."
+            ],
+            "answer": 1,
+            "explain_es": "«I've worked with children for two years». Es entrenador desde el año pasado."
+          },
+          {
+            "type": "tf",
+            "q": "Marco worked at a summer camp last summer.",
+            "answer": "T",
+            "explain_es": "Verdadero. «Last summer I worked at a camp in Santa Marta»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Marco do last month?",
+            "options": [
+              "He started a new job.",
+              "He took a driving test.",
+              "He got a first-aid certificate."
+            ],
+            "answer": 2,
+            "explain_es": "«I got my certificate last month»."
+          },
+          {
+            "type": "tf",
+            "q": "Marco can already drive.",
+            "answer": "F",
+            "explain_es": "Falso. «Not yet»: aún no tiene licencia, su examen es en mayo."
+          },
+          {
+            "type": "mc",
+            "q": "What happens first on the job?",
+            "options": [
+              "A training day.",
+              "A football game.",
+              "A first-aid course."
+            ],
+            "answer": 0,
+            "explain_es": "«First there is a training day»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "NO SPACE LEFT: The car park is full today. Please park on Park Street. It is only five minutes away.",
+              "style": "sign"
+            },
+            "q": "What should drivers do?",
+            "options": [
+              "Wait in the car park.",
+              "Park on Park Street.",
+              "Come back at five."
+            ],
+            "answer": 1,
+            "explain_es": "El aviso dice «Please park on Park Street»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Dan, I've already bought the tickets, but I haven't booked the hotel yet. Can you do it tonight? Thanks, Lía",
+              "style": "message"
+            },
+            "q": "What must Dan do?",
+            "options": [
+              "Book the hotel.",
+              "Buy the tickets.",
+              "Phone the hotel."
+            ],
+            "answer": 0,
+            "explain_es": "Lía ya compró los billetes (already); falta el hotel (yet)."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "COMPLAINTS: If you are not happy with our service, write to the manager. We answer all letters in three days.",
+              "style": "sign"
+            },
+            "q": "What does the notice tell customers?",
+            "options": [
+              "Pay the manager.",
+              "Come back in three days.",
+              "Write if they are not happy."
+            ],
+            "answer": 2,
+            "explain_es": "«If you are not happy… write to the manager»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "WAITING ROOM: It is too crowded today. Please wait outside until we call your name.",
+              "style": "sign"
+            },
+            "q": "What must people do?",
+            "options": [
+              "Wait in the waiting room.",
+              "Wait outside until their name is called.",
+              "Call the doctor."
+            ],
+            "answer": 1,
+            "explain_es": "«Wait outside until we call your name»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Mum, I've finally found a decent flat! It isn't as big as our house, but it's cheaper. I'll send photos tonight. Love, Pablo",
+              "style": "message"
+            },
+            "q": "What does Pablo say about the flat?",
+            "options": [
+              "It's bigger than the house.",
+              "It's more expensive than the house.",
+              "It's cheaper than the house."
+            ],
+            "answer": 2,
+            "explain_es": "«It isn't as big as our house, but it's cheaper»."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word or words for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra o palabras correctas para cada espacio.",
+        "text": {
+          "title": "A message from Nico",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Rosa,",
+            "Thank you for your email! I've (1) ___ arrived in Barcelona and the city is great. The hotel is too (2) ___, though: there is a lot of noise at night. I wish I (3) ___ a quieter room! I (4) ___ here since Sunday, and I have seen a lot.",
+            "(5) ___ we went to the beach, and then we visited the old town. It wasn't as (6) ___ as I thought.",
+            "Write soon!",
+            "Nico"
+          ],
+          "glossary": [
+            [
+              "beach",
+              "playa"
+            ],
+            [
+              "old town",
+              "casco antiguo"
+            ],
+            [
+              "quieter",
+              "más tranquilo"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "already",
+              "yet",
+              "ago"
+            ],
+            "answer": 0,
+            "explain_es": "En afirmativa usamos already: I've already arrived."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "noise",
+              "noisy",
+              "noisily"
+            ],
+            "answer": 1,
+            "explain_es": "Too + adjetivo: too noisy."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "have",
+              "would have",
+              "had"
+            ],
+            "answer": 2,
+            "explain_es": "Deseo sobre el presente: I wish I had…"
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "was",
+              "have been",
+              "am being"
+            ],
+            "answer": 1,
+            "explain_es": "Since + presente perfecto: I have been here since Sunday."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "First",
+              "Finally",
+              "Already"
+            ],
+            "answer": 0,
+            "explain_es": "El primer paso se marca con First; después then."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "crowd",
+              "crowding",
+              "crowded"
+            ],
+            "answer": 2,
+            "explain_es": "As + adjetivo + as: as crowded as."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · My English journey",
+        "instructions": "Read Camila's blog. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el blog de Camila. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "My English journey so far",
+          "genre": "blog",
+          "paragraphs": [
+            "A year ago my English was very poor. I wished I could speak with tourists in my city, so I made a plan.",
+            "First, I joined an evening class. It wasn't too expensive, and the school is convenient: it's only ten minutes from my house. Then I started to watch a short video every day. After that, I read a few pages of an easy book each night.",
+            "So far I have achieved a lot. I've already finished two books and I've passed my first exam. Recently I've also started to write emails to a friend in Canada. I haven't spoken to a tourist yet, but I want to try next month.",
+            "There was one drawback: my classroom was too crowded in the first term, and there wasn't enough space for everyone. I just put up with it. Now there are only twelve students, and it is much better."
+          ],
+          "glossary": [
+            [
+              "tourist",
+              "turista"
+            ],
+            [
+              "poor",
+              "malo, pobre"
+            ],
+            [
+              "term",
+              "periodo académico"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "Why did Camila make a plan?",
+            "options": [
+              "She wanted a new job.",
+              "She wanted to talk with tourists.",
+              "She wanted to move to Canada."
+            ],
+            "answer": 1,
+            "explain_es": "«I wished I could speak with tourists in my city»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Camila do first?",
+            "options": [
+              "She watched a video.",
+              "She read a book.",
+              "She joined an evening class."
+            ],
+            "answer": 2,
+            "explain_es": "«First, I joined an evening class»."
+          },
+          {
+            "type": "tf",
+            "q": "Camila has already passed her first exam.",
+            "answer": "T",
+            "explain_es": "Verdadero. «I've passed my first exam»."
+          },
+          {
+            "type": "tf",
+            "q": "Camila has spoken to a tourist.",
+            "answer": "F",
+            "explain_es": "Falso. «I haven't spoken to a tourist yet»."
+          },
+          {
+            "type": "mc",
+            "q": "What was the drawback in the first term?",
+            "options": [
+              "The class was too crowded.",
+              "The school was too far.",
+              "The books were too expensive."
+            ],
+            "answer": 0,
+            "explain_es": "«My classroom was too crowded in the first term»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 3 and 4.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 3 y 4.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "I can't hear the teacher. The room is ___ noisy.",
+            "options": [
+              "too",
+              "enough",
+              "very much",
+              "as"
+            ],
+            "answer": 0,
+            "explain_es": "Too + adjetivo indica un exceso que causa un problema."
+          },
+          {
+            "type": "mc",
+            "q": "He is 17, so he isn't ___ to drive a bus.",
+            "options": [
+              "too old",
+              "as old",
+              "enough old",
+              "old enough"
+            ],
+            "answer": 3,
+            "explain_es": "Adjetivo + enough: old enough."
+          },
+          {
+            "type": "mc",
+            "q": "My new phone is as good ___ the old one.",
+            "options": [
+              "than",
+              "as",
+              "like",
+              "that"
+            ],
+            "answer": 1,
+            "explain_es": "Estructura as + adjetivo + as."
+          },
+          {
+            "type": "mc",
+            "q": "I wish I ___ a car. The bus is always late.",
+            "options": [
+              "had",
+              "have",
+              "will have",
+              "would"
+            ],
+            "answer": 0,
+            "explain_es": "Deseo sobre el presente: wish + pasado."
+          },
+          {
+            "type": "mc",
+            "q": "I ___ this film three times so far this year.",
+            "options": [
+              "saw",
+              "was seeing",
+              "have seen",
+              "see"
+            ],
+            "answer": 2,
+            "explain_es": "«So far this year» es un periodo abierto: presente perfecto."
+          },
+          {
+            "type": "mc",
+            "q": "I ___ in this city since 2018.",
+            "options": [
+              "live",
+              "lived",
+              "am living",
+              "have lived"
+            ],
+            "answer": 3,
+            "explain_es": "Since + punto de inicio: presente perfecto."
+          },
+          {
+            "type": "gap",
+            "q": "I wish I ___ more free time.",
+            "answer": "had",
+            "explain_es": "Wish + pasado simple para una situación presente."
+          },
+          {
+            "type": "gap",
+            "q": "Have you finished your homework ___?",
+            "answer": "yet",
+            "explain_es": "En preguntas usamos yet."
+          },
+          {
+            "type": "gap",
+            "q": "She has lived here ___ 2015.",
+            "answer": "since",
+            "explain_es": "Since + año; for + duración."
+          },
+          {
+            "type": "gap",
+            "q": "My new flat is not as cheap ___ my old one.",
+            "answer": "as",
+            "explain_es": "Not as + adjetivo + as."
+          },
+          {
+            "type": "error",
+            "q": "I have seen that film last weekend.",
+            "answer": "I saw that film last weekend.",
+            "accept": [
+              "I saw that film last weekend"
+            ],
+            "explain_es": "«Last weekend» es un tiempo terminado: pasado simple."
+          },
+          {
+            "type": "error",
+            "q": "He is enough tall to play basketball.",
+            "answer": "He is tall enough to play basketball.",
+            "accept": [
+              "He is tall enough to play basketball"
+            ],
+            "explain_es": "Enough va después del adjetivo: tall enough."
+          },
+          {
+            "type": "order",
+            "q": "never / I / been / have / to / Mexico .",
+            "answer": "I have never been to Mexico.",
+            "accept": [
+              "I have never been to Mexico"
+            ],
+            "explain_es": "Sujeto + have + never + participio."
+          },
+          {
+            "type": "transform",
+            "q": "Write a sentence with \"wish\": I don't have a big room. → I wish …",
+            "answer": "I wish I had a big room.",
+            "accept": [
+              "I wish I had a big room",
+              "I wish I had a bigger room"
+            ],
+            "explain_es": "Wish + pasado simple."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "noise",
+            "q": "I can't sleep because of the ___ in the street.",
+            "options": [
+              "space",
+              "noise",
+              "expense"
+            ],
+            "answer": 1,
+            "explain_es": "Noise = ruido."
+          },
+          {
+            "type": "mc",
+            "image": "overcrowded",
+            "q": "The bus is very ___. There is no space.",
+            "options": [
+              "decent",
+              "convenient",
+              "crowded"
+            ],
+            "answer": 2,
+            "explain_es": "Crowded = lleno de gente."
+          },
+          {
+            "type": "gap",
+            "image": "bus-stop",
+            "q": "The bus stop is near my house. It is very c________.",
+            "answer": "convenient",
+            "explain_es": "Convenient = cómodo, bien ubicado."
+          },
+          {
+            "type": "mc",
+            "q": "The hotel was cheap but ___. The beds were comfortable and the room was clean.",
+            "options": [
+              "crowded",
+              "empty",
+              "decent",
+              "noisy"
+            ],
+            "answer": 2,
+            "explain_es": "Decent = aceptable, bastante bueno."
+          },
+          {
+            "type": "mc",
+            "q": "Studying abroad is a big ___ for my family.",
+            "options": [
+              "noise",
+              "expense",
+              "corner",
+              "crowd"
+            ],
+            "answer": 1,
+            "explain_es": "Expense = gasto."
+          },
+          {
+            "type": "mc",
+            "q": "I can't ___ the noise from the street any more.",
+            "options": [
+              "settle for",
+              "look up",
+              "get round to",
+              "put up with"
+            ],
+            "answer": 3,
+            "explain_es": "Put up with = soportar."
+          },
+          {
+            "type": "mc",
+            "q": "I want to ___ the meaning of this word in a dictionary.",
+            "options": [
+              "look up",
+              "put up",
+              "get up",
+              "settle"
+            ],
+            "answer": 0,
+            "explain_es": "Look up = buscar (en un diccionario)."
+          },
+          {
+            "type": "gap",
+            "q": "I c________ to the manager because the room was dirty.",
+            "answer": "complained",
+            "explain_es": "Complain = quejarse; aquí en pasado."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is positive?",
+            "options": [
+              "noise",
+              "drawback",
+              "crowded",
+              "convenient"
+            ],
+            "answer": 3,
+            "explain_es": "Convenient es positivo; las otras tres describen problemas."
+          },
+          {
+            "type": "gap",
+            "q": "I've a______ finished my homework. Now I can watch TV.",
+            "answer": "already",
+            "explain_es": "Already en afirmativa = ya.",
+            "accept": [
+              "Already"
+            ]
+          },
+          {
+            "type": "gap",
+            "q": "We've visited five cities so ___.",
+            "answer": "far",
+            "explain_es": "So far = hasta ahora."
+          },
+          {
+            "type": "mc",
+            "q": "She worked hard and ___ her goal.",
+            "options": [
+              "wished",
+              "achieved",
+              "complained",
+              "looked up"
+            ],
+            "answer": 1,
+            "explain_es": "Achieve a goal = lograr una meta."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Write a short story about a place you visited recently. Say: 1) where you went and what you did first, then, and finally; 2) one thing that was too crowded, too noisy or not big enough; 3) one thing you wish was different.",
+        "prompt_es": "Escribe una historia corta sobre un lugar que visitaste hace poco. Di: 1) adónde fuiste y qué hiciste primero, luego y al final; 2) algo que estaba demasiado lleno, ruidoso o no era lo bastante grande; 3) algo que desearías que fuera diferente.",
+        "genre_es": "Historia corta",
+        "contentPoints": [
+          "where you went and what you did (first, then, finally)",
+          "one thing that was too … or not … enough",
+          "one wish with \"I wish …\""
+        ],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use the simple past for the story.",
+          "Use too / not … enough in one sentence.",
+          "Use first, then, after that or finally.",
+          "Finish with I wish + past (I wish I had …)."
+        ],
+        "model": "Last month I visited a new café in my city. It was too crowded and there wasn't enough space to sit. First we waited, then we left. I wish the café was bigger, but we had fun anyway!"
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 90,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "Have you ever been to another city or country? Where?",
+            "seconds": 15
+          },
+          {
+            "text": "What did you do last weekend?",
+            "seconds": 15
+          },
+          {
+            "text": "How long have you studied English?",
+            "seconds": 15
+          },
+          {
+            "text": "Is your home big enough for your family? Is there anything too small or too noisy?",
+            "seconds": 15
+          },
+          {
+            "text": "What do you wish you had in your room?",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "Yes, I have. I've been to … / No, I haven't.",
+          "I've studied English for … years.",
+          "I wish I had …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "I've lived in this city since last year. It's a nice place, but it's too crowded at the weekend. First, I go to the market, and then I meet my friends. I haven't visited the new park yet. I wish I had more free time, because there is so much to do."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Describe the problems. Then answer the questions.",
+        "instructions_es": "Mira los dibujos. Describe los problemas. Después responde las preguntas.",
+        "images": [
+          "traffic-jam",
+          "overcrowded"
+        ],
+        "scope": "problems",
+        "prompts": [
+          "What can you see? What problems are there?",
+          "Is your city or town like this? What do you wish was different?"
+        ],
+        "tips": [
+          "There is too much … / It's too crowded.",
+          "In my city, … isn't big enough.",
+          "I wish there were …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
+        "title": "Part 4 · A place I have visited",
+        "instructions": "Talk about a place you have visited. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de un lugar que has visitado. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "A place I have visited",
+        "bullets": [
+          "Where did you go and when?",
+          "What did you do first, then, and finally?",
+          "What did you like? What do you wish was different?"
+        ],
+        "images": [
+          "map",
+          "suitcase",
+          "camera"
+        ],
+        "tips": [
+          "I went to … in …",
+          "First, … Then, … Finally, …",
+          "I wish it had been …"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
+        "title": "Part 5 · Looking at a flat",
+        "instructions": "You are looking at a flat to rent. The agent asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás viendo un apartamento para alquilar. El agente te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Flat viewing. The examiner is the agent.",
+        "turns": [
+          {
+            "say": "Hello! Welcome to the flat. Have you seen other flats this week?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "Yes, I have. I've seen … / No, I haven't."
+          },
+          {
+            "kind": "ask",
+            "cue": "how many / bedrooms",
+            "expect": "How many bedrooms are there?",
+            "reply": "There are two bedrooms.",
+            "seconds": 15
+          },
+          {
+            "say": "What do you think of the living room?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "It's big enough / too small …"
+          },
+          {
+            "kind": "ask",
+            "cue": "how much / rent",
+            "expect": "How much is the rent?",
+            "reply": "It's four hundred dollars a month.",
+            "seconds": 15
+          },
+          {
+            "say": "Is there anything you wish was different?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "I wish it had / was …"
+          }
+        ],
+        "tips": [
+          "How many …?",
+          "How much …?",
+          "It's too … / It's … enough."
+        ]
+      }
+    ]
+  }
+}

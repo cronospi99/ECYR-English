@@ -1,0 +1,1173 @@
+{
+  "id": "a2-cp8",
+  "version": 2,
+  "level": "A2",
+  "kind": "checkpoint",
+  "n": 8,
+  "units": [
+    15,
+    16
+  ],
+  "covers": [
+    15,
+    16
+  ],
+  "after": 16,
+  "classes": "68–69",
+  "title": "Checkpoint exam 8 · Units 15–16",
+  "intro_es": "Evalúa las unidades 15 y 16: el segundo condicional (if I were you, I would…), los modales del pasado (should have, would have, could have) y el estilo indirecto con said, told y asked (backshift, órdenes y peticiones). Tiene 57 preguntas de escucha, lectura, gramática y vocabulario, una historia corta y 5 partes de speaking (30 % de la nota).",
+  "minutes": 75,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What would you do if you won a million dollars, Sam?"
+              },
+              {
+                "s": 1,
+                "text": "I'd buy a house near the sea. And then I'd travel to Japan."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "I missed the bus again!"
+              },
+              {
+                "s": 1,
+                "text": "You should have left earlier, Tom. The bus always comes at eight."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Why wasn't Carlos at the party?"
+              },
+              {
+                "s": 1,
+                "text": "He said he was ill. He told me he would call you later."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Did the manager say anything about the meeting?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. She asked us to arrive at nine, and she told us not to be late."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Paul",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Rosa",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "I don't understand the homework. If I were you, I'd talk to the teacher."
+              },
+              {
+                "s": 1,
+                "text": "You're right, Paul. I'll talk to her today."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "What would Sam buy?",
+            "options": [
+              "A boat.",
+              "A house near the sea.",
+              "A car."
+            ],
+            "answer": 1,
+            "explain_es": "«I'd buy a house near the sea»; viajar a Japón es otra cosa."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What does Eva think?",
+            "options": [
+              "Tom should have left earlier.",
+              "Tom should have taken a taxi.",
+              "Tom shouldn't have gone out."
+            ],
+            "answer": 0,
+            "explain_es": "«You should have left earlier»: crítica sobre algo pasado."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "Why wasn't Carlos at the party?",
+            "options": [
+              "He was working.",
+              "He forgot.",
+              "He was ill."
+            ],
+            "answer": 2,
+            "explain_es": "«He said he was ill»: estilo indirecto."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What did the manager ask them to do?",
+            "options": [
+              "Arrive at ten.",
+              "Arrive at nine.",
+              "Call her."
+            ],
+            "answer": 1,
+            "explain_es": "«She asked us to arrive at nine»."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "What does Paul advise Rosa to do?",
+            "options": [
+              "Talk to the teacher.",
+              "Write an email.",
+              "Change schools."
+            ],
+            "answer": 0,
+            "explain_es": "«If I were you, I'd talk to the teacher» = consejo."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear a mother telling a friend what a teacher said about a school trip. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una madre contando a una amiga lo que dijo la profesora sobre una excursión. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "What the teacher said",
+            "speakers": [
+              {
+                "name": "Friend",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Did you talk to Ms Ruiz about the school trip?"
+              },
+              {
+                "s": 1,
+                "text": "Yes. She said the trip was on Thursday, not on Friday. She told me the bus would leave at half past seven."
+              },
+              {
+                "s": 0,
+                "text": "What do the children have to bring?"
+              },
+              {
+                "s": 1,
+                "text": "She asked them to bring a sandwich and a bottle of water. She also told them not to bring any games."
+              },
+              {
+                "s": 0,
+                "text": "And how much is it?"
+              },
+              {
+                "s": 1,
+                "text": "She said it was twenty thousand pesos. We have to pay by Monday."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "The trip is on: ___",
+            "answer": "Thursday",
+            "accept": [
+              "thursday"
+            ],
+            "explain_es": "«The trip was on Thursday, not on Friday»."
+          },
+          {
+            "type": "gap",
+            "q": "The bus leaves at: ___",
+            "answer": "7:30",
+            "accept": [
+              "7.30",
+              "half past seven",
+              "seven thirty",
+              "730"
+            ],
+            "explain_es": "«Half past seven» = 7:30."
+          },
+          {
+            "type": "gap",
+            "q": "Children must bring a sandwich and a bottle of ___.",
+            "answer": "water",
+            "explain_es": "«A sandwich and a bottle of water»."
+          },
+          {
+            "type": "gap",
+            "q": "Children must not bring any ___.",
+            "answer": "games",
+            "accept": [
+              "game"
+            ],
+            "explain_es": "«She told them not to bring any games»."
+          },
+          {
+            "type": "gap",
+            "q": "The trip costs ___ thousand pesos.",
+            "answer": "20",
+            "accept": [
+              "twenty"
+            ],
+            "explain_es": "«Twenty thousand pesos»."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · Listen to Daniel and Maria",
+        "instructions": "You will hear two friends talking about a job interview. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando de una entrevista de trabajo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "After the interview",
+            "speakers": [
+              {
+                "name": "Daniel",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Maria",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "How was your interview, Maria?"
+              },
+              {
+                "s": 1,
+                "text": "Terrible. I should have prepared more. They asked me five questions and I didn't know the answers."
+              },
+              {
+                "s": 0,
+                "text": "Oh no. What did they ask you?"
+              },
+              {
+                "s": 1,
+                "text": "The manager asked me why I wanted the job. I told her I needed money! I shouldn't have said that."
+              },
+              {
+                "s": 0,
+                "text": "Well, if I were you, I wouldn't worry. Everybody makes mistakes."
+              },
+              {
+                "s": 1,
+                "text": "Maybe. She said she would call me on Friday. If they offered me the job, I would say yes immediately."
+              },
+              {
+                "s": 0,
+                "text": "Would you? Even with a low salary?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, I'd take it. If I had a job near home, I would save three hours a day."
+              },
+              {
+                "s": 0,
+                "text": "Then be positive. And remember, you could have forgotten your documents, but you didn't!"
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What does Maria think she should have done?",
+            "options": [
+              "Arrived earlier.",
+              "Prepared more.",
+              "Asked for more money."
+            ],
+            "answer": 1,
+            "explain_es": "«I should have prepared more»."
+          },
+          {
+            "type": "tf",
+            "q": "Maria told the manager she needed money.",
+            "answer": "T",
+            "explain_es": "Verdadero. «I told her I needed money! I shouldn't have said that»."
+          },
+          {
+            "type": "mc",
+            "q": "When did the manager say she would call?",
+            "options": [
+              "On Monday.",
+              "Tomorrow.",
+              "On Friday."
+            ],
+            "answer": 2,
+            "explain_es": "«She said she would call me on Friday»."
+          },
+          {
+            "type": "tf",
+            "q": "Maria would refuse the job because of the salary.",
+            "answer": "F",
+            "explain_es": "Falso. «Yes, I'd take it»: aceptaría aunque el salario sea bajo."
+          },
+          {
+            "type": "mc",
+            "q": "What would Maria save if she had a job near home?",
+            "options": [
+              "Three hours a day.",
+              "Some money.",
+              "Her documents."
+            ],
+            "answer": 0,
+            "explain_es": "«If I had a job near home, I would save three hours a day»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Tom, Ana said she would call you after lunch. She asked you to wait at home. Mum",
+              "style": "message"
+            },
+            "q": "What must Tom do?",
+            "options": [
+              "Call Ana after lunch.",
+              "Wait at home.",
+              "Meet Mum at lunch."
+            ],
+            "answer": 1,
+            "explain_es": "«She asked you to wait at home». Ana es quien llamará."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "SORRY! We should have opened at nine, but the manager is late. We will open at ten.",
+              "style": "sign"
+            },
+            "q": "What does the sign say?",
+            "options": [
+              "The shop is closed all day.",
+              "The shop opened at nine.",
+              "The shop will open at ten."
+            ],
+            "answer": 2,
+            "explain_es": "«Should have opened at nine» = debía abrir a las nueve, pero no abrió; abrirá a las diez."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Dad told me not to touch the oven. He said it was hot. I'm in the garden. Leo",
+              "style": "message"
+            },
+            "q": "Why shouldn't Leo touch the oven?",
+            "options": [
+              "It is hot.",
+              "It is broken.",
+              "It is new."
+            ],
+            "answer": 0,
+            "explain_es": "«He said it was hot»."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "If I were you, I'd take a coat. They said it would be cold tonight. Gran",
+              "style": "message"
+            },
+            "q": "What does Gran think?",
+            "options": [
+              "You should take a coat.",
+              "You shouldn't go out.",
+              "You can borrow her coat."
+            ],
+            "answer": 0,
+            "explain_es": "«If I were you, I'd…» = consejo."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "NOTICE: The teacher asked all students to hand in the forms by Friday. Late forms will not be accepted.",
+              "style": "sign"
+            },
+            "q": "What must students do?",
+            "options": [
+              "Write a new form.",
+              "Hand in the form by Friday.",
+              "Ask the teacher about Friday."
+            ],
+            "answer": 1,
+            "explain_es": "«Asked all students to hand in the forms by Friday»."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "An email from Carla",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Pablo,",
+            "I'm sorry I missed your call yesterday. I should (1) ___ my phone with me, but I left it at home. My sister (2) ___ me that you wanted to talk. She said you (3) ___ call again at nine, but I was asleep. If I (4) ___ your new number, I would call you now. The teacher asked us (5) ___ our books on Monday, so please remind me. (6) ___ I were you, I'd bring a coat. It will be cold on Saturday.",
+            "Carla"
+          ],
+          "glossary": [
+            [
+              "missed",
+              "perdí (una llamada)"
+            ],
+            [
+              "asleep",
+              "dormida"
+            ],
+            [
+              "remind",
+              "recordar a alguien"
+            ],
+            [
+              "coat",
+              "abrigo"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "took",
+              "taken",
+              "have taken"
+            ],
+            "answer": 2,
+            "explain_es": "Should have + participio: lamento por algo que no hizo."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "said",
+              "told",
+              "asked"
+            ],
+            "answer": 1,
+            "explain_es": "Tell lleva objeto personal (me); say no."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "would",
+              "will",
+              "can"
+            ],
+            "answer": 0,
+            "explain_es": "Will pasa a would en estilo indirecto."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "have",
+              "had",
+              "will have"
+            ],
+            "answer": 1,
+            "explain_es": "Segundo condicional: if + pasado, would + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "bring",
+              "bringing",
+              "to bring"
+            ],
+            "answer": 2,
+            "explain_es": "Asked + objeto + to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "(6)",
+            "options": [
+              "If",
+              "When",
+              "Unless"
+            ],
+            "answer": 0,
+            "explain_es": "«If I were you, I'd…» es la fórmula para dar consejos."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · The job in Cartagena",
+        "instructions": "Read the story. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee la historia. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "The job in Cartagena",
+          "genre": "story",
+          "paragraphs": [
+            "Last year, Daniel was offered a job in Cartagena. His boss told him that the salary was good, and she asked him to decide by Friday. But Daniel's family lived in Bogotá, and he didn't want to leave them.",
+            "His sister said, “If I were you, I would accept it. You could live near the sea!” His father told him not to hurry. Daniel was confused. “If I took the job, I would miss my family,” he thought. “If I didn't take it, I might regret it.”",
+            "In the end, he turned down the offer. Now he works for a small company near his house. He says, “I'm happy, but I should have thought about my future more carefully.”",
+            "Last week his old boss called and said there was a new job in Bogotá. “If they offered me that job,” Daniel says, “I would accept it immediately!”"
+          ],
+          "glossary": [
+            [
+              "offered",
+              "ofrecieron"
+            ],
+            [
+              "salary",
+              "salario"
+            ],
+            [
+              "turned down",
+              "rechazó"
+            ],
+            [
+              "regret",
+              "arrepentirse"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What did Daniel's boss ask him to do?",
+            "options": [
+              "Move to Cartagena.",
+              "Call his family.",
+              "Decide by Friday."
+            ],
+            "answer": 2,
+            "explain_es": "«She asked him to decide by Friday»."
+          },
+          {
+            "type": "tf",
+            "q": "Daniel's father told him to hurry.",
+            "answer": "F",
+            "explain_es": "Falso. «His father told him not to hurry»."
+          },
+          {
+            "type": "mc",
+            "q": "What did Daniel's sister say?",
+            "options": [
+              "He should stay in Bogotá.",
+              "He should accept the job.",
+              "He should ask his boss."
+            ],
+            "answer": 1,
+            "explain_es": "«If I were you, I would accept it»: su consejo es aceptar."
+          },
+          {
+            "type": "tf",
+            "q": "Daniel took the job in Cartagena.",
+            "answer": "F",
+            "explain_es": "Falso. «He turned down the offer»."
+          },
+          {
+            "type": "mc",
+            "q": "What would Daniel do if they offered him the new job?",
+            "options": [
+              "Accept it immediately.",
+              "Think about it for a week.",
+              "Turn it down again."
+            ],
+            "answer": 0,
+            "explain_es": "«I would accept it immediately!»"
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 15 and 16.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 15 y 16.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "If I ___ more time, I'd learn another language.",
+            "options": [
+              "have",
+              "had",
+              "would have",
+              "will have"
+            ],
+            "answer": 1,
+            "explain_es": "Segundo condicional: if + pasado simple, would + verbo base."
+          },
+          {
+            "type": "mc",
+            "q": "If I ___ you, I'd wait until Monday.",
+            "options": [
+              "were",
+              "am",
+              "would be",
+              "was being"
+            ],
+            "answer": 0,
+            "explain_es": "En «If I were you» usamos were con todas las personas."
+          },
+          {
+            "type": "mc",
+            "q": "We ___ booked earlier. Now everything is full.",
+            "options": [
+              "should",
+              "would",
+              "should have",
+              "can have"
+            ],
+            "answer": 2,
+            "explain_es": "Should have + participio expresa lamento por algo pasado."
+          },
+          {
+            "type": "mc",
+            "q": "She said she ___ call me the next day.",
+            "options": [
+              "would",
+              "will",
+              "can",
+              "did"
+            ],
+            "answer": 0,
+            "explain_es": "Will retrocede a would en estilo indirecto."
+          },
+          {
+            "type": "mc",
+            "q": "He told me ___ late.",
+            "options": [
+              "to be not",
+              "not be",
+              "don't to be",
+              "not to be"
+            ],
+            "answer": 3,
+            "explain_es": "Orden reportada negativa: told + objeto + not to + verbo."
+          },
+          {
+            "type": "mc",
+            "q": "She asked me ___ the window.",
+            "options": [
+              "close",
+              "closing",
+              "to close",
+              "to closing"
+            ],
+            "answer": 2,
+            "explain_es": "Asked + objeto + to + verbo base."
+          },
+          {
+            "type": "gap",
+            "q": "If I ___ you, I would ask for help. (be)",
+            "answer": "were",
+            "explain_es": "Were para todas las personas en el segundo condicional."
+          },
+          {
+            "type": "gap",
+            "q": "You shouldn't ___ told her before the meeting.",
+            "answer": "have",
+            "explain_es": "Shouldn't + have + participio."
+          },
+          {
+            "type": "gap",
+            "q": "“I'll call you tomorrow.” → He said he ___ call me the next day.",
+            "answer": "would",
+            "explain_es": "Will pasa a would."
+          },
+          {
+            "type": "gap",
+            "q": "“Please wait outside.” → She asked me ___ wait outside.",
+            "answer": "to",
+            "explain_es": "Asked + objeto + to + verbo."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “If I would have more money, I would travel.”",
+            "answer": "If I had more money, I would travel.",
+            "accept": [
+              "If I had more money, I'd travel.",
+              "If I had more money, I would travel",
+              "If I had more money, I'd travel"
+            ],
+            "explain_es": "Would no va en la cláusula con if: if I had."
+          },
+          {
+            "type": "error",
+            "q": "Find and correct the mistake: “She said me she was tired.”",
+            "answer": "She told me she was tired.",
+            "accept": [
+              "She told me she was tired",
+              "She told me that she was tired.",
+              "She said she was tired.",
+              "She said she was tired",
+              "She said that she was tired."
+            ],
+            "explain_es": "Say no lleva persona; tell sí: told me."
+          },
+          {
+            "type": "order",
+            "q": "Put the words in order: told / the / us / not / teacher / late / be / to",
+            "answer": "The teacher told us not to be late.",
+            "accept": [
+              "The teacher told us not to be late"
+            ],
+            "explain_es": "Told + objeto + not to + verbo."
+          },
+          {
+            "type": "transform",
+            "q": "Report it: “I can't come tomorrow,” he said. → He said he ...",
+            "answer": "couldn't come the next day.",
+            "accept": [
+              "couldn't come the next day",
+              "couldn't come the following day.",
+              "couldn't come the following day",
+              "could not come the next day.",
+              "could not come the next day",
+              "could not come the following day.",
+              "could not come the following day"
+            ],
+            "explain_es": "Can't pasa a couldn't y tomorrow a the next day."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "train",
+            "q": "Leave now. ___ you'll miss the train.",
+            "options": [
+              "Apparently",
+              "Otherwise",
+              "In other words",
+              "Unless"
+            ],
+            "answer": 1,
+            "explain_es": "Otherwise = si no, de lo contrario."
+          },
+          {
+            "type": "mc",
+            "image": "phone",
+            "q": "He ___ me to call my mother.",
+            "options": [
+              "reminded",
+              "mentioned",
+              "admitted",
+              "refused"
+            ],
+            "answer": 0,
+            "explain_es": "Remind someone to + verbo = recordarle a alguien que haga algo."
+          },
+          {
+            "type": "gap",
+            "image": "bicycle",
+            "q": "I rode my bicycle ___ taking the bus. (2 words: in place of)",
+            "answer": "instead of",
+            "explain_es": "Instead of + -ing = en lugar de."
+          },
+          {
+            "type": "mc",
+            "q": "I'm sorry. I ___ breaking your vase.",
+            "options": [
+              "promise",
+              "admit",
+              "refuse",
+              "insist"
+            ],
+            "answer": 1,
+            "explain_es": "Admit + -ing = reconocer algo malo que hiciste."
+          },
+          {
+            "type": "mc",
+            "q": "It was an expensive ___. I'll never buy a cheap laptop again.",
+            "options": [
+              "regret",
+              "blame",
+              "lesson",
+              "favour"
+            ],
+            "answer": 2,
+            "explain_es": "Lesson = lección aprendida de una experiencia."
+          },
+          {
+            "type": "mc",
+            "q": "Don't ___ me for the delay. It wasn't my fault.",
+            "options": [
+              "blame",
+              "warn",
+              "remind",
+              "complain"
+            ],
+            "answer": 0,
+            "explain_es": "Blame someone for = culpar a alguien."
+          },
+          {
+            "type": "mc",
+            "q": "Someone ___ out that the date on the form was wrong.",
+            "options": [
+              "pulled",
+              "pushed",
+              "put",
+              "pointed"
+            ],
+            "answer": 3,
+            "explain_es": "Point out = señalar, hacer notar un hecho."
+          },
+          {
+            "type": "gap",
+            "q": "I decided to turn ___ the job offer. (say no)",
+            "answer": "down",
+            "explain_es": "Turn down = rechazar."
+          },
+          {
+            "type": "gap",
+            "q": "If I were in your ___, I would wait. (in your situation)",
+            "answer": "shoes",
+            "explain_es": "In your shoes = en tu lugar."
+          },
+          {
+            "type": "gap",
+            "q": "In h________, I should have waited. (looking back now)",
+            "answer": "hindsight",
+            "explain_es": "In hindsight = mirando atrás."
+          },
+          {
+            "type": "gap",
+            "q": "He r_______ to sign the contract. (He said no.)",
+            "answer": "refused",
+            "explain_es": "Refuse to + verbo = negarse a hacer algo."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a way of speaking?",
+            "options": [
+              "admit",
+              "promise",
+              "complain",
+              "regret"
+            ],
+            "answer": 3,
+            "explain_es": "Admit, promise y complain son verbos de decir; regret es un sentimiento."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Write a short story about a day when you made a mistake. Say: 1) what you should have done; 2) what your teacher, a friend or your family said; 3) what you would do if you had another chance.",
+        "prompt_es": "Escribe una historia corta sobre un día en que cometiste un error: 1) qué deberías haber hecho; 2) qué dijo tu profesor, un amigo o tu familia; 3) qué harías si tuvieras otra oportunidad.",
+        "genre_es": "Historia corta",
+        "contentPoints": [
+          "what you should have done",
+          "what someone said to you",
+          "what you would do with another chance"
+        ],
+        "minWords": 35,
+        "maxWords": 60,
+        "criteria": [
+          "Answer the three points.",
+          "Use should have / shouldn't have + past participle.",
+          "Use reported speech with said or told (with backshift).",
+          "Use a second conditional: if + past simple, would + verb.",
+          "Use linkers: but, so, then, because."
+        ],
+        "model": "Last week I forgot my homework. I should have checked my bag before leaving home. The teacher said I had to bring it the next day. If I had another chance, I would put my homework in my bag the night before."
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 75,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 15 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 15 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "What would you do if you won a lot of money?",
+            "seconds": 15
+          },
+          {
+            "text": "What is something you should have done last week?",
+            "seconds": 15
+          },
+          {
+            "text": "If you could live in any country, where would you live?",
+            "seconds": 15
+          },
+          {
+            "text": "What did your teacher ask you to do in the last class?",
+            "seconds": 15
+          },
+          {
+            "text": "What did your best friend tell you yesterday?",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "If I won a lot of money, I would …",
+          "I should have …",
+          "My teacher asked me to … / told me …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 40,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "Last year my friend said he would visit me, but he did not come. I told him I was sad. He said he was sorry and asked me to forgive him. If I were him, I would call more often. He should have called me earlier, but now we are friends again."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 20,
+        "seconds": 45,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say what you can see. Then say what you would do if you missed this train.",
+        "instructions_es": "Mira los dibujos. Di qué ves. Después di qué harías si perdieras este tren.",
+        "images": [
+          "train",
+          "suitcase"
+        ],
+        "prompts": [
+          "What can you see in the pictures?",
+          "What would you do if you missed this train? What should the traveller have done?"
+        ],
+        "tips": [
+          "I can see …",
+          "If I missed the train, I would …",
+          "He / She should have …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 40,
+        "seconds": 60,
+        "title": "Part 4 · A mistake I learned from",
+        "instructions": "Talk about a mistake you learned from. Use the pictures and the three points. You have 40 seconds to think.",
+        "instructions_es": "Habla de un error del que aprendiste. Usa los dibujos y los tres puntos. Tienes 40 segundos para pensar.",
+        "topic": "A mistake I learned from",
+        "bullets": [
+          "What happened?",
+          "What should you have done?",
+          "What would you do if it happened again? Use if and would."
+        ],
+        "images": [
+          "clock",
+          "phone"
+        ],
+        "tips": [
+          "I forgot to … / I was late because …",
+          "I should have … / I shouldn't have …",
+          "If it happened again, I would …"
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 90,
+        "title": "Part 5 · A visit to the doctor",
+        "instructions": "Your friend went to the doctor yesterday and wants to talk to you. Sometimes your friend asks you. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Tu amigo fue al médico ayer y quiere hablar contigo. A veces él te pregunta. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Two friends talking at school. The examiner is your friend, who went to the doctor.",
+        "turns": [
+          {
+            "say": "I went to the doctor yesterday. She said I was very tired. What would you do if you were me?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "If I were you, I would … / I'd …"
+          },
+          {
+            "kind": "ask",
+            "cue": "doctor / tell / you / do",
+            "expect": "What did the doctor tell you to do?",
+            "reply": "She told me to sleep more and not to drink coffee.",
+            "seconds": 15
+          },
+          {
+            "say": "I should have gone earlier. What should I do now?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "You should … / You'd better …"
+          },
+          {
+            "kind": "ask",
+            "cue": "she / say / when / come back",
+            "expect": "When did she say you should come back?",
+            "reply": "She said I should come back next week.",
+            "seconds": 15
+          },
+          {
+            "say": "If you could choose, would you rather be at school or at home today?",
+            "kind": "answer",
+            "seconds": 15,
+            "expect": "If I could choose, I would …"
+          },
+          {
+            "kind": "ask",
+            "cue": "she / ask / you / bring",
+            "expect": "Did she ask you to bring anything?",
+            "reply": "Yes, she asked me to bring my old tests.",
+            "seconds": 15
+          }
+        ],
+        "tips": [
+          "What did … tell you to do?",
+          "When did she say …?",
+          "If I were you, I would …"
+        ]
+      }
+    ]
+  }
+}

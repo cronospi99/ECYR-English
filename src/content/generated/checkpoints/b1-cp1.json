@@ -1,0 +1,350 @@
+{
+  "id": "b1-cp1",
+  "version": 2,
+  "level": "B1",
+  "kind": "checkpoint",
+  "n": 1,
+  "units": [1, 2],
+  "covers": [1, 2],
+  "after": 2,
+  "classes": "5–6",
+  "title": "Checkpoint exam 1 · Units 1–2",
+  "intro_es": "Evalúa las unidades 1 y 2: oraciones de relativo (who, that, which, omisión del pronombre), frases con it + when, gerundios como sujeto y objeto, y comparaciones con adjetivos, sustantivos y verbos. Tiene 56 preguntas de escucha, lectura, gramática y vocabulario, un correo de unas 100 palabras y 5 partes de speaking (30 % de la nota).",
+  "minutes": 85,
+  "weights": { "speaking": 30, "writing": 15, "listening": 15, "reading": 15, "grammar": 15, "vocabulary": 10 },
+
+  "listening": {
+    "parts": [
+      {
+        "id": "l1", "type": "listenSelect", "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          { "speakers": [{ "name": "Mia", "voice": "female", "accent": "us" }, { "name": "Dan", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Have you met the new colleague who started on Monday?" },
+              { "s": 1, "text": "Yes, Carla. She's the one who fixed the printer yesterday. Everyone says she's really reliable." },
+              { "s": 0, "text": "Good. We need someone like that. Our last temp was always late." }
+            ] },
+          { "speakers": [{ "name": "Ben", "voice": "male", "accent": "uk" }, { "name": "Ana", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "It drives me crazy when people talk during a film." },
+              { "s": 1, "text": "Me too, but my pet peeve is different. It gets on my nerves when someone eats noisily next to me." },
+              { "s": 0, "text": "Oh, I don't mind that. I just can't put up with phones." }
+            ] },
+          { "speakers": [{ "name": "Ella", "voice": "female", "accent": "uk" }, { "name": "Tom", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Did you read the book I lent you?" },
+              { "s": 1, "text": "The one about the mountain climber? I loved it, but I lost the bookmark you gave me. Sorry." },
+              { "s": 0, "text": "Don't worry. I only need the book back soon, because my sister wants to read it." }
+            ] },
+          { "speakers": [{ "name": "Customer", "voice": "male", "accent": "us" }, { "name": "Assistant", "voice": "female", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "Which of these two laptops is better?" },
+              { "s": 1, "text": "The blue one is cheaper and lighter. The grey one has a bigger screen and a better camera." },
+              { "s": 0, "text": "I take my laptop on the train every day, so I'll take the lighter one." }
+            ] },
+          { "speakers": [{ "name": "Sara", "voice": "female", "accent": "us" }, { "name": "Leo", "voice": "male", "accent": "uk" }],
+            "lines": [
+              { "s": 0, "text": "I'm thinking of giving up the gym." },
+              { "s": 1, "text": "Really? Going three times a week is hard work, but it's worthwhile." },
+              { "s": 0, "text": "It's not the exercise. Getting there takes forty minutes on the bus." },
+              { "s": 1, "text": "Then why not swim at the sports centre near your office?" }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "clip": 0, "q": "What does Dan say about Carla?", "options": ["She is often late.", "She is reliable.", "She is very quiet."], "answer": 1, "explain_es": "Dan dice: \"Everyone says she's really reliable\". Lo de llegar tarde es del temporal anterior." },
+          { "type": "mc", "clip": 1, "q": "What is Ana's pet peeve?", "options": ["Phones in the cinema.", "People who talk during films.", "People who eat noisily."], "answer": 2, "explain_es": "Ana dice: \"It gets on my nerves when someone eats noisily\". Hablar y los teléfonos son de Ben." },
+          { "type": "mc", "clip": 2, "q": "Why does Ella want her book back?", "options": ["Her sister wants to read it.", "She wants to lend it to Tom again.", "She lost her bookmark."], "answer": 0, "explain_es": "\"My sister wants to read it\". El marcador lo perdió Tom." },
+          { "type": "mc", "clip": 3, "q": "Why does the man choose the blue laptop?", "options": ["It has a bigger screen.", "It is easier to carry.", "It has a better camera."], "answer": 1, "explain_es": "El portátil azul es más ligero (lighter) y él lo lleva en el tren todos los días." },
+          { "type": "mc", "clip": 4, "q": "Why does Sara want to stop going to the gym?", "options": ["The exercise is too hard.", "It is too expensive.", "The journey takes too long."], "answer": 2, "explain_es": "\"Getting there takes forty minutes on the bus\". Ella dice que no es el ejercicio." }
+        ]
+      },
+      {
+        "id": "l2", "type": "listenNotes", "plays": 2,
+        "title": "Part 2 · Complete the notes",
+        "instructions": "You will hear two colleagues talking about a gym. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a dos compañeros de trabajo hablando de un gimnasio. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          { "title": "Choosing a gym",
+            "speakers": [{ "name": "Nina", "voice": "female", "accent": "uk" }, { "name": "Marco", "voice": "male", "accent": "us" }],
+            "lines": [
+              { "s": 0, "text": "Marco, I've found two gyms near the office. The first one is called Fitzone and the second one is Riverside." },
+              { "s": 1, "text": "Which one is cheaper?" },
+              { "s": 0, "text": "Riverside is much cheaper. It costs twenty-eight pounds a month. Fitzone costs forty-five." },
+              { "s": 1, "text": "And is it far from here?" },
+              { "s": 0, "text": "Not at all. Riverside is only ten minutes on foot from the office, so it's nowhere near as time-consuming as the other one." },
+              { "s": 1, "text": "What about the opening hours?" },
+              { "s": 0, "text": "Fitzone closes at nine, but Riverside stays open until eleven. That's good for me, because I usually finish work late." },
+              { "s": 1, "text": "Do they have a swimming pool?" },
+              { "s": 0, "text": "Riverside doesn't, but it has a very big climbing wall. The instructor, Jack, is a friend of mine. He's really reliable." },
+              { "s": 1, "text": "Sounds good. Is there a class on Mondays?" },
+              { "s": 0, "text": "Yes. It's a beginners' class at half past six, and the sign-up form is online." }
+            ] }
+        ],
+        "questions": [
+          { "type": "gap", "q": "Riverside costs £___ a month.", "answer": "28", "accept": ["twenty-eight", "twenty eight", "£28"], "explain_es": "\"Twenty-eight pounds a month\". Fitzone cuesta cuarenta y cinco." },
+          { "type": "gap", "q": "It is ___ minutes on foot from the office.", "answer": "10", "accept": ["ten", "10 minutes", "ten minutes"], "explain_es": "\"Only ten minutes on foot\"." },
+          { "type": "gap", "q": "It stays open until ___ p.m.", "answer": "11", "accept": ["eleven", "11 pm", "11 p.m.", "23:00"], "explain_es": "Riverside cierra a las once; Fitzone cierra a las nueve." },
+          { "type": "gap", "q": "It has a big ___ wall.", "answer": "climbing", "explain_es": "\"A very big climbing wall\". No tiene piscina." },
+          { "type": "gap", "q": "The Monday class for beginners starts at ___.", "answer": "6:30", "accept": ["6.30", "half past six", "six thirty", "630", "18:30", "6:30 pm"], "explain_es": "\"At half past six\" = 6:30." }
+        ]
+      },
+      {
+        "id": "l3", "type": "listenLong", "plays": 2,
+        "title": "Part 3 · Listen to Jake and Rosa",
+        "instructions": "You will hear two colleagues talking about travelling to work. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos compañeros hablando de cómo ir al trabajo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          { "title": "Giving up the car",
+            "speakers": [{ "name": "Jake", "voice": "male", "accent": "uk" }, { "name": "Rosa", "voice": "female", "accent": "us" }],
+            "lines": [
+              { "s": 1, "text": "Hi Jake! I heard you sold your car. Is that true?" },
+              { "s": 0, "text": "Yes, I gave it up last month. Driving to the office was driving me crazy. It took forty minutes every morning." },
+              { "s": 1, "text": "So how do you get to work now?" },
+              { "s": 0, "text": "I take the train. It's more expensive than I expected, but it's much less stressful." },
+              { "s": 1, "text": "Is it faster than driving?" },
+              { "s": 0, "text": "No, not at all. It takes fifty minutes, so it's actually ten minutes slower. But I don't have to find a parking space, and that was the thing that annoyed me most." },
+              { "s": 1, "text": "I understand. It gets on my nerves when I can't park near the office, too." },
+              { "s": 0, "text": "Exactly! And there's another advantage. I've joined a book club with two people from the train. One of them works in the same building as you." },
+              { "s": 1, "text": "Oh? What's her name?" },
+              { "s": 0, "text": "Helen. She's the one who wears a red coat. She's really friendly." },
+              { "s": 1, "text": "I know her! I look up to her, actually. She started the recycling project in our building." },
+              { "s": 0, "text": "Well, she's inviting us to the next meeting on Thursday. Would you like to come?" },
+              { "s": 1, "text": "Definitely, but I'm tied up until seven that evening." },
+              { "s": 0, "text": "No problem. The club meets at half past seven." }
+            ] }
+        ],
+        "questions": [
+          { "type": "mc", "q": "Why did Jake sell his car?", "options": ["He didn't like driving to work.", "It was too expensive to keep.", "He wanted a newer car."], "answer": 0, "explain_es": "\"Driving to the office was driving me crazy\": le molestaba conducir al trabajo." },
+          { "type": "tf", "q": "The train journey is shorter than the car journey.", "answer": "F", "explain_es": "Falso. El tren tarda cincuenta minutos y el coche cuarenta." },
+          { "type": "mc", "q": "What annoyed Jake most about driving?", "options": ["The cost of fuel.", "The speed of the traffic.", "Finding a parking space."], "answer": 2, "explain_es": "\"I don't have to find a parking space, and that was the thing that annoyed me most\"." },
+          { "type": "mc", "q": "Who is Helen?", "options": ["Rosa's neighbour.", "A woman from the book club.", "Rosa's manager."], "answer": 1, "explain_es": "Helen es una de las personas del club de lectura que Jake conoció en el tren." },
+          { "type": "tf", "q": "Rosa admires Helen.", "answer": "T", "explain_es": "Verdadero. Rosa dice: \"I look up to her\"." },
+          { "type": "mc", "q": "What time is the next book club meeting?", "options": ["At half past seven.", "At seven.", "At eight."], "answer": 0, "explain_es": "\"The club meets at half past seven\". Las siete es la hora hasta la que Rosa está ocupada." }
+        ]
+      }
+    ]
+  },
+
+  "reading": {
+    "parts": [
+      {
+        "id": "r1", "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          { "type": "mc", "notice": { "text": "STAFF NOTICE: Anyone who wants to take part in the office quiz should write their name on the list in the kitchen before Friday. There is no need to pay.", "style": "sign" }, "q": "What should people do to join the quiz?", "options": ["Pay in the kitchen before Friday.", "Write their name on the list before Friday.", "Speak to the manager."], "answer": 1, "explain_es": "\"Write their name on the list … before Friday\". No hay que pagar." },
+          { "type": "mc", "notice": { "text": "Hi Jo, sorry, I can't give you a lift tomorrow. The car I borrowed from my brother has broken down. Could you take the bus instead? Mark", "style": "message" }, "q": "Why can't Mark give Jo a lift?", "options": ["The car he borrowed is not working.", "His brother needs the car.", "He is going to work early."], "answer": 0, "explain_es": "\"The car I borrowed … has broken down\": el coche no funciona." },
+          { "type": "mc", "notice": { "text": "LIBRARY: Readers who need to make phone calls must use the area near the entrance. Talking on the phone anywhere else gets on other readers' nerves.", "style": "sign" }, "q": "What does the notice say?", "options": ["Phones are not allowed in the library.", "Readers can talk anywhere on the ground floor.", "Phone calls should be made near the entrance."], "answer": 2, "explain_es": "Las llamadas deben hacerse en la zona de la entrada; no están prohibidos los teléfonos en general." },
+          { "type": "mc", "notice": { "text": "Anna, thanks for recommending the café, but it was closed when we got there, so we went to the pizza place next door. It was fine, and the kids loved it! Lucy", "style": "message" }, "q": "Why did Lucy go to the pizza place?", "options": ["The children wanted pizza.", "The café was closed.", "Anna recommended it."], "answer": 1, "explain_es": "\"It was closed when we got there, so we went to the pizza place\"." },
+          { "type": "mc", "notice": { "text": "VISITORS: Please wear a badge at all times. It is annoying when people forget, because security has to stop them at the door. Badges are available from reception.", "style": "sign" }, "q": "What should visitors do?", "options": ["Leave a badge at reception.", "Show their badge to security only if asked.", "Get a badge from reception and wear it."], "answer": 2, "explain_es": "Deben llevar la credencial siempre y se obtiene en recepción." }
+        ]
+      },
+      {
+        "id": "r2", "type": "clozeMc",
+        "title": "Part 2 · Complete the blog post",
+        "instructions": "Read the blog post. Choose the correct word for each gap.",
+        "instructions_es": "Lee la entrada del blog. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "My first month at the new studio", "genre": "blog post",
+          "paragraphs": [
+            "I started working at a design studio a month ago, and I love it. My manager is someone (1) ___ really listens to people. My colleagues are friendly and very (2) ___. On my first day, a woman I didn't know brought me a cup of tea!",
+            "There is only one thing that gets on my (3) ___: the office is very noisy at lunchtime. It drives me crazy (4) ___ people talk loudly on the phone, but I try to (5) ___ up with it because the job is so interesting. (6) ___ in a team is much more fun than working alone."
+          ],
+          "glossary": [["design studio", "estudio de diseño"], ["brought", "trajo"], ["noisy", "ruidoso"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "(1)", "options": ["which", "what", "who", "whose"], "answer": 2, "explain_es": "Para personas en función de sujeto usamos who: someone who listens." },
+          { "type": "mc", "q": "(2)", "options": ["considerable", "considerate", "consider", "considering"], "answer": 1, "explain_es": "Considerate = atento con los demás; considerable significa grande." },
+          { "type": "mc", "q": "(3)", "options": ["nose", "head", "hands", "nerves"], "answer": 3, "explain_es": "La expresión es get on my nerves." },
+          { "type": "mc", "q": "(4)", "options": ["when", "who", "which", "what"], "answer": 0, "explain_es": "It drives me crazy when + situación habitual." },
+          { "type": "mc", "q": "(5)", "options": ["take", "put", "get", "give"], "answer": 1, "explain_es": "Put up with = tolerar." },
+          { "type": "mc", "q": "(6)", "options": ["Work", "To working", "Working", "Worked"], "answer": 2, "explain_es": "Un gerundio puede ser el sujeto: Working in a team is fun." }
+        ]
+      },
+      {
+        "id": "r3", "type": "readExtended",
+        "title": "Part 3 · Online or in class?",
+        "instructions": "Read the article. Choose the correct answer, or say if each statement is True (T), False (F) or Not stated (NG).",
+        "instructions_es": "Lee el artículo. Elige la respuesta correcta o di si cada afirmación es verdadera (T), falsa (F) o no se dice (NG).",
+        "text": {
+          "title": "Online or in class?", "genre": "magazine article",
+          "paragraphs": [
+            "Many adults who want to improve their English ask the same question: should I study online or go to a classroom? Both options have advantages and drawbacks, and the best choice depends on the kind of person you are.",
+            "Online courses are usually cheaper than classroom courses, and they are much more flexible. You can learn at six in the morning or at midnight, and you never need to waste time travelling. For people who work long hours, that is a huge advantage. However, studying alone is not for everyone. Marta, a nurse who tried an online course last year, gave it up after two months. 'It drove me crazy when nobody answered my questions,' she says. 'I missed having a teacher I could talk to.'",
+            "Classroom courses are more expensive, but many students feel they make progress faster. Speaking with other learners is more motivating, and a good teacher can correct your mistakes immediately. Daniel, an engineer who joined an evening class, says the biggest benefit is the friends he has made. 'My classmates are people I look up to, because they work hard after a long day.' The main drawback, he adds, is the time. Getting to class takes him almost an hour.",
+            "So which option is better? Experts say that the answer is not the same for everybody. Anyone who is organised and self-motivated will probably enjoy learning online. Those who need contact with other people should choose a class. Many learners now combine both, and this seems to be the most worthwhile solution."
+          ],
+          "glossary": [["flexible", "flexible"], ["self-motivated", "que se motiva solo"], ["drawback", "desventaja"], ["benefit", "beneficio"]]
+        },
+        "questions": [
+          { "type": "mc", "q": "According to the article, what is an advantage of online courses?", "options": ["They have better teachers.", "You can study at any time.", "You make friends easily."], "answer": 1, "explain_es": "\"You can learn at six in the morning or at midnight\"." },
+          { "type": "tf", "q": "Marta finished her online course.", "answer": "F", "explain_es": "Falso. Lo dejó (gave it up) después de dos meses." },
+          { "type": "mc", "q": "Why did Marta stop her online course?", "options": ["It was too expensive.", "She had no free time.", "Nobody answered her questions."], "answer": 2, "explain_es": "\"It drove me crazy when nobody answered my questions\"." },
+          { "type": "tf", "q": "Daniel's classmates are younger than he is.", "answer": "NG", "explain_es": "No se dice. Solo sabemos que trabajan mucho después de un día largo." },
+          { "type": "mc", "q": "What is the main drawback of Daniel's class?", "options": ["Travelling to class takes a long time.", "The classes are too big.", "The teacher is not friendly."], "answer": 0, "explain_es": "\"The main drawback … is the time. Getting to class takes him almost an hour\"." },
+          { "type": "tf", "q": "The article says that learners who need contact with people should choose a class.", "answer": "T", "explain_es": "Verdadero. \"Those who need contact with other people should choose a class\"." }
+        ]
+      }
+    ]
+  },
+
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1", "type": "useOfEnglish",
+        "title": "Part 1 · Choose the correct answer",
+        "instructions": "Choose the correct word or phrase, A, B, C or D.",
+        "instructions_es": "Elige la palabra o frase correcta.",
+        "questions": [
+          { "type": "mc", "q": "I like people ___ are honest about their mistakes.", "options": ["which", "who", "what", "whose"], "answer": 1, "explain_es": "El pronombre es sujeto y se refiere a personas: who." },
+          { "type": "mc", "q": "The film ___ last night was really boring.", "options": ["we saw", "which we saw it", "that we saw it", "who we saw"], "answer": 0, "explain_es": "El pronombre objeto se puede omitir, pero no se repite el objeto (it)." },
+          { "type": "mc", "q": "___ two languages at the same time is hard work.", "options": ["Learn", "To learning", "Learning", "Learned"], "answer": 2, "explain_es": "Un gerundio funciona como sujeto con verbo en singular." },
+          { "type": "mc", "q": "There is ___ traffic in the city now than ten years ago.", "options": ["fewer", "few", "least", "less"], "answer": 3, "explain_es": "Traffic es incontable, así que usamos less." }
+        ]
+      },
+      {
+        "id": "g2", "type": "useOfEnglish",
+        "title": "Part 2 · Write one word",
+        "instructions": "Write ONE word in each gap.",
+        "instructions_es": "Escribe UNA palabra en cada espacio.",
+        "questions": [
+          { "type": "gap", "q": "A colleague is someone ___ you work with.", "answer": "who", "accept": ["that", "whom"], "explain_es": "Pronombre relativo para una persona (objeto): who / that." },
+          { "type": "gap", "q": "Her new phone is nowhere near as expensive ___ mine.", "answer": "as", "explain_es": "La estructura es nowhere near as ... as." },
+          { "type": "gap", "q": "She is afraid ___ speaking in public.", "answer": "of", "explain_es": "Después de una preposición va gerundio: afraid of speaking." },
+          { "type": "gap", "q": "Taking the bus is cheaper ___ taking a taxi.", "answer": "than", "explain_es": "El comparativo de adjetivo corto lleva than." }
+        ]
+      },
+      {
+        "id": "g3", "type": "useOfEnglish",
+        "title": "Part 3 · Correct, order or rewrite",
+        "instructions": "Do what each question asks. Write the complete sentence.",
+        "instructions_es": "Haz lo que pide cada pregunta. Escribe la oración completa.",
+        "questions": [
+          { "type": "error", "q": "The man which lives next door is a doctor.", "answer": "The man who lives next door is a doctor.", "accept": ["The man that lives next door is a doctor."], "explain_es": "Which no se usa para personas: who / that." },
+          { "type": "order", "q": "it / bothers / me / when / interrupt / people", "answer": "It bothers me when people interrupt.", "accept": ["It bothers me when people interrupt", "When people interrupt, it bothers me.", "When people interrupt it bothers me"], "explain_es": "Reacción primero (It bothers me) y después la situación con when." },
+          { "type": "transform", "q": "Join the sentences with a relative clause: I have a colleague. She speaks four languages.", "answer": "I have a colleague who speaks four languages.", "accept": ["I have a colleague that speaks four languages.", "I have a colleague who speaks four languages", "I have a colleague that speaks four languages"], "explain_es": "El pronombre sujeto (who / that) no se puede omitir." },
+          { "type": "error", "q": "Swimming are good for your back.", "answer": "Swimming is good for your back.", "explain_es": "Un gerundio como sujeto lleva verbo en singular." },
+          { "type": "transform", "q": "Begin with a gerund: It is relaxing to walk by the river.", "answer": "Walking by the river is relaxing.", "accept": ["Walking by the river is relaxing"], "explain_es": "El gerundio (Walking by the river) pasa a ser el sujeto." }
+        ]
+      }
+    ]
+  },
+
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1", "type": "vocabMixed",
+        "title": "Part 1 · Words in context",
+        "instructions": "Choose the word or phrase that best completes each sentence.",
+        "instructions_es": "Elige la palabra o frase que mejor completa cada oración.",
+        "questions": [
+          { "type": "mc", "q": "Helen works so hard. She's someone I really look ___ to.", "options": ["up", "on", "after", "into"], "answer": 0, "explain_es": "Look up to = admirar." },
+          { "type": "mc", "q": "I can't ___ the noise from the street any more.", "options": ["look up to", "give up", "take up", "put up with"], "answer": 3, "explain_es": "Put up with = soportar algo desagradable." },
+          { "type": "mc", "q": "Learning a language isn't easy, but it is ___ because it opens many doors.", "options": ["time-consuming", "worthwhile", "reliable", "similar"], "answer": 1, "explain_es": "Worthwhile = vale la pena." },
+          { "type": "mc", "q": "The ___ of living in the city is that everything is expensive.", "options": ["advantage", "progress", "drawback", "favour"], "answer": 2, "explain_es": "Drawback = desventaja; la frase siguiente es negativa." }
+        ]
+      },
+      {
+        "id": "v2", "type": "vocabMixed",
+        "title": "Part 2 · Words and phrases",
+        "instructions": "Complete the sentence with the word that begins with the letter given, or choose the correct answer.",
+        "instructions_es": "Completa la oración con la palabra que empieza con la letra dada, o elige la respuesta correcta.",
+        "questions": [
+          { "type": "gap", "q": "My brother is very r_______. If he promises to do something, he always does it.", "answer": "reliable", "explain_es": "Reliable = fiable, en quien se puede confiar." },
+          { "type": "mc", "q": "We are ___ good progress with the project.", "options": ["doing", "making", "taking", "having"], "answer": 1, "explain_es": "La colocación es make progress." },
+          { "type": "mc", "q": "Which word does NOT describe a person's character?", "options": ["considerate", "reliable", "time-consuming", "trustworthy"], "answer": 2, "explain_es": "Time-consuming describe tareas, no personas." },
+          { "type": "gap", "q": "My neighbour plays loud music at night. It really gets on my n_____.", "answer": "nerves", "explain_es": "Get on someone's nerves = irritar." },
+          { "type": "gap", "q": "Your phone is s______ to mine, but mine is older.", "answer": "similar", "explain_es": "Similar to = parecido a." },
+          { "type": "gap", "q": "I've decided to g___ up chocolate for a month.", "answer": "give", "explain_es": "Give up = dejar un hábito." }
+        ]
+      }
+    ]
+  },
+
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "Your English friend Sam has written to you. Sam says: 'I'm starting a new job next week and I'm a bit nervous! Tell me about a colleague or classmate you get on well with. What gets on your nerves at work or in class? Which is better for getting around your city, a bus or a bike? And do you think learning new skills is worthwhile?' Write an email to Sam in about 100 words. Answer all four points.",
+        "prompt_es": "Tu amigo inglés Sam te escribió: está nervioso por su nuevo trabajo y te pregunta: 1) por un compañero con quien te llevas bien, 2) qué te molesta en el trabajo o la clase, 3) qué es mejor para moverse por tu ciudad, el bus o la bicicleta, 4) si crees que vale la pena aprender cosas nuevas. Respóndele con un correo de unas 100 palabras.",
+        "genre_es": "Correo informal (respuesta a un mensaje)",
+        "contentPoints": ["a person you get on well with", "something that gets on your nerves", "bus or bike: a comparison", "is learning new skills worthwhile?"],
+        "minWords": 90,
+        "maxWords": 110,
+        "criteria": [
+          "Answer the four points.",
+          "Use a relative clause (a person who …) and an it-clause with when.",
+          "Use at least two comparisons (cheaper than, fewer … than) and one gerund as subject.",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Sam,\nDon't worry, new jobs are always a bit scary! My best colleague is Laura, a woman who always helps newcomers. She is very reliable and considerate.\nWhat gets on my nerves? It really bothers me when people interrupt in meetings.\nFor getting around, I think a bike is better than a bus. It is cheaper, and there are fewer traffic jams for cyclists, but the bus is more comfortable when it rains. It is also less time-consuming than walking.\nLearning new skills is definitely worthwhile because you make progress and feel more confident.\nGood luck, and write soon!\nCarlos"
+      }
+    ]
+  },
+
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1", "type": "interview", "weight": 15, "prepSeconds": 0, "seconds": 120,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 20 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 20 segundos por respuesta.",
+        "questions": [
+          { "text": "Tell me about someone you work or study with. What is he or she like?", "seconds": 20 },
+          { "text": "What is your journey to work or school like?", "seconds": 20 },
+          { "text": "What do you like doing in your free time?", "seconds": 20 },
+          { "text": "What gets on your nerves most when you are with other people?", "seconds": 20 },
+          { "text": "Do you think learning English is worthwhile? Why or why not?", "seconds": 20 }
+        ],
+        "tips": ["He / She is someone who …", "It bothers me when …", "I think … is worthwhile because …"]
+      },
+      {
+        "id": "s2", "type": "readAloud", "weight": 10, "prepSeconds": 30, "seconds": 50,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly and not too fast. You have 30 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad y sin prisa. Primero tienes 30 segundos para leerlo en silencio.",
+        "text": "My colleague Elena is someone who really cares about other people. She is reliable, and she is always considerate towards new members of the team. It drives me crazy when people arrive late, but Elena never does, and working with her is a pleasure. Last year we compared two different ways of organising the office. The second plan was much more efficient, and we made good progress. In the end, everyone agreed that the change was worthwhile."
+      },
+      {
+        "id": "s3", "type": "picture", "weight": 20, "prepSeconds": 30, "seconds": 60,
+        "title": "Part 3 · Compare the pictures",
+        "instructions": "Look at the two pictures. Compare travelling by bus and by bicycle. Then say which one is better for you and why.",
+        "instructions_es": "Mira los dos dibujos. Compara viajar en bus y en bicicleta. Después di cuál es mejor para ti y por qué.",
+        "images": ["bus", "bicycle"],
+        "scope": "travel",
+        "prompts": ["Compare the two ways of travelling. What are the advantages and drawbacks of each?", "Which one do you prefer for your daily journey, and why?"],
+        "tips": ["… is cheaper / faster than …", "There are fewer / more … on a …", "The main drawback of … is …"]
+      },
+      {
+        "id": "s4", "type": "longTurn", "weight": 25, "prepSeconds": 60, "seconds": 90,
+        "title": "Part 4 · Learning something new",
+        "instructions": "Talk about learning a new skill. Use the three points and the pictures. You have one minute to think.",
+        "instructions_es": "Habla de aprender una nueva habilidad. Usa los tres puntos y los dibujos. Tienes un minuto para pensar.",
+        "topic": "Learning a new skill",
+        "bullets": ["Describe someone who helps you learn (a teacher, a friend, a colleague who …).", "Say what gets on your nerves when you study or learn something new.", "Compare two ways of learning, for example online and in a classroom, and say which is better for you."],
+        "images": ["computer", "school"],
+        "tips": ["He / She is someone who …", "It annoys me when …", "Learning online is cheaper than …, but …"]
+      },
+      {
+        "id": "s5", "type": "roleplay", "weight": 30, "prepSeconds": 10, "seconds": 140,
+        "title": "Part 5 · A new colleague",
+        "instructions": "You are talking to a new colleague on their first day. The examiner is the new colleague. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Hablas con un nuevo compañero en su primer día. El examinador es ese compañero. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "An office on a first day at work. The examiner is the new colleague, Tom.",
+        "turns": [
+          { "say": "Hi, I'm Tom, I'm new here. Could you tell me about the people in the team?", "kind": "answer", "seconds": 20, "expect": "There is a colleague who … / My manager is someone who …" },
+          { "kind": "ask", "cue": "best way / get to the office", "expect": "What is the best way to get to the office?", "reply": "Most people take the bus. It is cheaper than driving, but it is more crowded.", "seconds": 20 },
+          { "say": "What kind of colleague do you like working with?", "kind": "answer", "seconds": 20, "expect": "I like people who …" },
+          { "kind": "ask", "cue": "lunch / where / people", "expect": "Where do people usually have lunch?", "reply": "There is a small café across the road that everybody likes.", "seconds": 20 },
+          { "say": "Is there anything that gets on your nerves at work?", "kind": "answer", "seconds": 20, "expect": "It bothers me when …" },
+          { "say": "Do you think working from home is better than working in an office? Why?", "kind": "answer", "seconds": 20, "expect": "I think … because …" }
+        ],
+        "tips": ["What is the best way to …?", "Where do people …?", "I think … is better than … because …"]
+      }
+    ]
+  }
+}

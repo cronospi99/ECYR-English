@@ -13,6 +13,8 @@ export interface ExamResult {
   /** Section → percent; null = waiting for the teacher (no AI marking). */
   sections: Partial<Record<ExamSection, number | null>>;
   at: string;
+  /** Average band 0–5 per rubric criterion ("speaking.gv", "writing.content"…); only Checkpoint/final marking. */
+  bands?: Record<string, number>;
 }
 
 interface ExamStore {

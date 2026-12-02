@@ -1,0 +1,1153 @@
+{
+  "id": "a1-cp1",
+  "version": 2,
+  "level": "A1",
+  "kind": "checkpoint",
+  "n": 1,
+  "units": [
+    1,
+    2
+  ],
+  "covers": [
+    1,
+    2
+  ],
+  "after": 2,
+  "classes": "5–6",
+  "title": "Checkpoint exam 1 · Units 1–2",
+  "intro_es": "Evalúa las unidades 1 y 2: el verbo to be con adjetivos posesivos, las preguntas con to be, las preguntas del presente simple con do/does y las expresiones de tiempo. Tiene 54 preguntas de escucha, lectura, gramática y vocabulario, una escritura corta y 5 partes de speaking (30 % de la nota).",
+  "minutes": 65,
+  "weights": {
+    "speaking": 30,
+    "writing": 15,
+    "listening": 15,
+    "reading": 15,
+    "grammar": 15,
+    "vocabulary": 10
+  },
+  "listening": {
+    "parts": [
+      {
+        "id": "l1",
+        "type": "listenSelect",
+        "plays": 2,
+        "title": "Part 1 · Listen and choose",
+        "instructions": "You will hear five short conversations. Choose the right answer, A, B or C.",
+        "instructions_es": "Escucharás 5 conversaciones cortas. Elige la respuesta correcta.",
+        "clips": [
+          {
+            "speakers": [
+              {
+                "name": "Paul",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 1,
+                "text": "Who is the woman in the photo, Paul?"
+              },
+              {
+                "s": 0,
+                "text": "That's my mother. Her name is Rosa."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Sam",
+                "voice": "male",
+                "accent": "us"
+              },
+              {
+                "name": "Ana",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What's your job, Ana?"
+              },
+              {
+                "s": 1,
+                "text": "I'm a teacher. I work at a school near here."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Mia",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Luis",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Are you from Mexico, Luis?"
+              },
+              {
+                "s": 1,
+                "text": "No, I'm from Peru. My wife is from Mexico."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Eva",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "What time do you get up on weekdays?"
+              },
+              {
+                "s": 1,
+                "text": "At half past six. On Sundays I get up late."
+              }
+            ]
+          },
+          {
+            "speakers": [
+              {
+                "name": "Kim",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Dan",
+                "voice": "male",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Is Mr Lopez your neighbour?"
+              },
+              {
+                "s": 1,
+                "text": "No, he's my teacher. My neighbour is Mrs Cruz."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "clip": 0,
+            "q": "Who is Rosa?",
+            "options": [
+              "mother",
+              "sister",
+              "grandmother"
+            ],
+            "optionImages": [
+              "mother",
+              "sister",
+              "grandmother"
+            ],
+            "answer": 0,
+            "explain_es": "Paul dice: «That's my mother. Her name is Rosa»."
+          },
+          {
+            "type": "mc",
+            "clip": 1,
+            "q": "What is Ana's job?",
+            "options": [
+              "doctor",
+              "cook",
+              "teacher"
+            ],
+            "optionImages": [
+              "doctor",
+              "cook",
+              "teacher"
+            ],
+            "answer": 2,
+            "explain_es": "Ana dice: «I'm a teacher»."
+          },
+          {
+            "type": "mc",
+            "clip": 2,
+            "q": "Where is Luis from?",
+            "options": [
+              "Mexico",
+              "Peru",
+              "Colombia"
+            ],
+            "answer": 1,
+            "explain_es": "Luis dice «I'm from Peru». Mexico es de su esposa."
+          },
+          {
+            "type": "mc",
+            "clip": 3,
+            "q": "What time does Eva get up on weekdays?",
+            "options": [
+              "6:00",
+              "6:30",
+              "7:30"
+            ],
+            "answer": 1,
+            "explain_es": "«Half past six» = 6:30."
+          },
+          {
+            "type": "mc",
+            "clip": 4,
+            "q": "Who is Mrs Cruz?",
+            "options": [
+              "a neighbour",
+              "a teacher",
+              "a nurse"
+            ],
+            "answer": 0,
+            "explain_es": "Dan dice: «My neighbour is Mrs Cruz». Mr Lopez es el profesor."
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "type": "listenNotes",
+        "plays": 2,
+        "title": "Part 2 · Complete the form",
+        "instructions": "You will hear a woman at a language school. Write ONE word or number in each gap.",
+        "instructions_es": "Escucharás a una mujer en una escuela de idiomas. Escribe UNA palabra o un número en cada espacio.",
+        "clips": [
+          {
+            "title": "At the school office",
+            "speakers": [
+              {
+                "name": "Receptionist",
+                "voice": "female",
+                "accent": "us"
+              },
+              {
+                "name": "Marta",
+                "voice": "female",
+                "accent": "uk"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Good morning. What's your name, please?"
+              },
+              {
+                "s": 1,
+                "text": "Marta Quintero."
+              },
+              {
+                "s": 0,
+                "text": "How do you spell your last name?"
+              },
+              {
+                "s": 1,
+                "text": "Q-U-I-N-T-E-R-O."
+              },
+              {
+                "s": 0,
+                "text": "Thank you. And where are you from, Marta?"
+              },
+              {
+                "s": 1,
+                "text": "I'm from Ecuador."
+              },
+              {
+                "s": 0,
+                "text": "What's your job?"
+              },
+              {
+                "s": 1,
+                "text": "I'm a nurse."
+              },
+              {
+                "s": 0,
+                "text": "What time do you finish work?"
+              },
+              {
+                "s": 1,
+                "text": "At half past five. But on Fridays I finish early, at three."
+              },
+              {
+                "s": 0,
+                "text": "Good. The classes are on Tuesday and Thursday."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "gap",
+            "q": "Last name: ___",
+            "answer": "Quintero",
+            "explain_es": "Marta deletrea Q-U-I-N-T-E-R-O."
+          },
+          {
+            "type": "gap",
+            "q": "Country: ___",
+            "answer": "Ecuador",
+            "explain_es": "«I'm from Ecuador»."
+          },
+          {
+            "type": "gap",
+            "q": "Job: ___",
+            "answer": "nurse",
+            "accept": [
+              "a nurse"
+            ],
+            "explain_es": "«I'm a nurse»."
+          },
+          {
+            "type": "gap",
+            "q": "Finishes work on weekdays at: ___",
+            "answer": "5:30",
+            "accept": [
+              "5.30",
+              "half past five",
+              "five thirty",
+              "530"
+            ],
+            "explain_es": "«At half past five» = 5:30."
+          },
+          {
+            "type": "gap",
+            "q": "Finishes work on Fridays at: ___",
+            "answer": "3:00",
+            "accept": [
+              "3",
+              "three",
+              "3.00",
+              "three o'clock",
+              "3 o'clock"
+            ],
+            "explain_es": "«On Fridays I finish early, at three»."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "type": "listenLong",
+        "plays": 2,
+        "title": "Part 3 · Listen to Tom and Sofía",
+        "instructions": "You will hear two friends talking about a photo. Choose the right answer or say True (T) or False (F).",
+        "instructions_es": "Escucharás a dos amigos hablando de una foto. Elige la respuesta correcta o di si es verdadero o falso.",
+        "clips": [
+          {
+            "title": "A family photo",
+            "speakers": [
+              {
+                "name": "Tom",
+                "voice": "male",
+                "accent": "uk"
+              },
+              {
+                "name": "Sofía",
+                "voice": "female",
+                "accent": "us"
+              }
+            ],
+            "lines": [
+              {
+                "s": 0,
+                "text": "Hi, Sofía! Is this your family in the photo?"
+              },
+              {
+                "s": 1,
+                "text": "Yes, it is. This is my father, Carlos. He's a taxi driver."
+              },
+              {
+                "s": 0,
+                "text": "And who is the girl?"
+              },
+              {
+                "s": 1,
+                "text": "She's my sister, Lucía. She's a student, like me."
+              },
+              {
+                "s": 0,
+                "text": "Where are your parents from?"
+              },
+              {
+                "s": 1,
+                "text": "My mother is from Cali, but my father is from Pasto."
+              },
+              {
+                "s": 0,
+                "text": "Nice! What time do you get up on weekdays?"
+              },
+              {
+                "s": 1,
+                "text": "I wake up at six, but I usually get up at six thirty. I always have breakfast with my sister."
+              },
+              {
+                "s": 0,
+                "text": "And at the weekend?"
+              },
+              {
+                "s": 1,
+                "text": "At the weekend I get up late, at nine."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What is Sofía's father's job?",
+            "options": [
+              "taxi driver",
+              "teacher",
+              "doctor"
+            ],
+            "answer": 0,
+            "explain_es": "«He's a taxi driver»."
+          },
+          {
+            "type": "tf",
+            "q": "Lucía is a teacher.",
+            "answer": "F",
+            "explain_es": "Falso. Lucía es estudiante."
+          },
+          {
+            "type": "mc",
+            "q": "Where is Sofía's mother from?",
+            "options": [
+              "Cali",
+              "Pasto",
+              "Bogotá"
+            ],
+            "answer": 0,
+            "explain_es": "«My mother is from Cali»; el padre es de Pasto."
+          },
+          {
+            "type": "mc",
+            "q": "What time does Sofía get up on weekdays?",
+            "options": [
+              "at six",
+              "at six thirty",
+              "at nine"
+            ],
+            "answer": 1,
+            "explain_es": "Se despierta a las seis (wake up), pero se levanta a las seis y media (get up)."
+          },
+          {
+            "type": "tf",
+            "q": "At the weekend, Sofía gets up early.",
+            "answer": "F",
+            "explain_es": "Falso. «I get up late, at nine»."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "parts": [
+      {
+        "id": "r1",
+        "type": "readSelect",
+        "title": "Part 1 · What does it say?",
+        "instructions": "Read the notices and messages. Choose the correct answer, A, B or C.",
+        "instructions_es": "Lee los avisos y mensajes. Elige la respuesta correcta.",
+        "questions": [
+          {
+            "type": "mc",
+            "notice": {
+              "text": "NEW STUDENTS: Please see Ms Ruiz in Room 4 before 9 a.m.",
+              "style": "sign"
+            },
+            "q": "What must new students do?",
+            "options": [
+              "Go to Room 4 before nine.",
+              "Meet Ms Ruiz at nine.",
+              "Wait in the café."
+            ],
+            "answer": 0,
+            "explain_es": "«Before 9 a.m.» = antes de las nueve; deben ir a la sala 4."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "CAFÉ: Open on weekdays from 7:00 to 5:00. Closed at the weekend.",
+              "style": "sign"
+            },
+            "q": "When can you go to the café?",
+            "options": [
+              "On Saturday.",
+              "On Monday at 8:00.",
+              "On Sunday at 7:00."
+            ],
+            "answer": 1,
+            "explain_es": "Abre de lunes a viernes; sábado y domingo cierra."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hi Dad. I'm at lunch with my friend Camila. I finish class at 2. See you at home!",
+              "style": "message"
+            },
+            "q": "Where is the writer now?",
+            "options": [
+              "At home.",
+              "At lunch.",
+              "In class."
+            ],
+            "answer": 1,
+            "explain_es": "«I'm at lunch». La clase termina a las 2."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "LIBRARY: Open until 6 p.m. on Fridays.",
+              "style": "sign"
+            },
+            "q": "What does the notice say?",
+            "options": [
+              "The library closes at six on Fridays.",
+              "The library opens at six on Fridays.",
+              "The library is closed on Fridays."
+            ],
+            "answer": 0,
+            "explain_es": "«Until 6 p.m.» = hasta las 6 de la tarde."
+          },
+          {
+            "type": "mc",
+            "notice": {
+              "text": "Hello! My name is JORGE. Call me \"Jorgito\".",
+              "style": "label"
+            },
+            "q": "What do Jorge's friends call him?",
+            "options": [
+              "Jorge",
+              "Mr Jorge",
+              "Jorgito"
+            ],
+            "answer": 2,
+            "explain_es": "Jorgito es su apodo (nickname)."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "type": "clozeMc",
+        "title": "Part 2 · Complete the email",
+        "instructions": "Read the email. Choose the correct word for each gap.",
+        "instructions_es": "Lee el correo. Elige la palabra correcta para cada espacio.",
+        "text": {
+          "title": "A message from Mariana",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Sam,",
+            "My name (1) ___ Mariana. I (2) ___ from Cali, but now I live in Medellín. (3) ___ job is in a hospital: I'm a nurse. On weekdays I (4) ___ up at six. I have breakfast (5) ___ seven.",
+            "Write soon!",
+            "Mariana"
+          ],
+          "glossary": [
+            [
+              "live",
+              "vivir"
+            ],
+            [
+              "hospital",
+              "hospital"
+            ],
+            [
+              "write soon",
+              "escríbeme pronto"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "(1)",
+            "options": [
+              "am",
+              "is",
+              "are"
+            ],
+            "answer": 1,
+            "explain_es": "My name is …: con name usamos is."
+          },
+          {
+            "type": "mc",
+            "q": "(2)",
+            "options": [
+              "am",
+              "is",
+              "are"
+            ],
+            "answer": 0,
+            "explain_es": "Con I usamos am: I am from Cali."
+          },
+          {
+            "type": "mc",
+            "q": "(3)",
+            "options": [
+              "Her",
+              "My",
+              "His"
+            ],
+            "answer": 1,
+            "explain_es": "Mariana habla de su propio trabajo: my job."
+          },
+          {
+            "type": "mc",
+            "q": "(4)",
+            "options": [
+              "gets",
+              "getting",
+              "get"
+            ],
+            "answer": 2,
+            "explain_es": "Con I el presente simple no lleva -s: I get up."
+          },
+          {
+            "type": "mc",
+            "q": "(5)",
+            "options": [
+              "at",
+              "on",
+              "in"
+            ],
+            "answer": 0,
+            "explain_es": "Con horas usamos at: at seven."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "type": "readExtended",
+        "title": "Part 3 · My neighbour",
+        "instructions": "Read Hugo's email. Choose the correct answer or say True (T) or False (F).",
+        "instructions_es": "Lee el correo de Hugo. Elige la respuesta correcta o di si es verdadero o falso.",
+        "text": {
+          "title": "My neighbour, Mr Gómez",
+          "genre": "email",
+          "paragraphs": [
+            "Hi Rachel,",
+            "My neighbour is Mr Gómez. He is sixty and he's married. His wife, Elena, is a teacher. They have two children, a son and a daughter.",
+            "Mr Gómez is a taxi driver. He gets up very early: he wakes up at four and starts work at five. He usually finishes at two in the afternoon. Then he has lunch at home with his wife. On weekdays they always have dinner at seven.",
+            "At the weekend, they visit their daughter. She lives in Armenia. Mr Gómez is a very nice man, and he is my friend too!",
+            "Best,",
+            "Hugo"
+          ],
+          "glossary": [
+            [
+              "visit",
+              "visitar"
+            ],
+            [
+              "son / daughter",
+              "hijo / hija"
+            ],
+            [
+              "afternoon",
+              "tarde"
+            ]
+          ]
+        },
+        "questions": [
+          {
+            "type": "mc",
+            "q": "What is Mr Gómez's job?",
+            "options": [
+              "He is a teacher.",
+              "He is a taxi driver.",
+              "He is a nurse."
+            ],
+            "answer": 1,
+            "explain_es": "«Mr Gómez is a taxi driver»."
+          },
+          {
+            "type": "tf",
+            "q": "Mrs Gómez is a nurse.",
+            "answer": "F",
+            "explain_es": "Falso. «His wife, Elena, is a teacher»."
+          },
+          {
+            "type": "mc",
+            "q": "What time does Mr Gómez start work?",
+            "options": [
+              "At five.",
+              "At four.",
+              "At two."
+            ],
+            "answer": 0,
+            "explain_es": "Despierta a las cuatro, empieza a las cinco."
+          },
+          {
+            "type": "tf",
+            "q": "Mr Gómez finishes work in the evening.",
+            "answer": "F",
+            "explain_es": "Falso. Termina «at two in the afternoon»."
+          },
+          {
+            "type": "mc",
+            "q": "When do they visit their daughter?",
+            "options": [
+              "On weekdays.",
+              "At the weekend.",
+              "Every night."
+            ],
+            "answer": 1,
+            "explain_es": "«At the weekend, they visit their daughter»."
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "parts": [
+      {
+        "id": "g1",
+        "type": "useOfEnglish",
+        "title": "Part 1 · Grammar",
+        "instructions": "Choose, write or correct. Use the grammar of Units 1 and 2.",
+        "instructions_es": "Elige, escribe o corrige. Usa la gramática de las unidades 1 y 2.",
+        "questions": [
+          {
+            "type": "mc",
+            "q": "My sister ___ a student.",
+            "options": [
+              "am",
+              "is",
+              "are"
+            ],
+            "answer": 1,
+            "explain_es": "Con he/she/it (my sister) usamos is."
+          },
+          {
+            "type": "mc",
+            "q": "We are from Colombia. ___ house is in Cali.",
+            "options": [
+              "Our",
+              "My",
+              "Her",
+              "His"
+            ],
+            "answer": 0,
+            "explain_es": "El sujeto es we, así que el posesivo es our."
+          },
+          {
+            "type": "mc",
+            "q": "___ is your teacher? — Mr Brown.",
+            "options": [
+              "Who",
+              "Where",
+              "What"
+            ],
+            "answer": 0,
+            "explain_es": "Preguntamos por una persona: Who."
+          },
+          {
+            "type": "mc",
+            "q": "Where ___ your brother work?",
+            "options": [
+              "do",
+              "does",
+              "is"
+            ],
+            "answer": 1,
+            "explain_es": "Con he/she/it el auxiliar es does."
+          },
+          {
+            "type": "mc",
+            "q": "She ___ lunch at one.",
+            "options": [
+              "have",
+              "has",
+              "haves"
+            ],
+            "answer": 1,
+            "explain_es": "Con she, have cambia a has."
+          },
+          {
+            "type": "mc",
+            "q": "I start work ___ eight ___ the morning.",
+            "options": [
+              "at / in",
+              "in / at",
+              "on / in"
+            ],
+            "answer": 0,
+            "explain_es": "Hora → at; parte del día → in the morning."
+          },
+          {
+            "type": "gap",
+            "q": "Hello! I ___ Pablo. Nice to meet you.",
+            "answer": "am",
+            "explain_es": "Con I usamos am."
+          },
+          {
+            "type": "gap",
+            "q": "What time ___ you finish work?",
+            "answer": "do",
+            "explain_es": "Con you el auxiliar es do."
+          },
+          {
+            "type": "gap",
+            "q": "Carlos is my brother. ___ wife is a doctor.",
+            "answer": "His",
+            "accept": [
+              "his"
+            ],
+            "explain_es": "El dueño es Carlos (he): his."
+          },
+          {
+            "type": "error",
+            "q": "Where you are from?",
+            "answer": "Where are you from?",
+            "explain_es": "En una pregunta con to be, el verbo va antes del sujeto: are you."
+          },
+          {
+            "type": "order",
+            "q": "does / what / start / time / class / your / ?",
+            "answer": "What time does your class start?",
+            "explain_es": "Wh + auxiliar + sujeto + verbo: What time does your class start?"
+          },
+          {
+            "type": "transform",
+            "q": "Write a question with the word in brackets: She works in a bank. (Where)",
+            "answer": "Where does she work?",
+            "accept": [
+              "Where does she work"
+            ],
+            "explain_es": "Where + does + sujeto + verbo base."
+          }
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "parts": [
+      {
+        "id": "v1",
+        "type": "vocabMixed",
+        "title": "Part 1 · Words",
+        "instructions": "Look, read and choose or write the word.",
+        "instructions_es": "Mira, lee y elige o escribe la palabra.",
+        "questions": [
+          {
+            "type": "mc",
+            "image": "sister",
+            "q": "She is my ___.",
+            "options": [
+              "brother",
+              "sister",
+              "father"
+            ],
+            "answer": 1,
+            "explain_es": "El dibujo muestra a una hermana (sister)."
+          },
+          {
+            "type": "mc",
+            "image": "teacher",
+            "q": "What is her job?",
+            "options": [
+              "She is a nurse.",
+              "She is a cook.",
+              "She is a teacher."
+            ],
+            "answer": 2,
+            "explain_es": "El dibujo es una profesora."
+          },
+          {
+            "type": "gap",
+            "image": "taxi-driver",
+            "q": "He is a taxi ___.",
+            "answer": "driver",
+            "explain_es": "Taxi driver = taxista."
+          },
+          {
+            "type": "mc",
+            "q": "Monday to Friday are the ___.",
+            "options": [
+              "weekend",
+              "weekdays",
+              "lunch"
+            ],
+            "answer": 1,
+            "explain_es": "Weekdays = días entre semana."
+          },
+          {
+            "type": "mc",
+            "q": "I wake up at six, but I ___ up at six thirty.",
+            "options": [
+              "get",
+              "take",
+              "have"
+            ],
+            "answer": 0,
+            "explain_es": "Wake up = abrir los ojos; get up = levantarse."
+          },
+          {
+            "type": "mc",
+            "q": "My ___ lives in the house next to mine.",
+            "options": [
+              "country",
+              "nickname",
+              "neighbour"
+            ],
+            "answer": 2,
+            "explain_es": "Neighbour = vecino."
+          },
+          {
+            "type": "mc",
+            "q": "Maria is not married. She is ___.",
+            "options": [
+              "early",
+              "single",
+              "late"
+            ],
+            "answer": 1,
+            "explain_es": "Single = soltero/a."
+          },
+          {
+            "type": "mc",
+            "q": "I always have ___ at one o'clock in the afternoon.",
+            "options": [
+              "lunch",
+              "breakfast",
+              "dinner"
+            ],
+            "answer": 0,
+            "explain_es": "Lunch es la comida del mediodía."
+          },
+          {
+            "type": "gap",
+            "q": "My bus is slow. It ___ an hour to get to school.",
+            "answer": "takes",
+            "explain_es": "It takes + tiempo = demora."
+          },
+          {
+            "type": "gap",
+            "q": "I'm from Colombia. Colombia is my ___.",
+            "answer": "country",
+            "explain_es": "Country = país."
+          },
+          {
+            "type": "mc",
+            "q": "Which word is NOT a meal?",
+            "options": [
+              "lunch",
+              "dinner",
+              "weekend"
+            ],
+            "answer": 2,
+            "explain_es": "Weekend = fin de semana; lunch y dinner son comidas."
+          },
+          {
+            "type": "mc",
+            "q": "My name is Alexander, but my ___ is Alex.",
+            "options": [
+              "neighbour",
+              "nickname",
+              "family"
+            ],
+            "answer": 1,
+            "explain_es": "Nickname = apodo."
+          }
+        ]
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "w1",
+        "prompt": "You have a new friend in your online English class. Write a message to your friend. Say: 1) your name and where you are from; 2) one person in your family and his or her job; 3) what time you get up on weekdays.",
+        "prompt_es": "Tienes una nueva amiga o amigo en tu clase de inglés en línea. Escríbele un mensaje: 1) tu nombre y de dónde eres; 2) una persona de tu familia y su trabajo; 3) a qué hora te levantas entre semana.",
+        "genre_es": "Mensaje informal",
+        "contentPoints": [
+          "name and country",
+          "one family member and his/her job",
+          "time you get up on weekdays"
+        ],
+        "minWords": 25,
+        "maxWords": 45,
+        "criteria": [
+          "Answer the three points.",
+          "Use am / is / are and my, his, her.",
+          "Use at + a time (at six, at half past six).",
+          "Start with Hi … and finish with your name."
+        ],
+        "model": "Hi Anna,\nMy name is Daniel and I'm from Bucaramanga. My brother is a nurse. His name is Jorge. On weekdays I get up at six thirty and I have breakfast at seven.\nBye,\nDaniel"
+      }
+    ]
+  },
+  "speaking": {
+    "parts": [
+      {
+        "id": "s1",
+        "type": "interview",
+        "weight": 15,
+        "prepSeconds": 0,
+        "seconds": 60,
+        "title": "Part 1 · Questions about you",
+        "instructions": "Listen to each question and answer it. You have about 12 seconds for each answer.",
+        "instructions_es": "Escucha cada pregunta y respóndela. Tienes unos 12 segundos por respuesta.",
+        "questions": [
+          {
+            "text": "What's your name? How do you spell it?",
+            "seconds": 12
+          },
+          {
+            "text": "Where are you from?",
+            "seconds": 12
+          },
+          {
+            "text": "Who is in your family?",
+            "seconds": 12
+          },
+          {
+            "text": "What time do you get up on weekdays?",
+            "seconds": 12
+          }
+        ],
+        "tips": [
+          "My name is … It's spelled …",
+          "I'm from …",
+          "I get up at …"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "readAloud",
+        "weight": 10,
+        "prepSeconds": 20,
+        "seconds": 30,
+        "title": "Part 2 · Read aloud",
+        "instructions": "Read the text out loud. Speak clearly. You have 20 seconds to read it silently first.",
+        "instructions_es": "Lee el texto en voz alta con claridad. Primero tienes 20 segundos para leerlo en silencio.",
+        "text": "My name is Carla and I am from Cali. My brother is a student. He gets up at seven on weekdays. At the weekend, he gets up late."
+      },
+      {
+        "id": "s3",
+        "type": "picture",
+        "weight": 20,
+        "prepSeconds": 15,
+        "seconds": 30,
+        "title": "Part 3 · Talk about the pictures",
+        "instructions": "Look at the pictures. Say who the people are. Then tell me about one person in your family.",
+        "instructions_es": "Mira los dibujos. Di quiénes son las personas. Después cuéntame de una persona de tu familia.",
+        "images": [
+          "mother",
+          "father",
+          "brother",
+          "sister",
+          "baby",
+          "grandfather"
+        ],
+        "scope": "family",
+        "prompts": [
+          "Who are these people?",
+          "Tell me about one person in your family: name, job, where he or she is from."
+        ],
+        "tips": [
+          "This is a … / These are …",
+          "My … is …",
+          "He / She is from …"
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "longTurn",
+        "weight": 25,
+        "prepSeconds": 30,
+        "seconds": 45,
+        "title": "Part 4 · My day",
+        "instructions": "Talk about your usual weekday. Use the pictures and the three points. You have 30 seconds to think.",
+        "instructions_es": "Habla de tu día normal entre semana. Usa los dibujos y los tres puntos. Tienes 30 segundos para pensar.",
+        "topic": "My usual weekday",
+        "bullets": [
+          "What time do you wake up and get up?",
+          "What do you have for breakfast?",
+          "How do you go to school or work, and how long does it take?"
+        ],
+        "images": [
+          "bed",
+          "bus",
+          "clock"
+        ],
+        "tips": [
+          "I wake up at … and I get up at …",
+          "I always have …",
+          "I take the bus. It takes … minutes."
+        ]
+      },
+      {
+        "id": "s5",
+        "type": "roleplay",
+        "weight": 30,
+        "prepSeconds": 10,
+        "seconds": 60,
+        "title": "Part 5 · At the school office",
+        "instructions": "You are at the office of a language school. The receptionist asks you questions. Sometimes YOU must ask a question. Use the words on the card.",
+        "instructions_es": "Estás en la oficina de una escuela de idiomas. La recepcionista te hace preguntas. A veces TÚ debes preguntar. Usa las palabras de la tarjeta.",
+        "situation": "Language school office. The examiner is the receptionist.",
+        "turns": [
+          {
+            "say": "Good morning! What's your name?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "My name is …"
+          },
+          {
+            "say": "Where are you from?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I'm from …"
+          },
+          {
+            "kind": "ask",
+            "cue": "time / English class",
+            "expect": "What time is the English class?",
+            "reply": "It's at six in the evening.",
+            "seconds": 12
+          },
+          {
+            "kind": "ask",
+            "cue": "teacher / name",
+            "expect": "What is the teacher's name?",
+            "reply": "Her name is Ms Torres.",
+            "seconds": 12
+          },
+          {
+            "say": "Do you work or study?",
+            "kind": "answer",
+            "seconds": 12,
+            "expect": "I'm a … / I study …"
+          }
+        ],
+        "tips": [
+          "What time …?",
+          "What is … name?"
+        ]
+      }
+    ]
+  }
+}

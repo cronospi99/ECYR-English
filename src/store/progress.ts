@@ -37,6 +37,8 @@ export interface ProgressData {
   units: Record<string, Completion>; // "A1-3"
   topics: Record<string, Completion>; // foundations topic id
   readings: Record<string, Completion>;
+  /** Vocabulary Bank lessons by id ("a1-vb-03"): best quiz score; done at >= 70. */
+  bank: Record<string, Completion>;
   games: Record<string, { plays: number; lastAt: string }>;
   activity: Activity[];
   targetLevel: CefrLevel;
@@ -49,6 +51,7 @@ interface ProgressActions {
   completeUnit: (level: CefrLevel, n: number, score: number, title: string) => void;
   completeTopic: (id: string, score: number, title: string) => void;
   completeReading: (id: string, score: number, title: string, level?: CefrLevel) => void;
+  completeBank: (id: string, score: number, title: string, level?: CefrLevel) => void;
   playGame: (slug: string, title: string) => void;
   setTargetLevel: (l: CefrLevel) => void;
   setDailyGoal: (n: number) => void;
@@ -73,6 +76,7 @@ export const initialProgress = (): ProgressData => ({
   units: {},
   topics: {},
   readings: {},
+  bank: {},
   games: {},
   activity: [],
   targetLevel: 'B2',
@@ -156,6 +160,17 @@ export const useProgress = create<ProgressData & ProgressActions>()(
         useProgress.getState().award({ kind: 'reading', title, skill: 'reading', xp, score, level, ref: `reading:${id}` });
       },
 
+      completeBank: (id, score, title, level) => {
+        if (useSettings.getState().practiceSandbox) return;
+        const prev = useProgress.getState().bank?.[id];
+        const first = !prev || prev.score < 70;
+        const xp = score >= 70 && first ? 15 + Math.round(score / 10) : Math.round(score / 20);
+        set((s) => ({
+          bank: { ...s.bank, [id]: { score: Math.max(prev?.score ?? 0, score), at: new Date().toISOString() } },
+        }));
+        useProgress.getState().award({ kind: 'flashcards', title, skill: 'vocabulary', xp, score, level, ref: `bank:${id}` });
+      },
+
       playGame: (slug, title) => {
         if (useSettings.getState().practiceSandbox) return;
         set((s) => ({
@@ -184,6 +199,7 @@ export function snapshot(): ProgressData {
     units: s.units,
     topics: s.topics,
     readings: s.readings,
+    bank: s.bank,
     games: s.games,
     activity: s.activity,
     targetLevel: s.targetLevel,
@@ -222,6 +238,7 @@ export function mergeProgress(a0: ProgressData, b0: ProgressData): ProgressData 
     units: pickBest(a.units, b.units),
     topics: pickBest(a.topics, b.topics),
     readings: pickBest(a.readings, b.readings),
+    bank: pickBest(a.bank, b.bank),
     games,
     activity,
     targetLevel: newer.targetLevel,
