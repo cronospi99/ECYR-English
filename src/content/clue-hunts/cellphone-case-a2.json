@@ -92,7 +92,7 @@
       "blurb": { "en": "Nicolás travels to see Valentina." },
       "icon": "lantern",
       "passage": {
-        "en": "Nicolás travelled to see Valentina for the first time. He did not sleep the night before. He packed his bag twice and arrived at three in the afternoon. At midnight, they were on her balcony and they talked and talked. They fell in love very fast.\n\nAfter two months, Nicolás checked her location on his phone all the time. He knew her bus and her work times. He wrote to her cousin and asked small questions about her. Some nights, he parked his car under her window and watched the light in her room.\n\nOne evening in April, Valentina was angry. She said, “You sat outside my building on Tuesday night. You wrote to my cousin before you wrote to me. You don't trust me.” Nicolás said nothing."
+        "en": "Nicolás travelled to see Valentina for the first time. He did not sleep the night before. He packed his bag twice and arrived at three in the afternoon. At midnight, they were on her balcony and they talked and talked. They fell in love very fast.\n\nAfter two months, Nicolás checked her location on his phone all the time. He knew her bus and her working hours. He wrote to her cousin and asked small questions about her. Some nights, he parked his car under her window and watched the light in her room.\n\nOne evening in April, Valentina was angry. She said, “You sat outside my building on Tuesday night. You wrote to my cousin before you wrote to me. You don't trust me.” Nicolás said nothing."
       },
       "cards": [
         {
@@ -169,7 +169,7 @@
       "blurb": { "en": "A message arrives in the middle of the night." },
       "icon": "lantern",
       "passage": {
-        "en": "Then Nicolás disappeared for one month. One night at two o'clock, my phone lit up. It was a message from him: “Please give me two million pesos. It's for Valentina.” I was very surprised. He did not say sorry for his silence.\n\nTwo weeks later he called me. His voice was shaking. He said, “I'm afraid. I don't know what to do.” I said, “Stop watching her and talk to her.” He said yes, but he did not stop.\n\nThen he found something strange. Every week, Valentina visited her ex-boyfriend. People in her town called him a “brujildo”, a kind of wizard. After that, Nicolás and Valentina fought about money, about the phone and about everything."
+        "en": "Then Nicolás disappeared for a month. One night at two o'clock, my phone lit up. It was a message from him: “Please give me two million pesos. It's for Valentina.” I was very surprised. He did not say sorry for his silence.\n\nTwo weeks later he called me. His voice was shaking. He said, “I'm afraid. I don't know what to do.” I said, “Stop watching her and talk to her.” He said yes, but he did not stop.\n\nThen he found something strange. Every week, Valentina visited her ex-boyfriend. People in her town called him a “brujildo”, a kind of wizard. After that, Nicolás and Valentina fought about money, about the phone and about everything."
       },
       "cards": [
         {
@@ -247,7 +247,7 @@
       "blurb": { "en": "The story comes to the present." },
       "icon": "lantern",
       "passage": {
-        "en": "Valentina told Nicolás a big lie, and he learned the truth in the fourth month. He was very hurt. He put his things in his car and left the city. Valentina went to Spain, and now she lives in Madrid.\n\nLast month, Nicolás worked a double shift in another city. Then three million pesos arrived in his bank account. There was a message: “Come here to Madrid.” He did not answer, and he did not delete the message. I have a screenshot of it on my phone. My phone is in the same old case, and the case is older than this story."
+        "en": "Valentina told Nicolás a big lie, and he learned the truth in the fourth month. He was very hurt. He put his things in his car and left the city. Valentina went to Spain, and now she lives in Madrid.\n\nLast month, Nicolás was at work in another city when three million pesos arrived in his bank account. There was a message: “Come here to Madrid.” He did not answer, and he did not delete the message. I have a screenshot of it on my phone. My phone is in the same old case, and the case is older than this story."
       },
       "cards": [
         {
@@ -277,7 +277,7 @@
           "reject": ["\\b(nine|9|two|2|twenty|23|27)\\b"],
           "fuzzy": ["three"],
           "nudge": ["\\btres\\b"],
-          "hint": { "en": "Read the sentence that starts with \"Then\"." },
+          "hint": { "en": "Read the first sentence of the second paragraph." },
           "funFact": { "en": "Past simple: \"Three million pesos arrived.\"" },
           "source": "planner",
           "enabled": true,
@@ -288,7 +288,7 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "The narrator has a picture of the message on his phone. What is it called?" },
+          "prompt": { "en": "The narrator has a picture of the message. What is it called?" },
           "answer": { "en": "A screenshot" },
           "accept": ["\\bscreen ?shots?\\b", "\\bscreen ?captures?\\b"],
           "fuzzy": ["screenshot"],
@@ -304,7 +304,7 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "question",
-          "prompt": { "en": "Nicolás did not answer the message. What else did he not do?" },
+          "prompt": { "en": "Nicolás did not answer the message. What else didn't he do?" },
           "answer": { "en": "Delete it" },
           "accept": ["\\b(delet(e|ed|ing)?|eras(e|ed|ing)|remov(e|ed|ing))\\b"],
           "fuzzy": ["deleted", "delete"],

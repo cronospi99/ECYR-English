@@ -15,7 +15,7 @@
       "blurb": { "en": "Lucho goes to a new town and meets a woman at work." },
       "icon": "lantern",
       "passage": {
-        "en": "Lucho was a young engineer. He was twenty-five years old. He had a small suitcase and a new job in a town called Buga. He missed his home, but he worked hard.\n\nAt work he met Carolina. She was forty-five years old and she had a seventeen-year-old son. “You're very young,” she said. “I'm twenty-five,” he answered. She laughed, and Lucho felt something new. She was his first girlfriend.\n\nAfter three months, he was in love. Carolina lived in a house, but the bank owned it. She had a car loan and three credit cards. She often said, “If I pay the minimum every month, I never finish.”"
+        "en": "Lucho was a young engineer. He was twenty-five years old. He had a small suitcase and a new job in a town called Buga. He missed his home, but he worked hard.\n\nAt work he met Carolina. She was forty-five years old and she had a seventeen-year-old son. “You're very young,” she said. “I'm twenty-five,” he answered. She laughed, and Lucho felt something new. She was his first girlfriend.\n\nAfter three months, he was in love. Carolina lived in a house, but the bank owned it. She had a car loan and three credit cards. She often said, “If I only pay the minimum every month, I will never finish.”"
       },
       "cards": [
         {
@@ -107,7 +107,7 @@
           "fuzzy": ["helping"],
           "nudge": ["\\b(ayudando|ayudar)\\b"],
           "hint": { "en": "He did not say \"debt\". He used a kinder word. Read the first paragraph." },
-          "funFact": { "en": "Help + verb-ing form: \"I'm helping her\" is present continuous." },
+          "funFact": { "en": "Present continuous: am/is/are + verb-ing: \"I'm helping her.\"" },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -155,7 +155,7 @@
           "accept": ["\\b(short|shorter|brief)\\b"],
           "fuzzy": ["short"],
           "nudge": ["\\b(corto|cortos|breve|breves)\\b"],
-          "hint": { "en": "They were not long. Read the fourth sentence of the second paragraph." },
+          "hint": { "en": "They were not long. Read the sentence about his father in the second paragraph." },
           "funFact": { "en": "Comparative: short - shorter. \"Shorter than the one before.\"" },
           "source": "planner",
           "enabled": true,
@@ -210,9 +210,9 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "question",
-          "prompt": { "en": "How did Carolina end the relationship?" },
+          "prompt": { "en": "How did Carolina contact Lucho to end the relationship?" },
           "answer": { "en": "On the phone" },
-          "accept": ["\\b(on |by |over |through )?(the )?(phone|telephone|call|calling|phone ?call)\\b"],
+          "accept": ["\\b(on |by |over |through )?(the )?(phone|phoned|telephone|call|called|calling|phone ?call)\\b"],
           "reject": ["\\b(text|message|letter|email|in person|face)\\b"],
           "fuzzy": ["phone"],
           "nudge": ["\\b(telefono|llamada|por telefono)\\b"],
@@ -227,7 +227,7 @@
           "label": { "en": "Question 4" },
           "shortLabel": { "en": "Question 4" },
           "kind": "question",
-          "prompt": { "en": "Complete: “He felt like a dark ______ at three in the morning.”" },
+          "prompt": { "en": "Complete: He felt sad and alone, like a dark ______ at three in the morning." },
           "answer": { "en": "House" },
           "accept": ["\\bhouses?\\b"],
           "fuzzy": ["house"],
@@ -278,7 +278,7 @@
           "fuzzy": [],
           "nudge": ["obligacion"],
           "hint": { "en": "It is a thing that you must do, not a thing you want to do." },
-          "funFact": { "en": "An obligation is something you must do. Silvia felt like a duty, not like a person he loved." },
+          "funFact": { "en": "An obligation is something you must do. Silvia felt that she was a duty for him, not a person he loved." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false

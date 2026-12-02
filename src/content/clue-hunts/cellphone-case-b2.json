@@ -23,9 +23,9 @@
           "label": { "en": "Question 1" },
           "shortLabel": { "en": "Question 1" },
           "kind": "question",
-          "prompt": { "en": "How long before Valentina walked past had the plan with Nicolás's friend been cancelled?" },
+          "prompt": { "en": "How many minutes earlier had Nicolás's plan with a friend been cancelled?" },
           "answer": { "en": "Twenty minutes" },
-          "accept": ["\\b(20|twenty)\\b(?![- ]?(three|seven))"],
+          "accept": ["(?<!\\d)20(?!\\d)|\\btwenty\\b(?![- ]?(three|seven))"],
           "reject": ["\\b(23|27|eleven|11|twenty[- ]?(three|seven))\\b"],
           "fuzzy": ["twenty"],
           "nudge": ["\\bveinte\\b"],
@@ -103,7 +103,7 @@
           "kind": "question",
           "prompt": { "en": "By the second month, how often was Nicolás checking Valentina's location?" },
           "answer": { "en": "Every eleven minutes" },
-          "accept": ["\\b(eleven|11)\\b"],
+          "accept": ["(?<!\\d)11(?!\\d)|\\beleven\\b"],
           "reject": ["\\b(twenty|20|23|27|hour|day)\\b"],
           "fuzzy": ["eleven"],
           "nudge": ["\\bonce\\b"],
@@ -170,7 +170,7 @@
       "blurb": { "en": "The phone lights up at night and a secret comes out." },
       "icon": "lantern",
       "passage": {
-        "en": "Then he disappeared: three months of relationship, and one month of grey checkmarks. I was asleep when my phone lit up the ceiling at two in the morning. The message wasn't an explanation. Two million pesos were being asked for. “It's for Valentina,” he wrote. “She has already booked a date for a medical procedure. I've never asked you for anything.” He had vanished for a month, and the first thing he sent me was a number.\n\nTwo weeks later he called, and his voice was shaking in a way I had never heard before. Valentina had told him that she was expecting a baby. “I've never been so afraid,” he said. “I haven't saved anything, my father hasn't been told, and she was crying when she told me. I couldn't tell if she was happy.” I told him to stop watching her and start talking to her. He agreed, but he can't have meant it.\n\nHe didn't stop, and that is how he found out the other thing. While a family was being planned with him, she was visiting her ex-boyfriend every single week. The man was said to be a wizard — a brujildo, the people in her town called him — and she must have been in his house on the day she sent Nicolás a photograph of a baby's name written on a napkin. From then on they argued about everything: the money, the operation, the phone, the candles, the child."
+        "en": "Then he disappeared: three months together, and a month of grey ticks. I was asleep when my phone lit up the ceiling at two in the morning. The message wasn't an explanation. He was asking me for two million pesos. “It's for Valentina,” he wrote. “She has already booked a date for cosmetic surgery. I've never asked you for anything.” He had vanished for a month, and the first thing he sent me was a number.\n\nTwo weeks later he called, and his voice was shaking in a way I had never heard before. Valentina had told him that she was expecting a baby. “I've never been so afraid,” he said. “I haven't saved anything, my father hasn't been told, and she was crying when she told me. I couldn't tell if she was happy.” I told him to stop watching her and start talking to her. He agreed, but he can't have meant it.\n\nHe didn't stop, and that was how he found out the other thing. While she was planning a family with him, she was visiting her ex-boyfriend every single week. The man was said to be a wizard — a brujildo, the people in her town called him — and she must have been in his house on the day she sent Nicolás a photograph of a baby's name written on a napkin. From then on they argued about everything: the money, the operation, the phone, the candles, the child."
       },
       "cards": [
         {
@@ -184,8 +184,8 @@
           "reject": ["\\b(three|3|one|1)\\b"],
           "fuzzy": ["million", "pesos", "millions"],
           "nudge": ["\\b(dos|2) millones?\\b"],
-          "hint": { "en": "Find the passive sentence after \"The message wasn't an explanation\"." },
-          "funFact": { "en": "Did you notice? \"Two million pesos were being asked for\" is the past continuous passive: the narrator hides the person and puts the money first." },
+          "hint": { "en": "Find the sentence after \"The message wasn't an explanation\"." },
+          "funFact": { "en": "Did you notice? \"He was asking me for\" is past continuous: it describes the request in progress when the narrator woke up." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -247,7 +247,7 @@
       "blurb": { "en": "The story reaches the present and a message waits for an answer." },
       "icon": "lantern",
       "passage": {
-        "en": "In the fourth month everything collapsed. There was no baby any more, and there hadn't been for a long time: nothing had been said while he was choosing names, borrowing money and apologising to his father in advance. When she finally explained, she did not soften it: “I did it because I was thinking about my child. I wanted my son to be from my love, not from a poor guy.” Nicolás repeated that sentence to me twice, and the second time he laughed, which was worse than crying.\n\nHe left the city with his things in the back seat, which was probably the healthiest decision he made all year. She travelled to Spain, and a new life has been started in Madrid: a balcony, a coat, a cold light in every photograph. Last month, while he was working a double shift in another city, three million pesos were sent to his account with a message: “Come here to Madrid and start again with me.” He hasn't answered her, and he hasn't deleted it either. I've kept a screenshot on my phone, inside a case that has outlived the whole story."
+        "en": "In the fourth month everything collapsed. There was no baby, and there never had been: the truth had been kept from him while he was choosing names, borrowing money and apologising to his father in advance. When she finally explained, she did not soften it: “I was thinking about my future. I wanted a life with someone I love, not with a man who has nothing.” Nicolás repeated that sentence to me twice, and the second time he laughed, which was worse than crying.\n\nHe left the city with his things in the back seat, which was probably the healthiest decision he made all year. She travelled to Spain, and she has started a new life in Madrid: a balcony, a coat, a cold light in every photograph. Last month, while he was working a double shift in another city, three million pesos were sent to his account with a message: “Come to Madrid and start again with me.” He hasn't answered her, and he hasn't deleted it either. I've kept a screenshot on my phone, inside a case that has outlived the whole story."
       },
       "cards": [
         {
@@ -255,13 +255,13 @@
           "label": { "en": "Question 1" },
           "shortLabel": { "en": "Question 1" },
           "kind": "question",
-          "prompt": { "en": "In which city has a new life been started by Valentina?" },
+          "prompt": { "en": "In which city has Valentina started a new life?" },
           "answer": { "en": "Madrid" },
           "accept": ["\\bmadrid\\b"],
           "fuzzy": ["madrid"],
           "nudge": [],
           "hint": { "en": "It is the capital of the country she travelled to." },
-          "funFact": { "en": "Did you notice? \"has been started\" is the present perfect passive: the result still matters now." },
+          "funFact": { "en": "Did you notice? \"has started\" is present perfect: the new life began in the past and continues now." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -291,7 +291,7 @@
           "prompt": { "en": "\"He hasn't answered her, and he hasn't deleted it either.\" What can we deduce about Nicolás?" },
           "options": [
             "He has completely forgotten about the message",
-            "He is certain that he will ignore her for ever",
+            "He has decided never to reply to her",
             "He still has mixed feelings about her",
             "He is waiting for the narrator to decide for him"
           ],
@@ -321,7 +321,7 @@
   "supportLinks": [],
   "pending": [
     "B2 retelling of the B1 story with passive voice and modal deduction (can't have / must have). Same plot and clues. Each checkpoint has 2 question cards (regex), 1 mc and 1 tf; the correct mc options are in positions 0, 3, 1 and 2; tf answers are false, true, false, true.",
-    "Sensitive content is softened for school use: 'a medical procedure' and 'the operation' replace the surgery, and Valentina's last message is 'Come here to Madrid and start again with me.' Pregnancy is mentioned as 'expecting a baby' and 'no baby any more', as lightly as possible. No question asks about it.",
+    "Sensitive content is softened for school use: 'cosmetic surgery' and 'the operation' replace the original wording, and Valentina's last message is 'Come to Madrid and start again with me.' Pregnancy is mentioned only as 'expecting a baby' (cp3) and, in cp4, as a baby that never existed ('the truth had been kept from him'), so no abortion is implied. No question asks about it.",
     "Test cases for the 8 question cards are in cellphone-case-b2.cases.json."
   ]
 }

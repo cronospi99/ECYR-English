@@ -25,11 +25,11 @@
           "kind": "question",
           "prompt": { "en": "What did Lucho do with his plans when Carolina was sad?" },
           "answer": { "en": "He cancelled them" },
-          "accept": ["\\bcancell?(ed|ing)?\\b"],
+          "accept": ["\\bcancel(l?(ed|ing)|s)?\\b"],
           "fuzzy": ["cancelled", "canceled"],
           "nudge": ["\\b(cancelo|cancelar|cancelado)\\b"],
           "hint": { "en": "Look for \"If she was sad, he ...\" in the second part." },
-          "funFact": { "en": "Did you notice? \"If she called, he answered\" is a zero conditional in the past: it describes something that happened every time." },
+          "funFact": { "en": "Did you notice? \"If she called, he answered.\" Here \"if\" means \"whenever\": it describes something that happened every time." },
           "source": "planner",
           "enabled": true,
           "needsConfirmation": false
@@ -92,7 +92,7 @@
       "blurb": { "en": "The cost of \"helping\" grows: Nodes 03 and 04." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 03 — Resistor\n\nCarolina's wishes started small: a dinner here, a weekend there, a phone that was newer than his. Lucho paid, and paying felt like proof of love. By the end of the first year he had asked for two advances on his salary. Although he earned a good salary, he finished every month with nothing. He never called it debt. He called it helping.\n\nThere is a rule in electrical work: resistance makes heat, and if you ignore the heat for long enough, it makes fire. Lucho knew the rule well. He was explaining it to technicians every week, but he could not apply it to his own life.\n\nNode 04 — Open circuit\n\nHis parents were waiting in Manizales. At first he visited them every month, then every two months, then he stopped counting. His mother phoned, and he answered less and less. His father sent messages that were shorter each time, as though a short message could hide the disappointment.\n\nWhen he finally noticed, more than a year had passed without a single visit. An open circuit is not dramatic. Nothing explodes. The current simply stops, and everything goes dark, quietly. He kept saying he would go home soon, but he no longer trusted that word."
+        "en": "Node 03 — Resistor\n\nCarolina's wishes started small: a dinner here, a weekend there, a phone that was newer than his. Lucho paid, and paying felt like proof of love. By the end of the first year he had asked for two advances on his salary and a higher credit limit. Although he earned a good salary, he finished every month with nothing. He never called it debt. He called it helping.\n\nThere is a rule in electrical work: resistance produces heat, and if you ignore the heat for long enough, it starts a fire. Lucho knew the rule well. He had explained it to technicians many times, but he could not apply it to his own life.\n\nNode 04 — Open circuit\n\nHis parents were waiting in Manizales. At first he visited them every month, then every two months, then he stopped counting. His mother phoned, and he answered less and less. His father sent messages that were shorter each time, as though a short message could hide the disappointment.\n\nWhen he finally noticed, more than a year had passed without a single visit. An open circuit is not dramatic. Nothing explodes. The current simply stops, and everything goes dark, quietly. He kept saying he would go home \"soon\", but he no longer trusted that word."
       },
       "cards": [
         {
@@ -168,7 +168,7 @@
       "blurb": { "en": "Distance and a phone call change everything: Nodes 05 and 06." },
       "icon": "lantern",
       "passage": {
-        "en": "Node 05 — Transfer\n\nAfter almost two years the company transferred Lucho to Ibagué. He told himself it was only a change of address. “If we organise the weekends, we'll be fine,” he said. But he had spent two years adapting to her schedule and her emergencies, so he did not know how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He preferred to be tired rather than idle, so he worked late, called her at eleven and counted the days.\n\nDistance does not break a relationship alone. It takes away the noise, and in the silence you hear what the relationship really sounds like. What Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it. She did it on a Tuesday, over the phone, in the same calm voice. She said she needed her freedom and that he deserved somebody his own age. As soon as she finished, he was apologising, although he did not know why.\n\nHe hung up. Two years, a higher credit limit and a family he had stopped visiting: that was the invoice. A fuse breaks so that the rest of the system survives, so in a way he was saved. But he did not feel saved. He felt like a house at three in the morning, with everything switched off."
+        "en": "Node 05 — Transfer\n\nAfter almost two years the company transferred Lucho to Ibagué. He told himself it was only a change of address. “If we organise the weekends, we'll be fine,” he said. But he had spent two years adapting to her schedule and her emergencies, so he did not know how to spend a Sunday alone. His new apartment was clean, quiet and unbearable. He preferred to be tired rather than idle, so he worked late, called her at eleven and counted the days.\n\nDistance does not break a relationship on its own. It takes away the noise, and in the silence you hear what the relationship really sounds like. What Lucho heard, although he refused to name it, was static.\n\nNode 06 — Blown fuse\n\nIt was Carolina who ended it. She did it on a Tuesday, over the phone, in the same calm voice. She said she needed her freedom and that he deserved somebody his own age. As soon as she finished, he started apologising, although he did not know why.\n\nHe hung up. Two years, a higher credit limit and a family he had stopped visiting: that was the invoice. A fuse breaks so that the rest of the system survives, so in a way he was saved. But he did not feel saved. He felt like a house at three in the morning, with everything switched off."
       },
       "cards": [
         {
@@ -194,7 +194,7 @@
           "kind": "question",
           "prompt": { "en": "In Ibagué, what time did Lucho call Carolina after working late?" },
           "answer": { "en": "At eleven" },
-          "accept": ["\\b(11|23|eleven)\\b"],
+          "accept": ["(?<!\\d)(11|23)(?!\\d)|\\beleven\\b"],
           "reject": ["\\b(three|3)\\b"],
           "fuzzy": ["eleven"],
           "nudge": ["\\bonce\\b"],
@@ -286,7 +286,7 @@
           "label": { "en": "Question 3" },
           "shortLabel": { "en": "Question 3" },
           "kind": "mc",
-          "prompt": { "en": "The last line says that if you put your hand on the wall, you can feel the heat. What does this suggest?" },
+          "prompt": { "en": "The story ends with an electrical metaphor: \"if you put your hand on the wall, you can feel the heat.\" What does it suggest about Lucho and Silvia?" },
           "options": [
             "The house has an electrical fault that must be repaired",
             "The relationship looks fine, but there is a hidden problem",
