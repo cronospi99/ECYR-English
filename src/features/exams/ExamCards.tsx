@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, GraduationCap, Trophy } from 'lucide-react';
+import { ChevronRight, GraduationCap, Mic, Trophy } from 'lucide-react';
 import { useAsync } from '@/hooks/useAsync';
 import { loadExams, PASS_PCT, type Exam, type ExamLevel } from '@/content/exams';
 import { useExamResults } from '@/store/exams';
@@ -12,6 +12,8 @@ export function ExamRow({ exam, color = 'var(--orange)', classes }: { exam: Exam
   const final = exam.kind === 'final';
   const range = exam.covers ?? [exam.units[0], exam.units[exam.units.length - 1]];
   const cls = classes ?? exam.classes;
+  // Speaking-heavy exams (weights.speaking >= 30); a final without weights counts speaking as 1/6, so it is flagged too.
+  const speakingFocus = exam.weights ? (exam.weights.speaking ?? 0) >= 30 : final;
   return (
     <Link
       to={`/exams/${exam.id}`}
@@ -25,7 +27,17 @@ export function ExamRow({ exam, color = 'var(--orange)', classes }: { exam: Exam
         {final ? <Trophy size={20} /> : <GraduationCap size={20} />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15.5px] font-bold">{exam.title}</span>
+        <span className="block text-[15.5px] font-bold">
+          {exam.title}
+          {speakingFocus && (
+            <span
+              className={cn('ml-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 align-middle text-[11px] font-bold', final ? 'bg-white/20' : 'bg-tint-orange text-ink-orange')}
+              style={final ? undefined : { background: tint(color, 16), color: ink(color) }}
+            >
+              <Mic size={11} /> Speaking focus
+            </span>
+          )}
+        </span>
         <span className={cn('block text-[12.5px]', final ? 'opacity-85' : 'text-label-2')}>
           {exam.kind === 'checkpoint'
             ? `Units ${range[0]}–${range[1]}${cls ? ` · Classes ${cls}` : ''} · ${exam.minutes} min`
