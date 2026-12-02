@@ -7,7 +7,7 @@ import { AUTO_CHOICES, CARD_SIZES, MAX_PLAYERS, hueOf, type BItem, type BPack, t
 import { JoinQr } from '@/components/ui/JoinQr';
 import { downloadQrPng, downloadQrSvg, publicBase, shortUrl } from '@/features/cluehunt/url';
 import { BingoHost } from './live';
-import { BingoCard, Crown, Portrait } from './Card';
+import { BingoCard, Portrait, ThemeIcon } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
 import { ClassicLive } from './Classic';
@@ -47,14 +47,13 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
     host.onCall = () => sfx('ball'); host.onWinner = () => sfx('win');
     return () => { host.onCall = null; host.onWinner = null; };
   }, [host]);
-  const royal = pack.theme === 'british-royal';
   const winner = host.winner ? host.players.get(host.winner) : null;
   if (layout === 'classic' && ph === 'live') return <ClassicLive host={host} pack={pack} music={music} />;
   return (
     <div className="bh" onPointerDown={unlockAudio}>
       <div className="bh-top">
         <div>
-          <h1 style={{ display: 'flex', alignItems: 'center', gap: 12 }}>{royal ? <><Crown size={40} /> {pack.title.en}</> : <><img src="/modules/diwali/img/diya.webp" alt="" width={48} height={40} /> {pack.title.en}</>}</h1>
+          <h1 style={{ display: 'flex', alignItems: 'center', gap: 12 }}><ThemeIcon theme={pack.theme} size={40} /> {pack.title.en}</h1>
           {pack.subtitle && <div className="sub">{pack.subtitle.en}</div>}
         </div>
         <div className="bh-row">
@@ -106,7 +105,7 @@ function Lobby({ host, pack }: { host: BingoHost; pack: BPack }) {
         <div className="bh-set" style={{ marginTop: 24 }}>
           <Seg label="Squares on each card" value={s.size} options={CARD_SIZES.map((n) => ({ v: n, t: String(n) }))} onChange={(v) => host.configure({ size: v })} />
           <Seg label="Auto-call" value={s.auto} options={AUTO_CHOICES.map((n) => ({ v: n, t: n ? `${n} s` : 'Off' }))} onChange={(v) => host.configure({ auto: v })} />
-          {pack.theme === 'diwali' && <Seg label="Show on the big screen" value={s.mode} options={[{ v: 'word', t: 'Word' }, { v: 'def', t: 'Definition' }]} onChange={(v) => host.configure({ mode: v })} />}
+          {pack.theme !== 'british-royal' && <Seg label="Show on the big screen" value={s.mode} options={[{ v: 'word', t: 'Word' }, { v: 'def', t: 'Definition' }]} onChange={(v) => host.configure({ mode: v })} />}
           <label className="bh-chk"><input type="checkbox" checked={s.showNow} onChange={(e) => host.configure({ showNow: e.target.checked })} /> Show picture immediately</label>
           <button type="button" className="bg-btn big" disabled={host.players.size === 0} onClick={() => { unlockAudio(); host.start(); }}>Start game ({host.players.size})</button>
           {host.players.size === 0 && <div className="bh-url">Waiting for players to scan the QR…</div>}
@@ -167,7 +166,7 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
   const [landed, setLanded] = useState(false);
   useEffect(() => { setLanded(false); const t = setTimeout(() => setLanded(true), 850); return () => clearTimeout(t); }, [no]);
   const showCard = !!cur && host.revealed && landed;
-  const diw = pack.theme === 'diwali';
+  const diw = pack.theme !== 'british-royal';
   const word = diw && host.set.mode === 'word';
   const clue = cur ? (word ? cur.name.en : cur.call.en) : '';
   const clueFr = cur ? (word ? cur.name.fr : cur.call.fr) : undefined;

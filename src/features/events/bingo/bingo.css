@@ -12,7 +12,7 @@
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 1px 1px); white-space: nowrap; }
 
 .bg .bg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: var(--radius); border: 2px solid var(--accent); background: var(--accent); color: #14213D; font-family: var(--font-display); font-weight: 800; font-size: 17px; letter-spacing: .04em; text-decoration: none; box-shadow: 0 3px 0 rgba(0,0,0,.35); transition: transform .08s; }
-.bg[data-theme='diwali'] .bg-btn { color: #1B0832; border-radius: 999px; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bg-btn { color: #1B0832; border-radius: 999px; }
 .bg .bg-btn:active { transform: translateY(2px) scale(.98); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
 .bg .bg-btn.alt { background: transparent; color: var(--on-bg); }
 .bg .bg-btn.danger { background: transparent; border-color: #ff9aa8; color: #ffb3bf; }
@@ -41,18 +41,18 @@
 .bc-not { position: absolute; left: 0; right: 0; bottom: 2px; font: italic 12px 'Libre Baskerville', serif; color: #8C1D2F; background: rgba(255,253,247,.94); }
 /* diwali */
 
-.bg[data-theme='diwali'] .bc-cell { overflow: hidden; background: #2C0D4D; border: 2px solid #F6B42C; border-radius: 14px; padding: 5px 3px 3px; gap: 2px; justify-content: center; color: #FFF7EA; }
-.bg[data-theme='diwali'] .bc-disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #FFD977; display: grid; place-items: center; }
-.bg[data-theme='diwali'] .bc-disc img { width: 40px; height: 40px; object-fit: contain; }
-.bg[data-theme='diwali'] .bc-word { font: 600 12.5px/1.06 'Barlow', system-ui, sans-serif; color: #FFF7EA; max-width: 100%; display: block; overflow: hidden; }
-.bg[data-theme='diwali'] .bc-word > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.bg[data-theme='diwali'] .bc-word em { display: block; font-style: normal; font-weight: 500; font-size: 10.5px; color: #D9C6EE; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bg[data-theme='diwali'] .bc-cell.is-marked { border-color: #1F9D55; box-shadow: 0 0 0 3px rgba(31,157,85,.35), 0 0 16px rgba(246,180,44,.35); }
-.bg[data-theme='diwali'] .bc-stamp { position: absolute; right: 2px; top: 2px; width: 30px; height: 25px; animation: bc-seal .22s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 0 8px #F6B42C); }
-.bg[data-theme='diwali'] .bc-stamp img { width: 100%; height: 100%; object-fit: contain; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-cell { overflow: hidden; background: #2C0D4D; border: 2px solid #F6B42C; border-radius: 14px; padding: 5px 3px 3px; gap: 2px; justify-content: center; color: #FFF7EA; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-disc { width: 48px; height: 48px; flex: none; border-radius: 50%; background: #FFD977; display: grid; place-items: center; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-disc img { width: 40px; height: 40px; object-fit: contain; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-word { font: 600 12.5px/1.06 'Barlow', system-ui, sans-serif; color: #FFF7EA; max-width: 100%; display: block; overflow: hidden; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-word > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-word em { display: block; font-style: normal; font-weight: 500; font-size: 10.5px; color: #D9C6EE; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-cell.is-marked { border-color: #1F9D55; box-shadow: 0 0 0 3px rgba(31,157,85,.35), 0 0 16px rgba(246,180,44,.35); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-stamp { position: absolute; right: 2px; top: 2px; width: 30px; height: 25px; animation: bc-seal .22s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 0 8px #F6B42C); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-stamp img { width: 100%; height: 100%; object-fit: contain; }
 .bc-tick { position: absolute; left: 4px; top: 3px; min-width: 18px; height: 18px; border-radius: 9px; background: #2F6B3B; color: #fff; font: 700 12px/18px system-ui; text-align: center; }
 .bc-x { position: absolute; inset: 0; display: grid; place-items: center; font: 700 28px/1 system-ui; color: #fff; background: rgba(140,29,47,.55); border-radius: inherit; animation: bc-x .5s ease-out forwards; }
-.bg[data-theme='diwali'] .bc-x { background: rgba(194,24,91,.55); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-x { background: rgba(194,24,91,.55); }
 @keyframes bc-x { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 .bc-cell.is-rej { animation: bc-shake .24s ease-out; }
 @keyframes bc-shake { 0% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 85% { transform: translateX(4px); } 100% { transform: translateX(0); } }
@@ -96,7 +96,7 @@
 .bh-seg { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .bh-seg button { min-height: 44px; min-width: 56px; padding: 0 14px; border: 2px solid var(--accent); background: transparent; border-radius: var(--radius); font-weight: 700; font-size: calc(var(--k) * 1.1); }
 .bh-seg button[aria-pressed='true'] { background: var(--accent); color: #14213D; }
-.bg[data-theme='diwali'] .bh-seg button[aria-pressed='true'] { color: #1B0832; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-seg button[aria-pressed='true'] { color: #1B0832; }
 .bh-chk { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: calc(var(--k) * 1.1) !important; color: var(--on-bg) !important; }
 .bh-chk input { width: 24px; height: 24px; accent-color: var(--accent); }
 .bh-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -133,11 +133,11 @@
 .bh-card .fr .bc-photo { position: absolute; left: 5px; top: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 2px; }
 .bh-card .nm { font: 700 calc(var(--k) * 1.45) 'Cinzel', serif; text-transform: uppercase; text-align: center; line-height: 1.1; }
 .bh-card .yr { font: italic calc(var(--k) * 1.05) 'Libre Baskerville', serif; color: #6B5A35; }
-.bg[data-theme='diwali'] .bh-card { aspect-ratio: auto; padding: calc(var(--k) * 1.4); background: #2C0D4D; border: 4px solid #F6B42C; border-radius: 28px; box-shadow: 0 0 40px rgba(246,180,44,.4); gap: calc(var(--k) * .8); width: calc(var(--k) * 22); }
-.bg[data-theme='diwali'] .bh-card .disc { width: calc(var(--k) * 12); height: calc(var(--k) * 12); border-radius: 50%; background: #FFD977; display: grid; place-items: center; }
-.bg[data-theme='diwali'] .bh-card .disc img { width: 82%; height: 82%; object-fit: contain; }
-.bg[data-theme='diwali'] .bh-card .nm { text-transform: none; font-family: 'Fraunces', serif; font-size: calc(var(--k) * 2.2); }
-.bg[data-theme='diwali'] .bh-card .nm em { display: block; font-style: italic; font-size: .72em; font-weight: 500; color: #D9C6EE; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-card { aspect-ratio: auto; padding: calc(var(--k) * 1.4); background: #2C0D4D; border: 4px solid #F6B42C; border-radius: 28px; box-shadow: 0 0 40px rgba(246,180,44,.4); gap: calc(var(--k) * .8); width: calc(var(--k) * 22); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-card .disc { width: calc(var(--k) * 12); height: calc(var(--k) * 12); border-radius: 50%; background: #FFD977; display: grid; place-items: center; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-card .disc img { width: 82%; height: 82%; object-fit: contain; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-card .nm { text-transform: none; font-family: 'Fraunces', serif; font-size: calc(var(--k) * 2.2); }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-card .nm em { display: block; font-style: italic; font-size: .72em; font-weight: 500; color: #D9C6EE; }
 .bh-clue { font: 400 max(40px, calc(var(--k) * 2.9)) / 1.2 var(--font-body); text-align: center; padding: calc(var(--k) * 1) calc(var(--k) * 1.5); border-radius: var(--radius); background: rgba(0,0,0,.35); min-height: 2.6em; display: grid; align-content: center; }
 .bg[data-theme='british-royal'] .bh-clue { font-style: italic; }
 .bh-clue small { display: block; font-size: max(24px, calc(var(--k) * 1.45)); color: var(--on-bg-muted); font-style: normal; margin-top: 6px; }
@@ -145,9 +145,9 @@
 .bh-hist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; overflow: hidden; max-height: calc(var(--k) * 11.6); }
 .bh-hist li { width: max(72px, calc(var(--k) * 4.6)); height: max(72px, calc(var(--k) * 4.6)); border-radius: 10px; background: #FFFDF7; border: 2px solid var(--accent); overflow: hidden; position: relative; animation: bh-in .26s ease-out; display: grid; place-items: center; }
 .bh-hist li:first-child { border-width: 4px; }
-.bg[data-theme='diwali'] .bh-hist li { background: #FFD977; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-hist li { background: #FFD977; }
 .bh-hist li img { width: 100%; height: 100%; object-fit: cover; }
-.bg[data-theme='diwali'] .bh-hist li img { object-fit: contain; padding: 6px; }
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bh-hist li img { object-fit: contain; padding: 6px; }
 .bh-hist li span { position: absolute; left: 0; bottom: 0; background: var(--accent); color: #14213D; font: 800 12px system-ui; padding: 0 5px; border-radius: 0 6px 0 0; }
 @keyframes bh-in { from { transform: translateX(-40px); opacity: 0; } }
 .bh-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: calc(var(--k) * 1); }
@@ -184,3 +184,24 @@
   .bh-ball, .bh-card, .bw, .bw h1, .bw-podium > div, .bw-curtain, .bh-hist li, .bc-cell.is-marked, .bc-stamp, .bc-cell.is-rej, .bp-bingo, .bh-pl.close .bh-bar, .bp-wait-dot { animation: none !important; }
   .bc-x { animation-duration: .01s; opacity: 1; }
 }
+
+/* ------------------------------------------------------------------ medical (clinic: white, teal, soft cross red) */
+.bg[data-theme='medical'] { --bg: #08333A; --bg2: #0F6B73; --panel: #FFFFFF; --ink: #12343B; --muted: #4F7A80; --accent: #FF8A94; --ok: #1F9D55; --bad: #FFB3BC; --on-bg: #F2FBFA; --on-bg-muted: #BFE3E0; --font-display: 'Barlow', system-ui, sans-serif; --font-body: 'Barlow', system-ui, sans-serif; --radius: 14px;
+  background: radial-gradient(ellipse at 50% 0, #138a92 0, var(--bg) 72%); }
+.bg[data-theme='medical'] h1, .bg[data-theme='medical'] h2 { font-weight: 800; }
+.bg[data-theme='medical'] .bg-btn { color: #08333A; }
+.bg[data-theme='medical'] .bg-btn.alt { color: var(--on-bg); border-color: #8FD3CE; background: transparent; }
+.bg[data-theme='medical'] .bh-seg button[aria-pressed='true'] { color: #08333A; }
+.bg[data-theme='medical'] .bc-cell { background: #FFFFFF; border: 2px solid #0F8B8D; color: #12343B; }
+.bg[data-theme='medical'] .bc-disc { background: #D7F3EF; }
+.bg[data-theme='medical'] .bc-word { color: #12343B; }
+.bg[data-theme='medical'] .bc-word em { color: #4F7A80; }
+.bg[data-theme='medical'] .bc-cell.is-marked { border-color: #1F9D55; box-shadow: 0 0 0 3px rgba(31,157,85,.35), 0 0 14px rgba(15,139,141,.35); }
+.bg[data-theme='medical'] .bc-stamp { filter: none; }
+.bg[data-theme='medical'] .bc-stamp svg { width: 100%; height: 100%; }
+.bg[data-theme='medical'] .bh-card { background: #FFFFFF; border-color: #0F8B8D; box-shadow: 0 0 40px rgba(143,211,206,.45); color: #12343B; }
+.bg[data-theme='medical'] .bh-card .disc { background: #D7F3EF; }
+.bg[data-theme='medical'] .bh-card .nm { font-family: 'Barlow', system-ui, sans-serif; font-weight: 800; color: #12343B; }
+.bg[data-theme='medical'] .bh-card .nm em { color: #4F7A80; font-style: normal; }
+.bg[data-theme='medical'] .bh-hist li { background: #D7F3EF; }
+.bw[data-theme='medical'] { background: #031C20F2; }

@@ -29,6 +29,11 @@ interface Team { peer: string; name: string; online: boolean; score: number; joi
 interface Got { ans: unknown; ok: boolean; ms: number }
 type Wire = { k: string; [x: string]: unknown };
 const KEY = (g: string) => `teams:host:${g}`;
+/** Everything the host needs to resume after a reload (localStorage, like Bingo / Clue Hunt). */
+export interface Saved<S, Q> {
+  code: string; set: S; phase: Phase; plan: Q[]; round: number; startedAt: number;
+  teams: Omit<Team, 'online'>[]; answers: [string, Got][]; res: TeamResult[]; rev: unknown;
+}
 
 export class TeamHost<S, Q, A> {
   readonly relay: Relay;
@@ -51,18 +56,30 @@ export class TeamHost<S, Q, A> {
   onRound: ((q: Q) => void) | null = null;
   onClose: (() => void) | null = null;
 
-  constructor(readonly game: TeamGame<S, Q, A>, set: S, code?: string) {
+  constructor(readonly game: TeamGame<S, Q, A>, set: S, saved?: Saved<S, Q> | null) {
     this.set = set;
-    this.code = code ?? makeCode();
-    try { localStorage.setItem(KEY(game.id), this.code); } catch { /* ignore */ }
+    this.code = saved?.code ?? makeCode();
+    if (saved) {
+      this.set = saved.set; this.phase = saved.phase; this.plan = saved.plan ?? []; this.round = saved.round ?? 0; this.startedAt = saved.startedAt ?? 0;
+      for (const t of saved.teams) this.teams.set(t.peer, { ...t, online: false });
+      this.answers = new Map(saved.answers ?? []); this.res = saved.res ?? []; this.rev = saved.rev ?? null;
+    }
+    this.persist();
     this.relay = new Relay(this.code, 'host-' + this.code, 'host');
     this.offs.push(this.relay.on((e) => this.onMsg(e)));
     this.offs.push(this.relay.onStatus((s) => { this.net = s; if (s === 'open') this.relay.send({ k: 'hello' }); this.bump(); }));
     this.loop = setInterval(() => this.tick(), 200);
   }
-  /** Same room code after a reload, so the QR on the phones keeps working (phones re-register by themselves). */
-  static restoreCode(gameId: string): string | undefined {
-    try { const c = localStorage.getItem(KEY(gameId)); return c && /^[A-Z0-9]{4,8}$/.test(c) ? c : undefined; } catch { return undefined; }
+  /** Saved match after a reload: same room (the phones re-register by themselves), teams, scores, round, phase, answers and clock. */
+  static restore<S, Q>(gameId: string): Saved<S, Q> | null {
+    try { const v = JSON.parse(localStorage.getItem(KEY(gameId)) ?? 'null') as Saved<S, Q> | null; return v && /^[A-Z0-9]{4,8}$/.test(v.code ?? '') ? v : null; } catch { return null; }
+  }
+  private persist() {
+    const s: Saved<S, Q> = {
+      code: this.code, set: this.set, phase: this.phase, plan: this.plan, round: this.round, startedAt: this.startedAt,
+      teams: this.list.map(({ online: _o, ...t }) => t), answers: [...this.answers], res: this.res, rev: this.rev,
+    };
+    try { localStorage.setItem(KEY(this.game.id), JSON.stringify(s)); } catch { /* ignore */ }
   }
   static forget(gameId: string) { try { localStorage.removeItem(KEY(gameId)); } catch { /* ignore */ } }
 
@@ -73,7 +90,7 @@ export class TeamHost<S, Q, A> {
   left(): number { return this.phase === 'round' ? Math.max(0, this.startedAt + this.limitMs - Date.now()) : 0; }
   get answeredCount() { return this.answers.size; }
   subscribe(f: () => void) { this.listeners.add(f); return () => { this.listeners.delete(f); }; }
-  private bump() { this.dirty = true; this.listeners.forEach((f) => f()); }
+  private bump() { this.dirty = true; this.persist(); this.listeners.forEach((f) => f()); }
   close() { clearInterval(this.loop); this.offs.forEach((f) => f()); this.relay.close(); }
 
   pubTeams(): PubTeam[] {

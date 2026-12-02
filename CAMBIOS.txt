@@ -2184,3 +2184,12 @@ Contenido C2 ×3
 - Los verbos con grafía británica y americana (emphasise/emphasize, analyse/analyze…) cuentan como una sola palabra y ya no se repiten.
 - Traducción de cada ejemplo (exEs) completada en B1 y B2; títulos de lecciones ajustados a su contenido; avisos de registro en phrasal verbs informales y falsos amigos de C2.
 - Verificado: auditoría estricta con 0 errores y 0 palabras sin lección, typecheck, build y páginas del banco sin errores.
+
+== Checkpoints, Fast Match, Clue Hunt y Bingo de A1 a C2, Medical Bingo y mejoras del modo por equipos ==
+- Checkpoints A1–B1: el speaking vale 30 % solo en los checkpoints 3, 5 y 8 (y en el examen final); en los checkpoints 1, 2, 4, 6 y 7 vale 10 % y el resto se reparte entre escucha, lectura, gramática y vocabulario. Los checkpoints con más speaking llevan la etiqueta "Speaking focus".
+- Fast Match: casillas de respuesta e imágenes mucho más grandes (≈230 px en pantalla grande, 140 px en el móvil), sin scroll.
+- Clue Hunt: las tres historias existen ahora de A1 a C2 (nuevas: Cellphone Case A2 y B2, Short Circuit A2 y B1, Diwali A1, B1, B2, C1 y C2). El Bingo de Diwali está enlazado en todas sus versiones.
+- Bingo: cada bingo tiene una sola tarjeta con selector de nivel A1–C2 (Royal Family y Diwali con 5 versiones nuevas cada uno).
+- Nuevo Medical Bingo (A1–C2): de partes del cuerpo y síntomas hasta términos clínicos; tema propio (verde azulado, cruz roja), portada nueva e ilustraciones de salud en los niveles bajos.
+- Modo por equipos (Where Is It? y Find Them!): si se recarga la pantalla del profe, la partida se recupera (equipos, puntos, ronda y tiempo) y los móviles siguen conectados. Aviso claro en la pantalla y en el móvil si el servidor en vivo no está configurado.
+- Probado: typecheck, build, tests de Clue Hunt (5387 ok), Bingo (1492 ok), Where Is It? y Find Them!, y pruebas en navegador sin errores.

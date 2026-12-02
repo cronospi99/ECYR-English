@@ -53,7 +53,7 @@ export function useTeamHost<S, Q, A>(game: TeamGame<S, Q, A>, initial: S): TeamH
   const first = useRef(initial);
   useEffect(() => {
     if (!relayConfigured()) return;
-    const h = new TeamHost(game, first.current, TeamHost.restoreCode(game.id));
+    const h = new TeamHost(game, first.current, TeamHost.restore<S, Q>(game.id));
     setHost(h);
     if (import.meta.env.DEV) (window as unknown as { __th: unknown }).__th = h;
     return () => h.close();
@@ -272,7 +272,9 @@ export function TeamPlay<A>({ slug, title, emoji, body }: { slug: string; title:
   const { code = '' } = useParams();
   const nav = useNavigate();
   const [client, setClient] = useState<TeamClient<A> | null>(null);
+  const configured = relayConfigured();
   useEffect(() => {
+    if (!configured) return;
     const name = ls.get('teams:name');
     if (cleanName(name).length < 2) { nav(`/teams/${slug}/join/${code}`, { replace: true }); return; }
     let peer = '';
@@ -282,8 +284,18 @@ export function TeamPlay<A>({ slug, title, emoji, body }: { slug: string; title:
     setClient(c);
     if (import.meta.env.DEV) (window as unknown as { __tc: unknown }).__tc = c;
     return () => c.close();
-  }, [code, nav, slug]);
+  }, [code, nav, slug, configured]);
   useLive(client); useTick(500);
+  if (!configured) {
+    return (
+      <main className="mx-auto grid min-h-dvh max-w-[420px] content-center gap-3 p-5 text-center text-[#10204a]" data-testid="no-relay-phone">
+        <div className="text-[48px]" aria-hidden>📡</div>
+        <h1 className="text-[24px] font-black">The live server is not configured.</h1>
+        <p className="text-[16px] font-semibold opacity-80">Ask your teacher to set it up (VITE_RELAY_URL).</p>
+        <Link to={`/teams/${slug}/join`} className="h-12 rounded-2xl bg-[#ffd23f] text-[18px] leading-[3rem] font-black">Back</Link>
+      </main>
+    );
+  }
   if (!client) return <main />;
   if (client.status !== 'ok') {
     return (

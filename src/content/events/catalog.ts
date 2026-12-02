@@ -1,7 +1,7 @@
 /* Catalog of the "Bingo & Clue Hunt" menu (/events). Covers are drawn in code (features/events/menu/covers.tsx). */
 export type EventKind = 'bingo' | 'hunt';
-export type EventTheme = 'british-royal' | 'diwali' | 'cellphone-case' | 'short-circuit';
-export type EventCover = 'royal' | 'diwali' | 'diwali-tv' | 'cellphone' | 'circuit';
+export type EventTheme = 'british-royal' | 'diwali' | 'cellphone-case' | 'short-circuit' | 'medical';
+export type EventCover = 'royal' | 'diwali' | 'diwali-tv' | 'cellphone' | 'circuit' | 'medical';
 
 export interface EventItem {
   kind: EventKind;
@@ -17,7 +17,7 @@ export interface EventItem {
   /** Bingo only: the "Classic big screen" host layout (same live engine as `route`). */
   classicRoute?: string;
   /** Clue hunts: one card per story; the versions by level (A1→C2), each opening /hunt/<id>. */
-  versions?: { level: EventItem['level']; id: string; route: string }[];
+  versions?: { level: EventItem['level']; id: string; route: string; /** Bingo versions: the Classic big screen of this level */ classicRoute?: string }[];
   /** Needs phones and a room code (QR). */
   qr: boolean;
   /** Small age notice on the cover, e.g. 16 → "+16". */
@@ -26,28 +26,39 @@ export interface EventItem {
 
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
-const BASE: EventItem[] = [
-  { kind: 'bingo', slug: 'british-family', title: 'Royal Family Bingo', level: 'A2', lang: 'EN', theme: 'british-royal', cover: 'royal', route: '/bingo/british-family/host', classicRoute: '/bingo/british-family/classic', blurb: 'Listen to the clue and find the royal on your card.', qr: true },
-  { kind: 'bingo', slug: 'diwali', title: 'Diwali Bingo', level: 'A2', lang: 'EN/FR', theme: 'diwali', cover: 'diwali', route: '/bingo/diwali/host', classicRoute: '/bingo/diwali/classic', blurb: 'Words and pictures of the festival of lights.', qr: true },
-];
-
-/* Every pack JSON in src/content/event-bingo that is not listed above shows up automatically, with both host modes. */
+/* Bingo: every src/content/event-bingo/<series>-<level>.json (or <series>.json = the A2 version), grouped by `series`.
+   One card per series with the level versions A1→C2; each version opens its own host (QR) and Classic big screen. */
 const packs = import.meta.glob('/src/content/event-bingo/*.json', { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>;
-const known = new Set(BASE.filter((e) => e.kind === 'bingo').map((e) => e.slug));
 const tx = (v: unknown) => (typeof v === 'string' ? v : String((v as { en?: string } | undefined)?.en ?? ''));
-const AUTO: EventItem[] = Object.entries(packs).flatMap(([path, raw]) => {
+const LEVEL_SUFFIX = /-(a1|a2|b1|b2|c1|c2)$/;
+const SERIES: Record<string, Partial<EventItem>> = {
+  'british-family': { title: 'Royal Family Bingo', theme: 'british-royal', cover: 'royal', blurb: 'Listen to the clue and find the royal on your card.' },
+  diwali: { title: 'Diwali Bingo', theme: 'diwali', cover: 'diwali', blurb: 'Words and pictures of the festival of lights.' },
+  medical: { title: 'Medical Bingo', theme: 'medical', cover: 'medical', blurb: 'Health words: listen to the clue and find the picture on your card.' },
+};
+const series = new Map<string, EventItem>();
+for (const [path, raw] of Object.entries(packs)) {
   const slug = path.replace(/^.*\//, '').replace(/\.json$/, '');
-  if (known.has(slug)) return [];
-  const diwali = raw.theme === 'diwali' || (!raw.theme && slug.includes('diwali'));
-  const langs = ([] as unknown[]).concat(raw.lang ?? raw.langs ?? 'en').map((l) => String(l).toUpperCase()).join('/');
-  const lv = String(raw.level ?? 'A2');
-  return [{
-    kind: 'bingo', slug, title: tx(raw.title) || slug, level: (LEVELS as readonly string[]).includes(lv) ? lv : 'A2', lang: langs || 'EN',
-    theme: diwali ? 'diwali' : 'british-royal', cover: diwali ? 'diwali' : 'royal', route: `/bingo/${slug}/host`, classicRoute: `/bingo/${slug}/classic`,
-    blurb: tx(raw.subtitle).split('.')[0] ?? '', qr: true,
-  } as EventItem];
-});
-const BINGOS: EventItem[] = [...BASE.filter((e) => e.kind === 'bingo'), ...AUTO];
+  const id = typeof raw.series === 'string' && raw.series ? raw.series : slug.replace(LEVEL_SUFFIX, '');
+  const lv = String(raw.level ?? slug.match(LEVEL_SUFFIX)?.[1]?.toUpperCase() ?? 'A2').toUpperCase() as EventItem['level'];
+  const langs = ([] as unknown[]).concat(raw.lang ?? raw.langs ?? 'en').map((l) => String(l).toUpperCase()).join('/') || 'EN';
+  const def = SERIES[id] ?? {};
+  const theme = (def.theme ?? (raw.theme === 'diwali' || raw.theme === 'medical' ? raw.theme : slug.includes('diwali') ? 'diwali' : 'british-royal')) as EventTheme;
+  let ev = series.get(id);
+  if (!ev) {
+    ev = { kind: 'bingo', slug: id, title: def.title ?? (tx(raw.title) || id), level: lv, lang: langs, theme, cover: def.cover ?? (theme === 'diwali' ? 'diwali' : theme === 'medical' ? 'medical' : 'royal'),
+      route: `/bingo/${slug}/host`, classicRoute: `/bingo/${slug}/classic`, blurb: def.blurb ?? (tx(raw.subtitle).split('.')[0] ?? ''), qr: true, versions: [] };
+    series.set(id, ev);
+  }
+  if ((LEVELS as readonly string[]).includes(lv)) ev.versions!.push({ level: lv, id: slug, route: `/bingo/${slug}/host`, classicRoute: `/bingo/${slug}/classic` });
+  if (langs.includes('FR')) ev.lang = langs;
+}
+for (const ev of series.values()) {
+  ev.versions!.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const v0 = ev.versions![0];
+  if (v0) { ev.level = v0.level; ev.route = v0.route; ev.classicRoute = v0.classicRoute; }
+}
+const BINGOS: EventItem[] = [...series.values()];
 
 /* Clue hunts: every src/content/clue-hunts/<id>.json (not *.cases.json), grouped by `theme` = story. One card per story. */
 const hunts = import.meta.glob(['/src/content/clue-hunts/*.json', '!/src/content/clue-hunts/*.cases.json'], { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>;
