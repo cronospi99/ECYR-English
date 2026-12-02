@@ -1,0 +1,13 @@
+{
+  "_note": "Raw student text, same engine as diwali.cases.json. ok = must be accepted, no = must not be accepted, nudge = Spanish answer that triggers the EN/FR warning. C1 version: c4, c5 and c6 are mc cards (no cases needed).",
+  "c1": { "ok": ["fireworks", "The Fireworks!", "fire works", "firework", "LES FEUX D'ARTIFICE", "firworks", "firecrackers"], "no": ["fire", "lights", "sparklers", "rockets", "explosion"], "nudge": ["fuegos artificiales", "cohetes"] },
+  "c2": { "ok": ["rangoli", "The rangoli", "RANGOLI!", "rangolí", "rangoly", "un rangoli"], "no": ["rang", "diya", "kolam", "flowers", "colors"], "nudge": [] },
+  "c3": { "ok": ["diya", "The diya", "oil lamp", "Lampe à huile", "lamps", "la lampe", "diyaa", "deepa"], "no": ["light", "candle", "fireworks", "lantern", "rangoli"], "nudge": ["lámpara", "una vela"] },
+  "c7": { "ok": ["Lakshmi", "goddess lakshmi", "LAXMI", "la déesse Lakshmi", "Lakshmi Puja", "lakshmy", "Mahalakshmi", "laksmi"], "no": ["Ganesh", "Saraswati", "goddess", "Rama", "Durga", "Lakshmana", "Sita"], "nudge": [] },
+  "c8": { "ok": ["They lined the streets with lamps", "with diyas", "by lighting thousands of clay lamps", "Ils ont bordé les rues de lampes", "Des milliers de lampes en terre cuite", "Diyas", "The path was lit", "the city was illuminated", "with lights"], "no": ["fireworks", "with rangoli", "They did not light lamps", "They cried", "dancing", "Ils ont dansé"], "nudge": ["con velas", "encendieron lámparas", "luces"] },
+  "c9": { "ok": ["diya", "a diya", "Une diya", "The diya!", "Lamp", "lampe", "oil lamp", "diyas", "diyaa", "deepa"], "no": ["light", "candle", "star", "Rama", "fireworks"], "nudge": ["lámpara", "vela"] },
+  "c10": { "ok": ["gulab jamun", "Gulab Jamun", "gulabjamun", "gulab jamoon", "gulab jamuns", "the gulab jamun", "gulaab jamun", "gulab jamon"], "no": ["jalebi", "ladoo", "jamun", "barfi", "syrup", "sweet"], "nudge": [] },
+  "c11": { "ok": ["jalebi", "Jalebi!", "jalebis", "jilebi", "jalabi", "the jalebi", "jalebee"], "no": ["ladoo", "gulab jamun", "spiral", "candy"], "nudge": [] },
+  "c12": { "ok": ["ladoo", "laddu", "ladoos", "Laddoo", "ladu", "a ladoo", "les ladoos"], "no": ["jalebi", "barfi", "ball", "sweet"], "nudge": [] },
+  "c13": { "ok": ["kaju katli", "Kaju Katli", "kajukatli", "katli", "barfi", "burfi", "kaju kattli"], "no": ["kaju", "cashew", "diamond", "silver"], "nudge": [] }
+}

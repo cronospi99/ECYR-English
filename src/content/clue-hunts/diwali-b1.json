@@ -1,0 +1,463 @@
+{
+  "id": "diwali-2026-b1",
+  "version": 1,
+  "level": "B1",
+  "lang": ["en", "fr"],
+  "theme": "diwali",
+  "title": {
+    "en": "Diwali Treasure & Clue Hunt",
+    "fr": "Chasse au trésor et énigmes de Diwali"
+  },
+  "subtitle": {
+    "en": "Find the code words, solve the clues and riddles, and light up the treasure map as a team.",
+    "fr": "Trouvez les mots secrets, résolvez les indices et les énigmes, et illuminez la carte au trésor en équipe."
+  },
+  "scoring": { "correct": 100, "hintCost": 30, "minPerCard": 40 },
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "code": "SPARK",
+      "title": { "en": "Lights and colors", "fr": "Lumières et couleurs" },
+      "blurb": { "en": "Name three bright symbols of Diwali.", "fr": "Nommez trois symboles colorés de Diwali." },
+      "icon": "fireworks",
+      "passage": {
+        "en": "On Diwali night, the streets were brighter and noisier than on any other night of the year. People walked around because they wanted to see the colors and the lights. Can you find three things that make the night special?",
+        "fr": "La nuit de Diwali, les rues étaient plus lumineuses et plus bruyantes que n'importe quelle autre nuit de l'année. Les gens se promenaient parce qu'ils voulaient voir les couleurs et les lumières. Pouvez-vous trouver trois choses qui rendent la nuit spéciale ?"
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "label": { "en": "Card 1 — Clue", "fr": "Carte 1 — Indice" },
+          "shortLabel": { "en": "Card 1", "fr": "Carte 1" },
+          "kind": "clue",
+          "prompt": {
+            "en": "These explode high in the sky after dark. They are louder and brighter than any lamp, and people watch them because they make the night feel special. What are they?",
+            "fr": "Ils explosent haut dans le ciel après la tombée de la nuit. Ils sont plus bruyants et plus lumineux que n'importe quelle lampe, et on les regarde parce qu'ils rendent la nuit spéciale. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Fireworks", "fr": "Feux d'artifice" },
+          "accept": ["\\bfire ?works?\\b", "\\bfeux? ?d ?artifices?\\b", "\\bfire ?crackers?\\b"],
+          "fuzzy": ["fireworks", "artifice"],
+          "nudge": ["fuegos artificiales|cohetes|polvora"],
+          "hint": {
+            "en": "You see them in the sky and then you hear a loud bang.",
+            "fr": "On les voit dans le ciel, puis on entend un grand bruit."
+          },
+          "funFact": {
+            "en": "Fireworks light up the night during Diwali, but some cities now prefer quieter celebrations because of the noise.",
+            "fr": "Les feux d'artifice illuminent la nuit pendant Diwali, mais certaines villes préfèrent aujourd'hui des fêtes plus calmes à cause du bruit."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c2",
+          "label": { "en": "Card 2 — Clue", "fr": "Carte 2 — Indice" },
+          "shortLabel": { "en": "Card 2", "fr": "Carte 2" },
+          "kind": "clue",
+          "prompt": {
+            "en": "This is a colorful pattern on the floor near the front door. People make it with colored powder, rice or flowers because they want to welcome guests and good luck. What is it called?",
+            "fr": "C'est un motif coloré sur le sol, près de la porte d'entrée. On le fait avec de la poudre colorée, du riz ou des fleurs parce qu'on veut accueillir les invités et la bonne fortune. Comment s'appelle-t-il ?"
+          },
+          "answer": { "en": "Rangoli", "fr": "Rangoli" },
+          "accept": ["\\brangolis?\\b"],
+          "fuzzy": ["rangoli"],
+          "nudge": [],
+          "hint": {
+            "en": "It is art that you look down at, not up at.",
+            "fr": "C'est de l'art que l'on regarde en baissant les yeux, pas en les levant."
+          },
+          "funFact": {
+            "en": "A rangoli does not last forever, but families make a new one because they want to welcome their guests.",
+            "fr": "Un rangoli ne dure pas toujours, mais les familles en refont un pour bien accueillir leurs invités."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c3",
+          "label": { "en": "Card 3 — Clue", "fr": "Carte 3 — Indice" },
+          "shortLabel": { "en": "Card 3", "fr": "Carte 3" },
+          "kind": "clue",
+          "prompt": {
+            "en": "This is smaller and older than an electric light. It is made of clay and has a cotton wick. People fill it with oil and put it in windows and along paths to light up the night. What is it?",
+            "fr": "C'est plus petit et plus ancien qu'une lampe électrique. C'est en terre cuite et cela a une mèche en coton. On le remplit d'huile et on le pose aux fenêtres et le long des chemins pour éclairer la nuit. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Diya", "fr": "Lampe à huile" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "Its flame is smaller than a candle flame, but there are many of them.",
+            "fr": "Sa flamme est plus petite que celle d'une bougie, mais il y en a beaucoup."
+          },
+          "funFact": {
+            "en": "At Diwali, people placed diyas in rows along windows, doors and paths.",
+            "fr": "À Diwali, les gens placent des diyas en rangées le long des fenêtres, des portes et des chemins."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "code": "LOTUS",
+      "title": { "en": "Rama's return", "fr": "Le retour de Rama" },
+      "blurb": {
+        "en": "Follow Rama's story back to Ayodhya on a dark night.",
+        "fr": "Suivez l'histoire du retour de Rama à Ayodhya par une nuit sombre."
+      },
+      "icon": "rama",
+      "passage": {
+        "en": "Many years ago, Prince Rama lived in a forest for fourteen years. During that time, the demon king Ravana took his wife, Sita. Rama fought Ravana and won. After the war, Rama, Sita and his brother Lakshmana walked back to their city, Ayodhya. It was a very dark night because there was no moon. The people of Ayodhya wanted to show Rama the way, so they lit thousands of clay lamps. The city was brighter than ever.",
+        "fr": "Il y a très longtemps, le prince Rama a vécu quatorze ans dans une forêt. Pendant ce temps, le roi-démon Ravana a pris sa femme, Sita. Rama a combattu Ravana et il a gagné. Après la guerre, Rama, Sita et son frère Lakshmana sont rentrés à pied dans leur ville, Ayodhya. C'était une nuit très sombre parce qu'il n'y avait pas de lune. Les habitants d'Ayodhya voulaient montrer le chemin à Rama, alors ils ont allumé des milliers de lampes en terre cuite. La ville était plus lumineuse que jamais."
+      },
+      "cards": [
+        {
+          "id": "c8",
+          "label": { "en": "Extra card — Lighting the Path", "fr": "Carte supplémentaire — Éclairer le chemin" },
+          "shortLabel": { "en": "Bonus card", "fr": "Carte bonus" },
+          "kind": "question",
+          "prompt": {
+            "en": "What did the people of Ayodhya do on that dark night to help Rama find his way home?",
+            "fr": "Qu'ont fait les habitants d'Ayodhya cette nuit sombre pour aider Rama à retrouver son chemin ?"
+          },
+          "answer": {
+            "en": "They lit thousands of clay lamps (diyas).",
+            "fr": "Ils ont allumé des milliers de lampes en terre cuite (diyas)."
+          },
+          "accept": [
+            "\\b(diyas?|lamps?|lampes?|lumieres?|lights|candles?|bougies?)\\b",
+            "\\b(lit|light|lighted|illuminated|illuminate)\\b.{0,30}\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b",
+            "\\b(allume\\w*|illumine\\w*|eclaire\\w*)\\b.{0,30}\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b",
+            "\\b(path|way|streets?|roads?|city|town|houses?|homes?|kingdom|ayodhya)\\b.{0,30}\\b(lit|lighted|illuminated|lined|decorated)\\b",
+            "\\b(chemins?|rues?|routes?|ville|maisons?|royaume|ayodhya)\\b.{0,30}\\b(allume\\w*|illumine\\w*|eclaire\\w*|borde\\w*)\\b"
+          ],
+          "reject": ["\\b(didn t|didnt|did not|n ont pas|ne l ont pas|not|never|jamais)\\b"],
+          "fuzzy": ["lamps", "lampes", "diyas", "lumieres", "illuminated", "allume", "bougies"],
+          "nudge": ["velas|luces|lamparas|encendieron|prendieron"],
+          "hint": {
+            "en": "Read the story again: what did they light because there was no moon?",
+            "fr": "Relisez l'histoire : qu'ont-ils allumé parce qu'il n'y avait pas de lune ?"
+          },
+          "funFact": {
+            "en": "Rama returned to Ayodhya after defeating the demon king Ravana and completing 14 years of exile. The citizens welcomed him by lighting thousands of clay lamps (diyas).",
+            "fr": "Rama est retourné à Ayodhya après avoir vaincu le roi-démon Ravana et accompli 14 ans d'exil. Les habitants l'ont accueilli en allumant des milliers de lampes en terre cuite (diyas)."
+          },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": true
+        },
+        {
+          "id": "c4",
+          "label": { "en": "Card 4 — The Symbol of Good over Evil", "fr": "Carte 4 — Le symbole du bien sur le mal" },
+          "shortLabel": { "en": "Card 4", "fr": "Carte 4" },
+          "kind": "question",
+          "prompt": {
+            "en": "Rama defeated Ravana. What big idea does this story celebrate during Diwali?",
+            "fr": "Rama a vaincu Ravana. Quelle grande idée cette histoire célèbre-t-elle pendant Diwali ?"
+          },
+          "answer": { "en": "The Symbol of Good over Evil", "fr": "Le Symbole du Bien sur le Mal" },
+          "accept": [
+            "\\bgood(ness)? (over|vs|v|versus|against|beats?|beating|defeat(s|ed|ing)?|conquer(s|ed|ing)?|win(s|ning)? (over|against)|triumph(s|ing)? over)( the)? (ev[ie]l|bad)\\b",
+            "\\b(victory|triumph|win) (of|for) (the )?(good|light)\\b",
+            "\\bgood (wins|triumphs|prevails)\\b",
+            "\\blights? (over|vs|versus|against|beats?|defeats?|conquers?|wins over|triumphs over)( the)? dark(ness)?\\b",
+            "\\bbien (sur|contre|vs|versus|vainc|l emporte sur|triomphe (du|de|sur)|gagne (sur|contre))( le)? mal\\b",
+            "\\b(victoire|triomphe) (du|de la) (bien|lumiere)\\b",
+            "\\blumiere (sur|contre|vs|versus|vainc|l emporte sur|triomphe (sur|des|de l))( les| l)? (tenebres|obscurite)\\b",
+            "\\bgood (and|n) ev[ie]l\\b",
+            "\\bbien (et|y) (le )?mal\\b"
+          ],
+          "reject": [
+            "\\bev[ie]l (over|vs|v|versus|against|beats?|defeats?|conquers?)( the)? good\\b",
+            "\\bbad (over|beats?|wins over)( the)? good\\b",
+            "\\bmal (sur|contre)( le)? bien\\b"
+          ],
+          "fuzzy": ["darkness", "victory", "tenebres", "lumiere"],
+          "nudge": ["bien sobre (el )?mal|luz sobre"],
+          "hint": {
+            "en": "Who was the hero and who was the villain? Which one won?",
+            "fr": "Qui était le héros et qui était le méchant ? Lequel a gagné ?"
+          },
+          "funFact": {
+            "en": "It symbolizes the victory of light over darkness and good over evil.",
+            "fr": "Il symbolise la victoire de la lumière sur les ténèbres et du bien sur le mal."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c9",
+          "label": { "en": "Riddle — What am I?", "fr": "Énigme — Qui suis-je ?" },
+          "shortLabel": { "en": "Riddle 1", "fr": "Énigme 1" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I was small, but I was brighter than the dark night. People put me in the street to guide Rama home. What am I?",
+            "fr": "J'étais petite, mais j'étais plus brillante que la nuit sombre. On m'a posée dans la rue pour guider Rama jusqu'à chez lui. Qui suis-je ?"
+          },
+          "answer": { "en": "Diya", "fr": "Diya" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "I am made of clay and I hold a little flame.",
+            "fr": "Je suis en terre cuite et je porte une petite flamme."
+          },
+          "funFact": {
+            "en": "The people of Ayodhya lit so many diyas that the dark night became bright.",
+            "fr": "Les habitants d'Ayodhya ont allumé tant de diyas que la nuit sombre est devenue lumineuse."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "code": "GLOW",
+      "title": { "en": "Festival facts", "fr": "Tout sur Diwali" },
+      "blurb": {
+        "en": "Discover what Diwali means, how long the festival lasts and who the goddess of wealth is.",
+        "fr": "Découvrez ce que veut dire Diwali, combien de temps dure la fête et qui est la déesse de la richesse."
+      },
+      "icon": "lakshmi",
+      "passage": {
+        "en": "The word Diwali comes from Deepavali, an old Sanskrit word. Deepa means lamp and avali means row, so Diwali is a row of lights. The festival lasts five days. Before the main night, families clean their homes. On the night itself, they light lamps and open their doors, because they hope that Lakshmi, the goddess of wealth and good luck, will visit them. For many families, it is the brightest and happiest night of the year.",
+        "fr": "Le mot Diwali vient de Deepavali, un ancien mot sanskrit. Deepa veut dire lampe et avali veut dire rangée, donc Diwali est une rangée de lumières. La fête dure cinq jours. Avant la nuit principale, les familles nettoient leur maison. Pendant cette nuit-là, elles allument des lampes et ouvrent leurs portes, parce qu'elles espèrent que Lakshmi, la déesse de la richesse et de la chance, leur rendra visite. Pour beaucoup de familles, c'est la nuit la plus lumineuse et la plus joyeuse de l'année."
+      },
+      "cards": [
+        {
+          "id": "c5",
+          "label": { "en": "Card 5 — \"Diwali\" / \"Deepavali\"", "fr": "Carte 5 — « Diwali » / « Deepavali »" },
+          "shortLabel": { "en": "Card 5", "fr": "Carte 5" },
+          "kind": "question",
+          "prompt": {
+            "en": "What does the word Diwali mean, and what does the name describe?",
+            "fr": "Que signifie le mot Diwali, et que décrit ce nom ?"
+          },
+          "answer": { "en": "A row or series of lights", "fr": "Une rangée de lumières" },
+          "accept": [
+            "\\b(row|rows|series?|line|string|chain) of (lights?|lamps?|diyas?)\\b",
+            "\\b(rangee|series?|ligne|suite|guirlande|chaine) de (lumieres?|lampes?|diyas?)\\b",
+            "\\b(lights?|lamps?|diyas?) in (a )?(row|line)s?\\b",
+            "\\b(lumieres?|lampes?) en (rangee|ligne|serie)s?\\b"
+          ],
+          "fuzzy": ["lights", "lamps", "lumieres", "lampes", "rangee", "serie", "series", "diyas"],
+          "nudge": ["fila|hilera"],
+          "hint": {
+            "en": "Deepa means lamp and avali means row. Put them together.",
+            "fr": "Deepa veut dire lampe et avali veut dire rangée. Assemblez les deux."
+          },
+          "funFact": {
+            "en": "Diwali comes from the Sanskrit word Deepavali (deepa = lamp, avali = row).",
+            "fr": "Diwali vient du mot sanskrit Deepavali (deepa = lampe, avali = rangée)."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c6",
+          "label": { "en": "Card 6 — Festival Duration & Calendar", "fr": "Carte 6 — Durée et calendrier du festival" },
+          "shortLabel": { "en": "Card 6", "fr": "Carte 6" },
+          "kind": "question",
+          "prompt": {
+            "en": "For how many days does the traditional Diwali festival last?",
+            "fr": "Pendant combien de jours la fête traditionnelle de Diwali dure-t-elle ?"
+          },
+          "answer": { "en": "5 days", "fr": "5 jours" },
+          "accept": ["(?<!\\d)5(?!\\d)", "\\bfive\\b", "\\bcinq\\b"],
+          "reject": [
+            "(?<!\\d)([0-46-9]|[1-9]\\d+)(?!\\d)",
+            "\\b(weeks?|months?|years?|hours?|minutes?|semaines?|mois|ans|annees?|heures?|semanas?|meses|anos|horas?)\\b",
+            "\\b(zero|one|two|three|four|six|seven|eight|nine|ten|deux|trois|quatre|sept|huit|neuf|dix|dos|tres|cuatro|seis|siete|ocho|nueve|diez)\\b"
+          ],
+          "fuzzy": ["five", "cinq"],
+          "nudge": ["cinco"],
+          "hint": {
+            "en": "The text gives the number in words. It is shorter than a week.",
+            "fr": "Le texte donne le nombre en lettres. C'est moins long qu'une semaine."
+          },
+          "funFact": {
+            "en": "Traditional Diwali celebrations last for five days.",
+            "fr": "Diwali est une célébration de cinq jours."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c7",
+          "label": { "en": "Card 7 — The Deity of Wealth (Lakshmi)", "fr": "Carte 7 — La déesse de la richesse" },
+          "shortLabel": { "en": "Card 7", "fr": "Carte 7" },
+          "kind": "question",
+          "prompt": {
+            "en": "Why do families open their doors on the main night? Name the goddess they hope will visit them.",
+            "fr": "Pourquoi les familles ouvrent-elles leurs portes la nuit principale ? Nommez la déesse qu'elles espèrent accueillir."
+          },
+          "answer": { "en": "Goddess Lakshmi", "fr": "Lakshmi" },
+          "accept": ["\\b(maha ?)?(lakshmi|laxmi|laksmi|lakshmee|lackshmi)\\b"],
+          "fuzzy": ["lakshmi", "laksmi", "laxmi"],
+          "nudge": [],
+          "hint": {
+            "en": "She is the goddess of wealth and good luck. Her name starts with L.",
+            "fr": "C'est la déesse de la richesse et de la chance. Son nom commence par L."
+          },
+          "funFact": {
+            "en": "On the main day (Lakshmi Puja), families light lamps and open their doors to invite her blessings for the coming year.",
+            "fr": "Le jour principal (Lakshmi Puja), les familles allument des lampes et ouvrent leurs portes pour inviter ses bénédictions pour l'année à venir."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "code": "MANGO",
+      "title": { "en": "Indian sweets", "fr": "Douceurs indiennes" },
+      "blurb": {
+        "en": "Solve the sweet riddles and name the Indian sweets.",
+        "fr": "Résolvez les énigmes gourmandes et nommez les douceurs indiennes."
+      },
+      "icon": "sweets",
+      "passage": {
+        "en": "After the prayers, the families sat down together. On the table, there were plates of sweets. Some were softer than others, and some were crunchier. They were made at home or bought from the best shops, and people gave them to friends and neighbors because sharing is part of the festival.",
+        "fr": "Après les prières, les familles se sont assises ensemble. Sur la table, il y avait des assiettes de friandises. Certaines étaient plus moelleuses que d'autres, et certaines plus croustillantes. Elles étaient faites à la maison ou achetées dans les meilleures boutiques, et on les offrait aux amis et aux voisins parce que le partage fait partie de la fête."
+      },
+      "cards": [
+        {
+          "id": "c10",
+          "label": { "en": "Sweet riddle 1", "fr": "Énigme sucrée 1" },
+          "shortLabel": { "en": "Riddle 2", "fr": "Énigme 2" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I was made from soft dough, fried until dark brown and then soaked in warm sugar syrup. I am softer and sweeter than most cookies. What am I?",
+            "fr": "J'ai été faite avec une pâte tendre, frite jusqu'à devenir brun foncé, puis trempée dans du sirop de sucre chaud. Je suis plus moelleuse et plus sucrée que la plupart des biscuits. Qui suis-je ?"
+          },
+          "answer": { "en": "Gulab jamun", "fr": "Gulab jamun" },
+          "accept": ["\\bgulaa?b\\b", "\\bgulaa?b ?jam(u|oo|o|a|i)ns?\\b"],
+          "fuzzy": ["gulab"],
+          "nudge": [],
+          "hint": {
+            "en": "It is an Indian sweet. Its name starts with G.",
+            "fr": "C'est une friandise indienne. Son nom commence par G."
+          },
+          "funFact": {
+            "en": "Indian sweets are a big part of Diwali: families shared them with friends and neighbors.",
+            "fr": "Les friandises indiennes sont très importantes à Diwali : les familles les partagent avec leurs amis et leurs voisins."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c11",
+          "label": { "en": "Sweet riddle 2", "fr": "Énigme sucrée 2" },
+          "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am made by frying a spiral of batter and then dipping it in syrup. I am crunchier than a gulab jamun, and I am usually orange. What am I?",
+            "fr": "On me fait en faisant frire une spirale de pâte, puis en la plongeant dans du sirop. Je suis plus croustillante qu'un gulab jamun et je suis généralement orange. Qui suis-je ?"
+          },
+          "answer": { "en": "Jalebi", "fr": "Jalebi" },
+          "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],
+          "fuzzy": ["jalebi"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with J.", "fr": "Son nom commence par J." },
+          "funFact": {
+            "en": "Jalebi is made by frying a spiral of batter and putting it in sweet syrup.",
+            "fr": "La jalebi se fait en faisant frire une spirale de pâte puis en la plongeant dans du sirop sucré."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c12",
+          "label": { "en": "Sweet riddle 3", "fr": "Énigme sucrée 3" },
+          "shortLabel": { "en": "Riddle 4", "fr": "Énigme 4" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am a round ball, often yellow. I am drier than a gulab jamun because nobody put me in syrup. People gave me to friends to celebrate. What am I?",
+            "fr": "Je suis une boule ronde, souvent jaune. Je suis plus sèche qu'un gulab jamun parce qu'on ne m'a pas mise dans du sirop. On m'offrait à ses amis pour fêter quelque chose. Qui suis-je ?"
+          },
+          "answer": { "en": "Ladoo", "fr": "Ladoo" },
+          "accept": ["\\bla+d{1,2}(oo|u)s?\\b"],
+          "fuzzy": ["ladoo", "laddu"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with L.", "fr": "Son nom commence par L." },
+          "funFact": {
+            "en": "Ladoos are often shared with family and friends when there is something to celebrate.",
+            "fr": "Les ladoos sont souvent partagés en famille et entre amis quand il y a quelque chose à fêter."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c13",
+          "label": { "en": "Sweet riddle 4", "fr": "Énigme sucrée 4" },
+          "shortLabel": { "en": "Riddle 5", "fr": "Énigme 5" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "I am flatter and thinner than most sweets, and I am cut into diamonds. Cashew nuts are my main ingredient, and sometimes I have a thin layer of silver on top. What am I?",
+            "fr": "Je suis plus plate et plus fine que la plupart des friandises, et je suis coupée en losanges. Les noix de cajou sont mon ingrédient principal, et parfois j'ai une fine couche d'argent sur le dessus. Qui suis-je ?"
+          },
+          "answer": { "en": "Kaju katli (barfi)", "fr": "Kaju katli (barfi)" },
+          "accept": ["\\bkaju ?kat+li\\b", "\\bkatli\\b", "\\b(barfi|burfi|barfee)\\b"],
+          "fuzzy": ["barfi", "katli", "kaju"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with K.", "fr": "Son nom commence par K." },
+          "funFact": {
+            "en": "Barfi is a family of sweets; kaju katli is one of the most famous, made with cashew nuts.",
+            "fr": "Le barfi est une famille de friandises ; le kaju katli est l'une des plus célèbres, faite avec des noix de cajou."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    }
+  ],
+  "supportLinks": [
+    {
+      "label": {
+        "en": "National Geographic: Diwali, the Hindu festival of lights and sweets (photos)",
+        "fr": "National Geographic : Diwali, la fête hindoue des lumières et des douceurs (photos)"
+      },
+      "url": "https://www.nationalgeographic.com/culture/article/diwali-the-hindu-festival-of-lights-and-sweets-in-pictures",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "National Geographic: Diwali history and customs",
+        "fr": "National Geographic : histoire et coutumes de Diwali"
+      },
+      "url": "https://www.nationalgeographic.com/history/article/diwali-history-customs-indian-festival-of-lights",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "Diwali Treasure Hunt: printable card template (Google Docs)",
+        "fr": "Chasse au trésor de Diwali : modèle de cartes imprimables (Google Docs)"
+      },
+      "url": "https://docs.google.com/document/d/1C1pDFvwYcXjHj2X5c1k_KvMXd8p2DdDYfByKB5gTS-o/edit",
+      "kind": "doc",
+      "teacherOnly": true
+    }
+  ],
+  "pending": [
+    "Versión B1: mismos 4 checkpoints, code words (SPARK, LOTUS, GLOW, MANGO) y soluciones que la versión A2; solo cambia el nivel de lengua (pasado, comparaciones, porqués).",
+    "Las respuestas en español no puntúan: se muestra un aviso para escribir en EN/FR."
+  ]
+}

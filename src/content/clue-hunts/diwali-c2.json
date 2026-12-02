@@ -1,0 +1,442 @@
+{
+  "id": "diwali-2026-c2",
+  "version": 1,
+  "level": "C2",
+  "lang": ["en", "fr"],
+  "theme": "diwali",
+  "title": {
+    "en": "Diwali Treasure & Clue Hunt",
+    "fr": "Chasse au trésor et énigmes de Diwali"
+  },
+  "subtitle": {
+    "en": "Find the code words, solve the clues and riddles, and light up the treasure map as a team.",
+    "fr": "Trouvez les mots secrets, résolvez les indices et les énigmes, et illuminez la carte au trésor en équipe."
+  },
+  "scoring": { "correct": 100, "hintCost": 30, "minPerCard": 40 },
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "code": "SPARK",
+      "title": { "en": "Lights and colors", "fr": "Lumières et couleurs" },
+      "blurb": { "en": "Name three bright symbols of Diwali.", "fr": "Nommez trois symboles colorés de Diwali." },
+      "icon": "fireworks",
+      "passage": {
+        "en": "Diwali is a festival in which the ephemeral and the enduring sit side by side: some of its signature sights last a few seconds, others a few days, and one, the humblest of all, has lent its name to the whole occasion. The three clues below ask you to recognise them.",
+        "fr": "Diwali est une fête où l'éphémère et le durable se côtoient : certaines de ses images emblématiques durent quelques secondes, d'autres quelques jours, et l'une d'elles, la plus humble de toutes, a donné son nom à toute la fête. Les trois indices ci-dessous vous demandent de les reconnaître."
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "label": { "en": "Card 1 — Clue", "fr": "Carte 1 — Indice" },
+          "shortLabel": { "en": "Card 1", "fr": "Carte 1" },
+          "kind": "clue",
+          "prompt": {
+            "en": "Ephemeral by design, these pyrotechnic flourishes illuminate the sky for mere seconds, and every year they reignite, if you will pardon the pun, the debate between tradition and the environment. What are they?",
+            "fr": "Éphémères par nature, ces fioritures pyrotechniques illuminent le ciel quelques secondes à peine, et chaque année elles ravivent, pardonnez le jeu de mots, le débat entre tradition et environnement. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Fireworks", "fr": "Feux d'artifice" },
+          "accept": ["\\bfire ?works?\\b", "\\bfeux? ?d ?artifices?\\b", "\\bfire ?crackers?\\b"],
+          "fuzzy": ["fireworks", "artifice"],
+          "nudge": ["fuegos artificiales|cohetes|polvora"],
+          "hint": {
+            "en": "The pun hides in the verb: what do you do to a fuse?",
+            "fr": "Le jeu de mots se cache dans le verbe : que fait-on à une mèche ?"
+          },
+          "funFact": {
+            "en": "Where bans or restrictions apply, many households have turned to lamps and rangoli, proving that the spirit of the night does not depend on the noise.",
+            "fr": "Là où des interdictions ou des restrictions s'appliquent, de nombreux foyers se sont tournés vers les lampes et les rangoli, prouvant que l'esprit de la nuit ne dépend pas du bruit."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c2",
+          "label": { "en": "Card 2 — Clue", "fr": "Carte 2 — Indice" },
+          "shortLabel": { "en": "Card 2", "fr": "Carte 2" },
+          "kind": "clue",
+          "prompt": {
+            "en": "More a gesture than a decoration: threshold art laid in coloured powder, rice flour or petals, trampled, scattered or blown away within days, and no one minds, because the point is the welcome, not the permanence. What is it?",
+            "fr": "Plus un geste qu'une décoration : un art du seuil fait de poudre colorée, de farine de riz ou de pétales, piétiné, dispersé ou emporté par le vent en quelques jours, et personne ne s'en soucie, car l'essentiel est l'accueil, pas la durée. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Rangoli", "fr": "Rangoli" },
+          "accept": ["\\brangolis?\\b"],
+          "fuzzy": ["rangoli"],
+          "nudge": [],
+          "hint": {
+            "en": "Its impermanence is the very point, and it greets visitors before the door does.",
+            "fr": "Son caractère éphémère est précisément le but, et il accueille les visiteurs avant la porte."
+          },
+          "funFact": {
+            "en": "Regional names and styles vary, but the underlying idea of a welcome laid at the threshold is shared widely.",
+            "fr": "Les noms et les styles varient selon les régions, mais l'idée d'un accueil déposé sur le seuil est largement partagée."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c3",
+          "label": { "en": "Card 3 — Clue", "fr": "Carte 3 — Indice" },
+          "shortLabel": { "en": "Card 3", "fr": "Carte 3" },
+          "kind": "clue",
+          "prompt": {
+            "en": "It is the proverbial small light: a clay vessel, a pinch of oil, a thread of cotton, and, as the saying goes, a single one can disperse a great deal of darkness. Name this humble hero of the festival.",
+            "fr": "C'est la petite lumière proverbiale : un récipient d'argile, un soupçon d'huile, un brin de coton, et, comme on dit, une seule peut dissiper beaucoup d'obscurité. Nommez ce modeste héros de la fête."
+          },
+          "answer": { "en": "Diya", "fr": "Lampe à huile" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b", "\\bdee?pa(m)?s?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "Think of the proverb about lighting one of these rather than cursing the dark.",
+            "fr": "Pensez au proverbe qui conseille d'en allumer une plutôt que de maudire l'obscurité."
+          },
+          "funFact": {
+            "en": "The festival's very name means a row of these.",
+            "fr": "Le nom même de la fête signifie une rangée de ces lampes."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp2",
+      "code": "LOTUS",
+      "title": { "en": "Rama's return", "fr": "Le retour de Rama" },
+      "blurb": {
+        "en": "Follow Rama's story back to Ayodhya on a dark night.",
+        "fr": "Suivez l'histoire du retour de Rama à Ayodhya par une nuit sombre."
+      },
+      "icon": "rama",
+      "passage": {
+        "en": "Ask a dozen people why Diwali is celebrated and you may well receive a dozen answers. In much of northern India the festival is bound up with Rama's return to Ayodhya after fourteen years of exile, having vanquished Ravana; the citizens, so the telling goes, refused to let him arrive in the dark and lit every street. In Bengal the same night belongs to Kali; in parts of the south, the day before is tied to Krishna's defeat of Narakasura; Jains remember Mahavira's attainment of liberation; Sikhs mark Bandi Chhor Divas. It would be naive to treat these as rival versions of one truth. The recurring motif, a flame set against the night, seems to matter more than any single plot, which may explain why the festival has travelled so well beyond the communities that first celebrated it.",
+        "fr": "Demandez à une douzaine de personnes pourquoi on célèbre Diwali et vous recevrez sans doute une douzaine de réponses. Dans une grande partie du nord de l'Inde, la fête est liée au retour de Rama à Ayodhya après quatorze ans d'exil, ayant vaincu Ravana ; les habitants, dit-on, refusèrent de le laisser arriver dans le noir et illuminèrent chaque rue. Au Bengale, la même nuit appartient à Kali ; dans certaines régions du sud, la veille est liée à la victoire de Krishna sur Narakasura ; les jaïns se souviennent de l'accession de Mahavira à la libération ; les sikhs célèbrent Bandi Chhor Divas. Il serait naïf d'y voir des versions rivales d'une même vérité. Le motif récurrent, une flamme dressée contre la nuit, semble compter plus que n'importe quelle intrigue, ce qui peut expliquer pourquoi la fête a si bien voyagé au-delà des communautés qui l'ont d'abord célébrée."
+      },
+      "cards": [
+        {
+          "id": "c8",
+          "label": { "en": "Extra card — Lighting the Path", "fr": "Carte supplémentaire — Éclairer le chemin" },
+          "shortLabel": { "en": "Bonus card", "fr": "Carte bonus" },
+          "kind": "mc",
+          "prompt": {
+            "en": "According to the passage, how did the citizens of Ayodhya respond to the prospect of Rama arriving in darkness?",
+            "fr": "Selon le texte, comment les habitants d'Ayodhya ont-ils réagi à la perspective de l'arrivée de Rama dans l'obscurité ?"
+          },
+          "options": [
+            "They covered the roads with flowers.",
+            "They gathered silently outside the city walls.",
+            "They lit every street.",
+            "They sent messengers to delay his arrival."
+          ],
+          "correct": 2,
+          "hint": {
+            "en": "Find the verb that follows \"refused to let him arrive in the dark\".",
+            "fr": "Cherchez le verbe qui suit « refusèrent de le laisser arriver dans le noir »."
+          },
+          "funFact": {
+            "en": "Note the distancing phrase \"so the telling goes\": the account is presented as tradition, not as documented history.",
+            "fr": "Remarquez l'expression de distance « dit-on » : le récit est présenté comme une tradition, non comme une histoire documentée."
+          },
+          "source": "planner",
+          "enabled": true,
+          "needsConfirmation": true
+        },
+        {
+          "id": "c4",
+          "label": { "en": "Card 4 — The Symbol of Good over Evil", "fr": "Carte 4 — Le symbole du bien sur le mal" },
+          "shortLabel": { "en": "Card 4", "fr": "Carte 4" },
+          "kind": "mc",
+          "prompt": {
+            "en": "What can be inferred from the passage about the multiplicity of Diwali stories?",
+            "fr": "Que peut-on déduire du texte sur la multiplicité des récits de Diwali ?"
+          },
+          "options": [
+            "That most of the accounts are historically inaccurate.",
+            "That Rama's story is considered the least authentic.",
+            "That the festival originated outside India.",
+            "That its meaning is anchored more in a shared symbol than in a single narrative."
+          ],
+          "correct": 3,
+          "hint": {
+            "en": "Reread the sentences beginning \"It would be naive\" and \"The recurring motif\".",
+            "fr": "Relisez les phrases qui commencent par « Il serait naïf » et « Le motif récurrent »."
+          },
+          "funFact": {
+            "en": "Whatever the story, the symbolism is the same: light over darkness, good over evil.",
+            "fr": "Quelle que soit l'histoire, le symbole est le même : la lumière sur les ténèbres, le bien sur le mal."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c9",
+          "label": { "en": "Riddle — What am I?", "fr": "Énigme — Qui suis-je ?" },
+          "shortLabel": { "en": "Riddle 1", "fr": "Énigme 1" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "Multiplied by the thousand on a moonless night, I was never meant to outshine the darkness, only to answer it, one small flame at a time. Remove the prince and the palace and I am still what the festival is named after. What am I?",
+            "fr": "Multipliée par milliers une nuit sans lune, je n'ai jamais voulu éclipser l'obscurité, seulement lui répondre, une petite flamme à la fois. Ôtez le prince et le palais, je reste ce qui donne son nom à la fête. Qui suis-je ?"
+          },
+          "answer": { "en": "Diya", "fr": "Diya" },
+          "accept": ["\\bdiyas?\\b", "\\b(oil |clay )?lamps?\\b", "\\blampes?\\b", "\\bdeeyas?\\b", "\\bdee?pa(m)?s?\\b"],
+          "fuzzy": ["lampe", "lamps", "diya", "diyas"],
+          "nudge": ["lampara|vela"],
+          "hint": {
+            "en": "Deepavali: what is the second half of the translation, a row of what?",
+            "fr": "Deepavali : une rangée de quoi, dans la traduction ?"
+          },
+          "funFact": {
+            "en": "The people of Ayodhya lit so many diyas that the dark night became bright.",
+            "fr": "Les habitants d'Ayodhya ont allumé tant de diyas que la nuit sombre est devenue lumineuse."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp3",
+      "code": "GLOW",
+      "title": { "en": "Festival facts", "fr": "Tout sur Diwali" },
+      "blurb": {
+        "en": "Discover what Diwali means, how long the festival lasts and who the goddess of wealth is.",
+        "fr": "Découvrez ce que veut dire Diwali, combien de temps dure la fête et qui est la déesse de la richesse."
+      },
+      "icon": "lakshmi",
+      "passage": {
+        "en": "\"Diwali\" is the everyday contraction of Deepavali, which parses as deepa (lamp) and avali (row): a row of lamps. The festival is conventionally spread over five days, though regional practice bends the calendar. Its pivotal night, the new-moon amavasya, is given to Lakshmi, goddess of wealth and prosperity, whose favour is sought by scrubbing homes, settling debts and leaving doors ajar. It is a nice irony that the festival's most luminous night should fall on the moonless one; and a nicer one that a holiday ostensibly about fortune is, in practice, so much about hospitality and giving.",
+        "fr": "« Diwali » est la contraction courante de Deepavali, qui se décompose en deepa (lampe) et avali (rangée) : une rangée de lampes. La fête s'étale conventionnellement sur cinq jours, bien que les pratiques régionales plient le calendrier. Sa nuit pivot, l'amavasya de la nouvelle lune, est consacrée à Lakshmi, déesse de la richesse et de la prospérité, dont on recherche la faveur en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes. C'est une belle ironie que la nuit la plus lumineuse de la fête tombe précisément la nuit sans lune ; et une plus belle encore qu'une fête censée parler de fortune parle en pratique autant d'hospitalité et de don."
+      },
+      "cards": [
+        {
+          "id": "c5",
+          "label": { "en": "Card 5 — \"Diwali\" / \"Deepavali\"", "fr": "Carte 5 — « Diwali » / « Deepavali »" },
+          "shortLabel": { "en": "Card 5", "fr": "Carte 5" },
+          "kind": "mc",
+          "prompt": {
+            "en": "Which rendering of Deepavali best fits the parsing given in the passage?",
+            "fr": "Quelle traduction de Deepavali correspond le mieux à la décomposition donnée dans le texte ?"
+          },
+          "options": [
+            "A garland of fire",
+            "A row of lamps",
+            "The night of the new moon",
+            "A festival of fortune"
+          ],
+          "correct": 1,
+          "hint": {
+            "en": "Put deepa and avali back together, in that order.",
+            "fr": "Remettez deepa et avali ensemble, dans cet ordre."
+          },
+          "funFact": {
+            "en": "Diwali comes from the Sanskrit word Deepavali (deepa = lamp, avali = row).",
+            "fr": "Diwali vient du mot sanskrit Deepavali (deepa = lampe, avali = rangée)."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c6",
+          "label": { "en": "Card 6 — Festival Duration & Calendar", "fr": "Carte 6 — Durée et calendrier du festival" },
+          "shortLabel": { "en": "Card 6", "fr": "Carte 6" },
+          "kind": "question",
+          "prompt": {
+            "en": "Counting the night devoted to Lakshmi as its centrepiece, over how many days is the festival conventionally spread? Give a number.",
+            "fr": "En comptant la nuit consacrée à Lakshmi comme point central, sur combien de jours la fête s'étale-t-elle conventionnellement ? Donnez un nombre."
+          },
+          "answer": { "en": "5 days", "fr": "5 jours" },
+          "accept": ["(?<!\\d)5(?!\\d)", "\\bfive\\b", "\\bcinq\\b"],
+          "reject": [
+            "(?<!\\d)([0-46-9]|[1-9]\\d+)(?!\\d)",
+            "\\b(weeks?|months?|years?|hours?|minutes?|semaines?|mois|ans|annees?|heures?|semanas?|meses|anos|horas?)\\b",
+            "\\b(zero|one|two|three|four|six|seven|eight|nine|ten|deux|trois|quatre|sept|huit|neuf|dix|dos|tres|cuatro|seis|siete|ocho|nueve|diez)\\b"
+          ],
+          "fuzzy": ["five", "cinq"],
+          "nudge": ["cinco"],
+          "hint": {
+            "en": "The answer is in the second sentence; ignore the phrase about regional practice.",
+            "fr": "La réponse est dans la deuxième phrase ; ignorez l'expression sur les pratiques régionales."
+          },
+          "funFact": {
+            "en": "Traditional Diwali celebrations last for five days.",
+            "fr": "Diwali est une célébration de cinq jours."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c7",
+          "label": { "en": "Card 7 — The Deity of Wealth (Lakshmi)", "fr": "Carte 7 — La déesse de la richesse" },
+          "shortLabel": { "en": "Card 7", "fr": "Carte 7" },
+          "kind": "question",
+          "prompt": {
+            "en": "Which goddess of wealth and prosperity is invoked on the pivotal night, her favour being sought by scrubbing homes, settling debts and leaving doors ajar?",
+            "fr": "Quelle déesse de la richesse et de la prospérité est invoquée la nuit pivot, sa faveur étant recherchée en récurant les maisons, en réglant ses dettes et en laissant les portes entrouvertes ?"
+          },
+          "answer": { "en": "Goddess Lakshmi", "fr": "Lakshmi" },
+          "accept": ["\\b(maha ?)?(lakshmi|laxmi|laksmi|lakshmee|lackshmi)\\b"],
+          "fuzzy": ["lakshmi", "laksmi", "laxmi"],
+          "nudge": [],
+          "hint": {
+            "en": "Her name begins with L, and the passage notes the irony of her festival being about more than fortune.",
+            "fr": "Son nom commence par L, et le texte note l'ironie d'une fête qui parle de plus que la fortune."
+          },
+          "funFact": {
+            "en": "On the main day (Lakshmi Puja), families light lamps and open their doors to invite her blessings for the coming year.",
+            "fr": "Le jour principal (Lakshmi Puja), les familles allument des lampes et ouvrent leurs portes pour inviter ses bénédictions pour l'année à venir."
+          },
+          "source": "template",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    },
+    {
+      "id": "cp4",
+      "code": "MANGO",
+      "title": { "en": "Indian sweets", "fr": "Douceurs indiennes" },
+      "blurb": {
+        "en": "Solve the sweet riddles and name the Indian sweets.",
+        "fr": "Résolvez les énigmes gourmandes et nommez les douceurs indiennes."
+      },
+      "icon": "sweets",
+      "passage": {
+        "en": "No Diwali table is complete without sweets, and no two households agree on which are essential. The riddles below describe four of the perennial contenders; as with most matters of taste, the best defence of each is to eat it.",
+        "fr": "Aucune table de Diwali n'est complète sans friandises, et deux foyers ne s'accordent jamais sur celles qui sont indispensables. Les énigmes ci-dessous décrivent quatre des prétendantes éternelles ; comme pour la plupart des questions de goût, la meilleure défense de chacune est d'y goûter."
+      },
+      "cards": [
+        {
+          "id": "c10",
+          "label": { "en": "Sweet riddle 1", "fr": "Énigme sucrée 1" },
+          "shortLabel": { "en": "Riddle 2", "fr": "Énigme 2" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "Dark, glossy and drowned in syrup, these dumplings of reduced milk are the sweet that most reliably divides a room into those who can eat one and those who cannot stop at three.",
+            "fr": "Sombres, brillants et noyés de sirop, ces beignets de lait réduit sont la friandise qui divise le plus sûrement une pièce entre ceux qui peuvent en manger une et ceux qui ne s'arrêtent pas à trois. Lesquels ?"
+          },
+          "answer": { "en": "Gulab jamun", "fr": "Gulab jamun" },
+          "accept": ["\\bgulaa?b\\b", "\\bgulaa?b ?jam(u|oo|o|a|i)ns?\\b"],
+          "fuzzy": ["gulab"],
+          "nudge": [],
+          "hint": {
+            "en": "Its name starts with G, and \"gulab\" evokes roses.",
+            "fr": "Son nom commence par G, et « gulab » évoque les roses."
+          },
+          "funFact": {
+            "en": "Indian sweets are a big part of Diwali: sharing them is as much a gesture of goodwill as a treat.",
+            "fr": "Les friandises indiennes sont très importantes à Diwali : les partager est autant un geste de bonne volonté qu'une gourmandise."
+          },
+          "source": "canva",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c11",
+          "label": { "en": "Sweet riddle 2", "fr": "Énigme sucrée 2" },
+          "shortLabel": { "en": "Riddle 3", "fr": "Énigme 3" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "A swirl that looks improvised but is anything but: batter piped into hot oil in concentric coils, then dunked in sugar syrup, so crisp-yet-sticky that eating it neatly is a lost cause. In colloquial speech its tangled shape is a byword for anything convoluted. What is it?",
+            "fr": "Une volute qui semble improvisée mais qui ne l'est pas du tout : de la pâte versée dans l'huile chaude en spirales concentriques, puis plongée dans du sirop de sucre, si croustillante et collante qu'il est vain d'espérer la manger proprement. Dans le langage familier, sa forme enchevêtrée évoque tout ce qui est compliqué. Qu'est-ce que c'est ?"
+          },
+          "answer": { "en": "Jalebi", "fr": "Jalebi" },
+          "accept": ["\\b(j[ae]l[ae]b(i|ee|y)s?|jilebis?|jilapis?|zalabiy?as?)\\b"],
+          "fuzzy": ["jalebi"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with J.", "fr": "Son nom commence par J." },
+          "funFact": {
+            "en": "Jalebi is made by frying a spiral of batter and putting it in sweet syrup.",
+            "fr": "La jalebi se fait en faisant frire une spirale de pâte puis en la plongeant dans du sirop sucré."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c12",
+          "label": { "en": "Sweet riddle 3", "fr": "Énigme sucrée 3" },
+          "shortLabel": { "en": "Riddle 4", "fr": "Énigme 4" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "Where my syrupy cousins are steeped, I am bound: gram flour, ghee and sugar pressed into a sphere by warm hands. Distributing me is the customary way of announcing good news. What am I?",
+            "fr": "Là où mes cousines au sirop sont imprégnées, moi je suis liée : farine de pois chiche, ghee et sucre pressés en sphère par des mains chaudes. Me distribuer est la manière habituelle d'annoncer une bonne nouvelle. Qui suis-je ?"
+          },
+          "answer": { "en": "Ladoo", "fr": "Ladoo" },
+          "accept": ["\\bla+d{1,2}(oo|u)s?\\b"],
+          "fuzzy": ["ladoo", "laddu"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with L.", "fr": "Son nom commence par L." },
+          "funFact": {
+            "en": "Ladoos are often shared with family and friends when there is something to celebrate.",
+            "fr": "Les ladoos sont souvent partagés en famille et entre amis quand il y a quelque chose à fêter."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        },
+        {
+          "id": "c13",
+          "label": { "en": "Sweet riddle 4", "fr": "Énigme sucrée 4" },
+          "shortLabel": { "en": "Riddle 5", "fr": "Énigme 5" },
+          "kind": "riddle",
+          "prompt": {
+            "en": "Refined where other fudge-like sweets are rustic: cashew paste and sugar, rolled thin, cut into diamonds, and sometimes finished with edible silver leaf. Name this sweet.",
+            "fr": "Raffinée là où d'autres friandises de type fudge sont rustiques : pâte de noix de cajou et sucre, étalés finement, coupés en losanges et parfois finis avec une feuille d'argent comestible. Nommez cette friandise."
+          },
+          "answer": { "en": "Kaju katli (barfi)", "fr": "Kaju katli (barfi)" },
+          "accept": ["\\bkaju ?kat+li\\b", "\\bkatli\\b", "\\b(barfi|burfi|barfee)\\b"],
+          "fuzzy": ["barfi", "katli", "kaju"],
+          "nudge": [],
+          "hint": { "en": "Its name starts with K, and kaju means cashew.", "fr": "Son nom commence par K, et kaju veut dire noix de cajou." },
+          "funFact": {
+            "en": "Barfi is a family of sweets; kaju katli is one of the most famous, made with cashew nuts.",
+            "fr": "Le barfi est une famille de friandises ; le kaju katli est l'une des plus célèbres, faite avec des noix de cajou."
+          },
+          "source": "draft",
+          "enabled": true,
+          "needsConfirmation": false
+        }
+      ]
+    }
+  ],
+  "supportLinks": [
+    {
+      "label": {
+        "en": "National Geographic: Diwali, the Hindu festival of lights and sweets (photos)",
+        "fr": "National Geographic : Diwali, la fête hindoue des lumières et des douceurs (photos)"
+      },
+      "url": "https://www.nationalgeographic.com/culture/article/diwali-the-hindu-festival-of-lights-and-sweets-in-pictures",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "National Geographic: Diwali history and customs",
+        "fr": "National Geographic : histoire et coutumes de Diwali"
+      },
+      "url": "https://www.nationalgeographic.com/history/article/diwali-history-customs-indian-festival-of-lights",
+      "kind": "article",
+      "teacherOnly": false
+    },
+    {
+      "label": {
+        "en": "Diwali Treasure Hunt: printable card template (Google Docs)",
+        "fr": "Chasse au trésor de Diwali : modèle de cartes imprimables (Google Docs)"
+      },
+      "url": "https://docs.google.com/document/d/1C1pDFvwYcXjHj2X5c1k_KvMXd8p2DdDYfByKB5gTS-o/edit",
+      "kind": "doc",
+      "teacherOnly": true
+    }
+  ],
+  "pending": [
+    "Versión C2: mismos 4 checkpoints, code words (SPARK, LOTUS, GLOW, MANGO) y soluciones que la versión A2; textos densos, inferencia, ironía y registro. Las tarjetas c4, c5 y c8 son de opción múltiple (opciones solo en inglés).",
+    "Las respuestas en español no puntúan: se muestra un aviso para escribir en EN/FR."
+  ]
+}

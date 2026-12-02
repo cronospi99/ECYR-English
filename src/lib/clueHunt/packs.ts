@@ -21,7 +21,8 @@ const EXTRAS: Record<string, PackExtras> = {
     },
   },
 };
-export const extrasOf = (slug: string): PackExtras => EXTRAS[slug] ?? { art: '/modules/diwali/img' };
+// Level versions (diwali-a1, diwali-c2…) share the extras of their base story.
+export const extrasOf = (slug: string): PackExtras => EXTRAS[slug] ?? EXTRAS[slug.replace(/-(a1|a2|b1|b2|c1|c2)$/, '')] ?? { art: '/modules/diwali/img' };
 
 export const packSlugs = (): string[] => Object.keys(loaders).map((k) => k.replace(/^.*\//, '').replace(/\.json$/, '')).sort();
 const cache = new Map<string, Promise<HuntPack | null>>();
