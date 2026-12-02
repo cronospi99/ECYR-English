@@ -119,11 +119,13 @@ async function main() {
     const m0 = await page.evaluate(() => window.__ft3d.memory());
     await page.evaluate(() => window.__ft3d.time(30, 991));
     const m1 = await page.evaluate(() => window.__ft3d.memory());
-    const bake = await page.evaluate(() => window.__ft3dBake(5));
+    const bakes = {};
+    for (const sc of ['park', 'station', 'festival', 'beach']) bakes[sc] = await page.evaluate((sc) => window.__ft3dBake(5, 2900, 1450, sc), sc);
     const m2 = await page.evaluate(() => window.__ft3d.memory());
-    report.leak = { m0, m1, m2, bake };
+    report.leak = { m0, m1, m2, bakes };
     ok(m1.geometries <= m0.geometries + 2 && m1.textures <= m0.textures + 2, `sin fugas al generar sprites (geo ${m0.geometries}→${m1.geometries}, tex ${m0.textures}→${m1.textures})`);
-    ok(m2.geometries <= m1.geometries + 2 && m2.textures <= m1.textures + 8, `sin fugas al hornear el parque (geo ${m1.geometries}→${m2.geometries}, tex ${m1.textures}→${m2.textures}; ${bake.ms} ms, ${bake.tiles} teselas, ${bake.triangles} triángulos)`);
+    ok(m2.geometries <= m1.geometries + 2 && m2.textures <= m1.textures + 2, `sin fugas al hornear las 4 escenas (geo ${m1.geometries}→${m2.geometries}, tex ${m1.textures}→${m2.textures})`);
+    for (const [sc, b] of Object.entries(bakes)) ok(!!b && b.tiles > 0, `horneado ${sc}: ${b?.ms} ms, ${b?.tiles} teselas, ${b?.calls} draw calls, ${b?.triangles} triángulos`);
     report.galleryAfter = await page.evaluate(() => window.__ft3d.stats());
     await ctx.close();
   }
@@ -151,6 +153,10 @@ async function main() {
     ok(await tapPerson(page, wrongId), `toque sobre la persona ${wrongId}`);
     await page.waitForTimeout(300);
     ok(/^\s*No\b/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'toque incorrecto → mensaje "No…"');
+    ok(await page.locator(`[data-cid="${wrongId}"][data-mark="wrong"] .ft-shake`).count() === 1, 'fallo: la persona se sacude y queda marcada');
+    const heights = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-cid] img')].map((i) => i.naturalHeight))].sort());
+    report.spriteHeights = heights;
+    ok(heights.length >= 2 && heights.includes(264), `sprites a resolución según la franja (altos ${heights.join(', ')} px)`);
     // zoom (botón) y arrastre
     const tf0 = await page.evaluate(() => document.querySelector('[data-testid="ft-viewport"] > div').style.transform);
     await page.getByRole('button', { name: 'Zoom in' }).click();
@@ -169,6 +175,8 @@ async function main() {
     ok(await tapPerson(page, 0), 'toque sobre el objetivo');
     await page.waitForTimeout(300);
     ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'toque correcto → "Found!"');
+    ok(await page.locator('[data-cid="0"][data-mark="right"] .ft-jump').count() === 1 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1 && await page.locator('[data-cid="0"] .ft-spark').count() > 0, 'acierto: anillo en el suelo, salto y chispas');
+    ok(await page.getByTestId('ft-hud').isVisible(), 'barra de ronda visible');
     // salir: navegación SPA fuera del juego → el renderer se libera
     const aliveBefore = await page.evaluate(() => window.__ft3d.stats().alive);
     await page.getByRole('link', { name: /Games/ }).first().click();
@@ -176,6 +184,24 @@ async function main() {
     const after = await page.evaluate(() => window.__ft3d.stats());
     report.afterExit = after;
     ok(aliveBefore && !after.alive && after.textures === 0 && after.materials === 0, `renderer liberado al salir (alive ${aliveBefore}→${after.alive}, texturas ${after.textures}, materiales ${after.materials})`);
+    await ctx.close();
+  }
+
+  // ── 2b. estación, festival y playa: fondo 3D horneado y multitud jugable ──
+  for (const [label, sc] of [['Station', 'station'], ['Festival', 'festival'], ['Beach', 'beach']]) {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?seed=99&level=A2`);
+    await page.getByTestId('mode-who').click();
+    await page.getByRole('button', { name: '30', exact: true }).click();
+    await page.getByRole('button', { name: new RegExp(label) }).click();
+    await page.getByTestId('ft-start').click();
+    await waitCrowd(page);
+    const info = await page.evaluate(() => window.__ft3dScene);
+    report[sc] = info;
+    ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 30, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 30 personas con sprite`);
+    ok(await tapPerson(page, 0), `${sc}: toque sobre el objetivo`);
+    await page.waitForTimeout(300);
+    ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), `${sc}: encontrado`);
     await ctx.close();
   }
 

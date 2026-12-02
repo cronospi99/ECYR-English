@@ -13,6 +13,13 @@ export function disposeTextures(): void {
   cache.forEach((t) => t.dispose());
   cache.clear();
 }
+/** Libera las texturas propias de los escenarios (tras hornear un fondo ya no se necesitan). */
+const SCENE_TEX = /^(g:|n:(grass|gravel|bark|leaf|tile|tactile|ballast|sand|water)$|a:radial$)/;
+export function disposeSceneTextures(): number {
+  let n = 0;
+  cache.forEach((t, k) => { if (SCENE_TEX.test(k)) { t.dispose(); cache.delete(k); n++; } });
+  return n;
+}
 export function textureCount(): number { return cache.size; }
 /** Bytes aproximados de GPU (RGBA8 + mipmaps) de las texturas cacheadas. */
 export function textureBytes(): number {
@@ -262,13 +269,27 @@ export function patternMap(pattern: Pattern, color: ClothColor, inkOverride?: st
 // ───────────────────────── pelo, piel, decals ─────────────────────────
 
 /** Mapa normal de mechones (los mechones siguen la coordenada v). */
-export function hairNormal(): THREE.Texture {
+export type HairTex = 'straight' | 'wavy' | 'curly';
+/** Mechones: liso (hebras paralelas), ondulado (hebras en S) o rizado (espirales cortas). */
+export function hairNormal(kind: HairTex = 'straight'): THREE.Texture {
+  if (kind === 'curly') {
+    return heightToNormal('n:hair:curly', 128, (u, v) => {
+      const w = u * 10 + 0.3 * Math.sin(v * Math.PI * 2 * 10);
+      const coil = Math.abs(Math.sin(Math.PI * w)) * (0.6 + 0.4 * Math.abs(Math.sin(Math.PI * (v * 10 + 0.5 * Math.floor(w)))));
+      return coil * 0.75 + fbm(u, v, 16, 64, 2) * 0.25;
+    }, 5.0);
+  }
+  if (kind === 'wavy') {
+    return heightToNormal('n:hair:wavy', 128, (u, v) => {
+      const s = fbm(u + 0.06 * Math.sin(v * Math.PI * 2 * 3), v * 0.06, 32, 61, 3);
+      return s * 0.7 + 0.3 * Math.sin(Math.PI * 2 * (v * 3 + u * 0.5)) * 0.5 + fbm(u, v, 8, 62, 2) * 0.1;
+    }, 4.5);
+  }
   return heightToNormal('n:hair', 128, (u, v) => {
     const s = fbm(u, v * 0.06, 32, 61, 3);
     return s * 0.85 + fbm(u, v, 8, 62, 2) * 0.15;
   }, 4.5);
 }
-/** Variación de brillo por mechón (color multiplicativo). */
 export function hairDetail(): THREE.Texture {
   return grayTex('d:hair', 128, (u, v) => 0.78 + fbm(u, v * 0.05, 32, 63, 3) * 0.35, true);
 }
@@ -368,5 +389,102 @@ function colorField(key: string, size: number, f: (u: number, v: number) => [num
     img.data[i + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
+  return finish(key, c, true);
+}
+
+// ───────────────────────── estación, festival, playa ─────────────────────────
+
+/** Baldosa de andén (hormigón pulido 1×1 con junta y manchas suaves). */
+export function tileMap(): THREE.Texture {
+  return colorField('g:tile', 256, (u, v) => {
+    const fu = (u * 4) % 1, fv = (v * 4) % 1;
+    const joint = Math.min(fu, 1 - fu, fv, 1 - fv) < 0.02 ? 0.88 : 1;
+    const cell = hash2(Math.floor(u * 4), Math.floor(v * 4), 101);
+    const n = fbm(u, v, 8, 102, 4);
+    const k = (0.8 + (cell - 0.5) * 0.06 + (n - 0.5) * 0.14) * joint;
+    return [0.74 * k, 0.73 * k, 0.70 * k];
+  });
+}
+export function tileNormal(): THREE.Texture {
+  return heightToNormal('n:tile', 128, (u, v) => {
+    const fu = (u * 4) % 1, fv = (v * 4) % 1;
+    return (Math.min(fu, 1 - fu, fv, 1 - fv) < 0.025 ? 0 : 1) * 0.6 + fbm(u, v, 16, 103, 2) * 0.15;
+  }, 2.0);
+}
+/** Banda táctil de borde de andén: amarilla con botones en retícula. */
+export function tactileMap(): THREE.Texture {
+  return colorField('g:tactile', 128, (u, v) => {
+    const fu = (u * 8) % 1 - 0.5, fv = (v * 8) % 1 - 0.5;
+    const dome = Math.max(0, 1 - Math.hypot(fu, fv) * 3.2);
+    const k = 0.9 + dome * 0.12 + (fbm(u, v, 8, 105, 2) - 0.5) * 0.08;
+    return [0.93 * k, 0.74 * k, 0.16 * k];
+  });
+}
+export function tactileNormal(): THREE.Texture {
+  return heightToNormal('n:tactile', 128, (u, v) => {
+    const fu = (u * 8) % 1 - 0.5, fv = (v * 8) % 1 - 0.5;
+    return Math.sqrt(Math.max(0, 1 - (Math.hypot(fu, fv) * 3.2) ** 2));
+  }, 4.0);
+}
+/** Balasto de la vía (piedra partida oscura). */
+export function ballastMap(): THREE.Texture {
+  return colorField('g:ballast', 256, (u, v) => {
+    const c = hash2(Math.floor(u * 90), Math.floor(v * 90), 107);
+    const n = fbm(u, v, 32, 108, 3);
+    const k = 0.55 + c * 0.25 + (n - 0.5) * 0.2;
+    return [0.52 * k, 0.48 * k, 0.44 * k];
+  });
+}
+export function ballastNormal(): THREE.Texture {
+  return heightToNormal('n:ballast', 128, (u, v) => {
+    const fu = (u * 45) % 1 - 0.5, fv = (v * 45) % 1 - 0.5;
+    return Math.max(0, 1 - Math.hypot(fu, fv) * 1.9) * (0.6 + 0.4 * hash2(Math.floor(u * 45), Math.floor(v * 45), 109));
+  }, 4.0);
+}
+/** Arena seca con granos y manchas. */
+export function sandMap(): THREE.Texture {
+  return colorField('g:sand', 256, (u, v) => {
+    const n = fbm(u, v, 8, 111, 4);
+    const g = hash2(Math.floor(u * 256), Math.floor(v * 256), 112);
+    const k = 0.9 + (n - 0.5) * 0.16 + (g - 0.5) * 0.08;
+    return [0.93 * k, 0.83 * k, 0.64 * k];
+  });
+}
+/** Ondas de viento en la arena. */
+export function sandNormal(): THREE.Texture {
+  return heightToNormal('n:sand', 128, (u, v) => {
+    const w = v * 10 + fbm(u, v, 4, 113, 2) * 1.6;
+    return (0.5 + 0.5 * Math.sin(w * Math.PI * 2)) * 0.7 + fbm(u, v, 32, 114, 2) * 0.3;
+  }, 2.2);
+}
+/** Olas: normal de agua (dos trenes de ondas + ruido). */
+export function waterNormal(): THREE.Texture {
+  return heightToNormal('n:water', 256, (u, v) => {
+    const a = Math.sin((v * 6 + fbm(u, v, 4, 115, 2) * 1.5) * Math.PI * 2);
+    const b = Math.sin((u * 3 + v * 9) * Math.PI * 2 + fbm(u, v, 8, 116, 2) * 3);
+    return a * 0.45 + b * 0.25 + fbm(u, v, 16, 117, 3) * 0.3;
+  }, 3.0);
+}
+/** Tablones de madera (paseo, escenario), vetas a lo largo de v. */
+export function plankMap(tint: [number, number, number] = [0.64, 0.47, 0.32]): THREE.Texture {
+  return colorField(`g:plank:${tint.join(',')}`, 256, (u, v) => {
+    const row = Math.floor(u * 6);
+    const fu = (u * 6) % 1;
+    const gap = fu < 0.04 ? 0.55 : 1;
+    const off = hash2(row, 0, 121);
+    const g = fbm(u * 6, v * 0.5 + off, 8, 122, 3);
+    const grain = 0.5 + 0.5 * Math.sin((u * 60 + g * 3) * Math.PI);
+    const k = (0.78 + grain * 0.12 + (off - 0.5) * 0.18) * gap;
+    return [tint[0] * k, tint[1] * k, tint[2] * k];
+  });
+}
+/** Lona a rayas (toldos, sombrillas, toallas): bandas a lo largo de u. */
+export function stripeMap(a: string, b: string, n = 8): THREE.Texture {
+  const key = `g:stripe:${a}:${b}:${n}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const c = canvas(128, 16);
+  const ctx = c.getContext('2d') as CanvasRenderingContext2D;
+  for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? b : a; ctx.fillRect((i * 128) / n, 0, 128 / n + 1, 16); }
   return finish(key, c, true);
 }

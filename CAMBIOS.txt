@@ -2193,3 +2193,10 @@ Contenido C2 ×3
 - Nuevo Medical Bingo (A1–C2): de partes del cuerpo y síntomas hasta términos clínicos; tema propio (verde azulado, cruz roja), portada nueva e ilustraciones de salud en los niveles bajos.
 - Modo por equipos (Where Is It? y Find Them!): si se recarga la pantalla del profe, la partida se recupera (equipos, puntos, ronda y tiempo) y los móviles siguen conectados. Aviso claro en la pantalla y en el móvil si el servidor en vivo no está configurado.
 - Probado: typecheck, build, tests de Clue Hunt (5387 ok), Bingo (1492 ok), Where Is It? y Find Them!, y pruebas en navegador sin errores.
+
+== Find Them!: gráficos 3D de alta calidad (personas y escenarios) ==
+- Las personas ahora se generan en 3D (three.js) con materiales PBR: piel con relieve, telas con textura (punto, mezclilla, algodón, estampados), pelo largo, rizado y ondulado de verdad, barba, gafas, sombreros, mochilas, relojes y tatuajes. Brazos y manos con volumen, poses naturales y diferencias de edad (niños, adultos, mayores). Guiado por la skill abierta threejs-aaa-graphics-builder (licencia MIT).
+- Los cuatro escenarios (parque, estación, festival y playa) son ahora 3D con luz de atardecer o de día, sombras, cielo y niebla de profundidad: noria y escenario en el festival, mar, palmeras, sombrillas y torre de socorrista en la playa, andenes y trenes en la estación.
+- Animación al acertar (anillo y salto) y al fallar (sacudida), y nueva barra de ronda (ronda, tiempo, puntos y racha).
+- Rendimiento: un solo contexto WebGL que pinta cada persona una vez y la reutiliza como imagen; versión ligera automática en el móvil; si el dispositivo no tiene WebGL se usa el dibujo anterior. Se mantienen zoom, toque y modo por equipos.
+- Probado: typecheck, build, test de Find Them! (12711 ok) y prueba 3D en navegador (47 ok, 0 errores de consola, sin fugas de memoria WebGL).

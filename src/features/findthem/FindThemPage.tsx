@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock, Eye, EyeOff, Flame, Volume2, X } from 'lucide-react';
+import { Check, Clock, Eye, EyeOff, Flame, Star, Volume2, X } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { cn } from '@/lib/cn';
@@ -15,6 +15,7 @@ import { layoutCrowd } from './layout';
 import { SCENES, type SceneId } from './Scenes';
 import { acquire, canRender3D, release, requestSprite, warmup } from './gfx/engine';
 import { bakeScene } from './gfx/scenes3d';
+import { crowdSpriteRes } from './gfx/hooks';
 
 type Mode = 'who' | 'describe' | 'guess';
 const ROUNDS = 5;
@@ -185,7 +186,8 @@ function RoundView({ mode, round, index, stats, onDone, onExit }: {
   useEffect(() => {
     // modo "describe": precalienta sprites y fondo mientras el buscador mira hacia otro lado
     if (mode !== 'describe' || !canRender3D()) return;
-    world.items.forEach((p) => { requestSprite(p.traits).catch(() => {}); });
+    const res = crowdSpriteRes(world);
+    world.items.forEach((p, i) => { requestSprite(p.traits, res[i]).catch(() => {}); });
     void bakeScene(scene, world.w, world.h, seed);
   }, [mode, world, scene, seed]);
 
@@ -219,13 +221,29 @@ function RoundView({ mode, round, index, stats, onDone, onExit }: {
     setMsg({ ok: false, text: mismatch(puzzle, tr) });
   };
 
+  const score = stats.score + (over?.points ?? 0);
+  const streak = stats.streak + (over?.found ? 1 : 0);
+  const chip = 'inline-flex h-9 items-center gap-1.5 rounded-xl bg-white/10 px-2.5 text-[15px] font-black tabular-nums ring-1 ring-white/15';
   const rest = (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-[#10204a] px-4 py-2 text-[14px] font-black text-white">
-      <span>{t('Round', 'Ronda')} {index + 1}/{ROUNDS}</span>
-      <span className="inline-flex items-center gap-1" data-testid="ft-time"><Clock size={14} />{fmt(elapsed)}</span>
-      <span data-testid="ft-score">{t('Score', 'Puntos')}: {stats.score + (over?.points ?? 0)}</span>
-      <span className="inline-flex items-center gap-1"><Flame size={14} />{t('Streak', 'Racha')}: {stats.streak + (over?.found ? 1 : 0)}</span>
-      <button type="button" onClick={onExit} className="ml-auto rounded-xl bg-white/15 px-3 py-1">{t('Quit', 'Salir')}</button>
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-gradient-to-r from-[#10204a] via-[#152a5e] to-[#1d3a7c] p-2 pl-3 text-white shadow-[0_4px_0_#0a1532]" data-testid="ft-hud">
+      <style>{'@keyframes ft-pop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}.ft-pop{animation:ft-pop .5s ease-out}@keyframes ft-cur{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.7)}50%{box-shadow:0 0 0 4px rgba(255,210,63,0)}}.ft-cur{animation:ft-cur 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.ft-pop,.ft-cur{animation:none}}'}</style>
+      <div className="mr-1 flex items-center gap-2" aria-label={`${t('Round', 'Ronda')} ${index + 1}/${ROUNDS}`}>
+        <span className="text-[12px] font-black uppercase tracking-wider text-white/70">{t('Round', 'Ronda')} <span className="text-white">{index + 1}</span>/{ROUNDS}</span>
+        <span className="flex gap-1" aria-hidden>
+          {Array.from({ length: ROUNDS }, (_, i) => (
+            <span key={i} className={cn('h-2.5 w-2.5 rounded-full', i < index || (i === index && over?.found) ? 'bg-[#ffd23f]' : i === index ? 'ft-cur bg-white' : 'bg-white/25')} />
+          ))}
+        </span>
+      </div>
+      <span className={chip} title={t('Time', 'Tiempo')}><Clock size={15} className="text-sky-300" /><span data-testid="ft-time">{fmt(elapsed)}</span></span>
+      <span key={over ? 'done' : 'play'} className={cn(chip, over?.found && 'ft-pop')} title={t('Score', 'Puntos')}>
+        <Star size={15} className="fill-[#ffd23f] text-[#ffd23f]" /><span className="sr-only">{t('Score', 'Puntos')}:</span><span data-testid="ft-score">{score}</span>
+        {over?.found && <span className="rounded-md bg-[#ffd23f] px-1.5 text-[12px] text-[#10204a]">+{over.points}</span>}
+      </span>
+      <span className={cn(chip, streak > 0 && 'bg-orange-400/20 ring-orange-300/40')} title={t('Streak', 'Racha')}>
+        <Flame size={15} className={streak > 0 ? 'fill-orange-400 text-orange-300' : 'text-white/50'} /><span className="sr-only">{t('Streak', 'Racha')}:</span>{streak}
+      </span>
+      <button type="button" onClick={onExit} className="ml-auto h-9 rounded-xl bg-white/12 px-3 text-[14px] font-black ring-1 ring-white/20 hover:bg-white/20">{t('Quit', 'Salir')}</button>
     </div>
   );
 

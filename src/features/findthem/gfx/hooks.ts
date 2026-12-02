@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Traits } from '../traits';
 import type { SceneId } from '../sceneList';
-import { acquire, canRender3D, peekSprite, release, requestSprite, type SpriteRes } from './engine';
+import { acquire, canRender3D, peekSprite, release, requestSprite, spriteResFor, type SpriteRes } from './engine';
+import type { World } from '../layout';
 import { bakeScene, has3DScene, peekScene, type BakedScene } from './scenes3d';
 
 /** Sprite de una persona: `url` cuando está listo, `svg` si hay que usar el fallback SVG. */
@@ -25,25 +26,31 @@ export function useSprite(t: Traits, res: SpriteRes = 'std'): { url?: string; sv
   return { url, svg };
 }
 
+/** Resolución de sprite por persona de la multitud (según su franja de profundidad). */
+export function crowdSpriteRes(world: World): SpriteRes[] {
+  return world.items.map((p) => spriteResFor(p.h));
+}
+
 export interface CrowdSprites { urls: (string | undefined)[]; done: number; total: number; ready: boolean; svg: boolean }
 
 /** Sprites de toda una multitud (con progreso para el indicador de carga). */
-export function useCrowdSprites(list: Traits[]): CrowdSprites {
+export function useCrowdSprites(list: Traits[], res?: SpriteRes[]): CrowdSprites {
   const can = useMemo(() => canRender3D(), []);
-  const initial = useMemo(() => (can ? list.map((t) => peekSprite(t)) : []), [list, can]);
+  const resOf = (i: number): SpriteRes => res?.[i] ?? 'std';
+  const initial = useMemo(() => (can ? list.map((t, i) => peekSprite(t, res?.[i] ?? 'std')) : []), [list, res, can]);
   const [urls, setUrls] = useState<(string | undefined)[]>(initial);
   const [svg, setSvg] = useState(!can);
   useEffect(() => {
     if (!can) return;
     acquire();
     let live = true;
-    const cur = list.map((t) => peekSprite(t));
+    const cur = list.map((t, i) => peekSprite(t, resOf(i)));
     setUrls(cur);
     let pend = cur.filter((u) => !u).length;
     if (pend) {
       list.forEach((t, i) => {
         if (cur[i]) return;
-        requestSprite(t).then((u) => {
+        requestSprite(t, resOf(i)).then((u) => {
           if (!live) return;
           cur[i] = u;
           pend--;
@@ -53,7 +60,7 @@ export function useCrowdSprites(list: Traits[]): CrowdSprites {
       });
     }
     return () => { live = false; release(); };
-  }, [list, can]);
+  }, [list, res, can]);
   const done = urls.filter(Boolean).length;
   return { urls, done, total: list.length, ready: svg || done === list.length, svg };
 }

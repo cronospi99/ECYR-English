@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import type { BottomColor, ClothColor, HairColor, Pattern, Skin } from '../traits';
 import { ACCENT, BOTTOM_ALBEDO, CLOTH_ALBEDO, HAIR_ALBEDO, mixHex, SKIN_ALBEDO } from './palette';
 import {
-  fabricDetail, fabricNormal, hairDetail, hairNormal, patternMap, stubbleAlpha, tattooMap, type Fabric,
+  fabricDetail, fabricNormal, hairDetail, hairNormal, patternMap, stubbleAlpha, tattooMap, type Fabric, type HairTex,
 } from './textures';
 
 const mats = new Map<string, THREE.Material>();
@@ -103,13 +103,14 @@ export function clothMat(sp: ClothSpec): THREE.MeshPhysicalMaterial {
 /** Dirección de la luz principal en espacio de vista (la fija el motor por cámara). */
 export const hairLight = { value: new THREE.Vector3(-0.4, 0.6, 0.7).normalize() };
 
-export function hairMat(c: HairColor, kind: 'hair' | 'beard' = 'hair'): THREE.MeshPhysicalMaterial {
-  return get(`${kind}:${c}`, () => {
-    const base = HAIR_ALBEDO[c];
+export function hairMat(c: HairColor, kind: 'hair' | 'beard' = 'hair', tex: HairTex = 'straight'): THREE.MeshPhysicalMaterial {
+  return get(`${kind}:${c}:${tex}`, () => {
+    // la barba gris/blanca se oscurece un poco para no fundirse con la piel clara
+    const base = kind === 'beard' && (c === 'grey' || c === 'white') ? mixHex(HAIR_ALBEDO[c], '#2c2a28', c === 'grey' ? 0.3 : 0.12) : HAIR_ALBEDO[c];
     const light = c === 'white' || c === 'grey' || c === 'blond';
     const m = new THREE.MeshPhysicalMaterial({
       color: base, roughness: kind === 'beard' ? 0.75 : 0.5, metalness: 0,
-      map: hairDetail(), normalMap: hairNormal(), normalScale: v2(kind === 'beard' ? 0.6 : 0.9),
+      map: hairDetail(), normalMap: hairNormal(tex), normalScale: v2(kind === 'beard' ? 0.6 : tex === 'curly' ? 1.4 : 0.9),
       sheen: 0.5, sheenRoughness: 0.4, sheenColor: new THREE.Color(mixHex(base, '#ffffff', 0.4)),
       envMapIntensity: 0.7, side: THREE.DoubleSide,
     });

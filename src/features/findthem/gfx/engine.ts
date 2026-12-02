@@ -17,11 +17,23 @@ import { clothMat, disposeMaterials, hairLight, materialCount } from './material
 import { buildPerson, disposeSharedGeometry, traitsSignature } from './person';
 import { disposeTextures, textureBytes, textureCount } from './textures';
 
-export type SpriteRes = 'std' | 'hi';
+export type SpriteRes = 'sm' | 'std' | 'hi';
 export const SPRITE_SIZE: Record<SpriteRes, { w: number; h: number }> = {
+  sm: { w: 112, h: 264 },
   std: { w: 170, h: 400 },
   hi: { w: 272, h: 640 },
 };
+
+/**
+ * Resolución de sprite según el tamaño máximo en pantalla: alto en mundo × zoom máximo × DPR,
+ * con hasta un 18 % de reescalado. En móvil se limita a 'std' (memoria y tiempo).
+ */
+export function spriteResFor(worldH: number, maxZoom = 1.6): SpriteRes {
+  const dpr = typeof window !== 'undefined' ? Math.min(2, window.devicePixelRatio || 1) : 1;
+  const need = worldH * maxZoom * dpr * 0.85;
+  const r: SpriteRes = need <= SPRITE_SIZE.sm.h ? 'sm' : need <= SPRITE_SIZE.std.h ? 'std' : 'hi';
+  return isMobile() && r === 'hi' ? 'std' : r;
+}
 /** Encuadre del sprite en unidades de mundo (= viewBox 100×236 del SVG). */
 const FRAME_W = 1.0, FRAME_H = 2.36, PITCH = (7 * Math.PI) / 180, YAW = 0.2;
 
@@ -186,7 +198,7 @@ function composeSprite(src: HTMLCanvasElement, sx: number, sw: number, sh: numbe
   s.fillRect(0, 0, w, h);
   g.globalCompositeOperation = 'destination-over';
   g.globalAlpha = 0.5;
-  const o = w > 200 ? 1.6 : 1.2;
+  const o = w > 200 ? 1.6 : w > 140 ? 1.2 : 0.9;
   for (let k = 0; k < 8; k++) {
     const a = (k / 8) * Math.PI * 2;
     g.drawImage(sil, Math.cos(a) * o, Math.sin(a) * o);
