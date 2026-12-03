@@ -112,7 +112,7 @@ export function hairMat(c: HairColor, kind: 'hair' | 'beard' = 'hair', tex: Hair
       color: base, roughness: kind === 'beard' ? 0.75 : 0.5, metalness: 0,
       map: hairDetail(), normalMap: hairNormal(tex), normalScale: v2(kind === 'beard' ? 0.6 : tex === 'curly' ? 1.4 : 0.9),
       sheen: 0.5, sheenRoughness: 0.4, sheenColor: new THREE.Color(mixHex(base, '#ffffff', 0.4)),
-      envMapIntensity: 0.7, side: THREE.DoubleSide,
+      envMapIntensity: 0.7, side: THREE.DoubleSide, vertexColors: kind === 'hair',
     });
     const spec = new THREE.Color(mixHex(base, '#fff4e0', light ? 0.35 : 0.6));
     const strength = kind === 'beard' ? 0.0 : light ? 0.32 : 0.55;

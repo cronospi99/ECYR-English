@@ -152,6 +152,28 @@ async function main() {
     const dMax = Math.max(...anat.map((a) => a.meshes - a.meshesNoHands));
     report.anatomy = { meshesAvg: Math.round((anat.reduce((a, b) => a + b.meshes, 0) / anat.length) * 10) / 10, meshesMax: Math.max(...anat.map((a) => a.meshes)), extraForHands: dMax };
     ok(anat.every((a) => a.fingers === 10) && dMax <= 6, `manos con dedos: 10 dedos por persona, +${dMax} draw calls por pase (mallas ${report.anatomy.meshesAvg} de media, máx ${report.anatomy.meshesMax})`);
+    // fase 5 — peinados: coste en draw calls frente a calvo (misma persona) y 3 subvariantes estables por estilo
+    const hair = await page.evaluate(() => {
+      const X = window.__ft3d;
+      const STY = ['bald', 'short', 'long', 'ponytail', 'bun', 'curly', 'wavy', 'straight', 'spiky', 'receding'];
+      const out = {};
+      for (const k of [0, 1, 2]) {
+        const b = X.uniform(700 + k);
+        const bald = X.anatomy(X.normalize({ ...b, gender: 'male', age: 'adult', hat: 'none', hairStyle: 'bald' })).meshes;
+        for (const s of STY) {
+          const t = X.normalize({ ...b, gender: ['long', 'ponytail', 'bun', 'wavy', 'straight'].includes(s) ? 'female' : 'male', age: 'adult', hat: 'none', hairStyle: s, hairColor: s === 'bald' ? null : 'brown' });
+          const a = X.anatomy(t);
+          const vars = new Set();
+          for (const c of ['red', 'blue', 'green', 'yellow', 'purple', 'pink', 'orange', 'black', 'white']) vars.add(X.anatomy({ ...t, accessoryColor: c }).hairVariant);
+          out[s] = { extra: Math.max(out[s]?.extra ?? -9, a.meshes - bald), vars: Math.max(out[s]?.vars ?? 0, vars.size), kept: t.hairStyle === s };
+        }
+      }
+      return out;
+    });
+    report.hair = hair;
+    const hx = Math.max(...Object.values(hair).map((h) => h.extra));
+    ok(Object.values(hair).every((h) => h.kept) && hx <= 4, `peinados 3D: los 10 estilos, +${hx} draw calls por pase como máximo frente a calvo (límite +4)`);
+    ok(Object.entries(hair).every(([s, h]) => s === 'bald' || h.vars >= 2), `peinados: subvariantes estables por persona (${Object.entries(hair).filter(([s]) => s !== 'bald').map(([s, h]) => `${s} ${h.vars}`).join(', ')})`);
     // celebración 3D: hoja de fotogramas en el mismo renderer, sin fugas ni contextos nuevos
     const gl0 = await page.evaluate(() => window.__glCtx);
     const mc0 = await page.evaluate(() => window.__ft3d.memory());
@@ -272,6 +294,59 @@ async function main() {
     ok(!!report.park.scene && report.park.scene.tiles > 0, `fondo 3D del parque horneado (${JSON.stringify(report.park.scene)})`);
     const timer0 = await page.getByTestId('ft-time').textContent();
     ok(/0:0[0-2]/.test(timer0 || ''), `el reloj arranca al estar lista la multitud (${timer0})`);
+    // ── fase 5: anclaje al suelo (escala continua, sombra de contacto por persona, hierba en los pies) ──
+    await page.waitForFunction(() => { const s = document.querySelector('[data-testid="ft-shadows"]'); return s && s.complete && s.naturalWidth > 0; }, null, { timeout: 60000 });
+    const ground = await page.evaluate(() => {
+      const num = (v) => parseFloat(v);
+      const ppl = [...document.querySelectorAll('[data-cid]')].map((e) => ({ id: e.dataset.cid, x: num(e.style.left), y: num(e.style.top), w: num(e.style.width), h: num(e.style.height), walker: e.dataset.walk !== undefined, on: e.dataset.on }));
+      const sh = document.querySelector('[data-testid="ft-shadows"]');
+      const k = sh.naturalWidth / num(sh.style.width);
+      const c = document.createElement('canvas'); c.width = sh.naturalWidth; c.height = sh.naturalHeight;
+      const g = c.getContext('2d'); g.drawImage(sh, 0, 0);
+      const st = ppl.filter((p) => !p.walker);
+      const dark = st.filter((p) => { const d = g.getImageData(Math.round((p.x + p.w / 2) * k) - 1, Math.round((p.y + p.h) * k) - 2, 3, 3).data; let a = 0; for (let i = 3; i < d.length; i += 4) a = Math.max(a, d[i]); return a > 40; }).length;
+      const by = [...ppl].sort((a, b) => a.y + a.h - (b.y + b.h));
+      let bad = 0;
+      for (let i = 1; i < by.length; i++) if (by[i].y + by[i].h > by[i - 1].y + by[i - 1].h + 0.5 && by[i].h < by[i - 1].h - 0.5) bad++;
+      const img = document.querySelector('[data-cid] img');
+      return { n: ppl.length, statics: st.length, dark, casters: Number(sh.dataset.casters), drawn: Number(sh.dataset.n), ms: Number(sh.dataset.ms), bad, distinct: new Set(ppl.map((p) => p.h.toFixed(1))).size, hMin: Math.min(...ppl.map((p) => p.h)), hMax: Math.max(...ppl.map((p) => p.h)), feet: document.querySelectorAll('[data-feet="grass"]').length, grade: img?.style.filter, walkers: ppl.filter((p) => p.walker).map((p) => p.id), walkersOn: ppl.filter((p) => p.walker && p.on).length };
+    });
+    report.ground = ground;
+    ok(ground.drawn === ground.casters && ground.dark === ground.statics, `sombra de contacto bajo cada persona quieta: ${ground.dark}/${ground.statics} (capa de sombras: ${ground.drawn} siluetas proyectadas, ${ground.ms} ms)`);
+    ok(ground.bad === 0 && ground.distinct > 20, `escala continua y monótona con la profundidad: ${ground.distinct} altos distintos (${ground.hMin.toFixed(0)}–${ground.hMax.toFixed(0)} px), 0 inversiones`);
+    ok(ground.feet > 10, `hierba delante de los pies en el parque (${ground.feet} personas)`);
+    ok(ground.walkers.length >= 0.25 * ground.n && ground.walkers.length <= 0.4 * ground.n && !ground.walkers.includes('0') && ground.walkersOn === 0, `caminantes: ${ground.walkers.length}/${ground.n} (${Math.round((100 * ground.walkers.length) / ground.n)} %), nunca el objetivo ni gente anclada`);
+    // caminata: fotogramas que cambian, desplazamiento a la velocidad de la zancada y en la dirección en que miran
+    const glW0 = await page.evaluate(() => window.__glCtx);
+    const mW0 = await page.evaluate(() => window.__ft3d.memory());
+    await page.waitForFunction(() => document.querySelectorAll('[data-walk="1"]').length >= 3, null, { timeout: 300000 });
+    // (las hojas se preparan en segundo plano; se mide la velocidad cuando ya no compiten por la CPU)
+    await page.waitForFunction(() => window.__ft3d.stats().walkQueue === 0 && document.querySelectorAll('[data-walk="0"]').length === 0, null, { timeout: 400000 }).catch(() => {});
+    const walkSample = () => page.evaluate(() => ({ t: performance.now(), w: [...document.querySelectorAll('[data-walk="1"]')].map((e) => ({ id: e.dataset.cid, m: e.dataset.mode, f: e.dataset.frame, x: Number(e.dataset.wx), v: Number(e.dataset.speed), flip: /scaleX\(-1\)/.test(e.querySelector('[data-walk-sheet]')?.style.transform || '') })) }));
+    let coherent = 0, wrongDir = 0, frames = 0, moving = 0;
+    for (let rep = 0; rep < 6 && coherent < 3; rep++) {
+      const a = await walkSample();
+      await page.waitForTimeout(500);
+      const b = await walkSample();
+      const dt = (b.t - a.t) / 1000;
+      for (const p of a.w) {
+        const q = b.w.find((o) => o.id === p.id);
+        if (!q || p.m !== 'walk' || q.m !== 'walk') continue;
+        moving++;
+        const dx = q.x - p.x;
+        if (q.f !== p.f) frames++;
+        if (Math.abs(dx) > 0.5 && (dx < 0) !== q.flip) wrongDir++;
+        const r = Math.abs(dx) / (p.v * dt);
+        if (r > 0.6 && r < 1.4) coherent++;
+      }
+    }
+    report.walk = { coherent, wrongDir, frames, moving };
+    ok(moving > 0 && frames > 0 && coherent >= 1 && wrongDir === 0, `caminata: ${moving} muestras andando, ${frames} con fotograma nuevo, ${coherent} a la velocidad de su zancada (±40 %), ${wrongDir} mirando al revés`);
+    const wst = await page.evaluate(() => window.__ft3d.stats());
+    const mW1 = await page.evaluate(() => window.__ft3d.memory());
+    const glW1 = await page.evaluate(() => window.__glCtx);
+    report.walkSheets = { n: wst.walks, mb: wst.walkMB, blobKB: wst.walkBlobKB, msAvg: wst.walkMsAvg, last: wst.lastWalk };
+    ok(wst.walks >= ground.walkers.length && glW1 === glW0 && mW1.geometries <= mW0.geometries + 3 && mW1.textures <= mW0.textures + 2, `hojas de caminata: ${wst.walks} (${wst.walkMsAvg} ms de media cada una, ${wst.walkMB} MB decodificadas, ${wst.walkBlobKB} KB comprimidas), sin contextos nuevos (${glW0}→${glW1}) ni fugas (geo ${mW0.geometries}→${mW1.geometries}, tex ${mW0.textures}→${mW1.textures})`);
     // toque erróneo
     const wrongId = await page.evaluate(() => [...document.querySelectorAll('[data-cid]')].map((e) => Number(e.getAttribute('data-cid'))).find((i) => i !== 0));
     ok(await tapPerson(page, wrongId), `toque sobre la persona ${wrongId}`);
@@ -337,6 +412,23 @@ async function main() {
     report[sc] = info;
     ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 30, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 30 personas con sprite`);
     if (sc === 'festival') ok(info.bloom && info.bloom.ms >= 0, `festival: bloom real en el fondo (${JSON.stringify(info.bloom)})`);
+    await page.waitForFunction(() => document.querySelector('[data-testid="ft-shadows"]')?.complete, null, { timeout: 60000 }).catch(() => {});
+    const g5 = await page.evaluate(() => {
+      const img = document.querySelector('[data-cid] img');
+      const grade = img?.style.filter || 'none';
+      const c = document.createElement('canvas'); c.width = c.height = 4;
+      const x = c.getContext('2d'); x.filter = grade; x.fillStyle = '#d0312d'; x.fillRect(0, 0, 4, 4);
+      const [r, g, b] = x.getImageData(1, 1, 1, 1).data;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      let h = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      return { grade, rgb: [r, g, b], hue: Math.round(h), sat: Math.round((d / mx) * 100) / 100, feet: [...new Set([...document.querySelectorAll('[data-feet]')].map((e) => e.dataset.feet))], shadows: Number(document.querySelector('[data-testid="ft-shadows"]')?.dataset.n || 0), walkers: document.querySelectorAll('[data-walk]').length };
+    });
+    report[`${sc}Ground`] = g5;
+    ok((g5.hue <= 12 || g5.hue >= 348) && g5.sat >= 0.65 && g5.shadows > 0, `${sc}: gradación de color sin cambiar la lectura de la ropa (rojo → hue ${g5.hue}°, sat ${g5.sat}; ${g5.grade}) y ${g5.shadows} sombras`);
+    if (sc === 'beach') ok(g5.feet.includes('sand'), 'playa: pies hundidos en la arena');
+    if (reduce) ok(g5.walkers === 0, 'station con prefers-reduced-motion: nadie camina');
+    else ok(g5.walkers > 0, `${sc}: ${g5.walkers} caminantes`);
     if (!reduce) await page.waitForFunction(() => window.__ft3d.stats().celebrations > 0, null, { timeout: 60000 }).catch(() => {});
     ok(await tapPerson(page, 0), `${sc}: toque sobre el objetivo`);
     await page.waitForTimeout(150);
