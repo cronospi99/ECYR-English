@@ -20,6 +20,9 @@ import { CHAR_H } from '../layout';
 import { mulberry32 } from '../traits';
 import type { SceneId } from '../sceneList';
 import { acquire, release, withEngine } from './engine';
+import { buildDecor, type DecorKind } from './decor';
+import { buildAnchor } from './props';
+import type { AnchorType } from '../anchors';
 import {
   disposeSceneTextures, ballastMap, ballastNormal, barkNormal, fbm, grassMap, grassNormal, gravelMap, gravelNormal, leafNormal, plankMap, radialAlpha,
   sandMap, sandNormal, stripeMap, tactileMap, tactileNormal, tileMap, tileNormal, waterNormal, woodMap,
@@ -34,7 +37,7 @@ export interface BakedScene { bg: string; fg: string | null; fgTop: number; ms: 
 const baked = new Map<string, Promise<BakedScene | null>>();
 const done = new Map<string, BakedScene>();
 /** Última medición de horneado (QA). */
-export let lastBake: { scene: SceneId; ms: number; tiles: number; calls: number; triangles: number; w: number; h: number; bloom: BloomStats | null } | null = null;
+export let lastBake: { scene: SceneId; ms: number; tiles: number; calls: number; triangles: number; w: number; h: number; bloom: BloomStats | null; decor?: { kinds: number; copies: number; meshes: number; calls: number } } | null = null;
 /** Bloom real del horneado (solo fondo): resolución del pase, ms y umbral. */
 export interface BloomStats { w: number; h: number; ms: number; threshold: number; strength: number }
 
@@ -120,7 +123,8 @@ class Bag {
   mats: THREE.Material[] = [];
   g<T extends THREE.BufferGeometry>(x: T): T { this.geos.push(x); return x; }
   m<T extends THREE.Material>(x: T): T { this.mats.push(x); return x; }
-  dispose() { this.geos.forEach((g) => g.dispose()); this.mats.forEach((m) => m.dispose()); }
+  fns: (() => void)[] = [];
+  dispose() { this.geos.forEach((g) => g.dispose()); this.mats.forEach((m) => m.dispose()); this.fns.forEach((f) => f()); }
 }
 
 /** Colorea vértices (oclusión falsa: más oscuro abajo, variación de tono). */
@@ -525,6 +529,19 @@ function buildPark(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean): 
   fg.add(fgMesh);
   scene.add(fg);
 
+  // atrezo del fondo (y < 0,4, detrás de la banda lejana): bicis, carrito de helados, bebederos, jardineras,
+  // señales, columpios; papeleras solo aquí al fondo (tipo ancla)
+  {
+    const G = (xf: number, yf: number) => rig.ground(xf, yf);
+    addDecor(scene, bag, [
+      ['swings', G(0.2, 0.3), 1.2, 0.1], ['ice_cream_cart', G(0.62, 0.355), 1.1, -0.3], ['bike_rack', G(0.36, 0.36), 1.1, 0.2],
+      ['bike_rack', G(0.86, 0.358), 1.1, -0.2], ['planter', G(0.45, 0.38), 1.2], ['planter', G(0.56, 0.38), 1.2], ['planter', G(0.08, 0.372), 1.2, 0.3],
+      ['planter', G(0.94, 0.372), 1.2, -0.3], ['drinking_fountain', G(0.27, 0.375), 1.2], ['drinking_fountain', G(0.74, 0.37), 1.2],
+      ['signpost', G(0.455, 0.33), 1.1, 0.3], ['signpost', G(0.13, 0.345), 1.1, -0.2], ['ice_cream_cart', G(0.04, 0.33), 1.1, 0.4],
+      ['anchor:bin', G(0.31, 0.378), 1.0], ['anchor:bin', G(0.69, 0.376), 1.0], ['anchor:bin', G(0.98, 0.37), 1.0], ['swings', G(0.8, 0.29), 1.2, -0.15],
+    ], lite);
+  }
+
   return { scene, sky: PARK_SKY };
 }
 
@@ -546,6 +563,70 @@ function inst(geo: THREE.BufferGeometry, mat: THREE.Material, ms: THREE.Matrix4[
   m.castShadow = shadow;
   m.receiveShadow = true;
   return m;
+}
+/**
+ * Atrezo decorativo instanciado: cada modelo (decor.ts, o un ancla solo para el fondo lejano) se construye una
+ * vez y cada una de sus mallas se convierte en una InstancedMesh con todas las copias (draw calls = mallas del
+ * modelo, no copias). En móvil se coloca una de cada dos copias.
+ */
+type DecorItem = [kind: DecorKind | `anchor:${AnchorType}`, p: THREE.Vector3, s?: number, ry?: number];
+let decorStats = { kinds: 0, copies: 0, meshes: 0, calls: 0 };
+const isPlain = (m: THREE.Material): m is THREE.MeshStandardMaterial => {
+  const x = m as THREE.MeshStandardMaterial;
+  return !!x.isMeshStandardMaterial && !x.map && !x.transparent && !(x.emissiveIntensity > 0 && x.emissive.getHex() !== 0);
+};
+function addDecor(scene: THREE.Scene, bag: Bag, items: DecorItem[], lite: boolean) {
+  const by = new Map<string, DecorItem[]>();
+  items.forEach((it, i) => { if (lite && i % 2) return; const l = by.get(it[0]) ?? []; l.push(it); by.set(it[0], l); });
+  // las piezas lisas (sin textura, opacas, sin emisión) de TODO el atrezo se funden en una sola malla con color
+  // de vértice (1 draw call); el resto (lonas, rótulos, cristal, luces) va instanciado por malla del modelo
+  const plain: { geo: THREE.BufferGeometry; rough: number; metal: number }[] = [];
+  const col = new THREE.Color();
+  for (const [kind, list] of by) {
+    const model = kind.startsWith('anchor:') ? buildAnchor(kind.slice(7) as AnchorType) : buildDecor(kind as DecorKind);
+    bag.fns.push(() => model.dispose());
+    model.root.updateMatrixWorld(true);
+    const place = list.map(([, p, sc = 1, ry = 0]) => M4(p, sc, ry));
+    model.root.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const mat = m.material as THREE.Material;
+      decorStats.meshes++;
+      if (isPlain(mat)) {
+        col.copy(mat.color);
+        for (const P of place) {
+          const g = (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone());
+          for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+          g.applyMatrix4(P.clone().multiply(m.matrixWorld));
+          const n = g.getAttribute('position').count;
+          const c = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) c.set([col.r, col.g, col.b], i * 3);
+          g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+          plain.push({ geo: g, rough: mat.roughness, metal: mat.metalness });
+        }
+        return;
+      }
+      const im = inst(m.geometry, mat, place.map((P) => P.clone().multiply(m.matrixWorld)), undefined, m.castShadow);
+      im.receiveShadow = true;
+      scene.add(im);
+      decorStats.calls++;
+    });
+    decorStats.kinds++;
+    decorStats.copies += list.length;
+  }
+  if (plain.length) {
+    // dos cubos de material: mate y metálico
+    for (const metal of [false, true]) {
+      const parts = plain.filter((x) => (x.metal > 0.45) === metal).map((x) => x.geo);
+      if (!parts.length) continue;
+      const g = bag.g(mergeGeometries(parts) as THREE.BufferGeometry);
+      const mesh = new THREE.Mesh(g, std(bag, { vertexColors: true, roughness: metal ? 0.4 : 0.65, metalness: metal ? 0.6 : 0.05 }));
+      mesh.castShadow = mesh.receiveShadow = true;
+      scene.add(mesh);
+      decorStats.calls++;
+    }
+    plain.forEach((x) => x.geo.dispose());
+  }
 }
 /** Curva colgante entre dos puntos (cables, banderines, guirnaldas). */
 function catenary(a: THREE.Vector3, b: THREE.Vector3, sag: number, n: number): THREE.Vector3[] {
@@ -824,6 +905,19 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
     towers.push(b);
   }
   scene.add(new THREE.Mesh(bag.g(merged(towers)), std(bag, { color: '#a7b6c3', roughness: 0.8 })));
+  // atrezo en el andén lejano (la mitad derecha, donde no tapa el tren): máquinas expendedoras, panel de salidas,
+  // carritos de equipaje, extintores, señales de andén, jardineras y papeleras (tipo ancla, solo al fondo)
+  {
+    const X = (xf: number) => rig.ground(xf, 0.3).x;
+    const P = (xf: number, dz: number) => V(X(xf), 0, zF - dz);
+    addDecor(scene, bag, [
+      ['vending', P(0.58, 3.2), 1.1], ['vending', P(0.97, 3.2), 1.1], ['departures', P(0.7, 3.6), 1.2], ['departures', P(0.3, 7.2), 1.2],
+      ['luggage_cart', P(0.64, 2.6), 1.1, 0.3], ['luggage_cart', P(0.9, 2.8), 1.1, -0.4], ['extinguisher', P(0.53, 4.2), 1.1], ['extinguisher', P(0.83, 4.2), 1.1],
+      ['platform_sign', P(0.76, 1.6), 1.1], ['platform_sign', P(1.02, 1.6), 1.1], ['planter', P(0.6, 5.0), 1.2], ['planter', P(0.88, 5.0), 1.2],
+      ['anchor:bin', P(0.67, 3.0), 1.0], ['anchor:bin', P(0.94, 3.0), 1.0],
+    ], lite);
+  }
+
   return { scene, sky, post: { sat: 0.82, mul: 0.92, add: 14 } };
 }
 
@@ -1001,6 +1095,18 @@ function buildFestival(rig: Rig, W: number, seed: number, bag: Bag, lite: boolea
   farTrees(rig, W, rng, bag, 0.16, [0.24, 0.26, 0.2], scene, lite ? 90 : 55);
   // matas de hierba en las bandas
   addTufts(scene, rig, W, rng, bag, lite, [0.3, 0.38, 0.17]);
+  // atrezo del recinto (detrás de la banda lejana): food trucks, contenedores de reciclaje, pacas de heno,
+  // baños portátiles, arco de entrada, globos y torres de luz
+  {
+    const G = (xf: number, yf: number) => rig.ground(xf, yf);
+    addDecor(scene, bag, [
+      ['food_truck', G(0.07, 0.36), 1.0, 0.25], ['food_truck', G(0.93, 0.355), 1.0, -0.3], ['recycling', G(0.3, 0.378), 1.1], ['recycling', G(0.7, 0.378), 1.1],
+      ['hay', G(0.4, 0.372), 1.1, 0.2], ['hay', G(0.6, 0.374), 1.1, -0.3], ['hay', G(0.18, 0.375), 1.1, 0.5], ['toilets', G(0.995, 0.31), 1.0, -0.4],
+      ['arch', G(0.24, 0.31), 1.2, 0.15], ['balloons', G(0.36, 0.36), 1.1], ['balloons', G(0.64, 0.362), 1.1], ['balloons', G(0.82, 0.37), 1.1],
+      ['light_tower', G(0.33, 0.3), 1.0], ['light_tower', G(0.67, 0.3), 1.0], ['recycling', G(0.88, 0.38), 1.1],
+    ], lite);
+  }
+
   return { scene, sky, post: { sat: 0.85, mul: 0.93, add: 10 }, bloom: hot ? { strength: 0.75, radius: 0.35, threshold: 0.6 } : undefined };
 }
 
@@ -1275,6 +1381,18 @@ function buildBeach(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean):
     }
     scene.add(new THREE.Mesh(bag.g(merged(clouds)), std(bag, { color: '#ffffff', emissive: '#f4f8ff', emissiveIntensity: 0.6, roughness: 1, fog: false })));
   }
+  // atrezo de playa (detrás de la banda lejana y en la orilla): duchas, torre de socorrista, red de vóley,
+  // tablas de surf, castillos de arena, neveras con toalla y kayaks en la orilla
+  {
+    const G = (xf: number, yf: number) => rig.ground(xf, yf);
+    addDecor(scene, bag, [
+      ['shower', G(0.22, 0.385), 1.1], ['shower', G(0.68, 0.386), 1.1], ['lifeguard', G(0.16, 0.31), 1.1, 0.2], ['volley_net', G(0.45, 0.345), 1.0, 0.05],
+      ['surfboards', G(0.3, 0.37), 1.1, 0.2], ['surfboards', G(0.78, 0.372), 1.1, -0.2], ['sandcastle', G(0.38, 0.388), 1.1], ['sandcastle', G(0.6, 0.39), 1.1, 0.5],
+      ['sandcastle', G(0.92, 0.388), 1.1], ['cooler', G(0.12, 0.378), 1.1, 0.2], ['cooler', G(0.53, 0.38), 1.1, -0.4], ['cooler', G(0.86, 0.376), 1.1],
+      ['kayak', G(0.58, 0.332), 1.0, 0.25], ['kayak', G(0.7, 0.333), 1.0, -0.2],
+    ], lite);
+  }
+
   return { scene, sky, post: { sat: 0.8, mul: 0.9, add: 18 } };
 }
 
@@ -1351,6 +1469,7 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
     const fgg = fgc.getContext('2d') as CanvasRenderingContext2D;
 
     const res = withEngine((r, canvas) => {
+      decorStats = { kinds: 0, copies: 0, meshes: 0, calls: 0 };
       const { scene, sky, post, bloom } = build(rig, w, seed, bag, isLite());
       const pm = new THREE.PMREMGenerator(r);
       const envScene = new THREE.Scene();
@@ -1435,7 +1554,7 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
     const bgBlob = await new Promise<Blob | null>((ok) => out.toBlob(ok, 'image/jpeg', 0.88));
     const fgBlob = await new Promise<Blob | null>((ok) => fgc.toBlob(ok, 'image/webp', 0.9));
     if (!bgBlob) return null;
-    lastBake = { scene: sceneId, ms: Math.round(performance.now() - t0), ...stats, w: W, h: H, bloom: glow?.stats ?? null };
+    lastBake = { scene: sceneId, ms: Math.round(performance.now() - t0), ...stats, w: W, h: H, bloom: glow?.stats ?? null, decor: { ...decorStats } };
     if (typeof window !== 'undefined') (window as unknown as { __ft3dScene?: unknown }).__ft3dScene = lastBake;
     return {
       bg: URL.createObjectURL(bgBlob), fg: fgBlob ? URL.createObjectURL(fgBlob) : null, fgTop: fgTopF,

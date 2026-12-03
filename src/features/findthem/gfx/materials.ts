@@ -154,8 +154,8 @@ export function stubbleMat(c: HairColor): THREE.MeshStandardMaterial {
 export function eyeWhiteMat(): THREE.MeshPhysicalMaterial {
   return get('eye-white', () => new THREE.MeshPhysicalMaterial({ color: '#f7f5f0', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08 }));
 }
-export function irisMat(): THREE.MeshPhysicalMaterial {
-  return get('iris', () => new THREE.MeshPhysicalMaterial({ color: '#2a1a12', roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }));
+export function irisMat(color = '#2a1a12'): THREE.MeshPhysicalMaterial {
+  return get(color === '#2a1a12' ? 'iris' : `iris:${color}`, () => new THREE.MeshPhysicalMaterial({ color, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }));
 }
 export function glintMat(): THREE.MeshBasicMaterial {
   return get('glint', () => new THREE.MeshBasicMaterial({ color: '#ffffff' }));

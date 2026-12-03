@@ -17,6 +17,7 @@ import {
 } from './unit9';
 import GuessWho from './GuessWho';
 import { layoutCrowd } from './layout';
+import { anchorsOf } from './anchors';
 import { SCENES, type SceneId } from './Scenes';
 import { acquire, canRender3D, release, requestSprite, warmup } from './gfx/engine';
 import { bakeScene } from './gfx/scenes3d';
@@ -365,7 +366,7 @@ function RoundView({ mode, round, index, stats, rounds, warmups, onWarm, onDone,
       {mode === 'describe' && !over && (
         <div className="rounded-2xl bg-white p-3 text-[15px] font-bold shadow-sm ring-1 ring-black/10">{t('Finder: listen to your partner and tap the person!', 'Buscador: escucha a tu compañero/a y toca a la persona.')}</div>
       )}
-      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} />
+      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} anchors={p9 ? anchorsOf(scene) : undefined} />
       <div aria-live="polite" className="min-h-[44px]" data-testid="ft-msg">
         {msg && (
           <div className={cn('flex items-center gap-2 rounded-2xl px-4 py-2 text-[16px] font-black', msg.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900')}>

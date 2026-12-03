@@ -4,7 +4,8 @@
  *
  * - `x` es la fracción del ANCHO del mundo (0–1) del centro del ancla; `y` la fracción del ALTO del mundo de su
  *   línea de suelo (siempre dentro de la franja 1 o 2 de `BAND_Y` en layout.ts).
- * - `width/height` están en unidades del mundo a escala 1 (se multiplican por `BAND_SCALE[band]`).
+ * - `width/height` están en unidades del mundo a escala 1 (se multiplican por `BAND_SCALE[band]`). Las alturas
+ *   garantizan ≥ 48 px en la vista por defecto (zoom ≈ 0,42–0,48) también en la franja media (escala 0,8).
  * - `slots[i].dx` es el desplazamiento horizontal (unidades a escala 1) del centro de la persona respecto al centro
  *   del ancla; `facing` hacia dónde mira (1 = derecha, -1 = izquierda).
  */
@@ -33,18 +34,18 @@ const sideSlots = (w: number) => (f: 1 | -1): AnchorSlot[] => [{ dx: -(w / 2 + 4
 const frontSlots = (f: 1 | -1): AnchorSlot[] => [{ dx: -34, facing: f }, { dx: 34, facing: f }];
 
 export const ANCHOR_KINDS: Record<AnchorType, AnchorKind> = {
-  bench: { type: 'bench', en: 'bench', es: 'banca', postures: ['sitting_on'], width: 190, height: 70, slotsFor: (f) => [{ dx: -38, facing: f }, { dx: 38, facing: f }] },
-  sun_lounger: { type: 'sun_lounger', en: 'sun lounger', es: 'silla de playa', postures: ['sitting_on'], width: 130, height: 50, slotsFor: (f) => [{ dx: 0, facing: f }] },
+  bench: { type: 'bench', en: 'bench', es: 'banca', postures: ['sitting_on'], width: 190, height: 128, slotsFor: (f) => [{ dx: -38, facing: f }, { dx: 38, facing: f }] },
+  sun_lounger: { type: 'sun_lounger', en: 'sun lounger', es: 'silla de playa', postures: ['sitting_on'], width: 130, height: 128, slotsFor: (f) => [{ dx: 0, facing: f }] },
   tree: { type: 'tree', en: 'tree', es: 'árbol', postures: ['standing_next_to'], width: 120, height: 260, slotsFor: sideSlots(120) },
   lamppost: { type: 'lamppost', en: 'lamppost', es: 'poste de luz', postures: ['standing_next_to'], width: 40, height: 240, slotsFor: sideSlots(40) },
-  bin: { type: 'bin', en: 'bin', es: 'bote de basura', postures: ['standing_next_to'], width: 50, height: 80, slotsFor: sideSlots(50) },
-  fountain: { type: 'fountain', en: 'fountain', es: 'fuente', postures: ['standing_next_to', 'standing_in_front_of'], width: 220, height: 130, slotsFor: (f) => [{ dx: -150, facing: f }, { dx: 150, facing: (-f) as 1 | -1 }] },
+  bin: { type: 'bin', en: 'bin', es: 'bote de basura', postures: ['standing_next_to'], width: 64, height: 128, slotsFor: sideSlots(64) },
+  fountain: { type: 'fountain', en: 'fountain', es: 'fuente', postures: ['standing_next_to', 'standing_in_front_of'], width: 220, height: 150, slotsFor: (f) => [{ dx: -150, facing: f }, { dx: 150, facing: (-f) as 1 | -1 }] },
   bus_stop: { type: 'bus_stop', en: 'bus stop', es: 'parada de autobús', postures: ['waiting_at'], width: 160, height: 230, slotsFor: (f) => [{ dx: -40, facing: f }, { dx: 40, facing: f }] },
   ticket_machine: { type: 'ticket_machine', en: 'ticket machine', es: 'máquina de boletos', postures: ['standing_in_front_of'], width: 70, height: 160, slotsFor: frontSlots },
   kiosk: { type: 'kiosk', en: 'kiosk', es: 'quiosco', postures: ['standing_next_to'], width: 150, height: 190, slotsFor: sideSlots(150) },
   stage: { type: 'stage', en: 'stage', es: 'escenario', postures: ['standing_in_front_of'], width: 420, height: 160, slotsFor: (f) => [{ dx: -70, facing: f }, { dx: 70, facing: f }] },
   flag: { type: 'flag', en: 'flag', es: 'bandera', postures: ['standing_next_to'], width: 40, height: 260, slotsFor: sideSlots(40) },
-  table: { type: 'table', en: 'table', es: 'mesa', postures: ['standing_in_front_of', 'standing_next_to'], width: 170, height: 90, slotsFor: (f) => [{ dx: -70, facing: f }, { dx: 70, facing: f }] },
+  table: { type: 'table', en: 'table', es: 'mesa', postures: ['standing_in_front_of', 'standing_next_to'], width: 170, height: 132, slotsFor: (f) => [{ dx: -70, facing: f }, { dx: 70, facing: f }] },
   beach_umbrella: { type: 'beach_umbrella', en: 'beach umbrella', es: 'sombrilla de playa', postures: ['standing_next_to'], width: 170, height: 230, slotsFor: sideSlots(60) },
   palm_tree: { type: 'palm_tree', en: 'palm tree', es: 'palmera', postures: ['standing_next_to'], width: 110, height: 280, slotsFor: sideSlots(60) },
 };

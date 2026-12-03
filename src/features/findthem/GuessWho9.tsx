@@ -7,6 +7,7 @@ import { speak } from '@/lib/speech';
 import { Character } from './Character';
 import { Glossary } from './Glossary';
 import { renderCharacterSVG } from './render';
+import { usePortrait } from './gfx/hooks';
 import type { Traits } from './traits';
 import { ES9, GOOD_LOOKING_REPLY, GUESS_QUESTIONS, answerText9, chips9, dealGuess9, questionText9, type Chip9, type Known } from './unit9';
 
@@ -51,7 +52,9 @@ export default function GuessWho9({ onExit }: { onExit: () => void }) {
   const score = Math.max(10, 100 - asked.length * 8 - wrong * 20);
   const restart = () => { setSeed((Math.random() * 1e9) | 0); setCrossed(new Set()); setAsked([]); setGuessing(false); setWrong(0); setWon(false); setTrap(false); setCloser(null); };
   const shown = chips.filter((c) => c.group === group);
-  const portrait = useMemo(() => (closer == null ? '' : renderCharacterSVG(cards[closer] as Traits, { id: 'portrait', portrait: true, fit: true, title: 'Close-up' })), [closer, cards]);
+  // retrato 3D (cabeza y hombros, iris de color) con el mismo motor; SVG si no hay WebGL
+  const p3d = usePortrait(closer == null ? null : (cards[closer] as Traits), 520);
+  const portrait = useMemo(() => (closer == null || !p3d.svg ? '' : renderCharacterSVG(cards[closer] as Traits, { id: 'portrait', portrait: true, fit: true, title: 'Close-up' })), [closer, cards, p3d.svg]);
 
   return (
     <div className="space-y-4" data-testid="gw-root">
@@ -89,7 +92,13 @@ export default function GuessWho9({ onExit }: { onExit: () => void }) {
           <div className="relative w-[min(360px,90vw)] rounded-2xl bg-white p-4 text-center" onClick={(e) => e.stopPropagation()}>
             <button type="button" aria-label="Close" onClick={() => setCloser(null)} className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-black/8"><X size={16} /></button>
             <h3 className="text-[17px] font-black text-[#10204a]">Look closer · {closer + 1}</h3>
-            <div className="mx-auto mt-2 h-[260px] w-[260px]" dangerouslySetInnerHTML={{ __html: portrait }} />
+            {p3d.svg ? (
+              <div className="mx-auto mt-2 h-[260px] w-[260px]" dangerouslySetInnerHTML={{ __html: portrait }} />
+            ) : (
+              <div className="mx-auto mt-2 grid h-[260px] w-[260px] place-items-center overflow-hidden rounded-xl bg-gradient-to-b from-sky-100 to-sky-50" data-portrait="3d">
+                {p3d.url ? <img src={p3d.url} alt="Close-up" draggable={false} className="h-full w-full" /> : <span className="text-[13px] font-bold opacity-60" role="status">…</span>}
+              </div>
+            )}
             <p className="mt-1 text-[13px] opacity-70">{t('Eyes are only clear here.', 'Los ojos solo se ven bien aquí.')}</p>
           </div>
         </div>

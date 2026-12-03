@@ -11,6 +11,7 @@ import { CrowdView } from './Crowd';
 import { makePuzzle, mismatch, type Puzzle } from './describe';
 import { PRESET_ID, makePuzzle9, mismatch9, type Puzzle9 } from './unit9';
 import { layoutCrowd, type World } from './layout';
+import { anchorsOf } from './anchors';
 import { SCENES } from './Scenes';
 import { DEFAULT_FT, FT_LEVELS, ftGame, type FtAns, type FtQ, type FtSet } from './team';
 
@@ -88,7 +89,7 @@ function HostCrowd({ pub, reveal }: { pub: Pub; reveal: boolean }) {
         <button type="button" aria-label="Escuchar" data-testid="ft-listen" onClick={() => say(q.text)} className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#2f7df0] text-white"><Volume2 size={26} /></button>
         <p className="text-[clamp(20px,2.6vw,34px)] leading-snug font-extrabold text-[#10204a]" data-testid="ft-host-desc">{q.text}</p>
       </div>
-      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={reveal ? 0 : (build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null} disabled onPick={() => {}} />
+      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={reveal ? 0 : (build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null} disabled onPick={() => {}} anchors={q.unit === PRESET_ID ? anchorsOf(q.scene) : undefined} />
       {reveal && <p className="text-[16px] font-bold text-[#10204a]/80" data-testid="ft-host-found">La persona correcta está resaltada.</p>}
     </div>
   );
@@ -112,7 +113,7 @@ export function FtPhone({ client, pub }: PhoneCtx<FtAns>) {
         <p className="min-w-0 flex-1 text-[15px] font-bold" data-testid="ft-phone-hint">{showText || !running ? q.text : '🔊 Listen to the teacher and find the person.'}</p>
         {running && <button type="button" aria-label={showText ? 'Hide text' : 'Show text'} data-testid="ft-toggle-text" onClick={() => setShowText((v) => !v)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/8">{showText ? <EyeOff size={18} /> : <Eye size={18} />}</button>}
       </div>
-      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={running ? ((build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null) : 0} disabled={!running || sent} onPick={(id) => setPick(id)} />
+      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={running ? ((build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null) : chosen === 0 ? null : 0} disabled={!running || sent} onPick={(id) => setPick(id)} anchors={q.unit === PRESET_ID ? anchorsOf(q.scene) : undefined} celebrate={!running} />
       {running && !sent && (
         <button type="button" data-testid="ft-confirm" disabled={pick == null} onClick={() => pick != null && client.submit({ id: pick })} className="h-14 rounded-2xl bg-[#2fd27a] text-[19px] font-black text-[#062a15] shadow-[0_4px_0_#16924d] disabled:opacity-40">
           {pick == null ? 'Tap a person' : 'That is them! Send'}
