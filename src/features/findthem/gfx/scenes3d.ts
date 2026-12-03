@@ -14,6 +14,8 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { CHAR_H } from '../layout';
 import { mulberry32 } from '../traits';
 import type { SceneId } from '../sceneList';
@@ -32,12 +34,18 @@ export interface BakedScene { bg: string; fg: string | null; fgTop: number; ms: 
 const baked = new Map<string, Promise<BakedScene | null>>();
 const done = new Map<string, BakedScene>();
 /** Última medición de horneado (QA). */
-export let lastBake: { scene: SceneId; ms: number; tiles: number; calls: number; triangles: number; w: number; h: number } | null = null;
+export let lastBake: { scene: SceneId; ms: number; tiles: number; calls: number; triangles: number; w: number; h: number; bloom: BloomStats | null } | null = null;
+/** Bloom real del horneado (solo fondo): resolución del pase, ms y umbral. */
+export interface BloomStats { w: number; h: number; ms: number; threshold: number; strength: number }
 
 if (typeof window !== 'undefined') {
   const w = window as unknown as { __ft3dBake?: unknown };
   // QA: hornea sin caché (para medir tiempo y fugas)
-  w.__ft3dBake = (seed: number, W = 2900, H = 1450, scene: SceneId = 'park') => doBake(scene, W, H, seed).then((r) => { if (r) { URL.revokeObjectURL(r.bg); if (r.fg) URL.revokeObjectURL(r.fg); } return r && { ms: r.ms, tiles: r.tiles, calls: r.calls, triangles: r.triangles }; });
+  // (keep = true devuelve las URLs de las imágenes para capturas; quien llama las revoca)
+  w.__ft3dBake = (seed: number, W = 2900, H = 1450, scene: SceneId = 'park', keep = false) => doBake(scene, W, H, seed).then((r) => {
+    if (r && !keep) { URL.revokeObjectURL(r.bg); if (r.fg) URL.revokeObjectURL(r.fg); }
+    return r && { ms: r.ms, tiles: r.tiles, calls: r.calls, triangles: r.triangles, bloom: lastBake?.bloom ?? null, ...(keep ? { bg: r.bg, fg: r.fg, fgTop: r.fgTop } : {}) };
+  });
 }
 
 export function has3DScene(scene: SceneId): boolean {
@@ -255,7 +263,9 @@ function skyDome(bag: Bag, o: SkyOpts = PARK_SKY): THREE.Mesh {
 
 // ───────────────────────── composición del parque ─────────────────────────
 
-interface Built { scene: THREE.Scene; sky: SkyOpts; post?: { sat: number; mul: number; add: number } }
+/** `bloom`: bloom real (umbral sobre HDR) solo para el fondo horneado; nunca toca los sprites de personas. */
+interface BloomOpts { strength: number; radius: number; threshold: number }
+interface Built { scene: THREE.Scene; sky: SkyOpts; post?: { sat: number; mul: number; add: number }; bloom?: BloomOpts }
 type Builder = (rig: Rig, W: number, seed: number, bag: Bag, lite: boolean) => Built;
 
 /** Sol direccional con sombra que cubre las tres bandas (mapa más pequeño en la versión ligera). */
@@ -524,6 +534,9 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const M4 = (p: THREE.Vector3, s: THREE.Vector3 | number = 1, ry = 0, rx = 0, rz = 0) =>
   new THREE.Matrix4().compose(p, new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), typeof s === 'number' ? V(s, s, s) : s);
 
+/** Capa de las fuentes de luz que alimentan el bloom (el resto de la escena no brilla). */
+const BLOOM_LAYER = 2;
+const lit = <T extends THREE.Object3D>(o: T): T => { o.layers.enable(BLOOM_LAYER); return o; };
 /** Malla instanciada a partir de matrices (y colores opcionales). */
 function inst(geo: THREE.BufferGeometry, mat: THREE.Material, ms: THREE.Matrix4[], cols?: THREE.Color[], shadow = true): THREE.InstancedMesh {
   const m = new THREE.InstancedMesh(geo, mat, Math.max(1, ms.length));
@@ -631,7 +644,7 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
   const wireG = bag.g(new THREE.BoxGeometry(SPAN, 0.05, 0.05));
   for (const zt of [zT1, zT2]) { const wm = new THREE.Mesh(wireG, steel); wm.position.set(0, RAIL_Y + 6.7, zt); scene.add(wm); }
 
-  // tren en la vía lejana: coches instanciados (caja, franja de ventanas, banda de color, puertas)
+  // tren en la vía lejana: 3 coches que llegan hasta el centro (la otra mitad deja ver el andén y la marquesina)
   {
     const L = 22, Hh = 3.5, D = 2.9;
     const body = bag.g(new RoundedBoxGeometry(L, Hh, D, 3, 0.45));
@@ -641,22 +654,36 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
     const door = bag.g(new THREE.BoxGeometry(1.3, 2.3, D + 0.07));
     const bm: THREE.Matrix4[] = [], wm: THREE.Matrix4[] = [], sm: THREE.Matrix4[] = [], km: THREE.Matrix4[] = [], dm: THREE.Matrix4[] = [];
     const y0 = RAIL_Y + 0.75;
-    const off = (rng() - 0.5) * 10;
-    for (let i = -4; i <= 4; i++) {
-      const x = off + i * (L + 0.7);
+    const nose = rig.ground(0.42 + rng() * 0.06, 0.3).x;
+    for (let i = 0; i < 4; i++) {
+      const x = nose - L / 2 - i * (L + 0.7);
       bm.push(M4(V(x, y0 + Hh / 2 + 0.25, zT2)));
-      wm.push(M4(V(x, y0 + Hh * 0.66, zT2)));
+      wm.push(M4(V(x - (i === 0 ? 0.8 : 0), y0 + Hh * 0.66, zT2), i === 0 ? V((L - 2.8) / (L - 1.2), 1, 1) : 1));
       sm.push(M4(V(x, y0 + Hh * 0.3, zT2)));
       km.push(M4(V(x, y0, zT2)));
       for (const dx of [-L * 0.3, L * 0.3]) dm.push(M4(V(x + dx, y0 + 1.5, zT2)));
     }
+    const glass = bag.m(new THREE.MeshPhysicalMaterial({ color: '#1d2a33', roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, emissive: '#2e3f4a', emissiveIntensity: 0.25, envMapIntensity: 1.3 }));
     scene.add(
       inst(body, std(bag, { color: '#dfe3e6', metalness: 0.35, roughness: 0.35, envMapIntensity: 0.9 }), bm),
-      inst(band, bag.m(new THREE.MeshPhysicalMaterial({ color: '#1d2a33', roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, emissive: '#2e3f4a', emissiveIntensity: 0.25, envMapIntensity: 1.3 })), wm, undefined, false),
+      inst(band, glass, wm, undefined, false),
       inst(stripe, std(bag, { color: '#3f6d96', roughness: 0.4 }), sm, undefined, false),
       inst(skirt, std(bag, { color: '#33383c', roughness: 0.7 }), km),
       inst(door, std(bag, { color: '#a9b1b7', metalness: 0.3, roughness: 0.4 }), dm, undefined, false),
     );
+    // cabina: frontal amarillo, parabrisas y faros
+    const cab = new THREE.Group();
+    cab.position.set(nose, y0, zT2);
+    const yel = new THREE.Mesh(bag.g(new RoundedBoxGeometry(0.5, 2.2, D - 0.1, 2, 0.2)), std(bag, { color: '#f2c230', roughness: 0.45 }));
+    yel.position.set(-0.05, 1.35, 0);
+    const ws = new THREE.Mesh(bag.g(new THREE.BoxGeometry(0.3, 1.0, D - 0.5)), glass);
+    ws.position.set(0.02, Hh * 0.68, 0);
+    const lampG = bag.g(new THREE.CircleGeometry(0.16, 12));
+    lampG.rotateY(Math.PI / 2);
+    const lampM = std(bag, { color: '#fffbe8', emissive: '#fff4cc', emissiveIntensity: 1.2 });
+    for (const dz of [-0.9, 0.9]) { const l = new THREE.Mesh(lampG, lampM); l.position.set(0.22, 0.85, dz); cab.add(l); }
+    cab.add(yel, ws);
+    scene.add(cab);
   }
 
   // andén lejano con marquesina, columnas, reloj, carteles en blanco y bancos
@@ -668,23 +695,72 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
     const ftact = new THREE.Mesh(groundPlane(bag, SPAN, 0.75, zF - 0.95, 0.75, 1), std(bag, { map: tactileMap(), roughness: 0.7 }));
     ftact.position.y = 0.012;
     scene.add(fp, fface, ftact);
-    const colG = bag.g(new THREE.CylinderGeometry(0.22, 0.26, 6.0, 12));
-    const capG = bag.g(new THREE.BoxGeometry(0.7, 0.3, 0.7));
+    // marquesina: columnas de fundición con ménsulas, cubierta inclinada hacia la cámara (chapa
+    // acanalada con franjas de vidrio y nervios), canalón y faldón dentado; proyecta sombra en el andén
+    const XR = 72; // basta con cubrir el encuadre (±~50 a esta distancia)
     const green = std(bag, { color: '#2f5550', metalness: 0.5, roughness: 0.45 });
-    const cols: THREE.Matrix4[] = [], caps: THREE.Matrix4[] = [];
-    for (let x = -160; x <= 160; x += 9) { cols.push(M4(V(x, 3.0, zF - 3.6))); caps.push(M4(V(x, 6.0, zF - 3.6))); }
-    scene.add(inst(colG, green, cols), inst(capG, green, caps));
-    const roof = new THREE.Mesh(bag.g(new THREE.BoxGeometry(SPAN, 0.3, 8.4)), std(bag, { color: '#c9ced1', metalness: 0.4, roughness: 0.5 }));
-    roof.position.set(0, 6.35, zF - 3.4);
-    roof.rotation.x = -0.06;
-    const fascia = new THREE.Mesh(bag.g(new THREE.BoxGeometry(SPAN, 0.7, 0.18)), green);
-    fascia.position.set(0, 6.1, zF + 0.75);
-    roof.castShadow = fascia.castShadow = true;
-    scene.add(roof, fascia);
+    const zc = zF - 4.0, zf0 = zF + 0.35, zb = zF - 8.6, yF = 6.0, yB = 9.4;
+    const roofY = (z: number) => yF + ((zf0 - z) / (zf0 - zb)) * (yB - yF);
+    const slope = Math.atan2(yB - yF, zf0 - zb);
+    const depth = Math.hypot(yB - yF, zf0 - zb);
+    const cols: THREE.Matrix4[] = [], bases: THREE.Matrix4[] = [], caps: THREE.Matrix4[] = [], brk: THREE.Matrix4[] = [];
+    const ribs: THREE.Matrix4[] = [], metal: THREE.Matrix4[] = [], glazing: THREE.Matrix4[] = [], lamps: THREE.Matrix4[] = [];
+    const colH = roofY(zc) - 0.35;
+    for (let x = -XR; x <= XR; x += 9) {
+      cols.push(M4(V(x, colH / 2, zc)));
+      bases.push(M4(V(x, 0.3, zc)));
+      caps.push(M4(V(x, colH - 0.15, zc)));
+      for (const d of [-1, 1]) brk.push(M4(V(x, colH - 1.0, zc + d * 1.0), 1, d > 0 ? 0 : Math.PI));
+      lamps.push(M4(V(x + 4.5, roofY(zF - 1) - 0.9, zF - 1)));
+    }
+    const mid = (zf0 + zb) / 2;
+    for (let x = -XR; x <= XR; x += 4.5) {
+      metal.push(M4(V(x + 1.1, roofY(mid) + 0.02, mid), 1, 0, -slope));
+      glazing.push(M4(V(x - 1.15, roofY(mid) - 0.02, mid), 1, 0, -slope));
+      for (const dx of [-2.25, 0]) ribs.push(M4(V(x + dx, roofY(mid) + 0.1, mid), 1, 0, -slope));
+    }
+    const colG = bag.g(new THREE.CylinderGeometry(0.17, 0.2, colH, 12));
+    const baseG = bag.g(new THREE.CylinderGeometry(0.34, 0.4, 0.6, 12));
+    const capG = bag.g(new THREE.CylinderGeometry(0.42, 0.2, 0.35, 12));
+    const brG = bag.g(new THREE.TorusGeometry(1.0, 0.08, 6, 12, Math.PI / 2));
+    brG.rotateY(Math.PI / 2);
+    brG.translate(0, 0, -1.0);
+    const corr = new THREE.BoxGeometry(2.25, 0.1, depth, 12, 1, 1);
+    {
+      const ps = corr.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < ps.count; i++) if (ps.getY(i) > 0) ps.setY(i, ps.getY(i) + 0.05 * Math.cos((ps.getX(i) / 2.25) * Math.PI * 12));
+      corr.computeVertexNormals();
+    }
+    scene.add(
+      inst(colG, green, cols), inst(baseG, green, bases), inst(capG, green, caps), inst(brG, green, brk),
+      inst(bag.g(corr), std(bag, { color: '#b8c0c4', metalness: 0.55, roughness: 0.42, envMapIntensity: 1.1 }), metal),
+      inst(bag.g(new THREE.BoxGeometry(2.25, 0.06, depth)), bag.m(new THREE.MeshPhysicalMaterial({ color: '#7fa3b4', roughness: 0.12, metalness: 0.1, clearcoat: 1, transparent: true, opacity: 0.5, envMapIntensity: 1.4 })), glazing, undefined, false),
+      inst(bag.g(new THREE.BoxGeometry(0.14, 0.18, depth + 0.1)), green, ribs),
+    );
+    // vigas bajo la cubierta (se ven a través del vidrio y bajo el alero)
+    const beamF = new THREE.Mesh(bag.g(new THREE.BoxGeometry(XR * 2 + 4, 0.45, 0.3)), green);
+    beamF.position.set(0, roofY(zc) - 0.45, zc);
+    // canalón + faldón dentado (borde frontal bien visible) con remate verde
+    const gutter = new THREE.Mesh(bag.g(new THREE.BoxGeometry(XR * 2 + 4, 0.32, 0.4)), green);
+    gutter.position.set(0, yF + 0.05, zf0 + 0.1);
+    const valH = 1.15;
+    const val = new THREE.Mesh(bag.g(new THREE.BoxGeometry(XR * 2 + 4, valH, 0.08)), std(bag, { color: '#2c5a4f', roughness: 0.6 }));
+    val.position.set(0, yF - valH / 2, zf0 + 0.2);
+    const tooth = bag.g(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 3));
+    tooth.rotateX(Math.PI / 2);
+    tooth.rotateZ(Math.PI / 2);
+    const teeth: THREE.Matrix4[] = [];
+    for (let x = -XR - 2; x <= XR + 2; x += 0.38) teeth.push(M4(V(x, yF - valH - 0.06, zf0 + 0.2), V(1, 1.4, 1), 0, 0, Math.PI / 2));
+    const trim = new THREE.Mesh(bag.g(new THREE.BoxGeometry(XR * 2 + 4, 0.14, 0.14)), std(bag, { color: '#efe6cf', roughness: 0.6 }));
+    trim.position.set(0, yF - 0.3, zf0 + 0.26);
+    for (const m of [beamF, gutter, val, trim]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
+    scene.add(inst(tooth, std(bag, { color: '#f1ead8', roughness: 0.7 }), teeth));
+    // lámparas colgantes bajo el alero
+    scene.add(inst(bag.g(new THREE.CylinderGeometry(0.18, 0.32, 0.3, 10)), std(bag, { color: '#fff6dc', emissive: '#ffe9b0', emissiveIntensity: 0.8 }), lamps, undefined, false));
     // reloj colgante en el centro
     const cp = rig.ground(0.5, 0.3);
     const clock = new THREE.Group();
-    clock.position.set(cp.x + (rng() - 0.5) * 6, 4.7, zF + 0.6);
+    clock.position.set(cp.x + (rng() - 0.5) * 6, 3.75, zF + 0.55);
     const faceM = std(bag, { color: '#fbfaf5', emissive: '#fffdf0', emissiveIntensity: 0.25, roughness: 0.3 });
     const rimM = std(bag, { color: '#1f2326', metalness: 0.7, roughness: 0.35 });
     const disc = new THREE.Mesh(bag.g(new THREE.CylinderGeometry(0.85, 0.85, 0.22, 36)), faceM);
@@ -710,8 +786,8 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
     const boards: THREE.Matrix4[] = [], frames: THREE.Matrix4[] = [];
     for (let x = cp.x - 60; x <= cp.x + 60; x += 20) {
       if (Math.abs(x - clock.position.x) < 6) continue;
-      boards.push(M4(V(x, 5.0, zF + 0.62)));
-      frames.push(M4(V(x, 5.0, zF + 0.56)));
+      boards.push(M4(V(x, 4.2, zF + 0.5)));
+      frames.push(M4(V(x, 4.2, zF + 0.44)));
     }
     scene.add(inst(boardG, std(bag, { color: '#24456b', roughness: 0.5 }), boards), inst(frameG, std(bag, { color: '#e8ecef', roughness: 0.5 }), frames));
     // bancos del andén lejano
@@ -756,6 +832,9 @@ function buildStation(rig: Rig, _W: number, seed: number, bag: Bag, lite: boolea
 function buildFestival(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean): Built {
   const rng = mulberry32(seed * 31 + 13);
   const scene = new THREE.Scene();
+  // con bloom real (escritorio) las luces son más intensas (HDR > umbral) y el halo falso se reduce
+  const hot = !lite;
+  const halo = hot ? 0.3 : 1;
   const sky: SkyOpts = { top: '#433f86', horizon: '#ffb06a', sun: '#ffd08c', sunDir: [-0.55, 0.07, -0.83], glow: 0.55, ground: '#4a3b42' };
   scene.fog = new THREE.FogExp2('#e9a47c', 0.0023);
   scene.add(skyDome(bag, sky));
@@ -814,13 +893,13 @@ function buildFestival(rig: Rig, W: number, seed: number, bag: Bag, lite: boolea
       lc.push(new THREE.Color(LC[i % LC.length] as string));
     }
     g.add(inst(bag.g(new THREE.CylinderGeometry(0.35, 0.3, 0.8, 10)), black, lamps));
-    g.add(inst(bag.g(new THREE.CircleGeometry(0.3, 12)), std(bag, { color: '#ffffff', emissive: '#ffffff', emissiveIntensity: 1.4 }), lens, lc, false));
+    g.add(lit(inst(bag.g(new THREE.CircleGeometry(0.3, 12)), std(bag, { color: '#ffffff', emissive: '#ffffff', emissiveIntensity: hot ? 4.5 : 1.4 }), lens, lc, false)));
     const beamG = bag.g(new THREE.ConeGeometry(1.6, 9, 16, 1, true));
     beamG.translate(0, -4.5, 0);
     const beamM = bag.m(new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     const bmM: THREE.Matrix4[] = [];
     for (let i = 0; i < 8; i++) bmM.push(M4(V(-10.5 + i * 3, 10.0, 4.6), 1, 0, 0.35, (i - 3.5) * 0.06));
-    g.add(inst(beamG, beamM, bmM, lc, false));
+    g.add(lit(inst(beamG, beamM, bmM, lc, false)));
     scene.add(g);
   }
 
@@ -880,11 +959,11 @@ function buildFestival(rig: Rig, W: number, seed: number, bag: Bag, lite: boolea
     scene.add(new THREE.Mesh(bag.g(merged(lineG)), std(bag, { color: '#2b2523', roughness: 0.8 })));
     const bulbMs: THREE.Matrix4[] = [];
     for (let i = 0; i < bulbs.length; i += 3) bulbMs.push(M4(V(bulbs[i], bulbs[i + 1], bulbs[i + 2])));
-    scene.add(inst(bag.g(new THREE.SphereGeometry(0.11, 8, 6)), std(bag, { color: '#fff3cf', emissive: '#ffcf73', emissiveIntensity: 2.2 }), bulbMs, undefined, false));
+    scene.add(lit(inst(bag.g(new THREE.SphereGeometry(0.11, 8, 6)), std(bag, { color: '#fff3cf', emissive: '#ffcf73', emissiveIntensity: hot ? 4.2 : 2.2 }), bulbMs, undefined, false)));
     // halo de cada bombilla: puntos aditivos con textura radial (bloom suave sin post)
     const glowG = bag.g(new THREE.BufferGeometry());
     glowG.setAttribute('position', new THREE.Float32BufferAttribute(bulbs, 3));
-    const glow = new THREE.Points(glowG, bag.m(new THREE.PointsMaterial({ map: radialAlpha(), color: '#ffc061', size: 1.3, sizeAttenuation: true, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
+    const glow = new THREE.Points(glowG, bag.m(new THREE.PointsMaterial({ map: radialAlpha(), color: '#ffc061', size: hot ? 0.9 : 1.3, sizeAttenuation: true, transparent: true, opacity: 0.75 * halo, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
     scene.add(glow);
   }
 
@@ -913,12 +992,16 @@ function buildFestival(rig: Rig, W: number, seed: number, bag: Bag, lite: boolea
     scene.add(g);
     const lg = bag.g(new THREE.BufferGeometry());
     lg.setAttribute('position', new THREE.Float32BufferAttribute(lights, 3));
-    scene.add(new THREE.Points(lg, bag.m(new THREE.PointsMaterial({ map: radialAlpha(), color: '#ffd27a', size: 1.6, sizeAttenuation: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))));
+    scene.add(new THREE.Points(lg, bag.m(new THREE.PointsMaterial({ map: radialAlpha(), color: '#ffd27a', size: hot ? 1.1 : 1.6, sizeAttenuation: true, transparent: true, opacity: 0.8 * halo, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))));
+    // bombillas de la noria (núcleo emisivo que dispara el bloom)
+    const lm: THREE.Matrix4[] = [];
+    for (let i = 0; i < lights.length; i += 3) lm.push(M4(V(lights[i] as number, lights[i + 1] as number, (lights[i + 2] as number) + 0.3)));
+    scene.add(lit(inst(bag.g(new THREE.SphereGeometry(0.2, 8, 6)), std(bag, { color: '#fff1c4', emissive: '#ffd27a', emissiveIntensity: hot ? 4 : 1.5 }), lm, undefined, false)));
   }
   farTrees(rig, W, rng, bag, 0.16, [0.24, 0.26, 0.2], scene, lite ? 90 : 55);
   // matas de hierba en las bandas
   addTufts(scene, rig, W, rng, bag, lite, [0.3, 0.38, 0.17]);
-  return { scene, sky, post: { sat: 0.85, mul: 0.93, add: 10 } };
+  return { scene, sky, post: { sat: 0.85, mul: 0.93, add: 10 }, bloom: hot ? { strength: 0.75, radius: 0.35, threshold: 0.6 } : undefined };
 }
 
 /** Matas de hierba instanciadas sobre la zona de las bandas. */
@@ -943,6 +1026,34 @@ function addTufts(scene: THREE.Scene, rig: Rig, W: number, rng: () => number, ba
 }
 
 // ───────────────────────── playa ─────────────────────────
+
+/**
+ * Huella unitaria (pie izquierdo/derecho indistinto): depresión en forma de suela de 0,3 × 0,13 con
+ * borde levantado; color de vértice = oclusión (más oscuro en el fondo) y alfa que se funde en el borde.
+ */
+function footprintGeometry(): THREE.BufferGeometry {
+  const g = new THREE.RingGeometry(0.001, 1, 14, 3);
+  const pos = g.getAttribute('position') as THREE.BufferAttribute;
+  const col = new Float32Array(pos.count * 4);
+  const Lf = 0.3, Wf = 0.13;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), y = pos.getY(i);
+    const r = Math.min(1, Math.hypot(x, y));
+    const t = (y + 1) / 2; // 0 talón → 1 punta
+    const w = t < 0.45 ? 0.78 - 0.2 * THREE.MathUtils.smoothstep(t, 0.15, 0.45) : 0.58 + 0.42 * THREE.MathUtils.smoothstep(t, 0.45, 0.72) - 0.2 * THREE.MathUtils.smoothstep(t, 0.85, 1);
+    const ball = Math.exp(-(((t - 0.75) / 0.12) ** 2)), heel = Math.exp(-(((t - 0.18) / 0.12) ** 2));
+    const depth = -0.05 * (1 - r * r) * (0.75 + 0.35 * Math.max(ball, heel)) + 0.016 * Math.exp(-(((r - 0.92) / 0.08) ** 2));
+    pos.setXYZ(i, x * w * Wf * 0.5 * 2, depth, -y * Lf * 0.5);
+    const ao = 0.6 + 0.4 * THREE.MathUtils.smoothstep(r, 0.2, 0.85) + 0.1 * Math.exp(-(((r - 0.9) / 0.07) ** 2));
+    col.set([ao * 0.93, ao * 0.9, ao * 0.86, 1 - THREE.MathUtils.smoothstep(r, 0.86, 1)], i * 4);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 4));
+  g.computeVertexNormals();
+  // UV en metros para la textura de arena (se ve el mismo grano dentro de la huella)
+  const uv = g.getAttribute('uv') as THREE.BufferAttribute;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 3, pos.getZ(i) / 3);
+  return g;
+}
 
 function buildBeach(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean): Built {
   const rng = mulberry32(seed * 31 + 17);
@@ -986,6 +1097,7 @@ function buildBeach(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean):
     scene.add(m);
   });
   // sombrillas y toallas en la fila trasera (detrás de la banda lejana)
+  const umbs: THREE.Vector3[] = [];
   {
     const UC = [['#d8553f', '#f6efe2'], ['#2f8fb8', '#f6efe2'], ['#e8b43c', '#f6efe2'], ['#4caf7d', '#f6efe2']] as const;
     const canopyG = bag.g(new THREE.ConeGeometry(1.9, 0.7, 16, 1, true));
@@ -1006,6 +1118,7 @@ function buildBeach(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean):
       const um = std(bag, { map: stripeMap(c[0], c[1], 8), roughness: 0.75, side: THREE.DoubleSide });
       const u = new THREE.Group();
       u.position.copy(p);
+      umbs.push(p.clone());
       u.rotation.set((rng() - 0.5) * 0.25, rng() * 6, (rng() - 0.5) * 0.25);
       const can = new THREE.Mesh(canopyG, um);
       const pole = new THREE.Mesh(poleG, poleM);
@@ -1059,24 +1172,47 @@ function buildBeach(rig: Rig, W: number, seed: number, bag: Bag, lite: boolean):
     const edge = new THREE.Mesh(bag.g(ribbon(pts, () => 2.9, 0.04, 2.9)), std(bag, { color: '#8a6c4f', roughness: 0.9 }));
     scene.add(edge, board);
   }
-  // huellas en la arena (rastros entre las bandas)
+  // huellas en la arena: sendas que bajan hacia la orilla y rodean las sombrillas. Cada huella es una
+  // pequeña depresión con borde (normales reales → la luz del sol la modela) y oclusión en el fondo,
+  // con alfa por vértice para fundirse con la arena.
   {
-    const fpG = bag.g(new THREE.CircleGeometry(0.13, 10));
-    fpG.rotateX(-Math.PI / 2);
+    const fpG = bag.g(footprintGeometry());
     const ms: THREE.Matrix4[] = [];
-    const trails = lite ? 6 : 12;
-    for (let t = 0; t < trails; t++) {
-      let p = rig.ground(rng(), 0.42 + rng() * 0.55);
-      let a = rng() * Math.PI * 2;
-      for (let k = 0; k < 26; k++) {
-        a += (rng() - 0.5) * 0.25;
+    const walk = (pts: THREE.Vector3[], stride = 0.36) => {
+      const c = new THREE.CatmullRomCurve3(pts);
+      const L = c.getLength();
+      const n = Math.floor(L / stride);
+      for (let k = 0; k < n; k++) {
+        const t = k / n;
+        const p = c.getPointAt(t), d = c.getTangentAt(t);
         const side = k % 2 ? 1 : -1;
-        const q = p.clone().add(V(Math.cos(a + Math.PI / 2) * 0.16 * side, 0.015, Math.sin(a + Math.PI / 2) * 0.16 * side));
-        ms.push(M4(q, V(1, 1, 1.9), -a + Math.PI / 2));
-        p = p.add(V(Math.cos(a) * 0.55, 0, Math.sin(a) * 0.55));
+        const a = Math.atan2(d.x, d.z);
+        const q = p.clone().add(V(d.z * 0.13 * side, 0.012, -d.x * 0.13 * side));
+        ms.push(M4(q, 1 + (rng() - 0.5) * 0.08, a + side * 0.12 + (rng() - 0.5) * 0.1));
       }
-    }
-    scene.add(inst(fpG, bag.m(new THREE.MeshStandardMaterial({ color: '#a8916c', roughness: 1, transparent: true, opacity: 0.45, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })), ms, undefined, false));
+    };
+    const toShore = (x0: number, y0: number) => {
+      const pts: THREE.Vector3[] = [];
+      const x1 = x0 + (rng() - 0.5) * 0.12;
+      for (let i = 0; i <= 4; i++) {
+        const t = i / 4;
+        pts.push(rig.ground(x0 + (x1 - x0) * t + Math.sin(t * Math.PI * 2 + x0 * 9) * 0.02, y0 + (0.335 - y0) * t));
+      }
+      walk(pts);
+    };
+    const trails = lite ? 4 : 7;
+    for (let t = 0; t < trails; t++) toShore((t + 0.25 + rng() * 0.5) / trails, 0.9 + rng() * 0.08);
+    // alrededor de algunas sombrillas: media vuelta y bajada al agua
+    umbs.filter((_, i) => i % 2 === 0).slice(0, lite ? 2 : 4).forEach((u) => {
+      const pts: THREE.Vector3[] = [];
+      const r = 2.6, a0 = rng() * Math.PI;
+      for (let k = 0; k <= 6; k++) { const a = a0 + (k / 6) * Math.PI * 1.3; pts.push(V(u.x + Math.cos(a) * r, 0, u.z + Math.sin(a) * r)); }
+      const last = pts[pts.length - 1] as THREE.Vector3;
+      pts.push(V(last.x + 1.2, 0, zS + 2.4), V(last.x + 2.0, 0, zS + 0.2));
+      walk(pts);
+    });
+    const fm = bag.m(new THREE.MeshStandardMaterial({ color: '#d6c6a8', map: sandMap(), vertexColors: true, roughness: 1, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    scene.add(inst(fpG, fm, ms, undefined, false));
   }
   // palmeras y cabo lejano, velero
   {
@@ -1146,6 +1282,54 @@ const BUILDERS: Partial<Record<SceneId, Builder>> = { park: buildPark, station: 
 
 // ───────────────────────── horneado por teselas ─────────────────────────
 
+const BLOOM_VS = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+const BLOOM_FS = `uniform sampler2D tBloom; varying vec2 vUv;
+void main() {
+  vec3 b = texture2D(tBloom, vec2(vUv.x, 1.0 - vUv.y)).rgb;
+  b = 1.0 - exp(-b * 1.2);
+  gl_FragColor = vec4(pow(b, vec3(1.0 / 2.2)), 1.0);
+}`;
+/**
+ * Bloom con umbral (UnrealBloomPass) sobre un render HDR lineal a media resolución de la escena
+ * completa. Devuelve solo el brillo (en sRGB, para sumarlo con 'lighter' al fondo horneado).
+ * Render targets sin MSAA (seguro en iOS) y liberados al terminar.
+ */
+function bakeBloom(r: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera, W: number, H: number, o: BloomOpts): { canvas: HTMLCanvasElement; stats: BloomStats } | null {
+  const t0 = performance.now();
+  const bw = Math.round(W / 2), bh = Math.round(H / 2);
+  const hdr = new THREE.WebGLRenderTarget(bw, bh, { type: THREE.HalfFloatType, samples: 0 });
+  const ldr = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false });
+  const pass = new UnrealBloomPass(new THREE.Vector2(bw, bh), o.strength, o.radius, o.threshold);
+  const mat = new THREE.ShaderMaterial({ uniforms: { tBloom: { value: null } }, vertexShader: BLOOM_VS, fragmentShader: BLOOM_FS, depthTest: false, depthWrite: false });
+  const quad = new FullScreenQuad(mat);
+  const prev = r.getRenderTarget();
+  try {
+    // bloom selectivo: solo las fuentes de luz (capa BLOOM_LAYER) sobre negro; el umbral recorta su núcleo
+    cam.clearViewOffset();
+    cam.layers.set(BLOOM_LAYER);
+    r.setRenderTarget(hdr);
+    r.clear();
+    r.render(scene, cam);
+    pass.render(r, hdr, hdr, 0, false);
+    cam.layers.set(0);
+    (mat.uniforms.tBloom as THREE.IUniform).value = (pass.renderTargetsHorizontal[0] as THREE.WebGLRenderTarget).texture;
+    r.setRenderTarget(ldr);
+    quad.render(r);
+    const px = new Uint8ClampedArray(bw * bh * 4);
+    r.readRenderTargetPixels(ldr, 0, 0, bw, bh, px);
+    const c = document.createElement('canvas');
+    c.width = bw; c.height = bh;
+    (c.getContext('2d') as CanvasRenderingContext2D).putImageData(new ImageData(px, bw, bh), 0, 0);
+    return { canvas: c, stats: { w: bw, h: bh, ms: Math.round(performance.now() - t0), threshold: o.threshold, strength: o.strength } };
+  } catch (e) {
+    console.warn('[findthem3d] bloom no disponible', e);
+    return null;
+  } finally {
+    r.setRenderTarget(prev);
+    hdr.dispose(); ldr.dispose(); pass.dispose(); mat.dispose(); quad.dispose();
+  }
+}
+
 async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Promise<BakedScene | null> {
   const build = BUILDERS[sceneId];
   if (!build) return null;
@@ -1167,7 +1351,7 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
     const fgg = fgc.getContext('2d') as CanvasRenderingContext2D;
 
     const res = withEngine((r, canvas) => {
-      const { scene, sky, post } = build(rig, w, seed, bag, isLite());
+      const { scene, sky, post, bloom } = build(rig, w, seed, bag, isLite());
       const pm = new THREE.PMREMGenerator(r);
       const envScene = new THREE.Scene();
       envScene.add(skyDome(bag, sky));
@@ -1185,10 +1369,11 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
       r.shadowMap.needsUpdate = true;
       const tiles: [number, number, number, number][] = [];
       for (let y = 0; y < H; y += TH) for (let x = 0; x < W; x += TW) tiles.push([x, y, Math.min(TW, W - x), Math.min(TH, H - y)]);
-      return { scene, envRT, prevTM, cam, tiles, canvas, r, post };
+      return { scene, envRT, prevTM, cam, tiles, canvas, r, post, bloom };
     });
     if (!res) { bag.dispose(); return null; }
-    const { scene, envRT, prevTM, cam, tiles, canvas, r, post } = res;
+    const { scene, envRT, prevTM, cam, tiles, canvas, r, post, bloom } = res;
+    let glow: { canvas: HTMLCanvasElement; stats: BloomStats } | null = null;
     try {
       for (const [x, y, tw, th] of tiles) {
         r.setSize(tw, th, false);
@@ -1212,6 +1397,9 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
         stats.tiles++;
         await new Promise((rr) => setTimeout(rr, 0));
       }
+      // bloom real de una pasada sobre toda la imagen (sin costuras entre teselas). En el horneado
+      // ligero de móvil se queda el halo falso: evita render targets half-float y ~6 MB de GPU.
+      if (bloom && !isLite() && !r.getContext().isContextLost()) glow = bakeBloom(r, scene, cam, W, H, bloom);
     } finally {
       cam.clearViewOffset();
       r.shadowMap.autoUpdate = true;
@@ -1236,10 +1424,18 @@ async function doBake(sceneId: SceneId, w: number, h: number, seed: number): Pro
       d[i + 2] = (L + (B - L) * sat) * mul + add;
     }
     og.putImageData(img, 0, 0);
+    if (glow) {
+      // se suma después del apagado: las luces brillan aunque el fondo quede más tenue que las personas
+      og.globalCompositeOperation = 'lighter';
+      og.imageSmoothingQuality = 'high';
+      og.drawImage(glow.canvas, 0, 0, W, H);
+      og.globalCompositeOperation = 'source-over';
+      glow.canvas.width = glow.canvas.height = 0;
+    }
     const bgBlob = await new Promise<Blob | null>((ok) => out.toBlob(ok, 'image/jpeg', 0.88));
     const fgBlob = await new Promise<Blob | null>((ok) => fgc.toBlob(ok, 'image/webp', 0.9));
     if (!bgBlob) return null;
-    lastBake = { scene: sceneId, ms: Math.round(performance.now() - t0), ...stats, w: W, h: H };
+    lastBake = { scene: sceneId, ms: Math.round(performance.now() - t0), ...stats, w: W, h: H, bloom: glow?.stats ?? null };
     if (typeof window !== 'undefined') (window as unknown as { __ft3dScene?: unknown }).__ft3dScene = lastBake;
     return {
       bg: URL.createObjectURL(bgBlob), fg: fgBlob ? URL.createObjectURL(fgBlob) : null, fgTop: fgTopF,

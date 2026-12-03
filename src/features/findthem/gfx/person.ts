@@ -155,25 +155,58 @@ function folds(g: THREE.BufferGeometry, y0: number, y1: number, amp: number, n: 
   g.computeVertexNormals();
   return g;
 }
-/** Manopla unitaria (muñeca en y = 0, dedos hacia −Y, palma hacia −X) con pulgar delante. */
-const MITTEN = () => sg('mitten', () => {
+/**
+ * Mano unitaria con 4 dedos y pulgar separados (muñeca en y = 0, dedos hacia −Y, dorso hacia +X,
+ * pulgar hacia +Z, palma hacia −X). Tres gestos compartidos: relajada (dedos algo curvados),
+ * agarre (cerrada sobre una correa) y abierta (saludo/celebración, dedos abiertos en abanico).
+ * Todo se fusiona en una geometría → mismo material de piel → 0 draw calls extra.
+ */
+export type HandKind = 'relaxed' | 'grip' | 'open';
+const HAND_K: Record<HandKind, { c1: number; c2: number; spread: number; thumb: [number, number, number]; tc: number }> = {
+  relaxed: { c1: 0.28, c2: 0.5, spread: 0.09, thumb: [-0.32, -0.62, 0.72], tc: 0.25 },
+  grip: { c1: 1.25, c2: 1.45, spread: 0.02, thumb: [-0.8, -0.5, 0.33], tc: 0.5 },
+  open: { c1: 0.05, c2: 0.1, spread: 0.24, thumb: [-0.12, -0.42, 0.9], tc: 0.05 },
+};
+const HAND = (kind: HandKind) => sg(`hand:${kind}`, () => {
+  const k = HAND_K[kind];
+  const parts: THREE.BufferGeometry[] = [];
+  // palma: esfera aplanada (dorso algo convexo), de la muñeca (y = 0) a los nudillos (y ≈ −1)
   const palm = new THREE.SphereGeometry(1, 16, 12);
   const p = palm.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const tt = (1 - y) / 2; // 0 muñeca, 1 punta
-    let X = x * 0.42 * (1 - 0.25 * smooth(0.7, 1, tt)), Z = z * 0.6 * (1 - 0.2 * smooth(0.65, 1, tt)) * (0.85 + 0.15 * smooth(0, 0.3, tt));
-    X -= 0.34 * Math.pow(smooth(0.4, 1, tt), 1.6); // dedos curvados hacia la palma
-    Z += 0.06 * smooth(0.5, 1, tt);
-    p.setXYZ(i, X, y - 1, Z);
+    const tt = (1 - y) / 2; // 0 muñeca, 1 nudillos
+    const wz = 0.36 + 0.16 * smooth(0, 0.45, tt); // más ancha en los nudillos
+    const th = x > 0 ? 0.24 : 0.2;
+    p.setXYZ(i, x * th - 0.03 * smooth(0.6, 1, tt), -tt * 1.02, z * wz);
   }
   palm.computeVertexNormals();
-  const thumb = new THREE.CapsuleGeometry(0.19, 0.5, 3, 8);
-  thumb.rotateX(0.5);
-  thumb.rotateZ(0.35);
-  thumb.translate(-0.12, -0.78, 0.5);
-  const g = mergeGeometries([palm, thumb]) as THREE.BufferGeometry;
-  palm.dispose(); thumb.dispose();
+  parts.push(palm);
+  // dedos: tubo de dos falanges con punta redondeada, curvados hacia la palma (−X)
+  const F: [number, number, number][] = [[0.34, 0.78, 0.118], [0.115, 0.88, 0.122], [-0.115, 0.82, 0.116], [-0.33, 0.64, 0.1]];
+  F.forEach(([z0, L, r], i) => {
+    const fan = k.spread * (1.5 - i); // abanico alrededor del eje X (en el plano Y-Z)
+    const dir = (a: number) => new THREE.Vector3(-Math.sin(a), -Math.cos(a) * Math.cos(fan), Math.cos(a) * Math.sin(fan));
+    const P0 = new THREE.Vector3(-0.02, -0.9 - (i === 1 ? 0.04 : i === 3 ? -0.04 : 0), z0);
+    const P1 = P0.clone().addScaledVector(dir(k.c1 * 0.6), L * 0.5);
+    const P2 = P1.clone().addScaledVector(dir(k.c1 + k.c2 * 0.5), L * 0.3);
+    const P3 = P2.clone().addScaledVector(dir(k.c1 + k.c2), L * 0.2);
+    parts.push(sweep([P0, P1, P2, P3], (t) => {
+      const rr = r * (1 - 0.18 * t) * (t > 0.86 ? Math.sqrt(Math.max(0.02, 1 - ((t - 0.86) / 0.14) ** 2)) : 1);
+      return [rr, rr * 0.92];
+    }, 10, 7));
+  });
+  // pulgar: nace en el lateral de la palma, hacia delante/abajo, con la punta hacia la palma
+  const td = new THREE.Vector3(...k.thumb).normalize();
+  const T0 = new THREE.Vector3(-0.06, -0.22, 0.3);
+  const T1 = T0.clone().addScaledVector(td, 0.36);
+  const T2 = T1.clone().addScaledVector(td.clone().add(new THREE.Vector3(-k.tc, -0.1, -0.15)).normalize(), 0.3);
+  parts.push(sweep([T0, T1, T2], (t) => {
+    const rr = 0.15 * (1 - 0.2 * t) * (t > 0.82 ? Math.sqrt(Math.max(0.02, 1 - ((t - 0.82) / 0.18) ** 2)) : 1);
+    return [rr, rr];
+  }, 9, 7));
+  const g = mergeGeometries(parts.map((x) => { x.deleteAttribute('uv'); return x; })) as THREE.BufferGeometry;
+  parts.forEach((x) => x.dispose());
   return g;
 });
 
@@ -257,6 +290,8 @@ export interface PersonModel {
   meshes: number;
   /** Piezas modeladas antes de fusionar. */
   parts: number;
+  /** Dedos modelados (4 + pulgar por mano). */
+  fingers: number;
 }
 
 type Mat = THREE.Material;
@@ -282,7 +317,11 @@ class Kit {
   }
 }
 
-export function buildPerson(t: Traits): PersonModel {
+/** Opciones de pose (celebración): `cheer` 0 = reposo, 1 = brazos arriba con manos abiertas. */
+export interface PoseOpts { cheer?: number; /** QA: sin manos (para medir su coste en draw calls). */ hands?: boolean }
+
+export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
+  const cheer = Math.min(1, Math.max(0, opts.cheer ?? 0));
   const sig = traitsSignature(t);
   const rng = mulberry32(hashStr(sig));
   const B = bodyOf(t);
@@ -771,6 +810,7 @@ export function buildPerson(t: Traits): PersonModel {
   const clearR = (dress ? B.hipW * 1.32 : B.hipW * 1.05 + B.belly * 0.75) + B.armR * 1.3;
   const handR = B.armR * (t.age === 'child' ? 1.3 : 1.12);
   const handPos: Record<number, THREE.Object3D> = {};
+  let fingers = 0;
   const sleeveK = t.top === 'hoodie' || t.top === 'sweater' ? 1.3 : t.top === 'jacket' ? 1.34 : 1.22;
   const upR = B.armR * (t.build === 'muscular' ? 1.1 : 1);
   const foreR = B.armR * 0.9;
@@ -821,6 +861,18 @@ export function buildPerson(t: Traits): PersonModel {
       T = v3(tx, S.y - Math.sqrt(Math.max(0.0001, reach * reach - dx * dx - tz * tz)), tz);
       pole = v3(sx * 0.3, 0, -1);
     }
+    // celebración: el brazo gira en el plano frontal hasta quedar arriba y abierto (el paraguas no se suelta)
+    const armCheer = sx < 0 && t.accessories.includes('umbrella') ? 0 : cheer;
+    if (armCheer > 0) {
+      const R0 = T.clone().sub(S);
+      const reach = (Lu + Lf) * 0.95;
+      const a0 = Math.atan2(Math.abs(R0.x), -R0.y);
+      const a1 = 2.55 - (sx > 0 ? 0 : 0.12);
+      const a = a0 + (a1 - a0) * armCheer;
+      const rr = reach * (1 - 0.42 * Math.sin(Math.PI * armCheer)); // a media altura, codos doblados
+      T = S.clone().add(v3(sx * Math.sin(a) * rr, -Math.cos(a) * rr, (0.03 + 0.05 * armCheer) * u));
+      pole = v3(sx * 0.3, 0, -1).lerp(v3(sx, -0.6, -0.25), armCheer);
+    }
     const { E, T: W } = ik(S, T, pole);
     const ua = seg(S, E), fa = seg(E, W);
     // brazo (piel) y manga
@@ -843,12 +895,24 @@ export function buildPerson(t: Traits): PersonModel {
       K.add(sg2, topMat, ua);
       K.add(K.g(new THREE.TorusGeometry(R * 1.1, 0.008 * u, 5, 18)), trimMat, ua, v3(0, -Lu * sl, 0)).rotation.x = Math.PI / 2;
     }
-    // mano en manopla con pulgar (palma hacia el cuerpo)
+    // mano con dedos: orientada en el espacio del torso (dorso hacia fuera/delante; en la celebración, palma al frente)
+    const fdir = W.clone().sub(E).normalize();
     const hand = new THREE.Group();
-    hand.position.set(0, -Lf + handR * 0.12, 0);
-    fa.add(hand);
-    const hm = K.add(MITTEN(), skin, hand, undefined, v3(-sx * handR * 0.95, handR * 0.95, handR * 0.95));
-    if (pose === 'strap') hm.rotation.y = sx * 0.5;
+    hand.position.copy(W).addScaledVector(fdir, -handR * 0.12);
+    upper.add(hand);
+    const holdsUmbrella = sx < 0 && t.accessories.includes('umbrella');
+    const kind: HandKind = armCheer > 0.5 ? 'open' : pose === 'strap' || holdsUmbrella ? 'grip' : 'relaxed';
+    const th = pose === 'strap' ? Math.PI / 2 : pose === 'pocket' ? 0.55 : 0.8;
+    const back = armCheer > 0.5 ? v3(sx * 0.25, 0.1, -1) : v3(sx * Math.cos(th), 0, Math.sin(th));
+    const Yh = fdir.clone().negate();
+    const Xh = back.addScaledVector(Yh, -back.dot(Yh)).normalize().multiplyScalar(sx);
+    const Zh = Xh.clone().cross(Yh).normalize();
+    const hs = handR * 1.02;
+    if (opts.hands !== false) {
+      const hm = K.add(HAND(kind), skin, hand, undefined, v3(sx * hs, hs, hs));
+      hm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xh, Yh, Zh));
+      fingers += 5;
+    }
     handPos[sx] = hand;
     // reloj (izquierda de la imagen)
     if (t.watch && sx < 0) {
@@ -1181,6 +1245,7 @@ export function buildPerson(t: Traits): PersonModel {
     root: merged.root,
     meshes: merged.count,
     parts: K.meshes,
+    fingers,
     dispose: () => { merged.geos.forEach((g) => g.dispose()); merged.geos.length = 0; },
   };
 }

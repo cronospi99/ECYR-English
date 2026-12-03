@@ -5,6 +5,7 @@ import type { Placed, World } from './layout';
 import { SceneBg, SceneFg, type SceneId } from './Scenes';
 import { groundShadow } from './Character';
 import { crowdSpriteRes, useCrowdSprites, useSceneImage } from './gfx/hooks';
+import { dropCelebrations, peekCelebration, prepareCelebration, type Celebration } from './gfx/engine';
 
 const CSS = `
 @keyframes ft-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
@@ -43,9 +44,51 @@ function GroundRing({ w, ripple }: { w: number; ripple: boolean }) {
   );
 }
 
-const Person = memo(function Person({ p, mark, glow, url, svg }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean }) {
+/** Reproduce la hoja de fotogramas de la celebración 3D sobre la persona (2D, sin WebGL en el DOM). */
+function CelebCanvas({ c, onDone }: { c: Celebration; onDone: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    const g = ref.current?.getContext('2d');
+    if (!g) { done.current(); return; }
+    let raf = 0, last = -1;
+    const t0 = performance.now();
+    // QA: window.__ft3dCelebHold = n congela el fotograma n (capturas deterministas en headless)
+    const qa = window as Window & { __ft3dCelebHold?: number | null };
+    const tick = (now: number) => {
+      const hold = qa.__ft3dCelebHold;
+      const el = typeof hold === 'number' ? 0 : now - t0;
+      const k = typeof hold === 'number' ? Math.min(c.frames - 1, hold) : Math.min(c.frames - 1, Math.floor((el / c.durMs) * c.frames));
+      if (k !== last) {
+        last = k;
+        if (!c.sheet.width) { done.current(); return; } // hoja liberada (salida de la partida)
+        (ref.current as HTMLCanvasElement).dataset.frame = String(k);
+        g.clearRect(0, 0, c.fw, c.fh);
+        g.drawImage(c.sheet, (k % c.cols) * c.fw, Math.floor(k / c.cols) * c.fh, c.fw, c.fh, 0, 0, c.fw, c.fh);
+      }
+      if (typeof hold === 'number' || el < c.durMs) raf = requestAnimationFrame(tick);
+      else done.current();
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [c]);
+  return (
+    <canvas
+      ref={ref} width={c.fw} height={c.fh} data-celebrate="3d"
+      style={{ position: 'absolute', left: `${c.box.x * 100}%`, top: `${c.box.y * 100}%`, width: `${c.box.w * 100}%`, height: `${c.box.h * 100}%`, pointerEvents: 'none' }}
+    />
+  );
+}
+
+/** Estado de la celebración 3D de una persona: reproduciéndose o ya terminada (sin repetir con CSS). */
+type Celeb = { c: Celebration; done: boolean };
+
+const Person = memo(function Person({ p, mark, glow, url, svg, celeb, onCelebDone }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean; celeb?: Celeb; onCelebDone?: (id: number) => void }) {
   const html = useMemo(() => (svg ? renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }) : ''), [svg, p.traits, p.id]);
   const found = mark === 'right' && !glow;
+  const c3d = found && !!celeb; // celebración 3D (sustituye al salto y las chispas CSS)
+  const playing = c3d && !celeb.done;
   const bob: React.CSSProperties = { width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, pointerEvents: 'none' };
   return (
     <div
@@ -60,7 +103,7 @@ const Person = memo(function Person({ p, mark, glow, url, svg }: { p: Placed; ma
     >
       {!svg && <div style={groundShadow(58)} />}
       {(mark === 'right' || glow) && <GroundRing w={p.w} ripple />}
-      <div className={mark === 'wrong' ? 'ft-shake' : found ? 'ft-jump' : undefined} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      <div className={mark === 'wrong' ? 'ft-shake' : found && !c3d ? 'ft-jump' : undefined} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', visibility: playing ? 'hidden' : undefined }}>
         <div className={mark === 'wrong' ? 'ft-dim' : undefined} style={{ width: '100%', height: '100%' }}>
           {svg ? (
             <div className="ft-bob" style={bob} dangerouslySetInnerHTML={{ __html: html }} />
@@ -71,7 +114,8 @@ const Person = memo(function Person({ p, mark, glow, url, svg }: { p: Placed; ma
           )}
         </div>
       </div>
-      {found && SPARKS.map(([sx, sy], i) => (
+      {playing && celeb && <CelebCanvas c={celeb.c} onDone={() => onCelebDone?.(p.id)} />}
+      {found && !c3d && SPARKS.map(([sx, sy], i) => (
         <span
           key={i}
           className="ft-spark"
@@ -111,6 +155,37 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
   const sprites = useCrowdSprites(traitsList, resList);
   const bg3d = useSceneImage(scene, world.w, world.h, seed);
   const ready = sprites.ready && !bg3d.pending;
+  // celebración 3D: se prepara en reposo la de la persona objetivo (id 0) y se usa al acertar
+  const reduced = useMemo(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  const [celebs, setCelebs] = useState<Record<number, Celeb>>({});
+  const seen = useRef(new Set<number>());
+  useEffect(() => { seen.current.clear(); setCelebs({}); }, [world]);
+  useEffect(() => () => dropCelebrations(), []);
+  useEffect(() => {
+    if (!ready || sprites.svg || reduced) return;
+    const i = world.items.findIndex((q) => q.id === 0);
+    const target = world.items[i];
+    if (!target) return;
+    const run = () => { prepareCelebration(target.traits, resList[i]).catch(() => {}); };
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
+    if (w.requestIdleCallback) { const h = w.requestIdleCallback(run, { timeout: 1500 }); return () => w.cancelIdleCallback?.(h); }
+    const h = setTimeout(run, 300);
+    return () => clearTimeout(h);
+  }, [ready, sprites.svg, reduced, world, resList]);
+  useLayoutEffect(() => {
+    if (reduced || sprites.svg) return;
+    const add: Record<number, Celeb> = {};
+    for (const [k, m] of Object.entries(marks)) {
+      const id = Number(k);
+      if (m !== 'right' || highlightId === id || seen.current.has(id)) continue;
+      seen.current.add(id);
+      const it = world.items.find((q) => q.id === id);
+      const c = it && peekCelebration(it.traits);
+      if (c) add[id] = { c, done: false };
+    }
+    if (Object.keys(add).length) setCelebs((s) => ({ ...s, ...add }));
+  }, [marks, highlightId, world, reduced, sprites.svg]);
+  const onCelebDone = useCallback((id: number) => setCelebs((s) => (s[id] ? { ...s, [id]: { ...(s[id] as Celeb), done: true } } : s)), []);
   const readyFired = useRef(false);
   useEffect(() => {
     if (ready && !readyFired.current) { readyFired.current = true; onReady?.(); }
@@ -235,7 +310,7 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
             <img src={bg3d.img.bg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, pointerEvents: 'none' }} />
           ) : !bg3d.pending && <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />}
           {ready && world.items.map((p, i) => (
-            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[i]} svg={sprites.svg} />
+            <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[i]} svg={sprites.svg} celeb={celebs[p.id]} onCelebDone={onCelebDone} />
           ))}
           {bg3d.img ? (
             bg3d.img.fg && <img src={bg3d.img.fg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: world.h * bg3d.img.fgTop, width: world.w, height: world.h * (1 - bg3d.img.fgTop), pointerEvents: 'none' }} />
