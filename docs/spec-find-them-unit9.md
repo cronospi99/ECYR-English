@@ -1,199 +1,198 @@
 # Find Them! — Preset "A1 · Clases 37–38 (Unit 9: What do they look like?)"
 
-Fuente: `public/modules/books/a1-units.js:434` (unidad n:9). Esta spec es el contrato pedagógico; el
-código sigue `traits.ts` / `describe.ts` (ids de cláusula existentes entre comillas invertidas).
-Idioma de glosas: español neutro latinoamericano.
+Fuente real: la app carga `src/content/generated/level-a1.json` = `public/modules/books/a1-units.js:434-486`
+(unidad n:9) + `a1-enrich-b.js` (hair, eyes, good-looking, be like / look like) + `plus-a1.js:341-382`
+(slim / well-built, take after, diálogos, drills "Point without pointing", "Guess who, board edition",
+"Airport pick-up", "Family resemblance", "The one wearing…", quiz con "takes after", línea 381).
+Esta spec es el contrato pedagógico; los ids de cláusula son los de `describe.ts`. Glosas en español neutro
+latinoamericano.
 
 ## 1. Activación y diferencias con A1 normal
 
-- URL: `/findthem?unit=a1-9` (implica `level=A1`). Parámetro opcional `&mode=who|describe|guess`.
-- Botón "Practicar clases 37–38" en la pantalla de selección de nivel A1 y enlace "Jugar Find Them!"
-  desde la ficha de la unidad 9 (apunta a la URL anterior).
-- Cambios con respecto a A1 normal:
-  - Se usa una lista CERRADA de cláusulas (sección 2); cualquier id fuera de la lista se descarta
-    (`ALLOWED_UNIT9: Set<string>`), sin importar su rank CEFR.
-  - Rasgos permitidos únicamente: los de las tablas 2 y 4. Se desactivan piel, sombrero-tipo, patrones,
-    pecas, cicatriz, tatuaje, pendientes, reloj, bufanda, bottoms-color, negativas de barba.
-  - Escenas con objetos y posturas (sección 4) y plantillas de frase de la unidad (sección 3).
-  - Tarjeta de consejo previa a cada partida (sección 5) y feedback en español (sección 6).
-  - Progreso se guarda con clave `findthem:a1-9` (no afecta al progreso A1 normal).
-- Modos: `who` (se lee la descripción y se toca a la persona), `describe` (se ve a la persona y se
-  construye la descripción), `guess` (Guess who: preguntas sí/no). Los tres disponibles.
+- URL: `/findthem?unit=a1-9` (implica `level=A1`); opcional `&mode=who|describe|guess|challenge`.
+- Botón "Practicar clases 37–38" en el selector de nivel A1 y enlace "Jugar Find Them!" en la ficha de la unidad 9.
+- Cambios: lista CERRADA `ALLOWED_UNIT9` (secc. 2); cláusulas nuevas `eyes:*`, `hairColor:dark`, `posture:*` con
+  `unit:'a1-9'` (A1 normal y A2–C1 no las usan; regresión con seed fijo igual que antes); escenas con objetos
+  (secc. 4 y 9); plantillas T1–T6 (secc. 3); tarjetas de consejo (secc. 5); feedback ES (secc. 6);
+  progreso propio `findthem:a1-9`.
+- Rasgos desactivados: piel, tipo de sombrero distinto de hat/cap, patrones, pecas, cicatriz, tatuaje, pendientes,
+  reloj, bufanda, color de pantalón, negativas, paraguas de mano.
+- Modos: `who` (se lee y se toca), `describe` (se ve y se construye), `guess` (Guess who), `challenge` (20–30 personas).
 
-## 2. Rasgos y cláusulas permitidos (lista cerrada)
+## 2. Rasgos y cláusulas (lista cerrada)
 
-Todas las formas van sin artículo inicial; el compositor añade a/an. Rank = A1 dentro del preset.
+Cada adjetivo cuenta como 1 cláusula. Formas exactas inglesas / glosa ES.
 
-| Rasgo | id de cláusula | Forma inglesa exacta | Glosa ES |
+| Rasgo | id | Forma | Glosa ES |
 |---|---|---|---|
-| Altura | `height:tall` / `height:short` | tall / short | alto(a) / bajo(a) (de estatura) |
-| Altura | `height:average` | of average height | de estatura media |
-| Complexión | `build:slim` | slim | delgado(a) |
-| Complexión | `build:wellbuilt` | well-built | de complexión fuerte |
-| Complexión | `build:medium` | of medium build | de complexión media |
-| Edad | `age:child` | a child (boy / girl) | niño(a) |
-| Edad | `age:young` | young | joven |
-| Edad | `age:middle` | middle-aged | de mediana edad |
-| Edad | `age:old` | old | mayor / anciano(a) |
-| Pelo largo/corto | `hairStyle:long` / `hairStyle:short` | long hair / short hair | pelo largo / corto |
-| Pelo forma | `hairStyle:straight` / `hairStyle:curly` | straight hair / curly hair | pelo liso / rizado |
-| Pelo color | `hairColor:black/brown/blond/red/grey` | black / brown / blond / red / grey hair | negro / castaño / rubio / pelirrojo / canoso |
-| Pelo oscuro | (nuevo) `hairColor:dark` | dark hair | pelo oscuro (negro o castaño oscuro) |
+| Altura | `height:tall` / `height:short` | tall / short | alto(a) / bajo(a) |
+| Complexión | `build:slim` / `build:wellbuilt` | slim / well-built | delgado(a) / fornido(a), de complexión fuerte |
+| Edad | `age:young` / `age:middle` / `age:old` | young / middle-aged / old | joven / de mediana edad / mayor |
+| Niño | `age:child` | boy / girl | niño(a) (solo ronda familiar y escenas parque/playa) |
+| Pelo largo/corto | `hairStyle:long` / `short` | long hair / short hair | pelo largo / corto |
+| Pelo forma | `hairStyle:straight` / `curly` | straight / curly | liso / rizado (chino) |
+| Pelo color | `hairColor:black/brown/blond/red/grey` | black / brown / blond(e) / red / grey (gray) hair | negro / castaño / rubio / rojo (pelirrojo/a) / canoso (gris) |
+| Pelo oscuro | `hairColor:dark` (nuevo) | dark hair | pelo oscuro |
 | Calvo | `hairStyle:bald` | bald | calvo |
 | Vello facial | `facial:beard` / `facial:moustache` | a beard / a moustache | barba / bigote |
-| Gafas | `glasses:any` | glasses (is wearing glasses) | gafas / lentes |
-| Ojos | (nuevo) `eyes:brown/blue/green` | brown / blue / green eyes | ojos cafés / azules / verdes |
-| Parte de arriba | `topType:tshirt/shirt/jacket/dress/sweater` + `topColor:*` | a red jacket, a blue T-shirt... | chaqueta roja, camiseta azul... |
-| Parte de abajo | `bottoms:jeans/trousers/shorts/skirt` (sin color) | jeans / trousers / shorts / a skirt | jeans / pantalón / shorts / falda |
+| Gafas | `glasses:any` | glasses | lentes / anteojos / gafas |
+| Ojos (solo guess) | `eyes:brown/blue/green` | brown / blue / green eyes | ojos cafés (marrones) / azules / verdes |
+| Arriba | `topType:tshirt/shirt/jacket/dress/sweater` + `topColor:*` | a red jacket | chaqueta roja |
+| Abajo | `bottoms:jeans/trousers/shorts/skirt` (sin color) | jeans / trousers / shorts / a skirt | jeans / pantalón / shorts / falda |
 | Sombrero | `hat:any`, `hat:cap` | a hat / a cap | sombrero / gorra |
-| Accesorio | `acc:backpack`, `acc:umbrella` | a backpack / an umbrella | mochila / paraguas |
+| Mochila | `acc:backpack` | a backpack | mochila |
+| Postura | `posture:*` | secc. 4 | secc. 4 |
 
-Decisiones:
-- Complexión: solo slim, well-built y medium. `muscular`, `stocky`, `lanky`, `overweight`, `broad-shouldered`,
-  `slender` quedan fuera (no se enseñan; `stocky/lanky` son C1). La persona stocky/lanky/muscular del
-  generador se mapea a: muscular y stocky -> well-built; lanky -> slim. Así la regla de unicidad no deja
-  huecos (se prueba con `test()` del preset, no el de A1).
-- Edad: `age:teen`, `age:twenties` fuera. Teen se trata como "young". Child solo en la ronda de familia
-  y en la escena parque/playa; en el resto de las rondas, 0 niños.
-- Orden de adjetivos: tamaño + edad + forma + color (`tall`, `young`, `curly`, `black`) -> "a tall young
-  woman with long curly black hair". Se mantiene el orden del compositor `describeClauses`:
-  `[height] [age] [build] (man|woman|boy|girl) with [long|short] [straight|curly] [color] hair`.
-  Regla extra: "dark hair" nunca se combina con otro color en la misma frase.
-- Color de ojos: solo es pista donde se ve (sec. 6, guess y zoom). Ver abajo.
-  - Modo `who`: NUNCA es cláusula de solución (en el retrato pequeño no se ve). Solo aparece al
-    hacer zoom máximo (x3): el sprite muestra el iris; entonces puede usarse como cláusula opcional
-    en 1 de cada 4 rondas, siempre acompañada de otra cláusula visible.
-  - Modo `guess`: se muestra "retrato ampliado" de la persona sospechosa al hacer clic ("Look closer")
-    y ahí se ven los ojos; permitido preguntar "Has she got green eyes?".
-  - Modo `describe`: pista opcional solo en el retrato ampliado.
-  - Ojos se cuentan como cláusula en el solver SOLO si `zoomLevel === max`; si no, se ignora.
+Reglas del solver y del generador en el preset:
+- Mapeos del generador: hairColor white -> grey; hairStyle wavy -> curly; ponytail/bun -> long; spiky/receding -> short;
+  `trousers` y `jeans` son distintos (ya no se unen); teen -> adult (young); NO se generan stocky ni lanky;
+  slim/medium/muscular -> well-built SOLO en hombres adultos (mujeres: slim o medium).
+- `medium build` y `average height` nunca son cláusula solución (solo existen como valor del generador).
+- Rasgos graduables (age, height, build) descartan solo a >= 2 escalones: young vs old, tall vs short, slim vs
+  well-built. middle-aged no tiene canas; old siempre tiene pelo gris o es calvo.
+- `dark` = black ∪ brown oscuro; nunca se contrasta dark con brown en la misma multitud ni en la misma frase.
+  Paleta de pelo bien separada: black, brown, blond, red, grey.
+- Con hat/cap el solver NO usa hairStyle (no se ve); las personas calvas nunca llevan sombrero.
+- Ojos: SOLO en modo `guess`, en el retrato ampliado ("Look closer"). Sin zoom x3 en `who`. Nunca son solución
+  en `who`/`describe`.
+- Aceptar variantes: blond/blonde, grey/gray, glasses/lentes (solo UI ES).
 
 ## 3. Plantillas de la descripción objetivo
 
-Cada ronda = 1 plantilla. Selección por rotación para cubrir todas en cada partida de 10 rondas.
+Los enunciados son frases completas. T1 sin coma ("with …") y admite "with a beard / glasses".
 
 | Id | Plantilla | Ejemplo | Cláusulas |
 |---|---|---|---|
-| T1 What-look-like | Pregunta: "What does {she/he} look like?" -> respuesta: "{Subj} is {adj}, with {hair}." | "She is tall and slim, with long curly black hair." | 3 |
-| T2 Adjective order | "Find {a/an} {height} {age} {man/woman} with {hair phrase}." | "Find a tall young woman with long black hair." | 3 |
-| T3 The-one-wearing | "Which one is {name}? — The one wearing {a color item}." | "The one wearing a red jacket." | 1 ropa + 1 rasgo |
-| T4 Noun + participle | "Find the {man/woman/boy/girl} {-ing phrase}." | "the man standing next to the bin" | 1 postura+objeto + 1 rasgo |
-| T5 Combo | "the {tall/short} one wearing {item}" | "the tall one wearing glasses" | 2 |
-| T6 With-feature | "the {man/woman} with {a beard / glasses}" | "the man with the beard" | 1–2 |
+| T1 | "What does {she/he} look like?" -> "{Subj} is {adj} and {adj} with {hair|a beard|glasses}." | "She is tall and slim with long black hair." | 3 |
+| T2 | "Find the {height} {age} {man/woman} with {hair}." (build NUNCA atributivo) | "Find the tall young woman with curly hair." | 3 |
+| T3 | "Which one is {Name}? — The one wearing the red jacket." (acepta a/the) | "The one wearing the red jacket." | 1 ropa (+ 1) |
+| T4 | "Find the {man/woman/boy/girl} {-ing phrase}." | "the man standing next to the bin" | postura + 1 rasgo |
+| T5 | "the {tall/short} one wearing {item}" (rasgo físico va por aquí) | "the tall one wearing glasses" | 2 |
+| T6 | "the {man/woman} with {a beard / glasses}" | "the man with a beard" | 1–2 |
+| TF | Bonus familiar (secc. 5) | "This is Mrs Lee. Find her son. He takes after her: he has curly red hair too." | 4 |
 
-- Cláusulas por ronda: 2 (rondas 1–4), 3 (5–8), 3–4 (9–10). T3, T4, T5 siempre con postura u objeto
-  de escena (sec. 4) cuando la escena los tiene.
-- Multitud: 8 personas (rondas 1–3), 10 (4–7), 12 (8–10). Máx. 2 niños por multitud en la escena
-  familiar; 0 en el resto.
-- Unicidad: `makePuzzle` ejecuta el solver con `ALLOWED_UNIT9`: para cada descripción, el número de
-  personas que cumplen TODAS las cláusulas (incluida postura/objeto) debe ser exactamente 1; si no,
-  se añade una cláusula extra o se regenera. Las cláusulas con "the one" exigen que el rasgo principal
-  sea verdad solo para 1 en el grupo implícito. Con ojos solo se evalúan en zoom máximo.
-- Tras un acierto con T1, mostrar la frase completa con la pregunta y la respuesta (refuerzo).
+- Orden: tamaño + edad + forma + color; hair = largo -> forma -> color ("long curly black hair"); máx. 2 adjetivos de pelo por frase.
+- Build solo como predicado ("She is tall and slim"), nunca "a slim woman".
+- Cláusulas por ronda: 2 (rondas 1–3), 3 (4–10); 4 solo en bonus familiar.
+- Multitud: 12 (rondas 1–3), 16 (4–7), 20 (8–10). `challenge`: 20–30. `guess`: 8–12 personas, 6 preguntas.
+- Unicidad: `makePuzzle` ejecuta el solver con `ALLOWED_UNIT9`; exactamente 1 solución; >= 50 % de los señuelos
+  fallan exactamente 1 cláusula (señuelos "casi iguales").
+- Toques: 3 intentos y luego se revela; bonus por tiempo. Toque erróneo: mensaje EN + ES con la primera cláusula que falla:
+  "Not this one: she isn't wearing glasses. / Ella no lleva lentes."
 
-## 4. Escenas: objetos, posturas y verbos
+## 4. Objetos de escena, posturas y verbos
 
-Lista cerrada de objetos (A1): bench, tree, lamppost, bin, fountain, bus stop, ticket machine, kiosk,
-stage, umbrella (de playa), sun lounger, door, flag, table, bag, phone, book, ice cream.
-Preposiciones permitidas: next to, near, on, under, in front of, behind. (Prohibidas: beside, opposite,
-by, against, in the middle of.)
+Preposiciones permitidas: next to, near, on, under, in front of. "at" solo con bus stop (máx. 1 persona en la
+parada por ronda). Prohibidas: beside, opposite, by, against, behind, in the middle of.
+Verbos -ing: standing, sitting, waiting, talking to, reading, holding, eating (leaning on queda fuera; se usa
+"standing next to the lamppost").
 
-Verbos -ing: standing, sitting, leaning on, waiting, talking to, reading, holding, eating.
-Estructuras: "standing next to the bin", "sitting on the bench", "leaning on the lamppost",
-"waiting at the bus stop" (at = única excepción, solo con bus stop y ticket machine), "talking to {a woman}",
-"reading a book", "holding an umbrella", "eating an ice cream", "wearing a red jacket".
-
-| Escena | Objetos | Posturas / cláusulas posibles |
+| Postura (`posture:*`) | Frase | Ancla |
 |---|---|---|
-| Park | bench, tree, lamppost, bin, fountain | sitting on the bench; standing under the tree; leaning on the lamppost; standing next to the bin; reading a book; eating an ice cream |
-| Station | bus stop, ticket machine, kiosk, bench, lamppost | waiting at the bus stop; standing in front of the ticket machine; sitting on the bench; standing near the kiosk; holding a bag; talking to a woman |
-| Festival | stage, flag, tree, table, lamppost | standing in front of the stage; standing behind the table; standing under the flag; talking to a man; holding an umbrella |
-| Beach | sun lounger, umbrella, tree (palma), bin | sitting on the sun lounger; standing under the umbrella; reading a book; eating an ice cream; standing next to the bin |
+| sitting_on | sitting on the bench / the sun lounger | bench, sun_lounger |
+| standing_next_to | standing next to the bin / tree / lamppost / flag / kiosk / fountain / beach umbrella | cualquier |
+| waiting_at | waiting at the bus stop | bus_stop |
+| standing_in_front_of | standing in front of the stage / ticket machine / table | stage, ticket_machine, table |
+| sin ancla | reading a book; eating an ice cream; holding a bag; talking to a woman/man | propiedad de la persona |
 
-Reglas: máx. 1 persona por postura+objeto por ronda objetivo (puede haber otras con el mismo objeto
-solo si difieren en otro rasgo ya incluido en la frase). Los glosarios ES: sitting = sentado(a),
-standing = de pie, leaning on = apoyado(a) en, waiting = esperando, talking to = hablando con,
-reading = leyendo, holding = sosteniendo, eating = comiendo; bench = banca, lamppost = poste de luz /
-farola, bin = papelera / caneca, fountain = fuente, bus stop = parada de autobús, ticket machine =
-máquina de boletos, stage = escenario, sun lounger = tumbona, kiosk = quiosco.
+Por escena: Park (bench, tree, lamppost, bin, fountain); Station (bus stop, ticket machine, kiosk, bench, lamppost);
+Festival (stage, flag, table, tree, lamppost; "standing next to the flag", no "under"); Beach (sun lounger,
+beach umbrella, palm tree, bin; sin paraguas de mano). Máx. 1 persona objetivo por ancla por ronda; otras personas
+en el mismo ancla solo si difieren en una cláusula ya incluida en la frase.
+Glosa ES: sitting = sentado(a); standing = de pie; waiting = esperando; talking to = hablando con; reading =
+leyendo; holding = sosteniendo; eating = comiendo; bench = banca; lamppost = poste de luz; bin = bote de basura (caneca);
+fountain = fuente; bus stop = parada de autobús; ticket machine = máquina de boletos; kiosk = quiosco; stage =
+escenario; flag = bandera; sun lounger = silla de playa (tumbona); beach umbrella = sombrilla de playa.
 
-## 5. Lo no visual (tarjetas de consejo antes de la partida)
+## 5. Lo no visual
 
-- **look like vs be like (calentamiento):** tarjeta al empezar: "What does she look like?" / "What is she
-  like?" y mini pregunta de 1 clic (2 por partida, 3 opciones, una correcta):
-  "___ does he look like? — He is tall with a beard." Opciones: What / How / Who (What). Y "What is she
-  like? — Very friendly." -> elegir si se refiere a aspecto o personalidad. Se muestra antes de la
-  ronda 1 y antes de la ronda 6; puntaje separado (no resta vidas).
-- **good-looking:** NO es pista (no identifica a nadie). Aparece solo en el glosario/tarjeta con el
-  texto: "good-looking = guapo(a) / atractivo(a). Es una opinión, no una descripción objetiva: no
-  ayuda a encontrar a una persona. Usa datos que se vean (hair, glasses, clothes)." No se usa en
-  descripciones objetivo; solo en el modo guess, si el jugador pregunta "Is he good-looking?", la
-  respuesta del juego es "I can't say! Use a feature you can see." (sin penalización).
-- **take after (ronda "Family resemblance"):** SÍ va, como ronda bonus opcional (ronda 10, solo
-  `mode=who`, escena park o festival). Es extensión (la unidad no lo enseña en el libro; usa
-  "look like someone"). Mantener A1: familias de 2 personas con el mismo pelo; enunciado:
-  "Find the boy who looks like his mother: curly red hair." (look like, no take after).
-  `take after` se muestra solo en la tarjeta como nota "take after = parecerse a (rasgo heredado), B1:
-  no entra en las rondas". Esto evita meter vocabulario B1 y reutiliza "look like" de la unidad.
-  Solver: el niño y su madre comparten `hairColor` + `hairStyle`; los otros pares no coinciden.
+- **look like vs be like:** tarjeta de consejo antes de las rondas 1 y 6, con 2 microítems (puntaje aparte, no resta vidas):
+  "___ does he look like? — He is tall with a beard." (What / Where / Who). Feedback específico de "Who": "Who pregunta por la
+  identidad (¿quién es?), no por el aspecto." Y "What is she like? — Very friendly." (aspecto o personalidad).
+- **good-looking** (= atractivo(a), lindo(a)): no es pista. Botón "trampa" en guess: no gasta pregunta; respuesta "I can't say! Ask
+  about something you can see." En el glosario: opinión, no descripción objetiva.
+- **take after:** SÍ entra (plus-a1.js:346 y test 381). Ronda bonus familiar (TF) en la ronda 10, solo `who`, escenas park/festival:
+  la madre/padre resaltado ("This is Mrs Lee. Find her son. He takes after her: he has curly red hair too."), alternando con
+  "He looks like his mother." Los hijos comparten hairColor + hairStyle con el progenitor; los otros pares no.
+  Microítem de calentamiento: "He ___ his father — same eyes, same voice." (takes after / looks after / takes like).
+  Feedback ES: "take after = parecerse a un familiar mayor; look after = cuidar." "takes like" no existe.
 
-## 6. Modos describe, guess y feedback
+## 6. Modos describe y guess; feedback ES
 
-**describe / parejas:** frases modelo con huecos (arrastrar chips): "She is [tall] and [slim]. She has
-[long curly] [black] hair." / "He is wearing [a blue jacket] and [jeans]." / "The one [sitting on the
-bench]." Orden fijo de chips por tipo (tamaño, edad, forma, color). Modo pareja (2 jugadores, QR):
-A describe a la persona en pantalla; B la encuentra en su multitud (T1/T3/T4).
+**describe:** chips separados, orden libre con validación de orden gramatical; frases modelo: "She is [tall] and [slim] with
+[long] [curly] [black] hair." / "He is wearing [a blue jacket] and [jeans]." / "The one [sitting on the bench]." Modo pareja (QR):
+A describe, B encuentra en su multitud.
 
-**guess (Guess who):** el jugador hace preguntas sí/no; solo estas plantillas:
-- "Has he/she got {a beard / a moustache / long hair / short hair / curly hair / straight hair / glasses / {color} eyes}?"
-- "Is he/she {tall / short / slim / well-built / young / middle-aged / old / bald}?"
-- "Is he/she wearing {glasses / a hat / a cap / a {color} {top}}?"
-- "Is he/she {sitting on the bench / standing next to the bin / leaning on the lamppost / waiting at
-  the bus stop / reading a book / talking to a woman}?"
-Máximo 5 preguntas (igual que el drill "Guess who": five questions or fewer). Preguntas fuera de la
-plantilla no se aceptan: botón "Choose a question".
+**guess:** preguntas sí/no, solo estas plantillas (6 máx.): principal "Does he/she have {a beard / a moustache / long hair / short hair /
+curly hair / straight hair / glasses / {color} eyes}?"; se acepta "Has he/she got …?". Además: "Is he/she {tall / short / slim / well-built /
+young / middle-aged / old / bald}?" (middle-aged ok; atenuar descartados), "Is he/she wearing {glasses / a hat / a cap / a {color} {top}}?",
+"Is he/she {sitting on the bench / standing next to the bin / waiting at the bus stop / reading a book / talking to a woman}?".
 
-**Feedback ES (errores típicos):**
-
-| Error del jugador (opción o texto) | Mensaje en español |
+| Error | Mensaje ES |
 |---|---|
-| "She looks like tall" | Después de "look like" no va un adjetivo. Para describir di directamente: "She is tall". "Look like" se usa con sustantivo: "She looks like her mother". |
-| "What is she look like?" | La pregunta correcta es "What does she look like?": usamos does + verbo base, sin "is". |
-| "What does she like?" / "What is she look like" | "What does she like?" pregunta por gustos. Para aspecto: "What does she look like?". Para personalidad: "What is she like?". |
-| "The man is standing there is my father" | No uses "is" dentro de la frase con -ing: "the man standing there". |
-| "The one wears a red jacket" / "The one is wearing…" | Después de "the one" va el participio: "the one wearing a red jacket". |
-| "She has a dark long hair" | El pelo es incontable: sin "a". Y el orden es tamaño → forma → color: "long dark hair" (o "long curly black hair"). |
-| "a young tall woman" | Orden: tamaño + edad: "a tall young woman". |
-| "She has blue eye" | "Eyes" va en plural: "blue eyes". |
-| "He is wearing a glasses" | "Glasses" siempre es plural: "wearing glasses". |
-| "The woman in the bench" | Sobre una banca: "sitting on the bench". |
-| "He has a moustache beard" | Son rasgos distintos: "a beard" o "a moustache" (barba / bigote). |
-| Tocó a la persona equivocada | "Not this one. Check: {primera cláusula que falla}", con la glosa ES y la pista concreta ("Mira el pelo: ella tiene pelo liso, no rizado"). |
+| She looks like tall | Después de "look like" va un sustantivo: "She looks like her mother". Para un adjetivo: "She is tall". |
+| What is she look like? / How is she look like? | "What does she look like?": does + verbo base; la palabra para aspecto es what. |
+| How is she? / How is she like? | "How is she?" pregunta por el estado ahora. Aspecto: "What does she look like?" |
+| What does she like? | Eso pregunta por gustos. Aspecto: "What does she look like?"; personalidad: "What is she like?" |
+| The man is standing there is my uncle | La frase con -ing no lleva "is": "the man standing there". |
+| The one who wearing a hat / The one wears a hat | Forma -ing sin "who": "the one wearing a hat". Se acepta "the one who is wearing". |
+| The one with the red is my sister | El color necesita su sustantivo: "the one in the red jacket". Se aceptan "the one in the red jacket / with glasses". |
+| She has a dark long hair | "Hair" no lleva "a". Orden: largo -> forma -> color: "long dark hair". |
+| She has the hair long / He has beard | "She has long hair" (adjetivo antes del sustantivo). "He has a beard" (con "a"). |
+| a young tall woman | Sugerencia suave: el orden natural es tamaño + edad: "a tall young woman". |
+| She has blue eye | "Eyes" va en plural: "blue eyes". |
+| He is wearing a glasses | "Glasses" es plural: "wearing glasses". |
+| The woman in the bench | Sobre una banca: "sitting on the bench". |
+| Toque erróneo | Mensaje EN + ES con la primera cláusula que falla. |
 
 ## 7. Ajuste de rangos CEFR
 
-Solo dentro del preset (sin tocar `rank` global): `unit9Rank(id) => 0` para los ids de la sección 2.
-Cambiar el rank global es innecesario y rompe A2–C1 (menos cláusulas para su filtro "A1 no lo tiene").
-Cambios en `ALL` solo para añadir `hairColor:dark`, `eyes:*` y las posturas (nuevos ids `posture:*`),
-definidos con `rank: 0` y marcados `unit: 'a1-9'` para que el modo A1 normal no los use.
-Excepción recomendada para el glosario global: `middle-aged` pasa de C1 a A2 (aparece en la unidad
-y es una palabra de uso común); el resto (beard, moustache, straight, curly, slim, well-built) queda en
-su rank y se eleva solo con el preset.
-Sin cambios en `makePuzzle` para niveles A2–C1 (filtro `c.unit && preset !== c.unit` descarta).
+No se tocan los ranks globales. Dentro del preset `unit9Rank(id) = 0`. Si acaso, solo glosario global: `middle-aged` C1 -> B1.
+Ids nuevos con `unit:'a1-9'`; `makePuzzle` los descarta cuando `preset !== c.unit` (A1 normal y A2–C1 no cambian).
 
 ## 8. Criterios de aceptación
 
-1. 100 % de estos términos aparecen en al menos una ronda en una partida de 10 rondas o en el glosario:
-   tall, short, slim, well-built, young, middle-aged, old, long, short, straight, curly, dark, beard,
-   moustache, glasses, eyes, wear, look like, be like, the one wearing, el patrón "noun + -ing".
-2. Cada descripción identifica EXACTAMENTE 1 persona (test automático sobre 500 rondas generadas por
-   escena y modo: `solutions.length === 1`).
-3. 0 cláusulas fuera de `ALLOWED_UNIT9` (assert en tests; 500 rondas).
-4. 0 frases con preposiciones fuera de {next to, near, on, under, in front of, behind, at (bus stop)}.
-5. T1, T3 y T4 aparecen al menos 2 veces en cada partida de 10 rondas; T2, T5, T6 al menos 1.
-6. Cada escena usa al menos 3 de sus objetos y 3 de sus posturas en 10 rondas.
-7. El color de ojos nunca decide la solución salvo en zoom máximo o guess/ retrato ampliado.
-8. Cada error de la tabla de feedback (sec. 6) tiene mensaje ES y se cubre con una prueba de unidad
-   (mapeo errorId -> texto no vacío).
-9. Ningún texto contiene "good-looking" como pista objetivo.
-10. A1 normal y A2–C1 generan los mismos puzzles que antes (regresión con seed fijo).
+1. 100 % de estos términos aparecen en al menos una ronda o en el glosario de una partida: tall, short, slim, well-built, young,
+   middle-aged, old, long, short, straight, curly, dark, beard, moustache, glasses, eyes (guess), wear, look like, be like, take after,
+   good-looking (glosario), "the one wearing", patrón "noun + -ing".
+2. 500 rondas generadas por escena y modo: `solutions.length === 1`.
+3. 0 cláusulas fuera de `ALLOWED_UNIT9` y 0 preposiciones fuera de la lista (secc. 4).
+4. >= 50 % de señuelos fallan exactamente 1 cláusula; los rasgos graduables nunca descartan a un solo escalón.
+5. T1, T3, T4 al menos 2 veces por partida de 10 rondas; T2, T5, T6 al menos 1; TF en ronda 10.
+6. Cada escena usa >= 3 objetos y >= 3 posturas en 10 rondas; máx. 1 persona objetivo por ancla.
+7. Ojos nunca deciden en `who`/`describe`; 0 apariciones de stocky/lanky/medium build/average height como cláusula.
+8. Cada error de la secc. 6 tiene mensaje ES no vacío (prueba errorId -> texto).
+9. A1 normal y A2–C1 generan los mismos puzzles (seed fijo).
+
+## 9. Contrato para 3D / layout (anclas por escena)
+
+Cada ancla: `id`, nombre EN, glosa ES, posturas admitidas, cantidad aproximada. El layout asigna personas a las anclas
+(sentadas en `sitting_on`; de pie en un punto marcado alrededor para las demás); cada ancla expone `slots` (posiciones) con
+`facing`. Las posturas del 3D deben coincidir con `posture:*`.
+
+| Escena | id | EN | ES | Postura admitida | Cant. |
+|---|---|---|---|---|---|
+| park | `bench` | bench | banca | sitting_on | 4 |
+| park | `tree` | tree | árbol | standing_next_to | 4 |
+| park | `lamppost` | lamppost | poste de luz | standing_next_to | 3 |
+| park | `bin` | bin | bote de basura | standing_next_to | 2 |
+| park | `fountain` | fountain | fuente | standing_next_to, standing_in_front_of | 1 |
+| station | `bus_stop` | bus stop | parada de autobús | waiting_at | 1 |
+| station | `ticket_machine` | ticket machine | máquina de boletos | standing_in_front_of | 2 |
+| station | `kiosk` | kiosk | quiosco | standing_next_to | 1 |
+| station | `bench` | bench | banca | sitting_on | 3 |
+| station | `lamppost` | lamppost | poste de luz | standing_next_to | 2 |
+| festival | `stage` | stage | escenario | standing_in_front_of | 1 |
+| festival | `flag` | flag | bandera | standing_next_to | 3 |
+| festival | `table` | table | mesa | standing_in_front_of, standing_next_to | 2 |
+| festival | `tree` | tree | árbol | standing_next_to | 2 |
+| festival | `lamppost` | lamppost | poste de luz | standing_next_to | 2 |
+| beach | `sun_lounger` | sun lounger | silla de playa | sitting_on | 4 |
+| beach | `beach_umbrella` | beach umbrella | sombrilla de playa | standing_next_to | 3 |
+| beach | `palm_tree` | palm tree | palmera | standing_next_to | 2 |
+| beach | `bin` | bin | bote de basura | standing_next_to | 1 |
+
+Reglas: separación mínima entre anclas para que un ancla no quede tapada por otra; las anclas son visibles a tamaño de HUD
+(>= 48 px de alto en la vista por defecto); cada slot de `sitting_on` mide una persona sentada; la multitud (12–20, `challenge`
+hasta 30) debe tener >= 60 % de personas sin ancla de pie en el suelo. Personas sin ancla pueden tener "reading / eating / holding /
+talking to" (propiedades, no objetos 3D salvo bolsa e helado, que son props pequeños opcionales).
