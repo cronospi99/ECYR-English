@@ -53,6 +53,10 @@ export type BottomColor = (typeof BOTTOM_COLORS)[number];
 export type Shoes = (typeof SHOES)[number];
 export type Accessory = (typeof ACCESSORIES)[number];
 export type Flag = (typeof FLAGS)[number];
+export const POSTURES = ['standing', 'sitting_on', 'standing_next_to', 'waiting_at', 'standing_in_front_of'] as const;
+export type Posture = (typeof POSTURES)[number];
+export const EYES = ['brown', 'blue', 'green'] as const;
+export type Eyes = (typeof EYES)[number];
 
 /** Descripción completa (y verdad de juego) de un personaje. Las arrugas se derivan de `age`. */
 export interface Traits {
@@ -88,6 +92,12 @@ export interface Traits {
   tattoo: boolean;
   earrings: boolean;
   watch: boolean;
+  /** Preset "A1 · Clases 37–38": postura respecto a un ancla de la escena (ver anchors.ts). Ausente = de pie sin ancla. */
+  posture?: Posture;
+  /** Id del ancla: tipo (`bench`) o instancia (`bench-2`). Solo con `posture` distinta de `standing`. */
+  anchorId?: string;
+  /** Color de ojos (solo preset A1-9, modo guess, retrato ampliado). */
+  eyes?: Eyes;
 }
 
 const w = (word: string, cefr: Cefr, safe: boolean): TraitWord => ({ word, cefr, safe });
@@ -323,4 +333,47 @@ export function randomTraits(rng: Rng, opts: RandomTraitsOptions = {}): Traits {
     watch: rng() < 0.14,
   };
   return normalizeTraits({ ...base, ...opts.fixed });
+}
+
+// ─────────────────── preset "A1 · Clases 37–38 (Unit 9)" ───────────────────
+
+/**
+ * Mapea unos rasgos genéricos al vocabulario cerrado de la unidad 9 (spec §2). Pura y determinista salvo
+ * `eyesRoll` (0–1). No afecta a los niveles normales: solo la llama el generador del preset.
+ */
+export function mapUnit9(input: Traits, eyesRoll: number): Traits {
+  const t: Traits = { ...input, accessories: input.accessories.filter((a) => a === 'backpack') };
+  if (t.age === 'teen') t.age = 'adult';
+  if (t.hairStyle === 'wavy') t.hairStyle = 'curly';
+  else if (t.hairStyle === 'ponytail' || t.hairStyle === 'bun') t.hairStyle = 'long';
+  else if (t.hairStyle === 'spiky' || t.hairStyle === 'receding') t.hairStyle = 'short';
+  // pelo: viejo = gris (o calvo); joven y mediana edad sin canas
+  if (t.hairStyle !== 'bald') {
+    if (t.age === 'senior') t.hairColor = 'grey';
+    else if (t.hairColor === 'white' || t.hairColor === 'grey') t.hairColor = t.age === 'middle' ? 'black' : 'brown';
+  }
+  // complexión: sin stocky/lanky; fornido solo en hombres adultos
+  if (t.build === 'stocky') t.build = 'medium';
+  if (t.build === 'lanky') t.build = 'slim';
+  if (t.build === 'muscular' && (t.gender === 'female' || t.age === 'child')) t.build = 'medium';
+  if (t.age === 'child') { t.build = t.build === 'slim' ? 'slim' : 'medium'; if (t.height === 'tall') t.height = 'average'; }
+  // ropa
+  if (t.top === 'hoodie') t.top = 'sweater';
+  t.topPattern = 'plain';
+  t.accessoryPattern = 'plain';
+  t.freckles = false; t.scar = false; t.tattoo = false; t.earrings = false; t.watch = false;
+  if (t.facialHair === 'stubble') t.facialHair = 'none';
+  if (t.glasses === 'sun') t.glasses = 'round';
+  if (t.hairStyle === 'bald') t.hat = 'none';
+  if (t.hat === 'none') t.hatColor = null;
+  t.hairColor = t.hairStyle === 'bald' ? null : t.hairColor ?? 'brown';
+  t.beardColor = t.facialHair === 'none' ? null : t.hairColor ?? 'brown';
+  if (t.hat !== 'none' && t.hatColor === null) t.hatColor = 'red';
+  t.eyes = input.eyes ?? (eyesRoll < 0.5 ? 'brown' : eyesRoll < 0.75 ? 'blue' : 'green');
+  return t;
+}
+
+/** Persona del preset: genérico + mapeo cerrado. */
+export function randomTraitsUnit9(rng: Rng, opts: RandomTraitsOptions = {}): Traits {
+  return mapUnit9(randomTraits(rng, opts), rng());
 }

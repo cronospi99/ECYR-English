@@ -1,5 +1,7 @@
 /** "Find Them!" — colocación de la multitud en 3 franjas de profundidad (escala 0,6 / 0,8 / 1). */
-import { mulberry32, type Traits } from './traits';
+import { mulberry32, type Posture, type Traits } from './traits';
+import { anchorsOf, type Anchor } from './anchors';
+import type { SceneId } from './sceneList';
 
 export const CHAR_H = 220; // alto en mundo del personaje más cercano (viewBox 100:236)
 export const CHAR_RATIO = 100 / 236;
@@ -17,6 +19,11 @@ export interface Placed {
   bobDur: number;
   walkDur: number;
   isTarget: boolean;
+  /** Preset A1-9: postura y ancla (solo si la persona está junto a un objeto de la escena). */
+  posture?: Posture;
+  anchorId?: string;
+  /** Hacia dónde mira (1 = derecha) cuando está anclada. */
+  facing?: 1 | -1;
 }
 export interface World { w: number; h: number; items: Placed[] }
 
@@ -27,7 +34,13 @@ export function worldSize(n: number): { w: number; h: number } {
 /** Rangos de línea de suelo (fracción del alto del mundo) por franja. */
 export const BAND_Y: ReadonlyArray<readonly [number, number]> = [[0.4, 0.54], [0.57, 0.72], [0.75, 0.97]];
 
-export function layoutCrowd(crowd: Traits[], seed: number): World {
+export interface LayoutOpts {
+  /** Si se indica (preset A1-9): las personas con `anchorId` van junto a su ancla y el resto lejos de las anclas. */
+  scene?: SceneId;
+}
+
+export function layoutCrowd(crowd: Traits[], seed: number, opts: LayoutOpts = {}): World {
+  const anchors: Anchor[] = opts.scene ? anchorsOf(opts.scene) : [];
   const rng = mulberry32(seed ^ 0x9e3779b9);
   const n = crowd.length;
   const { w: W, h: H } = worldSize(n);
@@ -45,7 +58,35 @@ export function layoutCrowd(crowd: Traits[], seed: number): World {
   };
   // objetivo primero (más limpio), luego el resto
   const seq = [0, ...order.slice(1)];
+  const slotUse = new Map<string, number>();
+  const nearAnchor = (x: number, w: number, base: number, h: number): boolean => {
+    for (const a of anchors) {
+      const asc = BAND_SCALE[a.band];
+      const half = (a.width * asc) / 2 + w * 0.5;
+      const ax = a.x * W;
+      if (x + w > ax - half && x < ax + half && Math.abs(base - a.y * H) < h * 0.8) return true;
+    }
+    return false;
+  };
   seq.forEach((idx, k) => {
+    const tr = crowd[idx] as Traits;
+    const anc = anchors.length && tr.anchorId && tr.posture ? anchors.find((a) => a.id === tr.anchorId) : undefined;
+    const slotIx = anc ? (slotUse.get(anc.id) ?? 0) : 0;
+    if (anc && slotIx < anc.slots.length) {
+      slotUse.set(anc.id, slotIx + 1);
+      const sl = anc.slots[slotIx] as Anchor['slots'][number];
+      const sc2 = BAND_SCALE[anc.band];
+      const h2 = CHAR_H * sc2;
+      const w2 = h2 * CHAR_RATIO * 1.05;
+      const cx = anc.x * W + sl.dx * sc2;
+      const x2 = Math.max(40, Math.min(W - 40 - w2, cx - w2 / 2));
+      rng(); // mantiene la secuencia aleatoria estable
+      items.push({
+        id: idx, traits: tr, band: anc.band, x: x2, y: anc.y * H - h2, w: w2, h: h2, walker: false, dir: sl.facing,
+        bobDelay: rng() * 2, bobDur: 1.5 + rng() * 1.2, walkDur: 20, isTarget: idx === 0, posture: tr.posture, anchorId: anc.id, facing: sl.facing,
+      });
+      return;
+    }
     const band = k === 0 ? (([1, 2, 2, 1, 0] as const)[Math.floor(rng() * 5)] as 0 | 1 | 2) : bands[idx] as 0 | 1 | 2;
     const sc = BAND_SCALE[band];
     const h = CHAR_H * sc;
@@ -64,8 +105,8 @@ export function layoutCrowd(crowd: Traits[], seed: number): World {
         worst = Math.max(worst, overlap(cand, o));
         if (worst > thr) break;
       }
-      if (worst <= thr) {
-        const walker = k !== 0 && rng() < 0.22;
+      if (worst <= thr && !(anchors.length && att < 540 && nearAnchor(x, w, base, h))) {
+        const walker = k !== 0 && rng() < 0.22 && !anchors.length;
         best = {
           id: idx, traits: crowd[idx] as Traits, band, ...cand, walker, dir: rng() < 0.5 ? 1 : -1,
           bobDelay: rng() * 2, bobDur: 1.5 + rng() * 1.2, walkDur: 14 + rng() * 14, isTarget: idx === 0,

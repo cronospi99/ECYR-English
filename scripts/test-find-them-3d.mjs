@@ -9,7 +9,12 @@
  * de rasgos sin excepciones ni sprites vacíos; tiempos 30/60/100 sprites (referencia relativa: en
  * SwiftShader la GPU es la CPU); modos who / describe / guess; toque, zoom y arrastre; modo por
  * equipos (móvil real contra un anfitrión simulado por el relay local); y que el renderer se libera
- * al salir del juego.
+ * al salir del juego. Fase 3: manos con dedos sin draw calls extra, bloom solo en el fondo del
+ * festival (los sprites no cambian), celebración 3D al acertar sin contextos WebGL nuevos ni fugas,
+ * y fallback con prefers-reduced-motion. Fase 4: los 14 objetos ancla como sprites 3D (sin fugas), anclas
+ * visibles (≥ 48 px a zoom normal) y ordenadas por profundidad con las personas, gente sentada sobre bancas y
+ * tumbonas, rayos X para quien queda detrás de un objeto, atrezo de bandas sin tipos de ancla, retrato 3D
+ * "Look closer" con iris de color legible, y en equipos la celebración solo tras confirmar el acierto.
  */
 import { spawn } from 'node:child_process';
 import net from 'node:net';
@@ -56,6 +61,15 @@ const errors = [];
 async function newPage(browser, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...opts });
   await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
+  // cuenta los lienzos que piden un contexto WebGL (la celebración no debe crear contextos nuevos)
+  await ctx.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    window.__glCtx = 0;
+    HTMLCanvasElement.prototype.getContext = function (type, ...a) {
+      if (/webgl/.test(String(type)) && !this.__ftCounted) { this.__ftCounted = true; window.__glCtx++; }
+      return orig.call(this, type, ...a);
+    };
+  });
   const page = await ctx.newPage();
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
@@ -119,14 +133,124 @@ async function main() {
     const m0 = await page.evaluate(() => window.__ft3d.memory());
     await page.evaluate(() => window.__ft3d.time(30, 991));
     const m1 = await page.evaluate(() => window.__ft3d.memory());
+    const h0 = await page.evaluate(() => window.__ft3d.spriteHash(window.__ft3d.uniform(4242)));
     const bakes = {};
     for (const sc of ['park', 'station', 'festival', 'beach']) bakes[sc] = await page.evaluate((sc) => window.__ft3dBake(5, 2900, 1450, sc), sc);
+    const h1 = await page.evaluate(() => window.__ft3d.spriteHash(window.__ft3d.uniform(4242)));
     const m2 = await page.evaluate(() => window.__ft3d.memory());
     report.leak = { m0, m1, m2, bakes };
     ok(m1.geometries <= m0.geometries + 2 && m1.textures <= m0.textures + 2, `sin fugas al generar sprites (geo ${m0.geometries}→${m1.geometries}, tex ${m0.textures}→${m1.textures})`);
     ok(m2.geometries <= m1.geometries + 2 && m2.textures <= m1.textures + 2, `sin fugas al hornear las 4 escenas (geo ${m1.geometries}→${m2.geometries}, tex ${m1.textures}→${m2.textures})`);
     for (const [sc, b] of Object.entries(bakes)) ok(!!b && b.tiles > 0, `horneado ${sc}: ${b?.ms} ms, ${b?.tiles} teselas, ${b?.calls} draw calls, ${b?.triangles} triángulos`);
+    // bloom real solo en el fondo del festival; los sprites de personas salen idénticos antes y después
+    const fb = bakes.festival?.bloom;
+    ok(!!fb && fb.threshold > 0 && fb.w > 0 && !bakes.park.bloom && !bakes.station.bloom && !bakes.beach.bloom, `bloom con umbral solo en el fondo del festival (${JSON.stringify(fb)})`);
+    report.spriteHash = { h0, h1 };
+    ok(!!h0 && h0.hash === h1.hash && h1.rt && h1.toneMapping === h0.toneMapping && h1.exposure === h0.exposure && h1.autoShadow, `el bloom no toca los sprites: misma huella de píxeles antes/después de hornear (${h0?.hash} = ${h1?.hash}), estado del renderer restaurado`);
+    // manos: 4 dedos + pulgar fusionados con la piel (sin draw calls extra)
+    const anat = await page.evaluate(() => Array.from({ length: 24 }, (_, i) => window.__ft3d.anatomy(window.__ft3d.uniform(500 + i))));
+    const dMax = Math.max(...anat.map((a) => a.meshes - a.meshesNoHands));
+    report.anatomy = { meshesAvg: Math.round((anat.reduce((a, b) => a + b.meshes, 0) / anat.length) * 10) / 10, meshesMax: Math.max(...anat.map((a) => a.meshes)), extraForHands: dMax };
+    ok(anat.every((a) => a.fingers === 10) && dMax <= 6, `manos con dedos: 10 dedos por persona, +${dMax} draw calls por pase (mallas ${report.anatomy.meshesAvg} de media, máx ${report.anatomy.meshesMax})`);
+    // celebración 3D: hoja de fotogramas en el mismo renderer, sin fugas ni contextos nuevos
+    const gl0 = await page.evaluate(() => window.__glCtx);
+    const mc0 = await page.evaluate(() => window.__ft3d.memory());
+    const cel = [];
+    for (const k of [11, 12, 13]) cel.push(await page.evaluate((k) => window.__ft3d.celebrate(window.__ft3d.uniform(k), 'std', false), k));
+    await page.evaluate(() => window.__ft3d.dropCelebrations());
+    const mc1 = await page.evaluate(() => window.__ft3d.memory());
+    const gl1 = await page.evaluate(() => window.__glCtx);
+    report.celebration = cel;
+    const c0 = cel[cel.length - 1];
+    ok(cel.every((c) => c.frames >= 20 && c.durMs <= 1200), `celebración: ${c0.frames} fotogramas en ${c0.durMs} ms (${c0.fw}×${c0.fh}, ${c0.callsPerFrame} draw calls y ${c0.trianglesPerFrame} triángulos por fotograma, ${c0.ms} ms, ${(c0.bytes / 1048576).toFixed(1)} MB)`);
+    ok(gl1 === gl0 && mc1.geometries <= mc0.geometries + 1 && mc1.textures <= mc0.textures + 2, `celebración sin contextos WebGL nuevos (${gl0}→${gl1}) ni fugas (geo ${mc0.geometries}→${mc1.geometries}, tex ${mc0.textures}→${mc1.textures})`);
+    // fase 4: objetos ancla (14 tipos) y atrezo como sprites, sin fugas
+    const TYPES = ['bench', 'sun_lounger', 'tree', 'lamppost', 'bin', 'fountain', 'bus_stop', 'ticket_machine', 'kiosk', 'stage', 'flag', 'table', 'beach_umbrella', 'palm_tree'];
+    const anc = await page.evaluate((T) => T.map((t) => { const r = window.__ft3d.anchorRaw(t, 'std'); return { t, ms: r.ms, calls: r.calls, tris: r.triangles, meshes: r.meshes, w: r.w, h: r.h }; }), TYPES);
+    const dec = await page.evaluate(() => ['bike_rack', 'ice_cream_cart', 'planter', 'vending', 'luggage_cart', 'hay', 'balloons', 'surfboards', 'sandcastle', 'cooler', 'kayak', 'shower'].map((t) => { const r = window.__ft3d.anchorRaw(t, 'std'); return { t, calls: r.calls, meshes: r.meshes, h: r.h }; }));
+    // segunda pasada: las texturas procedurales compartidas ya están en caché → no debe crecer nada
+    const ma0 = await page.evaluate(() => window.__ft3d.memory());
+    await page.evaluate((T) => T.forEach((t) => window.__ft3d.anchorRaw(t, 'std')), [...TYPES, 'bike_rack', 'ice_cream_cart', 'planter', 'vending', 'luggage_cart', 'hay', 'balloons', 'surfboards', 'sandcastle', 'cooler', 'kayak', 'shower']);
+    const ma1 = await page.evaluate(() => window.__ft3d.memory());
+    report.anchors = anc;
+    const aMax = anc.reduce((a, b) => (b.calls > a.calls ? b : a));
+    ok(anc.every((a) => a.calls > 0 && a.h > 100 && a.meshes > 0), `14 anclas 3D renderizadas (máx ${aMax.calls} draw calls [${aMax.t}], ${Math.round(anc.reduce((a, b) => a + b.ms, 0))} ms en total)`);
+    ok(dec.every((d) => d.calls > 0 && d.h > 20), `atrezo de bandas renderizado (${dec.length} tipos)`);
+    ok(ma1.geometries <= ma0.geometries + 2 && ma1.textures <= ma0.textures + 2, `anclas y atrezo sin fugas al repetir (geo ${ma0.geometries}→${ma1.geometries}, tex ${ma0.textures}→${ma1.textures})`);
+    // retrato "Look closer": iris de color legible (camiseta roja para no confundir el azul/verde)
+    const por = await page.evaluate(async () => {
+      const base = window.__ft3d.normalize({ ...window.__ft3d.uniform(77), top: 'tshirt', topColor: 'red', topPattern: 'plain', glasses: 'none', hat: 'none', hatColor: null, hairColor: 'black', skin: 'light', accessories: [] });
+      const out = {};
+      for (const eyes of ['brown', 'blue', 'green']) {
+        const url = await window.__ft3d.portrait({ ...base, eyes }, 520);
+        const img = new Image(); img.src = url; await img.decode();
+        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let blue = 0, green = 0, opaque = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 200) continue;
+          opaque++;
+          const [r, gg, b] = [d[i], d[i + 1], d[i + 2]];
+          if (b > 120 && b > r + 50 && b > gg + 20) blue++;
+          if (gg > 100 && gg > r + 30 && gg > b + 30) green++;
+        }
+        out[eyes] = { w: img.width, blue, green, opaque };
+      }
+      return out;
+    });
+    report.portrait = por;
+    ok(por.blue.blue > 150 && por.green.green > 150 && por.brown.blue < 40 && por.brown.green < 40 && por.blue.w === 520, `retrato 3D: iris legible (px azules ${por.blue.blue} / verdes ${por.green.green} / marrón ${por.brown.blue + por.brown.green})`);
+    const ma2 = await page.evaluate(() => window.__ft3d.memory());
+    ok(ma2.geometries <= ma1.geometries + 2 && ma2.textures <= ma1.textures + 2, `retratos sin fugas (geo ${ma1.geometries}→${ma2.geometries}, tex ${ma1.textures}→${ma2.textures})`);
     report.galleryAfter = await page.evaluate(() => window.__ft3d.stats());
+    await ctx.close();
+  }
+
+  // ── 1b. preset A1-9: ronda T4 en el parque (gente sentada en bancas), anclas y atrezo ──
+  {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?unit=a1-9&seed=4067`);
+    await page.getByTestId('mode-who').click();
+    await page.getByRole('button', { name: /Park/ }).click();
+    await page.getByTestId('ft-start').click();
+    for (let r = 0; r <= 2; r++) {
+      if (await page.getByTestId('ft-warm-go').isVisible().catch(() => false)) await page.getByTestId('ft-warm-go').click();
+      await waitCrowd(page);
+      if (r < 2) { await page.getByTestId('ft-giveup').click(); await page.getByTestId('ft-next').click(); await sleep(300); }
+    }
+    await page.waitForFunction(() => document.querySelectorAll('[data-anchor] img').length === document.querySelectorAll('[data-anchor]').length, null, { timeout: 120000 });
+    const u9 = await page.evaluate(() => {
+      const ANCH = ['bench', 'sun_lounger', 'tree', 'lamppost', 'bin', 'fountain', 'bus_stop', 'ticket_machine', 'kiosk', 'stage', 'flag', 'table', 'beach_umbrella', 'palm_tree'];
+      const els = [...document.querySelectorAll('[data-anchor]')];
+      const an = Object.fromEntries(els.map((e) => { const r = e.getBoundingClientRect(); return [e.dataset.anchor, { el: e, ground: r.top + r.height * Number(e.dataset.ground), cx: r.x + r.width / 2, w: r.width, objH: r.height * Number(e.dataset.objh) }]; }));
+      const minH = Math.min(...Object.values(an).map((a) => a.objH));
+      const people = [...document.querySelectorAll('[data-on]')].map((e) => {
+        const r = e.getBoundingClientRect(); const a = an[e.dataset.on];
+        return { id: e.dataset.cid, on: e.dataset.on, posture: e.dataset.posture, dy: Math.abs(r.bottom - a.ground), dx: Math.abs(r.x + r.width / 2 - a.cx), half: a.w / 2, before: !!(a.el.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) };
+      });
+      const decor = [...document.querySelectorAll('[data-decor]')].map((e) => e.dataset.type);
+      return { n: els.length, minH: Math.round(minH), people, decor, decorAnchorTypes: decor.filter((t) => ANCH.includes(t)).length, xray: document.querySelectorAll('[data-xray]').length, desc: document.querySelector('[data-testid="ft-desc"]')?.textContent };
+    });
+    report.unit9 = { ...u9, people: u9.people.length };
+    const sit = u9.people.filter((p) => p.posture === 'sitting_on');
+    ok(u9.n === 14 && u9.minH >= 48, `A1-9 parque: 14 anclas 3D visibles (objeto más pequeño ${u9.minH} px de alto a zoom normal)`);
+    ok(u9.people.length > 0 && u9.people.every((p) => p.before && p.dy <= 3), `anclas ordenadas por profundidad: ${u9.people.length} personas ancladas dibujadas encima de su objeto y con el mismo suelo (|dy| ≤ 3 px)`);
+    ok(sit.length >= 2 && sit.every((p) => /^(bench|sun_lounger)-/.test(p.on) && p.dx < p.half), `sentados sobre las bancas: ${sit.length} personas (${u9.desc})`);
+    ok(u9.decor.length >= 4 && u9.decorAnchorTypes === 0, `atrezo en las bandas: ${u9.decor.length} objetos (${[...new Set(u9.decor)].join(', ')}), ninguno de tipo ancla`);
+    await ctx.close();
+  }
+
+  // ── 1c. Guess who A1-9: retrato "Look closer" en 3D ──
+  {
+    const { ctx, page } = await newPage(browser);
+    await page.goto(`${base}/games/find-them?unit=a1-9&seed=4067`);
+    await page.getByTestId('mode-guess').click();
+    await page.getByTestId('ft-start').click();
+    await page.getByTestId('gw-closer-0').click({ timeout: 120000 });
+    await page.waitForFunction(() => document.querySelector('[data-portrait="3d"] img')?.complete, null, { timeout: 60000 });
+    const sz = await page.evaluate(() => { const i = document.querySelector('[data-portrait="3d"] img'); return { w: i.naturalWidth, h: i.naturalHeight, svg: !!document.querySelector('[data-testid="gw-portrait"] svg[viewBox]:not(.lucide)') }; });
+    ok(sz.w === 520 && sz.h === 520 && !sz.svg, `guess A1-9: retrato "Look closer" en 3D (${sz.w}×${sz.h}, sin SVG)`);
     await ctx.close();
   }
 
@@ -172,10 +296,22 @@ async function main() {
     ok(tf2 !== tf1, 'arrastre desplaza la vista');
     await page.getByRole('button', { name: 'Fit' }).click();
     await page.waitForTimeout(200);
+    // la celebración del objetivo se prepara en reposo al estar lista la multitud
+    const prewarmed = await page.waitForFunction(() => window.__ft3d.stats().celebrations > 0, null, { timeout: 60000 }).then(() => true).catch(() => false);
+    ok(prewarmed, 'celebración 3D del objetivo preparada en reposo');
+    const gl0 = await page.evaluate(() => window.__glCtx);
+    const mem0 = await page.evaluate(() => window.__ft3d.memory());
+    await page.evaluate(() => { window.__ft3dCelebHold = 6; }); // congela un fotograma para comprobarlo con calma
     ok(await tapPerson(page, 0), 'toque sobre el objetivo');
     await page.waitForTimeout(300);
     ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), 'toque correcto → "Found!"');
-    ok(await page.locator('[data-cid="0"][data-mark="right"] .ft-jump').count() === 1 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1 && await page.locator('[data-cid="0"] .ft-spark').count() > 0, 'acierto: anillo en el suelo, salto y chispas');
+    ok(await page.locator('[data-cid="0"][data-mark="right"] canvas[data-celebrate="3d"]').count() === 1 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1 && await page.locator('[data-cid="0"] .ft-jump').count() === 0, 'acierto: celebración 3D (salto con giro, brazos arriba y confeti) + anillo en el suelo');
+    await page.evaluate(() => { window.__ft3dCelebHold = null; });
+    await page.waitForTimeout(1500);
+    const gl1 = await page.evaluate(() => window.__glCtx);
+    const mem1 = await page.evaluate(() => window.__ft3d.memory());
+    ok(await page.locator('canvas[data-celebrate]').count() === 0 && await page.locator('[data-cid="0"] .ft-jump').count() === 0 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1, 'la celebración termina (≤ 1,2 s) y vuelve al sprite sin repetir el salto CSS');
+    ok(gl1 === gl0 && mem1.geometries <= mem0.geometries + 1 && mem1.textures <= mem0.textures, `celebración en partida sin contextos nuevos (${gl0}→${gl1}) ni fugas (geo ${mem0.geometries}→${mem1.geometries}, tex ${mem0.textures}→${mem1.textures})`);
     ok(await page.getByTestId('ft-hud').isVisible(), 'barra de ronda visible');
     // salir: navegación SPA fuera del juego → el renderer se libera
     const aliveBefore = await page.evaluate(() => window.__ft3d.stats().alive);
@@ -189,7 +325,8 @@ async function main() {
 
   // ── 2b. estación, festival y playa: fondo 3D horneado y multitud jugable ──
   for (const [label, sc] of [['Station', 'station'], ['Festival', 'festival'], ['Beach', 'beach']]) {
-    const { ctx, page } = await newPage(browser);
+    const reduce = sc === 'station'; // prefers-reduced-motion: sin celebración 3D (fallback actual)
+    const { ctx, page } = await newPage(browser, reduce ? { reducedMotion: 'reduce' } : {});
     await page.goto(`${base}/games/find-them?seed=99&level=A2`);
     await page.getByTestId('mode-who').click();
     await page.getByRole('button', { name: '30', exact: true }).click();
@@ -199,9 +336,14 @@ async function main() {
     const info = await page.evaluate(() => window.__ft3dScene);
     report[sc] = info;
     ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 30, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 30 personas con sprite`);
+    if (sc === 'festival') ok(info.bloom && info.bloom.ms >= 0, `festival: bloom real en el fondo (${JSON.stringify(info.bloom)})`);
+    if (!reduce) await page.waitForFunction(() => window.__ft3d.stats().celebrations > 0, null, { timeout: 60000 }).catch(() => {});
     ok(await tapPerson(page, 0), `${sc}: toque sobre el objetivo`);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(150);
+    const cel = await page.locator('canvas[data-celebrate="3d"]').count();
     ok(/Found|Encontrado/.test((await page.getByTestId('ft-msg').textContent()) || ''), `${sc}: encontrado`);
+    if (reduce) ok(cel === 0 && await page.locator('[data-cid="0"] .ft-ring').count() >= 1, 'station con prefers-reduced-motion: sin celebración 3D, anillo estático (fallback)');
+    else ok(cel === 1, `${sc}: celebración 3D al acertar`);
     await ctx.close();
   }
 
@@ -261,13 +403,24 @@ async function main() {
     ok(await page.getByTestId('ft-confirm').isDisabled(), 'equipos: confirmar desactivado hasta tocar');
     // en móvil la vista arranca ampliada (2,6×): aleja del todo para que el objetivo esté en pantalla
     for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Zoom out' }).click();
+    await page.waitForFunction(() => window.__ft3d.stats().celebrations > 0, null, { timeout: 60000 }).catch(() => {});
+    await page.evaluate(() => { window.__ft3dCelebHold = 4; });
     const tapped = await tapPerson(page, 0);
     ok(tapped, 'equipos: toque sobre el objetivo');
     await page.waitForTimeout(300);
+    ok(await page.locator('canvas[data-celebrate]').count() === 0 && await page.locator('[data-cid="0"] .ft-jump').count() === 0 && await page.locator('[data-cid="0"][data-mark="right"] .ft-ring').count() >= 1, 'equipos (móvil): al seleccionar solo se marca (anillo), sin celebración que revele si es correcto');
     ok(await page.getByTestId('ft-confirm').isEnabled(), 'equipos: el toque selecciona a la persona');
     await page.getByTestId('ft-confirm').click();
     for (let i = 0; i < 40 && !answer; i++) await sleep(100);
     ok(answer && answer.id === 0, `equipos: el anfitrión recibe la respuesta ${JSON.stringify(answer)}`);
+    await sleep(400);
+    ok(await page.locator('canvas[data-celebrate]').count() === 0, 'equipos: tras enviar (sin resultado aún) tampoco hay celebración');
+    const t0 = teams[0];
+    host.send(JSON.stringify({ t: t0.peer, d: { k: 'pub', st: { ...pub(t0.peer), phase: 'reveal', res: [{ peer: t0.peer, name: t0.name, ans: { id: 0 }, ok: true, pts: 100, ms: 1200, rank: 1 }] } } }));
+    await page.getByTestId('tp-result').waitFor({ timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(400);
+    ok(await page.locator('[data-testid="tp-result"][data-ok="1"]').count() === 1 && await page.locator('[data-cid="0"] canvas[data-celebrate="3d"]').count() === 1, 'equipos (móvil): celebración 3D solo cuando el resultado confirmado es correcto');
+    await page.evaluate(() => { window.__ft3dCelebHold = null; });
     host.close();
     await ctx.close();
   }

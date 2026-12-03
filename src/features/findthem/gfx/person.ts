@@ -18,6 +18,8 @@ import {
 import { PATTERN_TILE } from './textures';
 
 const H_SCALE = { short: 0.8, average: 0.9, tall: 0.99 } as const;
+/** Color del iris en el retrato (marrón, azul, verde bien distinguibles tras ACES). */
+const EYE_HEX = { brown: '#6a3b18', blue: '#2f7fd6', green: '#3e9a3a' } as const;
 const A_SCALE = { child: 0.65, teen: 0.92, adult: 1, middle: 1, senior: 0.97 } as const;
 const HEAD_RATIO = { child: 0.255, teen: 0.205, adult: 0.185, middle: 0.185, senior: 0.19 } as const;
 const BUILD = {
@@ -29,10 +31,18 @@ const BUILD = {
 } as const;
 
 /** Firma estable de rasgos (clave de caché de sprites). */
+/**
+ * Firma estable de rasgos (clave de caché de sprites). Excluye lo que no cambia el sprite de la multitud
+ * (`eyes`: solo se ve en el retrato; `anchorId`) y reduce `posture` a sentado / de pie.
+ */
 export function traitsSignature(t: Traits): string {
-  const keys = Object.keys(t).sort() as (keyof Traits)[];
-  return keys.map((k) => `${k}=${Array.isArray(t[k]) ? [...(t[k] as string[])].sort().join('+') : String(t[k])}`).join('|');
+  const keys = (Object.keys(t) as (keyof Traits)[]).filter((k) => k !== 'eyes' && k !== 'anchorId' && k !== 'posture').sort();
+  const base = keys.map((k) => `${k}=${Array.isArray(t[k]) ? [...(t[k] as string[])].sort().join('+') : String(t[k])}`).join('|');
+  return isSitting(t) ? `${base}|posture=sit` : base;
 }
+export const isSitting = (t: Traits): boolean => t.posture === 'sitting_on';
+/** Altura del asiento (banca, silla de playa) en unidades de mundo: la comparten person.ts y props.ts. */
+export const SEAT_H = 0.45;
 function hashStr(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -155,25 +165,58 @@ function folds(g: THREE.BufferGeometry, y0: number, y1: number, amp: number, n: 
   g.computeVertexNormals();
   return g;
 }
-/** Manopla unitaria (muñeca en y = 0, dedos hacia −Y, palma hacia −X) con pulgar delante. */
-const MITTEN = () => sg('mitten', () => {
+/**
+ * Mano unitaria con 4 dedos y pulgar separados (muñeca en y = 0, dedos hacia −Y, dorso hacia +X,
+ * pulgar hacia +Z, palma hacia −X). Tres gestos compartidos: relajada (dedos algo curvados),
+ * agarre (cerrada sobre una correa) y abierta (saludo/celebración, dedos abiertos en abanico).
+ * Todo se fusiona en una geometría → mismo material de piel → 0 draw calls extra.
+ */
+export type HandKind = 'relaxed' | 'grip' | 'open';
+const HAND_K: Record<HandKind, { c1: number; c2: number; spread: number; thumb: [number, number, number]; tc: number }> = {
+  relaxed: { c1: 0.28, c2: 0.5, spread: 0.09, thumb: [-0.32, -0.62, 0.72], tc: 0.25 },
+  grip: { c1: 1.25, c2: 1.45, spread: 0.02, thumb: [-0.8, -0.5, 0.33], tc: 0.5 },
+  open: { c1: 0.05, c2: 0.1, spread: 0.24, thumb: [-0.12, -0.42, 0.9], tc: 0.05 },
+};
+const HAND = (kind: HandKind) => sg(`hand:${kind}`, () => {
+  const k = HAND_K[kind];
+  const parts: THREE.BufferGeometry[] = [];
+  // palma: esfera aplanada (dorso algo convexo), de la muñeca (y = 0) a los nudillos (y ≈ −1)
   const palm = new THREE.SphereGeometry(1, 16, 12);
   const p = palm.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    const tt = (1 - y) / 2; // 0 muñeca, 1 punta
-    let X = x * 0.42 * (1 - 0.25 * smooth(0.7, 1, tt)), Z = z * 0.6 * (1 - 0.2 * smooth(0.65, 1, tt)) * (0.85 + 0.15 * smooth(0, 0.3, tt));
-    X -= 0.34 * Math.pow(smooth(0.4, 1, tt), 1.6); // dedos curvados hacia la palma
-    Z += 0.06 * smooth(0.5, 1, tt);
-    p.setXYZ(i, X, y - 1, Z);
+    const tt = (1 - y) / 2; // 0 muñeca, 1 nudillos
+    const wz = 0.36 + 0.16 * smooth(0, 0.45, tt); // más ancha en los nudillos
+    const th = x > 0 ? 0.24 : 0.2;
+    p.setXYZ(i, x * th - 0.03 * smooth(0.6, 1, tt), -tt * 1.02, z * wz);
   }
   palm.computeVertexNormals();
-  const thumb = new THREE.CapsuleGeometry(0.19, 0.5, 3, 8);
-  thumb.rotateX(0.5);
-  thumb.rotateZ(0.35);
-  thumb.translate(-0.12, -0.78, 0.5);
-  const g = mergeGeometries([palm, thumb]) as THREE.BufferGeometry;
-  palm.dispose(); thumb.dispose();
+  parts.push(palm);
+  // dedos: tubo de dos falanges con punta redondeada, curvados hacia la palma (−X)
+  const F: [number, number, number][] = [[0.34, 0.78, 0.118], [0.115, 0.88, 0.122], [-0.115, 0.82, 0.116], [-0.33, 0.64, 0.1]];
+  F.forEach(([z0, L, r], i) => {
+    const fan = k.spread * (1.5 - i); // abanico alrededor del eje X (en el plano Y-Z)
+    const dir = (a: number) => new THREE.Vector3(-Math.sin(a), -Math.cos(a) * Math.cos(fan), Math.cos(a) * Math.sin(fan));
+    const P0 = new THREE.Vector3(-0.02, -0.9 - (i === 1 ? 0.04 : i === 3 ? -0.04 : 0), z0);
+    const P1 = P0.clone().addScaledVector(dir(k.c1 * 0.6), L * 0.5);
+    const P2 = P1.clone().addScaledVector(dir(k.c1 + k.c2 * 0.5), L * 0.3);
+    const P3 = P2.clone().addScaledVector(dir(k.c1 + k.c2), L * 0.2);
+    parts.push(sweep([P0, P1, P2, P3], (t) => {
+      const rr = r * (1 - 0.18 * t) * (t > 0.86 ? Math.sqrt(Math.max(0.02, 1 - ((t - 0.86) / 0.14) ** 2)) : 1);
+      return [rr, rr * 0.92];
+    }, 10, 7));
+  });
+  // pulgar: nace en el lateral de la palma, hacia delante/abajo, con la punta hacia la palma
+  const td = new THREE.Vector3(...k.thumb).normalize();
+  const T0 = new THREE.Vector3(-0.06, -0.22, 0.3);
+  const T1 = T0.clone().addScaledVector(td, 0.36);
+  const T2 = T1.clone().addScaledVector(td.clone().add(new THREE.Vector3(-k.tc, -0.1, -0.15)).normalize(), 0.3);
+  parts.push(sweep([T0, T1, T2], (t) => {
+    const rr = 0.15 * (1 - 0.2 * t) * (t > 0.82 ? Math.sqrt(Math.max(0.02, 1 - ((t - 0.82) / 0.18) ** 2)) : 1);
+    return [rr, rr];
+  }, 9, 7));
+  const g = mergeGeometries(parts.map((x) => { x.deleteAttribute('uv'); return x; })) as THREE.BufferGeometry;
+  parts.forEach((x) => x.dispose());
   return g;
 });
 
@@ -257,6 +300,10 @@ export interface PersonModel {
   meshes: number;
   /** Piezas modeladas antes de fusionar. */
   parts: number;
+  /** Dedos modelados (4 + pulgar por mano). */
+  fingers: number;
+  /** Centro y alto de la cabeza (para el retrato). */
+  head: { y: number; h: number };
 }
 
 type Mat = THREE.Material;
@@ -282,7 +329,17 @@ class Kit {
   }
 }
 
-export function buildPerson(t: Traits): PersonModel {
+/** Opciones de pose (celebración): `cheer` 0 = reposo, 1 = brazos arriba con manos abiertas. */
+export interface PoseOpts {
+  cheer?: number;
+  /** QA: sin manos (para medir su coste en draw calls). */
+  hands?: boolean;
+  /** Retrato: iris con el color de `eyes` y pupila (en la multitud no se distingue). */
+  portrait?: boolean;
+}
+
+export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
+  const cheer = Math.min(1, Math.max(0, opts.cheer ?? 0));
   const sig = traitsSignature(t);
   const rng = mulberry32(hashStr(sig));
   const B = bodyOf(t);
@@ -292,6 +349,27 @@ export function buildPerson(t: Traits): PersonModel {
   const skin = skinMat(t.skin);
   const fem = B.fem;
   const longSleeve = !(t.top === 'tshirt' || t.top === 'dress');
+  // sentado: la pelvis baja hasta el asiento (o sube, si es un niño: los pies cuelgan)
+  const sitting = isSitting(t);
+  const hipStand = B.crotchY + B.thighR * 0.4;
+  const hipH = sitting ? SEAT_H + B.thighR * 0.85 : hipStand;
+  const drop = hipStand - hipH;
+  const hips = new THREE.Group(); // pelvis, falda y vestido (bajan con el cuerpo al sentarse)
+  hips.position.y = -drop;
+  K.root.add(hips);
+  /** Al sentarse, la tela por debajo de la ingle gira hacia delante sobre los muslos. */
+  const sitFold = (x: number, y: number, z: number): [number, number, number] => {
+    const yp = B.crotchY + 0.03 * u;
+    if (y >= yp) return [x, y, z];
+    const d = yp - y;
+    const e = smooth(0, 0.1 * u, d);
+    const L = (hipStand - B.kneeY) * 0.95; // hasta la rodilla va sobre el muslo; lo que sobra cae
+    const dd = Math.min(d, L);
+    const phi = (Math.PI / 2) * 0.88 * e;
+    const kx = 1 - 0.32 * e; // la tela se ciñe a los muslos (sin disco de vuelo)
+    const zc = z * (1 - 0.55 * e);
+    return [x * kx, yp - dd * Math.cos(phi) + B.thighR * 0.6 * e - Math.max(0, d - dd) * 0.9, zc + dd * Math.sin(phi) + B.thighR * 0.3 * e];
+  };
 
   // ── materiales de ropa ──
   const fabricOfTop = t.top === 'sweater' ? 'knit' : t.top === 'hoodie' ? 'fleece' : t.top === 'jacket' ? 'twill' : 'cotton';
@@ -304,7 +382,7 @@ export function buildPerson(t: Traits): PersonModel {
 
   const upper = new THREE.Group(); // todo lo que se inclina con la edad
   K.root.add(upper);
-  upper.position.y = B.hipY;
+  upper.position.y = B.hipY - drop;
   const upperOff = -B.hipY; // los hijos usan y absoluta sumando este offset
   if (t.age === 'senior') upper.rotation.x = 0.11;
   else if (t.age === 'middle' && t.build === 'stocky') upper.rotation.x = 0.025;
@@ -340,7 +418,8 @@ export function buildPerson(t: Traits): PersonModel {
   {
     const pos = torsoG.getAttribute('position') as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), y = pos.getY(i), z0 = pos.getZ(i);
+      const x = pos.getX(i), z0 = pos.getZ(i);
+      let y = pos.getY(i);
       const r = Math.hypot(x, z0) || 1;
       const front = Math.max(0, z0 / r);
       let z = z0 * depthAt(y) + bulge(y, front) * (z0 > 0 ? 1 : 0);
@@ -358,13 +437,14 @@ export function buildPerson(t: Traits): PersonModel {
         const fold = kf * (0.014 * mid * Math.sin(ph * 5 + (y / (0.07 * u)) * (x > 0 ? 1 : -1)) + 0.012 * hem * Math.sin(ph * 9));
         xx *= 1 + fold; z *= 1 + fold;
       }
+      if (sitting && dress) [xx, y, z] = sitFold(xx, y, z);
       pos.setXYZ(i, xx, y + upperOff * 0, z);
     }
     torsoG.computeVertexNormals();
     cylUV(torsoG, B.cw);
   }
   // el vestido baja por debajo de la cadera: va al grupo raíz; el resto, al superior
-  const torsoParent = dress ? K.root : upper;
+  const torsoParent = dress ? hips : upper;
   const tm = K.add(torsoG, topMat, torsoParent);
   if (!dress) tm.position.y = upperOff;
   const frontZ = (y: number) => {
@@ -434,8 +514,14 @@ export function buildPerson(t: Traits): PersonModel {
     const c = face(sx * eyeX, eyeY, -0.02), n = faceN(sx * eyeX, eyeY);
     const w = K.add(SPH(), eyeWhiteMat(), head, c, v3(eyeW, eyeH, eyeW * 0.6));
     orient(w, n);
-    const ir = K.add(SPH(), irisMat(), head, c.clone().addScaledVector(n, eyeW * 0.42), v3(eyeW * 0.72, eyeW * 0.8, eyeW * 0.32));
+    const eyeCol = opts.portrait && t.eyes ? EYE_HEX[t.eyes] : undefined;
+    const ir = K.add(SPH(), irisMat(eyeCol), head, c.clone().addScaledVector(n, eyeW * 0.42), v3(eyeW * 0.72, eyeW * 0.8, eyeW * 0.32));
     orient(ir, n);
+    if (eyeCol) {
+      // retrato: pupila negra sobre el iris de color (el color se lee alrededor)
+      const pu = K.add(SPH_LO(), irisMat('#050403'), head, c.clone().addScaledVector(n, eyeW * 0.6), v3(eyeW * 0.34, eyeW * 0.38, eyeW * 0.12), false);
+      orient(pu, n);
+    }
     K.add(SPH_LO(), glintMat(), head, c.clone().addScaledVector(n, eyeW * 0.62).add(v3(-eyeW * 0.25, eyeW * 0.3, 0)), eyeW * 0.2, false);
     // cejas
     const browC = face(sx * 0.37, 0.17, 0.01);
@@ -771,6 +857,7 @@ export function buildPerson(t: Traits): PersonModel {
   const clearR = (dress ? B.hipW * 1.32 : B.hipW * 1.05 + B.belly * 0.75) + B.armR * 1.3;
   const handR = B.armR * (t.age === 'child' ? 1.3 : 1.12);
   const handPos: Record<number, THREE.Object3D> = {};
+  let fingers = 0;
   const sleeveK = t.top === 'hoodie' || t.top === 'sweater' ? 1.3 : t.top === 'jacket' ? 1.34 : 1.22;
   const upR = B.armR * (t.build === 'muscular' ? 1.1 : 1);
   const foreR = B.armR * 0.9;
@@ -806,8 +893,13 @@ export function buildPerson(t: Traits): PersonModel {
   for (const sx of [-1, 1]) {
     const S = U(sx * jointX, B.shY - B.armR * 0.95 - 0.01 * u, -0.012 * u);
     let T: THREE.Vector3, pole: THREE.Vector3;
-    const pose = sx > 0 ? poseR : 'relaxed';
-    if (pose === 'pocket') {
+    const pose = sitting ? 'lap' : sx > 0 ? poseR : 'relaxed';
+    if (pose === 'lap') {
+      // manos sobre los muslos, cerca de las rodillas
+      rng();
+      T = U(sx * (B.legX + B.thighR * 0.3), hipH + B.thighR * 1.05 + handR * 0.35 + drop, (hipStand - B.kneeY) * 0.62);
+      pole = v3(sx * 0.7, 0, -0.7);
+    } else if (pose === 'pocket') {
       T = U(sx * (B.hipW * 0.96 + B.belly * 0.4), B.hipY - 0.07 * u, B.hipW * B.dz * 0.5);
       pole = v3(sx, 0.15, -0.55);
     } else if (pose === 'strap') {
@@ -820,6 +912,18 @@ export function buildPerson(t: Traits): PersonModel {
       const dx = tx - S.x;
       T = v3(tx, S.y - Math.sqrt(Math.max(0.0001, reach * reach - dx * dx - tz * tz)), tz);
       pole = v3(sx * 0.3, 0, -1);
+    }
+    // celebración: el brazo gira en el plano frontal hasta quedar arriba y abierto (el paraguas no se suelta)
+    const armCheer = sx < 0 && t.accessories.includes('umbrella') ? 0 : cheer;
+    if (armCheer > 0) {
+      const R0 = T.clone().sub(S);
+      const reach = (Lu + Lf) * 0.95;
+      const a0 = Math.atan2(Math.abs(R0.x), -R0.y);
+      const a1 = 2.55 - (sx > 0 ? 0 : 0.12);
+      const a = a0 + (a1 - a0) * armCheer;
+      const rr = reach * (1 - 0.42 * Math.sin(Math.PI * armCheer)); // a media altura, codos doblados
+      T = S.clone().add(v3(sx * Math.sin(a) * rr, -Math.cos(a) * rr, (0.03 + 0.05 * armCheer) * u));
+      pole = v3(sx * 0.3, 0, -1).lerp(v3(sx, -0.6, -0.25), armCheer);
     }
     const { E, T: W } = ik(S, T, pole);
     const ua = seg(S, E), fa = seg(E, W);
@@ -843,12 +947,24 @@ export function buildPerson(t: Traits): PersonModel {
       K.add(sg2, topMat, ua);
       K.add(K.g(new THREE.TorusGeometry(R * 1.1, 0.008 * u, 5, 18)), trimMat, ua, v3(0, -Lu * sl, 0)).rotation.x = Math.PI / 2;
     }
-    // mano en manopla con pulgar (palma hacia el cuerpo)
+    // mano con dedos: orientada en el espacio del torso (dorso hacia fuera/delante; en la celebración, palma al frente)
+    const fdir = W.clone().sub(E).normalize();
     const hand = new THREE.Group();
-    hand.position.set(0, -Lf + handR * 0.12, 0);
-    fa.add(hand);
-    const hm = K.add(MITTEN(), skin, hand, undefined, v3(-sx * handR * 0.95, handR * 0.95, handR * 0.95));
-    if (pose === 'strap') hm.rotation.y = sx * 0.5;
+    hand.position.copy(W).addScaledVector(fdir, -handR * 0.12);
+    upper.add(hand);
+    const holdsUmbrella = sx < 0 && t.accessories.includes('umbrella');
+    const kind: HandKind = armCheer > 0.5 ? 'open' : pose === 'strap' || holdsUmbrella ? 'grip' : 'relaxed';
+    const th = pose === 'strap' ? Math.PI / 2 : pose === 'pocket' ? 0.55 : 0.8;
+    const back = armCheer > 0.5 ? v3(sx * 0.25, 0.1, -1) : pose === 'lap' ? v3(sx * 0.3, 1, 0.2) : v3(sx * Math.cos(th), 0, Math.sin(th));
+    const Yh = fdir.clone().negate();
+    const Xh = back.addScaledVector(Yh, -back.dot(Yh)).normalize().multiplyScalar(sx);
+    const Zh = Xh.clone().cross(Yh).normalize();
+    const hs = handR * 1.02;
+    if (opts.hands !== false) {
+      const hm = K.add(HAND(kind), skin, hand, undefined, v3(sx * hs, hs, hs));
+      hm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xh, Yh, Zh));
+      fingers += 5;
+    }
     handPos[sx] = hand;
     // reloj (izquierda de la imagen)
     if (t.watch && sx < 0) {
@@ -978,12 +1094,22 @@ export function buildPerson(t: Traits): PersonModel {
   const ankles: Record<number, THREE.Object3D> = {};
   const legParts = (sx: number) => {
     const g = new THREE.Group();
-    g.position.set(sx * B.legX, B.crotchY + B.thighR * 0.4, 0);
+    g.position.set(sx * B.legX, hipH, 0);
     // pierna de apoyo casi vertical; la libre, algo abierta y adelantada
     const free = sx !== wSide;
     g.rotation.z = sx * (free ? 0.025 + 0.045 * shiftK : 0.012) + (t.age === 'child' ? sx * 0.02 : 0);
     g.rotation.x = free ? -0.035 * shiftK : 0.01;
     K.root.add(g);
+    // rodilla: articulación para sentarse (muslo hacia delante, espinilla vertical)
+    const kg = new THREE.Group();
+    kg.position.set(0, -Lt, 0);
+    g.add(kg);
+    if (sitting) {
+      // si la pierna es larga, la rodilla sube un poco para que el pie llegue al suelo; si es corta, cuelga
+      const a = Math.min(0.6, Math.max(0, Math.asin(Math.min(1, Math.max(-1, (Ls + B.ankleY - hipH) / Lt)))));
+      g.rotation.set(-Math.PI / 2 - a, 0, sx * 0.07);
+      kg.rotation.x = Math.PI / 2 + a;
+    }
     const cl = t.bottoms === 'jeans' || t.bottoms === 'trousers';
     const k = cl ? 1.1 : 1;
     const thighM = cl ? botMat : skin;
@@ -995,20 +1121,22 @@ export function buildPerson(t: Traits): PersonModel {
     if (cl) {
       const shin = K.g(cylUV(new THREE.CylinderGeometry(B.kneeR * k, shinBot, Ls, 16, 8, true), B.kneeR));
       folds(shin, -Ls * 0.15, -Ls * 0.5, 0.05, 2.2); // arrugas sobre el zapato
-      K.add(shin, botMat, g, v3(0, -Lt - Ls / 2, 0));
+      K.add(shin, botMat, kg, v3(0, -Ls / 2, 0));
     } else {
       // pantorrilla con forma
       const cg = K.g(lathe([[B.ankleR * 0.9, -Ls], [B.ankleR * 1.0, -Ls * 0.9], [B.kneeR * 1.02, -Ls * 0.45], [B.kneeR * 0.96, -Ls * 0.12], [B.kneeR * 0.9, 0.001]], 16, 14));
-      K.add(cg, skin, g, v3(0, -Lt, 0));
+      K.add(cg, skin, kg);
     }
     if (t.bottoms === 'jeans') {
       // dobladillo vuelto, más claro (lado interior del vaquero) + costura lateral
-      K.add(K.g(new THREE.CylinderGeometry(shinBot * 1.05, shinBot * 1.07, 0.04 * u, 16, 1, true)), flatMat(mixHex('#9fb6d6', '#ffffff', 0.1), 0.9), g, v3(0, -Lt - Ls + 0.035 * u, 0));
-      const seam = K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), flatMat(ACCENT.denimStitch, 0.7), g, v3(sx * B.kneeR * 1.04, -Lt * 0.75 - Ls * 0.3, 0), v3(0.004 * u, Lt * 0.7 + Ls * 0.6, 0.006 * u));
-      seam.castShadow = false;
+      K.add(K.g(new THREE.CylinderGeometry(shinBot * 1.05, shinBot * 1.07, 0.04 * u, 16, 1, true)), flatMat(mixHex('#9fb6d6', '#ffffff', 0.1), 0.9), kg, v3(0, -Ls + 0.035 * u, 0));
+      const stitch = flatMat(ACCENT.denimStitch, 0.7);
+      const box = sg('box', () => new THREE.BoxGeometry(1, 1, 1));
+      K.add(box, stitch, g, v3(sx * B.kneeR * 1.04, -Lt * 0.62, 0), v3(0.004 * u, Lt * 0.76, 0.006 * u)).castShadow = false;
+      K.add(box, stitch, kg, v3(sx * B.kneeR * 1.04, -Ls * 0.3, 0), v3(0.004 * u, Ls * 0.6, 0.006 * u)).castShadow = false;
     }
     if (t.bottoms === 'trousers') {
-      const cr = K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), clothMat({ fabric: 'twill', color: botColor, bottom: true, shade: 0.18 }), g, v3(0, -Lt - Ls * 0.45, B.kneeR * 1.04), v3(0.006 * u, Ls * 0.95, 0.004 * u));
+      const cr = K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), clothMat({ fabric: 'twill', color: botColor, bottom: true, shade: 0.18 }), kg, v3(0, -Ls * 0.45, B.kneeR * 1.04), v3(0.006 * u, Ls * 0.95, 0.004 * u));
       cr.castShadow = false;
     }
     if (t.bottoms === 'shorts') {
@@ -1019,8 +1147,8 @@ export function buildPerson(t: Traits): PersonModel {
       K.add(K.g(new THREE.TorusGeometry(B.thighR * 1.2, 0.006 * u, 4, 18)), clothMat({ fabric: 'cotton', color: botColor, bottom: true, shade: 0.22 }), g, v3(0, -sl + B.thighR * 0.2, 0)).rotation.x = Math.PI / 2;
     }
     const ank = new THREE.Object3D();
-    ank.position.set(0, -Lt - Ls, 0);
-    g.add(ank);
+    ank.position.set(0, -Ls, 0);
+    kg.add(ank);
     ankles[sx] = ank;
     return g;
   };
@@ -1030,7 +1158,7 @@ export function buildPerson(t: Traits): PersonModel {
   if (t.bottoms === 'jeans' || t.bottoms === 'trousers' || t.bottoms === 'shorts') {
     const pg = K.g(lathe([[0.002, B.crotchY - 0.03 * u], [B.hipW * 0.82, B.crotchY - 0.025 * u], [B.hipW * 0.98, B.crotchY + 0.05 * u], [B.hipW * 0.99 + B.belly * 0.3, B.hipY - 0.015 * u], [B.hipW * 0.95 + B.belly * 0.35, B.hipY + 0.01 * u]], 32, 14));
     cylUV(pg, B.hipW);
-    K.add(pg, botMat, K.root, undefined, v3(1, 1, B.dz - 0.01));
+    K.add(pg, botMat, hips, undefined, v3(1, 1, B.dz - 0.01));
     // bolsillos delanteros: costura curva visible bajo el bajo de la prenda superior (nada va por dentro)
     const darkB = clothMat({ fabric: t.bottoms === 'jeans' ? 'denim' : 'twill', color: botColor, bottom: true, shade: 0.14 });
     for (const sx of [-1, 1]) {
@@ -1042,7 +1170,7 @@ export function buildPerson(t: Traits): PersonModel {
         const rr = (B.hipW * 0.985 + B.belly * 0.3) * 1.012;
         pts.push(v3(Math.sin(ang) * rr, y, Math.cos(ang) * rr * (B.dz - 0.01)));
       }
-      const pk = K.add(K.g(sweep(pts, () => [0.0045 * u, 0.0045 * u], 10, 5)), t.bottoms === 'jeans' ? flatMat(ACCENT.denimStitch, 0.7) : darkB, K.root);
+      const pk = K.add(K.g(sweep(pts, () => [0.0045 * u, 0.0045 * u], 10, 5)), t.bottoms === 'jeans' ? flatMat(ACCENT.denimStitch, 0.7) : darkB, hips);
       pk.castShadow = false;
     }
   } else if (t.bottoms === 'skirt') {
@@ -1053,12 +1181,14 @@ export function buildPerson(t: Traits): PersonModel {
       const ph = Math.atan2(x, z);
       const fl = smooth(B.hipY, B.kneeY, y);
       const k2 = 1 + (0.07 * Math.sin(ph * 9) + 0.03 * Math.sin(ph * 4 + 1.3)) * fl;
-      pos.setXYZ(i, x * k2, y + 0.012 * u * Math.sin(ph * 9) * fl * fl, z * k2 * (B.dz + 0.12));
+      let xx = x * k2, yy = y + 0.012 * u * Math.sin(ph * 9) * fl * fl, zz = z * k2 * (B.dz + 0.12);
+      if (sitting) [xx, yy, zz] = sitFold(xx, yy, zz);
+      pos.setXYZ(i, xx, yy, zz);
     }
     sk.computeVertexNormals();
     cylUV(sk, B.hipW);
-    K.add(sk, botMat, K.root);
-    K.add(K.g(new THREE.CylinderGeometry(B.hipW * 1.0, B.hipW * 1.0, 0.03 * u, 36, 1, true)), clothMat({ fabric: 'cotton', color: botColor, bottom: true, shade: 0.15 }), K.root, v3(0, B.hipY + 0.035 * u, 0), v3(1, 1, B.dz + 0.12));
+    K.add(sk, botMat, hips);
+    K.add(K.g(new THREE.CylinderGeometry(B.hipW * 1.0, B.hipW * 1.0, 0.03 * u, 36, 1, true)), clothMat({ fabric: 'cotton', color: botColor, bottom: true, shade: 0.15 }), hips, v3(0, B.hipY + 0.035 * u, 0), v3(1, 1, B.dz + 0.12));
   }
 
   // ── calzado (horma con puntera, talón y cuello) ──
@@ -1068,8 +1198,8 @@ export function buildPerson(t: Traits): PersonModel {
     const ap = new THREE.Vector3();
     (ankles[sx] as THREE.Object3D).getWorldPosition(ap);
     const f = new THREE.Group();
-    f.position.set(ap.x + sx * 0.004 * u, 0, ap.z + 0.012 * u);
-    f.rotation.y = sx * (sx !== wSide ? 0.2 : 0.1);
+    f.position.set(ap.x + sx * 0.004 * u, Math.max(0, ap.y - B.ankleY), ap.z + 0.012 * u);
+    f.rotation.y = sx * (sitting ? 0.08 : sx !== wSide ? 0.2 : 0.1);
     K.root.add(f);
     if (t.shoes === 'sneakers') {
       const H = 0.1 * u;
@@ -1181,6 +1311,8 @@ export function buildPerson(t: Traits): PersonModel {
     root: merged.root,
     meshes: merged.count,
     parts: K.meshes,
+    fingers,
+    head: { y: B.headC - drop, h: B.headH },
     dispose: () => { merged.geos.forEach((g) => g.dispose()); merged.geos.length = 0; },
   };
 }

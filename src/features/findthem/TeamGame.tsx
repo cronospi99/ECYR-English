@@ -9,22 +9,30 @@ import { TeacherGate, NoRelay, Seg, TeamHostShell, useLive, useTeamHost, type Ph
 import type { Pub } from '../teamplay/live';
 import { CrowdView } from './Crowd';
 import { makePuzzle, mismatch, type Puzzle } from './describe';
+import { PRESET_ID, makePuzzle9, mismatch9, type Puzzle9 } from './unit9';
 import { layoutCrowd, type World } from './layout';
+import { anchorsOf } from './anchors';
 import { SCENES } from './Scenes';
 import { DEFAULT_FT, FT_LEVELS, ftGame, type FtAns, type FtQ, type FtSet } from './team';
 
 export const FT_SLUG = 'find-them';
 const say = (s: string) => { try { speak(s, { rate: 0.9 }); } catch { /* no voice */ } };
 
-const cache = new Map<number, { puzzle: Puzzle; world: World }>();
+const cache = new Map<string, { puzzle: Puzzle | Puzzle9; world: World }>();
 /** Same crowd for everybody: pure function of the round (cached, the host redraws every 250 ms). */
 function build(q: FtQ) {
-  let r = cache.get(q.seed);
+  const key = `${q.unit ?? ''}|${q.round ?? ''}|${q.scene}|${q.seed}`;
+  let r = cache.get(key);
   if (!r) {
     if (cache.size > 6) cache.clear();
-    const puzzle = makePuzzle(q.seed, q.level, q.diff);
-    r = { puzzle, world: layoutCrowd(puzzle.crowd, q.seed) };
-    cache.set(q.seed, r);
+    if (q.unit === PRESET_ID) {
+      const puzzle = makePuzzle9(q.seed, { scene: q.scene, round: q.round ?? 0 });
+      r = { puzzle, world: layoutCrowd(puzzle.crowd, q.seed, { scene: q.scene }) };
+    } else {
+      const puzzle = makePuzzle(q.seed, q.level, q.diff);
+      r = { puzzle, world: layoutCrowd(puzzle.crowd, q.seed) };
+    }
+    cache.set(key, r);
   }
   return r;
 }
@@ -35,7 +43,7 @@ export default function FindThemLive() {
 }
 
 function Inner() {
-  const host = useTeamHost(ftGame, DEFAULT_FT);
+  const host = useTeamHost(ftGame, typeof location !== 'undefined' && new URLSearchParams(location.search).get('unit') === PRESET_ID ? { ...DEFAULT_FT, level: 'A1', unit: PRESET_ID, rounds: 10 } : DEFAULT_FT);
   useLive(host); // the settings below are read from host.set
   const q = host?.phase === 'round' ? (host.q as FtQ | null) : null;
   const seed = q?.seed;
@@ -51,7 +59,7 @@ function Inner() {
       settings={(
         <div className="grid gap-4" data-testid="ft-settings">
           <Seg label="Escenario" testId="scene" value={set.scene} onChange={(v) => upd({ scene: v })} options={[{ v: 'random' as FtSet['scene'], t: 'Sorpresa' }, ...SCENES.map((s) => ({ v: s.id as FtSet['scene'], t: `${s.emoji} ${s.label}` }))]} />
-          <Seg label="Nivel" testId="lvl" value={set.level} onChange={(v) => upd({ level: v })} options={FT_LEVELS.map((l) => ({ v: l, t: l }))} />
+          <Seg label="Nivel" testId="lvl" value={set.unit === PRESET_ID ? 'U9' : set.level} onChange={(v) => (v === 'U9' ? upd({ level: 'A1', unit: PRESET_ID, rounds: 10 }) : upd({ level: v as FtSet['level'], unit: undefined }))} options={[...FT_LEVELS.map((l) => ({ v: l as string, t: l as string })), { v: 'U9', t: 'A1 · Clases 37–38' }]} />
           <Seg label="Rondas" testId="rounds" value={set.rounds} onChange={(v) => upd({ rounds: v })} options={[3, 5, 8, 10].map((n) => ({ v: n, t: String(n) }))} />
           <p className="text-[13px] font-semibold opacity-70">Todos los móviles ven la misma multitud. Lees (o escuchas) la descripción y cada equipo toca a la persona y confirma. Un solo intento por ronda; más puntos cuanto más rápido (1000 → 100).</p>
         </div>
@@ -66,7 +74,9 @@ function Inner() {
 function wrongText(q: FtQ, id: number): string {
   const { puzzle, world } = build(q);
   const tr = world.items.find((i) => i.id === id)?.traits;
-  return tr ? mismatch(puzzle, tr) : 'No.';
+  if (!tr) return 'No.';
+  if ('preset' in puzzle) { const m = mismatch9(puzzle, tr); return `${m.en} / ${m.es}`; }
+  return mismatch(puzzle, tr);
 }
 
 function HostCrowd({ pub, reveal }: { pub: Pub; reveal: boolean }) {
@@ -79,7 +89,7 @@ function HostCrowd({ pub, reveal }: { pub: Pub; reveal: boolean }) {
         <button type="button" aria-label="Escuchar" data-testid="ft-listen" onClick={() => say(q.text)} className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#2f7df0] text-white"><Volume2 size={26} /></button>
         <p className="text-[clamp(20px,2.6vw,34px)] leading-snug font-extrabold text-[#10204a]" data-testid="ft-host-desc">{q.text}</p>
       </div>
-      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={reveal ? 0 : null} disabled onPick={() => {}} />
+      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={reveal ? 0 : (build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null} disabled onPick={() => {}} anchors={q.unit === PRESET_ID ? anchorsOf(q.scene) : undefined} />
       {reveal && <p className="text-[16px] font-bold text-[#10204a]/80" data-testid="ft-host-found">La persona correcta está resaltada.</p>}
     </div>
   );
@@ -103,7 +113,7 @@ export function FtPhone({ client, pub }: PhoneCtx<FtAns>) {
         <p className="min-w-0 flex-1 text-[15px] font-bold" data-testid="ft-phone-hint">{showText || !running ? q.text : '🔊 Listen to the teacher and find the person.'}</p>
         {running && <button type="button" aria-label={showText ? 'Hide text' : 'Show text'} data-testid="ft-toggle-text" onClick={() => setShowText((v) => !v)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/8">{showText ? <EyeOff size={18} /> : <Eye size={18} />}</button>}
       </div>
-      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={running ? null : 0} disabled={!running || sent} onPick={(id) => setPick(id)} />
+      <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={running ? ((build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null) : chosen === 0 ? null : 0} disabled={!running || sent} onPick={(id) => setPick(id)} anchors={q.unit === PRESET_ID ? anchorsOf(q.scene) : undefined} celebrate={!running} />
       {running && !sent && (
         <button type="button" data-testid="ft-confirm" disabled={pick == null} onClick={() => pick != null && client.submit({ id: pick })} className="h-14 rounded-2xl bg-[#2fd27a] text-[19px] font-black text-[#062a15] shadow-[0_4px_0_#16924d] disabled:opacity-40">
           {pick == null ? 'Tap a person' : 'That is them! Send'}

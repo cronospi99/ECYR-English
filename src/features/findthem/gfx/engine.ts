@@ -14,7 +14,8 @@ import {
 } from '../traits';
 import { BOTTOM_ALBEDO, BOTTOM_TARGET, CLOTH_ALBEDO, CLOTH_TARGET, hexToLinear, linearToHex } from './palette';
 import { clothMat, disposeMaterials, hairLight, materialCount } from './materials';
-import { buildPerson, disposeSharedGeometry, traitsSignature } from './person';
+import { buildPerson, disposeSharedGeometry, isSitting, traitsSignature, type PersonModel } from './person';
+import { buildProp, propFrame, type PropKind } from './decor';
 import { disposeTextures, textureBytes, textureCount } from './textures';
 
 export type SpriteRes = 'sm' | 'std' | 'hi';
@@ -39,6 +40,82 @@ const FRAME_W = 1.0, FRAME_H = 2.36, PITCH = (7 * Math.PI) / 180, YAW = 0.2;
 
 const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
+// ───────────────────────── celebración 3D ─────────────────────────
+
+/** Hoja de fotogramas de la celebración y su caja relativa al sprite (fracciones de ancho/alto). */
+export interface Celebration {
+  sheet: HTMLCanvasElement; frames: number; cols: number; fw: number; fh: number; durMs: number;
+  box: { x: number; y: number; w: number; h: number };
+  stats: { ms: number; callsPerFrame: number; trianglesPerFrame: number; bytes: number };
+}
+const CELEB = { frames: 22, durMs: 1100, padX: 0.6, padTop: 1.0 };
+/** Poses de brazos construidas (0 reposo … 1 brazos arriba). */
+const CHEER_LEVELS = [0, 0.45, 0.82, 1] as const;
+const sm01 = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/** Pose del cuerpo entero en el instante s (segundos): modelo de brazos, salto, giro y squash. */
+function celebPose(s: number, jumpK = 1): { model: number; y: number; sx: number; sy: number; yaw: number; lean: number } {
+  const T_UP = 0.14, T_LAND = 0.58, H = 0.36 * jumpK;
+  if (s < 0.1) { const e = sm01(0, 0.1, s); return { model: 0, y: 0, sx: 1 + 0.05 * e, sy: 1 - 0.09 * e, yaw: 0, lean: 0 }; }
+  if (s < T_UP) return { model: 1, y: 0.02, sx: 0.96, sy: 1.07, yaw: 0, lean: 0 };
+  if (s < T_LAND) {
+    const u = (s - T_UP) / (T_LAND - T_UP);
+    const st = 1 + 0.05 * Math.max(0, 1 - u * 3);
+    return { model: 3, y: H * 4 * u * (1 - u), sx: 2 - st, sy: st, yaw: Math.PI * 2 * sm01(0.05, 0.92, u), lean: 0 };
+  }
+  if (s < 0.68) { const e = Math.sin(((s - T_LAND) / 0.1) * Math.PI); return { model: 2, y: 0, sx: 1 + 0.05 * e, sy: 1 - 0.08 * e, yaw: 0, lean: 0 }; }
+  if (s < 0.92) { const w = Math.floor((s - 0.68) / 0.06) % 2; return { model: w ? 2 : 3, y: 0, sx: 1, sy: 1, yaw: 0, lean: (w ? -1 : 1) * 0.035 }; }
+  if (s < 1.02) return { model: 1, y: 0, sx: 1, sy: 1, yaw: 0, lean: 0 };
+  return { model: 0, y: 0, sx: 1, sy: 1, yaw: 0, lean: 0 };
+}
+
+/** Confeti 3D: papelitos instanciados (1 draw call) con caída frenada, aleteo y giro. */
+function confetti(t: Traits): { mesh: THREE.InstancedMesh; at: (s: number, jumpY: number) => void; dispose: () => void } {
+  const rnd = mulberry32(0xc0ffee ^ traitsSignature(t).length);
+  const N = 64;
+  const geo = new THREE.PlaneGeometry(0.045, 0.075);
+  const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.42, metalness: 0.25, envMapIntensity: 1.2 });
+  const mesh = new THREE.InstancedMesh(geo, mat, N);
+  mesh.castShadow = false;
+  mesh.frustumCulled = false;
+  const COLS = ['#ffd23f', '#ff5c8a', '#3ec1f3', '#7ddc5a', '#ffffff', '#ff9b3d', '#b07cff'];
+  const P = Array.from({ length: N }, (_, i) => {
+    mesh.setColorAt(i, new THREE.Color(COLS[i % COLS.length] as string));
+    const a = rnd() * Math.PI * 2, sp = 0.6 + rnd() * 1.3;
+    return {
+      t0: 0.16 + rnd() * 0.12, x: (rnd() - 0.5) * 0.3, z: (rnd() - 0.5) * 0.2,
+      vx: Math.cos(a) * sp, vz: Math.sin(a) * sp * 0.4 + 0.25, vy: 1.4 + rnd() * 1.4,
+      ax: new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).normalize(), w: 9 + rnd() * 10, ph: rnd() * 6,
+    };
+  });
+  const top = t.age === 'child' ? 1.35 : 1.95;
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), sc = new THREE.Vector3();
+  const k = 2.4, g = 4.2;
+  return {
+    mesh,
+    at(s: number, jumpY: number) {
+      P.forEach((p, i) => {
+        const tau = s - p.t0;
+        if (tau <= 0) { m.makeScale(0, 0, 0); mesh.setMatrixAt(i, m); return; }
+        const f = (1 - Math.exp(-k * tau)) / k;
+        pos.set(
+          p.x + p.vx * f + 0.06 * Math.sin(tau * 7 + p.ph),
+          top + jumpY * 0.6 + p.vy * f - (g / k) * (tau - f),
+          p.z + p.vz * f,
+        );
+        const life = 1 - sm01(0.75, 0.95, tau);
+        sc.setScalar(Math.min(1, tau * 12) * life);
+        q.setFromAxisAngle(p.ax, p.w * tau);
+        m.compose(pos, q, sc);
+        mesh.setMatrixAt(i, m);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    },
+    dispose() { mesh.dispose(); geo.dispose(); mat.dispose(); },
+  };
+}
+
 interface Job { sig: string; traits: Traits; res: SpriteRes; resolve: (url: string) => void; reject: (e: unknown) => void }
 interface CacheEntry { url: string; bytes: number; w: number; h: number }
 
@@ -48,6 +125,8 @@ export interface EngineStats {
   textures: number; textureMB: number; materials: number; contextLost: boolean;
   info: { calls: number; triangles: number; geometries: number; textures: number; programs: number } | null;
   phaseMs: { build: number; render: number; compose: number; encode: number };
+  celebrations: number; celebrationMB: number; lastCelebration: Celebration['stats'] | null;
+  anchors: number; anchorKB: number; lastAnchor: { type: PropKind; ms: number; calls: number; triangles: number; meshes: number; w: number; h: number } | null; portraits: number;
 }
 
 class Engine {
@@ -61,6 +140,7 @@ class Engine {
   private onLost = (e: Event) => { e.preventDefault(); this.lost = true; };
   private onRestored = () => { this.lost = false; this.rebuildEnv(); pump(); };
   envRT: THREE.WebGLRenderTarget | null = null;
+  key!: THREE.DirectionalLight;
 
   constructor() {
     this.canvas = document.createElement('canvas');
@@ -103,6 +183,7 @@ class Engine {
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.012;
     key.shadow.radius = 3;
+    this.key = key;
     const fill = new THREE.DirectionalLight('#d4e4ff', 0.75);
     fill.position.set(2.2, 1.0, 1.6);
     fill.target = target;
@@ -145,6 +226,7 @@ class Engine {
       r.setViewport(i * cw, 0, cw, ch);
       r.setScissor(i * cw, 0, cw, ch);
       r.clear();
+      r.shadowMap.needsUpdate = true; // por si un horneado en curso desactivó autoUpdate
       r.render(this.scene, this.cam);
       this.scene.remove(m.root);
     });
@@ -166,6 +248,161 @@ class Engine {
     return outs;
   }
 
+  /**
+   * Celebración 3D: la persona encontrada se agacha, salta girando con los brazos arriba, saluda y
+   * vuelve a la pose del sprite, con confeti 3D. Se renderiza como hoja de fotogramas en el MISMO
+   * renderer (sin contextos nuevos); el último fotograma coincide con el sprite estático.
+   */
+  renderCelebration(t: Traits, density: number): Celebration {
+    const r = this.renderer;
+    const t0 = performance.now();
+    const N = CELEB.frames;
+    const fw = Math.round((FRAME_W + 2 * CELEB.padX) * density), fh = Math.round((FRAME_H + CELEB.padTop) * density);
+    const rows = Math.ceil(N / Math.max(1, Math.min(N, Math.floor(2048 / fw)))), cols = Math.ceil(N / rows); // sin huecos sobrantes
+    const models = CHEER_LEVELS.map((c) => buildPerson(t, { cheer: c }));
+    const sitting = isSitting(t);
+    const hh = FRAME_H / 2;
+    const cam = this.cam.clone();
+    cam.left = -FRAME_W / 2 - CELEB.padX; cam.right = FRAME_W / 2 + CELEB.padX; cam.top = hh + CELEB.padTop; cam.bottom = -hh;
+    cam.updateProjectionMatrix();
+    const conf = confetti(t);
+    this.scene.add(conf.mesh);
+    let calls = 0, tris = 0;
+    try {
+      r.setSize(cols * fw, rows * fh, false);
+      r.setScissorTest(true);
+      for (let k = 0; k < N; k++) {
+        const s = (k / (N - 1)) * (CELEB.durMs / 1000);
+        const p = celebPose(s, sitting ? 0 : t.age === 'senior' ? 0.55 : t.age === 'child' ? 1.1 : 1);
+        if (sitting) { p.yaw = 0; p.y = 0; } // sentado en la banca: brazos arriba y balanceo, sin salto ni giro
+        const m = models[p.model] as PersonModel;
+        m.root.position.set(0, p.y, 0);
+        m.root.scale.set(p.sx, p.sy, p.sx);
+        m.root.rotation.set(0, YAW + p.yaw, p.lean);
+        conf.at(s, p.y);
+        this.scene.add(m.root);
+        const x = (k % cols) * fw, y = (rows - 1 - Math.floor(k / cols)) * fh; // fila 0 arriba
+        r.setViewport(x, y, fw, fh);
+        r.setScissor(x, y, fw, fh);
+        r.clear();
+        r.shadowMap.needsUpdate = true;
+        r.render(this.scene, cam);
+        calls += r.info.render.calls;
+        tris += r.info.render.triangles;
+        this.scene.remove(m.root);
+      }
+    } finally {
+      r.setScissorTest(false);
+      this.scene.remove(conf.mesh);
+      conf.dispose();
+      models.forEach((m) => m.dispose());
+    }
+    const sheet = document.createElement('canvas');
+    sheet.width = cols * fw;
+    sheet.height = rows * fh;
+    const g = sheet.getContext('2d') as CanvasRenderingContext2D;
+    for (let k = 0; k < N; k++) {
+      const x = (k % cols) * fw, y = Math.floor(k / cols) * fh;
+      g.drawImage(composeSprite(this.canvas, x, fw, fh, fw, fh, y), x, y);
+    }
+    return {
+      sheet, frames: N, cols, fw, fh, durMs: CELEB.durMs,
+      box: { x: -CELEB.padX / FRAME_W, y: -CELEB.padTop / FRAME_H, w: (FRAME_W + 2 * CELEB.padX) / FRAME_W, h: (FRAME_H + CELEB.padTop) / FRAME_H },
+      stats: { ms: Math.round(performance.now() - t0), callsPerFrame: Math.round(calls / N), trianglesPerFrame: Math.round(tris / N), bytes: sheet.width * sheet.height * 4 },
+    };
+  }
+
+  /** Cámara ortográfica con la misma inclinación que los sprites, encuadre w×h y suelo a `m` del borde inferior. */
+  private frameCam(w: number, h: number, m: number, pitch = PITCH, cy?: number): THREE.OrthographicCamera {
+    const cam = new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 0.1, 40);
+    const ty = cy ?? (h / 2 - m) / Math.cos(pitch);
+    const T = new THREE.Vector3(0, ty, 0);
+    cam.position.copy(T).add(new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).multiplyScalar(14));
+    cam.lookAt(T);
+    cam.updateMatrixWorld();
+    return cam;
+  }
+
+  /** Ajusta temporalmente la cámara de sombras de la luz principal a una caja (y la restaura después). */
+  private withShadowBox<T>(half: number, fn: () => T): T {
+    const sc = this.key.shadow.camera;
+    const old = [sc.left, sc.right, sc.top, sc.bottom, sc.far];
+    sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.far = 12;
+    sc.updateProjectionMatrix();
+    try { return fn(); } finally {
+      [sc.left, sc.right, sc.top, sc.bottom, sc.far] = old as [number, number, number, number, number];
+      sc.updateProjectionMatrix();
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+  }
+
+  /**
+   * Objeto de escena (ancla) como sprite: misma luz, inclinación y giro que las personas para que quien se
+   * sienta en la banca encaje en el asiento. `density` = px por unidad (como el ancho del sprite de persona).
+   */
+  renderAnchor(type: PropKind, density: number): { canvas: HTMLCanvasElement; calls: number; triangles: number; meshes: number } {
+    const r = this.renderer;
+    const fr = propFrame(type);
+    const pw = Math.round(fr.w * density), ph = Math.round(fr.h * density);
+    const ss = Math.min(this.ss, 2048 / Math.max(pw, ph));
+    const cw = Math.round(pw * ss), ch = Math.round(ph * ss);
+    const model = buildProp(type);
+    model.root.rotation.y = YAW;
+    const cam = this.frameCam(fr.w, fr.h, fr.m);
+    let calls = 0, triangles = 0;
+    try {
+      this.withShadowBox(Math.max(fr.w, fr.h) * 0.62 + 0.4, () => {
+        r.setSize(cw, ch, false);
+        r.setViewport(0, 0, cw, ch);
+        r.clear();
+        this.scene.add(model.root);
+        r.shadowMap.needsUpdate = true;
+        r.render(this.scene, cam);
+        calls = r.info.render.calls;
+        triangles = r.info.render.triangles;
+        this.scene.remove(model.root);
+      });
+      return { canvas: composeSprite(this.canvas, 0, cw, ch, pw, ph), calls, triangles, meshes: model.meshes };
+    } finally {
+      this.scene.remove(model.root);
+      model.dispose();
+    }
+  }
+
+  /**
+   * Primer plano (cabeza y hombros) para "Look closer": cámara casi a la altura de los ojos, iris de color
+   * (brown/blue/green) con pupila. Devuelve un lienzo cuadrado de `px` píxeles.
+   */
+  renderPortrait(t: Traits, px: number): HTMLCanvasElement {
+    const r = this.renderer;
+    const model = buildPerson(t, { portrait: true });
+    model.root.rotation.y = 0.12;
+    const half = model.head.h * 0.98;
+    const cy = model.head.y - model.head.h * 0.24;
+    const cam = this.frameCam(half * 2, half * 2, 0, (3 * Math.PI) / 180, cy);
+    const ss = Math.min(this.ss, 1400 / px);
+    const cw = Math.round(px * ss);
+    try {
+      r.setSize(cw, cw, false);
+      r.setViewport(0, 0, cw, cw);
+      r.clear();
+      this.scene.add(model.root);
+      r.shadowMap.needsUpdate = true;
+      r.render(this.scene, cam);
+      this.scene.remove(model.root);
+      const out = document.createElement('canvas');
+      out.width = out.height = px;
+      const g = out.getContext('2d') as CanvasRenderingContext2D;
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(this.canvas, 0, 0, cw, cw, 0, 0, px, px);
+      return out;
+    } finally {
+      this.scene.remove(model.root);
+      model.dispose();
+    }
+  }
+
   dispose() {
     this.canvas.removeEventListener('webglcontextlost', this.onLost);
     this.canvas.removeEventListener('webglcontextrestored', this.onRestored);
@@ -180,14 +417,14 @@ class Engine {
 }
 
 /** Reduce el render supermuestreado y añade un contorno oscuro suave (legibilidad en multitud). */
-function composeSprite(src: HTMLCanvasElement, sx: number, sw: number, sh: number, w: number, h: number): HTMLCanvasElement {
+function composeSprite(src: HTMLCanvasElement, sx: number, sw: number, sh: number, w: number, h: number, sy = 0): HTMLCanvasElement {
   const out = document.createElement('canvas');
   out.width = w;
   out.height = h;
   const g = out.getContext('2d') as CanvasRenderingContext2D;
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
-  g.drawImage(src, sx, 0, sw, sh, 0, 0, w, h);
+  g.drawImage(src, sx, sy, sw, sh, 0, 0, w, h);
   const sil = document.createElement('canvas');
   sil.width = w;
   sil.height = h;
@@ -273,6 +510,7 @@ export function release(): void {
 export function destroyEngine(): void {
   if (!eng) return;
   warmed = null;
+  dropCelebrations();
   eng.dispose();
   eng = null;
   lastInfo = null;
@@ -336,6 +574,119 @@ export function requestSprite(t: Traits, res: SpriteRes = 'std'): Promise<string
   pending.set(k, pr);
   void pump();
   return pr;
+}
+
+/** Caché pequeña de celebraciones (hojas de fotogramas en 2D; máx. 2 → ≤ ~15 MB). */
+const celebs = new Map<string, Celebration>();
+const MAX_CELEBS = 2;
+const celebKey = (t: Traits) => traitsSignature(t);
+/** Densidad (px por unidad de mundo) según el tamaño en pantalla; móvil más bajo. */
+function celebDensity(res: SpriteRes): number {
+  return Math.min(isMobile() ? 90 : 112, SPRITE_SIZE[res].w * 0.9);
+}
+export function peekCelebration(t: Traits): Celebration | undefined {
+  return celebs.get(celebKey(t));
+}
+/** Genera (o devuelve) la celebración 3D de una persona. Rechaza sin WebGL o con el contexto perdido. */
+export function prepareCelebration(t: Traits, res: SpriteRes = 'std'): Promise<Celebration> {
+  const k = celebKey(t);
+  const hit = celebs.get(k);
+  if (hit) return Promise.resolve(hit);
+  const e = engine();
+  if (!e || e.lost) return Promise.reject(new Error('no-webgl'));
+  acquire();
+  try {
+    const c = e.renderCelebration(t, celebDensity(res));
+    celebs.set(k, c);
+    while (celebs.size > MAX_CELEBS) {
+      const [k0, v0] = celebs.entries().next().value as [string, Celebration];
+      v0.sheet.width = v0.sheet.height = 0;
+      celebs.delete(k0);
+    }
+    lastCeleb = c.stats;
+    return Promise.resolve(c);
+  } catch (err) {
+    return Promise.reject(err);
+  } finally {
+    release();
+  }
+}
+/** Libera todas las hojas de celebración (al salir de la partida). */
+export function dropCelebrations(): void {
+  celebs.forEach((c) => { c.sheet.width = c.sheet.height = 0; });
+  celebs.clear();
+}
+let lastCeleb: Celebration['stats'] | null = null;
+
+// ───────────────────────── objetos de escena (anclas) y retratos ─────────────────────────
+
+interface ObjEntry { url: string; bytes: number; w: number; h: number }
+/** Sprites de anclas por tipo y resolución (≤ 14 tipos × 3 resoluciones; se revocan al vaciar). */
+const objects = new Map<string, ObjEntry>();
+const objPending = new Map<string, Promise<string>>();
+let lastAnchor: { type: PropKind; ms: number; calls: number; triangles: number; meshes: number; w: number; h: number } | null = null;
+const anchorKey = (type: PropKind, res: SpriteRes) => `${type}@${res}`;
+
+export function peekAnchor(type: PropKind, res: SpriteRes = 'std'): string | undefined {
+  return objects.get(anchorKey(type, res))?.url;
+}
+/** Sprite 3D de un objeto ancla. Rechaza sin WebGL (el componente usa el icono SVG). */
+export function requestAnchor(type: PropKind, res: SpriteRes = 'std'): Promise<string> {
+  const k = anchorKey(type, res);
+  const hit = objects.get(k);
+  if (hit) return Promise.resolve(hit.url);
+  const pend = objPending.get(k);
+  if (pend) return pend;
+  const pr = (async () => {
+    await nextTick(); // deja respirar a la cola de personas
+    const e = engine();
+    if (!e || e.lost) throw new Error('no-webgl');
+    acquire();
+    try {
+      const t0 = performance.now();
+      const o = e.renderAnchor(type, SPRITE_SIZE[res].w);
+      lastAnchor = { type, ms: Math.round(performance.now() - t0), calls: o.calls, triangles: o.triangles, meshes: o.meshes, w: o.canvas.width, h: o.canvas.height };
+      const b = await toBlob(o.canvas);
+      const url = URL.createObjectURL(b);
+      objects.set(k, { url, bytes: b.size, w: o.canvas.width, h: o.canvas.height });
+      return url;
+    } finally {
+      objPending.delete(k);
+      release();
+    }
+  })();
+  objPending.set(k, pr);
+  return pr;
+}
+
+/** Retratos "Look closer" (pocos: se piden de uno en uno). La clave incluye el color de ojos. */
+const portraits = new Map<string, string>();
+const MAX_PORTRAITS = 6;
+const portraitKey = (t: Traits, px: number) => `${traitsSignature(t)}|eyes=${t.eyes ?? '-'}|${px}`;
+export function peekPortrait(t: Traits, px = 512): string | undefined {
+  return portraits.get(portraitKey(t, px));
+}
+export async function requestPortrait(t: Traits, px = 512): Promise<string> {
+  const k = portraitKey(t, px);
+  const hit = portraits.get(k);
+  if (hit) return hit;
+  const e = engine();
+  if (!e || e.lost) throw new Error('no-webgl');
+  acquire();
+  try {
+    const c = e.renderPortrait(t, px);
+    const url = URL.createObjectURL(await toBlob(c));
+    c.width = c.height = 0;
+    portraits.set(k, url);
+    while (portraits.size > MAX_PORTRAITS) {
+      const [k0, u0] = portraits.entries().next().value as [string, string];
+      URL.revokeObjectURL(u0);
+      portraits.delete(k0);
+    }
+    return url;
+  } finally {
+    release();
+  }
 }
 
 const nextTick = () => new Promise<void>((r) => setTimeout(r, 0));
@@ -412,6 +763,9 @@ export function engineStats(): EngineStats {
     textures: textureCount(), textureMB: Math.round((textureBytes() / 1048576) * 100) / 100, materials: materialCount(),
     contextLost: !!eng?.lost, info: lastInfo,
     phaseMs: { build: Math.round(phase.build), render: Math.round(phase.render), compose: Math.round(phase.compose), encode: Math.round(phase.encode) },
+    celebrations: celebs.size, celebrationMB: Math.round(([...celebs.values()].reduce((a, c) => a + c.stats.bytes, 0) / 1048576) * 10) / 10,
+    lastCelebration: lastCeleb,
+    anchors: objects.size, anchorKB: Math.round([...objects.values()].reduce((a, o) => a + o.bytes, 0) / 1024), lastAnchor, portraits: portraits.size,
   };
 }
 
@@ -422,6 +776,10 @@ export function clearSpriteCache(): void {
   msTotal = 0;
   cache.forEach((c) => URL.revokeObjectURL(c.url));
   cache.clear();
+  objects.forEach((o) => URL.revokeObjectURL(o.url));
+  objects.clear();
+  portraits.forEach((u) => URL.revokeObjectURL(u));
+  portraits.clear();
 }
 
 // ───────────────────────── utilidades de QA ─────────────────────────
@@ -550,5 +908,35 @@ if (typeof window !== 'undefined') {
     stats: engineStats, sweep, time: timeSprites, calibrate, clear: clearSpriteCache, destroy: destroyEngine, warmup,
     memory: () => (eng ? { ...eng.renderer.info.memory, programs: eng.renderer.info.programs?.length ?? 0 } : null),
     sprite: requestSprite, uniform: uniformTraits, normalize: normalizeTraits,
+    /** Coste de las manos: mallas fusionadas (≈ draw calls por pase) con y sin manos, y dedos. */
+    anatomy: (t: Traits) => {
+      const a = buildPerson(t), b = buildPerson(t, { hands: false });
+      const r = { meshes: a.meshes, meshesNoHands: b.meshes, fingers: a.fingers, parts: a.parts };
+      a.dispose(); b.dispose();
+      return r;
+    },
+    /** Huella de píxeles de un sprite renderizado ahora (para comprobar que el bloom del fondo no lo toca). */
+    spriteHash: (t: Traits) => {
+      const e = engine();
+      if (!e) return null;
+      const [c] = e.renderBatch([{ sig: traitsSignature(t), traits: t, res: 'std', resolve: () => {}, reject: () => {} }]);
+      const d = ((c as HTMLCanvasElement).getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data;
+      let h = 2166136261, sum = 0;
+      for (let i = 0; i < d.length; i++) { h = Math.imul(h ^ (d[i] as number), 16777619); sum += d[i] as number; }
+      const r = e.renderer;
+      return { hash: h >>> 0, mean: Math.round(sum / d.length * 100) / 100, toneMapping: r.toneMapping, exposure: r.toneMappingExposure, rt: r.getRenderTarget() === null, autoShadow: r.shadowMap.autoUpdate };
+    },
+    celebrate: (t: Traits, res: SpriteRes = 'std', withUrl = true) => prepareCelebration(t, res).then((c) => ({ ...c.stats, frames: c.frames, fw: c.fw, fh: c.fh, cols: c.cols, durMs: c.durMs, url: withUrl ? c.sheet.toDataURL('image/png') : null })),
+    dropCelebrations,
+    anchor: (type: PropKind, res: SpriteRes = 'std') => requestAnchor(type, res),
+    /** Render de ancla en frío (sin caché) con métricas: tiempo, draw calls, triángulos, mallas y PNG. */
+    anchorRaw: (type: PropKind, res: SpriteRes = 'std') => {
+      const e = engine();
+      if (!e) return null;
+      const t0 = performance.now();
+      const o = e.renderAnchor(type, SPRITE_SIZE[res].w);
+      return { ms: Math.round(performance.now() - t0), calls: o.calls, triangles: o.triangles, meshes: o.meshes, w: o.canvas.width, h: o.canvas.height, url: o.canvas.toDataURL('image/png') };
+    },
+    portrait: (t: Traits, px = 512) => requestPortrait(t, px),
   };
 }

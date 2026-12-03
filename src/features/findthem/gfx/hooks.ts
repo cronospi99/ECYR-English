@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Traits } from '../traits';
 import type { SceneId } from '../sceneList';
-import { acquire, canRender3D, peekSprite, release, requestSprite, spriteResFor, type SpriteRes } from './engine';
+import { acquire, canRender3D, peekAnchor, peekPortrait, peekSprite, release, requestAnchor, requestPortrait, requestSprite, spriteResFor, type SpriteRes } from './engine';
+import type { PropKind as AnchorType } from './decor';
 import type { World } from '../layout';
 import { bakeScene, has3DScene, peekScene, type BakedScene } from './scenes3d';
 
@@ -83,4 +84,51 @@ export function useSceneImage(scene: SceneId, w: number, h: number, seed: number
     return () => { live = false; release(); };
   }, [want, scene, w, h, seed]);
   return { img, pending };
+}
+
+/** Sprites 3D de los objetos ancla (uno por tipo y resolución). `svg` → usar los iconos de anchorSvg.ts. */
+export function useAnchorSprites(want: { type: AnchorType; res: SpriteRes }[]): { urls: Record<string, string>; ready: boolean; svg: boolean } {
+  const can = useMemo(() => canRender3D(), []);
+  const keys = useMemo(() => [...new Set(want.map((w) => `${w.type}@${w.res}`))], [want]);
+  const peek = () => {
+    const o: Record<string, string> = {};
+    for (const k of keys) { const [t, r] = k.split('@') as [AnchorType, SpriteRes]; const u = peekAnchor(t, r); if (u) o[k] = u; }
+    return o;
+  };
+  const [urls, setUrls] = useState<Record<string, string>>(() => (can ? peek() : {}));
+  const [svg, setSvg] = useState(!can);
+  useEffect(() => {
+    if (!can || !keys.length) return;
+    acquire();
+    let live = true;
+    const cur = peek();
+    setUrls(cur);
+    const miss = keys.filter((k) => !cur[k]);
+    Promise.all(miss.map((k) => {
+      const [t, r] = k.split('@') as [AnchorType, SpriteRes];
+      return requestAnchor(t, r).then((u) => { cur[k] = u; });
+    })).then(() => live && setUrls({ ...cur })).catch(() => live && setSvg(true));
+    return () => { live = false; release(); };
+  }, [keys, can]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { urls, ready: svg || keys.every((k) => urls[k]), svg };
+}
+
+/** Retrato 3D (cabeza y hombros) para "Look closer"; `svg` → usar el retrato SVG. */
+export function usePortrait(t: Traits | null, px = 512): { url?: string; svg: boolean } {
+  const can = useMemo(() => canRender3D(), []);
+  const [url, setUrl] = useState<string | undefined>(() => (can && t ? peekPortrait(t, px) : undefined));
+  const [svg, setSvg] = useState(!can);
+  useEffect(() => {
+    if (!can || !t) { setUrl(undefined); return; }
+    acquire();
+    let live = true;
+    const hit = peekPortrait(t, px);
+    if (hit) setUrl(hit);
+    else {
+      setUrl(undefined);
+      requestPortrait(t, px).then((u) => live && setUrl(u)).catch(() => live && setSvg(true));
+    }
+    return () => { live = false; release(); };
+  }, [t, px, can]);
+  return { url, svg };
 }
