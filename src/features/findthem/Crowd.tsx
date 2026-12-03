@@ -1,22 +1,22 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 import { renderCharacterSVG } from './render';
-import { BAND_SCALE, BAND_Y, CHAR_H, type Placed, type World } from './layout';
+import { BAND_Y, CHAR_H, type Placed, type World } from './layout';
 import { mulberry32 } from './traits';
 import type { Anchor } from './anchors';
 import { SceneBg, SceneFg, type SceneId } from './Scenes';
-import { groundShadow } from './Character';
 import { crowdSpriteRes, useAnchorSprites, useCrowdSprites, useSceneImage } from './gfx/hooks';
-import { canRender3D, dropCelebrations, peekCelebration, prepareCelebration, spriteResFor, type Celebration, type SpriteRes } from './gfx/engine';
+import { canRender3D, dropCelebrations, peekCelebration, prepareCelebration, spriteResFor, type Celebration, type SpriteRes, type WalkSheet } from './gfx/engine';
+import { planWalkers, useWalkerLoop, useWalkSheets } from './Walkers';
 import { anchorFrame, PX_PER_UNIT } from './gfx/props';
 import { BAND_DECOR, decorFrame, isAnchorKind, type DecorKind, type PropKind } from './gfx/decor';
 import { anchorSVG } from './gfx/anchorSvg';
+import { groundScale, lookOf, type SceneLook } from './gfx/ground';
+import { displayItems, feetFor, FeetOverlay, FOOT, LITE, ShadowLayer, useGroundSampler, WalkerShadow, type Caster, type FeetSpec } from './Ground';
 
 const CSS = `
-@keyframes ft-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2%)}}
-@keyframes ft-walk{0%{transform:translateX(0)}100%{transform:translateX(var(--ft-dx))}}
-.ft-walk{animation:ft-walk var(--ft-wd) ease-in-out infinite alternate}
-.ft-bob{animation:ft-bob var(--ft-bd) ease-in-out infinite;animation-delay:var(--ft-bl)}
+@keyframes ft-bob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+.ft-bob{animation:ft-bob var(--ft-bd) ease-in-out infinite;animation-delay:var(--ft-bl);transform-origin:50% 100%}
 @keyframes ft-jump{0%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.07,.9)}34%{transform:translateY(-18%) scale(.96,1.05)}54%{transform:translateY(0) scale(1.06,.93)}68%{transform:translateY(-6%) scale(.99,1.01)}82%,100%{transform:translateY(0) scale(1,1)}}
 .ft-jump{animation:ft-jump .85s cubic-bezier(.3,.7,.4,1) 2;transform-origin:50% 100%}
 @keyframes ft-shake{0%,100%{transform:translateX(0) rotate(0)}18%{transform:translateX(-8%) rotate(-3deg)}38%{transform:translateX(7%) rotate(3deg)}58%{transform:translateX(-4%) rotate(-1.5deg)}78%{transform:translateX(2%) rotate(.5deg)}}
@@ -29,7 +29,7 @@ const CSS = `
 .ft-spark{animation:ft-spark .9s ease-out both}
 @keyframes ft-dim{to{opacity:.42}}
 .ft-dim{animation:ft-dim .3s ease-out .45s both}
-@media (prefers-reduced-motion: reduce){.ft-walk,.ft-bob,.ft-jump,.ft-shake,.ft-ripple,.ft-ring,.ft-spark{animation:none}.ft-dim{animation:none;opacity:.42}.ft-spark{display:none}}
+@media (prefers-reduced-motion: reduce){.ft-bob,.ft-jump,.ft-shake,.ft-ripple,.ft-ring,.ft-spark{animation:none}.ft-dim{animation:none;opacity:.42}.ft-spark{display:none}}
 `;
 
 const SPARKS = [[-1, -0.55], [1, -0.6], [-0.75, -1], [0.8, -1.05], [-1.15, -0.15], [1.2, -0.2], [0, -1.25], [-0.35, -1.15]] as const;
@@ -89,40 +89,55 @@ function CelebCanvas({ c, onDone }: { c: Celebration; onDone: () => void }) {
 /** Estado de la celebración 3D de una persona: reproduciéndose o ya terminada (sin repetir con CSS). */
 type Celeb = { c: Celebration; done: boolean };
 
-const Person = memo(function Person({ p, mark, glow, url, svg, celeb, onCelebDone, pending }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean; celeb?: Celeb; onCelebDone?: (id: number) => void; pending?: boolean }) {
+const Person = memo(function Person({ p, mark, glow, url, svg, celeb, onCelebDone, pending, look, feet, H, walker, walk }: { p: Placed; mark?: 'wrong' | 'right'; glow: boolean; url?: string; svg: boolean; celeb?: Celeb; onCelebDone?: (id: number) => void; pending?: boolean; look?: SceneLook | null; feet?: FeetSpec; H: number; walker?: boolean; walk?: WalkSheet }) {
   const html = useMemo(() => (svg ? renderCharacterSVG(p.traits, { id: `c${p.id}`, fit: true }) : ''), [svg, p.traits, p.id]);
   // `pending`: selección aún sin confirmar (modo equipos) → solo el anillo, sin salto ni celebración
   const found = mark === 'right' && !glow && !pending;
   const c3d = found && !!celeb; // celebración 3D (sustituye al salto y las chispas CSS)
   const playing = c3d && !celeb.done;
   const bob: React.CSSProperties = { width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s`, pointerEvents: 'none' };
+  // sprite 3D: las suelas en la línea de suelo (el encuadre deja 1,7 % bajo los pies) y algo hundidas en la arena
+  const drop = svg ? 0 : FOOT + (feet?.sink ?? 0);
+  const walk3d = !svg && !!walker && !!look;
+  const sw = walk ? (p.h * walk.fw) / walk.fh / p.w : 1; // ancho del fotograma de caminata respecto a la caja
   return (
     <div
       data-cid={p.id}
       data-mark={mark}
       data-posture={p.posture}
       data-on={p.anchorId}
-      className={p.walker ? 'ft-walk' : undefined}
+      data-walk={walker ? (walk ? '1' : '0') : undefined}
       style={{
         position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, cursor: 'pointer',
-        ['--ft-dx' as string]: `${p.dir * (60 + (p.id % 5) * 12)}px`, ['--ft-wd' as string]: `${p.walkDur}s`,
         filter: glow ? 'drop-shadow(0 0 14px #ffd23f) drop-shadow(0 0 6px #fff)' : undefined,
       }}
     >
-      {!svg && <div style={groundShadow(58)} />}
+      {walk3d && look && <WalkerShadow look={look} p={p} H={H} />}
       {(mark === 'right' || glow) && <GroundRing w={p.w} ripple={!pending || glow} />}
+      <div style={{ position: 'absolute', left: 0, width: '100%', top: `${drop * 100}%`, height: '100%', pointerEvents: 'none' }}>
       <div className={mark === 'wrong' ? 'ft-shake' : found && !c3d ? 'ft-jump' : undefined} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', visibility: playing ? 'hidden' : undefined }}>
         <div className={mark === 'wrong' ? 'ft-dim' : undefined} style={{ width: '100%', height: '100%' }}>
           {svg ? (
             <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob} dangerouslySetInnerHTML={{ __html: html }} />
           ) : (
-            <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob}>
-              {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block' }} />}
+            <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob} data-walk-static="">
+              {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block', filter: look?.grade }} />}
             </div>
+          )}
+          {!svg && walk && (
+            <div
+              data-walk-sheet=""
+              style={{
+                position: 'absolute', bottom: 0, height: '100%', width: `${sw * 100}%`, left: `${((1 - sw) / 2) * 100}%`, pointerEvents: 'none', visibility: 'hidden',
+                backgroundImage: `url(${walk.url})`, backgroundSize: `${(walk.frames + 1) * 100}% 100%`, backgroundRepeat: 'no-repeat', filter: look?.grade,
+              }}
+            />
           )}
         </div>
       </div>
       {playing && celeb && <CelebCanvas c={celeb.c} onDone={() => onCelebDone?.(p.id)} />}
+      </div>
+      {!svg && feet && feet.kind !== 'none' && !walker && <FeetOverlay f={feet} w={p.w} h={p.h} id={p.id} />}
       {found && !c3d && SPARKS.map(([sx, sy], i) => (
         <span
           key={i}
@@ -151,7 +166,7 @@ interface PlacedAnchor {
 }
 
 function placeAnchor(a: Anchor, W: number, H: number): PlacedAnchor {
-  const sc = BAND_SCALE[a.band];
+  const sc = groundScale(a.y, H); // misma escala continua que las personas ancladas (mismo suelo, dy = 0)
   const K = PX_PER_UNIT * sc;
   const fr = anchorFrame(a.type);
   const ground = a.y * H, cx = a.x * W;
@@ -160,7 +175,6 @@ function placeAnchor(a: Anchor, W: number, H: number): PlacedAnchor {
   return { id: a.id, kind: a.type, band: a.band, decor: false, x: cx - w / 2, y: ground - (fr.h - fr.m) * K, w, h, ground, body: { x: cx - bw / 2, y: ground - bh, w: bw, h: bh }, res: spriteResFor(CHAR_H * sc) };
 }
 
-const LITE = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const boxHit = (a: PlacedAnchor['body'], b: PlacedAnchor['body'], pad = 0) => a.x - pad < b.x + b.w && b.x - pad < a.x + a.w && a.y - pad < b.y + b.h && b.y - pad < a.y + a.h;
 /**
  * Atrezo dentro de las bandas (bicis, carrito de helados, jardineras, tablas de surf…): sprites ordenados por
@@ -180,10 +194,10 @@ function placeDecor(world: World, scene: SceneId, seed: number, taken: PlacedAnc
     const fr = decorFrame(kind);
     for (let att = 0; att < 40; att++) {
       const band = rng() < 0.3 ? 0 : rng() < 0.5 ? 1 : 2;
-      const sc = BAND_SCALE[band];
-      const K = PX_PER_UNIT * sc;
       const [y0, y1] = BAND_Y[band] as readonly [number, number];
       const ground = (y0 + rng() * (y1 - y0)) * H, cx = 60 + rng() * (W - 120);
+      const sc = groundScale(ground / H, H);
+      const K = PX_PER_UNIT * sc;
       const body = { x: cx - (fr.bw * K) / 2, y: ground - fr.bh * K, w: fr.bw * K, h: fr.bh * K };
       if (body.x < 10 || body.x + body.w > W - 10) continue;
       const clash = world.items.some((p) => {
@@ -212,7 +226,7 @@ const coverFrac = (p: Placed, b: PlacedAnchor['body']): number => {
 };
 
 /** Objeto ancla (sprite 3D o icono SVG). Sin eventos: los toques pasan a las personas de detrás. */
-const AnchorSprite = memo(function AnchorSprite({ pa, url, svg, fade }: { pa: PlacedAnchor; url?: string; svg: boolean; fade: boolean }) {
+const AnchorSprite = memo(function AnchorSprite({ pa, url, svg, fade, grade, shadowed }: { pa: PlacedAnchor; url?: string; svg: boolean; fade: boolean; grade?: string; shadowed: boolean }) {
   const html = useMemo(() => (svg && isAnchorKind(pa.kind) ? anchorSVG(pa.kind) : ''), [svg, pa.kind]);
   if (svg && pa.decor) return null; // sin WebGL el atrezo de las bandas se omite (solo cuentan las anclas)
   return (
@@ -220,19 +234,19 @@ const AnchorSprite = memo(function AnchorSprite({ pa, url, svg, fade }: { pa: Pl
       data-anchor={pa.decor ? undefined : pa.id} data-decor={pa.decor ? pa.kind : undefined} data-type={pa.kind} data-band={pa.band} data-ground={((pa.ground - pa.y) / pa.h).toFixed(4)} data-objh={(pa.body.h / pa.h).toFixed(4)}
       style={{ position: 'absolute', left: pa.x, top: pa.y, width: pa.w, height: pa.h, pointerEvents: 'none', opacity: fade ? 0.35 : 1, transition: 'opacity .3s' }}
     >
-      {!svg && <div style={{ position: 'absolute', left: pa.body.x - pa.x - pa.body.w * 0.05, width: pa.body.w * 1.1, top: pa.ground - pa.y - Math.max(6, pa.body.w * 0.07), height: Math.max(12, pa.body.w * 0.14), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(30,24,18,.34), rgba(30,24,18,0))' }} />}
+      {!svg && !shadowed && <div style={{ position: 'absolute', left: pa.body.x - pa.x - pa.body.w * 0.05, width: pa.body.w * 1.1, top: pa.ground - pa.y - Math.max(6, pa.body.w * 0.07), height: Math.max(12, pa.body.w * 0.14), borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(30,24,18,.34), rgba(30,24,18,0))' }} />}
       {svg ? <div style={{ position: 'absolute', inset: 0 }} dangerouslySetInnerHTML={{ __html: html }} />
-        : url && <img src={url} alt="" draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />}
+        : url && <img src={url} alt="" draggable={false} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', filter: grade }} />}
     </div>
   );
 });
 
 /** Copia translúcida de una persona tapada por un ancla (rayos X): se ve sin romper el orden de profundidad. */
-const XRay = memo(function XRay({ p, url, svg }: { p: Placed; url?: string; svg: boolean }) {
+const XRay = memo(function XRay({ p, url, svg, drop = 0 }: { p: Placed; url?: string; svg: boolean; drop?: number }) {
   const html = useMemo(() => (svg ? renderCharacterSVG(p.traits, { id: `x${p.id}`, fit: true }) : ''), [svg, p.traits, p.id]);
   const bob: React.CSSProperties = { width: '100%', height: '100%', ['--ft-bd' as string]: `${p.bobDur}s`, ['--ft-bl' as string]: `-${p.bobDelay}s` };
   return (
-    <div data-xray={p.id} style={{ position: 'absolute', left: p.x, top: p.y, width: p.w, height: p.h, pointerEvents: 'none', opacity: 0.5 }}>
+    <div data-xray={p.id} style={{ position: 'absolute', left: p.x, top: p.y + drop * p.h, width: p.w, height: p.h, pointerEvents: 'none', opacity: 0.5 }}>
       {svg ? <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob} dangerouslySetInnerHTML={{ __html: html }} />
         : <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob}>{url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block' }} />}</div>}
     </div>
@@ -261,10 +275,13 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
   const resList = useMemo(() => crowdSpriteRes(world), [world]);
   const sprites = useCrowdSprites(traitsList, resList);
   const bg3d = useSceneImage(scene, world.w, world.h, seed);
+  // escala continua según la perspectiva del fondo (misma base y centro que la disposición)
+  const items = useMemo(() => displayItems(world, anchors), [world, anchors]);
+  const dworld = useMemo<World>(() => ({ ...world, items }), [world, items]);
   const placedAnchors = useMemo(() => {
     const an = (anchors ?? []).map((a) => placeAnchor(a, world.w, world.h));
-    return canRender3D() ? [...an, ...placeDecor(world, scene, seed, an)] : an;
-  }, [anchors, world, scene, seed]);
+    return canRender3D() ? [...an, ...placeDecor(dworld, scene, seed, an)] : an;
+  }, [anchors, world, dworld, scene, seed]);
   const anchorWant = useMemo(() => placedAnchors.map((pa) => ({ type: pa.kind, res: pa.res })), [placedAnchors]);
   const anc = useAnchorSprites(anchorWant);
   const ready = sprites.ready && !bg3d.pending && anc.ready;
@@ -274,20 +291,51 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
    */
   const drawList = useMemo(() => {
     type D = { k: 'p'; i: number; base: number } | { k: 'a'; pa: PlacedAnchor; base: number; covers: number[] };
-    const list: D[] = world.items.map((p, i) => ({ k: 'p' as const, i, base: p.y + p.h }));
+    const list: D[] = items.map((p, i) => ({ k: 'p' as const, i, base: p.y + p.h }));
     for (const pa of placedAnchors) list.push({ k: 'a', pa, base: pa.ground - 0.5, covers: [] });
     list.sort((a, b) => a.base - b.base);
     list.forEach((d, j) => {
       if (d.k !== 'a') return;
       for (let q = 0; q < j; q++) {
         const e = list[q] as D;
-        if (e.k === 'p' && coverFrac(world.items[e.i] as Placed, d.pa.body) > 0.06) d.covers.push(e.i);
+        if (e.k === 'p' && coverFrac(items[e.i] as Placed, d.pa.body) > 0.06) d.covers.push(e.i);
       }
     });
     return list;
-  }, [world, placedAnchors]);
-  // celebración 3D: se prepara en reposo la de la persona objetivo (id 0) y se usa al acertar
+  }, [items, placedAnchors]);
+  // caminantes: tramos libres sobre su línea de suelo; sin movimiento reducido ni fallback SVG
   const reduced = useMemo(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  const plans = useMemo(
+    () => (reduced || !canRender3D() ? [] : planWalkers(items, world.w, seed, placedAnchors.map((pa) => ({ body: pa.body, anchor: !pa.decor })))),
+    [reduced, items, world.w, seed, placedAnchors],
+  );
+  const walkerIdx = useMemo(() => new Set(plans.map((pl) => pl.i)), [plans]);
+  const sheets = useWalkSheets(plans, items, resList, ready && !sprites.svg);
+  const hold = useRef<(id: number) => boolean>(() => false);
+  hold.current = (id: number) => !!marks[id] || highlightId === id;
+  const wd = useRef<HTMLDivElement>(null);
+  useWalkerLoop(wd, plans, items, sheets, hold, ready && !sprites.svg);
+  // suelo: sombras, hierba/arena en los pies y gradación de color por escena (solo con fondo 3D)
+  const look = bg3d.img && !sprites.svg ? lookOf(scene) : null;
+  const sample = useGroundSampler(look ? bg3d.img?.bg : undefined, world.w, world.h);
+  const feet = useMemo(() => items.map((p) => feetFor(look, sample, p)), [items, look, sample]);
+  const casters = useMemo<Caster[]>(() => {
+    if (!look || !ready) return [];
+    const out: Caster[] = [];
+    items.forEach((p, i) => {
+      const url = sprites.urls[i];
+      if (!url || walkerIdx.has(i)) return;
+      const sink = feet[i]?.sink ?? 0;
+      out.push({ url, x: p.x, y: p.y, w: p.w, h: p.h, fit: 'contain', dy: (FOOT + sink) * p.h, gy: p.y + p.h, cx: p.x + p.w / 2, rx: p.h * (p.posture === 'sitting_on' ? 0.13 : 0.12), sand: feet[i]?.kind === 'sand' });
+    });
+    for (const pa of placedAnchors) {
+      const url = anc.urls[`${pa.kind}@${pa.res}`];
+      if (!url) continue;
+      out.push({ url, x: pa.x, y: pa.y, w: pa.w, h: pa.h, fit: 'fill', dy: 0, gy: pa.ground, cx: pa.body.x + pa.body.w / 2, rx: pa.body.w * 0.5 });
+    }
+    return out;
+  }, [look, ready, items, sprites.urls, feet, placedAnchors, anc.urls, walkerIdx]);
+  // celebración 3D: se prepara en reposo la de la persona objetivo (id 0) y se usa al acertar
   const [celebs, setCelebs] = useState<Record<number, Celeb>>({});
   const seen = useRef(new Set<number>());
   useEffect(() => { seen.current.clear(); setCelebs({}); }, [world]);
@@ -322,7 +370,6 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
     if (ready && !readyFired.current) { readyFired.current = true; onReady?.(); }
   }, [ready, onReady]);
   const vp = useRef<HTMLDivElement>(null);
-  const wd = useRef<HTMLDivElement>(null);
   const view = useRef({ x: 0, y: 0, k: 1 });
   const [size, setSize] = useState({ w: 0, h: 0 });
   const pts = useRef(new Map<number, { x: number; y: number }>());
@@ -440,18 +487,18 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
           {bg3d.img ? (
             <img src={bg3d.img.bg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, pointerEvents: 'none' }} />
           ) : !bg3d.pending && <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />}
+          {ready && look && <ShadowLayer W={world.w} H={world.h} look={look} casters={casters} />}
           {ready && drawList.map((d) => {
             if (d.k === 'p') {
-              const p = world.items[d.i] as Placed;
-              return <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[d.i]} svg={sprites.svg} celeb={celebs[p.id]} onCelebDone={onCelebDone} pending={!celebrate} />;
+              const p = items[d.i] as Placed;
+              return <Person key={p.id} p={p} mark={marks[p.id]} glow={highlightId === p.id} url={sprites.urls[d.i]} svg={sprites.svg} celeb={celebs[p.id]} onCelebDone={onCelebDone} pending={!celebrate} look={look} feet={feet[d.i]} H={world.h} walker={walkerIdx.has(d.i)} walk={sheets[p.id]} />;
             }
             // un ancla nunca tapa a una persona resaltada o encontrada (se atenúa) y deja ver a las demás con rayos X
-            const items = world.items;
             const fade = d.covers.some((i) => { const q = items[i] as Placed; return highlightId === q.id || marks[q.id] === 'right'; });
             return (
               <div key={`a-${d.pa.id}`} style={{ display: 'contents' }}>
-                <AnchorSprite pa={d.pa} url={anc.urls[`${d.pa.kind}@${d.pa.res}`]} svg={anc.svg} fade={fade} />
-                {!fade && d.covers.filter((i) => !marks[(items[i] as Placed).id]).map((i) => <XRay key={`x${i}`} p={items[i] as Placed} url={sprites.urls[i]} svg={sprites.svg} />)}
+                <AnchorSprite pa={d.pa} url={anc.urls[`${d.pa.kind}@${d.pa.res}`]} svg={anc.svg} fade={fade} grade={look?.grade} shadowed={!!look} />
+                {!fade && d.covers.filter((i) => !marks[(items[i] as Placed).id]).map((i) => <XRay key={`x${i}`} p={items[i] as Placed} url={sprites.urls[i]} svg={sprites.svg} drop={sprites.svg ? 0 : FOOT + (feet[i]?.sink ?? 0)} />)}
               </div>
             );
           })}

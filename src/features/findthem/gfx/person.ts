@@ -63,6 +63,8 @@ export function disposeSharedGeometry(): void {
 }
 const SPH = () => sg('sph', () => new THREE.SphereGeometry(1, 24, 16, -Math.PI / 2));
 const SPH_LO = () => sg('sphlo', () => new THREE.SphereGeometry(1, 12, 8));
+/** Móvil: peinados con menos rizos, mechones y resolución (versión ligera). */
+const LITE_HAIR = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
 const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
@@ -304,6 +306,8 @@ export interface PersonModel {
   fingers: number;
   /** Centro y alto de la cabeza (para el retrato). */
   head: { y: number; h: number };
+  /** Subvariante del peinado (0–2; −1 sin pelo). */
+  hairVariant: number;
 }
 
 type Mat = THREE.Material;
@@ -336,6 +340,31 @@ export interface PoseOpts {
   hands?: boolean;
   /** Retrato: iris con el color de `eyes` y pupila (en la multitud no se distingue). */
   portrait?: boolean;
+  /** Caminata: fase del ciclo (0–1; dos pasos). Piernas y brazos alternos, cadera que sube y baja. */
+  walk?: number;
+}
+
+/**
+ * Parámetros de la marcha de una persona (sin construir el modelo): amplitud del muslo, longitud del ciclo
+ * (dos pasos, en unidades de mundo) y duración. La vista desplaza a quien camina a esa velocidad → sin patinar.
+ */
+export function gaitOf(t: Traits): { amp: number; stride: number; periodMs: number; legLen: number } {
+  const B = bodyOf(t);
+  const amp = t.age === 'senior' ? 0.25 : t.age === 'child' ? 0.36 : 0.34;
+  const hipStand = B.crotchY + B.thighR * 0.4;
+  const legLen = hipStand - B.ankleY;
+  const periodMs = t.age === 'senior' ? 1300 : t.age === 'child' ? 860 : 1080;
+  return { amp, stride: 4 * legLen * Math.sin(amp), periodMs, legLen };
+}
+
+/** Ángulos de la pierna `sx` en la fase `ph` (rad): muslo hacia delante y flexión de rodilla. */
+function legAngles(ph: number, sx: number, amp: number): { th: number; kn: number } {
+  const p = ph + (sx < 0 ? 0 : Math.PI);
+  const c = Math.cos(p);
+  const th = amp * Math.sin(p);
+  // balanceo (el muslo avanza): la rodilla se dobla para que el pie libre no toque el suelo; apoyo: casi recta
+  const kn = c > 0 ? (amp / 0.34) * 1.0 * Math.pow(c, 1.4) : 0.1 * -c * Math.max(0, Math.sin(p));
+  return { th, kn };
 }
 
 export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
@@ -352,7 +381,17 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   // sentado: la pelvis baja hasta el asiento (o sube, si es un niño: los pies cuelgan)
   const sitting = isSitting(t);
   const hipStand = B.crotchY + B.thighR * 0.4;
-  const hipH = sitting ? SEAT_H + B.thighR * 0.85 : hipStand;
+  const walkOn = opts.walk !== undefined && !sitting;
+  const gait = gaitOf(t);
+  const wph = walkOn ? (opts.walk as number) * Math.PI * 2 : 0;
+  // al caminar, la cadera baja lo justo para que el pie de apoyo toque el suelo (sube y baja en cada paso)
+  let walkDrop = 0;
+  if (walkOn) {
+    const Lt0 = hipStand - B.kneeY, Ls0 = B.kneeY - B.ankleY;
+    const dl = (sx: number) => { const a = legAngles(wph, sx, gait.amp); return Lt0 * (1 - Math.cos(a.th)) + Ls0 * (1 - Math.cos(a.th - a.kn)); };
+    walkDrop = Math.min(dl(-1), dl(1));
+  }
+  const hipH = sitting ? SEAT_H + B.thighR * 0.85 : hipStand - walkDrop;
   const drop = hipStand - hipH;
   const hips = new THREE.Group(); // pelvis, falda y vestido (bajan con el cuerpo al sentarse)
   hips.position.y = -drop;
@@ -390,6 +429,12 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const wSide = rng() < 0.5 ? -1 : 1;
   const shiftK = t.age === 'child' ? 0.4 : t.age === 'senior' ? 0.5 : 1;
   upper.rotation.z = wSide * 0.016 * shiftK;
+  if (walkOn) {
+    // hombros en contra de la cadera, leve inclinación hacia delante y balanceo lateral sobre el pie de apoyo
+    upper.rotation.y = 0.07 * Math.sin(wph);
+    upper.rotation.x += 0.03;
+    upper.rotation.z = 0.018 * Math.cos(wph * 2) * (Math.sin(wph) > 0 ? 1 : -1) * 0.5;
+  }
   const U = (x: number, y: number, z: number) => v3(x, y + upperOff, z);
 
   // ── torso (prenda superior) ──
@@ -467,6 +512,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   head.rotation.z = (rng() - 0.5) * 0.08;
   head.rotation.y = (rng() - 0.5) * 0.12;
   head.rotation.x = t.age === 'senior' ? -0.06 : (rng() - 0.5) * 0.04; // el mayor se encorva pero mira al frente
+  if (walkOn) head.rotation.y -= upper.rotation.y * 0.7; // la mirada se mantiene al frente
   upper.add(head);
   const jawK = t.age === 'child' ? 0.12 : fem ? 0.26 : t.build === 'stocky' ? 0.14 : 0.2;
   const headPt = (d: THREE.Vector3, r: number, out = new THREE.Vector3()) => {
@@ -590,79 +636,163 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── pelo ──
+  // Casquete (cáscara sobre el cráneo) con línea de nacimiento, raya o flequillo, patillas y nuca; mechones
+  // (surcos que convergen en la coronilla, la raya o la goma), melenas, coletas, moños, rizos y puntas.
+  // Color por vértice: oclusión en raíces y surcos + variación de tono por mechón (sin cambiar el color leído).
+  // Subvariantes estables por persona (2–3 por estilo) con un generador propio: no alteran el rasgo.
   const hairColor = t.hairColor;
   const hs = t.hairStyle;
   const hasHat = t.hat !== 'none';
+  let hairVariant = -1;
   if (hairColor && hs !== 'bald') {
+    const hr = mulberry32(hashStr(`${sig.replace('|posture=sit', '')}|hair`)); // igual de pie, sentado o caminando
+    const hv = Math.floor(hr() * 3) as 0 | 1 | 2;
+    hairVariant = hv;
     const tex = hs === 'curly' ? 'curly' : hs === 'wavy' ? 'wavy' : 'straight';
     const hm = hairMat(hairColor, 'hair', tex);
     const pulled = hs === 'ponytail' || hs === 'bun';
     const maneStyle = hs === 'long' || hs === 'wavy' || hs === 'straight';
+    const male = !fem;
+    const bump = (x: number, c0: number, w: number) => Math.exp(-(((x - c0) / w) ** 2));
+    // flequillo / raya según estilo y variante
+    const fringe = (hs === 'straight' && hv !== 1) || (hs === 'long' && hv === 2) || (hs === 'short' && fem && hv === 0);
+    const partX = pulled || hs === 'curly' || hs === 'spiky' ? 0
+      : (hs === 'long' && hv === 0) || (hs === 'straight' && hv === 1) || (hs === 'wavy' && hv === 1) ? 0
+        : hv === 2 ? 0.34 : -0.34;
+    const partOn = !pulled && hs !== 'curly' && hs !== 'spiky' && !(hs === 'straight' && hv === 0) && !(hs === 'short' && hv === 1) && !fringe;
     const ctrl: Record<string, number[]> = {
       short: [0.5, 0.42, 0.2, -0.12, -0.45],
-      mane: [0.4, 0.3, 0.1, -0.1, -0.5],
-      straight: [0.2, 0.22, 0.16, -0.1, -0.5],
-      pulled: [0.66, 0.48, 0.1, -0.2, -0.58],
-      receding: [0.74, 0.8, 0.24, -0.05, -0.42],
-      curly: [0.42, 0.3, 0.06, -0.24, -0.6],
-      spiky: [0.5, 0.4, 0.18, -0.1, -0.45],
+      mane: [0.42, 0.3, 0.1, -0.1, -0.5],
+      fringe: [0.2, 0.22, 0.14, -0.1, -0.5],
+      pulled: [0.6, 0.46, 0.12, -0.2, -0.56],
+      receding: [0.7, 0.78, 0.24, -0.05, -0.42],
+      curly: [0.38, 0.28, 0.04, -0.26, -0.62],
+      spiky: [0.46, 0.4, 0.18, -0.1, -0.45],
     };
-    const c = ctrl[hs === 'straight' ? 'straight' : maneStyle ? 'mane' : pulled ? 'pulled' : hs in ctrl ? hs : 'short'] as number[];
+    const c = ctrl[fringe ? 'fringe' : maneStyle ? 'mane' : pulled ? 'pulled' : hs in ctrl ? hs : 'short'] as number[];
     const thrOf = (d: THREE.Vector3) => {
       const a = Math.abs(Math.atan2(d.x, d.z)) / Math.PI;
       let thr = curve([[0, c[0] as number], [0.22, c[1] as number], [0.5, c[2] as number], [0.68, c[3] as number], [1, c[4] as number]], a);
-      if (!fem && hs === 'short' && a > 0.36 && a < 0.48) thr -= 0.18 * Math.sin(((a - 0.36) / 0.12) * Math.PI); // patillas
-      if (hs !== 'straight' && hs !== 'receding' && !pulled && d.z > 0) thr += 0.12 * d.x * d.z - 0.04 * Math.abs(d.x) * d.z; // raya al lado
+      if (male && (hs === 'short' || hs === 'spiky' || hs === 'receding' || hs === 'curly') && a > 0.36 && a < 0.48) thr -= 0.2 * Math.sin(((a - 0.36) / 0.12) * Math.PI); // patillas
+      if (male && (hs === 'short' || hs === 'spiky')) thr += 0.07 * bump(a, 0.15, 0.05) - 0.04 * bump(a, 0, 0.05); // entradas suaves y pico
+      if (male && hs === 'short') thr += ([0.07, -0.03, 0.09][hv] as number) * bump(a, 0, 0.2); // frente despejada / flequillo corto / tupé
+      if (hs === 'receding') {
+        if (hv === 0) thr += 0.2 * bump(a, 0.14, 0.07) - 0.1 * bump(a, 0, 0.06); // entradas en M
+        if (hv === 1) thr += 0.06;
+      }
+      if (hs === 'ponytail' && hv === 2) thr -= 0.04 * bump(a, 1, 0.3);
+      if (partOn && d.z > 0) thr += 0.1 * d.x * (partX === 0 ? 0 : Math.sign(partX)) * d.z - 0.03 * Math.abs(d.x) * d.z; // la raya levanta el lado que se peina
+      if (fringe && a < 0.2) thr += 0.04 * Math.cos(d.x * 40) * 0.5 + 0.02; // flequillo de puntas irregulares
       return thr;
     };
-    const baseT = hs === 'curly' ? 0.1 : hs === 'short' ? 0.07 : hs === 'receding' ? 0.04 : pulled ? 0.035 : 0.055;
+    const baseT = hs === 'curly' ? (hv === 1 ? 0.15 : 0.12) : hs === 'short' ? 0.07 : hs === 'receding' ? 0.035 : pulled ? 0.035 : 0.055;
     const thick = (d: THREE.Vector3) => {
-      let tk = baseT + (hs === 'short' || hs === 'spiky' ? 0.07 : maneStyle ? 0.05 : 0.025) * Math.max(0, d.y);
-      if (hs === 'short' && d.z > 0 && d.y > 0.3) tk += 0.04 * d.z; // tupé
+      let tk = baseT + (hs === 'short' || hs === 'spiky' ? 0.07 : maneStyle ? 0.05 : hs === 'curly' ? 0.06 : 0.025) * Math.max(0, d.y);
+      if (hs === 'short' && d.z > 0 && d.y > 0.3) tk += (male && hv === 2 ? 0.07 : 0.04) * d.z; // tupé
+      if (hs === 'short' && male) tk -= 0.03 * smooth(0.1, -0.4, d.y); // degradado en lados y nuca
+      if (fringe && d.z > 0.5 && d.y > 0.1) tk += 0.03;
       if (hasHat) tk = Math.min(tk, 0.035);
       return tk;
     };
-    const capG = shell((d) => {
-      const m = smooth(-0.1, 0.08, d.y - thrOf(d));
-      return 0.92 + (1 + thick(d) - 0.92) * m;
-    }, 48, 36);
+    // eje hacia el que convergen los mechones: coronilla (del lado de la raya) o la goma / el moño
+    const tieDir = hs === 'ponytail' ? v3(0, [0.62, 0.3, -0.1][hv] as number, -0.8).normalize()
+      : hs === 'bun' ? (hasHat ? v3(0, -0.25, -0.95) : v3([0, 0, 0.3][hv] as number, [1, 0.78, 0.95][hv] as number, [-0.22, -0.62, -0.15][hv] as number)).normalize() : null;
+    const flow = tieDir ?? v3(partX * 0.8, 0.85, -0.35).normalize();
+    const e1 = new THREE.Vector3().crossVectors(flow, Math.abs(flow.y) > 0.9 ? Z : Y).normalize();
+    const e2 = new THREE.Vector3().crossVectors(flow, e1).normalize();
+    const flowAz = (d: THREE.Vector3) => Math.atan2(d.dot(e1), d.dot(e2));
+    const nGroove = hs === 'short' ? 30 : pulled ? 34 : 28;
+    const grooveA = hs === 'curly' ? 0 : hs === 'short' ? 0.016 : pulled ? 0.009 : hs === 'receding' ? 0.006 : hs === 'spiky' ? 0.012 : 0.011;
+    const coverOf = (d: THREE.Vector3) => {
+      let m = smooth(-0.1, 0.08, d.y - thrOf(d));
+      if (hs === 'receding' && hv === 2) m *= 1 - smooth(0.5, 0.7, d.y) * smooth(-0.6, -0.3, d.z); // herradura (coronilla despejada)
+      return m;
+    };
+    const partDip = (d: THREE.Vector3) => (partOn && d.y > 0.25 && d.z > -0.45 ? bump(d.x, partX * 0.62, 0.035) * smooth(0.25, 0.5, d.y) : 0);
+    const curlN = (d: THREE.Vector3) => Math.sin(d.x * 13.1 + d.y * 4.7) * Math.sin(d.y * 11.3 - d.z * 6.1) * Math.sin(d.z * 12.7 + d.x * 3.3);
+    const capG = K.g(new THREE.SphereGeometry(1, LITE_HAIR ? 48 : 64, LITE_HAIR ? 34 : 46, -Math.PI / 2));
+    {
+      const pos = capG.getAttribute('position') as THREE.BufferAttribute;
+      const col = new Float32Array(pos.count * 3);
+      const d = new THREE.Vector3(), o = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        d.set(pos.getX(i), pos.getY(i), pos.getZ(i)).normalize();
+        const m = coverOf(d);
+        const az = flowAz(d);
+        const gs = Math.sin(az * nGroove + Math.sin(az * 5) * 0.6);
+        const pd = partDip(d);
+        // el pelo se afina hacia la línea de nacimiento (sin escalón de casco), salvo el flequillo recto
+        const taper = fringe && d.z > 0.3 ? 1 : 0.4 + 0.6 * smooth(0.0, 0.24, d.y - thrOf(d));
+        let r = 0.92 + (1 + thick(d) * taper - 0.92) * m;
+        r += m * (grooveA * gs - 0.035 * pd);
+        if (hs === 'curly') r += m * 0.018 * curlN(d) * (hasHat ? 0.3 : 1);
+        headPt(d, r, o);
+        pos.setXYZ(i, o.x, o.y, o.z);
+        // tono: surcos y raya más oscuros, variación por mechón, raíces junto a la línea de nacimiento
+        const strand = 1 + 0.07 * Math.sin(az * nGroove * 0.37 + 1.3) * Math.sin(az * 7.1);
+        const shade = (0.88 + 0.12 * (0.5 + 0.5 * gs)) * (1 - 0.3 * pd) * (0.86 + 0.14 * smooth(0.0, 0.14, d.y - thrOf(d))) * strand;
+        col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = shade;
+      }
+      capG.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      capG.computeVertexNormals();
+    }
     K.add(capG, hm, head);
+    const paint = (g: THREE.BufferGeometry, f: (i: number, n: number) => number) => {
+      const n = g.getAttribute('position').count;
+      const col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = f(i, n);
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      return g;
+    };
 
-    // melena: lámina continua que enmarca la cara, cae sobre los hombros y por delante del pecho
+    // melena: lámina continua que enmarca la cara, cae sobre los hombros (o por detrás si se levantan los brazos)
     if (maneStyle) {
       const toHead = (yBody: number) => yBody - B.headC;
       const yTop = B.hh * 0.72;
-      const yBot = toHead(hs === 'long' ? B.chestY - 0.05 * u : hs === 'wavy' ? B.chestY + 0.025 * u : B.shY - 0.005 * u);
+      const long = hs === 'long';
+      const yBot = toHead(long ? B.chestY - (hv === 1 ? 0.09 : 0.05) * u : hs === 'wavy' ? B.chestY + 0.025 * u : B.shY - 0.005 * u);
       const yNeck = toHead(B.shY + 0.02 * u), yChin = -B.hh * 0.75;
-      const nT = 22, nA = 34;
-      const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+      const nT = LITE_HAIR ? 22 : 30, nA = LITE_HAIR ? 34 : 44;
+      const back = Math.max(cheer, 0); // brazos arriba → la melena pasa por detrás de los hombros
+      const wavePh = hr() * Math.PI * 2;
+      const pos: number[] = [], uv: number[] = [], idx: number[] = [], col: number[] = [];
       for (let i = 0; i <= nT; i++) {
         const tt = i / nT;
         for (let j = 0; j <= nA; j++) {
           const sj = (j / nA) * 2 - 1; // −1..1 (borde izquierdo → derecho, pasando por la espalda)
-          const yb = yBot + (hs === 'straight' ? 0 : 0.02 * u * (0.5 + 0.5 * Math.sin(sj * 23)) + 0.02 * u * Math.abs(sj));
+          const jag = hs === 'straight' ? 0.004 * u * Math.sin(sj * 41) : 0.024 * u * (0.5 + 0.5 * Math.sin(sj * 23 + wavePh)) * (long ? 1.2 : 1) + 0.02 * u * Math.abs(sj);
+          const yb = yBot + jag + (hs === 'straight' && hv === 2 ? -0.015 * u * sj : 0);
           let y = yTop + (yb - yTop) * tt;
           const below = smooth(yChin, yNeck, y); // 0 en la cabeza → 1 en los hombros
-          const thMax = Math.PI * ((hs === 'straight' ? 0.6 : 0.63) + (hs === 'straight' ? 0.06 : 0.17) * below);
+          const wrap = (hs === 'straight' ? 0.06 : 0.17) * (1 - 0.9 * back) - 0.08 * back;
+          const thMax = Math.PI * ((hs === 'straight' ? 0.6 : 0.63) + wrap * below);
           const th = sj * thMax;
           const ph = Math.PI + th;
           const yBodyC = Math.min(B.shY - 0.02 * u, y + B.headC);
           const rzBody = Math.max(B.hd * 0.95, frontZ(yBodyC) + 0.03 * u);
-          const hx = B.hw * (hs === 'wavy' ? 1.16 : 1.12), hz = B.hd * 1.1;
+          const hx = B.hw * (hs === 'wavy' ? 1.18 : 1.12), hz = B.hd * 1.1;
           let rx = hx + (Math.max(B.sw * 1.0, B.hw * 1.28) - hx) * below;
           let rz = hz + (rzBody - hz) * below;
           if (y > 0) { const cr = Math.sqrt(Math.max(0.2, 1 - (y / (B.hh * 1.1)) ** 2)); rx *= cr; rz *= cr; } // sigue la bóveda del cráneo
           if (hs === 'straight') { rx = B.hw * 1.1 + (B.hw * 1.32 - B.hw * 1.1) * below; rz = B.hd * 1.1 + (B.hd * 1.05 - B.hd * 1.1) * below; }
           const edge = smooth(0.78, 1, Math.abs(sj));
           let k = 1 - 0.07 * edge;
+          const clump = Math.sin(th * 15 + tt * 2 + wavePh);
           if (hs === 'wavy') {
-            k *= 1 + 0.075 * Math.sin(th * 8 + tt * 12) * smooth(0.15, 0.6, tt) + 0.06 * tt;
+            // ondas en S a lo largo del mechón (más marcadas abajo) y puntas que se abren
+            k *= 1 + 0.085 * Math.sin(tt * Math.PI * 4.2 + th * 2.5 + wavePh) * smooth(0.12, 0.45, tt) + 0.07 * tt + 0.03 * clump * tt;
             y += Math.sin(th * 6 + tt * 3) * 0.015 * u * tt;
+          } else if (hs === 'straight') {
+            k *= 1 + 0.012 * Math.sin(th * 34) * smooth(0.2, 1, tt); // liso y pulido
           } else {
-            k *= 1 + 0.03 * Math.sin(th * 15 + tt * 2) * smooth(0.2, 1, tt);
+            k *= 1 + 0.035 * clump * smooth(0.2, 1, tt) + 0.02 * smooth(0.6, 1, tt) * Math.sin(th * 31);
           }
-          pos.push(Math.sin(ph) * rx * k, y, Math.cos(ph) * rz * k);
+          let x = Math.sin(ph) * rx * k, z = Math.cos(ph) * rz * k;
+          if (walkOn) { z -= 0.03 * u * tt * tt; x += Math.sin(wph) * 0.012 * u * tt * tt; } // al andar, la melena se queda atrás
+          pos.push(x, y, z);
           uv.push((j / nA) * 4, tt * 3);
+          // raíces bajo el casquete más oscuras; mechones con tono algo distinto; puntas un poco más claras
+          col.push(...Array(3).fill((0.8 + 0.2 * smooth(0, 0.3, tt)) * (0.92 + 0.08 * (0.5 + 0.5 * clump)) * (1 + 0.04 * smooth(0.7, 1, tt)) * (1 + 0.05 * Math.sin(th * 9.3 + 0.7))));
         }
       }
       for (let i = 0; i < nT; i++) for (let j = 0; j < nA; j++) {
@@ -672,44 +802,81 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       const g = K.g(new THREE.BufferGeometry());
       g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       g.setIndex(idx);
       g.computeVertexNormals();
       K.add(g, hm, head);
     }
+    const tieMat = () => clothMat({ fabric: 'cotton', color: t.topColor === 'pink' ? 'purple' : hairColor === 'black' ? 'red' : 'black' });
     if (hs === 'ponytail') {
-      const base = v3(0, B.hh * 0.62, -B.hd * 0.78);
-      const scr = K.add(K.g(new THREE.TorusGeometry(0.04 * u, 0.017 * u, 6, 14)), clothMat({ fabric: 'cotton', color: t.topColor === 'pink' ? 'purple' : 'pink' }), head, base);
-      scr.rotation.x = 0.9;
-      const tail = sweep([
-        base, v3(B.hw * 0.35, B.hh * 0.75, -B.hd * 1.25), v3(B.hw * 1.0, B.hh * 0.25, -B.hd * 1.2),
-        v3(B.hw * 1.35, -B.hh * 0.55, -B.hd * 0.85), v3(B.hw * 1.42, -B.hh * 1.35, -B.hd * 0.55), v3(B.hw * 1.3, B.shY - B.headC - 0.06 * u, -B.hd * 0.4),
-      ], (tt) => {
-        const r = 0.07 * u * (1 - tt * 0.7) + 0.02 * u * Math.sin(tt * Math.PI);
-        return [r, r * 0.8];
-      }, 28, 12);
-      K.add(K.g(tail), hm, head);
+      // coleta: alta, media o baja; varios mechones trenzados entre sí que se afinan en punta, con goma
+      const base = headPt(tieDir as THREE.Vector3, 1.0 + baseT);
+      const scr = K.add(K.g(new THREE.TorusGeometry(0.042 * u, 0.018 * u, 6, 14)), tieMat(), head, base);
+      scr.quaternion.setFromUnitVectors(Z, tieDir as THREE.Vector3);
+      const sw2 = walkOn ? Math.sin(wph) * 0.05 * u : 0;
+      const lift = cheer * 0.06 * u;
+      const low = [0, 0.1, 0.22][hv] as number;
+      const path = [
+        base, base.clone().add(v3(B.hw * 0.3, B.hh * (0.1 - low * 0.5), -B.hd * 0.42)), v3(B.hw * 1.0 + sw2 * 0.4, B.hh * (0.22 - low) + lift, -B.hd * 1.15),
+        v3(B.hw * 1.33 + sw2, -B.hh * (0.55 + low * 0.5) + lift, -B.hd * 0.82), v3(B.hw * 1.42 + sw2 * 1.4, -B.hh * (1.32 + low * 0.3) + lift, -B.hd * 0.55),
+        v3(B.hw * 1.3 + sw2 * 1.8, B.shY - B.headC - (0.06 + low * 0.1) * u + lift, -B.hd * 0.4),
+      ];
+      const nC = LITE_HAIR ? 2 : 3;
+      for (let k = 0; k < nC; k++) {
+        const a0 = (k / nC) * Math.PI * 2;
+        const R0 = 0.032 * u;
+        const pts = path.map((p, i) => {
+          const tt = i / (path.length - 1);
+          const a = a0 + tt * 3.2; // mechones enroscados
+          const rr = R0 * (1 - 0.5 * tt) * (i === 0 ? 0.2 : 1);
+          return p.clone().add(v3(Math.cos(a) * rr, Math.sin(a) * rr * 0.6, Math.sin(a) * rr));
+        });
+        const g = sweep(pts, (tt) => {
+          const r = 0.05 * u * (1 - tt * 0.82) + 0.016 * u * Math.sin(tt * Math.PI);
+          return [r, r * 0.78];
+        }, LITE_HAIR ? 18 : 26, 8);
+        paint(g, (i, n) => { const tt = Math.floor(i / 9) / ((n / 9) - 1); return (0.78 + 0.22 * smooth(0, 0.2, tt)) * (1 + 0.04 * k); });
+        K.add(K.g(g), hm, head);
+      }
     }
     if (hs === 'bun') {
-      K.add(SPH(), hm, head, v3(0, B.hh * 1.04, -B.hd * 0.22), v3(B.hh * 0.42, B.hh * 0.36, B.hh * 0.42));
-      const scr = K.add(K.g(new THREE.TorusGeometry(B.hh * 0.3, B.hh * 0.05, 6, 16)), clothMat({ fabric: 'cotton', color: 'black' }), head, v3(0, B.hh * 0.8, -B.hd * 0.2));
-      scr.rotation.x = Math.PI / 2 - 0.3;
+      // moño enroscado (espiral de un mechón grueso que se estrecha) + goma en la base
+      const dir = tieDir as THREE.Vector3;
+      const R = B.hh * (hv === 0 ? 0.36 : 0.32);
+      const C = headPt(dir, 1.0 + baseT + 0.18);
+      const ax = dir.clone(), bx = new THREE.Vector3().crossVectors(ax, Math.abs(ax.y) > 0.9 ? Z : Y).normalize(), cx = new THREE.Vector3().crossVectors(ax, bx);
+      const pts: THREE.Vector3[] = [];
+      const turns = 2.3, n = 22;
+      for (let i = 0; i <= n; i++) {
+        const s = i / n, a = s * turns * Math.PI * 2;
+        const r = R * (0.95 - 0.62 * s);
+        pts.push(C.clone().addScaledVector(bx, Math.cos(a) * r).addScaledVector(cx, Math.sin(a) * r).addScaledVector(ax, -R * 0.3 + s * R * 0.72));
+      }
+      const g = sweep(pts, (s) => { const r = R * 0.46 * (1 - 0.45 * s); return [r, r * 0.85]; }, LITE_HAIR ? 30 : 44, 9);
+      paint(g, (i, nn) => { const s = Math.floor(i / 10) / ((nn / 10) - 1); return 0.8 + 0.25 * s; });
+      K.add(K.g(g), hm, head);
+      const tie = K.add(K.g(new THREE.TorusGeometry(R * 0.7, B.hh * 0.05, 6, 18)), tieMat(), head, headPt(dir, 1.0 + baseT + 0.04));
+      tie.quaternion.setFromUnitVectors(Z, dir);
     }
     if (hs === 'spiky') {
+      // puntas: mechones con gomina, cónicos y algo curvados, agrupados delante y arriba
       const parts: THREE.BufferGeometry[] = [];
-      const n = 15;
+      const n = LITE_HAIR ? 16 : 24;
+      const lean = [v3(0, 1.2, 0.15), v3(0, 0.7, 0.9), v3(0.75, 0.8, 0.2)][hv] as THREE.Vector3;
       for (let i = 0; i < n; i++) {
-        const el = 0.35 + rng() * 0.6, az = (i / n - 0.5) * Math.PI * 1.7 + (rng() - 0.5) * 0.3;
+        const el = 0.3 + hr() * 0.68, az = (i / n - 0.5) * Math.PI * 1.75 + (hr() - 0.5) * 0.3;
         const ce = Math.sqrt(1 - el * el);
         const d = v3(Math.sin(az) * ce, el, Math.cos(az) * ce).normalize();
-        if (d.y < thrOf(d) + 0.08) continue;
-        const L = B.hh * (0.32 + rng() * 0.2);
-        const cone = new THREE.ConeGeometry(B.hh * 0.13, L, 6);
-        cone.translate(0, L / 2, 0);
-        const p = headPt(d, 1 + thick(d) * 0.6);
-        const dirOut = v3(d.x / B.hw, d.y / B.hh * 1.6, d.z / B.hd).normalize();
-        cone.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, dirOut));
-        cone.translate(p.x, p.y, p.z);
-        parts.push(cone);
+        if (d.y < thrOf(d) + 0.08 || (hasHat && d.y > 0.1)) continue;
+        const L = B.hh * (0.26 + hr() * 0.2) * (0.75 + 0.35 * Math.max(0, d.z));
+        const p0 = headPt(d, 1 + thick(d) * 0.55);
+        const out = v3(d.x / B.hw, (d.y / B.hh) * 1.4, d.z / B.hd).normalize().add(lean.clone().multiplyScalar(0.5)).normalize();
+        const bend = v3(hr() - 0.5, 0.2, hr() - 0.5).multiplyScalar(0.25);
+        const p1 = p0.clone().addScaledVector(out, L * 0.5);
+        const p2 = p0.clone().addScaledVector(out.clone().add(bend).normalize(), L);
+        const g = sweep([p0.clone().addScaledVector(out, -L * 0.15), p1, p2], (tt) => { const r = B.hh * 0.11 * Math.pow(1 - tt, 1.2) + 0.001; return [r, r * 0.7]; }, 6, 5);
+        paint(g, (q, nn) => 0.82 + 0.25 * (Math.floor(q / 6) / ((nn / 6) - 1)));
+        parts.push(g);
       }
       if (parts.length) {
         const g = K.g(mergeGeometries(parts));
@@ -718,18 +885,32 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       }
     }
     if (hs === 'curly') {
-      // rizos: muchas bolitas de tamaño variable que dan volumen y una silueta "de nube"
+      // rizos de verdad: muelles (hélices) con volumen sobre un casquete abultado; cuelgan algo en los lados
       const parts: THREE.BufferGeometry[] = [];
-      for (let i = 0; i < 120; i++) {
-        const d = v3(rng() * 2 - 1, rng() * 2 - 1, rng() * 2 - 1).normalize();
+      const n = LITE_HAIR ? 40 : 84;
+      const extra = hv === 2 ? 0.12 : 0;
+      for (let i = 0, tries = 0; i < n && tries < n * 6; tries++) {
+        const d = v3(hr() * 2 - 1, hr() * 2 - 1, hr() * 2 - 1).normalize();
         const a = Math.abs(Math.atan2(d.x, d.z)) / Math.PI;
-        const ok = d.y > thrOf(d) + 0.04 || (a > 0.4 && d.y > -0.5 && d.y < 0.25);
-        if (!ok || (hasHat && d.y > 0.15)) continue;
-        const r = B.hh * (0.13 + rng() * 0.1);
-        const sph = new THREE.SphereGeometry(r, 9, 7);
-        const p = headPt(d, (hasHat ? 1.02 : 1.08) + rng() * 0.12 + Math.max(0, d.y) * (hasHat ? 0 : 0.08));
-        sph.translate(p.x, p.y, p.z);
-        parts.push(sph);
+        const ok = d.y > thrOf(d) + 0.04 || (a > 0.4 && d.y > -0.55 - extra && d.y < 0.25);
+        if (!ok || (hasHat && d.y > 0.12) || (a < 0.2 && d.y < 0.45)) continue;
+        i++;
+        const rc = B.hh * (0.038 + hr() * 0.026), tr = B.hh * (0.042 + hr() * 0.016);
+        const L = B.hh * (0.12 + hr() * 0.11) * (hv === 1 && d.y > 0.3 ? 1.35 : 1) * (1 + 0.5 * smooth(0.2, -0.4, d.y));
+        const p0 = headPt(d, (hasHat ? 1.0 : 1.04 + baseT * 0.7) + Math.max(0, d.y) * (hasHat ? 0 : 0.05));
+        const droop = smooth(0.5, -0.3, d.y);
+        const ax = v3(d.x / B.hw, d.y / B.hh, d.z / B.hd).normalize().lerp(v3(d.x * 0.3, -1, d.z * 0.3).normalize(), droop * 0.75).normalize();
+        const bx = new THREE.Vector3().crossVectors(ax, Math.abs(ax.y) > 0.9 ? Z : Y).normalize(), cx = new THREE.Vector3().crossVectors(ax, bx);
+        const turns = 1.6 + hr() * 0.8, ph0 = hr() * Math.PI * 2;
+        const pts: THREE.Vector3[] = [];
+        const m = 12;
+        for (let q = 0; q <= m; q++) {
+          const s = q / m, an = ph0 + s * turns * Math.PI * 2;
+          pts.push(p0.clone().addScaledVector(ax, s * L).addScaledVector(bx, Math.cos(an) * rc * (0.6 + 0.4 * s)).addScaledVector(cx, Math.sin(an) * rc * (0.6 + 0.4 * s)));
+        }
+        const g = sweep(pts, (s) => { const r = tr * (1 - 0.35 * s); return [r, r]; }, LITE_HAIR ? 14 : 20, 5);
+        paint(g, (q, nn) => { const s = Math.floor(q / 6) / ((nn / 6) - 1); return 0.74 + 0.32 * s; });
+        parts.push(g);
       }
       if (parts.length) {
         const g = K.g(mergeGeometries(parts));
@@ -912,6 +1093,15 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       const dx = tx - S.x;
       T = v3(tx, S.y - Math.sqrt(Math.max(0.0001, reach * reach - dx * dx - tz * tz)), tz);
       pole = v3(sx * 0.3, 0, -1);
+    }
+    // caminata: el brazo oscila al revés que la pierna de su lado (codo algo más doblado al ir delante)
+    if (walkOn && (pose === 'relaxed' || pose === 'lap')) {
+      const k = sx < 0 && t.accessories.includes('umbrella') ? 0.35 : 1;
+      const b = -1.05 * k * legAngles(wph, sx, gait.amp).th;
+      const R0 = T.clone().sub(S);
+      const rr = R0.length() * (1 - 0.12 * Math.max(0, b) / 0.36);
+      R0.applyAxisAngle(v3(1, 0, 0), -b).setLength(rr);
+      T = S.clone().add(R0);
     }
     // celebración: el brazo gira en el plano frontal hasta quedar arriba y abierto (el paraguas no se suelta)
     const armCheer = sx < 0 && t.accessories.includes('umbrella') ? 0 : cheer;
@@ -1104,6 +1294,11 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const kg = new THREE.Group();
     kg.position.set(0, -Lt, 0);
     g.add(kg);
+    if (walkOn) {
+      const a = legAngles(wph, sx, gait.amp);
+      g.rotation.set(-a.th, 0, sx * 0.018);
+      kg.rotation.x = a.kn;
+    }
     if (sitting) {
       // si la pierna es larga, la rodilla sube un poco para que el pie llegue al suelo; si es corta, cuelga
       const a = Math.min(0.6, Math.max(0, Math.asin(Math.min(1, Math.max(-1, (Ls + B.ankleY - hipH) / Lt)))));
@@ -1200,6 +1395,14 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const f = new THREE.Group();
     f.position.set(ap.x + sx * 0.004 * u, Math.max(0, ap.y - B.ankleY), ap.z + 0.012 * u);
     f.rotation.y = sx * (sitting ? 0.08 : sx !== wSide ? 0.2 : 0.1);
+    if (walkOn) {
+      // pie libre: punta abajo al despegar y arriba antes de apoyar; el de apoyo, plano
+      const a = legAngles(wph, sx, gait.amp);
+      const lift = f.position.y;
+      const pitch = -(a.th - a.kn) * 0.75 * Math.min(1, lift / (0.012 * u));
+      f.rotation.set(pitch, sx * 0.07, 0);
+      f.position.y = Math.max(lift, Math.abs(Math.sin(pitch)) * fl * 0.5);
+    }
     K.root.add(f);
     if (t.shoes === 'sneakers') {
       const H = 0.1 * u;
@@ -1313,6 +1516,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     parts: K.meshes,
     fingers,
     head: { y: B.headC - drop, h: B.headH },
+    hairVariant,
     dispose: () => { merged.geos.forEach((g) => g.dispose()); merged.geos.length = 0; },
   };
 }
@@ -1337,6 +1541,11 @@ function mergeByMaterial(root: THREE.Object3D): { root: THREE.Group; geos: THREE
     const n = src.getAttribute('position').count;
     if (src.getAttribute('normal')) g.setAttribute('normal', (src.getAttribute('normal') as THREE.BufferAttribute).clone());
     g.setAttribute('uv', src.getAttribute('uv') ? (src.getAttribute('uv') as THREE.BufferAttribute).clone() : new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+    if ((mat as THREE.MeshStandardMaterial).vertexColors) {
+      // color por vértice (pelo): las piezas sin color usan blanco (= sin cambio)
+      const c = src.getAttribute('color') as THREE.BufferAttribute | undefined;
+      g.setAttribute('color', c && c.itemSize === 3 ? c.clone() : new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3));
+    }
     if (src.index) g.setIndex(src.index.clone());
     else { const idx: number[] = []; for (let i = 0; i < n; i++) idx.push(i); g.setIndex(idx); }
     if (!g.getAttribute('normal')) g.computeVertexNormals();

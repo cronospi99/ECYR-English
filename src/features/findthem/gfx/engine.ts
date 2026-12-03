@@ -14,7 +14,7 @@ import {
 } from '../traits';
 import { BOTTOM_ALBEDO, BOTTOM_TARGET, CLOTH_ALBEDO, CLOTH_TARGET, hexToLinear, linearToHex } from './palette';
 import { clothMat, disposeMaterials, hairLight, materialCount } from './materials';
-import { buildPerson, disposeSharedGeometry, isSitting, traitsSignature, type PersonModel } from './person';
+import { buildPerson, disposeSharedGeometry, gaitOf, isSitting, traitsSignature, type PersonModel, type PoseOpts } from './person';
 import { buildProp, propFrame, type PropKind } from './decor';
 import { disposeTextures, textureBytes, textureCount } from './textures';
 
@@ -117,6 +117,8 @@ function confetti(t: Traits): { mesh: THREE.InstancedMesh; at: (s: number, jumpY
 }
 
 interface Job { sig: string; traits: Traits; res: SpriteRes; resolve: (url: string) => void; reject: (e: unknown) => void }
+/** Pase de render: rasgos, resolución y (opcional) pose y giro distintos del sprite estático. */
+type RenderJob = { traits: Traits; res: SpriteRes; pose?: PoseOpts; yaw?: number; frameW?: number };
 interface CacheEntry { url: string; bytes: number; w: number; h: number }
 
 export interface EngineStats {
@@ -126,6 +128,7 @@ export interface EngineStats {
   info: { calls: number; triangles: number; geometries: number; textures: number; programs: number } | null;
   phaseMs: { build: number; render: number; compose: number; encode: number };
   celebrations: number; celebrationMB: number; lastCelebration: Celebration['stats'] | null;
+  walks: number; walkMB: number; walkBlobKB: number; walkMsAvg: number; lastWalk: WalkSheet['stats'] | null; walkQueue: number;
   anchors: number; anchorKB: number; lastAnchor: { type: PropKind; ms: number; calls: number; triangles: number; meshes: number; w: number; h: number } | null; portraits: number;
 }
 
@@ -207,27 +210,36 @@ class Engine {
   private rebuildEnv() { /* three re-sube recursos al restaurar; el PMREM vive en un render target */ }
 
   /** Renderiza hasta N personas en columnas del lienzo y devuelve los lienzos 2D finales. */
-  renderBatch(jobs: Job[]): HTMLCanvasElement[] {
+  renderBatch(jobs: RenderJob[]): HTMLCanvasElement[] {
     const r = this.renderer;
-    const res = SPRITE_SIZE[(jobs[0] as Job).res];
+    const res = SPRITE_SIZE[(jobs[0] as RenderJob).res];
     const ss = Math.min(this.ss, 800 / res.h);
-    const cw = Math.round(res.w * ss), ch = Math.round(res.h * ss);
+    // encuadre más ancho (caminata: la zancada y los brazos no se salen); misma escala vertical
+    const wk = (jobs[0] as RenderJob).frameW ?? 1;
+    const ow = Math.round(res.w * wk);
+    const cw = Math.round(ow * ss), ch = Math.round(res.h * ss);
+    let cam = this.cam;
+    if (wk !== 1) {
+      cam = this.cam.clone();
+      cam.left = (-FRAME_W / 2) * wk; cam.right = (FRAME_W / 2) * wk;
+      cam.updateProjectionMatrix();
+    }
     const cols = jobs.length;
     if (this.canvas.width !== cw * cols || this.canvas.height !== ch) r.setSize(cw * cols, ch, false);
     r.setScissorTest(true);
     const outs: HTMLCanvasElement[] = [];
     const tb = performance.now();
-    const models = jobs.map((j) => buildPerson(j.traits));
+    const models = jobs.map((j) => buildPerson(j.traits, j.pose));
     const tr = performance.now();
     phase.build += tr - tb;
     models.forEach((m, i) => {
-      m.root.rotation.y = YAW;
+      m.root.rotation.y = jobs[i]?.yaw ?? YAW;
       this.scene.add(m.root);
       r.setViewport(i * cw, 0, cw, ch);
       r.setScissor(i * cw, 0, cw, ch);
       r.clear();
       r.shadowMap.needsUpdate = true; // por si un horneado en curso desactivó autoUpdate
-      r.render(this.scene, this.cam);
+      r.render(this.scene, cam);
       this.scene.remove(m.root);
     });
     r.setScissorTest(false);
@@ -241,7 +253,7 @@ class Engine {
     };
     const tc = performance.now();
     models.forEach((m, i) => {
-      outs.push(composeSprite(this.canvas, i * cw, cw, ch, res.w, res.h));
+      outs.push(composeSprite(this.canvas, i * cw, cw, ch, ow, res.h));
       m.dispose();
     });
     phase.compose += performance.now() - tc;
@@ -618,6 +630,121 @@ export function dropCelebrations(): void {
 }
 let lastCeleb: Celebration['stats'] | null = null;
 
+// ───────────────────────── caminata (hojas de fotogramas) ─────────────────────────
+
+/**
+ * Hoja de caminata de una persona: `frames` fotogramas de un ciclo (dos pasos) en 3/4 mirando a la derecha
+ * (a la izquierda se refleja) + 1 fotograma de pie en 3/4 (para girarse al parar/arrancar). Mismo encuadre y
+ * cámara que el sprite estático. `stride` = avance por ciclo en unidades de mundo (2,36 = alto del encuadre).
+ */
+export interface WalkSheet {
+  url: string; frames: number; fw: number; fh: number; periodMs: number; stride: number; yaw: number;
+  stats: { ms: number; callsPerFrame: number; bytes: number; blobKB: number };
+}
+export const WALK_YAW = 0.9;
+/** Ancho del encuadre de caminata respecto al del sprite (la zancada en 3/4 no cabe en 1 unidad). */
+const WALK_W = 1.3;
+export const WALK_FRAME_H = FRAME_H;
+const walkFrames = () => (isMobile() ? 8 : 10);
+const MAX_WALKS = () => (isMobile() ? 16 : 40);
+const walks = new Map<string, WalkSheet>();
+const walkPending = new Map<string, Promise<WalkSheet>>();
+const walkQ: { k: string; t: Traits; res: SpriteRes; resolve: (w: WalkSheet) => void; reject: (e: unknown) => void }[] = [];
+let walkBusy = false;
+let lastWalk: WalkSheet['stats'] | null = null;
+let walkMsTotal = 0, walksRendered = 0;
+
+export function peekWalk(t: Traits, res: SpriteRes = 'std'): WalkSheet | undefined {
+  const k = key(traitsSignature(t), res);
+  const hit = walks.get(k);
+  if (hit) { walks.delete(k); walks.set(k, hit); } // LRU
+  return hit;
+}
+/** Pide la hoja de caminata (baja prioridad: espera a que no haya sprites en cola). */
+export function requestWalk(t: Traits, res: SpriteRes = 'std'): Promise<WalkSheet> {
+  const k = key(traitsSignature(t), res);
+  const hit = peekWalk(t, res);
+  if (hit) return Promise.resolve(hit);
+  const p = walkPending.get(k);
+  if (p) return p;
+  const pr = new Promise<WalkSheet>((resolve, reject) => walkQ.push({ k, t, res, resolve, reject }));
+  walkPending.set(k, pr);
+  void walkPump();
+  return pr;
+}
+/** Descarta las peticiones de caminata aún no empezadas (al cambiar de ronda). */
+export function cancelWalks(): void {
+  walkQ.splice(0).forEach((j) => { walkPending.delete(j.k); j.reject(new Error('cancelled')); });
+}
+async function walkPump(): Promise<void> {
+  if (walkBusy) return;
+  walkBusy = true;
+  try {
+    while (walkQ.length) {
+      if (queue.length || pumping) { await new Promise((r) => setTimeout(r, 60)); continue; }
+      const e = engine();
+      if (!e) { walkQ.splice(0).forEach((j) => { walkPending.delete(j.k); j.reject(new Error('no-webgl')); }); break; }
+      if (e.lost) { await new Promise((r) => setTimeout(r, 120)); continue; }
+      const j = walkQ.shift() as (typeof walkQ)[number];
+      acquire();
+      try {
+        const t0 = performance.now();
+        const n = walkFrames();
+        const size = SPRITE_SIZE[j.res];
+        const jobs: RenderJob[] = [];
+        for (let k = 0; k < n; k++) jobs.push({ traits: j.t, res: j.res, pose: { walk: k / n }, yaw: WALK_YAW, frameW: WALK_W });
+        jobs.push({ traits: j.t, res: j.res, yaw: WALK_YAW, frameW: WALK_W });
+        const fw = Math.round(size.w * WALK_W);
+        const sheet = document.createElement('canvas');
+        sheet.width = fw * (n + 1);
+        sheet.height = size.h;
+        const g = sheet.getContext('2d') as CanvasRenderingContext2D;
+        const per = Math.max(1, Math.floor(1024 / Math.round(fw * Math.min(e.ss, 800 / size.h))));
+        let calls = 0;
+        for (let i = 0; i < jobs.length; i += per) {
+          const outs = e.renderBatch(jobs.slice(i, i + per));
+          calls += lastInfo?.calls ?? 0;
+          outs.forEach((c, q) => { g.drawImage(c, (i + q) * fw, 0); c.width = c.height = 0; });
+          await nextTick(); // no bloquea la interfaz durante toda la hoja
+          if (e.lost || eng !== e) throw new Error('context-lost');
+        }
+        const b = await toBlob(sheet);
+        sheet.width = sheet.height = 0;
+        const gt = gaitOf(j.t);
+        const w: WalkSheet = {
+          url: URL.createObjectURL(b), frames: n, fw, fh: size.h, periodMs: gt.periodMs, stride: gt.stride, yaw: WALK_YAW,
+          stats: { ms: Math.round(performance.now() - t0), callsPerFrame: Math.round(calls / jobs.length), bytes: fw * (n + 1) * size.h * 4, blobKB: Math.round(b.size / 1024) },
+        };
+        walks.set(j.k, w);
+        while (walks.size > MAX_WALKS()) {
+          const [k0, v0] = walks.entries().next().value as [string, WalkSheet];
+          URL.revokeObjectURL(v0.url);
+          walks.delete(k0);
+        }
+        lastWalk = w.stats;
+        walkMsTotal += w.stats.ms;
+        walksRendered++;
+        walkPending.delete(j.k);
+        j.resolve(w);
+      } catch (err) {
+        walkPending.delete(j.k);
+        j.reject(err);
+      } finally {
+        release();
+      }
+      await nextTick();
+    }
+  } finally {
+    walkBusy = false;
+  }
+}
+/** Libera todas las hojas de caminata. */
+export function dropWalks(): void {
+  cancelWalks();
+  walks.forEach((w) => URL.revokeObjectURL(w.url));
+  walks.clear();
+}
+
 // ───────────────────────── objetos de escena (anclas) y retratos ─────────────────────────
 
 interface ObjEntry { url: string; bytes: number; w: number; h: number }
@@ -765,6 +892,8 @@ export function engineStats(): EngineStats {
     phaseMs: { build: Math.round(phase.build), render: Math.round(phase.render), compose: Math.round(phase.compose), encode: Math.round(phase.encode) },
     celebrations: celebs.size, celebrationMB: Math.round(([...celebs.values()].reduce((a, c) => a + c.stats.bytes, 0) / 1048576) * 10) / 10,
     lastCelebration: lastCeleb,
+    walks: walks.size, walkMB: Math.round(([...walks.values()].reduce((a, w) => a + w.stats.bytes, 0) / 1048576) * 10) / 10,
+    walkBlobKB: [...walks.values()].reduce((a, w) => a + w.stats.blobKB, 0), walkMsAvg: walksRendered ? Math.round(walkMsTotal / walksRendered) : 0, lastWalk, walkQueue: walkQ.length,
     anchors: objects.size, anchorKB: Math.round([...objects.values()].reduce((a, o) => a + o.bytes, 0) / 1024), lastAnchor, portraits: portraits.size,
   };
 }
@@ -780,6 +909,8 @@ export function clearSpriteCache(): void {
   objects.clear();
   portraits.forEach((u) => URL.revokeObjectURL(u));
   portraits.clear();
+  dropWalks();
+  walkMsTotal = 0; walksRendered = 0;
 }
 
 // ───────────────────────── utilidades de QA ─────────────────────────
@@ -911,7 +1042,7 @@ if (typeof window !== 'undefined') {
     /** Coste de las manos: mallas fusionadas (≈ draw calls por pase) con y sin manos, y dedos. */
     anatomy: (t: Traits) => {
       const a = buildPerson(t), b = buildPerson(t, { hands: false });
-      const r = { meshes: a.meshes, meshesNoHands: b.meshes, fingers: a.fingers, parts: a.parts };
+      const r = { meshes: a.meshes, meshesNoHands: b.meshes, fingers: a.fingers, parts: a.parts, hairVariant: a.hairVariant };
       a.dispose(); b.dispose();
       return r;
     },
@@ -919,7 +1050,7 @@ if (typeof window !== 'undefined') {
     spriteHash: (t: Traits) => {
       const e = engine();
       if (!e) return null;
-      const [c] = e.renderBatch([{ sig: traitsSignature(t), traits: t, res: 'std', resolve: () => {}, reject: () => {} }]);
+      const [c] = e.renderBatch([{ traits: t, res: 'std' }]);
       const d = ((c as HTMLCanvasElement).getContext('2d') as CanvasRenderingContext2D).getImageData(0, 0, (c as HTMLCanvasElement).width, (c as HTMLCanvasElement).height).data;
       let h = 2166136261, sum = 0;
       for (let i = 0; i < d.length; i++) { h = Math.imul(h ^ (d[i] as number), 16777619); sum += d[i] as number; }
@@ -928,6 +1059,10 @@ if (typeof window !== 'undefined') {
     },
     celebrate: (t: Traits, res: SpriteRes = 'std', withUrl = true) => prepareCelebration(t, res).then((c) => ({ ...c.stats, frames: c.frames, fw: c.fw, fh: c.fh, cols: c.cols, durMs: c.durMs, url: withUrl ? c.sheet.toDataURL('image/png') : null })),
     dropCelebrations,
+    /** Hoja de caminata (con caché LRU) y su tiempo de preparación. */
+    walk: (t: Traits, res: SpriteRes = 'std') => requestWalk(t, res).then((w) => ({ ...w.stats, url: w.url, frames: w.frames, fw: w.fw, fh: w.fh, periodMs: w.periodMs, stride: w.stride, yaw: w.yaw })),
+    dropWalks,
+    gait: (t: Traits) => gaitOf(t),
     anchor: (type: PropKind, res: SpriteRes = 'std') => requestAnchor(type, res),
     /** Render de ancla en frío (sin caché) con métricas: tiempo, draw calls, triángulos, mallas y PNG. */
     anchorRaw: (type: PropKind, res: SpriteRes = 'std') => {

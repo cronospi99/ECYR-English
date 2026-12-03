@@ -21,6 +21,7 @@ import { mulberry32 } from '../traits';
 import type { SceneId } from '../sceneList';
 import { acquire, release, withEngine } from './engine';
 import { buildDecor, type DecorKind } from './decor';
+import { RIG } from './ground';
 import { buildAnchor } from './props';
 import type { AnchorType } from '../anchors';
 import {
@@ -28,10 +29,11 @@ import {
   sandMap, sandNormal, stripeMap, tactileMap, tactileNormal, tileMap, tileNormal, waterNormal, woodMap,
 } from './textures';
 
-export const YH = 0.12;
-const Y_NEAR = 0.86;
-const FOV = 35;
-const BOX_UNITS = 2.36; // alto del encuadre del sprite en unidades de mundo
+// cámara compartida con ground.ts (escala continua de las personas según su línea de suelo)
+export const YH = RIG.YH;
+const Y_NEAR = RIG.Y_NEAR;
+const FOV = RIG.FOV;
+const BOX_UNITS = RIG.BOX_UNITS; // alto del encuadre del sprite en unidades de mundo
 
 export interface BakedScene { bg: string; fg: string | null; fgTop: number; ms: number; tiles: number; calls: number; triangles: number }
 const baked = new Map<string, Promise<BakedScene | null>>();

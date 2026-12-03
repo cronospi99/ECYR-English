@@ -4,7 +4,8 @@ import type { Traits } from '../traits';
 import type { SceneId } from '../sceneList';
 import { acquire, canRender3D, peekAnchor, peekPortrait, peekSprite, release, requestAnchor, requestPortrait, requestSprite, spriteResFor, type SpriteRes } from './engine';
 import type { PropKind as AnchorType } from './decor';
-import type { World } from '../layout';
+import { CHAR_H, type World } from '../layout';
+import { groundScale } from './ground';
 import { bakeScene, has3DScene, peekScene, type BakedScene } from './scenes3d';
 
 /** Sprite de una persona: `url` cuando está listo, `svg` si hay que usar el fallback SVG. */
@@ -27,9 +28,9 @@ export function useSprite(t: Traits, res: SpriteRes = 'std'): { url?: string; sv
   return { url, svg };
 }
 
-/** Resolución de sprite por persona de la multitud (según su franja de profundidad). */
+/** Resolución de sprite por persona de la multitud (según su alto en pantalla con la escala continua). */
 export function crowdSpriteRes(world: World): SpriteRes[] {
-  return world.items.map((p) => spriteResFor(p.h));
+  return world.items.map((p) => spriteResFor(CHAR_H * groundScale((p.y + p.h) / world.h, world.h)));
 }
 
 export interface CrowdSprites { urls: (string | undefined)[]; done: number; total: number; ready: boolean; svg: boolean }
