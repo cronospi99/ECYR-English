@@ -14,6 +14,8 @@ export interface RenderOptions {
   title?: string;
   /** Añade width/height 100 % para que el SVG llene su contenedor. */
   fit?: boolean;
+  /** Retrato ampliado de la cabeza ('Look closer'): sin escala de altura y con el color de ojos (`traits.eyes`). */
+  portrait?: boolean;
 }
 
 const OUT = '#3b2a20';
@@ -103,7 +105,7 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   const hh = hem + 2; // medio ancho de cadera
   const lanky = t.build === 'lanky';
   const ext = lanky ? 9.5 : 0;
-  const S = H_SCALE[t.height] * A_SCALE[t.age] * (lanky ? 214 / 223.5 : 1);
+  const S = o.portrait ? 1 : H_SCALE[t.height] * A_SCALE[t.age] * (lanky ? 214 / 223.5 : 1);
   const k = HEAD_K[t.age];
   const headT = `translate(50 37) scale(${Math.round(k * 1000) / 1000}) translate(-50 -37)`;
   const longSleeve = !(t.top === 'tshirt' || t.top === 'dress');
@@ -325,7 +327,10 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   if (t.scar) head.push(`<path d="M57.4 19.4l3.4 9.4M56 22.6l2.8-1M58.2 26l2.8-1" fill="none" stroke="#b03a35" stroke-width="1.4"/>`);
   // ojos, cejas, boca
   const brow = darker(hairHex, 0.28);
-  head.push(`<path d="M43 19.8a1.7 2.2 0 1 0 .01 0zM57 19.8a1.7 2.2 0 1 0 .01 0z" fill="${OUT}" stroke="none"/>`);
+  if (o.portrait && t.eyes) {
+    const iris = { brown: '#7a4a24', blue: '#3f8fe0', green: '#3aa05a' }[t.eyes];
+    head.push(`<g stroke="${OUT}" stroke-width=".7"><ellipse cx="43" cy="19.8" rx="3" ry="3.2" fill="#fff"/><ellipse cx="57" cy="19.8" rx="3" ry="3.2" fill="#fff"/></g><circle cx="43" cy="19.9" r="1.9" fill="${iris}" stroke="none"/><circle cx="57" cy="19.9" r="1.9" fill="${iris}" stroke="none"/><circle cx="43" cy="19.9" r=".8" fill="${OUT}" stroke="none"/><circle cx="57" cy="19.9" r=".8" fill="${OUT}" stroke="none"/>`);
+  } else head.push(`<path d="M43 19.8a1.7 2.2 0 1 0 .01 0zM57 19.8a1.7 2.2 0 1 0 .01 0z" fill="${OUT}" stroke="none"/>`);
   head.push(`<path d="M39.5 17.4Q43 15.2 46.5 17M53.5 17Q57 15.2 60.5 17.4" fill="none" stroke="${brow}" stroke-width="1.9"/>`);
   if (fem) head.push(`<path d="M39.8 20.4l-1.8-1.4M60.2 20.4l1.8-1.4" fill="none" stroke-width="1.2"/>`);
   const smile = `<path d="M45.5 30.8Q50 35.2 54.5 30.8" fill="none" stroke-width="1.6"/>`;
@@ -415,14 +420,20 @@ export function renderCharacterSVG(t: Traits, o: RenderOptions): string {
   const sc = f(S);
   const tx = f(cx * (1 - S));
   const ty = f(216 * (1 - S));
+  // postura sentada (preset A1-9): caderas bajadas, piernas acortadas y un asiento simple bajo la persona
+  const sit = t.posture === 'sitting_on' && !o.portrait;
+  const D = 46;
+  const lowerBody = sit ? `<g transform="translate(0 ${100 + D}) scale(1 .56) translate(0 -100)">${legs}${shoes}</g>` : legs + shoes;
+  const seat = sit ? `<rect x="14" y="${100 + D - 4}" width="72" height="9" rx="3" fill="#b9794a"/><path d="M20 ${100 + D + 5}v${216 - 100 - D - 5}M80 ${100 + D + 5}v${216 - 100 - D - 5}" stroke="#7a5230" fill="none"/>` : '';
+  const sitUp = (inner: string) => (sit ? `<g transform="translate(0 ${D})">${inner}</g>` : inner);
   const body =
-    up(back + (hairBack ? `<g transform="${headT}" stroke-width="${f(2.5 / k)}">${hairBack}</g>` : '')) + legs + shoes +
-    up(torso + arms + neck + detail + headGroup + front);
+    sitUp(up(back + (hairBack ? `<g transform="${headT}" stroke-width="${f(2.5 / k)}">${hairBack}</g>` : ''))) + seat + lowerBody +
+    sitUp(up(torso + arms + neck + detail + headGroup + front));
 
   const title = o.title ? `<title>${o.title.replace(/[<&>]/g, '')}</title>` : '';
   const size = o.fit ? ' width="100%" height="100%"' : '';
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 100 236"${size}${o.title ? ' role="img"' : ' aria-hidden="true"'} preserveAspectRatio="xMidYMax meet">` +
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${o.portrait ? '14 -12 72 72' : '0 -16 100 236'}"${size}${o.title ? ' role="img"' : ' aria-hidden="true"'} preserveAspectRatio="${o.portrait ? 'xMidYMid meet' : 'xMidYMax meet'}">` +
     title +
     `<defs>${defs.join('')}</defs>` +
     `<g transform="translate(${tx} ${ty}) scale(${sc})" stroke="${OUT}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`

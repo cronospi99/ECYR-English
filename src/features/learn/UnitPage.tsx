@@ -114,6 +114,11 @@ export default function UnitPage() {
             extra={plan && plan.overview.length > 0 && <VisualFigure items={plan.overview} title="To start" color={u.color} className="max-w-3xl" />}
           />
         )}
+        {tab === 'overview' && meta.id === 'A1' && Number(u.n) === 9 && (
+          <Link to="/games/find-them?unit=a1-9" data-testid="unit9-find-them" className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl bg-[#ffd23f] px-5 text-[16px] font-black text-[#10204a] shadow-card">
+            🔎 Jugar Find Them! (clases 37–38)
+          </Link>
+        )}
         {tab === 'vocab' && (
           <div className="space-y-6">
             <Vocabulary items={u.vocab} visuals={plan?.vocab} color={u.color} />
