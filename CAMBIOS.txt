@@ -2219,3 +2219,10 @@ Contenido C2 ×3
 - Un solo banco para los dos juegos: English Defenders se genera automáticamente desde el de Language Defenders al compilar, y la reimportación del juego conserva el nivel.
 - Los niveles A1–C1 y el progreso guardado no cambian.
 - Probado: typecheck, build y test nuevo de Pre-A1 en ambos juegos (55 ok: 450 preguntas en 10 temas, bancos idénticos, A1–C1 intactos, se elige Pre-A1 y aparece una pregunta del banco, 0 errores de consola).
+
+== Where Is It?: escenas 3D con WebGPU y física ==
+- Las 5 escenas (salón, cocina, aula, calle y parque) son ahora 3D reales, dibujadas por completo en código: unos 35 muebles y lugares (sofá, estantería, nevera, armario con vitrina, edificios de 8 estilos, semáforo, árboles, estanque, columpios…) y 25 objetos (gato, perro, pelota, taza, bici, coche, cometa…), con materiales realistas (madera, tela, césped, asfalto, ladrillo, azulejo, agua, metal), luz, sombras y entorno.
+- Se dibuja con WebGPU; si el navegador no lo tiene, usa WebGL2, y si tampoco, la escena 2D de antes.
+- Física: al soltar un objeto cae, rebota un poco y se asienta sobre la superficie o dentro del mueble; al arrastrarlo se inclina con inercia; la corrección viaja en arco. Lo que está "in" se ve a través del frente translúcido del mueble y lo que está "behind" como silueta. El acierto o fallo es exactamente el mismo que antes. Con "reducir movimiento" no hay rebotes.
+- Se mantienen arrastre, doble toque, bandeja (ahora con miniaturas 3D), modo Describe y modo por equipos. Versión ligera en el móvil. El 3D se carga solo al entrar al juego.
+- Probado: typecheck, build, test de preposiciones (1290 ok) y test 3D nuevo en navegador (391 ok, 0 errores de consola, sin fugas de memoria, 14–28 draw calls por escena).

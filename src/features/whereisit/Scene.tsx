@@ -1,7 +1,9 @@
-import { forwardRef, useEffect, useState, type PointerEventHandler, type RefObject } from 'react';
+import { forwardRef, useEffect, useRef, useState, type PointerEventHandler, type RefObject } from 'react';
 import { vocabArt } from '@/content/vocabArt';
 import type { AnchorDef, ObjectDef, SceneDef } from './engine';
 import { coverage } from './relations';
+import { can3D, disable3D, getThumb, is3DWarm, isMobile, onThumbs, set3DWarm } from './gfx/support';
+import type { ViewHandle, ViewObj, HeldObj } from './gfx/view';
 
 export const ASPECT = 16 / 10;
 const zi = (z: number) => Math.round(z * 10) + 100;
@@ -88,7 +90,15 @@ function Pic({ word, art, emoji, prop, crop, pw, ph }: { word: string; art: stri
   return <span className="pointer-events-none grid h-full w-full place-items-center rounded-xl border-2 border-white/60 bg-[#8b7cf6] text-[11px] font-black text-white/90 select-none">{word}</span>;
 }
 
-export interface DrawObject { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; glide?: boolean; onPointerDown?: PointerEventHandler; onPointerMove?: PointerEventHandler; onPointerUp?: PointerEventHandler; selected?: boolean; /** mirror the sprite (sprites face left; used for "facing") */ flip?: boolean }
+export interface DrawObject {
+  def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; glide?: boolean;
+  onPointerDown?: PointerEventHandler; onPointerMove?: PointerEventHandler; onPointerUp?: PointerEventHandler; selected?: boolean;
+  /** mirror the sprite (sprites face left; used for "facing") */ flip?: boolean;
+  /** the relation this position shows (Describe, team rounds, the correction): the 3D view draws it unambiguously */
+  hint?: { rel: string; anchors: string[] };
+}
+/** The object being dragged: its (snapped) drop box and whether the pointer is over the scene. */
+export type HeldDraw = HeldObj;
 
 export function useWidth(ref: RefObject<HTMLElement | null>) {
   const [w, setW] = useState(800);
@@ -106,30 +116,71 @@ export function useWidth(ref: RefObject<HTMLElement | null>) {
 const insideContainer = (scene: SceneDef, o: DrawObject) =>
   scene.anchors.some((a) => a.container && coverage({ x: o.x, y: o.y, w: o.def.w, h: o.def.h, z: 0 }, { x: a.x, y: a.y, w: a.w, h: a.h, z: 0 }) >= 0.85);
 
-export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean }>(function SceneView({ scene, objects, width, labels = true }, ref) {
+/** Mounts the shared 3D renderer (lazy chunk) behind the DOM layers; `on` turns true once a 3D frame is on screen. */
+function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects: DrawObject[], held: HeldDraw | null | undefined) {
+  const [on, setOn] = useState(() => can3D() && is3DWarm());
+  const handle = useRef<ViewHandle | null>(null);
+  const latest = useRef({ scene, objects, held });
+  latest.current = { scene, objects, held };
+  const toView = (os: DrawObject[]): ViewObj[] => os.map((o) => ({ def: o.def, x: o.x, y: o.y, z: o.z, hidden: o.hidden, pulse: o.pulse, selected: o.selected, glide: o.glide, flip: o.flip, hint: o.hint }));
+  useEffect(() => {
+    if (!can3D() || !host.current) return;
+    let dead = false;
+    const el = host.current;
+    import('./gfx/view')
+      .then((m) => m.mountView(el, () => { set3DWarm(true); if (!dead) setOn(true); }, () => { set3DWarm(false); setOn(false); handle.current?.release(); handle.current = null; }))
+      .then((h) => {
+        if (dead) { h.release(); return; }
+        handle.current = h;
+        const l = latest.current;
+        h.update(l.scene, toView(l.objects), l.held ?? null);
+      })
+      .catch((e) => { console.warn('[wii3d] 3D no disponible, se usa la escena 2D', e); disable3D(); if (!dead) setOn(false); });
+    return () => { dead = true; handle.current?.release(); handle.current = null; };
+  }, [host]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { handle.current?.update(scene, toView(objects), held ?? null); });
+  return on;
+}
+
+export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean; held?: HeldDraw | null; on3D?: (on: boolean) => void }>(function SceneView({ scene, objects, width, labels = true, held, on3D }, ref) {
   const H = width / ASPECT;
   const kind = kindOf(scene);
+  const host = useRef<HTMLDivElement>(null);
+  const is3D = use3D(host, scene, objects, held);
+  useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
+  const pad = isMobile() ? '-inset-3' : '-inset-1';
   return (
-    <div ref={ref} data-testid="wii-scene" className="relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none" style={{ aspectRatio: `${ASPECT}` }}>
-      <Backdrop kind={kind} />
+    <div ref={ref} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} className="relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none" style={{ aspectRatio: `${ASPECT}`, background: is3D ? '#cfd8e3' : undefined }}>
+      <div ref={host} className="absolute inset-0" aria-hidden />
+      {!is3D && <Backdrop kind={kind} />}
       {scene.anchors.map((a: AnchorDef) => (
         <div key={a.id} data-anchor={a.id} className="absolute" style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
-          <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />
-          {labels && <span className="pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full bg-white/80 px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a]">{a.word}</span>}
+          {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
+          {labels && <span className={`pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? 'bg-white/85 shadow-[0_1px_2px_rgb(0_0_0/0.25)]' : 'bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (
         <div key={o.def.id} data-obj={o.def.id}
           onPointerDown={o.onPointerDown} onPointerMove={o.onPointerMove} onPointerUp={o.onPointerUp} onPointerCancel={o.onPointerUp}
-          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}
-          style={{ left: `${o.x * 100}%`, top: `${o.y * 100}%`, width: `${o.def.w * 100}%`, height: `${o.def.h * 100}%`, zIndex: zi(o.z) + 1, opacity: o.hidden ? 0 : 1, transition: o.glide ? 'left .9s ease-in-out, top .9s ease-in-out' : undefined, transform: o.flip ? 'scaleX(-1)' : undefined }}>
-          {insideContainer(scene, o)
-            ? <div className="h-full w-full scale-[0.74] rounded-full bg-white/80 p-0.5 ring-2 ring-[#2f7df0]/70 ring-dashed"><Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width * 0.7} ph={o.def.h * H * 0.7} /></div>
-            : <Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width} ph={o.def.h * H} />}
+          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${is3D ? '' : `${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}`}
+          style={{ left: `${o.x * 100}%`, top: `${o.y * 100}%`, width: `${o.def.w * 100}%`, height: `${o.def.h * 100}%`, zIndex: zi(o.z) + 1, opacity: o.hidden ? 0 : 1, transition: o.glide && !is3D ? 'left .9s ease-in-out, top .9s ease-in-out' : undefined, transform: o.flip && !is3D ? 'scaleX(-1)' : undefined }}>
+          {is3D
+            ? o.onPointerDown && <span aria-hidden className={`absolute ${pad} rounded-xl`} />
+            : insideContainer(scene, o)
+              ? <div className="h-full w-full scale-[0.74] rounded-full bg-white/80 p-0.5 ring-2 ring-[#2f7df0]/70 ring-dashed"><Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width * 0.7} ph={o.def.h * H * 0.7} /></div>
+              : <Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width} ph={o.def.h * H} />}
         </div>
       ))}
     </div>
   );
 });
+
+/** Icon of a loose object: its 3D render once the engine has made it, the 2D picture until then. */
+export function ObjIcon({ def, pw, ph }: { def: ObjectDef; pw: number; ph: number }) {
+  const [url, setUrl] = useState(() => getThumb(def));
+  useEffect(() => { setUrl(getThumb(def)); return onThumbs(() => setUrl(getThumb(def))); }, [def]);
+  if (url) return <img src={url} alt="" draggable={false} data-thumb3d="1" className="pointer-events-none h-full w-full object-contain select-none" />;
+  return <Pic word={def.word} art={def.art} emoji={def.emoji} crop={def.crop} pw={pw} ph={ph} />;
+}
 
 export { Pic };

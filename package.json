@@ -16,6 +16,7 @@
     "relay": "node scripts/relay-dev.mjs",
     "test:hunt": "node scripts/test-clue-hunt.mjs",
     "test:whereisit": "node scripts/test-where-is-it.mjs",
+    "test:whereisit3d": "node scripts/test-where-is-it-3d.mjs",
     "test:findthem": "node scripts/test-find-them.mjs",
     "test:findthem-unit9": "node scripts/test-find-them-unit9.mjs",
     "test:bingo": "node scripts/test-bingo-packs.mjs",

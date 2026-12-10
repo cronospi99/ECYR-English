@@ -1,0 +1,204 @@
+/**
+ * "Where Is It?" 3D — materiales de nodos (TSL). Un único material PBR "uber" para todo lo opaco: lee color,
+ * rugosidad, metalicidad y un id de patrón por vértice y genera en el fragment shader la veta de la madera, las
+ * tablas del suelo, el tejido, la hierba, los ladrillos, azulejos, adoquines, el agua... sin ninguna textura.
+ * Así la escena estática entera es 1 draw call (+ vidrio, emisivos y frentes de contenedores).
+ */
+import { BackSide, DoubleSide, GreaterDepth, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
+import {
+  Fn, If, abs, attribute, clamp, dot, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
+  positionLocal, positionViewDirection, pow, sin, smoothstep, step, uniform, uv, vec3, max,
+} from 'three/tsl';
+
+type N = Node;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const col = (): any => attribute('color', 'vec3');
+const pbr = () => attribute('pbr', 'vec3') as unknown as N;
+
+/** Procedural surface colour for the vertex's pattern id. */
+function patternColor(scale: number) {
+  return Fn(() => {
+    const id = (pbr() as any).z;
+    const p = (positionLocal as any).mul(scale);
+    const base = (col() as any).toVar();
+    If(id.lessThan(0.5), () => {
+      // plain: a whisper of large-scale variation so flat colours do not look like plastic
+      base.mulAssign(float(0.97).add(mx_noise_float(p.mul(1.3)).mul(0.03)));
+    }).ElseIf(id.lessThan(1.5), () => {
+      // wood grain
+      const n = mx_noise_float(p.mul(vec3(0.7, 5.0, 5.0)));
+      const ring = sin(p.x.mul(3.0).add(n.mul(4.0)).mul(6.0)).mul(0.5).add(0.5);
+      base.mulAssign(mix(float(0.82), float(1.06), ring).mul(float(0.95).add(mx_noise_float(p.mul(vec3(0.4, 30, 30))).mul(0.05))));
+    }).ElseIf(id.lessThan(2.5), () => {
+      // floor planks (x-z)
+      const row = floor(p.z.div(0.22));
+      const off = hash(row).mul(5.0);
+      const along = p.x.add(off).div(1.25);
+      const seamZ = smoothstep(0.07, 0.0, fract(p.z.div(0.22)));
+      const seamX = smoothstep(0.02, 0.0, fract(along));
+      const tone = float(0.8).add(hash(row.add(floor(along).mul(17.0))).mul(0.3));
+      const grain = sin(p.x.mul(9.0).add(mx_noise_float(p.mul(vec3(0.6, 4, 6))).mul(5.0))).mul(0.05).add(0.97);
+      base.mulAssign(tone.mul(grain).mul(oneMinus(max(seamZ, seamX).mul(0.45))));
+    }).ElseIf(id.lessThan(3.5), () => {
+      // woven fabric
+      const w = sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160)));
+      base.mulAssign(float(0.94).add(w.mul(0.05)).add(mx_noise_float(p.mul(2.5)).mul(0.05)));
+    }).ElseIf(id.lessThan(4.5), () => {
+      // grass
+      const n = mx_noise_float(p.mul(vec3(0.35, 0.35, 0.35)));
+      const fine = mx_noise_float(p.mul(9.0));
+      base.mulAssign(vec3(float(0.85).add(n.mul(0.18)), float(0.9).add(n.mul(0.14)), float(0.86).add(n.mul(0.1))).mul(float(0.93).add(fine.mul(0.08))));
+    }).ElseIf(id.lessThan(5.5), () => {
+      // asphalt / concrete
+      const n = mx_noise_float(p.mul(14.0));
+      const big = mx_noise_float(p.mul(0.5));
+      base.mulAssign(float(0.9).add(n.mul(0.1)).add(big.mul(0.06)));
+    }).ElseIf(id.lessThan(6.5), () => {
+      // bricks on a facade (x-y)
+      const row = floor(p.y.div(0.22));
+      const bx = p.x.add(p.z).div(0.48).add(hash(row).mul(0.0).add(row.mod(2).mul(0.5)));
+      const mortar = max(step(fract(p.y.div(0.22)), 0.1), step(fract(bx), 0.05));
+      const tone = float(0.86).add(hash(floor(bx).add(row.mul(31))).mul(0.24));
+      base.assign(mix(base.mul(tone), vec3(0.85, 0.83, 0.8), mortar.mul(0.8)));
+    }).ElseIf(id.lessThan(7.5), () => {
+      // wall tiles (x-y)
+      const g = max(step(fract(p.x.add(p.z).div(0.16)), 0.05), step(fract(p.y.div(0.16)), 0.05));
+      base.assign(mix(base, base.mul(0.82), g));
+    }).ElseIf(id.lessThan(8.5), () => {
+      // pavers (x-z)
+      const row = floor(p.z.div(0.6));
+      const g = max(step(fract(p.z.div(0.6)), 0.04), step(fract(p.x.div(0.6).add(row.mod(2).mul(0.5))), 0.04));
+      const tone = float(0.92).add(hash(floor(p.x.div(0.6)).add(row.mul(13))).mul(0.12));
+      base.assign(mix(base.mul(tone), base.mul(0.7), g));
+    }).ElseIf(id.lessThan(9.5), () => {
+      // checker floor (x-z)
+      const c = fract(floor(p.x.div(0.45)).add(floor(p.z.div(0.45))).mul(0.5)).mul(2.0);
+      base.assign(mix(base, base.mul(0.62), c));
+    }).ElseIf(id.lessThan(10.5), () => {
+      // foliage
+      const n = mx_noise_float(p.mul(2.2));
+      const n2 = mx_noise_float(p.mul(7.0));
+      base.mulAssign(vec3(float(0.85).add(n.mul(0.2)), float(0.88).add(n.mul(0.18)), float(0.8).add(n.mul(0.1))).mul(float(0.9).add(n2.mul(0.12))));
+    }).ElseIf(id.lessThan(11.5), () => {
+      // water: still ripples
+      const n = mx_noise_float(p.mul(vec3(0.9, 0.9, 2.2)));
+      base.mulAssign(float(0.88).add(n.mul(0.16)));
+    }).ElseIf(id.lessThan(12.5), () => {
+      // striped wallpaper
+      const s = smoothstep(0.45, 0.55, abs(fract(p.x.div(0.34)).sub(0.5)).mul(2.0));
+      base.assign(mix(base, base.mul(0.9), s));
+    }).ElseIf(id.lessThan(13.5), () => {
+      // brushed metal
+      base.mulAssign(float(0.94).add(mx_noise_float(p.mul(vec3(2, 60, 60))).mul(0.06)));
+    }).ElseIf(id.lessThan(14.5), () => {
+      // soil
+      base.mulAssign(float(0.8).add(mx_noise_float(p.mul(10.0)).mul(0.25)));
+    }).Else(() => {
+      // fur
+      base.mulAssign(float(0.92).add(mx_noise_float(p.mul(vec3(18, 34, 18))).mul(0.1)));
+    });
+    return base;
+  });
+}
+
+/** Roughness: the vertex value, glossier tiles / water and rougher plank seams (cheap: no noise). */
+function patternRough(scale: number) {
+  return Fn(() => {
+    const id = (pbr() as any).z;
+    const p = (positionLocal as any).mul(scale);
+    const r = (pbr() as any).x.toVar();
+    If(id.greaterThan(1.5).and(id.lessThan(2.5)), () => {
+      r.addAssign(smoothstep(0.07, 0.0, fract(p.z.div(0.22))).mul(0.2));
+    }).ElseIf(id.greaterThan(6.5).and(id.lessThan(7.5)), () => {
+      r.subAssign(0.2);
+    }).ElseIf(id.greaterThan(8.5).and(id.lessThan(9.5)), () => {
+      r.subAssign(0.2);
+    }).ElseIf(id.greaterThan(10.5).and(id.lessThan(11.5)), () => {
+      r.assign(0.08);
+    });
+    return r;
+  });
+}
+
+/**
+ * Opaque PBR material for merged geometry. `scale` converts local units to pattern units (1 for the static scene in
+ * metres; objects are modelled 1 unit tall). `opacity` (uniform) is used by the fading container fronts.
+ */
+export function uberMaterial(opts: { scale?: number; lite?: boolean; opacity?: UniformNode<'float', number> } = {}) {
+  const m = new MeshStandardNodeMaterial();
+  const sc = opts.scale ?? 1;
+  m.colorNode = opts.lite ? col() : patternColor(sc)();
+  m.roughnessNode = clamp(opts.lite ? (pbr() as any).x : patternRough(sc)(), 0.04, 1);
+  m.metalnessNode = (pbr() as any).y;
+  if (opts.opacity) {
+    m.transparent = true;
+    m.opacityNode = opts.opacity;
+    m.side = DoubleSide;
+  }
+  return m;
+}
+
+/** Unlit vertex-coloured material (lamp bulbs, screens, the sky seen through windows). */
+export function glowMaterial() {
+  const m = new MeshBasicNodeMaterial();
+  m.colorNode = col();
+  return m;
+}
+
+/** Window glass: tinted, more opaque at grazing angles (Fresnel), picks up the environment reflection. */
+export function glassMaterial() {
+  const m = new MeshStandardNodeMaterial();
+  m.transparent = true;
+  m.depthWrite = false;
+  m.side = DoubleSide;
+  m.colorNode = col();
+  m.roughnessNode = float(0.05);
+  m.metalnessNode = float(0.1);
+  const fres = pow(oneMinus(clamp(abs(dot(normalView, positionViewDirection)), 0, 1)), 3);
+  m.opacityNode = float(0.22).add(fres.mul(0.5));
+  return m;
+}
+
+/** Soft contact shadow under things (a radial falloff on a quad); `strength` fades it while an object is lifted. */
+export function blobMaterial(strength: UniformNode<'float', number> | number) {
+  const m = new MeshBasicNodeMaterial();
+  m.transparent = true;
+  m.depthWrite = false;
+  m.colorNode = vec3(0.05, 0.04, 0.06);
+  const d = length((uv() as any).mul(2).sub(1));
+  m.opacityNode = oneMinus(smoothstep(0.15, 1.0, d)).mul(typeof strength === 'number' ? float(strength) : strength);
+  m.polygonOffset = true;
+  m.polygonOffsetFactor = -2;
+  m.polygonOffsetUnits = -2;
+  return m;
+}
+
+/** Outline shell (inverted hull grown along the normals) for the selected / pulsing object. */
+export function haloMaterial(color: UniformNode<'color', unknown>, width: UniformNode<'float', number>, alpha: UniformNode<'float', number>) {
+  const m = new MeshBasicNodeMaterial();
+  m.side = BackSide;
+  m.transparent = true;
+  m.depthWrite = false;
+  m.positionNode = (positionLocal as any).add((normalLocal as any).mul(width));
+  m.colorNode = color;
+  m.opacityNode = alpha;
+  return m;
+}
+
+/**
+ * X-ray: the parts of a loose object hidden behind furniture are drawn as a stippled rim so it can still be found.
+ * Opaque pass + alpha hash (no blending) drawn BEFORE the object itself (renderOrder), so it only shows where the
+ * scene hides the object, never the object's own back parts.
+ */
+export function ghostMaterial(color: UniformNode<'color', unknown>) {
+  const m = new MeshBasicNodeMaterial();
+  m.depthWrite = false;
+  m.depthFunc = GreaterDepth;
+  m.alphaHash = true;
+  const fres = pow(oneMinus(clamp(abs(dot(normalView, positionViewDirection)), 0, 1)), 1.5);
+  m.colorNode = color;
+  m.opacityNode = fres.mul(0.7).add(0.18);
+  return m;
+}
+
+export { uniform };
