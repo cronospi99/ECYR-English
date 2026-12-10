@@ -1,6 +1,7 @@
 // Motor de preguntas — conecta los temas del programa (INT-ANX-005) con el juego.
 import { TOPICS } from '../data/topics.js';
 import { GRAMMAR_NOTES } from '../data/grammar-notes.js';
+import { QUESTIONS_PREA1 } from '../data/questions-prea1.js';
 import { QUESTIONS_A1 } from '../data/questions-a1.js';
 import { QUESTIONS_A2 } from '../data/questions-a2.js';
 import { QUESTIONS_B1 } from '../data/questions-b1.js';
@@ -40,6 +41,7 @@ function merge(base, ...extras) {
   return out;
 }
 const BANKS = {
+  'Pre-A1': merge(QUESTIONS_PREA1),
   A1: merge(QUESTIONS_A1, EXTRA_QUESTIONS.A1, PLUS_A1, DRILLS.A1, BOOST_A1),
   A2: merge(QUESTIONS_A2, EXTRA_QUESTIONS.A2, PLUS_A2, DRILLS.A2, PASSAGES_A2, BOOST_A2),
   B1: merge(QUESTIONS_B1, EXTRA_QUESTIONS.B1, PLUS_B1, PASSAGES_B1, PLUS_PASSAGES_B1, BOOST_B1),
@@ -52,7 +54,7 @@ const BANKS = {
 //   • text completion (t:'p') — un pasaje de 2 a 4 frases donde el hueco se resuelve por contexto
 // La proporción de pasajes sube con el nivel: A1 se queda en frases sueltas y de B1 en
 // adelante el contexto pasa a ser el formato dominante.
-const PASSAGE_MIX = { A1: 0, A2: 0.3, B1: 0.5, B2: 0.6, C1: 0.65 };
+const PASSAGE_MIX = { 'Pre-A1': 0, A1: 0, A2: 0.3, B1: 0.5, B2: 0.6, C1: 0.65 };
 const isPassage = (q) => q.t === 'p';
 
 // Los tres modos de pregunta que se eligen antes de la batalla.
@@ -63,7 +65,7 @@ export const MODE_INFO = {
   mixed:   { emoji: '🎓', name: 'Grammar + Vocabulary', desc: 'Grammar with vocabulary mixed in — the most complete review.' },
 };
 export const DEFAULT_MODE = 'grammar';
-export const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
+export const LEVEL_ORDER = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1'];
 export function questionMode() {
   const m = localStorage.getItem('ed:qmode');
   return MODES.includes(m) ? m : DEFAULT_MODE;

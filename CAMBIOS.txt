@@ -2212,3 +2212,10 @@ Contenido C2 ×3
 - Caminata real: alrededor de un tercio de la gente (20 de 60 en computador, hasta 8 en el móvil) camina por senderos, andén o arena moviendo piernas, rodillas y brazos, sin patinar; se giran, se detienen y vuelven a andar sin chocar con nadie ni con los objetos. La persona que hay que encontrar nunca camina, y quien se marca o se resalta se queda quieto. Con "reducir movimiento" nadie camina.
 - Peinados nuevos en todos los estilos: nacimiento del pelo natural, raya o flequillo, mechones, ondas, rizos de verdad, coleta trenzada y moño con goma, con 3 variantes por estilo. Se siguen distinguiendo bien largo/corto, liso/rizado y el color.
 - Probado: typecheck, build, test de Find Them! (12711 ok), test del modo clases 37–38 (270303 ok) y prueba 3D en navegador (87 ok, 0 errores de consola, sin fugas de memoria WebGL).
+
+== English Defenders y Language Defenders: nuevo nivel Pre-A1 (Starter) con 450 preguntas ==
+- Nuevo nivel Pre-A1 "Starter", el primero en ambos juegos (menú, etapas, mezcla de niveles, modo clase y minijuegos). En la portada de English Defenders aparece un botón morado "Pre-A1 · Starter".
+- 450 preguntas nuevas (45 por tema, 3 opciones cada una, explicación en español) basadas en los temas Pre-A1 de la plataforma: alfabeto; saludos y despedidas; verbo to be; posesivos; números y ordinales; puntuación y deletreo; this/that/these/those; preguntas Wh-; ropa; 's / s' y whose. Revisadas por el corrector de inglés (se corrigieron pistas que regalaban la respuesta, una clave incorrecta y una pregunta con dos respuestas posibles).
+- Un solo banco para los dos juegos: English Defenders se genera automáticamente desde el de Language Defenders al compilar, y la reimportación del juego conserva el nivel.
+- Los niveles A1–C1 y el progreso guardado no cambian.
+- Probado: typecheck, build y test nuevo de Pre-A1 en ambos juegos (55 ok: 450 preguntas en 10 temas, bancos idénticos, A1–C1 intactos, se elige Pre-A1 y aparece una pregunta del banco, 0 errores de consola).

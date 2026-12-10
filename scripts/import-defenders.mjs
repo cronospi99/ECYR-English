@@ -11,12 +11,16 @@
  * upstream code moved, so a silent half-integration can't ship):
  *   1. Loads public/modules/_bridge/ecyr-bridge.js, which reports battles to the
  *      platform (start → every answer → result) for per-game progress.
- *   2. Sprites are converted PNG → WebP (≈22 MB → ≈5 MB) when python3 + Pillow
+ *   2. Adds the Pre-A1 level (patches to main.js/quiz.js/topics/grammar notes/CSS + data generated
+ *      from the single source in src/features/defenders/legacy/data/*-prea1.ts, see
+ *      scripts/sync-defenders-prea1.mjs). Anchors are asserted too.
+ *   3. Sprites are converted PNG → WebP (≈22 MB → ≈5 MB) when python3 + Pillow
  *      are available, and every reference is rewritten; otherwise PNGs stay.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
+import { applyPrea1Patches, syncPrea1Data } from './sync-defenders-prea1.mjs';
 
 const src = resolve(process.argv[2] ?? '');
 if (!process.argv[2] || !existsSync(join(src, 'index.html')) || !existsSync(join(src, 'src/main.js'))) {
@@ -77,6 +81,11 @@ patch('src/quiz.js', 'report every answer',
   `        this.stats.asked++;
         window.ECYRBridge && window.ECYRBridge.answer(correct, { topic: q.topic, unit: q.unit, level: q.level || this.level, kind: q.vocab ? 'vocabulary' : 'grammar' });
 `);
+
+// ---------------------------------------------------------------- Pre-A1 ----
+console.log('  Pre-A1 level:');
+applyPrea1Patches(out);
+syncPrea1Data(out);
 
 // --------------------------------------------------------------- sprites ----
 const spriteDir = join(out, 'assets/sprites');

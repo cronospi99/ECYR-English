@@ -96,7 +96,7 @@ export const MODULES: ModuleEntry[] = [
     title: 'English Defenders',
     subtitle: 'Tower defense 3D · Learn, Defend, Win',
     description:
-      'Defend your garden from the zombies by answering grammar and vocabulary questions from your unit (A1–C1). 149 topics, 1,850+ questions with explanations in Spanish, minigames, difficulty levels and multiplayer Class Mode.',
+      'Defend your garden from the zombies by answering grammar and vocabulary questions from your unit (Pre-A1 to C1). 159 topics, 2,900+ questions with explanations in Spanish, minigames, difficulty levels and multiplayer Class Mode.',
     kind: 'game',
     src: '/modules/english-defenders/index.html',
     cover: '/covers/english-defenders.webp',
@@ -113,7 +113,7 @@ export const MODULES: ModuleEntry[] = [
     title: 'Language Defenders',
     subtitle: 'Horror tower defense 3D · Learn, Defend, Win',
     description:
-      'The phone zombies are coming for your class. Every defender is earned with a grammar or vocabulary answer from your unit (A1–C1). 20 defenders and 9 zombies sculpted in 3D, haunted scenarios, 149 topics, 1,850+ questions with explanations in Spanish and two quick-review games.',
+      'The phone zombies are coming for your class. Every defender is earned with a grammar or vocabulary answer from your unit (Pre-A1 to C1). 20 defenders and 9 zombies sculpted in 3D, haunted scenarios, 159 topics, 2,900+ questions with explanations in Spanish and two quick-review games.',
     kind: 'game',
     src: '/defenders',
     cover: '/covers/language-defenders-art.webp',
