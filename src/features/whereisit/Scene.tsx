@@ -96,6 +96,8 @@ export interface DrawObject {
   /** mirror the sprite (sprites face left; used for "facing") */ flip?: boolean;
   /** the relation this position shows (Describe, team rounds, the correction): the 3D view draws it unambiguously */
   hint?: { rel: string; anchors: string[] };
+  /** placed in an earlier item of the round: stays put and can't be picked up */
+  settled?: boolean;
 }
 /** The object being dragged: its (snapped) drop box and whether the pointer is over the scene. */
 export type HeldDraw = HeldObj;
@@ -117,6 +119,9 @@ const insideContainer = (scene: SceneDef, o: DrawObject) =>
   scene.anchors.some((a) => a.container && coverage({ x: o.x, y: o.y, w: o.def.w, h: o.def.h, z: 0 }, { x: a.x, y: a.y, w: a.w, h: a.h, z: 0 }) >= 0.85);
 
 /** Mounts the shared 3D renderer (lazy chunk) behind the DOM layers; `on` turns true once a 3D frame is on screen. */
+/** Fridges and cupboards have doors in 3D: tapping them opens / shuts them (they also open by themselves when something goes in). */
+const DOOR_RE = /fridge|refrigerator|cupboard|cabinet/i;
+
 function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects: DrawObject[], held: HeldDraw | null | undefined) {
   const [on, setOn] = useState(() => can3D() && is3DWarm());
   const handle = useRef<ViewHandle | null>(null);
@@ -139,14 +144,14 @@ function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects:
     return () => { dead = true; handle.current?.release(); handle.current = null; };
   }, [host]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { handle.current?.update(scene, toView(objects), held ?? null); });
-  return on;
+  return { on, toggleDoor: (id: string) => handle.current?.toggleDoor(id) ?? false };
 }
 
 export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean; held?: HeldDraw | null; on3D?: (on: boolean) => void }>(function SceneView({ scene, objects, width, labels = true, held, on3D }, ref) {
   const H = width / ASPECT;
   const kind = kindOf(scene);
   const host = useRef<HTMLDivElement>(null);
-  const is3D = use3D(host, scene, objects, held);
+  const { on: is3D, toggleDoor } = use3D(host, scene, objects, held);
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
   return (
@@ -154,7 +159,9 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
       <div ref={host} className="absolute inset-0" aria-hidden />
       {!is3D && <Backdrop kind={kind} />}
       {scene.anchors.map((a: AnchorDef) => (
-        <div key={a.id} data-anchor={a.id} className="absolute" style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
+        <div key={a.id} data-anchor={a.id} className={`absolute ${is3D && DOOR_RE.test(a.word) ? 'cursor-pointer' : ''}`}
+          onClick={is3D && DOOR_RE.test(a.word) ? () => toggleDoor(a.id) : undefined}
+          role={is3D && DOOR_RE.test(a.word) ? 'button' : undefined} aria-label={is3D && DOOR_RE.test(a.word) ? `Open / close the ${a.word}` : undefined} style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
           {labels && <span className={`pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? 'bg-white/85 shadow-[0_1px_2px_rgb(0_0_0/0.25)]' : 'bg-white/80'}`}>{a.word}</span>}
         </div>
@@ -162,7 +169,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
       {objects.map((o) => (
         <div key={o.def.id} data-obj={o.def.id}
           onPointerDown={o.onPointerDown} onPointerMove={o.onPointerMove} onPointerUp={o.onPointerUp} onPointerCancel={o.onPointerUp}
-          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${is3D ? '' : `${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}`}
+          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${o.settled ? 'pointer-events-none' : ''} ${is3D ? '' : `${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}`}
           style={{ left: `${o.x * 100}%`, top: `${o.y * 100}%`, width: `${o.def.w * 100}%`, height: `${o.def.h * 100}%`, zIndex: zi(o.z) + 1, opacity: o.hidden ? 0 : 1, transition: o.glide && !is3D ? 'left .9s ease-in-out, top .9s ease-in-out' : undefined, transform: o.flip && !is3D ? 'scaleX(-1)' : undefined }}>
           {is3D
             ? o.onPointerDown && <span aria-hidden className={`absolute ${pad} rounded-xl`} />

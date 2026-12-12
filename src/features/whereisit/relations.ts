@@ -272,8 +272,19 @@ function placeBase(relation: Relation | string, size: { w: number; h: number }, 
  * any of the `others` (anchors that are not part of the item), so the picture never hides an unrelated thing.
  */
 export function place(relation: Relation | string, size: { w: number; h: number }, anchors: Box[], others: Box[] = []): { x: number; y: number; z: number } {
-  const base = placeBase(relation, size, anchors);
+  let base = placeBase(relation, size, anchors);
   const box = (p: { x: number; y: number; z: number }): Box => ({ x: p.x, y: p.y, w: size.w, h: size.h, z: p.z });
+  // "below the cupboard / picture / clock": things don't float, so it rests on the first surface underneath
+  if (relation === 'below') {
+    const o = box(base);
+    const rest = others
+      .filter((q) => q.surface && !q.room && q.y >= o.y + o.h - 0.02 && hFrac(o, q) >= 0.5)
+      .sort((p, q) => p.y - q.y)[0];
+    if (rest) {
+      const p = { x: clamp(base.x, rest.x, right(rest) - size.w), y: rest.y - size.h, z: rest.z + 0.5 };
+      if (check(relation, box(p), anchors)) base = p;
+    }
+  }
   const cover = (p: { x: number; y: number; z: number }) => others.reduce((s, q) => s + coverage(box(p), q), 0);
   if (!others.length || cover(base) < 0.05) return base;
   let best = base, bestC = cover(base) * 10 + 1;

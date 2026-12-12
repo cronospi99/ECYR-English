@@ -219,8 +219,8 @@ N('on', onT, []); // no anchors
   }
   // judging: several answers can be right; a geometric lie is wrong; junk is rejected
   {
-    const q = tm.makeRound(eng.DATA.items.find((i) => i.id === 'lr-02')); // ball on the sofa
-    ok(q.intended.rel === 'on' && q.intended.anchor === 'sofa', 'lr-02 intended');
+    const q = tm.makeRound(eng.DATA.items.find((i) => i.scene === 'living-room' && i.mode === 'follow' && i.relation === 'on' && i.anchors[0] === 'sofa')); // something on the sofa
+    ok(q.intended.rel === 'on' && q.intended.anchor === 'sofa', 'on-the-sofa intended');
     ok(tm.judgeWii(q, { rel: 'on', anchor: 'sofa' }), 'on the sofa right');
     ok(!tm.judgeWii(q, { rel: 'under', anchor: 'sofa' }), 'under the sofa wrong');
     ok(!tm.judgeWii(q, { rel: 'on', anchor: 'lamp' }), 'on the lamp wrong');

@@ -22,15 +22,42 @@ export const shuffle = <T,>(a: readonly T[]): T[] => {
   return r;
 };
 
-/** Items for a round: the chosen level first, then easier levels, then anything left. */
+/** Rooms in play order: one room per round (park, kitchen, living room, classroom, street). */
+export const ROOMS = DATA.scenes.map((s) => s.id);
+
+/**
+ * Items for a round. With a room: only that room, one item per object (so the 10 objects end up placed around it),
+ * the chosen level first, then the nearest easier levels, then harder ones, and no anchor used more than twice when
+ * there is a choice. Without a room (old mixed mode): the chosen level first, then easier levels, then anything left.
+ */
 export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: string | null): ItemDef[] {
   const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene) && (!scene || i.scene === scene));
   const rank = (l: string) => LEVELS.indexOf(l as (typeof LEVELS)[number]);
   const target = rank(level);
-  const same = valid.filter((i) => i.level === level);
-  const lower = valid.filter((i) => rank(i.level) < target);
-  const higher = valid.filter((i) => rank(i.level) > target);
-  return [...shuffle(same), ...shuffle(lower), ...shuffle(higher)].slice(0, n);
+  if (!scene) {
+    const same = valid.filter((i) => i.level === level);
+    const lower = valid.filter((i) => rank(i.level) < target);
+    const higher = valid.filter((i) => rank(i.level) > target);
+    return [...shuffle(same), ...shuffle(lower), ...shuffle(higher)].slice(0, n);
+  }
+  const single = valid.filter((i) => !i.steps?.length);
+  // the chosen level, then easier levels from the nearest down, then harder ones
+  const order = [target, ...Array.from({ length: target }, (_, k) => target - 1 - k), ...Array.from({ length: LEVELS.length - 1 - target }, (_, k) => target + 1 + k)];
+  const pool = order.flatMap((r) => shuffle(single.filter((i) => rank(i.level) === r)));
+  const picked: ItemDef[] = [];
+  const objs = new Set<string>();
+  const uses: Record<string, number> = {};
+  const take = (maxUse: number, repeatObjects: boolean) => {
+    for (const it of pool) {
+      if (picked.length >= n) return;
+      if (picked.includes(it) || (!repeatObjects && objs.has(it.object))) continue;
+      const a = it.anchors[0] ?? 'room';
+      if ((uses[a] ?? 0) >= maxUse) continue;
+      picked.push(it); objs.add(it.object); uses[a] = (uses[a] ?? 0) + 1;
+    }
+  };
+  take(2, false); take(99, false); take(99, true);
+  return shuffle(picked);
 }
 export const countFor = (level: string, mode: Mode) => DATA.items.filter((i) => i.mode === mode && i.level === level).length;
 

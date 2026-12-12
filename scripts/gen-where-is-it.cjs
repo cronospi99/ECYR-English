@@ -34,7 +34,7 @@ const O = (id, word, art, emoji) => {
   return { id, word, art, crop: DIMS[art], w, h: r3(w * 16 / (10 * aspect(art))) };
 };
 
-const PL = new Set(['scissors']); // plural object words take "are"
+const PL = new Set(['scissors', 'glasses']); // plural object words take "are"
 const scenes = [];
 const itemsAll = [];
 
@@ -68,8 +68,15 @@ function build(s) {
     else t = `Put the ${objWord[steps[0].object]} ${steps[0].relation} ${phr(steps[0].anchors[0])} and the ${objWord[steps[1].object]} ${steps[1].relation} ${phr(steps[1].anchors[0])}.`;
     itemsAll.push({ id: id(), scene: s.id, level: L, mode: 'follow', text: t, steps });
   }
+  // Describe also uses every single-object Follow placement (same sentence, two wrong options), so a Describe round
+  // can show the 10 different objects of the room too. Hand-written describe lines win; `noDescribe` drops a few.
+  const seenD = new Set(s.describe.map(d => d.split('|').slice(0, 4).join('|')));
+  const derived = s.follow.filter(f => {
+    const [, , r] = f.split('|');
+    return D[r] && !seenD.has(f.split('|').slice(0, 4).join('|')) && !(s.noDescribe || []).includes(f);
+  }).map(f => { const [L, o, r, a, extra] = f.split('|'); return [L, o, r, a, '', extra || ''].join('|'); });
   let c = 0;
-  for (const d of s.describe) {
+  for (const d of [...s.describe, ...derived]) {
     const [L, o, r, a, over, extra] = d.split('|'); const an = a.split(',');
     const S = (rel, anchors) => {
       const b = be(o);
@@ -90,12 +97,67 @@ function build(s) {
   }
 }
 
+// Rounds go park -> kitchen -> living room -> classroom -> street (the order of `scenes`). Each room has 10 objects that
+// belong there, and every placement is one a person would really make (no cups on the floor, no hats floating on walls).
+
+// ---------- PARK
+build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park',
+  anchors: [
+    S('big-tree','big tree','tree',.10,.60,.17,.46,1),
+    S('small-tree','small tree','tree',.90,.60,.12,.34,1),
+    S('kiosk','kiosk','kiosk',.50,.45,.16,.25,0,0,1),
+    S('bench','bench','bench',.30,.62,.17,.12,1,1),
+    S('bin','bin','bin',.52,.62,.09,.13,1,0,1),
+    S('flower-bed','flower bed','flower-bed',.68,.62,.16,.10,1,0,1),
+    S('swings','swings','swings',.12,.94,.19,.30,2),
+    S('pond','pond','pond',.40,.84,.26,.13,0,0,1),
+    F('picnic-table','picnic table','table',.66,.96,.20,2,1),
+    S('slide','slide','slide',.89,.94,.20,.26,2,1)],
+  objects: [O('ball','ball','ball'),O('dog','dog','dog'),O('cat','cat','cat'),O('kite','kite','kite'),O('bicycle','bike','bicycle'),O('hat','hat','hat'),O('backpack','backpack','backpack'),O('duck','duck','duck'),O('umbrella','umbrella','umbrella'),O('basket','picnic basket','basket')],
+  follow: ['A1|ball|under|big-tree','A1|hat|on|bench','A1|duck|in|pond','A1|dog|next to|bench','A1|cat|behind|small-tree','A1|bicycle|in front of|kiosk','A1|basket|on|picnic-table','A1|backpack|under|picnic-table','A1|umbrella|next to|picnic-table','A1|kite|between|swings,pond',
+    'A1|cat|on|bench','A1|backpack|on|bench','A1|ball|between|bench,bin',
+    'A2|dog|near|pond','A2|kite|above|small-tree','A2|duck|by|pond','A2|cat|near|flower-bed','A2|bicycle|near|kiosk','A2|umbrella|by|bench','A2|hat|outside|kiosk','A2|backpack|at|picnic-table','A2|basket|near|big-tree','A2|ball|opposite|bench,pond',
+    'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|bicycle|against|small-tree','B1|basket|across from|bench,pond','B1|ball|in the middle of|room','B1|duck|in the middle of|pond','B1|backpack|beside|bench','B1|umbrella|against|bench','B1|kite|in the corner of|room',
+    'B2|kite|over|pond','B2|cat|underneath|picnic-table','B2|bicycle|alongside|pond','B2|backpack|adjacent to|swings','B2|dog|facing|kiosk','B2|ball|beyond|pond','B2|duck|within|pond','B2|basket|on either side of|bench,bin','B2|hat|underneath|big-tree','B2|umbrella|adjacent to|bench'],
+  noDescribe: ['A2|backpack|at|picnic-table'],
+  steps: ['B1|ball:on:slide;cat:under:picnic-table'],
+  describe: ['A1|duck|in|pond|next to/behind','A1|ball|under|big-tree','A1|dog|next to|bench','A1|bicycle|in front of|kiosk',
+    'A2|kite|above|small-tree','A2|dog|near|pond','A2|ball|opposite|bench,pond','A2|umbrella|outside|kiosk',
+    'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|duck|in the middle of|pond',
+    'B2|kite|over|pond','B2|ball|beyond|pond','B2|duck|within|pond','B2|dog|facing|kiosk'] });
+
+// ---------- KITCHEN (only food and kitchen things; the fridge, cupboard and bin open in 3D)
+build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the kitchen',
+  anchors: [
+    S('cupboard','cupboard','cupboard',.17,.27,.26,.18,0,1,1),
+    F('window','window','window',.56,.30,.20,0),
+    F('clock','clock','clock',.72,.22,.10,0),
+    S('counter','counter','counter',.16,.62,.22,.20,1,1),
+    F('cooker','cooker','cooker',.37,.62,.20,1,1),
+    S('sink','sink','sink',.55,.62,.18,.20,1,0,1),
+    F('fridge','fridge','fridge',.88,.70,.56,1,1,1),
+    F('table','table','table',.46,.96,.22,2,1),
+    F('chair-l','left chair','chair',.24,.96,.26,2,1),
+    F('chair-r','right chair','chair',.68,.96,.26,2,1),
+    S('bin','bin','bin',.90,.96,.10,.17,2,0,1)],
+  objects: [O('cup','cup','cup'),O('plate','plate','plate'),O('apple','apple','apple'),O('bread','bread','bread'),O('milk','milk','milk'),O('egg','egg','egg'),O('cheese','cheese','cheese'),O('banana','banana','banana'),O('kettle','kettle','kettle'),O('spoon','spoon',null,'🥄')],
+  follow: ['A1|milk|in|fridge','A1|egg|in|fridge','A1|cheese|in|fridge','A1|cup|in|cupboard','A1|plate|on|table','A1|bread|on|counter','A1|kettle|on|cooker','A1|spoon|in|sink','A1|apple|on|table','A1|banana|on|counter',
+    'A1|apple|in|fridge','A1|plate|in|cupboard','A1|cup|on|table','A1|bread|in|cupboard','A1|plate|in|sink','A1|spoon|on|table',
+    'A2|milk|inside|fridge','A2|egg|inside|fridge','A2|cheese|inside|fridge','A2|apple|inside|fridge','A2|plate|inside|cupboard','A2|bread|inside|cupboard','A2|spoon|inside|sink','A2|cup|below|cupboard','A2|banana|below|cupboard','A2|kettle|below|cupboard',
+    'B1|kettle|on top of|cooker','B1|plate|on top of|table','B1|bread|on top of|counter','B1|apple|on top of|table','B1|milk|in the middle of|fridge','B1|egg|in the corner of|fridge','B1|cheese|in the corner of|fridge','B1|cup|in the corner of|cupboard','B1|spoon|in the middle of|sink','B1|banana|on top of|counter',
+    'B2|milk|within|fridge','B2|egg|within|fridge','B2|cheese|at the back of|fridge','B2|apple|within|fridge','B2|plate|within|cupboard','B2|cup|within|cupboard','B2|bread|within|cupboard','B2|spoon|within|sink','B2|kettle|within|cupboard','B2|banana|within|cupboard'],
+  steps: ['A1|milk:in:fridge;bread:on:counter'],
+  describe: ['A1|milk|in|fridge','A1|plate|on|table','A1|kettle|on|cooker','A1|spoon|in|sink',
+    'A2|egg|inside|fridge','A2|bread|inside|cupboard','A2|cup|below|cupboard','A2|cheese|inside|fridge',
+    'B1|kettle|on top of|cooker','B1|milk|in the middle of|fridge','B1|cup|in the corner of|cupboard','B1|apple|on top of|table',
+    'B2|cheese|at the back of|fridge','B2|plate|within|cupboard','B2|spoon|within|sink','B2|egg|within|fridge'] });
+
 // ---------- LIVING ROOM
 build({ p: 'lr', id: 'living-room', title: 'Living room', title_es: 'Sala', room: 'the room',
   anchors: [
     F('window','window','window',.14,.30,.22,0),
     F('picture','picture','picture',.45,.26,.17,0),
-    F('bookshelf','bookshelf','bookshelf',.88,.50,.40,0,1),
+    F('bookshelf','bookshelf','bookshelf',.88,.50,.40,0,1,1),
     F('chest','chest of drawers','chest of drawers',.10,.58,.22,1,1,1),
     F('sofa','sofa','sofa',.46,.74,.25,1,1),
     F('armchair','armchair','chair',.10,.88,.28,1,1,1),
@@ -103,42 +165,19 @@ build({ p: 'lr', id: 'living-room', title: 'Living room', title_es: 'Sala', room
     S('lamp','lamp','lamp',.69,.70,.05,.30,1),
     F('tv','TV','tv',.84,.78,.22,1,1),
     S('plant','plant','plant',.93,.96,.07,.14,2),
-    F('box','box','box',.72,.96,.13,2,1,1)],
-  objects: [O('cat','cat','cat'),O('dog','dog','dog'),O('ball','ball','ball'),O('cup','cup','cup'),O('key','key','key'),O('hat','hat','hat'),O('book','book',null,'📘'),O('teddy','teddy bear',null,'🧸')],
-  follow: ['A1|cat|under|table','A1|ball|on|sofa','A1|key|in|box','A1|dog|next to|armchair','A1|teddy|behind|sofa','A1|hat|in front of|tv','A1|cup|on|table','A1|cat|between|armchair,sofa','A1|dog|in front of|table',
-    'A2|book|near|lamp','A2|teddy|above|sofa','A2|ball|below|picture','A2|cup|inside|box','A2|key|outside|box','A2|cat|by|window',
-    'B1|ball|among|sofa,table,armchair|the furniture','B1|dog|beside|armchair','B1|ball|beneath|picture','B1|book|on top of|bookshelf','B1|teddy|against|sofa','B1|ball|in the middle of|room','B1|hat|in the corner of|room',
-    'B2|ball|over|table','B2|dog|underneath|table','B2|dog|alongside|sofa','B2|cup|adjacent to|tv','B2|dog|facing|tv','B2|key|within|chest','B2|cat|at the back of|room','B2|teddy|on either side of|armchair,sofa'],
-  steps: ['A2|cat:under:table;cat:next to:box','B1|ball:on:sofa;dog:under:table'],
-  describe: ['A1|ball|behind|sofa','A1|cat|under|table','A1|key|in|box','A1|dog|in front of|tv',
-    'A2|teddy|above|sofa','A2|cup|inside|box','A2|hat|near|lamp','A2|book|below|picture',
-    'B1|cat|beside|armchair','B1|ball|beneath|table','B1|book|on top of|bookshelf','B1|hat|in the corner of|room',
-    'B2|ball|over|table','B2|dog|facing|tv','B2|dog|alongside|sofa','B2|cat|at the back of|room'] });
-
-// ---------- KITCHEN
-build({ p: 'k', id: 'kitchen', title: 'Kitchen', title_es: 'Cocina', room: 'the kitchen',
-  anchors: [
-    F('window','window','window',.10,.30,.22,0),
-    S('cupboard','cupboard','cupboard',.40,.22,.30,.18,0,1,1),
-    F('clock','clock','clock',.66,.20,.10,0),
-    F('fridge','fridge','fridge',.88,.70,.56,1,1,1),
-    S('counter','counter','counter',.16,.62,.22,.20,1,1),
-    F('oven','oven','oven',.36,.62,.20,1,1),
-    S('sink','sink','sink',.56,.62,.18,.20,1,0,1),
-    F('table','table','table',.46,.96,.22,2,1),
-    F('chair-l','left chair','chair',.24,.96,.26,2,1),
-    F('chair-r','right chair','chair',.68,.96,.26,2,1),
-    S('bin','bin','bin',.90,.96,.10,.17,2,0,1)],
-  objects: [O('cup','cup','cup'),O('plate','plate','plate'),O('apple','apple','apple'),O('bread','bread','bread'),O('milk','milk','milk'),O('egg','egg','egg'),O('cheese','cheese','cheese'),O('cat','cat','cat')],
-  follow: ['A1|milk|in|fridge','A1|cup|on|table','A1|cat|under|chair-l','A1|apple|on|counter','A1|cat|in front of|fridge','A1|egg|next to|oven','A1|bread|behind|table','A1|cheese|between|sink,fridge','A1|cheese|in|cupboard',
-    'A2|apple|near|fridge','A2|cup|above|oven','A2|plate|below|cupboard','A2|bread|inside|cupboard','A2|egg|outside|fridge','A2|cat|at|table','A2|cat|by|window',
-    'B1|cat|among|chair-l,table,chair-r|the furniture','B1|cat|beside|bin','B1|cat|beneath|sink','B1|cheese|on top of|fridge','B1|cat|against|fridge','B1|cat|in the middle of|room','B1|apple|in the corner of|room',
-    'B2|cup|over|sink','B2|cat|underneath|table','B2|plate|alongside|counter','B2|milk|adjacent to|fridge','B2|cat|facing|fridge','B2|milk|within|fridge','B2|cat|at the back of|room','B2|plate|on either side of|chair-l,chair-r'],
-  steps: ['A2|cat:under:table;cat:next to:chair-r','B1|cup:on:table;apple:in:sink'],
-  describe: ['A1|milk|in|fridge','A1|cat|behind|table','A1|cup|on|table','A1|cat|in front of|fridge',
-    'A2|cup|above|oven','A2|bread|inside|cupboard','A2|egg|outside|fridge','A2|cat|near|window',
-    'B1|cat|beneath|sink','B1|cheese|on top of|fridge','B1|cat|among|chair-l,table,chair-r||the furniture','B1|cat|in the corner of|room',
-    'B2|cup|over|sink','B2|cat|facing|fridge','B2|cat|underneath|table','B2|milk|within|fridge'] });
+    F('box','toy box','box',.72,.96,.13,2,1,1)],
+  objects: [O('cat','cat','cat'),O('dog','dog','dog'),O('ball','ball','ball'),O('cup','cup','cup'),O('key','key','key'),O('book','book',null,'📘'),O('teddy','teddy bear',null,'🧸'),O('glasses','glasses','glasses'),O('phone','phone','phone'),O('hat','hat','hat')],
+  follow: ['A1|cat|under|table','A1|dog|in front of|tv','A1|ball|in|box','A1|cup|on|table','A1|key|in|chest','A1|book|in|bookshelf','A1|teddy|on|sofa','A1|phone|on|table','A1|glasses|on|chest','A1|hat|on|armchair',
+    'A1|cat|on|sofa','A1|dog|next to|armchair','A1|cat|between|armchair,sofa','A1|dog|behind|sofa','A1|teddy|in|armchair','A1|ball|under|table','A1|phone|on|sofa','A1|cup|on|chest',
+    'A2|key|inside|chest','A2|book|inside|bookshelf','A2|ball|inside|box','A2|teddy|inside|box','A2|dog|near|sofa','A2|cat|by|armchair','A2|hat|below|picture','A2|glasses|inside|chest',
+    'B1|book|on top of|bookshelf','B1|cat|beside|armchair','B1|dog|against|sofa','B1|ball|in the middle of|room','B1|teddy|in the corner of|room','B1|cup|on top of|table','B1|glasses|on top of|chest','B1|key|in the corner of|box','B1|ball|beneath|table',
+    'B2|dog|underneath|table','B2|dog|alongside|sofa','B2|dog|facing|tv','B2|key|within|chest','B2|cat|at the back of|room','B2|ball|within|box','B2|book|within|bookshelf','B2|glasses|within|chest','B2|teddy|on either side of|armchair,sofa'],
+  noDescribe: ['A1|cup|on|table','A1|phone|on|table','A1|hat|on|armchair','B1|cup|on top of|table','B1|key|in the corner of|box'],
+  steps: ['A1|cup:on:table;teddy:on:sofa'],
+  describe: ['A1|cat|under|table','A1|ball|in|box','A1|dog|in front of|tv','A1|teddy|on|sofa',
+    'A2|key|inside|chest','A2|book|inside|bookshelf','A2|dog|near|sofa','A2|hat|below|picture',
+    'B1|cat|beside|armchair','B1|book|on top of|bookshelf','B1|ball|in the middle of|room','B1|glasses|on top of|chest',
+    'B2|dog|underneath|table','B2|dog|facing|tv','B2|dog|alongside|sofa','B2|cat|at the back of|room'] });
 
 // ---------- CLASSROOM
 build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 'the classroom',
@@ -154,16 +193,18 @@ build({ p: 'cl', id: 'classroom', title: 'Classroom', title_es: 'Aula', room: 't
     F('ldesk','left desk','desk',.36,.90,.24,2,1),
     F('rdesk','right desk','desk',.56,.90,.24,2,1),
     S('bin','bin','bin',.94,.96,.09,.15,2,0,1)],
-  objects: [O('pencil','pencil','pencil'),O('backpack','backpack','backpack'),O('book','book',null,'📘'),O('ruler','ruler',null,'📏'),O('scissors','scissors','scissors'),O('ball','ball','ball'),O('hat','hat','hat'),O('frog','class frog','frog')],
-  follow: ['A1|pencil|on|ldesk','A1|backpack|under|rdesk','A1|ball|in|bin','A1|book|on|tdesk','A1|hat|next to|door','A1|hat|in front of|whiteboard','A1|ruler|behind|ldesk','A1|scissors|in|cupboard','A1|pencil|between|ldesk,rdesk',
-    'A2|ball|near|door','A2|hat|above|cupboard','A2|book|below|window','A2|pencil|inside|cupboard','A2|backpack|outside|cupboard','A2|backpack|at|door','A2|ball|by|door',
-    'B1|backpack|among|ldesk,rdesk,tdesk|the desks','B1|ruler|beside|tchair','B1|backpack|beneath|tdesk','B1|ball|on top of|cupboard','B1|backpack|against|bookshelf','B1|frog|in the middle of|room','B1|hat|in the corner of|room',
-    'B2|hat|over|ldesk','B2|pencil|underneath|rdesk','B2|ruler|alongside|bookshelf','B2|backpack|adjacent to|door','B2|frog|facing|whiteboard','B2|pencil|within|cupboard','B2|frog|at the back of|room','B2|ball|on either side of|ldesk,rdesk'],
-  steps: ['A2|backpack:under:ldesk;backpack:next to:rdesk','B1|book:on:tdesk;ball:in:bin'],
-  describe: ['A1|pencil|on|ldesk','A1|backpack|under|rdesk','A1|ball|in|bin','A1|ruler|behind|ldesk',
-    'A2|hat|above|cupboard','A2|scissors|inside|cupboard','A2|ball|near|door','A2|backpack|at|door|on/behind',
-    'B1|backpack|beside|bookshelf','B1|ball|on top of|cupboard','B1|backpack|beneath|tdesk','B1|frog|in the middle of|room',
-    'B2|frog|facing|whiteboard','B2|ruler|alongside|bookshelf','B2|pencil|underneath|rdesk','B2|frog|at the back of|room'] });
+  objects: [O('pencil','pencil','pencil'),O('backpack','backpack','backpack'),O('book','book',null,'📘'),O('ruler','ruler',null,'📏'),O('scissors','scissors','scissors'),O('ball','ball','ball'),O('apple','apple','apple'),O('glasses','glasses','glasses'),O('cap','cap','cap'),O('umbrella','umbrella','umbrella')],
+  follow: ['A1|pencil|on|ldesk','A1|ruler|on|rdesk','A1|apple|on|tdesk','A1|glasses|on|tdesk','A1|book|in|bookshelf','A1|backpack|under|rdesk','A1|ball|under|ldesk','A1|scissors|in|cupboard','A1|cap|on|tchair','A1|umbrella|next to|door',
+    'A1|book|on|tdesk','A1|pencil|on|rdesk','A1|backpack|next to|ldesk','A1|ball|in|cupboard','A1|ruler|in|cupboard',
+    'A2|pencil|inside|cupboard','A2|book|below|whiteboard','A2|backpack|outside|cupboard','A2|ball|near|door','A2|umbrella|by|door','A2|scissors|inside|cupboard','A2|cap|below|clock','A2|ruler|inside|cupboard','A2|backpack|at|door',
+    'B1|backpack|against|bookshelf','B1|ball|on top of|cupboard','B1|book|on top of|bookshelf','B1|scissors|in the corner of|cupboard','B1|umbrella|in the corner of|room','B1|apple|on top of|tdesk','B1|glasses|on top of|rdesk','B1|backpack|beneath|tdesk','B1|cap|on top of|cupboard',
+    'B2|backpack|underneath|ldesk','B2|ruler|within|cupboard','B2|umbrella|adjacent to|door','B2|ball|on either side of|ldesk,rdesk','B2|pencil|within|cupboard','B2|book|within|bookshelf','B2|scissors|at the back of|cupboard'],
+  noDescribe: ['B1|book|on top of|bookshelf','B1|scissors|in the corner of|cupboard','B2|scissors|at the back of|cupboard'],
+  steps: ['A1|book:on:tdesk;backpack:under:ldesk'],
+  describe: ['A1|pencil|on|ldesk','A1|backpack|under|rdesk','A1|apple|on|tdesk','A1|umbrella|next to|door',
+    'A2|scissors|inside|cupboard','A2|ball|near|door','A2|book|below|whiteboard','A2|backpack|at|door|on/behind',
+    'B1|backpack|against|bookshelf','B1|ball|on top of|cupboard','B1|backpack|beneath|tdesk','B1|umbrella|in the corner of|room',
+    'B2|ruler|within|cupboard','B2|backpack|underneath|ldesk','B2|umbrella|adjacent to|door','B2|book|within|bookshelf'] });
 
 // ---------- STREET
 build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the street',
@@ -180,40 +221,18 @@ build({ p: 'st', id: 'street', title: 'Street', title_es: 'Calle', room: 'the st
     F('library','library','library',.33,.98,.24,2,0,1),
     F('cafe','café','coffee shop',.55,.98,.24,2,0,1),
     F('school','school','school',.80,.98,.24,2,0,1)],
-  objects: [O('bicycle','bike','bicycle'),O('car','car','car'),O('dog','dog','dog'),O('cat','cat','cat'),O('ball','ball','ball'),O('umbrella','umbrella','umbrella'),O('backpack','backpack','backpack'),O('hat','hat','hat')],
-  follow: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|ball|on|crosswalk','A1|umbrella|under|street-light','A1|cat|behind|bus-stop','A1|car|in front of|supermarket','A1|hat|next to|school','A1|backpack|between|street-light,traffic-light','A1|dog|behind|cafe',
-    'A2|car|near|bus-stop','A2|car|opposite|bank,crosswalk|the road','A2|dog|opposite|bakery,crosswalk|the road','A2|cat|opposite|supermarket,crosswalk|the road','A2|umbrella|outside|school','A2|cat|inside|bakery','A2|dog|at|bus-stop','A2|bicycle|by|traffic-light','A2|hat|outside|bank',
-    'B1|bicycle|beside|school','B1|umbrella|beneath|traffic-light','B1|cat|on top of|bakery','B1|bicycle|against|bank','B1|car|across from|supermarket,crosswalk|the road','B1|ball|in the middle of|room','B1|hat|in the corner of|cafe',
-    'B2|bicycle|over|crosswalk','B2|umbrella|underneath|street-light','B2|bicycle|alongside|post-office','B2|car|adjacent to|bakery','B2|car|facing|school,crosswalk|the road','B2|car|beyond|crosswalk','B2|dog|within|library','B2|hat|at the back of|library','B2|backpack|on either side of|street-light,traffic-light'],
-  steps: ['A2|dog:in front of:bank;dog:near:street-light','B1|cat:on:crosswalk;car:near:bus-stop'],
-  describe: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|cat|behind|bus-stop','A1|ball|on|crosswalk|next to/behind',
-    'A2|car|opposite|bank,crosswalk||the road','A2|dog|at|bus-stop|behind/on','A2|cat|inside|bakery','A2|umbrella|outside|school',
-    'B1|bicycle|beside|school','B1|car|across from|supermarket,crosswalk||the road','B1|bicycle|against|bank','B1|cat|on top of|bakery',
+  objects: [O('car','car','car'),O('bicycle','bike','bicycle'),O('dog','dog','dog'),O('umbrella','umbrella','umbrella'),O('backpack','backpack','backpack'),O('book','book',null,'📘'),O('suitcase','suitcase','suitcase'),O('letter','letter',null,'✉️'),O('bread','bread','bread'),O('coffee','coffee','coffee')],
+  follow: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|car|in front of|supermarket','A1|umbrella|under|street-light','A1|backpack|between|street-light,traffic-light','A1|suitcase|next to|hotel','A1|book|in|library','A1|letter|in|post-office','A1|bread|in|bakery','A1|coffee|in|cafe',
+    'A1|backpack|next to|school','A1|dog|next to|bus-stop',
+    'A2|car|near|bus-stop','A2|car|opposite|bank,crosswalk|the road','A2|dog|at|bus-stop','A2|bicycle|by|traffic-light','A2|umbrella|outside|cafe','A2|letter|inside|post-office','A2|book|inside|library','A2|bread|inside|bakery','A2|coffee|inside|cafe','A2|suitcase|outside|hotel','A2|backpack|outside|school',
+    'B1|bicycle|beside|school','B1|bicycle|against|bank','B1|car|across from|supermarket,crosswalk|the road','B1|dog|beside|bus-stop','B1|suitcase|beside|hotel','B1|coffee|in the corner of|cafe','B1|book|in the middle of|library','B1|letter|in the middle of|post-office','B1|bread|in the corner of|bakery','B1|backpack|against|bus-stop','B1|umbrella|beneath|traffic-light',
+    'B2|car|beyond|crosswalk','B2|car|facing|school,crosswalk|the road','B2|bicycle|alongside|post-office','B2|car|adjacent to|bakery','B2|book|within|library','B2|letter|within|post-office','B2|bread|within|bakery','B2|coffee|at the back of|cafe','B2|suitcase|at the back of|hotel','B2|backpack|on either side of|street-light,traffic-light','B2|umbrella|underneath|street-light','B2|dog|adjacent to|bus-stop'],
+  noDescribe: ['B1|coffee|in the corner of|cafe','B1|bread|in the corner of|bakery'],
+  steps: ['A2|dog:at:bus-stop;car:near:bus-stop'],
+  describe: ['A1|dog|in front of|bank','A1|bicycle|next to|bakery','A1|suitcase|next to|hotel','A1|coffee|in|cafe',
+    'A2|car|opposite|bank,crosswalk||the road','A2|dog|at|bus-stop|behind/on','A2|letter|inside|post-office','A2|umbrella|outside|school',
+    'B1|bicycle|beside|school','B1|car|across from|supermarket,crosswalk||the road','B1|bicycle|against|bank','B1|book|in the middle of|library',
     'B2|car|beyond|crosswalk','B2|car|facing|school,crosswalk||the road','B2|bicycle|alongside|post-office','B2|car|adjacent to|bakery'] });
-
-// ---------- PARK
-build({ p: 'pk', id: 'park', title: 'Park', title_es: 'Parque', room: 'the park',
-  anchors: [
-    S('big-tree','big tree','tree',.10,.60,.17,.46,1),
-    S('small-tree','small tree','tree',.90,.60,.12,.34,1),
-    S('kiosk','kiosk','kiosk',.50,.45,.16,.25,0,0,1),
-    S('bench','bench','bench',.30,.62,.17,.12,1,1),
-    S('bin','bin','bin',.52,.62,.09,.13,1,0,1),
-    S('flower-bed','flower bed','flower-bed',.68,.62,.16,.10,1,0,1),
-    S('swings','swings','swings',.12,.94,.19,.30,2),
-    S('pond','pond','pond',.40,.84,.26,.13,0,0,1),
-    F('picnic-table','picnic table','table',.66,.96,.20,2,1),
-    S('slide','slide','slide',.89,.94,.20,.26,2,1)],
-  objects: [O('ball','ball','ball'),O('dog','dog','dog'),O('cat','cat','cat'),O('kite','kite','kite'),O('bicycle','bike','bicycle'),O('hat','hat','hat'),O('backpack','backpack','backpack'),O('duck','duck','duck'),O('umbrella','umbrella','umbrella')],
-  follow: ['A1|ball|under|big-tree','A1|hat|on|bench','A1|duck|in|pond','A1|dog|next to|bench','A1|cat|behind|small-tree','A1|bicycle|in front of|kiosk','A1|backpack|on|picnic-table','A1|kite|between|big-tree,kiosk','A1|dog|under|picnic-table',
-    'A2|dog|near|pond','A2|kite|above|small-tree','A2|umbrella|below|kiosk','A2|ball|inside|bin','A2|hat|outside|flower-bed','A2|dog|by|pond','A2|cat|at|swings','A2|ball|opposite|bench,pond',
-    'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|bicycle|against|small-tree','B1|dog|across from|bench,pond','B1|ball|in the middle of|room','B1|hat|in the corner of|room',
-    'B2|kite|over|pond','B2|cat|underneath|picnic-table','B2|bicycle|alongside|pond','B2|dog|adjacent to|swings','B2|dog|facing|kiosk','B2|ball|beyond|pond','B2|umbrella|within|flower-bed','B2|kite|at the back of|room','B2|dog|on either side of|bench,bin'],
-  steps: ['A2|dog:under:big-tree;dog:next to:bench','B1|ball:on:slide;cat:under:picnic-table'],
-  describe: ['A1|duck|in|pond|next to/behind','A1|ball|under|big-tree','A1|dog|next to|bench','A1|bicycle|in front of|kiosk',
-    'A2|kite|above|small-tree','A2|ball|inside|bin','A2|dog|near|pond','A2|ball|opposite|bench,pond',
-    'B1|dog|beside|pond','B1|cat|beneath|big-tree','B1|hat|on top of|slide','B1|dog|in the middle of|room',
-    'B2|kite|over|pond','B2|ball|beyond|pond','B2|umbrella|within|flower-bed','B2|dog|facing|kiosk'] });
 
 const tips_es = {
   'in front of vs opposite': '"In front of" es delante de la parte delantera de algo (puede haber espacio). "Opposite" o "across from" es al otro lado de algo que queda en medio, como una calle o una mesa: The bank is opposite the hotel. Ojo: «enfrente de» suele ser opposite; «delante de» es in front of.',

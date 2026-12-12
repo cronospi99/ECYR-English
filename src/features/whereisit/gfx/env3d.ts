@@ -6,6 +6,7 @@ import type { Builder, Mat } from './mesh';
 import { P } from './mesh';
 import { hitY, type World } from './layout';
 import { rng } from './anchors3d';
+import { isMobile } from './support';
 
 export interface Look {
   sun: { dir: [number, number, number]; color: number; intensity: number };
@@ -89,6 +90,38 @@ function street(b: Builder, w: World): Look {
   };
 }
 
+/**
+ * Grass tufts and a few wild flowers over the visible lawn (fewer on phones). They stay off the path and out of every
+ * anchor's footprint, and are short enough never to hide an object the pupil places on the grass.
+ */
+function meadow(b: Builder, w: World, path: [number, number][]) {
+  const r = rng('meadow');
+  const n = isMobile() ? 160 : 650;
+  const greens = [0x5aa83f, 0x6bb84a, 0x4e9a38, 0x7cc455];
+  const petals = [0xffffff, 0xffd23f, 0xff9ec4, 0xb59cff];
+  const nearPath = (x: number, z: number) => path.some(([px, pz]) => Math.hypot(px - x, pz - z) < 0.95);
+  const inFoot = (x: number, z: number) => w.frames.some((f) => x > f.x0 - 0.25 && x < f.x1 + 0.25 && z < Math.max(f.zf, f.zb) + 0.25 && z > Math.min(f.zf, f.zb) - 0.25);
+  let placed = 0;
+  for (let i = 0; i < n * 3 && placed < n; i++) {
+    const p = hitY(w.cam, -0.08 + r() * 1.16, 0.58 + r() * 0.46, 0);
+    if (!p) continue;
+    const [x, , z] = p;
+    if (z > w.nearZ + 1 || nearPath(x, z) || inFoot(x, z)) continue;
+    placed++;
+    const h = 0.07 + r() * 0.09, col = { c: greens[Math.floor(r() * greens.length)] as number, r: 0.9 };
+    for (let k = 0; k < 3; k++) {
+      const a = r() * Math.PI * 2, t = 0.15 + r() * 0.35;
+      b.cylB(0, 0.012, h * (0.7 + r() * 0.5), { x: x + Math.cos(a) * 0.03, z: z + Math.sin(a) * 0.03, rx: Math.sin(a) * t, rz: -Math.cos(a) * t }, col, 3);
+    }
+    if (r() < 0.14) {
+      const fh = h * 1.3;
+      b.cylB(0.004, 0.004, fh, { x, z }, { c: 0x4e8a32, r: 0.9 }, 3);
+      b.sphere(0.022, { x, y: fh, z, sy: 0.55 }, { c: petals[Math.floor(r() * petals.length)] as number, r: 0.7 }, 6, 4);
+      b.sphere(0.009, { x, y: fh + 0.008, z }, { c: 0xffb000, r: 0.6 }, 4, 3);
+    }
+  }
+}
+
 function park(b: Builder, w: World): Look {
   const far = -120, near = 5;
   b.quad(260, near - far, { y: 0, z: (far + near) / 2 }, { c: 0x79c25a, r: 0.95, p: P.grass });
@@ -112,6 +145,7 @@ function park(b: Builder, w: World): Look {
     const len = Math.hypot(a[0] - bx, a[2] - bz);
     b.quad(1.3, len, { x: (a[0] + bx) / 2, y: 0.005, z: (a[2] + bz) / 2, ry: Math.atan2(a[0] - bx, a[2] - bz) }, path);
   }
+  meadow(b, w, pts);
   // hills and a line of trees on the horizon
   const r = rng('hills');
   for (let i = -6; i <= 6; i++) b.sphere(22 + r() * 10, { x: i * 22 + r() * 8, y: -10, z: far + 18 + r() * 10, sy: 0.55 }, { c: [0x6cae52, 0x5fa148, 0x7bbb5e][(i + 6) % 3] as number, r: 0.95, p: P.grass }, 20, 10);

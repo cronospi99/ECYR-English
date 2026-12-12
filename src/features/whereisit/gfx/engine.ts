@@ -32,6 +32,9 @@ interface Obj {
   pulse: boolean; selected: boolean; phase: number; key: string; visible: boolean;
 }
 interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
+/** A container's doors (fridge, cupboard): one mesh per door, turned on its hinge by `cur` (0 shut … 1 open). */
+interface Doors { parts: { mesh: T.Mesh; axis: 'x' | 'y'; angle: number }[]; cur: number }
+const ease = (t: number) => t * t * (3 - 2 * t);
 
 const KILL_MS = 4000;
 let created = 0, disposed = 0;
@@ -76,6 +79,9 @@ export class Engine {
   private root = new T.Group();
   private statics: T.Mesh[] = [];
   private fronts = new Map<string, Front>();
+  private doors = new Map<string, Doors>();
+  /** containers the player opened by tapping them */
+  private opened = new Set<string>();
   private objs = new Map<string, Obj>();
   private world: World | null = null;
   private sceneKey = '';
@@ -103,8 +109,8 @@ export class Engine {
     r.shadowMap.enabled = !this.lite;
     r.shadowMap.type = T.PCFShadowMap;
     this.mats = {
-      stat: uberMaterial({ scale: 1 }),
-      obj: uberMaterial({ scale: 6 }),
+      stat: uberMaterial({ scale: 1, bump: this.lite ? 0 : 1 }),
+      obj: uberMaterial({ scale: 6, bump: this.lite ? 0 : 0.6 }),
       glow: glowMaterial(),
       glass: glassMaterial(),
       blob: blobMaterial(this.lite ? 0.55 : 0.4),
@@ -220,6 +226,19 @@ export class Engine {
     for (const k of b.keys()) {
       const g = b.geometry(k);
       if (!g) continue;
+      if (k.startsWith('door:')) {
+        const meta = b.doors.get(k.slice(5));
+        if (!meta) { g.dispose(); continue; }
+        g.translate(-meta.pivot[0], -meta.pivot[1], -meta.pivot[2]);
+        const m = new T.Mesh(g, this.mats.stat);
+        m.position.set(...meta.pivot);
+        m.castShadow = !this.lite; m.receiveShadow = !this.lite;
+        const d = this.doors.get(meta.anchor) ?? { parts: [], cur: 0 };
+        d.parts.push({ mesh: m, axis: meta.axis, angle: meta.angle });
+        this.doors.set(meta.anchor, d);
+        this.root.add(m);
+        continue;
+      }
       if (k.startsWith('front:')) {
         const u = uniform(1);
         const m = new T.Mesh(g, uberMaterial({ scale: 1, opacity: u }));
@@ -295,6 +314,9 @@ export class Engine {
     this.statics = [];
     for (const f of this.fronts.values()) { f.mesh.geometry.dispose(); (f.mesh.material as T.Material).dispose(); this.root.remove(f.mesh); }
     this.fronts.clear();
+    for (const d of this.doors.values()) for (const p of d.parts) { p.mesh.geometry.dispose(); this.root.remove(p.mesh); }
+    this.doors.clear();
+    this.opened.clear();
     this.world = null;
     this.sceneKey = '';
   }
@@ -421,10 +443,12 @@ export class Engine {
     let moving = false;
     let haloOn: Obj | null = null;
     const inside = new Set<string>();
+    const hover = new Set<string>();
     for (const o of this.objs.values()) {
       if (step(o.body, dt, this.reduced)) moving = true;
       const b = o.body, tg = b.target, s = tg.s;
       if (tg.support === 'in' && tg.anchor && b.mode !== 'held') inside.add(tg.anchor);
+      if (tg.support === 'in' && tg.anchor && b.mode === 'held' && o.visible) hover.add(tg.anchor);
       let y = b.p[1];
       const floating = tg.support === 'air' || tg.support === 'water';
       if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; }
@@ -462,6 +486,14 @@ export class Engine {
       else f.cur = want;
       f.u.value = f.cur;
     }
+    // doors open while something is (or is about to go) inside, or after a tap; they close again when it leaves
+    for (const [id, d] of this.doors) {
+      const want = inside.has(id) || hover.has(id) || this.opened.has(id) ? 1 : 0;
+      if (Math.abs(d.cur - want) > 0.002) { d.cur = this.reduced ? want : d.cur + Math.sign(want - d.cur) * Math.min(Math.abs(want - d.cur), dt * 2.6); moving = true; }
+      else d.cur = want;
+      const k = ease(d.cur);
+      for (const p of d.parts) { if (p.axis === 'y') p.mesh.rotation.y = p.angle * k; else p.mesh.rotation.x = p.angle * k; }
+    }
     const t0 = performance.now();
     this.renderer.info.reset();
     this.renderer.render(this.scene, this.camera);
@@ -478,8 +510,18 @@ export class Engine {
     return !this.compiling && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
       const b = o.body, t = b.target;
       return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01) || (b.mode === 'fall' && o.pulse && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01 && Math.abs(b.v[1]) < t.s * 0.05);
-    }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2);
+    }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2) && [...this.doors.values()].every((d) => d.cur === 0 || d.cur === 1);
   }
+
+  /** Opens / shuts a container's doors on a tap. False when that anchor has no doors. */
+  toggleDoor(anchor: string): boolean {
+    if (!this.doors.has(anchor)) return false;
+    if (this.opened.has(anchor)) this.opened.delete(anchor); else this.opened.add(anchor);
+    this.invalidate();
+    return true;
+  }
+  /** Debug / test: how open each container's doors are (0 … 1). */
+  doorState(): Record<string, number> { return Object.fromEntries([...this.doors].map(([k, d]) => [k, +d.cur.toFixed(2)])); }
 
   /** Debug / test snapshot of the objects (screen box of each rest pose). */
   objects() {
@@ -622,6 +664,6 @@ export function engineStats() {
     alive: !!eng, users, created, disposed, renderers: created - disposed, backend: eng?.backend ?? null, lite: eng?.lite ?? null,
     geometries: r?.info.memory.geometries ?? 0, textures: r?.info.memory.textures ?? 0,
     drawCalls: eng?.stats.drawCalls ?? 0, triangles: eng?.stats.triangles ?? 0, frames: eng?.stats.frames ?? 0, ms: eng?.stats.ms ?? 0,
-    idle: eng ? eng.idle : true, objects: eng?.objects() ?? [],
+    idle: eng ? eng.idle : true, objects: eng?.objects() ?? [], doors: eng?.doorState() ?? {},
   };
 }

@@ -17,6 +17,7 @@ const plastic = (c: number, r = 0.4): Mat => ({ c, r });
 const glow = (c: number): Mat => ({ c, b: 'glow' });
 const glass = (c = 0xcfe8ff): Mat => ({ c, b: 'glass' });
 const front = (m: Mat): Mat => ({ ...m, b: 'front' });
+const hinged = (m: Mat): Mat => ({ ...m, b: 'door' });
 const leaves = (c: number): Mat => ({ c, r: 0.85, p: P.leaves });
 const WHITE = 0xf4f1ea, DARK = 0x2a2d33, BLACK = 0x18191c;
 
@@ -261,17 +262,18 @@ function cupboard({ b, W, H, D, f, r }: Ctx) {
     }
   });
   if (!wallHung) for (const x of [-1, 1]) b.cylB(0.02, 0.02, 0.06, { x: x * (W / 2 - 0.05), y: -0.06, z: -0.05 }, metal(0x555555), 6);
-  b.frontKey = f.id;
+  // two doors on hinges at the outer edges: they swing open when something goes in (or on a tap)
   const dw = W / 2 - 0.006;
   for (const s of [-1, 1]) {
     const cx = (s * W) / 4;
-    const fr = front(wood(0xe2c79e, 0.45));
-    b.box(dw, 0.05, 0.022, { x: cx, y: H - 0.03, z: -0.011 }, fr);
-    b.box(dw, 0.05, 0.022, { x: cx, y: 0.03, z: -0.011 }, fr);
-    b.box(0.05, H, 0.022, { x: cx - dw / 2 + 0.025, y: H / 2, z: -0.011 }, fr);
-    b.box(0.05, H, 0.022, { x: cx + dw / 2 - 0.025, y: H / 2, z: -0.011 }, fr);
-    b.box(dw - 0.1, H - 0.1, 0.006, { x: cx, y: H / 2, z: -0.011 }, front({ c: 0xd6ecf5, r: 0.08 }));
-    b.box(0.015, Math.min(0.12, H * 0.25), 0.02, { x: cx - s * (dw / 2 - 0.05), y: wallHung ? H * 0.2 : H * 0.55, z: 0.012 }, front(metal(0x8d8d8d)));
+    b.door(f.id, [s * (W / 2 - 0.003), 0, 0], 'y', s * 1.75);
+    const fr = hinged(wood(0xe2c79e, 0.45));
+    b.box(dw, 0.05, 0.022, { x: cx, y: H - 0.03, z: -0.011 }, fr, 0.004);
+    b.box(dw, 0.05, 0.022, { x: cx, y: 0.03, z: -0.011 }, fr, 0.004);
+    b.box(0.05, H, 0.022, { x: cx - dw / 2 + 0.025, y: H / 2, z: -0.011 }, fr, 0.004);
+    b.box(0.05, H, 0.022, { x: cx + dw / 2 - 0.025, y: H / 2, z: -0.011 }, fr, 0.004);
+    b.box(dw - 0.1, H - 0.1, 0.006, { x: cx, y: H / 2, z: -0.011 }, hinged({ c: 0xd6ecf5, r: 0.08, m: 0.1 }));
+    b.box(0.015, Math.min(0.12, H * 0.25), 0.02, { x: cx - s * (dw / 2 - 0.05), y: wallHung ? H * 0.2 : H * 0.55, z: 0.012 }, hinged(metal(0x8d8d8d)), 0.004);
   }
 }
 
@@ -287,13 +289,26 @@ function fridge({ b, W, H, D, f }: Ctx) {
   for (const y of sh.slice(1)) b.boxB(W - 2 * t, 0.012, D - t, { y: y - 0.012, z: -D / 2 }, glass(0xe0f2ff));
   b.boxB(W - 2 * t, 0.02, D - t, { y: H * 0.7, z: -D / 2 }, shell);
   for (const x of [-1, 1]) b.boxB(0.05, 0.04, 0.05, { x: x * (W / 2 - 0.06), z: -0.06 }, paint(DARK));
-  b.frontKey = f.id;
-  const fz = 0.02;
-  b.box(W, H * 0.29, 0.05, { y: H * 0.85, z: fz - 0.025 }, front(shell), 0.02);
-  b.box(W, H * 0.66, 0.05, { y: H * 0.37, z: fz - 0.025 }, front(shell), 0.02);
-  for (const [y, h] of [[0.8, 0.12], [0.55, 0.22]]) b.box(0.03, H * (h as number), 0.04, { x: -W / 2 + 0.08, y: H * (y as number), z: fz + 0.025 }, front(metal(0xb9c0c7, 0.25)), 0.01);
+  // freezer and main door, hinged on the right: they swing towards you when something goes in (or on a tap)
+  const fz = 0.02, liner = { c: 0xf7f9fb, r: 0.3 };
+  const doorBins = (y0: number, h: number) => {
+    b.box(W - 0.1, h - 0.06, 0.012, { y: y0 + h / 2, z: fz - 0.056 }, hinged(liner));
+    for (let k = 1; k <= Math.max(1, Math.floor(h / 0.38)); k++) {
+      const y = y0 + (h * k) / (Math.floor(h / 0.38) + 1);
+      b.boxB(W - 0.14, 0.012, 0.09, { y: y - 0.05, z: fz - 0.1 }, hinged(liner));
+      b.box(W - 0.14, 0.07, 0.01, { y: y - 0.015, z: fz - 0.145 }, hinged({ c: 0xdff1ff, r: 0.1 }));
+    }
+  };
+  b.door(f.id, [W / 2, 0, fz], 'y', 1.85);
+  b.box(W, H * 0.29, 0.05, { y: H * 0.85, z: fz - 0.025 }, hinged(shell), 0.02);
+  b.box(0.03, H * 0.12, 0.04, { x: -W / 2 + 0.08, y: H * 0.8, z: fz + 0.025 }, hinged(metal(0xb9c0c7, 0.25)), 0.01);
+  doorBins(H * 0.71, H * 0.28);
+  b.door(f.id, [W / 2, 0, fz], 'y', 1.85);
+  b.box(W, H * 0.66, 0.05, { y: H * 0.37, z: fz - 0.025 }, hinged(shell), 0.02);
+  b.box(0.03, H * 0.22, 0.04, { x: -W / 2 + 0.08, y: H * 0.55, z: fz + 0.025 }, hinged(metal(0xb9c0c7, 0.25)), 0.01);
+  doorBins(H * 0.05, H * 0.64);
   const mags = [0xff6b6b, 0xffd23f, 0x2fd27a, 0x2f7df0];
-  mags.forEach((c, i) => b.cyl(0.035, 0.035, 0.01, { x: W * (0.05 + (i % 2) * 0.2), y: H * (0.6 - Math.floor(i / 2) * 0.09), z: fz + 0.005, rx: Math.PI / 2 }, front(plastic(c)), 12));
+  mags.forEach((c, i) => b.cyl(0.035, 0.035, 0.01, { x: W * (0.05 + (i % 2) * 0.2), y: H * (0.6 - Math.floor(i / 2) * 0.09), z: fz + 0.005, rx: Math.PI / 2 }, hinged(plastic(c)), 12));
 }
 
 function counter({ b, W, H, D }: Ctx, kindOf: 'counter' | 'oven' | 'sink', f: Frame) {
@@ -535,14 +550,26 @@ function crosswalk({ b, W, D }: Ctx) {
 // --------------------------------------------------------------------------------------------- park
 function tree({ b, W, H, D, r }: Ctx) {
   const tr = Math.min(W, D) * 0.09, th = H * 0.45;
-  const bark = { c: 0x7a5233, r: 0.9, p: P.wood };
+  const bark = { c: 0x7a5233, r: 0.92, p: P.wood };
   b.cylB(tr * 0.7, tr * 1.1, th * 1.1, { z: -D / 2 }, bark, 12);
+  b.cylB(tr * 1.05, tr * 1.7, th * 0.12, { z: -D / 2 }, bark, 12);
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2 + 0.4;
+    b.rod([0, th * 0.06, -D / 2], [Math.cos(a) * tr * 2.4, 0, -D / 2 + Math.sin(a) * tr * 2.4], tr * 0.28, bark, 6);
+  }
   b.rod([0, th * 0.8, -D / 2], [-W * 0.2, th * 1.15, -D / 2 + 0.1], tr * 0.35, bark);
   b.rod([0, th * 0.9, -D / 2], [W * 0.22, th * 1.2, -D / 2 - 0.1], tr * 0.3, bark);
-  const cols = [0x3f8f3c, 0x4fa64a, 0x5bb453, 0x367f34];
+  b.rod([0, th * 1.0, -D / 2], [W * 0.05, th * 1.35, -D / 2 + 0.15], tr * 0.25, bark);
+  // canopy: dark core clusters, then lighter sunlit ones on top and to the sun side, for depth
   const cr = (H - th) * 0.42;
-  const pts: [number, number, number, number][] = [[0, th + cr * 1.05, 0, 1], [-W * 0.22, th + cr * 0.75, 0.1, 0.75], [W * 0.22, th + cr * 0.8, -0.05, 0.78], [0, th + cr * 1.55, -0.1, 0.72], [-W * 0.1, th + cr * 0.6, D * 0.2, 0.7], [W * 0.1, th + cr * 0.95, -D * 0.25, 0.8]];
-  pts.forEach(([x, y, z, s], i) => b.blob(cr * s, { x, y, z: -D / 2 + z, sx: (W / 2 / cr) * 0.85, sz: 0.9, ry: r() * 3 }, leaves(cols[i % 4] as number), 2));
+  const core: [number, number, number, number][] = [[0, th + cr * 1.0, -0.1, 1.02], [-W * 0.18, th + cr * 0.8, -0.15, 0.8], [W * 0.18, th + cr * 0.85, -0.2, 0.8]];
+  core.forEach(([x, y, z, s]) => b.blob(cr * s, { x, y, z: -D / 2 + z, sx: (W / 2 / cr) * 0.8, sz: 0.85, ry: r() * 3 }, leaves(0x2f7330), 2));
+  const cols = [0x3f8f3c, 0x4fa64a, 0x5bb453, 0x469c40, 0x66bf5a];
+  const pts: [number, number, number, number][] = [
+    [0, th + cr * 1.05, 0.05, 0.95], [-W * 0.22, th + cr * 0.75, 0.12, 0.72], [W * 0.22, th + cr * 0.8, 0, 0.75], [0, th + cr * 1.55, -0.05, 0.7],
+    [-W * 0.1, th + cr * 0.6, D * 0.22, 0.66], [W * 0.1, th + cr * 0.95, -D * 0.25, 0.78], [-W * 0.14, th + cr * 1.35, 0.1, 0.55], [W * 0.15, th + cr * 1.3, 0.15, 0.55],
+  ];
+  pts.forEach(([x, y, z, s], i) => b.blob(cr * s, { x, y, z: -D / 2 + z, sx: (W / 2 / cr) * 0.82, sz: 0.9, ry: r() * 3 }, leaves(cols[i % cols.length] as number), 2));
 }
 
 function kiosk({ b, W, H, D, f }: Ctx) {
@@ -620,6 +647,7 @@ function swings({ b, W, H, D }: Ctx) {
 
 function pond({ b, W, D, r }: Ctx) {
   const rx = W / 2, rz = D / 2;
+  b.cyl(1, 1, 0.01, { y: -0.002, z: -rz, sx: rx * 1.08, sz: rz * 1.1 }, { c: 0x5b4a33, r: 0.75, p: P.soil }, 40);
   b.cyl(1, 1, 0.04, { y: 0.0, z: -rz, sx: rx * 0.98, sz: rz * 0.98 }, { c: 0x3c8fd0, r: 0.08, p: P.water }, 40);
   const n = 22;
   for (let i = 0; i < n; i++) {
@@ -631,7 +659,11 @@ function pond({ b, W, D, r }: Ctx) {
     b.cyl((s as number), (s as number), 0.01, { x: (x as number) * rx, y: 0.03, z: -rz + (z as number) * rz }, leaves(0x3f9d4a), 14);
   }
   b.sphere(0.06, { x: 0.45 * rx, y: 0.07, z: -rz - 0.1 * rz, sy: 0.6 }, { c: 0xff9ec4, r: 0.6 }, 10, 6);
-  for (let i = 0; i < 6; i++) b.cylB(0.012, 0.012, 0.5 + r() * 0.3, { x: -rx * 0.85 + i * 0.07, z: -rz * 0.5 - i * 0.05, rz: (r() - 0.5) * 0.2 }, { c: 0x6d8f3a, r: 0.8 }, 4);
+  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
+    const h = 0.5 + r() * 0.3, x = side * (rx * 0.85 - i * 0.07), z = -rz * (side < 0 ? 0.5 : 1.45) - i * 0.05;
+    b.cylB(0.006, 0.014, h, { x, z, rz: (r() - 0.5) * 0.25 }, { c: 0x6d8f3a, r: 0.8 }, 4);
+    if (i % 2 === 0) b.cylB(0.022, 0.022, 0.12, { x, y: h * 0.72, z }, { c: 0x6b4a2f, r: 0.85, p: P.fur }, 6);
+  }
 }
 
 function picnic({ b, W, H, D }: Ctx) {
