@@ -58,6 +58,22 @@ export const MODULES: ModuleEntry[] = [
     emoji: '📍',
   },
   {
+    slug: 'border-hop',
+    title: 'Border Hop',
+    subtitle: 'Live class game · Countries, Can/Should/Must, weather, food and intensifiers on a 3D planet',
+    description:
+      'Project it on the big screen. A wheel picks a student, who says the next country to connect two places on a 3D planet, border by border. Best-route countries turn green, longer ways yellow and unconnected ones gray. Every country brings a fun fact and a quick challenge with can, should and must, weather and food words, or intensifiers like really and too. Points for each student and a podium at the end.',
+    kind: 'game',
+    src: '/border-hop',
+    levels: ['A1', 'A2', 'B1'],
+    skills: ['grammar', 'vocabulary', 'speaking'],
+    topics: ['Countries', 'Geography', 'Modals', 'Weather', 'Food'],
+    mode: 'class',
+    minutes: 20,
+    accent: 'var(--teal)',
+    emoji: '🌍',
+  },
+  {
     slug: 'find-them',
     title: 'Find Them!',
     subtitle: 'Describe people · Find them in the crowd',

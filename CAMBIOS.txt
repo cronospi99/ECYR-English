@@ -2226,3 +2226,21 @@ Contenido C2 ×3
 - Física: al soltar un objeto cae, rebota un poco y se asienta sobre la superficie o dentro del mueble; al arrastrarlo se inclina con inercia; la corrección viaja en arco. Lo que está "in" se ve a través del frente translúcido del mueble y lo que está "behind" como silueta. El acierto o fallo es exactamente el mismo que antes. Con "reducir movimiento" no hay rebotes.
 - Se mantienen arrastre, doble toque, bandeja (ahora con miniaturas 3D), modo Describe y modo por equipos. Versión ligera en el móvil. El 3D se carga solo al entrar al juego.
 - Probado: typecheck, build, test de preposiciones (1290 ok) y test 3D nuevo en navegador (391 ok, 0 errores de consola, sin fugas de memoria, 14–28 draw calls por escena).
+
+== Nuevo juego: Border Hop (países en inglés sobre un planeta 3D) ==
+- Juego nuevo en /games/border-hop (tarjeta 🌍 en Juegos). Aparecen dos países al azar en el planeta 3D de Earth Modals Explorer y el estudiante escribe países en inglés para unirlos de frontera en frontera.
+- Colores: verde si el país está en una ruta óptima, amarillo si conecta pero por un camino más largo, gris si todavía no toca la ruta. Un país gris se vuelve verde o amarillo en cuanto otro país lo conecta. Se dibujan arcos entre los países unidos y el planeta gira hacia cada país nuevo.
+- 166 países y territorios con 3 datos curiosos en inglés (A2–B1) cada uno; al nombrar un país aparece uno al azar la mitad de las veces, con botón para escucharlo.
+- Conexiones: fronteras terrestres del mapa más enlaces por mar para islas grandes (Cuba, Jamaica, Haití y República Dominicana, Puerto Rico, Japón, Taiwán, Filipinas, Indonesia, Sri Lanka, Madagascar, Australia, Nueva Zelanda, Islandia, Chipre, Reino Unido). Para cambiar de continente solo sirven territorios al otro lado: Francia (Guayana Francesa), España (Ceuta y Melilla), Egipto (Sinaí), Dinamarca (Groenlandia), Estados Unidos (Puerto Rico). Las islas muy pequeñas y los microestados no entran.
+- Tres niveles (1–2, 3–4 y 5–7 países en medio), intentos limitados, pistas con el nombre en español, aviso si se escribe en español, corrección de errores de ortografía pequeños, puntos y XP en el progreso.
+- La forma de responder quedó separada para poder agregar después una capa de gramática.
+- Probado: typecheck, build y test nuevo de Border Hop (1400 ok: datos, conexiones, colores, rutas al azar por nivel y respuestas).
+
+== Border Hop: juego para la clase en vivo, con inglés, ruleta y estilo Bingo ==
+- Ahora es un juego de pantalla completa en /border-hop (la dirección vieja /games/border-hop redirige). Pensado para proyectar: el profe escribe los países que dicen los estudiantes.
+- Ruleta de estudiantes: el profe elige "Mis estudiantes" (su lista de clase) o escribe los nombres. La ruleta gira con sonido de tic, confeti y el nombre en grande, y pregunta "Which country is next?". Opción para no repetir hasta que todos pasen. Los nombres se guardan solo en ese equipo.
+- Capa de inglés: cada país tiene clima y plato típico. Después de cada país sale una tarjeta con el nombre, si quedó verde, amarillo o gris, un dato curioso con botón para escucharlo, el clima, la comida y un reto. Hay 10 tipos de reto: completar con can / should / must, too / very / really, tipo de comida y clima (3 opciones grandes que el profe toca) y retos para decir en voz alta (dar un consejo con should o must, describir el clima con un intensifier, decir qué se puede hacer con can) con ejemplo y ✓ / ✗. Siempre muestra la frase completa y una explicación corta en español.
+- El profe elige qué temas salen (Can · Should · Must, Weather, Food, Intensifiers). Las opciones falsas se eligen de familias distintas para que no haya dos respuestas posibles.
+- Puntos por estudiante: +3 verde, +1 amarillo, +2 reto correcto. Tabla de puntos en vivo y podio al final. Los puntos se mantienen entre rutas hasta volver al menú.
+- Estilo de los eventos (Bingo): marco de película, grano, tipografía Chango y Fredoka, botones de tinta, música y sonidos de los eventos, y una mascota nueva propia, Hoppy (un planeta con sombrero y maleta). El planeta 3D sigue moderno.
+- Probado: typecheck, build y test de Border Hop (24129 ok: además de lo anterior, clima y comida de los 166 países y todos los retos bien formados).

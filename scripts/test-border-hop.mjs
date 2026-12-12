@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+/** Pruebas de Border Hop (mapa de conexiones, reglas, respuestas, datos curiosos, retos de inglés): npm run test:borderhop */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createJiti } from 'jiti';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
+const { buildWorld } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
+const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
+const { COUNTRIES } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countries.ts'));
+const LG = await jiti.import(path.join(ROOT, 'src/features/borderhop/language.ts'));
+
+const topo = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/vendor/countries-110m.json'), 'utf8'));
+const world = buildWorld(topo);
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
+const code = (name) => COUNTRIES.find((c) => c.name === name)?.code;
+const nb = (a) => [...world.adj.get(code(a))].map((c) => world.countries.get(c).name).sort();
+const linked = (a, b) => world.adj.get(code(a)).has(code(b));
+
+// --- data
+ok(COUNTRIES.length === 166, `166 countries (got ${COUNTRIES.length})`);
+ok(new Set(COUNTRIES.map((c) => c.code)).size === COUNTRIES.length, 'unique codes');
+for (const c of COUNTRIES) {
+  ok(c.facts.length === 3 && c.facts.every((f) => f.length > 20 && f.length < 200), `3 facts for ${c.name}`);
+  ok(world.anchor.has(c.code), `marker for ${c.name}`);
+}
+const names = new Map();
+for (const c of COUNTRIES) for (const n of [c.name, ...c.aliases]) {
+  const k = G.normalize(n);
+  ok(!names.has(k) || names.get(k) === c.code, `name "${n}" used twice`);
+  names.set(k, c.code);
+}
+
+// --- graph: symmetric, everything reachable from everything
+for (const [a, s] of world.adj) for (const b of s) ok(world.adj.get(b).has(a), `symmetric ${a}-${b}`);
+const reach = G.bfs(world.adj, code('Colombia'));
+const lone = COUNTRIES.filter((c) => !reach.has(c.code)).map((c) => c.name);
+ok(lone.length === 0, `all countries reachable (missing: ${lone.join(', ')})`);
+
+// land borders and Esteban's rules
+ok(nb('Colombia').join() === 'Brazil,Ecuador,Panama,Peru,Venezuela', `Colombia neighbors: ${nb('Colombia')}`);
+ok(linked('France', 'Brazil') && linked('France', 'Suriname'), 'France reaches South America through French Guiana');
+ok(linked('Spain', 'Morocco'), 'Spain–Morocco (Ceuta, Melilla)');
+ok(linked('Denmark', 'Greenland') && linked('Greenland', 'Canada'), 'Denmark–Greenland–Canada');
+ok(linked('Egypt', 'Israel'), 'Egypt–Israel (Sinai)');
+ok(!linked('Russia', 'United States'), 'no Bering jump');
+ok(!linked('Yemen', 'Djibouti') && !linked('Yemen', 'Eritrea'), 'no Red Sea jump');
+for (const [a, b] of [['Cuba', 'Jamaica'], ['Haiti', 'Dominican Republic'], ['Dominican Republic', 'Puerto Rico'], ['Japan', 'South Korea'], ['Australia', 'Indonesia'], ['Australia', 'Papua New Guinea'], ['New Zealand', 'Australia'], ['Philippines', 'Malaysia'], ['Sri Lanka', 'India'], ['Madagascar', 'Mozambique'], ['United Kingdom', 'Ireland']])
+  ok(linked(a, b), `${a}–${b}`);
+ok(![...world.adj.keys()].some((c) => ['242', '044', '238', '010', '780', '540'].includes(c)), 'small islands not playable');
+const cy = world.shapes.filter((s) => s.code === '196').length;
+ok(cy === 2, `Cyprus shape + N. Cyprus merged (${cy})`);
+
+// --- rules
+const P = G.makePuzzle(world, code('Colombia'), code('Spain'), 'normal');
+const best = G.optimalRoute(world, P).map((c) => world.countries.get(c).name);
+console.log('  Colombia → Spain best:', best.join(' → '), `(${P.optimal} between)`);
+ok(P.optimal === 2, 'Colombia → Spain: 2 countries between (Brazil, France, Spain… via French Guiana)');
+let b = G.evaluate(world, P, [code('Algeria')]);
+ok(b.marks.get(code('Algeria')) === 'gray', 'Algeria alone is gray');
+b = G.evaluate(world, P, [code('Algeria'), code('Brazil')]);
+ok(b.marks.get(code('Brazil')) === 'green' && b.marks.get(code('Algeria')) === 'gray', 'Brazil green, Algeria still gray');
+b = G.evaluate(world, P, [code('Morocco')]);
+ok(b.marks.get(code('Morocco')) === 'yellow', 'Morocco touches Spain (the destination) → joined, yellow');
+b = G.evaluate(world, P, [code('Algeria'), code('Brazil'), code('France'), code('Morocco')]);
+ok(b.won && b.marks.get(code('France')) === 'green', 'won through France');
+ok(b.marks.get(code('Algeria')) === 'yellow', 'Algeria joins through Morocco → turns yellow');
+ok(b.route?.length === 4, 'route Colombia, Brazil, France, Spain');
+const P2 = G.makePuzzle(world, code('Germany'), code('Italy'), 'easy');
+b = G.evaluate(world, P2, [code('Poland')]);
+ok(b.marks.get(code('Poland')) === 'yellow', 'Poland next to Germany but not optimal → yellow');
+ok(['Switzerland', 'Austria', 'France'].includes(world.countries.get(G.hint(world, P2, [])).name), 'hint is on a best route');
+ok(G.result(P2, 1, 0, true).score === 100, 'perfect score');
+ok(G.result(P2, 5, 1, true).score === 50, 'score with extra guesses and hint');
+// random puzzles respect the level
+for (const lv of ['easy', 'normal', 'hard']) for (let i = 0; i < 40; i++) {
+  const p = G.newPuzzle(world, lv);
+  const r = G.LEVEL_RULES[lv];
+  ok(p.optimal >= r.min && p.optimal <= r.max && p.start !== p.end, `${lv} puzzle size ${p.optimal}`);
+}
+
+// --- answers
+const ans = (t) => G.findCountry(world, t);
+ok(ans('usa').code === '840' && ans('The United States').code === '840', 'USA aliases');
+ok(ans('ivory coast').code === '384' && ans("Côte d'Ivoire").code === '384', 'Ivory Coast');
+ok(ans('Brasil').code === '076', 'Brasil alias');
+ok(ans('Alemania').kind === 'spanish', 'Spanish name is not accepted');
+const typo = ans('Argentna');
+ok(typo.kind === 'country' && typo.code === '032' && typo.fixed, 'one typo fixed');
+ok(ans('Andorra').kind === 'unknown' && ans('Malta').kind === 'unknown', 'micro-states unknown');
+ok(ans('Gambia').code === '270' && ans('Zambia').code === '894', 'Gambia ≠ Zambia');
+ok(G.suggest(world, 'sw').map((c) => world.countries.get(c).name).join() === 'Eswatini,Sweden,Switzerland', `suggest sw: ${G.suggest(world, 'sw')}`);
+
+// --- English layer: every country has weather + food, every challenge is well formed
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const ids = new Set();
+for (const c of COUNTRIES) {
+  const L = LG.countryLang(c.code);
+  ok(!!L && L.dish.length > 1 && L.adj.length > 1 && !!LG.CLIMATES[L.climate] && !!LG.KIND_ES[L.kind], `weather and food for ${c.name}`);
+  for (let k = 0; k < 3; k++) for (const ch of LG.allChallenges(c.name, c.code, rnd)) {
+    ids.add(ch.id);
+    const where = `${ch.id} for ${c.name}`;
+    ok(!/[{}]/.test(ch.prompt + ch.example) && !ch.example.includes('___'), `${where}: no leftovers`);
+    ok(ch.focus.length > 0 && ch.focus.every((f) => LG.FOCI.includes(f)) && ch.tip.length > 5, `${where}: focus and tip`);
+    if (ch.kind === 'choice') {
+      ok(ch.options?.length === 3 && new Set(ch.options).size === 3 && ch.options.includes(ch.answer), `${where}: 3 options with the answer (${ch.options})`);
+      if (ch.prompt.includes('___')) ok(ch.example === ch.prompt.replace('___', ch.answer), `${where}: example fills the blank`);
+    } else ok(!ch.options && ch.example.length > 10, `${where}: say-it challenge has an example`);
+    ok(ch.prompt.includes(c.name) || ch.example.includes(c.name), `${where}: names the country`);
+  }
+}
+ok(ids.size === 10, `10 challenge types (${[...ids]})`);
+for (const f of LG.FOCI) for (let i = 0; i < 30; i++) {
+  const ch = LG.makeChallenge('Colombia', '170', [f], rnd);
+  ok(!!ch && ch.focus.includes(f), `focus ${f} respected`);
+}
+for (let i = 0; i < 30; i++) {
+  const a = LG.makeChallenge('Peru', '604', LG.FOCI, rnd);
+  const b2 = LG.makeChallenge('Peru', '604', LG.FOCI, rnd, a.id);
+  ok(b2.id !== a.id, 'no same challenge twice in a row');
+}
+ok(LG.makeChallenge('Colombia', '170', [], rnd) === null, 'no topics → no challenge');
+const co = LG.countryLang('170');
+ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
+
+console.log(`border-hop: ${pass} ok, ${fail} fail`);
+if (fail) process.exit(1);
