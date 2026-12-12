@@ -13,8 +13,10 @@ import { ClassHost, ClassClient, joinURL, makeQR, testIce, getTurn, setTurn } fr
 const musicWanted = () => localStorage.getItem('ed:music') !== 'off';
 
 const $ = (id) => document.getElementById(id);
-const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
-const LEVEL_NAMES = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Int.', C1: 'Advanced' };
+const LEVELS = ['Pre-A1', 'A1', 'A2', 'B1', 'B2', 'C1'];
+// Pre-A1 comparte el escalón de dificultad/plantas de A1 (índice 0): A1–C1 no se desplazan.
+const levelIdxOf = (l) => Math.max(0, LEVELS.indexOf(l) - 1);
+const LEVEL_NAMES = { 'Pre-A1': 'Starter', A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Int.', C1: 'Advanced' };
 
 /* ================= Persistence ================= */
 const store = {
@@ -260,7 +262,7 @@ function buildMenu() {
 
 function openStages(level) {
   const stages = stagesFor(level);
-  current = { level, levelIdx: LEVELS.indexOf(level), stageIdx: 0, stages, mode: 'classic' };
+  current = { level, levelIdx: levelIdxOf(level), stageIdx: 0, stages, mode: 'classic' };
   $('stages-title').textContent = `Level ${level} — ${LEVEL_NAMES[level]}`;
   const grid = $('stage-grid');
   grid.innerHTML = '';
@@ -453,7 +455,7 @@ function playMix() {
   const topUnit = Math.max(...mixUnits(top));
   const stageIdx = Math.max(0, stages.findIndex(s => s.unit === topUnit));
   current = {
-    level: top, levelIdx: LEVELS.indexOf(top), stages, stageIdx, mode: 'classic',
+    level: top, levelIdx: levelIdxOf(top), stages, stageIdx, mode: 'classic',
     multiUnits: null,
     mixEntries: levels.map(l => ({ level: l, topicKeys: [...mixKeys(l)], units: mixUnits(l) })),
   };
@@ -1053,7 +1055,7 @@ function renderClassBoard(rows) {
 function startClassBattle(level, minutes = 0) {
   $('class-modal').classList.add('hidden');
   const stages = stagesFor(level);
-  current = { level, levelIdx: LEVELS.indexOf(level), stageIdx: 4, stages, mode: 'classic' };
+  current = { level, levelIdx: levelIdxOf(level), stageIdx: 4, stages, mode: 'classic' };
   startStage(4, 'classic', { endless: true });
   // en batalla de clase se pregunta de todo el nivel; los nombres de la lista local
   // no aplican aquí (cada estudiante juega en su propio dispositivo)
@@ -1464,7 +1466,7 @@ function openMini(mode) {
     b.addEventListener('click', () => {
       SFX.click();
       $('mini-modal').classList.add('hidden');
-      current = { level: lvl, levelIdx: LEVELS.indexOf(lvl), stageIdx: 3, stages: stagesFor(lvl), mode: pendingMini };
+      current = { level: lvl, levelIdx: levelIdxOf(lvl), stageIdx: 3, stages: stagesFor(lvl), mode: pendingMini };
       startStage(3, pendingMini);
     });
     wrap.appendChild(b);
@@ -1646,7 +1648,7 @@ function bindUI() {
       $('class-modal').classList.add('hidden');
       const stages = stagesFor(classLevel);
       current = {
-        level: classLevel, levelIdx: LEVELS.indexOf(classLevel), stages,
+        level: classLevel, levelIdx: levelIdxOf(classLevel), stages,
         stageIdx: 0, mode: 'classic', multiUnits: null, mixEntries: null,
       };
       openPlantSelect(0);

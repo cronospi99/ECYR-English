@@ -1018,3 +1018,7 @@ button, .plant-card, .stage-card, .level-btn, .mini-btn, .alm-card, .unit-chip,
   .alm-title h3 { font-size:19px; }
   .alm-stat { grid-template-columns:92px 1fr 78px; gap:6px; }
 }
+
+/* Pre-A1 (ECYR): nivel previo a A1 */
+.level-Pre-A1 { background:linear-gradient(#b48be8,#7a4fc4); }
+.mix-lvl.lvl-Pre-A1.selected { background:linear-gradient(#b48be8,#7a4fc4); }

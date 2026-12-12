@@ -1,6 +1,8 @@
 // Temas oficiales por nivel CEFR — extraídos de INT-ANX-005 V2 (30/08/2024)
 // Base de Asignación de Temas para Tutorías de Inglés — Teacher Esteban Yepes
+import { TOPICS_PREA1 } from './topics-prea1.js';
 export const TOPICS = {
+ "Pre-A1": TOPICS_PREA1,
  "A1": [
   {
    "unit": 1,

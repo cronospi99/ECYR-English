@@ -1,0 +1,627 @@
+/**
+ * "Where Is It?" 3D — motor (se carga perezosamente con import()). UN solo WebGPURenderer compartido
+ * (WebGPU si existe; si no, su backend WebGL2) que se engancha al lienzo de la vista activa.
+ *
+ * Ciclo de vida: acquire()/release() por vista; sin vistas durante 4 s → dispose() completo (geometrías,
+ * materiales, mapa de entorno, sombras, renderer). Cambiar de escena libera la anterior. Render bajo demanda:
+ * el bucle solo corre mientras algo se mueve (caídas, arcos, arrastre, pulso, objetos flotando).
+ * Pérdida del dispositivo / contexto: las vistas vuelven a la escena 2D y se reintenta al montar de nuevo.
+ */
+import * as T from 'three/webgpu';
+import { color, float, mix, normalLocal, screenUV, smoothstep, uniform, vec3 } from 'three/tsl';
+import type { ObjectDef, SceneDef } from '../engine';
+import type { Box } from '../relations';
+import { buildWorld, solve, type Hint, type Rest, type World } from './layout';
+import { Builder } from './mesh';
+import { anchorShadow, buildAnchor } from './anchors3d';
+import { buildBackdrop, type Look } from './env3d';
+import { DIMS, FLOATS, SIDEWAYS, buildObject, objType, type ObjType } from './objects3d';
+import { arcTo, drop, hold, newBody, step, type Body } from './physics';
+import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, uberMaterial } from './materials';
+import { isIOS, isMobile, putThumb, reducedMotion, thumbKey } from './support';
+
+export interface ViewObj { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; selected?: boolean; glide?: boolean; flip?: boolean; hint?: Hint }
+/** The object being dragged: its drop box (already snapped) and whether the pointer is over the scene. */
+export interface HeldObj { def: ObjectDef; x: number; y: number; z: number; inside: boolean }
+
+interface Obj {
+  id: string; type: ObjType; def: ObjectDef;
+  group: T.Group; body: Body; yaw: number;
+  meshes: T.Mesh[]; ghost: T.Mesh; blob: T.Mesh; blobU: T.UniformNode<'float', number>;
+  geos: T.BufferGeometry[]; solid: T.BufferGeometry;
+  pulse: boolean; selected: boolean; phase: number; key: string; visible: boolean;
+}
+interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
+
+const KILL_MS = 4000;
+let created = 0, disposed = 0;
+
+function blobGeometry(items: [number, number, number, number, number][]): T.BufferGeometry {
+  // x, z, width, depth, y
+  const pos: number[] = [], uv: number[] = [], nor: number[] = [], idx: number[] = [];
+  items.forEach(([x, z, w, d, y], i) => {
+    pos.push(x - w / 2, y, z + d / 2, x + w / 2, y, z + d / 2, x + w / 2, y, z - d / 2, x - w / 2, y, z - d / 2);
+    uv.push(0, 0, 1, 0, 1, 1, 0, 1);
+    nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+    idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
+  });
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+}
+
+export class Engine {
+  readonly renderer: T.WebGPURenderer;
+  readonly canvas: HTMLCanvasElement;
+  readonly scene = new T.Scene();
+  readonly camera = new T.PerspectiveCamera(24, 1.6, 0.3, 500);
+  readonly lite = isMobile();
+  reduced = reducedMotion();
+  backend = 'WebGPU';
+  lost = false;
+  onLost: (() => void) | null = null;
+  /** debug: slow motion for captures (1 = real time) */
+  timeScale = 1;
+
+  private mats: { stat: T.Material; obj: T.Material; glow: T.Material; glass: T.Material; blob: T.Material; ghost: T.Material; halo: T.Material };
+  private haloU = { color: uniform(new T.Color(0xffd23f)), width: uniform(0.04), alpha: uniform(0) };
+  private ghostU = uniform(new T.Color(0xffffff));
+  private halo: T.Mesh;
+  private sun = new T.DirectionalLight(0xffffff, 2.5);
+  private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
+  private envTex: T.Texture | null = null;
+  private root = new T.Group();
+  private statics: T.Mesh[] = [];
+  private fronts = new Map<string, Front>();
+  private objs = new Map<string, Obj>();
+  private world: World | null = null;
+  private sceneKey = '';
+  private host: HTMLElement | null = null;
+  private ro: ResizeObserver | null = null;
+  private raf = 0;
+  private last = 0;
+  private clock = 0;
+  private compiling = false;
+  private frameCbs: (() => void)[] = [];
+  stats = { drawCalls: 0, triangles: 0, frames: 0, ms: 0 };
+
+  /** Runs once after the next frame is on screen (the view swaps the 2D picture for the canvas then). */
+  afterFrame(cb: () => void) { this.frameCbs.push(cb); this.invalidate(); }
+
+  private constructor(r: T.WebGPURenderer) {
+    this.renderer = r;
+    this.canvas = r.domElement;
+    this.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
+    this.canvas.setAttribute('aria-hidden', 'true');
+    this.canvas.dataset.wii3d = '1';
+    this.backend = (r.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
+    r.toneMapping = T.NeutralToneMapping;
+    r.toneMappingExposure = 1;
+    r.shadowMap.enabled = !this.lite;
+    r.shadowMap.type = T.PCFShadowMap;
+    this.mats = {
+      stat: uberMaterial({ scale: 1 }),
+      obj: uberMaterial({ scale: 6 }),
+      glow: glowMaterial(),
+      glass: glassMaterial(),
+      blob: blobMaterial(this.lite ? 0.55 : 0.4),
+      ghost: ghostMaterial(this.ghostU as never),
+      halo: haloMaterial(this.haloU.color as never, this.haloU.width, this.haloU.alpha),
+    };
+    this.halo = new T.Mesh(new T.BufferGeometry(), this.mats.halo);
+    this.halo.visible = false;
+    this.halo.renderOrder = 2;
+    this.scene.add(this.root, this.sun, this.sun.target, this.hemi);
+    this.sun.castShadow = !this.lite;
+    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.radius = 4;
+    const canvas = this.canvas;
+    canvas.addEventListener('webglcontextlost', this.handleLost, false);
+    r.onDeviceLost = () => this.handleLost();
+    created++;
+  }
+
+  static async create(): Promise<Engine> {
+    const lite = isMobile();
+    // iOS: no MSAA on the half-float frame buffer (safe mode); phones render fewer pixels instead.
+    const r = new T.WebGPURenderer({ antialias: !lite && !isIOS(), alpha: false, powerPreference: 'high-performance' });
+    try {
+      await r.init();
+    } catch (e) {
+      r.dispose();
+      throw e;
+    }
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
+    const e = new Engine(r);
+    e.makeEnvironment();
+    return e;
+  }
+
+  private handleLost = (ev?: Event) => {
+    ev?.preventDefault?.();
+    if (this.lost) return;
+    this.lost = true;
+    cancelAnimationFrame(this.raf);
+    this.onLost?.();
+  };
+
+  /** A soft studio environment (sky dome + two light panels) prefiltered once with PMREM for PBR reflections. */
+  private makeEnvironment() {
+    try {
+      const env = new T.Scene();
+      const dome = new T.MeshBasicNodeMaterial({ side: T.BackSide });
+      dome.colorNode = mix(vec3(0.45, 0.4, 0.35), vec3(0.95, 0.97, 1.0), smoothstep(-0.3, 0.6, normalLocal.y));
+      env.add(new T.Mesh(new T.SphereGeometry(20, 24, 12), dome));
+      const panel = new T.MeshBasicNodeMaterial();
+      panel.colorNode = vec3(3, 3, 2.8);
+      const p1 = new T.Mesh(new T.PlaneGeometry(10, 6), panel);
+      p1.position.set(-8, 10, 6); p1.lookAt(0, 0, 0);
+      const p2 = p1.clone(); p2.position.set(10, 8, -4); p2.lookAt(0, 0, 0);
+      env.add(p1, p2);
+      const pm = new T.PMREMGenerator(this.renderer);
+      const rt = pm.fromScene(env, 0.04);
+      this.envTex = rt.texture;
+      this.scene.environment = this.envTex;
+      this.scene.environmentIntensity = 0.55;
+      pm.dispose();
+      env.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
+    } catch (e) {
+      console.warn('[wii3d] sin mapa de entorno', e);
+    }
+  }
+
+  // ------------------------------------------------------------------------------------------- host
+  attach(host: HTMLElement) {
+    if (this.host === host) return;
+    this.detach();
+    this.host = host;
+    host.prepend(this.canvas);
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(host);
+    this.resize();
+  }
+  detach() {
+    this.ro?.disconnect();
+    this.ro = null;
+    if (this.canvas.parentElement) this.canvas.remove();
+    this.host = null;
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  }
+  private resize() {
+    if (!this.host) return;
+    const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.invalidate();
+  }
+
+  // ------------------------------------------------------------------------------------------- scene
+  setScene(sc: SceneDef) {
+    const key = `${sc.id}|${sc.anchors.length}`;
+    if (key === this.sceneKey) return;
+    this.clearScene();
+    this.sceneKey = key;
+    const w = buildWorld(sc);
+    this.world = w;
+    const b = new Builder();
+    const look = buildBackdrop(b, w, sc.id);
+    sc.anchors.forEach((a, i) => {
+      const f = w.frames[i]!;
+      b.push({ x: (f.x0 + f.x1) / 2, y: f.y0, z: f.zf });
+      buildAnchor(b, f, w.kind, a.word);
+      b.pop();
+    });
+    for (const k of b.keys()) {
+      const g = b.geometry(k);
+      if (!g) continue;
+      if (k.startsWith('front:')) {
+        const u = uniform(1);
+        const m = new T.Mesh(g, uberMaterial({ scale: 1, opacity: u }));
+        m.castShadow = false; m.receiveShadow = !this.lite;
+        m.renderOrder = 1;
+        this.fronts.set(k.slice(6), { mesh: m, u, cur: 1 });
+        this.root.add(m);
+        continue;
+      }
+      const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.stat;
+      const m = new T.Mesh(g, mat);
+      m.castShadow = k === 'solid' && !this.lite;
+      m.receiveShadow = k === 'solid' && !this.lite;
+      if (k === 'glass') m.renderOrder = 1;
+      this.statics.push(m);
+      this.root.add(m);
+    }
+    const blobs = w.frames.map(anchorShadow).filter((x): x is [number, number, number, number] => !!x).map(([x, z, ww, d]) => [x, z, ww, d, 0.012] as [number, number, number, number, number]);
+    if (blobs.length) {
+      const m = new T.Mesh(blobGeometry(blobs), this.mats.blob);
+      this.statics.push(m);
+      this.root.add(m);
+    }
+    this.applyLook(look, w);
+    // compile the pipelines off the main path (parallel shader compile when the browser has it)
+    this.compiling = true;
+    this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined).finally(() => { this.compiling = false; this.invalidate(); });
+    this.invalidate();
+  }
+
+  private applyLook(look: Look, w: World) {
+    const c = w.cam;
+    this.camera.fov = c.fov;
+    this.camera.near = w.kind === 'room' ? 0.3 : 1;
+    this.camera.far = w.kind === 'room' ? 60 : 400;
+    this.camera.position.set(0, c.h, 0);
+    this.camera.rotation.set(-c.pitch * Math.PI / 180, 0, 0);
+    this.camera.updateProjectionMatrix();
+    this.camera.updateMatrixWorld();
+    this.sun.color.setHex(look.sun.color);
+    this.sun.intensity = look.sun.intensity;
+    this.hemi.color.setHex(look.hemi.sky);
+    this.hemi.groundColor.setHex(look.hemi.ground);
+    this.hemi.intensity = look.hemi.intensity * (this.lite ? 1.15 : 1);
+    this.renderer.toneMappingExposure = look.exposure;
+    // shadow camera fitted to the playable area
+    const xs = w.frames.flatMap((f) => [f.x0, f.x1]), zs = w.frames.flatMap((f) => [f.zf, f.zb]);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs, w.nearZ) + Math.max(...zs, w.nearZ)) / 2;
+    const R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs, w.nearZ) - Math.min(...zs)) * 0.75 + 1;
+    const dir = new T.Vector3(...look.sun.dir).normalize();
+    this.sun.target.position.set(cx, 0, cz);
+    this.sun.position.set(cx + dir.x * R * 2, dir.y * R * 2, cz + dir.z * R * 2);
+    const sc = this.sun.shadow.camera as T.OrthographicCamera;
+    sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 0.1; sc.far = R * 5;
+    sc.updateProjectionMatrix();
+    this.sun.shadow.normalBias = R * 0.0015;
+    this.sun.target.updateMatrixWorld();
+    this.sun.shadow.needsUpdate = true;
+    if (w.kind === 'room') {
+      this.scene.backgroundNode = null;
+      this.scene.background = new T.Color(look.sky[1]);
+      this.scene.fog = null;
+    } else {
+      this.scene.background = null;
+      this.scene.backgroundNode = mix(color(look.sky[0]), color(look.sky[1]), smoothstep(float(0.0), float(0.6), screenUV.y));
+      this.scene.fog = look.fog ? new T.Fog(look.fog.color, look.fog.near, look.fog.far) : null;
+    }
+  }
+
+  private clearScene() {
+    for (const o of [...this.objs.keys()]) this.removeObj(o);
+    for (const m of this.statics) { m.geometry.dispose(); this.root.remove(m); }
+    this.statics = [];
+    for (const f of this.fronts.values()) { f.mesh.geometry.dispose(); (f.mesh.material as T.Material).dispose(); this.root.remove(f.mesh); }
+    this.fronts.clear();
+    this.world = null;
+    this.sceneKey = '';
+  }
+
+  // ------------------------------------------------------------------------------------------- objects
+  private makeObj(def: ObjectDef): Obj {
+    const type = objType(def);
+    const b = new Builder();
+    buildObject(b, type);
+    const geos: T.BufferGeometry[] = [];
+    const meshes: T.Mesh[] = [];
+    const group = new T.Group();
+    let solid: T.BufferGeometry | null = null;
+    for (const k of b.keys()) {
+      const g = b.geometry(k);
+      if (!g) continue;
+      geos.push(g);
+      const m = new T.Mesh(g, k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.obj);
+      m.castShadow = k === 'solid' && !this.lite;
+      m.receiveShadow = k === 'solid' && !this.lite;
+      m.renderOrder = 2;
+      if (k === 'solid') solid = g;
+      meshes.push(m);
+      group.add(m);
+    }
+    if (!solid) { solid = new T.BoxGeometry(0.5, 1, 0.5).translate(0, 0.5, 0); geos.push(solid); }
+    const ghost = new T.Mesh(solid, this.mats.ghost);
+    ghost.renderOrder = 1;
+    group.add(ghost);
+    const blobU = uniform(0.5);
+    const blob = new T.Mesh(blobGeometry([[0, 0, 1, 1, 0]]), blobMaterial(blobU));
+    geos.push(blob.geometry);
+    blob.renderOrder = 1;
+    this.root.add(group, blob);
+    const sideways = SIDEWAYS.has(type);
+    return {
+      id: def.id, type, def, group, meshes, ghost, blob, blobU, geos, solid,
+      body: newBody({ x: 0, y: 0, z: 0, s: 1, support: 'floor' }), yaw: sideways ? -2.76 : -0.35,
+      pulse: false, selected: false, phase: Math.random() * 6, key: '', visible: true,
+    };
+  }
+
+  private removeObj(id: string) {
+    const o = this.objs.get(id);
+    if (!o) return;
+    this.root.remove(o.group, o.blob);
+    o.geos.forEach((g) => g.dispose());
+    (o.blob.material as T.Material).dispose();
+    if (this.halo.parent === o.group) { o.group.remove(this.halo); this.halo.visible = false; }
+    this.objs.delete(id);
+  }
+
+  private restFor(def: ObjectDef, x: number, y: number, z: number, hint?: Hint): Rest {
+    const box: Box = { x, y, w: def.w, h: def.h, z };
+    const r = solve(this.world!, box, DIMS[objType(def)], hint);
+    // a kite always flies
+    if (FLOATS.has(objType(def)) && r.support === 'floor' && !hint) return { ...r, y: r.y + r.s * 0.4, support: 'air' };
+    return r;
+  }
+
+  sync(list: ViewObj[], held: HeldObj | null) {
+    if (!this.world) return;
+    const seen = new Set<string>();
+    for (const v of list) {
+      const isHeld = !!held && held.def.id === v.def.id;
+      if (v.hidden && !isHeld) continue;
+      seen.add(v.def.id);
+      this.upsert(v, isHeld ? held : null);
+    }
+    if (held && !seen.has(held.def.id) && held.inside) {
+      seen.add(held.def.id);
+      this.upsert({ def: held.def, x: held.x, y: held.y, z: held.z }, held);
+    }
+    for (const id of [...this.objs.keys()]) if (!seen.has(id)) this.removeObj(id);
+    this.invalidate();
+  }
+
+  private upsert(v: ViewObj, held: HeldObj | null) {
+    let o = this.objs.get(v.def.id);
+    const fresh = !o;
+    if (!o) { o = this.makeObj(v.def); this.objs.set(v.def.id, o); }
+    o.pulse = !!v.pulse;
+    o.selected = !!v.selected;
+    const sideways = SIDEWAYS.has(o.type);
+    o.yaw = sideways ? (v.flip ? -0.38 : -2.76) : v.flip ? 0.9 : -0.35;
+    if (held) {
+      o.visible = held.inside;
+      if (!held.inside) return;
+      const r = this.restFor(v.def, held.x, held.y, held.z);
+      const lift = r.s * 0.45;
+      if (fresh) o.body = newBody(r, [r.x, r.y + lift, r.z]);
+      o.body.target = r;
+      hold(o.body, [r.x, r.y + lift, r.z]);
+      o.key = 'held';
+      return;
+    }
+    o.visible = true;
+    const rest = this.restFor(v.def, v.x, v.y, v.z, v.hint);
+    const key = `${rest.x.toFixed(3)},${rest.y.toFixed(3)},${rest.z.toFixed(3)},${rest.s.toFixed(3)}`;
+    if (key === o.key) return;
+    const wasHeld = o.key === 'held';
+    o.key = key;
+    if (fresh) {
+      o.body = this.reduced ? newBody(rest) : newBody(rest, [rest.x, rest.y + rest.s * 0.9, rest.z]);
+      if (!this.reduced) drop(o.body, rest);
+    } else if (wasHeld || o.body.mode === 'held') drop(o.body, rest);
+    else arcTo(o.body, rest, this.reduced);
+  }
+
+  // ------------------------------------------------------------------------------------------- frame
+  invalidate() {
+    if (!this.raf && this.host && !this.lost) {
+      this.last = performance.now();
+      this.raf = requestAnimationFrame(this.tick);
+    }
+  }
+
+  private tick = (now: number) => {
+    this.raf = 0;
+    if (!this.host || this.lost || !this.world || this.compiling) return;
+    const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000)) * this.timeScale;
+    this.last = now;
+    this.clock += dt;
+    let moving = false;
+    let haloOn: Obj | null = null;
+    const inside = new Set<string>();
+    for (const o of this.objs.values()) {
+      if (step(o.body, dt, this.reduced)) moving = true;
+      const b = o.body, tg = b.target, s = tg.s;
+      if (tg.support === 'in' && tg.anchor && b.mode !== 'held') inside.add(tg.anchor);
+      let y = b.p[1];
+      const floating = tg.support === 'air' || tg.support === 'water';
+      if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; }
+      let pul = 1;
+      if (o.pulse && !this.reduced) { pul = 1 + Math.sin(this.clock * 7) * 0.05; moving = true; }
+      o.group.visible = o.visible;
+      o.blob.visible = o.visible;
+      o.group.position.set(b.p[0], y, b.p[2]);
+      o.group.rotation.set(b.tx, o.yaw + (tg.support === 'water' && !this.reduced ? Math.sin(this.clock * 0.7 + o.phase) * 0.3 : 0), b.tz, 'YXZ');
+      const sxz = s * pul / Math.sqrt(Math.max(0.6, b.sq));
+      o.group.scale.set(sxz, s * pul * b.sq, sxz);
+      // contact shadow on the support it will land on
+      const dims = DIMS[o.type];
+      const groundY = tg.support === 'air' ? 0.012 : tg.y + 0.012;
+      const h = Math.max(0, y - tg.y);
+      o.blob.position.set(b.p[0], groundY, b.p[2]);
+      o.blob.scale.set(s * Math.max(dims.w, 0.5) * 1.15, 1, s * Math.max(dims.d, 0.45) * 1.3);
+      o.blobU.value = (tg.support === 'air' ? 0.25 : 0.6) * Math.max(0.15, 1 - h / (s * 1.5)) * (this.lite ? 1 : 0.75);
+      if (o.pulse || o.selected) haloOn = o;
+    }
+    // halo (selection / pulse); hidden parts of a pulsing object glow yellow through the furniture
+    this.ghostU.value.setHex(haloOn?.pulse ? 0xffd23f : 0xffffff);
+    if (haloOn) {
+      if (this.halo.parent !== haloOn.group) { this.halo.removeFromParent(); haloOn.group.add(this.halo); this.halo.geometry = haloOn.solid; }
+      this.halo.visible = haloOn.visible;
+      this.haloU.color.value.setHex(haloOn.selected && !haloOn.pulse ? 0x2f7df0 : 0xffc400);
+      const k = this.reduced ? 1 : 0.5 + 0.5 * Math.sin(this.clock * 7);
+      this.haloU.alpha.value = haloOn.pulse ? 0.45 + 0.45 * k : 0.85;
+      this.haloU.width.value = haloOn.pulse ? 0.03 + 0.03 * k : 0.035;
+    } else if (this.halo.visible) { this.halo.visible = false; this.halo.removeFromParent(); }
+    // container fronts fade while something is inside
+    for (const [id, f] of this.fronts) {
+      const want = inside.has(id) ? 0.2 : 1;
+      if (Math.abs(f.cur - want) > 0.005) { f.cur += (want - f.cur) * (this.reduced ? 1 : Math.min(1, dt * 7)); moving = true; }
+      else f.cur = want;
+      f.u.value = f.cur;
+    }
+    const t0 = performance.now();
+    this.renderer.info.reset();
+    this.renderer.render(this.scene, this.camera);
+    this.stats.ms = performance.now() - t0;
+    this.stats.drawCalls = this.renderer.info.render.drawCalls;
+    this.stats.triangles = this.renderer.info.render.triangles;
+    this.stats.frames++;
+    if (this.frameCbs.length) this.frameCbs.splice(0).forEach((f) => f());
+    if (moving) this.raf = requestAnimationFrame(this.tick);
+  };
+
+  /** Nothing left to settle (pulses and the gentle bob of floating things do not count). */
+  get idle() {
+    return !this.compiling && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
+      const b = o.body, t = b.target;
+      return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01) || (b.mode === 'fall' && o.pulse && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01 && Math.abs(b.v[1]) < t.s * 0.05);
+    }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2);
+  }
+
+  /** Debug / test snapshot of the objects (screen box of each rest pose). */
+  objects() {
+    return [...this.objs.values()].map((o) => ({ id: o.id, type: o.type, support: o.body.target.support, anchor: o.body.target.anchor, mode: o.body.mode, p: o.body.p.map((v) => +v.toFixed(3)), target: [o.body.target.x, o.body.target.y, o.body.target.z].map((v) => +v.toFixed(3)), s: +o.body.target.s.toFixed(3) }));
+  }
+
+  // ------------------------------------------------------------------------------------------- thumbnails
+  private thumbBusy: Promise<void> = Promise.resolve();
+  private thumbJobs = 0;
+  thumbs(defs: ObjectDef[]) {
+    if (defs.every((d) => THUMBS.has(thumbKey(d)))) return;
+    this.thumbJobs++;
+    this.thumbBusy = this.thumbBusy.then(async () => {
+      for (const d of defs) {
+        const key = thumbKey(d);
+        if (this.lost || THUMBS.has(key)) continue;
+        try {
+          const url = await this.renderThumb(d);
+          THUMBS.add(key);
+          putThumb(key, url);
+        } catch (e) {
+          console.warn('[wii3d] miniatura', e);
+          return;
+        }
+      }
+    }).finally(() => { this.thumbJobs--; });
+  }
+  private async renderThumb(def: ObjectDef): Promise<string> {
+    const N = 96;
+    const sc = new T.Scene();
+    sc.environment = this.envTex;
+    sc.environmentIntensity = 0.7;
+    const l = new T.DirectionalLight(0xffffff, 2.6); l.position.set(-1, 2, 2.5);
+    sc.add(l, new T.HemisphereLight(0xffffff, 0x8a7a6a, 1.3));
+    const type = objType(def);
+    const b = new Builder();
+    buildObject(b, type);
+    const g = new T.Group();
+    const geos: T.BufferGeometry[] = [];
+    for (const k of b.keys()) {
+      const geo = b.geometry(k);
+      if (!geo) continue;
+      geos.push(geo);
+      g.add(new T.Mesh(geo, k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.obj));
+    }
+    g.rotation.y = SIDEWAYS.has(type) ? -2.76 : -0.35;
+    sc.add(g);
+    const dims = DIMS[type];
+    const size = Math.max(1, dims.w * 0.95);
+    const cam = new T.PerspectiveCamera(24, 1, 0.1, 50);
+    const dist = (size / 2 + 0.15) / Math.tan((12 * Math.PI) / 180);
+    cam.position.set(0, 0.5 + dist * Math.sin(0.25), dist * Math.cos(0.25));
+    cam.lookAt(0, 0.48, 0);
+    const rt = new T.RenderTarget(N, N, { type: T.HalfFloatType, depthBuffer: true });
+    const r = this.renderer;
+    const prevTM = r.toneMapping;
+    const clear = new T.Color(); r.getClearColor(clear); const alpha = r.getClearAlpha();
+    r.setClearColor(0x000000, 0);
+    r.setRenderTarget(rt);
+    r.render(sc, cam);
+    r.setRenderTarget(null);
+    r.setClearColor(clear, alpha);
+    r.toneMapping = prevTM;
+    const px = await r.readRenderTargetPixelsAsync(rt, 0, 0, N, N) as unknown as Uint16Array;
+    rt.dispose();
+    geos.forEach((x) => x.dispose());
+    const c = document.createElement('canvas');
+    c.width = N; c.height = N;
+    const ctx = c.getContext('2d')!;
+    const img = ctx.createImageData(N, N);
+    const flip = this.backend !== 'WebGPU';
+    const enc = (v: number) => { const x = Math.max(0, v); const t = x / (1 + x * 0.15); return Math.round(255 * Math.min(1, t <= 0.0031308 ? 12.92 * t : 1.055 * Math.pow(t, 1 / 2.4) - 0.055)); };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const si = ((flip ? N - 1 - y : y) * N + x) * 4, di = (y * N + x) * 4;
+      const a = T.DataUtils.fromHalfFloat(px[si + 3]!);
+      const un = a > 0.001 ? 1 / a : 0;
+      img.data[di] = enc(T.DataUtils.fromHalfFloat(px[si]!) * un);
+      img.data[di + 1] = enc(T.DataUtils.fromHalfFloat(px[si + 1]!) * un);
+      img.data[di + 2] = enc(T.DataUtils.fromHalfFloat(px[si + 2]!) * un);
+      img.data[di + 3] = Math.round(255 * Math.min(1, a));
+    }
+    ctx.putImageData(img, 0, 0);
+    this.invalidate();
+    return c.toDataURL('image/png');
+  }
+
+  dispose() {
+    cancelAnimationFrame(this.raf);
+    this.detach();
+    this.clearScene();
+    this.canvas.removeEventListener('webglcontextlost', this.handleLost);
+    this.onLost = null;
+    this.renderer.onDeviceLost = () => undefined;
+    Object.values(this.mats).forEach((m) => m.dispose());
+    this.halo.geometry = new T.BufferGeometry();
+    this.halo.geometry.dispose();
+    this.envTex?.dispose();
+    this.sun.shadow.map?.dispose();
+    this.sun.dispose();
+    this.hemi.dispose();
+    this.renderer.dispose();
+    disposed++;
+  }
+}
+
+const THUMBS = new Set<string>();
+
+// ------------------------------------------------------------------------------------------- shared instance
+let eng: Engine | null = null;
+let starting: Promise<Engine> | null = null;
+let users = 0;
+let killTimer: ReturnType<typeof setTimeout> | null = null;
+
+export async function acquire(): Promise<Engine> {
+  users++;
+  if (killTimer) { clearTimeout(killTimer); killTimer = null; }
+  if (eng && !eng.lost) return eng;
+  if (eng?.lost) { eng.dispose(); eng = null; }
+  if (!starting) starting = Engine.create().then((e) => { eng = e; return e; }).finally(() => { starting = null; });
+  try {
+    return await starting;
+  } catch (e) {
+    users = Math.max(0, users - 1);
+    throw e;
+  }
+}
+export function release() {
+  users = Math.max(0, users - 1);
+  if (users === 0 && !killTimer) {
+    killTimer = setTimeout(() => {
+      killTimer = null;
+      if (users === 0 && eng) { eng.dispose(); eng = null; }
+    }, KILL_MS);
+  }
+}
+export function setTimeScale(v: number) { if (eng) eng.timeScale = v; }
+export function engineStats() {
+  const r = eng?.renderer;
+  return {
+    alive: !!eng, users, created, disposed, renderers: created - disposed, backend: eng?.backend ?? null, lite: eng?.lite ?? null,
+    geometries: r?.info.memory.geometries ?? 0, textures: r?.info.memory.textures ?? 0,
+    drawCalls: eng?.stats.drawCalls ?? 0, triangles: eng?.stats.triangles ?? 0, frames: eng?.stats.frames ?? 0, ms: eng?.stats.ms ?? 0,
+    idle: eng ? eng.idle : true, objects: eng?.objects() ?? [],
+  };
+}

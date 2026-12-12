@@ -18,7 +18,7 @@ function RoundScene({ q, pulse }: { q: WiiQ; pulse: boolean }) {
   const width = useWidth(ref);
   const sc = sceneOf(q.scene)!;
   const def = sc.objects.find((o) => o.id === q.object)!;
-  const obj: DrawObject = { def, x: q.x, y: q.y, z: q.z, pulse };
+  const obj: DrawObject = { def, x: q.x, y: q.y, z: q.z, pulse, hint: { rel: q.intended.rel, anchors: [q.intended.anchor] } };
   return (
     <div>
       <style>{PULSE}</style>

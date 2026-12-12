@@ -30,3 +30,5 @@
 @keyframes edMote { 0% { translate:0 0; opacity:0; } 20% { opacity:.9; } 100% { translate:var(--dx) -12cqw; opacity:0; } }
 @keyframes edLeaf { 0% { translate:0 0; rotate:0deg; opacity:0; } 10% { opacity:.9; } 100% { translate:var(--dx) 62cqw; rotate:540deg; opacity:0; } }
 @media (max-aspect-ratio: 1/1) { .edf { display:none; } #screen-menu:not(.classic) .menu-inner { visibility:visible; } .edf-title-btn { display:none; } }
+
+.edf-prea1 { display:flex; align-items:center; justify-content:center; font:800 1.55cqw/1 'Nunito',sans-serif; color:#fff; background:linear-gradient(#b48be8,#7a4fc4); border-radius:99px; box-shadow:0 .3cqw 0 #3d2275, inset 0 .15cqw 0 rgba(255,255,255,.35); text-shadow:0 .15cqw 0 rgba(0,0,0,.35); }

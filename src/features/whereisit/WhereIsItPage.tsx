@@ -11,7 +11,7 @@ import {
   LEVELS, TIPS, anchorBox, anchorPhrase, anchorsForRelation, buildRound, countFor, instruction, newRound, nextItem, optionsFor, recordResult, sceneOf, sentence, stepsOf,
   type ItemDef, type Layer, type Mode, type ObjectDef, type RoundState, type SceneDef,
 } from './engine';
-import { Pic, SceneView, useWidth, type DrawObject } from './Scene';
+import { ObjIcon, SceneView, useWidth, type DrawObject, type HeldDraw } from './Scene';
 
 interface PlacedObj { x: number; y: number; layer: Layer }
 interface Feedback { ok: boolean; msg: string; tip?: string }
@@ -132,7 +132,8 @@ function Follow({ item, scene, done, onFeedback }: { item: ItemDef; scene: Scene
   const [placed, setPlaced] = useState<Record<string, PlacedObj>>({});
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const [glide, setGlide] = useState<Record<string, { x: number; y: number; z: number }>>({});
+  const [glide, setGlide] = useState<Record<string, { x: number; y: number; z: number; hint?: { rel: string; anchors: string[] } }>>({});
+  const [is3D, setIs3D] = useState(false);
   const sceneRef = useRef<HTMLDivElement>(null);
   const width = useWidth(sceneRef);
   const lastTap = useRef<{ id: string; t: number } | null>(null);
@@ -200,7 +201,7 @@ function Follow({ item, scene, done, onFeedback }: { item: ItemDef; scene: Scene
       onFeedback({ ok: false, msg, tip: p ? findTip(TIPS, s.relation, p.relation) : undefined });
       // show the right place
       const d = objOf(s.object)!, want = anchorsForRelation(scene, s.relation, s.anchors), B = anchorBoxes(want);
-      if (B) setGlide({ [s.object]: place(s.relation, d, B, otherAnchors(scene, want)) });
+      if (B) setGlide({ [s.object]: { ...place(s.relation, d, B, otherAnchors(scene, want)), hint: { rel: s.relation, anchors: want } } });
       return;
     }
     onFeedback({ ok: true, msg: steps.map((s) => sentence(scene, s.object, s.relation, s.anchors)).join(' ') });
@@ -210,25 +211,36 @@ function Follow({ item, scene, done, onFeedback }: { item: ItemDef; scene: Scene
     const d = objOf(id), b = boxOf(id);
     if (!d || !b) return [];
     const g = glide[id];
-    return [{ def: d, x: g?.x ?? b.x, y: g?.y ?? b.y, z: g?.z ?? b.z, glide: !!g, hidden: drag?.id === id, selected: selected === id && !done, onPointerDown: begin(id), onPointerMove: move(id), onPointerUp: end(id) } satisfies DrawObject];
+    return [{ def: d, x: g?.x ?? b.x, y: g?.y ?? b.y, z: g?.z ?? b.z, glide: !!g, hint: g?.hint, hidden: drag?.id === id, selected: selected === id && !done, onPointerDown: begin(id), onPointerMove: move(id), onPointerUp: end(id) } satisfies DrawObject];
   });
   const sel = selected ? placed[selected] : null;
   const trayObjs = scene.objects.filter((o) => !placed[o.id]);
   const dragDef = drag ? objOf(drag.id) : null;
+  // where the dragged object would land (same maths as the drop), so the 3D view can hold it there
+  let held: HeldDraw | null = null;
+  if (drag && dragDef && sceneRef.current) {
+    const r = sceneRef.current.getBoundingClientRect();
+    const inside = drag.px >= r.left && drag.px <= r.right && drag.py >= r.top && drag.py <= r.bottom;
+    const x = Math.max(0, Math.min(1 - dragDef.w, (drag.px - r.left) / r.width - dragDef.w / 2));
+    const y = Math.max(0, Math.min(1 - dragDef.h, (drag.py - r.top) / r.height - dragDef.h / 2));
+    const s = snapDrop({ x, y, w: dragDef.w, h: dragDef.h, z: 0 }, anchorPlaced);
+    held = { def: dragDef, x: s.x, y: s.y, z: zFor(scene, { ...s, z: 0 }, placed[drag.id]?.layer ?? 'auto'), inside };
+  }
+  const ghost = !!drag && !!dragDef && !(is3D && held?.inside);
 
   return (
-    <div>
+    <div data-item={item.id}>
       <div className="mb-3 flex items-center gap-3 rounded-2xl bg-[#10204a] p-3 text-white">
         <button type="button" aria-label={t('Listen', 'Escuchar')} data-testid="wii-listen" onClick={() => say(text)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#ffd23f] text-[#10204a]"><Volume2 size={22} /></button>
         <p data-testid="wii-text" className="text-[18px] leading-snug font-extrabold sm:text-[20px]">{text}</p>
       </div>
-      <SceneView ref={sceneRef} scene={scene} objects={objects} width={width} />
+      <SceneView ref={sceneRef} scene={scene} objects={objects} width={width} held={held} on3D={setIs3D} />
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <div data-testid="wii-tray" className="flex min-h-[72px] flex-1 flex-wrap items-center gap-2 rounded-2xl bg-white/70 p-2 shadow-card">
           {trayObjs.map((o: ObjectDef) => (
             <div key={o.id} data-tray={o.id} onPointerDown={begin(o.id)} onPointerMove={move(o.id)} onPointerUp={end(o.id)} onPointerCancel={end(o.id)}
               className={cn('relative grid h-16 w-16 touch-none cursor-grab place-items-center rounded-xl bg-white p-1 shadow-sm', drag?.id === o.id && 'opacity-30')}>
-              <Pic word={o.word} art={o.art} emoji={o.emoji} pw={52} ph={52} />
+              <ObjIcon def={o} pw={52} ph={52} />
               <span className="absolute -bottom-1 rounded-full bg-[#10204a] px-1.5 text-[10px] font-bold text-white">{o.word}</span>
             </div>
           ))}
@@ -247,9 +259,9 @@ function Follow({ item, scene, done, onFeedback }: { item: ItemDef; scene: Scene
           </>
         )}
       </div>
-      {drag && dragDef && (
-        <div aria-hidden className="pointer-events-none fixed z-[9999] drop-shadow-[0_8px_8px_rgb(0_0_0/0.35)]" style={{ left: drag.px - drag.pw / 2, top: drag.py - drag.ph / 2, width: drag.pw, height: drag.ph }}>
-          <Pic word={dragDef.word} art={dragDef.art} emoji={dragDef.emoji} crop={dragDef.crop} pw={drag.pw} ph={drag.ph} />
+      {ghost && drag && dragDef && (
+        <div aria-hidden data-testid="wii-ghost" className="pointer-events-none fixed z-[9999] drop-shadow-[0_8px_8px_rgb(0_0_0/0.35)]" style={{ left: drag.px - drag.pw / 2, top: drag.py - drag.ph / 2, width: drag.pw, height: drag.ph }}>
+          <ObjIcon def={dragDef} pw={drag.pw} ph={drag.ph} />
         </div>
       )}
     </div>
@@ -291,9 +303,12 @@ function Describe({ item, scene, done, onFeedback }: { item: ItemDef; scene: Sce
 
   const rel = pos && chosen !== null ? options[chosen]?.relation : item.relation;
   const a0 = boxes(item.relation)[0];
-  const obj: DrawObject = { def, x: shown.x, y: shown.y, z: shown.z, pulse: !done, glide: true, flip: rel === 'facing' && !!a0 && a0.x + a0.w / 2 > shown.x + def.w / 2 };
+  const obj: DrawObject = {
+    def, x: shown.x, y: shown.y, z: shown.z, pulse: !done, glide: true, flip: rel === 'facing' && !!a0 && a0.x + a0.w / 2 > shown.x + def.w / 2,
+    hint: rel ? { rel, anchors: anchorsForRelation(scene, rel, item.anchors) } : undefined,
+  };
   return (
-    <div>
+    <div data-item={item.id}>
       <p className="mb-2 text-[20px] font-black text-[#10204a]" data-testid="wii-question">{t(`Where is the ${def.word}?`, `Where is the ${def.word}?`)}</p>
       <SceneView ref={sceneRef} scene={scene} objects={[obj]} width={width} />
       <div className="mt-3 grid gap-2 sm:grid-cols-2" role="group" aria-label="Options">

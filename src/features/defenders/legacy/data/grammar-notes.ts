@@ -5,6 +5,13 @@
 // Autor de los contenidos pedagógicos: Teacher Esteban Yepes.
 
 export const GRAMMAR_NOTES = {
+  'Pre-A1': {
+    1: 'El alfabeto inglés tiene 26 letras; deletrear (spell) sirve para dar tu nombre. Saludos: "Hello", "Good morning/afternoon/evening"; despedidas: "Goodbye", "See you".',
+    2: 'Verbo "to be": I am, you/we/they are, he/she/it is. Adjetivos posesivos: my, your, his, her, our, their (van antes del sustantivo); pronombres: mine, yours, his, hers.',
+    3: 'Números cardinales (one, two, three) y ordinales (first, second, third). Puntuación: punto, coma, signo de interrogación; se escribe con mayúscula el inicio de la frase y los nombres propios.',
+    4: 'This/these (cerca) y that/those (lejos). Preguntas con Wh-: what, who, where, when, why, how.',
+    5: 'Vocabulario básico de ropa y colores: shirt, jeans, shoes, hat. Se usa "wear" para la ropa que llevamos puesta ("She wears a red dress").',
+  },
   A1: {
     1:  'Verb "to be": I am, you/we/they are, he/she/it is. Posesivos: my, your, his, her, its, our, their. Preguntas WH: what, who, where, when.\nEj: "Where is she from? Her name is Ana."',
     2:  'Presente simple: en he/she/it el verbo lleva -s/-es ("He works"). En preguntas usamos do/does + verbo base. Expresiones de tiempo: at 7, on Monday, in July, before, after.\nEj: "What does she do on Sundays?"',

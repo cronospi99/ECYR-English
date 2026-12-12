@@ -86,6 +86,7 @@
   .level-btn:hover { transform:translateY(-5px) scale(1.04); }
   .level-btn:active { transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.4), inset 0 3px 0 rgba(255,255,255,.3); }
   .level-btn small { font-family:'Nunito',sans-serif; }
+  .level-Pre-A1 { background:linear-gradient(160deg,#ff9ad5,#d6489a); }
   .level-A1 { background:linear-gradient(160deg,#5ee08a,#17a05a); }
   .level-A2 { background:linear-gradient(160deg,#5cc8ff,#1f7de0); }
   .level-B1 { background:linear-gradient(160deg,#ffd24a,#f08a12); }
