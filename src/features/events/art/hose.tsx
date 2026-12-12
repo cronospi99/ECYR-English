@@ -72,7 +72,7 @@ export function Ball({ size = 100, color = RED, num = 'B7', seed = 0, className,
 }
 
 /** A 4-finger rubber-hose glove whose wrist is anchored at (x,y) (the arm's end point); fingers point "up" in its own frame (rotate with `rot`). */
-function Glove({ x, y, rot = 0, s }: { x: number; y: number; rot?: number; s: number }) {
+export function Glove({ x, y, rot = 0, s }: { x: number; y: number; rot?: number; s: number }) {
   const r = rng(s + 40);
   const j = () => (r() - 0.5) * 1.6;
   return (
@@ -85,7 +85,7 @@ function Glove({ x, y, rot = 0, s }: { x: number; y: number; rot?: number; s: nu
 }
 
 /** Pie-cut eye: glove-white eye, ink pupil of 40% with a 30 degree wedge cut out. */
-function Eye({ cx, cy, rx, ry, look = 0, s }: { cx: number; cy: number; rx: number; ry: number; look?: number; s: number }) {
+export function Eye({ cx, cy, rx, ry, look = 0, s }: { cx: number; cy: number; rx: number; ry: number; look?: number; s: number }) {
   const pr = rx * 0.7, px = cx + look, py = cy + 4;
   const a1 = (-30 - 15) * Math.PI / 180, a2 = (-30 + 15) * Math.PI / 180;
   const wedge = `M${px},${py} L${px + pr * Math.cos(a1)},${py + pr * Math.sin(a1)} A${pr},${pr} 0 1 0 ${px + pr * Math.cos(a2)},${py + pr * Math.sin(a2)} Z`;

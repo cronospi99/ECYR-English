@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Pruebas de Border Hop (mapa de conexiones, reglas, respuestas, datos curiosos): npm run test:borderhop */
+/** Pruebas de Border Hop (mapa de conexiones, reglas, respuestas, datos curiosos, retos de inglés): npm run test:borderhop */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': p
 const { buildWorld } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
 const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
 const { COUNTRIES } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countries.ts'));
+const LG = await jiti.import(path.join(ROOT, 'src/features/borderhop/language.ts'));
 
 const topo = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/vendor/countries-110m.json'), 'utf8'));
 const world = buildWorld(topo);
@@ -92,6 +93,39 @@ ok(typo.kind === 'country' && typo.code === '032' && typo.fixed, 'one typo fixed
 ok(ans('Andorra').kind === 'unknown' && ans('Malta').kind === 'unknown', 'micro-states unknown');
 ok(ans('Gambia').code === '270' && ans('Zambia').code === '894', 'Gambia ≠ Zambia');
 ok(G.suggest(world, 'sw').map((c) => world.countries.get(c).name).join() === 'Eswatini,Sweden,Switzerland', `suggest sw: ${G.suggest(world, 'sw')}`);
+
+// --- English layer: every country has weather + food, every challenge is well formed
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const ids = new Set();
+for (const c of COUNTRIES) {
+  const L = LG.countryLang(c.code);
+  ok(!!L && L.dish.length > 1 && L.adj.length > 1 && !!LG.CLIMATES[L.climate] && !!LG.KIND_ES[L.kind], `weather and food for ${c.name}`);
+  for (let k = 0; k < 3; k++) for (const ch of LG.allChallenges(c.name, c.code, rnd)) {
+    ids.add(ch.id);
+    const where = `${ch.id} for ${c.name}`;
+    ok(!/[{}]/.test(ch.prompt + ch.example) && !ch.example.includes('___'), `${where}: no leftovers`);
+    ok(ch.focus.length > 0 && ch.focus.every((f) => LG.FOCI.includes(f)) && ch.tip.length > 5, `${where}: focus and tip`);
+    if (ch.kind === 'choice') {
+      ok(ch.options?.length === 3 && new Set(ch.options).size === 3 && ch.options.includes(ch.answer), `${where}: 3 options with the answer (${ch.options})`);
+      if (ch.prompt.includes('___')) ok(ch.example === ch.prompt.replace('___', ch.answer), `${where}: example fills the blank`);
+    } else ok(!ch.options && ch.example.length > 10, `${where}: say-it challenge has an example`);
+    ok(ch.prompt.includes(c.name) || ch.example.includes(c.name), `${where}: names the country`);
+  }
+}
+ok(ids.size === 10, `10 challenge types (${[...ids]})`);
+for (const f of LG.FOCI) for (let i = 0; i < 30; i++) {
+  const ch = LG.makeChallenge('Colombia', '170', [f], rnd);
+  ok(!!ch && ch.focus.includes(f), `focus ${f} respected`);
+}
+for (let i = 0; i < 30; i++) {
+  const a = LG.makeChallenge('Peru', '604', LG.FOCI, rnd);
+  const b2 = LG.makeChallenge('Peru', '604', LG.FOCI, rnd, a.id);
+  ok(b2.id !== a.id, 'no same challenge twice in a row');
+}
+ok(LG.makeChallenge('Colombia', '170', [], rnd) === null, 'no topics → no challenge');
+const co = LG.countryLang('170');
+ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
 
 console.log(`border-hop: ${pass} ok, ${fail} fail`);
 if (fail) process.exit(1);
