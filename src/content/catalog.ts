@@ -58,6 +58,22 @@ export const MODULES: ModuleEntry[] = [
     emoji: '📍',
   },
   {
+    slug: 'border-hop',
+    title: 'Border Hop',
+    subtitle: 'Countries in English · Build a route on a 3D planet',
+    description:
+      'Two random countries appear on a 3D planet. Type countries in English to connect them, border by border. Countries on a best route turn green, longer ways turn yellow and countries not yet connected stay gray. Fun facts pop up as you go. Three levels, hints in Spanish and points for short routes.',
+    kind: 'game',
+    src: '/games/border-hop',
+    levels: ['A1', 'A2', 'B1'],
+    skills: ['vocabulary', 'reading'],
+    topics: ['Countries', 'Geography'],
+    mode: 'solo',
+    minutes: 10,
+    accent: 'var(--teal)',
+    emoji: '🌍',
+  },
+  {
     slug: 'find-them',
     title: 'Find Them!',
     subtitle: 'Describe people · Find them in the crowd',

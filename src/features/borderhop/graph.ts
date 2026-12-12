@@ -1,0 +1,80 @@
+/**
+ * Border Hop — del mapa (TopoJSON de world-atlas) al grafo de países jugables.
+ * Puro: sin DOM ni three.js, para poder probarlo en Node (scripts/test-border-hop.mjs).
+ */
+import { feature, neighbors } from 'topojson-client';
+import { geoArea, geoCentroid } from 'd3-geo';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import type { Feature, Geometry, MultiPolygon, Polygon } from 'geojson';
+import { COUNTRIES, type CountryInfo } from './data/countries';
+import { EXTRA_LINKS, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
+
+export interface Shape {
+  /** Código del país jugable al que pertenece la forma, o null si no se juega. */
+  code: string | null;
+  feature: Feature<Geometry>;
+}
+
+export interface World {
+  countries: Map<string, CountryInfo>;
+  /** Conexiones (simétricas) entre países jugables. */
+  adj: Map<string, Set<string>>;
+  /** Todas las formas del mapa, jugables o no, para pintar el globo. */
+  shapes: Shape[];
+  /** Punto [lon, lat] donde va el marcador de cada país (centro de su parte más grande). */
+  anchor: Map<string, [number, number]>;
+}
+
+export const BY_CODE: ReadonlyMap<string, CountryInfo> = new Map(COUNTRIES.map((c) => [c.code, c]));
+
+export function buildWorld(topo: Topology): World {
+  const coll = topo.objects.countries as GeometryCollection<{ name: string }>;
+  const geoms = coll.geometries;
+  const codeOf = geoms.map((g) => {
+    const name = (g.properties as { name?: string } | undefined)?.name ?? '';
+    const code = SHAPE_CODE[name] ?? (g.id == null ? null : String(g.id));
+    return code && BY_CODE.has(code) && !NOT_PLAYABLE.has(code) ? code : null;
+  });
+
+  const adj = new Map<string, Set<string>>(COUNTRIES.map((c) => [c.code, new Set<string>()]));
+  const link = (a: string, b: string) => {
+    if (a === b) return;
+    const A = adj.get(a), B = adj.get(b);
+    if (!A || !B) throw new Error(`Border Hop: unknown country in link ${a}–${b}`);
+    A.add(b); B.add(a);
+  };
+  neighbors(geoms).forEach((list, i) => {
+    const a = codeOf[i];
+    if (a) for (const j of list) { const b = codeOf[j]; if (b) link(a, b); }
+  });
+  for (const [a, b] of EXTRA_LINKS) link(a, b);
+
+  const fc = feature(topo, coll);
+  const shapes: Shape[] = fc.features.map((f, i) => ({ code: codeOf[i], feature: f as Feature<Geometry> }));
+
+  const anchor = new Map<string, [number, number]>();
+  shapes.forEach((s, i) => {
+    if (!s.code) return;
+    // a merged shape (N. Cyprus, Somaliland) never moves the marker of the main shape
+    const main = geoms[i].id != null && String(geoms[i].id) === s.code;
+    if (!main && anchor.has(s.code)) return;
+    anchor.set(s.code, largestPartCentroid(s.feature.geometry));
+  });
+
+  return { countries: new Map(BY_CODE), adj, shapes, anchor };
+}
+
+function largestPartCentroid(g: Geometry): [number, number] {
+  if (g.type === 'Polygon') return geoCentroid(g);
+  if (g.type === 'MultiPolygon') {
+    const m = g as MultiPolygon;
+    let best: Polygon | null = null, area = -1;
+    for (const coords of m.coordinates) {
+      const p: Polygon = { type: 'Polygon', coordinates: coords };
+      const a = geoArea(p);
+      if (a > area) { area = a; best = p; }
+    }
+    if (best) return geoCentroid(best);
+  }
+  return geoCentroid(g);
+}
