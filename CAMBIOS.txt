@@ -2253,4 +2253,4 @@ Contenido C2 ×3
 - "Below" deja el objeto apoyado sobre la superficie que haya debajo (por ejemplo, la taza en el mesón, debajo de la alacena) en vez de flotando.
 - 3D: 9 objetos nuevos modelados en código (canasta, banano, tetera, cuchara, gafas, celular, maleta, carta y café para llevar). Relieve real en los materiales (juntas de azulejos y adoquines, ladrillo, tablas, hierba, corteza, tela) en computador; el celular conserva la versión ligera. El parque tiene matas de hierba y flores silvestres (menos en el celular), árboles con más volumen y raíces, y orilla y juncos en el estanque. Sin texturas ni modelos de terceros: todo es procedural.
 - Se mantienen el modo en vivo, el modo Describe, la versión 2D (?wii3d=0) y el acierto o fallo exactamente igual que antes.
-- Probado: typecheck, build, generador de contenido sin avisos y test de preposiciones (1290 ok, 0 avisos). La parte de navegador del test 3D se revisó en la vista previa de Vercel.
+- Probado: typecheck, build, generador de contenido sin avisos y test de preposiciones (1290 ok, 0 avisos). La parte de navegador del test 3D (necesita Chromium) queda por revisar en la vista previa.
