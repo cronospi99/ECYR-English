@@ -9,8 +9,11 @@ import {
   Quaternion, SphereGeometry, TorusGeometry, Vector2, Vector3, IcosahedronGeometry, Shape, ExtrudeGeometry,
 } from 'three/webgpu';
 
-/** solid: opaco con patrón · glow: sin luz (emisivo) · glass: vidrio · front: frente de contenedor que se desvanece */
-export type Bucket = 'solid' | 'glow' | 'glass' | 'front';
+/** solid: opaco con patrón · glow: sin luz (emisivo) · glass: vidrio · front: frente de contenedor que se desvanece ·
+ * door: puerta (o tapa) que gira sobre su bisagra y se abre cuando algo entra (ver Builder.door) */
+export type Bucket = 'solid' | 'glow' | 'glass' | 'front' | 'door';
+/** A door of a container: the anchor it belongs to, its hinge (world), the axis it turns on and how far it opens. */
+export interface DoorMeta { anchor: string; pivot: [number, number, number]; axis: 'x' | 'y'; angle: number }
 /** c: color sRGB · r: rugosidad · m: metalicidad · p: patrón (ver materials.ts) · b: cubo */
 export interface Mat { c: number; r?: number; m?: number; p?: number; b?: Bucket }
 
@@ -32,7 +35,18 @@ export class Builder {
   private stack: Matrix4[] = [new Matrix4()];
   /** key for 'front' parts (one fading mesh per container) */
   frontKey = '';
+  /** current door (parts with bucket 'door' go to `door:<doorKey>`) and every door built so far */
+  doorKey = '';
+  readonly doors = new Map<string, DoorMeta>();
   tris = 0;
+
+  /** Starts a door of `anchor`: its hinge at `pivot` (current local frame), turning on `axis` by `angle` radians to open. */
+  door(anchor: string, pivot: [number, number, number], axis: 'x' | 'y', angle: number) {
+    const n = [...this.doors.values()].filter((d) => d.anchor === anchor).length;
+    this.doorKey = `${anchor}#${n}`;
+    _v.set(pivot[0], pivot[1], pivot[2]).applyMatrix4(this.top);
+    this.doors.set(this.doorKey, { anchor, pivot: [_v.x, _v.y, _v.z], axis, angle });
+  }
 
   push(t: Xf | Matrix4) { this.stack.push(this.top.clone().multiply(t instanceof Matrix4 ? t : xf(t))); }
   pop() { if (this.stack.length > 1) this.stack.pop(); }
@@ -42,7 +56,7 @@ export class Builder {
   /** Appends a (temporary) geometry transformed by the current matrix and `t`, then disposes it. */
   add(g: BufferGeometry, mat: Mat, t?: Xf) {
     const bucket = mat.b ?? 'solid';
-    const key = bucket === 'front' ? `front:${this.frontKey}` : bucket;
+    const key = bucket === 'front' ? `front:${this.frontKey}` : bucket === 'door' ? `door:${this.doorKey}` : bucket;
     let b = this.bufs.get(key);
     if (!b) { b = new Buf(); this.bufs.set(key, b); }
     _m.copy(this.top);

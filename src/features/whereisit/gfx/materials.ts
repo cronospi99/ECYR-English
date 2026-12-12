@@ -6,7 +6,7 @@
  */
 import { BackSide, DoubleSide, GreaterDepth, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
-  Fn, If, abs, attribute, clamp, dot, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
+  bumpMap, Fn, If, abs, attribute, clamp, dot, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
   positionLocal, positionViewDirection, pow, sin, smoothstep, step, uniform, uv, vec3, max,
 } from 'three/tsl';
 
@@ -121,12 +121,68 @@ function patternRough(scale: number) {
 }
 
 /**
+ * Micro-relief height for the pattern (0..1, recessed = 0): the grout between tiles, brick mortar, paver joints, plank
+ * seams, grass blades, bark/grain, weave, soil and fur. Fed to a bump node so the light catches real relief instead of
+ * painted lines. Desktop only (mobile keeps the cheaper flat normals).
+ */
+function patternHeight(scale: number) {
+  return Fn(() => {
+    const id = (pbr() as any).z;
+    const p = (positionLocal as any).mul(scale);
+    const h = float(0.5).toVar();
+    If(id.lessThan(0.5), () => {
+      h.assign(0.5);
+    }).ElseIf(id.lessThan(1.5), () => {
+      h.assign(mx_noise_float(p.mul(vec3(0.5, 22, 22))).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(2.5), () => {
+      const seamZ = smoothstep(0.0, 0.05, fract(p.z.div(0.22)));
+      const along = p.x.add(hash(floor(p.z.div(0.22))).mul(5.0)).div(1.25);
+      h.assign(seamZ.mul(smoothstep(0.0, 0.02, fract(along))).mul(0.85).add(mx_noise_float(p.mul(vec3(0.6, 4, 30))).mul(0.08)));
+    }).ElseIf(id.lessThan(3.5), () => {
+      h.assign(sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160))).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(4.5), () => {
+      const blades = mx_noise_float(p.mul(vec3(26, 6, 26)));
+      h.assign(blades.mul(0.5).add(0.5).add(mx_noise_float(p.mul(1.2)).mul(0.25)));
+    }).ElseIf(id.lessThan(5.5), () => {
+      h.assign(mx_noise_float(p.mul(28.0)).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(6.5), () => {
+      const row = floor(p.y.div(0.22));
+      const bx = p.x.add(p.z).div(0.48).add(row.mod(2).mul(0.5));
+      const brick = smoothstep(0.08, 0.14, fract(p.y.div(0.22))).mul(smoothstep(0.03, 0.07, fract(bx)));
+      h.assign(brick.mul(float(0.85).add(mx_noise_float(p.mul(18)).mul(0.15))));
+    }).ElseIf(id.lessThan(7.5), () => {
+      h.assign(smoothstep(0.03, 0.06, fract(p.x.add(p.z).div(0.16))).mul(smoothstep(0.03, 0.06, fract(p.y.div(0.16)))));
+    }).ElseIf(id.lessThan(8.5), () => {
+      const row = floor(p.z.div(0.6));
+      const j = smoothstep(0.02, 0.06, fract(p.z.div(0.6))).mul(smoothstep(0.02, 0.06, fract(p.x.div(0.6).add(row.mod(2).mul(0.5)))));
+      h.assign(j.mul(float(0.85).add(mx_noise_float(p.mul(9)).mul(0.15))));
+    }).ElseIf(id.lessThan(9.5), () => {
+      h.assign(0.5);
+    }).ElseIf(id.lessThan(10.5), () => {
+      h.assign(mx_noise_float(p.mul(9.0)).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(11.5), () => {
+      h.assign(mx_noise_float(p.mul(vec3(2.5, 2.5, 5))).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(12.5), () => {
+      h.assign(0.5);
+    }).ElseIf(id.lessThan(13.5), () => {
+      h.assign(mx_noise_float(p.mul(vec3(2, 90, 90))).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(14.5), () => {
+      h.assign(mx_noise_float(p.mul(16.0)).mul(0.5).add(0.5));
+    }).Else(() => {
+      h.assign(mx_noise_float(p.mul(vec3(30, 60, 30))).mul(0.5).add(0.5));
+    });
+    return h;
+  });
+}
+
+/**
  * Opaque PBR material for merged geometry. `scale` converts local units to pattern units (1 for the static scene in
  * metres; objects are modelled 1 unit tall). `opacity` (uniform) is used by the fading container fronts.
  */
-export function uberMaterial(opts: { scale?: number; lite?: boolean; opacity?: UniformNode<'float', number> } = {}) {
+export function uberMaterial(opts: { scale?: number; lite?: boolean; bump?: number; opacity?: UniformNode<'float', number> } = {}) {
   const m = new MeshStandardNodeMaterial();
   const sc = opts.scale ?? 1;
+  if (opts.bump && !opts.lite) m.normalNode = bumpMap(patternHeight(sc)(), float(opts.bump));
   m.colorNode = opts.lite ? col() : patternColor(sc)();
   m.roughnessNode = clamp(opts.lite ? (pbr() as any).x : patternRough(sc)(), 0.04, 1);
   m.metalnessNode = (pbr() as any).y;

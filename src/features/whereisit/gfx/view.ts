@@ -7,7 +7,7 @@ import type { SceneDef } from '../engine';
 import { acquire, engineStats, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
 
 export type { HeldObj, ViewObj };
-export interface ViewHandle { update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void }
+export interface ViewHandle { update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void; toggleDoor(anchor: string): boolean }
 
 interface View { host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
 const stack: View[] = [];
@@ -38,6 +38,10 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
       e.setScene(scene);
       e.sync(objs, held);
       e.thumbs(scene.objects);
+    },
+    toggleDoor(anchor) {
+      if (gone || stack[stack.length - 1] !== v || e.lost) return false;
+      return e.toggleDoor(anchor);
     },
     release() {
       if (gone) return;

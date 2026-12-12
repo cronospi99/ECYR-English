@@ -14,11 +14,14 @@ const EYE = 0x15161a, WHITE = 0xffffff;
 
 export type ObjType =
   | 'cat' | 'dog' | 'ball' | 'cup' | 'key' | 'hat' | 'book' | 'teddy' | 'plate' | 'apple' | 'bread' | 'milk' | 'egg' | 'cheese'
-  | 'pencil' | 'backpack' | 'ruler' | 'scissors' | 'frog' | 'bicycle' | 'car' | 'umbrella' | 'kite' | 'duck' | 'gift';
+  | 'pencil' | 'backpack' | 'ruler' | 'scissors' | 'frog' | 'bicycle' | 'car' | 'umbrella' | 'kite' | 'duck'
+  | 'basket' | 'banana' | 'kettle' | 'spoon' | 'glasses' | 'phone' | 'suitcase' | 'letter' | 'coffee' | 'gift';
 
 export function objType(o: { id: string; word: string }): ObjType {
   const w = `${o.id} ${o.word}`.toLowerCase();
   const T: [RegExp, ObjType][] = [
+    [/basket/, 'basket'], [/banana/, 'banana'], [/kettle|teapot/, 'kettle'], [/spoon|\bfork\b/, 'spoon'], [/glasses|spectacles/, 'glasses'],
+    [/phone|mobile/, 'phone'], [/suitcase|luggage/, 'suitcase'], [/letter|envelope/, 'letter'], [/coffee/, 'coffee'],
     [/\bcat\b|kitten/, 'cat'], [/\bdog\b|puppy/, 'dog'], [/ball/, 'ball'], [/\bcup\b|mug/, 'cup'], [/\bkey/, 'key'], [/\bhat\b|\bcap\b/, 'hat'],
     [/teddy/, 'teddy'], [/\bbook/, 'book'], [/plate|dish/, 'plate'], [/apple/, 'apple'], [/bread|loaf|baguette/, 'bread'], [/milk/, 'milk'],
     [/\begg/, 'egg'], [/cheese/, 'cheese'], [/pencil|\bpen\b|crayon/, 'pencil'], [/backpack|school ?bag|\bbag\b/, 'backpack'], [/ruler/, 'ruler'],
@@ -34,7 +37,9 @@ export const DIMS: Record<ObjType, Dims> = {
   hat: { w: 1.45, d: 1.45 }, book: { w: 0.78, d: 0.28 }, teddy: { w: 0.78, d: 0.6 }, plate: { w: 0.92, d: 0.35 }, apple: { w: 0.95, d: 0.95 },
   bread: { w: 0.7, d: 0.55 }, milk: { w: 0.5, d: 0.5 }, egg: { w: 0.5, d: 0.5 }, cheese: { w: 0.85, d: 0.5 }, pencil: { w: 0.16, d: 0.16 },
   backpack: { w: 0.72, d: 0.45 }, ruler: { w: 0.22, d: 0.06 }, scissors: { w: 0.45, d: 0.08 }, frog: { w: 0.9, d: 0.8 }, bicycle: { w: 1.7, d: 0.3 },
-  car: { w: 2.1, d: 0.95 }, umbrella: { w: 1.15, d: 1.15 }, kite: { w: 0.75, d: 0.12 }, duck: { w: 0.95, d: 0.6 }, gift: { w: 0.9, d: 0.9 },
+  car: { w: 2.1, d: 0.95 }, umbrella: { w: 1.15, d: 1.15 }, kite: { w: 0.75, d: 0.12 }, duck: { w: 0.95, d: 0.6 },
+  basket: { w: 1.25, d: 0.85 }, banana: { w: 1.6, d: 0.5 }, kettle: { w: 1.15, d: 0.8 }, spoon: { w: 0.22, d: 0.08 }, glasses: { w: 2.6, d: 0.9 },
+  phone: { w: 0.52, d: 0.1 }, suitcase: { w: 0.85, d: 0.38 }, letter: { w: 1.45, d: 0.06 }, coffee: { w: 0.62, d: 0.62 }, gift: { w: 0.9, d: 0.9 },
 };
 
 function eyes(b: Builder, y: number, z: number, sep: number, r: number) {
@@ -325,6 +330,89 @@ function duck(b: Builder) {
   }
 }
 
+function basket(b: Builder) {
+  const wick = { c: 0xb5814a, r: 0.85, p: P.fabric }, dark = pl(0x7a5230, 0.8);
+  b.boxB(0.98, 0.5, 0.64, {}, wick, 0.04);
+  for (let i = 0; i < 4; i++) b.boxB(1.0, 0.025, 0.66, { y: 0.08 + i * 0.12 }, dark);
+  b.boxB(1.02, 0.05, 0.68, { y: 0.48 }, dark, 0.015);
+  b.boxB(0.94, 0.12, 0.6, { y: 0.44 }, { c: 0xe8434f, r: 0.8, p: P.checker });
+  b.torus(0.38, 0.03, { y: 0.52 }, dark, Math.PI, 6, 18);
+  b.sphere(0.1, { x: 0.22, y: 0.55, z: 0.1 }, pl(0xd9343b, 0.3), 10, 8);
+}
+
+function banana(b: Builder) {
+  const y = { c: 0xf7d33c, r: 0.45 };
+  b.with({ y: 0.12 }, () => {
+    for (const [z, rot] of [[-0.1, 0.12], [0, 0], [0.1, -0.12]] as const)
+      b.torus(0.6, 0.11, { y: 0.62, z, rz: Math.PI * 1.22 + rot, sz: 0.85 }, y, Math.PI * 0.55, 10, 18);
+  });
+  b.cyl(0.04, 0.035, 0.14, { x: 0.02, y: 0.88, rz: -0.25 }, pl(0x7a5a2a, 0.8), 6);
+  for (const s of [-1, 1]) b.sphere(0.03, { x: s * 0.62, y: 0.27, z: 0 }, pl(0x4a3a20, 0.8), 6, 4);
+}
+
+function kettle(b: Builder) {
+  const m = mt(0xd8dde3, 0.22), blk = pl(0x23262b, 0.5);
+  b.lathe([[0.001, 0], [0.3, 0], [0.37, 0.12], [0.38, 0.42], [0.3, 0.62], [0.12, 0.7], [0.001, 0.7]], {}, m, 28);
+  b.cylB(0.3, 0.3, 0.03, {}, blk, 24);
+  b.cylB(0.06, 0.08, 0.06, { y: 0.69 }, blk, 12);
+  b.rod([0.3, 0.22, 0], [0.55, 0.52, 0], 0.045, m, 10);
+  b.cyl(0.055, 0.045, 0.06, { x: 0.57, y: 0.55, rz: -0.6 }, m, 10);
+  b.torus(0.28, 0.04, { y: 0.66, rx: Math.PI / 2, sz: 1, ry: Math.PI / 2, sx: 0.85 }, blk, Math.PI, 8, 16);
+}
+
+function spoon(b: Builder) {
+  const m = mt(0xd9dee4, 0.18);
+  b.sphere(0.1, { y: 0.84, sx: 0.85, sy: 1.5, sz: 0.25 }, m, 14, 10);
+  b.box(0.045, 0.66, 0.02, { y: 0.36 }, m);
+  b.sphere(0.04, { y: 0.03, sx: 1.2, sy: 0.9, sz: 0.4 }, m, 8, 6);
+}
+
+function glasses(b: Builder) {
+  const f = pl(0x1f2328, 0.35), lens = { c: 0xbfe3ff, b: 'glass' as const };
+  for (const s of [-1, 1]) {
+    b.torus(0.21, 0.035, { x: s * 0.26, y: 0.32, sy: 0.8 }, f, Math.PI * 2, 8, 24);
+    b.cyl(0.2, 0.2, 0.01, { x: s * 0.26, y: 0.32, rx: Math.PI / 2, sz: 0.8 }, lens, 24);
+    b.rod([s * 0.47, 0.36, 0], [s * 0.5, 0.36, -0.42], 0.022, f, 6);
+  }
+  b.torus(0.07, 0.025, { y: 0.36 }, f, Math.PI, 6, 10);
+}
+
+function phone(b: Builder) {
+  b.boxB(0.48, 0.96, 0.07, {}, pl(0x23262b, 0.3), 0.04);
+  b.box(0.42, 0.84, 0.005, { y: 0.49, z: 0.037 }, { c: 0x5aa9ff, b: 'glow' });
+  b.box(0.1, 0.018, 0.005, { y: 0.93, z: 0.037 }, pl(0x111111, 0.3));
+  for (let i = 0; i < 3; i++) b.box(0.08, 0.08, 0.004, { x: -0.12 + i * 0.12, y: 0.74, z: 0.04 }, pl([0xffd23f, 0x2fd27a, 0xff4d6d][i] as number, 0.4));
+}
+
+function suitcase(b: Builder) {
+  const m = { c: 0x3d7ad6, r: 0.45 }, blk = pl(0x23262b, 0.5);
+  b.boxB(0.8, 0.82, 0.34, { y: 0.06 }, m, 0.05);
+  for (const x of [-0.2, 0.2]) b.boxB(0.04, 0.82, 0.35, { x, y: 0.06 }, pl(0x2a5ea8, 0.5));
+  b.box(0.06, 0.14, 0.04, { x: -0.18, y: 0.95 }, blk);
+  b.box(0.06, 0.14, 0.04, { x: 0.18, y: 0.95 }, blk);
+  b.box(0.42, 0.04, 0.04, { y: 1.0 }, blk);
+  for (const x of [-0.32, 0.32]) b.sphere(0.045, { x, y: 0.045, z: 0.1 }, blk, 8, 6);
+  b.box(0.16, 0.1, 0.01, { x: 0.22, y: 0.62, z: 0.175 }, pl(0xffd23f, 0.5));
+}
+
+function letter(b: Builder) {
+  const paper = { c: 0xfaf6ec, r: 0.8 }, line = pl(0xd9cfb8, 0.8);
+  b.boxB(1.4, 1.0, 0.04, {}, paper);
+  b.extrude([[-0.7, 1.0], [0.7, 1.0], [0, 0.45]], 0.005, { z: 0.022 }, line);
+  b.extrude([[-0.7, 0], [0, 0.48], [-0.7, 0.95]], 0.004, { z: 0.021 }, { c: 0xf1eadb, r: 0.8 });
+  b.extrude([[0.7, 0], [0, 0.48], [0.7, 0.95]], 0.004, { z: 0.021 }, { c: 0xf1eadb, r: 0.8 });
+  b.box(0.22, 0.26, 0.006, { x: 0.5, y: 0.78, z: 0.026 }, pl(0xe8434f, 0.5));
+  b.cyl(0.1, 0.1, 0.01, { y: 0.47, z: 0.03, rx: Math.PI / 2 }, pl(0xb3262e, 0.4), 16);
+}
+
+function coffee(b: Builder) {
+  b.lathe([[0.001, 0], [0.22, 0], [0.3, 0.86], [0.001, 0.86]], {}, { c: 0xf5efe6, r: 0.6 }, 24);
+  b.lathe([[0.25, 0.3], [0.285, 0.62], [0.282, 0.62], [0.247, 0.3]], {}, { c: 0x8a5a33, r: 0.9, p: P.fabric }, 24);
+  b.cylB(0.32, 0.32, 0.07, { y: 0.85 }, pl(0x3a2a20, 0.4), 24);
+  b.cylB(0.25, 0.3, 0.06, { y: 0.92 }, pl(0x3a2a20, 0.4), 24);
+  b.cyl(0.04, 0.04, 0.02, { x: 0.12, y: 0.99 }, pl(0x111111, 0.4), 8);
+}
+
 function gift(b: Builder) {
   b.boxB(0.82, 0.75, 0.82, {}, pl(0x8b7cf6, 0.5), 0.04);
   b.boxB(0.84, 0.75, 0.12, { y: 0.0 }, pl(0xffd23f, 0.4));
@@ -334,10 +422,11 @@ function gift(b: Builder) {
 }
 
 const BUILD: Record<ObjType, (b: Builder) => void> = {
-  cat, dog, ball, cup, key, hat, book, teddy, plate, apple, bread, milk, egg, cheese, pencil, backpack, ruler, scissors, frog, bicycle, car, umbrella, kite, duck, gift,
+  cat, dog, ball, cup, key, hat, book, teddy, plate, apple, bread, milk, egg, cheese, pencil, backpack, ruler, scissors, frog, bicycle, car, umbrella, kite, duck,
+  basket, banana, kettle, spoon, glasses, phone, suitcase, letter, coffee, gift,
 };
 export const buildObject = (b: Builder, t: ObjType) => BUILD[t](b);
 /** Objects that naturally float / swim. */
 export const FLOATS = new Set<ObjType>(['kite']);
 /** Objects modelled side-on (long in x): they turn less to face the camera. */
-export const SIDEWAYS = new Set<ObjType>(['bicycle', 'car', 'duck']);
+export const SIDEWAYS = new Set<ObjType>(['bicycle', 'car', 'duck', 'banana', 'glasses', 'letter']);
