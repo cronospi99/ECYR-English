@@ -205,3 +205,55 @@
 .bg[data-theme='medical'] .bh-card .nm em { color: #4F7A80; font-style: normal; }
 .bg[data-theme='medical'] .bh-hist li { background: #D7F3EF; }
 .bw[data-theme='medical'] { background: #031C20F2; }
+
+/* ------------------------------------------------------------------ polish (Dec 2026): ticket, progress ring, dauber pop, host meter + spotlight */
+/* Phone ticket: B-I-N-G-O header + a card that fits the screen height (360x640 up to tall phones). */
+.bp-ticket { width: 100%; display: grid; gap: 6px; padding: 8px 8px 10px; border-radius: calc(var(--radius) + 6px); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 10px 24px rgba(0,0,0,.25); transition: box-shadow .3s; }
+.bp-ticket .bc-grid { max-width: min(100%, 420px, calc((100vh - 330px) * var(--cols, 3) * 13 / (14 * var(--rows, 3)))); max-width: min(100%, 420px, max(232px, calc((100dvh - 330px) * var(--cols, 3) * 13 / (14 * var(--rows, 3))))); }
+.bp-ticket .bc-grid[data-cols='2'] { max-width: min(100%, 300px); }
+.bp-ticket.hot { box-shadow: inset 0 0 0 2px var(--accent), 0 0 26px rgba(246,180,44,.35), 0 10px 24px rgba(0,0,0,.25); animation: bp-hot 1.3s ease-in-out infinite; }
+.bp-ticket.full { box-shadow: inset 0 0 0 2px var(--ok), 0 0 30px rgba(31,157,85,.45), 0 10px 24px rgba(0,0,0,.25); }
+@keyframes bp-hot { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 40px rgba(246,180,44,.55), 0 10px 24px rgba(0,0,0,.25); } }
+.bp-letters { display: flex; justify-content: space-around; width: 100%; max-width: 420px; margin: 0 auto; font: 800 20px/1 var(--font-display); letter-spacing: .02em; color: var(--accent); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.bp-letters span { display: inline-block; animation: bp-letter .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes bp-letter { from { transform: translateY(-10px) scale(.6); opacity: 0; } }
+
+/* Header progress ring in place of the plain "3/12". */
+.bp-ring { position: relative; width: 48px; height: 48px; flex: none; display: grid; place-items: center; }
+.bp-ring svg { position: absolute; inset: 0; }
+.bp-ring .trk { fill: none; stroke: rgba(255,255,255,.16); stroke-width: 4; }
+.bp-ring .val { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.3,1.2,.5,1), stroke .3s; }
+.bp-ring.full .val { stroke: var(--ok); }
+.bp-ring.hot { animation: bp-ring 1.3s ease-in-out infinite; }
+.bp-ring b { position: relative; font: 800 17px/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+@keyframes bp-ring { 50% { transform: scale(1.08); } }
+
+/* Clue panel: "Clue N" as a pill and a soft slide-in when the clue changes. */
+.bp-clue small { align-self: flex-start; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: #14213D; font-weight: 800; letter-spacing: .06em; }
+.bg[data-theme='british-royal'] .bp-clue small { color: #14213D; }
+.bp-clue > span { animation: bp-clue-in .32s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes bp-clue-in { from { transform: translateY(8px); opacity: 0; } }
+
+/* Mark feedback: a dauber pop on the themed cells. */
+.bg:is([data-theme='diwali'],[data-theme='medical']) .bc-cell.is-marked { animation: bc-pop .42s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bc-pop { 0% { transform: scale(.9); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+/* BINGO! button: light sweep across it. */
+.bp-bingo { position: relative; overflow: hidden; }
+.bp-bingo::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-120%); animation: bp-shine 2.2s ease-in-out infinite; pointer-events: none; }
+@keyframes bp-shine { 60%, 100% { transform: translateX(320%); } }
+
+/* Host: called/total meter, glossier ball, slow spotlight behind the revealed card. */
+.bh-meter { height: max(6px, calc(var(--k) * .5)); border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin: calc(var(--k) * -.3) 0 calc(var(--k) * .9); }
+.bh-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff)); transition: width .6s cubic-bezier(.3,1.1,.5,1); }
+.bh-ball { position: relative; }
+.bh-ball::after { content: ''; position: absolute; left: 14%; top: 9%; width: 36%; height: 22%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); pointer-events: none; }
+.bh-center > * { position: relative; z-index: 1; }
+.bh-center::before { content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--k) * 40); aspect-ratio: 1; margin: calc(var(--k) * -20) 0 0 calc(var(--k) * -20); border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255,236,170,.13) 0 9deg, transparent 9deg 24deg); -webkit-mask: radial-gradient(closest-side, #000 25%, transparent 100%); mask: radial-gradient(closest-side, #000 25%, transparent 100%); opacity: 0; transition: opacity .6s; pointer-events: none; z-index: 0; }
+.bh-center.shown::before { opacity: 1; animation: bh-rays 40s linear infinite; }
+@keyframes bh-rays { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-ticket.hot, .bp-letters span, .bp-ring.hot, .bp-clue > span, .bp-bingo::after, .bh-center.shown::before { animation: none !important; }
+  .bp-ring .val, .bh-meter i { transition: none; }
+}

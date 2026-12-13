@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — BINGO: PULIDO VISUAL Y MÚSICA GLITCH HOP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni se cambió ningún texto, audio ni
+imagen; la música anterior de cada tema sigue disponible.
+
+  • Música nueva "glitch hop" para el Bingo (110 bpm, re menor, unos 70 s en
+    bucle), hecha con WebAudio igual que las demás, distinta a Border Hop.
+    Suena por defecto en todos los temas y respeta volumen y silencio.
+  • Botón "Track" (tecla T en la pantalla clásica) para cambiar entre el
+    glitch hop y la música original del tema; la elección se recuerda.
+  • Celular: el cartón se ajusta al alto de la pantalla (cabe en 360x640 y
+    aprovecha teléfonos altos), encabezado B-I-N-G-O, anillo de progreso en
+    lugar de "3/12", aviso "One more square to go!" con brillo cuando falta
+    una casilla, pista con etiqueta "Clue N" y entrada suave, marca con
+    rebote y botón BINGO! con destello.
+  • Pantalla grande: barra de pistas cantadas, bola con brillo, rayos de luz
+    lentos detrás de la tarjeta revelada y jugadores que entran con
+    animación. Todo respeta "reducir movimiento".
+
+
+======================================================================
 DICIEMBRE 2026 — TAXI RUSH: CALLES ANCHAS, COLINAS Y CIUDAD CON MÁS VIDA
 ======================================================================
 
