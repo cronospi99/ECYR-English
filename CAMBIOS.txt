@@ -29,6 +29,8 @@ Sin pasos en Supabase. Sin cambios en textos, audios ni imágenes.
     inicio con tamaño cómodo para el dedo; los buscadores ya no hacen zoom en
     iPhone al escribir.
 
+
+======================================================================
 DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: IELTS, TOEFL E iTEP
 ======================================================================
 
