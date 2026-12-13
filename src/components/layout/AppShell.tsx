@@ -95,7 +95,7 @@ function MobileTopBar() {
               <span className="truncate">{target.label}</span>
             </button>
           ) : (
-            <Link to="/" aria-label="Home">
+            <Link to="/" aria-label="Home" className="-ml-1 inline-flex h-11 min-w-11 items-center px-1">
               <Logo compact />
             </Link>
           )}

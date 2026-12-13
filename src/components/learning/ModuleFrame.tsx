@@ -25,6 +25,7 @@ export function ModuleFrame({
   backTo,
   accent = 'var(--blue)',
   immersive = false,
+  landscape = false,
 }: {
   src: string;
   title: string;
@@ -32,6 +33,8 @@ export function ModuleFrame({
   accent?: string;
   /** Games draw their own "back to Games" and full-screen buttons: no platform bar over them. */
   immersive?: boolean;
+  /** Built as a 16:9 stage (projector games, the books): on a phone held upright it turns sideways to fill the screen. */
+  landscape?: boolean;
 }) {
   const navigate = useNavigate();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -88,7 +91,7 @@ export function ModuleFrame({
   };
 
   return (
-    <div ref={shell} className="fixed inset-0 bg-black">
+    <div ref={shell} className="fixed inset-0 overflow-hidden bg-black">
       {!loaded && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/80">
           <Spinner className="h-8 w-8" />
@@ -105,7 +108,7 @@ export function ModuleFrame({
           unwatch.current = watchFrame(frame.current, src.split(/[?#]/)[0]!.replace(/^\/modules\//, ''));
         }}
         allow="microphone; autoplay; fullscreen; clipboard-write; speaker-selection"
-        className={cn('h-full w-full border-0 transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
+        className={cn('h-full w-full border-0 transition-opacity duration-500', landscape && 'frame-landscape', loaded ? 'opacity-100' : 'opacity-0')}
       />
       {immersive ? null : collapsed ? (
         <FloatingHandle onOpen={() => setCollapsed(false)} />

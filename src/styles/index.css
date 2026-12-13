@@ -438,3 +438,27 @@ html.reduce-motion *::after {
 .skip-link:focus-visible {
   transform: none;
 }
+
+/* 16:9 stage games and books on a phone held upright: turn the frame sideways so the stage fills the screen
+   (like a native landscape game). Taps still land where they look, since the browser maps them through the rotation. */
+@media (orientation: portrait) and (max-width: 820px) and (pointer: coarse) {
+  .frame-landscape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vh !important;
+    width: 100dvh !important;
+    height: 100vw !important;
+    transform-origin: top left;
+    transform: translateX(100vw) rotate(90deg);
+  }
+}
+
+/* iPhone zooms the whole page when a text field under 16px gets focus: keep search and note fields at 16px on touch screens. */
+@media (pointer: coarse) {
+  input.text-\[13px\], input.text-\[14px\], input.text-\[15px\],
+  textarea.text-\[13px\], textarea.text-\[14px\], textarea.text-\[15px\],
+  select.text-\[13px\], select.text-\[14px\], select.text-\[15px\] {
+    font-size: 16px;
+  }
+}

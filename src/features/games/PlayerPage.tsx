@@ -9,6 +9,8 @@ import NotFound from '../NotFound';
 
 /** Team games that can also be played by one learner (they report 'solo' then). */
 const SOLO_CAPABLE = new Set(['two-truths-colombia', 'too-good-to-be-true']);
+/** Drawn as a fixed 16:9 stage: on an upright phone the frame turns sideways instead of shrinking to a strip. */
+const LANDSCAPE = new Set(['jeopardy', 'would-you-rather', 'earth-modals', 'interchange-a1', 'interchange-a2', 'interchange-b1', 'passages-1-b2', 'passages-2-c1']);
 
 declare const __BUILD_ID__: string;
 
@@ -36,5 +38,5 @@ export default function PlayerPage() {
   // A join QR (e.g. Da World's class room) lands here as /play/<slug>#join=CODE: the code goes on to the game.
   const join = /^#join=[A-Za-z0-9]{4,8}$/.test(location.hash) ? location.hash : '';
   const src = `${m.src}?v=${__BUILD_ID__}${SOLO_CAPABLE.has(m.slug) && role !== 'teacher' ? '&mode=solo' : ''}${join}`;
-  return <ModuleFrame src={src} title={m.title} backTo={backTo} accent={m.accent} immersive={m.kind === 'game'} />;
+  return <ModuleFrame src={src} title={m.title} backTo={backTo} accent={m.accent} immersive={m.kind === 'game'} landscape={LANDSCAPE.has(m.slug)} />;
 }
