@@ -14,6 +14,7 @@ async function shot(page: Page, name: string) {
 }
 
 async function drive(page: Page, shift: number, quality: string, tag: string) {
+  test.skip(test.info().project.name !== 'desktop', 'solo en computador');
   const errors = await guard(page);
   const gl: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error' && GL_ERROR.test(m.text())) gl.push(m.text().slice(0, 300)); });
@@ -55,7 +56,6 @@ async function drive(page: Page, shift: number, quality: string, tag: string) {
 }
 
 test.describe('Taxi Rush en pantalla', () => {
-  test.skip(({ browserName }, info) => info.project.name !== 'desktop', 'solo en computador');
   test.setTimeout(90_000);
   test('turno de día en calidad alta', async ({ page }) => { await drive(page, 2, 'high', 'day-high'); });
   test('turno de noche en calidad media', async ({ page }) => { await drive(page, 4, 'medium', 'night-medium'); });
