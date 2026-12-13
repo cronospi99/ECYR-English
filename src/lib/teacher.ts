@@ -140,3 +140,18 @@ export async function claimSharedStudent(id: string): Promise<void> {
   const { error } = await supabase.rpc('claim_shared_student', { p_student: id });
   if (error) throw new Error(error.message);
 }
+
+/**
+ * Minutes of use of the teacher's students (supabase/migrations/25_class_usage.sql).
+ * Returns null when the function is not installed yet, so the panel can fall back
+ * to active days from the synced progress.
+ */
+export async function loadClassUsage(days = 30): Promise<Map<string, import('@/lib/classInsights').UsageRow> | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('class_usage', { p_days: days });
+  if (error) return null;
+  const rows = (data ?? []) as { user_id: string; minutes7: number | string; minutes: number | string; active_days: number | string; last_at: string | null }[];
+  return new Map(
+    rows.map((r) => [r.user_id, { minutes7: Number(r.minutes7) || 0, minutes30: Number(r.minutes) || 0, activeDays30: Number(r.active_days) || 0, lastAt: r.last_at }]),
+  );
+}

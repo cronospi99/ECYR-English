@@ -92,6 +92,9 @@ try "T1 quita a S2 de T2" $A $T1 "select public.remove_student('$S2')"
 try "T1 reclama S2 (no compartido)" $A $T1 "select public.claim_shared_student('$S2')"
 try "T1 comparte alumno (admin)" $A $T1 "select public.admin_share_student('$S2','$T1')"
 try "T1 lee estadísticas (no admin)" $A $T1 "select public.usage_overview(30)"
+try "T1 ve el uso de S2 (otra clase)" $A $T1 "select count(*) from public.class_usage(30) where user_id='$S2'"
+try "S1 ve el uso de la clase" $A $S1 "select count(*) from public.class_usage(30)"
+try "anon ve el uso de la clase" anon "" "select count(*) from public.class_usage(30)"
 try "T1 revisa entrega de S2" $A $T1 "select public.review_submission((select id from public.submissions where student_id='$S2'),'x','[]',1,null,null,null,true)"
 try "T1 califica assignment de T2" $A $T1 "select public.review_assignment('00000000-0000-0000-0000-0000000000e2','$S2','x',100,false)"
 try "T1 borra tablero de T2" $A $T1 "select public.delete_live_board('00000000-0000-0000-0000-0000000000c2')"
@@ -137,6 +140,7 @@ ok "Dueño lee estadísticas" $A $O "select public.usage_overview(30)"
 ok "Dueño crea invitación" $A $O "select public.create_teacher_invite('x',7)"
 ok "anon revisa invitación (registro)" anon "" "select public.check_teacher_invite('INVO')"
 ok "anon consulta progress (políticas sin error)" anon "" "select count(*) from public.progress"
+ok "T2 ve el uso de su clase" $A $T2 "select count(*) from public.class_usage(30)"
 
 echo
 if [ "$FAILS" -gt 0 ]; then echo "RESULTADO: $FAILS problema(s)"; exit 1; fi
