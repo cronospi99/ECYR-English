@@ -7,6 +7,7 @@
 import type { Builder, Mat } from './mesh';
 import { P } from './mesh';
 import type { Frame, Kind } from './layout';
+import { bathtub, bed, drawerChest, toyBox, fence, filing, kennel, mirror, nightstand, pool, printer, shed, shower, tent, toilet, washer } from './home3d';
 
 // --------------------------------------------------------------------------------------------- palette
 const wood = (c = 0xa8703f, r = 0.55): Mat => ({ c, r, p: P.wood });
@@ -29,7 +30,7 @@ export function rng(seed: string) {
 }
 const BOOKS = [0xc0392b, 0x2e86de, 0x27ae60, 0xf39c12, 0x8e44ad, 0x16a085, 0xd35400, 0x34495e, 0xe84393, 0xf1c40f];
 
-type Ctx = { b: Builder; W: number; H: number; D: number; S: number; f: Frame; kind: Kind; r: () => number };
+export type Ctx = { b: Builder; W: number; H: number; D: number; S: number; f: Frame; kind: Kind; r: () => number };
 
 // --------------------------------------------------------------------------------------------- wall things
 function window_({ b, W, H, D, kind }: Ctx) {
@@ -224,21 +225,8 @@ function bookshelf({ b, W, H, D, f, r }: Ctx) {
   });
 }
 
-function chest({ b, W, H, D, f }: Ctx) {
-  const wm = wood(0xb0773f, 0.5), t = 0.03, leg = H * 0.08;
-  for (const x of [-1, 1]) for (const z of [-1, 1]) b.cylB(0.025, 0.02, leg, { x: x * (W / 2 - 0.05), z: -D / 2 + z * (D / 2 - 0.05) }, wood(0x5c3a20), 8);
-  b.boxB(t, H - leg, D, { x: -W / 2 + t / 2, y: leg, z: -D / 2 }, wm);
-  b.boxB(t, H - leg, D, { x: W / 2 - t / 2, y: leg, z: -D / 2 }, wm);
-  b.boxB(W + 0.04, t * 1.3, D + 0.03, { y: H - t * 1.3, z: -D / 2 + 0.01 }, wood(0x9a6235, 0.45), 0.01);
-  b.boxB(W, H - leg, 0.02, { y: leg, z: -D + 0.01 }, wm);
-  const sh = f.shelves.map((y) => y - f.y0);
-  for (const y of sh) b.boxB(W - 2 * t, 0.02, D - 0.02, { y: y - 0.02, z: -D / 2 }, wm);
-  b.frontKey = f.id;
-  const n = 3, dh = (H - leg - t * 1.3) / n;
-  for (let i = 0; i < n; i++) {
-    b.box(W - 0.02, dh - 0.02, 0.025, { y: leg + dh * (i + 0.5), z: -0.0125 }, front(wood(0xc8894a, 0.45)), 0.008);
-    for (const x of [-0.25, 0.25]) b.sphere(0.022, { x: x * W, y: leg + dh * (i + 0.5), z: 0.012 }, front(metal(0xd4af37, 0.3)), 10, 8);
-  }
+function chest(ctx: Ctx) {
+  drawerChest(ctx, { body: 0xb0773f, front: 0xc8894a, top: 0x9a6235, legs: true });
 }
 
 // --------------------------------------------------------------------------------------------- kitchen
@@ -713,7 +701,7 @@ export function buildAnchor(b: Builder, f: Frame, kind: Kind, word: string) {
     case 'lamp': return lamp(ctx);
     case 'tv': return tv(ctx);
     case 'plant': return plant(ctx);
-    case 'box': return box_(ctx);
+    case 'box': return /toy/i.test(word) ? toyBox(ctx) : box_(ctx);
     case 'bookshelf': return bookshelf(ctx);
     case 'chest': return chest(ctx);
     case 'cupboard': return cupboard(ctx);
@@ -735,6 +723,20 @@ export function buildAnchor(b: Builder, f: Frame, kind: Kind, word: string) {
     case 'pond': return pond(ctx);
     case 'picnic': return picnic(ctx);
     case 'slide': return slide(ctx);
+    case 'mirror': return mirror(ctx);
+    case 'bathtub': return bathtub(ctx);
+    case 'toilet': return toilet(ctx);
+    case 'washer': return washer(ctx);
+    case 'shower': return shower(ctx);
+    case 'bed': return bed(ctx);
+    case 'nightstand': return nightstand(ctx);
+    case 'filing': return filing(ctx);
+    case 'printer': return printer(ctx);
+    case 'fence': return fence(ctx);
+    case 'shed': return shed(ctx);
+    case 'kennel': return kennel(ctx);
+    case 'tent': return tent(ctx);
+    case 'pool': return pool(ctx);
     default: return block(ctx);
   }
 }
@@ -743,6 +745,7 @@ export function buildAnchor(b: Builder, f: Frame, kind: Kind, word: string) {
 export function anchorShadow(f: Frame): [number, number, number, number] | null {
   if (f.mount !== 'floor') return null;
   const W = f.x1 - f.x0, D = f.zf - f.zb;
+  if (f.type === 'fence') return null;
   const k = f.type === 'tree' ? 0.75 : f.type === 'streetlight' || f.type === 'trafficlight' || f.type === 'lamp' ? 0.4 : 1.05;
   return [(f.x0 + f.x1) / 2, (f.zf + f.zb) / 2, W * k + 0.15, D * k + 0.15];
 }

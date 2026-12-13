@@ -7,13 +7,22 @@ import type { SceneDef } from '../engine';
 import { acquire, engineStats, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
 
 export type { HeldObj, ViewObj };
-export interface ViewHandle { update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void; toggleDoor(anchor: string): boolean }
+export interface ViewHandle {
+  update(scene: SceneDef, objs: ViewObj[], held: HeldObj | null): void; release(): void; toggleDoor(anchor: string): boolean;
+  /** turn the view by a drag of (dx, dy) pixels; release with the finger's speed (px/s) for inertia */
+  orbitBy(dx: number, dy: number): void; orbitRelease(vx?: number, vy?: number): void; home(): void;
+  /** tap at (0…1, 0…1) of the scene: opens / shuts what is there; the anchor it toggled or null */
+  tap(sx: number, sy: number): string | null;
+  /** told when the view leaves / comes back to its resting pose */
+  onOrbit(cb: (turned: boolean) => void): void;
+}
 
-interface View { host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
+interface View { orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
 const stack: View[] = [];
 
 function show(e: Engine, v: View) {
   e.attach(v.host);
+  e.onOrbit = (t) => v.orbit?.(t);
   if (!v.scene) return;
   e.setScene(v.scene);
   e.sync(v.objs, v.held);
@@ -27,7 +36,11 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
   stack.push(v);
   e.onLost = () => [...stack].forEach((x) => x.onLost());
   e.attach(host);
+  e.onOrbit = (t) => v.orbit?.(t);
   let gone = false;
+  let orbitCb: ((t: boolean) => void) | null = null;
+  const live = () => !gone && stack[stack.length - 1] === v && !e.lost;
+  v.orbit = (t) => orbitCb?.(t);
   return {
     update(scene, objs, held) {
       if (gone) return;
@@ -43,6 +56,15 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
       if (gone || stack[stack.length - 1] !== v || e.lost) return false;
       return e.toggleDoor(anchor);
     },
+    orbitBy(dx, dy) { if (live()) e.orbitBy(dx, dy); },
+    orbitRelease(vx, vy) { if (live()) e.orbitRelease(vx, vy); },
+    home() { if (live()) e.home(); },
+    tap(sx, sy) {
+      if (!live()) return null;
+      const id = e.pick(sx, sy);
+      return id && e.toggleDoor(id) ? id : null;
+    },
+    onOrbit(cb) { orbitCb = cb; },
     release() {
       if (gone) return;
       gone = true;

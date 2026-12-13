@@ -32,8 +32,10 @@ interface Obj {
   pulse: boolean; selected: boolean; phase: number; key: string; visible: boolean;
 }
 interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
-/** A container's doors (fridge, cupboard): one mesh per door, turned on its hinge by `cur` (0 shut … 1 open). */
-interface Doors { parts: { mesh: T.Mesh; axis: 'x' | 'y'; angle: number }[]; cur: number }
+/** A container's doors and drawers: one mesh per part, turned on its hinge (or slid out, axis 'z') by `cur` (0 shut … 1 open).
+ *  A part with a `band` (world y range) is a drawer or a shelf's door: it only opens for things at that height. */
+interface DoorPart { mesh: T.Mesh; axis: 'x' | 'y' | 'z'; angle: number; base: number; band?: [number, number]; cur: number }
+interface Doors { parts: DoorPart[]; cur: number }
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 const KILL_MS = 4000;
@@ -82,6 +84,11 @@ export class Engine {
   private doors = new Map<string, Doors>();
   /** containers the player opened by tapping them */
   private opened = new Set<string>();
+  /** the view the pupil turned by dragging: yaw / pitch offsets (radians) around the ground point at the screen centre,
+   *  their velocities, and whether a finger is on it. Limits are soft: past them a spring pulls the view back. */
+  private orb = { yaw: 0, pit: 0, rawY: 0, rawP: 0, vy: 0, vp: 0, drag: false, home: false, target: new T.Vector3(), R: 10, pitch: 0.4, lim: [0.35, -0.1, 0.42] as [number, number, number], turned: false };
+  /** called when the view leaves / returns to its resting pose (the DOM layers hide while it is turned) */
+  onOrbit: ((turned: boolean) => void) | null = null;
   private objs = new Map<string, Obj>();
   private world: World | null = null;
   private sceneKey = '';
@@ -195,6 +202,7 @@ export class Engine {
     this.ro = null;
     if (this.canvas.parentElement) this.canvas.remove();
     this.host = null;
+    this.resetOrbit();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
   }
@@ -234,7 +242,7 @@ export class Engine {
         m.position.set(...meta.pivot);
         m.castShadow = !this.lite; m.receiveShadow = !this.lite;
         const d = this.doors.get(meta.anchor) ?? { parts: [], cur: 0 };
-        d.parts.push({ mesh: m, axis: meta.axis, angle: meta.angle });
+        d.parts.push({ mesh: m, axis: meta.axis, angle: meta.angle, base: meta.pivot[2], band: meta.band, cur: 0 });
         this.doors.set(meta.anchor, d);
         this.root.add(m);
         continue;
@@ -251,7 +259,7 @@ export class Engine {
       const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.stat;
       const m = new T.Mesh(g, mat);
       m.castShadow = k === 'solid' && !this.lite;
-      m.receiveShadow = k === 'solid' && !this.lite;
+      m.receiveShadow = (k === 'solid' || k === 'shell') && !this.lite;
       if (k === 'glass') m.renderOrder = 1;
       this.statics.push(m);
       this.root.add(m);
@@ -278,6 +286,12 @@ export class Engine {
     this.camera.rotation.set(-c.pitch * Math.PI / 180, 0, 0);
     this.camera.updateProjectionMatrix();
     this.camera.updateMatrixWorld();
+    const pr = c.pitch * Math.PI / 180;
+    this.orb.pitch = pr;
+    this.orb.R = c.h / Math.sin(pr);
+    this.orb.target.set(0, 0, -c.h / Math.tan(pr));
+    this.orb.lim = w.kind === 'room' ? [0.42, -0.12, 0.5] : w.kind === 'street' ? [0.5, -0.15, 0.45] : [0.6, -0.08, 0.55];
+    this.resetOrbit();
     this.sun.color.setHex(look.sun.color);
     this.sun.intensity = look.sun.intensity;
     this.hemi.color.setHex(look.hemi.sky);
@@ -336,7 +350,7 @@ export class Engine {
       geos.push(g);
       const m = new T.Mesh(g, k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.obj);
       m.castShadow = k === 'solid' && !this.lite;
-      m.receiveShadow = k === 'solid' && !this.lite;
+      m.receiveShadow = (k === 'solid' || k === 'shell') && !this.lite;
       m.renderOrder = 2;
       if (k === 'solid') solid = g;
       meshes.push(m);
@@ -379,6 +393,7 @@ export class Engine {
 
   sync(list: ViewObj[], held: HeldObj | null) {
     if (!this.world) return;
+    if (held) this.home();
     const seen = new Set<string>();
     for (const v of list) {
       const isHeld = !!held && held.def.id === v.def.id;
@@ -444,11 +459,14 @@ export class Engine {
     let haloOn: Obj | null = null;
     const inside = new Set<string>();
     const hover = new Set<string>();
+    /** heights of the things that are (or are about to go) inside each container, to pick the right drawer */
+    const heights = new Map<string, number[]>();
     for (const o of this.objs.values()) {
       if (step(o.body, dt, this.reduced)) moving = true;
       const b = o.body, tg = b.target, s = tg.s;
       if (tg.support === 'in' && tg.anchor && b.mode !== 'held') inside.add(tg.anchor);
       if (tg.support === 'in' && tg.anchor && b.mode === 'held' && o.visible) hover.add(tg.anchor);
+      if (tg.support === 'in' && tg.anchor && (b.mode !== 'held' || o.visible)) (heights.get(tg.anchor) ?? heights.set(tg.anchor, []).get(tg.anchor)!).push(tg.y);
       let y = b.p[1];
       const floating = tg.support === 'air' || tg.support === 'water';
       if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; }
@@ -488,12 +506,25 @@ export class Engine {
     }
     // doors open while something is (or is about to go) inside, or after a tap; they close again when it leaves
     for (const [id, d] of this.doors) {
-      const want = inside.has(id) || hover.has(id) || this.opened.has(id) ? 1 : 0;
-      if (Math.abs(d.cur - want) > 0.002) { d.cur = this.reduced ? want : d.cur + Math.sign(want - d.cur) * Math.min(Math.abs(want - d.cur), dt * 2.6); moving = true; }
-      else d.cur = want;
-      const k = ease(d.cur);
-      for (const p of d.parts) { if (p.axis === 'y') p.mesh.rotation.y = p.angle * k; else p.mesh.rotation.x = p.angle * k; }
+      const busy = inside.has(id) || hover.has(id), tapped = this.opened.has(id);
+      const ys = heights.get(id) ?? [];
+      const inBand = (p: DoorPart) => !p.band || ys.some((y) => y >= p.band![0] && y <= p.band![1]);
+      // nothing at a drawer's height (e.g. on the bottom board): open them all rather than none
+      const anyBand = d.parts.some((p) => p.band && inBand(p));
+      let sum = 0;
+      for (const p of d.parts) {
+        const want = tapped || (busy && (!p.band || anyBand ? inBand(p) : true)) ? 1 : 0;
+        if (Math.abs(p.cur - want) > 0.002) { p.cur = this.reduced ? want : p.cur + Math.sign(want - p.cur) * Math.min(Math.abs(want - p.cur), dt * 2.6); moving = true; }
+        else p.cur = want;
+        const k = ease(p.cur);
+        if (p.axis === 'y') p.mesh.rotation.y = p.angle * k;
+        else if (p.axis === 'x') p.mesh.rotation.x = p.angle * k;
+        else p.mesh.position.z = p.base + p.angle * k;
+        sum += p.cur;
+      }
+      d.cur = d.parts.length ? sum / d.parts.length : 0;
     }
+    if (this.stepOrbit(dt)) moving = true;
     const t0 = performance.now();
     this.renderer.info.reset();
     this.renderer.render(this.scene, this.camera);
@@ -510,7 +541,7 @@ export class Engine {
     return !this.compiling && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
       const b = o.body, t = b.target;
       return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01) || (b.mode === 'fall' && o.pulse && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01 && Math.abs(b.v[1]) < t.s * 0.05);
-    }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2) && [...this.doors.values()].every((d) => d.cur === 0 || d.cur === 1);
+    }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2) && [...this.doors.values()].every((d) => d.parts.every((p) => p.cur === 0 || p.cur === 1)) && !this.orb.drag && !this.orb.vy && !this.orb.vp && !this.orb.home;
   }
 
   /** Opens / shuts a container's doors on a tap. False when that anchor has no doors. */
@@ -520,6 +551,121 @@ export class Engine {
     this.invalidate();
     return true;
   }
+  // ------------------------------------------------------------------------------------------- orbit
+  private resetOrbit() {
+    const o = this.orb;
+    o.yaw = o.pit = o.vy = o.vp = 0; o.drag = false; o.home = false;
+    this.placeCamera();
+    this.setTurned(false);
+  }
+  private setTurned(t: boolean) {
+    if (t === this.orb.turned) return;
+    this.orb.turned = t;
+    this.onOrbit?.(t);
+  }
+  private placeCamera() {
+    const o = this.orb, p = o.pitch + o.pit;
+    if (!o.yaw && !o.pit) {
+      const c = this.world?.cam;
+      if (c) { this.camera.position.set(0, c.h, 0); this.camera.rotation.set(-o.pitch, 0, 0); this.camera.updateMatrixWorld(); return; }
+    }
+    this.camera.position.set(o.target.x + o.R * Math.sin(o.yaw) * Math.cos(p), o.R * Math.sin(p), o.target.z + o.R * Math.cos(o.yaw) * Math.cos(p));
+    this.camera.lookAt(o.target);
+    this.camera.updateMatrixWorld();
+  }
+  /** Soft limit: inside it nothing, past it the excess is squashed (rubber band). */
+  private static rubber(v: number, lo: number, hi: number) {
+    if (v > hi) return hi + (v - hi) * 0.35;
+    if (v < lo) return lo + (v - lo) * 0.35;
+    return v;
+  }
+  /** Drag by (dx, dy) pixels of the host. */
+  orbitBy(dx: number, dy: number) {
+    if (!this.world || !this.host) return;
+    const o = this.orb, k = 2.4 / Math.max(320, this.host.clientWidth);
+    const [ly, lp0, lp1] = o.lim;
+    if (!o.drag) { o.rawY = o.yaw; o.rawP = o.pit; }
+    o.drag = true; o.home = false;
+    o.rawY -= dx * k; o.rawP += dy * k;
+    const ny = Engine.rubber(o.rawY, -ly, ly), np = Engine.rubber(o.rawP, lp0, lp1);
+    o.vy = (ny - o.yaw) * 60; o.vp = (np - o.pit) * 60;
+    o.yaw = ny; o.pit = np;
+    this.placeCamera();
+    this.setTurned(true);
+    this.invalidate();
+  }
+  /** Finger lifted: keep the spin (inertia), `vx / vy` in pixels per second if known. */
+  orbitRelease(vx?: number, vy?: number) {
+    const o = this.orb;
+    o.drag = false;
+    if (vx !== undefined && vy !== undefined && this.host) {
+      const k = 2.4 / Math.max(320, this.host.clientWidth);
+      o.vy = -vx * k; o.vp = vy * k;
+    }
+    if (this.reduced) { o.vy = o.vp = 0; }
+    this.invalidate();
+  }
+  /** Glide back to the resting view (instantly with reduced motion). */
+  home() {
+    const o = this.orb;
+    if (!o.turned && !o.yaw && !o.pit) return;
+    if (this.reduced) { this.resetOrbit(); this.invalidate(); return; }
+    o.home = true; o.drag = false;
+    this.invalidate();
+  }
+  get turned() { return this.orb.turned; }
+  private stepOrbit(dt: number): boolean {
+    const o = this.orb;
+    if (o.drag || !this.world) return false;
+    if (!o.yaw && !o.pit && !o.vy && !o.vp) { o.home = false; this.setTurned(false); return false; }
+    const [ly, lp0, lp1] = o.lim;
+    const spring = (v: number, lo: number, hi: number) => (v > hi ? hi - v : v < lo ? lo - v : 0);
+    if (o.home) {
+      // critically damped return to 0
+      const w = 9;
+      o.vy += (-w * w * o.yaw - 2 * w * o.vy) * dt;
+      o.vp += (-w * w * o.pit - 2 * w * o.vp) * dt;
+    } else {
+      const damp = Math.exp(-dt * 4.2);
+      o.vy = o.vy * damp + spring(o.yaw, -ly, ly) * 70 * dt;
+      o.vp = o.vp * damp + spring(o.pit, lp0, lp1) * 70 * dt;
+      if (spring(o.yaw, -ly, ly)) o.vy *= Math.exp(-dt * 6);
+      if (spring(o.pit, lp0, lp1)) o.vp *= Math.exp(-dt * 6);
+    }
+    o.yaw += o.vy * dt; o.pit += o.vp * dt;
+    const rest = Math.abs(o.vy) < 0.002 && Math.abs(o.vp) < 0.002;
+    if (rest && !spring(o.yaw, -ly, ly) && !spring(o.pit, lp0, lp1)) { o.vy = o.vp = 0; }
+    if (o.home && Math.abs(o.yaw) < 0.002 && Math.abs(o.pit) < 0.002 && rest) { this.resetOrbit(); return true; }
+    this.placeCamera();
+    return !!(o.vy || o.vp || o.home);
+  }
+  /**
+   * Tap at a host point (0…1): the container under it whose doors / drawers can open, nearest first. Works from any
+   * angle the view was turned to.
+   */
+  pick(sx: number, sy: number): string | null {
+    if (!this.world) return null;
+    const ray = new T.Raycaster();
+    ray.setFromCamera(new T.Vector2(sx * 2 - 1, 1 - sy * 2), this.camera);
+    let best: { id: string; d: number } | null = null;
+    for (const [id, d] of this.doors) {
+      for (const p of d.parts) {
+        const hit = ray.intersectObject(p.mesh, false)[0];
+        if (hit && (!best || hit.distance < best.d)) best = { id, d: hit.distance };
+      }
+    }
+    const box = new T.Box3(), v = new T.Vector3();
+    for (const f of this.world.frames) {
+      if (!this.doors.has(f.id)) continue;
+      box.min.set(f.x0, f.y0, Math.min(f.zb, f.zf)); box.max.set(f.x1, Math.max(f.y1, f.top), Math.max(f.zb, f.zf));
+      if (ray.ray.intersectBox(box, v)) {
+        const dd = v.distanceTo(ray.ray.origin);
+        if (!best || dd < best.d) best = { id: f.id, d: dd };
+      }
+    }
+    return best?.id ?? null;
+  }
+
   /** Debug / test: how open each container's doors are (0 … 1). */
   doorState(): Record<string, number> { return Object.fromEntries([...this.doors].map(([k, d]) => [k, +d.cur.toFixed(2)])); }
 

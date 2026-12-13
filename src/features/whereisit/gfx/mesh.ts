@@ -11,9 +11,12 @@ import {
 
 /** solid: opaco con patrón · glow: sin luz (emisivo) · glass: vidrio · front: frente de contenedor que se desvanece ·
  * door: puerta (o tapa) que gira sobre su bisagra y se abre cuando algo entra (ver Builder.door) */
-export type Bucket = 'solid' | 'glow' | 'glass' | 'front' | 'door';
-/** A door of a container: the anchor it belongs to, its hinge (world), the axis it turns on and how far it opens. */
-export interface DoorMeta { anchor: string; pivot: [number, number, number]; axis: 'x' | 'y'; angle: number }
+/** 'shell' = room side walls: drawn like 'solid' but cast no shadow (they stand outside the resting view). */
+export type Bucket = 'solid' | 'glow' | 'glass' | 'front' | 'door' | 'shell';
+/** A door of a container: the anchor it belongs to, its hinge (world), the axis it turns on and how far it opens.
+ * axis 'z' is a drawer: it slides forward `angle` metres. `band` (world Y) is the shelf it holds: only that drawer
+ * opens when something goes in at that height. */
+export interface DoorMeta { anchor: string; pivot: [number, number, number]; axis: 'x' | 'y' | 'z'; angle: number; band?: [number, number] }
 /** c: color sRGB · r: rugosidad · m: metalicidad · p: patrón (ver materials.ts) · b: cubo */
 export interface Mat { c: number; r?: number; m?: number; p?: number; b?: Bucket }
 
@@ -40,12 +43,14 @@ export class Builder {
   readonly doors = new Map<string, DoorMeta>();
   tris = 0;
 
-  /** Starts a door of `anchor`: its hinge at `pivot` (current local frame), turning on `axis` by `angle` radians to open. */
-  door(anchor: string, pivot: [number, number, number], axis: 'x' | 'y', angle: number) {
+  /** Starts a door of `anchor`: its hinge at `pivot` (current local frame), turning on `axis` by `angle` radians to open
+   * (or, for a drawer, sliding forward `angle` metres along z; `band` is the local Y range of what it holds). */
+  door(anchor: string, pivot: [number, number, number], axis: 'x' | 'y' | 'z', angle: number, band?: [number, number]) {
     const n = [...this.doors.values()].filter((d) => d.anchor === anchor).length;
     this.doorKey = `${anchor}#${n}`;
+    const oy = new Vector3(0, 0, 0).applyMatrix4(this.top).y;
     _v.set(pivot[0], pivot[1], pivot[2]).applyMatrix4(this.top);
-    this.doors.set(this.doorKey, { anchor, pivot: [_v.x, _v.y, _v.z], axis, angle });
+    this.doors.set(this.doorKey, { anchor, pivot: [_v.x, _v.y, _v.z], axis, angle, band: band ? [band[0] + oy, band[1] + oy] : undefined });
   }
 
   push(t: Xf | Matrix4) { this.stack.push(this.top.clone().multiply(t instanceof Matrix4 ? t : xf(t))); }
