@@ -28,22 +28,24 @@ export function buildBackdrop(b: Builder, w: World, sceneId: string): Look {
   return park(b, w);
 }
 
+// real-life finishes: oak boards, porcelain tiles, carpet tiles, vinyl; matte painted walls
 const FLOOR: Record<RoomStyle, Mat> = {
-  living: { c: 0xc8925a, r: 0.55, p: P.planks },
-  kitchen: { c: 0xf1ece2, r: 0.35, p: P.checker },
-  classroom: { c: 0xc7d2c8, r: 0.5, p: P.pavers },
-  bathroom: { c: 0xe9eef0, r: 0.2, p: P.tiles },
-  bedroom: { c: 0xb98a5e, r: 0.6, p: P.planks },
-  office: { c: 0x8e9aa6, r: 0.9, p: P.fabric },
+  living: { c: 0xb98b5d, r: 0.5, p: P.planks },
+  kitchen: { c: 0xdcd6cc, r: 0.32, p: P.porcelain },
+  classroom: { c: 0xd2d6cf, r: 0.45, p: P.pavers },
+  bathroom: { c: 0xd3d5d4, r: 0.25, p: P.porcelain },
+  bedroom: { c: 0xc29a6e, r: 0.55, p: P.planks },
+  office: { c: 0x7f868d, r: 0.92, p: P.fabric },
 };
 const WALL: Record<RoomStyle, Mat> = {
-  living: { c: 0xf7e3bb, r: 0.9, p: P.stripes },
-  kitchen: { c: 0xf5f0e3, r: 0.9 },
-  classroom: { c: 0xe8f0e2, r: 0.9 },
-  bathroom: { c: 0xeaf6f7, r: 0.8 },
-  bedroom: { c: 0xdfe6f6, r: 0.9, p: P.stripes },
-  office: { c: 0xeeeae2, r: 0.9 },
+  living: { c: 0xebe2d4, r: 0.92 },
+  kitchen: { c: 0xf1eee7, r: 0.9 },
+  classroom: { c: 0xf1f0ea, r: 0.92 },
+  bathroom: { c: 0xeef1ef, r: 0.85 },
+  bedroom: { c: 0xd9e0e3, r: 0.92 },
+  office: { c: 0xe7e6e2, r: 0.92 },
 };
+const TRIM: Mat = { c: 0xf7f5f0, r: 0.45 };
 
 /** Where the floor meets the back wall at the screen's left / right edge (the side walls stand just outside). */
 function sideX(w: World): number {
@@ -56,32 +58,55 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
   b.quad(36, zN - z0, { y: 0, z: (z0 + zN) / 2 }, FLOOR[style]);
   const wall = WALL[style];
   b.box(36, 8, 0.2, { y: 4, z: z0 - 0.1 }, wall);
-  b.box(36, 0.12, 0.03, { y: 0.06, z: z0 + 0.015 }, { c: 0xffffff, r: 0.5 });
+  b.box(36, 0.13, 0.022, { y: 0.065, z: z0 + 0.011 }, TRIM);
+  b.box(36, 0.014, 0.03, { y: 0.135, z: z0 + 0.015 }, TRIM, 0.005);
   // side walls (one-sided, facing in): out of the resting view, they close the room when the pupil turns it
   const sx = sideX(w), len = zN - z0;
   const shell: Mat = { ...wall, b: 'shell' };
   for (const s of [-1, 1]) {
     b.quad(8, len, { x: s * sx, y: 4, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, shell);
-    b.quad(0.12, len, { x: s * (sx - 0.02), y: 0.06, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { c: 0xffffff, r: 0.5, b: 'shell' });
-    // a framed picture on each side so turning shows something
+    b.quad(0.13, len, { x: s * (sx - 0.02), y: 0.065, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { ...TRIM, b: 'shell' });
+    // a framed print on each side so turning shows something: thin black frame, white mat, muted art
     const pz = z0 + len * 0.3;
-    b.quad(0.9, 1.2, { x: s * (sx - 0.015), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0x6b4a2f, r: 0.5, p: P.wood, b: 'shell' });
-    b.quad(0.74, 1.04, { x: s * (sx - 0.025), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: [0x8fc7e8, 0xf0b67f][(s + 1) / 2] as number, r: 0.8, b: 'shell' });
-  }
-  // curtains on a rod either side of each window
-  if (style === 'living' || style === 'bedroom') {
-    for (const f of w.frames.filter((x) => x.type === 'window')) {
-      const cw = (f.x1 - f.x0) * 0.28, top = f.y1 + 0.18, h = top - Math.max(0.05, f.y0 - 0.35);
-      const cc = style === 'living' ? 0xc0392b : 0x7c6cd6;
-      b.cyl(0.025, 0.025, f.x1 - f.x0 + cw * 2 + 0.3, { x: (f.x0 + f.x1) / 2, y: top, z: z0 + 0.12, rz: Math.PI / 2 }, { c: 0x8a6a45, r: 0.4, m: 0.4 }, 8);
-      for (const s of [-1, 1]) {
-        const x = s < 0 ? f.x0 - cw * 0.35 : f.x1 + cw * 0.35;
-        for (let k = 0; k < 4; k++) b.cylB(cw * 0.16, cw * 0.14, h, { x: x + (k - 1.5) * cw * 0.22, y: top - h, z: z0 + 0.1 + (k % 2) * 0.03 }, { c: cc, r: 0.95, p: P.fabric }, 10);
-      }
-    }
+    b.quad(0.9, 1.2, { x: s * (sx - 0.015), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0x26262a, r: 0.5, b: 'shell' });
+    b.quad(0.84, 1.14, { x: s * (sx - 0.02), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0xf6f4ee, r: 0.85, b: 'shell' });
+    b.quad(0.56, 0.8, { x: s * (sx - 0.025), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: [0x8aa3a8, 0xc9a27e][(s + 1) / 2] as number, r: 0.85, b: 'shell' });
+    b.quad(0.56, 0.3, { x: s * (sx - 0.028), y: 1.95, z: pz, rz: s * Math.PI / 2 }, { c: [0x5f7a73, 0xa7745a][(s + 1) / 2] as number, r: 0.85, b: 'shell' });
   }
   const freeWall = (x0: number, x1: number, y0: number, y1: number) =>
     !w.frames.some((f) => (f.mount === 'wall' || f.zb < z0 + 0.8) && f.x0 < x1 && f.x1 > x0 && f.y0 < y1 && Math.max(f.y1, f.top) > y0);
+  /** only things hung on the wall (window, picture, clock...) block wall trim; furniture just stands in front of it */
+  const noHung = (x0: number, x1: number, y0: number, y1: number) =>
+    !w.frames.some((f) => f.mount === 'wall' && f.x0 - 0.06 < x1 && f.x1 + 0.06 > x0 && f.y0 - 0.06 < y1 && f.y1 + 0.06 > y0);
+  const fz = z0 + 0.012;
+  if (style === 'living') {
+    // picture-frame wainscoting under a chair rail, like a classic living room
+    b.box(36, 0.04, 0.03, { y: 0.92, z: z0 + 0.015 }, TRIM, 0.006);
+    const m: Mat = { c: 0xf3efe7, r: 0.5 };
+    for (let x = -9; x < 9; x += 1.05) {
+      const x0 = x + 0.12, x1 = x + 0.93, y0 = 0.25, y1 = 0.8;
+      if (!noHung(x0, x1, y0, y1)) continue;
+      b.box(x1 - x0, 0.022, 0.016, { x: (x0 + x1) / 2, y: y1, z: fz }, m);
+      b.box(x1 - x0, 0.022, 0.016, { x: (x0 + x1) / 2, y: y0, z: fz }, m);
+      b.box(0.022, y1 - y0, 0.016, { x: x0, y: (y0 + y1) / 2, z: fz }, m);
+      b.box(0.022, y1 - y0, 0.016, { x: x1, y: (y0 + y1) / 2, z: fz }, m);
+    }
+  }
+  if (style === 'bedroom') {
+    // board-and-batten on the lower wall, painted a shade lighter than the wall above
+    b.box(36, 1.08, 0.012, { y: 0.66, z: z0 + 0.006 }, { c: 0xeef0ee, r: 0.6 });
+    b.box(36, 0.05, 0.035, { y: 1.22, z: z0 + 0.018 }, TRIM, 0.006);
+    for (let x = -9; x < 9; x += 0.42) if (noHung(x - 0.03, x + 0.03, 0.13, 1.2)) b.box(0.05, 1.06, 0.018, { x, y: 0.67, z: fz }, { c: 0xf3f4f1, r: 0.55 });
+  }
+  // power outlets and a light switch, where the wall is free
+  for (const x of [-2.3, 0.85, 2.7]) if (noHung(x - 0.05, x + 0.05, 0.2, 0.4)) {
+    b.box(0.075, 0.115, 0.008, { x, y: 0.3, z: z0 + 0.004 }, { c: 0xf8f8f6, r: 0.35 }, 0.004);
+    for (const dy of [-0.022, 0.022]) b.box(0.03, 0.012, 0.004, { x, y: 0.3 + dy, z: z0 + 0.009 }, { c: 0x6b6b6b, r: 0.6 });
+  }
+  if (noHung(-2.95, -2.85, 1.0, 1.25)) {
+    b.box(0.08, 0.12, 0.008, { x: -2.9, y: 1.12, z: z0 + 0.004 }, { c: 0xf8f8f6, r: 0.35 }, 0.004);
+    b.box(0.022, 0.045, 0.01, { x: -2.9, y: 1.12, z: z0 + 0.009 }, { c: 0xeeeeea, r: 0.3 }, 0.003);
+  }
   if (style === 'kitchen') {
     // a rail of hanging utensils above the worktop where the wall is free
     const c = w.frames.find((f) => f.type === 'counter');
@@ -106,36 +131,40 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     for (const [dy, dz, r] of [[0.2, -0.5, 0.25], [-0.1, 0.1, 0.32], [0.3, 0.55, 0.22], [-0.35, 0.6, 0.15]] as const) b.cyl(r, r, 0.01, { x: -(sxm - 0.02), y: 2.1 + dy, z: pz + dz, rz: -Math.PI / 2, sx: 1, sz: 1.4 }, { c: 0x58d68d, r: 0.8, b: 'shell' }, 10);
   }
   if (style === 'bathroom') {
-    b.box(36, 1.3, 0.02, { y: 0.65, z: z0 + 0.01 }, { c: 0x9fd4d6, r: 0.2, p: P.tiles });
-    b.box(36, 0.05, 0.04, { y: 1.31, z: z0 + 0.02 }, { c: 0x2f8f94, r: 0.3 });
-    for (const s of [-1, 1]) b.quad(1.3, len, { x: s * (sx - 0.01), y: 0.65, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { c: 0x9fd4d6, r: 0.2, p: P.tiles, b: 'shell' });
+    b.box(36, 1.3, 0.02, { y: 0.65, z: z0 + 0.01 }, { c: 0xf3f4f2, r: 0.3, p: P.subway });
+    b.box(36, 0.035, 0.035, { y: 1.31, z: z0 + 0.018 }, { c: 0xf6f7f5, r: 0.2 }, 0.012);
+    for (const s of [-1, 1]) b.quad(1.3, len, { x: s * (sx - 0.01), y: 0.65, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { c: 0xf3f4f2, r: 0.3, p: P.subway, b: 'shell' });
     // a towel rail with two towels between the furniture
     const t = w.frames.find((f) => f.type === 'mirror');
     if (t) {
       const x = t.x1 + 0.45;
       b.box(0.9, 0.03, 0.03, { x, y: 1.6, z: z0 + 0.08 }, { c: 0xdfe5ea, r: 0.12, m: 1 });
-      b.box(0.36, 0.7, 0.04, { x: x - 0.2, y: 1.27, z: z0 + 0.1 }, { c: 0xff8fa3, r: 0.95, p: P.fabric });
-      b.box(0.36, 0.6, 0.04, { x: x + 0.2, y: 1.32, z: z0 + 0.1 }, { c: 0x7ec8e3, r: 0.95, p: P.fabric });
+      b.box(0.36, 0.7, 0.04, { x: x - 0.2, y: 1.27, z: z0 + 0.1 }, { c: 0xeee9df, r: 0.95, p: P.fabric });
+      b.box(0.36, 0.6, 0.04, { x: x + 0.2, y: 1.32, z: z0 + 0.1 }, { c: 0x9fb2a0, r: 0.95, p: P.fabric });
     }
   }
   if (style === 'bedroom') {
-    // fairy lights along the top of the wall and a round rug by the bed
-    const r = rng('lights');
-    for (let x = -10; x < 10; x += 0.35) b.sphere(0.035, { x, y: 3.2 + Math.sin(x * 1.3) * 0.08, z: z0 + 0.05 }, { c: [0xffd23f, 0xff9ec4, 0x8fd0ff][Math.floor(r() * 3)] as number, b: 'glow' }, 6, 4);
+    // warm-white string lights along the top of the wall and a wool rug at the foot of the bed
+    for (let x = -10; x < 10; x += 0.35) b.sphere(0.03, { x, y: 3.2 + Math.sin(x * 1.3) * 0.08, z: z0 + 0.05 }, { c: 0xfff1c9, b: 'glow' }, 6, 4);
     const bed = w.frames.find((f) => f.type === 'bed');
-    if (bed) b.cyl(1, 1, 0.012, { x: (bed.x0 + bed.x1) / 2, y: 0.006, z: bed.zf + 0.45, sx: (bed.x1 - bed.x0) * 0.45, sz: 0.55 }, { c: 0x9b7fd1, r: 0.95, p: P.fabric }, 32);
+    if (bed) {
+      const cx = (bed.x0 + bed.x1) / 2, cz = bed.zf + 0.35, W = (bed.x1 - bed.x0) * 1.15, D = 0.95;
+      b.box(W, 0.012, D, { x: cx, y: 0.006, z: cz }, { c: 0x9c8e7a, r: 0.95, p: P.fabric }, 0.004);
+      b.quad(W - 0.1, D - 0.1, { x: cx, y: 0.0125, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
+      b.quad(W - 0.22, D - 0.22, { x: cx, y: 0.0135, z: cz }, { c: 0xb7aa96, r: 0.97, p: P.fabric });
+      b.quad(W - 0.26, D - 0.26, { x: cx, y: 0.0145, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
+    }
   }
   if (style === 'office') {
-    b.box(36, 0.9, 0.02, { y: 0.45, z: z0 + 0.01 }, { c: 0x6f7d8c, r: 0.7, p: P.wood });
-    b.box(36, 0.05, 0.04, { y: 0.92, z: z0 + 0.02 }, { c: 0x4a5664, r: 0.5 });
+    b.box(36, 0.06, 0.03, { y: 0.9, z: z0 + 0.015 }, { c: 0xc9ccd0, r: 0.4 }, 0.008);
     // ceiling-lamp glow strip
     b.box(4, 0.06, 0.4, { y: 4.6, z: z0 + 1.2 }, { c: 0xfffbe8, b: 'glow' });
   }
   if (style === 'kitchen') {
-    b.box(36, 0.75, 0.02, { y: 1.12, z: z0 + 0.01 }, { c: 0xdcebf0, r: 0.3, p: P.tiles });
+    b.box(36, 0.75, 0.02, { y: 1.12, z: z0 + 0.01 }, { c: 0xf5f4f0, r: 0.3, p: P.subway });
   }
   if (style === 'classroom') {
-    b.box(36, 1.0, 0.02, { y: 0.5, z: z0 + 0.01 }, { c: 0x9fc29a, r: 0.85 });
+    b.box(36, 1.0, 0.02, { y: 0.5, z: z0 + 0.01 }, { c: 0xb4c7b9, r: 0.88 });
     b.box(36, 0.06, 0.05, { y: 1.02, z: z0 + 0.025 }, { c: 0xb07a45, r: 0.5, p: P.wood });
     // a strip of coloured alphabet cards high on the wall
     const r = rng('abc');
@@ -146,9 +175,10 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     if (t) {
       const cx = (t.x0 + t.x1) / 2, cz = (t.zf + t.zb) / 2 - 0.2;
       const W = (t.x1 - t.x0) * 2.1, D = (t.zf - t.zb) * 3.2;
-      b.quad(W, D, { x: cx, y: 0.004, z: cz }, { c: 0xb8453a, r: 0.95, p: P.fabric });
-      b.quad(W * 0.86, D * 0.8, { x: cx, y: 0.006, z: cz }, { c: 0xe8c99a, r: 0.95, p: P.fabric });
-      b.quad(W * 0.72, D * 0.6, { x: cx, y: 0.008, z: cz }, { c: 0xc75b48, r: 0.95, p: P.fabric });
+      b.box(W, 0.014, D, { x: cx, y: 0.007, z: cz }, { c: 0x8f7d68, r: 0.97, p: P.fabric }, 0.004);
+      b.quad(W - 0.12, D - 0.12, { x: cx, y: 0.0145, z: cz }, { c: 0xd8cdbb, r: 0.97, p: P.fabric });
+      b.quad(W - 0.3, D - 0.3, { x: cx, y: 0.0155, z: cz }, { c: 0xa99780, r: 0.97, p: P.fabric });
+      b.quad(W - 0.36, D - 0.36, { x: cx, y: 0.0165, z: cz }, { c: 0xdcd2c1, r: 0.97, p: P.fabric });
     }
   }
   return {

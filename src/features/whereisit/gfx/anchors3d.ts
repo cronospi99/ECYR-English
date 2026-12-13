@@ -28,7 +28,7 @@ export function rng(seed: string) {
   for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
   return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
 }
-const BOOKS = [0xc0392b, 0x2e86de, 0x27ae60, 0xf39c12, 0x8e44ad, 0x16a085, 0xd35400, 0x34495e, 0xe84393, 0xf1c40f];
+const BOOKS = [0x8c3b32, 0x2f4a66, 0x4d6b4f, 0xc9a35a, 0x5b4a6b, 0x3f6f6a, 0xa8603d, 0x2f3a45, 0xd8cfbf, 0x7a5a3a, 0xe6e0d4, 0x9a3f3f];
 
 export type Ctx = { b: Builder; W: number; H: number; D: number; S: number; f: Frame; kind: Kind; r: () => number };
 
@@ -48,40 +48,45 @@ function window_({ b, W, H, D, kind }: Ctx) {
   b.box(W * 1.12, t * 0.9, D + 0.12, { y: -t * 0.3, z: -D / 2 + 0.06 }, paint(WHITE, 0.4), 0.01);
   if (kind === 'room') {
     // curtains with folds
-    const cm = fabric(0xd9614c);
+    const cm = fabric(0xe4dac9);
     for (const s of [-1, 1]) {
       for (let i = 0; i < 4; i++) b.cyl(t * 0.9, t * 1.1, H * 1.12, { x: s * (W / 2 + t * 0.6 + i * t * 1.2), y: H / 2 + H * 0.02, z: 0.06, sz: 0.6 }, cm, 10);
     }
-    b.cyl(0.015, 0.015, W + t * 14, { y: H * 1.09, z: 0.07, rz: Math.PI / 2 }, metal(0x8a7a5a), 8);
+    b.cyl(0.015, 0.015, W + t * 14, { y: H * 1.09, z: 0.07, rz: Math.PI / 2 }, metal(0x3a3a3c), 8);
+    for (const s of [-1, 1]) b.sphere(0.03, { x: s * (W / 2 + t * 7), y: H * 1.09, z: 0.07 }, metal(0x3a3a3c), 10, 8);
   }
 }
 
 function picture({ b, W, H, D }: Ctx) {
-  const t = Math.min(W, H) * 0.09;
-  const fr = { c: 0xb8862b, r: 0.35, m: 0.7 };
-  b.box(W, t, D, { y: H - t / 2, z: -D / 2 }, fr, 0.008);
-  b.box(W, t, D, { y: t / 2, z: -D / 2 }, fr, 0.008);
-  b.box(t, H, D, { x: -W / 2 + t / 2, y: H / 2, z: -D / 2 }, fr, 0.008);
-  b.box(t, H, D, { x: W / 2 - t / 2, y: H / 2, z: -D / 2 }, fr, 0.008);
+  const t = Math.min(W, H) * 0.045;
+  const fr = { c: 0x222224, r: 0.45 };
+  b.box(W, t, D, { y: H - t / 2, z: -D / 2 }, fr, 0.004);
+  b.box(W, t, D, { y: t / 2, z: -D / 2 }, fr, 0.004);
+  b.box(t, H, D, { x: -W / 2 + t / 2, y: H / 2, z: -D / 2 }, fr, 0.004);
+  b.box(t, H, D, { x: W / 2 - t / 2, y: H / 2, z: -D / 2 }, fr, 0.004);
   const iw = W - 2 * t, ih = H - 2 * t, z = -D * 0.6;
-  b.box(iw, ih, 0.01, { y: H / 2, z }, paint(0x9fd3f5, 0.9));
-  b.box(iw, ih * 0.35, 0.012, { y: t + ih * 0.175, z: z + 0.004 }, paint(0x6cbf5a, 0.9));
-  b.sphere(ih * 0.3, { x: -iw * 0.15, y: t + ih * 0.3, z: z + 0.006, sz: 0.05, sx: 1.6 }, paint(0x4e9e44, 0.9), 16, 8);
-  b.sphere(ih * 0.25, { x: iw * 0.22, y: t + ih * 0.32, z: z + 0.008, sz: 0.05, sx: 1.5 }, paint(0x3f8a3a, 0.9), 16, 8);
-  b.cyl(ih * 0.1, ih * 0.1, 0.01, { x: iw * 0.25, y: t + ih * 0.75, z: z + 0.01, rx: Math.PI / 2 }, glow(0xffd84a), 16);
+  b.box(iw, ih, 0.01, { y: H / 2, z }, paint(0xf7f5ef, 0.9));
+  // the print inside a wide mat: sky, two soft hills and a pale sun
+  const pw = iw * 0.68, ph = ih * 0.66, py = H / 2, pz = z + 0.006;
+  b.box(pw, ph, 0.004, { y: py, z: pz }, paint(0xc9d6d6, 0.92));
+  b.box(pw, ph * 0.42, 0.005, { y: py - ph * 0.29, z: pz + 0.002 }, paint(0x8fa392, 0.92));
+  b.sphere(ph * 0.42, { x: -pw * 0.18, y: py - ph * 0.12, z: pz + 0.003, sz: 0.02, sx: 1.7 }, paint(0x6f8a77, 0.92), 20, 8);
+  b.sphere(ph * 0.34, { x: pw * 0.24, y: py - ph * 0.16, z: pz + 0.004, sz: 0.02, sx: 1.6 }, paint(0x58705f, 0.92), 20, 8);
+  b.cyl(ph * 0.09, ph * 0.09, 0.004, { x: pw * 0.22, y: py + ph * 0.24, z: pz + 0.004, rx: Math.PI / 2 }, paint(0xead9b8, 0.9), 20);
 }
 
 function clock({ b, W, H, D }: Ctx) {
   const R = Math.min(W, H) / 2;
-  b.cyl(R, R, D, { y: R, z: -D / 2, rx: Math.PI / 2 }, plastic(0xd64541, 0.35), 32);
-  b.cyl(R * 0.86, R * 0.86, D * 0.3, { y: R, z: -D * 0.05, rx: Math.PI / 2 }, paint(WHITE, 0.3), 32);
+  b.cyl(R, R, D, { y: R, z: -D / 2, rx: Math.PI / 2 }, plastic(0x1f1f21, 0.45), 40);
+  b.cyl(R * 0.9, R * 0.9, D * 0.3, { y: R, z: -D * 0.05, rx: Math.PI / 2 }, paint(0xfbfaf6, 0.35), 40);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    b.box(R * (i % 3 ? 0.04 : 0.07), R * 0.14, 0.01, { x: Math.sin(a) * R * 0.7, y: R + Math.cos(a) * R * 0.7, z: 0.11 * D, rz: -a }, paint(DARK));
+    b.box(R * (i % 3 ? 0.025 : 0.045), R * (i % 3 ? 0.09 : 0.16), 0.01, { x: Math.sin(a) * R * 0.74, y: R + Math.cos(a) * R * 0.74, z: 0.11 * D, rz: -a }, paint(0x2a2a2c));
   }
-  b.box(R * 0.06, R * 0.5, 0.012, { x: R * 0.12, y: R + R * 0.2, z: D * 0.16, rz: -0.6 }, paint(BLACK));
-  b.box(R * 0.05, R * 0.7, 0.012, { x: -R * 0.2, y: R + R * 0.25, z: D * 0.2, rz: 0.9 }, paint(BLACK));
-  b.cyl(R * 0.07, R * 0.07, 0.02, { y: R, z: D * 0.22, rx: Math.PI / 2 }, paint(0xd64541), 12);
+  b.box(R * 0.045, R * 0.5, 0.012, { x: R * 0.12, y: R + R * 0.2, z: D * 0.16, rz: -0.6 }, paint(BLACK));
+  b.box(R * 0.03, R * 0.72, 0.012, { x: -R * 0.2, y: R + R * 0.25, z: D * 0.2, rz: 0.9 }, paint(BLACK));
+  b.box(R * 0.012, R * 0.75, 0.012, { x: R * 0.3, y: R - R * 0.05, z: D * 0.24, rz: 2.4 }, paint(0xc0533b));
+  b.cyl(R * 0.05, R * 0.05, 0.02, { y: R, z: D * 0.22, rx: Math.PI / 2 }, paint(0x1f1f21), 12);
 }
 
 function whiteboard({ b, W, H, D }: Ctx) {
@@ -113,8 +118,8 @@ function door({ b, W, H, D }: Ctx) {
 
 // --------------------------------------------------------------------------------------------- living room
 function sofa({ b, W, H, D, S, f }: Ctx, single = false) {
-  const col = single ? 0xd9a13b : 0x3f6fb5;
-  const fb = fabric(col), fb2 = fabric(single ? 0xc98f2c : 0x3762a3);
+  const col = single ? 0xc39a4a : 0x6b7b8c;
+  const fb = fabric(col), fb2 = fabric(single ? 0xb48c40 : 0x607183);
   const leg = H * 0.1, arm = Math.min(W * 0.14, 0.24), back = Math.min(D * 0.3, 0.3);
   for (const x of [-1, 1]) for (const z of [-1, 1]) b.cylB(0.025, 0.018, leg, { x: x * (W / 2 - arm / 2), z: -D / 2 + z * (D / 2 - 0.08) }, wood(0x4a2d18), 8);
   const cushionH = Math.min(0.16, S * 0.22);
@@ -127,8 +132,8 @@ function sofa({ b, W, H, D, S, f }: Ctx, single = false) {
   for (let i = 0; i < n; i++) b.box(cw - 0.03, (bt - S) * 0.95, back * 0.7, { x: -W / 2 + arm + cw * (i + 0.5), y: S + (bt - S) * 0.45, z: -D + back + 0.02, rx: -0.12 }, fb, 0.06);
   for (const s of [-1, 1]) b.boxB(arm, S + 0.08 - leg, D, { x: s * (W / 2 - arm / 2), y: leg, z: -D / 2 }, fb2, 0.07);
   if (!single) {
-    b.box(0.3, 0.3, 0.1, { x: -W / 2 + arm + 0.22, y: S + 0.13, z: -D + back + 0.1, rz: 0.25, rx: -0.2 }, fabric(0xf2c14e), 0.04);
-    b.box(0.28, 0.28, 0.1, { x: W / 2 - arm - 0.22, y: S + 0.12, z: -D + back + 0.1, rz: -0.2, rx: -0.2 }, fabric(0xe9765b), 0.04);
+    b.box(0.3, 0.3, 0.1, { x: -W / 2 + arm + 0.22, y: S + 0.13, z: -D + back + 0.1, rz: 0.25, rx: -0.2 }, fabric(0xe7dcc8), 0.04);
+    b.box(0.28, 0.28, 0.1, { x: W / 2 - arm - 0.22, y: S + 0.12, z: -D + back + 0.1, rz: -0.2, rx: -0.2 }, fabric(0xb86b4b), 0.04);
   }
   void f;
 }
@@ -172,7 +177,7 @@ function tv({ b, W, H, D }: Ctx) {
 
 function plant({ b, W, H, D, r }: Ctx) {
   const R = Math.min(W, D) * 0.36, ph = H * 0.38;
-  b.lathe([[R * 0.7, 0], [R, ph * 0.9], [R * 1.08, ph * 0.92], [R * 1.08, ph], [R * 0.95, ph]], { z: -D / 2 }, { c: 0xc0623a, r: 0.8 }, 20);
+  b.lathe([[R * 0.7, 0], [R, ph * 0.9], [R * 1.08, ph * 0.92], [R * 1.08, ph], [R * 0.95, ph]], { z: -D / 2 }, { c: 0xb8846a, r: 0.85 }, 24);
   b.cyl(R * 0.95, R * 0.95, 0.01, { y: ph * 0.94, z: -D / 2 }, { c: 0x4a3222, r: 1, p: P.soil }, 16);
   const n = 9;
   for (let i = 0; i < n; i++) {
@@ -300,7 +305,7 @@ function fridge({ b, W, H, D, f }: Ctx) {
 }
 
 function counter({ b, W, H, D }: Ctx, kindOf: 'counter' | 'oven' | 'sink', f: Frame) {
-  const body = kindOf === 'oven' ? { c: 0xe9ecef, r: 0.25 } : paint(0x5e8fb3, 0.5);
+  const body = kindOf === 'oven' ? { c: 0xe9ecef, r: 0.25 } : paint(0x96a893, 0.5);
   const plinth = 0.08, topT = 0.04;
   b.boxB(W - 0.02, plinth, D - 0.06, { z: -D / 2 - 0.03 }, paint(DARK));
   b.boxB(W, H - plinth - topT, D, { y: plinth, z: -D / 2 }, body);
@@ -335,7 +340,7 @@ function counter({ b, W, H, D }: Ctx, kindOf: 'counter' | 'oven' | 'sink', f: Fr
     const n = Math.max(1, Math.round(W / 0.5));
     const dw = W / n;
     for (let i = 0; i < n; i++) {
-      b.box(dw - 0.015, H - plinth - topT - 0.03, 0.02, { x: -W / 2 + dw * (i + 0.5), y: plinth + (H - plinth - topT) / 2, z: 0.01 }, paint(0x6f9fc2, 0.45), 0.008);
+      b.box(dw - 0.015, H - plinth - topT - 0.03, 0.02, { x: -W / 2 + dw * (i + 0.5), y: plinth + (H - plinth - topT) / 2, z: 0.01 }, paint(0xa3b5a0, 0.42), 0.008);
       b.box(0.1, 0.015, 0.02, { x: -W / 2 + dw * (i + 0.5), y: H - topT - 0.08, z: 0.03 }, metal(0xb9c0c7, 0.25));
     }
   }

@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WHERE IS IT: HABITACIONES COMO CASAS REALES
+======================================================================
+
+Sin pasos en Supabase. No se cambiaron palabras, objetos, posiciones,
+textos ni audios; solo cómo se ven las habitaciones en 3D.
+
+  • Pisos reales: tablas de roble más finas en sala y habitación,
+    porcelanato grande en cocina y baño.
+  • Paredes pintadas en tonos suaves (sin rayas de caricatura), zócalo
+    blanco con remate, enchufes e interruptor donde la pared está libre.
+  • Sala con molduras bajo un listón; habitación con friso de listones;
+    cocina con salpicadero de azulejo tipo metro; baño con azulejo blanco
+    hasta media pared; aula con zócalo verde salvia; oficina con listón
+    protector gris.
+  • Cortinas de lino en riel negro (se quitó un segundo juego de cortinas
+    que estaba repetido), cuadros con marco negro delgado y paspartú,
+    reloj negro minimalista.
+  • Tapetes de lana con borde en la sala y a los pies de la cama, luces
+    cálidas en la habitación, ropa de cama blanca con manta, sofá gris
+    azulado, sillón mostaza, libros en tonos sobrios y cocina verde salvia.
+  • No se agregó carga en el celular (mismas luces y sin sombras extra).
+
+
+======================================================================
 DICIEMBRE 2026 — BORDER HOP, WHERE IS IT Y FIND THEM A PANTALLA COMPLETA
 ======================================================================
 
