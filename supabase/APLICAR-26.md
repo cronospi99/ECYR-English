@@ -1,4 +1,4 @@
-# Aplicar la migración 25 (permisos de funciones)
+# Aplicar la migración 26 (permisos de funciones)
 
 Requisito: tener aplicadas `01`–`24`.
 
