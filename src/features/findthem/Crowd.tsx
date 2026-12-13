@@ -474,7 +474,7 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
 
   const center = () => ({ x: size.w / 2, y: size.h / 2 });
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-sky-100 select-none" style={{ aspectRatio: `${world.w} / ${world.h}`, maxHeight: '74vh', width: '100%', minHeight: 300 }}>
+    <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-sky-100 select-none" style={{ aspectRatio: `${world.w} / ${world.h}`, maxHeight: 'min(74dvh, calc(100dvh - 240px))', width: '100%', minHeight: 300 }}>
       <style>{CSS}</style>
       <div
         ref={vp}
