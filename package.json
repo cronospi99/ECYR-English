@@ -27,7 +27,8 @@
     "check:exams": "node scripts/check-exams.mjs",
     "test:findthem3d": "node scripts/test-find-them-3d.mjs",
     "sync:defenders-prea1": "node scripts/sync-defenders-prea1.mjs",
-    "test:defenders-prea1": "node scripts/test-defenders-prea1.mjs"
+    "test:defenders-prea1": "node scripts/test-defenders-prea1.mjs",
+    "test:teacher": "node scripts/test-teacher-tools.mjs"
   },
   "engines": {
     "node": ">=20"
