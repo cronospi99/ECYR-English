@@ -3,7 +3,7 @@
 -- -----------------------------------------------------------------------------
 -- Paste this whole file into Supabase → SQL Editor → New query → Run.
 -- Safe to re-run: every statement is create-if-not-exists or drop-then-create.
--- Includes, in order: 01_schema.sql, 02_roles_and_tasks.sql, 03_history_visibility.sql, 04_audio_library.sql, 05_ecyr_platform.sql, 06_api_grants.sql, 07_portfolio.sql, 08_migrations_log.sql, 09_assignments.sql, 11_podcasts.sql, 12_notes.sql, 13_c2_level.sql, 14_submission_reviews.sql, 15_teacher_invites.sql, 16_live_boards.sql, 17_admin_delete_users.sql, 18_live_boards_v2.sql, 19_game_cards.sql, 20_class_wars.sql, 21_shared_students.sql, 23_usage_analytics.sql, 24_usage_by_student.sql, 25_function_hardening.sql
+-- Includes, in order: 01_schema.sql, 02_roles_and_tasks.sql, 03_history_visibility.sql, 04_audio_library.sql, 05_ecyr_platform.sql, 06_api_grants.sql, 07_portfolio.sql, 08_migrations_log.sql, 09_assignments.sql, 11_podcasts.sql, 12_notes.sql, 13_c2_level.sql, 14_submission_reviews.sql, 15_teacher_invites.sql, 16_live_boards.sql, 17_admin_delete_users.sql, 18_live_boards_v2.sql, 19_game_cards.sql, 20_class_wars.sql, 21_shared_students.sql, 23_usage_analytics.sql, 24_usage_by_student.sql, 26_function_hardening.sql
 -- Do not edit by hand: change supabase/migrations/* and re-run the script.
 -- =============================================================================
 
@@ -5902,12 +5902,12 @@ grant execute on function public.usage_student_timeline(uuid, int, int) to authe
 notify pgrst, 'reload schema';
 
 
--- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> 25_function_hardening.sql
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> 26_function_hardening.sql
 
 -- =============================================================================
 -- ECYR English platform — tighten who may call database functions
 -- -----------------------------------------------------------------------------
--- Runs after 24_usage_by_student.sql. Safe to re-run. Does not touch table data
+-- Runs after 24_usage_by_student.sql (25 is left for 25_class_usage.sql). Safe to re-run. Does not touch table data
 -- and does not change any row-level security policy.
 --
 -- WHY

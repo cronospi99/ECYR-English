@@ -12,9 +12,9 @@ DICIEMBRE 2026 — REVISIÓN DE SEGURIDAD
 ======================================================================
 
 UN PASO EN SUPABASE (SQL Editor → pegar → Run):
-  1. supabase/migrations/25_function_hardening.sql — los visitantes sin
+  1. supabase/migrations/26_function_hardening.sql — los visitantes sin
      sesión ya no pueden llamar funciones que solo sirven con sesión.
-     No toca datos ni políticas. Guía: supabase/APLICAR-25.md.
+     No toca datos ni políticas. Guía: supabase/APLICAR-26.md.
 
   • Se revisó la base completa en una copia local con alumnos, docentes,
     la cuenta dueña y visitantes: 80 pruebas. Nadie lee ni cambia datos

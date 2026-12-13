@@ -3,7 +3,7 @@
 Requisito: tener aplicadas `01`–`24`.
 
 1. Supabase, **SQL Editor, New query**.
-2. Pega **todo** `supabase/migrations/25_function_hardening.sql` y pulsa **Run**.
+2. Pega **todo** `supabase/migrations/26_function_hardening.sql` y pulsa **Run**.
    (Idempotente; no toca datos ni políticas. `supabase/setup.sql` ya la incluye.)
 3. Verifica (debe devolver `false` en las dos columnas de cada fila):
 

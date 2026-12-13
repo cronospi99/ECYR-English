@@ -1,7 +1,7 @@
 -- =============================================================================
 -- ECYR English platform — tighten who may call database functions
 -- -----------------------------------------------------------------------------
--- Runs after 24_usage_by_student.sql. Safe to re-run. Does not touch table data
+-- Runs after 24_usage_by_student.sql (25 is left for 25_class_usage.sql). Safe to re-run. Does not touch table data
 -- and does not change any row-level security policy.
 --
 -- WHY
