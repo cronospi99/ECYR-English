@@ -1,0 +1,344 @@
+[
+  {
+    "id": "r1-01",
+    "title": "Sundays Without Cars",
+    "topic": "Urban Life",
+    "paragraphs": [
+      "Every Sunday and public holiday, something unusual happens in Bogotá, Colombia. From seven in the morning until two in the afternoon, more than one hundred kilometers of the city's main streets are closed to cars. In their place come cyclists, runners, skaters, and families pushing baby strollers. This weekly event is called the Ciclovía, and it has been part of city life since the 1970s.",
+      "The idea began with a small group of citizens who wanted to show that streets could be used for more than traffic. At first, the program included only a few roads. People liked it so much that it slowly grew, and today it connects neighborhoods in the north, south, east, and west of the city. On a typical Sunday, hundreds of thousands of people take part, and on special days the number can be even higher.",
+      "The Ciclovía is not only about exercise. Along the routes, volunteers help people cross busy intersections safely, and street vendors sell fresh fruit juice and snacks. For many residents, it is a relaxed chance to spend time with their families and to meet neighbors they rarely see during the busy working week.",
+      "The program has also inspired other places. Cities in Latin America, North America, and Europe have created similar car-free days, often after sending officials to Bogotá to learn how it works. Organizers say the secret is simple: keep it free, keep it regular, and make everyone feel welcome, whether they are young or old, fast or slow."
+    ],
+    "questions": [
+      {
+        "q": "What is the passage mainly about?",
+        "options": [
+          "The dangers of cycling in large Latin American cities",
+          "A weekly event that opens Bogotá's streets to people instead of cars",
+          "How Bogotá built new highways in the 1970s",
+          "Why many Colombians prefer running to cycling"
+        ],
+        "answer": 1,
+        "explain_es": "Todo el texto describe la Ciclovía de Bogotá: qué es (párrafo 1), cómo creció (párrafo 2), qué ofrece (párrafo 3) y a quién inspiró (párrafo 4). Las demás opciones son detalles inventados o no tratados."
+      },
+      {
+        "q": "According to paragraph 1, when are the streets closed to cars?",
+        "options": [
+          "Every day from 7 a.m. to 2 p.m.",
+          "Only during special festivals",
+          "On Saturdays and Sundays all day",
+          "On Sundays and public holidays, from morning until early afternoon"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 1 dice 'Every Sunday and public holiday... From seven in the morning until two in the afternoon'. No es todos los días ni todo el día."
+      },
+      {
+        "q": "The word 'typical' in paragraph 2 is closest in meaning to",
+        "options": [
+          "normal",
+          "special",
+          "rainy",
+          "famous"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 2, 'a typical Sunday' es un domingo normal o común, y se contrasta con 'special days'."
+      },
+      {
+        "q": "Why does the author mention volunteers and street vendors in paragraph 3?",
+        "options": [
+          "To complain that the routes are too crowded",
+          "To explain how the city pays for the program",
+          "To show that the Ciclovía is a social experience, not only a sports activity",
+          "To warn readers about dangerous intersections"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 3 empieza con 'The Ciclovía is not only about exercise' y luego da ejemplos (voluntarios, vendedores, familias, vecinos) que muestran su lado social."
+      }
+    ]
+  },
+  {
+    "id": "r1-02",
+    "title": "How Honeybees Share Directions",
+    "topic": "Science",
+    "paragraphs": [
+      "When a honeybee finds a field full of flowers, it faces a problem. It has discovered food, but how can it tell the other bees in the hive where to go? Bees cannot speak, and inside the hive it is almost completely dark. The answer, scientists discovered, is a special kind of dance.",
+      "In the middle of the twentieth century, the Austrian scientist Karl von Frisch studied bees for many years and described what is now called the waggle dance. A bee returning with food walks forward in a straight line on the wall of the honeycomb while shaking its body quickly from side to side. Then it circles back and repeats the movement many times. Other bees stay close to the dancer and feel the vibrations with their bodies and antennae.",
+      "The dance contains surprisingly exact information. The direction of the straight run shows the direction of the food compared with the position of the sun. For example, if the bee moves straight up the wall, the food is in the same direction as the sun. The length of the waggle shows the distance: the longer the bee waggles, the farther away the flowers are. For food that is very close to the hive, bees use a simpler circular movement instead.",
+      "Von Frisch's discovery was so important that he shared the Nobel Prize in 1973. Today, researchers still study the waggle dance to understand how animals communicate and to help protect bees, which are essential for growing many of the fruits and vegetables we eat."
+    ],
+    "questions": [
+      {
+        "q": "What does 'it' in the sentence 'It has discovered food' in paragraph 1 refer to?",
+        "options": [
+          "the hive",
+          "the field",
+          "the honeybee",
+          "the problem"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 1, 'it' se refiere a 'a honeybee', que es la abeja que encontró las flores y ahora tiene que comunicar dónde está la comida."
+      },
+      {
+        "q": "According to paragraph 3, what does the length of the waggle tell other bees?",
+        "options": [
+          "How much food there is",
+          "How far away the food is",
+          "What kind of flowers the bee found",
+          "What time of day it is"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 dice 'The length of the waggle shows the distance': entre más dura el movimiento, más lejos están las flores."
+      },
+      {
+        "q": "According to the passage, all of the following are true about the waggle dance EXCEPT:",
+        "options": [
+          "It is performed inside the dark hive.",
+          "Other bees feel its vibrations.",
+          "It was described by Karl von Frisch.",
+          "It is used mainly to warn bees about danger."
+        ],
+        "answer": 3,
+        "explain_es": "Los párrafos 1 y 2 confirman las tres primeras opciones. El texto nunca dice que la danza advierta de peligros; sirve para indicar dónde está la comida."
+      },
+      {
+        "q": "Why does the author mention the Nobel Prize in paragraph 4?",
+        "options": [
+          "To show how significant von Frisch's discovery was",
+          "To explain how bees protect crops",
+          "To suggest that bees are dangerous",
+          "To prove that other scientists disagreed with von Frisch"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 4 dice que el descubrimiento fue 'so important that he shared the Nobel Prize': el premio se menciona para mostrar su importancia."
+      }
+    ]
+  },
+  {
+    "id": "r1-03",
+    "title": "The Long Journey of Chocolate",
+    "topic": "History",
+    "paragraphs": [
+      "Today chocolate is sold almost everywhere, usually as a sweet bar wrapped in colorful paper. However, for most of its history, chocolate was a drink, and it was not sweet at all. Its story begins thousands of years ago in Mexico and Central America, where the cacao tree grows naturally.",
+      "Ancient peoples such as the Maya and the Aztecs roasted cacao beans, ground them into a paste, and mixed the paste with water, chili peppers, and spices. The result was a bitter, foamy drink that was often served at important ceremonies. Usually, only rich and powerful people could afford to drink it. Cacao beans were so valuable that the Aztecs even used them as money to buy food and other goods at the market.",
+      "In the 1500s, Spanish explorers brought cacao back to Europe. Most Europeans did not enjoy the bitter taste, so they added sugar and sometimes cinnamon or vanilla. Hot chocolate soon became a fashionable drink among wealthy families in Spain, and later it spread to France, England, and other countries.",
+      "Solid chocolate appeared much later. In the 1800s, new machines made it possible to separate cocoa butter from the beans and to produce smooth chocolate that could be shaped into bars. In 1875, a Swiss chocolate maker added milk, creating the first milk chocolate. Interestingly, most of the world's cacao is now grown not in the Americas but in West Africa, in countries such as Côte d'Ivoire and Ghana."
+    ],
+    "questions": [
+      {
+        "q": "Which of the following would be the best alternative title for the passage?",
+        "options": [
+          "From Bitter Drink to Sweet Bar",
+          "How to Grow Cacao Trees at Home",
+          "The Aztec Money System",
+          "Why Chocolate Is Bad for Your Health"
+        ],
+        "answer": 0,
+        "explain_es": "El texto narra cómo el chocolate pasó de ser una bebida amarga (párrafos 1-2) a una barra dulce (párrafo 4). Las demás opciones son demasiado específicas o no aparecen."
+      },
+      {
+        "q": "According to paragraph 2, how did the Aztecs use cacao beans?",
+        "options": [
+          "As medicine for sick children",
+          "As a form of money",
+          "As decoration for their temples",
+          "As food for their animals"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 2 dice que los aztecas 'even used them as money to buy food and other goods'."
+      },
+      {
+        "q": "The word 'fashionable' in paragraph 3 is closest in meaning to",
+        "options": [
+          "expensive",
+          "healthy",
+          "popular",
+          "strange"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 3, 'a fashionable drink' es una bebida de moda, es decir, popular entre las familias ricas."
+      },
+      {
+        "q": "What can be inferred from paragraph 4?",
+        "options": [
+          "Chocolate bars were common in the 1500s.",
+          "Cacao is no longer grown anywhere in Mexico.",
+          "Milk chocolate was invented in Spain.",
+          "Chocolate bars could not be made before certain machines existed."
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 4 dice que en el siglo XIX 'new machines made it possible' producir chocolate en barra, así que antes no se podía. Las otras opciones contradicen el texto (la leche se añadió en Suiza, y los 1500 eran época de bebida)."
+      }
+    ]
+  },
+  {
+    "id": "r1-04",
+    "title": "Why Sleep Helps You Learn",
+    "topic": "Health",
+    "paragraphs": [
+      "Many students believe that staying up all night is the best way to prepare for an exam. Scientists, however, have found that sleep plays an important role in learning. Sleep is not simply a time when the brain rests; it is also a time when the brain is busy organizing what we learned during the day.",
+      "During the day, new information is stored temporarily in a part of the brain called the hippocampus. While we sleep, especially during deep sleep, the brain replays these new memories and gradually moves them to other areas where they can be kept for a long time. You can think of the hippocampus as a small notebook and the rest of the brain as a large library.",
+      "In many experiments, people learned lists of words or new skills and were tested on them several hours later. Those who slept between learning and the test usually remembered more than those who stayed awake for the same number of hours. Sleep seems to protect new memories from being forgotten and even to make them stronger.",
+      "For this reason, experts recommend studying a little every day and getting a full night of sleep, especially before an important exam. Teenagers generally need between eight and ten hours each night. Drinking coffee late in the evening or using a phone in bed can make it harder to fall asleep, so it is a good idea to avoid these habits."
+    ],
+    "questions": [
+      {
+        "q": "What is the main idea of the passage?",
+        "options": [
+          "Coffee is the main cause of poor sleep among students.",
+          "Sleep helps the brain store and strengthen new memories.",
+          "Teenagers sleep more than adults do.",
+          "The hippocampus is the largest part of the brain."
+        ],
+        "answer": 1,
+        "explain_es": "Desde el párrafo 1 ('sleep plays an important role in learning') hasta el 4, el texto explica cómo el sueño ayuda a guardar y fortalecer recuerdos. Las otras opciones son detalles o no aparecen."
+      },
+      {
+        "q": "Why does the author compare the hippocampus to a small notebook in paragraph 2?",
+        "options": [
+          "To explain that it holds new information for a short time before it is moved",
+          "To show that it is used mainly for writing",
+          "To suggest that students should take notes in class",
+          "To prove that it is the most important part of the brain"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 2, el hipocampo guarda información 'temporarily' y luego se pasa a otras zonas; por eso es como una libreta pequeña frente a una gran biblioteca."
+      },
+      {
+        "q": "According to paragraph 3, what did the experiments show?",
+        "options": [
+          "People who stayed awake remembered more.",
+          "Everyone forgot the words after several hours.",
+          "Only new skills, not words, were remembered better.",
+          "People who slept between learning and the test usually remembered more."
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 3 dice 'Those who slept between learning and the test usually remembered more than those who stayed awake'."
+      },
+      {
+        "q": "The word 'temporarily' in paragraph 2 is closest in meaning to",
+        "options": [
+          "permanently",
+          "carefully",
+          "for a short time",
+          "by accident"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 2, la información se guarda 'temporarily' y luego se mueve a lugares donde se conserva 'for a long time'; por eso significa 'por poco tiempo'."
+      }
+    ]
+  },
+  {
+    "id": "r1-05",
+    "title": "Stronger Together: Coffee Cooperatives in Colombia",
+    "topic": "Business",
+    "paragraphs": [
+      "Colombia is famous around the world for its coffee, but most of that coffee does not come from huge plantations. It comes from hundreds of thousands of small family farms, many of them only a few hectares in size, on the steep mountainsides of regions such as Huila, Antioquia, and Caldas.",
+      "Working alone, a small farmer has little power. Buyers may offer low prices, and the equipment needed to dry and process the beans is often too expensive for one family. To solve these problems, many farmers join cooperatives. A cooperative is an organization that is owned and run by its members, who share both the work and the profits.",
+      "Members of a coffee cooperative usually bring their beans to a central location, where the coffee is weighed, checked for quality, and sold in large quantities. Because the cooperative sells so much coffee at once, it can negotiate better prices with exporters. Many cooperatives also offer training in new farming methods, loans for fertilizer, and help with certifications such as Fair Trade or organic, which can increase the price that buyers pay.",
+      "Some cooperatives invest part of their profits in their communities, building schools, roads, or health centers. They also give small farmers a stronger voice when decisions are made about the future of the coffee industry. For many families, belonging to a cooperative is the difference between simply surviving from one harvest to the next and being able to plan for the future."
+    ],
+    "questions": [
+      {
+        "q": "The word 'negotiate' in paragraph 3 is closest in meaning to",
+        "options": [
+          "refuse",
+          "discuss in order to reach an agreement",
+          "pay in advance",
+          "advertise"
+        ],
+        "answer": 1,
+        "explain_es": "En el párrafo 3, la cooperativa 'can negotiate better prices with exporters', es decir, conversa con ellos para llegar a un acuerdo de precio."
+      },
+      {
+        "q": "According to paragraph 2, why do many small farmers join cooperatives?",
+        "options": [
+          "Because the government requires it",
+          "To avoid paying taxes",
+          "Because working alone gives them little power and equipment is expensive",
+          "To be able to move to the city"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 2 explica que solo, un pequeño caficultor 'has little power' y que el equipo es muy caro; 'To solve these problems, many farmers join cooperatives'."
+      },
+      {
+        "q": "According to paragraph 3, cooperatives offer their members all of the following EXCEPT",
+        "options": [
+          "training in new farming methods",
+          "loans for fertilizer",
+          "help with certifications",
+          "free land to grow more coffee"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 3 menciona capacitación, préstamos para fertilizante y ayuda con certificaciones, pero nunca habla de tierra gratis."
+      },
+      {
+        "q": "What can be inferred about a small farmer who does not belong to a cooperative?",
+        "options": [
+          "Such a farmer probably receives lower prices for coffee.",
+          "Such a farmer produces higher-quality coffee.",
+          "Such a farmer owns a large plantation.",
+          "Such a farmer does not need to dry the beans."
+        ],
+        "answer": 0,
+        "explain_es": "Los párrafos 2 y 3 dicen que un caficultor solo recibe precios bajos y que la cooperativa consigue mejores precios; por lo tanto, quien no pertenece probablemente gana menos."
+      }
+    ]
+  },
+  {
+    "id": "r1-06",
+    "title": "Volunteering Abroad: Before You Go",
+    "topic": "Travel",
+    "paragraphs": [
+      "Every year, thousands of young people travel to other countries to volunteer. They teach English, help build houses, protect sea turtles, or work on organic farms. For many, the experience is exciting and even life-changing. However, volunteering abroad requires careful planning, and not every program is as helpful as it seems.",
+      "The first step is choosing a responsible organization. Good programs work closely with local communities and ask what people really need. They also explain clearly how the money that volunteers pay is spent. Before signing up, it is wise to read reviews from former volunteers and to ask the organization direct questions. Programs that cannot answer these questions clearly may not be worth joining.",
+      "Volunteers should also think honestly about their own skills. A person with no experience in construction may not be the best choice to build a school. In addition, a short visit to an orphanage can sometimes do more harm than good, because the children may become attached to adults who leave after only a few days. In many cases, skills such as teaching, nursing, or computer work are much more useful.",
+      "Finally, volunteers should prepare for cultural differences. Learning a few phrases of the local language before the trip, respecting local customs, and being patient when things do not go as planned will make the experience better for everyone. When it is done well, volunteering abroad can benefit both the visitors and the communities they serve."
+    ],
+    "questions": [
+      {
+        "q": "What is the author's main purpose in the passage?",
+        "options": [
+          "To persuade readers never to volunteer abroad",
+          "To describe one volunteer's experience in an orphanage",
+          "To compare the prices of different volunteer programs",
+          "To give advice to people who are thinking of volunteering abroad"
+        ],
+        "answer": 3,
+        "explain_es": "El texto da pasos y recomendaciones ('The first step...', 'should also think...', 'Finally...'). No prohíbe el voluntariado: el párrafo 4 dice que bien hecho beneficia a todos."
+      },
+      {
+        "q": "What does 'They' in the sentence 'They also explain clearly how the money that volunteers pay is spent' in paragraph 2 refer to?",
+        "options": [
+          "local communities",
+          "volunteers",
+          "good programs",
+          "former volunteers"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 2, la oración anterior habla de 'Good programs', y son ellos los que explican cómo se gasta el dinero de los voluntarios."
+      },
+      {
+        "q": "According to paragraph 3, why can a short visit to an orphanage sometimes do harm?",
+        "options": [
+          "The visitors may bring diseases.",
+          "The children may become attached to adults who soon leave.",
+          "Orphanages charge very high fees.",
+          "The visitors usually do not speak the local language."
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 explica que 'the children may become attached to adults who leave after only a few days'."
+      },
+      {
+        "q": "The word 'patient' in paragraph 4 is closest in meaning to",
+        "options": [
+          "calm and willing to wait",
+          "sick",
+          "fast",
+          "generous"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 4, 'being patient when things do not go as planned' significa mantener la calma y saber esperar; aquí no es el sustantivo 'paciente' (enfermo)."
+      }
+    ]
+  }
+]

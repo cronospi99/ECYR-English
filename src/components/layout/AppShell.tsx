@@ -35,7 +35,7 @@ function Sidebar() {
       </div>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-3" aria-label="Main">
         {NAV.filter((n) => (!n.teacherOnly || profile?.role === 'teacher') && !(n.studentOnly && profile?.role === 'teacher')).map((item) => {
-          const active = isActive(pathname, item.to);
+          const active = isActive(pathname, item.to, item.also);
           return (
             <NavLink
               key={item.to}
@@ -136,7 +136,7 @@ function TabBar() {
     >
       <div className="mx-auto flex h-[52px] max-w-lg items-stretch">
         {NAV.filter((n) => n.tab).map((item) => {
-          const active = isActive(pathname, item.to);
+          const active = isActive(pathname, item.to, item.also);
           const Icon = item.icon;
           return (
             <NavLink
@@ -148,7 +148,7 @@ function TabBar() {
               )}
             >
               <Icon size={23} strokeWidth={active ? 2.4 : 1.9} />
-              {item.label}
+              {item.short ?? item.label}
             </NavLink>
           );
         })}

@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: IELTS, TOEFL E iTEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni se cambió ningún texto ni audio: IELTS
+y TOEFL siguen igual, solo se reagruparon.
+
+  • Nueva sección "International Exams" (/international, pestaña "Exams"):
+    reúne IELTS, TOEFL iBT e iTEP Academic en un solo lugar, con el puntaje
+    estimado de cada uno, una tabla comparativa, la equivalencia con el MCER
+    y una guía de cuál conviene según el objetivo.
+  • IELTS, TOEFL e iTEP vuelven a "International Exams" con el botón atrás,
+    y el menú marca la sección como activa en cualquiera de los tres.
+  • Nuevo modo iTEP Academic (/itep), con el formato oficial: Grammar
+    (completar y encontrar el error), Listening (diálogos cortos,
+    conversación y clase), Reading (dos textos), Writing (dos tareas) y
+    Speaking (dos tareas con tiempo de preparación y de respuesta).
+  • 184 ítems originales en 11 partes y 4 simulacros completos con reloj por
+    sección y reporte en la escala 0–6 de iTEP con su nivel MCER.
+    Escritura y habla se pueden calificar con IA (opcional).
+  • Pruebas: npm run test:itep valida todo el contenido iTEP; las pruebas en
+    navegador abren /international, /itep, tres prácticas y un simulacro.
+  • Los puntajes son estimaciones para practicar, no puntajes oficiales.
+
+======================================================================
 DICIEMBRE 2026 — FIND THEM! MÁS VIVO Y WHERE IS IT SIN MODO EN VIVO
 ======================================================================
 

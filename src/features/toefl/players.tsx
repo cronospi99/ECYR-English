@@ -626,7 +626,7 @@ export function WritingPlayer({ data, kind, ...b }: PlayerBase & ({ kind: 'email
 // ------------------------------------------------------------ Speaking: recognition --
 
 type Rec = { stop(): void };
-function useRecognizer() {
+export function useRecognizer() {
   const Recognition = getRecognition();
   const rec = useRef<Rec | null>(null);
   useEffect(() => () => rec.current?.stop(), []);

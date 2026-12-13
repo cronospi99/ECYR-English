@@ -1,0 +1,482 @@
+[
+  {
+    "id": "r2-01",
+    "title": "Why Cities Run Hot",
+    "topic": "Environment",
+    "paragraphs": [
+      "On a summer afternoon, the center of a large city can feel noticeably hotter than the farmland just a few kilometers away. This phenomenon, known as the urban heat island effect, has been documented since the early nineteenth century, when the English amateur meteorologist Luke Howard recorded that London was consistently warmer than its surrounding countryside. Today, with more than half of the world's population living in urban areas, understanding why cities trap heat has become a pressing concern for scientists and city planners alike.",
+      "Several factors combine to produce the effect. The most important is the replacement of vegetation and soil with materials such as asphalt, concrete, and brick. These surfaces are typically dark and dense, so they absorb a large share of incoming sunlight and store it as heat during the day. In rural areas, by contrast, plants release water vapor through their leaves, a process that consumes energy and cools the surrounding air. Cities, with far fewer trees and much less exposed soil, lose much of this natural cooling.",
+      "The shape of the city matters as well. Tall buildings lining narrow streets form what researchers call urban canyons, which trap heat by blocking the wind and by reflecting radiation back and forth between walls instead of allowing it to escape to the sky. In addition, cities generate their own heat, since cars, factories, and air conditioners all release warmth into the environment. Interestingly, the temperature difference between city and countryside is often greatest not at midday but at night, when stored heat is slowly released from buildings and pavements while rural areas cool quickly.",
+      "The consequences extend beyond discomfort. Higher temperatures increase the demand for electricity because residents rely more heavily on air conditioning, which releases even more heat outdoors and, in many places, leads to more emissions from power plants. Heat also speeds up the chemical reactions that form ground-level ozone, a pollutant that irritates the lungs. During heat waves, elderly people, young children, and those without access to cooling face a greater risk of heat-related illness.",
+      "Fortunately, the effect can be reduced. Planting trees along streets and in parks provides shade and restores some evaporative cooling. Roofs painted white or covered with reflective materials, often called cool roofs, stay much cooler than conventional dark roofs. Some cities have gone further: Medellín, Colombia, for example, has created networks of green corridors along roads and streams, replacing hard surfaces with vegetation. Such measures suggest that the heat island is not an inevitable feature of urban life but, to a large extent, a consequence of design choices."
+    ],
+    "questions": [
+      {
+        "q": "Why does the author mention Luke Howard in paragraph 1?",
+        "options": [
+          "To show that the effect has been observed for a long time",
+          "To argue that London is hotter than other cities",
+          "To introduce the main cause of urban heat islands",
+          "To criticize the methods of early scientists"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 1, Howard aparece para mostrar que el fenómeno está documentado desde comienzos del siglo XIX, es decir, que se conoce hace mucho tiempo."
+      },
+      {
+        "q": "The word 'pressing' in paragraph 1 is closest in meaning to",
+        "options": [
+          "heavy",
+          "urgent",
+          "minor",
+          "controversial"
+        ],
+        "answer": 1,
+        "explain_es": "En el párrafo 1, 'a pressing concern' es una preocupación urgente, porque más de la mitad de la población mundial vive en ciudades."
+      },
+      {
+        "q": "According to paragraph 2, why do rural areas tend to stay cooler than cities?",
+        "options": [
+          "They receive less sunlight.",
+          "Their soil is darker than city surfaces.",
+          "Plants release water vapor, a process that cools the air.",
+          "They have stronger winds all year."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 2 dice que en el campo 'plants release water vapor through their leaves, a process that consumes energy and cools the surrounding air'."
+      },
+      {
+        "q": "Based on paragraph 3, which of the following is most likely true?",
+        "options": [
+          "The difference in temperature between a city center and nearby farmland is often larger at night than at noon.",
+          "Urban canyons increase wind speed and help cities cool down.",
+          "Rural areas release more stored heat at night than cities do.",
+          "Air conditioners lower the temperature of the outdoor environment."
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 3 explica que la diferencia es mayor 'not at midday but at night', porque los edificios liberan calor mientras el campo se enfría rápido. Las demás opciones contradicen el texto."
+      },
+      {
+        "q": "According to paragraph 4, all of the following are consequences of urban heat islands EXCEPT",
+        "options": [
+          "greater demand for electricity",
+          "faster formation of ground-level ozone",
+          "a higher risk of heat-related illness",
+          "increased rainfall in city centers"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 4 menciona más demanda eléctrica, más ozono y más riesgo de enfermedades por calor, pero no habla de lluvia."
+      },
+      {
+        "q": "The phrase 'Such measures' in paragraph 5 refers to",
+        "options": [
+          "heat waves and rising temperatures",
+          "planting trees, cool roofs, and green corridors",
+          "the design choices that created heat islands",
+          "roads and streams in Medellín"
+        ],
+        "answer": 1,
+        "explain_es": "En el párrafo 5, 'Such measures' resume las soluciones mencionadas antes: sembrar árboles, techos frescos y los corredores verdes de Medellín."
+      }
+    ]
+  },
+  {
+    "id": "r2-02",
+    "title": "The Printing Press and the Spread of Reading",
+    "topic": "History",
+    "paragraphs": [
+      "Few inventions have been credited with changing the world as profoundly as the printing press. Around 1450, in the German city of Mainz, Johannes Gutenberg developed a system that combined movable metal type, an oil-based ink that adhered well to metal, and a press adapted from the screw presses used to make wine. The result was a method that could produce identical pages quickly and in large numbers, something that had been impossible when every book had to be copied by hand.",
+      "Gutenberg was not, however, the first to print with movable type. Craftsmen in China had experimented with ceramic type in the eleventh century, and Korean printers were using metal type by the fourteenth century. What made the European system so influential was partly the nature of its writing: an alphabet of a few dozen letters made movable type far more practical than in languages that required thousands of distinct characters. Equally important was the speed with which printing spread as a commercial business. By 1500, printing shops were operating in more than two hundred European cities, from Venice to London, and millions of books had been produced.",
+      "The economic effects were dramatic. As production costs fell, books became affordable to merchants, lawyers, and skilled artisans, not only to the clergy and the nobility. Pamphlets, calendars, and news sheets joined religious and classical texts. When Martin Luther circulated his criticisms of the Catholic Church in 1517, printed copies spread across the German-speaking lands within a few weeks, demonstrating how quickly ideas could now travel.",
+      "It would be a mistake, though, to assume that the press immediately created a literate society. For most Europeans in the sixteenth century, reading remained an uncommon skill, and many people encountered printed texts only when someone read them aloud. Books also remained too expensive for many peasants, who made up the majority of the population. Literacy rates rose gradually over the following centuries, and the increase depended on other developments as well, including the growth of schools, religious movements that encouraged believers to read scripture for themselves, and economic changes that rewarded the ability to read and write.",
+      "Nevertheless, printing laid the foundation for these later changes. By making texts cheaper, more numerous, and more consistent, it encouraged the standardization of spelling and grammar in languages such as English, German, and French. It also allowed scholars in different countries to work from identical editions, compare results, and build on one another's discoveries. In this sense, the printing press is perhaps best understood not as the direct cause of mass literacy but as the technology that made mass literacy possible."
+    ],
+    "questions": [
+      {
+        "q": "Which of the following best expresses the main idea of the passage?",
+        "options": [
+          "Gutenberg was the first person in history to print with movable type.",
+          "The printing press made mass literacy possible, although it did not create it by itself.",
+          "Martin Luther was the most important writer of the sixteenth century.",
+          "Literacy in Europe declined after books became cheaper."
+        ],
+        "answer": 1,
+        "explain_es": "Los párrafos 4 y 5 resumen la idea central: la imprenta no alfabetizó a Europa de inmediato, pero hizo posible la alfabetización masiva. La opción A es falsa según el párrafo 2."
+      },
+      {
+        "q": "According to paragraph 1, Gutenberg's system included all of the following EXCEPT",
+        "options": [
+          "movable metal type",
+          "an oil-based ink",
+          "a press adapted from those used to make wine",
+          "a steam-powered engine"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 1 menciona tipos móviles de metal, tinta a base de aceite y una prensa adaptada de las de vino. No menciona ningún motor de vapor."
+      },
+      {
+        "q": "What can be inferred from paragraph 2 about early printing in China?",
+        "options": [
+          "Movable type was less practical there because the writing system uses thousands of characters.",
+          "Chinese printers learned the technique from Gutenberg.",
+          "The government banned printing in the eleventh century.",
+          "Metal type was never used anywhere in Asia."
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 2 dice que un alfabeto de pocas letras hacía el tipo móvil más práctico que en idiomas con miles de caracteres, como el chino. La opción D es falsa: Corea usaba tipos de metal."
+      },
+      {
+        "q": "Why does the author mention Martin Luther in paragraph 3?",
+        "options": [
+          "To argue that Luther invented the pamphlet",
+          "To show that the Church controlled most printing shops",
+          "To illustrate how quickly printed ideas could spread",
+          "To explain why books remained expensive"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 3, el caso de Lutero demuestra 'how quickly ideas could now travel': sus textos impresos se difundieron en pocas semanas."
+      },
+      {
+        "q": "The word 'encountered' in paragraph 4 is closest in meaning to",
+        "options": [
+          "wrote",
+          "came into contact with",
+          "avoided",
+          "purchased"
+        ],
+        "answer": 1,
+        "explain_es": "En el párrafo 4, mucha gente 'encountered printed texts only when someone read them aloud', es decir, solo tenía contacto con ellos cuando alguien los leía en voz alta."
+      },
+      {
+        "q": "According to paragraph 5, how did printing help scholars?",
+        "options": [
+          "It paid them regular salaries.",
+          "It ended all disagreements between them.",
+          "It allowed them to work from identical editions and compare results.",
+          "It replaced their national languages with Latin."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 5 dice que la imprenta 'allowed scholars in different countries to work from identical editions, compare results, and build on one another's discoveries'."
+      }
+    ]
+  },
+  {
+    "id": "r2-03",
+    "title": "The Quiet Power of Default Options",
+    "topic": "Economics",
+    "paragraphs": [
+      "Traditional economic theory assumes that people make decisions by carefully weighing costs and benefits. If one option is better than another, a rational person should choose it, regardless of how the choice is presented. Over the past few decades, however, researchers in the field of behavioral economics have shown that the way choices are framed can strongly influence what people decide. One of the most powerful examples of this influence is the default option: the choice that takes effect automatically if a person does nothing.",
+      "A well-known study published in 2003 compared organ donation policies across European countries. In some countries, citizens were automatically considered donors unless they asked to be removed from the list, a system known as opt-out. In others, citizens had to register actively to become donors, an opt-in system. The difference in consent rates was striking. In Austria, which used an opt-out system, nearly all citizens were registered as potential donors, while in neighboring Germany, which required people to opt in, only about twelve percent were. Because the two countries are similar in culture and wealth, the policy itself appeared to explain much of the gap.",
+      "Similar patterns have appeared in retirement savings. When companies in the United States began enrolling new employees in savings plans automatically, while still allowing them to leave the plan at any time, participation rose sharply compared with plans that required workers to sign up on their own. Many employees who would never have taken the trouble to join simply remained in the plan they had been placed in.",
+      "Researchers have proposed several explanations for the power of defaults. One is inertia: changing an option requires time and effort, and people tend to postpone decisions that seem complicated. Another is that a default may be interpreted as a recommendation, since people assume that whoever designed the system selected that option for a good reason. A third explanation involves loss aversion: once an option is established as the starting point, giving it up can feel like a loss.",
+      "These findings have influenced public policy. In their 2008 book Nudge, the economist Richard Thaler and the legal scholar Cass Sunstein argued that governments and organizations should design choices that guide people toward beneficial outcomes while preserving their freedom to choose otherwise. Critics, however, warn that the same techniques can be used to steer people toward options that serve institutions rather than individuals. Moreover, a default does not guarantee the desired result; registration as a donor, for instance, is only one of many factors that determine how many transplants actually take place. Choosing a default is therefore never a neutral act, because it always involves a judgment about what most people should do."
+    ],
+    "questions": [
+      {
+        "q": "The word 'striking' in paragraph 2 is closest in meaning to",
+        "options": [
+          "violent",
+          "slight",
+          "temporary",
+          "remarkable"
+        ],
+        "answer": 3,
+        "explain_es": "En el párrafo 2, 'striking' describe una diferencia muy notable: casi todos en Austria frente a solo el 12 % en Alemania."
+      },
+      {
+        "q": "Why does the author point out in paragraph 2 that Austria and Germany are similar in culture and wealth?",
+        "options": [
+          "To rule out other possible explanations for the difference in consent rates",
+          "To suggest that both countries should adopt the same economic system",
+          "To show that wealthy countries always have more organ donors",
+          "To explain why the study was carried out in 2003"
+        ],
+        "answer": 0,
+        "explain_es": "Al final del párrafo 2, la similitud entre ambos países sirve para descartar otras causas y concluir que 'the policy itself appeared to explain much of the gap'."
+      },
+      {
+        "q": "According to paragraph 3, what happened when companies enrolled employees in savings plans automatically?",
+        "options": [
+          "Employees were no longer allowed to leave the plans.",
+          "Workers saved less money each month.",
+          "Participation in the plans increased sharply.",
+          "Companies stopped offering other benefits."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 3 dice que 'participation rose sharply'. La opción A es falsa porque los empleados podían salirse 'at any time'."
+      },
+      {
+        "q": "According to paragraph 4, all of the following help explain the power of defaults EXCEPT",
+        "options": [
+          "the time and effort required to change an option",
+          "the belief that the default is a recommendation",
+          "the feeling that giving up the default is a loss",
+          "a legal requirement to keep the default option"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 4 da tres explicaciones: inercia, el default visto como recomendación y aversión a la pérdida. No menciona ninguna obligación legal."
+      },
+      {
+        "q": "In the last sentence of paragraph 5, the word 'it' refers to",
+        "options": [
+          "choosing a default",
+          "a neutral act",
+          "the desired result",
+          "public policy"
+        ],
+        "answer": 0,
+        "explain_es": "En la última oración del párrafo 5, 'it always involves a judgment' se refiere a 'Choosing a default', el sujeto de la oración."
+      },
+      {
+        "q": "The author would most likely agree with which of the following statements?",
+        "options": [
+          "Default options should be banned because they limit freedom.",
+          "People who design default options should consider whose interests those options serve.",
+          "Opt-out systems always produce more organ transplants than opt-in systems.",
+          "Behavioral economics has proven that traditional theory is entirely useless."
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 5 advierte que los defaults pueden servir a instituciones y no a individuos, y que elegirlos 'is never a neutral act'. La opción C contradice el texto: registrarse no garantiza más trasplantes."
+      }
+    ]
+  },
+  {
+    "id": "r2-04",
+    "title": "A Partnership Beneath the Waves",
+    "topic": "Biology",
+    "paragraphs": [
+      "Coral reefs are among the most productive ecosystems on Earth. Although they cover less than one percent of the ocean floor, they are estimated to support roughly a quarter of all known marine species. This abundance is surprising, because reef-building corals typically grow in tropical waters that are clear precisely because they contain very few nutrients. The explanation for this apparent paradox lies in a close partnership between corals and microscopic organisms living inside them.",
+      "A coral is neither a plant nor a rock but an animal. Each coral colony consists of many tiny individuals called polyps, which are related to jellyfish and sea anemones. Individual polyps are usually small, and many are only a few millimeters across. Polyps build hard skeletons of calcium carbonate, and the accumulated skeletons of countless generations form the massive structure of a reef. Within the tissues of most reef-building polyps live single-celled algae known as zooxanthellae, often in enormous numbers.",
+      "The relationship between coral and algae is a classic example of mutualism, a form of symbiosis in which both partners benefit. The algae carry out photosynthesis, using sunlight to produce sugars and other compounds, and they transfer a large portion of these to their host. In many corals, this supply provides most of the energy the animal needs. In return, the coral offers the algae a protected position in sunlit water and supplies them with carbon dioxide and nutrients, such as nitrogen and phosphorus, produced by its own metabolism. This efficient recycling allows reefs to flourish where nutrients are scarce.",
+      "The partnership, however, is sensitive to stress. When ocean temperatures remain one or two degrees Celsius above the normal summer maximum for several weeks, the relationship can break down, and corals expel their algae. Because the algae give many corals their brown, green, or golden colors, the coral's tissue then becomes nearly transparent, and the white skeleton shows through, a phenomenon known as coral bleaching. A bleached coral is not necessarily dead, but it has lost its main source of food. If temperatures return to normal quickly, the algae may recolonize the coral; if the stress continues, the coral may starve or become vulnerable to disease.",
+      "In recent decades, mass bleaching events have become more frequent and more severe, affecting reefs in the Pacific, Indian, and Atlantic Oceans. Scientists link this trend primarily to rising ocean temperatures caused by climate change. Because so many species depend on reefs for food and shelter, and because reefs also protect coastlines from waves and support fishing and tourism, the fate of a microscopic partnership has consequences for millions of people."
+    ],
+    "questions": [
+      {
+        "q": "What is the 'apparent paradox' mentioned in paragraph 1?",
+        "options": [
+          "Corals are animals even though they look like rocks.",
+          "Reefs cover a small area but are easy to study.",
+          "Reefs are extremely productive even though their waters contain few nutrients.",
+          "Tropical waters are clear even though they are warm."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 1 dice que la abundancia de vida 'is surprising' porque los corales crecen en aguas con muy pocos nutrientes; esa contradicción aparente es la paradoja."
+      },
+      {
+        "q": "What does 'they' in the sentence 'they transfer a large portion of these to their host' in paragraph 3 refer to?",
+        "options": [
+          "sugars and other compounds",
+          "the corals",
+          "both partners",
+          "the algae"
+        ],
+        "answer": 3,
+        "explain_es": "En el párrafo 3, la oración empieza con 'The algae carry out photosynthesis... and they transfer...': son las algas las que pasan los azúcares al coral (su 'host')."
+      },
+      {
+        "q": "The word 'flourish' in paragraph 3 is closest in meaning to",
+        "options": [
+          "thrive",
+          "disappear",
+          "compete",
+          "migrate"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 3, el reciclaje eficiente permite que los arrecifes 'flourish where nutrients are scarce', es decir, que prosperen o crezcan con fuerza."
+      },
+      {
+        "q": "According to paragraph 2, what forms the massive structure of a reef?",
+        "options": [
+          "Layers of sand carried by ocean currents",
+          "The accumulated skeletons of many generations of polyps",
+          "Rocks pushed up by underwater volcanoes",
+          "Dead algae that have hardened over time"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 2 dice que 'the accumulated skeletons of countless generations form the massive structure of a reef'."
+      },
+      {
+        "q": "What can be inferred from paragraph 4 about a bleached coral?",
+        "options": [
+          "It is already dead and cannot recover.",
+          "It contains more algae than a healthy coral.",
+          "It may survive if water temperatures drop soon enough.",
+          "It can produce its own sugars through photosynthesis."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 4 dice que un coral blanqueado 'is not necessarily dead' y que si la temperatura vuelve a la normalidad pronto, las algas pueden regresar; así que puede sobrevivir."
+      },
+      {
+        "q": "According to the passage, coral reefs provide all of the following EXCEPT",
+        "options": [
+          "protection for coastlines against waves",
+          "support for fishing and tourism",
+          "food and shelter for many species",
+          "a major source of fresh drinking water"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 5 menciona alimento y refugio para especies, protección de costas, pesca y turismo. Nunca habla de agua potable."
+      }
+    ]
+  },
+  {
+    "id": "r2-05",
+    "title": "The Roads That Held an Empire Together",
+    "topic": "History",
+    "paragraphs": [
+      "At its height in the early sixteenth century, the Inca Empire stretched for more than four thousand kilometers along the western side of South America, from what is now southern Colombia to central Chile. Governing such a vast territory, which included deserts, rain forests, and some of the highest mountains in the world, required a means of moving people, goods, and information efficiently. The Inca solution was an extraordinary network of roads known in Quechua as the Qhapaq Ñan.",
+      "The system consisted of two main routes running roughly north to south, one through the highlands of the Andes and another along the coast, connected by numerous east-west branches. Altogether, the network is estimated to have covered about thirty thousand kilometers or more. Some sections followed roads built by earlier Andean cultures, but the Inca expanded them and integrated them into a single system centered on their capital, Cusco. In 2014, UNESCO recognized the Qhapaq Ñan as a World Heritage Site shared by six countries.",
+      "The engineering of the roads was adapted to the terrain. In steep areas, builders cut stone staircases into the mountainsides; in wet lowlands, they raised the road on embankments and added drainage channels; in the desert, low walls marked the route and helped keep sand from covering it. To cross deep river gorges, the Inca constructed suspension bridges made of ropes woven from grass. One such bridge, the Q'eswachaka in southern Peru, is still rebuilt every year by local communities using traditional techniques.",
+      "Notably, the roads were not designed for wheeled vehicles. The Inca did not use carts, and there were no horses in the Americas at that time. Instead, goods were carried by people and by herds of llamas, which could transport moderate loads across long distances. Information traveled by means of chasquis, relay runners stationed at intervals along the roads. Each runner carried a spoken message or a quipu, a set of knotted cords used for keeping records, and passed it to the next runner. In this way, news could reportedly travel hundreds of kilometers in a single day.",
+      "Along the routes stood thousands of tambos, way stations that offered shelter, food, and stored supplies to officials, soldiers, and others traveling on state business. Ordinary people, by contrast, generally needed permission to use the roads. The network was therefore not simply a means of transportation but an instrument of state power, allowing the rulers in Cusco to move armies, collect tribute, and maintain control over distant provinces. Ironically, the same roads later helped the Spanish conquistadors advance rapidly through the empire in the 1530s."
+    ],
+    "questions": [
+      {
+        "q": "The word 'integrated' in paragraph 2 is closest in meaning to",
+        "options": [
+          "destroyed",
+          "measured",
+          "copied",
+          "combined"
+        ],
+        "answer": 3,
+        "explain_es": "En el párrafo 2, los incas 'integrated them into a single system': unieron o combinaron los caminos antiguos en un solo sistema."
+      },
+      {
+        "q": "According to paragraph 3, how did the Inca cross deep river gorges?",
+        "options": [
+          "By building stone tunnels under the rivers",
+          "By using wooden boats pulled by ropes",
+          "By building suspension bridges made of woven grass",
+          "By raising the road on embankments"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 3 dice 'To cross deep river gorges, the Inca constructed suspension bridges made of ropes woven from grass'. Los terraplenes se usaban en zonas húmedas, no para cruzar ríos."
+      },
+      {
+        "q": "Which of the following can be inferred from paragraphs 3 and 4?",
+        "options": [
+          "Llamas were unable to walk on stone surfaces.",
+          "Stone staircases were practical partly because the roads did not need to carry wheeled vehicles.",
+          "The chasquis preferred the coastal route to the highland route.",
+          "The Inca roads were built mainly for the Spanish."
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 menciona escaleras de piedra en zonas empinadas y el párrafo 4 dice que no había vehículos con ruedas; por eso las escaleras no eran un problema. Las demás opciones no se apoyan en el texto."
+      },
+      {
+        "q": "In paragraph 4, the word 'which' in the phrase 'which could transport moderate loads' refers to",
+        "options": [
+          "llamas",
+          "goods",
+          "people",
+          "long distances"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 4, 'herds of llamas, which could transport moderate loads': 'which' se refiere a las llamas, que cargaban los bienes."
+      },
+      {
+        "q": "Why does the author mention the Spanish conquistadors in paragraph 5?",
+        "options": [
+          "To explain who designed the tambos",
+          "To show that the Spanish improved the road network",
+          "To point out the irony that the roads also helped the empire's conquerors",
+          "To argue that the Inca roads were poorly built"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 5 usa la palabra 'Ironically': los caminos que servían para controlar el imperio luego ayudaron a los españoles a conquistarlo rápidamente."
+      },
+      {
+        "q": "According to the passage, all of the following traveled along the Inca roads EXCEPT",
+        "options": [
+          "relay runners",
+          "herds of llamas",
+          "soldiers",
+          "horse-drawn carts"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 4 dice que los incas no usaban carretas y que no había caballos en América en esa época. Corredores, llamas y soldados sí se mencionan (párrafos 4 y 5)."
+      }
+    ]
+  },
+  {
+    "id": "r2-06",
+    "title": "How the Andes Were Built",
+    "topic": "Geology",
+    "paragraphs": [
+      "The Andes form the longest continental mountain range in the world, extending roughly seven thousand kilometers along the western edge of South America, from Venezuela and Colombia in the north to the southern tip of Chile and Argentina. Their highest peak, Aconcagua in Argentina, rises nearly seven thousand meters above sea level. To understand how such an immense range came to exist, geologists turn to the theory of plate tectonics.",
+      "According to this theory, the Earth's rigid outer shell, called the lithosphere, is broken into large plates that move slowly over a hotter, more flexible layer beneath them. The plates travel only a few centimeters per year, about as fast as human fingernails grow, yet over millions of years these small movements can reshape entire continents. Scientists can now measure this motion precisely using satellite-based positioning systems. Most of the planet's earthquakes, volcanoes, and major mountain ranges occur along the boundaries where plates meet.",
+      "Along the west coast of South America, the oceanic Nazca Plate is moving eastward toward the continental South American Plate. Because oceanic crust is denser than continental crust, the Nazca Plate sinks beneath the continent in a process known as subduction. The boundary is marked by a deep trench in the floor of the Pacific Ocean, known as the Peru-Chile Trench, which reaches depths of more than eight thousand meters off the coasts of Peru and Chile. As the two plates converge, the edge of the continent is compressed, and its rocks are folded, broken, and pushed upward. Over tens of millions of years, this compression has thickened the crust and raised the mountains.",
+      "Subduction also explains the region's many volcanoes. As the descending plate sinks deeper into the hot mantle, it releases water that was trapped in its minerals. This water lowers the melting point of the surrounding rock, producing magma that rises toward the surface. The result is a chain of volcanoes along much of the range, including Cotopaxi in Ecuador and Nevado del Ruiz in Colombia, whose 1985 eruption melted part of its ice cap and caused mudflows that destroyed the town of Armero.",
+      "The same forces make the region highly prone to earthquakes. Stress accumulates where the plates lock together and is released suddenly when the rocks slip. The most powerful earthquake ever recorded by instruments, with a magnitude of 9.5, struck southern Chile in 1960. The Andes, in other words, are not a finished landscape but an active one: the processes that built them continue today, and the mountains are still being shaped by the slow but relentless motion of the plates beneath them."
+    ],
+    "questions": [
+      {
+        "q": "According to paragraph 3, why does the Nazca Plate sink beneath the South American Plate?",
+        "options": [
+          "Because it is moving faster than the continent",
+          "Because oceanic crust is denser than continental crust",
+          "Because the Pacific Ocean is very deep",
+          "Because the Andes push it downward"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 dice 'Because oceanic crust is denser than continental crust, the Nazca Plate sinks beneath the continent'."
+      },
+      {
+        "q": "Why does the author compare the movement of plates to the growth of fingernails in paragraph 2?",
+        "options": [
+          "To help readers understand how slowly the plates move",
+          "To show that plate movement is unpredictable",
+          "To suggest that plates and living things grow in the same way",
+          "To argue that plate movement has no real effect"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 2, la comparación con las uñas ilustra que las placas se mueven solo unos centímetros por año, es decir, muy despacio."
+      },
+      {
+        "q": "The word 'relentless' in paragraph 5 is closest in meaning to",
+        "options": [
+          "gentle",
+          "unpredictable",
+          "temporary",
+          "never stopping"
+        ],
+        "answer": 3,
+        "explain_es": "En el párrafo 5, 'slow but relentless motion' es un movimiento lento pero que nunca se detiene; por eso los Andes siguen formándose."
+      },
+      {
+        "q": "In paragraph 4, the word 'it' in the phrase 'it releases water' refers to",
+        "options": [
+          "the hot mantle",
+          "the surrounding rock",
+          "the descending plate",
+          "the magma"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 4, 'As the descending plate sinks deeper into the hot mantle, it releases water': 'it' es la placa que se hunde."
+      },
+      {
+        "q": "What can be inferred from paragraph 5?",
+        "options": [
+          "Strong earthquakes are likely to occur in the Andes in the future.",
+          "The Andes stopped growing after the 1960 earthquake.",
+          "Earthquakes in the Andes are caused mainly by volcanoes.",
+          "Most of the world's earthquakes happen in Chile."
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 5 dice que los procesos que formaron los Andes 'continue today' y que el estrés se acumula y se libera de golpe; por eso es probable que haya grandes sismos en el futuro."
+      },
+      {
+        "q": "Which of the following best expresses the main idea of the passage?",
+        "options": [
+          "Aconcagua is the highest mountain in the world.",
+          "The Andes were formed, and are still being shaped, by the subduction of the Nazca Plate beneath South America.",
+          "Volcanoes are more dangerous than earthquakes in South America.",
+          "Plate tectonics cannot fully explain how mountains form."
+        ],
+        "answer": 1,
+        "explain_es": "Todo el texto explica cómo la subducción de la placa de Nazca levantó los Andes (párrafo 3), creó volcanes (párrafo 4) y causa sismos, y que el proceso sigue activo (párrafo 5)."
+      }
+    ]
+  }
+]

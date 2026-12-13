@@ -1,0 +1,871 @@
+[
+  {
+    "id": "st-01",
+    "lines": [
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Excuse me, I ordered a large latte, but this one's small."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "Oh, I'm so sorry about that. Do you want me to make you a new one?"
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Yes, please. And actually, could you make it with oat milk this time?"
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "Sure, no problem. It'll be ready in two minutes."
+      }
+    ],
+    "q": {
+      "q": "What is the man's problem?",
+      "options": [
+        "His latte is too cold.",
+        "He received the wrong size drink.",
+        "He has to wait too long for his coffee.",
+        "He was charged for two lattes."
+      ],
+      "answer": 1,
+      "explain_es": "Al inicio el hombre dice que pidió un latte grande pero le dieron uno pequeño (\"this one's small\"); el problema es el tamaño de la bebida."
+    }
+  },
+  {
+    "id": "st-02",
+    "lines": [
+      {
+        "speaker": "Priya",
+        "voice": "female",
+        "text": "Excuse me, does this bus go to the city library?"
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "No, this one goes to the airport. You need the number twelve. It stops right across the street."
+      },
+      {
+        "speaker": "Priya",
+        "voice": "female",
+        "text": "Across the street? Oh, I see the stop. Thanks so much."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "No problem. Hurry, though. I think the twelve is coming now."
+      }
+    ],
+    "q": {
+      "q": "What will the woman probably do next?",
+      "options": [
+        "Take this bus to the airport.",
+        "Wait for the man at the library.",
+        "Ask the driver for a ticket.",
+        "Cross the street to catch bus number twelve."
+      ],
+      "answer": 3,
+      "explain_es": "El hombre le dice que necesita el bus número doce, que para al otro lado de la calle, y que se apure porque ya viene; lo lógico es que ella cruce para tomarlo."
+    }
+  },
+  {
+    "id": "st-03",
+    "lines": [
+      {
+        "speaker": "Carlos",
+        "voice": "male",
+        "text": "Hi, I have a ten-thirty appointment with Dr. Lee."
+      },
+      {
+        "speaker": "Grace",
+        "voice": "female",
+        "text": "Okay, can I see your insurance card? Thanks. Please fill out this form about your medical history and have a seat."
+      },
+      {
+        "speaker": "Carlos",
+        "voice": "male",
+        "text": "Will I have to wait long?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "female",
+        "text": "Well, the doctor's running about fifteen minutes behind, I'm afraid."
+      }
+    ],
+    "q": {
+      "q": "Where does this conversation most likely take place?",
+      "options": [
+        "At a doctor's office.",
+        "At an insurance company.",
+        "At a pharmacy.",
+        "At a university office."
+      ],
+      "answer": 0,
+      "explain_es": "El hombre tiene una cita con el Dr. Lee, le piden el carné del seguro y un formulario de historia médica, y le dicen que el doctor está retrasado: es un consultorio médico."
+    }
+  },
+  {
+    "id": "st-04",
+    "lines": [
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Are you coming to the soccer game on Saturday? Our team plays in the final."
+      },
+      {
+        "speaker": "Kevin",
+        "voice": "male",
+        "text": "I'd love to, but I've got my sister's wedding that day."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Oh, right! I forgot about that. Well, I'll send you some videos."
+      },
+      {
+        "speaker": "Kevin",
+        "voice": "male",
+        "text": "Thanks. Tell the team I said good luck."
+      }
+    ],
+    "q": {
+      "q": "What does the man mean when he says, \"I'd love to, but I've got my sister's wedding that day\"?",
+      "options": [
+        "He will arrive late to the game.",
+        "He doesn't like soccer very much.",
+        "He can't go to the game.",
+        "His sister is playing in the final."
+      ],
+      "answer": 2,
+      "explain_es": "Con \"I'd love to, but...\" el hombre rechaza la invitación de forma amable: ese sábado tiene la boda de su hermana, así que no puede ir al partido. Por eso ella promete enviarle videos."
+    }
+  },
+  {
+    "id": "st-05",
+    "lines": [
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Hi, how much are these running shoes?"
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "They're usually ninety dollars, but they're on sale today for sixty."
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Sixty? That's great. Do you have them in size ten?"
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Let me check. Yes, we have one pair left in black. Do you want to try them on?"
+      }
+    ],
+    "q": {
+      "q": "How much do the shoes cost today?",
+      "options": [
+        "$90",
+        "$10",
+        "$60",
+        "$70"
+      ],
+      "answer": 2,
+      "explain_es": "La vendedora dice que normalmente cuestan noventa dólares, pero que hoy están en oferta por sesenta (\"on sale today for sixty\"). El diez es la talla, no el precio."
+    }
+  },
+  {
+    "id": "st-06",
+    "lines": [
+      {
+        "speaker": "Mei",
+        "voice": "female",
+        "text": "Professor Grant, can I turn in my essay on Monday instead of Friday?"
+      },
+      {
+        "speaker": "Robert",
+        "voice": "male",
+        "text": "Hmm. Why do you need more time?"
+      },
+      {
+        "speaker": "Mei",
+        "voice": "female",
+        "text": "I was sick all week, and I couldn't go to the library to find sources."
+      },
+      {
+        "speaker": "Robert",
+        "voice": "male",
+        "text": "Okay, Monday is fine. Just bring me a note from the clinic."
+      }
+    ],
+    "q": {
+      "q": "Why does the woman want more time for her essay?",
+      "options": [
+        "She was sick for several days.",
+        "The library was closed all week.",
+        "She has another exam on Friday.",
+        "She lost her notes in class."
+      ],
+      "answer": 0,
+      "explain_es": "Ella explica que estuvo enferma toda la semana (\"I was sick all week\") y por eso no pudo ir a la biblioteca; la biblioteca no estaba cerrada."
+    }
+  },
+  {
+    "id": "st-07",
+    "lines": [
+      {
+        "speaker": "Javier",
+        "voice": "male",
+        "text": "Hey, Olivia, is the printer working for you? Mine keeps saying there's an error."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "It's out of paper again. I already told the office manager."
+      },
+      {
+        "speaker": "Javier",
+        "voice": "male",
+        "text": "Ugh. I need to print the report for the two o'clock meeting."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "You can use the printer on the third floor. It usually works fine."
+      }
+    ],
+    "q": {
+      "q": "What is the man's problem?",
+      "options": [
+        "He missed the two o'clock meeting.",
+        "He can't find the office manager.",
+        "He lost the report for the meeting.",
+        "He can't print a document he needs."
+      ],
+      "answer": 3,
+      "explain_es": "El hombre dice que la impresora le marca error y que necesita imprimir el informe para la reunión de las dos; su problema es que no puede imprimir."
+    }
+  },
+  {
+    "id": "st-08",
+    "lines": [
+      {
+        "speaker": "Sofia",
+        "voice": "female",
+        "text": "Hi, I'd like to borrow this book, but the system says my card has expired."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Yes, it looks like it expired last month. I can renew it for you right now. I just need a photo ID."
+      },
+      {
+        "speaker": "Sofia",
+        "voice": "female",
+        "text": "Sure, here's my driver's license."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Perfect. Give me one moment."
+      }
+    ],
+    "q": {
+      "q": "What will the man probably do next?",
+      "options": [
+        "Look for the book on the shelves.",
+        "Renew the woman's library card.",
+        "Ask the woman to pay a late fee.",
+        "Return the woman's books to the shelf."
+      ],
+      "answer": 1,
+      "explain_es": "El bibliotecario dice que puede renovar la tarjeta en ese momento si ella le muestra una identificación; ella le da la licencia y él pide un momento para hacerlo."
+    }
+  },
+  {
+    "id": "st-09",
+    "lines": [
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Hi, Mom. I'm calling about dinner on Sunday. What time should I come?"
+      },
+      {
+        "speaker": "Elena",
+        "voice": "female",
+        "text": "Well, your father wants to eat early, so come around five. Dinner will be at five-thirty."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Five is perfect. Should I bring anything?"
+      },
+      {
+        "speaker": "Elena",
+        "voice": "female",
+        "text": "Just some bread, please. Oh, and don't be late!"
+      }
+    ],
+    "q": {
+      "q": "What time does the mother want the man to arrive?",
+      "options": [
+        "At five o'clock.",
+        "At five-thirty.",
+        "At six o'clock.",
+        "At four-thirty."
+      ],
+      "answer": 0,
+      "explain_es": "La mamá dice \"come around five\" (llega hacia las cinco); las cinco y media es la hora de la cena, no la hora de llegada."
+    }
+  },
+  {
+    "id": "st-10",
+    "lines": [
+      {
+        "speaker": "Amira",
+        "voice": "female",
+        "text": "So, how was your first yoga class?"
+      },
+      {
+        "speaker": "Josh",
+        "voice": "male",
+        "text": "Let's just say I'm going to stick with running."
+      },
+      {
+        "speaker": "Amira",
+        "voice": "female",
+        "text": "That bad, huh? What happened?"
+      },
+      {
+        "speaker": "Josh",
+        "voice": "male",
+        "text": "Well, the teacher was really nice, but I couldn't do half of the positions, and my back still hurts this morning."
+      }
+    ],
+    "q": {
+      "q": "What does the man mean when he says, \"Let's just say I'm going to stick with running\"?",
+      "options": [
+        "He wants to run to the yoga class.",
+        "He didn't enjoy the yoga class.",
+        "He will take another yoga class soon.",
+        "The yoga teacher was unfriendly."
+      ],
+      "answer": 1,
+      "explain_es": "Al decir que seguirá con el running, da a entender que la clase de yoga no le gustó; luego explica que no pudo hacer la mitad de las posiciones, aunque el profesor fue amable."
+    }
+  },
+  {
+    "id": "st-11",
+    "lines": [
+      {
+        "speaker": "Hiroshi",
+        "voice": "male",
+        "text": "Hi, I'd like to check in. The reservation is under Tanaka."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Welcome, Mr. Tanaka. You're in room four-oh-two for three nights. Breakfast is served in the lobby from six to ten."
+      },
+      {
+        "speaker": "Hiroshi",
+        "voice": "male",
+        "text": "Great. Is there Wi-Fi in the room?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Yes, the password is on your key card holder."
+      }
+    ],
+    "q": {
+      "q": "Where are the speakers?",
+      "options": [
+        "At an airport.",
+        "At a restaurant.",
+        "At a hotel front desk.",
+        "At an apartment building office."
+      ],
+      "answer": 2,
+      "explain_es": "El hombre quiere hacer \"check in\" con una reserva, le asignan una habitación por tres noches y le informan el horario del desayuno: están en la recepción de un hotel."
+    }
+  },
+  {
+    "id": "st-12",
+    "lines": [
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Dad, can you drive me to school today?"
+      },
+      {
+        "speaker": "Michael",
+        "voice": "male",
+        "text": "Sure, but why? You usually ride your bike."
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "It has a flat tire, and I don't have time to fix it before class."
+      },
+      {
+        "speaker": "Michael",
+        "voice": "male",
+        "text": "Okay, grab your stuff. We'll leave in five minutes."
+      }
+    ],
+    "q": {
+      "q": "Why does the girl ask her father for a ride?",
+      "options": [
+        "She is late for an exam.",
+        "Her school moved to a new place.",
+        "It's raining too hard to ride.",
+        "Her bike has a problem."
+      ],
+      "answer": 3,
+      "explain_es": "Ella explica que la bicicleta tiene una llanta pinchada (\"a flat tire\") y no tiene tiempo de arreglarla antes de clase."
+    }
+  },
+  {
+    "id": "st-13",
+    "lines": [
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "Hi, Karen. Where's the training session this afternoon? I thought it was in Room B."
+      },
+      {
+        "speaker": "Karen",
+        "voice": "female",
+        "text": "It was, but they moved it to the main conference room on the second floor because more people signed up."
+      },
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "Oh, good to know. Is it still at three?"
+      },
+      {
+        "speaker": "Karen",
+        "voice": "female",
+        "text": "Yep, three o'clock."
+      }
+    ],
+    "q": {
+      "q": "Where will the training session take place?",
+      "options": [
+        "In Room B.",
+        "In Room 3.",
+        "In the main lobby.",
+        "In the conference room on the second floor."
+      ],
+      "answer": 3,
+      "explain_es": "Karen dice que la capacitación ya no es en el salón B: la pasaron a la sala de conferencias principal del segundo piso porque se inscribió más gente."
+    }
+  },
+  {
+    "id": "st-14",
+    "lines": [
+      {
+        "speaker": "Nadia",
+        "voice": "female",
+        "text": "Hi, I ordered a pizza about an hour ago, and it still hasn't arrived."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "male",
+        "text": "I'm really sorry. Our driver had car trouble. Can I have your address?"
+      },
+      {
+        "speaker": "Nadia",
+        "voice": "female",
+        "text": "It's 18 Pine Street."
+      },
+      {
+        "speaker": "Ryan",
+        "voice": "male",
+        "text": "Thanks. A new driver is on the way, and this one's free."
+      }
+    ],
+    "q": {
+      "q": "Why is the woman calling?",
+      "options": [
+        "Her pizza was cold when it arrived.",
+        "She wants to change her address.",
+        "Her food order is very late.",
+        "She was charged twice for her pizza."
+      ],
+      "answer": 2,
+      "explain_es": "Ella llama porque pidió una pizza hace una hora y todavía no ha llegado; da la dirección solo para que envíen otro repartidor."
+    }
+  },
+  {
+    "id": "st-15",
+    "lines": [
+      {
+        "speaker": "Omar",
+        "voice": "male",
+        "text": "Hi, can I get this prescription filled?"
+      },
+      {
+        "speaker": "Jessica",
+        "voice": "female",
+        "text": "Sure. It'll take about twenty minutes. You can wait here or come back later."
+      },
+      {
+        "speaker": "Omar",
+        "voice": "male",
+        "text": "Actually, I need to buy some groceries next door. I'll come back."
+      },
+      {
+        "speaker": "Jessica",
+        "voice": "female",
+        "text": "Sounds good. We'll have it ready for you."
+      }
+    ],
+    "q": {
+      "q": "What will the man probably do next?",
+      "options": [
+        "Wait at the pharmacy.",
+        "Go shopping for groceries.",
+        "See a doctor next door.",
+        "Pick up his medicine."
+      ],
+      "answer": 1,
+      "explain_es": "El hombre dice que necesita comprar víveres en el lugar de al lado y que volverá después; no se queda esperando y la medicina aún no está lista."
+    }
+  },
+  {
+    "id": "st-16",
+    "lines": [
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Did you understand today's chemistry lecture?"
+      },
+      {
+        "speaker": "Liam",
+        "voice": "male",
+        "text": "Are you kidding? I was lost after the first five minutes."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Me too. Do you want to go to the tutoring center together?"
+      },
+      {
+        "speaker": "Liam",
+        "voice": "male",
+        "text": "That's a good idea. I think they're open until six today, so let's go after lunch."
+      }
+    ],
+    "q": {
+      "q": "What does the man mean when he says, \"Are you kidding?\"",
+      "options": [
+        "He found the lecture very difficult.",
+        "He thinks the woman is lying about the class.",
+        "He arrived five minutes late to the lecture.",
+        "He lost his chemistry notes."
+      ],
+      "answer": 0,
+      "explain_es": "\"Are you kidding?\" aquí significa \"¡claro que no!\": enseguida dice que se perdió desde los primeros cinco minutos, o sea, la clase le pareció muy difícil."
+    }
+  },
+  {
+    "id": "st-17",
+    "lines": [
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Hi, I'd like to sign up for a membership. How much is it?"
+      },
+      {
+        "speaker": "Chloe",
+        "voice": "female",
+        "text": "It's thirty-five dollars a month, and that includes all the group classes, like spinning and boxing."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Do I need to bring my own towel?"
+      },
+      {
+        "speaker": "Chloe",
+        "voice": "female",
+        "text": "No, we give you one at the entrance, next to the lockers."
+      }
+    ],
+    "q": {
+      "q": "Where are the speakers?",
+      "options": [
+        "At a sports store.",
+        "At a gym.",
+        "At a hotel.",
+        "At a swimming school."
+      ],
+      "answer": 1,
+      "explain_es": "El hombre quiere una membresía mensual que incluye clases de spinning y boxeo, y le hablan de toallas y casilleros: están en un gimnasio."
+    }
+  },
+  {
+    "id": "st-18",
+    "lines": [
+      {
+        "speaker": "Ana",
+        "voice": "female",
+        "text": "Mark, you look tired. Are you okay?"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "I'm fine. My neighbor's dog barked all night, so I barely slept."
+      },
+      {
+        "speaker": "Ana",
+        "voice": "female",
+        "text": "Oh no, that's terrible. Do you want some coffee? I'm going to the café downstairs right now."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Yes, please. A big one, with extra sugar. Thanks, Ana."
+      }
+    ],
+    "q": {
+      "q": "Why is the man tired?",
+      "options": [
+        "A dog kept him awake.",
+        "He worked late at the office.",
+        "He drank too much coffee.",
+        "His neighbor had a loud party."
+      ],
+      "answer": 0,
+      "explain_es": "Mark dice que el perro del vecino ladró toda la noche y casi no durmió; el vecino no hizo una fiesta."
+    }
+  },
+  {
+    "id": "st-19",
+    "lines": [
+      {
+        "speaker": "Gabriela",
+        "voice": "female",
+        "text": "Hi, I bought this jacket here last week, but the zipper is broken."
+      },
+      {
+        "speaker": "Steve",
+        "voice": "male",
+        "text": "I'm sorry about that. Do you have your receipt?"
+      },
+      {
+        "speaker": "Gabriela",
+        "voice": "female",
+        "text": "Yes, here it is. Can I exchange it for the same jacket?"
+      },
+      {
+        "speaker": "Steve",
+        "voice": "male",
+        "text": "Of course. Let me get you a new one from the back."
+      }
+    ],
+    "q": {
+      "q": "What is the woman's problem?",
+      "options": [
+        "She lost her receipt.",
+        "The jacket is the wrong size.",
+        "The store doesn't have her size.",
+        "Her jacket is damaged."
+      ],
+      "answer": 3,
+      "explain_es": "Al comienzo ella dice que la cremallera de la chaqueta está rota (\"the zipper is broken\"); sí tiene el recibo y no menciona la talla."
+    }
+  },
+  {
+    "id": "st-20",
+    "lines": [
+      {
+        "speaker": "Kwame",
+        "voice": "male",
+        "text": "Excuse me, are these computers free to use?"
+      },
+      {
+        "speaker": "Emily",
+        "voice": "female",
+        "text": "Yes, but you need to reserve one at the front desk first. Just show your student ID."
+      },
+      {
+        "speaker": "Kwame",
+        "voice": "male",
+        "text": "Oh no, I left my ID at home."
+      },
+      {
+        "speaker": "Emily",
+        "voice": "female",
+        "text": "Then you could use a laptop in the study room. You don't need an ID for those."
+      },
+      {
+        "speaker": "Kwame",
+        "voice": "male",
+        "text": "Great, I'll do that. I only need to check my email."
+      }
+    ],
+    "q": {
+      "q": "What will the man probably do next?",
+      "options": [
+        "Go home to get his student ID.",
+        "Reserve a computer at the front desk.",
+        "Use a laptop in the study room.",
+        "Ask the woman to lend him her ID."
+      ],
+      "answer": 2,
+      "explain_es": "Como dejó el carné en casa, ella le sugiere usar un portátil de la sala de estudio, que no requiere identificación, y él responde \"I'll do that\"."
+    }
+  },
+  {
+    "id": "st-21",
+    "lines": [
+      {
+        "speaker": "Fatima",
+        "voice": "female",
+        "text": "Excuse me, when does the next train to Boston leave?"
+      },
+      {
+        "speaker": "Chris",
+        "voice": "male",
+        "text": "The two-fifteen was canceled, so the next one is at two forty-five."
+      },
+      {
+        "speaker": "Fatima",
+        "voice": "female",
+        "text": "Oh no. I have a meeting at four. Is that one on time?"
+      },
+      {
+        "speaker": "Chris",
+        "voice": "male",
+        "text": "Yes, it is. It leaves from platform seven."
+      }
+    ],
+    "q": {
+      "q": "What time will the next train to Boston leave?",
+      "options": [
+        "2:15",
+        "2:40",
+        "2:45",
+        "3:15"
+      ],
+      "answer": 2,
+      "explain_es": "El hombre dice que el tren de las 2:15 fue cancelado y que el siguiente sale a las 2:45, a tiempo, desde el andén siete."
+    }
+  },
+  {
+    "id": "st-22",
+    "lines": [
+      {
+        "speaker": "Ethan",
+        "voice": "male",
+        "text": "Do you think I should ask the boss for Friday off?"
+      },
+      {
+        "speaker": "Camila",
+        "voice": "female",
+        "text": "Well, I wouldn't ask today. She just found out we lost our biggest client."
+      },
+      {
+        "speaker": "Ethan",
+        "voice": "male",
+        "text": "Oh. Yeah, maybe I'll wait until next week."
+      },
+      {
+        "speaker": "Camila",
+        "voice": "female",
+        "text": "Good idea. She'll probably be in a better mood by then."
+      }
+    ],
+    "q": {
+      "q": "What does the woman suggest?",
+      "options": [
+        "The man should ask for Friday off today.",
+        "The man should look for a new client.",
+        "The boss will give the man Friday off.",
+        "This isn't a good time to ask the boss."
+      ],
+      "answer": 3,
+      "explain_es": "Ella dice \"I wouldn't ask today\" porque la jefa acaba de perder al cliente más grande; sugiere que no es buen momento para pedirle el día libre."
+    }
+  },
+  {
+    "id": "st-23",
+    "lines": [
+      {
+        "speaker": "Julia",
+        "voice": "female",
+        "text": "Hi, I'm here to pick up my car. The name's Morales."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "Ah, yes. We changed the oil and replaced the front tires. The brakes are fine."
+      },
+      {
+        "speaker": "Julia",
+        "voice": "female",
+        "text": "Great. How much do I owe you?"
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "It's two hundred and ten dollars. You can pay at the front desk."
+      }
+    ],
+    "q": {
+      "q": "Where does this conversation most likely take place?",
+      "options": [
+        "At a car repair shop.",
+        "At a car rental office.",
+        "At a parking garage.",
+        "At a tire factory."
+      ],
+      "answer": 0,
+      "explain_es": "Ella recoge su propio carro y el hombre le explica que le cambiaron el aceite y las llantas delanteras y revisaron los frenos: es un taller mecánico."
+    }
+  },
+  {
+    "id": "st-24",
+    "lines": [
+      {
+        "speaker": "Raj",
+        "voice": "male",
+        "text": "Hi, Ms. Clarke? This is Raj. I'm sorry, but I need to cancel my piano lesson tomorrow."
+      },
+      {
+        "speaker": "Diane",
+        "voice": "female",
+        "text": "That's okay, Raj. Is everything all right?"
+      },
+      {
+        "speaker": "Raj",
+        "voice": "male",
+        "text": "Yes, I just have a job interview at the same time. It's the only time they could meet."
+      },
+      {
+        "speaker": "Diane",
+        "voice": "female",
+        "text": "Good luck! Let's do Thursday instead."
+      }
+    ],
+    "q": {
+      "q": "Why is the man canceling his lesson?",
+      "options": [
+        "He's feeling sick.",
+        "He has a job interview.",
+        "He wants to change teachers.",
+        "He has to work on Thursday."
+      ],
+      "answer": 1,
+      "explain_es": "Raj explica que tiene una entrevista de trabajo a la misma hora de la clase; el jueves es el día que la profesora propone para reponerla."
+    }
+  }
+]

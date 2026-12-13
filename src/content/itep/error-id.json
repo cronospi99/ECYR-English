@@ -1,0 +1,386 @@
+[
+  {
+    "id": "ei-01",
+    "sentence": "My sister [works] at a hospital [in] Ibagué and [walk] to work [every] morning.",
+    "answer": 2,
+    "fix": "walks",
+    "explain_es": "Concordancia sujeto-verbo: con tercera persona singular (my sister) el verbo en presente simple lleva -s, igual que \"works\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-02",
+    "sentence": "[In] Sunday mornings, my family [often] [goes] to [the] farmers' market.",
+    "answer": 0,
+    "fix": "On",
+    "explain_es": "Preposición de tiempo: con días de la semana se usa \"on\", también en plural (on Sunday mornings).",
+    "level": "A2"
+  },
+  {
+    "id": "ei-03",
+    "sentence": "This year's science fair was [much] bigger [than] last year's, and the projects were [also] [more better].",
+    "answer": 3,
+    "fix": "better",
+    "explain_es": "Comparativo: \"better\" ya es la forma comparativa de \"good\", así que no se combina con \"more\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-04",
+    "sentence": "When I [was] a child, I [have visited] my grandparents' farm [almost] every [weekend].",
+    "answer": 1,
+    "fix": "visited",
+    "explain_es": "Tiempo verbal: para una acción terminada en un periodo pasado (when I was a child) se usa el pasado simple, no el presente perfecto.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-05",
+    "sentence": "[Instead of take] the bus, many students [prefer] to ride [their] bicycles [to] campus.",
+    "answer": 0,
+    "fix": "Instead of taking",
+    "explain_es": "Gerundio después de preposición: \"instead of\" termina en preposición, por lo que el verbo siguiente va en -ing.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-06",
+    "sentence": "The museum guide gave us [some] useful [advice] about [which] exhibits to see but didn't have [many] information about the café.",
+    "answer": 3,
+    "fix": "much",
+    "explain_es": "Contable/incontable: \"information\" es incontable, así que se usa \"much\" y no \"many\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-07",
+    "sentence": "Researchers [have identified] a new frog species [who] lives only in the cloud forests [of] Colombia's [western] mountains.",
+    "answer": 1,
+    "fix": "that",
+    "explain_es": "Pronombre relativo: \"who\" es para personas; para animales o cosas se usa \"that\" o \"which\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-08",
+    "sentence": "The new campus app allows students [to check] their grades, [to book] study rooms, and [ordering] food [from] the cafeteria.",
+    "answer": 2,
+    "fix": "to order",
+    "explain_es": "Estructura paralela: los elementos de una lista deben tener la misma forma gramatical (to check, to book, to order).",
+    "level": "B2"
+  },
+  {
+    "id": "ei-09",
+    "sentence": "The results of the survey were [analyzed] [by] a team [that] worked [remarkable] quickly.",
+    "answer": 3,
+    "fix": "remarkably",
+    "explain_es": "Forma de la palabra: para modificar otro adverbio (quickly) se necesita un adverbio (remarkably), no un adjetivo.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-10",
+    "sentence": "If the company [had invested] in renewable energy earlier, it [would save] millions of dollars [over] the past [decade].",
+    "answer": 1,
+    "fix": "would have saved",
+    "explain_es": "Tercer condicional: if + had + participio se combina con would have + participio para un resultado irreal en el pasado (over the past decade).",
+    "level": "C1"
+  },
+  {
+    "id": "ei-11",
+    "sentence": "Not until the final results [were] announced [did] the team [realized] how close [the] competition had been.",
+    "answer": 2,
+    "fix": "realize",
+    "explain_es": "Inversión: después del auxiliar \"did\" el verbo principal va en forma base (did the team realize).",
+    "level": "C1"
+  },
+  {
+    "id": "ei-12",
+    "sentence": "[Being] a rainy day, the graduation ceremony [was moved] [to] the gymnasium, [where] over five hundred guests gathered.",
+    "answer": 0,
+    "fix": "It being",
+    "explain_es": "Participio colgante: el sujeto implícito de \"Being a rainy day\" sería \"the ceremony\", lo cual es ilógico; la construcción absoluta necesita su propio sujeto (It being a rainy day).",
+    "level": "C2"
+  },
+  {
+    "id": "ei-13",
+    "sentence": "Yesterday I [saw] [a] elephant [at] the zoo [with] my little brother.",
+    "answer": 1,
+    "fix": "an",
+    "explain_es": "Artículo: antes de una palabra que empieza con sonido vocálico (elephant) se usa \"an\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-14",
+    "sentence": "Look at those dark clouds! It [is going to] rain, so [don't] forget [to take] [you] umbrella.",
+    "answer": 3,
+    "fix": "your",
+    "explain_es": "Pronombre: antes de un sustantivo se necesita el adjetivo posesivo \"your\", no el pronombre sujeto \"you\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-15",
+    "sentence": "[Much] people in our town [ride] motorcycles because [it] is cheaper [than] taking the bus.",
+    "answer": 0,
+    "fix": "Many",
+    "explain_es": "Contable/incontable: \"people\" es un sustantivo contable plural, por lo que se usa \"many\" y no \"much\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-16",
+    "sentence": "My friends and I [are planning] [to travel] to the coffee region in December, and we hope [visiting] a coffee farm [there].",
+    "answer": 2,
+    "fix": "to visit",
+    "explain_es": "Gerundio/infinitivo: el verbo \"hope\" va seguido de infinitivo con \"to\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-17",
+    "sentence": "This apartment is [cheaper] [than] the one we saw yesterday, but it is also [more small] and [noisier].",
+    "answer": 2,
+    "fix": "smaller",
+    "explain_es": "Comparativo: los adjetivos de una sílaba (small) forman el comparativo con -er, no con \"more\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-18",
+    "sentence": "[Despite of] the rain, thousands of fans [gathered] [in] the stadium [to watch] the final match.",
+    "answer": 0,
+    "fix": "Despite",
+    "explain_es": "Preposición: \"despite\" no lleva \"of\"; se dice \"despite\" o \"in spite of\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-19",
+    "sentence": "After the storm, the rescue team [searched] the area [for] hours, but they [didn't] find [nobody].",
+    "answer": 3,
+    "fix": "anybody",
+    "explain_es": "Doble negación: en inglés estándar no se usan dos negaciones juntas; con \"didn't\" se usa \"anybody\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-20",
+    "sentence": "By the time the firefighters [arrived], the fire [has already destroyed] most of the [old] warehouse [near] the river.",
+    "answer": 1,
+    "fix": "had already destroyed",
+    "explain_es": "Tiempo verbal: para una acción terminada antes de otra en el pasado (arrived) se usa el pasado perfecto (had + participio).",
+    "level": "B2"
+  },
+  {
+    "id": "ei-21",
+    "sentence": "The number of international students [enrolled] at the university [have increased] [steadily] [since] 2015.",
+    "answer": 1,
+    "fix": "has increased",
+    "explain_es": "Concordancia: \"the number of\" funciona como sujeto singular, por lo que el verbo va en singular (has increased).",
+    "level": "C1"
+  },
+  {
+    "id": "ei-22",
+    "sentence": "The new policy is designed [not only] [to reduce] waste [but also] [saving] energy.",
+    "answer": 3,
+    "fix": "to save",
+    "explain_es": "Estructura paralela: con \"not only... but also\" ambas partes deben tener la misma forma (to reduce... to save).",
+    "level": "C1"
+  },
+  {
+    "id": "ei-23",
+    "sentence": "The [rapid] growth of online learning has raised [serious] questions about the [effective] of traditional [lectures].",
+    "answer": 2,
+    "fix": "effectiveness",
+    "explain_es": "Forma de la palabra: después de \"the\" y antes de \"of\" se necesita un sustantivo (effectiveness), no un adjetivo.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-24",
+    "sentence": "[Laying] on the warm rocks, the iguanas [seemed] completely [unbothered] by the tourists [who] were photographing them.",
+    "answer": 0,
+    "fix": "Lying",
+    "explain_es": "Forma verbal: \"lie\" (estar acostado/tendido) es intransitivo y su forma -ing es \"lying\"; \"lay\" (poner algo) necesita objeto.",
+    "level": "C2"
+  },
+  {
+    "id": "ei-25",
+    "sentence": "We bought three [pounds] [of] rice, two [bags] of beans, and a dozen [egg] at the market.",
+    "answer": 3,
+    "fix": "eggs",
+    "explain_es": "Sustantivo plural: después de un número o cantidad (a dozen) el sustantivo contable va en plural.",
+    "level": "A2"
+  },
+  {
+    "id": "ei-26",
+    "sentence": "Last weekend we [go] [to] the beach and [swam] [for] two hours.",
+    "answer": 0,
+    "fix": "went",
+    "explain_es": "Tiempo verbal: \"last weekend\" indica pasado, así que se usa el pasado simple \"went\", en paralelo con \"swam\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-27",
+    "sentence": "Of all the cities [we] visited, Cartagena was [the] [most hot] [one].",
+    "answer": 2,
+    "fix": "hottest",
+    "explain_es": "Superlativo: los adjetivos cortos forman el superlativo con -est (hot → hottest), duplicando la consonante final.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-28",
+    "sentence": "My lab partner and [I] finished [ours] project early, so the teacher let [us] [leave] before the bell.",
+    "answer": 1,
+    "fix": "our",
+    "explain_es": "Pronombre: antes de un sustantivo (project) se usa el adjetivo posesivo \"our\"; \"ours\" es pronombre y va solo.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-29",
+    "sentence": "The students are very interested [in] learning more [for] the history [of] the indigenous peoples [who] lived in this region.",
+    "answer": 1,
+    "fix": "about",
+    "explain_es": "Preposición: se dice \"learn about\" algo (aprender sobre un tema), no \"learn for\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-30",
+    "sentence": "One of the bridges [that] [connect] the two towns [were built] [in] 1950.",
+    "answer": 2,
+    "fix": "was built",
+    "explain_es": "Concordancia: el sujeto es \"one\" (singular), así que el verbo principal va en singular (was built); \"connect\" concuerda con \"bridges\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-31",
+    "sentence": "[The most] students in our program [have] part-time jobs [to pay] for [their] tuition.",
+    "answer": 0,
+    "fix": "Most",
+    "explain_es": "Artículo: para hablar de la mayoría en general se dice \"most students\", sin \"the\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-32",
+    "sentence": "The fog was so thick that we [could] [hardly] see the road, and there [wasn't] [no] place to stop.",
+    "answer": 3,
+    "fix": "any",
+    "explain_es": "Doble negación: con \"wasn't\" no se usa \"no\"; se usa \"any\" (there wasn't any place).",
+    "level": "B2"
+  },
+  {
+    "id": "ei-33",
+    "sentence": "[Although] its many advantages, solar energy [still] faces challenges [related to] storage and [cost].",
+    "answer": 0,
+    "fix": "Despite",
+    "explain_es": "Conector: \"although\" necesita una oración con verbo; antes de una frase nominal (its many advantages) se usa \"despite\" o \"in spite of\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-34",
+    "sentence": "It was [such] an [unexpectedly] difficult exam that [few] students [managed finishing] it.",
+    "answer": 3,
+    "fix": "managed to finish",
+    "explain_es": "Gerundio/infinitivo: el verbo \"manage\" va seguido de infinitivo con \"to\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-35",
+    "sentence": "The village [in] [that] my grandmother grew up [has] changed [dramatically].",
+    "answer": 1,
+    "fix": "which",
+    "explain_es": "Pronombre relativo: después de una preposición (in) no se puede usar \"that\"; se usa \"which\" para cosas o lugares.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-36",
+    "sentence": "[Hardly] had the expedition [left] the port [than] a violent storm [forced] it to return.",
+    "answer": 2,
+    "fix": "when",
+    "explain_es": "Conjunción: la estructura correcta es \"Hardly/Scarcely... when\"; \"than\" se usa con \"No sooner... than\".",
+    "level": "C2"
+  },
+  {
+    "id": "ei-37",
+    "sentence": "Yesterday I [buy] a new backpack [for] school, and it [was] very [cheap].",
+    "answer": 0,
+    "fix": "bought",
+    "explain_es": "Tiempo verbal: \"yesterday\" indica pasado, por lo que se necesita el pasado simple irregular \"bought\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-38",
+    "sentence": "My uncle [lives] [in] [a] old house [near] the river.",
+    "answer": 2,
+    "fix": "an",
+    "explain_es": "Artículo: antes de una palabra que empieza con sonido vocálico (old) se usa \"an\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-39",
+    "sentence": "I [have been] studying English [since] five years, and I [still] find [it] challenging.",
+    "answer": 1,
+    "fix": "for",
+    "explain_es": "Preposición: con un periodo de tiempo (five years) se usa \"for\"; \"since\" se usa con un punto de inicio.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-40",
+    "sentence": "The tour guide gave us [some] tips [about] the hike and told us [to bring] [many] water.",
+    "answer": 3,
+    "fix": "a lot of",
+    "explain_es": "Contable/incontable: \"water\" es incontable, así que no se usa \"many\"; se usa \"a lot of\" o \"plenty of\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-41",
+    "sentence": "My cousin is [the] [most] talented musician [in] our family and plays the guitar [more better] than anyone else.",
+    "answer": 3,
+    "fix": "better",
+    "explain_es": "Comparativo: \"better\" ya es comparativo de \"well/good\" y no se combina con \"more\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-42",
+    "sentence": "The coach made [us] [to run] five laps [around] the field [before] practice.",
+    "answer": 1,
+    "fix": "run",
+    "explain_es": "Forma verbal: después de \"make + objeto\" (en voz activa) se usa el infinitivo sin \"to\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-43",
+    "sentence": "The company is looking for someone [who] [speaks] English [fluent] and [has] experience in sales.",
+    "answer": 2,
+    "fix": "fluently",
+    "explain_es": "Forma de la palabra: para describir cómo se habla (modifica al verbo speaks) se necesita el adverbio \"fluently\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-44",
+    "sentence": "[Because of] the roads were flooded, the bus [had to] take [a] longer [route].",
+    "answer": 0,
+    "fix": "Because",
+    "explain_es": "Conector: \"because of\" va seguido de un sustantivo; antes de una oración completa (the roads were flooded) se usa \"because\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-45",
+    "sentence": "Effective leaders know how to [delegate] responsibilities, [motivate] their teams, and [resolving] conflicts before they [escalate].",
+    "answer": 2,
+    "fix": "resolve",
+    "explain_es": "Estructura paralela: los verbos de la lista después de \"how to\" deben tener la misma forma base (delegate, motivate, resolve).",
+    "level": "C1"
+  },
+  {
+    "id": "ei-46",
+    "sentence": "[Whom] do you think [will be chosen] to represent [our] university [at] the national debate tournament?",
+    "answer": 0,
+    "fix": "Who",
+    "explain_es": "Pronombre relativo/interrogativo: la palabra es sujeto de \"will be chosen\" (\"do you think\" es un inciso), por lo que se usa \"who\", no \"whom\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-47",
+    "sentence": "The report, [along with] the supporting documents, [was] sent to the committee, [whose] members [has] already reviewed it.",
+    "answer": 3,
+    "fix": "have",
+    "explain_es": "Concordancia: el sujeto de la cláusula relativa es \"members\" (plural), así que el verbo debe ser \"have\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-48",
+    "sentence": "So [difficult] [the questions were] that [only] a handful of candidates [passed].",
+    "answer": 1,
+    "fix": "were the questions",
+    "explain_es": "Inversión: cuando \"So + adjetivo\" va al inicio de la oración, se invierten el verbo y el sujeto (So difficult were the questions that...).",
+    "level": "C2"
+  }
+]
