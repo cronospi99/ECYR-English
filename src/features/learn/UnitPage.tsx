@@ -20,6 +20,7 @@ import { Button, ButtonLink } from '@/components/ui/Button';
 import { LevelChip, PageLoader } from '@/components/ui/Misc';
 import { Quiz, type QuizItem } from '@/components/learning/Quiz';
 import { SpeakButton } from '@/components/learning/SpeakButton';
+import { SaveWordButton } from '@/components/learning/SaveWordButton';
 import { UnitWritingTasks } from '@/features/practice/UnitWritingTasks';
 import { UnitReadings } from '@/features/practice/UnitReadings';
 import { UnitListenings } from './unit/UnitListening';
@@ -233,6 +234,7 @@ function Flashcards({ items }: { items: VocabItem[] }) {
         </Button>
         <div className="flex items-center gap-3">
           <SpeakButton text={v.term} />
+          <SaveWordButton term={v.term} def={v.def} example={v.examples?.[0]} />
           <span className="text-label-2 text-[14px] tabular-nums">
             {i + 1} / {items.length}
           </span>
