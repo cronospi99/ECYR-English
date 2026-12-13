@@ -18,6 +18,7 @@ import {
   TimerReset,
   TrafficCone,
   Trophy,
+  Medal,
   Type,
   UsersRound,
   type LucideIcon,
@@ -39,6 +40,7 @@ import Video from './widgets/Video';
 import Spotify from './widgets/Spotify';
 import Dice from './widgets/Dice';
 import Score from './widgets/Score';
+import WeeklyTeams from './widgets/WeeklyTeams';
 import Agenda from './widgets/Agenda';
 import Draw from './widgets/Draw';
 import Qr from './widgets/Qr';
@@ -77,6 +79,7 @@ export const WIDGETS: WidgetDef[] = [
   def({ kind: 'stopwatch', label: 'Stopwatch', icon: TimerReset, color: '#0ea5e9', w: 380, h: 300, minW: 260, minH: 200, Component: Stopwatch as never }),
   def({ kind: 'dice', label: 'Dice', icon: Dices, color: '#f59e0b', w: 380, h: 300, minW: 240, minH: 220, Component: Dice as never }),
   def({ kind: 'score', label: 'Scoreboard', icon: Trophy, color: '#eab308', w: 460, h: 320, minW: 260, minH: 240, settings: true, Component: Score as never }),
+  def({ kind: 'weekly', label: 'Weekly points', icon: Medal, color: '#f59e0b', w: 620, h: 440, minW: 320, minH: 300, settings: true, Component: WeeklyTeams as never }),
   def({ kind: 'agenda', label: 'Agenda', icon: ListChecks, color: '#10b981', w: 360, h: 400, minW: 260, minH: 220, settings: true, Component: Agenda as never }),
   def({ kind: 'draw', label: 'Drawing', icon: Palette, color: '#d946ef', w: 600, h: 500, minW: 320, minH: 300, bleed: true, Component: Draw as never }),
   def({ kind: 'image', label: 'Image', icon: Image, color: '#ec4899', w: 420, h: 320, minW: 180, minH: 140, bleed: true, Component: ImageW as never }),

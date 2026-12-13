@@ -8,6 +8,37 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — DOCENTE: LIVE QUIZ, PUNTOS SEMANALES Y PLANES DE CLASE
+======================================================================
+
+Sin pasos en Supabase: no hay tablas nuevas. Sin cambios en textos ni
+audios: todo usa el contenido de las unidades tal como está.
+
+  • Live Quiz (Teacher → Material → In class, live, o /teacher/live-quiz):
+    todo el salón juega a la vez. Cada equipo entra con el QR y toca una
+    respuesta en su móvil; el proyector muestra pregunta, cuenta atrás y
+    ranking. Las preguntas son las de los tests de cada unidad (108 en A1,
+    111 en A2, 108 en B1, 78 en B2, 114 en C1, 136 en C2). Se elige nivel,
+    unidad, número de preguntas y tiempo. Solo se baraja el orden.
+  • Puntos semanales por equipos (Class screen → More → Weekly points):
+    un tablero por grupo, equipos con +1 / +3 / +5 / −1 y deshacer; cada
+    lunes empieza una semana nueva y las anteriores quedan en "Past weeks"
+    con el ganador. Se guarda en este navegador, como el resto de la
+    pantalla de clase.
+  • Planes de clase listos (Teacher → Material → Class planning, o
+    /teacher/plans): por nivel y unidad, una clase completa con tiempos
+    (45, 60 o 90 min): calentamiento con los objetivos, vocabulario,
+    gramática con la pizarra de la unidad, dinámicas, speaking o writing,
+    comprobación con Live Quiz o exit ticket y tarea. Si la unidad dura
+    varias clases (según el libro), se reparte en "Class 1", "Class 2"…
+    Se puede copiar como texto o imprimir.
+  • Probado: typecheck, build y npm run test:teacher (60 pruebas: preguntas
+    válidas, respuesta correcta tras barajar, la ronda no lleva la
+    respuesta al móvil, semanas y totales, todos los planes de los 6
+    niveles suman el tiempo exacto y los libros no se modifican). No se
+    pudo ver en pantalla: aquí no hay navegador.
+
+======================================================================
 DICIEMBRE 2026 — DOCENTE: PANEL "INSIGHTS" Y NOTAS A EXCEL
 ======================================================================
 
