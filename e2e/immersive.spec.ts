@@ -146,20 +146,6 @@ test.describe('pantalla completa', () => {
     await page.setViewportSize(LANDSCAPE);
     await whereIsIt(page, info, 'side');
   });
-  // Sonda (no falla): con la habitación 3D encendida, ¿la página sigue respondiendo a pantalla completa?
-  test('Where Is It 3D: sonda de respuesta', async ({ page }) => {
-    test.setTimeout(90_000);
-    await open(page, '/games/where-is-it?scene=living-room');
-    await page.getByTestId('wii-start').click();
-    await page.waitForTimeout(3000);
-    for (let i = 0; i < 3; i++) {
-      const t0 = Date.now();
-      const ok = await Promise.race([page.evaluate(() => document.querySelectorAll('canvas').length).then((n) => `canvas=${n}`), new Promise<string>((r) => setTimeout(() => r('SIN RESPUESTA'), 15_000))]);
-      console.log(`[wii3d-probe] ${test.info().project.name} intento ${i}: ${ok} en ${Date.now() - t0} ms`);
-      if (ok === 'SIN RESPUESTA') break;
-      await page.waitForTimeout(1000);
-    }
-  });
   test('Find Them: la multitud a pantalla completa', async ({ page }, info) => {
     test.setTimeout(180_000);
     await findThem(page, info, 'up');
