@@ -28,6 +28,31 @@ contenido de lecciones.
     dispositivo, no al sincronizar.
 
 
+======================================================================
+DICIEMBRE 2026 — REVISIÓN DE SEGURIDAD
+======================================================================
+
+UN PASO EN SUPABASE (SQL Editor → pegar → Run):
+  1. supabase/migrations/27_function_hardening.sql — los visitantes sin
+     sesión ya no pueden llamar funciones que solo sirven con sesión.
+     No toca datos ni políticas. Guía: supabase/APLICAR-27.md.
+
+  • Se revisó la base completa en una copia local con alumnos, docentes,
+    la cuenta dueña y visitantes: 93 pruebas. Nadie lee ni cambia datos
+    ajenos (progreso, entregas, notas, portafolio, archivos, tableros,
+    tareas, estadísticas, invitaciones). Un alumno no puede volverse
+    docente ni dueño, ni cambiar su clase, ni el feedback del docente.
+  • Nueva prueba automática: `npm run test:rls` (y en GitHub, en cada
+    cambio). Si una migración futura abre un hueco, la prueba falla.
+  • Dependencias actualizadas a versiones sin fallas conocidas
+    (react-router 7.18.7, ws 8.23.2, dompurify 3.5.1). `npm audit`: 0.
+  • Sin claves ni secretos expuestos en el repositorio.
+  • Límite conocido, por diseño: el puntaje automático de actividades se
+    calcula en el dispositivo del alumno (como el XP). Un alumno con
+    conocimientos técnicos podría inflarlo; la nota que pone el docente
+    queda bloqueada y no se puede cambiar.
+
+
 
 
 ======================================================================

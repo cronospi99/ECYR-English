@@ -40,8 +40,10 @@ Incluye todas las migraciones en orden y se puede re-ejecutar sin perder datos.
 | `20_class_wars.sql` | **Class Wars**: sets de preguntas propias del docente (`class_wars_sets`), solo visibles para su dueño, con validación y límites. |
 | `21_shared_students.sql` | **Estudiantes compartidos entre docentes**: tabla `teacher_students` (docentes extra de un estudiante), `profiles.shared_pool` y funciones. Solo la administración vincula docentes o abre un estudiante a todos; un docente (que ya tiene código de invitación) añade a su clase los abiertos sin pedir permiso. `is_my_student`, tareas, historial y muros siguen al vínculo. |
 | `23_usage_analytics.sql` | **Estadísticas de uso** (solo la dueña/dueño): `usage_events` (la app solo inserta; nadie lee) y funciones `usage_summary`, `usage_daily`, `usage_by_role`, `usage_overview`, `usage_history_baseline` para `/admin/stats`. Sin correos ni textos de alumnos. |
+| `24_usage_by_student.sql` | **Estadísticas por estudiante** (solo la dueña/dueño): `usage_students`, `usage_student_detail`, `usage_student_daily`, `usage_student_timeline`, con el docente o contexto de cada evento. |
 | `25_class_usage.sql` | **Tiempo de uso de la clase** (pestaña Insights del docente y exportación a Excel): función `class_usage(p_days)` que devuelve, solo para los estudiantes del docente que la llama, minutos de los últimos 7 días, minutos y días activos del periodo y último uso. No cambia tablas ni datos. |
 | `26_client_errors.sql` | **Registro de errores** (solo la dueña/dueño): `client_errors` guarda los errores que le salen a la gente en el navegador (la app solo inserta; nadie lee) y `client_errors_summary` los agrupa para `/admin/stats` → Errores. Sin correos ni textos de alumnos. |
+| `27_function_hardening.sql` | **Permisos de funciones**: los visitantes sin sesión ya no pueden llamar funciones que requieren sesión, ni los ayudantes internos o de triggers. No toca datos ni políticas. Pruebas: `npm run test:rls`. |
 
 `setup.sql` se genera con `npm run db:bundle`; edita siempre `migrations/*`.
 
