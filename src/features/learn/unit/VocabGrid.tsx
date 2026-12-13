@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, Link2 } from 'lucide-react';
 import { SpeakButton } from '@/components/learning/SpeakButton';
+import { SaveWordButton } from '@/components/learning/SaveWordButton';
 import type { VocabItem } from '@/content/types';
 import { cn } from '@/lib/cn';
 import { QuoteText, ink, tint } from './ui';
@@ -87,6 +88,7 @@ function WordCard({ v }: { v: VocabItem }) {
           </div>
         </div>
         <SpeakButton text={v.term} />
+        <SaveWordButton term={v.term} def={v.def} example={v.examples?.[0]} />
       </div>
       <p className="px-5 text-[15px] leading-snug text-pretty">{v.def}</p>
       {v.examples?.[0] && (
