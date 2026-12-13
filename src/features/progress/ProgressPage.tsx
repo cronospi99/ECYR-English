@@ -14,18 +14,19 @@ import { useGames } from '@/store/games';
 import { readIelts } from '@/lib/ielts';
 import { GameProgressView } from '@/features/games/GameProgress';
 import { IeltsSummary } from './IeltsSummary';
+import { AchievementsView } from './Achievements';
 import { LEVELS } from '@/content/levels';
 import { CEFR_LEVELS, type CefrLevel } from '@/content/types';
 import { relativeTime } from '@/lib/date';
 
-type Tab = 'general' | 'games' | 'ielts';
+type Tab = 'general' | 'achievements' | 'games' | 'ielts';
 
 export default function ProgressPage() {
   const p = useProgress();
   const sessions = useGames((s) => s.sessions);
   const defenders = useGames((s) => s.defenders);
   const [params, setParams] = useSearchParams();
-  const tab: Tab = (['games', 'ielts'] as const).find((t) => t === params.get('tab')) ?? 'general';
+  const tab: Tab = (['achievements', 'games', 'ielts'] as const).find((t) => t === params.get('tab')) ?? 'general';
 
   return (
     <Page title="Progress" subtitle="Every completed unit is another step towards the summit." wide>
@@ -35,6 +36,7 @@ export default function ProgressPage() {
           onChange={(t) => setParams(t === 'general' ? {} : { tab: t })}
           options={[
             { value: 'general', label: 'General' },
+            { value: 'achievements', label: 'Achievements' },
             { value: 'games', label: 'Games' },
             { value: 'ielts', label: 'IELTS' },
           ]}
@@ -49,6 +51,7 @@ export default function ProgressPage() {
           </div>
         </>
       )}
+      {tab === 'achievements' && <AchievementsView />}
       {tab === 'games' && <GameProgressView sessions={sessions} defenders={defenders} />}
       {tab === 'ielts' && <IeltsSummary data={readIelts()} own />}
     </Page>

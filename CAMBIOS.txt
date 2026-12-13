@@ -8,6 +8,34 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ESTUDIANTES: REPASO, LOGROS Y CERTIFICADOS
+======================================================================
+
+Sin pasos en Supabase: todo viaja dentro del progreso que ya se guarda
+(learner_state), así que no hay tablas nuevas.
+
+  • Repaso espaciado (Practice → Today, o /practice/review): las palabras
+    vuelven justo antes de olvidarlas (1 día, 3 días, una semana…). Se
+    califica con Again / Hard / Good / Easy y cada botón dice cuándo vuelve.
+    Funciona con teclado (Espacio y 1–4).
+  • Mis palabras: botón de marcador en cada palabra de las unidades (tarjetas
+    y flashcards) y formulario para agregar palabras propias. Lista con
+    búsqueda, filtros (por repasar, aprendiendo, aprendidas, falladas),
+    fuerza de cada palabra y deshacer al borrar. Se sincroniza entre equipos.
+  • Logros (Progress → Achievements): rango y liga por XP, racha con aviso
+    de si sigue viva, calendario de estudio de 15 semanas y 16 insignias con
+    niveles bronce, plata, oro y diamante. Se calculan con lo que el
+    estudiante ya hizo, así que el progreso anterior también cuenta.
+  • Certificados de nivel en PDF: al terminar todas las unidades de un nivel
+    se descarga un certificado vectorial (A4 horizontal) con nombre, nivel,
+    descriptor MCER, fecha, promedio y código. Aclara que no es un examen
+    oficial.
+  • Practice tiene arriba una franja "Today" con el repaso del día y la racha.
+  • Pruebas: npm run test:study (programación del repaso, unión entre
+    equipos, insignias, puntaje de pronunciación y test de ubicación).
+
+
+======================================================================
 DICIEMBRE 2026 — WOULD YOU RATHER: BANCO DE PREGUNTAS REESCRITO
 ======================================================================
 
