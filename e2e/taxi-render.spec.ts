@@ -56,7 +56,10 @@ async function drive(page: Page, shift: number, quality: string, tag: string) {
 }
 
 test.describe('Taxi Rush en pantalla', () => {
-  test.setTimeout(90_000);
+  // CI draws with a software GPU: high and medium quality are slow there, so a smaller window and
+  // more time. A real phone or computer is many times faster; this test checks errors, not speed.
+  test.use({ viewport: { width: 960, height: 540 } });
+  test.setTimeout(240_000);
   test('turno de día en calidad alta', async ({ page }) => { await drive(page, 2, 'high', 'day-high'); });
   test('turno de noche en calidad media', async ({ page }) => { await drive(page, 4, 'medium', 'night-medium'); });
   test('calidad baja', async ({ page }) => { await drive(page, 1, 'low', 'low'); });
