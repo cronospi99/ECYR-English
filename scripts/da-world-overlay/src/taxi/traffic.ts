@@ -49,7 +49,7 @@ interface Car extends TrafficCar {
 }
 
 /** Cars in the pool at density 1 (a desktop). */
-const POOL = 156;
+const POOL = 117; // a quarter fewer than before (Esteban, Dec 2026): busy, not jammed
 /** Cars live within this distance of the taxi, along their lane. */
 const RANGE = 100;
 /** Lanes further than this from the taxi (sideways) get no cars. */
@@ -76,6 +76,8 @@ const OFF = -1e5;
 export class TaxiTraffic {
   readonly group = new THREE.Group();
   readonly cars: Car[] = [];
+  /** Points the cars give way to (the tram: tram.ts fills them in place every frame). */
+  blockers: readonly { x: number; z: number }[] = [];
   private readonly lanes: Lane[] = [];
   private meshes: { tpl: CarTemplate; parts: THREE.InstancedMesh[]; body: number; shadowCount: number }[] = [];
   /** Only cars this close to the taxi are drawn (the rest still drive). */
@@ -106,7 +108,7 @@ export class TaxiTraffic {
     for (let k = K_MIN; k <= K_MAX; k++) {
       const busy = k >= -1 && k <= 6 ? 1.3 : 0.8;
       for (const dir of [1, -1] as const) {
-        const at = VX(k) + ROAD_W / 2 + (dir > 0 ? -2 : 2);
+        const at = VX(k) + ROAD_W / 2 + (dir > 0 ? -1 : 1) * ROAD_W / 4;
         let z0 = MIN_Z;
         while (coastS(at, z0) > -BAND.road - 0.5) z0 += 0.5;
         this.lanes.push({ axis: 'v', at, dir, span: [z0, HWY_LANES[0] - 6], speed: 7.5, weight: busy, cars: [] });
@@ -115,7 +117,7 @@ export class TaxiTraffic {
     for (let j = J_MIN; j <= J_MAX; j++) {
       const busy = j >= -1 && j <= 7 ? 1.3 : 0.8;
       for (const dir of [1, -1] as const) {
-        const at = HZ(j) + ROAD_W / 2 + (dir > 0 ? 2 : -2);
+        const at = HZ(j) + ROAD_W / 2 + (dir > 0 ? 1 : -1) * ROAD_W / 4;
         let x1 = MAX_X;
         while (coastS(x1, at) > -BAND.road - 0.5) x1 -= 0.5;
         this.lanes.push({ axis: 'h', at, dir, span: [MIN_X, x1], speed: 7.5, weight: busy, cars: [] });
@@ -408,6 +410,14 @@ export class TaxiTraffic {
         const dx = tx - c.x, dz = tz - c.z;
         const along = dx * fx + dz * fz, side = Math.abs(dx * fz - dz * fx);
         if (along > 0 && along < c.len / 2 + 5 && side < 1.8) want = 0;
+        // the tram across the road ahead: give way (it runs down the middle, so a car in the
+        // lane beside it, 2.25 m off its centre line, never waits for it)
+        for (let b = 0; b < this.blockers.length && want > 0; b++) {
+          const p = this.blockers[b];
+          const bx = p.x - c.x, bz = p.z - c.z;
+          const ba = bx * fx + bz * fz;
+          if (ba > 0 && ba < c.len / 2 + 6 && Math.abs(bx * fz - bz * fx) < 2.0) want = 0;
+        }
         c.speed += (want - c.speed) * Math.min(1, dt * (want < c.speed ? 6 : 1.5));
         c.pos += c.speed * lane.dir * dt;
         if (lane.axis === 'h') c.x = lane.span[0] + c.pos;

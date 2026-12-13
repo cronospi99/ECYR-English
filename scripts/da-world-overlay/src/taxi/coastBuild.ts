@@ -532,7 +532,7 @@ function placePlants(c: CoastCtx): void {
     palm(p.x, CURB, p.z);
   }
   // avenues: every other one, both pavements, for the first blocks inland
-  for (let k = -5; k <= 7; k += 2) {
+  for (let k = -7; k <= 7; k += 2) {
     const vx = VX(k);
     for (const x of [vx - 1.1, vx + ROAD_W + 1.1]) {
       for (let z = -92; z < -12; z += 12) if (!c.onGridRoad(x, z) && !c.onGridRoad(x, z - 1.5) && !c.onGridRoad(x, z + 1.5)) palm(x, CURB + hillAt(x, z), z);

@@ -1,10 +1,11 @@
 /**
  * Taxi Rush — the street grid and the lie of the land.
  *
- * The grid: an avenue every 21 m (x), a street every 19 m (z), eight-metre
+ * The grid: an avenue every 22 m (x), a street every 20 m (z), nine-metre
  * roads (two wide lanes) and pavements a little over two metres deep. The
- * outer edges of the city (MIN_X, MAX_X, MIN_Z and the highway) are where the
- * coast and the highway were built, so they stay put whatever the road width.
+ * north and east edges of the city (MIN_Z and MAX_X) are where the coast was
+ * built, so the grid is anchored there; it grows west and south (the highway
+ * follows the south edge).
  *
  * The land: San Francisco style hills. Every junction has a height; junctions
  * are flat, the road between two junctions is a straight ramp, and a block is
@@ -14,25 +15,30 @@
  * the city stay at sea level.
  */
 
-/** Road width (m): two lanes of four metres. */
-export const ROAD_W = 8;
+/** Road width (m): two lanes of four and a half metres. */
+export const ROAD_W = 9;
 /** Pavement width that is drawn (lots start behind it). */
 export const SW = 2.2;
 /** Pavement width a car may drive on (whole tiles, inside the drawn pavement). */
 export const SW_DRIVE = 2;
-export const PITCH_X = 21, PITCH_Z = 19;
-/** Where the first avenue / street starts, so that the city's outer edges stay where they were. */
-const OX = 14, OZ = 12;
+export const PITCH_X = 22, PITCH_Z = 20;
+/** Where avenue 0 / street 0 start, chosen so that the coast's edges (x = 225, z = -95) stay put. */
+const OX = 4, OZ = 17;
+/** Margin between the outermost avenue / street and the city's edge. */
+const EDGE_X = 14, EDGE_Z = 12;
 
-export const K_MIN = -5, K_MAX = 9; // avenues (x)
-export const J_MIN = -5, J_MAX = 10; // streets (z)
+export const K_MIN = -9, K_MAX = 9; // avenues (x)
+export const J_MIN = -5, J_MAX = 14; // streets (z)
 export const VX = (k: number): number => OX + PITCH_X * k;
 export const HZ = (j: number): number => OZ + PITCH_Z * j;
-export const MIN_X = VX(K_MIN) - OX;
-export const MAX_X = VX(K_MAX) + ROAD_W + OX;
-export const MIN_Z = HZ(J_MIN) - OZ;
+export const MIN_X = VX(K_MIN) - EDGE_X;
+export const MAX_X = VX(K_MAX) + ROAD_W + EDGE_X;
+export const MIN_Z = HZ(J_MIN) - EDGE_Z;
 /** ECYR rebuild: a six-lane highway along the south edge of the city. */
-export const HWY_Z0 = HZ(J_MAX) + ROAD_W + OX;
+export const HWY_Z0 = HZ(J_MAX) + ROAD_W + EDGE_X;
+
+/** The tram's loop: avenues TRAM_K[0] (west) and TRAM_K[1] (east), streets TRAM_J[0] (north) and TRAM_J[1] (south). */
+export const TRAM_K = [-7, 6] as const, TRAM_J = [-1, 12] as const;
 
 export const mod = (a: number, n: number): number => ((a % n) + n) % n;
 /** Tile column on an avenue's carriageway? */
@@ -66,6 +72,9 @@ const HILLS: { k: number; j: number; h: number; s: number; name: string }[] = [
   { k: 1, j: -2, h: 13, s: 1.2, name: 'Downtown Heights' },
   { k: 5.5, j: -0.5, h: 14, s: 1.25, name: 'Parkside Hill' },
   { k: 0.5, j: 7.3, h: 14, s: 1.35, name: 'Twin Hills' },
+  { k: -6.5, j: 3.5, h: 16, s: 1.6, name: 'Western Heights' },
+  { k: -5, j: 11.5, h: 12, s: 1.4, name: 'Mission Ridge' },
+  { k: 4.5, j: 11.5, h: 13, s: 1.3, name: 'Bayview Hill' },
 ];
 
 function flatNode(k: number, j: number): boolean {

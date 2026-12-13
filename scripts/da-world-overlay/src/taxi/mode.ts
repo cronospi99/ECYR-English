@@ -18,12 +18,14 @@ import { setNightGlow } from '../city/palette';
 import { Character } from '../city/character';
 import { extListeners, type Session } from '../net/session';
 import { TaxiWorld, DISTRICT_LABEL, zoneOfBlock, HWY_Z0, HWY_W, HWY_MID, MIN_X, MAX_X, MIN_Z, MAX_Z, VX, HZ, K_MIN, K_MAX, J_MIN, J_MAX, MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, TAXI_START, paintCoastMap, ROAD_W, type QuizLight } from './world';
+import { TRAM_J, TRAM_K } from './grid';
 import { CarBody, TaxiModel, cabFov, loadLook, saveLook, PAINTS, DRIVER_SHIRTS, DRIVER_SKINS, DRIVER_HAIR, DRIVER_OUTFITS, type TaxiLook, type DriveInput } from './car';
 import { LIGHT_QUESTIONS, type LightQuestion } from './questions';
 import { Smoke } from './smoke';
 import { loadSportCar } from './sportcar';
 import { TaxiTraffic, type TrafficCar } from './traffic';
 import { Pedestrians } from './pedestrians';
+import { Tram, newTramHit } from './tram';
 import { FrameGovernor } from './governor';
 import { loadCarPack } from '../city/carpack';
 import type { StreetCar } from '../city/traffic';
@@ -135,6 +137,10 @@ export class TaxiMode {
   private street: TaxiTraffic | null = null;
   /** People on the pavements (ECYR). */
   private walkers: Pedestrians | null = null;
+  /** The tram on its loop (tram.ts), and scratch for its collisions with the cab. */
+  private tram: Tram | null = null;
+  private readonly tramHit = newTramHit();
+  private lastTramCrash = -9;
   /** Crazy-style combo: near misses and drifts in a row. */
   private combo = 0;
   private comboTime = 0;
@@ -171,7 +177,9 @@ export class TaxiMode {
   /** The chase camera's smoothed street height. */
   private camGround = 0;
   private ranRed = new Set<number>();
-  private preview: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; model: TaxiModel; raf: number } | null = null;
+  private preview: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; model: TaxiModel; raf: number; disc: THREE.Object3D } | null = null;
+  /** The preview drives (title screen) instead of turning on its stand (garage). */
+  private previewDrive = false;
   private remotes = new Map<string, Remote>();
   private lastSend = 0;
   private savedGrade: Record<string, number> | null = null;
@@ -280,7 +288,101 @@ export class TaxiMode {
    * Setup screen                                                      *
    * ================================================================ */
 
+  /**
+   * The title screen (Dec 2026): a sunset city scrolling past, the cab cruising down the road
+   * in 3D, the logo and a menu: play (the garage), free ride, garage, class, back. Enter or
+   * Space plays.
+   */
+  openTitle(): void {
+    if (this.active) this.leaveShift();
+    if (this.deps.standalone) this.deps.engine.stop();
+    if (this.look.body === 'sport') void loadSportCar();
+    void loadCarPack();
+    this.deps.setWalking(false);
+    if (isTouchDevice()) document.documentElement.classList.add('tx-touchmode');
+    this.custOpen = false;
+    this.root.style.display = '';
+    this.root.innerHTML = '';
+    const sess = this.deps.session();
+    const career = loadCareer();
+    const stars = SHIFTS.reduce((n, x) => n + (career[x.id]?.stars ?? 0), 0);
+    const next = SHIFTS.find((x) => shiftOpen(x.id, career) && (career[x.id]?.stars ?? 0) === 0) ?? SHIFTS.find((x) => shiftOpen(x.id, career));
+    const touch = isTouchDevice();
+    // two copies of the same skyline side by side, so the scroll loops without a seam
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const skyline = (n: number, hMin: number, hMax: number) => {
+      const parts: string[] = [];
+      let x = 0;
+      for (let i = 0; i < n && x < 100; i++) {
+        const w = 3 + rnd() * 6, h = hMin + rnd() * (hMax - hMin);
+        parts.push(`<i class="tt-b" style="left:${x.toFixed(1)}%;width:${w.toFixed(1)}%;height:${h.toFixed(0)}%"></i>`);
+        x += w + rnd() * 1.4;
+      }
+      const half = `<div class="half">${parts.join('')}</div>`;
+      return half + half;
+    };
+    const far = skyline(40, 28, 100), near = skyline(30, 18, 70);
+    const btns = [
+      `<button class="tt-btn play" data-t="play"><span><span class="go">▶</span> PLAY</span>${next && !sess.connected ? `<small>SHIFT ${next.id}</small>` : ''}</button>`,
+      sess.connected ? '' : `<button class="tt-btn" data-t="free"><span>∞ FREE RIDE</span><small>ANY GOAL</small></button>`,
+      `<button class="tt-btn" data-t="garage"><span>🎨 GARAGE</span><small>PAINT · RIMS · DRIVER</small></button>`,
+      this.deps.standalone && !sess.connected ? `<button class="tt-btn" data-t="class"><span>📱 CLASS (QR)</span><small>PLAY TOGETHER</small></button>` : '',
+    ].join('');
+    const tips = [
+      '<b>Full speed</b> over the top of a hill and the cab flies',
+      'Hit a <b>tow truck\'s ramp</b> at speed: big air!',
+      '<b>Brake, then gas</b> from a crawl for a Crazy Dash',
+      'Watch out for the <b>tram</b>: it does not stop for anybody',
+      'Answer the <b>traffic light</b> questions for cash and time',
+      'Slip past cars at speed for a <b>CRAZY THROUGH</b> combo',
+    ];
+    const t = el('div', 'tx-title');
+    t.innerHTML = `
+      <div class="tt-stars"></div><div class="tt-sun"></div>
+      <div class="tt-city">${far}</div><div class="tt-city near">${near}</div>
+      <div class="tt-road"></div>
+      <div class="tt-wrap">
+        <div class="tt-menu">${LOGO_HTML}<div class="tt-btns">${btns}</div></div>
+        <div class="tt-cab"><div class="tx-preview" id="txPreview"></div></div>
+        <div class="tt-foot">
+          <button class="tx-back" data-t="back">${this.deps.standalone ? '← Games' : '← Da World'}</button>
+          <div class="tt-tip">${tips[0]}</div>
+          <span class="tt-press">${touch ? '' : 'PRESS ENTER'}</span>
+          <span style="font:400 13px 'Russo One',sans-serif;color:#ffd21f;white-space:nowrap">★ ${stars}/${SHIFTS.length * 3}</span>
+        </div>
+      </div>`;
+    this.root.appendChild(t);
+    const go = (a: string | undefined) => {
+      if (!a) return;
+      this.audio.unlock();
+      if (a === 'play') { this.previewDrive = false; this.settings.shift = sess.connected ? 0 : next?.id ?? firstOpenShift(); this.openSetup(); }
+      else if (a === 'free') { this.previewDrive = false; this.settings.shift = 0; this.openSetup(); }
+      else if (a === 'garage') { this.previewDrive = false; this.custOpen = true; this.openSetup(); }
+      else if (a === 'class') { this.previewDrive = false; this.closePreview(); this.root.style.display = 'none'; this.deps.onClass?.(); }
+      else if (a === 'back') { this.previewDrive = false; this.closePreview(); if (this.deps.standalone) this.deps.onHome?.(); else this.exit(); }
+    };
+    t.addEventListener('click', (e) => go(((e.target as HTMLElement).closest('button') as HTMLButtonElement | null)?.dataset.t));
+    const onKey = (e: KeyboardEvent) => {
+      if (!t.isConnected) { removeEventListener('keydown', onKey); return; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); removeEventListener('keydown', onKey); go('play'); }
+    };
+    addEventListener('keydown', onKey);
+    let tip = 0;
+    const tipBox = t.querySelector('.tt-tip') as HTMLElement;
+    const timer = setInterval(() => {
+      if (!t.isConnected) { clearInterval(timer); return; }
+      tip = (tip + 1) % tips.length;
+      tipBox.innerHTML = tips[tip];
+      tipBox.style.animation = 'none'; void tipBox.offsetWidth; tipBox.style.animation = '';
+    }, 4200);
+    this.previewDrive = true;
+    this.mountPreview(null);
+    (t.querySelector('.tt-btn.play') as HTMLElement | null)?.focus({ preventScroll: true });
+  }
+
   openSetup(): void {
+    this.previewDrive = false;
     // coming back from a shift (results, "change taxi"): put the whole shift away first
     if (this.active) this.leaveShift();
     // ECYR perf: the garage covers the whole screen, so the city behind it stops drawing
@@ -297,7 +399,7 @@ export class TaxiMode {
     const host = inRoom && sess.myId === 'host';
     const chip = (attr: string, val: string, on: boolean, label: string) => `<button class="tx-chip${on ? ' on' : ''}" data-${attr}="${val}">${label}</button>`;
     const sw = (attr: string, c: string, on: boolean) => `<button class="tx-sw${on ? ' on' : ''}" data-${attr}="${c}" style="background:${c}" aria-label="${attr} ${c}"></button>`;
-    const classBtn = inRoom ? (host ? '<button class="tx-chip" data-class="1">📱 QR</button>' : '') : this.deps.standalone ? '<button class="tx-chip" data-class="1">📱 Class (QR)</button>' : '';
+    const classBtn = inRoom ? (host ? '<button class="tx-chip" data-class="1">📱 QR</button>' : '') : this.deps.standalone ? '<button class="tx-chip" data-class="1">📱 <span>Class (QR)</span></button>' : '';
     const roomMsg = inRoom && !host ? '<div class="tx-room">⏳ Waiting for your teacher to start…</div>' : '';
     // the career (solo only): five shifts, each opened by a star on the one before
     if (inRoom) this.settings.shift = 0;
@@ -313,12 +415,15 @@ export class TaxiMode {
     const goalRow = cur ? '' : `<div class="tx-row"><span class="tx-lbl">Passengers to deliver</span>${[3, 5, 8, 10, 15, 20].map((n) => chip('goal', String(n), n === this.settings.goal, String(n))).join('')}</div>`;
     s.innerHTML = `
       <div class="tx-wrap">
-        <div class="tx-logo">${LOGO_HTML}</div>
+        <div class="tx-head">
+          <button class="tx-back" data-back="1">${this.deps.standalone ? '← Menu' : '← Da World'}</button>
+          <div class="tx-logo">${LOGO_HTML}</div>
+          <div class="tx-head-r"><button class="tx-chip on" data-cust="1">🎨 <span>Customize</span></button>${classBtn}</div>
+        </div>
         <div class="tx-view"><div class="tx-card"><div class="tx-preview" id="txPreview"></div></div></div>
         <div class="tx-opts-main">
           ${shiftRow}${shiftInfo}${goalRow}
           <div class="tx-row sws"><span class="tx-lbl">Taxi colour</span>${PAINTS.map((c) => sw('paint', c, c === this.look.color)).join('')}</div>
-          <div class="tx-btns"><button class="tx-chip on" data-cust="1">🎨 Customize</button>${classBtn}<button class="tx-chip" data-back="1">${this.deps.standalone ? '← Games' : '← Da World'}</button></div>
         </div>
         <div class="tx-bottom">
           ${roomMsg || '<button class="tx-go" data-go="1">▶ START SHIFT</button>'}
@@ -334,7 +439,7 @@ export class TaxiMode {
           <div class="tx-row"><span class="tx-lbl">Hair</span>${DRIVER_HAIR.map((c) => sw('hair', c, c === this.look.driver.hair)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Shirt</span>${DRIVER_SHIRTS.map((c) => sw('shirt', c, c === this.look.driver.shirt)).join('')}</div>
           <div class="tx-row"><span class="tx-lbl">Style</span>${DRIVER_OUTFITS.map((o) => chip('outfit', o ?? '', o === this.look.driver.outfit, o === 'cap' ? '🧢 Cap' : o === 'hat' ? '👒 Hat' : o === 'glasses' ? '🕶️ Shades' : 'None')).join('')}</div>
-          <div class="tx-note">Drive: <b>W A S D</b> or arrows · <b>Space</b> drift · <b>Shift</b> turbo · <b>H</b> horn. Tap the brake, then the gas, for a <b>Crazy Dash</b>. Jump the ramps on the beach! On a phone, use the buttons on screen.</div>
+          <div class="tx-note">Drive: <b>W A S D</b> or arrows · <b>Space</b> drift · <b>Shift</b> turbo · <b>H</b> horn. Tap the brake, then the gas, for a <b>Crazy Dash</b>. Jump the ramps on the beach and the tow trucks' ramps in the streets, fly over the tops of the hills at full speed, and watch out for the tram! On a phone, use the buttons on screen.</div>
         </div></div>` : ''}
       </div>`;
     this.root.appendChild(s);
@@ -362,7 +467,7 @@ export class TaxiMode {
       else if (d.shirt) this.look.driver.shirt = d.shirt;
       else if (d.outfit !== undefined && 'outfit' in d) this.look.driver.outfit = (d.outfit || undefined) as TaxiLook['driver']['outfit'];
       else if (d.go) { this.custOpen = false; saveLook(this.look); this.closePreview(); if (host) sess.ext({ k: 'start', goal: this.settings.goal, pace: this.settings.pace }); this.start(); return; }
-      else if (d.back) { this.closePreview(); if (this.deps.standalone) { this.deps.onHome?.(); return; } this.exit(); return; }
+      else if (d.back) { this.closePreview(); if (this.deps.standalone) { this.openTitle(); return; } this.exit(); return; }
       else if (d.class) { this.closePreview(); this.root.style.display = 'none'; this.deps.onClass?.(); return; }
       else return;
       saveLook(this.look);
@@ -420,7 +525,7 @@ export class TaxiMode {
     scene.add(disc);
     const cam = new THREE.PerspectiveCamera(32, w / h, 0.1, 50);
     cam.position.set(2.9, 1.35, 3.6); cam.lookAt(0, 0.38, 0);
-    const p = { renderer, scene, cam, model: new TaxiModel(this.look), raf: 0 };
+    const p = { renderer, scene, cam, model: new TaxiModel(this.look), raf: 0, disc };
     scene.add(p.model.group);
     let t = 0, last = 0;
     // a turntable needs no more than ~30 frames a second (half the GPU time of the old loop)
@@ -430,8 +535,11 @@ export class TaxiMode {
       const step = Math.min(0.1, (now - last) / 1000 || 1 / 30);
       last = now;
       t += step * 0.7;
-      p.model.group.rotation.y = 0.6 + t;
-      p.model.animate(0, 0, step, false, 0);
+      // the garage turns the cab on its stand; the title screen has it cruising down the road
+      p.disc.visible = !this.previewDrive;
+      p.model.group.rotation.y = this.previewDrive ? 0.62 + Math.sin(t * 0.6) * 0.12 : 0.6 + t;
+      p.model.group.position.y = this.previewDrive ? Math.abs(Math.sin(t * 9)) * 0.012 : 0;
+      p.model.animate(this.previewDrive ? 15 : 0, this.previewDrive ? Math.sin(t * 0.6) * -0.4 : 0, step, false, 0);
       renderer.render(scene, cam);
     };
     p.raf = requestAnimationFrame(loop);
@@ -493,11 +601,14 @@ export class TaxiMode {
       scene.add(this.world.group);
       this.walkers = new Pedestrians(this.world.walks, WALKERS[this.deps.engine.quality.name] ?? 60);
       scene.add(this.walkers.group);
+      this.tram = new Tram();
+      scene.add(this.tram.group);
       void loadCarPack().then(() => {
         if (this.street) return;
         const tier = this.deps.engine.quality.name;
         this.street = new TaxiTraffic(FrameGovernor.trafficDensity(tier));
         this.street.setCrowd(this.shift?.crowd ?? 0.85);
+        if (this.tram) this.street.blockers = this.tram.blockers;
         this.governor.attachStreet();
         this.deps.engine.scene.add(this.street.group);
         this.street.setVisible(this.active);
@@ -513,6 +624,8 @@ export class TaxiMode {
     this.world.setVisible(true);
     this.street?.setVisible(true);
     this.walkers?.setVisible(true);
+    this.tram?.setVisible(true);
+    this.lastTramCrash = -9;
     scene.add(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset(); this.camRoll = 0;
     this.skids.clear();
@@ -569,6 +682,7 @@ export class TaxiMode {
     this.world?.setVisible(false);
     this.street?.setVisible(false);
     this.walkers?.setVisible(false);
+    this.tram?.setVisible(false);
     scene.remove(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset();
     this.smoke.points.parent?.remove(this.smoke.points);
@@ -873,6 +987,18 @@ export class TaxiMode {
     c.fillStyle = '#5a6272'; c.fillRect(X(MIN_X), Z(HWY_Z0), (MAX_X - MIN_X) * s, HWY_W * s);
     c.fillStyle = '#f2c230'; c.fillRect(X(MIN_X), Z(HWY_MID) - 1, (MAX_X - MIN_X) * s, 2);
     paintCoastMap(c, X, Z, s, true); // Ocean Drive and the pier
+    // the tram loop: a red line round its avenues and streets, with a dot at each stop's corner
+    {
+      const h = ROAD_W / 2, x0 = X(VX(TRAM_K[0]) + h), x1 = X(VX(TRAM_K[1]) + h), z0 = Z(HZ(TRAM_J[0]) + h), z1 = Z(HZ(TRAM_J[1]) + h);
+      c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(11,14,20,.75)'; c.lineWidth = 7; c.strokeRect(x0, z0, x1 - x0, z1 - z0);
+      c.strokeStyle = '#e8384f'; c.lineWidth = 3.5; c.strokeRect(x0, z0, x1 - x0, z1 - z0);
+    }
+    // tow trucks with a ramp: small orange bars, so the jumps can be found
+    if (this.world) {
+      c.fillStyle = '#ff9a1f'; c.strokeStyle = '#0b0e14'; c.lineWidth = 2;
+      for (const t of this.world.tows.points()) { c.fillRect(X(t.x) - 7, Z(t.z) - 4, 14, 8); c.strokeRect(X(t.x) - 7, Z(t.z) - 4, 14, 8); }
+    }
     c.strokeStyle = 'rgba(255,210,31,.55)'; c.lineWidth = 3; c.setLineDash([10, 8]);
     c.strokeRect(X(VX(-1) + ROAD_W), Z(HZ(-1) + ROAD_W), (VX(4) - VX(-1) - ROAD_W) * s, (HZ(5) - HZ(-1) - ROAD_W) * s);
     c.setLineDash([]);
@@ -1250,7 +1376,7 @@ export class TaxiMode {
     const r = el('div', 'tx-res');
     r.innerHTML = `<div class="box"><div class="sub">${esc(title)}</div><div class="rank">${rank}</div>${starRow}${record ? '<div class="rec">NEW BEST!</div>' : ''}${goalLine}
       <div class="stats"><div><b>$${this.money}</b>earned</div><div><b>${this.delivered}</b>passengers</div><div><b>${pct}%</b>English right</div><div><b>${fmt(this.time)}</b>time</div><div><b>${this.correct}/${this.asked}</b>answers</div><div><b>${this.missed}</b>missed fares</div></div>
-      <div class="row">${next ? `<button class="tx-go" style="width:auto;padding:14px 22px;font-size:20px" data-a="next">▶ SHIFT ${next.id}</button>` : ''}<button class="${next ? 'tx-back' : 'tx-go'}" ${next ? '' : 'style="width:auto;padding:14px 22px;font-size:20px" '}data-a="again">↻ AGAIN</button><button class="tx-back" data-a="setup">🎨 Garage</button>${this.deps.standalone ? '' : '<button class="tx-back" data-a="exit">← Da World</button>'}</div></div>`;
+      <div class="row">${next ? `<button class="tx-go" style="width:auto;padding:14px 22px;font-size:20px" data-a="next">▶ SHIFT ${next.id}</button>` : ''}<button class="${next ? 'tx-back' : 'tx-go'}" ${next ? '' : 'style="width:auto;padding:14px 22px;font-size:20px" '}data-a="again">↻ AGAIN</button><button class="tx-back" data-a="setup">🎨 Garage</button>${this.deps.standalone ? '<button class="tx-back" data-a="menu">☰ Menu</button>' : '<button class="tx-back" data-a="exit">← Da World</button>'}</div></div>`;
     this.root.appendChild(r);
     let gone = false;
     r.addEventListener('click', (e) => {
@@ -1266,6 +1392,7 @@ export class TaxiMode {
         if (sess.connected && sess.myId === 'host') sess.ext({ k: 'start', goal: this.settings.goal, pace: this.settings.pace });
         this.begin();
       } else if (a === 'setup') { this.leaveShift(); this.openSetup(); }
+      else if (a === 'menu') { this.leaveShift(); this.openTitle(); }
       else this.exit();
     });
   }
@@ -1378,6 +1505,33 @@ export class TaxiMode {
   private updateAmbient(dt: number): void {
     this.street?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw });
     this.walkers?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw, speed: this.car.speed }, this.time);
+    const tram = this.tram;
+    if (tram) {
+      tram.update(dt, this.car, this.street?.cars ?? []);
+      if (tram.bell && Math.hypot(tram.bell.x - this.car.x, tram.bell.z - this.car.z) < 55) this.audio.play('bell');
+    }
+  }
+
+  /**
+   * The cab against the tram: pushed out of it and bounced off its motion. A real hit
+   * throws sparks and shakes the camera; a hard one rocks the tram on its springs and
+   * stops it, ends the combo and makes the passenger yell.
+   */
+  private tramCrash(): void {
+    const tram = this.tram, car = this.car, h = this.tramHit;
+    if (!tram || !tram.collide(car, h)) return;
+    const cs = car.shove(h.nx, h.nz, h.depth, h.vx, h.vz);
+    if (cs < 5) return;
+    this.audio.play('crash');
+    this.smoke.sparks(h.x, h.z, Math.min(40, 10 + Math.round(cs * 1.6)), h.y + 0.8);
+    this.landShake = Math.max(this.landShake, Math.min(0.75, 0.2 + cs * 0.025));
+    if (cs < 10) return;
+    tram.knock(h.tram, cs, h.lat);
+    if (this.time - this.lastTramCrash > 2.5) { this.callout('TRAM CRASH!', '#ff8a3d'); this.flash(); }
+    this.lastTramCrash = this.time;
+    this.model?.land(Math.min(1.5, cs / 14));
+    this.combo = 0; this.comboTime = 0;
+    if (this.carrying && this.destKnown) this.react('crash');
   }
 
   /**
@@ -1516,6 +1670,7 @@ export class TaxiMode {
       if (this.deps.traffic && !this.deps.traffic.cars) for (const p of this.deps.traffic.carPositions()) if (car.push(p.x, p.z, 1.9) && Math.hypot(car.vx, car.vz) > 6) this.audio.play('crash');
       this.updateAmbient(dt);
       this.trafficChaos(dt);
+      this.tramCrash();
       if (car.drifting) { this.driftTime += dt; if (Math.floor(this.driftTime * 2) !== Math.floor((this.driftTime - dt) * 2)) this.audio.play('drift'); }
       // tyre smoke when drifting, spinning away from a stop or braking hard; sparks on a hit; marks on the road
       {

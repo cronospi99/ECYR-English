@@ -8,6 +8,40 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TAXI RUSH: SALTOS, GRÚAS CON RAMPA, TRANVÍA, MAPA MÁS GRANDE Y PANTALLA DE INICIO
+======================================================================
+
+Sin pasos en Supabase. No se borró ninguna pregunta, texto ni audio: el banco
+de preguntas sigue completo.
+
+  • Saltos en las colinas: si el taxi va rápido y la calle cambia de
+    pendiente de golpe (la cima de una colina), sale volando y aterriza con
+    sacudida, en vez de pegarse siempre al suelo.
+  • Tráfico un 25 % menor (117 carros en vez de 156).
+  • Peatones nuevos: cuerpo articulado (cabeza, torso, brazos y piernas con
+    codos y rodillas), caminan con balanceo, y los que esperan saludan, miran
+    el celular o conversan; esquivan al taxi de un salto.
+  • Calles más anchas (9 m, antes 8).
+  • Grúas con rampa: 10 grúas estacionadas en calles planas; al subir por
+    la plataforma a velocidad, el taxi sale por el aire (hasta unos 4,8 m de
+    alto). La cabina y la plataforma son sólidas de lado. Salen en el minimapa
+    como barras naranjas.
+  • Mapa 1,7 veces más grande: más avenidas y calles, y tres
+    colinas nuevas (Western Heights, Mission Ridge y Bayview Hill).
+  • Tranvía: dos tranvías de tres vagones recorren un circuito de 1 km con
+    cables, postes y 4 paradas; frenan ante el taxi, tocan la campana, y se
+    pueden chocar (el taxi rebota, chispas, "TRAM CRASH!"). Los carros del
+    tráfico también les ceden el paso. Línea roja en el minimapa.
+  • Menú de turnos en celular horizontal: encabezado propio con el botón de
+    volver, el logo y los botones Customize y Class; los turnos se ven en
+    cuadrícula con el nombre completo, ya no se tapan "Games" y "START".
+  • Resultados al acabar la partida: la pantalla ahora se desliza en el
+    celular, así se llega a "Try again" y al botón nuevo "Menu".
+  • Pantalla de inicio nueva (PC y celular): atardecer con ciudad en
+    movimiento, el taxi rodando, y botones PLAY, FREE RIDE, GARAGE y CLASS;
+    con Enter o Espacio se empieza a jugar.
+
+======================================================================
 DICIEMBRE 2026 — GLITCH HOP PARA BORDER HOP Y MÚSICA NUEVA POR TEMA EN EL BINGO
 ======================================================================
 

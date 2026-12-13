@@ -5,7 +5,7 @@
  */
 import { Soundtrack, STEP } from './music';
 
-export type Sfx = 'pickup' | 'cash' | 'crash' | 'right' | 'wrong' | 'horn' | 'red' | 'tick' | 'go' | 'drift' | 'dash' | 'kick' | 'launch' | 'land' | 'combo' | 'star' | 'count';
+export type Sfx = 'pickup' | 'cash' | 'crash' | 'right' | 'wrong' | 'horn' | 'red' | 'tick' | 'go' | 'drift' | 'dash' | 'kick' | 'launch' | 'land' | 'combo' | 'star' | 'count' | 'bell';
 
 export class TaxiAudio {
   private ac: AudioContext | null = null;
@@ -160,6 +160,8 @@ export class TaxiAudio {
       case 'land': this.hit(t, 0.35 + level * 0.25, 0.3, 'lowpass', 500, this.sfx); this.tone(55, 0.2, 'sine', 0.3); break;
       case 'combo': { const f = 660 * Math.pow(2, Math.min(12, level) / 12); this.tone(f, 0.08, 'square', 0.08); this.tone(f * 1.5, 0.12, 'square', 0.06, 0.06); break; }
       case 'star': [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.1)); this.duck(1); break;
+      // the tram's bell: two bright strikes with a long, ringing tail
+      case 'bell': [0, 0.22].forEach((d) => { this.tone(1318, 0.9, 'sine', 0.1, d); this.tone(2637, 0.5, 'sine', 0.04, d); this.tone(3520, 0.25, 'triangle', 0.02, d); }); break;
       case 'count': this.tone(level ? 1046 : 523, level ? 0.4 : 0.14, 'square', 0.12); break;
     }
   }

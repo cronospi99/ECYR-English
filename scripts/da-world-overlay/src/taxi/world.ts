@@ -38,12 +38,13 @@ import {
 } from 'three';
 import { PALETTE } from '../city/palette';
 import { Ramps } from './ramps';
+import { TowRamps } from './towtrucks';
 import { mulberry32 } from '../core/rng';
 import { CENTRE_PLACES, NEW_PLACES, type District } from './places';
 import { CELL, Layer, Mesher, mergeByCell, rgb, setLand, tree, lamp } from './city';
 import {
   ROAD_W, SW, K_MIN, K_MAX, J_MIN, J_MAX, VX, HZ, MIN_X, MAX_X, MIN_Z, HWY_Z0,
-  avenueColumn, avenueOf, gradeAt, gridRoad, gridSidewalk, hillAt, hillSpan, mod, nodeHeight, streetOf,
+  TRAM_J, TRAM_K, avenueColumn, avenueOf, gradeAt, gridRoad, gridSidewalk, hillAt, hillSpan, mod, nodeHeight, streetOf,
 } from './grid';
 import { GROUND, emitBuilding, type Kind, type Lot, type Zone } from './buildings';
 import { emitIcon, iconFor, planLot, signHeight } from './icons';
@@ -416,6 +417,8 @@ export class TaxiWorld {
   private lawn: Object3D | null = null;
   /** Jump ramps on the beach. */
   readonly ramps: Ramps;
+  /** Flatbed tow trucks with the bed tilted down: ramps in the streets (towtrucks.ts). */
+  readonly tows: TowRamps;
   /** ECYR: one loop round every city block, along the middle of its pavement (pedestrians.ts). */
   readonly walks: { x0: number; x1: number; z0: number; z1: number; busy: number }[] = [];
 
@@ -461,17 +464,23 @@ export class TaxiWorld {
       }
     }
     this.ramps = new Ramps(COAST_U0, COAST_U1, (x, z) => this.drivable(x, z));
+    this.tows = new TowRamps((axis, i) => (axis === 'h' ? (TRAM_J as readonly number[]).includes(i) : (TRAM_K as readonly number[]).includes(i)), (x, z) => this.drivable(x, z));
     this.build();
   }
 
-  /** Height of the ground under (x, z): the hills, plus the beach ramps. */
+  /** Height of the ground under (x, z): the hills, plus the beach ramps and the tow trucks' beds. */
   groundAt(x: number, z: number): number {
-    return hillAt(x, z) + this.ramps.heightAt(x, z);
+    return hillAt(x, z) + this.ramps.heightAt(x, z) + this.tows.heightAt(x, z);
   }
 
-  /** Height of a beach ramp under (x, z) (0 off the ramps): the cab launches off their lips. */
+  /** Height of a jump ramp under (x, z) (0 off the ramps): the cab launches off their lips. */
   rampAt(x: number, z: number): number {
-    return this.ramps.heightAt(x, z);
+    return this.ramps.heightAt(x, z) + this.tows.heightAt(x, z);
+  }
+
+  /** World height of a tow truck's top at (x, z) (-Infinity where none stands). */
+  solidTop(x: number, z: number): number {
+    return this.tows.solidTop(x, z);
   }
 
   /** Can a car be here? Roads and pavements yes; buildings, parks and the sea no. */
@@ -754,6 +763,7 @@ export class TaxiWorld {
   private buildAll(): void {
     const rand = mulberry32(2026);
     this.group.add(this.ramps.mesh);
+    this.group.add(this.tows.mesh);
     const ground = new Layer(groundMaterial(), false, true);
     // the same atlas material in four layers: LOD switches whole layers of a cell on and off
     const near = new Layer(cityMaterial(), true);
@@ -806,8 +816,9 @@ export class TaxiWorld {
       // zebra crossings on all four arms
       const m = ground.at(n.x, n.z, GL.paint);
       const zs = ROAD_W / 2 + 0.9;
-      for (let i = 0; i < 7; i++) {
-        const o = -3.3 + i * 1.1;
+      const nz = Math.round((ROAD_W - 0.6) / 1.1);
+      for (let i = 0; i < nz; i++) {
+        const o = (i - (nz - 1) / 2) * 1.1;
         for (const s of [-zs, zs]) {
           m.top(n.x + o - 0.275, n.x + o + 0.275, n.z + s - 0.7, n.z + s + 0.7, 0.012, UVN, ZEBRA);
           m.top(n.x + s - 0.7, n.x + s + 0.7, n.z + o - 0.275, n.z + o + 0.275, 0.012, UVN, ZEBRA);

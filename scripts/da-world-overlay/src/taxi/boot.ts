@@ -209,7 +209,8 @@ async function boot(): Promise<void> {
 
   // Arrived by scanning somebody's QR code: ask only who this is.
   const scanned = codeInUrl();
-  taxi.openSetup();
+  // the title screen first, unless a QR code brought a student straight into a class
+  if (scanned) taxi.openSetup(); else taxi.openTitle();
   if (scanned) {
     lobby.openWithCode(scanned);
     clearCodeInUrl();
