@@ -2259,6 +2259,759 @@
         "quiz"
       ],
       "size": 24
+    },
+    {
+      "id": "c2-vb-22",
+      "order": 22,
+      "cefr": "C2",
+      "title": {
+        "en": "Science and ethics",
+        "es": "Ciencia y ética"
+      },
+      "theme": "science-ethics",
+      "unit": {
+        "level": "C2",
+        "n": 5
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-22:euthanasia",
+          "w": "euthanasia",
+          "es": "eutanasia",
+          "pos": "n",
+          "ex": "Colombia was one of the first countries to legalise euthanasia.",
+          "exEs": "Colombia fue uno de los primeros países en legalizar la eutanasia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:bioethics",
+          "w": "bioethics",
+          "es": "bioética",
+          "pos": "n",
+          "ex": "Bioethics committees review every clinical trial.",
+          "exEs": "Los comités de bioética revisan cada ensayo clínico.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:eugenics",
+          "w": "eugenics",
+          "es": "eugenesia",
+          "pos": "n",
+          "ex": "The history of eugenics is a warning about science without ethics.",
+          "exEs": "La historia de la eugenesia es una advertencia sobre la ciencia sin ética.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:moratorium",
+          "w": "moratorium",
+          "es": "moratoria",
+          "pos": "n",
+          "ex": "Scientists called for a moratorium on editing human embryos.",
+          "exEs": "Los científicos pidieron una moratoria sobre la edición de embriones humanos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:vivisection",
+          "w": "vivisection",
+          "es": "vivisección",
+          "pos": "n",
+          "ex": "Animal rights groups campaign against vivisection.",
+          "exEs": "Los grupos defensores de los animales hacen campaña contra la vivisección.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:sentience",
+          "w": "sentience",
+          "es": "sintiencia (capacidad de sentir)",
+          "pos": "n",
+          "ex": "The debate turns on the sentience of the animals involved.",
+          "exEs": "El debate gira en torno a la sintiencia de los animales implicados.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:utilitarian",
+          "w": "utilitarian",
+          "es": "utilitarista",
+          "pos": "adj",
+          "ex": "A utilitarian argument weighs the greatest good for the greatest number.",
+          "exEs": "Un argumento utilitarista sopesa el mayor bien para el mayor número.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:precautionary principle",
+          "w": "precautionary principle",
+          "es": "principio de precaución",
+          "pos": "n",
+          "ex": "Under the precautionary principle, the product was withdrawn until it was proven safe.",
+          "exEs": "Según el principio de precaución, el producto se retiró hasta que se demostrara que era seguro.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:gene editing",
+          "w": "gene editing",
+          "es": "edición genética",
+          "pos": "n",
+          "ex": "Gene editing could eliminate some inherited diseases.",
+          "exEs": "La edición genética podría eliminar algunas enfermedades hereditarias.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:designer baby",
+          "w": "designer baby",
+          "es": "bebé de diseño",
+          "pos": "n",
+          "ex": "The idea of a designer baby raises uncomfortable questions.",
+          "exEs": "La idea de un bebé de diseño plantea preguntas incómodas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:xenotransplantation",
+          "w": "xenotransplantation",
+          "es": "xenotrasplante",
+          "pos": "n",
+          "ex": "Xenotransplantation uses pig organs to save human lives.",
+          "exEs": "El xenotrasplante usa órganos de cerdo para salvar vidas humanas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:double-blind",
+          "w": "double-blind",
+          "es": "doble ciego",
+          "pos": "adj",
+          "ex": "The drug was tested in a double-blind trial.",
+          "exEs": "El medicamento se probó en un ensayo doble ciego.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:falsifiable",
+          "w": "falsifiable",
+          "es": "falsable",
+          "pos": "adj",
+          "ex": "Popper argued that a scientific theory must be falsifiable.",
+          "exEs": "Popper sostenía que una teoría científica debe ser falsable.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:replicability",
+          "w": "replicability",
+          "es": "replicabilidad",
+          "pos": "n",
+          "ex": "The study’s replicability has been called into question.",
+          "exEs": "Se ha puesto en duda la replicabilidad del estudio.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:conflict of interest",
+          "w": "conflict of interest",
+          "es": "conflicto de intereses",
+          "pos": "n",
+          "ex": "The researcher failed to declare a conflict of interest.",
+          "exEs": "El investigador no declaró un conflicto de intereses.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:slippery slope",
+          "w": "slippery slope",
+          "es": "pendiente resbaladiza",
+          "pos": "n",
+          "ex": "Opponents argue that the new law is the first step on a slippery slope.",
+          "exEs": "Los opositores sostienen que la nueva ley es el primer paso de una pendiente resbaladiza.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:paradigm shift",
+          "w": "paradigm shift",
+          "es": "cambio de paradigma",
+          "pos": "n",
+          "ex": "The discovery of the structure of DNA caused a paradigm shift in biology.",
+          "exEs": "El descubrimiento de la estructura del ADN provocó un cambio de paradigma en la biología.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-22:dual-use",
+          "w": "dual-use",
+          "es": "de doble uso",
+          "pos": "adj",
+          "ex": "Dual-use research can serve both medicine and warfare.",
+          "exEs": "La investigación de doble uso puede servir tanto a la medicina como a la guerra.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "c2-vb-23",
+      "order": 23,
+      "cefr": "C2",
+      "title": {
+        "en": "Ecology and the environment",
+        "es": "Ecología y medio ambiente"
+      },
+      "theme": "ecology-environment",
+      "unit": {
+        "level": "C2",
+        "n": 6
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-23:Anthropocene",
+          "w": "Anthropocene",
+          "es": "Antropoceno",
+          "pos": "n",
+          "ex": "Some geologists say we now live in the Anthropocene.",
+          "exEs": "Algunos geólogos dicen que ahora vivimos en el Antropoceno.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:carrying capacity",
+          "w": "carrying capacity",
+          "es": "capacidad de carga",
+          "pos": "n",
+          "ex": "The island has exceeded its carrying capacity for tourists.",
+          "exEs": "La isla ha superado su capacidad de carga turística.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:invasive species",
+          "w": "invasive species",
+          "es": "especie invasora",
+          "pos": "n",
+          "ex": "The hippos of the Magdalena River are an invasive species.",
+          "exEs": "Los hipopótamos del río Magdalena son una especie invasora.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:biome",
+          "w": "biome",
+          "es": "bioma",
+          "pos": "n",
+          "ex": "The páramo is a unique high-altitude biome.",
+          "exEs": "El páramo es un bioma único de alta montaña.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:habitat fragmentation",
+          "w": "habitat fragmentation",
+          "es": "fragmentación del hábitat",
+          "pos": "n",
+          "ex": "New roads cause habitat fragmentation for jaguars.",
+          "exEs": "Las nuevas carreteras causan la fragmentación del hábitat de los jaguares.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:eutrophication",
+          "w": "eutrophication",
+          "es": "eutrofización",
+          "pos": "n",
+          "ex": "Fertiliser runoff leads to the eutrophication of lakes.",
+          "exEs": "La escorrentía de fertilizantes provoca la eutrofización de los lagos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:sequestration",
+          "w": "sequestration",
+          "es": "captura (secuestro de carbono)",
+          "pos": "n",
+          "ex": "Mangroves are highly efficient at carbon sequestration.",
+          "exEs": "Los manglares son muy eficientes en la captura de carbono.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:afforestation",
+          "w": "afforestation",
+          "es": "forestación",
+          "pos": "n",
+          "ex": "Afforestation can turn degraded pasture into new forest.",
+          "exEs": "La forestación puede convertir potreros degradados en bosque nuevo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:ecocide",
+          "w": "ecocide",
+          "es": "ecocidio",
+          "pos": "n",
+          "ex": "Activists want ecocide to be recognised as an international crime.",
+          "exEs": "Los activistas quieren que el ecocidio sea reconocido como un crimen internacional.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:greenwashing",
+          "w": "greenwashing",
+          "es": "lavado verde (ecoblanqueo)",
+          "pos": "n",
+          "ex": "The advert was criticised as pure greenwashing.",
+          "exEs": "El anuncio fue criticado como puro lavado verde.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:apex predator",
+          "w": "apex predator",
+          "es": "superdepredador",
+          "pos": "n",
+          "ex": "The jaguar is the apex predator of the Amazon.",
+          "exEs": "El jaguar es el superdepredador de la Amazonía.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:pollinator",
+          "w": "pollinator",
+          "es": "polinizador",
+          "pos": "n",
+          "emoji": "🐝",
+          "ex": "Bees are vital pollinators for coffee crops.",
+          "exEs": "Las abejas son polinizadoras vitales para los cultivos de café.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:endemic",
+          "w": "endemic",
+          "es": "endémico/a",
+          "pos": "adj",
+          "ex": "Colombia has many bird species endemic to its mountains.",
+          "exEs": "Colombia tiene muchas especies de aves endémicas de sus montañas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:symbiosis",
+          "w": "symbiosis",
+          "es": "simbiosis",
+          "pos": "n",
+          "ex": "Corals live in symbiosis with tiny algae.",
+          "exEs": "Los corales viven en simbiosis con algas diminutas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:salinisation",
+          "w": "salinisation",
+          "es": "salinización",
+          "pos": "n",
+          "ex": "Rising seas cause salinisation of coastal farmland.",
+          "exEs": "El aumento del nivel del mar causa la salinización de las tierras de cultivo costeras.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:overgrazing",
+          "w": "overgrazing",
+          "es": "sobrepastoreo",
+          "pos": "n",
+          "ex": "Overgrazing has left the hills bare and eroded.",
+          "exEs": "El sobrepastoreo ha dejado las colinas peladas y erosionadas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:permaculture",
+          "w": "permaculture",
+          "es": "permacultura",
+          "pos": "n",
+          "ex": "The farm uses permaculture to grow food without chemicals.",
+          "exEs": "La finca usa la permacultura para cultivar alimentos sin químicos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-23:net zero",
+          "w": "net zero",
+          "es": "cero emisiones netas",
+          "pos": "n",
+          "ex": "The company has pledged to reach net zero by 2050.",
+          "exEs": "La empresa se ha comprometido a alcanzar cero emisiones netas para 2050.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "c2-vb-24",
+      "order": 24,
+      "cefr": "C2",
+      "title": {
+        "en": "Body, health and risk",
+        "es": "Cuerpo, salud y riesgo"
+      },
+      "theme": "body-health-risk",
+      "unit": {
+        "level": "C2",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-24:comorbidity",
+          "w": "comorbidity",
+          "es": "comorbilidad",
+          "pos": "n",
+          "ex": "Diabetes is a common comorbidity in older patients.",
+          "exEs": "La diabetes es una comorbilidad frecuente en pacientes mayores.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:contraindication",
+          "w": "contraindication",
+          "es": "contraindicación",
+          "pos": "n",
+          "ex": "Pregnancy is a contraindication for this drug.",
+          "exEs": "El embarazo es una contraindicación para este medicamento.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:prophylaxis",
+          "w": "prophylaxis",
+          "es": "profilaxis (prevención)",
+          "pos": "n",
+          "ex": "Travellers to the Amazon may need malaria prophylaxis.",
+          "exEs": "Los viajeros a la Amazonía pueden necesitar profilaxis contra la malaria.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:morbidity",
+          "w": "morbidity",
+          "es": "morbilidad",
+          "pos": "n",
+          "ex": "Smoking increases both morbidity and mortality.",
+          "exEs": "Fumar aumenta tanto la morbilidad como la mortalidad.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:susceptibility",
+          "w": "susceptibility",
+          "es": "susceptibilidad (vulnerabilidad)",
+          "pos": "n",
+          "ex": "Age increases susceptibility to infection.",
+          "exEs": "La edad aumenta la susceptibilidad a las infecciones.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:predisposition",
+          "w": "predisposition",
+          "es": "predisposición",
+          "pos": "n",
+          "ex": "Some people have a genetic predisposition to heart disease.",
+          "exEs": "Algunas personas tienen una predisposición genética a las enfermedades cardíacas.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:hereditary",
+          "w": "hereditary",
+          "es": "hereditario/a",
+          "pos": "adj",
+          "ex": "Haemophilia is a hereditary condition.",
+          "exEs": "La hemofilia es una enfermedad hereditaria.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:congenital",
+          "w": "congenital",
+          "es": "congénito/a",
+          "pos": "adj",
+          "ex": "The baby was born with a congenital heart defect.",
+          "exEs": "El bebé nació con un defecto cardíaco congénito.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:asymptomatic",
+          "w": "asymptomatic",
+          "es": "asintomático/a",
+          "pos": "adj",
+          "ex": "Many carriers of the virus are asymptomatic.",
+          "exEs": "Muchos portadores del virus son asintomáticos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:palliative",
+          "w": "palliative",
+          "es": "paliativo/a",
+          "pos": "adj",
+          "ex": "The hospice provides palliative care for terminally ill patients.",
+          "exEs": "El centro brinda cuidados paliativos a pacientes en fase terminal.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:epidemiology",
+          "w": "epidemiology",
+          "es": "epidemiología",
+          "pos": "n",
+          "ex": "Epidemiology tracks how diseases spread through populations.",
+          "exEs": "La epidemiología estudia cómo se propagan las enfermedades en las poblaciones.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:contagion",
+          "w": "contagion",
+          "es": "contagio",
+          "pos": "n",
+          "ex": "Frequent hand washing reduces the risk of contagion.",
+          "exEs": "Lavarse las manos con frecuencia reduce el riesgo de contagio.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:triage",
+          "w": "triage",
+          "es": "triaje",
+          "pos": "n",
+          "ex": "In the emergency room, triage decides who is seen first.",
+          "exEs": "En urgencias, el triaje decide a quién se atiende primero.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:longevity",
+          "w": "longevity",
+          "es": "longevidad",
+          "pos": "n",
+          "ex": "Diet and social ties both play a role in longevity.",
+          "exEs": "La dieta y los vínculos sociales influyen en la longevidad.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:frailty",
+          "w": "frailty",
+          "es": "fragilidad",
+          "pos": "n",
+          "ex": "Regular exercise can delay frailty in old age.",
+          "exEs": "El ejercicio regular puede retrasar la fragilidad en la vejez.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:hypochondria",
+          "w": "hypochondria",
+          "es": "hipocondría",
+          "pos": "n",
+          "ex": "Searching for symptoms online can feed hypochondria.",
+          "exEs": "Buscar síntomas en internet puede alimentar la hipocondría.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:carcinogen",
+          "w": "carcinogen",
+          "es": "carcinógeno",
+          "pos": "n",
+          "ex": "Tobacco smoke contains dozens of known carcinogens.",
+          "exEs": "El humo del tabaco contiene decenas de carcinógenos conocidos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-24:convalescence",
+          "w": "convalescence",
+          "es": "convalecencia",
+          "pos": "n",
+          "ex": "A long convalescence followed the operation.",
+          "exEs": "Después de la operación vino una larga convalecencia.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "c2-vb-25",
+      "order": 25,
+      "cefr": "C2",
+      "title": {
+        "en": "Identity, society and belonging",
+        "es": "Identidad, sociedad y pertenencia"
+      },
+      "theme": "identity-society-belonging",
+      "unit": {
+        "level": "C2",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "c2-vb-25:marginalisation",
+          "w": "marginalisation",
+          "es": "marginación",
+          "pos": "n",
+          "ex": "The report documents the marginalisation of rural communities.",
+          "exEs": "El informe documenta la marginación de las comunidades rurales.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:alienation",
+          "w": "alienation",
+          "es": "alienación (distanciamiento)",
+          "pos": "n",
+          "ex": "Many young people feel a deep sense of alienation in big cities.",
+          "exEs": "Muchos jóvenes sienten una profunda alienación en las grandes ciudades.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:multiculturalism",
+          "w": "multiculturalism",
+          "es": "multiculturalismo",
+          "pos": "n",
+          "ex": "Canada has made multiculturalism an official policy.",
+          "exEs": "Canadá ha hecho del multiculturalismo una política oficial.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:xenophobia",
+          "w": "xenophobia",
+          "es": "xenofobia",
+          "pos": "n",
+          "ex": "The campaign aims to fight xenophobia against Venezuelan migrants.",
+          "exEs": "La campaña busca combatir la xenofobia contra los migrantes venezolanos.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:belonging",
+          "w": "belonging",
+          "es": "pertenencia",
+          "pos": "n",
+          "ex": "Sport can give teenagers a sense of belonging.",
+          "exEs": "El deporte puede darles a los adolescentes un sentido de pertenencia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:intersectionality",
+          "w": "intersectionality",
+          "es": "interseccionalidad",
+          "pos": "n",
+          "ex": "Intersectionality examines how race, class and gender overlap.",
+          "exEs": "La interseccionalidad examina cómo se cruzan la raza, la clase y el género.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:rootlessness",
+          "w": "rootlessness",
+          "es": "desarraigo",
+          "pos": "n",
+          "ex": "Constant moving left the family with a feeling of rootlessness.",
+          "exEs": "Mudarse constantemente dejó a la familia con una sensación de desarraigo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:nationhood",
+          "w": "nationhood",
+          "es": "identidad nacional (condición de nación)",
+          "pos": "n",
+          "ex": "The war of independence shaped Colombia’s sense of nationhood.",
+          "exEs": "La guerra de independencia moldeó el sentido de identidad nacional de Colombia.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:tribalism",
+          "w": "tribalism",
+          "es": "tribalismo",
+          "pos": "n",
+          "ex": "Political tribalism makes compromise almost impossible.",
+          "exEs": "El tribalismo político hace que el consenso sea casi imposible.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:conformity",
+          "w": "conformity",
+          "es": "conformismo (conformidad social)",
+          "pos": "n",
+          "ex": "Peer pressure pushes teenagers towards conformity.",
+          "exEs": "La presión de grupo empuja a los adolescentes hacia el conformismo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:ostracism",
+          "w": "ostracism",
+          "es": "ostracismo",
+          "pos": "n",
+          "ex": "Those who questioned the tradition faced ostracism.",
+          "exEs": "Quienes cuestionaban la tradición sufrían el ostracismo.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:acculturation",
+          "w": "acculturation",
+          "es": "aculturación",
+          "pos": "n",
+          "ex": "Second-generation migrants often experience rapid acculturation.",
+          "exEs": "Los migrantes de segunda generación suelen vivir una rápida aculturación.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:hybridity",
+          "w": "hybridity",
+          "es": "hibridez (hibridación cultural)",
+          "pos": "n",
+          "ex": "The music of the Pacific coast reflects a rich cultural hybridity.",
+          "exEs": "La música del Pacífico refleja una rica hibridez cultural.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:lineage",
+          "w": "lineage",
+          "es": "linaje",
+          "pos": "n",
+          "ex": "The family can trace its lineage back to the colonial era.",
+          "exEs": "La familia puede rastrear su linaje hasta la época colonial.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:subculture",
+          "w": "subculture",
+          "es": "subcultura",
+          "pos": "n",
+          "ex": "Skateboarding began as a youth subculture.",
+          "exEs": "El skateboarding comenzó como una subcultura juvenil.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:collective memory",
+          "w": "collective memory",
+          "es": "memoria colectiva",
+          "pos": "n",
+          "ex": "Museums help preserve a nation’s collective memory.",
+          "exEs": "Los museos ayudan a preservar la memoria colectiva de una nación.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:social mobility",
+          "w": "social mobility",
+          "es": "movilidad social",
+          "pos": "n",
+          "ex": "Education is the main driver of social mobility.",
+          "exEs": "La educación es el principal motor de la movilidad social.",
+          "level": "C2"
+        },
+        {
+          "id": "c2-vb-25:solidarity",
+          "w": "solidarity",
+          "es": "solidaridad",
+          "pos": "n",
+          "ex": "Neighbours showed great solidarity after the flood.",
+          "exEs": "Los vecinos mostraron una gran solidaridad después de la inundación.",
+          "level": "C2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
     }
   ]
 }

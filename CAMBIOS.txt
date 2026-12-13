@@ -61,6 +61,38 @@ K. NIVEL C2 · PROFICIENCY ("Grammar Summit")
 - C2 aparece en Aprender, en la montaña de progreso y en los filtros de
   nivel de toda la app.
 
+K2. MÁS GRAMÁTICA Y VOCABULARIO POR NIVEL (diciembre 2026)
+- 19 temas de gramática nuevos, elegidos comparando cada nivel con el
+  Core Inventory del British Council/EAQUALS y el English Grammar
+  Profile. Cada tema trae regla, fórmulas, tabla, ejemplos, errores
+  típicos de hispanohablantes, drill, diálogo, contraste, pronunciación,
+  explicación a fondo y 3 preguntas nuevas en el test de su unidad.
+  Van después de los puntos del libro, así los hilos de clase guardados
+  siguen apuntando al mismo punto.
+  · A1: in/on/at para el tiempo (U2), artículos a/an/the (U3),
+    can/can't de habilidad (U6), like/love/hate + -ing (U13).
+  · A2: something/anyone/nobody… (U2), (not) as … as (U3), pronombres
+    reflexivos y each other (U6), preposiciones de movimiento (U7),
+    zero conditional (U9).
+  · B1: both/either/neither/all/none (U2), reported questions (U3),
+    be used to / get used to (U5), can/could/be able to/manage to (U16).
+  · B2: phrasal verbs separables, inseparables y de tres partes (U1),
+    past perfect continuous y tiempos narrativos (U6).
+  · C1: énfasis con do/does/did (U5), inversión tras adverbios
+    negativos (U11).
+  · C2: dare, need, had better, be bound to (U3), whereby, preposición
+    + which/whom y of which (U8).
+- Banco de Vocabulario: 24 lecciones nuevas (4 por nivel, A1–C2) con 426
+  palabras, todas con traducción, ejemplo y emoji (en C1–C2 solo donde
+  ayuda). Temas: familia, la casa, la hora, en el médico; direcciones,
+  clima extremo, compra de ropa, animales y hábitats; nutrición, deporte,
+  el espacio, reclamos; viajes y aventura, arte, colocaciones con
+  make/do/take/have, modismos; salud, vida académica, modismos C1,
+  prensa; ciencia y ética, ecología, cuerpo y riesgo, identidad.
+- Archivos: public/modules/books/grammar-plus-*.js (fuente de A1–C1,
+  ya incluida en scripts/extract-content.mjs), level-*.json y
+  vocab-bank-*.json. Sin cambios en Supabase.
+
 L. VOCABULARIO VISUAL (Práctica › Vocabulario, primera pestaña)
 - 29 temas con imágenes por nivel, de A1 a C2, y 549 palabras con audio,
   significado en español y ejemplo. Usan tus propios gráficos de las
