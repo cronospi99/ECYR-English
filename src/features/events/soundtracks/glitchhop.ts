@@ -1,7 +1,7 @@
-/* "glitch-hop": the bingo's own track. D minor, 110 bpm, swung 16ths, 32 bars = 70 s.
+/* "glitch-hop": Border Hop's own track (it used the events menu ragtime before). D minor, 110 bpm, swung 16ths, 32 bars = 70 s.
    Funky glitch hop: punchy kick + fat snare on 2 and 4, wobble bass (LFO on the filter, synced to the beat),
    a catchy square-wave hook with a dotted-eighth echo, "hey!" vocal chops (formant synth), bit-crushed blips,
-   stutter edits at phrase ends and a tape-stop before the loop. Nothing like Border Hop's ragtime.
+   stutter edits at phrase ends and a tape-stop before the loop. Nothing like the ragtime of the events menu.
    intro 4 (filtered hook, build) / A 8 (groove + hook) / B 8 (answer hook, stabs, vox) / break 4 (vox melody,
    snare roll, riser) / drop 8 (everything, hook an octave up). */
 import { clap, hat, kick, mtof, noise, pad, type Kit, type ThemeDef } from './engine';

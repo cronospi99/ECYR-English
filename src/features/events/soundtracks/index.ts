@@ -10,10 +10,13 @@ import { royal } from './royal';
 import { cellphone } from './cellphone';
 import { circuit } from './circuit';
 import { glitchhop } from './glitchhop';
+import { gardenparty } from './gardenparty';
+import { bhangra } from './bhangra';
+import { checkup } from './checkup';
 
-export type SoundtrackTheme = 'british-royal' | 'cellphone-case' | 'short-circuit' | 'diwali' | 'glitch-hop';
-export const SOUNDTRACK_THEMES: readonly SoundtrackTheme[] = ['british-royal', 'cellphone-case', 'short-circuit', 'diwali', 'glitch-hop'];
-const DEFS: Record<SoundtrackTheme, ThemeDef> = { 'british-royal': royal, 'cellphone-case': cellphone, 'short-circuit': circuit, diwali, 'glitch-hop': glitchhop };
+export type SoundtrackTheme = 'british-royal' | 'cellphone-case' | 'short-circuit' | 'diwali' | 'glitch-hop' | 'garden-party' | 'festival-bhangra' | 'check-up';
+export const SOUNDTRACK_THEMES: readonly SoundtrackTheme[] = ['british-royal', 'cellphone-case', 'short-circuit', 'diwali', 'glitch-hop', 'garden-party', 'festival-bhangra', 'check-up'];
+const DEFS: Record<SoundtrackTheme, ThemeDef> = { 'british-royal': royal, 'cellphone-case': cellphone, 'short-circuit': circuit, diwali, 'glitch-hop': glitchhop, 'garden-party': gardenparty, 'festival-bhangra': bhangra, 'check-up': checkup };
 export const isSoundtrackTheme = (x: unknown): x is SoundtrackTheme => typeof x === 'string' && x in DEFS;
 
 const KEY = 'soundtrack:muted';
