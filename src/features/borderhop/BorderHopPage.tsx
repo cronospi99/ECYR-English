@@ -566,7 +566,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
             <ol className="bx-board" data-testid="bh-board">
               {ranking.slice(0, 8).map(([n, s], i) => (
                 <li key={n} className={cn(n === student && 'me', n === bump && 'bump')}>
-                  <span className="rk">{s > 0 && i < 3 ? <UiIcon e={['🥇', '🥈', '🥉'][i]} variant="toon" /> : i + 1}</span><span className="pn">{n}</span><span className="pt">{s}</span>
+                  <span className="rk">{s > 0 && i < 3 ? <UiIcon e={['🥇', '🥈', '🥉'][i]} variant="toon" title={String(i + 1)} /> : i + 1}</span><span className="pn">{n}</span><span className="pt">{s}</span>
                 </li>
               ))}
             </ol>
