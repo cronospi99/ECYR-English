@@ -107,7 +107,7 @@ export function LiveGames() {
             className="group relative flex min-h-[112px] items-center gap-4 overflow-hidden rounded-card p-5 text-white shadow-card transition-transform active:scale-[0.99]"
             style={{ background: `linear-gradient(135deg, ${g.from}, ${g.to2})` }}
           >
-            {g.cover && <img src={g.cover} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" draggable={false} />}
+            {g.cover && <img loading="lazy" decoding="async" src={g.cover} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-30" draggable={false} />}
             {g.art && <span className="grid h-16 w-16 shrink-0 place-items-center rounded-[18px] bg-white/12 shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.15)]">{g.art}</span>}
             <span className="relative min-w-0 flex-1">
               {g.logo}

@@ -431,7 +431,7 @@ export function VisualLesson({ topic, header = true }: { topic: VisualTopic; hea
         <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:p-5">
           {topic.cover && (
             <div className="hidden h-28 w-36 shrink-0 overflow-hidden rounded-[16px] bg-white sm:block">
-              <img src={topic.cover} alt="" className="h-full w-full object-contain p-1.5" />
+              <img loading="lazy" decoding="async" src={topic.cover} alt="" className="h-full w-full object-contain p-1.5" />
             </div>
           )}
           <div className="min-w-0 flex-1">
