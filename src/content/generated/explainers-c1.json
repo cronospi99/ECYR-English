@@ -2273,5 +2273,192 @@
    "why_es": "Tras as long as, unless o in case, el futuro va en presente."
   },
   "tip_es": "Siempre que = as long as. Por si acaso = in case. A menos que = unless (sin otro not)."
- }
+ },
+  "C1-5-2": {
+    "icon": "🎬",
+    "purpose_es": "Para insistir en que algo es verdad, contradecir a alguien o conceder un punto antes de un but.",
+    "idea_es": "En una afirmativa sin auxiliar, do / does / did acentuado + verbo base añade énfasis. Si ya hay auxiliar (be, have, can), solo se acentúa ese.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "aux",
+        "label_es": "did enfático",
+        "en": "did"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo base",
+        "en": "enjoy"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "the film"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "I did enjoy the film.",
+      "es": "La película sí me gustó."
+    },
+    "formula2": {
+      "title_es": "Concesión: does + verbo, but …",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "The plot"
+        },
+        {
+          "role": "aux",
+          "label_es": "does enfático",
+          "en": "does"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo base",
+          "en": "drag"
+        },
+        {
+          "role": "complement",
+          "label_es": "complemento",
+          "en": "a little"
+        },
+        {
+          "role": "end",
+          "label_es": "coma",
+          "en": ","
+        },
+        {
+          "role": "connector",
+          "label_es": "but + contraste",
+          "en": "but the acting is superb"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The plot does drag a little, but the acting is superb.",
+        "es": "La trama sí se alarga un poco, pero la actuación es magnífica."
+      }
+    },
+    "compare": {
+      "es": "Sí me gustó.",
+      "en": "I did like it.",
+      "note_es": "El “sí” enfático del español se expresa con do / does / did acentuado, nunca con yes."
+    },
+    "mistake": {
+      "wrong": "I did saw the film last week, I promise.",
+      "right": "I did see the film last week, I promise.",
+      "why_es": "Después de did el verbo va en forma base: did ya marca el pasado."
+    },
+    "tip_es": "Do + imperativo suena cálido e insistente: Do sit down. Si ya hay auxiliar, solo acentúalo: I HAVE seen it."
+  },
+  "C1-11-2": {
+    "icon": "🌟",
+    "purpose_es": "Para dar fuerza y tono formal a una frase que empieza con un adverbio negativo o restrictivo.",
+    "idea_es": "Cuando never, rarely, not only u only after abren la frase, el auxiliar va antes del sujeto, como en una pregunta. Es formal: discursos, biografías y ensayos.",
+    "formula": [
+      {
+        "role": "neg",
+        "label_es": "adverbio negativo",
+        "en": "Never"
+      },
+      {
+        "role": "aux",
+        "label_es": "auxiliar",
+        "en": "have"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "verb",
+        "label_es": "participio",
+        "en": "met"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "anyone as determined as my grandmother"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Never have I met anyone as determined as my grandmother.",
+      "es": "Nunca he conocido a nadie tan decidido como mi abuela."
+    },
+    "formula2": {
+      "title_es": "Not only … but also",
+      "parts": [
+        {
+          "role": "neg",
+          "label_es": "not only",
+          "en": "Not only"
+        },
+        {
+          "role": "aux",
+          "label_es": "auxiliar",
+          "en": "did"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "she"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo base",
+          "en": "overcome poverty"
+        },
+        {
+          "role": "end",
+          "label_es": "coma",
+          "en": ","
+        },
+        {
+          "role": "connector",
+          "label_es": "but + also",
+          "en": "but she also blazed a trail for others"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Not only did she overcome poverty, but she also blazed a trail for others.",
+        "es": "No solo superó la pobreza, sino que también abrió camino para otros."
+      }
+    },
+    "compare": {
+      "es": "Rara vez da entrevistas.",
+      "en": "Rarely does she give interviews.",
+      "note_es": "En español el orden no cambia; en inglés, tras el adverbio negativo, va auxiliar + sujeto (does she)."
+    },
+    "mistake": {
+      "wrong": "Never I have seen such determination.",
+      "right": "Never have I seen such determination.",
+      "why_es": "Con never al inicio hay que invertir: el auxiliar va antes del sujeto."
+    },
+    "tip_es": "Si no hay auxiliar, agrega do / does / did como en una pregunta: Rarely does she…, Only then did he…"
+  }
 }

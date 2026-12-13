@@ -2446,5 +2446,191 @@
    "why_es": "Con now el resultado es presente: would + verbo base, no would have."
   },
   "tip_es": "Pregúntate en cada mitad: ¿es pasado o presente? Eso decide la forma."
- }
+ },
+  "B2-1-2": {
+    "icon": "🧩",
+    "purpose_es": "Para usar phrasal verbs con objeto y poner ese objeto en el lugar correcto.",
+    "idea_es": "En los separables, un sustantivo puede ir antes o después de la partícula, pero un pronombre va siempre en medio. Los inseparables y los de tres partes llevan el objeto al final.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My grandmother"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "brought"
+      },
+      {
+        "role": "object",
+        "label_es": "pronombre: en medio",
+        "en": "me"
+      },
+      {
+        "role": "particle",
+        "label_es": "partícula",
+        "en": "up"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "My grandmother brought me up.",
+      "es": "Mi abuela me crió."
+    },
+    "formula2": {
+      "title_es": "Tres partes: el objeto va al final",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "modal",
+          "label_es": "can’t",
+          "en": "can’t"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "put"
+        },
+        {
+          "role": "particle",
+          "label_es": "partícula",
+          "en": "up"
+        },
+        {
+          "role": "particle",
+          "label_es": "preposición",
+          "en": "with"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "his bad mood"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I can’t put up with his bad mood.",
+        "es": "No soporto su mal humor."
+      }
+    },
+    "compare": {
+      "es": "No soporto a mi cuñado.",
+      "en": "I can’t put up with my brother-in-law.",
+      "note_es": "“Soportar” (aguantar) no es support, que significa apoyar: usa put up with."
+    },
+    "mistake": {
+      "wrong": "My grandmother brought up me.",
+      "right": "My grandmother brought me up.",
+      "why_es": "Con un pronombre, el phrasal verb separable se parte: brought me up."
+    },
+    "tip_es": "Pronombre en el sándwich: bring it up, look them up, turn it off."
+  },
+  "B2-6-3": {
+    "icon": "📰",
+    "purpose_es": "Para contar cuánto tiempo llevaba pasando algo antes de un momento del pasado.",
+    "idea_es": "Had been + -ing muestra una actividad que duraba hasta un momento pasado. Destaca la duración o explica un resultado visible en ese momento.",
+    "formula": [
+      {
+        "role": "time",
+        "label_es": "momento pasado",
+        "en": "When the editor called"
+      },
+      {
+        "role": "end",
+        "label_es": "coma",
+        "en": ","
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "aux",
+        "label_es": "had been",
+        "en": "had been"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo -ing",
+        "en": "waiting"
+      },
+      {
+        "role": "time",
+        "label_es": "duración",
+        "en": "for two hours"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "When the editor called, I had been waiting for two hours.",
+      "es": "Cuando llamó el editor, yo llevaba dos horas esperando."
+    },
+    "formula2": {
+      "title_es": "Pregunta: How long had … been + -ing?",
+      "parts": [
+        {
+          "role": "question",
+          "label_es": "cuánto tiempo",
+          "en": "How long"
+        },
+        {
+          "role": "aux",
+          "label_es": "had",
+          "en": "had"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "they"
+        },
+        {
+          "role": "verb",
+          "label_es": "been + -ing",
+          "en": "been waiting"
+        },
+        {
+          "role": "end",
+          "label_es": "interrogación",
+          "en": "?"
+        }
+      ],
+      "example": {
+        "en": "How long had they been waiting?",
+        "es": "¿Cuánto tiempo llevaban esperando?"
+      }
+    },
+    "timeline": {
+      "type": "past-before-past",
+      "label_es": "Duraba hasta un momento del pasado"
+    },
+    "compare": {
+      "es": "Llevaba dos horas esperando.",
+      "en": "I had been waiting for two hours.",
+      "note_es": "“Llevaba + gerundio” hasta un momento pasado es had been + -ing, no was waiting."
+    },
+    "mistake": {
+      "wrong": "When I arrived, she was waiting for two hours.",
+      "right": "When I arrived, she had been waiting for two hours.",
+      "why_es": "Si una duración llega hasta un momento pasado, usa had been + -ing."
+    },
+    "tip_es": "Los verbos de estado (know, believe, own) no van en continuo: I had known the editor for years."
+  }
 }
