@@ -149,7 +149,7 @@ export function HomeSearch() {
           aria-autocomplete="list"
           autoComplete="off"
           enterKeyHint="search"
-          className="placeholder:text-label-3 h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="placeholder:text-label-3 h-full min-w-0 flex-1 bg-transparent text-[16px] text-ellipsis outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {q && (
           <button type="button" onClick={() => setQ('')} aria-label="Clear" className="text-label-2 hover:bg-fill-2 grid h-8 w-8 shrink-0 place-items-center rounded-full">

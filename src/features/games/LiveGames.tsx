@@ -99,7 +99,7 @@ export function LiveGames() {
         <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#2fd27a] text-[#062a15] shadow-[0_5px_0_#16924d]"><ChevronRight size={30} /></span>
       </Link>
       <h2 className="text-title-2 mb-3 px-1">{t('Live with your class', 'En vivo con tu clase')}</h2>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {LIVE.map((g) => (
           <Link
             key={g.to}

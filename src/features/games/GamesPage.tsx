@@ -74,7 +74,7 @@ export default function GamesPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((g) => (
           <GameCard key={g.slug} g={g} plays={playsOf(g.slug)} />
         ))}
@@ -85,7 +85,7 @@ export default function GamesPage() {
       <GtleGallery />
 
       <h2 className="text-title-2 mt-10 mb-3 px-1">Interactive books and courses</h2>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {books.map((g) => (
           <GameCard key={g.slug} g={g} plays={playsOf(g.slug)} />
         ))}
