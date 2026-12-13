@@ -28,6 +28,20 @@ imagen; solo se reacomodó cómo se ven.
 
 
 
+
+======================================================================
+DICIEMBRE 2026 — LIMPIEZA DEL REPO
+======================================================================
+
+Sin pasos en Supabase. No se tocó ningún texto, audio, imagen ni lectura.
+
+  • Se quitó dev5190.log, un registro del servidor de desarrollo que se
+    había subido por error, y .gitignore ahora ignora los dev*.log.
+  • Revisión de código sin usar: los archivos que parecían sueltos sí se
+    usan (scripts de pruebas y de modelos 3D, o el trabajo de estudiantes
+    en curso), así que se dejaron. Las dependencias de package.json se
+    usan todas. El build ya descarta solo el código que no se importa.
+
 ======================================================================
 DICIEMBRE 2026 — BIBLIOTECA: 24 LECTURAS NUEVAS DE NIVEL C2
 ======================================================================
