@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — DOCENTE: PANEL "INSIGHTS" Y NOTAS A EXCEL
+======================================================================
+
+Paso en Supabase (opcional, para ver minutos de uso): pegar y ejecutar
+supabase/migrations/25_class_usage.sql en el SQL Editor. Sin esa función
+el panel funciona igual y muestra días activos en lugar de minutos.
+
+  • Docente → nueva pestaña Insights: estudiantes activos esta semana,
+    promedio de la clase, tiempo de uso de la semana y quién necesita
+    ayuda (inactivo 7+ días, promedio bajo, habilidad débil o 3+ temas
+    por debajo de 70%).
+  • Promedio de la clase por habilidad (listening, reading, writing,
+    speaking, grammar, vocabulary) y las unidades o lecciones donde más
+    estudiantes quedaron por debajo de 70%.
+  • Tabla estudiante por estudiante: tiempo (7 días), actividades, promedio,
+    habilidad más débil y temas por debajo de 70%; se ordena por atención,
+    nota, tiempo o nombre. Cada fila abre la ficha del estudiante.
+  • Botón Excel (en Insights y en My class): descarga un .xlsx con cuatro
+    hojas: Summary (una fila por estudiante, promedio en % y en escala
+    1.0–5.0), Scores by item (cada unidad, lección, lectura y banco de
+    vocabulario con su mejor nota), Skills % y Tasks (estado de cada tarea
+    por estudiante). Encabezado en negrilla y fila fija. Sin librerías nuevas.
+  • Migración 25 (aditiva): función class_usage que devuelve minutos y días
+    activos solo de los estudiantes del docente que la llama. No cambia
+    tablas ni datos.
+  • Probado: typecheck, build y npm run test:teacher (21 pruebas, incluye
+    abrir el Excel con openpyxl; también abre en LibreOffice). No se pudo
+    ver en pantalla: aquí no hay navegador.
+
+======================================================================
 DICIEMBRE 2026 — CARGA MÁS RÁPIDA Y MODO SIN CONEXIÓN
 ======================================================================
 
