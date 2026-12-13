@@ -99,12 +99,12 @@ function patternColor(scale: number) {
       // fur
       base.mulAssign(float(0.92).add(mx_noise_float(p.mul(vec3(18, 34, 18))).mul(0.1)));
     }).ElseIf(id.lessThan(16.5), () => {
-      // subway tiles on a wall (x-y): 15 x 7.5 cm, staggered rows, light grout and a slight glaze variation
-      const row = floor(p.y.div(0.075));
-      const bx = p.x.add(p.z).div(0.15).add(row.mod(2).mul(0.5));
-      const g = max(step(fract(p.y.div(0.075)), 0.07), step(fract(bx), 0.035));
-      const tone = float(0.97).add(hash(floor(bx).add(row.mul(29))).mul(0.05));
-      base.assign(mix(base.mul(tone), vec3(0.86, 0.86, 0.84), g));
+      // subway tiles on a wall (x-y): 20 x 10 cm, staggered rows, soft grey grout and a slight glaze variation
+      const row = floor(p.y.div(0.1));
+      const bx = p.x.add(p.z).div(0.2).add(row.mod(2).mul(0.5));
+      const g = max(step(fract(p.y.div(0.1)), 0.08), step(fract(bx), 0.04));
+      const tone = float(0.96).add(hash(floor(bx).add(row.mul(29))).mul(0.05));
+      base.assign(mix(base.mul(tone), base.mul(vec3(0.76, 0.77, 0.78)), g));
     }).Else(() => {
       // large porcelain floor tiles (x-z): 60 cm squares, thin grout, soft stone veining
       const tx = floor(p.x.div(0.6)), tz = floor(p.z.div(0.6));
@@ -191,9 +191,9 @@ function patternHeight(scale: number) {
     }).ElseIf(id.lessThan(15.5), () => {
       h.assign(mx_noise_float(p.mul(vec3(30, 60, 30))).mul(0.5).add(0.5));
     }).ElseIf(id.lessThan(16.5), () => {
-      const row = floor(p.y.div(0.075));
-      const bx = p.x.add(p.z).div(0.15).add(row.mod(2).mul(0.5));
-      h.assign(smoothstep(0.04, 0.1, fract(p.y.div(0.075))).mul(smoothstep(0.02, 0.05, fract(bx))));
+      const row = floor(p.y.div(0.1));
+      const bx = p.x.add(p.z).div(0.2).add(row.mod(2).mul(0.5));
+      h.assign(smoothstep(0.05, 0.11, fract(p.y.div(0.1))).mul(smoothstep(0.025, 0.055, fract(bx))));
     }).Else(() => {
       h.assign(smoothstep(0.004, 0.014, fract(p.x.div(0.6))).mul(smoothstep(0.004, 0.014, fract(p.z.div(0.6)))));
     });
