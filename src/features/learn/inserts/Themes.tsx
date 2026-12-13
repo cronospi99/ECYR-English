@@ -98,7 +98,7 @@ export function CountriesNationalities({ continents = true }: { continents?: boo
         <div className="mt-4 grid gap-4 rounded-[18px] p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:p-4" style={{ background: tint('var(--teal)', 10) }}>
           <div className="flex items-center justify-center overflow-hidden rounded-[14px] bg-white">
             {mapImg(cur) ? (
-              <img key={cur.name} src={mapImg(cur)} alt={`Illustrated map of ${cur.name}`} className="h-56 w-full object-contain p-2 sm:h-64" />
+              <img loading="lazy" decoding="async" key={cur.name} src={mapImg(cur)} alt={`Illustrated map of ${cur.name}`} className="h-56 w-full object-contain p-2 sm:h-64" />
             ) : (
               <span className="py-10 text-[96px] leading-none">{cur.flag}</span>
             )}

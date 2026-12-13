@@ -92,10 +92,6 @@ export function startSync() {
   });
   const first = useAuth.getState().session?.user.id;
   if (first) void pull(first);
-  window.addEventListener('online', () => {
-    const id = useAuth.getState().session?.user.id;
-    if (id && pulledFor !== id) void pull(id);
-  });
 
   const schedule = () => {
     const id = useAuth.getState().session?.user.id;
@@ -110,5 +106,12 @@ export function startSync() {
   useStudy.subscribe(schedule);
   useGames.subscribe((st, prev) => {
     if (st.sessions !== prev.sessions || st.defenders !== prev.defenders) schedule();
+  });
+  // Work done offline is saved on the device; send it (or finish the first download) on reconnect.
+  window.addEventListener('online', () => {
+    const id = useAuth.getState().session?.user.id;
+    if (!id) return;
+    if (pulledFor === id) schedule();
+    else void pull(id);
   });
 }
