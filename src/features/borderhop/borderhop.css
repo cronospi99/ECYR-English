@@ -46,7 +46,7 @@
 
 /* -------------------------------------------------------------- play */
 /* while playing the globe fills the whole screen and every menu, button and board floats on top of it */
-.bx.playing .ev-scroll { padding: 0; overflow: hidden; background: #03060d; }
+.bx.playing .ev-scroll { padding: 0; overflow: hidden; overflow: clip; background: #03060d; }
 .bx-play { position: absolute; inset: 0; z-index: 2; }
 .bx-ui {
   position: absolute; z-index: 3; pointer-events: none;

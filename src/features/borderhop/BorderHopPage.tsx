@@ -120,9 +120,14 @@ export default function BorderHopPage() {
     setTimeout(() => nav('/games'), 600);
   };
 
+  // the menu may have been scrolled down to the start button: the game always starts at the top
+  const scrollBox = useRef<HTMLDivElement>(null);
+  const isPlaying = Boolean(world && playing);
+  useEffect(() => { const el = scrollBox.current; if (el && isPlaying) { el.scrollTop = 0; el.scrollLeft = 0; } }, [isPlaying]);
+
   return (
     <div className={cn('ev bx', intro && 'intro', leaving && 'leaving', flick && 'flick', world && playing && 'playing')} onPointerDown={unlockAudio} data-testid="bh-root">
-      <div className="ev-scroll">
+      <div className="ev-scroll" ref={scrollBox}>
         {failed && <p className="bx-msg warn" style={{ position: 'relative', zIndex: 3, maxWidth: 700, margin: '20vh auto' }}>{t('The map could not load. Check your connection and try again.', 'No se pudo cargar el mapa. Revisa tu conexión e inténtalo otra vez.')}</p>}
         {!failed && !playing && (
           <Menu level={level} setLevel={setLevel} foci={foci} setFoci={setFoci} src={usedSrc} setSrc={setSrc} custom={custom} setCustom={setCustom}
