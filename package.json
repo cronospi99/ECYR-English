@@ -28,6 +28,7 @@
     "test:findthem3d": "node scripts/test-find-them-3d.mjs",
     "sync:defenders-prea1": "node scripts/sync-defenders-prea1.mjs",
     "test:defenders-prea1": "node scripts/test-defenders-prea1.mjs",
+    "test:rls": "bash supabase/tests/run.sh",
     "test:teacher": "node scripts/test-teacher-tools.mjs",
     "test:study": "node scripts/test-study-tools.mjs"
   },
