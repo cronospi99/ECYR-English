@@ -5,6 +5,7 @@
  * they are gathered with a glob: adding a file needs no code change.
  */
 import type { CefrLevel } from './types';
+import { forgetOnFail } from './forgetOnFail';
 
 // --------------------------------------------------------------- questions --
 
@@ -134,7 +135,7 @@ const vocab = import.meta.glob<Mod<unknown>>('./generated/vocab-*.json');
 
 const cache = new Map<string, Promise<unknown>>();
 function once<T>(key: string, load: () => Promise<T>): Promise<T> {
-  if (!cache.has(key)) cache.set(key, load());
+  if (!cache.has(key)) cache.set(key, forgetOnFail(cache, key, load()));
   return cache.get(key) as Promise<T>;
 }
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];

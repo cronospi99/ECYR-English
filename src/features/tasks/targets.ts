@@ -119,7 +119,7 @@ export function buildTarget(p: PickerState): { kind: AssignmentKind; target: Ass
 export function pickerFromTarget(t: AssignmentTarget, level: CefrLevel | null): Partial<PickerState> {
   const to = t.to ?? '';
   const minScore = t.minScore != null ? String(t.minScore) : '';
-  const unit = /^\/learn\/(a1|a2|b1|b2|c1)\/(\d+)(?:\?tab=(\w+))?$/i.exec(to);
+  const unit = /^\/learn\/(a1|a2|b1|b2|c1|c2)\/(\d+)(?:\?tab=(\w+))?$/i.exec(to);
   if (unit)
     return {
       source: 'unit',
