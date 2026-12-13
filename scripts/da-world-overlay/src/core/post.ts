@@ -214,6 +214,7 @@ const MOOD = {
 const sunPoint = new THREE.Vector3();
 const sunFwd = new THREE.Vector3();
 const sunCamDir = new THREE.Vector3();
+const viewSize = new THREE.Vector2();
 
 export function createPost(
   renderer: THREE.WebGLRenderer,
@@ -278,9 +279,8 @@ export function createPost(
     prepare(dt) {
       const u = grade.uniforms;
       u.uTime.value = (u.uTime.value + dt) % 1000;
-      const size = new THREE.Vector2();
-      renderer.getSize(size);
-      u.uAspect.value = size.x / Math.max(1, size.y);
+      renderer.getSize(viewSize); // reused: this runs every frame
+      u.uAspect.value = viewSize.x / Math.max(1, viewSize.y);
       const cam = camera as THREE.PerspectiveCamera;
       const p = sunPoint.copy(sunState.dir).multiplyScalar(1000).add(cam.position);
       p.project(cam);

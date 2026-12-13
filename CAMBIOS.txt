@@ -2818,3 +2818,14 @@ Contenido C2 ×3
 - Rendimiento y errores: la vista del garaje reutiliza un solo renderizador (antes creaba uno nuevo cada vez y se quedaba sin memoria de video), el audio se pausa con la pestaña oculta, el minimapa se dibuja a 20 por segundo, la cámara no crea objetos cada cuadro, el control de calidad conserva su nivel entre partidas, y el tráfico se ajusta a cada turno. Corregidos: resultados repetidos, pasajeros recogidos dos veces, preguntas que se respondían solas con tecla sostenida, mensajes de red inválidos en clase, sonido de choque repetido y música que se aceleraba al volver a la pestaña.
 - Todo el arte, nombres y sonidos son propios (generados en código).
 - Probado: typecheck del juego, build completo de Da World/Taxi Rush, simulación de atascos (0 de 40) y de rampas (despega y aterriza en las 5, en ambos sentidos). No se pudo probar en pantalla: el entorno no permite descargar Chromium.
+
+== Taxi Rush: segunda pasada de gráficas y efectos ==
+- Llama de escape azul y naranja detrás del taxi mientras se usa el turbo o el Crazy Dash (con brillo en la noche).
+- Líneas de velocidad en los bordes de la pantalla desde unos 100 km/h, más fuertes con turbo; se apagan solas en calidad baja.
+- Onda de choque en el pavimento al aterrizar fuerte de una rampa y al hacer el Crazy Dash.
+- De noche los faros proyectan dos haces de luz suaves sobre la calle (sin luces reales, así no cuesta sombras ni iluminación extra).
+- La cámara se inclina unos grados al derrapar, como en los arcade de carreras.
+- La noche ya no queda con tono café: el color del juego se enfría y baja la saturación al oscurecer para que el neón resalte.
+- Fluidez: el humo de llantas y el post-proceso ya no crean objetos en cada cuadro (menos pausas del recolector de memoria en celulares), y el humo sigue la altura del taxi en las rampas.
+- Costo: 1 a 5 dibujos extra solo cuando el efecto está activo; todo lo inactivo se oculta.
+- Probado: typecheck y build completo de Da World/Taxi Rush. No se pudo ver en pantalla: el navegador de pruebas disponible no tiene WebGL.

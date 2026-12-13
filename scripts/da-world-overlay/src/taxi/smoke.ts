@@ -7,6 +7,8 @@
 import * as THREE from 'three';
 
 const MAX = 220;
+const GREY: [number, number, number] = [1, 1, 1];
+const HOT: [number, number, number] = [4.0, 2.2, 0.6];
 
 export class Smoke {
   readonly points: THREE.Points;
@@ -63,9 +65,10 @@ export class Smoke {
   private emit(x: number, y: number, z: number, vx: number, vy: number, vz: number, life: number, size: number, grow: number, c: [number, number, number], spark: boolean): void {
     const i = this.next;
     this.next = (this.next + 1) % MAX;
-    this.pos.set([x, y, z], i * 3);
-    this.vel.set([vx, vy, vz], i * 3);
-    this.col.set(c, i * 3);
+    const o = i * 3; // no arrays per particle: this runs every frame of a drift
+    this.pos[o] = x; this.pos[o + 1] = y; this.pos[o + 2] = z;
+    this.vel[o] = vx; this.vel[o + 1] = vy; this.vel[o + 2] = vz;
+    this.col[o] = c[0]; this.col[o + 1] = c[1]; this.col[o + 2] = c[2];
     this.size[i] = size;
     this.grow[i] = grow;
     this.life[i] = life;
@@ -74,13 +77,13 @@ export class Smoke {
   }
 
   /** Smoke from both rear wheels of a car at (x, z) facing `yaw`. */
-  puff(x: number, z: number, yaw: number, amount: number): void {
+  puff(x: number, z: number, yaw: number, amount: number, y = 0): void {
     const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = fz, rz = -fx;
-    for (const side of [-1, 1]) {
+    for (let side = -1; side <= 1; side += 2) {
       if (Math.random() > amount) continue;
       const wx = x - fx * 1.0 + rx * side * 0.62, wz = z - fz * 1.0 + rz * side * 0.62;
       const g = 0.82 + Math.random() * 0.1;
-      this.emit(wx, 0.25, wz, (Math.random() - 0.5) * 0.8 - fx * 0.6, 0.5 + Math.random() * 0.5, (Math.random() - 0.5) * 0.8 - fz * 0.6, 1.0 + Math.random() * 0.7, 0.4, 1.25, [g, g, g * 1.02], false);
+      this.emit(wx, 0.25 + y, wz, (Math.random() - 0.5) * 0.8 - fx * 0.6, 0.5 + Math.random() * 0.5, (Math.random() - 0.5) * 0.8 - fz * 0.6, 1.0 + Math.random() * 0.7, 0.4, 1.25, (GREY[0] = g, GREY[1] = g, GREY[2] = g * 1.02, GREY), false);
     }
   }
 
@@ -88,7 +91,7 @@ export class Smoke {
   sparks(x: number, z: number, n = 14): void {
     for (let k = 0; k < n; k++) {
       const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 5;
-      this.emit(x, 0.5, z, Math.cos(a) * s, 2 + Math.random() * 3, Math.sin(a) * s, 0.35 + Math.random() * 0.3, 0.09, 0, [4.0, 2.2, 0.6], true);
+      this.emit(x, 0.5, z, Math.cos(a) * s, 2 + Math.random() * 3, Math.sin(a) * s, 0.35 + Math.random() * 0.3, 0.09, 0, HOT, true);
     }
   }
 
