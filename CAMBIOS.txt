@@ -8,6 +8,29 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CELULAR COMO APP NATIVA (FORMATO VERTICAL)
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos, audios ni imágenes.
+
+  • Barra superior del celular: un solo botón "‹ Atrás" con el nombre de la
+    página anterior (antes había dos), y las herramientas de notas dentro de
+    la barra en lugar de flotar sobre el contenido.
+  • Las hojas (portafolio y similares) se cierran deslizando hacia abajo.
+  • Toques sin demora, sin selección accidental de texto en botones, y las
+    pestañas responden al tocarlas.
+  • Spelling Bee, Word Rain, Sentence Builder y Fast Match: volver y pantalla
+    completa están en la barra del juego; ya no tapan el campo de texto ni el
+    botón Empezar. Pantalla completa se oculta donde el teléfono no la permite.
+  • Libros (Interchange, Passages), Jeopardy, Would You Rather y Earth Modals:
+    en un celular vertical el escenario se gira para llenar la pantalla en
+    lugar de verse como una franja diminuta.
+  • Botones de idioma (Class Wars, Doodle, You Draw), selectores y el logo de
+    inicio con tamaño cómodo para el dedo; los buscadores ya no hacen zoom en
+    iPhone al escribir.
+
+
+======================================================================
 DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: IELTS, TOEFL E iTEP
 ======================================================================
 

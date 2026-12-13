@@ -120,7 +120,7 @@ function LangToggle({ lang }: { lang: Lang }) {
   return (
     <div role="group" aria-label="Language" className="flex rounded-full border border-white/20 bg-[#0b1a6b]/60 p-0.5 text-[12.5px] font-black backdrop-blur">
       {(['en', 'es'] as const).map((l) => (
-        <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={cn('rounded-full px-2.5 py-1 uppercase', lang === l ? 'bg-white text-[#0b1a6b]' : 'text-white/80')}>{l}</button>
+        <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} className={cn('min-h-9 min-w-11 rounded-full px-2.5 uppercase transition-[color,background-color,transform] active:scale-95', lang === l ? 'bg-white text-[#0b1a6b]' : 'text-white/80')}>{l}</button>
       ))}
     </div>
   );

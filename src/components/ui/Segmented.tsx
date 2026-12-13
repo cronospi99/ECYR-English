@@ -21,7 +21,7 @@ export function Segmented<T extends string>({
       role="tablist"
       className={cn(
         'bg-fill-2 dark:bg-fill relative inline-flex rounded-[9px] p-[2px]',
-        size === 'sm' ? 'h-8' : 'h-9',
+        size === 'sm' ? 'h-9 lg:h-8' : 'h-10 lg:h-9',
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function Segmented<T extends string>({
             aria-selected={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              'relative z-0 flex-1 rounded-[7px] px-3 font-medium whitespace-nowrap transition-colors',
+              'relative z-0 flex-1 rounded-[7px] px-3 font-medium whitespace-nowrap transition-[color,opacity] active:opacity-60',
               size === 'sm' ? 'text-[13px]' : 'text-[14px]',
               active ? 'text-label' : 'text-label hover:opacity-70',
             )}

@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft } from 'lucide-react';
-import { parentOf, type BackTarget } from '@/lib/navBack';
+import { useEffect } from 'react';
+import { parentOf, usePageBack, type BackTarget } from '@/lib/navBack';
 import { motion } from 'motion/react';
 import { cn } from '@/lib/cn';
 
@@ -31,6 +32,15 @@ export function Page({
 }) {
   const { pathname } = useLocation();
   const to = back === undefined ? parentOf(pathname) : back;
+  // Phones show this target in the navigation bar instead of a second back button.
+  const toPath = to?.to ?? null;
+  const toLabel = to?.label ?? null;
+  useEffect(() => {
+    usePageBack.setState({ path: pathname, target: toPath ? { to: toPath, label: toLabel ?? '' } : null });
+    return () => {
+      if (usePageBack.getState().path === pathname) usePageBack.setState({ path: null, target: null });
+    };
+  }, [pathname, toPath, toLabel]);
   return (
     <motion.main
       initial={{ opacity: 0, y: 8 }}
@@ -42,7 +52,7 @@ export function Page({
         <Link
           to={to.to}
           aria-label={`Volver a ${to.label}`}
-          className="text-ink-blue bg-[color-mix(in_srgb,var(--blue)_10%,transparent)] mb-3 inline-flex h-9 max-w-full items-center gap-0.5 rounded-full pr-3.5 pl-1.5 text-[15px] font-semibold transition-[transform,background-color] hover:bg-[color-mix(in_srgb,var(--blue)_16%,transparent)] active:scale-[0.97]"
+          className="text-ink-blue bg-[color-mix(in_srgb,var(--blue)_10%,transparent)] mb-3 hidden h-9 max-w-full items-center gap-0.5 rounded-full pr-3.5 pl-1.5 text-[15px] font-semibold transition-[transform,background-color] hover:bg-[color-mix(in_srgb,var(--blue)_16%,transparent)] active:scale-[0.97] lg:inline-flex"
         >
           <ChevronLeft size={22} strokeWidth={2.6} className="shrink-0" />
           <span className="truncate">{to.label}</span>

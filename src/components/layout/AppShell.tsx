@@ -84,22 +84,25 @@ function MobileTopBar() {
     <div className="material pt-safe hairline-b sticky top-0 z-30 lg:hidden">
       <div className="flex h-12 items-center justify-between px-4">
         <div className="flex min-w-0 items-center gap-1">
-          {target && (
+          {target ? (
             <button
               type="button"
               onClick={go}
-              aria-label="Back"
-              title="Back"
-              className="text-ink-blue -ml-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform active:scale-90 active:bg-fill-2"
+              aria-label={`Back to ${target.label}`}
+              className="text-ink-blue -ml-2 inline-flex h-11 max-w-[38vw] min-w-0 items-center rounded-full pr-2 text-[17px] transition-[transform,opacity] active:scale-95 active:opacity-60"
             >
-              <ChevronLeft size={26} strokeWidth={2.5} />
+              <ChevronLeft size={28} strokeWidth={2.4} className="-mr-0.5 shrink-0" />
+              <span className="truncate">{target.label}</span>
             </button>
+          ) : (
+            <Link to="/" aria-label="Home" className="-ml-1 inline-flex h-11 min-w-11 items-center px-1">
+              <Logo compact />
+            </Link>
           )}
-          <Link to="/" aria-label="Home">
-            <Logo compact />
-          </Link>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          {/* NotesDock puts the tools (Verb Lab, notes, translator…) here on phones. */}
+          <div id="topbar-tools" className="flex items-center" />
           {isTeacher && (
             <Link
               to="/teacher"
@@ -143,7 +146,7 @@ function TabBar() {
               key={item.to}
               to={item.to}
               className={cn(
-                'flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-colors',
+                'flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] font-medium transition-[color,transform] active:scale-[0.92]',
                 active ? 'text-ink-blue' : 'text-label-2',
               )}
             >

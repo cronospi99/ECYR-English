@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useDragControls } from 'motion/react';
 import { cn } from '@/lib/cn';
 
 function useIsDesktop() {
@@ -44,6 +44,8 @@ const FOCUSABLE =
 function SheetBody({ onClose, title, leading, trailing, banner, dismissible = true, closeLabel = 'Close', className, children }: SheetProps) {
   const desktop = useIsDesktop();
   const sheet = useRef<HTMLDivElement>(null);
+  // Phones: pull the sheet down by its bar to close it, as in iOS.
+  const drag = useDragControls();
   const titleId = useId();
 
   useEffect(() => {
@@ -103,13 +105,27 @@ function SheetBody({ onClose, title, leading, trailing, banner, dismissible = tr
         animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
         exit={desktop ? { opacity: 0, scale: 0.96, y: 8 } : { y: '100%' }}
         transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.9 }}
+        drag={!desktop && dismissible ? 'y' : false}
+        dragControls={drag}
+        dragListener={false}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 0.9 }}
+        dragSnapToOrigin
+        onDragEnd={(_, info) => {
+          if (info.offset.y > 120 || info.velocity.y > 600) close();
+        }}
         className={cn(
           'bg-bg dark:bg-card text-label relative flex w-full flex-col overflow-hidden text-left outline-none',
           'shadow-float max-h-[94dvh] rounded-t-[var(--radius-sheet)] sm:max-h-[88vh] sm:max-w-[620px] sm:rounded-[var(--radius-sheet)]',
           className,
         )}
       >
-        <div className="material hairline-b sticky top-0 z-10 shrink-0">
+        <div
+          className="material hairline-b sticky top-0 z-10 shrink-0 touch-none sm:touch-auto"
+          onPointerDown={(e) => {
+            if (!desktop && !(e.target as HTMLElement).closest('button, a, input, select, textarea')) drag.start(e);
+          }}
+        >
           <div className="bg-label-3 mx-auto mt-2 h-[5px] w-9 rounded-full sm:hidden" aria-hidden />
           <div className="grid h-12 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3">
             <div className="flex min-w-0 justify-start">

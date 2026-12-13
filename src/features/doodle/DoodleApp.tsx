@@ -83,7 +83,7 @@ function Home() {
         <div className="flex w-full items-center justify-between">
           <Link to="/games" className="grid h-10 w-10 place-items-center rounded-full bg-white/15 hover:bg-white/25" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
           <div className="flex rounded-full bg-white/15 p-1 text-[13px] font-black">
-            {(['en', 'es'] as const).map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn('rounded-full px-3 py-1', lang === l ? 'bg-white text-[#3b2bb5]' : 'text-white/80')}>{l.toUpperCase()}</button>)}
+            {(['en', 'es'] as const).map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn('min-h-9 min-w-11 rounded-full px-3 transition-[color,background-color,transform] active:scale-95', lang === l ? 'bg-white text-[#3b2bb5]' : 'text-white/80')}>{l.toUpperCase()}</button>)}
           </div>
         </div>
         <Mascot pose="party" size={190} className="mt-2" />

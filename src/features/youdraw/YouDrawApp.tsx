@@ -98,7 +98,7 @@ function LangSwitch() {
   const lang = useLang();
   return (
     <div className="flex rounded-full bg-white/12 p-1 text-[13px] font-black">
-      {(['en', 'es'] as const).map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn('rounded-full px-3 py-1', lang === l ? 'bg-white text-[#2a2170]' : 'text-white/80')}>{l.toUpperCase()}</button>)}
+      {(['en', 'es'] as const).map((l) => <button key={l} type="button" onClick={() => setLang(l)} className={cn('min-h-9 min-w-11 rounded-full px-3 transition-[color,background-color,transform] active:scale-95', lang === l ? 'bg-white text-[#2a2170]' : 'text-white/80')}>{l.toUpperCase()}</button>)}
     </div>
   );
 }
