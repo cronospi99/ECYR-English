@@ -4357,6 +4357,800 @@
         "quiz"
       ],
       "size": 20
+    },
+    {
+      "id": "b1-vb-58",
+      "order": 58,
+      "cefr": "B1",
+      "title": {
+        "en": "Food, diet and nutrition",
+        "es": "Comida, dieta y nutrición"
+      },
+      "theme": "food-diet-nutrition",
+      "unit": {
+        "level": "B1",
+        "n": 12
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-58:balanced-diet",
+          "w": "balanced diet",
+          "es": "dieta balanceada",
+          "pos": "n",
+          "emoji": "🥗",
+          "ex": "A balanced diet includes fruit, vegetables and protein.",
+          "exEs": "Una dieta balanceada incluye frutas, verduras y proteína.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:eating-habits",
+          "w": "eating habits",
+          "es": "hábitos alimenticios",
+          "pos": "n",
+          "emoji": "🍴",
+          "ex": "My eating habits changed when I started university.",
+          "exEs": "Mis hábitos alimenticios cambiaron cuando empecé la universidad.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:junk-food",
+          "w": "junk food",
+          "es": "comida chatarra",
+          "pos": "n",
+          "emoji": "🍟",
+          "ex": "I try to avoid junk food during the week.",
+          "exEs": "Trato de evitar la comida chatarra entre semana.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:processed-food",
+          "w": "processed food",
+          "es": "alimentos procesados",
+          "pos": "n",
+          "emoji": "🥫",
+          "ex": "Processed food often contains a lot of salt.",
+          "exEs": "Los alimentos procesados suelen tener mucha sal.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:ready-meal",
+          "w": "ready meal",
+          "es": "comida preparada (lista para calentar)",
+          "pos": "n",
+          "emoji": "📦",
+          "ex": "I was too tired to cook, so I heated up a ready meal.",
+          "exEs": "Estaba demasiado cansado para cocinar, así que calenté una comida preparada.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:takeaway",
+          "w": "takeaway",
+          "es": "comida para llevar / domicilio",
+          "pos": "n",
+          "emoji": "🥡",
+          "ex": "We ordered a takeaway because the fridge was empty.",
+          "exEs": "Pedimos un domicilio porque la nevera estaba vacía.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:leftovers",
+          "w": "leftovers",
+          "es": "sobras",
+          "pos": "n",
+          "emoji": "🍲",
+          "ex": "I took last night's leftovers to work for lunch.",
+          "exEs": "Llevé las sobras de anoche al trabajo para almorzar.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:portion",
+          "w": "portion",
+          "es": "porción",
+          "pos": "n",
+          "emoji": "🍰",
+          "ex": "The portions in that restaurant are huge.",
+          "exEs": "Las porciones en ese restaurante son enormes.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:dairy",
+          "w": "dairy",
+          "es": "lácteos",
+          "pos": "n",
+          "emoji": "🧀",
+          "ex": "She can't eat dairy, so she drinks almond milk.",
+          "exEs": "Ella no puede comer lácteos, así que toma leche de almendras.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:wholemeal",
+          "w": "wholemeal",
+          "es": "integral",
+          "pos": "adj",
+          "emoji": "🍞",
+          "ex": "Wholemeal bread keeps you full for longer.",
+          "exEs": "El pan integral te mantiene lleno por más tiempo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:low-fat",
+          "w": "low-fat",
+          "es": "bajo/a en grasa",
+          "pos": "adj",
+          "emoji": "🥛",
+          "ex": "I usually buy low-fat yoghurt.",
+          "exEs": "Normalmente compro yogur bajo en grasa.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:sugar-free",
+          "w": "sugar-free",
+          "es": "sin azúcar",
+          "pos": "adj",
+          "emoji": "🍬",
+          "ex": "This drink is sugar-free, but it still tastes sweet.",
+          "exEs": "Esta bebida es sin azúcar, pero igual sabe dulce.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:fizzy-drink",
+          "w": "fizzy drink",
+          "es": "gaseosa",
+          "pos": "n",
+          "emoji": "🥤",
+          "ex": "A fizzy drink can have ten spoons of sugar.",
+          "exEs": "Una gaseosa puede tener diez cucharadas de azúcar.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:sweet-tooth",
+          "w": "sweet tooth",
+          "es": "gusto por lo dulce",
+          "pos": "n",
+          "emoji": "🍫",
+          "ex": "I have a sweet tooth, so I always want dessert.",
+          "exEs": "Soy muy dulcero, así que siempre quiero postre.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:food-poisoning",
+          "w": "food poisoning",
+          "es": "intoxicación alimentaria",
+          "pos": "n",
+          "emoji": "🤢",
+          "ex": "He got food poisoning from some bad seafood.",
+          "exEs": "Le dio una intoxicación por unos mariscos en mal estado.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:put-on-weight",
+          "w": "put on weight",
+          "es": "subir de peso",
+          "pos": "phr",
+          "emoji": "⚖️",
+          "ex": "I put on weight during the holidays.",
+          "exEs": "Subí de peso durante las vacaciones.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:go-on-a-diet",
+          "w": "go on a diet",
+          "es": "ponerse a dieta",
+          "pos": "phr",
+          "emoji": "🥦",
+          "ex": "My dad decided to go on a diet after his check-up.",
+          "exEs": "Mi papá decidió ponerse a dieta después de su chequeo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-58:skip-a-meal",
+          "w": "skip a meal",
+          "es": "saltarse una comida",
+          "pos": "phr",
+          "emoji": "⏭️",
+          "ex": "It isn't a good idea to skip a meal before an exam.",
+          "exEs": "No es buena idea saltarse una comida antes de un examen.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "b1-vb-59",
+      "order": 59,
+      "cefr": "B1",
+      "title": {
+        "en": "Sport and competition",
+        "es": "Deporte y competencia"
+      },
+      "theme": "sport-competition",
+      "unit": {
+        "level": "B1",
+        "n": 16
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-59:competition",
+          "w": "competition",
+          "es": "competencia / concurso",
+          "pos": "n",
+          "emoji": "🏁",
+          "ex": "She has won every competition this year.",
+          "exEs": "Ella ha ganado todas las competencias este año.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:championship",
+          "w": "championship",
+          "es": "campeonato",
+          "pos": "n",
+          "emoji": "🏆",
+          "ex": "Our team won the national championship.",
+          "exEs": "Nuestro equipo ganó el campeonato nacional.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:league",
+          "w": "league",
+          "es": "liga",
+          "pos": "n",
+          "emoji": "📊",
+          "ex": "Millonarios are at the top of the league.",
+          "exEs": "Millonarios va de primero en la liga.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:opponent",
+          "w": "opponent",
+          "es": "rival / contrincante",
+          "pos": "n",
+          "emoji": "🤺",
+          "ex": "She shook hands with her opponent after the match.",
+          "exEs": "Le dio la mano a su rival después del partido.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:spectator",
+          "w": "spectator",
+          "es": "espectador/a",
+          "pos": "n",
+          "emoji": "👀",
+          "ex": "More than 40,000 spectators watched the final.",
+          "exEs": "Más de 40.000 espectadores vieron la final.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:team-mate",
+          "w": "team-mate",
+          "es": "compañero/a de equipo",
+          "pos": "n",
+          "emoji": "🫂",
+          "ex": "He passed the ball to a team-mate.",
+          "exEs": "Le pasó el balón a un compañero de equipo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:goalkeeper",
+          "w": "goalkeeper",
+          "es": "arquero / portero",
+          "pos": "n",
+          "emoji": "🧤",
+          "ex": "The goalkeeper saved two penalties.",
+          "exEs": "El arquero atajó dos penales.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:court",
+          "w": "court",
+          "es": "cancha (de tenis, baloncesto)",
+          "pos": "n",
+          "emoji": "🎾",
+          "ex": "The tennis court is wet, so we can't play.",
+          "exEs": "La cancha de tenis está mojada, así que no podemos jugar.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:half-time",
+          "w": "half-time",
+          "es": "medio tiempo",
+          "pos": "n",
+          "emoji": "⏸️",
+          "ex": "The score was 1–0 at half-time.",
+          "exEs": "El marcador estaba 1–0 al medio tiempo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:semi-final",
+          "w": "semi-final",
+          "es": "semifinal",
+          "pos": "n",
+          "emoji": "🥅",
+          "ex": "Colombia reached the semi-final of the Copa América.",
+          "exEs": "Colombia llegó a la semifinal de la Copa América.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:finishing-line",
+          "w": "finishing line",
+          "es": "línea de meta",
+          "pos": "n",
+          "emoji": "🏁",
+          "ex": "She fell just before the finishing line.",
+          "exEs": "Se cayó justo antes de la línea de meta.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:runner-up",
+          "w": "runner-up",
+          "es": "subcampeón/a",
+          "pos": "n",
+          "emoji": "🥈",
+          "ex": "He was the runner-up in last year's race.",
+          "exEs": "Fue el subcampeón de la carrera del año pasado.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:victory",
+          "w": "victory",
+          "es": "victoria",
+          "pos": "n",
+          "emoji": "✌️",
+          "ex": "The fans celebrated the victory all night.",
+          "exEs": "Los hinchas celebraron la victoria toda la noche.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:world-record",
+          "w": "world record",
+          "es": "récord mundial",
+          "pos": "n",
+          "emoji": "🌍",
+          "ex": "She has just broken the world record.",
+          "exEs": "Ella acaba de romper el récord mundial.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:personal-best",
+          "w": "personal best",
+          "es": "mejor marca personal",
+          "pos": "n",
+          "emoji": "⏱️",
+          "ex": "I ran the race in 52 minutes, a new personal best.",
+          "exEs": "Corrí la carrera en 52 minutos, mi nueva mejor marca personal.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:amateur",
+          "w": "amateur",
+          "es": "aficionado/a",
+          "pos": "adj",
+          "emoji": "🙋",
+          "ex": "He plays in an amateur football team at the weekend.",
+          "exEs": "Juega en un equipo de fútbol aficionado los fines de semana.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-59:extreme-sport",
+          "w": "extreme sport",
+          "es": "deporte extremo",
+          "pos": "n",
+          "emoji": "🪂",
+          "ex": "Paragliding is a popular extreme sport in San Gil.",
+          "exEs": "El parapente es un deporte extremo popular en San Gil.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "b1-vb-60",
+      "order": 60,
+      "cefr": "B1",
+      "title": {
+        "en": "Space and the universe",
+        "es": "El espacio y el universo"
+      },
+      "theme": "space-universe",
+      "unit": {
+        "level": "B1",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-60:universe",
+          "w": "universe",
+          "es": "universo",
+          "pos": "n",
+          "emoji": "🌌",
+          "ex": "Scientists believe the universe is still growing.",
+          "exEs": "Los científicos creen que el universo sigue creciendo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:galaxy",
+          "w": "galaxy",
+          "es": "galaxia",
+          "pos": "n",
+          "emoji": "🌀",
+          "ex": "There are billions of stars in our galaxy.",
+          "exEs": "Hay miles de millones de estrellas en nuestra galaxia.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:solar-system",
+          "w": "solar system",
+          "es": "sistema solar",
+          "pos": "n",
+          "emoji": "☀️",
+          "ex": "Jupiter is the largest planet in the solar system.",
+          "exEs": "Júpiter es el planeta más grande del sistema solar.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:planet",
+          "w": "planet",
+          "es": "planeta",
+          "pos": "n",
+          "emoji": "🪐",
+          "ex": "Mars is often called the red planet.",
+          "exEs": "A Marte a menudo lo llaman el planeta rojo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:outer-space",
+          "w": "outer space",
+          "es": "el espacio exterior",
+          "pos": "n",
+          "emoji": "🚀",
+          "ex": "Nobody can hear you scream in outer space.",
+          "exEs": "Nadie puede oírte gritar en el espacio exterior.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:spacecraft",
+          "w": "spacecraft",
+          "es": "nave espacial",
+          "pos": "n",
+          "emoji": "🛸",
+          "ex": "The spacecraft took six months to reach Mars.",
+          "exEs": "La nave espacial tardó seis meses en llegar a Marte.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:space-station",
+          "w": "space station",
+          "es": "estación espacial",
+          "pos": "n",
+          "emoji": "🛰️",
+          "ex": "The astronauts spent a year on the space station.",
+          "exEs": "Los astronautas pasaron un año en la estación espacial.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:spacesuit",
+          "w": "spacesuit",
+          "es": "traje espacial",
+          "pos": "n",
+          "emoji": "👨‍🚀",
+          "ex": "You can't go outside without a spacesuit.",
+          "exEs": "No puedes salir sin un traje espacial.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:crew",
+          "w": "crew",
+          "es": "tripulación",
+          "pos": "n",
+          "emoji": "👩‍🚀",
+          "ex": "The crew is made up of four astronauts.",
+          "exEs": "La tripulación está formada por cuatro astronautas.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:mission",
+          "w": "mission",
+          "es": "misión",
+          "pos": "n",
+          "emoji": "🎯",
+          "ex": "The mission to the Moon was a success.",
+          "exEs": "La misión a la Luna fue un éxito.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:orbit",
+          "w": "orbit",
+          "es": "órbita",
+          "pos": "n",
+          "emoji": "🔭",
+          "ex": "The satellite is now in orbit around the Earth.",
+          "exEs": "El satélite está ahora en órbita alrededor de la Tierra.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:atmosphere",
+          "w": "atmosphere",
+          "es": "atmósfera",
+          "pos": "n",
+          "emoji": "🌍",
+          "ex": "Mars has a very thin atmosphere.",
+          "exEs": "Marte tiene una atmósfera muy delgada.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:oxygen",
+          "w": "oxygen",
+          "es": "oxígeno",
+          "pos": "n",
+          "emoji": "🫁",
+          "ex": "Astronauts carry their own oxygen.",
+          "exEs": "Los astronautas llevan su propio oxígeno.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:surface",
+          "w": "surface",
+          "es": "superficie",
+          "pos": "n",
+          "emoji": "🌑",
+          "ex": "The surface of the Moon is covered in dust.",
+          "exEs": "La superficie de la Luna está cubierta de polvo.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:alien",
+          "w": "alien",
+          "es": "extraterrestre",
+          "pos": "n",
+          "emoji": "👽",
+          "ex": "Do you think aliens exist?",
+          "exEs": "¿Crees que los extraterrestres existen?",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:comet",
+          "w": "comet",
+          "es": "cometa",
+          "pos": "n",
+          "emoji": "☄️",
+          "ex": "You can see the comet without a telescope.",
+          "exEs": "Puedes ver el cometa sin telescopio.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-60:black-hole",
+          "w": "black hole",
+          "es": "agujero negro",
+          "pos": "n",
+          "emoji": "🕳️",
+          "ex": "Not even light can escape from a black hole.",
+          "exEs": "Ni siquiera la luz puede escapar de un agujero negro.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "b1-vb-61",
+      "order": 61,
+      "cefr": "B1",
+      "title": {
+        "en": "Shopping problems and complaints",
+        "es": "Problemas al comprar y reclamos"
+      },
+      "theme": "shopping-complaints",
+      "unit": {
+        "level": "B1",
+        "n": 6
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b1-vb-61:complaint",
+          "w": "complaint",
+          "es": "reclamo / queja",
+          "pos": "n",
+          "emoji": "📝",
+          "ex": "I made a complaint about the broken phone.",
+          "exEs": "Puse un reclamo por el celular dañado.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:customer-service",
+          "w": "customer service",
+          "es": "servicio al cliente",
+          "pos": "n",
+          "emoji": "🎧",
+          "ex": "I called customer service three times.",
+          "exEs": "Llamé tres veces a servicio al cliente.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:replacement",
+          "w": "replacement",
+          "es": "reemplazo / cambio",
+          "pos": "n",
+          "emoji": "🔁",
+          "ex": "They sent me a replacement the next day.",
+          "exEs": "Me enviaron un reemplazo al día siguiente.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:proof-of-purchase",
+          "w": "proof of purchase",
+          "es": "comprobante de compra",
+          "pos": "n",
+          "emoji": "🧾",
+          "ex": "You need proof of purchase to get your money back.",
+          "exEs": "Necesitas un comprobante de compra para que te devuelvan el dinero.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:return-policy",
+          "w": "return policy",
+          "es": "política de devoluciones",
+          "pos": "n",
+          "emoji": "📜",
+          "ex": "Check the return policy before you buy online.",
+          "exEs": "Revisa la política de devoluciones antes de comprar en línea.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:store-credit",
+          "w": "store credit",
+          "es": "saldo a favor (en la tienda)",
+          "pos": "n",
+          "emoji": "💳",
+          "ex": "They didn't give me cash, only store credit.",
+          "exEs": "No me devolvieron efectivo, solo saldo a favor.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:money-back",
+          "w": "money back",
+          "es": "devolución del dinero",
+          "pos": "n",
+          "emoji": "💵",
+          "ex": "The shoes broke after a week, so I asked for my money back.",
+          "exEs": "Los zapatos se dañaron a la semana, así que pedí que me devolvieran el dinero.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:out-of-stock",
+          "w": "out of stock",
+          "es": "agotado/a",
+          "pos": "phr",
+          "emoji": "🚫",
+          "ex": "Sorry, that model is out of stock at the moment.",
+          "exEs": "Lo siento, ese modelo está agotado por el momento.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:delivery",
+          "w": "delivery",
+          "es": "entrega / envío",
+          "pos": "n",
+          "emoji": "🚚",
+          "ex": "The delivery was two weeks late.",
+          "exEs": "La entrega llegó con dos semanas de retraso.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:parcel",
+          "w": "parcel",
+          "es": "paquete",
+          "pos": "n",
+          "emoji": "📦",
+          "ex": "The parcel arrived, but the box was damaged.",
+          "exEs": "El paquete llegó, pero la caja estaba dañada.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:wrong-size",
+          "w": "wrong size",
+          "es": "talla equivocada",
+          "pos": "n",
+          "emoji": "📏",
+          "ex": "They sent me the wrong size, so I had to return it.",
+          "exEs": "Me enviaron la talla equivocada, así que tuve que devolverla.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:overcharge",
+          "w": "overcharge",
+          "es": "cobrar de más",
+          "pos": "v",
+          "emoji": "💸",
+          "ex": "I think the shop overcharged me for the batteries.",
+          "exEs": "Creo que la tienda me cobró de más por las pilas.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:voucher",
+          "w": "voucher",
+          "es": "bono / vale",
+          "pos": "n",
+          "emoji": "🎟️",
+          "ex": "They gave me a voucher for 20% off my next purchase.",
+          "exEs": "Me dieron un bono del 20 % de descuento en mi próxima compra.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:apology",
+          "w": "apology",
+          "es": "disculpa",
+          "pos": "n",
+          "emoji": "🙏",
+          "ex": "The manager offered us an apology for the mistake.",
+          "exEs": "El gerente nos ofreció una disculpa por el error.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:dissatisfied",
+          "w": "dissatisfied",
+          "es": "insatisfecho/a",
+          "pos": "adj",
+          "emoji": "😠",
+          "ex": "If you are dissatisfied, we will refund you.",
+          "exEs": "Si no queda satisfecho, le devolvemos el dinero.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:quality",
+          "w": "quality",
+          "es": "calidad",
+          "pos": "n",
+          "emoji": "⭐",
+          "ex": "The quality of this jacket is very poor.",
+          "exEs": "La calidad de esta chaqueta es muy mala.",
+          "level": "B1"
+        },
+        {
+          "id": "b1-vb-61:missing",
+          "w": "missing",
+          "es": "faltante / que falta",
+          "pos": "adj",
+          "emoji": "❔",
+          "ex": "When I opened the box, one piece was missing.",
+          "exEs": "Cuando abrí la caja, faltaba una pieza.",
+          "level": "B1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
     }
   ]
 }

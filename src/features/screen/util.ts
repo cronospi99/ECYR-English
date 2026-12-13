@@ -14,7 +14,7 @@ export interface WidgetProps<T = Record<string, unknown>> {
 }
 
 let ctx: AudioContext | null = null;
-function audio() {
+export function audio() {
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();

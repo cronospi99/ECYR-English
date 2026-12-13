@@ -61,6 +61,38 @@ K. NIVEL C2 · PROFICIENCY ("Grammar Summit")
 - C2 aparece en Aprender, en la montaña de progreso y en los filtros de
   nivel de toda la app.
 
+K2. MÁS GRAMÁTICA Y VOCABULARIO POR NIVEL (diciembre 2026)
+- 19 temas de gramática nuevos, elegidos comparando cada nivel con el
+  Core Inventory del British Council/EAQUALS y el English Grammar
+  Profile. Cada tema trae regla, fórmulas, tabla, ejemplos, errores
+  típicos de hispanohablantes, drill, diálogo, contraste, pronunciación,
+  explicación a fondo y 3 preguntas nuevas en el test de su unidad.
+  Van después de los puntos del libro, así los hilos de clase guardados
+  siguen apuntando al mismo punto.
+  · A1: in/on/at para el tiempo (U2), artículos a/an/the (U3),
+    can/can't de habilidad (U6), like/love/hate + -ing (U13).
+  · A2: something/anyone/nobody… (U2), (not) as … as (U3), pronombres
+    reflexivos y each other (U6), preposiciones de movimiento (U7),
+    zero conditional (U9).
+  · B1: both/either/neither/all/none (U2), reported questions (U3),
+    be used to / get used to (U5), can/could/be able to/manage to (U16).
+  · B2: phrasal verbs separables, inseparables y de tres partes (U1),
+    past perfect continuous y tiempos narrativos (U6).
+  · C1: énfasis con do/does/did (U5), inversión tras adverbios
+    negativos (U11).
+  · C2: dare, need, had better, be bound to (U3), whereby, preposición
+    + which/whom y of which (U8).
+- Banco de Vocabulario: 24 lecciones nuevas (4 por nivel, A1–C2) con 426
+  palabras, todas con traducción, ejemplo y emoji (en C1–C2 solo donde
+  ayuda). Temas: familia, la casa, la hora, en el médico; direcciones,
+  clima extremo, compra de ropa, animales y hábitats; nutrición, deporte,
+  el espacio, reclamos; viajes y aventura, arte, colocaciones con
+  make/do/take/have, modismos; salud, vida académica, modismos C1,
+  prensa; ciencia y ética, ecología, cuerpo y riesgo, identidad.
+- Archivos: public/modules/books/grammar-plus-*.js (fuente de A1–C1,
+  ya incluida en scripts/extract-content.mjs), level-*.json y
+  vocab-bank-*.json. Sin cambios en Supabase.
+
 L. VOCABULARIO VISUAL (Práctica › Vocabulario, primera pestaña)
 - 29 temas con imágenes por nivel, de A1 a C2, y 549 palabras con audio,
   significado en español y ejemplo. Usan tus propios gráficos de las
@@ -2252,6 +2284,10 @@ Contenido C2 ×3
 - Al terminar, "Elegir otra ruta" vuelve al menú para escoger la siguiente. La ruleta, los retos de inglés, los puntos y el estilo siguen igual. La ruta elegida se guarda en el equipo.
 - Probado: typecheck, build y test de Border Hop (24266 ok: además de lo anterior, el modo libre sin límite y las 20 rutas conectadas, nunca cortas y bien etiquetadas).
 
+== Border Hop: arreglo de la tarjeta al responder un reto ==
+- Al tocar una respuesta, las opciones que no se eligieron se apagaban con una clase que también usaba el fondo oscuro de las ventanas. Esa opción se volvía una capa de pantalla completa: oscurecía la tarjeta, dejaba la palabra (por ejemplo "must") flotando y tapaba el botón "Siguiente turno". Ahora esas opciones usan su propia clase y el fondo oscuro solo aplica a la capa de la ventana.
+- Probado: typecheck, build y test de Border Hop (24268 ok, con una revisión nueva para que no vuelva a pasar).
+
 == Where Is It?: rondas por habitación, objetos con sentido y lugares que se abren ==
 - Se juega por rondas, una habitación por ronda y en orden: 1 parque, 2 cocina, 3 salón, 4 aula, 5 calle. Cada ronda tiene 10 preguntas con 10 objetos distintos de esa habitación, sin saltar de escena. Lo que se ubica bien se queda puesto en la escena para las siguientes preguntas. Con 7 o más aciertos se pasa a la siguiente habitación; el menú muestra cada habitación con su mejor puntaje (se guarda en el equipo).
 - Si el nivel elegido no tiene 10 preguntas en una habitación, la ronda se completa con preguntas de los niveles más cercanos (primero los más fáciles).
@@ -2276,6 +2312,13 @@ Contenido C2 ×3
 - Muro en vivo: barra de formato al escribir o editar una tarjeta: negrilla, cursiva, subrayado, tachado, resaltador (5 colores), color de letra (6), título, viñetas, lista numerada, alineación y quitar formato. Atajos Ctrl+B / Ctrl+I / Ctrl+U y Ctrl+Enter para publicar. Las tarjetas muestran el formato en el muro, en el modo presentación y en el PDF/impresión; el texto copiado y el CSV salen limpios.
 - Sin migración: el formato usa las mismas marcas invisibles que Mis notas, guardadas dentro del texto. Las tarjetas viejas se ven igual que antes. Las marcas cuentan dentro del límite de 280 caracteres; el contador avisa cuánto ocupa el formato cuando quedan menos de 20.
 - Probado: typecheck y build.
+
+== Class Screen: temporizador con sumar/restar tiempo, 7 estilos y alarma fuerte ==
+- Sumar y restar tiempo con el temporizador corriendo, en pausa o ya terminado: −1′, −30″, +30″, +1′ y +5′. Al sumar después de "Time's up!" sigue contando enseguida. Si se resta hasta 0, suena la alarma. El círculo o la barra se ajustan al tiempo agregado.
+- 7 estilos de temporizador (botón de paleta para pasar al siguiente, o la rueda de ajustes con vista previa de cada uno): Classic, Pie, Retro bell (despertador de dos campanas con lunares), Atomic (estrella años 60 con rayos que se apagan), Vintage TV (televisor de madera con pantalla verde y barra), Sand glass (reloj de arena con arena que cae) y Candy (caramelo con rayas que se mueven). Diseños propios en SVG, sin imágenes de terceros. Se ponen rojos y parpadean en los últimos 10 segundos y se sacuden al terminar. Con "reducir movimiento" no hay animaciones.
+- Alarma nueva, mucho más fuerte y repetida hasta que se detiene (máximo 45 segundos): campana de despertador, sirena o bip digital, con volumen Normal, Loud o Max (Max por defecto) y botón para probar el sonido. Se detiene con el botón rojo Stop, tocando el temporizador, con la barra espaciadora o al sumar tiempo. Todo sintetizado en el navegador, sin archivos de audio.
+- Los temporizadores guardados siguen igual: el modo visual anterior se abre como estilo Pie.
+- Probado: typecheck, build y los 5 dibujos nuevos en sus tres estados (corriendo, últimos segundos y terminado). El sonido y las animaciones quedan por revisar en la vista previa (aquí no hay navegador con audio).
 
 == Taxi Rush: carrera de 5 turnos, rampas, Crazy Dash y manejo arcade rehecho ==
 - Carrera de 5 turnos (etapas) con reloj del turno y estrellas: 1 Rookie Run, 2 Ocean Drive, 3 Rush Hour, 4 Night Shift y 5 Crazy Shift. Cada turno tiene su meta de pasajeros, tráfico, hora del día y reloj; recoger da +6 s y entregar da +5 a +14 s según lo rápido (SPEEDY, GOOD, SLOW). Terminar abre el siguiente turno (1 estrella); más dinero y 70% de inglés correcto dan la 2.ª y 3.ª estrella. El progreso y los récords se guardan en el equipo. El modo libre y las partidas en clase siguen igual (sin reloj de turno).

@@ -3777,6 +3777,810 @@
         "quiz"
       ],
       "size": 21
+    },
+    {
+      "id": "a2-vb-39",
+      "order": 39,
+      "cefr": "A2",
+      "title": {
+        "en": "Directions and getting around town",
+        "es": "Direcciones y moverse por la ciudad"
+      },
+      "theme": "directions-town",
+      "unit": {
+        "level": "A2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-39:turn-left",
+          "w": "turn left",
+          "es": "girar a la izquierda",
+          "pos": "phr",
+          "emoji": "⬅️",
+          "ex": "Turn left at the bank.",
+          "exEs": "Gire a la izquierda en el banco.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:turn-right",
+          "w": "turn right",
+          "es": "girar a la derecha",
+          "pos": "phr",
+          "emoji": "➡️",
+          "ex": "Turn right at the end of this road.",
+          "exEs": "Gire a la derecha al final de esta calle.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:go-straight-on",
+          "w": "go straight on",
+          "es": "seguir derecho",
+          "pos": "phr",
+          "emoji": "⬆️",
+          "ex": "Go straight on for about five minutes.",
+          "exEs": "Siga derecho unos cinco minutos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:go-past",
+          "w": "go past",
+          "es": "pasar por (delante de)",
+          "pos": "phr",
+          "emoji": "🚶",
+          "ex": "Go past the church and the park.",
+          "exEs": "Pase por la iglesia y el parque.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:take-the-first-left",
+          "w": "take the first left",
+          "es": "tomar la primera a la izquierda",
+          "pos": "phr",
+          "emoji": "↩️",
+          "ex": "Take the first left after the bridge.",
+          "exEs": "Tome la primera a la izquierda después del puente.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:keep-going",
+          "w": "keep going",
+          "es": "seguir adelante",
+          "pos": "phr",
+          "emoji": "🏃",
+          "ex": "Keep going until you see a big hotel.",
+          "exEs": "Siga adelante hasta que vea un hotel grande.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:on-the-left",
+          "w": "on the left",
+          "es": "a la izquierda",
+          "pos": "phr",
+          "emoji": "👈",
+          "ex": "The museum is on the left.",
+          "exEs": "El museo está a la izquierda.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:on-the-right",
+          "w": "on the right",
+          "es": "a la derecha",
+          "pos": "phr",
+          "emoji": "👉",
+          "ex": "The pharmacy is on the right, next to the café.",
+          "exEs": "La droguería está a la derecha, al lado del café.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:end-of-the-street",
+          "w": "end of the street",
+          "es": "final de la calle",
+          "pos": "phr",
+          "emoji": "🛣️",
+          "ex": "My house is at the end of the street.",
+          "exEs": "Mi casa queda al final de la calle.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:traffic-lights",
+          "w": "traffic lights",
+          "es": "semáforo",
+          "pos": "n",
+          "emoji": "🚦",
+          "ex": "Turn right at the traffic lights.",
+          "exEs": "Gire a la derecha en el semáforo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:roundabout",
+          "w": "roundabout",
+          "es": "glorieta",
+          "pos": "n",
+          "emoji": "🔄",
+          "ex": "Go round the roundabout and take the second exit.",
+          "exEs": "Dé la vuelta en la glorieta y tome la segunda salida.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:crossroads",
+          "w": "crossroads",
+          "es": "cruce",
+          "pos": "n",
+          "emoji": "✖️",
+          "ex": "Stop at the crossroads and look both ways.",
+          "exEs": "Pare en el cruce y mire a ambos lados.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:pedestrian-crossing",
+          "w": "pedestrian crossing",
+          "es": "paso peatonal",
+          "pos": "n",
+          "emoji": "🚸",
+          "ex": "Always use the pedestrian crossing.",
+          "exEs": "Use siempre el paso peatonal.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:avenue",
+          "w": "avenue",
+          "es": "avenida",
+          "pos": "n",
+          "emoji": "🏙️",
+          "ex": "The bank is on Seventh Avenue.",
+          "exEs": "El banco está en la Avenida Séptima.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:pavement",
+          "w": "pavement",
+          "es": "andén",
+          "pos": "n",
+          "emoji": "🚶‍♀️",
+          "ex": "Walk on the pavement, not on the road.",
+          "exEs": "Camine por el andén, no por la calle.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:car-park",
+          "w": "car park",
+          "es": "parqueadero",
+          "pos": "n",
+          "emoji": "🅿️",
+          "ex": "The car park is behind the shopping centre.",
+          "exEs": "El parqueadero está detrás del centro comercial.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:get-lost",
+          "w": "get lost",
+          "es": "perderse",
+          "pos": "phr",
+          "emoji": "🗺️",
+          "ex": "Be careful, it's easy to get lost in the old town.",
+          "exEs": "Ten cuidado, es fácil perderse en el centro histórico.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-39:ask-for-directions",
+          "w": "ask for directions",
+          "es": "pedir indicaciones",
+          "pos": "phr",
+          "emoji": "🙋",
+          "ex": "We stopped to ask for directions.",
+          "exEs": "Paramos a pedir indicaciones.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "a2-vb-40",
+      "order": 40,
+      "cefr": "A2",
+      "title": {
+        "en": "Weather events and natural disasters",
+        "es": "Fenómenos del clima y desastres naturales"
+      },
+      "theme": "weather-disasters",
+      "unit": {
+        "level": "A2",
+        "n": 5
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-40:storm",
+          "w": "storm",
+          "es": "tormenta",
+          "pos": "n",
+          "emoji": "⛈️",
+          "ex": "There was a big storm last night.",
+          "exEs": "Anoche hubo una tormenta fuerte.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:fog",
+          "w": "fog",
+          "es": "niebla",
+          "pos": "n",
+          "emoji": "🌫️",
+          "ex": "There is a lot of fog on the mountain road.",
+          "exEs": "Hay mucha niebla en la carretera de la montaña.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:ice",
+          "w": "ice",
+          "es": "hielo",
+          "pos": "n",
+          "emoji": "🧊",
+          "ex": "Be careful, there is ice on the road.",
+          "exEs": "Ten cuidado, hay hielo en la carretera.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:snowstorm",
+          "w": "snowstorm",
+          "es": "tormenta de nieve",
+          "pos": "n",
+          "emoji": "🌨️",
+          "ex": "The flight was cancelled because of a snowstorm.",
+          "exEs": "Cancelaron el vuelo por una tormenta de nieve.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:cloud",
+          "w": "cloud",
+          "es": "nube",
+          "pos": "n",
+          "emoji": "☁️",
+          "ex": "There isn't a cloud in the sky today.",
+          "exEs": "Hoy no hay ni una nube en el cielo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:sunshine",
+          "w": "sunshine",
+          "es": "sol / luz del sol",
+          "pos": "n",
+          "emoji": "🌞",
+          "ex": "We had a lot of sunshine on our holiday.",
+          "exEs": "Tuvimos mucho sol en nuestras vacaciones.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:heavy-rain",
+          "w": "heavy rain",
+          "es": "lluvia fuerte",
+          "pos": "n",
+          "emoji": "🌧️",
+          "ex": "Heavy rain closed the road to the coast.",
+          "exEs": "La lluvia fuerte cerró la carretera a la costa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:strong-wind",
+          "w": "strong wind",
+          "es": "viento fuerte",
+          "pos": "n",
+          "emoji": "🌬️",
+          "ex": "A strong wind broke some windows.",
+          "exEs": "Un viento fuerte rompió algunas ventanas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:rainy-season",
+          "w": "rainy season",
+          "es": "temporada de lluvias",
+          "pos": "n",
+          "emoji": "☔",
+          "ex": "It rains every afternoon in the rainy season.",
+          "exEs": "Llueve todas las tardes en la temporada de lluvias.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:dry-season",
+          "w": "dry season",
+          "es": "temporada seca / verano",
+          "pos": "n",
+          "emoji": "🏜️",
+          "ex": "The rivers are low in the dry season.",
+          "exEs": "Los ríos están bajos en la temporada seca.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:weather-report",
+          "w": "weather report",
+          "es": "pronóstico del tiempo",
+          "pos": "n",
+          "emoji": "📺",
+          "ex": "The weather report says it will rain tomorrow.",
+          "exEs": "El pronóstico del tiempo dice que mañana va a llover.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:natural-disaster",
+          "w": "natural disaster",
+          "es": "desastre natural",
+          "pos": "n",
+          "emoji": "🌋",
+          "ex": "An earthquake is a terrible natural disaster.",
+          "exEs": "Un terremoto es un desastre natural terrible.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:warning",
+          "w": "warning",
+          "es": "advertencia / alerta",
+          "pos": "n",
+          "emoji": "⚠️",
+          "ex": "There is a storm warning for the Caribbean coast.",
+          "exEs": "Hay una alerta de tormenta para la costa Caribe.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:danger",
+          "w": "danger",
+          "es": "peligro",
+          "pos": "n",
+          "emoji": "☠️",
+          "ex": "People near the river are in danger.",
+          "exEs": "La gente cerca del río está en peligro.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:emergency",
+          "w": "emergency",
+          "es": "emergencia",
+          "pos": "n",
+          "emoji": "🚨",
+          "ex": "In an emergency, call 123.",
+          "exEs": "En caso de emergencia, llama al 123.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-40:mud",
+          "w": "mud",
+          "es": "barro / lodo",
+          "pos": "n",
+          "emoji": "🟤",
+          "ex": "After the rain, the path was full of mud.",
+          "exEs": "Después de la lluvia, el camino quedó lleno de barro.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a2-vb-41",
+      "order": 41,
+      "cefr": "A2",
+      "title": {
+        "en": "Clothes shopping and fashion",
+        "es": "Compra de ropa y moda"
+      },
+      "theme": "clothes-shopping-fashion",
+      "unit": {
+        "level": "A2",
+        "n": 3
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-41:fitting-room",
+          "w": "fitting room",
+          "es": "probador",
+          "pos": "n",
+          "emoji": "🚪",
+          "ex": "Can I try this shirt in the fitting room?",
+          "exEs": "¿Me puedo medir esta camisa en el probador?",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:shop-assistant",
+          "w": "shop assistant",
+          "es": "vendedor/a (de tienda)",
+          "pos": "n",
+          "emoji": "🧑‍💼",
+          "ex": "The shop assistant helped me find a jacket.",
+          "exEs": "El vendedor me ayudó a encontrar una chaqueta.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:department-store",
+          "w": "department store",
+          "es": "almacén por departamentos",
+          "pos": "n",
+          "emoji": "🏬",
+          "ex": "I bought these shoes in a department store.",
+          "exEs": "Compré estos zapatos en un almacén por departamentos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:shopping-centre",
+          "w": "shopping centre",
+          "es": "centro comercial",
+          "pos": "n",
+          "emoji": "🛍️",
+          "ex": "Let's meet at the shopping centre on Saturday.",
+          "exEs": "Encontrémonos en el centro comercial el sábado.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:window-shopping",
+          "w": "window shopping",
+          "es": "mirar vitrinas",
+          "pos": "n",
+          "emoji": "🪟",
+          "ex": "We didn't buy anything; we just went window shopping.",
+          "exEs": "No compramos nada; solo fuimos a mirar vitrinas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:on-sale",
+          "w": "on sale",
+          "es": "en promoción / rebajado",
+          "pos": "phr",
+          "emoji": "🏷️",
+          "ex": "These jeans are on sale this week.",
+          "exEs": "Estos jeans están en promoción esta semana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:half-price",
+          "w": "half price",
+          "es": "a mitad de precio",
+          "pos": "phr",
+          "emoji": "✂️",
+          "ex": "I got this dress at half price.",
+          "exEs": "Compré este vestido a mitad de precio.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:fashion",
+          "w": "fashion",
+          "es": "moda",
+          "pos": "n",
+          "emoji": "👗",
+          "ex": "My sister loves fashion and reads magazines about it.",
+          "exEs": "A mi hermana le encanta la moda y lee revistas sobre eso.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:style",
+          "w": "style",
+          "es": "estilo",
+          "pos": "n",
+          "emoji": "🕶️",
+          "ex": "I like your style. Where do you buy your clothes?",
+          "exEs": "Me gusta tu estilo. ¿Dónde compras la ropa?",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:look-good",
+          "w": "look good",
+          "es": "verse bien",
+          "pos": "phr",
+          "emoji": "😎",
+          "ex": "You look good in that jacket.",
+          "exEs": "Te ves bien con esa chaqueta.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:medium",
+          "w": "medium",
+          "es": "mediano/a (talla M)",
+          "pos": "adj",
+          "emoji": "👕",
+          "ex": "Do you have this T-shirt in medium?",
+          "exEs": "¿Tiene esta camiseta en talla mediana?",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:wool",
+          "w": "wool",
+          "es": "lana",
+          "pos": "n",
+          "emoji": "🧶",
+          "ex": "This sweater is made of wool.",
+          "exEs": "Este suéter es de lana.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:pocket",
+          "w": "pocket",
+          "es": "bolsillo",
+          "pos": "n",
+          "emoji": "👖",
+          "ex": "My phone is in my pocket.",
+          "exEs": "Mi celular está en mi bolsillo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:button",
+          "w": "button",
+          "es": "botón",
+          "pos": "n",
+          "emoji": "🔘",
+          "ex": "A button fell off my shirt.",
+          "exEs": "Se le cayó un botón a mi camisa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:jumper",
+          "w": "jumper",
+          "es": "suéter / saco",
+          "pos": "n",
+          "emoji": "🧥",
+          "ex": "Take a jumper. It's cold in Bogotá.",
+          "exEs": "Lleva un saco. Hace frío en Bogotá.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:trainers",
+          "w": "trainers",
+          "es": "tenis (zapatos deportivos)",
+          "pos": "n",
+          "emoji": "👟",
+          "ex": "I need new trainers for the gym.",
+          "exEs": "Necesito tenis nuevos para el gimnasio.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:belt",
+          "w": "belt",
+          "es": "correa / cinturón",
+          "pos": "n",
+          "emoji": "🪢",
+          "ex": "These trousers are too big. I need a belt.",
+          "exEs": "Estos pantalones me quedan grandes. Necesito una correa.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-41:pyjamas",
+          "w": "pyjamas",
+          "es": "pijama",
+          "pos": "n",
+          "emoji": "🛌",
+          "ex": "I put on my pyjamas and went to bed.",
+          "exEs": "Me puse la pijama y me acosté.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "a2-vb-42",
+      "order": 42,
+      "cefr": "A2",
+      "title": {
+        "en": "Animals and their habitats",
+        "es": "Los animales y sus hábitats"
+      },
+      "theme": "animals-habitats",
+      "unit": {
+        "level": "A2",
+        "n": 13
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a2-vb-42:jungle",
+          "w": "jungle",
+          "es": "selva",
+          "pos": "n",
+          "emoji": "🌴",
+          "ex": "Jaguars live in the jungle.",
+          "exEs": "Los jaguares viven en la selva.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:ocean",
+          "w": "ocean",
+          "es": "océano",
+          "pos": "n",
+          "emoji": "🌊",
+          "ex": "The Pacific Ocean is the biggest ocean in the world.",
+          "exEs": "El océano Pacífico es el más grande del mundo.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:farm",
+          "w": "farm",
+          "es": "finca / granja",
+          "pos": "n",
+          "emoji": "🚜",
+          "ex": "My uncle has cows and hens on his farm.",
+          "exEs": "Mi tío tiene vacas y gallinas en su finca.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:zoo",
+          "w": "zoo",
+          "es": "zoológico",
+          "pos": "n",
+          "emoji": "🦓",
+          "ex": "We saw a polar bear at the zoo.",
+          "exEs": "Vimos un oso polar en el zoológico.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:cave",
+          "w": "cave",
+          "es": "cueva",
+          "pos": "n",
+          "emoji": "🕳️",
+          "ex": "Bats sleep in caves during the day.",
+          "exEs": "Los murciélagos duermen en cuevas durante el día.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:nest",
+          "w": "nest",
+          "es": "nido",
+          "pos": "n",
+          "emoji": "🪺",
+          "ex": "There is a bird's nest in that tree.",
+          "exEs": "Hay un nido de pájaro en ese árbol.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:wild",
+          "w": "wild",
+          "es": "salvaje",
+          "pos": "adj",
+          "emoji": "🐺",
+          "ex": "Wolves are wild animals.",
+          "exEs": "Los lobos son animales salvajes.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:insect",
+          "w": "insect",
+          "es": "insecto",
+          "pos": "n",
+          "emoji": "🐜",
+          "ex": "An ant is a very small insect.",
+          "exEs": "La hormiga es un insecto muy pequeño.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:bird",
+          "w": "bird",
+          "es": "pájaro / ave",
+          "pos": "n",
+          "emoji": "🐦",
+          "ex": "Colombia has more kinds of bird than any other country.",
+          "exEs": "Colombia tiene más especies de aves que cualquier otro país.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:dolphin",
+          "w": "dolphin",
+          "es": "delfín",
+          "pos": "n",
+          "emoji": "🐬",
+          "ex": "Dolphins are animals that live in the sea.",
+          "exEs": "Los delfines son animales que viven en el mar.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:parrot",
+          "w": "parrot",
+          "es": "loro",
+          "pos": "n",
+          "emoji": "🦜",
+          "ex": "My grandma has a parrot that can say \"hola\".",
+          "exEs": "Mi abuelita tiene un loro que sabe decir \"hola\".",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:polar-bear",
+          "w": "polar bear",
+          "es": "oso polar",
+          "pos": "n",
+          "emoji": "🐻‍❄️",
+          "ex": "The polar bear lives in very cold places.",
+          "exEs": "El oso polar vive en lugares muy fríos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:wolf",
+          "w": "wolf",
+          "es": "lobo",
+          "pos": "n",
+          "emoji": "🐺",
+          "ex": "The wolf is an animal that lives in forests.",
+          "exEs": "El lobo es un animal que vive en los bosques.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:eagle",
+          "w": "eagle",
+          "es": "águila",
+          "pos": "n",
+          "emoji": "🦅",
+          "ex": "The eagle flew high over the mountains.",
+          "exEs": "El águila voló alto sobre las montañas.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:crocodile",
+          "w": "crocodile",
+          "es": "cocodrilo",
+          "pos": "n",
+          "emoji": "🐊",
+          "ex": "Crocodiles live in rivers and swamps.",
+          "exEs": "Los cocodrilos viven en ríos y pantanos.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:kangaroo",
+          "w": "kangaroo",
+          "es": "canguro",
+          "pos": "n",
+          "emoji": "🦘",
+          "ex": "The kangaroo is an animal that comes from Australia.",
+          "exEs": "El canguro es un animal que viene de Australia.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:wing",
+          "w": "wing",
+          "es": "ala",
+          "pos": "n",
+          "emoji": "🪽",
+          "ex": "The bird hurt its wing.",
+          "exEs": "El pájaro se lastimó el ala.",
+          "level": "A2"
+        },
+        {
+          "id": "a2-vb-42:fur",
+          "w": "fur",
+          "es": "pelaje",
+          "pos": "n",
+          "emoji": "🦊",
+          "ex": "Polar bears have thick white fur.",
+          "exEs": "Los osos polares tienen un pelaje blanco y grueso.",
+          "level": "A2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
     }
   ]
 }

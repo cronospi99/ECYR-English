@@ -65,7 +65,7 @@ export interface WidgetDef {
 const def = (d: Omit<WidgetDef, 'Component'> & { Component: ComponentType<WidgetProps<never>> }) => d;
 
 export const WIDGETS: WidgetDef[] = [
-  def({ kind: 'timer', label: 'Timer', icon: TimerIcon, color: '#3b82f6', w: 400, h: 360, minW: 260, minH: 240, main: true, Component: Timer as never }),
+  def({ kind: 'timer', label: 'Timer', icon: TimerIcon, color: '#3b82f6', w: 420, h: 420, minW: 280, minH: 280, main: true, settings: true, Component: Timer as never }),
   def({ kind: 'random', label: 'Wheel', icon: Shuffle, color: '#ec4899', w: 420, h: 460, minW: 260, minH: 280, main: true, settings: true, Component: Random as never }),
   def({ kind: 'groups', label: 'Groups', icon: UsersRound, color: '#22c55e', w: 560, h: 440, minW: 320, minH: 260, main: true, settings: true, Component: Groups as never }),
   def({ kind: 'clock', label: 'Clock', icon: Clock, color: '#6366f1', w: 320, h: 340, minW: 200, minH: 160, main: true, settings: true, Component: Clock_ as never }),

@@ -162,5 +162,13 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
   }
 }
 
+// --- the card's faded answers must not pick up the full-screen overlay style (bug: a "must" button covered the card)
+{
+  const css = fs.readFileSync(path.join(ROOT, 'src/features/borderhop/borderhop.css'), 'utf8');
+  const card = fs.readFileSync(path.join(ROOT, 'src/features/borderhop/CountryCard.tsx'), 'utf8');
+  ok(!/\.bx-ov \.dim\b/.test(css) && /\.bx-ov > \.dim\b/.test(css), 'overlay dim only styles the direct child');
+  ok(!/&& 'dim'\)/.test(card), 'answer buttons do not use the overlay class name');
+}
+
 console.log(`border-hop: ${pass} ok, ${fail} fail`);
 if (fail) process.exit(1);

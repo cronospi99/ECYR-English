@@ -4431,6 +4431,850 @@
         "quiz"
       ],
       "size": 19
+    },
+    {
+      "id": "b2-vb-64",
+      "order": 64,
+      "cefr": "B2",
+      "title": {
+        "en": "Travel and adventure",
+        "es": "Viajes y aventura"
+      },
+      "theme": "travel-adventure",
+      "unit": {
+        "level": "B2",
+        "n": 12
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-64:expedition",
+          "w": "expedition",
+          "es": "expedición",
+          "pos": "n",
+          "emoji": "🧭",
+          "ex": "They joined an expedition to the Sierra Nevada de Santa Marta.",
+          "exEs": "Se unieron a una expedición a la Sierra Nevada de Santa Marta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:trek",
+          "w": "trek",
+          "es": "caminata larga (travesía)",
+          "pos": "n",
+          "emoji": "🥾",
+          "ex": "The trek to Ciudad Perdida takes four days.",
+          "exEs": "La caminata a Ciudad Perdida dura cuatro días.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:voyage",
+          "w": "voyage",
+          "es": "travesía (viaje por mar)",
+          "pos": "n",
+          "emoji": "🚢",
+          "ex": "The voyage across the Atlantic took three weeks.",
+          "exEs": "La travesía por el Atlántico duró tres semanas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:layover",
+          "w": "layover",
+          "es": "escala",
+          "pos": "n",
+          "emoji": "⏳",
+          "ex": "We had a six-hour layover in Panama City.",
+          "exEs": "Tuvimos una escala de seis horas en Ciudad de Panamá.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:travel insurance",
+          "w": "travel insurance",
+          "es": "seguro de viaje",
+          "pos": "n",
+          "emoji": "🛡️",
+          "ex": "Always buy travel insurance before a long trip.",
+          "exEs": "Siempre compra un seguro de viaje antes de un viaje largo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:scuba diving",
+          "w": "scuba diving",
+          "es": "buceo (con tanque)",
+          "pos": "n",
+          "emoji": "🤿",
+          "ex": "San Andrés is a great place for scuba diving.",
+          "exEs": "San Andrés es un gran lugar para bucear.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:paragliding",
+          "w": "paragliding",
+          "es": "parapente",
+          "pos": "n",
+          "emoji": "🪂",
+          "ex": "We went paragliding over the Chicamocha Canyon.",
+          "exEs": "Hicimos parapente sobre el Cañón del Chicamocha.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:rafting",
+          "w": "rafting",
+          "es": "rafting (descenso en balsa por río)",
+          "pos": "n",
+          "emoji": "🛶",
+          "ex": "San Gil is famous for white-water rafting.",
+          "exEs": "San Gil es famoso por el rafting en aguas rápidas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:budget airline",
+          "w": "budget airline",
+          "es": "aerolínea de bajo costo",
+          "pos": "n",
+          "emoji": "✈️",
+          "ex": "We flew to Cartagena with a budget airline.",
+          "exEs": "Volamos a Cartagena con una aerolínea de bajo costo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:peak season",
+          "w": "peak season",
+          "es": "temporada alta",
+          "pos": "n",
+          "emoji": "📈",
+          "ex": "Hotels on the coast are expensive during peak season.",
+          "exEs": "Los hoteles de la costa son caros en temporada alta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:self-catering",
+          "w": "self-catering",
+          "es": "con cocina (sin servicio de comidas)",
+          "pos": "adj",
+          "emoji": "🍳",
+          "ex": "We rented a self-catering apartment near the beach.",
+          "exEs": "Alquilamos un apartamento con cocina cerca de la playa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:departure lounge",
+          "w": "departure lounge",
+          "es": "sala de embarque",
+          "pos": "n",
+          "emoji": "🛋️",
+          "ex": "We waited in the departure lounge for two hours.",
+          "exEs": "Esperamos en la sala de embarque durante dos horas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:excess baggage",
+          "w": "excess baggage",
+          "es": "exceso de equipaje",
+          "pos": "n",
+          "emoji": "🧳",
+          "ex": "I had to pay for excess baggage at the airport.",
+          "exEs": "Tuve que pagar exceso de equipaje en el aeropuerto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:getaway",
+          "w": "getaway",
+          "es": "escapada",
+          "pos": "n",
+          "emoji": "🏝️",
+          "ex": "Villa de Leyva is perfect for a weekend getaway.",
+          "exEs": "Villa de Leyva es perfecta para una escapada de fin de semana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:detour",
+          "w": "detour",
+          "es": "desvío",
+          "pos": "n",
+          "emoji": "↪️",
+          "ex": "We took a detour because the road was closed.",
+          "exEs": "Tomamos un desvío porque la carretera estaba cerrada.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:safari",
+          "w": "safari",
+          "es": "safari",
+          "pos": "n",
+          "emoji": "🦒",
+          "ex": "They saw lions and elephants on a safari in Kenya.",
+          "exEs": "Vieron leones y elefantes en un safari en Kenia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:currency exchange",
+          "w": "currency exchange",
+          "es": "casa de cambio (cambio de divisas)",
+          "pos": "n",
+          "emoji": "💱",
+          "ex": "There is a currency exchange office next to the hotel.",
+          "exEs": "Hay una casa de cambio al lado del hotel.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-64:mountaineering",
+          "w": "mountaineering",
+          "es": "montañismo",
+          "pos": "n",
+          "emoji": "🏔️",
+          "ex": "Mountaineering requires good training and the right equipment.",
+          "exEs": "El montañismo requiere buen entrenamiento y el equipo adecuado.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "b2-vb-65",
+      "order": 65,
+      "cefr": "B2",
+      "title": {
+        "en": "Arts and culture",
+        "es": "Arte y cultura"
+      },
+      "theme": "arts-culture",
+      "unit": {
+        "level": "B2",
+        "n": 3
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-65:exhibit",
+          "w": "exhibit",
+          "es": "pieza de exhibición (obra expuesta)",
+          "pos": "n",
+          "emoji": "🖼️",
+          "ex": "The most popular exhibit is a gold mask from the Muisca culture.",
+          "exEs": "La pieza más popular es una máscara de oro de la cultura muisca.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:premiere",
+          "w": "premiere",
+          "es": "estreno",
+          "pos": "n",
+          "emoji": "🎬",
+          "ex": "The film’s premiere took place in Bogotá.",
+          "exEs": "El estreno de la película se realizó en Bogotá.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:critic",
+          "w": "critic",
+          "es": "crítico/a",
+          "pos": "n",
+          "emoji": "📝",
+          "ex": "The critics loved her new play.",
+          "exEs": "A los críticos les encantó su nueva obra.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:novelist",
+          "w": "novelist",
+          "es": "novelista",
+          "pos": "n",
+          "emoji": "📚",
+          "ex": "Gabriel García Márquez is Colombia’s most famous novelist.",
+          "exEs": "Gabriel García Márquez es el novelista más famoso de Colombia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:pottery",
+          "w": "pottery",
+          "es": "cerámica (alfarería)",
+          "pos": "n",
+          "emoji": "🏺",
+          "ex": "Ráquira is known for its colourful pottery.",
+          "exEs": "Ráquira es conocida por su cerámica colorida.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:abstract",
+          "w": "abstract",
+          "es": "abstracto/a",
+          "pos": "adj",
+          "emoji": "🌀",
+          "ex": "I don’t always understand abstract art.",
+          "exEs": "No siempre entiendo el arte abstracto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:script",
+          "w": "script",
+          "es": "guion",
+          "pos": "n",
+          "emoji": "📜",
+          "ex": "The actors received the script a month before filming.",
+          "exEs": "Los actores recibieron el guion un mes antes del rodaje.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:still life",
+          "w": "still life",
+          "es": "naturaleza muerta (bodegón)",
+          "pos": "n",
+          "emoji": "🍎",
+          "ex": "She painted a still life of fruit and flowers.",
+          "exEs": "Pintó una naturaleza muerta de frutas y flores.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:self-portrait",
+          "w": "self-portrait",
+          "es": "autorretrato",
+          "pos": "n",
+          "emoji": "🧑‍🎨",
+          "ex": "Frida Kahlo painted many self-portraits.",
+          "exEs": "Frida Kahlo pintó muchos autorretratos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:watercolour",
+          "w": "watercolour",
+          "es": "acuarela",
+          "pos": "n",
+          "emoji": "🎨",
+          "ex": "The artist paints watercolours of the coffee region.",
+          "exEs": "El artista pinta acuarelas de la zona cafetera.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:sculptor",
+          "w": "sculptor",
+          "es": "escultor/a",
+          "pos": "n",
+          "emoji": "🗿",
+          "ex": "Fernando Botero was also a famous sculptor.",
+          "exEs": "Fernando Botero también fue un escultor famoso.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:conductor",
+          "w": "conductor",
+          "es": "director/a de orquesta",
+          "pos": "n",
+          "emoji": "🎼",
+          "ex": "The conductor raised the baton and the concert began.",
+          "exEs": "El director levantó la batuta y comenzó el concierto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:stage fright",
+          "w": "stage fright",
+          "es": "miedo escénico",
+          "pos": "n",
+          "emoji": "😰",
+          "ex": "Some actors still get stage fright before every show.",
+          "exEs": "Algunos actores todavía sienten miedo escénico antes de cada función.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:interpretation",
+          "w": "interpretation",
+          "es": "interpretación",
+          "pos": "n",
+          "emoji": "💭",
+          "ex": "Each actor brings a different interpretation to the role.",
+          "exEs": "Cada actor aporta una interpretación diferente al papel.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:folklore",
+          "w": "folklore",
+          "es": "folclor",
+          "pos": "n",
+          "emoji": "💃",
+          "ex": "The Barranquilla Carnival celebrates Colombian folklore.",
+          "exEs": "El Carnaval de Barranquilla celebra el folclor colombiano.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:mosaic",
+          "w": "mosaic",
+          "es": "mosaico",
+          "pos": "n",
+          "emoji": "🧩",
+          "ex": "The church floor is covered with a beautiful mosaic.",
+          "exEs": "El piso de la iglesia está cubierto con un hermoso mosaico.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:genre",
+          "w": "genre",
+          "es": "género",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "Vallenato is a popular music genre from the Caribbean coast.",
+          "exEs": "El vallenato es un género musical popular de la costa Caribe.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-65:craft",
+          "w": "craft",
+          "es": "artesanía (oficio artesanal)",
+          "pos": "n",
+          "emoji": "🧶",
+          "ex": "Weaving hats is a traditional craft in Sandoná.",
+          "exEs": "Tejer sombreros es un oficio artesanal tradicional en Sandoná.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
+    },
+    {
+      "id": "b2-vb-66",
+      "order": 66,
+      "cefr": "B2",
+      "title": {
+        "en": "Collocations with make, do, take and have",
+        "es": "Colocaciones con make, do, take y have"
+      },
+      "theme": "collocations-make-do-take-have",
+      "unit": {
+        "level": "B2",
+        "n": 5
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-66:make an effort",
+          "w": "make an effort",
+          "es": "esforzarse",
+          "pos": "phr",
+          "emoji": "💪",
+          "ex": "You need to make an effort to speak English every day.",
+          "exEs": "Necesitas esforzarte para hablar inglés todos los días.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:make a fuss",
+          "w": "make a fuss",
+          "es": "armar un escándalo (hacer drama)",
+          "pos": "phr",
+          "emoji": "😤",
+          "ex": "Please don’t make a fuss about such a small problem.",
+          "exEs": "Por favor, no armes un escándalo por un problema tan pequeño.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:make ends meet",
+          "w": "make ends meet",
+          "es": "llegar a fin de mes",
+          "pos": "phr",
+          "emoji": "💸",
+          "ex": "Many families work two jobs to make ends meet.",
+          "exEs": "Muchas familias tienen dos trabajos para llegar a fin de mes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:make up … mind",
+          "w": "make up … mind",
+          "es": "decidirse",
+          "pos": "phr",
+          "emoji": "🤔",
+          "ex": "I can’t make up my mind about which university to choose.",
+          "exEs": "No logro decidirme sobre qué universidad elegir.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:make the most of",
+          "w": "make the most of",
+          "es": "aprovechar al máximo",
+          "pos": "phr",
+          "emoji": "⭐",
+          "ex": "Let’s make the most of the sunny weather.",
+          "exEs": "Aprovechemos al máximo el clima soleado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:make a living",
+          "w": "make a living",
+          "es": "ganarse la vida",
+          "pos": "phr",
+          "emoji": "💼",
+          "ex": "Many artists make a living by selling their work online.",
+          "exEs": "Muchos artistas se ganan la vida vendiendo su obra en internet.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:do … a favour",
+          "w": "do … a favour",
+          "es": "hacerle un favor a alguien",
+          "pos": "phr",
+          "emoji": "🙏",
+          "ex": "Could you do me a favour and water my plants?",
+          "exEs": "¿Me harías el favor de regar mis plantas?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:do the trick",
+          "w": "do the trick",
+          "es": "funcionar (resolver el problema)",
+          "pos": "phr",
+          "emoji": "✅",
+          "ex": "A cup of hot tea should do the trick.",
+          "exEs": "Una taza de té caliente debería funcionar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:do damage",
+          "w": "do damage",
+          "es": "causar daño",
+          "pos": "phr",
+          "emoji": "💥",
+          "ex": "Too much sun can do damage to your skin.",
+          "exEs": "Demasiado sol puede causarle daño a la piel.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:do more harm than good",
+          "w": "do more harm than good",
+          "es": "hacer más daño que bien",
+          "pos": "phr",
+          "emoji": "⚠️",
+          "ex": "Very strict diets often do more harm than good.",
+          "exEs": "Las dietas muy estrictas a menudo hacen más daño que bien.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:take … for granted",
+          "w": "take … for granted",
+          "es": "dar por sentado",
+          "pos": "phr",
+          "emoji": "🙄",
+          "ex": "We often take our health for granted.",
+          "exEs": "A menudo damos por sentada nuestra salud.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:take advantage of",
+          "w": "take advantage of",
+          "es": "aprovechar",
+          "pos": "phr",
+          "emoji": "🎯",
+          "ex": "Take advantage of the discounts before they end.",
+          "exEs": "Aprovecha los descuentos antes de que terminen.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:take into account",
+          "w": "take into account",
+          "es": "tener en cuenta",
+          "pos": "phr",
+          "emoji": "🧮",
+          "ex": "We have to take the cost into account.",
+          "exEs": "Tenemos que tener en cuenta el costo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:take a risk",
+          "w": "take a risk",
+          "es": "arriesgarse (correr un riesgo)",
+          "pos": "phr",
+          "emoji": "🎲",
+          "ex": "Sometimes you have to take a risk to succeed.",
+          "exEs": "A veces tienes que arriesgarte para tener éxito.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:take turns",
+          "w": "take turns",
+          "es": "turnarse",
+          "pos": "phr",
+          "emoji": "🔄",
+          "ex": "The children take turns on the swing.",
+          "exEs": "Los niños se turnan en el columpio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:have a go",
+          "w": "have a go",
+          "es": "intentarlo (probar)",
+          "pos": "phr",
+          "emoji": "🎳",
+          "ex": "I’ve never surfed, but I’d love to have a go.",
+          "exEs": "Nunca he surfeado, pero me encantaría intentarlo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:have a word",
+          "w": "have a word",
+          "es": "hablar un momento (con alguien)",
+          "pos": "phr",
+          "emoji": "🗣️",
+          "ex": "Can I have a word with you after class?",
+          "exEs": "¿Puedo hablar un momento contigo después de clase?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:have second thoughts",
+          "w": "have second thoughts",
+          "es": "tener dudas (pensarlo dos veces)",
+          "pos": "phr",
+          "emoji": "🤨",
+          "ex": "I’m having second thoughts about moving to Medellín.",
+          "exEs": "Estoy teniendo dudas sobre mudarme a Medellín.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:have a point",
+          "w": "have a point",
+          "es": "tener razón (en algo)",
+          "pos": "phr",
+          "emoji": "☝️",
+          "ex": "You have a point: the bus is cheaper than a taxi.",
+          "exEs": "Tienes razón: el bus es más barato que un taxi.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-66:have a laugh",
+          "w": "have a laugh",
+          "es": "reírse un rato (pasarla bien)",
+          "pos": "phr",
+          "emoji": "😂",
+          "ex": "We always have a laugh when we get together.",
+          "exEs": "Siempre nos reímos mucho cuando nos reunimos.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 20
+    },
+    {
+      "id": "b2-vb-67",
+      "order": 67,
+      "cefr": "B2",
+      "title": {
+        "en": "Everyday idioms",
+        "es": "Modismos cotidianos"
+      },
+      "theme": "everyday-idioms",
+      "unit": {
+        "level": "B2",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-67:piece of cake",
+          "w": "piece of cake",
+          "es": "pan comido",
+          "pos": "phr",
+          "emoji": "🍰",
+          "ex": "The exam was a piece of cake.",
+          "exEs": "El examen fue pan comido.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:once in a blue moon",
+          "w": "once in a blue moon",
+          "es": "muy de vez en cuando",
+          "pos": "phr",
+          "emoji": "🌕",
+          "ex": "I only eat fast food once in a blue moon.",
+          "exEs": "Solo como comida rápida muy de vez en cuando.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:hit the books",
+          "w": "hit the books",
+          "es": "ponerse a estudiar",
+          "pos": "phr",
+          "emoji": "📖",
+          "ex": "I have to hit the books tonight; the test is tomorrow.",
+          "exEs": "Tengo que ponerme a estudiar esta noche; el examen es mañana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:cost an arm and a leg",
+          "w": "cost an arm and a leg",
+          "es": "costar un ojo de la cara",
+          "pos": "phr",
+          "emoji": "💰",
+          "ex": "That new phone costs an arm and a leg.",
+          "exEs": "Ese celular nuevo cuesta un ojo de la cara.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:call it a day",
+          "w": "call it a day",
+          "es": "dejarlo por hoy (dar por terminado)",
+          "pos": "phr",
+          "emoji": "🏁",
+          "ex": "It’s late, so let’s call it a day.",
+          "exEs": "Es tarde, así que dejémoslo por hoy.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:blessing in disguise",
+          "w": "blessing in disguise",
+          "es": "no hay mal que por bien no venga (una bendición disfrazada)",
+          "pos": "phr",
+          "emoji": "🎁",
+          "ex": "Losing that job was a blessing in disguise.",
+          "exEs": "Perder ese trabajo fue una bendición disfrazada.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:on the fence",
+          "w": "on the fence",
+          "es": "indeciso/a",
+          "pos": "phr",
+          "emoji": "🤷",
+          "ex": "I’m still on the fence about buying a motorbike.",
+          "exEs": "Todavía estoy indeciso sobre comprar una moto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:spill the beans",
+          "w": "spill the beans",
+          "es": "soltar la sopa (revelar un secreto)",
+          "pos": "phr",
+          "emoji": "🫘",
+          "ex": "Come on, spill the beans! What happened at the party?",
+          "exEs": "¡Vamos, suelta la sopa! ¿Qué pasó en la fiesta?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:in hot water",
+          "w": "in hot water",
+          "es": "en problemas",
+          "pos": "phr",
+          "emoji": "🔥",
+          "ex": "Andrés is in hot water for missing the meeting.",
+          "exEs": "Andrés está en problemas por faltar a la reunión.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:pull … leg",
+          "w": "pull … leg",
+          "es": "tomarle el pelo a alguien",
+          "pos": "phr",
+          "emoji": "😜",
+          "ex": "Don’t worry, I’m just pulling your leg.",
+          "exEs": "Tranquilo, solo te estoy tomando el pelo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:keep an eye on",
+          "w": "keep an eye on",
+          "es": "estar pendiente de (vigilar)",
+          "pos": "phr",
+          "emoji": "👀",
+          "ex": "Can you keep an eye on my bag for a minute?",
+          "exEs": "¿Puedes estar pendiente de mi maleta un minuto?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:let the cat out of the bag",
+          "w": "let the cat out of the bag",
+          "es": "irse de la lengua (revelar un secreto)",
+          "pos": "phr",
+          "emoji": "🐈",
+          "ex": "Laura let the cat out of the bag about the surprise party.",
+          "exEs": "Laura se fue de la lengua sobre la fiesta sorpresa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:bite off more than you can chew",
+          "w": "bite off more than you can chew",
+          "es": "abarcar más de lo que se puede",
+          "pos": "phr",
+          "emoji": "🍔",
+          "ex": "Don’t bite off more than you can chew with so many courses.",
+          "exEs": "No abarques más de lo que puedes con tantos cursos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:see eye to eye",
+          "w": "see eye to eye",
+          "es": "estar de acuerdo",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "My brother and I don’t always see eye to eye.",
+          "exEs": "Mi hermano y yo no siempre estamos de acuerdo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:by the skin of … teeth",
+          "w": "by the skin of … teeth",
+          "es": "por un pelo",
+          "pos": "phr",
+          "emoji": "😬",
+          "ex": "We caught the bus by the skin of our teeth.",
+          "exEs": "Alcanzamos el bus por un pelo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:the ball is in your court",
+          "w": "the ball is in your court",
+          "es": "la pelota está en tu cancha (te toca decidir)",
+          "pos": "phr",
+          "emoji": "🎾",
+          "ex": "I’ve made my offer; now the ball is in your court.",
+          "exEs": "Ya hice mi oferta; ahora la pelota está en tu cancha.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:over the moon",
+          "w": "over the moon",
+          "es": "feliz de la vida",
+          "pos": "phr",
+          "emoji": "🥳",
+          "ex": "Camila was over the moon when she passed the exam.",
+          "exEs": "Camila estaba feliz de la vida cuando aprobó el examen.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-67:get the hang of",
+          "w": "get the hang of",
+          "es": "agarrarle el truco a",
+          "pos": "phr",
+          "emoji": "👍",
+          "ex": "Riding a motorbike is hard at first, but you’ll get the hang of it.",
+          "exEs": "Manejar moto es difícil al principio, pero le agarrarás el truco.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 18
     }
   ]
 }

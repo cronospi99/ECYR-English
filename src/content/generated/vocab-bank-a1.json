@@ -3336,6 +3336,780 @@
         "quiz"
       ],
       "size": 13
+    },
+    {
+      "id": "a1-vb-35",
+      "order": 35,
+      "cefr": "A1",
+      "title": {
+        "en": "Family and people",
+        "es": "Familia y personas"
+      },
+      "theme": "family-people",
+      "unit": {
+        "level": "A1",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a1-vb-35:boy",
+          "w": "boy",
+          "es": "niño / muchacho",
+          "pos": "n",
+          "emoji": "👦",
+          "ex": "The boy in the photo is my brother.",
+          "exEs": "El niño de la foto es mi hermano.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:girl",
+          "w": "girl",
+          "es": "niña / muchacha",
+          "pos": "n",
+          "emoji": "👧",
+          "ex": "That girl is in my English class.",
+          "exEs": "Esa niña está en mi clase de inglés.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:man",
+          "w": "man",
+          "es": "hombre",
+          "pos": "n",
+          "emoji": "👨",
+          "ex": "The man at the door is our teacher.",
+          "exEs": "El hombre de la puerta es nuestro profesor.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:woman",
+          "w": "woman",
+          "es": "mujer",
+          "pos": "n",
+          "emoji": "👩",
+          "ex": "The woman next to Laura is her aunt.",
+          "exEs": "La mujer al lado de Laura es su tía.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:person",
+          "w": "person",
+          "es": "persona",
+          "pos": "n",
+          "emoji": "🧍",
+          "ex": "My dad is a very happy person.",
+          "exEs": "Mi papá es una persona muy feliz.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:people",
+          "w": "people",
+          "es": "gente / personas",
+          "pos": "n",
+          "emoji": "👥",
+          "ex": "There are five people in my family.",
+          "exEs": "Hay cinco personas en mi familia.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:mum",
+          "w": "mum",
+          "es": "mamá",
+          "pos": "n",
+          "emoji": "👩‍👧",
+          "ex": "My mum works in a bank in Bogotá.",
+          "exEs": "Mi mamá trabaja en un banco en Bogotá.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:dad",
+          "w": "dad",
+          "es": "papá",
+          "pos": "n",
+          "emoji": "👨‍👦",
+          "ex": "My dad cooks dinner every Sunday.",
+          "exEs": "Mi papá cocina la cena todos los domingos.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:grandma",
+          "w": "grandma",
+          "es": "abuelita",
+          "pos": "n",
+          "emoji": "👵",
+          "ex": "My grandma lives in Cali.",
+          "exEs": "Mi abuelita vive en Cali.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:grandpa",
+          "w": "grandpa",
+          "es": "abuelito",
+          "pos": "n",
+          "emoji": "👴",
+          "ex": "My grandpa is 80 years old.",
+          "exEs": "Mi abuelito tiene 80 años.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:grandson",
+          "w": "grandson",
+          "es": "nieto",
+          "pos": "n",
+          "emoji": "👦",
+          "ex": "Andrés is Mrs Gómez's grandson.",
+          "exEs": "Andrés es el nieto de la señora Gómez.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:granddaughter",
+          "w": "granddaughter",
+          "es": "nieta",
+          "pos": "n",
+          "emoji": "👧",
+          "ex": "Her granddaughter is three years old.",
+          "exEs": "Su nieta tiene tres años.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:boyfriend",
+          "w": "boyfriend",
+          "es": "novio",
+          "pos": "n",
+          "emoji": "💑",
+          "ex": "Ana's boyfriend is from Medellín.",
+          "exEs": "El novio de Ana es de Medellín.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:girlfriend",
+          "w": "girlfriend",
+          "es": "novia",
+          "pos": "n",
+          "emoji": "💏",
+          "ex": "His girlfriend is a nurse.",
+          "exEs": "Su novia es enfermera.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:best-friend",
+          "w": "best friend",
+          "es": "mejor amigo/a",
+          "pos": "n",
+          "emoji": "🤝",
+          "ex": "Carlos is my best friend.",
+          "exEs": "Carlos es mi mejor amigo.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:first-name",
+          "w": "first name",
+          "es": "nombre (de pila)",
+          "pos": "n",
+          "emoji": "🪪",
+          "ex": "My first name is Laura.",
+          "exEs": "Mi nombre es Laura.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-35:surname",
+          "w": "surname",
+          "es": "apellido",
+          "pos": "n",
+          "emoji": "📛",
+          "ex": "What is your surname?",
+          "exEs": "¿Cuál es tu apellido?",
+          "level": "A1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "a1-vb-36",
+      "order": 36,
+      "cefr": "A1",
+      "title": {
+        "en": "Rooms and parts of the house",
+        "es": "Habitaciones y partes de la casa"
+      },
+      "theme": "rooms-house",
+      "unit": {
+        "level": "A1",
+        "n": 8
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a1-vb-36:room",
+          "w": "room",
+          "es": "habitación / cuarto",
+          "pos": "n",
+          "emoji": "🚪",
+          "ex": "There are four rooms in my house.",
+          "exEs": "Hay cuatro habitaciones en mi casa.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:bedroom",
+          "w": "bedroom",
+          "es": "dormitorio / alcoba",
+          "pos": "n",
+          "emoji": "🛏️",
+          "ex": "My bedroom is small but nice.",
+          "exEs": "Mi alcoba es pequeña pero bonita.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:kitchen",
+          "w": "kitchen",
+          "es": "cocina",
+          "pos": "n",
+          "emoji": "🍳",
+          "ex": "Mum is in the kitchen.",
+          "exEs": "Mamá está en la cocina.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:living-room",
+          "w": "living room",
+          "es": "sala",
+          "pos": "n",
+          "emoji": "🛋️",
+          "ex": "We watch TV in the living room.",
+          "exEs": "Vemos televisión en la sala.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:dining-room",
+          "w": "dining room",
+          "es": "comedor",
+          "pos": "n",
+          "emoji": "🍽️",
+          "ex": "We eat in the dining room on Sundays.",
+          "exEs": "Comemos en el comedor los domingos.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:hall",
+          "w": "hall",
+          "es": "entrada / pasillo",
+          "pos": "n",
+          "emoji": "🧥",
+          "ex": "Put your shoes in the hall, please.",
+          "exEs": "Pon tus zapatos en la entrada, por favor.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:garden",
+          "w": "garden",
+          "es": "jardín",
+          "pos": "n",
+          "emoji": "🌷",
+          "ex": "There are flowers in the garden.",
+          "exEs": "Hay flores en el jardín.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:yard",
+          "w": "yard",
+          "es": "patio",
+          "pos": "n",
+          "emoji": "🏡",
+          "ex": "The dogs play in the yard.",
+          "exEs": "Los perros juegan en el patio.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:wall",
+          "w": "wall",
+          "es": "pared",
+          "pos": "n",
+          "emoji": "🧱",
+          "ex": "There is a clock on the wall.",
+          "exEs": "Hay un reloj en la pared.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:roof",
+          "w": "roof",
+          "es": "techo (exterior)",
+          "pos": "n",
+          "emoji": "🏠",
+          "ex": "The cat is on the roof.",
+          "exEs": "El gato está en el techo.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:bath",
+          "w": "bath",
+          "es": "tina / bañera",
+          "pos": "n",
+          "emoji": "🛁",
+          "ex": "The baby is in the bath.",
+          "exEs": "El bebé está en la tina.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:front-door",
+          "w": "front door",
+          "es": "puerta principal",
+          "pos": "n",
+          "emoji": "🚪",
+          "ex": "The front door is blue.",
+          "exEs": "La puerta principal es azul.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:back-door",
+          "w": "back door",
+          "es": "puerta de atrás",
+          "pos": "n",
+          "emoji": "🚪",
+          "ex": "The back door opens to the garden.",
+          "exEs": "La puerta de atrás da al jardín.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:first-floor",
+          "w": "first floor",
+          "es": "primer piso (en EE. UU.) / segundo piso (en Reino Unido)",
+          "pos": "n",
+          "emoji": "🏢",
+          "ex": "My bedroom is on the first floor.",
+          "exEs": "Mi alcoba está en el primer piso.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:apartment",
+          "w": "apartment",
+          "es": "apartamento",
+          "pos": "n",
+          "emoji": "🏬",
+          "ex": "We live in an apartment in Ibagué.",
+          "exEs": "Vivimos en un apartamento en Ibagué.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-36:elevator",
+          "w": "elevator",
+          "es": "ascensor",
+          "pos": "n",
+          "emoji": "🛗",
+          "ex": "Take the elevator to the fifth floor.",
+          "exEs": "Toma el ascensor al quinto piso.",
+          "level": "A1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 16
+    },
+    {
+      "id": "a1-vb-37",
+      "order": 37,
+      "cefr": "A1",
+      "title": {
+        "en": "Telling the time and parts of the day",
+        "es": "La hora y las partes del día"
+      },
+      "theme": "telling-time",
+      "unit": {
+        "level": "A1",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a1-vb-37:what-time-is-it",
+          "w": "What time is it?",
+          "es": "¿Qué hora es?",
+          "pos": "phr",
+          "emoji": "⌚",
+          "ex": "Excuse me, what time is it?",
+          "exEs": "Disculpe, ¿qué hora es?",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:oclock",
+          "w": "o'clock",
+          "es": "en punto",
+          "pos": "phr",
+          "emoji": "🕗",
+          "ex": "I get up at seven o'clock.",
+          "exEs": "Me levanto a las siete en punto.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:half-past",
+          "w": "half past",
+          "es": "y media",
+          "pos": "phr",
+          "emoji": "🕢",
+          "ex": "The class starts at half past two.",
+          "exEs": "La clase empieza a las dos y media.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:quarter-past",
+          "w": "quarter past",
+          "es": "y cuarto",
+          "pos": "phr",
+          "emoji": "🕒",
+          "ex": "It's quarter past three.",
+          "exEs": "Son las tres y cuarto.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:quarter-to",
+          "w": "quarter to",
+          "es": "un cuarto para",
+          "pos": "phr",
+          "emoji": "🕘",
+          "ex": "The bus leaves at quarter to nine.",
+          "exEs": "El bus sale a un cuarto para las nueve.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:hour",
+          "w": "hour",
+          "es": "hora",
+          "pos": "n",
+          "emoji": "⏳",
+          "ex": "I study English for one hour every day.",
+          "exEs": "Estudio inglés una hora todos los días.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:a-m",
+          "w": "a.m.",
+          "es": "de la mañana (a. m.)",
+          "pos": "adv",
+          "emoji": "🌄",
+          "ex": "I start work at 8 a.m.",
+          "exEs": "Empiezo a trabajar a las 8 a. m.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:p-m",
+          "w": "p.m.",
+          "es": "de la tarde / noche (p. m.)",
+          "pos": "adv",
+          "emoji": "🌆",
+          "ex": "The shop closes at 9 p.m.",
+          "exEs": "La tienda cierra a las 9 p. m.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:morning",
+          "w": "morning",
+          "es": "mañana",
+          "pos": "n",
+          "emoji": "🌅",
+          "ex": "I have a shower in the morning.",
+          "exEs": "Me ducho en la mañana.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:afternoon",
+          "w": "afternoon",
+          "es": "tarde",
+          "pos": "n",
+          "emoji": "🌤️",
+          "ex": "We play football in the afternoon.",
+          "exEs": "Jugamos fútbol en la tarde.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:evening",
+          "w": "evening",
+          "es": "noche (temprano)",
+          "pos": "n",
+          "emoji": "🌇",
+          "ex": "I read a book in the evening.",
+          "exEs": "Leo un libro en la noche.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:night",
+          "w": "night",
+          "es": "noche",
+          "pos": "n",
+          "emoji": "🌙",
+          "ex": "I sleep eight hours every night.",
+          "exEs": "Duermo ocho horas cada noche.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:midday",
+          "w": "midday",
+          "es": "mediodía",
+          "pos": "n",
+          "emoji": "☀️",
+          "ex": "We have lunch at midday.",
+          "exEs": "Almorzamos al mediodía.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:midnight",
+          "w": "midnight",
+          "es": "medianoche",
+          "pos": "n",
+          "emoji": "🕛",
+          "ex": "My brother goes to bed at midnight.",
+          "exEs": "Mi hermano se acuesta a medianoche.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:lunchtime",
+          "w": "lunchtime",
+          "es": "hora del almuerzo",
+          "pos": "n",
+          "emoji": "🥪",
+          "ex": "I call my mum at lunchtime.",
+          "exEs": "Llamo a mi mamá a la hora del almuerzo.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:bedtime",
+          "w": "bedtime",
+          "es": "hora de dormir",
+          "pos": "n",
+          "emoji": "😴",
+          "ex": "Bedtime is at nine for my little sister.",
+          "exEs": "La hora de dormir de mi hermanita es a las nueve.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-37:alarm-clock",
+          "w": "alarm clock",
+          "es": "despertador",
+          "pos": "n",
+          "emoji": "⏰",
+          "ex": "My alarm clock rings at six.",
+          "exEs": "Mi despertador suena a las seis.",
+          "level": "A1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
+    },
+    {
+      "id": "a1-vb-38",
+      "order": 38,
+      "cefr": "A1",
+      "title": {
+        "en": "At the doctor: feeling ill",
+        "es": "Donde el médico: sentirse enfermo"
+      },
+      "theme": "doctor-feeling-ill",
+      "unit": {
+        "level": "A1",
+        "n": 11
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "a1-vb-38:whats-the-matter",
+          "w": "What's the matter?",
+          "es": "¿Qué te pasa?",
+          "pos": "phr",
+          "emoji": "❓",
+          "ex": "What's the matter? You look sad.",
+          "exEs": "¿Qué te pasa? Te ves triste.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:ill",
+          "w": "ill",
+          "es": "enfermo/a",
+          "pos": "adj",
+          "emoji": "🤒",
+          "ex": "I am ill today, so I am at home.",
+          "exEs": "Hoy estoy enfermo, así que estoy en casa.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:feel-ill",
+          "w": "feel ill",
+          "es": "sentirse enfermo/a",
+          "pos": "phr",
+          "emoji": "🤢",
+          "ex": "I feel ill. I want to go home.",
+          "exEs": "Me siento enfermo. Quiero irme a casa.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:feel-better",
+          "w": "feel better",
+          "es": "sentirse mejor",
+          "pos": "phr",
+          "emoji": "😊",
+          "ex": "I feel better today, thank you.",
+          "exEs": "Hoy me siento mejor, gracias.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:have-a-cold",
+          "w": "have a cold",
+          "es": "tener gripa / estar resfriado",
+          "pos": "phr",
+          "emoji": "🤧",
+          "ex": "I have a cold, so I drink hot tea.",
+          "exEs": "Tengo gripa, así que tomo té caliente.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:have-a-fever",
+          "w": "have a fever",
+          "es": "tener fiebre",
+          "pos": "phr",
+          "emoji": "🥵",
+          "ex": "I have a fever, so I can't go to school.",
+          "exEs": "Tengo fiebre, así que no puedo ir al colegio.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:have-a-headache",
+          "w": "have a headache",
+          "es": "tener dolor de cabeza",
+          "pos": "phr",
+          "emoji": "🤕",
+          "ex": "I have a headache after school.",
+          "exEs": "Tengo dolor de cabeza después del colegio.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:toothache",
+          "w": "toothache",
+          "es": "dolor de muela",
+          "pos": "n",
+          "emoji": "🦷",
+          "ex": "I have a toothache. I need a dentist.",
+          "exEs": "Tengo dolor de muela. Necesito un dentista.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:sore",
+          "w": "sore",
+          "es": "adolorido/a",
+          "pos": "adj",
+          "emoji": "😣",
+          "ex": "My legs are sore after the game.",
+          "exEs": "Tengo las piernas adoloridas después del partido.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:pain",
+          "w": "pain",
+          "es": "dolor",
+          "pos": "n",
+          "emoji": "💢",
+          "ex": "I have a pain in my back.",
+          "exEs": "Tengo un dolor en la espalda.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:temperature",
+          "w": "temperature",
+          "es": "temperatura / fiebre",
+          "pos": "n",
+          "emoji": "🌡️",
+          "ex": "The doctor checks my temperature.",
+          "exEs": "El médico me toma la temperatura.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:see-a-doctor",
+          "w": "see a doctor",
+          "es": "ir al médico",
+          "pos": "phr",
+          "emoji": "👩‍⚕️",
+          "ex": "You are very ill. You should see a doctor.",
+          "exEs": "Estás muy enfermo. Deberías ir al médico.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:take-medicine",
+          "w": "take medicine",
+          "es": "tomar medicamentos",
+          "pos": "phr",
+          "emoji": "💊",
+          "ex": "Take this medicine three times a day.",
+          "exEs": "Toma este medicamento tres veces al día.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:stay-in-bed",
+          "w": "stay in bed",
+          "es": "quedarse en cama",
+          "pos": "phr",
+          "emoji": "🛌",
+          "ex": "You should stay in bed today.",
+          "exEs": "Deberías quedarte en cama hoy.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:chemist",
+          "w": "chemist",
+          "es": "droguería",
+          "pos": "n",
+          "emoji": "🏪",
+          "ex": "You can buy it at the chemist.",
+          "exEs": "Lo puedes comprar en la droguería.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:health",
+          "w": "health",
+          "es": "salud",
+          "pos": "n",
+          "emoji": "❤️",
+          "ex": "Fruit is good for your health.",
+          "exEs": "La fruta es buena para tu salud.",
+          "level": "A1"
+        },
+        {
+          "id": "a1-vb-38:get-well-soon",
+          "w": "Get well soon!",
+          "es": "¡Que te mejores pronto!",
+          "pos": "phr",
+          "emoji": "💐",
+          "ex": "Get well soon! We miss you at school.",
+          "exEs": "¡Que te mejores pronto! Te extrañamos en el colegio.",
+          "level": "A1"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 17
     }
   ]
 }
