@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { BellOff, ChevronDown, ChevronUp, Pause, Play, RotateCcw, Palette, Bell, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { useNow, useSpace, type WidgetProps } from '../util';
+import { audio, useNow, useSpace, type WidgetProps } from '../util';
 import { ALARM_SOUNDS, ALARM_VOLUMES, startAlarm, type AlarmSound, type AlarmVolume } from '../alarmSounds';
 import { Act, Label, Panel, Pills } from './ui';
 import { TIMER_CSS, TIMER_STYLES, TimerFace, type TimerStyle } from './timerFaces';
@@ -68,14 +68,18 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
     if (!data.done) silence();
   }, [data.done, silence]);
 
+  /* Rings only for a countdown that ended while this screen was open (not a stale one after a reload),
+     even if a background tab noticed the end late. */
+  const mountedAt = useRef(Date.now());
   useEffect(() => {
     if (running && endAt <= now) {
       set({ endAt: null, left: 0, done: true });
-      if (now - endAt < 5000) ring();
+      if (endAt > mountedAt.current) ring();
     }
   }, [running, endAt, now, set, ring]);
 
   const start = () => {
+    audio(); // unlock sound during the tap (iOS/Safari keep audio muted otherwise)
     if (left <= 0) return;
     set({ endAt: Date.now() + left, done: false });
   };
@@ -89,6 +93,7 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
 
   /** Adds (or takes away) seconds from a running, paused or finished timer. */
   const adjust = (sec: number) => {
+    audio();
     silence();
     const base = data.done ? 0 : left;
     const nl = Math.max(0, Math.min(MAX_MS, base + sec * 1000));

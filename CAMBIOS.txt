@@ -27,6 +27,33 @@ Sin pasos en Supabase. No se cambió ni se quitó ningún texto, audio ni imagen
     conexión se envía solo al volver la conexión.
 
 
+
+======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 1)
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Progreso en la nube: si al abrir la app no había internet, nada de esa
+    sesión se guardaba en la nube. Ahora lo vuelve a intentar cada 15 s y
+    al recuperar la conexión.
+  • Niveles y unidades: si un archivo no cargaba (red del celular), la
+    página se quedaba cargando para siempre. Ahora muestra "Try again".
+  • Inicio de sesión: un error leyendo la sesión guardada ya no deja la
+    app esperando para siempre.
+  • Where Is It y Find Them en modo equipos: el celular ya no trae
+    marcada la respuesta de la ronda anterior.
+  • Where Is It y Find Them ahora cuentan la partida (XP, juego de la
+    semana y tareas de juego del profe) tras un minuto de juego.
+  • Temporizador de la Class Screen: suena aunque la pestaña haya estado
+    en segundo plano, y el sonido se activa al tocar Start (iPhone/iPad).
+  • Would You Rather: cerrar una pregunta de seguimiento ya no reanuda un
+    conteo que el profe había pausado.
+  • Exámenes en modo práctica del profe: ya no guardan el resultado.
+  • Tareas de unidad C2: al editarlas ya no se vuelven "personalizadas".
+  • Lectores de pantalla: los iconos de puntaje y las medallas de Border
+    Hop dicen qué significan.
+
 ======================================================================
 DICIEMBRE 2026 — ESTUDIANTES: REPASO, LOGROS Y CERTIFICADOS
 ======================================================================

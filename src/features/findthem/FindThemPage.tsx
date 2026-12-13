@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useCountPlay } from '@/features/games/useCountPlay';
 import { Check, Clock, Eye, EyeOff, Flame, Star, Volume2, X } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -60,6 +61,7 @@ function makeRound9(sceneSel: SceneId | 'random', index: number, baseSeed: numbe
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export default function FindThemPage() {
+  useCountPlay('find-them', 'Find Them!');
   useGameLang();
   const params = useMemo(() => new URLSearchParams(typeof location === 'undefined' ? '' : location.search), []);
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');

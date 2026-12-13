@@ -1,4 +1,5 @@
 import type { CefrLevel } from './types';
+import { forgetOnFail } from './forgetOnFail';
 
 /**
  * Extra dialogues for each grammar point, keyed "A1-2-0" (level-unit-point),
@@ -29,7 +30,7 @@ export function loadDialogues(level: CefrLevel): Promise<Record<string, ExtraDia
   const key = level.toLowerCase();
   if (!cache.has(key)) {
     const load = files[`./generated/dialogues-${key}.json`];
-    cache.set(key, load ? load().then((m) => m.default) : Promise.resolve({}));
+    cache.set(key, forgetOnFail(cache, key, load ? load().then((m) => m.default) : Promise.resolve({})));
   }
   return cache.get(key)!;
 }

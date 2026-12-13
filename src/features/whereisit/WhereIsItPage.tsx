@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react';
 import { Link } from 'react-router-dom';
+import { useCountPlay } from '@/features/games/useCountPlay';
 import { Volume2, ArrowDown, ArrowUp, RotateCcw, Check, ChevronRight } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -44,6 +45,7 @@ function zFor(scene: SceneDef, box: Box, layer: Layer): number {
 }
 
 export default function WhereIsItPage() {
+  useCountPlay('where-is-it', 'Where Is It?');
   useGameLang();
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');
   const [level, setLevel] = useState<string>('A1');
