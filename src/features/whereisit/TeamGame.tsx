@@ -21,7 +21,8 @@ function RoundScene({ q, pulse }: { q: WiiQ; pulse: boolean }) {
   const def = sc.objects.find((o) => o.id === q.object)!;
   const obj: DrawObject = { def, x: q.x, y: q.y, z: q.z, pulse, hint: { rel: q.intended.rel, anchors: [q.intended.anchor] } };
   return (
-    <div>
+    // On the projector the whole scene fits the screen height (scenes are 16:10).
+    <div className="mx-auto" style={{ maxWidth: 'max(320px, calc((100dvh - 280px) * 1.6))' }}>
       <style>{PULSE}</style>
       <SceneView ref={ref} scene={sc} objects={[obj]} width={width} />
     </div>

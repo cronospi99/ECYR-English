@@ -93,8 +93,13 @@ export const useAuth = create<AuthState>()((set, get) => ({
 
   signOut: async () => {
     if (!supabase) return;
+    const userId = get().session?.user.id ?? null;
+    // Shared devices: send pending progress first; clear this device only if the cloud has it all.
+    const { flushForSignOut, clearLearnerData } = await import('@/lib/sync');
+    const saved = await flushForSignOut();
     await supabase.auth.signOut();
     set({ session: null, profile: null });
+    if (saved && userId) clearLearnerData(userId);
   },
 
   becomeTeacher: async (code) => {

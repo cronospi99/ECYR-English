@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
- * Imports Da World (github.com/cronospi99/Da-World) into public/modules/da-world,
- * so the platform plays it like its other games while the original repository
- * stays untouched and independent.
+ * Builds Da World into public/modules/da-world, so the platform plays it like
+ * its other games. The base source lives in this repo, in games/da-world/
+ * (copied from github.com/cronospi99/Da-World, commit c9bd445), so no other
+ * repository is needed; ECYR's own files (Taxi Rush, the mode chooser...) are
+ * in scripts/da-world-overlay/.
  *
- *   git clone --depth 1 https://github.com/cronospi99/Da-World /tmp/da-world
- *   node scripts/import-da-world.mjs /tmp/da-world [--keep]
+ *   node scripts/import-da-world.mjs [path to another Da World checkout] [--keep]
  *
  * Da World is a Vite + TypeScript app, so unlike English Defenders it has to be
  * built: the checkout is copied to a temporary directory (the checkout itself
@@ -45,9 +46,9 @@ const SLUG = 'da-world';
 const args = process.argv.slice(2);
 const keep = args.includes('--keep');
 const srcArg = args.find((a) => !a.startsWith('--'));
-const src = resolve(srcArg ?? '');
-if (!srcArg || !existsSync(join(src, 'index.html')) || !existsSync(join(src, 'src/main.ts')) || !existsSync(join(src, 'package.json'))) {
-  console.error('Usage: node scripts/import-da-world.mjs <path to a Da-World checkout> [--keep]');
+const src = srcArg ? resolve(srcArg) : resolve(dirname(fileURLToPath(import.meta.url)), '../games/da-world');
+if (!existsSync(join(src, 'index.html')) || !existsSync(join(src, 'src/main.ts')) || !existsSync(join(src, 'package.json'))) {
+  console.error('Usage: node scripts/import-da-world.mjs [path to a Da-World checkout] [--keep]  (default: games/da-world)');
   process.exit(1);
 }
 const platform = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -946,10 +947,15 @@ if (frontKeep) {
 }
 
 let commit = 'unknown';
-try {
-  commit = execFileSync('git', ['-C', src, 'rev-parse', '--short', 'HEAD']).toString().trim();
-} catch {
-  /* not a git checkout */
+if (!srcArg) {
+  // games/da-world: the in-repo copy (see games/da-world/ECYR-SOURCE.md)
+  commit = 'c9bd445 (games/da-world)';
+} else {
+  try {
+    commit = execFileSync('git', ['-C', src, 'rev-parse', '--short', 'HEAD']).toString().trim();
+  } catch {
+    /* not a git checkout */
+  }
 }
 const bytes = files.reduce((n, f) => n + statSync(f).size, 0);
 writeFileSync(

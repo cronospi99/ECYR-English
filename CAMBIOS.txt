@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 4)
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Taxi Rush ya no depende de otro repositorio: el código base de Da World
+    está en games/da-world/ y se construye con
+    node scripts/import-da-world.mjs (sin argumentos).
+  • Taxi Rush: si el turno termina con una pregunta abierta, esa pregunta ya
+    no recibe respuestas ni teclas. Y "NEW BEST" aparece también cuando se
+    mejoran las estrellas, no solo el dinero.
+  • Cerrar sesión en un equipo compartido: primero se guarda el progreso en
+    la nube y luego se borra del equipo (XP, plan, palabras, juegos, avatar y
+    notas guardadas). Los resultados de exámenes y los ajustes se quedan. Sin
+    internet no se borra nada, para no perder progreso.
+  • Quiz de unidad perdido (menos de 70): da XP y queda en el historial, pero
+    ya no marca como hechas las tareas de esa unidad.
+  • Where Is It y Find Them en equipo: la pantalla del docente se ve completa
+    en el proyector, sin barra lateral ni menú, y la escena cabe en la altura.
+
+
+======================================================================
 DICIEMBRE 2026 — VOCABULARIO: 8 EMOJIS CORREGIDOS
 ======================================================================
 

@@ -1164,7 +1164,8 @@ export class TaxiMode {
     this.root.appendChild(m);
     let answered = false;
     const pick = (i: number) => {
-      if (answered) return;
+      // the shift can end while the card is open (results() clears the screen): a closed card takes no answer
+      if (answered || !m.isConnected) return;
       answered = true;
       const ok = i === o.correct;
       this.asked++;
@@ -1180,6 +1181,7 @@ export class TaxiMode {
     };
     // a steering key held when the card opened ('a', 'd'...) repeats: never take that as an answer
     const onKey = (e: KeyboardEvent) => {
+      if (!m.isConnected) { removeEventListener('keydown', onKey); return; }
       if (e.repeat || performance.now() - opened < 350) return;
       const i = 'abcd1234'.indexOf(e.key.toLowerCase());
       if (i >= 0 && i % 4 < o.options.length) pick(i % 4);

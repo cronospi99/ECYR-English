@@ -66,10 +66,8 @@ export const router = createBrowserRouter([
       { path: 'games', element: page(() => import('./features/games/GamesPage')) },
       { path: 'games/border-hop', element: <Navigate to="/border-hop" replace /> },
       { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')) },
-      { path: 'games/where-is-it/live', element: page(() => import('./features/whereisit/TeamGame')) },
       { path: 'games/cards', element: page(() => import('./features/cards/CardsPage')) },
       { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')) },
-      { path: 'games/find-them/live', element: page(() => import('./features/findthem/TeamGame')) },
       { path: 'games/find-them/gallery', element: page(() => import('./features/findthem/Gallery')) },
       { path: 'ielts/:mod?', element: page(() => import('./features/ielts/IeltsPage')) },
       { path: 'toefl/:task?', element: page(() => import('./features/toefl/ToeflPage')) },
@@ -90,6 +88,9 @@ export const router = createBrowserRouter([
   // Full-screen players (no chrome)
   { path: 'board/:id', element: page(() => import('./features/boards/BoardPage')), errorElement: <RouteError /> },
   { path: 'teacher/screen', element: page(() => import('./features/screen/ClassroomScreenPage')), errorElement: <RouteError /> },
+  // Team games' host screens are shown on the projector: no sidebar or tab bar.
+  { path: 'games/where-is-it/live', element: page(() => import('./features/whereisit/TeamGame')), errorElement: <RouteError /> },
+  { path: 'games/find-them/live', element: page(() => import('./features/findthem/TeamGame')), errorElement: <RouteError /> },
   // Live classroom games: own screens, nested routes inside each app.
   { path: 'classwars/*', element: page(() => import('./features/classwars/ClassWarsApp')), errorElement: <RouteError /> },
   { path: 'impostor/*', element: page(() => import('./features/impostor/ImpostorApp')), errorElement: <RouteError /> },

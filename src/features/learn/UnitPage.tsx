@@ -140,10 +140,11 @@ export default function UnitPage() {
         {tab === 'practice' && (
           <Practice
             u={u}
+            // Below 70 the unit isn't passed: "unit-try:" keeps the attempt (XP, history) without ticking unit tasks.
             onFinish={(score) =>
               score >= 70
                 ? completeUnit(meta.id, u.n, score, `${meta.id} · ${unitTitle(u.title)}`)
-                : award({ kind: 'unit', title: `Practice: ${meta.id} · ${unitTitle(u.title)}`, skill: 'grammar', xp: 5, score, level: meta.id, ref: `unit:${meta.id}-${u.n}` })
+                : award({ kind: 'unit', title: `Practice: ${meta.id} · ${unitTitle(u.title)}`, skill: 'grammar', xp: 5, score, level: meta.id, ref: `unit-try:${meta.id}-${u.n}` })
             }
           />
         )}

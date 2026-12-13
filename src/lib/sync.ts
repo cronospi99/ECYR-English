@@ -7,7 +7,8 @@ import { useGames, mergeSessions, sanitizeSessions, sanitizeDefenders } from '@/
 import { writeDefendersStore } from '@/lib/gameBridge';
 import { startNotesSync } from '@/features/notes/sync';
 import { useWords, wordsSnapshot, cleanWords, mergeWords } from '@/store/words';
-import { useStudy, studySnapshot, cleanStudy, mergeStudy } from '@/store/study';
+import { useStudy, studySnapshot, cleanStudy, mergeStudy, initialStudy } from '@/store/study';
+import { useNotes } from '@/store/notes';
 
 /**
  * Keeps the learner's progress in `public.learner_state` (see
@@ -73,12 +74,54 @@ async function pull(userId: string) {
   await push(userId);
 }
 
-async function push(userId: string) {
-  if (!supabase) return;
-  const { error } = await supabase
-    .from('learner_state')
-    .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders, words: wordsSnapshot(), study: studySnapshot() }, updated_at: new Date().toISOString() });
-  if (error) console.warn('[sync] push failed:', error.message);
+async function push(userId: string): Promise<boolean> {
+  if (!supabase) return false;
+  try {
+    const { error } = await supabase
+      .from('learner_state')
+      .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders, words: wordsSnapshot(), study: studySnapshot() }, updated_at: new Date().toISOString() });
+    if (error) console.warn('[sync] push failed:', error.message);
+    return !error;
+  } catch (e) {
+    console.warn('[sync] push failed:', e);
+    return false;
+  }
+}
+
+/**
+ * Before signing out: sends what is still pending. True when the cloud copy now
+ * has everything this device has (so the device can be cleared safely).
+ */
+export async function flushForSignOut(): Promise<boolean> {
+  const id = useAuth.getState().session?.user.id;
+  if (!supabase || !id || pulledFor !== id) return false;
+  clearTimeout(timer);
+  return push(id);
+}
+
+/**
+ * After signing out, on a shared computer or tablet: the learner's copy is safe
+ * in the cloud, so the device starts clean for the next person (it comes back
+ * on their next sign-in). Exam results and settings are device-only and stay.
+ */
+export function clearLearnerData(userId: string) {
+  const epoch = new Date(0).toISOString();
+  applying = true;
+  try {
+    useProgress.getState().reset();
+    usePlan.getState().replace({ current: null, manual: {}, history: [], lastPrefs: null, updatedAt: epoch });
+    // epoch, so the cloud avatar wins on the next sign-in
+    useAvatar.getState().replace(undefined, epoch);
+    useGames.setState({ sessions: [], live: {}, defenders: null, updatedAt: epoch });
+    useWords.getState().reset();
+    useStudy.getState().replace(initialStudy());
+    useNotes.setState((s) => ({ notes: s.notes.filter((n) => n.owner !== userId || n.dirty) }));
+    for (const k of ['ed:progress', 'ed:global']) localStorage.removeItem(k);
+  } catch (e) {
+    console.warn('[sync] clear failed:', e);
+  } finally {
+    applying = false;
+  }
 }
 
 export function startSync() {

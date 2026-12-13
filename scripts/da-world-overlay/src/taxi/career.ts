@@ -55,7 +55,7 @@ export function saveShift(id: number, stars: number, money: number): boolean {
   const better = stars > old.stars || money > old.money;
   all[id] = { stars: Math.max(old.stars, stars), money: Math.max(old.money, money) };
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode: progress lasts this visit */ }
-  return better && money > old.money;
+  return better;
 }
 
 /** A shift is open once the one before it has at least one star (the first is always open). */

@@ -58,8 +58,9 @@ lo delegas al subagente de la capa correspondiente. Tú sí haces:
 - Multijugador/QR: `@/lib/relay` (relay de Cloudflare en `relay/`, local con `npm run relay`;
   producción necesita `VITE_RELAY_URL`).
 - Taxi Rush / Da World: el código editable está en `scripts/da-world-overlay/` (Taxi en `src/taxi/`).
-  Se construye con `node scripts/import-da-world.mjs /ruta/a/Da-World` y genera
-  `public/modules/da-world/` (nunca editar a mano). El upstream es solo lectura.
+  El código base de Da World está en este repo, en `games/da-world/` (no hace falta otro repo).
+  Se construye con `node scripts/import-da-world.mjs` y genera
+  `public/modules/da-world/` (nunca editar a mano).
 - Language Defenders: `src/features/defenders/` (motor en `legacy/`).
 - Base de datos: `supabase/`. Funciones serverless: `api/`.
 - Registro de cambios para el usuario: `CAMBIOS.txt` (añadir una entrada por entrega).
