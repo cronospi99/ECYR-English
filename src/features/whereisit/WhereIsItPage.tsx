@@ -64,8 +64,10 @@ function useBox(ref: RefObject<HTMLElement | null>) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setB({ w: el.clientWidth, h: el.clientHeight }));
-    ro.observe(el); setB({ w: el.clientWidth, h: el.clientHeight });
+    // only a real change re-renders, so a resize can never feed itself
+    const read = () => setB((p) => (p.w === el.clientWidth && p.h === el.clientHeight ? p : { w: el.clientWidth, h: el.clientHeight }));
+    const ro = new ResizeObserver(read);
+    ro.observe(el); read();
     return () => ro.disconnect();
   }, [ref]);
   return b;
@@ -80,7 +82,10 @@ function Layout({ text, scene, dock, item }: { text: ReactNode; scene: ReactNode
     <div className="wii-play" data-item={item}>
       <div className="wii-text">{text}</div>
       <div ref={slot} className="wii-slot" data-testid="wii-slot">
-        <div style={{ width: w > 40 ? w : '100%' }}>{scene}</div>
+        {/* the room sits on its own layer, so its size can never push the slot around */}
+        <div className="absolute inset-0 grid place-items-center">
+          <div style={{ width: w > 40 ? w : '100%' }}>{scene}</div>
+        </div>
       </div>
       <div className="wii-dock @container" data-testid="wii-dock">{dock}</div>
     </div>
