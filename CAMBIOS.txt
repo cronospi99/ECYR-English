@@ -8,6 +8,27 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CARGA MÁS RÁPIDA Y MODO SIN CONEXIÓN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni se quitó ningún texto, audio ni imagen.
+
+  • Imágenes, audios y modelos 3D (visuals, toons3d, defenders, audio,
+    covers, grammar, avatars, racers, classwars, youdraw) se guardan en el
+    navegador un día y se renuevan en segundo plano: al volver a entrar ya
+    no se piden de nuevo.
+  • Las letras web (Inter, Roboto) ya no frenan la primera pantalla.
+  • Con la app quieta, se descargan por adelantado Inicio, Learn, Practice
+    y Games (no con ahorro de datos ni con 2G; nunca IELTS ni los juegos 3D).
+  • Las imágenes de listas de lecciones cargan al acercarse a la pantalla.
+  • Modo sin conexión (public/sw.js): lo que ya se abrió (lecciones,
+    juegos, imágenes, audios) sigue funcionando sin internet o con
+    internet débil. Aviso "You're offline" arriba, y el progreso hecho sin
+    conexión se envía solo al volver la conexión.
+
+
+
+======================================================================
 DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 1)
 ======================================================================
 
