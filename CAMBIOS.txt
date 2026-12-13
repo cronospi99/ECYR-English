@@ -8,6 +8,27 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ACCESIBILIDAD Y AVISO DE +XP
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, audio ni
+contenido de lecciones.
+
+  • Perfil > Accessibility: tamaño de letra (Normal, Large, Extra), "More
+    contrast" (texto secundario y líneas más oscuros) y "Reduce motion".
+    Todo viene apagado: la app sigue animando siempre, como se decidió;
+    reducir movimiento es solo para quien lo active.
+  • El tamaño de letra agranda lecciones y menús; juegos, IELTS, pizarras y
+    las lecciones con dibujos interactivos mantienen su tamaño.
+  • "More contrast" también se activa solo si el dispositivo tiene
+    "Aumentar contraste".
+  • Enlace "Skip to content" para teclado y lector de pantalla.
+  • Al terminar una actividad que da XP aparece arriba un aviso corto
+    "+XP" con estrella (sin emojis). Solo sale por lo hecho en este
+    dispositivo, no al sincronizar.
+
+
+======================================================================
 DICIEMBRE 2026 — WOULD YOU RATHER: BANCO DE PREGUNTAS REESCRITO
 ======================================================================
 

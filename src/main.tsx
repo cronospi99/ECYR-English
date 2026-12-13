@@ -1,18 +1,28 @@
 import './boot';
-import { StrictMode } from 'react';
+import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { router } from './router';
 import { useAuth } from './store/auth';
-import { useSettings, applyTheme } from './store/settings';
+import { useSettings, applyTheme, applyAccessibility } from './store/settings';
 import { startSync } from './lib/sync';
 import { startGameBridge } from './lib/gameBridge';
 import { armReload } from './lib/chunks';
 import { initUsage } from './lib/usage';
 import './styles/index.css';
 
+/** Animations stay on unless the learner turns on "Reduce motion" in Profile (opt-in). */
+function Motion({ children }: { children: ReactNode }) {
+  const reduce = useSettings((s) => s.reduceMotion);
+  return <MotionConfig reducedMotion={reduce ? 'always' : 'never'}>{children}</MotionConfig>;
+}
+
 applyTheme(useSettings.getState().theme);
+applyAccessibility(useSettings.getState());
+useSettings.subscribe((s, prev) => {
+  if (s.reduceMotion !== prev.reduceMotion || s.moreContrast !== prev.moreContrast) applyAccessibility(s);
+});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (useSettings.getState().theme === 'system') applyTheme('system');
 });
@@ -24,8 +34,8 @@ void useAuth.getState().init().then(startSync);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MotionConfig reducedMotion="never">
+    <Motion>
       <RouterProvider router={router} />
-    </MotionConfig>
+    </Motion>
   </StrictMode>,
 );

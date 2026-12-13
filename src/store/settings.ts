@@ -9,6 +9,8 @@ export type ThemePref = 'system' | 'light' | 'dark';
  * Natural voices fall back to the device by themselves.
  */
 export type VoiceEngine = 'auto' | 'natural' | 'device';
+/** Text size for the app's screens (games and drawing boards keep their own size). */
+export type TextSize = 'normal' | 'large' | 'xl';
 
 interface SettingsState {
   theme: ThemePref;
@@ -23,6 +25,11 @@ interface SettingsState {
   name: string;
   /** Teacher free-practice mode: nothing is recorded (XP, activity, games). */
   practiceSandbox: boolean;
+  /** Opt-in: calmer screens (no slides, bounces or confetti). Off by default: the app always animates. */
+  reduceMotion: boolean;
+  textSize: TextSize;
+  /** Darker secondary text and separators. */
+  moreContrast: boolean;
   setTheme: (t: ThemePref) => void;
   set: (p: Partial<Omit<SettingsState, 'set' | 'setTheme'>>) => void;
 }
@@ -37,6 +44,13 @@ export function applyTheme(t: ThemePref) {
   }
 }
 
+/** Reflects the accessibility settings as classes on <html> (styles live in index.css). */
+export function applyAccessibility(s: Pick<SettingsState, 'reduceMotion' | 'moreContrast'>) {
+  const html = document.documentElement;
+  html.classList.toggle('reduce-motion', s.reduceMotion);
+  html.classList.toggle('more-contrast', s.moreContrast);
+}
+
 export const useSettings = create<SettingsState>()(
   persist(
     (set) => ({
@@ -49,6 +63,9 @@ export const useSettings = create<SettingsState>()(
       voicePersona: null,
       name: '',
       practiceSandbox: false,
+      reduceMotion: false,
+      textSize: 'normal',
+      moreContrast: false,
       setTheme: (theme) => {
         applyTheme(theme);
         set({ theme });
