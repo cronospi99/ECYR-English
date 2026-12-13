@@ -21,6 +21,7 @@ import { WeekPlanCard } from '@/features/plan/WeekPlanCard';
 import { TasksWidget } from '@/features/tasks/TasksWidget';
 import { AppIcon } from '@/components/icons';
 import { HomeSearch } from './HomeSearch';
+import { PlacementInvite } from '@/features/placement/PlacementInvite';
 import { AssignButton } from '@/features/tasks/AssignButton';
 import { InstallHint } from './InstallHint';
 
@@ -58,6 +59,7 @@ export default function HomePage() {
     >
       <div className="space-y-5">
         <HomeSearch />
+        {profile?.role !== 'teacher' && <PlacementInvite />}
         {/* Hero: the mountain spans the full width, level and goal ride on top */}
         <Card className="relative overflow-hidden">
           <div className="relative" style={{ ...SKY_VARS, background: 'var(--sky-a)' }}>

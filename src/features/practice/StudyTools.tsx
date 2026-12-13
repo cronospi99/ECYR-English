@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
-import { Brain, ChevronRight, Flame } from 'lucide-react';
+import { AudioLines, Brain, ChevronRight, Flame, Mic } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { IconTile } from '@/components/ui/IconTile';
 import { useWords, dueCards } from '@/store/words';
@@ -16,7 +16,10 @@ interface Tool {
 }
 
 /** Short daily tools shown on top of Practice. */
-export const STUDY_TOOLS: Tool[] = [];
+export const STUDY_TOOLS: Tool[] = [
+  { to: '/practice/pronunciation', icon: Mic, color: 'var(--pink)', title: 'Pronunciation', body: 'Habla al micrófono y recibe un puntaje palabra por palabra.' },
+  { to: '/practice/quick-listening', icon: AudioLines, color: 'var(--teal)', title: 'Quick listening', body: 'Audios cortos con preguntas para entrenar el oído.' },
+];
 
 /** "Today" strip on Practice: streak + spaced review, then the quick study tools. */
 export function StudyTools() {

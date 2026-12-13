@@ -135,3 +135,6 @@ export function scoreAttempt(target: string, alternatives: { transcript: string;
 }
 
 export const scoreLabel = (s: number) => (s >= 90 ? 'Excellent' : s >= 75 ? 'Great' : s >= 55 ? 'Good try' : 'Keep practising');
+
+export const scoreHue = (s: number) => (s >= 90 ? 'green' : s >= 75 ? 'teal' : s >= 55 ? 'orange' : 'red');
+export const scoreColor = (s: number) => `var(--${scoreHue(s)})`;

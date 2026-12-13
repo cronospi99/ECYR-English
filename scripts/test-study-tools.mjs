@@ -19,8 +19,10 @@ fs.writeFileSync(
 export { cleanStudy, mergeStudy, initialStudy } from '@/store/study';
 export { badgeState, badgeList } from '@/lib/achievements';
 export { scoreAttempt, normalizeWords } from '@/lib/pronunciation';
-export { placementNext } from '@/lib/placement';
+export { placementNext, placementBlock } from '@/lib/placement';
 export { initialProgress } from '@/store/progress';
+export { dictationMatches, sentenceHas, buildListeningSprint } from '@/lib/listening';
+export { levelStudyContent } from '@/lib/studyContent';
 `,
 );
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -32,7 +34,7 @@ await build({
   platform: 'node',
   transform: { define: { 'import.meta.env': '{"DEV":false,"PROD":true}' } },
   logLevel: 'silent',
-  output: { file: path.join(tmp, 'out.mjs'), format: 'esm' },
+  output: { file: path.join(tmp, 'out.mjs'), format: 'esm', codeSplitting: false },
 });
 const m = await import(pathToFileURL(path.join(tmp, 'out.mjs')).href);
 
@@ -121,6 +123,42 @@ ok(m.placementNext('B1', 3, 5).move === 'stop' && m.placementNext('B1', 3, 5).le
 ok(m.placementNext('C2', 5, 5).move === 'stop' && m.placementNext('C2', 5, 5).level === 'C2', 'top level stops');
 ok(m.placementNext('A1', 0, 5).level === 'A1', 'floor A1');
 
+// --- quick listening ---
+ok(m.dictationMatches('  Kitchen ', 'kitchen'), 'dictation ignores case and spaces');
+ok(m.dictationMatches('kitchn', 'kitchen'), 'one typo allowed on long words');
+ok(!m.dictationMatches('cta', 'cat'), 'no typo allowed on short words');
+ok(!m.dictationMatches('', 'cat'), 'empty answer is wrong');
+ok(m.sentenceHas('She cooks dinner every day.', 'cook'), 'finds -s ending');
+ok(m.sentenceHas('We danced all night.', 'dance'), 'finds -ed ending on e-words');
+ok(!m.sentenceHas('Look at the bookcase.', 'book'), 'does not match inside other words');
+for (const lvl of ['A1', 'B2', 'C2']) {
+  const c = await m.levelStudyContent(lvl);
+  ok(c.words.length > 50 && c.sentences.length > 30, `${lvl} has study words and sentences`);
+  ok(c.sentences.every((x) => /[.!?]["”’)]?$/.test(x.text)), `${lvl} sentences are whole sentences`);
+  let seed = 7;
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const qs = m.buildListeningSprint(c.words, c.sentences, lvl, rand);
+  ok(qs.length === 8, `${lvl} sprint has 8 questions (got ${qs.length})`);
+  ok(qs.filter((q) => q.type === 'choice').every((q) => q.options.length === 4 && new Set(q.options).size === 4 && q.options.includes(q.answer) && m.sentenceHas(q.audio, q.answer)), `${lvl} choice questions are answerable`);
+  ok(qs.filter((q) => q.type === 'choice').every((q) => q.options.filter((o) => o !== q.answer).every((o) => !m.sentenceHas(q.audio, o))), `${lvl} distractors are not in the sentence`);
+}
+
+{
+  let seed = 3;
+  const rand = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const blk = await m.placementBlock('B1', 5, rand);
+  ok(blk.length === 5 && blk.every((q) => q.answer >= 0 && q.answer < q.options.length), 'placement block has 5 answerable questions');
+  const firsts = [];
+  for (const l of ['A2', 'B1', 'B2', 'C1']) for (let r = 0; r < 4; r++) for (const q of await m.placementBlock(l, 5, rand)) firsts.push(q.answer === 0);
+  ok(firsts.filter(Boolean).length < firsts.length * 0.7, 'right answer is not always first');
+}
+if (process.env.SHOW) {
+  const c = await m.levelStudyContent('A2');
+  console.log(JSON.stringify(m.buildListeningSprint(c.words, c.sentences, 'A2').map((q) => [q.type, q.audio, q.options?.join('/') ?? ''])));
+  console.log(c.words.slice(0, 12).map((w) => w.term).join(' · '));
+  console.log(c.sentences.slice(0, 6).map((x) => x.text).join(' | '));
+  for (const l of ['A2', 'B2', 'C1']) for (const q of await m.placementBlock(l)) console.log(l, '|', q.q, '|', q.options.join(' / '));
+}
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(`study tools: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
