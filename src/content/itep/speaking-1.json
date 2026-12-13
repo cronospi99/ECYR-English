@@ -1,0 +1,114 @@
+[
+  {
+    "id": "s1-01",
+    "prompt": "Tell me about a teacher who had a strong influence on you. What made this teacher special?",
+    "tips_es": [
+      "Usa los 15 segundos para pensar en 2 cualidades del profesor y un ejemplo.",
+      "Habla en pasado y cierra con lo que aprendiste de esa persona."
+    ],
+    "model": "One teacher who really influenced me was my high school math teacher, Mr. Ramírez. To be honest, I used to hate math, and my grades were pretty bad. But he was different from other teachers. He explained everything with real-life examples, like how to calculate discounts at the supermarket or plan a monthly budget. He was also very patient. If I didn't understand something, he would explain it again after class without making me feel stupid. Thanks to him, my grades improved a lot, and I even started to enjoy math. He taught me that with effort and the right attitude, anything is possible."
+  },
+  {
+    "id": "s1-02",
+    "prompt": "What kind of music do you enjoy listening to? When do you usually listen to it?",
+    "tips_es": [
+      "Menciona un género o artista y explica por qué te gusta.",
+      "Responde la segunda parte de la pregunta con momentos concretos del día.",
+      "Si te queda tiempo, añade un contraste (but when I'm studying...)."
+    ],
+    "model": "I really enjoy many kinds of music, but my favorite is probably Latin pop. I like artists like Karol G and Juanes because their songs are full of energy, and they make me proud of Colombian music. I usually listen to music in the morning while I get ready, and also on the bus on my way to class. It helps me wake up and feel motivated. When I'm studying, though, I prefer calm instrumental music, because songs with lyrics distract me. On weekends, I sometimes go dancing with my friends, which is a great way to enjoy music and spend time together."
+  },
+  {
+    "id": "s1-03",
+    "prompt": "Describe the neighborhood where you live. What do you like or dislike about it?",
+    "tips_es": [
+      "Describe primero cómo es el barrio (casas, tiendas, parques).",
+      "Incluye una cosa que te gusta y otra que no, usando what I like most is... / the only thing I don't like is..."
+    ],
+    "model": "I live in a quiet residential neighborhood in the north part of my city. There are mostly small houses, a few apartment buildings, and a little park with a soccer field. On my street, there's a bakery, a pharmacy, and a small grocery store, so I can buy almost everything I need without taking a bus. What I like most is that my neighbors are very friendly. We greet each other every day and sometimes organize activities for the kids. The only thing I don't like is the noise on weekends, because some neighbors play loud music until very late."
+  },
+  {
+    "id": "s1-04",
+    "prompt": "Talk about a gift you received that was very special to you. Who gave it to you, and why was it important?",
+    "tips_es": [
+      "Responde las tres partes: qué fue, quién te lo dio y por qué es importante.",
+      "Contar una pequeña anécdota hace tu respuesta más natural y fluida."
+    ],
+    "model": "A very special gift I received was a watch from my grandfather. He gave it to me on my fifteenth birthday. It wasn't new or expensive; actually, it was his own watch, the one he wore for more than thirty years when he worked as a bus driver. When he gave it to me, he said, 'Now you are responsible for your own time.' That really touched me. Sadly, my grandfather passed away two years later, so the watch is even more important to me now. I don't wear it every day, because I'm afraid of losing it, but I keep it in a special box."
+  },
+  {
+    "id": "s1-05",
+    "prompt": "What is a new skill you would like to learn in the future? Why do you want to learn it?",
+    "tips_es": [
+      "Usa would like to / want to para hablar de deseos y planes.",
+      "Da al menos dos razones y menciona cómo piensas aprenderlo."
+    ],
+    "model": "A skill I would really like to learn is cooking. Right now, I can only make very simple things, like eggs, rice, and pasta. I want to learn because I'm planning to live on my own in a couple of years, and I don't want to spend all my money on fast food. Also, I think cooking is a great way to take care of your health, since you know exactly what you're eating. I'd love to learn how to prepare traditional Colombian dishes, like bandeja paisa or arepas de huevo, and maybe some Italian food too. I'm thinking about watching online tutorials or taking a short course."
+  },
+  {
+    "id": "s1-06",
+    "prompt": "What is your favorite movie or TV series? What do you like about it?",
+    "tips_es": [
+      "No cuentes toda la historia; enfócate en lo que te gusta.",
+      "Da dos razones claras: por ejemplo, la música y el mensaje.",
+      "Usa adjetivos variados: amazing, moving, colorful, meaningful."
+    ],
+    "model": "My favorite movie is Encanto, the Disney film that takes place in Colombia. I've watched it at least five times! I love it because it shows our culture in a beautiful way: the colorful houses, the music, the food, and the mountains of the coffee region. The songs are amazing too, and I still sing them with my friends. But what I like most is the message. The movie shows that every family has problems, and that people don't need special powers to be valuable. It's a fun movie, but it also makes you think about your own family and how you treat each other."
+  },
+  {
+    "id": "s1-07",
+    "prompt": "Describe a typical breakfast for you. Do you think it is healthy?",
+    "tips_es": [
+      "Describe lo que comes entre semana y, si quieres, compáralo con el fin de semana.",
+      "No olvides responder si es saludable o no, y por qué."
+    ],
+    "model": "On weekdays, my breakfast is usually pretty simple. I have an arepa with cheese, scrambled eggs, and a cup of hot chocolate, or sometimes coffee with milk. If I'm in a hurry, I just grab a banana and a yogurt and eat on the way. On Sundays, my family prepares a bigger breakfast, often with tamales or calentado, which is rice and beans from the day before mixed with eggs. I think my weekday breakfast is fairly healthy because it has protein and gives me energy for the morning. However, I should probably eat more fruit and less bread."
+  },
+  {
+    "id": "s1-08",
+    "prompt": "Do you play or watch any sports? Tell me about a sport you enjoy.",
+    "tips_es": [
+      "Responde primero sí o no y luego desarrolla con detalles.",
+      "Habla de con quién, cuándo y dónde practicas o ves el deporte.",
+      "Cierra con lo que ese deporte significa para ti."
+    ],
+    "model": "Yes, I love soccer, both playing and watching it. Like many Colombians, I grew up playing in the street with my friends after school. Now I play every Saturday morning with a group of coworkers on a small synthetic field. We're not very good, but we have a lot of fun, and it's great exercise. I also enjoy watching the Colombian national team. When there's an important match, my family gets together, we wear yellow jerseys, and we shout at the TV the whole time. For me, soccer is not just a sport; it's a way to connect with people."
+  },
+  {
+    "id": "s1-09",
+    "prompt": "If you could visit any place in the world, where would you go? Why?",
+    "tips_es": [
+      "Usa el condicional: I would go, I'd like to, I would love to.",
+      "Da dos o tres razones diferentes (cultura, comida, paisajes)."
+    ],
+    "model": "If I could visit any place in the world, I would go to Japan. I've been interested in Japanese culture since I was a kid, mainly because of anime and video games. I would love to visit Tokyo and see the huge, modern buildings and the bright lights at night. But I'd also like to go to Kyoto, where there are ancient temples and beautiful gardens. Another reason is the food. I really want to try real ramen and sushi, not the versions we have here. I think Japan is a perfect mix of tradition and technology, and that's what makes it so special."
+  },
+  {
+    "id": "s1-10",
+    "prompt": "Tell me about your best friend. How did you meet, and what do you like to do together?",
+    "tips_es": [
+      "Cuenta cómo se conocieron en pasado y lo que hacen ahora en presente.",
+      "Termina con una cualidad que admiras de tu amigo o amiga."
+    ],
+    "model": "My best friend's name is Daniela. We met in sixth grade when the teacher put us together for a science project. At first, we didn't talk much, but we discovered that we both loved drawing and the same TV shows, so we became friends very quickly. Now we study at different universities, but we still see each other almost every weekend. We usually go for coffee, watch movies, or just walk around the city and talk for hours. What I like most about her is that she's always honest with me, even when the truth is hard to hear."
+  },
+  {
+    "id": "s1-11",
+    "prompt": "What kind of weather do you like best? How does the weather affect your mood or your plans?",
+    "tips_es": [
+      "Responde las dos partes: el clima que prefieres y cómo te afecta.",
+      "Puedes mencionar que en Colombia hay temporadas de lluvia y de sequía en lugar de cuatro estaciones.",
+      "Usa expresiones como on the other hand para mostrar los dos lados."
+    ],
+    "model": "I definitely prefer warm, sunny weather. I grew up in a hot city, so when it's sunny, I feel full of energy and I want to go outside, ride my bike, or visit friends. Here in Colombia, we don't have four seasons, but we do have rainy periods and dry periods. During the rainy months, it can rain every afternoon, and that really affects my plans. Sometimes I have to cancel activities or stay home. I also feel a little lazier and sleepier when it's cloudy. On the other hand, rainy days are perfect for watching movies and drinking hot chocolate."
+  },
+  {
+    "id": "s1-12",
+    "prompt": "Describe a tradition that your family has. How often do you celebrate it?",
+    "tips_es": [
+      "Explica qué es la tradición, quién participa y con qué frecuencia ocurre.",
+      "Cierra diciendo por qué esa tradición es importante para ti."
+    ],
+    "model": "In my family, we have a tradition of getting together on the last Sunday of every month for a big lunch at my grandmother's house. Everyone comes: my parents, my aunts and uncles, and all my cousins. Usually, we prepare sancocho in a huge pot outside, and each family brings something, like dessert, juice, or salad. After lunch, the adults play cards or dominoes, and the younger people talk or play soccer in the yard. This tradition started about twenty years ago, and we almost never miss it. It's important to me because it keeps our family united, even when everyone is busy."
+  }
+]

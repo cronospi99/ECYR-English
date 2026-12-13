@@ -72,7 +72,7 @@ function Hub() {
   const band = avg !== null ? bandOf(avg) : null;
 
   return (
-    <Page title="TOEFL iBT" subtitle="Preparación con el formato vigente desde enero de 2026: cuatro secciones, doce tipos de tarea y bandas de 1 a 6. Todo el material es original de ECYR English." back={null} wide>
+    <Page title="TOEFL iBT" subtitle="Preparación con el formato vigente desde enero de 2026: cuatro secciones, doce tipos de tarea y bandas de 1 a 6. Todo el material es original de ECYR English." eyebrow="International Exams" wide>
       <Card className="relative mb-6 overflow-hidden p-5 sm:p-6">
         <div className="pointer-events-none absolute -top-24 -left-10 h-64 w-64 rounded-full opacity-35 blur-3xl" style={{ background: 'var(--teal)' }} aria-hidden />
         <div className="pointer-events-none absolute -right-10 -bottom-24 h-64 w-64 rounded-full opacity-30 blur-3xl" style={{ background: 'var(--indigo)' }} aria-hidden />

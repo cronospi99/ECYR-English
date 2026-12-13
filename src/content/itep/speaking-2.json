@@ -1,0 +1,138 @@
+[
+  {
+    "id": "s2-01",
+    "prompt": "Some people think that schools should stop giving homework so students can rest and spend more time with their families. Others believe homework is necessary to practice what students learn in class. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Di tu opinión en la primera oración y mantenla durante toda la respuesta.",
+      "Da dos razones claras, cada una con un ejemplo corto o una experiencia personal.",
+      "Si te sobra tiempo, menciona el otro punto de vista y termina con una frase de cierre."
+    ],
+    "useful": [
+      "Personally, I believe that...",
+      "The main reason is that...",
+      "Another reason is that...",
+      "I understand why some people think..., but...",
+      "To sum up,..."
+    ],
+    "model": "Personally, I believe homework is necessary, but it should be limited and meaningful. The main reason is that practice is essential for learning. In class, teachers explain new ideas, but students really understand them when they practice on their own. For example, when I was learning English, doing short exercises at home helped me remember vocabulary much better than just listening in class. Another reason is that homework teaches responsibility. Students learn to organize their time and meet deadlines, which are important skills for university and work. That said, I understand why some people want to eliminate homework. Some schools give too much, and students end up stressed and exhausted, with no time for family or sports. So, my solution would be short, useful assignments, maybe thirty minutes a day. To sum up, homework should stay, but in a smarter, more balanced way."
+  },
+  {
+    "id": "s2-02",
+    "prompt": "Some people think that students should not be allowed to use cell phones at school. Others believe phones can be useful learning tools and should be allowed in class. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Usa los 30 segundos para anotar mentalmente tu postura y dos razones.",
+      "Incluye un ejemplo de algo que hayas visto en tu colegio o universidad.",
+      "Responde al argumento contrario con una alternativa práctica."
+    ],
+    "useful": [
+      "In my opinion,...",
+      "My first reason is that...",
+      "I've seen... many times.",
+      "Of course, I understand the other side of the argument.",
+      "All in all,..."
+    ],
+    "model": "In my opinion, phones should not be allowed in classrooms, although students could keep them in their backpacks for emergencies. My first reason is that phones are a huge distraction. Even when students want to pay attention, a single notification from social media can break their concentration. I've seen classmates spend an entire lesson chatting with friends instead of listening to the teacher. My second reason is social. Without phones, students talk more with each other during breaks, play games, and build real friendships. Of course, I understand the other side of the argument. Phones can be used to look up information or practice with educational apps. However, schools can provide computers or tablets for those specific activities, under the teacher's control. So, all in all, I think limiting phones creates a better environment for both learning and socializing."
+  },
+  {
+    "id": "s2-03",
+    "prompt": "Some people prefer to live in a big city because of the jobs, entertainment, and services. Others prefer small towns because life is calmer and safer. Which do you think is a better place to live, and why?",
+    "tips_es": [
+      "Puedes matizar tu respuesta (at this stage of my life), pero elige un lado.",
+      "Organiza tus ideas con the first reason, another reason, on top of that.",
+      "Reconoce las ventajas de la otra opción antes de concluir."
+    ],
+    "useful": [
+      "For me,... is a better option.",
+      "On top of that,...",
+      "Having said that,...",
+      "I recognize that...",
+      "But for now,..."
+    ],
+    "model": "For me, a big city is a better place to live, at least at this stage of my life. The first reason is opportunities. In cities like Bogotá or Medellín, there are many more universities, companies, and jobs than in small towns. If you want to grow professionally, being in a big city makes a huge difference. Another reason is access to services. When you need a specialist doctor or a good hospital, you can find one easily in a city. On top of that, there's always something to do, like concerts, museums, or international restaurants. Having said that, I recognize that small towns have real advantages. Life is quieter, people know each other, and there's less traffic and pollution. Maybe when I'm older, I'll move to a small town. But for now, the city fits my goals better."
+  },
+  {
+    "id": "s2-04",
+    "prompt": "Some people believe that cars should be banned from city centers to reduce traffic and pollution. Others think this would hurt local businesses and make life harder for people who need to drive. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Si pones una condición a tu opinión (as long as...), dila desde el principio.",
+      "Usa un ejemplo de una ciudad real para dar fuerza a tu argumento.",
+      "Propón soluciones a las preocupaciones del otro lado."
+    ],
+    "useful": [
+      "I agree that..., as long as...",
+      "First of all,...",
+      "That's a fair point.",
+      "So, the city should...",
+      "In short,..."
+    ],
+    "model": "I agree that cars should be banned from city centers, as long as there are good alternatives. First of all, it would make the air much cleaner. City centers are usually full of cars stuck in traffic, and the pollution affects everyone who works or walks there. Second, pedestrian areas are more pleasant and can actually be good for business. For example, when some streets in downtown Bogotá were turned into pedestrian zones, more people started walking around, visiting shops, and sitting in cafés. Now, I know some people worry about deliveries, older people, or people with disabilities. That's a fair point. So, the city should allow delivery vehicles at certain hours, give special permits, and improve public transportation so people can arrive easily. In short, I think car-free centers make cities healthier and more enjoyable, but the change has to be planned carefully."
+  },
+  {
+    "id": "s2-05",
+    "prompt": "Some people think that when choosing a career, the most important thing is a good salary. Others believe it is more important to choose a job you are passionate about, even if it pays less. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Usa una frase fuerte para empezar: I'm convinced that...",
+      "Un ejemplo de alguien que conoces hace tu respuesta más personal y creíble.",
+      "Reconoce que el dinero importa antes de dar tu conclusión."
+    ],
+    "useful": [
+      "I'm convinced that...",
+      "The main reason is that...",
+      "A good example is...",
+      "Of course,...",
+      "In my view,..."
+    ],
+    "model": "I'm convinced that passion is more important than salary when choosing a career, although money obviously matters. The main reason is that we spend a huge part of our lives at work, around eight hours a day for forty years or more. If you hate what you do, those hours feel endless, and that can affect your health and your relationships. Another reason is that people who love their jobs usually perform better. They're more creative, they keep learning, and over time they often become experts, which can lead to better salaries anyway. A good example is my cousin Laura, who studied music even though everyone told her it wasn't a good career. Today she teaches and plays in an orchestra, and she's really happy. Of course, you need enough money to live with dignity. But in my view, a job you enjoy is worth more than a big paycheck."
+  },
+  {
+    "id": "s2-06",
+    "prompt": "Some people believe that young people should travel abroad to learn about other cultures. Others think it is better to get to know their own country first. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Conecta tu respuesta con la diversidad de Colombia o de tu región.",
+      "Usa to begin with y secondly para ordenar tus razones.",
+      "Termina con una idea que muestre equilibrio sin cambiar tu postura."
+    ],
+    "useful": [
+      "Personally, I think...",
+      "To begin with,...",
+      "Secondly,...",
+      "That said, I don't think... is a bad idea.",
+      "It's just that, in my opinion,..."
+    ],
+    "model": "Personally, I think young people should get to know their own country first, especially in a place as diverse as Colombia. To begin with, it's much more affordable. Traveling abroad can be very expensive because of flights, visas, and the exchange rate, while a trip to the Caribbean coast or the Amazon is within reach for many families. Secondly, our country offers incredible variety. In just a few hours, you can go from cold mountains to tropical beaches, deserts, and rainforests, and each region has its own music, food, and traditions. Exploring them helps us understand and appreciate our identity. That said, I don't think traveling abroad is a bad idea at all. Learning about other cultures opens your mind and is great for practicing languages. It's just that, in my opinion, you understand the world better once you understand where you come from."
+  },
+  {
+    "id": "s2-07",
+    "prompt": "In many countries, young adults live with their parents until their late twenties or longer. Some people think this is a good idea because it helps them save money. Others believe young people should move out early to become independent. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Explica qué aprende una persona al vivir sola (pagar cuentas, cocinar, resolver problemas).",
+      "Incluye un ejemplo breve de alguien que conoces.",
+      "Reconoce las razones económicas del otro lado antes de cerrar."
+    ],
+    "useful": [
+      "I believe that... if their situation allows it.",
+      "These responsibilities make you...",
+      "For example, a friend of mine...",
+      "On the other hand, I completely understand why...",
+      "So, in short,..."
+    ],
+    "model": "I believe young people should try to move out early, ideally in their early twenties, if their situation allows it. The main reason is independence. When you live alone or with roommates, you have to pay bills, cook, clean, and solve problems without your parents' help. These responsibilities make you more mature and confident. For example, a friend of mine moved to another city for university, and in just one year, he learned to manage his money better than many adults I know. Another reason is that it can improve family relationships, because everyone has more space and there are fewer arguments. On the other hand, I completely understand why many people stay at home. Rent is expensive, and salaries for young professionals are often low, so saving money first is a smart decision. So, in short, moving out is valuable, but only when you can do it responsibly."
+  },
+  {
+    "id": "s2-08",
+    "prompt": "Some people think that museums and cultural centers should be free for everyone. Others believe visitors should pay an entrance fee to help maintain them. Which opinion do you agree with and why?",
+    "tips_es": [
+      "Empieza con tu postura y una condición si la necesitas (or at least free on certain days).",
+      "Da un ejemplo de un museo que conozcas.",
+      "Explica de dónde podría salir el dinero si el museo es gratis."
+    ],
+    "useful": [
+      "In my opinion,...",
+      "My main reason is that...",
+      "A good example is...",
+      "However, that money can come from...",
+      "So, overall,..."
+    ],
+    "model": "In my opinion, museums and cultural centers should be free, or at least free on certain days. My main reason is that culture should be accessible to everyone, not only to people who can afford it. Many families with low incomes never visit museums because, for them, an entrance fee is a luxury. When museums are free, students, children, and older people can learn about history and art without worrying about money. A good example is the Gold Museum in Bogotá, which is free on Sundays, and on those days you can see it full of families. Another reason is that culture builds identity and pride in our communities. Of course, museums need money for maintenance and new exhibitions. However, that money can come from the government, private sponsors, or donations. So, overall, I believe free access to culture is an investment in a more educated society."
+  }
+]

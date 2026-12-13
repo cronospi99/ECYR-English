@@ -1,4 +1,4 @@
-import { Home, CalendarRange, School, FolderOpen, ClipboardCheck, GraduationCap, Dumbbell, Gamepad2, Award, Medal, TrendingUp, UserRound, NotebookPen, StickyNote, type LucideIcon } from 'lucide-react';
+import { Home, CalendarRange, School, FolderOpen, ClipboardCheck, GraduationCap, Dumbbell, Gamepad2, Award, TrendingUp, UserRound, NotebookPen, StickyNote, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   to: string;
@@ -6,6 +6,10 @@ export interface NavItem {
   icon: LucideIcon;
   color: string;
   tab?: boolean;
+  /** Shorter label for the bottom tab bar. */
+  short?: string;
+  /** Other paths that belong to this entry (it stays highlighted there). */
+  also?: string[];
   /** Only shown to teachers. */
   teacherOnly?: boolean;
   /** Hidden for teachers (they manage it from the teacher hub). */
@@ -21,12 +25,11 @@ export const NAV: NavItem[] = [
   { to: '/learn', label: 'Learn', icon: GraduationCap, color: 'var(--green)', tab: true },
   { to: '/practice', label: 'Practice', icon: Dumbbell, color: 'var(--orange)', tab: true },
   { to: '/games', label: 'Games', icon: Gamepad2, color: 'var(--pink)', tab: true },
-  { to: '/ielts', label: 'IELTS', icon: Award, color: 'var(--indigo)', tab: true },
-  { to: '/toefl', label: 'TOEFL', icon: Medal, color: 'var(--teal)' },
+  { to: '/international', label: 'International Exams', short: 'Exams', icon: Award, color: 'var(--indigo)', tab: true, also: ['/ielts', '/toefl', '/itep'] },
   { to: '/progress', label: 'Progress', icon: TrendingUp, color: 'var(--teal)' },
   { to: '/portfolio', label: 'My work', icon: FolderOpen, color: 'var(--mint)' },
   { to: '/notes', label: 'My notes', icon: NotebookPen, color: 'var(--yellow)' },
   { to: '/profile', label: 'Profile', icon: UserRound, color: 'var(--label-2)' },
 ];
 
-export const isActive = (pathname: string, to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
+export const isActive = (pathname: string, to: string, also: string[] = []) => (to === '/' ? pathname === '/' : [to, ...also].some((p) => pathname.startsWith(p)));

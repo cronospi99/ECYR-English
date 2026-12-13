@@ -1,0 +1,90 @@
+[
+  {
+    "id": "w1-01",
+    "title": "A Favorite Place in Town",
+    "prompt": "Describe a place in your town or city where you like to spend your free time. Why do you enjoy going there?",
+    "tips_es": [
+      "Empieza nombrando el lugar y diciendo dónde está.",
+      "Usa 2 o 3 detalles concretos: qué hay, qué haces allí y con quién.",
+      "Termina con una oración que explique por qué es especial para ti."
+    ],
+    "model": "My favorite place in my town is a small park near my house. It has tall mango trees, a little pond with ducks, and several wooden benches. I usually go there on Sunday afternoons with my younger brother. We walk around the pond, play with a ball, and sometimes buy a cold lemonade from a street vendor. I like this park because it is calm and green, even though it is close to a busy street. It is the perfect place to relax after a long week of classes. Also, I often see my neighbors there, so it feels friendly and safe. For me, it is the best spot in town."
+  },
+  {
+    "id": "w1-02",
+    "title": "A Traditional Dish",
+    "prompt": "What is your favorite traditional dish from your country or region? When do you usually eat it, and who prepares it?",
+    "tips_es": [
+      "Explica brevemente qué es el plato y sus ingredientes principales.",
+      "Responde las dos preguntas: cuándo lo comes y quién lo prepara.",
+      "Usa el presente simple para hablar de costumbres (usually, often, always)."
+    ],
+    "model": "My favorite traditional dish is ajiaco, a thick chicken and potato soup from Bogotá. It is made with three kinds of potatoes, corn on the cob, and a special herb called guascas. People usually serve it with cream, capers, avocado, and white rice on the side. In my family, my grandmother prepares ajiaco on special Sundays, especially when relatives visit. She starts cooking early in the morning, and the whole house smells delicious. I love this dish because it is warm and filling, perfect for a cold or rainy day. More importantly, it reminds me of long family lunches full of laughter and good conversation."
+  },
+  {
+    "id": "w1-03",
+    "title": "A Family Celebration",
+    "prompt": "Write about a holiday or celebration that you enjoy with your family. What do you usually do on that day?",
+    "tips_es": [
+      "Di el nombre de la celebración y cuándo ocurre.",
+      "Describe 3 o 4 actividades en orden usando conectores como first, after that, finally.",
+      "Incluye cómo te sientes durante esa celebración."
+    ],
+    "model": "The celebration I enjoy most with my family is the Christmas novena. Every year, from December 16 to December 24, we meet at a different relative's house each night. We pray together, sing traditional Christmas songs called villancicos, and play small instruments like maracas and tambourines. After that, we eat buñuelos and natilla, which are typical Colombian Christmas foods. The children run around and play, while the adults talk and laugh. I love the novenas because they bring the whole family together, even cousins I rarely see during the year. For me, these nights are the most special part of the holiday season."
+  },
+  {
+    "id": "w1-04",
+    "title": "My Daily Commute",
+    "prompt": "How do you usually get to school or work? Describe the trip and explain how you feel about it.",
+    "tips_es": [
+      "Menciona el medio de transporte, la duración y lo que ves o haces en el camino.",
+      "Incluye una ventaja y una desventaja de tu recorrido.",
+      "Puedes cerrar con un plan o deseo para el futuro (I would like to...)."
+    ],
+    "model": "I usually go to the university by bus. Every morning, I walk five minutes to the bus stop near my house and wait for the bus, which comes every ten minutes. The trip takes about forty minutes because there is a lot of traffic, especially at seven in the morning. The bus is often crowded, so I don't always get a seat. However, I try to use the time well. I listen to podcasts in English or review my notes for class. Sometimes the trip feels long and tiring, but it is cheap and fairly safe. In the future, I would like to buy a bicycle to save time."
+  },
+  {
+    "id": "w1-05",
+    "title": "A Hobby I Enjoy",
+    "prompt": "Describe a hobby you enjoy in your free time. How and when did you start doing it?",
+    "tips_es": [
+      "Usa el pasado simple para contar cómo empezaste (started, learned, practiced).",
+      "Usa el presente simple para decir con qué frecuencia lo haces ahora.",
+      "Explica qué beneficio te trae ese pasatiempo."
+    ],
+    "model": "One hobby I really enjoy is playing the guitar. I started when I was fourteen years old. My uncle had an old guitar at his house, and one afternoon he taught me three basic chords. I practiced them every day until my fingers hurt! Later, I began watching free video lessons online to learn new songs. Now I play for about thirty minutes almost every evening. I mostly play pop and some Colombian music, like vallenato. Playing the guitar helps me relax and forget about stress. Sometimes I play at family parties, and everyone sings along. It makes me feel proud and happy."
+  },
+  {
+    "id": "w1-06",
+    "title": "My Most Useful App",
+    "prompt": "Which app on your phone do you use the most? Explain what you use it for and how it helps you.",
+    "tips_es": [
+      "Describe el tipo de app sin necesidad de dar muchos detalles técnicos.",
+      "Da un ejemplo concreto de cómo la usas en tu semana.",
+      "Compara tu vida antes y después de usarla para mostrar cómo te ayuda."
+    ],
+    "model": "The app I use the most on my phone is a calendar app. I use it to organize my classes, homework deadlines, and appointments. Every Sunday night, I open the app and plan my whole week. I add reminders for important tasks, so my phone tells me what to do and when. For example, it reminds me to study two days before an exam. Before I started using it, I often forgot things and felt stressed. Now I feel much more organized and calm. I also share some events with my family, so they know when I am busy. It is simple, but it really helps me."
+  },
+  {
+    "id": "w1-07",
+    "title": "A Short Trip",
+    "prompt": "Write about a short trip you took recently. Where did you go, who went with you, and what did you do there?",
+    "tips_es": [
+      "Responde las tres preguntas: dónde, con quién y qué hiciste.",
+      "Usa el pasado simple y revisa los verbos irregulares (went, took, saw).",
+      "Agrega un detalle memorable y una opinión final sobre el viaje."
+    ],
+    "model": "Last December, I took a short trip to Salento, a small town in the coffee region of Colombia. I went with two of my best friends from school. We traveled by bus, and the trip took about six hours. On the first day, we walked around the colorful streets and tried a delicious trout dish. The next morning, we visited the Cocora Valley, where we saw the famous wax palms, the tallest palm trees in the world. We hiked for almost five hours, and the views were amazing. It was tiring but fun. I would love to go back someday with my family."
+  },
+  {
+    "id": "w1-08",
+    "title": "A Healthy Habit",
+    "prompt": "Describe one healthy habit that you have. Why is this habit important to you?",
+    "tips_es": [
+      "Presenta el hábito en la primera oración.",
+      "Cuenta cómo o por qué empezaste ese hábito.",
+      "Explica los resultados o beneficios que has notado."
+    ],
+    "model": "One healthy habit I have is drinking a lot of water every day. I always carry a reusable bottle in my backpack, and I try to drink at least two liters before night. I started this habit two years ago because I often had headaches and felt tired in the afternoon. A doctor told me I was not drinking enough water. After a few weeks of drinking more, I felt much better and had more energy for my classes. This habit is important to me because it is simple, free, and good for my body. Now I also drink less soda, which is another healthy change."
+  }
+]

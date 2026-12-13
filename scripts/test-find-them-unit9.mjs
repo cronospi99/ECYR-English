@@ -253,5 +253,24 @@ for (const scene of SCENES) {
   ok(!desc.ALL_CLAUSES.some((c) => /^(eyes|posture)|hairColor:dark/.test(c.id)), 'normal levels do not see preset clauses');
 }
 
+// deslizador de dificultad en el preset de las clases 37–38: tamaño y una sola solución en todas las estrellas
+{
+  const df = await jiti.import(F('difficulty.ts'));
+  for (const st of [1, 2, 3, 4, 5]) for (const mobile of [false, true]) {
+    const d = df.diffSpec(st, mobile);
+    for (let i = 0; i < 60; i++) {
+      const scene = ['park', 'station', 'festival', 'beach'][i % 4], round = i % 10;
+      const o = i % 3 === 2
+        ? { scene, template: ['T1', 'T2', 'T3', 'T4', 'T5'][i % 5], n: 3, size: d.sizeChallenge + ((i * 7) % 7) - 3, near: d.near }
+        : { scene, round, size: df.size9For(d, round), near: d.near };
+      const p = u9.makePuzzle9(i * 104729 + st, o);
+      ok(u9.countMatches9(p) === 1 && p.crowd.length === o.size, `${st}★ ${mobile ? 'phone' : 'big'} ${i}: ${u9.countMatches9(p)} solutions, size ${p.crowd.length}/${o.size}`);
+      if (i < 8) {
+        const w = lay.layoutCrowd(p.crowd, i + 1, { scene });
+        ok(w.items.length === p.crowd.length, `${st}★ ${i}: layout fits`);
+      }
+    }
+  }
+}
 console.log(`${pass} ok, ${fail} fail`);
 process.exit(fail ? 1 : 0);

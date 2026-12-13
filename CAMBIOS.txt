@@ -29,6 +29,60 @@ Sin pasos en Supabase. Sin cambios en textos, audios ni imágenes.
     inicio con tamaño cómodo para el dedo; los buscadores ya no hacen zoom en
     iPhone al escribir.
 
+DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: IELTS, TOEFL E iTEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni se cambió ningún texto ni audio: IELTS
+y TOEFL siguen igual, solo se reagruparon.
+
+  • Nueva sección "International Exams" (/international, pestaña "Exams"):
+    reúne IELTS, TOEFL iBT e iTEP Academic en un solo lugar, con el puntaje
+    estimado de cada uno, una tabla comparativa, la equivalencia con el MCER
+    y una guía de cuál conviene según el objetivo.
+  • IELTS, TOEFL e iTEP vuelven a "International Exams" con el botón atrás,
+    y el menú marca la sección como activa en cualquiera de los tres.
+  • Nuevo modo iTEP Academic (/itep), con el formato oficial: Grammar
+    (completar y encontrar el error), Listening (diálogos cortos,
+    conversación y clase), Reading (dos textos), Writing (dos tareas) y
+    Speaking (dos tareas con tiempo de preparación y de respuesta).
+  • 184 ítems originales en 11 partes y 4 simulacros completos con reloj por
+    sección y reporte en la escala 0–6 de iTEP con su nivel MCER.
+    Escritura y habla se pueden calificar con IA (opcional).
+  • Pruebas: npm run test:itep valida todo el contenido iTEP; las pruebas en
+    navegador abren /international, /itep, tres prácticas y un simulacro.
+  • Los puntajes son estimaciones para practicar, no puntajes oficiales.
+
+======================================================================
+DICIEMBRE 2026 — FIND THEM! MÁS VIVO Y WHERE IS IT SIN MODO EN VIVO
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Where Is It: se quitó el modo por equipos (QR). El juego, sus textos y
+    sus audios siguen igual. Los enlaces viejos a /games/where-is-it/live
+    vuelven al juego.
+  • Find Them: deslizador de dificultad al inicio (1 a 5 estrellas: Muy
+    fácil, Fácil, Media, Difícil, Experto). Cambia el tamaño de la multitud
+    (de 24 a 110 personas; en celular hasta 80), cuánta gente se parece a la
+    persona buscada (de 35 % a 76 % difieren en un solo detalle) y cuánta
+    gente camina. Se guarda en el equipo. En el modo por equipos el docente
+    también lo elige y todos los celulares arman la misma multitud.
+  • Find Them abre por defecto en la práctica de las clases 37–38 (Unit 9,
+    "What do they look like?"); los niveles A1–C1 siguen debajo.
+  • Escena con vida y física ligera: palomas (gaviotas en la playa) que
+    caminan, picotean y salen volando al tocar cerca o cuando pasa la
+    pelota; pelota de fútbol o de playa que rebota y choca con la gente;
+    hojas que caen con viento en el parque; globos que suben en el
+    festival; bandadas en el cielo; confeti con física al acertar. Tocar la
+    escena empuja la pelota y espanta a los pájaros. Es solo decoración: no
+    cambia la respuesta. Con "reducir movimiento" no aparece.
+  • Render: perspectiva aérea por profundidad (la gente del fondo un poco
+    más clara y suave, como el aire real) y hasta 28 personas caminando
+    (12 en celular).
+  • Pruebas: deslizador (5 niveles × 5 niveles CEFR y preset Unit 9, una
+    sola respuesta siempre), física sin valores inválidos y prueba de
+    navegador nueva (e2e/findthem.spec.ts) con capturas en ramas e2e/**.
+
 
 ======================================================================
 DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 4)
@@ -2841,3 +2895,14 @@ Contenido C2 ×3
 - Rendimiento y errores: la vista del garaje reutiliza un solo renderizador (antes creaba uno nuevo cada vez y se quedaba sin memoria de video), el audio se pausa con la pestaña oculta, el minimapa se dibuja a 20 por segundo, la cámara no crea objetos cada cuadro, el control de calidad conserva su nivel entre partidas, y el tráfico se ajusta a cada turno. Corregidos: resultados repetidos, pasajeros recogidos dos veces, preguntas que se respondían solas con tecla sostenida, mensajes de red inválidos en clase, sonido de choque repetido y música que se aceleraba al volver a la pestaña.
 - Todo el arte, nombres y sonidos son propios (generados en código).
 - Probado: typecheck del juego, build completo de Da World/Taxi Rush, simulación de atascos (0 de 40) y de rampas (despega y aterriza en las 5, en ambos sentidos). No se pudo probar en pantalla: el entorno no permite descargar Chromium.
+
+== Taxi Rush: segunda pasada de gráficas y efectos ==
+- Llama de escape azul y naranja detrás del taxi mientras se usa el turbo o el Crazy Dash (con brillo en la noche).
+- Líneas de velocidad en los bordes de la pantalla desde unos 100 km/h, más fuertes con turbo; se apagan solas en calidad baja.
+- Onda de choque en el pavimento al aterrizar fuerte de una rampa y al hacer el Crazy Dash.
+- De noche los faros proyectan dos haces de luz suaves sobre la calle (sin luces reales, así no cuesta sombras ni iluminación extra).
+- La cámara se inclina unos grados al derrapar, como en los arcade de carreras.
+- La noche ya no queda con tono café: el color del juego se enfría y baja la saturación al oscurecer para que el neón resalte.
+- Fluidez: el humo de llantas y el post-proceso ya no crean objetos en cada cuadro (menos pausas del recolector de memoria en celulares), y el humo sigue la altura del taxi en las rampas.
+- Costo: 1 a 5 dibujos extra solo cuando el efecto está activo; todo lo inactivo se oculta.
+- Probado: typecheck y build completo de Da World/Taxi Rush. No se pudo ver en pantalla: el navegador de pruebas disponible no tiene WebGL.

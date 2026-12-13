@@ -1,0 +1,200 @@
+[
+  {
+    "id": "w2-01",
+    "title": "Free University Education",
+    "prompt": "Some people believe that university education should be free for everyone and paid for by the government. Others think students should pay at least part of the cost themselves. Which view do you agree with? Use specific reasons and examples to support your answer.",
+    "plan_es": [
+      "Introducción: presenta el debate y deja clara tu posición (por ejemplo, universidad pública gratuita con requisitos académicos).",
+      "Párrafo 1: primera razón: igualdad de oportunidades para estudiantes de bajos recursos, con un ejemplo concreto.",
+      "Párrafo 2: segunda razón: beneficios para la sociedad; reconoce el argumento del costo y respóndelo.",
+      "Conclusión: resume tus razones y repite tu opinión con otras palabras."
+    ],
+    "tips_es": [
+      "Escribe tu opinión desde la introducción; no la dejes para el final.",
+      "Cada párrafo del cuerpo debe tener una idea principal y un ejemplo concreto.",
+      "Menciona el punto de vista contrario y explica por qué no te convence.",
+      "Reserva 2 o 3 minutos para revisar concordancia, artículos y ortografía."
+    ],
+    "useful": [
+      "From my perspective,",
+      "There is no doubt that",
+      "A clear example of this is",
+      "Admittedly, ...; however,",
+      "In the long run,",
+      "All things considered,"
+    ],
+    "model": "Access to higher education is one of the most debated issues in many countries, including Colombia. While some argue that students should contribute to the cost of their studies, I firmly believe that public universities should be free, as long as students meet certain academic requirements.\n\nThe main reason for my position is equality of opportunity. Talented young people from low-income families often abandon their dreams of studying because they simply cannot afford tuition, books, and transportation. For instance, a brilliant student from a small rural town may end up in a low-paid job instead of becoming an engineer or a doctor. Free education removes this barrier and allows people to be judged by their effort, not by their parents' income. In this way, education becomes a real path out of poverty rather than a privilege for a few.\n\nFurthermore, investing in free education benefits society as a whole. A more educated population tends to be more productive, more innovative, and more involved in civic life. Admittedly, critics claim that free tuition is too expensive for governments and that students value their education less when they do not pay for it. However, this problem can be solved by requiring good grades to keep the benefit, which encourages responsibility without excluding anyone.\n\nIn conclusion, although free university education requires significant public spending, I am convinced that it is a worthwhile investment. It gives every capable student a fair chance to succeed, and in the long run, the whole country benefits from a better-prepared, more competitive workforce."
+  },
+  {
+    "id": "w2-02",
+    "title": "Working from Home or at the Office",
+    "prompt": "Since the pandemic, many companies have allowed employees to work from home. Some people think this is the best way to work, while others believe employees are more effective when they work together in an office. Which opinion do you agree with? Give specific reasons and examples.",
+    "plan_es": [
+      "Introducción: reconoce la popularidad del trabajo remoto y expresa tu postura (la oficina es más efectiva).",
+      "Párrafo 1: el aprendizaje es más rápido cuando hay colegas cerca; ejemplo de un empleado nuevo.",
+      "Párrafo 2: la interacción cara a cara genera confianza y creatividad; concede la ventaja de ahorrar tiempo de transporte y respóndela.",
+      "Conclusión: resume y propone una solución equilibrada sin cambiar tu posición."
+    ],
+    "tips_es": [
+      "Elige un lado claro; si propones una solución mixta, que no contradiga tu opinión principal.",
+      "Usa ejemplos de situaciones laborales reales y específicas.",
+      "Varía los conectores: first of all, in addition, nevertheless, to sum up."
+    ],
+    "useful": [
+      "Although ... offers undeniable advantages,",
+      "First of all,",
+      "It is true that ...; nevertheless,",
+      "This benefit does not outweigh",
+      "To sum up,"
+    ],
+    "model": "Over the last few years, working from home has gone from a rare privilege to a common practice. Although remote work offers undeniable comfort, I believe that employees are generally more effective when they share a physical workplace, especially at the beginning of their careers.\n\nFirst of all, working in an office makes learning faster. When new employees sit near experienced colleagues, they can ask quick questions, observe how problems are solved, and receive immediate feedback. A junior accountant, for example, learns far more by watching a senior colleague handle a difficult client than by reading instructions in an email. At home, these small but valuable moments of learning rarely happen. As a result, remote beginners may take much longer to become confident and independent professionals.\n\nIn addition, face-to-face interaction builds trust and creativity. Teams that meet in person tend to communicate more openly and develop stronger relationships, which makes cooperation easier when deadlines are tight. Many good ideas also appear during informal conversations over coffee rather than in scheduled video calls. It is true that remote work saves commuting time, which is a serious advantage in cities with heavy traffic like Bogotá. Nevertheless, this benefit does not outweigh the loss of collaboration and mentorship.\n\nTo sum up, while working from home can be convenient for certain tasks, I am convinced that offices remain the best environment for most employees. Companies could offer one or two remote days per week, but the shared workplace should continue to be the center of professional life."
+  },
+  {
+    "id": "w2-03",
+    "title": "Public Transportation or Roads",
+    "prompt": "Many growing cities have limited budgets for transportation. Some people think the money should be spent on public transportation, such as metro and bus systems. Others believe it is more important to build and improve roads for cars. Which approach do you agree with? Use specific reasons and examples.",
+    "plan_es": [
+      "Introducción: contexto del crecimiento urbano y tu postura (priorizar el transporte público).",
+      "Párrafo 1: eficiencia: un metro o un sistema de buses mueve a más personas; ejemplo de una ciudad latinoamericana.",
+      "Párrafo 2: medio ambiente y salud; reconoce que las vías siguen siendo necesarias.",
+      "Conclusión: resume y cierra con una recomendación clara."
+    ],
+    "tips_es": [
+      "Usa ejemplos de ciudades que conozcas, como Medellín o Bogotá.",
+      "Compara las dos opciones con estructuras como whereas o by contrast.",
+      "Evita repetir 'I think'; usa expresiones más formales."
+    ],
+    "useful": [
+      "In my view,",
+      "The most important argument is",
+      "Whereas ..., ...",
+      "By contrast,",
+      "Of course, ...; however,",
+      "If cities want to ..., they must"
+    ],
+    "model": "As Latin American cities continue to grow, deciding how to spend limited transportation budgets has become an urgent question. In my view, governments should prioritize public transportation over new roads, because it serves more people and creates more sustainable cities.\n\nThe most important argument is efficiency. A single metro line or bus rapid transit system can move tens of thousands of passengers per hour, whereas a new road quickly fills with private cars. Medellín's metro, for instance, has transformed daily life for many residents by connecting distant neighborhoods with the city center in a fraction of the time. Building more lanes, by contrast, often attracts additional traffic, so congestion returns within a few years. In other words, roads alone rarely solve the problem they were built to fix.\n\nAnother key reason is the environment and public health. Cars are one of the main sources of air pollution in large cities, and poor air quality contributes to respiratory diseases, especially among children and the elderly. Investing in clean, reliable buses and trains encourages people to leave their cars at home. Of course, roads are still necessary for deliveries, emergency vehicles, and rural connections, and they cannot be ignored completely. However, they should not receive the largest share of the budget.\n\nIn conclusion, public transportation offers a more efficient, fair, and environmentally friendly solution to urban mobility. If cities want to reduce traffic and improve their residents' quality of life, they must put trains and buses, not private cars, at the center of their plans."
+  },
+  {
+    "id": "w2-04",
+    "title": "Who Should Protect the Environment?",
+    "prompt": "Some people say that protecting the environment is mainly the responsibility of individuals, who should change their daily habits. Others argue that governments and large companies should take the main responsibility. Which view do you agree with? Support your answer with specific reasons and examples.",
+    "plan_es": [
+      "Introducción: presenta el problema ambiental y tu postura (gobiernos y empresas tienen la mayor responsabilidad).",
+      "Párrafo 1: la escala del problema; ejemplo de la deforestación en la Amazonía.",
+      "Párrafo 2: las instituciones cambian las opciones de todos; concede el papel de los consumidores.",
+      "Conclusión: todos participan, pero la mayor carga es de quienes tienen más poder."
+    ],
+    "tips_es": [
+      "No niegues por completo el otro lado: reconoce su parte de verdad y luego explica tu postura.",
+      "Usa cifras o ejemplos generales sin inventar datos exactos que no conoces.",
+      "Termina con una idea que conecte a gobiernos, empresas y ciudadanos."
+    ],
+    "useful": [
+      "I strongly believe that",
+      "Compared with",
+      "On that scale,",
+      "This is partly true, yet",
+      "The heaviest responsibility belongs to"
+    ],
+    "model": "Climate change and pollution are among the greatest challenges of our time, and people often disagree about who should lead the response. Although individual actions matter, I strongly believe that governments and large companies must take the main responsibility for protecting the environment.\n\nThe first reason is the scale of the problem. A family that recycles and turns off the lights certainly helps, but its impact is tiny compared with that of a factory releasing tons of waste into a river or a company cutting down thousands of hectares of forest. In the Colombian Amazon, for instance, illegal deforestation for cattle ranching destroys more trees in a single month than any recycling campaign could ever compensate for. Only strong laws and serious enforcement can stop damage on that scale.\n\nSecondly, governments and companies have the power to change the options available to everyone. When a city invests in clean public transport or a supermarket replaces plastic packaging with biodegradable materials, millions of people automatically live more sustainably without making extra effort. Admittedly, some argue that consumers drive the market and that changing personal habits sends a strong message. This is partly true, yet individuals can only choose from the alternatives that institutions provide.\n\nIn conclusion, protecting the planet requires the participation of everyone, but the heaviest responsibility belongs to those with the most power and resources. Governments must create and enforce clear rules, and companies must transform the way they produce, while citizens support these changes through their daily choices."
+  },
+  {
+    "id": "w2-05",
+    "title": "Social Media and Teenagers",
+    "prompt": "Some people believe that children under 16 should not be allowed to have social media accounts. Others think that parents, not laws, should decide when their children can use social media. Which opinion do you agree with? Use specific reasons and examples to support your view.",
+    "plan_es": [
+      "Introducción: menciona el debate sobre prohibir las redes a menores y tu postura (deben decidir los padres).",
+      "Párrafo 1: cada niño es diferente; contrasta dos ejemplos de adolescentes.",
+      "Párrafo 2: las prohibiciones son difíciles de aplicar; propone reglas familiares y el papel de las plataformas.",
+      "Conclusión: resume y cierra con una solución equilibrada."
+    ],
+    "tips_es": [
+      "Contrastar dos ejemplos concretos hace tu argumento más convincente.",
+      "Usa vocabulario preciso: enforce, guidance, vulnerabilities, harmful content.",
+      "Incluye una concesión breve para mostrar pensamiento crítico.",
+      "Cuida la longitud: unas 250 palabras son suficientes; no te pases demasiado."
+    ],
+    "useful": [
+      "While I understand the concern behind",
+      "To begin with,",
+      "Moreover,",
+      "A more effective approach is",
+      "Of course, ... still have a role:",
+      "In short,"
+    ],
+    "model": "Social media has become part of everyday life, even for very young people, and some countries are now considering laws to ban accounts for anyone under sixteen. While I understand the concern behind these proposals, I believe that parents, rather than governments, are in the best position to decide when their children are ready.\n\nTo begin with, every child is different. A mature fourteen-year-old who uses social media to follow science channels or keep in touch with relatives abroad is in a very different situation from an anxious twelve-year-old who spends hours comparing themselves with influencers. Parents know their children's personalities, habits, and vulnerabilities far better than any law can. A general age limit ignores these important differences.\n\nMoreover, bans are extremely difficult to enforce. Teenagers are often more skilled with technology than adults, and many would simply lie about their age or use a friend's account. In that case, they would be using social media secretly, without any guidance at all. A more effective approach is for parents to set clear rules, such as time limits or keeping phones out of bedrooms at night, and to talk openly about online risks. Of course, governments still have a role: they should force platforms to protect young users' data and remove harmful content.\n\nIn short, protecting children online is essential, but a strict legal ban is not the best solution. Informed parents, supported by responsible platforms, can guide young people toward healthier digital habits."
+  },
+  {
+    "id": "w2-06",
+    "title": "Tourism and Local Communities",
+    "prompt": "In recent years, tourism has grown quickly in many parts of Latin America. Some people think tourism mainly benefits local communities, while others believe it causes more problems than benefits. Which view do you agree with? Use specific reasons and examples.",
+    "plan_es": [
+      "Introducción: menciona destinos que han crecido y tu postura (beneficia si se gestiona bien).",
+      "Párrafo 1: beneficios económicos; ejemplo de familias de una región turística.",
+      "Párrafo 2: preservación de la cultura y la naturaleza; reconoce problemas como el alza de arriendos.",
+      "Conclusión: el turismo es una herramienta de desarrollo con reglas claras."
+    ],
+    "tips_es": [
+      "Los ejemplos locales (Cartagena, Salento, Medellín) hacen tu ensayo más auténtico.",
+      "Muestra matices: tu opinión puede tener una condición (when it is properly managed).",
+      "Distingue entre la causa real de un problema y el tema del debate."
+    ],
+    "useful": [
+      "Although ... undoubtedly creates some challenges,",
+      "The most obvious advantage is",
+      "In addition,",
+      "These problems are usually the result of",
+      "All things considered,"
+    ],
+    "model": "Over the past decade, destinations such as Cartagena, Medellín, and the Coffee Region have welcomed record numbers of international visitors. Although tourism undoubtedly creates some challenges, I believe that, when it is properly managed, it brings far more benefits than problems to local communities.\n\nThe most obvious advantage is economic. Tourism creates jobs not only in hotels and restaurants but also for taxi drivers, tour guides, artisans, and small farmers who sell their products to visitors. In towns like Salento, many families who once depended entirely on coffee prices now earn a more stable income by offering guided farm tours and homemade meals. This money stays in the community and allows parents to invest in their children's education.\n\nIn addition, tourism can help preserve culture and nature. When travelers are willing to pay to see traditional dances, local crafts, or protected forests, communities have a strong reason to keep these traditions and ecosystems alive. It is true that mass tourism can raise housing prices and damage fragile environments, as residents of some historic neighborhoods have complained. However, these problems are usually the result of poor planning rather than of tourism itself. Limits on short-term rentals and on visitor numbers in sensitive areas can reduce the negative effects.\n\nAll things considered, tourism is a powerful tool for development. If local authorities establish clear regulations and involve residents in decision-making, communities can enjoy its economic and cultural benefits while protecting the places that make them special."
+  },
+  {
+    "id": "w2-07",
+    "title": "Artificial Intelligence in Schools",
+    "prompt": "Artificial intelligence tools can now write texts, solve math problems, and answer almost any question. Some people think schools should ban these tools because students will stop thinking for themselves. Others believe schools should teach students how to use them. Which opinion do you agree with? Give specific reasons and examples.",
+    "plan_es": [
+      "Introducción: la IA llegó a las aulas; tu postura (enseñar a usarla, no prohibirla).",
+      "Párrafo 1: prohibirla es casi imposible y deja a los estudiantes sin preparación para el mundo laboral.",
+      "Párrafo 2: bien usada, la IA fortalece el aprendizaje; reconoce el riesgo de copiar y propone soluciones.",
+      "Conclusión: la IA es permanente; las escuelas deben formar pensamiento crítico."
+    ],
+    "tips_es": [
+      "Usa first y second para organizar tus dos razones principales.",
+      "Da un ejemplo de uso responsable que se relacione con tu propia experiencia de aprendizaje.",
+      "Propón una solución práctica al problema que plantea el otro lado.",
+      "Evita frases demasiado generales como 'technology is good'."
+    ],
+    "useful": [
+      "I am convinced that",
+      "would leave students unprepared for",
+      "When used correctly,",
+      "Nevertheless, this problem can be addressed by",
+      "Rather than ..., schools should"
+    ],
+    "model": "Artificial intelligence has entered classrooms faster than most teachers expected, and schools are now deciding how to respond. Although I understand the fear that students might stop thinking independently, I am convinced that schools should teach students to use these tools wisely instead of banning them.\n\nFirst, a ban would be almost impossible to enforce and would leave students unprepared for the real world. AI tools are available on every phone, so students would continue using them at home, only without any guidance. Meanwhile, universities and employers increasingly expect people to work alongside AI. A graduate who knows how to write effective instructions, check facts, and edit an AI-generated draft will have a clear advantage in the job market.\n\nSecond, when used correctly, AI can actually strengthen learning. For example, a student who struggles with English writing can ask a chatbot to explain why a sentence is incorrect, rather than simply copying a corrected version. Teachers can also use these tools to create personalized exercises for students at different levels. Admittedly, there is a real risk that some learners will use AI to complete assignments without effort. Nevertheless, this problem can be addressed by designing tasks that require personal reflection, oral presentations, and in-class writing.\n\nIn conclusion, AI is not a passing trend but a permanent part of modern life. Rather than pretending it does not exist, schools should help students develop the critical thinking needed to use it responsibly, turning a potential threat into a valuable educational resource."
+  },
+  {
+    "id": "w2-08",
+    "title": "Taxes on Sugary Drinks",
+    "prompt": "Some governments have introduced special taxes on sugary drinks and junk food to improve public health. Some people support these taxes, while others believe people should be free to decide what they eat and drink. Which position do you agree with? Use specific reasons and examples to support your answer.",
+    "plan_es": [
+      "Introducción: aumento de la obesidad y la diabetes; tu postura (a favor del impuesto).",
+      "Párrafo 1: el impuesto cambia el comportamiento de los consumidores; ejemplo de otro país.",
+      "Párrafo 2: las dietas poco saludables afectan a toda la sociedad; responde al argumento de la libertad personal.",
+      "Conclusión: el impuesto es justo y práctico, y genera recursos para la comunidad."
+    ],
+    "tips_es": [
+      "Separa claramente tus razones: una por párrafo.",
+      "Cuando respondas al argumento contrario, empieza reconociendo lo que tiene de cierto.",
+      "Usa vocabulario de salud pública: chronic disease, consumption, health system."
+    ],
+    "useful": [
+      "The strongest argument in favor of ... is",
+      "Furthermore,",
+      "... does not only affect ...; it affects",
+      "I agree that ..., but",
+      "To conclude,"
+    ],
+    "model": "Rates of obesity and diabetes are rising in many countries, and several governments, including Colombia's, have introduced taxes on sugary drinks and ultra-processed foods. Although some people see these taxes as an attack on personal freedom, I believe they are a reasonable and effective way to protect public health.\n\nThe strongest argument in favor of these taxes is that they change behavior. When the price of a soda increases, many consumers, especially young people with limited budgets, choose water or natural juice instead. Studies from countries such as Mexico have shown a noticeable drop in the purchase of sugary drinks after similar taxes were introduced. Even a small reduction in consumption can prevent thousands of cases of chronic disease over time.\n\nFurthermore, unhealthy diets do not only affect individuals; they affect society as a whole. Treating diabetes, heart disease, and other diet-related illnesses costs public health systems enormous amounts of money, which ultimately comes from all taxpayers. The money collected from these taxes can be invested in hospitals, school meals, or sports programs. Critics argue that adults should be free to make their own choices. I agree that freedom matters, but these taxes do not ban any product; they simply make people consider the true cost of their decisions.\n\nTo conclude, taxes on sugary drinks and junk food are a fair and practical tool. They respect people's freedom to choose while encouraging healthier habits and generating resources that benefit the entire community."
+  }
+]

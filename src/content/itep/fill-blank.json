@@ -1,0 +1,678 @@
+[
+  {
+    "id": "fb-01",
+    "sentence": "There ___ many students in the library this morning.",
+    "options": [
+      "was",
+      "is",
+      "were",
+      "be"
+    ],
+    "answer": 2,
+    "explain_es": "Con \"there\" + sustantivo plural (many students) el verbo va en plural, y \"this morning\" en contexto pasado pide \"were\".",
+    "level": "A2"
+  },
+  {
+    "id": "fb-02",
+    "sentence": "This laptop is ___ than the one I bought last year.",
+    "options": [
+      "lighter",
+      "more light",
+      "lightest",
+      "more lighter"
+    ],
+    "answer": 0,
+    "explain_es": "Los adjetivos cortos de una sílaba forman el comparativo con -er + than (light → lighter); no se combina con \"more\".",
+    "level": "A2"
+  },
+  {
+    "id": "fb-03",
+    "sentence": "Our team has worked on this project ___ three months.",
+    "options": [
+      "since",
+      "during",
+      "ago",
+      "for"
+    ],
+    "answer": 3,
+    "explain_es": "Con el presente perfecto se usa \"for\" + un periodo de tiempo (three months); \"since\" va con un punto de inicio.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-04",
+    "sentence": "Many visitors to Cartagena enjoy ___ along the old city walls at sunset.",
+    "options": [
+      "to walk",
+      "walking",
+      "walk",
+      "walked"
+    ],
+    "answer": 1,
+    "explain_es": "El verbo \"enjoy\" va seguido de gerundio (-ing), nunca de infinitivo.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-05",
+    "sentence": "If it ___ tomorrow, the field trip to the botanical garden will be canceled.",
+    "options": [
+      "rains",
+      "will rain",
+      "rained",
+      "would rain"
+    ],
+    "answer": 0,
+    "explain_es": "Primer condicional: if + presente simple, will + verbo. No se usa \"will\" en la cláusula con if.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-06",
+    "sentence": "The new science building ___ yet, so classes are still held in the old one.",
+    "options": [
+      "hasn't finished",
+      "isn't finishing",
+      "hasn't been finishing",
+      "hasn't been finished"
+    ],
+    "answer": 3,
+    "explain_es": "Se necesita la voz pasiva en presente perfecto (has/hasn't been + participio) porque el edificio no realiza la acción, la recibe.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-07",
+    "sentence": "The researcher ___ article was published last month will give a talk on campus.",
+    "options": [
+      "who",
+      "whose",
+      "whom",
+      "which"
+    ],
+    "answer": 1,
+    "explain_es": "\"Whose\" es el pronombre relativo posesivo: el artículo pertenece a la investigadora.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-08",
+    "sentence": "___ the heavy traffic, we arrived at the conference on time.",
+    "options": [
+      "Although",
+      "However",
+      "Despite",
+      "Even though"
+    ],
+    "answer": 2,
+    "explain_es": "\"Despite\" va seguido de un sustantivo o frase nominal (the heavy traffic); \"although\" y \"even though\" necesitan una oración con sujeto y verbo.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-09",
+    "sentence": "You ___ have left your phone on the bus; I saw you using it in the cafeteria after we got off.",
+    "options": [
+      "must",
+      "should",
+      "would",
+      "can't"
+    ],
+    "answer": 3,
+    "explain_es": "\"Can't have + participio\" expresa una deducción negativa sobre el pasado: es imposible que haya pasado.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-10",
+    "sentence": "If I had accepted that job offer, I ___ in Bogotá now.",
+    "options": [
+      "would have worked",
+      "would be working",
+      "will work",
+      "had worked"
+    ],
+    "answer": 1,
+    "explain_es": "Condicional mixto: condición en el pasado (had accepted) con resultado en el presente (now), por eso se usa would + be + -ing / would + verbo.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-11",
+    "sentence": "I wish I ___ more attention during the safety briefing yesterday; now I don't know where the emergency exits are.",
+    "options": [
+      "paid",
+      "would pay",
+      "had paid",
+      "have paid"
+    ],
+    "answer": 2,
+    "explain_es": "Para lamentar algo del pasado se usa wish + pasado perfecto (had + participio).",
+    "level": "C1"
+  },
+  {
+    "id": "fb-12",
+    "sentence": "Not only ___ the deadline, but they also went over budget.",
+    "options": [
+      "did they miss",
+      "they missed",
+      "they did miss",
+      "missed they"
+    ],
+    "answer": 0,
+    "explain_es": "Al iniciar con \"Not only\" se invierte el sujeto y el auxiliar, como en una pregunta (did they miss).",
+    "level": "C1"
+  },
+  {
+    "id": "fb-13",
+    "sentence": "The university requires that every applicant ___ an official transcript before the deadline.",
+    "options": [
+      "submits",
+      "submit",
+      "submitted",
+      "will submit"
+    ],
+    "answer": 1,
+    "explain_es": "Después de verbos como \"require\", \"insist\" o \"recommend\" + that, el inglés estadounidense usa el subjuntivo: la forma base del verbo sin -s.",
+    "level": "C2"
+  },
+  {
+    "id": "fb-14",
+    "sentence": "My brother usually ___ to work by bus, but today he is driving.",
+    "options": [
+      "go",
+      "is going",
+      "goes",
+      "going"
+    ],
+    "answer": 2,
+    "explain_es": "Para hábitos (usually) se usa el presente simple; con tercera persona singular el verbo lleva -s/-es (goes).",
+    "level": "A2"
+  },
+  {
+    "id": "fb-15",
+    "sentence": "I need ___ umbrella because it's starting to rain.",
+    "options": [
+      "an",
+      "a",
+      "some",
+      "much"
+    ],
+    "answer": 0,
+    "explain_es": "Se usa el artículo \"an\" antes de un sonido vocálico (umbrella); \"a\" va antes de sonido consonante.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-16",
+    "sentence": "We ___ a movie in the auditorium when the fire alarm suddenly went off.",
+    "options": [
+      "have watched",
+      "watch",
+      "are watching",
+      "were watching"
+    ],
+    "answer": 3,
+    "explain_es": "El pasado continuo (was/were + -ing) describe una acción en progreso que fue interrumpida por otra en pasado simple.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-17",
+    "sentence": "The box was ___ heavy for one person to carry.",
+    "options": [
+      "enough",
+      "such",
+      "too",
+      "much"
+    ],
+    "answer": 2,
+    "explain_es": "\"Too + adjetivo + for/to\" indica exceso; \"enough\" va después del adjetivo y \"such\" acompaña a un sustantivo.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-18",
+    "sentence": "At the interview, they asked me where ___.",
+    "options": [
+      "did I live",
+      "do I live",
+      "lived I",
+      "I lived"
+    ],
+    "answer": 3,
+    "explain_es": "En las preguntas indirectas (reported questions) se usa el orden de oración afirmativa (sujeto + verbo) y sin auxiliar \"do/did\".",
+    "level": "B1"
+  },
+  {
+    "id": "fb-19",
+    "sentence": "You won't be allowed into the chemistry lab ___ you wear safety goggles.",
+    "options": [
+      "if",
+      "unless",
+      "whether",
+      "in case"
+    ],
+    "answer": 1,
+    "explain_es": "\"Unless\" significa \"a menos que / si no\": no podrás entrar si no usas gafas de seguridad.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-20",
+    "sentence": "After two years in Bogotá, my cousin is used to ___ in cold weather.",
+    "options": [
+      "living",
+      "live",
+      "lived",
+      "have lived"
+    ],
+    "answer": 0,
+    "explain_es": "En \"be used to\" (estar acostumbrado a) la palabra \"to\" es preposición, por eso va seguida de gerundio (-ing).",
+    "level": "B2"
+  },
+  {
+    "id": "fb-21",
+    "sentence": "Scientists say there is ___ evidence that the new fertilizer harms local bees, so more studies are needed.",
+    "options": [
+      "little",
+      "few",
+      "a few",
+      "many"
+    ],
+    "answer": 0,
+    "explain_es": "\"Evidence\" es incontable, por lo que se usa \"little\" (poca); \"few\", \"a few\" y \"many\" son para sustantivos contables.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-22",
+    "sentence": "You ___ have told me the meeting was canceled; I drove all the way to campus for nothing.",
+    "options": [
+      "must",
+      "should",
+      "can",
+      "need"
+    ],
+    "answer": 1,
+    "explain_es": "\"Should have + participio\" expresa crítica o reproche sobre algo que no se hizo en el pasado.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-23",
+    "sentence": "___ the report twice, the manager finally noticed that several figures were missing.",
+    "options": [
+      "Having been read",
+      "To have read",
+      "Being read",
+      "Having read"
+    ],
+    "answer": 3,
+    "explain_es": "La cláusula de participio perfecto activo (Having + participio) indica una acción anterior realizada por el mismo sujeto (the manager).",
+    "level": "C1"
+  },
+  {
+    "id": "fb-24",
+    "sentence": "Rarely ___ such a large crowd at a university lecture.",
+    "options": [
+      "I have seen",
+      "I saw",
+      "have I seen",
+      "seen I have"
+    ],
+    "answer": 2,
+    "explain_es": "Con adverbios negativos o restrictivos al inicio (Rarely, Seldom, Never) se invierte el auxiliar y el sujeto.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-25",
+    "sentence": "If she weren't so afraid of flying, she ___ to the conference in Lima last week.",
+    "options": [
+      "would go",
+      "will go",
+      "had gone",
+      "would have gone"
+    ],
+    "answer": 3,
+    "explain_es": "Condicional mixto: una condición presente y permanente (weren't afraid) con un resultado en el pasado (last week) usa would have + participio.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-26",
+    "sentence": "It's high time the city council ___ something about air pollution downtown.",
+    "options": [
+      "did",
+      "does",
+      "will do",
+      "has done"
+    ],
+    "answer": 0,
+    "explain_es": "Después de \"It's (high) time\" + sujeto se usa el pasado simple con significado presente para decir que algo ya debería ocurrir.",
+    "level": "C2"
+  },
+  {
+    "id": "fb-27",
+    "sentence": "How ___ water do you drink every day?",
+    "options": [
+      "many",
+      "lot",
+      "much",
+      "more"
+    ],
+    "answer": 2,
+    "explain_es": "\"Water\" es incontable, por eso se pregunta con \"How much\"; \"How many\" es para sustantivos contables.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-28",
+    "sentence": "The final exam is ___ Monday morning.",
+    "options": [
+      "in",
+      "on",
+      "at",
+      "to"
+    ],
+    "answer": 1,
+    "explain_es": "Se usa \"on\" con días de la semana, también cuando se especifica la parte del día (on Monday morning).",
+    "level": "A2"
+  },
+  {
+    "id": "fb-29",
+    "sentence": "Caño Cristales is one of the ___ rivers in Colombia.",
+    "options": [
+      "more beautiful",
+      "most beautiful",
+      "beautifulest",
+      "most beautifulest"
+    ],
+    "answer": 1,
+    "explain_es": "\"One of the\" va con superlativo; los adjetivos largos forman el superlativo con \"the most\" sin añadir -est.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-30",
+    "sentence": "The students decided ___ a study group before the midterm.",
+    "options": [
+      "forming",
+      "form",
+      "formed",
+      "to form"
+    ],
+    "answer": 3,
+    "explain_es": "El verbo \"decide\" va seguido de infinitivo con \"to\".",
+    "level": "B1"
+  },
+  {
+    "id": "fb-31",
+    "sentence": "If I ___ you, I would ask the professor for an extension.",
+    "options": [
+      "were",
+      "am",
+      "would be",
+      "will be"
+    ],
+    "answer": 0,
+    "explain_es": "En el segundo condicional para dar consejos se usa \"If I were you\" (pasado subjuntivo de be).",
+    "level": "B1"
+  },
+  {
+    "id": "fb-32",
+    "sentence": "All applications must ___ by the end of the month.",
+    "options": [
+      "receive",
+      "have receive",
+      "be received",
+      "being received"
+    ],
+    "answer": 2,
+    "explain_es": "Pasiva con verbo modal: modal + be + participio. Las solicitudes no reciben, son recibidas.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-33",
+    "sentence": "The bus broke down on the way to the museum, ___ made us late for the tour.",
+    "options": [
+      "that",
+      "what",
+      "which",
+      "who"
+    ],
+    "answer": 2,
+    "explain_es": "En una cláusula relativa no restrictiva (después de coma) que se refiere a toda la oración anterior se usa \"which\"; \"that\" no se usa tras coma.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-34",
+    "sentence": "My sister loves the beach, ___ I prefer the mountains.",
+    "options": [
+      "despite",
+      "whereas",
+      "because of",
+      "so that"
+    ],
+    "answer": 1,
+    "explain_es": "\"Whereas\" es una conjunción que contrasta dos oraciones completas; \"despite\" y \"because of\" van con sustantivos.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-35",
+    "sentence": "The museum's collection of pre-Columbian gold is ___ impressive.",
+    "options": [
+      "remarkably",
+      "remarkable",
+      "remark",
+      "remarking"
+    ],
+    "answer": 0,
+    "explain_es": "Para modificar un adjetivo (impressive) se necesita un adverbio (remarkably), no un adjetivo ni un verbo.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-36",
+    "sentence": "I'll never forget ___ the Andes from the plane window for the first time.",
+    "options": [
+      "to see",
+      "see",
+      "to have seen",
+      "seeing"
+    ],
+    "answer": 3,
+    "explain_es": "\"Forget + -ing\" se refiere al recuerdo de algo que ya ocurrió; \"forget + to\" se refiere a olvidar hacer algo.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-37",
+    "sentence": "By the time you graduate, the new library ___.",
+    "options": [
+      "will have been completed",
+      "will have completed",
+      "is completing",
+      "has completed"
+    ],
+    "answer": 0,
+    "explain_es": "Futuro perfecto en voz pasiva (will have been + participio): la acción estará terminada antes de un momento futuro y la biblioteca recibe la acción.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-38",
+    "sentence": "Neither the director nor the teachers ___ aware of the schedule change last week.",
+    "options": [
+      "was",
+      "is",
+      "were",
+      "has been"
+    ],
+    "answer": 2,
+    "explain_es": "Con \"neither... nor\" el verbo concuerda con el sujeto más cercano (the teachers, plural), y \"last week\" exige pasado.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-39",
+    "sentence": "___ the storm, the flight would have landed on time.",
+    "options": [
+      "If it had not",
+      "Had not it been for",
+      "Unless there had been",
+      "Had it not been for"
+    ],
+    "answer": 3,
+    "explain_es": "\"Had it not been for\" es la forma invertida de \"If it hadn't been for\" (de no haber sido por) en el tercer condicional; \"not\" va después del sujeto.",
+    "level": "C2"
+  },
+  {
+    "id": "fb-40",
+    "sentence": "Look! The children ___ in the fountain.",
+    "options": [
+      "play",
+      "are playing",
+      "plays",
+      "played"
+    ],
+    "answer": 1,
+    "explain_es": "\"Look!\" indica algo que ocurre en este momento, por eso se usa el presente continuo (are + -ing).",
+    "level": "A2"
+  },
+  {
+    "id": "fb-41",
+    "sentence": "This isn't my notebook; it's ___.",
+    "options": [
+      "her",
+      "she",
+      "her's",
+      "hers"
+    ],
+    "answer": 3,
+    "explain_es": "Se necesita un pronombre posesivo (hers) que reemplaza al sustantivo; \"her\" es adjetivo posesivo y \"her's\" no existe.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-42",
+    "sentence": "I'm looking forward ___ you at the graduation ceremony.",
+    "options": [
+      "to seeing",
+      "to see",
+      "seeing",
+      "for seeing"
+    ],
+    "answer": 0,
+    "explain_es": "En \"look forward to\" la palabra \"to\" es preposición, así que va seguida de gerundio (-ing).",
+    "level": "B1"
+  },
+  {
+    "id": "fb-43",
+    "sentence": "The test was not as difficult ___ we expected.",
+    "options": [
+      "than",
+      "as",
+      "that",
+      "like"
+    ],
+    "answer": 1,
+    "explain_es": "La comparación de igualdad usa la estructura as + adjetivo + as.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-44",
+    "sentence": "Each of the students ___ a laptop for the online course.",
+    "options": [
+      "need",
+      "are needing",
+      "needs",
+      "have needed"
+    ],
+    "answer": 2,
+    "explain_es": "\"Each of\" + plural toma el verbo en singular, porque el sujeto real es \"each\".",
+    "level": "B1"
+  },
+  {
+    "id": "fb-45",
+    "sentence": "The road to the farm ___ when we drove by, so we had to take a detour.",
+    "options": [
+      "was repairing",
+      "was being repaired",
+      "had repaired",
+      "is repaired"
+    ],
+    "answer": 1,
+    "explain_es": "Pasiva en pasado continuo (was being + participio): la reparación estaba en progreso y la carretera recibía la acción.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-46",
+    "sentence": "It was ___ a hot day that the outdoor class was moved inside.",
+    "options": [
+      "so",
+      "very",
+      "such",
+      "too"
+    ],
+    "answer": 2,
+    "explain_es": "Se usa \"such (a/an) + adjetivo + sustantivo + that\"; \"so\" va solo con adjetivo (so hot that).",
+    "level": "B2"
+  },
+  {
+    "id": "fb-47",
+    "sentence": "My tutor asked me ___ I had finished the reading assignment.",
+    "options": [
+      "that",
+      "what",
+      "which",
+      "whether"
+    ],
+    "answer": 3,
+    "explain_es": "Las preguntas de sí/no en estilo indirecto se introducen con \"whether\" o \"if\".",
+    "level": "B2"
+  },
+  {
+    "id": "fb-48",
+    "sentence": "___ it was raining heavily, the volunteers continued planting trees along the river.",
+    "options": [
+      "Even though",
+      "Despite",
+      "In spite of",
+      "Because of"
+    ],
+    "answer": 0,
+    "explain_es": "\"Even though\" introduce una oración completa (sujeto + verbo) de contraste; \"despite\" e \"in spite of\" van con sustantivo o gerundio.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-49",
+    "sentence": "We ___ brought so much food; only half of the guests came.",
+    "options": [
+      "needn't have",
+      "mustn't",
+      "needn't",
+      "didn't need"
+    ],
+    "answer": 0,
+    "explain_es": "\"Needn't have + participio\" indica que se hizo algo que no era necesario.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-50",
+    "sentence": "The professor ___ I wrote my thesis has just retired.",
+    "options": [
+      "under who",
+      "whom under",
+      "that under",
+      "under whom"
+    ],
+    "answer": 3,
+    "explain_es": "Cuando el pronombre relativo va después de una preposición se usa \"whom\" para personas (under whom); \"that\" no puede ir tras preposición.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-51",
+    "sentence": "I wish my neighbors ___ playing loud music every night.",
+    "options": [
+      "will stop",
+      "have stopped",
+      "would stop",
+      "stopping"
+    ],
+    "answer": 2,
+    "explain_es": "\"Wish + would\" expresa el deseo de que otra persona cambie un comportamiento molesto.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-52",
+    "sentence": "Little ___ that the small startup would one day become a regional leader.",
+    "options": [
+      "they knew",
+      "did they know",
+      "knew they",
+      "they did know"
+    ],
+    "answer": 1,
+    "explain_es": "Con \"Little\" al inicio, con sentido negativo, se invierte el auxiliar y el sujeto (did they know).",
+    "level": "C2"
+  }
+]

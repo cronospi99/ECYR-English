@@ -57,6 +57,60 @@ ok(maxKb < 7, `SVG max ${maxKb.toFixed(1)} KB`);
   }
   ok(tm.planFt({ scene: 'beach', level: 'B1', rounds: 3 }, 1).every((q) => q.scene === 'beach'), 'fixed scene');
 }
+// deslizador de dificultad (1–5 estrellas): tamaño de la multitud, una sola coincidencia, parecidos y mundo que cabe
+{
+  const df = await jiti.import(path.join(ROOT, 'src/features/findthem/difficulty.ts'));
+  const tm = await jiti.import(path.join(ROOT, 'src/features/findthem/team.ts'));
+  ok(df.clampStars(0) === 1 && df.clampStars(9) === 5 && df.clampStars(2.6) === 3 && df.clampStars(NaN) === df.DEFAULT_STARS, 'clampStars');
+  let prev = 0;
+  for (const st of [1, 2, 3, 4, 5]) {
+    const d = df.diffSpec(st, false), m = df.diffSpec(st, true);
+    ok(d.size > prev && m.size <= 80 && m.size <= d.size, `${st}★ sizes ${d.size}/${m.size}`);
+    prev = d.size;
+    let near = 0, tot = 0;
+    for (const level of LEVELS) for (let seed = 1; seed <= 30; seed++) {
+      const p = makePuzzle(seed * 31 + st, level, d.bucket, { size: d.size, near: d.near });
+      ok(countMatches(p) === 1 && p.crowd.length === d.size, `${st}★ ${level} ${seed}: ${countMatches(p)} matches, size ${p.crowd.length}`);
+      for (let i = 1; i < p.crowd.length; i++) { tot++; if (p.clauses.filter((c) => !c.test(p.crowd[i])).length === 1) near++; }
+      if (seed <= 4) {
+        const w = layoutCrowd(p.crowd, seed);
+        ok(w.items.length === p.crowd.length && visibleFraction(w, 0) >= 0.8, `${st}★ ${level} ${seed}: layout / target visible`);
+      }
+    }
+    ok(near / tot >= d.near * 0.85, `${st}★ lookalikes ${(near / tot).toFixed(2)} < ${d.near}`);
+  }
+  ok(makePuzzle(77, 'B1').text === makePuzzle(77, 'B1', undefined, {}).text, 'no options = same puzzle as before');
+  // equipos: las estrellas viajan en la ronda y el celular rehace la misma multitud
+  const plan = tm.planFt({ scene: 'random', level: 'A2', rounds: 3, stars: 5 }, 999);
+  for (const q of plan) {
+    ok(q.stars === 5, 'team: stars in round');
+    const o = tm.puzzleOpts(tm.ftSpec(q.stars));
+    const a = makePuzzle(q.seed, q.level, q.diff, o), b = makePuzzle(q.seed, q.level, q.diff, o);
+    ok(a.text === q.text && a.crowd.length === df.diffSpec(5, true).size && JSON.stringify(a.crowd) === JSON.stringify(b.crowd), `team 5★ ${q.seed}: same crowd on phones`);
+  }
+}
+// vida de la escena (física decorativa): sin NaN, la pelota se queda en el suelo, se pausa nada, todo acotado
+{
+  const { LifeSim } = await jiti.import(path.join(ROOT, 'src/features/findthem/lifeSim.ts'));
+  for (const scene of ['park', 'beach', 'festival', 'station']) {
+    const p = makePuzzle(5, 'A2'); const w = layoutCrowd(p.crowd, 5);
+    let r = 12345; const rng = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    const sim = new LifeSim(scene, w.w, w.h, w.items, { lite: false }, rng);
+    let bad = false, maxFl = 0;
+    for (let i = 0; i < 60 * 40; i++) {
+      if (i % 300 === 0) sim.tap(w.w * rng(), w.h * (0.5 + 0.4 * rng()));
+      if (i % 700 === 0) sim.burst(w.w / 2, w.h / 2, 46);
+      sim.step();
+      const all = [...sim.birds.flatMap((b) => [b.x, b.y, b.z]), ...(sim.ball ? [sim.ball.x, sim.ball.y, sim.ball.z] : []), ...sim.flakes.flatMap((f) => [f.x, f.y]), ...sim.balloons.flatMap((b) => [b.x, b.y])];
+      if (all.some((v) => !Number.isFinite(v))) bad = true;
+      if (sim.ball && (sim.ball.z < 0 || sim.ball.x < 0 || sim.ball.x > w.w || sim.ball.y > w.h)) bad = true;
+      maxFl = Math.max(maxFl, sim.flakes.length + sim.balloons.length);
+    }
+    ok(!bad, `${scene}: life stays finite and in bounds`);
+    ok(maxFl < 260, `${scene}: particle count bounded (${maxFl})`);
+    ok((scene === 'park' || scene === 'beach') === !!sim.ball && (scene === 'festival') === (sim.birds.length === 0), `${scene}: entities by scene`);
+  }
+}
 for (const [l, s] of Object.entries(samples)) console.log(l, s.join('\n   '));
 console.log(`max SVG ${maxKb.toFixed(1)} KB`);
 console.log(`${pass} passed, ${fail} failed`);

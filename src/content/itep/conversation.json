@@ -1,0 +1,860 @@
+[
+  {
+    "id": "cv-01",
+    "title": "Changing Majors",
+    "context_es": "Una estudiante de segundo año habla con su consejero académico en la oficina de él, en la universidad.",
+    "lines": [
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Hi, Dr. Henderson. Thanks for seeing me on such short notice."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "No problem, Valeria. Come on in. Your email said you wanted to talk about next semester?"
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Yes. Well, I'm thinking about switching my major from business to environmental science, and I'm not sure if it's too late."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Okay, that's a big decision. You're in your second year, right?"
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "That's right. I took an intro to ecology class this fall as an elective, and honestly, it's the only class I actually look forward to."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "That's a good sign. The good news is that a lot of your general courses will still count. Your statistics class, for example, is required in both programs."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Oh, that's a relief. What about the business classes I've already taken?"
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Most of those would count as electives, so you wouldn't lose the credits, but they won't move you closer to the new degree. Realistically, you'd probably need one extra semester to graduate."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "One extra semester... that means more tuition. I'd have to talk to my parents about that."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Of course. There's another option, though. If you take two science courses this summer, you could probably still graduate on time."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Summer classes? But I was planning to work at my uncle's restaurant this summer to save some money."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Well, the summer courses are online this year, so you might be able to do both. They're intense, but a lot of students manage it."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Online? That changes things. I could study in the mornings and work in the evenings."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Exactly. Before you decide anything, though, I'd recommend talking to Dr. Okafor in the environmental science department. She can tell you more about the labs and the field trips."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "That's a great idea. Do I need an appointment?"
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "No. She has office hours on Wednesdays from two to four. You can just drop by."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Perfect. I'll go see her this Wednesday, and then I'll come back to you with a decision."
+      },
+      {
+        "speaker": "Paul",
+        "voice": "male",
+        "text": "Sounds like a plan. And Valeria, don't worry. Changing majors in your second year is very common."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the conversation?",
+        "options": [
+          "To ask for help with a statistics class",
+          "To complain about her business professors",
+          "To discuss changing her major",
+          "To ask about a job at a restaurant"
+        ],
+        "answer": 2,
+        "explain_es": "Desde el principio Valeria dice que está pensando cambiar su carrera de negocios a ciencias ambientales, y toda la conversación gira en torno a ese cambio."
+      },
+      {
+        "q": "According to the advisor, what would happen to the business classes the woman has already taken?",
+        "options": [
+          "They would count as electives.",
+          "They would not count at all.",
+          "They would count toward the new degree.",
+          "They would have to be taken again online."
+        ],
+        "answer": 0,
+        "explain_es": "El consejero dice que la mayoría contarían como electivas, así que no perdería los créditos, aunque no la acercarían al nuevo título."
+      },
+      {
+        "q": "Why does the woman think she can take summer classes and also work?",
+        "options": [
+          "Her uncle's restaurant will close for the summer.",
+          "Her parents will pay for her summer courses.",
+          "The summer classes only meet on Wednesdays.",
+          "The summer courses will be online."
+        ],
+        "answer": 3,
+        "explain_es": "Cuando el consejero le dice que este año los cursos de verano son en línea, ella responde que podría estudiar en las mañanas y trabajar en las noches."
+      },
+      {
+        "q": "What will the woman probably do next?",
+        "options": [
+          "Call her parents to ask for more money",
+          "Visit Dr. Okafor during her office hours",
+          "Register for two business courses",
+          "Make an appointment with Dr. Henderson for Wednesday"
+        ],
+        "answer": 1,
+        "explain_es": "Al final ella dice que irá a ver a la Dra. Okafor este miércoles en su horario de atención, y después volverá con una decisión."
+      }
+    ]
+  },
+  {
+    "id": "cv-02",
+    "title": "A Problem with the Group Project",
+    "context_es": "Dos compañeros de clase hablan en el campus sobre una presentación en grupo que deben entregar la próxima semana.",
+    "lines": [
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Hey, Natalie, do you have a minute? I wanted to talk about our presentation for Professor Watts."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "Sure. Is everything okay? You sound worried."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Well, kind of. The presentation is next Thursday, and Jordan still hasn't sent his part. He was supposed to finish the market research slides by last Friday."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "Did you try texting him?"
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Three times. He read the messages, but he didn't answer."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "That's frustrating. Actually, I saw him in the cafeteria yesterday, and he said he's been working extra hours at his job. Maybe he's just overwhelmed."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Maybe, but we all have busy schedules. I don't want our grade to go down because of one section."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "I get it. So what do you think we should do? Should we tell the professor?"
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "I'd rather not go to the professor yet. What if we split his part between us? The market research section has six slides, so three each."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "I can do three, but not before the weekend. I have a chemistry exam on Friday."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "That's fine. If we both finish by Sunday night, we can practice together on Monday."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "Okay. But I still think we should talk to Jordan. If he already did some of the work, we don't want to repeat it."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Good point. Why don't you message him? He might answer you. You two are friends, right?"
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "We're on the same soccer team, so yeah. I'll write to him tonight and ask him to send whatever he has, even if it's not finished."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Great. And if he doesn't reply by tomorrow, we'll just start from zero."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "Agreed. Oh, and let's make sure all the slides look the same. Last time our design was all over the place."
+      },
+      {
+        "speaker": "Sebastián",
+        "voice": "male",
+        "text": "Ha, true. I'll make a template today and share it in our folder."
+      },
+      {
+        "speaker": "Natalie",
+        "voice": "female",
+        "text": "Perfect. You know, this might actually work out."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What are the speakers mainly discussing?",
+        "options": [
+          "How to prepare for a chemistry exam",
+          "What to do about a group member who hasn't done his part",
+          "How to ask Professor Watts for more time",
+          "Which topic to choose for their presentation"
+        ],
+        "answer": 1,
+        "explain_es": "Sebastián cuenta que Jordan no ha enviado su parte de la presentación, y el resto de la conversación trata de cómo resolver ese problema."
+      },
+      {
+        "q": "Why can't the woman work on the slides before the weekend?",
+        "options": [
+          "She works extra hours at her job.",
+          "She has soccer practice every day.",
+          "She is meeting Jordan in the cafeteria.",
+          "She has a chemistry exam on Friday."
+        ],
+        "answer": 3,
+        "explain_es": "Natalie dice que puede hacer tres diapositivas, pero no antes del fin de semana porque tiene un examen de química el viernes. Quien trabaja horas extra es Jordan."
+      },
+      {
+        "q": "What does the man say he will do today?",
+        "options": [
+          "Create a template for the slides",
+          "Send a message to Jordan",
+          "Talk to Professor Watts",
+          "Finish the market research slides"
+        ],
+        "answer": 0,
+        "explain_es": "Al final Sebastián dice que hoy hará una plantilla y la compartirá en la carpeta del grupo. Quien le escribirá a Jordan es Natalie, esta noche."
+      },
+      {
+        "q": "What can be inferred about the man's attitude toward telling the professor?",
+        "options": [
+          "He thinks they should tell the professor immediately.",
+          "He thinks the professor already knows about the problem.",
+          "He prefers to try to solve the problem themselves first.",
+          "He is afraid the professor will give Jordan a low grade."
+        ],
+        "answer": 2,
+        "explain_es": "Cuando Natalie pregunta si deben avisarle al profesor, él dice \"I'd rather not go to the professor yet\" y propone dividir el trabajo: prefiere resolverlo ellos primero."
+      }
+    ]
+  },
+  {
+    "id": "cv-03",
+    "title": "Two Internship Offers",
+    "context_es": "Un estudiante habla con la coordinadora de prácticas de su universidad en la oficina de ella.",
+    "lines": [
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Hi, Ms. Rivera. Do you have a few minutes? I need some advice about my internship."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Of course, Kenji. Have a seat. Last time we talked, you were still waiting to hear back from companies."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Right. Well, now I actually have two offers, and I have to answer both of them by Friday."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Two offers! Congratulations. Tell me about them."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "The first one is at Granite Street Bank, downtown. It's paid, about eighteen dollars an hour. But from what they told me, I'd mostly be entering data into spreadsheets."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "And the second one?"
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "It's at a small startup called Brightpath. They design apps for hospitals. I'd be working with their design team on real projects, which is exactly what I want to do after graduation. The problem is, it's unpaid."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "I see. So it's a choice between money and experience."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Exactly. I share an apartment, and I need to pay rent this summer. That's why I'm leaning toward the bank, even though the work sounds kind of boring."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Well, did you know the university has a grant for students in unpaid internships? It gives you up to two thousand dollars for the summer."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Really? I had no idea. Who can apply?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Any student with a confirmed internship offer. You'd need a letter from the company and a short essay explaining how the internship connects to your career goals."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "That sounds doable. When's the deadline?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "This year it's March fifteenth, so you have about three weeks. Decisions usually come out in early April."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "But I have to answer the companies by Friday. What if I accept Brightpath and then I don't get the grant?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "That's a fair concern. Many companies will give you more time if you ask politely. I'd call Brightpath and explain the situation."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Okay. And if they say no?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Then you'll have to decide based on what you know. But honestly, in your field, a portfolio with real projects is worth a lot more than a few months of data entry."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "You're right. I'll call them this afternoon."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the man go to see the coordinator?",
+        "options": [
+          "To get advice about choosing between two internship offers",
+          "To complain about an unpaid internship",
+          "To ask for help writing an essay for a class",
+          "To find a cheaper apartment for the summer"
+        ],
+        "answer": 0,
+        "explain_es": "Kenji dice al inicio que necesita consejo sobre su práctica: tiene dos ofertas y debe responder a ambas antes del viernes."
+      },
+      {
+        "q": "What is the man's main concern about the internship at the startup?",
+        "options": [
+          "The work sounds boring.",
+          "It is located far from his apartment.",
+          "It does not pay any money.",
+          "He has no experience in app design."
+        ],
+        "answer": 2,
+        "explain_es": "Él dice que la práctica en Brightpath es justo lo que quiere hacer, pero \"the problem is, it's unpaid\": no le pagan y él tiene que pagar arriendo. El trabajo aburrido es el del banco."
+      },
+      {
+        "q": "What does a student need to apply for the university grant?",
+        "options": [
+          "A letter from a professor and good grades",
+          "A letter from the company and a short essay",
+          "A portfolio of design projects",
+          "Proof that he pays rent"
+        ],
+        "answer": 1,
+        "explain_es": "La coordinadora explica que se necesita una carta de la empresa y un ensayo corto sobre cómo la práctica se relaciona con sus metas profesionales."
+      },
+      {
+        "q": "What does the coordinator imply about the internship at the startup?",
+        "options": [
+          "It is less useful than the internship at the bank.",
+          "The company will probably not give him more time.",
+          "He will definitely get the grant.",
+          "It would be more useful for his career than the bank job."
+        ],
+        "answer": 3,
+        "explain_es": "Al final ella dice que, en su campo, un portafolio con proyectos reales vale mucho más que unos meses digitando datos; da a entender que la startup le sirve más para su carrera."
+      }
+    ]
+  },
+  {
+    "id": "cv-04",
+    "title": "Looking at an Apartment",
+    "context_es": "Un estudiante visita un apartamento cerca del campus con la administradora del edificio.",
+    "lines": [
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "So, this is the living room. As you can see, it gets a lot of natural light in the afternoon."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Wow, it's bigger than it looked in the photos. And it's really only ten minutes from campus?"
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Ten minutes walking, yes. Five by bike. A lot of students live in this building."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "That's perfect. Your ad said the rent is eight hundred and fifty a month. Does that include utilities?"
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "It includes water and internet. Electricity is separate. In winter, most tenants pay around sixty dollars a month for that."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Okay, that's not bad. Is there a washing machine?"
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Not in the apartment, but there's a laundry room in the basement. It takes cards, not coins."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Got it. Um, I noticed the window in the bedroom doesn't close all the way."
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Oh, yes, thanks for mentioning it. The repair person is coming next Tuesday to fix it. It'll be done long before anyone moves in."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Good. So when would the apartment be available?"
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "On June first. Before you move in, I'd need the first month's rent plus a security deposit, which is the same amount, one month's rent."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "That's a lot at once, but I've been saving for it. Oh, one more thing. I have a cat. Is that a problem?"
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Hmm. Normally we don't allow pets, but the owner sometimes makes exceptions for cats. There'd be an extra fee of twenty-five dollars a month."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "That's fine. She's very quiet, I promise."
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Ha, they all are. I'll need to check with the owner first, though. I can call her tonight."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Great. Honestly, this is the best place I've seen so far. If the cat is okay, I'd like to take it."
+      },
+      {
+        "speaker": "Dorota",
+        "voice": "female",
+        "text": "Wonderful. I'll email you the application form, and you can send it back with a copy of your student ID. Then I'll let you know as soon as I hear from the owner."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the conversation?",
+        "options": [
+          "The man is asking for a repair in his apartment.",
+          "The woman is selling furniture to the man.",
+          "The man is complaining about his neighbors.",
+          "The woman is showing the man an apartment he might rent."
+        ],
+        "answer": 3,
+        "explain_es": "Ella le muestra la sala y él pregunta por el arriendo, los servicios, la lavandería y la fecha de disponibilidad: está visitando un apartamento que podría arrendar."
+      },
+      {
+        "q": "What is included in the monthly rent?",
+        "options": [
+          "Electricity and water",
+          "Water and internet",
+          "Internet and laundry",
+          "Electricity and internet"
+        ],
+        "answer": 1,
+        "explain_es": "La administradora dice que el arriendo incluye agua e internet; la electricidad se paga aparte (unos sesenta dólares en invierno)."
+      },
+      {
+        "q": "What does the woman say she needs before the man moves in?",
+        "options": [
+          "Only the first month's rent",
+          "A letter from the man's university",
+          "The first month's rent plus a security deposit",
+          "A deposit for the cat"
+        ],
+        "answer": 2,
+        "explain_es": "Ella dice que antes de mudarse necesita el primer mes de arriendo más un depósito de seguridad igual a un mes. Lo del gato es una tarifa mensual, no un depósito."
+      },
+      {
+        "q": "What will most likely determine whether the man rents the apartment?",
+        "options": [
+          "Whether the owner accepts his cat",
+          "Whether the window is repaired",
+          "Whether he can save enough money",
+          "Whether the laundry room takes coins"
+        ],
+        "answer": 0,
+        "explain_es": "Al final Mateo dice que es el mejor lugar que ha visto y que lo tomará si aceptan al gato; la administradora tiene que consultarlo con la dueña."
+      }
+    ]
+  },
+  {
+    "id": "cv-05",
+    "title": "At the Library Help Desk",
+    "context_es": "Un estudiante pide ayuda a una bibliotecaria en el mostrador de atención de la biblioteca universitaria.",
+    "lines": [
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Hi there. How can I help you?"
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Hi. I'm writing a research paper about water use in agriculture, and I found an article I really need, but the library doesn't seem to have it."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Let me take a look. Do you have the title?"
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Yes, it's from the Journal of Farm and Water Research, from 2019. When I click the link, it says I don't have access."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Ah, I see. Our subscription to that journal only starts in 2021. But don't worry, we can get it through interlibrary loan."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Interlibrary loan? What's that?"
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "We ask another university library to send us a copy. For articles, they usually email a PDF, and it takes about three to five business days."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Oh, that's fine. My paper isn't due for two weeks. Is it free?"
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Completely free for students. You just fill out a form on the library website with your student number."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Great. And I have another question. My study group wants to reserve a room for Saturday. How do we do that?"
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "You can book online. Rooms are for groups of three or more, and you can reserve them for up to two hours at a time."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "We're four people, so that works. Can we book two sessions in a row?"
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Unfortunately, not on weekends. It's just too busy. But you could book one in the morning and another one in the afternoon."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Okay, that makes sense. One more thing. My professor said my last paper had a lot of mistakes in the citations."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "That happens to everyone. Actually, we're having a free workshop on citation styles this Thursday at four. It's in Room 210, right upstairs."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "Thursday at four... I have a lab until three-thirty, so I can make it."
+      },
+      {
+        "speaker": "Megan",
+        "voice": "female",
+        "text": "Perfect. You don't need to register, just show up. And bring your laptop if you have one."
+      },
+      {
+        "speaker": "Yusuf",
+        "voice": "male",
+        "text": "I will. Thanks so much. You've been really helpful."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the conversation mainly about?",
+        "options": [
+          "How to write a paper about agriculture",
+          "How to get a job at the library",
+          "Different services the library offers",
+          "Problems with the library's website"
+        ],
+        "answer": 2,
+        "explain_es": "El estudiante hace tres consultas y la bibliotecaria le explica tres servicios: préstamo interbibliotecario, reserva de salas de estudio y un taller de citas."
+      },
+      {
+        "q": "Why can't the man read the article online?",
+        "options": [
+          "The article has been removed from the website.",
+          "He forgot his student number.",
+          "The library's internet is not working.",
+          "The library's subscription doesn't include that year."
+        ],
+        "answer": 3,
+        "explain_es": "El artículo es de 2019 y la bibliotecaria explica que la suscripción de la biblioteca a esa revista solo empieza en 2021."
+      },
+      {
+        "q": "What is true about the study rooms?",
+        "options": [
+          "Any student can book one alone.",
+          "On weekends, a group can't book two sessions in a row.",
+          "They are only available in the morning.",
+          "They can be reserved for up to four hours."
+        ],
+        "answer": 1,
+        "explain_es": "Cuando él pregunta si pueden reservar dos sesiones seguidas, ella responde que no los fines de semana; además las salas son para grupos de tres o más y por máximo dos horas."
+      },
+      {
+        "q": "What will the man probably do on Thursday?",
+        "options": [
+          "Attend a workshop on citation styles",
+          "Meet his study group in Room 210",
+          "Pick up an article at the library",
+          "Talk to his professor about his grade"
+        ],
+        "answer": 0,
+        "explain_es": "La bibliotecaria menciona un taller gratuito de citas el jueves a las cuatro, y él dice que su laboratorio termina a las tres y media, así que puede asistir."
+      }
+    ]
+  },
+  {
+    "id": "cv-06",
+    "title": "A Semester Abroad",
+    "context_es": "Una estudiante de diseño habla con un asesor en la oficina de intercambios internacionales de su universidad.",
+    "lines": [
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "Hi, Catalina, welcome to the study abroad office. What can I do for you?"
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "Hi. I'm interested in spending a semester abroad next year, but I'm not sure where to start."
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "Well, you're in the right place. Do you have any countries in mind?"
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "I've been looking at South Korea and Australia. I'm a design major, and I've heard both have great programs."
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "They do. We have exchange agreements with Hanbit University in Seoul and with a design school in Melbourne. The good news is that with an exchange, you keep paying tuition here, not there."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "Really? So it wouldn't cost more?"
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "Well, the tuition stays the same, but you'd still pay for your flight, housing, and food. Melbourne is usually more expensive. Housing there can cost twice as much as in Seoul."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "Hmm, that's important. Do I need to speak Korean for the Seoul program?"
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "No. The design courses there are taught in English. Many students take a beginner Korean class, though, just to get around the city."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "That actually sounds fun. What about my credits? I don't want to graduate late."
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "That's a common worry. Both schools have a list of courses that our design department has already approved. If you choose from that list, all your credits will transfer."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "Great. So what do I need to apply?"
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "You need a GPA of at least three point zero, two recommendation letters, and a personal statement. The deadline for spring programs is October first."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "October first? That's only five weeks away. I'd better ask my professors for letters soon."
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "Definitely. Professors get a lot of requests this time of year. And by the way, there's also a scholarship for students going to Asia. It covers part of the flight."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "Okay, now Seoul is sounding even better. Cheaper housing and help with the flight."
+      },
+      {
+        "speaker": "Gregory",
+        "voice": "male",
+        "text": "It's a popular choice. Why don't you look over the approved course list for Hanbit this week? Then we can meet again and start your application."
+      },
+      {
+        "speaker": "Catalina",
+        "voice": "female",
+        "text": "I'll do that tonight. Thank you, this was really helpful."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the woman visit the study abroad office?",
+        "options": [
+          "To apply for a scholarship to Australia",
+          "To get information about studying abroad for a semester",
+          "To complain about her design courses",
+          "To ask for a recommendation letter"
+        ],
+        "answer": 1,
+        "explain_es": "Al inicio Catalina dice que le interesa pasar un semestre en el exterior pero no sabe por dónde empezar; va a informarse."
+      },
+      {
+        "q": "According to the advisor, what is one difference between the two programs?",
+        "options": [
+          "Housing in Melbourne usually costs more.",
+          "Tuition in Seoul is lower.",
+          "The courses in Melbourne are taught in Korean.",
+          "Only the Seoul program accepts design students."
+        ],
+        "answer": 0,
+        "explain_es": "El asesor dice que Melbourne suele ser más caro y que la vivienda allí puede costar el doble que en Seúl. La matrícula es la misma en ambos casos."
+      },
+      {
+        "q": "What is the application deadline for spring programs?",
+        "options": [
+          "September fifth",
+          "October fifth",
+          "November first",
+          "October first"
+        ],
+        "answer": 3,
+        "explain_es": "El asesor dice que la fecha límite para los programas de primavera es el primero de octubre; el \"cinco\" que se escucha se refiere a las cinco semanas que faltan."
+      },
+      {
+        "q": "Which program does the woman seem to prefer at the end of the conversation?",
+        "options": [
+          "The program in Melbourne",
+          "A program in Australia with a scholarship",
+          "The program in Seoul",
+          "Neither, because both are too expensive"
+        ],
+        "answer": 2,
+        "explain_es": "Cuando oye de la beca para Asia, ella dice que Seúl le suena aún mejor por la vivienda más barata y la ayuda con el vuelo."
+      }
+    ]
+  }
+]
