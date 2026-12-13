@@ -23,6 +23,9 @@ import {
   Square,
   KeyRound,
   ChevronRight,
+  Type,
+  Contrast,
+  Wind,
 } from 'lucide-react';
 import { AppIcon } from '@/components/icons';
 import { Page } from '@/components/ui/Page';
@@ -35,7 +38,7 @@ import { Toggle, Spinner } from '@/components/ui/Misc';
 import { Avatar } from '@/components/layout/Avatar';
 import { AvatarEditor } from '@/features/avatar/AvatarEditor';
 import { useAuth } from '@/store/auth';
-import { useSettings, type ThemePref } from '@/store/settings';
+import { useSettings, type ThemePref, type TextSize } from '@/store/settings';
 import { useProgress, snapshot, mergeProgress, type ProgressData } from '@/store/progress';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { PERSONAS, defaultPersona, diagnoseTts, edgeIssue, personaFor, type Persona, type TtsDiagnosis, type VoiceAccent } from '@/lib/tts';
@@ -75,6 +78,7 @@ export default function ProfilePage() {
         </div>
         <div className="space-y-6">
           <Preferences />
+          <Accessibility />
           <VoiceSettings />
           <DataSection />
         </div>
@@ -336,6 +340,42 @@ function AuthCard() {
         {msg && <p className={msg.ok ? 'text-ink-green text-center text-[14px]' : 'text-ink-red text-center text-[14px]'}>{msg.text}</p>}
       </form>
     </Card>
+  );
+}
+
+// ----------------------------------------------------------- accessibility --
+
+function Accessibility() {
+  const s = useSettings();
+  return (
+    <ListGroup header="Accessibility" footer="Larger text applies to lessons and menus; games and drawing boards keep their size.">
+      <div className="flex items-center gap-3 px-4 py-2.5 shadow-[inset_0_-0.5px_0_var(--separator)]">
+        <IconTile icon={Type} color="var(--orange)" />
+        <span className="text-body flex-1">Text size</span>
+        <Segmented<TextSize>
+          size="sm"
+          value={s.textSize}
+          onChange={(textSize) => s.set({ textSize })}
+          options={[
+            { value: 'normal', label: 'Normal' },
+            { value: 'large', label: 'Large' },
+            { value: 'xl', label: 'Extra' },
+          ]}
+        />
+      </div>
+      <ListRow
+        leading={<IconTile icon={Contrast} color="var(--purple)" />}
+        title="More contrast"
+        subtitle="Darker secondary text and lines."
+        trailing={<Toggle checked={s.moreContrast} onChange={(v) => s.set({ moreContrast: v })} label="More contrast" />}
+      />
+      <ListRow
+        leading={<IconTile icon={Wind} color="var(--teal)" />}
+        title="Reduce motion"
+        subtitle="Calmer screens, without slides or bounces."
+        trailing={<Toggle checked={s.reduceMotion} onChange={(v) => s.set({ reduceMotion: v })} label="Reduce motion" />}
+      />
+    </ListGroup>
   );
 }
 
