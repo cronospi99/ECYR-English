@@ -36,6 +36,9 @@ Sin pasos en Supabase. Sin cambios en textos ni audios.
   • Border Hop en celular: el globo ocupa menos alto y deja bajar a las
     respuestas; usa el alto real de la pantalla del celular.
   • Find Them: la escena ya no se sale por abajo en pantallas bajas.
+  • Si falta un audio o una imagen de public/audio o public/visuals, el
+    servidor ahora responde "no existe" en vez de mandar la página de
+    inicio (así la app sabe que falló y el error queda registrado).
 
 ======================================================================
 DICIEMBRE 2026 — ACCESIBILIDAD Y AVISO DE +XP
