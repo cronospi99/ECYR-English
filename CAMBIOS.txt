@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PULIDO VISUAL (INICIO Y JUEGOS)
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, audio ni
+imagen; solo se reacomodó cómo se ven.
+
+  • Games en celular: la lista de juegos se salía por la derecha (una
+    tarjeta con un subtítulo largo ensanchaba toda la columna y aparecía
+    una barra de desplazamiento horizontal). Ahora las tarjetas caben en la
+    pantalla y el subtítulo largo se corta con "…" como los demás.
+  • Inicio > Explore: con tres accesos quedaba un hueco (uno solo en la
+    segunda fila en celular y un espacio vacío en computador). Ahora IELTS
+    ocupa el ancho completo arriba en celular y los tres van en una fila en
+    computador.
+  • Inicio: el texto de ejemplo del buscador termina en "…" en vez de
+    cortarse a mitad de palabra en pantallas angostas.
+
+
+
+
+
+======================================================================
 DICIEMBRE 2026 — LIMPIEZA DEL REPO
 ======================================================================
 

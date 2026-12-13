@@ -147,8 +147,8 @@ export default function HomePage() {
         {/* Explore: one compact row instead of four big cards */}
         <div>
           <h2 className="text-title-3 mb-3 px-1">Explore</h2>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <ExploreTile to="/ielts" icon={Award} color="var(--indigo)" title="IELTS Simulator" sub={ieltsLine()} />
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <ExploreTile className="col-span-2 lg:col-span-1" to="/ielts" icon={Award} color="var(--indigo)" title="IELTS Simulator" sub={ieltsLine()} />
             <ExploreTile to="/learn/grammar" icon={Sigma} color="var(--teal)" title="Grammar" sub="Dates, time, modals" />
             <ExploreTile to="/games" icon={Gamepad2} color="var(--pink)" title="Games" sub={`${GAMES.length} to practise`} />
           </div>
@@ -231,9 +231,9 @@ function Stat({
   );
 }
 
-function ExploreTile({ to, icon, color, title, sub }: { to: string; icon: typeof Flame; color: string; title: string; sub: string }) {
+function ExploreTile({ to, icon, color, title, sub, className = '' }: { to: string; icon: typeof Flame; color: string; title: string; sub: string; className?: string }) {
   return (
-    <Link to={to} className="bg-card shadow-card flex items-center gap-3 rounded-[18px] p-3.5 transition-transform active:scale-[0.98]">
+    <Link to={to} className={`bg-card shadow-card flex min-w-0 items-center gap-3 rounded-[18px] p-3.5 transition-transform active:scale-[0.98] ${className}`}>
       <IconTile icon={icon} color={color} size={40} />
       <span className="min-w-0">
         <span className="block truncate text-[15px] font-semibold">{title}</span>
