@@ -5,6 +5,7 @@ import { Spinner } from '@/components/ui/Misc';
 import { cn } from '@/lib/cn';
 import { track, setActiveFeature, clearActiveFeature } from '@/lib/usage';
 import { featureForModuleSrc } from '@/lib/usageFeatures';
+import { watchFrame } from '@/lib/errorLog';
 
 /**
  * Full-viewport player for the legacy interactive modules (served from
@@ -36,6 +37,9 @@ export function ModuleFrame({
   const frame = useRef<HTMLIFrameElement>(null);
   const shell = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
+  // Error log: errors inside the game (same origin) are reported like the app's own.
+  const unwatch = useRef<() => void>(() => {});
+  useEffect(() => () => unwatch.current(), []);
   const [full, setFull] = useState(false);
   // The bar tucks itself away so it never covers the module's own header.
   const [collapsed, setCollapsed] = useState(false);
@@ -95,7 +99,11 @@ export function ModuleFrame({
         ref={frame}
         src={withRelay(src)}
         title={title}
-        onLoad={() => setLoaded(true)}
+        onLoad={() => {
+          setLoaded(true);
+          unwatch.current();
+          unwatch.current = watchFrame(frame.current, src.split(/[?#]/)[0]!.replace(/^\/modules\//, ''));
+        }}
         allow="microphone; autoplay; fullscreen; clipboard-write; speaker-selection"
         className={cn('h-full w-full border-0 transition-opacity duration-500', loaded ? 'opacity-100' : 'opacity-0')}
       />
