@@ -73,7 +73,7 @@ function Episode({ ep, show, level: initial, onBack }: { ep: PodcastEpisode; sho
       <Card className="overflow-hidden">
         <div className="p-5 text-white sm:p-6" style={{ background: HERO }}>
           <div className="flex items-start gap-3.5">
-            {ep.artwork && <img src={ep.artwork} alt="" referrerPolicy="no-referrer" className="h-16 w-16 shrink-0 rounded-[14px] object-cover shadow-lg sm:h-20 sm:w-20" />}
+            {ep.artwork && <img loading="lazy" decoding="async" src={ep.artwork} alt="" referrerPolicy="no-referrer" className="h-16 w-16 shrink-0 rounded-[14px] object-cover shadow-lg sm:h-20 sm:w-20" />}
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold opacity-90">
                 <span className="rounded-full bg-white/20 px-2 py-0.5">{level}</span>
