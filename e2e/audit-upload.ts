@@ -1,20 +1,42 @@
-import { execSync } from 'node:child_process';
 import path from 'node:path';
 import fs from 'node:fs';
 
-/** Al terminar: sube capturas e informes a la rama claude/auditoria-capturas (no se despliega). Nunca falla. */
+/**
+ * Al terminar: resume los informes y los imprime como avisos de GitHub
+ * (se leen por la API sin descargar artefactos). Nunca falla.
+ */
 export default function upload() {
   const OUT = path.resolve('audit-out');
-  if (!process.env.CI || !fs.existsSync(OUT)) return;
+  if (!fs.existsSync(OUT)) return;
   try {
-    const header = execSync('git config --get-all http.https://github.com/.extraheader || true').toString().trim();
-    const remote = execSync('git remote get-url origin').toString().trim();
-    const run = (c: string) => execSync(c, { cwd: OUT, stdio: 'inherit' });
-    run('git init -q -b main');
-    run('git add -A');
-    run('git -c user.name=ci -c user.email=ci@example.com commit -q -m "capturas de auditoría"');
-    execSync(`git -c http.extraheader="${header}" push -f ${remote} HEAD:refs/heads/claude/auditoria-capturas`, { cwd: OUT, stdio: 'inherit' });
+    const lines: string[] = [];
+    for (const f of fs.readdirSync(OUT).sort()) {
+      const full = path.join(OUT, f);
+      if (f.endsWith('.err.txt')) { lines.push(`ERR ${f}: ${fs.readFileSync(full, 'utf8').slice(0, 300)}`); continue; }
+      if (!f.endsWith('.json') || f === 'game-links.json') { if (f === 'game-links.json') lines.push(`LINKS ${fs.readFileSync(full, 'utf8')}`); continue; }
+      const r = JSON.parse(fs.readFileSync(full, 'utf8')) as Record<string, any>;
+      lines.push(`## ${r.path} dom=${r.domMs ?? '-'} idle=${r.idleMs ?? '-'} fps=${r.fps ?? '-'}`);
+      for (const [k, v] of Object.entries(r)) {
+        if (!v || typeof v !== 'object') { if (/shotErr/.test(k)) lines.push(`  ${k}: ${String(v).slice(0, 150)}`); continue; }
+        const x = v as Record<string, any>;
+        const parts: string[] = [];
+        if (x.scrollW > x.W + 1) parts.push(`SIDESCROLL ${x.scrollW}>${x.W}`);
+        for (const key of ['offscreen', 'fixedOverlap', 'ctrlOverlap', 'textSpill', 'inputZoom', 'tapSmall']) {
+          const arr = (x[key] as any[]) || [];
+          if (arr.length) parts.push(`${key}(${arr.length}): ` + arr.slice(0, key === 'tapSmall' ? 4 : 6).map((o) => JSON.stringify(o).slice(0, 170)).join(' | '));
+        }
+        if (x.err) parts.push('ERR ' + String(x.err).slice(0, 150));
+        if (parts.length) lines.push(`  [${k}${x.url ? ' ' + String(x.url).replace(/\?.*/, '') : ''}] ` + parts.join('\n    '));
+      }
+    }
+    const text = lines.join('\n');
+    const esc = (s: string) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+    const chunk = 60_000;
+    for (let i = 0, n = 0; i < text.length && n < 20; i += chunk, n++) {
+      const kind = n < 10 ? 'notice' : 'warning';
+      console.log(`::${kind} title=auditoria ${n + 1}::${esc(text.slice(i, i + chunk))}`);
+    }
   } catch (e) {
-    console.log('no se pudieron subir las capturas:', String(e));
+    console.log('resumen no disponible:', String(e));
   }
 }
