@@ -34,8 +34,18 @@ async function expectInView(page: Page, testId: string) {
   const vp = page.viewportSize()!;
   const b = await page.getByTestId(testId).first().boundingBox();
   expect(b, `${testId} visible`).not.toBeNull();
-  expect(b!.x).toBeGreaterThanOrEqual(-1);
-  expect(b!.y).toBeGreaterThanOrEqual(-1);
+  const out = b!.x < -1 || b!.y < -1 || b!.x + b!.width > vp.width + 1 || b!.y + b!.height > vp.height + 1;
+  // si algo se sale, el mensaje dice qué contenedor lo empuja (desplazamiento o tamaño)
+  const why = out ? await page.evaluate((id) => {
+    const lines: string[] = [];
+    for (let e = document.querySelector(`[data-testid="${id}"]`) as HTMLElement | null; e; e = e.parentElement) {
+      const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+      lines.push(`${e.tagName.toLowerCase()}.${String(e.className).split(' ').slice(0, 3).join('.')} x=${Math.round(r.x)} y=${Math.round(r.y)} w=${Math.round(r.width)} h=${Math.round(r.height)} sl=${e.scrollLeft} st=${e.scrollTop} sw=${e.scrollWidth} ov=${cs.overflowX}/${cs.overflowY} tf=${cs.transform}`);
+    }
+    return lines.join('\n');
+  }, testId) : '';
+  expect(b!.x, `${testId} x\n${why}`).toBeGreaterThanOrEqual(-1);
+  expect(b!.y, `${testId} y\n${why}`).toBeGreaterThanOrEqual(-1);
   expect(b!.x + b!.width, `${testId} cabe a lo ancho`).toBeLessThanOrEqual(vp.width + 1);
   expect(b!.y + b!.height, `${testId} cabe a lo alto`).toBeLessThanOrEqual(vp.height + 1);
 }
@@ -66,7 +76,7 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
 
 async function whereIsIt(page: Page, info: TestInfo, tag: string) {
   const errors = await guard(page);
-  await open(page, '/games/where-is-it?scene=living-room');
+  await open(page, '/games/where-is-it?scene=living-room&wii3d=0');
   await page.getByTestId('wii-start').click();
   await expect(page.getByTestId('wii-stage')).toBeVisible();
   await page.waitForTimeout(800);
@@ -135,6 +145,20 @@ test.describe('pantalla completa', () => {
     test.setTimeout(90_000);
     await page.setViewportSize(LANDSCAPE);
     await whereIsIt(page, info, 'side');
+  });
+  // Sonda (no falla): con la habitación 3D encendida, ¿la página sigue respondiendo a pantalla completa?
+  test('Where Is It 3D: sonda de respuesta', async ({ page }) => {
+    test.setTimeout(90_000);
+    await open(page, '/games/where-is-it?scene=living-room');
+    await page.getByTestId('wii-start').click();
+    await page.waitForTimeout(3000);
+    for (let i = 0; i < 3; i++) {
+      const t0 = Date.now();
+      const ok = await Promise.race([page.evaluate(() => document.querySelectorAll('canvas').length).then((n) => `canvas=${n}`), new Promise<string>((r) => setTimeout(() => r('SIN RESPUESTA'), 15_000))]);
+      console.log(`[wii3d-probe] ${test.info().project.name} intento ${i}: ${ok} en ${Date.now() - t0} ms`);
+      if (ok === 'SIN RESPUESTA') break;
+      await page.waitForTimeout(1000);
+    }
   });
   test('Find Them: la multitud a pantalla completa', async ({ page }, info) => {
     test.setTimeout(180_000);
