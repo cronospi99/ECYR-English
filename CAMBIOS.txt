@@ -2252,6 +2252,10 @@ Contenido C2 ×3
 - Al terminar, "Elegir otra ruta" vuelve al menú para escoger la siguiente. La ruleta, los retos de inglés, los puntos y el estilo siguen igual. La ruta elegida se guarda en el equipo.
 - Probado: typecheck, build y test de Border Hop (24266 ok: además de lo anterior, el modo libre sin límite y las 20 rutas conectadas, nunca cortas y bien etiquetadas).
 
+== Border Hop: arreglo de la tarjeta al responder un reto ==
+- Al tocar una respuesta, las opciones que no se eligieron se apagaban con una clase que también usaba el fondo oscuro de las ventanas. Esa opción se volvía una capa de pantalla completa: oscurecía la tarjeta, dejaba la palabra (por ejemplo "must") flotando y tapaba el botón "Siguiente turno". Ahora esas opciones usan su propia clase y el fondo oscuro solo aplica a la capa de la ventana.
+- Probado: typecheck, build y test de Border Hop (24268 ok, con una revisión nueva para que no vuelva a pasar).
+
 == Where Is It?: rondas por habitación, objetos con sentido y lugares que se abren ==
 - Se juega por rondas, una habitación por ronda y en orden: 1 parque, 2 cocina, 3 salón, 4 aula, 5 calle. Cada ronda tiene 10 preguntas con 10 objetos distintos de esa habitación, sin saltar de escena. Lo que se ubica bien se queda puesto en la escena para las siguientes preguntas. Con 7 o más aciertos se pasa a la siguiente habitación; el menú muestra cada habitación con su mejor puntaje (se guarda en el equipo).
 - Si el nivel elegido no tiene 10 preguntas en una habitación, la ronda se completa con preguntas de los niveles más cercanos (primero los más fáciles).
