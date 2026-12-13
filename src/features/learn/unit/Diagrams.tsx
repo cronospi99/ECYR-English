@@ -406,7 +406,7 @@ function Jars() {
           {vocabArt('apple') ? (
             <span className="inline-flex align-middle" aria-hidden>
               {[0, 1, 2].map((i) => (
-                <img key={i} src={vocabArt('apple')} alt="" draggable={false} className="-ml-0.5 h-[32px] w-[32px] object-contain first:ml-0" />
+                <img loading="lazy" decoding="async" key={i} src={vocabArt('apple')} alt="" draggable={false} className="-ml-0.5 h-[32px] w-[32px] object-contain first:ml-0" />
               ))}
             </span>
           ) : (

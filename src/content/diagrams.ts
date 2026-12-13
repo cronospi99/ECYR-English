@@ -1,5 +1,6 @@
 import type { CefrLevel } from './types';
 import type { DiagramSpec } from '@/features/learn/unit/diagramKinds';
+import { forgetOnFail } from './forgetOnFail';
 
 /** One diagram or a short list of them for a grammar point. */
 export type DiagramEntry = DiagramSpec | DiagramSpec[];
@@ -15,7 +16,7 @@ export function loadDiagrams(level: CefrLevel): Promise<Record<string, DiagramEn
   const key = level.toLowerCase();
   if (!cache.has(key)) {
     const load = files[`./generated/diagrams-${key}.json`];
-    cache.set(key, load ? load().then((m) => m.default) : Promise.resolve({}));
+    cache.set(key, forgetOnFail(cache, key, load ? load().then((m) => m.default) : Promise.resolve({})));
   }
   return cache.get(key)!;
 }

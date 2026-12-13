@@ -17,3 +17,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+
+  # Security test of the database: loads supabase/setup.sql into a throwaway
+  # Postgres and checks students, teachers and visitors cannot read or change
+  # data that is not theirs (supabase/tests/run.sh). Takes ~10 s.
+  db-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: supabase
+      - run: bash supabase/tests/run.sh

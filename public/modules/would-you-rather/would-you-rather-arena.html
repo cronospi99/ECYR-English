@@ -881,12 +881,12 @@ class Component extends DCLogic {
 
   ask(side) {
     if (this._rep && this._rep.on) this._rep.follow++;
-    this.setState((s) => ({ follow: side, paused: s.phase === "counting" ? true : s.paused }));
+    this.setState((s) => ({ follow: side, pausedBeforeFollow: s.paused, paused: s.phase === "counting" ? true : s.paused }));
     this.sPop();
   }
   closeFollow() {
     this._lastMain = Date.now();
-    this.setState((s) => ({ follow: null, paused: s.phase === "counting" ? false : s.paused }));
+    this.setState((s) => ({ follow: null, paused: s.phase === "counting" ? !!s.pausedBeforeFollow : s.paused }));
     this.sThwip();
   }
 

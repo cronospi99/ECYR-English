@@ -5,6 +5,7 @@ import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { IconTile } from '@/components/ui/IconTile';
 import { useProgress } from '@/store/progress';
+import { StudyTools } from './StudyTools';
 
 const AREAS = [
   {
@@ -85,6 +86,8 @@ export default function PracticePage() {
   const skillXp = useProgress((s) => s.skillXp);
   return (
     <Page title="Practice" subtitle="Train each skill separately. Everything earns XP and brings you closer to the summit.">
+      <StudyTools />
+      <h2 className="text-title-3 mb-3">Skills</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {AREAS.map((a) => (
           <Link key={a.to} to={a.to}>

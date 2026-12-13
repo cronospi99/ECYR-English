@@ -6,7 +6,7 @@ import { Page } from '@/components/ui/Page';
 import { ListGroup, ListRow } from '@/components/ui/List';
 import { ProgressBar } from '@/components/ui/Progress';
 import { ButtonLink } from '@/components/ui/Button';
-import { PageLoader } from '@/components/ui/Misc';
+import { LoadError, PageLoader } from '@/components/ui/Misc';
 import { Card } from '@/components/ui/Card';
 import { useAsync } from '@/hooks/useAsync';
 import { loadLevel, levelMeta } from '@/content/levels';
@@ -22,7 +22,7 @@ export default function LevelPage() {
   const { level = '' } = useParams();
   const meta = levelMeta(level);
   const units = useProgress((s) => s.units);
-  const { data, loading } = useAsync(() => (meta ? loadLevel(meta.id) : Promise.resolve(null)), [meta?.id]);
+  const { data, loading, error } = useAsync(() => (meta ? loadLevel(meta.id) : Promise.resolve(null)), [meta?.id]);
   const exams = useLevelExams(meta?.id ?? null);
   if (!meta) return <NotFound />;
   const c = levelCompletion(units, meta.id);
@@ -51,7 +51,9 @@ export default function LevelPage() {
         <ProgressBar value={c.ratio} color={meta.color} className="mt-3" height={8} />
       </Card>
 
-      {loading || !data ? (
+      {error && !loading ? (
+        <LoadError />
+      ) : loading || !data ? (
         <PageLoader />
       ) : (
         <ListGroup header={`${data.units.length} units · ${usesCheckpoints(meta.id) ? 'checkpoint every 2 units' : 'midterm every 4 units'}`}>

@@ -247,7 +247,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
 
     const result: ExamResult = { pct, grade: toGrade(pct), sections, at: new Date().toISOString(), ...(Object.keys(bands).length ? { bands } : {}) };
     const speakingMarks = speaking.map((m) => m ?? null);
-    record(exam.id, result);
+    if (!sandbox) record(exam.id, result);
     award({ kind: 'exam', title: `${exam.title} · ${levelName(exam.level)}`, skill: 'grammar', xp: 30 + Math.round(pct / 4), score: pct, level: exam.level === 'PreA1' ? 'A1' : exam.level, ref: `exam:${exam.id}` });
     void sendToTeacher(exam, draft, result, writing, speakingMarks);
     try {

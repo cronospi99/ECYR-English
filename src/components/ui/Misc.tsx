@@ -123,3 +123,16 @@ export function EmptyState({ icon, title, body, action }: { icon: ReactNode; tit
     </div>
   );
 }
+
+/** A page whose content could not be loaded (usually the network): says so and offers to try again. */
+export function LoadError({ onRetry = () => window.location.reload() }: { onRetry?: () => void }) {
+  return (
+    <div role="alert" className="flex min-h-[50vh] flex-col items-center justify-center px-6 text-center" data-testid="load-error">
+      <h3 className="text-title-3">This page didn’t load</h3>
+      <p className="text-subhead text-label-2 mt-1 max-w-sm">Check your internet connection and try again.</p>
+      <button type="button" onClick={onRetry} className="bg-fill-2 mt-5 h-11 rounded-full px-6 text-[16px] font-semibold">
+        Try again
+      </button>
+    </div>
+  );
+}

@@ -29,6 +29,186 @@ GitHub (gratis); los pasos están en docs/respaldos.md.
 
 
 ======================================================================
+DICIEMBRE 2026 — REVISIÓN DE SEGURIDAD
+======================================================================
+
+UN PASO EN SUPABASE (SQL Editor → pegar → Run):
+  1. supabase/migrations/27_function_hardening.sql — los visitantes sin
+     sesión ya no pueden llamar funciones que solo sirven con sesión.
+     No toca datos ni políticas. Guía: supabase/APLICAR-27.md.
+
+  • Se revisó la base completa en una copia local con alumnos, docentes,
+    la cuenta dueña y visitantes: 93 pruebas. Nadie lee ni cambia datos
+    ajenos (progreso, entregas, notas, portafolio, archivos, tableros,
+    tareas, estadísticas, invitaciones). Un alumno no puede volverse
+    docente ni dueño, ni cambiar su clase, ni el feedback del docente.
+  • Nueva prueba automática: `npm run test:rls` (y en GitHub, en cada
+    cambio). Si una migración futura abre un hueco, la prueba falla.
+  • Dependencias actualizadas a versiones sin fallas conocidas
+    (react-router 7.18.7, ws 8.23.2, dompurify 3.5.1). `npm audit`: 0.
+  • Sin claves ni secretos expuestos en el repositorio.
+  • Límite conocido, por diseño: el puntaje automático de actividades se
+    calcula en el dispositivo del alumno (como el XP). Un alumno con
+    conocimientos técnicos podría inflarlo; la nota que pone el docente
+    queda bloqueada y no se puede cambiar.
+
+
+
+
+======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 2): REGISTRO DE ERRORES
+======================================================================
+
+PASO EN SUPABASE: pegar supabase/migrations/26_client_errors.sql en el
+SQL Editor del proyecto de producción y ejecutarlo (se puede repetir).
+Mientras no se ejecute, la app no envía nada y el panel lo avisa.
+
+  • La app guarda sola los errores que les salen a los estudiantes
+    (fallas de la página, de los juegos en iframe y pantallas de error),
+    sin datos personales: mensaje, página, versión y tipo de equipo.
+    Máximo 15 por visita y sin repetir el mismo.
+  • Admin → Estadísticas de uso → Errores: lista agrupada por error con
+    cuántas veces salió, a cuántos usuarios, cuándo y en qué equipo.
+    Solo la ve el dueño de la plataforma.
+  • Gratis: usa la misma base de Supabase, sin servicios externos.
+
+======================================================================
+DICIEMBRE 2026 — DOCENTE: LIVE QUIZ, PUNTOS SEMANALES Y PLANES DE CLASE
+======================================================================
+
+Sin pasos en Supabase: no hay tablas nuevas. Sin cambios en textos ni
+audios: todo usa el contenido de las unidades tal como está.
+
+  • Live Quiz (Teacher → Material → In class, live, o /teacher/live-quiz):
+    todo el salón juega a la vez. Cada equipo entra con el QR y toca una
+    respuesta en su móvil; el proyector muestra pregunta, cuenta atrás y
+    ranking. Las preguntas son las de los tests de cada unidad (108 en A1,
+    111 en A2, 108 en B1, 78 en B2, 114 en C1, 136 en C2). Se elige nivel,
+    unidad, número de preguntas y tiempo. Solo se baraja el orden.
+  • Puntos semanales por equipos (Class screen → More → Weekly points):
+    un tablero por grupo, equipos con +1 / +3 / +5 / −1 y deshacer; cada
+    lunes empieza una semana nueva y las anteriores quedan en "Past weeks"
+    con el ganador. Se guarda en este navegador, como el resto de la
+    pantalla de clase.
+  • Planes de clase listos (Teacher → Material → Class planning, o
+    /teacher/plans): por nivel y unidad, una clase completa con tiempos
+    (45, 60 o 90 min): calentamiento con los objetivos, vocabulario,
+    gramática con la pizarra de la unidad, dinámicas, speaking o writing,
+    comprobación con Live Quiz o exit ticket y tarea. Si la unidad dura
+    varias clases (según el libro), se reparte en "Class 1", "Class 2"…
+    Se puede copiar como texto o imprimir.
+  • Probado: typecheck, build y npm run test:teacher (60 pruebas: preguntas
+    válidas, respuesta correcta tras barajar, la ronda no lleva la
+    respuesta al móvil, semanas y totales, todos los planes de los 6
+    niveles suman el tiempo exacto y los libros no se modifican). No se
+    pudo ver en pantalla: aquí no hay navegador.
+
+======================================================================
+DICIEMBRE 2026 — DOCENTE: PANEL "INSIGHTS" Y NOTAS A EXCEL
+======================================================================
+
+Paso en Supabase (opcional, para ver minutos de uso): pegar y ejecutar
+supabase/migrations/25_class_usage.sql en el SQL Editor. Sin esa función
+el panel funciona igual y muestra días activos en lugar de minutos.
+
+  • Docente → nueva pestaña Insights: estudiantes activos esta semana,
+    promedio de la clase, tiempo de uso de la semana y quién necesita
+    ayuda (inactivo 7+ días, promedio bajo, habilidad débil o 3+ temas
+    por debajo de 70%).
+  • Promedio de la clase por habilidad (listening, reading, writing,
+    speaking, grammar, vocabulary) y las unidades o lecciones donde más
+    estudiantes quedaron por debajo de 70%.
+  • Tabla estudiante por estudiante: tiempo (7 días), actividades, promedio,
+    habilidad más débil y temas por debajo de 70%; se ordena por atención,
+    nota, tiempo o nombre. Cada fila abre la ficha del estudiante.
+  • Botón Excel (en Insights y en My class): descarga un .xlsx con cuatro
+    hojas: Summary (una fila por estudiante, promedio en % y en escala
+    1.0–5.0), Scores by item (cada unidad, lección, lectura y banco de
+    vocabulario con su mejor nota), Skills % y Tasks (estado de cada tarea
+    por estudiante). Encabezado en negrilla y fila fija. Sin librerías nuevas.
+  • Migración 25 (aditiva): función class_usage que devuelve minutos y días
+    activos solo de los estudiantes del docente que la llama. No cambia
+    tablas ni datos.
+  • Probado: typecheck, build y npm run test:teacher (21 pruebas, incluye
+    abrir el Excel con openpyxl; también abre en LibreOffice). No se pudo
+    ver en pantalla: aquí no hay navegador.
+
+======================================================================
+DICIEMBRE 2026 — CARGA MÁS RÁPIDA Y MODO SIN CONEXIÓN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni se quitó ningún texto, audio ni imagen.
+
+  • Imágenes, audios y modelos 3D (visuals, toons3d, defenders, audio,
+    covers, grammar, avatars, racers, classwars, youdraw) se guardan en el
+    navegador un día y se renuevan en segundo plano: al volver a entrar ya
+    no se piden de nuevo.
+  • Las letras web (Inter, Roboto) ya no frenan la primera pantalla.
+  • Con la app quieta, se descargan por adelantado Inicio, Learn, Practice
+    y Games (no con ahorro de datos ni con 2G; nunca IELTS ni los juegos 3D).
+  • Las imágenes de listas de lecciones cargan al acercarse a la pantalla.
+  • Modo sin conexión (public/sw.js): lo que ya se abrió (lecciones,
+    juegos, imágenes, audios) sigue funcionando sin internet o con
+    internet débil. Aviso "You're offline" arriba, y el progreso hecho sin
+    conexión se envía solo al volver la conexión.
+
+
+
+======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 1)
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Progreso en la nube: si al abrir la app no había internet, nada de esa
+    sesión se guardaba en la nube. Ahora lo vuelve a intentar cada 15 s y
+    al recuperar la conexión.
+  • Niveles y unidades: si un archivo no cargaba (red del celular), la
+    página se quedaba cargando para siempre. Ahora muestra "Try again".
+  • Inicio de sesión: un error leyendo la sesión guardada ya no deja la
+    app esperando para siempre.
+  • Where Is It y Find Them en modo equipos: el celular ya no trae
+    marcada la respuesta de la ronda anterior.
+  • Where Is It y Find Them ahora cuentan la partida (XP, juego de la
+    semana y tareas de juego del profe) tras un minuto de juego.
+  • Temporizador de la Class Screen: suena aunque la pestaña haya estado
+    en segundo plano, y el sonido se activa al tocar Start (iPhone/iPad).
+  • Would You Rather: cerrar una pregunta de seguimiento ya no reanuda un
+    conteo que el profe había pausado.
+  • Exámenes en modo práctica del profe: ya no guardan el resultado.
+  • Tareas de unidad C2: al editarlas ya no se vuelven "personalizadas".
+  • Lectores de pantalla: los iconos de puntaje y las medallas de Border
+    Hop dicen qué significan.
+
+======================================================================
+DICIEMBRE 2026 — ESTUDIANTES: REPASO, LOGROS Y CERTIFICADOS
+======================================================================
+
+Sin pasos en Supabase: todo viaja dentro del progreso que ya se guarda
+(learner_state), así que no hay tablas nuevas.
+
+  • Repaso espaciado (Practice → Today, o /practice/review): las palabras
+    vuelven justo antes de olvidarlas (1 día, 3 días, una semana…). Se
+    califica con Again / Hard / Good / Easy y cada botón dice cuándo vuelve.
+    Funciona con teclado (Espacio y 1–4).
+  • Mis palabras: botón de marcador en cada palabra de las unidades (tarjetas
+    y flashcards) y formulario para agregar palabras propias. Lista con
+    búsqueda, filtros (por repasar, aprendiendo, aprendidas, falladas),
+    fuerza de cada palabra y deshacer al borrar. Se sincroniza entre equipos.
+  • Logros (Progress → Achievements): rango y liga por XP, racha con aviso
+    de si sigue viva, calendario de estudio de 15 semanas y 16 insignias con
+    niveles bronce, plata, oro y diamante. Se calculan con lo que el
+    estudiante ya hizo, así que el progreso anterior también cuenta.
+  • Certificados de nivel en PDF: al terminar todas las unidades de un nivel
+    se descarga un certificado vectorial (A4 horizontal) con nombre, nivel,
+    descriptor MCER, fecha, promedio y código. Aclara que no es un examen
+    oficial.
+  • Practice tiene arriba una franja "Today" con el repaso del día y la racha.
+  • Pruebas: npm run test:study (programación del repaso, unión entre
+    equipos, insignias, puntaje de pronunciación y test de ubicación).
+
+
+======================================================================
 DICIEMBRE 2026 — WOULD YOU RATHER: BANCO DE PREGUNTAS REESCRITO
 ======================================================================
 

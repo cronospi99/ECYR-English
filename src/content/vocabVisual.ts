@@ -1,4 +1,5 @@
 import type { CefrLevel } from './types';
+import { forgetOnFail } from './forgetOnFail';
 
 /**
  * Visual vocabulary: picture cards by CEFR level and topic, built from the
@@ -67,7 +68,7 @@ export function loadVisualTopics(level: CefrLevel): Promise<VisualTopic[]> {
   const key = level.toLowerCase();
   if (!cache.has(key)) {
     const load = files[`./generated/vocab-visual-${key}.json`];
-    cache.set(key, load ? load().then((m) => m.default.topics) : Promise.resolve([]));
+    cache.set(key, forgetOnFail(cache, key, load ? load().then((m) => m.default.topics) : Promise.resolve([])));
   }
   return cache.get(key)!;
 }

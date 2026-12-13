@@ -15,6 +15,7 @@ import {
   BANK_LEVELS, cefrFromSlug, levelSlug, rawNeeds, resolveLevel, sourceItems,
   type BankFile, type BankLesson, type Cefr, type Ref, type RawSources, type WordItem,
 } from './vocabBankCore';
+import { forgetOnFail } from './forgetOnFail';
 
 export * from './vocabBankCore';
 
@@ -34,7 +35,7 @@ export const bankLevels = (): Cefr[] => BANK_LEVELS.filter((c) => fileOf(c) in f
 export const hasBank = (c: Cefr) => fileOf(c) in files;
 
 const cache = new Map<string, Promise<unknown>>();
-const once = <T>(k: string, f: () => Promise<T>) => (cache.has(k) ? (cache.get(k) as Promise<T>) : (cache.set(k, f()), cache.get(k) as Promise<T>));
+const once = <T>(k: string, f: () => Promise<T>) => (cache.has(k) ? (cache.get(k) as Promise<T>) : (cache.set(k, forgetOnFail(cache, k, f())), cache.get(k) as Promise<T>));
 
 export const loadBank = (c: Cefr): Promise<BankFile | null> =>
   once(`bank:${c}`, async () => {
