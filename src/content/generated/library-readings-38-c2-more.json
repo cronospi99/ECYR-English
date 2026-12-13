@@ -1,0 +1,1860 @@
+[
+  {
+    "id": "r8-c2-bilingual-attention",
+    "title": "The Juggler in the Mind: What Bilingualism Does to Attention",
+    "level": "C2",
+    "genre": "popular academic article",
+    "topic": "Bilingualism and executive control",
+    "emoji": "🧠",
+    "words": 619,
+    "focus": "Hedging and cleft sentences",
+    "paragraphs": [
+      "For much of the twentieth century, parents who raised their children in two languages were warned, with considerable confidence and very little evidence, that they were courting confusion. A child obliged to divide its mental resources between two vocabularies, the argument ran, would master neither and would lag behind its monolingual peers. It was only in the 1960s, when researchers in Montreal began to control for social class and schooling, that the picture started to shift. What emerged from their data was not a deficit but, to the surprise of many, an advantage.",
+      "The explanation that has gained most traction since then concerns attention rather than language as such. A bilingual speaker, it seems, never entirely switches off the language not in use. Both systems remain partially active, competing for selection every time a word is chosen. What the brain must therefore do, constantly and largely without our noticing, is suppress the irrelevant option and promote the relevant one. Proponents of the so-called bilingual advantage argue that this ceaseless rehearsal strengthens executive control, the cluster of abilities that allows us to filter out distraction, hold information in mind and shift flexibly between tasks.",
+      "Some of the early evidence was striking. In laboratory tasks requiring participants to ignore misleading cues, such as naming the colour of the ink in which a conflicting colour word is printed, bilingual children and older adults frequently outperformed their monolingual counterparts. Studies of elderly patients went further still, suggesting that lifelong bilingualism might delay the onset of dementia symptoms by several years. Small wonder that the findings travelled swiftly from academic journals into newspaper headlines and, eventually, into the brochures of private language schools.",
+      "It is here, however, that the story becomes more instructive than its headlines. Over the past fifteen years, a number of large-scale replication attempts have failed to reproduce the advantage, or have found it to be so modest as to be practically negligible. Critics point out that many of the original samples were small, and that bilingual and monolingual groups often differed in ways unrelated to language: immigration history, income, even the cultural value placed on concentration. There is also the uncomfortable matter of publication bias, the tendency of journals to favour positive results over null ones, which may have inflated the apparent effect.",
+      "None of this amounts to a refutation. What the more sober research now suggests is that the advantage, where it exists, depends heavily on how a person uses their languages. Someone who speaks Spanish at home and English at work, keeping the two neatly compartmentalised, may exercise their attentional control rather less than a person who switches back and forth within a single conversation, adjusting to interlocutors moment by moment. Bilingualism, in other words, is not a single condition but a spectrum of experiences, and lumping them together may have obscured as much as it revealed.",
+      "For teachers and families, the practical lesson is reassuringly undramatic. Whether or not a second language sharpens the mind's filtering mechanisms, it plainly does no harm to them, and the old fear of confusion has been comprehensively laid to rest. The reasons for learning a language have never really depended on laboratory reaction times. It is access to other people, other literatures and other ways of carving up the world that justifies the effort; any cognitive dividend is, at best, a welcome bonus rather than the principal reward.",
+      "Perhaps the most valuable legacy of the debate lies not in what it has told us about bilinguals but in what it has taught us about science. A tidy, appealing hypothesis was embraced too eagerly, scrutinised belatedly and revised honestly. That, rather than any single result, is how knowledge is supposed to advance."
+    ],
+    "glossary": [
+      [
+        "courting (confusion)",
+        "exponerse a, buscarse (problemas)"
+      ],
+      [
+        "traction",
+        "aceptación, impulso"
+      ],
+      [
+        "suppress",
+        "suprimir, inhibir"
+      ],
+      [
+        "onset",
+        "aparición, inicio (de una enfermedad)"
+      ],
+      [
+        "negligible",
+        "insignificante, desdeñable"
+      ],
+      [
+        "publication bias",
+        "sesgo de publicación"
+      ],
+      [
+        "refutation",
+        "refutación"
+      ],
+      [
+        "compartmentalised",
+        "compartimentado, separado en compartimentos"
+      ],
+      [
+        "interlocutors",
+        "interlocutores"
+      ],
+      [
+        "dividend",
+        "dividendo, beneficio adicional"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer believes that learning a second language can damage a child's ability to concentrate.",
+        "answer": "F",
+        "explain_es": "Falso: el autor afirma que una segunda lengua 'plainly does no harm' y que el viejo miedo a la confusión 'has been comprehensively laid to rest'."
+      },
+      {
+        "type": "tf",
+        "q": "According to the article, bilinguals who switch languages within one conversation may benefit more than those who keep their languages separate.",
+        "answer": "T",
+        "explain_es": "Verdadero: el párrafo 5 dice que quien separa sus lenguas 'may exercise their attentional control rather less' que quien alterna dentro de una conversación."
+      },
+      {
+        "type": "mc",
+        "q": "What changed the conclusions of bilingualism research in the 1960s?",
+        "options": [
+          "Researchers began to take social class and schooling into account",
+          "Researchers began to study larger groups of elderly patients",
+          "Researchers stopped relying on laboratory tasks",
+          "Researchers studied only children who attended school in Montreal"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice que el panorama cambió cuando los investigadores de Montreal 'began to control for social class and schooling'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's attitude towards the failed replication attempts described in paragraph 4?",
+        "options": [
+          "They prove that the original researchers acted dishonestly",
+          "They complicate the story without disproving it altogether",
+          "They are less trustworthy than the early studies",
+          "They are irrelevant to teachers and families"
+        ],
+        "answer": 1,
+        "explain_es": "Actitud: el autor dice que la historia se vuelve 'more instructive' y luego aclara 'None of this amounts to a refutation': matiza, no descarta. No acusa de deshonestidad."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention the brochures of private language schools?",
+        "options": [
+          "To recommend these schools to bilingual families",
+          "To show that the schools paid for the original research",
+          "To imply the findings were marketed before being properly tested",
+          "To argue that schools can teach executive control directly"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia: los hallazgos pasaron 'swiftly' de las revistas a los titulares y a los folletos, justo antes de que el párrafo 4 cuente que no se replicaron; se sugiere un uso comercial prematuro."
+      },
+      {
+        "type": "mc",
+        "q": "What does the final paragraph suggest?",
+        "options": [
+          "The bilingual advantage has been definitively disproved",
+          "Scientists should avoid hypotheses that seem appealing",
+          "Journals have now eliminated publication bias",
+          "The debate illustrates how science corrects itself over time"
+        ],
+        "answer": 3,
+        "explain_es": "El último párrafo valora que la hipótesis fue 'scrutinised belatedly and revised honestly': 'That ... is how knowledge is supposed to advance'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'negligible' is closest in meaning to…",
+        "options": [
+          "too small to matter",
+          "impossible to measure accurately",
+          "deliberately hidden from view",
+          "widely disputed by experts"
+        ],
+        "answer": 0,
+        "explain_es": "'Negligible' significa tan pequeño que no importa; el texto lo refuerza con 'so modest as to be practically negligible'."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "A final verdict against bilingualism",
+          "It depends on how languages are lived",
+          "Why monolinguals switch tasks better",
+          "The hidden costs of switching languages"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 5 explica que la ventaja 'depends heavily on how a person uses their languages' y que el bilingüismo es 'a spectrum of experiences'."
+      },
+      {
+        "type": "gap",
+        "q": "Proponents argue that the constant rehearsal of choosing between languages strengthens executive ____, the abilities that let us filter out distraction.",
+        "answer": "control",
+        "accept": [],
+        "explain_es": "El párrafo 2 dice: 'this ceaseless rehearsal strengthens executive control'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-brothers-boat",
+    "title": "What the Hull Remembers",
+    "level": "C2",
+    "genre": "short story",
+    "topic": "Family estrangement and reconciliation",
+    "emoji": "⛵",
+    "words": 569,
+    "focus": "Past perfect and free indirect speech",
+    "paragraphs": [
+      "The boat had been lying on its side behind their father's shed for eleven years, which was, Owen calculated, roughly as long as he and Gareth had gone without a proper conversation. He had not expected his brother to come. The message he had sent, after weeks of drafting, had been brief to the point of rudeness: the funeral was over, the house was being sold, and somebody would have to decide what to do with the Marian. Gareth had replied with a single word, a time, and here he was, climbing out of a hired car in a coat far too smart for the weather.",
+      "They did not embrace. Gareth walked straight past him and crouched beside the hull, running a hand along the planks where the paint had blistered and flaked away like old skin. 'She's not as bad as I thought,' he said, which was the first sentence he had addressed to Owen since the argument, and it was about a boat. Of course it was. Their father had always found it easier to speak to engines and timber than to his sons; it seemed the habit had been inherited, along with his hands and his stubbornness.",
+      "Over the following days they fell into a wordless routine. Owen scraped; Gareth sanded. Owen mixed the filler too thin, and Gareth, without comment, added more powder. They worked from mid-morning until the light went, eating sandwiches on upturned crates and talking, when they talked at all, about tides, about the price of marine varnish, about whether the old outboard motor could be coaxed back to life. Neither mentioned the money, or the wedding Gareth had not attended, or the things that had been said on the phone afterwards and could not be unsaid.",
+      "It was on the fourth afternoon that Owen found the initials. They had been carved into the inside of the transom, low down where only someone lying beneath the seat would see them: O and G, and between them a crooked heart that one of them, aged perhaps eight, had evidently considered the height of artistry. He could not remember doing it. He was fairly sure Gareth had held the penknife. He called his brother over and pointed, and for a long moment neither of them said anything at all.",
+      "'Dad must have seen it,' Gareth said eventually. 'Every time he repainted her.' He had repainted her, Owen recalled, every spring without fail, a fresh coat of white over the whole interior, and yet he had always left that one small patch bare. A man who could not bring himself to say he was proud of either of them had preserved, for over thirty years, the evidence that they had once been inseparable. It was absurd. It was unbearable. It was, Owen thought, entirely typical.",
+      "Gareth laughed first, a short, startled sound, and then Owen was laughing too, and then, somewhat to his embarrassment, he was not laughing any more. His brother put a hand on his shoulder and left it there, which was more than either of them had managed at the funeral.",
+      "They launched the Marian a week later on a grey, unpromising tide. She leaked, inevitably, but not much, and the outboard spluttered into life on the third attempt. Neither of them suggested selling her. Some repairs, they had discovered, are best carried out slowly, by hand, and without too much discussion."
+    ],
+    "glossary": [
+      [
+        "blistered",
+        "ampollado, levantado (pintura)"
+      ],
+      [
+        "flaked away",
+        "se descascaró"
+      ],
+      [
+        "stubbornness",
+        "terquedad, obstinación"
+      ],
+      [
+        "varnish",
+        "barniz"
+      ],
+      [
+        "coaxed",
+        "hecho funcionar con paciencia y mimo"
+      ],
+      [
+        "transom",
+        "espejo de popa (de una embarcación)"
+      ],
+      [
+        "penknife",
+        "navaja de bolsillo"
+      ],
+      [
+        "inseparable",
+        "inseparable"
+      ],
+      [
+        "unpromising",
+        "poco prometedor"
+      ],
+      [
+        "spluttered",
+        "arrancó a trompicones, chisporroteó"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "One of the subjects the brothers avoided was a wedding that Gareth had not attended.",
+        "answer": "T",
+        "explain_es": "Verdadero: el párrafo 3 dice que ninguno mencionaba 'the wedding Gareth had not attended'."
+      },
+      {
+        "type": "tf",
+        "q": "Owen clearly remembers carving the initials himself.",
+        "answer": "F",
+        "explain_es": "Falso: 'He could not remember doing it. He was fairly sure Gareth had held the penknife.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does the first paragraph imply about the brothers' relationship?",
+        "options": [
+          "They had argued about the boat itself eleven years earlier",
+          "They had been estranged for about as long as the boat lay neglected",
+          "They had spoken regularly, but only ever about their father",
+          "They had never really got on, not even as young children"
+        ],
+        "answer": 1,
+        "explain_es": "Owen calcula que el barco llevaba once años abandonado, 'roughly as long as he and Gareth had gone without a proper conversation'. Los niños sí estaban unidos ('inseparable')."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Owen think 'Of course it was' in paragraph 2?",
+        "options": [
+          "He expected Gareth to criticise the work he had done on the boat",
+          "He knows Gareth has always cared more for boats than for people",
+          "He is irritated that Gareth has arrived later than agreed",
+          "He recognises the family habit of talking about things, not feelings"
+        ],
+        "answer": 3,
+        "explain_es": "Estilo indirecto libre: Owen relaciona la frase sobre el barco con su padre, que hablaba más fácilmente 'to engines and timber than to his sons', y piensa que el hábito 'had been inherited'."
+      },
+      {
+        "type": "mc",
+        "q": "In Owen's view, what does the father's decision to leave the initials unpainted reveal?",
+        "options": [
+          "He felt an affection that he was unable to express openly",
+          "He had simply forgotten that the carving was there",
+          "He wanted the boys to repaint the boat themselves",
+          "He was angry that the boat had been damaged"
+        ],
+        "answer": 0,
+        "explain_es": "Un hombre que 'could not bring himself to say he was proud' conservó durante treinta años la prueba de que eran inseparables: afecto no expresado. No pudo olvidarlo, pues lo evitaba cada primavera."
+      },
+      {
+        "type": "mc",
+        "q": "What is the meaning of the final sentence of the story?",
+        "options": [
+          "The brothers decide that the boat needs professional repair",
+          "The boat will be sold as soon as it stops leaking",
+          "Their relationship, like the boat, is being mended gradually and quietly",
+          "The brothers prefer working alone to working together"
+        ],
+        "answer": 2,
+        "explain_es": "La frase 'Some repairs ... are best carried out slowly, by hand, and without too much discussion' se aplica metafóricamente a su relación; además, 'Neither of them suggested selling her'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, the word 'coaxed' is closest in meaning to…",
+        "options": [
+          "forced violently",
+          "sold quickly",
+          "persuaded gently",
+          "examined closely"
+        ],
+        "answer": 2,
+        "explain_es": "'Coax' es convencer o hacer funcionar algo con paciencia y suavidad; aquí, lograr que el viejo motor vuelva a arrancar."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "An unexpected discovery",
+          "A quarrel about money",
+          "The boat is launched",
+          "Gareth leaves early"
+        ],
+        "answer": 0,
+        "explain_es": "En el párrafo 4 Owen encuentra las iniciales talladas en el espejo de popa, algo inesperado que deja a ambos en silencio."
+      },
+      {
+        "type": "gap",
+        "q": "Their father had always found it easier to speak to engines and ____ than to his sons.",
+        "answer": "timber",
+        "accept": [
+          "wood"
+        ],
+        "explain_es": "El párrafo 2 dice: 'easier to speak to engines and timber than to his sons'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-four-day-week",
+    "title": "A Shorter Week, Examined Without the Sermon",
+    "level": "C2",
+    "genre": "editorial",
+    "topic": "The four-day working week",
+    "emoji": "📅",
+    "words": 552,
+    "focus": "Concessive clauses (albeit, much as, while)",
+    "paragraphs": [
+      "Few workplace reforms have travelled from fringe proposal to boardroom agenda as swiftly as the four-day week. A decade ago, the idea of paying staff a full salary for eighty per cent of their hours would have been dismissed as a utopian indulgence. Today, pilot schemes involving thousands of employees across several countries have reported results that even sceptical economists find difficult to wave away: productivity largely maintained, sick leave down, and workers who describe themselves, with almost suspicious unanimity, as happier.",
+      "This newspaper is broadly sympathetic, albeit with reservations that we believe deserve a hearing. Much as we welcome any arrangement that returns time to people's lives, we are wary of the evangelical tone that has crept into the debate. Advocates speak of the shorter week as though it were a universal remedy, applicable to every sector and every job. It is not, and pretending otherwise risks discrediting a genuinely promising idea by overselling it.",
+      "Consider where the success stories come from. The majority of trials have been conducted in office-based firms, particularly in software, marketing and professional services, where output is hard to measure by the hour and where much of the working day, if we are candid, is consumed by meetings of doubtful necessity. Trimming the week in such settings often means little more than ruthlessly pruning the calendar. That is a worthwhile achievement, but it tells us remarkably little about hospitals, schools, care homes or bus depots, where a missing day is simply a gap that someone else must fill.",
+      "There is also the question of who bears the cost when the arithmetic fails to balance. In a small business operating on thin margins, a fifth day of absence cannot always be absorbed by smarter scheduling. While some firms will hire additional staff, others may quietly intensify the remaining four days to the point where the supposed gift of leisure is paid for in exhaustion. Several participants in the trials have already reported that their compressed weeks feel noticeably more frantic, even if the overall verdict remains positive.",
+      "None of this is an argument for inertia. The five-day week, after all, was itself once a radical innovation, fiercely resisted by employers who predicted economic ruin. Working patterns are human inventions, not laws of nature, and they ought to be revisited as technology and expectations change. What we are urging is not hesitation but precision: a willingness to ask, sector by sector, what a shorter week would actually require, and who would shoulder the burden of making it work.",
+      "Governments have a modest but useful role here. Rather than legislating a single model, they might fund rigorous trials in the public services where the questions are hardest, publish the results in full, failures included, and offer temporary support to smaller employers willing to experiment. Evidence gathered on a hospital ward will be worth far more than another glowing survey from a design agency.",
+      "The four-day week may well become the norm for a large share of the workforce within a generation. If it does, the transition should be judged not by how contented the most fortunate workers feel, but by whether those whose jobs cannot simply be compressed are spared the consequences. Progress that leaves the nurse and the bus driver behind is progress of a rather limited kind."
+    ],
+    "glossary": [
+      [
+        "fringe",
+        "marginal, minoritario"
+      ],
+      [
+        "indulgence",
+        "capricho, lujo"
+      ],
+      [
+        "unanimity",
+        "unanimidad"
+      ],
+      [
+        "evangelical",
+        "proselitista, de fervor casi religioso"
+      ],
+      [
+        "overselling",
+        "exagerar las ventajas de algo"
+      ],
+      [
+        "pruning",
+        "podar, recortar"
+      ],
+      [
+        "margins",
+        "márgenes de beneficio"
+      ],
+      [
+        "frantic",
+        "frenético"
+      ],
+      [
+        "inertia",
+        "inercia, inmovilismo"
+      ],
+      [
+        "shoulder the burden",
+        "cargar con el peso"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Most of the trials mentioned in the editorial took place in hospitals and care homes.",
+        "answer": "F",
+        "explain_es": "Falso: 'The majority of trials have been conducted in office-based firms'; el texto dice que esos resultados apenas informan sobre hospitales o residencias."
+      },
+      {
+        "type": "tf",
+        "q": "The editorial states that employers once opposed the five-day week.",
+        "answer": "T",
+        "explain_es": "Verdadero: la semana de cinco días fue 'fiercely resisted by employers who predicted economic ruin'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the editorial's main criticism of the four-day week's advocates?",
+        "options": [
+          "They have falsified the results of the pilot schemes",
+          "They present it as a solution suitable for every kind of work",
+          "They ignore its benefits for office workers",
+          "They want the five-day week to be banned"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 2 critica que hablen de ella 'as though it were a universal remedy, applicable to every sector and every job'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention 'meetings of doubtful necessity'?",
+        "options": [
+          "To suggest that offices had plenty of wasted time to cut",
+          "To argue that meetings should be held only on Fridays",
+          "To praise software companies for their remarkable efficiency",
+          "To show that most office workers dislike their colleagues"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: si buena parte del día se gastaba en reuniones innecesarias, recortar la semana es 'little more than ruthlessly pruning the calendar'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer imply by saying workers reported being happier 'with almost suspicious unanimity'?",
+        "options": [
+          "The workers were paid to give positive answers",
+          "The results are false and should be ignored",
+          "Such uniform enthusiasm calls for a degree of caution",
+          "The economists designed the surveys badly"
+        ],
+        "answer": 2,
+        "explain_es": "Ironía suave: tanta unanimidad invita a la prudencia, pero el editorial no dice que sea falsa; de hecho se declara 'broadly sympathetic'."
+      },
+      {
+        "type": "mc",
+        "q": "Which statement best summarises the writer's position?",
+        "options": [
+          "The four-day week should be rejected outright as unrealistic",
+          "It should be imposed on all employers by law immediately",
+          "It only really works in hospitals, schools and care homes",
+          "It is promising but must be tested where it is hardest to apply"
+        ],
+        "answer": 3,
+        "explain_es": "El editorial pide 'not hesitation but precision' y propone financiar pruebas 'in the public services where the questions are hardest'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, the word 'pruning' is closest in meaning to…",
+        "options": [
+          "adding to",
+          "dressing up",
+          "cutting back",
+          "writing down"
+        ],
+        "answer": 2,
+        "explain_es": "'Prune' es podar; en sentido figurado, recortar lo que sobra del calendario."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "A role for the state: paying for hard evidence",
+          "Why governments should stay out of the workplace",
+          "Design agencies lead the way with glowing surveys",
+          "One law for every workplace in the country"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 6 propone que los gobiernos financien 'rigorous trials' y publiquen resultados; rechaza expresamente 'legislating a single model'."
+      },
+      {
+        "type": "gap",
+        "q": "Some firms may intensify the remaining four days so much that the gift of leisure is paid for in ____.",
+        "answer": "exhaustion",
+        "accept": [
+          "tiredness",
+          "fatigue"
+        ],
+        "explain_es": "El párrafo 4 dice: 'the supposed gift of leisure is paid for in exhaustion'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-librarian-farewell",
+    "title": "Forty Years Among the Shelves",
+    "level": "C2",
+    "genre": "speech",
+    "topic": "Public libraries and community",
+    "emoji": "📚",
+    "words": 543,
+    "focus": "Rhetorical triads and fronting",
+    "paragraphs": [
+      "Friends, colleagues, and the three regular borrowers who I suspect have come mainly for the cake: thank you. When the council asked whether I would like to say a few words, my first instinct was to decline. Librarians, as you know, are professionally committed to silence, and I have spent four decades asking other people to lower their voices. It seems only fair that, for once, I should be the one making the noise.",
+      "I arrived at this building in the autumn of my twenty-third year, armed with a degree in classics, a cardigan my mother had knitted and an unshakeable conviction that I would stay for eighteen months. The catalogue was kept on cards in long wooden drawers, the photocopier required both coins and prayer, and the most advanced piece of technology on the premises was the electric kettle. I was told on my first morning that the job was about books. It took me rather longer to discover that it was really about people.",
+      "Over the years I have watched this library become many things it was never designed to be. It has been a classroom for adults learning to read, a warm room for those with nowhere warmer, an office for job-seekers without a computer at home, and, on one memorable occasion, an emergency shelter for a family of ducks. Every few years, someone would announce that libraries were finished: first because of television, then because of the internet, then because of the phone in everyone's pocket. Each time, oddly enough, the queue at the counter seemed to grow longer.",
+      "What I have learned is that a library's value cannot be read off a spreadsheet. Loans can be counted, certainly, and visitors can be tallied at the door. What cannot be counted is the teenager who found, on our shelves, the first book that made her feel less alone; the retired engineer who taught himself Italian at the corner table every Tuesday for six years; the small boy who came in to escape the rain and left, an hour later, clutching a book about volcanoes as though it were treasure. Those are the figures I shall take with me.",
+      "I should be dishonest if I pretended that every change had been welcome. There were budget meetings I would gladly forget, branches I could not save, and colleagues whose posts disappeared through no fault of their own. Yet if these years have taught me anything, it is that public institutions survive not because they are fashionable but because enough people refuse to let them go. You, the people in this room, have been those people, and I am more grateful than I can decently express.",
+      "To my successor, Priya, I offer only three pieces of advice. Never underestimate a quiet reader. Never trust the radiator in the reference section. And never, under any circumstances, allow anyone to persuade you that a library is merely a warehouse for books. It is a promise, renewed every morning when the doors open, that knowledge belongs to everybody.",
+      "As for me, I intend to do something I have not done in forty years: borrow a book and keep it out past the due date. I trust that the fine will be waived. Thank you all."
+    ],
+    "glossary": [
+      [
+        "decline",
+        "rehusar, declinar (una invitación)"
+      ],
+      [
+        "unshakeable",
+        "inquebrantable"
+      ],
+      [
+        "premises",
+        "instalaciones, local"
+      ],
+      [
+        "tallied",
+        "contabilizado, contado"
+      ],
+      [
+        "clutching",
+        "agarrando con fuerza"
+      ],
+      [
+        "decently",
+        "como es debido, dignamente"
+      ],
+      [
+        "successor",
+        "sucesor, sucesora"
+      ],
+      [
+        "underestimate",
+        "subestimar"
+      ],
+      [
+        "warehouse",
+        "almacén, bodega"
+      ],
+      [
+        "waived",
+        "condonado, perdonado (una multa)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The speaker originally intended to work at the library for only a short time.",
+        "answer": "T",
+        "explain_es": "Verdadero: llegó con 'an unshakeable conviction that I would stay for eighteen months' y se quedó cuarenta años."
+      },
+      {
+        "type": "tf",
+        "q": "Priya worked as the speaker's assistant for many years.",
+        "answer": "NG",
+        "explain_es": "No se dice: solo sabemos que Priya es su sucesora ('my successor, Priya'); el texto no habla de su trayectoria anterior."
+      },
+      {
+        "type": "mc",
+        "q": "What is the tone of the opening paragraph?",
+        "options": [
+          "Solemn, formal and dignified",
+          "Self-deprecating and humorous",
+          "Bitter and quietly resentful",
+          "Anxious, hesitant and nervous"
+        ],
+        "answer": 1,
+        "explain_es": "Bromea sobre los lectores que vienen 'mainly for the cake' y sobre los bibliotecarios comprometidos con el silencio: humor que se ríe de sí misma."
+      },
+      {
+        "type": "mc",
+        "q": "What does the speaker imply about the predictions that libraries were 'finished'?",
+        "options": [
+          "They were accurate but came too early",
+          "They led directly to the closure of branches",
+          "They were repeatedly contradicted by public demand",
+          "They were made mainly by library staff"
+        ],
+        "answer": 2,
+        "explain_es": "Cada vez que se anunciaba su fin, 'the queue at the counter seemed to grow longer': la demanda desmentía la predicción."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the speaker mention the teenager, the engineer and the small boy?",
+        "options": [
+          "To illustrate a kind of value that statistics fail to capture",
+          "To complain that the number of loans has fallen",
+          "To thank individual sponsors of the library by name",
+          "To criticise the way visitors were counted at the door"
+        ],
+        "answer": 0,
+        "explain_es": "Los presenta como lo que 'cannot be counted', en contraste con préstamos y visitas: 'a library's value cannot be read off a spreadsheet'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the joke in the final paragraph depend on?",
+        "options": [
+          "The speaker's secret dislike of reading for pleasure",
+          "Her lingering anger about library fines she once paid",
+          "Her plan to move abroad and never return the book",
+          "The irony of a librarian planning to break the library's own rules"
+        ],
+        "answer": 3,
+        "explain_es": "La gracia está en que, tras cuarenta años haciendo cumplir las normas, piensa devolver un libro tarde y espera que le perdonen la multa."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'tallied' is closest in meaning to…",
+        "options": [
+          "welcomed",
+          "counted",
+          "searched",
+          "photographed"
+        ],
+        "answer": 1,
+        "explain_es": "'Tally' es contar o llevar la cuenta; aparece en paralelo con 'Loans can be counted'."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "Why change is always good",
+          "A farewell to the ducks",
+          "Plans for retirement",
+          "Honest about the hard years"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 5 admite los momentos difíciles ('budget meetings I would gladly forget, branches I could not save') antes de agradecer al público."
+      },
+      {
+        "type": "gap",
+        "q": "Public institutions survive not because they are fashionable but because enough people ____ to let them go.",
+        "answer": "refuse",
+        "accept": [],
+        "explain_es": "El párrafo 5 dice: 'because enough people refuse to let them go'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-weather-bylaw",
+    "title": "Mustn't Grumble: The Town That Outlawed the Weather Complaint",
+    "level": "C2",
+    "genre": "satire",
+    "topic": "Local government and British weather talk",
+    "emoji": "🌧️",
+    "words": 561,
+    "focus": "Impersonal passive reporting (it is understood that, is said to be)",
+    "paragraphs": [
+      "Residents of Lower Dampton woke on Monday to discover that it had become an offence, punishable by a fine of up to forty pounds, to complain about the weather within the town's boundaries. The bylaw, passed unanimously by the council at a late-night session attended by four councillors and a cat, is said to be the first of its kind in Europe. It is understood that officials hope it will also be the last, though not for the reasons critics might suppose.",
+      "The measure was introduced, according to the council's official statement, 'to promote civic positivity and protect the town's reputation as a destination for discerning visitors'. Lower Dampton, it should be noted, receives an average of two hundred and twelve days of rain a year, a figure the tourism office prefers to describe as 'reliably refreshing'. A recent survey found that weather-related grumbling accounted for nearly sixty per cent of all conversation in the town, with the remainder divided between parking and complaints about the weather in neighbouring towns.",
+      "Enforcement has been entrusted to a newly created team of Atmosphere Wardens, who patrol the high street in bright yellow waterproofs, notebooks at the ready. Offences have been helpfully categorised. A sigh directed at the sky earns a verbal warning; the phrase 'typical, isn't it?' carries a fixed penalty; and the observation that it is 'coming down in buckets' is regarded as aggravated grumbling and may result in a summons. Pointing meaningfully at a cloud is thought to constitute a grey area, and the matter has been referred to a subcommittee.",
+      "Residents have responded with characteristic ingenuity. Within days, a thriving vocabulary of euphemism had emerged. Neighbours now greet one another with remarks such as 'Marvellously moist today' or 'Wonderful conditions for ducks', delivered with an expression that legal experts have described as 'technically compliant but spiritually defiant'. The local newspaper's forecast has been renamed 'What Joy Awaits', and the weather presenter on community radio has reportedly taken to reading the outlook in the tone usually reserved for bereavements.",
+      "Not everyone is amused. Mr Desmond Parfitt, chair of the Lower Dampton Allotment Society, protested that complaining about the weather was not a vice but a sacred national tradition, 'older than the parish church and considerably more reliable'. He warned that, deprived of their customary topic, residents might be forced to talk to one another about their feelings, with consequences no one could foresee. A petition calling for the bylaw's repeal has gathered over three thousand signatures, many of them smudged beyond legibility by rain.",
+      "The council, for its part, remains serene. Its leader insisted at a press conference, held indoors, that early results were 'overwhelmingly encouraging', citing a forty per cent fall in reported grumbling. Asked whether this might simply reflect people grumbling more quietly, she replied that the council did not deal in speculation. Asked whether she herself had ever complained about the rain, she declined to comment and adjusted her umbrella.",
+      "Meanwhile, visitors continue to arrive in modest numbers, drawn largely by curiosity. One couple from the city, interviewed while sheltering beneath the bus station roof, said they had come specifically to experience a town where nobody was allowed to moan. Had they enjoyed it? There was a long pause. 'It's lovely,' the husband said eventually, gazing at the downpour. 'Absolutely lovely.' A warden, standing nearby, made a note."
+    ],
+    "glossary": [
+      [
+        "bylaw",
+        "ordenanza municipal"
+      ],
+      [
+        "discerning",
+        "exigente, con buen criterio"
+      ],
+      [
+        "grumbling",
+        "refunfuño, queja constante"
+      ],
+      [
+        "summons",
+        "citación judicial"
+      ],
+      [
+        "euphemism",
+        "eufemismo"
+      ],
+      [
+        "compliant",
+        "conforme a la norma"
+      ],
+      [
+        "defiant",
+        "desafiante, rebelde"
+      ],
+      [
+        "bereavements",
+        "duelos, pérdidas de seres queridos"
+      ],
+      [
+        "repeal",
+        "derogación (de una ley)"
+      ],
+      [
+        "legibility",
+        "legibilidad"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The council leader avoided saying whether she had ever complained about the rain.",
+        "answer": "T",
+        "explain_es": "Verdadero: cuando le preguntaron, 'she declined to comment and adjusted her umbrella'."
+      },
+      {
+        "type": "tf",
+        "q": "Pointing at a cloud has officially been classified as aggravated grumbling.",
+        "answer": "F",
+        "explain_es": "Falso: señalar una nube es 'a grey area' y el asunto 'has been referred to a subcommittee'; lo 'agravado' es decir 'coming down in buckets'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the detail that the bylaw was passed by 'four councillors and a cat' satirise?",
+        "options": [
+          "The council's deep commitment to animal welfare in the town",
+          "The lack of genuine democratic participation behind the decision",
+          "How popular the bylaw was among ordinary residents",
+          "The surprising efficiency of late-night council meetings"
+        ],
+        "answer": 1,
+        "explain_es": "La 'unanimidad' de cuatro concejales y un gato, de noche, ridiculiza la poca legitimidad de la decisión; luego miles de vecinos firman para derogarla."
+      },
+      {
+        "type": "mc",
+        "q": "How does the tourism office's phrase 'reliably refreshing' function in the text?",
+        "options": [
+          "As an accurate scientific description of the climate",
+          "As a complaint made by residents about the rain",
+          "As evidence that tourism in the town is increasing",
+          "As an example of the official spin that the article mocks"
+        ],
+        "answer": 3,
+        "explain_es": "Describe 212 días de lluvia al año con un eufemismo publicitario: el texto se burla del lenguaje oficial que maquilla la realidad."
+      },
+      {
+        "type": "mc",
+        "q": "What do the residents' new greetings suggest?",
+        "options": [
+          "They obey the letter of the law while resisting its spirit",
+          "They have genuinely learned to enjoy the constant rain",
+          "They have stopped speaking to one another in the street",
+          "They are planning to leave the town for somewhere drier"
+        ],
+        "answer": 0,
+        "explain_es": "Los expertos las describen como 'technically compliant but spiritually defiant': cumplen la norma en la forma, no en el fondo."
+      },
+      {
+        "type": "mc",
+        "q": "What is implied in the final paragraph?",
+        "options": [
+          "The husband sincerely loves the rain and plans to return",
+          "The warden is quietly writing a guidebook for tourists",
+          "The husband's 'lovely' hides a complaint that the warden suspects",
+          "The couple were fined for sheltering under the bus station roof"
+        ],
+        "answer": 2,
+        "explain_es": "La larga pausa y la mirada al aguacero sugieren ironía; que el guardia 'made a note' indica que sospecha una queja encubierta."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 5, the word 'repeal' is closest in meaning to…",
+        "options": [
+          "official extension",
+          "formal translation",
+          "official cancellation",
+          "public celebration"
+        ],
+        "answer": 2,
+        "explain_es": "'Repeal' es derogar o anular oficialmente una ley; la petición busca eliminar la ordenanza."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 3.",
+        "options": [
+          "Tourists flock to the town",
+          "Wardens and a scale of offences",
+          "A defender of tradition",
+          "The council's official statement"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 presenta a los 'Atmosphere Wardens' y la lista graduada de infracciones, del suspiro a la citación."
+      },
+      {
+        "type": "gap",
+        "q": "Mr Parfitt warned that, without their usual topic, residents might be forced to talk to one another about their ____.",
+        "answer": "feelings",
+        "accept": [
+          "emotions"
+        ],
+        "explain_es": "El párrafo 5 dice: 'residents might be forced to talk to one another about their feelings'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-de-extinction",
+    "title": "Raising the Dead: The Promise and Peril of De-extinction",
+    "level": "C2",
+    "genre": "science feature",
+    "topic": "De-extinction, genetics and conservation ethics",
+    "emoji": "🦣",
+    "words": 583,
+    "focus": "Inverted conditionals and modal hedging",
+    "paragraphs": [
+      "In a handful of laboratories around the world, scientists are attempting something that, until recently, belonged firmly to the realm of fiction: bringing back animals that vanished from the earth decades, centuries or even millennia ago. The woolly mammoth, the passenger pigeon and the thylacine, or Tasmanian tiger, have all been named as candidates. Should these projects succeed, they would mark one of the most remarkable feats in the history of biology. Whether they ought to succeed is another question entirely.",
+      "It is worth being precise about what de-extinction actually involves, since the popular imagination tends to run ahead of the science. No one is going to resurrect a mammoth from a frozen carcass in the manner of a film. Ancient DNA degrades over time, and what survives is fragmentary. What researchers can do is sequence as much of an extinct genome as possible and then edit the genes of a close living relative, such as the Asian elephant, so that it carries some of the extinct animal's traits. The result would not be a mammoth in any strict sense, but a cold-tolerant elephant bearing a family resemblance: a proxy rather than a resurrection.",
+      "Supporters argue that such proxies could perform valuable ecological work. Herds of hairy elephants roaming the Arctic tundra, they suggest, might trample snow and knock down shrubs, helping to keep the permafrost frozen and the vast stores of carbon within it locked away. Others see de-extinction as a form of restitution: if human beings drove a species to oblivion, there is a certain moral symmetry in using human ingenuity to bring it back. The technologies developed along the way, they add, could also help to save endangered species that still cling to existence.",
+      "Critics are not persuaded. The most frequently voiced objection concerns opportunity cost. Conservation budgets are notoriously limited, and every pound spent reviving a long-lost species is a pound not spent protecting a living one from the same fate. There is also the risk of what some ethicists call moral hazard: if extinction comes to be seen as reversible, the urgency of preventing it may quietly diminish. Why preserve a habitat at great expense if the creatures that depend on it can, in theory, be recreated later?",
+      "Then there are questions about the animals themselves. A proxy mammoth would be born to an elephant surrogate, raised without a herd of its own kind and released into an ecosystem that has moved on considerably since its ancestors disappeared. Elephants are intensely social, intelligent animals; it is far from clear that a solitary, genetically novel calf could lead anything resembling a good life. Welfare, sceptics insist, cannot be an afterthought to a technical triumph.",
+      "Perhaps the most defensible position lies somewhere between enthusiasm and outright rejection. Genetic tools refined in de-extinction research are already being applied to living species, for instance to increase genetic diversity in critically endangered populations. Pursued in that spirit, as a means of strengthening what remains rather than replacing what has been lost, the science may well prove its worth. Pursued as spectacle, it risks becoming an expensive distraction from the slower, less glamorous work of keeping existing species alive.",
+      "Extinction, it has often been said, is forever. Science may be about to qualify that statement, but it would be unwise to treat it as obsolete. The lesson of the mammoth may not be that we can undo our mistakes, but that we should try much harder not to make them in the first place."
+    ],
+    "glossary": [
+      [
+        "realm",
+        "ámbito, terreno"
+      ],
+      [
+        "feats",
+        "hazañas, proezas"
+      ],
+      [
+        "carcass",
+        "cadáver de un animal, restos"
+      ],
+      [
+        "proxy",
+        "sustituto, equivalente aproximado"
+      ],
+      [
+        "trample",
+        "pisotear"
+      ],
+      [
+        "restitution",
+        "restitución, reparación de un daño"
+      ],
+      [
+        "oblivion",
+        "desaparición total, olvido"
+      ],
+      [
+        "opportunity cost",
+        "coste de oportunidad"
+      ],
+      [
+        "surrogate",
+        "madre gestante, sustituta"
+      ],
+      [
+        "obsolete",
+        "obsoleto"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Ancient DNA usually survives intact in frozen carcasses.",
+        "answer": "F",
+        "explain_es": "Falso: 'Ancient DNA degrades over time, and what survives is fragmentary'."
+      },
+      {
+        "type": "tf",
+        "q": "Some supporters believe that proxy mammoths could help to keep the permafrost frozen.",
+        "answer": "T",
+        "explain_es": "Verdadero: el párrafo 3 dice que podrían pisotear la nieve y derribar arbustos, 'helping to keep the permafrost frozen'."
+      },
+      {
+        "type": "mc",
+        "q": "According to paragraph 2, what would a 'de-extinct' mammoth most probably be?",
+        "options": [
+          "An exact clone grown from frozen tissue",
+          "A genetically edited elephant with some mammoth traits",
+          "A robotic model built for museums",
+          "A hybrid produced by natural crossbreeding"
+        ],
+        "answer": 1,
+        "explain_es": "Se editarían genes del elefante asiático para que 'carries some of the extinct animal's traits': 'a proxy rather than a resurrection'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the 'moral hazard' described in paragraph 4?",
+        "options": [
+          "Scientists might break the law in order to finish their projects",
+          "Revived species might become aggressive towards endangered ones",
+          "Believing extinction is reversible could weaken efforts to prevent it",
+          "Wealthy donors might stop funding the laboratories altogether"
+        ],
+        "answer": 2,
+        "explain_es": "El texto lo define: 'if extinction comes to be seen as reversible, the urgency of preventing it may quietly diminish'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's overall stance?",
+        "options": [
+          "Cautious support for using the tools to help living species",
+          "Unconditional enthusiasm for reviving mammoths and other species",
+          "Complete rejection of all genetic research on animals",
+          "Indifference to the ethical questions the projects raise"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 6 defiende una postura intermedia: la ciencia 'may well prove its worth' si sirve para fortalecer 'what remains', no como espectáculo."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer describe elephants as 'intensely social'?",
+        "options": [
+          "To explain why elephants make good surrogates",
+          "To suggest that the tundra is overcrowded",
+          "To explain why mammoths became extinct",
+          "To highlight a welfare concern for a solitary proxy calf"
+        ],
+        "answer": 3,
+        "explain_es": "Como son tan sociales, 'it is far from clear that a solitary, genetically novel calf could lead anything resembling a good life'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 7, the word 'qualify' (in 'qualify that statement') is closest in meaning to…",
+        "options": [
+          "pass an exam about",
+          "add a limitation to",
+          "repeat loudly",
+          "prove completely"
+        ],
+        "answer": 1,
+        "explain_es": "'Qualify a statement' es matizarla o limitar su alcance: la ciencia podría hacer que 'la extinción es para siempre' ya no sea del todo cierto."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "Cheaper ways to conserve",
+          "The carbon beneath the tundra",
+          "The animal's point of view",
+          "How DNA is sequenced"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 5 se centra en el bienestar del propio animal: nacería de una madre sustituta, sin manada y en un ecosistema cambiado."
+      },
+      {
+        "type": "gap",
+        "q": "Every pound spent reviving a long-lost species is a pound not spent protecting a ____ one.",
+        "answer": "living",
+        "accept": [],
+        "explain_es": "El párrafo 4 dice: 'a pound not spent protecting a living one from the same fate'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-night-train",
+    "title": "The Long Way East: Notes from a Sleeper Carriage",
+    "level": "C2",
+    "genre": "travel essay",
+    "topic": "Slow travel by night train",
+    "emoji": "🚆",
+    "words": 593,
+    "focus": "Participle clauses and fronted adverbials",
+    "paragraphs": [
+      "There is a particular sound a sleeper train makes as it pulls out of a station at night: a low, reluctant groan of couplings, followed by the gradual quickening of wheels over points, until the rhythm settles into something very like a heartbeat. I first heard it in Lisbon, leaning against the window of a compartment scarcely wider than my outstretched arms, and I heard it again, five nights and some three thousand kilometres later, on the shore of the Black Sea. In between lay a continent, experienced not as a series of destinations but as a continuous unfolding.",
+      "Slow travel has acquired, in recent years, a slightly self-righteous reputation, as though choosing the train over the plane were chiefly a means of advertising one's virtue. The environmental argument is real, and I do not dismiss it. But it was not what drew me. What drew me was the suspicion that flying, for all its convenience, had quietly robbed travel of its middle: the hours in which one place gradually becomes another, and the traveller has time to notice the change.",
+      "On a night train, the middle is all there is. Woken at three in the morning by the clanking of a border halt, I raised the blind to find a deserted platform, a single lamp and a station cat regarding the carriages with magisterial indifference. By breakfast, the pines of one country had given way to the vineyards of another, the language on the station signs had changed twice, and the bread offered by the attendant had grown darker and denser, as though the continent were revealing itself one loaf at a time.",
+      "Equally memorable were my fellow passengers. Thrown together in narrow corridors and a dining car that seemed to sway in sympathy with the conversation, strangers become confidants with startling speed. I shared a bottle of indifferent wine with a retired cartographer who could name every river we crossed, a student returning home with a cello that occupied more space than she did, and a grandmother who pressed upon me, with an insistence that brooked no refusal, a slice of cake wrapped in a napkin embroidered by her own mother.",
+      "It would be dishonest to romanticise the experience entirely. The bunks are narrow, the showers unreliable when they exist at all, and delays are not so much a risk as a near certainty. On the third night we sat motionless in a siding for four hours while a fault was repaired somewhere ahead, and I confess that my enthusiasm for slowness wore distinctly thin. Booking, too, can be an exercise in patience, involving several national operators whose websites appear to have been designed in mutual ignorance.",
+      "Yet inconvenience, I came to realise, was part of the point. A journey that cannot be optimised forces a kind of surrender. With no connection to rush for and, frequently, no signal to distract me, I read more in those five days than in the previous five months, wrote letters I had been postponing for a year and spent hours simply watching the land change shape beyond the glass. Rarely have I felt so unhurried, or so attentive.",
+      "When the train finally drew into its terminus, I was almost reluctant to leave it. Stepping onto the platform, stiff and unwashed, I understood that I had not merely reached a place; I had earned it, kilometre by kilometre. A plane would have delivered me in four hours. It would also, I suspect, have left me knowing a great deal less about where I had arrived."
+    ],
+    "glossary": [
+      [
+        "couplings",
+        "enganches entre vagones"
+      ],
+      [
+        "self-righteous",
+        "moralista, con aire de superioridad moral"
+      ],
+      [
+        "magisterial",
+        "solemne, majestuoso"
+      ],
+      [
+        "confidants",
+        "confidentes"
+      ],
+      [
+        "cartographer",
+        "cartógrafo"
+      ],
+      [
+        "brooked no refusal",
+        "no admitía un no por respuesta"
+      ],
+      [
+        "siding",
+        "vía muerta, apartadero"
+      ],
+      [
+        "postponing",
+        "posponer, aplazar"
+      ],
+      [
+        "unhurried",
+        "sin prisas, pausado"
+      ],
+      [
+        "terminus",
+        "estación terminal"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer accepts that the environmental argument for slow travel is valid.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'The environmental argument is real, and I do not dismiss it', aunque no fue su motivo principal."
+      },
+      {
+        "type": "tf",
+        "q": "The student with the cello was travelling to a music competition.",
+        "answer": "NG",
+        "explain_es": "No se dice: solo sabemos que era 'a student returning home with a cello'; el texto no menciona ningún concurso."
+      },
+      {
+        "type": "mc",
+        "q": "What was the writer's main reason for choosing the train?",
+        "options": [
+          "To reduce the environmental impact of the whole trip",
+          "To recover the experience of gradual transition between places",
+          "To save money on hotels along the way across Europe",
+          "To research a book on the history of European railways"
+        ],
+        "answer": 1,
+        "explain_es": "Le atraía recuperar 'the middle: the hours in which one place gradually becomes another'. Lo ambiental es real, 'But it was not what drew me'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the image of the bread growing 'darker and denser' convey?",
+        "options": [
+          "The quality of the service declined during the journey",
+          "The writer disliked most of the food served on board",
+          "Cultural change could be perceived in small, everyday details",
+          "The attendant was trying to save money on supplies"
+        ],
+        "answer": 2,
+        "explain_es": "Junto a los pinos, viñedos y letreros que cambian, el pan muestra cómo 'the continent were revealing itself one loaf at a time'."
+      },
+      {
+        "type": "mc",
+        "q": "How does the writer present the drawbacks of night trains in paragraph 5?",
+        "options": [
+          "Candidly, admitting that they tested his patience",
+          "As exaggerated complaints made by other travellers",
+          "As reasons never to travel by train again",
+          "As problems that have now been solved"
+        ],
+        "answer": 0,
+        "explain_es": "Reconoce con franqueza literas estrechas, retrasos y que 'my enthusiasm for slowness wore distinctly thin', sin renunciar al tren."
+      },
+      {
+        "type": "mc",
+        "q": "What does the final paragraph suggest?",
+        "options": [
+          "Flying is always preferable to trains for business trips",
+          "The writer intends to settle permanently by the Black Sea",
+          "The writer regrets the many hours spent on the train",
+          "The slow journey deepened his understanding of his destination"
+        ],
+        "answer": 3,
+        "explain_es": "Siente que se ha 'ganado' el destino y que el avión lo habría dejado 'knowing a great deal less about where I had arrived'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'confidants' is closest in meaning to…",
+        "options": [
+          "rivals competing for space",
+          "people one tells secrets to",
+          "officials checking the tickets",
+          "guides leading a group tour"
+        ],
+        "answer": 1,
+        "explain_es": "Un 'confidant' es alguien en quien se confía para contar cosas personales; los desconocidos del tren se vuelven confidentes enseguida."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "Why delays should be abolished",
+          "A border at three in the morning",
+          "Booking tickets online",
+          "The unexpected gift of inconvenience"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 6 empieza 'Yet inconvenience ... was part of the point' y describe cómo leyó, escribió y observó más que nunca."
+      },
+      {
+        "type": "gap",
+        "q": "The writer suspected that flying had quietly robbed travel of its ____: the hours in which one place becomes another.",
+        "answer": "middle",
+        "accept": [],
+        "explain_es": "El párrafo 2 dice: 'had quietly robbed travel of its middle'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-lightless-kingdom",
+    "title": "Review: 'The Lightless Kingdom' Dives Deep, Then Talks Too Much",
+    "level": "C2",
+    "genre": "film review",
+    "topic": "A documentary about deep-sea creatures",
+    "emoji": "🐙",
+    "words": 570,
+    "focus": "Evaluative language and contrastive linkers (whereas, for all)",
+    "paragraphs": [
+      "Roughly two-thirds of the way through The Lightless Kingdom, there is a sequence that ought to be shown in every school in the country. A remotely operated vehicle, descending through water so dark that its own lamps seem to be swallowed whole, comes upon a creature that appears to be made of nothing but light: a translucent ribbon several metres long, pulsing with blue and violet sparks as it drifts through the abyss. For almost two minutes, there is no music and no narration, only the faint hum of machinery and the astonished breathing of the scientists watching on a monitor far above. It is, quite simply, one of the most beautiful things I have seen on a screen this year.",
+      "The director, Ingrid Valtersen, spent, we are told, six years assembling the footage, much of it captured at depths of between three and five thousand metres, where the pressure would crush an unprotected human in an instant. The technical achievement is undeniable. The cinematography, shot on custom-built cameras capable of registering the faintest bioluminescent glow, renders a world most of us will never visit with a clarity that borders on the hallucinatory. Anglerfish, vampire squid and gelatinous creatures that have yet to receive scientific names drift past like visitors from another planet, which, in a sense, they are.",
+      "Where the film stumbles, unfortunately, is in its determination to tell us how to feel about all this. The narration, delivered by the actor Tobias Rennick in a voice of velvety solemnity, is relentless. Whereas the images invite quiet wonder, the script insists on underlining every moment with phrases such as 'nature's greatest mystery' and 'a ballet older than time'. One longs, at times, for the narrator to be lowered into a trench and left there, so that the creatures might be allowed to speak for themselves.",
+      "The score, too, is guilty of overstatement. Swelling strings accompany even the most modest discoveries, so that a sea cucumber trundling across the ocean floor is invested with the emotional grandeur of a coronation. It is telling that the film's most powerful passages, like the one described above, are precisely those in which Valtersen trusts silence.",
+      "More satisfying is the documentary's final act, which turns from spectacle to science. We meet the researchers who operate the submersibles, and the film grows noticeably more interesting as it lingers on their patience, their frustrations and their occasional giddy delight. A marine biologist describes spending eleven consecutive dives searching for a single species of octopus, only to find it on the twelfth, sitting calmly beside the vehicle as though it had been waiting. Her laughter as she recounts this is worth a dozen of Rennick's pronouncements.",
+      "The film also raises, if somewhat hurriedly, the question of deep-sea mining, as companies look to the ocean floor for metals used in batteries. Valtersen is careful not to preach, presenting the arguments of scientists on both sides, but the juxtaposition of mining equipment with the fragile creatures we have just admired makes its own point eloquently enough.",
+      "For all its flaws, The Lightless Kingdom is well worth seeing, ideally on the largest screen available and, if possible, with the sound turned down during the more florid speeches. Its makers have brought back extraordinary images from the last great unexplored territory on earth. One only wishes they had been a little more willing to let those images stand on their own."
+    ],
+    "glossary": [
+      [
+        "abyss",
+        "abismo"
+      ],
+      [
+        "translucent",
+        "translúcido"
+      ],
+      [
+        "bioluminescent",
+        "bioluminiscente"
+      ],
+      [
+        "hallucinatory",
+        "alucinatorio, casi irreal"
+      ],
+      [
+        "relentless",
+        "implacable, incesante"
+      ],
+      [
+        "trundling",
+        "avanzando con lentitud y torpeza"
+      ],
+      [
+        "giddy",
+        "eufórico, embriagado de alegría"
+      ],
+      [
+        "preach",
+        "sermonear, predicar"
+      ],
+      [
+        "juxtaposition",
+        "yuxtaposición"
+      ],
+      [
+        "florid",
+        "recargado, grandilocuente"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The reviewer advises readers to avoid the film because of its flaws.",
+        "answer": "F",
+        "explain_es": "Falso: 'For all its flaws, The Lightless Kingdom is well worth seeing'."
+      },
+      {
+        "type": "tf",
+        "q": "The marine biologist found the octopus on her twelfth dive.",
+        "answer": "T",
+        "explain_es": "Verdadero: buscó durante 'eleven consecutive dives' y lo encontró 'on the twelfth'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the reviewer praise the sequence in paragraph 1 so highly?",
+        "options": [
+          "Because of its dramatic and powerful musical score",
+          "Because it lets the images speak without music or narration",
+          "Because it explains the creature in scientific detail",
+          "Because it was filmed in a studio for safety reasons"
+        ],
+        "answer": 1,
+        "explain_es": "Destaca que durante casi dos minutos 'there is no music and no narration'; luego confirma que los mejores pasajes son aquellos en que la directora 'trusts silence'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the reviewer's attitude towards Tobias Rennick's narration?",
+        "options": [
+          "Admiring of its scientific accuracy and clarity",
+          "Largely indifferent to it either way",
+          "Exasperated by its overbearing, sentimental tone",
+          "Grateful that it simplifies difficult ideas"
+        ],
+        "answer": 2,
+        "explain_es": "La llama 'relentless', critica frases como 'a ballet older than time' y bromea con dejarlo en una fosa: irritación clara."
+      },
+      {
+        "type": "mc",
+        "q": "The joke about lowering the narrator 'into a trench' is used to…",
+        "options": [
+          "express, humorously, the wish that the narration would stop",
+          "suggest that Rennick should join the scientists on a dive",
+          "criticise the safety of the submersibles used in filming",
+          "praise the actor's courage in going so deep himself"
+        ],
+        "answer": 0,
+        "explain_es": "Es una hipérbole humorística: desea que el narrador desaparezca 'so that the creatures might be allowed to speak for themselves'."
+      },
+      {
+        "type": "mc",
+        "q": "According to the reviewer, how does the film deal with deep-sea mining?",
+        "options": [
+          "It openly campaigns against the mining companies",
+          "It ignores the topic completely in favour of spectacle",
+          "It was largely funded by a deep-sea mining company",
+          "It presents both sides but lets its images suggest a view"
+        ],
+        "answer": 3,
+        "explain_es": "Valtersen 'is careful not to preach', pero la yuxtaposición de maquinaria y criaturas frágiles 'makes its own point'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 7, the word 'florid' is closest in meaning to…",
+        "options": [
+          "very brief",
+          "strictly scientific",
+          "excessively elaborate",
+          "softly whispered"
+        ],
+        "answer": 2,
+        "explain_es": "'Florid' describe un estilo recargado y grandilocuente, como los discursos del narrador que el crítico ya ha censurado."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "Where the human story comes alive",
+          "The trouble with the music",
+          "A technical masterpiece",
+          "Mining the ocean floor"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 5 elogia el acto final, centrado en los investigadores, su paciencia y su 'giddy delight'."
+      },
+      {
+        "type": "gap",
+        "q": "The film's most powerful passages are precisely those in which Valtersen trusts ____.",
+        "answer": "silence",
+        "accept": [],
+        "explain_es": "El párrafo 4 dice: 'those in which Valtersen trusts silence'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-delivery-labour",
+    "title": "The Invisible Kitchen: Who Really Delivers Your Dinner",
+    "level": "C2",
+    "genre": "feature article",
+    "topic": "Gig work behind food delivery apps",
+    "emoji": "🛵",
+    "words": 566,
+    "focus": "Nominalisation and reduced relative clauses",
+    "paragraphs": [
+      "At a quarter to eight on a wet Friday evening, Andrés is waiting outside a burger restaurant with eleven other couriers, all of them staring at their phones. None of them works for the restaurant, and none of them, strictly speaking, works for the app whose logo is printed on the insulated boxes strapped to their backs. They are, in the language of the industry, independent contractors, paid per delivery and free, at least in theory, to log on and off whenever they please. Andrés has been logged on since eleven this morning.",
+      "The convenience of ordering food with a few taps has transformed eating habits in cities around the world. What the sleek interface conceals, however, is an elaborate chain of human effort, much of it unseen by the customer. Behind every estimated arrival time lie decisions made by algorithms: which courier receives which order, how much each journey is worth, and how long the courier should reasonably take. These calculations are rarely visible to the workers whose income depends on them.",
+      "Couriers interviewed for this article described a working life shaped by uncertainty. Earnings fluctuate from week to week, sometimes from hour to hour, depending on demand, weather and changes to the pay formula that are frequently introduced without explanation. 'You learn the app the way farmers learn the sky,' said Mariam, a former nursing student who now delivers by bicycle. 'You watch for patterns and you hope. But the rules can change overnight, and nobody tells you why.'",
+      "Then there is the time that goes unpaid. Waiting outside restaurants, cycling back from distant suburbs, recharging batteries and repairing punctures are all part of the job, yet none of them is directly remunerated. Once these hidden hours are taken into account, several researchers have found, the effective hourly rate of many couriers falls considerably below what the per-delivery figures might suggest. The costs of equipment, insurance and maintenance are, in most cases, borne by the couriers themselves.",
+      "The companies, for their part, emphasise flexibility. Many couriers, they point out, value the freedom to choose their own hours, to combine delivery with study or other work, and to avoid the rigid schedules of conventional employment. This is not merely corporate rhetoric: several of the workers interviewed said exactly the same, and some had deliberately chosen the job for that reason. The disagreement lies less in whether flexibility is valuable than in whether it must come at the expense of predictability and basic protections.",
+      "Restaurants, too, find themselves in an ambiguous position. The apps bring them customers they could never otherwise reach, but commissions, often amounting to a quarter or more of each order's value, have forced some to raise prices or cut portions. A number of small kitchens now operate almost exclusively for delivery, unseen by any diner: windowless spaces tucked away on industrial estates, known in the trade as 'dark kitchens'.",
+      "None of this means that customers should feel guilty about ordering a pizza on a rainy evening. It does suggest, however, that convenience has a price which is not fully reflected on the screen. Tipping generously, being patient when an order is late and reading a little about how one's preferred app treats its couriers are modest gestures. But they acknowledge a simple truth easily forgotten amid the frictionless taps: someone, somewhere, is pedalling through the rain so that dinner can arrive warm."
+    ],
+    "glossary": [
+      [
+        "couriers",
+        "repartidores, mensajeros"
+      ],
+      [
+        "independent contractors",
+        "trabajadores autónomos, contratistas independientes"
+      ],
+      [
+        "sleek",
+        "elegante, pulido"
+      ],
+      [
+        "conceals",
+        "oculta, esconde"
+      ],
+      [
+        "fluctuate",
+        "fluctuar, variar"
+      ],
+      [
+        "remunerated",
+        "remunerado, pagado"
+      ],
+      [
+        "borne",
+        "asumido, soportado (un coste)"
+      ],
+      [
+        "commissions",
+        "comisiones"
+      ],
+      [
+        "tucked away",
+        "escondido, apartado"
+      ],
+      [
+        "frictionless",
+        "sin fricciones, sin esfuerzo aparente"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "Couriers are usually reimbursed for the cost of repairing punctures.",
+        "answer": "F",
+        "explain_es": "Falso: reparar pinchazos no se paga ('none of them is directly remunerated') y los costes de mantenimiento 'are, in most cases, borne by the couriers themselves'."
+      },
+      {
+        "type": "tf",
+        "q": "Dark kitchens are usually hidden away in places where diners cannot see them.",
+        "answer": "T",
+        "explain_es": "Verdadero: son 'windowless spaces tucked away on industrial estates', 'unseen by any diner'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the last sentence of paragraph 1 imply?",
+        "options": [
+          "Andrés prefers to work several short shifts each day",
+          "His theoretical freedom to log off contrasts with his long hours",
+          "Andrés has only just started his shift for the evening",
+          "The restaurant obliges him to stay until closing time"
+        ],
+        "answer": 1,
+        "explain_es": "Tras decir que son libres 'at least in theory' de conectarse cuando quieran, revela que lleva conectado desde las once de la mañana: casi nueve horas."
+      },
+      {
+        "type": "mc",
+        "q": "What does Mariam's comparison with farmers suggest?",
+        "options": [
+          "Couriers enjoy the freedom of working outdoors all day",
+          "Weather is the only factor that affects her earnings",
+          "She intends to give up delivery and take up farming",
+          "Couriers must interpret unpredictable systems they cannot control"
+        ],
+        "answer": 3,
+        "explain_es": "Igual que el agricultor observa el cielo, ella busca patrones en la app y 'hope[s]', pero 'the rules can change overnight, and nobody tells you why'."
+      },
+      {
+        "type": "mc",
+        "q": "How does the article treat the companies' argument about flexibility?",
+        "options": [
+          "It acknowledges that many workers genuinely value it",
+          "It dismisses it as pure corporate propaganda",
+          "It ignores the argument entirely",
+          "It claims that no courier wants flexibility"
+        ],
+        "answer": 0,
+        "explain_es": "'This is not merely corporate rhetoric': varios repartidores dijeron lo mismo; el debate es si la flexibilidad exige renunciar a la previsibilidad."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's purpose in the final paragraph?",
+        "options": [
+          "To urge readers to stop using delivery apps altogether",
+          "To demand that new laws be introduced immediately",
+          "To encourage awareness and small kindnesses rather than guilt",
+          "To praise dark kitchens as an efficient new model"
+        ],
+        "answer": 2,
+        "explain_es": "Dice que no hay que sentirse culpable, pero propone 'modest gestures' como dar propina y ser paciente."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'remunerated' is closest in meaning to…",
+        "options": [
+          "recorded",
+          "forbidden",
+          "paid",
+          "shared"
+        ],
+        "answer": 2,
+        "explain_es": "'Remunerated' significa pagado; el párrafo trata del tiempo de trabajo que no se paga."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "The courier's unpaid hours",
+          "Restaurants caught in the middle",
+          "Freedom versus security",
+          "A wet Friday evening"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 6 explica la posición ambigua de los restaurantes: ganan clientes pero pagan altas comisiones."
+      },
+      {
+        "type": "gap",
+        "q": "Behind every estimated arrival time lie decisions made by ____.",
+        "answer": "algorithms",
+        "accept": [
+          "algorithm",
+          "an algorithm"
+        ],
+        "explain_es": "El párrafo 2 dice: 'Behind every estimated arrival time lie decisions made by algorithms'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-handwriting",
+    "title": "In Defence of the Hand",
+    "level": "C2",
+    "genre": "essay",
+    "topic": "Handwriting in a digital age",
+    "emoji": "✍️",
+    "words": 573,
+    "focus": "Negative inversion and emphatic 'do'",
+    "paragraphs": [
+      "Not long ago, a colleague confessed to me, with the faint embarrassment usually reserved for admitting a minor crime, that she could no longer remember how to write a capital Q in joined-up script. She had not needed one, she calculated, in nearly a decade. Her signature had dwindled to a hasty scrawl applied to delivery screens with a fingertip, and her shopping lists, birthday greetings and meeting notes now lived exclusively on her phone. Little did she realise, until a child asked her for help with homework, how far the skill had atrophied.",
+      "Her experience is hardly unusual. In many countries, the time devoted to handwriting in schools has shrunk considerably, displaced by keyboards and touchscreens that are, it must be conceded, faster, more legible and infinitely easier to edit. Few would seriously argue that a doctor's illegible prescription is preferable to a printed one, or that a job application ought to be submitted in ink. The question is not whether typing has earned its dominance; it plainly has. It is whether something of value has been lost in the transition.",
+      "I do believe that something has. Not only does writing by hand engage the body in a way that tapping keys does not, requiring the coordination of eye, hand and memory to form each letter, but there is a growing body of research suggesting that it may influence how we learn. Several studies have found that students who take notes by hand tend to process information more deeply than those who type, precisely because they cannot transcribe a lecture word for word. Obliged to select, summarise and rephrase, they are thinking while they write rather than merely recording.",
+      "The evidence is not unanimous, and enthusiasts should resist overstating it. Some later experiments have found the advantage to be smaller than first reported, and much depends on how the keyboard is used. A student who types thoughtful summaries may well outperform one who scribbles mindlessly. Still, the broader principle seems sound: friction, in learning, is not always an enemy. The very slowness of the pen, so often cited as its chief weakness, may be what makes it useful.",
+      "There is also a dimension that no experiment can quite capture. Handwriting is personal in a way that typefaces are not. A letter from a grandparent, with its idiosyncratic loops and its words crossed out and rewritten, carries something of the writer's presence: their hesitations, their haste, even their mood on a given afternoon. Never has an email, however heartfelt, made me feel that I was holding a fragment of someone's hand. We keep handwritten letters for decades; we archive emails, which is not the same thing at all.",
+      "None of this calls for nostalgia or for banishing screens from classrooms. Children need to be fluent typists, and it would be perverse to pretend otherwise. What I would argue for is coexistence: a recognition that the pen and the keyboard serve different purposes, and that abandoning one entirely in favour of the other would leave us poorer. Ten minutes a day spent writing by hand is hardly an excessive demand on a curriculum.",
+      "As for my colleague, she has taken up the habit of writing a short note by hand each evening, if only to reacquaint herself with the forgotten letters. The capital Q, she reports, has returned, though it still looks, in her words, 'like a startled tadpole'. It is, nevertheless, unmistakably hers."
+    ],
+    "glossary": [
+      [
+        "joined-up script",
+        "letra cursiva, letra ligada"
+      ],
+      [
+        "dwindled",
+        "se redujo, menguó"
+      ],
+      [
+        "scrawl",
+        "garabato"
+      ],
+      [
+        "atrophied",
+        "atrofiado"
+      ],
+      [
+        "legible",
+        "legible"
+      ],
+      [
+        "transcribe",
+        "transcribir"
+      ],
+      [
+        "friction",
+        "fricción, resistencia"
+      ],
+      [
+        "idiosyncratic",
+        "peculiar, muy personal"
+      ],
+      [
+        "banishing",
+        "desterrar, eliminar"
+      ],
+      [
+        "reacquaint",
+        "volver a familiarizarse"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer argues that screens should be removed from classrooms.",
+        "answer": "F",
+        "explain_es": "Falso: 'None of this calls for ... banishing screens from classrooms'; defiende la coexistencia."
+      },
+      {
+        "type": "tf",
+        "q": "The colleague's handwritten capital Q has come back, although imperfectly.",
+        "answer": "T",
+        "explain_es": "Verdadero: la Q 'has returned', aunque todavía parece 'a startled tadpole'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer open with the anecdote about the colleague?",
+        "options": [
+          "To mock her colleague's lack of formal education",
+          "To show concretely how handwriting skills can fade",
+          "To prove that using phones damages our memory",
+          "To introduce a recent study about signatures"
+        ],
+        "answer": 1,
+        "explain_es": "La anécdota ilustra cómo la habilidad 'had atrophied' por falta de uso; el párrafo 2 añade 'Her experience is hardly unusual'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer concede in paragraph 2?",
+        "options": [
+          "That handwriting should be abolished",
+          "That doctors write better than other people",
+          "That typing has clear practical advantages",
+          "That job applications should be handwritten"
+        ],
+        "answer": 2,
+        "explain_es": "Admite ('it must be conceded') que los teclados son 'faster, more legible and infinitely easier to edit' y que la escritura a máquina 'has earned its dominance'."
+      },
+      {
+        "type": "mc",
+        "q": "According to paragraph 3, why might taking notes by hand help learning?",
+        "options": [
+          "It forces students to select and rephrase rather than copy everything",
+          "It is faster and more accurate than typing on a laptop",
+          "Teachers mark handwritten notes more generously than typed ones",
+          "It lets students record lectures word for word"
+        ],
+        "answer": 0,
+        "explain_es": "Como no pueden transcribir palabra por palabra, están 'Obliged to select, summarise and rephrase', es decir, piensan mientras escriben."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's attitude towards the research evidence?",
+        "options": [
+          "Dismissive of all research on the subject",
+          "Uncritically enthusiastic",
+          "Convinced that keyboards always harm learning",
+          "Supportive, but careful not to overstate it"
+        ],
+        "answer": 3,
+        "explain_es": "Cita estudios favorables, pero advierte: 'The evidence is not unanimous, and enthusiasts should resist overstating it'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 1, the word 'dwindled' is closest in meaning to…",
+        "options": [
+          "grown more elegant",
+          "been stolen or copied",
+          "been printed by machine",
+          "gradually become smaller"
+        ],
+        "answer": 3,
+        "explain_es": "'Dwindle' es ir reduciéndose poco a poco; su firma se ha quedado en un garabato apresurado."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "Why emails are more efficient than letters",
+          "The personal trace of a handwritten letter",
+          "Recent research on note-taking by hand",
+          "A proposal for the school curriculum"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 5 habla de lo que la escritura a mano transmite de la persona: 'something of the writer's presence'."
+      },
+      {
+        "type": "gap",
+        "q": "In learning, ____ is not always an enemy; the slowness of the pen may be exactly what makes it useful.",
+        "answer": "friction",
+        "accept": [],
+        "explain_es": "El párrafo 4 dice: 'friction, in learning, is not always an enemy'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-coffee-cooperative",
+    "title": "From Hillside to Shelf: The Las Nubes Coffee Cooperative",
+    "level": "C2",
+    "genre": "case study",
+    "topic": "A small Andean coffee cooperative entering fair-trade markets",
+    "emoji": "☕",
+    "words": 566,
+    "focus": "Cause-and-effect linkers and the passive voice",
+    "paragraphs": [
+      "When forty-two smallholder families in the fictional mountain valley of San Isidro de las Nubes formed a coffee cooperative in 2014, their ambitions were modest. Most farmed fewer than three hectares on slopes so steep that harvesting required ropes, and almost all sold their beans to intermediaries who arrived each season in pick-up trucks, paid in cash and set the price on the spot. Prices fluctuated with the international market, and in poor years families were obliged to sell below the cost of production. This case study examines the cooperative's decision, in 2018, to seek fair-trade certification, and the consequences that followed.",
+      "The decision was driven by a combination of necessity and opportunity. A collapse in world coffee prices had pushed several members to the brink of abandoning their farms, while a regional development agency was offering technical assistance to groups willing to pursue certification. Fair-trade schemes guarantee producers a minimum price, regardless of market fluctuations, together with an additional premium to be invested in community projects. For farmers accustomed to absorbing every shock alone, the prospect of a floor beneath their income was compelling.",
+      "The path to certification, however, proved considerably more demanding than members had anticipated. The cooperative was required to establish democratic governance, keep detailed records of every transaction, eliminate certain agrochemicals and submit to regular external audits. For farmers with limited formal schooling, the paperwork alone was daunting. Two members withdrew in protest at what they regarded as excessive bureaucracy, and the cost of the initial inspection, though partly subsidised, consumed most of the group's modest savings.",
+      "Certification was granted in 2020, and its effects were felt quickly, if unevenly. The guaranteed minimum price provided welcome stability, but it soon became apparent that certification did not, in itself, guarantee buyers. In its first certified year, the cooperative sold only around a third of its harvest on fair-trade terms; the remainder went, as before, to conventional markets. Members learned that access to premium markets depended as much on quality and reliability as on any label.",
+      "This realisation prompted a strategic shift. Using part of the social premium, the cooperative built a shared processing station, enabling members to ferment and dry their beans under consistent conditions rather than on scattered patios. It also trained two young members, both children of founding families, as cuppers, capable of assessing flavour to the standards demanded by speciality roasters. As a result, the quality scores of the cooperative's coffee rose markedly, and by 2023 it had secured direct contracts with three roasting companies abroad.",
+      "The benefits have extended beyond income. Premium funds have paid for a water filtration system at the village school and for secondary-school scholarships, which have helped to slow the departure of young people to the cities. Women, previously excluded from formal decision-making, now hold four of the nine seats on the cooperative's board, partly owing to certification rules on inclusive governance. Not all tensions have been resolved, however: disputes over how to allocate the premium recur annually, and some members feel that the cooperative's growing professionalism has distanced its leadership from ordinary farmers.",
+      "The Las Nubes experience offers several lessons. Certification can provide a vital safety net, but it is a starting point rather than a destination. Its value depends on parallel investment in quality, skills and relationships with buyers, and on governance robust enough to manage the disagreements that greater resources inevitably bring."
+    ],
+    "glossary": [
+      [
+        "smallholder",
+        "pequeño agricultor, pequeño productor"
+      ],
+      [
+        "intermediaries",
+        "intermediarios"
+      ],
+      [
+        "brink",
+        "borde (al borde de)"
+      ],
+      [
+        "premium",
+        "prima, sobreprecio"
+      ],
+      [
+        "compelling",
+        "convincente, muy atractivo"
+      ],
+      [
+        "daunting",
+        "abrumador, intimidante"
+      ],
+      [
+        "subsidised",
+        "subvencionado"
+      ],
+      [
+        "cuppers",
+        "catadores de café"
+      ],
+      [
+        "speciality roasters",
+        "tostadores de café de especialidad"
+      ],
+      [
+        "allocate",
+        "asignar, repartir"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "All the founding families remained in the cooperative throughout the certification process.",
+        "answer": "F",
+        "explain_es": "Falso: 'Two members withdrew in protest at what they regarded as excessive bureaucracy'."
+      },
+      {
+        "type": "tf",
+        "q": "In its first certified year, the cooperative sold most of its harvest on conventional markets.",
+        "answer": "T",
+        "explain_es": "Verdadero: solo vendió 'around a third of its harvest on fair-trade terms'; 'the remainder went, as before, to conventional markets'."
+      },
+      {
+        "type": "mc",
+        "q": "Why did the cooperative decide to seek certification?",
+        "options": [
+          "Buyers refused to purchase any uncertified coffee",
+          "Falling prices coincided with an offer of technical support",
+          "The national law required all cooperatives to certify",
+          "The intermediaries stopped visiting the valley each season"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 2 habla de 'necessity and opportunity': el desplome de precios y la asistencia técnica de una agencia regional."
+      },
+      {
+        "type": "mc",
+        "q": "What did members learn after certification was granted?",
+        "options": [
+          "Certification guaranteed that all their coffee would sell at a premium",
+          "Conventional markets had disappeared",
+          "Certification alone did not secure buyers; quality mattered too",
+          "The minimum price was lower than expected"
+        ],
+        "answer": 2,
+        "explain_es": "'Certification did not, in itself, guarantee buyers' y el acceso dependía 'as much on quality and reliability as on any label'."
+      },
+      {
+        "type": "mc",
+        "q": "What was the main purpose of the shared processing station?",
+        "options": [
+          "To ensure consistent processing conditions and so improve quality",
+          "To store the coffee until world prices rose again",
+          "To provide housing for young members of the cooperative",
+          "To make external audits of the farms unnecessary"
+        ],
+        "answer": 0,
+        "explain_es": "Permitía fermentar y secar 'under consistent conditions rather than on scattered patios'; 'As a result', subieron las puntuaciones de calidad."
+      },
+      {
+        "type": "mc",
+        "q": "Which statement best reflects the conclusion of the case study?",
+        "options": [
+          "Certification permanently solves the problems of smallholders",
+          "Cooperatives should avoid certification because of the bureaucracy",
+          "Women should lead every cooperative in the region",
+          "Certification works only alongside other investments and strong governance"
+        ],
+        "answer": 3,
+        "explain_es": "El último párrafo: es 'a starting point rather than a destination' y su valor depende de calidad, habilidades, compradores y 'governance robust enough'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, the word 'daunting' is closest in meaning to…",
+        "options": [
+          "amusing",
+          "intimidating",
+          "illegal",
+          "unnecessary"
+        ],
+        "answer": 1,
+        "explain_es": "'Daunting' es algo que intimida o abruma; el papeleo resultaba difícil para agricultores con poca escolaridad."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "The cost of the first inspection",
+          "Training expert tasters",
+          "Why world prices collapsed",
+          "Wider gains and lingering tensions"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 6 describe beneficios sociales (escuela, becas, mujeres en la junta) y también tensiones que persisten ('Not all tensions have been resolved')."
+      },
+      {
+        "type": "gap",
+        "q": "Fair-trade schemes guarantee a minimum price together with an additional ____ to be invested in community projects.",
+        "answer": "premium",
+        "accept": [],
+        "explain_es": "El párrafo 2 dice: 'together with an additional premium to be invested in community projects'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-between-languages",
+    "title": "The Self That Speaks Second",
+    "level": "C2",
+    "genre": "personal essay",
+    "topic": "Emigration and living between two languages",
+    "emoji": "🌍",
+    "words": 583,
+    "focus": "Mixed and inverted conditionals; 'as if' and 'as though'",
+    "paragraphs": [
+      "For the first six months after I moved from Medellín to Manchester, I was, by my own reckoning, a considerably duller person. In Spanish I had been quick, occasionally sharp-tongued, the friend who could be relied upon for a well-timed joke at dinner. In English I was earnest, slow and relentlessly polite, a woman who smiled a fraction too long while she searched for the right preposition. If I had known how much of my personality lived in my vocabulary, I might have packed more carefully.",
+      "Nobody warns you about this when you emigrate. They warn you about the weather, the bureaucracy, the food that tastes faintly of cardboard. They do not warn you that you will spend months feeling as though you are watching your own life through frosted glass, able to see everything and touch nothing. Jokes arrived in my head fully formed and died somewhere between thought and tongue. By the time I had translated a witty reply, the conversation had moved on three topics, and I was left holding my punchline like a ticket for a train that had already departed.",
+      "Gradually, almost imperceptibly, things shifted. I began to dream in English, first in fragments and then in whole, argumentative paragraphs. I picked up the local habit of understatement, describing a torrential downpour as 'a bit grim' and a minor catastrophe as 'not ideal'. One afternoon I caught myself apologising to a lamppost I had walked into, and I knew that something irreversible had taken place.",
+      "What surprised me most, however, was not that I acquired a new language but that I seemed to acquire a new self along with it. My English self is more reserved, more measured and, I suspect, slightly more organised than my Spanish one. She is better at meetings and worse at parties. She says 'I'm fine' when she is not, whereas my Spanish self would have described, in vivid and theatrical detail, exactly why she was not fine and whose fault it was. Neither is a mask; both, I have come to accept, are genuinely me.",
+      "The strangest moments occur at the borders between them. On video calls with my mother, I occasionally reach for a word and find only its English equivalent, leaving a small, embarrassing silence in which she studies me as though I were becoming a foreigner. Conversely, when I am exhausted or angry in Manchester, Spanish rises unbidden to the surface, and I scold my malfunctioning laptop in the vocabulary of my grandmother. It is as if each language keeps a separate archive of emotion, and fatigue determines which one opens.",
+      "There is a loss in all this, and I will not pretend otherwise. Some nuances simply refuse to cross over. There is no English word that quite captures the particular warmth of 'sobremesa', the unhurried conversation that lingers after a meal, and no Spanish phrase I have found that conveys the precise, self-mocking resignation of 'typical'. To live between languages is to be permanently aware of what is missing on either side.",
+      "And yet I would not reverse the experience, even if I could. Having two languages has not halved me; it has given me a second vantage point from which to observe the first. I notice things about Spanish now that I never noticed when it was all I had: its tenderness, its extravagance, its capacity for affectionate insult. Had I never left, I would have spoken it fluently all my life without ever quite hearing it."
+    ],
+    "glossary": [
+      [
+        "reckoning",
+        "cálculo, estimación"
+      ],
+      [
+        "sharp-tongued",
+        "mordaz, de lengua afilada"
+      ],
+      [
+        "earnest",
+        "serio, formal"
+      ],
+      [
+        "frosted glass",
+        "vidrio esmerilado"
+      ],
+      [
+        "punchline",
+        "remate de un chiste"
+      ],
+      [
+        "imperceptibly",
+        "imperceptiblemente"
+      ],
+      [
+        "understatement",
+        "atenuación, decir menos de lo que se piensa"
+      ],
+      [
+        "unbidden",
+        "espontáneamente, sin ser llamado"
+      ],
+      [
+        "nuances",
+        "matices"
+      ],
+      [
+        "vantage point",
+        "perspectiva, punto de observación privilegiado"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "tf",
+        "q": "The writer considers both her English self and her Spanish self to be genuinely her.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'Neither is a mask; both, I have come to accept, are genuinely me'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's mother has never visited Manchester.",
+        "answer": "NG",
+        "explain_es": "No se dice: solo se mencionan videollamadas con su madre; el texto no indica si ha visitado Manchester."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer mean when she says she 'might have packed more carefully'?",
+        "options": [
+          "She regrets leaving important belongings behind in Colombia",
+          "She jokes that much of her identity depended on language",
+          "She was unprepared for the cold, wet English weather",
+          "She wishes she had brought more of her Spanish books"
+        ],
+        "answer": 1,
+        "explain_es": "Condicional mixto e ironía: no sabía 'how much of my personality lived in my vocabulary'; la maleta es una metáfora de la identidad."
+      },
+      {
+        "type": "mc",
+        "q": "The image of the 'ticket for a train that had already departed' conveys…",
+        "options": [
+          "her frustration with unreliable British public transport",
+          "her fear of travelling alone in a foreign country",
+          "the delay between thinking of a joke and saying it",
+          "her secret plan to return home to Medellín"
+        ],
+        "answer": 2,
+        "explain_es": "Cuando terminaba de traducir una respuesta ingeniosa, 'the conversation had moved on three topics': el chiste llegaba tarde, como un billete inútil."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention apologising to a lamppost?",
+        "options": [
+          "To show that she had absorbed a stereotypically English habit",
+          "To admit that she had hurt herself quite badly that afternoon",
+          "To criticise the excessive politeness of English people",
+          "To show that her eyesight had become rather poor"
+        ],
+        "answer": 0,
+        "explain_es": "Pedir perdón a una farola ilustra la cortesía inglesa interiorizada: 'something irreversible had taken place'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's final view of living between two languages?",
+        "options": [
+          "It has split her into two incompatible people",
+          "It has made her forget her Spanish",
+          "It is too painful an experience to recommend",
+          "It has enriched her perception, despite some loss"
+        ],
+        "answer": 3,
+        "explain_es": "Reconoce pérdidas, pero 'I would not reverse the experience'; le dio 'a second vantage point' para apreciar el español."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 5, the word 'unbidden' is closest in meaning to…",
+        "options": [
+          "slowly and carefully",
+          "loudly and clearly",
+          "without being summoned",
+          "politely and quietly"
+        ],
+        "answer": 2,
+        "explain_es": "'Unbidden' significa sin que nadie lo pida; el español le sale de forma espontánea cuando está cansada o enfadada."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "Dreaming in English at night",
+          "What gets lost in translation",
+          "Six duller months in Manchester",
+          "Video calls with my mother"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 6 trata de los matices que no pasan de una lengua a otra, como 'sobremesa' o 'typical'."
+      },
+      {
+        "type": "gap",
+        "q": "She picked up the local habit of ____, describing a torrential downpour as 'a bit grim'.",
+        "answer": "understatement",
+        "accept": [],
+        "explain_es": "El párrafo 3 dice: 'I picked up the local habit of understatement'."
+      }
+    ]
+  }
+]

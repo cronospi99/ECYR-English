@@ -9,6 +9,7 @@ import {
   CircleQuestionMark,
   Eye,
   Lightbulb,
+  Play,
   Plus,
   Quote,
   Scale,
@@ -33,6 +34,7 @@ import { VisualFigure } from '@/components/visuals/Visuals';
 import { FoundationExtras } from '@/features/foundations/inline';
 import { cn } from '@/lib/cn';
 import { ExplainerCard, type Explainer } from './Explainer';
+import { GrammarAnimation } from '@/features/grammar/animations/GrammarAnimation';
 import { EsProvider } from './Es';
 import { firstSentence, highlight, keySpec, noteParts, parsePair, type KeySpec, type Seg } from './formula';
 import { FormulaBlock } from './FormulaBlock';
@@ -196,6 +198,7 @@ export function GrammarLesson({
   }, [g.name, visuals]);
   const blanks = useMemo(() => (g.fix?.length ? [] : blankItems(g, spec)), [g, spec]);
   const base = useId();
+  const [anim, setAnim] = useState(false);
   const summary = g.short || (g.rule ? firstSentence(g.rule, 110) : '');
   const formN = g.form?.length ?? 0;
   const hasUse = !!(g.dialogue?.length || dialogues?.length || g.drill?.items?.length || drill?.items.length || g.contrast || g.sound);
@@ -210,6 +213,27 @@ export function GrammarLesson({
       icon: Lightbulb,
       body: explainer ? (
         <>
+          <button
+            type="button"
+            onClick={() => setAnim(true)}
+            className="mb-3 inline-flex h-10 items-center gap-2 rounded-full pr-4 pl-1.5 text-[14.5px] font-semibold transition-transform active:scale-[0.98]"
+            style={{ background: tint(color, 14), color: ink(color) }}
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full text-white" style={{ background: deep(color, 62) }}>
+              <Play size={13} fill="currentColor" className="ml-px" />
+            </span>
+            Watch the animation
+          </button>
+          {anim && (
+            <GrammarAnimation
+              e={explainer}
+              title={g.name}
+              level={(unitKey?.split('-')[0] as CefrLevel | undefined) || undefined}
+              color={color}
+              pointKey={unitKey ? `${unitKey}-${index}` : g.name}
+              onClose={() => setAnim(false)}
+            />
+          )}
           <ExplainerCard e={explainer} color={color} />
           {formN > 0 && (
             <Disclosure summary="All the structures" icon={Sigma} color={color} meta={`${formN} ${formN === 1 ? 'formula' : 'formulas'} from the book, in colour`}>

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "lr-01",
+    "title": "Campus Tour",
+    "context": "You are visiting a university campus for the first time. Listen to the tour guide and repeat what she says.",
+    "sentences": [
+      "Welcome to our main campus.",
+      "The library stays open until midnight.",
+      "Most new students live in the dorms nearby.",
+      "The dining hall serves breakfast, lunch, and dinner every day.",
+      "If you get lost, just ask anyone wearing a blue staff shirt.",
+      "The science building was renovated last year and now includes three modern lecture halls.",
+      "Before we finish, we will stop at the student center so you can pick up your campus card."
+    ]
+  },
+  {
+    "id": "lr-02",
+    "title": "Chemistry Lab Safety",
+    "context": "You are starting your first chemistry lab class. Listen to the lab supervisor and repeat what he says.",
+    "sentences": [
+      "Please put on your goggles.",
+      "Gloves are stored in the top drawer.",
+      "Long hair must be tied back at all times.",
+      "Never taste or smell any chemical unless I ask you to.",
+      "Each group washes its own glassware and returns it to the shelf.",
+      "If something spills, step away from the bench and call me right away.",
+      "When the experiment is finished, unplug the equipment, wipe down your bench, and wash your hands thoroughly with soap."
+    ]
+  },
+  {
+    "id": "lr-03",
+    "title": "At the Library Desk",
+    "context": "You are getting your library card at the start of the semester. Listen to the librarian and repeat what she says.",
+    "sentences": [
+      "Welcome to the reference desk.",
+      "You can borrow up to ten books.",
+      "Laptops are available at the front counter today.",
+      "Group study rooms must be reserved online one day ahead.",
+      "The quiet floor is upstairs, and phone calls are not allowed there.",
+      "If a book is already checked out, you can request it and we will email you.",
+      "Overdue items collect a small fine every day, so remember to renew them before the due date."
+    ]
+  },
+  {
+    "id": "lr-04",
+    "title": "First Day at the Gym",
+    "context": "You have just joined the campus gym. Listen to the trainer and repeat what he says.",
+    "sentences": [
+      "Start by stretching your legs.",
+      "Keep your back straight during each squat.",
+      "Breathe out slowly as you lift the weights.",
+      "Drink some water between sets, even if you feel fine.",
+      "The treadmills are on the left, and the bikes are near the windows.",
+      "Wipe the machines after you use them, because the next person expects a clean seat.",
+      "If you ever feel dizzy or a sharp pain in your joints, stop immediately and tell one of the trainers."
+    ]
+  },
+  {
+    "id": "lr-05",
+    "title": "Science Museum Volunteer",
+    "context": "You are a new volunteer at a science museum. Listen to the coordinator and repeat what she says.",
+    "sentences": [
+      "Thanks for helping us today.",
+      "Visitors usually enter through the east entrance.",
+      "Please greet each group and hand out a map.",
+      "The dinosaur hall gets crowded right after the museum opens.",
+      "Children love the planet exhibit, so keep an eye on the touch screens.",
+      "If someone asks a question you cannot answer, send them to the information desk.",
+      "At the end of your shift, return your badge and sign the volunteer sheet at the front office."
+    ]
+  },
+  {
+    "id": "lr-06",
+    "title": "Bus Station Announcements",
+    "context": "You are waiting for a bus at a busy station. Listen to the announcer and repeat what he says.",
+    "sentences": [
+      "Good morning and welcome, passengers.",
+      "The airport shuttle is running late.",
+      "Please keep your bags with you at all times.",
+      "Tickets can be purchased at the machines beside the main entrance.",
+      "The northbound coach has changed platforms and now departs from platform four.",
+      "Passengers traveling to the coast should board the white bus parked beside the snack bar.",
+      "Unattended bags will be removed by security, so please report anything suspicious to a staff member right away."
+    ]
+  },
+  {
+    "id": "lr-07",
+    "title": "Training at the Coffee Shop",
+    "context": "You just got a part-time job at a coffee shop. Listen to the manager and repeat what she says.",
+    "sentences": [
+      "Always wash your hands first.",
+      "Greet every customer with a smile.",
+      "Write each order clearly on the side of the cup.",
+      "The milk is kept in the small fridge under the counter.",
+      "When the line gets long, one person takes orders and another makes drinks.",
+      "If a customer mentions an allergy, check the ingredient list before you prepare anything.",
+      "Before we close, we clean the espresso machine, empty the trash, and count the money in the register."
+    ]
+  },
+  {
+    "id": "lr-08",
+    "title": "Park Ranger Briefing",
+    "context": "You are about to go hiking in a national park. Listen to the park ranger and repeat what he says.",
+    "sentences": [
+      "Welcome to the national park.",
+      "Please stay on the marked trails.",
+      "The waterfall trail takes about two hours.",
+      "Bears sometimes visit this area, so store your food carefully.",
+      "Pack out everything you bring, including fruit peels and empty bottles.",
+      "The weather changes quickly in the mountains, so carry a jacket even when it looks sunny.",
+      "If you spot an injured animal, keep your distance and report its location at the ranger station."
+    ]
+  }
+]

@@ -1,0 +1,478 @@
+[
+  {
+    "id": "at-01",
+    "title": "The Honeybee Dance",
+    "context_es": "Parte de una clase de comportamiento animal.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Last time we talked about how animals use sound to communicate. Today let's look at a signal that uses movement instead, and the classic example is the honeybee." },
+      { "speaker": "Professor", "voice": "female", "text": "When a forager bee finds a good patch of flowers, she flies back to the hive and performs what's called the waggle dance. She runs forward in a straight line, shaking her body from side to side, then circles back and repeats the run, again and again. Other bees crowd around and follow her movements." },
+      { "speaker": "Professor", "voice": "female", "text": "Here's the remarkable part. The direction of that run tells the others which way to fly. Inside the dark hive, the bees dance on the vertical surface of the honeycomb, and straight up represents the direction of the sun. So if the dancer runs straight up, the flowers are toward the sun. If she runs a little to the right of vertical, the food is that same angle to the right of the sun." },
+      { "speaker": "Kevin", "voice": "male", "text": "But how do they know how far to go? Does the dance show that too?" },
+      { "speaker": "Professor", "voice": "female", "text": "Good question, and yes, it does. The length of the waggle run is the key. A longer waggle portion means the food is farther away. So with one short performance, the dancer communicates both direction and distance." },
+      { "speaker": "Professor", "voice": "female", "text": "There's one more detail I find fascinating. The sun moves across the sky during the day, right? So you might expect the information to become wrong after a while. But bees adjust the angle of their dance as time passes, taking the sun's movement into account. They seem to have a kind of internal clock." },
+      { "speaker": "Professor", "voice": "female", "text": "So what's the bigger lesson? Animal communication isn't always simple warning calls. Sometimes it carries abstract information about something that isn't physically present. Next time, we'll compare this with the ways some birds warn each other about predators." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "How bees choose which flowers to visit",
+          "Why bees build honeycombs vertically",
+          "How bees use movement to share the location of food",
+          "How birds and bees warn each other about danger"
+        ],
+        "answer": 2,
+        "explain_es": "La profesora presenta «a signal that uses movement» y explica cómo la danza indica dirección y distancia de las flores. Las aves solo se mencionan para la próxima clase."
+      },
+      {
+        "q": "According to the professor, what does the length of the waggle run indicate?",
+        "options": [
+          "How far away the food is",
+          "How much food is available",
+          "How many bees should go there",
+          "What time of day it is"
+        ],
+        "answer": 0,
+        "explain_es": "Escuchas «A longer waggle portion means the food is farther away». La hora del día influye en el ángulo, no en la longitud."
+      },
+      {
+        "q": "Why does the professor mention the movement of the sun across the sky?",
+        "options": [
+          "To explain why bees only forage in the morning",
+          "To point out a problem that bees are able to solve",
+          "To show that the dance becomes less accurate over time",
+          "To compare bees with birds that migrate"
+        ],
+        "answer": 1,
+        "explain_es": "Ella dice que la información podría volverse incorrecta, «But bees adjust the angle of their dance». Es un problema que las abejas resuelven; por eso la danza no pierde precisión."
+      },
+      {
+        "q": "What does the professor imply about the waggle dance?",
+        "options": [
+          "It is mainly a way to warn the hive about danger",
+          "It is learned by watching other species",
+          "It works only on sunny days",
+          "It involves symbols that stand for distant places"
+        ],
+        "answer": 3,
+        "explain_es": "Al final dice que transmite «abstract information about something that isn't physically present», es decir, representa lugares lejanos. Lo contrasta con las simples «warning calls»."
+      }
+    ]
+  },
+  {
+    "id": "at-02",
+    "title": "Why the Moon Has Phases",
+    "context_es": "Parte de una clase de astronomía.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Today I want to clear up a very common misconception about the Moon. If you ask people why the Moon goes through phases, from a thin crescent to a full moon and back, many will say it's because Earth's shadow covers part of it. That sounds reasonable, but it's not correct." },
+      { "speaker": "Professor", "voice": "male", "text": "Here's what's really happening. The Moon doesn't make its own light. Half of it is always lit by the Sun, just like half of Earth is always in daytime. What changes over the month is how much of that lit half we can see from Earth, and that depends on where the Moon is in its orbit around us." },
+      { "speaker": "Professor", "voice": "male", "text": "When the Moon is roughly between Earth and the Sun, the lit side faces away from us, so we see almost nothing. That's the new moon. As the Moon moves along its orbit, we start to see a sliver of the bright side, then half, and eventually, when the Moon is on the opposite side of Earth from the Sun, we see the entire lit face. That's the full moon." },
+      { "speaker": "Rachel", "voice": "female", "text": "So does Earth's shadow ever fall on the Moon?" },
+      { "speaker": "Professor", "voice": "male", "text": "It does, but only occasionally. That's a lunar eclipse, and it can only happen during a full moon, when the Sun, Earth, and Moon line up almost perfectly. Most months they don't line up exactly, because the Moon's orbit is slightly tilted, so the shadow usually misses." },
+      { "speaker": "Professor", "voice": "male", "text": "Here's a simple way to see this for yourself. In a dark room, put a lamp on one side, hold a ball at arm's length, and slowly turn in a circle. You'll watch the ball go through all the phases. Try it before our next class, and we'll talk about why we always see the same side of the Moon." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the lecture?",
+        "options": [
+          "To describe how the Moon was formed",
+          "To explain the real cause of the Moon's phases",
+          "To compare solar and lunar eclipses",
+          "To show how the Moon affects ocean tides"
+        ],
+        "answer": 1,
+        "explain_es": "El profesor quiere «clear up a very common misconception» sobre las fases y explica su verdadera causa. Los eclipses aparecen solo por la pregunta de la estudiante."
+      },
+      {
+        "q": "According to the professor, when does a new moon occur?",
+        "options": [
+          "When Earth's shadow covers the Moon completely",
+          "When the Moon is farthest from Earth",
+          "When the Moon is on the opposite side of Earth from the Sun",
+          "When the Moon is roughly between Earth and the Sun"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «When the Moon is roughly between Earth and the Sun… That's the new moon». Cuando está al lado opuesto del Sol es luna llena."
+      },
+      {
+        "q": "Why does the professor describe an activity with a lamp and a ball?",
+        "options": [
+          "To explain how astronomers predict when eclipses will happen",
+          "To show how the Moon's orbit is tilted",
+          "To give students a way to model the phases at home",
+          "To describe an experiment from an earlier class"
+        ],
+        "answer": 2,
+        "explain_es": "Lo presenta como «a simple way to see this for yourself» y pide hacerlo antes de la próxima clase. No es un experimento ya hecho ni trata de eclipses."
+      },
+      {
+        "q": "What can be inferred about lunar eclipses?",
+        "options": [
+          "They do not happen every month",
+          "They can happen during any phase of the Moon",
+          "They are caused by the Moon's own shadow",
+          "They are easiest to see during a new moon"
+        ],
+        "answer": 0,
+        "explain_es": "El profesor dice «only occasionally» y «Most months they don't line up exactly», así que no ocurren cada mes. Solo pueden darse en luna llena, no en cualquier fase."
+      }
+    ]
+  },
+  {
+    "id": "at-03",
+    "title": "Painting on Wet Walls",
+    "context_es": "Parte de una clase de historia del arte.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Today we're turning to one of the most demanding techniques in the history of painting: fresco. The word comes from the Italian for fresh, and that's a clue to how it works." },
+      { "speaker": "Professor", "voice": "female", "text": "In true fresco, the artist paints directly onto wet lime plaster. The pigments are mixed only with water. As the plaster dries, a chemical reaction takes place, and the color becomes locked into the surface of the wall itself. That's why well-made frescoes can survive for centuries. The painting isn't sitting on top of the wall. In a sense, it is the wall." },
+      { "speaker": "Professor", "voice": "female", "text": "But this creates a serious challenge. Wet plaster stays workable for only a limited number of hours. So painters would plaster just the section they could finish in a single day. Art historians call each of these sections a giornata, which means a day's work. If you look closely at some large frescoes, you can still see faint seams between these daily patches, and that lets us estimate how many days the painting took." },
+      { "speaker": "Professor", "voice": "female", "text": "Mistakes were another problem. Once the plaster dried, the artist couldn't simply paint over an error. Usually, the only fix was to chip away that section and start again with fresh plaster." },
+      { "speaker": "Professor", "voice": "female", "text": "Now, some artists added details after the plaster had dried. This is called fresco secco, or dry fresco. It was faster and more forgiving, but the paint doesn't bond with the wall, so over time it tends to flake off. In fact, in many old wall paintings, certain details have disappeared, while the areas painted on wet plaster are still bright." },
+      { "speaker": "Professor", "voice": "female", "text": "So when you look at these works, think of them as a race against drying plaster. Next week we'll look at how this technique influenced the way artists planned their compositions." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "The life of a famous Italian painter",
+          "Why wall paintings are rarely restored",
+          "How artists mixed pigments from natural minerals",
+          "The technique and challenges of fresco painting"
+        ],
+        "answer": 3,
+        "explain_es": "La profesora presenta «one of the most demanding techniques… fresco» y explica cómo funciona y sus dificultades. No habla de ningún pintor en particular."
+      },
+      {
+        "q": "According to the professor, what is a giornata?",
+        "options": [
+          "A type of brush used for fine details",
+          "A layer of paint added after the plaster dries",
+          "The area of plaster an artist could paint in one day",
+          "A crack that appears in old wall paintings"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «each of these sections a giornata, which means a day's work». La pintura sobre yeso seco se llama «fresco secco»."
+      },
+      {
+        "q": "Why does the professor mention the faint seams visible in some frescoes?",
+        "options": [
+          "To show how experts can tell how long a painting took",
+          "To give an example of poor craftsmanship",
+          "To explain why frescoes often flake off",
+          "To argue that frescoes should be repainted"
+        ],
+        "answer": 0,
+        "explain_es": "Ella dice que las uniones «lets us estimate how many days the painting took». No las presenta como un defecto del artista."
+      },
+      {
+        "q": "What can be inferred about details painted using fresco secco?",
+        "options": [
+          "They were usually painted by the artist's young students or helpers",
+          "They tend to wear away sooner",
+          "They required more time than true fresco",
+          "They were used only for ceilings"
+        ],
+        "answer": 1,
+        "explain_es": "La pintura en seco «tends to flake off» y algunos detalles «have disappeared», mientras lo pintado en húmedo sigue brillante. Además era «faster», no más lenta."
+      }
+    ]
+  },
+  {
+    "id": "at-04",
+    "title": "Why Children Say Goed",
+    "context_es": "Parte de una clase de lingüística.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Let's talk about something that every parent of a young child has probably noticed. At around age three or four, children start making a very specific kind of mistake. They say things like, I goed to the park, or, I have two foots." },
+      { "speaker": "Professor", "voice": "male", "text": "Now, what's interesting is that many of these children were using the correct forms earlier. A two-year-old might say, I went, perfectly. Then a few months later, the same child switches to goed. So in a sense, their speech seems to get worse before it gets better." },
+      { "speaker": "Lucy", "voice": "female", "text": "Why would that happen? Wouldn't they just keep copying what adults say?" },
+      { "speaker": "Professor", "voice": "male", "text": "That's exactly the point. If children only imitated adults, they'd never say goed, because adults don't say it. What seems to happen is this. At first, the child memorizes went as a single word. Later, the child discovers a pattern, that you add an ending to verbs to talk about the past. And once they've found that rule, they apply it everywhere, even to verbs that don't follow it." },
+      { "speaker": "Professor", "voice": "male", "text": "Linguists call this overregularization. Eventually, with more exposure, the child learns which words are exceptions, and went comes back. If you plotted the accuracy on a graph, it would form a U shape: correct, then less correct, then correct again." },
+      { "speaker": "Professor", "voice": "male", "text": "Researchers have also tested this by showing children pictures of imaginary creatures with made-up names. When children see one creature and then two, they'll happily add the plural ending to a word they've never heard before. That shows they're using a rule, not recalling something they memorized." },
+      { "speaker": "Professor", "voice": "male", "text": "So these errors are actually good news. They're evidence that the child's brain is actively building a grammar." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main topic of the lecture?",
+        "options": [
+          "What children's mistakes show about learning",
+          "Why some languages have many more irregular verbs than others do",
+          "How parents should correct their children's speech",
+          "The differences between adult and child vocabulary"
+        ],
+        "answer": 0,
+        "explain_es": "Todo gira en torno a errores como «goed» y a lo que muestran: que el niño está «actively building a grammar». No da consejos a los padres."
+      },
+      {
+        "q": "According to the professor, what happens before a child begins saying goed?",
+        "options": [
+          "The child stops talking about past events",
+          "The child uses the correct form went",
+          "The child adds endings to every noun",
+          "The child learns to read simple words"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «A two-year-old might say, I went, perfectly. Then a few months later… switches to goed». Aplicar la regla a todo viene después, no antes."
+      },
+      {
+        "q": "Why does the professor mention pictures of imaginary creatures?",
+        "options": [
+          "To show that children enjoy learning new words",
+          "To explain how young children learn the names of real animals",
+          "To give an example of a common teaching method",
+          "To provide further evidence that children use rules"
+        ],
+        "answer": 3,
+        "explain_es": "Concluye «That shows they're using a rule, not recalling something they memorized». Las criaturas son inventadas, así que no tratan de animales reales."
+      },
+      {
+        "q": "What is the professor's attitude toward errors like goed?",
+        "options": [
+          "He thinks parents should correct them right away",
+          "He believes they signal a serious learning problem",
+          "He sees them as a positive sign of development",
+          "He finds them difficult to explain"
+        ],
+        "answer": 2,
+        "explain_es": "Él dice «these errors are actually good news». Lo contrario de pensar que indican un problema de aprendizaje."
+      }
+    ]
+  },
+  {
+    "id": "at-05",
+    "title": "How Caves Form",
+    "context_es": "Parte de una clase de geología.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Today's topic is caves, specifically the kind that form in limestone, which are by far the most common. And the surprising thing is that the main tool that carves them is something very ordinary: rainwater." },
+      { "speaker": "Professor", "voice": "female", "text": "Pure water doesn't dissolve limestone very well. But as rain falls through the air and then soaks through soil, it picks up carbon dioxide. That turns it into a weak acid, carbonic acid. It's far weaker than the acid in lemon juice. But limestone is made mostly of calcium carbonate, and that mineral reacts with acid." },
+      { "speaker": "Professor", "voice": "female", "text": "So the slightly acidic water seeps into small cracks in the rock and slowly dissolves the walls of those cracks. Over enormous spans of time, the cracks widen into passages, and passages can grow into huge chambers. It's a very slow process, but it never really stops." },
+      { "speaker": "Professor", "voice": "female", "text": "Then something interesting happens in the opposite direction. When water drips from a cave ceiling, it releases some of its carbon dioxide into the cave air. When that happens, it can't hold as much dissolved mineral, so it leaves a tiny bit behind. Drop after drop, these deposits build up. The ones hanging from the ceiling are stalactites, and the ones growing up from the floor are stalagmites. So the same chemistry that creates caves also decorates them." },
+      { "speaker": "Professor", "voice": "female", "text": "Landscapes shaped this way are called karst, and they come with some practical concerns. If the roof of an underground chamber gets too thin, it can collapse, forming a sinkhole at the surface. Also, water moves quickly through these open passages, so pollution on the surface can reach underground water supplies with very little natural filtering." },
+      { "speaker": "Professor", "voice": "female", "text": "For Thursday, read the section on groundwater, because we'll build on this idea." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "Why some caves are dangerous to explore",
+          "How water shapes caves in limestone",
+          "Different types of rock found underground",
+          "How scientists measure the age of caves"
+        ],
+        "answer": 1,
+        "explain_es": "La profesora anuncia «caves… that form in limestone» y explica cómo el agua de lluvia las excava y decora. No habla de explorar cuevas."
+      },
+      {
+        "q": "According to the professor, how does rainwater become acidic?",
+        "options": [
+          "It absorbs carbon dioxide from the air and soil",
+          "It mixes with minerals in the cave walls",
+          "It is heated deep underground",
+          "It collects salt from ocean winds"
+        ],
+        "answer": 0,
+        "explain_es": "Escuchas «as rain falls through the air and then soaks through soil, it picks up carbon dioxide». Los minerales disueltos son el resultado, no la causa de la acidez."
+      },
+      {
+        "q": "Why does the professor say, \"the same chemistry that creates caves also decorates them\"?",
+        "options": [
+          "To suggest that most caves are mainly valued today for their natural beauty",
+          "To correct an earlier statement about acid",
+          "To connect cave formations with the process that creates caves",
+          "To explain why stalagmites are rare"
+        ],
+        "answer": 2,
+        "explain_es": "Lo dice tras explicar que las estalactitas se forman cuando el agua libera dióxido de carbono: el mismo proceso químico, «in the opposite direction». No corrige nada anterior."
+      },
+      {
+        "q": "What can be inferred about water supplies in karst regions?",
+        "options": [
+          "They are cleaner than in other regions",
+          "They are found only in large caves",
+          "They dry up quickly during summer",
+          "They are more easily contaminated"
+        ],
+        "answer": 3,
+        "explain_es": "La contaminación llega al agua subterránea «with very little natural filtering», así que se contamina con más facilidad. Por eso no puede ser más limpia."
+      }
+    ]
+  },
+  {
+    "id": "at-06",
+    "title": "Is It Better to Be First?",
+    "context_es": "Parte de una clase de administración de empresas.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Today we're looking at a question that comes up in almost every industry: is it better to be first to market, or to let someone else go first? The idea that being first gives you an edge is called first-mover advantage." },
+      { "speaker": "Professor", "voice": "male", "text": "There are some real benefits to going first. A company that launches a new kind of product can build brand recognition before anyone else. Sometimes the brand name even becomes the everyday word for the product. First movers can also lock in customers. If switching to a competitor means learning a new system or losing your data, many customers just stay put. We call those switching costs." },
+      { "speaker": "Professor", "voice": "male", "text": "But being first is also expensive and risky. The pioneer has to spend money on research, and also on teaching customers why they need this new thing at all. And early versions of a product often have problems." },
+      { "speaker": "Mei", "voice": "female", "text": "So the companies that come second can learn from those problems?" },
+      { "speaker": "Professor", "voice": "male", "text": "Exactly. These are often called fast followers. They watch what the pioneer does, see what customers complain about, and launch an improved version, often at lower cost, because the market has already been educated. Many of the products we use today weren't the first in their category. They were the second or third, just better." },
+      { "speaker": "Professor", "voice": "male", "text": "So which strategy wins? It depends. Being first tends to matter most when switching costs are high, or when there's a limited resource to capture, like the best store locations in a town. It matters less in markets where technology changes quickly, because a newcomer can leapfrog the pioneer." },
+      { "speaker": "Professor", "voice": "male", "text": "For next class, I want each of you to pick a product you use and find out whether it came first or followed. Be ready to explain why it succeeded." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main topic of the lecture?",
+        "options": [
+          "How large companies set the prices of their new products",
+          "Why customers switch between brands",
+          "How to choose store locations in a town",
+          "The pros and cons of being first"
+        ],
+        "answer": 3,
+        "explain_es": "La clase plantea «is it better to be first to market» y compara beneficios y riesgos de ser pionero. Las ubicaciones de tiendas son solo un ejemplo."
+      },
+      {
+        "q": "According to the professor, what is one disadvantage for first movers?",
+        "options": [
+          "They cannot protect their brand names",
+          "They must charge lower prices than followers",
+          "They have to explain the new product to customers",
+          "They are not legally allowed to collect data about their customers"
+        ],
+        "answer": 2,
+        "explain_es": "El pionero gasta en «teaching customers why they need this new thing at all». Los precios bajos se asocian con los seguidores, no con los pioneros."
+      },
+      {
+        "q": "Why does the professor mention the best store locations in a town?",
+        "options": [
+          "To show why small businesses usually fail",
+          "To give an example of a limited resource",
+          "To describe a common type of switching cost",
+          "To compare online and physical stores"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «a limited resource to capture, like the best store locations». Los costos de cambio son otra condición distinta que menciona en la misma frase."
+      },
+      {
+        "q": "What would the professor most likely say about a market where technology changes rapidly?",
+        "options": [
+          "Being first may not help for long",
+          "Only the first company can make a profit",
+          "Switching costs will be extremely high",
+          "Customers will always remain loyal to the pioneer company"
+        ],
+        "answer": 0,
+        "explain_es": "Él dice que ser primero «matters less» allí porque «a newcomer can leapfrog the pioneer». Por eso no puede afirmar que los clientes serán fieles al pionero."
+      }
+    ]
+  },
+  {
+    "id": "at-07",
+    "title": "Autumn Leaves",
+    "context_es": "Parte de una clase de botánica.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Since it's that time of year, let's talk about why leaves change color in the fall. Most people assume that trees somehow paint their leaves yellow and orange. But for those colors, at least, the truth is almost the opposite." },
+      { "speaker": "Professor", "voice": "female", "text": "A leaf is green because of chlorophyll, the pigment that captures sunlight for photosynthesis. But leaves contain other pigments too, called carotenoids, which are yellow and orange. All summer, they're there, but there's so much chlorophyll that it hides them." },
+      { "speaker": "Professor", "voice": "female", "text": "As the days get shorter and cooler, the tree stops making new chlorophyll, and the chlorophyll that's left breaks down. As the green fades, the yellow and orange that were there all along finally show through." },
+      { "speaker": "Marcus", "voice": "male", "text": "What about red leaves, though? Are those hidden too?" },
+      { "speaker": "Professor", "voice": "female", "text": "Good question, and no, they're a different story. Reds and purples come mainly from pigments called anthocyanins, and many trees actually produce these in the fall. That's why red colors tend to be especially bright after a stretch of sunny days and cool nights. Scientists are still debating exactly why trees bother to make them, though one idea is that they protect the leaf while the tree pulls nutrients out of it." },
+      { "speaker": "Professor", "voice": "female", "text": "And that's the bigger picture. Before dropping its leaves, a tree recovers valuable nutrients, such as nitrogen, and stores them for the next spring. Then a special layer of cells forms where the leaf stem meets the branch, and eventually the leaf simply breaks off." },
+      { "speaker": "Professor", "voice": "female", "text": "So next time you walk across campus, look closely at which trees are yellow and which are red. That's what we'll discuss on Friday." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "The reasons leaves change color in autumn",
+          "How trees survive the coldest months of winter",
+          "Which trees grow best on college campuses",
+          "How sunlight is turned into food in leaves"
+        ],
+        "answer": 0,
+        "explain_es": "La profesora dice «let's talk about why leaves change color in the fall». La fotosíntesis solo se menciona para explicar la clorofila."
+      },
+      {
+        "q": "According to the professor, why are yellow pigments not visible in summer?",
+        "options": [
+          "They are produced only when temperatures drop",
+          "They are destroyed by strong sunlight",
+          "They are stored in the branches until fall",
+          "They are covered up by large amounts of chlorophyll"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «there's so much chlorophyll that it hides them». Los amarillos «were there all along»; los que se producen en otoño son los rojos."
+      },
+      {
+        "q": "Why does the professor mention sunny days and cool nights?",
+        "options": [
+          "To explain why leaves fall earlier in some years",
+          "To describe the best weather for photosynthesis",
+          "To indicate conditions that make red colors brighter",
+          "To compare typical autumn weather in several different regions"
+        ],
+        "answer": 2,
+        "explain_es": "Ella dice «red colors tend to be especially bright after a stretch of sunny days and cool nights». No habla de la caída temprana de las hojas."
+      },
+      {
+        "q": "What does the professor imply about the purpose of red pigments?",
+        "options": [
+          "It has been fully explained by recent studies",
+          "It is not yet completely understood",
+          "It is the same as the purpose of chlorophyll",
+          "It is related to attracting insects"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «Scientists are still debating exactly why trees bother to make them». Por eso no puede estar «fully explained»."
+      }
+    ]
+  },
+  {
+    "id": "at-08",
+    "title": "Studying Smarter",
+    "context_es": "Parte de una clase de psicología.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Since midterms are coming up, today's topic might be useful outside this classroom. We're going to look at what memory research tells us about studying effectively. And I'll warn you, some of it goes against habits many students have." },
+      { "speaker": "Professor", "voice": "male", "text": "Let's start with cramming. Many students study in one long session the night before an exam. And cramming can work, sort of, if your only goal is to remember something the next morning. But the information fades quickly. Study after study has found that if you spread the same amount of study time across several shorter sessions over days or weeks, you remember much more in the long run. Psychologists call this the spacing effect." },
+      { "speaker": "Professor", "voice": "male", "text": "Why would spacing help? One explanation is that when you return to material after a break, you've forgotten a little of it, so your brain has to work harder to bring it back. And that extra effort seems to strengthen the memory." },
+      { "speaker": "Professor", "voice": "male", "text": "That leads to the second idea, which is testing yourself. Rereading your notes or highlighting the textbook feels productive. The material looks familiar, so you feel like you know it. But familiarity isn't the same as being able to recall something. In contrast, when you close the book and try to remember the key points, or answer practice questions, you're practicing retrieval, which is exactly what the exam requires." },
+      { "speaker": "Professor", "voice": "male", "text": "Here's the tricky part. Spacing and self-testing often feel harder and less successful while you're doing them. Students tend to judge them as less effective, even when they lead to better results. So don't trust that feeling of ease." },
+      { "speaker": "Professor", "voice": "male", "text": "Okay, for Wednesday, try one of these techniques on this week's reading, and we'll compare experiences." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main topic of the lecture?",
+        "options": [
+          "Why some students feel anxious before important exams",
+          "How sleep affects memory",
+          "Research-based ways to study more effectively",
+          "The differences between short-term and long-term memory"
+        ],
+        "answer": 2,
+        "explain_es": "El profesor anuncia «what memory research tells us about studying effectively» y presenta dos técnicas. No habla de la ansiedad ni del sueño."
+      },
+      {
+        "q": "According to the professor, what is a problem with cramming?",
+        "options": [
+          "It causes students to lose sleep",
+          "It is quickly forgotten",
+          "It requires more total study time",
+          "It only works for subjects like math and science"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «But the information fades quickly». De hecho, compara con «the same amount of study time», así que el problema no es necesitar más tiempo."
+      },
+      {
+        "q": "Why does the professor mention highlighting the textbook?",
+        "options": [
+          "To give an example of a habit that feels useful but may not be",
+          "To recommend a method for organizing notes",
+          "To explain how the spacing effect works",
+          "To describe the assignment students should do before Wednesday"
+        ],
+        "answer": 0,
+        "explain_es": "Dice que subrayar «feels productive», pero que «familiarity isn't the same as being able to recall». No lo recomienda como método."
+      },
+      {
+        "q": "What does the professor suggest about students' judgments of their own learning?",
+        "options": [
+          "They are usually accurate",
+          "They improve after each exam",
+          "They depend on the subject",
+          "They can be misleading"
+        ],
+        "answer": 3,
+        "explain_es": "Él dice que los estudiantes juzgan esas técnicas «as less effective, even when they lead to better results» y añade «don't trust that feeling of ease». Por eso no son precisos."
+      }
+    ]
+  }
+]

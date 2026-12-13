@@ -1,0 +1,526 @@
+[
+  {
+    "id": "cv-01",
+    "title": "A Noisy Building",
+    "context_es": "Una estudiante habla con un empleado de la oficina de vivienda del campus.",
+    "lines": [
+      { "speaker": "Maya", "voice": "female", "text": "Hi, I was told to come here about room changes. Is this the right office?" },
+      { "speaker": "Tom", "voice": "male", "text": "It is. What seems to be the problem with your current room?" },
+      { "speaker": "Maya", "voice": "female", "text": "Well, nothing's really wrong with the room itself. It's just that my building is right next to the new science center, and the construction starts at seven every morning. I have night classes, so I don't get to bed until after midnight." },
+      { "speaker": "Tom", "voice": "male", "text": "Ah, the Hillside building. You're not the first person to mention that. Unfortunately, we don't have any open singles right now. They all filled up in August." },
+      { "speaker": "Maya", "voice": "female", "text": "Oh. So there's nothing I can do?" },
+      { "speaker": "Tom", "voice": "male", "text": "I didn't say that. I can put you on the waiting list for a single, but honestly, people usually wait until next semester. Or you could move to Lakeview Hall. It has a few spaces on the quiet floor, and it's on the far side of campus, so there's no construction noise." },
+      { "speaker": "Maya", "voice": "female", "text": "The far side of campus? That's a long walk to the library." },
+      { "speaker": "Tom", "voice": "male", "text": "True, but there's a shuttle every fifteen minutes, and it stops right in front." },
+      { "speaker": "Maya", "voice": "female", "text": "Hmm. That actually doesn't sound bad. Would I have a roommate there?" },
+      { "speaker": "Tom", "voice": "male", "text": "Yes, but quiet floor residents agree to keep the noise down after ten at night and before eight in the morning." },
+      { "speaker": "Maya", "voice": "female", "text": "Okay, I think I'd like to see the room before I decide. Is that possible?" },
+      { "speaker": "Tom", "voice": "male", "text": "Sure. I'll give you a temporary key card. Just bring it back by five." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the woman go to the housing office?",
+        "options": [
+          "To complain about her roommate's habits",
+          "To ask about moving away from a noisy building",
+          "To report a problem with her key card",
+          "To apply for a job at the science center"
+        ],
+        "answer": 1,
+        "explain_es": "Ella dice que su edificio está junto a «the construction» que empieza a las siete, y pregunta por «room changes». No se queja de su compañera de cuarto; la llave aparece solo al final."
+      },
+      {
+        "q": "What does the man say about single rooms?",
+        "options": [
+          "They are cheaper than double rooms",
+          "They are only available in Lakeview Hall",
+          "They will open up after the construction ends",
+          "None are available at the moment"
+        ],
+        "answer": 3,
+        "explain_es": "El empleado dice «we don't have any open singles right now». Lakeview Hall tiene espacios en el piso silencioso, pero con compañero de cuarto, no habitaciones individuales."
+      },
+      {
+        "q": "What will the woman probably do next?",
+        "options": [
+          "Visit a room in Lakeview Hall",
+          "Put her name on the waiting list for a single room",
+          "Take the shuttle to the library",
+          "Return her key card to the office"
+        ],
+        "answer": 0,
+        "explain_es": "Ella dice «I'd like to see the room before I decide» y recibe una llave temporal. Devolver la llave vendrá después, hacia las cinco, no es lo siguiente."
+      },
+      {
+        "q": "Why does the man say, \"I didn't say that\"?",
+        "options": [
+          "To correct a mistake he made earlier",
+          "To show he is annoyed by her question",
+          "To indicate that she still has some options",
+          "To remind her of a rule she broke"
+        ],
+        "answer": 2,
+        "explain_es": "Ella pregunta «So there's nothing I can do?» y él responde «I didn't say that» antes de ofrecerle dos alternativas. No corrige un error suyo ni muestra enfado."
+      }
+    ]
+  },
+  {
+    "id": "cv-02",
+    "title": "A Book That Can't Leave",
+    "context_es": "Un estudiante habla con una bibliotecaria sobre un libro que necesita para un trabajo.",
+    "lines": [
+      { "speaker": "Leo", "voice": "male", "text": "Hi, I'm trying to find a book about the history of canal building, but the catalog says it's in special collections. What does that mean, exactly?" },
+      { "speaker": "Grace", "voice": "female", "text": "It means the book is old or rare, so it can't leave the building. You'd have to read it here, in the reading room on the fourth floor." },
+      { "speaker": "Leo", "voice": "male", "text": "Oh, I see. The thing is, I need it for a research paper, and I'll probably have to look at it several times over the next two weeks." },
+      { "speaker": "Grace", "voice": "female", "text": "That's not a problem. You can visit the reading room as often as you like. It's open from ten to six on weekdays." },
+      { "speaker": "Leo", "voice": "male", "text": "Ten to six. Hmm, I work at the campus bookstore most afternoons." },
+      { "speaker": "Grace", "voice": "female", "text": "Well, there's another option. If you only need certain chapters, we can scan them for you. You fill out a request form, and we email you a PDF." },
+      { "speaker": "Leo", "voice": "male", "text": "Really? How long does that take?" },
+      { "speaker": "Grace", "voice": "female", "text": "Usually three or four business days. And there's a limit, by the way. We can scan up to two chapters per book, because of copyright rules." },
+      { "speaker": "Leo", "voice": "male", "text": "Two chapters should be enough. I mostly need the part about the early nineteenth century." },
+      { "speaker": "Grace", "voice": "female", "text": "Then I'd suggest coming in once to look through the table of contents and figure out which chapters you need. That way you won't request the wrong ones." },
+      { "speaker": "Leo", "voice": "male", "text": "Good idea. I'm free Thursday morning, so I'll come by then." },
+      { "speaker": "Grace", "voice": "female", "text": "Perfect. Just remember to bring your student ID. They won't let you into the reading room without it." }
+    ],
+    "questions": [
+      {
+        "q": "What is the conversation mainly about?",
+        "options": [
+          "How to renew a book that is overdue",
+          "Where to find a quiet place to study",
+          "How the student can use a book that cannot be borrowed",
+          "Why the library recently changed the opening hours of the fourth floor"
+        ],
+        "answer": 2,
+        "explain_es": "El libro está en «special collections» y «can't leave the building», así que hablan de cómo consultarlo: sala de lectura o escaneo. El horario se menciona, pero no ha cambiado."
+      },
+      {
+        "q": "What limit does the librarian mention?",
+        "options": [
+          "Only two chapters of a book can be scanned",
+          "Students may visit the reading room twice a week",
+          "Each student can request one book per month",
+          "Scanned files are deleted after four days"
+        ],
+        "answer": 0,
+        "explain_es": "La bibliotecaria dice «We can scan up to two chapters per book». Sobre la sala de lectura dice lo contrario: «as often as you like»."
+      },
+      {
+        "q": "What can be inferred about the student?",
+        "options": [
+          "He has already read most of the book",
+          "He prefers printed books to digital copies sent by email",
+          "He plans to quit his job at the bookstore",
+          "His work schedule makes afternoon visits difficult"
+        ],
+        "answer": 3,
+        "explain_es": "Cuando oye «ten to six», responde «I work at the campus bookstore most afternoons», lo que indica que le cuesta ir por la tarde. No dice que vaya a dejar el trabajo."
+      },
+      {
+        "q": "Why does the librarian suggest looking at the table of contents first?",
+        "options": [
+          "To check whether the book is damaged",
+          "To help him avoid requesting the wrong chapters",
+          "To find out who wrote the book",
+          "To show him how the catalog is organized"
+        ],
+        "answer": 1,
+        "explain_es": "Ella explica «That way you won't request the wrong ones». No menciona páginas dañadas ni el catálogo."
+      }
+    ]
+  },
+  {
+    "id": "cv-03",
+    "title": "The Bean Experiment",
+    "context_es": "Dos compañeros de laboratorio de biología hablan sobre su experimento.",
+    "lines": [
+      { "speaker": "Ben", "voice": "male", "text": "Nadia, have you checked our bean plants? I stopped by the greenhouse this morning, and almost none of them have sprouted." },
+      { "speaker": "Nadia", "voice": "female", "text": "What? It's been ten days. The other groups' plants are already a few centimeters tall." },
+      { "speaker": "Ben", "voice": "male", "text": "I know. I was wondering if we did something wrong when we planted them." },
+      { "speaker": "Nadia", "voice": "female", "text": "Well, we used the same seeds as everyone else, right? And the same soil." },
+      { "speaker": "Ben", "voice": "male", "text": "Right. But remember, we put our trays on the bottom shelf, because the top was full." },
+      { "speaker": "Nadia", "voice": "female", "text": "Oh, the one by the door? Hmm, it gets a lot colder down there at night, especially with the door opening and closing all day." },
+      { "speaker": "Ben", "voice": "male", "text": "Exactly. Beans need warm soil to germinate. I looked it up, and below a certain temperature, they just sit there." },
+      { "speaker": "Nadia", "voice": "female", "text": "So the experiment didn't fail. We just accidentally tested a different variable." },
+      { "speaker": "Ben", "voice": "male", "text": "Ha, I guess you could put it that way. But our report is due in three weeks. Do we have time to start over?" },
+      { "speaker": "Nadia", "voice": "female", "text": "If we plant tomorrow, they should sprout within a week, as long as it's warm. That leaves us about two weeks to measure growth." },
+      { "speaker": "Ben", "voice": "male", "text": "That's tight, but it works. I'll ask the lab assistant if we can use a heat mat under the trays this time." },
+      { "speaker": "Nadia", "voice": "female", "text": "Good. And let's mention the cold shelf in our report. Professor Kim likes it when we explain unexpected results." }
+    ],
+    "questions": [
+      {
+        "q": "What are the students mainly discussing?",
+        "options": [
+          "Why their seeds did not sprout and what to do next",
+          "Which shelf in the greenhouse gets the most sunlight",
+          "How to divide the writing of their lab report",
+          "Whether to change the topic of their experiment"
+        ],
+        "answer": 0,
+        "explain_es": "Empiezan con «almost none of them have sprouted», buscan la causa y deciden «start over». No hablan de luz solar ni de repartir la redacción."
+      },
+      {
+        "q": "According to the man, why did the seeds probably fail to grow?",
+        "options": [
+          "They were planted too deep in the soil",
+          "They came from an old package",
+          "The soil where they were kept was too cold",
+          "They did not receive enough water"
+        ],
+        "answer": 2,
+        "explain_es": "Él recuerda el estante de abajo y dice «Beans need warm soil to germinate». Nadia confirma que allí hace más frío. Las semillas eran las mismas que las de los demás grupos."
+      },
+      {
+        "q": "What will the man probably do next?",
+        "options": [
+          "Move the old trays to the top shelf of the greenhouse right away",
+          "Ask about borrowing equipment to keep the soil warm",
+          "Ask the professor for an extension",
+          "Buy a new kind of seed"
+        ],
+        "answer": 1,
+        "explain_es": "Ben dice «I'll ask the lab assistant if we can use a heat mat», es decir, equipo para calentar la tierra. No piden más plazo: Nadia calcula que el tiempo alcanza."
+      },
+      {
+        "q": "Why does the woman say, \"We just accidentally tested a different variable\"?",
+        "options": [
+          "To blame the man for choosing the shelf",
+          "To suggest they change their research question",
+          "To admit she does not understand the experiment",
+          "To put a positive spin on the problem"
+        ],
+        "answer": 3,
+        "explain_es": "Antes dice «So the experiment didn't fail»: presenta el error como un resultado útil sobre la temperatura. No culpa a Ben ni propone cambiar la pregunta de investigación."
+      }
+    ]
+  },
+  {
+    "id": "cv-04",
+    "title": "A Museum Job",
+    "context_es": "Un estudiante se reúne con una asesora del centro de empleo de la universidad.",
+    "lines": [
+      { "speaker": "Helen", "voice": "female", "text": "Come on in, Carlos. You sent me your résumé last week, right?" },
+      { "speaker": "Carlos", "voice": "male", "text": "Yes. I'm applying for a part-time position at the science museum, as a weekend guide. The deadline is next Friday." },
+      { "speaker": "Helen", "voice": "female", "text": "Great. Well, I read it, and the format looks clean. But I noticed something. You don't mention any experience working with the public." },
+      { "speaker": "Carlos", "voice": "male", "text": "That's because I've never really had a job like that. I've only worked in a warehouse." },
+      { "speaker": "Helen", "voice": "female", "text": "What about outside of work? Volunteering, clubs, anything like that?" },
+      { "speaker": "Carlos", "voice": "male", "text": "Hmm, I tutor high school kids in math on Saturdays. But it's not paid, so I didn't think it counted." },
+      { "speaker": "Helen", "voice": "female", "text": "Oh, it definitely counts. Explaining ideas clearly to young people is exactly what a museum guide does. I'd put it near the top." },
+      { "speaker": "Carlos", "voice": "male", "text": "Huh. I never thought of it that way." },
+      { "speaker": "Helen", "voice": "female", "text": "Also, museums usually do a group interview, where they ask you to present something for two or three minutes. Have you ever done that?" },
+      { "speaker": "Carlos", "voice": "male", "text": "Not really. That part makes me a little nervous, to be honest." },
+      { "speaker": "Helen", "voice": "female", "text": "That's normal. We run practice interviews here on Wednesday afternoons. You'd present to me and a couple of other students, and we'd give you feedback." },
+      { "speaker": "Carlos", "voice": "male", "text": "I have a lab on Wednesdays until three. Does it start later than that?" },
+      { "speaker": "Helen", "voice": "female", "text": "It starts at three thirty, so you'd have time. I'll put your name down." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the student meet with the advisor?",
+        "options": [
+          "To ask for a letter of recommendation",
+          "To find out about jobs at a warehouse",
+          "To discuss a problem with his math class",
+          "To get advice on a job application"
+        ],
+        "answer": 3,
+        "explain_es": "Carlos envió su «résumé» y solicita un puesto en el museo; la asesora le da consejos sobre la hoja de vida y la entrevista. El almacén es solo su experiencia anterior."
+      },
+      {
+        "q": "What does the advisor suggest adding to the résumé?",
+        "options": [
+          "His grades in science courses",
+          "His weekend tutoring experience",
+          "A list of museums he has visited",
+          "The name of his warehouse supervisor"
+        ],
+        "answer": 1,
+        "explain_es": "Sobre las tutorías de matemáticas de los sábados, ella dice «it definitely counts… I'd put it near the top». No menciona notas ni al supervisor."
+      },
+      {
+        "q": "What can be inferred about the student's attitude toward the group interview?",
+        "options": [
+          "He thinks it is unnecessary",
+          "He has already done many of them before",
+          "He feels somewhat anxious about it",
+          "He would rather do it online from home"
+        ],
+        "answer": 2,
+        "explain_es": "Carlos admite «That part makes me a little nervous». Además dice «Not really» cuando ella pregunta si lo ha hecho antes, así que no tiene experiencia."
+      },
+      {
+        "q": "Why does the student mention his lab on Wednesdays?",
+        "options": [
+          "To check whether he can attend the practice session",
+          "To explain why he missed an earlier appointment with her",
+          "To show that he has strong science skills",
+          "To ask for a different advisor"
+        ],
+        "answer": 0,
+        "explain_es": "Las prácticas son los miércoles por la tarde y él pregunta «Does it start later than that?» para saber si puede asistir. No habla de una cita perdida."
+      }
+    ]
+  },
+  {
+    "id": "cv-05",
+    "title": "The Missing File",
+    "context_es": "Una estudiante habla con el asistente de la sala de computadores.",
+    "lines": [
+      { "speaker": "Sofia", "voice": "female", "text": "Excuse me, are you the lab assistant? I think something's wrong with this computer." },
+      { "speaker": "Ryan", "voice": "male", "text": "Yeah, that's me. What happened?" },
+      { "speaker": "Sofia", "voice": "female", "text": "I was working on my statistics assignment for about two hours, and the screen just froze. I had to restart it, and now I can't find my file anywhere." },
+      { "speaker": "Ryan", "voice": "male", "text": "Oh no. Did you save it to the desktop or to your student drive?" },
+      { "speaker": "Sofia", "voice": "female", "text": "The desktop, I think. Is that bad?" },
+      { "speaker": "Ryan", "voice": "male", "text": "Well, these machines erase the desktop every time they restart. It's a security thing, so people don't leave personal files behind." },
+      { "speaker": "Sofia", "voice": "female", "text": "You're kidding. So it's gone?" },
+      { "speaker": "Ryan", "voice": "male", "text": "Not necessarily. The statistics program saves a recovery copy every ten minutes in a temporary folder, and that folder isn't erased. Let me take a look." },
+      { "speaker": "Sofia", "voice": "female", "text": "Please. It's due at midnight." },
+      { "speaker": "Ryan", "voice": "male", "text": "Okay, here we go. There's a file from forty minutes ago. Is this yours?" },
+      { "speaker": "Sofia", "voice": "female", "text": "Yes! That's it. I'll have to redo the last part, but that's nothing compared to starting over." },
+      { "speaker": "Ryan", "voice": "male", "text": "Good. From now on, save everything to your student drive. You can open it from any computer on campus, and even from home." },
+      { "speaker": "Sofia", "voice": "female", "text": "Believe me, I will. I'm never trusting the desktop again." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the woman talk to the lab assistant?",
+        "options": [
+          "To ask how to use a statistics program",
+          "To report that a printer is not working",
+          "To get help finding work she thought she had lost",
+          "To request more time for her assignment"
+        ],
+        "answer": 2,
+        "explain_es": "Sofia dice «now I can't find my file anywhere» y Ryan la ayuda a recuperarlo. No pide más tiempo: solo menciona que la entrega es a medianoche."
+      },
+      {
+        "q": "Why did the woman's file disappear?",
+        "options": [
+          "She forgot to save it before leaving",
+          "Another student in the lab deleted it by mistake",
+          "The program closed without saving",
+          "The desktop is cleared after each restart"
+        ],
+        "answer": 3,
+        "explain_es": "Ryan explica «these machines erase the desktop every time they restart». Ella sí guardó el archivo, pero en el escritorio."
+      },
+      {
+        "q": "What will the woman probably do from now on?",
+        "options": [
+          "Store her files on her student drive",
+          "Do all of her assignments on her home computer",
+          "Save her work every ten minutes",
+          "Avoid using the statistics program again"
+        ],
+        "answer": 0,
+        "explain_es": "Ryan le dice «save everything to your student drive» y ella responde «Believe me, I will». Lo de cada diez minutos es lo que hace el programa automáticamente."
+      },
+      {
+        "q": "Why does the woman say, \"It's due at midnight\"?",
+        "options": [
+          "To ask the assistant to extend the deadline",
+          "To show that recovering the file is urgent",
+          "To explain why she came to the lab so late",
+          "To complain that the assignment is too long"
+        ],
+        "answer": 1,
+        "explain_es": "Lo dice justo después de «Please», cuando él va a buscar la copia: subraya que necesita el archivo ya. El asistente no puede cambiar la fecha de entrega."
+      }
+    ]
+  },
+  {
+    "id": "cv-06",
+    "title": "Joining a Soccer Team",
+    "context_es": "Un estudiante habla con una empleada del centro deportivo del campus.",
+    "lines": [
+      { "speaker": "Jordan", "voice": "male", "text": "Hi, I'd like to sign up for intramural soccer. Do I do that here?" },
+      { "speaker": "Emma", "voice": "female", "text": "You do, but I'm afraid team registration closed on Monday. All twelve teams are already set for the season." },
+      { "speaker": "Jordan", "voice": "male", "text": "Oh, man. I just transferred here last week, so I didn't even know about it." },
+      { "speaker": "Emma", "voice": "female", "text": "Ah, that explains it. Well, there's still a way to play. We keep a free agent list." },
+      { "speaker": "Jordan", "voice": "male", "text": "A free agent list? Like in professional sports?" },
+      { "speaker": "Emma", "voice": "female", "text": "Sort of. You give us your name and the position you play, and teams that are short on players can contact you. It happens a lot, actually, especially around midterms, when people get busy." },
+      { "speaker": "Jordan", "voice": "male", "text": "That sounds good. I usually play defense, but I'm fine anywhere." },
+      { "speaker": "Emma", "voice": "female", "text": "Great, being flexible helps. Captains love that. Also, the games are on Tuesday and Thursday evenings, so make sure you're free then." },
+      { "speaker": "Jordan", "voice": "male", "text": "Thursday's fine, but I have a chemistry lab on Tuesday nights." },
+      { "speaker": "Emma", "voice": "female", "text": "Hmm, that might limit things a bit. But each team only plays once a week, and a lot of them play on Thursdays." },
+      { "speaker": "Jordan", "voice": "male", "text": "Okay, then put me down for Thursdays only." },
+      { "speaker": "Emma", "voice": "female", "text": "Will do. And if nothing works out, there are pickup games at the outdoor field on Sunday mornings. No registration needed, just show up." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the man go to the recreation center?",
+        "options": [
+          "To complain about the condition of the soccer field",
+          "To join a sports league",
+          "To apply to become a team captain",
+          "To ask about chemistry tutoring"
+        ],
+        "answer": 1,
+        "explain_es": "Jordan dice «I'd like to sign up for intramural soccer». Los capitanes y la química se mencionan, pero no son el motivo de su visita."
+      },
+      {
+        "q": "Why didn't the man register on time?",
+        "options": [
+          "He only recently arrived at the school",
+          "He forgot about the deadline",
+          "He was busy with his chemistry lab",
+          "He could not find the right office"
+        ],
+        "answer": 0,
+        "explain_es": "Él explica «I just transferred here last week, so I didn't even know about it». No olvidó la fecha: no la conocía."
+      },
+      {
+        "q": "What does the woman imply about the man's chances of joining a team?",
+        "options": [
+          "They are very low because all teams are full",
+          "They depend mostly on his skill as a defender",
+          "They are better on Tuesday evenings",
+          "They may improve later in the semester"
+        ],
+        "answer": 3,
+        "explain_es": "Ella dice que los equipos buscan jugadores «especially around midterms, when people get busy», o sea, más adelante en el semestre. Aunque los equipos están completos, no dice que sea casi imposible."
+      },
+      {
+        "q": "Why does the woman mention pickup games on Sunday mornings?",
+        "options": [
+          "To invite him to a team she plays on",
+          "To explain when the field is closed",
+          "To offer another way for him to play",
+          "To suggest he practice before joining a team"
+        ],
+        "answer": 2,
+        "explain_es": "Lo dice con «if nothing works out»: es una alternativa por si no lo llama ningún equipo. No habla de su propio equipo ni de entrenar antes."
+      }
+    ]
+  },
+  {
+    "id": "cv-07",
+    "title": "Changing a Paper Topic",
+    "context_es": "Una estudiante visita a su profesor durante las horas de atención.",
+    "lines": [
+      { "speaker": "Olivia", "voice": "female", "text": "Professor Grant, do you have a few minutes? It's about my research paper." },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Of course, Olivia. Have a seat. You're writing about urban gardens, right?" },
+      { "speaker": "Olivia", "voice": "female", "text": "That was the plan. But I've been reading for two weeks, and I keep finding the same three or four studies over and over. I'm worried I won't have enough sources." },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Hmm. That happens with narrow topics. What were you thinking of doing instead?" },
+      { "speaker": "Olivia", "voice": "female", "text": "Well, a lot of the articles talk about rooftop gardens on schools. Maybe I could focus on that, and compare schools in different climates." },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Interesting, but that sounds even narrower, doesn't it?" },
+      { "speaker": "Olivia", "voice": "female", "text": "Oh. I guess you're right." },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Let me suggest something. Instead of shrinking the topic, widen it slightly. Look at green spaces in cities in general, like parks, gardens, and tree-lined streets, and how they affect neighborhood temperatures. There's a lot of research on that." },
+      { "speaker": "Olivia", "voice": "female", "text": "That sounds like a better idea. Can I still use what I've already read?" },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Absolutely. Urban gardens would just become one section of the paper." },
+      { "speaker": "Olivia", "voice": "female", "text": "Great. Do I need to submit a new proposal?" },
+      { "speaker": "Professor Grant", "voice": "male", "text": "Just send me a short paragraph by Friday describing the new focus. Nothing formal." },
+      { "speaker": "Olivia", "voice": "female", "text": "Okay. I'll start on it tonight." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the student go to see the professor?",
+        "options": [
+          "To ask for an extension on her paper",
+          "To get permission to work on the paper with a partner",
+          "To ask him to explain a study she read",
+          "To discuss problems with her paper's topic"
+        ],
+        "answer": 3,
+        "explain_es": "Olivia dice «I'm worried I won't have enough sources» con su tema actual y pide orientación. No pide más plazo ni trabajar en pareja."
+      },
+      {
+        "q": "What problem does the student mention?",
+        "options": [
+          "The library does not have the books she needs",
+          "She keeps finding the same few studies",
+          "Her topic is too broad to cover in one paper",
+          "She disagrees with the articles she has read"
+        ],
+        "answer": 1,
+        "explain_es": "Ella dice «I keep finding the same three or four studies over and over». El problema es que el tema es demasiado estrecho, no demasiado amplio."
+      },
+      {
+        "q": "What can be inferred about the professor's opinion of the student's new idea?",
+        "options": [
+          "He thinks it would make her search even harder",
+          "He thinks it is the best topic in the class",
+          "He believes rooftop gardens are not important",
+          "He wants her to choose a topic about climate"
+        ],
+        "answer": 0,
+        "explain_es": "Él dice «that sounds even narrower», es decir, encontraría aún menos fuentes. No dice que los techos verdes no importen."
+      },
+      {
+        "q": "Why does the professor say, \"Nothing formal\"?",
+        "options": [
+          "To show that he is not interested in her paper",
+          "To explain that the paper will not be graded",
+          "To reassure her that the task will be simple",
+          "To criticize the style of the proposal she wrote first"
+        ],
+        "answer": 2,
+        "explain_es": "Ella pregunta si debe entregar «a new proposal» y él pide solo «a short paragraph»; «Nothing formal» la tranquiliza. No significa que el trabajo no tenga nota."
+      }
+    ]
+  },
+  {
+    "id": "cv-08",
+    "title": "A Summer Program Abroad",
+    "context_es": "Un estudiante visita la oficina de programas internacionales de su universidad.",
+    "lines": [
+      { "speaker": "Daniel", "voice": "male", "text": "Hi, I saw a poster about summer programs abroad. I'm interested in the one in Japan." },
+      { "speaker": "Laura", "voice": "female", "text": "Great choice. It's one of our most popular programs. Are you looking at the language track or the engineering track?" },
+      { "speaker": "Daniel", "voice": "male", "text": "Engineering. I'm a second-year mechanical engineering student." },
+      { "speaker": "Laura", "voice": "female", "text": "Perfect. The engineering track includes visits to factories and research labs, and the classes are taught in English, so you don't need to speak Japanese." },
+      { "speaker": "Daniel", "voice": "male", "text": "Oh, that's a relief. I only know a few words." },
+      { "speaker": "Laura", "voice": "female", "text": "You'll pick up more there, believe me. Now, the application deadline is February first, and you'll need a recommendation letter from one of your professors." },
+      { "speaker": "Daniel", "voice": "male", "text": "February first. That's only three weeks away." },
+      { "speaker": "Laura", "voice": "female", "text": "It is. I'd ask for the letter this week. Professors get a lot of requests at this time of year." },
+      { "speaker": "Daniel", "voice": "male", "text": "Right. Is there an interview, too?" },
+      { "speaker": "Laura", "voice": "female", "text": "Yes, a short one, usually in late February. It's pretty relaxed. They mostly want to know why you're interested and how the program fits your studies." },
+      { "speaker": "Daniel", "voice": "male", "text": "Okay. And what about the cost? I'll probably need some kind of financial help." },
+      { "speaker": "Laura", "voice": "female", "text": "There are two scholarships just for this program. The application form is on our website. Actually, let me print it for you right now." },
+      { "speaker": "Daniel", "voice": "male", "text": "That would be great, thanks." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the conversation?",
+        "options": [
+          "To get information about a summer program",
+          "To change his major to engineering",
+          "To schedule an interview with one of his professors",
+          "To learn some basic Japanese phrases before a trip"
+        ],
+        "answer": 0,
+        "explain_es": "Daniel vio «a poster about summer programs abroad» y pregunta por requisitos, entrevista y costos. Ya estudia ingeniería, así que no cambia de carrera."
+      },
+      {
+        "q": "What does the woman say about the engineering track?",
+        "options": [
+          "It is only open to fourth-year students",
+          "It requires an intermediate level of Japanese",
+          "Its classes are taught in English",
+          "It costs less than the language track"
+        ],
+        "answer": 2,
+        "explain_es": "Laura dice «the classes are taught in English, so you don't need to speak Japanese». No compara precios entre los dos programas."
+      },
+      {
+        "q": "What will the man most likely do soon?",
+        "options": [
+          "Sign up for a Japanese language course",
+          "Visit a factory near the campus",
+          "Apply for the language track instead",
+          "Ask one of his professors for a letter"
+        ],
+        "answer": 3,
+        "explain_es": "Ella aconseja «I'd ask for the letter this week» porque el plazo es corto, y él responde «Right». Las fábricas se visitan durante el programa en Japón."
+      },
+      {
+        "q": "Why does the man say, \"That's only three weeks away\"?",
+        "options": [
+          "To complain that the program is too short",
+          "To express concern about the time he has",
+          "To ask whether the deadline can be changed",
+          "To show that he has already finished the application"
+        ],
+        "answer": 1,
+        "explain_es": "Al oír la fecha límite, «only three weeks» muestra que le preocupa tener poco tiempo; por eso ella le dice que pida la carta ya. No habla de la duración del programa."
+      }
+    ]
+  }
+]

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "cr-01",
+    "prompt": "Do you know if the library is open late tonight?",
+    "voice": "female",
+    "options": [
+      "Yes, it opened late this morning.",
+      "The new librarian seems really nice.",
+      "Only until eight, because of the holiday.",
+      "I returned my books last night, thanks."
+    ],
+    "answer": 2,
+    "explain_es": "Te preguntan si la biblioteca abre hasta tarde «tonight»; «Only until eight» da el horario de esta noche. «It opened late this morning» repite «open» y «late», pero habla de la mañana."
+  },
+  {
+    "id": "cr-02",
+    "prompt": "Would you mind taking a look at my essay before Friday?",
+    "voice": "male",
+    "options": [
+      "Sure, just send it over tonight.",
+      "No, the essay was due last Friday.",
+      "It looks like it might rain on Friday afternoon.",
+      "I wrote mine about climate change."
+    ],
+    "answer": 0,
+    "explain_es": "«Would you mind…?» es una petición, y «Sure, just send it over» la acepta con naturalidad. «It looks like it might rain on Friday» solo repite «look» y «Friday» sin responder."
+  },
+  {
+    "id": "cr-03",
+    "prompt": "I can't believe the printer is jammed again.",
+    "voice": "female",
+    "options": [
+      "I'll print two copies, then.",
+      "Yes, I believed it the very first time it happened.",
+      "The printer is on the second floor, next to the elevators.",
+      "Tell me about it. Let's try the one in the lab."
+    ],
+    "answer": 3,
+    "explain_es": "Es una queja: la impresora está atascada «again». «Tell me about it» muestra que compartes la molestia y propone otra impresora. La opción del segundo piso repite «printer» pero no reacciona a la queja."
+  },
+  {
+    "id": "cr-04",
+    "prompt": "Have you heard back from the internship you applied for?",
+    "voice": "male",
+    "options": [
+      "Yes, I'll hear it on the radio.",
+      "Not yet, but they said within two weeks.",
+      "The internship office is behind the gym.",
+      "I heard it was a great concert."
+    ],
+    "answer": 1,
+    "explain_es": "«Heard back» significa recibir respuesta; «Not yet, but they said within two weeks» contesta justo eso. «I heard it was a great concert» usa «heard» con otro sentido."
+  },
+  {
+    "id": "cr-05",
+    "prompt": "Why don't we split the cost of the textbook?",
+    "voice": "female",
+    "options": [
+      "Because the book was split in half by accident.",
+      "Good idea. We can share it on alternate days.",
+      "The cost of living in this city keeps going up every year.",
+      "I don't know why it's so heavy."
+    ],
+    "answer": 1,
+    "explain_es": "«Why don't we…?» es una sugerencia, no una pregunta sobre causas; «Good idea» la acepta. «Because the book was split in half» responde como si fuera un «why» literal."
+  },
+  {
+    "id": "cr-06",
+    "prompt": "Excuse me, is anyone sitting here?",
+    "voice": "male",
+    "options": [
+      "I usually sit near the window.",
+      "Here's the menu you asked for.",
+      "No, I've never been here before.",
+      "Go ahead, it's free."
+    ],
+    "answer": 3,
+    "explain_es": "Te piden permiso para sentarse; «Go ahead, it's free» indica que el puesto está libre sin repetir palabras. «No, I've never been here before» responde a otra pregunta."
+  },
+  {
+    "id": "cr-07",
+    "prompt": "The professor just moved the midterm to next Monday.",
+    "voice": "female",
+    "options": [
+      "Great, that gives us the whole weekend to review.",
+      "I moved here on a Monday, actually.",
+      "The midterm grades will be posted online.",
+      "Monday mornings are always so crowded."
+    ],
+    "answer": 0,
+    "explain_es": "Ante la noticia de que el examen pasó a «next Monday», lo natural es reaccionar a la nueva fecha: «that gives us the whole weekend». «I moved here on a Monday» juega con «moved» sin relación."
+  },
+  {
+    "id": "cr-08",
+    "prompt": "Could you tell me where I can get my parking permit?",
+    "voice": "male",
+    "options": [
+      "I parked behind the science building.",
+      "Yes, I can tell you're new here.",
+      "The transportation office handles those, in the student center.",
+      "Sorry, I don't have a car either."
+    ],
+    "answer": 2,
+    "explain_es": "Piden un lugar («where») para el «parking permit»; la oficina de transporte en el centro estudiantil es esa información. «Yes, I can tell you're new here» usa «tell» con otro sentido y no ayuda."
+  },
+  {
+    "id": "cr-09",
+    "prompt": "This coffee machine only takes exact change.",
+    "voice": "female",
+    "options": [
+      "I'll take a large one with extra milk, please.",
+      "They changed the machines in the lobby sometime last month.",
+      "Coffee keeps me awake at night.",
+      "Here, I've got a few quarters you can use."
+    ],
+    "answer": 3,
+    "explain_es": "La persona sugiere que no tiene monedas exactas; ofrecer «a few quarters» resuelve el problema de forma indirecta. La opción del vestíbulo usa «changed» como verbo, no como «cambio» de dinero."
+  },
+  {
+    "id": "cr-10",
+    "prompt": "How was the guest lecture yesterday?",
+    "voice": "male",
+    "options": [
+      "It's in the main auditorium, next to the art building.",
+      "Honestly, I could barely keep my eyes open.",
+      "About an hour and a half, I think.",
+      "The guests arrive at seven."
+    ],
+    "answer": 1,
+    "explain_es": "«How was…?» pide una opinión; «I could barely keep my eyes open» dice indirectamente que fue aburrida. «About an hour and a half» responde a «how long», no a «how was»."
+  },
+  {
+    "id": "cr-11",
+    "prompt": "I'm thinking of dropping my chemistry class.",
+    "voice": "female",
+    "options": [
+      "Be careful not to drop any of the beakers in the lab.",
+      "I thought the chemistry class met in the new lab building.",
+      "Are you sure? The deadline for a refund has passed.",
+      "Thanks, I'll think about it."
+    ],
+    "answer": 2,
+    "explain_es": "«Dropping a class» es retirarse del curso; «Are you sure? The deadline for a refund has passed» reacciona con una advertencia lógica. «Don't drop the beakers» usa «drop» en sentido literal."
+  },
+  {
+    "id": "cr-12",
+    "prompt": "Do you want to grab lunch after the meeting?",
+    "voice": "male",
+    "options": [
+      "Sure, as long as it's quick.",
+      "I grabbed the wrong folder for the meeting.",
+      "Breakfast is my favorite meal of the day.",
+      "It was a long meeting, wasn't it?"
+    ],
+    "answer": 0,
+    "explain_es": "Es una invitación («grab lunch»), y «Sure, as long as it's quick» la acepta. «It was a long meeting» habla en pasado de una reunión que aún no ha terminado."
+  },
+  {
+    "id": "cr-13",
+    "prompt": "The heating in my dorm room isn't working.",
+    "voice": "female",
+    "options": [
+      "Have you filled out a maintenance request?",
+      "I'm working in the dorm office this summer, actually.",
+      "It's been really hot this week.",
+      "My room is on the third floor."
+    ],
+    "answer": 0,
+    "explain_es": "Es una queja sobre la calefacción; sugerir «a maintenance request» ofrece una solución. «I'm working in the dorm office» repite «working» y «dorm» pero no responde."
+  },
+  {
+    "id": "cr-14",
+    "prompt": "Which bus goes to the downtown campus?",
+    "voice": "male",
+    "options": [
+      "Yes, it goes there every day.",
+      "The campus is beautiful in the fall.",
+      "Take the number twelve from the main gate.",
+      "I usually drive downtown on weekends."
+    ],
+    "answer": 2,
+    "explain_es": "«Which bus» pide identificar un bus; «the number twelve» lo hace. «Yes, it goes there every day» responde con sí o no a una pregunta que empieza por «which»."
+  },
+  {
+    "id": "cr-15",
+    "prompt": "You look exhausted. Did you stay up studying?",
+    "voice": "female",
+    "options": [
+      "I stayed at a small hotel up north during the break.",
+      "No, my neighbor's dog barked all night.",
+      "I'll study in the library tomorrow.",
+      "Yes, I look forward to it."
+    ],
+    "answer": 1,
+    "explain_es": "«No, my neighbor's dog barked all night» explica otra causa del cansancio. La opción del hotel juega con «stay» y «up» con otro significado."
+  },
+  {
+    "id": "cr-16",
+    "prompt": "Is it okay if I turn in the lab report tomorrow?",
+    "voice": "male",
+    "options": [
+      "Turn left after the lab.",
+      "The weather report said it would probably rain tomorrow afternoon.",
+      "Yes, I'm okay now, thanks for asking about it.",
+      "Only if you email me a draft by tonight."
+    ],
+    "answer": 3,
+    "explain_es": "Piden permiso para entregar el informe mañana; «Only if you email me a draft by tonight» da un permiso con condición. «Yes, I'm okay» entiende «okay» como estado de salud."
+  },
+  {
+    "id": "cr-17",
+    "prompt": "I heard the cafeteria is closing for renovations.",
+    "voice": "female",
+    "options": [
+      "I'd like the soup of the day.",
+      "Really? Where are we supposed to eat, then?",
+      "They renovated my house last year.",
+      "I didn't hear the fire alarm either."
+    ],
+    "answer": 1,
+    "explain_es": "Ante la noticia del cierre, «Where are we supposed to eat, then?» reacciona a la consecuencia. «I didn't hear the fire alarm either» solo repite «hear»."
+  },
+  {
+    "id": "cr-18",
+    "prompt": "Can you believe how long this line is?",
+    "voice": "male",
+    "options": [
+      "I know. Maybe we should come back later.",
+      "It's about two meters long.",
+      "The line on the map shows the bus route.",
+      "I can't believe you finished the book."
+    ],
+    "answer": 0,
+    "explain_es": "Es una queja retórica sobre la fila; «I know. Maybe we should come back later» muestra acuerdo y propone algo. «It's about two meters long» toma la pregunta de forma literal."
+  },
+  {
+    "id": "cr-19",
+    "prompt": "Who's in charge of booking the room for the club?",
+    "voice": "female",
+    "options": [
+      "The room is booked every Tuesday.",
+      "I charged my phone this morning.",
+      "Yes, I'm a member of the club.",
+      "Ask Daniel. He handles all of that."
+    ],
+    "answer": 3,
+    "explain_es": "«Who» pide una persona; «Ask Daniel. He handles all of that» la nombra. «The room is booked every Tuesday» dice cuándo, no quién."
+  },
+  {
+    "id": "cr-20",
+    "prompt": "I left my umbrella in the classroom.",
+    "voice": "male",
+    "options": [
+      "I left early, too.",
+      "The classroom is on the left side of the hall.",
+      "The building's still open if you hurry.",
+      "I'd prefer a blue umbrella with a wooden handle."
+    ],
+    "answer": 2,
+    "explain_es": "La persona olvidó su paraguas; «The building's still open if you hurry» le sugiere ir a buscarlo. «The classroom is on the left» confunde «left» (olvidar) con «izquierda»."
+  },
+  {
+    "id": "cr-21",
+    "prompt": "Should I print the slides or just bring my laptop?",
+    "voice": "female",
+    "options": [
+      "Yes, you should.",
+      "I printed all my vacation photos at the pharmacy last week.",
+      "The projector in that room is broken, so print them.",
+      "My laptop is pretty old now."
+    ],
+    "answer": 2,
+    "explain_es": "Es una pregunta de elección; «The projector in that room is broken, so print them» elige una opción y da la razón. «Yes, you should» no sirve para una pregunta con «or»."
+  },
+  {
+    "id": "cr-22",
+    "prompt": "Sorry, I didn't catch your name.",
+    "voice": "male",
+    "options": [
+      "I caught the early train.",
+      "Don't worry, I'll catch you later.",
+      "Your name is spelled correctly.",
+      "No problem, it's Priya."
+    ],
+    "answer": 3,
+    "explain_es": "«I didn't catch your name» significa que no oyó el nombre; lo natural es repetirlo: «it's Priya». «I'll catch you later» usa «catch» con el sentido de «nos vemos»."
+  },
+  {
+    "id": "cr-23",
+    "prompt": "The gym is giving free yoga classes this month.",
+    "voice": "female",
+    "options": [
+      "Seriously? Count me in.",
+      "I gave my old sneakers away last spring.",
+      "This month has thirty days.",
+      "Yoga mats are on the second shelf."
+    ],
+    "answer": 0,
+    "explain_es": "Ante la noticia de clases gratis, «Count me in» expresa que quieres participar. «I gave my old sneakers away» repite «gave» sin relación con la noticia."
+  },
+  {
+    "id": "cr-24",
+    "prompt": "Weren't you supposed to meet with your advisor today?",
+    "voice": "male",
+    "options": [
+      "My advisor's office is in Room two ten.",
+      "It got moved to Thursday.",
+      "I meet new people every day.",
+      "Yes, I'm supposed to be at work."
+    ],
+    "answer": 1,
+    "explain_es": "La pregunta muestra sorpresa porque la reunión era hoy; «It got moved to Thursday» explica el cambio. «I meet new people every day» solo repite «meet»."
+  },
+  {
+    "id": "cr-25",
+    "prompt": "Let's take the stairs instead of waiting for the elevator.",
+    "voice": "female",
+    "options": [
+      "The elevator in this building was replaced just last year.",
+      "Wait for me at the entrance.",
+      "I'll take two, please.",
+      "Fine by me, it's only the third floor."
+    ],
+    "answer": 3,
+    "explain_es": "Es una sugerencia; «Fine by me, it's only the third floor» la acepta con una razón. «I'll take two, please» usa «take» como si se comprara algo."
+  },
+  {
+    "id": "cr-26",
+    "prompt": "My roommate keeps playing loud music late at night.",
+    "voice": "male",
+    "options": [
+      "Have you tried talking to the resident assistant?",
+      "What kind of music do you play?",
+      "I stayed up late last night too.",
+      "The music department holds most of its concerts late at night."
+    ],
+    "answer": 0,
+    "explain_es": "Es una queja; sugerir hablar con «the resident assistant» ofrece una solución. «What kind of music do you play?» se equivoca de persona: quien pone música es el compañero."
+  },
+  {
+    "id": "cr-27",
+    "prompt": "Do you have a minute to go over these numbers?",
+    "voice": "female",
+    "options": [
+      "I have about twenty numbers saved in my phone.",
+      "Can it wait until after lunch?",
+      "I went over the bridge yesterday.",
+      "Yes, it takes a minute to walk there."
+    ],
+    "answer": 1,
+    "explain_es": "«Go over» significa revisar; «Can it wait until after lunch?» responde a la petición proponiendo otro momento. «I went over the bridge» usa «go over» en sentido literal."
+  },
+  {
+    "id": "cr-28",
+    "prompt": "I can't find the syllabus anywhere online.",
+    "voice": "male",
+    "options": [
+      "I found my keys in my bag.",
+      "The online bookstore usually has better prices than the campus one.",
+      "It's posted under Course Documents, not Announcements.",
+      "I'll start looking for a new apartment online this weekend."
+    ],
+    "answer": 2,
+    "explain_es": "La persona no encuentra el programa del curso; decirle dónde está publicado («under Course Documents») la ayuda. La opción de la librería repite «online» sin responder."
+  },
+  {
+    "id": "cr-29",
+    "prompt": "How about we practice our presentation one more time?",
+    "voice": "female",
+    "options": [
+      "About fifteen minutes long.",
+      "I practiced the piano every day when I was a kid.",
+      "Okay, but this time let's time each section.",
+      "The presentation was yesterday."
+    ],
+    "answer": 2,
+    "explain_es": "«How about…?» es una sugerencia; «Okay, but this time let's time each section» la acepta y añade una idea. «About fifteen minutes long» responde como si preguntaran la duración."
+  },
+  {
+    "id": "cr-30",
+    "prompt": "The deadline for the scholarship application got extended.",
+    "voice": "male",
+    "options": [
+      "Good, I needed a few more days.",
+      "I extended my visit by two days.",
+      "Applications are on the third floor.",
+      "The line got longer after lunch."
+    ],
+    "answer": 0,
+    "explain_es": "Ante la noticia de que el plazo se amplió, «Good, I needed a few more days» reacciona con alivio. «I extended my visit» repite «extended» pero habla de otra cosa."
+  }
+]

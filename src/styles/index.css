@@ -299,6 +299,20 @@
   }
 }
 
+/* iPhone/iPad: Safari amplía la página al tocar un campo con letra de menos
+   de 16 px. Solo en pantallas táctiles de Apple, solo campos con letra pequeña. */
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    :is(input, textarea, select):is(
+        [class*='text-[11px]'], [class*='text-[12px]'], [class*='text-[12.5px]'], [class*='text-[13px]'],
+        [class*='text-[13.5px]'], [class*='text-[14px]'], [class*='text-[14.5px]'], [class*='text-[15px]'],
+        [class*='text-[15.5px]'], .text-footnote, .text-subhead, .text-caption, .text-xs, .text-sm
+      ) {
+      font-size: 16px;
+    }
+  }
+}
+
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
 }
@@ -358,4 +372,58 @@
   to {
     background-position: 200% 0;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility (Profile > Accessibility). Opt-in: the defaults above stay as
+   they are. "More contrast" also follows the device's "Increase contrast".
+   --------------------------------------------------------------------------- */
+html.more-contrast {
+  --label-2: rgb(60 60 67 / 0.92);
+  --label-3: rgb(60 60 67 / 0.74);
+  --separator: rgb(60 60 67 / 0.34);
+}
+html.more-contrast.dark {
+  --label-2: rgb(235 235 245 / 0.9);
+  --label-3: rgb(235 235 245 / 0.7);
+  --separator: rgb(84 84 88 / 0.85);
+}
+@media (prefers-contrast: more) {
+  :root:not(.dark) {
+    --label-2: rgb(60 60 67 / 0.92);
+    --label-3: rgb(60 60 67 / 0.74);
+    --separator: rgb(60 60 67 / 0.34);
+  }
+  .dark {
+    --label-2: rgb(235 235 245 / 0.9);
+    --label-3: rgb(235 235 245 / 0.7);
+    --separator: rgb(84 84 88 / 0.85);
+  }
+}
+/* "Reduce motion" (opt-in): CSS animations and transitions end at once. */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+/* Skip link: hidden until it gets keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--label);
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+}
+.skip-link:focus-visible {
+  transform: none;
 }

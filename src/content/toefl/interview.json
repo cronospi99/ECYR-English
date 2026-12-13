@@ -1,0 +1,162 @@
+[
+  {
+    "id": "iv-01",
+    "title": "Students and Technology",
+    "intro": "Thanks for joining our study about how students use technology. I'm going to ask you a few questions, so just answer naturally.",
+    "questions": [
+      "To start, which device do you use most during a normal school day, and what do you mainly use it for?",
+      "Can you tell me about a time when an app or a website really helped you finish a school assignment?",
+      "Some people say that using phones in class distracts students more than it helps them. How do you feel about that idea?",
+      "Do you think schools should rely more on online learning in the future, or should most classes stay face to face? Explain your view."
+    ],
+    "ideas_es": [
+      "Estructura cada respuesta de 45 segundos así: respuesta directa en una frase, una razón con un ejemplo concreto de tu día y una frase final que retome la idea.",
+      "Para la última pregunta, compara los dos lados con “On the one hand… on the other hand…” y termina con tu postura: “Overall, I think…”.",
+      "Evita decir “I use it for search information”; en inglés es “I use it to look up information” o “I use it for searching for information”."
+    ]
+  },
+  {
+    "id": "iv-02",
+    "title": "Getting Around the City",
+    "intro": "Hello, and thank you for taking part in our research on transportation in cities. I'd like to hear about your own experience first.",
+    "questions": [
+      "How do you usually get to school or work, and how long does the trip normally take you?",
+      "Describe a change that would make your daily trip easier or more pleasant. Why would it help?",
+      "Many cities are building bike lanes and reducing space for cars. What effects do you think this has on the people who live there?",
+      "Some experts believe that in twenty years most people will not own a car at all. Do you agree with this prediction? Why or why not?"
+    ],
+    "ideas_es": [
+      "En la primera pregunta da datos concretos: el medio de transporte, el tiempo del trayecto y un detalle (tráfico, clima, costo). Lo concreto suena más natural que lo general.",
+      "Para predecir el futuro usa “I expect that…” o “In my view, it’s likely that…” y apóyalo con una razón y un ejemplo de tu ciudad.",
+      "No digas “I go to the university in bus”; la preposición correcta es “by bus”, “by car” y “on foot”."
+    ]
+  },
+  {
+    "id": "iv-03",
+    "title": "Reading Habits",
+    "intro": "Thanks for coming in today. Our team is studying how young adults read, and I have a few questions for you.",
+    "questions": [
+      "What kind of things do you read in a typical week, for example books, articles, or messages on social media?",
+      "Think of a book or an article that changed the way you think about something. What was it about, and why did it matter to you?",
+      "Some people prefer printed books, while others read only on screens. Which do you prefer, and what are the advantages of your choice?",
+      "Do you think young people today read less than previous generations, or do they simply read in different ways? Give reasons for your answer."
+    ],
+    "ideas_es": [
+      "Cuando hables de un libro que te marcó, sigue el orden qué era, de qué trataba en una frase y por qué te importó; no gastes los 45 segundos resumiendo la trama.",
+      "Para comparar formatos usa “The main advantage of printed books is that…” y luego “Screens, however, are more convenient because…”.",
+      "Ojo con “lecture”: no significa lectura sino clase magistral. Para hablar de lo que lees di “reading” o “what I read”."
+    ]
+  },
+  {
+    "id": "iv-04",
+    "title": "Food and Health",
+    "intro": "Welcome, and thank you for helping with our study about eating habits. There are no right or wrong answers here.",
+    "questions": [
+      "What did you eat yesterday, and was that a typical day of eating for you?",
+      "Tell me about a time when you tried to change one of your eating habits. What happened, and was it difficult?",
+      "Some universities have removed sugary drinks from their vending machines. Do you think this is a good way to help students eat better?",
+      "Is it mainly the responsibility of individuals to eat healthy food, or should governments and schools play a bigger role? Consider both sides."
+    ],
+    "ideas_es": [
+      "Para contar una experiencia usa el pasado simple con un mini relato: qué quisiste cambiar, qué pasó y qué aprendiste. Tres pasos bastan para 45 segundos.",
+      "Al opinar sobre responsabilidad, una frase útil es “It’s a shared responsibility, but I believe individuals should…”, que muestra que consideraste ambos lados.",
+      "Evita “I ate very healthy food all the day”; se dice “all day” o “the whole day”, sin “the” delante de “all day”."
+    ]
+  },
+  {
+    "id": "iv-05",
+    "title": "Free Time",
+    "intro": "Hi, thanks for joining us. We're researching how students spend their free time, and I'd like to ask you four short questions.",
+    "questions": [
+      "What do you usually do on a free afternoon when you have no classes or homework?",
+      "Describe a hobby or activity you started recently. How did you get interested in it?",
+      "Some students fill every free moment with planned activities, while others prefer to rest and do nothing. Which approach do you think is healthier?",
+      "In the future, do you think people will have more free time because of technology, or less? Explain what you expect and why."
+    ],
+    "ideas_es": [
+      "Usa el presente simple para rutinas (“I usually go for a walk”) y el pasado para el pasatiempo que empezaste (“I started… because…”). Cambiar bien de tiempo verbal suma puntos.",
+      "Para comparar dos estilos de vida, una frase útil es “Both approaches have value, but I lean toward…”.",
+      "No digas “I like to do nothing in my free time and stay in my house”; suena más natural “I like to relax at home”."
+    ]
+  },
+  {
+    "id": "iv-06",
+    "title": "Learning Languages",
+    "intro": "Thank you for participating in our study about language learning. I'm interested in your personal experience and your opinions.",
+    "questions": [
+      "When did you start learning English, and what was the first thing you remember studying?",
+      "What is one method or tool that has helped you improve your speaking or listening the most? Please describe how you use it.",
+      "Some teachers believe students should never use their first language in a language class. Do you agree with this approach? Why?",
+      "With translation apps getting better every year, will learning a foreign language still be important in the future? Weigh the arguments on both sides."
+    ],
+    "ideas_es": [
+      "En la segunda pregunta describe el método paso a paso: qué herramienta usas, con qué frecuencia y qué mejora notaste. Un ejemplo concreto vale más que tres generales.",
+      "Para sopesar argumentos usa “Admittedly, translation apps are…, but they can’t…” y cierra con “That’s why I still think…”.",
+      "Evita “I have studied English since five years”; lo correcto es “for five years” o “since I was ten”."
+    ]
+  },
+  {
+    "id": "iv-07",
+    "title": "Working in Teams",
+    "intro": "Hello, and thanks for your time. Our research looks at how students work together on group projects.",
+    "questions": [
+      "How often do you work on group projects, and what role do you usually take in a team?",
+      "Tell me about a group project that went very well or very badly. What made the biggest difference?",
+      "Some professors give every member of a group the same grade, no matter how much each person did. Is that a fair system in your opinion?",
+      "Do you think teamwork skills will be more important than individual skills in the workplace of the future? Explain your reasoning with examples."
+    ],
+    "ideas_es": [
+      "Para contar un proyecto en grupo, menciona la situación, el problema y el resultado en unos 15 segundos cada uno, y termina con lo que aprendiste.",
+      "Al opinar sobre la nota grupal, una frase útil es “It depends on how the work is divided. If…, then…”.",
+      "No digas “I am agree”; en inglés es “I agree” o “I don’t agree”, sin el verbo “to be”."
+    ]
+  },
+  {
+    "id": "iv-08",
+    "title": "The Environment on Campus",
+    "intro": "Thanks for joining our study about environmental habits on campus. I'll ask you a few questions about your routines and opinions.",
+    "questions": [
+      "What is one thing you do every day that helps the environment, even if it seems small?",
+      "Describe something at your school that wastes a lot of energy, water, or paper. How could it be improved?",
+      "Some campuses charge students extra for disposable cups to encourage them to bring their own. Do you think this kind of rule actually changes behavior?",
+      "Should universities spend more money on green buildings even if that means higher fees for students? Discuss the benefits and the drawbacks."
+    ],
+    "ideas_es": [
+      "Para proponer una mejora en tu campus usa problema más solución más beneficio: “The problem is…, so the school could…, which would…”.",
+      "En la pregunta de beneficios y desventajas, anuncia tu estructura al inicio: “There are clear benefits, but also some drawbacks.”",
+      "Evita “the environment is very important for the humanity”; se dice “for humanity” o “for people”, sin “the”."
+    ]
+  },
+  {
+    "id": "iv-09",
+    "title": "Music and Media",
+    "intro": "Welcome, and thank you for being part of our research on music and media. Let's begin with some questions about your own habits.",
+    "questions": [
+      "What kind of music do you listen to most, and when during the day do you usually listen to it?",
+      "Tell me about a song, a podcast, or a show that you have recommended to a friend recently. Why did you recommend it?",
+      "Streaming services suggest new content based on what we already like. Do you think these recommendations help us discover new things or limit our choices?",
+      "Some people think artificial intelligence will soon create most of the music we hear. How do you think this would affect artists and listeners?"
+    ],
+    "ideas_es": [
+      "En la pregunta sobre recomendaciones, nombra el contenido, explica en una frase de qué trata y da dos razones por las que se lo recomendaste a tu amigo.",
+      "Para hablar del futuro con inteligencia artificial usa condicionales: “If that happens, artists might…, but listeners could…”.",
+      "Ojo con “actually”: significa en realidad, no actualmente. Para decir actualmente usa “currently” o “nowadays”."
+    ]
+  },
+  {
+    "id": "iv-10",
+    "title": "Future Jobs",
+    "intro": "Thank you for taking part in our study about career plans. I'd like to know how students think about their future work.",
+    "questions": [
+      "What job would you like to have in ten years, and what first made you interested in it?",
+      "What skills are you developing right now that you think will help you in that career? Give a specific example.",
+      "Some students choose a career mainly for the salary, while others follow their personal interests. Which do you think leads to a more satisfying life?",
+      "Many jobs that exist today may disappear because of automation. Which kinds of jobs do you think will be safest in the future, and why?"
+    ],
+    "ideas_es": [
+      "En la primera pregunta conecta el trabajo con una experiencia personal: “I became interested in it when…”. Eso le da a tu respuesta un hilo claro y natural.",
+      "Para predecir qué trabajos seguirán existiendo usa “Jobs that require… are less likely to be automated because…”.",
+      "Evita “I want to work in a company of technology”; suena más natural “I want to work for a tech company” o “at a technology company”."
+    ]
+  }
+]

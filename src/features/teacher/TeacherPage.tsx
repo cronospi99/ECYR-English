@@ -29,6 +29,8 @@ import {
   Wrench,
   type LucideIcon,
   Wand2,
+  Zap,
+  ListChecks,
 } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
@@ -54,9 +56,11 @@ import { SharedPool } from './SharedPool';
 import { SpaceHeader } from './SpaceHeader';
 import { spaceTitle } from '@/lib/spaceName';
 import { AppIcon } from '@/components/icons';
+import { InsightsTab } from './InsightsTab';
+import { ExportGrades } from './ExportGrades';
 
 
-type Tab = 'class' | 'tasks' | 'work' | 'material' | 'practice';
+type Tab = 'class' | 'insights' | 'tasks' | 'work' | 'material' | 'practice';
 type Sort = 'name' | 'recent' | 'xp' | 'level';
 
 export default function TeacherPage() {
@@ -64,7 +68,7 @@ export default function TeacherPage() {
   const isAdmin = useAuth((s) => s.profile?.is_admin === true);
   const fullName = useAuth((s) => s.profile?.full_name);
   const [params, setParams] = useSearchParams();
-  const tab: Tab = (['tasks', 'work', 'material', 'practice'] as const).find((t) => t === params.get('tab')) ?? 'class';
+  const tab: Tab = (['insights', 'tasks', 'work', 'material', 'practice'] as const).find((t) => t === params.get('tab')) ?? 'class';
   // Remounts the task list after "Asignar tarea" in the header created one.
   const [tasksKey, setTasksKey] = useState(0);
 
@@ -127,6 +131,7 @@ export default function TeacherPage() {
           onChange={(t) => setParams(t === 'class' ? {} : { tab: t })}
           options={[
             { value: 'class', label: 'My class' },
+            { value: 'insights', label: 'Insights' },
             { value: 'tasks', label: 'Tasks' },
             { value: 'work', label: 'Work' },
             { value: 'material', label: 'Material' },
@@ -135,6 +140,7 @@ export default function TeacherPage() {
         />
       </div>
       {tab === 'class' && <ClassTab classCode={classCode} students={students} error={error} loading={loading} reload={reload} />}
+      {tab === 'insights' && <InsightsTab students={students} loading={loading} />}
       {tab === 'tasks' && <AssignmentsManager key={tasksKey} />}
       {tab === 'work' && <ClassWork students={students} limit={150} />}
       {tab === 'material' && <MaterialTab />}
@@ -254,6 +260,7 @@ function ClassTab({
               { value: 'level', label: 'Level' },
             ]}
           />
+          <ExportGrades students={students} />
           <Button variant="gray" size="sm" onClick={() => void reload()} disabled={loading} aria-label="Refresh">
             {loading ? <Spinner className="h-4 w-4" /> : <RefreshCw size={15} />}
           </Button>
@@ -335,11 +342,15 @@ function MaterialTab() {
   const groups: { title: string; items: Item[] }[] = [
     {
       title: 'Class planning',
-      items: [{ to: '/teacher/thread', title: 'Class thread', sub: 'A central story across units + a 5-minute opening and closing', icon: Wand2, color: 'var(--purple)' }],
+      items: [
+        { to: '/teacher/plans', title: 'Lesson plans', sub: 'A complete class for every unit, with times, ready to teach', icon: ListChecks, color: 'var(--green)' },
+        { to: '/teacher/thread', title: 'Class thread', sub: 'A central story across units + a 5-minute opening and closing', icon: Wand2, color: 'var(--purple)' },
+      ],
     },
     {
       title: 'In class, live',
       items: [
+        { to: '/teacher/live-quiz', title: 'Live Quiz', sub: 'The whole class plays at once on phones, ranking on the projector', icon: Zap, color: 'var(--orange)' },
         { to: '/teacher/screen', title: 'Class screen', sub: 'Timer, wheel, groups, traffic light, noise… for the projector', icon: MonitorPlay, color: 'var(--blue)' },
         { to: '/boards', title: 'Live board', sub: 'Jam, columns or story: your students write cards', icon: StickyNote, color: 'var(--yellow)' },
         { to: '/practice/draw', title: 'Whiteboard', sub: 'Drawing with brushes, fill, shapes and text', icon: Palette, color: 'var(--pink)' },

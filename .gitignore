@@ -10,3 +10,10 @@ Thumbs.db
 *.tsbuildinfo
 # IELTS simulator: private per-browser key file (see public/apps/ielts/config.example.js)
 public/apps/ielts/config.local.js
+
+# Pruebas de navegador
+playwright-report/
+test-results/
+
+# Registros locales del servidor de desarrollo
+dev*.log

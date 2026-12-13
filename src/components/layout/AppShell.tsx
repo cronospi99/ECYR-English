@@ -12,6 +12,7 @@ import { useSettings } from '@/store/settings';
 import { cn } from '@/lib/cn';
 import { useEffect, useState } from 'react';
 import { NotesDock } from '@/features/notes/NotesDock';
+import { RewardToast } from './RewardToast';
 import { prefetchMainScreens } from '@/lib/prefetch';
 
 function useDisplayName() {
@@ -103,7 +104,7 @@ function MobileTopBar() {
             <Link
               to="/teacher"
               aria-label={spaceTitle(fullName)}
-              className="text-ink-orange inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--orange)_14%,transparent)]"
+              className="text-ink-orange relative inline-flex h-8 w-8 items-center justify-center rounded-full after:absolute after:-inset-1.5 after:content-[''] bg-[color-mix(in_srgb,var(--orange)_14%,transparent)]"
             >
               <School size={16} />
             </Link>
@@ -112,7 +113,7 @@ function MobileTopBar() {
             <Link
               to="/tasks"
               aria-label="My tasks"
-              className="text-ink-red inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--red)_13%,transparent)]"
+              className="text-ink-red relative inline-flex h-8 w-8 items-center justify-center rounded-full after:absolute after:-inset-1.5 after:content-[''] bg-[color-mix(in_srgb,var(--red)_13%,transparent)]"
             >
               <ClipboardCheck size={16} />
             </Link>
@@ -131,7 +132,7 @@ function TabBar() {
   return (
     <nav
       aria-label="Tabs"
-      className="material-strong hairline-t pb-safe fixed inset-x-0 bottom-0 z-30 lg:hidden"
+      className="material-strong hairline-t pb-safe fixed inset-x-0 bottom-0 z-30 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:hidden"
     >
       <div className="mx-auto flex h-[52px] max-w-lg items-stretch">
         {NAV.filter((n) => n.tab).map((item) => {
@@ -162,7 +163,7 @@ function SandboxBanner() {
   const set = useSettings((s) => s.set);
   if (!on) return null;
   return (
-    <div role="status" className="sticky top-12 z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--orange)_16%,var(--bg))] px-4 py-2 text-[13px] font-medium lg:top-0">
+    <div role="status" className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--orange)_16%,var(--bg))] px-4 py-2 text-[13px] font-medium lg:top-0">
       <FlaskConical size={15} className="text-ink-orange shrink-0" />
       <span>Free practice mode: your progress is not saved.</span>
       <button type="button" className="text-ink-blue font-semibold" onClick={() => set({ practiceSandbox: false })}>
@@ -172,6 +173,9 @@ function SandboxBanner() {
   );
 }
 
+/** Screens with drawing boards, 3D or game canvases keep their own size when text is enlarged. */
+const KEEP_SIZE = /^\/(games|ielts|boards|practice\/draw|learn\/foundations\/|learn\/grammar\/(time-machine|time-family|tenses))/;
+const ZOOM = { normal: undefined, large: 1.12, xl: 1.25 } as const;
 /** Shown while the device has no connection: what was opened before keeps working. */
 function OfflineBanner() {
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -187,7 +191,7 @@ function OfflineBanner() {
   }, []);
   if (online) return null;
   return (
-    <div role="status" className="sticky top-12 z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--indigo)_14%,var(--bg))] px-4 py-2 text-center text-[13px] font-medium lg:top-0">
+    <div role="status" className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--indigo)_14%,var(--bg))] px-4 py-2 text-center text-[13px] font-medium lg:top-0">
       <WifiOff size={15} className="text-ink-indigo shrink-0" aria-hidden />
       <span>You&apos;re offline. Lessons and games you already opened still work; your progress syncs when you reconnect.</span>
     </div>
@@ -196,6 +200,8 @@ function OfflineBanner() {
 
 export function AppShell() {
   const { pathname } = useLocation();
+  const textSize = useSettings((s) => s.textSize);
+  const zoom = KEEP_SIZE.test(pathname) ? undefined : ZOOM[textSize];
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
@@ -206,14 +212,27 @@ export function AppShell() {
   }, []);
   return (
     <div className="min-h-dvh">
+      <a
+        href="#contenido"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('contenido')?.focus();
+        }}
+      >
+        Skip to content
+      </a>
       <Sidebar />
       {/* lg:pr-12: a gutter for the floating tool dock (NotesDock, right edge) so it never covers content. */}
-      <div className="lg:pl-[264px] lg:pr-12">
+      <div className="pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:pl-[264px] lg:pr-12">
         <MobileTopBar />
         <SandboxBanner />
         <OfflineBanner />
-        <Outlet />
+        <div id="contenido" tabIndex={-1} className="outline-none" style={zoom ? { zoom } : undefined}>
+          <Outlet />
+        </div>
       </div>
+      <RewardToast />
       <TabBar />
       <NotesDock />
     </div>

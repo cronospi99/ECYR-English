@@ -2963,5 +2963,388 @@
    "why_es": "Después de by the time, el verbo va en presente."
   },
   "tip_es": "By + fecha = 'para + fecha'. Para diciembre habré... = By December I’ll have..."
- }
+ },
+  "B1-2-2": {
+    "icon": "✌️",
+    "purpose_es": "Para decir si incluyes las dos opciones, una o ninguna (o todo un grupo).",
+    "idea_es": "Para dos: both (los dos), either (uno u otro), neither (ninguno); para tres o más: all (todos) y none (ninguno). Neither y none ya niegan, así que el verbo va en positivo.",
+    "formula": [
+      {
+        "role": "neg",
+        "label_es": "neither of = ninguno de",
+        "en": "Neither of"
+      },
+      {
+        "role": "noun",
+        "label_es": "my / the + plural",
+        "en": "my sisters"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo en positivo",
+        "en": "has given up"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "coffee"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Neither of my sisters has given up coffee.",
+      "es": "Ninguna de mis hermanas ha dejado el café."
+    },
+    "formula2": {
+      "title_es": "Uno u otro: either … or",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "You"
+        },
+        {
+          "role": "modal",
+          "label_es": "modal",
+          "en": "can"
+        },
+        {
+          "role": "connector",
+          "label_es": "either",
+          "en": "either"
+        },
+        {
+          "role": "verb",
+          "label_es": "opción A",
+          "en": "take up yoga"
+        },
+        {
+          "role": "connector",
+          "label_es": "or",
+          "en": "or"
+        },
+        {
+          "role": "verb",
+          "label_es": "opción B",
+          "en": "join a running club"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "You can either take up yoga or join a running club.",
+        "es": "Puedes empezar yoga o unirte a un club de running."
+      }
+    },
+    "compare": {
+      "es": "No vino ninguno de los dos.",
+      "en": "Neither of them came.",
+      "note_es": "En español hay doble negación (no… ninguno); en inglés neither ya niega, así que el verbo va en positivo."
+    },
+    "mistake": {
+      "wrong": "Both of them didn’t come to the party.",
+      "right": "Neither of them came to the party.",
+      "why_es": "Para decir que ninguno de los dos vino, usa neither + verbo positivo, no both + negativo."
+    },
+    "tip_es": "Dos = both / either / neither. Tres o más = all / none. Con un not antes, cambia neither por either: I don’t like either of them."
+  },
+  "B1-3-2": {
+    "icon": "💬",
+    "purpose_es": "Para contar lo que otra persona preguntó.",
+    "idea_es": "La pregunta se vuelve una frase normal: sujeto + verbo, sin do / did y sin signo de interrogación. Las de sí / no llevan if o whether, y el tiempo suele ir un paso atrás.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "She"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo de reporte",
+        "en": "asked"
+      },
+      {
+        "role": "object",
+        "label_es": "a quién",
+        "en": "me"
+      },
+      {
+        "role": "question",
+        "label_es": "palabra wh-",
+        "en": "where"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "verb",
+        "label_es": "un paso atrás",
+        "en": "lived"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "She asked me where I lived.",
+      "es": "Me preguntó dónde vivía."
+    },
+    "formula2": {
+      "title_es": "Pregunta de sí / no: if / whether",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "The receptionist"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo de reporte",
+          "en": "asked"
+        },
+        {
+          "role": "connector",
+          "label_es": "if / whether",
+          "en": "if"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "un paso atrás",
+          "en": "had"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a reservation"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The receptionist asked if I had a reservation.",
+        "es": "La recepcionista preguntó si yo tenía una reserva."
+      }
+    },
+    "compare": {
+      "es": "Me preguntó dónde vivía.",
+      "en": "She asked me where I lived.",
+      "note_es": "Como en español, el orden es el de una frase normal: dónde vivía = where I lived, sin did ni inversión."
+    },
+    "mistake": {
+      "wrong": "She asked me where did I live.",
+      "right": "She asked me where I lived.",
+      "why_es": "Una pregunta reportada no lleva orden de pregunta: quita did y pon sujeto + verbo."
+    },
+    "tip_es": "Una pregunta reportada ya no es pregunta: termina en punto y sin do / does / did."
+  },
+  "B1-5-2": {
+    "icon": "🔄",
+    "purpose_es": "Para decir que algo ya te parece normal o que te estás acostumbrando a algo nuevo.",
+    "idea_es": "Be used to = estar acostumbrado (ya es normal); get used to = acostumbrarse (el proceso). Aquí to es preposición: después va un sustantivo o un verbo con -ing.",
+    "formula": [
+      {
+        "role": "time",
+        "label_es": "contexto",
+        "en": "After two years in Toronto"
+      },
+      {
+        "role": "end",
+        "label_es": "coma",
+        "en": ","
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "Andrés"
+      },
+      {
+        "role": "be",
+        "label_es": "be",
+        "en": "is"
+      },
+      {
+        "role": "particle",
+        "label_es": "used to",
+        "en": "used to"
+      },
+      {
+        "role": "object",
+        "label_es": "sustantivo",
+        "en": "the snow"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "After two years in Toronto, Andrés is used to the snow.",
+      "es": "Después de dos años en Toronto, Andrés está acostumbrado a la nieve."
+    },
+    "formula2": {
+      "title_es": "El proceso: get used to + -ing",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto + be",
+          "en": "I’m"
+        },
+        {
+          "role": "verb",
+          "label_es": "get: el proceso",
+          "en": "getting"
+        },
+        {
+          "role": "particle",
+          "label_es": "used to",
+          "en": "used to"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo -ing",
+          "en": "living"
+        },
+        {
+          "role": "complement",
+          "label_es": "complemento",
+          "en": "alone"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I’m getting used to living alone.",
+        "es": "Me estoy acostumbrando a vivir solo."
+      }
+    },
+    "compare": {
+      "es": "Estoy acostumbrado a madrugar.",
+      "en": "I’m used to getting up early.",
+      "note_es": "Después de used to va -ing (getting), no el verbo base: to funciona como la “a” de “acostumbrado a”."
+    },
+    "mistake": {
+      "wrong": "I use to go to the gym every day.",
+      "right": "I usually go to the gym every day.",
+      "why_es": "“Suelo” en presente es usually. Used to + verbo base solo habla de hábitos del pasado."
+    },
+    "tip_es": "Si después puede ir un sustantivo (used to the cold), también puede ir -ing (used to getting up). Nunca el verbo base."
+  },
+  "B1-16-2": {
+    "icon": "🏆",
+    "purpose_es": "Para hablar de lo que puedes, pudiste o podrás hacer, y de logros que costaron.",
+    "idea_es": "Can / could expresan habilidad general. Para un logro concreto en el pasado usa managed to o was able to; be able to cubre lo que can no tiene: futuro, perfecto e infinitivo.",
+    "formula": [
+      {
+        "role": "time",
+        "label_es": "cuándo",
+        "en": "Last summer"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "aux",
+        "label_es": "managed to: lo logré",
+        "en": "managed to"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo base",
+        "en": "swim"
+      },
+      {
+        "role": "place",
+        "label_es": "lugar",
+        "en": "across the lake"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Last summer I managed to swim across the lake.",
+      "es": "El verano pasado logré cruzar el lago nadando."
+    },
+    "formula2": {
+      "title_es": "Futuro: will be able to",
+      "parts": [
+        {
+          "role": "time",
+          "label_es": "plazo",
+          "en": "By December"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "modal",
+          "label_es": "will be able to",
+          "en": "will be able to"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo base",
+          "en": "run"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a half marathon"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "By December I will be able to run a half marathon.",
+        "es": "Para diciembre podré correr una media maratón."
+      }
+    },
+    "timeline": {
+      "type": "past-point",
+      "label_es": "Un logro concreto en el pasado"
+    },
+    "compare": {
+      "es": "Ayer pude terminar el informe.",
+      "en": "Yesterday I managed to finish the report.",
+      "note_es": "“Pude” para un logro concreto no es could: usa managed to o was able to. Could es habilidad general."
+    },
+    "mistake": {
+      "wrong": "Next year I will can speak English better.",
+      "right": "Next year I will be able to speak English better.",
+      "why_es": "Can no tiene futuro ni va después de otro modal: usa will be able to."
+    },
+    "tip_es": "En negativo, couldn’t sí sirve para un intento concreto: I couldn’t open the door. En positivo, managed to."
+  }
 }

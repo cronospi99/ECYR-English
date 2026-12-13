@@ -1,0 +1,43 @@
+import { test } from '@playwright/test';
+import { guard, open, expectHealthy, expectNoSideScroll } from './helpers';
+
+/** Páginas principales: cargan sin errores y caben a lo ancho (celular y computador). */
+const ROUTES = [
+  '/',
+  '/learn',
+  '/learn/a1',
+  '/learn/a1/1',
+  '/learn/b2/1',
+  '/learn/grammar',
+  '/learn/grammar/animations',
+  '/learn/foundations',
+  '/exams/a1-cp1',
+  '/practice',
+  '/practice/verbs',
+  '/practice/reading',
+  '/practice/listening',
+  '/practice/vocabulary',
+  '/games',
+  '/games/where-is-it',
+  '/games/find-them',
+  '/border-hop',
+  '/play/fast-match',
+  '/play/taxi-rush',
+  '/play/would-you-rather',
+  '/plan',
+  '/progress',
+  '/tasks',
+  '/toefl',
+  '/toefl/academic-passage?set=ap-01',
+  '/toefl/build-sentence?set=set-1',
+  '/toefl/complete-words?set=cw-01',
+];
+
+for (const path of ROUTES) {
+  test(`abre ${path}`, async ({ page }) => {
+    const errors = await guard(page);
+    await open(page, path);
+    await expectHealthy(page, errors);
+    await expectNoSideScroll(page);
+  });
+}

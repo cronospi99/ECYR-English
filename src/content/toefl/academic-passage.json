@@ -1,0 +1,544 @@
+[
+  {
+    "id": "ap-01",
+    "title": "Corals and Their Partners",
+    "discipline": "marine biology",
+    "paragraphs": [
+      "Coral reefs are built by tiny animals called polyps, which produce hard skeletons of calcium carbonate. Many reef-building corals live in a close partnership with microscopic algae that inhabit their tissues. The algae carry out photosynthesis and pass a large share of the sugars they produce to the coral, while the coral offers shelter and supplies compounds, such as carbon dioxide and nitrogen waste, that the algae use. This exchange helps explain why such corals thrive in clear, shallow tropical waters that are poor in nutrients, where food would otherwise be scarce.",
+      "The partnership, however, is sensitive to stress. When water temperatures stay above their usual range for an extended period, the relationship breaks down and the coral expels the algae. Because the algae give corals much of their color, the animals turn pale or white, a process known as bleaching. A bleached coral is not necessarily dead; if conditions return to normal quickly, it can regain its algae and recover. If the stress continues, though, the coral may starve or become more vulnerable to disease.",
+      "Scientists are investigating why some reefs resist bleaching better than others. One line of research suggests that certain types of algae tolerate heat more successfully, so corals hosting them may survive warm episodes. Other researchers point to local factors, such as the mixing of cooler water from deeper areas. Understanding these differences could help managers decide which reefs to protect first, although most researchers agree that local measures cannot fully compensate for a warming ocean."
+    ],
+    "questions": [
+      {
+        "q": "The word 'expels' in paragraph 2 is closest in meaning to",
+        "options": [
+          "feeds on",
+          "takes in",
+          "forces out",
+          "watches over"
+        ],
+        "answer": 2,
+        "explain_es": "En “the coral expels the algae”, el coral saca o expulsa a las algas, y por eso pierde el color. “Takes in” significa lo contrario: absorber o recibir."
+      },
+      {
+        "q": "According to paragraph 1, what do the algae provide to the coral?",
+        "options": [
+          "A hard skeleton of calcium carbonate",
+          "Protection from predators and disease",
+          "Nitrogen gathered from the deeper water nearby",
+          "Sugars produced through photosynthesis"
+        ],
+        "answer": 3,
+        "explain_es": "Las algas “pass a large share of the sugars they produce to the coral”. El esqueleto de carbonato de calcio lo producen los propios pólipos, no las algas."
+      },
+      {
+        "q": "According to the passage, all of the following are true of bleached corals EXCEPT:",
+        "options": [
+          "They lose much of their natural color.",
+          "They may recover if the water cools quickly.",
+          "They can become more prone to disease.",
+          "They die as soon as they lose their algae."
+        ],
+        "answer": 3,
+        "explain_es": "El texto afirma que “A bleached coral is not necessarily dead”, así que no muere de inmediato. Las otras opciones sí aparecen: pierden color, pueden recuperarse y se vuelven “more vulnerable to disease”."
+      },
+      {
+        "q": "What can be inferred from paragraph 1 about reef-building corals in waters poor in nutrients?",
+        "options": [
+          "They would struggle to get enough food without their algae.",
+          "They grow faster than corals living in nutrient-rich water.",
+          "They rely mainly on catching small fish for their energy.",
+          "They prefer deep water where temperatures stay lower."
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo dice que en esas aguas “food would otherwise be scarce”, es decir, sin las algas el alimento sería escaso. No se compara su crecimiento con el de otros corales."
+      },
+      {
+        "q": "Why does the author mention 'the mixing of cooler water from deeper areas' in paragraph 3?",
+        "options": [
+          "To explain how the algae first enter the tissues of the coral",
+          "To show that bleaching happens mostly in deep, cold water",
+          "To give an example of a local factor that may protect a reef",
+          "To argue that managers should cool reefs by artificial means"
+        ],
+        "answer": 2,
+        "explain_es": "La frase aparece después de “Other researchers point to local factors, such as…”, así que es un ejemplo de factor local. El autor no propone enfriar los arrecifes artificialmente."
+      }
+    ]
+  },
+  {
+    "id": "ap-02",
+    "title": "Reading the Layers of the Past",
+    "discipline": "archaeology",
+    "paragraphs": [
+      "Archaeologists rarely find objects labeled with a date, so they must reconstruct the age of a site from indirect evidence. One of the oldest tools for doing so is stratigraphy, the study of the layers of soil and debris that build up over time. Under normal conditions, deeper layers were deposited earlier than those above them, a principle known as superposition. By recording carefully which layer each artifact came from, researchers can establish the order in which objects were left behind, even if they cannot say exactly how many years ago that happened.",
+      "Stratigraphy, however, produces only relative dates. To assign an approximate age in years, archaeologists often turn to radiocarbon dating. Living organisms absorb carbon, including a small amount of a radioactive form, throughout their lives. After death, they stop taking in carbon, and the radioactive form decays at a known, steady rate. By measuring how much remains in a piece of wood, bone, or seed, specialists can estimate how long ago the organism died. The method works only on materials that were once alive, and it becomes unreliable for very old samples, in which too little radioactive carbon remains to be measured accurately.",
+      "Neither technique is foolproof. Burrowing animals, floods, and later human activity can mix layers, placing a recent object beneath an older one. For this reason, archaeologists prefer to combine several independent lines of evidence. When the sequence of layers, the radiocarbon results, and the styles of objects such as pottery all point to the same conclusion, researchers can be far more confident in the age they propose."
+    ],
+    "questions": [
+      {
+        "q": "The word 'foolproof' in paragraph 3 is closest in meaning to",
+        "options": [
+          "easy to learn",
+          "free of errors",
+          "widely used",
+          "very costly"
+        ],
+        "answer": 1,
+        "explain_es": "“Neither technique is foolproof” introduce problemas que causan errores (capas mezcladas), así que significa “libre de fallas”. “Easy to learn” no encaja con los ejemplos de errores que siguen."
+      },
+      {
+        "q": "According to paragraph 2, why is radiocarbon dating unreliable for very old samples?",
+        "options": [
+          "Their carbon has been replaced by carbon from soil.",
+          "Old samples keep absorbing new carbon from the air.",
+          "Too little radioactive carbon is left to measure.",
+          "Very old materials were never part of living things."
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice que en esas muestras “too little radioactive carbon remains to be measured accurately”. La absorción de carbono se detiene con la muerte, así que la opción del aire es falsa."
+      },
+      {
+        "q": "All of the following are mentioned as processes that can disturb soil layers EXCEPT",
+        "options": [
+          "burrowing animals",
+          "floods",
+          "earthquakes",
+          "later human activity"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 3 menciona “Burrowing animals, floods, and later human activity”, pero nunca los terremotos."
+      },
+      {
+        "q": "What can be inferred about a stone tool found in a layer with no organic material?",
+        "options": [
+          "Radiocarbon dating could not be applied to the tool itself.",
+          "Its exact age in years could be read directly from its layer.",
+          "It must be older than every organic object at the site.",
+          "It was probably moved there by a burrowing animal."
+        ],
+        "answer": 0,
+        "explain_es": "La datación por radiocarbono “works only on materials that were once alive”, y una piedra nunca estuvo viva. La capa sola da solo fechas relativas, no una edad exacta en años."
+      },
+      {
+        "q": "What is the main purpose of paragraph 3?",
+        "options": [
+          "To describe how pottery styles changed over many centuries",
+          "To argue that stratigraphy is more useful than radiocarbon dating",
+          "To explain why archaeologists combine several dating methods",
+          "To show how floods created most archaeological sites"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo señala las fallas de ambas técnicas y concluye que los arqueólogos “prefer to combine several independent lines of evidence”. La cerámica solo se cita como una de esas evidencias, no como tema central."
+      }
+    ]
+  },
+  {
+    "id": "ap-03",
+    "title": "Zoning and the Mixed-Use City",
+    "discipline": "urban planning",
+    "paragraphs": [
+      "For much of the twentieth century, many cities organized land through strict zoning, a system that assigns each area a single main use. Homes were placed in residential districts, offices in commercial centers, and factories in industrial zones. The approach had sensible origins: separating housing from noisy, polluting industry protected the health of residents and made neighborhoods more pleasant to live in.",
+      "Over time, critics noticed drawbacks. When daily needs are spread across distant zones, residents often must drive to work, to school, and even to buy groceries. Streets in office districts can feel empty at night, while residential suburbs may lack activity during the day. Some planners argue that this separation increases traffic, encourages long commutes, and weakens the sense of community that grows when people regularly encounter their neighbors on foot.",
+      "In response, many cities have begun to encourage mixed-use development, in which apartments, shops, offices, and public spaces share the same blocks or even the same buildings. A typical example is a building with stores on the ground floor and housing above. Supporters claim that such areas allow people to walk or cycle for many errands and keep streets lively throughout the day, which may also make them feel safer.",
+      "Mixed-use planning is not a simple solution, however. Combining uses can create conflicts over noise, deliveries, and parking, and new developments in popular areas sometimes push up housing costs, making it harder for longtime residents to stay. Planners therefore try to balance the benefits of proximity with policies that keep neighborhoods affordable and livable."
+    ],
+    "questions": [
+      {
+        "q": "The word 'proximity' in paragraph 4 is closest in meaning to",
+        "options": [
+          "variety",
+          "nearness",
+          "safety",
+          "growth"
+        ],
+        "answer": 1,
+        "explain_es": "Los “benefits of proximity” son las ventajas de tener viviendas, tiendas y oficinas cerca, es decir, la cercanía. “Variety” describe la mezcla de usos, pero no es el significado de la palabra."
+      },
+      {
+        "q": "According to paragraph 1, why was strict zoning originally adopted?",
+        "options": [
+          "To reduce the overall cost of building new family homes",
+          "To encourage people to walk to their workplaces",
+          "To bring shops and offices closer to housing",
+          "To protect residents from the effects of industry"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice que separar las viviendas de la “noisy, polluting industry protected the health of residents”. Acercar tiendas y viviendas es la meta del uso mixto, no de la zonificación estricta."
+      },
+      {
+        "q": "All of the following are mentioned as criticisms of strict zoning EXCEPT:",
+        "options": [
+          "It increases dependence on private cars.",
+          "It makes public transportation too costly.",
+          "It leaves some areas empty at certain hours.",
+          "It may weaken ties among neighbors."
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 2 critica que hay que “drive to work”, que hay calles vacías y que se debilita “the sense of community”, pero no menciona el costo del transporte público."
+      },
+      {
+        "q": "What can be inferred about longtime residents of a neighborhood that becomes a popular mixed-use area?",
+        "options": [
+          "Some of them may have to move because of rising costs.",
+          "Most of them will open businesses on the ground floor.",
+          "They will probably be required to give up their cars.",
+          "They usually oppose any new shops in their streets."
+        ],
+        "answer": 0,
+        "explain_es": "El texto advierte que los nuevos proyectos “push up housing costs, making it harder for longtime residents to stay”. Nada indica que se les obligue a dejar el carro."
+      },
+      {
+        "q": "Why does the author mention 'a building with stores on the ground floor and housing above' in paragraph 3?",
+        "options": [
+          "To show why mixed-use buildings often have noise problems",
+          "To give a concrete illustration of mixed-use development",
+          "To contrast older zoning rules with industrial districts",
+          "To suggest that most families prefer to live above shops"
+        ],
+        "answer": 1,
+        "explain_es": "La frase empieza con “A typical example is…”, justo después de definir el desarrollo de uso mixto, así que sirve de ejemplo concreto. Los problemas de ruido se tratan después, en el párrafo 4."
+      }
+    ]
+  },
+  {
+    "id": "ap-04",
+    "title": "Chunking and the Limits of Memory",
+    "discipline": "cognitive science",
+    "paragraphs": [
+      "Psychologists distinguish between long-term memory, which can store vast amounts of information for years, and working memory, the system that holds and manipulates information for brief periods. Working memory is what allows a person to keep a phone number in mind while dialing it or to follow the steps of a spoken instruction. Its most striking feature is its limited capacity: most people can hold only a handful of separate items at once, and that information fades within seconds unless it is rehearsed.",
+      "Despite this limit, people often appear to remember far more. One explanation is a strategy known as chunking, in which separate pieces of information are grouped into larger, meaningful units. A string of twelve random letters is difficult to recall, but if the same letters form three familiar words, they become easy to hold, because each word now counts as a single chunk rather than several items.",
+      "Chunking depends heavily on prior knowledge. In a well-known line of research, expert chess players were briefly shown board positions from real games and later asked to reconstruct them. The experts performed far better than beginners, apparently because they recognized familiar patterns of pieces. When the pieces were placed randomly, however, the advantage of the experts largely disappeared.",
+      "These findings suggest that expertise does not necessarily expand working memory itself. Instead, experience builds a rich store of patterns in long-term memory, which allows experts to package new information more efficiently. For educators, this implies that building background knowledge may be as important as practicing general memory skills."
+    ],
+    "questions": [
+      {
+        "q": "The word 'striking' in paragraph 1 is closest in meaning to",
+        "options": [
+          "noticeable",
+          "harmful",
+          "recent",
+          "complex"
+        ],
+        "answer": 0,
+        "explain_es": "“Its most striking feature” es su característica más llamativa o notoria: la capacidad limitada. “Harmful” (dañino) no tiene relación con el contexto."
+      },
+      {
+        "q": "According to paragraph 2, why are three familiar words easier to recall than twelve random letters?",
+        "options": [
+          "Words are stored directly in long-term memory instead.",
+          "Single letters fade from working memory more quickly.",
+          "Familiar words contain fewer letters in total.",
+          "Each word is treated as a single unit of information."
+        ],
+        "answer": 3,
+        "explain_es": "El texto explica que “each word now counts as a single chunk rather than several items”. Las palabras tienen exactamente las mismas letras, así que no contienen menos."
+      },
+      {
+        "q": "All of the following are mentioned about working memory EXCEPT:",
+        "options": [
+          "It grows larger after years of expert practice.",
+          "It can hold only a few separate items at once.",
+          "It is used when someone follows spoken instructions.",
+          "Its contents fade unless they are rehearsed."
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 4 dice que la experiencia “does not necessarily expand working memory itself”, así que la primera opción contradice el texto. Las demás aparecen en el párrafo 1."
+      },
+      {
+        "q": "What can be inferred from paragraph 3 about the randomly placed chess pieces?",
+        "options": [
+          "They were shown to the players for a much longer time.",
+          "They were easier for beginners than real game positions.",
+          "They did not match patterns stored in the experts' memories.",
+          "They required the players to use a much larger number of pieces."
+        ],
+        "answer": 2,
+        "explain_es": "Los expertos rendían mejor porque “recognized familiar patterns”; con piezas al azar no había patrones conocidos y la ventaja “largely disappeared”. El texto no dice que los principiantes mejoraran."
+      },
+      {
+        "q": "What is the main purpose of paragraph 4?",
+        "options": [
+          "To introduce a new study that challenges earlier results",
+          "To state a conclusion drawn from the research described",
+          "To describe how chess experts train their memory skills",
+          "To compare working memory in children and in adults"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo empieza con “These findings suggest…”, es decir, saca una conclusión de la investigación anterior y su implicación para la educación. No presenta un estudio nuevo."
+      }
+    ]
+  },
+  {
+    "id": "ap-05",
+    "title": "The Hidden Structure of Glass",
+    "discipline": "materials science",
+    "paragraphs": [
+      "In everyday speech, the word glass refers to the transparent material in windows and bottles, but to materials scientists it describes a particular arrangement of atoms. In a crystal, such as table salt or quartz, atoms are arranged in a regular pattern that repeats in every direction. In a glass, the atoms lack this long-range order; their arrangement resembles that of a liquid, even though the material is rigid.",
+      "Ordinary window glass is made mainly from silica, the same compound found in most sand. When melted silica cools, its atoms need time to organize themselves into a crystal. If the cooling is fast enough, they become locked in a disordered arrangement before they can do so. Additives such as soda and lime are mixed in to lower the melting temperature, which makes the glass easier to shape, and to make the final product more durable.",
+      "Because glass has no orderly planes of atoms, it does not break along neat lines the way many crystals do. Instead, a crack can spread unpredictably, which is why a broken window produces sharp, irregular pieces. Engineers address this weakness through tempering: the glass is heated and its surfaces are then cooled rapidly, leaving the outer layers under compression. Tempered glass is much stronger, and when it does fail, it breaks into small, blunt fragments that are less likely to cause injury.",
+      "A popular claim holds that old church windows are thicker at the bottom because glass slowly flows over the centuries. Most scientists reject this idea, noting that such flow would be far too slow to be visible and that uneven thickness more likely resulted from the manufacturing methods of the time."
+    ],
+    "questions": [
+      {
+        "q": "The word 'rigid' in paragraph 1 is closest in meaning to",
+        "options": [
+          "clear",
+          "heavy",
+          "fragile",
+          "stiff"
+        ],
+        "answer": 3,
+        "explain_es": "La frase contrasta la estructura parecida a un líquido con un material “rigid”, es decir, duro y que no fluye. “Clear” describe la transparencia, no la rigidez."
+      },
+      {
+        "q": "According to paragraph 2, why are soda and lime added to silica?",
+        "options": [
+          "To give the glass a regular crystal structure",
+          "To lower its melting point and improve durability",
+          "To make the melted glass cool down more slowly",
+          "To increase the transparency of the final product"
+        ],
+        "answer": 1,
+        "explain_es": "Se añaden “to lower the melting temperature” y “to make the final product more durable”. No buscan una estructura cristalina; el vidrio precisamente carece de ella."
+      },
+      {
+        "q": "All of the following are mentioned about tempered glass EXCEPT:",
+        "options": [
+          "Its outer layers remain under compression.",
+          "It is much stronger than ordinary glass.",
+          "It is made by cooling the glass very slowly.",
+          "It breaks into small, blunt fragments."
+        ],
+        "answer": 2,
+        "explain_es": "El templado consiste en que las superficies “are then cooled rapidly”, así que enfriarlo lentamente contradice el texto. Las otras tres características aparecen en el párrafo 3."
+      },
+      {
+        "q": "What can be inferred about melted silica that is cooled very slowly?",
+        "options": [
+          "Its atoms may have time to form a crystal.",
+          "It will become stronger than tempered glass.",
+          "It will flow visibly over many centuries.",
+          "It can no longer be used to make bottles."
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice que los átomos “need time to organize themselves into a crystal” y que el enfriamiento rápido lo impide; por tanto, con un enfriamiento lento sí podrían cristalizarse. Nada indica que resulte más fuerte que el vidrio templado."
+      },
+      {
+        "q": "Why does the author mention old church windows in paragraph 4?",
+        "options": [
+          "To explain how tempering was first developed",
+          "To correct a widespread belief about glass",
+          "To support the view that glass is a liquid",
+          "To describe an old way of making bottles"
+        ],
+        "answer": 1,
+        "explain_es": "El autor presenta “A popular claim” y luego dice que “Most scientists reject this idea”: corrige una creencia común. No apoya la idea de que el vidrio sea un líquido; la rechaza."
+      }
+    ]
+  },
+  {
+    "id": "ap-06",
+    "title": "From Harpsichord to Piano",
+    "discipline": "music history",
+    "paragraphs": [
+      "The piano, now one of the most familiar instruments in the world, emerged in Italy around the beginning of the eighteenth century. Before it appeared, the most common keyboard instruments were the harpsichord and the clavichord. The harpsichord produced its sound by plucking strings, which made it bright and clear but gave players little control over volume: pressing a key harder did not make a note louder. The clavichord, which struck the strings with small metal blades, allowed some control over volume but was too quiet for large rooms.",
+      "The new instrument solved this problem with a mechanism in which small hammers covered in soft material struck the strings and then immediately fell back, allowing them to vibrate freely. Because the force of the hammer depended on how hard the key was pressed, performers could play both soft and loud passages. The original name of the instrument referred to this ability to play soft and loud, and the shortened form piano eventually became standard.",
+      "Over the following century, makers continually modified the instrument. They extended the range of keys, added pedals that sustained or softened the sound, and gradually replaced wooden frames with iron ones. The stronger frames could withstand greater string tension, producing a louder, richer tone suited to growing concert halls.",
+      "These technical changes influenced composers as well. Music written for the earliest pianos tends to be lighter in texture, while later works often exploit the powerful bass, long sustained notes, and dramatic contrasts that improved instruments made possible. In this sense, the history of the piano illustrates how instruments and musical styles develop together."
+    ],
+    "questions": [
+      {
+        "q": "The word 'withstand' in paragraph 3 is closest in meaning to",
+        "options": [
+          "reduce",
+          "produce",
+          "resist",
+          "measure"
+        ],
+        "answer": 2,
+        "explain_es": "Los marcos de hierro “could withstand greater string tension”, es decir, podían resistir más tensión sin romperse. “Reduce” no encaja, porque la tensión aumentó."
+      },
+      {
+        "q": "According to paragraph 1, what was a limitation of the harpsichord?",
+        "options": [
+          "Its sound was too quiet for use in large rooms.",
+          "Its strings had to be replaced very frequently.",
+          "It could play only a narrow range of notes.",
+          "Pressing a key harder did not make a note louder."
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice del clavecín: “pressing a key harder did not make a note louder”. Ser demasiado suave para salas grandes era el problema del clavicordio, no del clavecín."
+      },
+      {
+        "q": "All of the following are mentioned as changes made to the piano over time EXCEPT",
+        "options": [
+          "a wider range of keys",
+          "the use of plucked strings",
+          "pedals that changed the sound",
+          "iron frames replacing wood"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 3 menciona más teclas, pedales y marcos de hierro. Las cuerdas pulsadas pertenecían al clavecín, no a las mejoras del piano."
+      },
+      {
+        "q": "What can be inferred about the clavichord?",
+        "options": [
+          "It produced its sound by plucking its strings with small quills.",
+          "It was better suited to small spaces than to concert halls.",
+          "It was invented after the first pianos had appeared.",
+          "It gave players no control over volume of any kind."
+        ],
+        "answer": 1,
+        "explain_es": "Si era “too quiet for large rooms”, se deduce que funcionaba mejor en espacios pequeños. Sí permitía “some control over volume”, así que la última opción es falsa."
+      },
+      {
+        "q": "What is the function of paragraph 4 in the passage?",
+        "options": [
+          "It explains why early pianos weighed less than modern ones.",
+          "It describes the life of one composer who played the piano.",
+          "It argues that iron frames lowered the quality of the sound.",
+          "It connects changes in the instrument to changes in music."
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo dice que los cambios técnicos “influenced composers” y que instrumentos y estilos “develop together”. “Lighter in texture” se refiere a la música, no al peso de los pianos."
+      }
+    ]
+  },
+  {
+    "id": "ap-07",
+    "title": "Orbits and Ice Ages",
+    "discipline": "climatology",
+    "paragraphs": [
+      "Over the past few million years, the climate of Earth has alternated between long glacial periods, when ice sheets covered large parts of the Northern Hemisphere, and shorter, warmer interglacial periods like the present one. One influential explanation for this rhythm links it to slow, regular changes in the orbit of Earth and the tilt of its axis.",
+      "Three orbital factors are usually considered. First, the shape of the orbit shifts gradually between more circular and more elliptical. Second, the tilt of the axis varies slightly, changing how strongly the seasons differ. Third, the axis slowly wobbles, like a spinning top, which alters the time of year when Earth is closest to the Sun. None of these changes greatly alters the total amount of sunlight the planet receives over a year, but together they change how that sunlight is distributed between seasons and latitudes.",
+      "According to the theory, what matters most is the amount of summer sunlight at high northern latitudes. If summers there are cool, some of the previous winter's snow survives, and over thousands of years it can accumulate into ice sheets. Because ice reflects much of the sunlight that strikes it, expanding ice sheets cool the climate further, reinforcing the trend.",
+      "Evidence from ocean sediments and ice cores shows cycles that broadly match those predicted from orbital changes. Nevertheless, the orbital variations by themselves seem too small to explain the full size of the temperature swings. Most researchers therefore conclude that feedbacks, including changes in greenhouse gas concentrations and in the reflectivity of the surface, amplified the initial orbital push."
+    ],
+    "questions": [
+      {
+        "q": "The word 'amplified' in paragraph 4 is closest in meaning to",
+        "options": [
+          "strengthened",
+          "reversed",
+          "measured",
+          "delayed"
+        ],
+        "answer": 0,
+        "explain_es": "Como los cambios orbitales “seem too small”, las retroalimentaciones “amplified the initial orbital push”, es decir, lo hicieron más fuerte. “Reversed” implicaría un efecto contrario, que el texto no menciona."
+      },
+      {
+        "q": "According to paragraph 3, what matters most in starting the growth of ice sheets?",
+        "options": [
+          "Very cold winters in the regions near the equator",
+          "A sharp drop in total yearly sunlight",
+          "Cool summers at high northern latitudes",
+          "Heavy snowfall during long summers"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice que “what matters most is the amount of summer sunlight at high northern latitudes” y que los veranos frescos permiten que la nieve sobreviva. El total anual de luz casi no cambia, según el párrafo 2."
+      },
+      {
+        "q": "All of the following are described as orbital factors EXCEPT",
+        "options": [
+          "gradual changes in the shape of the orbit of Earth",
+          "small variations in the tilt of the axis",
+          "changes in the speed of the rotation of Earth",
+          "a slow wobble of the axis like a top"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 2 enumera la forma de la órbita, la inclinación del eje y el bamboleo del eje. La velocidad de rotación no se menciona."
+      },
+      {
+        "q": "What can be inferred from paragraph 4 about orbital changes?",
+        "options": [
+          "They have been shown to have no real effect on the climate at all.",
+          "They change greenhouse gas levels directly and quickly.",
+          "They appear only in ice cores and never in sediments.",
+          "They probably could not have caused ice ages on their own."
+        ],
+        "answer": 3,
+        "explain_es": "Las variaciones orbitales “by themselves seem too small”, así que necesitaron otros factores. Sí tienen efecto: los ciclos “broadly match” las predicciones."
+      },
+      {
+        "q": "Why does the author mention that ice 'reflects much of the sunlight that strikes it' in paragraph 3?",
+        "options": [
+          "To explain how a cooling trend can strengthen itself",
+          "To show why ice sheets melt so quickly in summer",
+          "To describe how scientists measure past temperatures",
+          "To argue that the tilt of the axis is unimportant"
+        ],
+        "answer": 0,
+        "explain_es": "Al reflejar la luz, el hielo enfría más el clima, “reinforcing the trend”: el enfriamiento se refuerza solo. El texto no habla de cómo se derrite el hielo."
+      }
+    ]
+  },
+  {
+    "id": "ap-08",
+    "title": "Why Nations Trade",
+    "discipline": "economics",
+    "paragraphs": [
+      "Why do countries trade with one another, even when one of them can produce almost everything more efficiently? A classic answer in economics is the principle of comparative advantage, first developed in the early nineteenth century. It holds that what matters is not whether a country is the best at producing a good, but how much it must give up to produce it.",
+      "The key idea is opportunity cost, the value of the next best alternative that is sacrificed when a choice is made. Imagine two neighbors, one of whom is faster at both baking bread and repairing bicycles. If the faster neighbor is far better at repairs but only slightly better at baking, each hour that person spends baking costs a great deal of lost repair work. The slower neighbor gives up much less by baking. If each specializes in the task with the lower opportunity cost and they trade, both can end up with more bread and more repaired bicycles than if each did everything alone.",
+      "The same reasoning applies to nations. By specializing according to comparative advantage and exchanging goods, countries can, in principle, increase total output and consumption. This insight helps explain why trade often benefits both sides, rather than allowing one partner to gain only at the expense of the other.",
+      "Economists also recognize the limits of the model. It assumes that workers and resources can move easily from one industry to another, which is often not the case. When a country shifts toward new specialties, workers in shrinking industries may lose their jobs and struggle to find new ones. For this reason, many economists argue that the overall gains from trade should be accompanied by policies that help those who bear its costs."
+    ],
+    "questions": [
+      {
+        "q": "The word 'sacrificed' in paragraph 2 is closest in meaning to",
+        "options": [
+          "given up",
+          "paid for",
+          "chosen",
+          "improved"
+        ],
+        "answer": 0,
+        "explain_es": "El costo de oportunidad es la mejor alternativa que se “sacrifices”, es decir, a la que se renuncia. No es lo que se elige (“chosen”), sino lo que se deja."
+      },
+      {
+        "q": "According to paragraph 1, what determines comparative advantage?",
+        "options": [
+          "Whether a country makes a good most efficiently",
+          "How many trading partners a country has",
+          "How much of a good a country consumes",
+          "How much a country gives up to make a good"
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice que lo importante “is not whether a country is the best at producing a good, but how much it must give up”. La eficiencia absoluta es justamente lo que el principio descarta."
+      },
+      {
+        "q": "According to the passage, all of the following are true of the comparative advantage model EXCEPT:",
+        "options": [
+          "It relies on the concept of opportunity cost.",
+          "It predicts that only the stronger partner gains.",
+          "It applies to individuals as well as nations.",
+          "It assumes resources move easily between jobs."
+        ],
+        "answer": 1,
+        "explain_es": "El texto afirma que el comercio “often benefits both sides, rather than allowing one partner to gain only”, así que la primera opción lo contradice. Las demás sí se mencionan: el costo de oportunidad, el ejemplo de los vecinos y el supuesto de movilidad."
+      },
+      {
+        "q": "What can be inferred about the slower neighbor in paragraph 2?",
+        "options": [
+          "That neighbor should stop baking and repair bicycles.",
+          "That neighbor is better at repairs than the other one.",
+          "That neighbor gains nothing from trading with the other.",
+          "That neighbor has a comparative advantage in baking."
+        ],
+        "answer": 3,
+        "explain_es": "El vecino más lento “gives up much less by baking”, así que tiene el menor costo de oportunidad en hornear, es decir, ventaja comparativa ahí. El texto dice que ambos ganan, no que este no gane nada."
+      },
+      {
+        "q": "Why does the author describe two neighbors in paragraph 2?",
+        "options": [
+          "To illustrate an abstract principle with a simple case",
+          "To show that individuals rarely benefit from trading goods",
+          "To argue that baking is worth more than bike repairs",
+          "To describe how the theory was first discovered"
+        ],
+        "answer": 0,
+        "explain_es": "El autor dice “Imagine two neighbors” para explicar el costo de oportunidad con un caso sencillo y luego afirma que “The same reasoning applies to nations”. No compara el valor del pan con el de las reparaciones."
+      }
+    ]
+  }
+]

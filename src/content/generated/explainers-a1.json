@@ -921,5 +921,351 @@
     "compare": {"es": "Quiero viajar.", "en": "I want to travel.", "note_es": "En español el segundo verbo va solo; en inglés lleva to delante: want to travel."},
     "mistake": {"wrong": "I hope travelling abroad.", "right": "I hope to travel abroad.", "why_es": "Hope, want, plan y would like van con to + verbo, no con -ing."},
     "tip_es": "Del más seguro al menos: going to, plan to, want to, hope to, would like to."
+  },
+  "A1-2-2": {
+    "icon": "🕖",
+    "purpose_es": "Para decir cuándo pasa algo: la hora, el día o el mes.",
+    "idea_es": "At va con la hora, on con el día o la fecha, e in con meses, años y partes del día. Con this, next, last o every no va preposición.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "verb",
+        "label_es": "acción",
+        "en": "have breakfast"
+      },
+      {
+        "role": "time",
+        "label_es": "at + hora",
+        "en": "at 6:30"
+      },
+      {
+        "role": "time",
+        "label_es": "in + parte del día",
+        "en": "in the morning"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "I have breakfast at 6:30 in the morning.",
+      "es": "Desayuno a las 6:30 de la mañana."
+    },
+    "formula2": {
+      "title_es": "Sin preposición: next, last, this, every",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "have"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a test"
+        },
+        {
+          "role": "time",
+          "label_es": "sin preposición",
+          "en": "next Friday"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I have a test next Friday.",
+        "es": "Tengo un examen el próximo viernes."
+      }
+    },
+    "timeline": {
+      "type": "habit",
+      "label_es": "Tu rutina: a qué hora, qué día"
+    },
+    "compare": {
+      "es": "Tengo clase el lunes a las siete.",
+      "en": "I have a class on Monday at seven.",
+      "note_es": "En español dices “el lunes” y “a las siete”; en inglés el día va con on (sin the) y la hora con at."
+    },
+    "mistake": {
+      "wrong": "My class starts in seven o’clock.",
+      "right": "My class starts at seven o’clock.",
+      "why_es": "La hora exacta siempre va con at, no con in."
+    },
+    "tip_es": "Piensa en una diana: at es el punto (la hora), on es el día e in es lo más largo (mes, año, parte del día)."
+  },
+  "A1-3-2": {
+    "icon": "🛍️",
+    "purpose_es": "Para decir si hablas de una cosa cualquiera, de una cosa conocida o de cosas en general.",
+    "idea_es": "A / an presenta algo por primera vez (an antes de sonido vocal). The señala algo que ya sabemos cuál es, y para cosas en general no va artículo.",
+    "formula": [
+      {
+        "role": "be",
+        "label_es": "hay",
+        "en": "There’s"
+      },
+      {
+        "role": "particle",
+        "label_es": "a / an: primera vez",
+        "en": "a"
+      },
+      {
+        "role": "noun",
+        "label_es": "cosa",
+        "en": "new shop"
+      },
+      {
+        "role": "place",
+        "label_es": "lugar",
+        "en": "near my house"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "There’s a new shop near my house.",
+      "es": "Hay una tienda nueva cerca de mi casa."
+    },
+    "formula2": {
+      "title_es": "Segunda vez: the",
+      "parts": [
+        {
+          "role": "particle",
+          "label_es": "the: ya sabemos cuál",
+          "en": "The"
+        },
+        {
+          "role": "noun",
+          "label_es": "cosa",
+          "en": "shop"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "sells"
+        },
+        {
+          "role": "object",
+          "label_es": "en general: sin artículo",
+          "en": "cheap clothes"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The shop sells cheap clothes.",
+        "es": "La tienda vende ropa barata."
+      }
+    },
+    "compare": {
+      "es": "El café es caro en Colombia.",
+      "en": "Coffee is expensive in Colombia.",
+      "note_es": "En español “el café” puede ser el café en general; en inglés, para hablar en general, no va artículo."
+    },
+    "mistake": {
+      "wrong": "My mother is teacher.",
+      "right": "My mother is a teacher.",
+      "why_es": "Con una profesión en singular siempre va a / an, aunque en español digas “es profesora”."
+    },
+    "tip_es": "An va con sonido vocal, no con letra: an hour, pero a university."
+  },
+  "A1-6-2": {
+    "icon": "🏊",
+    "purpose_es": "Para decir lo que sabes o puedes hacer, y lo que no.",
+    "idea_es": "Can es igual para todas las personas y va seguido del verbo base, sin to. Para negar usa can’t.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My sister"
+      },
+      {
+        "role": "modal",
+        "label_es": "can",
+        "en": "can"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo base",
+        "en": "speak"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "English"
+      },
+      {
+        "role": "complement",
+        "label_es": "qué tan bien",
+        "en": "very well"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "My sister can speak English very well.",
+      "es": "Mi hermana sabe hablar inglés muy bien."
+    },
+    "formula2": {
+      "title_es": "Pregunta: can va primero",
+      "parts": [
+        {
+          "role": "modal",
+          "label_es": "can",
+          "en": "Can"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "you"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo base",
+          "en": "ride"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a bike"
+        },
+        {
+          "role": "end",
+          "label_es": "interrogación",
+          "en": "?"
+        }
+      ],
+      "example": {
+        "en": "Can you ride a bike?",
+        "es": "¿Sabes montar en bicicleta?"
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": "Habilidad general, no un momento"
+    },
+    "compare": {
+      "es": "Sé nadar.",
+      "en": "I can swim.",
+      "note_es": "En español usas “saber” para habilidades; en inglés se usa can, no know."
+    },
+    "mistake": {
+      "wrong": "I can to play the guitar.",
+      "right": "I can play the guitar.",
+      "why_es": "Después de can va el verbo base, nunca to."
+    },
+    "tip_es": "Can nunca cambia: I can, she can, they can. Sin -s, sin to y sin do."
+  },
+  "A1-13-2": {
+    "icon": "🎧",
+    "purpose_es": "Para hablar de lo que te gusta, te encanta o odias hacer.",
+    "idea_es": "Después de like, love, enjoy, don’t mind y hate, el verbo va con -ing. Would like es distinto: significa “quiero” y va con to.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My dad"
+      },
+      {
+        "role": "verb",
+        "label_es": "like / love / enjoy",
+        "en": "enjoys"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo + -ing",
+        "en": "watching"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "football"
+      },
+      {
+        "role": "place",
+        "label_es": "dónde",
+        "en": "on TV"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "My dad enjoys watching football on TV.",
+      "es": "A mi papá le gusta ver fútbol en la televisión."
+    },
+    "formula2": {
+      "title_es": "Lo que odias: hate + -ing",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "hate",
+          "en": "hate"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo + -ing",
+          "en": "getting up"
+        },
+        {
+          "role": "time",
+          "label_es": "cuándo",
+          "en": "early"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I hate getting up early.",
+        "es": "Odio levantarme temprano."
+      }
+    },
+    "timeline": {
+      "type": "habit",
+      "label_es": "En general, no solo hoy"
+    },
+    "compare": {
+      "es": "Me gusta nadar.",
+      "en": "I like swimming.",
+      "note_es": "En español el segundo verbo va en infinitivo; en inglés, después de like, va con -ing."
+    },
+    "mistake": {
+      "wrong": "She enjoys to cook.",
+      "right": "She enjoys cooking.",
+      "why_es": "Enjoy siempre va con -ing, nunca con to."
+    },
+    "tip_es": "Gusto general = -ing (I like dancing). Deseo ahora = would like to (I’d like to dance)."
   }
 }

@@ -1,0 +1,449 @@
+[
+  {
+    "id": "bs-01",
+    "prompt": "I'm going to return these books this evening.",
+    "start": "Do you",
+    "answer": [
+      "happen to",
+      "know",
+      "what time",
+      "the main library",
+      "closes"
+    ],
+    "end": "?",
+    "extra": "does",
+    "explain_es": "En una pregunta indirecta (después de \"Do you happen to know...\") el orden es sujeto + verbo, como en una afirmación: \"what time the main library closes\". Por eso sobra \"does\": no se usa auxiliar dentro de la pregunta incrustada."
+  },
+  {
+    "id": "bs-02",
+    "prompt": "Did you finish the lab report?",
+    "start": "Not yet, but",
+    "answer": [
+      "it",
+      "doesn't have",
+      "to be",
+      "turned in until",
+      "next Friday"
+    ],
+    "end": ".",
+    "explain_es": "\"Have to\" va seguido de un infinitivo pasivo (\"to be turned in\"), y \"not... until\" indica que algo no ocurre antes de ese momento: \"it doesn't have to be turned in until next Friday\"."
+  },
+  {
+    "id": "bs-03",
+    "prompt": "Why are you taking the bus today?",
+    "start": "My bike",
+    "answer": [
+      "is being",
+      "repaired at",
+      "the shop",
+      "that just",
+      "opened"
+    ],
+    "end": ".",
+    "extra": "who",
+    "explain_es": "La pasiva continua es \"is being + participio\" (\"is being repaired\"), y la cláusula relativa sobre un lugar o cosa empieza con \"that\" o \"which\". Por eso sobra \"who\", que solo se usa para personas."
+  },
+  {
+    "id": "bs-04",
+    "prompt": "How was the field trip to the museum?",
+    "start": "It was",
+    "answer": [
+      "much",
+      "more interesting",
+      "than",
+      "I had",
+      "expected"
+    ],
+    "end": ".",
+    "extra": "most",
+    "explain_es": "\"Much\" refuerza un comparativo y va antes de él: \"much more interesting than...\". El pasado perfecto (\"I had expected\") muestra que la expectativa fue anterior a la visita. Sobra \"most\", que es superlativo y no combina con \"than\"."
+  },
+  {
+    "id": "bs-05",
+    "prompt": "Will Professor Díaz teach chemistry again next year?",
+    "start": "She told us",
+    "answer": [
+      "that",
+      "she was",
+      "planning",
+      "to retire after",
+      "this semester"
+    ],
+    "end": ".",
+    "explain_es": "En el estilo indirecto el verbo suele retroceder un tiempo: \"I am planning\" pasa a \"she was planning\". Después de \"told us\" viene \"that\" + sujeto + verbo."
+  },
+  {
+    "id": "bs-06",
+    "prompt": "Why didn't Carla come to the study group?",
+    "start": "She",
+    "answer": [
+      "must",
+      "have",
+      "forgotten",
+      "that we",
+      "changed",
+      "the meeting time"
+    ],
+    "end": ".",
+    "extra": "to",
+    "explain_es": "Para deducir algo sobre el pasado se usa modal + \"have\" + participio: \"must have forgotten\". Sobra \"to\": después de un modal como \"must\" nunca va \"to\" (error común: \"must to have\")."
+  },
+  {
+    "id": "bs-07",
+    "prompt": "Do you still play the guitar?",
+    "start": "Yes, but I",
+    "answer": [
+      "don't",
+      "play",
+      "as often",
+      "as",
+      "I used to"
+    ],
+    "end": ".",
+    "explain_es": "La comparación de igualdad negativa es \"not + verbo + as often as\", y \"used to\" al final se refiere a un hábito pasado que ya no existe; no hace falta repetir el verbo \"play\"."
+  },
+  {
+    "id": "bs-08",
+    "prompt": "Are you going to the concert on Saturday?",
+    "start": "No, I wish",
+    "answer": [
+      "I",
+      "had",
+      "bought",
+      "tickets before",
+      "they",
+      "sold out"
+    ],
+    "end": ".",
+    "extra": "would",
+    "explain_es": "Para lamentar algo del pasado se usa \"wish\" + pasado perfecto: \"I wish I had bought\". Sobra \"would\": \"I wish I would have bought\" es incorrecto en inglés estándar."
+  },
+  {
+    "id": "bs-09",
+    "prompt": "The printer on the second floor isn't working again.",
+    "start": "Do you",
+    "answer": [
+      "have any idea",
+      "who",
+      "is",
+      "supposed",
+      "to fix it"
+    ],
+    "end": "?",
+    "explain_es": "Aquí \"who\" es el sujeto de la pregunta incrustada, así que va directamente seguido del verbo: \"who is supposed to fix it\". \"Be supposed to\" expresa una obligación o expectativa."
+  },
+  {
+    "id": "bs-10",
+    "prompt": "Who is that woman talking to the dean?",
+    "start": "She's the architect",
+    "answer": [
+      "whose",
+      "design",
+      "was chosen",
+      "for",
+      "the new",
+      "science building"
+    ],
+    "end": ".",
+    "extra": "who's",
+    "explain_es": "\"Whose\" (cuyo/cuya) va seguido directamente del sustantivo que posee: \"whose design was chosen\". Sobra \"who's\", que significa \"who is\" y suena igual pero no indica posesión."
+  },
+  {
+    "id": "bs-11",
+    "prompt": "Has the new schedule been posted?",
+    "start": "Not yet. It",
+    "answer": [
+      "won't",
+      "be",
+      "published",
+      "until",
+      "the committee",
+      "approves it"
+    ],
+    "end": ".",
+    "explain_es": "La pasiva con modal o futuro es \"won't be + participio\" (\"won't be published\"). Después de \"until\" se usa presente simple aunque se hable del futuro: \"until the committee approves it\"."
+  },
+  {
+    "id": "bs-12",
+    "prompt": "What should I do with these old handouts?",
+    "start": "You",
+    "answer": [
+      "can",
+      "throw",
+      "them",
+      "away",
+      "once",
+      "the exam",
+      "is over"
+    ],
+    "end": ".",
+    "explain_es": "Con un phrasal verb separable, si el objeto es un pronombre debe ir entre el verbo y la partícula: \"throw them away\", nunca \"throw away them\"."
+  },
+  {
+    "id": "bs-13",
+    "prompt": "Did you enjoy the guest lecture?",
+    "start": "Yes, it was",
+    "answer": [
+      "so",
+      "engaging",
+      "that",
+      "nobody",
+      "wanted it",
+      "to end"
+    ],
+    "end": ".",
+    "extra": "such",
+    "explain_es": "La estructura es \"so + adjetivo + that + resultado\". Sobra \"such\", que se usa con un sustantivo (\"such an engaging talk that...\") y no directamente con un adjetivo solo."
+  },
+  {
+    "id": "bs-14",
+    "prompt": "Can I bring my laptop into the exam room?",
+    "start": "No, all",
+    "answer": [
+      "electronic devices",
+      "must",
+      "be",
+      "left",
+      "outside",
+      "the room"
+    ],
+    "end": ".",
+    "explain_es": "La pasiva con modal sigue el orden modal + \"be\" + participio: \"must be left\". El lugar va al final: \"outside the room\"."
+  },
+  {
+    "id": "bs-15",
+    "prompt": "The workshop might be canceled because of the storm.",
+    "start": "Could you",
+    "answer": [
+      "let me",
+      "know",
+      "whether",
+      "it",
+      "will still",
+      "take place"
+    ],
+    "end": "?",
+    "explain_es": "Después de \"let me know\" una pregunta de sí/no se incrusta con \"whether\" (o \"if\") y orden de afirmación: \"whether it will still take place\". El adverbio \"still\" va después del auxiliar \"will\"."
+  },
+  {
+    "id": "bs-16",
+    "prompt": "You look nervous. Is everything okay?",
+    "start": "It's the first",
+    "answer": [
+      "time",
+      "I",
+      "have",
+      "ever",
+      "given",
+      "a presentation",
+      "in English"
+    ],
+    "end": ".",
+    "extra": "gave",
+    "explain_es": "Después de \"It's the first time\" se usa presente perfecto: \"I have ever given\", con \"ever\" entre \"have\" y el participio. Sobra \"gave\", porque con \"have\" se necesita el participio \"given\"."
+  },
+  {
+    "id": "bs-17",
+    "prompt": "Was the second exam difficult?",
+    "start": "It wasn't",
+    "answer": [
+      "nearly",
+      "as hard",
+      "as",
+      "the first",
+      "one"
+    ],
+    "end": ".",
+    "explain_es": "\"Not nearly as... as\" significa \"ni de cerca tan... como\". \"Nearly\" va antes del primer \"as\", y \"one\" reemplaza al sustantivo \"exam\" para no repetirlo."
+  },
+  {
+    "id": "bs-18",
+    "prompt": "What did the advisor say about your schedule?",
+    "start": "She explained",
+    "answer": [
+      "which courses",
+      "I",
+      "still",
+      "need",
+      "to take"
+    ],
+    "end": ".",
+    "explain_es": "Después de \"explained\" la cláusula con \"which courses\" mantiene el orden sujeto + verbo (\"which courses I still need to take\"), sin inversión. El adverbio \"still\" va antes del verbo principal \"need\"."
+  },
+  {
+    "id": "bs-19",
+    "prompt": "Isn't it hard to wake up so early for your new job?",
+    "start": "Not anymore. I've",
+    "answer": [
+      "gotten",
+      "used",
+      "to",
+      "getting up",
+      "at five"
+    ],
+    "end": ".",
+    "explain_es": "En \"get used to\" la palabra \"to\" es una preposición, así que va seguida de un verbo en -ing: \"used to getting up\", no \"used to get up\"."
+  },
+  {
+    "id": "bs-20",
+    "prompt": "What did the librarian ask you?",
+    "start": "She asked me",
+    "answer": [
+      "when",
+      "I",
+      "was planning",
+      "to return",
+      "the books"
+    ],
+    "end": ".",
+    "explain_es": "En una pregunta reportada no hay inversión: se dice \"when I was planning\", no \"when was I planning\". El verbo retrocede al pasado por el estilo indirecto."
+  },
+  {
+    "id": "bs-21",
+    "prompt": "I missed the bus again this morning.",
+    "start": "You",
+    "answer": [
+      "should",
+      "have",
+      "left",
+      "your house",
+      "a few minutes",
+      "earlier"
+    ],
+    "end": ".",
+    "explain_es": "Para criticar o aconsejar sobre algo pasado se usa \"should have\" + participio: \"should have left\". El objeto (\"your house\") va antes de la expresión de tiempo."
+  },
+  {
+    "id": "bs-22",
+    "prompt": "Why didn't you finish reading the article?",
+    "start": "It was",
+    "answer": [
+      "far",
+      "too",
+      "technical",
+      "for me",
+      "to understand"
+    ],
+    "end": ".",
+    "explain_es": "La estructura es \"too + adjetivo + for + persona + to + verbo\" (demasiado... para que yo...), y \"far\" refuerza a \"too\" yendo antes de él: \"far too technical for me to understand\"."
+  },
+  {
+    "id": "bs-23",
+    "prompt": "Which room is the debate in?",
+    "start": "It's in",
+    "answer": [
+      "the auditorium",
+      "where",
+      "we",
+      "had",
+      "our first",
+      "orientation session"
+    ],
+    "end": ".",
+    "explain_es": "\"Where\" introduce una cláusula relativa sobre un lugar y va justo después del sustantivo que describe: \"the auditorium where we had...\"."
+  },
+  {
+    "id": "bs-24",
+    "prompt": "Should we meet at the café or in the library?",
+    "start": "I'd",
+    "answer": [
+      "prefer",
+      "to meet in",
+      "the library",
+      "because",
+      "it's",
+      "much quieter"
+    ],
+    "end": ".",
+    "explain_es": "\"Would prefer\" va seguido de infinitivo con \"to\" (\"I'd prefer to meet\"), y la razón se añade al final con \"because\" + sujeto + verbo."
+  },
+  {
+    "id": "bs-25",
+    "prompt": "Who painted the mural in the cafeteria?",
+    "start": "It",
+    "answer": [
+      "was",
+      "painted",
+      "by",
+      "two students",
+      "who",
+      "graduated last spring"
+    ],
+    "end": ".",
+    "explain_es": "En la pasiva el agente se introduce con \"by\" (\"was painted by two students\"), y \"who\" inicia una cláusula relativa sobre esas personas."
+  },
+  {
+    "id": "bs-26",
+    "prompt": "The registration deadline is tomorrow.",
+    "start": "Then I",
+    "answer": [
+      "had better",
+      "not",
+      "forget",
+      "to sign up",
+      "for my",
+      "biology class"
+    ],
+    "end": ".",
+    "explain_es": "En la forma negativa de \"had better\", \"not\" va después de \"better\": \"had better not forget\". \"Forget\" va seguido de infinitivo para algo que todavía hay que hacer."
+  },
+  {
+    "id": "bs-27",
+    "prompt": "I'm thinking about applying for the exchange program.",
+    "start": "Do you know",
+    "answer": [
+      "how long",
+      "it",
+      "takes",
+      "the office",
+      "to process",
+      "an application"
+    ],
+    "end": "?",
+    "explain_es": "En la pregunta indirecta \"how long it takes\" el sujeto (\"it\") va antes del verbo y no se usa \"does\". La estructura \"it takes + alguien + to + verbo\" indica cuánto tiempo necesita alguien para hacer algo."
+  },
+  {
+    "id": "bs-28",
+    "prompt": "I didn't know you knew Mr. Ortiz.",
+    "start": "He",
+    "answer": [
+      "used to",
+      "be",
+      "my neighbor",
+      "before",
+      "he",
+      "moved away"
+    ],
+    "end": ".",
+    "explain_es": "\"Used to\" + verbo base describe una situación pasada que ya no es verdad: \"He used to be my neighbor\". La cláusula de tiempo con \"before\" va al final."
+  },
+  {
+    "id": "bs-29",
+    "prompt": "Is the coffee machine still broken?",
+    "start": "Yes, it",
+    "answer": [
+      "has",
+      "been",
+      "out of order",
+      "for",
+      "almost a week"
+    ],
+    "end": ".",
+    "explain_es": "El presente perfecto con \"for\" expresa una situación que empezó en el pasado y continúa: \"has been out of order for almost a week\". \"Almost\" va antes de la cantidad que modifica."
+  },
+  {
+    "id": "bs-30",
+    "prompt": "I can't hear the speaker very well from here.",
+    "start": "Would you",
+    "answer": [
+      "mind",
+      "if",
+      "we",
+      "moved",
+      "closer to",
+      "the front"
+    ],
+    "end": "?",
+    "explain_es": "\"Would you mind if...\" se sigue normalmente de un verbo en pasado (\"if we moved\") para hacer una petición cortés sobre el presente."
+  }
+]
