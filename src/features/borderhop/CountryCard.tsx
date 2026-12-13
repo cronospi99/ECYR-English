@@ -109,7 +109,7 @@ export function CountryCard({ code, name, mark, student, fact, challenge, won, o
                     const wrong = picked === o && o !== challenge.answer;
                     return (
                       <button key={o} type="button" disabled={picked !== null} onClick={() => choose(o)} data-testid="bh-opt"
-                        className={cn('bx-opt', o.length >= 12 && 'long', right && 'right', wrong && 'wrong', picked !== null && !right && !wrong && 'dim')}>{o}</button>
+                        className={cn('bx-opt', o.length >= 12 && 'long', right && 'right', wrong && 'wrong', picked !== null && !right && !wrong && 'faded')}>{o}</button>
                     );
                   })}
                 </div>
