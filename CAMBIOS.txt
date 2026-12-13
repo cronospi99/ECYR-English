@@ -28,6 +28,18 @@ imagen; solo se reacomodó cómo se ven.
 
 
 ======================================================================
+DICIEMBRE 2026 — ESTADÍSTICAS: SECCIÓN DE JUEGOS
+======================================================================
+
+Sin pasos en Supabase.
+
+  • En /admin/stats (solo la cuenta dueña) hay una sección "Juegos": los
+    más jugados (usuarios y minutos) y la lista de juegos que nadie abrió
+    en el periodo elegido (7, 30 o 90 días). Usa los mismos datos de uso
+    que ya existían.
+
+
+======================================================================
 DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 3): PRUEBAS, CELULAR Y PROYECTOR
 ======================================================================
 
