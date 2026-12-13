@@ -60,5 +60,9 @@ export async function placementBlock(level: CefrLevel, n = BLOCK, rand: () => nu
       out.push(q);
     }
   }
-  return out;
+  // Many unit tests list the right answer first: shuffle so position gives nothing away.
+  return out.map((q) => {
+    const order = q.options.map((_, i) => i).sort(() => rand() - 0.5);
+    return { ...q, options: order.map((i) => q.options[i]!), answer: order.indexOf(q.answer) };
+  });
 }

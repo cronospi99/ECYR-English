@@ -8,6 +8,31 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ESTUDIANTES: PRONUNCIACIÓN, ESCUCHA Y TEST DE UBICACIÓN
+======================================================================
+
+Sin pasos en Supabase ni servicios nuevos: el reconocimiento de voz es el
+del navegador (gratis) y el progreso viaja en learner_state.
+
+  • Pronunciation (/practice/pronunciation): el estudiante lee en voz alta
+    palabras o frases de las unidades de su nivel y recibe un puntaje de
+    0 a 100, con cada palabra marcada (clara, casi, no se oyó) por color y
+    por estilo de subrayado. Puede escucharla normal o lenta y repetir. Las
+    que salen mal quedan en su repaso. Funciona en Chrome, Edge y Safari.
+  • Quick listening (/practice/quick-listening): 8 audios cortos por ronda
+    (frases de las unidades): "¿qué palabra oíste?" y dictado de palabras.
+    Se puede repetir el audio y escucharlo lento; los errores van al repaso.
+  • Test de ubicación (/placement): adaptativo, empieza en A2 con 5
+    preguntas por nivel y sube mientras le vaya bien (80 %). Sugiere un
+    nivel MCER y lleva a ese nivel. Opción "Soy principiante total". Las
+    preguntas salen de los tests de las unidades (sin cambiarlas) con las
+    opciones barajadas. En el inicio aparece una tarjeta "Find your level"
+    para estudiantes nuevos, que se puede cerrar.
+  • Practice: la franja "Today" ahora muestra también Pronunciation y
+    Quick listening.
+
+
+======================================================================
 DICIEMBRE 2026 — ESTUDIANTES: REPASO, LOGROS Y CERTIFICADOS
 ======================================================================
 
