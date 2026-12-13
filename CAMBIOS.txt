@@ -31,6 +31,27 @@ Sin pasos en Supabase. No se tocó el modo sin conexión (service worker).
 
 
 ======================================================================
+DICIEMBRE 2026 — COPIAS DE RESPALDO AUTOMÁTICAS
+======================================================================
+
+Sin pasos en Supabase. Para encenderlas hay que crear dos secretos en
+GitHub (gratis); los pasos están en docs/respaldos.md.
+
+  • Nuevo flujo .github/workflows/db-backup.yml: cada día a las 3:00 a. m.
+    (hora de Bogotá) copia la base de datos completa (roles, estructura y
+    datos), la cifra con una contraseña propia y la guarda 30 días como
+    archivo del flujo en GitHub. También se puede lanzar a mano.
+  • El repo es público, por eso la copia va cifrada: sin la contraseña
+    nadie puede abrirla.
+  • Mientras no existan los secretos SUPABASE_DB_URL y BACKUP_PASSPHRASE,
+    el flujo solo avisa y no falla.
+  • docs/respaldos.md explica cómo activarlo y cómo restaurar una copia en
+    un proyecto nuevo de Supabase.
+  • No incluye los archivos de Storage (audios y fotos subidos por
+    usuarios); solo la base de datos.
+
+
+======================================================================
 DICIEMBRE 2026 — REVISIÓN DE SEGURIDAD
 ======================================================================
 
