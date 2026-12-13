@@ -37,9 +37,15 @@ export const useAuth = create<AuthState>()((set, get) => ({
   init: async () => {
     if (!supabase || initialised) return;
     initialised = true;
-    const { data } = await supabase.auth.getSession();
-    set({ session: data.session, ready: true });
-    if (data.session) void get().loadProfile();
+    let session = null;
+    try {
+      session = (await supabase.auth.getSession()).data.session;
+    } catch (e) {
+      // A failed read of the saved session must not leave the app waiting forever: go on signed out.
+      console.warn('[auth] getSession failed:', e);
+    }
+    set({ session, ready: true });
+    if (session) void get().loadProfile();
     supabase.auth.onAuthStateChange((_event, session) => {
       set({ session });
       if (session) void get().loadProfile();

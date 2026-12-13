@@ -111,7 +111,12 @@ const loaders: Record<CefrLevel, () => Promise<{ default: unknown }>> = {
 
 const cache = new Map<string, Promise<unknown>>();
 function memo<T>(key: string, fn: () => Promise<{ default: unknown }>): Promise<T> {
-  if (!cache.has(key)) cache.set(key, fn().then((m) => m.default));
+  if (!cache.has(key)) {
+    const p = fn().then((m) => m.default);
+    // A failed load (network) must not stick: the next try loads it again.
+    p.catch(() => cache.delete(key));
+    cache.set(key, p);
+  }
   return cache.get(key) as Promise<T>;
 }
 
