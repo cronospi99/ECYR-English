@@ -1,0 +1,1872 @@
+[
+  {
+    "id": "r8-c2-glymphatic-sleep",
+    "title": "The Night Shift Inside Your Skull",
+    "level": "C2",
+    "genre": "popular science",
+    "topic": "Sleep and the brain's cleaning system",
+    "emoji": "🧠",
+    "words": 541,
+    "focus": "Hedging and nominalisation",
+    "paragraphs": [
+      "For most of the twentieth century, sleep was regarded as something of an embarrassment to biology. Here was an activity that left an animal defenceless for hours at a stretch, that consumed roughly a third of a human life, and that nobody could convincingly explain. The prevailing assumption was that sleep served the mind in some vague, restorative way, much as an idling engine is allowed to cool. It was a respectable hypothesis, but it was, in truth, little more than a polite way of admitting ignorance.",
+      "That ignorance began to recede in the early 2010s, when researchers studying mice noticed something peculiar about the fluid that bathes the brain. During sleep, the spaces between brain cells appeared to widen, allowing cerebrospinal fluid to flow through the tissue far more freely than during waking hours. The fluid, it seemed, was not merely cushioning the organ but rinsing it, carrying away the metabolic debris that accumulates as neurons go about their business. The network responsible was christened the glymphatic system, a portmanteau nodding both to the glial cells that regulate it and to the lymphatic vessels that perform a comparable task elsewhere in the body.",
+      "The implications were as striking as they were tidy. Among the waste products cleared during sleep are proteins such as beta-amyloid, whose build-up has long been associated with Alzheimer's disease. If a sleeping brain is, in effect, a brain doing its housework, then chronic sleep deprivation might be less a matter of feeling sluggish than of allowing the dust to settle, night after night, in places where it does lasting damage. Few findings in neuroscience have travelled so quickly from the laboratory to the wellness columns, and fewer still have been so eagerly simplified along the way.",
+      "Simplification, however, is precisely what the more cautious scientists warn against. Much of the original evidence came from rodents, whose sleep is fragmented and whose skulls are, needless to say, rather easier to study than ours. Subsequent experiments have produced conflicting results: one group reported that clearance actually slows during sleep, prompting a lively and occasionally prickly exchange in the journals. Whether the rinsing is driven chiefly by the pulsing of arteries, by slow electrical waves sweeping across the cortex, or by some combination of the two remains genuinely unsettled.",
+      "What is not in dispute is that something important happens when we sleep, and that it is unlikely to be a single process. Memory consolidation, hormonal regulation and the pruning of unnecessary synaptic connections all appear to depend on it. The cleaning hypothesis, then, is best understood not as the answer to why we sleep but as one compelling chapter in a much longer story, a chapter whose final paragraphs have yet to be written.",
+      "For the general reader, the practical lesson is less dramatic than the headlines suggest, though no less worth heeding. A regular schedule, a dark room and the discipline to resist one more episode of a television series will not, by themselves, ward off dementia. They may, however, give the brain's nocturnal custodians a fighting chance. That is hardly a revolutionary prescription. It is, nonetheless, one that a surprising number of us still contrive to ignore, usually while scrolling through articles about the importance of sleep."
+    ],
+    "glossary": [
+      [
+        "defenceless",
+        "indefenso"
+      ],
+      [
+        "recede",
+        "retroceder, disminuir"
+      ],
+      [
+        "portmanteau",
+        "palabra formada por la fusión de otras dos"
+      ],
+      [
+        "sluggish",
+        "aletargado, lento"
+      ],
+      [
+        "prickly",
+        "espinoso; susceptible, tenso"
+      ],
+      [
+        "consolidation",
+        "consolidación"
+      ],
+      [
+        "pruning",
+        "poda, eliminación selectiva"
+      ],
+      [
+        "ward off",
+        "prevenir, mantener a raya"
+      ],
+      [
+        "custodians",
+        "guardianes, encargados del cuidado"
+      ],
+      [
+        "contrive to",
+        "ingeniárselas para (a menudo con ironía)"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How does the writer characterise the twentieth-century explanation of sleep?",
+        "options": [
+          "As a rigorous theory that later research confirmed",
+          "As a courteous way of disguising the fact that nobody really knew",
+          "As a dangerous error that held back medicine for decades",
+          "As a theory derived from the study of engines"
+        ],
+        "answer": 1,
+        "explain_es": "El autor dice que era 'little more than a polite way of admitting ignorance': una forma educada de admitir que no se sabía."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention that the finding travelled quickly 'to the wellness columns'?",
+        "options": [
+          "To praise journalists for explaining neuroscience accurately",
+          "To suggest that Alzheimer's disease has now been solved",
+          "To imply that popular media oversimplified a complex result",
+          "To argue that scientists should write their own columns"
+        ],
+        "answer": 2,
+        "explain_es": "La frase sigue con 'so eagerly simplified along the way': critica que los medios de bienestar simplificaron el hallazgo."
+      },
+      {
+        "type": "tf",
+        "q": "Scientists still disagree about what mainly drives the brain's clearance system.",
+        "answer": "T",
+        "explain_es": "Párrafo 4: si la limpieza depende sobre todo del pulso de las arterias, de las ondas eléctricas lentas o de ambas cosas 'remains genuinely unsettled'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'prickly' is closest in meaning to…",
+        "options": [
+          "sharp and pointed",
+          "touchy and contentious",
+          "dry and highly technical",
+          "brief and to the point"
+        ],
+        "answer": 1,
+        "explain_es": "'Prickly exchange' describe un intercambio tenso y algo susceptible entre científicos, no algo literalmente puntiagudo."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer imply about the evidence obtained from rodents?",
+        "options": [
+          "It is more reliable than evidence from humans",
+          "It proves that humans do not need as much sleep",
+          "It was rejected by every later study",
+          "It may not transfer straightforwardly to human beings"
+        ],
+        "answer": 3,
+        "explain_es": "Señala que el sueño de los roedores es fragmentado y sus cráneos más fáciles de estudiar: implica que los resultados no se trasladan sin más a humanos."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "A mystery finally solved",
+          "One process among many",
+          "Why rodents sleep differently",
+          "The risks of sleeping too much"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 5 insiste en que el sueño 'is unlikely to be a single process' y la limpieza es solo un capítulo."
+      },
+      {
+        "type": "tf",
+        "q": "The researchers who first described the glymphatic system later received a major international prize.",
+        "answer": "NG",
+        "explain_es": "El texto no menciona premios para los investigadores."
+      },
+      {
+        "type": "mc",
+        "q": "What is the tone of the final sentence of the text?",
+        "options": [
+          "Gently ironic about readers who read about sleep instead of sleeping",
+          "Alarmed about the rising number of dementia cases",
+          "Dismissive of all scientific advice on sleep",
+          "Enthusiastic about television as a cure for insomnia"
+        ],
+        "answer": 0,
+        "explain_es": "Ironiza con que muchos ignoran el consejo 'while scrolling through articles about the importance of sleep'."
+      },
+      {
+        "type": "gap",
+        "q": "The writer describes the cleaning hypothesis as one compelling ____ in a much longer story.",
+        "answer": "chapter",
+        "accept": [
+          "chapter"
+        ],
+        "explain_es": "Párrafo 5: 'one compelling chapter in a much longer story'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-three-oclock-caller",
+    "title": "The Three O'Clock Caller",
+    "level": "C2",
+    "genre": "short story",
+    "topic": "A night-shift radio host and an anonymous caller",
+    "emoji": "📻",
+    "words": 571,
+    "focus": "Narrative tenses and free indirect speech",
+    "paragraphs": [
+      "By the time Tomás Ferrer reached the studio each night, the town had long since rolled up its pavements and gone to bed. Radio Puerto Lumbre broadcast from a converted fishmonger's above the harbour, and on humid evenings the building still remembered its former trade. Tomás did not mind. He had presented the graveyard slot for eleven years, long enough to know that the people who listened at three in the morning were not looking for brilliance. They wanted company, a familiar voice and, ideally, nothing that would oblige them to think.",
+      "The caller first rang in late October. She would not give her name, which was not unusual, nor say where she was, which was. 'Somewhere with ovens,' she said, when he pressed her, and laughed in a way that made the phrase sound like a confession. She asked for a bolero that nobody had requested in a decade and dedicated it 'to everyone who is awake for no good reason'. Tomás played it, faintly amused, and assumed he would never hear from her again.",
+      "He was wrong. She rang the following night, and the night after that, always at seven minutes past three, always with a request that was slightly too old and a dedication that was slightly too kind. Before long, regular listeners began to text the station asking about her. Who was the Woman with the Ovens? Was she real? Had Tomás invented her to fill the dead hours? He denied it, truthfully, though he could not entirely blame them for wondering. There were nights when he half suspected it himself.",
+      "Their conversations never lasted more than a few minutes, yet they acquired, over the winter, a curious intimacy. She told him about the weather as it looked from wherever she was; he told her which songs he secretly loathed. She never asked about his private life, and he, sensing a boundary, never asked about hers. It was, he reflected once, the most honest relationship he had ever had with anyone, precisely because neither of them knew enough to lie.",
+      "In March, she rang at the usual time and did not ask for a song. 'This is my last call,' she said. 'The place I work is closing. I won't be up at this hour any more.' Tomás, who earned his living by never falling silent, found that he had nothing whatsoever to say. He managed something about her being missed, which was true but inadequate, and she thanked him as though he had said something wise. Then the line went dead, and he played the bolero without being asked.",
+      "At dawn, walking home along the harbour, he passed the old bakery on the corner of Calle Mayor, the one with the hand-painted sign announcing that it would cease trading on Saturday. A light was on. Without quite deciding to, he went in. The woman behind the counter was wiping flour from her forearms, and when she wished him good morning, he knew the voice at once, as surely as one knows a song from its first two notes.",
+      "Neither of them said anything about it. She wrapped his bread, took his coins and, after the briefest hesitation, slipped an extra roll into the bag. He thanked her and left. It occurred to him, halfway up the hill, that he still did not know her name, and that he had no intention whatsoever of finding it out."
+    ],
+    "glossary": [
+      [
+        "rolled up its pavements",
+        "se recogió, quedó desierto (el pueblo de noche)"
+      ],
+      [
+        "fishmonger",
+        "pescadería, pescadero"
+      ],
+      [
+        "graveyard slot",
+        "franja de la madrugada"
+      ],
+      [
+        "pressed",
+        "insistió, presionó"
+      ],
+      [
+        "dedication",
+        "dedicatoria"
+      ],
+      [
+        "loathed",
+        "detestaba"
+      ],
+      [
+        "intimacy",
+        "intimidad, cercanía"
+      ],
+      [
+        "inadequate",
+        "insuficiente"
+      ],
+      [
+        "cease trading",
+        "cerrar el negocio"
+      ],
+      [
+        "hesitation",
+        "vacilación, duda"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does the caller's answer 'Somewhere with ovens' foreshadow?",
+        "options": [
+          "That she works in a bakery",
+          "That she lives in a very hot climate",
+          "That she is a professional chef on television",
+          "That she is calling from the radio station's kitchen"
+        ],
+        "answer": 0,
+        "explain_es": "Anticipa el final: Tomás la reconoce en la panadería ('the old bakery') limpiándose harina de los brazos."
+      },
+      {
+        "type": "tf",
+        "q": "Some listeners wondered whether Tomás had made the caller up.",
+        "answer": "T",
+        "explain_es": "Párrafo 3: 'Had Tomás invented her to fill the dead hours?'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does Tomás consider their relationship 'the most honest' he has had?",
+        "options": [
+          "Because they shared every detail of their private lives",
+          "Because she always told him the truth about the weather",
+          "Because their mutual ignorance left no room for deception",
+          "Because he never played songs he disliked for her"
+        ],
+        "answer": 2,
+        "explain_es": "El texto dice 'precisely because neither of them knew enough to lie': sabían tan poco que no podían mentir."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'loathed' is closest in meaning to…",
+        "options": [
+          "memorised",
+          "detested",
+          "admired",
+          "composed"
+        ],
+        "answer": 1,
+        "explain_es": "'Loathed' significa detestar; él le confiesa qué canciones odia en secreto."
+      },
+      {
+        "type": "mc",
+        "q": "What is ironic about Tomás's reaction to the last call?",
+        "options": [
+          "He plays a different song from the one she liked",
+          "He hangs up before she can say goodbye",
+          "He asks her name for the first time",
+          "A man paid never to fall silent is left speechless"
+        ],
+        "answer": 3,
+        "explain_es": "Ironía: 'who earned his living by never falling silent, found that he had nothing whatsoever to say'."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "A final request for her favourite bolero",
+          "Listeners demand to know who she is",
+          "The bakery's hand-painted closing sign",
+          "A farewell that leaves the host speechless"
+        ],
+        "answer": 3,
+        "explain_es": "En el párrafo 5 ella se despide y él se queda sin palabras."
+      },
+      {
+        "type": "tf",
+        "q": "The caller always requested the latest popular hits.",
+        "answer": "F",
+        "explain_es": "Sus peticiones eran 'slightly too old', como un bolero que nadie pedía desde hacía una década."
+      },
+      {
+        "type": "mc",
+        "q": "What does the extra roll most probably suggest?",
+        "options": [
+          "That she expects him to pay a little more next time he visits",
+          "That she has recognised him too and silently acknowledges their bond",
+          "That the bakery is giving away its remaining stock before it closes",
+          "That she pities him because he looks tired after his night shift"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: tras una breve vacilación le regala un pan; ninguno lo dice, pero ella también lo ha reconocido."
+      },
+      {
+        "type": "gap",
+        "q": "She always rang at seven minutes past ____.",
+        "answer": "three",
+        "accept": [
+          "three",
+          "3"
+        ],
+        "explain_es": "Párrafo 3: 'always at seven minutes past three'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-museum-restitution",
+    "title": "Whose Treasure Is It Anyway?",
+    "level": "C2",
+    "genre": "opinion column",
+    "topic": "Returning colonial-era objects from museums",
+    "emoji": "🏛️",
+    "words": 540,
+    "focus": "Concessive clauses (much as, granted, while)",
+    "paragraphs": [
+      "Every museum has its star exhibits, and every star exhibit has a story printed on a small card beside it. Increasingly, however, visitors are asking about the story that the card leaves out: how, exactly, a ceremonial mask carved in West Africa or a gold figurine from the Andes came to rest in a glass case in a European capital. The answer, more often than curators would like, involves words such as 'expedition', 'acquired' and 'gift', each of which tends to conceal rather more than it reveals.",
+      "Much as I admire the great encyclopaedic museums, I find their standard defence increasingly threadbare. We are told that these institutions preserve objects that might otherwise have perished, that they make them available to millions of visitors, and that they allow humanity to see its cultures side by side. Granted, there is some truth in each claim. Yet none of them addresses the central question, which is not whether an object is well looked after but whether it was ever rightfully taken.",
+      "Consider the argument from preservation. It rests on an assumption, rarely stated aloud, that the countries of origin cannot be trusted to care for their own heritage. Such a view might have seemed plausible, if hardly flattering, a century ago. Today, when museums in Dakar, Lagos and Lima employ conservators trained to the highest international standards, it sounds less like prudence than condescension. One cannot keep a neighbour's ladder indefinitely on the grounds that one's own garden shed is drier.",
+      "Nor am I persuaded by the claim that returning objects would empty the galleries and set a perilous precedent. Restitution need not be wholesale, and it rarely is. Each case can and should be examined on its merits, with documentation, provenance research and, crucially, a genuine conversation with the communities concerned. Some may wish their objects to be returned outright; others may prefer long-term loans, shared exhibitions or joint ownership. The precedent being set is not chaos; it is courtesy.",
+      "That said, I would caution campaigners against treating restitution as a symbolic cure-all. Sending a bronze home does not undo the circumstances under which it left, and a ceremony on the steps of a ministry can easily become a substitute for more demanding forms of cooperation, such as funding, training and the return of archives. Repatriation should be the beginning of a relationship, not a tidy full stop that allows everyone to feel virtuous and move on.",
+      "There is, moreover, an opportunity here that museums would be foolish to squander. An institution that openly examines the history of its own collection becomes, paradoxically, more interesting rather than less. Visitors are perfectly capable of handling complexity; indeed, many of them crave it. A label that says 'we are not certain this object was obtained fairly, and here is what we know' invites far more reflection than a bland line about a nineteenth-century donor.",
+      "Museums like to describe themselves as guardians of the past. Guardianship, however, implies responsibility to someone, and it is high time we asked to whom. If the answer turns out to be the people from whom these treasures were taken, then the most dignified act of preservation left to many collections may be to let some of them go."
+    ],
+    "glossary": [
+      [
+        "curators",
+        "conservadores o responsables de colecciones de museo"
+      ],
+      [
+        "threadbare",
+        "gastado, trillado, poco convincente"
+      ],
+      [
+        "perished",
+        "perecido, destruido"
+      ],
+      [
+        "condescension",
+        "condescendencia, aire de superioridad"
+      ],
+      [
+        "restitution",
+        "restitución, devolución"
+      ],
+      [
+        "wholesale",
+        "total, en bloque"
+      ],
+      [
+        "provenance",
+        "procedencia, origen documentado"
+      ],
+      [
+        "cure-all",
+        "panacea"
+      ],
+      [
+        "squander",
+        "desperdiciar, malgastar"
+      ],
+      [
+        "crave",
+        "anhelar, desear intensamente"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What is the writer's main objection to the museums' standard defence?",
+        "options": [
+          "It exaggerates the number of visitors museums receive",
+          "It sidesteps whether the objects were rightfully obtained",
+          "It ignores the cost of caring for fragile objects",
+          "It undervalues the role of private donors"
+        ],
+        "answer": 1,
+        "explain_es": "Párrafo 2: ninguno de esos argumentos responde a 'whether it was ever rightfully taken'."
+      },
+      {
+        "type": "tf",
+        "q": "The writer believes that every colonial-era object should be returned immediately and without discussion.",
+        "answer": "F",
+        "explain_es": "Defiende el análisis caso por caso: 'Restitution need not be wholesale' y cada caso 'should be examined on its merits'."
+      },
+      {
+        "type": "mc",
+        "q": "What point does the analogy of the neighbour's ladder make?",
+        "options": [
+          "Neighbours ought to lend their tools to one another more often",
+          "Damp conditions are the main threat to historical objects",
+          "Museums should invest more money in better storage facilities",
+          "Good storage does not justify keeping someone else's property"
+        ],
+        "answer": 3,
+        "explain_es": "La analogía: no puedes quedarte la escalera del vecino solo porque tu cobertizo es más seco, es decir, conservar mejor no da derecho a retener."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 2, the word 'threadbare' is closest in meaning to…",
+        "options": [
+          "elaborate and carefully argued",
+          "worn-out and unconvincing",
+          "legally binding and precise",
+          "newly fashionable and popular"
+        ],
+        "answer": 1,
+        "explain_es": "'Threadbare' (literalmente 'raído') describe aquí un argumento gastado y poco convincente."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's attitude towards campaigners in paragraph 5?",
+        "options": [
+          "Sympathetic, but wary of treating returns as a complete solution",
+          "Hostile, because they damage museums' reputations",
+          "Indifferent, since the issue concerns only governments",
+          "Admiring, as they have already solved the problem"
+        ],
+        "answer": 0,
+        "explain_es": "Comparte su objetivo pero advierte: 'I would caution campaigners against treating restitution as a symbolic cure-all'."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "Why galleries will soon be empty",
+          "The history of a ceremonial mask",
+          "Case by case, not all at once",
+          "The legal ownership of bronzes"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 4 rechaza la devolución total y propone examinar cada caso con sus comunidades."
+      },
+      {
+        "type": "tf",
+        "q": "According to the writer, museums in Dakar, Lagos and Lima employ highly trained conservators.",
+        "answer": "T",
+        "explain_es": "Párrafo 3: 'employ conservators trained to the highest international standards'."
+      },
+      {
+        "type": "mc",
+        "q": "According to paragraph 6, how would an honest label affect a museum?",
+        "options": [
+          "It would confuse visitors and reduce attendance",
+          "It would expose the museum to legal action",
+          "It would make the institution more engaging",
+          "It would force the museum to return the object"
+        ],
+        "answer": 2,
+        "explain_es": "Dice que el museo se vuelve 'more interesting rather than less' y que el rótulo honesto invita a reflexionar."
+      },
+      {
+        "type": "gap",
+        "q": "Repatriation should be the beginning of a relationship, not a tidy full ____.",
+        "answer": "stop",
+        "accept": [
+          "stop"
+        ],
+        "explain_es": "Párrafo 5: 'not a tidy full stop that allows everyone to feel virtuous'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-sign-language-interpreter",
+    "title": "Hands That Carry Meaning",
+    "level": "C2",
+    "genre": "interview",
+    "topic": "The work of a sign-language interpreter",
+    "emoji": "🤟",
+    "words": 581,
+    "focus": "Discourse markers and hedging in spoken English",
+    "paragraphs": [
+      "Carolina Restrepo has spent nearly two decades interpreting between spoken Spanish and Colombian Sign Language, in courtrooms, hospitals, university lecture halls and, on one memorable occasion, at a funeral conducted in three languages at once. We met in a café in Medellín, where she ordered by signing to a deaf barista she has known for years, then turned to answer our questions in English, a language she describes, with a grin, as her 'third and least obedient'.",
+      "How did you end up in this profession? 'Almost by accident, to be honest. My younger brother was born deaf, so I grew up signing at home without thinking of it as a skill, any more than you think of breathing as a skill. It was only at university, when a lecturer asked me to help a deaf classmate, that I realised what I'd been doing all my life had a name, a code of ethics and, rather alarmingly, a professional exam.'",
+      "What do people most often misunderstand about your work? 'Oh, where to begin. The biggest myth is that sign language is universal, or that it's simply Spanish spelt out with the hands. It's neither. Colombian Sign Language has its own grammar, its own idioms, its own regional accents, if you like. Signers from the coast sign differently from signers here in Antioquia. So interpreting isn't a matter of swapping words one for one; it's about rebuilding meaning in a language that organises space, time and emphasis in an entirely different way.'",
+      "Can you give an example? 'Take a sentence like \"the meeting was postponed again and again\". In spoken Spanish, the repetition is carried by words. In sign, I might show the meeting as a fixed point in space and then push it forward repeatedly, with a facial expression that conveys exasperation. The face isn't decoration, incidentally. Raised eyebrows can turn a statement into a question. Get the face wrong and you've changed the grammar, not just the mood.'",
+      "Which settings do you find most demanding? 'Medical and legal work, without a doubt. In a hospital, a mistranslated dosage or symptom has consequences that are anything but abstract. In court, I'm acutely aware that my choices can shape how a witness is perceived. If a deaf witness signs forcefully, do I render that as anger, or as emphasis? Those judgements are made in a fraction of a second, and I have to live with them afterwards. It's not a job you leave at the office, I'm afraid.'",
+      "Has technology changed the profession? 'Enormously, and not always in the ways people predicted. Video relay services mean a deaf person in a rural town can reach an interpreter in minutes, which is wonderful. Automatic sign-recognition software, on the other hand, has been \"just around the corner\" for as long as I've been working. I don't dismiss it, but I'm sceptical. Language lives in context, in shared history, in the shrug that means one thing between friends and another between strangers. Machines are getting better at words; they're still rather clumsy with people.'",
+      "What would you like hearing people to understand? She pauses, then signs something before translating it. 'That we're not there to help deaf people. We're there so that two groups of people can talk to each other as equals. The deaf client isn't the only one who needs an interpreter; the hearing doctor, the hearing judge, the hearing teacher need one just as much. Once people grasp that, the whole conversation changes.'"
+    ],
+    "glossary": [
+      [
+        "obedient",
+        "obediente"
+      ],
+      [
+        "alarmingly",
+        "de forma alarmante"
+      ],
+      [
+        "myth",
+        "mito, creencia falsa"
+      ],
+      [
+        "exasperation",
+        "exasperación"
+      ],
+      [
+        "dosage",
+        "dosis"
+      ],
+      [
+        "render",
+        "traducir, expresar"
+      ],
+      [
+        "acutely",
+        "agudamente, plenamente (consciente)"
+      ],
+      [
+        "sceptical",
+        "escéptico"
+      ],
+      [
+        "clumsy",
+        "torpe"
+      ],
+      [
+        "grasp",
+        "comprender, captar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Carolina compare signing to breathing?",
+        "options": [
+          "To show how physically exhausting interpreting can be over a day",
+          "To explain why she failed her first professional exam at university",
+          "To stress that it came so naturally she never saw it as a skill",
+          "To argue that sign language should be taught in every school"
+        ],
+        "answer": 2,
+        "explain_es": "Creció signando en casa 'without thinking of it as a skill, any more than you think of breathing as a skill'."
+      },
+      {
+        "type": "tf",
+        "q": "Carolina first learnt sign language on a university course.",
+        "answer": "F",
+        "explain_es": "Lo aprendió en casa por su hermano sordo; en la universidad solo descubrió que era una profesión."
+      },
+      {
+        "type": "mc",
+        "q": "What does the example of the postponed meeting illustrate?",
+        "options": [
+          "That signing builds meaning through space and the face, not word by word",
+          "That deaf people find long meetings especially frustrating to follow",
+          "That spoken Spanish expresses repetition more precisely than sign",
+          "That interpreters must often summarise long sentences for their clients"
+        ],
+        "answer": 0,
+        "explain_es": "Muestra la reunión como un punto en el espacio que se empuja, con expresión de exasperación: se reconstruye el significado, no se traduce palabra por palabra."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 5, the word 'render' is closest in meaning to…",
+        "options": [
+          "give back or return",
+          "express or translate",
+          "ignore or play down",
+          "decorate or embellish"
+        ],
+        "answer": 1,
+        "explain_es": "'Render that as anger' significa interpretarlo o expresarlo como enfado."
+      },
+      {
+        "type": "tf",
+        "q": "Carolina says that signers from the Colombian coast sign differently from signers in Antioquia.",
+        "answer": "T",
+        "explain_es": "Párrafo 3: 'Signers from the coast sign differently from signers here in Antioquia'; los compara con acentos regionales dentro de la misma lengua."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "The weight of split-second decisions",
+          "Why hospitals need more doctors",
+          "A funeral in three languages",
+          "Learning sign language as a child"
+        ],
+        "answer": 0,
+        "explain_es": "Habla de juicios tomados 'in a fraction of a second' en hospitales y tribunales y de cómo cargan con ellos."
+      },
+      {
+        "type": "mc",
+        "q": "How would you describe Carolina's attitude to automatic sign-recognition software?",
+        "options": [
+          "Enthusiastic and impatient for its arrival",
+          "Fearful that it will replace her",
+          "Completely uninterested",
+          "Open-minded but doubtful"
+        ],
+        "answer": 3,
+        "explain_es": "'I don't dismiss it, but I'm sceptical': no la descarta, pero duda de ella."
+      },
+      {
+        "type": "mc",
+        "q": "What does Carolina imply in her final answer?",
+        "options": [
+          "Deaf people should simply learn to lip-read in professional settings",
+          "Hearing professionals need interpreters as much as deaf clients do",
+          "Interpreters should be paid directly by the deaf community itself",
+          "Judges and doctors ought to learn sign language themselves"
+        ],
+        "answer": 1,
+        "explain_es": "Afirma que el médico, el juez y el profesor oyentes 'need one just as much'."
+      },
+      {
+        "type": "gap",
+        "q": "According to Carolina, raised ____ can turn a statement into a question.",
+        "answer": "eyebrows",
+        "accept": [
+          "eyebrows",
+          "brows"
+        ],
+        "explain_es": "Párrafo 4: 'Raised eyebrows can turn a statement into a question'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-standard-time",
+    "title": "When Noon Was Negotiable",
+    "level": "C2",
+    "genre": "history essay",
+    "topic": "The invention of standard time and railway clocks",
+    "emoji": "🕰️",
+    "words": 549,
+    "focus": "Participle clauses and the passive",
+    "paragraphs": [
+      "Until surprisingly recently, time was a local affair. Each town set its clocks by the sun, declaring noon at the moment it stood highest over the market square. Because the Earth turns roughly one degree every four minutes, a town lying to the west of its neighbour would reach noon a little later. Bristol, for instance, ran about ten minutes behind London, while Plymouth lagged further still. For centuries, nobody minded. A traveller on horseback, covering perhaps forty miles in a day, could hardly notice that his pocket watch had drifted out of step with the church clocks he passed.",
+      "It was the railway that rendered this arrangement intolerable. Trains moving at unprecedented speed exposed the discrepancies that slower forms of travel had concealed, and timetables compiled using dozens of local times became a recipe for confusion and, potentially, collision. Faced with this chaos, the Great Western Railway took the decisive step in 1840 of imposing London time on all its stations. Other companies followed, and by the end of that decade a single 'railway time', derived from the observatory at Greenwich, governed most of the British network.",
+      "The change was not universally welcomed. Seen from the perspective of a provincial town, the imposition of London time looked suspiciously like metropolitan arrogance, an attempt to dictate even the hour of the day from the capital. Some towns resisted for years, and a number of public clocks were fitted with two minute hands, one showing local time and the other railway time, a compromise as ingenious as it was faintly absurd. It was not until 1880 that Greenwich Mean Time was made the legal standard throughout Great Britain, by which point the law was merely confirming what timetables had long since settled.",
+      "Across the Atlantic, the problem was magnified by sheer geography. American railways at one stage recognised dozens of different local times, and a passenger crossing the continent was obliged to adjust his watch with tiresome frequency. On 18 November 1883, the railway companies, acting without any federal legislation, introduced a system of time zones. Telegraph signals were sent out at noon, and clocks across the country were reset, some of them moving backwards, producing what newspapers dubbed 'the day of two noons'.",
+      "The following year, delegates gathered in Washington for the International Meridian Conference and agreed that the meridian passing through Greenwich should serve as the world's prime meridian. The decision owed less to any intrinsic merit of Greenwich than to the practical fact that most of the world's shipping already used charts based on it. Not every nation embraced the outcome with enthusiasm; France, having abstained from the vote, continued to use Paris time for decades, adopting a Greenwich-based standard only in 1911, and even then contriving to avoid naming Greenwich.",
+      "What is striking, in retrospect, is how swiftly a convention that once provoked indignation came to seem like a fact of nature. Few people today regard the hour on their phone as the outcome of commercial pressure, diplomatic bargaining and the needs of nineteenth-century freight. Yet that is precisely what it is. Standard time reminds us that many of the frameworks we take for granted were not discovered but negotiated, and that behind every apparently neutral system lies a history of winners, losers and reluctant compromise."
+    ],
+    "glossary": [
+      [
+        "lagged",
+        "iba rezagado, se quedaba atrás"
+      ],
+      [
+        "drifted",
+        "se desfasó, se fue desviando"
+      ],
+      [
+        "discrepancies",
+        "discrepancias, diferencias"
+      ],
+      [
+        "collision",
+        "choque, colisión"
+      ],
+      [
+        "metropolitan",
+        "propio de la capital"
+      ],
+      [
+        "ingenious",
+        "ingenioso"
+      ],
+      [
+        "tiresome",
+        "fastidioso, pesado"
+      ],
+      [
+        "dubbed",
+        "apodaron, bautizaron"
+      ],
+      [
+        "intrinsic",
+        "intrínseco"
+      ],
+      [
+        "indignation",
+        "indignación"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why did local time cause few problems before the railway?",
+        "options": [
+          "Most towns already shared a single national time",
+          "Few people could afford to own a pocket watch",
+          "The government already enforced London time everywhere",
+          "Travel was too slow for the differences to matter"
+        ],
+        "answer": 3,
+        "explain_es": "Un viajero a caballo 'could hardly notice' el desfase: la lentitud ocultaba las diferencias."
+      },
+      {
+        "type": "mc",
+        "q": "How does the writer regard the clocks with two minute hands?",
+        "options": [
+          "As a serious engineering failure",
+          "As clever but slightly ridiculous",
+          "As the main cause of railway accidents",
+          "As a symbol of London's authority"
+        ],
+        "answer": 1,
+        "explain_es": "Los describe como 'a compromise as ingenious as it was faintly absurd'."
+      },
+      {
+        "type": "tf",
+        "q": "Time zones in the United States were introduced by the railway companies rather than by federal law.",
+        "answer": "T",
+        "explain_es": "Párrafo 4: las compañías ferroviarias los introdujeron 'acting without any federal legislation'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'dubbed' is closest in meaning to…",
+        "options": [
+          "copied",
+          "criticised",
+          "nicknamed",
+          "recorded"
+        ],
+        "answer": 2,
+        "explain_es": "'Dubbed' significa apodar: los periódicos lo llamaron 'the day of two noons'."
+      },
+      {
+        "type": "mc",
+        "q": "According to paragraph 5, why was Greenwich chosen as the prime meridian?",
+        "options": [
+          "Most of the world's shipping already used charts based on it",
+          "It had the most accurate clocks in the world",
+          "Britain hosted the conference and controlled its final vote",
+          "France proposed it as a compromise between rival nations"
+        ],
+        "answer": 0,
+        "explain_es": "La decisión se debió a que 'most of the world's shipping already used charts based on it', no a un mérito intrínseco."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 3.",
+        "options": [
+          "The speed of the earliest passenger trains",
+          "How the telegraph signal changed travel",
+          "A national law far ahead of its time",
+          "Provincial resistance to the capital's clock"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 3 trata del rechazo de los pueblos de provincia a la 'metropolitan arrogance' de la hora de Londres."
+      },
+      {
+        "type": "tf",
+        "q": "Britain's 1880 law came before most railway companies had adopted London time.",
+        "answer": "F",
+        "explain_es": "La ley llegó tarde: 'merely confirming what timetables had long since settled'; las compañías ya la usaban desde los años 1840."
+      },
+      {
+        "type": "mc",
+        "q": "What is the main point of the final paragraph?",
+        "options": [
+          "Modern phones keep time more accurately than old clocks",
+          "France was right to resist Greenwich",
+          "Systems that seem natural are often the product of negotiation",
+          "Freight trains no longer influence our timekeeping"
+        ],
+        "answer": 2,
+        "explain_es": "Concluye que muchos marcos que damos por sentados 'were not discovered but negotiated'."
+      },
+      {
+        "type": "gap",
+        "q": "In 1840 the Great Western Railway imposed London time on all its ____.",
+        "answer": "stations",
+        "accept": [
+          "stations"
+        ],
+        "explain_es": "Párrafo 2: 'imposing London time on all its stations'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-urban-farming-valdeseca",
+    "title": "Thirsty City, Green Rooftops",
+    "level": "C2",
+    "genre": "report",
+    "topic": "Water scarcity and urban farming in a Latin American city",
+    "emoji": "🌱",
+    "words": 540,
+    "focus": "Impersonal passive and reporting structures",
+    "paragraphs": [
+      "Valdeseca, a high-altitude city of roughly 1.8 million inhabitants, has long been regarded as a case study in how not to manage water. Built in a basin that receives little rain outside a brief wet season, it draws most of its supply from glacier-fed rivers whose flow has diminished markedly over the past three decades. It is estimated that as much as forty per cent of treated water is lost through leaking pipes before it reaches a single tap. This report examines one of the more unexpected responses to the crisis: the rapid spread of urban agriculture across the city's rooftops, courtyards and vacant lots.",
+      "At first glance, growing food in a city short of water appears perverse. Agriculture is, after all, among the thirstiest of human activities. The projects examined for this report, however, depend not on mains water but on systems designed to capture, store and reuse what would otherwise be wasted. Rainwater is harvested from roofs during the wet months and stored in tanks; household greywater from sinks and washing machines is filtered through beds of gravel and reeds; and drip irrigation delivers moisture directly to roots, reducing evaporation to a fraction of that associated with conventional watering.",
+      "The scale of the movement is easy to overstate but harder to ignore. According to the municipal environment office, some 2,300 registered urban gardens were operating last year, compared with fewer than 400 a decade earlier. Most are modest, supplying vegetables and herbs to a few households, but several cooperatives in the eastern districts now sell produce at weekly markets. Residents interviewed for this report frequently cited not only cheaper food but a renewed sense of neighbourliness, particularly in areas where public space had been scarce or neglected.",
+      "Nevertheless, a number of limitations must be acknowledged. Rainwater harvesting is, by definition, seasonal, and many gardens struggle during the long dry months unless they have substantial storage capacity, which few can afford. Concerns have also been raised about the safety of greywater use where filtration systems are poorly maintained, and the city has yet to issue clear guidelines on the matter. Moreover, it would be misleading to suggest that rooftop farming can feed the city; at present, it supplies an estimated three per cent of the fresh vegetables consumed.",
+      "Perhaps the most significant contribution of urban agriculture, then, is not nutritional but educational. Households that cultivate gardens are reported to monitor their water consumption far more closely, and several schools now use rooftop plots to teach pupils about the water cycle in a manner no textbook could match. In this respect, the gardens function as a kind of public demonstration: a visible argument that water need not be used once and discarded.",
+      "On the basis of these findings, the report makes three recommendations. First, the municipality should prioritise the repair of the distribution network, since no amount of rooftop ingenuity can compensate for losses on the present scale. Second, subsidies for storage tanks should be extended to low-income districts, where the benefits of urban gardening appear greatest and the cost of entry most prohibitive. Third, binding standards for greywater treatment should be drawn up in consultation with gardeners themselves, whose practical knowledge has so far been largely overlooked by policymakers."
+    ],
+    "glossary": [
+      [
+        "basin",
+        "cuenca"
+      ],
+      [
+        "diminished",
+        "disminuido"
+      ],
+      [
+        "vacant lots",
+        "lotes baldíos, solares vacíos"
+      ],
+      [
+        "perverse",
+        "contradictorio, absurdo"
+      ],
+      [
+        "greywater",
+        "aguas grises (de lavamanos y lavadoras)"
+      ],
+      [
+        "drip irrigation",
+        "riego por goteo"
+      ],
+      [
+        "overstate",
+        "exagerar"
+      ],
+      [
+        "neighbourliness",
+        "buena vecindad, sentido de comunidad"
+      ],
+      [
+        "prohibitive",
+        "prohibitivo, inalcanzable"
+      ],
+      [
+        "overlooked",
+        "pasado por alto, ignorado"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why might urban farming in Valdeseca seem 'perverse' at first glance?",
+        "options": [
+          "Farming uses a lot of water, which the city lacks",
+          "Rooftops are too cold at high altitude to grow crops",
+          "Most residents are unwilling to eat locally grown food",
+          "The city has banned all gardens on public land"
+        ],
+        "answer": 0,
+        "explain_es": "El informe explica que la agricultura es 'among the thirstiest of human activities', algo contradictorio en una ciudad con escasez."
+      },
+      {
+        "type": "tf",
+        "q": "Urban gardens currently supply only a small fraction of the fresh vegetables eaten in Valdeseca.",
+        "answer": "T",
+        "explain_es": "Párrafo 4: solo aportan 'an estimated three per cent of the fresh vegetables consumed'."
+      },
+      {
+        "type": "mc",
+        "q": "According to the report, what is the gardens' most significant contribution?",
+        "options": [
+          "Lowering food prices noticeably across the whole city",
+          "Replacing the city's leaking water distribution network",
+          "Making residents more aware of how they use water",
+          "Creating jobs for the city's unemployed engineers"
+        ],
+        "answer": 2,
+        "explain_es": "Párrafo 5: la contribución principal 'is not nutritional but educational'; los hogares vigilan más su consumo."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, the word 'overstate' is closest in meaning to…",
+        "options": [
+          "underestimate",
+          "exaggerate",
+          "measure",
+          "explain"
+        ],
+        "answer": 1,
+        "explain_es": "'Easy to overstate' significa fácil de exagerar; el movimiento es real pero modesto."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "A city that feeds itself",
+          "The limits of the green solution",
+          "How greywater is filtered",
+          "Markets in the eastern districts"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo 4 enumera limitaciones: estacionalidad, riesgos de las aguas grises y poca producción."
+      },
+      {
+        "type": "tf",
+        "q": "Most residents of Valdeseca support an increase in the price of water.",
+        "answer": "NG",
+        "explain_es": "El informe no dice nada sobre la opinión de los residentes respecto al precio del agua."
+      },
+      {
+        "type": "mc",
+        "q": "What does the first recommendation imply?",
+        "options": [
+          "Rooftop farming should be actively discouraged by the city",
+          "Rainwater tanks are the main cause of leaks in the network",
+          "Schools should take charge of the city's water management",
+          "Urban gardens cannot compensate for losses in the pipe network"
+        ],
+        "answer": 3,
+        "explain_es": "Dice que 'no amount of rooftop ingenuity can compensate for losses on the present scale'."
+      },
+      {
+        "type": "mc",
+        "q": "Which best describes the overall tone of the report?",
+        "options": [
+          "Balanced, acknowledging both benefits and limitations",
+          "Openly hostile to urban agriculture and its supporters",
+          "Uncritically enthusiastic about rooftop farming",
+          "Humorous, informal and largely anecdotal"
+        ],
+        "answer": 0,
+        "explain_es": "Presenta beneficios (vecindad, educación) y limitaciones (párrafo 4) antes de recomendar: es equilibrado."
+      },
+      {
+        "type": "gap",
+        "q": "Household ____ from sinks and washing machines is filtered through beds of gravel and reeds.",
+        "answer": "greywater",
+        "accept": [
+          "greywater",
+          "grey water",
+          "gray water",
+          "graywater"
+        ],
+        "explain_es": "Párrafo 2: 'household greywater from sinks and washing machines is filtered'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-late-starter-marathon",
+    "title": "The Late Starter",
+    "level": "C2",
+    "genre": "profile",
+    "topic": "An elderly marathon runner who began at seventy",
+    "emoji": "🏃",
+    "words": 550,
+    "focus": "Cleft sentences and fronting",
+    "paragraphs": [
+      "It was at her seventieth birthday party, Hortensia Valbuena insists, that her running career began, though at the time it looked suspiciously like a joke. Her grandson, who had recently completed his first half-marathon, presented her with a pair of trainers wrapped in newspaper. The family laughed; Hortensia, a retired seamstress who had never run further than the bus stop, did not. 'I think they expected me to put them in the wardrobe,' she recalls. 'What they didn't expect was for me to put them on the next morning.'",
+      "Nine years and eleven marathons later, she is something of a local celebrity in Bucaramanga, where early-morning joggers greet her by name as she makes her unhurried way along the avenues before the heat sets in. She is not fast, and she would be the first to say so. Her best marathon time, set at the age of seventy-four, was a little over five and a half hours. What distinguishes her is not speed but persistence: she has finished every race she has started, including one in which she was, by her own cheerful admission, overtaken by a man dressed as a banana.",
+      "Her beginnings were humbling. During the first weeks, she could manage barely a minute of jogging before she had to stop, breathless and, she admits, rather embarrassed. It was a doctor at her local health centre, rather than any coach, who gave her the advice she still follows: alternate running and walking, increase the distance gradually, and never ignore pain that lasts longer than a day. 'He told me my body was not old, only unaccustomed,' she says. 'I have repeated that sentence to myself more times than I can count.'",
+      "Sports scientists have become increasingly interested in athletes like Hortensia. Although ageing inevitably reduces muscle mass and cardiovascular capacity, research suggests that the decline is considerably slower in people who remain active, and that it is rarely too late to begin. Not that Hortensia reads the research. Her approach is resolutely practical: three short runs a week, one longer one on Sundays, plenty of beans and rice, and an afternoon nap that she defends with the ferocity of a professional athlete guarding a training schedule.",
+      "What she values most, though, has little to do with medals. Running, she says, has given her a reason to leave the house at a stage of life when many of her friends found their worlds contracting. She has made friends of every age through her running club, and she has travelled to cities she had previously known only from television. Only when pressed does she mention the loss of her husband, shortly before that seventieth birthday. 'The first years without him were very quiet,' she says simply. 'Running made a little noise.'",
+      "Hortensia is careful not to present herself as an example that everyone should follow. She knows that health, money and luck have all played their part, and that many people her age face obstacles that no amount of determination could overcome. Still, she hopes that her story might nudge someone to try. Her next race is in March. Asked whether she has a target time, she laughs. 'My target,' she says, 'is to cross the line before they take down the finishing arch. Anything beyond that is a gift.'"
+    ],
+    "glossary": [
+      [
+        "seamstress",
+        "costurera, modista"
+      ],
+      [
+        "unhurried",
+        "pausado, sin prisa"
+      ],
+      [
+        "persistence",
+        "perseverancia, constancia"
+      ],
+      [
+        "overtaken",
+        "adelantada, superada"
+      ],
+      [
+        "humbling",
+        "que enseña humildad"
+      ],
+      [
+        "unaccustomed",
+        "desacostumbrado"
+      ],
+      [
+        "resolutely",
+        "decididamente, con firmeza"
+      ],
+      [
+        "ferocity",
+        "ferocidad"
+      ],
+      [
+        "contracting",
+        "reduciéndose, encogiéndose"
+      ],
+      [
+        "nudge",
+        "animar sutilmente, dar un empujoncito"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What did Hortensia's family expect her to do with the trainers?",
+        "options": [
+          "Give them back to her grandson",
+          "Never actually use them",
+          "Wear them to the bus stop",
+          "Sell them at the market"
+        ],
+        "answer": 1,
+        "explain_es": "Ella recuerda: 'I think they expected me to put them in the wardrobe', es decir, que nunca los usaría."
+      },
+      {
+        "type": "tf",
+        "q": "The advice to alternate running and walking came from a professional coach.",
+        "answer": "F",
+        "explain_es": "Fue 'a doctor at her local health centre, rather than any coach'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer mention the man dressed as a banana?",
+        "options": [
+          "To show that marathons have become too commercial",
+          "To criticise the race organisers for allowing costumes",
+          "To prove that costumes slow runners down",
+          "To illustrate Hortensia's good-humoured acceptance of being slow"
+        ],
+        "answer": 3,
+        "explain_es": "Ella lo cuenta 'by her own cheerful admission': acepta con humor no ser rápida."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 6, the word 'nudge' is closest in meaning to…",
+        "options": [
+          "force or compel",
+          "warn or caution",
+          "mislead or deceive",
+          "gently encourage"
+        ],
+        "answer": 3,
+        "explain_es": "'Nudge someone to try' es animar suavemente a alguien a intentarlo."
+      },
+      {
+        "type": "mc",
+        "q": "What does Hortensia imply with the words 'Running made a little noise'?",
+        "options": [
+          "Running helped to fill the emptiness left by her husband's death",
+          "Her neighbours complained about the noise of her early runs",
+          "She prefers to run while listening to loud music",
+          "Her husband had always disapproved of her running"
+        ],
+        "answer": 0,
+        "explain_es": "Lo dice justo tras hablar de los años 'very quiet' sin su esposo: correr llenó ese silencio."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 4.",
+        "options": [
+          "A runner's diet of beans and rice",
+          "What science says, and what Hortensia does",
+          "Why older runners are more often injured",
+          "The importance of an afternoon nap"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo combina la investigación sobre el envejecimiento y la rutina práctica de Hortensia, que no lee esos estudios."
+      },
+      {
+        "type": "tf",
+        "q": "Hortensia has finished every race she has entered.",
+        "answer": "T",
+        "explain_es": "Párrafo 2: 'she has finished every race she has started'."
+      },
+      {
+        "type": "mc",
+        "q": "How does the final paragraph present Hortensia?",
+        "options": [
+          "As a role model whom everyone should copy",
+          "As frustrated by her slow times",
+          "As modest and aware that circumstances helped her",
+          "As planning to retire from running"
+        ],
+        "answer": 2,
+        "explain_es": "No se presenta como ejemplo universal y reconoce que 'health, money and luck have all played their part'."
+      },
+      {
+        "type": "gap",
+        "q": "'He told me my body was not old, only ____,' she says.",
+        "answer": "unaccustomed",
+        "accept": [
+          "unaccustomed"
+        ],
+        "explain_es": "Párrafo 3: la frase del médico que ella repite: 'not old, only unaccustomed'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-history-of-silence-review",
+    "title": "Listening to Nothing",
+    "level": "C2",
+    "genre": "book review",
+    "topic": "A review of a nonfiction book about the history of silence",
+    "emoji": "🤫",
+    "words": 526,
+    "focus": "Evaluative language and qualified praise",
+    "paragraphs": [
+      "Silence, it might be supposed, is a poor subject for a history. It leaves no ruins, signs no treaties and produces no portraits. Yet in The Quiet Centuries, the cultural historian Imogen Hartwell sets out to show that the absence of sound has been as contested, as fashionable and as politically charged as any of its noisier counterparts. The result is an erudite, frequently delightful and occasionally exasperating book, one that rewards patience while testing it.",
+      "Hartwell begins in the monasteries of medieval Europe, where silence was not merely tolerated but organised, regulated and enforced. Monks developed elaborate systems of hand signals so as to request bread or salt without breaking their vows, and some of the most absorbing pages of the book reconstruct these vocabularies with evident relish. From there, she moves to the Quaker meeting house, the Victorian reading room and the hushed concert hall, arguing that each represents a distinct understanding of what silence is for: devotion, discipline, concentration or, latterly, a kind of luxury good.",
+      "It is in the later chapters that the argument acquires its sharpest edge. Hartwell contends that quiet, once associated with poverty and isolation, has become a marker of privilege. The wealthy buy it in the form of soundproofed apartments, rural retreats and noise-cancelling headphones, while those on lower incomes are left to live beside motorways and airports. This is a provocative thesis, and Hartwell supports it with a persuasive range of evidence, from urban noise maps to the marketing language of luxury hotels, which now promise silence with the breathlessness once reserved for sea views.",
+      "The book is not without its flaws. Hartwell has a weakness for the anecdote that charms but proves little, and the reader occasionally longs for a firmer sense of direction amid the profusion of hermits, librarians and avant-garde composers. Her treatment of non-European traditions, while respectful, is noticeably thinner than the rest; a single chapter on contemplative practices in Asia cannot bear the weight she places upon it, and one suspects that a more global perspective would have complicated her narrative in illuminating ways.",
+      "Stylistically, Hartwell is a pleasure to read, with a gift for the memorable phrase and an admirable reluctance to hide behind jargon. Her description of the modern open-plan office as 'a cathedral built to the god of interruption' is likely to be quoted for some time. She is especially perceptive on sound as a social signal, noting how the volume of a conversation has long been used to judge a speaker's class and character. On occasion, however, the elegance tips into preciousness, and a handful of passages read less like history than like prose poems composed in a very quiet room.",
+      "Such reservations aside, The Quiet Centuries is an original and timely book. At a moment when attention is relentlessly harvested and noise, both literal and digital, seems inescapable, Hartwell invites us to consider silence not as an empty space but as something made, defended and, increasingly, sold. Readers may not agree with every conclusion, but few will finish the book without listening a little differently to the world around them, or, indeed, to the absence of it."
+    ],
+    "glossary": [
+      [
+        "erudite",
+        "erudito"
+      ],
+      [
+        "exasperating",
+        "exasperante"
+      ],
+      [
+        "vows",
+        "votos (religiosos)"
+      ],
+      [
+        "relish",
+        "deleite, gusto"
+      ],
+      [
+        "hushed",
+        "silencioso, en voz baja"
+      ],
+      [
+        "latterly",
+        "últimamente, en época reciente"
+      ],
+      [
+        "profusion",
+        "profusión, abundancia"
+      ],
+      [
+        "hermits",
+        "ermitaños"
+      ],
+      [
+        "preciousness",
+        "afectación, preciosismo"
+      ],
+      [
+        "relentlessly",
+        "implacablemente, sin tregua"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does the reviewer mean by saying the book 'rewards patience while testing it'?",
+        "options": [
+          "It is too short to be satisfying",
+          "It is worthwhile but sometimes demanding to read",
+          "It should be read slowly over several years",
+          "It is mainly intended for patient academics"
+        ],
+        "answer": 1,
+        "explain_es": "Es un libro valioso ('rewards') pero a veces exasperante ('testing it'), como dice la misma frase."
+      },
+      {
+        "type": "mc",
+        "q": "According to the review, what do Hartwell's later chapters argue?",
+        "options": [
+          "Quiet has become a sign of wealth and privilege",
+          "Silence was more common in poor rural areas today",
+          "Monks invented the first noise-cancelling devices",
+          "Concert halls are becoming noisier"
+        ],
+        "answer": 0,
+        "explain_es": "Párrafo 3: el silencio, antes ligado a la pobreza, 'has become a marker of privilege'."
+      },
+      {
+        "type": "tf",
+        "q": "The reviewer praises Hartwell for avoiding technical jargon.",
+        "answer": "T",
+        "explain_es": "Párrafo 5: elogia su 'admirable reluctance to hide behind jargon'."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 2, the word 'relish' is closest in meaning to…",
+        "options": [
+          "hesitation",
+          "enjoyment",
+          "precision",
+          "irony"
+        ],
+        "answer": 1,
+        "explain_es": "'With evident relish' significa con evidente deleite o disfrute."
+      },
+      {
+        "type": "mc",
+        "q": "What is the reviewer's main criticism in paragraph 4?",
+        "options": [
+          "It ignores medieval monasteries and their hand signals",
+          "Hartwell writes too dryly to hold a reader's attention",
+          "The book is far too long and repeats its main argument",
+          "It relies on anecdotes and treats non-European traditions thinly"
+        ],
+        "answer": 3,
+        "explain_es": "Critica 'a weakness for the anecdote that charms but proves little' y un tratamiento 'noticeably thinner' de tradiciones no europeas."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 3.",
+        "options": [
+          "Silence as a luxury commodity",
+          "Life in a Victorian reading room",
+          "The flaws of the book",
+          "Hartwell's elegant style"
+        ],
+        "answer": 0,
+        "explain_es": "El párrafo 3 expone la tesis de que el silencio se compra: apartamentos insonorizados, retiros, auriculares."
+      },
+      {
+        "type": "tf",
+        "q": "The Quiet Centuries has already won several literary prizes.",
+        "answer": "NG",
+        "explain_es": "La reseña no menciona premios."
+      },
+      {
+        "type": "mc",
+        "q": "Which best summarises the reviewer's overall verdict?",
+        "options": [
+          "Unreservedly enthusiastic",
+          "Largely hostile",
+          "Admiring, with some reservations",
+          "Neutral and purely descriptive"
+        ],
+        "answer": 2,
+        "explain_es": "Lo llama 'original and timely' tras señalar defectos: 'Such reservations aside'."
+      },
+      {
+        "type": "gap",
+        "q": "Hartwell describes the open-plan office as 'a cathedral built to the god of ____'.",
+        "answer": "interruption",
+        "accept": [
+          "interruption"
+        ],
+        "explain_es": "Párrafo 5: 'a cathedral built to the god of interruption'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-secondhand-clothing",
+    "title": "The Afterlife of a T-Shirt",
+    "level": "C2",
+    "genre": "feature article",
+    "topic": "The economics of second-hand clothing markets",
+    "emoji": "👕",
+    "words": 522,
+    "focus": "Complex noun phrases and nominalisation",
+    "paragraphs": [
+      "Drop a bag of unwanted clothes into a charity bin in Manchester or Madrid and you might reasonably assume that its contents will soon be worn by someone in need nearby. In reality, only a modest proportion of donated garments ever reach a shop rail in the country where they were given. The rest embark on a far longer journey, one that turns an act of private generosity into a link in a global commodity chain worth billions of dollars a year.",
+      "The mechanics are surprisingly industrial. Charities, unable to sell more than a fraction of what they receive, pass the surplus to commercial sorting firms. There, workers grade garments at remarkable speed, separating the vintage denim destined for boutiques from the faded cotton fit only for rags. What remains is compressed into tightly bound bales, sold by weight and shipped to markets across West and East Africa, Eastern Europe and parts of Latin America. The buyer of a bale cannot see its contents in advance, which lends every purchase an element of gambling familiar to anyone who has ever bought a mystery box.",
+      "At the receiving end, these bales sustain entire economies. In Accra's sprawling Kantamanto market, thousands of traders, tailors and porters make their living from imported clothing, repairing, restyling and reselling garments that wealthier consumers deemed worthless. For many traders, the profit margin is precarious: a bale containing desirable items can yield a handsome return, while one stuffed with stained or outdated clothes can wipe out weeks of earnings. The local term for the trade, which translates roughly as 'dead white man's clothes', captures with grim humour the assumption that only death could explain such abundance.",
+      "Economists remain divided on whether the trade is, on balance, beneficial. Its advocates point to the employment it generates and to the access it offers to affordable, often good-quality clothing. Its critics argue that the flood of cheap imports has contributed to the decline of domestic textile industries, making it harder for local manufacturers to compete. Several governments have at various times considered restricting the trade, only to discover how deeply it has become woven into livelihoods that would be lost overnight.",
+      "Complicating the picture still further is the changing quality of what is sent. The rise of so-called fast fashion has dramatically increased the volume of clothing discarded in wealthy countries, while reducing its durability. Garments designed to last a season rather than a decade arrive in ever larger quantities and in ever poorer condition. A growing share is simply unsaleable, and it ends up in informal dumps, in rivers or on beaches, transferring the environmental costs of overconsumption to communities that never benefited from it.",
+      "None of this means that donating clothes is futile, still less that the second-hand trade should be dismantled. It does suggest, however, that the moral comfort of the charity bin rests on a somewhat convenient ignorance. The most effective intervention may lie not at the end of the chain but at its beginning: buying fewer, sturdier garments and wearing them for longer. The most sustainable T-shirt, after all, is the one that never needs an afterlife."
+    ],
+    "glossary": [
+      [
+        "commodity chain",
+        "cadena de comercialización de mercancías"
+      ],
+      [
+        "surplus",
+        "excedente"
+      ],
+      [
+        "bales",
+        "fardos, pacas"
+      ],
+      [
+        "sprawling",
+        "extenso, que se extiende sin orden"
+      ],
+      [
+        "porters",
+        "cargadores, maleteros"
+      ],
+      [
+        "deemed",
+        "consideraron, juzgaron"
+      ],
+      [
+        "precarious",
+        "precario, inestable"
+      ],
+      [
+        "livelihoods",
+        "medios de vida, sustento"
+      ],
+      [
+        "durability",
+        "durabilidad"
+      ],
+      [
+        "futile",
+        "inútil, vano"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Which assumption does the writer challenge in paragraph 1?",
+        "options": [
+          "That charities are dishonest about what they collect",
+          "That fashion brands donate most of their unsold surplus",
+          "That second-hand clothes are always of poor quality",
+          "That donated clothes mostly go to people in need nearby"
+        ],
+        "answer": 3,
+        "explain_es": "Dice que suponemos que la ropa la usará 'someone in need nearby', pero solo una pequeña parte llega a las tiendas locales."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer compare buying a bale to buying a mystery box?",
+        "options": [
+          "Buyers take a risk because they cannot inspect the contents",
+          "Bales are usually wrapped and sold as birthday gifts",
+          "The clothes inside a bale are usually brand new",
+          "Traders enjoy the surprise more than the profit"
+        ],
+        "answer": 0,
+        "explain_es": "'The buyer of a bale cannot see its contents in advance': cada compra tiene algo de apuesta."
+      },
+      {
+        "type": "tf",
+        "q": "Most donated clothes are sold in charity shops in the country where they were given.",
+        "answer": "F",
+        "explain_es": "Solo 'a modest proportion' llega a tiendas del país de origen; el resto se exporta."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 3, the word 'precarious' is closest in meaning to…",
+        "options": [
+          "generous",
+          "fixed",
+          "unstable",
+          "illegal"
+        ],
+        "answer": 2,
+        "explain_es": "Un margen 'precarious' es inestable: una paca buena da ganancias y una mala borra semanas de ingresos."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's position in paragraph 4?",
+        "options": [
+          "The trade should be banned immediately by all governments",
+          "The trade has no real effect on local textile industries",
+          "Both sides of the debate are presented without a firm verdict",
+          "Governments have already successfully restricted the trade"
+        ],
+        "answer": 2,
+        "explain_es": "Presenta defensores y críticos ('Economists remain divided') sin tomar partido."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "How sorting firms grade donated clothes",
+          "The economic benefits of donating clothes",
+          "A day in Accra's Kantamanto market",
+          "Fast fashion and the problem of the unsaleable"
+        ],
+        "answer": 3,
+        "explain_es": "El párrafo 5 explica cómo la moda rápida aumenta la ropa de mala calidad que acaba sin poder venderse."
+      },
+      {
+        "type": "tf",
+        "q": "According to the article, fast fashion has made discarded clothing both more plentiful and less durable.",
+        "answer": "T",
+        "explain_es": "Párrafo 5: aumentó 'the volume of clothing discarded' 'while reducing its durability'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the phrase 'the moral comfort of the charity bin rests on a somewhat convenient ignorance' imply?",
+        "options": [
+          "Charity workers deliberately hide the truth from generous donors",
+          "Donors feel good partly because they never see where their clothes go",
+          "Charity bins are badly placed in most European cities",
+          "Donating clothes is morally wrong and should be stopped"
+        ],
+        "answer": 1,
+        "explain_es": "Implica que la satisfacción de donar depende de no saber qué pasa realmente con la ropa."
+      },
+      {
+        "type": "gap",
+        "q": "What remains is compressed into tightly bound ____ and sold by weight.",
+        "answer": "bales",
+        "accept": [
+          "bales"
+        ],
+        "explain_es": "Párrafo 2: 'compressed into tightly bound bales, sold by weight'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-nostalgia",
+    "title": "The Golden Age That Never Was",
+    "level": "C2",
+    "genre": "reflective essay",
+    "topic": "Nostalgia and why we romanticise the past",
+    "emoji": "🎞️",
+    "words": 535,
+    "focus": "Hypothetical and mixed conditionals",
+    "paragraphs": [
+      "My grandfather was convinced that summers used to be longer. When pressed, he would concede that the calendar had not changed, yet he remained certain that the summers of his boyhood had stretched out like warm, unhurried decades, whereas modern summers vanished in a fortnight. I used to find this endearing and faintly ridiculous. Now, well into my thirties, I catch myself saying much the same thing about the music of my teenage years, and I am obliged to reconsider whether he was wrong or merely early.",
+      "The word 'nostalgia' was coined in 1688 by a Swiss medical student, who used it to describe a condition afflicting soldiers posted far from home. It combined the Greek words for 'homecoming' and 'pain', and for well over a century it was treated as a genuine illness, occasionally even a fatal one. Only gradually did it shed its clinical associations and come to signify the bittersweet longing we recognise today. Had it remained a diagnosis, one wonders how many of us would now be on medication for our fondness for the television programmes of our childhood.",
+      "Psychologists have proposed several explanations for our tendency to romanticise the past. One is that memory is selective by design: unpleasant details tend to fade faster than pleasant ones, so that the past is gradually edited into something more agreeable than it was. Another is that we remember most vividly the events of adolescence and early adulthood, a period crowded with firsts. If my own adolescence had been spent in a different decade, I suspect I would now be equally sentimental about its fashions, however dreadful they were.",
+      "It would be easy, and rather fashionable, to dismiss nostalgia as a harmless self-deception at best and a dangerous one at worst. There is, after all, a long tradition of appealing to an imaginary golden age to justify resisting change, and the past invoked in such appeals is often one in which many people had considerably fewer rights and opportunities than they do now. Were we to take all such longings at face value, we would have to believe that civilisation has been in continuous decline since roughly the invention of writing.",
+      "Yet I am reluctant to condemn nostalgia entirely. Research suggests that, in moderation, it can be a source of comfort and continuity, reminding us that our lives possess a narrative and that we have been loved. When I recall my grandfather's kitchen, the smell of coffee and the crackle of the radio, I am not making a claim about the superiority of the 1990s. I am acknowledging that something precious existed and is gone. That is not delusion; it is a form of gratitude tinged with grief.",
+      "The trick, perhaps, is to distinguish between remembering the past and wishing to live in it. The first enriches the present; the second impoverishes it. My grandfather, for all his talk of endless summers, never once suggested that we return to them. He simply wanted someone to know that they had existed. If I could tell him one thing now, it would be that I understand, and that the summers I spent listening to him were, in my memory at least, the longest of all."
+    ],
+    "glossary": [
+      [
+        "endearing",
+        "entrañable, enternecedor"
+      ],
+      [
+        "coined",
+        "acuñó (una palabra)"
+      ],
+      [
+        "afflicting",
+        "que aquejaba, que afectaba"
+      ],
+      [
+        "shed",
+        "desprenderse de"
+      ],
+      [
+        "bittersweet",
+        "agridulce"
+      ],
+      [
+        "vividly",
+        "vívidamente"
+      ],
+      [
+        "dreadful",
+        "espantoso, horrible"
+      ],
+      [
+        "invoked",
+        "invocado"
+      ],
+      [
+        "tinged with",
+        "teñido de, con un matiz de"
+      ],
+      [
+        "impoverishes",
+        "empobrece"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does the writer wonder whether his grandfather 'was wrong or merely early'?",
+        "options": [
+          "He has discovered that summers really were longer in the past",
+          "He now shows the same nostalgic tendency he once found ridiculous",
+          "His grandfather predicted climate change",
+          "He has started to listen to his grandfather's music"
+        ],
+        "answer": 1,
+        "explain_es": "Ahora dice lo mismo sobre la música de su adolescencia, así que su abuelo quizá solo se le adelantó."
+      },
+      {
+        "type": "tf",
+        "q": "Nostalgia was originally regarded as a medical condition.",
+        "answer": "T",
+        "explain_es": "Párrafo 2: se acuñó para describir una afección de soldados y 'was treated as a genuine illness'."
+      },
+      {
+        "type": "mc",
+        "q": "How should the sentence about medication in paragraph 2 be understood?",
+        "options": [
+          "As a serious medical recommendation",
+          "As evidence from a recent study",
+          "As a criticism of modern psychiatry",
+          "As a humorous hypothetical exaggeration"
+        ],
+        "answer": 3,
+        "explain_es": "Es una condicional hipotética humorística: imagina medicarnos por cariño a la televisión infantil."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 5, the phrase 'tinged with' is closest in meaning to…",
+        "options": [
+          "slightly coloured by",
+          "completely replaced by",
+          "hidden by",
+          "opposed to"
+        ],
+        "answer": 0,
+        "explain_es": "'Gratitude tinged with grief' es gratitud con un matiz de dolor."
+      },
+      {
+        "type": "mc",
+        "q": "What is the main point of paragraph 4?",
+        "options": [
+          "Nostalgia can justify resisting change by idealising worse times",
+          "The invention of writing began civilisation's long decline",
+          "Fashionable people are rarely nostalgic about their own past",
+          "Most people enjoyed more rights and opportunities in the past"
+        ],
+        "answer": 0,
+        "explain_es": "Advierte que la apelación a una edad dorada sirve para resistir el cambio y que ese pasado fue peor para muchos."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 3.",
+        "options": [
+          "The origins of the word nostalgia",
+          "A grandfather's kitchen",
+          "Why memory flatters the past",
+          "The dangers of golden ages"
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo 3 explica por qué la memoria embellece el pasado: olvido selectivo y recuerdos vívidos de la juventud."
+      },
+      {
+        "type": "tf",
+        "q": "The writer's grandfather wanted the family to return to the way of life of his boyhood.",
+        "answer": "F",
+        "explain_es": "Párrafo 6: 'never once suggested that we return to them'; solo quería que alguien supiera que existieron."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's final position on nostalgia?",
+        "options": [
+          "It is always a dangerous form of self-deception to be resisted",
+          "It should once again be treated as a genuine medical illness",
+          "It is valuable unless it becomes a wish to live in the past",
+          "It is only really appropriate for elderly people like his grandfather"
+        ],
+        "answer": 2,
+        "explain_es": "Distingue entre recordar el pasado (enriquece) y desear vivir en él (empobrece)."
+      },
+      {
+        "type": "gap",
+        "q": "The first enriches the present; the second ____ it.",
+        "answer": "impoverishes",
+        "accept": [
+          "impoverishes"
+        ],
+        "explain_es": "Párrafo 6: recordar enriquece el presente; querer vivir en el pasado lo empobrece."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-phones-open-letter",
+    "title": "An Open Letter to the Parents of Year 10",
+    "level": "C2",
+    "genre": "open letter",
+    "topic": "Mobile phones in classrooms",
+    "emoji": "📱",
+    "words": 577,
+    "focus": "Polite persuasion with modals and softened requests",
+    "paragraphs": [
+      "Dear parents and carers,",
+      "I am writing to you not as a representative of the school's management, nor as someone who believes that technology is the root of all evil, but as a teacher who has spent the past fifteen years watching the attention of young people change in ways that I find difficult to ignore. From next term, our school will ask pupils to keep their phones switched off and stored in their lockers during lessons. I would like to explain why I support this decision, and why I hope you will too.",
+      "Let me begin with a confession. I am as attached to my own phone as anyone, and I would be the last person to lecture you about screen time. I have, more than once, picked it up to check the weather and emerged twenty minutes later knowing a great deal about the private life of a celebrity whose name I could not previously have told you. If adults with fully developed frontal lobes find these devices so hard to resist, it seems a little unreasonable to expect fourteen-year-olds to resist them during a lesson on subordinate clauses.",
+      "What concerns me is not that pupils use their phones but that their phones, so to speak, use them. A single notification, even one that goes unanswered, is enough to fracture concentration. I have watched a pupil reach the very edge of understanding a difficult poem, only to be pulled away by the vibration of a message and return, a minute later, unable to remember what she had been thinking. Deep thought requires a kind of uninterrupted stillness that, for many young people, has become genuinely unfamiliar.",
+      "I am aware that some of you have reservations, and I would not wish to dismiss them. Many of you, understandably, want to be able to contact your children in an emergency. I would gently point out that the school office has always been, and remains, available for that purpose, and that pupils will be free to use their phones at break and lunchtime. Others among you may worry that the policy is old-fashioned. I would suggest that there is nothing old-fashioned about wanting children to be able to think for forty minutes without interruption.",
+      "Nor is this a rejection of technology in education. We shall continue to use laptops and tablets where they genuinely enrich a lesson, for research, for creative projects and for practising skills that the modern world demands. The distinction is between a tool chosen deliberately for a purpose and a device whose primary design goal is to capture and retain attention. The former belongs in a classroom; the latter, I would argue, is more comfortable in a locker.",
+      "May I ask one favour of you? Policies like this succeed or fail at home as much as at school. If you could talk to your children about why we are doing this, rather than presenting it simply as a rule imposed from above, I believe the transition would be far smoother. You might even consider trying a phone-free dinner once or twice a week. I make no promises, but I suspect the conversation may surprise you.",
+      "Thank you for taking the time to read this, and for the trust you place in us every day. I would be delighted to discuss any concerns at the next parents' evening, or over a cup of coffee at any other time. Yours sincerely, Elena Quiroga, Head of English"
+    ],
+    "glossary": [
+      [
+        "carers",
+        "cuidadores, acudientes"
+      ],
+      [
+        "lecture",
+        "sermonear, dar lecciones"
+      ],
+      [
+        "frontal lobes",
+        "lóbulos frontales"
+      ],
+      [
+        "subordinate clauses",
+        "oraciones subordinadas"
+      ],
+      [
+        "fracture",
+        "romper, fragmentar"
+      ],
+      [
+        "stillness",
+        "quietud, calma"
+      ],
+      [
+        "reservations",
+        "reservas, dudas"
+      ],
+      [
+        "dismiss",
+        "desestimar, descartar"
+      ],
+      [
+        "enrich",
+        "enriquecer"
+      ],
+      [
+        "transition",
+        "transición, cambio"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does the writer begin paragraph 3 with a confession about her own phone?",
+        "options": [
+          "To show that teachers are allowed phones in class",
+          "To complain about celebrity news",
+          "To establish common ground and avoid sounding preachy",
+          "To prove that adults are better at resisting phones"
+        ],
+        "answer": 2,
+        "explain_es": "Admite que ella también se distrae ('I would be the last person to lecture you'), así evita sermonear y se acerca a los padres."
+      },
+      {
+        "type": "tf",
+        "q": "The new policy bans all forms of technology from lessons.",
+        "answer": "F",
+        "explain_es": "Párrafo 6: seguirán usando portátiles y tabletas 'where they genuinely enrich a lesson'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer suggest with 'their phones, so to speak, use them'?",
+        "options": [
+          "Devices control pupils' attention rather than serving them",
+          "Pupils lend their phones to one another",
+          "Phones are too expensive for most families",
+          "Pupils use their phones only for schoolwork"
+        ],
+        "answer": 0,
+        "explain_es": "El juego de palabras indica que el teléfono domina la atención del alumno en lugar de ser una herramienta."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 4, the word 'fracture' is closest in meaning to…",
+        "options": [
+          "strengthen",
+          "measure",
+          "break",
+          "record"
+        ],
+        "answer": 2,
+        "explain_es": "'Fracture concentration' significa romper o fragmentar la concentración."
+      },
+      {
+        "type": "mc",
+        "q": "How does the writer respond to parents' concerns about emergencies?",
+        "options": [
+          "She says real emergencies are extremely rare at the school",
+          "She promises to keep pupils' phones on her own desk",
+          "She suggests parents should simply not worry so much about it",
+          "She mentions the school office and that phones are allowed at breaks"
+        ],
+        "answer": 3,
+        "explain_es": "Párrafo 5: la oficina 'remains available for that purpose' y los alumnos pueden usar el teléfono en el recreo y el almuerzo."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 6.",
+        "options": [
+          "Why laptops are banned",
+          "Technology yes, distraction no",
+          "The history of school lockers",
+          "A favour to ask"
+        ],
+        "answer": 1,
+        "explain_es": "El párrafo distingue entre la herramienta elegida con propósito y el dispositivo diseñado para captar la atención."
+      },
+      {
+        "type": "tf",
+        "q": "Pupils will be allowed to use their phones at lunchtime.",
+        "answer": "T",
+        "explain_es": "Párrafo 5: 'pupils will be free to use their phones at break and lunchtime'."
+      },
+      {
+        "type": "mc",
+        "q": "Which best describes the tone of the letter?",
+        "options": [
+          "Angry and accusatory towards careless parents",
+          "Courteous and persuasive, acknowledging objections",
+          "Formal, strictly legal and impersonal",
+          "Light-hearted and dismissive of any concerns"
+        ],
+        "answer": 1,
+        "explain_es": "Usa modales suaves ('I would gently point out', 'May I ask') y reconoce las dudas de los padres."
+      },
+      {
+        "type": "gap",
+        "q": "Deep thought requires a kind of uninterrupted ____.",
+        "answer": "stillness",
+        "accept": [
+          "stillness"
+        ],
+        "explain_es": "Párrafo 4: 'Deep thought requires a kind of uninterrupted stillness'."
+      }
+    ]
+  },
+  {
+    "id": "r8-c2-grandmother-notebook",
+    "title": "Measurements in Pinches",
+    "level": "C2",
+    "genre": "memoir",
+    "topic": "Learning to cook from a grandparent's handwritten notebook",
+    "emoji": "📓",
+    "words": 551,
+    "focus": "Past habits with 'would' and the past perfect",
+    "paragraphs": [
+      "My grandmother never owned a cookery book. What she owned instead was a school exercise book with a faded blue cover, its pages swollen from decades of steam and spattered with the ghosts of a thousand sauces. When she died, it came to me, wrapped in a tea towel, along with a note in her careful, slanting hand: 'For the one who always asked why.' I had not cooked anything more ambitious than scrambled eggs at the time, and I remember holding the notebook as though it might bite.",
+      "The recipes, I soon discovered, were less instructions than conversations with a reader who already knew the answers. Quantities were given in units that no scientist would recognise: 'a good handful', 'enough to cover', 'salt until it tastes of the sea but not of the beach'. Cooking times were equally elusive. Her recipe for ajiaco, the chicken and potato soup she would make every Sunday of my childhood while the radio murmured in the corner, simply instructed the cook to wait 'until the small potatoes surrender'. I had no idea what surrender looked like in a potato, and nobody left alive could tell me.",
+      "My first attempts were, to put it charitably, educational. I scorched rice, curdled sauces and produced an ajiaco so thin that my partner politely asked whether it was intended to be drunk. Each failure sent me back to the notebook, and each time I read it more slowly, as one reads a letter from someone who is no longer there to explain. Gradually, I began to notice the marginal notes I had overlooked: 'less cumin, Papá complains', 'double this when the cousins come', and, beside one particularly elaborate dessert, simply 'never again'.",
+      "It dawned on me that the notebook was not a manual but a diary. Running through its stained pages was the history of a family: dishes adapted when money was short, others invented for celebrations, a recipe for a cake she had baked for my mother's wedding with the instruction 'make it with patience, she is nervous'. My grandmother had never kept a journal, as far as anyone knew. She had not needed to. She had recorded her life in the only language she trusted completely.",
+      "There came a Sunday, perhaps a year after she died, when I made the ajiaco and the small potatoes did, at last, surrender. They collapsed into the broth exactly as hers used to, thickening it into something golden and consoling, and the kitchen filled with the smell of guascas, the herb she always insisted could not be replaced by anything else. I stood at the stove for a long time without moving. I am not ashamed to say that I cried a little, and that I added no salt, because there was no need.",
+      "I have since filled several notebooks of my own, though mine are tidier and, I suspect, considerably less wise. I find myself writing the same kind of marginal notes she did, warnings and jokes and reminders addressed to some future cook I cannot yet imagine. My measurements, I notice, have grown steadily less precise. Last week I wrote 'garlic until it is enough', and then laughed, because I finally understood that she had never been vague at all. She had simply trusted the reader to learn."
+    ],
+    "glossary": [
+      [
+        "swollen",
+        "hinchadas, abultadas"
+      ],
+      [
+        "spattered",
+        "salpicadas"
+      ],
+      [
+        "slanting",
+        "inclinada (letra)"
+      ],
+      [
+        "elusive",
+        "esquivo, difícil de precisar"
+      ],
+      [
+        "scorched",
+        "quemé, chamusqué"
+      ],
+      [
+        "curdled",
+        "corté (una salsa), hice que se cortara"
+      ],
+      [
+        "marginal notes",
+        "notas al margen"
+      ],
+      [
+        "dawned on",
+        "caer en la cuenta, darse cuenta"
+      ],
+      [
+        "consoling",
+        "reconfortante, consolador"
+      ],
+      [
+        "vague",
+        "vago, impreciso"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does the note 'For the one who always asked why' suggest?",
+        "options": [
+          "The grandmother had noticed the narrator's curiosity about her cooking",
+          "The narrator had often openly criticised her recipes",
+          "The notebook contained answers to the narrator's school homework",
+          "The grandmother wanted the notebook to be published one day"
+        ],
+        "answer": 0,
+        "explain_es": "La nota reconoce al nieto o nieta curioso que siempre preguntaba por qué; por eso le deja el cuaderno."
+      },
+      {
+        "type": "tf",
+        "q": "Before the notebook arrived, the narrator had very little experience of cooking.",
+        "answer": "T",
+        "explain_es": "Párrafo 1: no había cocinado nada 'more ambitious than scrambled eggs'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the narrator describe the recipes as 'less instructions than conversations'?",
+        "options": [
+          "They were written as dialogues between family members",
+          "They had been dictated to the narrator over the telephone",
+          "They assumed knowledge a reader could only gain by cooking",
+          "They included questions for the reader to answer"
+        ],
+        "answer": 2,
+        "explain_es": "Estaban escritas para alguien 'who already knew the answers': medidas como 'a good handful' requieren experiencia."
+      },
+      {
+        "type": "vocab",
+        "q": "In paragraph 2, the word 'elusive' is closest in meaning to…",
+        "options": [
+          "exact and precise",
+          "hard to pin down",
+          "generous and ample",
+          "carefully handwritten"
+        ],
+        "answer": 1,
+        "explain_es": "Los tiempos de cocción eran 'elusive': difíciles de precisar, como 'until the small potatoes surrender'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the narrator realise in paragraph 4?",
+        "options": [
+          "The recipes had been copied from a famous cookbook",
+          "The notebook recorded the history of the family",
+          "The grandmother had kept a secret diary elsewhere",
+          "The wedding cake recipe was unfinished"
+        ],
+        "answer": 1,
+        "explain_es": "'The notebook was not a manual but a diary': en sus páginas estaba la historia de la familia."
+      },
+      {
+        "type": "heading",
+        "q": "Choose the best heading for paragraph 5.",
+        "options": [
+          "A disastrous first attempt at ajiaco",
+          "Starting my own recipe notebooks",
+          "The day the soup finally came right",
+          "The secret of guascas revealed"
+        ],
+        "answer": 2,
+        "explain_es": "En el párrafo 5 las papas por fin 'surrender' y el ajiaco sale como el de la abuela."
+      },
+      {
+        "type": "tf",
+        "q": "The grandmother kept a separate personal diary in addition to her recipe notebook.",
+        "answer": "F",
+        "explain_es": "Párrafo 4: 'My grandmother had never kept a journal, as far as anyone knew'."
+      },
+      {
+        "type": "mc",
+        "q": "What does the narrator finally understand in the last paragraph?",
+        "options": [
+          "That precise measurements are essential in all good cooking",
+          "That the old notebooks should finally be thrown away",
+          "That garlic had been the grandmother's favourite ingredient",
+          "That her vagueness showed trust that the reader would learn"
+        ],
+        "answer": 3,
+        "explain_es": "'She had never been vague at all. She had simply trusted the reader to learn.'"
+      },
+      {
+        "type": "gap",
+        "q": "The recipe told the cook to wait 'until the small potatoes ____'.",
+        "answer": "surrender",
+        "accept": [
+          "surrender"
+        ],
+        "explain_es": "Párrafo 2: 'until the small potatoes surrender'."
+      }
+    ]
+  }
+]
