@@ -8,6 +8,39 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — BORDER HOP, WHERE IS IT Y FIND THEM A PANTALLA COMPLETA
+======================================================================
+
+Sin pasos en Supabase. No se borró contenido, textos ni audios; solo se
+reorganizó dónde aparecen los botones y menús mientras se juega.
+
+  • Al tocar Jugar, el juego ocupa toda la pantalla y se activa la pantalla
+    completa del dispositivo donde el navegador lo permite (en iPhone no
+    existe; igual el juego tapa las barras de la app). Un botón en la barra
+    del juego entra y sale de pantalla completa. Al salir del juego vuelve
+    la vista normal de la app.
+  • Border Hop: el planeta llena la pantalla. La ruta, música, sonido,
+    pantalla completa y Menú flotan arriba; los intentos debajo; la leyenda
+    abajo; la respuesta, pistas, puntos y países van en una columna encima
+    del planeta (computador y celular acostado) o en un panel abajo (celular
+    vertical), con "Puntos y países" plegable para no tapar el globo. Ya no
+    hay que hacer scroll.
+  • Where Is It: la habitación se ve lo más grande posible sin cortarse; la
+    instrucción, la bandeja de objetos, Detrás/Delante, Reiniciar y
+    Comprobar van alrededor de la habitación dentro de la misma pantalla.
+    Las etiquetas (sofa, lamp, TV) ya no quedan encima de las pestañas.
+    Celular vertical: aviso para girarlo y ver la habitación más grande.
+  • Find Them: la multitud llena toda la pantalla. Ronda, tiempo, puntos,
+    racha, la descripción con su audio, el resultado, "Mostrármelo",
+    Siguiente y el vocabulario flotan encima. El zoom va al costado y sus
+    iconos ya se ven (antes salían círculos blancos vacíos). El
+    calentamiento, el modo describir, Adivina quién y el final también se
+    ven dentro de la pantalla del juego.
+  • Prueba nueva (e2e/immersive.spec.ts): los tres juegos en celular
+    vertical, acostado, computador y proyector.
+
+
+======================================================================
 DICIEMBRE 2026 — GLITCH HOP PARA BORDER HOP Y MÚSICA NUEVA POR TEMA EN EL BINGO
 ======================================================================
 

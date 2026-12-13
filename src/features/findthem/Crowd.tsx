@@ -280,10 +280,12 @@ interface Props {
   celebrate?: boolean;
   /** Parte de la multitud que camina (deslizador de dificultad). */
   walkShare?: number;
+  /** Pantalla completa: la multitud llena todo el contenedor (sin marco) y el zoom va al costado. */
+  fill?: boolean;
 }
 
 /** Escena con zoom (rueda / pellizco) y arrastre. Los toques sin movimiento eligen al personaje. */
-export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady, anchors, celebrate = true, walkShare }: Props) {
+export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady, anchors, celebrate = true, walkShare, fill = false }: Props) {
   const traitsList = useMemo(() => world.items.map((p) => p.traits), [world]);
   const resList = useMemo(() => crowdSpriteRes(world), [world]);
   const sprites = useCrowdSprites(traitsList, resList);
@@ -420,12 +422,14 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
   }, [size, world.w, world.h, life.setView]);
 
   const fit = useCallback(() => {
-    const { w } = size;
+    const { w, h } = size;
     if (!w) return;
-    const k = Math.min(limits().max, limits().min * (w < 700 ? 2.6 : 1));
+    // a pantalla completa la escena cubre todo (se recorre arrastrando); en el marco se ve entera
+    const k = fill ? Math.min(limits().max, Math.max(w / world.w, h / world.h))
+      : Math.min(limits().max, limits().min * (w < 700 ? 2.6 : 1));
     view.current = { x: 0, y: 0, k };
     apply();
-  }, [size, world.w, limits, apply]);
+  }, [size, world.w, world.h, limits, apply, fill]);
 
   useLayoutEffect(() => {
     const el = vp.current;
@@ -508,7 +512,8 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
 
   const center = () => ({ x: size.w / 2, y: size.h / 2 });
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-sky-100 select-none" style={{ aspectRatio: `${world.w} / ${world.h}`, maxHeight: 'min(74dvh, calc(100dvh - 240px))', width: '100%', minHeight: 300 }}>
+    <div className={fill ? 'absolute inset-0 overflow-hidden bg-[#9cc7e6] select-none' : 'relative overflow-hidden rounded-2xl border border-black/10 bg-sky-100 select-none'}
+      style={fill ? undefined : { aspectRatio: `${world.w} / ${world.h}`, maxHeight: 'min(74dvh, calc(100dvh - 240px))', width: '100%', minHeight: 300 }}>
       <style>{CSS}</style>
       <div
         ref={vp}
@@ -551,13 +556,13 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
           </div>
         </div>
       )}
-      <div className="absolute right-2 top-2 flex flex-col gap-1.5">
+      <div className={fill ? 'absolute right-[max(10px,env(safe-area-inset-right))] top-1/2 z-[5] flex -translate-y-1/2 flex-col gap-2' : 'absolute right-2 top-2 flex flex-col gap-1.5'} data-testid="ft-zoom">
         {[
           { l: 'Zoom in', i: <Plus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k * 1.4) },
           { l: 'Zoom out', i: <Minus size={18} />, f: () => zoomAt(center().x, center().y, view.current.k / 1.4) },
           { l: 'Fit', i: <Maximize2 size={16} />, f: fit },
         ].map((b) => (
-          <button key={b.l} type="button" aria-label={b.l} onClick={b.f} className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow-md ring-1 ring-black/10 active:scale-95">
+          <button key={b.l} type="button" aria-label={b.l} onClick={b.f} className={fill ? 'grid h-11 w-11 place-items-center rounded-full bg-[#0b1736]/60 text-white shadow-md ring-1 ring-white/20 backdrop-blur-md active:scale-95' : 'grid h-10 w-10 place-items-center rounded-full bg-white/90 text-[#10204a] shadow-md ring-1 ring-black/10 active:scale-95'}>
             {b.i}
           </button>
         ))}
