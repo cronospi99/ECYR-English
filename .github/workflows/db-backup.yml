@@ -1,0 +1,80 @@
+# Daily encrypted backup of the Supabase database (free: GitHub Actions is free
+# for public repositories). The dump is encrypted with AES-256 before upload,
+# because artifacts of a public repository can be downloaded by any GitHub user.
+#
+# One-time setup (GitHub → repo → Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL     Supabase → Connect → "Session pooler" connection string
+#                       (postgresql://postgres.<ref>:<password>@...pooler.supabase.com:5432/postgres)
+#   BACKUP_PASSPHRASE   a long random passphrase. Keep a copy somewhere safe:
+#                       without it the backups cannot be opened.
+# How to restore: docs/respaldos.md
+name: DB backup
+
+on:
+  schedule:
+    - cron: '0 8 * * *'   # every day 08:00 UTC = 3:00 a. m. in Bogotá
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::warning title=Backup not configured::Add the SUPABASE_DB_URL and BACKUP_PASSPHRASE secrets (see docs/respaldos.md). No backup was made."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@v1
+        if: steps.check.outputs.ready == 'true'
+        with:
+          version: latest
+
+      - name: Dump roles, schema and data
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only
+          # Refuse to upload an empty or truncated backup.
+          for f in roles schema data; do test -s "backup/$f.sql" || { echo "backup/$f.sql is empty"; exit 1; }; done
+          grep -q 'CREATE TABLE' backup/schema.sql || { echo "schema.sql has no tables"; exit 1; }
+          ls -la backup
+
+      - name: Encrypt
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          STAMP=$(date -u +%Y-%m-%d)
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          tar -czf - -C backup . | gpg --batch --yes --symmetric --cipher-algo AES256 \
+            --pinentry-mode loopback --passphrase-fd 3 -o "ecyr-db-$STAMP.tar.gz.gpg" 3<<<"$BACKUP_PASSPHRASE"
+          rm -rf backup
+          # Prove the file opens with the passphrase before uploading it.
+          gpg --batch --pinentry-mode loopback --passphrase-fd 3 -d "ecyr-db-$STAMP.tar.gz.gpg" 3<<<"$BACKUP_PASSPHRASE" | tar -tzf - > /dev/null
+          ls -la ecyr-db-*.gpg
+
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          name: ecyr-db-${{ env.STAMP }}
+          path: ecyr-db-*.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error
