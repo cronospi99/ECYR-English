@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cw-01",
+    "title": "Partners in Pollination",
+    "topic": "biology",
+    "text": "Many flowering plants depend on animals such as bees, birds, and bats to carry pollen between blossoms. In return for this service, the visitors usually receive a reward of sweet nectar or protein. Over long periods, both partners can change in ways that make the relationship more efficient. Some flowers have deep tubes that only a bird with a long, curved beak can reach. This close match reduces waste, because pollen is delivered to the right kind of plant instead of being scattered."
+  },
+  {
+    "id": "cw-02",
+    "title": "How Caves Form",
+    "topic": "geology",
+    "text": "Most large caves form in limestone, a rock that slowly dissolves when it comes into contact with slightly acidic water. Rainwater absorbs carbon dioxide from the air and the soil, which turns it into a weak acid. As this water moves through small cracks, it widens them over thousands of years. Eventually, the openings become wide enough to hold streams and even underground lakes. When the water level later drops, the empty chambers remain, and dripping minerals begin to build the stone columns that visitors admire."
+  },
+  {
+    "id": "cw-03",
+    "title": "The Printing Revolution",
+    "topic": "technology",
+    "text": "Before movable type spread across Europe in the fifteenth century, most books were copied slowly by hand. A single volume could take months to finish, so only wealthy institutions could afford large collections. Printing changed this situation by allowing workers to arrange metal letters and produce many identical pages in a short time. As prices fell, more people learned to read, and ideas traveled faster between distant cities. Historians often describe this shift as one of the most important changes in the way knowledge was shared."
+  },
+  {
+    "id": "cw-04",
+    "title": "How Prices Adjust",
+    "topic": "economics",
+    "text": "In a competitive market, the price of a product tends to move toward the point where supply meets demand. When buyers want more of something than sellers can provide, prices usually rise. Higher prices encourage producers to make more, while some customers decide to buy less or choose a substitute. If the opposite happens and goods remain unsold, sellers often lower their prices to attract buyers. Through this constant adjustment, markets can respond to changing conditions without any central plan."
+  },
+  {
+    "id": "cw-05",
+    "title": "Sleep and Memory",
+    "topic": "psychology",
+    "text": "Researchers who study memory have found that sleep plays an important role in how the brain stores new information. During the day, experiences are held in a temporary form that can easily fade. While we rest, the brain appears to replay these experiences and move the most useful details into more stable storage. Students who sleep well after studying often remember more than those who stay awake all night. For this reason, many teachers advise against reviewing for long hours right before an exam."
+  },
+  {
+    "id": "cw-06",
+    "title": "Why Stars Twinkle",
+    "topic": "astronomy",
+    "text": "Stars seem to twinkle because their light passes through many moving layers of air before it reaches our eyes. These layers differ in temperature, and each one bends the light slightly in a different direction. Because the air is always shifting, the image of a star jumps around very quickly. Planets usually shine with a steadier light, since they are much closer and appear as tiny disks rather than single points. Astronomers avoid this problem by placing telescopes on high mountains or sending them into space."
+  },
+  {
+    "id": "cw-07",
+    "title": "Borrowed Words",
+    "topic": "linguistics",
+    "text": "Languages often borrow words from one another when their speakers come into contact through trade, travel, or migration. A borrowed word may keep its original meaning, or it may slowly take on a new one. Its pronunciation also tends to change so that it fits the sound patterns of the new language. Over many generations, speakers may forget that the word was ever foreign at all. Studying these loans helps scholars trace old connections between communities that left few written records."
+  },
+  {
+    "id": "cw-08",
+    "title": "The Rise of Perspective",
+    "topic": "art",
+    "text": "During the Renaissance, Italian painters developed linear perspective, a method for showing depth on a flat surface. Artists drew lines that met at a single point on the horizon, and objects became smaller as they approached it. This technique made rooms, streets, and landscapes look more realistic to viewers. Earlier works had often shown important figures larger than others, regardless of their position in the scene. The new approach reflected a growing interest in careful observation and in the rules that govern how we see the world."
+  },
+  {
+    "id": "cw-09",
+    "title": "Keystone Species",
+    "topic": "ecology",
+    "text": "Ecologists use the term keystone species for an animal or plant that has an unusually large effect on its environment. Sea otters are a familiar example along many rocky coasts. When otters disappear, the sea urchins they normally eat multiply rapidly. The urchins then consume the kelp forests that shelter many kinds of fish and other creatures. As a result, removing a single predator can change the entire community, which is why protecting such species often benefits many others at the same time."
+  },
+  {
+    "id": "cw-10",
+    "title": "Room to Move",
+    "topic": "engineering",
+    "text": "Engineers who design bridges must account for the way materials expand in hot weather and shrink in cold weather. If a long steel structure had no room to move, the resulting forces could crack the concrete or bend the beams. To prevent this damage, builders include small gaps called expansion joints at regular intervals. These joints allow each section to grow or contract safely as the seasons change. Drivers may notice them as metal strips that make a soft sound when tires pass over them."
+  },
+  {
+    "id": "cw-11",
+    "title": "The First Farmers",
+    "topic": "anthropology",
+    "text": "Anthropologists believe that farming began independently in several regions of the world roughly ten thousand years ago. Before this change, most people moved from place to place in search of wild plants and animals. Growing crops allowed families to stay in one location and store food for difficult seasons. Permanent villages soon developed, and populations began to increase steadily. However, early farmers also faced new problems, including poor harvests, crowded living conditions, and diseases that spread more easily among neighbors."
+  },
+  {
+    "id": "cw-12",
+    "title": "Why Iron Rusts",
+    "topic": "chemistry",
+    "text": "Rust forms when iron reacts with oxygen and water, producing a reddish compound that slowly weakens the metal. Unlike the thin layer that protects some other metals, rust is loose and allows moisture to reach the surface below. Salt speeds up the reaction, which is why cars in coastal areas often corrode faster. People protect iron objects by covering them with paint, oil, or a thin coat of zinc. These barriers keep air and water away and can extend the life of tools and structures for many years."
+  }
+]

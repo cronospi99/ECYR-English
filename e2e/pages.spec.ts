@@ -9,6 +9,7 @@ const ROUTES = [
   '/learn/a1/1',
   '/learn/b2/1',
   '/learn/grammar',
+  '/learn/grammar/animations',
   '/learn/foundations',
   '/exams/a1-cp1',
   '/practice',
@@ -26,6 +27,10 @@ const ROUTES = [
   '/plan',
   '/progress',
   '/tasks',
+  '/toefl',
+  '/toefl/academic-passage?set=ap-01',
+  '/toefl/build-sentence?set=set-1',
+  '/toefl/complete-words?set=cw-01',
 ];
 
 for (const path of ROUTES) {

@@ -1,0 +1,346 @@
+[
+  {
+    "id": "an-01",
+    "title": "A Change of Plans",
+    "context_es": "Una profesora habla al comienzo de la clase.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Good morning, everyone. Before we get into today's material, I have a quick change to announce. You may remember that a city planner was going to visit our class next Tuesday to talk about public transportation. Well, her schedule changed, so she'll be joining us on Thursday instead. That means Tuesday will now be a review day for the quiz on the twentieth. To make the most of the visit, I'd like each of you to write one question for our guest and bring it on Thursday. Please write it on paper, not on your phone, so I can collect the questions at the start of class and choose the best ones. Okay, let's get started. Please open your books to chapter six." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the announcement?",
+        "options": [
+          "To explain a change in the class schedule",
+          "To introduce a new course textbook",
+          "To cancel next week's quiz",
+          "To describe a career in city planning"
+        ],
+        "answer": 0,
+        "explain_es": "La profesora dice «I have a quick change to announce»: la visita pasa del martes al jueves. El examen no se cancela; el martes será de repaso para él."
+      },
+      {
+        "q": "What will happen in class on Tuesday?",
+        "options": [
+          "Students will take a quiz",
+          "A city planner will give a talk",
+          "The class will review for a quiz",
+          "Students will visit a bus station"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «Tuesday will now be a review day for the quiz on the twentieth». La urbanista vendrá el jueves, no el martes."
+      },
+      {
+        "q": "What are students asked to do?",
+        "options": [
+          "Read chapter six before Thursday",
+          "Prepare a written question for the guest",
+          "Email their questions to the professor",
+          "Send the guest a thank-you note"
+        ],
+        "answer": 1,
+        "explain_es": "Ella pide «write one question for our guest» en papel. Dice expresamente «not on your phone», así que no se envían por correo; el capítulo seis se abre en clase ese mismo día."
+      }
+    ]
+  },
+  {
+    "id": "an-02",
+    "title": "Be on the Air",
+    "context_es": "Un mensaje transmitido por la emisora de radio del campus.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "You're listening to WCRU, your campus radio station. Here's a quick message for anyone who's ever wanted to be on the air. We're looking for new volunteer hosts for next semester. You don't need any experience. We'll teach you everything, from using the soundboard to planning a one-hour show. Training takes place over two Saturdays in March, and you have to attend both sessions to get your own time slot. Shows can be about almost anything: music, campus sports, science news, even cooking. If you're interested, stop by our studio in the basement of the Media Building and pick up an application. Applications are due March first. Now, back to the music." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the announcement?",
+        "options": [
+          "To advertise a new music program",
+          "To announce changes to the station's schedule",
+          "To report on campus sports events",
+          "To find new radio hosts"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «We're looking for new volunteer hosts for next semester». La música y los deportes son solo ejemplos de posibles temas para los programas."
+      },
+      {
+        "q": "What is required to get a time slot?",
+        "options": [
+          "Previous experience in radio",
+          "Attending two training sessions",
+          "A recommendation from a professor",
+          "A written plan for a full semester"
+        ],
+        "answer": 1,
+        "explain_es": "El locutor dice «you have to attend both sessions to get your own time slot». También aclara «You don't need any experience»."
+      },
+      {
+        "q": "What should interested students do?",
+        "options": [
+          "Call the station during the show",
+          "Send an email before Saturday",
+          "Pick up an application at the studio",
+          "Attend a meeting in March"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «stop by our studio… and pick up an application». Marzo es el mes de la capacitación y de la fecha límite, no de una reunión informativa."
+      }
+    ]
+  },
+  {
+    "id": "an-03",
+    "title": "Weekend Library Closure",
+    "context_es": "Un aviso para los usuarios de la biblioteca de la universidad.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Attention, library users. The main library will be closed this coming Saturday and Sunday while workers replace the heating system on the second and third floors. During the closure, the science library across the street will stay open with extended hours, from eight in the morning until midnight. Please note that books borrowed from the main library can't be returned at the science library this weekend. Instead, use the drop box next to the main entrance. Any books due on Saturday or Sunday will automatically be renewed until Tuesday, so you won't pay any late fees. Study rooms in the science library fill up quickly, so we strongly recommend reserving one online in advance. Thank you for your patience." }
+    ],
+    "questions": [
+      {
+        "q": "What is the announcement mainly about?",
+        "options": [
+          "New rules for reserving study rooms online",
+          "The opening of a new science library",
+          "A temporary closure of the main library",
+          "An increase in late fees"
+        ],
+        "answer": 2,
+        "explain_es": "Empieza con «The main library will be closed this coming Saturday and Sunday». La biblioteca de ciencias ya existe; solo amplía su horario."
+      },
+      {
+        "q": "What does the speaker say about books due this weekend?",
+        "options": [
+          "Their due date will be extended automatically",
+          "They must be returned to the science library",
+          "They can be returned by mail",
+          "They will be charged a small fee"
+        ],
+        "answer": 0,
+        "explain_es": "Escuchas «will automatically be renewed until Tuesday, so you won't pay any late fees». Además, los libros «can't be returned at the science library»."
+      },
+      {
+        "q": "What does the speaker recommend that students do?",
+        "options": [
+          "Return their books before Friday",
+          "Study at home during the weekend",
+          "Ask a librarian to renew their books",
+          "Book a study room ahead of time"
+        ],
+        "answer": 3,
+        "explain_es": "La recomendación es «reserving one online in advance», es decir, reservar una sala de estudio. La renovación de libros es automática, no hay que pedirla."
+      }
+    ]
+  },
+  {
+    "id": "an-04",
+    "title": "Field Trip Update",
+    "context_es": "Un mensaje para los estudiantes de un curso de geología.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "Hi everyone, this is a message for students in Geology one oh one. Our field trip to Pine Ridge Quarry on Friday is still on, but there are two changes. First, because of road construction on Highway nine, the bus will leave at seven fifteen instead of eight, so please be at the north parking lot by seven. If you're not there, the bus can't wait. Second, the quarry now requires everyone to wear closed-toe boots, not sneakers, for safety reasons. Hard hats will be provided, so you don't need to bring your own. Lunch is not included this time, so pack something to eat and plenty of water. We should be back on campus around four. See you Friday." }
+    ],
+    "questions": [
+      {
+        "q": "Why is the speaker making this announcement?",
+        "options": [
+          "To cancel a field trip because of construction",
+          "To share updates about a trip",
+          "To ask for volunteers to drive students",
+          "To explain the rules of a geology lab"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «is still on, but there are two changes». La excursión no se cancela; la construcción solo adelanta la salida del bus."
+      },
+      {
+        "q": "Why will the bus leave earlier than planned?",
+        "options": [
+          "The quarry closes early on Fridays",
+          "Students must eat lunch before the tour",
+          "There is a safety talk before the visit",
+          "Construction is affecting a highway"
+        ],
+        "answer": 3,
+        "explain_es": "La razón es «because of road construction on Highway nine». La seguridad se menciona por las botas, no por el horario."
+      },
+      {
+        "q": "What are students told to bring?",
+        "options": [
+          "Their own lunch and appropriate boots",
+          "A hard hat and a notebook",
+          "Some money to buy lunch at the quarry's cafeteria",
+          "A signed permission form"
+        ],
+        "answer": 0,
+        "explain_es": "Deben llevar «closed-toe boots» y «pack something to eat». Los cascos «will be provided», así que no hace falta llevarlos."
+      }
+    ]
+  },
+  {
+    "id": "an-05",
+    "title": "Photography Club Meeting",
+    "context_es": "Un recordatorio para los miembros de un club estudiantil.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Hello, photographers! This is a reminder that the Photography Club's monthly meeting is this Wednesday at six in Room one fourteen of the Arts Center. This month, we're doing something a little different. Instead of a guest speaker, we'll have a photo swap. Each member should bring two printed photos, any size up to eight by ten inches, that you took this semester. We'll display them around the room, and everyone will vote for a favorite in three categories: nature, people, and architecture. Winners get their photos printed in the campus magazine. Oh, and new members are always welcome, even if you only take pictures with your phone. Snacks will be provided." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the announcement?",
+        "options": [
+          "To introduce a guest photographer",
+          "To announce the winners of a contest",
+          "To give details about an upcoming club meeting",
+          "To advertise a photography class"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «a reminder that the Photography Club's monthly meeting is this Wednesday» y luego los detalles. Este mes no habrá «guest speaker», y los ganadores aún no se conocen."
+      },
+      {
+        "q": "What should members bring to the meeting?",
+        "options": [
+          "A camera and a tripod",
+          "Two printed photographs",
+          "A list of favorite photographers",
+          "A short description of their work"
+        ],
+        "answer": 1,
+        "explain_es": "La instrucción es «Each member should bring two printed photos». No se menciona traer equipo."
+      },
+      {
+        "q": "What can be inferred about the club?",
+        "options": [
+          "Members do not need professional equipment",
+          "It meets every Wednesday",
+          "Only art students can join",
+          "It publishes its own magazine every semester"
+        ],
+        "answer": 0,
+        "explain_es": "Si aceptan miembros «even if you only take pictures with your phone», no hace falta equipo profesional. La reunión es «monthly», no semanal, y la revista es del campus."
+      }
+    ]
+  },
+  {
+    "id": "an-06",
+    "title": "Welcome to the Museum",
+    "context_es": "Un guía habla a un grupo de visitantes en un museo.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "Good afternoon, and welcome to the Riverside Museum of Natural History. Our guided tour will last about seventy-five minutes. We'll begin here in the Hall of Minerals, then move upstairs to see our new dinosaur exhibit, and we'll finish in the ocean gallery. Please stay with the group, since some areas are closed to the public today for cleaning. Photography is allowed everywhere except in the butterfly room, where camera flashes can disturb the insects. If you have a question during the tour, feel free to raise your hand at any time. And at the end, I'll give each of you a discount coupon for the gift shop. All right, if everyone's ready, please follow me to the first display." }
+    ],
+    "questions": [
+      {
+        "q": "What is the purpose of the talk?",
+        "options": [
+          "To explain the history of the museum",
+          "To describe a new butterfly exhibit",
+          "To announce that the museum is closing early",
+          "To prepare visitors for a guided tour"
+        ],
+        "answer": 3,
+        "explain_es": "El guía da la duración, el recorrido y las reglas de «Our guided tour». La exposición nueva es la de dinosaurios, no la de mariposas."
+      },
+      {
+        "q": "Where are visitors asked not to take pictures?",
+        "options": [
+          "In the Hall of Minerals",
+          "In the dinosaur exhibit",
+          "In the butterfly room",
+          "In the ocean gallery"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «Photography is allowed everywhere except in the butterfly room». En las demás salas sí se puede fotografiar."
+      },
+      {
+        "q": "Why does the guide ask visitors to stay with the group?",
+        "options": [
+          "The tour is running late",
+          "Some parts of the museum are not open today",
+          "The gift shop is about to close",
+          "The building is very easy to get lost in"
+        ],
+        "answer": 1,
+        "explain_es": "La razón que da es «since some areas are closed to the public today for cleaning». Nunca dice que el edificio sea confuso."
+      }
+    ]
+  },
+  {
+    "id": "an-07",
+    "title": "Water Shutoff Notice",
+    "context_es": "Un aviso para los residentes de una residencia estudiantil.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Attention, residents of Maple Hall. This is a notice from Facilities Management. On Tuesday, from nine in the morning until about three in the afternoon, the water will be shut off in the entire building while we repair a main pipe. During that time, sinks, showers, and toilets won't work. Restrooms on the first floor of the student center next door will be available. We suggest filling a few bottles of drinking water on Monday night. Also, when the water comes back on, it may look a little brown for a few minutes. That's normal. Just let the tap run until it's clear. If you notice any leaks after the repair, please report them right away using the online maintenance form." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the notice?",
+        "options": [
+          "To warn about a water shutoff",
+          "To ask residents to report broken showers",
+          "To announce the opening of new restrooms",
+          "To explain how to fill out the online maintenance form"
+        ],
+        "answer": 0,
+        "explain_es": "El aviso informa que «the water will be shut off in the entire building» el martes. El formulario solo se menciona al final, para reportar fugas."
+      },
+      {
+        "q": "What does the speaker say about the water after the repair?",
+        "options": [
+          "It will be colder than usual",
+          "It should not be used for drinking for a day",
+          "It will have a slight chemical smell at first",
+          "It may be discolored for a short time"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «it may look a little brown for a few minutes. That's normal». No se dice que no se pueda beber durante un día."
+      },
+      {
+        "q": "What are residents advised to do on Monday night?",
+        "options": [
+          "Move their belongings away from the pipes",
+          "Take a shower at the student center",
+          "Store some drinking water",
+          "Check their rooms for leaks"
+        ],
+        "answer": 2,
+        "explain_es": "La sugerencia es «filling a few bottles of drinking water on Monday night». Revisar fugas es algo para después de la reparación."
+      }
+    ]
+  },
+  {
+    "id": "an-08",
+    "title": "Park Cleanup Day",
+    "context_es": "Un grupo estudiantil hace una invitación a toda la comunidad universitaria.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "Hey everyone, this is Green Campus with an invitation. On Saturday, April twelfth, we're organizing a volunteer cleanup at Willow Creek Park, just ten minutes from campus. We'll be picking up litter along the creek and planting about fifty young trees donated by the city. No experience is necessary, and we'll provide gloves, tools, and bags. Just wear clothes that can get dirty. A free shuttle will leave from the front of the library at eight thirty and bring everyone back by one. Space on the shuttle is limited to forty people, so please sign up on our website by Wednesday. Volunteers will also receive a certificate for four hours of community service." }
+    ],
+    "questions": [
+      {
+        "q": "What is the announcement mainly about?",
+        "options": [
+          "A new park that recently opened near campus",
+          "A class about protecting local rivers",
+          "A city program that sells young trees",
+          "An outdoor volunteer event"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «we're organizing a volunteer cleanup at Willow Creek Park». Los árboles fueron «donated by the city», no se venden."
+      },
+      {
+        "q": "What will the organizers provide?",
+        "options": [
+          "Gloves, tools, and bags",
+          "Lunch and drinks",
+          "Work clothes and boots",
+          "Young trees for volunteers to take home"
+        ],
+        "answer": 0,
+        "explain_es": "El anuncio dice «we'll provide gloves, tools, and bags». La ropa la pone cada voluntario: «wear clothes that can get dirty»."
+      },
+      {
+        "q": "Why should students sign up by Wednesday?",
+        "options": [
+          "The city needs to know how many trees to send",
+          "The shuttle has a limited number of seats",
+          "Certificates must be printed out in advance",
+          "The park closes to visitors on weekends"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «Space on the shuttle is limited to forty people, so please sign up… by Wednesday». Los certificados se mencionan, pero no son la razón del plazo."
+      }
+    ]
+  }
+]

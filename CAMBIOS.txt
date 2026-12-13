@@ -8,6 +8,38 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TOEFL iBT: PREPARACIÓN CON EL FORMATO DE 2026
+======================================================================
+
+Sin pasos en Supabase y gratis (usa las mismas voces y la misma
+corrección con IA que ya tenían los exámenes). No se cambió ni se borró
+nada existente: el simulador IELTS sigue igual y la sección nueva enlaza
+a él.
+
+  • Nueva sección TOEFL (/toefl, en el menú junto a IELTS) con el formato
+    vigente desde enero de 2026: cuatro secciones, doce tipos de tarea y
+    bandas de 1 a 6 (con su equivalencia aproximada al MCER).
+  • Reading: Complete the Words (12 párrafos), Read in Daily Life (14
+    textos, 36 preguntas) y Read an Academic Passage (8 textos, 40
+    preguntas).
+  • Listening, con voces distintas por persona: Listen and Choose a
+    Response (30 frases), Conversation (8), Announcement (8) y Academic
+    Talk (8). Dos escuchas por audio y transcripción al revisar.
+  • Writing: Build a Sentence (30 oraciones para ordenar, 8 con palabra
+    que sobra), Write an Email (8) y Academic Discussion (8), con reloj
+    de 7 y 10 minutos, conteo de palabras, lista de chequeo, respuesta
+    modelo y corrección con IA opcional. El texto queda para el docente.
+  • Speaking: Listen and Repeat (8 juegos de 7 frases, calificadas
+    palabra por palabra con el reconocimiento de voz) y Take an Interview
+    (10 entrevistas de 4 preguntas, 45 segundos cada una, con
+    transcripción y corrección con IA opcional).
+  • Todo el material es original (no se copió de ETS). Cada práctica da
+    XP con ref toefl:<tarea>:<práctica> y muestra la banda estimada.
+  • Prueba nueva: npm run test:toefl (también corre en npm test). Las
+    pruebas de páginas (e2e) ahora abren /toefl, tres prácticas TOEFL y
+    /learn/grammar/animations.
+
+======================================================================
 DICIEMBRE 2026 — INSTALAR COMO APP (IPHONE Y ANDROID)
 ======================================================================
 

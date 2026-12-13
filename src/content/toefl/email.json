@@ -1,0 +1,138 @@
+[
+  {
+    "id": "em-01",
+    "title": "Asking for an extension",
+    "situation": "You are taking a history course with Professor Lin. Your research paper is due on Friday, but you were sick for most of the week and could not visit the city archive where your sources are kept. Write an email to Professor Lin.",
+    "to": "Professor Lin",
+    "bullets": [
+      "Explain why you have not been able to finish the paper",
+      "Ask for a specific amount of extra time",
+      "Describe the work you have already completed"
+    ],
+    "model": "Dear Professor Lin,\nI am writing about the research paper that is due this Friday. Unfortunately, I had the flu for most of this week, so I was not able to visit the city archive, where most of my primary sources are kept.\nI would be very grateful if you could give me three extra days, which would allow me to submit the paper next Monday. I understand that this is a lot to ask, and I can provide a note from the campus health center if necessary.\nSo far, I have finished my outline and the introduction, and I have drafted about half of the background section. I only need two more visits to the archive to complete the analysis.\nThank you very much for considering my request.\nBest regards,\nAlex",
+    "tips_es": [
+      "Mantén un registro formal: empieza con \"Dear Professor Lin,\" y nunca con \"Hi teacher\" ni solo con el apellido.",
+      "Pide el favor con cortesía usando \"I would be very grateful if you could...\" en lugar de \"I want more time\".",
+      "Evita el error \"I was sick the last week\": en inglés se dice \"last week\", sin artículo."
+    ]
+  },
+  {
+    "id": "em-02",
+    "title": "Complaining about a damaged order",
+    "situation": "Two weeks ago you ordered a desk lamp from an online store called Brightline Home. When the package arrived, the glass shade was cracked and the lamp does not turn on. You need a working lamp for studying at night. Write an email to the store's customer service team.",
+    "to": "Brightline Home Customer Service",
+    "bullets": [
+      "Describe the product you ordered and the problem with it",
+      "Explain how the problem affects you",
+      "Request a specific solution"
+    ],
+    "model": "Dear Customer Service Team,\nI am writing about order number 48213, a white adjustable desk lamp that I bought on your website two weeks ago. When the package arrived yesterday, the glass shade was cracked, and the lamp did not turn on, even after I tried two different outlets and a new bulb.\nThis is quite inconvenient for me, because I bought the lamp specifically for studying at night. My room is very dark in the evening, and I have important exams over the next few weeks.\nI would like you to send me a replacement lamp as soon as possible. If that is not possible, I would appreciate a full refund, including the shipping cost. I am happy to return the damaged lamp, and I have attached photos of the damage.\nThank you for your help.\nSincerely,\nAlex",
+    "tips_es": [
+      "Sé firme pero educado: una queja eficaz describe hechos concretos (número de pedido, fecha, qué falla) sin insultos ni mayúsculas.",
+      "Para pedir la solución, usa \"I would like you to send me a replacement\" o \"I would appreciate a full refund\".",
+      "Evita \"The lamp came broken\": es más natural y preciso decir \"The lamp arrived damaged\" o \"the glass shade was cracked\"."
+    ]
+  },
+  {
+    "id": "em-03",
+    "title": "Inviting a guest speaker",
+    "situation": "You are the president of your university's Astronomy Club. Last month, you attended a public talk by Dr. Rivera, a researcher who builds small telescopes. You would like Dr. Rivera to speak at one of your club's meetings. Write an email to Dr. Rivera.",
+    "to": "Dr. Rivera",
+    "bullets": [
+      "Introduce yourself and your club",
+      "Invite Dr. Rivera and suggest a date and a topic",
+      "Explain what the club can arrange for the visit"
+    ],
+    "model": "Dear Dr. Rivera,\nMy name is Alex, and I am the president of the Astronomy Club at Northfield University. Our club has about forty members, and we meet every two weeks to share observations and organize stargazing nights.\nI attended your public talk at the science museum last month, and our members would be delighted if you could speak at one of our meetings. Would Thursday, March 12, at 6 p.m. work for you? We would especially love to hear how you design small telescopes that students can build on a limited budget.\nWe can reserve a lecture hall with a projector, and one of our members would be happy to meet you at the campus entrance. We can also cover your parking.\nThank you for considering our invitation. I look forward to hearing from you.\nKind regards,\nAlex",
+    "tips_es": [
+      "Preséntate en la primera frase (\"My name is Alex, and I am the president of...\") porque el destinatario no te conoce.",
+      "Propón una fecha concreta con una pregunta amable: \"Would Thursday, March 12, work for you?\".",
+      "Evita \"I invite you to...\", que suena brusco en inglés; es más natural \"We would be delighted if you could...\"."
+    ]
+  },
+  {
+    "id": "em-04",
+    "title": "Reporting a repair to a landlord",
+    "situation": "You rent an apartment from Mr. Patel. For the past few days, the kitchen faucet has been leaking, and now there is water under the sink. You are worried about damage to the cabinet. Write an email to Mr. Patel.",
+    "to": "Mr. Patel",
+    "bullets": [
+      "Describe the problem and when it started",
+      "Explain why it needs attention soon",
+      "Suggest times when a repair person can visit"
+    ],
+    "model": "Dear Mr. Patel,\nI am writing to let you know about a problem in the kitchen of my apartment, unit 3B. The faucet started dripping last Saturday, and since then the leak has become worse. Now there is also a small pool of water under the sink every morning.\nI think the problem should be fixed soon, because the water is starting to damage the bottom of the cabinet, and the wood already looks swollen. I am also worried that the water could reach the floor.\nA repair person could come any weekday after 4 p.m., or on Saturday morning before noon. If those times are not convenient, please let me know, and I will do my best to adjust my schedule.\nThank you in advance for your help.\nBest wishes,\nAlex",
+    "tips_es": [
+      "Usa un tono respetuoso pero claro: el objetivo es que el arrendador actúe pronto, así que explica el riesgo concreto.",
+      "Una frase útil para abrir: \"I am writing to let you know about a problem in...\".",
+      "No digas \"the faucet is dripping since Saturday\": con \"since\" se usa el presente perfecto, \"has been dripping since Saturday\"."
+    ]
+  },
+  {
+    "id": "em-05",
+    "title": "Asking a library about a lost item",
+    "situation": "Yesterday afternoon you studied on the third floor of the campus library. When you got home, you realized that you had left your graphing calculator there. You need it for a math exam next week. Write an email to the library's front desk.",
+    "to": "Ms. Okafor, Library Services",
+    "bullets": [
+      "Describe the item you lost",
+      "Explain when and where you think you left it",
+      "Ask how you can get it back if it is found"
+    ],
+    "model": "Dear Ms. Okafor,\nI am writing to ask whether anyone has turned in a graphing calculator that I lost in the library. It is a black calculator in a gray fabric case, and my name is written on a small sticker on the back.\nI believe I left it yesterday afternoon on the third floor, at one of the long tables near the windows in the quiet study area. I was there from about 2 p.m. until 5 p.m., and I only noticed it was missing when I got home.\nIf the calculator is found, could you please tell me how I can pick it up? I need it for a math exam next Tuesday, so I can come to the front desk at any time that is convenient.\nThank you very much for your help.\nBest regards,\nAlex",
+    "tips_es": [
+      "Da detalles que permitan identificar el objeto (color, estuche, nombre), porque así es más fácil que lo encuentren.",
+      "Para preguntar con cortesía, usa una pregunta indirecta: \"I am writing to ask whether anyone has turned in...\".",
+      "Cuidado con \"lose\" (perder) y \"loose\" (suelto/flojo): en este correo siempre es \"lose / lost\"."
+    ]
+  },
+  {
+    "id": "em-06",
+    "title": "Proposing a change to a group project",
+    "situation": "You are working on a group presentation about renewable energy with three classmates. The current plan is for each person to write a separate section, but you think the sections will not connect well. The presentation is in two weeks. Write an email to your group.",
+    "to": "Jordan, Mia, and Sam",
+    "bullets": [
+      "Explain the problem with the current plan",
+      "Propose a specific change",
+      "Ask your teammates for their opinion by a certain date"
+    ],
+    "model": "Hi Jordan, Mia, and Sam,\nI have been thinking about our presentation on renewable energy, and I am a little worried about our current plan. Since each of us is writing a separate section, I think the parts might repeat information or use very different styles, so the presentation may not feel connected.\nI would like to suggest a small change. What if we met for one hour this Thursday to agree on a common outline and a single slide design? After that, each person could still write one section, but we would also review each other's slides before the final rehearsal.\nCould you let me know what you think by Wednesday evening? If you have a better idea, I am completely open to it.\nThanks, and talk soon,\nAlex",
+    "tips_es": [
+      "Con compañeros puedes usar un registro semiformal (\"Hi Jordan, Mia, and Sam,\"), pero sigue siendo cortés y organizado.",
+      "Para proponer sin imponer, usa \"What if we...?\" o \"I would like to suggest...\".",
+      "Evita sonar acusador (\"your sections are bad\"); habla del plan, no de las personas, y usa \"we\" en lugar de \"you\"."
+    ]
+  },
+  {
+    "id": "em-07",
+    "title": "Thanking a mentor and asking for a reference",
+    "situation": "During your first year at college, Ms. Howard, the coordinator of the writing center, met with you every week to help you improve your essays. You are now applying for a summer internship at a science magazine. Write an email to Ms. Howard.",
+    "to": "Ms. Howard",
+    "bullets": [
+      "Thank Ms. Howard for specific help she gave you",
+      "Explain the opportunity you are applying for",
+      "Ask whether she would be willing to write a reference letter"
+    ],
+    "model": "Dear Ms. Howard,\nI hope you are doing well. I wanted to thank you again for meeting with me every week during my first year. Your advice on organizing my ideas and writing clear introductions completely changed the way I write, and my grades improved a lot as a result.\nI am now applying for a summer internship at Discovery Lane, a science magazine for teenagers. Interns help research articles and write short news pieces, so the position combines my interest in biology with the writing skills you helped me develop.\nWould you be willing to write a reference letter for me? The deadline is April 15, and I would be happy to send you my résumé and a sample of my recent work.\nThank you for considering it.\nWarm regards,\nAlex",
+    "tips_es": [
+      "Agradece algo concreto (por ejemplo, la organización de ideas), no solo \"thanks for everything\"; así el agradecimiento suena sincero.",
+      "Pide la carta dejando libertad para decir que no: \"Would you be willing to write a reference letter for me?\".",
+      "No olvides la fecha límite y ofrece materiales útiles; omitir el plazo es un error común que obliga a escribir otro correo."
+    ]
+  },
+  {
+    "id": "em-08",
+    "title": "Requesting information about a volunteer program",
+    "situation": "You saw a poster about Green Trails, a program in which volunteers help maintain hiking paths in a nearby park. You are interested, but you have classes on weekdays and have never done this kind of work. Write an email to the program coordinator.",
+    "to": "Green Trails Volunteer Coordinator",
+    "bullets": [
+      "Explain how you heard about the program and why you are interested",
+      "Ask about the time commitment and schedule",
+      "Ask whether any training or equipment is provided"
+    ],
+    "model": "Dear Volunteer Coordinator,\nI recently saw a poster about the Green Trails program on the bulletin board at my university, and I am very interested in joining. I go hiking in the park almost every month, and I would love to help keep the trails safe and clean for other visitors.\nCould you tell me how many hours per month volunteers are expected to work? Because I have classes from Monday to Friday, I would like to know whether there are activities on weekends.\nI would also like to ask whether volunteers receive any training. I have never done trail maintenance before, so I am not sure what to expect. In addition, do I need to bring my own gloves or tools?\nThank you for your time. I look forward to your reply.\nSincerely,\nAlex",
+    "tips_es": [
+      "Cuando no conoces el nombre del destinatario, empieza con su cargo: \"Dear Volunteer Coordinator,\".",
+      "Varía la forma de preguntar: \"Could you tell me...?\", \"I would like to know whether...\", \"I would also like to ask...\".",
+      "En preguntas indirectas no inviertas el orden: escribe \"whether there are activities\", no \"whether are there activities\"."
+    ]
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ad-01",
+    "course": "Environmental Science",
+    "professor": "This week we are looking at how cities can reduce air pollution and traffic. Several cities around the world have closed their historic centers to private cars, allowing only pedestrians, bicycles, buses, and delivery vehicles. Supporters say these car-free zones make the air cleaner and the streets more pleasant. Critics argue that they hurt local businesses and make life harder for people who cannot easily walk or cycle. What do you think? Should cities close their downtown areas to private cars? Why or why not?",
+    "posts": [
+      {
+        "name": "Paula",
+        "text": "I think cities should definitely close their downtown areas to cars. When I visited a city with a pedestrian center, the streets were quiet and full of people sitting outside cafés. Without constant traffic, the air was noticeably fresher, and walking around felt much safer, especially for children and older adults."
+      },
+      {
+        "name": "Kenji",
+        "text": "I disagree with a complete ban. Many people depend on their cars to reach the city center, especially those who live in suburbs with poor bus service. If they cannot drive downtown, they will simply shop somewhere else, and small stores in the center could lose many of their customers."
+      }
+    ],
+    "model": "In my opinion, cities should close their downtown areas to private cars, but only after they improve public transportation. Kenji makes a fair point that people from the suburbs need a way to reach the center, so a ban without alternatives would be unfair. However, I think the solution is to offer reliable options rather than to keep the cars. For example, a city could create large parking lots at the edge of downtown, with frequent and inexpensive shuttle buses into the center. This would keep the streets clean while still welcoming visitors. Another benefit that has not been mentioned is space. Streets and parking spaces take up a huge amount of land in city centers, and without cars, that land could become parks, bike lanes, or outdoor markets that attract even more shoppers.",
+    "tips_es": [
+      "Una posición matizada (\"yes, but only after...\") es válida y suele sonar más madura, siempre que sea clara desde la primera frase.",
+      "Para reconocer a un compañero antes de rebatirlo, usa \"Kenji makes a fair point that..., however...\".",
+      "No repitas los ejemplos de Paula (aire limpio, seguridad); aporta una razón nueva, como el uso del espacio urbano."
+    ]
+  },
+  {
+    "id": "ad-02",
+    "course": "Education",
+    "professor": "Many universities now record their lectures and post the videos online for students to watch at any time. Some instructors believe this is an excellent study tool, since students can review difficult explanations as often as they need. Others worry that recorded lectures encourage students to skip class and lose the benefits of learning together in person. Before our next session, I would like to hear your views and your reasoning. Should universities record all lectures and make them available online?",
+    "posts": [
+      {
+        "name": "Daniel",
+        "text": "I believe all lectures should be recorded. Sometimes professors explain complex ideas very quickly, and it is impossible to write everything down. With a recording, I can pause the video, check my notes, and listen again until I understand. This is especially helpful for students who are learning in their second language."
+      },
+      {
+        "name": "Amara",
+        "text": "I think recording every lecture is a mistake. When students know a video will be available, many of them stop attending class and plan to watch it later, but later never comes. Being in the classroom keeps us accountable, and we also lose the chance to ask questions and participate in discussions."
+      }
+    ],
+    "model": "I agree with Daniel that universities should record their lectures, although I understand Amara's concern about attendance. In my view, recordings are most valuable for students who have no choice about missing class. For instance, a student who is sick for a week, or one who has to work an extra shift to pay for school, can keep up with the material instead of falling behind. Without recordings, these students often have to rely on a classmate's incomplete notes. As for attendance, I think professors can solve that problem in other ways. They could include short in-class activities that count toward the final grade, so students still have a strong reason to come. That way, the recordings become a support for learning rather than a replacement for being there, and everyone benefits.",
+    "tips_es": [
+      "Puedes apoyar a un compañero y, a la vez, responder a la preocupación del otro: \"I agree with Daniel..., although I understand Amara's concern about...\".",
+      "Introduce tu ejemplo nuevo con \"For instance,\" y hazlo concreto (un estudiante enfermo o que trabaja).",
+      "Evita \"assist to class\" (calco de \"asistir a clase\"); en inglés se dice \"attend class\"."
+    ]
+  },
+  {
+    "id": "ad-03",
+    "course": "Child Psychology",
+    "professor": "Parents use different methods to teach children about money. Some give their children a fixed weekly allowance, no matter what, so they can practice saving and making choices. Others pay their children only when they complete specific chores, such as washing dishes or cleaning their rooms, in order to connect money with effort. Each approach teaches a different lesson. Which approach do you think is better for children: a fixed allowance or payment for chores? Why?",
+    "posts": [
+      {
+        "name": "Lucas",
+        "text": "In my opinion, paying children for chores is the better option. It teaches them that money is earned through work, which is how the real world operates. When I was young, I earned a little money by helping in the garden, and I valued every coin because I knew how hard I had worked for it."
+      },
+      {
+        "name": "Priya",
+        "text": "I prefer a fixed allowance. Chores are part of living in a family, and children should help at home because everyone shares the space, not because they get paid. If we pay them for every task, they may refuse to help unless there is money involved. An allowance simply teaches them how to manage a budget."
+      }
+    ],
+    "model": "I think a fixed allowance is the better approach, mainly because of what it teaches about planning. Priya is right that children should help at home simply because they are part of the family. I would add that a regular allowance lets children practice budgeting in a realistic way. When they know exactly how much money they will receive each week, they can set goals, such as saving for three weeks to buy a book or a game. If the amount changes depending on chores, it is much harder to plan, and the lesson about saving becomes weaker. Of course, Lucas makes a good point about connecting money with effort. However, children can learn that lesson later, through a part-time job or extra projects, once they already have basic habits of saving and spending carefully.",
+    "tips_es": [
+      "Dedica la mayor parte de tu respuesta a tu razón nueva (planificar y ahorrar) en lugar de repetir lo que dijo Priya.",
+      "Para conceder un punto al otro estudiante antes de cerrar, usa \"Of course, Lucas makes a good point about..., however...\".",
+      "Recuerda que \"chores\" son tareas domésticas y \"homework\" son tareas escolares; no los confundas."
+    ]
+  },
+  {
+    "id": "ad-04",
+    "course": "Business Management",
+    "professor": "Some companies have started testing a four-day workweek. Employees work four longer days, for example ten hours each, and then have three days off. Supporters claim that workers become more rested and productive, while companies can attract talented employees. Critics say long workdays are exhausting and that some businesses, such as stores or clinics, need staff available five or more days a week. Please support your position with reasons or examples. Should more companies adopt a four-day workweek?",
+    "posts": [
+      {
+        "name": "Tomás",
+        "text": "I support the four-day workweek. Having a three-day weekend gives people time to rest, spend time with their families, and take care of personal tasks. When workers come back on Monday, they feel refreshed and focused, so they get more done in four days than they used to in five."
+      },
+      {
+        "name": "Hannah",
+        "text": "I am not convinced. Working ten hours in a row is very tiring, and people usually become less careful at the end of a long day. In jobs where mistakes are costly, such as accounting or engineering, those extra hours could lead to more errors, which would cancel out any benefits."
+      }
+    ],
+    "model": "I believe more companies should at least try a four-day workweek, although it will not work for every business. Hannah raises a valid concern about fatigue, but I think the benefits outweigh that risk in many office jobs. One advantage that has not been mentioned yet is the effect on commuting. If employees travel to work only four days a week, they save hours of time and a significant amount of money on transportation every month. Companies also benefit, since they can reduce their electricity and maintenance costs when the office is closed for an extra day. For businesses that need to stay open all week, managers could organize staff into two groups with different days off. This way, customers are always served, and employees still enjoy a longer weekend.",
+    "tips_es": [
+      "Una buena estructura: posición clara, respuesta breve a Hannah, y luego tu razón nueva (transporte y costos).",
+      "Frases útiles para debatir: \"Hannah raises a valid concern about...\" y \"the benefits outweigh that risk\".",
+      "No escribas \"the companies must to try\"; después de un modal nunca va \"to\": \"companies should try\"."
+    ]
+  },
+  {
+    "id": "ad-05",
+    "course": "Sociology",
+    "professor": "Young adults often face an important decision after finishing their studies: where to live. Large cities offer more job opportunities, cultural activities, and public services. Smaller towns, on the other hand, often have a lower cost of living, less traffic, and stronger connections between neighbors. Of course, personal preferences play a role, but I would like you to think more generally and explain your choice. For a young person starting a career, is it better to live in a large city or a small town?",
+    "posts": [
+      {
+        "name": "Omar",
+        "text": "A large city is the better choice for young people. Big cities have far more companies, so it is easier to find a first job and to change jobs later. You can also meet people from many different fields, which helps you build a professional network that will be useful for the rest of your career."
+      },
+      {
+        "name": "Sofia",
+        "text": "I would choose a small town. Rent in big cities is so expensive that many young professionals spend most of their salary on housing and cannot save anything. In a small town, the same salary goes much further, so you can save money, live comfortably, and still enjoy a peaceful lifestyle."
+      }
+    ],
+    "model": "For a young person starting a career, I think a large city is the better option, at least for the first few years. Sofia is right that rent can be painfully high, but I see that cost as a temporary investment. Many young professionals share apartments with roommates, which makes city life much more affordable. Beyond jobs and networking, which Omar already mentioned, large cities offer far more opportunities to keep learning. There are evening classes, free workshops, libraries, and professional events almost every week. Attending these can help a young employee develop new skills quickly and qualify for a promotion. In a small town, these resources are often limited or far away. Later in life, when someone has more experience and perhaps a family, moving to a quieter town might make more sense.",
+    "tips_es": [
+      "Si estás de acuerdo con un compañero, reconócelo pero no repitas su argumento: \"Beyond jobs and networking, which Omar already mentioned, ...\".",
+      "Responde a la objeción de Sofia con una solución concreta (compartir apartamento), no solo diciendo que está equivocada.",
+      "Recuerda que \"rent\" es incontable en este sentido: di \"rent is expensive\", no \"the rents are expensives\"; los adjetivos nunca llevan plural."
+    ]
+  },
+  {
+    "id": "ad-06",
+    "course": "Computer Science",
+    "professor": "Coding is increasingly described as a basic skill, like reading or mathematics. As a result, some school systems have made programming a required subject starting in elementary school. Others believe young children should focus on fundamental skills first and that coding can be offered later as an elective in high school. Today, I would like you to consider this policy question. Should coding be a required subject for all students starting in elementary school? Why or why not?",
+    "posts": [
+      {
+        "name": "Ethan",
+        "text": "Yes, coding should be required from an early age. Technology is part of almost every job today, and children who learn programming early will understand how the apps and devices around them actually work. Just like learning a language, it is much easier to pick up when you are young."
+      },
+      {
+        "name": "Lina",
+        "text": "I do not think it should be required so early. Elementary school students still need to master reading, writing, and basic math, and the school day is already full. Adding coding means taking time away from these essential subjects. Students who are interested can always learn it later in high school."
+      }
+    ],
+    "model": "I believe coding should be required in elementary school, as long as it is taught in a simple, playful way. Lina worries that it would take time away from reading and math, but I think coding can actually strengthen those subjects. For example, when children give step-by-step instructions to a small robot, they practice logical thinking, counting, and even careful reading of instructions. Another reason that has not been discussed is persistence. In programming, a solution rarely works on the first try, so children learn to find their mistakes, fix them, and try again without giving up. That habit is valuable in every subject, not only in technology. Therefore, I would not replace other classes; instead, I would include short coding activities inside math and science lessons, so that students build several skills at once.",
+    "tips_es": [
+      "Una estrategia fuerte es mostrar que la preocupación del otro estudiante no es un problema real: \"Lina worries that..., but I think coding can actually strengthen...\".",
+      "Termina con una propuesta práctica introducida por \"Therefore,\" o \"Instead,\" para cerrar tu argumento.",
+      "Para \"asignatura\" usa \"subject\" (no \"matter\"), y para \"primaria\" usa \"elementary school\", no \"primary college\"."
+    ]
+  },
+  {
+    "id": "ad-07",
+    "course": "Health Sciences",
+    "professor": "Research suggests that teenagers' natural sleep patterns shift during adolescence, which makes it difficult for them to fall asleep early. Because of this, some schools have moved their start time from 7:00 a.m. to 8:30 a.m. or later. However, a later start can create problems for transportation, after-school sports, and parents' work schedules. I would like to know what you think, with reasons for your position. Should high schools start later in the morning?",
+    "posts": [
+      {
+        "name": "Marco",
+        "text": "High schools should definitely start later. Most teenagers I know are exhausted during their first class and can barely pay attention. If school started at 8:30, students would get more sleep, feel more alert, and learn more effectively. It makes no sense to teach important lessons to students who are half asleep."
+      },
+      {
+        "name": "Grace",
+        "text": "I understand the idea, but I think a later start would cause more problems than it solves. If classes begin later, they also end later, so sports practices and part-time jobs would go into the evening. Students would get home late, start their homework late, and probably go to bed even later than before."
+      }
+    ],
+    "model": "In my view, high schools should start later, even if it requires some adjustments. Grace makes a reasonable point about afternoon activities, but I do not think students would simply stay up later, because the main issue is biological, not a matter of schedules. One benefit that has not been mentioned is safety. Many teenagers travel to school while it is still dark, either walking along busy roads or riding bicycles, and some older students even drive. When they are tired and visibility is poor, the risk of accidents increases. A later start would mean traveling in daylight and with a clearer mind. As for sports, schools could move some practices to the early morning for students who prefer them, or shorten practices slightly. Protecting students' health and safety should be the priority.",
+    "tips_es": [
+      "Responde a Grace con un argumento, no solo con tu opinión: explica por qué crees que su predicción no se cumpliría.",
+      "Para introducir tu razón nueva puedes usar \"One benefit that has not been mentioned is...\".",
+      "Cuidado con las horas: en inglés se escribe \"8:30 a.m.\" y se dice \"start at 8:30\", con \"at\", no \"in\" ni \"on\"."
+    ]
+  },
+  {
+    "id": "ad-08",
+    "course": "Media Studies",
+    "professor": "Before buying a product, choosing a restaurant, or watching a movie, many people read reviews. Some rely mostly on professional critics, who have training and experience in evaluating their field. Others prefer online reviews written by ordinary customers, because there are many of them and they reflect the experiences of regular people. Both sources have strengths and weaknesses, so please explain your reasoning. In your opinion, which type of review is more useful when making a decision: reviews by professional critics or reviews by ordinary customers?",
+    "posts": [
+      {
+        "name": "Diego",
+        "text": "I trust reviews from ordinary customers more. When hundreds of people give their opinion, you get a realistic picture of what to expect. Professional critics often have very specialized tastes, so a movie they love might be boring for a normal audience, while customer ratings show what most people actually enjoyed."
+      },
+      {
+        "name": "Nadia",
+        "text": "Professional critics are more useful, in my opinion. Online reviews can be unreliable, since some are written by people who are angry about one small problem, and others may even be fake. Critics, on the other hand, explain their opinions carefully and compare the product with many others they have seen or tried."
+      }
+    ],
+    "model": "I find professional critics more useful, especially for decisions that involve a lot of time or money. Diego is right that customer ratings show what most people enjoy, but a simple average often hides important details. What I value most in professional reviews is context. A good critic not only says whether something is good, but also explains who it is for. For example, a technology reviewer might explain that an expensive laptop is excellent for video editing but unnecessary for a student who only writes essays. That kind of explanation helps me decide whether the product fits my needs, not just whether other people liked it. Customer reviews can still be helpful for practical details, such as whether a restaurant is noisy or a delivery arrived late, so I usually read a few of both.",
+    "tips_es": [
+      "Explica qué valoras concretamente (el contexto) y apóyalo con un ejemplo detallado, como el del portátil.",
+      "Usa \"not only... but also...\" para mostrar variedad gramatical: \"A good critic not only says..., but also explains...\".",
+      "Evita generalizar con \"all the people\"; en inglés es más natural \"most people\" o \"everyone\"."
+    ]
+  }
+]

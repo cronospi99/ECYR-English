@@ -1,0 +1,510 @@
+[
+  {
+    "id": "dl-01",
+    "title": "Change to Orientation Week",
+    "genre": "email",
+    "text": "From: Student Services <services@larkfield.edu>\nTo: New Students\nSubject: Orientation update\n\nDear new students,\n\nBecause of repairs to the main auditorium, Monday's welcome session will now take place in the Hartley Sports Hall. The start time (9:30 a.m.) has not changed. Please bring your student ID card, as you will need it to collect your welcome pack and campus map.\n\nCampus tours, originally planned for Monday afternoon, have been moved to Tuesday at 2:00 p.m. Tours leave from the library entrance and last about an hour. Comfortable shoes are recommended.\n\nWe look forward to meeting you!\nMaya Okafor\nStudent Services",
+    "questions": [
+      {
+        "q": "What is the main purpose of the email?",
+        "options": [
+          "To invite students to apply for a job at the library",
+          "To remind students to pay their housing fees on time",
+          "To ask students to choose a guide for the campus tour",
+          "To inform students about changes to orientation plans"
+        ],
+        "answer": 3,
+        "explain_es": "El correo anuncia que la sesión “will now take place in the Hartley Sports Hall” y que los tours “have been moved to Tuesday”, es decir, cambios en la orientación. La biblioteca solo se menciona como punto de salida del tour, no como oferta de empleo."
+      },
+      {
+        "q": "What must students bring to the welcome session?",
+        "options": [
+          "Their student identification card",
+          "A printed copy of the campus map",
+          "A pair of comfortable sports shoes",
+          "Proof that they registered online"
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice “Please bring your student ID card”. El mapa no se trae: se recibe en la sesión, y los zapatos cómodos se recomiendan para el tour, no para la bienvenida."
+      },
+      {
+        "q": "What can be inferred about the main auditorium?",
+        "options": [
+          "It is located next to the library.",
+          "It will host the campus tours.",
+          "It cannot be used on Monday.",
+          "It is too small for the new students."
+        ],
+        "answer": 2,
+        "explain_es": "Por las “repairs to the main auditorium”, la sesión se trasladó a otro lugar, así que el auditorio no estará disponible el lunes. Nada indica que sea pequeño; el motivo del cambio son las reparaciones."
+      }
+    ]
+  },
+  {
+    "id": "dl-02",
+    "title": "Pool Maintenance at Peak Fitness",
+    "genre": "notice",
+    "text": "NOTICE TO ALL MEMBERS\n\nThe indoor pool at Peak Fitness Center will be closed from March 4 to March 10 while we replace the filtration system. During this period, members may use the pool at our Riverside branch free of charge by showing their membership card at the front desk.\n\nWater aerobics classes will be suspended for the week. Members who paid for the March class package will receive a credit of one free week, which will be added to their accounts automatically.\n\nThe sauna and locker rooms will remain open as usual. We apologize for any inconvenience.\n— Peak Fitness Management",
+    "questions": [
+      {
+        "q": "Why will the pool be closed?",
+        "options": [
+          "The staff are attending a training week.",
+          "A piece of equipment is being replaced.",
+          "The water failed a recent safety test.",
+          "The locker rooms are being renovated."
+        ],
+        "answer": 1,
+        "explain_es": "La piscina cierra “while we replace the filtration system”, es decir, se cambia un equipo. Los vestidores no se renuevan: el aviso dice que “will remain open as usual”."
+      },
+      {
+        "q": "What will members with the March class package receive?",
+        "options": [
+          "A full refund for the month of March",
+          "An extra week added to their accounts",
+          "Free entry to the sauna for one month",
+          "A discount on next year's membership"
+        ],
+        "answer": 1,
+        "explain_es": "El aviso dice que recibirán “a credit of one free week, which will be added to their accounts”. No se habla de reembolso completo, solo de una semana gratis."
+      },
+      {
+        "q": "In the notice, the word 'suspended' is closest in meaning to",
+        "options": [
+          "made more expensive",
+          "moved to a new place",
+          "shortened slightly",
+          "stopped for a time"
+        ],
+        "answer": 3,
+        "explain_es": "Las clases quedan “suspended for the week”, o sea, se detienen temporalmente mientras la piscina está cerrada. No se trasladan a otro lugar; eso se ofrece solo para el uso libre de la piscina."
+      }
+    ]
+  },
+  {
+    "id": "dl-03",
+    "title": "Grand Opening at The Copper Kettle",
+    "genre": "ad",
+    "text": "THE COPPER KETTLE — NOW OPEN ON ELM STREET\n\nCome celebrate our grand opening this Saturday!\n• Free small coffee for the first 50 customers\n• Live acoustic music from 10:00 a.m. to noon\n• 20% off all pastries baked in-house\n\nLooking for a quiet place to study? Our upstairs room has large tables, power outlets at every seat, and free Wi-Fi. Groups of four or more can reserve it online for up to two hours.\n\nBring this ad on your first visit and get a free cookie with any drink.",
+    "questions": [
+      {
+        "q": "What is offered only to the first 50 customers?",
+        "options": [
+          "A free small coffee",
+          "A free cookie with a drink",
+          "A discount on all pastries",
+          "A reserved study table"
+        ],
+        "answer": 0,
+        "explain_es": "El anuncio dice “Free small coffee for the first 50 customers”. La galleta gratis es para quien traiga el anuncio, sin límite de clientes."
+      },
+      {
+        "q": "Who would most likely be interested in the upstairs room?",
+        "options": [
+          "Musicians looking for a place to play",
+          "Bakers who want to sell their pastries",
+          "Customers who prefer to order take-out",
+          "Students who need to work together"
+        ],
+        "answer": 3,
+        "explain_es": "La sala se ofrece como “a quiet place to study” y la pueden reservar “Groups of four or more”, ideal para estudiantes en grupo. La música en vivo es parte de la inauguración, no un uso de la sala."
+      }
+    ]
+  },
+  {
+    "id": "dl-04",
+    "title": "Route 12 Weekend Timetable",
+    "genre": "schedule",
+    "text": "METRO LINK BUS COMPANY\nRoute 12: Downtown – University – Airport\nWeekend Schedule (effective June 1)\n\nSaturday   6:00 a.m.–11:30 p.m.   every 20 minutes\nSunday     8:00 a.m.–9:00 p.m.    every 30 minutes\nHolidays   Sunday schedule\n\nExpress service (University to Airport only, no stops):\nSaturday   7:15 a.m., 12:15 p.m., 5:15 p.m.\n\nFares: $2.50 per ride; $1.25 for students with a valid ID.\nLarge suitcases must be placed in the luggage area at the back of the bus.",
+    "questions": [
+      {
+        "q": "How often does Route 12 run on Sundays?",
+        "options": [
+          "Every twenty minutes",
+          "Every sixty minutes",
+          "Every thirty minutes",
+          "Every fifteen minutes"
+        ],
+        "answer": 2,
+        "explain_es": "La línea del domingo dice “every 30 minutes”. La frecuencia de veinte minutos corresponde al sábado."
+      },
+      {
+        "q": "A passenger wants to take the express bus on a public holiday. What can be inferred?",
+        "options": [
+          "No express bus will be available.",
+          "The express will leave at 7:15 a.m.",
+          "The fare will be reduced by half.",
+          "The bus will stop Downtown first."
+        ],
+        "answer": 0,
+        "explain_es": "Los festivos usan el “Sunday schedule”, y el servicio expreso aparece solo el sábado, así que ese día no habrá expreso. La hora de las 7:15 a.m. es válida únicamente para los sábados."
+      },
+      {
+        "q": "How much does a student with a valid ID pay for one ride?",
+        "options": [
+          "$1.25",
+          "$2.50",
+          "$0.75",
+          "$5.00"
+        ],
+        "answer": 0,
+        "explain_es": "El horario indica “$1.25 for students with a valid ID”. El valor de $2.50 es la tarifa normal para los demás pasajeros."
+      }
+    ]
+  },
+  {
+    "id": "dl-05",
+    "title": "Lunch at the Gallery Café",
+    "genre": "menu",
+    "text": "GALLERY CAFÉ — Lunch Menu (served 11:30 a.m.–3:00 p.m.)\n\nSoups (served with bread)\nTomato basil ........ $5.00\nLentil and carrot ... $5.50\n\nSandwiches\nGrilled vegetable ... $7.50\nChicken and avocado . $8.50\n\nDaily Special: ask your server\n\nDrinks\nFresh lemonade ...... $3.00\nHot tea or coffee ... $2.50\n\n* Museum members receive 10% off all items.\n* Gluten-free bread is available for an extra $1.00.",
+    "questions": [
+      {
+        "q": "How much would a museum member pay for a tomato basil soup?",
+        "options": [
+          "$5.00",
+          "$5.50",
+          "$4.50",
+          "$4.00"
+        ],
+        "answer": 2,
+        "explain_es": "La sopa cuesta $5.00 y los miembros reciben “10% off all items”, así que pagan $4.50. El precio de $5.00 sería sin el descuento."
+      },
+      {
+        "q": "What can be inferred about the daily special?",
+        "options": [
+          "It is served only after 3:00 p.m.",
+          "It always includes a free drink.",
+          "Its details are not printed on the menu.",
+          "It is not offered to museum members."
+        ],
+        "answer": 2,
+        "explain_es": "El menú solo dice “Daily Special: ask your server”, así que hay que preguntar porque no aparece descrito. Nada dice que se sirva después de las 3:00 p.m.; a esa hora termina el almuerzo."
+      }
+    ]
+  },
+  {
+    "id": "dl-06",
+    "title": "Message from the Building Manager",
+    "genre": "message",
+    "text": "Hi, this is Carla from Oakview Apartments. Just a heads-up: the water will be shut off in Building B tomorrow (Thursday) from 9 a.m. to about 1 p.m. so the plumbers can fix a leak on the third floor. If you need to fill some bottles, please do it tonight. Also, the elevator inspection we mentioned last week has been postponed to next Monday, so the elevator will work normally this week. Text me back if you have any questions!",
+    "questions": [
+      {
+        "q": "Why did Carla send the message?",
+        "options": [
+          "To ask residents to report leaks in their units",
+          "To announce that the elevator is out of service",
+          "To invite residents to a meeting next Monday",
+          "To warn residents about a planned interruption"
+        ],
+        "answer": 3,
+        "explain_es": "El mensaje avisa que “the water will be shut off in Building B tomorrow”, un corte programado. El ascensor, al contrario, “will work normally this week”."
+      },
+      {
+        "q": "In the message, the word 'postponed' is closest in meaning to",
+        "options": [
+          "delayed",
+          "canceled",
+          "completed",
+          "announced"
+        ],
+        "answer": 0,
+        "explain_es": "La inspección “has been postponed to next Monday”: se mueve a una fecha posterior, es decir, se retrasa. No se cancela, porque todavía tiene fecha."
+      }
+    ]
+  },
+  {
+    "id": "dl-07",
+    "title": "Borrowing E-books",
+    "genre": "web",
+    "text": "RIVERBEND PUBLIC LIBRARY — Online Services\nBorrowing E-books\n\nLibrary members can borrow up to five e-books at a time through our free reading app, PageTurn. Each loan lasts 21 days, and titles return automatically, so there are never late fees.\n\nPopular titles may have a waiting list. When a book becomes available, you will receive an email and have 48 hours to borrow it before it goes to the next person.\n\nTo get started, download PageTurn and sign in with your library card number and PIN. Don't have a card? Visit any branch with a photo ID and proof of address.",
+    "questions": [
+      {
+        "q": "What happens when an e-book loan period ends?",
+        "options": [
+          "The member must pay a small late fee.",
+          "The loan is extended for another week.",
+          "The member receives a reminder by mail.",
+          "The book is returned without any action."
+        ],
+        "answer": 3,
+        "explain_es": "La página dice que “titles return automatically, so there are never late fees”. Por eso la opción de la multa es incorrecta."
+      },
+      {
+        "q": "How long does a member have to borrow a waitlisted book after being notified?",
+        "options": [
+          "Five days",
+          "One week",
+          "Two days",
+          "Three weeks"
+        ],
+        "answer": 2,
+        "explain_es": "El usuario tiene “48 hours to borrow it”, es decir, dos días. El número cinco se refiere al máximo de libros prestados a la vez."
+      },
+      {
+        "q": "What can be inferred about getting a library card?",
+        "options": [
+          "It requires a fee paid at a branch.",
+          "It is only available to students.",
+          "It can be done inside the app.",
+          "It cannot be done entirely online."
+        ],
+        "answer": 3,
+        "explain_es": "Para obtener la tarjeta hay que “Visit any branch with a photo ID”, así que no se puede hacer solo por internet. No se menciona ningún pago."
+      }
+    ]
+  },
+  {
+    "id": "dl-08",
+    "title": "Photography Club Membership Form",
+    "genre": "form",
+    "text": "WESTGATE PHOTOGRAPHY CLUB — Membership Form\n\nName: Daniel Reyes\nEmail: d.reyes@mailbox.com\nMembership type:  [ ] Student ($15/year)  [X] Regular ($30/year)  [ ] Family ($45/year)\nExperience level:  [ ] Beginner  [X] Intermediate  [ ] Advanced\nInterests (check all that apply):  [X] Nature  [ ] Portraits  [X] Night photography\nWould you like to help organize our spring exhibition?  [X] Yes  [ ] No\n\nMembers meet on the first Tuesday of each month. Payment is due within two weeks of submitting this form.",
+    "questions": [
+      {
+        "q": "How much will Daniel pay for the membership?",
+        "options": [
+          "$15 per year",
+          "$30 per year",
+          "$45 per year",
+          "$30 per month"
+        ],
+        "answer": 1,
+        "explain_es": "En el formulario está marcada la opción “[X] Regular ($30/year)”. La tarifa es anual, no mensual."
+      },
+      {
+        "q": "What can be inferred about Daniel?",
+        "options": [
+          "Daniel has never used a camera before.",
+          "Daniel mainly takes photos of people.",
+          "Daniel is currently a full-time student.",
+          "Daniel is willing to help with a club event."
+        ],
+        "answer": 3,
+        "explain_es": "Daniel marcó “Yes” en la pregunta sobre ayudar a organizar “our spring exhibition”. No marcó “Portraits”, así que no se puede decir que fotografíe sobre todo personas."
+      }
+    ]
+  },
+  {
+    "id": "dl-09",
+    "title": "Weekend Job at Bright Pages",
+    "genre": "ad",
+    "text": "JOB OPENING: Weekend Sales Assistant\nBright Pages Bookstore\n\nWe are looking for a friendly, organized person to join our team on Saturdays and Sundays (10:00 a.m.–6:00 p.m.).\n\nResponsibilities include helping customers find books, operating the cash register, and arranging new displays. Previous retail experience is helpful but not required; full training will be provided.\n\nApplicants must be available for at least six months and should enjoy reading. Staff receive a 30% discount on all purchases.\n\nTo apply, send a short cover letter and résumé to jobs@brightpages.com by April 15. Only candidates selected for an interview will be contacted.",
+    "questions": [
+      {
+        "q": "Which of the following is a requirement for the job?",
+        "options": [
+          "Having previous experience in a bookstore",
+          "Being able to work for at least six months",
+          "Being available on weekday mornings",
+          "Holding a university degree in literature"
+        ],
+        "answer": 1,
+        "explain_es": "El anuncio dice “Applicants must be available for at least six months”. La experiencia previa es “helpful but not required”, así que no es obligatoria."
+      },
+      {
+        "q": "In the advertisement, the word 'arranging' is closest in meaning to",
+        "options": [
+          "purchasing",
+          "removing",
+          "organizing",
+          "describing"
+        ],
+        "answer": 2,
+        "explain_es": "“Arranging new displays” significa colocar u organizar las exhibiciones de libros. No se trata de comprarlas."
+      },
+      {
+        "q": "What will probably happen if an applicant is not chosen for an interview?",
+        "options": [
+          "The applicant will get a discount.",
+          "The store will not get in touch.",
+          "The applicant will receive training.",
+          "The store will keep the résumé on file."
+        ],
+        "answer": 1,
+        "explain_es": "El anuncio aclara “Only candidates selected for an interview will be contacted”, así que los demás no recibirán respuesta. El descuento es para el personal, no para los aspirantes."
+      }
+    ]
+  },
+  {
+    "id": "dl-10",
+    "title": "Your Order Has Shipped",
+    "genre": "email",
+    "text": "From: Nimbus Home Goods <orders@nimbushome.com>\nTo: Priya Nair\nSubject: Order #48213 – Shipping update\n\nHi Priya,\n\nGood news! Part of your order has shipped and should arrive by Friday:\n• Ceramic table lamp (1)\n• Cotton cushion covers (set of 2)\n\nUnfortunately, the bamboo bookshelf is temporarily out of stock. We expect to send it within ten days at no extra shipping cost. If you prefer not to wait, you can cancel this item from your account page and receive a full refund.\n\nYou can track your package using the link in your account.\n\nThanks for shopping with us,\nThe Nimbus Team",
+    "questions": [
+      {
+        "q": "What is the main purpose of the email?",
+        "options": [
+          "To ask the customer to confirm a delivery address",
+          "To offer a discount on the customer's next order",
+          "To explain the status of different items in an order",
+          "To apologize for sending the wrong table lamp"
+        ],
+        "answer": 2,
+        "explain_es": "El correo explica que “Part of your order has shipped” y que la estantería “is temporarily out of stock”: informa el estado de cada artículo. No hay ningún error con la lámpara."
+      },
+      {
+        "q": "What is true about the bookshelf?",
+        "options": [
+          "It will be sent later without an added charge.",
+          "It has already been delivered to the customer.",
+          "It was removed from the order by the store.",
+          "It will cost more because it has been delayed."
+        ],
+        "answer": 0,
+        "explain_es": "La tienda espera enviarla “within ten days at no extra shipping cost”. No la quitaron del pedido; cancelarla es una opción del cliente."
+      },
+      {
+        "q": "What can Priya do if she does not want to wait?",
+        "options": [
+          "Exchange it for a different bookshelf",
+          "Cancel the item online for a refund",
+          "Pick it up at the nearest store",
+          "Call the company to speed up delivery"
+        ],
+        "answer": 1,
+        "explain_es": "El correo dice “you can cancel this item from your account page and receive a full refund”. No se ofrece un cambio por otro producto."
+      }
+    ]
+  },
+  {
+    "id": "dl-11",
+    "title": "Thursday Evenings at the Museum",
+    "genre": "notice",
+    "text": "HALVERSON MUSEUM OF NATURAL HISTORY\n\nStarting next month, the museum will stay open until 8:00 p.m. every Thursday to give working visitors more time to explore. Evening visitors can enjoy a guided tour of the dinosaur hall at 6:30 p.m. Space is limited to 25 people, so please sign up at the information desk upon arrival.\n\nPlease note that the museum shop will close at 6:00 p.m. as usual, and photography with flash is not permitted in any gallery.\n\nAdmission remains free for children under 12 and for museum members.",
+    "questions": [
+      {
+        "q": "Why is the museum extending its Thursday hours?",
+        "options": [
+          "To give school groups more time to see the galleries",
+          "To allow the museum shop to sell more of its products",
+          "To make visits easier for people who work during the day",
+          "To prepare the dinosaur hall for a new exhibition"
+        ],
+        "answer": 2,
+        "explain_es": "El horario se amplía “to give working visitors more time to explore”. La tienda no se beneficia: “will close at 6:00 p.m. as usual”."
+      },
+      {
+        "q": "What can be inferred about the 6:30 p.m. tour?",
+        "options": [
+          "It costs extra for members of the museum.",
+          "It includes a visit to the museum shop.",
+          "Visitors must reserve it online in advance.",
+          "Some visitors may not be able to join it."
+        ],
+        "answer": 3,
+        "explain_es": "Como “Space is limited to 25 people”, algunos visitantes podrían quedarse sin cupo. La inscripción se hace “at the information desk upon arrival”, no por internet."
+      },
+      {
+        "q": "In the notice, the word 'permitted' is closest in meaning to",
+        "options": [
+          "allowed",
+          "required",
+          "noticed",
+          "repaired"
+        ],
+        "answer": 0,
+        "explain_es": "“Photography with flash is not permitted” significa que no está permitida, es decir, no se deja usar. “Required” (obligatorio) cambiaría totalmente el sentido."
+      }
+    ]
+  },
+  {
+    "id": "dl-12",
+    "title": "Writing Center Workshops",
+    "genre": "schedule",
+    "text": "LARKFIELD UNIVERSITY WRITING CENTER\nFall Workshop Series — Room 204, Carter Hall\n\nMon  Sept 8    4:00–5:00 p.m.   Planning a Research Paper\nWed  Sept 10   3:00–4:30 p.m.   Citing Sources Correctly\nMon  Sept 15   4:00–5:00 p.m.   Writing Strong Introductions\nThu  Sept 18   2:00–3:00 p.m.   Editing Your Own Work\n\nAll workshops are free. Registration is required for 90-minute sessions because they include hands-on practice with laptops. One-on-one appointments with a tutor can be booked online at any time.",
+    "questions": [
+      {
+        "q": "Which workshop requires students to register in advance?",
+        "options": [
+          "Planning a Research Paper",
+          "Citing Sources Correctly",
+          "Writing Strong Introductions",
+          "Editing Your Own Work"
+        ],
+        "answer": 1,
+        "explain_es": "Solo las sesiones de 90 minutos exigen registro, y la única que dura eso es “3:00–4:30 p.m. Citing Sources Correctly”. Las demás duran una hora."
+      },
+      {
+        "q": "Why do some sessions probably require registration?",
+        "options": [
+          "Those sessions charge a small fee.",
+          "They are held in a different building.",
+          "The number of laptops is likely limited.",
+          "Only graduate students may attend."
+        ],
+        "answer": 2,
+        "explain_es": "El registro se pide “because they include hands-on practice with laptops”, lo que sugiere que hay pocos equipos. No hay costo: “All workshops are free”."
+      },
+      {
+        "q": "How can students meet individually with a tutor?",
+        "options": [
+          "By making a booking on the website",
+          "By attending the Monday workshops",
+          "By visiting Room 204 on Thursdays",
+          "By emailing the workshop leader"
+        ],
+        "answer": 0,
+        "explain_es": "El horario dice “One-on-one appointments with a tutor can be booked online”. Los talleres del lunes son grupales, no citas individuales."
+      }
+    ]
+  },
+  {
+    "id": "dl-13",
+    "title": "Hiking Club Update",
+    "genre": "message",
+    "text": "Hey everyone! Quick update about Sunday's hike to Pine Ridge. The weather forecast now shows heavy rain in the afternoon, so we're moving the start time earlier, from 10:00 to 7:30 a.m. We'll still meet at the north parking lot of the sports complex. The trail will be muddy, so boots with good grip are a must, and please pack a light rain jacket just in case. If the earlier time doesn't work for you, let me know by Friday and I'll take you off the carpool list. — Tom",
+    "questions": [
+      {
+        "q": "Why has the start time changed?",
+        "options": [
+          "The parking lot will close early.",
+          "The trail is longer than planned.",
+          "Some members are busy at ten.",
+          "Rain is expected later in the day."
+        ],
+        "answer": 3,
+        "explain_es": "El pronóstico “now shows heavy rain in the afternoon”, por eso adelantan la salida. El parqueadero sigue siendo el punto de encuentro y no se dice que cierre."
+      },
+      {
+        "q": "What should members do if they cannot come at the new time?",
+        "options": [
+          "Meet the group at the trail entrance",
+          "Inform the organizer before Friday",
+          "Join a later hike the following week",
+          "Arrange their own ride to the trail"
+        ],
+        "answer": 1,
+        "explain_es": "El mensaje pide “let me know by Friday” para sacar a la persona de la lista del carro compartido. No se propone otra caminata la semana siguiente."
+      }
+    ]
+  },
+  {
+    "id": "dl-14",
+    "title": "Booking a Group Class",
+    "genre": "web",
+    "text": "IRONLEAF GYM — Group Classes FAQ\n\nHow do I book a class?\nLog in to the Ironleaf app and choose a class up to seven days in advance. Each member may book a maximum of four classes per week.\n\nWhat if I can't attend?\nPlease cancel at least two hours before the class begins so someone on the waiting list can take your place. Members who miss three booked classes in a month without canceling will not be able to book for the following two weeks.\n\nDo I need to bring anything?\nMats and weights are provided. Please bring a towel and a water bottle.",
+    "questions": [
+      {
+        "q": "What happens to members who miss three classes in a month without canceling?",
+        "options": [
+          "They must pay a fee for each missed class.",
+          "They lose booking access for a short period.",
+          "They move to the end of every waiting list.",
+          "They may book only one class per week."
+        ],
+        "answer": 1,
+        "explain_es": "Esos miembros “will not be able to book for the following two weeks”, o sea, pierden el acceso temporalmente. No se menciona ninguna multa."
+      },
+      {
+        "q": "In the FAQ, the word 'provided' is closest in meaning to",
+        "options": [
+          "supplied",
+          "requested",
+          "cleaned",
+          "sold"
+        ],
+        "answer": 0,
+        "explain_es": "“Mats and weights are provided” quiere decir que el gimnasio los suministra; por eso solo hay que llevar toalla y agua. No se venden."
+      }
+    ]
+  }
+]
