@@ -160,6 +160,17 @@
   html {
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
+    /* No double-tap zoom delay: taps answer at once, as in a native app. */
+    touch-action: manipulation;
+  }
+  /* Phones: buttons, tabs and bars don't start a text selection or the
+     long-press callout when held, as in a native app. Text stays selectable. */
+  @media (pointer: coarse) {
+    :is(button, [role='button'], [role='tab'], [role='toolbar'], nav, label) {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
   }
   body {
     @apply bg-bg text-label font-sans antialiased;

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FlaskConical, Languages, MonitorPlay, NotebookPen, StickyNote } from 'lucide-react';
 import { PageLoader } from '@/components/ui/Misc';
@@ -14,9 +15,17 @@ import { currentPageInfo } from './pageInfo';
 const QuickVerbLab = lazy(() => import('@/features/verblab/QuickVerbLab'));
 const VERB_LAB_PATH = '/practice/verbs';
 
+const DESKTOP = '(min-width: 1024px)';
+const subscribeDesktop = (cb: () => void) => {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const isDesktop = () => window.matchMedia(DESKTOP).matches;
+
 /**
- * The floating dock (bottom-right above the mobile tab bar; a vertical column
- * at the right edge on desktop): the classroom screen (teachers), quick Verb Lab, "Mis notas" and the
+ * The tool dock (in the navigation bar on phones, like a native app, so it never
+ * floats over content; a vertical column at the right edge on desktop): the classroom screen (teachers), quick Verb Lab, "Mis notas" and the
  * translator, available on every page of the app shell. AppShell keeps a
  * right gutter on desktop so the column never covers page content.
  */
@@ -71,19 +80,26 @@ export function NotesDock() {
   }, [onVerbLab, closeT, isTeacher, navigate]);
 
   const onNotesPage = pathname === '/notes';
-  const btn =
-    'inline-flex h-10 w-10 lg:h-9 lg:w-9 items-center justify-center rounded-full transition-[transform,background-color] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]';
+  const desktop = useSyncExternalStore(subscribeDesktop, isDesktop, () => true);
+  // Phones: the tools sit in the navigation bar (slot rendered by AppShell's MobileTopBar).
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById('topbar-tools')), []);
+  const inBar = !desktop && !!slot;
+  const btn = cn(
+    'relative inline-flex items-center justify-center rounded-full transition-[transform,background-color] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue)]',
+    // In the bar: 34 px icons with an invisible 44 px touch area, as in iOS navigation bars.
+    inBar ? "h-[34px] w-[34px] active:bg-fill-2 after:absolute after:-inset-[5px] after:content-['']" : 'h-9 w-9',
+  );
 
-  return (
-    <>
-      <div
-        className={cn(
-          'material shadow-float border-separator fixed right-3 z-40 flex gap-0.5 rounded-full border p-1',
-          'bottom-[calc(env(safe-area-inset-bottom)+60px)] lg:right-1 lg:bottom-5 lg:flex-col lg:p-0.5',
-        )}
-        role="toolbar"
-        aria-label="Tools"
-      >
+  const tools = (
+    <div
+      className={cn(
+        'flex',
+        inBar ? 'items-center gap-0.5' : 'material shadow-float border-separator fixed right-1 bottom-5 z-40 flex-col gap-0.5 rounded-full border p-0.5',
+      )}
+      role="toolbar"
+      aria-label="Tools"
+    >
         {isTeacher && (
           <Link
             to="/teacher/screen"
@@ -143,7 +159,12 @@ export function NotesDock() {
         >
           <Languages size={20} strokeWidth={2.1} />
         </button>
-      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {inBar ? createPortal(tools, slot) : desktop ? tools : null}
 
       <TranslatorHost />
 

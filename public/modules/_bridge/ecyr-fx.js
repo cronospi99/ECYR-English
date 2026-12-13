@@ -35,6 +35,12 @@
     '.ecyr-nav[data-compact="1"] button{padding:0;justify-content:center;opacity:.72}' +
     '.ecyr-nav[data-compact="1"] button:hover{opacity:1}' +
     '.ecyr-nav[data-compact="1"] .ecyr-nav-label{display:none}' +
+    // Inline: inside the game's own top bar (e.g. the arcade games), never floating over the board.
+    '.ecyr-nav[data-pos="inline"]{position:static;z-index:auto;flex:none;gap:6px}' +
+    '.ecyr-nav[data-pos="inline"] button{opacity:1!important;width:40px;height:40px;min-width:40px;padding:0;justify-content:center;border-width:0}' +
+    '.ecyr-nav[data-pos="inline"] .ecyr-nav-label{display:none}' +
+    // Phones and tablets without the Fullscreen API (iPhone): the button would do nothing.
+    '.ecyr-nav[data-nofull="1"] .ecyr-nav-full{display:none!important}' +
     '@media (max-width:520px){.ecyr-nav button{height:36px;min-width:36px}.ecyr-nav .ecyr-nav-label{display:none}.ecyr-nav button{padding:0;justify-content:center}}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -93,9 +99,15 @@
         '<button type="button" class="ecyr-nav-ico ecyr-nav-full" title="Full screen" aria-label="Full screen">' + FULL + '</button>';
       bar.querySelector('.ecyr-nav-back').addEventListener('click', exit);
       bar.querySelector('.ecyr-nav-full').addEventListener('click', toggleFull);
-      (document.body || document.documentElement).appendChild(bar);
+      var host = o.pos === 'topbar' ? document.querySelector('.topbar') : null;
+      if (host) host.insertBefore(bar, host.firstChild);
+      else (document.body || document.documentElement).appendChild(bar);
+      var fsOk = false;
+      try { fsOk = !!(document.fullscreenEnabled || (window.parent !== window && window.parent.document.fullscreenEnabled)); } catch (e) { fsOk = !!document.fullscreenEnabled; }
+      if (!fsOk) bar.dataset.nofull = '1';
     }
-    bar.dataset.pos = o.pos || bar.dataset.pos || 'tl';
+    var pos = o.pos === 'topbar' ? (document.querySelector('.topbar') ? 'inline' : 'tl') : o.pos;
+    bar.dataset.pos = pos || bar.dataset.pos || 'tl';
     if (o.theme != null) bar.style.cssText = o.theme;
     if (o.full === false) bar.querySelector('.ecyr-nav-full').style.display = 'none';
     if (o.compact != null) bar.dataset.compact = o.compact ? '1' : '0';

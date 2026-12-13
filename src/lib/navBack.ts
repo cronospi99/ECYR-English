@@ -4,6 +4,7 @@
  * screens (the tabs and the sidebar entries) have no parent.
  */
 import { useCallback } from 'react';
+import { create } from 'zustand';
 import { useAuth } from '@/store/auth';
 import { spaceTitle } from './spaceName';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -52,13 +53,26 @@ export function parentOf(pathname: string): BackTarget | null {
 }
 
 /**
+ * The back target a <Page> chose for itself (it may differ from the parent
+ * screen, or be hidden with back={null}); the phone navigation bar shows it.
+ */
+export const usePageBack = create<{ path: string | null; target: BackTarget | null }>(() => ({ path: null, target: null }));
+
+/** The back target of the screen on display: the page's own choice, else its parent screen. */
+export function useBackTarget(): BackTarget | null {
+  const { pathname } = useLocation();
+  const own = usePageBack();
+  return own.path === pathname ? own.target : parentOf(pathname);
+}
+
+/**
  * "Back" that feels native: returns to the previous in-app screen when there
  * is one (keeps its scroll and tab), otherwise opens the parent screen.
  */
 export function useGoBack(fallback?: BackTarget | null) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const target = fallback ?? parentOf(pathname);
+  const shown = useBackTarget();
+  const target = fallback ?? shown;
   const go = useCallback(() => {
     const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
     if (idx > 0) navigate(-1);
