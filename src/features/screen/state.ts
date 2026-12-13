@@ -23,7 +23,8 @@ export type WidgetKind =
   | 'agenda'
   | 'draw'
   | 'qr'
-  | 'countdown';
+  | 'countdown'
+  | 'weekly';
 
 export interface WidgetInstance {
   id: string;

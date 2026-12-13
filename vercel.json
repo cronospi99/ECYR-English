@@ -11,7 +11,7 @@
   "cleanUrls": false,
   "rewrites": [
     {
-      "source": "/((?!api/|modules/|vendor/|covers/|grammar/|avatars/|assets/|icon-|apple-touch-icon|favicon\\.svg|logo\\.svg|manifest\\.webmanifest|robots\\.txt).*)",
+      "source": "/((?!api/|modules/|vendor/|covers/|grammar/|avatars/|assets/|icon-|apple-touch-icon|favicon\\.svg|logo\\.svg|manifest\\.webmanifest|sw\\.js|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],
@@ -40,6 +40,28 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(visuals|toons3d|defenders|audio|covers|grammar|avatars|racers|classwars|youdraw)/(.*)\\.(webp|png|jpg|jpeg|svg|glb|mp3|m4a|ogg|wav)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
         }
       ]
     },

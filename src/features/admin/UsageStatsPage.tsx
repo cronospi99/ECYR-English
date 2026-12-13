@@ -8,6 +8,7 @@ import { Spinner } from '@/components/ui/Misc';
 import { useAuth } from '@/store/auth';
 import { cn } from '@/lib/cn';
 import { StudentUsage } from './StudentUsage';
+import { ErrorLog } from './ErrorLog';
 import { categoryOf, CATEGORIES } from '@/lib/usageFeatures';
 import {
   UsageMissingError,
@@ -62,7 +63,7 @@ export default function UsageStatsPage() {
 
 function Stats() {
   const [days, setDays] = useState<'7' | '30' | '90'>('30');
-  const [view, setView] = useState<'features' | 'students'>('features');
+  const [view, setView] = useState<'features' | 'students' | 'errors'>('features');
   const [metric, setMetric] = useState<Metric>('users');
   const [rows, setRows] = useState<FeatureRow[] | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -157,7 +158,7 @@ function Stats() {
       }
     >
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Segmented value={view} onChange={setView} options={[{ value: 'features', label: 'Funcionalidades' }, { value: 'students', label: 'Por estudiante' }]} />
+        <Segmented value={view} onChange={setView} options={[{ value: 'features', label: 'Funcionalidades' }, { value: 'students', label: 'Por estudiante' }, { value: 'errors', label: 'Errores' }]} />
         <Segmented value={days} onChange={setDays} options={[...RANGES]} />
         <span className="text-label-2 text-[13px]">Excluye cuentas sin sesión. Los minutos cuentan solo con la pestaña visible.</span>
       </div>
@@ -179,6 +180,7 @@ function Stats() {
       {view === 'features' && busy && !rows && !missing && !error && <Spinner className="mx-auto my-16 h-8 w-8" />}
 
       {view === 'students' && <StudentUsage days={n} refresh={tick} />}
+      {view === 'errors' && <ErrorLog days={n} refresh={tick} />}
 
       {view === 'features' && rows && overview && (
         <div className="space-y-5">
