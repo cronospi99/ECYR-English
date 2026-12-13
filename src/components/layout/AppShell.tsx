@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, Link } from 'react-router-dom';
-import { ChevronLeft, ClipboardCheck, Crown, Flame, School, FlaskConical } from 'lucide-react';
+import { ChevronLeft, ClipboardCheck, Crown, Flame, School, FlaskConical, WifiOff } from 'lucide-react';
 import { useGoBack } from '@/lib/navBack';
 import { NAV, isActive } from './nav';
 import { Logo } from '@/components/brand/Logo';
@@ -10,9 +10,10 @@ import { useAuth } from '@/store/auth';
 import { spaceTitle } from '@/lib/spaceName';
 import { useSettings } from '@/store/settings';
 import { cn } from '@/lib/cn';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { NotesDock } from '@/features/notes/NotesDock';
 import { RewardToast } from './RewardToast';
+import { prefetchMainScreens } from '@/lib/prefetch';
 
 function useDisplayName() {
   const profile = useAuth((s) => s.profile);
@@ -175,6 +176,27 @@ function SandboxBanner() {
 /** Screens with drawing boards, 3D or game canvases keep their own size when text is enlarged. */
 const KEEP_SIZE = /^\/(games|ielts|boards|practice\/draw|learn\/foundations\/|learn\/grammar\/(time-machine|time-family|tenses))/;
 const ZOOM = { normal: undefined, large: 1.12, xl: 1.25 } as const;
+/** Shown while the device has no connection: what was opened before keeps working. */
+function OfflineBanner() {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const on = () => setOnline(true);
+    const off = () => setOnline(false);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => {
+      window.removeEventListener('online', on);
+      window.removeEventListener('offline', off);
+    };
+  }, []);
+  if (online) return null;
+  return (
+    <div role="status" className="sticky top-12 z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--indigo)_14%,var(--bg))] px-4 py-2 text-center text-[13px] font-medium lg:top-0">
+      <WifiOff size={15} className="text-ink-indigo shrink-0" aria-hidden />
+      <span>You&apos;re offline. Lessons and games you already opened still work; your progress syncs when you reconnect.</span>
+    </div>
+  );
+}
 
 export function AppShell() {
   const { pathname } = useLocation();
@@ -186,6 +208,7 @@ export function AppShell() {
   // Lets the intro curtain (index.html) know the app has rendered.
   useEffect(() => {
     requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready')));
+    prefetchMainScreens();
   }, []);
   return (
     <div className="min-h-dvh">
@@ -204,6 +227,7 @@ export function AppShell() {
       <div className="lg:pl-[264px] lg:pr-12">
         <MobileTopBar />
         <SandboxBanner />
+        <OfflineBanner />
         <div id="contenido" tabIndex={-1} className="outline-none" style={zoom ? { zoom } : undefined}>
           <Outlet />
         </div>

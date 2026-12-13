@@ -41,6 +41,7 @@ export const router = createBrowserRouter([
       { path: 'practice/speaking', element: page(() => import('./features/practice/SpeakingPage')) },
       { path: 'practice/writing', element: page(() => import('./features/practice/WritingPage')) },
       { path: 'practice/vocabulary', element: page(() => import('./features/vocabulary/VocabularyPage')) },
+      { path: 'practice/review', element: page(() => import('./features/review/ReviewPage')) },
       { path: 'practice/workshops', element: page(() => import('./features/workshops/WorkshopsPage')) },
       { path: 'practice/workshops/:id', element: page(() => import('./features/workshops/WorkshopsPage')) },
       { path: 'notes', element: page(() => import('./features/notes/NotesPage')) },

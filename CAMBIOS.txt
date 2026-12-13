@@ -29,6 +29,81 @@ contenido de lecciones.
 
 
 ======================================================================
+DICIEMBRE 2026 — CARGA MÁS RÁPIDA Y MODO SIN CONEXIÓN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni se quitó ningún texto, audio ni imagen.
+
+  • Imágenes, audios y modelos 3D (visuals, toons3d, defenders, audio,
+    covers, grammar, avatars, racers, classwars, youdraw) se guardan en el
+    navegador un día y se renuevan en segundo plano: al volver a entrar ya
+    no se piden de nuevo.
+  • Las letras web (Inter, Roboto) ya no frenan la primera pantalla.
+  • Con la app quieta, se descargan por adelantado Inicio, Learn, Practice
+    y Games (no con ahorro de datos ni con 2G; nunca IELTS ni los juegos 3D).
+  • Las imágenes de listas de lecciones cargan al acercarse a la pantalla.
+  • Modo sin conexión (public/sw.js): lo que ya se abrió (lecciones,
+    juegos, imágenes, audios) sigue funcionando sin internet o con
+    internet débil. Aviso "You're offline" arriba, y el progreso hecho sin
+    conexión se envía solo al volver la conexión.
+
+
+
+======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 1)
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Progreso en la nube: si al abrir la app no había internet, nada de esa
+    sesión se guardaba en la nube. Ahora lo vuelve a intentar cada 15 s y
+    al recuperar la conexión.
+  • Niveles y unidades: si un archivo no cargaba (red del celular), la
+    página se quedaba cargando para siempre. Ahora muestra "Try again".
+  • Inicio de sesión: un error leyendo la sesión guardada ya no deja la
+    app esperando para siempre.
+  • Where Is It y Find Them en modo equipos: el celular ya no trae
+    marcada la respuesta de la ronda anterior.
+  • Where Is It y Find Them ahora cuentan la partida (XP, juego de la
+    semana y tareas de juego del profe) tras un minuto de juego.
+  • Temporizador de la Class Screen: suena aunque la pestaña haya estado
+    en segundo plano, y el sonido se activa al tocar Start (iPhone/iPad).
+  • Would You Rather: cerrar una pregunta de seguimiento ya no reanuda un
+    conteo que el profe había pausado.
+  • Exámenes en modo práctica del profe: ya no guardan el resultado.
+  • Tareas de unidad C2: al editarlas ya no se vuelven "personalizadas".
+  • Lectores de pantalla: los iconos de puntaje y las medallas de Border
+    Hop dicen qué significan.
+
+======================================================================
+DICIEMBRE 2026 — ESTUDIANTES: REPASO, LOGROS Y CERTIFICADOS
+======================================================================
+
+Sin pasos en Supabase: todo viaja dentro del progreso que ya se guarda
+(learner_state), así que no hay tablas nuevas.
+
+  • Repaso espaciado (Practice → Today, o /practice/review): las palabras
+    vuelven justo antes de olvidarlas (1 día, 3 días, una semana…). Se
+    califica con Again / Hard / Good / Easy y cada botón dice cuándo vuelve.
+    Funciona con teclado (Espacio y 1–4).
+  • Mis palabras: botón de marcador en cada palabra de las unidades (tarjetas
+    y flashcards) y formulario para agregar palabras propias. Lista con
+    búsqueda, filtros (por repasar, aprendiendo, aprendidas, falladas),
+    fuerza de cada palabra y deshacer al borrar. Se sincroniza entre equipos.
+  • Logros (Progress → Achievements): rango y liga por XP, racha con aviso
+    de si sigue viva, calendario de estudio de 15 semanas y 16 insignias con
+    niveles bronce, plata, oro y diamante. Se calculan con lo que el
+    estudiante ya hizo, así que el progreso anterior también cuenta.
+  • Certificados de nivel en PDF: al terminar todas las unidades de un nivel
+    se descarga un certificado vectorial (A4 horizontal) con nombre, nivel,
+    descriptor MCER, fecha, promedio y código. Aclara que no es un examen
+    oficial.
+  • Practice tiene arriba una franja "Today" con el repaso del día y la racha.
+  • Pruebas: npm run test:study (programación del repaso, unión entre
+    equipos, insignias, puntaje de pronunciación y test de ubicación).
+
+
+======================================================================
 DICIEMBRE 2026 — WOULD YOU RATHER: BANCO DE PREGUNTAS REESCRITO
 ======================================================================
 

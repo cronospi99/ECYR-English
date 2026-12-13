@@ -12,10 +12,10 @@ export default function TeamsApp() {
     <Routes>
       <Route path="where-is-it/join" element={<TeamJoin slug="where-is-it" title="Where Is It?" emoji="📍" />} />
       <Route path="where-is-it/join/:code" element={<TeamJoin slug="where-is-it" title="Where Is It?" emoji="📍" />} />
-      <Route path="where-is-it/play/:code" element={<TeamPlay<WiiAns> slug="where-is-it" title="Where Is It?" emoji="📍" body={(c) => <WiiPhone {...c} />} />} />
+      <Route path="where-is-it/play/:code" element={<TeamPlay<WiiAns> slug="where-is-it" title="Where Is It?" emoji="📍" body={(c) => <WiiPhone key={c.pub.round} {...c} />} />} />
       <Route path="find-them/join" element={<TeamJoin slug="find-them" title="Find Them!" emoji="🔎" />} />
       <Route path="find-them/join/:code" element={<TeamJoin slug="find-them" title="Find Them!" emoji="🔎" />} />
-      <Route path="find-them/play/:code" element={<TeamPlay<FtAns> slug="find-them" title="Find Them!" emoji="🔎" body={(c) => <FtPhone {...c} />} />} />
+      <Route path="find-them/play/:code" element={<TeamPlay<FtAns> slug="find-them" title="Find Them!" emoji="🔎" body={(c) => <FtPhone key={c.pub.round} {...c} />} />} />
       <Route path="*" element={<Navigate to="/games" replace />} />
     </Routes>
   );

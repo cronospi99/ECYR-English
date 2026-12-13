@@ -6,6 +6,8 @@ import { useAvatar } from '@/store/avatar';
 import { useGames, mergeSessions, sanitizeSessions, sanitizeDefenders } from '@/store/games';
 import { writeDefendersStore } from '@/lib/gameBridge';
 import { startNotesSync } from '@/features/notes/sync';
+import { useWords, wordsSnapshot, cleanWords, mergeWords } from '@/store/words';
+import { useStudy, studySnapshot, cleanStudy, mergeStudy } from '@/store/study';
 
 /**
  * Keeps the learner's progress in `public.learner_state` (see
@@ -17,11 +19,32 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let pulledFor: string | null = null;
 let applying = false;
 
+let retry: ReturnType<typeof setTimeout> | undefined;
+/** A failed first pull (offline start, network blip) is retried; until it succeeds nothing is pushed, so the
+   session's progress would otherwise never reach the cloud. */
+function retryPull(userId: string) {
+  clearTimeout(retry);
+  retry = setTimeout(() => {
+    if (pulledFor !== userId && useAuth.getState().session?.user.id === userId) void pull(userId);
+  }, 15000);
+}
+
 async function pull(userId: string) {
   if (!supabase) return;
-  const { data, error } = await supabase.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
-  if (error) return console.warn('[sync] pull failed:', error.message);
-  const remote = (data?.state ?? null) as (ProgressData & { plan?: unknown; avatar?: { config?: unknown; updatedAt?: unknown }; gameSessions?: unknown; defenders?: unknown }) | null;
+  let res;
+  try {
+    res = await supabase.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
+  } catch (e) {
+    console.warn('[sync] pull failed:', e);
+    return retryPull(userId);
+  }
+  const { data, error } = res;
+  if (error) {
+    console.warn('[sync] pull failed:', error.message);
+    return retryPull(userId);
+  }
+  if (useAuth.getState().session?.user.id !== userId) return;
+  const remote = (data?.state ?? null) as (ProgressData & { plan?: unknown; avatar?: { config?: unknown; updatedAt?: unknown }; gameSessions?: unknown; defenders?: unknown; words?: unknown; study?: unknown }) | null;
   if (remote) {
     applying = true;
     useProgress.getState().replace(mergeProgress(snapshot(), remote));
@@ -39,6 +62,11 @@ async function pull(userId: string) {
     }
     const ed = sanitizeDefenders(remote.defenders);
     if (ed) writeDefendersStore(ed);
+    // My words (spaced repetition) and study-tool counters: merged card by card / counter by counter.
+    const rw = cleanWords(remote.words);
+    if (rw) useWords.getState().replace(mergeWords(wordsSnapshot(), rw));
+    const rs = cleanStudy(remote.study);
+    if (rs) useStudy.getState().replace(mergeStudy(studySnapshot(), rs));
     applying = false;
   }
   pulledFor = userId;
@@ -49,7 +77,7 @@ async function push(userId: string) {
   if (!supabase) return;
   const { error } = await supabase
     .from('learner_state')
-    .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders }, updated_at: new Date().toISOString() });
+    .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders, words: wordsSnapshot(), study: studySnapshot() }, updated_at: new Date().toISOString() });
   if (error) console.warn('[sync] push failed:', error.message);
 }
 
@@ -74,7 +102,16 @@ export function startSync() {
   useProgress.subscribe(schedule);
   usePlan.subscribe(schedule);
   useAvatar.subscribe(schedule);
+  useWords.subscribe(schedule);
+  useStudy.subscribe(schedule);
   useGames.subscribe((st, prev) => {
     if (st.sessions !== prev.sessions || st.defenders !== prev.defenders) schedule();
+  });
+  // Work done offline is saved on the device; send it (or finish the first download) on reconnect.
+  window.addEventListener('online', () => {
+    const id = useAuth.getState().session?.user.id;
+    if (!id) return;
+    if (pulledFor === id) schedule();
+    else void pull(id);
   });
 }
