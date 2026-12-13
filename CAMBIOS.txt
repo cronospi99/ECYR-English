@@ -8,6 +8,23 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 2): REGISTRO DE ERRORES
+======================================================================
+
+PASO EN SUPABASE: pegar supabase/migrations/26_client_errors.sql en el
+SQL Editor del proyecto de producción y ejecutarlo (se puede repetir).
+Mientras no se ejecute, la app no envía nada y el panel lo avisa.
+
+  • La app guarda sola los errores que les salen a los estudiantes
+    (fallas de la página, de los juegos en iframe y pantallas de error),
+    sin datos personales: mensaje, página, versión y tipo de equipo.
+    Máximo 15 por visita y sin repetir el mismo.
+  • Admin → Estadísticas de uso → Errores: lista agrupada por error con
+    cuántas veces salió, a cuántos usuarios, cuándo y en qué equipo.
+    Solo la ve el dueño de la plataforma.
+  • Gratis: usa la misma base de Supabase, sin servicios externos.
+
+======================================================================
 DICIEMBRE 2026 — DOCENTE: LIVE QUIZ, PUNTOS SEMANALES Y PLANES DE CLASE
 ======================================================================
 
