@@ -19,17 +19,17 @@ export interface WalkPlan { i: number; id: number; lo: number; hi: number; cx: n
 interface Box { x: number; y: number; w: number; h: number }
 
 const SHARE = 0.35;
-const MAX_WALKERS = LITE ? 8 : 20;
+const MAX_WALKERS = LITE ? 12 : 28;
 
 /** Tramos libres de cada caminante (centro mínimo/máximo en coordenadas del mundo). */
-export function planWalkers(items: Placed[], W: number, seed: number, obstacles: { body: Box; anchor: boolean }[]): WalkPlan[] {
+export function planWalkers(items: Placed[], W: number, seed: number, obstacles: { body: Box; anchor: boolean }[], share = SHARE): WalkPlan[] {
   const h32 = (n: number) => { let x = (n ^ seed ^ 0x9e3779b9) >>> 0; x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); x = Math.imul(x ^ (x >>> 16), 0x45d9f3b); return (x ^ (x >>> 16)) >>> 0; };
   const target = items.find((p) => p.id === 0);
   const cand = items
     .map((p, i) => ({ p, i }))
     .filter(({ p }) => p.id !== 0 && !p.anchorId && p.posture !== 'sitting_on' && !p.traits.tattoo && !p.traits.watch)
     .sort((a, b) => Number(b.p.walker) - Number(a.p.walker) || h32(a.p.id) - h32(b.p.id));
-  const want = Math.min(MAX_WALKERS, Math.round(items.length * SHARE));
+  const want = Math.min(MAX_WALKERS, Math.round(items.length * share));
   const out: WalkPlan[] = [];
   for (const { p, i } of cand) {
     if (out.length >= want) break;

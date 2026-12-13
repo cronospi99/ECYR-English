@@ -281,7 +281,7 @@ async function main() {
     const { ctx, page } = await newPage(browser);
     await page.goto(`${base}/games/find-them?seed=4242&level=B1`);
     await page.getByTestId('mode-who').click();
-    await page.getByRole('button', { name: '60', exact: true }).click();
+    await page.getByTestId('ft-diff-range').fill('3'); // 3★ = 60 personas
     await page.getByRole('button', { name: /Park/ }).click();
     const t0 = Date.now();
     await page.getByTestId('ft-start').click();
@@ -404,13 +404,13 @@ async function main() {
     const { ctx, page } = await newPage(browser, reduce ? { reducedMotion: 'reduce' } : {});
     await page.goto(`${base}/games/find-them?seed=99&level=A2`);
     await page.getByTestId('mode-who').click();
-    await page.getByRole('button', { name: '30', exact: true }).click();
+    await page.getByTestId('ft-diff-range').fill('1'); // 1★ = 24 personas
     await page.getByRole('button', { name: new RegExp(label) }).click();
     await page.getByTestId('ft-start').click();
     await waitCrowd(page);
     const info = await page.evaluate(() => window.__ft3dScene);
     report[sc] = info;
-    ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 30, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 30 personas con sprite`);
+    ok(!!info && info.scene === sc && info.tiles > 0 && await page.locator('[data-cid] img').count() === 24, `${sc}: fondo 3D (${info?.ms} ms, ${info?.calls} draw calls) y 24 personas con sprite`);
     if (sc === 'festival') ok(info.bloom && info.bloom.ms >= 0, `festival: bloom real en el fondo (${JSON.stringify(info.bloom)})`);
     await page.waitForFunction(() => document.querySelector('[data-testid="ft-shadows"]')?.complete, null, { timeout: 60000 }).catch(() => {});
     const g5 = await page.evaluate(() => {
@@ -444,7 +444,7 @@ async function main() {
     const { ctx, page } = await newPage(browser);
     await page.goto(`${base}/games/find-them?seed=777&level=A1`);
     await page.getByTestId('mode-describe').click();
-    await page.getByRole('button', { name: '30', exact: true }).click();
+    await page.getByTestId('ft-diff-range').fill('1'); // 1★ = 24 personas
     await page.getByRole('button', { name: /Park/ }).click();
     await page.getByTestId('ft-start').click();
     await page.getByTestId('ft-reveal').click();

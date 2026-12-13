@@ -8,6 +8,38 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — FIND THEM! MÁS VIVO Y WHERE IS IT SIN MODO EN VIVO
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Where Is It: se quitó el modo por equipos (QR). El juego, sus textos y
+    sus audios siguen igual. Los enlaces viejos a /games/where-is-it/live
+    vuelven al juego.
+  • Find Them: deslizador de dificultad al inicio (1 a 5 estrellas: Muy
+    fácil, Fácil, Media, Difícil, Experto). Cambia el tamaño de la multitud
+    (de 24 a 110 personas; en celular hasta 80), cuánta gente se parece a la
+    persona buscada (de 35 % a 76 % difieren en un solo detalle) y cuánta
+    gente camina. Se guarda en el equipo. En el modo por equipos el docente
+    también lo elige y todos los celulares arman la misma multitud.
+  • Find Them abre por defecto en la práctica de las clases 37–38 (Unit 9,
+    "What do they look like?"); los niveles A1–C1 siguen debajo.
+  • Escena con vida y física ligera: palomas (gaviotas en la playa) que
+    caminan, picotean y salen volando al tocar cerca o cuando pasa la
+    pelota; pelota de fútbol o de playa que rebota y choca con la gente;
+    hojas que caen con viento en el parque; globos que suben en el
+    festival; bandadas en el cielo; confeti con física al acertar. Tocar la
+    escena empuja la pelota y espanta a los pájaros. Es solo decoración: no
+    cambia la respuesta. Con "reducir movimiento" no aparece.
+  • Render: perspectiva aérea por profundidad (la gente del fondo un poco
+    más clara y suave, como el aire real) y hasta 28 personas caminando
+    (12 en celular).
+  • Pruebas: deslizador (5 niveles × 5 niveles CEFR y preset Unit 9, una
+    sola respuesta siempre), física sin valores inválidos y prueba de
+    navegador nueva (e2e/findthem.spec.ts) con capturas en ramas e2e/**.
+
+
+======================================================================
 DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 4)
 ======================================================================
 

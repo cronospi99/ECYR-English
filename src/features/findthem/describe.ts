@@ -361,10 +361,41 @@ function bestExtra(target: Traits, others: Traits[], cur: Clause[], level: Level
   return best;
 }
 
+/** Opciones del deslizador de dificultad (difficulty.ts). Sin ellas el puzzle es idéntico al de siempre. */
+export interface PuzzleOpts {
+  /** Tamaño de la multitud (por defecto, CROWD_SIZE[difficulty]). */
+  size?: number;
+  /** Parte de la multitud que se parece al objetivo: cumple toda la descripción menos UNA cláusula. */
+  near?: number;
+}
+
+/** Rasgos que se pueden re-sortear para crear un "casi gemelo" (mismo género). */
+const LOOK_FIELDS: (keyof Traits)[] = [
+  'age', 'height', 'build', 'skin', 'hairStyle', 'hairColor', 'facialHair', 'beardColor', 'glasses', 'hat', 'hatColor',
+  'top', 'topColor', 'topPattern', 'bottoms', 'bottomsColor', 'shoes', 'accessories', 'accessoryColor',
+];
+
+/** Persona que cumple todas las cláusulas menos una (o null si no sale en pocos intentos). */
+function lookalike(rng: Rng, target: Traits, clauses: Clause[]): Traits | null {
+  for (let att = 0; att < 90; att++) {
+    const r = randomTraits(rng, { gender: target.gender });
+    const cand: Traits = { ...target, accessories: [...target.accessories] };
+    const k = 2 + Math.floor(rng() * 4);
+    for (let i = 0; i < k; i++) {
+      const f = LOOK_FIELDS[Math.floor(rng() * LOOK_FIELDS.length)] as keyof Traits;
+      (cand as unknown as Record<string, unknown>)[f] = (r as unknown as Record<string, unknown>)[f];
+    }
+    const t = normalizeTraits(cand);
+    if (t.gender !== target.gender) continue;
+    if (clauses.filter((c) => !c.test(t)).length === 1) return t;
+  }
+  return null;
+}
+
 /** Genera un puzzle: multitud + descripción que identifica a UN solo personaje. */
-export function makePuzzle(seed: number, level: Level, difficulty: Difficulty = defaultDifficulty(level)): Puzzle {
+export function makePuzzle(seed: number, level: Level, difficulty: Difficulty = defaultDifficulty(level), opts: PuzzleOpts = {}): Puzzle {
   const rng = mulberry32(seed);
-  const N = CROWD_SIZE[difficulty];
+  const N = Math.max(8, Math.min(140, Math.round(opts.size ?? CROWD_SIZE[difficulty])));
   const target = randomTraits(rng);
   const others: Traits[] = Array.from({ length: N - 1 }, () => randomTraits(rng));
   let clauses = pickClauses(rng, target, level, difficulty);
@@ -388,6 +419,22 @@ export function makePuzzle(seed: number, level: Level, difficulty: Difficulty = 
       if (matchAll(clauses, target, repl) && c) repl = { ...repl, gender: target.gender === 'male' ? 'female' : 'male' };
     }
     others[i] = repl;
+  }
+  // deslizador: parte de la multitud se vuelve "casi gemela" (falla exactamente una cláusula); rng aparte → sin
+  // opciones, la multitud es la misma de siempre
+  if (opts.near && opts.near > 0) {
+    const r2 = mulberry32((seed ^ 0x51ab1e5) >>> 0);
+    const want = Math.round(others.length * Math.min(0.9, opts.near));
+    const have = others.filter((o) => genderOk(target, o) && clauses.filter((c) => !c.test(o)).length === 1).length;
+    let need = want - have;
+    for (let i = 0; i < others.length && need > 0; i++) {
+      const o = others[i] as Traits;
+      if (genderOk(target, o) && clauses.filter((c) => !c.test(o)).length <= 1) continue;
+      const la = lookalike(r2, target, clauses);
+      if (!la) break;
+      others[i] = la;
+      need--;
+    }
   }
   const order: Clause[] = clauses.slice().sort((a, b) => ALL.indexOf(a) - ALL.indexOf(b));
   return { seed, level, difficulty, crowd: [target, ...others], target, clauses: order, text: describeClauses(order, target) };

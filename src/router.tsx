@@ -89,7 +89,8 @@ export const router = createBrowserRouter([
   { path: 'board/:id', element: page(() => import('./features/boards/BoardPage')), errorElement: <RouteError /> },
   { path: 'teacher/screen', element: page(() => import('./features/screen/ClassroomScreenPage')), errorElement: <RouteError /> },
   // Team games' host screens are shown on the projector: no sidebar or tab bar.
-  { path: 'games/where-is-it/live', element: page(() => import('./features/whereisit/TeamGame')), errorElement: <RouteError /> },
+  // Where Is It? no longer has a team (QR) mode: old links go back to the game.
+  { path: 'games/where-is-it/live', element: <Navigate to="/games/where-is-it" replace /> },
   { path: 'games/find-them/live', element: page(() => import('./features/findthem/TeamGame')), errorElement: <RouteError /> },
   // Live classroom games: own screens, nested routes inside each app.
   { path: 'classwars/*', element: page(() => import('./features/classwars/ClassWarsApp')), errorElement: <RouteError /> },

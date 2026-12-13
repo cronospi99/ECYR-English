@@ -181,11 +181,9 @@ N('on', onT, []); // no anchors
   else console.log(`  (${bad.length} content warnings; use --strict to fail on them)`);
 }
 
-// 4) team mode (QR): scoring, rounds and answer validation
+// 4) shared team-mode (QR) rules, still used by Find Them! and Live Quiz (Where Is It? has no team mode)
 {
   const core = await jiti.import(path.join(ROOT, 'src/features/teamplay/core.ts'));
-  const tm = await jiti.import(path.join(ROOT, 'src/features/whereisit/team.ts'));
-  const eng = await jiti.import(path.join(ROOT, 'src/features/whereisit/engine.ts'));
   // points by arrival order: 100 / 70 / 50 / 30, wrong 0
   ok([1, 2, 3, 4, 5, 9].map(core.rankPoints).join() === '100,70,50,30,30,30' && core.rankPoints(0) === 0, 'rankPoints');
   {
@@ -202,36 +200,6 @@ N('on', onT, []); // no anchors
   ok(core.places([{ peer: 'a', name: 'A', score: 100 }, { peer: 'b', name: 'B', score: 100 }, { peer: 'c', name: 'C', score: 40 }]).map((x) => x.place).join() === '1,1,3', 'shared podium places');
   ok(core.cleanName('  Red   Team  extra long name here ') === 'Red Team extra lon', 'cleanName');
 
-  // rounds: every level x scene (and all scenes) -> N rounds, each with >= 1 true answer and the intended one is valid
-  for (const level of eng.LEVELS) for (const scene of ['random', ...eng.DATA.scenes.map((s) => s.id)]) {
-    const plan = tm.planWii({ scene, level, rounds: 8 });
-    ok(plan.length === 8, `plan ${level}/${scene}: ${plan.length} rounds`);
-    ok(new Set(plan.map((q) => q.item)).size === plan.length, `plan ${level}/${scene}: repeated item`);
-    for (const q of plan) {
-      const valid = tm.validAnswers(q);
-      ok(valid.length >= 1 && valid[0].rel === q.intended.rel && valid[0].anchor === q.intended.anchor, `${q.item}: intended first`);
-      ok(tm.judgeWii(q, q.intended), `${q.item}: intended answer judged right`);
-      ok(valid.every((a) => q.rels.includes(a.rel)) && q.rels.includes(q.intended.rel), `${q.item}: valid relations are selectable`);
-      ok(!q.rels.some((r) => ['between', 'among', 'amid', 'on either side of'].includes(r)), `${q.item}: multi-anchor relation offered`);
-      const sc = eng.sceneOf(q.scene);
-      ok(sc.objects.some((o) => o.id === q.object) && sc.anchors.some((a) => a.id === q.intended.anchor), `${q.item}: ids exist`);
-    }
-  }
-  // judging: several answers can be right; a geometric lie is wrong; junk is rejected
-  {
-    const q = tm.makeRound(eng.DATA.items.find((i) => i.scene === 'living-room' && i.mode === 'follow' && i.relation === 'on' && i.anchors[0] === 'sofa')); // something on the sofa
-    ok(q.intended.rel === 'on' && q.intended.anchor === 'sofa', 'on-the-sofa intended');
-    ok(tm.judgeWii(q, { rel: 'on', anchor: 'sofa' }), 'on the sofa right');
-    ok(!tm.judgeWii(q, { rel: 'under', anchor: 'sofa' }), 'under the sofa wrong');
-    ok(!tm.judgeWii(q, { rel: 'on', anchor: 'lamp' }), 'on the lamp wrong');
-    const multi = eng.DATA.scenes.flatMap((sc) => tm.planWii({ scene: sc.id, level: 'B2', rounds: 20 })).map((q) => [q, tm.validAnswers(q)]).filter(([, v]) => v.length >= 2);
-    ok(multi.length > 5, `rounds with several valid answers: ${multi.length}`);
-    for (const [mq, v] of multi) ok(v.slice(1).every((a) => tm.judgeWii(mq, a)), `${mq.item}: every listed alternative is judged right`);
-    ok(tm.parseWiiAns({ rel: 'between', anchor: 'sofa' }, q) === null && tm.parseWiiAns({ rel: 'on', anchor: 'nope' }, q) === null && tm.parseWiiAns(null, q) === null && tm.parseWiiAns({ rel: 5 }, q) === null, 'parse rejects junk');
-    ok(tm.phrase(eng.sceneOf('living-room'), { rel: 'on', anchor: 'sofa' }) === "It's on the sofa.", 'phrase');
-  }
-  // Spanish advice for typical confusions
-  ok(!!tm.tipFor([{ rel: 'near', anchor: 'x' }], 'next to') && !!tm.tipFor([{ rel: 'above', anchor: 'x' }], 'over') && tm.tipFor([{ rel: 'on', anchor: 'x' }], 'behind') === undefined, 'tipFor');
 }
 
 console.log(`\nwhere-is-it: ${pass} ok, ${fail} fail`);

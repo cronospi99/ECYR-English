@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPE } from 'react';
-import { Link } from 'react-router-dom';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { Volume2, ArrowDown, ArrowUp, RotateCcw, Check, ChevronRight } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
@@ -121,7 +120,6 @@ export default function WhereIsItPage() {
             </div>
           </section>
           <button type="button" data-testid="wii-start" onClick={() => start()} className="btn btn-y h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">{t(`Play round ${roomNo(room)} · ${roomName(room)}`, `Jugar ronda ${roomNo(room)} · ${roomName(room)}`)}</button>
-          <Link to="/games/where-is-it/live" data-testid="wii-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
         </div>
       )}
       {phase === 'play' && round && (

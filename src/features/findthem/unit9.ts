@@ -294,7 +294,11 @@ function assignAnchors(rng: Rng, scene: SceneId, crowd: Traits[]): void {
 
 // ───────────────────────── puzzle ─────────────────────────
 
-export interface Gen9Opts { scene: SceneId; round?: number; template?: Template; size?: number; n?: number }
+export interface Gen9Opts {
+  scene: SceneId; round?: number; template?: Template; size?: number; n?: number;
+  /** Deslizador de dificultad: parte de la multitud que falla UNA sola cláusula (por defecto 0,6). */
+  near?: number;
+}
 
 export function makePuzzle9(seed: number, o: Gen9Opts): Puzzle9 {
   const round = o.round ?? 0;
@@ -303,15 +307,16 @@ export function makePuzzle9(seed: number, o: Gen9Opts): Puzzle9 {
   const size = o.size ?? crowdSizeFor(round);
   for (let attempt = 0; attempt < 60; attempt++) {
     const rng = mulberry32((seed + attempt * 104729) >>> 0);
-    const p = template === 'TF' ? buildFamily(rng, seed, o.scene, round, size) : buildPuzzle(rng, seed, o.scene, round, template, n, size);
+    const near = Math.min(0.85, Math.max(0.2, o.near ?? 0.6));
+    const p = template === 'TF' ? buildFamily(rng, seed, o.scene, round, size, near) : buildPuzzle(rng, seed, o.scene, round, template, n, size, near);
     if (p) return p;
   }
   throw new Error(`unit9: no puzzle for seed ${seed} ${template}`);
 }
 
-function decoys(rng: Rng, target: Traits, cs: C9[], scene: SceneId, size: number, family = false): Traits[] | null {
+function decoys(rng: Rng, target: Traits, cs: C9[], scene: SceneId, size: number, family = false, near = 0.6): Traits[] | null {
   const hasPost = cs.find((c) => c.role === 'posture');
-  const nNear = Math.ceil((size - 1) * 0.6);
+  const nNear = Math.ceil((size - 1) * near);
   const cap = Math.floor(size * 0.25);
   const pairs = posturePairs(scene);
   let postCount = 0;
@@ -348,7 +353,7 @@ function decoys(rng: Rng, target: Traits, cs: C9[], scene: SceneId, size: number
   return out;
 }
 
-function buildPuzzle(rng: Rng, seed: number, scene: SceneId, round: number, template: Template, n: number, size: number): Puzzle9 | null {
+function buildPuzzle(rng: Rng, seed: number, scene: SceneId, round: number, template: Template, n: number, size: number, near = 0.6): Puzzle9 | null {
   const target = person(rng, {});
   if (template === 'T4') {
     const pr = pick(rng, posturePairs(scene));
@@ -356,11 +361,11 @@ function buildPuzzle(rng: Rng, seed: number, scene: SceneId, round: number, temp
   }
   const clauses = pickClauses(rng, target, template, n);
   if (!clauses) return null;
-  const ds = decoys(rng, target, clauses, scene, size);
+  const ds = decoys(rng, target, clauses, scene, size, false, near);
   if (!ds) return null;
   const crowd = [target, ...ds];
   assignAnchors(rng, scene, crowd);
-  if (ds.filter((d) => d.gender === target.gender && failing(clauses, target, d) === 1).length < Math.ceil(ds.length * 0.5)) return null;
+  if (ds.filter((d) => d.gender === target.gender && failing(clauses, target, d) === 1).length < Math.ceil(ds.length * (near >= 0.6 ? 0.5 : near * 0.8))) return null;
   const ordered = clauses.slice().sort((a, b) => ALL9.indexOf(a) - ALL9.indexOf(b));
   if (!ordered.every((c) => c.test(target))) return null;
   const p: Puzzle9 = { preset: PRESET_ID, seed, round, template, scene, crowd, target, clauses: ordered, text: '' };
@@ -370,7 +375,7 @@ function buildPuzzle(rng: Rng, seed: number, scene: SceneId, round: number, temp
   return p;
 }
 
-function buildFamily(rng: Rng, seed: number, scene: SceneId, round: number, size: number): Puzzle9 | null {
+function buildFamily(rng: Rng, seed: number, scene: SceneId, round: number, size: number, near = 0.6): Puzzle9 | null {
   const style = pick(rng, ['short', 'long', 'curly', 'straight'] as const);
   const color = pick(rng, ['black', 'brown', 'blond', 'red'] as const);
   const mk = (kid: boolean, gender: 'female' | 'male'): Traits => {
@@ -390,7 +395,7 @@ function buildFamily(rng: Rng, seed: number, scene: SceneId, round: number, size
   const kidC = ALL9.find((c) => c.id === 'age:child') as C9;
   if (!hs || !hcPool.length || !four) return null;
   const clauses = [kidC, hs, pick(rng, hcPool), four];
-  const ds = decoys(rng, child, clauses, scene, size - 1, true);
+  const ds = decoys(rng, child, clauses, scene, size - 1, true, near);
   if (!ds) return null;
   // otros pares familiares: un adulto señuelo comparte pelo con un niño señuelo (que NO coincide con el objetivo)
   const adult = ds.find((d) => !isKid(d));
@@ -398,7 +403,7 @@ function buildFamily(rng: Rng, seed: number, scene: SceneId, round: number, size
   if (adult && other && adult.age !== 'senior') { adult.hairStyle = other.hairStyle; adult.hairColor = other.hairColor; adult.hat = 'none'; adult.hatColor = null; }
   const crowd = [child, parent, ...ds];
   assignAnchors(rng, scene, crowd);
-  if (ds.filter((d) => failing(clauses, child, d) === 1).length < Math.ceil(ds.length * 0.5)) return null;
+  if (ds.filter((d) => failing(clauses, child, d) === 1).length < Math.ceil(ds.length * (near >= 0.6 ? 0.5 : near * 0.8))) return null;
   const ordered = clauses.slice().sort((a, b) => ALL9.indexOf(a) - ALL9.indexOf(b));
   const variant: 'takes' | 'looks' = (seed & 1) === 0 ? 'takes' : 'looks';
   const name = pick(rng, SURN);

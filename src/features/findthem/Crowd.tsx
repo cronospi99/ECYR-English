@@ -13,6 +13,17 @@ import { BAND_DECOR, decorFrame, isAnchorKind, type DecorKind, type PropKind } f
 import { anchorSVG } from './gfx/anchorSvg';
 import { groundScale, lookOf, type SceneLook } from './gfx/ground';
 import { displayItems, feetFor, FeetOverlay, FOOT, LITE, ShadowLayer, useGroundSampler, WalkerShadow, type Caster, type FeetSpec } from './Ground';
+import { LifeCanvas, useLife } from './Life';
+
+/**
+ * Perspectiva aérea: la gente del fondo se ve un poco más clara y con menos contraste (como el aire real),
+ * lo que separa los tres planos de profundidad sin que la ropa deje de leerse.
+ */
+const AERIAL = ['saturate(0.9) contrast(0.93) brightness(1.04)', 'saturate(0.96) contrast(0.97) brightness(1.015)', ''] as const;
+function gradeOf(look: SceneLook | null | undefined, band: 0 | 1 | 2): string | undefined {
+  if (!look) return undefined;
+  return `${look.grade} ${AERIAL[band]}`.trim();
+}
 
 const CSS = `
 @keyframes ft-bob{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
@@ -121,7 +132,7 @@ const Person = memo(function Person({ p, mark, glow, url, svg, celeb, onCelebDon
             <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob} dangerouslySetInnerHTML={{ __html: html }} />
           ) : (
             <div className={p.posture === 'sitting_on' ? undefined : 'ft-bob'} style={bob} data-walk-static="">
-              {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block', filter: look?.grade }} />}
+              {url && <img src={url} alt="" draggable={false} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%', display: 'block', filter: gradeOf(look, p.band) }} />}
             </div>
           )}
           {!svg && walk && (
@@ -129,7 +140,7 @@ const Person = memo(function Person({ p, mark, glow, url, svg, celeb, onCelebDon
               data-walk-sheet=""
               style={{
                 position: 'absolute', bottom: 0, height: '100%', width: `${sw * 100}%`, left: `${((1 - sw) / 2) * 100}%`, pointerEvents: 'none', visibility: 'hidden',
-                backgroundImage: `url(${walk.url})`, backgroundSize: `${(walk.frames + 1) * 100}% 100%`, backgroundRepeat: 'no-repeat', filter: look?.grade,
+                backgroundImage: `url(${walk.url})`, backgroundSize: `${(walk.frames + 1) * 100}% 100%`, backgroundRepeat: 'no-repeat', filter: gradeOf(look, p.band),
               }}
             />
           )}
@@ -267,10 +278,12 @@ interface Props {
   anchors?: Anchor[];
   /** false → las marcas 'right' son una selección sin confirmar (modo equipos): sin celebración. */
   celebrate?: boolean;
+  /** Parte de la multitud que camina (deslizador de dificultad). */
+  walkShare?: number;
 }
 
 /** Escena con zoom (rueda / pellizco) y arrastre. Los toques sin movimiento eligen al personaje. */
-export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady, anchors, celebrate = true }: Props) {
+export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disabled, onReady, anchors, celebrate = true, walkShare }: Props) {
   const traitsList = useMemo(() => world.items.map((p) => p.traits), [world]);
   const resList = useMemo(() => crowdSpriteRes(world), [world]);
   const sprites = useCrowdSprites(traitsList, resList);
@@ -306,8 +319,8 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
   // caminantes: tramos libres sobre su línea de suelo; sin movimiento reducido ni fallback SVG
   const reduced = useMemo(() => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const plans = useMemo(
-    () => (reduced || !canRender3D() ? [] : planWalkers(items, world.w, seed, placedAnchors.map((pa) => ({ body: pa.body, anchor: !pa.decor })))),
-    [reduced, items, world.w, seed, placedAnchors],
+    () => (reduced || !canRender3D() ? [] : planWalkers(items, world.w, seed, placedAnchors.map((pa) => ({ body: pa.body, anchor: !pa.decor })), walkShare)),
+    [reduced, items, world.w, seed, placedAnchors, walkShare],
   );
   const walkerIdx = useMemo(() => new Set(plans.map((pl) => pl.i)), [plans]);
   const sheets = useWalkSheets(plans, items, resList, ready && !sprites.svg);
@@ -318,6 +331,8 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
   // suelo: sombras, hierba/arena en los pies y gradación de color por escena (solo con fondo 3D)
   const look = bg3d.img && !sprites.svg ? lookOf(scene) : null;
   const sample = useGroundSampler(look ? bg3d.img?.bg : undefined, world.w, world.h);
+  // vida: pájaros, pelota, hojas, globos y confeti con física ligera (solo decoración)
+  const life = useLife(ready && !!look && !reduced, scene, world.w, world.h, items, LITE);
   const feet = useMemo(() => items.map((p) => feetFor(look, sample, p)), [items, look, sample]);
   const casters = useMemo<Caster[]>(() => {
     if (!look || !ready) return [];
@@ -364,6 +379,20 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
     }
     if (Object.keys(add).length) setCelebs((s) => ({ ...s, ...add }));
   }, [marks, highlightId, world, reduced, sprites.svg, celebrate]);
+  // confeti con física sobre cada persona encontrada
+  const burstSeen = useRef(new Set<number>());
+  useEffect(() => { burstSeen.current.clear(); }, [world, life.sim]);
+  useEffect(() => {
+    const sim = life.sim;
+    if (!sim || !celebrate) return;
+    for (const [k, m] of Object.entries(marks)) {
+      const id = Number(k);
+      if (m !== 'right' || burstSeen.current.has(id)) continue;
+      burstSeen.current.add(id);
+      const p = items.find((q) => q.id === id);
+      if (p) sim.burst(p.x + p.w / 2, p.y + p.h * 0.12, 46);
+    }
+  }, [marks, items, life.sim, celebrate]);
   const onCelebDone = useCallback((id: number) => setCelebs((s) => (s[id] ? { ...s, [id]: { ...(s[id] as Celeb), done: true } } : s)), []);
   const readyFired = useRef(false);
   useEffect(() => {
@@ -387,7 +416,8 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
     v.x = ww <= w ? (w - ww) / 2 : Math.min(0, Math.max(w - ww, v.x));
     v.y = wh <= h ? (h - wh) / 2 : Math.min(0, Math.max(h - wh, v.y));
     if (wd.current) wd.current.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.k})`;
-  }, [size, world.w, world.h]);
+    life.setView(v.x, v.y, v.k, w, h);
+  }, [size, world.w, world.h, life.setView]);
 
   const fit = useCallback(() => {
     const { w } = size;
@@ -467,6 +497,10 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
     const g = gest.current;
     pts.current.delete(e.pointerId);
     if (pts.current.size === 0) {
+      if (g && !g.moved) {
+        const p = rel(e), v = view.current;
+        life.sim?.tap((p.x - v.x) / v.k, (p.y - v.y) / v.k);
+      }
       if (g && !g.moved && g.cid !== null && !disabled) onPick(Number(g.cid));
       gest.current = null;
     }
@@ -488,6 +522,7 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
             <img src={bg3d.img.bg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: 0, width: world.w, height: world.h, pointerEvents: 'none' }} />
           ) : !bg3d.pending && <SceneBg scene={scene} w={world.w} h={world.h} seed={seed} />}
           {ready && look && <ShadowLayer W={world.w} H={world.h} look={look} casters={casters} />}
+          {life.sim && <LifeCanvas cref={life.back} testId="ft-life-back" />}
           {ready && drawList.map((d) => {
             if (d.k === 'p') {
               const p = items[d.i] as Placed;
@@ -505,6 +540,7 @@ export function CrowdView({ world, scene, seed, onPick, marks, highlightId, disa
           {bg3d.img ? (
             bg3d.img.fg && <img src={bg3d.img.fg} alt="" draggable={false} style={{ position: 'absolute', left: 0, top: world.h * bg3d.img.fgTop, width: world.w, height: world.h * (1 - bg3d.img.fgTop), pointerEvents: 'none' }} />
           ) : !bg3d.pending && <SceneFg scene={scene} w={world.w} h={world.h} />}
+          {life.sim && <LifeCanvas cref={life.front} testId="ft-life-front" />}
         </div>
       </div>
       {!ready && (

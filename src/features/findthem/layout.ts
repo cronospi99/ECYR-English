@@ -28,7 +28,7 @@ export interface Placed {
 export interface World { w: number; h: number; items: Placed[] }
 
 export function worldSize(n: number): { w: number; h: number } {
-  return n <= 30 ? { w: 2200, h: 1200 } : n <= 60 ? { w: 2900, h: 1450 } : { w: 3600, h: 1800 };
+  return n <= 30 ? { w: 2200, h: 1200 } : n <= 60 ? { w: 2900, h: 1450 } : n <= 100 ? { w: 3600, h: 1800 } : { w: 4300, h: 2050 };
 }
 
 /** Rangos de línea de suelo (fracción del alto del mundo) por franja. */

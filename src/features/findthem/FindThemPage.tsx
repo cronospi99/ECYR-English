@@ -9,7 +9,10 @@ import { t, useGameLang } from '@/lib/gameLang';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { Character } from './Character';
 import { CrowdView } from './Crowd';
-import { CROWD_SIZE, LEVELS, defaultDifficulty, makePuzzle, mismatch, wordsOf, type Difficulty, type Level, type Puzzle } from './describe';
+import { LEVELS, makePuzzle, mismatch, wordsOf, type Level, type Puzzle } from './describe';
+import { diffSpec, loadStars, saveStars, size9For, type DiffSpec, type Stars } from './difficulty';
+import { DifficultySlider } from './DifficultySlider';
+import { LITE } from './Ground';
 import { Glossary } from './Glossary';
 import GuessWho9 from './GuessWho9';
 import {
@@ -41,20 +44,20 @@ function saveP9(score: number, found: number): void {
 const say = (s: string) => { try { speak(s, { rate: 0.9 }); } catch { /* sin voz */ } };
 
 interface Round { puzzle?: Puzzle; p9?: Puzzle9; world: ReturnType<typeof layoutCrowd>; scene: SceneId; seed: number }
-function makeRound(level: Level, diff: Difficulty, sceneSel: SceneId | 'random', index: number, baseSeed: number): Round {
+function makeRound(level: Level, d: DiffSpec, sceneSel: SceneId | 'random', index: number, baseSeed: number): Round {
   const seed = (baseSeed + index * 7919) >>> 0;
-  const puzzle = makePuzzle(seed, level, diff);
+  const puzzle = makePuzzle(seed, level, d.bucket, { size: d.size, near: d.near });
   const scene = sceneSel === 'random' ? (SCENES[(seed >> 3) % SCENES.length]?.id as SceneId) : sceneSel;
   return { puzzle, world: layoutCrowd(puzzle.crowd, seed), scene, seed };
 }
 
-function makeRound9(sceneSel: SceneId | 'random', index: number, baseSeed: number, challenge: boolean): Round {
+function makeRound9(d: DiffSpec, sceneSel: SceneId | 'random', index: number, baseSeed: number, challenge: boolean): Round {
   const seed = (baseSeed + index * 7919) >>> 0;
   const tpl = challenge ? (CHALLENGE_TEMPLATES[index % CHALLENGE_TEMPLATES.length] as Template) : (TEMPLATE_PLAN[index % TEMPLATE_PLAN.length] as Template);
   const scene: SceneId = tpl === 'TF' ? (seed & 8 ? 'park' : 'festival') : sceneSel === 'random' ? (SCENES[(seed >> 3) % SCENES.length]?.id as SceneId) : sceneSel;
   const p9 = challenge
-    ? makePuzzle9(seed, { scene, template: tpl, n: 3, size: 20 + (seed % 11) })
-    : makePuzzle9(seed, { scene, round: index % TEMPLATE_PLAN.length });
+    ? makePuzzle9(seed, { scene, template: tpl, n: 3, size: d.sizeChallenge + (seed % 7) - 3, near: d.near })
+    : makePuzzle9(seed, { scene, round: index % TEMPLATE_PLAN.length, size: size9For(d, index), near: d.near });
   return { p9, world: layoutCrowd(p9.crowd, seed, { scene }), scene, seed };
 }
 
@@ -65,11 +68,13 @@ export default function FindThemPage() {
   useGameLang();
   const params = useMemo(() => new URLSearchParams(typeof location === 'undefined' ? '' : location.search), []);
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');
-  const [unit9, setUnit9] = useState(params.get('unit') === PRESET_ID);
+  // the lesson preset (classes 37–38) is the default way in; ?level=… opens free practice by CEFR level
+  const [unit9, setUnit9] = useState(params.get('unit') === PRESET_ID || !params.get('level'));
   const [mode, setMode] = useState<Mode>(['who', 'describe', 'guess', 'challenge'].includes(params.get('mode') ?? '') && (params.get('unit') === PRESET_ID || params.get('mode') !== 'challenge') ? (params.get('mode') as Mode) : 'who');
   const [level, setLevel] = useState<Level>(params.get('unit') === PRESET_ID ? 'A1' : (params.get('level') as Level) || 'A1');
   const [warm, setWarm] = useState(0);
-  const [diffSel, setDiffSel] = useState<Difficulty | 'auto'>('auto');
+  const [stars, setStarsState] = useState<Stars>(() => loadStars());
+  const setStars = (s: Stars) => { setStarsState(s); saveStars(s); };
   const [sceneSel, setSceneSel] = useState<SceneId | 'random'>('random');
   const [idx, setIdx] = useState(0);
   const [baseSeed, setBaseSeed] = useState(0);
@@ -83,8 +88,9 @@ export default function FindThemPage() {
     return () => { clearTimeout(id); release(); };
   }, []);
 
-  const diff: Difficulty = diffSel === 'auto' ? defaultDifficulty(level) : diffSel;
+  const spec = useMemo(() => diffSpec(stars, LITE), [stars]);
   const challenge = unit9 && mode === 'challenge';
+  const sizeOf = (s: Stars) => { const d = diffSpec(s, LITE); return unit9 ? (mode === 'challenge' ? d.sizeChallenge : d.size9) : d.size; };
   const rounds = unit9 ? (challenge ? 5 : ROUNDS9) : ROUNDS;
   const saved = useMemo(() => (unit9 ? loadP9() : null), [unit9, phase]);
   const start = () => {
@@ -98,13 +104,44 @@ export default function FindThemPage() {
   return (
     <Page title="Find Them!" subtitle={t('Describe people and find them in the crowd.', 'Describe personas y encuéntralas entre la multitud.')} actions={<GameLangToggle dark={false} />} wide>
       {phase === 'menu' && (
-        <div className="mx-auto max-w-[760px] space-y-6" data-testid="ft-menu">
+        <div className="mx-auto max-w-[760px] space-y-5" data-testid="ft-menu">
+          {/* 1) what to practise: the lesson (classes 37–38) or free practice by CEFR level */}
+          <section className="space-y-3">
+            {level === 'A1' && (
+              <button type="button" data-testid="ft-unit9" onClick={() => { setUnit9((u) => { if (u && mode === 'challenge') setMode('who'); return !u; }); }} aria-pressed={unit9}
+                className={cn('flex w-full items-center gap-3 rounded-card p-4 text-left shadow-card ring-2 transition-colors', unit9 ? 'bg-gradient-to-r from-[#fff3c4] to-[#ffe27a] text-[#10204a] ring-[#c79a00]' : 'bg-white text-[#10204a] ring-black/10')}>
+                <span className={cn('grid h-12 w-12 shrink-0 place-items-center rounded-2xl', unit9 ? 'bg-[#10204a] text-[#ffd23f]' : 'bg-black/6 text-[#2f7df0]')}><AppIcon name="book" size={26} /></span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[12px] font-black uppercase tracking-wider opacity-70">{t('Lesson', 'Lección')} · A1</span>
+                  <span className="block text-[18px] font-black leading-tight">Practicar clases 37–38</span>
+                  <span className="block text-[13px] font-semibold opacity-80">Unit 9 · What do they look like?</span>
+                </span>
+                <span className={cn('grid h-7 w-7 shrink-0 place-items-center rounded-full ring-2', unit9 ? 'bg-[#10204a] text-white ring-[#10204a]' : 'ring-black/20')} aria-hidden>{unit9 && <Check size={16} />}</span>
+              </button>
+            )}
+            {unit9 && (
+              <p className="text-[13px] font-semibold text-[#10204a]/80" data-testid="ft-unit9-info">
+                {t('Unit 9: What do they look like? 10 rounds, 3 tries each, with look like / be like and take after.', 'Unidad 9: ¿Cómo son? 10 rondas, 3 intentos cada una, con look like / be like y take after.')}
+                {saved ? ` · ${t('Best', 'Mejor')}: ${saved.best}` : ''}
+              </p>
+            )}
+            <div>
+              <h2 className="text-title-3 mb-2">{unit9 ? t('Or practise by level', 'O practica por nivel') : t('Level', 'Nivel')}</h2>
+              <div className="flex flex-wrap gap-2">
+                {LEVELS.map((l) => (
+                  <button key={l} type="button" data-testid={`lvl-${l}`} onClick={() => { setLevel(l); setUnit9(false); if (mode === 'challenge') setMode('who'); }} aria-pressed={level === l && !unit9}
+                    className={cn('h-11 min-w-16 rounded-2xl px-4 text-[16px] font-black', level === l && !unit9 ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>{l}</button>
+                ))}
+              </div>
+            </div>
+          </section>
+          {/* 2) how to play */}
           <section className={cn('grid gap-3', unit9 ? 'sm:grid-cols-4' : 'sm:grid-cols-3')}>
             {([
               ['who', 'search', 'Who is it?', '¿Quién es?', 'Listen to a description and tap the person in the crowd.', 'Escucha la descripción y toca a la persona entre la multitud.'],
               ['describe', 'chat', 'Describe to find', 'Describe para encontrar', 'Pairs: one student describes, the other finds.', 'Por parejas: uno describe y el otro busca.'],
               ['guess', 'question', 'Guess who', 'Adivina quién', 'Ask yes/no questions to find the hidden person.', 'Haz preguntas de sí o no para hallar a la persona escondida.'],
-              ...(unit9 ? [['challenge', 'bolt', 'Challenge', 'Desafío', 'Bigger crowds (20–30 people): find them fast.', 'Multitudes grandes (20–30 personas): encuéntralos rápido.'] as const] : []),
+              ...(unit9 ? [['challenge', 'bolt', 'Challenge', 'Desafío', 'Bigger crowds: find them fast.', 'Multitudes más grandes: encuéntralos rápido.'] as const] : []),
             ] as const).map(([m, ico, en, es, den, des]) => (
               <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m}
                 className={cn('rounded-card p-4 text-left shadow-card transition-all', mode === m ? 'bg-[#10204a] text-white ring-4 ring-[#ffd23f]' : 'bg-white text-[#10204a]')}>
@@ -114,41 +151,10 @@ export default function FindThemPage() {
               </button>
             ))}
           </section>
-          <section>
-            <h2 className="text-title-3 mb-2">{t('Level', 'Nivel')}</h2>
-            <div className="flex flex-wrap gap-2">
-              {LEVELS.map((l) => (
-                <button key={l} type="button" data-testid={`lvl-${l}`} onClick={() => { setLevel(l); if (l !== 'A1') { setUnit9(false); if (mode === 'challenge') setMode('who'); } }} aria-pressed={level === l}
-                  className={cn('h-11 min-w-16 rounded-2xl px-4 text-[16px] font-black', level === l ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>{l}</button>
-              ))}
-              {level === 'A1' && (
-                <button type="button" data-testid="ft-unit9" onClick={() => { setUnit9((u) => { if (u && mode === 'challenge') setMode('who'); return !u; }); }} aria-pressed={unit9}
-                  className={cn('h-11 rounded-2xl px-4 text-[15px] font-black ring-2', unit9 ? 'bg-[#ffd23f] text-[#10204a] ring-[#c79a00]' : 'bg-white text-[#10204a] ring-black/15')}>
-                  Practicar clases 37–38
-                </button>
-              )}
-            </div>
-            {unit9 && (
-              <p className="mt-2 text-[13px] font-semibold text-[#10204a]/80" data-testid="ft-unit9-info">
-                {t('Unit 9: What do they look like? 10 rounds, 3 tries each, with look like / be like and take after.', 'Unidad 9: ¿Cómo son? 10 rondas, 3 intentos cada una, con look like / be like y take after.')}
-                {saved ? ` · ${t('Best', 'Mejor')}: ${saved.best}` : ''}
-              </p>
-            )}
-          </section>
-          {unit9 && <Glossary words={GLOSSARY9} dict={ES9} title={t('Unit 9 words', 'Palabras de la unidad 9')} />}
+          {/* 3) difficulty and place */}
           {mode !== 'guess' && (
             <>
-              {!unit9 && <section>
-                <h2 className="text-title-3 mb-2">{t('Crowd size', 'Tamaño de la multitud')}</h2>
-                <div className="flex flex-wrap gap-2">
-                  {(['auto', 'easy', 'medium', 'hard'] as const).map((d) => (
-                    <button key={d} type="button" onClick={() => setDiffSel(d)} aria-pressed={diffSel === d}
-                      className={cn('h-11 rounded-2xl px-4 text-[15px] font-black', diffSel === d ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>
-                      {d === 'auto' ? t('Auto', 'Auto') : `${CROWD_SIZE[d]}`}
-                    </button>
-                  ))}
-                </div>
-              </section>}
+              <DifficultySlider value={stars} onChange={setStars} sizeOf={sizeOf} />
               <section>
                 <h2 className="text-title-3 mb-2">{t('Place', 'Lugar')}</h2>
                 <div className="flex flex-wrap gap-2">
@@ -162,11 +168,12 @@ export default function FindThemPage() {
               </section>
             </>
           )}
+          {unit9 && <Glossary words={GLOSSARY9} dict={ES9} title={t('Unit 9 words', 'Palabras de la unidad 9')} />}
           <button type="button" data-testid="ft-start" onClick={start}
             className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
             {t('Play', 'Jugar')}
           </button>
-          <Link to={unit9 ? '/games/find-them/live?unit=a1-9' : '/games/find-them/live'} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
+          <Link to={`/games/find-them/live?${unit9 ? 'unit=a1-9&' : ''}stars=${stars}`} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
         </div>
       )}
 
@@ -174,7 +181,7 @@ export default function FindThemPage() {
 
       {phase === 'play' && mode !== 'guess' && (
         <RoundView
-          key={idx} mode={mode === 'challenge' ? 'who' : mode} round={unit9 ? getRound9(sceneSel, idx, baseSeed, !!challenge) : getRound(level, diff, sceneSel, idx, baseSeed)} index={idx} stats={stats} rounds={rounds} warmups={unit9 && !challenge}
+          key={idx} mode={mode === 'challenge' ? 'who' : mode} round={unit9 ? getRound9(spec, sceneSel, idx, baseSeed, !!challenge) : getRound(level, spec, sceneSel, idx, baseSeed)} walkShare={spec.walk} index={idx} stats={stats} rounds={rounds} warmups={unit9 && !challenge}
           onWarm={(n) => setWarm((w) => w + n)}
           onDone={(r) => {
             setStats((s) => {
@@ -208,22 +215,22 @@ export default function FindThemPage() {
 
 /** Genera (y memoriza) la ronda; es un hook disfrazado para poder usarlo en el render condicional. */
 const cache = new Map<string, Round>();
-function getRound9(scene: SceneId | 'random', idx: number, seed: number, challenge: boolean): Round {
-  const key = `u9|${challenge}|${scene}|${idx}|${seed}`;
+function getRound9(d: DiffSpec, scene: SceneId | 'random', idx: number, seed: number, challenge: boolean): Round {
+  const key = `u9|${d.stars}|${d.size9}|${challenge}|${scene}|${idx}|${seed}`;
   let r = cache.get(key);
   if (!r) {
     if (cache.size > 12) cache.clear();
-    r = makeRound9(scene, idx, seed, challenge);
+    r = makeRound9(d, scene, idx, seed, challenge);
     cache.set(key, r);
   }
   return r;
 }
-function getRound(level: Level, diff: Difficulty, scene: SceneId | 'random', idx: number, seed: number): Round {
-  const key = `${level}|${diff}|${scene}|${idx}|${seed}`;
+function getRound(level: Level, d: DiffSpec, scene: SceneId | 'random', idx: number, seed: number): Round {
+  const key = `${level}|${d.stars}|${d.size}|${scene}|${idx}|${seed}`;
   let r = cache.get(key);
   if (!r) {
     if (cache.size > 12) cache.clear();
-    r = makeRound(level, diff, scene, idx, seed);
+    r = makeRound(level, d, scene, idx, seed);
     cache.set(key, r);
   }
   return r;
@@ -231,8 +238,8 @@ function getRound(level: Level, diff: Difficulty, scene: SceneId | 'random', idx
 
 interface Result { found: boolean; points: number; time: number }
 
-function RoundView({ mode, round, index, stats, rounds, warmups, onWarm, onDone, onExit }: {
-  mode: Mode; round: Round; index: number; stats: { score: number; streak: number }; rounds: number; warmups: boolean;
+function RoundView({ mode, round, index, stats, rounds, warmups, walkShare, onWarm, onDone, onExit }: {
+  mode: Mode; round: Round; index: number; stats: { score: number; streak: number }; rounds: number; warmups: boolean; walkShare: number;
   onWarm: (n: number) => void; onDone: (r: Result) => void; onExit: () => void;
 }) {
   const { p9, world, scene, seed } = round;
@@ -271,7 +278,9 @@ function RoundView({ mode, round, index, stats, rounds, warmups, onWarm, onDone,
 
   const finish = (found: boolean) => {
     const time = (Date.now() - t0.current) / 1000;
-    const points = found ? Math.max(100, Math.round(1000 - time * 8 - wrongs * 150)) + stats.streak * 50 : 0;
+    // bigger crowds give more time before the points start to drop (8 points/s after a grace period)
+    const grace = Math.max(0, (world.items.length - 20) * 0.35);
+    const points = found ? Math.max(100, Math.round(1000 - Math.max(0, time - grace) * 8 - wrongs * 150)) + stats.streak * 50 : 0;
     setOver({ found, points, time });
     if (!found) setMarks((m) => ({ ...m, 0: 'right' }));
   };
@@ -369,7 +378,7 @@ function RoundView({ mode, round, index, stats, rounds, warmups, onWarm, onDone,
       {mode === 'describe' && !over && (
         <div className="rounded-2xl bg-white p-3 text-[15px] font-bold shadow-sm ring-1 ring-black/10">{t('Finder: listen to your partner and tap the person!', 'Buscador: escucha a tu compañero/a y toca a la persona.')}</div>
       )}
-      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} anchors={p9 ? anchorsOf(scene) : undefined} />
+      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} anchors={p9 ? anchorsOf(scene) : undefined} walkShare={walkShare} />
       <div aria-live="polite" className="min-h-[44px]" data-testid="ft-msg">
         {msg && (
           <div className={cn('flex items-center gap-2 rounded-2xl px-4 py-2 text-[16px] font-black', msg.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900')}>

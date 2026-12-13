@@ -1,4 +1,4 @@
-/* Team mode (QR) shared by "Where Is It?" and "Find Them!": pure rules, no React and no network,
+/* Team mode (QR) shared by "Find Them!" and Live Quiz: pure rules, no React and no network,
    so scripts/test-*.mjs can import this file directly. */
 
 export const MAX_TEAMS = 30;
@@ -6,7 +6,7 @@ export const RANK_POINTS = [100, 70, 50, 30] as const;
 export const SPEED_MAX = 1000;
 export const SPEED_MIN = 100;
 
-export type TeamGameId = 'where-is-it' | 'find-them' | 'live-quiz';
+export type TeamGameId = 'find-them' | 'live-quiz';
 export type Phase = 'lobby' | 'round' | 'reveal' | 'ended';
 export type Scoring = 'order' | 'speed';
 
