@@ -9,6 +9,8 @@
     "build": "node scripts/sync-defenders-prea1.mjs && node scripts/build-search-index.mjs && tsc -b && vite build",
     "search:index": "node scripts/build-search-index.mjs",
     "preview": "vite preview",
+    "test": "npm run test:hunt && npm run test:whereisit && npm run test:borderhop && npm run test:findthem && npm run test:findthem-unit9 && npm run test:bingo && npm run test:teacher && npm run test:study && npm run check:exams",
+    "test:e2e": "playwright test",
     "typecheck": "tsc -b --noEmit",
     "content:validate": "node scripts/validate-content.mjs",
     "content:extract": "node scripts/extract-content.mjs",
@@ -52,6 +54,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
