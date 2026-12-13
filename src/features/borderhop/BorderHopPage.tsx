@@ -12,7 +12,7 @@ import type { Topology } from 'topojson-specification';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { FilmFx } from '@/features/events/film';
 import { setSfx, sfx, sfxEnabled, unlockAudio } from '@/features/events/audio';
-import { musicPlaying, musicPref, setMusicPref, startMusic, stopMusic } from '@/features/events/menu/music';
+import { musicPlaying, musicPref, setMusicPref, startMusic, stopMusic } from './music';
 import { Confetti, FONTS_MENU, useAppReady, useFonts, usePrefersReduced } from '@/features/events/ui';
 import { useNames, type NameSource } from '@/features/screen/util';
 import { cn } from '@/lib/cn';

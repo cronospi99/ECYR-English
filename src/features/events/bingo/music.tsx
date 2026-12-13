@@ -1,19 +1,21 @@
 /* Background soundtrack for both bingo layouts (phones host + Classic). One hook, so switching layouts never double-starts.
-   Default: the bingo's own glitch-hop track; a button switches to the pack's themed soundtrack. */
+   Each theme has its own new track by default; a button switches back to the theme's original soundtrack (kept as is). */
 import { useCallback, useEffect, useState } from 'react';
 import type { BTheme } from '@/lib/eventBingo/types';
 import { duckSoundtrack, isPlaying, isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack, type SoundtrackTheme } from '../soundtracks';
 import { AppIcon } from '@/components/icons';
 
-/** The bingo's own glitch-hop track plays by default; "theme" plays the pack's original soundtrack instead. */
-export type BingoTrack = 'glitch' | 'theme';
-const TRACK_KEY = 'bingo:track';
-const readTrack = (): BingoTrack => { try { return localStorage.getItem(TRACK_KEY) === 'theme' ? 'theme' : 'glitch'; } catch { return 'glitch'; } };
-/** The medical theme has no soundtrack of its own yet: it borrows the light one. */
-const themeTrack = (t: BTheme): SoundtrackTheme => (t === 'medical' ? 'cellphone-case' : t);
-const trackOf = (t: BTheme, tr: BingoTrack): SoundtrackTheme => (tr === 'glitch' ? 'glitch-hop' : themeTrack(t));
-/** Short name of the pack's own soundtrack, for the track button. */
-const THEME_NAME: Record<BTheme, string> = { 'british-royal': 'Royal', diwali: 'Diwali', medical: 'Pop' };
+/** "new": the theme's own new track; "original": the soundtrack the theme had before. */
+export type BingoTrack = 'new' | 'original';
+const TRACK_KEY = 'bingo:music';
+const readTrack = (): BingoTrack => { try { return localStorage.getItem(TRACK_KEY) === 'original' ? 'original' : 'new'; } catch { return 'new'; } };
+/** Original soundtracks (the medical theme had none of its own: it borrowed the light one). */
+const ORIGINAL: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'british-royal', diwali: 'diwali', medical: 'cellphone-case' };
+const NEW: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'garden-party', diwali: 'festival-bhangra', medical: 'check-up' };
+const trackOf = (t: BTheme, tr: BingoTrack): SoundtrackTheme => (tr === 'new' ? NEW[t] : ORIGINAL[t]);
+/** Short names for the track button. */
+const NEW_NAME: Record<BTheme, string> = { 'british-royal': 'Garden Party', diwali: 'Bhangra', medical: 'Check-up' };
+const ORIGINAL_NAME: Record<BTheme, string> = { 'british-royal': 'Royal March', diwali: 'Diwali Techno', medical: 'Pop' };
 
 /** Starts the chosen soundtrack (the API waits for the first gesture by itself) and stops it on unmount. */
 export function useBingoMusic(bt: BTheme) {
@@ -35,12 +37,12 @@ export function useBingoMusic(bt: BTheme) {
     else setSoundtrackMuted(true);
     refresh(); setTimeout(refresh, 100);
   }, [theme, refresh]);
-  /** Switch between the glitch-hop track and the pack's own soundtrack (remembered on this device). */
+  /** Switch between the theme's new track and its original soundtrack (remembered on this device). */
   const cycle = useCallback(() => {
-    setTrack((tr) => { const n: BingoTrack = tr === 'glitch' ? 'theme' : 'glitch'; try { localStorage.setItem(TRACK_KEY, n); } catch { /* ignore */ } return n; });
+    setTrack((tr) => { const n: BingoTrack = tr === 'new' ? 'original' : 'new'; try { localStorage.setItem(TRACK_KEY, n); } catch { /* ignore */ } return n; });
     if (isSoundtrackMuted()) setSoundtrackMuted(false);
   }, []);
-  const trackName = track === 'glitch' ? 'Glitch hop' : THEME_NAME[bt];
+  const trackName = track === 'new' ? NEW_NAME[bt] : ORIGINAL_NAME[bt];
   return { playing: isPlaying() && !isSoundtrackMuted(), toggle, track, trackName, cycle };
 }
 
@@ -56,7 +58,7 @@ export function MusicButton({ playing, toggle, hotkey, label }: { playing: boole
   return <button type="button" className={hotkey ? 'ico' : 'bg-btn alt'} aria-pressed={playing} data-testid="music-btn" onClick={toggle}><AppIcon name={playing ? 'music' : 'mute'} /> {label}: {playing ? 'on' : 'off'}{hotkey ? <span> {hotkey}</span> : null}</button>;
 }
 
-/** Cycles the soundtrack: glitch hop <-> the pack's own theme. */
+/** Cycles the soundtrack: the theme's new track <-> its original one. */
 export function TrackButton({ name, cycle, hotkey, label }: { name: string; cycle: () => void; hotkey?: string; label: string }) {
   return <button type="button" className={hotkey ? 'ico' : 'bg-btn alt'} data-testid="track-btn" aria-label={`${label}: ${name}. Change track`} onClick={cycle}><AppIcon name="shuffle" /> {name}{hotkey ? <span> {hotkey}</span> : null}</button>;
 }
