@@ -139,8 +139,8 @@ export function washer({ b, W, H, D, f }: Ctx) {
 export function shower({ b, W, H, D, f }: Ctx) {
   b.boxB(W, 0.08, D, { z: -D / 2 }, ceramic(0xf2f4f5), 0.02);
   b.cyl(0.04, 0.04, 0.01, { y: 0.082, z: -D / 2 }, CHROME(), 14);
-  b.boxB(W, H, 0.03, { z: -D + 0.015 }, { c: 0x9fd4d6, r: 0.25, p: P.tiles });
-  b.boxB(0.03, H, D, { x: -W / 2 + 0.015, z: -D / 2 }, { c: 0x9fd4d6, r: 0.25, p: P.tiles });
+  b.boxB(W, H, 0.03, { z: -D + 0.015 }, { c: 0xf1f2f0, r: 0.25, p: P.subway });
+  b.boxB(0.03, H, D, { x: -W / 2 + 0.015, z: -D / 2 }, { c: 0xf1f2f0, r: 0.25, p: P.subway });
   const ch = CHROME();
   b.cylB(0.018, 0.018, H * 0.82, { x: -W * 0.2, y: H * 0.1, z: -D + 0.05 }, ch, 10);
   b.rod([-W * 0.2, H * 0.92, -D + 0.05], [-W * 0.2, H * 0.92, -D + 0.25], 0.016, ch, 10);
@@ -160,7 +160,7 @@ export function shower({ b, W, H, D, f }: Ctx) {
 
 // --------------------------------------------------------------------------------------------- bedroom
 export function bed({ b, W, H, D, S, f }: Ctx) {
-  const wm = wood(0xb5763c, 0.5), clear = f.clear;
+  const wm = wood(0xa47e58, 0.5), clear = f.clear;
   const legW = 0.07;
   for (const x of [-1, 1]) for (const z of [-1, 1]) b.boxB(legW, clear + 0.02, legW, { x: x * (W / 2 - legW / 2), z: -D / 2 + z * (D / 2 - legW / 2) }, wm);
   b.boxB(W, 0.12, D, { y: clear, z: -D / 2 }, wm, 0.02);
@@ -168,14 +168,18 @@ export function bed({ b, W, H, D, S, f }: Ctx) {
   b.boxB(W - 0.08, mt, D - 0.1, { y: clear + 0.12, z: -D / 2 - 0.02 }, fabric(0xf6efe2), 0.05);
   // headboard (back) and footboard (front, low)
   b.boxB(W, H - 0.02, 0.07, { y: 0, z: -D + 0.035 }, wm, 0.025);
-  for (const s of [-1, 1]) b.cylB(0.045, 0.045, H + 0.04, { x: s * (W / 2 - 0.02), z: -D + 0.035 }, wood(0x9a6235, 0.45), 12);
+  for (const s of [-1, 1]) b.cylB(0.045, 0.045, H + 0.04, { x: s * (W / 2 - 0.02), z: -D + 0.035 }, wood(0x8f6c4a, 0.45), 12);
   b.boxB(W, S + 0.05, 0.05, { y: 0, z: -0.025 }, wm, 0.02);
   // pillow and a duvet over the front two thirds
-  b.box(W * 0.6, 0.12, 0.34, { y: S + 0.05, z: -D + 0.3 }, fabric(0xffffff), 0.05);
+  // two pillows on a wide bed, one on a narrow one; crisp white bedding with a folded throw at the foot
+  const np = W > 1.2 ? 2 : 1, pw = (W - 0.16) / np - 0.04;
+  for (let i = 0; i < np; i++) b.box(pw, 0.12, 0.34, { x: -W / 2 + 0.08 + (pw + 0.04) * (i + 0.5) + 0.02, y: S + 0.05, z: -D + 0.3, rx: -0.12 }, fabric(0xfbfaf7), 0.05);
   const dv = (D - 0.2) * 0.68;
-  b.boxB(W - 0.04, 0.06, dv, { y: S - 0.03, z: -0.08 - dv / 2 }, fabric(0x4f86d8), 0.03);
-  b.boxB(W - 0.04, 0.03, 0.18, { y: S + 0.02, z: -0.08 - dv + 0.09 }, fabric(0xf2f6ff), 0.015);
-  for (const s of [-1, 1]) b.box(0.04, mt * 0.9, dv, { x: s * (W / 2 - 0.02), y: S - mt * 0.45, z: -0.08 - dv / 2 }, fabric(0x4f86d8), 0.015);
+  b.boxB(W - 0.04, 0.06, dv, { y: S - 0.03, z: -0.08 - dv / 2 }, fabric(0xebe8e2), 0.03);
+  b.boxB(W - 0.04, 0.03, 0.18, { y: S + 0.02, z: -0.08 - dv + 0.09 }, fabric(0xfbfaf7), 0.015);
+  for (const s of [-1, 1]) b.box(0.04, mt * 0.9, dv, { x: s * (W / 2 - 0.02), y: S - mt * 0.45, z: -0.08 - dv / 2 }, fabric(0xebe8e2), 0.015);
+  b.boxB(W + 0.02, 0.045, dv * 0.32, { y: S + 0.01, z: -0.08 - dv * 0.2 }, fabric(0x9c8169), 0.02);
+  b.box(W + 0.02, mt * 0.75, 0.035, { y: S - mt * 0.35, z: -0.06 }, fabric(0x9c8169), 0.012);
 }
 
 // --------------------------------------------------------------------------------------------- office

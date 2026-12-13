@@ -20,7 +20,7 @@ export interface DoorMeta { anchor: string; pivot: [number, number, number]; axi
 /** c: color sRGB · r: rugosidad · m: metalicidad · p: patrón (ver materials.ts) · b: cubo */
 export interface Mat { c: number; r?: number; m?: number; p?: number; b?: Bucket }
 
-export const P = { plain: 0, wood: 1, planks: 2, fabric: 3, grass: 4, asphalt: 5, brick: 6, tiles: 7, pavers: 8, checker: 9, leaves: 10, water: 11, stripes: 12, metal: 13, soil: 14, fur: 15 } as const;
+export const P = { plain: 0, wood: 1, planks: 2, fabric: 3, grass: 4, asphalt: 5, brick: 6, tiles: 7, pavers: 8, checker: 9, leaves: 10, water: 11, stripes: 12, metal: 13, soil: 14, fur: 15, subway: 16, porcelain: 17 } as const;
 
 class Buf { pos: number[] = []; nor: number[] = []; col: number[] = []; pbr: number[] = []; idx: number[] = []; }
 

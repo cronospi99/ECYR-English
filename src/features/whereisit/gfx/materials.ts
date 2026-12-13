@@ -30,15 +30,17 @@ function patternColor(scale: number) {
       const ring = sin(p.x.mul(3.0).add(n.mul(4.0)).mul(6.0)).mul(0.5).add(0.5);
       base.mulAssign(mix(float(0.82), float(1.06), ring).mul(float(0.95).add(mx_noise_float(p.mul(vec3(0.4, 30, 30))).mul(0.05))));
     }).ElseIf(id.lessThan(2.5), () => {
-      // floor planks (x-z)
-      const row = floor(p.z.div(0.22));
+      // floor planks (x-z): narrow oak boards, each with its own tone, long grain and fine dark seams
+      const row = floor(p.z.div(0.18));
       const off = hash(row).mul(5.0);
-      const along = p.x.add(off).div(1.25);
-      const seamZ = smoothstep(0.07, 0.0, fract(p.z.div(0.22)));
-      const seamX = smoothstep(0.02, 0.0, fract(along));
-      const tone = float(0.8).add(hash(row.add(floor(along).mul(17.0))).mul(0.3));
-      const grain = sin(p.x.mul(9.0).add(mx_noise_float(p.mul(vec3(0.6, 4, 6))).mul(5.0))).mul(0.05).add(0.97);
-      base.mulAssign(tone.mul(grain).mul(oneMinus(max(seamZ, seamX).mul(0.45))));
+      const along = p.x.add(off).div(1.45);
+      const board = hash(row.add(floor(along).mul(17.0)));
+      const seamZ = smoothstep(0.05, 0.0, fract(p.z.div(0.18)));
+      const seamX = smoothstep(0.012, 0.0, fract(along));
+      const tone = float(0.86).add(board.mul(0.2));
+      const n = mx_noise_float(p.mul(vec3(0.5, 3, 9)).add(board.mul(7.0)));
+      const grain = sin(p.x.mul(14.0).add(n.mul(6.0))).mul(0.04).add(0.98).mul(float(0.97).add(mx_noise_float(p.mul(vec3(0.3, 40, 40))).mul(0.03)));
+      base.mulAssign(tone.mul(grain).mul(oneMinus(max(seamZ, seamX).mul(0.5))));
     }).ElseIf(id.lessThan(3.5), () => {
       // woven fabric
       const w = sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160)));
@@ -93,9 +95,23 @@ function patternColor(scale: number) {
     }).ElseIf(id.lessThan(14.5), () => {
       // soil
       base.mulAssign(float(0.8).add(mx_noise_float(p.mul(10.0)).mul(0.25)));
-    }).Else(() => {
+    }).ElseIf(id.lessThan(15.5), () => {
       // fur
       base.mulAssign(float(0.92).add(mx_noise_float(p.mul(vec3(18, 34, 18))).mul(0.1)));
+    }).ElseIf(id.lessThan(16.5), () => {
+      // subway tiles on a wall (x-y): 15 x 7.5 cm, staggered rows, light grout and a slight glaze variation
+      const row = floor(p.y.div(0.075));
+      const bx = p.x.add(p.z).div(0.15).add(row.mod(2).mul(0.5));
+      const g = max(step(fract(p.y.div(0.075)), 0.07), step(fract(bx), 0.035));
+      const tone = float(0.97).add(hash(floor(bx).add(row.mul(29))).mul(0.05));
+      base.assign(mix(base.mul(tone), vec3(0.86, 0.86, 0.84), g));
+    }).Else(() => {
+      // large porcelain floor tiles (x-z): 60 cm squares, thin grout, soft stone veining
+      const tx = floor(p.x.div(0.6)), tz = floor(p.z.div(0.6));
+      const g = max(step(fract(p.x.div(0.6)), 0.012), step(fract(p.z.div(0.6)), 0.012));
+      const vein = mx_noise_float(p.mul(vec3(1.6, 1, 3.2)).add(hash(tx.add(tz.mul(7))).mul(9.0)));
+      const tone = float(0.95).add(hash(tx.add(tz.mul(13))).mul(0.06)).add(vein.mul(0.035));
+      base.assign(mix(base.mul(tone), base.mul(0.72), g));
     });
     return base;
   });
@@ -115,6 +131,10 @@ function patternRough(scale: number) {
       r.subAssign(0.2);
     }).ElseIf(id.greaterThan(10.5).and(id.lessThan(11.5)), () => {
       r.assign(0.08);
+    }).ElseIf(id.greaterThan(15.5).and(id.lessThan(16.5)), () => {
+      r.subAssign(0.25);
+    }).ElseIf(id.greaterThan(16.5), () => {
+      r.subAssign(0.12);
     });
     return r;
   });
@@ -135,9 +155,9 @@ function patternHeight(scale: number) {
     }).ElseIf(id.lessThan(1.5), () => {
       h.assign(mx_noise_float(p.mul(vec3(0.5, 22, 22))).mul(0.5).add(0.5));
     }).ElseIf(id.lessThan(2.5), () => {
-      const seamZ = smoothstep(0.0, 0.05, fract(p.z.div(0.22)));
-      const along = p.x.add(hash(floor(p.z.div(0.22))).mul(5.0)).div(1.25);
-      h.assign(seamZ.mul(smoothstep(0.0, 0.02, fract(along))).mul(0.85).add(mx_noise_float(p.mul(vec3(0.6, 4, 30))).mul(0.08)));
+      const seamZ = smoothstep(0.0, 0.04, fract(p.z.div(0.18)));
+      const along = p.x.add(hash(floor(p.z.div(0.18))).mul(5.0)).div(1.45);
+      h.assign(seamZ.mul(smoothstep(0.0, 0.012, fract(along))).mul(0.85).add(mx_noise_float(p.mul(vec3(0.6, 4, 30))).mul(0.08)));
     }).ElseIf(id.lessThan(3.5), () => {
       h.assign(sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160))).mul(0.5).add(0.5));
     }).ElseIf(id.lessThan(4.5), () => {
@@ -168,8 +188,14 @@ function patternHeight(scale: number) {
       h.assign(mx_noise_float(p.mul(vec3(2, 90, 90))).mul(0.5).add(0.5));
     }).ElseIf(id.lessThan(14.5), () => {
       h.assign(mx_noise_float(p.mul(16.0)).mul(0.5).add(0.5));
-    }).Else(() => {
+    }).ElseIf(id.lessThan(15.5), () => {
       h.assign(mx_noise_float(p.mul(vec3(30, 60, 30))).mul(0.5).add(0.5));
+    }).ElseIf(id.lessThan(16.5), () => {
+      const row = floor(p.y.div(0.075));
+      const bx = p.x.add(p.z).div(0.15).add(row.mod(2).mul(0.5));
+      h.assign(smoothstep(0.04, 0.1, fract(p.y.div(0.075))).mul(smoothstep(0.02, 0.05, fract(bx))));
+    }).Else(() => {
+      h.assign(smoothstep(0.004, 0.014, fract(p.x.div(0.6))).mul(smoothstep(0.004, 0.014, fract(p.z.div(0.6)))));
     });
     return h;
   });
