@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — REVISIÓN DE ERRORES (PARTE 3): PRUEBAS, CELULAR Y PROYECTOR
+======================================================================
+
+Sin pasos en Supabase. Sin cambios en textos ni audios.
+
+  • Pruebas automáticas en cada cambio (GitHub → CI):
+      - npm test: las pruebas de lógica que ya existían (Clue Hunt, Where
+        Is It, Border Hop, Find Them, Bingo, docente, estudiantes,
+        exámenes) ahora corren siempre.
+      - npm run test:e2e (carpeta e2e/): 23 páginas principales en celular
+        y computador, 3 recorridos (inicio → unidad, examen, juego en
+        iframe) y 6 pantallas de clase en proyector 1920×1080. Revisan que
+        carguen sin errores y que nada se salga de la pantalla a lo ancho.
+  • iPhone/iPad: tocar un campo de texto con letra pequeña ya no amplía la
+    página.
+  • iPhone en horizontal: el contenido y la barra de abajo ya no quedan
+    debajo de la muesca. El aviso de modo práctica ya no queda tapado por
+    la barra de arriba.
+  • Botones de "Mi clase" y "Mis tareas" de la barra de arriba (celular):
+    más fáciles de tocar
+    (mismo dibujo).
+  • Tablero en vivo en modo presentación: cabe completo en la pantalla del
+    proyector, sin tener que desplazarse.
+  • Class Screen: la barra de herramientas respeta el borde inferior del
+    iPad/iPhone.
+  • Border Hop en celular: el globo ocupa menos alto y deja bajar a las
+    respuestas; usa el alto real de la pantalla del celular.
+  • Find Them: la escena ya no se sale por abajo en pantallas bajas.
+
+======================================================================
 DICIEMBRE 2026 — ACCESIBILIDAD Y AVISO DE +XP
 ======================================================================
 
