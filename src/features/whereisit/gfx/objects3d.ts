@@ -15,11 +15,16 @@ const EYE = 0x15161a, WHITE = 0xffffff;
 export type ObjType =
   | 'cat' | 'dog' | 'ball' | 'cup' | 'key' | 'hat' | 'book' | 'teddy' | 'plate' | 'apple' | 'bread' | 'milk' | 'egg' | 'cheese'
   | 'pencil' | 'backpack' | 'ruler' | 'scissors' | 'frog' | 'bicycle' | 'car' | 'umbrella' | 'kite' | 'duck'
-  | 'basket' | 'banana' | 'kettle' | 'spoon' | 'glasses' | 'phone' | 'suitcase' | 'letter' | 'coffee' | 'gift';
+  | 'basket' | 'banana' | 'kettle' | 'spoon' | 'glasses' | 'phone' | 'suitcase' | 'letter' | 'coffee' | 'gift'
+  | 'toothbrush' | 'soap' | 'sponge' | 'shampoo' | 'toiletroll' | 'slippers' | 'socks' | 'shoes' | 'watch' | 'bone' | 'hen' | 'rabbit'
+  | 'bucket' | 'laptop';
 
 export function objType(o: { id: string; word: string }): ObjType {
   const w = `${o.id} ${o.word}`.toLowerCase();
   const T: [RegExp, ObjType][] = [
+    [/toothbrush/, 'toothbrush'], [/\bsoap/, 'soap'], [/sponge/, 'sponge'], [/shampoo/, 'shampoo'], [/toilet ?roll|toilet ?paper|toiletroll/, 'toiletroll'],
+    [/slipper/, 'slippers'], [/\bsocks?\b/, 'socks'], [/\bshoes?\b|sneaker|trainer|boots?\b/, 'shoes'], [/watch/, 'watch'], [/\bbone/, 'bone'],
+    [/\bhen\b|chicken/, 'hen'], [/rabbit|bunny/, 'rabbit'], [/bucket|\bpail/, 'bucket'], [/laptop|computer/, 'laptop'],
     [/basket/, 'basket'], [/banana/, 'banana'], [/kettle|teapot/, 'kettle'], [/spoon|\bfork\b/, 'spoon'], [/glasses|spectacles/, 'glasses'],
     [/phone|mobile/, 'phone'], [/suitcase|luggage/, 'suitcase'], [/letter|envelope/, 'letter'], [/coffee/, 'coffee'],
     [/\bcat\b|kitten/, 'cat'], [/\bdog\b|puppy/, 'dog'], [/ball/, 'ball'], [/\bcup\b|mug/, 'cup'], [/\bkey/, 'key'], [/\bhat\b|\bcap\b/, 'hat'],
@@ -40,6 +45,9 @@ export const DIMS: Record<ObjType, Dims> = {
   car: { w: 2.1, d: 0.95 }, umbrella: { w: 1.15, d: 1.15 }, kite: { w: 0.75, d: 0.12 }, duck: { w: 0.95, d: 0.6 },
   basket: { w: 1.25, d: 0.85 }, banana: { w: 1.6, d: 0.5 }, kettle: { w: 1.15, d: 0.8 }, spoon: { w: 0.22, d: 0.08 }, glasses: { w: 2.6, d: 0.9 },
   phone: { w: 0.52, d: 0.1 }, suitcase: { w: 0.85, d: 0.38 }, letter: { w: 1.45, d: 0.06 }, coffee: { w: 0.62, d: 0.62 }, gift: { w: 0.9, d: 0.9 },
+  toothbrush: { w: 0.5, d: 0.5 }, soap: { w: 1.6, d: 1.1 }, sponge: { w: 1.5, d: 1 }, shampoo: { w: 0.56, d: 0.4 }, toiletroll: { w: 1.05, d: 1.05 },
+  slippers: { w: 1.7, d: 1.9 }, socks: { w: 1.1, d: 0.7 }, shoes: { w: 1.6, d: 1.9 }, watch: { w: 0.9, d: 0.4 }, bone: { w: 2.3, d: 0.8 },
+  hen: { w: 0.85, d: 0.7 }, rabbit: { w: 0.62, d: 0.7 }, bucket: { w: 1.05, d: 1.05 }, laptop: { w: 1.5, d: 1.1 },
 };
 
 function eyes(b: Builder, y: number, z: number, sep: number, r: number) {
@@ -421,12 +429,144 @@ function gift(b: Builder) {
   b.torus(0.12, 0.04, { x: 0.1, y: 0.82, ry: -0.4 }, pl(0xffd23f, 0.4), Math.PI * 2, 6, 14);
 }
 
+
+// ------------------------------------------------------------------------------------------- bathroom / bedroom / yard / office
+function toothbrush(b: Builder) {
+  b.lathe([[0.16, 0], [0.2, 0.05], [0.21, 0.42], [0.19, 0.45]], {}, pl(0x7ec8e3, 0.15), 18);
+  b.cylB(0.15, 0.15, 0.02, { y: 0.02 }, pl(0x5aa7c4, 0.2), 16);
+  const brush = (x: number, c: number, tilt: number) => {
+    b.push({ x, y: 0.1, rz: tilt });
+    b.cylB(0.028, 0.035, 0.75, {}, pl(c, 0.25), 8);
+    b.box(0.07, 0.1, 0.05, { y: 0.8, z: 0.035 }, pl(0xffffff, 0.6));
+    b.box(0.07, 0.04, 0.05, { y: 0.8, z: 0.035 }, pl(0x7ec8e3, 0.6));
+    b.pop();
+  };
+  brush(-0.05, 0xff6b6b, 0.18);
+  brush(0.06, 0x2fd27a, -0.2);
+}
+function soap(b: Builder) {
+  b.boxB(1.3, 0.45, 0.85, {}, pl(0xf7a8c8, 0.25), 0.18);
+  b.box(0.7, 0.02, 0.35, { y: 0.45, z: 0 }, pl(0xfac3da, 0.3), 0.08);
+  for (const [x, y, z, r] of [[0.3, 0.62, 0.05, 0.16], [0.05, 0.72, -0.1, 0.12], [-0.3, 0.58, 0.12, 0.1], [0.15, 0.88, 0.1, 0.09]] as const) b.sphere(r, { x, y, z }, { c: 0xdff4ff, b: 'glass' }, 10, 8);
+}
+function sponge(b: Builder) {
+  b.boxB(1.4, 0.7, 0.9, {}, { c: 0xffd23f, r: 0.95, p: P.fabric }, 0.08);
+  b.boxB(1.4, 0.28, 0.9, { y: 0.7 }, { c: 0x2fae5a, r: 0.95, p: P.fabric }, 0.06);
+  for (let i = 0; i < 7; i++) b.sphere(0.05, { x: -0.5 + i * 0.17, y: 0.35 + (i % 2) * 0.15, z: 0.45 }, pl(0xd9a90f, 0.9), 6, 4);
+}
+function shampoo(b: Builder) {
+  b.boxB(0.5, 0.68, 0.34, {}, pl(0x2e86de, 0.2), 0.12);
+  b.box(0.36, 0.28, 0.01, { y: 0.34, z: 0.17 }, pl(0xffffff, 0.6));
+  b.box(0.22, 0.05, 0.01, { y: 0.4, z: 0.178 }, pl(0x2e86de, 0.4));
+  b.cylB(0.11, 0.13, 0.12, { y: 0.68 }, pl(0xffffff, 0.3), 14);
+  b.cylB(0.06, 0.06, 0.12, { y: 0.8 }, pl(0xffffff, 0.3), 10);
+  b.box(0.06, 0.05, 0.16, { y: 0.9, z: 0.06 }, pl(0xffffff, 0.3), 0.02);
+}
+function toiletroll(b: Builder) {
+  b.cyl(0.5, 0.5, 0.92, { y: 0.46, rx: 0 }, { c: 0xfbfbf7, r: 0.95, p: P.fabric }, 28);
+  b.cyl(0.17, 0.17, 0.94, { y: 0.46 }, pl(0xb08a5a, 0.8), 16, true);
+  b.cyl(0.165, 0.165, 0.01, { y: 0.93 }, pl(0x3b2a18, 0.9), 16);
+  b.box(0.4, 0.5, 0.012, { x: 0.15, y: 0.25, z: 0.5, ry: 0.15 }, { c: 0xfbfbf7, r: 0.95, p: P.fabric });
+}
+function slippers(b: Builder) {
+  const fluff = { c: 0xff9ec4, r: 0.95, p: P.fur };
+  for (const s of [-1, 1]) {
+    b.push({ x: s * 0.42, ry: s * 0.12 });
+    b.sphere(0.36, { y: 0.16, sy: 0.45, sz: 2.2 }, pl(0xf0f0f0, 0.8), 14, 10);
+    b.sphere(0.34, { y: 0.32, z: 0.28, sy: 0.75, sz: 1.2 }, fluff, 14, 10);
+    b.sphere(0.12, { y: 0.66, z: 0.42 }, { c: 0xffffff, r: 0.95, p: P.fur }, 10, 8);
+    b.pop();
+  }
+}
+function socks(b: Builder) {
+  for (const [s, c] of [[-1, 0xff6b6b], [1, 0x2f7df0]] as const) {
+    b.push({ x: s * 0.24, ry: s * 0.1 });
+    b.cylB(0.15, 0.15, 0.78, { y: 0.18 }, { c, r: 0.95, p: P.fabric }, 14);
+    b.cylB(0.155, 0.155, 0.12, { y: 0.86 }, { c: 0xffffff, r: 0.95, p: P.fabric }, 14);
+    for (const y of [0.38, 0.58]) b.cylB(0.153, 0.153, 0.06, { y }, { c: 0xffffff, r: 0.95, p: P.fabric }, 14);
+    b.sphere(0.16, { y: 0.16, z: 0.12, sz: 1.9, sy: 0.95 }, { c, r: 0.95, p: P.fabric }, 12, 8);
+    b.sphere(0.13, { y: 0.15, z: 0.38 }, { c: 0xffffff, r: 0.95, p: P.fabric }, 10, 8);
+    b.pop();
+  }
+}
+function shoes(b: Builder) {
+  for (const s of [-1, 1]) {
+    b.push({ x: s * 0.42, ry: s * 0.1 });
+    b.boxB(0.6, 0.16, 1.7, { z: 0.05 }, pl(0xffffff, 0.6), 0.07);
+    b.sphere(0.32, { y: 0.32, z: 0.42, sy: 0.6, sz: 1.3 }, pl(0xe74c3c, 0.45), 14, 10);
+    b.boxB(0.56, 0.75, 0.7, { y: 0.14, z: -0.42 }, pl(0xe74c3c, 0.45), 0.2);
+    b.cyl(0.25, 0.25, 0.08, { y: 0.9, z: -0.42, sz: 1.3 }, pl(0x2b2b2b, 0.7), 16);
+    for (let i = 0; i < 3; i++) b.box(0.4, 0.03, 0.05, { y: 0.45 + i * 0.1, z: 0.2 - i * 0.12, rx: -0.6 }, pl(0xffffff, 0.6));
+    b.pop();
+  }
+}
+function watch(b: Builder) {
+  b.torus(0.38, 0.06, { y: 0.48 }, pl(0x2b2b2b, 0.7), Math.PI * 2, 8, 24);
+  b.cyl(0.24, 0.24, 0.12, { y: 0.48, z: 0.14, rx: Math.PI / 2 }, mt(0xd4af37, 0.2), 24);
+  b.cyl(0.2, 0.2, 0.01, { y: 0.48, z: 0.205, rx: Math.PI / 2 }, pl(0xffffff, 0.3), 24);
+  b.box(0.02, 0.15, 0.01, { y: 0.54, z: 0.212 }, pl(EYE, 0.3));
+  b.box(0.11, 0.02, 0.01, { x: 0.05, y: 0.48, z: 0.212 }, pl(EYE, 0.3));
+  b.cyl(0.035, 0.035, 0.06, { x: 0.26, y: 0.48, z: 0.14, rz: Math.PI / 2 }, mt(0xd4af37, 0.2), 8);
+}
+function bone(b: Builder) {
+  const m = pl(0xf7efdc, 0.55);
+  b.cyl(0.2, 0.2, 1.4, { y: 0.32, rz: Math.PI / 2 }, m, 16);
+  for (const s of [-1, 1]) for (const z of [-0.16, 0.16]) b.sphere(0.27, { x: s * 0.78, y: 0.32, z }, m, 14, 10);
+}
+function hen(b: Builder) {
+  const w = pl(0xfdfaf2, 0.7);
+  b.sphere(0.33, { y: 0.4, z: -0.04, sy: 0.95, sz: 1.15 }, w);
+  b.sphere(0.2, { y: 0.4, z: -0.35, sx: 0.8, sy: 1.4, rx: -0.5 }, w, 12, 8);
+  b.sphere(0.18, { y: 0.78, z: 0.18 }, w);
+  for (let i = 0; i < 3; i++) b.sphere(0.06, { y: 0.97 + (i === 1 ? 0.03 : 0), z: 0.1 + i * 0.07 }, pl(0xe53935, 0.4), 8, 6);
+  b.sphere(0.05, { y: 0.66, z: 0.33, sy: 1.4 }, pl(0xe53935, 0.4), 8, 6);
+  b.cyl(0, 0.06, 0.13, { y: 0.77, z: 0.38, rx: Math.PI / 2 }, pl(0xffb300, 0.4), 8);
+  eyes(b, 0.83, 0.3, 0.09, 0.028);
+  for (const s of [-1, 1]) {
+    b.sphere(0.16, { x: s * 0.28, y: 0.42, z: -0.05, sx: 0.4, sz: 1.3 }, pl(0xf1e6cf, 0.7), 10, 8);
+    b.cylB(0.022, 0.022, 0.16, { x: s * 0.1, z: 0.02 }, pl(0xffb300, 0.4), 6);
+    b.box(0.12, 0.02, 0.1, { x: s * 0.1, y: 0.01, z: 0.06 }, pl(0xffb300, 0.4));
+  }
+}
+function rabbit(b: Builder) {
+  const m = fur(0xcfc6bd), w = fur(0xfaf6f0);
+  b.sphere(0.25, { y: 0.26, z: -0.06, sy: 0.95, sz: 1.2 }, m);
+  b.sphere(0.12, { y: 0.24, z: -0.35 }, w, 10, 8);
+  b.sphere(0.17, { y: 0.52, z: 0.12 }, m);
+  for (const s of [-1, 1]) {
+    b.sphere(0.06, { x: s * 0.07, y: 0.88, z: 0.06, sy: 3.2, sx: 0.9, sz: 0.5, rz: -s * 0.15 }, m, 10, 8);
+    b.sphere(0.035, { x: s * 0.07, y: 0.87, z: 0.085, sy: 3.4, sz: 0.3, rz: -s * 0.15 }, pl(0xf7a8b8, 0.6), 8, 6);
+    b.sphere(0.07, { x: s * 0.12, y: 0.05, z: 0.12, sz: 1.6, sy: 0.6 }, w, 8, 6);
+  }
+  b.sphere(0.07, { y: 0.47, z: 0.26, sx: 1.4, sy: 0.8 }, w, 10, 8);
+  b.sphere(0.022, { y: 0.5, z: 0.31 }, pl(0xe56b8a, 0.4), 6, 4);
+  eyes(b, 0.58, 0.24, 0.08, 0.026);
+}
+function bucket(b: Builder) {
+  b.lathe([[0.36, 0], [0.47, 0.82], [0.5, 0.84], [0.49, 0.86], [0.44, 0.84], [0.33, 0.04], [0, 0.04]], {}, pl(0x2fd27a, 0.35), 24);
+  b.cyl(0.41, 0.41, 0.01, { y: 0.66 }, { c: 0x45b3e7, r: 0.05, p: P.water }, 24);
+  b.torus(0.48, 0.018, { y: 0.84, rx: -1.2 }, pl(0x8a97a3, 0.3), Math.PI, 6, 16);
+}
+function laptop(b: Builder) {
+  b.boxB(1.4, 0.06, 0.95, { z: 0.05 }, mt(0xb8c0c8, 0.3), 0.03);
+  b.box(1.24, 0.005, 0.5, { y: 0.062, z: -0.04 }, pl(0x2b2f36, 0.6));
+  b.box(0.42, 0.005, 0.25, { y: 0.062, z: 0.33 }, pl(0x9aa3ab, 0.4));
+  b.push({ y: 0.05, z: -0.42, rx: -0.22 });
+  b.boxB(1.4, 0.92, 0.04, {}, mt(0xb8c0c8, 0.3), 0.03);
+  b.box(1.28, 0.78, 0.005, { y: 0.47, z: 0.022 }, { c: 0x5dade2, b: 'glow' });
+  b.box(0.6, 0.06, 0.006, { x: -0.2, y: 0.66, z: 0.026 }, { c: 0xffffff, b: 'glow' });
+  b.box(0.8, 0.04, 0.006, { x: -0.1, y: 0.52, z: 0.026 }, { c: 0xd6eaf8, b: 'glow' });
+  b.box(0.5, 0.04, 0.006, { x: -0.25, y: 0.42, z: 0.026 }, { c: 0xd6eaf8, b: 'glow' });
+  b.pop();
+}
+
 const BUILD: Record<ObjType, (b: Builder) => void> = {
   cat, dog, ball, cup, key, hat, book, teddy, plate, apple, bread, milk, egg, cheese, pencil, backpack, ruler, scissors, frog, bicycle, car, umbrella, kite, duck,
   basket, banana, kettle, spoon, glasses, phone, suitcase, letter, coffee, gift,
+  toothbrush, soap, sponge, shampoo, toiletroll, slippers, socks, shoes, watch, bone, hen, rabbit, bucket, laptop,
 };
 export const buildObject = (b: Builder, t: ObjType) => BUILD[t](b);
 /** Objects that naturally float / swim. */
 export const FLOATS = new Set<ObjType>(['kite']);
 /** Objects modelled side-on (long in x): they turn less to face the camera. */
-export const SIDEWAYS = new Set<ObjType>(['bicycle', 'car', 'duck', 'banana', 'glasses', 'letter']);
+export const SIDEWAYS = new Set<ObjType>(['bicycle', 'car', 'duck', 'banana', 'glasses', 'letter', 'bone']);

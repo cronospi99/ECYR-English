@@ -25,7 +25,7 @@ const PROGRESS_KEY = 'wii:rounds:v1';
 type Progress = Record<string, Record<string, number>>;
 const loadProgress = (): Progress => { try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') as Progress; } catch { return {}; } };
 const saveProgress = (p: Progress) => { try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch { /* private mode */ } };
-const ROOM_ICON: Record<string, string> = { park: '🌳', kitchen: '🍳', 'living-room': '🛋️', classroom: '🏫', street: '🏙️' };
+const ROOM_ICON: Record<string, string> = { 'living-room': '🛋️', bathroom: '🛁', bedroom: '🛏️', park: '🌳', yard: '🏡', classroom: '🏫', office: '💼', kitchen: '🍳', street: '🏙️' };
 const roomName = (id: string) => { const sc = sceneOf(id); return sc ? t(sc.title, sc.title_es) : id; };
 const roomNo = (id: string) => ROOMS.indexOf(id) + 1;
 const settledBoxes = (scene: SceneDef, settled: SettledMap, skip: string[]): Box[] =>

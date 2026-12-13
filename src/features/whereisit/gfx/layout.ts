@@ -72,16 +72,19 @@ export const unitW = (c: Cam, depth: number) => 2 * depth * c.tanH;
 export type AnchorType =
   | 'window' | 'picture' | 'clock' | 'whiteboard' | 'door' | 'bookshelf' | 'chest' | 'sofa' | 'armchair' | 'table' | 'lamp' | 'tv'
   | 'plant' | 'box' | 'cupboard' | 'fridge' | 'counter' | 'oven' | 'sink' | 'chair' | 'desk' | 'bin' | 'building' | 'busstop'
-  | 'streetlight' | 'trafficlight' | 'crosswalk' | 'tree' | 'kiosk' | 'bench' | 'flowerbed' | 'swings' | 'pond' | 'picnic' | 'slide' | 'block';
+  | 'streetlight' | 'trafficlight' | 'crosswalk' | 'tree' | 'kiosk' | 'bench' | 'flowerbed' | 'swings' | 'pond' | 'picnic' | 'slide'
+  | 'mirror' | 'bathtub' | 'toilet' | 'washer' | 'shower' | 'bed' | 'nightstand' | 'filing' | 'printer' | 'fence' | 'shed' | 'kennel' | 'tent' | 'pool' | 'block';
 
 export function anchorType(a: { word: string; art: string | null; prop?: string }, kind: Kind): AnchorType {
   const w = `${a.word} ${a.prop ?? ''} ${a.art ?? ''}`.toLowerCase();
   const T: [RegExp, AnchorType][] = [
+    [/mirror/, 'mirror'], [/bath ?tub/, 'bathtub'], [/toilet/, 'toilet'], [/washing|washer/, 'washer'], [/shower/, 'shower'], [/nightstand|bedside/, 'nightstand'],
+    [/filing/, 'filing'], [/printer/, 'printer'], [/fence/, 'fence'], [/\bshed\b/, 'shed'], [/kennel|dog ?house/, 'kennel'], [/\btent\b/, 'tent'], [/pool/, 'pool'],
     [/armchair/, 'armchair'], [/sofa|couch/, 'sofa'], [/chest/, 'chest'], [/bookshel|bookcase/, 'bookshelf'], [/picture|painting|poster|photo/, 'picture'],
     [/window/, 'window'], [/clock/, 'clock'], [/fridge|refrigerator/, 'fridge'], [/cupboard|cabinet|wardrobe/, 'cupboard'], [/counter/, 'counter'],
     [/oven|cooker|stove/, 'oven'], [/sink/, 'sink'], [/picnic/, 'picnic'], [/whiteboard|blackboard|\bboard\b/, 'whiteboard'], [/door/, 'door'],
     [/traffic/, 'trafficlight'], [/street ?light|streetlight|lamp ?post/, 'streetlight'], [/bus ?stop/, 'busstop'], [/crossing|crosswalk/, 'crosswalk'],
-    [/tree/, 'tree'], [/kiosk|stall/, 'kiosk'], [/bench/, 'bench'], [/flower/, 'flowerbed'], [/swing/, 'swings'], [/pond|lake|fountain/, 'pond'],
+    [/tree/, 'tree'], [/kiosk|stall/, 'kiosk'], [/bench/, 'bench'], [/flower/, 'flowerbed'], [/\bbed\b/, 'bed'], [/swing/, 'swings'], [/pond|lake|fountain/, 'pond'],
     [/slide/, 'slide'], [/\btv\b|television/, 'tv'], [/plant/, 'plant'], [/\bbox\b/, 'box'], [/\bbin\b|trash|basket/, 'bin'],
     [/bank|bakery|supermarket|post office|hotel|library|caf|coffee|school|shop|museum|cinema|hospital|restaurant|station|store/, 'building'],
     [/table/, 'table'], [/desk/, 'desk'], [/chair|stool/, 'chair'], [/lamp|light/, kind === 'room' ? 'lamp' : 'streetlight'],
@@ -104,6 +107,8 @@ interface TypeInfo {
   fade?: boolean;
   /** seats: things put "on" it rest at this share of the height (the backrest rises above the 2D box) */
   seat?: number;
+  /** where its top surface is, as shares of its depth from the back (a toilet's tank, a bed's mattress) */
+  topZ?: [number, number];
 }
 const R = (k: number, lo: number, hi: number) => (w: number) => Math.max(lo, Math.min(hi, w * k));
 export const TYPE: Record<AnchorType, TypeInfo> = {
@@ -139,6 +144,20 @@ export const TYPE: Record<AnchorType, TypeInfo> = {
   pond: { flat: true, d: () => 0, shelves: [0], water: true },
   picnic: { d: R(0.85, 1.4, 2.0), clear: 0.6 },
   slide: { d: () => 0.9, clear: 0.7 },
+  mirror: { wall: true, d: () => 0.05 },
+  bathtub: { hug: true, solid: true, d: R(0.5, 0.7, 0.85), shelves: [0.22] },
+  toilet: { hug: true, solid: true, d: R(1.2, 0.6, 0.75), topZ: [0, 0.3] },
+  washer: { hug: true, solid: true, d: () => 0.6, shelves: [0.2], fade: true },
+  shower: { hug: true, d: R(1, 0.8, 1.0), shelves: [0.05] },
+  bed: { hug: true, d: R(1.05, 1.5, 2.1), clear: 0.24, seat: 0.56, topZ: [0.12, 1] },
+  nightstand: { hug: true, solid: true, d: () => 0.42, shelves: [0.12, 0.52] },
+  filing: { hug: true, solid: true, d: () => 0.6, shelves: [0.05, 0.36, 0.67] },
+  printer: { hug: true, solid: true, d: () => 0.5 },
+  fence: { solid: true, d: () => 0.12 },
+  shed: { solid: true, d: (w) => Math.max(1.6, w * 0.8), shelves: [0.03] },
+  kennel: { solid: true, d: (w) => Math.max(0.7, w), shelves: [0.06], fade: true },
+  tent: { solid: true, d: (w) => w * 0.85, shelves: [0.03] },
+  pool: { flat: true, d: () => 0, shelves: [0], water: true },
   block: { solid: true, d: (w) => w * 0.6 },
 };
 
@@ -152,10 +171,12 @@ export interface Frame {
   solid: boolean; clear: number; foot: number; surface: boolean; container: boolean; fade: boolean; water: boolean;
   /** absolute Y of each shelf inside (containers) */
   shelves: number[];
+  /** z range (absolute) of its top surface when it is not the whole footprint */
+  topZ?: [number, number];
 }
 export interface World { kind: Kind; cam: Cam; wallZ: number; backLine: number; frames: Frame[]; nearZ: number }
 
-const WALL_TYPES = new Set<AnchorType>(['window', 'picture', 'clock', 'whiteboard', 'door']);
+const WALL_TYPES = new Set<AnchorType>(['window', 'picture', 'clock', 'whiteboard', 'door', 'mirror']);
 
 function backLineFor(kind: Kind, anchors: AnchorLike[], types: AnchorType[]): number {
   const bottoms = anchors.map((a, i) => ({ b: a.y + a.h, t: types[i] }));
@@ -204,8 +225,8 @@ function frameFor(cam: Cam, kind: Kind, wallZ: number, backLine: number, a: Anch
     const zf = front ? front[2] : wallZ + 1, zb = Math.min(zf - 0.2, back ? back[2] : zf - 1);
     const mid = (zf + zb) / 2;
     const l = hitZ(cam, a.x, (a.y + bottom) / 2, mid), r = hitZ(cam, a.x + a.w, (a.y + bottom) / 2, mid);
-    const h = type === 'flowerbed' ? Math.max(0.3, (r[0] - l[0]) * 0.22) : type === 'pond' ? 0.12 : 0.012;
-    return { ...base, mount: 'flat', x0: l[0], x1: r[0], zf, zb, y0: 0, y1: h, top: type === 'flowerbed' ? h * 0.6 : h, solid: false, shelves: (info.shelves ?? []).map((s) => (type === 'pond' ? 0.02 : s * h + 0.12)) };
+    const h = type === 'flowerbed' ? Math.max(0.3, (r[0] - l[0]) * 0.22) : type === 'pond' ? 0.12 : type === 'pool' ? 0.3 : 0.012;
+    return { ...base, mount: 'flat', x0: l[0], x1: r[0], zf, zb, y0: 0, y1: h, top: type === 'flowerbed' ? h * 0.6 : h, solid: false, shelves: (info.shelves ?? []).map((s) => (type === 'pond' ? 0.02 : type === 'pool' ? 0.2 : s * h + 0.12)) };
   }
   // stands on the floor: the front-bottom edge sits on the 2D box's bottom edge
   const fp = hitY(cam, cx, bottom, 0) ?? [0, 0, wallZ + 1];
@@ -224,7 +245,8 @@ function frameFor(cam: Cam, kind: Kind, wallZ: number, backLine: number, a: Anch
   const y1 = Math.max(0.15, top);
   const stories = Math.max(1, Math.round(y1 / 2.6));
   const shelves = type === 'building' ? Array.from({ length: stories }, (_, i) => (i * y1) / stories + 0.08) : (info.shelves ?? []).map((s) => s * y1);
-  return { ...base, mount: 'floor', x0: l[0], x1: r[0], zf, zb: zf - d, y0: 0, y1, top: y1 * (info.seat ?? 1), clear: (info.clear ?? 0) * y1, shelves };
+  const topZ: [number, number] | undefined = info.topZ ? [zf - d + info.topZ[0] * d, zf - d + info.topZ[1] * d] : undefined;
+  return { ...base, mount: 'floor', x0: l[0], x1: r[0], zf, zb: zf - d, y0: 0, y1, top: y1 * (info.seat ?? 1), clear: (info.clear ?? 0) * y1, shelves, topZ };
 }
 
 // ------------------------------------------------------------------------------------------- loose objects
@@ -286,9 +308,10 @@ export function solve(w: World, o: Box, dims: Dims, hint?: Hint): Rest {
     const f = top.f;
     const Y = f.top;
     let p = hitY(cam, cx, by, Y) ?? hitZ(cam, cx, by, (f.zf + f.zb) / 2);
+    const [zb, zf] = f.topZ ?? [f.zb, f.zf];
     for (let k = 0; k < 2; k++) {
       const r = (sizeAt(w, o, dims, p) * dims.d) / 2;
-      const z = clampN(p[2], f.zb + Math.min(r, (f.zf - f.zb) / 2), f.zf - Math.min(r, (f.zf - f.zb) / 2));
+      const z = clampN(p[2], zb + Math.min(r, (zf - zb) / 2), zf - Math.min(r, (zf - zb) / 2));
       p = [p[0], Y, z];
     }
     return fin(p, 'top', f.id);
@@ -361,7 +384,7 @@ function inside(w: World, o: Box, dims: Dims, f: Frame): Rest {
   let p = hitY(cam, cx, by, shelf) ?? [cx, shelf, zm];
   const depth = f.zf - f.zb;
   const s0 = sizeAt(w, o, dims, [p[0], shelf, zm]);
-  const fitH = f.water ? Infinity : f.type === 'bin' || f.type === 'box' || f.type === 'sink' || f.type === 'armchair' || f.type === 'flowerbed' ? (next - shelf) * 2.2 : (next - shelf) * 0.86;
+  const fitH = f.water ? Infinity : f.type === 'bin' || f.type === 'box' || f.type === 'sink' || f.type === 'armchair' || f.type === 'flowerbed' || f.type === 'bathtub' || f.type === 'shower' ? (next - shelf) * 2.2 : (next - shelf) * 0.86;
   const s = Math.min(s0, fitH, ((f.x1 - f.x0 - 2 * inset) * 0.9) / Math.max(0.2, dims.w), f.mount === 'flat' ? Infinity : ((depth * 0.85) / Math.max(0.2, dims.d)));
   const r = (s * Math.max(dims.w, dims.d)) / 2;
   const x = clampN(p[0], f.x0 + inset + r, f.x1 - inset - r);

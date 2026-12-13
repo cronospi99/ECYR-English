@@ -17,22 +17,120 @@ export interface Look {
   exposure: number;
 }
 
-const roomStyle = (id: string) =>
-  /kitchen/.test(id) ? 'kitchen' : /class|school/.test(id) ? 'classroom' : 'living';
+type RoomStyle = 'living' | 'kitchen' | 'classroom' | 'bathroom' | 'bedroom' | 'office';
+const roomStyle = (id: string): RoomStyle =>
+  /kitchen/.test(id) ? 'kitchen' : /class|school/.test(id) ? 'classroom' : /bath/.test(id) ? 'bathroom' : /bed/.test(id) ? 'bedroom' : /office/.test(id) ? 'office' : 'living';
 
 export function buildBackdrop(b: Builder, w: World, sceneId: string): Look {
   if (w.kind === 'room') return room(b, w, roomStyle(sceneId));
   if (w.kind === 'street') return street(b, w);
+  if (/yard/.test(sceneId)) return yard(b, w);
   return park(b, w);
 }
 
-function room(b: Builder, w: World, style: 'living' | 'kitchen' | 'classroom'): Look {
+const FLOOR: Record<RoomStyle, Mat> = {
+  living: { c: 0xc8925a, r: 0.55, p: P.planks },
+  kitchen: { c: 0xf1ece2, r: 0.35, p: P.checker },
+  classroom: { c: 0xc7d2c8, r: 0.5, p: P.pavers },
+  bathroom: { c: 0xe9eef0, r: 0.2, p: P.tiles },
+  bedroom: { c: 0xb98a5e, r: 0.6, p: P.planks },
+  office: { c: 0x8e9aa6, r: 0.9, p: P.fabric },
+};
+const WALL: Record<RoomStyle, Mat> = {
+  living: { c: 0xf7e3bb, r: 0.9, p: P.stripes },
+  kitchen: { c: 0xf5f0e3, r: 0.9 },
+  classroom: { c: 0xe8f0e2, r: 0.9 },
+  bathroom: { c: 0xeaf6f7, r: 0.8 },
+  bedroom: { c: 0xdfe6f6, r: 0.9, p: P.stripes },
+  office: { c: 0xeeeae2, r: 0.9 },
+};
+
+/** Where the floor meets the back wall at the screen's left / right edge (the side walls stand just outside). */
+function sideX(w: World): number {
+  const p = hitY(w.cam, -0.02, w.backLine, 0);
+  return p ? Math.abs(p[0]) + 0.05 : 5;
+}
+
+function room(b: Builder, w: World, style: RoomStyle): Look {
   const z0 = w.wallZ, zN = 2;
-  const floor: Mat = style === 'living' ? { c: 0xc8925a, r: 0.55, p: P.planks } : style === 'kitchen' ? { c: 0xf1ece2, r: 0.35, p: P.checker } : { c: 0xc7d2c8, r: 0.5, p: P.pavers };
-  b.quad(36, zN - z0, { y: 0, z: (z0 + zN) / 2 }, floor);
-  const wallC = style === 'living' ? 0xf7e3bb : style === 'kitchen' ? 0xf5f0e3 : 0xe8f0e2;
-  b.box(36, 8, 0.2, { y: 4, z: z0 - 0.1 }, { c: wallC, r: 0.9, p: style === 'living' ? P.stripes : P.plain });
+  b.quad(36, zN - z0, { y: 0, z: (z0 + zN) / 2 }, FLOOR[style]);
+  const wall = WALL[style];
+  b.box(36, 8, 0.2, { y: 4, z: z0 - 0.1 }, wall);
   b.box(36, 0.12, 0.03, { y: 0.06, z: z0 + 0.015 }, { c: 0xffffff, r: 0.5 });
+  // side walls (one-sided, facing in): out of the resting view, they close the room when the pupil turns it
+  const sx = sideX(w), len = zN - z0;
+  const shell: Mat = { ...wall, b: 'shell' };
+  for (const s of [-1, 1]) {
+    b.quad(8, len, { x: s * sx, y: 4, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, shell);
+    b.quad(0.12, len, { x: s * (sx - 0.02), y: 0.06, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { c: 0xffffff, r: 0.5, b: 'shell' });
+    // a framed picture on each side so turning shows something
+    const pz = z0 + len * 0.3;
+    b.quad(0.9, 1.2, { x: s * (sx - 0.015), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0x6b4a2f, r: 0.5, p: P.wood, b: 'shell' });
+    b.quad(0.74, 1.04, { x: s * (sx - 0.025), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: [0x8fc7e8, 0xf0b67f][(s + 1) / 2] as number, r: 0.8, b: 'shell' });
+  }
+  // curtains on a rod either side of each window
+  if (style === 'living' || style === 'bedroom') {
+    for (const f of w.frames.filter((x) => x.type === 'window')) {
+      const cw = (f.x1 - f.x0) * 0.28, top = f.y1 + 0.18, h = top - Math.max(0.05, f.y0 - 0.35);
+      const cc = style === 'living' ? 0xc0392b : 0x7c6cd6;
+      b.cyl(0.025, 0.025, f.x1 - f.x0 + cw * 2 + 0.3, { x: (f.x0 + f.x1) / 2, y: top, z: z0 + 0.12, rz: Math.PI / 2 }, { c: 0x8a6a45, r: 0.4, m: 0.4 }, 8);
+      for (const s of [-1, 1]) {
+        const x = s < 0 ? f.x0 - cw * 0.35 : f.x1 + cw * 0.35;
+        for (let k = 0; k < 4; k++) b.cylB(cw * 0.16, cw * 0.14, h, { x: x + (k - 1.5) * cw * 0.22, y: top - h, z: z0 + 0.1 + (k % 2) * 0.03 }, { c: cc, r: 0.95, p: P.fabric }, 10);
+      }
+    }
+  }
+  const freeWall = (x0: number, x1: number, y0: number, y1: number) =>
+    !w.frames.some((f) => (f.mount === 'wall' || f.zb < z0 + 0.8) && f.x0 < x1 && f.x1 > x0 && f.y0 < y1 && Math.max(f.y1, f.top) > y0);
+  if (style === 'kitchen') {
+    // a rail of hanging utensils above the worktop where the wall is free
+    const c = w.frames.find((f) => f.type === 'counter');
+    if (c) {
+      const y = c.top + 0.75, x0 = c.x0 + 0.1, x1 = c.x1 - 0.1;
+      if (freeWall(x0, x1, y - 0.4, y + 0.1)) {
+        b.cyl(0.02, 0.02, x1 - x0, { x: (x0 + x1) / 2, y, z: z0 + 0.07, rz: Math.PI / 2 }, { c: 0xc8ced4, r: 0.15, m: 1 }, 8);
+        const n = Math.max(3, Math.floor((x1 - x0) / 0.22));
+        for (let i = 0; i < n; i++) {
+          const x = x0 + (i + 0.5) * ((x1 - x0) / n);
+          b.cyl(0.008, 0.008, 0.28, { x, y: y - 0.16, z: z0 + 0.08 }, { c: 0xc8ced4, r: 0.15, m: 1 }, 6);
+          if (i % 2) b.sphere(0.05, { x, y: y - 0.32, z: z0 + 0.09, sz: 0.3 }, { c: 0xc8ced4, r: 0.15, m: 1 }, 10, 6);
+          else b.box(0.08, 0.1, 0.01, { x, y: y - 0.34, z: z0 + 0.09 }, { c: 0x5b4a3a, r: 0.6, p: P.wood });
+        }
+      }
+    }
+  }
+  if (style === 'classroom') {
+    // a world map on the left side wall
+    const sxm = sideX(w), pz = z0 + (2 - z0) * 0.55;
+    b.quad(1.3, 2.0, { x: -(sxm - 0.012), y: 2.1, z: pz, rz: -Math.PI / 2 }, { c: 0x5dade2, r: 0.7, b: 'shell' });
+    for (const [dy, dz, r] of [[0.2, -0.5, 0.25], [-0.1, 0.1, 0.32], [0.3, 0.55, 0.22], [-0.35, 0.6, 0.15]] as const) b.cyl(r, r, 0.01, { x: -(sxm - 0.02), y: 2.1 + dy, z: pz + dz, rz: -Math.PI / 2, sx: 1, sz: 1.4 }, { c: 0x58d68d, r: 0.8, b: 'shell' }, 10);
+  }
+  if (style === 'bathroom') {
+    b.box(36, 1.3, 0.02, { y: 0.65, z: z0 + 0.01 }, { c: 0x9fd4d6, r: 0.2, p: P.tiles });
+    b.box(36, 0.05, 0.04, { y: 1.31, z: z0 + 0.02 }, { c: 0x2f8f94, r: 0.3 });
+    for (const s of [-1, 1]) b.quad(1.3, len, { x: s * (sx - 0.01), y: 0.65, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { c: 0x9fd4d6, r: 0.2, p: P.tiles, b: 'shell' });
+    // a towel rail with two towels between the furniture
+    const t = w.frames.find((f) => f.type === 'mirror');
+    if (t) {
+      const x = t.x1 + 0.45;
+      b.box(0.9, 0.03, 0.03, { x, y: 1.6, z: z0 + 0.08 }, { c: 0xdfe5ea, r: 0.12, m: 1 });
+      b.box(0.36, 0.7, 0.04, { x: x - 0.2, y: 1.27, z: z0 + 0.1 }, { c: 0xff8fa3, r: 0.95, p: P.fabric });
+      b.box(0.36, 0.6, 0.04, { x: x + 0.2, y: 1.32, z: z0 + 0.1 }, { c: 0x7ec8e3, r: 0.95, p: P.fabric });
+    }
+  }
+  if (style === 'bedroom') {
+    // fairy lights along the top of the wall and a round rug by the bed
+    const r = rng('lights');
+    for (let x = -10; x < 10; x += 0.35) b.sphere(0.035, { x, y: 3.2 + Math.sin(x * 1.3) * 0.08, z: z0 + 0.05 }, { c: [0xffd23f, 0xff9ec4, 0x8fd0ff][Math.floor(r() * 3)] as number, b: 'glow' }, 6, 4);
+    const bed = w.frames.find((f) => f.type === 'bed');
+    if (bed) b.cyl(1, 1, 0.012, { x: (bed.x0 + bed.x1) / 2, y: 0.006, z: bed.zf + 0.45, sx: (bed.x1 - bed.x0) * 0.45, sz: 0.55 }, { c: 0x9b7fd1, r: 0.95, p: P.fabric }, 32);
+  }
+  if (style === 'office') {
+    b.box(36, 0.9, 0.02, { y: 0.45, z: z0 + 0.01 }, { c: 0x6f7d8c, r: 0.7, p: P.wood });
+    b.box(36, 0.05, 0.04, { y: 0.92, z: z0 + 0.02 }, { c: 0x4a5664, r: 0.5 });
+    // ceiling-lamp glow strip
+    b.box(4, 0.06, 0.4, { y: 4.6, z: z0 + 1.2 }, { c: 0xfffbe8, b: 'glow' });
+  }
   if (style === 'kitchen') {
     b.box(36, 0.75, 0.02, { y: 1.12, z: z0 + 0.01 }, { c: 0xdcebf0, r: 0.3, p: P.tiles });
   }
@@ -146,6 +244,15 @@ function park(b: Builder, w: World): Look {
     b.quad(1.3, len, { x: (a[0] + bx) / 2, y: 0.005, z: (a[2] + bz) / 2, ry: Math.atan2(a[0] - bx, a[2] - bz) }, path);
   }
   meadow(b, w, pts);
+  // flowering bushes at both edges of the view
+  const rb = rng('bushes');
+  for (const sx0 of [-0.04, 0.02, 0.98, 1.04]) for (const sy0 of [0.62, 0.78]) {
+    const p = hitY(w.cam, sx0, sy0, 0);
+    if (!p || w.frames.some((f) => p[0] > f.x0 - 0.6 && p[0] < f.x1 + 0.6 && p[2] < f.zf + 0.6 && p[2] > f.zb - 0.6)) continue;
+    const r0 = 0.45 + rb() * 0.25;
+    b.blob(r0, { x: p[0], y: r0 * 0.7, z: p[2], sy: 0.85 }, { c: 0x3f8f3c, r: 0.9, p: P.leaves }, 1);
+    for (let k = 0; k < 5; k++) b.sphere(0.06, { x: p[0] + (rb() - 0.5) * r0 * 1.4, y: r0 * (0.9 + rb() * 0.5), z: p[2] + r0 * 0.6 }, { c: [0xff9ec4, 0xffffff, 0xffd23f][k % 3] as number, r: 0.7 }, 6, 4);
+  }
   // hills and a line of trees on the horizon
   const r = rng('hills');
   for (let i = -6; i <= 6; i++) b.sphere(22 + r() * 10, { x: i * 22 + r() * 8, y: -10, z: far + 18 + r() * 10, sy: 0.55 }, { c: [0x6cae52, 0x5fa148, 0x7bbb5e][(i + 6) % 3] as number, r: 0.95, p: P.grass }, 20, 10);
@@ -159,5 +266,47 @@ function park(b: Builder, w: World): Look {
     sun: { dir: [-0.45, 1, 0.6], color: 0xfff3d6, intensity: 2.8 },
     hemi: { sky: 0xd8efff, ground: 0x6d8f4d, intensity: 1.15 },
     sky: [0x6fbcef, 0xe3f3fd], fog: { color: 0xe3f3fd, near: 35, far: 120 }, exposure: 1.0,
+  };
+}
+
+/** The back yard: lawn, stepping stones and, behind the fence, the neighbours' houses and trees. */
+function yard(b: Builder, w: World): Look {
+  const far = -90, near = 5;
+  b.quad(200, near - far, { y: 0, z: (far + near) / 2 }, { c: 0x74bd55, r: 0.95, p: P.grass });
+  // stepping stones from the front of the yard to the shed
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= 9; i++) {
+    const p = hitY(w.cam, 0.5 - i * 0.04, 1.0 - i * 0.045, 0);
+    if (p) pts.push([p[0], p[2]]);
+  }
+  const r = rng('yard');
+  for (const [x, z] of pts) {
+    if (w.frames.some((f) => x > f.x0 - 0.3 && x < f.x1 + 0.3 && z < f.zf + 0.3 && z > f.zb - 0.3)) continue;
+    b.cyl(0.32 + r() * 0.08, 0.34 + r() * 0.08, 0.04, { x: x + (r() - 0.5) * 0.2, y: 0, z, sz: 0.75 }, { c: 0xb8b2a6, r: 0.9, p: P.pavers }, 10);
+  }
+  meadow(b, w, pts);
+  // a low hedge along the back and houses with roofs beyond
+  const fz = (w.frames.find((f) => f.type === 'fence')?.zb ?? w.wallZ) - 0.6;
+  for (let x = -40; x < 40; x += 1.1 + r() * 0.4) b.blob(0.75 + r() * 0.2, { x, y: 0.6, z: fz - r() * 0.3, sy: 0.9 }, { c: [0x3f8f3c, 0x4fa64a][Math.floor(r() * 2)] as number, r: 0.9, p: P.leaves }, 1);
+  const hz = fz - 7;
+  for (let x = -42; x < 42;) {
+    const hw = 5 + r() * 3, hh = 3 + r() * 2;
+    const wallC = [0xf4e1c1, 0xe8c3a0, 0xdfe7ef, 0xf6d6d6][Math.floor(r() * 4)] as number;
+    const z = hz - r() * 3;
+    b.boxB(hw, hh, 4, { x: x + hw / 2, z }, { c: wallC, r: 0.85 });
+    b.extrude([[-hw / 2 - 0.3, 0], [hw / 2 + 0.3, 0], [0, hh * 0.55]], 4.4, { x: x + hw / 2, y: hh, z: z + 2.2 }, { c: [0xa5442f, 0x6f4e37, 0x4f5d75][Math.floor(r() * 3)] as number, r: 0.75, p: P.tiles });
+    for (const k of [-1, 1]) b.box(0.8, 0.9, 0.05, { x: x + hw / 2 + k * hw * 0.25, y: hh * 0.6, z: z + 2.02 }, { c: 0x9fd0ff, b: 'glow' });
+    x += hw + 1.5 + r() * 2;
+  }
+  const tz = hz - 12;
+  for (let x = -60; x < 60; x += 3 + r() * 2) {
+    const h = 4 + r() * 3;
+    b.cylB(0.2, 0.28, h * 0.4, { x, z: tz - r() * 6 }, { c: 0x6b4a2f, r: 0.9 }, 6);
+    b.blob(h * 0.4, { x, y: h * 0.62, z: tz - r() * 6, sy: 1.15 }, { c: [0x3f8f3c, 0x4fa64a, 0x367f34][Math.floor(r() * 3)] as number, r: 0.9, p: P.leaves }, 1);
+  }
+  return {
+    sun: { dir: [-0.5, 1, 0.55], color: 0xfff1d0, intensity: 2.8 },
+    hemi: { sky: 0xd8efff, ground: 0x6d8f4d, intensity: 1.15 },
+    sky: [0x78c3f2, 0xe6f4fd], fog: { color: 0xe6f4fd, near: 30, far: 110 }, exposure: 1.0,
   };
 }

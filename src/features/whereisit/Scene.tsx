@@ -1,4 +1,6 @@
-import { forwardRef, useEffect, useRef, useState, type PointerEventHandler, type RefObject } from 'react';
+import { forwardRef, useEffect, useRef, useState, type PointerEvent as RPE, type PointerEventHandler, type RefObject } from 'react';
+import { Move3d, LocateFixed } from 'lucide-react';
+import { t, useGameLang } from '@/lib/gameLang';
 import { vocabArt } from '@/content/vocabArt';
 import type { AnchorDef, ObjectDef, SceneDef } from './engine';
 import { coverage } from './relations';
@@ -15,16 +17,26 @@ const kindOf = (s: SceneDef): Kind => {
   return 'room';
 };
 
-function Backdrop({ kind }: { kind: Kind }) {
+/** 2D fallback colours per room: wall, wall stripe, skirting, floor, floor line. */
+const ROOM2D: [RegExp, [string, string, string, string, string]][] = [
+  [/kitchen/, ['#f5f0e3', '#e8f1f4', '#fff', '#efe7d6', '#d8cdb6']],
+  [/class|school/, ['#e8f0e2', '#dce8d5', '#fff', '#c7d2c8', '#aebaaf']],
+  [/bath/, ['#eaf6f7', '#bfe3e5', '#fff', '#e3eaec', '#c4cfd2']],
+  [/bed/, ['#dfe6f6', '#cfd9f0', '#fff', '#c39469', '#a5784f']],
+  [/office/, ['#eeeae2', '#e2ddd2', '#fff', '#9aa6b2', '#86929e']],
+];
+function Backdrop({ kind, scene }: { kind: Kind; scene: string }) {
+  const [wall, stripe, skirt, floor, line] = ROOM2D.find(([re]) => re.test(scene))?.[1] ?? ['#ffe7b8', '#ffdca0', '#fff6e2', '#d9a066', '#b9814a'];
+  const yard = /yard/.test(scene);
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden>
       {kind === 'room' && (<>
-        <rect width="160" height="55" fill="#ffe7b8" />
-        {Array.from({ length: 16 }, (_, i) => <rect key={i} x={i * 10} width="5" height="55" fill="#ffdca0" opacity=".5" />)}
-        <rect y="52" width="160" height="4" fill="#fff6e2" />
-        <rect y="55" width="160" height="45" fill="#d9a066" />
-        {Array.from({ length: 6 }, (_, i) => <rect key={i} y={55 + i * 8 + 4} width="160" height=".7" fill="#b9814a" />)}
-              </>)}
+        <rect width="160" height="55" fill={wall} />
+        {Array.from({ length: 16 }, (_, i) => <rect key={i} x={i * 10} width="5" height="55" fill={stripe} opacity=".5" />)}
+        <rect y="52" width="160" height="4" fill={skirt} />
+        <rect y="55" width="160" height="45" fill={floor} />
+        {Array.from({ length: 6 }, (_, i) => <rect key={i} y={55 + i * 8 + 4} width="160" height=".7" fill={line} />)}
+      </>)}
       {kind === 'street' && (<>
         <rect width="160" height="32" fill="#9fdcff" />
         <circle cx="146" cy="10" r="6" fill="#fff3a6" />
@@ -33,13 +45,21 @@ function Backdrop({ kind }: { kind: Kind }) {
         <rect y="53.5" width="160" height="1" fill="#fff" opacity=".7" /><rect y="71.5" width="160" height="1" fill="#fff" opacity=".7" />
         <rect y="74" width="160" height="26" fill="#cfd4d8" />
       </>)}
-      {kind === 'garden' && (<>
+      {kind === 'garden' && !yard && (<>
         <rect width="160" height="62" fill="#a8e1ff" />
         <circle cx="20" cy="14" r="8" fill="#fff3a6" />
         <ellipse cx="110" cy="14" rx="16" ry="5" fill="#fff" opacity=".9" /><ellipse cx="124" cy="11" rx="10" ry="4" fill="#fff" opacity=".9" />
         <path d="M0 48q40-14 80 0t80 0V100H0z" fill="#7ed06a" />
         <rect y="60" width="160" height="40" fill="#6fc35c" />
         <path d="M30 100Q70 70 130 60" stroke="#e6cf98" strokeWidth="9" fill="none" opacity=".8" />
+      </>)}
+      {kind === 'garden' && yard && (<>
+        <rect width="160" height="44" fill="#a8e1ff" />
+        <circle cx="140" cy="12" r="7" fill="#fff3a6" />
+        {[0, 34, 70, 108, 140].map((x, i) => <g key={x}><rect x={x} y={24} width="26" height="20" fill={['#f4e1c1', '#e8c3a0', '#dfe7ef', '#f6d6d6', '#f4e1c1'][i]} /><path d={`M${x - 2} 24L${x + 13} 14L${x + 28} 24z`} fill={['#a5442f', '#6f4e37', '#4f5d75', '#a5442f', '#6f4e37'][i]} /></g>)}
+        <rect y="38" width="160" height="8" fill="#4fa64a" />
+        <rect y="44" width="160" height="56" fill="#74bd55" />
+        {[78, 70, 63, 57, 52].map((y, i) => <ellipse key={y} cx={78 - i * 6} cy={y + 14} rx={5 - i * 0.6} ry={2.2 - i * 0.25} fill="#c9c3b6" />)}
       </>)}
     </svg>
   );
@@ -65,6 +85,12 @@ function Prop({ name }: { name: string }) {
     case 'streetlight': return g(<><rect x="44" y="20" width="12" height="80" rx="3" {...W('#3d4852')} /><path d="M50 22C50 6 74 4 84 14" stroke="#3d4852" strokeWidth="9" fill="none" strokeLinecap="round" {...NS} /><path d="M70 12h28l-4 18H74z" {...W('#ffd23f')} /><rect x="30" y="92" width="40" height="8" rx="3" {...W('#3d4852')} /></>);
     case 'lamp': return g(<><path d="M22 2h56l14 34H8z" {...W('#ffd23f')} /><rect x="47" y="36" width="6" height="56" {...W('#6b7a86')} /><ellipse cx="50" cy="94" rx="24" ry="6" {...W('#6b7a86')} /></>);
     case 'plant': return g(<><path d="M50 62C20 56 8 34 14 6c26 4 38 24 36 56z" {...W('#3f9d4a')} /><path d="M50 62C80 52 92 30 86 4c-26 6-38 24-36 58z" {...W('#4cb056')} /><path d="M50 62C46 40 50 24 50 12" stroke="#2c7d36" strokeWidth="3" fill="none" {...NS} /><path d="M20 62h60l-8 38H28z" {...W('#c0623a')} /></>);
+    case 'fence': return g(<>{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${i * 8.4 + 1} 100V14l3.2-10 3.2 10v86z`} {...W('#f8f4ea')} />)}<rect y="30" width="100" height="9" {...W('#e3dccb')} /><rect y="70" width="100" height="9" {...W('#e3dccb')} /></>);
+    case 'shed': return g(<><path d="M0 38L50 2l50 36z" {...W('#8b3a2b')} /><rect x="6" y="36" width="88" height="64" {...W('#7a9a5b')} />{[18, 30, 70, 82].map((x) => <rect key={x} x={x} y="36" width="1.2" height="64" {...W('#5f7d45')} />)}<rect x="30" y="50" width="40" height="50" {...W('#6f8f50')} /><path d="M32 52l17 46M51 52l17 46" stroke="#f3efe4" strokeWidth="3" {...NS} /><rect x="49.4" y="50" width="1.2" height="50" {...W('#3d4a2e')} /><circle cx="50" cy="20" r="6" {...W('#cfe8ff')} /></>);
+    case 'kennel': return g(<><path d="M0 46L50 4l50 42z" {...W('#5a3a22')} /><rect x="8" y="42" width="84" height="58" {...W('#c0392b')} /><path d="M32 100V68a18 18 0 0136 0v32z" {...W('#3a1d12')} /><rect x="36" y="48" width="28" height="8" rx="2" {...W('#f3efe4')} /></>);
+    case 'pool': return g(<><ellipse cx="50" cy="50" rx="49" ry="46" {...W('#2e86de')} /><ellipse cx="50" cy="50" rx="42" ry="38" {...W('#ffffff')} /><ellipse cx="50" cy="52" rx="38" ry="33" {...W('#45b3e7')} /><path d="M28 50q8-5 16 0t16 0" stroke="#e8f8ff" strokeWidth="2.5" fill="none" {...NS} /></>);
+    case 'filing': return g(<><rect x="4" y="1" width="92" height="99" rx="3" {...W('#8d99a6')} />{[4, 36, 68].map((y) => <g key={y}><rect x="9" y={y + 2} width="82" height="28" rx="2" {...W('#9eabb8')} /><rect x="38" y={y + 9} width="24" height="5" rx="2" {...W('#6b7580')} /><rect x="40" y={y + 18} width="20" height="7" {...W('#fdfcf5')} /></g>)}</>);
+    case 'printer': return g(<><rect x="4" y="2" width="92" height="44" rx="6" {...W('#e9ecef')} /><rect x="16" y="0" width="68" height="8" rx="2" {...W('#fff')} /><rect x="20" y="30" width="60" height="6" rx="1" {...W('#5b6470')} /><rect x="64" y="10" width="20" height="8" rx="2" {...W('#5dade2')} /><rect x="2" y="48" width="96" height="52" {...W('#7f8c8d')} /><rect x="8" y="54" width="40" height="40" rx="2" {...W('#95a5a6')} /><rect x="52" y="54" width="40" height="40" rx="2" {...W('#95a5a6')} /></>);
     case 'crosswalk': return g(<>{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 11.5 + 2} y="4" width="7" height="92" rx="1" {...W('#fff')} />)}</>);
     default: return g(<rect x="2" y="2" width="96" height="96" rx="10" {...W('#8b7cf6')} />);
   }
@@ -118,12 +144,11 @@ export function useWidth(ref: RefObject<HTMLElement | null>) {
 const insideContainer = (scene: SceneDef, o: DrawObject) =>
   scene.anchors.some((a) => a.container && coverage({ x: o.x, y: o.y, w: o.def.w, h: o.def.h, z: 0 }, { x: a.x, y: a.y, w: a.w, h: a.h, z: 0 }) >= 0.85);
 
-/** Mounts the shared 3D renderer (lazy chunk) behind the DOM layers; `on` turns true once a 3D frame is on screen. */
-/** Fridges and cupboards have doors in 3D: tapping them opens / shuts them (they also open by themselves when something goes in). */
-const DOOR_RE = /fridge|refrigerator|cupboard|cabinet/i;
-
+/** Mounts the shared 3D renderer (lazy chunk) behind the DOM layers; `on` turns true once a 3D frame is on screen.
+ *  `turned` is true while the pupil has rotated the view away from its resting pose. */
 function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects: DrawObject[], held: HeldDraw | null | undefined) {
   const [on, setOn] = useState(() => can3D() && is3DWarm());
+  const [turned, setTurned] = useState(false);
   const handle = useRef<ViewHandle | null>(null);
   const latest = useRef({ scene, objects, held });
   latest.current = { scene, objects, held };
@@ -133,10 +158,11 @@ function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects:
     let dead = false;
     const el = host.current;
     import('./gfx/view')
-      .then((m) => m.mountView(el, () => { set3DWarm(true); if (!dead) setOn(true); }, () => { set3DWarm(false); setOn(false); handle.current?.release(); handle.current = null; }))
+      .then((m) => m.mountView(el, () => { set3DWarm(true); if (!dead) setOn(true); }, () => { set3DWarm(false); setOn(false); setTurned(false); handle.current?.release(); handle.current = null; }))
       .then((h) => {
         if (dead) { h.release(); return; }
         handle.current = h;
+        h.onOrbit((v) => { if (!dead) setTurned(v); });
         const l = latest.current;
         h.update(l.scene, toView(l.objects), l.held ?? null);
       })
@@ -144,32 +170,91 @@ function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects:
     return () => { dead = true; handle.current?.release(); handle.current = null; };
   }, [host]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { handle.current?.update(scene, toView(objects), held ?? null); });
-  return { on, toggleDoor: (id: string) => handle.current?.toggleDoor(id) ?? false };
+  return { on, turned, view: handle };
 }
+
+const HINT_KEY = 'wii:orbit-hint:v1';
+
+/**
+ * Drag on the scene (not on an object) to turn the 3D room and look behind things; it keeps spinning a little after
+ * the finger lifts and springs back from the edges. A tap without moving opens or shuts what is under it (fridge,
+ * drawers, doors...) from any angle.
+ */
+function useOrbit(view: RefObject<ViewHandle | null>, enabled: boolean) {
+  const g = useRef<{ id: number; x: number; y: number; lx: number; ly: number; moved: boolean; samples: [number, number, number][] } | null>(null);
+  const [hint, setHint] = useState(() => { try { return !localStorage.getItem(HINT_KEY); } catch { return false; } });
+  const seen = () => { if (!hint) return; setHint(false); try { localStorage.setItem(HINT_KEY, '1'); } catch { /* ignore */ } };
+  useEffect(() => { if (!hint || !enabled) return; const id = setTimeout(seen, 7000); return () => clearTimeout(id); }); // eslint-disable-line react-hooks/exhaustive-deps
+  const skip = (e: RPE) => !enabled || !view.current || e.button > 0 || !!(e.target as Element).closest('[data-grab],button,a,input');
+  return {
+    hint: hint && enabled,
+    onPointerDown(e: RPE<HTMLDivElement>) {
+      if (skip(e) || g.current) return;
+      g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, samples: [[e.clientX, e.clientY, e.timeStamp]] };
+    },
+    onPointerMove(e: RPE<HTMLDivElement>) {
+      const s = g.current;
+      if (!s || s.id !== e.pointerId) return;
+      if (!s.moved && Math.hypot(e.clientX - s.x, e.clientY - s.y) > 6) {
+        s.moved = true;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        seen();
+      }
+      if (!s.moved) return;
+      view.current?.orbitBy(e.clientX - s.lx, e.clientY - s.ly);
+      s.lx = e.clientX; s.ly = e.clientY;
+      s.samples.push([e.clientX, e.clientY, e.timeStamp]);
+      if (s.samples.length > 6) s.samples.shift();
+    },
+    onPointerUp(e: RPE<HTMLDivElement>) {
+      const s = g.current;
+      if (!s || s.id !== e.pointerId) return;
+      g.current = null;
+      if (s.moved) {
+        const a = s.samples[0]!, b = s.samples[s.samples.length - 1]!;
+        const dt = (b[2] - a[2]) / 1000;
+        const recent = e.timeStamp - b[2] < 80 && dt > 0.01;
+        view.current?.orbitRelease(recent ? (b[0] - a[0]) / dt : 0, recent ? (b[1] - a[1]) / dt : 0);
+        return;
+      }
+      if (e.type !== 'pointerup') return;
+      const r = e.currentTarget.getBoundingClientRect();
+      view.current?.tap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    },
+  };
+}
+
+/** Things with doors or drawers in 3D: a tap opens / shuts them (they also open by themselves when something goes in). */
+const OPENS_RE = /fridge|refrigerator|cupboard|cabinet|chest|drawers|nightstand|bedside|filing|wardrobe|washing|washer|shower|shed|tent|toy box/i;
 
 export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: DrawObject[]; width: number; labels?: boolean; held?: HeldDraw | null; on3D?: (on: boolean) => void }>(function SceneView({ scene, objects, width, labels = true, held, on3D }, ref) {
   const H = width / ASPECT;
   const kind = kindOf(scene);
   const host = useRef<HTMLDivElement>(null);
-  const { on: is3D, toggleDoor } = use3D(host, scene, objects, held);
+  useGameLang();
+  const { on: is3D, turned, view } = use3D(host, scene, objects, held);
+  const orbit = useOrbit(view, is3D);
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
+  const opens = (a: AnchorDef) => is3D && OPENS_RE.test(a.word);
   return (
-    <div ref={ref} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} className="relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none" style={{ aspectRatio: `${ASPECT}`, background: is3D ? '#cfd8e3' : undefined }}>
+    <div ref={ref} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} data-turned={turned ? '1' : '0'}
+      onPointerDown={orbit.onPointerDown} onPointerMove={orbit.onPointerMove} onPointerUp={orbit.onPointerUp} onPointerCancel={orbit.onPointerUp}
+      className={`relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none ${is3D ? 'cursor-move' : ''}`} style={{ aspectRatio: `${ASPECT}`, background: is3D ? '#cfd8e3' : undefined }}>
       <div ref={host} className="absolute inset-0" aria-hidden />
-      {!is3D && <Backdrop kind={kind} />}
+      {!is3D && <Backdrop kind={kind} scene={scene.id} />}
       {scene.anchors.map((a: AnchorDef) => (
-        <div key={a.id} data-anchor={a.id} className={`absolute ${is3D && DOOR_RE.test(a.word) ? 'cursor-pointer' : ''}`}
-          onClick={is3D && DOOR_RE.test(a.word) ? () => toggleDoor(a.id) : undefined}
-          role={is3D && DOOR_RE.test(a.word) ? 'button' : undefined} aria-label={is3D && DOOR_RE.test(a.word) ? `Open / close the ${a.word}` : undefined} style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
+        <div key={a.id} data-anchor={a.id} className={`absolute transition-opacity duration-200 ${opens(a) ? 'cursor-pointer' : ''} ${turned ? 'opacity-0' : ''}`}
+          title={opens(a) ? t(`Tap to open / close the ${a.word}`, `Toca para abrir o cerrar: ${a.word}`) : undefined}
+          style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
           {labels && <span className={`pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? 'bg-white/85 shadow-[0_1px_2px_rgb(0_0_0/0.25)]' : 'bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (
-        <div key={o.def.id} data-obj={o.def.id}
+        <div key={o.def.id} data-obj={o.def.id} data-grab={o.onPointerDown && !o.settled ? '1' : undefined}
           onPointerDown={o.onPointerDown} onPointerMove={o.onPointerMove} onPointerUp={o.onPointerUp} onPointerCancel={o.onPointerUp}
-          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${o.settled ? 'pointer-events-none' : ''} ${is3D ? '' : `${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}`}
+          className={`absolute touch-none ${o.onPointerDown ? 'cursor-grab' : ''} ${o.settled || turned ? 'pointer-events-none' : ''} ${is3D ? '' : `${o.pulse ? 'wii-pulse' : ''} ${o.selected ? 'drop-shadow-[0_0_6px_#2f7df0]' : 'drop-shadow-[0_3px_3px_rgb(0_0_0/0.3)]'}`}`}
           style={{ left: `${o.x * 100}%`, top: `${o.y * 100}%`, width: `${o.def.w * 100}%`, height: `${o.def.h * 100}%`, zIndex: zi(o.z) + 1, opacity: o.hidden ? 0 : 1, transition: o.glide && !is3D ? 'left .9s ease-in-out, top .9s ease-in-out' : undefined, transform: o.flip && !is3D ? 'scaleX(-1)' : undefined }}>
           {is3D
             ? o.onPointerDown && <span aria-hidden className={`absolute ${pad} rounded-xl`} />
@@ -178,6 +263,17 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
               : <Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width} ph={o.def.h * H} />}
         </div>
       ))}
+      {is3D && turned && (
+        <button type="button" data-testid="wii-recenter" onClick={() => view.current?.home()}
+          className="absolute top-2 right-2 z-[400] inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[14px] font-black text-[#10204a] shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
+          <LocateFixed size={18} />{t('Centre view', 'Centrar vista')}
+        </button>
+      )}
+      {orbit.hint && !turned && (
+        <span className="pointer-events-none absolute bottom-2 left-2 z-[400] inline-flex items-center gap-1.5 rounded-full bg-[#10204a]/80 px-3 py-1.5 text-[12px] font-bold text-white">
+          <Move3d size={15} />{t('Drag the room to turn it', 'Arrastra la escena para girarla')}
+        </span>
+      )}
     </div>
   );
 });
