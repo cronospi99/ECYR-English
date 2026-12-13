@@ -27,6 +27,27 @@ imagen; solo se reacomodó cómo se ven.
 
 
 
+
+======================================================================
+DICIEMBRE 2026 — BIBLIOTECA: 24 LECTURAS NUEVAS DE NIVEL C2
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni se borró ninguna lectura ni audio:
+solo se agregaron dos archivos nuevos al final de la biblioteca.
+
+  • Práctica › Biblioteca › Reading: C2 pasa de 39 a 63 lecturas (los
+    demás niveles ya tenían 72–81). Textos originales de 520–620 palabras:
+    ciencia, cuentos, columnas de opinión, entrevistas, reseñas, sátira,
+    cartas abiertas y ensayos personales.
+  • Cada una trae glosario en español (10 palabras), una estructura
+    avanzada destacada y 9 preguntas de comprensión con explicación en
+    español: inferencia, actitud del autor, vocabulario, título del
+    párrafo, verdadero/falso/no dice y completar.
+  • Archivos: src/content/generated/library-readings-37-c2-more.json y
+    library-readings-38-c2-more.json (se cargan solos, sin cambiar código).
+  • Probado: typecheck, build y scripts/validate-content.mjs sin errores
+    nuevos (opciones de longitud pareja y reparto de verdadero/falso).
+
 ======================================================================
 DICIEMBRE 2026 — ESTADÍSTICAS: SECCIÓN DE JUEGOS
 ======================================================================
