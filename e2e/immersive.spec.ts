@@ -1,0 +1,154 @@
+import { test, expect, type Page, type TestInfo } from '@playwright/test';
+import { guard, open, expectHealthy } from './helpers';
+
+/**
+ * Pantalla completa de los juegos: al jugar Border Hop, Where Is It y Find Them el juego ocupa toda la
+ * pantalla (sin barras de la app encima), no hay scroll de la página y los botones y menús quedan DENTRO
+ * de la escena. Se prueba en el teléfono vertical y acostado, en escritorio y en el proyector.
+ */
+
+const LANDSCAPE = { width: 915, height: 412 };
+
+/** El juego cubre toda la ventana, nada de la app queda encima y la página no se desplaza. */
+async function expectImmersive(page: Page, root: string) {
+  const vp = page.viewportSize()!;
+  const box = await page.getByTestId(root).boundingBox();
+  expect(box, `${root} en pantalla`).not.toBeNull();
+  expect(Math.round(box!.x)).toBe(0);
+  expect(Math.round(box!.y)).toBe(0);
+  expect(Math.abs(box!.width - vp.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(box!.height - vp.height)).toBeLessThanOrEqual(1);
+  // las cuatro esquinas y el centro pertenecen al juego (la barra de pestañas y la superior quedan debajo)
+  const owned = await page.evaluate((id) => {
+    const r = document.querySelector(`[data-testid="${id}"]`);
+    const pts: [number, number][] = [[4, 4], [innerWidth - 4, 4], [4, innerHeight - 4], [innerWidth - 4, innerHeight - 4], [innerWidth / 2, innerHeight / 2], [innerWidth / 2, innerHeight - 30]];
+    return pts.map(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && !!r && (r === e || r.contains(e)); });
+  }, root);
+  expect(owned, 'todo lo que se ve es del juego').toEqual(owned.map(() => true));
+  const scroll = await page.evaluate(() => ({ y: document.documentElement.scrollHeight - innerHeight, x: document.documentElement.scrollWidth - innerWidth }));
+  expect(scroll.x, 'sin scroll lateral').toBeLessThanOrEqual(1);
+}
+
+/** Un elemento se ve completo dentro de la ventana. */
+async function expectInView(page: Page, testId: string) {
+  const vp = page.viewportSize()!;
+  const b = await page.getByTestId(testId).first().boundingBox();
+  expect(b, `${testId} visible`).not.toBeNull();
+  expect(b!.x).toBeGreaterThanOrEqual(-1);
+  expect(b!.y).toBeGreaterThanOrEqual(-1);
+  expect(b!.x + b!.width, `${testId} cabe a lo ancho`).toBeLessThanOrEqual(vp.width + 1);
+  expect(b!.y + b!.height, `${testId} cabe a lo alto`).toBeLessThanOrEqual(vp.height + 1);
+}
+
+async function shot(page: Page, info: TestInfo, tag: string) {
+  await info.attach(tag, { body: await page.screenshot(), contentType: 'image/png' });
+}
+
+async function borderHop(page: Page, info: TestInfo, tag: string) {
+  const errors = await guard(page);
+  await open(page, '/border-hop');
+  await expect(page.getByTestId('bh-start')).toBeEnabled({ timeout: 30_000 });
+  await page.getByTestId('bh-start').click();
+  await expect(page.getByTestId('bh-play')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expectImmersive(page, 'bh-root');
+  for (const id of ['bh-route', 'bh-menu', 'bh-input', 'bh-add', 'bh-left']) await expectInView(page, id);
+  // el globo llena la pantalla detrás de los menús
+  const globe = await page.getByTestId('bh-globe').boundingBox();
+  const vp = page.viewportSize()!;
+  expect(globe!.height, 'el globo usa casi todo el alto').toBeGreaterThan(vp.height * 0.45);
+  await shot(page, info, `${tag}-border-hop`);
+  await page.getByTestId('bh-input').fill('Fra');
+  await page.waitForTimeout(300);
+  await shot(page, info, `${tag}-border-hop-typing`);
+  await expectHealthy(page, errors);
+}
+
+async function whereIsIt(page: Page, info: TestInfo, tag: string) {
+  const errors = await guard(page);
+  await open(page, '/games/where-is-it?scene=living-room');
+  await page.getByTestId('wii-start').click();
+  await expect(page.getByTestId('wii-stage')).toBeVisible();
+  await page.waitForTimeout(800);
+  await expectImmersive(page, 'wii-stage');
+  for (const id of ['wii-hud', 'wii-text', 'wii-check', 'wii-back', 'wii-quit']) await expectInView(page, id);
+  const tray = await page.getByTestId('wii-tray').boundingBox();
+  expect(tray!.y, 'la bandeja empieza dentro de la pantalla').toBeLessThan(page.viewportSize()!.height - 40);
+  // la habitación entera se ve, sin cortes
+  await expectInView(page, 'wii-slot');
+  await shot(page, info, `${tag}-where-is-it`);
+  // salir devuelve al menú normal de la app
+  await page.getByTestId('wii-quit').click();
+  await expect(page.getByTestId('wii-stage')).toHaveCount(0);
+  await expect(page.getByTestId('wii-start')).toBeVisible();
+  // modo describir: las opciones también quedan dentro
+  await page.getByTestId('mode-describe').click();
+  await page.getByTestId('wii-start').click();
+  await expect(page.getByTestId('wii-opt-0')).toBeVisible();
+  await expectImmersive(page, 'wii-stage');
+  await expectInView(page, 'wii-question');
+  await shot(page, info, `${tag}-where-is-it-describe`);
+  await expectHealthy(page, errors);
+}
+
+async function findThem(page: Page, info: TestInfo, tag: string) {
+  const errors = await guard(page);
+  await open(page, '/games/find-them?seed=4242&level=A2');
+  await page.getByTestId('mode-who').click();
+  await page.getByTestId('ft-diff-range').fill('1');
+  await page.getByTestId('ft-start').click();
+  await expect(page.getByTestId('ft-stage')).toBeVisible();
+  await expect(page.getByTestId('ft-loading')).toHaveCount(0, { timeout: 120_000 });
+  await page.waitForTimeout(1200);
+  await expectImmersive(page, 'ft-stage');
+  for (const id of ['ft-hud', 'ft-desc-card', 'ft-giveup', 'ft-quit', 'ft-zoom']) await expectInView(page, id);
+  // la multitud ocupa toda la pantalla
+  const crowd = await page.getByTestId('ft-viewport').boundingBox();
+  const vp = page.viewportSize()!;
+  expect(Math.abs(crowd!.width - vp.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(crowd!.height - vp.height)).toBeLessThanOrEqual(1);
+  // los botones de zoom se ven (icono oscuro sobre fondo claro o al revés)
+  const zoom = await page.getByTestId('ft-zoom').locator('button').first().evaluate((b) => [getComputedStyle(b).color, getComputedStyle(b).backgroundColor]);
+  expect(zoom[0], 'el icono del zoom no es del mismo color que su fondo').not.toBe(zoom[1]);
+  await shot(page, info, `${tag}-find-them`);
+  await page.getByTestId('ft-giveup').click();
+  await expectInView(page, 'ft-next');
+  await shot(page, info, `${tag}-find-them-over`);
+  await expectHealthy(page, errors);
+}
+
+test.describe('pantalla completa', () => {
+  test('Border Hop: el globo ocupa todo y los menús van encima', async ({ page }, info) => {
+    test.setTimeout(90_000);
+    await borderHop(page, info, 'up');
+  });
+  test('Border Hop: celular acostado', async ({ page }, info) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize(LANDSCAPE);
+    await borderHop(page, info, 'side');
+  });
+  test('Where Is It: la habitación y la bandeja dentro de la pantalla', async ({ page }, info) => {
+    test.setTimeout(90_000);
+    await whereIsIt(page, info, 'up');
+  });
+  test('Where Is It: celular acostado', async ({ page }, info) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize(LANDSCAPE);
+    await whereIsIt(page, info, 'side');
+  });
+  test('Find Them: la multitud a pantalla completa', async ({ page }, info) => {
+    test.setTimeout(180_000);
+    await findThem(page, info, 'up');
+  });
+  test('Find Them: celular acostado', async ({ page }, info) => {
+    test.setTimeout(180_000);
+    await page.setViewportSize(LANDSCAPE);
+    await findThem(page, info, 'side');
+  });
+  test('Los tres juegos en el proyector @projector', async ({ page }, info) => {
+    test.setTimeout(300_000);
+    await borderHop(page, info, 'projector');
+    await whereIsIt(page, info, 'projector');
+    await findThem(page, info, 'projector');
+  });
+});

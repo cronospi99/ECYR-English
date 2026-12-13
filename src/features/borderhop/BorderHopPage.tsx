@@ -7,9 +7,10 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeftRight, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronUp, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
 import type { Topology } from 'topojson-specification';
 import { GameLangToggle } from '@/components/GameLangToggle';
+import { FullscreenButton, enterFullscreen, useGameFullscreen } from '@/components/game/GameStage';
 import { FilmFx } from '@/features/events/film';
 import { setSfx, sfx, sfxEnabled, unlockAudio } from '@/features/events/audio';
 import { musicPlaying, musicPref, setMusicPref, startMusic, stopMusic } from './music';
@@ -108,6 +109,7 @@ export default function BorderHopPage() {
     if (!canStart) return;
     unlockAudio();
     if (sfxEnabled()) sfx('pop');
+    enterFullscreen();
     setPlaying(true);
   };
   const back = () => {
@@ -119,7 +121,7 @@ export default function BorderHopPage() {
   };
 
   return (
-    <div className={cn('ev bx', intro && 'intro', leaving && 'leaving', flick && 'flick')} onPointerDown={unlockAudio} data-testid="bh-root">
+    <div className={cn('ev bx', intro && 'intro', leaving && 'leaving', flick && 'flick', world && playing && 'playing')} onPointerDown={unlockAudio} data-testid="bh-root">
       <div className="ev-scroll">
         {failed && <p className="bx-msg warn" style={{ position: 'relative', zIndex: 3, maxWidth: 700, margin: '20vh auto' }}>{t('The map could not load. Check your connection and try again.', 'No se pudo cargar el mapa. Revisa tu conexión e inténtalo otra vez.')}</p>}
         {!failed && !playing && (
@@ -364,6 +366,9 @@ interface PlayProps {
 
 function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggleMusic, sound, toggleSound }: PlayProps) {
   const reduced = usePrefersReduced();
+  useGameFullscreen();
+  // on phones the points and countries panels fold away so the globe stays visible
+  const [more, setMore] = useState(false);
   const [puzzle, setPuzzle] = useState<Puzzle>(() =>
     level === 'free' && route ? makePuzzle(world, route.start, route.end, 'free') : newPuzzle(world, level === 'free' ? 'hard' : level));
   const free = isFree(puzzle);
@@ -491,22 +496,27 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
 
   return (
     <div className="bx-play" data-testid="bh-play">
-      <div className="bx-top">
-        <span className="bx-logo">BORDER HOP</span>
-        <div className="bx-route" data-testid="bh-route">
-          <span className="bx-place"><Dot mark="start" />{name(puzzle.start)}</span>
-          <span className="bx-hop" aria-label={t('to', 'a')}>➜</span>
-          <span className="bx-place" style={{ animationDelay: '.15s' }}><Dot mark="end" />{name(puzzle.end)}</span>
-        </div>
-        <div className="bx-icons">
-          <button type="button" className="bx-ib" aria-pressed={music} onClick={toggleMusic} aria-label={music ? t('Turn the music off', 'Apagar la música') : t('Turn the music on', 'Encender la música')}><Music size={22} aria-hidden /></button>
-          <button type="button" className="bx-ib" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? t('Turn the sounds off', 'Apagar los sonidos') : t('Turn the sounds on', 'Encender los sonidos')}>{sound ? <Volume2 size={22} aria-hidden /> : <VolumeX size={22} aria-hidden />}</button>
-          <button type="button" className="bx-ib" onClick={onMenu} data-testid="bh-menu"><X size={22} aria-hidden />{t('Menu', 'Menú')}</button>
-        </div>
-      </div>
-
+      {/* the globe fills the whole screen; everything else floats on top of it */}
       <div className="bx-stage">
         <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]} />
+      </div>
+
+      <div className="bx-ui">
+      <div className="bx-hud">
+        <div className="bx-top">
+          <span className="bx-logo">BORDER HOP</span>
+          <div className="bx-route" data-testid="bh-route">
+            <span className="bx-place"><Dot mark="start" />{name(puzzle.start)}</span>
+            <span className="bx-hop" aria-label={t('to', 'a')}>➜</span>
+            <span className="bx-place" style={{ animationDelay: '.15s' }}><Dot mark="end" />{name(puzzle.end)}</span>
+          </div>
+          <div className="bx-icons">
+            <button type="button" className="bx-ib" aria-pressed={music} onClick={toggleMusic} aria-label={music ? t('Turn the music off', 'Apagar la música') : t('Turn the music on', 'Encender la música')}><Music size={22} aria-hidden /></button>
+            <button type="button" className="bx-ib" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? t('Turn the sounds off', 'Apagar los sonidos') : t('Turn the sounds on', 'Encender los sonidos')}>{sound ? <Volume2 size={22} aria-hidden /> : <VolumeX size={22} aria-hidden />}</button>
+            <FullscreenButton bare className="bx-ib bx-fs" size={22} />
+            <button type="button" className="bx-ib" onClick={onMenu} data-testid="bh-menu"><X size={22} aria-hidden /><span className="bx-ib-t">{t('Menu', 'Menú')}</span></button>
+          </div>
+        </div>
         {free ? (
           <div className="bx-left free" data-testid="bh-left">
             <b>{t(`${guesses.length} countries said`, `${guesses.length} países dichos`)}</b>
@@ -518,13 +528,13 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
             <b>{Math.max(0, left)}</b>
           </div>
         )}
-        <div className="bx-legend-bar" aria-hidden>
-          <span><Dot mark="start" />{t('Start', 'Salida')}</span><span><Dot mark="end" />{t('Destination', 'Llegada')}</span>
-          <span><Dot mark="green" />{t('Best route', 'Ruta óptima')}</span><span><Dot mark="yellow" />{t('Longer way', 'Ruta más larga')}</span><span><Dot mark="gray" />{t('Not connected', 'Sin conectar')}</span>
-        </div>
+      </div>
+      <div className="bx-legend-bar" aria-hidden>
+        <span><Dot mark="start" />{t('Start', 'Salida')}</span><span><Dot mark="end" />{t('Destination', 'Llegada')}</span>
+        <span><Dot mark="green" />{t('Best route', 'Ruta óptima')}</span><span><Dot mark="yellow" />{t('Longer way', 'Ruta más larga')}</span><span><Dot mark="gray" />{t('Not connected', 'Sin conectar')}</span>
       </div>
 
-      <aside className="bx-side">
+      <aside className={cn('bx-side', more && 'more')} data-testid="bh-side">
         <div className="bx-panel bx-turn">
           {hasWheel && (
             <>
@@ -560,8 +570,15 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
           </div>
         )}
 
+        {(hasWheel || guesses.length > 0) && (
+          <button type="button" className="bx-more-btn" aria-expanded={more} onClick={() => setMore((m) => !m)} data-testid="bh-more">
+            {more ? <ChevronDown size={20} aria-hidden /> : <ChevronUp size={20} aria-hidden />}
+            {hasWheel ? t('Points and countries', 'Puntos y países') : t('Countries said', 'Países dichos')}
+          </button>
+        )}
+
         {hasWheel && (
-          <div className="bx-panel">
+          <div className="bx-panel bx-extra">
             <h3><span aria-hidden><AppIcon name="trophy" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Points', 'Puntos')}</h3>
             <ol className="bx-board" data-testid="bh-board">
               {ranking.slice(0, 8).map(([n, s], i) => (
@@ -575,7 +592,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
         )}
 
         {guesses.length > 0 && (
-          <div className="bx-panel">
+          <div className="bx-panel bx-extra">
             <h3><span aria-hidden><AppIcon name="suitcase" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('Countries said', 'Países dichos')}</h3>
             <ol className="bx-list" data-testid="bh-guesses">
               {guesses.map((c) => { const m = board.marks.get(c) ?? 'gray'; return <li key={c} data-mark={m}><Dot mark={m} />{name(c)}</li>; })}
@@ -583,6 +600,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
           </div>
         )}
       </aside>
+      </div>
 
       {wheel && !card && !over && <WheelOverlay all={names} pool={pool} onPick={onPick} onClose={() => setWheel(false)} />}
       {card && (

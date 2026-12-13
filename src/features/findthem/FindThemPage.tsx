@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { Check, Clock, Eye, EyeOff, Flame, Star, Volume2, X } from 'lucide-react';
+import { GameStage, FullscreenButton, enterFullscreen, glass } from '@/components/game/GameStage';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { cn } from '@/lib/cn';
@@ -98,6 +99,7 @@ export default function FindThemPage() {
     setBaseSeed(params.get('seed') ? Number(params.get('seed')) : (Math.random() * 1e9) | 0);
     setIdx(0);
     setStats({ score: 0, found: 0, streak: 0, best: 0, time: 0 });
+    enterFullscreen();
     setPhase('play');
   };
 
@@ -177,39 +179,75 @@ export default function FindThemPage() {
         </div>
       )}
 
-      {phase === 'play' && mode === 'guess' && (unit9 ? <GuessWho9 onExit={() => setPhase('menu')} /> : <GuessWho level={level} onExit={() => setPhase('menu')} />)}
+      {phase !== 'menu' && (
+        <GameStage className="ft-stage" testId="ft-stage">
+          <style>{STAGE_CSS}</style>
+          {phase === 'play' && mode === 'guess' && (
+            <Panel onQuit={() => setPhase('menu')} title={t('Guess who', 'Adivina quién')}>
+              <div className="mx-auto max-w-[1100px] rounded-[26px] bg-[#f4f7fc] p-3 text-[#10204a] shadow-[0_10px_40px_rgb(0_0_0/0.35)] sm:p-4">
+                {unit9 ? <GuessWho9 onExit={() => setPhase('menu')} /> : <GuessWho level={level} onExit={() => setPhase('menu')} />}
+              </div>
+            </Panel>
+          )}
 
-      {phase === 'play' && mode !== 'guess' && (
-        <RoundView
-          key={idx} mode={mode === 'challenge' ? 'who' : mode} round={unit9 ? getRound9(spec, sceneSel, idx, baseSeed, !!challenge) : getRound(level, spec, sceneSel, idx, baseSeed)} walkShare={spec.walk} index={idx} stats={stats} rounds={rounds} warmups={unit9 && !challenge}
-          onWarm={(n) => setWarm((w) => w + n)}
-          onDone={(r) => {
-            setStats((s) => {
-              const streak = r.found ? s.streak + 1 : 0;
-              return { score: s.score + r.points, found: s.found + (r.found ? 1 : 0), streak, best: Math.max(s.best, streak), time: s.time + r.time };
-            });
-            if (idx + 1 >= rounds) {
-              if (unit9) saveP9(stats.score + r.points, stats.found + (r.found ? 1 : 0));
-              setPhase('end');
-            } else setIdx(idx + 1);
-          }}
-          onExit={() => setPhase('menu')}
-        />
-      )}
+          {phase === 'play' && mode !== 'guess' && (
+            <RoundView
+              key={idx} mode={mode === 'challenge' ? 'who' : mode} round={unit9 ? getRound9(spec, sceneSel, idx, baseSeed, !!challenge) : getRound(level, spec, sceneSel, idx, baseSeed)} walkShare={spec.walk} index={idx} stats={stats} rounds={rounds} warmups={unit9 && !challenge}
+              onWarm={(n) => setWarm((w) => w + n)}
+              onDone={(r) => {
+                setStats((s) => {
+                  const streak = r.found ? s.streak + 1 : 0;
+                  return { score: s.score + r.points, found: s.found + (r.found ? 1 : 0), streak, best: Math.max(s.best, streak), time: s.time + r.time };
+                });
+                if (idx + 1 >= rounds) {
+                  if (unit9) saveP9(stats.score + r.points, stats.found + (r.found ? 1 : 0));
+                  setPhase('end');
+                } else setIdx(idx + 1);
+              }}
+              onExit={() => setPhase('menu')}
+            />
+          )}
 
-      {phase === 'end' && (
-        <div className="mx-auto max-w-[560px] space-y-4 rounded-card bg-white p-6 text-center shadow-card" data-testid="ft-end">
-          <div className="text-[44px] text-[#e0a800]"><AppIcon name="trophy" size={44} /></div>
-          <h2 className="text-[26px] font-black text-[#10204a]">{t('Round over!', '¡Fin de la partida!')}</h2>
-          <p className="text-[18px] font-bold" data-testid="ft-final-score">{stats.score} {t('points', 'puntos')} · {stats.found}/{rounds} {t('found', 'encontrados')} · {t('best streak', 'mejor racha')} {stats.best}</p>
-          <p className="text-[14px] opacity-70">{t('Average time', 'Tiempo medio')}: {fmt(stats.time / rounds)}{unit9 && !challenge ? ` · ${t('Warm-up points', 'Puntos de calentamiento')}: ${warm}` : ''}</p>
-          <div className="flex justify-center gap-2">
-            <button type="button" onClick={start} className="h-12 rounded-2xl bg-[#ffd23f] px-6 text-[16px] font-black text-[#10204a]">{t('Play again', 'Jugar otra vez')}</button>
-            <button type="button" onClick={() => setPhase('menu')} className="h-12 rounded-2xl bg-black/8 px-6 text-[16px] font-black text-[#10204a]">{t('Menu', 'Menú')}</button>
-          </div>
-        </div>
+          {phase === 'end' && (
+            <Panel onQuit={() => setPhase('menu')} title="Find Them!" center>
+              <div className={cn('mx-auto w-full max-w-[560px] space-y-4 rounded-[28px] p-7 text-center', glass)} data-testid="ft-end">
+                <div className="text-[52px] text-[#ffd23f]"><AppIcon name="trophy" size={52} /></div>
+                <h2 className="text-[28px] font-black">{t('Round over!', '¡Fin de la partida!')}</h2>
+                <p className="text-[18px] font-bold" data-testid="ft-final-score">{stats.score} {t('points', 'puntos')} · {stats.found}/{rounds} {t('found', 'encontrados')} · {t('best streak', 'mejor racha')} {stats.best}</p>
+                <p className="text-[14px] text-white/70">{t('Average time', 'Tiempo medio')}: {fmt(stats.time / rounds)}{unit9 && !challenge ? ` · ${t('Warm-up points', 'Puntos de calentamiento')}: ${warm}` : ''}</p>
+                <div className="flex justify-center gap-2">
+                  <button type="button" onClick={start} className="h-12 rounded-2xl bg-[#ffd23f] px-6 text-[16px] font-black text-[#10204a] shadow-[0_4px_0_#c79a00]">{t('Play again', 'Jugar otra vez')}</button>
+                  <button type="button" onClick={() => setPhase('menu')} className="h-12 rounded-2xl bg-white/15 px-6 text-[16px] font-black text-white ring-1 ring-white/20">{t('Menu', 'Menú')}</button>
+                </div>
+              </div>
+            </Panel>
+          )}
+        </GameStage>
       )}
     </Page>
+  );
+}
+
+const STAGE_CSS = `.ft-stage{background:radial-gradient(120% 90% at 50% 0%,#2a4f9e 0%,#14275a 46%,#0a1533 100%)}`;
+const safeX = 'pl-[max(10px,env(safe-area-inset-left))] pr-[max(10px,env(safe-area-inset-right))]';
+
+/** Botones fijos de la barra superior del juego: salir, idioma y pantalla completa. */
+function QuitButton({ onQuit }: { onQuit: () => void }) {
+  return <button type="button" data-testid="ft-quit" aria-label={t('Quit', 'Salir')} title={t('Quit', 'Salir')} onClick={onQuit} className={cn('pointer-events-auto grid h-10 w-10 shrink-0 place-items-center rounded-full', glass)}><X size={20} /></button>;
+}
+
+/** Pantalla del juego con barra arriba y contenido desplazable (calentamiento, tarjetas, Guess who, final). */
+function Panel({ onQuit, title, center, children }: { onQuit: () => void; title: ReactNode; center?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col">
+      <div className={cn('flex items-center gap-2 pt-[calc(8px+env(safe-area-inset-top))] pb-2', safeX)}>
+        <QuitButton onQuit={onQuit} />
+        <div className={cn('flex h-11 min-w-0 flex-1 items-center rounded-2xl px-3 text-[15px] font-black', glass)}><span className="truncate">{title}</span></div>
+        <GameLangToggle />
+        <FullscreenButton />
+      </div>
+      <div className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(14px+env(safe-area-inset-bottom))]', safeX, center && 'grid place-items-center')}>{children}</div>
+    </div>
   );
 }
 
@@ -307,9 +345,9 @@ function RoundView({ mode, round, index, stats, rounds, warmups, walkShare, onWa
 
   const score = stats.score + (over?.points ?? 0);
   const streak = stats.streak + (over?.found ? 1 : 0);
-  const chip = 'inline-flex h-9 items-center gap-1.5 rounded-xl bg-white/10 px-2.5 text-[15px] font-black tabular-nums ring-1 ring-white/15';
+  const chip = 'inline-flex h-8 items-center gap-1.5 rounded-xl bg-white/10 px-2 text-[14px] font-black tabular-nums ring-1 ring-white/15 sm:h-9 sm:px-2.5 sm:text-[15px]';
   const rest = (
-    <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-gradient-to-r from-[#10204a] via-[#152a5e] to-[#1d3a7c] p-2 pl-3 text-white shadow-[0_4px_0_#0a1532]" data-testid="ft-hud">
+    <div className={cn('pointer-events-auto flex min-w-0 flex-1 flex-wrap items-center gap-1.5 rounded-2xl p-1.5 pl-3 sm:gap-2', glass)} data-testid="ft-hud">
       <style>{'@keyframes ft-pop{0%{transform:scale(1)}35%{transform:scale(1.22)}100%{transform:scale(1)}}.ft-pop{animation:ft-pop .5s ease-out}@keyframes ft-cur{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.7)}50%{box-shadow:0 0 0 4px rgba(255,210,63,0)}}.ft-cur{animation:ft-cur 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.ft-pop,.ft-cur{animation:none}}'}</style>
       <div className="mr-1 flex items-center gap-2" aria-label={`${t('Round', 'Ronda')} ${index + 1}/${ROUNDS}`}>
         <span className="text-[12px] font-black uppercase tracking-wider text-white/70">{t('Round', 'Ronda')} <span className="text-white">{index + 1}</span>/{ROUNDS}</span>
@@ -327,27 +365,29 @@ function RoundView({ mode, round, index, stats, rounds, warmups, walkShare, onWa
       <span className={cn(chip, streak > 0 && 'bg-orange-400/20 ring-orange-300/40')} title={t('Streak', 'Racha')}>
         <Flame size={15} className={streak > 0 ? 'fill-orange-400 text-orange-300' : 'text-white/50'} /><span className="sr-only">{t('Streak', 'Racha')}:</span>{streak}
       </span>
-      <button type="button" onClick={onExit} className="ml-auto h-9 rounded-xl bg-white/12 px-3 text-[14px] font-black ring-1 ring-white/20 hover:bg-white/20">{t('Quit', 'Salir')}</button>
     </div>
   );
 
   if (stage === 'warm' && warmCard) {
-    return <WarmupCard warm={warmCard} onDone={(n) => { onWarm(n); afterWarm(); }} />;
+    return <Panel onQuit={onExit} title={`${t('Round', 'Ronda')} ${index + 1}/${ROUNDS} · ${t('Warm-up', 'Calentamiento')}`}><div className="py-2"><WarmupCard warm={warmCard} onDone={(n) => { onWarm(n); afterWarm(); }} /></div></Panel>;
   }
   if (mode === 'describe' && stage === 'cover') {
     return (
-      <div className="mx-auto max-w-[560px] space-y-4 rounded-card bg-white p-6 text-center shadow-card" data-testid="ft-cover">
+      <Panel onQuit={onExit} title={`${t('Round', 'Ronda')} ${index + 1}/${ROUNDS}`} center>
+      <div className="mx-auto max-w-[560px] space-y-4 rounded-card bg-white p-6 text-center text-[#10204a] shadow-card" data-testid="ft-cover">
         <div className="text-[44px] text-[#2f7df0]"><AppIcon name="eye" size={44} /></div>
         <h2 className="text-[22px] font-black text-[#10204a]">{t('Finder: look away!', 'Buscador: ¡mira hacia otro lado!')}</h2>
         <p className="text-[15px] opacity-80">{t('Only the DESCRIBER looks at the next screen. Then you will describe the person in English.', 'Solo el DESCRIPTOR mira la siguiente pantalla. Luego describirá a la persona en inglés.')}</p>
         <button type="button" data-testid="ft-reveal" onClick={() => setStage('show')} className="h-12 rounded-2xl bg-[#ffd23f] px-6 text-[17px] font-black text-[#10204a]"><Eye size={18} className="mr-1 inline" />{t("I'm the describer: show me", 'Soy el descriptor: muéstrame')}</button>
         <div><button type="button" onClick={onExit} className="text-[13px] font-bold underline opacity-70">{t('Back to menu', 'Volver al menú')}</button></div>
       </div>
+      </Panel>
     );
   }
   if (mode === 'describe' && stage === 'show') {
     return (
-      <div className="mx-auto max-w-[720px] space-y-4 rounded-card bg-white p-6 shadow-card" data-testid="ft-show">
+      <Panel onQuit={onExit} title={`${t('Round', 'Ronda')} ${index + 1}/${ROUNDS}`}>
+      <div className="mx-auto my-2 max-w-[720px] space-y-4 rounded-card bg-white p-6 text-[#10204a] shadow-card" data-testid="ft-show">
         <h2 className="text-center text-[22px] font-black text-[#10204a]">{t('Describe this person!', '¡Describe a esta persona!')}</h2>
         <div className="flex flex-wrap items-center justify-center gap-6">
           <div className="rounded-2xl bg-sky-50 p-3"><Character traits={target} id="describer" height={280} /></div>
@@ -360,37 +400,51 @@ function RoundView({ mode, round, index, stats, rounds, warmups, walkShare, onWa
         {p9 && <DescribeCheck />}
         <button type="button" data-testid="ft-hide" onClick={() => setStage('search')} className="h-12 w-full rounded-2xl bg-[#2f7df0] text-[17px] font-black text-white"><EyeOff size={18} className="mr-1 inline" />{t('Hide and start the search', 'Ocultar y empezar la búsqueda')}</button>
       </div>
+      </Panel>
     );
   }
 
   return (
-    <div className="space-y-3">
-      {rest}
-      {p9?.template === 'TF' && !over && <p className="rounded-2xl bg-amber-50 p-2 text-[14px] font-bold text-amber-900 ring-1 ring-amber-200" data-testid="ft-family-note">{t('The highlighted person is the parent. Find the child!', 'La persona resaltada es el padre o la madre. ¡Encuentra a su hijo(a)!')}</p>}
-      {(mode === 'who' || over) && (
-        <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/10" data-testid="ft-desc-card">
-          <button type="button" aria-label={t('Listen', 'Escuchar')} data-testid="ft-listen" onClick={() => say(text)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#2f7df0] text-white"><Volume2 size={20} /></button>
-          <p className="text-[19px] font-bold text-[#10204a]" data-testid="ft-desc">
-            {mode === 'describe' && <span className="mr-1 text-[13px] font-black uppercase opacity-60">{t('Model:', 'Modelo:')}</span>}{text}
-          </p>
+    <div className="absolute inset-0" data-testid="ft-round">
+      <CrowdView fill world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} anchors={p9 ? anchorsOf(scene) : undefined} walkShare={walkShare} />
+      {/* arriba: marcador y la descripción, flotando sobre la multitud */}
+      <div className={cn('pointer-events-none absolute inset-x-0 top-0 z-10 space-y-2 bg-gradient-to-b from-[#0a1533]/55 to-transparent pt-[calc(8px+env(safe-area-inset-top))] pb-6', safeX)}>
+        <div className="flex items-start gap-2">
+          <QuitButton onQuit={onExit} />
+          {rest}
+          <GameLangToggle className="hidden sm:inline-flex" />
+          <FullscreenButton className="pointer-events-auto" />
         </div>
-      )}
-      {mode === 'describe' && !over && (
-        <div className="rounded-2xl bg-white p-3 text-[15px] font-bold shadow-sm ring-1 ring-black/10">{t('Finder: listen to your partner and tap the person!', 'Buscador: escucha a tu compañero/a y toca a la persona.')}</div>
-      )}
-      <CrowdView world={world} scene={scene} seed={seed} marks={marks} highlightId={over && !over.found ? 0 : !over && p9?.parentIdx != null ? p9.parentIdx : null} disabled={!!over} onPick={pick} onReady={onReady} anchors={p9 ? anchorsOf(scene) : undefined} walkShare={walkShare} />
-      <div aria-live="polite" className="min-h-[44px]" data-testid="ft-msg">
-        {msg && (
-          <div className={cn('flex items-center gap-2 rounded-2xl px-4 py-2 text-[16px] font-black', msg.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900')}>
-            {msg.ok ? <Check size={18} /> : <X size={18} />} <span>{msg.text}{msg.es && <span className="block text-[14px] font-bold opacity-80" data-testid="ft-msg-es">{msg.es}</span>}</span>
+        {(mode === 'who' || over) && (
+          <div className={cn('pointer-events-auto flex max-w-[780px] items-center gap-3 rounded-2xl p-2 pr-3.5', glass)} data-testid="ft-desc-card">
+            <button type="button" aria-label={t('Listen', 'Escuchar')} data-testid="ft-listen" onClick={() => say(text)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#ffd23f] text-[#10204a] shadow-[0_3px_0_#c79a00]"><Volume2 size={20} /></button>
+            <p className="text-[16px] leading-snug font-bold sm:text-[18px]" data-testid="ft-desc">
+              {mode === 'describe' && <span className="mr-1 text-[12px] font-black uppercase text-white/60">{t('Model:', 'Modelo:')}</span>}{text}
+            </p>
           </div>
         )}
+        {mode === 'describe' && !over && (
+          <div className={cn('pointer-events-auto max-w-[780px] rounded-2xl px-3.5 py-2.5 text-[15px] font-bold', glass)}>{t('Finder: listen to your partner and tap the person!', 'Buscador: escucha a tu compañero/a y toca a la persona.')}</div>
+        )}
+        {p9?.template === 'TF' && !over && <p className="pointer-events-auto max-w-[780px] rounded-2xl bg-amber-50/95 p-2 px-3 text-[14px] font-bold text-amber-900 ring-1 ring-amber-200" data-testid="ft-family-note">{t('The highlighted person is the parent. Find the child!', 'La persona resaltada es el padre o la madre. ¡Encuentra a su hijo(a)!')}</p>}
       </div>
-      <div className="flex flex-wrap gap-2">
-        {!over && <button type="button" data-testid="ft-giveup" onClick={() => finish(false)} className="h-11 rounded-2xl bg-black/8 px-4 text-[14px] font-black text-[#10204a]">{t('Show me', 'Mostrármelo')}</button>}
-        {over && <button type="button" data-testid="ft-next" onClick={() => onDone(over)} className="h-12 rounded-2xl bg-[#ffd23f] px-6 text-[16px] font-black text-[#10204a]">{index + 1 >= ROUNDS ? t('Finish', 'Terminar') : t('Next', 'Siguiente')}{over.found ? ` · +${over.points}` : ''}</button>}
+      {/* abajo: el resultado del toque y los botones de la ronda */}
+      <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-2 bg-gradient-to-t from-[#0a1533]/50 to-transparent pt-8 pb-[calc(10px+env(safe-area-inset-bottom))]', safeX)}>
+        <div aria-live="polite" data-testid="ft-msg" className="pointer-events-auto max-w-[min(780px,calc(100%-60px))]">
+          {msg && (
+            <div className={cn('flex items-center gap-2 rounded-2xl px-4 py-2 text-[15px] font-black shadow-[0_6px_24px_rgb(0_0_0/0.3)] sm:text-[16px]', msg.ok ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900')}>
+              {msg.ok ? <Check size={18} /> : <X size={18} />} <span>{msg.text}{msg.es && <span className="block text-[14px] font-bold opacity-80" data-testid="ft-msg-es">{msg.es}</span>}</span>
+            </div>
+          )}
+        </div>
+        <div className="flex w-full flex-wrap items-end gap-2">
+          {!over && <button type="button" data-testid="ft-giveup" onClick={() => finish(false)} className={cn('pointer-events-auto h-11 rounded-2xl px-4 text-[14px] font-black', glass)}>{t('Show me', 'Mostrármelo')}</button>}
+          {over && <button type="button" data-testid="ft-next" onClick={() => onDone(over)} className="pointer-events-auto h-12 rounded-2xl bg-[#ffd23f] px-6 text-[16px] font-black text-[#10204a] shadow-[0_4px_0_#c79a00]">{index + 1 >= ROUNDS ? t('Finish', 'Terminar') : t('Next', 'Siguiente')}{over.found ? ` · +${over.points}` : ''}</button>}
+          <div className="pointer-events-auto ml-auto max-h-[42dvh] max-w-[min(420px,100%)] overflow-y-auto rounded-2xl">
+            <Glossary words={words} dict={p9 ? ES9 : undefined} />
+          </div>
+        </div>
       </div>
-      <Glossary words={words} dict={p9 ? ES9 : undefined} />
     </div>
   );
 }
