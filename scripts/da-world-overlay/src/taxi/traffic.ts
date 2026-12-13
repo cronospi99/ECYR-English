@@ -20,7 +20,7 @@
  */
 import * as THREE from 'three';
 import { carTemplates, CAR_COLOURS, type CarTemplate } from '../city/carpack';
-import { HZ, J_MAX, J_MIN, K_MAX, K_MIN, MAX_X, MIN_X, MIN_Z, VX, HWY_LANES, COAST_U0, COAST_U1 } from './world';
+import { HZ, J_MAX, J_MIN, K_MAX, K_MIN, MAX_X, MIN_X, MIN_Z, VX, HWY_LANES, COAST_U0, COAST_U1, ROAD_W, hillAt } from './world';
 import { BAND, coastPoint, coastS, coastU, type CoastPt } from './coast';
 
 interface Lane {
@@ -49,7 +49,7 @@ interface Car extends TrafficCar {
 }
 
 /** Cars in the pool at density 1 (a desktop). */
-const POOL = 132;
+const POOL = 156;
 /** Cars live within this distance of the taxi, along their lane. */
 const RANGE = 100;
 /** Lanes further than this from the taxi (sideways) get no cars. */
@@ -106,7 +106,7 @@ export class TaxiTraffic {
     for (let k = K_MIN; k <= K_MAX; k++) {
       const busy = k >= -1 && k <= 6 ? 1.3 : 0.8;
       for (const dir of [1, -1] as const) {
-        const at = VX(k) + (dir > 0 ? 1.5 : 4.5);
+        const at = VX(k) + ROAD_W / 2 + (dir > 0 ? -2 : 2);
         let z0 = MIN_Z;
         while (coastS(at, z0) > -BAND.road - 0.5) z0 += 0.5;
         this.lanes.push({ axis: 'v', at, dir, span: [z0, HWY_LANES[0] - 6], speed: 7.5, weight: busy, cars: [] });
@@ -115,7 +115,7 @@ export class TaxiTraffic {
     for (let j = J_MIN; j <= J_MAX; j++) {
       const busy = j >= -1 && j <= 7 ? 1.3 : 0.8;
       for (const dir of [1, -1] as const) {
-        const at = HZ(j) + (dir > 0 ? 4.5 : 1.5);
+        const at = HZ(j) + ROAD_W / 2 + (dir > 0 ? 2 : -2);
         let x1 = MAX_X;
         while (coastS(x1, at) > -BAND.road - 0.5) x1 -= 0.5;
         this.lanes.push({ axis: 'h', at, dir, span: [MIN_X, x1], speed: 7.5, weight: busy, cars: [] });
@@ -457,8 +457,14 @@ export class TaxiTraffic {
           if (d2 > 22 * 22 && (dot < 0 || dot * dot < 0.22 * d2)) continue;
         }
         const f = c.fly;
-        if (f) { dummy.position.set(c.x, f.y, c.z); dummy.rotation.set(f.rx, c.yaw, f.rz, 'YXZ'); }
-        else { dummy.position.set(c.x, 0, c.z); dummy.rotation.set(0, c.yaw, 0); }
+        // ECYR hills: cars sit on the street and pitch with it
+        const gy = hillAt(c.x, c.z);
+        if (f) { dummy.position.set(c.x, gy + f.y, c.z); dummy.rotation.set(f.rx, c.yaw, f.rz, 'YXZ'); }
+        else {
+          const sx = Math.sin(c.yaw) * c.len * 0.4, sz = Math.cos(c.yaw) * c.len * 0.4;
+          const pitch = gy === 0 && hillAt(c.x + sx, c.z + sz) === 0 ? 0 : -Math.atan2(hillAt(c.x + sx, c.z + sz) - hillAt(c.x - sx, c.z - sz), c.len * 0.8);
+          dummy.position.set(c.x, gy, c.z); dummy.rotation.set(pitch, c.yaw, 0, 'YXZ');
+        }
         dummy.updateMatrix();
         const m = this.meshes[c.tpl];
         if (pass === 1 && this.proxy && d2 > LOD_FAR * LOD_FAR && !f) {

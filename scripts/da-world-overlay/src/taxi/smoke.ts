@@ -88,10 +88,10 @@ export class Smoke {
   }
 
   /** A shower of sparks where the car scraped something. */
-  sparks(x: number, z: number, n = 14): void {
+  sparks(x: number, z: number, n = 14, y = 0): void {
     for (let k = 0; k < n; k++) {
       const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 5;
-      this.emit(x, 0.5, z, Math.cos(a) * s, 2 + Math.random() * 3, Math.sin(a) * s, 0.35 + Math.random() * 0.3, 0.09, 0, HOT, true);
+      this.emit(x, 0.5 + y, z, Math.cos(a) * s, 2 + Math.random() * 3, Math.sin(a) * s, 0.35 + Math.random() * 0.3, 0.09, 0, HOT, true);
     }
   }
 

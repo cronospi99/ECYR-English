@@ -3,7 +3,8 @@
  *
  * Taxi Rush has its own city, drawn here from scratch and independent of the
  * walking city of Da World. The map is one regular grid — a street every 19
- * tiles, an avenue every 21, six-tile roads and three-tile pavements — and the
+ * tiles, an avenue every 21, eight-metre roads and two-metre pavements, over
+ * San Francisco style hills (grid.ts) — and the
  * ninety-one places of the old city centre live in its middle blocks, with the
  * eight districts around them (downtown, harbour, old town, campus, airport,
  * suburbs, market, parkside) and a six-lane highway along the south edge.
@@ -39,7 +40,11 @@ import { PALETTE } from '../city/palette';
 import { Ramps } from './ramps';
 import { mulberry32 } from '../core/rng';
 import { CENTRE_PLACES, NEW_PLACES, type District } from './places';
-import { CELL, Layer, Mesher, mergeByCell, rgb, tree, lamp } from './city';
+import { CELL, Layer, Mesher, mergeByCell, rgb, setLand, tree, lamp } from './city';
+import {
+  ROAD_W, SW, K_MIN, K_MAX, J_MIN, J_MAX, VX, HZ, MIN_X, MAX_X, MIN_Z, HWY_Z0,
+  avenueColumn, avenueOf, gradeAt, gridRoad, gridSidewalk, hillAt, hillSpan, mod, nodeHeight, streetOf,
+} from './grid';
 import { GROUND, emitBuilding, type Kind, type Lot, type Zone } from './buildings';
 import { emitIcon, iconFor, planLot, signHeight } from './icons';
 import { furnishBlock } from './furniture';
@@ -55,22 +60,10 @@ export { CELL, mergeByCell };
  * The grid                                                            *
  * ------------------------------------------------------------------ */
 
-/** Road width in tiles (two generous lanes plus margin). */
-const ROAD_W = 6;
 /** Pavement kerb height. */
 const CURB = GROUND;
-/** Pavement width. */
-const SW = 3;
 
-export const K_MIN = -5, K_MAX = 9; // avenues (x)
-export const J_MIN = -5, J_MAX = 10; // streets (z)
-export const VX = (k: number): number => 15 + 21 * k;
-export const HZ = (j: number): number => 13 + 19 * j;
-export const MIN_X = VX(K_MIN) - 15;
-export const MAX_X = VX(K_MAX) + ROAD_W + 15;
-export const MIN_Z = HZ(J_MIN) - 13;
-/** ECYR rebuild: a six-lane highway along the south edge of the city. */
-export const HWY_Z0 = HZ(J_MAX) + ROAD_W + 15;
+export { K_MIN, K_MAX, J_MIN, J_MAX, VX, HZ, MIN_X, MAX_X, MIN_Z, HWY_Z0, ROAD_W, hillAt };
 const HWY_SHOULDER = 1.5, HWY_LANE = 3.2, HWY_GAP = 0.6, HWY_MEDIAN = 0.8;
 export const HWY_W = HWY_SHOULDER * 2 + HWY_LANE * 6 + HWY_GAP * 2 + HWY_MEDIAN;
 export const HWY_MID = HWY_Z0 + HWY_SHOULDER + HWY_LANE * 3 + HWY_GAP + HWY_MEDIAN / 2;
@@ -139,16 +132,6 @@ export function cornerBlock(x0: number, x1: number, z0: number, z1: number): boo
   return false;
 }
 
-/** On an avenue's carriageway (the x-columns of the grid)? */
-const avenueColumn = (tx: number): boolean => ((((tx - 15) % 21) + 21) % 21) < ROAD_W;
-const mod = (a: number, n: number): number => ((a % n) + n) % n;
-/** Is this tile on the road grid? */
-const gridRoad = (tx: number, tz: number): boolean => mod(tx - 15, 21) < ROAD_W || mod(tz - 13, 19) < ROAD_W;
-const gridSidewalk = (tx: number, tz: number): boolean => {
-  if (gridRoad(tx, tz)) return false;
-  const ax = mod(tx - 15, 21), az = mod(tz - 13, 19);
-  return ax < ROAD_W + SW || ax >= 21 - SW || az < ROAD_W + SW || az >= 19 - SW;
-};
 
 export interface Place {
   id: string;
@@ -163,9 +146,10 @@ export interface Place {
 
 export interface QuizLight {
   id: number;
-  /** Centre of the intersection. */
+  /** Centre of the intersection (and the height of the land there). */
   x: number;
   z: number;
+  y: number;
   red: boolean;
   timer: number;
   /** Seconds of red forced after a wrong answer. */
@@ -339,6 +323,27 @@ export function zoneOfBlock(k: number, j: number): District | 'centre' {
   return dx === 0 && dz === 0 ? 'centre' : DISTRICT_OF(dx, dz);
 }
 
+/** The height a building on this lot stands at: level with the top of its lot (hills). */
+function lotBase(l: { x0: number; x1: number; z0: number; z1: number }): number {
+  return hillSpan(l.x0, l.x1, l.z0, l.z1).hi;
+}
+
+/**
+ * Junctions with a quiz light: about one in twelve, spread over the map and never two
+ * side by side (a question every few blocks, not at every corner).
+ */
+export function quizJunction(n: { k: number; j: number }): boolean {
+  return mod(n.k * 5 + n.j * 3, 12) === 0;
+}
+
+/** How far in from the kerb people walk (the pavement is SW wide; lamps stand at the kerb). */
+const WALK_IN = 1.7;
+/** How busy each district's pavements are. */
+const WALK_BUSY: Record<string, number> = { centre: 1.8, downtown: 1.6, market: 1.5, oldtown: 1.4, harbour: 1.1, campus: 1.3, coast: 1.2, suburbs: 0.6, airport: 0.7, parkside: 0.9 };
+
+/** Street surfaces beyond the ground material's named three (see city/surfaces.ts). */
+const SURF_BRICK = 4, SURF_CONCRETE = 5;
+
 /** The old city centre: five avenues wide, six streets deep, in the middle of the grid. */
 const CENTRE = { k0: -1, k1: 3, j0: -1, j1: 4 };
 /** Blocks that hold the three big landmarks, along the south edge of the centre. */
@@ -411,6 +416,8 @@ export class TaxiWorld {
   private lawn: Object3D | null = null;
   /** Jump ramps on the beach. */
   readonly ramps: Ramps;
+  /** ECYR: one loop round every city block, along the middle of its pavement (pedestrians.ts). */
+  readonly walks: { x0: number; x1: number; z0: number; z1: number; busy: number }[] = [];
 
   constructor() {
     this.group.name = 'taxi-world';
@@ -431,7 +438,7 @@ export class TaxiWorld {
           const onHwy = z < HWY_Z0 + HWY_W;
           const median = Math.abs(z + 0.5 - HWY_MID) < HWY_MEDIAN / 2 + 0.3;
           ok = onHwy && (!median || avenueColumn(x));
-        } else if (z >= HZ(J_MAX) + ROAD_W) ok = avenueColumn(x) || gridSidewalk(x, z) && z < HZ(J_MAX) + ROAD_W + SW;
+        } else if (z >= HZ(J_MAX) + ROAD_W) ok = avenueColumn(x) || gridSidewalk(x, z) && z < HZ(J_MAX) + ROAD_W + 2;
         else ok = gridRoad(x, z) || gridSidewalk(x, z);
         this.grid[(z - MAP_MIN_Z) * this.gw + (x - MAP_MIN_X)] = ok ? 1 : 0;
       }
@@ -457,8 +464,13 @@ export class TaxiWorld {
     this.build();
   }
 
-  /** Height of the ground under (x, z): 0 except on the beach ramps. */
+  /** Height of the ground under (x, z): the hills, plus the beach ramps. */
   groundAt(x: number, z: number): number {
+    return hillAt(x, z) + this.ramps.heightAt(x, z);
+  }
+
+  /** Height of a beach ramp under (x, z) (0 off the ramps): the cab launches off their lips. */
+  rampAt(x: number, z: number): number {
     return this.ramps.heightAt(x, z);
   }
 
@@ -485,41 +497,165 @@ export class TaxiWorld {
       }
       return best;
     }
-    const k = Math.max(K_MIN, Math.min(K_MAX, Math.round((x - 3 - 15) / 21)));
-    const j = Math.max(J_MIN, Math.min(J_MAX, Math.round((z - 3 - 13) / 19)));
+    const k = Math.max(K_MIN, Math.min(K_MAX, avenueOf(x)));
+    const j = Math.max(J_MIN, Math.min(J_MAX, streetOf(z)));
     return this.nodeAt(k, j);
   }
 
+  /* ---- the arrow's route (ECYR: a real shortest path over the streets that exist) ---- */
+
+  /** Road links between route junctions: both ends (indices into `route`) and the length. */
+  private links: { a: number; b: number; len: number }[] = [];
+  private adj: { to: number; w: number }[][] = [];
+  /** Shortest distance from every junction to the current target (cached per target). */
+  private distTo: Float64Array = new Float64Array(0);
+  private distKey = '';
+  /** The link the current target stands on, and where along it. */
+  private tLink = -1;
+  /** Where the target's street passes nearest to it, and how far the target stands off it (the pier). */
+  private tPx = 0;
+  private tPz = 0;
+  private tOff = 0;
+
+  private routeIndex(k: number, j: number): number {
+    return (k - K_MIN) * (J_MAX - J_MIN + 2) + (j - J_MIN + 1);
+  }
+
+  /** Link every pair of neighbouring junctions that a car can actually drive between. */
+  private buildLinks(): void {
+    const n = this.route.length;
+    this.adj = Array.from({ length: n }, () => []);
+    const link = (a: number, b: number, check: boolean) => {
+      const A = this.route[a], B = this.route[b];
+      const len = Math.hypot(B.x - A.x, B.z - A.z);
+      if (check) {
+        let ok = 0, all = 0;
+        for (let t = 0.5; t < len; t += 1.5) {
+          all++;
+          if (this.drivable(A.x + (B.x - A.x) * (t / len), A.z + (B.z - A.z) * (t / len))) ok++;
+        }
+        if (all && ok / all < 0.85) return;
+      }
+      const w = check ? len : len * 1.06; // the drive curves a little between its junctions
+      this.links.push({ a, b, len });
+      this.adj[a].push({ to: b, w });
+      this.adj[b].push({ to: a, w });
+    };
+    for (let k = K_MIN; k <= K_MAX + 1; k++) {
+      for (let j = J_MIN - 1; j <= J_MAX; j++) {
+        const i = this.routeIndex(k, j);
+        const coastA = j === J_MIN - 1 || k === K_MAX + 1;
+        if (k < K_MAX + 1) {
+          const coastB = j === J_MIN - 1;
+          link(i, this.routeIndex(k + 1, j), !(coastA && coastB));
+        }
+        if (j < J_MAX) {
+          const coastB = k === K_MAX + 1;
+          link(i, this.routeIndex(k, j + 1), !(coastA && coastB));
+        }
+      }
+    }
+  }
+
+  /** Closest point on a link to (x, z): squared distance, and the share t along it from `a`. */
+  private onLink(L: { a: number; b: number; len: number }, x: number, z: number): { d2: number; t: number } {
+    const A = this.route[L.a], B = this.route[L.b];
+    const ex = B.x - A.x, ez = B.z - A.z, l2 = ex * ex + ez * ez || 1;
+    const t = Math.max(0, Math.min(1, ((x - A.x) * ex + (z - A.z) * ez) / l2));
+    const px = A.x + ex * t - x, pz = A.z + ez * t - z;
+    return { d2: px * px + pz * pz, t };
+  }
+
+  private nearestLink(x: number, z: number): { i: number; t: number } {
+    let bi = 0, bt = 0, bd = Infinity;
+    for (let i = 0; i < this.links.length; i++) {
+      const r = this.onLink(this.links[i], x, z);
+      if (r.d2 < bd) { bd = r.d2; bi = i; bt = r.t; }
+    }
+    return { i: bi, t: bt };
+  }
+
+  /** Dijkstra from the target outwards (a few hundred junctions: instant), once per target. */
+  private prepareTarget(tx: number, tz: number): void {
+    const key = tx.toFixed(1) + ',' + tz.toFixed(1);
+    if (key === this.distKey) return;
+    if (!this.links.length) this.buildLinks();
+    this.distKey = key;
+    const n = this.route.length;
+    const dist = this.distTo.length === n ? this.distTo : (this.distTo = new Float64Array(n));
+    dist.fill(Infinity);
+    const near = this.nearestLink(tx, tz);
+    const L = this.links[near.i];
+    this.tLink = near.i;
+    {
+      const A = this.route[L.a], B = this.route[L.b];
+      this.tPx = A.x + (B.x - A.x) * near.t; this.tPz = A.z + (B.z - A.z) * near.t;
+      this.tOff = Math.hypot(tx - this.tPx, tz - this.tPz);
+    }
+    dist[L.a] = L.len * near.t;
+    dist[L.b] = L.len * (1 - near.t);
+    const done = new Uint8Array(n);
+    for (;;) {
+      let u = -1, du = Infinity;
+      for (let i = 0; i < n; i++) if (!done[i] && dist[i] < du) { du = dist[i]; u = i; }
+      if (u < 0) break;
+      done[u] = 1;
+      for (const e of this.adj[u]) if (du + e.w < dist[e.to]) dist[e.to] = du + e.w;
+    }
+  }
+
   /**
-   * Where the arrow should point to get from (x,z) to the target: the next
-   * intersection on a shortest route, or the target itself once it is close.
+   * Where the arrow should point to get from (x,z) to the target: the next junction on the
+   * shortest drivable route, turning early (a few metres before the junction) so the arrow
+   * tells the driver which way to go in time, and the target itself on its own street.
    */
   waypoint(x: number, z: number, heading: number, tx: number, tz: number): { x: number; z: number } {
-    if (Math.hypot(tx - x, tz - z) < 26) return { x: tx, z: tz };
-    const goal = this.nearestNode(tx, tz);
-    const here = this.nearestNode(x, z);
-    if (here.k === goal.k && here.j === goal.j) return { x: tx, z: tz };
-    // standing near a junction: pick the exit that heads towards the goal, preferring
-    // the one most in line with where the car already points (fewer U-turns)
+    if (Math.hypot(tx - x, tz - z) < 14) return { x: tx, z: tz };
+    this.prepareTarget(tx, tz);
+    const dist = this.distTo;
+    const here = this.nearestLink(x, z);
+    const L = this.links[here.i];
+    // on the target's own street: straight to it, by way of the point nearest it when it stands
+    // well off the street (out on the pier)
+    const toTarget = (): { x: number; z: number } => this.tOff > 9 && Math.hypot(this.tPx - x, this.tPz - z) > 5 && Math.hypot(tx - x, tz - z) > this.tOff
+      ? { x: this.tPx, z: this.tPz } : { x: tx, z: tz };
+    if (here.i === this.tLink) return toTarget();
     const fx = Math.sin(heading), fz = Math.cos(heading);
-    const opts: Node[] = [];
-    if (goal.k !== here.k) opts.push(this.nodeAt(here.k + Math.sign(goal.k - here.k), here.j));
-    if (goal.j !== here.j) opts.push(this.nodeAt(here.k, here.j + Math.sign(goal.j - here.j)));
-    // still far from the junction we are nearest to and it is behind us? aim at the next one
-    let best = opts[0], bestScore = -Infinity;
-    for (const o of opts) {
-      const dx = o.x - x, dz = o.z - z, d = Math.hypot(dx, dz) || 1;
-      const s = (dx * fx + dz * fz) / d;
-      if (s > bestScore) { bestScore = s; best = o; }
+    // through which end of this street? (turning round costs a little extra)
+    const cost = (end: number, along: number) => {
+      const N = this.route[end];
+      const dx = N.x - x, dz = N.z - z, d = Math.hypot(dx, dz) || 1;
+      const behind = (dx * fx + dz * fz) / d < -0.2 && d > 4 ? 14 : 0;
+      return along + dist[end] + behind;
+    };
+    const ca = cost(L.a, L.len * here.t), cb = cost(L.b, L.len * (1 - here.t));
+    const e = ca <= cb ? L.a : L.b;
+    const E = this.route[e];
+    if (!isFinite(dist[e])) return { x: tx, z: tz };
+    const toE = Math.hypot(E.x - x, E.z - z);
+    // close to that junction: show the way out of it
+    if (toE < 12) {
+      const T = this.links[this.tLink];
+      if (e === T.a || e === T.b) {
+        const viaTarget = e === T.a ? T.len * (this.onLink(T, tx, tz).t) : T.len * (1 - this.onLink(T, tx, tz).t);
+        if (Math.abs(dist[e] - viaTarget) < 0.5) return toTarget();
+      }
+      let best = -1, bd = Infinity;
+      for (const o of this.adj[e]) {
+        const v = o.w + dist[o.to];
+        if (v < bd) { bd = v; best = o.to; }
+      }
+      if (best >= 0 && bd <= dist[e] + 0.5) {
+        const N = this.route[best];
+        // still a few metres out: aim just past the junction, along the new street
+        if (toE > 4) {
+          const ox = N.x - E.x, oz = N.z - E.z, ol = Math.hypot(ox, oz) || 1;
+          return { x: E.x + (ox / ol) * 10, z: E.z + (oz / ol) * 10 };
+        }
+        return { x: N.x, z: N.z };
+      }
     }
-    // if the car is not yet at `here` and `here` is ahead, go through it first
-    const toHere = Math.hypot(here.x - x, here.z - z);
-    if (toHere > 9) {
-      const ahead = ((here.x - x) * fx + (here.z - z) * fz) / toHere;
-      const onRoute = Math.abs(best.x - here.x) + Math.abs(best.z - here.z) > 0;
-      if (ahead > 0.3 && onRoute) return { x: here.x, z: here.z };
-    }
-    return { x: best.x, z: best.z };
+    return { x: E.x, z: E.z };
   }
 
   setVisible(v: boolean): void {
@@ -592,7 +728,7 @@ export class TaxiWorld {
       L.lampR.emissiveIntensity = L.red ? 3.2 : 0.05;
       L.lampG.emissiveIntensity = L.red ? 0.05 : 2.6;
       L.badge.visible = L.red && !L.cleared;
-      if (L.badge.visible) L.badge.position.y = 6.6 + Math.sin(elapsed * 3 + L.id) * 0.25;
+      if (L.badge.visible) L.badge.position.y = L.y + 6.6 + Math.sin(elapsed * 3 + L.id) * 0.25;
     }
   }
 
@@ -611,6 +747,11 @@ export class TaxiWorld {
   }
 
   private build(): void {
+    setLand(hillAt);
+    try { this.buildAll(); } finally { setLand(null); }
+  }
+
+  private buildAll(): void {
     const rand = mulberry32(2026);
     this.group.add(this.ramps.mesh);
     const ground = new Layer(groundMaterial(), false, true);
@@ -623,9 +764,18 @@ export class TaxiWorld {
     const LANE = rgb(PALETTE.laneMark);
     const ZEBRA = rgb(PALETTE.crosswalk);
     const UVN: [number, number, number, number] = [0, 0, 1, 1];
+    // the street surface says where you are: brick in the old town, stone setts in the market
+    // quarter, concrete slabs by the docks and the airport, grooved concrete on the steep hill
+    // streets (as in San Francisco), asphalt everywhere else
+    const BRICK = rgb('#b0765c'), CONC = rgb('#c4beb2'), SETTS = rgb('#9c958c'), SLAB = rgb('#aeaca6');
     const road = (x0: number, x1: number, z0: number, z1: number): void => {
       if (x1 - x0 < 0.01 || z1 - z0 < 0.01) return;
-      ground.at((x0 + x1) / 2, (z0 + z1) / 2, GL.asphalt).box(x0, x1, -0.09, 0, z0, z1, ASPH);
+      const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+      const zone = zoneOfBlock(avenueOf(cx - ROAD_W / 2), streetOf(cz - ROAD_W / 2));
+      const steep = gradeAt(cx, cz) > 0.17;
+      const [layer, col] = zone === 'oldtown' ? [SURF_BRICK, BRICK] : steep ? [SURF_CONCRETE, CONC]
+        : zone === 'market' ? [GL.paving, SETTS] : zone === 'harbour' || zone === 'airport' ? [SURF_CONCRETE, SLAB] : [GL.asphalt, ASPH];
+      ground.at(cx, cz, layer).box(x0, x1, -0.09, 0, z0, z1, col);
     };
     const dash = (x: number, z: number, along: 'x' | 'z'): void => {
       const w = along === 'x' ? 1.3 : 0.12, d = along === 'x' ? 0.12 : 1.3;
@@ -655,9 +805,10 @@ export class TaxiWorld {
       road(n.x - ROAD_W / 2, n.x + ROAD_W / 2, n.z - ROAD_W / 2, n.z + ROAD_W / 2);
       // zebra crossings on all four arms
       const m = ground.at(n.x, n.z, GL.paint);
-      for (let i = 0; i < 5; i++) {
-        const o = -2.4 + i * 1.2;
-        for (const s of [-3.9, 3.9]) {
+      const zs = ROAD_W / 2 + 0.9;
+      for (let i = 0; i < 7; i++) {
+        const o = -3.3 + i * 1.1;
+        for (const s of [-zs, zs]) {
           m.top(n.x + o - 0.275, n.x + o + 0.275, n.z + s - 0.7, n.z + s + 0.7, 0.012, UVN, ZEBRA);
           m.top(n.x + s - 0.7, n.x + s + 0.7, n.z + o - 0.275, n.z + o + 0.275, 0.012, UVN, ZEBRA);
         }
@@ -696,7 +847,7 @@ export class TaxiWorld {
         b.lots.push(lotOf(b, b.lx0 + 0.2, b.lx1 - 0.2, b.lz0, b.lz1, rand() < 0.5 ? 'up' : 'down', 'hall', true));
         continue;
       }
-      const rowD = b.garden ? 2.8 : 3.4;
+      const rowD = b.garden ? 2.6 : 3.3;
       const rows: { z0: number; z1: number; face: 'up' | 'down' }[] = [
         { z0: b.lz0, z1: b.lz0 + rowD, face: 'up' },
         { z0: b.lz1 - rowD, z1: b.lz1, face: 'down' },
@@ -726,7 +877,7 @@ export class TaxiWorld {
       this.places.push({ id: p.id, name: p.name, type: p.type, emoji: p.emoji, x: s.x, z: s.z, district });
       const front = l.face === 'up' ? l.z0 - 0.05 : l.z1 + 0.05;
       const w = Math.min(4.2, Math.max(2.6, (l.x1 - l.x0) * 1.05));
-      signs.push({ name: p.name, emoji: p.emoji, hue: Math.floor(rand() * 360), x: s.x, y: signHeight(l), z: front, rotY: l.face === 'up' ? Math.PI : 0, w });
+      signs.push({ name: p.name, emoji: p.emoji, hue: Math.floor(rand() * 360), x: s.x, y: signHeight(l) + lotBase(l), z: front, rotY: l.face === 'up' ? Math.PI : 0, w });
     };
     // centre: landmarks first onto their big lots, the rest spread block by block
     const centreBlocks = blocks.filter((b) => b.zone === 'centre' && !b.fringe && !b.park);
@@ -785,11 +936,25 @@ export class TaxiWorld {
     for (const b of blocks) {
       if (b.corner) continue; // paved by the coast builder
       const cx = (b.bx0 + b.bx1) / 2, cz = (b.bz0 + b.bz1) / 2;
-      // pavement slab over the whole block, lawn or paving in the middle
-      ground.at(cx, cz, GL.paving).box(b.bx0, b.bx1, 0, CURB, b.bz0, b.bz1, PAVE);
+      // ECYR: the walk round the block that the people on the pavements follow
+      if (b.j < J_MAX && b.bx1 - b.bx0 > 8 && b.bz1 - b.bz0 > 8) {
+        this.walks.push({ x0: b.bx0 + WALK_IN, x1: b.bx1 - WALK_IN, z0: b.bz0 + WALK_IN, z1: b.bz1 - WALK_IN, busy: WALK_BUSY[b.zone] ?? 1 });
+      }
+      // pavement slab over the whole block (in tiles, so it bends with the hill), lawn or paving in the middle
+      {
+        const zone = b.zone;
+        const pm = ground.at(cx, cz, zone === 'oldtown' ? SURF_BRICK : GL.paving);
+        const col = zone === 'oldtown' ? rgb('#c9a88e') : zone === 'harbour' || zone === 'airport' ? rgb('#b8b6b0') : PAVE;
+        const side = (): [number, number, number, number] => UVN;
+        pm.wall('+z', b.bx0, b.bx1, b.bz0, b.bz1, 0, CURB, 4, side, col);
+        pm.wall('-z', b.bx0, b.bx1, b.bz0, b.bz1, 0, CURB, 4, side, col);
+        pm.wall('+x', b.bx0, b.bx1, b.bz0, b.bz1, 0, CURB, 4, side, col);
+        pm.wall('-x', b.bx0, b.bx1, b.bz0, b.bz1, 0, CURB, 4, side, col);
+        pm.topGrid(b.bx0, b.bx1, b.bz0, b.bz1, CURB, UVN, col, 2.6);
+      }
       const green = b.fringe || b.park;
       if (green) {
-        ground.at(cx, cz, GL.grass).top(b.lx0, b.lx1, b.lz0, b.lz1, CURB + 0.03, UVN, PARK);
+        ground.at(cx, cz, GL.grass).topGrid(b.lx0, b.lx1, b.lz0, b.lz1, CURB + 0.03, UVN, PARK, 2.6);
         const m = near.at(cx, cz);
         const n = b.park ? 9 : b.fringe ? 4 : 0;
         for (let i = 0; i < n; i++) tree(m, b.lx0 + 1 + rand() * Math.max(0.1, b.lx1 - b.lx0 - 2), b.lz0 + 1 + rand() * Math.max(0.1, b.lz1 - b.lz0 - 2), 0.9 + rand() * 0.6, rand);
@@ -799,16 +964,21 @@ export class TaxiWorld {
       const lm = near.at(cx, cz);
       for (let x = b.bx0 + 2; x < b.bx1 - 1; x += 7) { lamp(lm, x, b.bz0 + 0.5, -1); lamp(lm, x, b.bz1 - 0.5, 1); }
       if (b.garden) {
-        const gz0 = b.lz0 + 2.8, gz1 = b.lz1 - 2.8;
-        ground.at(cx, cz, GL.grass).top(b.lx0, b.lx1, gz0, gz1, CURB + 0.03, UVN, PARK);
+        const gz0 = b.lz0 + 2.6, gz1 = b.lz1 - 2.6;
+        ground.at(cx, cz, GL.grass).topGrid(b.lx0, b.lx1, gz0, gz1, CURB + 0.03, UVN, PARK, 2.6);
         for (let x = b.lx0 + 1.2; x < b.lx1 - 0.5; x += 2.6 + rand()) tree(lm, x, (gz0 + gz1) / 2, 0.55 + rand() * 0.25, rand);
       }
       for (const l of b.lots) {
         const lx = (l.x0 + l.x1) / 2, lz = (l.z0 + l.z1) / 2;
         const built = planLot(l); // pushed back behind its yard, for forecourts and playgrounds
-        const top = emitBuilding(near.at(lx, lz), built);
-        emitBuilding(far.at(lx, lz), built, true);
-        emitIcon(detail.at(lx, lz), l, top, l.seed);
+        // on a hill the building sits level at the top of its lot; its walls reach down the slope
+        const base = lotBase(l);
+        const nm = near.at(lx, lz), fm = far.at(lx, lz), dm = detail.at(lx, lz);
+        nm.pinAt(base, GROUND + 0.01); fm.pinAt(base, GROUND + 0.01); dm.pinAt(base, GROUND + 0.01);
+        const top = emitBuilding(nm, built);
+        emitBuilding(fm, built, true);
+        emitIcon(dm, l, top, l.seed);
+        nm.unpin(); fm.unpin(); dm.unpin();
         this.footprints.push(tail(l));
       }
       const stops = this.places.filter((p) => p.x >= b.bx0 && p.x <= b.bx1 && p.z >= b.bz0 && p.z <= b.bz1);
@@ -825,22 +995,29 @@ export class TaxiWorld {
     const signMat = new MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new Color('#ffffff'), emissiveIntensity: 0.55, roughness: 0.4, side: DoubleSide });
     const sgeos = signs.map((n, i) => signQuad(i, rows, n.w, n.x, n.y, n.z, n.rotY));
     // street-name plates at every junction, stop and yield signs where there is no light
-    const lit = new Set(this.nodes.filter((n) => mod(n.k * 3 + n.j * 2, 4) === 0));
+    const lit = new Set(this.nodes.filter(quizJunction));
     const stopCell = signs.length + STREET_NAMES.length;
     for (const n of this.nodes) {
       const px = n.x + ROAD_W / 2 + 0.8, pz = n.z + ROAD_W / 2 + 0.8;
+      const ph = hillAt(px, pz);
       const dm = detail.at(px, pz);
+      dm.pin(px, pz);
       dm.box(px - 0.04, px + 0.04, CURB, CURB + 3.75, pz - 0.04, pz + 0.04, rgb('#6d747b'));
-      sgeos.push(signQuad(signs.length + (n.k - K_MIN), rows, 1.5, px, CURB + 3.6, pz, 0));
-      sgeos.push(signQuad(signs.length + AVENUES.length + (n.j - J_MIN), rows, 1.5, px, CURB + 3.25, pz, Math.PI / 2));
+      dm.unpin();
+      sgeos.push(signQuad(signs.length + (n.k - K_MIN), rows, 1.5, px, ph + CURB + 3.6, pz, 0));
+      sgeos.push(signQuad(signs.length + AVENUES.length + (n.j - J_MIN), rows, 1.5, px, ph + CURB + 3.25, pz, Math.PI / 2));
       if (lit.has(n)) continue;
       const yieldSign = mod(n.k + n.j, 2) === 1;
       const poly = yieldSign ? YIELD_POLY : STOP_POLY;
       // one facing each approach that has no pole of its own: north-west corner looks north, the plate pole looks south
       const qx = n.x - ROAD_W / 2 - 0.8, qz = n.z - ROAD_W / 2 - 0.8;
-      detail.at(qx, qz).box(qx - 0.04, qx + 0.04, CURB, CURB + 2.5, qz - 0.04, qz + 0.04, rgb('#6d747b'));
-      sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, qx, CURB + 2.35, qz - 0.06, Math.PI));
-      sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, px, CURB + 2.35, pz + 0.06, 0));
+      const qh = hillAt(qx, qz);
+      const qm = detail.at(qx, qz);
+      qm.pin(qx, qz);
+      qm.box(qx - 0.04, qx + 0.04, CURB, CURB + 2.5, qz - 0.04, qz + 0.04, rgb('#6d747b'));
+      qm.unpin();
+      sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, qx, qh + CURB + 2.35, qz - 0.06, Math.PI));
+      sgeos.push(shapeSign(stopCell, rows, yieldSign, poly, 0.8, px, ph + CURB + 2.35, pz + 0.06, 0));
     }
     for (const merged of mergeByCell(sgeos, 400)) {
       const mesh = new Mesh(merged, signMat);
@@ -1020,8 +1197,8 @@ export class TaxiWorld {
     const Y0 = CURB;
     let id = 0;
     for (const n of this.nodes) {
-      // about one junction in four, never two side by side
-      if (mod(n.k * 3 + n.j * 2, 4) !== 0) continue;
+      // a few junctions only (one in twelve or so), never two side by side
+      if (!quizJunction(n)) continue;
       const g = new Group();
       const m: Mesher = city.at(n.x, n.z);
       const lm: Mesher = lens.at(n.x, n.z);
@@ -1033,13 +1210,14 @@ export class TaxiWorld {
         { px: n.x - ROAD_W / 2 - 0.8, pz: n.z + ROAD_W / 2 + 0.8, dx: 0, dz: -1 },
       ];
       for (const { px, pz, dx, dz } of poles) {
+        m.pin(px, pz); lm.pin(px, pz);
         const yaw = Math.atan2(dx, dz); // the arm's direction
         const at = (along: number, y: number, side = 0) => [px + dx * along + dz * side, Y0 + y, pz + dz * along - dx * side] as const;
         m.addGeometry(new CylinderGeometry(0.28, 0.34, 0.3, 10).translate(px, Y0 + 0.15, pz), concrete);
         m.addGeometry(new CylinderGeometry(0.1, 0.14, 5.5, 8).translate(px, Y0 + 3.05, pz), galv);
         m.addGeometry(new SphereGeometry(0.115, 8, 5).translate(px, Y0 + 5.8, pz), galv);
         // the mast arm and its brace
-        const armL = 4.9;
+        const armL = 6.2;
         const arm = new CylinderGeometry(0.055, 0.09, armL, 8).rotateX(Math.PI / 2).rotateY(yaw);
         m.addGeometry(arm.translate(...at(armL / 2, 5.45)), galv);
         const braceL = Math.hypot(1.7, 0.9);
@@ -1048,7 +1226,7 @@ export class TaxiWorld {
         // pedestrian push-button box
         m.addGeometry(new BoxGeometry(0.2, 0.3, 0.16).rotateY(yaw).translate(...at(-0.17, 1.35)), black);
         // two signal heads on the arm, double-faced (one side for each direction)
-        for (const along of [2.5, 4.2]) {
+        for (const along of [2.8, 5.3]) {
           const [hx, hy, hz] = at(along, 4.5);
           m.addGeometry(new CylinderGeometry(0.03, 0.03, 0.4, 5).translate(hx, hy + 0.75, hz), galv);
           m.addGeometry(new BoxGeometry(0.4, 1.12, 0.5).rotateY(yaw + Math.PI / 2).translate(hx, hy, hz), black);
@@ -1068,15 +1246,17 @@ export class TaxiWorld {
             }
           }
         }
+        m.unpin(); lm.unpin();
       }
+      const y0 = nodeHeight(n.k, n.j);
       const badge = new Sprite(badgeMat);
       badge.scale.set(2.2, 2.2, 1);
-      badge.position.set(n.x, 7.2, n.z);
+      badge.position.set(n.x, y0 + 7.2, n.z);
       g.add(badge);
       this.group.add(g);
       this.lightGroups.push({ g, x: n.x, z: n.z });
       this.lights.push({
-        id: id++, x: n.x, z: n.z, red, timer: 2 + rand() * 7, hold: 0, cleared: false, badge,
+        id: id++, x: n.x, z: n.z, y: y0, red, timer: 2 + rand() * 7, hold: 0, cleared: false, badge,
         lampR: new Lamp(lens, lm, rangeR, red ? 3.2 : 0.05), lampG: new Lamp(lens, lm, rangeG, red ? 0.05 : 2.6),
       });
     }

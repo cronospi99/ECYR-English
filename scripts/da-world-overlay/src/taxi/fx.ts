@@ -17,6 +17,10 @@ const LINES = 44;
 
 export interface FxFrame {
   x: number; y: number; z: number; yaw: number;
+  /** Height of the street under the cab (ECYR hills). */
+  ground?: number;
+  /** Height of the street where the headlight pool lands, 10.5 m ahead. */
+  groundAhead?: number;
   /** Forward speed, m/s. */
   speed: number;
   /** 0..1: how hard the turbo/dash is pushing. */
@@ -170,8 +174,8 @@ export class ArcadeFx {
   get speedLines(): THREE.InstancedMesh { return this.lines; }
 
   /** A ring bursts out of the road at (x, z). */
-  shock(x: number, z: number, power = 1): void {
-    this.ring.position.set(x, 0.06, z);
+  shock(x: number, z: number, power = 1, y = 0): void {
+    this.ring.position.set(x, 0.06 + y, z);
     this.ringT = 0;
     this.ringPower = Math.max(0.3, Math.min(1.3, power));
     this.ring.visible = true;
@@ -251,11 +255,13 @@ export class ArcadeFx {
 
     /* headlight pools */
     const night = Math.max(0, Math.min(1, (f.night - 0.25) / 0.5));
-    this.pool.visible = night > 0.02 && f.y < 0.4;
+    const gnd = f.ground ?? 0;
+    this.pool.visible = night > 0.02 && f.y - gnd < 0.4;
     if (this.pool.visible) {
       this.poolMat.uniforms.uNight.value = night;
-      this.pool.position.set(f.x + fx * 10.5, 0.04 + f.y, f.z + fz * 10.5);
-      this.pool.rotation.set(0, f.yaw + Math.PI, 0);
+      const ga = f.groundAhead ?? gnd;
+      this.pool.position.set(f.x + fx * 10.5, 0.04 + ga + (f.y - gnd) * 0.5, f.z + fz * 10.5);
+      this.pool.rotation.set(Math.atan2(ga - gnd, 10.5), f.yaw + Math.PI, 0, 'YXZ');
     }
   }
 

@@ -11,12 +11,12 @@ export class SkidMarks {
   readonly mesh: THREE.InstancedMesh;
   private next = 0;
   private age = new Float32Array(MAX);
-  private last: [{ x: number; z: number } | null, { x: number; z: number } | null] = [null, null];
+  private last: [{ x: number; z: number; y: number } | null, { x: number; z: number; y: number } | null] = [null, null];
+  private readonly e = new THREE.Euler(0, 0, 0, 'YXZ');
   private readonly m = new THREE.Matrix4();
   private readonly q = new THREE.Quaternion();
   private readonly v = new THREE.Vector3();
   private readonly s = new THREE.Vector3();
-  private readonly up = new THREE.Vector3(0, 1, 0);
   private readonly fade: THREE.InstancedBufferAttribute;
 
   constructor() {
@@ -39,28 +39,31 @@ export class SkidMarks {
     this.age.fill(12);
   }
 
-  /** Lay marks from both rear wheels of a car at (x, z, y) facing `yaw`; `on` false lifts the pen. */
+  /** Lay marks from both rear wheels of a car at (x, z) facing `yaw`, on ground of height `y`
+   *  (ECYR hills: each streak follows the slope); `on` false lifts the pen. */
   track(x: number, z: number, y: number, yaw: number, on: boolean): void {
-    if (!on || y > 0.05) { this.last[0] = this.last[1] = null; return; }
+    if (!on) { this.last[0] = this.last[1] = null; return; }
     const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = fz, rz = -fx;
     for (let side = 0; side < 2; side++) {
       const sg = side ? 1 : -1;
       const wx = x - fx * 1.05 + rx * sg * 0.66, wz = z - fz * 1.05 + rz * sg * 0.66;
       const prev = this.last[side];
-      if (!prev) { this.last[side] = { x: wx, z: wz }; continue; }
+      if (!prev) { this.last[side] = { x: wx, z: wz, y }; continue; }
       const dx = wx - prev.x, dz = wz - prev.z, len = Math.hypot(dx, dz);
       if (len < 0.35) continue;
-      if (len > 3) { prev.x = wx; prev.z = wz; continue; } // a teleport (unstuck): no streak across
+      if (len > 3) { prev.x = wx; prev.z = wz; prev.y = y; continue; } // a teleport (unstuck): no streak across
       const i = this.next;
       this.next = (this.next + 1) % MAX;
-      this.v.set((wx + prev.x) / 2, 0.035, (wz + prev.z) / 2);
-      this.q.setFromAxisAngle(this.up, Math.atan2(dx, dz));
-      this.s.set(0.24, 1, len + 0.05);
+      const dy = y - prev.y;
+      this.v.set((wx + prev.x) / 2, (y + prev.y) / 2 + 0.035, (wz + prev.z) / 2);
+      this.e.set(-Math.atan2(dy, len), Math.atan2(dx, dz), 0);
+      this.q.setFromEuler(this.e);
+      this.s.set(0.24, 1, Math.hypot(len, dy) + 0.05);
       this.m.compose(this.v, this.q, this.s);
       this.mesh.setMatrixAt(i, this.m);
       this.age[i] = 0;
       this.fade.setX(i, 1);
-      prev.x = wx; prev.z = wz;
+      prev.x = wx; prev.z = wz; prev.y = y;
       this.dirty = true;
     }
   }

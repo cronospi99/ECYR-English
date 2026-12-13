@@ -17,12 +17,13 @@ import type { DayNight } from '../city/daynight';
 import { setNightGlow } from '../city/palette';
 import { Character } from '../city/character';
 import { extListeners, type Session } from '../net/session';
-import { TaxiWorld, DISTRICT_LABEL, zoneOfBlock, HWY_Z0, HWY_W, HWY_MID, MIN_X, MAX_X, MIN_Z, MAX_Z, VX, HZ, K_MIN, K_MAX, J_MIN, J_MAX, MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, TAXI_START, paintCoastMap, type QuizLight } from './world';
+import { TaxiWorld, DISTRICT_LABEL, zoneOfBlock, HWY_Z0, HWY_W, HWY_MID, MIN_X, MAX_X, MIN_Z, MAX_Z, VX, HZ, K_MIN, K_MAX, J_MIN, J_MAX, MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, TAXI_START, paintCoastMap, ROAD_W, type QuizLight } from './world';
 import { CarBody, TaxiModel, cabFov, loadLook, saveLook, PAINTS, DRIVER_SHIRTS, DRIVER_SKINS, DRIVER_HAIR, DRIVER_OUTFITS, type TaxiLook, type DriveInput } from './car';
 import { LIGHT_QUESTIONS, type LightQuestion } from './questions';
 import { Smoke } from './smoke';
 import { loadSportCar } from './sportcar';
 import { TaxiTraffic, type TrafficCar } from './traffic';
+import { Pedestrians } from './pedestrians';
 import { FrameGovernor } from './governor';
 import { loadCarPack } from '../city/carpack';
 import type { StreetCar } from '../city/traffic';
@@ -46,6 +47,10 @@ const ZONE_TINT: Record<string, string> = {
 
 /** ECYR perf: how far the taxi's camera draws (the haze is opaque a little before this). */
 const TAXI_FAR = 175;
+/** People on the pavements, by quality tier (ECYR). */
+const WALKERS: Record<string, number> = { low: 36, medium: 60, high: 96, ultra: 110 };
+/** Seconds of green lights after a red-light question (ECYR: fewer questions, more flow). */
+const QUIZ_GAP = 24;
 
 export interface TaxiDeps {
   engine: Engine;
@@ -128,6 +133,8 @@ export class TaxiMode {
   /** Camera roll into a slide (radians, smoothed). */
   private camRoll = 0;
   private street: TaxiTraffic | null = null;
+  /** People on the pavements (ECYR). */
+  private walkers: Pedestrians | null = null;
   /** Crazy-style combo: near misses and drifts in a row. */
   private combo = 0;
   private comboTime = 0;
@@ -159,6 +166,10 @@ export class TaxiMode {
   private time = 0;
   private driftTime = 0;
   private lastQuiz = new Map<number, number>();
+  /** When the last red-light question came up (ECYR: at most one every QUIZ_GAP seconds). */
+  private lastAnyQuiz = -99;
+  /** The chase camera's smoothed street height. */
+  private camGround = 0;
   private ranRed = new Set<number>();
   private preview: { renderer: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; model: TaxiModel; raf: number } | null = null;
   private remotes = new Map<string, Remote>();
@@ -480,6 +491,8 @@ export class TaxiMode {
     if (!this.world) {
       this.world = new TaxiWorld();
       scene.add(this.world.group);
+      this.walkers = new Pedestrians(this.world.walks, WALKERS[this.deps.engine.quality.name] ?? 60);
+      scene.add(this.walkers.group);
       void loadCarPack().then(() => {
         if (this.street) return;
         const tier = this.deps.engine.quality.name;
@@ -499,6 +512,7 @@ export class TaxiMode {
     this.street?.setCrowd(this.shift?.crowd ?? 0.85);
     this.world.setVisible(true);
     this.street?.setVisible(true);
+    this.walkers?.setVisible(true);
     scene.add(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset(); this.camRoll = 0;
     this.skids.clear();
@@ -510,7 +524,7 @@ export class TaxiMode {
     this.car.solid = this.world;
     this.street?.clearArea(TAXI_START.x, TAXI_START.z, 22);
     this.money = 0; this.delivered = 0; this.teamDelivered = 0; this.missed = 0; this.asked = 0; this.correct = 0; this.time = 0;
-    this.carrying = null; this.destKnown = false; this.passengers = []; this.ranRed.clear(); this.lastQuiz.clear();
+    this.carrying = null; this.destKnown = false; this.passengers = []; this.ranRed.clear(); this.lastQuiz.clear(); this.lastAnyQuiz = -99;
     this.combo = 0; this.comboTime = 0; this.comboLabel = ''; this.driftTick = 0; this.driftTime = 0; this.fareTime = 0; this.fareGiven = 1;
     this.lastReact = -99; this.lastSpeakAt = -99; this.bestRoute = Infinity; this.lastPick = -9; this.lastDashCombo = -9; this.landShake = 0;
     this.keys.clear();
@@ -554,6 +568,7 @@ export class TaxiMode {
     const scene = this.deps.engine.scene;
     this.world?.setVisible(false);
     this.street?.setVisible(false);
+    this.walkers?.setVisible(false);
     scene.remove(this.arrow, this.destMarker, this.skids.mesh, this.fx.group, this.fx.speedLines);
     this.fx.reset();
     this.smoke.points.parent?.remove(this.smoke.points);
@@ -843,8 +858,8 @@ export class TaxiMode {
     const sums = new Map<string, { x: number; z: number; n: number }>();
     for (let k = K_MIN - 1; k <= K_MAX; k++) {
       for (let j = J_MIN - 1; j <= J_MAX; j++) {
-        const x0 = Math.max(VX(k) + 6, MIN_X), x1 = Math.min(VX(k + 1), MAX_X);
-        const z0 = Math.max(HZ(j) + 6, MIN_Z), z1 = j >= J_MAX ? HWY_Z0 : HZ(j + 1);
+        const x0 = Math.max(VX(k) + ROAD_W, MIN_X), x1 = Math.min(VX(k + 1), MAX_X);
+        const z0 = Math.max(HZ(j) + ROAD_W, MIN_Z), z1 = j >= J_MAX ? HWY_Z0 : HZ(j + 1);
         const zone = zoneOfBlock(k, j);
         c.fillStyle = ZONE_TINT[zone]; c.fillRect(X(x0), Z(z0), (x1 - x0) * s, (z1 - z0) * s);
         const e = sums.get(zone) ?? { x: 0, z: 0, n: 0 };
@@ -852,14 +867,14 @@ export class TaxiMode {
       }
     }
     c.fillStyle = '#3b4252';
-    for (let k = K_MIN; k <= K_MAX; k++) c.fillRect(X(VX(k)), Z(MIN_Z), 6 * s, (HWY_Z0 - MIN_Z) * s);
-    for (let j = J_MIN; j <= J_MAX; j++) c.fillRect(X(MIN_X), Z(HZ(j)), (MAX_X - MIN_X) * s, 6 * s);
+    for (let k = K_MIN; k <= K_MAX; k++) c.fillRect(X(VX(k)), Z(MIN_Z), ROAD_W * s, (HWY_Z0 - MIN_Z) * s);
+    for (let j = J_MIN; j <= J_MAX; j++) c.fillRect(X(MIN_X), Z(HZ(j)), (MAX_X - MIN_X) * s, ROAD_W * s);
     // the highway: six lanes, a yellow median
     c.fillStyle = '#5a6272'; c.fillRect(X(MIN_X), Z(HWY_Z0), (MAX_X - MIN_X) * s, HWY_W * s);
     c.fillStyle = '#f2c230'; c.fillRect(X(MIN_X), Z(HWY_MID) - 1, (MAX_X - MIN_X) * s, 2);
     paintCoastMap(c, X, Z, s, true); // Ocean Drive and the pier
     c.strokeStyle = 'rgba(255,210,31,.55)'; c.lineWidth = 3; c.setLineDash([10, 8]);
-    c.strokeRect(X(VX(-1) + 6), Z(HZ(-1) + 6), (VX(4) - VX(-1) - 6) * s, (HZ(5) - HZ(-1) - 6) * s);
+    c.strokeRect(X(VX(-1) + ROAD_W), Z(HZ(-1) + ROAD_W), (VX(4) - VX(-1) - ROAD_W) * s, (HZ(5) - HZ(-1) - ROAD_W) * s);
     c.setLineDash([]);
     // labels
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
@@ -983,7 +998,7 @@ export class TaxiMode {
       // ECYR perf: a waiting passenger's shadow is not worth a shadow-pass draw per body part
       person.group.traverse((o) => { o.castShadow = false; });
       g.add(person.group, ring, beam);
-      g.position.set(p.x, 0, p.z);
+      g.position.set(p.x, this.world ? this.world.groundAt(p.x, p.z) : 0, p.z);
       scene.add(g);
       this.passengerMarks.set(p.id, { g, person });
     }
@@ -1074,7 +1089,7 @@ export class TaxiMode {
     this.audio.play('cash');
     this.callout(rating === 'SPEEDY' ? `SPEEDY! +$${fare + tip}` : rating === 'GOOD' ? `GOOD! +$${fare + tip}` : `+$${fare + tip}`, rating === 'SLOW' ? '#ffd21f' : '#7dff6a');
     if (this.shift) { const b = CLOCK_BONUS[rating]; this.clock += b; this.flashBonus(`+${b}s`); }
-    this.smoke.sparks(this.car.x, this.car.z, 22);
+    this.smoke.sparks(this.car.x, this.car.z, 22, this.car.ground);
     this.sayFollow = false;
     this.react('onTime', 2.6, false, true);
     this.model?.alight(true);
@@ -1115,18 +1130,25 @@ export class TaxiMode {
   private checkLights(): void {
     if (!this.world) return;
     const sp = Math.hypot(this.car.vx, this.car.vz);
+    // ECYR: a question then a good long run of green lights, so the ride keeps flowing
+    const resting = this.time - this.lastAnyQuiz < QUIZ_GAP;
     for (const L of this.world.lights) {
       if (!L.red || L.cleared) continue;
       const dx = L.x - this.car.x, dz = L.z - this.car.z, d = Math.hypot(dx, dz);
+      if (resting) {
+        if (d < 45) { L.red = false; L.cleared = true; L.timer = 7; L.hold = 0; }
+        continue;
+      }
       // Reaching a red ❓ light: the cab stops dead and the question comes up.
       const towards = (dx * this.car.vx + dz * this.car.vz) / (d * Math.max(sp, 1e-3));
       const last = this.lastQuiz.get(L.id) ?? -99;
       if (d < 9 && (towards > 0.2 || sp < 1) && this.time - last > 2) {
         this.lastQuiz.set(L.id, this.time);
+        this.lastAnyQuiz = this.time;
         this.car.vx = 0; this.car.vz = 0;
         this.audio.play('red');
-        this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1);
-        this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1);
+        this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1, this.car.ground);
+        this.smoke.puff(this.car.x, this.car.z, this.car.yaw, 1, this.car.ground);
         this.lightQuestion(L);
         return;
       }
@@ -1355,6 +1377,7 @@ export class TaxiMode {
 
   private updateAmbient(dt: number): void {
     this.street?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw });
+    this.walkers?.update(dt, { x: this.car.x, z: this.car.z, yaw: this.car.yaw, speed: this.car.speed }, this.time);
   }
 
   /**
@@ -1394,7 +1417,7 @@ export class TaxiMode {
         else { const tr = this.deps.traffic!; tr.knock!(c, kvx, kvz); }
         this.car.vx *= 0.8; this.car.vz *= 0.8;
         this.audio.play('crash');
-        this.smoke.sparks((this.car.x + c.x) / 2, (this.car.z + c.z) / 2, 18);
+        this.smoke.sparks((this.car.x + c.x) / 2, (this.car.z + c.z) / 2, 18, this.car.ground);
         if (this.combo > 1) this.callout('CRASH! COMBO LOST', '#ff8a3d');
         this.combo = 0; this.comboTime = 0;
         if (this.carrying && this.destKnown) this.react('crash');
@@ -1477,17 +1500,17 @@ export class TaxiMode {
       if (hit) { this.audio.play('crash'); if (this.carrying && this.destKnown && Math.abs(car.speed) > 6) this.react('crash'); }
       if (ev.dash) {
         this.audio.play('dash'); this.callout('CRAZY DASH!'); this.flash();
-        this.fx.shock(car.x - Math.sin(car.yaw) * 1.6, car.z - Math.cos(car.yaw) * 1.6, 0.6);
+        this.fx.shock(car.x - Math.sin(car.yaw) * 1.6, car.z - Math.cos(car.yaw) * 1.6, 0.6, car.ground);
         if (this.carrying && this.time - this.lastDashCombo > 2) { this.lastDashCombo = this.time; this.bumpCombo('CRAZY DASH'); }
       }
-      if (ev.kick) { this.audio.play('kick'); this.smoke.puff(car.x, car.z, car.yaw, 1); }
+      if (ev.kick) { this.audio.play('kick'); this.smoke.puff(car.x, car.z, car.yaw, 1, car.ground); }
       if (ev.launch) { this.audio.play('launch'); this.callout('AIR!', '#7de0ff'); }
       if (ev.land) {
         this.model.land(ev.land);
         this.audio.play('land');
         this.landShake = Math.min(0.55, 0.15 + ev.land * 0.25);
-        if (ev.land > 0.5) this.fx.shock(car.x, car.z, ev.land);
-        for (let i = 0; i < 3; i++) this.smoke.puff(car.x, car.z, car.yaw, 1);
+        if (ev.land > 0.5) this.fx.shock(car.x, car.z, ev.land, car.ground);
+        for (let i = 0; i < 3; i++) this.smoke.puff(car.x, car.z, car.yaw, 1, car.ground);
         if (ev.air > 0.5) { this.bumpCombo('CRAZY AIR'); this.flashBonus(`AIR ${ev.air.toFixed(1)}s`); }
       }
       if (this.deps.traffic && !this.deps.traffic.cars) for (const p of this.deps.traffic.carPositions()) if (car.push(p.x, p.z, 1.9) && Math.hypot(car.vx, car.vz) > 6) this.audio.play('crash');
@@ -1501,8 +1524,8 @@ export class TaxiMode {
         const amt = !onGround ? 0 : car.drifting ? 0.9 : inp.throttle > 0 && spd < 5 ? 0.3 : inp.brake > 0 && car.speed > 9 ? 0.45 : 0;
         if (!this.smoke.points.parent) { engine.scene.add(this.smoke.points); this.smoke.setViewportHeight(window.innerHeight); }
         if (amt > 0) this.smoke.puff(car.x, car.z, car.yaw, amt, car.y);
-        if (hit) this.smoke.sparks(car.x + Math.sin(car.yaw) * 1.5, car.z + Math.cos(car.yaw) * 1.5);
-        this.skids.track(car.x, car.z, car.y, car.yaw, onGround && (car.drifting || car.kickT > 0 || (inp.brake > 0 && car.speed > 12)));
+        if (hit) this.smoke.sparks(car.x + Math.sin(car.yaw) * 1.5, car.z + Math.cos(car.yaw) * 1.5, 14, car.y);
+        this.skids.track(car.x, car.z, car.ground, car.yaw, onGround && (car.drifting || car.kickT > 0 || (inp.brake > 0 && car.speed > 12)));
         const boosting = inp.boost && car.boostFuel > 0.02;
         engine.post.setSpeedBlur(boosting || car.dashT > 0 ? 0.9 : Math.max(0, (spd - 20) / 45));
       }
@@ -1536,7 +1559,7 @@ export class TaxiMode {
     g.rotation.y = car.yaw;
     let pitchT = 0;
     if (car.airborne) pitchT = Math.max(-0.28, Math.min(0.28, -car.vy * 0.035));
-    else if (car.y > 0.01) {
+    else {
       const fx0 = Math.sin(car.yaw), fz0 = Math.cos(car.yaw);
       const hf = this.world.groundAt(car.x + fx0 * 1.6, car.z + fz0 * 1.6), hb = this.world.groundAt(car.x - fx0 * 1.6, car.z - fz0 * 1.6);
       pitchT = -Math.atan2(hf - hb, 3.2);
@@ -1564,7 +1587,7 @@ export class TaxiMode {
     if (this.carrying && this.destKnown) {
       const d = this.world.places[this.carrying.dest];
       this.destMarker.visible = true;
-      this.destMarker.position.set(d.x, 0, d.z);
+      this.destMarker.position.set(d.x, this.world.groundAt(d.x, d.z), d.z);
       this.destMarker.rotation.y += dt;
     } else this.destMarker.visible = false;
     // waiting passengers wave
@@ -1578,7 +1601,7 @@ export class TaxiMode {
       r.x += (r.tx - r.x) * k; r.z += (r.tz - r.z) * k;
       let dy = r.tyaw - r.yaw; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2;
       r.yaw += dy * k;
-      r.body.position.set(r.x, 0, r.z);
+      r.body.position.set(r.x, this.world.groundAt(r.x, r.z), r.z);
       r.body.rotation.y = r.yaw;
       r.model?.animate(0, 0, dt, false, 0);
       car.push(r.x, r.z, 2);
@@ -1588,10 +1611,17 @@ export class TaxiMode {
     const cam = engine.camera;
     const sp = Math.abs(car.speed);
     const fx = Math.sin(car.yaw), fz = Math.cos(car.yaw);
-    const back = 7.4 + sp * 0.11, up = 3.3 + sp * 0.03 + car.y * 0.6;
+    // ECYR hills: the camera rides the street (smoothed, so a crest doesn't jolt it) and never
+    // dips under the hill behind the cab
+    this.camGround += (car.ground - this.camGround) * Math.min(1, dt * 6);
+    if (Math.abs(car.ground - this.camGround) > 12) this.camGround = car.ground;
+    const air = Math.max(0, car.air);
+    const back = 7.4 + sp * 0.11, up = this.camGround + 3.3 + sp * 0.03 + air * 0.6;
     const want = this.tmpA.set(car.x - fx * back, up, car.z - fz * back);
     this.camPos.lerp(want, Math.min(1, dt * 5));
-    const look = this.tmpB.set(car.x + fx * 4, 1.1 + car.y * 0.8, car.z + fz * 4);
+    const camFloor = this.world.groundAt(this.camPos.x, this.camPos.z) + 1.6;
+    if (this.camPos.y < camFloor) this.camPos.y = camFloor;
+    const look = this.tmpB.set(car.x + fx * 4, this.camGround + 1.1 + air * 0.8, car.z + fz * 4);
     this.camLook.lerp(look, Math.min(1, dt * 7));
     if (this.landShake > 0) this.landShake = Math.max(0, this.landShake - dt * 1.6);
     const shake = (car.bump < 0.25 ? (0.25 - car.bump) * 0.9 : 0) + this.landShake;
@@ -1606,10 +1636,11 @@ export class TaxiMode {
     }
     const fov = cabFov(sp, (inp.boost && car.boostFuel > 0.02) || car.dashT > 0) + (car.dashT > 0 ? 4 : 0);
     if (Math.abs(cam.fov - fov) > 0.05) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 4); cam.updateProjectionMatrix(); }
-    environment.follow(elapsed, this.tmpC.set(car.x, 0, car.z));
+    environment.follow(elapsed, this.tmpC.set(car.x, car.ground, car.z));
     cam.updateMatrixWorld();
     this.fx.update(dt, {
       x: car.x, y: car.y, z: car.z, yaw: car.yaw, speed: car.speed,
+      ground: car.ground, groundAhead: this.world.groundAt(car.x + fx * 10.5, car.z + fz * 10.5),
       thrust: live ? (car.dashT > 0 ? 1 : inp.boost && car.boostFuel > 0.02 ? 0.8 : 0) : 0,
       night: sky.night, tier: engine.quality.name,
     }, cam);

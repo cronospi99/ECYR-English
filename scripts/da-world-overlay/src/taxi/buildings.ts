@@ -257,6 +257,101 @@ function roofClutter(m: Mesher, t: Rect, y: number, r: () => number, kind: Kind,
   }
 }
 
+/* ------------------------------------------------------------------ *
+ * Facade detail (ECYR): what makes a street read as lived in          *
+ * ------------------------------------------------------------------ */
+
+const AWNING = ['#c2392f', '#2f6f4f', '#2b5d8a', '#d9822b', '#6b3f7a', '#3a3a3a', '#e0b13a'].map(rgb);
+const RAIL = rgb('#3a3f45');
+/** Districts whose houses and walk-ups get San Francisco bay windows. */
+const BAY_ZONES = new Set<Zone>(['oldtown', 'centre', 'market', 'campus', 'coast', 'suburbs', 'parkside']);
+
+/** A sloped canopy from the wall out over the pavement: a coloured top and a darker underside. */
+function canopy(m: Mesher, x0: number, x1: number, fz: number, out: 1 | -1, yWall: number, depth: number, drop: number, col: RGB): void {
+  const z1 = fz + out * depth, y1 = yWall - drop;
+  const a: [number, number, number] = [x0, yWall, fz], b: [number, number, number] = [x1, yWall, fz];
+  const c: [number, number, number] = [x1, y1, z1], d: [number, number, number] = [x0, y1, z1];
+  const uv = cellUV('solid');
+  // facing up (winding flips with the side of the street)
+  if (out > 0) m.quad(b, a, d, c, uv, col); else m.quad(a, b, c, d, uv, col);
+  if (out > 0) m.quad(a, b, c, d, uv, shade(col, 0.55)); else m.quad(b, a, d, c, uv, shade(col, 0.55));
+  // the valance along the front edge
+  const vz0 = Math.min(z1, z1 + out * 0.04), vz1 = Math.max(z1, z1 + out * 0.04);
+  m.box(x0, x1, y1 - 0.28, y1, vz0, vz1, shade(col, 0.85));
+}
+
+/**
+ * String course over the ground floor, a cornice and parapet on flat roofs, awnings over the
+ * shops, and (by district) bay windows or balconies up the front, all on the near version only.
+ */
+function facade(m: Mesher, lot: Lot, t: Rect, look: Look, r: () => number, front: '+z' | '-z', wallTop: number, flat: boolean): void {
+  const out: 1 | -1 = front === '+z' ? 1 : -1;
+  const fz = front === '+z' ? t.z1 : t.z0;
+  const w = t.x1 - t.x0;
+  const gTop = GROUND + look.groundH;
+  const band = shade(look.tint, 0.8);
+  if (look.floors > 1 && w > 1.5 && !lot.icon) m.box(t.x0 - 0.07, t.x1 + 0.07, gTop - 0.14, gTop + 0.04, t.z0 - 0.07, t.z1 + 0.07, band, 'solid', true);
+  if (flat && w > 2) {
+    // parapet with a projecting cornice: four edges, the roof stays open
+    const o = 0.18, i = 0.22, y0 = wallTop - 0.3, y1 = wallTop + 0.4;
+    m.box(t.x0 - o, t.x1 + o, y0, y1, t.z0 - o, t.z0 + i, band, 'solid', true);
+    m.box(t.x0 - o, t.x1 + o, y0, y1, t.z1 - i, t.z1 + o, band, 'solid', true);
+    m.box(t.x0 - o, t.x0 + i, y0, y1, t.z0 + i, t.z1 - i, band, 'solid', true);
+    m.box(t.x1 - i, t.x1 + o, y0, y1, t.z0 + i, t.z1 - i, band, 'solid', true);
+  }
+  if (lot.icon) return; // places with a look of their own (icons.ts) keep their fronts clear
+  if (look.ground === 'shop' && w > 1.8) {
+    // one awning per shop bay pair, in one colour per building (sometimes two)
+    const c1 = AWNING[Math.floor(r() * AWNING.length)], c2 = r() < 0.3 ? AWNING[Math.floor(r() * AWNING.length)] : c1;
+    const n = Math.max(1, Math.round(w / 4.4));
+    for (let k = 0; k < n; k++) {
+      const a = t.x0 + (w * k) / n + 0.25, b = t.x0 + (w * (k + 1)) / n - 0.25;
+      canopy(m, a, b, fz, out, gTop - 0.3, 1.25, 0.5, k % 2 ? c2 : c1);
+    }
+  }
+  const upperFloors = look.floors - 1;
+  if (upperFloors < 1 || w < 2.4) return;
+  const resi = look.upper[0] === 'resiA' || look.upper[0] === 'tallA';
+  if ((lot.kind === 'house' || lot.kind === 'block') && BAY_ZONES.has(lot.zone) && resi && r() < 0.8) {
+    // bay windows: boxes that stand out over the pavement from the first floor up
+    const n = Math.min(3, Math.max(1, Math.floor(w / 3.2)));
+    const trim = shade(look.tint, 1.08);
+    const cells = look.upper;
+    for (let k = 0; k < n; k++) {
+      const cx = t.x0 + (w * (k + 0.5)) / n, hw = Math.min(0.95, w / n / 2 - 0.25);
+      const bz0 = out > 0 ? fz : fz - 0.6, bz1 = out > 0 ? fz + 0.6 : fz;
+      const y0 = gTop + 0.2;
+      for (let f = 0; f < upperFloors; f++) {
+        const fy0 = gTop + f * look.floorH, fy1 = fy0 + look.floorH;
+        const a = Math.max(fy0, y0), uv = (): [number, number, number, number] => cellUV(cells[(f + k) % 2]);
+        m.wall(front, cx - hw, cx + hw, bz0, bz1, a, fy1 - 0.05, 1, uv, trim);
+        m.wall('+x', cx - hw, cx + hw, bz0, bz1, a, fy1 - 0.05, 1, uv, trim);
+        m.wall('-x', cx - hw, cx + hw, bz0, bz1, a, fy1 - 0.05, 1, uv, trim);
+      }
+      const top = gTop + upperFloors * look.floorH;
+      m.box(cx - hw - 0.08, cx + hw + 0.08, top - 0.05, top + 0.14, Math.min(bz0, bz1) - (out < 0 ? 0.08 : 0), Math.max(bz0, bz1) + (out > 0 ? 0.08 : 0), band, 'solid', true);
+      m.box(cx - hw, cx + hw, y0 - 0.22, y0, bz0, bz1, band, 'solid', true);
+    }
+    return;
+  }
+  if (lot.kind === 'block') {
+    if (r() < 0.45) return;
+    // balconies: a slab and a railing on every floor, in a column or two up the front
+    const n = Math.min(3, Math.max(1, Math.floor(w / 3.5)));
+    const floors = Math.min(upperFloors, 8);
+    for (let k = 0; k < n; k++) {
+      const cx = t.x0 + (w * (k + 0.5)) / n, hw = Math.min(1.1, w / n / 2 - 0.25);
+      const bz0 = out > 0 ? fz : fz - 0.75, bz1 = out > 0 ? fz + 0.75 : fz;
+      const rz0 = out > 0 ? bz1 - 0.05 : bz0, rz1 = out > 0 ? bz1 : bz0 + 0.05;
+      for (let f = 0; f < floors; f++) {
+        const fy = gTop + f * look.floorH + 0.02;
+        m.box(cx - hw, cx + hw, fy - 0.12, fy, bz0, bz1, band, 'solid', true);
+        m.box(cx - hw, cx + hw, fy, fy + 0.95, rz0, rz1, RAIL, 'solid');
+      }
+    }
+  }
+}
+
 /** Emit a regular lot. `simple` is the far version: plain boxes, no tiers' clutter, no gables. */
 export function emitBuilding(m: Mesher, lot: Lot, simple = false): number {
   const r = mulberry32(lot.seed);
@@ -264,6 +359,7 @@ export function emitBuilding(m: Mesher, lot: Lot, simple = false): number {
   const look = lookFor(lot, r);
   const front: '+z' | '-z' = lot.face === 'up' ? '-z' : '+z';
   let t: Rect = { x0: lot.x0, x1: lot.x1, z0: lot.z0, z1: lot.z1 };
+  const base = t;
   let y = GROUND;
   if (lot.kind === 'tower' && look.tiers > 1) {
     const totals = look.tiers === 3 ? [0.5, 0.3, 0.2] : [0.62, 0.38];
@@ -280,10 +376,11 @@ export function emitBuilding(m: Mesher, lot: Lot, simple = false): number {
       if (left <= 0 && i < look.tiers - 1) break;
     }
     flatRoof(m, t, y, look);
-    if (!simple) roofClutter(m, t, y, r, lot.kind, true);
+    if (!simple) { roofClutter(m, t, y, r, lot.kind, true); facade(m, lot, base, look, r, front, y, false); }
     return y;
   }
   y = walls(m, t, y, look.floors, look, r, front, true, simple);
+  if (!simple) facade(m, lot, t, look, r, front, y, !look.gable && !(lot.kind === 'hall' && lot.big));
   if (look.gable && !simple) {
     const d = t.z1 - t.z0;
     const rise = lot.kind === 'hall' ? 0.9 : d * (lot.kind === 'house' ? 0.5 : 0.35);
