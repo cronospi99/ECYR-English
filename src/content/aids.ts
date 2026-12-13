@@ -1,4 +1,5 @@
 import type { CefrLevel } from './types';
+import { forgetOnFail } from './forgetOnFail';
 
 /**
  * Extra graphic aids for each grammar point, keyed "A1-2-0" (level-unit-point).
@@ -25,7 +26,7 @@ export function loadAids(level: CefrLevel): Promise<Record<string, Aid[]>> {
   const key = level.toLowerCase();
   if (!cache.has(key)) {
     const load = files[`./generated/aids-${key}.json`];
-    cache.set(key, load ? load().then((m) => m.default) : Promise.resolve({}));
+    cache.set(key, forgetOnFail(cache, key, load ? load().then((m) => m.default) : Promise.resolve({})));
   }
   return cache.get(key)!;
 }
@@ -51,7 +52,7 @@ export function loadDrills(level: CefrLevel): Promise<Record<string, DrillExtra>
   const key = level.toLowerCase();
   if (!drillCache.has(key)) {
     const load = drillFiles[`./generated/drills-${key}.json`];
-    drillCache.set(key, load ? load().then((m) => m.default) : Promise.resolve({}));
+    drillCache.set(key, forgetOnFail(drillCache, key, load ? load().then((m) => m.default) : Promise.resolve({})));
   }
   return drillCache.get(key)!;
 }

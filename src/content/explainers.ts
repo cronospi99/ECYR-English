@@ -1,5 +1,6 @@
 import type { CefrLevel } from './types';
 import type { Explainer } from '@/features/learn/unit/Explainer';
+import { forgetOnFail } from './forgetOnFail';
 
 /** Visual explainers per level, keyed "A1-2-0" (level-unit-point). Missing files simply mean none yet. */
 const files = import.meta.glob<{ default: Record<string, Explainer> }>('./generated/explainers-*.json');
@@ -9,7 +10,7 @@ export function loadExplainers(level: CefrLevel): Promise<Record<string, Explain
   const key = level.toLowerCase();
   if (!cache.has(key)) {
     const load = files[`./generated/explainers-${key}.json`];
-    cache.set(key, load ? load().then((m) => m.default) : Promise.resolve({}));
+    cache.set(key, forgetOnFail(cache, key, load ? load().then((m) => m.default) : Promise.resolve({})));
   }
   return cache.get(key)!;
 }

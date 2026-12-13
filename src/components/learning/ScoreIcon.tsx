@@ -17,5 +17,5 @@ const LOOK: Record<ScoreTier, { name: 'trophy' | 'clap' | 'muscle'; cls: string;
 export function ScoreIcon({ tier, size, className }: { tier: ScoreTier | null | false | undefined; size?: number | string; className?: string }) {
   if (!tier) return null;
   const l = LOOK[tier];
-  return <AppIcon name={l.name} size={size} className={cn(l.cls, className)} />;
+  return <AppIcon name={l.name} size={size} className={cn(l.cls, className)} title={l.title} />;
 }

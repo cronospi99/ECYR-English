@@ -19,10 +19,31 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let pulledFor: string | null = null;
 let applying = false;
 
+let retry: ReturnType<typeof setTimeout> | undefined;
+/** A failed first pull (offline start, network blip) is retried; until it succeeds nothing is pushed, so the
+   session's progress would otherwise never reach the cloud. */
+function retryPull(userId: string) {
+  clearTimeout(retry);
+  retry = setTimeout(() => {
+    if (pulledFor !== userId && useAuth.getState().session?.user.id === userId) void pull(userId);
+  }, 15000);
+}
+
 async function pull(userId: string) {
   if (!supabase) return;
-  const { data, error } = await supabase.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
-  if (error) return console.warn('[sync] pull failed:', error.message);
+  let res;
+  try {
+    res = await supabase.from('learner_state').select('state').eq('user_id', userId).maybeSingle();
+  } catch (e) {
+    console.warn('[sync] pull failed:', e);
+    return retryPull(userId);
+  }
+  const { data, error } = res;
+  if (error) {
+    console.warn('[sync] pull failed:', error.message);
+    return retryPull(userId);
+  }
+  if (useAuth.getState().session?.user.id !== userId) return;
   const remote = (data?.state ?? null) as (ProgressData & { plan?: unknown; avatar?: { config?: unknown; updatedAt?: unknown }; gameSessions?: unknown; defenders?: unknown; words?: unknown; study?: unknown }) | null;
   if (remote) {
     applying = true;
@@ -71,6 +92,10 @@ export function startSync() {
   });
   const first = useAuth.getState().session?.user.id;
   if (first) void pull(first);
+  window.addEventListener('online', () => {
+    const id = useAuth.getState().session?.user.id;
+    if (id && pulledFor !== id) void pull(id);
+  });
 
   const schedule = () => {
     const id = useAuth.getState().session?.user.id;
