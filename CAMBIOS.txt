@@ -8,6 +8,22 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — VOCABULARIO: 8 EMOJIS CORREGIDOS
+======================================================================
+
+Sin pasos en Supabase. Solo se cambió el dibujo (emoji) de 8 palabras
+del banco de vocabulario; las palabras, traducciones, ejemplos y audios
+quedaron exactamente igual.
+
+  • A1: grandson 👵👦 y granddaughter 👵👧 (antes parecían "boy" y
+    "girl"), front door 🏠🚪 y back door 🚪🌳 (antes tenían el mismo
+    emoji que "room"), apartment 🏢🔑, quarter past ◔ y quarter to ◕.
+  • A2: wild 🦁 (ya no se confunde con "wolf").
+  • B1: competition 🥇 (ya no se confunde con "finishing line").
+  • Cuando una palabra usa dos emojis, la tarjeta los dibuja un poco más
+    pequeños para que quepan completos.
+
+======================================================================
 DICIEMBRE 2026 — ESTUDIANTES: PRONUNCIACIÓN, ESCUCHA Y TEST DE UBICACIÓN
 ======================================================================
 

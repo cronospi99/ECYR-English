@@ -3457,7 +3457,7 @@
           "w": "grandson",
           "es": "nieto",
           "pos": "n",
-          "emoji": "👦",
+          "emoji": "👵👦",
           "ex": "Andrés is Mrs Gómez's grandson.",
           "exEs": "Andrés es el nieto de la señora Gómez.",
           "level": "A1"
@@ -3467,7 +3467,7 @@
           "w": "granddaughter",
           "es": "nieta",
           "pos": "n",
-          "emoji": "👧",
+          "emoji": "👵👧",
           "ex": "Her granddaughter is three years old.",
           "exEs": "Su nieta tiene tres años.",
           "level": "A1"
@@ -3663,7 +3663,7 @@
           "w": "front door",
           "es": "puerta principal",
           "pos": "n",
-          "emoji": "🚪",
+          "emoji": "🏠🚪",
           "ex": "The front door is blue.",
           "exEs": "La puerta principal es azul.",
           "level": "A1"
@@ -3673,7 +3673,7 @@
           "w": "back door",
           "es": "puerta de atrás",
           "pos": "n",
-          "emoji": "🚪",
+          "emoji": "🚪🌳",
           "ex": "The back door opens to the garden.",
           "exEs": "La puerta de atrás da al jardín.",
           "level": "A1"
@@ -3693,7 +3693,7 @@
           "w": "apartment",
           "es": "apartamento",
           "pos": "n",
-          "emoji": "🏬",
+          "emoji": "🏢🔑",
           "ex": "We live in an apartment in Ibagué.",
           "exEs": "Vivimos en un apartamento en Ibagué.",
           "level": "A1"
@@ -3769,7 +3769,7 @@
           "w": "quarter past",
           "es": "y cuarto",
           "pos": "phr",
-          "emoji": "🕒",
+          "emoji": "◔",
           "ex": "It's quarter past three.",
           "exEs": "Son las tres y cuarto.",
           "level": "A1"
@@ -3779,7 +3779,7 @@
           "w": "quarter to",
           "es": "un cuarto para",
           "pos": "phr",
-          "emoji": "🕘",
+          "emoji": "◕",
           "ex": "The bus leaves at quarter to nine.",
           "exEs": "El bus sale a un cuarto para las nueve.",
           "level": "A1"
