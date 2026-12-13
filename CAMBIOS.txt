@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — INSTALAR COMO APP (IPHONE Y ANDROID)
+======================================================================
+
+Sin pasos en Supabase. No se tocó el modo sin conexión (service worker).
+
+  • Al abrir ECYR desde la pantalla de inicio del iPhone o iPad ya no hay
+    destello blanco: arranca con los mismos paneles azules de la cortina
+    de entrada (44 pantallas de arranque, una por modelo y orientación,
+    en public/icon-splash; se regeneran con scripts/make-ios-splash.py).
+  • El ícono en la pantalla de inicio se llama "ECYR" (antes se cortaba
+    "ECYR English").
+  • Inicio muestra, desde la segunda visita, una tarjeta para instalar la
+    app: en iPhone/iPad explica los dos toques (Compartir → Agregar a
+    inicio); en Android/Chrome tiene un botón "Instalar". Si se cierra,
+    no vuelve en 3 semanas, y nunca aparece dentro de la app instalada.
+    Si la página se abrió desde Instagram, Facebook o TikTok, pide
+    abrirla en Safari.
+  • Manifiesto: id, scope, color de arranque igual a la cortina y accesos
+    directos (My plan, Practice, Games) al mantener presionado el ícono
+    en Android.
+
+
+
+======================================================================
 DICIEMBRE 2026 — GRAMMAR IN MOTION: LA GRAMÁTICA EN ANIMACIONES CON VOZ
 ======================================================================
 
