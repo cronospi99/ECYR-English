@@ -5,6 +5,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { bankLessonsForUnit, bankLevels, loadBankLessons, resolveBankLevel, type Cefr } from '@/content/vocabBank';
 import { useProgress } from '@/store/progress';
 import { bankPath, BANK_PASS, lessonPath } from './util';
+import { AppIcon } from '@/components/icons';
 
 /** "Vocabulary Bank · Study with this unit": the bank lessons linked to a unit. Renders nothing if there are none. */
 export function UnitBankCard({ level, unit }: { level: Cefr; unit: number }) {
@@ -59,7 +60,7 @@ function BankLevelCard({ level }: { level: Cefr }) {
   const done = data?.filter((l) => (bank[l.id]?.score ?? 0) >= BANK_PASS).length ?? 0;
   return (
     <Link to={bankPath(level)} className="bg-card shadow-card hover:bg-fill-2/60 flex items-center gap-3 rounded-[14px] p-4">
-      <span className="text-[28px]" aria-hidden>🏦</span>
+      <AppIcon name="bank" size={28} className="text-ink-green" />
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-bold">{level} Vocabulary Bank</span>
         <span className="text-label-2 block text-[13px]">{data ? `${done}/${data.length} lessons` : ' '}</span>

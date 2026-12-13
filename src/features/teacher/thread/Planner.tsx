@@ -13,6 +13,7 @@ import { maxAnchors } from '@/lib/thread/plan';
 import type { Anchor, Bridge } from '@/lib/thread/types';
 import { AnchorPicker } from './AnchorPicker';
 import { Pill } from './ui';
+import { UiIcon } from '@/components/icons';
 
 export interface PlannerState {
   level: CefrLevel;
@@ -102,7 +103,7 @@ export function Planner({
               const n = s.mix[a.id] || 0;
               return (
                 <div key={a.id} className="flex flex-col gap-1 rounded-[12px] px-2 py-1.5" style={n ? { background: tint(color, 14), boxShadow: `inset 0 0 0 1.5px ${color}` } : { background: 'var(--fill-2)' }}>
-                  <span className="min-w-0 text-[12.5px] leading-tight font-semibold"><span aria-hidden>{a.emoji}</span> {a.label} <span className="text-label-2 text-[11px] font-normal">{a.ages}</span></span>
+                  <span className="min-w-0 text-[12.5px] leading-tight font-semibold"><UiIcon e={a.emoji} size={14} className="inline-block align-[-2px]" /> {a.label} <span className="text-label-2 text-[11px] font-normal">{a.ages}</span></span>
                   <span className="flex items-center justify-center">
                     <button type="button" aria-label={`Menos ${a.label}`} disabled={!n} onClick={() => setMix(a.id, n - 1)} className="bg-card inline-flex h-7 w-7 items-center justify-center rounded-full disabled:opacity-40"><Minus size={13} /></button>
                     <input value={n} inputMode="numeric" aria-label={`Número de ${a.label}`} onChange={(e) => setMix(a.id, Number(e.target.value.replace(/\D/g, '')) || 0)} className="w-9 bg-transparent text-center text-[14px] font-bold tabular-nums outline-none" />
@@ -123,7 +124,8 @@ export function Planner({
             <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Estilo del recurso central">
               {[{ id: '', label: 'Automático', emoji: '✨' }, ...STYLES].map((st) => (
                 <button key={st.id} type="button" role="radio" aria-checked={s.style === st.id} onClick={() => set({ style: st.id })} className={cn('h-8 rounded-full px-3 text-[13px] font-medium', s.style === st.id ? 'text-white' : 'bg-fill-2 hover:bg-fill')} style={s.style === st.id ? { background: ink(color, 80) } : undefined}>
-                  <span aria-hidden>{st.emoji}</span> {st.label}
+                  <UiIcon e={st.emoji} size={14} className="inline-block align-[-2px]" /> {st.label}
+
                 </button>
               ))}
             </div>

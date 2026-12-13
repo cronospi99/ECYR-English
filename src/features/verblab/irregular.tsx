@@ -3,11 +3,13 @@ import { ChevronDown, Shuffle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { SpeakButton } from '@/components/learning/SpeakButton';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 import { speak } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
 import { CODE_INFO, CODED, CONFUSING, GROUPS, MINIMAL_PAIRS, SOUND_LAB, TRAPS, type Code, type IrregularGroup } from './irregularPatterns';
+import { AppIcon } from '@/components/icons';
 
 const COLUMN3: [string, string, string][] = [
   ['Present perfect', 'have / has + participio', 'I have seen that film.'],
@@ -102,7 +104,7 @@ export function IrregularPatterns({ compact = false }: { compact?: boolean }) {
             <ul className="mt-4 space-y-1.5 text-[14.5px]">
               {TRAPS.map((t) => (
                 <li key={t} className="flex gap-2">
-                  <span>⚠️</span> {t}
+                  <AppIcon name="warning" className="text-ink-orange mt-[0.2em]" /> <span>{t}</span>
                 </li>
               ))}
             </ul>
@@ -130,7 +132,7 @@ export function IrregularPatterns({ compact = false }: { compact?: boolean }) {
                   <span className="text-label-2 w-full text-[12.5px] font-semibold sm:w-48">{focus}</span>
                   {pairs.map((p) => (
                     <button key={p} type="button" onClick={() => speak(p.replace('–', ','), { rate: 0.8 })} className="bg-card shadow-card rounded-full px-3 py-1 text-[14px] font-semibold">
-                      🔊 {p}
+                      <AppIcon name="speaker" className="text-ink-blue" /> {p}
                     </button>
                   ))}
                 </div>
@@ -168,7 +170,7 @@ function GroupCard({ g, open, onToggle }: { g: IrregularGroup; open: boolean; on
         <div className="space-y-4 px-4 pb-5">
           <p className="text-[15px]">{g.summary}</p>
           <div className="rounded-[14px] p-3 text-[14.5px]" style={{ background: tint(g.color, 10) }}>
-            <b>★ Tip:</b> {g.trick}
+            <b><AppIcon name="star" className="text-ink-yellow" /> Tip:</b> {g.trick}
           </div>
           {g.families.map((f) => (
             <div key={f.title}>
@@ -189,7 +191,7 @@ function GroupCard({ g, open, onToggle }: { g: IrregularGroup; open: boolean; on
           ))}
           {g.watch && (
             <div className="bg-fill-2 rounded-[14px] p-3 text-[14.5px]">
-              <b>⚠ {g.watch.title}:</b> {g.watch.body}
+              <b><AppIcon name="warning" className="text-ink-orange" /> {g.watch.title}:</b> {g.watch.body}
             </div>
           )}
           <ul className="text-label-2 space-y-1 text-[14px] italic">
@@ -258,7 +260,7 @@ export function CodeSorter() {
       {finished ? (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="text-[18px] font-bold">
-            {right}/10 {right === 10 ? '🏆' : right >= 7 ? '👏' : '💪'}
+            {right}/10 <ScoreIcon tier={right === 10 ? 'top' : right >= 7 ? 'good' : 'try'} />
           </span>
           <Button variant="gray" onClick={restart}>
             <Shuffle size={16} /> Another round

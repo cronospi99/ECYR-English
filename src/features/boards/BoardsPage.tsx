@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Archive, ArrowRight, Database, EyeOff, Lock, Plus, RotateCcw, Trash2, Users, WifiOff, X } from 'lucide-react';
+import { AppIcon, UiIcon } from '@/components/icons';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';
@@ -26,7 +27,7 @@ import { AccessPicker, PrivateBadge } from './AccessPicker';
 const COLUMN_PRESETS: string[][] = [
   ['Ideas', 'Questions', 'Vocabulary'],
   ['Before', 'During', 'Later'],
-  ['👍 Me gusta', '👎 No me gusta', '❓ Question'],
+  ['Me gusta', 'No me gusta', 'Question'],
   ['Who', 'Where', 'When', 'What'],
 ];
 
@@ -51,7 +52,7 @@ export default function BoardsPage() {
   if (!session)
     return (
       <Page title="Live board">
-        <EmptyState icon={<span className="text-[48px]">🗒️</span>} title="Sign in" body="Sign in to see your class boards." action={<ButtonLink to="/profile">Sign in</ButtonLink>} />
+        <EmptyState icon={<AppIcon name="note" size={52} variant="toon" className="text-[#ffd84d]" />} title="Sign in" body="Sign in to see your class boards." action={<ButtonLink to="/profile">Sign in</ButtonLink>} />
       </Page>
     );
   return profile!.role === 'teacher' ? <TeacherBoards /> : <StudentBoards teacherId={profile!.teacher_id} />;
@@ -190,14 +191,14 @@ function BoardTile({ b, teacher, onClose, onReopen, onDelete }: { b: BoardSummar
       <Card className={cn('flex h-full flex-col overflow-hidden', isClosed && 'opacity-70')}>
         <Link to={`/board/${b.id}`} className="group flex flex-1 items-start gap-3 p-4">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] text-[28px] transition-transform group-hover:scale-105 group-hover:rotate-[-4deg]" style={{ background: `color-mix(in srgb, ${L.color} 20%, transparent)` }}>
-            {L.emoji}
+            <UiIcon e={L.emoji} />
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="text-headline line-clamp-2">{b.title}</h3>
             {b.prompt && <p className="text-label-2 mt-0.5 line-clamp-1 text-[14px]">{b.prompt}</p>}
             <div className="text-label-2 mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium">
               <span>{L.label}</span>
-              <span className="tabular-nums">🗒 {b.cards}</span>
+              <span className="inline-flex items-center gap-1 tabular-nums"><AppIcon name="note" />{b.cards}</span>
               <PrivateBadge count={b.member_count} />
               {!b.show_names && (
                 <span className="inline-flex items-center gap-1">
@@ -320,7 +321,7 @@ function CreateBoard({ onCancel }: { onCancel: () => void }) {
                 >
                   <LayoutArt layout={k} className="h-16 w-full max-w-[150px] sm:h-24" />
                   <span className="text-[15px] font-bold sm:text-[17px]">
-                    {L.emoji} {L.label}
+                    <UiIcon e={L.emoji} /> {L.label}
                   </span>
                   <span className="text-label-2 hidden text-[13px] leading-tight sm:block">{L.hint}</span>
                 </button>
@@ -350,7 +351,7 @@ function CreateBoard({ onCancel }: { onCancel: () => void }) {
             <Users size={20} className="text-label-2 shrink-0" />
             <div className="min-w-0 flex-1">
               <div className="text-[16px] font-semibold">Show names</div>
-              <div className="text-label-2 text-[13px]">You can change it live 👁</div>
+              <div className="text-label-2 text-[13px]">You can change it live</div>
             </div>
             <Toggle checked={showNames} onChange={setShowNames} label="Show names" />
           </div>
@@ -411,7 +412,7 @@ function StudentBoards({ teacherId }: { teacherId: string | null }) {
   if (!teacherId)
     return (
       <Page title="Live board">
-        <EmptyState icon={<span className="text-[52px]">🧑‍🏫</span>} title="Join a class first" body="With your teacher’s code you’ll see their boards here." action={<ButtonLink to="/profile">Unirme a una clase</ButtonLink>} />
+        <EmptyState icon={<AppIcon name="teacher" size={56} />} title="Join a class first" body="With your teacher’s code you’ll see their boards here." action={<ButtonLink to="/profile">Unirme a una clase</ButtonLink>} />
       </Page>
     );
   return <StudentList />;
@@ -430,8 +431,8 @@ function StudentList() {
         !error && (
           <EmptyState
             icon={
-              <motion.span className="inline-block text-[56px]" animate={{ rotate: [-5, 5, -5] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
-                🗒️
+              <motion.span className="inline-block" animate={{ rotate: [-5, 5, -5] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
+                <AppIcon name="note" size={60} variant="toon" className="text-[#ffd84d]" />
               </motion.span>
             }
             title="Your teacher has no open boards"
@@ -463,13 +464,13 @@ function JoinCard({ b, i }: { b: BoardSummary; i: number }) {
       >
         <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[-2deg] rounded-[2px] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.1)]" />
         <div className="flex items-center gap-2 text-[13px] font-bold text-black/55">
-          <span className="text-[20px]">{L.emoji}</span> {L.label}
+          <span className="text-[20px]"><UiIcon e={L.emoji} /></span> {L.label}
           {b.locked && <Lock size={14} />}
           {b.member_count !== null && b.member_count !== undefined && (
-            <span className="rounded-full bg-black/[0.08] px-2 py-0.5 text-[12px] whitespace-nowrap">{b.member_count === 1 ? '👤 Solo para ti' : '🔒 Privado'}</span>
+            <span className="rounded-full bg-black/[0.08] px-2 py-0.5 text-[12px] whitespace-nowrap">{b.member_count === 1 ? <><AppIcon name="user" className="mr-1" />Solo para ti</> : <><AppIcon name="lock" className="mr-1" />Privado</>}</span>
           )}
           <span className="flex-1" />
-          <span className="tabular-nums">🗒 {b.cards}</span>
+          <span className="inline-flex items-center gap-1 tabular-nums"><AppIcon name="note" />{b.cards}</span>
         </div>
         <h3 className="font-rounded text-[24px] leading-tight font-bold">{b.title}</h3>
         {b.prompt && <p className="line-clamp-2 text-[15px] text-black/65">{b.prompt}</p>}

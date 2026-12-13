@@ -19,6 +19,7 @@ import { AudioScrubber, usePlayer, usePlayerState } from '@/components/learning/
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 const KIND_ES: Record<string, string> = {
   dialogue: 'Dialogue',
@@ -100,7 +101,7 @@ export function TrackCard({ t, i, done, onOpen }: { t: LibTrack; i: number; done
         <span className="text-label-2 mt-0.5 block text-[12.5px]">
           {t.topic} · {t.speakers.length === 1 ? '1 voz' : `${t.speakers.length} voces`} · ~{Math.max(1, Math.round(words(t) / 140))} min
         </span>
-        {t.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold">🎯 {t.focus}</span>}
+        {t.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold"><AppIcon name="target" /> {t.focus}</span>}
       </span>
     </motion.button>
   );
@@ -157,7 +158,7 @@ export function TrackPlayer({ t, onBack, backLabel }: { t: LibTrack; onBack: () 
       <Card className="overflow-hidden">
         <div className="p-5 text-white sm:p-6" style={{ background: 'linear-gradient(135deg, var(--skill-listening), color-mix(in srgb, var(--skill-listening) 50%, #5b2bd9))' }}>
           <div className="flex items-center gap-2 text-[13px] font-semibold opacity-90">
-            <span className="rounded-full bg-white/20 px-2 py-0.5">{t.level}</span> {KIND_ES[t.kind] ?? t.kind} · {t.topic}{t.focus ? ` · 🎯 ${t.focus}` : ''}
+            <span className="rounded-full bg-white/20 px-2 py-0.5">{t.level}</span> {KIND_ES[t.kind] ?? t.kind} · {t.topic}{t.focus ? <> · <AppIcon name="target" /> {t.focus}</> : ''}
           </div>
           <h2 className="mt-2 text-[26px] leading-tight font-extrabold">
             {t.emoji} {t.title}

@@ -7,6 +7,7 @@ import { Character } from './Character';
 import { ALL_CLAUSES, ES, rankOf, type Clause, type Level } from './describe';
 import { mulberry32, randomTraits, type Traits } from './traits';
 import { Glossary } from './Glossary';
+import { AppIcon } from '@/components/icons';
 
 interface Chip { id: string; slot: string; words: string[]; kind: 'has' | 'is' | 'wearing'; text: string; test: (t: Traits) => boolean; group: string }
 
@@ -135,7 +136,7 @@ export default function GuessWho({ level, onExit }: { level: Level; onExit: () =
 
       {won ? (
         <div className="rounded-2xl bg-emerald-50 p-4 text-[#10204a]" data-testid="gw-won">
-          <div className="text-[20px] font-black">{t('You got it!', '¡Lo lograste!')} 🎉 {t(`${asked.length} questions · ${score} points`, `${asked.length} preguntas · ${score} puntos`)}</div>
+          <div className="text-[20px] font-black">{t('You got it!', '¡Lo lograste!')} <AppIcon name="party" className="text-[#e0a800]" /> {t(`${asked.length} questions · ${score} points`, `${asked.length} preguntas · ${score} puntos`)}</div>
           <div className="mt-2 flex gap-2">
             <button type="button" onClick={restart} className="h-11 rounded-2xl bg-[#ffd23f] px-5 text-[15px] font-black"><RotateCcw size={16} className="mr-1 inline" />{t('Play again', 'Jugar otra vez')}</button>
             <button type="button" onClick={onExit} className="h-11 rounded-2xl bg-black/8 px-5 text-[15px] font-black">{t('Menu', 'Menú')}</button>

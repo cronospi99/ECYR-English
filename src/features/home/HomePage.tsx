@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Award, BookOpen, Check, ChevronRight, ClipboardList, Flame, Gamepad2, Headphones, Mic, PenLine, Play, School, Sigma, Trophy, Zap } from 'lucide-react';
+
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/Progress';
@@ -18,6 +19,7 @@ import { dayKey, greeting } from '@/lib/date';
 import { readIelts } from '@/lib/ielts';
 import { WeekPlanCard } from '@/features/plan/WeekPlanCard';
 import { TasksWidget } from '@/features/tasks/TasksWidget';
+import { AppIcon } from '@/components/icons';
 import { HomeSearch } from './HomeSearch';
 import { AssignButton } from '@/features/tasks/AssignButton';
 
@@ -38,10 +40,16 @@ export default function HomePage() {
 
   return (
     <Page
-      eyebrow={`${greeting()}${name ? `, ${name}` : ''} 👋`}
+      eyebrow={
+        <span className="inline-flex items-center gap-1.5">
+          {`${greeting()}${name ? `, ${name}` : ''}`}
+          <AppIcon name="hand" className="text-ink-orange" />
+        </span>
+      }
       title={
         <>
-          <span className="brand-text">Go For It!</span> 🏔️
+          <span className="brand-text">Go For It!</span>{' '}
+          <AppIcon name="mountain" className="text-ink-blue" size="0.95em" />
         </>
       }
       subtitle="Your climb from A1 to C2, step by step."

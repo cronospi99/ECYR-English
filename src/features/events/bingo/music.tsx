@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BTheme } from '@/lib/eventBingo/types';
 import { duckSoundtrack, isPlaying, isSoundtrackMuted, setSoundtrackMuted, startSoundtrack, stopSoundtrack } from '../soundtracks';
+import { AppIcon } from '@/components/icons';
 
 /** Starts the pack's soundtrack (the API waits for the first gesture by itself) and stops it on unmount. */
 /** The medical theme has no soundtrack of its own yet: it borrows the light one. */
@@ -34,5 +35,5 @@ export function useDuck(on: boolean) {
 }
 
 export function MusicButton({ playing, toggle, hotkey, label }: { playing: boolean; toggle: () => void; hotkey?: string; label: string }) {
-  return <button type="button" className={hotkey ? 'ico' : 'bg-btn alt'} aria-pressed={playing} data-testid="music-btn" onClick={toggle}>{playing ? '🎵' : '🔇'} {label}: {playing ? 'on' : 'off'}{hotkey ? <span> {hotkey}</span> : null}</button>;
+  return <button type="button" className={hotkey ? 'ico' : 'bg-btn alt'} aria-pressed={playing} data-testid="music-btn" onClick={toggle}><AppIcon name={playing ? 'music' : 'mute'} /> {label}: {playing ? 'on' : 'off'}{hotkey ? <span> {hotkey}</span> : null}</button>;
 }

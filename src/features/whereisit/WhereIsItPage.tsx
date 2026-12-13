@@ -12,6 +12,7 @@ import {
   type ItemDef, type Layer, type Mode, type ObjectDef, type RoundState, type SceneDef,
 } from './engine';
 import { ObjIcon, SceneView, useWidth, type DrawObject, type HeldDraw } from './Scene';
+import { AppIcon } from '@/components/icons';
 
 interface PlacedObj { x: number; y: number; layer: Layer }
 interface Feedback { ok: boolean; msg: string; tip?: string }
@@ -88,12 +89,12 @@ export default function WhereIsItPage() {
           </section>
           <section className="grid gap-3 sm:grid-cols-2">
             {([
-              ['follow', '🖐️', 'Follow the instructions', 'Sigue las instrucciones', 'Read or listen, then drag the object to the right place.', 'Lee o escucha y arrastra el objeto al lugar correcto.'],
-              ['describe', '👀', 'Describe it', 'Descríbelo', 'Look at the pulsing object and choose the right sentence.', 'Mira el objeto que parpadea y elige la frase correcta.'],
+              ['follow', 'hand', 'Follow the instructions', 'Sigue las instrucciones', 'Read or listen, then drag the object to the right place.', 'Lee o escucha y arrastra el objeto al lugar correcto.'],
+              ['describe', 'eye', 'Describe it', 'Descríbelo', 'Look at the pulsing object and choose the right sentence.', 'Mira el objeto que parpadea y elige la frase correcta.'],
             ] as const).map(([m, ico, en, es, den, des]) => (
               <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m}
                 className={cn('rounded-card p-4 text-left shadow-card transition-all', mode === m ? 'bg-[#10204a] text-white ring-4 ring-[#ffd23f]' : 'bg-white text-[#10204a]')}>
-                <span className="text-[34px]">{ico}</span>
+                <span className="text-[34px]"><AppIcon name={ico} size={34} className={mode === m ? 'text-[#ffd23f]' : 'text-[#2f7df0]'} /></span>
                 <span className="block text-[18px] font-black">{t(en, es)}</span>
                 <span className="block text-[14px] opacity-80">{t(den, des)}</span>
               </button>
@@ -118,7 +119,7 @@ export default function WhereIsItPage() {
             </div>
           </section>
           <button type="button" data-testid="wii-start" onClick={() => start()} className="btn btn-y h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">{t(`Play round ${roomNo(room)} · ${roomName(room)}`, `Jugar ronda ${roomNo(room)} · ${roomName(room)}`)}</button>
-          <Link to="/games/where-is-it/live" data-testid="wii-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card">📱 Jugar por equipos (QR)</Link>
+          <Link to="/games/where-is-it/live" data-testid="wii-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
         </div>
       )}
       {phase === 'play' && round && (
@@ -129,10 +130,10 @@ export default function WhereIsItPage() {
       )}
       {phase === 'end' && round && (
         <div className="mx-auto max-w-[520px] rounded-card bg-white p-8 text-center shadow-card" data-testid="wii-end">
-          <div className="text-[56px]">{round.correct >= 8 ? '🏆' : round.correct >= 5 ? '👏' : '💪'}</div>
+          <div className="text-[56px] text-[#e0a800]"><AppIcon name={round.correct >= 8 ? 'trophy' : round.correct >= 5 ? 'thumbsUp' : 'bolt'} size={56} /></div>
           <p className="text-[15px] font-black text-[#10204a]/70">{t('Round', 'Ronda')} {roomNo(room)} · {roomName(room)}</p>
           <h2 className="text-title-2">{round.correct} / {round.items.length}</h2>
-          <p className="mt-1 text-[18px] font-black text-[#2f7df0]">{round.score} {t('points', 'puntos')} · 🔥 {t('best streak', 'mejor racha')} {round.best}</p>
+          <p className="mt-1 text-[18px] font-black text-[#2f7df0]">{round.score} {t('points', 'puntos')} · <AppIcon name="flame" className="text-[#ff7a1a]" /> {t('best streak', 'mejor racha')} {round.best}</p>
           {round.correct < 7 && <p className="mt-2 text-[14px] font-semibold text-[#10204a]/70">{t('Get 7 or more to pass this room.', 'Con 7 o más pasas esta habitación.')}</p>}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {round.correct >= 7 && <button type="button" data-testid="wii-next-round" onClick={() => start(after)} className="h-12 rounded-2xl bg-[#2fd27a] px-6 font-black text-[#062a15]">{t(`Next: round ${roomNo(after)} · ${roomName(after)}`, `Siguiente: ronda ${roomNo(after)} · ${roomName(after)}`)}</button>}
@@ -158,8 +159,8 @@ function Play({ round, mode, title, settled, onSettle, onResult, onNext }: { rou
         <span data-testid="wii-round" className="hidden whitespace-nowrap sm:inline">{title}</span>
         <span data-testid="wii-progress">{round.index + 1} / {round.items.length}</span>
         <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-black/10"><div className="h-full bg-[#2fd27a] transition-all" style={{ width: `${(round.index / round.items.length) * 100}%` }} /></div>
-        <span data-testid="wii-score">⭐ {round.score}</span>
-        <span data-testid="wii-streak">🔥 {round.streak}</span>
+        <span data-testid="wii-score"><AppIcon name="star" className="text-[#e0a800]" /> {round.score}</span>
+        <span data-testid="wii-streak"><AppIcon name="flame" className="text-[#ff7a1a]" /> {round.streak}</span>
       </div>
       {mode === 'follow'
         ? <Follow item={item} scene={scene} settled={settled} onSettle={onSettle} done={!!feedback} onFeedback={(f) => { setFeedback(f); onResult(f.ok); }} />
@@ -167,8 +168,8 @@ function Play({ round, mode, title, settled, onSettle, onResult, onNext }: { rou
       {feedback && (
         <div data-testid="wii-feedback" className={cn('mt-3 flex flex-wrap items-center gap-3 rounded-2xl p-4', feedback.ok ? 'bg-[#d8f8e4] text-[#0a5a2c]' : 'bg-[#ffe3e3] text-[#7a1b1b]')}>
           <div className="min-w-0 flex-1">
-            <p className="text-[17px] font-black">{feedback.ok ? '✅ ' : '❌ '}{feedback.msg}</p>
-            {feedback.tip && <p className="mt-1 text-[14px] font-semibold">💡 {feedback.tip}</p>}
+            <p className="text-[17px] font-black"><AppIcon name={feedback.ok ? 'check' : 'cross'} /> {feedback.msg}</p>
+            {feedback.tip && <p className="mt-1 text-[14px] font-semibold"><AppIcon name="bulb" /> {feedback.tip}</p>}
           </div>
           <button type="button" data-testid="wii-next" onClick={onNext} className="inline-flex h-12 items-center gap-1 rounded-2xl bg-[#10204a] px-5 font-black text-white">{last ? t('Finish', 'Terminar') : t('Next', 'Siguiente')}<ChevronRight size={20} /></button>
         </div>

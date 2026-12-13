@@ -22,6 +22,7 @@ import { SCENES, type SceneId } from './Scenes';
 import { acquire, canRender3D, release, requestSprite, warmup } from './gfx/engine';
 import { bakeScene } from './gfx/scenes3d';
 import { crowdSpriteRes } from './gfx/hooks';
+import { AppIcon } from '@/components/icons';
 
 type Mode = 'who' | 'describe' | 'guess' | 'challenge';
 const ROUNDS = 5;
@@ -98,14 +99,14 @@ export default function FindThemPage() {
         <div className="mx-auto max-w-[760px] space-y-6" data-testid="ft-menu">
           <section className={cn('grid gap-3', unit9 ? 'sm:grid-cols-4' : 'sm:grid-cols-3')}>
             {([
-              ['who', '🔎', 'Who is it?', '¿Quién es?', 'Listen to a description and tap the person in the crowd.', 'Escucha la descripción y toca a la persona entre la multitud.'],
-              ['describe', '🗣️', 'Describe to find', 'Describe para encontrar', 'Pairs: one student describes, the other finds.', 'Por parejas: uno describe y el otro busca.'],
-              ['guess', '❓', 'Guess who', 'Adivina quién', 'Ask yes/no questions to find the hidden person.', 'Haz preguntas de sí o no para hallar a la persona escondida.'],
-              ...(unit9 ? [['challenge', '⚡', 'Challenge', 'Desafío', 'Bigger crowds (20–30 people): find them fast.', 'Multitudes grandes (20–30 personas): encuéntralos rápido.'] as const] : []),
+              ['who', 'search', 'Who is it?', '¿Quién es?', 'Listen to a description and tap the person in the crowd.', 'Escucha la descripción y toca a la persona entre la multitud.'],
+              ['describe', 'chat', 'Describe to find', 'Describe para encontrar', 'Pairs: one student describes, the other finds.', 'Por parejas: uno describe y el otro busca.'],
+              ['guess', 'question', 'Guess who', 'Adivina quién', 'Ask yes/no questions to find the hidden person.', 'Haz preguntas de sí o no para hallar a la persona escondida.'],
+              ...(unit9 ? [['challenge', 'bolt', 'Challenge', 'Desafío', 'Bigger crowds (20–30 people): find them fast.', 'Multitudes grandes (20–30 personas): encuéntralos rápido.'] as const] : []),
             ] as const).map(([m, ico, en, es, den, des]) => (
               <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m}
                 className={cn('rounded-card p-4 text-left shadow-card transition-all', mode === m ? 'bg-[#10204a] text-white ring-4 ring-[#ffd23f]' : 'bg-white text-[#10204a]')}>
-                <span className="text-[32px]">{ico}</span>
+                <span className="text-[32px]"><AppIcon name={ico} size={32} className={mode === m ? 'text-[#ffd23f]' : 'text-[#2f7df0]'} /></span>
                 <span className="block text-[17px] font-black">{t(en, es)}</span>
                 <span className="block text-[13px] opacity-80">{t(den, des)}</span>
               </button>
@@ -152,7 +153,7 @@ export default function FindThemPage() {
                   {(['random', ...SCENES.map((s) => s.id)] as const).map((s) => (
                     <button key={s} type="button" onClick={() => setSceneSel(s)} aria-pressed={sceneSel === s}
                       className={cn('h-11 rounded-2xl px-4 text-[15px] font-black', sceneSel === s ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>
-                      {s === 'random' ? t('Surprise me', 'Sorpréndeme') : `${SCENES.find((x) => x.id === s)?.emoji} ${SCENES.find((x) => x.id === s)?.label}`}
+                      {s === 'random' ? t('Surprise me', 'Sorpréndeme') : (() => { const sc = SCENES.find((x) => x.id === s); return sc ? <><AppIcon name={sc.icon} className="mr-1.5" />{sc.label}</> : s; })()}
                     </button>
                   ))}
                 </div>
@@ -163,7 +164,7 @@ export default function FindThemPage() {
             className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
             {t('Play', 'Jugar')}
           </button>
-          <Link to={unit9 ? '/games/find-them/live?unit=a1-9' : '/games/find-them/live'} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card">📱 Jugar por equipos (QR)</Link>
+          <Link to={unit9 ? '/games/find-them/live?unit=a1-9' : '/games/find-them/live'} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
         </div>
       )}
 
@@ -189,7 +190,7 @@ export default function FindThemPage() {
 
       {phase === 'end' && (
         <div className="mx-auto max-w-[560px] space-y-4 rounded-card bg-white p-6 text-center shadow-card" data-testid="ft-end">
-          <div className="text-[44px]">🏆</div>
+          <div className="text-[44px] text-[#e0a800]"><AppIcon name="trophy" size={44} /></div>
           <h2 className="text-[26px] font-black text-[#10204a]">{t('Round over!', '¡Fin de la partida!')}</h2>
           <p className="text-[18px] font-bold" data-testid="ft-final-score">{stats.score} {t('points', 'puntos')} · {stats.found}/{rounds} {t('found', 'encontrados')} · {t('best streak', 'mejor racha')} {stats.best}</p>
           <p className="text-[14px] opacity-70">{t('Average time', 'Tiempo medio')}: {fmt(stats.time / rounds)}{unit9 && !challenge ? ` · ${t('Warm-up points', 'Puntos de calentamiento')}: ${warm}` : ''}</p>
@@ -325,7 +326,7 @@ function RoundView({ mode, round, index, stats, rounds, warmups, onWarm, onDone,
   if (mode === 'describe' && stage === 'cover') {
     return (
       <div className="mx-auto max-w-[560px] space-y-4 rounded-card bg-white p-6 text-center shadow-card" data-testid="ft-cover">
-        <div className="text-[44px]">🙈</div>
+        <div className="text-[44px] text-[#2f7df0]"><AppIcon name="eye" size={44} /></div>
         <h2 className="text-[22px] font-black text-[#10204a]">{t('Finder: look away!', 'Buscador: ¡mira hacia otro lado!')}</h2>
         <p className="text-[15px] opacity-80">{t('Only the DESCRIBER looks at the next screen. Then you will describe the person in English.', 'Solo el DESCRIPTOR mira la siguiente pantalla. Luego describirá a la persona en inglés.')}</p>
         <button type="button" data-testid="ft-reveal" onClick={() => setStage('show')} className="h-12 rounded-2xl bg-[#ffd23f] px-6 text-[17px] font-black text-[#10204a]"><Eye size={18} className="mr-1 inline" />{t("I'm the describer: show me", 'Soy el descriptor: muéstrame')}</button>
@@ -390,7 +391,7 @@ function WarmupCard({ warm, onDone }: { warm: Warmup; onDone: (n: number) => voi
   const score = warm.items.filter((m) => ans[m.id] === m.options[m.answer]).length;
   return (
     <div className="mx-auto max-w-[620px] space-y-3 rounded-card bg-white p-6 shadow-card" data-testid="ft-warmup">
-      <h2 className="text-[22px] font-black text-[#10204a]">💡 {warm.titleEn}</h2>
+      <h2 className="text-[22px] font-black text-[#10204a]"><AppIcon name="bulb" className="mr-1.5 text-[#e0a800]" />{warm.titleEn}</h2>
       <p className="text-[15px] font-bold">{warm.tipEn}</p>
       <p className="text-[14px] opacity-80">{warm.tipEs}</p>
       {warm.items.map((m) => (

@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
+import { UiIcon } from '@/components/icons';
 
 /**
  * Sites that inspired parts of this section. Their material stays on their
@@ -49,7 +50,7 @@ export function ExternalResources({ className, compact = false }: { className?: 
         {EXTERNAL_RESOURCES.map((r) => (
           <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="block">
             <Card className="flex h-full items-start gap-3 p-3.5 transition-transform active:scale-[0.99]">
-              <span className="text-[26px] leading-none">{r.emoji}</span>
+              <UiIcon e={r.emoji} size={26} className="text-ink-blue" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1 text-[14.5px] font-semibold">
                   <span className="truncate">{r.name}</span> <ExternalLink size={13} className="text-label-3 shrink-0" />

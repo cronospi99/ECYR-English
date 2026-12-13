@@ -73,6 +73,7 @@ import {
 } from './data';
 import { awardModals, shuffle, useCollect, useModalsArcade, useSfx } from './arcade';
 import { ink } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 // ------------------------------------------------------------------ shared --
 
@@ -775,7 +776,7 @@ function DeductionCheck({ tense }: { tense: 'present' | 'past' }) {
         </span>
       </div>
       <ProgressBar value={i / items.length} className="mb-4" color="var(--pink)" />
-      <p className="text-label-2 text-[14px]">🔎 Pista: {item.clue}</p>
+      <p className="text-label-2 text-[14px]"><AppIcon name="search" /> Pista: {item.clue}</p>
       <p className="mt-2 text-[20px] font-semibold">
         {item.s.split('___').map((part, k) => (
           <span key={k}>

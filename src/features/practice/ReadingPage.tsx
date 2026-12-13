@@ -20,6 +20,7 @@ import { useProgress } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { ink, tint } from '@/lib/color';
+import { UiIcon } from '@/components/icons';
 
 interface Reading {
   id: string;
@@ -148,7 +149,7 @@ export default function ReadingPage() {
             leading={
               r.kind === 'travel' ? (
                 <span className="bg-fill-2 flex h-10 w-10 items-center justify-center rounded-[11px] text-[22px]">
-                  {flag(r.id.slice(7))}
+                  <UiIcon e={flag(r.id.slice(7))} className="text-ink-blue" />
                 </span>
               ) : (
                 <span className="flex h-10 w-10 items-center justify-center rounded-[11px] bg-[color-mix(in_srgb,var(--green)_15%,transparent)] text-ink-green">

@@ -1,10 +1,24 @@
 import { useState, type ReactNode } from 'react';
 import { History, Link2, X } from 'lucide-react';
 import { Act, Empty, inputCls, Label } from './ui';
+import { hasEmojiIcon, UiIcon } from '@/components/icons';
 
 export interface Recent {
   label: string;
   url: string;
+}
+
+/** A preset label such as "🎧 Lofi beats": its leading interface emoji is drawn as an icon. */
+function ChipLabel({ label }: { label: string }) {
+  const sp = label.indexOf(' ');
+  const head = sp > 0 ? label.slice(0, sp) : '';
+  if (!head || !hasEmojiIcon(head)) return <>{label}</>;
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <UiIcon e={head} size={15} />
+      {label.slice(sp + 1)}
+    </span>
+  );
 }
 
 /** Keeps the 6 most recent links, newest first. */
@@ -71,7 +85,7 @@ export function LinkForm({
               {recent.map((r) => (
                 <span key={r.url} className={chip}>
                   <button type="button" className="truncate" onClick={() => go(r.url)}>
-                    {r.label}
+                    <ChipLabel label={r.label} />
                   </button>
                   <button type="button" aria-label={`Quitar ${r.label}`} onClick={() => onForget(r.url)} className="text-label-3 hover:text-label grid h-9 w-8 place-items-center">
                     <X size={14} />
@@ -87,8 +101,9 @@ export function LinkForm({
             <div className="flex flex-wrap gap-1.5">
               {presets.map((r) => (
                 <button key={r.url} type="button" className={`${chip} pr-3`} onClick={() => go(r.url)}>
-                  {r.label}
+                  <ChipLabel label={r.label} />
                 </button>
+
               ))}
             </div>
           </div>

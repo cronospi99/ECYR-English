@@ -15,6 +15,7 @@ import { MusicButton, useBingoMusic, useDuck } from './music';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
+import { AppIcon } from '@/components/icons';
 
 export default function BingoHostRoute({ layout = 'phones' }: { layout?: 'phones' | 'classic' }) {
   const { pack: slug = '' } = useParams();
@@ -61,7 +62,7 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
           <MusicButton playing={music.playing} toggle={music.toggle} label="Music" />
           <button type="button" className="bg-btn alt" aria-pressed={snd} onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? 'Sound on' : 'Sound off'}</button>
           {ph === 'live' && <button type="button" className="bg-btn danger" onClick={() => { if (confirm('End the game now?')) host.end(); }}>End game</button>}
-          <Link to={`/bingo/${pack.slug}/${layout === 'classic' ? 'host' : 'classic'}`} className="bg-btn alt" data-testid="switch-layout">{layout === 'classic' ? '📱 Phones layout' : '🖥️ Classic big screen'}</Link>
+          <Link to={`/bingo/${pack.slug}/${layout === 'classic' ? 'host' : 'classic'}`} className="bg-btn alt" data-testid="switch-layout">{layout === 'classic' ? <><AppIcon name="phone" /> Phones layout</> : <><AppIcon name="monitor" /> Classic big screen</>}</Link>
           <Link to="/events" className="bg-btn alt" onClick={() => { if (ph === 'ended') BingoHost.forget(pack.slug); }}>Exit</Link>
         </div>
       </div>

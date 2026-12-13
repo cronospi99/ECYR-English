@@ -16,6 +16,7 @@ import {
 } from './stages';
 import { findWordIn } from '@/content/vocabBank';
 import type { CefrLevel } from '@/content/types';
+import { AppIcon } from '@/components/icons';
 
 type Kind = Exclude<Activity, 'quiz'> | 'review' | 'quiz';
 interface Stage { kind: Kind; words: WordItem[]; round: number }
@@ -62,7 +63,7 @@ export default function BankLessonPage() {
   if (loading) return <PageLoader />;
   if (!data) return (
     <Page back={{ to: '/practice/vocabulary', label: 'Vocabulary' }} title="Vocabulary Bank">
-      <EmptyState icon="🏦" title="Lesson not found" body="This lesson is not in the Vocabulary Bank (yet)." />
+      <EmptyState icon={<AppIcon name="bank" size={40} />} title="Lesson not found" body="This lesson is not in the Vocabulary Bank (yet)." />
     </Page>
   );
   return <Player key={data.lesson.id} {...data} />;

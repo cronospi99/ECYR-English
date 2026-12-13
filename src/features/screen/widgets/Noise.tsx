@@ -3,6 +3,7 @@ import { Mic, MicOff, Square } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { chime, type WidgetProps } from '../util';
 import { Act, Empty } from './ui';
+import { AppIcon } from '@/components/icons';
 
 interface D {
   threshold: number;
@@ -99,12 +100,14 @@ export default function Noise({ data, set }: WidgetProps<D>) {
     );
 
   const over = level > threshold;
-  const face = alert || level > threshold ? '😣' : level > threshold * 0.7 ? '😐' : '😊';
+  const loud = alert || level > threshold;
+  const face = loud ? 'sad' : level > threshold * 0.7 ? 'meh' : 'smile';
+  const faceColor = loud ? 'var(--red)' : face === 'meh' ? 'var(--orange)' : 'var(--green)';
   return (
     <div className={cn('flex h-full flex-col gap-2 p-3', alert && 'scr-flash')}>
       <div className="flex min-h-0 flex-1 items-center justify-center gap-[4cqw] [container-type:size]">
-        <span style={{ fontSize: 'min(55cqh, 30cqw)' }} className="leading-none">
-          {face}
+        <span style={{ fontSize: 'min(55cqh, 30cqw)', color: faceColor }} className="leading-none">
+          <AppIcon name={face} size="1em" />
         </span>
         {alert && (
           <span className="font-rounded text-ink-red leading-tight font-black" style={{ fontSize: 'min(16cqh, 9cqw)' }}>
@@ -129,7 +132,8 @@ export default function Noise({ data, set }: WidgetProps<D>) {
         <span className={cn('text-[14px] font-semibold', over ? 'text-ink-red' : 'text-label-2')}>Alerts: {count}</span>
         <div className="flex gap-2">
           <Act color="var(--label)" onClick={() => set({ sound: !sound })} className="h-9 text-[13px]">
-            {sound ? '🔔 Sonido' : '🔕 Mudo'}
+            <AppIcon name={sound ? 'bell' : 'mute'} size={16} /> {sound ? 'Sonido' : 'Mudo'}
+
           </Act>
           <Act
             color="var(--red)"

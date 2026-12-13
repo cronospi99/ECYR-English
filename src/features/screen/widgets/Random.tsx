@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn';
 import { Toggle } from '@/components/ui/Misc';
 import { fanfare, HEX, tick, useNames, useSpace, type NameSource, type WidgetProps } from '../util';
 import { Act, Empty, inputCls, Label, Panel, Pills } from './ui';
+import { AppIcon } from '@/components/icons';
 
 interface D {
   mode: 'name' | 'number';
@@ -225,7 +226,8 @@ export default function Random({ data, set, focused, editing, setEditing }: Widg
                 <button type="button" aria-label="Close" className="text-label-3 absolute top-2 right-2 p-1">
                   <X size={20} />
                 </button>
-                <div className="text-[clamp(14px,5cqmin,22px)]">🎉</div>
+                <div className="text-ink-orange flex justify-center text-[clamp(14px,5cqmin,22px)]"><AppIcon name="party" size="1.2em" /></div>
+
                 <div className="font-rounded leading-tight font-black break-words" style={{ fontSize: 'min(14cqh, 11cqw)' }}>
                   {winner}
                 </div>

@@ -19,6 +19,7 @@ import { SCORE } from './racer';
 import { garage } from './garage';
 import { CSS, Btn, Dot, PLACE_COL, Seg, Stepper, Toggle, initialToon, useClient } from './ui';
 import { ignition, prefs, setPref, unlock } from './audio';
+import { AppIcon } from '@/components/icons';
 
 const toonOf = (id: string) => TOONS.find((x) => x.id === id) ?? TOONS[0];
 const tname = (o: { en: string; es: string }) => (t('en', 'es') === 'en' ? o.en : o.es);
@@ -628,7 +629,7 @@ function HostScreen({ host }: { host: RacersHost }) {
           {hud.state === 'countdown' && hud.count <= 3 && hud.count >= 1 && <div className="rc-num pointer-events-none absolute top-[30%] left-1/2 -translate-x-1/2 text-[#ffd23f]" style={{ fontSize: 'min(140px, 22vh)' }}>{hud.count}</div>}
           <div className="absolute top-[74px] right-3 bottom-3 flex w-[min(330px,46vw)] flex-col gap-2 sm:top-[84px] sm:right-4">
             <div className="rc-panel rc-scroll flex min-h-0 flex-col gap-0.5 p-2">
-              <div className="flex items-center justify-between px-1 pb-1 text-[12px] font-extrabold text-white/60 uppercase"><span>{t('Live score', 'Puntaje en vivo')}</span>{hud.live?.focus && <span className="normal-case">🎥 {hud.live.focus}</span>}</div>
+              <div className="flex items-center justify-between px-1 pb-1 text-[12px] font-extrabold text-white/60 uppercase"><span>{t('Live score', 'Puntaje en vivo')}</span>{hud.live?.focus && <span className="normal-case"><AppIcon name="camera" /> {hud.live.focus}</span>}</div>
               {live.map((r, i) => (
                 <button key={r.peer} type="button" onClick={() => game?.watch(r.peer)} className={cn('flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[13.5px] font-bold tabular-nums hover:bg-white/14', hud.live?.focus === r.name ? 'bg-white/16' : 'bg-white/5', !r.online && 'opacity-50')}>
                   <span className="w-5 text-right font-black" style={{ color: PLACE_COL[i] }}>{i + 1}</span><Dot color={toonOf(r.toon).color} size={10} />

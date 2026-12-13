@@ -23,6 +23,7 @@ import {
   type LiveLink,
 } from '@/lib/boards';
 import { StickyCard } from './StickyCard';
+import { cardPlain } from './RichText';
 import { edgePoint, type Box } from './shapes';
 import type { ViewProps } from './layouts';
 
@@ -493,7 +494,7 @@ export function JamCanvas({
                     onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (tool ? tapConnect(c) : onOpen(c))}
                     tabIndex={0}
                     role="button"
-                    aria-label={c.text || 'Drawing'}
+                    aria-label={cardPlain(c.text) || 'Drawing'}
                   >
                     <StickyCard
                       card={c}

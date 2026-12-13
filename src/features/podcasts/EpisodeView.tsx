@@ -12,6 +12,7 @@ import { fmtDate, fmtDuration, listEpisodes, type PodcastEpisode, type PodcastSh
 import { EpisodePlayer, type PlayerHandle } from './EpisodePlayer';
 import { ListeningGuide, guideSheet } from './ListeningGuide';
 import { AiQuiz } from './AiQuiz';
+import { AppIcon } from '@/components/icons';
 
 // Deep enough behind white text (and its 85% captions) in both themes.
 const HERO = `linear-gradient(135deg, ${deep('var(--skill-listening)', 80)}, color-mix(in srgb, var(--skill-listening) 40%, #3a1d9e))`;
@@ -101,7 +102,7 @@ function Episode({ ep, show, level: initial, onBack }: { ep: PodcastEpisode; sho
           )}
           {minutes > 20 && (
             <p className="bg-fill-2 rounded-[12px] px-3 py-2 text-[13.5px] leading-snug">
-              ⏱️ This episode lasts {fmtDuration(ep.durationMs)}. Work with a 5–10 minute fragment: you don’t need to listen to the whole thing to learn.
+              <AppIcon name="timer" className="text-ink-orange" /> This episode lasts {fmtDuration(ep.durationMs)}. Work with a 5–10 minute fragment: you don’t need to listen to the whole thing to learn.
             </p>
           )}
           <div className="bg-fill-2 rounded-[14px] p-3.5 text-[13px] leading-snug">

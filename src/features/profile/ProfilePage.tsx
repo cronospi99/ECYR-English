@@ -24,6 +24,7 @@ import {
   KeyRound,
   ChevronRight,
 } from 'lucide-react';
+import { AppIcon } from '@/components/icons';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { ListGroup, ListRow } from '@/components/ui/List';
@@ -62,7 +63,7 @@ export default function ProfilePage() {
             <>
               {safeNext ? (
                 <Card className="p-5">
-                  <h3 className="text-headline">📌 Sign in to continue</h3>
+                  <h3 className="text-headline flex items-center gap-1.5"><AppIcon name="pin" className="text-ink-red" /> Sign in to continue</h3>
                   <p className="text-label-2 mt-1 text-[14px]">Inicia sesión o crea tu cuenta y te llevamos de vuelta al muro.</p>
                 </Card>
               ) : (
@@ -272,7 +273,7 @@ function AuthCard() {
   return (
     <Card className="p-6">
       <div className="mb-5 text-center">
-        <div className="text-[44px]">🏔️</div>
+        <div className="text-ink-blue mb-1 flex justify-center"><AppIcon name="mountain" size={44} /></div>
         <h3 className="text-title-2">{mode === 'in' ? 'Welcome back' : 'Create your account'}</h3>
         <p className="text-label-2 mt-1 text-[15px]">Sync your progress and get AI feedback. The same account works for the IELTS Simulator.</p>
       </div>
@@ -309,8 +310,8 @@ function AuthCard() {
             value={role}
             onChange={setRole}
             options={[
-              { value: 'student', label: '🎓 Student' },
-              { value: 'teacher', label: '🧑‍🏫 Teacher' },
+              { value: 'student', label: <span className="inline-flex items-center gap-1.5"><AppIcon name="gradcap" /> Student</span> },
+              { value: 'teacher', label: <span className="inline-flex items-center gap-1.5"><AppIcon name="teacher" /> Teacher</span> },
             ]}
           />
         )}
@@ -501,7 +502,8 @@ function VoiceCheck() {
       </Button>
       {res && (
         <p className={cn('mt-2 text-[14px] text-pretty', res.ok ? 'text-ink-green' : 'text-ink-red')} role="status">
-          {res.ok ? '✅ ' : '⚠️ '}
+          <AppIcon name={res.ok ? 'check' : 'warning'} className="mr-1 inline-block align-[-3px]" />
+
           {res.message}
           {!res.ok && (
             <span className="text-label-2 mt-1 block font-mono text-[12px]">

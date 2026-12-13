@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Shuffle } from 'lucide-react';
+import { Shuffle, Stethoscope, Thermometer } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Misc';
 import { VocabPic } from '@/components/ui/VocabPic';
 import { Segmented } from '@/components/ui/Segmented';
 import { QuestionSet } from '@/components/learning/QuestionSet';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import type { LibQuestion } from '@/content/library';
 import { speak } from '@/lib/speech';
@@ -13,6 +14,7 @@ import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
 import { HEALTH_WORDS, HOMES, HOUSING_QUIZ, LEVEL_ES, MODAL_QUIZ, MODALS, PAIRS, PLACES, SYMPTOMS, cop, type Home } from './cityHealthHomes';
+import { AppIcon } from '@/components/icons';
 
 /** Symptom noun in the data -> the word our illustration is filed under. */
 const SYMPTOM_ART: Record<string, string> = { nausea: 'nauseous', dizziness: 'dizzy', tiredness: 'tired' };
@@ -46,7 +48,7 @@ export function CityPlaces() {
   return (
     <div className="space-y-4">
       <Card className="p-5">
-        <h3 className="text-title-3">🏙️ Places in a city</h3>
+        <h3 className="text-title-3"><AppIcon name="city" className="text-ink-blue" /> Places in a city</h3>
         <p className="text-label-2 mt-1 text-[14.5px]">
           Toca un lugar para escuchar para qué sirve. Con lugares usamos <b>the</b> y <b>to</b>: <i>I go to the bakery to buy bread.</i> Ojo:{' '}
           <i>go home</i>, <i>go to work</i>, <i>go to school</i> van sin <b>the</b>.
@@ -114,7 +116,7 @@ export function HealthAdvice() {
   return (
     <div className="space-y-4">
       <Card className="p-5">
-        <h3 className="text-title-3">🤒 Health symptoms</h3>
+        <h3 className="text-title-3"><Thermometer size={22} className="text-ink-red inline align-[-0.15em]" /> Health symptoms</h3>
         <p className="text-label-2 mt-1 text-[14.5px]">
           Para síntomas usamos <b>I have a…</b> (<i>I have a headache</i>) o <b>I feel…</b> con adjetivos (<i>I feel dizzy</i>). Toca una tarjeta para escucharla.
         </p>
@@ -163,7 +165,7 @@ export function HealthAdvice() {
       <Card className="p-5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-title-3">🩺 Doctor, doctor!</h3>
+            <h3 className="text-title-3"><Stethoscope size={22} className="text-ink-teal inline align-[-0.15em]" /> Doctor, doctor!</h3>
             <p className="text-label-2 text-[14px]">El paciente te dice su síntoma. Elige el mejor consejo.</p>
           </div>
           <span className="text-[15px] font-bold tabular-nums">
@@ -202,7 +204,7 @@ export function HealthAdvice() {
         ) : (
           <div className="mt-4 flex items-center gap-3">
             <span className="text-[17px] font-bold">
-              {score}/{order.length} {score === order.length ? '🏆' : '👏'}
+              {score}/{order.length} <ScoreIcon tier={score === order.length ? 'top' : 'good'} />
             </span>
             <Button variant="gray" onClick={() => (setRound((r) => r + 1), setI(0), setScore(0), setPick(null))}>
               <Shuffle size={16} /> Jugar otra vez
@@ -268,7 +270,7 @@ export function HousingCompare({ start = 0 }: { start?: 0 | 1 }) {
         <div className="space-y-3 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-title-3">🔑 Which home would you rent?</h3>
+              <h3 className="text-title-3"><AppIcon name="key" className="text-ink-orange" /> Which home would you rent?</h3>
               <p className="text-label-2 text-[14px]">Compara las dos viviendas: precio, servicios, estrato, habitaciones y lo que ofrece cada una.</p>
             </div>
             <Segmented
@@ -302,7 +304,7 @@ export function HousingCompare({ start = 0 }: { start?: 0 | 1 }) {
         <QuestionSet questions={HOUSING_QUIZ.all} color="var(--indigo)" />
       </div>
       <Card className="p-5">
-        <h4 className="text-headline">🗣️ Speak or write</h4>
+        <h4 className="text-headline"><AppIcon name="chat" className="text-ink-purple" /> Speak or write</h4>
         <p className="mt-1 text-[15px]">
           Imagine you are moving to a new city. Which of the four homes would you rent? Compare it with at least two others and give three reasons.
         </p>

@@ -11,6 +11,7 @@ import { useAuth } from '@/store/auth';
 import { downloadQrPng, publicBase, shortUrl } from '@/features/cluehunt/url';
 import { MAX_TEAMS, cleanName, fmtSecs, places, ranking, validCode, type Phase } from './core';
 import { TeamClient, TeamHost, type Pub, type TeamGame, type TeamResult } from './live';
+import { AppIcon, UiIcon } from '@/components/icons';
 
 if (import.meta.env.DEV) (window as unknown as { __auth: unknown }).__auth = useAuth; // dev only: lets browser tests act as a teacher
 
@@ -76,7 +77,7 @@ const btn = 'h-14 rounded-2xl px-8 text-[20px] font-black disabled:opacity-40';
 const btnY = `${btn} bg-[#ffd23f] text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5`;
 const btnG = `${btn} bg-black/8 text-[#10204a]`;
 
-export function Seg<T extends string | number>({ label, value, options, onChange, testId }: { label: string; value: T; options: { v: T; t: string }[]; onChange: (v: T) => void; testId?: string }) {
+export function Seg<T extends string | number>({ label, value, options, onChange, testId }: { label: string; value: T; options: { v: T; t: ReactNode }[]; onChange: (v: T) => void; testId?: string }) {
   return (
     <fieldset className="min-w-0 border-0 p-0">
       <legend className="mb-1.5 text-[14px] font-black text-[#10204a]">{label}</legend>
@@ -148,7 +149,7 @@ export function Podium({ pub }: { pub: Pub }) {
   const order = [1, 0, 2].filter((i) => top[i]);
   return (
     <section className="rounded-card bg-white p-6 text-center shadow-card" aria-label="Podio" data-testid="tp-podium">
-      <div className="text-[48px]" aria-hidden>🏆</div>
+      <div className="text-[48px] text-[#e0a800]" aria-hidden><AppIcon name="trophy" size={48} /></div>
       <h2 className="text-[30px] font-black text-[#10204a]">¡Podio final!</h2>
       <div className="mt-4 flex items-end justify-center gap-3">
         {order.map((i) => (
@@ -251,7 +252,7 @@ export function TeamJoin({ slug, title, emoji }: { slug: string; title: string; 
   const go = () => { if (!ok) return; ls.set('teams:name', cleanName(name)); nav(`/teams/${slug}/play/${code}`); };
   return (
     <main className="mx-auto grid min-h-dvh max-w-[420px] content-center gap-4 p-5 text-center text-[#10204a]">
-      <div className="text-[56px]" aria-hidden>{emoji}</div>
+      <div className="text-[56px] text-[#2f7df0]" aria-hidden><UiIcon e={emoji} size={56} /></div>
       <h1 className="text-[28px] font-black">{title}</h1>
       <form onSubmit={(e) => { e.preventDefault(); go(); }} className="grid gap-3 text-left">
         <label htmlFor="t-code" className="font-black">Room code</label>
@@ -289,7 +290,7 @@ export function TeamPlay<A>({ slug, title, emoji, body }: { slug: string; title:
   if (!configured) {
     return (
       <main className="mx-auto grid min-h-dvh max-w-[420px] content-center gap-3 p-5 text-center text-[#10204a]" data-testid="no-relay-phone">
-        <div className="text-[48px]" aria-hidden>📡</div>
+        <div className="text-[48px] text-[#2f7df0]" aria-hidden><AppIcon name="broadcast" size={48} /></div>
         <h1 className="text-[24px] font-black">The live server is not configured.</h1>
         <p className="text-[16px] font-semibold opacity-80">Ask your teacher to set it up (VITE_RELAY_URL).</p>
         <Link to={`/teams/${slug}/join`} className="h-12 rounded-2xl bg-[#ffd23f] text-[18px] leading-[3rem] font-black">Back</Link>
@@ -312,16 +313,16 @@ export function TeamPlay<A>({ slug, title, emoji, body }: { slug: string; title:
   return (
     <main className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-3 p-3 text-[#10204a]" data-testid="tp-phone">
       <header className="flex items-center gap-2 rounded-2xl bg-[#10204a] px-3 py-2 text-white">
-        <span aria-hidden className="text-[22px]">{emoji}</span>
+        <span aria-hidden className="text-[22px] text-[#ffd23f]"><UiIcon e={emoji} size={22} /></span>
         <div className="min-w-0 flex-1"><div className="truncate text-[12px] font-bold opacity-70">{title}</div><div data-testid="tp-me" className="truncate text-[18px] leading-tight font-black">{client.name}</div></div>
         {pub && me && <b data-testid="tp-myscore" className="rounded-xl bg-[#ffd23f] px-3 py-1 text-[20px] text-[#10204a] tabular-nums">{me.score}</b>}
       </header>
       {client.net !== 'open' && <div role="status" className="rounded-xl bg-[#fff1c2] px-3 py-1.5 text-center text-[14px] font-black text-[#6b4a00]">Connecting…</div>}
       {!pub && <div className="grid flex-1 place-items-center text-[20px] font-black opacity-70">Joining the room…</div>}
-      {pub?.phase === 'lobby' && <div className="grid flex-1 place-items-center text-center" data-testid="tp-wait"><div><div className="text-[44px]" aria-hidden>⏳</div><p className="text-[20px] font-black">Waiting for the teacher to start…</p><p className="mt-1 text-[15px] opacity-70">{pub.teams.length} {pub.teams.length === 1 ? 'team' : 'teams'} in the room</p></div></div>}
+      {pub?.phase === 'lobby' && <div className="grid flex-1 place-items-center text-center" data-testid="tp-wait"><div><div className="text-[44px] text-[#2f7df0]" aria-hidden><AppIcon name="hourglass" size={44} /></div><p className="text-[20px] font-black">Waiting for the teacher to start…</p><p className="mt-1 text-[15px] opacity-70">{pub.teams.length} {pub.teams.length === 1 ? 'team' : 'teams'} in the room</p></div></div>}
       {pub && (pub.phase === 'round' || pub.phase === 'reveal') && (
         <>
-          <div className="flex items-center justify-between text-[14px] font-black"><span>Round {pub.round + 1}/{pub.total}</span>{pub.phase === 'round' && <span data-testid="tp-pleft" className="tabular-nums">⏱ {Math.ceil(client.left() / 1000)} s</span>}</div>
+          <div className="flex items-center justify-between text-[14px] font-black"><span>Round {pub.round + 1}/{pub.total}</span>{pub.phase === 'round' && <span data-testid="tp-pleft" className="tabular-nums"><AppIcon name="timer" /> {Math.ceil(client.left() / 1000)} s</span>}</div>
           {body({ client, pub })}
           {pub.phase === 'reveal' && (
             <div data-testid="tp-result" data-ok={mine?.ok ? '1' : '0'} className={cn('rounded-2xl p-4 text-center text-[20px] font-black', mine?.ok ? 'bg-[#d8f8e4] text-[#0a5a2c]' : 'bg-[#ffe3e3] text-[#7a1b1b]')}>
@@ -332,7 +333,7 @@ export function TeamPlay<A>({ slug, title, emoji, body }: { slug: string; title:
         </>
       )}
       {pub?.phase === 'ended' && (
-        <div className="grid flex-1 place-items-center text-center" data-testid="tp-final"><div><div className="text-[56px]" aria-hidden>{place === 1 ? '🏆' : '👏'}</div><p className="text-[26px] font-black">Game over!</p>{place && <p className="text-[20px] font-bold">You finished {ord(place)} with {me?.score} points</p>}</div></div>
+        <div className="grid flex-1 place-items-center text-center" data-testid="tp-final"><div><div className="text-[56px] text-[#e0a800]" aria-hidden><AppIcon name={place === 1 ? 'trophy' : 'thumbsUp'} size={56} /></div><p className="text-[26px] font-black">Game over!</p>{place && <p className="text-[20px] font-bold">You finished {ord(place)} with {me?.score} points</p>}</div></div>
       )}
     </main>
   );

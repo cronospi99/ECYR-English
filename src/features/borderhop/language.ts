@@ -4,6 +4,7 @@
  * Los retos son de dos tipos: 'choice' (3 opciones, el profe toca la que dice el estudiante) y 'say' (respuesta
  * libre en voz alta, con un ejemplo que se muestra al final y el profe marca ✓ / ✗).
  */
+import type { GlyphName } from '@/components/icons';
 import { COUNTRY_LANG } from './data/countryLang';
 
 export type Focus = 'modals' | 'weather' | 'food' | 'intensifiers';
@@ -14,6 +15,8 @@ export const FOCUS_LABEL: Record<Focus, { en: string; es: string; emoji: string 
   food: { en: 'Food', es: 'Comida', emoji: '🍲' },
   intensifiers: { en: 'Intensifiers', es: 'Intensificadores', emoji: '💥' },
 };
+/** Interface icon for each topic (toggles and challenge tags); the emoji above stays as a text fallback. */
+export const FOCUS_ICON: Record<Focus, GlyphName> = { modals: 'compass', weather: 'sun', food: 'apple', intensifiers: 'burst' };
 
 export type Climate = 'TR' | 'SV' | 'DS' | 'MD' | 'TM' | 'HS' | 'CN' | 'SB' | 'PL' | 'HL';
 export type FoodKind =

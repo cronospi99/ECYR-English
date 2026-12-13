@@ -10,6 +10,7 @@ import { useSettings } from '@/store/settings';
 import { cn } from '@/lib/cn';
 import { Highlight } from './highlight';
 import { ink } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 const SOUND: Record<EdSound, { label: string; color: string; tip: string }> = {
   t: { label: '-ed /t/', color: 'var(--blue)', tip: 'Termina en sonido sordo (p, k, s, ch, sh, f, x): la -ed suena /t/.' },
@@ -150,7 +151,7 @@ export function VerbBubble({
 
       <VerbFormExamples verb={verb} ex={ex} className="mt-4" />
 
-      {verb.sound && <p className="text-label-2 mt-3 text-[13px]">💡 {SOUND[verb.sound].tip}</p>}
+      {verb.sound && <p className="text-label-2 mt-3 text-[13px]"><AppIcon name="bulb" className="text-ink-yellow" /> {SOUND[verb.sound].tip}</p>}
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button

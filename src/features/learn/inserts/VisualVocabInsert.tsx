@@ -6,6 +6,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { loadVisualTopic } from '@/content/vocabVisual';
 import type { CefrLevel } from '@/content/types';
 import { VisualLesson } from '@/features/vocabulary/VisualLesson';
+import { AppIcon } from '@/components/icons';
 
 /** A topic of Práctica › Vocabulario › Vocabulario visual, placed inside a unit's Vocabulary tab. */
 export function VisualVocabInsert({ level, topic }: { level: CefrLevel; topic: string }) {
@@ -20,7 +21,7 @@ export function VisualVocabInsert({ level, topic }: { level: CefrLevel; topic: s
           to={`/practice/vocabulary?tab=visual&level=${level}&topic=${topic}`}
           className="flex items-center justify-between gap-2 px-4 py-3 text-[15px] font-semibold hover:opacity-80"
         >
-          <span>🖼️ Más vocabulario visual de {level}</span>
+          <span><AppIcon name="image" className="text-ink-blue" /> Más vocabulario visual de {level}</span>
           <ChevronRight size={18} className="text-label-3" />
         </Link>
       </Card>

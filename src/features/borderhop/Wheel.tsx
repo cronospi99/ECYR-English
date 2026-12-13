@@ -6,6 +6,7 @@ import { sfx, sfxTick, sfxEnabled } from '@/features/events/audio';
 import { Confetti, usePrefersReduced } from '@/features/events/ui';
 import { t } from '@/lib/gameLang';
 import { Pointer, WHEEL_COLS } from './art';
+import { AppIcon } from '@/components/icons';
 
 const easeOut = (x: number) => 1 - (1 - x) ** 4;
 
@@ -118,7 +119,7 @@ export function WheelOverlay({ all, pool, onPick, onClose }: { all: readonly str
           {winner && (
             <>
               <div className="win" data-testid="bh-winner">{winner}</div>
-              <p className="q">{t('Which country is next?', '¿Qué país sigue?')} 🌍</p>
+              <p className="q">{t('Which country is next?', '¿Qué país sigue?')} <AppIcon name="globe" variant="toon" style={{ color: 'var(--blue)' }} /></p>
             </>
           )}
           <div className="bx-endacts" style={{ justifyContent: 'flex-start' }}>

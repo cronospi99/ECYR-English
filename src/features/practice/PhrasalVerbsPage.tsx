@@ -12,6 +12,7 @@ import { loadPhrasalVerbs } from '@/content/levels';
 import { CEFR_LEVELS, type CefrLevel, type PhrasalVerb } from '@/content/types';
 import { useProgress } from '@/store/progress';
 import { PhrasalExplorer, familiesFromList } from '@/features/verblab/mindmap';
+import { AppIcon } from '@/components/icons';
 
 export default function PhrasalVerbsPage() {
   const { data, loading } = useAsync(loadPhrasalVerbs, []);
@@ -40,7 +41,7 @@ export default function PhrasalVerbsPage() {
       subtitle={`${data?.length ?? 1143} phrasal verbs organised by level and family.`}
       actions={
         <ButtonLink to="/play/phrasal-roulette" variant="tinted">
-          🎡 Play the wheel
+          <AppIcon name="wheel" /> Play the wheel
         </ButtonLink>
       }
     >

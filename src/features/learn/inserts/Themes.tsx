@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Check, Shuffle, Volume2 } from 'lucide-react';
+import { Check, CloudSun, Shirt, Shuffle, Thermometer, Volume2 } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { VocabPic } from '@/components/ui/VocabPic';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/Misc';
 import { QuestionSet } from '@/components/learning/QuestionSet';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 import { SpeakButton } from '@/components/learning/SpeakButton';
 import { checkTyped, type LibQuestion } from '@/content/library';
 import { speak } from '@/lib/speech';
@@ -33,6 +34,7 @@ import {
   type Country,
   type Ending,
 } from './themesData';
+import { AppIcon } from '@/components/icons';
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -86,7 +88,7 @@ export function CountriesNationalities({ continents = true }: { continents?: boo
   return (
     <div className="space-y-4">
       <Card className="p-4 sm:p-5">
-        <h3 className="text-title-3">🌍 Countries and nationalities</h3>
+        <h3 className="text-title-3"><AppIcon name="globe" className="text-ink-blue" /> Countries and nationalities</h3>
         <p className="text-label-2 mt-1 text-[14.5px]">
           El <b>país</b> es el lugar (<i>Colombia</i>); la <b>nacionalidad</b> es lo que eres por haber nacido o vivir allí (<i>Colombian</i>). En inglés las dos
           van con <b>mayúscula</b>: <i>I’m Colombian</i>, nunca <i>colombian</i>. Y ojo: “America” para un hablante de inglés suele significar Estados Unidos;
@@ -212,7 +214,7 @@ export function SpellingDictation() {
     <Card className="p-5">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-title-3">🔡 Listen and write</h3>
+          <h3 className="text-title-3"><AppIcon name="letters" className="text-ink-purple" /> Listen and write</h3>
           <p className="text-label-2 text-[14px]">Escucha cómo se deletrea la palabra y escríbela.</p>
         </div>
         <span className="text-[15px] font-bold tabular-nums">
@@ -253,7 +255,7 @@ export function SpellingDictation() {
       ) : (
         <div className="mt-4 flex items-center gap-3">
           <span className="text-[17px] font-bold">
-            {score}/{words.length} {score === words.length ? '🏆' : '👏'}
+            {score}/{words.length} <ScoreIcon tier={score === words.length ? 'top' : 'good'} />
           </span>
           <Button variant="gray" onClick={() => (setSeed((s) => s + 1), setI(0), setScore(0), setRes(null), setVal(''))}>
             <Shuffle size={16} /> Otras palabras
@@ -280,7 +282,7 @@ function Pic({ src, emoji, word, className }: { src?: string; emoji?: string; wo
 export function TemperatureScale() {
   return (
     <Card className="p-4 sm:p-5">
-      <h4 className="text-headline">🌡️ ¿Qué tan caliente?</h4>
+      <h4 className="text-headline"><Thermometer size={18} className="text-ink-red inline align-[-0.15em]" /> ¿Qué tan caliente?</h4>
       <p className="text-label-2 mt-0.5 text-[13.5px]">Toca una temperatura para escuchar el ejemplo.</p>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {TEMPS.map((t) => (
@@ -334,7 +336,7 @@ export function WeatherForecast() {
     <Card className="overflow-hidden">
       <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_220px]">
         <div className="min-w-0 p-4 sm:p-5">
-          <h4 className="text-headline">📺 Weather forecast</h4>
+          <h4 className="text-headline"><AppIcon name="tv" className="text-ink-indigo" /> Weather forecast</h4>
           <p className="text-label-2 text-[14px]">Elige una ciudad y escucha el pronóstico. Luego preséntalo tú en voz alta, como en las noticias.</p>
           <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto py-1">
             {FORECAST.map((c, i) => (
@@ -379,7 +381,7 @@ export function WeatherLesson() {
   return (
     <div className="space-y-4">
       <Card className="p-4 sm:p-5">
-        <h3 className="text-title-3">⛅ Weather and seasons</h3>
+        <h3 className="text-title-3"><CloudSun size={22} className="text-ink-yellow inline align-[-0.15em]" /> Weather and seasons</h3>
         <p className="text-label-2 mt-1 text-[14.5px]">
           Para el clima usamos <b>it</b>: <i>It’s sunny. It’s 25 degrees. It’s raining.</i> Nunca <i>“It’s doing 12 degrees”</i> ni <i>“Is sunny”</i>. Dicho
           popular: <i>It’s raining cats and dogs!</i> = está lloviendo a cántaros.
@@ -457,7 +459,7 @@ export function WearingVerbs({ groups = true }: { groups?: boolean }) {
   return (
     <div className="space-y-4">
       <Card className="p-4 sm:p-5">
-        <h3 className="text-title-3">👗 Wear, put on, take off</h3>
+        <h3 className="text-title-3"><Shirt size={22} className="text-ink-pink inline align-[-0.15em]" /> Wear, put on, take off</h3>
         <p className="text-label-2 mt-1 text-[14.5px]">En español decimos «ponerse», «usar», «llevar»… En inglés cada idea tiene su verbo: <b>wear</b> es un estado; <b>put on</b> y <b>take off</b> son acciones.</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {WEARING_VERBS.map((v) => (

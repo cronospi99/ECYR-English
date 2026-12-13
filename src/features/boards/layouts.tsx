@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowDown, ArrowUp, Plus } from 'lucide-react';
+import { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { COLOR_STYLE, between, ordered, tilt, type BoardBundle, type LiveCard } from '@/lib/boards';
 import { StickyCard } from './StickyCard';
@@ -133,7 +134,7 @@ export function StoryView({ bundle, images, names, isTeacher, canAdd, onOpen, on
       <div className={cn('mx-auto px-4 pt-6 pb-32', big ? 'max-w-[900px]' : 'max-w-[660px]')}>
         {bundle.board.prompt && (
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--purple)_80%,#000)] text-[18px] text-white sm:h-12 sm:w-12 sm:text-[22px]">📖</span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--purple)_80%,#000)] text-[18px] text-white sm:h-12 sm:w-12 sm:text-[22px]"><AppIcon name="book" /></span>
             <div className="bg-card shadow-card min-w-0 flex-1 rounded-[18px] px-5 py-4">
               <div className="text-ink-purple text-[12px] font-bold tracking-wide uppercase">Home</div>
               <p className={cn('font-rounded mt-1 font-semibold italic', big ? 'text-[30px] leading-[1.3]' : 'text-[19px] leading-[1.35]')}>{bundle.board.prompt}</p>

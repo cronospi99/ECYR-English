@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Lock, Search, Users, X } from 'lucide-react';
+import { AppIcon } from '@/components/icons';
 import { Sheet, SheetAction } from '@/features/portfolio/Sheet';
 import { Spinner } from '@/components/ui/Misc';
 import { useClass } from '@/features/teacher/useClass';
@@ -18,7 +19,7 @@ function hue(id: string) {
   return AVATAR[Math.abs(h) % AVATAR.length]!;
 }
 
-/** "🔒 Privado · 3" — the badge of a wall that is not for the whole class. */
+/** "Privado · 3" (with a lock) — the badge of a wall that is not for the whole class. */
 export function PrivateBadge({ count, className, short = false }: { count: number | null | undefined; className?: string; short?: boolean }) {
   if (count === null || count === undefined) return null;
   return (
@@ -26,7 +27,7 @@ export function PrivateBadge({ count, className, short = false }: { count: numbe
       className={cn('inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-bold whitespace-nowrap', className)}
       style={{ background: 'color-mix(in srgb, var(--indigo) 15%, transparent)', color: 'color-mix(in srgb, var(--indigo) 70%, var(--label))' }}
     >
-      {count === 1 ? '👤' : '🔒'}
+      <AppIcon name={count === 1 ? 'user' : 'lock'} />
       {short ? <span className="tabular-nums">{count}</span> : <span>Privado · <span className="tabular-nums">{count}</span></span>}
     </span>
   );
@@ -137,7 +138,7 @@ export function AccessPicker({ value, onChange }: { value: string[] | null; onCh
                 )}
               </div>
             </div>
-            {chosen.size === 0 && <p className="text-ink-orange mt-2 px-1 text-[13px] font-semibold">Pick at least one student 👆</p>}
+            {chosen.size === 0 && <p className="text-ink-orange mt-2 px-1 text-[13px] font-semibold">Pick at least one student</p>}
           </motion.div>
         )}
       </AnimatePresence>

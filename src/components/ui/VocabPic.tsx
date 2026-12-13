@@ -1,5 +1,6 @@
 import { cn } from '@/lib/cn';
 import { vocabArt } from '@/content/vocabArt';
+import { UiIcon } from '@/components/icons';
 
 const EMOJI_SIZE = { xs: 'text-[28px]', sm: 'text-[34px]', md: 'text-[46px]', lg: 'text-[64px]' } as const;
 
@@ -25,6 +26,7 @@ export function VocabPic({
   size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
   eager?: boolean;
+  /** Placeholder when there is no picture and no emoji; a mapped interface emoji (🖼️, ❓) is drawn as its icon. */
   fallback?: string;
 }) {
   const src = img ?? vocabArt(word, scope);
@@ -33,7 +35,7 @@ export function VocabPic({
   }
   return (
     <span className={cn('leading-none select-none', EMOJI_SIZE[size], className)} aria-hidden>
-      {emoji ?? fallback}
+      {emoji ?? (fallback ? <UiIcon e={fallback} size="0.8em" className="text-label-3" /> : null)}
     </span>
   );
 }

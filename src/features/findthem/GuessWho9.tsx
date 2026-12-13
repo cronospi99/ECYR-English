@@ -10,6 +10,7 @@ import { renderCharacterSVG } from './render';
 import { usePortrait } from './gfx/hooks';
 import type { Traits } from './traits';
 import { ES9, GOOD_LOOKING_REPLY, GUESS_QUESTIONS, answerText9, chips9, dealGuess9, questionText9, type Chip9, type Known } from './unit9';
+import { AppIcon } from '@/components/icons';
 
 const GROUP_ES: Record<Chip9['group'], string> = { Body: 'Cuerpo', Hair: 'Pelo', Face: 'Cara', Clothes: 'Ropa' };
 interface Asked { chip: Chip9; yes: boolean; q: string; a: string }
@@ -106,7 +107,7 @@ export default function GuessWho9({ onExit }: { onExit: () => void }) {
 
       {won ? (
         <div className="rounded-2xl bg-emerald-50 p-4 text-[#10204a]" data-testid="gw-won">
-          <div className="text-[20px] font-black">{t('You got it!', '¡Lo lograste!')} 🎉 {t(`${asked.length} questions · ${score} points`, `${asked.length} preguntas · ${score} puntos`)}</div>
+          <div className="text-[20px] font-black">{t('You got it!', '¡Lo lograste!')} <AppIcon name="party" className="text-[#e0a800]" /> {t(`${asked.length} questions · ${score} points`, `${asked.length} preguntas · ${score} puntos`)}</div>
           <div className="mt-2 flex gap-2">
             <button type="button" onClick={restart} className="h-11 rounded-2xl bg-[#ffd23f] px-5 text-[15px] font-black"><RotateCcw size={16} className="mr-1 inline" />{t('Play again', 'Jugar otra vez')}</button>
             <button type="button" onClick={onExit} className="h-11 rounded-2xl bg-black/8 px-5 text-[15px] font-black">{t('Menu', 'Menú')}</button>

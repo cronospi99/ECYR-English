@@ -20,6 +20,8 @@ import { cn } from '@/lib/cn';
 import { loadReviews, type Review } from '@/lib/reviews';
 import { ReviewPanel } from './ReviewPanel';
 import { ink, tint } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
+
 
 const MODULES = ['writing', 'speaking'];
 type Filter = 'all' | 'writing' | 'speaking';
@@ -170,7 +172,7 @@ function WorkItems({ list, names, linkStudent }: { list: Submission[]; names?: M
                     <span className="text-ink-green inline-flex items-center gap-1 text-[12px] font-bold">
                       <CheckCircle2 size={13} aria-hidden /> {rv.shared ? 'Reviewed' : 'Draft'}
                       {rv.grade != null ? ` · ${rv.grade.toFixed(1).replace('.', ',')}/5` : rv.score != null ? ` · ${rv.score}/100` : ''}
-                      {rv.notes.length > 0 && ` · ${rv.notes.length} 💬`}
+                      {rv.notes.length > 0 && <> · {rv.notes.length} <AppIcon name="chat" size={13} /></>}
                     </span>
                   )}
                   {x.band != null && (

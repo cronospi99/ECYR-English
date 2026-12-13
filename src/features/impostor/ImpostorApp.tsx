@@ -16,6 +16,7 @@ import { Header } from "./shared/Header";
 import { LingoBadge } from "./game/Character";
 import type { Lang } from "./shared/proximity";
 import "./impostor.css";
+import { AppIcon } from '@/components/icons';
 
 /* Impostor (owner's game, ported from cronospi99/NewEnglishImpostor).
    /impostor            home (modes, room code)
@@ -97,7 +98,7 @@ function JoinCode({ lang, go }: { lang: Lang; go: (p: string) => void }) {
           className="field" style={{ width: "min(320px,100%)", padding: "14px 12px", font: "400 40px 'Archivo Black',sans-serif", letterSpacing: "0.24em", textAlign: "center" }} />
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
           <button type="submit" className="btn btn-y btn-big" disabled={code.length < 4}>▶ {es ? "Entrar" : "Join"}</button>
-          <button type="button" className="btn btn-s" onClick={() => go("/demo")}>🤖 Demo</button>
+          <button type="button" className="btn btn-s" onClick={() => go("/demo")}><AppIcon name="robot" /> Demo</button>
         </div>
       </form>
     </Shell>
@@ -122,7 +123,7 @@ function TeacherOnly({ children, lang, go }: { children: ReactNode; lang: Lang; 
   return (
     <Shell phase={es ? "Solo docentes" : "Teachers only"} go={go}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: 18, padding: "44px 16px 30px", maxWidth: 620, margin: "0 auto" }}>
-        <div style={{ fontSize: 64, lineHeight: 1 }}>🔒</div>
+        <div style={{ fontSize: 64, lineHeight: 1, color: "#f5c518" }}><AppIcon name="lock" size={64} /></div>
         <h1 className="h1" style={{ margin: 0 }}>{es ? "Solo docentes" : "Teachers only"}</h1>
         <p className="lead" style={{ margin: 0, textAlign: "center" }}>
           {es
@@ -131,7 +132,7 @@ function TeacherOnly({ children, lang, go }: { children: ReactNode; lang: Lang; 
         </p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
           <button type="button" className="btn btn-y btn-big" onClick={() => go("/join")}>▶ {es ? "Tengo un código" : "I have a code"}</button>
-          <button type="button" className="btn btn-s" onClick={() => go("/demo")}>🤖 Demo</button>
+          <button type="button" className="btn btn-s" onClick={() => go("/demo")}><AppIcon name="robot" /> Demo</button>
           {!session && <button type="button" className="btn btn-d" onClick={() => go("/profile")}>{es ? "Entrar" : "Sign in"}</button>}
         </div>
       </div>
@@ -144,7 +145,7 @@ function RelayMissing({ teacher = false, go }: { teacher?: boolean; go: (p: stri
   return (
     <Shell phase="Sin servidor" go={go}>
       <div style={{ display: "flex", flexDirection: "column", gap: 18, padding: "36px 16px 30px", maxWidth: 760, margin: "0 auto" }}>
-        <div className="kicker" style={{ alignSelf: "flex-start" }}>📡 {teacher ? "Falta un paso" : "No disponible"}</div>
+        <div className="kicker" style={{ alignSelf: "flex-start" }}><AppIcon name="broadcast" /> {teacher ? "Falta un paso" : "No disponible"}</div>
         <h1 className="h1" style={{ margin: 0, fontSize: "clamp(32px,5vw,54px)" }}>{teacher ? "El juego en vivo aún no tiene servidor" : "El juego en vivo no está activo"}</h1>
         {teacher ? (
           <>
@@ -166,8 +167,8 @@ function RelayMissing({ teacher = false, go }: { teacher?: boolean; go: (p: stri
           <p className="lead" style={{ margin: 0 }}>Pide a tu profe que active el servidor del juego. Mientras tanto, prueba la demo contra bots.</p>
         )}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button type="button" className="btn btn-y btn-big" onClick={() => go("/demo")}>🤖 Demo</button>
-          {teacher && <button type="button" className="btn btn-s" onClick={() => go("/classic")}>📽 Clásico</button>}
+          <button type="button" className="btn btn-y btn-big" onClick={() => go("/demo")}><AppIcon name="robot" /> Demo</button>
+          {teacher && <button type="button" className="btn btn-s" onClick={() => go("/classic")}><AppIcon name="projector" /> Clásico</button>}
           <button type="button" className="btn btn-d" onClick={() => go("/")}>← Impostor</button>
         </div>
       </div>

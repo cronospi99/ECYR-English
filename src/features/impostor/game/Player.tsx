@@ -22,6 +22,7 @@ import { CardPicker } from "@/features/cards/CardPicker";
 import { CardGain, CardReveal } from "@/features/cards/CardReveal";
 import { RANK_LOOK } from "@/features/cards/ranks";
 import type { Lang } from "../shared/proximity";
+import { AppIcon, type GlyphName } from "@/components/icons";
 
 type Other = { x: number; y: number; dir: number; m: boolean; dx: number; dy: number; at: number; v?: string };
 type Fx = { x: number; y: number; at: number };
@@ -215,7 +216,7 @@ export function Player({ code, onExit, demo = false, onJoined }: { code: string;
         <Center>
           <div className="kicker">{T.academy}</div>
           <LingoBadge look={look} size={140} seed={id} happy />
-          <div style={{ font: "400 30px 'Archivo Black',sans-serif", textTransform: "uppercase", textShadow: "3px 3px 0 #0e1113" }}>{teacher ? "🎓 " : ""}{name}</div>
+          <div style={{ font: "400 30px 'Archivo Black',sans-serif", textTransform: "uppercase", textShadow: "3px 3px 0 #0e1113" }}>{teacher ? <><AppIcon name="gradcap" />{" "}</> : ""}{name}</div>
           <p className="lead" style={{ textAlign: "center" }}>{pub ? T.ready : T.connecting}</p>
           {pub && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4, justifyContent: "center", maxWidth: 360 }}>
@@ -279,7 +280,7 @@ function CardButton({ T, card, points, onClick, disabled, wide }: { T: GStrings;
       style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 12px 6px 6px", textTransform: "none", letterSpacing: 0, textAlign: "left", width: wide ? "100%" : undefined }}>
       <TeacherCardView card={c} points={points} width={40} animate={false} showRank={false} />
       <span style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
-        <span style={{ font: "700 10px 'Space Mono',monospace", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(242,239,230,0.6)" }}>🃏 {T.trainCard}</span>
+        <span style={{ font: "700 10px 'Space Mono',monospace", letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(242,239,230,0.6)" }}><AppIcon name="cards" /> {T.trainCard}</span>
         <span style={{ font: "400 15px 'Archivo Black',sans-serif", color: "#f2efe6" }}>{c.name}</span>
         <span style={{ font: "700 11px 'Space Mono',monospace", color: L.accent }}>{L.label} · ★ {points}</span>
       </span>
@@ -300,7 +301,7 @@ function Customize({ T, lang, code, name, setName, look, setLook, onSave, joined
       <div className="hdr">
         <div className="hdr-row">
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}><div className="hdr-logo">?</div><div className="hdr-title">ECYR English</div></div>
-          <span className="tag" style={{ color: "#f5c518" }}>{teacher ? "🎓 " + T.teacherBadge + " · " : ""}{T.code} {code}</span>
+          <span className="tag" style={{ color: "#f5c518" }}>{teacher ? <><AppIcon name="gradcap" /> {T.teacherBadge} · </> : ""}{T.code} {code}</span>
         </div>
         <div className="hazard" />
       </div>
@@ -311,7 +312,7 @@ function Customize({ T, lang, code, name, setName, look, setLook, onSave, joined
           <div className="well" style={{ padding: 10, background: "radial-gradient(circle at 50% 70%,#3b4349,#1b2023)" }}><LingoBadge look={look} size={110} happy /></div>
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
             <input className="field" value={name} maxLength={14} placeholder={T.yourName} onChange={(e) => setName(e.target.value)} autoFocus={!name} />
-            <button type="button" className="btn btn-o btn-sm" onClick={() => { setLook(randomLook()); sfx.pop(); }}>🎲 {lang === "es" ? "Aleatorio" : "Random"}</button>
+            <button type="button" className="btn btn-o btn-sm" onClick={() => { setLook(randomLook()); sfx.pop(); }}><AppIcon name="dice" /> {lang === "es" ? "Aleatorio" : "Random"}</button>
             <CardButton T={T} card={card} points={cardPoints} onClick={onCard} wide />
           </div>
         </div>
@@ -352,11 +353,11 @@ function RoleCard({ T, secret, pub, me }: { T: GStrings; secret: Secret | null; 
         <div style={{ height: 12, backgroundImage: `repeating-linear-gradient(45deg,${imp ? "#f07a1a" : "#f5c518"} 0 11px,#0e1113 11px 22px)` }} />
         <div style={{ padding: "22px 20px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
           <div className="lbl" style={{ color: "#f2efe6" }}>{T.youAre}</div>
-          <div style={{ fontSize: 64, lineHeight: 1, animation: "imp-bob 1.4s ease-in-out infinite" }}>{imp ? "📱" : "📚"}</div>
+          <div style={{ fontSize: 64, lineHeight: 1, animation: "imp-bob 1.4s ease-in-out infinite", color: imp ? "#f07a1a" : "#7bbf5a" }}><AppIcon name={imp ? "phone" : "books"} size={64} /></div>
           <div style={{ font: "400 clamp(28px,8vw,40px) 'Archivo Black',sans-serif", lineHeight: 1.05, textTransform: "uppercase", color: imp ? "#f07a1a" : "#7bbf5a", textShadow: "3px 3px 0 #0e1113" }}>{imp ? T.impostor : T.crew}</div>
           <div style={{ fontSize: 16, color: "rgba(242,239,230,0.8)" }}>{imp ? T.impGoal : T.crewGoal}</div>
           <div className="well" style={{ padding: "8px 12px", textAlign: "left", width: "100%" }}>
-            <div className="lbl" style={{ marginBottom: 4 }}>🎯 {imp ? T.fakeMissions : T.yourMissions}: {secret.tasks.length} {T.ofOnMap.replace("{n}", String(stations.length))}</div>
+            <div className="lbl" style={{ marginBottom: 4 }}><AppIcon name="target" /> {imp ? T.fakeMissions : T.yourMissions}: {secret.tasks.length} {T.ofOnMap.replace("{n}", String(stations.length))}</div>
             <div style={{ fontSize: 13, lineHeight: 1.5 }}>
               {secret.tasks.map((sid) => { const st = stations.find((x) => x.id === sid); const r = st && rooms.find((x) => x.id === st.room); return st && r ? <div key={sid}><span style={{ color: r.accent }}>■</span> {r.en}: {st.label}</div> : null; })}
             </div>
@@ -405,7 +406,7 @@ function MeetingPhone({ T, lang, me, pub, secret, send }: { T: GStrings; lang: L
         <div className="kicker" style={{ background: m.reason === "report" ? "#e23d4f" : "#f07a1a" }}>{m.reason === "report" ? T.bodyFound : m.reason === "emergency" ? T.emergencyCalled : T.teacherCalled}</div>
         <Countdown ms={msLeft} />
       </div>
-      {secret && <div className="tag" style={{ color: imp ? "#f07a1a" : "#7bbf5a", alignSelf: "flex-start", fontSize: 12 }}>{imp ? "📱 " + T.impostor : "📚 " + T.crew}</div>}
+      {secret && <div className="tag" style={{ color: imp ? "#f07a1a" : "#7bbf5a", alignSelf: "flex-start", fontSize: 12 }}><AppIcon name={imp ? "phone" : "books"} /> {imp ? T.impostor : T.crew}</div>}
       <h2 className="h2" style={{ fontSize: 24, margin: 0 }}>{m.stage === "talk" ? T.talkStage : m.stage === "vote" ? T.voteStage : T.result}</h2>
       {m.stage === "talk" && alive && <div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)" }}>{T.talkHelp}</div>}
       {!alive && <div className="tag" style={{ alignSelf: "flex-start" }}>{T.ghost}</div>}
@@ -417,7 +418,7 @@ function MeetingPhone({ T, lang, me, pub, secret, send }: { T: GStrings; lang: L
 
       <div className="mtg-col">
       <div className="plate" style={{ padding: "12px 12px 14px" }}>
-        <div className="lbl lbl-y" style={{ marginBottom: 8 }}>💬 {T.chat}</div>
+        <div className="lbl lbl-y" style={{ marginBottom: 8 }}><AppIcon name="chat" /> {T.chat}</div>
         <ChatFeed pub={pub} me={me} max={8} />
         {alive && m.stage !== "result" && (
           <div style={{ marginTop: 10 }}>
@@ -768,7 +769,7 @@ function PlayView({ T, lang, me, pub, secret, relay, others, mine, send, alive, 
   };
 
   const useLabel = nearFuse ? T.fix : nearBell && !nearStation ? T.bell : T.use;
-  const useIcon = nearFuse ? "🔧" : nearBell && !nearStation ? "🔔" : "✋";
+  const useIcon: GlyphName = nearFuse ? "wrench" : nearBell && !nearStation ? "bell" : "hand";
   const meP = pub.players.find((x) => x.id === me);
 
   const drawChar = (q: PublicState["players"][number], x: number, y: number, dir: number, moving: boolean) => {
@@ -883,17 +884,17 @@ function PlayView({ T, lang, me, pub, secret, relay, others, mine, send, alive, 
       </div>
       {(bathBanner || nearBathDoor || hint) && !(lights || alarm) && (
         <div style={{ position: "absolute", top: 60, left: "50%", transform: "translateX(-50%)", width: "min(92vw,460px)", padding: "8px 12px", border: "3px solid #0e1113", borderRadius: 5, background: hint ? "#3a5bc7" : "#f2efe6", color: hint ? "#fff" : "#0e1113", font: "700 13px 'Space Mono',monospace", textAlign: "center", zIndex: 5, animation: "imp-popIn .3s" }}>
-          {hint ? `📘 ${3 - booksLeft.length}/3 — ${T.booksHint}` : `🚫💩 ${T.bathLocked}`}
+          {hint ? <><AppIcon name="book" /> {`${3 - booksLeft.length}/3 — ${T.booksHint}`}</> : <><AppIcon name="ban" style={{ color: "#e23d4f" }} /> {T.bathLocked}</>}
         </div>
       )}
       {(lights || alarm) && (
         <div style={{ position: "absolute", top: 60, left: "50%", transform: "translateX(-50%)", width: "min(92vw,460px)", padding: "8px 12px", border: "3px solid #0e1113", borderRadius: 5, background: "#b4441f", color: "#fff3e0", font: "700 13px 'Space Mono',monospace", textAlign: "center", animation: "imp-blink 1s infinite", zIndex: 5 }}>
-          {alarm ? `🚨 ${Math.ceil((pub.sabotage!.msLeft - (nowMs - pub.at)) / 1000)}s — ${T.alarmMsg}` : `💡 ${T.lightsMsg}`}
+          {alarm ? <><AppIcon name="siren" /> {`${Math.ceil((pub.sabotage!.msLeft - (nowMs - pub.at)) / 1000)}s — ${T.alarmMsg}`}</> : <><AppIcon name="bulb" /> {T.lightsMsg}</>}
         </div>
       )}
       <div style={{ position: "absolute", top: (lights || alarm || bathBanner || nearBathDoor || hint) ? 128 : 62, left: 8, maxWidth: "62vw" }}>
         <button type="button" className="tag" onClick={() => setShowList((v) => !v)} style={{ color: imp ? "#ff5a5a" : "#f5c518", cursor: "pointer" }}>
-          {imp ? "📱 " + T.impostor : "📚 " + T.crew} {showList ? "▾" : "▸"}
+          <AppIcon name={imp ? "phone" : "books"} /> {imp ? T.impostor : T.crew} {showList ? "▾" : "▸"}
         </button>
         {showList && (
           <div style={{ marginTop: 4, padding: "6px 8px", border: "2px solid #0e1113", borderRadius: 4, background: "#1b2023dd", fontSize: 12, lineHeight: 1.5 }}>
@@ -931,28 +932,28 @@ function PlayView({ T, lang, me, pub, secret, relay, others, mine, send, alive, 
         <>
           <div style={{ position: "absolute", right: 10, bottom: "max(14px, env(safe-area-inset-bottom))", display: "flex", flexDirection: "column", gap: "min(10px,1.4dvh)", alignItems: "flex-end" }}>
             {imp && pub.settings.sabotage && (
-              <ActBtn label={sabMs > 0 || pub.sabotage ? (pub.sabotage ? "…" : Math.ceil(sabMs / 1000) + "s") : T.sabotage} color="#9b6bd3" disabled={sabMs > 0 || !!pub.sabotage} onClick={() => setShowSab((v) => !v)} icon="🔥" small />
+              <ActBtn label={sabMs > 0 || pub.sabotage ? (pub.sabotage ? "…" : Math.ceil(sabMs / 1000) + "s") : T.sabotage} color="#9b6bd3" disabled={sabMs > 0 || !!pub.sabotage} onClick={() => setShowSab((v) => !v)} icon={<AppIcon name="flame" />} small />
             )}
-            {nearVent && <ActBtn label={T.vent} color="#8b969c" disabled={false} onClick={() => ventTo(nearVent.id)} icon="🕳" small />}
+            {nearVent && <ActBtn label={T.vent} color="#8b969c" disabled={false} onClick={() => ventTo(nearVent.id)} icon={<AppIcon name="fan" />} small />}
             {imp && alive && (
-              <ActBtn label={killMs > 0 ? Math.ceil(killMs / 1000) + "s" : T.kill} color="#e23d4f" disabled={!killTarget} onClick={() => { if (killTarget) { send({ k: "kill", target: killTarget.id }); } }} icon="⚡" />
+              <ActBtn label={killMs > 0 ? Math.ceil(killMs / 1000) + "s" : T.kill} color="#e23d4f" disabled={!killTarget} onClick={() => { if (killTarget) { send({ k: "kill", target: killTarget.id }); } }} icon={<AppIcon name="bolt" />} />
             )}
-            {!ghost && <ActBtn label={T.report} color="#f07a1a" disabled={!nearBody} onClick={() => nearBody && send({ k: "report", body: nearBody.id })} icon="📢" />}
+            {!ghost && <ActBtn label={T.report} color="#f07a1a" disabled={!nearBody} onClick={() => nearBody && send({ k: "report", body: nearBody.id })} icon={<AppIcon name="megaphone" />} />}
             {nearPanel ? (
               <button type="button"
                 onPointerDown={() => { setHolding(nearPanel.id); send({ k: "hold", panel: nearPanel.id, on: true }); }}
                 onPointerUp={() => { setHolding(null); send({ k: "hold", panel: nearPanel.id, on: false }); }}
                 onPointerLeave={() => { if (holding) { setHolding(null); send({ k: "hold", panel: nearPanel.id, on: false }); } }}
                 style={{ width: "clamp(60px,13dvh,96px)", height: "clamp(60px,13dvh,96px)", borderRadius: "50%", border: "4px solid #0e1113", background: holding ? "#7bbf5a" : "#e23d4f", color: "#0e1113", boxShadow: holding ? "0 1px 0 #0e1113" : "0 5px 0 #0e1113", font: "800 13px Archivo,sans-serif", textTransform: "uppercase", cursor: "pointer", transform: holding ? "translateY(4px)" : "none" }}>
-                ✋<br />{T.hold} {nearPanel.id}
+                <AppIcon name="hand" size={22} /><br />{T.hold} {nearPanel.id}
               </button>
             ) : (
-              <ActBtn label={useLabel} color="#f5c518" disabled={!nearStation && !nearBell && !nearFuse} onClick={use} icon={useIcon} />
+              <ActBtn label={useLabel} color="#f5c518" disabled={!nearStation && !nearBell && !nearFuse} onClick={use} icon={<AppIcon name={useIcon} />} />
             )}
           </div>
           <div style={{ position: "absolute", left: 10, bottom: "max(14px, env(safe-area-inset-bottom))", display: "flex", gap: 8, alignItems: "flex-end" }}>
-            <button type="button" className="btn btn-s btn-sm" onClick={() => setShowMap(true)}>🗺 {T.map}</button>
-            <button type="button" className="btn btn-s btn-sm" onClick={() => setShowEmotes((v) => !v)}>😀</button>
+            <button type="button" className="btn btn-s btn-sm" onClick={() => setShowMap(true)}><AppIcon name="map" /> {T.map}</button>
+            <button type="button" className="btn btn-s btn-sm" onClick={() => setShowEmotes((v) => !v)} aria-label="Emotes"><AppIcon name="smile" /></button>
           </div>
           {showEmotes && (
             <div style={{ position: "absolute", left: 10, bottom: 70, display: "flex", gap: 6, padding: 6, border: "3px solid #0e1113", borderRadius: 8, background: "#1b2023ee", animation: "imp-popIn .2s" }}>
@@ -962,8 +963,8 @@ function PlayView({ T, lang, me, pub, secret, relay, others, mine, send, alive, 
           {showSab && !pub.sabotage && sabMs === 0 && (
             <div style={{ position: "absolute", right: 110, bottom: 120, display: "flex", flexDirection: "column", gap: 8, padding: 10, border: "3px solid #0e1113", borderRadius: 8, background: "#1b2023f0", animation: "imp-popIn .2s" }}>
               <div className="lbl" style={{ color: "#c9a2ff" }}>{T.sabotage}</div>
-              <button type="button" className="btn btn-s btn-sm" onClick={() => { send({ k: "sabotage", kind: "lights" }); setShowSab(false); }}>💡 {T.lightsOut}</button>
-              <button type="button" className="btn btn-r btn-sm" onClick={() => { send({ k: "sabotage", kind: "alarm" }); setShowSab(false); }}>🚨 {T.fireAlarm}</button>
+              <button type="button" className="btn btn-s btn-sm" onClick={() => { send({ k: "sabotage", kind: "lights" }); setShowSab(false); }}><AppIcon name="bulb" /> {T.lightsOut}</button>
+              <button type="button" className="btn btn-r btn-sm" onClick={() => { send({ k: "sabotage", kind: "alarm" }); setShowSab(false); }}><AppIcon name="siren" /> {T.fireAlarm}</button>
             </div>
           )}
         </>
@@ -984,7 +985,7 @@ function PlayView({ T, lang, me, pub, secret, relay, others, mine, send, alive, 
 
 const clamp = (v: number, m: number) => Math.max(-m, Math.min(m, v));
 
-function ActBtn({ label, icon, color, disabled, onClick, small }: { label: string; icon: string; color: string; disabled: boolean; onClick: () => void; small?: boolean }) {
+function ActBtn({ label, icon, color, disabled, onClick, small }: { label: string; icon: React.ReactNode; color: string; disabled: boolean; onClick: () => void; small?: boolean }) {
   const s = small ? "clamp(46px,9.5dvh,64px)" : "clamp(54px,12dvh,84px)";
   return (
     <button type="button" onClick={onClick} disabled={disabled}
@@ -1011,7 +1012,7 @@ function FusePanel({ T, onClose, onFixed }: { T: GStrings; onClose: () => void; 
     <div style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(14,17,19,0.8)", display: "flex", flexDirection: "column", padding: 12 }}>
       <Fit><div className="plate" style={{ width: "min(420px,100%)", margin: "0 auto", animation: "imp-popIn .2s" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <div><div className="lbl lbl-y">⚡ {FUSE.label}</div><div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)" }}>{T.fuseHelp}</div></div>
+          <div><div className="lbl lbl-y"><AppIcon name="bolt" /> {FUSE.label}</div><div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)" }}>{T.fuseHelp}</div></div>
           <button type="button" className="sq btn-s" onClick={onClose}>✕</button>
         </div>
         <div style={{ display: "flex", justifyContent: "space-around", padding: "14px 6px", border: "3px solid #0e1113", borderRadius: 6, background: "#1b2023" }}>
@@ -1032,7 +1033,7 @@ function MiniMap({ onClose, me, todo, doneList, books, T, sabotage, room }: { on
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 60, background: "#0e1113", display: "flex", flexDirection: "column", padding: 10, gap: 8 }} onPointerDown={(e) => e.stopPropagation()}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-        <span className="lbl lbl-y">🗺 {T.map} — ECYR English</span>
+        <span className="lbl lbl-y"><AppIcon name="map" /> {T.map} — ECYR English</span>
         <button type="button" className="sq btn-s" onClick={onClose}>✕</button>
       </div>
       <span className="lbl" style={{ display: "flex", gap: "4px 14px", flexWrap: "wrap" }}>

@@ -8,6 +8,7 @@ import type { WsSection } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
 import { VocabPic } from '@/components/ui/VocabPic';
+import { ScoreIcon } from './ScoreIcon';
 
 export type Answer = number | string | string[] | undefined;
 export type Verdict = 'right' | 'almost' | 'wrong';
@@ -146,7 +147,7 @@ export function QuestionSet({
         ) : (
           <>
             <span className="text-[17px] font-bold">
-              {right}/{questions.length} {right === questions.length ? '🏆' : right >= questions.length * 0.7 ? '👏' : '💪'}
+              {right}/{questions.length} <ScoreIcon tier={right === questions.length ? 'top' : right >= questions.length * 0.7 ? 'good' : 'try'} />
             </span>
             <Button variant="gray" onClick={() => (setAnswers(questions.map(() => undefined)), setChecked(false))}>
               <RotateCcw size={16} /> Try again

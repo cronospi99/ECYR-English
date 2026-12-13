@@ -8,6 +8,7 @@ import { fmtClock, fmtDuration, type PodcastEpisode } from '@/lib/podcasts';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 // ------------------------------------------------------------------ levels --
 
@@ -327,7 +328,7 @@ export function ListeningGuide({ ep, level, now }: { ep: PodcastEpisode; level: 
           <Button variant="gray" onClick={() => (setN(emptyNotes(g)), setDone(false))}>
             <RotateCcw size={15} /> Clear
           </Button>
-          {done && <span className="text-ink-green text-[14px] font-semibold">Saved to your progress! 🎧</span>}
+          {done && <span className="text-ink-green text-[14px] font-semibold">Saved to your progress! <AppIcon name="headphones" /></span>}
         </div>
       </Step>
       <p className="text-label-2 px-1 text-[12px]">Your notes are saved as a draft on this device.</p>

@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Dices } from 'lucide-react';
 import { tick, useSpace, type WidgetProps } from '../util';
 import { Act, Stepper } from './ui';
+import { AppIcon } from '@/components/icons';
 
 interface D {
   n: number;
@@ -83,7 +84,8 @@ export default function Dice({ data, set, focused }: WidgetProps<D>) {
         ))}
       </button>
       <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3">
-        <Stepper value={n} min={1} max={6} onChange={(k) => set({ n: k })} label="🎲" />
+        <Stepper value={n} min={1} max={6} onChange={(k) => set({ n: k })} label={<AppIcon name="dice" size={18} title="Dice" />} />
+
         <Act solid color="var(--orange)" onClick={roll} className="px-5">
           <Dices size={20} /> Roll
         </Act>

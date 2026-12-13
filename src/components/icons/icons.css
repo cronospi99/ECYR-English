@@ -1,0 +1,9 @@
+/* ECYR icon set — see AppIcon.tsx. Duotone by default: strokes in currentColor, `.f` shapes filled with a soft tint of it. */
+.ecyr-icon { display: inline-block; flex-shrink: 0; vertical-align: -0.16em; overflow: visible; }
+.ecyr-icon .f { fill: currentColor; fill-opacity: 0.2; }
+.ecyr-icon .p { fill: currentColor; stroke: none; }
+.ecyr-icon.line .f { fill: none; }
+/* Toon (1930s rubber-hose menus): ink outline, solid colour fill. Set the fill with `color`, the ink with --icon-ink. */
+.ecyr-icon.toon { stroke: var(--icon-ink, #14100C); }
+.ecyr-icon.toon .f { fill: currentColor; fill-opacity: 1; }
+.ecyr-icon.toon .p { fill: var(--icon-ink, #14100C); }

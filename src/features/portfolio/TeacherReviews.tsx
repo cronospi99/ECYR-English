@@ -4,6 +4,7 @@ import { loadMyReviews, type Review } from '@/lib/reviews';
 import { EXAM_SECTIONS, PASS_PCT } from '@/content/exams';
 import { relativeTime } from '@/lib/date';
 import { cn } from '@/lib/cn';
+import { AppIcon, UiIcon } from '@/components/icons';
 
 const fmt = (g: number) => g.toFixed(1).replace('.', ',');
 
@@ -37,7 +38,7 @@ export function TeacherReviews() {
                   className={cn('inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-[12px] px-1.5 text-[16px] font-bold tabular-nums', pass === null ? 'bg-fill-2' : 'text-white')}
                   style={pass === null ? undefined : { background: pass ? 'var(--green)' : 'var(--red)' }}
                 >
-                  {r.grade != null ? fmt(r.grade) : r.score != null ? r.score : '💬'}
+                  {r.grade != null ? fmt(r.grade) : r.score != null ? r.score : <AppIcon name="chat" size={20} title="Comments" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[15px] font-semibold">{r.title || 'Work reviewed'}</span>
@@ -51,8 +52,9 @@ export function TeacherReviews() {
                   {r.sections && (
                     <div className="flex flex-wrap gap-1.5">
                       {EXAM_SECTIONS.filter((s) => r.sections![s.id] != null).map((s) => (
-                        <span key={s.id} className="bg-fill-2 rounded-full px-2.5 py-1 text-[13px]">
-                          {s.emoji} {s.label} <b className="tabular-nums">{r.sections![s.id]}%</b>
+                        <span key={s.id} className="bg-fill-2 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[13px]">
+                          <UiIcon e={s.emoji} size={14} style={{ color: s.color }} /> {s.label}
+ <b className="tabular-nums">{r.sections![s.id]}%</b>
                         </span>
                       ))}
                     </div>

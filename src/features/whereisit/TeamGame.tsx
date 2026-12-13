@@ -8,6 +8,7 @@ import type { Pub, TeamResult } from '../teamplay/live';
 import { DATA, sceneOf, wordOf, type SceneDef } from './engine';
 import { SceneView, useWidth, type DrawObject } from './Scene';
 import { DEFAULT_WII, WII_LEVELS, phrase, tipFor, validAnswers, wiiGame, type WiiAns, type WiiQ, type WiiSet } from './team';
+import { AppIcon } from '@/components/icons';
 
 const PULSE = `@keyframes wii-pulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 #ffd23f)}50%{transform:scale(1.18);filter:drop-shadow(0 0 10px #ffb800)}}.wii-pulse{animation:wii-pulse .9s ease-in-out infinite}`;
 export const WII_SLUG = 'where-is-it';
@@ -86,7 +87,7 @@ function Reveal({ pub }: { pub: Pub }) {
           {shown.map((a, i) => <li key={`${a.rel}|${a.anchor}`} className={cn('rounded-xl px-3 py-1 text-[18px] font-extrabold', i === 0 ? 'bg-[#2fd27a] text-[#062a15]' : 'bg-[#d8f8e4] text-[#0a5a2c]')}>{ansPhrase(q, a)}</li>)}
           {valid.length > shown.length && <li className="px-2 py-1 text-[15px] font-bold opacity-60">+{valid.length - shown.length} más</li>}
         </ul>
-        {[...tips].map(([tip, who]) => <p key={tip} className="mt-3 rounded-xl bg-[#fff6d6] px-3 py-2 text-[15px] font-semibold text-[#5a4300]" data-testid="wii-tip">💡 <b>{who.join(', ')}:</b> {tip}</p>)}
+        {[...tips].map(([tip, who]) => <p key={tip} className="mt-3 rounded-xl bg-[#fff6d6] px-3 py-2 text-[15px] font-semibold text-[#5a4300]" data-testid="wii-tip"><AppIcon name="bulb" /> <b>{who.join(', ')}:</b> {tip}</p>)}
       </section>
     </div>
   );

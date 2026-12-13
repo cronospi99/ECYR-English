@@ -18,6 +18,7 @@
  * the app keeps working as v1 and hides those tools (`BoardBundle.v2`).
  */
 import type { RealtimeChannel } from '@supabase/supabase-js';
+import { stripHighlights } from '@/lib/highlights';
 import { supabase } from './supabase';
 
 export type BoardLayout = 'jam' | 'columns' | 'story';
@@ -223,7 +224,7 @@ function friendly(e: unknown): BoardError {
   if (/BOARD_CLOSED/.test(msg)) return new BoardError('closed', 'Your teacher closed this board.');
   if (/BOARD_NOT_FOUND/.test(msg)) return new BoardError('not_found', 'This board doesn’t exist or isn’t for your class.');
   if (/CARD_NOT_FOUND/.test(msg)) return new BoardError('not_found', 'That card no longer exists.');
-  if (/BOARD_LOCKED/.test(msg)) return new BoardError('locked', 'The board is locked 🔒');
+  if (/BOARD_LOCKED/.test(msg)) return new BoardError('locked', 'The board is locked');
   if (/CARD_LIMIT/.test(msg)) return new BoardError('other', /full/.test(msg) ? 'The board is full (400 cards).' : 'Maximum 40 cards per person.');
   if (/LINK_EXISTS/.test(msg)) return new BoardError('other', 'They are already connected.');
   if (/LINK_LIMIT/.test(msg)) return new BoardError('other', /full/.test(msg) ? 'Too many arrows (300).' : 'Maximum 60 arrows per person.');
@@ -497,7 +498,7 @@ export function exportRows(bundle: BoardBundle, names: boolean) {
   return sorted.map((c, i) => ({
     n: i + 1,
     group: groupLabel(board, c, i),
-    text: c.text,
+    text: stripHighlights(c.text),
     author: names ? (c.author_name ?? (c.mine ? 'Yo' : '')) : '',
     color: COLOR_STYLE[c.color].label,
     likes: c.likes,
@@ -516,12 +517,12 @@ export function boardToText(bundle: BoardBundle, names: boolean): string {
       lines.push('', `## ${group}`);
     }
     const head = board.layout === 'story' ? `${r.group}: ` : '• ';
-    lines.push(`${head}${r.text || '(dibujo)'}${r.author ? ` — ${r.author}` : ''}${r.likes ? ` (❤️ ${r.likes})` : ''}`);
+    lines.push(`${head}${r.text || '(dibujo)'}${r.author ? ` — ${r.author}` : ''}${r.likes ? ` (♥ ${r.likes})` : ''}`);
   }
   if (bundle.links.length) {
     const text = (id: string) => {
       const c = bundle.cards.find((x) => x.id === id);
-      return c ? `«${(c.text || '(dibujo)').slice(0, 60)}»` : '?';
+      return c ? `«${(stripHighlights(c.text) || '(dibujo)').slice(0, 60)}»` : '?';
     };
     const sign: Record<LinkKind, string> = { arrow: '→', line: '—', double: '↔' };
     lines.push('', '## Conexiones');

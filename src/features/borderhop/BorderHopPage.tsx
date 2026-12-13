@@ -26,7 +26,8 @@ import { COUNTRIES } from './data/countries';
 import { LONG_FROM, PRESET_MIN_BETWEEN, PRESET_ROUTES, randomPreset } from './data/routes';
 import { bfs, evaluate, findCountry, hint, isFree, LEVEL_RULES, makePuzzle, NAME_MODE, newPuzzle, optimalRoute, result, suggest, type FixedLevel, type Level, type Mark, type Puzzle } from './game';
 import type { Globe } from './globe';
-import { FOCI, FOCUS_LABEL, makeChallenge, type Challenge, type Focus } from './language';
+import { AppIcon, UiIcon } from '@/components/icons';
+import { FOCI, FOCUS_ICON, FOCUS_LABEL, makeChallenge, type Challenge, type Focus } from './language';
 import { WheelOverlay, WheelSvg } from './Wheel';
 import '@/features/events/menu/menu.css';
 import './borderhop.css';
@@ -199,7 +200,7 @@ function Menu(p: MenuProps) {
 
       <main className="bx-secs">
         <section className="bx-sec how" aria-labelledby="bx-how">
-          <h2 id="bx-how"><span className="ic" aria-hidden>🗺️</span>{t('How to play', 'Cómo se juega')}</h2>
+          <h2 id="bx-how"><span className="ic" aria-hidden><AppIcon name="map" variant="toon" style={{ color: 'var(--blue)' }} /></span>{t('How to play', 'Cómo se juega')}</h2>
           <ol>
             <li>{t('The wheel picks a student.', 'La ruleta elige a un estudiante.')}</li>
             <li>{t('The student says the next country in English. You type it.', 'El estudiante dice el siguiente país en inglés. Tú lo escribes.')}</li>
@@ -210,17 +211,17 @@ function Menu(p: MenuProps) {
             <li><Dot mark="green" />{t('Best route', 'Ruta óptima')} <b>+{ROUTE_POINTS.green}</b></li>
             <li><Dot mark="yellow" />{t('Connected, longer way', 'Conectado, ruta más larga')} <b>+{ROUTE_POINTS.yellow}</b></li>
             <li><Dot mark="gray" />{t('Not connected yet', 'Aún sin conectar')} <b>+0</b></li>
-            <li><span aria-hidden style={{ fontSize: 20 }}>⭐</span>{t('Challenge right', 'Reto correcto')} <b>+{CHALLENGE_POINTS}</b></li>
+            <li><span aria-hidden style={{ fontSize: 20 }}><AppIcon name="star" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Challenge right', 'Reto correcto')} <b>+{CHALLENGE_POINTS}</b></li>
           </ul>
           <p className="bx-small">{t('Big islands connect by sea. To change continents you need a country with land on the other side, like France or Spain.', 'Las islas grandes se conectan por mar. Para cambiar de continente se necesita un país con territorio al otro lado, como Francia o España.')}</p>
         </section>
 
         <section className="bx-sec focus" aria-labelledby="bx-focus">
-          <h2 id="bx-focus"><span className="ic" aria-hidden>🎯</span>{t('English focus', 'Tema de inglés')}</h2>
+          <h2 id="bx-focus"><span className="ic" aria-hidden><AppIcon name="target" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('English focus', 'Tema de inglés')}</h2>
           <p>{t('Challenges come from the topics you turn on.', 'Los retos salen de los temas que actives.')}</p>
           {FOCI.map((f) => (
             <button key={f} type="button" className="bx-tog" aria-pressed={p.foci.includes(f)} onClick={() => toggle(f)} data-testid={`bh-focus-${f}`}>
-              <span className="em" aria-hidden>{FOCUS_LABEL[f].emoji}</span>{t(FOCUS_LABEL[f].en, FOCUS_LABEL[f].es)}
+              <span className="em" aria-hidden><AppIcon name={FOCUS_ICON[f]} variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t(FOCUS_LABEL[f].en, FOCUS_LABEL[f].es)}
               <span className="box" aria-hidden>{p.foci.includes(f) && '✓'}</span>
             </button>
           ))}
@@ -228,7 +229,7 @@ function Menu(p: MenuProps) {
         </section>
 
         <section className="bx-sec class" aria-labelledby="bx-class">
-          <h2 id="bx-class"><span className="ic" aria-hidden>🎡</span>{t('Your class', 'Tu clase')}</h2>
+          <h2 id="bx-class"><span className="ic" aria-hidden><AppIcon name="wheel" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('Your class', 'Tu clase')}</h2>
           <div className="bx-seg" role="group" aria-label={t('Where the names come from', 'De dónde salen los nombres')}>
             <button type="button" aria-pressed={p.src === 'class'} onClick={() => p.setSrc('class')} disabled={!p.rosterCount}>{t('My students', 'Mis estudiantes')}{p.rosterCount ? ` (${p.rosterCount})` : ''}</button>
             <button type="button" aria-pressed={p.src === 'custom'} onClick={() => p.setSrc('custom')} data-testid="bh-src-custom">{t('Type a list', 'Escribir lista')}</button>
@@ -290,7 +291,7 @@ function FreePicker({ world, route, setRoute, between: n }: { world: World | nul
 
   return (
     <section className="bx-sec bx-free" aria-labelledby="bx-free" data-testid="bh-free">
-      <h2 id="bx-free"><span className="ic" aria-hidden>🧭</span>{t('Free mode: your route', 'Modo libre: tu ruta')}</h2>
+      <h2 id="bx-free"><span className="ic" aria-hidden><AppIcon name="compass" variant="toon" style={{ color: 'var(--blue)' }} /></span>{t('Free mode: your route', 'Modo libre: tu ruta')}</h2>
       <p>{t('Any country works. There is no guess limit: the game ends when you arrive or give up.', 'Sirve cualquier país. No hay límite de intentos: la partida termina al llegar o al rendirse.')}</p>
       <datalist id="bx-all-countries">{ALL_NAMES.map((nm) => <option key={nm} value={nm} />)}</datalist>
       <div className="bx-fields">
@@ -527,14 +528,14 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
         <div className="bx-panel bx-turn">
           {hasWheel && (
             <>
-              <h3><span aria-hidden>🎡</span>{t('Turn', 'Turno')}</h3>
+              <h3><span aria-hidden><AppIcon name="wheel" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('Turn', 'Turno')}</h3>
               <div className="bx-who" aria-live="polite">
                 {student ? <span key={student + guesses.length} className="nm" data-testid="bh-student">{student}</span> : <span className="q">{t('Spin the wheel to pick a student.', 'Gira la ruleta para elegir a alguien.')}</span>}
               </div>
               {student && !over && <p className="q" style={{ margin: 0, font: "600 18px 'Fredoka', sans-serif" }}>{t('Which country is next?', '¿Qué país sigue?')}</p>}
             </>
           )}
-          {!hasWheel && <h3><span aria-hidden>🌍</span>{t('Which country is next?', '¿Qué país sigue?')}</h3>}
+          {!hasWheel && <h3><span aria-hidden><AppIcon name="globe" variant="toon" style={{ color: 'var(--blue)' }} /></span>{t('Which country is next?', '¿Qué país sigue?')}</h3>}
           {!over && (
             <form onSubmit={onSubmit} className="bx-form" autoComplete="off">
               <label htmlFor="bh-input" className="sr-only">{t('Country in English', 'País en inglés')}</label>
@@ -561,11 +562,11 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
 
         {hasWheel && (
           <div className="bx-panel">
-            <h3><span aria-hidden>🏆</span>{t('Points', 'Puntos')}</h3>
+            <h3><span aria-hidden><AppIcon name="trophy" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Points', 'Puntos')}</h3>
             <ol className="bx-board" data-testid="bh-board">
               {ranking.slice(0, 8).map(([n, s], i) => (
                 <li key={n} className={cn(n === student && 'me', n === bump && 'bump')}>
-                  <span className="rk">{s > 0 && i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span><span className="pn">{n}</span><span className="pt">{s}</span>
+                  <span className="rk">{s > 0 && i < 3 ? <UiIcon e={['🥇', '🥈', '🥉'][i]} variant="toon" /> : i + 1}</span><span className="pn">{n}</span><span className="pt">{s}</span>
                 </li>
               ))}
             </ol>
@@ -575,7 +576,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
 
         {guesses.length > 0 && (
           <div className="bx-panel">
-            <h3><span aria-hidden>🧳</span>{t('Countries said', 'Países dichos')}</h3>
+            <h3><span aria-hidden><AppIcon name="suitcase" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('Countries said', 'Países dichos')}</h3>
             <ol className="bx-list" data-testid="bh-guesses">
               {guesses.map((c) => { const m = board.marks.get(c) ?? 'gray'; return <li key={c} data-mark={m}><Dot mark={m} />{name(c)}</li>; })}
             </ol>
@@ -629,7 +630,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
               const place = top.findIndex(([x]) => x === n);
               return (
                 <div key={n} style={{ minHeight: [190, 150, 120][place], animationDelay: `${300 + place * 180}ms` }}>
-                  <span className="md" aria-hidden>{['🥇', '🥈', '🥉'][place]}</span>
+                  <span className="md" aria-hidden><UiIcon e={['🥇', '🥈', '🥉'][place]} variant="toon" /></span>
                   <span className="w">{n}</span>
                   <span className="n">{s} {t('points', 'puntos')}</span>
                 </div>

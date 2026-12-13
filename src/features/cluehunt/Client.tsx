@@ -9,6 +9,7 @@ import { EMBLEMS, shortLabel } from './art';
 import { THEMES, Emb, Fx, HeroMark, Meter, Shell, useBi, useFr, useTheme } from './themes';
 import { HuntClient, cleanName, probeRoom } from './live';
 import { sfx, unlockAudio } from './sfx';
+import { AppIcon } from '@/components/icons';
 
 const ls = {
   get: (k: string) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } },
@@ -160,7 +161,7 @@ export function HuntPlay() {
           </>
         )}
       </main>
-      {ph === 'paused' && <div className="ch-pause" role="alert"><div><div style={{ fontSize: 60 }} aria-hidden>⏸</div><B stack en="Paused by your teacher" fr="En pause par ton enseignant" /></div></div>}
+      {ph === 'paused' && <div className="ch-pause" role="alert"><div><div style={{ fontSize: 60 }} aria-hidden><AppIcon name="pause" size={60} /></div><B stack en="Paused by your teacher" fr="En pause par ton enseignant" /></div></div>}
     </Shell>
   );
 }
@@ -223,7 +224,7 @@ function TopBar({ name, emb, pack, prog, opts, time, rank, round }: { name: stri
     <header className="ch-bar" style={{ flexWrap: 'wrap' }}>
       <div className="nm"><Emb id={emb} size={34} /><span>{name}</span></div>
       <span className="ch-chip" aria-label="Points"><b>{score(prog)}</b> pts</span>
-      {time && <span className="ch-chip" aria-label={t('Time', 'Temps')}>⏱ {time}</span>}
+      {time && <span className="ch-chip" aria-label={t('Time', 'Temps')}><AppIcon name="timer" /> {time}</span>}
       <div style={{ flexBasis: '100%', display: 'flex', alignItems: 'center', gap: 10 }}>
         <div className="ch-prog" style={{ flex: 1 }} role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t('Cards', 'Cartes')}><b style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
         <span style={{ fontWeight: 700, fontSize: 14 }}>{done}/{total} <N n={total} bare en={['card', 'cards']} fr={['carte', 'cartes']} />{rank ? <> · #{rank}</> : null}</span>
@@ -267,7 +268,7 @@ function Board({ pack, round, prog, opts, api, onNext, last }: { pack: HuntPack;
         {hasPassage ? (
           <div className="ch-passage" data-open={story}>
             <button type="button" className="ph" aria-expanded={story} aria-controls={`ps-${cp.id}`} onClick={() => setStory(!story)}>
-              <span aria-hidden>📖</span><B en="Read the story" fr="Lire l’histoire" /><span className="chev" aria-hidden>{story ? '▲' : '▼'}</span>
+              <span aria-hidden><AppIcon name="book" /></span><B en="Read the story" fr="Lire l’histoire" /><span className="chev" aria-hidden>{story ? '▲' : '▼'}</span>
             </button>
             {story && <div id={`ps-${cp.id}`} className="pt" lang="en">{cp.passage!.en.split(/\n+/).filter(Boolean).map((x, k) => <p key={k}>{x}</p>)}{fr && cp.passage!.fr && cp.passage!.fr.split(/\n+/).filter(Boolean).map((x, k) => <p key={'f' + k} className="fr" lang="fr">{x}</p>)}</div>}
           </div>
@@ -298,7 +299,7 @@ function Card({ c, num, pack, prog, api, say }: { c: HuntCard; num: string; pack
   const choice = c.kind === 'mc' || c.kind === 'tf';
   const ans = answerOf(c);
   const handle = (r: SolveResult) => {
-    if (r.ok) { sfx.ok(); setFb(null); say(`+${r.pts} pts ✨`, 'ok'); }
+    if (r.ok) { sfx.ok(); setFb(null); say(`+${r.pts} pts`, 'ok'); }
     else if (r.reason === 'miss') { sfx.bad(); setShake(Date.now()); say(fr ? 'Not this time · Pas cette fois' : 'Not this time', 'bad'); }
     else if (r.reason === 'nudge') { sfx.tap(); setFb({ kind: 'nudge', n: Date.now() }); }
     else { sfx.bad(); setShake(Date.now()); setFb({ kind: 'bad', n: Date.now() }); say(fr ? 'Not yet… · Pas encore…' : 'Not yet…', 'bad'); }
@@ -343,7 +344,7 @@ function Card({ c, num, pack, prog, api, say }: { c: HuntCard; num: string; pack
         <div className={`ch-ans ${s.miss ? 'miss' : ''}`} role="status">
           {s.miss && <div className="mm"><B en="Not this time." fr="Pas cette fois." /></div>}
           <b>{s.miss ? <B en="The correct answer: " fr="La bonne réponse : " /> : '✓ '}{ans.en}</b>{fr && ans.fr && ans.fr !== ans.en && <em className="ch-fr" style={{ fontFamily: 'var(--font-display)' }}> · {ans.fr}</em>}
-          <div className="ff">💡 {c.funFact.en}{fr && c.funFact.fr && <><br /><em>{c.funFact.fr}</em></>}</div>
+          <div className="ff"><AppIcon name="bulb" /> {c.funFact.en}{fr && c.funFact.fr && <><br /><em>{c.funFact.fr}</em></>}</div>
         </div>
       ) : (
         <>
@@ -363,8 +364,8 @@ function Card({ c, num, pack, prog, api, say }: { c: HuntCard; num: string; pack
               </div>
             </>
           )}
-          {hinted && (c.kind === 'mc' ? <div className="ch-hint" role="note">💡 <B en="50/50: two wrong answers were removed." fr="50/50 : deux mauvaises réponses ont été retirées." /></div>
-            : hasHint ? <div className="ch-hint" role="note">💡 {c.hint!.en}{fr && c.hint!.fr && <><br /><span className="fr">{c.hint!.fr}</span></>}</div> : null)}
+          {hinted && (c.kind === 'mc' ? <div className="ch-hint" role="note"><AppIcon name="bulb" /> <B en="50/50: two wrong answers were removed." fr="50/50 : deux mauvaises réponses ont été retirées." /></div>
+            : hasHint ? <div className="ch-hint" role="note"><AppIcon name="bulb" /> {c.hint!.en}{fr && c.hint!.fr && <><br /><span className="fr">{c.hint!.fr}</span></>}</div> : null)}
           {!hinted && (c.kind !== 'tf' || hasHint) && (ask ? (
             <div className="ch-hint" role="alert">
               <B stack en={`A hint costs ${pack.scoring.hintCost} points. Use it?`} fr={`Un indice coûte ${pack.scoring.hintCost} points. L’utiliser ?`} />
@@ -374,7 +375,7 @@ function Card({ c, num, pack, prog, api, say }: { c: HuntCard; num: string; pack
               </div>
             </div>
           ) : (
-            <button type="button" className="ch-link" onClick={() => setAsk(true)}>💡 {c.kind === 'mc' ? <B en="50/50" fr="50/50" /> : <B en="Hint" fr="Indice" />} (−{pack.scoring.hintCost})</button>
+            <button type="button" className="ch-link" onClick={() => setAsk(true)}><AppIcon name="bulb" /> {c.kind === 'mc' ? <B en="50/50" fr="50/50" /> : <B en="Hint" fr="Indice" />} (−{pack.scoring.hintCost})</button>
           ))}
         </>
       )}

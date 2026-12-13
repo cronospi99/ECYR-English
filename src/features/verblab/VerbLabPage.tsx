@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { VisualsFor } from '@/components/visuals/UnitVisuals';
 import { Page } from '@/components/ui/Page';
@@ -6,17 +6,18 @@ import { Segmented } from '@/components/ui/Segmented';
 import { AcademicVerbs } from './academic';
 import { IrregularPatterns } from './irregular';
 import { EdSoundDrill, EdSoundRules, PhrasalFamilies, VerbExplorer, VerbFormsQuiz, VerbPatterns, WithVerbLab } from './components';
+import { AppIcon } from '@/components/icons';
 
 const TenseLab = lazy(() => import('@/features/grammar/tenses/TenseTools').then((m) => ({ default: m.TenseLab })));
 
 type Tab = 'verbs' | 'irregular' | 'academic' | 'ed' | 'quiz' | 'tenses' | 'phrasal' | 'patterns';
-const TABS: { value: Tab; label: string }[] = [
+const TABS: { value: Tab; label: ReactNode }[] = [
   { value: 'verbs', label: 'Verbs' },
   { value: 'irregular', label: 'Irregulars by pattern' },
-  { value: 'academic', label: '🎓 C1 academic' },
+  { value: 'academic', label: <><AppIcon name="gradcap" /> C1 academic</> },
   { value: 'ed', label: '-ed pronunciation' },
   { value: 'quiz', label: 'Forms quiz' },
-  { value: 'tenses', label: '⏱ Verb tenses' },
+  { value: 'tenses', label: <><AppIcon name="timer" /> Verb tenses</> },
   { value: 'phrasal', label: 'Phrasal verbs' },
   { value: 'patterns', label: 'Patterns' },
 ];

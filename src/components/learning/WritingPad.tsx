@@ -129,7 +129,7 @@ export function WritingPad({
 
   const selfCheck = () => {
     award({ kind: 'writing', title, skill: 'writing', xp: 15, level: level as CefrLevel, ref: 'practice:writing' });
-    setFeedback('✅ Text saved. Check the criteria list and tick the ones you meet.');
+    setFeedback('Text saved. Check the criteria list and tick the ones you meet.');
     setFeedbackFor(null);
   };
 

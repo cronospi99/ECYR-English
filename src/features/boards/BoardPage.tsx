@@ -28,6 +28,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { AppIcon, UiIcon } from '@/components/icons';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Misc';
 import { JoinQr, QrOverlay } from '@/components/ui/JoinQr';
@@ -55,6 +56,7 @@ import {
 import { useLiveBoard } from './useLiveBoard';
 import { Composer } from './Composer';
 import { StickyCard, LikeButton, authorLabel } from './StickyCard';
+import { cardHtml } from './RichText';
 import { ColumnsView, JamCanvas, StoryView } from './layouts';
 import { AccessSheet, PrivateBadge } from './AccessPicker';
 
@@ -220,12 +222,12 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
               animate={{ opacity: 1, y: 0 }}
               className={cn('bg-card shadow-card font-rounded max-w-full rounded-full px-4 py-1.5 text-center font-semibold', presenting ? 'text-[26px]' : 'text-[15px] sm:text-[17px]')}
             >
-              💭 {board.prompt}
+              <AppIcon name="thinking" className="text-ink-purple mr-1.5" />{board.prompt}
             </motion.div>
           )}
           {closed && <Pill tone="var(--red)">Closed</Pill>}
-          {!isTeacher && board.locked && <Pill tone="var(--orange)">🔒 Locked</Pill>}
-          {!isTeacher && !board.show_names && <Pill tone="var(--indigo)">🙈 Anonymous</Pill>}
+          {!isTeacher && board.locked && <Pill tone="var(--orange)"><AppIcon name="lock" className="mr-1" />Locked</Pill>}
+          {!isTeacher && !board.show_names && <Pill tone="var(--indigo)"><AppIcon name="mask" className="mr-1" />Anonymous</Pill>}
         </div>
       ) : null}
 
@@ -254,8 +256,8 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
 
         {cards.length === 0 && board.layout === 'jam' && (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-            <motion.div animate={{ rotate: [-6, 6, -6], y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="text-[56px]">
-              🗒️
+            <motion.div animate={{ rotate: [-6, 6, -6], y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="text-ink-orange">
+              <AppIcon name="note" size={60} variant="toon" className="text-[#ffd84d]" />
             </motion.div>
             <p className="text-title-3">Be the first!</p>
             {canAdd && <p className="text-label-2 text-[15px]">Tap + to add an idea</p>}
@@ -399,7 +401,7 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
           onSave={(members) => {
             setAccessOpen(false);
             void api.setBoard({ members });
-            api.say(members ? `🔒 Privado · ${members.length}` : '👥 Toda la clase');
+            api.say(members ? `Privado · ${members.length}` : 'Toda la clase');
           }}
         />
       )}
@@ -502,7 +504,7 @@ function TopBar({
         title={L.label}
         aria-label={L.label}
       >
-        {L.emoji}
+        <UiIcon e={L.emoji} />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1.5">
@@ -519,8 +521,8 @@ function TopBar({
             <span className="relative h-2 w-2 rounded-full" style={{ background: status.c }} />
           </span>
           <span className="hidden sm:inline">{status.t} ·</span>
-          <span className="tabular-nums">🗒 {bundle.cards.length}</span>
-          <span className="tabular-nums">· 👥 {people}</span>
+          <span className="inline-flex items-center gap-1 tabular-nums"><AppIcon name="note" />{bundle.cards.length}</span>
+          <span className="inline-flex items-center gap-1 tabular-nums">· <AppIcon name="team" />{people}</span>
           {board.member_count !== null && (
             <button type="button" onClick={onAccess} disabled={!isTeacher || presenting || !bundle.v2} aria-label={`Privado · ${board.member_count}`} className="ml-0.5 sm:hidden">
               <PrivateBadge count={board.member_count} short className="py-0 text-[11px]" />
@@ -570,11 +572,11 @@ function TopBar({
                             }}
                           >
                             <span className="flex-1">Who can join</span>
-                            <span className="text-label-2 text-[13px]">{board.member_count === null ? 'All' : `🔒 ${board.member_count}`}</span>
+                            <span className="text-label-2 text-[13px]">{board.member_count === null ? 'All' : <><AppIcon name="lock" className="mr-0.5" />{board.member_count}</>}</span>
                           </MenuItem>
                         ) : (
                           <div className="text-label-2 px-4 py-2 text-[12px] leading-snug">
-                            ✨ Formas, flechas y muros privados: ejecuta <code className="bg-fill rounded px-1">18_live_boards_v2.sql</code>
+                            <AppIcon name="sparkles" className="mr-1" />Formas, flechas y muros privados: ejecuta <code className="bg-fill rounded px-1">18_live_boards_v2.sql</code>
                           </div>
                         )}
                         <div className="bg-separator mx-3 my-1 h-px" />
@@ -583,7 +585,7 @@ function TopBar({
                           onClick={() => {
                             setMenu(false);
                             void navigator.clipboard?.writeText(boardToText(bundle, true)).then(
-                              () => say('Text copied ✓'),
+                              () => say('Text copied'),
                               () => say('Could not copy'),
                             );
                           }}
@@ -708,8 +710,8 @@ function CardSheet({
             <StickyCard card={c} image={image} names={names} tape className="min-h-[160px] p-5" />
           </div>
           <div className="text-label-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14px]">
-            {who && <span className="text-label font-semibold">✍️ {who}</span>}
-            {!who && !names && <span>🙈 Anonymous</span>}
+            {who && <span className="text-label inline-flex items-center gap-1 font-semibold"><AppIcon name="pencil" />{who}</span>}
+            {!who && !names && <span className="inline-flex items-center gap-1"><AppIcon name="mask" />Anonymous</span>}
             <span>{new Date(c.created_at).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -862,10 +864,10 @@ function FatalState({ kind, message, next }: { kind: string; message: string; ne
     network: { icon: <WifiOff size={34} />, title: 'Offline', tone: 'var(--orange)' },
     missing: { icon: <Database size={34} />, title: 'The board needs to be enabled', tone: 'var(--purple)' },
     closed: { icon: <Archive size={34} />, title: 'Board closed', tone: 'var(--red)' },
-    not_found: { icon: <span className="text-[34px]">🔍</span>, title: 'We couldn’t find this board', tone: 'var(--blue)' },
+    not_found: { icon: <AppIcon name="search" size={34} />, title: 'We couldn’t find this board', tone: 'var(--blue)' },
     denied: { icon: <LogIn size={34} />, title: 'Sign in', tone: 'var(--blue)' },
   };
-  const m = map[kind] ?? { icon: <span className="text-[34px]">😕</span>, title: 'Something went wrong', tone: 'var(--red)' };
+  const m = map[kind] ?? { icon: <AppIcon name="meh" size={34} />, title: 'Something went wrong', tone: 'var(--red)' };
   return (
     <div className="bg-bg text-label relative flex h-dvh items-center justify-center p-6">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="bg-card shadow-card flex w-full max-w-[420px] flex-col items-center gap-3 rounded-[28px] p-8 text-center">
@@ -904,8 +906,8 @@ function JoinClassState({ code }: { code: string }) {
   return (
     <div className="bg-bg text-label relative flex h-dvh items-center justify-center p-6">
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="bg-card shadow-card flex w-full max-w-[420px] flex-col items-center gap-3 rounded-[28px] p-8 text-center">
-        <span className="flex h-20 w-20 items-center justify-center rounded-[24px] text-[34px]" style={{ background: 'color-mix(in srgb, var(--green) 16%, transparent)' }}>
-          🏫
+        <span className="flex h-20 w-20 items-center justify-center rounded-[24px] text-ink-green" style={{ background: 'color-mix(in srgb, var(--green) 16%, transparent)' }}>
+          <AppIcon name="school" size={40} />
         </span>
         <h1 className="text-title-2">Join the class</h1>
         <p className="text-label-2 text-[15px]">
@@ -979,7 +981,7 @@ function printBoard(bundle: BoardBundle, images: Record<string, { url: string }>
       const r = rows[i]!;
       const head = board.layout === 'columns' && r.group !== group ? `<h2>${esc((group = r.group))}</h2>` : '';
       const img = images[c.id]?.url && /^data:image\/(png|jpeg|webp);base64,/.test(images[c.id]!.url) ? `<img src="${images[c.id]!.url}" alt="">` : '';
-      return `${head}<div class="card" style="background:${COLOR_STYLE[c.color].paper}">${board.layout === 'story' ? `<b class="part">${esc(r.group)}</b>` : ''}${img}<p>${esc(c.text)}</p><small>${esc(r.author)}${c.likes ? ` · ❤ ${c.likes}` : ''}</small></div>`;
+      return `${head}<div class="card" style="background:${COLOR_STYLE[c.color].paper}">${board.layout === 'story' ? `<b class="part">${esc(r.group)}</b>` : ''}${img}<p>${cardHtml(c.text)}</p><small>${esc(r.author)}${c.likes ? ` · ❤ ${c.likes}` : ''}</small></div>`;
     })
     .join('');
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(board.title)}</title><style>

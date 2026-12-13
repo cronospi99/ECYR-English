@@ -7,6 +7,8 @@ import { speak } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { FAMILY_PHOTOS, type Person } from './familyPhotos';
+import { AppIcon } from '@/components/icons';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 
 /**
  * Real-looking family photos to explore: tap a person to hear who they are,
@@ -57,7 +59,7 @@ export function FamilyPhotos({ only }: { only?: string[] }) {
       <div className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-title-3">📸 {photo.title}</h3>
+            <h3 className="text-title-3"><AppIcon name="camera" className="text-ink-pink" /> {photo.title}</h3>
             <p className="text-label-2 text-[14px]">{photo.intro}</p>
           </div>
           <Segmented
@@ -98,7 +100,7 @@ export function FamilyPhotos({ only }: { only?: string[] }) {
             ) : (
               <>
                 <span className="text-[17px] font-bold">
-                  {score}/{photo.questions.length} {score === photo.questions.length ? '🏆' : '👏'}
+                  {score}/{photo.questions.length} <ScoreIcon tier={score === photo.questions.length ? 'top' : 'good'} />
                 </span>
                 <Button size="sm" variant="gray" onClick={() => reset()}>
                   Jugar otra vez

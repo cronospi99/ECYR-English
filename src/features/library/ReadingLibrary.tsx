@@ -14,6 +14,7 @@ import { useProgress } from '@/store/progress';
 import { speak, speakSequence, stopSpeaking } from '@/lib/speech';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
+import { AppIcon } from '@/components/icons';
 
 export const GENRE_ES: Record<string, string> = {
   story: 'Story',
@@ -108,8 +109,8 @@ export function ReadingCard({ r, i = 0, onOpen }: { r: LibReading; i?: number; o
         <span className="text-label-2 mt-0.5 flex items-center gap-1 text-[12.5px]">
           {r.topic} · <Clock size={12} /> {minutes(r.words)} min · {r.questions.length} questions
         </span>
-        {r.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold">🎯 {r.focus}</span>}
-        {r.advisory && <span className="text-ink-orange mt-0.5 block text-[11.5px] font-semibold">⚠︎ Adult topic</span>}
+        {r.focus && <span className="text-ink-indigo mt-1 block text-[12px] font-semibold"><AppIcon name="target" /> {r.focus}</span>}
+        {r.advisory && <span className="text-ink-orange mt-0.5 block text-[11.5px] font-semibold"><AppIcon name="warning" /> Adult topic</span>}
       </span>
     </motion.button>
   );
@@ -181,7 +182,7 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
           <div className="flex items-center gap-2 text-[13px] font-semibold opacity-90">
             <span className="rounded-full bg-white/20 px-2 py-0.5">{r.level}</span> {GENRE_ES[r.genre] ?? r.genre} · {r.topic} · {minutes(r.words)} min
           </div>
-          {r.focus && <div className="mt-1.5 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[12.5px] font-semibold">🎯 Grammar: {r.focus}</div>}
+          {r.focus && <div className="mt-1.5 inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[12.5px] font-semibold"><AppIcon name="target" /> Grammar: {r.focus}</div>}
           <h2 className="mt-2 text-[26px] leading-tight font-extrabold">
             {r.emoji} {r.title}
           </h2>
@@ -193,7 +194,7 @@ export function Reader({ r, onBack, backLabel = 'Library' }: { r: LibReading; on
           >
             {all ? <Square size={14} fill="currentColor" /> : <Volume2 size={16} />} {all ? 'Stop' : 'Listen to the whole reading'}
           </button>
-          {r.advisory && <p className="mt-3 rounded-[10px] bg-black/20 px-3 py-1.5 text-[12.5px]">⚠︎ {r.advisory}</p>}
+          {r.advisory && <p className="mt-3 rounded-[10px] bg-black/20 px-3 py-1.5 text-[12.5px]"><AppIcon name="warning" /> {r.advisory}</p>}
         </div>
         {r.marks && (
           <div className="hairline-b flex flex-wrap items-center gap-1.5 px-5 py-3 sm:px-6">

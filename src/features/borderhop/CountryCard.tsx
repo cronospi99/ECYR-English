@@ -8,7 +8,8 @@ import { cn } from '@/lib/cn';
 import { t } from '@/lib/gameLang';
 import { speak } from '@/lib/speech';
 import type { Mark } from './game';
-import { CLIMATES, countryLang, FOCUS_LABEL, type Challenge, type FoodKind } from './language';
+import { AppIcon } from '@/components/icons';
+import { CLIMATES, countryLang, FOCUS_ICON, type Challenge, type FoodKind } from './language';
 
 export const ROUTE_POINTS: Record<'green' | 'yellow' | 'gray', number> = { green: 3, yellow: 1, gray: 0 };
 export const CHALLENGE_POINTS = 2;
@@ -87,7 +88,7 @@ export function CountryCard({ code, name, mark, student, fact, challenge, won, o
 
           <div className="bx-fact">
             {fact && <>
-              <div className="lbl"><span aria-hidden>💡</span>{t('Fun fact', 'Dato curioso')}</div>
+              <div className="lbl"><span aria-hidden><AppIcon name="bulb" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Fun fact', 'Dato curioso')}</div>
               <p data-testid="bh-fact">{fact}</p>
               <button type="button" className="bx-say" onClick={() => speak(fact)}><Volume2 size={20} aria-hidden />{t('Listen', 'Escuchar')}</button>
             </>}
@@ -99,7 +100,7 @@ export function CountryCard({ code, name, mark, student, fact, challenge, won, o
 
           {challenge ? (
             <div className="bx-ch" data-testid="bh-challenge" data-kind={challenge.kind}>
-              <span className="tag">{challenge.focus.map((f) => FOCUS_LABEL[f].emoji).join(' ')} {challenge.label}</span>
+              <span className="tag">{challenge.focus.map((f) => <AppIcon key={f} name={FOCUS_ICON[f]} variant="toon" style={{ color: 'var(--yellow)', marginRight: 4 }} />)} {challenge.label}</span>
               <div className="pr"><Prompt text={challenge.prompt} /></div>
               {challenge.kind === 'choice' && challenge.options && (
                 <div className={cn('bx-opts', challenge.options.every((o) => o.length < 12) && 'three')}>

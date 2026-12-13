@@ -6,6 +6,7 @@ import { rooms, type Station } from "./map";
 import { sfx } from "./sfx";
 import { Fit } from "../shared/Fit";
 import { vocabArt } from "@/content/vocabArt";
+import { AppIcon } from '@/components/icons';
 
 type Props = { station: Station; level: string; lang: Lang; fake: boolean; onDone: () => void; onClose: () => void };
 
@@ -190,12 +191,12 @@ function OrderTask({ id, tiers, onWin, onMiss }: TaskProps & { id: "unscramble" 
     <div>
       <div className="well" style={{ minHeight: 56, padding: "10px 12px", marginBottom: 14, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
         {built.length ? built.map((w, k) => (
-          <span key={k} style={{ padding: id === "levels" ? "8px 10px" : "4px 8px", border: "2px solid #0e1113", borderRadius: 3, background: id === "levels" ? "#f2efe6" : "#f5c518", color: "#0e1113", fontWeight: 800 }}>{id === "levels" ? "📜 " + w : w}</span>
+          <span key={k} style={{ padding: id === "levels" ? "8px 10px" : "4px 8px", border: "2px solid #0e1113", borderRadius: 3, background: id === "levels" ? "#f2efe6" : "#f5c518", color: "#0e1113", fontWeight: 800 }}>{id === "levels" ? <><AppIcon name="scroll" /> {w}</> : w}</span>
         )) : <span style={{ color: "rgba(242,239,230,0.4)", fontSize: 14 }}>…</span>}
       </div>
       <div className="row" style={{ justifyContent: "center" }}>
         {tiles.map((t) => used.indexOf(t.i) === -1 && (
-          <button key={t.i} type="button" className="opt off" style={{ textTransform: "none", letterSpacing: 0, fontSize: 16 }} onClick={() => tap(t)}>{id === "levels" ? "📜 " + t.w : t.w}</button>
+          <button key={t.i} type="button" className="opt off" style={{ textTransform: "none", letterSpacing: 0, fontSize: 16 }} onClick={() => tap(t)}>{id === "levels" ? <><AppIcon name="scroll" /> {t.w}</> : t.w}</button>
         ))}
       </div>
     </div>
@@ -258,7 +259,7 @@ function AcTask({ onWin, onMiss, lang }: { onWin: () => void; onMiss: () => void
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
       <div style={{ fontSize: 15, color: "rgba(242,239,230,0.8)", textAlign: "center" }}>
-        🧑‍🏫 “{hot} {lang === "es" ? "Ponlo en" : "Set it to"} <b style={{ color: "#f5c518" }}>{ACMSG.numbers[target - 16]}</b> {lang === "es" ? "grados, por favor." : "degrees, please!"}”
+        <AppIcon name="teacher" /> “{hot} {lang === "es" ? "Ponlo en" : "Set it to"} <b style={{ color: "#f5c518" }}>{ACMSG.numbers[target - 16]}</b> {lang === "es" ? "grados, por favor." : "degrees, please!"}”
       </div>
       <div style={{ width: 240, border: "4px solid #0e1113", borderRadius: 10, background: "#e6e2d6", padding: 12, color: "#0e1113", position: "relative", overflow: "hidden", animation: phase === "broken" ? "imp-shake .2s 5" : "none" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -269,7 +270,7 @@ function AcTask({ onWin, onMiss, lang }: { onWin: () => void; onMiss: () => void
           {phase === "broken" ? "ERR" : `${temp}°C`}
         </div>
         <div style={{ display: "flex", justifyContent: "center", fontSize: 34, height: 40 }}>
-          <span style={{ display: "inline-block", animation: phase === "cooling" ? "imp-spin .4s linear infinite" : "none" }}>{phase === "broken" ? "💥" : "🌀"}</span>
+          <span style={{ display: "inline-block", animation: phase === "cooling" ? "imp-spin .4s linear infinite" : "none" }}>{phase === "broken" ? <AppIcon name="burst" style={{ color: "#e23d4f" }} /> : <AppIcon name="fan" />}</span>
         </div>
       </div>
       {phase === "set" && (
@@ -279,7 +280,7 @@ function AcTask({ onWin, onMiss, lang }: { onWin: () => void; onMiss: () => void
           <button type="button" className="btn btn-y" onClick={restart}>{lang === "es" ? "Reiniciar" : "Restart"}</button>
         </div>
       )}
-      {phase === "cooling" && <div style={{ font: "700 15px 'Space Mono',monospace", color: "#3fa7d6" }}>❄️ {lang === "es" ? "Enfriando…" : "Cooling…"}</div>}
+      {phase === "cooling" && <div style={{ font: "700 15px 'Space Mono',monospace", color: "#3fa7d6" }}><AppIcon name="snow" /> {lang === "es" ? "Enfriando…" : "Cooling…"}</div>}
       {phase === "broken" && <div style={{ font: "400 18px 'Archivo Black',sans-serif", color: "#e23d4f", textAlign: "center" }}>{fail}<div style={{ font: "600 13px Archivo,sans-serif", color: "rgba(242,239,230,0.7)", marginTop: 4 }}>{lang === "es" ? "Bueno… lo intentaste. ¡Cuenta!" : "Well… you tried. That counts!"}</div></div>}
     </div>
   );
@@ -308,7 +309,7 @@ function BooksTask({ tiers, onWin, onMiss }: TaskProps) {
       </div>
       <div className="row" style={{ justifyContent: "center" }}>
         {books.filter((b) => !shelf.includes(b)).map((b) => (
-          <button key={b} type="button" className="opt off" style={{ textTransform: "none", letterSpacing: 0, fontSize: 15, background: colors[books.indexOf(b) % 4], color: "#fff" }} onClick={() => tap(b)}>📘 {b}</button>
+          <button key={b} type="button" className="opt off" style={{ textTransform: "none", letterSpacing: 0, fontSize: 15, background: colors[books.indexOf(b) % 4], color: "#fff" }} onClick={() => tap(b)}><AppIcon name="book" /> {b}</button>
         ))}
       </div>
     </div>
@@ -330,7 +331,7 @@ function ScanTask({ onWin, lang }: { onWin: () => void; lang: Lang }) {
       <div style={{ position: "relative", width: 180, height: 170, border: "4px solid #0e1113", borderRadius: 8, background: "#1b2023", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: 50, top: 20, width: 80, height: 130, borderRadius: "40px 40px 12px 12px", background: "#3b4349", border: "3px solid #0e1113" }} />
         {!done && <div style={{ position: "absolute", left: 0, right: 0, height: 6, background: "#7bbf5a", boxShadow: "0 0 18px #7bbf5a", animation: "imp-scanBeam 1.1s ease-in-out infinite alternate" }} />}
-        {done && <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 54, animation: "imp-popIn .3s" }}>✅</div>}
+        {done && <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 54, animation: "imp-popIn .3s", color: "#7bbf5a" }}><AppIcon name="check" size={54} /></div>}
       </div>
       <div style={{ font: "700 14px 'Space Mono',monospace", color: done ? "#7bbf5a" : "#f5c518" }}>{done ? (lang === "es" ? "¡Despejado! Puedes pasar." : "Cleared! You can go in.") : (lang === "es" ? "No te muevas…" : "Hold still…")}</div>
     </div>

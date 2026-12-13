@@ -4,6 +4,7 @@ import { levelMeta } from '@/content/levels';
 import { useProgress, currentLevel } from '@/store/progress';
 import type { AvatarConfig } from '@/store/avatar';
 import { BuilderSvg } from './BuilderSvg';
+import { AppIcon } from '@/components/icons';
 import { PORTRAITS, bgCss, portraitSrc, type BgId, type RingId, type ShapeId } from './options';
 
 /** iOS-style continuous-corner squircle (superellipse n≈5) as a CSS mask. */
@@ -39,7 +40,7 @@ export function initialsOf(name: string) {
       .filter(Boolean)
       .slice(0, 2)
       .map((w) => [...w][0]!.toUpperCase())
-      .join('') || '🙂'
+      .join('')
   );
 }
 
@@ -90,8 +91,9 @@ export function AvatarView({
           letterSpacing: '-0.02em',
         }}
       >
-        {initialsOf(name)}
+        {initialsOf(name) || <AppIcon name="user" size="1.1em" />}
       </span>
+
     );
   }
 
