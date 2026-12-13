@@ -103,7 +103,7 @@ function MobileTopBar() {
             <Link
               to="/teacher"
               aria-label={spaceTitle(fullName)}
-              className="text-ink-orange inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--orange)_14%,transparent)]"
+              className="text-ink-orange relative inline-flex h-8 w-8 items-center justify-center rounded-full after:absolute after:-inset-1.5 after:content-[''] bg-[color-mix(in_srgb,var(--orange)_14%,transparent)]"
             >
               <School size={16} />
             </Link>
@@ -112,7 +112,7 @@ function MobileTopBar() {
             <Link
               to="/tasks"
               aria-label="My tasks"
-              className="text-ink-red inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--red)_13%,transparent)]"
+              className="text-ink-red relative inline-flex h-8 w-8 items-center justify-center rounded-full after:absolute after:-inset-1.5 after:content-[''] bg-[color-mix(in_srgb,var(--red)_13%,transparent)]"
             >
               <ClipboardCheck size={16} />
             </Link>
@@ -131,7 +131,7 @@ function TabBar() {
   return (
     <nav
       aria-label="Tabs"
-      className="material-strong hairline-t pb-safe fixed inset-x-0 bottom-0 z-30 lg:hidden"
+      className="material-strong hairline-t pb-safe fixed inset-x-0 bottom-0 z-30 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:hidden"
     >
       <div className="mx-auto flex h-[52px] max-w-lg items-stretch">
         {NAV.filter((n) => n.tab).map((item) => {
@@ -162,7 +162,7 @@ function SandboxBanner() {
   const set = useSettings((s) => s.set);
   if (!on) return null;
   return (
-    <div role="status" className="sticky top-12 z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--orange)_16%,var(--bg))] px-4 py-2 text-[13px] font-medium lg:top-0">
+    <div role="status" className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--orange)_16%,var(--bg))] px-4 py-2 text-[13px] font-medium lg:top-0">
       <FlaskConical size={15} className="text-ink-orange shrink-0" />
       <span>Free practice mode: your progress is not saved.</span>
       <button type="button" className="text-ink-blue font-semibold" onClick={() => set({ practiceSandbox: false })}>
@@ -187,7 +187,7 @@ function OfflineBanner() {
   }, []);
   if (online) return null;
   return (
-    <div role="status" className="sticky top-12 z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--indigo)_14%,var(--bg))] px-4 py-2 text-center text-[13px] font-medium lg:top-0">
+    <div role="status" className="sticky top-[calc(3rem+env(safe-area-inset-top))] z-20 flex items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--indigo)_14%,var(--bg))] px-4 py-2 text-center text-[13px] font-medium lg:top-0">
       <WifiOff size={15} className="text-ink-indigo shrink-0" aria-hidden />
       <span>You&apos;re offline. Lessons and games you already opened still work; your progress syncs when you reconnect.</span>
     </div>
@@ -208,7 +208,7 @@ export function AppShell() {
     <div className="min-h-dvh">
       <Sidebar />
       {/* lg:pr-12: a gutter for the floating tool dock (NotesDock, right edge) so it never covers content. */}
-      <div className="lg:pl-[264px] lg:pr-12">
+      <div className="pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] lg:pl-[264px] lg:pr-12">
         <MobileTopBar />
         <SandboxBanner />
         <OfflineBanner />

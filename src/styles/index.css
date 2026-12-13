@@ -299,6 +299,20 @@
   }
 }
 
+/* iPhone/iPad: Safari amplía la página al tocar un campo con letra de menos
+   de 16 px. Solo en pantallas táctiles de Apple, solo campos con letra pequeña. */
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) {
+    :is(input, textarea, select):is(
+        [class*='text-[11px]'], [class*='text-[12px]'], [class*='text-[12.5px]'], [class*='text-[13px]'],
+        [class*='text-[13.5px]'], [class*='text-[14px]'], [class*='text-[14.5px]'], [class*='text-[15px]'],
+        [class*='text-[15.5px]'], .text-footnote, .text-subhead, .text-caption, .text-xs, .text-sm
+      ) {
+      font-size: 16px;
+    }
+  }
+}
+
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
 }

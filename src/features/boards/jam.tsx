@@ -86,6 +86,7 @@ export function JamCanvas({
   const canvas = useRef<HTMLDivElement>(null);
   const preview = useRef<SVGLineElement>(null);
   const [width, setWidth] = useState(1024);
+  const [height, setHeight] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [top, setTop] = useState<string | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
@@ -102,9 +103,13 @@ export function JamCanvas({
   useLayoutEffect(() => {
     const el = scroller.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setWidth(el.clientWidth));
+    const measure = () => {
+      setWidth(el.clientWidth);
+      setHeight(el.clientHeight);
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    setWidth(el.clientWidth);
+    measure();
     return () => ro.disconnect();
   }, []);
 
@@ -152,7 +157,16 @@ export function JamCanvas({
     return fn;
   };
 
-  const auto = width >= 900 ? Math.min(1, (width - 48) / CANVAS_W) : big ? 0.7 : 0.8;
+  // Big screen (projector): the whole board fits the screen, no scrolling.
+  const fitWidth = (width - 48) / CANVAS_W;
+  const auto =
+    width >= 900
+      ? big && height > 0
+        ? Math.min(1.25, fitWidth, (height - 48) / CANVAS_H)
+        : Math.min(1, fitWidth)
+      : big
+        ? 0.7
+        : 0.8;
   const scale = Math.max(0.35, Math.min(1.6, auto * zoom));
   const pad = width >= 900 ? 24 : 16;
 

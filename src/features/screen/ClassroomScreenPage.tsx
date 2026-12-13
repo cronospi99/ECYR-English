@@ -281,7 +281,7 @@ function Dock({ pop, setPop, onAdd, compact }: { pop: null | 'more' | 'bg'; setP
         )}
       </AnimatePresence>
 
-      <div className="absolute inset-x-0 bottom-0 z-[9992] flex items-end gap-2 px-2 pb-2 sm:px-3" style={{ height: DOCK }}>
+      <div className="absolute inset-x-0 bottom-0 z-[9992] flex items-end gap-2 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3" style={{ height: DOCK }}>
         <nav aria-label="Tools" className="material-strong no-scrollbar mx-auto flex max-w-full min-w-0 items-center overflow-x-auto rounded-[22px] px-1.5 py-1 shadow-[0_12px_40px_-10px_rgb(0_0_0/0.45)]">
           <DockBtn to="/teacher" icon={<House size={20} />} label="Home" />
           <DockBtn icon={<Palette size={20} />} label="Background" color="linear-gradient(135deg,#f97316,#ec4899,#6366f1)" active={pop === 'bg'} onClick={() => setPop(pop === 'bg' ? null : 'bg')} />
