@@ -29,7 +29,7 @@ async function drive(page: Page, shift: number, quality: string, tag: string) {
   await expect(go.or(failed)).toBeVisible({ timeout: 30_000 });
   test.skip(await failed.isVisible(), 'este navegador no tiene WebGL');
   await page.locator(`[data-shift="${shift}"]`).click();
-  await page.locator('[data-go]').click();
+  await page.locator('[data-go]').click({ force: true }); // the button pulses forever, so it never reads as stable
   await page.waitForTimeout(4200); // 3-2-1-GO
   await shot(page, `${tag}-1-start`);
   await page.keyboard.down('w');
