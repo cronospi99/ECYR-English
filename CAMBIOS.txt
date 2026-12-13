@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WOULD YOU RATHER: BANCO DE PREGUNTAS REESCRITO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Se reescribió todo el banco de Would You Rather: 350 preguntas, 70 por
+    nivel (A1–C1), en las 7 categorías de siempre. Antes eran 338.
+  • Cada opción completa "Would you rather ___?" con un verbo, las dos
+    opciones usan la misma estructura y cambian en una sola cosa, y dicen
+    cuándo, dónde o cuánto si importa. Se acabaron los sustantivos sueltos
+    ("Big" / "Small") y las frases abstractas ("Anonymous power").
+  • Cada pregunta de seguimiento corresponde solo a su lado (antes algunas
+    eran iguales para los dos lados).
+  • Sin preguntas repetidas dentro de un nivel ni entre niveles.
+  • Se quitó la lista de descartes y el filtro de SCHOOL: el banco nuevo
+    ya viene limpio. El texto del nivel A1 dice ahora "Short everyday
+    choices. I like / I want."
+
+
+======================================================================
 ACTUALIZACIÓN 2 · OCTUBRE 2026 — NIVEL C2, VOCABULARIO VISUAL Y MÁS
 ======================================================================
 
