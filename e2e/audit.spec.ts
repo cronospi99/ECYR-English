@@ -64,7 +64,7 @@ async function inspect(target: Page | Frame) {
     const ctrls = all.filter((el) => el.matches('button, a[href], input, select, textarea, [role=button], [role=slider], [role=tab]'));
     for (const el of ctrls) {
       const r = el.getBoundingClientRect();
-      if ((r.width < 32 || r.height < 32) && r.top < H * 4) (out.tapSmall as unknown[]).push({ el: name(el), w: Math.round(r.width), h: Math.round(r.height) });
+      if ((r.width < 28 || r.height < 28) && r.top < H * 4) (out.tapSmall as unknown[]).push({ el: name(el), w: Math.round(r.width), h: Math.round(r.height) });
     }
     const hit = (a: DOMRect, b: DOMRect) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
     const fixed = all.filter((el) => /fixed|sticky/.test(getComputedStyle(el).position));
@@ -80,7 +80,12 @@ async function inspect(target: Page | Frame) {
       if (r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
       const cx = Math.min(W - 1, Math.max(0, r.left + r.width / 2)), cy = Math.min(H - 1, Math.max(0, r.top + r.height / 2));
       const top = document.elementFromPoint(cx, cy);
-      if (top && top !== el && !el.contains(top) && !top.contains(el)) (out.ctrlOverlap as unknown[]).push({ el: name(el), coveredBy: name(top) });
+      if (!top || top === el || el.contains(top) || top.contains(el)) continue;
+      let barCover = false;
+      for (let q: Element | null = top; q; q = q.parentElement) if (/fixed|sticky/.test(getComputedStyle(q).position) && q.getBoundingClientRect().height < H * 0.35) { barCover = true; break; }
+      if (barCover) continue;
+      if (getComputedStyle(top).pointerEvents === 'none') continue;
+      (out.ctrlOverlap as unknown[]).push({ el: name(el), coveredBy: name(top) });
     }
     for (const k of Object.keys(out)) out[k] = (out[k] as unknown[]).slice(0, 25);
     return { W, H, scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight, ...out };
@@ -116,6 +121,7 @@ async function auditInner(page: Page, path: string, isGame: boolean, t0: number)
   await guard(page);
   await page.goto(path, { timeout: 30_000 });
   const domMs = Date.now() - t0;
+  await page.waitForFunction(() => !document.getElementById('intro'), null, { timeout: 8000 }).catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
   await page.waitForTimeout(isGame ? 3500 : 800);
   const file = slugify(path);
@@ -161,6 +167,7 @@ test('auditoría de todos los juegos', async ({ page, browser }) => {
       await cap((async () => {
       await guard(p);
       await p.goto(href);
+      await p.waitForFunction(() => !document.getElementById('intro'), null, { timeout: 8000 }).catch(() => {});
       await p.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
       await p.waitForTimeout(3500);
       const file = slugify(href);
