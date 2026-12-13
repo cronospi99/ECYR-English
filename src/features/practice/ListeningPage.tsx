@@ -202,7 +202,7 @@ function DialoguePlayer({ clip, level }: { clip: Clip; level: CefrLevel }) {
       />
 
       <p className="text-label-2 mt-4 text-[14px]">
-        <Headphones size={14} className="mr-1 inline" /> Listen and type the missing word in each line. Tap 🔊 to repeat a line.
+        <Headphones size={14} className="mr-1 inline" /> Listen and type the missing word in each line. Tap <Volume2 size={14} className="inline align-[-0.15em]" aria-label="the speaker button" /> to repeat a line.
       </p>
 
       <ol className="mt-4 space-y-3">

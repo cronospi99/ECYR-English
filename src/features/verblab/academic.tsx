@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Chip, PageLoader } from '@/components/ui/Misc';
 import { ProgressBar } from '@/components/ui/Progress';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 import { useAsync } from '@/hooks/useAsync';
 import { loadAcademicVerbs } from '@/content/levels';
 import type { AcademicGroup, AcademicVerb } from '@/content/types';
@@ -19,6 +20,7 @@ import { speak } from '@/lib/speech';
 import { cn } from '@/lib/cn';
 import { VerbBubble } from './VerbBubble';
 import { ink } from '@/lib/color';
+import { AppIcon, UiIcon } from '@/components/icons';
 
 export const ACADEMIC_GROUPS: {
   id: AcademicGroup;
@@ -133,7 +135,7 @@ export function AcademicVerbs() {
           Grouped by what they do in a text. Tap one to see its meaning, its pattern, collocations and the common word it replaces.
         </p>
         <span className="pointer-events-none absolute -right-3 -bottom-6 text-[110px] leading-none opacity-20 select-none" aria-hidden>
-          🎓
+          <AppIcon name="gradcap" size={110} />
         </span>
       </div>
 
@@ -164,7 +166,7 @@ export function AcademicVerbs() {
                 style={{
                   background: on ? 'rgb(255 255 255 / 0.2)' : `color-mix(in srgb, ${g.color} 14%, transparent)`}}
               >
-                {g.emoji}
+                <UiIcon e={g.emoji} size={24} style={on ? undefined : { color: ink(g.color) }} />
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-[14.5px] leading-tight font-bold">{g.es}</span>
@@ -214,7 +216,7 @@ export function AcademicVerbs() {
               aria-label={`${v.en}: ${v.def}`}
             >
               <span className="absolute top-2 left-2 text-[13px]" title={g.es} aria-hidden>
-                {g.emoji}
+                <UiIcon e={g.emoji} size={14} style={{ color: ink(g.color) }} />
               </span>
               <span className="text-[40px] leading-none drop-shadow-[0_2px_3px_rgb(0_0_0/0.12)]">{v.emoji}</span>
               <span className="mt-1.5 max-w-full truncate text-[17px] font-bold">{v.en}</span>
@@ -281,7 +283,7 @@ function RegisterQuiz({ verbs, group }: { verbs: AcademicVerb[]; group: Academic
   if (!v) {
     return (
       <Card className="p-6 text-center">
-        <div className="text-[44px]">{score >= 8 ? '🏆' : score >= 5 ? '👏' : '💪'}</div>
+        <div className="text-[44px]"><ScoreIcon tier={score >= 8 ? 'top' : score >= 5 ? 'good' : 'try'} /></div>
         <div className="mt-1 text-[22px] font-bold">
           {score}/{pool.length}
         </div>

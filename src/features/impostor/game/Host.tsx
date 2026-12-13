@@ -14,6 +14,7 @@ import { ALARM_PANELS, FUSE, WORLD, rooms, stations } from "./map";
 import { ChatFeed, MeetingSplash, SoundToggle } from "./ui";
 import { sfx, startSiren, stopSiren, unlockAudio } from "./sfx";
 import { Hatch } from "../classic/ClassicGame";
+import { AppIcon } from '@/components/icons';
 
 const KEY = "impostor.host";
 
@@ -164,9 +165,9 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
     const players = s.players.filter((p) => p.uid && p.card && E.earnedTotal(p) > 0);
     if (!players.length) { setCardsNote(""); return; }
     const awards: Award[] = players.map((p) => ({ userId: p.uid!, cardId: p.card!, points: E.earnedTotal(p) }));
-    setCardsNote("🃏 …");
+    setCardsNote("…");
     void awardGamePoints("impostor", matchId, awards).then((r) => {
-      setCardsNote("🃏 " + r.message);
+      setCardsNote(r.message);
       players.forEach((p) => {
         const saved = r.saved.includes(p.uid!) || r.skipped.some((k) => k.userId === p.uid && k.reason === "already_paid");
         relay.current?.send({ k: "cards", id: matchId, saved, note: saved ? undefined : r.reason || r.skipped.find((k) => k.userId === p.uid)?.reason } satisfies FromHost, p.id);
@@ -214,11 +215,11 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
           {s.sabotage && (
             <div style={{ padding: "12px 16px", border: "3px solid #0e1113", borderRadius: 5, background: "#b4441f", color: "#fff3e0", font: "700 18px 'Space Mono',monospace", animation: "imp-blink 1s infinite" }}>
               {s.sabotage.kind === "alarm"
-                ? `🚨 ${T.fireAlarm} — ${Math.ceil(Math.max(0, s.sabotage.endsAt - now) / 1000)}s · ${T.alarmMsg}`
-                : `💡 ${T.lightsOut} — ${T.lightsMsg}`}
+                ? <><AppIcon name="siren" /> {`${T.fireAlarm} — ${Math.ceil(Math.max(0, s.sabotage.endsAt - now) / 1000)}s · ${T.alarmMsg}`}</>
+                : <><AppIcon name="bulb" /> {`${T.lightsOut} — ${T.lightsMsg}`}</>}
             </div>
           )}
-          {s.bathLocked && <div className="tag" style={{ alignSelf: "flex-start", color: "#0e1113", background: "#f2efe6", fontSize: 13 }}>🚫💩 {T.bathLocked}</div>}
+          {s.bathLocked && <div className="tag" style={{ alignSelf: "flex-start", color: "#0e1113", background: "#f2efe6", fontSize: 13 }}><AppIcon name="ban" style={{ color: "#e23d4f" }} /> {T.bathLocked}</div>}
           <HostMap players={s.players} pos={pos} bodies={teacherView ? s.bodies : []} show={teacherView} bathLocked={s.bathLocked} sabotage={s.sabotage?.kind} held={s.sabotage ? Object.keys(s.sabotage.holds).filter((k) => s.sabotage!.holds[k].length) : []} />
         </div>
       )}
@@ -229,7 +230,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
         <div className="stack-sm pad-sm" style={{ flex: 1, display: "grid", gridTemplateColumns: "minmax(min(340px,100%),0.8fr) minmax(min(420px,100%),1.2fr)", gap: 36, padding: "30px 30px", alignItems: "start" }}>
           {demo ? (
             <div>
-              <div className="kicker" style={{ marginBottom: 14, background: "#9b6bd3" }}>🤖 {T.demoMode}</div>
+              <div className="kicker" style={{ marginBottom: 14, background: "#9b6bd3" }}><AppIcon name="robot" /> {T.demoMode}</div>
               <h1 className="h1" style={{ fontSize: "clamp(34px,4.4vw,58px)" }}>{T.demoTitle}</h1>
               <p className="lead" style={{ fontSize: 18 }}>{T.demoHelp}</p>
             </div>
@@ -260,7 +261,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
                 {s.players.map((p) => (
                   <div key={p.id} className="well" style={{ padding: "8px 6px 8px", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, animation: "imp-popIn .3s", opacity: p.connected ? 1 : 0.4 }}>
                     <LingoBadge look={p.look} size={58} seed={p.id} />
-                    <div style={{ fontWeight: 800, fontSize: 14, textAlign: "center", wordBreak: "break-word" }}>{p.teacher ? "🎓 " : ""}{p.name}</div>
+                    <div style={{ fontWeight: 800, fontSize: 14, textAlign: "center", wordBreak: "break-word" }}>{p.teacher ? <><AppIcon name="gradcap" />{" "}</> : ""}{p.name}</div>
                     {p.score > 0 && <div style={{ font: "700 11px 'Space Mono',monospace", color: "#f5c518" }}>★ {p.score}</div>}
                     <button type="button" onClick={() => apply((d) => E.kick(d, p.id))} style={{ border: 0, background: "transparent", color: "rgba(242,239,230,0.4)", fontSize: 11, cursor: "pointer", textDecoration: "underline" }}>{T.kick}</button>
                   </div>
@@ -289,7 +290,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
             {!demo && <div className="plate" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
               {tqr && <img src={tqr} alt="Teacher QR" style={{ width: 120, height: 120, border: "3px solid #0e1113", borderRadius: 6, imageRendering: "pixelated" }} />}
               <div style={{ flex: 1, minWidth: 200 }}>
-                <div className="lbl lbl-y" style={{ marginBottom: 6 }}>🎓 {T.teacherPlays}</div>
+                <div className="lbl lbl-y" style={{ marginBottom: 6 }}><AppIcon name="gradcap" /> {T.teacherPlays}</div>
                 <div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)", marginBottom: 10 }}>{T.teacherPlaysHelp}</div>
                 <button type="button" className="btn btn-s btn-sm" onClick={() => window.open(teacherUrl, "_blank", "width=420,height=860")}>{T.openWindow}</button>
               </div>
@@ -308,7 +309,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
         <Center>
           <div className="kicker">{s.round}</div>
           <h1 className="h1" style={{ textAlign: "center" }}>{s.settings.lang === "es" ? "¡Mira tu móvil!" : "Check your phone!"}</h1>
-          <div className="tag" style={{ color: "#f5c518", fontSize: 16 }}>🎯 {tt.total} {T.missionsToday} · {stations.length} {T.onMap}</div>
+          <div className="tag" style={{ color: "#f5c518", fontSize: 16 }}><AppIcon name="target" /> {tt.total} {T.missionsToday} · {stations.length} {T.onMap}</div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center", maxWidth: 900 }}>
             {s.players.map((p) => <LingoBadge key={p.id} look={p.look} size={64} style={{ animation: "imp-bob 1.4s ease-in-out infinite" }} />)}
           </div>
@@ -340,7 +341,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
           <div className="stack-sm" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.6fr) minmax(min(300px,100%),1fr)", gap: 20, alignItems: "start" }}>
             <MeetingBoard pub={pub} lang={s.settings.lang} big />
             <div className="plate">
-              <div className="lbl lbl-y" style={{ marginBottom: 10 }}>💬 {T.chat}</div>
+              <div className="lbl lbl-y" style={{ marginBottom: 10 }}><AppIcon name="chat" /> {T.chat}</div>
               <ChatFeed pub={pub} max={10} big />
             </div>
           </div>
@@ -410,7 +411,7 @@ function MissionsPlate({ s, T }: { s: HostState; T: ReturnType<typeof g> }) {
   );
   return (
     <div className="plate">
-      <div className="lbl lbl-y" style={{ marginBottom: 10 }}>🗺 {T.missionsTitle}</div>
+      <div className="lbl lbl-y" style={{ marginBottom: 10 }}><AppIcon name="map" /> {T.missionsTitle}</div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
         <Num n={m.onMap} l={`${T.onMap} · ${m.rooms} ${T.inRooms}`} />
         <Num n={m.perStudent} l={T.perStudent} />
@@ -489,8 +490,8 @@ export function MeetingBoard({ pub, lang, me, onVote, myVote, big }: { pub: Retu
                 background: myVote === p.id ? "#7d2f16" : "linear-gradient(#3b4349,#2b3236)", boxShadow: "0 4px 0 #0e1113", position: "relative" }}>
               <LingoBadge look={p.look} size={big ? 58 : 44} ghost={!p.alive} seed={p.id} scared={m.stage === "result" && votes > 0} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: big ? 20 : 16, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.teacher ? "🎓 " : ""}{p.name}{p.id === me ? (lang === "es" ? " (tú)" : " (you)") : ""}</div>
-                {!p.alive && <div style={{ font: "700 15px 'Space Mono',monospace", color: "rgba(242,239,230,0.5)" }}>☠</div>}
+                <div style={{ fontWeight: 800, fontSize: big ? 20 : 16, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.teacher ? <><AppIcon name="gradcap" />{" "}</> : ""}{p.name}{p.id === me ? (lang === "es" ? " (tú)" : " (you)") : ""}</div>
+                {!p.alive && <div style={{ font: "700 15px 'Space Mono',monospace", color: "rgba(242,239,230,0.5)" }}><AppIcon name="skull" size={18} title="Out" /></div>}
                 {m.stage === "result" && votes > 0 && (
                   <div style={{ display: "flex", gap: 2, flexWrap: "wrap", marginTop: 4 }}>
                     {Object.entries(m.votes || {}).filter(([, t]) => t === p.id).map(([voter], k) => {
@@ -527,7 +528,7 @@ export function EjectScene({ pub, lang, impLeft }: { pub: ReturnType<typeof E.pu
   const line = p ? `${p.name} ${ej.wasImpostor ? T.wasImp : T.wasNot}` : `${T.noEject} ${ej.tie ? T.tie : T.skipped}`;
   return (
     <div>
-      <Hatch caught={ej.wasImpostor} verdict={p ? (ej.wasImpostor ? "📱 " + T.impostor : "📚 " + T.crew) : T.result} line={line}>
+      <Hatch caught={ej.wasImpostor} verdict={p ? (ej.wasImpostor ? <><AppIcon name="phone" /> {T.impostor}</> : <><AppIcon name="books" /> {T.crew}</>) : T.result} line={line}>
         {p && <div style={{ animation: "imp-flyOut 3.2s ease-in 1.2s both", display: "flex", justifyContent: "center", marginBottom: 6 }}><LingoBadge look={p.look} size={70} /></div>}
       </Hatch>
       {impLeft !== undefined && <div style={{ textAlign: "center", marginTop: 16, font: "700 14px 'Space Mono',monospace", color: "rgba(242,239,230,0.7)" }}>{impLeft} {T.impLeft}</div>}
@@ -546,7 +547,7 @@ export function EndScreen({ pub, lang, onAgain, note }: { pub: ReturnType<typeof
         <Hatch caught={crewWin} verdict={why} line={pub.winner ? (crewWin ? T.crewWins : T.impWins) : T.end} />
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           <div className="well" style={{ padding: "12px 18px", display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <div className="lbl">📱 {T.impostorsName}</div>
+            <div className="lbl"><AppIcon name="phone" /> {T.impostorsName}</div>
             {imps.map((p) => <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 800 }}><LingoBadge look={p.look} size={34} />{p.name}</div>)}
           </div>
         </div>
@@ -557,7 +558,7 @@ export function EndScreen({ pub, lang, onAgain, note }: { pub: ReturnType<typeof
               <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px", border: "3px solid #0e1113", borderRadius: 4, background: "#20262a" }}>
                 <span style={{ font: "700 13px 'Space Mono',monospace", color: "#f5c518", minWidth: 22 }}>{i + 1}</span>
                 <LingoBadge look={p.look} size={30} />
-                <span style={{ flex: 1, fontWeight: 800 }}>{p.name}{p.role === "impostor" ? " 📱" : ""}</span>
+                <span style={{ flex: 1, fontWeight: 800 }}>{p.name}{p.role === "impostor" ? <>{" "}<AppIcon name="phone" title={T.impostor} /></> : ""}</span>
                 {p.earned ? <span style={{ font: "700 12px 'Space Mono',monospace", color: "#7bbf5a" }}>+{p.earned}</span> : null}
                 <span style={{ font: "400 20px 'Archivo Black',sans-serif", color: "#f5c518" }}>{p.score}</span>
               </div>

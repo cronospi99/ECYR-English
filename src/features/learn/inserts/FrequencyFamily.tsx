@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { VocabPic } from '@/components/ui/VocabPic';
 import { Segmented } from '@/components/ui/Segmented';
 import { QuestionSet } from '@/components/learning/QuestionSet';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 import type { LibQuestion } from '@/content/library';
 import { speak } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
@@ -28,6 +29,7 @@ import {
   UNIONS,
   type TileKind,
 } from './frequencyFamilyData';
+import { AppIcon } from '@/components/icons';
 
 const shuffle = <T,>(a: T[]) => {
   const b = [...a];
@@ -44,7 +46,7 @@ const SCALE_COLORS = ['#1f8a3d', '#2e9d5b', '#1a7f92', '#0060d6', '#c2410c', '#b
 export function FrequencyScale() {
   return (
     <Card className="p-5">
-      <h3 className="text-title-3">📊 ¿Con qué frecuencia?</h3>
+      <h3 className="text-title-3"><AppIcon name="chart" className="text-ink-blue" /> ¿Con qué frecuencia?</h3>
       <p className="text-label-2 text-[14px]">De 100% a 0%. Toca una fila para escuchar el ejemplo.</p>
       <div className="mt-3 space-y-2">
         {SCALE.map((s, i) => (
@@ -63,15 +65,15 @@ export function FrequencyScale() {
           </button>
         ))}
       </div>
-      <h4 className="text-headline mt-5">🔤 Orden de las palabras</h4>
+      <h4 className="text-headline mt-5"><AppIcon name="letters" className="text-ink-purple" /> Orden de las palabras</h4>
       <div className="mt-2 grid gap-2 md:grid-cols-3">
         {[
-          { t: '✅ Afirmativa', f: ['Subject', 'adverb', 'verb'], ex: 'He often cooks pasta.' },
-          { t: '🔵 Con BE', f: ['Subject', 'be', 'adverb'], ex: 'You are always late.' },
-          { t: '❓ Pregunta', f: ['Auxiliary', 'subject', 'adverb'], ex: 'Does he often cook?' },
+          { t: 'Afirmativa', i: <AppIcon name="check" className="text-ink-green" />, f: ['Subject', 'adverb', 'verb'], ex: 'He often cooks pasta.' },
+          { t: 'Con BE', i: <span aria-hidden className="inline-block h-[0.75em] w-[0.75em] rounded-full bg-[var(--blue)]" />, f: ['Subject', 'be', 'adverb'], ex: 'You are always late.' },
+          { t: 'Pregunta', i: <AppIcon name="question" className="text-ink-orange" />, f: ['Auxiliary', 'subject', 'adverb'], ex: 'Does he often cook?' },
         ].map((r) => (
           <div key={r.t} className="bg-fill-2 rounded-[14px] p-3">
-            <div className="text-[14px] font-bold">{r.t}</div>
+            <div className="text-[14px] font-bold">{r.i} {r.t}</div>
             <div className="mt-1 flex flex-wrap items-center gap-1 text-[13px]">
               {r.f.map((w, k) => (
                 <span key={w} className="inline-flex items-center gap-1">
@@ -87,7 +89,7 @@ export function FrequencyScale() {
         ))}
       </div>
       <div className="mt-3 rounded-[14px] p-3 text-[14px]" style={{ background: tint('var(--red)', 10) }}>
-        ⚠️ <b>Never</b> y <b>hardly ever</b> ya son negativos: el verbo va en positivo. <span className="line-through opacity-70">He isn’t never late.</span> →{' '}
+        <AppIcon name="warning" className="text-ink-red" /> <b>Never</b> y <b>hardly ever</b> ya son negativos: el verbo va en positivo. <span className="line-through opacity-70">He isn’t never late.</span> →{' '}
         <b>He is never late.</b> · <span className="line-through opacity-70">They don’t hardly ever go.</span> → <b>They hardly ever go.</b>
       </div>
     </Card>
@@ -111,7 +113,7 @@ export function FrequencyQuiz() {
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-title-3">🎯 Elige el adverbio</h3>
+        <h3 className="text-title-3"><AppIcon name="target" className="text-ink-red" /> Elige el adverbio</h3>
         <Button size="sm" variant="plain" onClick={() => setK((x) => x + 1)}>
           <Shuffle size={15} /> Nuevas preguntas
         </Button>
@@ -138,7 +140,7 @@ export function FrequencyDetective() {
     <Card className="p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-title-3">🔍 Frequency Detective</h3>
+          <h3 className="text-title-3"><AppIcon name="search" className="text-ink-indigo" /> Frequency Detective</h3>
           <p className="text-label-2 text-[14px]">Cuenta los días en verde y elige el adverbio que describe el hábito.</p>
         </div>
         <Button size="sm" variant="gray" onClick={() => (setSeed((s) => s + 1), setPicks({}))}>
@@ -191,7 +193,7 @@ export function FrequencyDetective() {
       </div>
       {Object.keys(picks).length === cases.length && (
         <p className="mt-3 text-[16px] font-bold">
-          {right}/{cases.length} {right === cases.length ? '🏆' : '👏'}
+          {right}/{cases.length} <ScoreIcon tier={right === cases.length ? 'top' : 'good'} />
         </p>
       )}
     </Card>
@@ -225,7 +227,7 @@ export function RoutineBuilder() {
   return (
     <Card className="p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-title-3">🧩 Routine Builder</h3>
+        <h3 className="text-title-3"><AppIcon name="puzzle" className="text-ink-purple" /> Routine Builder</h3>
         <span className="text-label-2 text-[13px] font-semibold tabular-nums">
           {i + 1} / {BUILDER_ITEMS.length}
         </span>
@@ -254,7 +256,7 @@ export function RoutineBuilder() {
           ),
         )}
       </div>
-      {hint && <p className="mt-2 text-[14px]">💡 {item.tip}</p>}
+      {hint && <p className="mt-2 text-[14px]"><AppIcon name="bulb" className="text-ink-yellow" /> {item.tip}</p>}
       {state !== 'idle' && (
         <p className={cn('mt-2 text-[14.5px] font-semibold', state === 'ok' ? 'text-ink-green' : 'text-ink-red')}>
           {state === 'ok' ? `✓ ${target}${item.end}` : 'Todavía no. Revisa dónde va el adverbio.'}
@@ -360,8 +362,8 @@ export function FamilyTreePuzzle() {
     <Card className="p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-title-3">🌳 Family Tree Puzzle</h3>
-          <p className="text-label-2 text-[14px]">Tú eres la estrella dorada ⭐. Toca una etiqueta y luego la casilla de la persona.</p>
+          <h3 className="text-title-3"><AppIcon name="tree" className="text-ink-green" /> Family Tree Puzzle</h3>
+          <p className="text-label-2 text-[14px]">Tú eres la estrella dorada <AppIcon name="star" className="text-ink-yellow" />. Toca una etiqueta y luego la casilla de la persona.</p>
         </div>
         <span className="text-[15px] font-bold tabular-nums">{checked ? `${right}/${total}` : `${Object.keys(answers).length}/${total}`}</span>
       </div>
@@ -371,11 +373,11 @@ export function FamilyTreePuzzle() {
           value={focus}
           onChange={setFocus}
           options={[
-            { value: 'all', label: '🌍 Todos' },
-            { value: 'paternal', label: '👨 Lado del papá' },
-            { value: 'maternal', label: '👩 Lado de la mamá' },
-            { value: 'inlaws', label: '💍 Familia política' },
-            { value: 'mine', label: '👶 Mi casa' },
+            { value: 'all', label: <><AppIcon name="team" /> Todos</> },
+            { value: 'paternal', label: <><AppIcon name="user" className="text-ink-blue" /> Lado del papá</> },
+            { value: 'maternal', label: <><AppIcon name="user" className="text-ink-pink" /> Lado de la mamá</> },
+            { value: 'inlaws', label: <><AppIcon name="link" /> Familia política</> },
+            { value: 'mine', label: <><AppIcon name="home" /> Mi casa</> },
           ]}
         />
       </div>
@@ -441,7 +443,7 @@ export function FamilyTreePuzzle() {
           </Button>
         ) : (
           <span className="text-[15px] font-semibold">
-            {right}/{total} correctas {right === total ? '🏆' : ''}
+            {right}/{total} correctas <ScoreIcon tier={right === total && 'top'} />
           </span>
         )}
         <Button

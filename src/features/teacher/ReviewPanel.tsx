@@ -6,6 +6,7 @@ import { EXAM_SECTIONS, PASS_PCT, toGrade } from '@/content/exams';
 import { examPct, saveReview, type Review, type ReviewNote } from '@/lib/reviews';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
+import { UiIcon } from '@/components/icons';
 
 const fmt = (g: number) => g.toFixed(1).replace('.', ',');
 
@@ -238,7 +239,8 @@ export function ReviewPanel({
                 const ai = exam.sections[s.id];
                 return (
                   <label key={s.id} className={cn('bg-card flex items-center gap-2 rounded-[12px] px-2.5 py-1.5', v == null && 'ring-ink-orange/50 ring-2')}>
-                    <span aria-hidden>{s.emoji}</span>
+                    <UiIcon e={s.emoji} size={18} style={{ color: s.color }} />
+
                     <span className="min-w-0 flex-1 text-[13px] leading-tight">
                       <span className="block font-semibold">{s.label}</span>
                       <span className="text-label-2 block text-[11px]">{ai == null ? 'AI: pending' : `IA: ${ai}%`}</span>

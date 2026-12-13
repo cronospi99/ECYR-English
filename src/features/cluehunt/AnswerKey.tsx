@@ -3,6 +3,7 @@ import type { HuntCard, HuntPack } from '@/lib/clueHunt/types';
 import { cardsOf } from '@/lib/clueHunt/progress';
 import { B } from './ui';
 import { useFr } from './themes';
+import { AppIcon } from '@/components/icons';
 
 const OPTS = { codes: false, drafts: false, showText: true };
 
@@ -13,12 +14,12 @@ function keyOf(c: HuntCard): { en: string; fr?: string } {
   return { en: c.answer?.en ?? '?', fr: c.answer?.fr };
 }
 
-/** "🔑 Answer key" button + modal. Teacher screens only: nothing here is sent to the phones. */
+/** "Answer key" button + modal. Teacher screens only: nothing here is sent to the phones. */
 export function AnswerKeyButton({ pack, className = 'ch-btn alt' }: { pack: HuntPack; className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>🔑 <B en="Answer key" fr="Corrigé" /></button>
+      <button type="button" className={className} onClick={() => setOpen(true)}><AppIcon name="key" /> <B en="Answer key" fr="Corrigé" /></button>
       {open && <AnswerKey pack={pack} onClose={() => setOpen(false)} />}
     </>
   );
@@ -36,7 +37,7 @@ function AnswerKey({ pack, onClose }: { pack: HuntPack; onClose: () => void }) {
       style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(0,0,0,.72)', display: 'grid', placeItems: 'center', padding: 24 }}>
       <div className="ch-panel" onClick={(e) => e.stopPropagation()} style={{ width: 'min(960px,100%)', maxHeight: '100%', overflow: 'auto', fontSize: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, position: 'sticky', top: 0 }}>
-          <h2 className="ch-h" style={{ margin: 0, flex: 1 }}>🔑 <B en="Answer key" fr="Corrigé" /> · {pack.title.en}</h2>
+          <h2 className="ch-h" style={{ margin: 0, flex: 1 }}><AppIcon name="key" /> <B en="Answer key" fr="Corrigé" /> · {pack.title.en}</h2>
           <button type="button" className="ch-btn" onClick={onClose} autoFocus><B en="Close" fr="Fermer" /></button>
         </div>
         {pack.checkpoints.map((cp, i) => (

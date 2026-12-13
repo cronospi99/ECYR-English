@@ -453,7 +453,8 @@ function EditorSheet({ onClose, name }: { onClose: () => void; name: string }) {
             {d.tab === 'builder' && <BuilderRows d={d} set={(builder) => setD((x) => ({ ...x, builder }))} />}
             {d.tab === 'initials' && (
               <p className="text-label-2 px-5 text-center text-[14px]">
-                Your initials <span className="text-label font-semibold">{initialsOf(name)}</span> over the background you choose.
+                Your initials <span className="text-label font-semibold">{initialsOf(name) || '—'}</span>
+ over the background you choose.
               </p>
             )}
             <div className="hairline-t mx-5" />

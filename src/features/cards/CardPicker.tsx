@@ -5,6 +5,7 @@ import { rankProgress, type CardPoints } from './api';
 import { RANK_LOOK, rankName } from './ranks';
 import { TeacherCardView } from './CardView';
 import { useGameFonts } from './fonts';
+import { AppIcon } from '@/components/icons';
 
 const K = '#0e1113';
 
@@ -46,7 +47,7 @@ export function CardPicker({ value, points, onPick, onClose, title = 'Card you t
     >
       <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderBottom: `3px solid ${K}`, background: 'linear-gradient(#3b4349,#2b3236)' }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ font: "400 clamp(20px,4vw,28px) 'Archivo Black', sans-serif", textTransform: 'uppercase', textShadow: `2px 2px 0 ${K}` }}>🃏 {title}</div>
+          <div style={{ font: "400 clamp(20px,4vw,28px) 'Archivo Black', sans-serif", textTransform: 'uppercase', textShadow: `2px 2px 0 ${K}` }}><AppIcon name="cards" variant="toon" style={{ color: '#fff2a8', marginRight: 8 }} />{title}</div>
           <div style={{ fontSize: 14, color: 'rgba(242,239,230,0.7)' }}>{subtitle}</div>
         </div>
         <button

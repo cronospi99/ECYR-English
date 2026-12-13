@@ -18,6 +18,8 @@ import { useSettings } from '@/store/settings';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 
 const WearingVerbs = lazy(() => import('@/features/learn/inserts/Themes').then((m) => ({ default: m.WearingVerbs })));
 const SpellingDictation = lazy(() => import('@/features/learn/inserts/Themes').then((m) => ({ default: m.SpellingDictation })));
@@ -102,7 +104,7 @@ function WordCard({ w, color, open, onToggle }: { w: VisualWord; color: string; 
                 <span className="min-w-0 flex-1">{w.ex}</span>
                 <SpeakButton text={w.ex} size={16} />
               </div>
-              {w.note && <p className="text-label-2 mt-2 text-[12.5px] leading-snug">💡 {w.note}</p>}
+              {w.note && <p className="text-label-2 mt-2 text-[12.5px] leading-snug"><AppIcon name="bulb" className="text-ink-yellow" /> {w.note}</p>}
             </motion.div>
           )}
         </AnimatePresence>
@@ -211,7 +213,7 @@ function PickGame({ topic, mode }: { topic: VisualTopic; mode: Exclude<Mode, 'ga
     return (
       <div className="flex flex-wrap items-center gap-3 py-2">
         <span className="text-[18px] font-bold">
-          {score}/{rounds.length} {score === rounds.length ? '🏆' : score >= rounds.length * 0.7 ? '👏' : '💪'}
+          {score}/{rounds.length} <ScoreIcon tier={score === rounds.length ? 'top' : score >= rounds.length * 0.7 ? 'good' : 'try'} />
         </span>
         <Button variant="gray" onClick={restart}>
           <Shuffle size={16} /> Play again
@@ -447,7 +449,7 @@ export function VisualLesson({ topic, header = true }: { topic: VisualTopic; hea
             </p>
             {topic.tip_es && (
               <p className="text-label-2 mt-2 text-[13.5px] leading-snug">
-                💡 <Rich html={topic.tip_es} />
+                <AppIcon name="bulb" className="text-ink-yellow" /> <Rich html={topic.tip_es} />
               </p>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2">

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Search, Sparkles } from 'lucide-react';
@@ -21,16 +21,17 @@ import { useSettings } from '@/store/settings';
 import type { Worksheet } from '@/lib/worksheet';
 import { cn } from '@/lib/cn';
 import { ink } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 const VisualVocab = lazy(() => import('./VisualVocab').then((m) => ({ default: m.VisualVocab })));
 
 type Tab = 'visual' | 'bank' | 'linking' | 'adjectives' | 'adverbs';
-const TABS: { value: Tab; label: string }[] = [
-  { value: 'visual', label: '🖼️ Visual vocabulary' },
-  { value: 'bank', label: '🏦 Vocabulary Bank' },
-  { value: 'linking', label: '🔗 Linking words' },
-  { value: 'adjectives', label: '🎨 Adjectives' },
-  { value: 'adverbs', label: '⚡ Adverbs' },
+const TABS: { value: Tab; label: ReactNode }[] = [
+  { value: 'visual', label: <><AppIcon name="image" /> Visual vocabulary</> },
+  { value: 'bank', label: <><AppIcon name="bank" /> Vocabulary Bank</> },
+  { value: 'linking', label: <><AppIcon name="link" /> Linking words</> },
+  { value: 'adjectives', label: <><AppIcon name="palette" /> Adjectives</> },
+  { value: 'adverbs', label: <><AppIcon name="bolt" /> Adverbs</> },
 ];
 
 export default function VocabularyPage() {
@@ -170,7 +171,7 @@ function WordGrid({ words, color }: { words: Word[]; color: string }) {
                       </span>
                     </div>
                     {x.extra && <div className="text-label-2 mt-1.5 text-[12.5px]">{x.extra}</div>}
-                    {x.note && <div className="text-ink-orange mt-1.5 text-[12.5px]">⚠️ {x.note}</div>}
+                    {x.note && <div className="text-ink-orange mt-1.5 text-[12.5px]"><AppIcon name="warning" /> {x.note}</div>}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -294,7 +295,7 @@ function Linking() {
                 {g.en} <span className="text-label-2 text-[15px] font-semibold">· {g.es}</span>
               </div>
               <p className="mt-1 text-[15px]">{g.use_es}</p>
-              <p className="text-label-2 mt-2 text-[13.5px]">💡 {g.tip_es}</p>
+              <p className="text-label-2 mt-2 text-[13.5px]"><AppIcon name="bulb" className="text-ink-yellow" /> {g.tip_es}</p>
             </div>
             <PdfButton
               build={() => sheet(`Linking words: ${g.en}`, `${g.es} · conectores`, g.use_es, words, gapQuiz(words, others, 10))}
@@ -383,7 +384,7 @@ function Adjectives() {
           }
         />
       </div>
-      {cat?.tip_es && <p className="text-label-2 mb-3 text-[14px]">💡 {cat.tip_es}</p>}
+      {cat?.tip_es && <p className="text-label-2 mb-3 text-[14px]"><AppIcon name="bulb" className="text-ink-yellow" /> {cat.tip_es}</p>}
       {cuts.length > 0 && (
         <Card className="mb-4 p-4">
           <GrammarCuts cuts={cuts} color={color} title="In pictures" bleed={false} />
@@ -452,7 +453,7 @@ function Adverbs() {
                 {t.q} · {t.q_es}
               </div>
               <p className="mt-2 text-[15px]">{t.rule_es}</p>
-              {t.formation_es && <p className="text-label-2 mt-1.5 text-[13.5px]">🛠️ {t.formation_es}</p>}
+              {t.formation_es && <p className="text-label-2 mt-1.5 text-[13.5px]"><AppIcon name="wrench" className="text-ink-indigo" /> {t.formation_es}</p>}
             </div>
             <PdfButton build={() => sheet(t.en, t.es, t.rule_es, words, gapQuiz(words, others, 10))} />
           </Card>

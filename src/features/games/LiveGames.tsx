@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
+import { AppIcon } from '@/components/icons';
 import { MASCOT_CSS, Mascot } from '@/features/doodle/Mascot';
 import { Logo } from '@/features/youdraw/Logo';
 import { EventsCardArt } from '@/features/events/menu/CardArt';
@@ -63,7 +64,7 @@ const LIVE: { to: string; cover?: string; art?: ReactNode; logo: ReactNode; sub:
   },
   {
     to: '/games/cards',
-    art: <span className="text-[38px]">🃏</span>,
+    art: <span className="text-[38px] text-[#fff2a8]"><AppIcon name="cards" size={38} /></span>,
     logo: <span className={`${TITLE} text-[#fff2a8]`}><Tt x={['Teacher cards', 'Cartas de profes']} /></span>,
     sub: ['25 characters, bronze to diamond', '25 personajes, de bronce a diamante'],
     from: '#5b3a12',

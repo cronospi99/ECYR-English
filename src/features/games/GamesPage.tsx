@@ -12,6 +12,7 @@ import { useGames, TRACKED_GAMES } from '@/store/games';
 import { GameProgressView } from './GameProgress';
 import { GtleGallery } from '@/features/learn/inserts/Gtle';
 import { LiveGames } from './LiveGames';
+import { UiIcon } from '@/components/icons';
 
 export default function GamesPage() {
   const [level, setLevel] = useState<CefrLevel | 'all'>('all');
@@ -107,7 +108,7 @@ export function GameCard({ g, plays }: { g: ModuleEntry; plays: number }) {
               : { background: `linear-gradient(135deg, ${g.accent}, color-mix(in srgb, ${g.accent} 45%, #1c1c1e))` }
           }
         >
-          {!g.cover && <span className="absolute inset-0 flex items-center justify-center text-[64px]">{g.emoji}</span>}
+          {!g.cover && <span className="absolute inset-0 flex items-center justify-center text-[64px] text-white drop-shadow-sm"><UiIcon e={g.emoji} size={64} /></span>}
           <span className="material absolute right-3 bottom-3 flex h-11 w-11 items-center justify-center rounded-full opacity-0 shadow-float transition-opacity group-hover:opacity-100">
             <Play size={18} fill="currentColor" />
           </span>
@@ -118,8 +119,8 @@ export function GameCard({ g, plays }: { g: ModuleEntry; plays: number }) {
               <h3 className="text-headline truncate">{g.title}</h3>
               <p className="text-label-2 truncate text-[13px]">{g.subtitle}</p>
             </div>
-            <span className="text-[22px]" aria-hidden>
-              {g.emoji}
+            <span className="text-[22px]" style={{ color: g.accent }} aria-hidden>
+              <UiIcon e={g.emoji} size={22} />
             </span>
           </div>
           <p className="text-label-2 mt-2 line-clamp-2 text-[14px]">{g.description}</p>

@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { ExternalLink, Gamepad2, Play } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { CloudSun, ExternalLink, Gamepad2, Play, Shirt } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { AppIcon } from '@/components/icons';
 
 /**
  * Games by Games to Learn English (gamestolearnenglish.com), embedded with
@@ -18,6 +19,17 @@ export const GTLE_GAMES: Record<GtleSlug, { title: string; es: string; emoji: st
   comparatives: { title: 'Comparatives', es: 'Comparativos', emoji: '⚖️' },
   'clothes-game': { title: 'Clothes', es: 'La ropa', emoji: '👕' },
   weather: { title: 'Weather', es: 'El clima', emoji: '⛅' },
+};
+
+/** Tile icons (interface): drawn instead of the `emoji` field above. */
+const GTLE_ICON: Record<GtleSlug, (size: number) => ReactNode> = {
+  jobs: (s) => <AppIcon name="suitcase" size={s} className="text-ink-indigo" />,
+  questions: (s) => <AppIcon name="question" size={s} className="text-ink-orange" />,
+  'daily-routines': (s) => <AppIcon name="timer" size={s} className="text-ink-blue" />,
+  'prepositions-game': (s) => <AppIcon name="package" size={s} className="text-ink-orange" />,
+  comparatives: (s) => <AppIcon name="scale" size={s} className="text-ink-purple" />,
+  'clothes-game': (s) => <Shirt size={s} className="text-ink-pink" />,
+  weather: (s) => <CloudSun size={s} className="text-ink-yellow" />,
 };
 
 export const GTLE_HOME = 'https://www.gamestolearnenglish.com';
@@ -41,7 +53,7 @@ export function GtleGame({ slug, autoStart = false }: { slug: GtleSlug; autoStar
   return (
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 p-4">
-        <span className="bg-fill-2 flex h-11 w-11 items-center justify-center rounded-[13px] text-[22px]">{g.emoji}</span>
+        <span className="bg-fill-2 flex h-11 w-11 items-center justify-center rounded-[13px] text-[22px]">{GTLE_ICON[slug](24)}</span>
         <div className="min-w-0 flex-1">
           <div className="text-headline flex items-center gap-1.5">
             <Gamepad2 size={16} className="text-ink-green" /> Juego: {g.title}
@@ -90,7 +102,7 @@ export function GtleGallery() {
             onClick={() => setOpen((o) => (o === s ? null : s))}
             className={`bg-card shadow-card rounded-[16px] p-3 text-left transition-transform active:scale-[0.98] ${open === s ? 'ring-ios-blue ring-2' : ''}`}
           >
-            <div className="text-[28px]">{GTLE_GAMES[s].emoji}</div>
+            <div className="text-[28px]">{GTLE_ICON[s](30)}</div>
             <div className="text-[15px] font-bold">{GTLE_GAMES[s].title}</div>
             <div className="text-label-2 text-[12px]">{GTLE_GAMES[s].es}</div>
           </button>

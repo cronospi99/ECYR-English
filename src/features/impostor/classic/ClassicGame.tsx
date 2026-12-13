@@ -10,6 +10,7 @@ import { Fit } from "../shared/Fit";
 import { Relay, makeId, relayConfigured } from "@/lib/relay";
 import { JoinQr } from "@/components/ui/JoinQr";
 import { classicCode, type FromClassicHost, type PhoneView, type ToClassicHost } from "./net";
+import { AppIcon } from '@/components/icons';
 
 type Phase = "setup" | "deal" | "clue" | "discuss" | "vote" | "reveal" | "scores";
 type HistoryRow = { round: number; word: string; impostors: number[]; votes: number[]; accused: number | null; caught: boolean };
@@ -416,7 +417,7 @@ export function ClassicGame({ lang, setLang, onExit }: { lang: Lang; setLang: (l
                   <span style={black("30px", { letterSpacing: "0.14em", color: "#f5c518" })}>{room.code}</span>
                 </div>
                 <div style={{ flex: 1, minWidth: 220 }}>
-                  <div className="lbl lbl-y" style={{ marginBottom: 6 }}>📱 {s.lang === "es" ? "Móviles" : "Phones"} — {phones.length}</div>
+                  <div className="lbl lbl-y" style={{ marginBottom: 6 }}><AppIcon name="phone" /> {s.lang === "es" ? "Móviles" : "Phones"} — {phones.length}</div>
                   <div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)", marginBottom: 12, lineHeight: 1.5 }}>
                     {s.lang === "es" ? "Escanead el QR: cada estudiante verá su palabra en su móvil, no en el proyector. Con 3 o más móviles, ellos son los jugadores." : "Scan the QR: every student sees their word on their own phone, not on the projector. With 3 or more phones, the phones are the players."}
                   </div>
@@ -503,14 +504,14 @@ export function ClassicGame({ lang, setLang, onExit }: { lang: Lang; setLang: (l
 
       {s.phase === "deal" && s.seats.length > 0 && (
         <div className="pad-sm" style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 26, padding: "36px 30px 50px", textAlign: "center" }}>
-          <div className="kicker" style={{ padding: "6px 14px" }}>📱 {s.lang === "es" ? "Las cartas están en los móviles" : "The cards are on the phones"}</div>
+          <div className="kicker" style={{ padding: "6px 14px" }}><AppIcon name="phone" /> {s.lang === "es" ? "Las cartas están en los móviles" : "The cards are on the phones"}</div>
           <h1 className="h1" style={{ margin: 0 }}>{s.lang === "es" ? "Mirad vuestro móvil" : "Check your phone"}</h1>
           <p className="lead" style={{ margin: 0, textAlign: "center" }}>{s.lang === "es" ? "Mantén pulsada la carta para ver tu palabra y pulsa «Ya la vi». ¡Que nadie más la vea!" : "Hold the card to see your word, then tap “Got it”. Don't let anyone else see it!"}</p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", maxWidth: 1100 }}>
             {s.names.map((n, i) => {
               const ok = s.seen.includes(s.seats[i]);
               return <div key={i} className="well" style={{ padding: "10px 16px", display: "flex", alignItems: "center", gap: 10, background: ok ? "#2f4a2a" : "#1b2023" }}>
-                <span style={{ fontSize: 20 }}>{ok ? "✅" : "⏳"}</span><span style={{ fontSize: 18, fontWeight: 700 }}>{n}</span>
+                <span style={{ fontSize: 20, color: ok ? "#7bbf5a" : "#f5c518" }}><AppIcon name={ok ? "check" : "hourglass"} size={20} /></span><span style={{ fontSize: 18, fontWeight: 700 }}>{n}</span>
               </div>;
             })}
           </div>
@@ -552,7 +553,7 @@ export function ClassicGame({ lang, setLang, onExit }: { lang: Lang; setLang: (l
         <div className="pad-sm" style={{ padding: "26px 30px 0" }}>
           <div className="plate" style={{ padding: "14px 18px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
-              <span className="lbl lbl-y">🎤 {s.lang === "es" ? "Orden para hablar" : "Speaking order"}</span>
+              <span className="lbl lbl-y"><AppIcon name="mic" /> {s.lang === "es" ? "Orden para hablar" : "Speaking order"}</span>
               <div className="row" style={{ gap: 8 }}>
                 <button type="button" className="btn btn-s btn-sm" disabled={s.speakAt <= 0} onClick={() => set((p) => ({ speakAt: Math.max(0, p.speakAt - 1) }))}>◀</button>
                 <button type="button" className="btn btn-y btn-sm" disabled={s.speakAt >= speak.length - 1} onClick={() => set((p) => ({ speakAt: Math.min(p.names.length - 1, p.speakAt + 1) }))}>{s.lang === "es" ? "Siguiente ▶" : "Next ▶"}</button>
@@ -814,7 +815,7 @@ export function Rivets() {
 }
 
 /* sliding hazard shutters + siren pulse + stamped verdict */
-export function Hatch({ caught, verdict, line, children }: { caught: boolean; verdict: string; line: string; children?: React.ReactNode }) {
+export function Hatch({ caught, verdict, line, children }: { caught: boolean; verdict: React.ReactNode; line: string; children?: React.ReactNode }) {
   return (
     <div style={{ position: "relative", height: "clamp(230px,34vh,320px)", border: "4px solid #0e1113", borderRadius: 6, background: "#1b2023", boxShadow: "0 8px 0 #0e1113", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 50%,${caught ? "rgba(123,191,90,0.6)" : "rgba(180,68,31,0.75)"} 0%,transparent 62%)`, animation: "imp-sirenPulse 1.1s ease-in-out 3" }} />

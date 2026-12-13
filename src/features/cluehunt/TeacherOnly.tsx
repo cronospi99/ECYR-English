@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/store/auth';
 import { B, Backdrop } from './ui';
+import { AppIcon } from '@/components/icons';
 
 if (import.meta.env.DEV) (window as unknown as { __auth: unknown }).__auth = useAuth; // dev only: lets browser tests act as a teacher
 
@@ -17,7 +18,7 @@ export function TeacherOnly({ children }: { children: ReactNode }) {
     <div className="ch scroll" data-theme="diwali">
       <Backdrop />
       <div className="ch-page" style={{ textAlign: 'center', paddingTop: '16vh' }}>
-        <div style={{ fontSize: 56 }} aria-hidden>🔒</div>
+        <div style={{ fontSize: 56, color: 'var(--gold2)' }} aria-hidden><AppIcon name="lock" size={56} /></div>
         <h1 className="serif" style={{ margin: '10px 0' }}><B stack en="Teachers only" fr="Réservé aux enseignants" /></h1>
         <p style={{ color: 'var(--muted)' }}><B stack en={session ? 'Hosting needs an ECYR teacher account. Students join with the code on the big screen.' : 'Sign in with your ECYR teacher account to host. Students join with the code on the big screen.'} fr={session ? 'Animer demande un compte enseignant ECYR. Les élèves entrent avec le code sur le grand écran.' : 'Connectez-vous avec votre compte enseignant ECYR. Les élèves entrent avec le code sur le grand écran.'} /></p>
         <div style={{ display: 'grid', gap: 12, marginTop: 20 }}>

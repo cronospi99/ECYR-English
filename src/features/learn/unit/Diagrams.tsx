@@ -4,6 +4,7 @@ import { Segmented } from '@/components/ui/Segmented';
 import type { DiagramEntry } from '@/content/diagrams';
 import { deep, ink, tint } from '@/lib/color';
 import { DiagramFrame as Frame, SpecDiagram, TimelineBody } from './diagramKinds';
+import { AppIcon } from '@/components/icons';
 
 /**
  * Diagrams drawn in code for the grammar points that are easier to see than to read:
@@ -106,8 +107,8 @@ export function InOnAt({ start = 'time' }: { start?: 'time' | 'place' }) {
           value={mode}
           onChange={setMode}
           options={[
-            { value: 'time', label: '🕒 Time' },
-            { value: 'place', label: '📍 Place' },
+            { value: 'time', label: <><AppIcon name="timer" /> Time</> },
+            { value: 'place', label: <><AppIcon name="pin" /> Place</> },
           ]}
         />
       </div>
@@ -506,9 +507,9 @@ function Backshift() {
     <Frame title="Reported speech: everything takes one step back" color={PURPLE} es="Al contar lo que alguien dijo, el verbo retrocede un tiempo y las palabras de tiempo y lugar se alejan.">
       <div className="mx-auto max-w-[520px]">
         <div className="mb-1.5 grid grid-cols-[1fr_auto_1fr] gap-2 text-center text-[12px] font-bold tracking-wide uppercase">
-          <span style={{ color: ink(GREEN, 70) }}>💬 “Direct”</span>
+          <span style={{ color: ink(GREEN, 70) }}><AppIcon name="chat" /> “Direct”</span>
           <span />
-          <span style={{ color: ink(PURPLE, 70) }}>🗣️ Reported</span>
+          <span style={{ color: ink(PURPLE, 70) }}><AppIcon name="repeat" /> Reported</span>
         </div>
         <ul className="space-y-1.5">
           {SHIFT.map(([a, b]) => (

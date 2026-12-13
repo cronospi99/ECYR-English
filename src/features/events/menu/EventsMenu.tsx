@@ -8,6 +8,7 @@ import { sfx, unlockAudio, sfxEnabled } from '../audio';
 import { musicPref, musicPlaying, setMusicPref, startMusic, stopMusic } from './music';
 import { FilmFx } from '../film';
 import './menu.css';
+import { AppIcon } from '@/components/icons';
 
 const GRAIN_COLS = ['#C4412F', '#E8B93C', '#5B7C99', '#6E9C8F', '#FBF6E6'];
 
@@ -29,8 +30,8 @@ function BingoCard({ ev, go, level }: { ev: EventItem; go: (to: string) => void;
       <div className="ev-chips"><span className="lv">{lv}</span><span className="lg">{ev.lang}</span>{ev.qr && <span className="qr">QR</span>}</div>
       {vs.length > 1 && !level && <div className="ev-vers" role="group" aria-label="Level versions">{vs.map((v) => <button key={v.id} type="button" className="ev-ver" aria-pressed={pick?.id === v.id} data-level={v.level} aria-label={`${ev.title}, level ${v.level}`} onClick={() => setSel(v.level)}>{v.level}</button>)}</div>}
       <div className="ev-modes">
-        <Link to={route} className="ev-mode phones" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(route); }}><span aria-hidden>📱</span> Phones + QR{fr && <small>Téléphones + QR</small>}</Link>
-        <Link to={classic} className="ev-mode classic" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(classic); }}><span aria-hidden>🖥️</span> Classic big screen{fr && <small>Grand écran classique</small>}</Link>
+        <Link to={route} className="ev-mode phones" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(route); }}><span aria-hidden><AppIcon name="phone" variant="toon" style={{ color: 'var(--glove)' }} /></span> Phones + QR{fr && <small>Téléphones + QR</small>}</Link>
+        <Link to={classic} className="ev-mode classic" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(classic); }}><span aria-hidden><AppIcon name="monitor" variant="toon" style={{ color: 'var(--glove)' }} /></span> Classic big screen{fr && <small>Grand écran classique</small>}</Link>
       </div>
     </div>
   );

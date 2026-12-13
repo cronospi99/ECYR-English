@@ -15,6 +15,7 @@ import { makeHighlighter } from './highlight';
 import { StageCard, type StageActions } from './StageCard';
 import { AutoText, GROUP_LABEL, anchorColor } from './ui';
 import { KIND_LABEL } from '@/lib/thread/resources';
+import { AppIcon } from '@/components/icons';
 
 export interface PlanViewProps {
   thread: Thread;
@@ -232,7 +233,8 @@ export function PlanView({ thread: t, units, ctx, known, update, busy, useAi, on
         </li>
         <li>
           <button type="button" onClick={onChallenge} className="group flex w-full items-center gap-4 rounded-[18px] p-4 text-left text-white transition-transform active:scale-[0.99]" style={{ background: 'linear-gradient(120deg, #5e2bff, #ff2d8a)' }}>
-            <span className="text-[40px] leading-none" aria-hidden>🏆</span>
+            <span className="leading-none" aria-hidden><AppIcon name="trophy" size={40} className="text-[#ffd60a]" /></span>
+
             <span className="min-w-0">
               <span className="block text-[18px] font-bold">Reto por equipos</span>
               <span className="block text-[14px] opacity-85">Mímica, tabú, dibujo, duelos… con el vocabulario de hoy. Proyéctalo.</span>

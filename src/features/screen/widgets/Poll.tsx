@@ -1,6 +1,7 @@
 import { Minus, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { HEX, type WidgetProps } from '../util';
 import { Act, inputCls, Label, Panel } from './ui';
+import { UiIcon } from '@/components/icons';
 
 interface Opt {
   label: string;
@@ -17,6 +18,19 @@ const PRESETS: { label: string; opts: string[] }[] = [
   { label: 'A B C D', opts: ['A', 'B', 'C', 'D'] },
   { label: '😀 😐 😟', opts: ['😀', '😐', '😟'] },
 ];
+
+/** Preset answers whose emoji is interface: drawn as an icon. Options the teacher types stay as typed. */
+const PRESET_ICON = new Set(['Yes 👍', 'No 👎', 'Maybe 🤔', '😀', '😐', '😟']);
+function OptLabel({ label }: { label: string }) {
+  if (!PRESET_ICON.has(label)) return <>{label}</>;
+  const [text, e] = label.includes(' ') ? [label.slice(0, label.lastIndexOf(' ')), label.slice(label.lastIndexOf(' ') + 1)] : ['', label];
+  return (
+    <span className="inline-flex items-center gap-[0.35em]">
+      {text}
+      <UiIcon e={e} title={text ? undefined : label} />
+    </span>
+  );
+}
 
 export const DEFAULT_POLL: D = { q: 'Did you understand?', options: PRESETS[1]!.opts.map((label) => ({ label, count: 0 })) };
 
@@ -35,7 +49,13 @@ export default function Poll({ data, set, editing, setEditing }: WidgetProps<D>)
         <div className="flex flex-wrap gap-1.5">
           {PRESETS.map((p) => (
             <button key={p.label} type="button" className="bg-fill-2 hover:bg-fill h-8 rounded-full px-3 text-[13px] font-semibold" onClick={() => set({ options: p.opts.map((label) => ({ label, count: 0 })) })}>
-              {p.label}
+              {p.opts[0] === '😀' ? (
+                <span className="inline-flex items-center gap-1" aria-label="Faces">
+                  {p.opts.map((e) => <UiIcon key={e} e={e} size={16} />)}
+                </span>
+              ) : (
+                p.label
+              )}
             </button>
           ))}
         </div>
@@ -80,7 +100,8 @@ export default function Poll({ data, set, editing, setEditing }: WidgetProps<D>)
               >
                 <span className="absolute inset-y-0 left-0 rounded-[14px] transition-[width] duration-500 ease-ios" style={{ width: `${(o.count / max) * 100}%`, background: `color-mix(in srgb, ${c} 60%, var(--card))` }} />
                 <span className="relative flex w-full items-center justify-between gap-2 px-4 text-[clamp(16px,5cqw,30px)] font-bold">
-                  <span className="truncate">{o.label}</span>
+                  <span className="truncate"><OptLabel label={o.label} /></span>
+
                   <span className="tabular-nums">
                     {o.count}
                     {total > 0 && <span className="ml-1.5 text-[0.65em] opacity-80">{pct}%</span>}

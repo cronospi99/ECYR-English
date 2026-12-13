@@ -53,6 +53,8 @@ import { ClassWork } from './WorkList';
 import { SharedPool } from './SharedPool';
 import { SpaceHeader } from './SpaceHeader';
 import { spaceTitle } from '@/lib/spaceName';
+import { AppIcon } from '@/components/icons';
+
 
 type Tab = 'class' | 'tasks' | 'work' | 'material' | 'practice';
 type Sort = 'name' | 'recent' | 'xp' | 'level';
@@ -286,7 +288,7 @@ function ClassTab({
                     <div className="text-label-2 mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px]">
                       <span>{st.xp} XP · Nv. {st.rank}</span>
                       <span>{st.units} units</span>
-                      <span>🔥 {st.streak} d</span>
+                      <span className="inline-flex items-center gap-0.5"><AppIcon name="flame" size={13} className="text-[var(--orange)]" /> {st.streak} d</span>
                       {st.plan != null && <span>Plan {st.plan}%</span>}
                       {st.ielts != null && <span>IELTS {st.ielts.toFixed(1)}</span>}
                       <span>{st.games} partidas</span>

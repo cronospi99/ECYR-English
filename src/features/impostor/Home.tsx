@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Lingo, LingoBadge, useClock } from "./game/Character";
 import type { Look } from "./game/types";
 import { sfx, unlockAudio } from "./game/sfx";
 import type { Lang } from "./shared/proximity";
 import { Fit } from "./shared/Fit";
+import { AppIcon, type GlyphName } from "@/components/icons";
 
 const S = {
   en: {
@@ -97,7 +98,7 @@ export function Home({ lang, setLang, go, isTeacher }: { lang: Lang; setLang: (l
         <button type="button" className="btn btn-s btn-hdr" onClick={() => go("/games")}>← {lang === "es" ? "Juegos" : "Games"}</button>
       </div>
       <div style={{ position: "absolute", top: 22, right: 18, display: "flex", gap: 8, zIndex: 3 }}>
-        <button type="button" className="btn btn-y btn-hdr" onClick={() => go("/games/cards")}>🃏 {lang === "es" ? "Cartas" : "Cards"}</button>
+        <button type="button" className="btn btn-y btn-hdr" onClick={() => go("/games/cards")}><AppIcon name="cards" /> {lang === "es" ? "Cartas" : "Cards"}</button>
         <button type="button" className="btn btn-s btn-hdr" onClick={() => setLang(lang === "es" ? "en" : "es")}>{lang === "es" ? "English" : "Español"}</button>
       </div>
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(900px 520px at 50% 38%, rgba(245,197,24,0.12), transparent 70%)", pointerEvents: "none" }} />
@@ -128,9 +129,9 @@ export function Home({ lang, setLang, go, isTeacher }: { lang: Lang; setLang: (l
             <h2 className="h2" style={{ margin: 0 }}>{T.choose}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 22, width: "min(1300px,100%)" }}>
-            <ModeCard title={T.classic} text={T.classicP} tag={isTeacher ? T.classicTag : "🔒 " + T.teachers} color="#f5c518" looks={[CROWD[0], CROWD[1], CROWD[3]]} onClick={() => go("/classic")} icon="📽" />
-            <ModeCard title={T.video} text={T.videoP} tag={isTeacher ? T.videoTag : "🔒 " + T.teachers} color="#f07a1a" looks={[CROWD[2], CROWD[4], CROWD[5]]} onClick={() => go("/host")} icon="🎮" />
-            <ModeCard title={T.demo} text={T.demoP} tag={T.demoTag} color="#c9a2ff" looks={[CROWD[6], CROWD[7], CROWD[3]]} onClick={() => go("/demo")} icon="🤖" />
+            <ModeCard title={T.classic} text={T.classicP} tag={isTeacher ? T.classicTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f5c518" looks={[CROWD[0], CROWD[1], CROWD[3]]} onClick={() => go("/classic")} icon="projector" />
+            <ModeCard title={T.video} text={T.videoP} tag={isTeacher ? T.videoTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f07a1a" looks={[CROWD[2], CROWD[4], CROWD[5]]} onClick={() => go("/host")} icon="gamepad" />
+            <ModeCard title={T.demo} text={T.demoP} tag={T.demoTag} color="#c9a2ff" looks={[CROWD[6], CROWD[7], CROWD[3]]} onClick={() => go("/demo")} icon="robot" />
           </div>
         </div></Fit>
       )}
@@ -139,14 +140,14 @@ export function Home({ lang, setLang, go, isTeacher }: { lang: Lang; setLang: (l
   );
 }
 
-function ModeCard({ title, text, tag, color, looks, onClick, icon }: { title: string; text: string; tag: string; color: string; looks: Look[]; onClick: () => void; icon: string }) {
+function ModeCard({ title, text, tag, color, looks, onClick, icon }: { title: string; text: string; tag: ReactNode; color: string; looks: Look[]; onClick: () => void; icon: GlyphName }) {
   return (
     <button type="button" onClick={onClick} className="plate"
       style={{ textAlign: "left", whiteSpace: "normal", minWidth: 0, color: "#f2efe6", cursor: "pointer", display: "flex", flexDirection: "column", gap: 12, padding: "22px 22px 24px", animation: "imp-popIn .35s", transition: "transform .12s" }}
       onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-4px)")} onMouseLeave={(e) => (e.currentTarget.style.transform = "none")}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span className="tag" style={{ color }}>{tag}</span>
-        <span style={{ fontSize: 34 }}>{icon}</span>
+        <span style={{ fontSize: 34, color }}><AppIcon name={icon} size={34} /></span>
       </div>
       <div style={{ display: "flex", gap: 4 }}>{looks.map((l, i) => <LingoBadge key={i} look={l} size={58} seed={title + i} />)}</div>
       <div style={{ font: "400 clamp(30px,3.4vw,46px) 'Archivo Black',sans-serif", textTransform: "uppercase", color, textShadow: "3px 3px 0 #0e1113" }}>{title}</div>

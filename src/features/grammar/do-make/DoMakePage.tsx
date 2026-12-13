@@ -12,6 +12,7 @@ import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { ink, tint } from '@/lib/color';
 import { GROUPS, MISTAKES, POSSESSIVE, PRONOUN_QUIZ, QUIZ, REFLEXIVE, SORT_POOL, type Verb } from './data';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 
 const COLOR: Record<Verb, string> = { do: 'var(--blue)', make: 'var(--orange)' };
 
@@ -231,7 +232,7 @@ export function DoMakeSorter() {
       {done && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="text-[17px] font-bold">
-            {right}/{round.length} {right === round.length ? '🏆' : right >= 9 ? '👏' : '💪'}
+            {right}/{round.length} <ScoreIcon tier={right === round.length ? 'top' : right >= 9 ? 'good' : 'try'} />
           </span>
           <Button variant="gray" onClick={again}>
             <Shuffle size={16} /> Otra ronda

@@ -334,7 +334,15 @@ function RandomGroups({ data, set, editing, setEditing }: WidgetProps<D>) {
             </>
           ) : (
             <span className="min-w-0 flex-1 truncate">
-              Tap or drag a name to change its group{pinned ? ` · 📌 ${pinned} pinned (not shuffled)` : ''} </span>
+              Tap or drag a name to change its group
+              {pinned ? (
+                <>
+                  {' · '}
+                  <Pin size={12} className="inline align-[-1px]" aria-hidden /> {pinned} pinned (not shuffled)
+                </>
+              ) : null}{' '}
+            </span>
+
           )}
         </div>
       ) : null}

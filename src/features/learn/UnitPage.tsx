@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -41,6 +41,7 @@ import { UnitBankCard } from '@/features/vocabbank/BankEntry';
 import { GrammarLessons } from './unit/GrammarLesson';
 import { tint, ink } from './unit/ui';
 import { deep } from '@/lib/color';
+import { AppIcon } from '@/components/icons';
 
 type Tab = 'overview' | 'vocab' | 'grammar' | 'practice' | 'produce';
 const TAB_IDS: Tab[] = ['overview', 'vocab', 'grammar', 'practice', 'produce'];
@@ -116,7 +117,7 @@ export default function UnitPage() {
         )}
         {tab === 'overview' && meta.id === 'A1' && Number(u.n) === 9 && (
           <Link to="/games/find-them?unit=a1-9" data-testid="unit9-find-them" className="mt-4 inline-flex h-12 items-center gap-2 rounded-2xl bg-[#ffd23f] px-5 text-[16px] font-black text-[#10204a] shadow-card">
-            🔎 Jugar Find Them! (clases 37–38)
+            <AppIcon name="search" /> Jugar Find Them! (clases 37–38)
           </Link>
         )}
         {tab === 'vocab' && (
@@ -328,12 +329,12 @@ type Skill = 'speaking' | 'writing' | 'reading' | 'listening' | 'class';
  */
 function Produce({ u, levelId }: { u: Unit; levelId: string }) {
   const [params, setParams] = useSearchParams();
-  const skills: { value: Skill; label: string }[] = [
-    ...(u.speaking?.length ? [{ value: 'speaking' as const, label: '🎙️ Speaking' }] : []),
-    { value: 'writing', label: '✍️ Writing' },
-    { value: 'reading', label: '📖 Reading' },
-    { value: 'listening', label: '🎧 Listening' },
-    ...(u.dynamics?.length || u.homework ? [{ value: 'class' as const, label: '👥 Class' }] : []),
+  const skills: { value: Skill; label: ReactNode }[] = [
+    ...(u.speaking?.length ? [{ value: 'speaking' as const, label: <><AppIcon name="mic" /> Speaking</> }] : []),
+    { value: 'writing', label: <><AppIcon name="pencil" /> Writing</> },
+    { value: 'reading', label: <><AppIcon name="book" /> Reading</> },
+    { value: 'listening', label: <><AppIcon name="headphones" /> Listening</> },
+    ...(u.dynamics?.length || u.homework ? [{ value: 'class' as const, label: <><AppIcon name="team" /> Class</> }] : []),
   ];
   const skill = skills.find((k) => k.value === params.get('skill'))?.value ?? skills[0]!.value;
   const setSkill = (k: Skill) =>
@@ -393,7 +394,7 @@ function Produce({ u, levelId }: { u: Unit; levelId: string }) {
                 <div key={d.name} className="bg-fill-2 rounded-[14px] p-4" style={{ boxShadow: 'inset 3px 0 0 var(--teal)' }}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-headline">{d.name}</div>
-                    {d.minutes && <span className="bg-card text-label-2 shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold">⏱ {d.minutes}</span>}
+                    {d.minutes && <span className="bg-card text-label-2 shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold"><AppIcon name="timer" /> {d.minutes}</span>}
                   </div>
                   {d.mode && <div className="text-ink-teal text-[12px] font-semibold">{d.mode}</div>}
                   {d.how && <p className="mt-2 text-[14px] text-pretty">{d.how}</p>}

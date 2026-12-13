@@ -29,6 +29,7 @@ import { buildLexicon, parseSentence, type Clause, type Lexicon, type ParseResul
 import { conjugate, type Polarity } from './conjugate';
 import { buildTimeline, type TimelineModel } from './timeline';
 import { TenseTimeline } from './TenseTimeline';
+import { ScoreIcon } from '@/components/learning/ScoreIcon';
 
 // ------------------------------------------------------------------ shared --
 
@@ -502,7 +503,7 @@ function PickTimeline({ lex, focus, rounds = 8 }: { lex: Lexicon; focus?: TenseI
   if (done || !q)
     return (
       <Card className="p-6 text-center">
-        <div className="text-[34px]">{right === round.length ? '🏆' : right >= round.length * 0.7 ? '👏' : '💪'}</div>
+        <div className="text-[34px]"><ScoreIcon tier={right === round.length ? 'top' : right >= round.length * 0.7 ? 'good' : 'try'} /></div>
         <div className="text-title-3 mt-1">
           {right}/{round.length} correctas
         </div>
@@ -600,7 +601,7 @@ function WriteForTimeline({ lex, focus, rounds = 6 }: { lex: Lexicon; focus?: Te
   if (!target || !model)
     return (
       <Card className="p-6 text-center">
-        <div className="text-[34px]">{right === targets.length ? '🏆' : '💪'}</div>
+        <div className="text-[34px]"><ScoreIcon tier={right === targets.length ? 'top' : 'try'} /></div>
         <div className="text-title-3 mt-1">
           {right}/{targets.length} frases correctas
         </div>

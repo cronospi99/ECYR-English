@@ -13,6 +13,7 @@ import { KeyPic } from '@/components/learning/QuestionSet';
 import type { SpeakingPart } from '@/content/exams';
 import { getRecognition, speak, stopSpeaking } from '@/lib/speech';
 import { cn } from '@/lib/cn';
+import { AppIcon } from '@/components/icons';
 
 export interface Take {
   blob?: Blob;
@@ -232,7 +233,7 @@ function PartRunner({ part, take, transcript, onTake, onTranscript, onBusy }: { 
         </div>
 
         <PartContent part={part} choice={choice} onChoice={phase === 'idle' ? setChoice : undefined} />
-        {part.tips && part.tips.length > 0 && <p className="text-label-2 text-[13px]">💡 {part.tips.join(' · ')}</p>}
+        {part.tips && part.tips.length > 0 && <p className="text-label-2 text-[13px]"><AppIcon name="bulb" className="text-ink-yellow" /> {part.tips.join(' · ')}</p>}
 
         {phase === 'prep' && (
           <div className="bg-fill-2 rounded-[14px] p-3">
@@ -250,7 +251,7 @@ function PartRunner({ part, take, transcript, onTake, onTranscript, onBusy }: { 
         {phase === 'run' && (
           <div className="rounded-[14px] p-3" style={{ background: 'color-mix(in srgb, var(--pink) 10%, transparent)' }}>
             {step?.kind === 'say' ? (
-              <p className="text-[15px] font-semibold">🎙️ The examiner is speaking… “{step.text}”</p>
+              <p className="text-[15px] font-semibold"><AppIcon name="mic" className="text-ink-pink" /> The examiner is speaking… “{step.text}”</p>
             ) : step ? (
               <>
                 {step.label && part.type !== 'longTurn' && part.type !== 'readAloud' && part.type !== 'picture' && (
@@ -372,7 +373,7 @@ function PartContent({ part, choice, onChoice }: { part: SpeakingPart; choice: n
             <ul className="mt-1.5 space-y-0.5">
               {(part.turns ?? []).filter((t) => t.kind === 'ask').map((t, k) => (
                 <li key={k}>
-                  ❓ <b>You ask:</b> {t.cue}
+                  <AppIcon name="question" className="text-ink-orange" /> <b>You ask:</b> {t.cue}
                 </li>
               ))}
             </ul>

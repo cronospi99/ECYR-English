@@ -6,6 +6,7 @@ import { COLORS, EXTRAS, FACES, HATS } from "./Character";
 import { g } from "./i18n";
 import { randInt } from "../shared/random";
 import type { Lang } from "../shared/proximity";
+import { AppIcon } from '@/components/icons';
 
 const BOT_NAMES = ["Ana", "Luis", "Sofi", "Mateo", "Vale"];
 
@@ -44,10 +45,10 @@ export function Demo({ onExit, lang }: { onExit: () => void; lang: Lang }) {
         <Player code="DEMO" demo onExit={onExit} onJoined={() => setView("projector")} />
       </div>
       <div style={{ position: "fixed", top: 6, left: "50%", transform: "translateX(-50%)", zIndex: 200, display: "flex", gap: 4, padding: 4, border: "3px solid #0e1113", borderRadius: 8, background: "#1b2023ee", boxShadow: "0 4px 0 #0e1113" }}>
-        <span style={{ alignSelf: "center", padding: "0 6px", font: "700 10px 'Space Mono',monospace", color: "#c9a2ff", letterSpacing: "0.1em" }}>🤖 DEMO</span>
+        <span style={{ alignSelf: "center", padding: "0 6px", font: "700 10px 'Space Mono',monospace", color: "#c9a2ff", letterSpacing: "0.1em" }}><AppIcon name="robot" /> DEMO</span>
         {(["projector", "phone"] as const).map((v) => (
           <button key={v} type="button" onClick={() => setView(v)} className={"opt " + (view === v ? "on" : "off")} style={{ padding: "6px 10px", fontSize: 11 }}>
-            {v === "projector" ? "📽 " + T.projector : "📱 " + T.phone}
+            <AppIcon name={v === "projector" ? "projector" : "phone"} /> {v === "projector" ? T.projector : T.phone}
           </button>
         ))}
         {phase !== "lobby" && <span style={{ alignSelf: "center", padding: "0 6px", font: "700 10px 'Space Mono',monospace", color: "rgba(242,239,230,0.6)" }}>{T[phase as "play"] || phase}</span>}

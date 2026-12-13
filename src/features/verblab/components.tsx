@@ -21,6 +21,7 @@ import { useSettings } from '@/store/settings';
 import { useProgress } from '@/store/progress';
 import { cn } from '@/lib/cn';
 import { ink, deep } from '@/lib/color';
+import { AppIcon, UiIcon } from '@/components/icons';
 
 // ------------------------------------------------------------------ shared --
 
@@ -101,15 +102,15 @@ export function VerbExplorer({ data, initialFilter = 'all' }: { data: VerbLabDat
   }, [data, q, filter, saved]);
 
   const toggleSaved = (en: string) => setSaved((s) => (s.includes(en) ? s.filter((x) => x !== en) : [...s, en]));
-  const FILTERS: [Filter, string][] = [
+  const FILTERS: [Filter, React.ReactNode][] = [
     ['all', `All · ${data.verbs.length}`],
-    ['c1', `🎓 C1 academic · ${data.verbs.filter((v) => v.c1).length}`],
+    ['c1', <><AppIcon name="gradcap" /> C1 academic · {data.verbs.filter((v) => v.c1).length}</>],
     ['irregular', 'Irregulars'],
     ['regular', 'Regulars'],
     ['t', '-ed /t/'],
     ['d', '-ed /d/'],
     ['id', '-ed /ɪd/'],
-    ['saved', `★ My list · ${saved.length}`],
+    ['saved', <><Star size={13} fill="currentColor" className="text-ios-yellow inline align-[-0.1em]" /> My list · {saved.length}</>],
   ];
 
   return (
@@ -163,7 +164,7 @@ export function VerbExplorer({ data, initialFilter = 'all' }: { data: VerbLabDat
               </span>
               {v.c1 && (
                 <span className="absolute bottom-2 left-2 text-[11px]" title="C1 academic" aria-label="C1 academic">
-                  🎓
+                  <AppIcon name="gradcap" className="text-ink-indigo" />
                 </span>
               )}
               {saved.includes(v.en) && <Star size={13} fill="currentColor" className="text-ios-yellow absolute top-2 right-2" aria-label="On my list" />}
@@ -523,7 +524,7 @@ export function PatternCard({ p, compact = false }: { p: VerbPattern; compact?: 
       <div className="p-5" style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${p.color} 16%, var(--card)), var(--card))` }}>
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-[12px] text-[22px]" style={{ background: `color-mix(in srgb, ${p.color} 22%, transparent)` }}>
-            {p.icon}
+            <UiIcon e={p.icon} style={{ color: ink(p.color) }} />
           </span>
           <div className="min-w-0">
             <div className="text-label-2 text-[12px] font-semibold">PATTERN {p.id}</div>
@@ -779,7 +780,7 @@ export function VerbPatterns({ data }: { data: VerbLabData }) {
             onClick={() => setSel(x.id)}
             className={cn('flex w-full items-center gap-2.5 rounded-[12px] px-3 py-2.5 text-left text-[14px] transition-colors', x.id === sel ? 'bg-fill font-semibold' : 'hover:bg-fill-2')}
           >
-            <span className="text-[18px]">{x.icon}</span>
+            <span className="text-[18px]"><UiIcon e={x.icon} /></span>
             <span className="min-w-0 flex-1 truncate">
               {x.id}. {stripTags(x.title)}
             </span>

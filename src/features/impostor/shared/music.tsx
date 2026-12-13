@@ -2,6 +2,7 @@
    "sneak": the classic mode — a tiptoeing spy walk. "arcade": the videogame mode — a driving chiptune.
    It plays only on the screens that ask for it (the projector), with a ♪ switch in the header. */
 import { useEffect, useState } from "react";
+import { AppIcon } from '@/components/icons';
 
 export type Tune = "sneak" | "arcade";
 const KEY = "impostor.music";
@@ -155,7 +156,7 @@ export function MusicToggle() {
   if (!users.length) return null;
   return (
     <button type="button" className="btn btn-s btn-hdr" onClick={() => setImpostorMusic(!on)} aria-pressed={on} title={on ? "Music: on" : "Music: off"} style={{ opacity: on ? 1 : 0.6 }}>
-      {on ? "♪ ON" : "♪ OFF"}
+      <AppIcon name={on ? "music" : "mute"} /> {on ? "ON" : "OFF"}
     </button>
   );
 }

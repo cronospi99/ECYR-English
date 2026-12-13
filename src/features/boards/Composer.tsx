@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Paintbrush, Pencil, X } from 'lucide-react';
@@ -7,9 +7,23 @@ import { Sheet, SheetAction } from '@/features/portfolio/Sheet';
 import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Misc';
 import { cn } from '@/lib/cn';
+import { AppIcon } from '@/components/icons';
+import { RichNoteEditor, EMPTY_FORMAT, type FormatState, type RichEditorHandle } from '@/features/notes/RichNoteEditor';
 import { CARD_COLORS, CARD_SHAPES, CENTRAL, COLOR_STYLE, MAX_IMAGE, MAX_TEXT, SHAPES, type BoardLayout, type CardColor, type CardDraft, type CardShape } from '@/lib/boards';
 import { PAPER_INK } from './StickyCard';
 import { ShapeIcon } from './shapes';
+import { CardFormatBar, cardPlain } from './RichText';
+
+/** The paper stays light in dark mode: the text colours keep their light-mode inks on it. */
+const PAPER_INKS = {
+  '--red-ink': '#d70015',
+  '--orange-ink': '#c93400',
+  '--green-ink': '#248a3d',
+  '--blue-ink': '#0040dd',
+  '--purple-ink': '#8944ab',
+  '--pink-ink': '#d30f45',
+  '--teal-ink': '#0071a4',
+} as CSSProperties;
 
 /** Re-encodes a drawing smaller when it is over the server's limit. */
 async function fitImage(url: string): Promise<string | null> {
@@ -107,7 +121,7 @@ export function ShapePicker({
           )}
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-full text-[14px]" style={{ background: paper.paper, boxShadow: `inset 0 0 0 2px ${paper.edge}` }}>
-            ⭐
+            <AppIcon name="star" size={16} variant="toon" className="text-[#ffc83d]" />
           </span>
           Central
         </button>
@@ -148,7 +162,7 @@ export function DrawModal({ open, initial, onClose, onDone }: { open: boolean; i
             <button type="button" onClick={onClose} className="text-ink-blue h-10 rounded-[10px] px-2 text-[17px] hover:opacity-70">
               Cancel
             </button>
-            <h2 className="text-headline flex-1 text-center">🎨 Drawing</h2>
+            <h2 className="text-headline flex flex-1 items-center justify-center gap-1.5"><AppIcon name="palette" size={20} /> Drawing</h2>
             <span className="w-[84px]" />
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-6">
@@ -202,7 +216,10 @@ export function Composer({
   const [drawing, setDrawing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const area = useRef<HTMLTextAreaElement>(null);
+  const editor = useRef<RichEditorHandle>(null);
+  const [fmt, setFmt] = useState<FormatState>(EMPTY_FORMAT);
+  /** Re-mounts the editor with the new initial text on each opening. */
+  const [session, setSession] = useState(0);
 
   useEffect(() => {
     if (!open) return;
@@ -214,22 +231,27 @@ export function Composer({
     setCentral(false);
     setErr(null);
     setBusy(false);
-    const t = window.setTimeout(() => area.current?.focus(), 350);
+    setFmt(EMPTY_FORMAT);
+    setSession((n) => n + 1);
+    const t = window.setTimeout(() => editor.current?.focus(), 350);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  const can = (text.trim().length > 0 || !!image) && !busy;
+  const plain = cardPlain(text);
+  const can = (plain.trim().length > 0 || !!image) && !busy;
   const submit = async () => {
     if (!can) return;
     setBusy(true);
-    const ok = await onSubmit({ text: text.trim(), color, image, col, shape, central });
+    const ok = await onSubmit({ text: plain.trim() ? text.trim() : '', color, image, col, shape, central });
     setBusy(false);
     if (ok) onClose();
   };
 
   const paper = COLOR_STYLE[color];
   const left = MAX_TEXT - text.length;
+  /** Room the formatting marks take (they count toward the limit but are invisible). */
+  const marks = text.length - plain.length;
 
   return (
     <>
@@ -248,14 +270,19 @@ export function Composer({
           {layout === 'story' && storyBefore && (
             <div className="bg-fill-2 text-label-2 rounded-[14px] px-4 py-3 text-[15px] italic">
               <span className="text-label-3 mr-1 not-italic">…</span>
-              {storyBefore.length > 160 ? `…${storyBefore.slice(-160)}` : storyBefore}
+              {(() => {
+                const before = cardPlain(storyBefore);
+                return before.length > 160 ? `…${before.slice(-160)}` : before;
+              })()}
             </div>
           )}
+
+          <CardFormatBar editor={editor} fmt={fmt} />
 
           <motion.div
             layout
             className="relative mx-auto w-full max-w-[440px] rounded-[8px] p-4 shadow-[0_2px_2px_rgb(0_0_0/0.06),0_18px_36px_-18px_rgb(0_0_0/0.45)] transition-colors duration-300 dark:brightness-[0.93]"
-            style={{ background: paper.paper, color: PAPER_INK, rotate: shape === 'note' ? -1 : 0, borderRadius: shape === 'round' || shape === 'circle' || central ? 28 : shape === 'note' ? 8 : 18 }}
+            style={{ ...PAPER_INKS, background: paper.paper, color: PAPER_INK, rotate: shape === 'note' ? -1 : 0, borderRadius: shape === 'round' || shape === 'circle' || central ? 28 : shape === 'note' ? 8 : 18 }}
           >
             <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-2deg] rounded-[2px] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.1)]" />
             {image && (
@@ -271,20 +298,29 @@ export function Composer({
                 </div>
               </div>
             )}
-            <textarea
-              ref={area}
-              value={text}
-              onChange={(e) => setText(e.target.value.slice(0, MAX_TEXT))}
+            <div
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) void submit();
+                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                  e.preventDefault();
+                  void submit();
+                }
               }}
-              rows={image ? 2 : 5}
-              maxLength={MAX_TEXT}
-              aria-label="Card text"
-              placeholder={layout === 'story' ? 'And then…' : 'Type your idea…'}
-              className="font-rounded w-full resize-none bg-transparent text-[20px] leading-[1.35] font-semibold outline-none placeholder:text-black/35"
-            />
-            <div className={cn('text-right text-[12px] font-semibold tabular-nums', left < 20 ? 'text-[#c8102e]' : 'text-black/40')}>{left}</div>
+              className="[&_.text-label-3]:text-black/35"
+            >
+              <RichNoteEditor
+                key={session}
+                ref={editor}
+                initial={initial?.text ?? ''}
+                onChange={setText}
+                onFormat={setFmt}
+                maxLength={MAX_TEXT}
+                placeholder={layout === 'story' ? 'And then…' : 'Type your idea…'}
+                className={cn('font-rounded w-full text-[20px] leading-[1.35] font-semibold break-words whitespace-pre-wrap', image ? 'min-h-[2.7em]' : 'min-h-[6.75em]')}
+              />
+            </div>
+            <div className={cn('text-right text-[12px] font-semibold tabular-nums', left < 20 ? 'text-[#c8102e]' : 'text-black/40')}>
+              {left < 20 && marks > 0 ? `${left} · formatting uses ${marks}` : left}
+            </div>
           </motion.div>
 
           <ColorSwatches value={color} onChange={setColor} />

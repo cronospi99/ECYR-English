@@ -3,6 +3,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { Fragment } from 'react';
 import { Front, Host } from './Front';
+import { AppIcon, UiIcon, type GlyphName } from '@/components/icons';
+
+/* Interface emojis inside the engine's labels are drawn as SVG icons; flags and other emoji stay as text. */
+const EXTRA: Record<string, GlyphName> = { '📐': 'letters', '🎰': 'wheel' };
+function Ic({ s }: { s: string | number | null | undefined }) {
+  if (s == null || s === '') return null;
+  const parts = String(s).split(/(\p{Extended_Pictographic}\uFE0F?)/u);
+  if (parts.length === 1) return <>{s}</>;
+  return <>{parts.map((x, i) => (i % 2 ? (EXTRA[x] ? <AppIcon key={i} name={EXTRA[x]} /> : <UiIcon key={i} e={x} />) : x))}</>;
+}
 
 export function View({ v }: { v: any }) {
   return (
@@ -19,7 +29,7 @@ export function View({ v }: { v: any }) {
           {v.audioOpen ? (<>
             <div style={{ width: "430px", border: "6px solid #000", boxShadow: "9px 9px 0 rgba(0,0,0,.45)", padding: "20px", display: "flex", flexDirection: "column", gap: "16px", animation: "pv-rise .25s ease-out", background: v.t.panel }}>
               <div style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "13px", color: v.t.accent }}>
-                {"🔊 SOUND EFFECTS"}
+                <Ic s={"🔊 SOUND EFFECTS"} />
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <button className="pv-press" onClick={v.toggleSfx} style={{ flex: "0 0 150px", fontFamily: "'Press Start 2P',monospace", fontSize: "10px", padding: "12px 8px", border: "4px solid #000", boxShadow: "0 4px 0 #000", background: v.sfxBtnBg, color: v.sfxBtnInk }}>
@@ -31,7 +41,7 @@ export function View({ v }: { v: any }) {
                 </span>
               </div>
               <div style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "13px", color: v.t.accent }}>
-                {"🎵 MUSIC"}
+                <Ic s={"🎵 MUSIC"} />
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <button className="pv-press" onClick={v.toggleMusic} style={{ flex: "0 0 150px", fontFamily: "'Press Start 2P',monospace", fontSize: "10px", padding: "12px 8px", border: "4px solid #000", boxShadow: "0 4px 0 #000", background: v.musicBtnBg, color: v.musicBtnInk }}>
@@ -50,7 +60,7 @@ export function View({ v }: { v: any }) {
             </button>
             <button className="pv-press" onClick={v.toggleAudioPanel} style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "11px", padding: "13px 16px", border: "5px solid #000", boxShadow: "0 5px 0 #000", display: "flex", alignItems: "center", gap: "10px", background: v.t.panel, color: v.t.accent }}>
               <span style={{ fontSize: "20px" }}>
-                {v.audioIcon}
+                <Ic s={v.audioIcon} />
               </span>
               {v.audioBtnLabel}
             </button>
@@ -180,7 +190,7 @@ export function View({ v }: { v: any }) {
                   {v.toggles.map((g: any, gI: number) => (<Fragment key={gI}>
                     <button className="pv-press" onClick={g.onClick} style={{ display: "flex", alignItems: "center", gap: "12px", textAlign: "left", fontSize: "12px", padding: "14px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: g.bg, color: "#fff" }}>
                       <span style={{ fontSize: "20px" }}>
-                        {g.icon}
+                        <Ic s={g.icon} />
                       </span>
                       <span style={{ flex: "1", lineHeight: "1.7" }}>
                         {g.label}
@@ -274,7 +284,7 @@ export function View({ v }: { v: any }) {
                 <span style={{ flex: "1" }}>
                 </span>
                 <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "10px", color: v.t.muted }}>
-                  {v.turnCaption}
+                  <Ic s={v.turnCaption} />
                 </span>
                 <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "19px", maxWidth: "400px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: v.t.accent }}>
                   {v.currentName}
@@ -284,7 +294,7 @@ export function View({ v }: { v: any }) {
                 {v.hasPrize ? (<>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", border: "4px solid #000", padding: "7px 12px", background: v.t.accent, maxWidth: "340px", overflow: "hidden" }}>
                     <span style={{ fontSize: "15px" }}>
-                      {"🏆"}
+                      <Ic s={"🏆"} />
                     </span>
                     <span style={{ fontSize: "15px", fontWeight: "700", whiteSpace: "nowrap", textOverflow: "ellipsis", overflow: "hidden", color: v.t.accentInk }}>
                       {v.prizeText}
@@ -321,14 +331,14 @@ export function View({ v }: { v: any }) {
                       {v.segments.map((sg: any, sgI: number) => (<Fragment key={sgI}>
                         {sg.bonus ? (<>
                           <div style={{ position: "absolute", width: "46px", height: "46px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "22px", borderRadius: "50%", border: "4px solid #000", background: "#FBD000", boxShadow: "0 0 0 4px rgba(255,255,255,.55)", left: `${sg.bx}%`, top: `${sg.by}%`, transform: "translate(-50%,-50%)" }}>
-                            {"🧰"}
+                            <Ic s={"🧰"} />
                           </div>
                         </>) : null}
                       </Fragment>))}
                     </div>
                     <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", width: "104px", height: "104px", borderRadius: "50%", border: "8px solid #000", display: "flex", alignItems: "center", justifyContent: "center", zIndex: "4", boxShadow: "inset 0 -8px 0 rgba(0,0,0,.2)", background: v.t.accent }}>
                       <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "30px", color: v.t.titleShadow, animation: v.hubAnim }}>
-                        {"★"}
+                        <Ic s={"★"} />
                       </span>
                     </div>
                   </div>
@@ -400,7 +410,7 @@ export function View({ v }: { v: any }) {
                         {v.hasTense ? (<>
                           <div style={{ display: "flex", alignItems: "center", gap: "18px", border: "4px solid #000", padding: "18px 20px", marginBottom: "12px", animation: "pv-rise .32s ease-out", background: v.t.panel2 }}>
                             <span style={{ fontSize: "46px", animation: "pv-coinSpin 3.2s ease-in-out infinite" }}>
-                              {"🎲"}
+                              <Ic s={"🎲"} />
                             </span>
                             <div style={{ flex: "1" }}>
                               <div style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "12px", marginBottom: "10px", color: v.t.muted }}>
@@ -442,7 +452,7 @@ export function View({ v }: { v: any }) {
                         {v.wagerOn ? (<>
                           <div style={{ display: "flex", alignItems: "center", gap: "9px", border: "4px solid #000", padding: "9px 11px", marginBottom: "10px", background: v.t.panel }}>
                             <span style={{ fontSize: "19px" }}>
-                              {"🎯"}
+                              <Ic s={"🎯"} />
                             </span>
                             <div style={{ display: "flex", gap: "6px", flex: "1" }}>
                               {v.wagerOpts.map((w: any, wI: number) => (<Fragment key={wI}>
@@ -459,11 +469,11 @@ export function View({ v }: { v: any }) {
                         {v.aidsOn ? (<>
                           <div style={{ display: "flex", alignItems: "center", gap: "9px", border: "4px solid #000", padding: "9px 11px", marginBottom: "10px", background: v.t.panel }}>
                             <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "11px", whiteSpace: "nowrap", color: v.t.accent }}>
-                              {"🧰 "}{v.aidsLeft}
+                              <Ic s={"🧰 "} />{v.aidsLeft}
                             </span>
                             {v.aidGain ? (<>
                               <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "9px", lineHeight: "1.7", whiteSpace: "nowrap", padding: "7px 9px", border: "3px solid #000", animation: "pv-rise .3s ease-out", background: v.t.good, color: "#fff" }}>
-                                {"🧰 LUCKY!"}
+                                <Ic s={"🧰 LUCKY!"} />
                                 <br />
                                 {"+1 HELP"}
                               </span>
@@ -472,7 +482,7 @@ export function View({ v }: { v: any }) {
                               {v.aids.map((a: any, aI: number) => (<Fragment key={aI}>
                                 <button className="pv-press" onClick={a.onClick} disabled={a.off} style={{ flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", fontSize: "8px", lineHeight: "1.4", padding: "8px 2px", border: "4px solid #000", boxShadow: "0 4px 0 #000", background: a.bg, color: "#fff" }}>
                                   <span style={{ fontSize: "17px" }}>
-                                    {a.icon}
+                                    <Ic s={a.icon} />
                                   </span>
                                   <span>
                                     {a.short}
@@ -484,7 +494,7 @@ export function View({ v }: { v: any }) {
                         </>) : null}
                         {v.defHidden ? (<>
                           <button className="pv-press" onClick={v.revealDef} style={{ width: "100%", fontSize: "13px", padding: "17px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: v.t.alt, color: "#fff" }}>
-                            {"👁 REVEAL DEFINITION"}
+                            <Ic s={"👁 REVEAL DEFINITION"} />
                           </button>
                         </>) : null}
                         {v.defShown ? (<>
@@ -519,7 +529,7 @@ export function View({ v }: { v: any }) {
                         {v.teacherHelp ? (<>
                           <div style={{ marginTop: "12px", border: "4px solid #000", padding: "14px 16px", animation: "pv-rise .3s ease-out", background: v.t.alt, color: "#fff" }}>
                             <div style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "10px", lineHeight: "1.9" }}>
-                              {"🙋 TEACHER HELP — TIMER PAUSED"}
+                              <Ic s={"🙋 TEACHER HELP — TIMER PAUSED"} />
                             </div>
                             <div style={{ marginTop: "9px", fontSize: "19px", fontWeight: "600" }}>
                               {"The teacher gives one clue or builds the sentence together. Restart the timer when the student is ready."}
@@ -528,11 +538,11 @@ export function View({ v }: { v: any }) {
                         </>) : null}
                         <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
                           <button className="pv-press" onClick={v.toggleEs} style={{ alignSelf: "flex-start", fontSize: "11px", padding: "12px 14px", border: "4px solid #000", boxShadow: "0 5px 0 #000", background: v.t.good, color: "#fff" }}>
-                            {v.esLabel}
+                            <Ic s={v.esLabel} />
                           </button>
                           {v.esShown ? (<>
                             <div style={{ border: "4px solid #000", padding: "14px 16px", fontSize: "21px", fontWeight: "600", background: v.t.defBg, color: v.t.defInk }}>
-                              {"🇪🇸 "}{v.cardEs}
+                              <Ic s={"🇪🇸 "} />{v.cardEs}
                             </div>
                           </>) : null}
                         </div>
@@ -547,23 +557,23 @@ export function View({ v }: { v: any }) {
                       </div>
                       {v.wasPassed ? (<>
                         <div style={{ flex: "0 0 auto", margin: "0 14px", border: "4px solid #000", padding: "11px 14px", fontFamily: "'Press Start 2P',monospace", fontSize: "10px", lineHeight: "1.9", background: v.t.titleShadow, color: "#fff" }}>
-                          {v.passNote}
+                          <Ic s={v.passNote} />
                         </div>
                       </>) : null}
                       <div style={{ flex: "0 0 auto", display: "grid", gridTemplateColumns: "1.35fr 1.35fr 1fr 1fr", gap: "8px", padding: "11px 14px 14px", borderTop: "5px solid #000" }}>
                         <button className="pv-press" onClick={v.markCorrect} style={{ minHeight: "60px", fontSize: "13px", lineHeight: "1.6", padding: "8px 6px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: v.t.good, color: "#fff" }}>
-                          {"✔ CORRECT "}{v.pointsLabel}
+                          <Ic s={"✔ CORRECT "} />{v.pointsLabel}
                         </button>
                         <button className="pv-press" onClick={v.markWrong} style={{ minHeight: "60px", fontSize: "13px", lineHeight: "1.6", padding: "8px 6px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: v.t.bad, color: "#fff" }}>
-                          {"✘ "}{v.wrongLabel}
+                          <Ic s={"✘ "} />{v.wrongLabel}
                         </button>
                         <button className="pv-press" onClick={v.passTurn} disabled={v.passDisabled} style={{ minHeight: "60px", fontSize: "10px", lineHeight: "1.7", padding: "8px 4px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: v.passBg, color: "#fff" }}>
-                          {"🔀 PASS"}
+                          <Ic s={"🔀 PASS"} />
                           <br />
                           {"RANDOM"}
                         </button>
                         <button className="pv-press" onClick={v.showModel} style={{ minHeight: "60px", fontSize: "10px", lineHeight: "1.7", padding: "8px 4px", border: "5px solid #000", boxShadow: "0 6px 0 #000", background: v.t.alt, color: "#fff" }}>
-                          {"📖 MODEL"}
+                          <Ic s={"📖 MODEL"} />
                           <br />
                           {"SENTENCE"}
                         </button>
@@ -573,7 +583,7 @@ export function View({ v }: { v: any }) {
                   {v.noCard ? (<>
                     <div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "5px dashed #fff", padding: "40px 28px", textAlign: "center", background: "rgba(0,0,0,.35)" }}>
                       <div style={{ fontSize: "150px", marginBottom: "34px", animation: v.spinning ? "pv-shake .35s steps(4) infinite" : "pv-floaty 2.4s ease-in-out infinite" }}>
-                        {"🎰"}
+                        <Ic s={"🎰"} />
                       </div>
                       <div className="pvr-idle-msg" style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "30px", lineHeight: "1.8", color: "#fff", whiteSpace: "pre-line", textShadow: "4px 4px 0 rgba(0,0,0,.35)" }}>
                         {v.idleMessage}
@@ -585,7 +595,7 @@ export function View({ v }: { v: any }) {
             </div>
             <div style={{ border: "6px solid #000", boxShadow: "9px 9px 0 rgba(0,0,0,.4)", padding: "18px", height: "964px", display: "flex", flexDirection: "column", background: v.t.panel }}>
               <h2 style={{ margin: "0 0 4px", fontFamily: "'Press Start 2P',monospace", fontSize: "16px", color: v.t.accent }}>
-                {"🏆 LEADERBOARD"}
+                <Ic s={"🏆 LEADERBOARD"} />
               </h2>
               <p style={{ margin: "0 0 14px", fontSize: "14px", color: v.t.muted }}>
                 {v.boardNote}
@@ -611,14 +621,14 @@ export function View({ v }: { v: any }) {
                 {v.board.map((p: any, pI: number) => (<Fragment key={pI}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "11px 12px", border: "4px solid #000", transition: "transform .25s", background: p.bg, transform: `scale(${p.scale})` }}>
                     <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "13px", minWidth: "32px", color: p.rankColor }}>
-                      {p.rank}
+                      <Ic s={p.rank} />
                     </span>
                     <div style={{ flex: "1", minWidth: "0" }}>
                       <div style={{ fontSize: "18px", fontWeight: "600", color: p.nameColor, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {p.name}
                       </div>
                       <div style={{ fontSize: "13px", marginTop: "3px", color: p.aidColor }}>
-                        {p.aidDots}
+                        <Ic s={p.aidDots} />
                       </div>
                     </div>
                     <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "15px", color: v.t.accent }}>
@@ -650,7 +660,7 @@ export function View({ v }: { v: any }) {
               {v.podium.map((p: any, pI: number) => (<Fragment key={pI}>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "236px" }}>
                   <div style={{ fontSize: "48px", marginBottom: "8px", animation: "pv-coinSpin 2.4s ease-in-out infinite" }}>
-                    {p.medal}
+                    <Ic s={p.medal} />
                   </div>
                   <div style={{ fontSize: "24px", fontWeight: "700", marginBottom: "10px", color: v.t.subInk }}>
                     {p.name}
@@ -671,7 +681,7 @@ export function View({ v }: { v: any }) {
                 {v.board.map((p: any, pI: number) => (<Fragment key={pI}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", border: "4px solid #000", background: p.bg }}>
                     <span style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "12px", minWidth: "32px", color: p.rankColor }}>
-                      {p.rank}
+                      <Ic s={p.rank} />
                     </span>
                     <span style={{ flex: "1", fontSize: "19px", fontWeight: "600", color: p.nameColor }}>
                       {p.name}
@@ -685,7 +695,7 @@ export function View({ v }: { v: any }) {
             </div>
             <div style={{ display: "flex", gap: "14px", justifyContent: "center", marginTop: "18px" }}>
               <button className="pv-press" onClick={v.revealPrize} style={{ fontSize: "17px", padding: "20px 30px", border: "6px solid #000", boxShadow: "0 8px 0 #000", background: v.t.accent, color: v.t.accentInk }}>
-                {"🏆 REVEAL THE PRIZE ▶"}
+                <Ic s={"🏆 REVEAL THE PRIZE ▶"} />
               </button>
             </div>
             <div style={{ position: "absolute", inset: "0", zIndex: "80", background: "#000", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "34px", textAlign: "center", padding: "60px", transition: "opacity 1.5s ease", opacity: v.endOpacity, pointerEvents: v.endPointer }}>
@@ -698,7 +708,7 @@ export function View({ v }: { v: any }) {
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", animation: "pv-rise 1.2s ease-out" }}>
                   <div style={{ fontFamily: "'Press Start 2P',monospace", fontSize: "18px", color: "#fff" }}>
-                    {"🏆 AND WINS"}
+                    <Ic s={"🏆 AND WINS"} />
                   </div>
                   <div style={{ maxWidth: "1300px", fontSize: "56px", fontWeight: "700", lineHeight: "1.2", color: "#fff", textWrap: "balance" }}>
                     {v.finalPrize}
@@ -706,10 +716,10 @@ export function View({ v }: { v: any }) {
                 </div>
                 <div style={{ display: "flex", gap: "20px", marginTop: "30px", animation: "pv-rise 1.6s ease-out" }}>
                   <button className="pv-press" onClick={v.playAgain} style={{ fontSize: "19px", padding: "22px 34px", border: "6px solid #fff", boxShadow: "0 8px 0 #444", background: v.t.accent, color: v.t.accentInk }}>
-                    {"🔁 NEW MATCH"}
+                    <Ic s={"🔁 NEW MATCH"} />
                   </button>
                   <button className="pv-press" onClick={v.quitGame} style={{ fontSize: "19px", padding: "22px 34px", border: "6px solid #fff", boxShadow: "0 8px 0 #444", background: v.t.alt, color: "#fff" }}>
-                    {"🏠 MAIN MENU"}
+                    <Ic s={"🏠 MAIN MENU"} />
                   </button>
                 </div>
               </>) : null}

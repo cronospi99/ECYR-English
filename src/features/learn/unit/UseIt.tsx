@@ -19,6 +19,7 @@ import type { KeySpec } from './formula';
 import { ColorTable } from './ColorTable';
 import { Dialogue } from './Dialogue';
 import { Hl, Kicker, QuoteText } from './ui';
+import { UiIcon } from '@/components/icons';
 
 type UseTab = 'dialogue' | 'drill' | 'contrast' | 'sound';
 
@@ -87,10 +88,10 @@ function Dialogues({ g, spec, color, extra = [] }: { g: GrammarPoint; spec: KeyS
   const esTitles = useEsVisibility('example') !== 'hide';
   const list = useMemo(
     () => [
-      ...(g.dialogue?.length ? [{ key: 'book', label: '📖 From the book', title: undefined, subtitle: undefined, scene: undefined, cast: undefined, lines: g.dialogue }] : []),
+      ...(g.dialogue?.length ? [{ key: 'book', icon: '📖', label: 'From the book', title: undefined, subtitle: undefined, scene: undefined, cast: undefined, lines: g.dialogue }] : []),
       ...extra.map((d, k) => {
         const emoji = d.scene.match(/^\p{Extended_Pictographic}️?/u)?.[0];
-        return { key: `x${k}`, label: `${emoji ?? '💬'} ${(esTitles && d.titleEs) || d.title}`, title: d.title, subtitle: esTitles ? d.titleEs : undefined, scene: d.scene, cast: d.cast, lines: d.lines };
+        return { key: `x${k}`, icon: emoji ?? '💬', label: (esTitles && d.titleEs) || d.title, title: d.title, subtitle: esTitles ? d.titleEs : undefined, scene: d.scene, cast: d.cast, lines: d.lines };
       }),
     ],
     [g.dialogue, extra, esTitles],
@@ -113,7 +114,7 @@ function Dialogues({ g, spec, color, extra = [] }: { g: GrammarPoint; spec: KeyS
                 className={cn('h-8 max-w-[240px] shrink-0 truncate rounded-[10px] px-3 text-[13px] font-semibold transition-colors', !on && 'bg-fill-2 hover:bg-fill')}
                 style={on ? { background: tint(color, 18), color: ink(color), boxShadow: `inset 0 0 0 1.5px ${tint(color, 50)}` } : undefined}
               >
-                {x.label}
+                <UiIcon e={x.icon} /> {x.label}
               </button>
             );
           })}

@@ -39,6 +39,7 @@ import { ink, tint } from '@/lib/color';
 import { KeyPic } from '@/components/learning/QuestionSet';
 import { SpeakingSection, type Take } from './SpeakingParts';
 import NotFound from '../NotFound';
+import { UiIcon } from '@/components/icons';
 
 type Objective = 'listening' | 'reading' | 'grammar' | 'vocabulary';
 const OBJECTIVE: Objective[] = ['listening', 'reading', 'grammar', 'vocabulary'];
@@ -281,7 +282,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {EXAM_SECTIONS.map((s) => (
                 <div key={s.id} className="rounded-[14px] p-3" style={{ background: tint(s.color, 12) }}>
-                  <div className="text-[20px]">{s.emoji}</div>
+                  <div className="text-[20px]" style={{ color: ink(s.color) }}><UiIcon e={s.emoji} /></div>
                   <div className="flex items-center justify-between text-[14px] font-bold" style={{ color: ink(s.color) }}>
                     <span>{s.label}</span>
                     <span className="tabular-nums">{Math.round(shares[s.id] * 100)}%</span>
@@ -353,7 +354,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
                   className={cn('shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors', on ? 'text-white' : 'bg-fill-2')}
                   style={on ? { background: s.color } : undefined}
                 >
-                  {s.emoji} {s.label} <span className={cn('tabular-nums', on ? 'opacity-85' : 'text-label-2')}>{d}/{t}</span>
+                  <UiIcon e={s.emoji} /> {s.label} <span className={cn('tabular-nums', on ? 'opacity-85' : 'text-label-2')}>{d}/{t}</span>
                 </button>
               );
             })}
@@ -364,7 +365,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
 
       <motion.div key={sec} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-3xl">
         <h2 className="text-title-2 mb-3 flex items-center gap-2" style={{ color: ink(meta.color) }}>
-          <span>{meta.emoji}</span> {meta.label}
+          <UiIcon e={meta.emoji} /> {meta.label}
         </h2>
         {OBJECTIVE.includes(sec as Objective) && (
           <ObjectiveParts
@@ -713,7 +714,7 @@ function Results({ exam, draft, outcome, back, onRetry }: { exam: Exam; draft: D
                 <button key={s.id} type="button" onClick={() => setReview((r) => (r === s.id ? null : s.id))} className="block w-full text-left">
                   <div className="flex items-center justify-between text-[15px]">
                     <span className="font-semibold">
-                      {s.emoji} {s.label}
+                      <UiIcon e={s.emoji} style={{ color: ink(s.color) }} /> {s.label}
                     </span>
                     <span className="text-label-2 inline-flex items-center gap-1.5 tabular-nums">
                       {v === null || v === undefined ? 'Pending (teacher)' : `${v}%`} <Eye size={14} />

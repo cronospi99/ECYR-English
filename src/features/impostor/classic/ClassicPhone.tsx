@@ -7,6 +7,7 @@ import { useAuth } from "@/store/auth";
 import { ui } from "../shared/words";
 import { load, save } from "../shared/storage";
 import type { FromClassicHost, PhoneView, ToClassicHost } from "./net";
+import { AppIcon } from '@/components/icons';
 
 const black = (size: string, extra: CSSProperties = {}): CSSProperties => ({ font: `400 ${size} 'Archivo Black',sans-serif`, ...extra });
 const mono = (size: number, extra: CSSProperties = {}): CSSProperties => ({ font: `700 ${size}px 'Space Mono',monospace`, ...extra });
@@ -81,7 +82,7 @@ export function ClassicPhone({ code, onExit }: { code: string; onExit: () => voi
 
   if (kicked) return (
     <div className="page"><div style={box}>
-      <div style={{ fontSize: 56 }}>🚪</div>
+      <div style={{ fontSize: 56, color: "#f5c518" }}><AppIcon name="door" size={56} /></div>
       <h1 className="h1" style={{ margin: 0, fontSize: 34 }}>{es ? "Has salido de la sala" : "You left the room"}</h1>
       <button type="button" className="btn btn-y" onClick={onExit}>← Impostor</button>
     </div></div>
@@ -115,7 +116,7 @@ export function ClassicPhone({ code, onExit }: { code: string; onExit: () => voi
 
         {stage === "wait" && (
           <>
-            <div style={{ fontSize: 64, lineHeight: 1, animation: "imp-blink 2.4s ease-in-out infinite" }}>📱</div>
+            <div style={{ fontSize: 64, lineHeight: 1, animation: "imp-blink 2.4s ease-in-out infinite", color: "#f5c518" }}><AppIcon name="phone" size={64} /></div>
             <h1 className="h1" style={{ margin: 0, fontSize: "clamp(28px,7vw,40px)" }}>{es ? "¡Estás dentro!" : "You're in!"}</h1>
             <p className="lead" style={{ margin: 0 }}>{es ? "Espera a que tu profe empiece la ronda. Tu carta llegará aquí." : "Wait for your teacher to start the round. Your card will arrive here."}</p>
           </>

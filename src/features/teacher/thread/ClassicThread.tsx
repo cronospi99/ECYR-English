@@ -19,6 +19,7 @@ import { AUDIENCES, EMPTY_MIX, balanceTeams, isIntergenerational, mixTotal, sugg
 
 const TeamChallenge = lazy(() => import('../TeamChallenge').then((m) => ({ default: m.TeamChallenge })));
 import { ink, tint } from '@/lib/color';
+import { AppIcon, UiIcon } from '@/components/icons';
 
 const MAX_TOPICS = 6;
 /** One colour per selected topic: the same in the central text and in its card. */
@@ -112,7 +113,7 @@ export default function ClassicThread() {
                 className={cn('flex h-9 items-center gap-1.5 rounded-full px-3 text-[14px] font-medium transition-colors', style === s.id ? 'text-white' : 'bg-fill-2 hover:bg-fill')}
                 style={style === s.id ? { background: ink(color) } : undefined}
               >
-                <span aria-hidden>{s.emoji}</span> {s.label}
+                <UiIcon e={s.emoji} size={16} /> {s.label}
               </button>
             ))}
           </div>
@@ -233,7 +234,7 @@ function Plan({ t, color, onAnother, onChallenge }: { t: Thread; color: string; 
     <div className="mx-auto max-w-3xl">
       <div className="relative overflow-hidden rounded-[22px] p-5 text-white" style={{ background: `linear-gradient(135deg, ${ink(color)}, color-mix(in srgb, ${ink(color)} 55%, #000))` }}>
         <span aria-hidden className="pointer-events-none absolute -top-3 -right-2 text-[96px] leading-none opacity-20">
-          {st.emoji}
+          <UiIcon e={st.emoji} size="1em" />
         </span>
         <div className="text-[12px] font-semibold tracking-wide uppercase opacity-80">
           {t.level} · {st.label} {t.source === 'ia' && '· IA'}
@@ -241,7 +242,7 @@ function Plan({ t, color, onAnother, onChallenge }: { t: Thread; color: string; 
         <h2 className="mt-1 text-[26px] leading-tight font-bold">{t.title}</h2>
         <p className="mt-1.5 max-w-xl text-[15px] opacity-90">{t.premise}</p>
         <div className="mt-3 flex max-w-xl items-start gap-2 rounded-[14px] bg-white/15 px-3 py-2 text-[14.5px]">
-          <span aria-hidden>🎣</span>
+          <AppIcon name="target" size={18} className="mt-0.5 shrink-0" />
           <span>
             <b>Gancho (30 s):</b> {t.hook}
           </span>
@@ -268,8 +269,8 @@ function Plan({ t, color, onAnother, onChallenge }: { t: Thread; color: string; 
 
       <Card className="mt-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-headline">
-            {st.emoji} Texto central
+          <h3 className="text-headline inline-flex items-center gap-1.5">
+            <UiIcon e={st.emoji} style={{ color: ink(color) }} /> Texto central
           </h3>
           {t.source === 'local' && <span className="bg-fill-2 text-label-2 rounded-full px-2 py-0.5 text-[12px]">Borrador con frases modelo · «Con IA» lo redacta completo</span>}
         </div>
@@ -320,8 +321,8 @@ function Plan({ t, color, onAnother, onChallenge }: { t: Thread; color: string; 
             className="group flex w-full items-center gap-4 rounded-[18px] p-4 text-left text-white transition-transform active:scale-[0.99]"
             style={{ background: 'linear-gradient(120deg, #5e2bff, #ff2d8a)' }}
           >
-            <span className="text-[40px] leading-none transition-transform group-hover:scale-110" aria-hidden>
-              🏆
+            <span className="leading-none transition-transform group-hover:scale-110" aria-hidden>
+              <AppIcon name="trophy" size={40} className="text-[#ffd60a]" />
             </span>
             <span className="min-w-0">
               <span className="block text-[18px] font-bold">Team challenge</span>
@@ -371,7 +372,7 @@ function Moment({ label, a, color }: { label: string; a: Activity; color: string
           {a.title}
         </h3>
         <span className="shrink-0 text-[13px] font-semibold" style={{ color: ink(color) }}>
-          ⏱ {a.minutes} min
+          <AppIcon name="timer" size={14} className="mr-0.5 inline-block align-[-2px]" /> {a.minutes} min
         </span>
       </div>
       <div className="mt-3 flex h-2 gap-1 overflow-hidden rounded-full" aria-hidden>
@@ -487,8 +488,8 @@ function MixPicker({ mix, onChange, color }: { mix: Mix; onChange: (m: Mix) => v
               style={on ? { background: tint(color, 14), boxShadow: `inset 0 0 0 1.5px ${color}` } : undefined}
             >
               <span className="flex min-w-0 flex-1 items-center gap-2">
-                <span className="text-[22px]" aria-hidden>
-                  {a.emoji}
+                <span className="text-[22px]" aria-hidden style={{ color: on ? ink(color) : undefined }}>
+                  <UiIcon e={a.emoji} size={22} />
                 </span>
                 <span className="min-w-0 leading-tight">
                   <span className="block text-[13.5px] font-semibold">{a.label}</span>
@@ -554,10 +555,11 @@ function TeamsPreview({ mix }: { mix: Mix }) {
         <span key={k} className="bg-card shadow-card inline-flex items-center gap-1 rounded-full px-2.5 py-1">
           <b className="mr-0.5">{['🦁', '🦊', '🐼', '🐸'][k]}</b>
           {AUDIENCES.filter((a) => t[a.id]).map((a) => (
-            <span key={a.id}>
+            <span key={a.id} className="inline-flex items-center gap-0.5" title={a.label}>
               {t[a.id]}
-              {a.emoji}
+              <UiIcon e={a.emoji} size={13} />
             </span>
+
           ))}
         </span>
       ))}

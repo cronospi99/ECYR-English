@@ -12,7 +12,7 @@ export const AUDIENCES: { id: Audience; label: string; ages: string; emoji: stri
     id: 'kids',
     label: 'Children',
     ages: '10–13',
-    emoji: '🧒',
+    emoji: '🎨',
     ai: 'children aged 10–13: pets, school, cartoons, games, superheroes, animals; playful, simple, lots of movement',
     names: [
       ['Sofi', 'Tomás', 'Captain Bubbles'],
@@ -141,10 +141,11 @@ export function challengeDeck(audience: Audience, level: CefrLevel, vocab: strin
     { kind: 'Grammar', emoji: '🧩', task: low ? `One sentence with: ${g(0)}.` : `Two sentences with: ${g(0)}. One must be a question.`, seconds: t(40), points: 3 },
     { kind: 'Taboo', emoji: '🚫', task: `Explain “${w(4)}” without saying it.`, seconds: t(40), points: 3 },
     { kind: 'Story', emoji: '📖', task: `Continue the class story in one sentence using “${w(5)}”.`, seconds: t(30), points: 2 },
-    { kind: 'Steal', emoji: '🦹', task: `Steal: answer the last question another team missed.`, seconds: t(20), points: 2 },
+    { kind: 'Steal', emoji: '🕵️', task: `Steal: answer the last question another team missed.`, seconds: t(20), points: 2 },
   ];
   if (audience === 'teens') cards.push({ kind: 'Viral', emoji: '📱', task: `Write a 6-word “post” about the story with “${w(6)}”.`, seconds: 40, points: 3 });
-  if (audience === 'kids') cards.push({ kind: 'Freeze', emoji: '🧊', task: `Everyone freezes! First to say a word from today unfreezes the team.`, seconds: 15, points: 1 });
+  if (audience === 'kids') cards.push({ kind: 'Freeze', emoji: '❄️', task: `Everyone freezes!
+ First to say a word from today unfreezes the team.`, seconds: 15, points: 1 });
   if (audience === 'young' || audience === 'adults') cards.push({ kind: 'Debate', emoji: '🎤', task: `30-second opinion: is the main character right? Use “${w(6)}”.`, seconds: 45, points: 3 });
   // Deterministic shuffle.
   return cards

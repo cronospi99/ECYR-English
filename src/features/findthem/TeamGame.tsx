@@ -14,6 +14,7 @@ import { layoutCrowd, type World } from './layout';
 import { anchorsOf } from './anchors';
 import { SCENES } from './Scenes';
 import { DEFAULT_FT, FT_LEVELS, ftGame, type FtAns, type FtQ, type FtSet } from './team';
+import { AppIcon } from '@/components/icons';
 
 export const FT_SLUG = 'find-them';
 const say = (s: string) => { try { speak(s, { rate: 0.9 }); } catch { /* no voice */ } };
@@ -58,7 +59,7 @@ function Inner() {
       host={host} title="Find Them!" slug={FT_SLUG} back="/games/find-them"
       settings={(
         <div className="grid gap-4" data-testid="ft-settings">
-          <Seg label="Escenario" testId="scene" value={set.scene} onChange={(v) => upd({ scene: v })} options={[{ v: 'random' as FtSet['scene'], t: 'Sorpresa' }, ...SCENES.map((s) => ({ v: s.id as FtSet['scene'], t: `${s.emoji} ${s.label}` }))]} />
+          <Seg label="Escenario" testId="scene" value={set.scene} onChange={(v) => upd({ scene: v })} options={[{ v: 'random' as FtSet['scene'], t: 'Sorpresa' }, ...SCENES.map((s) => ({ v: s.id as FtSet['scene'], t: <><AppIcon name={s.icon} className="mr-1.5" />{s.label}</> }))]} />
           <Seg label="Nivel" testId="lvl" value={set.unit === PRESET_ID ? 'U9' : set.level} onChange={(v) => (v === 'U9' ? upd({ level: 'A1', unit: PRESET_ID, rounds: 10 }) : upd({ level: v as FtSet['level'], unit: undefined }))} options={[...FT_LEVELS.map((l) => ({ v: l as string, t: l as string })), { v: 'U9', t: 'A1 · Clases 37–38' }]} />
           <Seg label="Rondas" testId="rounds" value={set.rounds} onChange={(v) => upd({ rounds: v })} options={[3, 5, 8, 10].map((n) => ({ v: n, t: String(n) }))} />
           <p className="text-[13px] font-semibold opacity-70">Todos los móviles ven la misma multitud. Lees (o escuchas) la descripción y cada equipo toca a la persona y confirma. Un solo intento por ronda; más puntos cuanto más rápido (1000 → 100).</p>
@@ -110,7 +111,7 @@ export function FtPhone({ client, pub }: PhoneCtx<FtAns>) {
   return (
     <div className="grid gap-2.5" data-testid="ft-phone">
       <div className="flex items-center gap-2 rounded-2xl bg-white p-2.5 shadow-card">
-        <p className="min-w-0 flex-1 text-[15px] font-bold" data-testid="ft-phone-hint">{showText || !running ? q.text : '🔊 Listen to the teacher and find the person.'}</p>
+        <p className="min-w-0 flex-1 text-[15px] font-bold" data-testid="ft-phone-hint">{showText || !running ? q.text : <><AppIcon name="speaker" className="mr-1.5 text-[#2f7df0]" />Listen to the teacher and find the person.</>}</p>
         {running && <button type="button" aria-label={showText ? 'Hide text' : 'Show text'} data-testid="ft-toggle-text" onClick={() => setShowText((v) => !v)} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/8">{showText ? <EyeOff size={18} /> : <Eye size={18} />}</button>}
       </div>
       <CrowdView world={world} scene={q.scene} seed={q.seed} marks={marks} highlightId={running ? ((build(q).puzzle as Partial<Puzzle9>).parentIdx ?? null) : chosen === 0 ? null : 0} disabled={!running || sent} onPick={(id) => setPick(id)} anchors={q.unit === PRESET_ID ? anchorsOf(q.scene) : undefined} celebrate={!running} />

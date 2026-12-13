@@ -15,6 +15,7 @@ import { useLive, useTick } from '../ui';
 import { MusicButton, useDuck } from './music';
 import { sfx, sfxEnabled, setSfx, sfxLand, sfxReveal, sfxTick, sfxWhoosh, unlockAudio } from '../audio';
 import './classic.css';
+import { AppIcon } from '@/components/icons';
 
 /** The printed-card look of the original: cream card, picture on top, name below. */
 function Cover({ item, pack }: { item: BItem; pack: BPack }) {
@@ -253,14 +254,14 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
         </div>
         <div className="cl-top">
           <MusicButton playing={music.playing} toggle={music.toggle} hotkey="M" label={L('Music', 'Musique')} />
-          <button type="button" className="ico" aria-pressed={snd} aria-label="Sound effects" onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? '🔊' : '🔇'}</button>
-          <Link to={`/bingo/${pack.slug}/host`} className="ico" data-testid="switch-layout">📱 {L('Phones layout', 'Mode téléphones')}</Link>
+          <button type="button" className="ico" aria-pressed={snd} aria-label="Sound effects" onClick={() => { setSfx(!snd); setSnd(!snd); }}><AppIcon name={snd ? 'speaker' : 'mute'} /></button>
+          <Link to={`/bingo/${pack.slug}/host`} className="ico" data-testid="switch-layout"><AppIcon name="phone" /> {L('Phones layout', 'Mode téléphones')}</Link>
           <button type="button" className="ico danger" onClick={() => { if (confirm(L('End the game now?', 'Terminer la partie ?'))) host.end(); }}>{L('End', 'Fin')}</button>
         </div>
       </header>
 
       <aside className={`cl-qr ${qr ? 'open' : ''}`} aria-label="Join">
-        <button type="button" className="tog" aria-expanded={qr} onClick={() => setQr(!qr)}>📱 {host.code} <span aria-hidden>{qr ? '▾' : '▸'}</span></button>
+        <button type="button" className="tog" aria-expanded={qr} onClick={() => setQr(!qr)}><span><AppIcon name="phone" /> {host.code}</span> <span aria-hidden>{qr ? '▾' : '▸'}</span></button>
         {qr && (
           <div className="body">
             <JoinQr url={url} code={host.code} title={pack.title.en} size={132} label="Show the QR full screen" />
@@ -330,7 +331,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
             <p className="note">{L('Students claim BINGO on their phones; the claim is checked here and appears full screen.', 'Les élèves annoncent BINGO sur leur téléphone ; la demande est vérifiée ici.')}</p>
             <Players host={host} total={host.set.size} />
             {ranking.length === 0 && <p className="none">…</p>}
-            {host.winners.length > 0 && <button type="button" className="ico big" onClick={() => { setOv(null); host.end(); }}>🏆 {L('Show the podium', 'Voir le podium')}</button>}
+            {host.winners.length > 0 && <button type="button" className="ico big" onClick={() => { setOv(null); host.end(); }}><AppIcon name="trophy" /> {L('Show the podium', 'Voir le podium')}</button>}
           </div>
         </div>
       )}

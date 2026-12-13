@@ -22,7 +22,7 @@ export const THEMES: Record<ThemeId, ThemeCfg> = {
   diwali: {
     fonts: '',
     lit: (n) => ({ en: n === 1 ? 'diya lit' : 'diyas lit', fr: n < 2 ? 'diya allumé' : 'diyas allumés' }),
-    litMsg: { en: '🪔 Diya lit!', fr: 'Diya allumé !' },
+    litMsg: { en: 'Diya lit!', fr: 'Diya allumé !' },
     feedLit: { en: 'lit a diya', fr: 'a allumé un diya' },
     endTitle: { en: 'Light up the celebration', fr: 'Allumons la fête' },
     mark: '🪔',
@@ -31,7 +31,7 @@ export const THEMES: Record<ThemeId, ThemeCfg> = {
   'short-circuit': {
     fonts: gf('family=Space+Grotesk:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500'),
     lit: (n) => ({ en: n === 1 ? 'node lit' : 'nodes lit', fr: n < 2 ? 'nœud allumé' : 'nœuds allumés' }),
-    litMsg: { en: '💡 Node lit!', fr: 'Nœud allumé !' },
+    litMsg: { en: 'Node lit!', fr: 'Nœud allumé !' },
     feedLit: { en: 'lit a node', fr: 'a allumé un nœud' },
     endTitle: { en: 'Circuit complete!', fr: 'Circuit complet !' },
     mark: '💡',

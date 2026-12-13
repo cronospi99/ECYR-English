@@ -4,6 +4,7 @@ import { Heart } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { COLOR_STYLE, SHAPES, type CardShape, type LiveCard } from '@/lib/boards';
 import { ShapeBg, useFitText } from './shapes';
+import { CardText, cardPlain } from './RichText';
 
 /** Ink on the pastel paper: always dark, the paper stays light in dark mode too. */
 export const PAPER_INK = '#1f1f24';
@@ -104,9 +105,9 @@ function Tape() {
 function Note({ card, image, names, onLike, tape, badge, big, fill, className, style }: CardProps & { big: boolean }) {
   const c = COLOR_STYLE[card.color];
   const who = authorLabel(card, names);
-  const short = card.text.length <= 40 && !card.has_image;
+  const short = cardPlain(card.text).length <= 40 && !card.has_image;
   const boxRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLParagraphElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   useFitText(fill ? boxRef : { current: null }, textRef, [fill, card.text, card.has_image, !!image], short ? 30 : 22, 10);
   return (
     <div
@@ -132,7 +133,8 @@ function Note({ card, image, names, onLike, tape, badge, big, fill, className, s
           </div>
         )}
         {card.text && (
-          <p
+          <CardText
+            text={card.text}
             ref={textRef}
             className={cn(
               'font-rounded break-words whitespace-pre-wrap',
@@ -142,9 +144,7 @@ function Note({ card, image, names, onLike, tape, badge, big, fill, className, s
                   ? 'text-[19px] leading-[1.25] font-semibold'
                   : 'text-[15px] leading-[1.35] font-medium',
             )}
-          >
-            {card.text}
-          </p>
+          />
         )}
       </div>
       <div className={cn('mt-auto flex shrink-0 items-center gap-2', big ? 'pt-2' : 'pt-0.5')}>
@@ -161,10 +161,10 @@ function Shaped({ card, shape, image, names, onLike, tape, badge, fill, classNam
   const info = SHAPES[shape];
   const who = authorLabel(card, names);
   const boxRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLParagraphElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   // A pill in a column grows with its text; everything else has a fixed box.
   const grows = !fill && info.aspect === null;
-  useFitText(grows ? { current: null } : boxRef, textRef, [grows, card.text, card.has_image, !!image, shape], fill ? (card.text.length <= 30 ? 32 : 24) : 22, 9);
+  useFitText(grows ? { current: null } : boxRef, textRef, [grows, card.text, card.has_image, !!image, shape], fill ? (cardPlain(card.text).length <= 30 ? 32 : 24) : 22, 9);
   const [t, r, b, l] = info.inset;
   return (
     <div
@@ -185,9 +185,7 @@ function Shaped({ card, shape, image, names, onLike, tape, badge, fill, classNam
           </div>
         )}
         {card.text && (
-          <p ref={textRef} className={cn('font-rounded max-w-full leading-[1.2] font-semibold break-words whitespace-pre-wrap', grows && 'text-[18px]')}>
-            {card.text}
-          </p>
+          <CardText text={card.text} ref={textRef} className={cn('font-rounded max-w-full leading-[1.2] font-semibold break-words whitespace-pre-wrap', grows && 'text-[18px]')} />
         )}
         {who && <span className="max-w-full shrink-0 truncate text-[11px] leading-tight font-semibold text-black/50">{who}</span>}
       </div>

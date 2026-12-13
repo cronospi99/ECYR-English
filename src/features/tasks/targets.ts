@@ -54,7 +54,8 @@ export const IELTS_OPTIONS: { id: string; label: string; refs?: string[]; refPre
 ];
 
 export const GRAMMAR_OPTIONS = GRAMMAR_MODULES.map((m) => ({ id: m.slug, label: m.title, to: m.to, refPrefix: [m.ref], levels: m.levels }));
-export const GAME_OPTIONS = GAMES.map((g) => ({ id: g.slug, label: `${g.emoji} ${g.title}`, title: g.title }));
+export const GAME_OPTIONS = GAMES.map((g) => ({ id: g.slug, label: g.title, title
+: g.title }));
 
 /** Picker state → target + kind (+ level when the content has one). */
 export interface PickerState {

@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, CloudSun, PawPrint, Shirt } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { ListGroup, ListRow } from '@/components/ui/List';
 import { PageLoader, EmptyState } from '@/components/ui/Misc';
@@ -12,6 +12,7 @@ import { loadLevel, loadPreA1 } from '@/content/levels';
 import type { CefrLevel } from '@/content/types';
 import { useProgress } from '@/store/progress';
 import { BANK_PASS, lessonPath, unitTitleCase } from './util';
+import { AppIcon } from '@/components/icons';
 
 async function loadUnitTitles(c: Cefr): Promise<Record<number, string>> {
   if (c === 'Pre-A1') return Object.fromEntries((await loadPreA1()).map((u) => [Number(u.n), u.title]));
@@ -49,7 +50,7 @@ export default function BankListPage() {
       {loading ? (
         <PageLoader />
       ) : !cefr || !data || total === 0 ? (
-        <EmptyState icon="🏦" title="No Vocabulary Bank for this level yet" body="Lessons will appear here soon." />
+        <EmptyState icon={<AppIcon name="bank" size={40} />} title="No Vocabulary Bank for this level yet" body="Lessons will appear here soon." />
       ) : (
         <>
           <Card className="mb-6 flex items-center gap-4 p-4">
@@ -86,7 +87,15 @@ export default function BankListPage() {
   );
 }
 
-const themeEmoji = (l: BankLesson) => THEME_EMOJI[l.theme] ?? '📖';
-const THEME_EMOJI: Record<string, string> = {
-  animals: '🐾', food: '🍎', body: '🧍', house: '🏠', clothes: '👕', jobs: '💼', travel: '✈️', weather: '⛅', feelings: '😊',
+const themeEmoji = (l: BankLesson) => THEME_ICON[l.theme] ?? <AppIcon name="book" className="text-ink-blue" />;
+const THEME_ICON: Record<string, ReactNode> = {
+  animals: <PawPrint size={22} className="text-ink-orange" />,
+  food: <AppIcon name="apple" className="text-ink-red" />,
+  body: <AppIcon name="user" className="text-ink-teal" />,
+  house: <AppIcon name="home" className="text-ink-orange" />,
+  clothes: <Shirt size={22} className="text-ink-pink" />,
+  jobs: <AppIcon name="suitcase" className="text-ink-indigo" />,
+  travel: <AppIcon name="plane" className="text-ink-blue" />,
+  weather: <CloudSun size={22} className="text-ink-yellow" />,
+  feelings: <AppIcon name="smile" className="text-ink-yellow" />,
 };

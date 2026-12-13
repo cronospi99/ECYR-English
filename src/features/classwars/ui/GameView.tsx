@@ -20,6 +20,7 @@ import { isMuted, isMusicOn, playMusic, setMuted, setMusicOn, sfx, unlockAudio }
 import { Btn, Diamond, GameIcon, fmtTime, useMobile } from './kit';
 import type { IconKey } from '../game/icons';
 import { QuizOverlay } from './Quiz';
+import { AppIcon } from '@/components/icons';
 
 interface Hud {
   me: RP | null;
@@ -567,7 +568,7 @@ export const GameView = memo(function GameView({ client, host, onExit, code, goa
       {/* paused */}
       {hud?.paused && !quiz && (
         <div className="absolute inset-0 z-30 grid place-items-center bg-[#0e1230]/60">
-          <div className="cw-title rounded-3xl bg-[#252b5e] px-10 py-6 text-[40px]">⏸ Pausa</div>
+          <div className="cw-title rounded-3xl bg-[#252b5e] px-10 py-6 text-[40px]"><AppIcon name="pause" size={40} className="mr-3" />Pausa</div>
         </div>
       )}
 
