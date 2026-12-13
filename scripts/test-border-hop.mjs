@@ -11,6 +11,7 @@ const { buildWorld } = await jiti.import(path.join(ROOT, 'src/features/borderhop
 const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
 const { COUNTRIES } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countries.ts'));
 const LG = await jiti.import(path.join(ROOT, 'src/features/borderhop/language.ts'));
+const RT = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/routes.ts'));
 
 const topo = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/vendor/countries-110m.json'), 'utf8'));
 const world = buildWorld(topo);
@@ -126,6 +127,40 @@ for (let i = 0; i < 30; i++) {
 ok(LG.makeChallenge('Colombia', '170', [], rnd) === null, 'no topics → no challenge');
 const co = LG.countryLang('170');
 ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
+
+// --- free mode: the teacher's route, no guess limit, 20 ready routes that are never short
+{
+  const F = G.makePuzzle(world, code('Colombia'), code('Japan'), 'free');
+  ok(F.level === 'free' && F.maxGuesses === Infinity && G.isFree(F), 'free mode: no guess limit');
+  const many = [...world.countries.keys()].filter((c) => c !== F.start && c !== F.end).slice(0, 60);
+  ok(!G.evaluate(world, F, many.filter((c) => !G.isOptimal(F, c)).slice(0, 40)).won, 'free mode: wrong countries never end the game');
+  const won = G.evaluate(world, F, G.optimalRoute(world, F).slice(1, -1));
+  ok(won.won, 'free mode: arriving wins');
+  const r = G.result(F, F.optimal, 0, true);
+  ok(r.score === 100 && r.xp >= 20, `free mode result ${JSON.stringify(r)}`);
+  let threw = false; try { G.makePuzzle(world, code('Peru'), code('Peru'), 'free'); } catch { threw = true; }
+  ok(threw, 'free mode: same country twice is rejected');
+  ok(RT.PRESET_ROUTES.length === 20, `20 ready routes (${RT.PRESET_ROUTES.length})`);
+  const seen = new Set();
+  let medium = 0, long = 0;
+  for (const pr of RT.PRESET_ROUTES) {
+    const label = `${world.countries.get(pr.start)?.name} → ${world.countries.get(pr.end)?.name}`;
+    const d = G.bfs(world.adj, pr.start).get(pr.end);
+    ok(pr.start !== pr.end && d != null, `${label}: connected`);
+    const between = d - 1;
+    ok(between >= RT.PRESET_MIN_BETWEEN, `${label}: not short (${between} between)`);
+    ok((between >= RT.LONG_FROM) === (pr.size === 'long'), `${label}: labeled ${pr.size} with ${between} between`);
+    ok(!seen.has(`${pr.start}>${pr.end}`), `${label}: listed once`);
+    seen.add(`${pr.start}>${pr.end}`);
+    if (pr.size === 'long') long++; else medium++;
+  }
+  ok(medium >= 8 && long >= 8, `mix of medium (${medium}) and long (${long})`);
+  for (let i = 0; i < 50; i++) {
+    const cur = RT.PRESET_ROUTES[i % 20];
+    const nx = RT.randomPreset(cur, rnd);
+    ok(nx.start !== cur.start || nx.end !== cur.end, 'random route changes');
+  }
+}
 
 console.log(`border-hop: ${pass} ok, ${fail} fail`);
 if (fail) process.exit(1);

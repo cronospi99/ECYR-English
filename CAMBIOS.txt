@@ -2245,6 +2245,13 @@ Contenido C2 ×3
 - Estilo de los eventos (Bingo): marco de película, grano, tipografía Chango y Fredoka, botones de tinta, música y sonidos de los eventos, y una mascota nueva propia, Hoppy (un planeta con sombrero y maleta). El planeta 3D sigue moderno.
 - Probado: typecheck, build y test de Border Hop (24129 ok: además de lo anterior, clima y comida de los 166 países y todos los retos bien formados).
 
+== Border Hop: modo libre con la ruta que elige el profe ==
+- Nuevo nivel "Libre" junto a Fácil, Normal y Difícil. El profe escribe la salida y la llegada (cualquiera de los 166 países, en inglés o en español) y el menú muestra cuántos países hay en medio por la ruta óptima. Botón para cambiar de lado.
+- No hay límite de intentos: la partida termina al llegar o al rendirse. En el planeta, en vez de las bolitas de intentos, se ve cuántos países se han dicho y cuántos tiene la ruta óptima.
+- 20 rutas listas para elegir o sacar al azar, ninguna corta: 10 medias (5 a 7 países en medio, como Mexico → Chile o Egypt → Vietnam) y 10 largas (8 o más, como Colombia → Australia o Norway → South Africa). Si el profe arma una ruta corta, el menú se lo avisa pero la deja jugar.
+- Al terminar, "Elegir otra ruta" vuelve al menú para escoger la siguiente. La ruleta, los retos de inglés, los puntos y el estilo siguen igual. La ruta elegida se guarda en el equipo.
+- Probado: typecheck, build y test de Border Hop (24266 ok: además de lo anterior, el modo libre sin límite y las 20 rutas conectadas, nunca cortas y bien etiquetadas).
+
 == Where Is It?: rondas por habitación, objetos con sentido y lugares que se abren ==
 - Se juega por rondas, una habitación por ronda y en orden: 1 parque, 2 cocina, 3 salón, 4 aula, 5 calle. Cada ronda tiene 10 preguntas con 10 objetos distintos de esa habitación, sin saltar de escena. Lo que se ubica bien se queda puesto en la escena para las siguientes preguntas. Con 7 o más aciertos se pasa a la siguiente habitación; el menú muestra cada habitación con su mejor puntaje (se guarda en el equipo).
 - Si el nivel elegido no tiene 10 preguntas en una habitación, la ronda se completa con preguntas de los niveles más cercanos (primero los más fáciles).
