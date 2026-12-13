@@ -22,6 +22,7 @@ import { TasksWidget } from '@/features/tasks/TasksWidget';
 import { AppIcon } from '@/components/icons';
 import { HomeSearch } from './HomeSearch';
 import { AssignButton } from '@/features/tasks/AssignButton';
+import { InstallHint } from './InstallHint';
 
 export default function HomePage() {
   const p = useProgress();
@@ -111,6 +112,7 @@ export default function HomePage() {
           </dl>
         </Card>
 
+        <InstallHint />
         {profile?.role === 'teacher' ? <TeacherCard /> : <TasksWidget />}
 
         <div className="grid gap-5 lg:grid-cols-2">
