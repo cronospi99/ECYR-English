@@ -1,58 +1,111 @@
-import { useEffect } from 'react';
-import { ChevronDown, ChevronUp, Pause, Play, RotateCcw, PieChart, Hash, Bell } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BellOff, ChevronDown, ChevronUp, Pause, Play, RotateCcw, Palette, Bell, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { alarm, fmt, useNow, useSpace, type WidgetProps } from '../util';
-import { Act } from './ui';
+import { useNow, useSpace, type WidgetProps } from '../util';
+import { ALARM_SOUNDS, ALARM_VOLUMES, startAlarm, type AlarmSound, type AlarmVolume } from '../alarmSounds';
+import { Act, Label, Panel, Pills } from './ui';
+import { TIMER_CSS, TIMER_STYLES, TimerFace, type TimerStyle } from './timerFaces';
 
 interface D {
   total: number; // seconds
   left: number; // ms remaining while paused
   endAt: number | null;
+  /** Legacy flag (before styles existed): true = pie. */
   visual: boolean;
   done: boolean;
+  style: TimerStyle;
+  sound: AlarmSound;
+  volume: AlarmVolume;
+  /** Length (ms) the progress graphic measures against; grows when time is added. */
+  span: number;
 }
 
 const PRESETS = [1, 3, 5, 10];
+const MAX_MS = (99 * 60 + 59) * 1000;
+/** Quick adjustments while the timer runs, is paused or has finished (seconds). */
+const ADJUST: [number, string][] = [
+  [-60, '−1′'],
+  [-30, '−30″'],
+  [30, '+30″'],
+  [60, '+1′'],
+  [300, '+5′'],
+];
+const RING_MS = 45_000;
 
-/** Arc path for a pie slice covering `f` (0–1) of the circle, clockwise from 12 o'clock. */
-function pie(f: number, r = 50, c = 50) {
-  if (f >= 0.9999) return `M${c},${c - r}A${r},${r} 0 1,1 ${c - 0.01},${c - r}Z`;
-  if (f <= 0) return '';
-  const a = f * 2 * Math.PI;
-  const x = c + r * Math.sin(a);
-  const y = c - r * Math.cos(a);
-  return `M${c},${c}L${c},${c - r}A${r},${r} 0 ${f > 0.5 ? 1 : 0},1 ${x},${y}Z`;
-}
-
-export default function Timer({ data, set, focused }: WidgetProps<D>) {
+export default function Timer({ id, data, set, focused, editing, setEditing }: WidgetProps<D>) {
   const total = data.total ?? 300;
   const endAt = data.endAt ?? null;
   const running = endAt !== null;
   const now = useNow(running, 100);
   const left = running ? Math.max(0, endAt - now) : (data.left ?? total * 1000);
-  const idle = !running && left >= total * 1000 && !data.done;
-  const frac = total ? left / (total * 1000) : 0;
-  const visual = !!data.visual;
+  const span = Math.max(1, data.span ?? total * 1000);
+  const idle = !running && !data.done && left === total * 1000 && span === total * 1000;
+  const frac = total ? Math.min(1, left / span) : 0;
+  const style: TimerStyle = data.style ?? (data.visual ? 'pie' : 'ring');
+  const sound = data.sound ?? 'bell';
+  const volume = data.volume ?? 'max';
+  const uid = `tm${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+  // ── Alarm ────────────────────────────────────────────────
+  const stopRef = useRef<(() => void) | null>(null);
+  const ringTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [ringing, setRinging] = useState(false);
+  const silence = useCallback(() => {
+    stopRef.current?.();
+    stopRef.current = null;
+    clearTimeout(ringTimer.current);
+    setRinging(false);
+  }, []);
+  const ring = useCallback(() => {
+    stopRef.current?.();
+    stopRef.current = startAlarm(sound, volume);
+    setRinging(true);
+    clearTimeout(ringTimer.current);
+    ringTimer.current = setTimeout(() => setRinging(false), RING_MS);
+  }, [sound, volume]);
+  useEffect(() => silence, [silence]);
+  useEffect(() => {
+    if (!data.done) silence();
+  }, [data.done, silence]);
 
   useEffect(() => {
     if (running && endAt <= now) {
       set({ endAt: null, left: 0, done: true });
-      if (now - endAt < 5000) alarm();
+      if (now - endAt < 5000) ring();
     }
-  }, [running, endAt, now, set]);
+  }, [running, endAt, now, set, ring]);
 
   const start = () => {
     if (left <= 0) return;
     set({ endAt: Date.now() + left, done: false });
   };
   const pause = () => set({ endAt: null, left });
-  const reset = () => set({ endAt: null, left: total * 1000, done: false });
-  const toggle = () => (running ? pause() : data.done ? reset() : start());
+  const reset = () => {
+    silence();
+    set({ endAt: null, left: total * 1000, done: false, span: undefined });
+  };
+  const toggle = () => (ringing ? silence() : running ? pause() : data.done ? reset() : start());
   useSpace(focused, toggle);
+
+  /** Adds (or takes away) seconds from a running, paused or finished timer. */
+  const adjust = (sec: number) => {
+    silence();
+    const base = data.done ? 0 : left;
+    const nl = Math.max(0, Math.min(MAX_MS, base + sec * 1000));
+    const nspan = Math.max(data.done ? 0 : span, nl);
+    if (nl <= 0) {
+      set({ endAt: null, left: 0, done: true, span: nspan || span });
+      ring();
+      return;
+    }
+    // After "Time's up!", adding time keeps the class going straight away.
+    if (running || data.done) set({ endAt: Date.now() + nl, done: false, span: nspan });
+    else set({ left: nl, span: nspan });
+  };
 
   const setTotal = (s: number) => {
     const v = Math.max(0, Math.min(99 * 60 + 59, s));
-    set({ total: v, left: v * 1000, endAt: null, done: false });
+    set({ total: v, left: v * 1000, endAt: null, done: false, span: undefined });
   };
 
   const m = Math.floor(total / 60);
@@ -71,10 +124,59 @@ export default function Timer({ data, set, focused }: WidgetProps<D>) {
   };
 
   const color = data.done ? 'var(--red)' : frac < 0.1 ? 'var(--red)' : frac < 0.25 ? 'var(--orange)' : 'var(--blue)';
+  const warn = !data.done && (frac < 0.1 || left < 10_000);
+  const styleLabel = TIMER_STYLES.find((t) => t.value === style)?.label ?? '';
+  const cycleStyle = () => {
+    const i = TIMER_STYLES.findIndex((t) => t.value === style);
+    set({ style: TIMER_STYLES[(i + 1) % TIMER_STYLES.length]!.value });
+  };
+
+  if (editing)
+    return (
+      <Panel>
+        <style>{TIMER_CSS}</style>
+        <Label>Timer style</Label>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
+          {TIMER_STYLES.map((t) => (
+            <button
+              key={t.value}
+              type="button"
+              onClick={() => set({ style: t.value })}
+              aria-pressed={style === t.value}
+              className={cn('bg-fill-2 hover:bg-fill flex flex-col items-center gap-1 rounded-[14px] p-2 transition-colors', style === t.value && 'ring-2 ring-[var(--blue)]')}
+            >
+              <div className="pointer-events-none h-20 w-full [container-type:size]" aria-hidden>
+                <TimerFace style={t.value} frac={0.62} left={125_000} running={false} done={false} warn={false} color="var(--blue)" uid={`${uid}pv${t.value}`} />
+              </div>
+              <span className="text-[13px] font-semibold">{t.label}</span>
+            </button>
+          ))}
+        </div>
+        <Label>Alarm sound</Label>
+        <Pills value={sound} options={ALARM_SOUNDS} onChange={(v) => set({ sound: v })} />
+        <Label>Volume</Label>
+        <Pills value={volume} options={ALARM_VOLUMES} onChange={(v) => set({ volume: v })} />
+        <div className="flex flex-wrap gap-2 pt-1">
+          <Act
+            color="var(--orange)"
+            onClick={() => {
+              silence();
+              stopRef.current = startAlarm(sound, volume, 2);
+            }}
+          >
+            <Volume2 size={18} /> Test sound
+          </Act>
+          <Act solid onClick={() => setEditing(false)}>
+            Done
+          </Act>
+        </div>
+      </Panel>
+    );
 
   return (
     <div className={cn('flex h-full flex-col', data.done && 'scr-flash')}>
-      <div className="relative min-h-0 flex-1 [container-type:size]">
+      <style>{TIMER_CSS}</style>
+      <div className="relative min-h-0 flex-1 [container-type:size]" onClick={ringing ? silence : undefined}>
         {idle ? (
           <div className="flex h-full items-center justify-center gap-[1cqw]">
             {digits.map(([v], i) => (
@@ -94,50 +196,54 @@ export default function Timer({ data, set, focused }: WidgetProps<D>) {
               </div>
             ))}
           </div>
-        ) : visual ? (
-          <div className="flex h-full flex-col items-center justify-center gap-[2cqh] p-[3cqmin]">
-            <svg viewBox="0 0 100 100" className="min-h-0 flex-1" style={{ maxWidth: '100%' }}>
-              <circle cx="50" cy="50" r="49" fill="var(--fill-2)" stroke="var(--separator)" strokeWidth="1" />
-              {Array.from({ length: 12 }, (_, i) => (
-                <line key={i} x1="50" y1="3" x2="50" y2={i % 3 ? 7 : 10} stroke="var(--label-3)" strokeWidth={i % 3 ? 0.8 : 1.6} transform={`rotate(${i * 30} 50 50)`} />
-              ))}
-              <path d={pie(frac, 44)} fill={data.done ? 'var(--red)' : '#ef4444'} style={{ transition: 'd .2s linear' }} />
-              <circle cx="50" cy="50" r="4" fill="var(--card)" stroke="var(--label-3)" />
-            </svg>
-            <span className="font-rounded font-bold tabular-nums" style={{ fontSize: 'min(12cqh, 12cqw)', color }}>
-              {data.done ? 'Time’s up!' : fmt(left + 999)}
-            </span>
-          </div>
         ) : (
-          <div className="relative flex h-full items-center justify-center p-[3cqmin]">
-            <svg viewBox="0 0 100 100" className="absolute h-[94cqmin] w-[94cqmin] -rotate-90">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--fill)" strokeWidth="6" />
-              {frac > 0.002 && <circle cx="50" cy="50" r="45" fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - frac} style={{ transition: 'stroke-dashoffset .15s linear, stroke .3s' }} />}
-            </svg>
-            <span className="font-rounded relative font-bold tabular-nums" style={{ fontSize: data.done ? 'min(17cqmin, 13cqw)' : 'min(24cqmin, 19cqw)', color: data.done ? color : undefined }}>
-              {data.done ? 'Time’s up!' : fmt(left + 999)}
-            </span>
-          </div>
+          <TimerFace style={style} frac={frac} left={left} running={running} done={!!data.done} warn={warn} color={color} uid={uid} />
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-2 px-3 pt-1 pb-3">
+      {!idle && (
+        <div className="flex flex-wrap items-center justify-center gap-1.5 px-3 pt-1">
+          {ADJUST.map(([sec, txt]) => (
+            <button
+              key={sec}
+              type="button"
+              onClick={() => adjust(sec)}
+              disabled={sec < 0 && (!!data.done || left <= 0)}
+              aria-label={sec < 0 ? `Subtract ${Math.abs(sec)} seconds` : `Add ${sec} seconds`}
+              className={cn(
+                'h-9 min-w-12 rounded-full px-2.5 text-[14px] font-bold tabular-nums transition-[transform,opacity] active:scale-95 disabled:opacity-35',
+                sec < 0 ? 'bg-[color-mix(in_srgb,var(--red)_14%,transparent)] text-[color-mix(in_srgb,var(--red)_75%,var(--label))]' : 'bg-[color-mix(in_srgb,var(--green)_16%,transparent)] text-[color-mix(in_srgb,var(--green)_70%,var(--label))]',
+              )}
+            >
+              {txt}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-center gap-2 px-3 pt-1.5 pb-3">
         {idle &&
           PRESETS.map((p) => (
             <button key={p} type="button" onClick={() => setTotal(p * 60)} className={cn('h-9 rounded-full px-3 text-[14px] font-bold', total === p * 60 ? 'bg-label text-bg' : 'bg-fill-2 hover:bg-fill')}>
               {p}′
             </button>
           ))}
-        <Act solid color={running ? 'var(--orange)' : 'var(--green)'} onClick={toggle} aria-label={running ? 'Pause' : 'Start'} className="px-5">
-          {running ? <Pause size={20} fill="currentColor" /> : data.done ? <Bell size={20} /> : <Play size={20} fill="currentColor" />}
-          <span className="hidden sm:inline">{running ? 'Pause' : data.done ? 'OK' : 'Start'}</span>
-        </Act>
+        {ringing ? (
+          <Act solid color="var(--red)" onClick={silence} aria-label="Stop alarm" className="px-5">
+            <BellOff size={20} />
+            <span className="hidden sm:inline">Stop</span>
+          </Act>
+        ) : (
+          <Act solid color={running ? 'var(--orange)' : 'var(--green)'} onClick={toggle} aria-label={running ? 'Pause' : 'Start'} className="px-5">
+            {running ? <Pause size={20} fill="currentColor" /> : data.done ? <Bell size={20} /> : <Play size={20} fill="currentColor" />}
+            <span className="hidden sm:inline">{running ? 'Pause' : data.done ? 'OK' : 'Start'}</span>
+          </Act>
+        )}
         {!idle && (
-          <Act color="var(--label)" onClick={reset} aria-label="Restart">
+          <Act color="var(--label)" onClick={reset} aria-label="Restart" title="Restart">
             <RotateCcw size={18} />
           </Act>
         )}
-        <Act color="var(--purple)" onClick={() => set({ visual: !visual })} aria-label={visual ? 'Numbers mode' : 'Visual mode'} title={visual ? 'Numbers' : 'Visual'}>
-          {visual ? <Hash size={18} /> : <PieChart size={18} />}
+        <Act color="var(--purple)" onClick={cycleStyle} aria-label={`Timer style: ${styleLabel}. Next style`} title={`Style: ${styleLabel}`}>
+          <Palette size={18} />
         </Act>
       </div>
     </div>
