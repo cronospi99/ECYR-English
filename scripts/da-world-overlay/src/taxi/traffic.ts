@@ -83,6 +83,9 @@ export class TaxiTraffic {
   /** Fraction of the pool that is on the road (the governor thins it on slow devices). */
   private share = 1;
   setShare(f: number): void { this.share = f; }
+  /** How busy this shift's streets are (0..1 of the pool), on top of the governor's share. */
+  private crowd = 1;
+  setCrowd(f: number): void { this.crowd = Math.max(0.2, Math.min(1, f)); }
   private readonly rand: () => number;
   private filled = false;
   /** Scratch for spawning: candidate lanes and their weights (reused, never reallocated after warm-up). */
@@ -351,7 +354,7 @@ export class TaxiTraffic {
   update(dt: number, taxi: { x: number; z: number; yaw?: number }): void {
     if (!this.meshes.length) return;
     const tx = taxi.x, tz = taxi.z;
-    const limit = Math.ceil(this.cars.length * this.share);
+    const limit = Math.ceil(this.cars.length * this.share * this.crowd);
     const fwd = this.tmpF;
     if (taxi.yaw !== undefined) { fwd.x = Math.sin(taxi.yaw); fwd.z = Math.cos(taxi.yaw); }
     const ahead = taxi.yaw !== undefined ? fwd : null;

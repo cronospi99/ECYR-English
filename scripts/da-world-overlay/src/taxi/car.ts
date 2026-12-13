@@ -299,11 +299,42 @@ export interface DriveInput {
 
 export interface Solid {
   drivable(x: number, z: number): boolean;
+  /** Height of the road surface (ramps); 0 on the flat. */
+  groundAt?(x: number, z: number): number;
 }
+
+/** What happened this frame (sounds, effects, combos read these). */
+export interface DriveEvents {
+  /** A Crazy Dash (brake tap → gas from a crawl) fired. */
+  dash: boolean;
+  /** A drift kick (brake tap → gas at speed while steering) fired. */
+  kick: boolean;
+  /** Left the ground off a ramp. */
+  launch: boolean;
+  /** Touched down: 0 = nothing, else the landing strength (0..1.5). */
+  land: number;
+  /** Airtime of the jump that just landed, seconds. */
+  air: number;
+  /** Freed from a wedge by the unstick helper. */
+  unstuck: boolean;
+}
+
+/** Top speeds (world units / s ≈ m/s); the HUD shows ×5.4 as km/h for an arcade feel. */
+export const TOP_SPEED = 25, TOP_BOOST = 34;
+const ACCEL = 17, ACCEL_BOOST = 24, BRAKE = 34, REVERSE = 10, TOP_REVERSE = 9;
+const GRAVITY = 24;
+/** A tap of the brake counts towards a dash or a kick for this long after it is released. */
+const TAP_WINDOW = 0.32;
+const DASH_SPEED = 11, DASH_TIME = 0.55;
+const KICK_TIME = 0.7;
+const STEP = 0.45; // longest move per collision sub-step (no tunnelling through a kerb)
 
 export class CarBody {
   x = 0;
   z = 0;
+  /** Height above the street (jumps). */
+  y = 0;
+  vy = 0;
   yaw = 0;
   /** Velocity in world space. */
   vx = 0;
@@ -313,49 +344,169 @@ export class CarBody {
   /** Seconds since the last bump, for the camera shake and the "crash" sound. */
   bump = 0;
   drifting = false;
+  airborne = false;
+  /** >0 while a Crazy Dash is still pushing past the top speed. */
+  dashT = 0;
+  /** >0 while a drift kick holds the rear loose. */
+  kickT = 0;
+  readonly events: DriveEvents = { dash: false, kick: false, launch: false, land: 0, air: 0, unstuck: false };
+  private t = 0;
+  private brakeUpAt = -9;
+  private wasBrake = false;
+  private wasThrottle = false;
+  private stuckT = 0;
+  private airT = 0;
+  private lastGround = 0;
+  private rise = 0;
+  private peak = 0;
 
   get speed(): number {
     return this.vx * Math.sin(this.yaw) + this.vz * Math.cos(this.yaw);
   }
 
+  /** Drop everything that belongs to a previous run (a new shift). */
+  reset(x: number, z: number, yaw: number): void {
+    this.x = x; this.z = z; this.yaw = yaw; this.y = 0; this.vy = 0;
+    this.vx = 0; this.vz = 0; this.steer = 0; this.boostFuel = 1; this.bump = 9;
+    this.drifting = false; this.airborne = false; this.dashT = 0; this.kickT = 0;
+    this.t = 0; this.brakeUpAt = -9; this.wasBrake = false; this.wasThrottle = false; this.stuckT = 0; this.airT = 0; this.lastGround = 0; this.rise = 0; this.peak = 0;
+  }
+
   update(dt: number, inp: DriveInput, world: Solid): { hit: boolean } {
-    const fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
+    const ev = this.events;
+    ev.dash = false; ev.kick = false; ev.launch = false; ev.land = 0; ev.air = 0; ev.unstuck = false;
+    if (!(dt > 0)) return { hit: false };
+    this.t += dt;
     let fwd = this.speed;
+    if (!Number.isFinite(fwd) || !Number.isFinite(this.vx) || !Number.isFinite(this.vz)) { this.vx = 0; this.vz = 0; fwd = 0; }
+    const fwd0 = fwd;
+    const grounded = !this.airborne;
+
+    // the arcade gear shift: a quick brake tap, then the gas
+    const throttleDown = inp.throttle > 0 && !this.wasThrottle;
+    if (this.wasBrake && !(inp.brake > 0)) this.brakeUpAt = this.t;
+    if (throttleDown && grounded && this.t - this.brakeUpAt < TAP_WINDOW) {
+      if (fwd > -2 && fwd < 12) {
+        fwd = Math.max(fwd, 0) + DASH_SPEED; this.dashT = DASH_TIME; ev.dash = true;
+      } else if (fwd >= 12 && Math.abs(inp.steer) > 0.3) {
+        this.kickT = KICK_TIME; ev.kick = true;
+      }
+      this.brakeUpAt = -9;
+    }
+    this.wasBrake = inp.brake > 0;
+    this.wasThrottle = inp.throttle > 0;
+    if (this.dashT > 0) this.dashT -= dt;
+    if (this.kickT > 0) this.kickT -= dt;
+
     const boosting = inp.boost && this.boostFuel > 0.02 && inp.throttle > 0;
-    const top = boosting ? 31 : 22;
-    if (boosting) this.boostFuel = Math.max(0, this.boostFuel - dt * 0.35);
-    else this.boostFuel = Math.min(1, this.boostFuel + dt * 0.12);
+    const top = boosting ? TOP_BOOST : TOP_SPEED;
+    if (boosting) this.boostFuel = Math.max(0, this.boostFuel - dt * 0.32);
+    else this.boostFuel = Math.min(1, this.boostFuel + dt * (this.drifting ? 0.22 : 0.12));
 
-    if (inp.throttle > 0) fwd += (fwd < 0 ? 30 : boosting ? 20 : 13) * inp.throttle * dt;
-    if (inp.brake > 0) fwd -= (fwd > 0.5 ? 30 : 9) * inp.brake * dt;
-    if (!inp.throttle && !inp.brake) fwd *= Math.pow(0.55, dt);
-    fwd = Math.max(-8, Math.min(top, fwd));
-    if (fwd > top) fwd = top;
+    if (grounded) {
+      if (inp.throttle > 0) {
+        if (fwd < 0) fwd += BRAKE * inp.throttle * dt;
+        else {
+          // strong off the line, easing in near the top: snappy but not twitchy
+          const a = (boosting ? ACCEL_BOOST : ACCEL) * (1 - 0.55 * Math.min(1, fwd / top));
+          fwd += a * inp.throttle * dt;
+        }
+      }
+      if (inp.brake > 0) fwd -= (fwd > 0.5 ? BRAKE : REVERSE) * inp.brake * dt;
+      if (!inp.throttle && !inp.brake) fwd *= Math.pow(0.6, dt);
+      // past the top speed (a dash, the end of a boost, a ramp run-off): bleed it off, never a wall
+      const cap = top + (this.dashT > 0 ? DASH_SPEED : 0);
+      if (fwd > cap) fwd = Math.max(cap, fwd - 26 * dt);
+      fwd = Math.max(-TOP_REVERSE, fwd);
+    }
 
-    // steering: sharper at low speed, never a spin on the spot
-    this.steer += (inp.steer - this.steer) * Math.min(1, dt * 8);
-    const grip = Math.min(1, Math.abs(fwd) / 5);
-    const turn = (inp.handbrake ? 3.3 : 2.35) * (1 - Math.min(0.45, Math.abs(fwd) / 70));
+    // steering: sharp at low speed, calmer at full tilt, never a spin on the spot
+    this.steer += (inp.steer - this.steer) * Math.min(1, dt * 9);
+    const loose = inp.handbrake || this.kickT > 0;
+    const grip = Math.min(1, Math.abs(fwd) / 4.5);
+    const turn = (loose ? 3.4 : 2.45) * (1 - Math.min(0.42, Math.abs(fwd) / 75)) * (grounded ? 1 : 0.35);
+    const oldYaw = this.yaw;
     this.yaw -= this.steer * turn * grip * Math.sign(fwd || 1) * dt;
+    // turning would put a corner into a wall: keep the old heading
+    if (!this.fits(world, this.x, this.z, this.yaw)) this.yaw = oldYaw;
 
-    // velocity bends towards the new heading; the handbrake lets it slide (drift)
+    // velocity bends towards the heading; a loose rear lets it slide (the drift)
     const nfx = Math.sin(this.yaw), nfz = Math.cos(this.yaw);
-    const tvx = nfx * fwd, tvz = nfz * fwd;
-    const g = inp.handbrake ? 1.6 : 9;
-    this.vx += (tvx - this.vx) * Math.min(1, g * dt);
-    this.vz += (tvz - this.vz) * Math.min(1, g * dt);
-    if (inp.handbrake) { this.vx *= Math.pow(0.7, dt); this.vz *= Math.pow(0.7, dt); }
+    if (grounded) {
+      // split the velocity along the new heading: the engine and brakes change the forward
+      // part, the tyres eat the sideways part (slowly with the handbrake or a kick: the drift)
+      const nrx = nfz, nrz = -nfx;
+      let vf = this.vx * nfx + this.vz * nfz;
+      let vl = this.vx * nrx + this.vz * nrz;
+      vf += fwd - fwd0;
+      const g = inp.handbrake ? 1.5 : this.kickT > 0 ? 2.2 : 9;
+      const lost = vl * Math.min(1, g * dt);
+      vl -= lost;
+      // a slide keeps most of its pace: part of the sideways speed turns into forward speed
+      if (Math.sign(vf) >= 0) vf += Math.abs(lost) * 0.45;
+      if (inp.handbrake) { const f = Math.pow(0.72, dt); vf *= f; vl *= f; }
+      this.vx = nfx * vf + nrx * vl;
+      this.vz = nfz * vf + nrz * vl;
+    }
     const lateral = Math.abs(this.vx * nfz - this.vz * nfx);
-    this.drifting = lateral > 3 && Math.abs(fwd) > 8;
-    void fx; void fz;
+    this.drifting = grounded && lateral > 3 && Math.abs(fwd) > 8;
 
-    // move, sliding along walls
+    // move in short sub-steps, sliding along walls
     let hit = false;
-    const nx = this.x + this.vx * dt, nz = this.z + this.vz * dt;
-    if (this.fits(world, nx, nz, this.yaw)) { this.x = nx; this.z = nz; }
-    else if (this.fits(world, nx, this.z, this.yaw)) { this.x = nx; this.vz *= -0.2; hit = Math.abs(this.vz) > 3; }
-    else if (this.fits(world, this.x, nz, this.yaw)) { this.z = nz; this.vx *= -0.2; hit = Math.abs(this.vx) > 3; }
-    else { hit = Math.hypot(this.vx, this.vz) > 3; this.vx *= -0.3; this.vz *= -0.3; }
+    const dist = Math.hypot(this.vx, this.vz) * dt;
+    const n = Math.max(1, Math.ceil(dist / STEP));
+    const sx = (this.vx * dt) / n, sz = (this.vz * dt) / n;
+    const ox = this.x, oz = this.z;
+    for (let i = 0; i < n; i++) {
+      const nx = this.x + sx, nz = this.z + sz;
+      if (this.fits(world, nx, nz, this.yaw)) { this.x = nx; this.z = nz; continue; }
+      if (sx !== 0 && this.fits(world, nx, this.z, this.yaw)) {
+        this.x = nx;
+        if (Math.abs(this.vz) > 4) hit = true;
+        this.vz *= -0.12; this.vx *= 0.985;
+      } else if (sz !== 0 && this.fits(world, this.x, nz, this.yaw)) {
+        this.z = nz;
+        if (Math.abs(this.vx) > 4) hit = true;
+        this.vx *= -0.12; this.vz *= 0.985;
+      } else {
+        if (Math.hypot(this.vx, this.vz) > 4) hit = true;
+        this.vx *= -0.25; this.vz *= -0.25; this.dashT = 0;
+      }
+      break;
+    }
+
+    // ramps and jumps
+    const ground = world.groundAt ? world.groundAt(this.x, this.z) : 0;
+    if (this.airborne) {
+      this.vy -= GRAVITY * dt;
+      this.y += this.vy * dt;
+      this.airT += dt;
+      if (this.y <= ground) {
+        ev.land = Math.min(1.5, Math.max(0.2, -this.vy / 9));
+        ev.air = this.airT;
+        this.y = ground; this.vy = 0; this.airborne = false; this.airT = 0;
+      }
+    } else {
+      // leaving a ramp's lip at speed (the surface drops away faster than it would fall)
+      const rise = (ground - this.lastGround) / dt;
+      if (rise > 0) this.rise = rise;
+      if (ground < this.lastGround - 0.002 && this.lastGround > 0.35 && this.lastGround >= this.peak - 0.02 && Math.abs(this.speed) > 7) {
+        // off the lip with the ramp's own climb rate, plus an arcade kick
+        this.airborne = true; this.airT = 0;
+        this.vy = Math.min(11, Math.max(3.5, Math.max(this.rise, Math.abs(this.speed) * 0.26) * 1.2));
+        this.y = this.lastGround;
+        ev.launch = true;
+      } else this.y = ground;
+      if (ground <= 0.01) { this.rise = 0; this.peak = 0; } else this.peak = Math.max(this.peak, ground);
+    }
+    this.lastGround = ground;
+
+    // wedged (pressing on but going nowhere): ease out to the nearest open spot
+    const moved = Math.hypot(this.x - ox, this.z - oz);
+    if ((inp.throttle > 0 || inp.brake > 0) && moved < 0.01 * Math.max(1, dt * 60)) this.stuckT += dt;
+    else this.stuckT = Math.max(0, this.stuckT - dt * 2);
+    if (this.stuckT > 1.1 || !this.fits(world, this.x, this.z, this.yaw)) { if (this.unstick(world)) ev.unstuck = true; this.stuckT = 0; }
+
     if (hit) this.bump = 0;
     this.bump += dt;
     return { hit };
@@ -364,22 +515,51 @@ export class CarBody {
   /** Front, middle and back of the car, both sides. */
   fits(world: Solid, x: number, z: number, yaw: number): boolean {
     const fx = Math.sin(yaw), fz = Math.cos(yaw), rx = fz, rz = -fx;
-    for (const a of [1.2, 0, -1.2]) for (const b of [0.55, -0.55]) {
+    for (let i = 0; i < 6; i++) {
+      const a = i < 2 ? 1.2 : i < 4 ? 0 : -1.2, b = i & 1 ? -0.55 : 0.55;
       if (!world.drivable(x + fx * a + rx * b, z + fz * a + rz * b)) return false;
     }
     return true;
   }
 
-  /** Bounce off another car (a circle). */
+  /**
+   * Find the closest pose that fits (same heading first, then turned towards the open
+   * side) in growing rings around the cab, and put it there, slowed down.
+   */
+  unstick(world: Solid): boolean {
+    for (let r = 0.5; r <= 9; r += 0.5) {
+      const steps = Math.max(8, Math.round(r * 6));
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const x = this.x + Math.sin(a) * r, z = this.z + Math.cos(a) * r;
+        for (const dy of [0, Math.PI / 2, -Math.PI / 2, Math.PI]) {
+          if (this.fits(world, x, z, this.yaw + dy)) {
+            this.x = x; this.z = z; this.yaw += dy;
+            this.vx *= 0.2; this.vz *= 0.2; this.dashT = 0;
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  /** Bounce off another car (a circle). Never into a wall: a push that would is cancelled. */
   push(ox: number, oz: number, r: number): boolean {
+    if (this.y > 1.4) return false; // flying over it
     const dx = this.x - ox, dz = this.z - oz, d = Math.hypot(dx, dz);
-    if (d > r || d < 0.001) return false;
+    if (!(d <= r) || d < 0.001) return false;
     const nx = dx / d, nz = dz / d;
+    const px = this.x, pz = this.z;
     this.x = ox + nx * r;
     this.z = oz + nz * r;
+    if (this.solid && !this.fits(this.solid, this.x, this.z, this.yaw)) { this.x = px; this.z = pz; }
     const vn = this.vx * nx + this.vz * nz;
     if (vn < 0) { this.vx -= 1.6 * vn * nx; this.vz -= 1.6 * vn * nz; this.vx *= 0.6; this.vz *= 0.6; }
     this.bump = 0;
     return true;
   }
+
+  /** The map the cab drives on, for push() to respect walls. */
+  solid: Solid | null = null;
 }

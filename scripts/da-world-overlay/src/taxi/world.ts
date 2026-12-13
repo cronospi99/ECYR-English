@@ -36,6 +36,7 @@ import {
   SpriteMaterial,
 } from 'three';
 import { PALETTE } from '../city/palette';
+import { Ramps } from './ramps';
 import { mulberry32 } from '../core/rng';
 import { CENTRE_PLACES, NEW_PLACES, type District } from './places';
 import { CELL, Layer, Mesher, mergeByCell, rgb, tree, lamp } from './city';
@@ -408,6 +409,8 @@ export class TaxiWorld {
   private wheel: Mesh | null = null;
   private surfShop: Lot | null = null;
   private lawn: Object3D | null = null;
+  /** Jump ramps on the beach. */
+  readonly ramps: Ramps;
 
   constructor() {
     this.group.name = 'taxi-world';
@@ -450,7 +453,13 @@ export class TaxiWorld {
         this.route.push({ k, j, x: p.x, z: p.z });
       }
     }
+    this.ramps = new Ramps(COAST_U0, COAST_U1, (x, z) => this.drivable(x, z));
     this.build();
+  }
+
+  /** Height of the ground under (x, z): 0 except on the beach ramps. */
+  groundAt(x: number, z: number): number {
+    return this.ramps.heightAt(x, z);
   }
 
   /** Can a car be here? Roads and pavements yes; buildings, parks and the sea no. */
@@ -603,6 +612,7 @@ export class TaxiWorld {
 
   private build(): void {
     const rand = mulberry32(2026);
+    this.group.add(this.ramps.mesh);
     const ground = new Layer(groundMaterial(), false, true);
     // the same atlas material in four layers: LOD switches whole layers of a cell on and off
     const near = new Layer(cityMaterial(), true);

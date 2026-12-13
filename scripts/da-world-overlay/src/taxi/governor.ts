@@ -66,6 +66,19 @@ export class FrameGovernor {
     this.apply();
   }
 
+  /**
+   * A new shift on a device already measured: keep the level it settled on (no stutter
+   * at every start while it learns again from full quality), restart the timing windows.
+   */
+  restart(): void {
+    if (!this.started) { this.started = true; this.reset(); return; }
+    this.acc = 0; this.times.length = 0; this.hold = 3; this.bad = 0; this.good = 0;
+    this.last = performance.now();
+    this.applied = { pr: -1, bloom: true, shadow: -1, lod: -1, probe: -1, share: -1 };
+    this.apply();
+  }
+  private started = false;
+
   /** The traffic has just been built: give it this level's draw radius and share. */
   attachStreet(): void {
     this.applied.lod = -1; this.applied.share = -1;

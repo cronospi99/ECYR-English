@@ -5,6 +5,8 @@
  */
 import { Soundtrack, STEP } from './music';
 
+export type Sfx = 'pickup' | 'cash' | 'crash' | 'right' | 'wrong' | 'horn' | 'red' | 'tick' | 'go' | 'drift' | 'dash' | 'kick' | 'launch' | 'land' | 'combo' | 'star' | 'count';
+
 export class TaxiAudio {
   private ac: AudioContext | null = null;
   private out!: GainNode;
@@ -20,15 +22,34 @@ export class TaxiAudio {
   private step = 0;
   private next = 0;
   private track: Soundtrack | null = null;
-  musicOn = true;
+  musicOn = (() => { try { return localStorage.getItem('taxi.music') !== '0'; } catch { return true; } })();
+  private lastCrash = -9;
+  private paused = false;
+
+  /** Call from a tap or a key press: phones (iOS above all) only start sound inside a user gesture. */
+  unlock(): void {
+    const ac = this.ctx();
+    if (ac && ac.state === 'suspended') void ac.resume();
+  }
+
+  /** The tab went to the background: silence everything (and let the phone sleep the audio). */
+  pause(): void {
+    this.paused = true;
+    if (this.ac && this.ac.state === 'running') void this.ac.suspend();
+  }
+
+  resume(): void {
+    this.paused = false;
+    if (this.ac && this.ac.state === 'suspended') void this.ac.resume().then(() => { if (this.ac) this.next = this.ac.currentTime + 0.08; });
+  }
 
   private ctx(): AudioContext | null {
-    if (this.ac) { if (this.ac.state === 'suspended') void this.ac.resume(); return this.ac; }
+    if (this.ac) { if (this.ac.state === 'suspended' && !this.paused) void this.ac.resume(); return this.ac; }
     const C = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!C) return null;
     const ac = (this.ac = new C());
     this.out = ac.createGain(); this.out.gain.value = 0.8; this.out.connect(ac.destination);
-    this.music = ac.createGain(); this.music.gain.value = 0.6;
+    this.music = ac.createGain(); this.music.gain.value = this.musicOn ? 0.6 : 0;
     this.duckG = ac.createGain(); this.music.connect(this.duckG); this.duckG.connect(this.out);
     this.track = new Soundtrack(ac, this.music);
     this.sfx = ac.createGain(); this.sfx.gain.value = 0.9; this.sfx.connect(this.out);
@@ -71,6 +92,7 @@ export class TaxiAudio {
 
   setMusic(on: boolean): void {
     this.musicOn = on;
+    try { localStorage.setItem('taxi.music', on ? '1' : '0'); } catch { /* ignore */ }
     if (this.ac) this.music.gain.setTargetAtTime(on ? 0.6 : 0, this.ac.currentTime, 0.1);
   }
 
@@ -100,6 +122,15 @@ export class TaxiAudio {
     o.connect(g); g.connect(this.sfx); o.start(t); o.stop(t + dur + 0.02);
   }
 
+  /** A pitch slide: whooshes, turbo kicks, ramps. */
+  private sweep(f0: number, f1: number, dur: number, type: OscillatorType, vol: number): void {
+    const ac = this.ac; if (!ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.sfx); o.start(t); o.stop(t + dur + 0.02);
+  }
+
   private hit(t: number, vol: number, dur: number, type: BiquadFilterType, freq: number, dest: AudioNode): void {
     const ac = this.ac!; const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
     src.buffer = this.noise; f.type = type; f.frequency.value = freq;
@@ -107,9 +138,11 @@ export class TaxiAudio {
     src.connect(f); f.connect(g); g.connect(dest); src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
   }
 
-  play(kind: 'pickup' | 'cash' | 'crash' | 'right' | 'wrong' | 'horn' | 'red' | 'tick' | 'go' | 'drift'): void {
-    if (!this.ctx()) return;
+  play(kind: Sfx, level = 0): void {
+    if (this.paused || !this.ctx()) return;
     const t = this.ac!.currentTime;
+    // one crash sound per knock, not one per frame of scraping
+    if (kind === 'crash') { if (t - this.lastCrash < 0.22) return; this.lastCrash = t; }
     switch (kind) {
       case 'pickup': [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.12, 'square', 0.12, i * 0.07)); this.duck(0.5); break;
       case 'cash': this.tone(1568, 0.08, 'square', 0.12); this.tone(2093, 0.3, 'square', 0.12, 0.08); this.hit(t, 0.2, 0.15, 'highpass', 5000, this.sfx); this.duck(0.5); break;
@@ -121,11 +154,20 @@ export class TaxiAudio {
       case 'tick': this.tone(1200, 0.04, 'square', 0.06); break;
       case 'go': [392, 523, 659, 784].forEach((f, i) => this.tone(f, 0.18, 'square', 0.12, i * 0.12)); this.duck(0.8); break;
       case 'drift': this.hit(t, 0.08, 0.25, 'bandpass', 2500, this.sfx); break;
+      case 'dash': this.sweep(180, 900, 0.32, 'sawtooth', 0.12); this.hit(t, 0.25, 0.3, 'bandpass', 1800, this.sfx); break;
+      case 'kick': this.sweep(300, 1200, 0.18, 'square', 0.07); break;
+      case 'launch': this.sweep(220, 660, 0.45, 'triangle', 0.14); this.hit(t, 0.3, 0.4, 'highpass', 2500, this.sfx); break;
+      case 'land': this.hit(t, 0.35 + level * 0.25, 0.3, 'lowpass', 500, this.sfx); this.tone(55, 0.2, 'sine', 0.3); break;
+      case 'combo': { const f = 660 * Math.pow(2, Math.min(12, level) / 12); this.tone(f, 0.08, 'square', 0.08); this.tone(f * 1.5, 0.12, 'square', 0.06, 0.06); break; }
+      case 'star': [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, 0.22, 'triangle', 0.14, i * 0.1)); this.duck(1); break;
+      case 'count': this.tone(level ? 1046 : 523, level ? 0.4 : 0.14, 'square', 0.12); break;
     }
   }
 
   private pump(): void {
-    const ac = this.ac; if (!ac) return;
+    const ac = this.ac; if (!ac || this.paused) return;
+    // back from a hidden tab or a stall: skip the missed beats instead of playing them all at once
+    if (this.next < ac.currentTime - 0.05) this.next = ac.currentTime + 0.05;
     while (this.next < ac.currentTime + 0.14) { this.beat(this.step, this.next); this.next += STEP; this.step++; }
   }
 
