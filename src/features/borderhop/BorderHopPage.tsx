@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeftRight, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
 import type { Topology } from 'topojson-specification';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { FilmFx } from '@/features/events/film';
@@ -21,8 +21,10 @@ import { stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import { Hoppy, WHEEL_COLS } from './art';
 import { CHALLENGE_POINTS, CountryCard, ROUTE_POINTS } from './CountryCard';
-import { buildWorld, type World } from './graph';
-import { evaluate, hint, LEVEL_RULES, NAME_MODE, newPuzzle, optimalRoute, result, suggest, type Level, type Mark, type Puzzle } from './game';
+import { buildWorld, BY_CODE, type World } from './graph';
+import { COUNTRIES } from './data/countries';
+import { LONG_FROM, PRESET_MIN_BETWEEN, PRESET_ROUTES, randomPreset } from './data/routes';
+import { bfs, evaluate, findCountry, hint, isFree, LEVEL_RULES, makePuzzle, NAME_MODE, newPuzzle, optimalRoute, result, suggest, type FixedLevel, type Level, type Mark, type Puzzle } from './game';
 import type { Globe } from './globe';
 import { FOCI, FOCUS_LABEL, makeChallenge, type Challenge, type Focus } from './language';
 import { WheelOverlay, WheelSvg } from './Wheel';
@@ -71,6 +73,9 @@ export default function BorderHopPage() {
   const [src, setSrc] = useSaved<NameSource | null>('source', null);
   const [custom, setCustom] = useSaved<string>('names', '');
   const [noRepeat, setNoRepeat] = useSaved<boolean>('norepeat', true);
+  const [freeRoute, setFreeRoute] = useSaved<FreeRoute>('free', { start: null, end: null });
+  const freeBetween = useMemo(() => (world ? between(world, freeRoute) : null), [world, freeRoute]);
+  const canStart = !!world && (level !== 'free' || freeBetween != null);
   const { names, src: usedSrc, rosterCount, loading } = useNames(src ?? undefined, custom);
   const [playing, setPlaying] = useState(false);
   const [intro, setIntro] = useState(true);
@@ -99,7 +104,7 @@ export default function BorderHopPage() {
   };
   const toggleSound = () => { const v = !sfxEnabled(); setSfx(v); setSound(v); };
   const start = () => {
-    if (!world) return;
+    if (!canStart) return;
     unlockAudio();
     if (sfxEnabled()) sfx('pop');
     setPlaying(true);
@@ -118,10 +123,11 @@ export default function BorderHopPage() {
         {failed && <p className="bx-msg warn" style={{ position: 'relative', zIndex: 3, maxWidth: 700, margin: '20vh auto' }}>{t('The map could not load. Check your connection and try again.', 'No se pudo cargar el mapa. Revisa tu conexión e inténtalo otra vez.')}</p>}
         {!failed && !playing && (
           <Menu level={level} setLevel={setLevel} foci={foci} setFoci={setFoci} src={usedSrc} setSrc={setSrc} custom={custom} setCustom={setCustom}
-            rosterCount={rosterCount} loading={loading} names={names} noRepeat={noRepeat} setNoRepeat={setNoRepeat} ready={!!world} onStart={start} onBack={back} />
+            rosterCount={rosterCount} loading={loading} names={names} noRepeat={noRepeat} setNoRepeat={setNoRepeat} ready={!!world} canStart={canStart} onStart={start} onBack={back}
+            world={world} freeRoute={freeRoute} setFreeRoute={setFreeRoute} freeBetween={freeBetween} />
         )}
         {world && playing && (
-          <Play world={world} level={level} foci={foci} names={names} noRepeat={noRepeat} onMenu={() => setPlaying(false)}
+          <Play world={world} level={level} route={level === 'free' && freeBetween != null ? (freeRoute as { start: string; end: string }) : null} foci={foci} names={names} noRepeat={noRepeat} onMenu={() => setPlaying(false)}
             music={music} toggleMusic={toggleMusic} sound={sound} toggleSound={toggleSound} />
         )}
       </div>
@@ -145,11 +151,12 @@ interface MenuProps {
   custom: string; setCustom: (s: string) => void;
   rosterCount: number; loading: boolean; names: string[];
   noRepeat: boolean; setNoRepeat: (v: boolean) => void;
-  ready: boolean; onStart: () => void; onBack: () => void;
+  ready: boolean; canStart: boolean; onStart: () => void; onBack: () => void;
+  world: World | null; freeRoute: FreeRoute; setFreeRoute: (r: FreeRoute) => void; freeBetween: number | null;
 }
 
 function Menu(p: MenuProps) {
-  const levels: [Level, string, string][] = [['easy', 'Easy', 'Fácil'], ['normal', 'Normal', 'Normal'], ['hard', 'Hard', 'Difícil']];
+  const levels: [FixedLevel, string, string][] = [['easy', 'Easy', 'Fácil'], ['normal', 'Normal', 'Normal'], ['hard', 'Hard', 'Difícil']];
   const toggle = (f: Focus) => p.setFoci(p.foci.includes(f) ? p.foci.filter((x) => x !== f) : FOCI.filter((x) => x === f || p.foci.includes(x)));
   const title = [['BORDER'], ['HOP']];
   let li = 0;
@@ -179,11 +186,16 @@ function Menu(p: MenuProps) {
               {t(en, es)}<small>{t(`${LEVEL_RULES[l].min}–${LEVEL_RULES[l].max} countries between`, `${LEVEL_RULES[l].min}–${LEVEL_RULES[l].max} países en medio`)}</small>
             </button>
           ))}
+          <button type="button" className="bx-lv free" aria-pressed={p.level === 'free'} onClick={() => p.setLevel('free')} data-testid="bh-level-free">
+            {t('Free', 'Libre')}<small>{t('You pick the route', 'Tú eliges la ruta')}</small>
+          </button>
         </div>
-        <button type="button" className="ev-btn red bx-go" disabled={!p.ready} onClick={p.onStart} data-testid="bh-start">
-          {p.ready ? <>{t('Play', 'Jugar')}<span className="arrow" aria-hidden>➜</span></> : t('Loading the map…', 'Cargando el mapa…')}
+        <button type="button" className="ev-btn red bx-go" disabled={!p.canStart} onClick={p.onStart} data-testid="bh-start">
+          {!p.ready ? t('Loading the map…', 'Cargando el mapa…') : p.canStart ? <>{t('Play', 'Jugar')}<span className="arrow" aria-hidden>➜</span></> : t('Pick a route', 'Elige una ruta')}
         </button>
       </div>
+
+      {p.level === 'free' && <FreePicker world={p.world} route={p.freeRoute} setRoute={p.setFreeRoute} between={p.freeBetween} />}
 
       <main className="bx-secs">
         <section className="bx-sec how" aria-labelledby="bx-how">
@@ -244,19 +256,116 @@ function Menu(p: MenuProps) {
   );
 }
 
+// =============================================================================================== free mode
+
+type FreeRoute = { start: string | null; end: string | null };
+
+/** Países en medio por la ruta óptima, o null si la ruta no sirve (falta un país, es el mismo o no se conectan). */
+function between(world: World, r: FreeRoute): number | null {
+  if (!r.start || !r.end || r.start === r.end || !world.countries.has(r.start) || !world.countries.has(r.end)) return null;
+  const d = bfs(world.adj, r.start).get(r.end);
+  return d == null ? null : d - 1;
+}
+
+const ALL_NAMES = COUNTRIES.map((c) => c.name).sort((a, b) => a.localeCompare(b));
+const cname = (c: string | null) => (c ? BY_CODE.get(c)?.name ?? '' : '');
+
+function FreePicker({ world, route, setRoute, between: n }: { world: World | null; route: FreeRoute; setRoute: (r: FreeRoute) => void; between: number | null }) {
+  const dist = useMemo(() => {
+    if (!world) return new Map<string, number>();
+    return new Map(PRESET_ROUTES.map((r) => [`${r.start}>${r.end}`, (bfs(world.adj, r.start).get(r.end) ?? 1) - 1]));
+  }, [world]);
+  const pick = (start: string, end: string) => { if (sfxEnabled()) sfx('pop'); setRoute({ start, end }); };
+  const random = () => {
+    const r = randomPreset(route.start && route.end ? { start: route.start, end: route.end } : null);
+    if (sfxEnabled()) sfx('whoosh');
+    setRoute({ start: r.start, end: r.end });
+  };
+  let status: { tone: 'ok' | 'warn' | 'info'; text: string } | null = null;
+  if (route.start && route.end && route.start === route.end) status = { tone: 'warn', text: t('Pick two different countries.', 'Elige dos países distintos.') };
+  else if (route.start && route.end && world && n == null) status = { tone: 'warn', text: t('These two countries do not connect in this game.', 'Estos dos países no se conectan en este juego.') };
+  else if (n != null && n < PRESET_MIN_BETWEEN) status = { tone: 'info', text: t(`Short route: only ${n} countries in between. A longer one gives more to talk about.`, `Ruta corta: solo ${n} países en medio. Una más larga da más para conversar.`) };
+  else if (n != null) status = { tone: 'ok', text: t(`Best route: ${n} countries in between.`, `Ruta óptima: ${n} países en medio.`) };
+  else if (!route.start || !route.end) status = { tone: 'info', text: t('Type any two countries, or pick a ready route below.', 'Escribe dos países cualquiera, o elige una ruta lista abajo.') };
+
+  return (
+    <section className="bx-sec bx-free" aria-labelledby="bx-free" data-testid="bh-free">
+      <h2 id="bx-free"><span className="ic" aria-hidden>🧭</span>{t('Free mode: your route', 'Modo libre: tu ruta')}</h2>
+      <p>{t('Any country works. There is no guess limit: the game ends when you arrive or give up.', 'Sirve cualquier país. No hay límite de intentos: la partida termina al llegar o al rendirse.')}</p>
+      <datalist id="bx-all-countries">{ALL_NAMES.map((nm) => <option key={nm} value={nm} />)}</datalist>
+      <div className="bx-fields">
+        <CountryField id="bx-from" label={t('From', 'Salida')} mark="start" world={world} value={route.start} onPick={(c) => setRoute({ ...route, start: c })} />
+        <button type="button" className="bx-swap" onClick={() => setRoute({ start: route.end, end: route.start })} aria-label={t('Swap the countries', 'Cambiar de lado')} data-testid="bh-swap"><ArrowLeftRight size={26} aria-hidden /></button>
+        <CountryField id="bx-to" label={t('To', 'Llegada')} mark="end" world={world} value={route.end} onPick={(c) => setRoute({ ...route, end: c })} />
+        <button type="button" className="ev-btn blue bx-rand" onClick={random} data-testid="bh-random"><Dices size={22} aria-hidden style={{ marginRight: 8 }} />{t('Random route', 'Ruta al azar')}</button>
+      </div>
+      <div aria-live="polite">{status && <p className={cn('bx-msg', status.tone)} data-testid="bh-free-msg">{status.text}</p>}</div>
+      <h3 className="bx-free-h">{t('Ready routes', 'Rutas listas')}</h3>
+      <div className="bx-presets" role="group" aria-label={t('Ready routes', 'Rutas listas')}>
+        {PRESET_ROUTES.map((r) => {
+          const k = `${r.start}>${r.end}`, d = dist.get(k);
+          const on = route.start === r.start && route.end === r.end;
+          return (
+            <button key={k} type="button" className={cn('bx-preset', r.size)} aria-pressed={on} onClick={() => pick(r.start, r.end)} data-testid="bh-preset">
+              <span className="rt">{cname(r.start)} <span aria-hidden>➜</span> {cname(r.end)}</span>
+              <small>{r.size === 'long' ? t('Long', 'Larga') : t('Medium', 'Media')}{d != null ? t(` · ${d} in between`, ` · ${d} en medio`) : ''}</small>
+            </button>
+          );
+        })}
+      </div>
+      <p className="bx-small">{t(`Medium: ${PRESET_MIN_BETWEEN}–${LONG_FROM - 1} countries in between. Long: ${LONG_FROM} or more.`, `Media: ${PRESET_MIN_BETWEEN} a ${LONG_FROM - 1} países en medio. Larga: ${LONG_FROM} o más.`)}</p>
+    </section>
+  );
+}
+
+function CountryField({ id, label, mark, world, value, onPick }: { id: string; label: string; mark: Mark; world: World | null; value: string | null; onPick: (c: string | null) => void }) {
+  const [text, setText] = useState(() => cname(value));
+  const sent = useRef(value);
+  // a ready route, the random button or the swap changed the country from outside
+  useEffect(() => { if (value !== sent.current) { sent.current = value; setText(cname(value)); } }, [value]);
+  const emit = (c: string | null) => { sent.current = c; onPick(c); };
+  const resolve = (raw: string, loose: boolean) => {
+    if (!world) return undefined;
+    const a = findCountry(world, raw);
+    if (a.kind === 'spanish') return a.code;
+    if (a.kind === 'country' && (loose || !a.fixed)) return a.code;
+    return null;
+  };
+  const onChange = (v: string) => {
+    setText(v);
+    const c = resolve(v, false);
+    if (c !== undefined && c !== value) emit(c);
+  };
+  const onBlur = () => {
+    const c = resolve(text, true);
+    if (c) { emit(c); setText(cname(c)); }
+  };
+  const bad = !!world && text.trim().length > 0 && !value;
+  return (
+    <label className="bx-field" htmlFor={id}>
+      <span className="lb"><Dot mark={mark} />{label}</span>
+      <input id={id} className={cn('bx-in', bad && 'bad')} list="bx-all-countries" value={text} onChange={(e) => onChange(e.target.value)} onBlur={onBlur}
+        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onBlur(); } }}
+        autoComplete="off" autoCapitalize="words" autoCorrect="off" spellCheck={false} placeholder={t('Country…', 'País…')} data-testid={`${id}-input`} />
+    </label>
+  );
+}
+
 // =============================================================================================== play
 
 interface CardState { code: string; mark: Mark; student: string | null; fact: string | null; challenge: Challenge | null }
 type Msg = { tone: 'ok' | 'warn' | 'info'; text: string } | null;
 
 interface PlayProps {
-  world: World; level: Level; foci: Focus[]; names: string[]; noRepeat: boolean; onMenu: () => void;
+  world: World; level: Level; route: { start: string; end: string } | null; foci: Focus[]; names: string[]; noRepeat: boolean; onMenu: () => void;
   music: boolean; toggleMusic: () => void; sound: boolean; toggleSound: () => void;
 }
 
-function Play({ world, level, foci, names, noRepeat, onMenu, music, toggleMusic, sound, toggleSound }: PlayProps) {
+function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggleMusic, sound, toggleSound }: PlayProps) {
   const reduced = usePrefersReduced();
-  const [puzzle, setPuzzle] = useState<Puzzle>(() => newPuzzle(world, level));
+  const [puzzle, setPuzzle] = useState<Puzzle>(() =>
+    level === 'free' && route ? makePuzzle(world, route.start, route.end, 'free') : newPuzzle(world, level === 'free' ? 'hard' : level));
+  const free = isFree(puzzle);
   const [guesses, setGuesses] = useState<string[]>([]);
   const [hints, setHints] = useState(0);
   const [gaveUp, setGaveUp] = useState(false);
@@ -357,7 +466,9 @@ function Play({ world, level, foci, names, noRepeat, onMenu, music, toggleMusic,
     if (sfxEnabled()) sfx('tick');
   };
   const newRoute = () => {
-    setPuzzle(newPuzzle(world, level));
+    // modo libre: el profe elige la siguiente ruta en el menú
+    if (free) { onMenu(); return; }
+    setPuzzle(newPuzzle(world, level === 'free' ? 'hard' : level));
     setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setStudent(null); lastCh.current = undefined;
   };
   const sugg = over || pending || card ? [] : suggest(world, text).filter((c) => !guesses.includes(c));
@@ -395,10 +506,17 @@ function Play({ world, level, foci, names, noRepeat, onMenu, music, toggleMusic,
 
       <div className="bx-stage">
         <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]} />
-        <div className="bx-left" data-testid="bh-left" role="img" aria-label={t(`Guesses left: ${Math.max(0, left)} of ${puzzle.maxGuesses}`, `Intentos: quedan ${Math.max(0, left)} de ${puzzle.maxGuesses}`)}>
-          {Array.from({ length: puzzle.maxGuesses }, (_, i) => <i key={i} className={cn(i < guesses.length && 'used')} />)}
-          <b>{Math.max(0, left)}</b>
-        </div>
+        {free ? (
+          <div className="bx-left free" data-testid="bh-left">
+            <b>{t(`${guesses.length} countries said`, `${guesses.length} países dichos`)}</b>
+            <b>{t(`Best route: ${puzzle.optimal} in between`, `Ruta óptima: ${puzzle.optimal} en medio`)}</b>
+          </div>
+        ) : (
+          <div className="bx-left" data-testid="bh-left" role="img" aria-label={t(`Guesses left: ${Math.max(0, left)} of ${puzzle.maxGuesses}`, `Intentos: quedan ${Math.max(0, left)} de ${puzzle.maxGuesses}`)}>
+            {Array.from({ length: puzzle.maxGuesses }, (_, i) => <i key={i} className={cn(i < guesses.length && 'used')} />)}
+            <b>{Math.max(0, left)}</b>
+          </div>
+        )}
         <div className="bx-legend-bar" aria-hidden>
           <span><Dot mark="start" />{t('Start', 'Salida')}</span><span><Dot mark="end" />{t('Destination', 'Llegada')}</span>
           <span><Dot mark="green" />{t('Best route', 'Ruta óptima')}</span><span><Dot mark="yellow" />{t('Longer way', 'Ruta más larga')}</span><span><Dot mark="gray" />{t('Not connected', 'Sin conectar')}</span>
@@ -501,7 +619,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
       <div className="dim" />
       {won && <div className="rays" aria-hidden />}
       <div className="in bx-end">
-        <h1 id="bx-end" className={cn(!won && 'lost')}>{won ? (perfect ? t('PERFECT ROUTE!', '¡RUTA PERFECTA!') : t('ROUTE COMPLETE!', '¡RUTA LISTA!')) : t('OUT OF GUESSES', 'SIN INTENTOS')}</h1>
+        <h1 id="bx-end" className={cn(!won && 'lost')}>{won ? (perfect ? t('PERFECT ROUTE!', '¡RUTA PERFECTA!') : t('ROUTE COMPLETE!', '¡RUTA LISTA!')) : isFree(puzzle) ? t('ROUTE REVEALED', 'RUTA REVELADA') : t('OUT OF GUESSES', 'SIN INTENTOS')}</h1>
         {won && route && <><p className="bx-chain-lbl">{t('Your route', 'Su ruta')}</p>{chain(route)}</>}
         <p className="bx-chain-lbl">{t(`A best route (${puzzle.optimal} countries between)`, `Una ruta óptima (${puzzle.optimal} países en medio)`)}</p>
         {chain(best)}
@@ -521,7 +639,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
         )}
         <p className="bx-chain-lbl">{t(`Class score: ${r.score} points`, `Puntaje de la clase: ${r.score} puntos`)}</p>
         <div className="bx-endacts">
-          <button ref={again} type="button" className="ev-btn red bx-go" onClick={onNew} data-testid="bh-again">{t('New route', 'Otra ruta')}</button>
+          <button ref={again} type="button" className="ev-btn red bx-go" onClick={onNew} data-testid="bh-again">{isFree(puzzle) ? t('Pick another route', 'Elegir otra ruta') : t('New route', 'Otra ruta')}</button>
           <button type="button" className="ev-btn blue" onClick={() => setHidden(true)}>{t('Look at the planet', 'Ver el planeta')}</button>
           <button type="button" className="ev-btn ghost" onClick={onMenu}>{t('Menu', 'Menú')}</button>
         </div>

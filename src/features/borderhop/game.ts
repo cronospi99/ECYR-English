@@ -11,10 +11,12 @@
 import type { World } from './graph';
 
 export type Mark = 'start' | 'end' | 'green' | 'yellow' | 'gray';
-export type Level = 'easy' | 'normal' | 'hard';
+/** 'free' = modo libre: el profesor elige la salida y la llegada, y no hay límite de intentos. */
+export type Level = 'easy' | 'normal' | 'hard' | 'free';
+export type FixedLevel = Exclude<Level, 'free'>;
 
 /** Países que hay entre la salida y la llegada en la ruta óptima, y cuántos intentos de más se dan. */
-export const LEVEL_RULES: Record<Level, { min: number; max: number; extra: number }> = {
+export const LEVEL_RULES: Record<FixedLevel, { min: number; max: number; extra: number }> = {
   easy: { min: 1, max: 2, extra: 3 },
   normal: { min: 3, max: 4, extra: 4 },
   hard: { min: 5, max: 7, extra: 5 },
@@ -28,6 +30,7 @@ export interface Puzzle {
   dist: number;
   /** Países intermedios de la ruta óptima (= dist − 1). */
   optimal: number;
+  /** Infinity en modo libre: la partida termina solo al llegar o al rendirse. */
   maxGuesses: number;
   dStart: Map<string, number>;
   dEnd: Map<string, number>;
@@ -73,10 +76,15 @@ export function makePuzzle(world: World, start: string, end: string, level: Leve
   const dist = dStart.get(end);
   if (dist == null) throw new Error(`Border Hop: ${start} and ${end} are not connected`);
   const optimal = Math.max(0, dist - 1);
-  return { start, end, level, dist, optimal, maxGuesses: optimal + LEVEL_RULES[level].extra, dStart, dEnd };
+  if (start === end) throw new Error('Border Hop: start and end are the same country');
+  const maxGuesses = level === 'free' ? Infinity : optimal + LEVEL_RULES[level].extra;
+  return { start, end, level, dist, optimal, maxGuesses, dStart, dEnd };
 }
 
-export function newPuzzle(world: World, level: Level, rnd: () => number = Math.random): Puzzle {
+/** Partida del modo libre (sin límite de intentos). */
+export const isFree = (p: Puzzle) => p.level === 'free';
+
+export function newPuzzle(world: World, level: FixedLevel, rnd: () => number = Math.random): Puzzle {
   const { min, max } = LEVEL_RULES[level];
   const codes = [...world.countries.keys()];
   for (let tries = 0; tries < 400; tries++) {
@@ -130,7 +138,7 @@ export function result(p: Puzzle, guesses: number, hints: number, won: boolean) 
   if (!won) return { score: 0, xp: 3 };
   const over = Math.max(0, guesses - p.optimal);
   const score = Math.max(40, 100 - over * 10 - hints * 10);
-  const bonus = p.level === 'hard' ? 10 : p.level === 'normal' ? 5 : 0;
+  const bonus = p.level === 'hard' || (p.level === 'free' && p.optimal >= 5) ? 10 : p.level === 'normal' || p.level === 'free' ? 5 : 0;
   const xp = Math.max(5, 10 + bonus + (over === 0 && hints === 0 ? 10 : 0) - hints * 2);
   return { score, xp };
 }
