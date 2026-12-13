@@ -30,6 +30,34 @@ imagen; la música anterior de cada tema sigue disponible.
 
 
 ======================================================================
+DICIEMBRE 2026 — TAXI RUSH: CALLES ANCHAS, COLINAS Y CIUDAD CON MÁS VIDA
+======================================================================
+
+Sin pasos en Supabase. Las preguntas de semáforo son las mismas (no se borró
+ninguna); solo salen menos seguido.
+
+  • Calles más anchas: 8 m en vez de 6, con carriles de tráfico más amplios.
+  • Colinas y calles empinadas estilo San Francisco: cuatro colinas (Old Town,
+    Downtown Heights, Parkside y Twin Hills) de hasta 11 m. Edificios, aceras,
+    árboles, postes, semáforos y mobiliario siguen la pendiente. El taxi
+    pierde velocidad en las subidas y salta en las crestas cuando va rápido.
+  • Terreno variado por zona: ladrillo en Old Town, adoquín en el mercado,
+    losas de concreto en el puerto y el aeropuerto, y concreto en las calles
+    más empinadas.
+  • Menos preguntas de semáforo: 20 semáforos con pregunta en vez de 60, y
+    después de cada pregunta 24 segundos de semáforos en verde.
+  • Flecha indicadora precisa: calcula la ruta más corta por las calles que
+    existen y marca el giro unos metros antes de cada cruce. Probada en 1169
+    viajes simulados sin un fallo. El GPS usa la misma ruta.
+  • Más vida en las calles: hasta 110 peatones (según el equipo) que caminan
+    por las aceras, más gente en el centro y los mercados, y que saltan para
+    esquivar el taxi. Más carros en el tráfico (156 en vez de 132).
+  • Edificios más vivos: ventanas salientes estilo San Francisco, balcones,
+    toldos de colores sobre las tiendas, cornisas y franjas entre pisos.
+  • Cámara, humo, chispas, marcas de llanta, faros y marcadores siguen la
+    altura de la calle.
+
+======================================================================
 DICIEMBRE 2026 — CELULAR COMO APP NATIVA (FORMATO VERTICAL)
 ======================================================================
 

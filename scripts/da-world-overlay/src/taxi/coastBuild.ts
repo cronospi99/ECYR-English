@@ -12,6 +12,7 @@ import {
   type CoastPt,
 } from './coast';
 import { COAST_SHOPS, type CoastPlace } from './places';
+import { ROAD_W, VX, hillAt } from './grid';
 import type { Lot } from './buildings';
 
 export interface CoastCtx {
@@ -53,7 +54,7 @@ export const COAST_PLACES: CoastPlaceDef[] = [
   { id: 'old-point-lighthouse', name: 'Old Point Lighthouse', type: 'a lighthouse', emoji: '🗼', at: at(SPOT.lighthouse.u, 27), sign: signAt(SPOT.lighthouse.u + 3.2, 31.5, 2.2, 3.4, 0) },
   { id: 'beach-plaza', name: 'Beach Plaza', type: 'a square', emoji: '⛲', at: at(-138, 26), sign: signAt(-131, 23.2, 2.4, 3.4, 190) },
   { id: 'clock-tower-square', name: 'Old Clock Tower', type: 'a clock tower', emoji: '🕰️', at: at(-35, 26), sign: signAt(-28, 23.2, 2.4, 3.6, 40) },
-  { id: 'palm-fountain-plaza', name: 'Palm Fountain Plaza', type: 'a square', emoji: '🌴', at: { x: 199.5, z: -84 }, sign: { x: 201.8, y: 2.4, z: -82.6, rotY: 0, w: 3.6, hue: 140 } },
+  { id: 'palm-fountain-plaza', name: 'Palm Fountain Plaza', type: 'a square', emoji: '🌴', at: { x: 199.5, z: -84 }, sign: { x: 201.8, y: 2.4, z: -83.4, rotY: 0, w: 3.6, hue: 140 } },
   { id: 'lifeguard-station', name: 'Lifeguard Station', type: 'a lifeguard station', emoji: '🛟', at: at(-110, 27.5), sign: signAt(-110, 31.2, 2.9, 2.8, 0) },
   { id: 'sandy-amphitheatre', name: 'Sandy Amphitheatre', type: 'an open-air theatre', emoji: '🎭', at: at(-222, 25), sign: signAt(-226, 23.2, 2.4, 3.6, 30) },
 ];
@@ -532,9 +533,9 @@ function placePlants(c: CoastCtx): void {
   }
   // avenues: every other one, both pavements, for the first blocks inland
   for (let k = -5; k <= 7; k += 2) {
-    const vx = 15 + 21 * k;
-    for (const x of [vx - 1.3, vx + 6 + 1.3]) {
-      for (let z = -92; z < -12; z += 12) if (!c.onGridRoad(x, z) && !c.onGridRoad(x, z - 1.5) && !c.onGridRoad(x, z + 1.5)) palm(x, CURB, z);
+    const vx = VX(k);
+    for (const x of [vx - 1.1, vx + ROAD_W + 1.1]) {
+      for (let z = -92; z < -12; z += 12) if (!c.onGridRoad(x, z) && !c.onGridRoad(x, z - 1.5) && !c.onGridRoad(x, z + 1.5)) palm(x, CURB + hillAt(x, z), z);
     }
   }
   // coconut palms leaning over the beach

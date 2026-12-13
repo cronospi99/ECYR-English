@@ -299,8 +299,10 @@ export interface DriveInput {
 
 export interface Solid {
   drivable(x: number, z: number): boolean;
-  /** Height of the road surface (ramps); 0 on the flat. */
+  /** Height of the road surface (hills and ramps); 0 on the flat. */
   groundAt?(x: number, z: number): number;
+  /** Height of a jump ramp alone (the cab launches off its lip); 0 off the ramps. */
+  rampAt?(x: number, z: number): number;
 }
 
 /** What happened this frame (sounds, effects, combos read these). */
@@ -332,8 +334,10 @@ const STEP = 0.45; // longest move per collision sub-step (no tunnelling through
 export class CarBody {
   x = 0;
   z = 0;
-  /** Height above the street (jumps). */
+  /** Height of the cab (the street under it is `ground`; above it while it jumps). */
   y = 0;
+  /** Height of the street under the cab (hills, ramps). */
+  ground = 0;
   vy = 0;
   yaw = 0;
   /** Velocity in world space. */
@@ -357,8 +361,14 @@ export class CarBody {
   private stuckT = 0;
   private airT = 0;
   private lastGround = 0;
+  private lastRamp = 0;
+  /** How fast the street under the cab rose last frame (m/s): coming over a crest it drops away. */
+  private lastRate = 0;
   private rise = 0;
   private peak = 0;
+
+  /** Height above the street under the cab. */
+  get air(): number { return this.y - this.ground; }
 
   get speed(): number {
     return this.vx * Math.sin(this.yaw) + this.vz * Math.cos(this.yaw);
@@ -370,7 +380,10 @@ export class CarBody {
     this.vx = 0; this.vz = 0; this.steer = 0; this.boostFuel = 1; this.bump = 9;
     this.drifting = false; this.airborne = false; this.dashT = 0; this.kickT = 0;
     this.t = 0; this.brakeUpAt = -9; this.wasBrake = false; this.wasThrottle = false; this.stuckT = 0; this.airT = 0; this.lastGround = 0; this.rise = 0; this.peak = 0;
+    this.lastRamp = 0; this.lastRate = 0; this.ground = 0; this.settled = false;
   }
+  /** False until the first frame has read the street under the cab (after a reset). */
+  private settled = false;
 
   update(dt: number, inp: DriveInput, world: Solid): { hit: boolean } {
     const ev = this.events;
@@ -414,6 +427,13 @@ export class CarBody {
       }
       if (inp.brake > 0) fwd -= (fwd > 0.5 ? BRAKE : REVERSE) * inp.brake * dt;
       if (!inp.throttle && !inp.brake) fwd *= Math.pow(0.6, dt);
+      // hills: climbing costs speed, going down gives it (softened: an arcade cab, and a parked
+      // cab does not roll away)
+      if (world.groundAt && (Math.abs(fwd) > 1.5 || inp.throttle > 0)) {
+        const hx = Math.sin(this.yaw) * 1.2, hz = Math.cos(this.yaw) * 1.2;
+        const grade = (world.groundAt(this.x + hx, this.z + hz) - world.groundAt(this.x - hx, this.z - hz)) / 2.4;
+        if (grade !== 0) fwd -= 9.8 * 0.55 * grade * dt;
+      }
       // past the top speed (a dash, the end of a boost, a ramp run-off): bleed it off, never a wall
       const cap = top + (this.dashT > 0 ? DASH_SPEED : 0);
       if (fwd > cap) fwd = Math.max(cap, fwd - 26 * dt);
@@ -475,31 +495,49 @@ export class CarBody {
       break;
     }
 
-    // ramps and jumps
+    // ramps, hills and jumps
     const ground = world.groundAt ? world.groundAt(this.x, this.z) : 0;
+    const ramp = world.rampAt ? world.rampAt(this.x, this.z) : ground;
+    // how fast the street rises under the cab right now: the slope a moment ahead, times the speed
+    const LOOK = 0.05;
+    const rate = world.groundAt ? (world.groundAt(this.x + this.vx * LOOK, this.z + this.vz * LOOK) - ground) / LOOK : 0;
+    const jumped = Math.hypot(this.x - ox, this.z - oz) > Math.max(3, Math.hypot(this.vx, this.vz) * dt * 2); // put somewhere (unstuck)
+    if (!this.settled || jumped) { this.lastGround = ground; this.lastRamp = ramp; this.lastRate = rate; this.settled = true; }
+    this.ground = ground;
     if (this.airborne) {
       this.vy -= GRAVITY * dt;
       this.y += this.vy * dt;
       this.airT += dt;
       if (this.y <= ground) {
-        ev.land = Math.min(1.5, Math.max(0.2, -this.vy / 9));
+        ev.land = Math.min(1.5, Math.max(0.2, (rate - this.vy) / 9));
+        if (ev.land < 0.35 && this.airT < 0.3) ev.land = 0; // a little hop over a crest: no thump
         ev.air = this.airT;
         this.y = ground; this.vy = 0; this.airborne = false; this.airT = 0;
       }
     } else {
       // leaving a ramp's lip at speed (the surface drops away faster than it would fall)
-      const rise = (ground - this.lastGround) / dt;
+      const rise = (ramp - this.lastRamp) / dt;
       if (rise > 0) this.rise = rise;
-      if (ground < this.lastGround - 0.002 && this.lastGround > 0.35 && this.lastGround >= this.peak - 0.02 && Math.abs(this.speed) > 7) {
+      const crest = this.lastRate - rate;
+      if (ramp < this.lastRamp - 0.002 && this.lastRamp > 0.35 && this.lastRamp >= this.peak - 0.02 && Math.abs(this.speed) > 7) {
         // off the lip with the ramp's own climb rate, plus an arcade kick
         this.airborne = true; this.airT = 0;
         this.vy = Math.min(11, Math.max(3.5, Math.max(this.rise, Math.abs(this.speed) * 0.26) * 1.2));
         this.y = this.lastGround;
         ev.launch = true;
+      } else if (crest > 2.6 && Math.abs(this.speed) > 9 && ramp === 0) {
+        // over the top of a steep San Francisco street: the road drops away faster than the
+        // cab can fall, so it flies, carrying the climb it had (a little more, arcade style)
+        this.airborne = true; this.airT = 0;
+        this.vy = Math.min(9, Math.max(0, this.lastRate) * 0.9 + 0.8);
+        this.y = Math.max(ground, this.lastGround);
+        ev.launch = crest > 4.5;
       } else this.y = ground;
-      if (ground <= 0.01) { this.rise = 0; this.peak = 0; } else this.peak = Math.max(this.peak, ground);
+      if (ramp <= 0.01) { this.rise = 0; this.peak = 0; } else this.peak = Math.max(this.peak, ramp);
     }
     this.lastGround = ground;
+    this.lastRamp = ramp;
+    this.lastRate = rate;
 
     // wedged (pressing on but going nowhere): ease out to the nearest open spot
     const moved = Math.hypot(this.x - ox, this.z - oz);
@@ -546,7 +584,7 @@ export class CarBody {
 
   /** Bounce off another car (a circle). Never into a wall: a push that would is cancelled. */
   push(ox: number, oz: number, r: number): boolean {
-    if (this.y > 1.4) return false; // flying over it
+    if (this.y - this.ground > 1.4) return false; // flying over it
     const dx = this.x - ox, dz = this.z - oz, d = Math.hypot(dx, dz);
     if (!(d <= r) || d < 0.001) return false;
     const nx = dx / d, nz = dz / d;

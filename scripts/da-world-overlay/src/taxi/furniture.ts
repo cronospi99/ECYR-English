@@ -65,20 +65,25 @@ export function furnishBlock(m: Mesher, b: FurnitureBlock, stops: { x: number; z
   const sides: Side[] = [{ z: b.bz0, s: -1 }, { z: b.bz1, s: 1 }];
   const clear = (x: number, z: number, r: number) => stops.every((p) => Math.hypot(p.x - x, p.z - z) > r);
   const shelterHere = d >= 0.5 && (b.k * 7 + b.j * 3 + 100) % 5 === 0;
+  // every prop stands level on the land under it (hills): lifted whole, feet on the ground
+  const put = (x: number, z: number, draw: () => void): void => { m.pin(x, z, GROUND + 0.01); draw(); m.unpin(); };
   for (const sd of sides) {
     const at = (t: number) => sd.z - sd.s * t;
     // corner bollards, on the corner nearest each crossing
-    if (rand() < d) { bollards(m, b.bx0 + 0.5, at(0.5), 1); bollards(m, b.bx1 - 0.5, at(0.5), -1); }
-    if (shelterHere && sd.s === -1 && clear(b.bx0 + 7.5, at(1.2), 2.6)) shelter(m, b.bx0 + 7.5, at(1.4), sd.s);
+    if (rand() < d) {
+      put(b.bx0 + 1, at(0.5), () => bollards(m, b.bx0 + 0.5, at(0.5), 1));
+      put(b.bx1 - 1, at(0.5), () => bollards(m, b.bx1 - 0.5, at(0.5), -1));
+    }
+    if (shelterHere && sd.s === -1 && clear(b.bx0 + 6.5, at(1.2), 2.6)) put(b.bx0 + 6.5, at(1.3), () => shelter(m, b.bx0 + 6.5, at(1.3), sd.s));
     for (let x = b.bx0 + 2.6; x < b.bx1 - 1.6; x += 3.1) {
       const r = rand();
       if (r > d * 0.55) continue;
       const kind = rand();
       const lampNear = Math.abs(((x - b.bx0 - 2 + 3.5) % 7) - 3.5) < 0.9; // lamps stand at bx0+2+7n on the kerb
-      if (kind < 0.3 && clear(x, at(2.3), 1.7)) bench(m, x, at(2.3), sd.s);
-      else if (kind < 0.6 && !lampNear && clear(x, at(0.9), 1.1)) bin(m, x, at(0.9));
-      else if (kind < 0.8 && !lampNear && clear(x, at(0.7), 1.1)) hydrant(m, x, at(0.7));
-      else if (kind < 0.88 && d >= 0.6 && clear(x, at(1.7), 2.4)) kiosk(m, x, at(1.7), sd.s, Math.floor(rand() * 4));
+      if (kind < 0.3 && clear(x, at(1.75), 1.7)) put(x, at(1.75), () => bench(m, x, at(1.75), sd.s));
+      else if (kind < 0.6 && !lampNear && clear(x, at(0.9), 1.1)) put(x, at(0.9), () => bin(m, x, at(0.9)));
+      else if (kind < 0.8 && !lampNear && clear(x, at(0.7), 1.1)) put(x, at(0.7), () => hydrant(m, x, at(0.7)));
+      else if (kind < 0.88 && d >= 0.6 && clear(x, at(1.3), 2.4)) put(x, at(1.3), () => kiosk(m, x, at(1.3), sd.s, Math.floor(rand() * 4)));
     }
   }
 }

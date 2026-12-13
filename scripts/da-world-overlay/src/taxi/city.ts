@@ -67,7 +67,18 @@ export function rgb(hex: string): RGB {
 const scale = (c: RGB, s: number): RGB => [Math.min(1, c[0] * s), Math.min(1, c[1] * s), Math.min(1, c[2] * s)];
 export { scale as shade };
 
+/**
+ * The land under the city (see grid.ts). Every vertex a Mesher writes is lifted onto it:
+ * ground pieces follow it vertex by vertex, props and buildings are lifted whole (`pin`).
+ */
+let landFn: ((x: number, z: number) => number) | null = null;
+export function setLand(f: ((x: number, z: number) => number) | null): void { landFn = f; }
+
 export class Mesher {
+  /** Rigid lift for what is drawn next (null: follow the land vertex by vertex). */
+  private pinY: number | null = null;
+  /** Pinned pieces keep vertices at or below this height on the land under them (walls reach down the slope). */
+  private floorY = -Infinity;
   private p: number[] = [];
   private n: number[] = [];
   private u: number[] = [];
@@ -89,8 +100,25 @@ export class Mesher {
     if (this.layered) this.l.push(this.layer);
   }
 
+  /**
+   * Lift what is drawn next by the land's height at (x, z), all of it the same (a lamp, a
+   * bench, a tree keeps its shape on a slope). With `floor`, vertices at or below that
+   * height follow the land under them instead, so a building's walls reach down the hill.
+   */
+  pin(x: number, z: number, floor = -Infinity): void { this.pinAt(landFn ? landFn(x, z) : 0, floor); }
+  pinAt(h: number, floor = -Infinity): void { this.pinY = h; this.floorY = floor; }
+  unpin(): void { this.pinY = null; this.floorY = -Infinity; }
+
+  private lift(v: V3): V3 {
+    if (!landFn) return v;
+    if (this.pinY !== null && v[1] > this.floorY) return this.pinY === 0 ? v : [v[0], v[1] + this.pinY, v[2]];
+    const h = landFn(v[0], v[2]);
+    return h === 0 ? v : [v[0], v[1] + h, v[2]];
+  }
+
   /** A triangle, counter-clockwise seen from outside. uvs are per vertex. */
   tri(a: V3, b: V3, c: V3, ua: [number, number], ub: [number, number], uc: [number, number], col: RGB): void {
+    a = this.lift(a); b = this.lift(b); c = this.lift(c);
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
     const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -111,6 +139,19 @@ export class Mesher {
   /** Horizontal face looking up. */
   top(x0: number, x1: number, z0: number, z1: number, y: number, uv: UV, col: RGB): void {
     this.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], uv, col);
+  }
+
+  /** A top in tiles of about `step` metres, so it bends with the land (uv spread over the whole face). */
+  topGrid(x0: number, x1: number, z0: number, z1: number, y: number, uv: UV, col: RGB, step = 3): void {
+    const nx = Math.max(1, Math.round((x1 - x0) / step)), nz = Math.max(1, Math.round((z1 - z0) / step));
+    const [u0, v0, u1, v1] = uv;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const ax = x0 + ((x1 - x0) * i) / nx, bx = x0 + ((x1 - x0) * (i + 1)) / nx;
+      const az = z0 + ((z1 - z0) * j) / nz, bz = z0 + ((z1 - z0) * (j + 1)) / nz;
+      const su0 = u0 + ((u1 - u0) * i) / nx, su1 = u0 + ((u1 - u0) * (i + 1)) / nx;
+      const sv0 = v0 + ((v1 - v0) * (nz - j - 1)) / nz, sv1 = v0 + ((v1 - v0) * (nz - j)) / nz;
+      this.quad([ax, y, bz], [bx, y, bz], [bx, y, az], [ax, y, az], [su0, sv0, su1, sv1], col);
+    }
   }
 
   /**
@@ -201,8 +242,11 @@ export class Mesher {
     const uv = cellUV(cell);
     const mu = (uv[0] + uv[2]) / 2, mv = (uv[1] + uv[3]) / 2;
     const pos = ng.getAttribute('position'), nor = ng.getAttribute('normal');
+    const pv: V3 = [0, 0, 0];
     for (let i = 0; i < pos.count; i++) {
-      this.p.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+      pv[0] = pos.getX(i); pv[1] = pos.getY(i); pv[2] = pos.getZ(i);
+      const q = this.lift(pv);
+      this.p.push(q[0], q[1], q[2]);
       this.n.push(nor.getX(i), nor.getY(i), nor.getZ(i));
       this.u.push(mu, mv);
       this.c.push(col[0], col[1], col[2]);
@@ -275,6 +319,7 @@ const AUTUMN = ['#c98b3a', '#b9663a'].map(rgb);
 export function tree(m: Mesher, x: number, z: number, s: number, rand: () => number): void {
   const r = rand();
   const leaf = r < 0.07 ? AUTUMN[Math.floor(rand() * AUTUMN.length)] : LEAVES[Math.floor(rand() * LEAVES.length)];
+  m.pin(x, z, 0.2);
   m.cyl(x, z, 0.16, 0.16 + 1.3 * s, 0.13 * s, 5, TRUNK, 'solid', false);
   if (r < 0.5) {
     m.cone(x, z, 0.16 + 0.9 * s, 1.9 * s, 0.95 * s, 7, leaf);
@@ -282,14 +327,17 @@ export function tree(m: Mesher, x: number, z: number, s: number, rand: () => num
   } else {
     m.blob(x, 0.16 + 2.1 * s, z, 1.05 * s, 1.0 * s, 7, leaf);
   }
+  m.unpin();
 }
 
 /** A street lamp at (x, z) whose arm reaches `dir` (-1 = north, +1 = south) over the road. */
 export function lamp(m: Mesher, x: number, z: number, dir: 1 | -1): void {
   const y0 = 0.16;
+  m.pin(x, z, y0 + 0.01);
   m.box(x - 0.07, x + 0.07, y0, y0 + 4.6, z - 0.07, z + 0.07, POLE);
   const zA = dir > 0 ? z : z - 0.95, zB = dir > 0 ? z + 0.95 : z;
   m.box(x - 0.045, x + 0.045, y0 + 4.5, y0 + 4.6, zA, zB, POLE);
   const hz = z + dir * 0.85;
   m.box(x - 0.16, x + 0.16, y0 + 4.38, y0 + 4.48, hz - 0.2, hz + 0.2, rgb('#fff0c8'), 'lamp');
+  m.unpin();
 }
