@@ -13,7 +13,7 @@ const outPath = (f: string) => path.join(OUT, f);
  * Recorre páginas y juegos, guarda capturas y un informe de problemas de diseño.
  */
 test.use({ viewport: { width: 390, height: 844 } });
-test.describe.configure({ retries: 0, mode: 'serial' });
+test.describe.configure({ retries: 0 });
 
 const ROUTES = [
   '/', '/learn', '/learn/a1', '/learn/a1/1', '/learn/c1/3', '/learn/a1/bank', '/learn/grammar', '/learn/grammar/time-machine',
@@ -88,25 +88,40 @@ async function inspect(target: Page | Frame) {
 }
 
 async function shoot(page: Page, file: string, report: Record<string, unknown>, key: string) {
-  await page.screenshot({ path: outPath(`${file}-${key}.jpg`), type: 'jpeg', quality: 70 });
+  await page.screenshot({ path: outPath(`${file}-${key}.jpg`), type: 'jpeg', quality: 70, timeout: 20_000 }).catch((e) => (report[`${key}-shotErr`] = String(e)));
   const h = await page.evaluate(() => document.documentElement.scrollHeight).catch(() => 0);
-  if (h > 900) await page.screenshot({ path: outPath(`${file}-${key}-full.jpg`), type: 'jpeg', quality: 55, fullPage: true, clip: { x: 0, y: 0, width: 390, height: Math.min(h, 3400) } }).catch(() => {});
-  report[key] = await inspect(page).catch((e) => String(e));
+  if (h > 900) await page.screenshot({ path: outPath(`${file}-${key}-full.jpg`), type: 'jpeg', quality: 55, fullPage: true, timeout: 20_000, clip: { x: 0, y: 0, width: 390, height: Math.min(h, 3400) } }).catch(() => {});
+  report[key] = await cap(inspect(page), 15_000).catch((e) => String(e));
   const frames = page.frames().filter((f) => f !== page.mainFrame() && f.url().startsWith('http://localhost'));
-  for (const [i, f] of frames.entries()) report[`${key}-frame${i}`] = { url: f.url(), ...(await inspect(f).catch((e) => ({ err: String(e) }))) };
+  for (const [i, f] of frames.entries()) report[`${key}-frame${i}`] = { url: f.url(), ...(await cap(inspect(f), 15_000).catch((e) => ({ err: String(e) }))) };
 }
 
 const slugify = (p: string) => p.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
 
+const cap = <T,>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, r) => setTimeout(() => r(new Error(`más de ${ms} ms`)), ms))]);
+
 async function audit(page: Page, path: string, isGame: boolean) {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   test.skip(test.info().project.name !== 'phone');
+  page.setDefaultTimeout(15_000);
+  const t0 = Date.now();
+  try {
+    await cap(auditInner(page, path, isGame, t0), 110_000);
+  } catch (e) {
+    fs.writeFileSync(outPath(`${slugify(path)}.err.txt`), `${String(e)}\nms=${Date.now() - t0}`);
+  }
+}
+
+async function auditInner(page: Page, path: string, isGame: boolean, t0: number) {
   await guard(page);
-  await page.goto(path);
+  await page.goto(path, { timeout: 30_000 });
+  const domMs = Date.now() - t0;
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
   await page.waitForTimeout(isGame ? 3500 : 800);
   const file = slugify(path);
-  const report: Record<string, unknown> = { path };
+  const report: Record<string, unknown> = { path, domMs, idleMs: Date.now() - t0 };
+  const fps = await page.evaluate(() => new Promise<number>((res) => { let n = 0; const s = performance.now(); const f = () => { n++; if (performance.now() - s < 1000) requestAnimationFrame(f); else res(n); }; requestAnimationFrame(f); })).catch(() => -1);
+  report.fps = fps;
   await shoot(page, file, report, 'a');
   if (isGame) {
     // Entra al juego: primer botón de empezar dentro del iframe.
@@ -125,10 +140,10 @@ async function audit(page: Page, path: string, isGame: boolean) {
 for (const path of ROUTES) test(`auditoría ${path}`, ({ page }) => audit(page, path, false));
 
 test('auditoría de todos los juegos', async ({ page, browser }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(1_200_000);
   test.skip(test.info().project.name !== 'phone');
   await guard(page);
-  await page.goto('/games');
+  await page.goto('/games', { timeout: 30_000 });
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
   const links = await page.$$eval('a[href]', (as) => Array.from(new Set(as.map((a) => a.getAttribute('href') || '').filter((h) => h.startsWith('/play/')))));
   const books = ['/learn/a1', '/learn/a2', '/learn/b1'];
@@ -141,7 +156,9 @@ test('auditoría de todos los juegos', async ({ page, browser }) => {
   for (const href of Array.from(new Set(links))) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2, serviceWorkers: 'block', baseURL: 'http://localhost:4173' });
     const p = await ctx.newPage();
+    p.setDefaultTimeout(15_000);
     try {
+      await cap((async () => {
       await guard(p);
       await p.goto(href);
       await p.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
@@ -159,6 +176,7 @@ test('auditoría de todos los juegos', async ({ page, browser }) => {
         }
       }
       fs.writeFileSync(outPath(`${file}.json`), JSON.stringify(report, null, 1));
+      })(), 60_000);
     } catch (e) {
       fs.writeFileSync(outPath(`${slugify(href)}.err.txt`), String(e));
     } finally {
@@ -167,14 +185,3 @@ test('auditoría de todos los juegos', async ({ page, browser }) => {
   }
 });
 
-// Sube capturas e informes a una rama aparte (claude/** no se despliega).
-test('zz subir resultados', () => {
-  test.skip(test.info().project.name !== 'phone' || !process.env.CI);
-  const header = execSync('git config --get-all http.https://github.com/.extraheader || true').toString().trim();
-  const remote = execSync('git remote get-url origin').toString().trim();
-  const run = (c: string) => execSync(c, { cwd: OUT, stdio: 'inherit' });
-  run('git init -q -b main');
-  run('git add -A');
-  run('git -c user.name=ci -c user.email=ci@example.com commit -q -m "capturas de auditoría"');
-  execSync(`git -c http.extraheader="${header}" push -f ${remote} HEAD:refs/heads/claude/auditoria-capturas`, { cwd: OUT, stdio: 'inherit' });
-});
