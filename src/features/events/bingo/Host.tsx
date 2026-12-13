@@ -11,7 +11,7 @@ import { BingoCard, Portrait, ThemeIcon } from './Card';
 import { Themed, themeOfSlug } from './Client';
 import { Confetti, useLive, useTick, useTyped } from '../ui';
 import { ClassicLive } from './Classic';
-import { MusicButton, useBingoMusic, useDuck } from './music';
+import { MusicButton, TrackButton, useBingoMusic, useDuck } from './music';
 import { Drum } from '../art/hose';
 import { sfx, sfxEnabled, setSfx, unlockAudio } from '../audio';
 import './bingo.css';
@@ -60,6 +60,7 @@ function HostScreen({ host, pack, layout }: { host: BingoHost; pack: BPack; layo
         <div className="bh-row">
           {ph !== 'lobby' && <span className="bh-badge" style={{ fontSize: 18 }}>Room {host.code}</span>}
           <MusicButton playing={music.playing} toggle={music.toggle} label="Music" />
+          <TrackButton name={music.trackName} cycle={music.cycle} label="Track" />
           <button type="button" className="bg-btn alt" aria-pressed={snd} onClick={() => { setSfx(!snd); setSnd(!snd); }}>{snd ? 'Sound on' : 'Sound off'}</button>
           {ph === 'live' && <button type="button" className="bg-btn danger" onClick={() => { if (confirm('End the game now?')) host.end(); }}>End game</button>}
           <Link to={`/bingo/${pack.slug}/${layout === 'classic' ? 'host' : 'classic'}`} className="bg-btn alt" data-testid="switch-layout">{layout === 'classic' ? <><AppIcon name="phone" /> Phones layout</> : <><AppIcon name="monitor" /> Classic big screen</>}</Link>
@@ -133,7 +134,7 @@ export function Players({ host, total }: { host: BingoHost; total: number }) {
 function PlayerRow({ p, total, host }: { p: PubPlayer; total: number; host: BingoHost }) {
   const close = total - p.n <= 2 && p.n < total && p.n > 0;
   return (
-    <motion.li layout transition={{ duration: 0.3, ease: 'easeInOut' }} className={`bh-pl ${p.place ? 'won' : ''} ${close ? 'close' : ''} ${p.online ? '' : 'off'}`}>
+    <motion.li layout initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, ease: 'easeInOut' }} className={`bh-pl ${p.place ? 'won' : ''} ${close ? 'close' : ''} ${p.online ? '' : 'off'}`}>
       <span className="bh-av" style={{ background: `hsl(${hueOf(p.name)} 55% 38%)` }} aria-hidden>{p.name.slice(0, 1).toUpperCase()}</span>
       <div style={{ minWidth: 0 }}>
         <div className="bh-pn"><span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.name}</span>
@@ -179,7 +180,7 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
     <>
       <section className="bh-panel bh-stage" aria-label="Caller">
         <Drum size={Math.min(320, Math.round(window.innerWidth * 0.17))} />
-        <div className="bh-center">
+        <div className={`bh-center ${showCard ? 'shown' : ''}`}>
           {!cur && <div className="nm" style={{ fontSize: 'calc(var(--k) * 2.4)', textAlign: 'center' }}>Press <b>Call next</b> to draw the first clue</div>}
           {cur && !showCard && <div className="bh-ball" key={no} aria-label={`Clue number ${no}`}><b>{no}</b></div>}
           {cur && showCard && <CardFace key={cur.id} item={cur} pack={pack} />}
@@ -198,6 +199,7 @@ function Live({ host, pack }: { host: BingoHost; pack: BPack }) {
       <div style={{ display: 'grid', gap: 'calc(var(--k) * 2)', alignContent: 'start', minWidth: 0 }}>
         <section className="bh-panel" aria-label="Players"><h2>Players ({host.players.size})</h2><Players host={host} total={host.set.size} /></section>
         <section className="bh-panel" aria-label="History"><h2>Called {no}/{host.pack.items.length}</h2>
+          <div className="bh-meter" aria-hidden><i style={{ width: `${(no / Math.max(1, host.pack.items.length)) * 100}%` }} /></div>
           <ul className="bh-hist">{[...host.called].reverse().slice(0, 12).map((id, i) => {
             const it = host.itemOf(id); if (!it) return null;
             return <li key={id} title={it.name.en}>{pack.theme === 'british-royal' ? <Portrait item={it} /> : it.img && <img src={it.img} alt={it.name.en} />}<span>{no - i}</span></li>;

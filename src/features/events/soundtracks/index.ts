@@ -9,10 +9,11 @@ import { diwali } from './diwali';
 import { royal } from './royal';
 import { cellphone } from './cellphone';
 import { circuit } from './circuit';
+import { glitchhop } from './glitchhop';
 
-export type SoundtrackTheme = 'british-royal' | 'cellphone-case' | 'short-circuit' | 'diwali';
-export const SOUNDTRACK_THEMES: readonly SoundtrackTheme[] = ['british-royal', 'cellphone-case', 'short-circuit', 'diwali'];
-const DEFS: Record<SoundtrackTheme, ThemeDef> = { 'british-royal': royal, 'cellphone-case': cellphone, 'short-circuit': circuit, diwali };
+export type SoundtrackTheme = 'british-royal' | 'cellphone-case' | 'short-circuit' | 'diwali' | 'glitch-hop';
+export const SOUNDTRACK_THEMES: readonly SoundtrackTheme[] = ['british-royal', 'cellphone-case', 'short-circuit', 'diwali', 'glitch-hop'];
+const DEFS: Record<SoundtrackTheme, ThemeDef> = { 'british-royal': royal, 'cellphone-case': cellphone, 'short-circuit': circuit, diwali, 'glitch-hop': glitchhop };
 export const isSoundtrackTheme = (x: unknown): x is SoundtrackTheme => typeof x === 'string' && x in DEFS;
 
 const KEY = 'soundtrack:muted';

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { BItem, BPack } from '@/lib/eventBingo/types';
-import { colsOf } from '@/lib/eventBingo/types';
+import { colsOf, rowsOf } from '@/lib/eventBingo/types';
 
 export const royalPhoto = (id: string) => `/modules/events/royal/${id}.webp`;
 
@@ -89,7 +89,7 @@ export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
 export function BingoCard({ pack, ids, marks, rej, onTap, disabled, className }: { pack: BPack; ids: string[]; marks: readonly string[]; rej?: string | null; onTap?: (id: string) => void; disabled?: boolean; className?: string }) {
   const cols = colsOf(ids.length);
   return (
-    <div className={`bc-grid ${className ?? ''}`} data-cols={cols} style={{ '--cols': cols } as CSSProperties} role="group" aria-label="Your bingo card">
+    <div className={`bc-grid ${className ?? ''}`} data-cols={cols} style={{ '--cols': cols, '--rows': rowsOf(ids.length) } as CSSProperties} role="group" aria-label="Your bingo card">
       {ids.map((id) => { const it = pack.items.find((i) => i.id === id); return it ? <Cell key={id} item={it} theme={pack.theme} marked={marks.includes(id)} rej={rej === id} onTap={onTap} disabled={disabled} /> : null; })}
     </div>
   );

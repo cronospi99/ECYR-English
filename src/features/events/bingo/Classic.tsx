@@ -12,7 +12,7 @@ import type { BingoHost } from './live';
 import { Portrait, ThemeIcon } from './Card';
 import { Winner, joinLink, Players } from './Host';
 import { useLive, useTick } from '../ui';
-import { MusicButton, useDuck } from './music';
+import { MusicButton, TrackButton, useDuck } from './music';
 import { sfx, sfxEnabled, setSfx, sfxLand, sfxReveal, sfxTick, sfxWhoosh, unlockAudio } from '../audio';
 import './classic.css';
 import { AppIcon } from '@/components/icons';
@@ -57,7 +57,7 @@ function spinPos(s: Spin, t: number): [number, number] {
 }
 interface Part { x: number; y: number; vx: number; vy: number; life: number; dec: number; c: string; r: number }
 
-export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPack; music: { playing: boolean; toggle: () => void } }) {
+export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPack; music: { playing: boolean; toggle: () => void; trackName: string; cycle: () => void } }) {
   useLive(host); useTick(500);
   const fr = pack.langs.includes('fr');
   const L = (en: string, f: string) => (fr ? `${en} · ${f}` : en);
@@ -215,8 +215,8 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rv]);
 
-  const act = useRef({ music: music.toggle, ov, rv, winner: false, closeReveal, startSpin, left, setOv, dismiss: () => {}, reveal: () => {} });
-  act.current = { music: music.toggle, ov, rv, winner: !!host.winner, closeReveal, startSpin, left, setOv, dismiss: () => host.dismissWinner(), reveal: () => host.reveal() };
+  const act = useRef({ music: music.toggle, track: music.cycle, ov, rv, winner: false, closeReveal, startSpin, left, setOv, dismiss: () => {}, reveal: () => {} });
+  act.current = { music: music.toggle, track: music.cycle, ov, rv, winner: !!host.winner, closeReveal, startSpin, left, setOv, dismiss: () => host.dismissWinner(), reveal: () => host.reveal() };
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -224,6 +224,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
       const a = act.current, k = e.key.toLowerCase();
       if (a.winner) { if (k === ' ' || k === 'enter' || k === 'a') { e.preventDefault(); a.dismiss(); } return; }
       if (k === 'm') { act.current.music(); return; }
+      if (k === 't') { act.current.track(); return; }
       if (k === 'escape' || (k === 'b' && (a.rv || a.ov))) { if (a.rv) a.closeReveal(); else a.setOv(null); return; }
       if (a.rv && (k === ' ' || k === 'enter' || k === 'a')) { e.preventDefault(); if (G.fresh && a.left > 0) { a.closeReveal(); setTimeout(a.startSpin, 250); } else a.closeReveal(); return; }
       if (a.rv || a.ov) return;
@@ -254,6 +255,7 @@ export function ClassicLive({ host, pack, music }: { host: BingoHost; pack: BPac
         </div>
         <div className="cl-top">
           <MusicButton playing={music.playing} toggle={music.toggle} hotkey="M" label={L('Music', 'Musique')} />
+          <TrackButton name={music.trackName} cycle={music.cycle} hotkey="T" label={L('Track', 'Piste')} />
           <button type="button" className="ico" aria-pressed={snd} aria-label="Sound effects" onClick={() => { setSfx(!snd); setSnd(!snd); }}><AppIcon name={snd ? 'speaker' : 'mute'} /></button>
           <Link to={`/bingo/${pack.slug}/host`} className="ico" data-testid="switch-layout"><AppIcon name="phone" /> {L('Phones layout', 'Mode téléphones')}</Link>
           <button type="button" className="ico danger" onClick={() => { if (confirm(L('End the game now?', 'Terminer la partie ?'))) host.end(); }}>{L('End', 'Fin')}</button>

@@ -109,6 +109,7 @@ export function BingoPlay() {
   };
   const n = client.card.length;
   const ended = pub?.phase === 'ended';
+  const oneLeft = pub?.phase === 'live' && n > 1 && n - client.marks.length === 1;
   return (
     <Themed theme={theme}>
       <main className="bp">
@@ -118,7 +119,7 @@ export function BingoPlay() {
           <>
             <header className="bp-head">
               <h1><ThemeIcon theme={theme} size={24} /><span>{pack.title.en}</span></h1>
-              <span className="bp-prog" aria-label={`${client.marks.length} of ${n} marked`}>{client.marks.length}/{n}</span>
+              <Ring done={client.marks.length} total={n} />
             </header>
             <div className="bp-clue" aria-live="polite">
               {pub.phase === 'lobby' && <b>Waiting for the teacher to start…</b>}
@@ -126,12 +127,15 @@ export function BingoPlay() {
               {pub.phase === 'live' && cur && <ClueLine item={cur} pack={pack} mode={pub.set.mode} no={pub.current!.no} />}
               {ended && <b>Game over{client.place ? ` — you were number ${client.place}!` : ''}</b>}
             </div>
-            <BingoCard pack={pack} ids={client.card} marks={client.marks} rej={rej} onTap={tap} disabled={pub.phase !== 'live'} />
+            <div className={`bp-ticket ${oneLeft ? 'hot' : ''} ${client.complete ? 'full' : ''}`}>
+              <Letters />
+              <BingoCard pack={pack} ids={client.card} marks={client.marks} rej={rej} onTap={tap} disabled={pub.phase !== 'live'} />
+            </div>
             <div className="bp-bar">
               {client.complete && pub.phase === 'live' && !client.place && <button type="button" className="bg-btn bp-bingo" onClick={() => { unlockAudio(); client.claim(); }}>BINGO!</button>}
               {client.place > 0 && <div className="bp-status" style={{ fontSize: 18, fontWeight: 800, color: 'var(--accent)' }}>You are number {client.place}!</div>}
               {!(client.complete && pub.phase === 'live') && !client.place && (
-                <div className={`bp-status ${bad ? 'bad' : ''}`} role="status" aria-live="polite">{msg || (client.fake ? `Wrong taps: ${client.fake}` : pub.phase === 'live' ? 'Tap the square that matches the clue.' : '')}</div>
+                <div className={`bp-status ${bad ? 'bad' : ''}`} role="status" aria-live="polite">{msg || (oneLeft ? 'One more square to go!' : client.fake ? `Wrong taps: ${client.fake}` : pub.phase === 'live' ? 'Tap the square that matches the clue.' : '')}</div>
               )}
             </div>
             {client.place > 0 && <Confetti count={60} seconds={3} colors={['#C9A54A', '#8C1D2F', '#1F4E8C', '#F6B42C', '#FFFDF7']} />}
@@ -140,6 +144,24 @@ export function BingoPlay() {
       </main>
     </Themed>
   );
+}
+
+/** Progress ring (marked / total) for the phone header. */
+function Ring({ done, total }: { done: number; total: number }) {
+  const r = 18, C = 2 * Math.PI * r, f = total ? done / total : 0;
+  return (
+    <span className={`bp-ring ${total - done === 1 ? 'hot' : ''} ${total > 0 && done === total ? 'full' : ''}`} role="img" aria-label={`${done} of ${total} marked`}>
+      <svg viewBox="0 0 44 44" width="48" height="48" aria-hidden>
+        <circle cx="22" cy="22" r={r} className="trk" />
+        <circle cx="22" cy="22" r={r} className="val" strokeDasharray={C} strokeDashoffset={C * (1 - f)} transform="rotate(-90 22 22)" />
+      </svg>
+      <b>{done}</b>
+    </span>
+  );
+}
+/** The B-I-N-G-O header of the ticket (decorative). */
+function Letters() {
+  return <div className="bp-letters" aria-hidden>{'BINGO'.split('').map((c, i) => <span key={c} style={{ '--i': i } as React.CSSProperties}>{c}</span>)}</div>;
 }
 
 function ClueLine({ item, pack, mode, no }: { item: BItem; pack: BPack; mode: 'word' | 'def'; no: number }) {
