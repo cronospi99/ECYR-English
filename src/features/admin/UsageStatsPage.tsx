@@ -202,6 +202,8 @@ function Stats() {
             <RankCard title="Menos usadas" rows={least} empty="Sin datos." hint="Candidatas a quitar o a promocionar." />
           </div>
 
+          <GamesUsage rows={rows} days={n} />
+
           <Card className="p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-title-3">Actividad diaria (usuarios activos)</h2>
@@ -328,6 +330,68 @@ function RankCard({ title, rows, empty, hint }: { title: string; rows: FeatureRo
           ))}
         </ol>
       )}
+    </Card>
+  );
+}
+
+/** Games only: which ones people play and which nobody opened in the period. */
+function GamesUsage({ rows, days }: { rows: FeatureRow[]; days: number }) {
+  const games = rows.filter((r) => r.category === 'juegos' && r.feature !== 'games');
+  const played = games.filter((r) => r.events > 0).sort((a, b) => b.users - a.users || b.minutes - a.minutes || a.label.localeCompare(b.label, 'es'));
+  const idle = games.filter((r) => r.events === 0).sort((a, b) => a.label.localeCompare(b.label, 'es'));
+  const top = played.slice(0, 8);
+  const max = Math.max(1, ...top.map((r) => r.users));
+  return (
+    <Card className="p-4 sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 className="text-title-3">Juegos</h2>
+        <span className="text-label-2 text-[13px] tabular-nums">
+          {played.length} de {games.length} se abrieron en {days} días
+        </span>
+      </div>
+      <div className="mt-4 grid gap-6 lg:grid-cols-2">
+        <section aria-label="Juegos más jugados">
+          <h3 className="text-label-2 mb-2 text-[13px] font-semibold tracking-wide uppercase">Más jugados</h3>
+          {top.length === 0 ? (
+            <p className="text-label-2 text-[14px]">Nadie ha jugado en este periodo.</p>
+          ) : (
+            <ol className="space-y-2">
+              {top.map((r) => (
+                <li key={r.feature} className="text-[14px]">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="min-w-0 truncate">{r.label}</span>
+                    <span className="text-label-2 shrink-0 tabular-nums">
+                      {fmt(r.users)} usr · {fmt(r.minutes)} min
+                    </span>
+                  </div>
+                  <div className="bg-fill mt-1 h-1.5 overflow-hidden rounded-full" aria-hidden>
+                    <div className="h-full rounded-full" style={{ width: `${(r.users / max) * 100}%`, background: 'var(--pink)' }} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+        <section aria-label="Juegos que nadie abrió">
+          <h3 className="text-label-2 mb-2 text-[13px] font-semibold tracking-wide uppercase">
+            Nadie los abrió <span className="tabular-nums">({idle.length})</span>
+          </h3>
+          {idle.length === 0 ? (
+            <p className="text-label-2 text-[14px]">Todos los juegos se usaron al menos una vez.</p>
+          ) : (
+            <>
+              <ul className="flex flex-wrap gap-1.5">
+                {idle.map((r) => (
+                  <li key={r.feature} className="bg-fill rounded-full px-2.5 py-1 text-[13px]">
+                    {r.label}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-label-2 mt-3 text-[12px]">Candidatos a promocionar en clase o a quitar del menú.</p>
+            </>
+          )}
+        </section>
+      </div>
     </Card>
   );
 }
