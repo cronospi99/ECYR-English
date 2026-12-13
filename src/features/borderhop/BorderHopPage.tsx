@@ -123,7 +123,10 @@ export default function BorderHopPage() {
   // the menu may have been scrolled down to the start button: the game always starts at the top
   const scrollBox = useRef<HTMLDivElement>(null);
   const isPlaying = Boolean(world && playing);
-  useEffect(() => { const el = scrollBox.current; if (el && isPlaying) { el.scrollTop = 0; el.scrollLeft = 0; } }, [isPlaying]);
+  useEffect(() => {
+    if (!isPlaying) return;
+    for (const el of [scrollBox.current, scrollBox.current?.parentElement]) if (el) { el.scrollTop = 0; el.scrollLeft = 0; }
+  }, [isPlaying]);
 
   return (
     <div className={cn('ev bx', intro && 'intro', leaving && 'leaving', flick && 'flick', world && playing && 'playing')} onPointerDown={unlockAudio} data-testid="bh-root">
