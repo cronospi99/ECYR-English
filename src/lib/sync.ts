@@ -77,4 +77,11 @@ export function startSync() {
   useGames.subscribe((st, prev) => {
     if (st.sessions !== prev.sessions || st.defenders !== prev.defenders) schedule();
   });
+  // Work done offline is saved on the device; send it (or finish the first download) on reconnect.
+  window.addEventListener('online', () => {
+    const id = useAuth.getState().session?.user.id;
+    if (!id) return;
+    if (pulledFor === id) schedule();
+    else void pull(id);
+  });
 }
