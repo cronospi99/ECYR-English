@@ -20,6 +20,16 @@ export interface GrammarModule {
 
 export const GRAMMAR_MODULES: GrammarModule[] = [
   {
+    slug: 'animations',
+    to: '/learn/grammar/animations',
+    title: 'Grammar in motion',
+    subtitle: 'Cada tema en una animación corta con voz',
+    description: 'Los temas de gramática de los seis libros (A1–C2) animados: la idea, la fórmula armándose bloque a bloque, la línea del tiempo, español vs inglés, el error típico corregido y un truco. Con subtítulos y modo paso a paso.',
+    cover: '',
+    levels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
+    ref: 'grammar:animations',
+  },
+  {
     slug: 'time-machine',
     to: '/learn/grammar/time-machine',
     title: 'Time Machine',

@@ -8,6 +8,33 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — GRAMMAR IN MOTION: LA GRAMÁTICA EN ANIMACIONES CON VOZ
+======================================================================
+
+Sin pasos en Supabase y gratis (usa las mismas voces de la app). No se
+cambió ni se borró ningún texto ni audio: las animaciones se arman con
+las explicaciones visuales que ya existían, y solo se agregaron las que
+faltaban.
+
+  • Aprender › Gramática › Grammar in motion (/learn/grammar/animations):
+    los 196 temas de gramática de A1 a C2 como animaciones cortas, por
+    nivel y unidad, con buscador y marca de "Vista".
+  • Cada animación: la idea (voz en español), la fórmula armándose bloque
+    a bloque y la frase leída en inglés, la segunda estructura, la línea
+    del tiempo, español vs inglés, el error típico tachado y corregido, y
+    un truco. Subtítulos siempre visibles, pausa, escena anterior y
+    siguiente, silenciar, reiniciar y teclado (espacio, flechas, Esc).
+    Con "reducir movimiento" se ve sin desplazamientos. Al terminar da
+    5 XP (ref grammar:animations:<tema>), así se puede asignar como tarea.
+  • En cada lección de gramática, junto a "En imágenes", hay un botón
+    "Watch the animation" que abre la del tema.
+  • 19 explicaciones visuales nuevas para los temas agregados el 13 de
+    diciembre (A1 4, A2 5, B1 4, B2 2, C1 2, C2 2), que antes no tenían.
+  • Prueba nueva: npm run test:animations (todos los temas tienen
+    animación, roles y líneas del tiempo válidos, fórmulas que coinciden
+    con su ejemplo). También corre en npm test.
+
+======================================================================
 DICIEMBRE 2026 — PULIDO VISUAL (INICIO Y JUEGOS)
 ======================================================================
 

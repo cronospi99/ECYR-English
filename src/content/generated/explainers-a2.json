@@ -2970,5 +2970,449 @@
       "why_es": "Los pedidos se reportan con persona + to + verbo, no con that."
     },
     "tip_es": "Fórmula fija: asked / told + persona + (not) to + verbo."
+  },
+  "A2-2-2": {
+    "icon": "📦",
+    "purpose_es": "Para hablar de personas, cosas o lugares sin decir exactamente cuáles.",
+    "idea_es": "Some- va en frases positivas y ofrecimientos, any- en negativas y preguntas, y no- con verbo positivo. Se combinan con -thing (cosas), -one / -body (personas) y -where (lugares).",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "I"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "need"
+      },
+      {
+        "role": "object",
+        "label_es": "some- + thing",
+        "en": "something"
+      },
+      {
+        "role": "complement",
+        "label_es": "para qué",
+        "en": "for the kitchen"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "I need something for the kitchen.",
+      "es": "Necesito algo para la cocina."
+    },
+    "formula2": {
+      "title_es": "Negativa: don’t + any-",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "neg",
+          "label_es": "negación",
+          "en": "don’t"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "have"
+        },
+        {
+          "role": "object",
+          "label_es": "any- + thing",
+          "en": "anything"
+        },
+        {
+          "role": "complement",
+          "label_es": "to + verbo",
+          "en": "to drink"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I don’t have anything to drink.",
+        "es": "No tengo nada de tomar."
+      }
+    },
+    "compare": {
+      "es": "No conozco a nadie.",
+      "en": "I don’t know anybody.",
+      "note_es": "El español usa doble negación (no… nadie); en inglés solo una: don’t + anybody, o know + nobody."
+    },
+    "mistake": {
+      "wrong": "I don’t know nobody in this building.",
+      "right": "I don’t know anybody in this building.",
+      "why_es": "Don’t ya niega la frase: usa anybody, no nobody."
+    },
+    "tip_es": "Una sola negación por frase. Y everyone o nobody van con verbo en singular: Everyone is here."
+  },
+  "A2-3-2": {
+    "icon": "⚖️",
+    "purpose_es": "Para decir que dos cosas son iguales, o que una es menos que la otra.",
+    "idea_es": "As + adjetivo + as significa “tan … como”. Con not, la primera cosa es menos; twice o half van antes del primer as.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "Medellín"
+      },
+      {
+        "role": "neg",
+        "label_es": "be + not",
+        "en": "isn’t"
+      },
+      {
+        "role": "particle",
+        "label_es": "tan",
+        "en": "as"
+      },
+      {
+        "role": "adjective",
+        "label_es": "adjetivo",
+        "en": "cold"
+      },
+      {
+        "role": "connector",
+        "label_es": "como",
+        "en": "as"
+      },
+      {
+        "role": "noun",
+        "label_es": "con qué comparas",
+        "en": "Bogotá"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Medellín isn’t as cold as Bogotá.",
+      "es": "Medellín no es tan fría como Bogotá."
+    },
+    "formula2": {
+      "title_es": "Cuánto más: twice / half + as … as",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "The new flat"
+        },
+        {
+          "role": "be",
+          "label_es": "be",
+          "en": "is"
+        },
+        {
+          "role": "complement",
+          "label_es": "twice / half",
+          "en": "twice"
+        },
+        {
+          "role": "adjective",
+          "label_es": "as + adjetivo + as",
+          "en": "as big as"
+        },
+        {
+          "role": "noun",
+          "label_es": "con qué comparas",
+          "en": "our old one"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The new flat is twice as big as our old one.",
+        "es": "El apartamento nuevo es el doble de grande que el viejo."
+      }
+    },
+    "compare": {
+      "es": "Es tan grande como el tuyo.",
+      "en": "It’s as big as yours.",
+      "note_es": "Tan … como = as … as. No digas “so big like” ni “as big than”."
+    },
+    "mistake": {
+      "wrong": "My flat is as big than yours.",
+      "right": "My flat is as big as yours.",
+      "why_es": "Than va con comparativos (bigger than). Con as … as, las dos palabras son as."
+    },
+    "tip_es": "Imagina una balanza con as a cada lado: as ___ as. Y di the same as, nunca the same than."
+  },
+  "A2-6-2": {
+    "icon": "🤝",
+    "purpose_es": "Para decir que alguien se hace algo a sí mismo, lo hace sin ayuda o que dos personas se lo hacen mutuamente.",
+    "idea_es": "Myself, yourself, ourselves… se usan cuando sujeto y objeto son la misma persona, o para decir “yo mismo”. Each other es recíproco: el uno al otro.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "She"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "cut"
+      },
+      {
+        "role": "object",
+        "label_es": "reflexivo: a sí misma",
+        "en": "herself"
+      },
+      {
+        "role": "place",
+        "label_es": "lugar",
+        "en": "in the kitchen"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "She cut herself in the kitchen.",
+      "es": "Ella se cortó en la cocina."
+    },
+    "formula2": {
+      "title_es": "El uno al otro: each other",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "dos personas",
+          "en": "My brother and I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "call"
+        },
+        {
+          "role": "object",
+          "label_es": "each other",
+          "en": "each other"
+        },
+        {
+          "role": "time",
+          "label_es": "frecuencia",
+          "en": "every Sunday"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "My brother and I call each other every Sunday.",
+        "es": "Mi hermano y yo nos llamamos todos los domingos."
+      }
+    },
+    "compare": {
+      "es": "Nos ayudamos.",
+      "en": "We help each other.",
+      "note_es": "En español “nos” sirve para las dos ideas; en inglés ourselves = a nosotros mismos y each other = el uno al otro."
+    },
+    "mistake": {
+      "wrong": "I feel myself very tired today.",
+      "right": "I feel very tired today.",
+      "why_es": "Muchos verbos reflexivos en español (me siento, me levanto, me relajo) no llevan reflexivo en inglés."
+    },
+    "tip_es": "Si la acción va en dos direcciones (yo a ti y tú a mí), es each other."
+  },
+  "A2-7-2": {
+    "icon": "🧭",
+    "purpose_es": "Para dar direcciones e instrucciones: por dónde se mueve algo o alguien.",
+    "idea_es": "Into / out of son para entrar y salir, across / through para cruzar, along / up / down para seguir una línea y past para pasar al lado de algo.",
+    "formula": [
+      {
+        "role": "verb",
+        "label_es": "verbo de movimiento",
+        "en": "Walk"
+      },
+      {
+        "role": "place",
+        "label_es": "across: de lado a lado",
+        "en": "across the park"
+      },
+      {
+        "role": "connector",
+        "label_es": "y",
+        "en": "and"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo de movimiento",
+        "en": "go"
+      },
+      {
+        "role": "place",
+        "label_es": "through: por dentro",
+        "en": "through the gate"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Walk across the park and go through the gate.",
+      "es": "Cruza el parque y pasa por la puerta."
+    },
+    "formula2": {
+      "title_es": "Hacia adentro: into",
+      "parts": [
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "Put"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "the card"
+        },
+        {
+          "role": "particle",
+          "label_es": "into: hacia adentro",
+          "en": "into"
+        },
+        {
+          "role": "place",
+          "label_es": "destino",
+          "en": "the machine"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Put the card into the machine.",
+        "es": "Mete la tarjeta en la máquina."
+      }
+    },
+    "compare": {
+      "es": "Cruzamos la calle.",
+      "en": "We crossed the street.",
+      "note_es": "Cross ya significa cruzar: no le agregues across. O di “We walked across the street”."
+    },
+    "mistake": {
+      "wrong": "She entered into the office.",
+      "right": "She went into the office.",
+      "why_es": "Enter no lleva into: di “She entered the office” o “She went into the office”."
+    },
+    "tip_es": "In y on dicen dónde está algo; into y onto dicen hacia dónde se mueve."
+  },
+  "A2-9-2": {
+    "icon": "🧊",
+    "purpose_es": "Para hablar de cosas que siempre pasan: hechos, reglas y hábitos.",
+    "idea_es": "If o when + presente simple, y presente simple en el resultado. Cada vez que se cumple la condición, pasa el resultado.",
+    "formula": [
+      {
+        "role": "connector",
+        "label_es": "if / when",
+        "en": "If"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "you"
+      },
+      {
+        "role": "verb",
+        "label_es": "presente simple",
+        "en": "heat ice"
+      },
+      {
+        "role": "end",
+        "label_es": "coma",
+        "en": ","
+      },
+      {
+        "role": "verb",
+        "label_es": "resultado: presente",
+        "en": "it melts"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "If you heat ice, it melts.",
+      "es": "Si calientas el hielo, se derrite."
+    },
+    "formula2": {
+      "title_es": "Orden inverso, sin coma",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "Plants"
+        },
+        {
+          "role": "verb",
+          "label_es": "presente simple",
+          "en": "die"
+        },
+        {
+          "role": "connector",
+          "label_es": "si",
+          "en": "if"
+        },
+        {
+          "role": "verb",
+          "label_es": "presente negativo",
+          "en": "they don’t get"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "water"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Plants die if they don’t get water.",
+        "es": "Las plantas mueren si no reciben agua."
+      }
+    },
+    "timeline": {
+      "type": "habit",
+      "label_es": "Siempre que pasa A, pasa B"
+    },
+    "compare": {
+      "es": "Si calientas el hielo, se derrite.",
+      "en": "If you heat ice, it melts.",
+      "note_es": "Igual que en español: presente en las dos partes. La diferencia: nunca pongas will después de if o when."
+    },
+    "mistake": {
+      "wrong": "If you will press this button, the light comes on.",
+      "right": "If you press this button, the light comes on.",
+      "why_es": "Después de if o when va presente simple, nunca will."
+    },
+    "tip_es": "Si puedes cambiar if por when (“cada vez que”) sin cambiar el sentido, es zero conditional."
   }
 }

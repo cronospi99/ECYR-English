@@ -61,7 +61,7 @@ export interface Explainer {
   tip_es?: string;
 }
 
-const ROLE: Record<Role, string> = {
+export const ROLE: Record<Role, string> = {
   subject: 'var(--blue)',
   aux: 'var(--purple)',
   be: 'var(--purple)',
@@ -216,7 +216,7 @@ function Formula({ parts, example, title }: { parts: Chip[]; example: { en: stri
 
 // --------------------------------------------------------------- timeline --
 
-const TL_TEXT: Record<Exclude<TimelineType, 'none'>, string> = {
+export const TL_TEXT: Record<Exclude<TimelineType, 'none'>, string> = {
   habit: 'It always repeats',
   now: 'Está pasando ahora',
   'past-point': 'Terminó en un momento del pasado',
@@ -231,7 +231,7 @@ const TL_TEXT: Record<Exclude<TimelineType, 'none'>, string> = {
 };
 
 /** A small line from PAST to FUTURE with NOW in the middle, marked for each kind of time. */
-function Timeline({ type, label, color }: { type: Exclude<TimelineType, 'none'>; label?: string; color: string }) {
+export function Timeline({ type, label, color }: { type: Exclude<TimelineType, 'none'>; label?: string; color: string }) {
   const reduce = useReducedMotion();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const W = 320;

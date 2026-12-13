@@ -28,6 +28,7 @@ export const router = createBrowserRouter([
       { path: 'learn/grammar/do-make', element: page(() => import('./features/grammar/do-make/DoMakePage')) },
       { path: 'learn/grammar/tenses', element: page(() => import('./features/grammar/tenses/TensesPage')) },
       { path: 'learn/grammar/time-family', element: page(() => import('./features/grammar/time-family/TimeFamilyPage')) },
+      { path: 'learn/grammar/animations', element: page(() => import('./features/grammar/animations/AnimationsPage')) },
       { path: 'learn/:level/bank', element: page(() => import('./features/vocabbank/BankListPage')) },
       { path: 'learn/:level/bank/:id', element: page(() => import('./features/vocabbank/BankLessonPage')) },
       { path: 'learn/:level', element: page(() => import('./features/learn/LevelPage')) },

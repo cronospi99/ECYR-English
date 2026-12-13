@@ -2988,5 +2988,192 @@
    "why_es": "At the end of the day es un cliché oral; en un ensayo usa on balance, by and large u overall."
   },
   "tip_es": "Aprende cada proverbio con su situación típica. En un examen escrito, un solo proverbio bien colocado impresiona; tres suenan forzados."
- }
+ },
+  "C2-3-3": {
+    "icon": "🧠",
+    "purpose_es": "Para advertir, predecir con seguridad o expresar necesidad y atrevimiento con el matiz exacto.",
+    "idea_es": "Had better + verbo base es una advertencia fuerte sobre el presente o el futuro, aunque parezca pasado. Be bound to predice con seguridad, y need y dare actúan como modales sobre todo en negativas y preguntas.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto + ’d (had)",
+        "en": "We’d"
+      },
+      {
+        "role": "modal",
+        "label_es": "better: advertencia",
+        "en": "better"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo base",
+        "en": "write"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto + partícula",
+        "en": "everything down"
+      },
+      {
+        "role": "time",
+        "label_es": "antes de que…",
+        "en": "before our memories start to fade"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "We’d better write everything down before our memories start to fade.",
+      "es": "Más vale que lo anotemos todo antes de que se nos borren los recuerdos."
+    },
+    "formula2": {
+      "title_es": "Predicción segura: be bound to",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "Someone"
+        },
+        {
+          "role": "be",
+          "label_es": "be",
+          "en": "is"
+        },
+        {
+          "role": "modal",
+          "label_es": "bound to",
+          "en": "bound to"
+        },
+        {
+          "role": "verb",
+          "label_es": "have + participio",
+          "en": "have noticed"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "the error"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Someone is bound to have noticed the error.",
+        "es": "Seguro que alguien ya notó el error."
+      }
+    },
+    "compare": {
+      "es": "Más vale que revises tus fuentes.",
+      "en": "You’d better check your sources.",
+      "note_es": "“Más vale que” + subjuntivo pasa a had better + verbo base: sin to y sin pasado, aunque had lo parezca."
+    },
+    "mistake": {
+      "wrong": "She needs not worry about the results.",
+      "right": "She needn’t worry about the results.",
+      "why_es": "Need como modal no lleva -s: needn’t. O usa la forma normal: doesn’t need to."
+    },
+    "tip_es": "Had better no es un consejo suave: implica “o habrá consecuencias”. Para sugerir con suavidad, usa should."
+  },
+  "C2-8-3": {
+    "icon": "🏛️",
+    "purpose_es": "Para escribir en registro formal (legal, académico o político) con relativos compactos.",
+    "idea_es": "En inglés formal la preposición va antes de which / whom (to whom, in which). Whereby = “por el cual / según el cual”, y many of whom o most of which comentan una parte del grupo.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "The law"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "created"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "a system"
+      },
+      {
+        "role": "connector",
+        "label_es": "whereby = por el cual",
+        "en": "whereby"
+      },
+      {
+        "role": "complement",
+        "label_es": "cláusula",
+        "en": "citizens can challenge decisions in court"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "The law created a system whereby citizens can challenge decisions in court.",
+      "es": "La ley creó un sistema por el cual los ciudadanos pueden impugnar decisiones ante los tribunales."
+    },
+    "formula2": {
+      "title_es": "Parte del grupo: many of whom",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "The protesters"
+        },
+        {
+          "role": "end",
+          "label_es": "coma",
+          "en": ","
+        },
+        {
+          "role": "connector",
+          "label_es": "cuantificador + of whom",
+          "en": "many of whom"
+        },
+        {
+          "role": "complement",
+          "label_es": "comentario",
+          "en": "were students"
+        },
+        {
+          "role": "end",
+          "label_es": "coma",
+          "en": ","
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo principal",
+          "en": "were released"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The protesters, many of whom were students, were released.",
+        "es": "Los manifestantes, muchos de los cuales eran estudiantes, fueron liberados."
+      }
+    },
+    "compare": {
+      "es": "el abogado con quien hablé",
+      "en": "the lawyer with whom I spoke",
+      "note_es": "Como en español, la preposición puede ir antes del relativo; ahí usa whom (personas) o which (cosas), nunca who ni that."
+    },
+    "mistake": {
+      "wrong": "The protesters were arrested, most of them were students.",
+      "right": "The protesters, most of whom were students, were arrested.",
+      "why_es": "Para unir las dos ideas con “de los cuales”, usa of whom / of which; con of them necesitas otra oración."
+    },
+    "tip_es": "En conversación suena más natural dejar la preposición al final: the court the case went to."
+  }
 }
