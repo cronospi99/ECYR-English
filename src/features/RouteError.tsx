@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useRouteError } from 'react-router-dom';
 import { TriangleAlert } from 'lucide-react';
 import { reloadOnce } from '@/lib/chunks';
+import { reportError } from '@/lib/errorLog';
 
 /** Where the error happened, short enough to read from a photo of the screen. */
 function whereOf(err: unknown): string[] {
@@ -22,7 +23,10 @@ export function RouteError() {
   const where = whereOf(err);
 
   useEffect(() => {
-    if (!reloading) console.error('[route error]', loc.pathname, err);
+    if (!reloading) {
+      console.error('[route error]', loc.pathname, err);
+      reportError('route', err);
+    }
   }, [err, loc.pathname, reloading]);
 
   if (reloading) return null;

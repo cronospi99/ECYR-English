@@ -6,7 +6,7 @@ export const RANK_POINTS = [100, 70, 50, 30] as const;
 export const SPEED_MAX = 1000;
 export const SPEED_MIN = 100;
 
-export type TeamGameId = 'where-is-it' | 'find-them';
+export type TeamGameId = 'where-is-it' | 'find-them' | 'live-quiz';
 export type Phase = 'lobby' | 'round' | 'reveal' | 'ended';
 export type Scoring = 'order' | 'speed';
 

@@ -29,6 +29,8 @@ import {
   Wrench,
   type LucideIcon,
   Wand2,
+  Zap,
+  ListChecks,
 } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
@@ -340,11 +342,15 @@ function MaterialTab() {
   const groups: { title: string; items: Item[] }[] = [
     {
       title: 'Class planning',
-      items: [{ to: '/teacher/thread', title: 'Class thread', sub: 'A central story across units + a 5-minute opening and closing', icon: Wand2, color: 'var(--purple)' }],
+      items: [
+        { to: '/teacher/plans', title: 'Lesson plans', sub: 'A complete class for every unit, with times, ready to teach', icon: ListChecks, color: 'var(--green)' },
+        { to: '/teacher/thread', title: 'Class thread', sub: 'A central story across units + a 5-minute opening and closing', icon: Wand2, color: 'var(--purple)' },
+      ],
     },
     {
       title: 'In class, live',
       items: [
+        { to: '/teacher/live-quiz', title: 'Live Quiz', sub: 'The whole class plays at once on phones, ranking on the projector', icon: Zap, color: 'var(--orange)' },
         { to: '/teacher/screen', title: 'Class screen', sub: 'Timer, wheel, groups, traffic light, noise… for the projector', icon: MonitorPlay, color: 'var(--blue)' },
         { to: '/boards', title: 'Live board', sub: 'Jam, columns or story: your students write cards', icon: StickyNote, color: 'var(--yellow)' },
         { to: '/practice/draw', title: 'Whiteboard', sub: 'Drawing with brushes, fill, shapes and text', icon: Palette, color: 'var(--pink)' },
