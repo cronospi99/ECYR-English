@@ -27,14 +27,19 @@ export interface World {
 
 export const BY_CODE: ReadonlyMap<string, CountryInfo> = new Map(COUNTRIES.map((c) => [c.code, c]));
 
+/**
+ * País jugable de una forma del mapa (por su nombre y su id ISO numérico), o null si no se juega.
+ * La usan el grafo (mapa 110m) y el globo (mapa 50m, mismos ids y nombres).
+ */
+export function playableCode(name: string, id: unknown): string | null {
+  const code = SHAPE_CODE[name] ?? (id == null ? null : String(id));
+  return code && BY_CODE.has(code) && !NOT_PLAYABLE.has(code) ? code : null;
+}
+
 export function buildWorld(topo: Topology): World {
   const coll = topo.objects.countries as GeometryCollection<{ name: string }>;
   const geoms = coll.geometries;
-  const codeOf = geoms.map((g) => {
-    const name = (g.properties as { name?: string } | undefined)?.name ?? '';
-    const code = SHAPE_CODE[name] ?? (g.id == null ? null : String(g.id));
-    return code && BY_CODE.has(code) && !NOT_PLAYABLE.has(code) ? code : null;
-  });
+  const codeOf = geoms.map((g) => playableCode((g.properties as { name?: string } | undefined)?.name ?? '', g.id));
 
   const adj = new Map<string, Set<string>>(COUNTRIES.map((c) => [c.code, new Set<string>()]));
   const link = (a: string, b: string) => {
