@@ -71,19 +71,21 @@ test('fotos Wear Them!', async ({ page }, info) => {
     });
     console.log(`TIMING hero ms ${res.ms.join(',')}`);
     await emit(page, proj, { name: 'heroes', urls: res.heroes, cols: 8, cell: [245, 450] });
-    await emit(page, proj, { name: 'faces', urls: res.heroes.slice(0, 16), cols: 8, cell: [220, 220], crop: [0.3, 0.02, 0.4, 0.22] });
+    await emit(page, proj, { name: 'faces', urls: res.starts, cols: 4, cell: [300, 300], crop: [0.28, 0.02, 0.44, 0.24] });
     await emit(page, proj, { name: 'starts', urls: res.starts, cols: 8, cell: [245, 450] });
     await emit(page, proj, { name: 'icons', urls: res.icons, cols: 6, cell: [150, 150] });
     // pantalla del juego (escritorio y celular)
     for (const [vw, vh, tag] of [[1280, 800, 'game-desktop'], [412, 860, 'game-phone']] as const) {
-      await page.setViewportSize({ width: vw, height: vh });
-      await open(page, '/games/find-them?mode=wear&season=autumn');
-      await page.getByRole('button', { name: 'Play', exact: true }).click();
-      await page.waitForTimeout(9000);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 62 });
+      const ctx = await page.context().browser()!.newContext(tag === 'game-phone' ? { baseURL: 'http://localhost:4173', viewport: { width: vw, height: vh }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { baseURL: 'http://localhost:4173', viewport: { width: vw, height: vh } });
+      const p2 = await ctx.newPage();
+      await open(p2, '/games/find-them?mode=wear&season=autumn');
+      await p2.getByRole('button', { name: 'Play', exact: true }).click();
+      await p2.waitForTimeout(9000);
+      const buf = await p2.screenshot({ type: 'jpeg', quality: 62 });
       const b64 = buf.toString('base64');
       const n = Math.ceil(b64.length / 6000);
       for (let i = 0; i < n; i++) console.log(`SHOT ${proj} ${tag} ${i}/${n} ${b64.slice(i * 6000, (i + 1) * 6000)}`);
+      await ctx.close();
     }
   } catch (e) {
     console.log(`SHOTERR ${proj} ${String(e).slice(0, 300)}`);
