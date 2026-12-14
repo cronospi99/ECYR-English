@@ -105,6 +105,7 @@ export const router = createBrowserRouter([
   { path: 'teams/*', element: page(() => import('./features/teamplay/TeamsApp')), errorElement: <RouteError /> },
   { path: 'bingo/*', element: page(() => import('./features/events/bingo/BingoApp')), errorElement: <RouteError /> },
   { path: 'racers/*', element: page(() => import('./features/racers/RacersApp')), errorElement: <RouteError /> },
+  { path: 'taxi/*', element: page(() => import('./features/taxilive/TaxiLiveApp')), errorElement: <RouteError /> },
   { path: 'defenders/*', element: page(() => import('./features/defenders/DefendersApp')), errorElement: <RouteError /> },
   { path: 'border-hop', element: page(() => import('./features/borderhop/BorderHopPage')), errorElement: <RouteError /> },
   { path: 'roulette/*', element: page(() => import('./features/roulette/RouletteApp')), errorElement: <RouteError /> },

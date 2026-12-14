@@ -17,6 +17,7 @@ import type { DayNight } from '../city/daynight';
 import { setNightGlow } from '../city/palette';
 import { Character } from '../city/character';
 import { extListeners, type Session } from '../net/session';
+import { onPage, postToPage, type LiveGo, type LiveInit } from './live';
 import { TaxiWorld, DISTRICT_LABEL, zoneOfBlock, HWY_Z0, HWY_W, HWY_MID, MIN_X, MAX_X, MIN_Z, MAX_Z, VX, HZ, K_MIN, K_MAX, J_MIN, J_MAX, MAP_MIN_X, MAP_MAX_X, MAP_MIN_Z, MAP_MAX_Z, TAXI_START, paintCoastMap, ROAD_W, type QuizLight } from './world';
 import { TRAM_J, TRAM_K } from './grid';
 import { CarBody, TaxiModel, cabFov, loadLook, saveLook, PAINTS, DRIVER_SHIRTS, DRIVER_SKINS, DRIVER_HAIR, DRIVER_OUTFITS, type TaxiLook, type DriveInput } from './car';
@@ -593,28 +594,34 @@ export class TaxiMode {
     requestAnimationFrame(() => setTimeout(() => this.begin(), 30));
   }
 
+  /** Build the city once (the live waiting room does it ahead of time, so a round starts at once). */
+  private ensureWorld(): void {
+    if (this.world) return;
+    const scene = this.deps.engine.scene;
+    this.world = new TaxiWorld();
+    scene.add(this.world.group);
+    this.walkers = new Pedestrians(this.world.walks, WALKERS[this.deps.engine.quality.name] ?? 60);
+    scene.add(this.walkers.group);
+    this.tram = new Tram();
+    scene.add(this.tram.group);
+    void loadCarPack().then(() => {
+      if (this.street) return;
+      const tier = this.deps.engine.quality.name;
+      this.street = new TaxiTraffic(FrameGovernor.trafficDensity(tier));
+      this.street.setCrowd(this.shift?.crowd ?? 0.85);
+      if (this.tram) this.street.blockers = this.tram.blockers;
+      this.governor.attachStreet();
+      this.deps.engine.scene.add(this.street.group);
+      this.street.setVisible(this.active);
+      this.street.clearArea(TAXI_START.x, TAXI_START.z, 22);
+    });
+  }
+
   private begin(): void {
     const scene = this.deps.engine.scene;
     this.deps.engine.start();
-    if (!this.world) {
-      this.world = new TaxiWorld();
-      scene.add(this.world.group);
-      this.walkers = new Pedestrians(this.world.walks, WALKERS[this.deps.engine.quality.name] ?? 60);
-      scene.add(this.walkers.group);
-      this.tram = new Tram();
-      scene.add(this.tram.group);
-      void loadCarPack().then(() => {
-        if (this.street) return;
-        const tier = this.deps.engine.quality.name;
-        this.street = new TaxiTraffic(FrameGovernor.trafficDensity(tier));
-        this.street.setCrowd(this.shift?.crowd ?? 0.85);
-        if (this.tram) this.street.blockers = this.tram.blockers;
-        this.governor.attachStreet();
-        this.deps.engine.scene.add(this.street.group);
-        this.street.setVisible(this.active);
-        this.street.clearArea(TAXI_START.x, TAXI_START.z, 22);
-      });
-    }
+    this.ensureWorld();
+    if (!this.world) return;
     // the career shift (solo) or free ride (custom goal and pace; class rooms)
     const sess = this.deps.session();
     this.shift = !sess.connected && this.settings.shift > 0 ? SHIFTS.find((x) => x.id === this.settings.shift) ?? null : null;
@@ -654,9 +661,10 @@ export class TaxiMode {
     this.audio.start();
     // 3-2-1-GO: the city is drawn and the traffic rolls, the cab waits
     this.countdown = 3.2; this.lastCount = -1;
-    this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : `DELIVER ${this.settings.goal}!`, '#7fd8ff');
+    this.callout(this.shift ? `SHIFT ${this.shift.id} · ${this.shift.name.toUpperCase()}` : this.liveG ? 'DRIVE! EARN THE MOST $' : `DELIVER ${this.settings.goal}!`, '#7fd8ff');
+    if (this.liveG) this.liveBegin(this.liveG);
     if (this.isAuthority()) this.topUpPassengers();
-    bridge()?.start({ mode: sess.connected ? 'class' : 'solo', meta: { gameMode: 'taxi', passengers: this.settings.goal, pace: this.settings.pace, shift: this.shift?.id ?? 0 } });
+    bridge()?.start({ mode: sess.connected || this.liveG ? 'class' : 'solo', meta: { gameMode: 'taxi', passengers: this.settings.goal, pace: this.settings.pace, shift: this.shift?.id ?? 0 } });
     this.camPos.set(this.car.x - Math.sin(this.car.yaw) * 9, 5, this.car.z - Math.cos(this.car.yaw) * 9);
     this.camLook.set(this.car.x, 1, this.car.z);
     // ECYR perf: draw only as far as the haze reaches (it is opaque past ~160 m), keep the sky dome
@@ -790,6 +798,7 @@ export class TaxiMode {
   private release(): void { this.holds = Math.max(0, this.holds - 1); this.paused = this.holds > 0 || this.shiftOver; }
 
   private confirmExit(): void {
+    if (this.liveG) { this.confirmLeave(); return; }
     if (this.shiftOver || this.root.querySelector('.tx-modal.exit')) return;
     this.hold();
     const m = el('div', 'tx-modal exit');
@@ -889,7 +898,7 @@ export class TaxiMode {
       this.setText('txDN', wait ? 'Pick up a passenger' : 'Looking for fares…');
       this.setText('txFare', wait ? `${dm} m · follow the arrow` : '');
     }
-    this.setText('txProg', `🧍 ${done}/${this.settings.goal}  ✅ ${this.correct}/${this.asked}`);
+    this.setText('txProg', this.liveG ? `🧍 ${done}  ✅ ${this.correct}/${this.asked}` : `🧍 ${done}/${this.settings.goal}  ✅ ${this.correct}/${this.asked}`);
     // top right: time, earnings (counting up), the GPS under them
     const live = !!(this.carrying && this.destKnown);
     const t = Math.max(0, this.fareTime);
@@ -907,6 +916,10 @@ export class TaxiMode {
     if (this.shift) {
       const c = Math.max(0, this.clock);
       this.setText('txClock', `⏱ ${Math.floor(c / 60)}:${String(Math.floor(c % 60)).padStart(2, '0')}`);
+      E.txClock.classList.toggle('hot', c <= 10);
+    } else if (this.liveG && !this.shiftOver) {
+      const c = Math.max(0, Math.ceil((this.liveEndAt - performance.now()) / 1000));
+      this.setText('txClock', `⏱ ${Math.floor(c / 60)}:${String(c % 60).padStart(2, '0')}`);
       E.txClock.classList.toggle('hot', c <= 10);
     } else this.setText('txClock', '');
     this.updateGps(live);
@@ -1403,8 +1416,129 @@ export class TaxiMode {
     if (this.reported) return;
     this.reported = true;
     const acc = this.asked ? this.correct / this.asked : 0;
-    bridge()?.end({ won, asked: this.asked, correct: this.correct, mode: this.deps.session().connected ? 'class' : 'solo', stars: won ? (acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1) : undefined,
+    bridge()?.end({ won, asked: this.asked, correct: this.correct, mode: this.deps.session().connected || this.liveG ? 'class' : 'solo', stars: won ? (acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1) : undefined,
       meta: { gameMode: 'taxi', money: this.money, delivered: this.delivered, goal: this.settings.goal, shift: this.shift?.id ?? 0, durationSec: Math.round(this.time), abandoned: !won && this.asked === 0 ? true : undefined } });
+  }
+
+  /* ================================================================ *
+   * Taxi Rush LIVE: a student's cab in the teacher's class round      *
+   * (the platform page does the networking; see taxi/live.ts)          *
+   * ================================================================ */
+
+  /** The round being driven (null in solo and in the old QR room). */
+  private liveG: LiveGo | null = null;
+  private liveEndAt = 0;
+  private liveSentAt = 0;
+
+  /** Boot of a live student: wait in the garage for the teacher with the cab colour picked on the join page. */
+  openLive(): void {
+    onPage({ init: (i) => this.liveInit(i), go: (g) => this.liveStart(g), end: (r) => this.liveStop(r) });
+    this.renderLiveWait();
+    postToPage('ready');
+  }
+
+  private liveInit(i: LiveInit): void {
+    this.look = { ...this.look, color: i.color };
+    if (!this.active) this.renderLiveWait();
+  }
+
+  private renderLiveWait(): void {
+    this.previewDrive = false;
+    if (this.deps.standalone) this.deps.engine.stop();
+    if (this.look.body === 'sport') void loadSportCar();
+    void loadCarPack();
+    if (isTouchDevice()) document.documentElement.classList.add('tx-touchmode');
+    this.root.style.display = '';
+    this.root.innerHTML = '';
+    const s = el('div', 'tx-setup tx-livewait');
+    s.innerHTML = `<div class="tx-wrap">
+      <div class="tx-head" style="padding-top:max(62px,calc(env(safe-area-inset-top) + 56px))"><div class="tx-logo">${LOGO_HTML}</div></div>
+      <div class="tx-view"><div class="tx-card"><div class="tx-preview" id="txPreview"></div></div></div>
+      <div class="tx-bottom" style="padding-bottom:150px"></div>
+    </div>`;
+    s.addEventListener('pointerdown', () => this.audio.unlock());
+    this.root.appendChild(s);
+    this.mountPreview(null);
+    // build the city while waiting, so the round starts at once when the teacher presses start
+    setTimeout(() => {
+      if (this.world || this.active) return;
+      this.ensureWorld();
+      (this.world as TaxiWorld | null)?.setVisible(false); (this.walkers as Pedestrians | null)?.setVisible(false); (this.tram as Tram | null)?.setVisible(false);
+    }, 700);
+  }
+
+  private liveStart(g: LiveGo): void {
+    // the same round handed over again (a reload, a second `go`): keep driving
+    if (this.active && !this.shiftOver && this.liveG?.r === g.r) return;
+    this.liveG = g;
+    this.settings = { goal: 999, pace: g.pace, shift: 0 };
+    this.closePreview();
+    if (this.active) this.leaveShift();
+    this.root.querySelectorAll('.tx-res, .tx-livewait').forEach((r) => r.remove());
+    this.start();
+  }
+
+  /** Called by begin(): the round clock starts with the 3-2-1-GO. */
+  private liveBegin(g: LiveGo): void {
+    this.liveEndAt = performance.now() + 3200 + g.left * 1000;
+    this.liveSentAt = performance.now() + 2000;
+    if (g.base) { this.money = g.base.m; this.delivered = g.base.d; this.correct = g.base.c; this.asked = g.base.a; this.shownMoney = this.money; }
+  }
+
+  private liveReport(type: 'st' | 'fin'): void {
+    if (!this.liveG) return;
+    postToPage(type, { r: this.liveG.r, m: this.money, d: this.delivered, c: this.correct, a: this.asked });
+  }
+
+  private liveTick(): void {
+    if (this.shiftOver) return;
+    const now = performance.now();
+    if (now >= this.liveEndAt) { this.liveFinish(); return; }
+    if (now - this.liveSentAt >= 1000) { this.liveSentAt = now; this.liveReport('st'); }
+  }
+
+  /** The teacher stopped the round. */
+  private liveStop(r: number): void {
+    if (this.liveG && this.liveG.r === r && this.active && !this.shiftOver) this.liveFinish();
+  }
+
+  private liveFinish(): void {
+    const g = this.liveG;
+    if (!g || !this.active || this.shiftOver) return;
+    this.shiftOver = true;
+    this.paused = true;
+    if (this.goalTimer) { clearTimeout(this.goalTimer); this.goalTimer = 0; }
+    this.keys.clear();
+    this.audio.engine(0, 0);
+    this.deps.engine.post.setSpeedBlur(0);
+    this.root.querySelectorAll('.tx-modal').forEach((m) => m.remove());
+    if (this.carrying) { this.model?.alight(false); this.carrying = null; }
+    this.callout("TIME'S UP!", '#ff5a3d');
+    this.audio.play('star');
+    this.finishReport(false);
+    this.liveReport('fin');
+    // the page shows the class results over this; here the cab goes back to the waiting room
+    setTimeout(() => {
+      if (this.liveG !== g || !this.shiftOver) return;
+      this.leaveShift();
+      this.liveG = null;
+      this.renderLiveWait();
+    }, 900);
+  }
+
+  private confirmLeave(): void {
+    if (this.shiftOver || this.root.querySelector('.tx-modal.exit')) return;
+    this.hold();
+    const m = el('div', 'tx-modal exit');
+    m.innerHTML = `<div class="tx-q"><div class="k">LEAVE THE CLASS?</div><div class="qq">You have $${this.money} and ${this.delivered} passenger${this.delivered === 1 ? '' : 's'} delivered. Your teacher keeps your points.</div><div class="tx-opts"><button class="tx-opt" data-a="leave"><b>🏠</b>Leave</button><button class="tx-opt" data-a="keep"><b>↩</b>Keep driving</button></div></div>`;
+    this.root.appendChild(m);
+    m.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button') as HTMLButtonElement | null;
+      if (!b) return;
+      m.remove();
+      this.release();
+      if (b.dataset.a === 'leave') this.deps.onHome?.();
+    });
   }
 
   /* ================================================================ *
@@ -1614,6 +1748,8 @@ export class TaxiMode {
 
   update(dt: number, elapsed: number): void {
     if (!this.active || !this.world || !this.model) return;
+    if (this.liveG) this.liveTick();
+    if (!this.active || !this.model) return;
     this.governor.tick(this.paused);
     const { engine, environment, dayNight } = this.deps;
     const sky = this.world.tintSky(dayNight.current(), engine.quality.name);

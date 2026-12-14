@@ -26,6 +26,8 @@ export function ModuleFrame({
   accent = 'var(--blue)',
   immersive = false,
   landscape = false,
+  onGameMessage,
+  postRef,
 }: {
   src: string;
   title: string;
@@ -35,6 +37,10 @@ export function ModuleFrame({
   immersive?: boolean;
   /** Built as a 16:9 stage (projector games, the books): on a phone held upright it turns sideways to fill the screen. */
   landscape?: boolean;
+  /** Live class games (Taxi Rush LIVE): messages the game sends with `source: 'ecyr-taxi-live'` (same origin only). */
+  onGameMessage?: (data: Record<string, unknown>) => void;
+  /** Filled with a function that posts a message to the game (`{ source: 'ecyr-taxi-live', ... }`); null while unmounted. */
+  postRef?: React.MutableRefObject<((msg: Record<string, unknown>) => void) | null>;
 }) {
   const navigate = useNavigate();
   const frame = useRef<HTMLIFrameElement>(null);
@@ -72,18 +78,33 @@ export function ModuleFrame({
     };
   }, [title]);
 
-  // A game asks to leave through its own back button (public/modules/_bridge/ecyr-fx.js).
+  // A game asks to leave through its own back button (public/modules/_bridge/ecyr-fx.js), to open
+  // another page of the platform (`navigate`), or, in the live class games, talks to the page.
+  const onGameMsg = useRef(onGameMessage);
+  onGameMsg.current = onGameMessage;
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
-      const d = e.data as { source?: string; type?: string } | null;
-      if (d?.source !== 'ecyr-game' || d.type !== 'exit') return;
+      const d = e.data as { source?: string; type?: string; to?: unknown } | null;
+      if (d?.source === 'ecyr-taxi-live') { onGameMsg.current?.(d as Record<string, unknown>); return; }
+      if (d?.source !== 'ecyr-game') return;
+      if (d.type === 'navigate' && typeof d.to === 'string' && /^\/[a-z0-9/_-]*$/i.test(d.to)) {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        navigate(d.to);
+        return;
+      }
+      if (d.type !== 'exit') return;
       if (document.fullscreenElement) void document.exitFullscreen();
       navigate(backTo);
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
   }, [navigate, backTo]);
+  useEffect(() => {
+    if (!postRef) return;
+    postRef.current = (msg) => { try { frame.current?.contentWindow?.postMessage({ source: 'ecyr-taxi-live', ...msg }, window.location.origin); } catch { /* ignore */ } };
+    return () => { postRef.current = null; };
+  }, [postRef]);
 
   const toggleFull = () => {
     if (document.fullscreenElement) void document.exitFullscreen();

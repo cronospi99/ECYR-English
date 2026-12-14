@@ -28,6 +28,7 @@
     "bank:snapshots": "node scripts/build-bank-snapshots.mjs",
     "check:exams": "node scripts/check-exams.mjs",
     "test:findthem3d": "node scripts/test-find-them-3d.mjs",
+    "test:taxi-live": "node scripts/test-taxi-live.mjs",
     "sync:defenders-prea1": "node scripts/sync-defenders-prea1.mjs",
     "test:defenders-prea1": "node scripts/test-defenders-prea1.mjs",
     "test:rls": "bash supabase/tests/run.sh",

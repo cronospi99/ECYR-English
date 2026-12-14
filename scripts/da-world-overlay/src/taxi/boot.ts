@@ -15,6 +15,7 @@ import { NO_SESSION, type NetHandlers, type Session } from "../net/session";
 import { Speech } from "../learn/speech";
 import { createEnvironment } from "../world/environment";
 import { TaxiMode } from "./mode";
+import { isLiveClient } from "./live";
 import { TRAFFIC_LAYER } from "./traffic";
 
 /**
@@ -192,7 +193,13 @@ async function boot(): Promise<void> {
     session: () => net,
     myName: () => myName,
     standalone: true,
-    onClass: () => lobby.open(),
+    // inside the platform the class mode is Taxi Rush LIVE (a teacher's projector + QR): hand over to its page
+    onClass: () => {
+      if (window.parent !== window) {
+        try { window.parent.postMessage({ source: "ecyr-game", v: 1, type: "navigate", to: "/taxi/class" }, location.origin); return; } catch { /* fall through */ }
+      }
+      lobby.open();
+    },
     onHome: () => {
       const bridge = (window as unknown as { ECYRBridge?: { exit?: () => void } }).ECYRBridge;
       if (window.parent !== window && bridge?.exit) bridge.exit();
@@ -210,8 +217,9 @@ async function boot(): Promise<void> {
   // Arrived by scanning somebody's QR code: ask only who this is.
   const scanned = codeInUrl();
   // the title screen first, unless a QR code brought a student straight into a class
-  if (scanned) taxi.openSetup(); else taxi.openTitle();
-  if (scanned) {
+  if (isLiveClient()) taxi.openLive();
+  else if (scanned) taxi.openSetup(); else taxi.openTitle();
+  if (scanned && !isLiveClient()) {
     lobby.openWithCode(scanned);
     clearCodeInUrl();
   }

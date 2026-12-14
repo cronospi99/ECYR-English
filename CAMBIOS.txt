@@ -3132,3 +3132,8 @@ Contenido C2 ×3
 - Portadas nuevas para Taxi Rush, Border Hop, Find Them! y Where Is It? (Border Hop no tenía portada).
 - Juegos favoritos: en la página de juegos, la barra de arriba (donde estaban English Run y English Racers) muestra ahora tus favoritos, hasta 4. Cada juego tiene una estrella para marcarlo o quitarlo; si intentas añadir un quinto, un aviso te pide quitar uno. Por defecto los favoritos son English Run y English Racers. Se guardan en el dispositivo.
 - Probado: typecheck, build y prueba en navegador (añadir, límite de 4, quitar, recargar; 0 errores de consola).
+
+== Border Hop: planeta de alta precisión · Taxi Rush LIVE con QR como English Racers ==
+- Border Hop: el planeta ahora se dibuja con fronteras y costas detalladas (mapa 50m) como líneas que no se pixelan en proyector o TV 4K; países pequeños (Luxemburgo, Eswatini, Lesoto, Catar) visibles y resaltables; océano con profundidad, atmósfera, estrellas y zoom más cercano. El mapa detallado se carga en segundo plano sin frenar el juego.
+- Taxi Rush LIVE (en "En vivo con tu clase"): mismo modo QR que English Racers Live. El profe proyecta una pantalla con QR grande y código, ve entrar a los alumnos (nombre y color de taxi), elige duración (3/5/8 min), ritmo y rondas (1–5), y ve un marcador en vivo con reloj, resultados por ronda y podio final. Los alumnos escanean, escriben su nombre y conducen su taxi en el celular; si recargan, vuelven a la ronda. Hasta 30 alumnos. En producción necesita el servidor en vivo (VITE_RELAY_URL), igual que Racers.
+- Probado: typecheck, build, test de Border Hop (24268 ok), test nuevo de Taxi LIVE (28 ok: sala, QR, alumnos, rondas, reconexión, podio; Racers Live sigue funcionando; 0 errores de consola).

@@ -36,6 +36,14 @@ const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: R
     to2: '#3b1d7a',
   },
   {
+    to: '/taxi/class',
+    name: 'Taxi Rush Live',
+    logo: <span className="flex flex-wrap items-center gap-2"><span className={`${WORD} text-[24px] whitespace-nowrap`}>TAXI RUSH</span><span className="rounded-md bg-[#ff3d6e] px-1.5 py-0.5 text-[12px] font-black tracking-wide not-italic shadow-[0_2px_0_#10204a]">LIVE</span></span>,
+    sub: ['Everybody drives a taxi from their phone', 'Todos manejan un taxi desde el celular'],
+    from: '#f2a900',
+    to2: '#1a1b20',
+  },
+  {
     to: '/events',
     name: 'Bingo & Clue Hunt',
     art: <EventsCardArt />,
