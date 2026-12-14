@@ -24,11 +24,12 @@ export function planner(w: World, z0: number, sx: number) {
   const blocked = (x0: number, x1: number, y0: number, y1: number, floorDepth = 0) => w.frames.some((f) => {
     const hung = f.mount === 'wall';
     if (!hung && f.zb > z0 + 0.9 + floorDepth) return false;
-    const m = hung ? (f.type === 'window' ? 0.36 : 0.1) : 0.08;
+    const m = hung ? (f.type === 'window' ? 0.36 : f.type === 'door' ? 0.3 : 0.1) : 0.08;
     return f.x0 - m < x1 && f.x1 + m > x0 && f.y0 - m < y1 && Math.max(f.y1, f.top) + (hung ? m : f.type === 'sofa' || f.type === 'armchair' ? 0.4 : 0.15) > y0;
   });
   const visible = (x0: number, x1: number, y1: number) =>
-    Math.max(Math.abs(x0), Math.abs(x1)) < sx - 0.2 && project(w.cam, [(x0 + x1) / 2, y1, z0]).sy > 0.06;
+    Math.max(Math.abs(x0), Math.abs(x1)) < sx - 0.2 && project(w.cam, [(x0 + x1) / 2, y1, z0]).sy > 0.06 &&
+    project(w.cam, [x0, y1, z0]).sx > 0.04 && project(w.cam, [x1, y1, z0]).sx < 0.96;
   const clear = (s: Span) => !used.some((u) => u[0] < s[1] + 0.12 && u[1] > s[0] - 0.12 && u[2] < s[3] + 0.08 && u[3] > s[2] - 0.08);
   /** a free x for something W wide between heights y0…y1, as near the preferred x as possible (null when none) */
   const spot = (W: number, y0: number, y1: number, prefer: number[], floorDepth = 0): number | null => {
@@ -212,14 +213,6 @@ export function roomDecor(b: Builder, w: World, style: RoomStyle, z0: number, sx
     wall(0.42, 0.52, [2, -2, -2.9, 2.9], (x, y) => print(b, x, y, z0, 0.4, 0.5, 'kt1'));
     const win = w.frames.find((f) => f.type === 'window');
     if (win) herbPots(b, (win.x0 + win.x1) / 2, win.y0 + 0.01, z0 + 0.02);
-    // pendant lamp over the table
-    const tb = w.frames.find((f) => f.type === 'table');
-    if (tb) {
-      const x = (tb.x0 + tb.x1) / 2, z = (tb.zf + tb.zb) / 2;
-      b.cyl(0.004, 0.004, 1.3, { x, y: 3.35, z }, paint(0x222222, 0.5), 4);
-      b.lathe([[0.02, 0.22], [0.08, 0.2], [0.22, 0.02], [0.23, 0]], { x, y: 2.48, z }, metal(0x2f3b33, 0.45), 24);
-      b.sphere(0.06, { x, y: 2.5, z }, { c: 0xfff2cc, b: 'glow' }, 10, 8);
-    }
   }
   if (style === 'classroom') {
     wall(0.8, 0.56, [-1.8, 1.8, 0, -2.8], (x, y) => corkBoard(b, x, y, z0, 0.8, 0.56, 'cl1'));
