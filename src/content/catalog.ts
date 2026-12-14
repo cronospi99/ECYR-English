@@ -65,6 +65,7 @@ export const MODULES: ModuleEntry[] = [
       'Project it on the big screen. A wheel picks a student, who says the next country to connect two places on a 3D planet, border by border. Best-route countries turn green, longer ways yellow and unconnected ones gray. Every country brings a fun fact and a quick challenge with can, should and must, weather and food words, or intensifiers like really and too. Points for each student and a podium at the end.',
     kind: 'game',
     src: '/border-hop',
+    cover: '/covers/border-hop.webp',
     levels: ['A1', 'A2', 'B1'],
     skills: ['grammar', 'vocabulary', 'speaking'],
     topics: ['Countries', 'Geography', 'Modals', 'Weather', 'Food'],
