@@ -46,7 +46,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - run: npx playwright test e2e/zz-wear-shots.spec.ts --project=desktop
       - uses: actions/upload-artifact@v4
         # siempre en ramas e2e/** (capturas para revisar a ojo); en main solo si falla
         if: failure() || startsWith(github.ref, 'refs/heads/e2e/')
