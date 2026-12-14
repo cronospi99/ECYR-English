@@ -1880,7 +1880,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       const ph = Math.atan2(x, z);
       const fl = smooth(B.hipY, B.kneeY, y);
       // bajo un abrigo, lo que tapa la prenda exterior se recoge para no atravesarla
-      const cov = outerProf ? smooth((outerProf[0] as [number, number])[1] - 0.01 * u, (outerProf[0] as [number, number])[1] + 0.05 * u, y) : 0;
+      const cov = outerProf ? smooth((outerProf[0] as [number, number])[1] - 0.07 * u, (outerProf[0] as [number, number])[1] - 0.005 * u, y) : 0;
       const k2 = (1 + (0.07 * Math.sin(ph * 9) + 0.03 * Math.sin(ph * 4 + 1.3)) * fl * (1 - cov)) * (1 - 0.14 * cov);
       let xx = x * k2, yy = y + 0.012 * u * Math.sin(ph * 9) * fl * fl, zz = z * k2 * (B.dz + 0.12 - 0.1 * cov);
       if (sitting) [xx, yy, zz] = sitFold(xx, yy, zz);
