@@ -24,7 +24,7 @@ export function planner(w: World, z0: number, sx: number) {
   const blocked = (x0: number, x1: number, y0: number, y1: number, floorDepth = 0) => w.frames.some((f) => {
     const hung = f.mount === 'wall';
     if (!hung && f.zb > z0 + 0.9 + floorDepth) return false;
-    const m = hung ? (f.type === 'window' ? 0.36 : f.type === 'door' ? 0.3 : 0.1) : 0.08;
+    const m = hung ? (f.type === 'window' ? 0.36 : f.type === 'door' && floorDepth > 0 ? 0.3 : 0.1) : 0.08;
     return f.x0 - m < x1 && f.x1 + m > x0 && f.y0 - m < y1 && Math.max(f.y1, f.top) + (hung ? m : f.type === 'sofa' || f.type === 'armchair' ? 0.4 : 0.15) > y0;
   });
   const visible = (x0: number, x1: number, y1: number) =>
