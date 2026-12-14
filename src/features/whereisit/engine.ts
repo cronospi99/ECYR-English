@@ -1,5 +1,6 @@
 import raw from '@/content/generated/where-is-it.json';
-import { isRelation, RELATIONS, ROOM, type Box, type Relation } from './relations';
+import { check, isRelation, place, RELATIONS, ROOM, type Box, type Relation } from './relations';
+import { logical } from './logic';
 
 export interface AnchorDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; prop?: string; x: number; y: number; w: number; h: number; z: number; surface: boolean; container: boolean }
 export interface ObjectDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; w: number; h: number }
@@ -31,7 +32,7 @@ export const ROOMS = DATA.scenes.map((s) => s.id);
  * there is a choice. Without a room (old mixed mode): the chosen level first, then easier levels, then anything left.
  */
 export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: string | null): ItemDef[] {
-  const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene) && (!scene || i.scene === scene));
+  const valid = DATA.items.filter((i) => i.mode === mode && sceneOf(i.scene) && (!scene || i.scene === scene) && itemIsLogical(i));
   const rank = (l: string) => LEVELS.indexOf(l as (typeof LEVELS)[number]);
   const target = rank(level);
   if (!scene) {
@@ -59,7 +60,10 @@ export function buildRound(level: string, mode: Mode, n = ROUND_LENGTH, scene?: 
   take(2, false); take(99, false); take(99, true);
   return shuffle(picked);
 }
-export const countFor = (level: string, mode: Mode) => DATA.items.filter((i) => i.mode === mode && i.level === level).length;
+export const countFor = (level: string, mode: Mode) => DATA.items.filter((i) => i.mode === mode && i.level === level && itemIsLogical(i)).length;
+/** False for an item whose answer would teach an illogical placement ("the teddy bear is in the armchair"). It stays in
+ *  the content but is never shown. */
+export const itemIsLogical = (it: ItemDef) => stepsOf(it).every((s) => logical(it.scene, s.object, s.relation, s.anchors[0]));
 
 // --- round state (pure, so a team mode can reuse it later) ---------------------------------------
 export interface RoundState { items: ItemDef[]; index: number; score: number; streak: number; best: number; correct: number; done: boolean }
@@ -90,8 +94,12 @@ export function anchorPhrase(scene: SceneDef, ids: string[], relation: string): 
 export function instruction(scene: SceneDef, s: Step): string {
   return `Put the ${scene.objects.find((o) => o.id === s.object)?.word ?? s.object} ${s.relation} ${anchorPhrase(scene, s.anchors, s.relation)}.`;
 }
-export const sentence = (scene: SceneDef, obj: string, relation: string, ids: string[]) =>
-  `The ${scene.objects.find((o) => o.id === obj)?.word ?? obj} is ${relation} ${anchorPhrase(scene, ids, relation)}.`;
+/** Object words that take "are" (a pair of things). */
+export const PLURAL = new Set(['scissors', 'glasses', 'slippers', 'socks', 'shoes']);
+export const sentence = (scene: SceneDef, obj: string, relation: string, ids: string[]) => {
+  const w = scene.objects.find((o) => o.id === obj)?.word ?? obj;
+  return `The ${w} ${PLURAL.has(w) ? 'are' : 'is'} ${relation} ${anchorPhrase(scene, ids, relation)}.`;
+};
 
 /** Anchor ids a relation needs (between: 2, among: 3), borrowing other anchors of the scene when the item has fewer. */
 export function anchorsForRelation(scene: SceneDef, relation: string, ids: string[]): string[] {
@@ -128,6 +136,16 @@ export function optionsFor(scene: SceneDef, it: ItemDef): { options: Option[]; c
   }
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z ]/g, '').trim();
   let correct = -1;
+  const keyed = typeof it.answer === 'number' ? it.answer : -1;
+  // swap any wrong option that is illogical in real life for a logical wrong one about the same furniture
+  const used = new Set(opts.map((o) => o.relation));
+  opts = opts.map((o, i) => {
+    if (i === keyed || o.relation === it.relation || !o.relation || logical(scene.id, it.object, o.relation, anchorOf(scene, o.label) ?? it.anchors[0])) return o;
+    const alt = (SWAP[it.relation] ?? SWAP_ANY).concat(SWAP_ANY).find((r) => !used.has(r as Relation) && r !== it.relation && logical(scene.id, it.object, r, it.anchors[0]) && wrongAt(scene, it, r));
+    if (!alt) return o;
+    used.add(alt as Relation);
+    return { label: sentence(scene, it.object, alt, anchorsForRelation(scene, alt, it.anchors)), relation: alt as Relation };
+  });
   if (typeof it.answer === 'number') correct = it.answer;
   else if (typeof it.answer === 'string') {
     const a = it.answer;
@@ -136,6 +154,33 @@ export function optionsFor(scene: SceneDef, it: ItemDef): { options: Option[]; c
   }
   if (correct < 0) correct = opts.findIndex((o) => o.relation === it.relation);
   return { options: opts, correct: Math.max(0, correct) };
+}
+
+/** Logical wrong options to try, by the correct relation (each is false where the correct one is true). */
+const SWAP: Record<string, string[]> = {
+  in: ['next to', 'in front of', 'on', 'under'], inside: ['next to', 'in front of', 'on'], within: ['next to', 'in front of'],
+  on: ['under', 'next to', 'in front of', 'in'], 'on top of': ['under', 'next to', 'in front of'],
+  under: ['on', 'next to', 'in front of'], beneath: ['on', 'next to', 'in front of'], underneath: ['on top of', 'next to', 'in front of'],
+  below: ['next to', 'in front of', 'opposite'], behind: ['in front of', 'next to', 'on'], 'in front of': ['behind', 'next to'],
+};
+const SWAP_ANY = ['next to', 'in front of', 'behind', 'opposite'];
+/** True when relation r is false where the item's object sits (so a swapped-in wrong option stays wrong). */
+function wrongAt(scene: SceneDef, it: ItemDef, r: string): boolean {
+  const def = scene.objects.find((o) => o.id === it.object);
+  if (!def || !isRelation(r)) return false;
+  const ids = anchorsForRelation(scene, it.relation, it.anchors);
+  const A = ids.map((i) => anchorBox(scene, i)).filter((b): b is Box => !!b);
+  const others = scene.anchors.filter((a) => !ids.includes(a.id)).map((a) => anchorBox(scene, a.id) as Box);
+  const pl = place(it.relation, def, A, others);
+  const B = anchorsForRelation(scene, r, it.anchors).map((i) => anchorBox(scene, i)).filter((b): b is Box => !!b);
+  return !check(r, { x: pl.x, y: pl.y, w: def.w, h: def.h, z: pl.z }, B);
+}
+/** The anchor a hand-written option talks about (its last "the <word>"). */
+function anchorOf(scene: SceneDef, label: string): string | undefined {
+  const t = label.toLowerCase();
+  let best: AnchorDef | undefined; let at = -1;
+  for (const a of scene.anchors) { const i = t.lastIndexOf(`the ${a.word.toLowerCase()}`); if (i > at || (i === at && i >= 0 && best && a.word.length > best.word.length)) { at = i; best = a; } }
+  return at >= 0 ? best?.id : undefined;
 }
 
 export type Layer = 'auto' | 'back' | 'front';

@@ -8,6 +8,35 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WHERE IS IT: PREPOSICIONES LÓGICAS Y HABITACIONES LLENAS
+======================================================================
+
+Sin pasos en Supabase. No se borró ningún ejercicio, texto ni audio.
+
+  • Preposiciones lógicas: cada objeto solo aparece con la preposición
+    que tiene sentido en la vida real (el osito va ON the sofa, nunca IN;
+    nada va "on top of the window" ni "behind the mirror"). Las reglas
+    están en src/features/whereisit/logic.ts.
+  • 4 ejercicios ilógicos quedan ocultos, no borrados: "teddy bear in
+    the armchair" (lr-15, lr-68) y "cat in the sink" (ba-08, ba-51).
+  • Unas 70 opciones incorrectas ilógicas se cambian al jugar por otras
+    lógicas que siguen siendo incorrectas.
+  • Gramática: "The slippers / socks / shoes are..." (antes decía "is").
+  • Las etiquetas en 3D van sobre el borde de arriba de cada mueble, ya
+    no quedan tapadas ni encima del mueble de enfrente.
+  • Los objetos escondidos detrás de un mueble se ven como una silueta
+    suave (antes parecía estática de televisor).
+  • Lo que se pone en el sofá o el sillón queda al frente del cojín, no
+    hundido en el respaldo. Zapatos y pantuflas quedan apoyados sobre
+    la alfombra, con un contorno limpio al seleccionarlos.
+  • Más ambientación en las 6 habitaciones (solo decoración, sin palabras
+    nuevas del juego): repisas con jarrones y velas, espejo redondo,
+    toallero, tapete de baño, frascos y campana en la cocina, macetas en
+    la ventana, lámpara colgante, tablero de corcho, globo terráqueo,
+    láminas enmarcadas, calendario, dispensador de agua y perchero.
+
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT: HABITACIONES COMO CASAS REALES
 ======================================================================
 

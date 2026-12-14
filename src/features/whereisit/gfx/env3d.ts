@@ -6,6 +6,7 @@ import type { Builder, Mat } from './mesh';
 import { P } from './mesh';
 import { hitY, type World } from './layout';
 import { rng } from './anchors3d';
+import { roomDecor } from './decor3d';
 import { isMobile } from './support';
 
 export interface Look {
@@ -150,6 +151,7 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     if (bed) {
       const cx = (bed.x0 + bed.x1) / 2, cz = bed.zf + 0.35, W = (bed.x1 - bed.x0) * 1.15, D = 0.95;
       b.box(W, 0.012, D, { x: cx, y: 0.006, z: cz }, { c: 0x9c8e7a, r: 0.95, p: P.fabric }, 0.004);
+      (w.rugs ??= []).push([cx - W / 2, cz - D / 2, cx + W / 2, cz + D / 2, 0.0145]);
       b.quad(W - 0.1, D - 0.1, { x: cx, y: 0.0125, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
       b.quad(W - 0.22, D - 0.22, { x: cx, y: 0.0135, z: cz }, { c: 0xb7aa96, r: 0.97, p: P.fabric });
       b.quad(W - 0.26, D - 0.26, { x: cx, y: 0.0145, z: cz }, { c: 0xe2dbcf, r: 0.97, p: P.fabric });
@@ -176,11 +178,13 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
       const cx = (t.x0 + t.x1) / 2, cz = (t.zf + t.zb) / 2 - 0.2;
       const W = (t.x1 - t.x0) * 2.1, D = (t.zf - t.zb) * 3.2;
       b.box(W, 0.014, D, { x: cx, y: 0.007, z: cz }, { c: 0x8f7d68, r: 0.97, p: P.fabric }, 0.004);
+      (w.rugs ??= []).push([cx - W / 2, cz - D / 2, cx + W / 2, cz + D / 2, 0.0165]);
       b.quad(W - 0.12, D - 0.12, { x: cx, y: 0.0145, z: cz }, { c: 0xd8cdbb, r: 0.97, p: P.fabric });
       b.quad(W - 0.3, D - 0.3, { x: cx, y: 0.0155, z: cz }, { c: 0xa99780, r: 0.97, p: P.fabric });
       b.quad(W - 0.36, D - 0.36, { x: cx, y: 0.0165, z: cz }, { c: 0xdcd2c1, r: 0.97, p: P.fabric });
     }
   }
+  roomDecor(b, w, style, z0, sideX(w));
   return {
     sun: { dir: [-0.55, 1, 0.75], color: 0xfff0d8, intensity: 2.4 },
     hemi: { sky: 0xfff6e8, ground: 0x9a7a5a, intensity: 1.15 },

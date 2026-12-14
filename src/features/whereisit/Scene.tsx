@@ -248,7 +248,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
           title={opens(a) ? t(`Tap to open / close the ${a.word}`, `Toca para abrir o cerrar: ${a.word}`) : undefined}
           style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
-          {labels && <span className={`pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? 'bg-white/85 shadow-[0_1px_2px_rgb(0_0_0/0.25)]' : 'bg-white/80'}`}>{a.word}</span>}
+          {labels && <span className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (

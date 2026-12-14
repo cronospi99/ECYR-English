@@ -11,7 +11,8 @@ import * as T from 'three/webgpu';
 import { color, float, mix, normalLocal, screenUV, smoothstep, uniform, vec3 } from 'three/tsl';
 import type { ObjectDef, SceneDef } from '../engine';
 import type { Box } from '../relations';
-import { buildWorld, solve, type Hint, type Rest, type World } from './layout';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildWorld, floorAt, solve, type Hint, type Rest, type World } from './layout';
 import { Builder } from './mesh';
 import { anchorShadow, buildAnchor } from './anchors3d';
 import { buildBackdrop, type Look } from './env3d';
@@ -29,6 +30,8 @@ interface Obj {
   group: T.Group; body: Body; yaw: number;
   meshes: T.Mesh[]; ghost: T.Mesh; blob: T.Mesh; blobU: T.UniformNode<'float', number>;
   geos: T.BufferGeometry[]; solid: T.BufferGeometry;
+  /** the outline's shell: the solid with welded, smoothed normals so the halo hugs the shape in one piece */
+  hull: T.BufferGeometry | null;
   pulse: boolean; selected: boolean; phase: number; key: string; visible: boolean;
 }
 interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
@@ -37,6 +40,15 @@ interface Front { mesh: T.Mesh; u: T.UniformNode<'float', number>; cur: number }
 interface DoorPart { mesh: T.Mesh; axis: 'x' | 'y' | 'z'; angle: number; base: number; band?: [number, number]; cur: number }
 interface Doors { parts: DoorPart[]; cur: number }
 const ease = (t: number) => t * t * (3 - 2 * t);
+/** Same shape, vertices welded so every corner has one averaged normal: grown along it, the outline stays closed. */
+function hullOf(g: T.BufferGeometry): T.BufferGeometry {
+  const p = new T.BufferGeometry();
+  p.setAttribute('position', g.getAttribute('position'));
+  if (g.index) p.setIndex(g.index);
+  const w = mergeVertices(p, 1e-3);
+  w.computeVertexNormals();
+  return w;
+}
 
 const KILL_MS = 4000;
 let created = 0, disposed = 0;
@@ -367,7 +379,7 @@ export class Engine {
     this.root.add(group, blob);
     const sideways = SIDEWAYS.has(type);
     return {
-      id: def.id, type, def, group, meshes, ghost, blob, blobU, geos, solid,
+      id: def.id, type, def, group, meshes, ghost, blob, blobU, geos, solid, hull: null,
       body: newBody({ x: 0, y: 0, z: 0, s: 1, support: 'floor' }), yaw: sideways ? -2.76 : -0.35,
       pulse: false, selected: false, phase: Math.random() * 6, key: '', visible: true,
     };
@@ -388,6 +400,8 @@ export class Engine {
     const r = solve(this.world!, box, DIMS[objType(def)], hint);
     // a kite always flies
     if (FLOATS.has(objType(def)) && r.support === 'floor' && !hint) return { ...r, y: r.y + r.s * 0.4, support: 'air' };
+    // standing on a rug: on its pile, not sunk into it
+    if ((r.support === 'floor' || r.support === 'under') && r.y < 0.03) return { ...r, y: Math.max(r.y, floorAt(this.world!, r.x, r.z)) };
     return r;
   }
 
@@ -490,12 +504,16 @@ export class Engine {
     // halo (selection / pulse); hidden parts of a pulsing object glow yellow through the furniture
     this.ghostU.value.setHex(haloOn?.pulse ? 0xffd23f : 0xffffff);
     if (haloOn) {
-      if (this.halo.parent !== haloOn.group) { this.halo.removeFromParent(); haloOn.group.add(this.halo); this.halo.geometry = haloOn.solid; }
+      if (this.halo.parent !== haloOn.group) {
+        this.halo.removeFromParent(); haloOn.group.add(this.halo);
+        if (!haloOn.hull) { haloOn.hull = hullOf(haloOn.solid); haloOn.geos.push(haloOn.hull); }
+        this.halo.geometry = haloOn.hull;
+      }
       this.halo.visible = haloOn.visible;
       this.haloU.color.value.setHex(haloOn.selected && !haloOn.pulse ? 0x2f7df0 : 0xffc400);
       const k = this.reduced ? 1 : 0.5 + 0.5 * Math.sin(this.clock * 7);
       this.haloU.alpha.value = haloOn.pulse ? 0.45 + 0.45 * k : 0.85;
-      this.haloU.width.value = haloOn.pulse ? 0.03 + 0.03 * k : 0.035;
+      this.haloU.width.value = haloOn.pulse ? 0.03 + 0.03 * k : 0.028;
     } else if (this.halo.visible) { this.halo.visible = false; this.halo.removeFromParent(); }
     // container fronts fade while something is inside
     for (const [id, f] of this.fronts) {
