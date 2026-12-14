@@ -67,11 +67,31 @@ test('fotos Wear Them!', async ({ page }, info) => {
           }
         }
       }
-      return { heroes, starts, icons, ms };
+      // caras de cerca (retrato) y accesorios puestos
+      const faces: string[] = [], accHeroes: string[] = [], accIcons: string[] = [];
+      const ftp = ft as unknown as { portrait: (t: unknown, px: number) => Promise<string> };
+      for (const s of ['summer', 'winter']) for (const who of ['man', 'woman']) for (const seed of [11, 29, 47]) faces.push(await ftp.portrait(w.makeOutfit(s, who, seed).start, 420));
+      type It = { key: string; colors: string[]; fem?: boolean; layer: string; apply: (t: unknown, c: unknown) => unknown };
+      const I = (w as unknown as { ITEMS: Record<string, It> }).ITEMS;
+      const put = (t: unknown, ks: [string, string | null][]) => ks.reduce((acc, [k, c]) => (I[k] as It).apply(acc, c), t);
+      for (const seed of [11, 29]) {
+        accHeroes.push(await ft.hero(put(w.makeOutfit('spring', 'man', seed).start, [['shirt', 'blue'], ['pants', 'navy'], ['tie', 'red'], ['watch', null], ['glasses', null]]), 900));
+        accHeroes.push(await ft.hero(put(w.makeOutfit('summer', 'woman', seed).start, [['tshirt', 'green'], ['skirt', 'navy'], ['necklace', null], ['earrings', null], ['watch', null], ['handbag', 'red']]), 900));
+        accHeroes.push(await ft.hero(put(w.makeOutfit('spring', 'woman', seed).start, [['shirt', 'pink'], ['skirt', 'black'], ['rainJacket', 'yellow'], ['watch', null], ['handbag', 'black']]), 900));
+        accHeroes.push(await ft.hero(put(w.makeOutfit('winter', 'man', seed).start, [['sweater', 'red'], ['jeans', 'blue'], ['coat', 'brown'], ['glasses', null], ['watch', null]]), 900));
+      }
+      for (const k of ['watch', 'glasses', 'necklace', 'earrings', 'tie', 'handbag']) {
+        const it = I[k] as It;
+        accIcons.push(await ft.garment(w.iconTraits(it, it.colors[0] ?? null, it.fem ? 'woman' : 'man'), it.layer, 200));
+      }
+      return { heroes, starts, icons, ms, faces, accHeroes, accIcons };
     });
     console.log(`TIMING hero ms ${res.ms.join(',')}`);
     await emit(page, proj, { name: 'heroes', urls: res.heroes, cols: 8, cell: [245, 450] });
-    await emit(page, proj, { name: 'faces', urls: res.starts, cols: 4, cell: [300, 300], crop: [0.28, 0.02, 0.44, 0.24] });
+    await emit(page, proj, { name: 'faces', urls: res.faces, cols: 6, cell: [300, 300] });
+    await emit(page, proj, { name: 'acc', urls: res.accHeroes, cols: 8, cell: [245, 450] });
+    await emit(page, proj, { name: 'accface', urls: res.accHeroes, cols: 8, cell: [240, 240], crop: [0.32, 0.13, 0.36, 0.2] });
+    await emit(page, proj, { name: 'accicons', urls: res.accIcons, cols: 6, cell: [150, 150] });
     await emit(page, proj, { name: 'starts', urls: res.starts, cols: 8, cell: [245, 450] });
     await emit(page, proj, { name: 'icons', urls: res.icons, cols: 6, cell: [150, 150] });
     // pantalla del juego (escritorio y celular)
