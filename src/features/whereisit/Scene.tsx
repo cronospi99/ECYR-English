@@ -237,6 +237,18 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
   const opens = (a: AnchorDef) => is3D && OPENS_RE.test(a.word);
+  // 3D labels sit on each piece's top edge; two neighbours at the same height would cover each other, so the later one moves down a line
+  const drop = new Map<string, number>();
+  if (is3D && labels) {
+    const placed: { cx: number; y: number; half: number }[] = [];
+    for (const a of scene.anchors) {
+      const cx = (a.x + a.w / 2) * width, half = a.word.length * 3.1 + 8;
+      let y = a.y * H, d = 0;
+      while (d < 3 && placed.some((p) => Math.abs(p.cx - cx) < p.half + half + 2 && Math.abs(p.y - y) < 17)) { d++; y += 18; }
+      drop.set(a.id, d * 18);
+      placed.push({ cx, y, half });
+    }
+  }
   return (
     <div ref={ref} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} data-turned={turned ? '1' : '0'}
       onPointerDown={orbit.onPointerDown} onPointerMove={orbit.onPointerMove} onPointerUp={orbit.onPointerUp} onPointerCancel={orbit.onPointerUp}
@@ -248,7 +260,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
           title={opens(a) ? t(`Tap to open / close the ${a.word}`, `Toca para abrir o cerrar: ${a.word}`) : undefined}
           style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
-          {labels && <span className={`pointer-events-none absolute top-full left-1/2 -mt-0.5 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? 'bg-white/85 shadow-[0_1px_2px_rgb(0_0_0/0.25)]' : 'bg-white/80'}`}>{a.word}</span>}
+          {labels && <span style={drop.get(a.id) ? { marginTop: drop.get(a.id) } : undefined} className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (

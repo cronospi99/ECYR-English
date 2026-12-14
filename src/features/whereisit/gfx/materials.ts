@@ -4,7 +4,7 @@
  * tablas del suelo, el tejido, la hierba, los ladrillos, azulejos, adoquines, el agua... sin ninguna textura.
  * Así la escena estática entera es 1 draw call (+ vidrio, emisivos y frentes de contenedores).
  */
-import { BackSide, DoubleSide, GreaterDepth, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
+import { BackSide, CustomBlending, DoubleSide, GreaterDepth, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, ZeroFactor, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
   bumpMap, Fn, If, abs, attribute, clamp, dot, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
   positionLocal, positionViewDirection, pow, sin, smoothstep, step, uniform, uv, vec3, max,
@@ -268,18 +268,23 @@ export function haloMaterial(color: UniformNode<'color', unknown>, width: Unifor
 }
 
 /**
- * X-ray: the parts of a loose object hidden behind furniture are drawn as a stippled rim so it can still be found.
- * Opaque pass + alpha hash (no blending) drawn BEFORE the object itself (renderOrder), so it only shows where the
- * scene hides the object, never the object's own back parts.
+ * X-ray: the parts of a loose object hidden behind furniture show as a soft, smooth silhouette (brighter at the rim)
+ * so it can still be found. It stays in the opaque pass (transparent false, so its renderOrder puts it BEFORE the
+ * object itself and it only shows where the scene hides the object) but blends smoothly: no dithering, no "static".
  */
 export function ghostMaterial(color: UniformNode<'color', unknown>) {
   const m = new MeshBasicNodeMaterial();
   m.depthWrite = false;
   m.depthFunc = GreaterDepth;
-  m.alphaHash = true;
-  const fres = pow(oneMinus(clamp(abs(dot(normalView, positionViewDirection)), 0, 1)), 1.5);
+  m.transparent = false;
+  m.blending = CustomBlending;
+  m.blendSrc = SrcAlphaFactor;
+  m.blendDst = OneMinusSrcAlphaFactor;
+  m.blendSrcAlpha = ZeroFactor;
+  m.blendDstAlpha = OneFactor;
+  const fres = pow(oneMinus(clamp(abs(dot(normalView, positionViewDirection)), 0, 1)), 2);
   m.colorNode = color;
-  m.opacityNode = fres.mul(0.7).add(0.18);
+  m.opacityNode = fres.mul(0.5).add(0.2);
   return m;
 }
 

@@ -4567,9 +4567,9 @@
     "washer"
    ],
    "options": [
-    "The socks is on the washing machine.",
-    "The socks is in the washing machine.",
-    "The socks is behind the washing machine."
+    "The socks are on the washing machine.",
+    "The socks are in the washing machine.",
+    "The socks are behind the washing machine."
    ],
    "answer": 1
   },
@@ -4601,9 +4601,9 @@
     "toilet"
    ],
    "options": [
-    "The slippers is on the toilet.",
-    "The slippers is in front of the toilet.",
-    "The slippers is next to the toilet."
+    "The slippers are on the toilet.",
+    "The slippers are in front of the toilet.",
+    "The slippers are next to the toilet."
    ],
    "answer": 2
   },
@@ -4703,9 +4703,9 @@
     "sink"
    ],
    "options": [
-    "The slippers is behind the sink.",
-    "The slippers is on the sink.",
-    "The slippers is in front of the sink."
+    "The slippers are behind the sink.",
+    "The slippers are on the sink.",
+    "The slippers are in front of the sink."
    ],
    "answer": 2
   },
@@ -4771,9 +4771,9 @@
     "washer"
    ],
    "options": [
-    "The socks is outside the washing machine.",
-    "The socks is inside the washing machine.",
-    "The socks is on the washing machine."
+    "The socks are outside the washing machine.",
+    "The socks are inside the washing machine.",
+    "The socks are on the washing machine."
    ],
    "answer": 1
   },
@@ -4839,9 +4839,9 @@
     "shower"
    ],
    "options": [
-    "The slippers is near the shower.",
-    "The slippers is far from the shower.",
-    "The slippers is on the shower."
+    "The slippers are near the shower.",
+    "The slippers are far from the shower.",
+    "The slippers are on the shower."
    ],
    "answer": 0
   },
@@ -4873,9 +4873,9 @@
     "bin"
    ],
    "options": [
-    "The socks is far from the bin.",
-    "The socks is near the bin.",
-    "The socks is on the bin."
+    "The socks are far from the bin.",
+    "The socks are near the bin.",
+    "The socks are on the bin."
    ],
    "answer": 1
   },
@@ -4941,9 +4941,9 @@
     "toilet"
    ],
    "options": [
-    "The slippers is beside the toilet.",
-    "The slippers is on the toilet.",
-    "The slippers is behind the toilet."
+    "The slippers are beside the toilet.",
+    "The slippers are on the toilet.",
+    "The slippers are behind the toilet."
    ],
    "answer": 0
   },
@@ -5043,9 +5043,9 @@
     "washer"
    ],
    "options": [
-    "The socks is within the washing machine.",
-    "The socks is outside the washing machine.",
-    "The socks is behind the washing machine."
+    "The socks are within the washing machine.",
+    "The socks are outside the washing machine.",
+    "The socks are behind the washing machine."
    ],
    "answer": 0
   },
@@ -5094,9 +5094,9 @@
     "toilet"
    ],
    "options": [
-    "The slippers is alongside the toilet.",
-    "The slippers is across from the toilet.",
-    "The slippers is on top of the toilet."
+    "The slippers are alongside the toilet.",
+    "The slippers are across from the toilet.",
+    "The slippers are on top of the toilet."
    ],
    "answer": 0
   },
@@ -5747,9 +5747,9 @@
     "bed"
    ],
    "options": [
-    "The slippers is on the bed.",
-    "The slippers is in front of the bed.",
-    "The slippers is under the bed."
+    "The slippers are on the bed.",
+    "The slippers are in front of the bed.",
+    "The slippers are under the bed."
    ],
    "answer": 2
   },
@@ -5764,9 +5764,9 @@
     "wardrobe"
    ],
    "options": [
-    "The shoes is on the wardrobe.",
-    "The shoes is in the wardrobe.",
-    "The shoes is behind the wardrobe."
+    "The shoes are on the wardrobe.",
+    "The shoes are in the wardrobe.",
+    "The shoes are behind the wardrobe."
    ],
    "answer": 1
   },
@@ -5781,9 +5781,9 @@
     "chest"
    ],
    "options": [
-    "The socks is in the chest of drawers.",
-    "The socks is on the chest of drawers.",
-    "The socks is behind the chest of drawers."
+    "The socks are in the chest of drawers.",
+    "The socks are on the chest of drawers.",
+    "The socks are behind the chest of drawers."
    ],
    "answer": 0
   },
@@ -5900,9 +5900,9 @@
     "bed"
    ],
    "options": [
-    "The shoes is on the bed.",
-    "The shoes is in front of the bed.",
-    "The shoes is under the bed."
+    "The shoes are on the bed.",
+    "The shoes are in front of the bed.",
+    "The shoes are under the bed."
    ],
    "answer": 2
   },
@@ -6019,9 +6019,9 @@
     "wardrobe"
    ],
    "options": [
-    "The shoes is outside the wardrobe.",
-    "The shoes is inside the wardrobe.",
-    "The shoes is on the wardrobe."
+    "The shoes are outside the wardrobe.",
+    "The shoes are inside the wardrobe.",
+    "The shoes are on the wardrobe."
    ],
    "answer": 1
   },
@@ -6036,9 +6036,9 @@
     "chest"
    ],
    "options": [
-    "The socks is inside the chest of drawers.",
-    "The socks is outside the chest of drawers.",
-    "The socks is on the chest of drawers."
+    "The socks are inside the chest of drawers.",
+    "The socks are outside the chest of drawers.",
+    "The socks are on the chest of drawers."
    ],
    "answer": 0
   },
@@ -6104,9 +6104,9 @@
     "bed"
    ],
    "options": [
-    "The slippers is far from the bed.",
-    "The slippers is on the bed.",
-    "The slippers is near the bed."
+    "The slippers are far from the bed.",
+    "The slippers are on the bed.",
+    "The slippers are near the bed."
    ],
    "answer": 2
   },
@@ -6240,9 +6240,9 @@
     "bed"
    ],
    "options": [
-    "The shoes is beside the bed.",
-    "The shoes is on the bed.",
-    "The shoes is behind the bed."
+    "The shoes are beside the bed.",
+    "The shoes are on the bed.",
+    "The shoes are behind the bed."
    ],
    "answer": 0
   },
@@ -6291,9 +6291,9 @@
     "bed"
    ],
    "options": [
-    "The slippers is beneath the bed.",
-    "The slippers is above the bed.",
-    "The slippers is on top of the bed."
+    "The slippers are beneath the bed.",
+    "The slippers are above the bed.",
+    "The slippers are on top of the bed."
    ],
    "answer": 0
   },
@@ -6325,9 +6325,9 @@
     "bed"
    ],
    "options": [
-    "The shoes is on top of the bed.",
-    "The shoes is underneath the bed.",
-    "The shoes is beside the bed."
+    "The shoes are on top of the bed.",
+    "The shoes are underneath the bed.",
+    "The shoes are beside the bed."
    ],
    "answer": 1
   },
@@ -6342,9 +6342,9 @@
     "chest"
    ],
    "options": [
-    "The socks is within the chest of drawers.",
-    "The socks is outside the chest of drawers.",
-    "The socks is behind the chest of drawers."
+    "The socks are within the chest of drawers.",
+    "The socks are outside the chest of drawers.",
+    "The socks are behind the chest of drawers."
    ],
    "answer": 0
   },
@@ -6376,9 +6376,9 @@
     "wardrobe"
    ],
    "options": [
-    "The shoes is outside the wardrobe.",
-    "The shoes is within the wardrobe.",
-    "The shoes is behind the wardrobe."
+    "The shoes are outside the wardrobe.",
+    "The shoes are within the wardrobe.",
+    "The shoes are behind the wardrobe."
    ],
    "answer": 1
   },
@@ -6410,9 +6410,9 @@
     "bed"
    ],
    "options": [
-    "The slippers is across from the bed.",
-    "The slippers is on top of the bed.",
-    "The slippers is alongside the bed."
+    "The slippers are across from the bed.",
+    "The slippers are on top of the bed.",
+    "The slippers are alongside the bed."
    ],
    "answer": 2
   },

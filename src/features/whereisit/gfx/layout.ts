@@ -116,8 +116,8 @@ export const TYPE: Record<AnchorType, TypeInfo> = {
   whiteboard: { wall: true, d: () => 0.08 }, door: { wall: true, d: () => 0.08 },
   bookshelf: { hug: true, solid: true, d: () => 0.42, shelves: [0.05, 0.37, 0.69] },
   chest: { hug: true, solid: true, d: () => 0.55, shelves: [0.12, 0.42, 0.7], fade: true },
-  sofa: { hug: true, solid: true, d: R(0.5, 0.9, 1.1), seat: 0.84 },
-  armchair: { solid: true, d: R(0.9, 0.8, 1.0), shelves: [0.62], seat: 0.62 },
+  sofa: { hug: true, solid: true, d: R(0.5, 0.9, 1.1), seat: 0.84, topZ: [0.52, 0.96] },
+  armchair: { solid: true, d: R(0.9, 0.8, 1.0), shelves: [0.62], seat: 0.62, topZ: [0.48, 0.96] },
   table: { d: R(0.62, 0.5, 1.4), clear: 0.86 },
   lamp: { solid: true, d: (w) => w, foot: 0.45 },
   tv: { hug: true, solid: true, d: () => 0.5 },
@@ -174,7 +174,13 @@ export interface Frame {
   /** z range (absolute) of its top surface when it is not the whole footprint */
   topZ?: [number, number];
 }
-export interface World { kind: Kind; cam: Cam; wallZ: number; backLine: number; frames: Frame[]; nearZ: number }
+export interface World {
+  kind: Kind; cam: Cam; wallZ: number; backLine: number; frames: Frame[]; nearZ: number;
+  /** rugs on the floor (x0, z0, x1, z1, top y): things standing there rest on the pile, not sunk into it */
+  rugs?: [number, number, number, number, number][];
+}
+/** Floor height at (x, z): the top of a rug there, else 0. */
+export const floorAt = (w: World, x: number, z: number) => (w.rugs ?? []).reduce((y, [x0, z0, x1, z1, t]) => (x >= x0 && x <= x1 && z >= z0 && z <= z1 ? Math.max(y, t) : y), 0);
 
 const WALL_TYPES = new Set<AnchorType>(['window', 'picture', 'clock', 'whiteboard', 'door', 'mirror']);
 
@@ -388,7 +394,9 @@ function inside(w: World, o: Box, dims: Dims, f: Frame): Rest {
   const s = Math.min(s0, fitH, ((f.x1 - f.x0 - 2 * inset) * 0.9) / Math.max(0.2, dims.w), f.mount === 'flat' ? Infinity : ((depth * 0.85) / Math.max(0.2, dims.d)));
   const r = (s * Math.max(dims.w, dims.d)) / 2;
   const x = clampN(p[0], f.x0 + inset + r, f.x1 - inset - r);
-  const z = clampN(p[2], f.zb + r + depth * 0.06, f.zf - r - depth * 0.1);
+  // seats (armchair): on the front of the cushion, never sunk into the backrest
+  const [zb0, zf0] = f.topZ ?? [f.zb, f.zf];
+  const z = f.topZ ? clampN(p[2], zb0 + r, zf0 - r) : clampN(p[2], f.zb + r + depth * 0.06, f.zf - r - depth * 0.1);
   p = [x, shelf, z];
   return { x: p[0], y: p[1], z: p[2], s, support: f.water ? 'water' : 'in', anchor: f.id };
 }

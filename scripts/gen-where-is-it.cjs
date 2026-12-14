@@ -34,7 +34,7 @@ const O = (id, word, art, emoji) => {
   return { id, word, art, crop: DIMS[art], w, h: r3(w * 16 / (10 * aspect(art))) };
 };
 
-const PL = new Set(['scissors', 'glasses']); // plural object words take "are"
+const PL = new Set(['scissors', 'glasses', 'slippers', 'socks', 'shoes']); // plural object words take "are"
 const scenes = [];
 const itemsAll = [];
 
