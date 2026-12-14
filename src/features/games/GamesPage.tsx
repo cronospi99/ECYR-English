@@ -12,6 +12,7 @@ import { useGames, TRACKED_GAMES } from '@/store/games';
 import { GameProgressView } from './GameProgress';
 import { GtleGallery } from '@/features/learn/inserts/Gtle';
 import { LiveGames } from './LiveGames';
+import { FavoriteButton } from './favorites';
 import { UiIcon } from '@/components/icons';
 
 export default function GamesPage() {
@@ -98,6 +99,7 @@ export default function GamesPage() {
 
 export function GameCard({ g, plays }: { g: ModuleEntry; plays: number }) {
   return (
+    <div className="relative">
     <Link to={`/play/${g.slug}`} className="group block">
       <Card className="h-full overflow-hidden transition-transform active:scale-[0.99]">
         <div
@@ -144,5 +146,7 @@ export function GameCard({ g, plays }: { g: ModuleEntry; plays: number }) {
         </div>
       </Card>
     </Link>
+    <FavoriteButton id={g.slug} name={g.title} className="top-3 right-3" />
+    </div>
   );
 }

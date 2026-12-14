@@ -3127,3 +3127,8 @@ Contenido C2 ×3
 - Fluidez: el humo de llantas y el post-proceso ya no crean objetos en cada cuadro (menos pausas del recolector de memoria en celulares), y el humo sigue la altura del taxi en las rampas.
 - Costo: 1 a 5 dibujos extra solo cuando el efecto está activo; todo lo inactivo se oculta.
 - Probado: typecheck y build completo de Da World/Taxi Rush. No se pudo ver en pantalla: el navegador de pruebas disponible no tiene WebGL.
+
+== Portadas nuevas y juegos favoritos ==
+- Portadas nuevas para Taxi Rush, Border Hop, Find Them! y Where Is It? (Border Hop no tenía portada).
+- Juegos favoritos: en la página de juegos, la barra de arriba (donde estaban English Run y English Racers) muestra ahora tus favoritos, hasta 4. Cada juego tiene una estrella para marcarlo o quitarlo; si intentas añadir un quinto, un aviso te pide quitar uno. Por defecto los favoritos son English Run y English Racers. Se guardan en el dispositivo.
+- Probado: typecheck, build y prueba en navegador (añadir, límite de 4, quitar, recargar; 0 errores de consola).

@@ -28,6 +28,8 @@ interface SettingsState {
   /** Opt-in: calmer screens (no slides, bounces or confetti). Off by default: the app always animates. */
   reduceMotion: boolean;
   textSize: TextSize;
+  /** Favorite games shown in the Games bar (max 4). null = never customised (English Run and Racers). */
+  favoriteGames: string[] | null;
   /** Darker secondary text and separators. */
   moreContrast: boolean;
   setTheme: (t: ThemePref) => void;
@@ -65,6 +67,7 @@ export const useSettings = create<SettingsState>()(
       practiceSandbox: false,
       reduceMotion: false,
       textSize: 'normal',
+      favoriteGames: null,
       moreContrast: false,
       setTheme: (theme) => {
         applyTheme(theme);
