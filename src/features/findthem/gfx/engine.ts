@@ -424,7 +424,7 @@ class Engine {
    */
   renderHero(t: Traits, h: number): HTMLCanvasElement {
     const r = this.renderer;
-    const model = buildPerson(t);
+    const model = buildPerson(t, { hq: true });
     model.root.rotation.y = YAW;
     const cam = this.frameCam(HERO_W, HERO_H, 0.05);
     const w = Math.round((h * HERO_W) / HERO_H);
@@ -460,7 +460,7 @@ class Engine {
    */
   renderGarment(t: Traits, layer: WearLayer, px: number): HTMLCanvasElement {
     const r = this.renderer;
-    const model = buildPerson(t, { isolate: layer });
+    const model = buildPerson(t, { isolate: layer, hq: true });
     model.root.rotation.y = layer === 'shoes' ? 0.55 : layer === 'hands' ? 0.25 : 0.18;
     model.root.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model.root);

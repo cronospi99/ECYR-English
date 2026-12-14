@@ -13,7 +13,7 @@ import { mulberry32, type BottomColor, type ClothColor, type Traits, type WearCo
 import { ACCENT, BOTTOM_ALBEDO, CLOTH_ALBEDO, mixHex, HAIR_ALBEDO } from './palette';
 import {
   acetateMat, blushMat, clothMat, eyeWhiteMat, flatMat, glintMat, hairMat, irisMat, leatherMat, lensMat,
-  metalMat, mouthMat, rubberMat, skinMat, skinShade, sneakerMat, stubbleMat, tattooMat, type ClothSpec,
+  lipMat, metalMat, mouthMat, rubberMat, skinMat, skinShade, sneakerMat, stubbleMat, tattooMat, type ClothSpec,
 } from './materials';
 import { PATTERN_TILE, type Fabric } from './textures';
 
@@ -333,13 +333,16 @@ interface Body {
   thighR: number; kneeR: number; ankleR: number; legX: number; dz: number; fem: boolean; bust: number;
 }
 
-function bodyOf(t: Traits): Body {
+function bodyOf(t: Traits, hq = false): Body {
   const fem = t.gender === 'female';
   const S = H_SCALE[t.height] * A_SCALE[t.age];
   const FH = 2.133 * S;
-  const hr = HEAD_RATIO[t.age];
-  const headH = FH * hr * (t.age === 'child' ? 1 : 1);
-  const hh = headH / 2, hw = headH * 0.43, hd = headH * 0.46;
+  // En alta definición, proporciones más humanas: cabeza ~6,5 veces en la altura y cara más angosta.
+  const real = hq && t.age !== 'child';
+  const hr = HEAD_RATIO[t.age] * (real ? 0.84 : 1);
+  const headH = FH * hr;
+  const hh = headH / 2, hw = headH * (real ? 0.375 : 0.43), hd = headH * (real ? 0.45 : 0.46);
+  const neckBase = FH * HEAD_RATIO[t.age] * 0.43;
   const chinY = FH - headH;
   const headC = chinY + hh;
   const shY = chinY - headH * 0.1;
@@ -359,7 +362,7 @@ function bodyOf(t: Traits): Body {
     chestY: shY * 0.89, waistY: shY * 0.77, hipY: shY * 0.665, crotchY,
     kneeY: crotchY * 0.53, ankleY: FH * 0.04,
     sw, cw, ww, hipW, belly, armR: b.a * k * 0.5 * (t.build === 'muscular' ? 1.05 : 1.0) + 0.004,
-    neckR: hw * (t.build === 'muscular' ? 0.45 : 0.38),
+    neckR: neckBase * (t.build === 'muscular' ? 0.45 : 0.38) * (real ? 0.92 : 1),
     thighR, kneeR: thighR * 0.68, ankleR: thighR * 0.5, legX: hipW * 0.5,
     dz: t.build === 'stocky' ? 0.72 : t.build === 'muscular' ? 0.68 : 0.62, fem,
     bust: fem && (t.age === 'adult' || t.age === 'middle' || t.age === 'senior' || t.age === 'teen') ? 0.028 * S : 0,
@@ -422,6 +425,8 @@ export interface PoseOpts {
   walk?: number;
   /** Wear Them!: modela solo esta capa (icono de la prenda, "maniquí invisible"). */
   isolate?: WearLayer;
+  /** Alta definición (personaje grande de Wear Them!, retratos): más polígonos en cabeza, manos y prendas. */
+  hq?: boolean;
 }
 
 /**
@@ -451,7 +456,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const cheer = Math.min(1, Math.max(0, opts.cheer ?? 0));
   const sig = traitsSignature(t);
   const rng = mulberry32(hashStr(sig));
-  const B = bodyOf(t);
+  const B = bodyOf(t, !!(opts.hq || opts.portrait));
   const K = new Kit();
   K.isolate = opts.isolate;
   const { S } = B;
@@ -683,21 +688,77 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   head.rotation.x = t.age === 'senior' ? -0.06 : (rng() - 0.5) * 0.04; // el mayor se encorva pero mira al frente
   if (walkOn) head.rotation.y -= upper.rotation.y * 0.7; // la mirada se mantiene al frente
   upper.add(head);
-  const jawK = t.age === 'child' ? 0.12 : fem ? 0.26 : t.build === 'stocky' ? 0.14 : 0.2;
+  const hq = !!(opts.hq || opts.portrait);
+  const jawK = t.age === 'child' ? 0.12 : fem ? 0.24 : t.build === 'stocky' ? 0.14 : 0.19;
+  /** Elipsoide base del cráneo (pelo, barba y gorros se apoyan en él: no heredan nariz ni labios). */
   const headPt = (d: THREE.Vector3, r: number, out = new THREE.Vector3()) => {
     const jaw = d.y < 0 ? 1 - jawK * Math.pow(-d.y, 1.6) : 1;
     const back = d.z < 0 ? 0.96 : 1;
     const chin = d.y < -0.55 && d.z > 0 ? (-d.y - 0.55) * 0.12 : 0;
     return out.set(d.x * B.hw * jaw * r, d.y * B.hh * r, (d.z * B.hd * back + chin * B.hd) * r);
   };
-  /** Punto de la superficie de la cara para coordenadas frontales (ux, uy). */
-  const face = (ux: number, uy: number, lift = 0) => {
-    const d = v3(ux, uy, Math.sqrt(Math.max(0.02, 1 - ux * ux - uy * uy)));
-    return headPt(d, 1 + lift);
+  // ── modelado de la cara: campo de relieve suave (sumas de gaussianas anisótropas) sobre el elipsoide ──
+  // Coordenadas frontales: ux = d.x (derecha), uy = d.y (arriba). Ojos en uy ≈ −0.06, punta de la nariz −0.3,
+  // boca −0.46, mentón −0.76. Todo el relieve se apaga hacia los lados y la nuca (peso fz).
+  const G = (x: number, y: number, sx: number, sy: number) => Math.exp(-(x * x) / (sx * sx) - (y * y) / (sy * sy));
+  const kid = t.age === 'child';
+  const featK = kid ? 0.6 : 1; // los niños: rasgos más suaves
+  const noseK = (kid ? 0.6 : fem ? 0.85 : 1) * (t.build === 'stocky' ? 1.08 : 1);
+  const MOUTH_Y = -0.465, MOUTH_W = fem ? 0.185 : 0.2;
+  const mouthLine = (x: number) => MOUTH_Y + 0.024 * Math.pow(x / MOUTH_W, 2); // comisuras algo arriba: sonrisa suave
+  const sculpt = (d: THREE.Vector3): number => {
+    const ux = d.x, uy = d.y, ax = Math.abs(ux);
+    let k = 0;
+    // cráneo: occipital y parietales llenos, frente que se inclina hacia atrás arriba, sienes hundidas
+    k += 0.04 * smooth(0.1, -0.7, d.z) * smooth(-0.5, 0.3, uy);
+    k += 0.02 * smooth(0.3, 0.9, uy) * smooth(-0.2, 0.4, d.z) * -1;
+    k -= 0.035 * G(ax - 0.86, uy - 0.12, 0.14, 0.22) * smooth(-0.3, 0.2, d.z);
+    const fz = smooth(0.12, 0.62, d.z);
+    if (fz <= 0) return k;
+    let f = 0;
+    // arco superciliar y frente
+    f += 0.038 * featK * G(ux, uy - 0.13, 0.52, 0.07) * (fem ? 0.6 : 1);
+    f += 0.012 * G(ux, uy - 0.42, 0.5, 0.25);
+    // cuencas de los ojos (el párpado y el globo van dentro)
+    f -= 0.06 * featK * G(ax - 0.35, uy + 0.05, 0.17, 0.105);
+    f -= 0.025 * G(ax - 0.17, uy + 0.04, 0.06, 0.08); // lagrimal, junto al puente
+    // nariz: puente angosto que crece hacia la punta; aletas; columela; surco nasogeniano
+    {
+      const tN = Math.min(1, Math.max(0, (0.06 - uy) / 0.36));
+      const fade = uy > 0.06 ? G(0, uy - 0.06, 1, 0.06) : uy < -0.3 ? G(0, uy + 0.3, 1, 0.045) : 1;
+      const w = 0.055 + 0.055 * tN;
+      f += noseK * (0.025 + 0.16 * Math.pow(tN, 1.5)) * Math.exp(-(ux * ux) / (w * w)) * fade;
+      f += noseK * 0.05 * G(ax - 0.105, uy + 0.305, 0.065, 0.05); // aletas
+      f -= 0.02 * G(ax - 0.1, uy + 0.355, 0.04, 0.02); // fosas (sombra)
+      f -= 0.02 * featK * G(ax - 0.27, uy + 0.4, 0.035, 0.12) * (1 - smooth(-0.55, -0.62, uy));
+    }
+    // pómulos y mejillas (las mejillas se hunden un poco en el adulto delgado)
+    f += 0.04 * G(ax - 0.5, uy + 0.17, 0.17, 0.12);
+    if (!kid) f -= (t.build === 'slim' ? 0.025 : 0.012) * G(ax - 0.52, uy + 0.47, 0.13, 0.12);
+    else f += 0.02 * G(ax - 0.45, uy + 0.35, 0.2, 0.16);
+    // boca: filtrum, labios carnosos y línea de la boca; surco mentolabial y mentón
+    const ml = mouthLine(ux);
+    const inMouth = 1 - smooth(MOUTH_W * 0.8, MOUTH_W * 1.08, ax);
+    f -= 0.012 * G(ux, uy + 0.4, 0.03, 0.035);
+    f += 0.045 * featK * G(ux, uy - (ml + 0.028), MOUTH_W * 0.85, 0.032) * inMouth;
+    f += (fem ? 0.055 : 0.045) * featK * G(ux, uy - (ml - 0.04), MOUTH_W * 0.72, 0.038) * inMouth;
+    f -= 0.03 * G(ux, uy - ml, MOUTH_W * 1.05, 0.009);
+    f -= 0.025 * featK * G(ux, uy + 0.6, 0.16, 0.035);
+    f += (fem ? 0.04 : 0.06) * featK * G(ux, uy + 0.74, fem ? 0.15 : 0.2, 0.1);
+    // mandíbula: ángulo marcado en el hombre adulto
+    if (!fem && !kid) f += 0.02 * G(ax - 0.62, uy + 0.62, 0.12, 0.1);
+    return k + f * fz;
   };
+  /** Superficie de la cara (con relieve) en la dirección d. */
+  const facePt = (d: THREE.Vector3, r: number, out = new THREE.Vector3()) => headPt(d, r * (1 + sculpt(d)), out);
+  const faceDir = (ux: number, uy: number) => v3(ux, uy, Math.sqrt(Math.max(0.02, 1 - ux * ux - uy * uy)));
+  /** Punto de la superficie de la cara para coordenadas frontales (ux, uy). */
+  const face = (ux: number, uy: number, lift = 0) => facePt(faceDir(ux, uy), 1 + lift);
+  /** Normal real de la cara con relieve (diferencias finitas sobre la superficie). */
   const faceN = (ux: number, uy: number) => {
-    const d = v3(ux, uy, Math.sqrt(Math.max(0.02, 1 - ux * ux - uy * uy)));
-    return v3(d.x / B.hw, d.y / B.hh, d.z / B.hd).normalize();
+    const e = 0.012;
+    const a = face(ux + e, uy), b = face(ux - e, uy), c = face(ux, uy + e), dd = face(ux, uy - e);
+    return a.sub(b).cross(c.sub(dd)).normalize();
   };
   /** Sfera unidad deformada según la cabeza con radio r(dir) (pelo, barba). */
   const shell = (rf: (d: THREE.Vector3) => number, w = 40, h = 30): THREE.BufferGeometry => {
@@ -712,60 +773,132 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     g.computeVertexNormals();
     return g;
   };
-  const headG = shell(() => 1, 40, 30);
-  K.add(headG, skin, head);
+  /**
+   * Parche que se ciñe a la cara: rejilla en (ux, uy) entre y0(x) y y1(x), levantada `lift(x, v)` sobre la superficie
+   * (v ∈ [0,1] de y0 a y1). Labios, cejas, párpados pintados: siguen el relieve sin flotar.
+   */
+  const facePatch = (x0: number, x1: number, y0: (x: number) => number, y1: (x: number) => number, lift: (x: number, v: number) => number, nx = 18, ny = 6): THREE.BufferGeometry => {
+    const pos: number[] = [], idx: number[] = [], uv: number[] = [];
+    for (let j = 0; j <= ny; j++) {
+      for (let i = 0; i <= nx; i++) {
+        const x = x0 + ((x1 - x0) * i) / nx, v = j / ny;
+        const y = y0(x) + (y1(x) - y0(x)) * v;
+        const p = face(x, y, lift(x, v));
+        pos.push(p.x, p.y, p.z);
+        uv.push(i / nx, v);
+      }
+    }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+      idx.push(a, b, d, a, d, c);
+    }
+    const g = K.g(new THREE.BufferGeometry());
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  };
+  {
+    // cabeza con relieve: más fina en el personaje grande
+    const [w, h] = hq ? [128, 96] : [64, 48];
+    const g = K.g(new THREE.SphereGeometry(1, w, h, -Math.PI / 2));
+    const pos = g.getAttribute('position') as THREE.BufferAttribute;
+    const d = new THREE.Vector3(), o = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      d.set(pos.getX(i), pos.getY(i), pos.getZ(i)).normalize();
+      facePt(d, 1, o);
+      pos.setXYZ(i, o.x, o.y, o.z);
+    }
+    g.computeVertexNormals();
+    K.add(g, skin, head);
+  }
 
-  // orejas
+  // orejas: concha aplanada + hélice (borde enrollado) + lóbulo
   for (const sx of [-1, 1]) {
-    const ear = K.add(SPH(), skin, head, v3(sx * B.hw * 0.97, -B.hh * 0.1, -B.hd * 0.06), v3(B.hw * 0.11, B.hh * 0.21, B.hd * 0.17));
-    ear.rotation.y = sx * 0.35;
+    const ear = new THREE.Group();
+    ear.position.copy(v3(sx * B.hw * 0.95, -B.hh * 0.1, -B.hd * 0.08));
+    ear.rotation.y = sx * 0.42;
+    head.add(ear);
+    const eh = B.hh * 0.22, ew = B.hw * 0.13;
+    K.add(SPH(), skin, ear, v3(sx * ew * 0.25, 0, 0), v3(ew * 0.45, eh, ew * 1.0));
+    const rim = K.add(K.g(new THREE.TorusGeometry(1, 0.17, 8, hq ? 28 : 16, Math.PI * 1.45)), skin, ear, v3(sx * ew * 0.55, eh * 0.05, 0), v3(ew * 0.95, eh * 0.95, ew * 0.95));
+    rim.rotation.y = sx * Math.PI / 2;
+    rim.rotation.x = -Math.PI * 0.2;
+    K.add(SPH(), skin, ear, v3(sx * ew * 0.45, -eh * 0.78, ew * 0.1), v3(ew * 0.38, eh * 0.24, ew * 0.42));
+    K.add(SPH_LO(), skinShade(t.skin, 0.28, 'ear'), ear, v3(sx * ew * 0.62, -eh * 0.05, ew * 0.15), v3(ew * 0.2, eh * 0.4, ew * 0.35), false);
   }
   const orient = (m: THREE.Object3D, n: THREE.Vector3) => m.quaternion.setFromUnitVectors(Z, n);
 
-  // ojos
-  const eyeY = -0.06, eyeX = 0.36;
-  const eyeW = B.hw * (t.age === 'child' ? 0.195 : 0.17), eyeH = B.hw * (t.age === 'child' ? 0.23 : 0.2);
+  // ojos: globo dentro de la cuenca, iris con pupila, párpados (superior e inferior) que dan la forma almendrada
+  const eyeY = -0.06, eyeX = 0.35;
+  const eyeR = B.hw * (kid ? 0.15 : 0.128);
+  const eyeW = B.hw * (kid ? 0.195 : 0.17); // medida de referencia (gafas)
+  const lidMat = skin;
+  const browHex = mixHex(HAIR_ALBEDO[t.hairColor ?? t.beardColor ?? 'brown'], '#000000', 0.35);
   for (const sx of [-1, 1]) {
-    const c = face(sx * eyeX, eyeY, -0.02), n = faceN(sx * eyeX, eyeY);
-    const w = K.add(SPH(), eyeWhiteMat(), head, c, v3(eyeW, eyeH, eyeW * 0.6));
-    orient(w, n);
-    const eyeCol = opts.portrait && t.eyes ? EYE_HEX[t.eyes] : undefined;
-    const ir = K.add(SPH(), irisMat(eyeCol), head, c.clone().addScaledVector(n, eyeW * 0.42), v3(eyeW * 0.72, eyeW * 0.8, eyeW * 0.32));
-    orient(ir, n);
-    if (eyeCol) {
-      // retrato: pupila negra sobre el iris de color (el color se lee alrededor)
-      const pu = K.add(SPH_LO(), irisMat('#050403'), head, c.clone().addScaledVector(n, eyeW * 0.6), v3(eyeW * 0.34, eyeW * 0.38, eyeW * 0.12), false);
-      orient(pu, n);
-    }
-    K.add(SPH_LO(), glintMat(), head, c.clone().addScaledVector(n, eyeW * 0.62).add(v3(-eyeW * 0.25, eyeW * 0.3, 0)), eyeW * 0.2, false);
-    // cejas
-    const browC = face(sx * 0.37, 0.17, 0.01);
-    const bl = eyeW * 2.0, br = B.hh * (fem ? 0.022 : 0.032);
-    const brow = K.add(K.g(new THREE.CapsuleGeometry(br, bl, 3, 6)), flatMat(mixHex(HAIR_ALBEDO[t.hairColor ?? t.beardColor ?? 'brown'], '#000000', 0.35), 0.8), head, browC);
-    brow.rotation.z = Math.PI / 2 - sx * (fem ? 0.12 : 0.05);
-    brow.rotation.y = sx * 0.3;
+    const n0 = v3(sx * 0.14, 0.02, 1).normalize(); // mirada al frente (un poco hacia fuera)
+    const surf = face(sx * eyeX, eyeY, 0);
+    const c = surf.clone().addScaledVector(n0, -eyeR * 0.45);
+    const eye = new THREE.Group();
+    eye.position.copy(c);
+    orient(eye, n0);
+    head.add(eye);
+    K.add(SPH(), eyeWhiteMat(), eye, undefined, eyeR);
+    const eyeCol = t.eyes ? EYE_HEX[t.eyes] : undefined;
+    const irisC = new THREE.CircleGeometry(1, hq ? 32 : 18);
+    K.add(K.g(irisC), irisMat(eyeCol), eye, v3(0, 0, eyeR * 0.985), eyeR * 0.5, false);
+    K.add(K.g(new THREE.CircleGeometry(1, hq ? 24 : 12)), irisMat('#050403'), eye, v3(0, 0, eyeR * 0.995), eyeR * 0.22, false);
+    K.add(SPH_LO(), glintMat(), eye, v3(-eyeR * 0.2, eyeR * 0.22, eyeR * 0.98), eyeR * 0.08, false);
+    // párpado superior: casquete de esfera algo mayor que el globo, cubre ~40% de arriba; pliegue encima
+    const upL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 12 : 8, 0, Math.PI, 0, 1.15));
+    const ul = K.add(upL, lidMat, eye, undefined, v3(eyeR * 1.07, eyeR * 1.07, eyeR * 1.07));
+    ul.rotation.x = -0.12;
+    ul.rotation.z = sx * -0.08;
+    const loL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 8 : 6, 0, Math.PI, Math.PI - 0.95, 0.95));
+    const ll = K.add(loL, lidMat, eye, undefined, v3(eyeR * 1.05, eyeR * 1.05, eyeR * 1.05));
+    ll.rotation.x = 0.1;
+    // línea de pestañas (borde del párpado superior)
+    const lashG = K.g(new THREE.TorusGeometry(eyeR * 1.075, eyeR * (fem ? 0.09 : 0.06), 5, hq ? 24 : 14, Math.PI * 0.9));
+    const lash = K.add(lashG, flatMat('#1b1310', 0.7), eye, v3(0, eyeR * 0.04, eyeR * 0.05), undefined, false);
+    lash.rotation.x = -Math.PI / 2 + 0.55;
+    lash.rotation.z = Math.PI * 0.05;
     if (fem) {
-      const lash = K.add(K.g(new THREE.CapsuleGeometry(B.hh * 0.012, eyeW * 0.6, 2, 4)), flatMat('#1a1412', 0.6), head, face(sx * (eyeX + 0.13), eyeY + 0.12, 0.02));
-      lash.rotation.z = sx * -0.9;
+      const wing = K.add(K.g(new THREE.CapsuleGeometry(eyeR * 0.06, eyeR * 0.35, 2, 4)), flatMat('#1b1310', 0.7), eye, v3(sx * eyeR * 1.0, eyeR * 0.3, eyeR * 0.3), undefined, false);
+      wing.rotation.z = sx * -0.8;
     }
+    // cejas: parche sobre el arco superciliar, grueso dentro y fino fuera, con arco
+    const bx0 = 0.15, bx1 = 0.6;
+    const archY = (x: number) => 0.115 + (fem ? 0.05 : 0.03) * Math.sin(Math.PI * Math.min(1, (x - bx0) / (bx1 - bx0)) * 0.9);
+    const thick = (x: number) => (fem ? 0.03 : 0.045) * (1 - 0.6 * ((x - bx0) / (bx1 - bx0)));
+    const bg = facePatch(bx0, bx1, (x) => archY(x) - thick(x) / 2, (x) => archY(x) + thick(x) / 2, () => 0.012, 14, 3);
+    if (sx < 0) {
+      // espejo: invierte x y el orden de las caras
+      const pp = bg.getAttribute('position') as THREE.BufferAttribute;
+      for (let i = 0; i < pp.count; i++) pp.setX(i, -pp.getX(i));
+      const ix = bg.getIndex() as THREE.BufferAttribute;
+      for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)); ix.setX(i + 2, a); }
+      bg.computeVertexNormals();
+    }
+    K.add(bg, flatMat(browHex, 0.85), head, undefined, undefined, false);
   }
-  // nariz
-  K.add(SPH(), skin, head, face(0, -0.3, 0.03), v3(B.hw * 0.11, B.hh * 0.1, B.hd * 0.11));
-  // mejillas (niños y mujeres)
-  if (t.age === 'child' || fem) {
+  // mejillas (niños y mujeres): rubor suave
+  if (kid || fem) {
     for (const sx of [-1, 1]) {
-      const m = K.add(K.g(new THREE.CircleGeometry(B.hw * 0.17, 16)), blushMat(), head, face(sx * 0.55, -0.32, 0.03), undefined, false);
-      orient(m, faceN(sx * 0.55, -0.32));
+      const m = K.add(K.g(new THREE.CircleGeometry(B.hw * 0.15, 20)), blushMat(), head, face(sx * 0.5, -0.27, 0.02), undefined, false);
+      orient(m, faceN(sx * 0.5, -0.27));
     }
   }
-  // boca: sonrisa
-  const beardLift = t.facialHair === 'beard' ? 0.1 : 0.015;
+  // boca: labios como parches de color sobre el relieve + línea de la boca
+  const beardLift = t.facialHair === 'beard' ? 0.1 : 0;
   {
-    const arc = Math.PI * 0.72;
-    const mouth = K.add(K.g(new THREE.TorusGeometry(B.hw * 0.2, B.hh * (fem ? 0.034 : 0.03), 6, 18, arc)), fem && t.age !== 'child' ? flatMat(ACCENT.lips, 0.4) : mouthMat(), head, face(0, -0.4, beardLift));
-    const n = faceN(0, -0.4);
-    orient(mouth, n);
-    mouth.rotateZ(-Math.PI / 2 - arc / 2);
+    const lm = lipMat(t.skin, fem && !kid ? 0.5 : 0.28);
+    const up = facePatch(-MOUTH_W, MOUTH_W, (x) => mouthLine(x), (x) => mouthLine(x) + 0.05 * Math.pow(Math.max(0, 1 - Math.pow(x / MOUTH_W, 2)), 0.55), () => 0.004 + beardLift, hq ? 28 : 16, hq ? 6 : 3);
+    K.add(up, lm, head, undefined, undefined, false);
+    const lo = facePatch(-MOUTH_W * 0.86, MOUTH_W * 0.86, (x) => mouthLine(x) - (fem ? 0.075 : 0.062) * Math.pow(Math.max(0, 1 - Math.pow(x / (MOUTH_W * 0.86), 2)), 0.6), (x) => mouthLine(x), () => 0.004 + beardLift, hq ? 28 : 16, hq ? 6 : 3);
+    K.add(lo, lm, head, undefined, undefined, false);
+    const line = facePatch(-MOUTH_W * 1.02, MOUTH_W * 1.02, (x) => mouthLine(x) - 0.006, (x) => mouthLine(x) + 0.006, () => 0.008 + beardLift, hq ? 28 : 16, 1);
+    K.add(line, mouthMat(), head, undefined, undefined, false);
   }
   // arrugas por edad: surcos nasogenianos, frente, patas de gallo y bolsas (mayores)
   if (t.age === 'middle' || t.age === 'senior') {
@@ -1121,7 +1254,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const fm = t.glasses === 'round' ? metalMat('gold') : acetateMat();
     const glass = new THREE.Group();
     head.add(glass);
-    const gz = B.hd * 1.0 + B.hd * 0.08;
+    const gz = B.hd * 1.12;
     const lensR = eyeW * 1.5;
     const tube = t.glasses === 'round' ? B.hh * 0.034 : B.hh * 0.042;
     for (const sx of [-1, 1]) {

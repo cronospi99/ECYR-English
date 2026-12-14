@@ -43,6 +43,13 @@ export function skinShade(s: Skin, t: number, key = 'shade'): THREE.MeshStandard
     color: mixHex(SKIN_ALBEDO[s], '#3a1a10', t), roughness: 0.6,
   }));
 }
+/** Labios: la piel tirando a rosa (más en mujeres), satinados. */
+export function lipMat(s: Skin, k: number): THREE.MeshPhysicalMaterial {
+  return get(`lips:${s}:${k}`, () => new THREE.MeshPhysicalMaterial({
+    color: mixHex(SKIN_ALBEDO[s], ACCENT.lips, k), roughness: 0.42, metalness: 0,
+    sheen: 0.2, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ff9a8a'), clearcoat: 0.25, clearcoatRoughness: 0.35,
+  }));
+}
 export function blushMat(): THREE.MeshBasicMaterial {
   return get('blush', () => new THREE.MeshBasicMaterial({ color: '#ff6b6b', transparent: true, opacity: 0.16, depthWrite: false }));
 }
