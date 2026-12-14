@@ -14,7 +14,7 @@ import {
 } from '../traits';
 import { BOTTOM_ALBEDO, BOTTOM_TARGET, CLOTH_ALBEDO, CLOTH_TARGET, hexToLinear, linearToHex } from './palette';
 import { clothMat, disposeMaterials, hairLight, materialCount } from './materials';
-import { buildPerson, disposeSharedGeometry, gaitOf, isSitting, traitsSignature, type PersonModel, type PoseOpts } from './person';
+import { buildPerson, disposeSharedGeometry, gaitOf, isSitting, traitsSignature, type PersonModel, type PoseOpts, type WearLayer } from './person';
 import { buildProp, propFrame, type PropKind } from './decor';
 import { disposeTextures, textureBytes, textureCount } from './textures';
 
@@ -37,6 +37,8 @@ export function spriteResFor(worldH: number, maxZoom = 1.6): SpriteRes {
 }
 /** Encuadre del sprite en unidades de mundo (= viewBox 100×236 del SVG). */
 const FRAME_W = 1.0, FRAME_H = 2.36, PITCH = (7 * Math.PI) / 180, YAW = 0.2;
+/** Encuadre del personaje grande de Wear Them! (unidades de mundo). */
+export const HERO_W = 1.36, HERO_H = 2.5;
 
 const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
@@ -402,6 +404,86 @@ class Engine {
       r.shadowMap.needsUpdate = true;
       r.render(this.scene, cam);
       this.scene.remove(model.root);
+      const out = document.createElement('canvas');
+      out.width = out.height = px;
+      const g = out.getContext('2d') as CanvasRenderingContext2D;
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(this.canvas, 0, 0, cw, cw, 0, 0, px, px);
+      return out;
+    } finally {
+      this.scene.remove(model.root);
+      model.dispose();
+    }
+  }
+
+  /**
+   * Wear Them!: personaje de cuerpo entero a gran tamaño (protagonista de la pantalla, no multitud):
+   * encuadre algo más ancho que el sprite (paraguas, abrigo acolchado), sin contorno oscuro y con
+   * supermuestreo propio. Devuelve un lienzo de `h` px de alto (ancho según HERO_W/HERO_H).
+   */
+  renderHero(t: Traits, h: number): HTMLCanvasElement {
+    const r = this.renderer;
+    const model = buildPerson(t);
+    model.root.rotation.y = YAW;
+    const cam = this.frameCam(HERO_W, HERO_H, 0.05);
+    const w = Math.round((h * HERO_W) / HERO_H);
+    const ss = Math.min(this.ss, 2000 / h);
+    const cw = Math.round(w * ss), ch = Math.round(h * ss);
+    try {
+      this.withShadowBox(1.6, () => {
+        r.setSize(cw, ch, false);
+        r.setViewport(0, 0, cw, ch);
+        r.clear();
+        this.scene.add(model.root);
+        r.shadowMap.needsUpdate = true;
+        r.render(this.scene, cam);
+        this.scene.remove(model.root);
+      });
+      const out = document.createElement('canvas');
+      out.width = w;
+      out.height = h;
+      const g = out.getContext('2d') as CanvasRenderingContext2D;
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(this.canvas, 0, 0, cw, ch, 0, 0, w, h);
+      return out;
+    } finally {
+      this.scene.remove(model.root);
+      model.dispose();
+    }
+  }
+
+  /**
+   * Wear Them!: una sola prenda del personaje, como foto de producto "maniquí invisible" (se modela solo
+   * esa capa, con la misma luz y materiales). Encuadre ajustado a la prenda, lienzo cuadrado de `px`.
+   */
+  renderGarment(t: Traits, layer: WearLayer, px: number): HTMLCanvasElement {
+    const r = this.renderer;
+    const model = buildPerson(t, { isolate: layer });
+    model.root.rotation.y = layer === 'shoes' ? 0.55 : layer === 'hands' ? 0.25 : 0.18;
+    model.root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model.root);
+    const pitch = layer === 'shoes' ? (24 * Math.PI) / 180 : (6 * Math.PI) / 180;
+    const size = box.getSize(new THREE.Vector3());
+    const c = box.getCenter(new THREE.Vector3());
+    const half = Math.max(size.x, size.y * Math.cos(pitch) + size.z * Math.sin(pitch), 0.05) * 0.56;
+    const cam = new THREE.OrthographicCamera(-half, half, half, -half, 0.1, 40);
+    cam.position.copy(c).add(new THREE.Vector3(0, Math.sin(pitch), Math.cos(pitch)).multiplyScalar(14));
+    cam.lookAt(c);
+    cam.updateMatrixWorld();
+    const ss = Math.min(this.ss, 1400 / px);
+    const cw = Math.round(px * ss);
+    try {
+      this.withShadowBox(Math.max(size.x, size.y, size.z) * 0.8 + 0.3, () => {
+        r.setSize(cw, cw, false);
+        r.setViewport(0, 0, cw, cw);
+        r.clear();
+        this.scene.add(model.root);
+        r.shadowMap.needsUpdate = true;
+        r.render(this.scene, cam);
+        this.scene.remove(model.root);
+      });
       const out = document.createElement('canvas');
       out.width = out.height = px;
       const g = out.getContext('2d') as CanvasRenderingContext2D;
@@ -816,6 +898,84 @@ export async function requestPortrait(t: Traits, px = 512): Promise<string> {
   }
 }
 
+/** Personajes grandes de Wear Them! (uno por prenda puesta: se vuelven a pedir al ir vistiéndolo). */
+const heroes = new Map<string, string>();
+const heroPending = new Map<string, Promise<string>>();
+const MAX_HEROES = 24;
+const heroKey = (t: Traits, h: number) => `${traitsSignature(t)}|${h}`;
+export function peekHero(t: Traits, h: number): string | undefined {
+  return heroes.get(heroKey(t, h));
+}
+export function requestHero(t: Traits, h: number): Promise<string> {
+  const k = heroKey(t, h);
+  const hit = heroes.get(k);
+  if (hit) return Promise.resolve(hit);
+  const pend = heroPending.get(k);
+  if (pend) return pend;
+  const pr = (async () => {
+    await nextTick();
+    const e = engine();
+    if (!e || e.lost) throw new Error('no-webgl');
+    acquire();
+    try {
+      const c = e.renderHero(t, h);
+      const url = URL.createObjectURL(await toBlob(c));
+      c.width = c.height = 0;
+      heroes.set(k, url);
+      while (heroes.size > MAX_HEROES) {
+        const [k0, u0] = heroes.entries().next().value as [string, string];
+        URL.revokeObjectURL(u0);
+        heroes.delete(k0);
+      }
+      return url;
+    } finally {
+      release();
+      heroPending.delete(k);
+    }
+  })();
+  heroPending.set(k, pr);
+  return pr;
+}
+
+/** Iconos de prenda de Wear Them! (caché pequeña; una ronda pide ~6). */
+const garments = new Map<string, string>();
+const garmentPending = new Map<string, Promise<string>>();
+const MAX_GARMENTS = 48;
+const garmentKey = (t: Traits, layer: WearLayer, px: number) => `${layer}|${traitsSignature(t)}|${px}`;
+export function peekGarment(t: Traits, layer: WearLayer, px = 256): string | undefined {
+  return garments.get(garmentKey(t, layer, px));
+}
+export function requestGarment(t: Traits, layer: WearLayer, px = 256): Promise<string> {
+  const k = garmentKey(t, layer, px);
+  const hit = garments.get(k);
+  if (hit) return Promise.resolve(hit);
+  const pend = garmentPending.get(k);
+  if (pend) return pend;
+  const pr = (async () => {
+    await nextTick();
+    const e = engine();
+    if (!e || e.lost) throw new Error('no-webgl');
+    acquire();
+    try {
+      const c = e.renderGarment(t, layer, px);
+      const url = URL.createObjectURL(await toBlob(c));
+      c.width = c.height = 0;
+      garments.set(k, url);
+      while (garments.size > MAX_GARMENTS) {
+        const [k0, u0] = garments.entries().next().value as [string, string];
+        URL.revokeObjectURL(u0);
+        garments.delete(k0);
+      }
+      return url;
+    } finally {
+      release();
+      garmentPending.delete(k);
+    }
+  })();
+  garmentPending.set(k, pr);
+  return pr;
+}
+
 const nextTick = () => new Promise<void>((r) => setTimeout(r, 0));
 function toBlob(c: HTMLCanvasElement): Promise<Blob> {
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('toBlob'))), 'image/webp', 0.9));
@@ -1073,5 +1233,7 @@ if (typeof window !== 'undefined') {
       return { ms: Math.round(performance.now() - t0), calls: o.calls, triangles: o.triangles, meshes: o.meshes, w: o.canvas.width, h: o.canvas.height, url: o.canvas.toDataURL('image/png') };
     },
     portrait: (t: Traits, px = 512) => requestPortrait(t, px),
+    garment: (t: Traits, layer: WearLayer, px = 256) => requestGarment(t, layer, px),
+    hero: (t: Traits, h = 900) => requestHero(t, h),
   };
 }

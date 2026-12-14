@@ -28,8 +28,11 @@ import { acquire, canRender3D, release, requestSprite, warmup } from './gfx/engi
 import { bakeScene } from './gfx/scenes3d';
 import { crowdSpriteRes } from './gfx/hooks';
 import { AppIcon } from '@/components/icons';
+import WearThem from './wear/WearThem';
+import { WearWords } from './wear/WearWords';
+import { SEASONS, SEASON_META, type Season } from './wear/wearData';
 
-type Mode = 'who' | 'describe' | 'guess' | 'challenge';
+type Mode = 'who' | 'describe' | 'guess' | 'challenge' | 'wear';
 const ROUNDS = 5;
 const MAX_TRIES = 3;
 const CHALLENGE_TEMPLATES: Template[] = ['T1', 'T2', 'T3', 'T4', 'T5'];
@@ -71,7 +74,8 @@ export default function FindThemPage() {
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');
   // the lesson preset (classes 37–38) is the default way in; ?level=… opens free practice by CEFR level
   const [unit9, setUnit9] = useState(params.get('unit') === PRESET_ID || !params.get('level'));
-  const [mode, setMode] = useState<Mode>(['who', 'describe', 'guess', 'challenge'].includes(params.get('mode') ?? '') && (params.get('unit') === PRESET_ID || params.get('mode') !== 'challenge') ? (params.get('mode') as Mode) : 'who');
+  const [wearSeason, setWearSeason] = useState<Season | 'all'>(() => (SEASONS as readonly string[]).includes(params.get('season') ?? '') ? (params.get('season') as Season) : 'winter');
+  const [mode, setMode] = useState<Mode>(['who', 'describe', 'guess', 'challenge', 'wear'].includes(params.get('mode') ?? '') && (params.get('unit') === PRESET_ID || params.get('mode') !== 'challenge') ? (params.get('mode') as Mode) : 'who');
   const [level, setLevel] = useState<Level>(params.get('unit') === PRESET_ID ? 'A1' : (params.get('level') as Level) || 'A1');
   const [warm, setWarm] = useState(0);
   const [stars, setStarsState] = useState<Stars>(() => loadStars());
@@ -138,11 +142,12 @@ export default function FindThemPage() {
             </div>
           </section>
           {/* 2) how to play */}
-          <section className={cn('grid gap-3', unit9 ? 'sm:grid-cols-4' : 'sm:grid-cols-3')}>
+          <section className={cn('grid gap-3', unit9 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-2 lg:grid-cols-4')}>
             {([
               ['who', 'search', 'Who is it?', '¿Quién es?', 'Listen to a description and tap the person in the crowd.', 'Escucha la descripción y toca a la persona entre la multitud.'],
               ['describe', 'chat', 'Describe to find', 'Describe para encontrar', 'Pairs: one student describes, the other finds.', 'Por parejas: uno describe y el otro busca.'],
               ['guess', 'question', 'Guess who', 'Adivina quién', 'Ask yes/no questions to find the hidden person.', 'Haz preguntas de sí o no para hallar a la persona escondida.'],
+              ['wear', 'shoe', 'Wear Them!', 'Wear Them!', 'Listen and dress people for each season.', 'Escucha y viste a las personas para cada estación.'],
               ...(unit9 ? [['challenge', 'bolt', 'Challenge', 'Desafío', 'Bigger crowds: find them fast.', 'Multitudes más grandes: encuéntralos rápido.'] as const] : []),
             ] as const).map(([m, ico, en, es, den, des]) => (
               <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m}
@@ -154,7 +159,23 @@ export default function FindThemPage() {
             ))}
           </section>
           {/* 3) difficulty and place */}
-          {mode !== 'guess' && (
+          {mode === 'wear' && (
+            <>
+              <section data-testid="wt-seasons">
+                <h2 className="text-title-3 mb-2">{t('Season', 'Estación')}</h2>
+                <div className="flex flex-wrap gap-2">
+                  {([...SEASONS, 'all'] as const).map((s) => (
+                    <button key={s} type="button" data-testid={`wt-season-${s}`} onClick={() => setWearSeason(s)} aria-pressed={wearSeason === s}
+                      className={cn('h-11 rounded-2xl px-4 text-[15px] font-black', wearSeason === s ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>
+                      <AppIcon name={s === 'all' ? 'globe' : SEASON_META[s].icon} className="mr-1.5" />{s === 'all' ? t('All seasons', 'Todas') : t(SEASON_META[s].en, SEASON_META[s].es)}
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <WearWords season={wearSeason} />
+            </>
+          )}
+          {mode !== 'guess' && mode !== 'wear' && (
             <>
               <DifficultySlider value={stars} onChange={setStars} sizeOf={sizeOf} />
               <section>
@@ -190,7 +211,9 @@ export default function FindThemPage() {
             </Panel>
           )}
 
-          {phase === 'play' && mode !== 'guess' && (
+          {phase === 'play' && mode === 'wear' && <WearThem season={wearSeason} onExit={() => setPhase('menu')} />}
+
+          {phase === 'play' && mode !== 'guess' && mode !== 'wear' && (
             <RoundView
               key={idx} mode={mode === 'challenge' ? 'who' : mode} round={unit9 ? getRound9(spec, sceneSel, idx, baseSeed, !!challenge) : getRound(level, spec, sceneSel, idx, baseSeed)} walkShare={spec.walk} index={idx} stats={stats} rounds={rounds} warmups={unit9 && !challenge}
               onWarm={(n) => setWarm((w) => w + n)}

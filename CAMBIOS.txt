@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — FIND THEM!: NUEVO MODO WEAR THEM!
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró contenido existente: las
+palabras y las tarjetas de ropa se reutilizan de Foundations · Clothes.
+
+  • Nuevo modo «Wear Them!» en Find Them!: se oye y se lee una frase
+    («She is wearing a brown coat.») y hay que tocar la prenda correcta
+    entre seis; la persona se viste con ella. Tres intentos por frase,
+    puntos y racha.
+  • Cuatro estaciones (invierno, primavera, verano, otoño) o todas
+    seguidas, con un hombre y una mujer por estación y un fondo propio
+    de cada estación (nieve, pétalos, sol, hojas).
+  • Ropa 3D nueva en el personaje de Find Them!: abrigo, chaqueta de
+    plumas, impermeable con capucha, camiseta sin mangas, guantes,
+    mitones, orejeras y botas de invierno. Las tarjetas muestran cada
+    prenda sola, como foto de producto.
+  • Glosario del modo con las tarjetas de ropa existentes (inglés de
+    EE. UU., variante británica y español).
+
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT: HABITACIONES COMO CASAS REALES
 ======================================================================
 

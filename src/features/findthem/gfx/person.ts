@@ -9,15 +9,33 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mulberry32, type Traits } from '../traits';
-import { ACCENT, mixHex, HAIR_ALBEDO } from './palette';
+import { mulberry32, type BottomColor, type ClothColor, type Traits, type WearColor } from '../traits';
+import { ACCENT, BOTTOM_ALBEDO, CLOTH_ALBEDO, mixHex, HAIR_ALBEDO } from './palette';
 import {
   acetateMat, blushMat, clothMat, eyeWhiteMat, flatMat, glintMat, hairMat, irisMat, leatherMat, lensMat,
   metalMat, mouthMat, rubberMat, skinMat, skinShade, sneakerMat, stubbleMat, tattooMat, type ClothSpec,
 } from './materials';
-import { PATTERN_TILE } from './textures';
+import { PATTERN_TILE, type Fabric } from './textures';
 
 const H_SCALE = { short: 0.8, average: 0.9, tall: 0.99 } as const;
+
+/** Wear Them!: los colores que no están en la paleta de tela salen de la paleta calibrada de pantalón. */
+const WEAR_BOTTOM: Partial<Record<WearColor, BottomColor>> = { brown: 'brown', grey: 'grey', navy: 'navy', beige: 'khaki' };
+function wearMat(fabric: Fabric, c: WearColor, shade?: number): THREE.MeshPhysicalMaterial {
+  const b = WEAR_BOTTOM[c];
+  return b ? clothMat({ fabric, color: b, bottom: true, shade }) : clothMat({ fabric, color: c as ClothColor, shade });
+}
+/** Albedo sRGB de un color de Wear Them! (cuero de botas, detalles). */
+export function wearHex(c: WearColor): string {
+  const b = WEAR_BOTTOM[c];
+  return b ? BOTTOM_ALBEDO[b] : CLOTH_ALBEDO[c as ClothColor];
+}
+
+/**
+ * Capas de un personaje (Wear Them!: se puede renderizar una sola, como foto de producto "maniquí invisible").
+ * `body` = piel, pelo y cara; el resto son prendas o complementos.
+ */
+export type WearLayer = 'body' | 'top' | 'outer' | 'bottoms' | 'shoes' | 'hat' | 'ears' | 'hands' | 'scarf' | 'glasses' | 'umbrella' | 'backpack' | 'jewel';
 /** Color del iris en el retrato (marrón, azul, verde bien distinguibles tras ACES). */
 const EYE_HEX = { brown: '#6a3b18', blue: '#2f7fd6', green: '#3e9a3a' } as const;
 const A_SCALE = { child: 0.65, teen: 0.92, adult: 1, middle: 1, senior: 0.97 } as const;
@@ -73,6 +91,29 @@ const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+/** Acolchado (chaqueta de plumas): ondula el radio a lo largo de y (eje del torno). */
+function quilt(g: THREE.BufferGeometry, period: number, amp: number, y0 = 0): THREE.BufferGeometry {
+  const pos = g.getAttribute('position') as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    const k = 1 + amp * Math.pow(0.5 + 0.5 * Math.cos((2 * Math.PI * (y - y0)) / period), 0.6);
+    pos.setXYZ(i, pos.getX(i) * k, y, pos.getZ(i) * k);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+/** Radio de un perfil [r, y] (y ascendente) a la altura y (lineal, con extremos fijos). */
+function profR(pts: readonly [number, number][], y: number): number {
+  const a0 = pts[0] as [number, number], an = pts[pts.length - 1] as [number, number];
+  if (y <= a0[1]) return a0[0];
+  if (y >= an[1]) return an[0];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1] as [number, number], b = pts[i] as [number, number];
+    if (y <= b[1]) return a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1] || 1);
+  }
+  return an[0];
+}
+
 /** Interpolación suave por tramos de [x, y]. */
 function curve(points: readonly (readonly [number, number])[], x: number): number {
   const p = points;
@@ -222,6 +263,39 @@ const HAND = (kind: HandKind) => sg(`hand:${kind}`, () => {
   return g;
 });
 
+/**
+ * Manopla unitaria (mismo marco que HAND): bolsa de punto que envuelve los cuatro dedos, algo
+ * curvada hacia la palma, con el pulgar aparte y un puño acanalado que sube por la muñeca.
+ */
+const MITTEN = (kind: HandKind) => sg(`mitten:${kind}`, () => {
+  const curl = kind === 'grip' ? 0.55 : kind === 'open' ? 0.05 : 0.22;
+  const g = new THREE.SphereGeometry(1, 22, 16);
+  const p = g.getAttribute('position') as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const tt = (1 - y) / 2; // 0 muñeca, 1 punta
+    const wz = 0.4 + 0.16 * smooth(0, 0.5, tt) - 0.1 * smooth(0.8, 1, tt);
+    const th = (x > 0 ? 0.28 : 0.24) * (1 - 0.25 * smooth(0.75, 1, tt));
+    const yy = -tt * 1.72;
+    // curvatura hacia la palma (−X), mayor cerca de la punta
+    const bend = curl * smooth(0.45, 1, tt) ** 1.5;
+    p.setXYZ(i, x * th - bend * 0.9, yy + bend * 0.35, z * wz);
+  }
+  g.computeVertexNormals();
+  const parts: THREE.BufferGeometry[] = [g];
+  const T0 = new THREE.Vector3(-0.05, -0.3, 0.34);
+  const td = new THREE.Vector3(-0.3, -0.62, 0.7).normalize();
+  const T1 = T0.clone().addScaledVector(td, 0.34);
+  const T2 = T1.clone().addScaledVector(new THREE.Vector3(-0.35, -0.8, 0.2).normalize(), 0.28);
+  parts.push(sweep([T0, T1, T2], (t) => {
+    const rr = 0.19 * (1 - 0.1 * t) * (t > 0.78 ? Math.sqrt(Math.max(0.02, 1 - ((t - 0.78) / 0.22) ** 2)) : 1);
+    return [rr, rr];
+  }, 9, 8));
+  const m = mergeGeometries(parts.map((x) => { x.deleteAttribute('uv'); return x; })) as THREE.BufferGeometry;
+  parts.forEach((x) => x.dispose());
+  return m;
+});
+
 /** Horma de zapato unitaria: ancho 1 (x ∈ ±0,5), largo 1 (z ∈ [−0,32, 0,68]), alto 1 en el tobillo. */
 const FOOT_W: readonly (readonly [number, number])[] = [[-0.32, 0.76], [-0.05, 0.9], [0.35, 1.0], [0.58, 0.88], [0.68, 0.55]];
 const LAST = () => sg('last', () => {
@@ -316,12 +390,16 @@ class Kit {
   root = new THREE.Group();
   own: THREE.BufferGeometry[] = [];
   meshes = 0;
+  /** Capa de lo que se está modelando; con `isolate` solo se conservan las piezas de esa capa. */
+  layer: WearLayer = 'body';
+  isolate?: WearLayer;
   add(geo: THREE.BufferGeometry, mat: Mat, parent: THREE.Object3D, p?: THREE.Vector3, s?: THREE.Vector3 | number, cast = true): THREE.Mesh {
     const m = new THREE.Mesh(geo, mat);
     if (p) m.position.copy(p);
     if (s !== undefined) typeof s === 'number' ? m.scale.setScalar(s) : m.scale.copy(s);
     m.castShadow = cast && !(mat as THREE.MeshStandardMaterial).transparent;
     m.receiveShadow = true;
+    if (this.isolate && this.layer !== this.isolate) { this.meshes++; return m; }
     parent.add(m);
     this.meshes++;
     return m;
@@ -342,6 +420,8 @@ export interface PoseOpts {
   portrait?: boolean;
   /** Caminata: fase del ciclo (0–1; dos pasos). Piernas y brazos alternos, cadera que sube y baja. */
   walk?: number;
+  /** Wear Them!: modela solo esta capa (icono de la prenda, "maniquí invisible"). */
+  isolate?: WearLayer;
 }
 
 /**
@@ -373,11 +453,14 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const rng = mulberry32(hashStr(sig));
   const B = bodyOf(t);
   const K = new Kit();
+  K.isolate = opts.isolate;
   const { S } = B;
   const u = S; // unidad de detalle proporcional
   const skin = skinMat(t.skin);
   const fem = B.fem;
-  const longSleeve = !(t.top === 'tshirt' || t.top === 'dress');
+  const outer = t.outer;
+  const longSleeve = !(t.top === 'tshirt' || t.top === 'dress') || !!outer;
+  const tank = t.top === 'tshirt' && !!t.sleeveless && !outer;
   // sentado: la pelvis baja hasta el asiento (o sube, si es un niño: los pies cuelgan)
   const sitting = isSitting(t);
   const hipStand = B.crotchY + B.thighR * 0.4;
@@ -418,6 +501,11 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const botColor = t.bottomsColor ?? 'blue';
   const botMat = t.bottoms === 'none' ? topMat
     : clothMat({ fabric: t.bottoms === 'jeans' ? 'denim' : t.bottoms === 'trousers' ? 'twill' : 'cotton', color: botColor, bottom: true });
+  // prenda exterior (Wear Them!): abrigo de paño, impermeable de nailon brillante o chaqueta de plumas
+  const outerC: WearColor = t.outerColor ?? 'beige';
+  const outerFab: Fabric = outer === 'coat' ? 'twill' : 'nylon';
+  const outerMat = outer ? wearMat(outerFab, outerC) : topMat;
+  const outerTrim = outer ? wearMat(outer === 'puffer' ? 'rib' : outerFab, outerC, 0.18) : trimMat;
 
   const upper = new THREE.Group(); // todo lo que se inclina con la edad
   K.root.add(upper);
@@ -490,9 +578,11 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
   // el vestido baja por debajo de la cadera: va al grupo raíz; el resto, al superior
   const torsoParent = dress ? hips : upper;
-  const tm = K.add(torsoG, topMat, torsoParent);
+  K.layer = tank ? 'body' : 'top';
+  const tm = K.add(torsoG, tank ? skin : topMat, torsoParent);
   if (!dress) tm.position.y = upperOff;
-  const frontZ = (y: number) => {
+  K.layer = 'body';
+  const frontZ0 = (y: number) => {
     // radio del perfil (aprox. lineal) × profundidad + bultos
     let r = 0;
     const pts = torsoProfile;
@@ -502,6 +592,85 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     }
     return r * depthAt(y) + bulge(y, 1);
   };
+  /** Deforma un torno de prenda con la misma sección del torso (profundidad, barriga y pecho). */
+  const shapeShell = (g: THREE.BufferGeometry, fold = 0): THREE.BufferGeometry => {
+    const pos = g.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z0 = pos.getZ(i);
+      let y = pos.getY(i);
+      const r = Math.hypot(x, z0) || 1;
+      const front = Math.max(0, z0 / r);
+      let z = z0 * depthAt(y) + bulge(y, front) * (z0 > 0 ? 1 : 0);
+      let xx = x;
+      if (fold) {
+        const ph = Math.atan2(x, z0);
+        const k2 = 1 + fold * Math.sin(ph * 7 + y * 9) * smooth(B.shY - 0.05 * u, B.chestY - 0.1 * u, y);
+        xx *= k2; z *= k2;
+      }
+      if (sitting && y < B.crotchY) [xx, y, z] = sitFold(xx, y, z);
+      pos.setXYZ(i, xx, y, z);
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+
+  // ── camiseta sin mangas (tank top): el torso es piel; la tela, un tubo hasta el pecho y dos tirantes ──
+  if (tank) {
+    K.layer = 'top';
+    const yCut = B.chestY + 0.05 * u;
+    const pts = torsoProfile.filter(([, y]) => y < yCut).map(([r, y]) => [r * 1.012 + 0.002 * u, y] as [number, number]);
+    pts.push([profR(torsoProfile, yCut) * 1.012 + 0.002 * u, yCut]);
+    const tg = K.g(cylUV(shapeShell(lathe(pts, 40, 24)), B.cw));
+    K.add(tg, topMat, upper, v3(0, upperOff, 0));
+    const hem = K.add(K.g(new THREE.TorusGeometry(1, 0.008 * u, 5, 40)), trimMat, upper, U(0, yCut, 0));
+    hem.rotation.x = Math.PI / 2;
+    hem.scale.set(profR(torsoProfile, yCut) * 1.015, (profR(torsoProfile, yCut) * 1.015) * (depthAt(yCut) + 0.02), 1);
+    for (const sx of [-1, 1]) {
+      const x = sx * (B.neckR * 1.55 + 0.012 * u);
+      const yTop = B.shY + 0.03 * u;
+      const fr = (y: number) => frontZ0(y) + 0.006 * u;
+      const bk = (y: number) => -(profR(torsoProfile, y) * depthAt(y)) - 0.006 * u;
+      const sp = [
+        U(x * 1.08, yCut - 0.005 * u, fr(yCut) * 0.97), U(x, (yCut + yTop) / 2, fr((yCut + yTop) / 2) * 0.9),
+        U(x, yTop, 0.012 * u), U(x, (yCut + yTop) / 2, bk((yCut + yTop) / 2) * 0.9), U(x * 1.08, yCut - 0.005 * u, bk(yCut) * 0.97),
+      ];
+      K.add(K.g(sweep(sp, () => [0.026 * u, 0.0055 * u], 20, 6)), topMat, upper);
+    }
+    K.layer = 'body';
+  }
+
+  // ── prenda exterior (Wear Them!) ──
+  let outerProf: [number, number][] | null = null;
+  if (outer) {
+    K.layer = 'outer';
+    const th = outer === 'puffer' ? 0.05 * u : 0.026 * u;
+    const wide = dress || t.bottoms === 'skirt';
+    const base: [number, number][] = [
+      [B.hipW + B.belly * 0.45, B.hipY], [B.ww + B.belly * 0.8, B.waistY], [B.cw, B.chestY], [B.sw * 0.97, B.shY - 0.07 * u],
+      [B.sw * 0.86, B.shY - 0.022 * u], [B.sw * 0.55, B.shY + 0.012 * u], [B.neckR * 1.5, B.shY + 0.034 * u],
+    ];
+    const prof: [number, number][] = [];
+    if (outer === 'coat') {
+      const hemY = B.kneeY + 0.05 * u;
+      prof.push([wide ? B.hipW * 2.2 : B.hipW * 1.46, hemY], [wide ? B.hipW * 1.72 : B.hipW * 1.3, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
+    } else if (outer === 'raincoat') {
+      const hemY = B.crotchY - (B.crotchY - B.kneeY) * 0.42;
+      prof.push([wide ? B.hipW * 1.95 : B.hipW * 1.36, hemY], [wide ? B.hipW * 1.66 : B.hipW * 1.26, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
+    } else {
+      prof.push([B.hipW * 1.06 + B.belly * 0.5, B.hipY - 0.1 * u], [B.hipW * 1.1 + B.belly * 0.5, B.hipY - 0.06 * u]);
+    }
+    for (const [r, y] of base) prof.push([r + th, y]);
+    prof.push([B.neckR * 1.42 + th * 0.6, B.shY + 0.05 * u]);
+    outerProf = prof;
+    let og: THREE.BufferGeometry = lathe(prof, 44, outer === 'puffer' ? 80 : 44);
+    if (outer === 'puffer') quilt(og, 0.085 * u, 0.06, B.hipY);
+    og = shapeShell(og, outer === 'coat' ? 0.008 : 0.012);
+    cylUV(og, B.cw);
+    K.add(K.g(og), outerMat, upper, v3(0, upperOff, 0));
+    K.layer = 'body';
+  }
+  /** Delante de la prenda más exterior a la altura y (brazos, bufanda, tirantes, botones). */
+  const frontZ = (y: number) => (outerProf && y >= (outerProf[0] as [number, number])[1] ? profR(outerProf, y) * depthAt(y) + bulge(y, 1) : frontZ0(y));
 
   // ── cuello y cabeza ──
   const neckG = sg(`neck`, () => new THREE.CylinderGeometry(1, 1.08, 1, 16, 1, true));
@@ -947,6 +1116,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── gafas ──
+  K.layer = 'glasses';
   if (t.glasses !== 'none') {
     const fm = t.glasses === 'round' ? metalMat('gold') : acetateMat();
     const glass = new THREE.Group();
@@ -989,6 +1159,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── pendientes ──
+  K.layer = 'jewel';
   if (t.earrings) {
     for (const sx of [-1, 1]) {
       const hoop = K.add(K.g(new THREE.TorusGeometry(B.hh * 0.1, B.hh * 0.02, 8, 20)), metalMat('gold'), head, v3(sx * B.hw * 1.0, -B.hh * 0.42, B.hd * 0.02));
@@ -998,6 +1169,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── sombreros ──
+  K.layer = 'hat';
   if (t.hat !== 'none' && t.hatColor) {
     const hc = t.hatColor;
     if (t.hat === 'cap') {
@@ -1030,12 +1202,32 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     }
   }
 
+  // ── orejeras (Wear Them!): diadema sobre la cabeza y dos almohadillas de borreguito ──
+  if (t.earmuffs) {
+    K.layer = 'ears';
+    const yc = -B.hh * 0.1;
+    const R = B.hw * 1.2;
+    const topY = B.hh * (t.hairStyle === 'curly' || t.hairStyle === 'spiky' ? 1.24 : 1.13);
+    const bandM = flatMat(mixHex(wearHex(t.earmuffs), '#000000', 0.45), 0.35);
+    const band = K.add(K.g(new THREE.TorusGeometry(R, 0.016 * u, 8, 40, Math.PI)), bandM, head, v3(0, yc, -B.hd * 0.08));
+    band.scale.set(1, (topY - yc) / R, 1.6);
+    const padM = wearMat('fleece', t.earmuffs);
+    for (const sx of [-1, 1]) {
+      K.add(SPH(), padM, head, v3(sx * R * 1.02, yc, -B.hd * 0.06), v3(B.hw * 0.22, B.hh * 0.33, B.hd * 0.3));
+    }
+  }
+  K.layer = 'body';
+
   // ── brazos: IK de dos huesos (hombro → codo → muñeca), perfiles anatómicos ──
   const fz = (y: number, lift = 0.006) => frontZ(y) + lift * u;
   const Lu = (B.shY - B.crotchY) * 0.52, Lf = Lu * 0.9;
   const jointX = B.sw - B.armR * 0.8;
   // separación: la mano libra la cadera/barriga (o la falda del vestido)
-  const clearR = (dress ? B.hipW * 1.32 : B.hipW * 1.05 + B.belly * 0.75) + B.armR * 1.3;
+  const wideBottom = dress || t.bottoms === 'skirt';
+  const clearR = outer === 'coat' || outer === 'raincoat'
+    ? (wideBottom ? B.hipW * 1.72 : B.hipW * 1.36 + B.belly * 0.6) + B.armR * 1.75
+    : outer === 'puffer' ? (dress ? B.hipW * 1.4 : B.hipW * 1.18 + B.belly * 0.75) + B.armR * 1.9
+      : (dress ? B.hipW * 1.32 : B.hipW * 1.05 + B.belly * 0.75) + B.armR * 1.3;
   const handR = B.armR * (t.age === 'child' ? 1.3 : 1.12);
   const handPos: Record<number, THREE.Object3D> = {};
   let fingers = 0;
@@ -1043,7 +1235,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const upR = B.armR * (t.build === 'muscular' ? 1.1 : 1);
   const foreR = B.armR * 0.9;
   // pose determinista sin ocultar rasgos: el lado derecho de la imagen queda libre salvo tatuaje visible
-  const pockets = t.bottoms === 'jeans' || t.bottoms === 'trousers' || t.bottoms === 'shorts';
+  const pockets = (t.bottoms === 'jeans' || t.bottoms === 'trousers' || t.bottoms === 'shorts') && !outer && !t.handwear;
   const rightFree = !(t.tattoo && !longSleeve);
   const roll = rng();
   let poseR: 'relaxed' | 'pocket' | 'strap' = 'relaxed';
@@ -1118,7 +1310,29 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const { E, T: W } = ik(S, T, pole);
     const ua = seg(S, E), fa = seg(E, W);
     // brazo (piel) y manga
-    if (longSleeve) {
+    if (longSleeve && outer) {
+      // manga del abrigo / impermeable / chaqueta de plumas (encima de todo)
+      K.layer = 'outer';
+      const sk = outer === 'puffer' ? 1.8 : 1.5;
+      const R = B.armR * sk;
+      const nq = outer === 'puffer' ? 48 : 22;
+      const ugL = folds(lathe(upperArmProfile(R, Lu, muscular ? 1.04 : 1), 18, nq), -Lu * 0.62, -Lu * 1.05, outer === 'puffer' ? 0.012 : 0.04, 3);
+      if (outer === 'puffer') quilt(ugL, Lu / 3.1, 0.075, 0);
+      K.add(K.g(cylUV(ugL, R)), outerMat, ua);
+      const Rw = foreR * sk * 0.98;
+      const fgL = folds(lathe([[Rw * 0.92, -Lf * 0.95], [Rw, -Lf * 0.88], [Rw * 1.02, -Lf * 0.45], [Rw * 1.06, -Lf * 0.12], [Rw * 0.98, R * 0.1], [Rw * 0.6, R * 0.55], [0.001, R * 0.7]], 18, outer === 'puffer' ? 44 : 20), -Lf * 0.55, -Lf * 0.95, outer === 'puffer' ? 0.012 : 0.05, 2.5);
+      if (outer === 'puffer') quilt(fgL, Lf / 3, 0.075, -Lf * 0.95);
+      K.add(K.g(cylUV(fgL, R)), outerMat, fa);
+      // puño: tira del mismo paño (abrigo), puño elástico (plumas) o ribete con broche (impermeable)
+      const cuff = outer === 'puffer'
+        ? K.g(new THREE.CylinderGeometry(Rw * 0.66, Rw * 0.62, 0.07 * u, 18, 1, true))
+        : K.g(new THREE.CylinderGeometry(Rw * 0.98, Rw * 0.95, 0.055 * u, 18, 1, true));
+      K.add(cuff, outerTrim, fa, v3(0, -Lf * 0.93, 0));
+      if (outer === 'coat') for (const k of [0, 1]) K.add(SPH_LO(), flatMat('#2a211b', 0.35), fa, v3(sx * Rw * 0.62, -Lf * (0.9 - k * 0.045), Rw * 0.75), 0.009 * u);
+      K.layer = 'body';
+      K.add(K.g(lathe([[0.001, -Lf - foreR * 0.2], [foreR * 0.66, -Lf * 1.0], [foreR * 0.7, -Lf * 0.85], [0.001, -Lf * 0.75]], 12, 8)), skin, fa);
+    } else if (longSleeve) {
+      K.layer = 'top';
       const R = B.armR * sleeveK;
       const ug = K.g(cylUV(folds(lathe(upperArmProfile(R, Lu, muscular ? 1.04 : 1), 18, 22), -Lu * 0.62, -Lu * 1.05, 0.045, 3), R));
       K.add(ug, topMat, ua);
@@ -1127,15 +1341,20 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       K.add(fg, topMat, fa);
       if (t.top !== 'shirt') K.add(K.g(new THREE.CylinderGeometry(Rw * 0.94, Rw * 0.9, 0.045 * u, 16, 1, true)), trimMat, fa, v3(0, -Lf * 0.91, 0));
       else K.add(K.g(new THREE.CylinderGeometry(Rw * 0.96, Rw * 0.94, 0.05 * u, 16, 1, true)), clothMat({ ...topSpec, shade: 0.06 }), fa, v3(0, -Lf * 0.89, 0));
+      K.layer = 'body';
       K.add(K.g(lathe([[0.001, -Lf - foreR * 0.2], [foreR * 0.66, -Lf * 1.0], [foreR * 0.7, -Lf * 0.85], [0.001, -Lf * 0.75]], 12, 8)), skin, fa);
     } else {
       K.add(K.g(lathe(upperArmProfile(upR, Lu, muscular ? 1.08 : 1), 18, 22)), skin, ua);
       K.add(K.g(lathe(foreArmProfile(foreR, Lf, muscular ? 1.06 : 1), 18, 22)), skin, fa);
+    }
+    if (!longSleeve && !tank) {
+      K.layer = 'top';
       const R = B.armR * sleeveK;
       const sl = dress ? 0.3 : 0.5;
       const sg2 = K.g(cylUV(folds(lathe([[R * 1.1, -Lu * sl], [R * 1.06, -Lu * sl * 0.55], [R * 1.03, -Lu * 0.05], [R * 0.82, R * 0.55], [0.001, R * 0.82]], 18, 16), -Lu * sl * 0.3, -Lu * sl, 0.035, 1.5), R));
       K.add(sg2, topMat, ua);
       K.add(K.g(new THREE.TorusGeometry(R * 1.1, 0.008 * u, 5, 18)), trimMat, ua, v3(0, -Lu * sl, 0)).rotation.x = Math.PI / 2;
+      K.layer = 'body';
     }
     // mano con dedos: orientada en el espacio del torso (dorso hacia fuera/delante; en la celebración, palma al frente)
     const fdir = W.clone().sub(E).normalize();
@@ -1151,13 +1370,32 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const Zh = Xh.clone().cross(Yh).normalize();
     const hs = handR * 1.02;
     if (opts.hands !== false) {
-      const hm = K.add(HAND(kind), skin, hand, undefined, v3(sx * hs, hs, hs));
-      hm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(Xh, Yh, Zh));
-      fingers += 5;
+      const basis = new THREE.Matrix4().makeBasis(Xh, Yh, Zh);
+      if (t.handwear) {
+        // guantes de cuero (mano con dedos un poco más gruesa) o manoplas de punto, con puño
+        K.layer = 'hands';
+        const hc = t.handwearColor ?? 'black';
+        const mitt = t.handwear === 'mittens';
+        const gs = hs * (mitt ? 1.12 : 1.08);
+        const gm = mitt ? wearMat('knit', hc) : leatherMat(mixHex(wearHex(hc), '#000000', 0.12));
+        const hm = K.add(mitt ? MITTEN(kind) : HAND(kind), gm, hand, undefined, v3(sx * gs, gs, gs));
+        hm.quaternion.setFromRotationMatrix(basis);
+        const cr = (outer === 'puffer' ? foreR * 1.18 : foreR * 0.98);
+        const cuffG = K.g(new THREE.CylinderGeometry(cr * 0.98, cr * 1.02, (mitt ? 0.11 : 0.07) * u, 18, 1, true));
+        const cm = K.add(cuffG, mitt ? wearMat('rib', hc, 0.1) : gm, hand, v3(0, 0, 0).addScaledVector(Yh, -(mitt ? 0.045 : 0.025) * u));
+        cm.quaternion.setFromRotationMatrix(basis);
+        cm.scale.set(1, 1, 0.82);
+        K.layer = 'body';
+      } else {
+        const hm = K.add(HAND(kind), skin, hand, undefined, v3(sx * hs, hs, hs));
+        hm.quaternion.setFromRotationMatrix(basis);
+        fingers += 5;
+      }
     }
     handPos[sx] = hand;
     // reloj (izquierda de la imagen)
-    if (t.watch && sx < 0) {
+    if (t.watch && sx < 0 && !outer && !t.handwear) {
+      K.layer = 'jewel';
       const wy = -Lf * 0.84;
       const wr = (longSleeve ? foreR * sleeveK * 0.98 : foreR * 0.74) * 1.1;
       K.add(K.g(new THREE.CylinderGeometry(wr, wr, 0.032 * u, 16, 1, true)), leatherMat('#2a2420'), fa, v3(0, wy, 0));
@@ -1174,7 +1412,8 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
 
   // ── detalles de la prenda superior ──
   const topY = B.shY + 0.04 * u;
-  switch (t.top) {
+  K.layer = 'top';
+  if (!outer && !tank) switch (t.top) {
     case 'tshirt':
     case 'dress': {
       const r = K.add(K.g(new THREE.TorusGeometry(B.neckR * 1.18, 0.012 * u, 6, 24)), trimMat, upper, U(0, topY, 0));
@@ -1254,7 +1493,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     }
   }
   // costuras laterales de la prenda superior
-  if (!dress) {
+  if (!dress && !outer && !tank) {
     const radAt = (y: number) => {
       const pts = torsoProfile;
       for (let i = 1; i < pts.length; i++) {
@@ -1273,10 +1512,114 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       sm.castShadow = false;
     }
   }
-  if (t.top === 'sweater' || t.top === 'hoodie' || t.top === 'jacket') {
+  if ((t.top === 'sweater' || t.top === 'hoodie' || t.top === 'jacket') && !outer) {
     const hy = B.hipY - 0.05 * u;
     const rr = B.hipW * 1.04 + B.belly * 0.5 + 0.006 * u;
     K.add(K.g(new THREE.CylinderGeometry(rr, rr * 0.98, 0.05 * u, 36, 1, true)), trimMat, upper, U(0, hy, 0), v3(1, 1, B.dz + 0.05));
+  }
+
+  K.layer = 'body';
+
+  // ── detalles de la prenda exterior (Wear Them!) ──
+  if (outer && outerProf) {
+    K.layer = 'outer';
+    const prof = outerProf;
+    const hemY = (prof[0] as [number, number])[1];
+    const box = sg('box', () => new THREE.BoxGeometry(1, 1, 1));
+    // z de la superficie delantera en (x, y), sobre la sección elíptica de la prenda
+    const oz = (x: number, y: number, lift = 0.004) => {
+      const rr = profR(prof, y);
+      return frontZ(y) * Math.sqrt(Math.max(0.05, 1 - (x / rr) ** 2)) + lift * u;
+    };
+    const dark = flatMat(mixHex(wearHex(outerC), '#000000', 0.55), 0.5);
+    const yNeck = B.shY + 0.02 * u;
+    if (outer === 'coat') {
+      // abertura delantera cruzada: borde de la solapa en diagonal + costura hasta el bajo
+      const edge: THREE.Vector3[] = [];
+      for (let i = 0; i <= 10; i++) {
+        const y = yNeck - (yNeck - hemY - 0.01 * u) * (i / 10);
+        const x = y > B.waistY ? 0.05 * u * smooth(yNeck, B.chestY - 0.04 * u, y) + 0.035 * u : 0.035 * u;
+        edge.push(U(x, y, oz(x, y, 0.003)));
+      }
+      K.add(K.g(sweep(edge, () => [0.004 * u, 0.004 * u], 24, 4)), dark, upper).castShadow = false;
+      // solapas en pico (cuello de abrigo)
+      for (const sx of [-1, 1]) {
+        const sh = new THREE.Shape();
+        sh.moveTo(0, 0); sh.lineTo(sx * 0.115 * u, 0.012 * u); sh.lineTo(sx * 0.09 * u, -0.05 * u); sh.lineTo(sx * 0.13 * u, -0.07 * u); sh.lineTo(sx * 0.03 * u, -0.2 * u);
+        const lap = K.add(K.g(new THREE.ExtrudeGeometry(sh, { depth: 0.01 * u, bevelEnabled: true, bevelThickness: 0.004 * u, bevelSize: 0.004 * u, bevelSegments: 2 })), outerTrim, upper, U(sx * 0.022 * u, yNeck + 0.01 * u, oz(0.05 * u, yNeck - 0.08 * u, 0.006)));
+        lap.rotation.x = -0.32;
+        lap.rotation.y = sx * 0.18;
+      }
+      const col = K.add(K.g(new THREE.CylinderGeometry(B.neckR * 1.55, B.neckR * 1.75, 0.07 * u, 28, 1, true, 0.7, Math.PI * 2 - 1.4)), outerTrim, upper, U(0, yNeck + 0.03 * u, -0.006 * u), v3(1, 1, B.dz + 0.32));
+      col.castShadow = true;
+      // botonadura cruzada (2 × 3)
+      const btn = flatMat(mixHex(wearHex(outerC), '#1a120c', 0.7), 0.3);
+      for (let i = 0; i < 3; i++) {
+        const y = B.chestY - 0.07 * u - i * 0.085 * u;
+        for (const sx of [-1, 1]) {
+          const x = sx * 0.065 * u + 0.02 * u;
+          const b = K.add(K.g(new THREE.CylinderGeometry(0.013 * u, 0.013 * u, 0.008 * u, 14)), btn, upper, U(x, y, oz(x, y, 0.006)));
+          b.rotation.x = Math.PI / 2;
+        }
+      }
+      // cinturón con hebilla
+      const by = B.waistY - 0.01 * u;
+      const br = profR(prof, by);
+      const belt = K.add(K.g(new THREE.CylinderGeometry(1, 1, 1, 40, 1, true)), outerTrim, upper, U(0, by, 0), v3(br + 0.006 * u, 0.045 * u, frontZ(by) + 0.006 * u));
+      belt.castShadow = false;
+      const buckle = K.add(K.g(new THREE.TorusGeometry(0.03 * u, 0.006 * u, 5, 4)), metalMat('gunmetal'), upper, U(0.015 * u, by, frontZ(by) + 0.012 * u));
+      buckle.rotation.z = Math.PI / 4;
+      buckle.scale.set(1.2, 0.85, 1);
+      // bolsillos con tapeta
+      for (const sx of [-1, 1]) {
+        const y = B.hipY - 0.06 * u, x = sx * profR(prof, y) * 0.58;
+        const fl = K.add(K.g(new RoundedBoxGeometry(0.13 * u, 0.035 * u, 0.012 * u, 2, 0.005 * u)), outerTrim, upper, U(x, y, oz(x, y, 0.006)));
+        fl.rotation.y = sx * 0.5;
+      }
+    } else if (outer === 'raincoat') {
+      // tapeta con cremallera y broches, capucha caída sobre la espalda, bolsillos con tapa
+      const yTop = yNeck + 0.02 * u;
+      const mid = (yTop + hemY) / 2;
+      const zip: THREE.Vector3[] = [];
+      for (let i = 0; i <= 12; i++) { const y = yTop - (yTop - hemY - 0.005 * u) * (i / 12); zip.push(U(0, y, oz(0, y, 0.004))); }
+      K.add(K.g(sweep(zip, () => [0.02 * u, 0.006 * u], 30, 4)), outerTrim, upper).castShadow = false;
+      for (let i = 0; i < 6; i++) {
+        const y = yTop - 0.06 * u - i * ((yTop - hemY - 0.1 * u) / 5);
+        const sn = K.add(K.g(new THREE.CylinderGeometry(0.009 * u, 0.009 * u, 0.006 * u, 12)), metalMat('silver'), upper, U(0, y, oz(0, y, 0.011)));
+        sn.rotation.x = Math.PI / 2;
+      }
+      void mid;
+      // capucha: casquete caído detrás del cuello
+      const hood = K.add(K.g(new THREE.SphereGeometry(1, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.55)), outerMat, upper, U(0, B.shY + 0.03 * u, -B.cw * B.dz * 0.55), v3(B.neckR * 2.5, 0.09 * u, B.neckR * 1.9));
+      hood.rotation.x = -2.2;
+      const rim = K.add(K.g(new THREE.TorusGeometry(B.neckR * 1.75, 0.014 * u, 6, 28)), outerTrim, upper, U(0, B.shY + 0.045 * u, -0.01 * u));
+      rim.rotation.x = Math.PI / 2 - 0.25;
+      rim.scale.set(1, B.dz + 0.4, 1);
+      for (const sx of [-1, 1]) {
+        K.add(K.g(new THREE.CylinderGeometry(0.004 * u, 0.004 * u, 0.09 * u, 6)), flatMat('#f2f0ea', 0.5), upper, U(sx * 0.04 * u, B.shY - 0.04 * u, oz(sx * 0.04 * u, B.shY - 0.04 * u, 0.012)));
+        K.add(K.g(new THREE.CapsuleGeometry(0.01 * u, 0.018 * u, 3, 8)), flatMat('#1d1d1f', 0.4), upper, U(sx * 0.04 * u, B.shY - 0.095 * u, oz(sx * 0.04 * u, B.shY - 0.095 * u, 0.016)));
+        const y = B.hipY - 0.07 * u, x = sx * profR(prof, y) * 0.56;
+        const pk = K.add(K.g(new RoundedBoxGeometry(0.13 * u, 0.05 * u, 0.014 * u, 2, 0.006 * u)), outerTrim, upper, U(x, y, oz(x, y, 0.006)));
+        pk.rotation.y = sx * 0.5;
+      }
+    } else {
+      // chaqueta de plumas: cuello alto acolchado + cremallera
+      const col = K.add(K.g(lathe([[B.neckR * 1.62, 0], [B.neckR * 1.72, 0.05 * u], [B.neckR * 1.6, 0.1 * u], [B.neckR * 1.5, 0.105 * u]], 28, 6)), outerMat, upper, U(0, B.shY + 0.01 * u, -0.004 * u), v3(1, 1, B.dz + 0.32));
+      col.castShadow = true;
+      const zip: THREE.Vector3[] = [];
+      const yTop = B.shY + 0.1 * u;
+      for (let i = 0; i <= 14; i++) {
+        const y = yTop - (yTop - hemY - 0.005 * u) * (i / 14);
+        const z = y > B.shY ? (B.neckR * 1.72) * (B.dz + 0.32) + 0.004 * u : oz(0, y, 0.006);
+        zip.push(U(0, y, z));
+      }
+      K.add(K.g(sweep(zip, () => [0.007 * u, 0.006 * u], 34, 4)), metalMat('gunmetal'), upper).castShadow = false;
+      K.add(box, metalMat('silver'), upper, U(0, yTop - 0.025 * u, (B.neckR * 1.72) * (B.dz + 0.32) + 0.012 * u), v3(0.014 * u, 0.038 * u, 0.006 * u));
+      // bajo elástico
+      const hr = profR(prof, hemY + 0.015 * u);
+      K.add(K.g(new THREE.CylinderGeometry(1, 1, 1, 40, 1, true)), outerTrim, upper, U(0, hemY + 0.018 * u, 0), v3(hr + 0.002 * u, 0.04 * u, frontZ(hemY + 0.018 * u) + 0.002 * u)).castShadow = false;
+    }
+    K.layer = 'body';
   }
 
   // ── piernas y prenda inferior ──
@@ -1308,6 +1651,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const cl = t.bottoms === 'jeans' || t.bottoms === 'trousers';
     const k = cl ? 1.1 : 1;
     const thighM = cl ? botMat : skin;
+    K.layer = cl ? 'bottoms' : 'body';
     const thigh = K.g(cylUV(new THREE.CylinderGeometry(B.thighR * k * 0.94, B.kneeR * k, Lt, 16, 4, !cl), B.thighR));
     if (cl) folds(thigh, Lt * 0.5, -Lt * 0.5, 0.025, 1.2);
     K.add(thigh, thighM, g, v3(0, -Lt / 2, 0));
@@ -1319,9 +1663,11 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       K.add(shin, botMat, kg, v3(0, -Ls / 2, 0));
     } else {
       // pantorrilla con forma
+      K.layer = 'body';
       const cg = K.g(lathe([[B.ankleR * 0.9, -Ls], [B.ankleR * 1.0, -Ls * 0.9], [B.kneeR * 1.02, -Ls * 0.45], [B.kneeR * 0.96, -Ls * 0.12], [B.kneeR * 0.9, 0.001]], 16, 14));
       K.add(cg, skin, kg);
     }
+    K.layer = 'bottoms';
     if (t.bottoms === 'jeans') {
       // dobladillo vuelto, más claro (lado interior del vaquero) + costura lateral
       K.add(K.g(new THREE.CylinderGeometry(shinBot * 1.05, shinBot * 1.07, 0.04 * u, 16, 1, true)), flatMat(mixHex('#9fb6d6', '#ffffff', 0.1), 0.9), kg, v3(0, -Ls + 0.035 * u, 0));
@@ -1341,6 +1687,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       K.add(g2, botMat, g, v3(0, -sl / 2 + B.thighR * 0.2, 0));
       K.add(K.g(new THREE.TorusGeometry(B.thighR * 1.2, 0.006 * u, 4, 18)), clothMat({ fabric: 'cotton', color: botColor, bottom: true, shade: 0.22 }), g, v3(0, -sl + B.thighR * 0.2, 0)).rotation.x = Math.PI / 2;
     }
+    K.layer = 'body';
     const ank = new THREE.Object3D();
     ank.position.set(0, -Ls, 0);
     kg.add(ank);
@@ -1350,6 +1697,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   legParts(-1);
   legParts(1);
   // pelvis
+  K.layer = 'bottoms';
   if (t.bottoms === 'jeans' || t.bottoms === 'trousers' || t.bottoms === 'shorts') {
     const pg = K.g(lathe([[0.002, B.crotchY - 0.03 * u], [B.hipW * 0.82, B.crotchY - 0.025 * u], [B.hipW * 0.98, B.crotchY + 0.05 * u], [B.hipW * 0.99 + B.belly * 0.3, B.hipY - 0.015 * u], [B.hipW * 0.95 + B.belly * 0.35, B.hipY + 0.01 * u]], 32, 14));
     cylUV(pg, B.hipW);
@@ -1387,6 +1735,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── calzado (horma con puntera, talón y cuello) ──
+  K.layer = 'shoes';
   K.root.updateMatrixWorld(true);
   const fw = B.ankleR * 2.25, fl = Math.max(fw * 2.3, 0.2 * u);
   for (const sx of [-1, 1]) {
@@ -1416,13 +1765,23 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
         K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), flatMat('#dcdcdc', 0.7), f, v3(0, 0.026 * u + H * (0.95 - i * 0.12), zz), v3(fw * 0.42, 0.007 * u, 0.012 * u)).rotation.x = 0.35;
       }
     } else if (t.shoes === 'boots') {
-      const lm = leatherMat(ACCENT.leatherBrown);
+      const bootHex = t.bootsColor ? wearHex(t.bootsColor) : ACCENT.leatherBrown;
+      const lm = leatherMat(bootHex);
       K.add(LAST(), lm, f, v3(0, 0.03 * u, 0), v3(fw * 1.04, 0.1 * u, fl));
       K.add(K.g(new THREE.CylinderGeometry(B.ankleR * 1.42, B.ankleR * 1.5, 0.15 * u, 16)), lm, f, v3(0, 0.15 * u, -fl * 0.08));
-      K.add(K.g(new THREE.TorusGeometry(B.ankleR * 1.42, 0.01 * u, 5, 16)), leatherMat(mixHex(ACCENT.leatherBrown, '#000000', 0.3)), f, v3(0, 0.225 * u, -fl * 0.08)).rotation.x = Math.PI / 2;
+      K.add(K.g(new THREE.TorusGeometry(B.ankleR * 1.42, 0.01 * u, 5, 16)), leatherMat(mixHex(bootHex, '#000000', 0.3)), f, v3(0, 0.225 * u, -fl * 0.08)).rotation.x = Math.PI / 2;
+      if (t.winterBoots) {
+        // bota de invierno: cuello de borreguito y cordones
+        K.add(K.g(new THREE.TorusGeometry(B.ankleR * 1.5, 0.026 * u, 8, 20)), wearMat('fleece', 'white'), f, v3(0, 0.235 * u, -fl * 0.08)).rotation.x = Math.PI / 2;
+        for (let i = 0; i < 4; i++) {
+          K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), flatMat('#2a2420', 0.6), f, v3(0, 0.1 * u + i * 0.03 * u, -fl * 0.08 + B.ankleR * 1.42 - 0.002 * u), v3(B.ankleR * 1.1, 0.006 * u, 0.006 * u));
+        }
+      }
       K.add(SOLE(), rubberMat(ACCENT.bootSole), f, v3(0, 0, 0), v3(fw * 1.1, 0.034 * u, fl * 1.05));
     } else {
+      K.layer = 'body';
       K.add(LAST(), skin, f, v3(0, 0.016 * u, 0), v3(fw * 0.95, 0.06 * u, fl * 0.98));
+      K.layer = 'shoes';
       K.add(SOLE(), leatherMat(ACCENT.leatherTan), f, v3(0, 0, 0), v3(fw * 1.08, 0.018 * u, fl * 1.06));
       for (const zz of [0.32, 0.05]) {
         K.add(K.g(new THREE.TorusGeometry(fw * 0.46, 0.011 * u, 5, 12, Math.PI)), leatherMat(ACCENT.leatherTan), f, v3(0, 0.018 * u, fl * zz));
@@ -1432,17 +1791,19 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── accesorios ──
+  K.layer = 'scarf';
   const acc = t.accessories;
   if (acc.includes('scarf')) {
     const striped = t.accessoryPattern === 'stripes';
     const sm = clothMat({ fabric: 'knit', color: t.accessoryColor, pattern: striped ? 'stripes' : 'plain' });
-    const ring = K.g(new THREE.TorusGeometry(B.neckR * 1.5, 0.042 * u, 10, 28));
+    const sR = B.neckR * (outer === 'puffer' ? 1.85 : outer ? 1.68 : 1.5);
+    const ring = K.g(new THREE.TorusGeometry(sR, 0.042 * u, 10, 28));
     {
       const uvA = ring.getAttribute('uv') as THREE.BufferAttribute;
-      const R = B.neckR * 1.5;
+      const R = sR;
       for (let i = 0; i < uvA.count; i++) uvA.setXY(i, (uvA.getY(i) * 2 * Math.PI * 0.042 * u) / PATTERN_TILE, (uvA.getX(i) * 2 * Math.PI * R) / PATTERN_TILE);
     }
-    const r = K.add(ring, sm, upper, U(0, B.shY + 0.025 * u, 0.005 * u));
+    const r = K.add(ring, sm, upper, U(0, B.shY + (outer === 'puffer' ? 0.06 : 0.025) * u, 0.005 * u));
     r.rotation.x = Math.PI / 2 - 0.15;
     r.scale.set(1, B.dz + 0.3, 1);
     const tl = 0.24 * u;
@@ -1454,6 +1815,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       tail.rotation.x = -0.12;
     }
   }
+  K.layer = 'backpack';
   if (acc.includes('backpack')) {
     const ac = t.accessoryColor;
     const bm = clothMat({ fabric: 'nylon', color: ac });
@@ -1480,10 +1842,12 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
   // posición de la mano (para el paraguas)
   K.root.updateMatrixWorld(true);
+  K.layer = 'umbrella';
   if (acc.includes('umbrella')) {
     const hp = new THREE.Vector3();
     (handPos[-1] as THREE.Object3D).getWorldPosition(hp);
-    const um = clothMat({ fabric: 'nylon', color: t.accessoryColor });
+    const uc = t.umbrellaColor ?? t.accessoryColor;
+    const um = clothMat({ fabric: 'nylon', color: uc });
     const ug = new THREE.Group();
     ug.position.set(hp.x - 0.005 * u, 0, hp.z + handR * 0.6);
     K.root.add(ug);
@@ -1500,12 +1864,13 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     }
     cg.computeVertexNormals();
     K.add(cg, um, ug);
-    K.add(K.g(new THREE.CylinderGeometry(0.05 * u * 1.02, 0.05 * u, 0.018 * u, 16)), clothMat({ fabric: 'nylon', color: t.accessoryColor, shade: 0.3 }), ug, v3(0, cBot + (cTop - cBot) * 0.55, 0));
+    K.add(K.g(new THREE.CylinderGeometry(0.05 * u * 1.02, 0.05 * u, 0.018 * u, 16)), clothMat({ fabric: 'nylon', color: uc, shade: 0.3 }), ug, v3(0, cBot + (cTop - cBot) * 0.55, 0));
     K.add(K.g(new THREE.ConeGeometry(0.008 * u, 0.06 * u, 8)), metalMat('silver'), ug, v3(0, 0.035 * u, 0)).rotation.x = Math.PI;
     const hook = K.add(K.g(new THREE.TorusGeometry(0.035 * u, 0.011 * u, 6, 14, Math.PI)), leatherMat(ACCENT.umbrellaWood), ug, v3(0.035 * u, top + 0.005 * u, 0));
     hook.rotation.z = 0;
   }
 
+  K.layer = 'body';
   // fusión por material: ~60 mallas → ~15 draw calls (y otras tantas en el pase de sombra)
   const merged = mergeByMaterial(K.root);
   K.own.forEach((g) => g.dispose());

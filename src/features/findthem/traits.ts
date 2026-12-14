@@ -98,7 +98,32 @@ export interface Traits {
   anchorId?: string;
   /** Color de ojos (solo preset A1-9, modo guess, retrato ampliado). */
   eyes?: Eyes;
+  // ── Wear Them! (vestir por estaciones). La multitud nunca los usa: el generador no los pone. ──
+  /** Prenda exterior sobre la superior: abrigo, impermeable con capucha o chaqueta acolchada. */
+  outer?: Outer;
+  outerColor?: WearColor;
+  /** Guantes (con dedos) o mitones. */
+  handwear?: Handwear;
+  handwearColor?: WearColor;
+  /** Orejeras: su color (ausente = sin orejeras). */
+  earmuffs?: WearColor;
+  /** Con `top: 'tshirt'`: camiseta sin mangas (tank top). */
+  sleeveless?: boolean;
+  /** Color de las botas (por defecto, marrón). */
+  bootsColor?: WearColor;
+  /** Botas de invierno (cuello de borreguito y cordones) en vez de botines. */
+  winterBoots?: boolean;
+  /** Color del paraguas cuando también lleva bufanda (por defecto, `accessoryColor`). */
+  umbrellaColor?: ClothColor;
 }
+
+/** Wear Them!: prendas y colores extra (marrón, gris, azul marino y beige además de la paleta de tela). */
+export const OUTERS = ['coat', 'raincoat', 'puffer'] as const;
+export type Outer = (typeof OUTERS)[number];
+export const HANDWEARS = ['gloves', 'mittens'] as const;
+export type Handwear = (typeof HANDWEARS)[number];
+export const WEAR_COLORS = [...CLOTH_COLORS, 'brown', 'grey', 'navy', 'beige'] as const;
+export type WearColor = (typeof WEAR_COLORS)[number];
 
 const w = (word: string, cefr: Cefr, safe: boolean): TraitWord => ({ word, cefr, safe });
 const colorWords = (safe: boolean) => ({
