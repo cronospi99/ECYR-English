@@ -657,10 +657,10 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const prof: [number, number][] = [];
     if (outer === 'coat') {
       const hemY = B.kneeY + 0.05 * u;
-      prof.push([wide ? B.hipW * 2.2 : B.hipW * 1.46, hemY], [wide ? B.hipW * 1.72 : B.hipW * 1.3, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
+      prof.push([wide ? B.hipW * 1.85 : B.hipW * 1.46, hemY], [wide ? B.hipW * 1.55 : B.hipW * 1.3, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
     } else if (outer === 'raincoat') {
       const hemY = B.crotchY - (B.crotchY - B.kneeY) * 0.42;
-      prof.push([wide ? B.hipW * 1.95 : B.hipW * 1.36, hemY], [wide ? B.hipW * 1.66 : B.hipW * 1.26, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
+      prof.push([wide ? B.hipW * 1.6 : B.hipW * 1.36, hemY], [wide ? B.hipW * 1.42 : B.hipW * 1.26, B.crotchY], [B.hipW * 1.12 + B.belly * 0.5, B.hipY - 0.07 * u]);
     } else {
       prof.push([B.hipW * 1.06 + B.belly * 0.5, B.hipY - 0.1 * u], [B.hipW * 1.1 + B.belly * 0.5, B.hipY - 0.06 * u]);
     }
@@ -1283,10 +1283,12 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
         const lg = K.g(new THREE.ShapeGeometry(rect(w, h, rr), 6));
         K.add(lg, lensMat(t.glasses === 'sun'), ring, v3(0, 0, tube * 0.4), undefined, false);
       }
-      // patilla
-      const tl = B.hd * 0.95;
-      const temple = K.add(sg('templebox', () => new THREE.BoxGeometry(1, 1, 1)), fm, glass, v3(sx * B.hw * 0.97, cy + B.hh * 0.03, gz - tl / 2 - 0.01 * u), v3(tube * 1.1, tube * 1.3, tl));
-      temple.rotation.y = sx * 0.12;
+      // patilla: del borde exterior de la montura hasta la oreja (se abre hacia atrás, nunca hacia fuera)
+      const outerX = sx * (B.hw * eyeX * 1.02 + (t.glasses === 'round' ? lensR : lensR * (t.glasses === 'sun' ? 1.12 : 1.08)) + tube * 0.5);
+      const pa = v3(outerX, cy + B.hh * 0.02, gz * 0.98 - tube), pb = v3(sx * B.hw * 0.99, cy + B.hh * 0.05, gz - B.hd * 0.95);
+      const dir = pb.clone().sub(pa);
+      const temple = K.add(sg('templebox', () => new THREE.BoxGeometry(1, 1, 1)), fm, glass, pa.clone().add(pb).multiplyScalar(0.5), v3(tube * 1.1, tube * 1.3, dir.length()));
+      temple.quaternion.setFromUnitVectors(Z, dir.normalize());
     }
     const bridge = K.add(K.g(new THREE.TorusGeometry(B.hw * 0.08, tube * 0.8, 6, 10, Math.PI)), fm, glass, v3(0, eyeY * B.hh + lensR * 0.15, gz + 0.002));
     bridge.rotation.z = 0;
@@ -1536,7 +1538,6 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       const wr = (outer ? foreR * 0.78 * sk + 0.004 * u : longSleeve ? foreR * sleeveK * 0.98 : foreR * 0.74) * 1.1;
       const strapC = t.watchColor === 'gold' ? '#5a3a22' : '#2a2420';
       K.add(K.g(new THREE.CylinderGeometry(wr, wr * 0.97, 0.03 * u, 28, 1, true)), leatherMat(strapC), fa, v3(0, wy, 0));
-      for (const e of [-1, 1]) K.add(K.g(new THREE.TorusGeometry(wr * 0.985, 0.0018 * u, 4, 32)), flatMat('#c9b9a4', 0.6), fa, v3(0, wy + e * 0.011 * u, 0)).rotation.x = Math.PI / 2;
       const face = new THREE.Group();
       face.position.set(-wr * 0.15, wy, wr * 0.96);
       face.rotation.y = -0.15;
