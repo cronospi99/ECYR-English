@@ -19,27 +19,30 @@ const fabric = (c: number): Mat => ({ c, r: 0.92, p: P.fabric });
 const ceramic = (c: number): Mat => ({ c, r: 0.28 });
 
 /** Free spots on the back wall and on the floor along it. */
-function planner(w: World, z0: number, sx: number) {
+export function planner(w: World, z0: number, sx: number) {
   const used: Span[] = [];
   const blocked = (x0: number, x1: number, y0: number, y1: number, floorDepth = 0) => w.frames.some((f) => {
     const hung = f.mount === 'wall';
     if (!hung && f.zb > z0 + 0.9 + floorDepth) return false;
-    const m = hung ? (f.type === 'window' ? 0.45 : 0.18) : 0.12;
-    return f.x0 - m < x1 && f.x1 + m > x0 && f.y0 - m < y1 && Math.max(f.y1, f.top) + (hung ? m : 0.3) > y0;
+    const m = hung ? (f.type === 'window' ? 0.36 : 0.1) : 0.08;
+    return f.x0 - m < x1 && f.x1 + m > x0 && f.y0 - m < y1 && Math.max(f.y1, f.top) + (hung ? m : f.type === 'sofa' || f.type === 'armchair' ? 0.4 : 0.15) > y0;
   });
   const visible = (x0: number, x1: number, y1: number) =>
-    Math.max(Math.abs(x0), Math.abs(x1)) < sx - 0.3 && project(w.cam, [(x0 + x1) / 2, y1, z0]).sy > 0.05;
-  const clear = (s: Span) => !used.some((u) => u[0] < s[1] + 0.18 && u[1] > s[0] - 0.18 && u[2] < s[3] + 0.12 && u[3] > s[2] - 0.12);
+    Math.max(Math.abs(x0), Math.abs(x1)) < sx - 0.2 && project(w.cam, [(x0 + x1) / 2, y1, z0]).sy > 0.06;
+  const clear = (s: Span) => !used.some((u) => u[0] < s[1] + 0.12 && u[1] > s[0] - 0.12 && u[2] < s[3] + 0.08 && u[3] > s[2] - 0.08);
   /** a free x for something W wide between heights y0…y1, as near the preferred x as possible (null when none) */
   const spot = (W: number, y0: number, y1: number, prefer: number[], floorDepth = 0): number | null => {
-    for (const p of prefer) for (let k = 0; k <= 24; k++) {
+    for (const p of prefer) for (let k = 0; k <= 40; k++) {
       const x = p + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.12;
       const s: Span = [x - W / 2, x + W / 2, y0, y1];
       if (visible(s[0], s[1], y1) && !blocked(s[0], s[1], y0, y1, floorDepth) && clear(s)) { used.push(s); return x; }
     }
     return null;
   };
-  return { spot };
+  /** the highest wall height that still shows near the top of the resting view */
+  let topY = 1.2;
+  while (topY < 3 && project(w.cam, [0, topY + 0.02, z0]).sy > 0.07) topY += 0.02;
+  return { spot, topY };
 }
 
 // ------------------------------------------------------------------------------------------- pieces
@@ -111,28 +114,22 @@ function basket(b: Builder, x: number, z: number) {
   b.box(0.3, 0.1, 0.22, { x, y: 0.33, z, rz: 0.12 }, fabric(0x9c8169), 0.04);
 }
 /** big floor plant in a ribbed pot (only in rooms where "plant" is not a word of the game) */
-function floorPlant(b: Builder, x: number, z: number, seed: string) {
+function floorPlant(b: Builder, x: number, z: number, seed: string, k = 1) {
   b.lathe([[0, 0], [0.16, 0.01], [0.19, 0.38], [0.2, 0.4], [0.17, 0.4]], { x, z }, ceramic(0xe8e2d6), 20);
   const r = rng(seed);
   for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2 + r() * 0.4, h = 0.6 + r() * 0.55, lean = 0.12 + r() * 0.18;
+    const a = (i / 9) * Math.PI * 2 + r() * 0.4, h = (0.6 + r() * 0.55) * k, lean = 0.12 + r() * 0.18;
     b.rod([x, 0.36, z], [x + Math.cos(a) * lean, 0.36 + h, z + Math.sin(a) * lean], 0.008, paint(0x4f6b3a, 0.8), 4);
     b.sphere(0.11, { x: x + Math.cos(a) * lean * 1.1, y: 0.36 + h, z: z + Math.sin(a) * lean * 1.1, sx: 0.55, sz: 0.25, ry: -a, rz: 0.5 }, { c: [0x4e7d3a, 0x5d8f45, 0x3f6b30][i % 3] as number, r: 0.6, p: P.leaves }, 8, 6);
   }
 }
-function waterCooler(b: Builder, x: number, z: number) {
-  b.boxB(0.32, 0.95, 0.32, { x, z }, paint(0xf2f3f5, 0.4), 0.03);
-  b.box(0.2, 0.12, 0.02, { x, y: 0.75, z: z + 0.17 }, paint(0x9aa3ab, 0.5));
-  for (const s of [-1, 1]) b.box(0.03, 0.03, 0.04, { x: x + s * 0.05, y: 0.78, z: z + 0.19 }, plasticPin(s < 0 ? 1 : 0));
-  b.cylB(0.15, 0.15, 0.42, { x, y: 0.95, z }, { c: 0x9fd0ff, b: 'glass' }, 20);
-  b.cylB(0.06, 0.15, 0.06, { x, y: 1.37, z }, { c: 0x9fd0ff, b: 'glass' }, 20);
-}
-function coatStand(b: Builder, x: number, z: number) {
-  const m = wood(0x5a3a22, 0.5);
-  b.cylB(0.025, 0.03, 1.75, { x, z }, m, 10);
-  for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2; b.rod([x, 0.02, z], [x + Math.cos(a) * 0.28, 0, z + Math.sin(a) * 0.28], 0.018, m, 6); }
-  for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.4; b.rod([x, 1.62, z], [x + Math.cos(a) * 0.14, 1.72, z + Math.sin(a) * 0.14], 0.012, m, 6); }
-  b.box(0.36, 0.7, 0.12, { x: x + 0.06, y: 1.28, z: z + 0.06, rz: 0.06 }, fabric(0x2f3e52), 0.05); // a coat
+/** a low water dispenser on its cabinet (fits under a whiteboard or a window) */
+function waterCoolerLow(b: Builder, x: number, z: number) {
+  b.boxB(0.34, 0.6, 0.34, { x, z }, paint(0xf2f3f5, 0.4), 0.03);
+  b.box(0.2, 0.1, 0.02, { x, y: 0.45, z: z + 0.18 }, paint(0x9aa3ab, 0.5));
+  for (const s of [-1, 1]) b.box(0.03, 0.03, 0.04, { x: x + s * 0.05, y: 0.48, z: z + 0.19 }, plasticPin(s < 0 ? 1 : 0));
+  b.cylB(0.14, 0.14, 0.28, { x, y: 0.6, z }, { c: 0x9fd0ff, b: 'glass' }, 20);
+  b.cylB(0.05, 0.14, 0.05, { x, y: 0.88, z }, { c: 0x9fd0ff, b: 'glass' }, 20);
 }
 function globe(b: Builder, x: number, z: number) {
   b.cylB(0.13, 0.15, 0.03, { x, z }, wood(0x5a3a22), 18);
@@ -172,26 +169,33 @@ function hooksWithBag(b: Builder, x: number, y: number, z0: number) {
 
 /** Fill the room with real-life decor that is not part of the game. */
 export function roomDecor(b: Builder, w: World, style: RoomStyle, z0: number, sx: number) {
-  const { spot } = planner(w, z0, sx);
+  const { spot, topY } = planner(w, z0, sx);
   const at = (W: number, y0: number, y1: number, prefer: number[], fn: (x: number) => void, floorDepth = 0) => { const x = spot(W, y0, y1, prefer, floorDepth); if (x !== null) fn(x); };
+  /** centre height for a wall piece H tall: as high as the view shows, never above eye level */
+  const cy = (H: number) => Math.max(0.75 + H / 2, Math.min(1.75 - H / 2 + 0.25, topY - 0.06 - H / 2));
+  /** wall piece W wide, H tall, centred at cy(H) */
+  const wall = (W: number, H: number, prefer: number[], fn: (x: number, y: number) => void) => {
+    // as high as the view shows; if no room there, a little lower (above low furniture)
+    for (let y = cy(H); y >= 0.95 + H / 2; y -= 0.2) { const x = spot(W, y - H / 2, y + H / 2, prefer); if (x !== null) { fn(x, y); return; } }
+  };
   const fz = z0 + 0.32; // floor pieces stand against the wall
   const L = -sx + 0.9, R = sx - 0.9;
   if (style === 'living') {
-    at(1.1, 1.55, 1.85, [0, -1.5, 1.5], (x) => shelf(b, x, 1.6, z0, 1.1, 'lv1', [0xe7e0d3, 0xb86b4b, 0x7c8f86, 0x2f2f31]));
-    at(0.7, 1.2, 1.95, [2, -2, 0], (x) => roundMirror(b, x, 1.58, z0, 0.33));
-    for (const p of [-1.2, 1.2]) at(0.2, 1.5, 1.8, [p, p * 2], (x) => sconce(b, x, 1.6, z0));
+    wall(1.0, 0.3, [1, 0, -1.5, 1.5], (x, y) => shelf(b, x, y - 0.12, z0, 1.0, 'lv1', [0xe7e0d3, 0xb86b4b, 0x7c8f86, 0x2f2f31]));
+    wall(0.66, 0.66, [-1.3, 2, 0], (x, y) => roundMirror(b, x, y, z0, 0.3));
+    for (const p of [-1.2, 1.2]) wall(0.16, 0.22, [p, p * 2], (x, y) => sconce(b, x, y - 0.08, z0));
     at(0.5, 0, 0.5, [R, L], (x) => basket(b, x, fz), 0.4);
   }
   if (style === 'bedroom') {
-    at(1, 1.6, 1.9, [0, 1.5, -1.5], (x) => shelf(b, x, 1.65, z0, 1, 'bd1', [0xe9e2d6, 0x9fb2a0, 0xc9a27e]));
-    at(0.7, 1.25, 1.95, [-1.8, 1.8], (x) => roundMirror(b, x, 1.6, z0, 0.3));
-    at(0.7, 1.3, 1.95, [1.2, -1.2, 2.4], (x) => corkBoard(b, x, 1.62, z0, 0.7, 0.55, 'bd3'));
-    at(0.5, 0, 1.4, [L, R], (x) => floorPlant(b, x, fz, 'bdp'), 0.4);
+    wall(0.9, 0.3, [0, 1.5, -1.5], (x, y) => shelf(b, x, y - 0.12, z0, 0.9, 'bd1', [0xe9e2d6, 0x9fb2a0, 0xc9a27e]));
+    wall(0.62, 0.62, [-1.8, 1.8], (x, y) => roundMirror(b, x, y, z0, 0.28));
+    wall(0.66, 0.52, [1.2, -1.2, 2.4], (x, y) => corkBoard(b, x, y, z0, 0.66, 0.52, 'bd3'));
+    at(0.45, 0, 1.05, [L, R, 1.5, -1.5, 0], (x) => floorPlant(b, x, fz, 'bdp', 0.8), 0.4);
   }
   if (style === 'bathroom') {
-    at(0.8, 1.0, 1.4, [0, 1.5, -1.5], (x) => towelRail(b, x, 1.38, z0, 0.8));
-    at(0.8, 1.55, 1.85, [1.2, -1.2, 0], (x) => shelf(b, x, 1.6, z0, 0.8, 'ba1', [0xf4f1ea, 0x9fb7b3, 0xd9cbb8]));
-    at(0.6, 1.0, 1.7, [-2, 2], (x) => hooksWithBag(b, x, 1.6, z0));
+    wall(0.8, 0.62, [0, 1.5, -1.5], (x, y) => towelRail(b, x, y + 0.26, z0, 0.8));
+    wall(0.6, 0.3, [1.2, -1.2, 0, -2.8], (x, y) => shelf(b, x, y - 0.12, z0, 0.6, 'ba1', [0xf4f1ea, 0x9fb7b3, 0xd9cbb8]));
+    wall(0.5, 0.7, [-2.9, 2, -2], (x, y) => hooksWithBag(b, x, y + 0.3, z0));
     // a bath mat in front of the bathtub (or the shower): flat, so things just lie on it
     const t = w.frames.find((f) => f.type === 'bathtub') ?? w.frames.find((f) => f.type === 'shower');
     if (t) {
@@ -203,9 +207,9 @@ export function roomDecor(b: Builder, w: World, style: RoomStyle, z0: number, sx
   }
   if (style === 'kitchen') {
     const c = w.frames.find((f) => f.type === 'oven');
-    if (c) { const W = c.x1 - c.x0; at(W * 0.8, c.top + 0.65, c.top + 1.6, [(c.x0 + c.x1) / 2], (x) => hood(b, x, c.top + 0.72, z0, W)); }
-    at(1, 1.5, 1.85, [-1.5, 1.5, 0], (x) => jarShelf(b, x, 1.55, z0, 1));
-    at(0.7, 1.25, 1.95, [2, -2], (x) => print(b, x, 1.6, z0, 0.5, 0.65, 'kt1'));
+    if (c) { const W = c.x1 - c.x0, y = c.top + 0.62; at(W * 0.8, y, Math.min(topY, y + 0.5), [(c.x0 + c.x1) / 2], (x) => hood(b, x, y, z0, W)); }
+    wall(0.9, 0.3, [-1.5, 1.5, 0], (x, y) => jarShelf(b, x, y - 0.12, z0, 0.9));
+    wall(0.42, 0.52, [2, -2, -2.9, 2.9], (x, y) => print(b, x, y, z0, 0.4, 0.5, 'kt1'));
     const win = w.frames.find((f) => f.type === 'window');
     if (win) herbPots(b, (win.x0 + win.x1) / 2, win.y0 + 0.01, z0 + 0.02);
     // pendant lamp over the table
@@ -218,16 +222,15 @@ export function roomDecor(b: Builder, w: World, style: RoomStyle, z0: number, sx
     }
   }
   if (style === 'classroom') {
-    at(1.3, 1.25, 2.1, [-1.8, 1.8, 0], (x) => corkBoard(b, x, 1.68, z0, 1.3, 0.85, 'cl1'));
-    at(0.7, 1.3, 2.05, [1.8, -1.8, 2.6], (x) => print(b, x, 1.7, z0, 0.55, 0.75, 'cl2'));
-    at(0.5, 0, 1.05, [R, L], (x) => globe(b, x, fz), 0.4);
-    at(0.5, 0, 1.4, [L, R], (x) => floorPlant(b, x, fz, 'clp'), 0.4);
+    wall(0.8, 0.56, [-1.8, 1.8, 0, -2.8], (x, y) => corkBoard(b, x, y, z0, 0.8, 0.56, 'cl1'));
+    wall(0.5, 0.66, [1.8, -1.8, 2.6], (x, y) => print(b, x, y, z0, 0.48, 0.64, 'cl2'));
+    at(0.5, 0, 1.05, [R, L, 0], (x) => globe(b, x, fz), 0.4);
+    at(0.45, 0, 1.05, [L, R, 0], (x) => floorPlant(b, x, fz, 'clp', 0.8), 0.4);
   }
   if (style === 'office') {
-    at(0.75, 1.3, 2.05, [1.6, -1.6, 0], (x) => print(b, x, 1.7, z0, 0.6, 0.78, 'of1'));
-    at(0.5, 1.35, 2.0, [-1.2, 1.2, 2.4], (x) => print(b, x, 1.68, z0, 0.42, 0.55, 'of2'));
-    at(0.4, 1.35, 1.95, [0.4, -0.4, 2], (x) => calendar(b, x, 1.65, z0));
-    at(0.4, 0, 1.45, [L, R], (x) => waterCooler(b, x, z0 + 0.25), 0.4);
-    at(0.5, 0, 1.8, [R, L], (x) => coatStand(b, x, fz), 0.4);
+    wall(0.4, 0.5, [0, 1.3, -1.8, 2.9, -2.9], (x, y) => print(b, x, y, z0, 0.38, 0.48, 'of1'));
+    wall(0.36, 0.5, [1.3, 0, 2.4, -2.9], (x, y) => calendar(b, x, y, z0));
+    at(0.4, 0, 0.95, [L, R, -1], (x) => waterCoolerLow(b, x, z0 + 0.25), 0.4);
+    at(0.5, 0, 1.1, [R, L, -0.5], (x) => basket(b, x, fz), 0.4);
   }
 }
