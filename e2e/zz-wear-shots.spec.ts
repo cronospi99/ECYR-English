@@ -107,6 +107,23 @@ test('fotos Wear Them!', async ({ page }, info) => {
       for (let i = 0; i < n; i++) console.log(`SHOT ${proj} ${tag} ${i}/${n} ${b64.slice(i * 6000, (i + 1) * 6000)}`);
       await ctx.close();
     }
+    // multitud de Find Them! (la cara esculpida también llega aquí)
+    {
+      const p3 = await page.context().browser()!.newPage({ baseURL: 'http://localhost:4173', viewport: { width: 1280, height: 800 } });
+      await open(p3, '/games/find-them?seed=4242&level=A2');
+      await p3.getByTestId('mode-who').click();
+      await p3.getByTestId('ft-diff-range').fill('1');
+      await p3.getByTestId('ft-start').click();
+      await p3.getByTestId('ft-loading').waitFor({ state: 'detached', timeout: 120_000 }).catch(() => {});
+      await p3.waitForTimeout(2000);
+      for (const [tag, clip] of [['crowd', undefined], ['crowdzoom', { x: 440, y: 250, width: 400, height: 300 }]] as const) {
+        const buf = await p3.screenshot({ type: 'jpeg', quality: 70, ...(clip ? { clip } : {}) });
+        const b64 = buf.toString('base64');
+        const n = Math.ceil(b64.length / 6000);
+        for (let i = 0; i < n; i++) console.log(`SHOT ${proj} ${tag} ${i}/${n} ${b64.slice(i * 6000, (i + 1) * 6000)}`);
+      }
+      await p3.close();
+    }
   } catch (e) {
     console.log(`SHOTERR ${proj} ${String(e).slice(0, 300)}`);
   }
