@@ -115,6 +115,14 @@ export interface Traits {
   winterBoots?: boolean;
   /** Color del paraguas cuando también lleva bufanda (por defecto, `accessoryColor`). */
   umbrellaColor?: ClothColor;
+  /** Reloj de oro (esfera azul) en vez de acero (esfera blanca). */
+  watchColor?: 'gold' | 'silver';
+  /** Collar con dije (metal). */
+  necklace?: 'gold' | 'silver';
+  /** Corbata (solo sobre camisa, sin prenda exterior): su color. */
+  tie?: ClothColor;
+  /** Bolso de mano en la mano derecha de la imagen: su color. */
+  handbag?: WearColor;
 }
 
 /** Wear Them!: prendas y colores extra (marrón, gris, azul marino y beige además de la paleta de tela). */

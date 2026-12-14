@@ -35,7 +35,7 @@ export function wearHex(c: WearColor): string {
  * Capas de un personaje (Wear Them!: se puede renderizar una sola, como foto de producto "maniquí invisible").
  * `body` = piel, pelo y cara; el resto son prendas o complementos.
  */
-export type WearLayer = 'body' | 'top' | 'outer' | 'bottoms' | 'shoes' | 'hat' | 'ears' | 'hands' | 'scarf' | 'glasses' | 'umbrella' | 'backpack' | 'jewel';
+export type WearLayer = 'body' | 'top' | 'outer' | 'bottoms' | 'shoes' | 'hat' | 'ears' | 'hands' | 'scarf' | 'glasses' | 'umbrella' | 'backpack' | 'jewel' | 'watch' | 'earrings' | 'necklace' | 'tie' | 'bag';
 /** Color del iris en el retrato (marrón, azul, verde bien distinguibles tras ACES). */
 const EYE_HEX = { brown: '#6a3b18', blue: '#2f7fd6', green: '#3e9a3a' } as const;
 const A_SCALE = { child: 0.65, teen: 0.92, adult: 1, middle: 1, senior: 0.97 } as const;
@@ -832,10 +832,10 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
 
   // ojos: globo dentro de la cuenca, iris con pupila, párpados (superior e inferior) que dan la forma almendrada
   const eyeY = -0.06, eyeX = 0.35;
-  const eyeR = B.hw * (kid ? 0.15 : 0.128);
+  const eyeR = B.hw * (kid ? 0.15 : hq ? 0.152 : 0.128);
   const eyeW = B.hw * (kid ? 0.195 : 0.17); // medida de referencia (gafas)
   const lidMat = skin;
-  const browHex = mixHex(HAIR_ALBEDO[t.hairColor ?? t.beardColor ?? 'brown'], '#000000', 0.35);
+  const browHex = mixHex(HAIR_ALBEDO[t.hairColor ?? t.beardColor ?? 'brown'], '#000000', hq ? 0.55 : 0.35);
   for (const sx of [-1, 1]) {
     const n0 = v3(sx * 0.14, 0.02, 1).normalize(); // mirada al frente (un poco hacia fuera)
     const surf = face(sx * eyeX, eyeY, 0);
@@ -847,21 +847,22 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     K.add(SPH(), eyeWhiteMat(), eye, undefined, eyeR);
     const eyeCol = t.eyes ? EYE_HEX[t.eyes] : undefined;
     const irisC = new THREE.CircleGeometry(1, hq ? 32 : 18);
-    K.add(K.g(irisC), irisMat(eyeCol), eye, v3(0, 0, eyeR * 0.985), eyeR * 0.5, false);
-    K.add(K.g(new THREE.CircleGeometry(1, hq ? 24 : 12)), irisMat('#050403'), eye, v3(0, 0, eyeR * 0.995), eyeR * 0.22, false);
+    K.add(K.g(irisC), irisMat(eyeCol), eye, v3(0, 0, eyeR * 0.985), eyeR * (hq ? 0.56 : 0.5), false);
+    K.add(K.g(new THREE.CircleGeometry(1, hq ? 24 : 12)), irisMat('#050403'), eye, v3(0, 0, eyeR * 0.995), eyeR * (hq ? 0.25 : 0.22), false);
     K.add(SPH_LO(), glintMat(), eye, v3(-eyeR * 0.2, eyeR * 0.22, eyeR * 0.98), eyeR * 0.08, false);
     // párpado superior: casquete de esfera algo mayor que el globo, cubre ~40% de arriba; pliegue encima
-    const upL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 12 : 8, 0, Math.PI, 0, 1.15));
+    const upT = hq ? 1.28 : 1.15, loT = hq ? 1.2 : 0.95;
+    const upL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 12 : 8, 0, Math.PI, 0, upT));
     const ul = K.add(upL, lidMat, eye, undefined, v3(eyeR * 1.07, eyeR * 1.07, eyeR * 1.07));
     ul.rotation.x = -0.12;
     ul.rotation.z = sx * -0.08;
-    const loL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 8 : 6, 0, Math.PI, Math.PI - 0.95, 0.95));
+    const loL = K.g(new THREE.SphereGeometry(1, hq ? 32 : 18, hq ? 8 : 6, 0, Math.PI, Math.PI - loT, loT));
     const ll = K.add(loL, lidMat, eye, undefined, v3(eyeR * 1.05, eyeR * 1.05, eyeR * 1.05));
     ll.rotation.x = 0.1;
     // línea de pestañas (borde del párpado superior)
     const lashG = K.g(new THREE.TorusGeometry(eyeR * 1.075, eyeR * (fem ? 0.09 : 0.06), 5, hq ? 24 : 14, Math.PI * 0.9));
     const lash = K.add(lashG, flatMat('#1b1310', 0.7), eye, v3(0, eyeR * 0.04, eyeR * 0.05), undefined, false);
-    lash.rotation.x = -Math.PI / 2 + 0.55;
+    lash.rotation.x = -Math.PI / 2 + (hq ? 0.41 : 0.55);
     lash.rotation.z = Math.PI * 0.05;
     if (fem) {
       const wing = K.add(K.g(new THREE.CapsuleGeometry(eyeR * 0.06, eyeR * 0.35, 2, 4)), flatMat('#1b1310', 0.7), eye, v3(sx * eyeR * 1.0, eyeR * 0.3, eyeR * 0.3), undefined, false);
@@ -870,7 +871,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     // cejas: parche sobre el arco superciliar, grueso dentro y fino fuera, con arco
     const bx0 = 0.15, bx1 = 0.6;
     const archY = (x: number) => 0.115 + (fem ? 0.05 : 0.03) * Math.sin(Math.PI * Math.min(1, (x - bx0) / (bx1 - bx0)) * 0.9);
-    const thick = (x: number) => (fem ? 0.03 : 0.045) * (1 - 0.6 * ((x - bx0) / (bx1 - bx0)));
+    const thick = (x: number) => (fem ? 0.03 : 0.045) * (hq ? 1.3 : 1) * (1 - 0.6 * ((x - bx0) / (bx1 - bx0)));
     const bg = facePatch(bx0, bx1, (x) => archY(x) - thick(x) / 2, (x) => archY(x) + thick(x) / 2, () => 0.012, 14, 3);
     if (sx < 0) {
       // espejo: invierte x y el orden de las caras
@@ -1292,7 +1293,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   }
 
   // ── pendientes ──
-  K.layer = 'jewel';
+  K.layer = 'earrings';
   if (t.earrings) {
     for (const sx of [-1, 1]) {
       const hoop = K.add(K.g(new THREE.TorusGeometry(B.hh * 0.1, B.hh * 0.02, 8, 20)), metalMat('gold'), head, v3(sx * B.hw * 1.0, -B.hh * 0.42, B.hd * 0.02));
@@ -1372,7 +1373,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
   const rightFree = !(t.tattoo && !longSleeve);
   const roll = rng();
   let poseR: 'relaxed' | 'pocket' | 'strap' = 'relaxed';
-  if (rightFree && t.age !== 'child' && t.age !== 'senior') {
+  if (rightFree && !t.handbag && t.age !== 'child' && t.age !== 'senior') {
     if (t.accessories.includes('backpack') && roll < 0.55) poseR = 'strap';
     else if (pockets && roll < 0.3) poseR = 'pocket';
   }
@@ -1413,7 +1414,7 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       pole = v3(sx * 0.8, -0.7, -0.2);
     } else {
       const reach = (Lu + Lf) * (t.age === 'senior' ? 0.93 : 0.962);
-      const tx = sx * Math.max(clearR + handR * 0.15, jointX + 0.025 * u) + sx * (rng() - 0.5) * 0.012 * u;
+      const tx = sx * (Math.max(clearR + handR * 0.15, jointX + 0.025 * u) + (sx > 0 && t.handbag ? 0.04 * u : 0)) + sx * (rng() - 0.5) * 0.012 * u;
       const tz = (t.age === 'senior' ? 0.06 : 0.03) * u;
       const dx = tx - S.x;
       T = v3(tx, S.y - Math.sqrt(Math.max(0.0001, reach * reach - dx * dx - tz * tz)), tz);
@@ -1494,8 +1495,8 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     const hand = new THREE.Group();
     hand.position.copy(W).addScaledVector(fdir, -handR * 0.12);
     upper.add(hand);
-    const holdsUmbrella = sx < 0 && t.accessories.includes('umbrella');
-    const kind: HandKind = armCheer > 0.5 ? 'open' : pose === 'strap' || holdsUmbrella ? 'grip' : 'relaxed';
+    const holdsUmbrella = (sx < 0 && t.accessories.includes('umbrella')) || (sx > 0 && !!t.handbag);
+    const kind: HandKind = armCheer > 0.5 && !(sx > 0 && t.handbag) ? 'open' : pose === 'strap' || holdsUmbrella ? 'grip' : 'relaxed';
     const th = pose === 'strap' ? Math.PI / 2 : pose === 'pocket' ? 0.55 : 0.8;
     const back = armCheer > 0.5 ? v3(sx * 0.25, 0.1, -1) : pose === 'lap' ? v3(sx * 0.3, 1, 0.2) : v3(sx * Math.cos(th), 0, Math.sin(th));
     const Yh = fdir.clone().negate();
@@ -1527,14 +1528,35 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     }
     handPos[sx] = hand;
     // reloj (izquierda de la imagen)
-    if (t.watch && sx < 0 && !outer && !t.handwear) {
-      K.layer = 'jewel';
-      const wy = -Lf * 0.84;
-      const wr = (longSleeve ? foreR * sleeveK * 0.98 : foreR * 0.74) * 1.1;
-      K.add(K.g(new THREE.CylinderGeometry(wr, wr, 0.032 * u, 16, 1, true)), leatherMat('#2a2420'), fa, v3(0, wy, 0));
-      const caseM = K.add(K.g(new THREE.CylinderGeometry(0.03 * u, 0.03 * u, 0.014 * u, 18)), metalMat('silver'), fa, v3(-wr * 0.15, wy, wr * 0.95));
-      caseM.rotation.x = Math.PI / 2;
-      K.add(K.g(new THREE.CircleGeometry(0.024 * u, 18)), flatMat('#f7f6f0', 0.3), fa, v3(-wr * 0.15, wy, wr * 0.95 + 0.0075 * u));
+    if (t.watch && sx < 0 && !t.handwear) {
+      // reloj de pulsera: correa de cuero cosida, caja con bisel, esfera con índices y agujas
+      K.layer = 'watch';
+      const wy = -Lf * (outer ? 0.985 : 0.84);
+      const sk = outer === 'puffer' ? 0.68 : 1;
+      const wr = (outer ? foreR * 0.78 * sk + 0.004 * u : longSleeve ? foreR * sleeveK * 0.98 : foreR * 0.74) * 1.1;
+      const strapC = t.watchColor === 'gold' ? '#5a3a22' : '#2a2420';
+      K.add(K.g(new THREE.CylinderGeometry(wr, wr * 0.97, 0.03 * u, 28, 1, true)), leatherMat(strapC), fa, v3(0, wy, 0));
+      for (const e of [-1, 1]) K.add(K.g(new THREE.TorusGeometry(wr * 0.985, 0.0018 * u, 4, 32)), flatMat('#c9b9a4', 0.6), fa, v3(0, wy + e * 0.011 * u, 0)).rotation.x = Math.PI / 2;
+      const face = new THREE.Group();
+      face.position.set(-wr * 0.15, wy, wr * 0.96);
+      face.rotation.y = -0.15;
+      fa.add(face);
+      const cm = metalMat(t.watchColor === 'gold' ? 'gold' : 'silver');
+      const caseG = K.g(lathe([[0.001, -0.008 * u], [0.027 * u, -0.008 * u], [0.031 * u, -0.002 * u], [0.031 * u, 0.004 * u], [0.028 * u, 0.008 * u], [0.024 * u, 0.008 * u]], 40, 6));
+      K.add(caseG, cm, face).rotation.x = Math.PI / 2;
+      K.add(K.g(new THREE.CircleGeometry(0.0238 * u, 40)), flatMat(t.watchColor === 'gold' ? '#1d2a3a' : '#f5f3ec', 0.3), face, v3(0, 0, 0.0075 * u));
+      const ink = flatMat(t.watchColor === 'gold' ? '#e8d6a0' : '#22252b', 0.4);
+      for (let h = 0; h < 12; h++) {
+        const a = (h / 12) * Math.PI * 2, rr = 0.019 * u;
+        const tick = K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), ink, face, v3(Math.sin(a) * rr, Math.cos(a) * rr, 0.0079 * u), v3(0.0016 * u, (h % 3 ? 0.003 : 0.005) * u, 0.0004 * u));
+        tick.rotation.z = -a;
+      }
+      for (const [a, l] of [[-0.9, 0.013], [2.1, 0.018]] as const) {
+        const hand = K.add(sg('box', () => new THREE.BoxGeometry(1, 1, 1)), ink, face, v3(Math.sin(a) * l * 0.5 * u, Math.cos(a) * l * 0.5 * u, 0.0083 * u), v3(0.0015 * u, l * u, 0.0004 * u));
+        hand.rotation.z = -a;
+      }
+      K.add(K.g(new THREE.CylinderGeometry(0.003 * u, 0.003 * u, 0.006 * u, 10)), cm, face, v3(0.032 * u, 0, 0.002 * u)).rotation.z = Math.PI / 2;
+      K.layer = 'body';
     }
     // tatuaje (derecha de la imagen, solo manga corta)
     if (t.tattoo && !longSleeve && sx > 0) {
@@ -1856,8 +1878,10 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
       const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
       const ph = Math.atan2(x, z);
       const fl = smooth(B.hipY, B.kneeY, y);
-      const k2 = 1 + (0.07 * Math.sin(ph * 9) + 0.03 * Math.sin(ph * 4 + 1.3)) * fl;
-      let xx = x * k2, yy = y + 0.012 * u * Math.sin(ph * 9) * fl * fl, zz = z * k2 * (B.dz + 0.12);
+      // bajo un abrigo, lo que tapa la prenda exterior se recoge para no atravesarla
+      const cov = outerProf ? smooth((outerProf[0] as [number, number])[1] - 0.01 * u, (outerProf[0] as [number, number])[1] + 0.05 * u, y) : 0;
+      const k2 = (1 + (0.07 * Math.sin(ph * 9) + 0.03 * Math.sin(ph * 4 + 1.3)) * fl * (1 - cov)) * (1 - 0.14 * cov);
+      let xx = x * k2, yy = y + 0.012 * u * Math.sin(ph * 9) * fl * fl, zz = z * k2 * (B.dz + 0.12 - 0.1 * cov);
       if (sitting) [xx, yy, zz] = sitFold(xx, yy, zz);
       pos.setXYZ(i, xx, yy, zz);
     }
@@ -2001,6 +2025,100 @@ export function buildPerson(t: Traits, opts: PoseOpts = {}): PersonModel {
     K.add(K.g(new THREE.ConeGeometry(0.008 * u, 0.06 * u, 8)), metalMat('silver'), ug, v3(0, 0.035 * u, 0)).rotation.x = Math.PI;
     const hook = K.add(K.g(new THREE.TorusGeometry(0.035 * u, 0.011 * u, 6, 14, Math.PI)), leatherMat(ACCENT.umbrellaWood), ug, v3(0.035 * u, top + 0.005 * u, 0));
     hook.rotation.z = 0;
+  }
+
+  // ── collar: cadena fina que sigue la base del cuello y cae sobre el pecho, con un dije ──
+  K.layer = 'necklace';
+  if (t.necklace) {
+    const gold = metalMat(t.necklace === 'silver' ? 'silver' : 'gold');
+    const yb = B.shY + 0.04 * u, ys = B.shY + 0.028 * u, yf = B.shY - (fem ? 0.1 : 0.075) * u;
+    const nz = B.neckR * 1.22 * (B.dz + 0.25);
+    const pts = [
+      v3(0, yb, -nz * 1.02), v3(B.neckR * 0.95, yb - 0.003 * u, -nz * 0.72), v3(B.neckR * 1.34, ys, -nz * 0.05),
+      v3(B.neckR * 1.16, B.shY - 0.012 * u, fz(B.shY - 0.012 * u, 0.0)), v3(B.neckR * 0.62, yf + 0.022 * u, fz(yf + 0.022 * u, 0.004)),
+      v3(0, yf, fz(yf, 0.005)), v3(-B.neckR * 0.62, yf + 0.022 * u, fz(yf + 0.022 * u, 0.004)), v3(-B.neckR * 1.16, B.shY - 0.012 * u, fz(B.shY - 0.012 * u, 0.0)),
+      v3(-B.neckR * 1.34, ys, -nz * 0.05), v3(-B.neckR * 0.95, yb - 0.003 * u, -nz * 0.72),
+    ].map((p) => p.add(v3(0, upperOff, 0)));
+    const curveN = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+    K.add(K.g(new THREE.TubeGeometry(curveN, 120, 0.0042 * u, 6, true)), gold, upper);
+    // dije: gota con engaste y piedra
+    const py = yf - 0.016 * u;
+    K.add(K.g(new THREE.TorusGeometry(0.006 * u, 0.0018 * u, 6, 12)), gold, upper, U(0, yf - 0.004 * u, fz(yf, 0.008)));
+    const drop = K.g(lathe([[0.001, -0.018 * u], [0.008 * u, -0.012 * u], [0.011 * u, -0.004 * u], [0.008 * u, 0.004 * u], [0.001, 0.008 * u]], 24, 8));
+    K.add(drop, gold, upper, U(0, py, fz(py, 0.009)), v3(1, 1, 0.55));
+    K.add(SPH_LO(), lensMat(false), upper, U(0, py - 0.002 * u, fz(py, 0.015)), 0.0055 * u);
+  }
+
+  // ── corbata (sobre la camisa): nudo + pala que sigue el pecho y termina en punta ──
+  K.layer = 'tie';
+  if (t.tie && t.top === 'shirt' && !outer) {
+    const tm = clothMat({ fabric: 'twill', color: t.tie });
+    const yK = B.shY + 0.012 * u, y0 = B.shY - 0.012 * u, y1 = B.waistY - 0.035 * u;
+    const N = 30, half = (k: number) => (0.017 + 0.024 * k) * u;
+    const posA: number[] = [], idx: number[] = [];
+    const cols = [-1, -0.5, 0, 0.5, 1];
+    for (let i = 0; i <= N; i++) {
+      const k = i / N, y = y0 + (y1 - y0) * k;
+      const tip = smooth(0.86, 1, k);
+      const w = half(k);
+      for (const c of cols) {
+        const yy = y - (1 - Math.abs(c)) * tip * 0.055 * u * (k > 0.86 ? 1 : 0);
+        const z = fz(yy, 0.011) + (1 - c * c) * 0.0035 * u;
+        posA.push(c * w, yy + upperOff, z);
+      }
+    }
+    const C = cols.length;
+    for (let i = 0; i < N; i++) for (let j = 0; j < C - 1; j++) {
+      const a = i * C + j, b = a + 1, c2 = a + C, d = c2 + 1;
+      idx.push(a, c2, b, b, c2, d);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(posA, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    K.add(K.g(g), tm, upper);
+    // borde (grosor) para que no se vea como una lámina
+    const edge = clothMat({ fabric: 'twill', color: t.tie, shade: 0.3 });
+    for (const c of [-1, 1]) {
+      const ep: THREE.Vector3[] = [];
+      for (let i = 0; i <= N; i += 3) {
+        const k = i / N, y = y0 + (y1 - y0) * k;
+        ep.push(v3(c * half(k), y + upperOff, fz(y, 0.008)));
+      }
+      K.add(K.g(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ep), 24, 0.0028 * u, 4, false)), edge, upper);
+    }
+    const knot = K.g(lathe([[0.001, -0.022 * u], [0.012 * u, -0.02 * u], [0.02 * u, -0.004 * u], [0.022 * u, 0.012 * u], [0.018 * u, 0.02 * u], [0.001, 0.021 * u]], 18, 8));
+    K.add(knot, tm, upper, U(0, yK - 0.006 * u, fz(yK - 0.006 * u, 0.012)), v3(1.15, 1, 0.6));
+  }
+
+  // ── bolso de mano (derecha de la imagen): cuerpo de cuero, solapa, broche y dos asas ──
+  K.layer = 'bag';
+  if (t.handbag) {
+    K.root.updateMatrixWorld(true);
+    const hp = new THREE.Vector3();
+    (handPos[1] as THREE.Object3D).getWorldPosition(hp);
+    const lm = leatherMat(mixHex(wearHex(t.handbag), '#000000', 0.06));
+    const trimB = leatherMat(mixHex(wearHex(t.handbag), '#000000', 0.35));
+    const bg = new THREE.Group();
+    const bw = 0.25 * u, bh = 0.18 * u, bd = 0.085 * u;
+    bg.position.set(hp.x + 0.035 * u, hp.y - 0.075 * u - bh / 2, hp.z);
+    bg.rotation.y = -0.55;
+    K.root.add(bg);
+    // cuerpo trapezoidal (más ancho abajo)
+    const body = K.g(new RoundedBoxGeometry(bw, bh, bd, 4, 0.022 * u));
+    const bp = body.getAttribute('position') as THREE.BufferAttribute;
+    for (let i = 0; i < bp.count; i++) { const y = bp.getY(i) / bh + 0.5; bp.setX(i, bp.getX(i) * (0.84 + 0.16 * (1 - y))); }
+    body.computeVertexNormals();
+    K.add(body, lm, bg);
+    const flap = K.g(new RoundedBoxGeometry(bw * 0.86, bh * 0.42, 0.01 * u, 2, 0.006 * u));
+    K.add(flap, lm, bg, v3(0, bh * 0.28, bd / 2 + 0.004 * u)).rotation.x = -0.06;
+    K.add(K.g(new THREE.TorusGeometry(bw * 0.43, 0.0022 * u, 4, 40)), trimB, bg, v3(0, 0, bd / 2 + 0.001 * u), v3(1, bh / bw * 1.05, 1));
+    K.add(K.g(new RoundedBoxGeometry(0.028 * u, 0.02 * u, 0.008 * u, 2, 0.003 * u)), metalMat('gold'), bg, v3(0, bh * 0.08, bd / 2 + 0.011 * u));
+    for (const e of [-1, 1]) {
+      const h2 = K.add(K.g(new THREE.TorusGeometry(0.07 * u, 0.0075 * u, 8, 24, Math.PI)), trimB, bg, v3(0, bh / 2 - 0.004 * u, e * bd * 0.22));
+      h2.scale.set(1, 1.12, 1);
+      for (const sx2 of [-1, 1]) K.add(K.g(new THREE.TorusGeometry(0.008 * u, 0.0026 * u, 5, 10)), metalMat('gold'), bg, v3(sx2 * 0.07 * u, bh / 2 + 0.002 * u, e * bd * 0.22));
+    }
   }
 
   K.layer = 'body';

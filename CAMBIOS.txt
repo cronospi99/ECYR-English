@@ -27,6 +27,17 @@ palabras y las tarjetas de ropa se reutilizan de Foundations · Clothes.
     prenda sola, como foto de producto.
   • Glosario del modo con las tarjetas de ropa existentes (inglés de
     EE. UU., variante británica y español).
+  • Accesorios para vestir: reloj, gafas, collar, aretes, corbata y
+    bolso («He is wearing a red tie.», «She is carrying a black
+    handbag.»). Son palabras que ya existían en ECYR; en el glosario se
+    ven con su modelo 3D porque no tienen foto.
+  • Personajes en alta definición (solo en Wear Them!): cabeza esculpida
+    por código (frente, cuencas, nariz, pómulos, labios, mentón, orejas
+    con pabellón), ojos con párpados almendrados, iris y pupila, cejas,
+    y proporciones más humanas (cabeza más pequeña respecto al cuerpo).
+    La cara esculpida también llega, en menor detalle, a la gente de los
+    otros modos de Find Them!. Todo se dibuja en el navegador: no hay
+    imágenes ni modelos externos.
 
 
 ======================================================================

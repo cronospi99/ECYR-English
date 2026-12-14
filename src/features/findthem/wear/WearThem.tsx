@@ -10,12 +10,12 @@ import { acquire, canRender3D, peekGarment, peekHero, release, requestGarment, r
 import type { Traits } from '../traits';
 import { Backdrop } from './Backdrop';
 import {
-  COLOR_ES, SEASON_META, SEASONS, choicesFor, iconTraits, label, makeOutfit, sentence,
+  COLOR_ES, ITEMS, SEASON_META, SEASONS, choicesFor, iconTraits, label, makeOutfit, sentence,
   type Choice, type Outfit, type Season,
 } from './wearData';
 
 // Gancho de QA (como window.__ft3d): las pruebas de navegador arman conjuntos y sacan fotos de los personajes.
-if (typeof window !== 'undefined') (window as unknown as { __wear: unknown }).__wear = { makeOutfit, choicesFor, iconTraits, SEASONS };
+if (typeof window !== 'undefined') (window as unknown as { __wear: unknown }).__wear = { makeOutfit, choicesFor, iconTraits, SEASONS, ITEMS };
 
 const say = (s: string) => { try { speak(s, { rate: 0.88 }); } catch { /* sin voz */ } };
 const MAX_TRIES = 3;
