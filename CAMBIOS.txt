@@ -8,6 +8,27 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TOO GOOD TO BE TRUE: AGREGAR JUGADORES CON LA PARTIDA EMPEZADA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró contenido: las palabras del
+juego siguen iguales.
+
+  • En partidas por equipos hay un botón nuevo «Add players» arriba del
+    tablero (y en la pantalla entre tableros). Abre una ventana para
+    escribir uno o varios nombres separados por comas y elegir el equipo.
+  • Los que llegan tarde entran al final del orden de turnos de su equipo:
+    nadie pierde su turno en la ronda en curso y los puntos no cambian.
+  • También se puede crear un equipo nuevo (hasta 4). Empieza con el
+    puntaje más bajo del momento (nunca menos de 0) y juega después del
+    último equipo.
+  • El temporizador se pausa mientras la ventana está abierta. Al
+    agregarlos aparece un aviso y los nombres nuevos se resaltan.
+  • «Play again» conserva a los jugadores agregados.
+  • En modo «Whole class» y en el modo individual el botón no aparece,
+    porque ahí no hay equipos con nombres.
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: TÍTULO DEL MENÚ COMO EL DE LA PORTADA
 ======================================================================
 

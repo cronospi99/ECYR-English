@@ -257,6 +257,57 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 .teamset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; max-width: 900px; }
 .teamset > div { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px; }
 @media (max-width: 900px) { .arena { grid-template-columns: 1fr; } .side { position: static; flex-direction: row; flex-wrap: wrap; } .side .tm { flex: 1 1 160px; } .side.l .tm.on::after, .side.r .tm.on::after { display: none; } }
+/* ---- latecomers: add players (or a new team) while the game is running ---- */
+.btn.addp { display: inline-flex; align-items: center; gap: 7px; border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); color: var(--gold); min-height: 44px; }
+.btn.addp:hover { border-color: var(--gold); background: rgba(255,200,61,.08); }
+.np-ov { position: fixed; inset: 0; z-index: 8000; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(12,4,30,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: npFade .2s ease-out both; }
+.np { position: relative; width: min(560px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: linear-gradient(170deg, #2C1A5E, #1A0E3C 70%); border: 2px solid var(--line); border-radius: 26px; padding: 22px 22px 20px;
+  box-shadow: 0 2px 0 rgba(255,255,255,.06) inset, 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,200,61,.12); animation: npIn .32s cubic-bezier(.2, .9, .3, 1.2) both; }
+.np h2 { margin: 2px 0 4px; font-size: clamp(24px, 3vw, 32px); line-height: 1.05; display: flex; align-items: center; gap: 10px; }
+.np h2 .ic { color: var(--gold); width: 1em; height: 1em; }
+.np .lead2 { margin: 0 0 14px; color: #C8D1E0; font-size: 15px; line-height: 1.4; }
+.np .label { margin: 14px 0 8px; }
+.np input.npin { width: 100%; background: #160B33; border: 2px solid var(--line); color: var(--ink); border-radius: 14px; padding: 13px 14px; font: 700 17px 'Instrument Sans', system-ui, sans-serif; outline: none; transition: border-color .15s, box-shadow .15s; }
+.np input.npin::placeholder { color: #7F72AE; font-weight: 600; }
+.np input.npin:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,200,61,.18); }
+.np .hint { font-size: 13px; color: var(--dim); margin-top: 6px; }
+.np-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.np-team { --tc: var(--blue); position: relative; text-align: left; border: 2px solid var(--line); background: var(--card); color: var(--ink); border-radius: 16px; padding: 11px 12px 10px 34px; min-height: 64px; transition: border-color .15s, background .15s, transform .12s; }
+.np-team.c0 { --tc: #3D8BFF; } .np-team.c1 { --tc: #FF4D5E; } .np-team.c2 { --tc: #2BD67B; } .np-team.c3 { --tc: #FFC83D; }
+.np-team .dot { position: absolute; left: 12px; top: 15px; width: 13px; height: 13px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 28%, transparent); }
+.np-team .nm { display: block; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 17px; line-height: 1.1; overflow-wrap: anywhere; }
+.np-team .sub { display: block; font-size: 12.5px; font-weight: 700; color: var(--dim); margin-top: 3px; }
+.np-team:hover:not(:disabled) { border-color: color-mix(in srgb, var(--tc) 70%, var(--line)); transform: translateY(-1px); }
+.np-team.on { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 16%, var(--card)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 25%, transparent); }
+.np-team.on .sub { color: #E6E0F7; }
+.np-team.new { border-style: dashed; }
+.np-team.new .dot { background: transparent; border: 2px dashed var(--tc); box-shadow: none; width: 13px; height: 13px; }
+.np-team:disabled { opacity: .4; cursor: default; }
+.np-team:focus-visible, .np .btn:focus-visible, .np-x:focus-visible, .btn.addp:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.np .note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: rgba(255,200,61,.08); border: 1px solid rgba(255,200,61,.28); color: #E6E0F7; font-size: 14px; line-height: 1.4; }
+.np .note .ic { color: var(--gold); margin-top: 1px; }
+.np .err { margin-top: 10px; color: #FF8F9B; font-weight: 700; font-size: 14px; min-height: 0; }
+.np .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.np .acts .btn { min-height: 48px; }
+.np .acts .btn.go { background: var(--gold); color: #2a1d00; box-shadow: 0 5px 0 #a36a00; }
+.np .acts .btn.go:active { box-shadow: 0 2px 0 #a36a00; }
+.np .acts .btn.go:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 5px 0 #a36a00; }
+.np-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; }
+.np-x:hover { border-color: var(--gold); }
+.np-toast { position: fixed; left: 50%; bottom: 26px; z-index: 7000; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px;
+  background: #2A1A66; border: 2px solid var(--gold); color: var(--ink); font-weight: 800; font-size: 15px; box-shadow: 0 12px 36px rgba(0,0,0,.45); animation: toastIn .35s cubic-bezier(.2, .9, .3, 1.3) both; }
+.np-toast .ic { color: var(--gold); }
+.np-toast.out { animation: toastOut .35s ease-in both; }
+.tm li.joined { animation: joinPop .7s cubic-bezier(.2, .9, .3, 1.3) both; box-shadow: inset 0 0 0 2px var(--gold); }
+.tm.joined { animation: joinTeam .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes npFade { from { opacity: 0; } }
+@keyframes npIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 16px) scale(.94); } }
+@keyframes toastOut { to { opacity: 0; transform: translate(-50%, 10px); } }
+@keyframes joinPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: none; } }
+@keyframes joinTeam { from { transform: scale(.85); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .np-ov, .np, .np-toast, .np-toast.out, .tm li.joined, .tm.joined { animation: none; } .np-team { transition: none; } }
+@media (max-width: 640px) { .np { padding: 18px 16px 16px; border-radius: 22px; } .np .acts .btn { flex: 1 1 auto; } .np-toast { bottom: 16px; font-size: 14px; } }
 @media (max-width: 640px) { .card .t { font-size: 10px; line-height: 1.15; } .card .t em { display: none; } .card { padding: 4px; } .wrap { padding-top: 84px; } .stake .now { margin-left: 0; width: 100%; } }
 </style>
 </head>
@@ -276,6 +327,8 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></symbol>
   <symbol id="i-party" viewBox="0 0 24 24"><path d="m4 20 4.5-12 7.5 7.5L4 20zM13 4v2M20 9h-2M17.5 4.5 16 6M19 14l1.5 1M10 11l3 3"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.2-5.7 6.2-5.7s5.6 2.1 6.2 5.7M18.5 8.5v6M15.5 11.5h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></symbol>
   <!-- Colour set (game palette) for big icons -->
   <symbol id="i-trophy-c" viewBox="0 0 48 48">
@@ -303,6 +356,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   </symbol>
 </svg>
 <div id="app"></div>
+<div id="npwrap"></div>
 <div id="flash"></div><div id="fade"></div>
 <script>
 (function () {
@@ -437,7 +491,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   }
   setInterval(function () {
     var now = Date.now(), dt = Math.min(1, (now - tmLast) / 1000); tmLast = now;
-    if (st.phase !== 'play' || !st.run || st.pending || swapping || busy || document.hidden) return;
+    if (st.phase !== 'play' || !st.run || st.pending || swapping || busy || document.hidden || st.np) return;
     st.tl -= dt;
     if (st.tl <= 0) {
       var team = st.teams[st.turn];
@@ -452,7 +506,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
     st.teams = []; for (var i = 0; i < st.nTeams; i++) st.teams.push({ name: (st.names[i] || '').trim() || 'Team ' + 'ABCD'[i], members: st.nTeams > 1 ? parseMembers(st.members[i]) : [], mi: 0, score: 0, hits: 0, misses: 0 });
     if (st.nTeams === 1) st.teams[0].name = SOLO ? 'You' : 'The class';
-    st.turn = 0; st.board = 0; st.used = {}; st.found = 0; st.missed = 0;
+    st.turn = 0; st.board = 0; st.used = {}; st.found = 0; st.missed = 0; st.np = null; st.joined = null; if (npWrap) npWrap.innerHTML = '';
     newBoard(); st.phase = 'play'; resetTimer(); rollMult();
     st.rep = { t0: Date.now() };
     window.ECYRBridge && window.ECYRBridge.start({ level: st.level, mode: SOLO ? 'solo' : 'class', meta: { teams: st.nTeams, boards: st.boards, fakes: st.fakes, game: 'impostor-words' } });
@@ -540,6 +594,138 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       render();
     }, 300);
   }
+  // ---- Latecomers: add players to a team (or a whole new team) while the game is running. ----
+  // Scores, the board and whose turn it is never change; a new player joins the END of the team's rotation,
+  // so nobody in the current round loses a turn. A new team starts with the lowest score on the board (never below 0)
+  // and plays after the last team. The setup is updated too, so "Play again" keeps them.
+  var MAX_MEM = 12;
+  function canAddPlayers() { return !SOLO && st.teams.length > 1 && (st.phase === 'play' || st.phase === 'board-done'); }
+  function canNewTeam() { return st.teams.length < 4; }
+  function newTeamScore() { return Math.max(0, Math.min.apply(null, st.teams.map(function (t) { return t.score; }))); }
+  function defaultTeamName() {
+    var taken = {}; st.teams.forEach(function (t) { taken[t.name.toLowerCase()] = 1; });
+    var own = (st.names[st.teams.length] || '').trim();
+    if (own && !taken[own.toLowerCase()]) return own.slice(0, 18);
+    for (var k = 0; k < 4; k++) { var n = 'Team ' + 'ABCD'[k]; if (!taken[n.toLowerCase()]) return n; }
+    return 'Team ' + (st.teams.length + 1);
+  }
+  function openAddPlayers() {
+    if (!canAddPlayers() || busy) return;
+    var best = 0; st.teams.forEach(function (t, i) { var b = st.teams[best]; if (t.members.length < b.members.length) best = i; });
+    if (st.teams[best].members.length >= MAX_MEM) best = canNewTeam() ? 'new' : best;
+    st.np = { names: '', team: best, tname: defaultTeamName(), err: '', back: document.activeElement };
+    renderNp(true);
+  }
+  function closeAddPlayers() {
+    var back = st.np && st.np.back; st.np = null; tmLast = Date.now(); renderNp();
+    var btn = app.querySelector('[data-np="open"]'); try { (btn || back) && (btn || back).focus(); } catch (e) {}
+  }
+  function joinNames(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function addPlayers() {
+    var p = st.np; if (!p) return;
+    var names = parseMembers(p.names), seen = {};
+    names = names.filter(function (n) { var k = n.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (n) { return n.slice(0, 24); });
+    if (!names.length) { p.err = 'Write at least one name.'; renderNp(true); return; }
+    var isNew = p.team === 'new', t;
+    if (isNew) {
+      if (!canNewTeam()) return;
+      var tn = String(p.tname || '').trim().slice(0, 18) || defaultTeamName();
+      if (st.teams.some(function (x) { return x.name.toLowerCase() === tn.toLowerCase(); })) { p.err = 'There is already a team called ' + tn + '.'; renderNp(true); return; }
+      t = { name: tn, members: [], mi: 0, score: newTeamScore(), hits: 0, misses: 0 };
+    } else {
+      t = st.teams[p.team]; if (!t) return;
+      var dup = names.filter(function (n) { return t.members.some(function (m) { return m.toLowerCase() === n.toLowerCase(); }); });
+      if (dup.length) { p.err = joinNames(dup) + (dup.length > 1 ? ' are' : ' is') + ' already on ' + t.name + '.'; renderNp(true); return; }
+    }
+    var room = MAX_MEM - t.members.length;
+    if (names.length > room) { p.err = t.name + ' can have ' + MAX_MEM + ' players at most' + (room > 0 ? ' (' + room + (room > 1 ? ' places' : ' place') + ' left).' : '.'); renderNp(true); return; }
+    // Keep the player whose turn it is now: the newcomers go to the end of the rotation.
+    var cur = t.members.length ? t.mi % t.members.length : 0;
+    t.members = t.members.concat(names); t.mi = cur;
+    var idx;
+    if (isNew) { st.teams.push(t); idx = st.teams.length - 1; } else idx = p.team;
+    // The setup follows, so "Play again" keeps the whole class.
+    st.nTeams = st.teams.length;
+    if (isNew) st.names[idx] = t.name;
+    st.members[idx] = t.members.join(', ');
+    try { localStorage.setItem('tgtbt:setup', JSON.stringify({ level: st.level, nTeams: st.nTeams, names: st.names, members: st.members, fakes: st.fakes, boards: st.boards, diff: st.diff })); } catch (e) {}
+    st.joined = { team: idx, names: names, isNew: isNew };
+    st.np = null; tmLast = Date.now();
+    render(); renderNp();
+    var b = app.querySelector('[data-np="open"]'); try { b && b.focus({ preventScroll: true }); } catch (e) {}
+    clearTimeout(st.joinedT);
+    st.joinedT = setTimeout(function () {
+      st.joined = null;
+      var tst = document.getElementById('nptoast'); if (tst) { tst.classList.add('out'); setTimeout(function () { if (!st.joined) renderNp(); }, 350); }
+    }, 3200);
+  }
+  function npView() {
+    var p = st.np, isNew = p.team === 'new';
+    var teams = st.teams.map(function (t, i) {
+      var full = t.members.length >= MAX_MEM, on = p.team === i, n = t.members.length;
+      return '<button type="button" class="np-team c' + i + (on ? ' on' : '') + '" data-npt="' + i + '" aria-pressed="' + on + '"' + (full ? ' disabled' : '') + '>' +
+        '<span class="dot" aria-hidden="true"></span><span class="nm">' + esc(t.name) + '</span><span class="sub">' + t.score + ' pts · ' +
+        (full ? 'full' : n ? n + (n > 1 ? ' players' : ' player') : 'no names yet') + '</span></button>';
+    }).join('');
+    if (canNewTeam()) teams += '<button type="button" class="np-team new c' + st.teams.length + (isNew ? ' on' : '') + '" data-npt="new" aria-pressed="' + isNew + '">' +
+      '<span class="dot" aria-hidden="true"></span><span class="nm">New team</span><span class="sub">Starts with ' + newTeamScore() + ' pts</span></button>';
+    var t = isNew ? null : st.teams[p.team], who = isNew ? (String(p.tname || '').trim() || defaultTeamName()) : t.name;
+    var note = isNew
+      ? esc(who) + ' starts with <b>' + newTeamScore() + ' pts</b> (the lowest score right now) and plays after ' + esc(st.teams[st.teams.length - 1].name) + '. Nobody else’s points change.'
+      : (t.members.length ? 'They go to the end of the turn order in ' + esc(t.name) + ', so nobody in this round loses a turn.' : 'From now on they take the turns for ' + esc(t.name) + '.') + ' Team points stay the same.';
+    var go = isNew ? 'Add the new team' : 'Add to ' + esc(who);
+    return '<div class="np-ov" data-npov="1"><div class="np" role="dialog" aria-modal="true" aria-labelledby="nph">' +
+      '<button type="button" class="np-x" data-np="close" aria-label="Close">' + ic('i-close') + '</button>' +
+      '<h2 id="nph">' + ic('i-user-plus') + ' Add players</h2><p class="lead2">Someone arrived late? Add them now. The game keeps going.</p>' +
+      '<label class="label" for="npnames">Names</label>' +
+      '<input class="npin" id="npnames" data-npn="names" value="' + esc(p.names) + '" placeholder="Ana, Luis, Sofi…" autocomplete="off" maxlength="200">' +
+      '<div class="hint">Separate several names with commas.</div>' +
+      '<div class="label">Team</div><div class="np-teams" role="group" aria-label="Team">' + teams + '</div>' +
+      (isNew ? '<label class="label" for="nptname">New team name</label><input class="npin" id="nptname" data-npn="tname" value="' + esc(p.tname) + '" maxlength="18" autocomplete="off">' : '') +
+      '<div class="note">' + ic('i-check') + '<span id="npnote">' + note + '</span></div>' +
+      '<div class="err" role="alert">' + (p.err ? esc(p.err) : '') + '</div>' +
+      '<div class="acts"><button type="button" class="btn ghost" data-np="close">Cancel</button><button type="button" class="btn small go" data-np="add">' + ic('i-user-plus') + ' ' + go + '</button></div>' +
+      '</div></div>';
+  }
+  function toastView() {
+    var j = st.joined; if (!j || !st.teams[j.team]) return '';
+    var t = st.teams[j.team];
+    return '<div class="np-toast" id="nptoast" role="status">' + ic('i-check') + '<span>' + (j.isNew ? esc(t.name) + ' joined the game with ' + esc(joinNames(j.names)) : esc(joinNames(j.names)) + ' joined ' + esc(t.name)) + '</span></div>';
+  }
+  var npWrap = document.getElementById('npwrap');
+  function renderNp(focus) {
+    var a = document.activeElement, aid = a && a.id, pos = a && a.selectionStart;
+    npWrap.innerHTML = st.np ? npView() : toastView();
+    if (!st.np) return;
+    var el = (aid && document.getElementById(aid)) || (focus && document.getElementById(st.np.team === 'new' && st.np.names ? 'nptname' : 'npnames'));
+    if (el) { try { el.focus({ preventScroll: true }); if (el.setSelectionRange && pos != null && aid) el.setSelectionRange(pos, pos); } catch (e) {} }
+  }
+  npWrap.addEventListener('click', function (e) {
+    if (!st.np) return;
+    if (e.target.dataset && e.target.dataset.npov) { closeAddPlayers(); return; }
+    var el = e.target.closest('button'); if (!el) return;
+    if (el.dataset.npt != null) { st.np.team = el.dataset.npt === 'new' ? 'new' : Number(el.dataset.npt); st.np.err = ''; renderNp(); var f = npWrap.querySelector('[data-npt="' + el.dataset.npt + '"]'); if (f) f.focus(); }
+    else if (el.dataset.np === 'add') addPlayers();
+    else if (el.dataset.np === 'close') closeAddPlayers();
+  });
+  npWrap.addEventListener('input', function (e) {
+    var k = e.target.dataset && e.target.dataset.npn; if (!k || !st.np) return;
+    st.np[k] = e.target.value;
+    if (k === 'tname') { var tmp = document.createElement('div'); tmp.innerHTML = npView(); var nn = tmp.querySelector('#npnote'), on = document.getElementById('npnote'); if (nn && on) on.innerHTML = nn.innerHTML; }
+    if (st.np.err) { st.np.err = ''; var er = npWrap.querySelector('.err'); if (er) er.textContent = ''; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!st.np) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeAddPlayers(); return; }
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.npn) { e.preventDefault(); addPlayers(); return; }
+    if (e.key === 'Tab') { // keep the focus inside the dialog
+      var f = [].filter.call(npWrap.querySelectorAll('button:not(:disabled), input'), function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      else if (!npWrap.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); }
+    }
+  });
   function closePanel() { st.pending = null; resetTimer(); if (!impLeft()) st.phase = 'board-done'; render(); }
   function nextBoard() { st.board++; newBoard(); st.phase = 'play'; resetTimer(); rollMult(); render(); }
   function endGame(ask, instant) {
@@ -632,8 +818,9 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
 
   function teamPanel(t, i) {
     var on = i === st.turn && !st.pending, me = curMember(t);
-    var mem = t.members.length ? '<ul>' + t.members.map(function (m, k) { return '<li' + (on && k === t.mi % t.members.length ? ' class="me"' : '') + '>' + (on && k === t.mi % t.members.length ? ic('i-play') + ' ' : '') + esc(m) + '</li>'; }).join('') + '</ul>' : '';
-    return '<div class="tm c' + i + (on ? ' on' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><div class="tn">' + esc(t.name) + '</div>' +
+    var jn = st.joined && st.joined.team === i ? st.joined : null;
+    var mem = t.members.length ? '<ul>' + t.members.map(function (m, k) { var cl = (on && k === t.mi % t.members.length ? 'me' : '') + (jn && jn.names.indexOf(m) >= 0 ? ' joined' : ''); return '<li' + (cl ? ' class="' + cl.trim() + '"' : '') + '>' + (on && k === t.mi % t.members.length ? ic('i-play') + ' ' : '') + esc(m) + '</li>'; }).join('') + '</ul>' : '';
+    return '<div class="tm c' + i + (on ? ' on' : '') + (jn && jn.isNew ? ' joined' : '') + '"><span class="flag">' + (me ? esc(me) + '’s turn' : 'Your turn') + '</span><div class="tn">' + esc(t.name) + '</div>' +
       '<div class="ts">' + t.score + '<small>pts</small></div>' + mem + '</div>';
   }
   function boardView() {
@@ -668,6 +855,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     return '<div class="top"><div class="meta"><span class="pill">Level ' + st.level + '</span><span class="pill dif" title="Difficulty">' + DIFF_INFO[st.diff][0] + '</span><span class="pill">Board ' + (st.board + 1) + ' of ' + st.boards + '</span>' +
       '<span class="pill imp">' + impLeft() + ' of ' + nImp() + ' impostors left</span></div>' +
       '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + '</div></div>'; }).join('') + '</div>') +
+      (canAddPlayers() ? '<button class="btn ghost addp" data-np="open" title="Add students who arrive late">' + ic('i-user-plus') + ' Add players</button>' : '') +
       '<button class="btn ghost" data-act="end">End game</button></div></div>' +
       (many ? '<div class="arena"><div class="side l">' + left + '</div><div>' + center + '</div><div class="side r">' + right + '</div></div>'
         : '<div class="arena solo"><div>' + center + '</div></div>');
@@ -715,7 +903,8 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   }
   function doneView() {
     var next = lastBoard() ? '<button class="btn" data-act="finish">See the winner ' + ic('i-trophy') + '</button>'
-      : '<button class="btn" data-act="next">Next board (' + (st.board + 2) + ' of ' + st.boards + ') · ' + impFor(st.board + 1) + ' impostors</button><button class="btn ghost" data-act="end">End game</button>';
+      : '<button class="btn" data-act="next">Next board (' + (st.board + 2) + ' of ' + st.boards + ') · ' + impFor(st.board + 1) + ' impostors</button>' +
+        (canAddPlayers() ? '<button class="btn ghost addp" data-np="open">' + ic('i-user-plus') + ' Add players</button>' : '') + '<button class="btn ghost" data-act="end">End game</button>';
     return '<div class="wrap"><div class="kicker">Board ' + (st.board + 1) + ' of ' + st.boards + ' complete</div><h1 style="font-size:clamp(30px,4.5vw,56px)">All the impostors are out! ' + ic('i-party-c', 'c') + '</h1>' +
       ranking() + '<div class="label">The board</div>' + reviewList() + '<div class="row">' + next + '</div></div>';
   }
@@ -767,6 +956,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   }
   window.addEventListener('resize', fitCards);
   function render() {
+    if (st.np && st.phase !== 'play' && st.phase !== 'board-done') { st.np = null; renderNp(); }
     app.innerHTML = st.phase === 'setup' ? setupView() : st.phase === 'play' ? '<div class="wrap" style="max-width:1560px">' + boardView() + '</div>' : st.phase === 'board-done' ? doneView() : endView();
     if (st.phase === 'play') fitCards();
   }
@@ -780,6 +970,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     else if (el.dataset.bd) { st.boards = Number(el.dataset.bd); render(); }
     else if (el.dataset.tog) { st[el.dataset.tog] = !st[el.dataset.tog]; render(); }
     else if (el.dataset.bet) { var v = el.dataset.bet === 'all' ? st.teams[st.turn].score : Number(el.dataset.bet); if (betOk(v)) { st.wager = st.wager === v && v ? 0 : v; render(); } }
+    else if (el.dataset.np === 'open') openAddPlayers();
     else if (el.dataset.card) pick(Number(el.dataset.card));
     else if (el.dataset.tm) {
       if (el.dataset.tm === 'toggle') { if (!st.pending) { st.run = !st.run; if (st.run) st.tp = true; tmLast = Date.now(); render(); } }
