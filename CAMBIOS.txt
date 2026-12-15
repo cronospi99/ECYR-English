@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — BORDER HOP: HOPPY IGUAL A LA PORTADA
+======================================================================
+
+Sin pasos en Supabase. Solo cambia el dibujo de la mascota del menú
+(src/features/borderhop/art.tsx); textos, audios y reglas siguen iguales.
+
+  • Hoppy se redibujó siguiendo la portada del juego: sombrero de paja
+    (canotier) inclinado con cinta roja y ala tejida, ojos altos con
+    pupila «pie-cut», cejas, boca abierta con lengua, brazos y piernas
+    negros de manguera con guantes blancos y la mano abierta saludando.
+  • El planeta muestra las Américas a la izquierda de la cara y África al
+    borde, con luz arriba a la izquierda y sombra abajo a la derecha.
+  • Lleva la maleta roja de la portada (esquinas de cuero, correas, sticker
+    de avión y dos postales) y camina con zapatos rojos grandes de suela
+    crema; el pie de atrás muestra la suela.
+  • Sigue siendo SVG puro (sin imágenes), con el mismo tamaño en el menú,
+    el temblor de línea a 12 fps, el saludo y el parpadeo.
+
+======================================================================
 DICIEMBRE 2026 — TOO GOOD TO BE TRUE: AGREGAR JUGADORES CON LA PARTIDA EMPEZADA
 ======================================================================
 
