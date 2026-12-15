@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { speakSequence, stopSpeaking, getSpeechState, subscribeSpeech, type SequenceLine } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
+import { useExamHistory } from '@/store/examHistory';
 import { bandOf, cefrOfBand, toeflRef, type ListeningLine, type ToeflMcq, type ToeflTask } from '@/content/toefl';
 import type { CefrLevel } from '@/content/types';
 import { cn } from '@/lib/cn';
@@ -232,7 +233,8 @@ export function ResultCard({
     if (given.current || !award) return;
     given.current = true;
     useProgress.getState().award({ kind: task.skill, title: `TOEFL · ${task.title} · ${setTitle}`, skill: task.skill, xp, score: pct, level: cefr as CefrLevel, ref: toeflRef(task.id, setId) });
-  }, [award, cefr, pct, setId, setTitle, task, xp]);
+    useExamHistory.getState().add({ exam: 'toefl', kind: 'practice', skill: task.skill, title: `${task.title} · ${setTitle}`, pct, score: band.toFixed(1).replace('.0', ''), cefr });
+  }, [award, band, cefr, pct, setId, setTitle, task, xp]);
   return (
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
       <Card className="relative overflow-hidden p-5 sm:p-6">

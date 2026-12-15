@@ -4,14 +4,16 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, CheckCircle2, ChevronRight, Eye, Loader2, Mic, Send, Sparkles, Square, Undo2, Volume2, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, Loader2, Mic, Send, Sparkles, Square, Undo2, Volume2, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { getRecognition, speakAs, stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
-import { toeflRef } from '@/content/toefl';
+import { bandOf, cefrOfBand, toeflRef } from '@/content/toefl';
 import { scoreAttempt, type Attempt } from '@/lib/pronunciation';
-import { markMarkdown, markSpeaking, markWriting, type ExamMark } from '@/lib/examAi';
+import { SPEAKING_TOEFL, WRITING_TOEFL, criteriaMarkdown, examine, markPct, type CriteriaMark } from '@/lib/examiner';
+import { CriteriaReport } from '@/features/examkit/CriteriaReport';
+import { useExamHistory } from '@/store/examHistory';
 import { saveWork } from '@/lib/work';
 import { buildCompleteWords, cwRight } from '@/content/toefl/completeWords';
 import {
@@ -38,6 +40,28 @@ export interface PlayerBase {
   setTitle: string;
   color: string;
   next?: string;
+}
+
+// ------------------------------------------------------------ AI examiner --
+
+const SCALE_NOTE = 'Cada criterio va de 0 a 5. La banda TOEFL (1 a 6) sale del promedio, con la misma tabla que usan las prácticas.';
+const toeflBandText = (b: number) => b.toFixed(1).replace('.0', '');
+
+function ToeflHeadline({ m }: { m: CriteriaMark }) {
+  const band = bandOf(markPct(m));
+  return (
+    <p className="text-[22px] font-bold tabular-nums">
+      TOEFL ≈ banda {toeflBandText(band)} <span className="text-label-2 text-[16px] font-semibold">de 6 · {cefrOfBand(band)}</span>
+    </p>
+  );
+}
+
+/** Saves an AI-marked TOEFL answer in the exam history and the teacher's work view. */
+function logAiMark(b: PlayerBase, m: CriteriaMark, skill: 'writing' | 'speaking', task: string, prompt: string, content: string) {
+  const pct = markPct(m);
+  const band = bandOf(pct);
+  useExamHistory.getState().add({ exam: 'toefl', kind: skill, skill, title: `${b.task.title} · ${b.setTitle}`, pct, score: toeflBandText(band), cefr: cefrOfBand(band) });
+  void saveWork({ module: skill, task, prompt, content, report: { feedback: criteriaMarkdown(m, `TOEFL banda ${toeflBandText(band)} de 6`), score: pct } });
 }
 
 function CheckBar({ ready, total, done, onCheck, color, label = 'Revisar respuestas' }: { ready: number; total: number; done: boolean; onCheck: () => void; color: string; label?: string }) {
@@ -448,7 +472,7 @@ export function WritingPlayer({ data, kind, ...b }: PlayerBase & ({ kind: 'email
   const [started, setStarted] = useState(false);
   const [text, setText] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [mark, setMark] = useState<ExamMark | null>(null);
+  const [mark, setMark] = useState<CriteriaMark | null>(null);
   const [marking, setMarking] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [model, setModel] = useState(false);
@@ -472,9 +496,17 @@ export function WritingPlayer({ data, kind, ...b }: PlayerBase & ({ kind: 'email
     setErr(null);
     setMarking(true);
     try {
-      const m = await markWriting({ text, prompt, level: 'C1', criteria, minWords: min, maxWords: max });
+      const m = await examine({
+        exam: `TOEFL iBT Writing · ${kind === 'email' ? 'Write an Email' : 'Academic Discussion'}`,
+        skill: 'writing',
+        criteria: WRITING_TOEFL,
+        scale: 'cefr',
+        text,
+        task: prompt,
+        expected: `${kind === 'email' ? 'an email' : 'a discussion post'} of ${min}–${max} words written in ${seconds / 60} minutes; checklist: ${criteria.join('; ')}`,
+      });
       setMark(m);
-      void saveWork({ module: 'writing', task: `toefl:${b.task.id}:${b.setId}`, prompt, content: text, report: { feedback: markMarkdown(m), score: m.score } });
+      logAiMark(b, m, 'writing', `toefl:${b.task.id}:${b.setId}`, prompt, text);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudo corregir ahora. Intenta de nuevo en un momento.');
     } finally {
@@ -603,19 +635,10 @@ export function WritingPlayer({ data, kind, ...b }: PlayerBase & ({ kind: 'email
             </AnimatePresence>
           </Card>
           {mark && (
-            <ResultCard {...b} pct={Math.round(mark.score)} detail="según la IA" onRetry={reset} award={false}>
-              <p className="text-[15px] leading-relaxed">{mark.summary}</p>
-              {mark.corrections.length > 0 && (
-                <ul className="mt-3 space-y-2">
-                  {mark.corrections.map((c, i) => (
-                    <li key={i} className="bg-fill rounded-[12px] p-3 text-[14.5px]">
-                      <span className="text-ink-red line-through">{c.original}</span> <ChevronRight size={14} className="inline" /> <span className="text-ink-green font-semibold">{c.correction}</span>
-                      <span className="text-label-2 mt-0.5 block">{c.why}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </ResultCard>
+            <>
+              <ResultCard {...b} pct={markPct(mark)} detail="según el examinador IA" onRetry={reset} award={false} />
+              <CriteriaReport mark={mark} answer={text} color={b.color} headline={<ToeflHeadline m={mark} />} scaleNote={SCALE_NOTE} />
+            </>
           )}
         </motion.div>
       )}
@@ -813,7 +836,7 @@ export function InterviewPlayer({ data, ...b }: PlayerBase & { data: InterviewSe
   const [i, setI] = useState(-1);
   const [phase, setPhase] = useState<'ask' | 'answer' | 'between'>('ask');
   const [texts, setTexts] = useState<string[]>(() => data.questions.map(() => ''));
-  const [mark, setMark] = useState<ExamMark | null>(null);
+  const [mark, setMark] = useState<CriteriaMark | null>(null);
   const [marking, setMarking] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [left, setLeft] = useCountdown(ANSWER_SECONDS, phase === 'answer', () => finishAnswer());
@@ -868,8 +891,18 @@ export function InterviewPlayer({ data, ...b }: PlayerBase & { data: InterviewSe
     setErr(null);
     setMarking(true);
     try {
-      const m = await markSpeaking({ transcript: texts.map((t, k) => `Q${k + 1}: ${data.questions[k]}\nA: ${t}`).join('\n'), prompt: `A four-question interview: ${data.questions.join(' ')}`, level: 'C1', seconds: ANSWER_SECONDS * 4 });
+      const answer = texts.map((t, k) => `Q${k + 1}: ${data.questions[k]}\nA: ${t}`).join('\n');
+      const m = await examine({
+        exam: 'TOEFL iBT Speaking · Take an Interview',
+        skill: 'speaking',
+        criteria: SPEAKING_TOEFL,
+        scale: 'cefr',
+        text: answer,
+        task: `${data.intro}\n${data.questions.map((q, k) => `Q${k + 1}: ${q}`).join('\n')}`,
+        expected: `four answers of ${ANSWER_SECONDS} seconds each, about 70–110 words per answer`,
+      });
       setMark(m);
+      logAiMark(b, m, 'speaking', `toefl:interview:${data.id}`, data.questions.join(' | '), answer);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudo corregir ahora.');
     } finally {
@@ -909,9 +942,10 @@ export function InterviewPlayer({ data, ...b }: PlayerBase & { data: InterviewSe
           {err && <p className="text-ink-red mt-3 text-[14px]">{err}</p>}
         </Card>
         {mark && (
-          <ResultCard {...b} pct={Math.round(mark.score)} detail="según la IA" onRetry={reset} award={false}>
-            <p className="text-[15px] leading-relaxed">{mark.summary}</p>
-          </ResultCard>
+          <>
+            <ResultCard {...b} pct={markPct(mark)} detail="según el examinador IA" onRetry={reset} award={false} />
+            <CriteriaReport mark={mark} answer={texts.map((t, k) => `${k + 1}. ${t}`).join('\n')} color={b.color} headline={<ToeflHeadline m={mark} />} scaleNote={SCALE_NOTE} />
+          </>
         )}
       </div>
     );

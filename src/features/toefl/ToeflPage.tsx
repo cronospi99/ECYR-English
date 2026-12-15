@@ -4,6 +4,7 @@
  * and /toefl/:task?set=<id> plays one. All content is original.
  */
 import { useMemo } from 'react';
+import { ExamProgress } from '@/features/examkit/ExamProgress';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, ChevronRight, Clock } from 'lucide-react';
@@ -140,6 +141,9 @@ function Hub() {
           );
         })}
       </div>
+      <section className="mt-9">
+        <ExamProgress exam="toefl" color="var(--indigo)" note="Bandas de 1 a 6 como en el formato de 2026. Escritura y habla se califican con el examinador IA." />
+      </section>
       <p className="text-label-3 mt-8 px-1 text-[13px] leading-relaxed">
         TOEFL e iBT son marcas de ETS. Esta sección no está afiliada a ETS: los textos, audios y preguntas son originales y las bandas son una estimación para practicar. ¿Buscas IELTS?{' '}
         <Link to="/ielts" className="text-ink-blue font-semibold">
