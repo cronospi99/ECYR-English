@@ -221,5 +221,210 @@
         "items": [ { "t": "I wish he would stop talking." }, { "t": "I wish you wouldn’t interrupt." } ] }
     ],
     "note_es": "Wish + pasado = presente irreal; + past perfect = pesar del pasado; + would = queja o cambio deseado."
+  },
+  "B2-10-2": [
+    {
+      "kind": "slots",
+      "point": "Omitting relative pronouns",
+      "tone": "teal",
+      "title": "Object clause: the pronoun is optional",
+      "rows": [
+        {
+          "label_es": "Objeto: se puede quitar",
+          "slots": [
+            {
+              "t": "The refund",
+              "role": "subject"
+            },
+            {
+              "t": "(that)",
+              "role": "link",
+              "optional": true,
+              "label_es": "opcional"
+            },
+            {
+              "t": "they promised",
+              "role": "extra",
+              "inserted": true,
+              "label_es": "cláusula"
+            },
+            {
+              "t": "never arrived",
+              "role": "verb"
+            }
+          ]
+        },
+        {
+          "label_es": "Sujeto: obligatorio",
+          "slots": [
+            {
+              "t": "I have a roommate",
+              "role": "subject"
+            },
+            {
+              "t": "who",
+              "role": "link",
+              "label_es": "obligatorio"
+            },
+            {
+              "t": "never cleans",
+              "role": "verb",
+              "label_es": "verbo"
+            },
+            {
+              "t": "the kitchen",
+              "role": "object"
+            }
+          ]
+        }
+      ],
+      "note_es": "Si después del pronombre viene un sujeto (they), el pronombre es objeto y puede omitirse. Si viene un verbo (never cleans), es el sujeto y debe quedarse."
+    },
+    {
+      "kind": "compare",
+      "point": "Omitting relative pronouns",
+      "tone": "teal",
+      "title": "Can you drop it?",
+      "columns": [
+        {
+          "head": "object",
+          "head_es": "se puede omitir",
+          "use_es": "Después viene un sujeto.",
+          "tone": "green",
+          "items": [
+            {
+              "t": "the bill I paid",
+              "ok": true
+            },
+            {
+              "t": "the shop I complained to",
+              "ok": true
+            },
+            {
+              "t": "the bill I paid it",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "head": "subject",
+          "head_es": "obligatorio",
+          "use_es": "Después viene un verbo.",
+          "tone": "red",
+          "items": [
+            {
+              "t": "the bill that arrived",
+              "ok": true
+            },
+            {
+              "t": "a neighbour who shouts",
+              "ok": true
+            },
+            {
+              "t": "a neighbour shouts",
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "note_es": "Con comas (non-defining) o con whose, el pronombre nunca se omite."
+    }
+  ],
+  "B2-10-3": {
+    "kind": "compare",
+    "point": "Present continuous with always for annoying habits",
+    "tone": "orange",
+    "title": "Neutral habit vs annoying habit",
+    "columns": [
+      {
+        "head": "always + simple",
+        "head_es": "rutina",
+        "use_es": "Solo informa.",
+        "tone": "blue",
+        "items": [
+          {
+            "t": "He always calls on Sundays.",
+            "ok": true
+          },
+          {
+            "t": "She always knows the answer.",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "head": "be always + -ing",
+        "head_es": "queja",
+        "use_es": "Pasa demasiado y molesta.",
+        "tone": "orange",
+        "items": [
+          {
+            "t": "He’s always calling me at work.",
+            "ok": true
+          },
+          {
+            "t": "She always is losing her keys.",
+            "ok": false
+          },
+          {
+            "t": "He’s always knowing the answer.",
+            "ok": false
+          }
+        ]
+      }
+    ],
+    "note_es": "Always va entre be y el verbo en -ing. Los verbos de estado (know, believe) se quedan en presente simple."
+  },
+  "B2-10-4": {
+    "kind": "transform",
+    "point": "Softening a complaint: seem and appear",
+    "tone": "purple",
+    "title": "Blunt to diplomatic",
+    "from": {
+      "label_es": "Directo",
+      "tokens": [
+        {
+          "t": "You",
+          "role": "subject",
+          "drop": true
+        },
+        {
+          "t": "charged me",
+          "role": "verb",
+          "id": "v"
+        },
+        {
+          "t": "twice.",
+          "role": "complement",
+          "id": "c"
+        }
+      ]
+    },
+    "to": {
+      "label_es": "Diplomático",
+      "tokens": [
+        {
+          "t": "I",
+          "role": "subject",
+          "add": true
+        },
+        {
+          "t": "seem to have been",
+          "role": "aux",
+          "add": true
+        },
+        {
+          "t": "charged",
+          "role": "verb",
+          "id": "v"
+        },
+        {
+          "t": "twice.",
+          "role": "complement",
+          "id": "c"
+        }
+      ]
+    },
+    "note_es": "Seem + to have been + participio describe lo que notaste sin acusar a nadie. Los hechos son los mismos; el tono cambia."
   }
 }

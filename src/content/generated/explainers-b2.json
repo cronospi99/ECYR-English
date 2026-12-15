@@ -2632,5 +2632,300 @@
       "why_es": "Si una duración llega hasta un momento pasado, usa had been + -ing."
     },
     "tip_es": "Los verbos de estado (know, believe, own) no van en continuo: I had known the editor for years."
+  },
+  "B2-10-2": {
+    "icon": "✂️",
+    "purpose_es": "Para unir ideas sin repetir el pronombre relativo cuando no hace falta, como hablan los nativos.",
+    "idea_es": "En una cláusula relativa de objeto, who / that / which son opcionales. Si el pronombre es el sujeto de la cláusula, es obligatorio.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sustantivo",
+        "en": "The refund"
+      },
+      {
+        "role": "connector",
+        "label_es": "(that) opcional",
+        "en": "(that)"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto de la cláusula",
+        "en": "they"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "promised"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo principal",
+        "en": "never arrived"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "The refund they promised never arrived.",
+      "es": "El reembolso que prometieron nunca llegó."
+    },
+    "formula2": {
+      "title_es": "Pronombre sujeto: obligatorio",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "have"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a roommate"
+        },
+        {
+          "role": "connector",
+          "label_es": "who (no se quita)",
+          "en": "who"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo de la cláusula",
+          "en": "never cleans"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "the kitchen"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I have a roommate who never cleans the kitchen.",
+        "es": "Tengo un compañero de apartamento que nunca limpia la cocina."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "La persona con la que me quejé fue muy amable.",
+      "en": "The person I complained to was very kind.",
+      "note_es": "En español el “que” nunca se omite; en inglés, si es objeto, se puede quitar y la preposición pasa al final."
+    },
+    "mistake": {
+      "wrong": "I have a neighbour plays loud music at night.",
+      "right": "I have a neighbour who plays loud music at night.",
+      "why_es": "“Who” es el sujeto de “plays”: sin él, la cláusula no tiene sujeto."
+    },
+    "tip_es": "Mira lo que viene después del pronombre: si es un sujeto (I, they, the company), puedes quitarlo; si es un verbo, déjalo."
+  },
+  "B2-10-3": {
+    "icon": "😤",
+    "purpose_es": "Para quejarte de hábitos que se repiten demasiado y te molestan.",
+    "idea_es": "Be + always / constantly / forever + -ing no habla de algo que pasa ahora, sino de algo que pasa una y otra vez y te irrita.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My flatmate"
+      },
+      {
+        "role": "be",
+        "label_es": "be",
+        "en": "is"
+      },
+      {
+        "role": "time",
+        "label_es": "always / constantly",
+        "en": "always"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo -ing",
+        "en": "eating"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "my food"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "!"
+      }
+    ],
+    "example": {
+      "en": "My flatmate is always eating my food!",
+      "es": "¡Mi compañero de apartamento siempre se está comiendo mi comida!"
+    },
+    "formula2": {
+      "title_es": "Pregunta de reclamo: Why are you always + -ing?",
+      "parts": [
+        {
+          "role": "question",
+          "label_es": "por qué",
+          "en": "Why"
+        },
+        {
+          "role": "be",
+          "label_es": "be",
+          "en": "are"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "you"
+        },
+        {
+          "role": "time",
+          "label_es": "always",
+          "en": "always"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo -ing",
+          "en": "interrupting"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "me"
+        },
+        {
+          "role": "end",
+          "label_es": "interrogación",
+          "en": "?"
+        }
+      ],
+      "example": {
+        "en": "Why are you always interrupting me?",
+        "es": "¿Por qué siempre me estás interrumpiendo?"
+      }
+    },
+    "timeline": {
+      "type": "habit",
+      "label_es": "Se repite una y otra vez (y molesta)"
+    },
+    "compare": {
+      "es": "Siempre me está llamando al trabajo.",
+      "en": "He’s always calling me at work.",
+      "note_es": "Igual que en español, “siempre + estar + gerundio” suena a queja; “siempre llama” es solo un dato."
+    },
+    "mistake": {
+      "wrong": "She always is losing her keys.",
+      "right": "She’s always losing her keys.",
+      "why_es": "Always va entre be y el verbo en -ing."
+    },
+    "tip_es": "Los verbos de estado (know, believe, own) no entran en este patrón: “He always knows the answer.”"
+  },
+  "B2-10-4": {
+    "icon": "🕊️",
+    "purpose_es": "Para presentar una queja con cortesía, como algo que notaste y no como una acusación.",
+    "idea_es": "Seem / appear + to-infinitivo suavizan el reclamo sin cambiar los hechos. Para algo que ya pasó, usa to have + participio.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "there",
+        "en": "There"
+      },
+      {
+        "role": "verb",
+        "label_es": "seems / appears",
+        "en": "seems"
+      },
+      {
+        "role": "be",
+        "label_es": "to be",
+        "en": "to be"
+      },
+      {
+        "role": "noun",
+        "label_es": "el problema",
+        "en": "a mistake"
+      },
+      {
+        "role": "place",
+        "label_es": "dónde",
+        "en": "on my bill"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "There seems to be a mistake on my bill.",
+      "es": "Parece que hay un error en mi factura."
+    },
+    "formula2": {
+      "title_es": "Algo que ya pasó: seem + to have + participio",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "My payment"
+        },
+        {
+          "role": "verb",
+          "label_es": "seems",
+          "en": "seems"
+        },
+        {
+          "role": "aux",
+          "label_es": "to have",
+          "en": "to have"
+        },
+        {
+          "role": "verb",
+          "label_es": "participio",
+          "en": "gone through"
+        },
+        {
+          "role": "time",
+          "label_es": "cuántas veces",
+          "en": "twice"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "My payment seems to have gone through twice.",
+        "es": "Parece que mi pago se cobró dos veces."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "Me temo que parece haber un error.",
+      "en": "I’m afraid there seems to be a mistake.",
+      "note_es": "“I’m afraid” aquí es “lamento decirle”, no miedo. Con “there”, siempre “there seems to be”."
+    },
+    "mistake": {
+      "wrong": "There seems to have a mistake on the bill.",
+      "right": "There seems to be a mistake on the bill.",
+      "why_es": "Con “there” el patrón es “there seems to be + sustantivo”."
+    },
+    "tip_es": "Suaviza la entrada y luego pide la solución con claridad: “Could you correct it by Friday?”"
   }
 }

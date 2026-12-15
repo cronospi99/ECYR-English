@@ -8,6 +8,34 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — B2 UNIDAD 10: OMISIÓN DE PRONOMBRES RELATIVOS Y DOS TEMAS NUEVOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio de la unidad: todo lo nuevo va después de lo que ya había.
+
+- Unidad 10 de B2 ("The art of complaining") gana tres puntos de gramática,
+  agregados en public/modules/books/grammar-plus-b2.js:
+  1. Omitting relative pronouns: cuándo se puede quitar who/that/which
+     (cuando es objeto de la cláusula) y cuándo no (cuando es sujeto).
+  2. Present continuous with always for annoying habits ("He's always
+     leaving the lights on"): encaja con el tema de la unidad (molestias
+     del día a día) y no estaba en ningún nivel.
+  3. Softening a complaint: seem and appear ("There seems to be a
+     mistake"): la forma educada de quejarse, que tampoco estaba.
+- Cada punto trae explicación, ejemplos, errores típicos, ejercicio guiado
+  con respuestas, diálogo con voz, diagrama y apoyos visuales (archivos
+  aids/drills/explainers/diagrams/dialogues-b2.json).
+- Test de la unidad: 9 preguntas nuevas (de 5 a 14). Dinámicas de clase: 2
+  nuevas. Speaking: 1 tema nuevo. Class Wars: 12 preguntas nuevas de la
+  unidad 10.
+- grammar-plus-b2.js ahora también puede sumar dinámicas y temas de
+  speaking a una unidad, sin reemplazar los del libro.
+- Nota: el JSON generado de B2 tiene ajustes hechos a mano en la unidad 7
+  que no están en el libro fuente; solo se regeneró la unidad 10 para no
+  perderlos.
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT: ESPACIO DEBAJO DE LA CAMA Y HABITACIONES VIVIBLES
 ======================================================================
 
