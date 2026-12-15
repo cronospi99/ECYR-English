@@ -90,85 +90,93 @@ function glowBar(x, col, w) {
   x.shadowColor = col; x.shadowBlur = 22; x.fillStyle = g;
   x.beginPath(); x.roundRect(4, 64 - w / 2, 120, w, w / 2); x.fill(); x.fill();
 }
-// The 3D title that floats over the board in the menu, in the mood of a horror-dubstep record
-// sleeve: a cyan neon coffin glowing in the dark behind hand-painted brush letters in bone white,
-// toxic slime dripping off them, the paint chipped and cracked. Free Google fonts ("Permanent
-// Marker" and "Creepster"), painted over in code; no artist's logo is copied.
+const LOGO_FONT = 'Knewave';
+// The 3D title that floats over the board in the menu, matching the cover's key art: chunky
+// graffiti brush caps (Google's "Knewave") in cold white with a thick black outline, a magenta/cyan
+// neon ring around the outline, acid-green slime dripping from the base, a flat cyan neon hexagon
+// behind the top word and the tagline on a black neon pill. Free fonts, painted over in code.
 function drawLogo() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
   const x = c.getContext('2d');
   const rnd = (() => { let s = 1337; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
   x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineCap = 'round';
   const fit = (txt, fam, size, max) => { x.font = `${size}px ${fam}`; const w = x.measureText(txt).width; return w > max ? size * max / w : size; };
-  const BRUSH = '"Permanent Marker", "Creepster", "Impact", sans-serif';
+  const BRUSH = `"${LOGO_FONT}", "Permanent Marker", "Impact", sans-serif`;
+  const SANS = '"Nunito", "Arial Rounded MT Bold", "Arial Black", sans-serif';
 
-  // the neon coffin behind everything, hanging on its two wires
+  // flat, wide neon hexagon behind the top word
   {
-    const cx = 512, top = 18, h = 470, w = 300;
-    const pts = [[-w * 0.3, 0], [w * 0.3, 0], [w * 0.5, h * 0.27], [w * 0.3, h], [-w * 0.3, h], [-w * 0.5, h * 0.27]];
-    x.save(); x.translate(cx, top);
-    x.strokeStyle = 'rgba(20,40,60,.9)'; x.lineWidth = 2;
-    x.beginPath(); x.moveTo(-w * 0.42, h * 0.62); x.quadraticCurveTo(-w * 0.62, h * 0.95, -w * 0.5, h + 30); x.stroke();
-    x.beginPath(); x.moveTo(w * 0.42, h * 0.62); x.quadraticCurveTo(w * 0.6, h * 0.9, w * 0.46, h + 30); x.stroke();
+    x.save(); x.translate(512, 8); x.rotate(-0.06);
+    const pts = [[-170, 0], [170, 0], [300, 95], [170, 190], [-170, 190], [-300, 95]];
     const tube = (lw, col, blur) => { x.shadowColor = '#39e6ff'; x.shadowBlur = blur; x.lineWidth = lw; x.strokeStyle = col; x.beginPath(); pts.forEach(([px, py], i) => (i ? x.lineTo(px, py) : x.moveTo(px, py))); x.closePath(); x.stroke(); };
-    x.globalAlpha = 0.85; tube(16, 'rgba(57,230,255,.25)', 40); tube(7, '#39e6ff', 26); tube(2.5, '#e6fdff', 8);
-    x.restore(); x.shadowBlur = 0; x.globalAlpha = 1;
+    tube(16, 'rgba(57,230,255,.25)', 40); tube(7, '#39e6ff', 26); tube(2.5, '#e6fdff', 8);
+    x.restore(); x.shadowBlur = 0;
   }
 
-  // hand-painted bone-white words: rough brush caps (Google's "Permanent Marker"), each letter a
-  // little tilted and off the baseline as if painted fast, dry-brush streaks through the paint,
-  // a teal glow behind and slime dripping off the bottom
   const word = (txt, y, size, tilt, drips) => {
     x.save(); x.translate(512, y); x.rotate(tilt);
     x.font = `${size}px ${BRUSH}`;
-    const track = -size * 0.02;
+    const track = -size * 0.035; // letters overlap a little
     const ws = [...txt].map((ch) => x.measureText(ch).width + track);
     const w = ws.reduce((a, b) => a + b, 0);
     const glyphs = [];
     let cx = -w / 2;
-    [...txt].forEach((ch, i) => { glyphs.push({ ch, x: cx + ws[i] / 2, y: (rnd() - 0.5) * size * 0.1, r: (rnd() - 0.5) * 0.12, k: 0.94 + rnd() * 0.14 }); cx += ws[i]; });
-    const each = (fn) => glyphs.forEach((g) => { x.save(); x.translate(g.x, g.y); x.rotate(g.r); x.scale(g.k, g.k); fn(g.ch); x.restore(); });
-    // grave-dark outline and drop shadow
-    each((ch) => { x.lineWidth = size * 0.17; x.strokeStyle = '#04050a'; x.strokeText(ch, 5, 8); x.lineWidth = size * 0.1; x.strokeStyle = '#0a1014'; x.strokeText(ch, 0, 0); });
-    // eerie glow
-    x.shadowColor = '#39e6ff'; x.shadowBlur = 28;
-    each((ch) => { x.fillStyle = '#39e6ff'; x.fillText(ch, 0, 2); });
+    [...txt].forEach((ch, i) => { glyphs.push({ ch, x: cx + ws[i] / 2, y: (rnd() - 0.5) * size * 0.06, r: (rnd() - 0.5) * 0.07 }); cx += ws[i]; });
+    const each = (ctx, fn) => glyphs.forEach((g) => { ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.r); fn(g.ch); ctx.restore(); });
+    // neon ring around the black outline: magenta below/right, cyan above/left
+    x.shadowBlur = 26;
+    x.shadowColor = '#ff3df0'; x.lineWidth = size * 0.36; x.strokeStyle = '#ff3df0';
+    each(x, (ch) => x.strokeText(ch, 3, 6));
+    x.shadowColor = '#39e6ff'; x.lineWidth = size * 0.31; x.strokeStyle = '#39e6ff';
+    each(x, (ch) => x.strokeText(ch, -3, -4));
     x.shadowBlur = 0;
-    // bone-white paint, dirtier towards the bottom
-    const g = x.createLinearGradient(0, -size / 2, 0, size / 2);
-    g.addColorStop(0, '#ffffff'); g.addColorStop(0.6, '#e9eddc'); g.addColorStop(1, '#a9cdb0');
-    each((ch) => { x.fillStyle = g; x.fillText(ch, 0, 0); });
-    // slime drips
+    // thick black outline (~12% of the size on each side)
+    x.lineWidth = size * 0.25; x.strokeStyle = '#05030a';
+    each(x, (ch) => x.strokeText(ch, 0, 0));
+    // cold-white paint with a dirty grain, on its own layer so the texture only hits the letters
+    const L = document.createElement('canvas'); L.width = 1024; L.height = 512;
+    const lx = L.getContext('2d');
+    lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.font = x.font;
+    lx.translate(512, y); lx.rotate(tilt);
+    const g = lx.createLinearGradient(0, -size / 2, 0, size / 2);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.55, '#f1ecff'); g.addColorStop(1, '#b8f1ff');
+    lx.fillStyle = g;
+    each(lx, (ch) => lx.fillText(ch, 0, 0));
+    lx.globalCompositeOperation = 'source-atop';
+    for (let i = 0; i < 60; i++) {
+      const sy = -size * 0.42 + rnd() * size * 0.84, sx = -w / 2 + rnd() * w, len = 14 + rnd() * 60;
+      lx.strokeStyle = `rgba(40,30,70,${0.12 + rnd() * 0.2})`; lx.lineWidth = 0.8 + rnd() * 1.8;
+      lx.beginPath(); lx.moveTo(sx, sy); lx.lineTo(sx + len, sy + (rnd() - 0.5) * 5); lx.stroke();
+    }
+    for (let i = 0; i < 140; i++) { lx.fillStyle = `rgba(30,20,60,${0.1 + rnd() * 0.22})`; lx.beginPath(); lx.arc(-w / 2 + rnd() * w, -size / 2 + rnd() * size, rnd() * 2.2 + 0.5, 0, 7); lx.fill(); }
+    x.restore();
+    x.drawImage(L, 0, 0);
+    // acid-green slime dripping off the base
+    x.save(); x.translate(512, y); x.rotate(tilt);
     for (let i = 0; i < drips; i++) {
-      const dx = -w / 2 + w * (0.04 + rnd() * 0.92), len = size * (0.12 + rnd() * 0.4), dw = size * (0.03 + rnd() * 0.025), y0 = size * 0.28;
-      x.fillStyle = '#7dff6a'; x.shadowColor = '#7dff6a'; x.shadowBlur = 12;
-      x.beginPath(); x.moveTo(dx - dw, y0); x.lineTo(dx + dw, y0); x.lineTo(dx + dw * 0.6, y0 + len); x.arc(dx, y0 + len, dw * 0.9, 0, Math.PI); x.closePath(); x.fill();
-      x.beginPath(); x.arc(dx, y0 + len + dw * 2.4 + rnd() * 8, dw * 0.7, 0, Math.PI * 2); x.fill();
+      const dx = -w / 2 + w * (0.04 + rnd() * 0.92), len = size * (0.16 + rnd() * 0.36), dw = size * (0.034 + rnd() * 0.022), y0 = size * 0.4;
+      x.fillStyle = i % 2 ? '#a6ff3a' : '#7dff6a'; x.shadowColor = '#a6ff3a'; x.shadowBlur = 12;
+      x.beginPath(); x.moveTo(dx - dw, y0 - 8); x.lineTo(dx + dw, y0 - 8); x.lineTo(dx + dw * 0.6, y0 + len); x.arc(dx, y0 + len, dw * 0.7, 0, Math.PI); x.closePath(); x.fill();
+      x.beginPath(); x.arc(dx, y0 + len + dw * 2.4 + rnd() * 6, dw * 0.6, 0, Math.PI * 2); x.fill();
       x.shadowBlur = 0;
     }
-    // dry-brush streaks and chipped paint (only on the letters)
-    x.globalCompositeOperation = 'source-atop';
-    for (let i = 0; i < 70; i++) {
-      const sy = -size * 0.42 + rnd() * size * 0.84, sx = -w / 2 + rnd() * w, len = 20 + rnd() * 90;
-      x.strokeStyle = `rgba(6,10,14,${0.35 + rnd() * 0.45})`; x.lineWidth = 0.8 + rnd() * 2.2;
-      x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx + len, sy + (rnd() - 0.5) * 6); x.stroke();
-    }
-    for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(8,12,16,${0.3 + rnd() * 0.5})`; x.beginPath(); x.arc(-w / 2 + rnd() * w, -size / 2 + rnd() * size, rnd() * 2.6 + 0.5, 0, 7); x.fill(); }
-    x.globalCompositeOperation = 'source-over';
     x.restore();
   };
-  word('LANGUAGE', 136, fit('LANGUAGE', BRUSH, 150, 840), -0.05, 6);
-  word('DEFENDERS', 300, fit('DEFENDERS', BRUSH, 190, 990), -0.03, 11);
+  word('LANGUAGE', 128, fit('LANGUAGE', BRUSH, 118, 780), -0.08, 7);
+  word('DEFENDERS', 292, fit('DEFENDERS', BRUSH, 170, 930), -0.07, 13);
 
-  // tagline on a cracked tombstone plate
+  // tagline on a black neon pill, tilted like the title
   {
-    x.font = `40px ${BRUSH}`;
-    const t = 'LEARN  ·  DEFEND  ·  WIN', w = x.measureText(t).width + 60;
-    x.fillStyle = 'rgba(6,8,12,.88)'; x.strokeStyle = 'rgba(57,230,255,.75)'; x.lineWidth = 3;
-    x.shadowColor = '#39e6ff'; x.shadowBlur = 14;
-    x.beginPath(); x.roundRect(512 - w / 2, 420, w, 58, 10); x.fill(); x.stroke();
-    x.shadowBlur = 10; x.fillStyle = '#c9fbff'; x.fillText(t, 512, 451);
-    x.shadowBlur = 0;
+    x.save(); x.translate(512, 456); x.rotate(-0.05);
+    x.font = `900 40px ${SANS}`;
+    const t = 'LEARN  ·  DEFEND  ·  WIN', w = x.measureText(t).width + 70;
+    x.fillStyle = '#05030a';
+    x.shadowColor = '#ff3df0'; x.shadowBlur = 16; x.strokeStyle = 'rgba(255,61,240,.8)'; x.lineWidth = 5;
+    x.beginPath(); x.roundRect(-w / 2, -28, w, 56, 28); x.fill(); x.stroke();
+    x.shadowColor = '#39e6ff'; x.shadowBlur = 14; x.strokeStyle = '#39e6ff'; x.lineWidth = 3;
+    x.beginPath(); x.roundRect(-w / 2, -28, w, 56, 28); x.stroke();
+    x.shadowBlur = 0; x.fillStyle = '#ffffff'; x.fillText(t, 0, 2);
+    x.restore();
   }
   return c;
 }
@@ -189,7 +197,7 @@ function registerDrawn() {
 
 export async function preloadSprites() {
   // the title uses the display font: wait for it (briefly) so the texture is drawn with it
-  try { await Promise.race([Promise.all([document.fonts.load('900 60px "Luckiest Guy"'), document.fonts.load('60px "Permanent Marker"'), document.fonts.load('40px "Permanent Marker"')]), new Promise(r => setTimeout(r, 2500))]); } catch { /* fallback font */ }
+  try { await Promise.race([Promise.all([document.fonts.load('900 60px "Luckiest Guy"'), document.fonts.load(`120px "${LOGO_FONT}"`), document.fonts.load('900 40px "Nunito"')]), new Promise(r => setTimeout(r, 2500))]); } catch { /* fallback font */ }
   registerDrawn();
   renderPortraits();
   const loader = new THREE.TextureLoader();

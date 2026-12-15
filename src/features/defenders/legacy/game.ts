@@ -311,6 +311,7 @@ const PLANT_UNLOCK_ORDER = Object.entries(PLANTS)
 // Nº de unidades por nivel CEFR (A1–B1: 16, B2–C1: 12). Se usa para dosificar el
 // desbloqueo progresivo dentro de cada nivel.
 const UNITS_PER_LEVEL = [16, 16, 16, 12, 12];
+const LOGO_LIFT = 2.6, LOGO_K = 0.85; // title tuning for narrow portrait screens
 
 // Plantas concedidas a mano en niveles CEFR concretos, por encima de lo que diría su
 // prestigio. La Cherry Bomb es platino (B2), pero en A1 y A2 se entrega desde la
@@ -657,6 +658,9 @@ export class Game {
     else if (a < 1.0)  { this.camera.position.set(0.5, 8.4, 11.8); this.camera.fov = 50; }
     else if (a < 1.35) { this.camera.position.set(0.55, 7.3, 10.4); this.camera.fov = 46; }
     else               { this.camera.position.set(0.55, 6.6, 9.3);  this.camera.fov = 43; }
+    // narrow portrait screens: lift the title and shrink it a little so it sits above the subtitle
+    this._logoLift = a < 0.7 ? LOGO_LIFT : 0;
+    this._logoK = a < 0.7 ? LOGO_K : 1;
     this.camera.aspect = a;
     this.camera.lookAt(0.4, 0.25, -0.55);
     this.camera.updateProjectionMatrix();
@@ -952,7 +956,8 @@ export class Game {
   _updateTitle(dt) {
     this.menuT += dt;
     const t = this.menuT;
-    this.titleLogo.position.y = 1.7 + Math.sin(t * 1.2) * 0.1;
+    this.titleLogo.position.y = 1.7 + (this._logoLift || 0) + Math.sin(t * 1.2) * 0.1;
+    this.titleLogo.scale.setScalar(0.92 * (this._logoK || 1));
     this.titleLogo.rotation.z = Math.sin(t * 0.8) * 0.03;
     // giro suave para lucir la profundidad de la extrusión
     this.titleLogo.rotation.y = Math.sin(t * 0.5) * 0.22;
