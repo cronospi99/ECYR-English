@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { makeId } from '@/lib/relay';
 import { loadBingoPack } from '@/lib/eventBingo/packs';
-import { cleanName, type BItem, type BPack, type BTheme } from '@/lib/eventBingo/types';
+import { cleanName, themeFrom, type BItem, type BPack, type BTheme } from '@/lib/eventBingo/types';
 import { BingoClient } from './live';
 import { BingoCard, Bunting, ThemeIcon, Shield } from './Card';
 import { Confetti, FONTS_DIWALI, FONTS_ROYAL, useAppReady, useFonts, useLive, useTick, useTyped } from '../ui';
 import { sfx, unlockAudio } from '../audio';
 import './bingo.css';
 
-export const themeOfSlug = (s?: string | null): BTheme => (s && s.includes('diwali') ? 'diwali' : s && s.startsWith('medical') ? 'medical' : 'british-royal');
+export const themeOfSlug = (s?: string | null): BTheme => themeFrom(undefined, s ?? '');
 const ls = {
   get: (k: string) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },

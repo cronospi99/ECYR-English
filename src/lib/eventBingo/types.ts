@@ -1,6 +1,16 @@
 /* Event bingo (QR): shared types + pure rules. The host is authoritative; clients only send intents. */
 export type BLang = 'en' | 'fr';
-export type BTheme = 'british-royal' | 'diwali' | 'medical';
+/** Single list of bingo themes. A new series only needs its name here (plus CSS vars/icon/cover for its look). */
+export const BTHEMES = ['british-royal', 'diwali', 'medical', 'food', 'travel', 'jobs', 'animals'] as const;
+export type BTheme = (typeof BTHEMES)[number];
+/** Themes with the light "picture card" look (white cards, tinted by CSS variables), like medical. */
+export const LIGHT_THEMES: readonly BTheme[] = ['medical', 'food', 'travel', 'jobs', 'animals'];
+/** Theme from an explicit value, else from the slug (diwali anywhere, or a slug that starts with the theme name), else royal. */
+export function themeFrom(value: unknown, slug = ''): BTheme {
+  if ((BTHEMES as readonly unknown[]).includes(value)) return value as BTheme;
+  if (slug.includes('diwali')) return 'diwali';
+  return BTHEMES.find((t) => t !== 'british-royal' && slug.startsWith(t)) ?? 'british-royal';
+}
 export type Bi = { en: string; fr?: string };
 
 export interface BItem {

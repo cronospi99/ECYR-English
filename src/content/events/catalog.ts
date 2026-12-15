@@ -1,7 +1,9 @@
 /* Catalog of the "Bingo & Clue Hunt" menu (/events). Covers are drawn in code (features/events/menu/covers.tsx). */
 export type EventKind = 'bingo' | 'hunt';
-export type EventTheme = 'british-royal' | 'diwali' | 'cellphone-case' | 'short-circuit' | 'medical';
-export type EventCover = 'royal' | 'diwali' | 'diwali-tv' | 'cellphone' | 'circuit' | 'medical';
+import { themeFrom, type BTheme } from '@/lib/eventBingo/types';
+
+export type EventTheme = BTheme | 'cellphone-case' | 'short-circuit';
+export type EventCover = 'royal' | 'diwali' | 'diwali-tv' | 'cellphone' | 'circuit' | Exclude<BTheme, 'british-royal' | 'diwali'>;
 
 export interface EventItem {
   kind: EventKind;
@@ -35,6 +37,10 @@ const SERIES: Record<string, Partial<EventItem>> = {
   'british-family': { title: 'Royal Family Bingo', theme: 'british-royal', cover: 'royal', blurb: 'Listen to the clue and find the royal on your card.' },
   diwali: { title: 'Diwali Bingo', theme: 'diwali', cover: 'diwali', blurb: 'Words and pictures of the festival of lights.' },
   medical: { title: 'Medical Bingo', theme: 'medical', cover: 'medical', blurb: 'Health words: listen to the clue and find the picture on your card.' },
+  food: { title: 'Food & Cooking Bingo', theme: 'food', cover: 'food', blurb: 'Food words and cooking: listen to the clue and find it on your card.' },
+  travel: { title: 'Travel & Airport Bingo', theme: 'travel', cover: 'travel', blurb: 'Airports, trips and getting around: listen to the clue and find the picture on your card.' },
+  jobs: { title: 'Jobs & Work Bingo', theme: 'jobs', cover: 'jobs', blurb: 'Jobs and the workplace: listen to the clue and find the picture on your card.' },
+  animals: { title: 'Animals & Nature Bingo', theme: 'animals', cover: 'animals', blurb: 'Animals and nature: listen to the clue and find the picture on your card.' },
 };
 const series = new Map<string, EventItem>();
 for (const [path, raw] of Object.entries(packs)) {
@@ -43,10 +49,10 @@ for (const [path, raw] of Object.entries(packs)) {
   const lv = String(raw.level ?? slug.match(LEVEL_SUFFIX)?.[1]?.toUpperCase() ?? 'A2').toUpperCase() as EventItem['level'];
   const langs = ([] as unknown[]).concat(raw.lang ?? raw.langs ?? 'en').map((l) => String(l).toUpperCase()).join('/') || 'EN';
   const def = SERIES[id] ?? {};
-  const theme = (def.theme ?? (raw.theme === 'diwali' || raw.theme === 'medical' ? raw.theme : slug.includes('diwali') ? 'diwali' : 'british-royal')) as EventTheme;
+  const theme = (def.theme ?? themeFrom(raw.theme, slug)) as EventTheme;
   let ev = series.get(id);
   if (!ev) {
-    ev = { kind: 'bingo', slug: id, title: def.title ?? (tx(raw.title) || id), level: lv, lang: langs, theme, cover: def.cover ?? (theme === 'diwali' ? 'diwali' : theme === 'medical' ? 'medical' : 'royal'),
+    ev = { kind: 'bingo', slug: id, title: def.title ?? (tx(raw.title) || id), level: lv, lang: langs, theme, cover: def.cover ?? (theme === 'british-royal' ? 'royal' : theme as EventCover),
       route: `/bingo/${slug}/host`, classicRoute: `/bingo/${slug}/classic`, blurb: def.blurb ?? (tx(raw.subtitle).split('.')[0] ?? ''), qr: true, versions: [] };
     series.set(id, ev);
   }

@@ -108,10 +108,87 @@ function Medical() {
     </>
   );
 }
+/* Picture-card themes: gradient, scattered glyphs and one big illustration (viewBox 360x150). */
+function Backdrop({ id, from, to, glyph, spots }: { id: string; from: string; to: string; glyph: string; spots: number[][] }) {
+  return (
+    <>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={from} /><stop offset="1" stopColor={to} /></linearGradient></defs>
+      <rect width="360" height="150" fill={`url(#${id})`} />
+      {spots.map(([x, y], i) => <path key={i} transform={`translate(${x} ${y}) scale(${i % 2 ? 0.8 : 1})`} d={glyph} fill="#fff" opacity=".13" />)}
+    </>
+  );
+}
+function Food() {
+  return (
+    <>
+      <Backdrop id="cv-food" from="#E4702B" to="#3A1405" glyph="M-8,-8 h16 v16 h-16z" spots={[[30, 24], [96, 118], [262, 22], [330, 104], [318, 40], [60, 70]]} />
+      <path d="M0,132 Q90,112 180,132 T360,128 V150 H0z" fill="#FFC08A" opacity=".25" />
+      {/* plate with steam, fork and spoon */}
+      <g fill="none" stroke="#FFE9D2" strokeWidth="4" strokeLinecap="round" opacity=".8"><path d="M164,38 q-8,-10 0,-18" /><path d="M180,36 q-8,-10 0,-18" /><path d="M196,38 q-8,-10 0,-18" /></g>
+      <ellipse cx="180" cy="104" rx="78" ry="20" fill="#7A2F0C" opacity=".5" />
+      <ellipse cx="180" cy="92" rx="76" ry="24" fill="#FFFFFF" stroke="#FFC08A" strokeWidth="4" />
+      <ellipse cx="180" cy="90" rx="52" ry="14" fill="#FFE9D2" stroke="#F0B27F" strokeWidth="2" />
+      <path d="M150,88 q10,-14 22,-4 q10,-12 24,-2 q10,-6 14,4 q-14,8 -30,6 q-16,4 -30,-4z" fill="#D9485A" />
+      <circle cx="170" cy="84" r="4" fill="#9BD36B" /><circle cx="196" cy="86" r="3.5" fill="#FFC857" />
+      <g fill="#FFE9D2" stroke="#7A2F0C" strokeWidth="2.5" strokeLinejoin="round"><path d="M70,40 v34 a7,7 0 0 0 5,6.6 V128 h6 V80.6 A7,7 0 0 0 86,74 V40 h-4 v22 h-3 V40 h-4 v22 h-3 V40z" /><path d="M286,40 c-9,5 -12,18 -12,30 0,8 4,11 8,12 V128 h8z" /></g>
+    </>
+  );
+}
+function Travel() {
+  return (
+    <>
+      <Backdrop id="cv-travel" from="#2C86D4" to="#0A2A52" glyph="M-9,0 a5,5 0 0 1 9,-4 a6,6 0 0 1 11,3 a4,4 0 0 1 -1,8 h-17 a4,4 0 0 1 -2,-7z" spots={[[40, 30], [96, 112], [262, 24], [326, 96], [300, 52], [60, 76]]} />
+      <path d="M0,142 H360" stroke="#9CCBF5" strokeWidth="4" opacity=".5" /><path d="M20,142 h30 M90,142 h30 M160,142 h30 M230,142 h30 M300,142 h30" stroke="#fff" strokeWidth="4" opacity=".6" />
+      <path d="M40,118 Q180,40 330,34" fill="none" stroke="#FFD166" strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" />
+      {/* airplane */}
+      <g transform="translate(180 76) rotate(-14) scale(2.4)">
+        <path d="M-22,-3 L10,-3 C18,-3 22,-1 22,0 C22,1 18,3 10,3 L-22,3 C-24,3 -25,2 -25,0 C-25,-2 -24,-3 -22,-3z" fill="#FFFFFF" stroke="#0A2A52" strokeWidth="1.4" />
+        <path d="M-4,-2 L-12,-15 H-8 L6,-2z M-4,2 L-12,15 H-8 L6,2z" fill="#DCEEFF" stroke="#0A2A52" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M-22,-2 L-26,-9 H-23 L-17,-2z" fill="#FFD166" stroke="#0A2A52" strokeWidth="1" />
+        {[-8, -2, 4, 10].map((x) => <circle key={x} cx={x} cy="-0.5" r="1.1" fill="#1E88E5" />)}
+      </g>
+      <g transform="translate(284 96)"><rect x="-18" y="-8" width="36" height="40" rx="6" fill="#FFD166" stroke="#0A2A52" strokeWidth="3" /><path d="M-8,-8 v-6 h16 v6 M-8,0 v24 M8,0 v24" stroke="#0A2A52" strokeWidth="3" fill="none" /></g>
+    </>
+  );
+}
+function Jobs() {
+  return (
+    <>
+      <Backdrop id="cv-jobs" from="#7260B8" to="#2A2140" glyph="M-7,-3 h14 v10 h-14z M-3,-3 v-4 h6 v4" spots={[[34, 26], [100, 116], [264, 22], [330, 100], [312, 50], [64, 72]]} />
+      {/* desk with briefcase, laptop and mug */}
+      <rect x="0" y="122" width="360" height="28" fill="#1B1430" opacity=".75" /><rect x="0" y="120" width="360" height="5" fill="#C3B3F0" opacity=".6" />
+      <g transform="translate(180 84)">
+        <path d="M-22,-24 v-10 a8,8 0 0 1 8,-8 h28 a8,8 0 0 1 8,8 v10" fill="none" stroke="#FFB84D" strokeWidth="7" strokeLinecap="round" />
+        <rect x="-62" y="-26" width="124" height="62" rx="12" fill="#FFB84D" stroke="#5B3FB0" strokeWidth="4" />
+        <path d="M-62,2 H62" stroke="#5B3FB0" strokeWidth="4" /><rect x="-12" y="-4" width="24" height="14" rx="4" fill="#fff" stroke="#5B3FB0" strokeWidth="3" />
+      </g>
+      <g transform="translate(70 86)"><rect x="-34" y="-30" width="68" height="44" rx="5" fill="#E9E3FA" stroke="#C3B3F0" strokeWidth="4" /><rect x="-28" y="-24" width="56" height="32" rx="2" fill="#5B4A9B" /><path d="M-20,2 l10,-10 l8,6 l12,-14 l14,16" stroke="#FFB84D" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /><path d="M-42,14 H42 L36,22 H-36z" fill="#C3B3F0" /></g>
+      <g transform="translate(290 98)"><path d="M-14,-20 h28 l-3,34 a6,6 0 0 1 -6,5 h-10 a6,6 0 0 1 -6,-5z" fill="#fff" stroke="#C3B3F0" strokeWidth="3" /><path d="M14,-12 h6 a7,7 0 0 1 0,16 h-8" fill="none" stroke="#C3B3F0" strokeWidth="3" /><path d="M-6,-34 q-6,-8 0,-14 M4,-34 q-6,-8 0,-14" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" opacity=".6" /></g>
+    </>
+  );
+}
+function Animals() {
+  const paw = 'M0,6 C-7,6 -10,12 -8,16 C-6,20 -2,18 0,18 C2,18 6,20 8,16 C10,12 7,6 0,6z M-12,-2 a4,5 0 1 0 0.1,0z M-4,-12 a4,5 0 1 0 0.1,0z M4,-12 a4,5 0 1 0 0.1,0z M12,-2 a4,5 0 1 0 0.1,0z';
+  return (
+    <>
+      <Backdrop id="cv-animals" from="#3E9B4F" to="#0F2E1A" glyph={paw} spots={[[30, 28], [96, 116], [262, 24], [330, 100], [312, 48], [60, 72]]} />
+      <path d="M0,128 Q60,104 120,126 T240,122 T360,124 V150 H0z" fill="#A6DDA4" opacity=".28" />
+      {/* leaves */}
+      <g fill="#A6DDA4" opacity=".8"><path d="M28,126 C14,104 22,78 46,70 C56,92 48,116 28,126z" /><path d="M332,126 C346,104 338,78 314,70 C304,92 312,116 332,126z" /></g>
+      {/* big paw print */}
+      <g transform="translate(180 82) scale(3.1)" fill="#FFFFFF" stroke="#2F7A3E" strokeWidth="1.2">
+        <path d="M0,4 C-9,4 -13,11 -10,16 C-7,21 -3,18 0,18 C3,18 7,21 10,16 C13,11 9,4 0,4z" />
+        <ellipse cx="-13" cy="-3" rx="4" ry="5.5" transform="rotate(-18 -13 -3)" /><ellipse cx="-5" cy="-13" rx="4" ry="5.5" transform="rotate(-6 -5 -13)" />
+        <ellipse cx="5" cy="-13" rx="4" ry="5.5" transform="rotate(6 5 -13)" /><ellipse cx="13" cy="-3" rx="4" ry="5.5" transform="rotate(18 13 -3)" />
+      </g>
+      <circle cx="96" cy="40" r="5" fill="#FFD36B" /><circle cx="270" cy="112" r="5" fill="#FFD36B" opacity=".8" />
+    </>
+  );
+}
 export function Cover({ kind }: { kind: EventCover }) {
   return (
     <svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" className="ev-cover-svg" aria-hidden>
-      {kind === 'royal' && <Royal />}{kind === 'diwali' && <Diwali />}{kind === 'diwali-tv' && <Diwali tv />}{kind === 'cellphone' && <Cellphone />}{kind === 'circuit' && <Circuit />}{kind === 'medical' && <Medical />}
+      {kind === 'royal' && <Royal />}{kind === 'diwali' && <Diwali />}{kind === 'diwali-tv' && <Diwali tv />}{kind === 'cellphone' && <Cellphone />}{kind === 'circuit' && <Circuit />}{kind === 'medical' && <Medical />}{kind === 'food' && <Food />}{kind === 'travel' && <Travel />}{kind === 'jobs' && <Jobs />}{kind === 'animals' && <Animals />}
     </svg>
   );
 }

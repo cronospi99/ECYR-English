@@ -10,12 +10,12 @@ export type BingoTrack = 'new' | 'original';
 const TRACK_KEY = 'bingo:music';
 const readTrack = (): BingoTrack => { try { return localStorage.getItem(TRACK_KEY) === 'original' ? 'original' : 'new'; } catch { return 'new'; } };
 /** Original soundtracks (the medical theme had none of its own: it borrowed the light one). */
-const ORIGINAL: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'british-royal', diwali: 'diwali', medical: 'cellphone-case' };
-const NEW: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'garden-party', diwali: 'festival-bhangra', medical: 'check-up' };
+const ORIGINAL: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'british-royal', diwali: 'diwali', medical: 'cellphone-case', food: 'cellphone-case', travel: 'cellphone-case', jobs: 'cellphone-case', animals: 'cellphone-case' };
+const NEW: Record<BTheme, SoundtrackTheme> = { 'british-royal': 'garden-party', diwali: 'festival-bhangra', medical: 'check-up', food: 'check-up', travel: 'check-up', jobs: 'check-up', animals: 'check-up' };
 const trackOf = (t: BTheme, tr: BingoTrack): SoundtrackTheme => (tr === 'new' ? NEW[t] : ORIGINAL[t]);
 /** Short names for the track button. */
-const NEW_NAME: Record<BTheme, string> = { 'british-royal': 'Garden Party', diwali: 'Bhangra', medical: 'Check-up' };
-const ORIGINAL_NAME: Record<BTheme, string> = { 'british-royal': 'Royal March', diwali: 'Diwali Techno', medical: 'Pop' };
+const NEW_NAME: Record<BTheme, string> = { 'british-royal': 'Garden Party', diwali: 'Bhangra', medical: 'Check-up', food: 'Check-up', travel: 'Check-up', jobs: 'Check-up', animals: 'Check-up' };
+const ORIGINAL_NAME: Record<BTheme, string> = { 'british-royal': 'Royal March', diwali: 'Diwali Techno', medical: 'Pop', food: 'Pop', travel: 'Pop', jobs: 'Pop', animals: 'Pop' };
 
 /** Starts the chosen soundtrack (the API waits for the first gesture by itself) and stops it on unmount. */
 export function useBingoMusic(bt: BTheme) {

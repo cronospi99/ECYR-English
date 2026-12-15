@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { BItem, BPack } from '@/lib/eventBingo/types';
 import { colsOf, rowsOf } from '@/lib/eventBingo/types';
 
@@ -23,10 +23,23 @@ export function Seal({ size = 40 }: { size?: number }) {
 export function MedCross({ size = 24 }: { size?: number }) {
   return <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden><circle cx="16" cy="16" r="15" fill="#fff" stroke="#0F8B8D" strokeWidth="2" /><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#D9485A" /></svg>;
 }
-/** The pack's little logo: crown, diya or cross. */
+/** Little glyph (viewBox 32) of each picture-card theme, drawn on a white disc like MedCross: [ring colour, glyph colour, paths]. */
+const MARKS: Partial<Record<BPack['theme'], { ring: string; ink: string; d: ReactNode }>> = {
+  food: { ring: '#E4702B', ink: '#C2410C', d: <><path d="M10 6v7a3 3 0 0 0 2 2.8V26h2V15.8A3 3 0 0 0 16 13V6h-1.6v6h-1V6h-1.4v6h-1V6z" /><path d="M22 6c-2.4 1.2-3.4 4-3.4 7 0 1.7 1 2.6 2.2 2.8V26h2z" /></> },
+  travel: { ring: '#1E88E5', ink: '#1565C0', d: <path d="M16 4c1 0 1.8.9 1.8 2v6.2L27 18v2.6l-9.2-2.4v5.4l2.6 2v1.6L16 26.8l-4.4 1.4v-1.6l2.6-2v-5.4L5 20.6V18l9.2-5.8V6c0-1.1.8-2 1.8-2z" /> },
+  jobs: { ring: '#7C5CCF', ink: '#5B3FB0', d: <><path fillRule="evenodd" d="M12 8V6.5C12 5.7 12.7 5 13.5 5h5c.8 0 1.5.7 1.5 1.5V8h4.5C25.9 8 27 9.1 27 10.5V14H5v-3.5C5 9.1 6.1 8 7.5 8zm2 0h4V7h-4z" /><path d="M5 15.5h9V18h4v-2.5h9v8c0 1.4-1.1 2.5-2.5 2.5h-17A2.5 2.5 0 0 1 5 23.5z" /></> },
+  animals: { ring: '#3E9B4F', ink: '#2F7A3E', d: <><ellipse cx="16" cy="21" rx="6" ry="5" /><ellipse cx="8.5" cy="14.5" rx="2.6" ry="3.4" /><ellipse cx="13.2" cy="9.6" rx="2.6" ry="3.4" /><ellipse cx="18.8" cy="9.6" rx="2.6" ry="3.4" /><ellipse cx="23.5" cy="14.5" rx="2.6" ry="3.4" /></> },
+};
+export function ThemeMark({ theme, size = 24 }: { theme: BPack['theme']; size?: number }) {
+  const m = MARKS[theme];
+  if (!m) return <MedCross size={size} />;
+  return <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden><circle cx="16" cy="16" r="15" fill="#fff" stroke={m.ring} strokeWidth="2" /><g fill={m.ink}>{m.d}</g></svg>;
+}
+/** The pack's little logo: crown, diya, cross or the theme's mark. */
 export function ThemeIcon({ theme, size = 24 }: { theme: BPack['theme']; size?: number }) {
   if (theme === 'british-royal') return <Crown size={size} />;
   if (theme === 'medical') return <MedCross size={size} />;
+  if (MARKS[theme]) return <ThemeMark theme={theme} size={size} />;
   return <img src="/modules/diwali/img/diya.webp" alt="" width={Math.round(size * 1.18)} height={size} />;
 }
 export function Crown({ size = 24, color = '#C9A54A' }: { size?: number; color?: string }) {
@@ -78,7 +91,7 @@ export function Cell({ item, theme, marked, rej, onTap, disabled }: CellProps) {
           <span className="bc-word"><span>{clean(item.name.en)}</span>{item.name.fr && <em>{clean(item.name.fr)}</em>}</span>
         </>
       )}
-      {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp">{theme === 'medical' ? <MedCross size={26} /> : <img src="/modules/diwali/img/diya.webp" alt="" draggable={false} />}</span>)}
+      {marked && (royal ? <span className="bc-stamp"><Seal /></span> : <span className="bc-stamp">{theme === 'medical' ? <MedCross size={26} /> : MARKS[theme] ? <ThemeMark theme={theme} size={26} /> : <img src="/modules/diwali/img/diya.webp" alt="" draggable={false} />}</span>)}
       {marked && <span className="bc-tick" aria-hidden>✓</span>}
       {rej && <span className="bc-x" aria-hidden>×</span>}
       {rej && royal && <span className="bc-not">Not on the list</span>}

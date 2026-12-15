@@ -1,5 +1,5 @@
 /* Registry of bingo packs: every src/content/event-bingo/<slug>.json (normalised, tolerant of both shapes). */
-import type { BItem, BLang, BPack, BTheme, Bi } from './types';
+import { themeFrom, type BItem, type BLang, type BPack, type BTheme, type Bi } from './types';
 
 const loaders = import.meta.glob('/src/content/event-bingo/*.json', { import: 'default' });
 const cache = new Map<string, Promise<BPack | null>>();
@@ -27,8 +27,7 @@ export function normalizePack(slug: string, raw: unknown): BPack | null {
       img: imgUrl(o.img), call: bi(o.call), extra: o.extra ? bi(o.extra) : undefined,
     };
   }).filter((i) => i.id && i.id !== 'undefined');
-  const theme: BTheme = head.theme === 'diwali' || head.theme === 'medical' || head.theme === 'british-royal' ? head.theme
-    : slug.includes('diwali') ? 'diwali' : slug.startsWith('medical') ? 'medical' : 'british-royal';
+  const theme: BTheme = themeFrom(head.theme, slug);
   const series = typeof head.series === 'string' && head.series ? head.series : slug.replace(/-(a1|a2|b1|b2|c1|c2)$/, '');
   const langs = (Array.isArray(head.langs) ? head.langs : head.lang ? String(head.lang).split(/[+,\s]+/) : items.some((i) => i.name.fr) ? ['en', 'fr'] : ['en']).filter((l) => l === 'en' || l === 'fr') as BLang[];
   return { slug, series, title: bi(head.title ?? head.name ?? slug), subtitle: head.subtitle ? bi(head.subtitle) : undefined, level: String(head.level ?? 'A2'), theme, langs: langs.length ? langs : ['en'], items };
