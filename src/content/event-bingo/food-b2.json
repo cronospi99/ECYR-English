@@ -20,8 +20,8 @@
     { "id": "rolling-pin", "name": "rolling pin", "call": { "en": "It is a long wooden cylinder that bakers use to flatten pastry or dough." }, "extra": { "en": "Dust the pin with flour." } },
     { "id": "colander", "name": "colander", "call": { "en": "It is a large bowl with holes in it. You use it to drain water from boiled pasta." }, "extra": { "en": "Pour the pasta into the colander." } },
     { "id": "tongs", "name": "tongs", "call": { "en": "This tool has two arms joined at one end. You squeeze them to pick up hot food or turn it over." }, "extra": { "en": "Use the tongs to turn the steaks." } },
-    { "id": "sieve", "name": "sieve", "call": { "en": "It is a fine mesh bowl or tool. You push flour through it to remove lumps or strain a smooth sauce." }, "extra": { "en": "Sift the flour through a sieve." } },
-    { "id": "mortar-pestle", "name": "mortar and pestle", "call": { "en": "This pair of heavy bowl and club-shaped tools is used to crush spices and herbs by hand." }, "extra": { "en": "Grind the seeds in a mortar and pestle." } },
+    { "id": "sieve", "name": "sieve", "call": { "en": "It is a tool made of fine wire mesh. You shake flour through it to remove lumps." }, "extra": { "en": "Sift the flour through a sieve." } },
+    { "id": "mortar-pestle", "name": "mortar and pestle", "call": { "en": "This heavy stone bowl and the short, club-shaped tool used with it crush spices and herbs by hand." }, "extra": { "en": "Grind the seeds with a mortar and pestle." } },
     { "id": "al-dente", "name": "al dente", "call": { "en": "This Italian expression describes pasta that is cooked until it is still slightly firm when you bite it." }, "extra": { "en": "Cook the spaghetti until it is al dente." } },
     { "id": "ripe", "name": "ripe", "call": { "en": "A fruit is like this when it has grown fully and is ready to eat, soft and sweet." }, "extra": { "en": "These mangoes aren't ripe yet." } },
     { "id": "bland", "name": "bland", "call": { "en": "You use this word for food that has very little flavour and is not interesting to eat." }, "extra": { "en": "The soup was a bit bland." } },
@@ -29,7 +29,7 @@
     { "id": "tender", "name": "tender", "call": { "en": "This word describes meat that has been cooked slowly, so it is soft and easy to chew." }, "extra": { "en": "The lamb was beautifully tender." } },
     { "id": "fillet", "name": "fillet", "call": { "en": "It is a boneless piece of fish or beef, ready to be cooked." }, "extra": { "en": "I'll have the salmon fillet." } },
     { "id": "vegan", "name": "vegan", "call": { "en": "This person eats no meat, fish, eggs, milk or any other product from animals." }, "extra": { "en": "Is this dish suitable for vegans?" } },
-    { "id": "gluten-free", "name": "gluten-free", "call": { "en": "This describes food made without wheat, so it is safe for people who cannot eat bread or normal pasta." }, "extra": { "en": "Do you have any gluten-free options?" } },
+    { "id": "gluten-free", "name": "gluten-free", "call": { "en": "This describes food with no wheat, barley or rye in it, so people who react badly to ordinary bread and pasta can eat it safely." }, "extra": { "en": "Do you have any gluten-free options?" } },
     { "id": "sommelier", "name": "sommelier", "call": { "en": "In a fine restaurant, this expert advises customers on which wine goes best with their meal." }, "extra": { "en": "Ask the sommelier for a recommendation." } }
   ]
 }

@@ -15,7 +15,7 @@
     { "id": "chopping-board", "name": "chopping board", "call": { "en": "You put vegetables on this flat piece of wood or plastic so that you don't damage the table when you cut them." }, "extra": { "en": "Wash the board after cutting raw meat." } },
     { "id": "boil", "name": "boil", "call": { "en": "You do this to eggs or pasta when you cook them in water that is very hot and bubbling." }, "extra": { "en": "Water boils at 100 degrees." } },
     { "id": "fry", "name": "fry", "call": { "en": "You do this to chips or onions when you cook them in hot oil. The food sizzles." }, "extra": { "en": "Fry the onions until they are golden." } },
-    { "id": "bake", "name": "bake", "call": { "en": "You do this to bread and cakes. You cook them slowly with dry heat, without oil or water." }, "extra": { "en": "I bake a cake every Saturday." } },
+    { "id": "bake", "name": "bake", "call": { "en": "You do this to bread, cakes and biscuits: you cook them with dry heat, without oil or water." }, "extra": { "en": "I bake a cake every Saturday." } },
     { "id": "roast", "name": "roast", "call": { "en": "You cook a chicken or a large piece of meat this way, with a little fat, until the outside is brown and crispy." }, "extra": { "en": "We have a roast dinner on Sundays." } },
     { "id": "grill", "name": "grill", "call": { "en": "You cook burgers and sausages this way, over or under very strong direct heat. It leaves dark lines on the food." }, "extra": { "en": "We grill fish in the summer." } },
     { "id": "peel", "name": "peel", "call": { "en": "You remove the skin from a potato or a banana before you cook or eat it." }, "extra": { "en": "Peel the carrots, then slice them." } },
@@ -28,8 +28,8 @@
     { "id": "dessert", "name": "dessert", "call": { "en": "It is the sweet course at the end of a meal, such as ice cream or apple pie." }, "extra": { "en": "I never say no to dessert." } },
     { "id": "reservation", "name": "reservation", "call": { "en": "You make this by phone so that a restaurant keeps a table for you at a certain time." }, "extra": { "en": "I have a reservation for two at eight." } },
     { "id": "recipe", "name": "recipe", "call": { "en": "It is a set of instructions for making a particular dish, step by step." }, "extra": { "en": "Can you give me the recipe for this cake?" } },
-    { "id": "ingredient", "name": "ingredient", "call": { "en": "It is each of the different foods that you mix together to make a dish, such as flour or butter." }, "extra": { "en": "We need three main ingredients." } },
+    { "id": "ingredient", "name": "ingredient", "call": { "en": "It is one of the foods you need to make a dish, for example flour, eggs or butter." }, "extra": { "en": "We need three main ingredients." } },
     { "id": "takeaway", "name": "takeaway", "call": { "en": "It is food that you buy at a restaurant but eat at home." }, "extra": { "en": "Let's get a Chinese takeaway tonight." } },
-    { "id": "leftovers", "name": "leftovers", "call": { "en": "It is food that remains uneaten after a meal. You can keep it in the fridge for tomorrow." }, "extra": { "en": "We had the leftovers for lunch." } }
+    { "id": "leftovers", "name": "leftovers", "call": { "en": "It is the food that nobody eats at the end of a meal. You can keep it in the fridge for tomorrow." }, "extra": { "en": "We had the leftovers for lunch." } }
   ]
 }

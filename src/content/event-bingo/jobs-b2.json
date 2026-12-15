@@ -20,7 +20,7 @@
     { "id": "maternity-leave", "name": "maternity leave", "call": { "en": "It is the time off work that a mother takes around the birth of her baby." }, "extra": { "en": "She is on it until June." } },
     { "id": "trade-union", "name": "trade union", "call": { "en": "It is an organisation of workers that negotiates better pay and conditions on their behalf." }, "extra": { "en": "The drivers joined one." } },
     { "id": "dismissal", "name": "dismissal", "call": { "en": "It happens when an employer forces you to leave a job because of your behaviour or performance." }, "extra": { "en": "Stealing led to his immediate one." } },
-    { "id": "workload", "name": "workload", "call": { "en": "It is the amount of tasks that a person is expected to do." }, "extra": { "en": "My load has doubled since January." } },
+    { "id": "workload", "name": "workload", "call": { "en": "It refers to how many tasks a person is expected to complete in a given period." }, "extra": { "en": "My load has doubled since January." } },
     { "id": "supervisor", "name": "supervisor", "call": { "en": "This person watches over the daily tasks of a small team and is directly above the staff." }, "extra": { "en": "Ask your supervisor for permission." } },
     { "id": "mentor", "name": "mentor", "call": { "en": "This is an experienced person who advises and guides a less experienced colleague." }, "extra": { "en": "She was my guide in my first year." } },
     { "id": "networking", "name": "networking", "call": { "en": "It is building relationships with professional contacts in order to find opportunities." }, "extra": { "en": "I met my boss at a conference." } },

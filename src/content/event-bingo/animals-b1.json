@@ -15,7 +15,7 @@
     { "id": "wing", "name": "wing", "call": { "en": "It is the part of a bird or insect that it uses for flying." }, "extra": { "en": "The bird has a broken wing." } },
     { "id": "tail", "name": "tail", "call": { "en": "It is the long part at the back end of an animal's body. A dog wags it when it is happy." }, "extra": { "en": "The fox has a bushy tail." } },
     { "id": "fur", "name": "fur", "call": { "en": "It is the soft hair that covers the bodies of mammals and keeps them warm." }, "extra": { "en": "The bear has thick fur." } },
-    { "id": "feathers", "name": "feathers", "call": { "en": "These are the light, soft covering of a bird's body, which helps it fly and stay warm." }, "extra": { "en": "The peacock has beautiful feathers." } },
+    { "id": "feathers", "name": "feathers", "call": { "en": "These are the light, soft covering of a bird's body, which keeps it warm and dry." }, "extra": { "en": "The peacock has beautiful feathers." } },
     { "id": "paw", "name": "paw", "call": { "en": "It is the soft foot of an animal such as a cat, a dog or a bear." }, "extra": { "en": "The dog gave me its paw." } },
     { "id": "claw", "name": "claw", "call": { "en": "It is a sharp, curved nail that an eagle or a tiger uses to grab things." }, "extra": { "en": "The cat sharpened its claws." } },
     { "id": "beak", "name": "beak", "call": { "en": "It is the hard, pointed mouth of a bird." }, "extra": { "en": "The parrot has a curved beak." } },
@@ -29,7 +29,7 @@
     { "id": "graze", "name": "graze", "call": { "en": "Cows and sheep do this: they eat grass in a field." }, "extra": { "en": "The cows graze all day." } },
     { "id": "crawl", "name": "crawl", "call": { "en": "Insects and babies do this: they move slowly along the ground with the body low." }, "extra": { "en": "A snail crawls across the path." } },
     { "id": "howl", "name": "howl", "call": { "en": "A wolf does this: it makes a long, loud, sad cry at night." }, "extra": { "en": "We heard wolves howl in the mountains." } },
-    { "id": "fog", "name": "fog", "img": "/visuals/vocab/weather-art/foggy.webp", "call": { "en": "It is a thick white cloud close to the ground that makes it hard to see far." }, "extra": { "en": "Many birds stay in their nests in thick fog." } },
+    { "id": "fog", "name": "fog", "img": "/visuals/vocab/weather-art/foggy.webp", "call": { "en": "It is a thick white cloud close to the ground that makes it hard to see far." }, "extra": { "en": "The fog was so thick that we couldn't see the trees." } },
     { "id": "thunder", "name": "thunder", "img": "/visuals/vocab/weather-art/thunder.webp", "call": { "en": "It is the loud, rumbling noise you hear in the sky after a flash of lightning. Many animals are afraid of it." }, "extra": { "en": "My dog hides when it hears thunder." } }
   ]
 }

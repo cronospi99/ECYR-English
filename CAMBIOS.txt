@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — BINGO: 4 TEMAS NUEVOS (A1–C2) · BORDER HOP: CONTINENTE PRIMERO Y RUTAS LARGUÍSIMAS
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Bingo (menú Bingo & Clue Hunt): cuatro series nuevas, cada una en los
+    seis niveles A1, A2, B1, B2, C1 y C2 con 24 palabras por nivel
+    (576 en total):
+      – Food & Cooking Bingo (de frutas y comidas a técnicas de cocina,
+        nutrición y expresiones como «spill the beans»).
+      – Travel & Airport Bingo (de transportes a aeropuerto, hotel,
+        visados, «layover», «gap year»).
+      – Jobs & Work Bingo (de profesiones a entrevistas, contratos,
+        «burnout», «remote work», «gig economy»).
+      – Animals & Nature Bingo (de animales a hábitats, ecología,
+        conservación y modismos con animales).
+    En A1 todas las palabras tienen imagen. Cada tema tiene sus colores,
+    icono, sello al marcar y portada propia. Contenido revisado por el
+    corrector de inglés: cada pista apunta a una sola palabra del cartón
+    y no contiene la respuesta.
+  • Border Hop, Modo libre: para elegir la salida y la llegada ahora hay
+    que escoger primero el continente y luego el país (el campo de país
+    solo acepta países de ese continente). Las rutas listas se filtran
+    por el continente de salida, o salen agrupadas por continente.
+  • Border Hop: 62 rutas listas (antes 20): 13 medias, 22 largas y 27
+    «larguísimas» (12 o más países en medio). La más larga es
+    Lesotho → Nueva Zelanda, con 17 países en medio. Hay rutas desde los
+    seis continentes.
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: TÍTULO DEL MENÚ COMO EL DE LA PORTADA
 ======================================================================
 

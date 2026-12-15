@@ -8,14 +8,14 @@
   "subtitle": { "en": "Listen to the clue and find the word on your card." },
   "items": [
     { "id": "ecosystem", "name": "ecosystem", "call": { "en": "It is a community of living organisms interacting with one another and with non-living features such as soil and climate." }, "extra": { "en": "A pond is a small one." } },
-    { "id": "biodiversity", "name": "biodiversity", "call": { "en": "It is the sheer range of different forms of life in a region, from microbes to mammals." }, "extra": { "en": "Rainforests have the richest in the world." } },
+    { "id": "biodiversity", "name": "biodiversity", "call": { "en": "It is the variety of different forms of life in a region, from microbes to mammals." }, "extra": { "en": "Rainforests have the richest in the world." } },
     { "id": "extinction", "name": "extinction", "call": { "en": "It is the complete disappearance of a type of animal or plant, when its last individual dies, as happened to the dodo." }, "extra": { "en": "Human activity speeds it up." } },
     { "id": "endangered", "name": "endangered", "call": { "en": "This describes a creature officially classified as being at serious risk of vanishing in the wild, like the black rhino." }, "extra": { "en": "The giant panda was once on this list." } },
     { "id": "conservation", "name": "conservation", "call": { "en": "It is the protection and careful management of natural resources and wild places to prevent their loss or damage." }, "extra": { "en": "Many charities work in this field." } },
     { "id": "poaching", "name": "poaching", "call": { "en": "It is the illegal killing or capture of wild animals, often for their ivory, horns or fur." }, "extra": { "en": "Rangers patrol the park to stop it." } },
     { "id": "food-chain", "name": "food chain", "call": { "en": "It is a sequence in which each living thing is eaten by the next, from a plant to a grazer and then to a meat-eater." }, "extra": { "en": "Plants are at the base of it." } },
-    { "id": "keystone-species", "name": "keystone species", "call": { "en": "It is an organism whose impact on its surroundings is disproportionately large relative to its numbers: remove it and the whole structure collapses, as with sea otters in kelp forests." }, "extra": { "en": "Beavers are often cited as an example." } },
-    { "id": "invasive-species", "name": "invasive species", "call": { "en": "It is a non-native organism introduced, accidentally or deliberately, that spreads aggressively and harms local wildlife, like cane toads in Australia." }, "extra": { "en": "Rabbits became one there." } },
+    { "id": "keystone-species", "name": "keystone species", "call": { "en": "It is an organism with an outsized influence on its surroundings relative to its numbers, as sea otters have in kelp forests." }, "extra": { "en": "Beavers are often cited as an example." } },
+    { "id": "invasive-species", "name": "invasive species", "call": { "en": "It is a non-native organism introduced, accidentally or deliberately, that spreads aggressively and harms native plants and animals, like cane toads in Australia." }, "extra": { "en": "Rabbits became one there." } },
     { "id": "endemic", "name": "endemic", "call": { "en": "This describes a plant or animal found naturally in only one particular region and nowhere else, like lemurs in Madagascar." }, "extra": { "en": "Many island creatures are like this." } },
     { "id": "symbiosis", "name": "symbiosis", "call": { "en": "It is a close, long-term relationship between two different organisms that often benefits both, such as clownfish and sea anemones." }, "extra": { "en": "Lichen is a classic example." } },
     { "id": "wildlife-corridor", "name": "wildlife corridor", "call": { "en": "It is a strip of protected land linking separate reserves so that animals can move safely between them." }, "extra": { "en": "A tunnel under a motorway can be one." } },
@@ -30,6 +30,6 @@
     { "id": "scavenger", "name": "scavenger", "call": { "en": "It is an animal that feeds on dead creatures it did not kill itself, like vultures and hyenas." }, "extra": { "en": "It cleans up the landscape." } },
     { "id": "decomposer", "name": "decomposer", "call": { "en": "It is an organism, such as a fungus or a bacterium, that breaks down dead matter and returns nutrients to the soil." }, "extra": { "en": "Mushrooms are among the most visible." } },
     { "id": "biome", "name": "biome", "call": { "en": "It is a large natural area defined by its climate and typical vegetation, such as tundra, savanna or rainforest." }, "extra": { "en": "A desert is one example." } },
-    { "id": "habitat-loss", "name": "habitat loss", "call": { "en": "It is the destruction or fragmentation of the places where creatures live, widely regarded as the main driver of wildlife decline." }, "extra": { "en": "Urban sprawl is one cause." } }
+    { "id": "habitat-loss", "name": "habitat loss", "call": { "en": "It is the destruction or fragmentation of the places where creatures live, widely regarded as the main driver of falling animal populations." }, "extra": { "en": "Urban sprawl is one cause." } }
   ]
 }

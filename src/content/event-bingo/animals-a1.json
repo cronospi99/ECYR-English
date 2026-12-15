@@ -8,7 +8,7 @@
   "subtitle": { "en": "Listen to the clue and find the picture or word on your card." },
   "items": [
     { "id": "dog", "name": "dog", "img": "/visuals/vocab/animals/dog.webp", "call": { "en": "It barks. It is a good friend. You walk with it in the park." }, "extra": { "en": "I have a small dog." } },
-    { "id": "cat", "name": "cat", "img": "/visuals/vocab/animals/cat.webp", "call": { "en": "It says meow. It likes milk and it sleeps a lot." }, "extra": { "en": "My cat is black." } },
+    { "id": "cat", "name": "cat", "img": "/visuals/vocab/animals/cat.webp", "call": { "en": "It says meow. It is a small pet and it sleeps a lot." }, "extra": { "en": "My cat is black." } },
     { "id": "cow", "name": "cow", "img": "/visuals/vocab/animals/cow.webp", "call": { "en": "It lives on a farm. It gives us milk." }, "extra": { "en": "The cow says moo." } },
     { "id": "pig", "name": "pig", "img": "/visuals/vocab/animals/pig.webp", "call": { "en": "It is pink and fat. It says oink." }, "extra": { "en": "The pig is in the mud." } },
     { "id": "sheep", "name": "sheep", "img": "/visuals/vocab/animals/sheep.webp", "call": { "en": "It has white wool. We make warm clothes from it." }, "extra": { "en": "The sheep is in the field." } },
@@ -18,7 +18,7 @@
     { "id": "rabbit", "name": "rabbit", "img": "/visuals/vocab/animals/rabbit.webp", "call": { "en": "It has long ears and it jumps. It likes carrots." }, "extra": { "en": "The rabbit is white." } },
     { "id": "mouse", "name": "mouse", "img": "/visuals/vocab/animals/mouse.webp", "call": { "en": "It is very small and has a long, thin tail. It likes cheese." }, "extra": { "en": "A mouse is in the kitchen." } },
     { "id": "fish", "name": "fish", "img": "/visuals/vocab/animals/fish.webp", "call": { "en": "It lives in water and swims. It has no legs." }, "extra": { "en": "I have a fish in a bowl." } },
-    { "id": "lion", "name": "lion", "img": "/visuals/vocab/animals/lion.webp", "call": { "en": "It is a big wild animal with a mane around its head. It roars." }, "extra": { "en": "The lion is strong." } },
+    { "id": "lion", "name": "lion", "img": "/visuals/vocab/animals/lion.webp", "call": { "en": "It is a big wild cat. People call it the king of the animals." }, "extra": { "en": "The lion is strong." } },
     { "id": "tiger", "name": "tiger", "img": "/visuals/vocab/animals/tiger.webp", "call": { "en": "It is a big wild animal with orange and black stripes." }, "extra": { "en": "The tiger is dangerous." } },
     { "id": "elephant", "name": "elephant", "img": "/visuals/vocab/animals/elephant.webp", "call": { "en": "It is very big and grey. It has a long nose and big ears." }, "extra": { "en": "The elephant is huge." } },
     { "id": "giraffe", "name": "giraffe", "img": "/visuals/vocab/animals/giraffe.webp", "call": { "en": "It has a very long neck. It eats leaves from tall trees." }, "extra": { "en": "The giraffe is very tall." } },

@@ -18,10 +18,10 @@
     { "id": "bioavailability", "name": "bioavailability", "call": { "en": "It is the proportion of a nutrient or drug that actually enters the bloodstream and can be used by the body once ingested." }, "extra": { "en": "Vitamin C improves iron absorption." } },
     { "id": "maillard-reaction", "name": "Maillard reaction", "call": { "en": "It is the chemical interaction between amino acids and reducing sugars that browns seared steak and toasted bread, producing complex flavours." }, "extra": { "en": "It occurs above roughly 140 degrees." } },
     { "id": "tasting-menu", "name": "tasting menu", "call": { "en": "It is a multi-course sequence of small portions chosen by the chef to showcase their skill, often paired with wines." }, "extra": { "en": "It can last three hours." } },
-    { "id": "spill-the-beans", "name": "spill the beans", "call": { "en": "To divulge a secret, usually inadvertently, thereby ruining a surprise." }, "extra": { "en": "Don't tell him about the party; he'll spill them all." } },
+    { "id": "spill-the-beans", "name": "spill the beans", "call": { "en": "To divulge a secret, usually inadvertently, thereby ruining a surprise." }, "extra": { "en": "Don't tell him about the party; he can't keep a secret." } },
     { "id": "sour-grapes", "name": "sour grapes", "call": { "en": "Resentment expressed by pretending to disdain something you cannot have, as in Aesop's fable of the fox." }, "extra": { "en": "Her criticism of the prize was just that." } },
     { "id": "pinch-of-salt", "name": "pinch of salt", "call": { "en": "Advice to treat a claim with scepticism rather than accept it wholesale." }, "extra": { "en": "Take the rumours with one." } },
-    { "id": "butter-up", "name": "butter up", "call": { "en": "To flatter someone excessively in order to win their favour." }, "extra": { "en": "He's trying to do it to the boss before his review." } },
+    { "id": "butter-up", "name": "butter up", "call": { "en": "To flatter someone excessively in order to win their favour." }, "extra": { "en": "He's been bringing the boss coffee every morning before his review." } },
     { "id": "in-a-nutshell", "name": "in a nutshell", "call": { "en": "A phrase used to preface a summary delivered in the fewest possible words." }, "extra": { "en": "In short, we ran out of money." } },
     { "id": "icing-on-the-cake", "name": "icing on the cake", "call": { "en": "A pleasant extra that makes an already good situation even better." }, "extra": { "en": "Winning the award was the final touch." } },
     { "id": "hard-nut-to-crack", "name": "hard nut to crack", "call": { "en": "A problem that is difficult to solve, or a person who is difficult to understand or persuade." }, "extra": { "en": "The negotiator found the minister a tough one." } },
@@ -30,6 +30,6 @@
     { "id": "bread-and-butter", "name": "bread and butter", "call": { "en": "One's main source of income, or the basic, reliable core of an activity." }, "extra": { "en": "Wedding photos are our main earner." } },
     { "id": "cream-of-the-crop", "name": "cream of the crop", "call": { "en": "The very best of a particular group." }, "extra": { "en": "Only the top graduates were hired." } },
     { "id": "half-baked", "name": "half-baked", "call": { "en": "Describing an idea or plan that is poorly thought out and lacks sufficient substance." }, "extra": { "en": "Her proposal was rejected as impractical." } },
-    { "id": "cut-the-mustard", "name": "cut the mustard", "call": { "en": "To meet the required standard, usually heard in the negative: he simply could not come up to expectations." }, "extra": { "en": "The new player didn't make the grade." } }
+    { "id": "cut-the-mustard", "name": "cut the mustard", "call": { "en": "To be good enough to meet the required standard; usually used in the negative." }, "extra": { "en": "The new player didn't make the grade." } }
   ]
 }

@@ -21,7 +21,7 @@
     { "id": "plumber", "name": "plumber", "call": { "en": "This person fixes water pipes, taps and toilets." }, "extra": { "en": "The plumber came this morning." } },
     { "id": "receptionist", "name": "receptionist", "call": { "en": "This person sits at a desk at the entrance, answers the phone and greets visitors." }, "extra": { "en": "The receptionist is very polite." } },
     { "id": "shop-assistant", "name": "shop assistant", "call": { "en": "This person helps customers find clothes or gifts and puts things on shelves in a store." }, "extra": { "en": "I work as a shop assistant on Saturdays." } },
-    { "id": "flight-attendant", "name": "flight attendant", "call": { "en": "This person serves drinks and shows you the safety rules during a journey in the sky." }, "extra": { "en": "The flight attendant gave me some water." } },
+    { "id": "flight-attendant", "name": "flight attendant", "call": { "en": "This person serves drinks and explains the safety rules to passengers on a plane." }, "extra": { "en": "The flight attendant gave me some water." } },
     { "id": "architect", "name": "architect", "call": { "en": "This person draws plans for new houses and buildings." }, "extra": { "en": "The architect designed our school." } },
     { "id": "librarian", "name": "librarian", "call": { "en": "This person looks after books and helps you find one to borrow." }, "extra": { "en": "The librarian is very helpful." } },
     { "id": "lifeguard", "name": "lifeguard", "call": { "en": "This person watches swimmers at the beach or pool and saves people in danger." }, "extra": { "en": "The lifeguard is on the chair." } },
