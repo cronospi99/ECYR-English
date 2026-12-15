@@ -140,23 +140,34 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
   ok(r.score === 100 && r.xp >= 20, `free mode result ${JSON.stringify(r)}`);
   let threw = false; try { G.makePuzzle(world, code('Peru'), code('Peru'), 'free'); } catch { threw = true; }
   ok(threw, 'free mode: same country twice is rejected');
-  ok(RT.PRESET_ROUTES.length === 20, `20 ready routes (${RT.PRESET_ROUTES.length})`);
+  const NAMED_20 = ['Mexico>Chile', 'Guatemala>Uruguay', 'Canada>Colombia', 'Portugal>China', 'Spain>India', 'Morocco>Japan', 'Germany>Saudi Arabia', 'Italy>Thailand', 'Egypt>Vietnam', 'Mauritania>South Africa', 'Colombia>Kenya', 'Colombia>Australia', 'Peru>Saudi Arabia', 'Argentina>Indonesia', 'Mexico>South Korea', 'Cuba>India', 'United States>Egypt', 'United Kingdom>New Zealand', 'China>Senegal', 'Norway>South Africa'];
+  ok(RT.PRESET_ROUTES.length >= 50, `at least 50 ready routes (${RT.PRESET_ROUTES.length})`);
   const seen = new Set();
-  let medium = 0, long = 0;
+  const cnt = { medium: 0, long: 0, xlong: 0 };
+  const conts = new Set();
+  let maxBetween = 0, maxLabel = '';
   for (const pr of RT.PRESET_ROUTES) {
     const label = `${world.countries.get(pr.start)?.name} → ${world.countries.get(pr.end)?.name}`;
     const d = G.bfs(world.adj, pr.start).get(pr.end);
     ok(pr.start !== pr.end && d != null, `${label}: connected`);
     const between = d - 1;
     ok(between >= RT.PRESET_MIN_BETWEEN, `${label}: not short (${between} between)`);
-    ok((between >= RT.LONG_FROM) === (pr.size === 'long'), `${label}: labeled ${pr.size} with ${between} between`);
-    ok(!seen.has(`${pr.start}>${pr.end}`), `${label}: listed once`);
+    const want = between >= RT.XLONG_FROM ? 'xlong' : between >= RT.LONG_FROM ? 'long' : 'medium';
+    ok(pr.size === want, `${label}: labeled ${pr.size} with ${between} between (should be ${want})`);
+    ok(!seen.has(`${pr.start}>${pr.end}`) && !seen.has(`${pr.end}>${pr.start}`), `${label}: listed once (also not reversed)`);
     seen.add(`${pr.start}>${pr.end}`);
-    if (pr.size === 'long') long++; else medium++;
+    cnt[pr.size]++;
+    conts.add(world.countries.get(pr.start).continent);
+    if (between > maxBetween) { maxBetween = between; maxLabel = label; }
   }
-  ok(medium >= 8 && long >= 8, `mix of medium (${medium}) and long (${long})`);
+  for (const k of ['AF', 'AS', 'EU', 'NA', 'SA', 'OC']) ok(conts.has(k), `continent ${k} has ready routes`);
+  ok(RT.CONTINENTS.length === 6 && RT.CONTINENTS.every((k) => COUNTRIES.some((c) => c.continent === k.code)), 'six inhabited continents, all with countries');
+  for (const n of NAMED_20) { const [a, b2] = n.split('>'); ok(seen.has(`${code(a)}>${code(b2)}`), `original route kept: ${n}`); }
+  ok(cnt.xlong >= 15, `at least 15 very long routes (${cnt.xlong})`);
+  ok(cnt.medium >= 8 && cnt.long >= 8, `mix of medium (${cnt.medium}) and long (${cnt.long})`);
+  console.log(`  ready routes: ${RT.PRESET_ROUTES.length} (medium ${cnt.medium}, long ${cnt.long}, xlong ${cnt.xlong}); longest: ${maxLabel} (${maxBetween} in between)`);
   for (let i = 0; i < 50; i++) {
-    const cur = RT.PRESET_ROUTES[i % 20];
+    const cur = RT.PRESET_ROUTES[i % RT.PRESET_ROUTES.length];
     const nx = RT.randomPreset(cur, rnd);
     ok(nx.start !== cur.start || nx.end !== cur.end, 'random route changes');
   }
