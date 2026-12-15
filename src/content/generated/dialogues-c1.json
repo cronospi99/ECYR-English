@@ -3794,5 +3794,482 @@
     }
    ]
   }
+ ],
+ "C1-9-2": [
+  {
+   "title": "Rewriting the trail rules",
+   "titleEs": "Reescribiendo las normas del sendero",
+   "scene": "📝 En la oficina del Parque Nacional Los Nevados: dos guardaparques revisan el reglamento para visitantes.",
+   "cast": [
+    {
+     "name": "Camila",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Daniel",
+     "voice": "male",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Camila",
+     "line": "This sign is far too wordy: “Whenever it is possible, visitors should stay on the path.”",
+     "es": "Este letrero tiene demasiadas palabras: “Siempre que sea posible, los visitantes deben permanecer en el sendero”."
+    },
+    {
+     "sp": "Daniel",
+     "line": "Just write “Whenever possible, stay on the path.” It sounds more official, too.",
+     "es": "Escribe solo “Siempre que sea posible, permanezca en el sendero”. Además, suena más oficial."
+    },
+    {
+     "sp": "Camila",
+     "line": "Good. And “When you are crossing the stream, use the bridge”?",
+     "es": "Bien. ¿Y “Cuando esté cruzando la quebrada, use el puente”?"
+    },
+    {
+     "sp": "Daniel",
+     "line": "“When crossing the stream, use the bridge.” The subject is the same, so it works.",
+     "es": "“Al cruzar la quebrada, use el puente”. El sujeto es el mismo, así que funciona."
+    },
+    {
+     "sp": "Camila",
+     "line": "Perfect. I’ll add “Where indicated, wear a helmet” at the bottom.",
+     "es": "Perfecto. Agrego abajo “Donde se indique, use casco”."
+    }
+   ]
+  },
+  {
+   "title": "Before the birdwatching trip",
+   "titleEs": "Antes de salir a avistar aves",
+   "scene": "🐦 En un hostal de Jardín, Antioquia: una guía da instrucciones a un turista antes de salir a observar aves.",
+   "cast": [
+    {
+     "name": "Lucía",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Owen",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Lucía",
+     "line": "Before we set off, a few rules. When walking through the cloud forest, please keep your voice down.",
+     "es": "Antes de salir, unas reglas. Al caminar por el bosque de niebla, por favor hable en voz baja."
+    },
+    {
+     "sp": "Owen",
+     "line": "Of course. Can I use the flash on my camera?",
+     "es": "Claro. ¿Puedo usar el flash de mi cámara?"
+    },
+    {
+     "sp": "Lucía",
+     "line": "Only where permitted. Near the nesting areas, it’s strictly forbidden.",
+     "es": "Solo donde esté permitido. Cerca de las zonas de anidación está totalmente prohibido."
+    },
+    {
+     "sp": "Owen",
+     "line": "Understood. And if I spot something unusual?",
+     "es": "Entendido. ¿Y si veo algo poco común?"
+    },
+    {
+     "sp": "Lucía",
+     "line": "Whenever possible, take a photo and note the time. We share all our sightings with the university.",
+     "es": "Siempre que sea posible, tome una foto y anote la hora. Compartimos todos los avistamientos con la universidad."
+    },
+    {
+     "sp": "Owen",
+     "line": "What should I do if I’m not sure what a bird is?",
+     "es": "¿Qué hago si no estoy seguro de qué ave es?"
+    },
+    {
+     "sp": "Lucía",
+     "line": "When in doubt, just ask me. That’s what I’m here for.",
+     "es": "Ante la duda, pregúnteme. Para eso estoy."
+    }
+   ]
+  },
+  {
+   "title": "Drafting the volunteer handbook",
+   "titleEs": "Redactando el manual de voluntarios",
+   "scene": "🐢 En una fundación de conservación en Necoclí: dos voluntarios redactan el manual para cuidar tortugas marinas.",
+   "cast": [
+    {
+     "name": "Grace",
+     "voice": "female",
+     "accent": "au"
+    },
+    {
+     "name": "Mateo",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Grace",
+     "line": "Let’s finish the handbook tonight. How shall we phrase the part about handling hatchlings?",
+     "es": "Terminemos el manual esta noche. ¿Cómo redactamos la parte sobre manipular las crías?"
+    },
+    {
+     "sp": "Mateo",
+     "line": "Something like “When handling hatchlings, volunteers must wear gloves.”",
+     "es": "Algo como “Al manipular las crías, los voluntarios deben usar guantes”."
+    },
+    {
+     "sp": "Grace",
+     "line": "Not “When handling hatchlings, gloves must be worn”?",
+     "es": "¿No “Al manipular las crías, se deben usar guantes”?"
+    },
+    {
+     "sp": "Mateo",
+     "line": "No — that sounds as if the gloves were doing the handling. The subject has to be the volunteers.",
+     "es": "No, eso suena como si los guantes manipularan a las crías. El sujeto tiene que ser los voluntarios."
+    },
+    {
+     "sp": "Grace",
+     "line": "Fair point. What about lights on the beach at night?",
+     "es": "Tienes razón. ¿Y las luces en la playa de noche?"
+    },
+    {
+     "sp": "Mateo",
+     "line": "“Torches should be used only where necessary, and always with a red filter.”",
+     "es": "“Las linternas solo deben usarse donde sea necesario, y siempre con filtro rojo”."
+    },
+    {
+     "sp": "Grace",
+     "line": "And for the reporting section: “Whenever found, injured turtles must be reported to the coordinator immediately.”",
+     "es": "Y para la sección de reportes: “Cada vez que se encuentren, las tortugas heridas deben reportarse de inmediato al coordinador”."
+    },
+    {
+     "sp": "Mateo",
+     "line": "Great. Let’s also add “where applicable” to the permits section — not every volunteer needs one.",
+     "es": "Genial. Agreguemos también “cuando corresponda” en la sección de permisos; no todos los voluntarios lo necesitan."
+    }
+   ]
+  }
+ ],
+ "C1-10-2": [
+  {
+   "title": "A stolen laptop",
+   "titleEs": "Un portátil robado",
+   "scene": "💻 En una cafetería de Medellín: una traductora le cuenta a un colega lo que le pasó.",
+   "cast": [
+    {
+     "name": "Sara",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "James",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Sara",
+     "line": "You won’t believe it. My laptop got stolen at the airport yesterday.",
+     "es": "No lo vas a creer. Ayer me robaron el portátil en el aeropuerto."
+    },
+    {
+     "sp": "James",
+     "line": "Oh no! Was the translation you were working on backed up?",
+     "es": "¡Qué horror! ¿Tenías copia de seguridad de la traducción en la que estabas trabajando?"
+    },
+    {
+     "sp": "Sara",
+     "line": "Luckily, it was. Most of it had been saved to the cloud.",
+     "es": "Por suerte, sí. Casi todo estaba guardado en la nube."
+    },
+    {
+     "sp": "James",
+     "line": "And has the theft been reported to the police?",
+     "es": "¿Y ya se denunció el robo a la policía?"
+    },
+    {
+     "sp": "Sara",
+     "line": "It has, but I doubt the laptop will ever be found.",
+     "es": "Sí, pero dudo que algún día encuentren el portátil."
+    }
+   ]
+  },
+  {
+   "title": "The conference that nearly went wrong",
+   "titleEs": "El congreso que casi sale mal",
+   "scene": "🎤 En la Universidad del Tolima: dos organizadores repasan los problemas de un congreso de lingüística.",
+   "cast": [
+    {
+     "name": "Natalia",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Andrés",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Natalia",
+     "line": "So, how did the linguistics conference go in the end?",
+     "es": "Bueno, ¿cómo salió al final el congreso de lingüística?"
+    },
+    {
+     "sp": "Andrés",
+     "line": "Better than expected, although two of the speakers got stuck in Bogotá because of the fog.",
+     "es": "Mejor de lo esperado, aunque dos de los ponentes se quedaron atrapados en Bogotá por la niebla."
+    },
+    {
+     "sp": "Natalia",
+     "line": "Were their talks cancelled?",
+     "es": "¿Cancelaron sus charlas?"
+    },
+    {
+     "sp": "Andrés",
+     "line": "No, they weren’t. They got moved to the afternoon, and both speakers joined online.",
+     "es": "No. Las pasaron para la tarde y los dos ponentes se conectaron en línea."
+    },
+    {
+     "sp": "Natalia",
+     "line": "And were the sessions recorded? The students kept asking.",
+     "es": "¿Y grabaron las sesiones? Los estudiantes no paraban de preguntar."
+    },
+    {
+     "sp": "Andrés",
+     "line": "They should have been, but the technician forgot to press “record” in two of the rooms.",
+     "es": "Deberían haberse grabado, pero el técnico olvidó darle a “grabar” en dos de los salones."
+    },
+    {
+     "sp": "Natalia",
+     "line": "What a shame. Well, at least nobody got hurt on that slippery staircase!",
+     "es": "Qué lástima. Bueno, ¡por lo menos nadie se lastimó en esa escalera resbalosa!"
+    }
+   ]
+  },
+  {
+   "title": "News at the translation agency",
+   "titleEs": "Novedades en la agencia de traducción",
+   "scene": "🗂️ En una agencia de traducción en Bogotá: dos compañeros comentan los cambios de la semana.",
+   "cast": [
+    {
+     "name": "Ben",
+     "voice": "male",
+     "accent": "us"
+    },
+    {
+     "name": "Mariana",
+     "voice": "female",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Ben",
+     "line": "Have you heard? Felipe got promoted to project manager.",
+     "es": "¿Ya supiste? Ascendieron a Felipe a gerente de proyectos."
+    },
+    {
+     "sp": "Mariana",
+     "line": "Really? Was the position ever advertised?",
+     "es": "¿En serio? ¿Llegaron a publicar la vacante?"
+    },
+    {
+     "sp": "Ben",
+     "line": "No, it wasn’t. Apparently, the director offered it to him directly.",
+     "es": "No. Al parecer, el director se la ofreció directamente."
+    },
+    {
+     "sp": "Mariana",
+     "line": "Hmm. It should have been. Other people might have applied.",
+     "es": "Mmm. Debería haberse publicado. Otras personas podrían haberse postulado."
+    },
+    {
+     "sp": "Ben",
+     "line": "True. On the bright side, we’re all getting paid on time again this month.",
+     "es": "Cierto. Lo bueno es que este mes otra vez nos están pagando a tiempo."
+    },
+    {
+     "sp": "Mariana",
+     "line": "Finally! And is the new style guide being revised at last?",
+     "es": "¡Por fin! ¿Y por fin están revisando la nueva guía de estilo?"
+    },
+    {
+     "sp": "Ben",
+     "line": "Yes, it is. The editors say it’ll be ready by Friday.",
+     "es": "Sí. Los editores dicen que estará lista el viernes."
+    },
+    {
+     "sp": "Mariana",
+     "line": "It had better be. I got told off last week for using last year’s version!",
+     "es": "Más les vale. ¡La semana pasada me regañaron por usar la versión del año pasado!"
+    }
+   ]
+  }
+ ],
+ "C1-11-3": [
+  {
+   "title": "A visit to Ráquira",
+   "titleEs": "Una visita a Ráquira",
+   "scene": "🏺 En Ráquira, Boyacá: una turista conversa con un artesano en su taller.",
+   "cast": [
+    {
+     "name": "Hannah",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Julián",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Hannah",
+     "line": "Are all these pots handmade?",
+     "es": "¿Todas estas vasijas son hechas a mano?"
+    },
+    {
+     "sp": "Julián",
+     "line": "Every single one. I’m self-taught — my grandfather just showed me the basics when I was a boy.",
+     "es": "Todas. Soy autodidacta; mi abuelo solo me enseñó lo básico cuando era niño."
+    },
+    {
+     "sp": "Hannah",
+     "line": "They’re beautiful. And this jug looks hand-painted, too.",
+     "es": "Son preciosas. Y esta jarra parece pintada a mano."
+    },
+    {
+     "sp": "Julián",
+     "line": "It is. That pattern is the best-known in the village, but the glaze is my own recipe.",
+     "es": "Sí lo es. Ese diseño es el más conocido del pueblo, pero el esmalte es receta mía."
+    },
+    {
+     "sp": "Hannah",
+     "line": "I’m awestruck. I’ll take two, if you can wrap them for the flight.",
+     "es": "Estoy maravillada. Me llevo dos, si me las puede empacar para el vuelo."
+    }
+   ]
+  },
+  {
+   "title": "After the final",
+   "titleEs": "Después de la final",
+   "scene": "⚽ En un bar de Ibagué: dos amigos comentan la derrota de su equipo en la final.",
+   "cast": [
+    {
+     "name": "Juliana",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Rob",
+     "voice": "male",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Rob",
+     "line": "I’ve never seen so many heartbroken fans in one place.",
+     "es": "Nunca había visto a tantos hinchas desconsolados en un mismo lugar."
+    },
+    {
+     "sp": "Juliana",
+     "line": "Me neither. Losing on penalties is the most heartbreaking way to go out.",
+     "es": "Yo tampoco. Perder por penales es la forma más desgarradora de quedar eliminado."
+    },
+    {
+     "sp": "Rob",
+     "line": "Our goalkeeper looked even more heartbroken than the supporters.",
+     "es": "Nuestro arquero se veía todavía más desconsolado que los hinchas."
+    },
+    {
+     "sp": "Juliana",
+     "line": "Poor guy. He was sunburnt, exhausted and in tears by the end.",
+     "es": "Pobre. Al final estaba quemado por el sol, agotado y llorando."
+    },
+    {
+     "sp": "Rob",
+     "line": "Still, he’s a home-grown player. The club found him in a village near Chaparral.",
+     "es": "Aun así, es un jugador de la cantera. El club lo descubrió en una vereda cerca de Chaparral."
+    },
+    {
+     "sp": "Juliana",
+     "line": "Exactly. He’ll be back next season, stronger than ever.",
+     "es": "Exacto. Volverá la próxima temporada más fuerte que nunca."
+    },
+    {
+     "sp": "Rob",
+     "line": "Let’s hope so. I’ll even buy a new shirt — mine’s practically moth-eaten!",
+     "es": "Ojalá. Hasta me voy a comprar una camiseta nueva; ¡la mía ya está casi apolillada!"
+    }
+   ]
+  },
+  {
+   "title": "Profile of a remarkable teacher",
+   "titleEs": "Perfil de una maestra excepcional",
+   "scene": "📰 En la redacción de una revista en Bogotá: una editora y un periodista preparan un perfil.",
+   "cast": [
+    {
+     "name": "Paula",
+     "voice": "female",
+     "accent": "au"
+    },
+    {
+     "name": "Chris",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Paula",
+     "line": "How’s the profile of the rural teacher coming along?",
+     "es": "¿Cómo va el perfil de la maestra rural?"
+    },
+    {
+     "sp": "Chris",
+     "line": "Nearly done. I describe her school as a windswept little building on a hillside in Boyacá.",
+     "es": "Casi listo. Describo su escuela como un edificio pequeño, azotado por el viento, en una ladera de Boyacá."
+    },
+    {
+     "sp": "Paula",
+     "line": "Nice. Do you mention the handwritten letters her students send her?",
+     "es": "Bien. ¿Mencionas las cartas escritas a mano que le mandan sus estudiantes?"
+    },
+    {
+     "sp": "Chris",
+     "line": "Yes — she keeps every one of them in a moth-eaten box under her desk.",
+     "es": "Sí, las guarda todas en una caja apolillada debajo de su escritorio."
+    },
+    {
+     "sp": "Paula",
+     "line": "Lovely detail. And how would you describe her teaching team?",
+     "es": "Qué buen detalle. ¿Y cómo describirías a su equipo de profesores?"
+    },
+    {
+     "sp": "Chris",
+     "line": "Hand-picked. She trained most of them herself, so they’re more highly qualified than you’d expect.",
+     "es": "Escogido con cuidado. Ella misma formó a la mayoría, así que están más preparados de lo que uno esperaría."
+    },
+    {
+     "sp": "Paula",
+     "line": "And the ending?",
+     "es": "¿Y el final?"
+    },
+    {
+     "sp": "Chris",
+     "line": "Her former students, now doctors and engineers, coming back to thank her. It’s the most heart-warming part of the story.",
+     "es": "Sus exalumnos, ahora médicos e ingenieros, volviendo a darle las gracias. Es la parte más conmovedora de la historia."
+    }
+   ]
+  }
  ]
 }

@@ -142,7 +142,7 @@ export function WritingTaskDetail({ unit, task, taskRef }: { unit: UnitWriting; 
       <h3 className="text-title-3 mt-3 flex items-start gap-2">
         <PenLine size={20} className="mt-1 shrink-0" style={{ color: ink(c) }} /> {task.title}
       </h3>
-      <p className="mt-2 text-[16px] text-pretty">{task.brief}</p>
+      <p className="mt-2 whitespace-pre-line text-[16px] text-pretty">{task.brief}</p>
       {task.briefEs && (
         <p className="text-label-2 mt-2 flex items-start gap-2 text-[14px] text-pretty">
           <Languages size={15} className="mt-0.5 shrink-0" aria-label="In Spanish" /> {task.briefEs}

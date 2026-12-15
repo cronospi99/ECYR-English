@@ -8,6 +8,40 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — C1 GUIADO POR PASSAGES 2: NÚMERO DE CLASE, GRAMÁTICA, VOCABULARIO Y ESCRITURA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Número de clase: cada unidad de C1 muestra sus clases como en A1–B2
+  (6 por unidad, clases 1 a 72: unidad 1 = clases 1–6 … unidad 12 = 67–72).
+  Se ven en la portada de la unidad, en el libro interactivo ("CLASSES") y
+  en el mezclador, que ahora busca por número de clase ("Class mixer").
+  Las páginas del libro se conservan en los datos.
+- Gramática nueva (grammar-plus-c1.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 3 diálogos y 3 preguntas de test:
+  1. Unidad 9: oraciones reducidas con whenever, wherever, when y where
+     (whenever possible, where applicable, when in doubt).
+  2. Unidad 10: get-passive y pasivas en respuestas cortas.
+  3. Unidad 11: adjetivos compuestos con participio (heartbroken,
+     homemade, hand-picked) y su comparativo.
+- Class Wars: 12 preguntas nuevas de esos tres temas (361 en total).
+- Banco de vocabulario: 36 lecciones nuevas (c1-vb-48 a c1-vb-83), tres por
+  unidad: los dos grupos de vocabulario de cada unidad del libro y una
+  lección de expresiones útiles para hablar (opinar, desconfiar, sugerir
+  mejoras, pedir consejo, etc.). Sin palabras repetidas con otras lecciones
+  o niveles (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: thesis statement, creencia personal con ejemplos, resumen,
+  reafirmar la tesis, reseña de película, comparar y contrastar, experiencia
+  personal, apoyar una opinión, ensayo de clasificación, texto persuasivo,
+  perfil biográfico y carta formal. Cada una con modelo original y criterios.
+  El enunciado de las tareas respeta los saltos de párrafo.
+
+======================================================================
 DICIEMBRE 2026 — B2 GUIADO POR PASSAGES 1: GRAMÁTICA, VOCABULARIO Y ESCRITURA QUE FALTABAN
 ======================================================================
 
