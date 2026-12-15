@@ -149,7 +149,7 @@ export const TYPE: Record<AnchorType, TypeInfo> = {
   toilet: { hug: true, solid: true, d: R(1.2, 0.6, 0.75), topZ: [0, 0.3] },
   washer: { hug: true, solid: true, d: () => 0.6, shelves: [0.2], fade: true },
   shower: { hug: true, d: R(1, 0.8, 1.0), shelves: [0.05] },
-  bed: { hug: true, d: R(1.05, 1.5, 2.1), clear: 0.24, seat: 0.56, topZ: [0.12, 1] },
+  bed: { hug: true, d: R(1.05, 1.5, 2.1), clear: 0.36, seat: 0.7, topZ: [0.12, 1] },
   nightstand: { hug: true, solid: true, d: () => 0.42, shelves: [0.12, 0.52] },
   filing: { hug: true, solid: true, d: () => 0.6, shelves: [0.05, 0.36, 0.67] },
   printer: { hug: true, solid: true, d: () => 0.5 },
