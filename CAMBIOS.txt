@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WHERE IS IT: ESPACIO DEBAJO DE LA CAMA Y HABITACIONES VIVIBLES
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún ejercicio, texto ni
+audio: solo se movieron muebles dentro de cada habitación.
+
+- La cama ahora va sobre patas, con el espacio de abajo abierto (antes un
+  panel llegaba hasta el piso): lo que se pone "under the bed" cabe y se ve.
+- Sala: el sillón queda junto al sofá, el cuadro encima del sofá, la mesa de
+  centro delante y la caja de juguetes en la esquina.
+- Cuarto: cama centrada bajo la ventana con la lámpara y la mesa de noche a
+  los lados, cómoda junto al clóset y escritorio contra la pared.
+- Baño: el inodoro va contra la pared, entre la bañera y el lavamanos, con el
+  gabinete encima.
+- Oficina: el escritorio va contra la pared bajo el tablero, con la caneca al
+  lado.
+- Cocina: la caneca va entre el lavaplatos y la nevera.
+
+======================================================================
 DICIEMBRE 2026 — BORDER HOP: HOPPY IGUAL A LA PORTADA
 ======================================================================
 
