@@ -5,6 +5,7 @@
  *  - Pages (navigations): network first (4 s), then the saved start page.
  *  - /assets/ (hashed build files): saved forever once used (their names change every deploy).
  *  - Pictures, audio and 3D models: saved on first use, served from the device afterwards.
+ *  - Game covers (/covers/): the saved copy is shown and refreshed in the background.
  *  - /modules/ and /vendor/: network first, the saved copy only when the network fails.
  *  - Web fonts: served from the device, refreshed in the background.
  *  - Supabase, /api/ and anything else from other sites: never touched.
@@ -166,6 +167,11 @@ self.addEventListener('fetch', (event) => {
   }
   if (path.startsWith('/assets/')) {
     event.respondWith(cacheFirst(event, ASSETS, MAX_ASSETS));
+    return;
+  }
+  // Covers keep their file name when the art is redrawn: show the saved one, refresh it for next time.
+  if (path.startsWith('/covers/') && MEDIA_RE.test(path)) {
+    event.respondWith(staleWhileRevalidate(event, MEDIA));
     return;
   }
   if (MEDIA_RE.test(path)) {
