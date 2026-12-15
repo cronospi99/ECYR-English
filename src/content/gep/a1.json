@@ -1,0 +1,1899 @@
+{
+  "level": "A1",
+  "title": "GEP A1 · Practice test 1",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "Listen and choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-a1-l1-01",
+          "context": "You will hear a man and a woman at a fruit shop.",
+          "lines": [
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Excuse me, how much are the bananas?"
+            },
+            {
+              "speaker": "Rosa",
+              "voice": "female",
+              "text": "The bananas are two thousand pesos a kilo."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "And the apples?"
+            },
+            {
+              "speaker": "Rosa",
+              "voice": "female",
+              "text": "The apples are five thousand."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-01-1",
+              "q": "How much is a kilo of bananas?",
+              "options": [
+                "5,000 pesos",
+                "2,000 pesos",
+                "12,000 pesos"
+              ],
+              "answer": 1,
+              "explain_es": "La mujer dice \"The bananas are two thousand pesos a kilo\". Los 5.000 pesos son el precio de las manzanas.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-02",
+          "context": "You will hear two students talking about a class.",
+          "lines": [
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "What time is our English class today?"
+            },
+            {
+              "speaker": "Mateo",
+              "voice": "male",
+              "text": "It's at ten o'clock, in room twelve."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "Ten? Not nine?"
+            },
+            {
+              "speaker": "Mateo",
+              "voice": "male",
+              "text": "No. On Wednesdays it's at ten."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-02-1",
+              "q": "What time is the English class today?",
+              "options": [
+                "At nine o'clock",
+                "At twelve o'clock",
+                "At ten o'clock"
+              ],
+              "answer": 2,
+              "explain_es": "Mateo dice \"It's at ten o'clock\" y lo confirma: \"On Wednesdays it's at ten\". Doce es el número del salón, no la hora.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-03",
+          "context": "You will hear a boy calling home.",
+          "lines": [
+            {
+              "speaker": "Nico",
+              "voice": "male",
+              "text": "Hi, Grandma. Is Mum at home?"
+            },
+            {
+              "speaker": "Carmen",
+              "voice": "female",
+              "text": "Hi, Nico. Yes, she's here. She's in the kitchen. She's cooking dinner."
+            },
+            {
+              "speaker": "Nico",
+              "voice": "male",
+              "text": "Oh, okay. Thanks, Grandma."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-03-1",
+              "q": "Where is Nico's mum?",
+              "options": [
+                "In the kitchen",
+                "In the garden",
+                "In her bedroom"
+              ],
+              "answer": 0,
+              "explain_es": "La abuela dice \"She's in the kitchen. She's cooking dinner\": la mamá está en la cocina.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-04",
+          "context": "You will hear a girl and her father before school.",
+          "lines": [
+            {
+              "speaker": "Pedro",
+              "voice": "male",
+              "text": "Valeria, is your maths book in your bag?"
+            },
+            {
+              "speaker": "Valeria",
+              "voice": "female",
+              "text": "Yes, it is. And my pencils and my water bottle."
+            },
+            {
+              "speaker": "Pedro",
+              "voice": "male",
+              "text": "And your lunch?"
+            },
+            {
+              "speaker": "Valeria",
+              "voice": "female",
+              "text": "Oh no! It's on the table."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-04-1",
+              "q": "What does Valeria forget?",
+              "options": [
+                "Her maths book",
+                "Her water bottle",
+                "Her lunch"
+              ],
+              "answer": 2,
+              "explain_es": "Cuando el papá pregunta por el almuerzo, ella dice \"Oh no! It's on the table\": el almuerzo no está en la maleta. El libro y la botella sí están.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-05",
+          "context": "You will hear two friends talking about a photo.",
+          "lines": [
+            {
+              "speaker": "Camila",
+              "voice": "female",
+              "text": "Who's this in the photo?"
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "That's my brother, Luis. He's nineteen."
+            },
+            {
+              "speaker": "Camila",
+              "voice": "female",
+              "text": "Is he a student?"
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "No, he isn't. He's a cook in a restaurant."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-05-1",
+              "q": "What is Luis's job?",
+              "options": [
+                "He's a student.",
+                "He's a cook.",
+                "He's a waiter."
+              ],
+              "answer": 1,
+              "explain_es": "Daniel dice \"He's a cook in a restaurant\". Cuando Camila pregunta si es estudiante, él responde \"No, he isn't\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-06",
+          "context": "You will hear an announcement in a supermarket.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Good evening, shoppers. It's seven forty-five. The supermarket closes at eight o'clock tonight."
+            },
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Tomorrow, Saturday, we close at nine. Thank you for shopping with us."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-06-1",
+              "q": "What time does the supermarket close tonight?",
+              "options": [
+                "At nine o'clock",
+                "At seven forty-five",
+                "At eight o'clock"
+              ],
+              "answer": 2,
+              "explain_es": "El anuncio dice \"The supermarket closes at eight o'clock tonight\". Las 7:45 es la hora actual y las nueve es el cierre de mañana sábado.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-07",
+          "context": "You will hear a waiter and a customer in a restaurant.",
+          "lines": [
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Hello. What would you like?"
+            },
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "Chicken and rice, please."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "And to drink? We have orange juice and lemonade."
+            },
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "A lemonade, please. No ice, thanks."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-07-1",
+              "q": "What does the woman want to drink?",
+              "options": [
+                "A lemonade",
+                "An orange juice",
+                "A glass of water"
+              ],
+              "answer": 0,
+              "explain_es": "Ana pide \"A lemonade, please\". El jugo de naranja solo lo menciona el mesero como opción.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-08",
+          "context": "You will hear a mother and her son in the morning.",
+          "lines": [
+            {
+              "speaker": "Patricia",
+              "voice": "female",
+              "text": "It's cold today, Samuel. Take your jacket."
+            },
+            {
+              "speaker": "Samuel",
+              "voice": "male",
+              "text": "And my cap?"
+            },
+            {
+              "speaker": "Patricia",
+              "voice": "female",
+              "text": "No, it isn't sunny. Just your jacket."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-08-1",
+              "q": "What does Samuel need today?",
+              "options": [
+                "His cap",
+                "His umbrella",
+                "His jacket"
+              ],
+              "answer": 2,
+              "explain_es": "La mamá dice \"Take your jacket\" y luego \"Just your jacket\", porque no hace sol y no necesita la gorra.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-09",
+          "context": "You will hear two friends talking about a birthday.",
+          "lines": [
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "When's your birthday, Isabel?"
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "It's on the fourteenth of March."
+            },
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "The fourth?"
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "No, the fourteenth. One, four."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-09-1",
+              "q": "When is Isabel's birthday?",
+              "options": [
+                "On 4th March",
+                "On 14th March",
+                "On 14th May"
+              ],
+              "answer": 1,
+              "explain_es": "Isabel dice \"the fourteenth of March\" y corrige a Julián: no es el cuatro, es el catorce (\"One, four\").",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l1-10",
+          "context": "You will hear a teacher talking to his students about a school trip.",
+          "lines": [
+            {
+              "speaker": "Mr. Ortiz",
+              "voice": "male",
+              "text": "Hello, everyone. Tomorrow we visit the science museum. Please come to school at seven thirty."
+            },
+            {
+              "speaker": "Mr. Ortiz",
+              "voice": "male",
+              "text": "The bus leaves at eight. Bring a sandwich and some water."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l1-10-1",
+              "q": "What time do the students come to school tomorrow?",
+              "options": [
+                "At seven thirty",
+                "At eight o'clock",
+                "At eight thirty"
+              ],
+              "answer": 0,
+              "explain_es": "El profesor dice \"Please come to school at seven thirty\". A las ocho sale el bus, no es la hora de llegada.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "Listen and choose the correct answer for each question. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-a1-l2-a",
+          "context": "You will hear a girl called Valentina talking about her day on a school radio programme.",
+          "lines": [
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "Hi, everyone! My name's Valentina and I'm thirteen. I live in Ibagué with my parents and my little brother. We have a dog, too. His name is Rocky."
+            },
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "I get up at six o'clock every day. For breakfast, I have an arepa with cheese and a hot chocolate."
+            },
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "School starts at seven. My favourite subject is science, but I don't like maths very much."
+            },
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "I have lunch at home at one o'clock. In the afternoon, I do my homework, and then I play volleyball with my friends."
+            },
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "In the evening, we have dinner at seven thirty. After dinner, I watch TV or read a book. I go to bed at nine thirty. That's my day!"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l2-a-1",
+              "q": "How old is Valentina?",
+              "options": [
+                "Three",
+                "Thirty",
+                "Thirteen"
+              ],
+              "answer": 2,
+              "explain_es": "Valentina dice \"I'm thirteen\" (13). Cuidado con \"thirty\" (30), que suena parecido.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-a-2",
+              "q": "What does she have for breakfast?",
+              "options": [
+                "An arepa with cheese",
+                "Eggs and bread",
+                "Rice and chicken"
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"For breakfast, I have an arepa with cheese and a hot chocolate\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-a-3",
+              "q": "What is her favourite subject?",
+              "options": [
+                "Maths",
+                "Science",
+                "English"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"My favourite subject is science\". De matemáticas dice \"I don't like maths very much\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-a-4",
+              "q": "What does she do after her homework?",
+              "options": [
+                "She has dinner.",
+                "She plays volleyball.",
+                "She goes to bed."
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"I do my homework, and then I play volleyball with my friends\". La cena y la hora de dormir vienen más tarde.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-a-5",
+              "q": "What time does she go to bed?",
+              "options": [
+                "At seven thirty",
+                "At nine o'clock",
+                "At nine thirty"
+              ],
+              "answer": 2,
+              "explain_es": "Al final dice \"I go to bed at nine thirty\". Las 7:30 es la hora de la cena.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l2-b",
+          "context": "You will hear a radio interview with Héctor, a baker.",
+          "lines": [
+            {
+              "speaker": "Sarah",
+              "voice": "female",
+              "text": "Good morning, Héctor. Tell us about your job."
+            },
+            {
+              "speaker": "Héctor",
+              "voice": "male",
+              "text": "Good morning. Well, I'm a baker. I have a small bakery near the park."
+            },
+            {
+              "speaker": "Sarah",
+              "voice": "female",
+              "text": "What time do you start work?"
+            },
+            {
+              "speaker": "Héctor",
+              "voice": "male",
+              "text": "Very early! I start at four o'clock in the morning. The bakery opens at six."
+            },
+            {
+              "speaker": "Sarah",
+              "voice": "female",
+              "text": "What do you make?"
+            },
+            {
+              "speaker": "Héctor",
+              "voice": "male",
+              "text": "I make bread, cakes and pandebono. Pandebono is a cheese bread. People love it. They buy it for breakfast with a cup of coffee."
+            },
+            {
+              "speaker": "Sarah",
+              "voice": "female",
+              "text": "Do you work alone?"
+            },
+            {
+              "speaker": "Héctor",
+              "voice": "male",
+              "text": "No, I work with my daughter, Paula. She's twenty-five. She makes the cakes, and they're beautiful."
+            },
+            {
+              "speaker": "Sarah",
+              "voice": "female",
+              "text": "And do you work on Sundays?"
+            },
+            {
+              "speaker": "Héctor",
+              "voice": "male",
+              "text": "No, the bakery is closed on Sundays. On Sundays, I go to the park with my family."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l2-b-1",
+              "q": "Where is Héctor's bakery?",
+              "options": [
+                "Near the park",
+                "Near the school",
+                "Next to the hospital"
+              ],
+              "answer": 0,
+              "explain_es": "Héctor dice \"I have a small bakery near the park\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-b-2",
+              "q": "What time does Héctor start work?",
+              "options": [
+                "At six o'clock",
+                "At four o'clock",
+                "At five o'clock"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"I start at four o'clock in the morning\". A las seis abre la panadería.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-b-3",
+              "q": "What is pandebono?",
+              "options": [
+                "A cake",
+                "A drink",
+                "A cheese bread"
+              ],
+              "answer": 2,
+              "explain_es": "Héctor lo explica: \"Pandebono is a cheese bread\".",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-a1-l2-b-4",
+              "q": "Who makes the cakes?",
+              "options": [
+                "Héctor",
+                "His wife",
+                "His daughter"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"I work with my daughter, Paula. She makes the cakes\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-b-5",
+              "q": "What does Héctor do on Sundays?",
+              "options": [
+                "He goes to the park with his family.",
+                "He works at the bakery.",
+                "He makes cakes at home."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"the bakery is closed on Sundays. On Sundays, I go to the park with my family\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-l2-c",
+          "context": "You will hear Martín, his sister Lucía and their mother planning a picnic.",
+          "lines": [
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Okay, kids. The picnic is on Saturday. What food do we need?"
+            },
+            {
+              "speaker": "Martín",
+              "voice": "male",
+              "text": "Sandwiches! We need bread and cheese."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "And fruit. I like mangoes and strawberries."
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Mangoes are expensive this week. Let's buy bananas and strawberries."
+            },
+            {
+              "speaker": "Martín",
+              "voice": "male",
+              "text": "Can we take some juice, too?"
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Yes. There's orange juice in the fridge. And we have water, too."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Can Bruno come? He loves picnics."
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Of course. The dog can come, but he can't swim in the lake!"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Where is the picnic, Mum?"
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "At the lake, near Grandma's house. Grandma and Grandpa can come, too."
+            },
+            {
+              "speaker": "Martín",
+              "voice": "male",
+              "text": "Great! What time do we leave?"
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "At ten o'clock. We go by car, and we're back at five. Don't be late!"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a1-l2-c-1",
+              "q": "When is the picnic?",
+              "options": [
+                "On Friday",
+                "On Saturday",
+                "On Sunday"
+              ],
+              "answer": 1,
+              "explain_es": "La mamá dice al inicio \"The picnic is on Saturday\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-c-2",
+              "q": "What do they need for the sandwiches?",
+              "options": [
+                "Bread and cheese",
+                "Bread and eggs",
+                "Cheese and ham"
+              ],
+              "answer": 0,
+              "explain_es": "Martín dice \"Sandwiches! We need bread and cheese\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-c-3",
+              "q": "What fruit do they buy?",
+              "options": [
+                "Mangoes and bananas",
+                "Mangoes and strawberries",
+                "Bananas and strawberries"
+              ],
+              "answer": 2,
+              "explain_es": "Lucía quiere mangos, pero la mamá dice que están caros: \"Let's buy bananas and strawberries\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-c-4",
+              "q": "Where is the picnic?",
+              "options": [
+                "At the park",
+                "At Grandma's house",
+                "At the lake"
+              ],
+              "answer": 2,
+              "explain_es": "La mamá dice \"At the lake, near Grandma's house\": el picnic es en el lago, cerca de la casa de la abuela, no en ella.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-l2-c-5",
+              "q": "What time do they leave?",
+              "options": [
+                "At nine o'clock",
+                "At ten o'clock",
+                "At eleven o'clock"
+              ],
+              "answer": 1,
+              "explain_es": "La mamá responde \"At ten o'clock. Don't be late!\".",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the texts and choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-a1-r1-1",
+          "title": "Library notice",
+          "genre": "notice",
+          "text": "CITY SCHOOL LIBRARY\nOpen Monday to Friday, 7:00 a.m. to 4:00 p.m.\nClosed on Saturdays and Sundays.\nStudents can take three books home for one week.\nPlease be quiet!",
+          "questions": [
+            {
+              "id": "gep-a1-r1-1-1",
+              "q": "How many books can students take home?",
+              "options": [
+                "Three",
+                "One",
+                "Four"
+              ],
+              "answer": 0,
+              "explain_es": "El aviso dice \"Students can take three books home for one week\". \"One\" es la semana, no el número de libros.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-2",
+          "title": "A text message",
+          "genre": "text message",
+          "text": "Hi Sara, I'm at the bus stop and the bus is late. Sorry! See you at the café at 5:30, not 5:00. Can you order a coffee for me? Diego",
+          "questions": [
+            {
+              "id": "gep-a1-r1-2-1",
+              "q": "What does Diego say?",
+              "options": [
+                "He can't go to the café.",
+                "He is late because of the bus.",
+                "He is at the café now."
+              ],
+              "answer": 1,
+              "explain_es": "Diego escribe \"the bus is late\" y cambia la hora a las 5:30: llega tarde por el bus. Sí va al café, pero todavía está en el paradero.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-3",
+          "title": "Yogurt label",
+          "genre": "label",
+          "text": "MANGO YOGURT\nMade with fresh mangoes from Colombia.\nKeep in the fridge.\nEat before 20 June.\nContains milk.\nGood for breakfast or a snack.\n4 cups x 125 g",
+          "questions": [
+            {
+              "id": "gep-a1-r1-3-1",
+              "q": "What does the label say?",
+              "options": [
+                "There is no milk in it.",
+                "You must keep it cold.",
+                "You can eat it in July."
+              ],
+              "answer": 1,
+              "explain_es": "\"Keep in the fridge\" significa que hay que mantenerlo frío. Contiene leche (\"Contains milk\") y hay que comerlo antes del 20 de junio.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-4",
+          "title": "Room for rent",
+          "genre": "advertisement",
+          "text": "ROOM FOR RENT\nNice room in a quiet house near the university. Big window and a desk. You share the kitchen and bathroom with one student. 800,000 pesos a month.\nCall Gloria after 6 p.m.",
+          "questions": [
+            {
+              "id": "gep-a1-r1-4-1",
+              "q": "What is true about the room?",
+              "options": [
+                "It is near the university.",
+                "It has its own kitchen.",
+                "It costs 600,000 pesos a month."
+              ],
+              "answer": 0,
+              "explain_es": "El anuncio dice \"near the university\". La cocina es compartida y el precio es 800.000 pesos.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-5",
+          "title": "A post about a puppy",
+          "genre": "social media post",
+          "text": "Lucas Ferreira\nThis is my new puppy, Toby. He's three months old. He's small and brown, and he loves my shoes! He sleeps all day and plays all night. Help!",
+          "questions": [
+            {
+              "id": "gep-a1-r1-5-1",
+              "q": "What is the problem with Toby?",
+              "options": [
+                "He's very big.",
+                "He doesn't sleep in the day.",
+                "He plays at night."
+              ],
+              "answer": 2,
+              "explain_es": "Lucas dice \"He sleeps all day and plays all night. Help!\": el problema es que juega de noche. Es pequeño y sí duerme de día.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-6",
+          "title": "Swimming pool sign",
+          "genre": "sign",
+          "text": "SWIMMING POOL\nChildren under 10 must swim with an adult.\nPlease take a shower before you swim.\nNo food in the pool area.\nOpen every day, 9:00 to 18:00.",
+          "questions": [
+            {
+              "id": "gep-a1-r1-6-1",
+              "q": "Who must swim with an adult?",
+              "options": [
+                "All swimmers",
+                "Young children",
+                "People with food"
+              ],
+              "answer": 1,
+              "explain_es": "El letrero dice \"Children under 10 must swim with an adult\": solo los niños menores de 10 años.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r1-7",
+          "title": "A note for Mum",
+          "genre": "note",
+          "text": "Mum,\nI'm at Carla's house. We're doing our English homework. Her dad can drive me home at 8. Is that OK? Please call me.\nNatalia",
+          "questions": [
+            {
+              "id": "gep-a1-r1-7-1",
+              "q": "Why is Natalia at Carla's house?",
+              "options": [
+                "To watch a film",
+                "To have dinner",
+                "To do homework"
+              ],
+              "answer": 2,
+              "explain_es": "Natalia escribe \"We're doing our English homework\": está allí para hacer la tarea.",
+              "focus": "purpose"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the texts and choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-a1-r2-a",
+          "title": "My new school",
+          "genre": "email",
+          "text": "Hi Grandpa,\n\nHow are you? I'm happy at my new school in Bogotá. It's big, with a library, a swimming pool and a garden. My classroom is on the second floor.\n\nI have a new friend. Her name is Mariana. She's from Pasto and she's very funny. We sit together in class.\n\nMy teacher is Mr. Ramírez. He teaches English and music. He's young and very nice. He plays the guitar in class.\n\nSchool starts at 6:30 in the morning. It's very early! It finishes at 2:00. After school, I take the bus home with Mariana. She lives in my street.\n\nOn Fridays, we have art. It's my favourite day!\n\nLove,\nSebastián",
+          "questions": [
+            {
+              "id": "gep-a1-r2-a-1",
+              "q": "Where is Sebastián's classroom?",
+              "options": [
+                "On the first floor",
+                "On the second floor",
+                "Next to the garden"
+              ],
+              "answer": 1,
+              "explain_es": "Sebastián escribe \"My classroom is on the second floor\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-a-2",
+              "q": "Where is Mariana from?",
+              "options": [
+                "Pasto",
+                "Bogotá",
+                "Cali"
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"She's from Pasto\". Bogotá es la ciudad donde está el colegio.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-a-3",
+              "q": "What does Mr. Ramírez teach?",
+              "options": [
+                "English and art",
+                "Music and maths",
+                "English and music"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"He teaches English and music\". Arte es la clase de los viernes, pero no dice quién la enseña.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-a-4",
+              "q": "How does Sebastián go home?",
+              "options": [
+                "By bus",
+                "On foot",
+                "By car"
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"After school, I take the bus home with Mariana\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-a-5",
+              "q": "Why does Sebastián like Fridays?",
+              "options": [
+                "He goes to the pool.",
+                "He has art.",
+                "School finishes early."
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"On Fridays, we have art. It's my favourite day!\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-r2-b",
+          "title": "Green Hill Farmers' Market",
+          "genre": "web page",
+          "text": "GREEN HILL FARMERS' MARKET\n\nEvery Saturday, from 7 a.m. to 1 p.m., in the square next to the church.\n\nAt our market, you can buy fresh fruit and vegetables from local farms. There are also eggs, fish, honey and bread. Everything is fresh and the prices are good. Do you like coffee? Visit our coffee stand and try coffee from Tolima. Your first cup is free!\n\nPlease bring your own bag. We don't use plastic bags.\n\nFor children: face painting and games from 10 to 12. Dogs are welcome, too!\n\nCar park: behind the school on Main Street. It's free on Saturdays.",
+          "questions": [
+            {
+              "id": "gep-a1-r2-b-1",
+              "q": "When is the market open?",
+              "options": [
+                "Every day",
+                "On Saturday mornings",
+                "On Sunday afternoons"
+              ],
+              "answer": 1,
+              "explain_es": "La página dice \"Every Saturday, from 7 a.m. to 1 p.m.\": los sábados por la mañana.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-b-2",
+              "q": "Where is the market?",
+              "options": [
+                "Behind the school",
+                "On Main Street",
+                "Next to the church"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"in the square next to the church\". Detrás del colegio, en Main Street, está el parqueadero.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-b-3",
+              "q": "What is free at the coffee stand?",
+              "options": [
+                "The first cup of coffee",
+                "A bag of coffee",
+                "Coffee for children"
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"Your first cup is free!\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-b-4",
+              "q": "What must people bring?",
+              "options": [
+                "A plastic bag",
+                "Their own bag",
+                "Some coffee"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"Please bring your own bag. We don't use plastic bags\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r2-b-5",
+              "q": "What can children do from 10 to 12?",
+              "options": [
+                "Visit a farm",
+                "Make bread",
+                "Have face painting and play games"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"For children: face painting and games from 10 to 12\".",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the text and choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-a1-r3-a",
+          "title": "My grandparents' farm",
+          "genre": "blog post",
+          "text": "My name is Daniela and I'm fifteen. I live in a flat in Bogotá with my mum and dad. Every December, we visit my grandparents. They have a small coffee farm near Líbano, in Tolima.\n\nThe farm is very beautiful. The house is old and white, with a big green door, and there are mountains all around it. My grandparents have two horses, a lot of chickens and an old dog called Pirata. He's very friendly and he follows me everywhere.\n\nLife on the farm is different. My grandparents get up at five o'clock. In the morning, my grandpa works with the coffee plants and my grandma cooks for everyone. I help her in the kitchen. We make sancocho, a soup with chicken and vegetables. It's delicious!\n\nThere is no internet at the farm, so I don't use my phone. In the afternoon, I ride the horses with my cousin Andrés, or we read books under a big tree. At night, it's very quiet. There is no noise, and you can see a lot of stars.\n\nI love the farm. In Bogotá, I'm always busy, but on the farm, I'm relaxed and happy.",
+          "questions": [
+            {
+              "id": "gep-a1-r3-a-1",
+              "q": "Where does Daniela live?",
+              "options": [
+                "On a farm in Tolima",
+                "In a flat in Bogotá",
+                "In a house in Líbano"
+              ],
+              "answer": 1,
+              "explain_es": "En el primer párrafo dice \"I live in a flat in Bogotá\". La finca cerca de Líbano es de sus abuelos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r3-a-2",
+              "q": "In paragraph 2, who is 'He' in 'He's very friendly'?",
+              "options": [
+                "Daniela's grandpa",
+                "The dog, Pirata",
+                "One of the horses"
+              ],
+              "answer": 1,
+              "explain_es": "\"He\" se refiere al último nombre mencionado: \"an old dog called Pirata\". Por eso lo sigue a todas partes.",
+              "focus": "reference"
+            },
+            {
+              "id": "gep-a1-r3-a-3",
+              "q": "What does Daniela do in the morning?",
+              "options": [
+                "She helps her grandma in the kitchen.",
+                "She works with the coffee plants.",
+                "She rides the horses."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"my grandma cooks for everyone. I help her in the kitchen\". El abuelo trabaja con el café y los caballos son por la tarde.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r3-a-4",
+              "q": "What is sancocho?",
+              "options": [
+                "A dessert",
+                "A kind of coffee",
+                "A soup"
+              ],
+              "answer": 2,
+              "explain_es": "El texto lo explica: \"sancocho, a soup with chicken and vegetables\".",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-a1-r3-a-5",
+              "q": "Why doesn't Daniela use her phone on the farm?",
+              "options": [
+                "There is no internet there.",
+                "Her grandparents don't like phones.",
+                "Her phone is in Bogotá."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"There is no internet at the farm, so I don't use my phone\". \"So\" muestra la consecuencia.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a1-r3-a-6",
+              "q": "In paragraph 4, what does 'quiet' mean?",
+              "options": [
+                "very dark",
+                "with very little noise",
+                "very cold"
+              ],
+              "answer": 1,
+              "explain_es": "Justo después dice \"There is no noise\": \"quiet\" significa silencioso, sin ruido.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-a1-r3-a-7",
+              "q": "What can we say about Daniela's life in Bogotá?",
+              "options": [
+                "She lives with her cousin.",
+                "She rides horses there.",
+                "She has a lot of things to do."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"In Bogotá, I'm always busy\": siempre está ocupada, tiene muchas cosas que hacer. Monta a caballo en la finca, no en Bogotá.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-a1-r3-a-8",
+              "q": "What is the best title for the text?",
+              "options": [
+                "My busy life in Bogotá",
+                "Happy days on my grandparents' farm",
+                "How to make sancocho"
+              ],
+              "answer": 1,
+              "explain_es": "Todo el texto habla de las visitas a la finca de los abuelos y termina con \"I love the farm... I'm relaxed and happy\". Las otras opciones son detalles.",
+              "focus": "gist"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "instructions": "Choose the correct word or words to complete each sentence.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-a1-lu1-01",
+          "q": "My sister ___ twelve years old.",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "answer": 1,
+          "explain_es": "Con \"my sister\" (she) el verbo to be es \"is\". \"Are\" es para you/we/they y \"am\" solo para I.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-02",
+          "q": "I eat ___ apple every day.",
+          "options": [
+            "an",
+            "a",
+            "some"
+          ],
+          "answer": 0,
+          "explain_es": "\"Apple\" empieza con sonido de vocal, por eso lleva \"an\". \"Some\" no se usa con un sustantivo contable en singular.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-03",
+          "q": "There are thirty ___ in my class.",
+          "options": [
+            "child",
+            "childs",
+            "children"
+          ],
+          "answer": 2,
+          "explain_es": "El plural de \"child\" es irregular: \"children\". \"Childs\" no existe.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-04",
+          "q": "There ___ two bedrooms in our flat.",
+          "options": [
+            "are",
+            "is",
+            "be"
+          ],
+          "answer": 0,
+          "explain_es": "Con un sustantivo plural (\"two bedrooms\") se usa \"There are\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-05",
+          "q": "Lucía ___ a black cat.",
+          "options": [
+            "have",
+            "has",
+            "haves"
+          ],
+          "answer": 1,
+          "explain_es": "En tercera persona singular (Lucía = she) \"have\" cambia a \"has\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-06",
+          "q": "My father ___ at a bank.",
+          "options": [
+            "works",
+            "work",
+            "working"
+          ],
+          "answer": 0,
+          "explain_es": "Presente simple en tercera persona (my father = he): el verbo lleva -s, \"works\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-07",
+          "q": "We ___ eat meat on Fridays.",
+          "options": [
+            "doesn't",
+            "not",
+            "don't"
+          ],
+          "answer": 2,
+          "explain_es": "La negación del presente simple con \"we\" es \"don't\". \"Doesn't\" es para he/she/it.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-08",
+          "q": "___ your brother play football?",
+          "options": [
+            "Do",
+            "Does",
+            "Is"
+          ],
+          "answer": 1,
+          "explain_es": "Para preguntar en presente simple con he/she (\"your brother\") se usa \"Does\" + verbo base (\"play\").",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-09",
+          "q": "The film starts ___ seven o'clock.",
+          "options": [
+            "at",
+            "on",
+            "in"
+          ],
+          "answer": 0,
+          "explain_es": "Con horas exactas se usa \"at\": \"at seven o'clock\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-10",
+          "q": "I have piano lessons ___ Tuesdays.",
+          "options": [
+            "in",
+            "at",
+            "on"
+          ],
+          "answer": 2,
+          "explain_es": "Con los días de la semana se usa \"on\": \"on Tuesdays\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-11",
+          "q": "My birthday is ___ May.",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": 0,
+          "explain_es": "Con los meses se usa \"in\": \"in May\". \"On\" sería para una fecha completa (on 5th May).",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-12",
+          "q": "The bank is ___ to the supermarket.",
+          "options": [
+            "behind",
+            "under",
+            "next"
+          ],
+          "answer": 2,
+          "explain_es": "La expresión es \"next to\" (al lado de). \"Behind\" y \"under\" no van seguidos de \"to\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-13",
+          "q": "Mr. and Mrs. Díaz live here. This is ___ house.",
+          "options": [
+            "their",
+            "they",
+            "them"
+          ],
+          "answer": 0,
+          "explain_es": "Antes de un sustantivo (\"house\") va el adjetivo posesivo \"their\". \"They\" es sujeto y \"them\" es objeto.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-14",
+          "q": "This is my ___ car.",
+          "options": [
+            "father",
+            "father's",
+            "fathers"
+          ],
+          "answer": 1,
+          "explain_es": "Para indicar posesión se usa 's: \"my father's car\" (el carro de mi papá).",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-15",
+          "q": "___ shoes are very nice.",
+          "options": [
+            "This",
+            "These",
+            "It"
+          ],
+          "answer": 1,
+          "explain_es": "\"Shoes\" es plural, por eso se usa \"These\". \"This\" es para singular.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-16",
+          "q": "Tomás ___ swim very well.",
+          "options": [
+            "can",
+            "cans",
+            "can to"
+          ],
+          "answer": 0,
+          "explain_es": "\"Can\" no cambia con he/she y va seguido del verbo sin \"to\": \"Tomás can swim\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-17",
+          "q": "She ___ late for school.",
+          "options": [
+            "never is",
+            "is never",
+            "are never"
+          ],
+          "answer": 1,
+          "explain_es": "Con el verbo to be, el adverbio de frecuencia va después: \"She is never late\". \"Are\" no concuerda con \"she\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-18",
+          "q": "I love my grandma. I visit ___ every Sunday.",
+          "options": [
+            "she",
+            "hers",
+            "her"
+          ],
+          "answer": 2,
+          "explain_es": "Después del verbo (\"visit\") va el pronombre objeto \"her\". \"She\" es pronombre sujeto.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-19",
+          "q": "'___ do you live?' 'In Medellín.'",
+          "options": [
+            "Who",
+            "What",
+            "Where"
+          ],
+          "answer": 2,
+          "explain_es": "La respuesta es un lugar (\"In Medellín\"), así que la pregunta empieza con \"Where\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-a1-lu1-20",
+          "q": "Look! The children ___ in the park.",
+          "options": [
+            "are playing",
+            "play",
+            "plays"
+          ],
+          "answer": 0,
+          "explain_es": "\"Look!\" indica que la acción pasa ahora mismo: presente continuo, \"are playing\".",
+          "focus": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "instructions": "Choose the correct word or answer to complete each sentence or conversation.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-a1-lu2-01",
+          "q": "I ___ a shower every morning.",
+          "options": [
+            "do",
+            "make",
+            "take"
+          ],
+          "answer": 2,
+          "explain_es": "La colocación correcta es \"take a shower\" (ducharse). No se dice \"do\" ni \"make a shower\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-a1-lu2-02",
+          "q": "After school, I ___ my homework.",
+          "options": [
+            "make",
+            "do",
+            "play"
+          ],
+          "answer": 1,
+          "explain_es": "En inglés se dice \"do my homework\", no \"make\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-a1-lu2-03",
+          "q": "My mother's brother is my ___.",
+          "options": [
+            "uncle",
+            "cousin",
+            "grandfather"
+          ],
+          "answer": 0,
+          "explain_es": "El hermano de la mamá es el tío: \"uncle\". \"Cousin\" es primo.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a1-lu2-04",
+          "q": "A: How are you?  B: ___",
+          "options": [
+            "I'm Carla.",
+            "I'm fine, thanks.",
+            "I'm twenty."
+          ],
+          "answer": 1,
+          "explain_es": "\"How are you?\" pregunta cómo estás; la respuesta es \"I'm fine, thanks\". Las otras responden al nombre o a la edad.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a1-lu2-05",
+          "q": "A: Nice to meet you.  B: ___",
+          "options": [
+            "Nice to meet you, too.",
+            "Yes, please.",
+            "Good night."
+          ],
+          "answer": 0,
+          "explain_es": "Al conocer a alguien se responde \"Nice to meet you, too\".",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a1-lu2-06",
+          "q": "A doctor works in a ___.",
+          "options": [
+            "library",
+            "bakery",
+            "hospital"
+          ],
+          "answer": 2,
+          "explain_es": "Un médico trabaja en un hospital.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a1-lu2-07",
+          "q": "It's very hot today. I want a ___ drink.",
+          "options": [
+            "cold",
+            "tired",
+            "hungry"
+          ],
+          "answer": 0,
+          "explain_es": "Si hace calor, uno quiere una bebida fría: \"a cold drink\". \"Tired\" y \"hungry\" describen personas.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a1-lu2-08",
+          "q": "The day after Monday is ___.",
+          "options": [
+            "Sunday",
+            "Tuesday",
+            "Thursday"
+          ],
+          "answer": 1,
+          "explain_es": "El día después del lunes es el martes: \"Tuesday\". Ojo con \"Thursday\" (jueves).",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a1-lu2-09",
+          "q": "My brother teaches English. He's a ___.",
+          "options": [
+            "teach",
+            "teaching",
+            "teacher"
+          ],
+          "answer": 2,
+          "explain_es": "La persona que enseña es \"teacher\" (teach + -er). Después de \"a\" va un sustantivo.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-a1-lu2-10",
+          "q": "I like tea, ___ I don't like coffee.",
+          "options": [
+            "but",
+            "and",
+            "or"
+          ],
+          "answer": 0,
+          "explain_es": "\"But\" une dos ideas opuestas: me gusta el té, pero no el café.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-a1-lu2-11",
+          "q": "A: Can I help you?  B: ___ I'd like a sandwich.",
+          "options": [
+            "Goodbye.",
+            "You're welcome.",
+            "Yes, please."
+          ],
+          "answer": 2,
+          "explain_es": "B acepta la ayuda y pide algo, por eso responde \"Yes, please\".",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a1-lu2-12",
+          "q": "A: Thank you very much!  B: ___",
+          "options": [
+            "You're welcome.",
+            "Excuse me.",
+            "Me too."
+          ],
+          "answer": 0,
+          "explain_es": "La respuesta normal a \"Thank you\" es \"You're welcome\" (de nada).",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a1-lu2-13",
+          "q": "Please turn ___ your phone in class.",
+          "options": [
+            "off",
+            "in",
+            "at"
+          ],
+          "answer": 0,
+          "explain_es": "\"Turn off\" significa apagar. Es lo que se pide en clase con el celular.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-a1-lu2-14",
+          "q": "I can't buy this jacket. It's too ___.",
+          "options": [
+            "cheap",
+            "expensive",
+            "nice"
+          ],
+          "answer": 1,
+          "explain_es": "No la puede comprar porque es demasiado cara: \"too expensive\". \"Cheap\" es barato.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a1-lu2-15",
+          "q": "I get ___ at six o'clock every morning.",
+          "options": [
+            "on",
+            "in",
+            "up"
+          ],
+          "answer": 2,
+          "explain_es": "\"Get up\" significa levantarse. Es una rutina de la mañana.",
+          "focus": "phrasal verb"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "instructions": "Read the texts and choose the correct word for each gap.",
+      "kind": "cloze",
+      "texts": [
+        {
+          "id": "gep-a1-lu3-c1",
+          "title": "A message to a new friend",
+          "text": "Hi Emma,\n\nMy name {1} Tomás and I'm from Cali, in Colombia. I'm fourteen years old. I live with my parents and my sister. {2} name is Juliana and she's ten. She's very funny.\n\nI love sports. I play football {3} Saturdays with my friends. I also like music, but I can't {4} the guitar. I listen to music every day on my phone, and I sing in the school choir.\n\nWhat about you? What do you do {5} your free time? Do you have brothers or sisters?\n\nWrite soon!\nTomás",
+          "gaps": [
+            {
+              "id": "gep-a1-lu3-c1-g1",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 1,
+              "explain_es": "\"My name\" equivale a \"it\", así que va \"is\": \"My name is Tomás\"."
+            },
+            {
+              "id": "gep-a1-lu3-c1-g2",
+              "options": [
+                "Her",
+                "His",
+                "She"
+              ],
+              "answer": 0,
+              "explain_es": "Se habla de \"my sister\", así que el posesivo es \"Her name\". \"His\" es para un hombre."
+            },
+            {
+              "id": "gep-a1-lu3-c1-g3",
+              "options": [
+                "in",
+                "at",
+                "on"
+              ],
+              "answer": 2,
+              "explain_es": "Con días de la semana se usa \"on\": \"on Saturdays\"."
+            },
+            {
+              "id": "gep-a1-lu3-c1-g4",
+              "options": [
+                "play",
+                "do",
+                "go"
+              ],
+              "answer": 0,
+              "explain_es": "Con instrumentos se usa \"play\": \"play the guitar\". Después de \"can't\" va el verbo base."
+            },
+            {
+              "id": "gep-a1-lu3-c1-g5",
+              "options": [
+                "at",
+                "in",
+                "to"
+              ],
+              "answer": 1,
+              "explain_es": "La expresión es \"in your free time\" (en tu tiempo libre)."
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-lu3-c2",
+          "title": "Our new flat",
+          "text": "We live in a new flat in the city centre. It's {1} the third floor of a tall building. The flat has two bedrooms, a small kitchen and a big living room. There {2} a lot of plants in the living room.\n\nMy bedroom is small, {3} I like it. My bed is next to the window, and I can see the mountains. My parents' bedroom is big, and it {4} a bathroom. We {5} have a garden, but there's a park near our building. I go there with my dog every afternoon.",
+          "gaps": [
+            {
+              "id": "gep-a1-lu3-c2-g1",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ],
+              "answer": 1,
+              "explain_es": "Con los pisos de un edificio se usa \"on\": \"on the third floor\"."
+            },
+            {
+              "id": "gep-a1-lu3-c2-g2",
+              "options": [
+                "is",
+                "are",
+                "has"
+              ],
+              "answer": 1,
+              "explain_es": "\"A lot of plants\" es plural, por eso se usa \"There are\"."
+            },
+            {
+              "id": "gep-a1-lu3-c2-g3",
+              "options": [
+                "but",
+                "because",
+                "so"
+              ],
+              "answer": 0,
+              "explain_es": "Hay contraste: el cuarto es pequeño, pero le gusta. Por eso va \"but\"."
+            },
+            {
+              "id": "gep-a1-lu3-c2-g4",
+              "options": [
+                "is",
+                "have",
+                "has"
+              ],
+              "answer": 2,
+              "explain_es": "\"It\" (el cuarto de los papás) es tercera persona singular: \"it has a bathroom\"."
+            },
+            {
+              "id": "gep-a1-lu3-c2-g5",
+              "options": [
+                "don't",
+                "doesn't",
+                "aren't"
+              ],
+              "answer": 0,
+              "explain_es": "Negación del presente simple con \"we\": \"We don't have a garden\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-a1-lu3-c3",
+          "title": "My favourite food",
+          "text": "My favourite food is pizza. I {1} it every Friday night with my family. We make it at home. My mum makes the bread in the afternoon, and my brother and I put cheese, tomatoes and ham {2} top.\n\nMy dad {3} like ham, so his pizza has mushrooms. We eat in the living room {4} we watch a film together.\n\nPizza is great, but I don't eat it every day. On {5} days, I eat rice, chicken, vegetables and fruit. I drink water or fruit juice with my food. My favourite juice is lulo juice.",
+          "gaps": [
+            {
+              "id": "gep-a1-lu3-c3-g1",
+              "options": [
+                "eat",
+                "eats",
+                "eating"
+              ],
+              "answer": 0,
+              "explain_es": "Con \"I\" el presente simple no lleva -s: \"I eat it every Friday\"."
+            },
+            {
+              "id": "gep-a1-lu3-c3-g2",
+              "options": [
+                "in",
+                "on",
+                "at"
+              ],
+              "answer": 1,
+              "explain_es": "La expresión es \"on top\" (encima)."
+            },
+            {
+              "id": "gep-a1-lu3-c3-g3",
+              "options": [
+                "don't",
+                "doesn't",
+                "isn't"
+              ],
+              "answer": 1,
+              "explain_es": "\"My dad\" es he, así que la negación es \"doesn't like\". \"Isn't\" no va con el verbo \"like\"."
+            },
+            {
+              "id": "gep-a1-lu3-c3-g4",
+              "options": [
+                "but",
+                "or",
+                "and"
+              ],
+              "answer": 2,
+              "explain_es": "\"And\" une dos acciones que pasan juntas: comen y ven una película."
+            },
+            {
+              "id": "gep-a1-lu3-c3-g5",
+              "options": [
+                "other",
+                "another",
+                "others"
+              ],
+              "answer": 0,
+              "explain_es": "Con un sustantivo plural (\"days\") se usa \"other\": \"On other days\". \"Another\" va con singular."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-a1-w1",
+      "task": 1,
+      "title": "A note for your friend",
+      "genre": "message",
+      "prompt": "Your friend Alex is at your house. You are going out to the supermarket. Write a note for Alex.",
+      "points": [
+        "Say where you are going and who with.",
+        "Say what time you are back.",
+        "Ask Alex to do something for you."
+      ],
+      "minWords": 30,
+      "maxWords": 50,
+      "minutes": 15,
+      "tips_es": [
+        "Empieza con un saludo corto (\"Hi Alex,\") y termina con tu nombre.",
+        "Responde los tres puntos; cada uno puede ser una oración corta.",
+        "Para pedir algo usa \"Can you...?\" o \"Please...\".",
+        "Revisa el verbo to be y la -s de la tercera persona antes de terminar."
+      ],
+      "useful": [
+        "I'm at the...",
+        "I'm back at...",
+        "Can you please...?",
+        "Thanks!",
+        "See you later!"
+      ],
+      "model": "Hi Alex,\n\nI'm at the supermarket with my mum. We need food for dinner. I'm back at six o'clock. Can you please give some food to my dog, Max? His food is in the kitchen, next to the fridge. Thanks!\n\nPablo"
+    },
+    {
+      "id": "gep-a1-w2",
+      "task": 2,
+      "title": "My best friend",
+      "genre": "description",
+      "prompt": "Your English class has a website. Write a description of your best friend for the website.",
+      "points": [
+        "Say his or her name, age and where he or she lives.",
+        "Say what he or she looks like.",
+        "Say what you do together."
+      ],
+      "minWords": 40,
+      "maxWords": 60,
+      "minutes": 15,
+      "tips_es": [
+        "Usa el presente simple: \"She lives...\", \"We play...\". No olvides la -s con he/she.",
+        "Para describir el aspecto usa \"He/She is...\" (tall, short) y \"He/She has got...\" (brown eyes, long hair).",
+        "Une ideas con \"and\", \"but\" y \"because\".",
+        "Escribe un párrafo por punto o un solo párrafo ordenado."
+      ],
+      "useful": [
+        "My best friend is...",
+        "He/She lives in...",
+        "He/She has got...",
+        "We like...",
+        "On Saturdays, we..."
+      ],
+      "model": "My best friend is Camila. She's fifteen and she lives in my street. She's tall and she has got long black hair and brown eyes. She's very funny. We go to the same school. On Saturdays, we ride our bikes in the park and we listen to music. I really like her."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-a1-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hace preguntas sobre ti. Responde cada una con 1 a 3 oraciones completas.",
+      "questions": [
+        "What's your name, and how old are you?",
+        "Where do you live?",
+        "Who is in your family?",
+        "What do you usually do on Saturdays?",
+        "What's your favourite food?"
+      ],
+      "prep": 0,
+      "talk": 20,
+      "tips_es": [
+        "No contestes con una sola palabra: añade un detalle (\"I live in Neiva, near the river\").",
+        "Usa el presente simple para hablar de tu vida y tus rutinas.",
+        "Si no entiendes, di \"Sorry, can you repeat, please?\"."
+      ],
+      "useful": [
+        "My name's...",
+        "I'm ... years old.",
+        "I live in...",
+        "There are ... people in my family.",
+        "I usually...",
+        "I really like..."
+      ],
+      "model": "My name's Laura, and I'm seventeen years old.\n\nI live in Neiva, in a small house near the river.\n\nThere are four people in my family: my mum, my dad, my little brother and me. We have a cat, too.\n\nOn Saturdays, I usually clean my room in the morning. In the afternoon, I go to the park with my friends.\n\nMy favourite food is chicken with rice. I also love mangoes."
+    },
+    {
+      "id": "gep-a1-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Tienes 30 segundos para preparar y luego hablas solo durante 45 segundos sobre el tema. Usa los tres puntos como guía.",
+      "topic": "Talk about your favourite place in your town or city.",
+      "bullets": [
+        "Where is it?",
+        "What can you do there?",
+        "Who do you go there with?"
+      ],
+      "prep": 30,
+      "talk": 45,
+      "tips_es": [
+        "Durante la preparación escribe solo palabras clave para cada punto.",
+        "Habla de los tres puntos en orden y termina con por qué te gusta el lugar.",
+        "Usa \"There is / There are\" para describir el lugar.",
+        "Si te detienes, continúa con \"And...\" o \"Also...\"."
+      ],
+      "useful": [
+        "My favourite place is...",
+        "It's near / next to...",
+        "There is / There are...",
+        "You can...",
+        "I go there with...",
+        "I like it because..."
+      ],
+      "model": "My favourite place in my town is the park. It's in the city centre, next to the church. It's big and very green. There are a lot of trees, and there's a small lake with fish. You can walk, ride a bike or play football there. On Sundays, there's music, too. I go there with my family or with my best friend. We buy ice cream and sit under a tree. I like it because it's quiet and beautiful."
+    },
+    {
+      "id": "gep-a1-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hace preguntas sobre el tema de la parte 2. Responde cada una con 2 o 3 oraciones y da una razón.",
+      "questions": [
+        "Do you like big cities or small towns? Why?",
+        "What can tourists do in your town?",
+        "What do you want for your town? For example, a new park or a cinema?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "Da tu opinión con \"I think...\" o \"I like...\" y explica con \"because\".",
+        "Puedes dar un ejemplo de tu ciudad.",
+        "No hay respuestas correctas o incorrectas: lo importante es explicar tu idea."
+      ],
+      "useful": [
+        "I think...",
+        "I like ... because...",
+        "Tourists can...",
+        "There is / There isn't...",
+        "I want a...",
+        "For example,..."
+      ],
+      "model": "I like small towns because they're quiet and people are friendly. Big cities are interesting, but there's a lot of traffic.\n\nTourists can visit the old church and the market. They can also eat our food and swim in the river.\n\nI want a cinema for my town. There isn't a cinema now, and young people want to watch films on Saturdays."
+    }
+  ]
+}

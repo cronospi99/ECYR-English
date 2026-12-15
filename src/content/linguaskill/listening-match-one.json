@@ -1,0 +1,357 @@
+[
+  {
+    "id": "ls-lm-01",
+    "level": "A2",
+    "title": "Favourite places to study",
+    "context": "You will hear five students talking about where they like to study.",
+    "question": "Why does each speaker like studying there?",
+    "speakers": [
+      [
+        {
+          "speaker": "Sofía",
+          "voice": "female",
+          "text": "I usually study at the city library. Some people say it's noisy, because lots of children go there after school, and that's true. But I work in a shop until seven o'clock, so I need a place that's open in the evening. The library closes at eleven at night, so it's perfect for me."
+        }
+      ],
+      [
+        {
+          "speaker": "Andrés",
+          "voice": "male",
+          "text": "I like studying at the kitchen table in our flat. It isn't very big, and my little brother sometimes makes a lot of noise. But from the window I can see the mountains and lots of trees, and that makes me feel calm. When I'm tired, I just look outside for a minute."
+        }
+      ],
+      [
+        {
+          "speaker": "Paula",
+          "voice": "female",
+          "text": "There's a small café next to my flat, and I go there almost every afternoon. The coffee is expensive, so I only buy one cup. But the Wi-Fi is really fast there, and that's important, because all my classes are online. At home the internet is terrible."
+        }
+      ],
+      [
+        {
+          "speaker": "Tom",
+          "voice": "male",
+          "text": "I study in a room at the university with three classmates. We meet there every Tuesday and Thursday. When one of us doesn't understand something, the others explain it."
+        },
+        {
+          "speaker": "Tom",
+          "voice": "male",
+          "text": "It's much better than studying alone. It's sometimes a bit noisy, but I don't mind."
+        }
+      ],
+      [
+        {
+          "speaker": "Lina",
+          "voice": "female",
+          "text": "My favourite place is the park near my house. On Sunday mornings there aren't many people there, and it's really quiet, so I can think. There's no Wi-Fi, but that's good, because I don't look at my phone. I take a sandwich and stay for three hours."
+        }
+      ]
+    ],
+    "options": [
+      "It is very quiet.",
+      "It is near their job.",
+      "They can study with other people.",
+      "It has good internet.",
+      "Food and drinks are cheap there.",
+      "It is open late.",
+      "It doesn't cost anything.",
+      "They like what they can see from there."
+    ],
+    "answers": [
+      5,
+      7,
+      3,
+      2,
+      0
+    ],
+    "explain_es": [
+      "Sofía trabaja hasta las siete y la biblioteca \"closes at eleven at night\": le sirve porque abre hasta tarde. Admite que es ruidosa, así que no es por el silencio.",
+      "Andrés dice que desde la ventana \"I can see the mountains and lots of trees, and that makes me feel calm\". Su casa es ruidosa por el hermano.",
+      "Paula va al café porque \"the Wi-Fi is really fast there\" y sus clases son en línea. El café es caro, así que no es por precios bajos.",
+      "Tom estudia con tres compañeros y \"the others explain it. It's much better than studying alone\": le gusta estudiar con otros.",
+      "Lina dice que en el parque \"it's really quiet, so I can think\". Que no haya Wi-Fi le parece bueno, pero no es internet bueno."
+    ]
+  },
+  {
+    "id": "ls-lm-02",
+    "level": "B1",
+    "title": "Holidays that went wrong",
+    "context": "You will hear five people talking about a trip that didn't go as planned.",
+    "question": "What was the main problem on each speaker's trip?",
+    "speakers": [
+      [
+        {
+          "speaker": "Martín",
+          "voice": "male",
+          "text": "We'd booked a hotel in Cartagena that looked fantastic online, with sea views, a pool, the lot. When we got there, the pool was empty because they were repairing it, and our room looked out onto a car park. The weather was beautiful, though, so we spent most of the time at the beach anyway."
+        }
+      ],
+      [
+        {
+          "speaker": "Hannah",
+          "voice": "female",
+          "text": "I'd been planning my trip to Lisbon for months. The flight was fine and the weather was lovely, but on the second day I left my bag on a tram, and my passport was inside. I spent the next three days going between the police station and the embassy instead of sightseeing."
+        }
+      ],
+      [
+        {
+          "speaker": "Kenji",
+          "voice": "male",
+          "text": "Last year I went hiking in Patagonia with a friend. Everyone had warned us that conditions could change quickly, but the forecast said sunshine all week, so we didn't worry. On our first afternoon, a storm came out of nowhere, and we had to go back to the hostel completely soaked."
+        }
+      ],
+      [
+        {
+          "speaker": "Camila",
+          "voice": "female",
+          "text": "My sister and I went to a music festival in Mexico City. Everything was organised: tickets, hotel, flights. But the night before the festival I got a terrible stomach bug, probably from something I'd eaten at the airport, and I spent the whole weekend in bed while my sister went to the concerts."
+        }
+      ],
+      [
+        {
+          "speaker": "Omar",
+          "voice": "male",
+          "text": "I was going to visit my cousins in Toronto. I got to the airport early, checked in and waited. Then the screen changed and my flight was cancelled because of a technical problem. The airline put me on a flight the next day, which was annoying, but at least they paid for a hotel, so it didn't cost me anything extra."
+        }
+      ]
+    ],
+    "options": [
+      "The weather changed suddenly.",
+      "They lost an important document.",
+      "Their transport was cancelled.",
+      "They became ill.",
+      "The accommodation was disappointing.",
+      "They spent more money than planned.",
+      "They arrived on the wrong day.",
+      "They couldn't speak the local language."
+    ],
+    "answers": [
+      4,
+      1,
+      0,
+      3,
+      2
+    ],
+    "explain_es": [
+      "El hotel parecía fantástico en internet, pero \"the pool was empty\" y la habitación daba a un parqueadero: el alojamiento decepcionó. El clima fue bueno.",
+      "Hannah dejó el bolso en un tranvía \"and my passport was inside\": perdió un documento importante.",
+      "El pronóstico decía sol, pero \"a storm came out of nowhere\": el clima cambió de repente.",
+      "Camila tuvo \"a terrible stomach bug\" y pasó el fin de semana en cama: se enfermó.",
+      "El vuelo de Omar fue \"cancelled because of a technical problem\". No gastó más (\"it didn't cost me anything extra\"), así que esa opción es la trampa."
+    ]
+  },
+  {
+    "id": "ls-lm-03",
+    "level": "B1",
+    "title": "Starting a new hobby",
+    "context": "You will hear five people talking about a hobby they started recently.",
+    "question": "Why did each speaker start their hobby?",
+    "speakers": [
+      [
+        {
+          "speaker": "Valeria",
+          "voice": "female",
+          "text": "I took up pottery about a year ago. My job's quite stressful, I work in a call centre, and I needed something to take my mind off it in the evenings. There's something about working with clay that just calms me down. My mum thinks I should sell what I make, but honestly, I'm not good enough yet."
+        }
+      ],
+      [
+        {
+          "speaker": "Jorge",
+          "voice": "male",
+          "text": "I started cooking properly when I moved into my own flat. I was spending a fortune on takeaways and delivery apps, and by the end of each month I had nothing left. So I bought a basic cookbook and started making simple dishes. Now I actually enjoy it, and my friends come over for dinner most Fridays."
+        }
+      ],
+      [
+        {
+          "speaker": "Emma",
+          "voice": "female",
+          "text": "I'd never been sporty, not even at school. But last year I had some health problems, and after a check-up, the doctor told me I really needed to do more exercise. Running seemed like the easiest option, so I downloaded an app and started with five minutes at a time. Now I can run ten kilometres."
+        }
+      ],
+      [
+        {
+          "speaker": "Nicolás",
+          "voice": "male",
+          "text": "My grandfather taught me chess when I was little, but I forgot about it for years. Then, in my final year at university, our sociology teacher asked us to study a local club for an assignment. I chose a chess club, and I loved the atmosphere so much that I joined as a member."
+        }
+      ],
+      [
+        {
+          "speaker": "Daniela",
+          "voice": "female",
+          "text": "When I moved to Cali for work, I didn't know anyone. A colleague mentioned that salsa classes were a great way to make friends, so I signed up. To be honest, I'm still a terrible dancer, but I've got a whole group of friends now, and we go out together every weekend."
+        }
+      ]
+    ],
+    "options": [
+      "A health professional advised them to do it.",
+      "They wanted to meet new people.",
+      "A family member encouraged them.",
+      "They needed to relax after work.",
+      "They saw it on social media.",
+      "They wanted to save money.",
+      "It started as part of a course.",
+      "They wanted to win a competition."
+    ],
+    "answers": [
+      3,
+      5,
+      0,
+      6,
+      1
+    ],
+    "explain_es": [
+      "Su trabajo es estresante y \"I needed something to take my mind off it in the evenings\": quería relajarse. La mamá solo opina sobre vender, no la animó a empezar.",
+      "Gastaba mucho en domicilios y \"by the end of each month I had nothing left\": empezó a cocinar para ahorrar. Los amigos llegaron después.",
+      "Después de un chequeo \"the doctor told me I really needed to do more exercise\": se lo recomendó un profesional de la salud.",
+      "El abuelo le enseñó de niño, pero lo olvidó; volvió al ajedrez porque un profesor les pidió estudiar un club \"for an assignment\": empezó como parte de un curso.",
+      "No conocía a nadie en Cali y le dijeron que la salsa era \"a great way to make friends\": quería conocer gente. Un colega se lo mencionó, pero no es familiar."
+    ]
+  },
+  {
+    "id": "ls-lm-04",
+    "level": "B2",
+    "title": "Working from home",
+    "context": "You will hear five people talking about working from home.",
+    "question": "What does each speaker say about remote working?",
+    "speakers": [
+      [
+        {
+          "speaker": "Laura",
+          "voice": "female",
+          "text": "When we first went remote, I assumed I'd get distracted constantly by the fridge, the washing, the dog. In fact, I got through far more than I ever did in the office, mostly because nobody was stopping by my desk for a chat. My manager was sceptical at first, but the figures speak for themselves."
+        }
+      ],
+      [
+        {
+          "speaker": "Samuel",
+          "voice": "male",
+          "text": "I joined the company straight out of university, and I've only been into the office a handful of times. Everyone's friendly on video calls, but I've realised how much I'm missing. You don't overhear how a senior colleague handles a difficult client, and you can't just lean over and ask a quick question. I'm picking things up much more slowly than I'd like."
+        }
+      ],
+      [
+        {
+          "speaker": "Paola",
+          "voice": "female",
+          "text": "For me, the biggest change has been where I live. My rent in the capital was eating up half my salary, so once the company confirmed remote work was permanent, I moved back to my hometown in Boyacá. I pay a third of what I used to, and I'm close to my family. The internet's a bit unreliable, but I've learned to live with it."
+        }
+      ],
+      [
+        {
+          "speaker": "James",
+          "voice": "male",
+          "text": "I genuinely like working from home, but it's crept into everything. My laptop's on the kitchen table, so I end up answering emails while I'm cooking, or checking messages at ten at night. There's no commute to mark the end of the day. I've started locking the laptop away in a drawer at six, just to force myself to stop."
+        }
+      ],
+      [
+        {
+          "speaker": "Ana",
+          "voice": "female",
+          "text": "I don't think it's a simple question of better or worse. When I'm writing reports or analysing data, being at home is ideal, with no interruptions. But planning sessions or anything creative just don't work as well on a screen. Ideas bounce around much more naturally when people are in the same room, so I save those for the two days we're in the office."
+        }
+      ]
+    ],
+    "options": [
+      "It has made it harder to separate work from personal life.",
+      "It has improved their relationship with their manager.",
+      "They miss the informal learning that happens in an office.",
+      "It has allowed them to move somewhere cheaper.",
+      "They are more productive than they expected to be.",
+      "They feel their work goes unnoticed.",
+      "They have had to buy expensive equipment.",
+      "It suits some tasks better than others."
+    ],
+    "answers": [
+      4,
+      2,
+      3,
+      0,
+      7
+    ],
+    "explain_es": [
+      "Esperaba distraerse, pero \"I got through far more than I ever did in the office\": es más productiva de lo que esperaba. Menciona al jefe, pero no dice que la relación mejorara.",
+      "Echa de menos lo que se aprende de forma informal: \"You don't overhear how a senior colleague handles a difficult client\" y aprende más despacio.",
+      "Su arriendo era muy caro, así que \"I moved back to my hometown\" y paga un tercio: pudo mudarse a un lugar más barato.",
+      "El trabajo \"crept into everything\": responde correos cocinando y a las diez de la noche. Le cuesta separar trabajo y vida personal.",
+      "Para informes y datos la casa es ideal, pero \"anything creative just don't work as well on a screen\": funciona mejor para unas tareas que para otras."
+    ]
+  },
+  {
+    "id": "ls-lm-05",
+    "level": "C1",
+    "title": "Changing careers",
+    "context": "You will hear five people talking about leaving one career for a completely different one.",
+    "question": "What does each speaker say about their change of career?",
+    "speakers": [
+      [
+        {
+          "speaker": "Ricardo",
+          "voice": "male",
+          "text": "People talk about me as if I'd run away to join the circus. I went from corporate law to teaching history at a secondary school. But when you strip it down, I'm still spending my days building arguments, persuading a sceptical audience and reading far too many documents."
+        },
+        {
+          "speaker": "Ricardo",
+          "voice": "male",
+          "text": "The audience is just fifteen years old now. Honestly, the day-to-day isn't nearly as different as everyone imagines."
+        }
+      ],
+      [
+        {
+          "speaker": "Isabel",
+          "voice": "female",
+          "text": "I spent fifteen years as a civil engineer before opening my bakery. Oddly enough, the baking itself has turned out to be the easy part. What nearly broke me was the year-long pastry course: getting up at four, being shouted at by chefs half my age, failing my first exam on croissants. Now that I'm running my own place, the early mornings feel almost relaxing by comparison."
+        }
+      ],
+      [
+        {
+          "speaker": "Héctor",
+          "voice": "male",
+          "text": "I'd been a TV presenter for nearly twenty years when I left to run the family farm. I told myself I wouldn't care about not being on screen any more, and for the first few months that was true. But then I'd go into town and nobody would look twice, and I realised a part of me had enjoyed being stopped in the street far more than I'd ever admitted."
+        }
+      ],
+      [
+        {
+          "speaker": "Claire",
+          "voice": "female",
+          "text": "Everyone assumes I must have doubts, given what I earned in banking. And yes, the first two years were tight; we sold the car and stopped going on holiday. But that's never made me wonder whether I'd done the right thing."
+        },
+        {
+          "speaker": "Claire",
+          "voice": "female",
+          "text": "If anything, I'm frustrated with myself. I knew at twenty-five that finance wasn't for me, and I stayed another decade out of sheer inertia."
+        }
+      ],
+      [
+        {
+          "speaker": "Diego",
+          "voice": "male",
+          "text": "I left journalism to train as a sign language interpreter. What I hadn't anticipated was the freedom. I decide which assignments to accept and when, so I can collect my kids from school most days, which was unthinkable in a newsroom, where the news decided your hours for you. And, surprisingly, my income's actually steadier than it was."
+        }
+      ]
+    ],
+    "options": [
+      "They miss the recognition their previous job gave them.",
+      "The change was less dramatic than other people assume.",
+      "They wish they had made the change earlier.",
+      "The financial cost has made them question their decision.",
+      "They were persuaded to change by someone close to them.",
+      "Retraining was harder than the new job itself.",
+      "They still do some of their old work alongside the new one.",
+      "The new job gives them more control over their time."
+    ],
+    "answers": [
+      1,
+      5,
+      0,
+      2,
+      7
+    ],
+    "explain_es": [
+      "Aunque la gente cree que su cambio fue radical, sigue construyendo argumentos y persuadiendo: \"the day-to-day isn't nearly as different as everyone imagines\".",
+      "Hornear \"has turned out to be the easy part\"; lo que casi la quiebra fue el curso de pastelería: la formación fue más dura que el trabajo.",
+      "Creía que no le importaría, pero se dio cuenta de que \"a part of me had enjoyed being stopped in the street\": extraña el reconocimiento de la televisión.",
+      "Pese al costo económico, eso \"never made me wonder whether I'd done the right thing\" (descarta la opción del dinero); le frustra haberse quedado una década más: desearía haber cambiado antes.",
+      "Lo inesperado fue la libertad: \"I decide which assignments to accept and when\", algo impensable en la redacción. Tiene más control sobre su tiempo."
+    ]
+  }
+]

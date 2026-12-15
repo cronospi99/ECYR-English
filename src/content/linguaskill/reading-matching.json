@@ -1,0 +1,282 @@
+[
+  {
+    "id": "ls-rm-01",
+    "level": "A2",
+    "title": "Weekend Jobs",
+    "question": "Which person …?",
+    "texts": [
+      {
+        "title": "Sofía",
+        "text": "I work in a café in the city centre on Saturdays and Sundays. I start very early, at six o'clock, because we open at seven. I make coffee and sandwiches. The money isn't great, but I get free breakfast and lunch. My manager is very kind, and she lets me do my homework when the café is quiet."
+      },
+      {
+        "title": "Mateo",
+        "text": "I take dogs for walks in my neighbourhood. I have five regular customers, and I usually walk three or four dogs at the same time. I love animals, so it doesn't feel like work. The only problem is the weather. When it rains, I get very wet! But I earn more than my friends who work in shops."
+      },
+      {
+        "title": "Hana",
+        "text": "I teach Japanese to two children online every Saturday afternoon. Their parents found me on a website. I give the lessons from my bedroom, so I don't have to travel anywhere. Planning the lessons takes a long time, but I enjoy it, and I want to be a teacher when I finish university."
+      },
+      {
+        "title": "Andrés",
+        "text": "I help my uncle at his bike shop on Sunday mornings. I clean the bikes and sometimes repair flat tyres. My uncle doesn't pay me very much, but he's teaching me a lot about bikes. Next year I want to ride from Bogotá to the coast, so this is really useful for me."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "works for a relative?",
+        "answer": 3,
+        "explain_es": "Andrés trabaja con su tío: \"I help my uncle at his bike shop\"."
+      },
+      {
+        "q": "gets free meals at work?",
+        "answer": 0,
+        "explain_es": "Sofía dice \"I get free breakfast and lunch\"."
+      },
+      {
+        "q": "doesn't need to go out to do the job?",
+        "answer": 2,
+        "explain_es": "Hana da clases en línea \"from my bedroom, so I don't have to travel anywhere\"."
+      },
+      {
+        "q": "earns more than some of their friends?",
+        "answer": 1,
+        "explain_es": "Mateo: \"I earn more than my friends who work in shops\". Andrés, en cambio, dice que le pagan poco."
+      },
+      {
+        "q": "is learning something useful for a future trip?",
+        "answer": 3,
+        "explain_es": "Andrés aprende sobre bicicletas y quiere ir en bici de Bogotá a la costa: \"this is really useful for me\"."
+      },
+      {
+        "q": "can sometimes study during work time?",
+        "answer": 0,
+        "explain_es": "La jefa de Sofía \"lets me do my homework when the café is quiet\". Hana prepara clases, pero no estudia en el trabajo."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-02",
+    "level": "B1",
+    "title": "Studying Abroad",
+    "question": "Which student …?",
+    "texts": [
+      {
+        "title": "Valentina, Colombia",
+        "text": "I spent a semester at a university in Melbourne as part of my engineering degree. It was harder than I expected: lecturers wanted us to read a lot before each class and give our opinions in discussions, which wasn't something I was used to. I lived with an Australian family, and at first I found their accent difficult, especially on the phone. By the end, though, my English had improved enormously, and I'm still in touch with my host family."
+      },
+      {
+        "title": "Lukas, Germany",
+        "text": "I chose Santiago because I wanted to improve my Spanish, but I ended up speaking English most of the time, because most of my friends were other international students. Looking back, I regret that a little. The university was excellent, and the professors were always available if you needed help. The best part was travelling: at weekends we went hiking in the Andes. Living costs were lower than at home, so I even managed to save some money, which I didn't expect."
+      },
+      {
+        "title": "Ana, Mexico",
+        "text": "My year in Toronto was the first time I'd lived away from my parents, and the first few weeks were really hard. I felt homesick and didn't know how to cook anything! The university had a support service for new international students, and talking to a counsellor helped a lot. I also joined a Latin dance club, where I made friends from all over the world. The winter was a shock, as I'd never seen snow before, but now I actually miss it."
+      },
+      {
+        "title": "Ji-woo, South Korea",
+        "text": "I did a summer course in Salamanca, so it was quite short, just six weeks. Classes were in the mornings and the afternoons were free, so I had plenty of time to explore. I stayed in a student residence, which was convenient but quite noisy at night. The main thing I learned was to be more independent: I had to sort out problems like a lost bank card on my own, in a language I was still learning."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "didn't practise the language as much as they had hoped?",
+        "answer": 1,
+        "explain_es": "Lukas quería mejorar su español, pero \"ended up speaking English most of the time\"."
+      },
+      {
+        "q": "found the teaching methods unfamiliar?",
+        "answer": 0,
+        "explain_es": "Valentina tuvo que leer mucho y opinar en clase, \"which wasn't something I was used to\"."
+      },
+      {
+        "q": "got help from a university service?",
+        "answer": 2,
+        "explain_es": "Ana habló con un consejero del \"support service for new international students\". Los profesores de Lukas ayudaban, pero no es un servicio."
+      },
+      {
+        "q": "had to solve a practical problem without help?",
+        "answer": 3,
+        "explain_es": "Ji-woo tuvo que resolver la pérdida de su tarjeta bancaria \"on my own\"."
+      },
+      {
+        "q": "spent less money than they expected?",
+        "answer": 1,
+        "explain_es": "Lukas: \"Living costs were lower than at home, so I even managed to save some money, which I didn't expect\"."
+      },
+      {
+        "q": "now misses something that was difficult at first?",
+        "answer": 2,
+        "explain_es": "Ana dice que el invierno \"was a shock... but now I actually miss it\". Valentina superó el acento, pero no dice que lo extrañe."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-03",
+    "level": "B1",
+    "title": "Getting to Work",
+    "question": "Which person …?",
+    "texts": [
+      {
+        "title": "Camilo, Bogotá",
+        "text": "I live in the south of Bogotá and work in the north, so for years I spent nearly two hours on the bus each way. Last year my company put in showers and safe parking for bikes, so I decided to try cycling. Now it takes me fifty minutes. I arrive feeling awake and in a good mood, although I always carry a raincoat, because the weather here can change very quickly."
+      },
+      {
+        "title": "Priya, London",
+        "text": "My office is in central London and the train is very expensive, so I only go in on Tuesdays and Thursdays. The rest of the week I work at my kitchen table. I thought I'd love working from home, but honestly, I miss chatting with colleagues. On office days, I leave early to get a seat on the train and use the time to read."
+      },
+      {
+        "title": "Marcos, Monterrey",
+        "text": "There's no direct public transport between my neighbourhood and the factory where I work, so I used to drive alone. Now four of us from the same street share a car and take turns driving. It saves us all a lot of money on fuel, and the journey is more fun. The only difficulty is that if one person has to stay late, the others have to wait or find another way home."
+      },
+      {
+        "title": "Ingrid, Oslo",
+        "text": "I chose my flat because it's a twenty-minute walk from my office, and I've never regretted it. I walk in all weather, even in winter, when it's dark in the mornings. It's the best part of my day: it's my time to think and plan, and I never have to worry about traffic or delays. On really icy days I take the tram, but that only happens a few times a year."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "decided where to live because of the journey to work?",
+        "answer": 3,
+        "explain_es": "Ingrid: \"I chose my flat because it's a twenty-minute walk from my office\"."
+      },
+      {
+        "q": "doesn't travel to the workplace every day?",
+        "answer": 1,
+        "explain_es": "Priya solo va a la oficina \"on Tuesdays and Thursdays\"."
+      },
+      {
+        "q": "changed how they travel after their employer improved its facilities?",
+        "answer": 0,
+        "explain_es": "La empresa de Camilo instaló duchas y parqueadero seguro para bicicletas, \"so I decided to try cycling\"."
+      },
+      {
+        "q": "uses the journey as a time to reflect?",
+        "answer": 3,
+        "explain_es": "Para Ingrid caminar \"is my time to think and plan\". Priya usa el tren para leer, no para reflexionar."
+      },
+      {
+        "q": "sometimes depends on other people's working hours?",
+        "answer": 2,
+        "explain_es": "Marcos comparte carro: si alguien se queda tarde, \"the others have to wait\"."
+      },
+      {
+        "q": "has been disappointed by an arrangement they expected to enjoy?",
+        "answer": 1,
+        "explain_es": "Priya: \"I thought I'd love working from home, but honestly, I miss chatting with colleagues\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-04",
+    "level": "B2",
+    "title": "Phones in Schools: Readers Respond",
+    "question": "Which reader …?",
+    "texts": [
+      {
+        "title": "Diana, secondary teacher",
+        "text": "As a teacher, I've seen first-hand how phones fragment students' attention. Even when they're switched off, the mere presence of a device on the desk seems to pull focus. Since our school introduced lockers for phones last year, break times have become noisier, in a good way: students actually talk to each other. That said, I don't think a ban alone solves anything. Unless we also teach young people how to manage technology, they'll simply binge on their phones the moment they leave the building."
+      },
+      {
+        "title": "Tom, parent",
+        "text": "My main concern is safety. My daughter takes two buses to school, and I want her to be able to contact me if something goes wrong. Our school allows phones on the journey but requires them to be handed in at reception, which seems a sensible compromise. What I object to is the suggestion, implied in your article, that parents who give children phones are somehow irresponsible. Most of us are simply trying to keep our kids safe."
+      },
+      {
+        "title": "Lucía, 17, student",
+        "text": "I find it rather ironic that adults, who are constantly checking their own phones, are so keen to ban ours. Of course phones can be distracting, but we also use them to check homework platforms, look up words and organise group projects. At my school, phones are banned, yet teachers regularly ask us to complete online quizzes in class, which we then can't do. If the rules were clearer and more consistent, I think most students would accept them."
+      },
+      {
+        "title": "Dr Kwame Mensah, education researcher",
+        "text": "The evidence on phone bans is more mixed than your article suggests. Several studies have found modest improvements in test scores, particularly among lower-achieving students, but others have found no measurable effect at all. Part of the problem is that a 'ban' can mean very different things, from a complete prohibition on school grounds to a rule that phones must stay in bags during lessons. Until researchers compare like with like, we should be cautious about drawing firm conclusions."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "points out that the rules at their school contradict each other?",
+        "answer": 2,
+        "explain_es": "Lucía: los celulares están prohibidos, \"yet teachers regularly ask us to complete online quizzes in class, which we then can't do\"."
+      },
+      {
+        "q": "feels the article was unfair to a particular group of people?",
+        "answer": 1,
+        "explain_es": "Tom rechaza la idea de que los padres que dan celular a sus hijos \"are somehow irresponsible\"."
+      },
+      {
+        "q": "argues that restrictions should be combined with education?",
+        "answer": 0,
+        "explain_es": "Diana: \"Unless we also teach young people how to manage technology\", la prohibición sola no sirve."
+      },
+      {
+        "q": "suggests that studies on the issue are hard to compare?",
+        "answer": 3,
+        "explain_es": "El Dr. Mensah explica que \"ban\" significa cosas muy distintas y pide \"compare like with like\"."
+      },
+      {
+        "q": "has noticed a positive change in how students interact?",
+        "answer": 0,
+        "explain_es": "Desde los casilleros, en los descansos \"students actually talk to each other\", dice Diana."
+      },
+      {
+        "q": "suggests that adults are being hypocritical?",
+        "answer": 2,
+        "explain_es": "Lucía encuentra irónico que los adultos, \"constantly checking their own phones\", quieran prohibir los de los jóvenes."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-05",
+    "level": "C1",
+    "title": "Who Owns Creativity? AI and the Arts",
+    "question": "Which writer …?",
+    "texts": [
+      {
+        "title": "A novelist",
+        "text": "Writers have always borrowed. Every novel I've written owes something to books I read decades ago, often in ways I'm only dimly aware of. So I'm wary of colleagues who claim that AI systems trained on published work are doing something fundamentally different from what human authors do. The distinction, if there is one, lies not in the borrowing but in the scale and in who profits. When a handful of technology companies earn enormous sums from the accumulated labour of millions of writers, none of whom were consulted, it seems reasonable to ask for some form of compensation, not because imitation is wrong, but because the arrangement is so lopsided."
+      },
+      {
+        "title": "An illustrator",
+        "text": "For me the issue is less philosophical than economic. Over the past two years, I've watched commissions for book covers and magazine illustrations, the bread-and-butter work that sustains most freelancers, shrink noticeably as clients turn to generated images. Defenders of the technology insist that new kinds of work will emerge, and perhaps they will. But that offers little comfort to someone with rent due next month. I'd like to see publishers commit publicly to disclosing when an image has been generated, so that readers, at least, can make an informed choice about what they support."
+      },
+      {
+        "title": "A law professor",
+        "text": "Much of the current debate assumes that existing copyright law can be stretched to cover these new situations. I'm not convinced it can. Copyright was designed to protect specific expressions, not styles or techniques, and courts in different countries are already reaching contradictory conclusions about whether training a model on protected work constitutes infringement. Rather than waiting years for this patchwork of rulings to settle, legislators would do better to draft rules written specifically for machine learning, even if that means accepting that the first attempts will be imperfect."
+      },
+      {
+        "title": "A music producer",
+        "text": "I use AI tools almost daily, to generate rough drum patterns, clean up recordings or suggest chord progressions when I'm stuck. None of these replaces the decisions that make a track worth listening to; they simply remove some of the drudgery. What concerns me is not the tools themselves but the way the conversation has become polarised, with enthusiasts promising a creative revolution and critics predicting the death of art. Both positions ignore the rather unglamorous reality of how most working artists are actually using the technology: cautiously, selectively and with considerable scepticism."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "criticises the extreme views that dominate public discussion?",
+        "answer": 3,
+        "explain_es": "El productor lamenta que el debate \"has become polarised\" entre quienes prometen una revolución y quienes predicen \"the death of art\"."
+      },
+      {
+        "q": "believes the central problem is an unequal distribution of benefits?",
+        "answer": 0,
+        "explain_es": "El novelista ubica el problema en \"the scale and in who profits\" y llama al acuerdo \"so lopsided\"."
+      },
+      {
+        "q": "calls for greater openness from a particular industry?",
+        "answer": 1,
+        "explain_es": "La ilustradora quiere que las editoriales se comprometan a \"disclosing when an image has been generated\"."
+      },
+      {
+        "q": "argues that new rules are preferable to adapting old ones?",
+        "answer": 2,
+        "explain_es": "El profesor duda de que la ley de derechos de autor \"can be stretched\" y propone \"rules written specifically for machine learning\"."
+      },
+      {
+        "q": "doubts that machines are doing anything essentially new?",
+        "answer": 0,
+        "explain_es": "El novelista desconfía de quienes dicen que la IA hace algo \"fundamentally different from what human authors do\", porque los escritores siempre han tomado prestado."
+      },
+      {
+        "q": "describes a fall in a certain type of paid work?",
+        "answer": 1,
+        "explain_es": "La ilustradora ha visto cómo los encargos de portadas e ilustraciones \"shrink noticeably\"."
+      }
+    ]
+  }
+]

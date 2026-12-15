@@ -1,0 +1,170 @@
+[
+  {
+    "id": "ls-sa-01",
+    "statement": "Schools should ban mobile phones completely during the school day.",
+    "for": [
+      "Students concentrate better in class without notifications.",
+      "It reduces cyberbullying and pressure from social media at school.",
+      "Students talk and play more with each other during breaks."
+    ],
+    "against": [
+      "Parents may need to contact their children in an emergency.",
+      "Phones can be useful learning tools, for example for research or dictionaries.",
+      "Teenagers need to learn to manage technology responsibly, not just avoid it."
+    ],
+    "tips_es": [
+      "Estructura en tres partes: argumentos a favor, argumentos en contra y conclusión con tu opinión.",
+      "No te limites a leer las ideas de la pantalla: desarrolla cada una con una explicación o un ejemplo.",
+      "Usa conectores de contraste y conclusión: 'On the other hand', 'However', 'Having considered both sides'.",
+      "Tu conclusión puede ser matizada (una prohibición parcial, por ejemplo), pero debe ser clara."
+    ],
+    "useful": [
+      "There are some strong arguments in favour of …",
+      "Supporters of this idea point out that …",
+      "On the other hand, critics argue that …",
+      "It's also worth considering that …",
+      "Having looked at both sides, I believe …"
+    ],
+    "model": "There are some strong arguments in favour of banning mobile phones in schools. Firstly, students would probably concentrate better, because they wouldn't be constantly distracted by notifications and messages. Secondly, a ban could reduce cyberbullying and the pressure that social media puts on young people during the school day. Supporters also point out that, without phones, students talk and play together more during breaks, which is important for their social development. On the other hand, there are good reasons against a complete ban. Many parents want to be able to contact their children in an emergency, or when plans change at the last minute. Phones can also be useful learning tools, for instance for quick research, dictionaries or educational apps. Finally, critics argue that teenagers need to learn how to use technology responsibly, and simply removing it doesn't teach them that. Having looked at both sides, I believe a complete ban goes too far. In my view, the best solution is a compromise: phones should be switched off and kept in bags during lessons, but teachers could allow them for specific activities, and students could use them at the end of the day."
+  },
+  {
+    "id": "ls-sa-02",
+    "statement": "Companies should allow all employees to work from home whenever they want.",
+    "for": [
+      "Employees save time and money on commuting.",
+      "Many people are more productive in a quiet home environment.",
+      "Companies can save money on office space."
+    ],
+    "against": [
+      "Teamwork and creativity can suffer without face-to-face contact.",
+      "Some people feel isolated and find it hard to separate work from home life.",
+      "Not every job can be done remotely, which may seem unfair to some workers."
+    ],
+    "tips_es": [
+      "Presenta los argumentos de forma equilibrada antes de dar tu opinión: el evaluador valora la estructura.",
+      "Fíjate en palabras absolutas como 'all' y 'whenever': te permiten matizar en la conclusión.",
+      "Añade ejemplos de tu contexto (tráfico en tu ciudad, tu trabajo) para desarrollar las ideas.",
+      "Usa vocabulario laboral preciso: 'commute', 'productivity', 'remote work', 'face-to-face'."
+    ],
+    "useful": [
+      "Let me start with the advantages.",
+      "One of the main benefits is that …",
+      "Another point in favour is …",
+      "However, there are also drawbacks.",
+      "Weighing everything up, I'd say …"
+    ],
+    "model": "Let me start with the advantages of allowing employees to work from home whenever they want. One of the main benefits is that people save a lot of time and money on commuting. In big cities like Bogotá, some workers spend three hours a day in traffic, so that time could be used for work, rest or family. Another point in favour is that many people are more productive at home, where there are fewer interruptions. Companies can also save money, because they need less office space. However, there are also drawbacks. Teamwork and creativity often suffer when colleagues never meet in person, since a lot of good ideas come from informal conversations. Some employees feel isolated, and they find it difficult to switch off when their home is also their office. What's more, not every job can be done remotely, so a policy like this might seem unfair to workers in shops or factories. Weighing everything up, I'd say complete freedom isn't the best approach. A hybrid system, with two or three fixed office days a week, gives people flexibility while keeping the benefits of working together."
+  },
+  {
+    "id": "ls-sa-03",
+    "statement": "Cities should make public transport free for everyone.",
+    "for": [
+      "It would reduce traffic and air pollution.",
+      "It would help people on low incomes get to work and services.",
+      "Journeys would be faster without buying tickets or paying fares."
+    ],
+    "against": [
+      "It would be very expensive, and taxes might have to rise.",
+      "Buses and trains could become overcrowded.",
+      "The money might be better spent on improving and expanding the system."
+    ],
+    "tips_es": [
+      "Explica las consecuencias de cada argumento ('This would mean that…'): así pasas de enumerar a argumentar.",
+      "Usa el condicional ('would', 'could', 'might') porque hablas de una situación hipotética.",
+      "En la conclusión, puedes proponer una solución intermedia, como tarifas gratuitas para ciertos grupos.",
+      "Habla aproximadamente un minuto y medio: practica con cronómetro para no quedarte corto."
+    ],
+    "useful": [
+      "The idea of … has become quite popular.",
+      "This would mean that …",
+      "Another advantage would be …",
+      "The main argument against it is …",
+      "In conclusion, I think …"
+    ],
+    "model": "The idea of free public transport has become quite popular in recent years. To begin with, it could reduce traffic and air pollution, because more people would leave their cars at home if buses and trains cost nothing. It would also help people on low incomes, for whom transport can take a large part of their salary. This would mean that they could get to work, hospitals or universities more easily. Another advantage would be faster journeys, as passengers wouldn't have to queue to buy tickets or top up cards. On the other hand, the main argument against it is the cost. Running a transport system is extremely expensive, and if passengers don't pay, the money has to come from somewhere, probably higher taxes. There's also a risk that buses and trains become even more crowded than they are now. Some people argue that it would be better to invest that money in more routes and better vehicles. In conclusion, I think making transport free for everyone isn't realistic in most cities. A better option would be free or cheaper fares for students, older people and those on low incomes."
+  },
+  {
+    "id": "ls-sa-04",
+    "statement": "University education should be free for all students.",
+    "for": [
+      "Talented students from poor families would have the same opportunities.",
+      "A more educated population benefits the whole economy.",
+      "Graduates wouldn't start their working lives with large debts."
+    ],
+    "against": [
+      "Taxpayers who never went to university would pay for others' education.",
+      "Universities might not have enough money to maintain quality.",
+      "Some students might take their studies less seriously if they don't pay."
+    ],
+    "tips_es": [
+      "Tema muy común en Colombia y en el mundo: puedes mencionar ejemplos generales sin dar cifras inventadas.",
+      "Varía la gramática: pasiva ('it is often argued'), condicionales y oraciones relativas.",
+      "Evita repetir 'free' constantemente; usa sinónimos como 'tuition-free' o 'at no cost'.",
+      "Termina con una opinión justificada, no solo con 'it depends'."
+    ],
+    "useful": [
+      "It is often argued that …",
+      "From an economic point of view, …",
+      "Opponents of this idea claim that …",
+      "There is also the question of …",
+      "All in all, my view is that …"
+    ],
+    "model": "It is often argued that university education should be free for everyone, and there are convincing reasons for this. First of all, it would give talented students from poor families the same opportunities as those from richer backgrounds. At the moment, many bright young people never go to university simply because they can't afford it. From an economic point of view, a more educated population also benefits the whole country, since it leads to more innovation and better-paid jobs. In addition, graduates wouldn't begin their careers with huge debts. On the other hand, opponents of this idea claim that it's unfair for taxpayers who never studied at university to pay for other people's degrees. There is also the question of quality: if universities receive less money, they may struggle to pay good lecturers or maintain their facilities. Some people even believe that students value their studies less when they don't pay anything. All in all, my view is that university should be free, or at least very affordable, for students who can't pay, while families with higher incomes could still contribute something. That way, money wouldn't decide who gets an education."
+  },
+  {
+    "id": "ls-sa-05",
+    "statement": "People should stop flying for holidays to protect the environment.",
+    "for": [
+      "Flying produces a large amount of carbon emissions per person.",
+      "Holidays closer to home support local tourism.",
+      "Train and bus travel can be part of the adventure."
+    ],
+    "against": [
+      "Many countries depend on international tourism for jobs.",
+      "Travelling abroad helps people understand other cultures.",
+      "For many destinations, there is no realistic alternative to flying."
+    ],
+    "tips_es": [
+      "Usa vocabulario ambiental y de turismo: 'carbon footprint', 'emissions', 'local economy', 'long-haul flights'.",
+      "Puedes conectar argumentos entre sí ('This is linked to…') para sonar más cohesionado.",
+      "Si tu conclusión es intermedia, especifica qué propones (volar menos, viajes más largos y menos frecuentes).",
+      "Evita sonar como un sermón: argumenta con razones, no con órdenes."
+    ],
+    "useful": [
+      "One of the strongest arguments for … is …",
+      "Not only that, but …",
+      "Nevertheless, it's important to remember that …",
+      "For many people, …",
+      "So, to sum up, …"
+    ],
+    "model": "One of the strongest arguments for giving up holiday flights is the environmental impact. A single long-haul flight can produce more carbon emissions per person than many people in poorer countries produce in a whole year. Not only that, but choosing holidays closer to home helps local businesses, such as small hotels and restaurants in our own country. And travelling by train or bus can actually be part of the adventure, because you see more of the landscape and meet local people along the way. Nevertheless, it's important to remember the other side. Many countries, especially islands and developing economies, depend on international tourism for jobs and income, and if people stopped flying, millions could lose their livelihoods. Travelling abroad also helps us understand other cultures and become more open-minded. And for many destinations, like going from South America to Europe, there's simply no realistic alternative to a plane. So, to sum up, I don't think asking everyone to stop flying is fair or practical. However, we should fly less often, take longer trips instead of several short ones, and choose trains whenever they're available."
+  },
+  {
+    "id": "ls-sa-06",
+    "statement": "Professional athletes are paid too much money.",
+    "for": [
+      "Doctors, nurses and teachers do more important work for much less money.",
+      "Huge salaries make tickets and TV subscriptions more expensive for fans.",
+      "The money could be invested in grassroots sport and young players."
+    ],
+    "against": [
+      "Careers are short, and athletes risk serious injuries.",
+      "Top athletes generate enormous income for clubs, sponsors and broadcasters.",
+      "Only a very small number of athletes earn very high salaries."
+    ],
+    "tips_es": [
+      "Distingue entre los deportistas de élite y la mayoría: es un matiz que enriquece tu argumento.",
+      "Usa estructuras comparativas: 'far more than', 'much less than', 'not nearly as much as'.",
+      "Introduce cada lado con una frase clara para que el oyente siga tu estructura.",
+      "Da tu opinión final con seguridad: 'I'm convinced that…', 'To my mind…'."
+    ],
+    "useful": [
+      "Many people feel that …",
+      "It's hard to justify …",
+      "That said, …",
+      "We shouldn't forget that …",
+      "To my mind, …"
+    ],
+    "model": "Many people feel that professional athletes earn far too much, and it's easy to see why. It's hard to justify a footballer earning millions a year when doctors, nurses and teachers, who do essential work for society, earn only a small fraction of that. Some fans also complain that these huge salaries push up ticket prices and the cost of TV subscriptions. In addition, part of that money could be invested in grassroots sport, giving more children the chance to train and play. That said, there are some strong arguments on the other side. A professional career is very short, often over by the age of thirty-five, and athletes risk serious injuries that can affect them for life. We shouldn't forget that top players generate enormous amounts of money for their clubs, sponsors and broadcasters, so in a way they're simply receiving a share of what they produce. It's also worth remembering that only a tiny minority become rich; most professional athletes earn quite ordinary salaries. To my mind, the problem isn't athletes' pay itself but the huge gap between the elite and everyone else, so more money should go to grassroots and women's sport."
+  }
+]

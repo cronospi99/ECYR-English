@@ -1,0 +1,582 @@
+[
+  {
+    "id": "ls-rc-01",
+    "level": "A1",
+    "title": "My New Neighbours",
+    "text": "Last month a new family moved into the house next to mine. The father, Diego, is from Cali. He {1} in a hospital as a nurse. His wife, Ana, teaches music, and they have two young children. Every morning, Diego {2} the children to school by bike. On Saturdays the family likes to {3} football in the park. Yesterday Ana knocked on my door with a big {4} of homemade cookies. She is very kind, and I think we are going to be good {5}.",
+    "gaps": [
+      {
+        "options": [
+          "works",
+          "does",
+          "makes",
+          "jobs"
+        ],
+        "answer": 0,
+        "explain_es": "\"Work in a hospital\" = trabajar en un hospital. \"Does\" y \"makes\" necesitan un objeto, y \"jobs\" es un sustantivo."
+      },
+      {
+        "options": [
+          "goes",
+          "rides",
+          "walks",
+          "takes"
+        ],
+        "answer": 3,
+        "explain_es": "\"Take the children to school\" = llevar a los niños. \"Goes\" no lleva objeto, y \"walks\" contradice \"by bike\"."
+      },
+      {
+        "options": [
+          "do",
+          "make",
+          "play",
+          "go"
+        ],
+        "answer": 2,
+        "explain_es": "Con deportes de pelota se usa \"play\": play football. \"Do\" y \"go\" se usan con otros deportes (do yoga, go swimming)."
+      },
+      {
+        "options": [
+          "glass",
+          "cup",
+          "bottle",
+          "plate"
+        ],
+        "answer": 3,
+        "explain_es": "Las galletas se llevan en un plato: \"a plate of cookies\". \"Glass\", \"cup\" y \"bottle\" son para bebidas."
+      },
+      {
+        "options": [
+          "teachers",
+          "doctors",
+          "friends",
+          "children"
+        ],
+        "answer": 2,
+        "explain_es": "\"Good friends\" = buenos amigos; Ana es amable y serán amigos. Las otras palabras no tienen sentido para dos vecinos."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-02",
+    "level": "A1",
+    "title": "Sunday at the Market",
+    "text": "Every Sunday, Lucía goes to the market with her grandmother. The market is in the main square, and it opens at six in the morning. They always buy fresh fruit, {1} mangoes and bananas. Lucía's grandmother knows all the sellers, so she {2} with everyone. Lucía's favourite stall sells hot arepas with cheese. They are cheap and very {3}. After shopping, they sit on a {4} near the church and have a coffee. Lucía loves these mornings because she can {5} time with her grandmother.",
+    "gaps": [
+      {
+        "options": [
+          "like",
+          "as",
+          "so",
+          "than"
+        ],
+        "answer": 0,
+        "explain_es": "\"Like\" = como, para dar ejemplos (like mangoes and bananas). \"As\" solo funciona en \"such as\"."
+      },
+      {
+        "options": [
+          "says",
+          "tells",
+          "listens",
+          "talks"
+        ],
+        "answer": 3,
+        "explain_es": "\"Talk with someone\" = hablar con alguien. \"Say\" y \"tell\" no van con \"with everyone\", y \"listen\" va con \"to\"."
+      },
+      {
+        "options": [
+          "tasty",
+          "busy",
+          "tired",
+          "hungry"
+        ],
+        "answer": 0,
+        "explain_es": "Las arepas son baratas y muy sabrosas: \"tasty\". \"Busy\", \"tired\" y \"hungry\" describen personas, no comida."
+      },
+      {
+        "options": [
+          "bench",
+          "roof",
+          "bed",
+          "shelf"
+        ],
+        "answer": 0,
+        "explain_es": "En un parque o plaza uno se sienta en una banca: \"bench\". Un techo, una cama o un estante no tienen sentido cerca de la iglesia."
+      },
+      {
+        "options": [
+          "pay",
+          "spend",
+          "make",
+          "lose"
+        ],
+        "answer": 1,
+        "explain_es": "\"Spend time with\" = pasar tiempo con alguien. Ojo: en inglés no se dice \"pass time with\"; \"lose time\" es perder tiempo."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-03",
+    "level": "A2",
+    "title": "Learning to Swim at Thirty",
+    "text": "When Martín turned thirty, he decided it was time to {1} something he had always been afraid of: swimming. As a child in Bogotá, he never had the chance to learn, and he felt embarrassed every time his friends went to the beach. He {2} up for evening classes at a sports centre near his office. At first, he could only stay in the shallow end and hold on to the side. His teacher was very {3} and never laughed at him. After three months of hard work, Martín was {4} to swim a whole length of the pool without stopping. Now he goes swimming twice a week and says it {5} him feel calm after a long day at work.",
+    "gaps": [
+      {
+        "options": [
+          "meet",
+          "see",
+          "face",
+          "look"
+        ],
+        "answer": 2,
+        "explain_es": "\"Face something\" = enfrentar algo que te da miedo. \"Meet\" y \"see\" no tienen ese sentido, y \"look\" necesita preposición."
+      },
+      {
+        "options": [
+          "wrote",
+          "put",
+          "signed",
+          "joined"
+        ],
+        "answer": 2,
+        "explain_es": "\"Sign up for classes\" = inscribirse en clases. \"Join\" no va con \"up for\"."
+      },
+      {
+        "options": [
+          "boring",
+          "nervous",
+          "patient",
+          "angry"
+        ],
+        "answer": 2,
+        "explain_es": "Un profesor que nunca se ríe de un alumno lento es paciente: \"patient\". \"Angry\" o \"boring\" no encajan con el tono positivo."
+      },
+      {
+        "options": [
+          "able",
+          "capable",
+          "possible",
+          "good"
+        ],
+        "answer": 0,
+        "explain_es": "\"Be able to\" = ser capaz de, poder. \"Capable\" va con \"of\" (capable of swimming) y \"possible\" no se usa con personas así."
+      },
+      {
+        "options": [
+          "makes",
+          "does",
+          "gets",
+          "puts"
+        ],
+        "answer": 0,
+        "explain_es": "\"Make someone feel calm\" = hacer que alguien se sienta tranquilo. \"Get\" necesitaría \"to feel\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-04",
+    "level": "A2",
+    "title": "A Weekend in Cartagena",
+    "text": "Hi Jess,\nI've just got back from a weekend in Cartagena with my cousins, and I had a great time! We {1} in a small hotel in the old town, just a few minutes from the sea. On Saturday we went on a boat {2} to the Rosario Islands, where the water was clear and warm. Unfortunately, I forgot to put on sun cream, so I got badly {3}! In the evening we walked along the old city walls and watched the sunset. The streets were full of music and colour. The only problem was the heat: it was much hotter than I {4}. You should definitely go there if you {5} the chance.\nLove,\nCamila",
+    "gaps": [
+      {
+        "options": [
+          "lived",
+          "visited",
+          "stayed",
+          "rented"
+        ],
+        "answer": 2,
+        "explain_es": "\"Stay in a hotel\" = alojarse en un hotel. \"Lived\" es para vivir de forma permanente, y \"visited\" no va con \"in\"."
+      },
+      {
+        "options": [
+          "travel",
+          "road",
+          "way",
+          "trip"
+        ],
+        "answer": 3,
+        "explain_es": "\"A boat trip\" = un paseo en bote. \"Travel\" es incontable y no va con \"a\"."
+      },
+      {
+        "options": [
+          "sunburnt",
+          "sunny",
+          "shiny",
+          "bright"
+        ],
+        "answer": 0,
+        "explain_es": "Sin protector solar uno se quema: \"get sunburnt\". \"Sunny\" describe el clima, no a una persona."
+      },
+      {
+        "options": [
+          "waited",
+          "expected",
+          "looked",
+          "thought of"
+        ],
+        "answer": 1,
+        "explain_es": "\"Hotter than I expected\" = más caliente de lo que esperaba. \"Waited\" es aguardar a que algo pase, no tener una expectativa."
+      },
+      {
+        "options": [
+          "do",
+          "make",
+          "catch",
+          "get"
+        ],
+        "answer": 3,
+        "explain_es": "\"Get the chance\" = tener la oportunidad. \"Do\", \"make\" y \"catch\" no forman esta colocación con \"chance\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-05",
+    "level": "B1",
+    "title": "Why Cities Are Planting Trees",
+    "text": "In many cities around the world, local governments are planting thousands of trees in an effort to {1} the effects of rising temperatures. Medellín, for example, has created a network of 'green corridors' along its roads and streams, which has helped to bring down temperatures in some areas by up to two degrees. Trees provide shade, but they also {2} moisture into the air, which cools the surrounding streets. However, planting trees is not as simple as it sounds. City planners have to choose species that can {3} in difficult conditions, such as polluted air and dry soil. They also need to make sure that roots will not damage pipes or pavements. Above all, young trees need regular care, so projects only succeed if local residents {4} an active part in them. When people feel the trees belong to them, they are far more likely to look after them and {5} any damage to the authorities.",
+    "gaps": [
+      {
+        "options": [
+          "struggle",
+          "compete",
+          "argue",
+          "combat"
+        ],
+        "answer": 3,
+        "explain_es": "\"Combat the effects\" = combatir los efectos. \"Struggle\", \"compete\" y \"argue\" necesitan preposición (against, with) y no significan lo mismo."
+      },
+      {
+        "options": [
+          "throw",
+          "let",
+          "release",
+          "leave"
+        ],
+        "answer": 2,
+        "explain_es": "\"Release moisture into the air\" = liberar humedad al aire. \"Let\" necesitaría \"out\" y \"throw\" es lanzar algo físicamente."
+      },
+      {
+        "options": [
+          "stay",
+          "survive",
+          "hold",
+          "keep"
+        ],
+        "answer": 1,
+        "explain_es": "\"Survive in difficult conditions\" = sobrevivir en condiciones difíciles. \"Stay\", \"hold\" y \"keep\" necesitan otro complemento."
+      },
+      {
+        "options": [
+          "make",
+          "do",
+          "give",
+          "take"
+        ],
+        "answer": 3,
+        "explain_es": "La colocación es \"take an active part in\" = participar activamente. \"Make\", \"do\" y \"give\" no se combinan con \"part\" así."
+      },
+      {
+        "options": [
+          "tell",
+          "say",
+          "inform",
+          "report"
+        ],
+        "answer": 3,
+        "explain_es": "\"Report damage to the authorities\" = reportar daños. \"Tell\" e \"inform\" llevan a la persona como objeto (inform the authorities of…), y \"say\" no funciona."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-06",
+    "level": "B1",
+    "title": "Online Reviews: Can We Trust Them?",
+    "text": "Before booking a hotel or trying a new restaurant, most of us check online reviews. But how {1} are they? Research suggests that a significant number of reviews on popular websites are fake. Some businesses pay people to write positive comments, while others post negative reviews about their competitors. So what can we do to avoid being {2}? Experts recommend reading a wide range of reviews rather than {3} attention only to the star rating. Reviews that are extremely short or very general, such as 'Amazing place!', should be treated with caution. It is also worth checking when the reviews were posted: if dozens appear on the same day, something may be wrong. Finally, remember that people who have had a bad experience are more likely to write a review, so a few complaints shouldn't necessarily {4} you off. Reviews are a useful tool, but they should never {5} the place of your own judgement.",
+    "gaps": [
+      {
+        "options": [
+          "confident",
+          "certain",
+          "reliable",
+          "sure"
+        ],
+        "answer": 2,
+        "explain_es": "\"Reliable\" = confiable, describe las reseñas. \"Confident\", \"certain\" y \"sure\" describen cómo se siente una persona."
+      },
+      {
+        "options": [
+          "lied",
+          "fooled",
+          "cheated on",
+          "told"
+        ],
+        "answer": 1,
+        "explain_es": "\"Avoid being fooled\" = evitar ser engañado. \"Lied\" necesitaría \"to\" (lied to) y \"cheated on\" se usa para infidelidad."
+      },
+      {
+        "options": [
+          "taking",
+          "paying",
+          "putting",
+          "making"
+        ],
+        "answer": 1,
+        "explain_es": "La colocación es \"pay attention to\" = prestar atención. En español \"poner atención\", pero en inglés no se dice \"put attention\"."
+      },
+      {
+        "options": [
+          "put",
+          "send",
+          "take",
+          "get"
+        ],
+        "answer": 0,
+        "explain_es": "\"Put someone off\" = desanimar a alguien, quitarle las ganas. Unas pocas quejas no deberían desanimarte."
+      },
+      {
+        "options": [
+          "make",
+          "take",
+          "have",
+          "hold"
+        ],
+        "answer": 1,
+        "explain_es": "\"Take the place of\" = reemplazar. Las reseñas no deben reemplazar tu propio criterio."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-07",
+    "level": "B2",
+    "title": "The Four-Day Week Experiment",
+    "text": "When a mid-sized software company in Monterrey announced that it would move to a four-day week without cutting salaries, many observers predicted that productivity would {1}. Twelve months later, the results have proved them wrong. According to the company's own figures, output remained stable, while staff turnover fell by almost a third. Managers attribute this partly to the fact that employees, aware that the scheme was on trial, made a {2} effort to eliminate unnecessary meetings and distractions. Not everyone is convinced, however. Critics point out that the company operates in a sector where work can be measured in completed tasks rather than hours, and argue that the model would be far harder to {3} in hospitals, schools or factories. Others warn that squeezing five days' work into four could simply {4} to burnout in the long run. For now, the company has no intention of going back, and several of its competitors are said to be {5} the experiment with interest.",
+    "gaps": [
+      {
+        "options": [
+          "suffer",
+          "hurt",
+          "damage",
+          "harm"
+        ],
+        "answer": 0,
+        "explain_es": "\"Productivity would suffer\" = la productividad se vería afectada; \"suffer\" puede ir sin objeto. \"Damage\" y \"harm\" necesitan objeto."
+      },
+      {
+        "options": [
+          "aware",
+          "sensible",
+          "known",
+          "conscious"
+        ],
+        "answer": 3,
+        "explain_es": "\"Make a conscious effort\" = hacer un esfuerzo deliberado. \"Aware\" no va antes de \"effort\" y \"sensible\" significa sensato, no consciente."
+      },
+      {
+        "options": [
+          "implement",
+          "perform",
+          "achieve",
+          "accomplish"
+        ],
+        "answer": 0,
+        "explain_es": "\"Implement a model\" = implementar o aplicar un modelo. \"Achieve\" y \"accomplish\" se usan con metas, no con modelos."
+      },
+      {
+        "options": [
+          "result",
+          "cause",
+          "lead",
+          "bring"
+        ],
+        "answer": 2,
+        "explain_es": "\"Lead to burnout\" = llevar al agotamiento. \"Result\" iría con \"in\" y \"cause\" no lleva \"to\"."
+      },
+      {
+        "options": [
+          "seeing",
+          "looking",
+          "noticing",
+          "watching"
+        ],
+        "answer": 3,
+        "explain_es": "\"Watch something with interest\" = seguir algo con interés. \"Looking\" necesitaría \"at\" y \"seeing\" no expresa observación continua."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-08",
+    "level": "B2",
+    "title": "Saving Endangered Languages",
+    "text": "Of the roughly 7,000 languages spoken today, linguists estimate that nearly half are in {1} of disappearing by the end of the century. In Colombia alone, around 65 indigenous languages are still spoken, but several have fewer than a hundred speakers, most of them elderly. When the last fluent speaker of a language dies, a unique way of understanding the world is lost. In recent years, however, communities have begun to {2} back. Some have set up schools where children are taught in their ancestral language from an early age, while others work with universities to record stories, songs and traditional knowledge before it is too late. Technology is also playing a {3} role: apps and online dictionaries allow young people to practise wherever they are. Nevertheless, experts stress that recordings alone cannot keep a language alive. What really {4} is whether families continue to use it at home. Without that, even the best-funded project is unlikely to {5} a lasting difference.",
+    "gaps": [
+      {
+        "options": [
+          "risk",
+          "danger",
+          "threat",
+          "fear"
+        ],
+        "answer": 1,
+        "explain_es": "\"In danger of\" = en peligro de. \"Risk\" iría con \"at\" (at risk of) y \"threat\" con \"under\"."
+      },
+      {
+        "options": [
+          "give",
+          "take",
+          "fight",
+          "turn"
+        ],
+        "answer": 2,
+        "explain_es": "\"Fight back\" = defenderse, contraatacar. \"Give back\" es devolver y \"turn back\" es dar la vuelta."
+      },
+      {
+        "options": [
+          "raising",
+          "growing",
+          "enlarging",
+          "climbing"
+        ],
+        "answer": 1,
+        "explain_es": "\"A growing role\" = un papel cada vez mayor. \"Raising\" es transitivo (levantar algo) y \"climbing\" no se usa para \"role\"."
+      },
+      {
+        "options": [
+          "matters",
+          "worries",
+          "minds",
+          "cares"
+        ],
+        "answer": 0,
+        "explain_es": "\"What really matters is…\" = lo que realmente importa es… \"Minds\" y \"cares\" necesitan sujeto de persona."
+      },
+      {
+        "options": [
+          "do",
+          "make",
+          "take",
+          "give"
+        ],
+        "answer": 1,
+        "explain_es": "La colocación es \"make a difference\" = marcar la diferencia. No se dice \"do a difference\", aunque en español sea \"hacer\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-09",
+    "level": "C1",
+    "title": "The Paradox of Choice",
+    "text": "It has become something of a truism that more choice is always better. Yet a growing body of research suggests that, beyond a certain point, an abundance of options can be {1} rather than liberating. Faced with dozens of near-identical streaming services, phone plans or pension funds, many consumers do not weigh up the alternatives carefully; instead, they put off the decision altogether or {2} for whatever option is presented as the default. Psychologists call this 'choice overload', and its effects are not merely a matter of inconvenience. People who agonise over decisions tend to report lower satisfaction with the outcome, haunted by the nagging suspicion that a better option was within {3}. Critics have pointed out that several high-profile studies have failed to replicate, and that the effect appears to {4} heavily on context: experts, for instance, seem largely immune to it. Nonetheless, policymakers have eagerly embraced the idea, designing services so that the most beneficial option is selected automatically. Whether this represents sensible guidance or an unwelcome {5} on individual autonomy remains hotly debated.",
+    "gaps": [
+      {
+        "options": [
+          "stagnant",
+          "paralysing",
+          "immobile",
+          "inert"
+        ],
+        "answer": 1,
+        "explain_es": "\"Paralysing\" describe el efecto en las personas (paralizan al decidir), en contraste con \"liberating\". Los distractores describen cosas quietas, no su efecto."
+      },
+      {
+        "options": [
+          "agree",
+          "resolve",
+          "decide",
+          "settle"
+        ],
+        "answer": 3,
+        "explain_es": "\"Settle for\" = conformarse con algo. \"Decide\" iría con \"on\" y \"agree\" con \"to\" u \"on\"."
+      },
+      {
+        "options": [
+          "hold",
+          "hand",
+          "reach",
+          "touch"
+        ],
+        "answer": 2,
+        "explain_es": "\"Within reach\" = al alcance. Las otras combinaciones (within hold/hand/touch) no existen."
+      },
+      {
+        "options": [
+          "base",
+          "hang",
+          "depend",
+          "weigh"
+        ],
+        "answer": 2,
+        "explain_es": "\"Depend heavily on\" = depender mucho de. \"Weigh heavily on\" significa pesar o agobiar, y \"base\" necesitaría pasiva (be based on)."
+      },
+      {
+        "options": [
+          "encroachment",
+          "encounter",
+          "enclosure",
+          "engagement"
+        ],
+        "answer": 0,
+        "explain_es": "\"An encroachment on autonomy\" = una intromisión en la autonomía. Los distractores se parecen en forma pero no significan invadir un derecho."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-10",
+    "level": "C1",
+    "title": "Rethinking the Value of Failure",
+    "text": "In start-up culture, failure has been rebranded as a badge of honour. Founders speak openly about ventures that collapsed, and conferences devoted to 'celebrating failure' attract large audiences. On the face of it, this shift is welcome: a fear of failing can {1} innovation, discouraging people from taking the risks that genuine progress requires. Yet some commentators argue that the pendulum has swung too far. Romanticising failure, they suggest, {2} over the very real costs it can carry: lost savings, damaged relationships and, for those without a financial safety net, years of hardship. It is easy to describe a failed company as a 'learning experience' when one's family can {3} the losses. Nor is there much evidence that failure in itself breeds success; what matters is whether people reflect on what went wrong. A more balanced view would treat failure neither as a disgrace nor as a {4} of passage, but as an outcome to be analysed honestly. Such an approach would also {5} attention to the structural factors, such as family wealth and access to credit, that determine who can afford to fail in the first place.",
+    "gaps": [
+      {
+        "options": [
+          "muffle",
+          "mute",
+          "hush",
+          "stifle"
+        ],
+        "answer": 3,
+        "explain_es": "\"Stifle innovation\" = asfixiar o frenar la innovación. \"Muffle\", \"mute\" y \"hush\" se refieren a sonidos."
+      },
+      {
+        "options": [
+          "hands",
+          "glosses",
+          "looks",
+          "runs"
+        ],
+        "answer": 1,
+        "explain_es": "\"Gloss over\" = pasar por alto o minimizar algo incómodo. \"Look over\" es revisar y \"run over\" es repasar o atropellar."
+      },
+      {
+        "options": [
+          "soak",
+          "absorb",
+          "drink",
+          "digest"
+        ],
+        "answer": 1,
+        "explain_es": "\"Absorb the losses\" = asumir las pérdidas sin problema. \"Soak\" y \"digest\" no forman colocación con \"losses\"."
+      },
+      {
+        "options": [
+          "right",
+          "rite",
+          "route",
+          "ride"
+        ],
+        "answer": 1,
+        "explain_es": "\"A rite of passage\" = un rito de iniciación. \"Right\" suena parecido pero significa derecho; es la trampa típica."
+      },
+      {
+        "options": [
+          "draw",
+          "pull",
+          "lift",
+          "take"
+        ],
+        "answer": 0,
+        "explain_es": "\"Draw attention to\" = llamar la atención sobre algo. \"Pull\" y \"lift\" no se combinan con \"attention\" en este sentido."
+      }
+    ]
+  }
+]

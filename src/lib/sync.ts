@@ -9,6 +9,7 @@ import { startNotesSync } from '@/features/notes/sync';
 import { useWords, wordsSnapshot, cleanWords, mergeWords } from '@/store/words';
 import { useStudy, studySnapshot, cleanStudy, mergeStudy, initialStudy } from '@/store/study';
 import { useNotes } from '@/store/notes';
+import { useExamHistory, cleanHistory, mergeHistory } from '@/store/examHistory';
 
 /**
  * Keeps the learner's progress in `public.learner_state` (see
@@ -45,7 +46,7 @@ async function pull(userId: string) {
     return retryPull(userId);
   }
   if (useAuth.getState().session?.user.id !== userId) return;
-  const remote = (data?.state ?? null) as (ProgressData & { plan?: unknown; avatar?: { config?: unknown; updatedAt?: unknown }; gameSessions?: unknown; defenders?: unknown; words?: unknown; study?: unknown }) | null;
+  const remote = (data?.state ?? null) as (ProgressData & { plan?: unknown; avatar?: { config?: unknown; updatedAt?: unknown }; gameSessions?: unknown; defenders?: unknown; words?: unknown; study?: unknown; examHistory?: unknown }) | null;
   if (remote) {
     applying = true;
     useProgress.getState().replace(mergeProgress(snapshot(), remote));
@@ -68,6 +69,8 @@ async function pull(userId: string) {
     if (rw) useWords.getState().replace(mergeWords(wordsSnapshot(), rw));
     const rs = cleanStudy(remote.study);
     if (rs) useStudy.getState().replace(mergeStudy(studySnapshot(), rs));
+    const rh = cleanHistory(remote.examHistory);
+    if (rh?.length) useExamHistory.getState().replace(mergeHistory(useExamHistory.getState().entries, rh));
     applying = false;
   }
   pulledFor = userId;
@@ -79,7 +82,7 @@ async function push(userId: string): Promise<boolean> {
   try {
     const { error } = await supabase
       .from('learner_state')
-      .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders, words: wordsSnapshot(), study: studySnapshot() }, updated_at: new Date().toISOString() });
+      .upsert({ user_id: userId, state: { ...snapshot(), plan: planSnapshot(), avatar: { config: useAvatar.getState().config, updatedAt: useAvatar.getState().updatedAt }, gameSessions: useGames.getState().sessions.slice(0, 120), defenders: useGames.getState().defenders, words: wordsSnapshot(), study: studySnapshot(), examHistory: useExamHistory.getState().entries }, updated_at: new Date().toISOString() });
     if (error) console.warn('[sync] push failed:', error.message);
     return !error;
   } catch (e) {
@@ -147,6 +150,7 @@ export function startSync() {
   useAvatar.subscribe(schedule);
   useWords.subscribe(schedule);
   useStudy.subscribe(schedule);
+  useExamHistory.subscribe(schedule);
   useGames.subscribe((st, prev) => {
     if (st.sessions !== prev.sessions || st.defenders !== prev.defenders) schedule();
   });

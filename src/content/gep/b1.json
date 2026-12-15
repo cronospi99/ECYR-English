@@ -1,0 +1,1980 @@
+{
+  "level": "B1",
+  "title": "GEP B1 · Practice test 1",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "You will hear ten short conversations or recordings. For each one, choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-b1-l1-01",
+          "context": "You will hear a woman talking to a shop assistant.",
+          "lines": [
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Hi. I bought this jacket here last week, but I'd like to return it, please."
+            },
+            {
+              "speaker": "Assistant",
+              "voice": "male",
+              "text": "Of course. Is there a problem with it? Is it the wrong size?"
+            },
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "No, the size is fine, and I love the colour. But one of the zips has already broken, and I've only worn it twice."
+            },
+            {
+              "speaker": "Assistant",
+              "voice": "male",
+              "text": "Oh, I'm sorry about that. Have you got the receipt? I can give you your money back or change it for a new one."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-01-q",
+              "q": "Why does the woman want to return the jacket?",
+              "options": [
+                "It's too small for her.",
+                "She doesn't like the colour.",
+                "One of the zips is broken.",
+                "It was too expensive."
+              ],
+              "answer": 2,
+              "explain_es": "Ella dice: \"one of the zips has already broken\". La talla y el color le parecen bien (\"the size is fine, and I love the colour\"), así que las opciones de talla y color son trampas.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-02",
+          "context": "You will hear a teacher talking to her students at the end of a class.",
+          "lines": [
+            {
+              "speaker": "Ms Ortiz",
+              "voice": "female",
+              "text": "Before you go, remember that Friday's test has been moved. It'll be on Monday instead, because the computer room is being used for another exam."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "So do we still need to hand in the essay on Friday?"
+            },
+            {
+              "speaker": "Ms Ortiz",
+              "voice": "female",
+              "text": "Yes, the essay deadline hasn't changed. You can bring it to class or email it to me."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-02-q",
+              "q": "What has changed?",
+              "options": [
+                "The day of the test.",
+                "The deadline for the essay.",
+                "The room for the class.",
+                "The way to send the essay."
+              ],
+              "answer": 0,
+              "explain_es": "La profesora dice que el examen del viernes \"has been moved\" al lunes. La fecha del ensayo no cambia (\"the essay deadline hasn't changed\").",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-03",
+          "context": "You will hear a man phoning a health centre.",
+          "lines": [
+            {
+              "speaker": "Nora",
+              "voice": "female",
+              "text": "Good morning, Riverside Health Centre. How can I help you?"
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Hi. I'd like to see Dr Patel, please. I've had a bad cough for about two weeks."
+            },
+            {
+              "speaker": "Nora",
+              "voice": "female",
+              "text": "I'm afraid Dr Patel is fully booked until Thursday. But Dr Gómez has a free appointment this afternoon at a quarter past four."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Actually, this afternoon is better for me. I'll take that one, thanks."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-03-q",
+              "q": "When will the man see a doctor?",
+              "options": [
+                "This morning.",
+                "This afternoon.",
+                "On Thursday.",
+                "In two weeks."
+              ],
+              "answer": 1,
+              "explain_es": "Felipe acepta la cita con el Dr. Gómez \"this afternoon at a quarter past four\". El jueves es cuando el Dr. Patel tiene espacio, pero él no elige esa opción.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-04",
+          "context": "You will hear two colleagues talking in an office.",
+          "lines": [
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Have you got the report for the meeting? I thought you were going to print it."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "I was, but the printer on this floor isn't working again. Someone from IT is coming to fix it after lunch."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "But the meeting starts at twelve. Could we use the one downstairs?"
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "Good idea. If I send it now, it'll be ready in five minutes. I'll go down and get it."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-04-q",
+              "q": "What is the woman going to do?",
+              "options": [
+                "Wait for IT to repair the printer.",
+                "Move the meeting to the afternoon.",
+                "Print the report on another floor.",
+                "Email the report to everyone."
+              ],
+              "answer": 2,
+              "explain_es": "Daniel propone usar la impresora de abajo (\"the one downstairs\") y Sofía acepta: \"I'll go down and get it\". \"Send it\" significa enviarlo a la impresora, no por correo.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-05",
+          "context": "You will hear an announcement at a train station.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Attention, please. The ten fifteen train to Manchester is running about twenty-five minutes late because of a problem with the signals. Passengers travelling to Leeds should not wait for this train. Instead, please take the ten thirty service from platform four, which will leave on time. We're sorry for any inconvenience."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-05-q",
+              "q": "What should passengers going to Leeds do?",
+              "options": [
+                "Wait twenty-five minutes for the Manchester train.",
+                "Take a train from platform four.",
+                "Ask for their money back.",
+                "Change trains in Manchester."
+              ],
+              "answer": 1,
+              "explain_es": "El anuncio dice que los pasajeros a Leeds no deben esperar ese tren y que tomen \"the ten thirty service from platform four\". Los 25 minutos son el retraso del tren a Manchester.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-06",
+          "context": "You will hear part of a local radio programme.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "And now some city news. From next month, our car-free Sunday will be longer. Until now, cars haven't been allowed on the main avenue between eight and twelve. From June, the avenue will be closed to cars until three in the afternoon, so cyclists and runners will have more time to enjoy it. The city council says that air quality has improved since the programme started."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-06-q",
+              "q": "What is changing?",
+              "options": [
+                "Cars will be allowed on the avenue on Sundays.",
+                "The avenue will be closed to cars for more hours.",
+                "The car-free programme will start next month.",
+                "Cyclists will have to use a different avenue."
+              ],
+              "answer": 1,
+              "explain_es": "Antes la avenida se cerraba de ocho a doce y desde junio estará cerrada \"until three in the afternoon\": más horas sin carros. El programa ya existe, no empieza el próximo mes.",
+              "focus": "gist"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-07",
+          "context": "You will hear two friends talking about a phone.",
+          "lines": [
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "Is that a new phone? I thought you said you'd never spend that much money on a phone."
+            },
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "I didn't! My old one stopped charging, and my brother gave me this one. He's just bought the latest model."
+            },
+            {
+              "speaker": "Valentina",
+              "voice": "female",
+              "text": "Lucky you. Does it work well?"
+            },
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "Mostly. The battery doesn't last as long as I'd like, but the camera's amazing."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-07-q",
+              "q": "How did the man get his phone?",
+              "options": [
+                "He bought the latest model.",
+                "He had his old phone repaired.",
+                "He exchanged his old phone for it.",
+                "His brother gave it to him."
+              ],
+              "answer": 3,
+              "explain_es": "Julián dice: \"my brother gave me this one\". Quien compró el último modelo fue el hermano, no él.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-08",
+          "context": "You will hear a student asking about the university library.",
+          "lines": [
+            {
+              "speaker": "Mateo",
+              "voice": "male",
+              "text": "Excuse me, can I borrow these three books? I'm a new student, so I haven't got my card yet."
+            },
+            {
+              "speaker": "Ruth",
+              "voice": "female",
+              "text": "I'm afraid you can't take books home without a card. But you can read them here, and there's a photocopier upstairs."
+            },
+            {
+              "speaker": "Mateo",
+              "voice": "male",
+              "text": "Oh, okay. How long does it take to get a card?"
+            },
+            {
+              "speaker": "Ruth",
+              "voice": "female",
+              "text": "If you fill in this form today, it'll be ready tomorrow morning."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-08-q",
+              "q": "What can the student do today?",
+              "options": [
+                "Read the books in the library.",
+                "Take the books home.",
+                "Collect his library card.",
+                "Borrow only one of the books."
+              ],
+              "answer": 0,
+              "explain_es": "Sin carné no puede llevarse libros, pero la bibliotecaria dice \"you can read them here\". El carné estará listo mañana, no hoy.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-09",
+          "context": "You will hear a woman talking to a friend about exercise.",
+          "lines": [
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "I've started running to work twice a week. It's about four kilometres."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "Really? Don't you arrive hot and tired?"
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Well, there are showers at the office, so that's not a problem. And honestly, I feel much more awake in the mornings. I just wish I'd started years ago."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-09-q",
+              "q": "How does the woman feel about running to work?",
+              "options": [
+                "She finds it too tiring.",
+                "She's worried about arriving late.",
+                "She's very positive about it.",
+                "She wants to stop because there are no showers."
+              ],
+              "answer": 2,
+              "explain_es": "Isabel dice que se siente \"much more awake\" y que ojalá hubiera empezado antes (\"I wish I'd started years ago\"): su actitud es muy positiva. Sí hay duchas en la oficina.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l1-10",
+          "context": "You will hear a telephone message.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Hello, this is Patricia Ruiz from GreenTech Solutions. I'm calling about your application for the sales assistant position. We'd like to invite you to an interview next Wednesday at ten. If that time isn't convenient, please call me back on this number before Friday. Oh, and please bring a copy of your diploma with you. Thanks. Bye."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l1-10-q",
+              "q": "Why is the woman calling?",
+              "options": [
+                "To offer the listener a job.",
+                "To ask the listener to send a diploma by email.",
+                "To invite the listener to an interview.",
+                "To change the time of an interview."
+              ],
+              "answer": 2,
+              "explain_es": "El propósito del mensaje es \"invite you to an interview next Wednesday at ten\". Todavía no ofrece el trabajo, y el diploma hay que llevarlo a la entrevista, no enviarlo.",
+              "focus": "purpose"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "You will hear three longer recordings. For each question, choose the correct answer. The questions follow the order of the recording. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-b1-l2-a",
+          "context": "You will hear a woman talking to a group of students about a volunteer programme.",
+          "lines": [
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Good morning, everyone. My name's Andrea, and I coordinate a volunteer programme called Clean Coast, here in Santa Marta. Thanks for inviting me to your school."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "The programme started four years ago, when a group of fishermen noticed that more and more plastic was ending up in their nets. At first there were only twelve of us. Now we have more than three hundred volunteers, and most of them are students like you."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "So, what do volunteers actually do? Well, every Saturday morning we clean a different beach. We start at seven, because it gets really hot after ten. Everything we collect is separated and weighed, and the information is sent to a university in Bogotá, which studies where the rubbish comes from."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "You might think that the biggest problem is plastic bottles, but actually it isn't. The thing we find most often is bottle tops, followed by cigarette ends. Last year we picked up almost forty thousand bottle tops."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "If you'd like to join, you need to be at least fifteen, and if you're under eighteen, a parent has to sign a form. We provide gloves and bags, but please bring your own water bottle and a hat. We don't want to create more rubbish while we're cleaning!"
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "One more thing. Volunteers who come to at least ten clean-ups receive a certificate, which can be really useful when you apply for university or for a job. Okay, does anyone have any questions?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l2-a-1",
+              "q": "Why did the programme start?",
+              "options": [
+                "A school asked for help with a project.",
+                "Fishermen saw more plastic in their nets.",
+                "A university wanted to study rubbish.",
+                "Tourists complained about dirty beaches."
+              ],
+              "answer": 1,
+              "explain_es": "Andrea dice que empezó cuando unos pescadores notaron que \"more and more plastic was ending up in their nets\". La universidad solo recibe la información después.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-a-2",
+              "q": "Why do the clean-ups start at seven o'clock?",
+              "options": [
+                "The beaches are empty at that time.",
+                "Most volunteers have classes later.",
+                "It's too hot later in the morning.",
+                "The rubbish is easier to see."
+              ],
+              "answer": 2,
+              "explain_es": "Empiezan a las siete \"because it gets really hot after ten\". Las otras razones no se mencionan.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-a-3",
+              "q": "What do volunteers find most often on the beaches?",
+              "options": [
+                "Plastic bottles.",
+                "Cigarette ends.",
+                "Old fishing nets.",
+                "Bottle tops."
+              ],
+              "answer": 3,
+              "explain_es": "\"The thing we find most often is bottle tops\". Las botellas de plástico son la trampa: ella dice que no son el mayor problema, y las colillas van en segundo lugar.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-a-4",
+              "q": "What does a sixteen-year-old need in order to join?",
+              "options": [
+                "A parent who comes to the beach too.",
+                "A form signed by a parent.",
+                "Their own gloves and bags.",
+                "A letter from their school."
+              ],
+              "answer": 1,
+              "explain_es": "Para menores de 18: \"a parent has to sign a form\". Los guantes y bolsas los da el programa, así que no hace falta llevarlos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-a-5",
+              "q": "What do volunteers receive after ten clean-ups?",
+              "options": [
+                "A certificate.",
+                "A free hat.",
+                "A place at university.",
+                "A paid job with the programme."
+              ],
+              "answer": 0,
+              "explain_es": "\"Volunteers who come to at least ten clean-ups receive a certificate\", que puede servir para aplicar a la universidad, pero no garantiza un cupo.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l2-b",
+          "context": "You will hear a radio interview with a young software developer.",
+          "lines": [
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "Today on Tech Talk I'm with Sebastián Muñoz, a software developer from Cali whose app, MoveBreak, has been downloaded more than half a million times. Welcome, Sebastián."
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "Thanks, Emma. It's great to be here."
+            },
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "So, what does MoveBreak do, exactly?"
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "Basically, it reminds people who work at a computer to stand up and move. Every fifty minutes it shows a short video with simple exercises for your neck, back and eyes. They only take three minutes."
+            },
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "And where did the idea come from?"
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "From my own back, actually! A couple of years ago I was working twelve hours a day, and I started getting terrible back pain. My physiotherapist told me that if I didn't change my habits, it would get worse. So I wrote a little program just for myself. Then my colleagues asked if they could use it too."
+            },
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "And now it's a business. Has it been difficult?"
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "Well, the hardest part hasn't been the technology. It's been getting people to actually use the reminders. Lots of users switched them off after a week. So we added a points system, and now teams in the same company can compete with each other. That's made a big difference."
+            },
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "What's next for MoveBreak?"
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "We're working on a version for schools. Teachers have told us that students sit for too long too, so it should be ready by next year."
+            },
+            {
+              "speaker": "Emma",
+              "voice": "female",
+              "text": "Sebastián Muñoz, thank you very much."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l2-b-1",
+              "q": "What does the app do?",
+              "options": [
+                "It connects users with a physiotherapist.",
+                "It counts how many hours people work.",
+                "It plays relaxing music every hour.",
+                "It reminds people to move and do short exercises."
+              ],
+              "answer": 3,
+              "explain_es": "Sebastián explica que la app \"reminds people who work at a computer to stand up and move\" con videos cortos de ejercicios cada 50 minutos.",
+              "focus": "gist"
+            },
+            {
+              "id": "gep-b1-l2-b-2",
+              "q": "Why did Sebastián first write the program?",
+              "options": [
+                "He had back pain from working long hours.",
+                "His company asked him to do it.",
+                "He wanted to start his own business.",
+                "His colleagues needed help with their work."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que la idea vino \"from my own back\": trabajaba doce horas al día y tenía dolor de espalda, así que lo escribió \"just for myself\". Los colegas lo pidieron después.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-b-3",
+              "q": "According to Sebastián, what has been the most difficult part?",
+              "options": [
+                "Developing the technology.",
+                "Finding enough money.",
+                "Making people keep using the reminders.",
+                "Competing with bigger companies."
+              ],
+              "answer": 2,
+              "explain_es": "\"The hardest part hasn't been the technology. It's been getting people to actually use the reminders\". La tecnología es justamente lo que él descarta.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-b-4",
+              "q": "What helped to solve this problem?",
+              "options": [
+                "Making the videos shorter.",
+                "A competition between teams.",
+                "Sending fewer reminders.",
+                "Offering a free version."
+              ],
+              "answer": 1,
+              "explain_es": "Añadieron un sistema de puntos para que \"teams in the same company can compete with each other\", y eso \"made a big difference\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-b-5",
+              "q": "What is the company planning to do?",
+              "options": [
+                "Create an app for physiotherapists.",
+                "Add longer exercise videos.",
+                "Open an office in another city.",
+                "Make a version for schools."
+              ],
+              "answer": 3,
+              "explain_es": "Al final dice: \"We're working on a version for schools\", porque los estudiantes también pasan mucho tiempo sentados.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-l2-c",
+          "context": "You will hear three university students planning a group presentation.",
+          "lines": [
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Okay, so the presentation is on the twentieth. Have you both read the article about electric buses that the professor sent us?"
+            },
+            {
+              "speaker": "Marcus",
+              "voice": "male",
+              "text": "I've read it, yeah. I thought it was really interesting, especially the part about cities in Latin America."
+            },
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "I haven't finished it yet, sorry. I've had two exams this week. I'll read it tonight, I promise."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "No worries. So, how should we divide the work? I was thinking each of us could do one part: the advantages, the problems, and the future."
+            },
+            {
+              "speaker": "Marcus",
+              "voice": "male",
+              "text": "Sounds good. I'd like to do the problems, if that's okay. The article said the batteries are really expensive, and I want to find out more about that."
+            },
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "Then I'll take the future. I'm going to interview my uncle. He works for the transport company in Medellín, so he can tell us what they're planning."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Perfect, that leaves the advantages for me. What about the slides? Shall we each make our own?"
+            },
+            {
+              "speaker": "Marcus",
+              "voice": "male",
+              "text": "If we do that, they'll all look different. I think one person should design all of them."
+            },
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "I'm happy to do that. I used a great design tool for my last project."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Great. So let's send Ana our information by Monday. And shall we practise together on the eighteenth, two days before?"
+            },
+            {
+              "speaker": "Marcus",
+              "voice": "male",
+              "text": "The eighteenth's fine for me, but not in the morning. I work until one."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Let's say three o'clock in the library, then."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b1-l2-c-1",
+              "q": "Why hasn't Ana finished reading the article?",
+              "options": [
+                "She didn't get the professor's email.",
+                "She thought it was too long.",
+                "She has had exams this week.",
+                "She has been working every day."
+              ],
+              "answer": 2,
+              "explain_es": "Ana se disculpa y explica: \"I've had two exams this week\". Quien trabaja es Marcus, no Ana.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-c-2",
+              "q": "Which part of the presentation will Marcus prepare?",
+              "options": [
+                "The advantages.",
+                "The problems.",
+                "The future.",
+                "The slides."
+              ],
+              "answer": 1,
+              "explain_es": "Marcus dice: \"I'd like to do the problems\", porque quiere investigar el costo de las baterías. Lucía hace las ventajas, Ana el futuro y las diapositivas.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-c-3",
+              "q": "Why does Ana want to interview her uncle?",
+              "options": [
+                "He knows about a transport company's plans.",
+                "He wrote the article about electric buses.",
+                "He drives an electric bus in Medellín.",
+                "He has studied the cost of batteries."
+              ],
+              "answer": 0,
+              "explain_es": "Su tío \"works for the transport company in Medellín, so he can tell us what they're planning\", útil para la parte del futuro. No se dice que maneje un bus.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-c-4",
+              "q": "What do they decide about the slides?",
+              "options": [
+                "Each student will make their own.",
+                "Marcus will find a design tool.",
+                "The professor will check them first.",
+                "Ana will design all of them."
+              ],
+              "answer": 3,
+              "explain_es": "Marcus propone que una sola persona diseñe todo y Ana responde \"I'm happy to do that\". La opción de que cada uno haga las suyas es la que rechazan.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-l2-c-5",
+              "q": "When will they practise the presentation?",
+              "options": [
+                "On Monday in the library.",
+                "On the eighteenth in the morning.",
+                "On the eighteenth in the afternoon.",
+                "On the twentieth at one o'clock."
+              ],
+              "answer": 2,
+              "explain_es": "Acuerdan el dieciocho, pero no en la mañana porque Marcus trabaja hasta la una; Lucía propone \"three o'clock in the library\", es decir, en la tarde.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the seven short texts. For each text, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-b1-r1-1",
+          "title": "Sports centre notice",
+          "genre": "notice",
+          "text": "SWIMMING POOL\nThe pool will be closed from Monday 3rd to Wednesday 5th while the water system is being repaired. During this time, members can use the pool at our Northside centre free of charge. Just show your membership card at reception. Yoga and spinning classes will continue as normal.",
+          "questions": [
+            {
+              "id": "gep-b1-r1-1-q",
+              "q": "What does the notice say?",
+              "options": [
+                "All classes are cancelled for three days.",
+                "Members can swim at another centre without paying.",
+                "Members need a new card to use the Northside centre.",
+                "The pool will open again on Monday."
+              ],
+              "answer": 1,
+              "explain_es": "El aviso dice que los socios pueden usar la piscina de Northside \"free of charge\" mostrando su carné. Las clases de yoga y spinning siguen normales.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-2",
+          "title": "Text message",
+          "genre": "text message",
+          "text": "Hi Marta, I've just left the office but the traffic is terrible, so I won't get to the restaurant before 8. Don't wait for me to order. Get the vegetable pizza for me if they still have it. If not, anything without meat is fine. Sorry! Diego",
+          "questions": [
+            {
+              "id": "gep-b1-r1-2-q",
+              "q": "What does Diego want Marta to do?",
+              "options": [
+                "Wait until he arrives before ordering.",
+                "Meet him at his office.",
+                "Choose a different restaurant.",
+                "Order a meal without meat for him."
+              ],
+              "answer": 3,
+              "explain_es": "Diego escribe \"Don't wait for me to order\" y le pide la pizza de verduras o \"anything without meat\". La primera opción dice lo contrario.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-3",
+          "title": "Online course",
+          "genre": "advertisement",
+          "text": "ONLINE COURSE: Digital Skills for Work\nLearn how to use spreadsheets, write professional emails and keep your data safe online. The course is free for all registered students and takes about 20 hours. You can study at your own pace, but you must complete it by 30 November to receive a certificate. Sign up through the student portal.",
+          "questions": [
+            {
+              "id": "gep-b1-r1-3-q",
+              "q": "What is true about the course?",
+              "options": [
+                "Students have to pay a small fee.",
+                "Classes take place on fixed days.",
+                "Students must finish by a certain date to get a certificate.",
+                "It is only for teachers."
+              ],
+              "answer": 2,
+              "explain_es": "El texto dice \"you must complete it by 30 November to receive a certificate\". Es gratis y cada uno estudia a su ritmo (\"at your own pace\"), sin días fijos.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-4",
+          "title": "Medicine label",
+          "genre": "label",
+          "text": "Take one tablet twice a day, after meals. Do not take more than four tablets in 24 hours. Do not drive if you feel sleepy. If your symptoms have not improved after five days, speak to your doctor. Keep out of the reach of children.",
+          "questions": [
+            {
+              "id": "gep-b1-r1-4-q",
+              "q": "What does the label tell you?",
+              "options": [
+                "Contact a doctor if you still feel ill after five days.",
+                "Take the tablets before you eat.",
+                "You must not drive at all while taking these tablets.",
+                "Take four tablets every day."
+              ],
+              "answer": 0,
+              "explain_es": "La etiqueta dice \"If your symptoms have not improved after five days, speak to your doctor\". Solo prohíbe manejar si hay sueño, y la dosis es una tableta dos veces al día, después de comer.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-5",
+          "title": "Lost backpack",
+          "genre": "social media post",
+          "text": "Has anyone found a black backpack on the 7:40 bus from Chapinero to the university this morning? It has my laptop and all my notes for Friday's exam inside. I think I left it under a seat at the back. Please message me if you've seen it. There's a reward! Simón",
+          "questions": [
+            {
+              "id": "gep-b1-r1-5-q",
+              "q": "Why did Simón write this post?",
+              "options": [
+                "To sell his old laptop.",
+                "To ask for help finding something he lost.",
+                "To complain about the bus service.",
+                "To offer his notes to other students."
+              ],
+              "answer": 1,
+              "explain_es": "Simón pregunta si alguien encontró su mochila negra y pide \"Please message me if you've seen it\": quiere recuperar algo que perdió.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-6",
+          "title": "Message to staff",
+          "genre": "notice",
+          "text": "To all staff: From next week, the office will start a paperless policy. Please print documents only when it is really necessary. All meeting notes will be shared online instead. The recycling bins have been moved next to the kitchen. Thanks for helping us reduce our environmental impact. Facilities Team",
+          "questions": [
+            {
+              "id": "gep-b1-r1-6-q",
+              "q": "What are staff asked to do?",
+              "options": [
+                "Use the kitchen less often.",
+                "Bring their own recycling bins.",
+                "Write meeting notes by hand.",
+                "Print only when they really need to."
+              ],
+              "answer": 3,
+              "explain_es": "El aviso pide \"print documents only when it is really necessary\". Las notas de reuniones se compartirán en línea, no a mano.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r1-7",
+          "title": "Job advertisement",
+          "genre": "advertisement",
+          "text": "PART-TIME JOB: Café assistant\nWe're looking for a friendly person to work at weekends (Saturday and Sunday, 8 am to 2 pm). No experience is needed because full training will be given, but you must speak basic English, as many of our customers are tourists. Send your CV to the email address below.",
+          "questions": [
+            {
+              "id": "gep-b1-r1-7-q",
+              "q": "What do people who apply for the job need?",
+              "options": [
+                "Experience of working in a café.",
+                "To be free every day of the week.",
+                "Some knowledge of English.",
+                "A training certificate."
+              ],
+              "answer": 2,
+              "explain_es": "El anuncio exige \"you must speak basic English\". No piden experiencia (\"No experience is needed\") y el trabajo es solo los fines de semana.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the two texts and answer the questions. For each question, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-b1-r2-a",
+          "title": "Six months of working from home: what I've learned",
+          "genre": "blog post",
+          "text": "When my company told us last March that we could work from home three days a week, I was delighted. I live in Soacha, and my journey to the office in Bogotá used to take almost two hours each way. Suddenly, I had four extra hours on those days. I imagined myself cooking healthy meals, going to the gym and finally reading all the books on my shelf.\n\nThe reality was a bit different. During the first few weeks, I worked longer hours than ever. Because my laptop was always on the kitchen table, I kept checking emails late at night. I also stopped moving: some days I only walked from my bed to the table and back. By the end of the first month I had backache and I was sleeping badly.\n\nA colleague suggested some simple changes, and they have really helped. First, I bought a small desk and put it in the corner of my bedroom, so work has its own space. Second, I now switch off my laptop at six o'clock and I don't turn it on again until the next morning. Third, I go for a twenty-minute walk before I start work, as if I were travelling to the office.\n\nI'm not going to pretend it's perfect. I miss chatting to my colleagues, and video calls aren't the same as having lunch together. That's why I actually enjoy my two days in the office now, even with the long journey.\n\nIf your company has offered you the chance to work from home, my advice is simple: take it, but set some rules from the first day.",
+          "questions": [
+            {
+              "id": "gep-b1-r2-a-1",
+              "q": "Why was the writer happy about the company's new policy?",
+              "options": [
+                "The writer would spend less time travelling.",
+                "The writer would earn more money.",
+                "The writer could move to Bogotá.",
+                "The writer would have less work to do."
+              ],
+              "answer": 0,
+              "explain_es": "El viaje a la oficina tomaba casi dos horas en cada sentido, así que trabajar en casa le daba \"four extra hours\" esos días.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-a-2",
+              "q": "What happened during the writer's first month at home?",
+              "options": [
+                "The writer read more books than before.",
+                "The writer's laptop stopped working.",
+                "The writer worked longer hours and became less active.",
+                "The writer started going to bed earlier."
+              ],
+              "answer": 2,
+              "explain_es": "El párrafo 2 dice \"I worked longer hours than ever\" e \"I also stopped moving\". Leer libros era lo que imaginaba, no lo que pasó.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-a-3",
+              "q": "Why did the writer put a desk in the bedroom?",
+              "options": [
+                "The kitchen table was too small.",
+                "A colleague gave the writer a desk.",
+                "The bedroom is quieter than the kitchen.",
+                "To keep work in a separate space."
+              ],
+              "answer": 3,
+              "explain_es": "El escritor pone el escritorio en la habitación \"so work has its own space\". El colega sugirió cambios, pero no regaló el escritorio.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-a-4",
+              "q": "What does the writer do before starting work now?",
+              "options": [
+                "Checks emails in the kitchen.",
+                "Goes for a short walk.",
+                "Travels to the office.",
+                "Has breakfast with colleagues."
+              ],
+              "answer": 1,
+              "explain_es": "\"I go for a twenty-minute walk before I start work, as if I were travelling to the office\": camina como si fuera a la oficina, pero no va.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-a-5",
+              "q": "What is the writer's main advice?",
+              "options": [
+                "Only work from home if your journey is long.",
+                "Use your extra time to do more exercise.",
+                "Accept the offer, but make clear rules immediately.",
+                "Go back to the office as soon as you can."
+              ],
+              "answer": 2,
+              "explain_es": "El último párrafo resume el consejo: \"take it, but set some rules from the first day\".",
+              "focus": "gist"
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-r2-b",
+          "title": "The school that makes its own electricity",
+          "genre": "news article",
+          "text": "When the electricity bills at Colegio La Esperanza, a secondary school near Villavicencio, became too expensive, the head teacher, Marta Lozano, decided to try something different. Three years ago, forty solar panels were installed on the roof of the sports hall. Today the school produces most of the electricity it needs.\n\nThe project wasn't cheap. The panels cost about 120 million pesos, and the school couldn't pay for them alone. Part of the money was raised by parents, who organised food fairs and concerts, and the rest was given by a local energy company. \"At first, some people thought it was a waste of money,\" says Ms Lozano. \"Now nobody says that.\"\n\nThe savings have been impressive. The school used to spend around four million pesos a month on electricity. Now it spends less than one million. The money that has been saved is used to buy books and new computers for the library.\n\nThe panels have also changed what happens in the classroom. Science teachers use the system to teach students about energy, and every class checks a screen in the main corridor that shows how much electricity is being produced. A group of older students has even started a club that visits other schools to explain how the system works.\n\n\"If every school in the region did the same, the difference for the environment would be enormous,\" says sixteen-year-old club member Juan Pablo Torres. \"And schools would have more money for the things that really matter.\"\n\nThree other schools in the area are now planning similar projects.",
+          "questions": [
+            {
+              "id": "gep-b1-r2-b-1",
+              "q": "Why did the head teacher decide to install solar panels?",
+              "options": [
+                "A company offered the school free panels.",
+                "Students asked for a science project.",
+                "The sports hall needed a new roof.",
+                "Electricity had become too expensive."
+              ],
+              "answer": 3,
+              "explain_es": "El texto empieza: \"When the electricity bills ... became too expensive, the head teacher ... decided to try something different\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-b-2",
+              "q": "How was the project paid for?",
+              "options": [
+                "The school paid for everything itself.",
+                "Parents and an energy company provided the money.",
+                "The government gave the school the money.",
+                "Students sold food at concerts."
+              ],
+              "answer": 1,
+              "explain_es": "\"Part of the money was raised by parents ... and the rest was given by a local energy company\". Los padres, no los estudiantes, organizaron las ferias y conciertos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-b-3",
+              "q": "What does the school do with the money it saves?",
+              "options": [
+                "It pays the teachers more.",
+                "It installs more panels.",
+                "It buys books and computers.",
+                "It pays back the energy company."
+              ],
+              "answer": 2,
+              "explain_es": "\"The money that has been saved is used to buy books and new computers for the library\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-b-4",
+              "q": "What do the students in the club do?",
+              "options": [
+                "They visit other schools to explain the system.",
+                "They repair the panels when there's a problem.",
+                "They check the screen in the corridor every hour.",
+                "They teach science to younger students."
+              ],
+              "answer": 0,
+              "explain_es": "El club \"visits other schools to explain how the system works\". Revisar la pantalla lo hacen todas las clases, no el club.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r2-b-5",
+              "q": "What does Juan Pablo think?",
+              "options": [
+                "Solar panels are too expensive for most schools.",
+                "It would help the environment if more schools did the same.",
+                "Only large schools should install solar panels.",
+                "Students should help pay for the panels."
+              ],
+              "answer": 1,
+              "explain_es": "Juan Pablo dice: \"If every school in the region did the same, the difference for the environment would be enormous\".",
+              "focus": "attitude"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the article and answer the questions. For each question, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-b1-r3",
+          "title": "Study smarter, not longer",
+          "genre": "magazine article",
+          "text": "Every year, millions of students around the world spend hours reading their notes again and again before an exam. Many of them highlight whole pages in bright colours and feel sure that the information is going into their heads. Unfortunately, research suggests that this is one of the least effective ways to learn.\n\nPsychologists who study memory have found that our brains remember information better when we have to work to bring it back. This is sometimes called active recall. Instead of reading a page again, you close the book and try to write down or explain what you have just read. It feels harder, and you will probably make mistakes, but that effort is exactly what makes the memory stronger.\n\nA second technique is known as spacing. If you study a topic for three hours on the night before a test, you may remember it the next morning, but most of it will be gone a week later. If the same three hours are divided into shorter sessions over several days, far more information stays in your long-term memory. In many experiments, students who spread out their study remembered much more after a month than students who did everything at once.\n\nTechnology can help with both techniques. There are free flashcard apps that test you on what you have learned and then show you each card again just before you are likely to forget it. However, phones can also be the biggest enemy of concentration. Several studies have shown that even when a phone is switched off, having it on the desk can make it harder to focus. The simplest solution is to leave it in another room.\n\nFinally, don't forget about sleep. While we sleep, the brain organises the information it has received during the day. Students who stay up all night before an exam are not only tired; they have also given their brains less time to store what they studied.\n\nNone of this means that studying will suddenly become easy. In fact, the methods that work best often feel more difficult at the start, which is why many students give up on them. But if you can accept that a little struggle is part of learning, you will probably need fewer hours to get better results.",
+          "questions": [
+            {
+              "id": "gep-b1-r3-1",
+              "q": "What is the writer's main purpose in the article?",
+              "options": [
+                "To advertise a new flashcard app.",
+                "To explain study methods that work better than rereading.",
+                "To criticise the way teachers prepare exams.",
+                "To describe one scientific experiment in detail."
+              ],
+              "answer": 1,
+              "explain_es": "Todo el artículo presenta técnicas más eficaces que releer apuntes (active recall, spacing, dormir bien). Las apps solo se mencionan como ayuda, no se anuncian.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-b1-r3-2",
+              "q": "According to the first paragraph, what do many students believe about highlighting their notes?",
+              "options": [
+                "It takes too much time.",
+                "Teachers want them to do it.",
+                "It is a waste of paper.",
+                "It helps them remember the information."
+              ],
+              "answer": 3,
+              "explain_es": "Los estudiantes subrayan y \"feel sure that the information is going into their heads\", es decir, creen que así recuerdan. La investigación dice lo contrario.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r3-3",
+              "q": "The word \"effort\" in paragraph 2 is closest in meaning to",
+              "options": [
+                "hard work.",
+                "a mistake.",
+                "a result.",
+                "a memory."
+              ],
+              "answer": 0,
+              "explain_es": "\"Effort\" se refiere al trabajo difícil de intentar recordar (\"It feels harder\"); significa esfuerzo, \"hard work\". \"Mistakes\" aparece justo antes, pero es otra idea.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-b1-r3-4",
+              "q": "What does active recall involve?",
+              "options": [
+                "Reading the same page several times.",
+                "Highlighting the most important words.",
+                "Trying to remember information without looking at it.",
+                "Studying with a group of friends."
+              ],
+              "answer": 2,
+              "explain_es": "En active recall \"you close the book and try to write down or explain what you have just read\": recordar sin mirar. Releer es justo lo que se debe evitar.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r3-5",
+              "q": "What happens to students who study for three hours only on the night before a test?",
+              "options": [
+                "They remember nothing the next morning.",
+                "They forget most of the information within a week.",
+                "They do better than students who study over several days.",
+                "They can't sleep before the exam."
+              ],
+              "answer": 1,
+              "explain_es": "El texto dice \"you may remember it the next morning, but most of it will be gone a week later\". Sí recuerdan algo a la mañana siguiente, por eso la primera opción es falsa.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r3-6",
+              "q": "In paragraph 4, what does \"it\" in \"leave it in another room\" refer to?",
+              "options": [
+                "The desk.",
+                "The flashcard app.",
+                "Concentration.",
+                "The phone."
+              ],
+              "answer": 3,
+              "explain_es": "El párrafo explica que tener el teléfono en el escritorio dificulta concentrarse; la solución es dejar el teléfono (\"it\") en otro cuarto.",
+              "focus": "reference"
+            },
+            {
+              "id": "gep-b1-r3-7",
+              "q": "Why, according to the writer, is sleep important for students?",
+              "options": [
+                "It stops them from feeling stressed.",
+                "It gives them more energy to read their notes.",
+                "It gives the brain time to store new information.",
+                "It helps them get up early for the exam."
+              ],
+              "answer": 2,
+              "explain_es": "\"While we sleep, the brain organises the information it has received during the day\"; quien no duerme le da al cerebro \"less time to store what they studied\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b1-r3-8",
+              "q": "What can we understand from the last paragraph?",
+              "options": [
+                "Good study methods may seem hard at first, so some students stop using them.",
+                "Students should study for more hours to get better results.",
+                "The best methods make studying easy from the beginning.",
+                "Most students already use the methods in the article."
+              ],
+              "answer": 0,
+              "explain_es": "El autor dice que los mejores métodos \"often feel more difficult at the start, which is why many students give up on them\". También dice que se necesitan menos horas, no más.",
+              "focus": "inference"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "instructions": "Choose the correct word or phrase to complete each sentence.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-b1-lu1-01",
+          "q": "I ___ in Ibagué since 2019, and I still love it.",
+          "options": [
+            "have lived",
+            "live",
+            "lived",
+            "am living"
+          ],
+          "answer": 0,
+          "explain_es": "Con \"since\" + un punto en el pasado, para algo que empezó antes y sigue ahora, usamos present perfect: \"have lived\". El presente simple o continuo no van con \"since\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-02",
+          "q": "We ___ the new science museum last weekend. It was amazing.",
+          "options": [
+            "have visited",
+            "visit",
+            "are visiting",
+            "visited"
+          ],
+          "answer": 3,
+          "explain_es": "\"Last weekend\" es un momento terminado del pasado, así que va pasado simple: \"visited\". El present perfect no se usa con expresiones de tiempo pasado concretas.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-03",
+          "q": "If it rains tomorrow, we ___ the football match.",
+          "options": [
+            "would cancel",
+            "will cancel",
+            "cancelled",
+            "had cancelled"
+          ],
+          "answer": 1,
+          "explain_es": "Es el primer condicional (situación real y posible en el futuro): If + presente (\"rains\"), will + verbo (\"will cancel\"). \"Would cancel\" corresponde al segundo condicional.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-04",
+          "q": "If I ___ more free time, I would learn to play the guitar.",
+          "options": [
+            "had",
+            "have",
+            "will have",
+            "would have"
+          ],
+          "answer": 0,
+          "explain_es": "Segundo condicional (situación imaginaria en el presente): If + pasado simple (\"had\"), would + verbo. Después de \"if\" no se usa \"would\" ni \"will\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-05",
+          "q": "Spanish ___ in more than twenty countries around the world.",
+          "options": [
+            "speaks",
+            "is speaking",
+            "is spoken",
+            "has spoken"
+          ],
+          "answer": 2,
+          "explain_es": "El idioma no habla, lo hablan las personas: se necesita la voz pasiva en presente, \"is spoken\" (be + participio).",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-06",
+          "q": "The old bridge ___ in 1950, and people still use it today.",
+          "options": [
+            "builds",
+            "was building",
+            "has built",
+            "was built"
+          ],
+          "answer": 3,
+          "explain_es": "El puente fue construido por alguien en 1950: pasiva en pasado simple, \"was built\". \"Was building\" es activa y no tiene sentido con el puente como sujeto.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-07",
+          "q": "The woman ___ lives next door to us is a nurse at the hospital.",
+          "options": [
+            "who",
+            "which",
+            "where",
+            "whose"
+          ],
+          "answer": 0,
+          "explain_es": "Para personas usamos el relativo \"who\". \"Which\" es para cosas y \"whose\" indica posesión (debe ir seguido de un sustantivo).",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-08",
+          "q": "That's the student ___ laptop was stolen in the library yesterday.",
+          "options": [
+            "who",
+            "whose",
+            "which",
+            "that"
+          ],
+          "answer": 1,
+          "explain_es": "\"Whose\" expresa posesión: el portátil del estudiante (\"whose laptop\"). \"Who\" o \"that\" no pueden ir directamente antes de \"laptop\" con ese sentido.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-09",
+          "q": "This is the café ___ we met for the first time.",
+          "options": [
+            "which",
+            "who",
+            "what",
+            "where"
+          ],
+          "answer": 3,
+          "explain_es": "Para un lugar usamos \"where\" (= in which). \"Which\" necesitaría una preposición (\"in which\").",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-10",
+          "q": "Camila said that she ___ tired and wanted to go home.",
+          "options": [
+            "is being",
+            "has",
+            "was",
+            "were"
+          ],
+          "answer": 2,
+          "explain_es": "En estilo indirecto, después de \"said\" el verbo retrocede al pasado: \"I'm tired\" pasa a \"she was tired\", igual que \"wanted\". \"Were\" no concuerda con \"she\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-11",
+          "q": "My brother ___ me that he had found a new job.",
+          "options": [
+            "told",
+            "said",
+            "spoke",
+            "asked"
+          ],
+          "answer": 0,
+          "explain_es": "\"Tell\" lleva objeto de persona directamente (\"told me\"). \"Said\" no puede ir seguido de \"me\" sin \"to\", y \"asked\" se usa para preguntas.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-12",
+          "q": "The receptionist asked me where ___.",
+          "options": [
+            "did I live",
+            "do I live",
+            "I do live",
+            "I lived"
+          ],
+          "answer": 3,
+          "explain_es": "En una pregunta indirecta el orden es de afirmación (sujeto + verbo) y el tiempo retrocede: \"where I lived\". No se usa el auxiliar \"did/do\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-13",
+          "q": "When I was a child, I ___ play in the park every afternoon.",
+          "options": [
+            "was used to",
+            "used to",
+            "use to",
+            "am used to"
+          ],
+          "answer": 1,
+          "explain_es": "\"Used to\" + verbo base expresa un hábito del pasado que ya no ocurre. \"Be used to\" significa estar acostumbrado y va con -ing.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-14",
+          "q": "I'm sorry, but I haven't finished the report ___.",
+          "options": [
+            "yet",
+            "already",
+            "still",
+            "ever"
+          ],
+          "answer": 0,
+          "explain_es": "En frases negativas con present perfect, \"yet\" va al final: \"haven't finished ... yet\". \"Still\" iría antes del verbo (\"still haven't\") y \"already\" es para afirmativas.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-15",
+          "q": "I really enjoy ___ new recipes at the weekend.",
+          "options": [
+            "to try",
+            "try",
+            "trying",
+            "tried"
+          ],
+          "answer": 2,
+          "explain_es": "Después del verbo \"enjoy\" se usa la forma -ing: \"enjoy trying\". \"Enjoy to try\" es un error típico.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-16",
+          "q": "They've decided ___ a car so they don't have to take the bus every day.",
+          "options": [
+            "buying",
+            "buy",
+            "bought",
+            "to buy"
+          ],
+          "answer": 3,
+          "explain_es": "Después de \"decide\" va el infinitivo con \"to\": \"decided to buy\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-17",
+          "q": "I ___ dinner when the lights suddenly went out.",
+          "options": [
+            "was cooking",
+            "cooked",
+            "have cooked",
+            "am cooking"
+          ],
+          "answer": 0,
+          "explain_es": "Una acción larga en progreso (\"was cooking\", pasado continuo) es interrumpida por una acción corta en pasado simple (\"went out\").",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-18",
+          "q": "This exam was ___ than the one we did last month.",
+          "options": [
+            "more easy",
+            "easier",
+            "easiest",
+            "the easier"
+          ],
+          "answer": 1,
+          "explain_es": "Con \"than\" se usa el comparativo, y los adjetivos terminados en -y forman el comparativo con -ier: \"easier\". \"More easy\" es incorrecto.",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-19",
+          "q": "The box was ___ heavy for me to carry on my own.",
+          "options": [
+            "enough",
+            "such",
+            "so",
+            "too"
+          ],
+          "answer": 3,
+          "explain_es": "\"Too + adjetivo + for someone + to + verbo\" indica que algo es excesivo: \"too heavy for me to carry\". \"Enough\" iría después del adjetivo y \"so\" necesitaría \"that\".",
+          "focus": "grammar"
+        },
+        {
+          "id": "gep-b1-lu1-20",
+          "q": "You ___ wear a uniform at our school. You can wear whatever you like.",
+          "options": [
+            "mustn't",
+            "must",
+            "don't have to",
+            "have to"
+          ],
+          "answer": 2,
+          "explain_es": "\"Don't have to\" significa que no es necesario, y la segunda frase lo confirma (\"You can wear whatever you like\"). \"Mustn't\" significa que está prohibido.",
+          "focus": "grammar"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "instructions": "Choose the correct word or phrase to complete each sentence or short conversation.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-b1-lu2-01",
+          "q": "Could you ___ me a favour and close the window, please?",
+          "options": [
+            "make",
+            "give",
+            "take",
+            "do"
+          ],
+          "answer": 3,
+          "explain_es": "La colocación es \"do someone a favour\" (hacer un favor). En español decimos \"hacer\", pero en inglés no se usa \"make\" aquí.",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b1-lu2-02",
+          "q": "I need to ___ my sister's cat while she's on holiday.",
+          "options": [
+            "look after",
+            "look for",
+            "look up",
+            "look into"
+          ],
+          "answer": 0,
+          "explain_es": "\"Look after\" significa cuidar. \"Look for\" es buscar, \"look up\" es buscar información y \"look into\" es investigar.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-b1-lu2-03",
+          "q": "The meeting has been ___ until next Tuesday because the manager is ill.",
+          "options": [
+            "put up",
+            "put on",
+            "put off",
+            "put out"
+          ],
+          "answer": 2,
+          "explain_es": "\"Put off\" significa aplazar, y \"until next Tuesday\" lo confirma. \"Put on\" es ponerse ropa u organizar un evento.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-b1-lu2-04",
+          "q": "The new park is a big ___ for families in the neighbourhood.",
+          "options": [
+            "improve",
+            "improvement",
+            "improving",
+            "improved"
+          ],
+          "answer": 1,
+          "explain_es": "Después de \"a big\" se necesita un sustantivo: \"improvement\" (mejora). \"Improve\" es verbo y \"improved\" es participio o adjetivo.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b1-lu2-05",
+          "q": "Thanks for showing me the way to the station. You've been really ___.",
+          "options": [
+            "helpful",
+            "helpless",
+            "helpfully",
+            "help"
+          ],
+          "answer": 0,
+          "explain_es": "Después de \"been really\" va un adjetivo, y \"helpful\" significa servicial. \"Helpless\" significa indefenso y \"helpfully\" es adverbio.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b1-lu2-06",
+          "q": "___ it was raining heavily, we decided to go for a walk anyway.",
+          "options": [
+            "Because",
+            "However",
+            "Despite",
+            "Although"
+          ],
+          "answer": 3,
+          "explain_es": "Hay contraste (llovía, pero salieron igual, \"anyway\"), y \"although\" va seguido de una oración. \"Despite\" necesita un sustantivo o -ing, y \"however\" no une dos oraciones así.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-b1-lu2-07",
+          "q": "I didn't have much money left. ___, I couldn't buy the concert tickets.",
+          "options": [
+            "Although",
+            "As a result",
+            "Unless",
+            "Instead of"
+          ],
+          "answer": 1,
+          "explain_es": "La segunda frase es la consecuencia de la primera, así que el conector correcto es \"As a result\" (como resultado).",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-b1-lu2-08",
+          "q": "A: I've just passed my driving test!   B: ___",
+          "options": [
+            "Congratulations! That's great news.",
+            "Never mind. Maybe next time.",
+            "Bless you!",
+            "I'm afraid not."
+          ],
+          "answer": 0,
+          "explain_es": "Ante una buena noticia se felicita: \"Congratulations!\". \"Never mind\" se usa para consolar cuando algo sale mal.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-b1-lu2-09",
+          "q": "A: Would you mind opening the window?   B: ___",
+          "options": [
+            "Yes, I'd love it.",
+            "No, thank you.",
+            "Not at all. It's really hot in here.",
+            "I don't mind to."
+          ],
+          "answer": 2,
+          "explain_es": "\"Would you mind...?\" significa \"¿te molestaría...?\", así que para aceptar se responde \"Not at all\" (no me molesta en absoluto).",
+          "focus": "function"
+        },
+        {
+          "id": "gep-b1-lu2-10",
+          "q": "Please ___ attention to the safety instructions before the flight.",
+          "options": [
+            "make",
+            "take",
+            "do",
+            "pay"
+          ],
+          "answer": 3,
+          "explain_es": "La colocación correcta es \"pay attention\" (prestar atención). Los otros verbos no se combinan con \"attention\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b1-lu2-11",
+          "q": "Please don't ___ any noise. The baby is sleeping.",
+          "options": [
+            "make",
+            "do",
+            "take",
+            "say"
+          ],
+          "answer": 0,
+          "explain_es": "La colocación es \"make a noise / make noise\" (hacer ruido). \"Do\" no se usa con \"noise\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b1-lu2-12",
+          "q": "Can you ___ the music? I can't hear what the teacher is saying.",
+          "options": [
+            "turn up",
+            "turn down",
+            "turn on",
+            "turn over"
+          ],
+          "answer": 1,
+          "explain_es": "Si la música no deja oír al profesor, hay que bajarla: \"turn down\". \"Turn up\" es subir el volumen, lo contrario.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-b1-lu2-13",
+          "q": "Our flight was ___ because of the storm, so we had to spend the night at the airport hotel.",
+          "options": [
+            "arrived",
+            "missed",
+            "boarded",
+            "cancelled"
+          ],
+          "answer": 3,
+          "explain_es": "Por la tormenta el vuelo fue cancelado (\"cancelled\") y tuvieron que dormir en el hotel. \"Was arrived\" no existe en pasiva y \"missed\" (perder un vuelo) sería culpa del pasajero, no de la tormenta.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-b1-lu2-14",
+          "q": "I'm sorry, but it's ___ to park here. You'll get a fine.",
+          "options": [
+            "illegally",
+            "legal",
+            "illegal",
+            "unlegal"
+          ],
+          "answer": 2,
+          "explain_es": "Se necesita un adjetivo negativo (\"you'll get a fine\"): \"illegal\". El prefijo correcto es il-, no un-, y \"illegally\" es adverbio.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b1-lu2-15",
+          "q": "A: Shall we meet outside the cinema at six?   B: ___",
+          "options": [
+            "Sounds good. See you then.",
+            "Yes, I shall.",
+            "No, I'm not.",
+            "You're welcome."
+          ],
+          "answer": 0,
+          "explain_es": "\"Shall we...?\" es una sugerencia, y para aceptarla se dice \"Sounds good. See you then\". \"You're welcome\" responde a \"thank you\".",
+          "focus": "function"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "instructions": "Read the three texts. For each gap, choose the correct word or phrase.",
+      "kind": "cloze",
+      "texts": [
+        {
+          "id": "gep-b1-lu3-c1",
+          "title": "An email from Carolina",
+          "text": "Hi Tom,\n\nThanks for your email. Sorry I haven't written {1} such a long time, but I've been really busy. I started a new job at a travel agency in Bogotá two months ago, and I'm enjoying it a lot. My manager, {2} is from Cartagena, is very patient with me and explains everything clearly.\n\nThe only problem is the traffic. Every morning I spend more than an hour on the bus. If I lived closer to the office, I {3} walk to work. I'm thinking of buying a bike, because there are lots of cycle lanes here.\n\nAnyway, I've got some good news. Next month I'm going to London on a training course! The trip {4} paid for by my company, so I only need money for food. Are you free on the 14th? It would be great to {5} up and have dinner together.\n\nWrite soon,\nCarolina",
+          "gaps": [
+            {
+              "id": "gep-b1-lu3-c1-g1",
+              "options": [
+                "since",
+                "for",
+                "during",
+                "from"
+              ],
+              "answer": 1,
+              "explain_es": "Con un periodo de tiempo (\"such a long time\") y present perfect se usa \"for\". \"Since\" va con un punto de inicio (since May)."
+            },
+            {
+              "id": "gep-b1-lu3-c1-g2",
+              "options": [
+                "who",
+                "which",
+                "whose",
+                "where"
+              ],
+              "answer": 0,
+              "explain_es": "El antecedente es una persona (\"My manager\"), así que el relativo es \"who\"."
+            },
+            {
+              "id": "gep-b1-lu3-c1-g3",
+              "options": [
+                "will",
+                "can",
+                "am",
+                "could"
+              ],
+              "answer": 3,
+              "explain_es": "Es un segundo condicional (\"If I lived closer\"): en la otra parte va would/could + verbo. \"Could walk\" es la única opción posible; \"will\" y \"can\" son del primer condicional."
+            },
+            {
+              "id": "gep-b1-lu3-c1-g4",
+              "options": [
+                "has",
+                "is paying",
+                "is being",
+                "are"
+              ],
+              "answer": 2,
+              "explain_es": "El viaje es pagado por la empresa: pasiva con \"is being paid for\" (algo planeado en curso). \"Are\" no concuerda con \"the trip\" y \"has paid for by\" no es correcto."
+            },
+            {
+              "id": "gep-b1-lu3-c1-g5",
+              "options": [
+                "meet",
+                "make",
+                "look",
+                "take"
+              ],
+              "answer": 0,
+              "explain_es": "\"Meet up\" significa encontrarse con alguien. \"Make up\", \"look up\" y \"take up\" tienen otros significados (reconciliarse, buscar información, empezar un hobby)."
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-lu3-c2",
+          "title": "The rise of second-hand fashion",
+          "text": "These days, more and more young people in Colombia are buying second-hand clothes. A few years ago, many people thought that used clothes were only for those who couldn't {1} new ones. Now vintage shops are popular in cities like Medellín and Cali, and online markets {2} hundreds of new users every week.\n\nWhy has this happened? One reason is price: a good second-hand jacket can cost half as much as a new one. Another reason is the environment. The fashion industry {3} a huge amount of water, and millions of clothes end up in rubbish dumps every year. When you buy second-hand, you {4} the life of a piece of clothing.\n\nOf course, there are some disadvantages. It can take a long time to find something in your size, and you can't always return what you buy. {5}, most buyers say that the search is part of the fun. As one student told me, \"I never know what I'll find, and that's why I love it.\"",
+          "gaps": [
+            {
+              "id": "gep-b1-lu3-c2-g1",
+              "options": [
+                "pay",
+                "spend",
+                "cost",
+                "afford"
+              ],
+              "answer": 3,
+              "explain_es": "\"Couldn't afford new ones\" significa no poder pagar o permitirse algo nuevo. \"Pay\" necesitaría \"for\" y no encaja con \"new ones\"."
+            },
+            {
+              "id": "gep-b1-lu3-c2-g2",
+              "options": [
+                "join",
+                "attract",
+                "arrive",
+                "visit"
+              ],
+              "answer": 1,
+              "explain_es": "Los mercados en línea atraen (\"attract\") a nuevos usuarios. Son los usuarios los que se unen o visitan, no al revés, y \"arrive\" no lleva objeto."
+            },
+            {
+              "id": "gep-b1-lu3-c2-g3",
+              "options": [
+                "uses",
+                "spends",
+                "does",
+                "makes"
+              ],
+              "answer": 0,
+              "explain_es": "La industria usa (\"uses\") muchísima agua. \"Spend\" se usa con dinero o tiempo, no con agua."
+            },
+            {
+              "id": "gep-b1-lu3-c2-g4",
+              "options": [
+                "raise",
+                "grow",
+                "extend",
+                "rise"
+              ],
+              "answer": 2,
+              "explain_es": "\"Extend the life of something\" es la colocación para alargar la vida útil de algo. \"Rise\" no lleva objeto y \"raise\" o \"grow\" no se combinan con \"life\" en este sentido."
+            },
+            {
+              "id": "gep-b1-lu3-c2-g5",
+              "options": [
+                "Because",
+                "Although",
+                "Unless",
+                "However"
+              ],
+              "answer": 3,
+              "explain_es": "Hay contraste con las desventajas del párrafo y el conector va solo, seguido de coma, al inicio de la oración: \"However,\". \"Although\" no puede ir así con coma."
+            }
+          ]
+        },
+        {
+          "id": "gep-b1-lu3-c3",
+          "title": "The day we got lost",
+          "text": "Last year, I went hiking with two friends in Los Nevados National Park. We had planned the route carefully, but in the afternoon a thick fog came down. Suddenly, we couldn't see {1} than a few metres in front of us.\n\nWe decided to stay together and wait. My phone had no signal, and my friend Pablo's battery was {2} low that he had to switch his phone off. After about an hour, we heard voices. It was a group of park rangers who {3} looking for lost walkers. They told us that we had walked almost two kilometres in the wrong direction.\n\nThe rangers gave us hot drinks and took us back to the visitor centre. I felt embarrassed, but one of them said, \"Don't worry. This {4} to lots of people every year.\"\n\nSince that day, I have never gone hiking without a map and a fully charged power bank. I've also learned to check the weather forecast {5} I leave home.",
+          "gaps": [
+            {
+              "id": "gep-b1-lu3-c3-g1",
+              "options": [
+                "further",
+                "longer",
+                "more far",
+                "wider"
+              ],
+              "answer": 0,
+              "explain_es": "\"Further\" es el comparativo de \"far\" (distancia): no veían más allá de unos metros. \"More far\" es incorrecto."
+            },
+            {
+              "id": "gep-b1-lu3-c3-g2",
+              "options": [
+                "such",
+                "so",
+                "too",
+                "very"
+              ],
+              "answer": 1,
+              "explain_es": "La estructura es \"so + adjetivo + that\": \"so low that\". \"Such\" va con sustantivo y \"too\" no se combina con \"that\"."
+            },
+            {
+              "id": "gep-b1-lu3-c3-g3",
+              "options": [
+                "are",
+                "have",
+                "had",
+                "were"
+              ],
+              "answer": 3,
+              "explain_es": "La historia está en pasado y la acción estaba en progreso: pasado continuo \"were looking\". \"Had looking\" no existe."
+            },
+            {
+              "id": "gep-b1-lu3-c3-g4",
+              "options": [
+                "happens",
+                "happened",
+                "is happening",
+                "has happen"
+              ],
+              "answer": 0,
+              "explain_es": "\"Every year\" indica algo habitual, así que va presente simple: \"This happens\". \"Has happen\" es incorrecto (sería \"has happened\")."
+            },
+            {
+              "id": "gep-b1-lu3-c3-g5",
+              "options": [
+                "after",
+                "while",
+                "before",
+                "during"
+              ],
+              "answer": 2,
+              "explain_es": "Lógicamente hay que revisar el pronóstico antes de salir: \"before I leave home\". \"During\" va con sustantivo, no con oración."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-b1-w1",
+      "task": 1,
+      "title": "Email to a friend",
+      "genre": "email",
+      "prompt": "You have recently joined an English conversation club in your town. Write an email to your English-speaking friend Alex. In your email, tell Alex about the club, describe what you did at the first meeting and invite Alex to come with you next time.",
+      "points": [
+        "Tell Alex about the club (where, when, who goes).",
+        "Describe what you did at the first meeting and how you felt.",
+        "Invite Alex to the next meeting and give the details."
+      ],
+      "minWords": 80,
+      "maxWords": 100,
+      "minutes": 15,
+      "tips_es": [
+        "Responde los tres puntos; cada uno puede ser un párrafo corto.",
+        "Usa un saludo y una despedida informales (Hi Alex, / Best wishes,).",
+        "Combina tiempos: present perfect para la noticia (I've joined), pasado simple para la primera reunión.",
+        "Cuenta las palabras: entre 80 y 100. Revisa al final la ortografía y los verbos."
+      ],
+      "useful": [
+        "I've got some exciting news.",
+        "We meet every Thursday evening.",
+        "I was a bit nervous at first, but...",
+        "Why don't you come with me?",
+        "Let me know if you can make it."
+      ],
+      "model": "Hi Alex,\n\nHow are you? I've got some exciting news: I've joined an English conversation club at the library near my house. We meet every Thursday evening, and there are about fifteen people of different ages.\n\nAt the first meeting, we played a game to learn each other's names, and then we talked in small groups about our favourite films. I was a bit nervous at first, but everyone was really friendly.\n\nWhy don't you come with me next Thursday? It starts at seven and it's free. I'm sure you'd enjoy it!\n\nBest wishes,\nDaniela"
+    },
+    {
+      "id": "gep-b1-w2",
+      "task": 2,
+      "title": "Article: city or small town?",
+      "genre": "article",
+      "prompt": "You see this announcement in an English-language magazine for young people:\n\nARTICLES WANTED! Big city or small town: which is the better place to live? Tell us about the good and bad things of each place, and say where you would choose to live and why. The best articles will be published in our next issue.\n\nWrite your article.",
+      "points": [
+        "The advantages and disadvantages of living in a big city.",
+        "The advantages and disadvantages of living in a small town.",
+        "Where you would prefer to live, and why."
+      ],
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 25,
+      "tips_es": [
+        "Ponle un título que llame la atención y habla directamente al lector.",
+        "Organiza el artículo en párrafos: introducción, la ciudad, el pueblo y tu opinión.",
+        "Usa conectores como However, On the other hand, In my opinion.",
+        "Demuestra gramática B1: un segundo condicional (If I had children, I would...) y una oración de relativo."
+      ],
+      "useful": [
+        "Big cities have a lot to offer.",
+        "On the other hand,...",
+        "Life can be stressful because...",
+        "In my opinion,...",
+        "If I had the choice, I would..."
+      ],
+      "model": "City or small town: where would you rather live?\n\nI grew up in a small town, but I've lived in a big city for three years, so I know both sides.\n\nBig cities have a lot to offer. There are more jobs, better universities and lots of things to do at the weekend, like concerts and museums. However, city life can be stressful. The traffic is terrible, the air is often polluted and everything is more expensive.\n\nIn a small town, life is calmer and people usually know their neighbours. On the other hand, many young people leave because there aren't many opportunities.\n\nIn my opinion, the city is better while you are young and want to study or start a career. But if I had children, I would probably move back to a small town, where life is slower and safer."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-b1-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hará cinco preguntas sobre ti. Responde cada una en unos 30 segundos, con razones o ejemplos.",
+      "questions": [
+        "Where do you live, and what do you like about the area?",
+        "What do you usually do at the weekend?",
+        "How long have you been studying English, and why are you learning it?",
+        "What kind of music or films do you enjoy? Why?",
+        "What would you like to do in the next few years?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "No contestes solo con una palabra: amplía con una razón (because...) o un ejemplo.",
+        "Usa present perfect para la experiencia (I've been studying English for...).",
+        "Si no entiendes, pide que repitan: \"Sorry, could you repeat the question?\"."
+      ],
+      "useful": [
+        "I've lived there for...",
+        "What I like most is...",
+        "I usually..., but sometimes...",
+        "I'm learning English because...",
+        "I'd really like to..."
+      ],
+      "model": "I live in Ibagué, in a quiet neighbourhood near the university. What I like most is that there are lots of green areas, so I can go running in the mornings.\n\nI usually meet my friends on Saturdays. We often go to a café or watch a match together. On Sundays I relax at home and help my parents with the cooking.\n\nI've been studying English for about four years. I'm learning it because I'd like to work for an international company, and I also love travelling.\n\nI really enjoy science fiction films because they make me think about the future. I also listen to a lot of rock music, especially when I'm studying.\n\nIn the next few years, I'd like to finish my degree and get a good job. If I saved enough money, I would also love to study abroad for a few months."
+    },
+    {
+      "id": "gep-b1-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Vas a hablar solo sobre el tema durante un minuto. Tienes 30 segundos para preparar; usa los tres puntos como guía.",
+      "topic": "Talk about a trip that you have really enjoyed.",
+      "bullets": [
+        "where you went and who you went with",
+        "what you did there",
+        "why you enjoyed it so much"
+      ],
+      "prep": 30,
+      "talk": 60,
+      "tips_es": [
+        "En la preparación anota solo palabras clave para cada punto, no oraciones completas.",
+        "Cuenta el viaje en pasado simple y añade detalles (cuándo, cómo era el lugar).",
+        "Termina con una conclusión, por ejemplo si te gustaría volver y por qué."
+      ],
+      "useful": [
+        "A couple of years ago, I went to...",
+        "We stayed in...",
+        "The best part was...",
+        "What made it special was...",
+        "If I had the chance, I'd go back..."
+      ],
+      "model": "I'd like to talk about a trip I took to Salento, in the coffee region, about two years ago. I went with my cousin and two friends from university, and we travelled there by bus.\n\nWe stayed in a small hostel with an amazing view of the mountains. On the first day, we walked through the Cocora Valley, where we saw the famous wax palms, which are the tallest palm trees in the world. The next day, we visited a coffee farm and learned how coffee is grown and prepared.\n\nI enjoyed the trip so much because it was very different from my normal routine. There was no traffic, the air was fresh and the people were really friendly. Also, it was the first time I'd travelled without my parents. If I had the chance, I'd definitely go back."
+    },
+    {
+      "id": "gep-b1-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hará tres preguntas relacionadas con el tema de la parte 2. Responde cada una en unos 45 segundos, dando tu opinión y razones.",
+      "questions": [
+        "Why do you think travelling is important for young people?",
+        "Is it better to travel in your own country or abroad? Why?",
+        "How can tourism be good or bad for a town or region?"
+      ],
+      "prep": 0,
+      "talk": 45,
+      "tips_es": [
+        "Da tu opinión claramente y luego justifícala con una razón y un ejemplo.",
+        "Usa conectores para ordenar las ideas: First of all, Also, On the other hand.",
+        "Puedes mencionar ventajas y desventajas antes de llegar a una conclusión."
+      ],
+      "useful": [
+        "In my opinion,...",
+        "I think the main reason is...",
+        "For example,...",
+        "On the other hand,...",
+        "It depends on..."
+      ],
+      "model": "In my opinion, travelling is really important for young people because it helps them become more independent. When you travel, you have to solve problems on your own, and you meet people with different ideas.\n\nI think it depends on your budget. Travelling in your own country is cheaper and you can discover beautiful places that you didn't know. On the other hand, going abroad helps you practise languages and learn about other cultures, so both are valuable.\n\nTourism can be very good for a region because it creates jobs and brings money for local businesses, like hotels and restaurants. However, if too many tourists visit a place, it can cause problems such as rubbish, noise and higher prices for local people. So I think tourism should be well organised."
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "ls-l2-01",
+    "level": "A1",
+    "title": "A new classmate",
+    "context": "You hear a girl talking to a new student at school.",
+    "lines": [
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "Hi! Are you new here?"
+      },
+      {
+        "speaker": "Leo",
+        "voice": "male",
+        "text": "Yes. My name's Leo. I'm from Canada."
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "Nice to meet you. I'm Mariana. Do you speak Spanish?"
+      },
+      {
+        "speaker": "Leo",
+        "voice": "male",
+        "text": "A little. My mum is from Colombia, but my dad is from Toronto."
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "Cool! Do you like sports?"
+      },
+      {
+        "speaker": "Leo",
+        "voice": "male",
+        "text": "Yes, I love basketball. I play every day after school."
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "Me too! We have a team here. We practise on Tuesdays and Thursdays."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where is Leo's mother from?",
+        "options": [
+          "Colombia.",
+          "Canada.",
+          "Toronto."
+        ],
+        "answer": 0,
+        "explain_es": "Leo dice \"My mum is from Colombia\". Toronto es la ciudad de su papá, y Canadá es de donde viene él."
+      },
+      {
+        "q": "When does the school team practise?",
+        "options": [
+          "Every day after school.",
+          "On Tuesdays and Fridays.",
+          "On Tuesdays and Thursdays."
+        ],
+        "answer": 2,
+        "explain_es": "Mariana dice \"We practise on Tuesdays and Thursdays\". \"Every day after school\" es cuando Leo juega por su cuenta."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-02",
+    "level": "A1",
+    "title": "A day at the zoo",
+    "context": "You hear a man talking about his weekend.",
+    "lines": [
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "Last Saturday, I went to the zoo with my two children. We took the bus, because my car is at the garage. The children loved the elephants and the monkeys. My daughter's favourite animal is the giraffe, but the giraffes were sleeping! We had lunch at the zoo café. We ate pizza and ice cream. It was a great day, but we were very tired."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How did they travel to the zoo?",
+        "options": [
+          "By car.",
+          "By bus.",
+          "By train."
+        ],
+        "answer": 1,
+        "explain_es": "Pedro dice \"We took the bus, because my car is at the garage\". El carro está en el taller."
+      },
+      {
+        "q": "What did they eat for lunch?",
+        "options": [
+          "Pizza and ice cream.",
+          "Pizza and salad.",
+          "Ice cream and cake."
+        ],
+        "answer": 0,
+        "explain_es": "Pedro dice \"We ate pizza and ice cream\". Las otras opciones combinan comida que no menciona."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-03",
+    "level": "A2",
+    "title": "Planning a party",
+    "context": "You hear a brother and sister planning a party for their mother.",
+    "lines": [
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "So, Mum's birthday is on the twentieth. Should we have the party at home?"
+      },
+      {
+        "speaker": "Juan",
+        "voice": "male",
+        "text": "Our flat's too small for twenty people. What about that Italian restaurant near the park?"
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "It's nice, but it's expensive. My friend Laura has a garden with a big table. She says we can use it."
+      },
+      {
+        "speaker": "Juan",
+        "voice": "male",
+        "text": "Perfect. What about food?"
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "I'll make the cake. Can you buy the drinks?"
+      },
+      {
+        "speaker": "Juan",
+        "voice": "male",
+        "text": "Sure. And I'll ask Uncle Pablo to bring his guitar."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Great idea. Mum loves music."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where will they have the party?",
+        "options": [
+          "At their flat.",
+          "At an Italian restaurant.",
+          "In a friend's garden."
+        ],
+        "answer": 2,
+        "explain_es": "Valeria propone el jardín de su amiga Laura y Juan dice \"Perfect\". El apartamento es pequeño y el restaurante es caro."
+      },
+      {
+        "q": "What will Juan do?",
+        "options": [
+          "Make the cake.",
+          "Buy the drinks.",
+          "Play the guitar."
+        ],
+        "answer": 1,
+        "explain_es": "Valeria pregunta \"Can you buy the drinks?\" y Juan dice \"Sure\". Ella hace la torta y el tío Pablo toca la guitarra."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-04",
+    "level": "A2",
+    "title": "The weekend weather",
+    "context": "You hear a radio presenter talking about the weather.",
+    "lines": [
+      {
+        "speaker": "",
+        "voice": "male",
+        "text": "Good morning! Here's the weather for the weekend. Saturday will start sunny and warm, with temperatures up to twenty-eight degrees in the city. But take an umbrella if you're going out in the afternoon, because there'll be heavy rain from about three o'clock. Sunday will be cooler and cloudy, but dry, so it's a good day for a walk in the mountains. Then next week, the sun is back, with hot weather from Monday to Wednesday."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What will the weather be like on Saturday afternoon?",
+        "options": [
+          "Wet.",
+          "Sunny and hot.",
+          "Cloudy but dry."
+        ],
+        "answer": 0,
+        "explain_es": "El sábado habrá \"heavy rain from about three o'clock\". El sol es por la mañana y \"cloudy but dry\" es el domingo."
+      },
+      {
+        "q": "Why is Sunday a good day for a walk?",
+        "options": [
+          "It will be sunny and warm.",
+          "It won't rain.",
+          "It will be hot in the mountains."
+        ],
+        "answer": 1,
+        "explain_es": "El domingo estará \"cloudy, but dry\", es decir, sin lluvia. No estará soleado; el calor vuelve la semana siguiente."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-05",
+    "level": "B1",
+    "title": "Volunteering at an animal shelter",
+    "context": "You hear a woman talking to a young man who wants to volunteer.",
+    "lines": [
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Thanks for coming in, Simón. So, why do you want to volunteer at the shelter?"
+      },
+      {
+        "speaker": "Simón",
+        "voice": "male",
+        "text": "Well, I've always loved animals, but I'm not allowed to have a dog in my apartment. I thought this way I could still spend time with them."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "That makes sense. Most volunteers start by walking the dogs, but what we really need is help with cleaning on Saturday mornings, which isn't so popular."
+      },
+      {
+        "speaker": "Simón",
+        "voice": "male",
+        "text": "Actually, I don't mind cleaning. Saturdays are fine, but I work on Sunday mornings."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Perfect. The only thing is that all new volunteers have to do a two-hour training session first. The next one's on the fifth."
+      },
+      {
+        "speaker": "Simón",
+        "voice": "male",
+        "text": "No problem. I'll be there."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does Simón want to volunteer?",
+        "options": [
+          "He needs experience for his studies.",
+          "He can't keep a dog where he lives.",
+          "He wants to adopt a dog from the shelter."
+        ],
+        "answer": 1,
+        "explain_es": "Simón dice \"I'm not allowed to have a dog in my apartment\" y así puede pasar tiempo con animales. No menciona estudios ni adoptar."
+      },
+      {
+        "q": "What must Simón do before he starts?",
+        "options": [
+          "Walk the dogs on a Saturday.",
+          "Change his work on Sundays.",
+          "Attend a training session."
+        ],
+        "answer": 2,
+        "explain_es": "Carmen dice que todos los voluntarios nuevos \"have to do a two-hour training session first\". Pasear perros es lo que suele hacer la mayoría, no un requisito."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-06",
+    "level": "B1",
+    "title": "Learning to save",
+    "context": "You hear a man on a podcast talking about how he learned to save money.",
+    "lines": [
+      {
+        "speaker": "Camilo",
+        "voice": "male",
+        "text": "When I started university, I spent my money as soon as I got it. By the end of every month, I was borrowing from friends, which was embarrassing. Then a classmate showed me a simple idea: as soon as you get paid, move ten percent into a separate account, before you buy anything. At first, ten percent felt like a lot, so I started with five. What surprised me was that I didn't really miss it. After a year, I had enough to pay for a course in graphic design, which is now part of my job. The trick isn't earning more; it's making saving automatic."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What was Camilo's problem at university?",
+        "options": [
+          "He couldn't find a part-time job.",
+          "He had to pay for an expensive course.",
+          "He often ran out of money before the end of the month."
+        ],
+        "answer": 2,
+        "explain_es": "Camilo cuenta que \"by the end of every month, I was borrowing from friends\". El curso lo pagó después con sus ahorros."
+      },
+      {
+        "q": "What does Camilo say about saving?",
+        "options": [
+          "It's easier when it happens automatically.",
+          "You need a good salary to do it.",
+          "Ten percent is the right amount for everyone."
+        ],
+        "answer": 0,
+        "explain_es": "Concluye \"The trick isn't earning more; it's making saving automatic\". Él mismo empezó con cinco por ciento, no diez."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-07",
+    "level": "B2",
+    "title": "A disappointing pilot",
+    "context": "You hear two colleagues discussing the launch of a new product.",
+    "lines": [
+      {
+        "speaker": "Andrea",
+        "voice": "female",
+        "text": "Nicolás, have you seen the latest numbers from the pilot in Barranquilla?"
+      },
+      {
+        "speaker": "Nicolás",
+        "voice": "male",
+        "text": "I have. Sales were lower than we'd hoped, but the customer feedback was surprisingly positive. People who bought the drink really liked it."
+      },
+      {
+        "speaker": "Andrea",
+        "voice": "female",
+        "text": "That's what I don't get. If they like it, why aren't more people buying it?"
+      },
+      {
+        "speaker": "Nicolás",
+        "voice": "male",
+        "text": "My guess is it's the packaging. In the focus groups, several people said they assumed it was an energy drink, not a fruit juice. So the people who'd actually want it are walking straight past it."
+      },
+      {
+        "speaker": "Andrea",
+        "voice": "female",
+        "text": "That's a fairly expensive mistake to fix, though. We've already printed the bottles for the national launch."
+      },
+      {
+        "speaker": "Nicolás",
+        "voice": "male",
+        "text": "True, but launching nationally with packaging that confuses people would cost us far more. I'd rather delay by a couple of months and get it right."
+      },
+      {
+        "speaker": "Andrea",
+        "voice": "female",
+        "text": "I'm not sure the board will see it that way, but let's put it to them with the figures."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to Nicolás, why were sales low?",
+        "options": [
+          "Customers misunderstood what the product was.",
+          "The drink didn't taste good.",
+          "The price was too high for most people."
+        ],
+        "answer": 0,
+        "explain_es": "Nicolás dice que, por el empaque, la gente \"assumed it was an energy drink, not a fruit juice\". A quienes lo compraron les gustó, y \"expensive\" se refiere al costo de corregir el error, no al precio."
+      },
+      {
+        "q": "What does Nicolás recommend?",
+        "options": [
+          "Printing more bottles before the launch.",
+          "Postponing the launch to change the packaging.",
+          "Launching nationally as planned."
+        ],
+        "answer": 1,
+        "explain_es": "Nicolás dice \"I'd rather delay by a couple of months and get it right\", es decir, aplazar y corregir el empaque."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-08",
+    "level": "B2",
+    "title": "Teenagers and school start times",
+    "context": "You hear part of a radio talk about sleep.",
+    "lines": [
+      {
+        "speaker": "Dr Rafael Gómez",
+        "voice": "male",
+        "text": "There's a common belief that teenagers who struggle to get up in the morning are simply lazy, or that they'd be fine if they just went to bed earlier. The research suggests otherwise. During adolescence, the body's internal clock actually shifts, so most teenagers don't feel sleepy until around eleven at night. If school starts at six thirty, as many do here, they're being asked to function at what is, biologically, the middle of their night. Some schools that have moved their start time later by just an hour have reported better attendance and fewer students falling asleep in class. Of course, it's not a simple change. Parents' work schedules and school buses all have to adapt. But I'd argue that the cost of doing nothing, in terms of learning and health, is considerably higher."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the speaker say about teenagers who find it hard to wake up?",
+        "options": [
+          "They should go to bed earlier.",
+          "Their body clock makes it difficult for them.",
+          "They're usually lazy rather than tired."
+        ],
+        "answer": 1,
+        "explain_es": "Según el experto, en la adolescencia \"the body's internal clock actually shifts\". Lo de ser perezosos o acostarse más temprano es la creencia común que él rechaza."
+      },
+      {
+        "q": "What is the speaker's opinion of changing school start times?",
+        "options": [
+          "It's too complicated for most schools to do.",
+          "It's only worth doing if parents agree.",
+          "It's worth it despite the difficulties."
+        ],
+        "answer": 2,
+        "explain_es": "Admite que \"it's not a simple change\", pero concluye que \"the cost of doing nothing... is considerably higher\". No pone como condición que los padres estén de acuerdo."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-09",
+    "level": "C1",
+    "title": "Tourism in a historic city",
+    "context": "You hear an urban planner and a hotel owner discussing tourism on a radio programme.",
+    "lines": [
+      {
+        "speaker": "Sandra",
+        "voice": "female",
+        "text": "Cartagena's a good example of what I'd call a success that's becoming a problem. Visitor numbers have soared, which is great for the economy, but in the old town, rents have gone up so much that many long-term residents have simply moved out."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "I'd push back a little on that. Tourism employs thousands of people, many of whom wouldn't otherwise have stable work. It's easy to talk about limits when your income doesn't depend on visitors."
+      },
+      {
+        "speaker": "Sandra",
+        "voice": "female",
+        "text": "I'm not arguing for fewer jobs. My point is that if the historic centre turns into a kind of open-air museum with nobody actually living in it, the very thing tourists come to see starts to disappear."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "Well, I can't disagree with that. Some of the streets near my hotel are almost entirely holiday rentals now, and they're dead in the low season."
+      },
+      {
+        "speaker": "Sandra",
+        "voice": "female",
+        "text": "Exactly. So the question isn't whether to welcome tourists, but how to make sure the money they bring keeps the neighbourhood alive, for instance by limiting short-term rentals in certain areas."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "I could live with that, as long as it's not a blanket ban."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is Sandra's main concern about tourism in the old town?",
+        "options": [
+          "It doesn't create enough stable jobs.",
+          "Visitor numbers are starting to fall.",
+          "Residents are being pushed out of the area."
+        ],
+        "answer": 2,
+        "explain_es": "Sandra dice que por el alza de arriendos \"many long-term residents have simply moved out\" y teme un centro sin habitantes. Los empleos estables los menciona Óscar, y las visitas han aumentado."
+      },
+      {
+        "q": "What does Óscar think about limiting short-term rentals?",
+        "options": [
+          "He'd accept it if it isn't applied everywhere.",
+          "He believes it would destroy jobs in the hotel sector.",
+          "He thinks it is unnecessary because the area is busy all year."
+        ],
+        "answer": 0,
+        "explain_es": "Óscar responde \"I could live with that, as long as it's not a blanket ban\", es decir, lo acepta si no es una prohibición total. Él mismo dice que esas calles están muertas en temporada baja."
+      }
+    ]
+  },
+  {
+    "id": "ls-l2-10",
+    "level": "C1",
+    "title": "The myth of multitasking",
+    "context": "You hear part of a university lecture about attention.",
+    "lines": [
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "male",
+        "text": "Most of you probably consider yourselves reasonably good at multitasking: replying to messages while following a lecture, say, or listening to a podcast while you write an essay. The uncomfortable finding from decades of research is that, for tasks that require conscious thought, the brain doesn't really do two things at once. What it does is switch rapidly between them, and every switch carries a cost: a fraction of a second here and there, plus a measurable drop in accuracy. Individually, those costs are trivial. Added up over an afternoon, they're anything but. Now, there's an interesting exception. If one of the tasks is so well practised that it's become automatic, walking, for instance, then combining it with something else is far less costly. The problem is that we tend to overestimate how automatic our habits really are. So my advice isn't to give up multitasking altogether, which would be unrealistic, but to be honest with yourselves about which tasks genuinely need your full attention, and to protect those."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to the lecturer, what happens when people try to do two demanding tasks at once?",
+        "options": [
+          "The brain gradually learns to process both together.",
+          "The brain moves back and forth between them and loses efficiency.",
+          "People do both tasks well but feel more tired afterwards."
+        ],
+        "answer": 1,
+        "explain_es": "El profesor dice que el cerebro \"doesn't really do two things at once... it switches rapidly between them\", y cada cambio cuesta tiempo y precisión."
+      },
+      {
+        "q": "What does the lecturer advise students to do?",
+        "options": [
+          "Work out which tasks really require their full focus and keep those free of distractions.",
+          "Stop multitasking completely when they study.",
+          "Practise everyday tasks until they become automatic."
+        ],
+        "answer": 0,
+        "explain_es": "Su consejo es \"be honest with yourselves about which tasks genuinely need your full attention, and to protect those\". Dice que dejar de hacer varias cosas a la vez \"would be unrealistic\"."
+      }
+    ]
+  }
+]

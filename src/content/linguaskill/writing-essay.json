@@ -1,0 +1,210 @@
+[
+  {
+    "id": "ls-ws-01",
+    "part": 2,
+    "title": "A four-day working week",
+    "prompt": "Your class has been discussing working life. Your teacher has asked you to write an essay giving your opinion on the following statement: 'All companies should introduce a four-day working week.' Write at least 250 words.",
+    "points": [
+      "productivity",
+      "employees' health and wellbeing",
+      "practical difficulties for some businesses"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Deja clara tu postura desde la introducción y repítela con matices en la conclusión.",
+      "Dedica un párrafo a cada punto guía; los tres deben aparecer de forma explícita.",
+      "Incluye al menos un argumento contrario y respóndelo: la argumentación equilibrada es típica de C1.",
+      "Usa conectores variados (Equally important, However, On balance) y vocabulario preciso en lugar de repetir 'good' o 'bad'."
+    ],
+    "useful": [
+      "The strongest argument in favour of … is …",
+      "In other words, …",
+      "However, this model is far from suitable for …",
+      "There is also a risk that …",
+      "On balance, I would argue that …"
+    ],
+    "model": "Over the past few years, several companies around the world have experimented with a four-day working week, and the results have attracted considerable attention. While I believe the idea has real merit, I am not convinced that it should be imposed on every company.\n\nThe strongest argument in its favour concerns productivity. Many trials have shown that when employees have an extra day to rest, they tend to work more efficiently, waste less time in unnecessary meetings and take fewer days off sick. In other words, output does not necessarily fall when working hours are reduced; in some cases, it actually rises.\n\nEqually important is the effect on wellbeing. A three-day weekend gives people time to look after their health, spend time with their families or pursue interests that are often neglected. In cities such as Bogotá or São Paulo, where commuting can take up to three hours a day, cutting one journey a week would make a noticeable difference to people's quality of life.\n\nHowever, the model is far from suitable for every sector. Hospitals, schools, restaurants and shops must remain open to the public, so a shorter week would mean hiring additional staff or reorganising shifts, which many small businesses simply cannot afford. There is also a risk that employees would end up squeezing five days of work into four, leading to longer, more stressful days rather than a better balance.\n\nOn balance, I would argue that the four-day week is a promising option rather than a universal solution. Governments could encourage it through incentives and pilot schemes, but each organisation should be free to decide whether it fits the nature of its work. What matters most is not the exact number of days, but whether working arrangements allow people to be both productive and healthy."
+  },
+  {
+    "id": "ls-ws-02",
+    "part": 2,
+    "title": "Online learning and traditional universities",
+    "prompt": "Your teacher has asked you to write an essay discussing the following statement: 'Online learning will eventually replace traditional universities.' Do you agree? Write at least 250 words.",
+    "points": [
+      "cost and access to education",
+      "the quality of learning and student life",
+      "employers' attitudes to online qualifications"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Evita las posturas absolutas: 'eventually replace' invita a matizar (en parte sí, en parte no).",
+      "Apoya cada idea con un ejemplo concreto (un estudiante de un pueblo, una profesión que exige práctica presencial).",
+      "Cierra con una predicción razonada, no solo con un resumen de lo anterior.",
+      "Varía la gramática: pasiva, condicionales, cláusulas relativas y estructuras como 'This is unlikely to change'."
+    ],
+    "useful": [
+      "There is no doubt that …",
+      "This flexibility can be the difference between …",
+      "Nevertheless, … involves much more than …",
+      "This partly explains why …",
+      "In my view, the most likely future is …"
+    ],
+    "model": "The rapid growth of online courses during the last decade has led many people to predict the end of the traditional university. Although digital learning has clearly transformed higher education, I do not believe that it will replace campus-based institutions altogether.\n\nThere is no doubt that online learning has made education more accessible and affordable. A student living in a small town in Colombia, for instance, can now follow lectures from leading universities without paying for accommodation in a large city or giving up a job. For working adults and people with family responsibilities, this flexibility can be the difference between studying and not studying at all.\n\nNevertheless, a university education involves much more than the transfer of information. Debating ideas face to face, working in laboratories and taking part in clubs and societies help students develop communication skills, confidence and professional networks. Moreover, many learners find it hard to stay motivated when studying alone in front of a screen, which partly explains why completion rates for some online courses remain disappointingly low.\n\nEmployers' attitudes are also changing, but slowly. Many companies now accept online qualifications, especially in fields such as programming or digital marketing, where skills can be demonstrated through a portfolio. Yet in professions like medicine, engineering or law, practical training and official accreditation still depend on physical institutions, and this is unlikely to change in the near future.\n\nIn my view, the most likely future is a combination of both models. Universities will continue to exist, but they will offer far more blended programmes, allowing students to complete part of their studies online while keeping the irreplaceable experience of learning alongside others. Rather than disappearing, traditional universities will have to adapt if they want to remain relevant."
+  },
+  {
+    "id": "ls-ws-03",
+    "part": 2,
+    "title": "Public transport or new roads?",
+    "prompt": "Your teacher has asked you to write an essay on the following question: 'Should governments spend more money on public transport than on building new roads?' Give your opinion. Write at least 250 words.",
+    "points": [
+      "traffic congestion in cities",
+      "the environment",
+      "people who live in rural areas"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Responde la pregunta de forma directa en la introducción (sí, no o depende) y sé coherente hasta el final.",
+      "El tercer punto (zonas rurales) suele ser el argumento contrario: úsalo para mostrar equilibrio.",
+      "Usa vocabulario temático preciso: congestion, emissions, infrastructure, commuters, rural communities.",
+      "Evita listas de ideas sin desarrollar; cada párrafo necesita idea principal + explicación + ejemplo."
+    ],
+    "useful": [
+      "It is often assumed that …",
+      "Experience from many cities suggests that …",
+      "This is particularly true of …",
+      "That said, it would be unfair to …",
+      "The key, therefore, is to …"
+    ],
+    "model": "In most growing cities, traffic has become one of the main sources of frustration for residents, and governments face a difficult choice about where to invest limited funds. In my opinion, public transport should generally be the priority, although roads cannot be ignored entirely.\n\nIt is often assumed that building more roads will reduce congestion, but experience from many cities suggests the opposite. New motorways tend to attract more drivers, and within a few years the traffic is as bad as before. A well-designed metro or bus rapid transit system, by contrast, can move thousands of people using a fraction of the space. Bogotá's TransMilenio, despite its problems, carries millions of passengers a day who would otherwise be sitting in cars.\n\nThe environmental argument is equally convincing. Transport is one of the largest sources of greenhouse gas emissions, and private cars are among the least efficient ways of moving people. Investing in electric buses, trains and safe cycle lanes would not only cut emissions but also improve air quality, which has a direct impact on public health, particularly for children and the elderly.\n\nThat said, it would be unfair to forget people living in rural areas. In many regions of Latin America, farmers depend on roads to get their products to market, and some villages are still cut off during the rainy season. For these communities, a reliable road is not a luxury but a basic necessity that no train line could replace.\n\nThe key, therefore, is to match investment to local needs. In large cities, the bulk of the budget should go to public transport, while in the countryside, maintaining and improving existing roads should remain a priority. A one-size-fits-all policy would serve neither group well."
+  },
+  {
+    "id": "ls-ws-04",
+    "part": 2,
+    "title": "Tourism and local communities",
+    "prompt": "Your teacher has asked you to write an essay discussing the following statement: 'Tourism brings more benefits than problems to local communities.' Do you agree? Write at least 250 words.",
+    "points": [
+      "jobs and income",
+      "the effect on the environment and housing",
+      "local culture and traditions"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Este tipo de afirmación ('more benefits than problems') exige comparar: no basta con enumerar ventajas y desventajas, hay que pesarlas.",
+      "Menciona ejemplos reales pero generales (ciudades costeras, destinos famosos) sin cifras inventadas exactas.",
+      "Usa lenguaje de concesión: 'Admittedly…', 'While it is true that…', 'Even so…'.",
+      "La conclusión debe responder claramente si estás de acuerdo y bajo qué condiciones."
+    ],
+    "useful": [
+      "For many towns, tourism is …",
+      "Admittedly, …",
+      "A well-known consequence of … is …",
+      "When managed carefully, …",
+      "Whether … depends largely on …"
+    ],
+    "model": "Tourism is one of the fastest-growing industries in the world, and for many communities it represents a major opportunity. However, its effects are not always positive, and whether it brings more benefits than problems depends largely on how it is managed.\n\nThe economic benefits are undeniable. For many coastal and mountain towns, tourism is the main source of employment, supporting not only hotels and restaurants but also taxi drivers, artisans and farmers who supply local markets. In regions of Colombia that few tourists visited until recently, such as the Pacific coast, tourism has given young people alternatives to leaving their home regions in search of work.\n\nAdmittedly, the problems can be serious. Large numbers of visitors put pressure on fragile ecosystems, generating waste and consuming scarce water. Furthermore, a well-known consequence of popular destinations is that short-term rental platforms push up housing prices, forcing local residents out of historic city centres. When this happens, the very people who should benefit from tourism end up paying its highest price.\n\nCulture is another area where the impact is mixed. On the one hand, the interest of visitors can encourage communities to preserve traditional music, crafts and festivals that might otherwise disappear. On the other hand, there is a danger that these traditions become performances designed to please tourists, gradually losing their original meaning.\n\nIn my view, tourism can bring more benefits than problems, but only under certain conditions. Local authorities need to limit the number of visitors to sensitive areas, regulate holiday rentals and ensure that a fair share of the income stays in the community. When managed carefully, tourism can strengthen a place; when left uncontrolled, it can slowly destroy the very things that made it attractive in the first place."
+  },
+  {
+    "id": "ls-ws-05",
+    "part": 2,
+    "title": "AI tools for homework",
+    "prompt": "Your teacher has asked you to write an essay giving your opinion on the following statement: 'Students should be allowed to use artificial intelligence tools to help them with their homework.' Write at least 250 words.",
+    "points": [
+      "the effect on learning",
+      "fairness and cheating",
+      "preparing students for future jobs"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Es un tema actual: evita frases genéricas ('technology is everywhere') y ve directo a argumentos concretos.",
+      "Distingue entre usos de la IA (explicar, corregir, generar todo el trabajo): esa distinción da profundidad C1.",
+      "Usa modales para matizar: 'could', 'may', 'is likely to', 'should be required to'.",
+      "Propón una solución práctica en la conclusión (reglas claras, tareas en clase, declarar el uso)."
+    ],
+    "useful": [
+      "Few developments have … as quickly as …",
+      "Used wisely, … can …",
+      "The real danger lies in …",
+      "It would be unrealistic to …",
+      "Rather than banning …, schools should …"
+    ],
+    "model": "Few developments have changed education as quickly as artificial intelligence. Tools that can explain a grammar rule, solve an equation or draft an essay in seconds are now available to any student with a phone. In my opinion, students should be allowed to use them, but only within clear limits.\n\nUsed wisely, AI can make learning more effective. A student who does not understand a concept in class can ask for a simpler explanation, request extra examples or receive instant feedback on a piece of writing. In effect, it can act as a patient private tutor, something that most families in Colombia, or anywhere else, could never afford.\n\nThe real danger lies in students handing over the thinking itself. If an AI writes an essay from start to finish, the student learns nothing, and the teacher cannot assess what that student actually knows. This also raises an issue of fairness: those who copy AI answers may obtain better grades than classmates who make an honest effort. Detecting such misuse is difficult, so teachers may need to rely more on work done in class and on oral explanations.\n\nAt the same time, it would be unrealistic to ignore the fact that AI is already part of many professions. Lawyers, engineers and marketing specialists increasingly use it to research, write and analyse data. Students who learn how to write effective instructions, check information critically and recognise the tools' errors will be far better prepared for the job market than those who have been told simply to avoid them.\n\nRather than banning AI, therefore, schools should teach responsible use. Clear rules about when it is permitted, combined with tasks that require personal reflection, would allow students to benefit from the technology without losing the ability to think for themselves."
+  },
+  {
+    "id": "ls-ws-06",
+    "part": 2,
+    "title": "Who should fight climate change?",
+    "prompt": "Your teacher has asked you to write an essay on the following statement: 'Individuals can do very little to fight climate change; it is the responsibility of governments and large companies.' To what extent do you agree? Write at least 250 words.",
+    "points": [
+      "personal choices such as transport and diet",
+      "the power of governments and large companies",
+      "the role of public pressure"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "'To what extent' pide una respuesta graduada: di hasta qué punto estás de acuerdo, no solo sí o no.",
+      "Muestra la relación entre los tres puntos (las decisiones individuales generan presión pública, que cambia a gobiernos y empresas).",
+      "Usa vocabulario ambiental preciso: emissions, carbon footprint, renewable energy, regulation, consumers.",
+      "Evita el tono de sermón; argumenta con lógica y ejemplos."
+    ],
+    "useful": [
+      "To a large extent, I agree that …",
+      "It is worth remembering that …",
+      "Even so, it would be a mistake to conclude that …",
+      "This is where … comes in.",
+      "In short, …"
+    ],
+    "model": "Climate change is often presented as a problem that each of us must solve by recycling more or taking shorter showers. To a large extent, I agree that the main responsibility lies with governments and large corporations, but I do not accept that individuals are powerless.\n\nIt is worth remembering that a relatively small number of companies are responsible for a large share of global emissions, particularly in the energy, transport and agricultural sectors. Only governments have the authority to set emission limits, invest in renewable energy and introduce taxes that make polluting more expensive. A single law requiring cleaner power stations can achieve more than millions of people switching off their lights.\n\nEven so, it would be a mistake to conclude that personal choices are meaningless. Using public transport or a bicycle, flying less often and reducing the amount of red meat we eat all lower our carbon footprint. When these habits spread across a whole society, their combined effect becomes significant. They also send a clear signal to businesses about what consumers want, which is why so many brands now compete to appear environmentally friendly.\n\nThis is where public pressure comes in. Governments and corporations rarely change direction on their own initiative; they respond to voters, customers and investors. Young activists, community organisations and ordinary citizens who sign petitions or support climate-conscious candidates have already pushed several countries to adopt more ambitious targets. In this sense, individual action matters most when it becomes collective.\n\nIn short, the decisive measures must come from those with the greatest power, but they are unlikely to happen without pressure from below. Individuals should therefore see their role not only as reducing their own emissions, but as demanding change from those who can make the biggest difference."
+  },
+  {
+    "id": "ls-ws-07",
+    "part": 2,
+    "title": "A year of voluntary work",
+    "prompt": "Your teacher has asked you to write an essay discussing the following statement: 'All young people should spend a year doing voluntary work before they start university or a job.' Do you agree? Write at least 250 words.",
+    "points": [
+      "personal development",
+      "benefits to society",
+      "financial and academic consequences"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Fíjate en la palabra 'All': las afirmaciones absolutas son fáciles de matizar y eso enriquece tu argumento.",
+      "Considera distintos tipos de jóvenes (con y sin recursos económicos) para mostrar pensamiento crítico.",
+      "Usa estructuras de énfasis: 'What young people gain is…', 'It is precisely … that …'.",
+      "Termina con una alternativa realista (programas voluntarios, servicio social durante los estudios)."
+    ],
+    "useful": [
+      "The idea of … has become increasingly popular.",
+      "What young people gain from … is …",
+      "Society would also benefit, since …",
+      "The main obstacle, however, is …",
+      "A more realistic alternative would be to …"
+    ],
+    "model": "The idea of taking a year out before university or work has become increasingly popular, and some people argue that this year should be spent volunteering. Although I believe the experience can be extremely valuable, I do not think it should be compulsory for all young people.\n\nWhat young people gain from volunteering is often more important than anything they learn in a classroom. Working in a rural school, an animal shelter or a community kitchen forces them to solve real problems, cooperate with people from different backgrounds and take responsibility for others. Many return with a clearer idea of what they want to study, which may reduce the number of students who drop out of university after choosing the wrong degree.\n\nSociety would also benefit, since thousands of motivated volunteers could support projects that are chronically short of staff, from environmental conservation to literacy programmes. In countries like Colombia, where some regions lack basic services, this extra help could make a real difference to local communities.\n\nThe main obstacle, however, is financial. A year without income is simply not an option for many families, and young people from poorer backgrounds would be forced to delay earning money that their households depend on. There is also a risk that some students lose the habit of studying, making the return to academic life more difficult. Making the scheme compulsory would therefore place the heaviest burden on those with the fewest resources.\n\nA more realistic alternative would be to encourage volunteering without imposing it. Governments could offer grants, university credits or a modest allowance to those who choose this path, and universities could include community service within their degree programmes. In this way, young people would enjoy the benefits of volunteering without being forced into it."
+  },
+  {
+    "id": "ls-ws-08",
+    "part": 2,
+    "title": "Social media and young people",
+    "prompt": "Your teacher has asked you to write an essay giving your opinion on the following statement: 'Social media does more harm than good to young people.' Write at least 250 words.",
+    "points": [
+      "mental health",
+      "friendships and communication",
+      "learning and opportunities"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Es un tema muy trillado: destaca con ideas concretas (comparación constante, algoritmos, oportunidades profesionales) en lugar de tópicos.",
+      "Pesa los argumentos ('more harm than good') y llega a una conclusión clara.",
+      "Utiliza vocabulario preciso: self-esteem, anxiety, cyberbullying, online communities, digital literacy.",
+      "Revisa la concordancia: 'social media' suele llevar verbo en singular ('social media does / is')."
+    ],
+    "useful": [
+      "It is hard to imagine … without …",
+      "There is growing evidence that …",
+      "To be fair, …",
+      "Perhaps the most overlooked benefit is …",
+      "Ultimately, the problem is not … itself but …"
+    ],
+    "model": "It is hard to imagine the life of a teenager today without social media. Platforms like Instagram and TikTok shape how young people spend their free time, see themselves and communicate with others. While their effects are not entirely negative, I believe that, as they are currently designed, they do more harm than good.\n\nThere is growing evidence that heavy use of social media is linked to anxiety, poor sleep and low self-esteem. Young users constantly compare their ordinary lives with carefully edited images of others, and algorithms are designed to keep them scrolling for as long as possible. Cyberbullying adds to the problem, since insults and humiliation no longer stop at the school gate but follow victims into their bedrooms.\n\nTo be fair, social media also helps young people stay in touch with friends and family, including relatives who have emigrated to other countries. For teenagers who feel isolated, for example because of their identity or interests, online communities can offer understanding and support. Nevertheless, many experts warn that online contact is replacing, rather than complementing, face-to-face friendships.\n\nPerhaps the most overlooked benefit is educational. Countless channels explain science, history or languages in an engaging way, and some young people have launched businesses or found work by showing their talents online. However, these opportunities tend to benefit those who already have strong self-discipline, while many others simply consume entertainment without limits.\n\nUltimately, the problem is not the technology itself but the way it is designed and used. Unless platforms take greater responsibility for protecting young users, and schools and families teach digital literacy from an early age, the harm will continue to outweigh the good. With better regulation and education, however, the balance could easily shift."
+  }
+]

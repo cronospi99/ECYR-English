@@ -1,0 +1,352 @@
+[
+  {
+    "id": "ls-rn-01",
+    "level": "A1",
+    "kind": "sign",
+    "text": "SWIMMING POOL\nClosed on Mondays\nOpen Tuesday to Sunday, 7 am to 8 pm",
+    "q": "What does the sign say?",
+    "options": [
+      "You can swim here every day of the week.",
+      "You can't swim here on Mondays.",
+      "The pool closes at 7 pm."
+    ],
+    "answer": 1,
+    "explain_es": "El aviso dice \"Closed on Mondays\": los lunes no se puede nadar. No abre todos los días y cierra a las 8 pm, no a las 7."
+  },
+  {
+    "id": "ls-rn-02",
+    "level": "A1",
+    "kind": "message",
+    "text": "Hi Mum,\nI'm at Laura's house. We're doing our homework. Can you pick me up at 6?\nThanks!\nSofi",
+    "q": "Why has Sofi written this message?",
+    "options": [
+      "to ask for a lift home",
+      "to invite Laura to her house",
+      "to say the homework is finished"
+    ],
+    "answer": 0,
+    "explain_es": "\"Can you pick me up at 6?\" es pedir que la recojan, es decir, que la lleven a casa. Todavía están haciendo la tarea (\"We're doing\"), así que no ha terminado."
+  },
+  {
+    "id": "ls-rn-03",
+    "level": "A1",
+    "kind": "label",
+    "text": "Strawberry Yogurt\nKeep in the fridge\nEat before 20 May",
+    "q": "What does the label say?",
+    "options": [
+      "Keep this yogurt on the table.",
+      "Buy this yogurt before 20 May.",
+      "Put this yogurt in a cold place."
+    ],
+    "answer": 2,
+    "explain_es": "\"Keep in the fridge\" significa guardarlo en un lugar frío. La fecha 20 May es para comerlo (\"Eat\"), no para comprarlo."
+  },
+  {
+    "id": "ls-rn-04",
+    "level": "A1",
+    "kind": "note",
+    "text": "Carlos,\nYour English book is on my desk. I'm at the gym. Back at 5.\nAndrés",
+    "q": "What does the note say?",
+    "options": [
+      "Andrés is studying English at the gym.",
+      "Carlos can find his book on Andrés's desk.",
+      "Andrés is going to the gym at 5 o'clock."
+    ],
+    "answer": 1,
+    "explain_es": "\"Your English book is on my desk\": el libro de Carlos está en el escritorio de Andrés. A las 5 Andrés regresa (\"Back at 5\"), no va al gimnasio."
+  },
+  {
+    "id": "ls-rn-05",
+    "level": "A1",
+    "kind": "notice",
+    "text": "SCHOOL LIBRARY\nPlease be quiet.\nNo food or drinks.\nWater bottles OK.",
+    "q": "What can students do in the library?",
+    "options": [
+      "eat a sandwich",
+      "drink water",
+      "talk on the phone"
+    ],
+    "answer": 1,
+    "explain_es": "\"Water bottles OK\" permite tomar agua. La comida está prohibida (\"No food\") y hay que estar en silencio, así que no se puede hablar por teléfono."
+  },
+  {
+    "id": "ls-rn-06",
+    "level": "A2",
+    "kind": "email",
+    "text": "To: Ms. Ríos\nSubject: Tomorrow's class\n\nHello Ms. Ríos,\nI'm sorry, but I can't come to class tomorrow because I have a doctor's appointment in the morning. Could you send me the homework, please?\nThank you,\nMateo",
+    "q": "Why has Mateo written this email?",
+    "options": [
+      "to ask about a doctor's appointment",
+      "to explain why he will miss a class",
+      "to send his homework to the teacher"
+    ],
+    "answer": 1,
+    "explain_es": "Mateo dice \"I can't come to class tomorrow because…\": explica por qué faltará. Pide que le envíen la tarea, no la está enviando él."
+  },
+  {
+    "id": "ls-rn-07",
+    "level": "A2",
+    "kind": "notice",
+    "text": "CITY BUS SERVICE\nFrom 1 March, Route 14 will not stop at Central Park. Please use the stop on Calle 26 instead (2 minutes' walk).",
+    "q": "What does the notice say?",
+    "options": [
+      "Route 14 will start stopping at Central Park on 1 March.",
+      "There will be no Route 14 buses after 1 March.",
+      "People who usually catch Route 14 at Central Park must use a different stop."
+    ],
+    "answer": 2,
+    "explain_es": "El aviso dice que la ruta 14 ya no parará en Central Park y que se use la parada de la Calle 26. La ruta sigue funcionando; solo cambia la parada."
+  },
+  {
+    "id": "ls-rn-08",
+    "level": "A2",
+    "kind": "label",
+    "text": "MEDICINE\nTake two tablets three times a day after meals.\nDo not drive after taking this medicine.",
+    "q": "What does the label say?",
+    "options": [
+      "Take the tablets before breakfast, lunch and dinner.",
+      "Driving is not safe after you take the tablets.",
+      "Take two tablets a day."
+    ],
+    "answer": 1,
+    "explain_es": "\"Do not drive after taking this medicine\" indica que no es seguro conducir. Se toman después de las comidas (\"after meals\") y son seis al día, no dos."
+  },
+  {
+    "id": "ls-rn-09",
+    "level": "A2",
+    "kind": "message",
+    "text": "Hey Julián! The concert's moved to Saturday because of the rain. Same time, same place. I've still got your ticket – I'll bring it.\nVale",
+    "q": "What is Vale telling Julián?",
+    "options": [
+      "The concert will happen on a different day.",
+      "The concert is in a new place.",
+      "Julián needs to buy a new ticket."
+    ],
+    "answer": 0,
+    "explain_es": "\"The concert's moved to Saturday\" indica un cambio de día. El lugar es el mismo (\"same place\") y Vale lleva la entrada, así que no hay que comprar otra."
+  },
+  {
+    "id": "ls-rn-10",
+    "level": "A2",
+    "kind": "sign",
+    "text": "STAFF ONLY\nVisitors, please wait at reception.\nThank you.",
+    "q": "What should visitors do?",
+    "options": [
+      "go in through this door",
+      "show their ID to the staff",
+      "stay at the front desk until someone comes"
+    ],
+    "answer": 2,
+    "explain_es": "\"Visitors, please wait at reception\": deben esperar en la recepción (front desk). La puerta es solo para empleados (\"STAFF ONLY\"), así que no pueden entrar."
+  },
+  {
+    "id": "ls-rn-11",
+    "level": "B1",
+    "kind": "email",
+    "text": "From: Sam Ortega\nTo: Book Club members\nSubject: Next meeting\n\nHi everyone,\nAs some of you know, the café where we usually meet is closing for repairs this month. Instead, Diana has kindly offered her flat for our meeting on the 14th. Could you let me know by Friday if you're coming, so she knows how many chairs to borrow?\nSam",
+    "q": "Why has Sam written this email?",
+    "options": [
+      "to ask members to help repair the café",
+      "to announce a new venue and find out who is coming",
+      "to invite members to a party at Diana's flat"
+    ],
+    "answer": 1,
+    "explain_es": "Sam informa que la reunión será en el apartamento de Diana y pide confirmar asistencia (\"let me know by Friday if you're coming\"). El café se repara, pero no piden ayuda para eso."
+  },
+  {
+    "id": "ls-rn-12",
+    "level": "B1",
+    "kind": "notice",
+    "text": "GYM MEMBERS\nThe changing rooms on the ground floor will be cleaned between 2 and 3 pm every day this week. During this time, please use the changing rooms on the second floor. Lockers on the ground floor can still be used.",
+    "q": "What does the notice say?",
+    "options": [
+      "Members can't use any lockers this week.",
+      "The second-floor changing rooms will be closed from 2 to 3 pm.",
+      "Members should change upstairs at certain times this week."
+    ],
+    "answer": 2,
+    "explain_es": "Entre 2 y 3 pm hay que usar los vestidores del segundo piso, es decir, cambiarse arriba en ese horario. Los casilleros siguen disponibles (\"can still be used\")."
+  },
+  {
+    "id": "ls-rn-13",
+    "level": "B1",
+    "kind": "note",
+    "text": "Daniela,\nThe printer's out of ink again. I've ordered more, but it won't arrive until Thursday. If you need to print the sales report before then, ask Héctor in Accounts – he said it's fine to use theirs.\nPaula",
+    "q": "What should Daniela do if she needs to print the report today?",
+    "options": [
+      "go to Héctor's department",
+      "order some ink from the shop",
+      "ask Paula to print it on Thursday"
+    ],
+    "answer": 0,
+    "explain_es": "Paula dice que antes del jueves pida a Héctor, de Contabilidad, usar su impresora. La tinta ya la pidió Paula, así que Daniela no tiene que pedirla."
+  },
+  {
+    "id": "ls-rn-14",
+    "level": "B1",
+    "kind": "label",
+    "text": "Wash at 30°C\nWash separately the first time\nDo not tumble dry\nIron on low heat",
+    "q": "What does the label say?",
+    "options": [
+      "Wash this item on its own the first time.",
+      "Iron this item at a high temperature.",
+      "Put this item in the dryer after washing."
+    ],
+    "answer": 0,
+    "explain_es": "\"Wash separately the first time\" = lavarla sola la primera vez. No se debe usar secadora (\"Do not tumble dry\") y se plancha a baja temperatura."
+  },
+  {
+    "id": "ls-rn-15",
+    "level": "B1",
+    "kind": "message",
+    "text": "Hi, it's Tomás from Green Garden Services. We're running about 40 minutes late because of traffic on the Autopista Norte. If that's a problem, reply to this message and we can come tomorrow morning instead.",
+    "q": "What does Tomás want the customer to do?",
+    "options": [
+      "reply if the delay is not convenient",
+      "call the company to book a new service",
+      "wait until tomorrow morning"
+    ],
+    "answer": 0,
+    "explain_es": "\"If that's a problem, reply…\": solo debe responder si el retraso le causa problemas. Mañana por la mañana es una opción, no una instrucción."
+  },
+  {
+    "id": "ls-rn-16",
+    "level": "B2",
+    "kind": "email",
+    "text": "From: Lucía Fernández, HR\nTo: All staff\nSubject: Updated hybrid-work policy\n\nDear colleagues,\nFollowing feedback from the recent staff survey, we will be extending the hybrid scheme to all departments from next quarter. However, team leaders will now be responsible for agreeing a minimum of two office days per week with their teams, rather than this being set centrally. Anyone whose circumstances make this difficult should raise the matter directly with HR rather than with their line manager.\nBest regards,\nLucía",
+    "q": "What does the email say?",
+    "options": [
+      "Each team will agree its own office days, with a minimum of two a week.",
+      "HR will choose which two days staff must come to the office.",
+      "Staff with personal difficulties should speak to their team leader first."
+    ],
+    "answer": 0,
+    "explain_es": "Los líderes acuerdan con sus equipos un mínimo de dos días \"rather than this being set centrally\", o sea, no lo decide RR. HH. Los casos difíciles van directo a RR. HH., no al jefe."
+  },
+  {
+    "id": "ls-rn-17",
+    "level": "B2",
+    "kind": "notice",
+    "text": "LIBRARY NOTICE\nFrom 3 February, laptops borrowed from the help desk must be returned by 9 pm on the same day. Late returns will result in borrowing rights being suspended for one week. Students who need a laptop for longer periods, for example to complete a dissertation, may apply for an extended loan through their faculty office.",
+    "q": "What should a student who needs a laptop for a whole month do?",
+    "options": [
+      "return it to the help desk at 9 pm every evening",
+      "keep it and accept a one-week suspension",
+      "make a request through their faculty"
+    ],
+    "answer": 2,
+    "explain_es": "Para periodos largos, el aviso dice \"apply for an extended loan through their faculty office\". Devolverlo cada noche no permite tenerlo un mes, y la suspensión es una sanción, no una opción."
+  },
+  {
+    "id": "ls-rn-18",
+    "level": "B2",
+    "kind": "message",
+    "text": "Hi Andrés, just a heads-up: the client has asked to bring the presentation forward to Tuesday. I know that cuts our prep time, so I've asked Marta to take over the budget slides. Could you focus on the case studies? Let me know if that works.\nInés",
+    "q": "Why has Inés written this message?",
+    "options": [
+      "to ask Andrés to prepare the budget slides",
+      "to explain a change of plan and share out the work",
+      "to ask the client to delay the presentation"
+    ],
+    "answer": 1,
+    "explain_es": "Inés avisa que la presentación se adelanta (\"bring forward\") y reparte tareas: Marta hace el presupuesto y Andrés los casos de estudio. Las diapositivas de presupuesto no son para Andrés."
+  },
+  {
+    "id": "ls-rn-19",
+    "level": "B2",
+    "kind": "sign",
+    "text": "Photography is permitted in the permanent collection. Please note, however, that flash, tripods and selfie sticks may not be used in any gallery, and no photography of any kind is allowed in the temporary exhibition on Level 2, as the works are on loan from private collectors.",
+    "q": "What does the sign say?",
+    "options": [
+      "Visitors may take photos on Level 2 if they don't use flash.",
+      "Tripods are allowed in the permanent collection only.",
+      "Some works cannot be photographed because of who owns them."
+    ],
+    "answer": 2,
+    "explain_es": "En el nivel 2 no se permite ninguna foto porque las obras son préstamos de coleccionistas privados (\"on loan from private collectors\"). Los trípodes están prohibidos en todas las salas."
+  },
+  {
+    "id": "ls-rn-20",
+    "level": "B2",
+    "kind": "note",
+    "text": "Felipe,\nGood work on the supplier report. I've added a few comments in the margin, mainly about the Q3 delivery figures, which don't quite match what Logistics gave us. No rush, but it would be good to clear this up before Thursday's meeting, as the director is bound to ask.\nCarmen",
+    "q": "What does Carmen want Felipe to do?",
+    "options": [
+      "rewrite the whole report before Thursday",
+      "present the report to the director in person",
+      "check some figures with another department"
+    ],
+    "answer": 2,
+    "explain_es": "Las cifras del Q3 no coinciden con las de Logística y Carmen pide aclararlo (\"clear this up\") antes del jueves. Elogia el informe, así que no pide reescribirlo todo."
+  },
+  {
+    "id": "ls-rn-21",
+    "level": "C1",
+    "kind": "email",
+    "text": "From: Dr. Helena Marsh\nTo: Research team\nSubject: Grant application – next steps\n\nDear all,\nThank you for your contributions to the draft. Having read it through, I think the methodology section is in good shape, but the impact statement still reads as something of an afterthought. Reviewers on this scheme have become increasingly sceptical of vague claims about 'benefits to society', so I'd rather we committed to two or three concrete outcomes we can actually measure than listed every conceivable benefit. Joaquín, given your work with the regional health authorities in Antioquia, could you take the lead on this? The internal deadline is the 28th, which leaves little margin if the finance office raises queries about the budget.\nBest,\nHelena",
+    "q": "What is Helena's main concern about the draft?",
+    "options": [
+      "The methodology is not explained clearly enough.",
+      "The claims about the project's impact are too general.",
+      "The budget is likely to be rejected by the finance office."
+    ],
+    "answer": 1,
+    "explain_es": "Helena critica la declaración de impacto por \"vague claims\" y pide resultados concretos y medibles. Dice que la metodología \"is in good shape\" y el presupuesto solo podría generar preguntas."
+  },
+  {
+    "id": "ls-rn-22",
+    "level": "C1",
+    "kind": "notice",
+    "text": "NOTICE TO RESIDENTS\nThe council wishes to clarify that the proposed changes to waste collection in the Northern District have not yet been approved. While a pilot scheme involving fortnightly collections ran in two streets last year, its findings are still being assessed, and no decision will be taken until the public consultation, which opens on 1 April, has concluded. Residents are encouraged to submit their views online or at any public library.",
+    "q": "What is the main purpose of this notice?",
+    "options": [
+      "to announce that rubbish will now be collected every two weeks",
+      "to report the results of a pilot scheme",
+      "to correct a possible misunderstanding about a policy"
+    ],
+    "answer": 2,
+    "explain_es": "\"The council wishes to clarify that… have not yet been approved\" muestra que corrigen una idea equivocada. La recolección quincenal fue solo un piloto y sus resultados aún se evalúan."
+  },
+  {
+    "id": "ls-rn-23",
+    "level": "C1",
+    "kind": "message",
+    "text": "Mariana – re: the board meeting. I wouldn't read too much into Ricardo's silence on the proposal; he rarely commits himself in front of the whole board. That said, the fact that he asked for the full cost breakdown afterwards suggests he's taking it more seriously than he let on. Might be worth sending it to him before the others see it.\nGabriel",
+    "q": "What does Gabriel suggest about Ricardo?",
+    "options": [
+      "He is probably more interested in the proposal than he appeared.",
+      "He disapproves of the proposal but won't say so publicly.",
+      "He wants the cost breakdown to be shared with the whole board."
+    ],
+    "answer": 0,
+    "explain_es": "\"He's taking it more seriously than he let on\": le interesa más de lo que mostró. Gabriel dice que su silencio no significa rechazo, y sugiere enviarle los costos antes que a los demás."
+  },
+  {
+    "id": "ls-rn-24",
+    "level": "C1",
+    "kind": "label",
+    "text": "IMPORTANT\nAlthough this charger is compatible with most USB-C devices, fast charging is only available when it is used with the manufacturer's own cable. Third-party cables will not damage your device but may result in significantly slower charging. Do not leave the charger connected to the mains when it is not in use.",
+    "q": "What does the label say?",
+    "options": [
+      "Cables made by other brands could harm your device.",
+      "The charger only works with the manufacturer's own devices.",
+      "How fast the device charges depends on the cable used."
+    ],
+    "answer": 2,
+    "explain_es": "La carga rápida solo funciona con el cable del fabricante; con otros cables carga más lento. La etiqueta dice que otros cables \"will not damage your device\" y que es compatible con la mayoría de equipos USB-C."
+  },
+  {
+    "id": "ls-rn-25",
+    "level": "C1",
+    "kind": "notice",
+    "text": "CALL FOR PAPERS – Latin American Conference on Sustainable Cities\nProposals are invited from researchers and practitioners alike. Submissions drawing on fieldwork outside capital cities are particularly welcome, as previous editions have tended to focus on Bogotá, Lima and Mexico City. Abstracts must not exceed 300 words; any that do will be returned without review. Co-authored proposals are accepted, but no author may appear on more than two submissions.",
+    "q": "What can be inferred from the notice?",
+    "options": [
+      "The organisers want to widen the range of places discussed.",
+      "Only university researchers may submit proposals.",
+      "Abstracts that are too long will be shortened by the reviewers."
+    ],
+    "answer": 0,
+    "explain_es": "Buscan trabajos fuera de las capitales porque antes se centraron en Bogotá, Lima y Ciudad de México: quieren ampliar los lugares estudiados. Los resúmenes largos se devuelven sin revisar, no se recortan."
+  }
+]

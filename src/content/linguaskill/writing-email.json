@@ -1,0 +1,243 @@
+[
+  {
+    "id": "ls-we-01",
+    "part": 1,
+    "title": "Reply to your manager about a training day",
+    "input": {
+      "from": "Laura Gómez, Operations Manager",
+      "subject": "Training day next month",
+      "text": "Hi all,\nAs you know, we're introducing a new project management system in March, so I'm organising a full training day for the team. There are two possible dates: Thursday 6th or Friday 14th. The trainer will cover the basics, but she's happy to spend extra time on anything you find particularly difficult in your daily work. I'd also like to know whether you'd prefer to have the session in the office or online. Could you get back to me by Friday?\nThanks,\nLaura"
+    },
+    "prompt": "Read the email from your manager, Laura. Write an email to Laura. Write at least 50 words.",
+    "points": [
+      "Say which date is better for you and why.",
+      "Suggest something the trainer should spend extra time on.",
+      "Say whether you prefer the session in the office or online, and why."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Responde los tres puntos en párrafos cortos y en el mismo orden del enunciado: así el evaluador ve que no olvidaste ninguno.",
+      "Da una razón concreta para cada elección (no basta con decir 'Friday is better').",
+      "Usa un tono semiformal: es tu jefa, pero es un correo interno; 'Hi Laura' y 'Best regards' funcionan bien.",
+      "No te pases mucho de 100–120 palabras: la Parte 1 vale el 25 % y conviene guardar tiempo para el ensayo."
+    ],
+    "useful": [
+      "Thanks for organising this.",
+      "… would suit me better, because …",
+      "It would be really helpful if …",
+      "As for the format, I'd prefer …",
+      "Let me know if you need anything else."
+    ],
+    "model": "Hi Laura,\nThanks for organising this. Friday 14th would suit me better, because on Thursday 6th I'm visiting a client in Medellín and won't be back until the evening.\nIt would be really helpful if the trainer could spend some extra time on creating reports, since I prepare the monthly figures and I often struggle with that part of our current tool.\nAs for the format, I'd prefer to do it in the office. It's much easier to ask questions face to face, and we could practise together on real projects.\nBest regards,\nDaniel"
+  },
+  {
+    "id": "ls-we-02",
+    "part": 1,
+    "title": "Reply to your tutor about a group project",
+    "input": {
+      "from": "Dr Michael Harris, Course Tutor",
+      "subject": "Group project – next steps",
+      "text": "Dear students,\nI've now read the first drafts of your group projects on urban sustainability. Most groups are making good progress, but several of you mentioned problems with sharing the workload fairly. I'd like to arrange short individual meetings next week to talk about this. Please tell me how your group is getting on and what difficulties, if any, you've had so far. Also let me know which day you could come to my office. I'm available Monday to Wednesday between 2 and 5 pm.\nBest wishes,\nMichael Harris"
+    },
+    "prompt": "Read the email from your tutor, Dr Harris. Write an email to Dr Harris. Write at least 50 words.",
+    "points": [
+      "Explain how your group's project is progressing.",
+      "Describe a difficulty your group has had.",
+      "Say when you can come to his office."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Es un tutor universitario: usa un registro más formal ('Dear Dr Harris', 'Kind regards') y evita abreviaturas como 'gonna'.",
+      "Al describir la dificultad, explica también qué ha hecho el grupo para resolverla: muestra madurez y aporta contenido.",
+      "Propón un día y una hora concretos dentro de la disponibilidad que da el correo (lunes a miércoles, 2–5 pm)."
+    ],
+    "useful": [
+      "Thank you for your feedback on our draft.",
+      "So far, we have managed to …",
+      "The main problem we've had is …",
+      "To solve this, we have decided to …",
+      "Would Tuesday at 3 pm be convenient for you?"
+    ],
+    "model": "Dear Dr Harris,\nThank you for your feedback on our draft. Our group is progressing well: we have finished the research on public transport in Bogotá and are now analysing the survey results.\nThe main difficulty has been communication. Two members have part-time jobs, so it has been hard to meet, and at first some of us were doing much more work than others. To solve this, we now use a shared online planner with clear deadlines for each task.\nI could come to your office on Tuesday at 3 pm, if that is convenient for you.\nKind regards,\nCamila Torres"
+  },
+  {
+    "id": "ls-we-03",
+    "part": 1,
+    "title": "Reply about a park clean-up day",
+    "input": {
+      "from": "Sofía Ramírez, Riverside Neighbours' Association",
+      "subject": "Park clean-up day – volunteers needed",
+      "text": "Hello neighbours,\nOn Saturday 22nd we're holding our annual clean-up of Riverside Park, from 8 am until midday. Last year more than forty people joined us, and the park looked fantastic afterwards. This year we'd also like to plant some trees and repaint the benches near the playground. If you can help, please let me know which activity you'd like to do. We're also looking for ideas to encourage more young people to take part. Finally, tell me if you can bring any tools or equipment.\nThanks,\nSofía"
+    },
+    "prompt": "Read the email from Sofía, who organises events in your neighbourhood. Write an email to Sofía. Write at least 50 words.",
+    "points": [
+      "Say which activity you would like to do and why.",
+      "Suggest a way to get more young people involved.",
+      "Say what tools or equipment you can bring."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Un tono amable e informal es adecuado entre vecinos, pero sin frases demasiado coloquiales.",
+      "La sugerencia para atraer jóvenes debe ser concreta (redes sociales, música, certificados de voluntariado…) y, si puedes, con una razón.",
+      "Cierra el correo con una frase positiva o una pregunta práctica: suena natural y completo."
+    ],
+    "useful": [
+      "Count me in for Saturday!",
+      "I'd love to help with …",
+      "One idea might be to …",
+      "I can bring …",
+      "See you on the 22nd."
+    ],
+    "model": "Hi Sofía,\nCount me in for Saturday! I'd love to help with planting the trees. I've always enjoyed gardening, and I like the idea of doing something that will still be there in twenty years.\nTo get more young people involved, one idea might be to ask the local schools to offer volunteer hours for taking part. You could also share photos and short videos of last year's event on Instagram, since that's where most teenagers get their information.\nI can bring two spades and a pair of gloves, and I'm happy to lend my wheelbarrow too.\nSee you on the 22nd,\nAndrés"
+  },
+  {
+    "id": "ls-we-04",
+    "part": 1,
+    "title": "Reply to a colleague visiting Bogotá",
+    "input": {
+      "from": "Tom Becker, Sales Team, Berlin office",
+      "subject": "My visit to Bogotá",
+      "text": "Hi,\nI'm really looking forward to working with your team in Bogotá next month. I'll be there from Monday to Friday, and I'm hoping to make the most of my free time in the evenings and at the weekend. Could you recommend a good area to stay in that's not too far from the office? I'd also love some tips on things to do or see. And one more thing: is there anything I should know about business etiquette in Colombia before our meetings?\nMany thanks,\nTom"
+    },
+    "prompt": "Read the email from Tom, a colleague from another office. Write an email to Tom. Write at least 50 words.",
+    "points": [
+      "Recommend an area to stay in.",
+      "Suggest something to do in his free time.",
+      "Give him some advice about business etiquette."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Para recomendar usa estructuras variadas: 'I'd recommend + -ing', 'You should…', 'It's worth + -ing'.",
+      "Justifica brevemente cada recomendación (cercanía, seguridad, ambiente): el evaluador valora que desarrolles las ideas.",
+      "En el consejo de etiqueta, sé respetuoso y evita estereotipos; habla de prácticas concretas como la puntualidad o la conversación inicial."
+    ],
+    "useful": [
+      "We're all looking forward to meeting you.",
+      "I'd recommend staying in …",
+      "It's definitely worth visiting …",
+      "As for business etiquette, …",
+      "Feel free to ask if you have any other questions."
+    ],
+    "model": "Hi Tom,\nWe're all looking forward to meeting you! I'd recommend staying in Chapinero or the Zona G. Both are only fifteen minutes from the office and full of good cafés and restaurants.\nIn your free time, it's definitely worth taking the cable car up Monserrate for an amazing view of the city, and on Sunday you could cycle along the Ciclovía, when many main roads are closed to cars.\nAs for business etiquette, people usually start meetings with some friendly small talk before getting down to business, so don't be surprised if it takes a few minutes.\nBest wishes,\nNatalia"
+  },
+  {
+    "id": "ls-we-05",
+    "part": 1,
+    "title": "Give feedback on a language course",
+    "input": {
+      "from": "Rachel Owens, Programme Coordinator, Bright Path Language School",
+      "subject": "Your feedback on the evening course",
+      "text": "Dear student,\nThank you for completing our ten-week evening course in Business English. We're planning next term's programme and would really value your opinion. Which part of the course did you find most useful? Is there anything you think we should change or improve? We're also considering adding a new course next term, either Presentation Skills or Writing for Work. Which of these would interest you more, and why? Your answers will help us make our courses even better.\nKind regards,\nRachel Owens"
+    },
+    "prompt": "Read the email from Rachel, the coordinator of your language school. Write an email to Rachel. Write at least 50 words.",
+    "points": [
+      "Say which part of the course was most useful.",
+      "Suggest one improvement.",
+      "Say which new course interests you more and why."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Una sugerencia de mejora suena más profesional si la presentas con tacto: 'It might be a good idea to…', 'Perhaps you could…'.",
+      "Relaciona tus respuestas con tu experiencia real (tu trabajo, tus metas): así el contenido es específico y creíble.",
+      "Mantén un registro neutro-formal y termina agradeciendo."
+    ],
+    "useful": [
+      "I really enjoyed the course.",
+      "What I found most useful was …",
+      "Perhaps you could …",
+      "I'd be more interested in … because …",
+      "Thank you again for a great course."
+    ],
+    "model": "Dear Rachel,\nI really enjoyed the course. What I found most useful were the role-plays of meetings and negotiations, because they gave me the confidence to speak up in my own team meetings.\nOne thing that could be improved is the homework. It was sometimes quite long, and since most of us work full-time, perhaps you could offer shorter tasks that we can do on our phones.\nI'd be more interested in Presentation Skills. I'll soon have to present our results to clients from the United States, and I still feel nervous speaking in front of an audience.\nBest regards,\nJuliana Herrera"
+  },
+  {
+    "id": "ls-we-06",
+    "part": 1,
+    "title": "Apply to a library volunteer programme",
+    "input": {
+      "from": "James Carter, Head Librarian, Central Library",
+      "subject": "Reading Buddies volunteer programme",
+      "text": "Dear applicant,\nThank you for your interest in our Reading Buddies programme, which pairs adult volunteers with children aged 7 to 11 who need extra support with reading. Sessions take place on Tuesday and Thursday afternoons, and on Saturday mornings. Before we arrange an interview, could you tell us a little about why you'd like to volunteer and about any experience you have of working with children? Please also let us know which sessions you would be able to attend.\nBest wishes,\nJames Carter"
+    },
+    "prompt": "Read the email from James Carter, the head librarian. Write an email to James. Write at least 50 words.",
+    "points": [
+      "Explain why you would like to volunteer.",
+      "Describe any relevant experience you have.",
+      "Say which sessions you can attend."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Es casi una solicitud: usa registro formal y muestra motivación genuina con un ejemplo personal.",
+      "Si no tienes experiencia directa con niños, menciona experiencia transferible (cuidar sobrinos, dar clases particulares, trabajo en equipo).",
+      "Sé preciso con la disponibilidad: menciona días y, si quieres, una limitación (por ejemplo, horario de trabajo)."
+    ],
+    "useful": [
+      "Thank you for your reply.",
+      "I'd like to volunteer because …",
+      "I have some experience of …",
+      "I would be available on …",
+      "I look forward to hearing from you."
+    ],
+    "model": "Dear Mr Carter,\nThank you for your reply. I'd like to volunteer because reading opened many doors for me as a child, and I would love to help other children discover how enjoyable books can be.\nI have some experience of working with children. For the last two years, I have given private English lessons to primary school pupils, and I also help my younger cousins with their homework every week.\nI work in the afternoons during the week, so I would only be available on Saturday mornings. However, I could attend every week.\nI look forward to hearing from you.\nYours sincerely,\nMateo Salazar"
+  },
+  {
+    "id": "ls-we-07",
+    "part": 1,
+    "title": "Answer a survey about flexible working",
+    "input": {
+      "from": "Valentina Ortiz, Human Resources",
+      "subject": "Flexible working survey",
+      "text": "Dear colleagues,\nFollowing several requests, the management team is reviewing our working arrangements. We're considering three options: allowing staff to work from home two days a week, introducing flexible start and finish times, or keeping things as they are. Before we make a decision, we'd like to hear from you. Please reply to this email telling us which option you'd prefer and why, any concerns you might have, and how the change would affect your current role.\nThank you for your time.\nValentina Ortiz, HR"
+    },
+    "prompt": "Read the email from Valentina in the Human Resources department. Write an email to Valentina. Write at least 50 words.",
+    "points": [
+      "Say which option you prefer and why.",
+      "Mention one concern you have.",
+      "Explain how the change would affect your role."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Escoge UNA opción y defiéndela; mencionar varias sin decidir debilita la respuesta.",
+      "Para la preocupación, usa lenguaje prudente: 'My only concern is…', 'I'm slightly worried that…'.",
+      "Conecta el cambio con tareas reales de tu puesto: eso demuestra que respondiste el tercer punto, no solo los dos primeros."
+    ],
+    "useful": [
+      "Thank you for asking for our opinion.",
+      "I would prefer … because …",
+      "My only concern is that …",
+      "In my role, this would mean …",
+      "I hope this is helpful."
+    ],
+    "model": "Dear Valentina,\nThank you for asking for our opinion. I would prefer working from home two days a week, because my commute takes almost two hours a day and I could use that time far more productively.\nMy only concern is that communication between departments might suffer. It would be important to agree on fixed days when everyone is in the office, so that we can still hold meetings in person.\nIn my role as an accounts assistant, this would make little difference, since most of my work is done on the computer. I could easily process invoices from home.\nBest regards,\nFelipe Duarte"
+  },
+  {
+    "id": "ls-we-08",
+    "part": 1,
+    "title": "Help plan an international culture week",
+    "input": {
+      "from": "Andrés Pinto, Student Union",
+      "subject": "International Culture Week",
+      "text": "Hi everyone,\nThe Student Union is organising International Culture Week for the first week of May, and we need your help! We're planning food stalls, live music and short talks by students from different countries. We'd love to know what kind of activity you'd most like to see, and whether you'd be willing to help out on the day. We also need a name for the closing party, so please send us any creative ideas you have.\nThanks,\nAndrés"
+    },
+    "prompt": "Read the email from Andrés at the Student Union. Write an email to Andrés. Write at least 50 words.",
+    "points": [
+      "Suggest an activity for the week.",
+      "Say how you could help.",
+      "Suggest a name for the closing party and explain your idea."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Entre estudiantes se acepta un tono informal y entusiasta, pero cuida la gramática y la puntuación.",
+      "Explica por qué tu actividad funcionaría (participación, diversión, aprendizaje).",
+      "Para el nombre de la fiesta, añade una frase que explique la idea: el punto pide 'explain'."
+    ],
+    "useful": [
+      "What a great idea!",
+      "It would be fun to have …",
+      "I'd be happy to help with …",
+      "How about calling it …?",
+      "Let me know what you think."
+    ],
+    "model": "Hi Andrés,\nWhat a great idea! It would be fun to have a dance workshop where students teach each other a traditional dance from their country. People would actually take part instead of just watching, and it's a great way to make new friends.\nI'd be happy to help on the day. I could set up the food stalls in the morning, or teach a short salsa class, since I've been dancing for years.\nFor the closing party, how about calling it 'One World, One Night'? It shows that we're all celebrating together, wherever we come from.\nLet me know what you think!\nValeria"
+  }
+]

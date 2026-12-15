@@ -1,0 +1,309 @@
+[
+  {
+    "id": "ls-sr-01",
+    "message": {
+      "from": "Laura",
+      "text": "Hi! I've finally decided to get fit, but I need some advice. I work long hours, so I can only exercise in the evenings after eight. I'm on a tight budget at the moment, so it can't be too expensive. And honestly, I get bored easily when I train alone, so I'd love to do something with other people. Any ideas?"
+    },
+    "options": [
+      {
+        "name": "City Fitness Gym",
+        "details": [
+          "Open 24 hours a day",
+          "Membership: $45 a month",
+          "Modern machines and free weights",
+          "Personal trainer for an extra fee"
+        ]
+      },
+      {
+        "name": "Park Running Club",
+        "details": [
+          "Free to join",
+          "Group runs on Saturday and Sunday mornings",
+          "All levels welcome",
+          "Friendly, social atmosphere"
+        ]
+      },
+      {
+        "name": "Community Dance Classes",
+        "details": [
+          "Salsa and urban dance",
+          "Classes Monday to Thursday, 8.30 to 9.30 pm",
+          "$15 a month at the local sports centre",
+          "Groups of 15 to 20 people"
+        ]
+      }
+    ],
+    "task": "Your friend Laura wants to start exercising. Read her message and look at the three options. Which option would you recommend to her, and why? You have one minute.",
+    "tips_es": [
+      "Antes de hablar, relaciona cada necesidad del mensaje (horario, presupuesto, compañía) con los detalles de las opciones.",
+      "Di claramente cuál recomiendas al principio o al final, y justifica con al menos dos necesidades.",
+      "Explica brevemente por qué descartas las otras dos opciones: así demuestras que las comparaste.",
+      "Usa lenguaje de recomendación variado: 'I'd go for…', 'It'd be ideal because…', 'The only downside is…'."
+    ],
+    "useful": [
+      "I've had a look at the options, and …",
+      "I'd definitely go for …",
+      "It suits you because …",
+      "The problem with … is that …",
+      "On the other hand, …",
+      "So, all things considered, …"
+    ],
+    "model": "Hi Laura! I've had a look at the three options, and I'd definitely go for the community dance classes. First of all, they're in the evenings, from half past eight to half past nine, so you can go after work without any problem. They're also really cheap, only fifteen dollars a month, which is perfect if you're on a tight budget. And best of all, you'd be in a group of fifteen or twenty people, so you won't get bored, and it's a great way to make new friends. The gym is open twenty-four hours, which is convenient, but it costs forty-five dollars a month and you'd probably end up training alone. The running club is free and very social, but it only meets on weekend mornings, so it doesn't match your schedule. So, all things considered, I think dancing would be the most fun and the easiest to keep doing."
+  },
+  {
+    "id": "ls-sr-02",
+    "message": {
+      "from": "Mateo",
+      "text": "Hey! My cousin from Canada is visiting next month and I want to take him somewhere special for a weekend. He loves nature and wants to see wildlife. He's not very fit, so nothing too physically demanding. Also, we'll be travelling by bus because neither of us has a car. Where should we go?"
+    },
+    "options": [
+      {
+        "name": "Mountain Trek to a Glacier Lake",
+        "details": [
+          "Two-day hike, eight hours of walking a day",
+          "Camping at 4,000 metres",
+          "Spectacular views and rare birds",
+          "Transport from the city included"
+        ]
+      },
+      {
+        "name": "Eco-lodge by the River",
+        "details": [
+          "Three hours from the city by public bus",
+          "Short guided walks to see monkeys and toucans",
+          "Boat trips on the river",
+          "Comfortable rooms with all meals included"
+        ]
+      },
+      {
+        "name": "Beach Resort",
+        "details": [
+          "Large pool and beach bar",
+          "Close to the airport; no direct bus",
+          "Live music every night",
+          "Water sports available"
+        ]
+      }
+    ],
+    "task": "Your friend Mateo wants to plan a weekend trip for his cousin. Read his message and look at the three options. Which option would you recommend to him, and why? You have one minute.",
+    "tips_es": [
+      "Señala qué opciones no cumplen una necesidad clave (por ejemplo, no hay bus directo): es la forma más rápida de justificar tu elección.",
+      "Usa condicionales para imaginar la experiencia: 'Your cousin would love…', 'You could…'.",
+      "Habla directamente a tu amigo, como si dejaras un mensaje de voz.",
+      "Si te sobra tiempo, añade un consejo práctico (llevar repelente, reservar con antelación)."
+    ],
+    "useful": [
+      "If I were you, I'd choose …",
+      "It ticks all the boxes because …",
+      "Your cousin would love …",
+      "The only problem with … is …",
+      "It wouldn't really work because …"
+    ],
+    "model": "Hi Mateo! If I were you, I'd choose the eco-lodge by the river. It ticks all the boxes. First, your cousin loves wildlife, and there are guided walks where you can see monkeys and toucans, plus boat trips on the river. Second, the walks are short, so they won't be too tiring for him. And third, you can get there by public bus in about three hours, which is important since you don't have a car. The rooms are comfortable and meals are included, so you won't have to worry about anything. The mountain trek sounds amazing, but eight hours of walking a day at four thousand metres would be far too demanding for him. The beach resort might be fun, but there's not much nature or wildlife, and there's no direct bus. So I'm sure the eco-lodge would be the perfect weekend for both of you."
+  },
+  {
+    "id": "ls-sr-03",
+    "message": {
+      "from": "Daniela",
+      "text": "Hi! I want to improve my English for my new job, where I'll have video calls with clients in the United States. Speaking is my main problem, so that's what I need to practise most. My schedule changes every week, so I need something flexible. My company will pay up to $100 a month. What do you think I should do?"
+    },
+    "options": [
+      {
+        "name": "Evening Classes at a Language School",
+        "details": [
+          "Tuesdays and Thursdays, 6 to 8 pm",
+          "Groups of up to 18 students",
+          "Focus on grammar and writing",
+          "$90 a month"
+        ]
+      },
+      {
+        "name": "Online Private Tutor",
+        "details": [
+          "One-to-one video lessons",
+          "Book lessons any day, from 6 am to 11 pm",
+          "Business English and conversation practice",
+          "$80 a month for 8 lessons"
+        ]
+      },
+      {
+        "name": "Language Learning App",
+        "details": [
+          "Short daily vocabulary and grammar games",
+          "Use it anytime, anywhere",
+          "No speaking practice with real people",
+          "$10 a month"
+        ]
+      }
+    ],
+    "task": "Your friend Daniela needs to improve her English for work. Read her message and look at the three options. Which option would you recommend to her, and why? You have one minute.",
+    "tips_es": [
+      "Identifica la necesidad principal (hablar) y dale más peso en tu justificación que a las demás.",
+      "Puedes reconocer ventajas de otra opción ('The app is cheap, but…') para mostrar un argumento equilibrado.",
+      "Usa vocabulario relacionado con el aprendizaje: 'one-to-one', 'conversation practice', 'fixed timetable'.",
+      "Termina con una sugerencia adicional si tienes tiempo (combinar opciones, por ejemplo)."
+    ],
+    "useful": [
+      "I think the best option for you is …",
+      "The main reason is that …",
+      "What's more, …",
+      "Although … is cheaper, …",
+      "You could even combine it with …"
+    ],
+    "model": "Hi Daniela! I think the best option for you is the online private tutor. The main reason is that speaking is your biggest problem, and with one-to-one lessons you'd be talking for the whole class, not waiting for your turn in a big group. The tutor also offers business English, so you could practise exactly the kind of video calls you'll have with your clients. What's more, you can book lessons any day from six in the morning until eleven at night, which is perfect with your changing schedule. And at eighty dollars a month, it's within your company's budget. The evening classes have fixed days and focus on grammar and writing, so they don't really meet your needs. The app is cheap and flexible, but it doesn't give you any speaking practice with real people. You could even use the app as well, for vocabulary."
+  },
+  {
+    "id": "ls-sr-04",
+    "message": {
+      "from": "Sebastián",
+      "text": "Hi! I'm moving to the city next month to start my master's degree, and I need somewhere to live. My budget is about $400 a month, including bills. I'd like to be within walking distance of the university so I don't waste time travelling. And I need a quiet place to study, because I'll be working on my thesis most evenings. Any suggestions?"
+    },
+    "options": [
+      {
+        "name": "Shared House",
+        "details": [
+          "Room in a house with five other students",
+          "$300 a month, bills included",
+          "Ten minutes' walk from campus",
+          "Parties most weekends"
+        ]
+      },
+      {
+        "name": "Studio Apartment in the City Centre",
+        "details": [
+          "Private studio with kitchen",
+          "$650 a month, plus bills",
+          "40 minutes from campus by bus",
+          "Close to shops, bars and restaurants"
+        ]
+      },
+      {
+        "name": "University Residence for Postgraduates",
+        "details": [
+          "Single room with a desk",
+          "$380 a month, bills included",
+          "On campus, five minutes from the library",
+          "Quiet hours from 10 pm to 8 am"
+        ]
+      }
+    ],
+    "task": "Your friend Sebastián needs accommodation for his studies. Read his message and look at the three options. Which option would you recommend to him, and why? You have one minute.",
+    "tips_es": [
+      "Compara cifras concretas (precio, distancia) con lo que pide tu amigo: es una justificación clara y objetiva.",
+      "Usa comparativos y superlativos: 'cheaper than', 'the most convenient', 'not as quiet as'.",
+      "Reconoce algún punto débil de tu recomendación si existe ('It's a bit small, but…'): suena más natural y convincente.",
+      "Organiza tu respuesta: recomendación, razones, opciones descartadas, cierre."
+    ],
+    "useful": [
+      "In my opinion, the best choice would be …",
+      "It's within your budget, since …",
+      "It's much more convenient than …",
+      "It may not be as … as …, but …",
+      "That's why I'd recommend …"
+    ],
+    "model": "Hi Sebastián! In my opinion, the best choice would be the university residence for postgraduates. It's within your budget, since it costs three hundred and eighty dollars a month with bills included. It's right on campus, only five minutes from the library, so you won't waste any time travelling. Most importantly, there are quiet hours from ten at night until eight in the morning, so you'll be able to concentrate on your thesis. The shared house is cheaper and close to the university, but living with five other students, with parties most weekends, wouldn't be ideal when you need to study. The studio in the city centre sounds nice and private, but it's well over your budget, and it's forty minutes from campus by bus. The residence may not be as lively as the city centre, but for a master's student, that's probably a good thing. That's why I'd recommend it."
+  },
+  {
+    "id": "ls-sr-05",
+    "message": {
+      "from": "Valentina",
+      "text": "Hi! It's my mum's sixtieth birthday soon and I want to organise a family dinner for about twelve people. Mum is vegetarian, so there must be good options for her. My grandmother uses a wheelchair, so the place has to be easy to access. And we want somewhere quiet enough to talk and make a speech. Can you help me choose?"
+    },
+    "options": [
+      {
+        "name": "La Terraza Rooftop Restaurant",
+        "details": [
+          "Amazing views of the city",
+          "Live band every evening",
+          "Large vegetarian menu",
+          "Reached by stairs only"
+        ]
+      },
+      {
+        "name": "El Jardín Restaurant",
+        "details": [
+          "Ground floor with a step-free entrance",
+          "Private room for up to 15 guests",
+          "Several vegetarian and vegan dishes",
+          "Set menu at $30 per person"
+        ]
+      },
+      {
+        "name": "The Grill House",
+        "details": [
+          "Famous for its steaks",
+          "Only one vegetarian dish",
+          "Lift and accessible toilets",
+          "Large, busy dining room"
+        ]
+      }
+    ],
+    "task": "Your friend Valentina is organising a birthday dinner for her mother. Read her message and look at the three options. Which option would you recommend to her, and why? You have one minute.",
+    "tips_es": [
+      "Aquí cada opción falla en una necesidad distinta: menciónalo para demostrar que analizaste todo.",
+      "Muestra empatía con la situación ('It sounds like a lovely plan'), pero no te extiendas: el tiempo es limitado.",
+      "Usa vocabulario preciso: 'step-free', 'accessible', 'private room', 'set menu'.",
+      "Cierra con una frase positiva o un consejo práctico (reservar con tiempo)."
+    ],
+    "useful": [
+      "What a lovely idea!",
+      "I'd recommend … for several reasons.",
+      "Most importantly, …",
+      "Unfortunately, … wouldn't work because …",
+      "Just make sure you book …"
+    ],
+    "model": "What a lovely idea, Valentina! I'd recommend El Jardín for several reasons. Most importantly, it's on the ground floor with a step-free entrance, so your grandmother will be able to get in easily in her wheelchair. It also has several vegetarian and vegan dishes, so your mum will have plenty of choice on her special day. And because it has a private room for up to fifteen guests, you'll have a quiet space where everyone can talk and you can make a speech. La Terraza has great views and a big vegetarian menu, but it's only reached by stairs, and the live band would make it hard to hear each other. The Grill House is accessible, but it only has one vegetarian dish and the dining room is large and busy. So El Jardín is definitely the best choice. Just make sure you book the private room soon!"
+  },
+  {
+    "id": "ls-sr-06",
+    "message": {
+      "from": "Andrés",
+      "text": "Hi! I need a new laptop for university. I'm studying graphic design, so it has to be powerful enough for design software. I take it to campus every day on my bike, so it can't be too heavy. And I can't spend more than $1,200. Which one do you think I should buy?"
+    },
+    "options": [
+      {
+        "name": "ProBook Max 17",
+        "details": [
+          "Very powerful processor and graphics card",
+          "Large 17-inch screen",
+          "Weighs 3.2 kg",
+          "$1,900"
+        ]
+      },
+      {
+        "name": "Nova Air 14",
+        "details": [
+          "Powerful enough for most design programs",
+          "Weighs 1.3 kg",
+          "Battery lasts 14 hours",
+          "$1,100"
+        ]
+      },
+      {
+        "name": "BasicNote 15",
+        "details": [
+          "Good for email, browsing and writing",
+          "Too slow for design software",
+          "Weighs 1.6 kg",
+          "$450"
+        ]
+      }
+    ],
+    "task": "Your friend Andrés wants to buy a laptop for his studies. Read his message and look at the three options. Which option would you recommend to him, and why? You have one minute.",
+    "tips_es": [
+      "No leas la lista de características: interprétalas en relación con las necesidades ('1.3 kg is really light, so…').",
+      "Usa conectores de contraste para descartar opciones: 'but', 'on the other hand', 'the downside is'.",
+      "Menciona un beneficio extra de tu recomendación (por ejemplo, la batería) para desarrollar la respuesta.",
+      "Mantén un tono amistoso y seguro: estás dando un consejo a un amigo."
+    ],
+    "useful": [
+      "I'd go for … without a doubt.",
+      "It's light enough to …",
+      "On top of that, …",
+      "On the other hand, …",
+      "The downside of … is that …"
+    ],
+    "model": "Hi Andrés! I'd go for the Nova Air 14 without a doubt. First, it's powerful enough for most design programs, so you'll be able to use the software you need for your course. Second, it only weighs one point three kilos, which means it's light enough to carry in your backpack when you cycle to campus every day. On top of that, it costs eleven hundred dollars, so it's within your budget, and the battery lasts fourteen hours, so you won't need to look for a socket between classes. The ProBook Max is more powerful, but it weighs over three kilos and costs nineteen hundred dollars, which is way too much. The BasicNote, on the other hand, is cheap and light, but it's too slow for design software, so it would be a waste of money for you. So the Nova Air is the best balance of power, weight and price."
+  }
+]

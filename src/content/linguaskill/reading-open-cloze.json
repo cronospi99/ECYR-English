@@ -1,0 +1,401 @@
+[
+  {
+    "id": "ls-ro-01",
+    "level": "A1",
+    "title": "My Favourite Day",
+    "text": "Saturday is my favourite day {1} the week. I don't go to school, so I get up late. After breakfast, I play football {2} my friends in the park near my house. In the afternoon, my mum and I go shopping or visit my grandparents. They live {3} a small town called Honda. My grandfather {4} a big garden with lots of fruit trees. In the evening, we watch a film together and eat pizza. I love Saturdays because I can relax with the people I love. {5} is your favourite day?",
+    "gaps": [
+      {
+        "answers": [
+          "of"
+        ],
+        "explain_es": "\"Day of the week\" = día de la semana; se usa \"of\" para indicar pertenencia."
+      },
+      {
+        "answers": [
+          "with"
+        ],
+        "explain_es": "\"Play football with my friends\" = jugar con mis amigos; \"with\" indica compañía."
+      },
+      {
+        "answers": [
+          "in"
+        ],
+        "explain_es": "Con ciudades y pueblos se usa \"in\": live in a small town."
+      },
+      {
+        "answers": [
+          "has"
+        ],
+        "explain_es": "\"Have\" en tercera persona singular es \"has\": my grandfather has a garden."
+      },
+      {
+        "answers": [
+          "what",
+          "which"
+        ],
+        "explain_es": "Es una pregunta abierta: \"What is your favourite day?\". \"Which\" también es posible porque hay opciones limitadas (los días)."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-02",
+    "level": "A1",
+    "title": "Welcome to the Class",
+    "text": "Hi Noah,\nWelcome to our class! My name {1} Valeria and I sit next to you. Our teacher is Mr. Gómez. He is very nice, but he doesn't like it when students are late. Classes start {2} 7 o'clock. At break time, we usually eat {3} the cafeteria. The food is good and not expensive. On Wednesdays we have art, and you need to bring {4} pencil and some paper. If you have {5} questions, you can ask me.\nSee you tomorrow!\nValeria",
+    "gaps": [
+      {
+        "answers": [
+          "is"
+        ],
+        "explain_es": "\"My name is…\" usa el verbo to be en tercera persona singular."
+      },
+      {
+        "answers": [
+          "at"
+        ],
+        "explain_es": "Con horas exactas se usa \"at\": at 7 o'clock."
+      },
+      {
+        "answers": [
+          "in",
+          "at"
+        ],
+        "explain_es": "\"Eat in the cafeteria\" (dentro del lugar); \"at the cafeteria\" también es correcto."
+      },
+      {
+        "answers": [
+          "a"
+        ],
+        "explain_es": "\"Pencil\" es contable y singular, y empieza con consonante: \"a pencil\"."
+      },
+      {
+        "answers": [
+          "any",
+          "some"
+        ],
+        "explain_es": "En oraciones con \"if\" se suele usar \"any\": if you have any questions. \"Some\" también se acepta."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-03",
+    "level": "A2",
+    "title": "A Visit to a Coffee Farm",
+    "text": "Last year, my class went on a trip to a coffee farm in Quindío. We left very early {1} the morning and travelled by bus for about three hours. When we arrived, the owner, Don Álvaro, showed us around the farm. He explained how coffee plants grow and {2} long it takes before the beans are ready to pick. Then we tried picking some beans ourselves. It was harder {3} I expected because the hills were very steep! After lunch, we visited the place {4} the beans are dried and roasted. At the end of the day, everyone bought a bag of coffee for their families. I had never {5} to a coffee farm before, and it was one of the best trips of my life.",
+    "gaps": [
+      {
+        "answers": [
+          "in"
+        ],
+        "explain_es": "Con partes del día se usa \"in\": in the morning."
+      },
+      {
+        "answers": [
+          "how"
+        ],
+        "explain_es": "\"How long it takes\" = cuánto tiempo tarda; \"how long\" pregunta por duración."
+      },
+      {
+        "answers": [
+          "than"
+        ],
+        "explain_es": "Después de un comparativo (harder) se usa \"than\": harder than I expected."
+      },
+      {
+        "answers": [
+          "where"
+        ],
+        "explain_es": "\"Where\" es el relativo para lugares: the place where the beans are dried."
+      },
+      {
+        "answers": [
+          "been"
+        ],
+        "explain_es": "\"Have been to a place\" = haber estado en un lugar. Con \"had never\" se forma el pasado perfecto: had never been."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-04",
+    "level": "A2",
+    "title": "Studying and Working",
+    "text": "Many university students in Colombia work part-time while they study. Sara, {1} studies engineering in Bucaramanga, works three evenings a week in a bookshop. 'I started working {2} I needed money for my books and transport,' she says. 'At first it was difficult to find time for everything, {3} now I'm more organised.' Sara plans her week every Sunday and always does her homework before work. She thinks having a job has taught her a lot. 'I've learned how to talk to customers and how to work in {4} team,' she explains. Her advice to other students is simple: 'Don't work too many hours, or you won't have enough time {5} study.'",
+    "gaps": [
+      {
+        "answers": [
+          "who"
+        ],
+        "explain_es": "\"Who\" es el pronombre relativo para personas: Sara, who studies engineering."
+      },
+      {
+        "answers": [
+          "because",
+          "as",
+          "since"
+        ],
+        "explain_es": "Se necesita un conector de causa: empezó a trabajar porque necesitaba dinero."
+      },
+      {
+        "answers": [
+          "but"
+        ],
+        "explain_es": "\"But\" introduce un contraste: antes era difícil, pero ahora es más organizada."
+      },
+      {
+        "answers": [
+          "a"
+        ],
+        "explain_es": "\"Work in a team\" = trabajar en equipo; \"team\" es contable y singular."
+      },
+      {
+        "answers": [
+          "to",
+          "for"
+        ],
+        "explain_es": "\"Enough time to study\" = suficiente tiempo para estudiar (enough + sustantivo + to + verbo). \"For study\" también se acepta."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-05",
+    "level": "B1",
+    "title": "Cycling in Bogotá",
+    "text": "Ten years ago, few people would have considered cycling to work in Bogotá. Today, thanks {1} a network of more than 500 kilometres of bike lanes, the city is one of the most bike-friendly in Latin America. Every Sunday, many main roads are closed to cars for the Ciclovía, an event {2} attracts over a million people. Supporters say cycling is not only cheaper than driving but also better for health and the environment. However, there are still challenges. Many cyclists complain that drivers do not respect bike lanes, and some routes are dangerous at night {3} of poor lighting. The city government has promised to improve safety, but progress has {4} slow. Even so, the number of cyclists continues to grow, and many believe that cycling will soon become the main way of getting around {5} thousands of residents.",
+    "gaps": [
+      {
+        "answers": [
+          "to"
+        ],
+        "explain_es": "\"Thanks to\" = gracias a; es una expresión fija."
+      },
+      {
+        "answers": [
+          "that",
+          "which"
+        ],
+        "explain_es": "Pronombre relativo para cosas: an event that/which attracts over a million people."
+      },
+      {
+        "answers": [
+          "because"
+        ],
+        "explain_es": "\"Because of\" + sustantivo = a causa de: because of poor lighting."
+      },
+      {
+        "answers": [
+          "been"
+        ],
+        "explain_es": "Presente perfecto de \"be\": progress has been slow."
+      },
+      {
+        "answers": [
+          "for"
+        ],
+        "explain_es": "\"For thousands of residents\" = para miles de residentes; \"for\" indica a quién beneficia."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-06",
+    "level": "B1",
+    "title": "Volunteering at the Animal Shelter",
+    "text": "Hi Kevin,\nThanks for your message. I'm really glad you're thinking {1} volunteering at the animal shelter: we always need more help! Most volunteers come in once a week for about three hours. You don't need {2} experience, as we give everyone a short training session on their first day. The tasks vary a lot. You might walk the dogs, clean the cages or help at adoption events, {3} usually take place at weekends. The work can be tiring, but it's very rewarding, especially when you see an animal go to a new home. If you're interested, the next training session is {4} Saturday 12th at 9 am. Just let me know by Thursday so I can add your name to the list. {5} you have any questions, feel free to call me.\nBest wishes,\nPaola",
+    "gaps": [
+      {
+        "answers": [
+          "about",
+          "of"
+        ],
+        "explain_es": "\"Think about/of doing something\" = pensar en hacer algo; después va el gerundio."
+      },
+      {
+        "answers": [
+          "any"
+        ],
+        "explain_es": "En oraciones negativas se usa \"any\": you don't need any experience."
+      },
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "Después de coma (cláusula no restrictiva) se usa \"which\", no \"that\": adoption events, which usually take place…"
+      },
+      {
+        "answers": [
+          "on"
+        ],
+        "explain_es": "Con días y fechas se usa \"on\": on Saturday 12th."
+      },
+      {
+        "answers": [
+          "if",
+          "should"
+        ],
+        "explain_es": "\"If you have any questions\" introduce una condición. \"Should you have…\" (inversión formal) también es correcto."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-07",
+    "level": "B2",
+    "title": "Why We Procrastinate",
+    "text": "Most of us know the feeling: a deadline is approaching, yet instead of getting on with the task, we find ourselves tidying the kitchen or scrolling through social media. For a long time, procrastination was seen as a simple matter of laziness or poor time management. Recent research, {1}, suggests that it is more closely linked to our emotions. According to this view, we put off tasks not because we are unwilling to work, but because the task itself makes us feel anxious, bored or insecure. Delaying it gives us short-term relief, {2} the cost of greater stress later on. This explains why procrastinators are often people who care a great deal about doing well. Psychologists recommend breaking large tasks into smaller steps, each of {3} feels manageable. Another strategy is to focus on simply starting, {4} than on finishing. Once we have begun, it is usually far easier to keep going, and the task rarely turns out to be as unpleasant as we had imagined it would {5}.",
+    "gaps": [
+      {
+        "answers": [
+          "however"
+        ],
+        "explain_es": "\"However\" entre comas marca contraste con la idea anterior (antes se veía como pereza)."
+      },
+      {
+        "answers": [
+          "at"
+        ],
+        "explain_es": "\"At the cost of\" = a costa de; es una expresión fija."
+      },
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "Después de preposición se usa \"which\" para cosas: each of which (cada uno de los cuales)."
+      },
+      {
+        "answers": [
+          "rather"
+        ],
+        "explain_es": "\"Rather than\" = en lugar de: centrarse en empezar en vez de terminar."
+      },
+      {
+        "answers": [
+          "be"
+        ],
+        "explain_es": "Se omite el resto de la estructura \"as we had imagined it would be\"; el verbo \"be\" completa la frase."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-08",
+    "level": "B2",
+    "title": "The Return of Vinyl",
+    "text": "Not so long ago, vinyl records seemed destined to become museum pieces. First cassettes, then CDs and finally streaming made them look hopelessly old-fashioned. And yet, over the past fifteen years, sales have risen steadily, and in some countries more vinyl albums are now sold than CDs. What lies behind this unexpected comeback? Nostalgia is part of the answer, but it cannot be the whole story, {1} many buyers are too young to remember records the first time round. For them, the appeal seems to lie in the physical experience: holding a large album cover, reading the notes and listening to an album from beginning to end. Some fans also claim that vinyl sounds warmer, {2} sound engineers remain divided on this point. Whatever the reasons, the trend has given a welcome boost to independent record shops, many of {3} had been struggling to survive. It remains to be seen {4} the revival will last, but for the moment it shows no sign {5} slowing down.",
+    "gaps": [
+      {
+        "answers": [
+          "since",
+          "as",
+          "because"
+        ],
+        "explain_es": "Se necesita un conector de causa: la nostalgia no lo explica todo porque muchos compradores son muy jóvenes."
+      },
+      {
+        "answers": [
+          "although",
+          "though",
+          "while",
+          "whereas",
+          "but"
+        ],
+        "explain_es": "Conector de contraste: algunos dicen que suena mejor, aunque los ingenieros no están de acuerdo."
+      },
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "Después de \"many of\" se usa \"which\" para cosas: many of which (muchas de las cuales)."
+      },
+      {
+        "answers": [
+          "whether",
+          "if"
+        ],
+        "explain_es": "\"It remains to be seen whether…\" = está por verse si…; \"if\" también se acepta."
+      },
+      {
+        "answers": [
+          "of"
+        ],
+        "explain_es": "\"Show no sign of + gerundio\" = no dar señales de: no sign of slowing down."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-09",
+    "level": "C1",
+    "title": "The Promise and Problems of Cultivated Meat",
+    "text": "Few technologies have generated as much excitement, or as much suspicion, as cultivated meat. Produced by growing animal cells in bioreactors, it promises the taste and texture of conventional meat without the need to raise and slaughter livestock. Its advocates argue that, {1} produced at scale, it could dramatically reduce the land, water and emissions associated with farming. Sceptics, however, point out that the technology is still in its infancy. Production costs remain high, and it is far from clear whether the energy needed to run large bioreactors would cancel {2} some of the environmental gains. There are cultural objections, too. In places {3} cattle ranching is bound up with regional identity, such as Argentina or parts of Colombia, meat grown in a factory is regarded by many {4} a threat to traditional ways of life. Whether cultivated meat becomes a genuine alternative or remains a niche product will depend not only on technical breakthroughs but on how its developers respond to these concerns, {5} of which can be solved in the laboratory alone.",
+    "gaps": [
+      {
+        "answers": [
+          "if",
+          "once",
+          "when"
+        ],
+        "explain_es": "Oración condicional reducida: if (it is) produced at scale = si se produce a gran escala. \"Once\" y \"when\" también funcionan."
+      },
+      {
+        "answers": [
+          "out"
+        ],
+        "explain_es": "\"Cancel out\" = contrarrestar o anular un efecto; es un phrasal verb."
+      },
+      {
+        "answers": [
+          "where"
+        ],
+        "explain_es": "\"Where\" es el relativo para lugares: in places where cattle ranching…"
+      },
+      {
+        "answers": [
+          "as"
+        ],
+        "explain_es": "\"Be regarded as\" = ser considerado como; \"regard\" siempre va con \"as\"."
+      },
+      {
+        "answers": [
+          "none",
+          "few"
+        ],
+        "explain_es": "\"None of which\" = ninguna de las cuales: indica que esas preocupaciones no se resuelven solo en el laboratorio. \"Few of which\" también se acepta."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-10",
+    "level": "C1",
+    "title": "Remote Work and the Changing City",
+    "text": "When offices emptied during the pandemic, many predicted the death of the city centre. That prediction has not come to pass, but the way in {1} cities function has undoubtedly changed. With many professionals now working from home for at least part of the week, demand for office space in business districts has fallen, while suburban cafés and co-working spaces have flourished. For city authorities, this presents both a challenge and an opportunity. On the one hand, businesses that relied on commuters, from sandwich shops to dry cleaners, have struggled to stay afloat. On the {2}, the shift has prompted some cities to rethink {3} central districts are for. Rather than letting empty office blocks fall into disrepair, planners in cities as different as Rotterdam and Medellín are exploring ways of converting them into housing or cultural spaces. Such schemes are not without difficulties, as office buildings are rarely designed with residents in mind. Nevertheless, {4} the decline of the traditional office continue, cities that adapt early are likely to be better placed than those that cling to an outdated model, however profitable it may once have {5}.",
+    "gaps": [
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "\"The way in which\" = la manera en que; después de preposición se usa \"which\", nunca \"that\"."
+      },
+      {
+        "answers": [
+          "other"
+        ],
+        "explain_es": "\"On the one hand… on the other (hand)\" = por un lado… por otro lado."
+      },
+      {
+        "answers": [
+          "what"
+        ],
+        "explain_es": "\"Rethink what central districts are for\" = repensar para qué sirven; \"what… for\" pregunta por el propósito."
+      },
+      {
+        "answers": [
+          "should"
+        ],
+        "explain_es": "Condicional con inversión: should the decline continue = if the decline continues. \"If\" no funciona porque el verbo está en forma base (continue)."
+      },
+      {
+        "answers": [
+          "been"
+        ],
+        "explain_es": "\"May once have been (profitable)\" = puede que alguna vez haya sido rentable; se necesita el participio de \"be\"."
+      }
+    ]
+  }
+]

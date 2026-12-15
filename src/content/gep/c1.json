@@ -1,0 +1,2051 @@
+{
+  "level": "C1",
+  "title": "GEP C1 · Practice test 1",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "You will hear ten short recordings. For each one, choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-c1-l1-01",
+          "context": "You will hear two colleagues talking about a draft report.",
+          "lines": [
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Have you had a chance to look at the draft I sent over?"
+            },
+            {
+              "speaker": "Tom",
+              "voice": "male",
+              "text": "I skimmed it. The data section is solid, but I'm not sure the conclusions follow from it. You're claiming the pilot caused the drop in staff turnover, when it might just have coincided with the pay rise."
+            },
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Fair point. I suppose I got a bit carried away. I'll tone that part down rather than cut it."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-01-q1",
+              "q": "What does the man think about the draft?",
+              "options": [
+                "It is ready to be sent without changes.",
+                "Its data section needs more work.",
+                "It should not mention the pay rise.",
+                "Its conclusions claim more than the data shows."
+              ],
+              "answer": 3,
+              "explain_es": "Tom dice que los datos son sólidos pero que las conclusiones no se siguen de ellos (\"I'm not sure the conclusions follow from it\"): el informe atribuye al piloto un efecto que podría deberse al aumento salarial. No critica la sección de datos.",
+              "focus": "opinion"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-02",
+          "context": "You will hear an announcement at a conference.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "Before we break for lunch, a quick word about this afternoon's sessions. Owing to a speaker's delayed flight, the panel on urban mobility will now take place at four rather than two."
+            },
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "The two o'clock slot will be taken by the workshop originally scheduled for four. Those of you who registered for the workshop needn't register again; your places carry over automatically."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-02-q1",
+              "q": "What change is being announced?",
+              "options": [
+                "Participants must register again for the workshop.",
+                "Two afternoon sessions have swapped times.",
+                "The panel on urban mobility has been cancelled.",
+                "Lunch will be shorter because of a delay."
+              ],
+              "answer": 1,
+              "explain_es": "El panel pasa de las dos a las cuatro y el taller ocupa el horario de las dos: las sesiones intercambian horarios. No hay que volver a inscribirse (\"needn't register again\").",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-03",
+          "context": "You will hear two friends talking about a novel.",
+          "lines": [
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "So, did you finish the novel I lent you?"
+            },
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "I did, eventually. I'll grant you the writing is gorgeous, and the opening chapters had me hooked. But by the middle I felt the author was more in love with her own sentences than with her characters."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Harsh!"
+            },
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "Maybe. I'd still read her next one, mind you."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-03-q1",
+              "q": "How does the woman feel about the novel?",
+              "options": [
+                "She found the opening slow but the ending gripping.",
+                "She thought the characters were stronger than the writing.",
+                "She admired the style but found it self-indulgent.",
+                "She disliked it so much she won't read the author again."
+              ],
+              "answer": 2,
+              "explain_es": "Paula reconoce que la prosa es preciosa (\"the writing is gorgeous\") pero siente que la autora está más enamorada de sus frases que de sus personajes, es decir, autocomplaciente. Además dice que sí leería su próximo libro.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-04",
+          "context": "You will hear a student talking to her tutor.",
+          "lines": [
+            {
+              "speaker": "Camila",
+              "voice": "female",
+              "text": "I was wondering whether there's any chance of an extension on my dissertation proposal. My fieldwork in Cartagena got pushed back by a month."
+            },
+            {
+              "speaker": "Dr. Hughes",
+              "voice": "male",
+              "text": "Extensions aren't really mine to grant, I'm afraid. That goes through the faculty office. But if you send me what you have by Friday, I'd be happy to write a note supporting your request."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-04-q1",
+              "q": "What does the tutor offer to do?",
+              "options": [
+                "Support the student's application to the faculty office.",
+                "Give the student an extension himself.",
+                "Read the whole dissertation by Friday.",
+                "Help the student rearrange her fieldwork."
+              ],
+              "answer": 0,
+              "explain_es": "El tutor aclara que no puede conceder la prórroga (\"aren't really mine to grant\"), pero ofrece escribir una nota que respalde la solicitud ante la facultad.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-05",
+          "context": "You will hear two colleagues talking after a meeting.",
+          "lines": [
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Did Marcus say anything about the restructuring at the meeting?"
+            },
+            {
+              "speaker": "Jorge",
+              "voice": "male",
+              "text": "Not in so many words. But he spent twenty minutes on how lean our competitors have become, and he kept glancing at our department's figures."
+            },
+            {
+              "speaker": "Elena",
+              "voice": "female",
+              "text": "Ah. Say no more."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-05-q1",
+              "q": "What does the man imply?",
+              "options": [
+                "Their department may be affected by cuts.",
+                "Their department's figures were better than expected.",
+                "A competitor is planning to buy the company.",
+                "Marcus refused to discuss the meeting."
+              ],
+              "answer": 0,
+              "explain_es": "Marcus no lo dijo directamente (\"Not in so many words\"), pero habló de lo \"lean\" (reducidas) que son las empresas rivales mientras miraba las cifras de su departamento: se insinúan recortes.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-06",
+          "context": "You will hear a customer talking to a shop assistant.",
+          "lines": [
+            {
+              "speaker": "Mr. Díaz",
+              "voice": "male",
+              "text": "I bought this laptop here three weeks ago and the screen's started flickering."
+            },
+            {
+              "speaker": "Assistant",
+              "voice": "female",
+              "text": "I'm sorry to hear that. Normally we'd send it off for repair under the warranty, which takes about ten days. But since it's within the first month, you're entitled to a straight replacement, if you'd rather."
+            },
+            {
+              "speaker": "Mr. Díaz",
+              "voice": "male",
+              "text": "I'd rather, yes. I need it for work on Monday."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-06-q1",
+              "q": "What will happen to the laptop?",
+              "options": [
+                "It will be repaired within ten days.",
+                "The customer will get his money back.",
+                "The customer will choose a different model.",
+                "It will be exchanged for a new one."
+              ],
+              "answer": 3,
+              "explain_es": "Como está dentro del primer mes, el cliente puede pedir un reemplazo directo (\"a straight replacement\") y responde \"I'd rather, yes\". La reparación de diez días es la opción que rechaza.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-07",
+          "context": "You will hear part of a radio interview with an agronomist.",
+          "lines": [
+            {
+              "speaker": "Presenter",
+              "voice": "male",
+              "text": "With me is the agronomist Lucía Prieto. Lucía, coffee growers in Huila have been hit hard by erratic rainfall. Is shade-grown coffee really the answer, or just a fashionable idea?"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "It's not a silver bullet. Shade trees do keep soil moisture up and temperatures down, but yields can dip in the first few years, and small farmers can't always absorb that. What they need is bridging finance, not more advice."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-07-q1",
+              "q": "What is Lucía's main point?",
+              "options": [
+                "Farmers mainly need better technical advice.",
+                "Shade-grown coffee is just a passing fashion.",
+                "Farmers need financial help to adopt the method.",
+                "Shade trees make the soil too dry."
+              ],
+              "answer": 2,
+              "explain_es": "Lucía explica que la producción baja los primeros años y concluye \"What they need is bridging finance, not more advice\": el problema es financiero, no de asesoría técnica.",
+              "focus": "gist"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-08",
+          "context": "You will hear two friends making plans.",
+          "lines": [
+            {
+              "speaker": "Nico",
+              "voice": "male",
+              "text": "A few of us are going to the jazz festival in the park on Saturday. Fancy coming?"
+            },
+            {
+              "speaker": "Valeria",
+              "voice": "female",
+              "text": "I'd love to, honestly, but I've promised my sister I'd help her move flat, and knowing her, nothing will be packed."
+            },
+            {
+              "speaker": "Nico",
+              "voice": "male",
+              "text": "Ah, shame. Sunday's line-up is better anyway, if you're free."
+            },
+            {
+              "speaker": "Valeria",
+              "voice": "female",
+              "text": "Now that I could probably manage."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-08-q1",
+              "q": "What will the woman probably do?",
+              "options": [
+                "Go to the festival on Saturday.",
+                "Go to the festival on Sunday.",
+                "Persuade her sister to come to the festival.",
+                "Help her sister pack on Sunday."
+              ],
+              "answer": 1,
+              "explain_es": "El sábado ayuda a su hermana con la mudanza; cuando Nico menciona el domingo, ella responde \"Now that I could probably manage\", es decir, irá el domingo.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-09",
+          "context": "You will hear an announcement at an airport.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Passengers travelling to Medellín on flight 482 are advised that, due to fog at the destination, departure is held until further notice."
+            },
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Passengers are kindly asked to remain airside, as boarding may resume at short notice. Meal vouchers are available from the information desk on presentation of a boarding pass."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-09-q1",
+              "q": "What are passengers asked to do?",
+              "options": [
+                "Stay in the departure area past security.",
+                "Go immediately to a different gate.",
+                "Leave the airport until the fog clears.",
+                "Exchange their boarding pass for a voucher."
+              ],
+              "answer": 0,
+              "explain_es": "\"Remain airside\" significa quedarse en la zona de embarque, después del control de seguridad, porque el abordaje puede reanudarse pronto. El pase de abordar solo se muestra para recibir el bono, no se cambia.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l1-10",
+          "context": "You will hear two members of an interview panel discussing a candidate.",
+          "lines": [
+            {
+              "speaker": "Diana",
+              "voice": "female",
+              "text": "So what did you make of the last candidate?"
+            },
+            {
+              "speaker": "Richard",
+              "voice": "male",
+              "text": "Impressive on paper, no question. And she certainly knew how to handle the tricky questions."
+            },
+            {
+              "speaker": "Diana",
+              "voice": "female",
+              "text": "But?"
+            },
+            {
+              "speaker": "Richard",
+              "voice": "male",
+              "text": "Well, I asked three times how she'd deal with a team that disagreed with her, and I never quite got an answer. Had she been more candid, I'd have put her top of the list."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l1-10-q1",
+              "q": "Why does the man have doubts about the candidate?",
+              "options": [
+                "Her qualifications were weaker than the others'.",
+                "She disagreed with members of the panel.",
+                "She avoided a question about handling disagreement.",
+                "She struggled with the difficult questions."
+              ],
+              "answer": 2,
+              "explain_es": "Richard preguntó tres veces cómo manejaría un equipo en desacuerdo y nunca obtuvo respuesta; con \"Had she been more candid\" deja claro que ella evadió la pregunta. Sí manejó bien las preguntas difíciles.",
+              "focus": "inference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "You will hear three longer recordings. For each question, choose the correct answer. The questions follow the order of the recording. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-c1-l2-1",
+          "context": "You will hear part of a university lecture about trees in cities.",
+          "lines": [
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "Good afternoon, everyone. Today I want to look at something that sounds almost trivial, which is where cities put their trees, and to argue that it's one of the most consequential planning decisions a city can make."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "Let's start with the problem. Dense urban areas, with all their asphalt, concrete and traffic, can be several degrees hotter than the surrounding countryside. That's what we call the urban heat island effect."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "Now, the conventional response has been to plant trees wherever there happens to be space: a park here, a few saplings along a new avenue there. The trouble is that scattered greenery only really cools its immediate surroundings."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "What has caught researchers' attention over the last decade is a different approach: linking green spaces into continuous corridors along roads and streams. Medellín, in Colombia, is often cited, and with good reason."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "The city connected dozens of streets and waterways with dense planting, and municipal figures suggest temperatures along some corridors fell by around two degrees. That may not sound like much, but in a heatwave it can be the difference between discomfort and genuine danger for older residents."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "What I find most striking, though, isn't the temperature data. It's who did the work. Rather than relying solely on contractors, the city trained residents from low-income neighbourhoods as gardeners and technicians, many of whom had never had a formal job before."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "So the project was as much about jobs and ownership as about climate. And ownership matters, because a corridor that local people feel is theirs is far less likely to be neglected or vandalised."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "Now, I don't want to give the impression that this is a model you can simply copy and paste. Corridors need water, maintenance and, crucially, political continuity. A scheme that's abandoned after the next election is arguably worse than none at all, because dying trees erode public trust."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "There's also a subtler risk, which researchers call green gentrification. When a neighbourhood becomes cooler and more attractive, property values rise, and the very residents the project was meant to benefit can find themselves priced out."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "Some cities are experimenting with ways to counter that, such as protecting rents near new corridors, but frankly, the evidence is still thin."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "So where does that leave us? My own view is that the question is no longer whether cities should invest in connected greenery, but how they can do it without creating new inequalities along the way."
+            },
+            {
+              "speaker": "Dr. Ward",
+              "voice": "female",
+              "text": "For next week, please read the two case studies on the module page and come prepared to argue for one of them."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l2-1-q1",
+              "q": "According to the speaker, what is the weakness of the conventional approach?",
+              "options": [
+                "Parks are too expensive for most cities to maintain.",
+                "Trees take too long to grow in dense cities.",
+                "It ignores the needs of older residents.",
+                "Isolated green areas only cool the area right around them."
+              ],
+              "answer": 3,
+              "explain_es": "La profesora dice que los árboles dispersos solo enfrían su entorno inmediato (\"scattered greenery only really cools its immediate surroundings\").",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-1-q2",
+              "q": "Why does the speaker mention older residents?",
+              "options": [
+                "To explain why the corridors were built near care homes.",
+                "To show that a small temperature drop can be significant.",
+                "To suggest that the official figures were exaggerated.",
+                "To show who benefited least from the project."
+              ],
+              "answer": 1,
+              "explain_es": "Tras decir que dos grados \"may not sound like much\", explica que en una ola de calor eso marca la diferencia entre incomodidad y peligro real para los mayores: ilustra la importancia de una baja pequeña.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-l2-1-q3",
+              "q": "What impressed the speaker most about the Medellín project?",
+              "options": [
+                "It put an end to vandalism in the city's parks.",
+                "Temperatures fell more than anyone had expected.",
+                "It was paid for entirely by private contractors.",
+                "Residents of poorer areas were trained to carry it out."
+              ],
+              "answer": 3,
+              "explain_es": "Dice \"What I find most striking... isn't the temperature data. It's who did the work\": la ciudad formó a residentes de barrios de bajos ingresos como jardineros y técnicos.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-l2-1-q4",
+              "q": "What does the speaker say about political continuity?",
+              "options": [
+                "New governments usually increase funding for corridors.",
+                "It matters less than water and maintenance.",
+                "An abandoned scheme can damage public confidence.",
+                "It makes corridors easy to copy in other cities."
+              ],
+              "answer": 2,
+              "explain_es": "Afirma que un proyecto abandonado tras las elecciones puede ser peor que no tener ninguno, porque los árboles muriendo \"erode public trust\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-1-q5",
+              "q": "What is the speaker's overall position?",
+              "options": [
+                "Connected greenery is worthwhile, but its social effects must be managed.",
+                "Green corridors mainly benefit wealthier residents.",
+                "Cities should wait until there is stronger evidence on rent protection.",
+                "Other cities should copy the Medellín model exactly."
+              ],
+              "answer": 0,
+              "explain_es": "Concluye que la pregunta ya no es si invertir en corredores verdes sino cómo hacerlo \"without creating new inequalities\". Que la evidencia sobre protección de arriendos sea débil no significa que haya que esperar.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l2-2",
+          "context": "You will hear a radio interview with a conference interpreter about machine translation.",
+          "lines": [
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "My guest today is Marta Ríos, a conference interpreter who has worked for international organisations for nearly twenty years. Marta, welcome. Let's get the obvious question out of the way. Is machine translation about to put you out of a job?"
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "Well, it's the question I get at every dinner party. The honest answer is that it's already taken over a good deal of written work: routine contracts, product manuals, that kind of thing. Interpreting live, in a room full of people, is a different matter, at least for now."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "What makes it different?"
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "Speech is messy. People start a sentence and abandon it, make a joke that only works in their own language, or say yes when they clearly mean no. A good interpreter isn't converting words; she's conveying intentions, and sometimes rescuing speakers from themselves."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Rescuing them? That sounds as if you're editing what people say."
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "Not the substance, never that. But if a delegate uses an idiom that would sound insulting when translated literally, I'll render what they meant rather than what they said. Machines are getting better at that, I'll admit, but they still miss the room: the tension, the silence after a remark."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Some of your younger colleagues seem rather more pessimistic than you are."
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "They are, and I can see why. Rates for written translation have fallen sharply, and agencies increasingly ask translators to post-edit machine output for a fraction of the old fee. It's tedious work and it's undervalued. If I were starting out today, I'd be worried too."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "So what would you advise someone starting out?"
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "Specialise, and specialise in something where mistakes are expensive: medicine, law, diplomacy. Nobody wants to discover in court that a key clause was mistranslated by software that nobody checked."
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "And learn to work with the tools rather than pretend they don't exist. The interpreters who thrive will be the ones who use them for preparation, glossaries and background research, and save their own judgement for the booth."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Do you think audiences will notice the difference if conferences go fully automatic?"
+            },
+            {
+              "speaker": "Marta",
+              "voice": "female",
+              "text": "Some won't, and that's the uncomfortable truth. For a routine briefing, an automated system may be perfectly adequate. But I suspect some organisations will only discover the cost of a misunderstanding after it's happened. Trust is very slow to build and remarkably quick to lose."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Marta Ríos, thank you."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l2-2-q1",
+              "q": "According to Marta, what kind of work has machine translation already largely taken over?",
+              "options": [
+                "Legal interpreting in courtrooms.",
+                "Routine written texts such as manuals.",
+                "Translating jokes and idioms.",
+                "Live interpreting at small meetings."
+              ],
+              "answer": 1,
+              "explain_es": "Marta dice que ya ha asumido gran parte del trabajo escrito: \"routine contracts, product manuals\". La interpretación en vivo, en cambio, \"is a different matter\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-2-q2",
+              "q": "What does Marta mean by \"rescuing speakers from themselves\"?",
+              "options": [
+                "Interrupting speakers who talk for too long.",
+                "Correcting factual mistakes in a speech.",
+                "Changing the content of a speaker's argument.",
+                "Preventing a literal translation from causing offence."
+              ],
+              "answer": 3,
+              "explain_es": "Lo aclara enseguida: si un delegado usa un modismo que sonaría ofensivo traducido literalmente, ella transmite lo que quiso decir. Niega cambiar el contenido (\"Not the substance, never that\").",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-l2-2-q3",
+              "q": "How does Marta feel about her younger colleagues' pessimism?",
+              "options": [
+                "She thinks they are exaggerating the risks.",
+                "She finds it understandable given their situation.",
+                "She shares it completely as far as live interpreting is concerned.",
+                "She blames them for accepting low fees."
+              ],
+              "answer": 1,
+              "explain_es": "Responde \"I can see why\" y explica la caída de tarifas; incluso dice \"If I were starting out today, I'd be worried too\". Lo comprende, pero ella no es tan pesimista sobre la interpretación en vivo.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-l2-2-q4",
+              "q": "What advice does Marta give to people starting out?",
+              "options": [
+                "Choose a field where errors have serious consequences.",
+                "Concentrate on post-editing machine output.",
+                "Avoid using automated tools during preparation.",
+                "Work mainly at routine briefings."
+              ],
+              "answer": 0,
+              "explain_es": "Recomienda especializarse \"in something where mistakes are expensive: medicine, law, diplomacy\". Además aconseja usar las herramientas, no evitarlas.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-2-q5",
+              "q": "What does Marta suggest about organisations that switch to automatic systems?",
+              "options": [
+                "They will soon go back to human interpreters for briefings.",
+                "They will save money without taking any risks.",
+                "They may only appreciate interpreters after a costly mistake.",
+                "Their audiences will complain immediately."
+              ],
+              "answer": 2,
+              "explain_es": "Dice que algunas organizaciones \"will only discover the cost of a misunderstanding after it's happened\": valorarán al intérprete solo tras un error costoso. Admite que muchos asistentes no notarán la diferencia.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-l2-3",
+          "context": "You will hear three colleagues at a small design studio discussing a four-day week trial.",
+          "lines": [
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Right, so we've had the trial for three months now. Before we decide whether to make the four-day week permanent, I'd like to hear what you both actually think, not just what you put in the survey."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Fair enough. Honestly, I was sceptical going in. I assumed we'd just cram five days of work into four and end up exhausted. But that hasn't really happened. If anything, meetings have got shorter, because nobody wants to waste the time."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "That matches what I've seen. The calendar's noticeably emptier, and as far as I can tell, deadlines haven't slipped."
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "I'd agree about the meetings. Where I'm less convinced is client work. Twice last month a client rang on a Friday with an urgent change, and I ended up working from home anyway. So for me, it's been more like a four-and-a-half-day week."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "That's precisely the kind of thing the survey didn't pick up. Did you log those hours?"
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "No, and I suspect I'm not the only one. It felt petty to."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "That's a fair point, though. If people are quietly working Fridays, the productivity figures look better than they really are."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Which is a worry, because those figures are what I'll be presenting to the partners. Suppose we kept the four days but introduced a Friday rota, so one person covers urgent client calls and gets another day off in lieu?"
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "I could live with that, provided it's genuinely voluntary. Otherwise it'll always end up falling on whoever's newest."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Or on whoever can't say no, which is usually Sophie."
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "Thanks, Felipe."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "I mean it kindly! But seriously, a rota only works if clients are told clearly what counts as urgent. Otherwise every request suddenly becomes urgent."
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "He's right, actually. Half the so-called urgent requests last month could easily have waited until Monday. Some clients just like knowing someone will pick up."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Agreed. So, let me see if I've got this right. We're broadly in favour of continuing, on condition that we set up a rota, record any out-of-hours work properly, and agree on a definition of urgent with our clients."
+            },
+            {
+              "speaker": "Sophie",
+              "voice": "female",
+              "text": "And that we review it again in six months, rather than treating it as settled."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Fine. I'll draft a proposal along those lines and circulate it before I take it to the partners. Anything I've missed?"
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Only that we should probably ask the junior staff too. The three of us aren't exactly a representative sample."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-l2-3-q1",
+              "q": "Why does Andrea want to talk to the others?",
+              "options": [
+                "She wants them to complete the survey again.",
+                "She needs them to present the figures to the partners.",
+                "She suspects the survey didn't capture people's real views.",
+                "The trial is about to end without a decision."
+              ],
+              "answer": 2,
+              "explain_es": "Andrea quiere saber lo que realmente piensan, \"not just what you put in the survey\"; luego confirma que la encuesta no detectó cosas como el trabajo de los viernes.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-l2-3-q2",
+              "q": "What surprised Felipe about the trial?",
+              "options": [
+                "Meetings became more efficient.",
+                "He felt more exhausted than before.",
+                "He had to work longer hours from Monday to Thursday.",
+                "Clients called more often on Fridays."
+              ],
+              "answer": 0,
+              "explain_es": "Felipe esperaba terminar agotado, pero \"that hasn't really happened\"; al contrario, las reuniones se han acortado porque nadie quiere perder tiempo.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-3-q3",
+              "q": "What problem does Sophie's experience reveal?",
+              "options": [
+                "Meetings are now being held from home.",
+                "The productivity figures may be misleading.",
+                "Friday work is being recorded too strictly.",
+                "Clients have complained about the trial."
+              ],
+              "answer": 1,
+              "explain_es": "Sophie trabajó viernes sin registrar las horas y cree que otros también; Felipe concluye que así las cifras de productividad \"look better than they really are\".",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-l2-3-q4",
+              "q": "What condition does Sophie set for accepting the rota?",
+              "options": [
+                "It should last for exactly six months.",
+                "Clients should pay extra for Friday calls.",
+                "Only the newest staff should be on it.",
+                "Nobody should be pressured into covering Fridays."
+              ],
+              "answer": 3,
+              "explain_es": "Acepta \"provided it's genuinely voluntary\", porque si no siempre recaería en el más nuevo. La revisión a los seis meses es otra condición, sobre el plan en general, no sobre el turno.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-l2-3-q5",
+              "q": "What does Felipe suggest at the end?",
+              "options": [
+                "The proposal should go straight to the partners.",
+                "The trial should be stopped until the review.",
+                "Junior staff should also be asked for their views.",
+                "Junior staff should be responsible for the rota."
+              ],
+              "answer": 2,
+              "explain_es": "Felipe dice \"we should probably ask the junior staff too\" porque los tres no son una muestra representativa.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the seven short texts. For each text, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-c1-r1-1",
+          "title": "Library notice",
+          "genre": "notice",
+          "text": "NOTICE TO ALL READERS\nFollowing a review of usage data, the reading room on the third floor will cease to operate as a silent study area from 1 March. It will instead be reserved for group work, with bookable tables available through the library app. Readers requiring complete silence are directed to the newly refurbished basement, where mobile phones must be switched off rather than merely set to vibrate.",
+          "questions": [
+            {
+              "id": "gep-c1-r1-1-q1",
+              "q": "What is the main purpose of the notice?",
+              "options": [
+                "To announce a change in how two library spaces will be used.",
+                "To warn readers that the third floor will close permanently.",
+                "To ask readers for feedback on the refurbished basement.",
+                "To explain why mobile phones are banned throughout the library."
+              ],
+              "answer": 0,
+              "explain_es": "El aviso anuncia que la sala del tercer piso dejará de ser zona de silencio y pasará a trabajo en grupo, y que el silencio total estará en el sótano. No se cierra el piso ni se prohíben los móviles en toda la biblioteca.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-2",
+          "title": "Message from a colleague",
+          "genre": "text message",
+          "text": "Hi Ana, quick heads-up before tomorrow's pitch. The client's new procurement director has a reputation for picking holes in cost estimates, so I'd steer clear of round figures that look like guesswork. Bring the itemised breakdown, even if we don't end up showing it. And whatever you do, don't let Ricardo promise a delivery date on the spot. Cheers, Luis",
+          "questions": [
+            {
+              "id": "gep-c1-r1-2-q1",
+              "q": "What is Luis mainly concerned about?",
+              "options": [
+                "That Ricardo will not attend the meeting.",
+                "That the team might appear unprepared or overcommit.",
+                "That Ana has calculated the costs incorrectly.",
+                "That the procurement director might cancel the pitch."
+              ],
+              "answer": 1,
+              "explain_es": "Luis aconseja evitar cifras redondas que parezcan improvisadas, llevar el desglose y no dejar que Ricardo prometa una fecha: le preocupa parecer poco preparados o comprometerse de más. No dice que Ana calculara mal.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-3",
+          "title": "Job advertisement",
+          "genre": "advertisement",
+          "text": "COMMUNITY HEALTH COORDINATOR (12-month contract, Pasto)\nWe are seeking a coordinator to oversee vaccination outreach in rural municipalities. Fluency in Spanish is essential; a working knowledge of an Indigenous language spoken in the region would be a distinct advantage. The post involves frequent travel on unpaved roads, so a valid motorcycle licence is required. Previous NGO experience is desirable but not a prerequisite for applicants with a relevant degree.",
+          "questions": [
+            {
+              "id": "gep-c1-r1-3-q1",
+              "q": "Which statement about the job is true?",
+              "options": [
+                "A motorcycle licence would be useful but is optional.",
+                "The coordinator will be based permanently in one office.",
+                "Knowledge of an Indigenous language is a requirement.",
+                "Applicants with a relevant degree need not have worked for an NGO."
+              ],
+              "answer": 3,
+              "explain_es": "El aviso dice que la experiencia en ONG es deseable \"but not a prerequisite for applicants with a relevant degree\". La lengua indígena es solo una ventaja y la licencia de moto es obligatoria (\"required\").",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-4",
+          "title": "Book cover",
+          "genre": "book blurb",
+          "text": "Part memoir, part investigation, The Salt Road follows journalist Inés Caro as she retraces her grandfather's journey across the Atacama. What begins as a family pilgrimage gradually becomes something more uncomfortable: an inquiry into the mining fortunes that shaped the region and the silences that protected them. Caro writes with tenderness, but she never lets affection get in the way of the truth.",
+          "questions": [
+            {
+              "id": "gep-c1-r1-4-q1",
+              "q": "What does the blurb suggest about the book?",
+              "options": [
+                "It avoids discussing the author's own family.",
+                "The author is willing to reveal unflattering facts about the past.",
+                "The author's grandfather made his fortune in mining.",
+                "It is mainly a travel guide to the Atacama desert."
+              ],
+              "answer": 1,
+              "explain_es": "La frase final dice que el cariño nunca le impide decir la verdad, y el viaje se vuelve una investigación \"uncomfortable\" sobre los silencios: la autora está dispuesta a revelar hechos incómodos. No se dice que el abuelo fuera minero rico.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-5",
+          "title": "City council post",
+          "genre": "social media post",
+          "text": "Water update: Reservoir levels have recovered to 64%, so the rotating supply cuts will be suspended from Monday. This is not, however, an invitation to return to old habits. Should levels fall below 55% again, cuts will be reintroduced at 48 hours' notice. Thank you to every household that reduced its consumption: you made this possible.",
+          "questions": [
+            {
+              "id": "gep-c1-r1-5-q1",
+              "q": "What does the council imply in the post?",
+              "options": [
+                "Supply cuts will start again on Monday.",
+                "Households that used too much water will be fined.",
+                "Residents should continue to use water carefully.",
+                "Reservoir levels are now back to normal for good."
+              ],
+              "answer": 2,
+              "explain_es": "\"This is not, however, an invitation to return to old habits\" indica que deben seguir ahorrando, porque los cortes pueden volver si el nivel baja del 55 %. Los cortes se suspenden el lunes, no empiezan.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-6",
+          "title": "Museum label",
+          "genre": "label",
+          "text": "Gold pectoral, Calima culture (c. 200 BCE - 400 CE)\nLong assumed to be purely ornamental, pieces such as this are now thought to have been worn during ceremonies in which the wearer was believed to transform into an animal. The hammered surface would have caught the light of torches, an effect largely lost under modern museum lighting.",
+          "questions": [
+            {
+              "id": "gep-c1-r1-6-q1",
+              "q": "According to the label, what has changed?",
+              "options": [
+                "The way the museum displays the object.",
+                "The date the object is believed to have been made.",
+                "The material the object is thought to be made of.",
+                "Experts' understanding of what the object was used for."
+              ],
+              "answer": 3,
+              "explain_es": "Antes se suponía que era solo decorativo (\"Long assumed to be purely ornamental\"); ahora se cree que se usaba en ceremonias. Lo que cambió es la interpretación de su uso.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r1-7",
+          "title": "Email from a course leader",
+          "genre": "email",
+          "text": "Dear all,\nA number of you have asked whether the word limit for the final essay is strict. It is, but within reason: essays up to 10% over will not be penalised, whereas anything beyond that will be marked only up to the limit. Footnotes and the bibliography are excluded from the count. Please don't treat the margin as a target.\nBest, Dr Salcedo",
+          "questions": [
+            {
+              "id": "gep-c1-r1-7-q1",
+              "q": "What happens to an essay that is 20% over the word limit?",
+              "options": [
+                "The examiner will stop marking once the limit is reached.",
+                "Its footnotes will be removed from the count.",
+                "It will be returned to the student unmarked.",
+                "It will not be penalised at all."
+              ],
+              "answer": 0,
+              "explain_es": "Hasta un 10 % de exceso no se penaliza; lo que pase de eso \"will be marked only up to the limit\", es decir, se deja de calificar al llegar al límite. Las notas al pie nunca cuentan, así que no es la consecuencia.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the two texts and answer the questions. Choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-c1-r2-a",
+          "title": "Mending more than objects",
+          "genre": "magazine article",
+          "text": "On the first Saturday of every month, a community hall in Bogotá's Teusaquillo district fills with broken things: toasters that no longer toast, jeans with split seams, a vintage radio that crackles but will not tune. Their owners queue patiently, not for a professional service but for volunteers who will sit beside them and show them how to fix the item themselves. The repair café, a concept that originated in Amsterdam in 2009, has spread to thousands of locations worldwide, and Latin America has embraced it with particular enthusiasm.\n\nAt first glance, this is a story about waste. Electronic waste is among the fastest-growing rubbish streams on the planet, and only a small fraction of it is formally recycled. Every kettle mended is one fewer in a landfill. Yet spend a morning in Teusaquillo and it becomes clear that the environmental argument, while genuine, is not what keeps people coming back.\n\n\"I came the first time because my blender died,\" says Gloria Méndez, a retired schoolteacher who now volunteers as a sewing tutor. \"I stayed because it was the first place in years where strangers actually talked to each other.\" Her experience is far from unusual. Organisers report that a significant proportion of regulars arrive with nothing to repair at all. They come for the coffee, the conversation and the quiet satisfaction of watching a stubborn hinge finally give way. Some bring their children, who learn to handle a screwdriver long before they own a smartphone.\n\nThere is, too, an element of protest. Many volunteers are openly critical of what they see as products designed to fail: phones whose batteries cannot be replaced, printers that refuse third-party ink, appliances held together with glue rather than screws. \"Manufacturers would rather we bought a new one,\" says Julián Ortega, an electrical engineer who leads the electronics table. \"Every time we open something up, we are reclaiming a skill they assumed we'd lost.\"\n\nNot everyone is persuaded that the movement can make a meaningful dent. Economists point out that repair cafés handle a tiny volume of goods compared with what is sold each year, and that real change will depend on legislation, such as the right-to-repair laws recently adopted in parts of Europe, which oblige manufacturers to supply spare parts and manuals. Ortega does not disagree. \"We're not going to save the planet one toaster at a time,\" he concedes. \"But laws don't come from nowhere. They come from people who have started to expect something different.\"\n\nWhether or not that proves true, the Teusaquillo café shows no sign of slowing down; last year it added a second monthly session in nearby Chapinero to make room for its growing number of volunteers. Its waiting list for volunteer tutors is now longer than its list of people needing help, a reversal that would have been hard to imagine when the first ten participants gathered in a borrowed classroom five years ago.",
+          "questions": [
+            {
+              "id": "gep-c1-r2-a-1",
+              "q": "What is unusual about the service offered at the repair café?",
+              "options": [
+                "Only electronic devices are accepted for repair.",
+                "Professional technicians repair items free of charge.",
+                "Items are collected and repaired later at a workshop.",
+                "Owners are taught to repair their belongings themselves."
+              ],
+              "answer": 3,
+              "explain_es": "Los dueños hacen fila \"not for a professional service but for volunteers who will sit beside them and show them how to fix the item themselves\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-r2-a-2",
+              "q": "What does the writer suggest in the second paragraph?",
+              "options": [
+                "Most electronic waste is now recycled properly.",
+                "The environmental benefits of repair have been exaggerated.",
+                "Environmental concerns are not the main reason people return.",
+                "The café was set up mainly to reduce landfill."
+              ],
+              "answer": 2,
+              "explain_es": "El autor dice que el argumento ambiental es real (\"while genuine\") pero \"is not what keeps people coming back\". No dice que se exagere.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-r2-a-3",
+              "q": "Why is Gloria Méndez's experience mentioned?",
+              "options": [
+                "To illustrate the social appeal of the café.",
+                "To explain how volunteers are trained.",
+                "To criticise the quality of modern appliances.",
+                "To show how difficult some repairs can be."
+              ],
+              "answer": 0,
+              "explain_es": "Gloria se quedó porque era el primer lugar en años donde desconocidos conversaban, y el autor añade que su caso \"is far from unusual\": ilustra el atractivo social del café.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-r2-a-4",
+              "q": "What does Julián Ortega mean by \"reclaiming a skill\"?",
+              "options": [
+                "Claiming compensation for products that fail early.",
+                "Recovering abilities that people were expected to have abandoned.",
+                "Teaching manufacturers how to design better products.",
+                "Learning new techniques from professional engineers."
+              ],
+              "answer": 1,
+              "explain_es": "Ortega dice que cada vez que abren un aparato recuperan \"a skill they assumed we'd lost\": una habilidad que los fabricantes daban por perdida.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-c1-r2-a-5",
+              "q": "What is Ortega's response to the economists' criticism?",
+              "options": [
+                "He argues that repair cafés already handle a large volume of goods.",
+                "He admits that the movement is likely to disappear soon.",
+                "He rejects the idea that legislation is necessary.",
+                "He accepts its point but believes the cafés can help shape public expectations."
+              ],
+              "answer": 3,
+              "explain_es": "Ortega \"does not disagree\" y reconoce que no salvarán el planeta tostadora por tostadora, pero sostiene que las leyes surgen de gente que empieza a esperar algo distinto.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-r2-b",
+          "title": "In praise of doing nothing",
+          "genre": "book review",
+          "text": "Few emotions have had a worse press than boredom. We treat it as a minor ailment, to be cured instantly by whatever glowing rectangle happens to be within reach. In The Empty Hour, the cognitive scientist Helena Brandt sets out to rehabilitate it, arguing that a society which has all but eliminated idle moments may be paying a higher price than it realises.\n\nBrandt's central claim is that boredom is not the absence of mental activity but a signal: an uncomfortable nudge telling us that our current situation is failing to engage us and that we should look for something more meaningful. Silence that signal too efficiently, she suggests, and we lose the push towards reflection, daydreaming and, ultimately, creativity. She draws on a range of studies, including experiments in which participants who first completed a deliberately tedious task went on to produce more original ideas than those who had not. She also explores the so-called default mode network, a set of brain regions that become more active when we are not focused on any external task and that appear to be involved in memory, planning and imagining the future. If Brandt is right, the restless minutes spent staring out of a bus window may be among the most productive of our day.\n\nIt is a seductive argument, and Brandt makes it with considerable charm. Her chapters on the history of leisure, from medieval feast days to the invention of the weekend, are a delight, and she has a gift for the memorable phrase. Smartphones, she writes, have turned waiting rooms into \"the quietest crowds in history\".\n\nWhere the book is less convincing is in its handling of evidence. Several of the experiments she leans on most heavily involved small groups of university students, and at least one has failed to replicate. Brandt acknowledges this in a footnote, but the main text proceeds as if the findings were settled. A more cautious author might have presented them as intriguing possibilities rather than established facts.\n\nThere is also a curious blind spot. For a great many people, boredom is not a luxury to be savoured but a condition imposed by repetitive, poorly paid work. Brandt's advice to \"schedule an hour of nothing\" each day will ring hollow for anyone working two jobs. The book would have been richer had she engaged with boredom as an experience shaped by class and circumstance, not merely by technology.\n\nNone of this makes The Empty Hour a failure. It is an engaging and often provocative read, and its core intuition, that constant stimulation might be crowding out something valuable, deserves to be taken seriously. Brandt's prose is lively enough that even sceptical readers are likely to find themselves glancing up from their phones a little more often. Readers should simply approach its more confident claims with the same healthy scepticism Brandt encourages us to apply to our screens.",
+          "questions": [
+            {
+              "id": "gep-c1-r2-b-1",
+              "q": "According to Brandt, what is the function of boredom?",
+              "options": [
+                "It shows that a person lacks imagination.",
+                "It protects people from too much information.",
+                "It prompts people to seek more meaningful activity.",
+                "It allows the brain to rest completely."
+              ],
+              "answer": 2,
+              "explain_es": "Brandt afirma que el aburrimiento es una señal que nos empuja a buscar \"something more meaningful\"; no es ausencia de actividad mental.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-r2-b-2",
+              "q": "What does the reviewer think of the historical chapters?",
+              "options": [
+                "They are highly enjoyable.",
+                "They are poorly connected to the main argument.",
+                "They are less original than the rest.",
+                "They are too long and detailed."
+              ],
+              "answer": 0,
+              "explain_es": "La reseñista dice que los capítulos sobre la historia del ocio \"are a delight\".",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-r2-b-3",
+              "q": "What criticism does the reviewer make of Brandt's use of research?",
+              "options": [
+                "She fails to mention the experiment that did not replicate.",
+                "She presents uncertain findings as if they were proven.",
+                "She relies too much on her own experiments.",
+                "She ignores studies involving university students."
+              ],
+              "answer": 1,
+              "explain_es": "Brandt lo reconoce en una nota al pie, pero el texto principal sigue \"as if the findings were settled\". Sí menciona el experimento fallido, aunque solo en una nota.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-r2-b-4",
+              "q": "What does the reviewer mean by a \"blind spot\"?",
+              "options": [
+                "Brandt gives no practical advice to readers.",
+                "Brandt does not explain how smartphones are designed.",
+                "Brandt has never experienced boredom herself.",
+                "Brandt overlooks how work and social class affect boredom."
+              ],
+              "answer": 3,
+              "explain_es": "Explica que para muchos el aburrimiento viene de trabajos repetitivos y mal pagados, y que el libro debió tratarlo como algo marcado por \"class and circumstance\".",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-c1-r2-b-5",
+              "q": "What is the reviewer's overall opinion of the book?",
+              "options": [
+                "It is a failure because its evidence is unreliable.",
+                "It is an entirely convincing scientific study.",
+                "It is worth reading, but some of its claims should be treated with caution.",
+                "It is entertaining but has no serious ideas."
+              ],
+              "answer": 2,
+              "explain_es": "Dice que \"None of this makes The Empty Hour a failure\", que su idea central merece tomarse en serio, pero que sus afirmaciones más seguras deben leerse con escepticismo.",
+              "focus": "gist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the article and answer the questions. Choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-c1-r3-a",
+          "title": "Counting on amateurs",
+          "genre": "feature article",
+          "text": "Every December, thousands of people across Colombia rise before dawn, pick up a pair of binoculars and a notebook, and set out to count birds. They are not, for the most part, professional scientists. Among them are taxi drivers and retired accountants, schoolchildren and farmers, some of whom can identify several hundred species by their call alone. Their observations, uploaded to shared online databases, now form one of the richest records of bird populations anywhere in the world, which is no small achievement in a country that is home to around a fifth of all known bird species.\n\nThis is citizen science, the practice of involving members of the public in collecting, and sometimes analysing, scientific data. The idea is hardly new: amateur naturalists were recording the arrival of migrating birds and the flowering of plants long before science became a salaried profession. What has changed is scale. Smartphones, cheap sensors and online platforms have made it possible for millions of volunteers to contribute observations that would once have required armies of paid researchers.\n\nThe benefits are obvious enough. No research budget could fund the number of eyes and ears that volunteers provide, nor the geographical coverage they achieve. Citizen scientists have tracked the spread of invasive species, mapped light pollution, and even classified galaxies from telescope images. In ecology in particular, where the central questions often concern change over large areas and long periods, such data can be invaluable. A single researcher might spend a career studying one valley; a network of volunteers can monitor an entire mountain range year after year.\n\nYet the approach has long attracted a degree of suspicion within the scientific community. The most common objection concerns reliability. Volunteers vary enormously in skill, and an enthusiastic beginner may confidently report a rare species that is in fact a common one seen in poor light. Sampling is another concern. People tend to go where it is pleasant or convenient to go, which means that some habitats are heavily recorded while remote or dangerous areas are barely visited at all. Left uncorrected, such patterns can produce a distorted picture, suggesting, for instance, that a species is declining when in reality observers have simply stopped visiting the places where it lives.\n\nDefenders of citizen science do not dismiss these problems; rather, they argue that they can be managed. Many platforms now flag unusual records for review by experienced volunteers before they are accepted, and statisticians have developed models that take observer effort and experience into account. Studies comparing volunteer data with that collected by professionals have frequently found the two to be closely aligned, particularly for common species and when volunteers have received some basic training. It is not that amateur data is flawless, supporters argue, but that professional data is not flawless either, and the sheer volume of volunteer observations can compensate for a good deal of individual error.\n\nThere is, moreover, a benefit that does not appear in any dataset. People who take part in citizen science projects often report a deeper connection with their local environment and a greater willingness to protect it. In several Colombian municipalities, bird counts have become community events, drawing in families and attracting the attention of local authorities who had previously shown little interest in conservation. In some cases, data gathered by volunteers has been used to support the creation of protected areas. Seen in this light, citizen science is not merely a cheap way of collecting information but a way of building public support for the very research it feeds.\n\nThat said, some researchers worry about a less visible risk: that enthusiasm for free volunteer labour might be used to justify cuts to professional research posts. If governments come to see citizen science as a substitute rather than a complement, the long-term consequences could be serious, since volunteers rarely have the time or resources to design studies, test hypotheses or interpret complex results. The most successful projects, it seems, are those in which professionals and amateurs work as genuine partners, each contributing what they do best.\n\nAs the December count draws to a close each year, its volunteers return home tired, sunburnt and, more often than not, already planning for the next one. Whether they think of themselves as scientists is beside the point. What they produce is real knowledge, and in a period of rapid environmental change, that knowledge may prove more valuable than any of them can imagine.",
+          "questions": [
+            {
+              "id": "gep-c1-r3-a-1",
+              "q": "What point does the writer make in the first paragraph?",
+              "options": [
+                "Most bird counters in Colombia are trained biologists.",
+                "Non-specialists have created a remarkably detailed record of Colombia's birds.",
+                "Colombia has more bird species than any other country.",
+                "Online databases have replaced traditional notebooks."
+              ],
+              "answer": 1,
+              "explain_es": "El primer párrafo destaca que personas no profesionales han creado \"one of the richest records of bird populations anywhere in the world\". El texto habla de \"around a fifth\" de las especies, no de que tenga más que nadie.",
+              "focus": "main idea"
+            },
+            {
+              "id": "gep-c1-r3-a-2",
+              "q": "According to the second paragraph, what is new about citizen science today?",
+              "options": [
+                "The number of people who can take part.",
+                "The fact that scientists are now paid.",
+                "The interest in migrating birds and plants.",
+                "The idea of involving amateurs in research."
+              ],
+              "answer": 0,
+              "explain_es": "El autor dice que la idea no es nueva y que \"What has changed is scale\": hoy millones de voluntarios pueden aportar gracias a la tecnología.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-r3-a-3",
+              "q": "Why does the writer compare a single researcher with a network of volunteers?",
+              "options": [
+                "To show the advantage of volunteer data for studying change over large areas.",
+                "To explain why volunteers prefer working in groups.",
+                "To suggest that professional researchers work too slowly.",
+                "To argue that valleys are more important than mountain ranges."
+              ],
+              "answer": 0,
+              "explain_es": "La comparación ilustra la frase anterior: en ecología las preguntas tratan de cambios en grandes áreas y largos periodos, y una red de voluntarios puede vigilar toda una cordillera año tras año.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-r3-a-4",
+              "q": "The word \"distorted\" in paragraph 4 is closest in meaning to",
+              "options": [
+                "exaggerated.",
+                "incomplete.",
+                "misleading.",
+                "outdated."
+              ],
+              "answer": 2,
+              "explain_es": "\"Distorted picture\" es una imagen deformada, engañosa: el ejemplo muestra datos que sugieren un declive que no existe en realidad. \"Incomplete\" es tentador, pero el problema es que la imagen induce a error.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-c1-r3-a-5",
+              "q": "What does \"they\" refer to in \"they argue that they can be managed\" (paragraph 5)?",
+              "options": [
+                "experienced volunteers",
+                "rare species",
+                "defenders of citizen science",
+                "the problems of reliability and sampling"
+              ],
+              "answer": 3,
+              "explain_es": "El primer \"they\" son los defensores; el segundo, \"they can be managed\", remite a \"these problems\", es decir, los problemas de fiabilidad y muestreo del párrafo anterior.",
+              "focus": "reference"
+            },
+            {
+              "id": "gep-c1-r3-a-6",
+              "q": "What do supporters of citizen science suggest about professional data?",
+              "options": [
+                "It is generally less accurate than volunteer data.",
+                "It also contains errors, so volunteer data should not be judged too harshly.",
+                "It is only reliable for common species.",
+                "It should be reviewed by experienced volunteers."
+              ],
+              "answer": 1,
+              "explain_es": "Los defensores dicen que los datos de aficionados no son perfectos \"but that professional data is not flawless either\", y que el volumen compensa muchos errores. No afirman que los profesionales sean menos precisos.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-r3-a-7",
+              "q": "What concern is raised in paragraph 7?",
+              "options": [
+                "Projects might become too expensive to run.",
+                "Volunteers might lose interest in long-term projects.",
+                "Professionals might refuse to work with amateurs.",
+                "Governments might use volunteers to replace paid scientists."
+              ],
+              "answer": 3,
+              "explain_es": "Algunos investigadores temen que el trabajo voluntario gratuito justifique \"cuts to professional research posts\", es decir, que se vea como sustituto y no como complemento.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-r3-a-8",
+              "q": "What is the writer's main purpose in the article?",
+              "options": [
+                "To give a balanced assessment of the value and limits of citizen science.",
+                "To persuade readers to join next year's bird count.",
+                "To argue that amateur data should replace professional research.",
+                "To criticise scientists for distrusting volunteers."
+              ],
+              "answer": 0,
+              "explain_es": "El artículo presenta beneficios, objeciones (fiabilidad, muestreo), respuestas y riesgos, y concluye que lo ideal es una colaboración real: es una evaluación equilibrada, no una campaña ni una crítica.",
+              "focus": "author's purpose"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "kind": "sentences",
+      "instructions": "Choose the word or phrase that best completes each sentence.",
+      "items": [
+        {
+          "id": "gep-c1-lu1-01",
+          "q": "Not until the final results were published ___ how close the election had been.",
+          "options": [
+            "had we realised it",
+            "did we realise",
+            "we realised",
+            "we did realise"
+          ],
+          "answer": 1,
+          "explain_es": "Tras una expresión negativa al inicio (\"Not until...\") se invierte sujeto y auxiliar en la oración principal: \"did we realise\".",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-lu1-02",
+          "q": "If I had accepted the job in Lima, I ___ in a much bigger flat now.",
+          "options": [
+            "had been living",
+            "would have lived",
+            "would be living",
+            "will be living"
+          ],
+          "answer": 2,
+          "explain_es": "Condicional mixto: condición pasada (\"had accepted\") con resultado presente (\"now\"): would + be + -ing.",
+          "focus": "mixed conditional"
+        },
+        {
+          "id": "gep-c1-lu1-03",
+          "q": "If the company ___ its prices again, it would almost certainly lose its most loyal customers.",
+          "options": [
+            "were to raise",
+            "would raise",
+            "has raised",
+            "is raising"
+          ],
+          "answer": 0,
+          "explain_es": "\"Were to\" + infinitivo expresa una hipótesis futura poco probable en el segundo condicional; \"would\" no va en la cláusula con if.",
+          "focus": "hypothetical conditional"
+        },
+        {
+          "id": "gep-c1-lu1-04",
+          "q": "___ most about the documentary was how little the interviewees seemed to know about their own history.",
+          "options": [
+            "That struck me",
+            "It struck me",
+            "What struck me",
+            "Which struck me"
+          ],
+          "answer": 2,
+          "explain_es": "Pseudo-cleft: \"What + cláusula\" funciona como sujeto (\"What struck me... was...\"). \"Which\" no inicia este tipo de estructura.",
+          "focus": "cleft sentence"
+        },
+        {
+          "id": "gep-c1-lu1-05",
+          "q": "It was only when the funding ran out ___ the team began to look for private investors.",
+          "options": [
+            "then",
+            "when",
+            "which",
+            "that"
+          ],
+          "answer": 3,
+          "explain_es": "En la cleft con \"It was... \" el elemento enfatizado va seguido de \"that\": \"It was only when... that...\".",
+          "focus": "cleft sentence"
+        },
+        {
+          "id": "gep-c1-lu1-06",
+          "q": "The committee recommended that the director ___ from all decisions involving her brother's firm.",
+          "options": [
+            "was being excluded",
+            "be excluded",
+            "is excluded",
+            "will be excluded"
+          ],
+          "answer": 1,
+          "explain_es": "Tras verbos como \"recommend\", \"insist\" o \"suggest\" en registro formal se usa el subjuntivo: forma base sin -s (\"be excluded\").",
+          "focus": "subjunctive"
+        },
+        {
+          "id": "gep-c1-lu1-07",
+          "q": "___ about the strike in advance, I would never have booked a train ticket for that day.",
+          "options": [
+            "If I knew",
+            "Did I know",
+            "Had I known",
+            "Were I knowing"
+          ],
+          "answer": 2,
+          "explain_es": "Inversión en el tercer condicional: \"Had I known\" = \"If I had known\", coherente con \"would never have booked\".",
+          "focus": "inverted conditional"
+        },
+        {
+          "id": "gep-c1-lu1-08",
+          "q": "I'd rather you ___ the report to the client until I've had a chance to check the figures.",
+          "options": [
+            "don't send",
+            "didn't send",
+            "won't send",
+            "not send"
+          ],
+          "answer": 1,
+          "explain_es": "\"Would rather\" + otro sujeto exige pasado simple con valor presente o futuro: \"I'd rather you didn't send\".",
+          "focus": "would rather"
+        },
+        {
+          "id": "gep-c1-lu1-09",
+          "q": "Our software is ten years old. It's high time we ___ in a proper system.",
+          "options": [
+            "will invest",
+            "invest",
+            "have invested",
+            "invested"
+          ],
+          "answer": 3,
+          "explain_es": "\"It's high time\" + sujeto va seguido de pasado simple para decir que algo ya debería estar ocurriendo.",
+          "focus": "unreal past"
+        },
+        {
+          "id": "gep-c1-lu1-10",
+          "q": "___ twice about the risks, the climbers still decided to attempt the summit.",
+          "options": [
+            "Having been warned",
+            "To have been warned",
+            "Being warned",
+            "Having warned"
+          ],
+          "answer": 0,
+          "explain_es": "Participio perfecto pasivo: la advertencia ocurrió antes y los escaladores la recibieron (pasiva). \"Having warned\" sería activo: ellos habrían advertido.",
+          "focus": "participle clause"
+        },
+        {
+          "id": "gep-c1-lu1-11",
+          "q": "The fire ___ by a faulty cable, although the investigation has not yet been completed.",
+          "options": [
+            "is believed to have been caused",
+            "believes to have been caused",
+            "is believed to be caused",
+            "is believed having been caused"
+          ],
+          "answer": 0,
+          "explain_es": "Pasiva impersonal de reporte: \"is believed\" (ahora) + infinitivo perfecto pasivo \"to have been caused\" (hecho pasado, recibido por el incendio).",
+          "focus": "passive reporting"
+        },
+        {
+          "id": "gep-c1-lu1-12",
+          "q": "___ that the email she had just forwarded contained her manager's private comments.",
+          "options": [
+            "Little she did realise",
+            "Little she had realised",
+            "Little did she realise",
+            "Little she realised"
+          ],
+          "answer": 2,
+          "explain_es": "\"Little\" al inicio con valor negativo provoca inversión: \"Little did she realise\".",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-lu1-13",
+          "q": "___ the quick thinking of a passer-by, the injured cyclist might not have survived.",
+          "options": [
+            "Unless",
+            "But for",
+            "Except",
+            "Without that"
+          ],
+          "answer": 1,
+          "explain_es": "\"But for\" + sustantivo = \"if it hadn't been for\". \"Unless\" exige una cláusula con verbo, no un sustantivo.",
+          "focus": "conditional linker"
+        },
+        {
+          "id": "gep-c1-lu1-14",
+          "q": "We ___ so much food; in the end, only half the guests turned up.",
+          "options": [
+            "mustn't have cooked",
+            "needn't cook",
+            "shouldn't cook",
+            "needn't have cooked"
+          ],
+          "answer": 3,
+          "explain_es": "\"Needn't have + participio\" indica que se hizo algo que resultó innecesario en el pasado. \"Needn't cook\" y \"shouldn't cook\" hablan del presente o futuro.",
+          "focus": "modal perfect"
+        },
+        {
+          "id": "gep-c1-lu1-15",
+          "q": "The longer the negotiations dragged on, ___ the chances of reaching an agreement seemed.",
+          "options": [
+            "the slimmer",
+            "the slimmest",
+            "so slimmer",
+            "slimmer"
+          ],
+          "answer": 0,
+          "explain_es": "Estructura de comparativos correlativos: \"The + comparativo..., the + comparativo...\".",
+          "focus": "comparative structure"
+        },
+        {
+          "id": "gep-c1-lu1-16",
+          "q": "The government introduced a scheme ___ small farmers could sell directly to supermarkets.",
+          "options": [
+            "whereas",
+            "wherever",
+            "whence",
+            "whereby"
+          ],
+          "answer": 3,
+          "explain_es": "\"Whereby\" (formal) = \"by which / through which\": introduce el mecanismo del plan. \"Whereas\" expresa contraste.",
+          "focus": "relative clause"
+        },
+        {
+          "id": "gep-c1-lu1-17",
+          "q": "The guide repeated the safety instructions twice, lest anyone ___ them.",
+          "options": [
+            "forgot",
+            "forget",
+            "forgets",
+            "will forget"
+          ],
+          "answer": 1,
+          "explain_es": "\"Lest\" (formal, = para que no) va con subjuntivo en forma base o con \"should\": \"lest anyone forget\".",
+          "focus": "subjunctive"
+        },
+        {
+          "id": "gep-c1-lu1-18",
+          "q": "All candidates ___ at the main entrance no later than 8:30, bringing a valid form of identification.",
+          "options": [
+            "are reporting to",
+            "would report",
+            "are to report",
+            "are about reporting"
+          ],
+          "answer": 2,
+          "explain_es": "\"Be to\" + infinitivo expresa instrucciones u obligaciones oficiales en registro formal.",
+          "focus": "be to"
+        },
+        {
+          "id": "gep-c1-lu1-19",
+          "q": "Don't blame Sergio for the leak. He ___ the documents; he wasn't even in the office that week.",
+          "options": [
+            "can't have seen",
+            "mustn't have seen",
+            "shouldn't have seen",
+            "might not see"
+          ],
+          "answer": 0,
+          "explain_es": "\"Can't have + participio\" expresa deducción lógica negativa sobre el pasado; \"mustn't have\" no se usa para deducciones en inglés estándar.",
+          "focus": "speculation"
+        },
+        {
+          "id": "gep-c1-lu1-20",
+          "q": "___ she tried to explain her position, the board refused to change its decision.",
+          "options": [
+            "Hard as if",
+            "How hard",
+            "However hard",
+            "Even hard"
+          ],
+          "answer": 2,
+          "explain_es": "\"However + adjetivo/adverbio\" = sin importar cuánto: \"However hard she tried\". (\"Hard as she tried\" también sería correcto, pero no \"Hard as if\").",
+          "focus": "concession"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "kind": "sentences",
+      "instructions": "Choose the word or phrase that best completes each sentence or mini-dialogue.",
+      "items": [
+        {
+          "id": "gep-c1-lu2-01",
+          "q": "Low-income households will inevitably bear the ___ of the new fuel tax.",
+          "options": [
+            "crux",
+            "peak",
+            "toll",
+            "brunt"
+          ],
+          "answer": 3,
+          "explain_es": "La colocación fija es \"bear the brunt of\" (sufrir la peor parte). \"Toll\" va con \"take a toll on\", no con \"bear\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-lu2-02",
+          "q": "Given the polls, the result of the vote was a ___ conclusion long before the day itself.",
+          "options": [
+            "forthcoming",
+            "foregone",
+            "forgone",
+            "foreseen"
+          ],
+          "answer": 1,
+          "explain_es": "\"A foregone conclusion\" es un resultado que se da por hecho. \"Forgone\" (renunciado) se confunde por su ortografía.",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-lu2-03",
+          "q": "Many companies pay lip ___ to diversity but do very little to promote it in practice.",
+          "options": [
+            "support",
+            "praise",
+            "attention",
+            "service"
+          ],
+          "answer": 3,
+          "explain_es": "\"Pay lip service to\" significa apoyar algo de palabra pero no en la práctica.",
+          "focus": "idiom"
+        },
+        {
+          "id": "gep-c1-lu2-04",
+          "q": "There are still a few problems with the contract, but I'm sure we can iron them ___ before Friday.",
+          "options": [
+            "down",
+            "over",
+            "out",
+            "off"
+          ],
+          "answer": 2,
+          "explain_es": "\"Iron out\" = resolver pequeños problemas o diferencias.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-c1-lu2-05",
+          "q": "The merger fell ___ at the last minute when one of the investors withdrew.",
+          "options": [
+            "through",
+            "apart",
+            "out",
+            "off"
+          ],
+          "answer": 0,
+          "explain_es": "\"Fall through\" = un plan o acuerdo que no llega a realizarse. \"Fall apart\" se dice más de algo que se desintegra.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-c1-lu2-06",
+          "q": "The scale of the flooding was ___; nothing like it had been recorded in the region before.",
+          "options": [
+            "precedented",
+            "unprecedented",
+            "precedential",
+            "unprecedentedly"
+          ],
+          "answer": 1,
+          "explain_es": "Se necesita un adjetivo con sentido negativo: \"unprecedented\" (sin precedentes), confirmado por \"nothing like it had been recorded\".",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-c1-lu2-07",
+          "q": "By forwarding the wrong file, she had ___ revealed the names of the people being interviewed.",
+          "options": [
+            "inadvertently",
+            "advertently",
+            "inadvertence",
+            "inadvertent"
+          ],
+          "answer": 0,
+          "explain_es": "Hace falta un adverbio que modifique \"revealed\": \"inadvertently\" (sin querer).",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-c1-lu2-08",
+          "q": "The study was carefully designed, ___ on a rather small sample of participants.",
+          "options": [
+            "despite",
+            "however",
+            "albeit",
+            "although it"
+          ],
+          "answer": 2,
+          "explain_es": "\"Albeit\" (aunque) va seguido de una frase sin verbo conjugado, como aquí (\"on a rather small sample\"). \"Although it\" necesitaría un verbo.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-c1-lu2-09",
+          "q": "___ the objections of several residents, the council approved the construction of the tower.",
+          "options": [
+            "Nevertheless",
+            "Notwithstanding",
+            "Whereas",
+            "Although"
+          ],
+          "answer": 1,
+          "explain_es": "\"Notwithstanding\" funciona como preposición (= a pesar de) seguida de un sustantivo. \"Nevertheless\" es adverbio y \"Although\" necesita una cláusula.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-c1-lu2-10",
+          "q": "It took her years to come to ___ with the loss of the family business.",
+          "options": [
+            "grips",
+            "agreement",
+            "acceptance",
+            "terms"
+          ],
+          "answer": 3,
+          "explain_es": "\"Come to terms with\" = aceptar algo doloroso. \"Come to grips with\" significa empezar a entender o manejar un problema, no aceptar una pérdida.",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-lu2-11",
+          "q": "In her talk, the economist was careful to ___ a distinction between growth and development.",
+          "options": [
+            "put",
+            "raise",
+            "take",
+            "draw"
+          ],
+          "answer": 3,
+          "explain_es": "La colocación es \"draw a distinction between\" (establecer una distinción).",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-lu2-12",
+          "q": "A: I read online that coffee prices will double next year.\nB: ___ The source is hardly reliable.",
+          "options": [
+            "You took the words out of my mouth.",
+            "I'd take that with a pinch of salt.",
+            "I'd take that at face value.",
+            "That goes without saying."
+          ],
+          "answer": 1,
+          "explain_es": "B duda de la fuente, así que recomienda no creerlo del todo: \"take it with a pinch of salt\". \"Take at face value\" es lo contrario.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-c1-lu2-13",
+          "q": "A: Would you mind if I recorded the interview for my notes?\nB: ___ Just let me know if you plan to publish any of it.",
+          "options": [
+            "It's up in the air.",
+            "Not that I know of.",
+            "By all means.",
+            "I'd rather not."
+          ],
+          "answer": 2,
+          "explain_es": "\"By all means\" es un permiso cortés y entusiasta, coherente con la condición que añade B. \"I'd rather not\" sería una negativa.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-c1-lu2-14",
+          "q": "A: Frankly, the new policy is the best thing that's happened to this department.\nB: I'm afraid I'll have to ___ with you there. It's caused nothing but confusion.",
+          "options": [
+            "take issue",
+            "take argument",
+            "make issue",
+            "raise disagreement"
+          ],
+          "answer": 0,
+          "explain_es": "La expresión formal para discrepar es \"take issue with someone\". Las otras combinaciones no son idiomáticas.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-c1-lu2-15",
+          "q": "The new manager is very ___; she always explains her decisions and invites questions from the team.",
+          "options": [
+            "approaching",
+            "approachable",
+            "approached",
+            "approachably"
+          ],
+          "answer": 1,
+          "explain_es": "Se necesita un adjetivo que describa su carácter: \"approachable\" (accesible, abierta).",
+          "focus": "word formation"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "kind": "cloze",
+      "instructions": "Read the three texts. Choose the word or phrase that best fills each gap.",
+      "texts": [
+        {
+          "id": "gep-c1-lu3-c1",
+          "title": "Formal email",
+          "text": "Dear Ms Gutiérrez,\n\nThank you for your email regarding the delayed delivery of your order. I would like to apologise sincerely for the inconvenience this has {1}. Having looked into the matter, I can confirm that the delay was due to an error in our warehouse system, {2} resulted in several orders being dispatched to the wrong regional centre.\n\nI appreciate that this is of little comfort, particularly as you had made it clear that the items were needed for an event. As a gesture of {3}, we will refund the full cost of delivery and apply a 15% discount to your next purchase. {4} you experience any further difficulties, please do not hesitate to contact me directly on the number below.\n\nWe have since taken steps to ensure that a similar error does not {5} again.\n\nYours sincerely,\nMateo Castaño\nCustomer Relations Manager",
+          "gaps": [
+            {
+              "id": "gep-c1-lu3-c1-g1",
+              "options": [
+                "done",
+                "made",
+                "caused",
+                "given"
+              ],
+              "answer": 2,
+              "explain_es": "La colocación es \"cause inconvenience\" (causar molestias)."
+            },
+            {
+              "id": "gep-c1-lu3-c1-g2",
+              "options": [
+                "which",
+                "what",
+                "that",
+                "where"
+              ],
+              "answer": 0,
+              "explain_es": "Relativo no especificativo (tras coma) que se refiere a toda la idea del error: solo \"which\" es posible; \"that\" no va tras coma."
+            },
+            {
+              "id": "gep-c1-lu3-c1-g3",
+              "options": [
+                "goodness",
+                "kindness",
+                "apology",
+                "goodwill"
+              ],
+              "answer": 3,
+              "explain_es": "\"As a gesture of goodwill\" es la expresión fija en correspondencia comercial."
+            },
+            {
+              "id": "gep-c1-lu3-c1-g4",
+              "options": [
+                "Unless",
+                "Should",
+                "Had",
+                "Would"
+              ],
+              "answer": 1,
+              "explain_es": "Inversión condicional formal: \"Should you experience\" = \"If you experience\"."
+            },
+            {
+              "id": "gep-c1-lu3-c1-g5",
+              "options": [
+                "occur",
+                "happen to",
+                "result in",
+                "arise from"
+              ],
+              "answer": 0,
+              "explain_es": "\"Ensure that an error does not occur again\" es la combinación natural; \"arise from\" y \"result in\" necesitarían un complemento."
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-lu3-c2",
+          "title": "Opinion blog",
+          "text": "I have a confession to make: I no longer believe in work-life balance. Not because I think we should all work harder, but because the phrase itself {1} a false picture. It suggests that work and life are opposing weights on a scale, and that our task is to keep them perfectly level.\n\nIn reality, most of us move between periods of intense effort and periods of rest, and the proportion shifts {2} on everything from deadlines to family illness. Chasing a constant equilibrium only adds another standard against which we can feel we are {3} short.\n\nWhat matters, I would argue, is not balance but {4}: the ability to decide, at least some of the time, when and how we work. Research on workplace wellbeing consistently suggests that people tolerate long hours far better when they feel in control of them. Rarely {5} the number of hours alone that leaves people exhausted; it is the sense of having no say.",
+          "gaps": [
+            {
+              "id": "gep-c1-lu3-c2-g1",
+              "options": [
+                "makes out",
+                "carries out",
+                "paints",
+                "draws up"
+              ],
+              "answer": 2,
+              "explain_es": "\"Paint a picture\" es la colocación para describir o dar una imagen de algo: \"paints a false picture\"."
+            },
+            {
+              "id": "gep-c1-lu3-c2-g2",
+              "options": [
+                "according",
+                "relying",
+                "based",
+                "depending"
+              ],
+              "answer": 3,
+              "explain_es": "\"Depending on\" = según, en función de. \"According to\" significaría \"según lo dicho por\"."
+            },
+            {
+              "id": "gep-c1-lu3-c2-g3",
+              "options": [
+                "cutting",
+                "falling",
+                "standing",
+                "running"
+              ],
+              "answer": 1,
+              "explain_es": "\"Fall short\" = no estar a la altura. Las otras no forman esta expresión con \"short\" en este sentido."
+            },
+            {
+              "id": "gep-c1-lu3-c2-g4",
+              "options": [
+                "autonomously",
+                "automation",
+                "autonomy",
+                "autonomous"
+              ],
+              "answer": 2,
+              "explain_es": "Hace falta un sustantivo paralelo a \"balance\" y definido como \"the ability to decide\": \"autonomy\". \"Automation\" es una trampa por su parecido."
+            },
+            {
+              "id": "gep-c1-lu3-c2-g5",
+              "options": [
+                "it does",
+                "it is",
+                "does it",
+                "is it"
+              ],
+              "answer": 3,
+              "explain_es": "\"Rarely\" al inicio exige inversión; con el verbo \"be\" en esta cleft: \"Rarely is it the number of hours... that...\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-lu3-c3",
+          "title": "Encyclopedia entry",
+          "text": "The Caño Cristales river, located in the Serranía de la Macarena in central Colombia, is often described as one of the most beautiful rivers in the world. For a few months each year, usually between July and November, its bed is covered by a plant, Macarenia clavigera, {1} turns vivid shades of red, pink and purple when exposed to the right combination of sunlight and water levels.\n\nAccess to the area was restricted for many years {2} the armed conflict, and tourism only began to develop on a significant scale in the 2010s. Since then, the authorities have introduced strict rules to {3} the fragile ecosystem: visitors must be accompanied by local guides, sunscreen and insect repellent are prohibited in the water, and daily visitor numbers are capped.\n\nThese measures reflect a broader debate about how to balance the economic benefits of tourism {4} the need for conservation. Supporters argue that well-managed tourism gives local communities a direct financial {5} in protecting the river, whereas critics fear that growing popularity could eventually damage the very landscape that attracts visitors.",
+          "gaps": [
+            {
+              "id": "gep-c1-lu3-c3-g1",
+              "options": [
+                "which",
+                "where",
+                "what",
+                "whose"
+              ],
+              "answer": 0,
+              "explain_es": "Pronombre relativo sujeto referido a la planta: \"a plant... which turns\"."
+            },
+            {
+              "id": "gep-c1-lu3-c3-g2",
+              "options": [
+                "as a result",
+                "thanks for",
+                "in spite of",
+                "owing to"
+              ],
+              "answer": 3,
+              "explain_es": "\"Owing to\" + sustantivo expresa causa (= debido a). \"As a result\" necesitaría \"of\"."
+            },
+            {
+              "id": "gep-c1-lu3-c3-g3",
+              "options": [
+                "safety",
+                "secure from",
+                "safeguard",
+                "save up"
+              ],
+              "answer": 2,
+              "explain_es": "Hace falta un verbo transitivo: \"safeguard the ecosystem\" (proteger). \"Safety\" es sustantivo."
+            },
+            {
+              "id": "gep-c1-lu3-c3-g4",
+              "options": [
+                "against",
+                "from",
+                "over",
+                "between"
+              ],
+              "answer": 0,
+              "explain_es": "La estructura es \"balance X against Y\" (sopesar una cosa frente a otra)."
+            },
+            {
+              "id": "gep-c1-lu3-c3-g5",
+              "options": [
+                "bet",
+                "stake",
+                "share",
+                "interest rate"
+              ],
+              "answer": 1,
+              "explain_es": "\"Have a stake in\" = tener un interés directo en algo. \"Share\" no forma esta colocación con \"in protecting\"."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-c1-w1",
+      "task": 1,
+      "title": "Proposal to the university",
+      "genre": "proposal",
+      "prompt": "Your university has set aside a budget to improve student wellbeing and has invited students to submit proposals. Write a proposal to the Dean of Students suggesting how the money should be spent.",
+      "points": [
+        "describe the main problem affecting students' wellbeing",
+        "propose one or two specific measures and explain how they would work",
+        "explain the expected benefits and how success could be measured"
+      ],
+      "minWords": 150,
+      "maxWords": 200,
+      "minutes": 15,
+      "tips_es": [
+        "Usa un registro formal e impersonal; puedes organizar la propuesta con subtítulos breves.",
+        "Abre con el propósito de la propuesta y cierra con una recomendación clara.",
+        "Incluye estructuras de C1: pasiva, nominalización (\"the introduction of\"), subjuntivo (\"I recommend that the university fund...\").",
+        "Respeta el rango de palabras: entre 150 y 200."
+      ],
+      "useful": [
+        "The aim of this proposal is to...",
+        "It has become increasingly apparent that...",
+        "I would therefore recommend that...",
+        "This would go some way towards...",
+        "Its impact could be assessed by..."
+      ],
+      "model": "Proposal: Extending peer support at the university\n\nPurpose\nThe aim of this proposal is to recommend how the wellbeing budget could be used to greatest effect.\n\nThe problem\nIt has become increasingly apparent that many students, particularly those who have moved from other regions, struggle with isolation during their first year. Although the counselling service is excellent, waiting lists often exceed three weeks, and many students are reluctant to seek professional help until a problem has become serious.\n\nRecommendations\nI would recommend that the university fund a peer mentoring scheme in which trained second- and third-year students meet small groups of newcomers every fortnight. In addition, part of the budget could be used to open a quiet common room in the library, staffed in the evenings by a wellbeing adviser.\n\nExpected benefits\nThese measures would go some way towards reducing pressure on the counselling service while giving students an informal first point of contact. Their impact could be assessed through an anonymous survey at the end of each semester and by monitoring dropout rates.\n\nI trust these suggestions will be given due consideration."
+    },
+    {
+      "id": "gep-c1-w2",
+      "task": 2,
+      "title": "Essay: artificial intelligence in education",
+      "genre": "essay",
+      "prompt": "Your class has been discussing the following statement: \"Schools should allow students to use artificial intelligence tools freely for homework and assignments.\" Write an argumentative essay giving your opinion on this statement.",
+      "points": [
+        "the potential benefits for learning",
+        "the risks for students' skills and honesty",
+        "your own view, with a recommendation"
+      ],
+      "minWords": 220,
+      "maxWords": 280,
+      "minutes": 25,
+      "tips_es": [
+        "Presenta el tema y tu postura en la introducción; dedica un párrafo a cada argumento.",
+        "Reconoce el argumento contrario antes de refutarlo (\"Admittedly..., yet...\").",
+        "Usa inversión, cleft sentences y conectores avanzados (\"Not only..., but...\", \"What matters is...\", \"That said...\").",
+        "Termina con una conclusión que no repita palabra por palabra la introducción."
+      ],
+      "useful": [
+        "It is often argued that...",
+        "Admittedly, ... ; that said, ...",
+        "Not only does this ..., but it also...",
+        "What is at stake here is...",
+        "On balance, I would contend that..."
+      ],
+      "model": "Few developments have divided teachers as sharply as the arrival of artificial intelligence tools capable of writing essays in seconds. While some schools have rushed to ban them, I would argue that unrestricted use is equally misguided, and that the real challenge is to teach students to use them wisely.\n\nThere is no denying that these tools can enrich learning. A student struggling with a difficult text can ask for a simpler explanation, and a learner of English can receive instant feedback on their writing. Used in this way, AI functions much like a patient tutor, available to every student regardless of whether their family can afford private lessons.\n\nAdmittedly, the risks are considerable. Not only can students submit work they have not written, but they may also miss out on the slow, frustrating process through which genuine understanding develops. What concerns me most is not cheating itself but the gradual loss of confidence in one's own thinking. A student who never struggles to structure an argument may never learn how to do so.\n\nThat said, prohibition is neither realistic nor desirable. These tools will be part of the working lives of today's students, and schools that ignore them leave young people unprepared. A more sensible approach would be to permit their use on condition that students declare it and reflect on how it shaped their work, while reserving some assessments for supervised conditions.\n\nOn balance, then, AI should be neither banned nor allowed without limits. Schools should treat it as a skill to be taught, not a threat to be feared."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-c1-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hará cinco preguntas sobre ti, tus estudios o trabajo y tus opiniones. Responde con detalle (unos 30 segundos por pregunta).",
+      "questions": [
+        "What do you find most rewarding about your current studies or job?",
+        "How has the way you spend your free time changed over the last few years?",
+        "Is there a skill you wish you had learnt earlier in life? Why?",
+        "How do you usually keep up with the news, and how far do you trust your sources?",
+        "If you could live in another country for a year, where would you choose and why?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "No respondas con una sola frase: da una razón y un ejemplo concreto.",
+        "Usa estructuras variadas: condicionales mixtos, \"I wish I had...\", cleft sentences.",
+        "Es válido ganar tiempo con expresiones naturales como \"That's an interesting question...\"."
+      ],
+      "useful": [
+        "What I find most rewarding is...",
+        "Looking back, I wish I had...",
+        "I'd have to say that...",
+        "I tend to take ... with a pinch of salt.",
+        "If I had the chance, I'd..."
+      ],
+      "model": "What I find most rewarding is seeing a concept finally click for someone. I teach part-time, and when a student who has been struggling suddenly uses a structure correctly without thinking, it makes all the preparation worthwhile.\n\nQuite a lot, actually. A few years ago I spent most evenings scrolling through my phone, but I've made a conscious effort to cut down. These days I'd rather go cycling or cook something new, and I feel much more rested for it.\n\nI wish I'd learnt to play a musical instrument as a child. Adults can obviously learn too, but it takes far more discipline, and I suspect I'd be much more confident performing in front of others if I'd started young.\n\nMostly through a couple of newspaper apps and the occasional podcast. I try to compare at least two sources on any major story, and I take anything shared on social media with a pinch of salt until I've checked where it came from.\n\nProbably Portugal. I've always been drawn to its mix of history and coastline, and it would give me the chance to pick up another language that's close enough to Spanish to make progress quickly, but different enough to be a real challenge."
+    },
+    {
+      "id": "gep-c1-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Tendrás un minuto para preparar y luego hablarás durante dos minutos sobre el tema, cubriendo los tres puntos. Puedes tomar notas.",
+      "topic": "Talk about a decision you made that turned out very differently from what you expected.",
+      "bullets": [
+        "what the decision was and why you made it",
+        "what you expected to happen and what actually happened",
+        "what the experience taught you about making decisions"
+      ],
+      "prep": 60,
+      "talk": 120,
+      "tips_es": [
+        "Organiza tus notas siguiendo los tres puntos para no perder el hilo.",
+        "Cuenta la historia con tiempos narrativos variados (past perfect, past continuous) y añade reflexión.",
+        "Usa condicionales mixtos para hablar de cómo serían las cosas si hubieras decidido otra cosa.",
+        "Habla los dos minutos completos; si terminas antes, amplía el tercer punto."
+      ],
+      "useful": [
+        "At the time, it seemed like the obvious choice.",
+        "Little did I know that...",
+        "It wasn't until ... that I realised...",
+        "Had I ..., I wouldn't be ... now.",
+        "If there's one thing I took away from it, it's that..."
+      ],
+      "model": "I'd like to talk about the time I decided to leave a fairly secure job in a bank to retrain as a teacher. At the time, I'd been working in customer accounts for about three years. The salary was decent, but I'd begun to dread Monday mornings, and I'd realised that the part of the job I genuinely enjoyed was training new staff. So, after a lot of sleepless nights, I handed in my notice and enrolled on a teaching course.\n\nWhat I expected was a fairly difficult first year financially, followed by a smooth transition into a job I would love from day one. Little did I know that the money would be the easy part. What I hadn't anticipated was how exhausting the classroom would be. In my first placement, I was given a group of teenagers who had already seen off two teachers that year, and for the first few weeks I seriously wondered whether I'd made a terrible mistake.\n\nIt wasn't until about halfway through the year that things turned around. I stopped trying to be the kind of teacher I thought I should be and started building lessons around what actually interested them, which in their case was music and football. By the end of the year, that same group was the one I was saddest to leave.\n\nIf there's one thing I took away from it, it's that a good decision doesn't necessarily feel good straight away. Had I judged it by the first month, I'd probably be back at the bank now. I've learnt to give big changes time before deciding whether they've worked, and to expect the difficulties to come from places I haven't thought of."
+    },
+    {
+      "id": "gep-c1-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hará tres preguntas más abstractas relacionadas con el tema de la parte 2. Desarrolla tus ideas y justifica tu opinión (alrededor de un minuto por pregunta).",
+      "questions": [
+        "Why do you think many people find it so difficult to make major life decisions?",
+        "To what extent should young people follow their parents' advice when choosing a career?",
+        "Some people say that having too many options makes us less happy. Do you agree?"
+      ],
+      "prep": 0,
+      "talk": 60,
+      "tips_es": [
+        "Matiza tus opiniones: muestra que ves más de un lado del tema antes de concluir.",
+        "Apoya cada idea con un ejemplo general o personal.",
+        "Usa lenguaje de especulación y concesión: \"It could be argued that...\", \"Granted, ... but...\"."
+      ],
+      "useful": [
+        "It could be argued that...",
+        "Granted, ... but on the other hand...",
+        "To a certain extent, I'd agree, although...",
+        "It largely depends on...",
+        "Ultimately, what matters is..."
+      ],
+      "model": "I think it's partly fear of regret. When a decision is reversible, we make it almost without thinking, but with something like changing careers or moving abroad, we're very aware that we can't simply go back. On top of that, there's often social pressure. People worry not only about whether a choice will make them happy but about how it will look to their family and friends, and that makes it much harder to listen to their own instincts.\n\nTo a certain extent, I think they should listen carefully, because parents usually know their children's strengths better than anyone and they've seen more of the world. That said, the job market has changed so dramatically that some of their advice may simply be out of date. Many parents still see certain professions as the only safe options, when in fact some of the most stable jobs today didn't even exist twenty years ago. Ultimately, what matters is that the final decision belongs to the young person, since they're the one who will have to live with it.\n\nUp to a point, yes. Granted, nobody would want to go back to having no choice at all, but I do think an endless range of options can be paralysing. If you're choosing between three phones, you pick one and move on; if you're choosing between three hundred, you spend hours comparing them and still wonder whether you got it wrong. I suspect the key is learning to aim for a choice that is good enough rather than perfect, because perfection is rarely available anyway."
+    }
+  ]
+}

@@ -1,0 +1,647 @@
+[
+  {
+    "id": "ls-l5-01",
+    "level": "A1",
+    "title": "A new student",
+    "context": "You hear a new student talking to a receptionist at a language school.",
+    "lines": [
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Good morning! Welcome to Bright Start Language School. How can I help you?"
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Hi. My name's Mateo Rojas. I'm a new student. I'm in the English class for beginners."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Nice to meet you, Mateo. Where are you from?"
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "I'm from Colombia. From Medellín."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Great. Your class is in room twelve. It's on the second floor. It starts at nine o'clock."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Nine o'clock? Okay. And who's the teacher?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Her name's Sarah. She's very nice."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Is she from England?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "No, she's from Canada. And she speaks a little Spanish, too. Oh, and here's your book. It's twenty dollars."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Can I pay with a card?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Yes, of course. And the café is on the first floor, next to the library. Classes finish at twelve, so you can have lunch there."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Great. I love coffee!"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Me too! And here's your student card. Please bring it to school every day."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Okay, no problem. Thank you very much. See you later!"
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where is Mateo from?",
+        "options": [
+          "Spain",
+          "Colombia",
+          "Mexico"
+        ],
+        "answer": 1,
+        "explain_es": "Mateo dice \"I'm from Colombia. From Medellín.\" Los otros países no se mencionan."
+      },
+      {
+        "q": "Which room is Mateo's class in?",
+        "options": [
+          "Room 12",
+          "Room 2",
+          "Room 20"
+        ],
+        "answer": 0,
+        "explain_es": "La recepcionista dice \"Your class is in room twelve\". El 2 viene de \"second floor\" y el 20 del precio del libro."
+      },
+      {
+        "q": "What time does the class start?",
+        "options": [
+          "At twelve o'clock",
+          "At ten o'clock",
+          "At nine o'clock"
+        ],
+        "answer": 2,
+        "explain_es": "Ella dice \"It starts at nine o'clock\". A las doce (twelve) terminan las clases, no empiezan."
+      },
+      {
+        "q": "How much is the book?",
+        "options": [
+          "Twelve dollars",
+          "Twenty dollars",
+          "Nine dollars"
+        ],
+        "answer": 1,
+        "explain_es": "Laura dice \"here's your book. It's twenty dollars.\" El doce es el número del salón."
+      },
+      {
+        "q": "Where is the café?",
+        "options": [
+          "Next to the library",
+          "On the second floor",
+          "Next to room twelve"
+        ],
+        "answer": 0,
+        "explain_es": "Laura dice \"the café is on the first floor, next to the library\". El segundo piso es donde está el salón."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-02",
+    "level": "A2",
+    "title": "A free bike club",
+    "context": "You hear a radio interview with a young man who runs a bike repair club.",
+    "lines": [
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "Today on City Life I'm talking to Daniel Herrera. Daniel started a free bike repair club in Bogotá. Hi, Daniel."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Hi, Anna. Thanks for having me."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "So, when did you start the club?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Two years ago. At first it was just me and my brother in our garage. Now we meet in a park near the university every Saturday morning."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "Why did you start it?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Well, lots of people in my neighbourhood ride their bikes to work, but repairs are expensive. I wanted to help them fix their bikes themselves."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "And who comes to the club?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "All kinds of people. Students, delivery riders, grandparents. Last week a seventy-year-old woman learned to change a tyre!"
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "That's great. Do people pay anything?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "No, it's free. But some people bring us old bike parts, and that really helps."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "What's the most difficult thing about running the club?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "The weather, actually. When it rains, we can't work in the park, so we have to stop early."
+      },
+      {
+        "speaker": "Anna",
+        "voice": "female",
+        "text": "And what are your plans for next year?"
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "We want to open a second club in the south of the city. We're looking for volunteers now."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where does the club meet now?",
+        "options": [
+          "In Daniel's garage",
+          "In a park near the university",
+          "In a room at the university"
+        ],
+        "answer": 1,
+        "explain_es": "Daniel dice \"Now we meet in a park near the university\". El garaje fue solo al principio (\"At first\")."
+      },
+      {
+        "q": "Why did Daniel start the club?",
+        "options": [
+          "He wanted to sell bikes.",
+          "His brother needed a job.",
+          "Bike repairs were expensive for local people."
+        ],
+        "answer": 2,
+        "explain_es": "Dice que mucha gente usa la bicicleta para ir al trabajo \"but repairs are expensive\" y quería ayudarlos."
+      },
+      {
+        "q": "What does Daniel say about the people who come to the club?",
+        "options": [
+          "Most of them are students.",
+          "They are of different ages and do different jobs.",
+          "They are all delivery riders."
+        ],
+        "answer": 1,
+        "explain_es": "Dice \"All kinds of people. Students, delivery riders, grandparents\": gente de edades y trabajos distintos, no solo estudiantes o domiciliarios."
+      },
+      {
+        "q": "How do some people help the club?",
+        "options": [
+          "They give old bike parts.",
+          "They pay a small amount each week.",
+          "They teach other members."
+        ],
+        "answer": 0,
+        "explain_es": "Daniel dice \"some people bring us old bike parts, and that really helps\". El club es gratis, así que nadie paga."
+      },
+      {
+        "q": "What is the most difficult thing about running the club?",
+        "options": [
+          "Finding volunteers",
+          "Paying for tools",
+          "Bad weather"
+        ],
+        "answer": 2,
+        "explain_es": "A la pregunta por lo más difícil responde \"The weather, actually. When it rains...\". Los voluntarios los busca para el nuevo club, no es el mayor problema."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-03",
+    "level": "B1",
+    "title": "A summer job at a festival",
+    "context": "You hear two friends, Lucía and Ben, talking about Ben's summer job at a music festival.",
+    "lines": [
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Hey Ben, you're back! How was the festival job? I saw your photos online. It looked amazing."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "It was great, but honestly, it was much harder than I expected. I was working in the information tent, so I had to answer questions all day."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Really? I thought you were going to work on the stage with the bands."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "That was the plan, but they had too many people on the stage team, so they moved me on the first day. I was a bit disappointed at first, but in the end I think I learned more."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "What do you mean?"
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Well, I had to talk to hundreds of people from different countries, so my Spanish and French got so much better. And I learned to stay calm when people were angry about lost tickets or missing friends."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Sounds stressful. What were the hours like?"
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Long. We started at ten in the morning and sometimes finished after midnight. But we got two hours off every afternoon, so I could see some of the concerts."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "And the pay? Was it worth it?"
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "The pay wasn't very good, to be honest. But food and a tent were free, so I hardly spent anything. I actually came home with more money than I expected."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "I'm thinking of applying next year. Would you recommend it?"
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Definitely. But take some really good boots. It rained for three days and the whole site turned into mud."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Oh, and apply early. Applications open in January and the jobs go really quickly."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What was Ben's job at the festival?",
+        "options": [
+          "He worked on the stage with the bands.",
+          "He gave information to visitors.",
+          "He sold tickets at the entrance."
+        ],
+        "answer": 1,
+        "explain_es": "Ben dice \"I was working in the information tent, so I had to answer questions all day\". Trabajar en el escenario era el plan inicial, pero lo cambiaron."
+      },
+      {
+        "q": "How did Ben feel when his job was changed?",
+        "options": [
+          "Disappointed at first",
+          "Angry with the organisers",
+          "Pleased straight away"
+        ],
+        "answer": 0,
+        "explain_es": "Dice \"I was a bit disappointed at first, but in the end I think I learned more\". Los que estaban enojados eran algunos visitantes, no él."
+      },
+      {
+        "q": "What does Ben say he improved at the festival?",
+        "options": [
+          "His ability to organise events",
+          "His knowledge of music",
+          "His language skills"
+        ],
+        "answer": 2,
+        "explain_es": "Por hablar con gente de muchos países, \"my Spanish and French got so much better\"."
+      },
+      {
+        "q": "What does Ben say about money?",
+        "options": [
+          "The pay was better than at other jobs.",
+          "He saved more than he had expected.",
+          "He had to pay for his tent."
+        ],
+        "answer": 1,
+        "explain_es": "Aunque el sueldo no era bueno, la comida y la carpa eran gratis y \"I actually came home with more money than I expected\"."
+      },
+      {
+        "q": "What does Ben tell Lucía to take with her?",
+        "options": [
+          "A tent",
+          "A raincoat",
+          "Good boots"
+        ],
+        "answer": 2,
+        "explain_es": "Le dice \"take some really good boots\" porque llovió y todo se volvió barro. La lluvia hace tentadora la opción del impermeable, pero no lo menciona; la carpa era gratis."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-04",
+    "level": "B2",
+    "title": "Rebuilding a coral reef",
+    "context": "You hear a podcast interview with a marine biologist who works on a coral reef project.",
+    "lines": [
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Welcome back to Field Notes. My guest today is Valentina Ospina, a marine biologist who runs a coral restoration project off the island of San Andrés, in the Colombian Caribbean. Valentina, thanks for joining us."
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "It's a pleasure, Mark."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Let's start with the basics. Why do coral reefs need restoring in the first place?"
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Well, reefs are under pressure from several directions at once. Pollution and overfishing play a part, but the biggest threat by far is rising sea temperatures. When the water stays too warm for too long, corals lose the tiny algae that feed them and turn white. That's what we call bleaching."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "And how does your project actually help?"
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "We run what are basically underwater nurseries. We take small fragments from healthy corals, hang them on frames a few metres below the surface and let them grow. After about a year, they're big enough to be planted back onto damaged parts of the reef."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "I imagine people sometimes ask whether that's just treating the symptoms rather than the cause."
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "They do, and it's a fair question. Restoration won't save reefs on its own. If we don't cut emissions, we're fighting a losing battle."
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "But what we're doing buys time. And we deliberately choose fragments from corals that survived the last heatwave, so the reef we're rebuilding should be tougher than the one we lost."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Who does the work? Is it all scientists?"
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Not at all. Most of our divers are local people, many of them former fishermen. Originally we brought in specialists from the mainland, but it made far more sense to train people from the island. They know the reef better than any of us, and now they run most of the day-to-day work."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "What's been the hardest part?"
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Honestly, funding. Grants usually last two or three years, whereas a reef takes decades to recover. We've started letting visitors dive with us for a fee, which helps, but it's not a long-term solution."
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Finally, are you optimistic?"
+      },
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Cautiously. Last year we saw fish returning to areas that had been empty for a decade. That doesn't mean the problem's solved, but it tells me the effort is worth it."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to Valentina, what is the main threat to coral reefs?",
+        "options": [
+          "Pollution from tourism",
+          "Warmer sea water",
+          "Overfishing"
+        ],
+        "answer": 1,
+        "explain_es": "Dice que la contaminación y la sobrepesca influyen, \"but the biggest threat by far is rising sea temperatures\"."
+      },
+      {
+        "q": "In the project's nurseries, the coral fragments are",
+        "options": [
+          "kept in tanks on land until they are strong.",
+          "planted on the damaged reef immediately.",
+          "grown on underwater frames for around a year."
+        ],
+        "answer": 2,
+        "explain_es": "Explica que los cuelgan \"on frames a few metres below the surface\" y que \"After about a year\" los trasplantan al arrecife."
+      },
+      {
+        "q": "How does Valentina respond to the idea that restoration only treats the symptoms?",
+        "options": [
+          "She accepts it is partly valid but says the work buys time.",
+          "She thinks it misunderstands how reefs recover.",
+          "She agrees and plans to change the project's focus."
+        ],
+        "answer": 0,
+        "explain_es": "Reconoce que \"it's a fair question\" y que la restauración sola no basta, \"But what we're doing buys time\"."
+      },
+      {
+        "q": "Why does the project now rely mainly on local divers?",
+        "options": [
+          "Specialists from the mainland were too expensive.",
+          "Islanders know the reef well, so training them made sense.",
+          "The government requires projects to hire local workers."
+        ],
+        "answer": 1,
+        "explain_es": "Dice que \"it made far more sense to train people from the island\" porque \"They know the reef better than any of us\". Nunca habla del costo de los especialistas."
+      },
+      {
+        "q": "What does Valentina say about funding?",
+        "options": [
+          "Visitor dives now pay for most of the project.",
+          "The cost of diving equipment has gone down.",
+          "Grants are too short for the time a reef needs to recover."
+        ],
+        "answer": 2,
+        "explain_es": "Las becas duran \"two or three years, whereas a reef takes decades to recover\". Las inmersiones con visitantes ayudan, pero \"it's not a long-term solution\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-05",
+    "level": "C1",
+    "title": "Translation in the age of machines",
+    "context": "You hear a radio interview with a literary translator about machine translation.",
+    "lines": [
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "On today's programme I'm joined by Tomás Arango, who has spent the last twenty years translating Latin American fiction into English. Tomás, with machine translation improving so rapidly, people keep asking whether your profession has a future. What do you tell them?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Well, I tell them it's the wrong question, or at least a premature one. The tools are genuinely impressive, and I'd be lying if I said I never used them. For a rough first pass over a technical document, they save hours."
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "But literary translation isn't really about converting sentences. It's about making a long series of judgements, each of which depends on what you've decided about the book as a whole."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "Can you give us an example?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Sure. In the novel I've just finished, the narrator's grandmother speaks a very old-fashioned rural Spanish from Boyacá. A machine will give you accurate English, but it'll be neutral, almost bland."
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "My job was to find an English voice that feels equally rooted and equally a little out of date, without making her sound as if she'd wandered in from a nineteenth-century English village. Get that wrong and readers stop trusting the book."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "So you'd argue the machine can't make those choices?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "I'd put it more carefully than that. It makes choices constantly; it just doesn't know it's making them, and it can't explain them. When an editor asks me why I chose one word over another, I can defend the decision. That accountability matters, particularly with authors who are alive and have opinions."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "Some publishers are already asking translators to post-edit machine output rather than translate from scratch, and paying them less for it. How do you feel about that?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Uneasy, to be honest. On paper it sounds efficient. In practice, fixing a fluent but subtly wrong draft can take longer than starting again, because the errors are hidden under smooth prose."
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "And there's a quieter risk. If younger translators only ever correct machine drafts, they never develop the instincts you get from wrestling with a text yourself. I worry less about my own job than about who'll be doing it in twenty years."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "Is there anything about the technology that excites you?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Actually, yes. There are thousands of books in indigenous languages, and in smaller European ones, that will never attract a human translator because the market's too small. If machines can make even a rough version available, that's a real gain, as long as nobody pretends it's the same thing as a careful translation."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How does Tomás respond when people ask if his profession has a future?",
+        "options": [
+          "He suggests the question is being asked too early or in the wrong way.",
+          "He predicts that literary translators will soon disappear.",
+          "He says he refuses to use machine translation."
+        ],
+        "answer": 0,
+        "explain_es": "Dice \"it's the wrong question, or at least a premature one\". Además admite que sí usa las herramientas, así que la tercera opción es falsa."
+      },
+      {
+        "q": "What point does Tomás make with the example of the grandmother?",
+        "options": [
+          "Machines often mistranslate regional vocabulary.",
+          "English has no real equivalent for rural Spanish.",
+          "An accurate translation can still fail to capture a character's voice."
+        ],
+        "answer": 2,
+        "explain_es": "Según él, la máquina da \"accurate English, but it'll be neutral, almost bland\"; el reto es encontrar una voz con el mismo arraigo. No dice que la máquina se equivoque en el vocabulario."
+      },
+      {
+        "q": "What does Tomás mean when he says the machine \"doesn't know it's making\" choices?",
+        "options": [
+          "It cannot justify its decisions to anyone.",
+          "It makes fewer decisions than a human translator.",
+          "It always chooses the most literal option."
+        ],
+        "answer": 0,
+        "explain_es": "Añade que \"it can't explain them\", mientras que él sí puede defender cada decisión ante un editor: esa es la \"accountability\" que menciona."
+      },
+      {
+        "q": "What is Tomás's main long-term concern about post-editing?",
+        "options": [
+          "Publishers will eventually stop paying translators.",
+          "Experienced translators will be the first to lose work.",
+          "New translators may never develop essential skills."
+        ],
+        "answer": 2,
+        "explain_es": "El \"quieter risk\" es que los traductores jóvenes \"never develop the instincts\"; dice que le preocupa menos su propio trabajo que quién lo hará en veinte años."
+      },
+      {
+        "q": "What is Tomás's attitude to machine translation of books in less widely spoken languages?",
+        "options": [
+          "Positive, provided its limits are acknowledged",
+          "Doubtful, because the quality is too low to be useful",
+          "Enthusiastic, as it can match human translation"
+        ],
+        "answer": 0,
+        "explain_es": "Lo llama \"a real gain, as long as nobody pretends it's the same thing as a careful translation\": lo valora, con la condición de reconocer sus límites."
+      }
+    ]
+  }
+]

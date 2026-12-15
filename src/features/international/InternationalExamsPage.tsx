@@ -1,6 +1,7 @@
 /**
- * International Exams: one place for IELTS, TOEFL iBT and iTEP. Each exam keeps
- * its own section (/ielts, /toefl, /itep); this page compares them, shows the
+ * International Exams: one place for IELTS, TOEFL iBT, iTEP, Linguaskill and GEP.
+ * Each exam keeps its own section (/ielts, /toefl, /itep, /linguaskill, /gep);
+ * this page compares them, shows the
  * learner's estimate in each and the CEFR equivalences.
  */
 import { useMemo } from 'react';
@@ -13,10 +14,11 @@ import { useProgress } from '@/store/progress';
 import { readIelts } from '@/lib/ielts';
 import { bandOf, cefrOfBand } from '@/content/toefl';
 import { itepCefr, itepScore } from '@/content/itep';
+import { useExamHistory } from '@/store/examHistory';
 import { deep, ink, tint } from '@/lib/color';
 
 interface Exam {
-  id: 'ielts' | 'toefl' | 'itep';
+  id: 'ielts' | 'toefl' | 'itep' | 'linguaskill' | 'gep';
   to: string;
   name: string;
   full: string;
@@ -73,23 +75,53 @@ const EXAMS: Exam[] = [
     scale: 'De 0 a 6',
     cta: 'Practicar iTEP',
   },
+  {
+    id: 'linguaskill',
+    to: '/linguaskill',
+    name: 'Linguaskill',
+    full: 'Linguaskill (Cambridge)',
+    by: 'Cambridge University Press & Assessment',
+    color: 'var(--cyan)',
+    icon: '🧠',
+    pitch: 'Lo usan empresas y universidades para certificar el nivel de forma rápida. Reading y Listening se adaptan a ti y se presenta por módulos.',
+    time: '≈ 2 h 30 min en total',
+    parts: 'Reading, Listening, Writing, Speaking',
+    scale: 'Escala Cambridge, 82 a 180+',
+    cta: 'Practicar Linguaskill',
+  },
+  {
+    id: 'gep',
+    to: '/gep',
+    name: 'GEP',
+    full: 'GEP English Exams',
+    by: 'Global Language Training',
+    color: 'var(--green)',
+    icon: '🇨🇴',
+    pitch: 'Avalado por el Ministerio de Educación de Colombia. Eliges el nivel (A1 a C1) y el examen dice si lo alcanzas; el resultado no vence.',
+    time: '100 min (estándar)',
+    parts: 'Listening, Reading, Language Use (+ Writing y Speaking)',
+    scale: '0 a 100 por sección; se aprueba con 70',
+    cta: 'Practicar GEP',
+  },
 ];
 
-const COMPARE: { label: string; ielts: string; toefl: string; itep: string }[] = [
-  { label: 'Duración', ielts: '≈ 2 h 45 min', toefl: '≈ 1 h 30 min', itep: '≈ 80 min' },
-  { label: 'Gramática', ielts: 'Dentro de Writing y Speaking', toefl: 'Dentro de Writing (Build a Sentence)', itep: 'Sección propia, 25 preguntas' },
-  { label: 'Writing', ielts: '2 textos: 150 y 250 palabras, 60 min', toefl: '3 tareas: ordenar oraciones, un correo y una discusión', itep: '2 textos: 100 y 250 palabras, 25 min' },
-  { label: 'Speaking', ielts: 'Entrevista con examinador, 11–14 min', toefl: 'Repetir frases y entrevista grabada, ≈ 8 min', itep: '2 respuestas grabadas, 5 min' },
-  { label: 'Se adapta a tu nivel', ielts: 'No', toefl: 'Sí, en Reading y Listening', itep: 'No' },
-  { label: 'Escala', ielts: '0–9', toefl: '1–6', itep: '0–6' },
+type Cols = Record<Exam['id'], string>;
+
+const COMPARE: ({ label: string } & Cols)[] = [
+  { label: 'Duración', ielts: '≈ 2 h 45 min', toefl: '≈ 1 h 30 min', itep: '≈ 80 min', linguaskill: '≈ 2 h 30 min, por módulos', gep: '100 min; más en la versión extendida' },
+  { label: 'Gramática', ielts: 'Dentro de Writing y Speaking', toefl: 'Dentro de Writing (Build a Sentence)', itep: 'Sección propia, 25 preguntas', linguaskill: 'Dentro de Reading (huecos y textos)', gep: 'Sección propia: Language Use' },
+  { label: 'Writing', ielts: '2 textos: 150 y 250 palabras, 60 min', toefl: '3 tareas: ordenar oraciones, un correo y una discusión', itep: '2 textos: 100 y 250 palabras, 25 min', linguaskill: 'Un email (50+ palabras) y un ensayo (250+), 55 min', gep: 'Versión extendida: 2 textos según el nivel' },
+  { label: 'Speaking', ielts: 'Entrevista con examinador, 11–14 min', toefl: 'Repetir frases y entrevista grabada, ≈ 8 min', itep: '2 respuestas grabadas, 5 min', linguaskill: '5 partes grabadas, ≈ 16 min', gep: 'Versión extendida: entrevista, monólogo y discusión' },
+  { label: 'Se adapta a tu nivel', ielts: 'No', toefl: 'Sí, en Reading y Listening', itep: 'No', linguaskill: 'Sí, en Reading y Listening', gep: 'No: eliges el nivel' },
+  { label: 'Escala', ielts: '0–9', toefl: '1–6', itep: '0–6', linguaskill: '82–180+', gep: '0–100 por sección' },
 ];
 
-const CEFR: { cefr: string; ielts: string; toefl: string; itep: string }[] = [
-  { cefr: 'C2', ielts: '8.5–9', toefl: '6', itep: '5.5–6.0' },
-  { cefr: 'C1', ielts: '7–8', toefl: '5–5.5', itep: '4.5–5.4' },
-  { cefr: 'B2', ielts: '5.5–6.5', toefl: '4–4.5', itep: '3.5–4.4' },
-  { cefr: 'B1', ielts: '4–5', toefl: '3–3.5', itep: '2.5–3.4' },
-  { cefr: 'A2', ielts: '—', toefl: '2–2.5', itep: '2.0–2.4' },
+const CEFR: ({ cefr: string } & Cols)[] = [
+  { cefr: 'C2', ielts: '8.5–9', toefl: '6', itep: '5.5–6.0', linguaskill: '—', gep: 'GEP C2*' },
+  { cefr: 'C1', ielts: '7–8', toefl: '5–5.5', itep: '4.5–5.4', linguaskill: '180+', gep: 'GEP C1 · 70+' },
+  { cefr: 'B2', ielts: '5.5–6.5', toefl: '4–4.5', itep: '3.5–4.4', linguaskill: '160–179', gep: 'GEP B2 · 70+' },
+  { cefr: 'B1', ielts: '4–5', toefl: '3–3.5', itep: '2.5–3.4', linguaskill: '140–159', gep: 'GEP B1 · 70+' },
+  { cefr: 'A2', ielts: '—', toefl: '2–2.5', itep: '2.0–2.4', linguaskill: '120–139', gep: 'GEP A2 · 70+' },
 ];
 
 /** Average practice score (0–100) of the activity refs that start with `prefix`. */
@@ -111,21 +143,26 @@ export default function InternationalExamsPage() {
   const ielts = useMemo(() => readIelts(), []);
   const toefl = useAvg('toefl:');
   const itep = useAvg('itep:');
+  const history = useExamHistory((s) => s.entries);
+  const lastLs = history.find((e) => e.exam === 'linguaskill' && e.kind !== 'practice');
+  const lastGep = history.find((e) => e.exam === 'gep' && (e.kind === 'mock' || e.kind === 'section'));
 
   const mine: Record<Exam['id'], { value: string; sub: string } | null> = {
     ielts: ielts.overall !== null ? { value: ielts.overall.toFixed(1).replace('.0', ''), sub: 'banda general' } : null,
     toefl: toefl ? { value: bandOf(Math.round(toefl.avg)).toFixed(1).replace('.0', ''), sub: `banda estimada · ≈ ${cefrOfBand(bandOf(Math.round(toefl.avg)))}` } : null,
     itep: itep ? { value: itepScore(itep.avg).toFixed(1), sub: `de 6 · ≈ ${itepCefr(itepScore(itep.avg))}` } : null,
+    linguaskill: lastLs ? { value: lastLs.score, sub: `último puntaje en la escala Cambridge${lastLs.cefr ? ` · ${lastLs.cefr}` : ''}` } : null,
+    gep: lastGep ? { value: lastGep.score.replace('/100', ''), sub: `último resultado de 0 a 100 · ${lastGep.title.replace('GEP ', 'nivel ').split(' · ')[0]}` } : null,
   };
 
   return (
     <Page
       title="International Exams"
-      subtitle="Prepárate para IELTS, TOEFL iBT e iTEP en un solo lugar: simulador, prácticas por habilidad con el formato de cada examen y equivalencias con el MCER."
+      subtitle="Prepárate para IELTS, TOEFL iBT, iTEP, Linguaskill y GEP en un solo lugar: simulador, prácticas por habilidad con el formato de cada examen y equivalencias con el MCER."
       back={null}
       wide
     >
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {EXAMS.map((e, i) => {
           const m = mine[e.id];
           return (
@@ -180,7 +217,7 @@ export default function InternationalExamsPage() {
       <section className="mt-9">
         <h2 className="mb-2.5 px-1 text-[21px] font-bold">⚖️ Cómo se comparan</h2>
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-[14px]">
+          <table className="w-full min-w-[980px] text-left text-[14px]">
             <thead>
               <tr>
                 <th className="w-[150px] px-4 py-3" />
@@ -197,9 +234,11 @@ export default function InternationalExamsPage() {
                   <th scope="row" className="text-label-2 px-4 py-3 text-[13px] font-semibold">
                     {r.label}
                   </th>
-                  <td className="px-4 py-3 leading-snug">{r.ielts}</td>
-                  <td className="px-4 py-3 leading-snug">{r.toefl}</td>
-                  <td className="px-4 py-3 leading-snug">{r.itep}</td>
+                  {EXAMS.map((e) => (
+                    <td key={e.id} className="px-4 py-3 leading-snug">
+                      {r[e.id]}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -210,7 +249,7 @@ export default function InternationalExamsPage() {
       <section className="mt-9">
         <h2 className="mb-2.5 px-1 text-[21px] font-bold">📊 Equivalencias con el MCER</h2>
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-[14.5px]">
+          <table className="w-full min-w-[760px] text-left text-[14.5px]">
             <thead>
               <tr className="text-[13px]">
                 <th className="text-label-2 px-4 py-3 font-semibold">MCER</th>
@@ -229,15 +268,17 @@ export default function InternationalExamsPage() {
                       {r.cefr}
                     </span>
                   </td>
-                  <td className="px-4 py-2.5 font-semibold tabular-nums">{r.ielts}</td>
-                  <td className="px-4 py-2.5 font-semibold tabular-nums">{r.toefl}</td>
-                  <td className="px-4 py-2.5 font-semibold tabular-nums">{r.itep}</td>
+                  {EXAMS.map((e) => (
+                    <td key={e.id} className="px-4 py-2.5 font-semibold tabular-nums">
+                      {r[e.id]}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
           </table>
         </Card>
-        <p className="text-label-3 mt-2 px-1 text-[13px] leading-relaxed">Equivalencias aproximadas publicadas por cada organización. Cada universidad o programa fija su propio puntaje mínimo: revísalo antes de elegir el examen.</p>
+        <p className="text-label-3 mt-2 px-1 text-[13px] leading-relaxed">Equivalencias aproximadas publicadas por cada organización. *GEP ofrece examen C2 en algunas sedes. Cada universidad o programa fija su propio puntaje mínimo: revísalo antes de elegir el examen.</p>
       </section>
 
       <section className="mt-9">
@@ -247,6 +288,8 @@ export default function InternationalExamsPage() {
             { e: EXAMS[0]!, t: 'Si vas a migrar o estudiar en Reino Unido, Australia, Canadá o Nueva Zelanda, o prefieres hablar con una persona en el Speaking.' },
             { e: EXAMS[1]!, t: 'Si apuntas a universidades de Estados Unidos o te sientes cómodo con un examen por computador que se adapta a tu nivel.' },
             { e: EXAMS[2]!, t: 'Si tu programa lo acepta y quieres un examen corto, con gramática evaluada aparte y resultados por habilidad de 0 a 6.' },
+            { e: EXAMS[3]!, t: 'Si tu empresa o universidad pide Linguaskill o quieres un certificado de Cambridge rápido, con módulos que puedes presentar por separado.' },
+            { e: EXAMS[4]!, t: 'Si necesitas certificar un nivel concreto en Colombia, por ejemplo para un requisito de grado o de trabajo, y quieres un resultado que no vence.' },
           ].map(({ e, t }) => (
             <Link key={e.id} to={e.to} className="block">
               <Card className="h-full p-4 transition-transform active:scale-[0.99]">
