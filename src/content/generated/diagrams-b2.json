@@ -498,7 +498,7 @@
         "label_es": "Directo",
         "tokens": [
           {
-            "t": "“I",
+            "t": "I",
             "role": "subject",
             "drop": true
           },
@@ -508,9 +508,14 @@
             "drop": true
           },
           {
-            "t": "my keys.”",
+            "t": "my",
             "role": "object",
             "drop": true
+          },
+          {
+            "t": "keys",
+            "role": "object",
+            "id": "k"
           }
         ]
       },
@@ -533,9 +538,14 @@
             "add": true
           },
           {
-            "t": "her keys.",
+            "t": "her",
             "role": "object",
             "add": true
+          },
+          {
+            "t": "keys",
+            "role": "object",
+            "id": "k"
           }
         ]
       },
@@ -600,7 +610,7 @@
       "label_es": "Largo",
       "tokens": [
         {
-          "t": "If you have found a wallet,",
+          "t": "If you have ever found one,",
           "role": "extra",
           "drop": true
         },
