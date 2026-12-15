@@ -127,7 +127,7 @@ export function loadLs<K extends keyof LsBank>(k: K): Promise<LsBank[K]> {
 
 export async function loadLsMany<K extends keyof LsBank>(keys: K[]): Promise<Pick<LsBank, K>> {
   const vals = await Promise.all(keys.map((k) => LOADERS[k]()));
-  return Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as Pick<LsBank, K>;
+  return Object.fromEntries(keys.map((k, i) => [k, vals[i]])) as unknown as Pick<LsBank, K>;
 }
 
 // ------------------------------------------------------------ scale --

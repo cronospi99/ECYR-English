@@ -204,7 +204,7 @@ function WritingStage({ test, texts, setTexts, steps, onDone, back }: { test: Ge
       {steps}
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <TimerPill left={left} total={total} color={color} />
-        <Segmented value={tab} onChange={setTab} options={test.writing.map((w, i) => ({ value: String(i) as '0' | '1', label: `Tarea ${i + 1} · ${countWords(texts[i]!)} pal.` }))} />
+        <Segmented value={tab} onChange={setTab} options={test.writing.map((_, i) => ({ value: String(i) as '0' | '1', label: `Tarea ${i + 1} · ${countWords(texts[i]!)} pal.` }))} />
       </div>
       {test.writing.map((w, i) => (
         <div key={w.id} hidden={tab !== String(i)}>
@@ -236,7 +236,6 @@ function Report({ test, extended, obj, marks, texts }: { test: GepTest; extended
   const l = test.level;
   const { map, overall } = scores(obj, marks);
   const band = gepBand(overall);
-  const color = 'var(--green)';
   const [open, setOpen] = useState<string | null>(null);
   const shown = GEP_SECTIONS.filter((s) => extended || s.standard);
   return (

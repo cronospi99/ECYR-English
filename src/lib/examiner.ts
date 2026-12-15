@@ -242,3 +242,15 @@ export function locateHighlights(text: string, hs: Highlight[]) {
   });
   return found.sort((a, b) => a.start - b.start);
 }
+
+/** Markdown summary of a criteria mark, for the teacher's view of student work. */
+export function criteriaMarkdown(m: CriteriaMark, score?: string): string {
+  const out = [`**Examinador IA:** banda ${m.band.toFixed(1)} de 5${score ? ` · ${score}` : ''}${m.level ? ` · nivel estimado ${m.level}` : ''}`];
+  out.push(m.criteria.map((c) => `- ${c.label}: ${c.band}/5${c.note ? ` — ${c.note}` : ''}`).join('\n'));
+  if (m.summary) out.push(m.summary);
+  if (m.corrections.length) {
+    out.push('### Correcciones');
+    for (const c of m.corrections) out.push(`- *${c.original}* → **${c.correction}**${c.why ? ` — ${c.why}` : ''}`);
+  }
+  return out.join('\n');
+}

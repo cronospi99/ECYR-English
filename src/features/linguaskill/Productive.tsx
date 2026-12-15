@@ -450,7 +450,7 @@ export function SpeakingPractice({ task }: { task: LsTask }) {
     const item = (data[k] as { id: string }[]).find((x) => x.id === id);
     if (item) {
       const steps = k === 'presentation' ? presSteps(item as LsPresentation) : k === 'summary' ? summarySteps(item as LsSummary) : k === 'recommendation' ? recSteps(item as LsRecommendation) : argSteps(item as LsArgument);
-      const it = item as { tips_es: string[]; useful: string[]; model: string };
+      const it = item as unknown as { tips_es: string[]; useful: string[]; model: string };
       spec = { exam: `Linguaskill Speaking · ${task.title}`, title: `Linguaskill · ${task.title}`, steps, tips: it.tips_es, useful: it.useful, model: it.model, criteria: SPEAKING_LINGUASKILL, scale: 'cefr', workTask: `linguaskill:${k}:${id}` };
     }
   }
