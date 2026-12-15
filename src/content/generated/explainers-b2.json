@@ -2927,5 +2927,325 @@
       "why_es": "Con “there” el patrón es “there seems to be + sustantivo”."
     },
     "tip_es": "Suaviza la entrada y luego pide la solución con claridad: “Could you correct it by Friday?”"
+  },
+  "B2-1-3": {
+    "icon": "⚖️",
+    "purpose_es": "Para hablar de las ventajas, desventajas y secretos de una situación de forma organizada.",
+    "idea_es": "Frases fijas como the downside of, the hard part about o the trick to terminan en preposición, así que el verbo que sigue va en -ing.",
+    "formula": [
+      {
+        "role": "noun",
+        "label_es": "la frase fija",
+        "en": "The downside"
+      },
+      {
+        "role": "particle",
+        "label_es": "preposición",
+        "en": "of"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo en -ing",
+        "en": "working"
+      },
+      {
+        "role": "place",
+        "label_es": "detalle",
+        "en": "from home"
+      },
+      {
+        "role": "be",
+        "label_es": "is",
+        "en": "is"
+      },
+      {
+        "role": "complement",
+        "label_es": "tu opinión",
+        "en": "that you never switch off"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "The downside of working from home is that you never switch off.",
+      "es": "La desventaja de trabajar desde casa es que nunca te desconectas."
+    },
+    "formula2": {
+      "title_es": "El secreto: the trick to / the key to + -ing",
+      "parts": [
+        {
+          "role": "noun",
+          "label_es": "la frase fija",
+          "en": "The trick"
+        },
+        {
+          "role": "particle",
+          "label_es": "to (preposición)",
+          "en": "to"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo en -ing",
+          "en": "sharing"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a flat"
+        },
+        {
+          "role": "be",
+          "label_es": "is",
+          "en": "is"
+        },
+        {
+          "role": "complement",
+          "label_es": "el consejo",
+          "en": "agreeing on the rules early"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The trick to sharing a flat is agreeing on the rules early.",
+        "es": "El truco para compartir apartamento es ponerse de acuerdo en las reglas desde el principio."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "El secreto para mantenerse joven es reírse mucho.",
+      "en": "The secret to staying young is laughing a lot.",
+      "note_es": "En español decimos “para + infinitivo”; en inglés “to” aquí es preposición y pide -ing."
+    },
+    "mistake": {
+      "wrong": "The trick to make friends is joining a club.",
+      "right": "The trick to making friends is joining a club.",
+      "why_es": "“To” pertenece a la frase (the trick to), igual que en look forward to: va seguido de -ing."
+    },
+    "tip_es": "Úsalas en pareja para comparar: “The upside of… is…, but the downside is…”."
+  },
+  "B2-5-2": {
+    "icon": "🗣️",
+    "purpose_es": "Para contar lo que otra persona dijo, preguntó o pidió, sin citar sus palabras exactas.",
+    "idea_es": "Con un verbo en pasado (said, told, asked) el tiempo retrocede un paso, cambian los pronombres y las palabras de tiempo, y las preguntas pierden el orden de pregunta.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "quién habló",
+        "en": "Carla"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo para reportar",
+        "en": "told"
+      },
+      {
+        "role": "object",
+        "label_es": "a quién",
+        "en": "me"
+      },
+      {
+        "role": "connector",
+        "label_es": "that (opcional)",
+        "en": "that"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "she"
+      },
+      {
+        "role": "verb",
+        "label_es": "un paso atrás",
+        "en": "was moving"
+      },
+      {
+        "role": "place",
+        "label_es": "dónde",
+        "en": "to Lisbon"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Carla told me that she was moving to Lisbon.",
+      "es": "Carla me dijo que se iba a vivir a Lisboa."
+    },
+    "formula2": {
+      "title_es": "Pregunta reportada: if / whether + orden de afirmación",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "He"
+        },
+        {
+          "role": "verb",
+          "label_es": "asked",
+          "en": "asked"
+        },
+        {
+          "role": "object",
+          "label_es": "a quién",
+          "en": "me"
+        },
+        {
+          "role": "connector",
+          "label_es": "if / whether",
+          "en": "if"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo en pasado",
+          "en": "could help"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "him"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "He asked me if I could help him.",
+        "es": "Me preguntó si lo podía ayudar."
+      }
+    },
+    "timeline": {
+      "type": "past-point",
+      "label_es": "Lo que se dijo antes, contado ahora"
+    },
+    "compare": {
+      "es": "Me dijo que no me preocupara.",
+      "en": "She told me not to worry.",
+      "note_es": "Una orden o un consejo reportado va con tell / ask + persona + (not) to + verbo, no con “that”."
+    },
+    "mistake": {
+      "wrong": "He asked me where was the station.",
+      "right": "He asked me where the station was.",
+      "why_es": "La pregunta reportada ya no es pregunta: sujeto antes del verbo y sin signo de interrogación."
+    },
+    "tip_es": "Si lo que se dijo sigue siendo cierto, puedes dejar el tiempo igual: “She said the museum opens at nine.”"
+  },
+  "B2-11-2": {
+    "icon": "🔀",
+    "purpose_es": "Para seguir una pregunta sin repetir toda la condición: si la respuesta es sí, o si es no.",
+    "idea_es": "If so = si la respuesta es sí. If not = si la respuesta es no. Reemplazan una condición completa que ya mencionaste.",
+    "formula": [
+      {
+        "role": "question",
+        "label_es": "la pregunta",
+        "en": "Have you ever found a wallet?"
+      },
+      {
+        "role": "connector",
+        "label_es": "si la respuesta es sí",
+        "en": "If so,"
+      },
+      {
+        "role": "question",
+        "label_es": "palabra interrogativa",
+        "en": "what"
+      },
+      {
+        "role": "aux",
+        "label_es": "auxiliar",
+        "en": "did"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "you"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "do"
+      },
+      {
+        "role": "end",
+        "label_es": "signo",
+        "en": "?"
+      }
+    ],
+    "example": {
+      "en": "Have you ever found a wallet? If so, what did you do?",
+      "es": "¿Alguna vez has encontrado una billetera? Si es así, ¿qué hiciste?"
+    },
+    "formula2": {
+      "title_es": "Si la respuesta es no: if not",
+      "parts": [
+        {
+          "role": "question",
+          "label_es": "la pregunta",
+          "en": "Can you come?"
+        },
+        {
+          "role": "connector",
+          "label_es": "si la respuesta es no",
+          "en": "If not,"
+        },
+        {
+          "role": "verb",
+          "label_es": "instrucción",
+          "en": "send"
+        },
+        {
+          "role": "object",
+          "label_es": "a quién",
+          "en": "someone"
+        },
+        {
+          "role": "complement",
+          "label_es": "en tu lugar",
+          "en": "in your place"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Can you come? If not, send someone in your place.",
+        "es": "¿Puedes venir? Si no, manda a alguien en tu lugar."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "¿Estás de acuerdo? Si es así, explica por qué.",
+      "en": "Do you agree? If so, explain why.",
+      "note_es": "No traduzcas “si sí” ni “si no” palabra por palabra: en inglés se dice if so / if not, nunca if yes / if no."
+    },
+    "mistake": {
+      "wrong": "Do you agree? If yes, explain why.",
+      "right": "Do you agree? If so, explain why.",
+      "why_es": "La forma correcta para la respuesta afirmativa es “if so”."
+    },
+    "tip_es": "Pon una coma después de If so / If not cuando abren la oración."
   }
 }

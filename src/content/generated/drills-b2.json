@@ -538,5 +538,59 @@
    "If I had accepted the offer, I’d be living in Canada now. / If I didn’t love my family so much, I would have accepted it.",
    "If I hadn’t lost touch with Camila, she’d still be my best friend. / If I were better at keeping in touch, I wouldn’t have lost her."
   ]
+ },
+ "B2-1-3": {
+  "name": "Weigh it up",
+  "prompt": "Completa cada frase fija con un verbo en -ing y termínala con tu propia idea.",
+  "items": [
+   "The upside of ___ (live) with your parents is…",
+   "The downside of ___ (be) the youngest child is…",
+   "The trick to ___ (get) along with your in-laws is…",
+   "The hard part about ___ (not / have) a car is…",
+   "One difficulty with ___ (work) for a family business is…"
+  ],
+  "answers": [
+   "The upside of living with your parents is… (e.g. saving money on rent).",
+   "The downside of being the youngest child is… (e.g. that nobody takes you seriously).",
+   "The trick to getting along with your in-laws is… (e.g. listening more than you talk).",
+   "The hard part about not having a car is… (e.g. carrying the shopping home).",
+   "One difficulty with working for a family business is… (e.g. that work comes up at every dinner)."
+  ]
+ },
+ "B2-5-2": {
+  "name": "Pass the message on",
+  "prompt": "Reporta cada frase con el verbo entre paréntesis. Retrocede el tiempo verbal y cambia pronombres y palabras de tiempo.",
+  "items": [
+   "“I’m starting a new job tomorrow.” (Ana said)",
+   "“Have you finished the report?” (my boss asked me)",
+   "“Where did you buy that jacket?” (Tom wanted to know)",
+   "“Don’t open the window.” (she told us)",
+   "“I’ll send you the photos tonight.” (he promised)"
+  ],
+  "answers": [
+   "Ana said (that) she was starting a new job the next day.",
+   "My boss asked me if / whether I had finished the report.",
+   "Tom wanted to know where I had bought that jacket.",
+   "She told us not to open the window.",
+   "He promised he would send me the photos that night. / He promised to send me the photos that night."
+  ]
+ },
+ "B2-11-2": {
+  "name": "Ask the follow-up",
+  "prompt": "Escribe una pregunta de seguimiento para cada una, empezando con If so o If not.",
+  "items": [
+   "Have you ever found something valuable in the street?",
+   "Would you lie to get a job you really wanted?",
+   "Do you always keep the promises you make?",
+   "Have you ever reported a dishonest colleague?",
+   "Is it ever right to break the law?"
+  ],
+  "answers": [
+   "If so, what did you do with it?",
+   "If not, why not? / If so, what would you lie about?",
+   "If not, which promise did you break?",
+   "If so, how did your colleagues react?",
+   "If so, when? / If not, why not?"
+  ]
  }
 }

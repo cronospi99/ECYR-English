@@ -4703,5 +4703,295 @@
     }
    ]
   }
+ ],
+ "B2-1-3": [
+  {
+   "title": "Big family, small house",
+   "titleEs": "Familia grande, casa pequeña",
+   "scene": "🏠 En la universidad: Camila le pregunta a Liam cómo es crecer con cinco hermanos.",
+   "cast": [
+    {
+     "name": "Camila",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Liam",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Camila",
+     "line": "Five brothers and sisters? What’s that like?",
+     "es": "¿Cinco hermanos? ¿Cómo es eso?"
+    },
+    {
+     "sp": "Liam",
+     "line": "Loud! But the upside of having a big family is that you’re never bored.",
+     "es": "¡Ruidoso! Pero lo bueno de tener una familia grande es que nunca te aburres."
+    },
+    {
+     "sp": "Camila",
+     "line": "And the downside?",
+     "es": "¿Y lo malo?"
+    },
+    {
+     "sp": "Liam",
+     "line": "The hard part about it is finding any privacy. I shared a room until I was eighteen.",
+     "es": "Lo difícil es encontrar algo de privacidad. Compartí habitación hasta los dieciocho."
+    },
+    {
+     "sp": "Camila",
+     "line": "How did you survive?",
+     "es": "¿Cómo sobreviviste?"
+    },
+    {
+     "sp": "Liam",
+     "line": "The trick to sharing a room is wearing good headphones.",
+     "es": "El truco para compartir habitación es usar buenos audífonos."
+    }
+   ]
+  },
+  {
+   "title": "Living with the in-laws",
+   "titleEs": "Viviendo con los suegros",
+   "scene": "🍽️ En una cena: Isabel le cuenta a su compañera Hannah cómo es vivir con sus suegros.",
+   "cast": [
+    {
+     "name": "Hannah",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Isabel",
+     "voice": "female",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Hannah",
+     "line": "I heard you moved in with your husband’s parents.",
+     "es": "Supe que te mudaste con los papás de tu esposo."
+    },
+    {
+     "sp": "Isabel",
+     "line": "Just for a year. The best part about living with them is the help with the baby.",
+     "es": "Solo por un año. Lo mejor de vivir con ellos es la ayuda con el bebé."
+    },
+    {
+     "sp": "Hannah",
+     "line": "Is it ever difficult?",
+     "es": "¿Alguna vez es difícil?"
+    },
+    {
+     "sp": "Isabel",
+     "line": "Sometimes. One problem with sharing a kitchen is that everyone has their own way of cooking.",
+     "es": "A veces. Un problema de compartir cocina es que cada uno tiene su manera de cocinar."
+    },
+    {
+     "sp": "Hannah",
+     "line": "So what’s the secret?",
+     "es": "¿Y cuál es el secreto?"
+    },
+    {
+     "sp": "Isabel",
+     "line": "The key to keeping the peace is not taking anything personally.",
+     "es": "La clave para mantener la paz es no tomarse nada a pecho."
+    }
+   ]
+  }
+ ],
+ "B2-5-2": [
+  {
+   "title": "The message from Grandma",
+   "titleEs": "El mensaje de la abuela",
+   "scene": "📱 En la cocina: Valentina le cuenta a su hermano Mateo lo que dijo la abuela por teléfono.",
+   "cast": [
+    {
+     "name": "Mateo",
+     "voice": "male",
+     "accent": "us"
+    },
+    {
+     "name": "Valentina",
+     "voice": "female",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Mateo",
+     "line": "Was that Grandma on the phone? What did she want?",
+     "es": "¿Era la abuela al teléfono? ¿Qué quería?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She said she was coming to stay with us next weekend.",
+     "es": "Dijo que venía a quedarse con nosotros el próximo fin de semana."
+    },
+    {
+     "sp": "Mateo",
+     "line": "Did she say how long she was staying?",
+     "es": "¿Dijo cuánto tiempo se iba a quedar?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She told me she hadn’t decided yet. She asked if you could pick her up at the bus station.",
+     "es": "Me dijo que todavía no lo había decidido. Preguntó si podías recogerla en la terminal."
+    },
+    {
+     "sp": "Mateo",
+     "line": "Sure. Anything else?",
+     "es": "Claro. ¿Algo más?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She warned us not to buy any food. She’s bringing tamales.",
+     "es": "Nos advirtió que no compráramos comida. Va a traer tamales."
+    }
+   ]
+  },
+  {
+   "title": "What the interviewer asked",
+   "titleEs": "Lo que preguntó la entrevistadora",
+   "scene": "☕ En una cafetería: Daniel le cuenta a su amiga Rachel cómo le fue en una entrevista de trabajo.",
+   "cast": [
+    {
+     "name": "Rachel",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Daniel",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Rachel",
+     "line": "So, how did the interview go?",
+     "es": "¿Y cómo te fue en la entrevista?"
+    },
+    {
+     "sp": "Daniel",
+     "line": "Pretty well. The manager asked me why I wanted to leave my current job.",
+     "es": "Bastante bien. La gerente me preguntó por qué quería dejar mi trabajo actual."
+    },
+    {
+     "sp": "Rachel",
+     "line": "What did you tell her?",
+     "es": "¿Y qué le dijiste?"
+    },
+    {
+     "sp": "Daniel",
+     "line": "I explained that I was looking for more responsibility. Then she wanted to know whether I could start in January.",
+     "es": "Le expliqué que buscaba más responsabilidad. Luego quiso saber si podía empezar en enero."
+    },
+    {
+     "sp": "Rachel",
+     "line": "That sounds promising!",
+     "es": "¡Suena prometedor!"
+    },
+    {
+     "sp": "Daniel",
+     "line": "I think so. She promised she would call me by Friday.",
+     "es": "Creo que sí. Me prometió que me llamaría antes del viernes."
+    }
+   ]
+  }
+ ],
+ "B2-11-2": [
+  {
+   "title": "The honesty survey",
+   "titleEs": "La encuesta de honestidad",
+   "scene": "📋 En clase: Sebastián y Olivia responden juntos una encuesta sobre valores.",
+   "cast": [
+    {
+     "name": "Olivia",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Sebastián",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Olivia",
+     "line": "Question one: Has a cashier ever given you too much change? If so, did you return it?",
+     "es": "Pregunta uno: ¿Alguna vez un cajero te dio vueltas de más? Si es así, ¿las devolviste?"
+    },
+    {
+     "sp": "Sebastián",
+     "line": "Yes, last month. And I gave it back right away.",
+     "es": "Sí, el mes pasado. Y las devolví de inmediato."
+    },
+    {
+     "sp": "Olivia",
+     "line": "Nice. Question two: Would you tell a friend that their business idea is bad? If not, why not?",
+     "es": "Bien. Pregunta dos: ¿Le dirías a un amigo que su idea de negocio es mala? Si no, ¿por qué no?"
+    },
+    {
+     "sp": "Sebastián",
+     "line": "Probably not. I wouldn’t want to hurt their feelings.",
+     "es": "Probablemente no. No querría herir sus sentimientos."
+    },
+    {
+     "sp": "Olivia",
+     "line": "But if you did, you might save them a lot of money!",
+     "es": "¡Pero si lo hicieras, podrías ahorrarle mucho dinero!"
+    }
+   ]
+  },
+  {
+   "title": "Instructions for the new volunteer",
+   "titleEs": "Instrucciones para la voluntaria nueva",
+   "scene": "🤝 En una fundación: Andrea le explica a Grace qué hacer en su primer turno.",
+   "cast": [
+    {
+     "name": "Andrea",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Grace",
+     "voice": "female",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Andrea",
+     "line": "First, check whether the donations box is full. If so, take it to the back room.",
+     "es": "Primero, mira si la caja de donaciones está llena. Si es así, llévala al cuarto del fondo."
+    },
+    {
+     "sp": "Grace",
+     "line": "And if not?",
+     "es": "¿Y si no?"
+    },
+    {
+     "sp": "Andrea",
+     "line": "If not, just leave it by the door.",
+     "es": "Si no, déjala junto a la puerta."
+    },
+    {
+     "sp": "Grace",
+     "line": "What if someone asks for food after six?",
+     "es": "¿Y si alguien pide comida después de las seis?"
+    },
+    {
+     "sp": "Andrea",
+     "line": "Call the coordinator and, if possible, give them a snack while they wait.",
+     "es": "Llama a la coordinadora y, si es posible, dale un refrigerio mientras espera."
+    }
+   ]
+  }
  ]
 }

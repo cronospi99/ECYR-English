@@ -5275,6 +5275,3914 @@
         "quiz"
       ],
       "size": 18
+    },
+    {
+      "id": "b2-vb-68",
+      "order": 68,
+      "cefr": "B2",
+      "title": {
+        "en": "Describing personalities",
+        "es": "Describir personalidades"
+      },
+      "theme": "describing-personalities",
+      "unit": {
+        "level": "B2",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-68:friendly and outgoing",
+          "w": "friendly and outgoing",
+          "es": "amigable y extrovertido",
+          "pos": "phr",
+          "emoji": "😄",
+          "ex": "My cousin is friendly and outgoing, so she makes friends everywhere.",
+          "exEs": "Mi prima es amigable y extrovertida, así que hace amigos en todas partes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:strong and independent",
+          "w": "strong and independent",
+          "es": "fuerte e independiente",
+          "pos": "phr",
+          "emoji": "💪",
+          "ex": "My grandmother raised four kids alone; she's strong and independent.",
+          "exEs": "Mi abuela crio sola a cuatro hijos; es fuerte e independiente.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:laid-back and relaxed",
+          "w": "laid-back and relaxed",
+          "es": "tranquilo y relajado",
+          "pos": "phr",
+          "emoji": "🏖️",
+          "ex": "Dad is laid-back and relaxed, even when we're late.",
+          "exEs": "Papá es tranquilo y relajado, incluso cuando vamos tarde.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:kind and generous",
+          "w": "kind and generous",
+          "es": "amable y generoso",
+          "pos": "phr",
+          "emoji": "🎁",
+          "ex": "Our neighbor is kind and generous; she always shares her mangoes.",
+          "exEs": "Nuestra vecina es amable y generosa; siempre comparte sus mangos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:honest and sincere",
+          "w": "honest and sincere",
+          "es": "honesto y sincero",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "I trust Andrés because he's honest and sincere.",
+          "exEs": "Confío en Andrés porque es honesto y sincero.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:shy and reserved",
+          "w": "shy and reserved",
+          "es": "tímido y reservado",
+          "pos": "phr",
+          "emoji": "🙈",
+          "ex": "He seems shy and reserved at first, but he's very funny.",
+          "exEs": "Al principio parece tímido y reservado, pero es muy chistoso.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:wild and crazy",
+          "w": "wild and crazy",
+          "es": "alocado y loco",
+          "pos": "phr",
+          "emoji": "🤪",
+          "ex": "My uncle was wild and crazy when he was young.",
+          "exEs": "Mi tío era alocado y loco cuando era joven.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:calm and cool",
+          "w": "calm and cool",
+          "es": "sereno y tranquilo",
+          "pos": "phr",
+          "emoji": "😎",
+          "ex": "She stayed calm and cool during the job interview.",
+          "exEs": "Se mantuvo serena y tranquila durante la entrevista de trabajo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:neat and tidy",
+          "w": "neat and tidy",
+          "es": "limpio y ordenado",
+          "pos": "phr",
+          "emoji": "🧹",
+          "ex": "My sister keeps her room neat and tidy.",
+          "exEs": "Mi hermana mantiene su cuarto limpio y ordenado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:exploder",
+          "w": "exploder",
+          "es": "persona que estalla de rabia",
+          "pos": "n",
+          "emoji": "💥",
+          "ex": "Don't give bad news to an exploder before lunch.",
+          "exEs": "No le des malas noticias a alguien que estalla de rabia antes del almuerzo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:know-it-all",
+          "w": "know-it-all",
+          "es": "sabelotodo",
+          "pos": "n",
+          "emoji": "🤓",
+          "ex": "My brother-in-law is a know-it-all; he corrects everyone.",
+          "exEs": "Mi cuñado es un sabelotodo; corrige a todo el mundo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:Mr. Negative",
+          "w": "Mr. Negative",
+          "es": "el señor Negativo (alguien siempre pesimista)",
+          "pos": "n",
+          "emoji": "🌧️",
+          "ex": "Every team has a Mr. Negative who says nothing will work.",
+          "exEs": "Todo equipo tiene un señor Negativo que dice que nada va a funcionar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:people pleaser",
+          "w": "people pleaser",
+          "es": "persona complaciente",
+          "pos": "n",
+          "emoji": "🙇",
+          "ex": "As a people pleaser, she never says no to extra work.",
+          "exEs": "Como es complaciente, nunca dice que no al trabajo extra.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:drama queen",
+          "w": "drama queen",
+          "es": "persona exagerada, dramática",
+          "pos": "n",
+          "emoji": "🎭",
+          "ex": "Don't be such a drama queen; it's only a small scratch.",
+          "exEs": "No seas tan exagerado; es solo un rasguño.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:troublemaker",
+          "w": "troublemaker",
+          "es": "alborotador, buscapleitos",
+          "pos": "n",
+          "emoji": "😈",
+          "ex": "The teacher moved the troublemaker to the front of the class.",
+          "exEs": "La profesora pasó al alborotador al frente del salón.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-68:pushover",
+          "w": "pushover",
+          "es": "persona fácil de convencer, débil de carácter",
+          "pos": "n",
+          "emoji": "🧸",
+          "ex": "Grandpa is a pushover; he gives the kids whatever they want.",
+          "exEs": "El abuelo es muy blando; les da a los niños todo lo que quieren.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 16,
+      "tip_es": "Dos cosas: parejas fijas de adjetivos con and (friendly and outgoing, en ese orden) y nombres para personas difíciles. Habla del comportamiento: He can be a bit of a know-it-all."
+    },
+    {
+      "id": "b2-vb-69",
+      "order": 69,
+      "cefr": "B2",
+      "title": {
+        "en": "Family types and relatives",
+        "es": "Tipos de familia y parientes"
+      },
+      "theme": "family-types",
+      "unit": {
+        "level": "B2",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-69:nuclear family",
+          "w": "nuclear family",
+          "es": "familia nuclear (padres e hijos)",
+          "pos": "n",
+          "emoji": "👨‍👩‍👧",
+          "ex": "I grew up in a small nuclear family: my parents, my brother and me.",
+          "exEs": "Crecí en una familia nuclear pequeña: mis papás, mi hermano y yo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:extended family",
+          "w": "extended family",
+          "es": "familia extensa",
+          "pos": "n",
+          "emoji": "👪",
+          "ex": "At Christmas, my whole extended family gets together at my aunt's house.",
+          "exEs": "En Navidad, toda mi familia extensa se reúne en la casa de mi tía.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:two-income family",
+          "w": "two-income family",
+          "es": "familia en la que trabajan los dos padres",
+          "pos": "n",
+          "emoji": "💼",
+          "ex": "In a two-income family, both parents need to share the housework.",
+          "exEs": "En una familia en la que trabajan ambos padres, los dos deben compartir las tareas de la casa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:great-grandmother",
+          "w": "great-grandmother",
+          "es": "bisabuela",
+          "pos": "n",
+          "emoji": "👵",
+          "ex": "My great-grandmother lived to be ninety-eight.",
+          "exEs": "Mi bisabuela vivió hasta los noventa y ocho años.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:great-aunt",
+          "w": "great-aunt",
+          "es": "tía abuela",
+          "pos": "n",
+          "emoji": "👒",
+          "ex": "My great-aunt still tells stories about my grandfather as a boy.",
+          "exEs": "Mi tía abuela todavía cuenta historias de mi abuelo cuando era niño.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:grandniece",
+          "w": "grandniece",
+          "es": "sobrina nieta",
+          "pos": "n",
+          "emoji": "🎀",
+          "ex": "Aunt Rosa just became a great-aunt; her grandniece was born on Monday.",
+          "exEs": "La tía Rosa acaba de ser tía abuela; su sobrina nieta nació el lunes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:mother-in-law",
+          "w": "mother-in-law",
+          "es": "suegra",
+          "pos": "n",
+          "emoji": "🍲",
+          "ex": "My mother-in-law makes the best ajiaco in Bogotá.",
+          "exEs": "Mi suegra hace el mejor ajiaco de Bogotá.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:son-in-law",
+          "w": "son-in-law",
+          "es": "yerno",
+          "pos": "n",
+          "emoji": "🤵",
+          "ex": "They really like their new son-in-law.",
+          "exEs": "Les cae muy bien su nuevo yerno.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:brother-in-law",
+          "w": "brother-in-law",
+          "es": "cuñado",
+          "pos": "n",
+          "emoji": "🧔",
+          "ex": "My brother-in-law helped us move to the new apartment.",
+          "exEs": "Mi cuñado nos ayudó a mudarnos al apartamento nuevo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:sister-in-law",
+          "w": "sister-in-law",
+          "es": "cuñada",
+          "pos": "n",
+          "emoji": "👩",
+          "ex": "I get along really well with my sister-in-law.",
+          "exEs": "Me llevo muy bien con mi cuñada.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:father-in-law",
+          "w": "father-in-law",
+          "es": "suegro",
+          "pos": "n",
+          "emoji": "👴",
+          "ex": "My father-in-law taught me how to make sancocho.",
+          "exEs": "Mi suegro me enseñó a hacer sancocho.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:daughter-in-law",
+          "w": "daughter-in-law",
+          "es": "nuera",
+          "pos": "n",
+          "emoji": "👰",
+          "ex": "Their daughter-in-law is a doctor in Cali.",
+          "exEs": "Su nuera es médica en Cali.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-69:great-uncle",
+          "w": "great-uncle",
+          "es": "tío abuelo",
+          "pos": "n",
+          "emoji": "🎩",
+          "ex": "My great-uncle fought in the war when he was very young.",
+          "exEs": "Mi tío abuelo peleó en la guerra cuando era muy joven.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Great- sube una generación (great-grandmother = bisabuela) y -in-law indica parentesco político (mother-in-law = suegra). El plural va en el sustantivo principal: sisters-in-law."
+    },
+    {
+      "id": "b2-vb-70",
+      "order": 70,
+      "cefr": "B2",
+      "title": {
+        "en": "Comparing yourself with others",
+        "es": "Compararte con los demás"
+      },
+      "theme": "comparing-yourself",
+      "unit": {
+        "level": "B2",
+        "n": 1
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-70:So am I",
+          "w": "So am I",
+          "es": "Yo también (con be).",
+          "pos": "phr",
+          "emoji": "🙋",
+          "ex": "“I'm really competitive.” “So am I.”",
+          "exEs": "“Soy muy competitivo.” “Yo también.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:So do I",
+          "w": "So do I",
+          "es": "Yo también (con otros verbos).",
+          "pos": "phr",
+          "emoji": "🙋‍♂️",
+          "ex": "“I love family reunions.” “So do I.”",
+          "exEs": "“Me encantan las reuniones familiares.” “A mí también.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:Neither do I",
+          "w": "Neither do I",
+          "es": "Yo tampoco.",
+          "pos": "phr",
+          "emoji": "🙅",
+          "ex": "“I don't like arguing.” “Neither do I.”",
+          "exEs": "“No me gusta discutir.” “A mí tampoco.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I'm the same way",
+          "w": "I'm the same way",
+          "es": "Yo soy igual.",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "“I get nervous before exams.” “I'm the same way.”",
+          "exEs": "“Me pongo nervioso antes de los exámenes.” “Yo soy igual.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I'm not like that",
+          "w": "I'm not like that",
+          "es": "Yo no soy así.",
+          "pos": "phr",
+          "emoji": "🙂",
+          "ex": "“I always leave things until the last minute.” “Really? I'm not like that.”",
+          "exEs": "“Siempre dejo todo para el último minuto.” “¿En serio? Yo no soy así.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I'd say I'm more",
+          "w": "I'd say I'm more",
+          "es": "Yo diría que soy más…",
+          "pos": "phr",
+          "emoji": "🤔",
+          "ex": "I'd say I'm more reserved than my brother.",
+          "exEs": "Yo diría que soy más reservado que mi hermano.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:That's not true for me",
+          "w": "That's not true for me",
+          "es": "Eso no aplica para mí.",
+          "pos": "phr",
+          "emoji": "✋",
+          "ex": "“Middle children feel ignored.” “That's not true for me.”",
+          "exEs": "“Los hijos del medio se sienten ignorados.” “Eso no aplica para mí.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I think I've become more",
+          "w": "I think I've become more",
+          "es": "Creo que me he vuelto más…",
+          "pos": "phr",
+          "emoji": "🌱",
+          "ex": "I think I've become more patient since I started teaching.",
+          "exEs": "Creo que me he vuelto más paciente desde que empecé a enseñar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I'd like to be more",
+          "w": "I'd like to be more",
+          "es": "Me gustaría ser más…",
+          "pos": "phr",
+          "emoji": "⭐",
+          "ex": "I'd like to be more organized with my money.",
+          "exEs": "Me gustaría ser más organizado con mi dinero.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:Neither am I",
+          "w": "Neither am I",
+          "es": "Yo tampoco (con be).",
+          "pos": "phr",
+          "emoji": "🙅‍♀️",
+          "ex": "“I'm not very patient.” “Neither am I.”",
+          "exEs": "“No soy muy paciente.” “Yo tampoco.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:That sounds like me",
+          "w": "That sounds like me",
+          "es": "Eso suena a mí. / Así soy yo.",
+          "pos": "phr",
+          "emoji": "🙋‍♀️",
+          "ex": "“Night owls hate early meetings.” “That sounds like me.”",
+          "exEs": "“Los nocturnos odian las reuniones temprano.” “Así soy yo.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-70:I'm the opposite",
+          "w": "I'm the opposite",
+          "es": "Yo soy todo lo contrario.",
+          "pos": "phr",
+          "emoji": "🔁",
+          "ex": "My sister loves parties, but I'm the opposite.",
+          "exEs": "A mi hermana le encantan las fiestas, pero yo soy todo lo contrario.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "So am I / So do I responden a una afirmación positiva; Neither am I / Neither do I, a una negativa. El auxiliar copia el de la otra persona."
+    },
+    {
+      "id": "b2-vb-71",
+      "order": 71,
+      "cefr": "B2",
+      "title": {
+        "en": "Problems and certainty",
+        "es": "Problemas y certeza"
+      },
+      "theme": "problems-certainty",
+      "unit": {
+        "level": "B2",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-71:aggravate a problem",
+          "w": "aggravate a problem",
+          "es": "agravar un problema",
+          "pos": "phr",
+          "emoji": "📈",
+          "ex": "Shouting at him will only aggravate a problem like this.",
+          "exEs": "Gritarle solo va a agravar un problema como este.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:avoid a problem",
+          "w": "avoid a problem",
+          "es": "evitar un problema",
+          "pos": "phr",
+          "emoji": "🚧",
+          "ex": "A quick call can avoid a problem later.",
+          "exEs": "Una llamada rápida puede evitar un problema más adelante.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:cause a problem",
+          "w": "cause a problem",
+          "es": "causar un problema",
+          "pos": "phr",
+          "emoji": "⚠️",
+          "ex": "The new software caused a problem for the whole office.",
+          "exEs": "El software nuevo le causó un problema a toda la oficina.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:deal with a problem",
+          "w": "deal with a problem",
+          "es": "encargarse de un problema",
+          "pos": "phr",
+          "emoji": "🛠️",
+          "ex": "I'll deal with a problem like this as soon as I get to work.",
+          "exEs": "Me encargo de un problema así apenas llegue al trabajo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:identify a problem",
+          "w": "identify a problem",
+          "es": "identificar un problema",
+          "pos": "phr",
+          "emoji": "🔍",
+          "ex": "The mechanic identified a problem with the brakes.",
+          "exEs": "El mecánico identificó un problema con los frenos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:ignore a problem",
+          "w": "ignore a problem",
+          "es": "ignorar un problema",
+          "pos": "phr",
+          "emoji": "🙉",
+          "ex": "If you ignore a problem, it usually gets bigger.",
+          "exEs": "Si ignoras un problema, normalmente se hace más grande.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:run into a problem",
+          "w": "run into a problem",
+          "es": "toparse con un problema",
+          "pos": "phr",
+          "emoji": "🧱",
+          "ex": "We often run into a problem with the visa forms.",
+          "exEs": "A menudo nos topamos con un problema con los formularios de visa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:solve a problem",
+          "w": "solve a problem",
+          "es": "resolver un problema",
+          "pos": "phr",
+          "emoji": "✅",
+          "ex": "Talking calmly solved a problem that had lasted for months.",
+          "exEs": "Hablar con calma resolvió un problema que llevaba meses.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:know for a fact",
+          "w": "know for a fact",
+          "es": "saber a ciencia cierta",
+          "pos": "phr",
+          "emoji": "📌",
+          "ex": "I know for a fact that she took the last piece of cake.",
+          "exEs": "Sé a ciencia cierta que ella se comió el último pedazo de torta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:be positive (that)",
+          "w": "be positive (that)",
+          "es": "estar completamente seguro",
+          "pos": "phr",
+          "emoji": "💯",
+          "ex": "You have to be positive that it's true before you call the police.",
+          "exEs": "Tienes que estar completamente seguro de que es cierto antes de llamar a la policía.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:be certain (that)",
+          "w": "be certain (that)",
+          "es": "tener la certeza",
+          "pos": "phr",
+          "emoji": "🎯",
+          "ex": "Can you be certain that he took the money?",
+          "exEs": "¿Puedes tener la certeza de que él tomó el dinero?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:figure",
+          "w": "figure",
+          "es": "calcular, imaginar (informal)",
+          "pos": "v",
+          "emoji": "🧮",
+          "ex": "I figured you'd be hungry, so I made sandwiches.",
+          "exEs": "Me imaginé que tendrías hambre, así que hice sánduches.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-71:have a hunch",
+          "w": "have a hunch",
+          "es": "tener una corazonada",
+          "pos": "phr",
+          "emoji": "🔮",
+          "ex": "I have a hunch that Laura planned the surprise.",
+          "exEs": "Tengo la corazonada de que Laura organizó la sorpresa.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Verbos que combinan con problem (aggravate, run into, deal with) y formas de decir qué tan seguro estás, de más a menos: know for a fact, be positive, be certain, figure, have a hunch."
+    },
+    {
+      "id": "b2-vb-72",
+      "order": 72,
+      "cefr": "B2",
+      "title": {
+        "en": "Speculating, agreeing and disagreeing",
+        "es": "Especular, estar de acuerdo y en desacuerdo"
+      },
+      "theme": "speculating-agreeing",
+      "unit": {
+        "level": "B2",
+        "n": 2
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-72:I'm not so sure",
+          "w": "I'm not so sure",
+          "es": "No estoy tan seguro.",
+          "pos": "phr",
+          "emoji": "🤷",
+          "ex": "“The butler did it.” “Hmm, I'm not so sure.”",
+          "exEs": "“Fue el mayordomo.” “Mmm, no estoy tan seguro.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:Well, maybe, but",
+          "w": "Well, maybe, but",
+          "es": "Bueno, puede ser, pero…",
+          "pos": "phr",
+          "emoji": "🤔",
+          "ex": "Well, maybe, but the window was locked from the inside.",
+          "exEs": "Bueno, puede ser, pero la ventana estaba cerrada por dentro.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I know what you mean, but",
+          "w": "I know what you mean, but",
+          "es": "Entiendo lo que dices, pero…",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "I know what you mean, but he had no reason to lie.",
+          "exEs": "Entiendo lo que dices, pero él no tenía razón para mentir.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:My guess is that",
+          "w": "My guess is that",
+          "es": "Mi suposición es que…",
+          "pos": "phr",
+          "emoji": "💡",
+          "ex": "My guess is that the dog ate the homework.",
+          "exEs": "Supongo que el perro se comió la tarea.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I have a feeling that",
+          "w": "I have a feeling that",
+          "es": "Tengo la sensación de que…",
+          "pos": "phr",
+          "emoji": "🌀",
+          "ex": "I have a feeling that something went wrong at the party.",
+          "exEs": "Tengo la sensación de que algo salió mal en la fiesta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:There's no way",
+          "w": "There's no way",
+          "es": "Es imposible que…",
+          "pos": "phr",
+          "emoji": "🚫",
+          "ex": "There's no way she walked home in the rain.",
+          "exEs": "Es imposible que se haya ido a pie a la casa bajo la lluvia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:It could be that",
+          "w": "It could be that",
+          "es": "Podría ser que…",
+          "pos": "phr",
+          "emoji": "❓",
+          "ex": "It could be that the email went to spam.",
+          "exEs": "Podría ser que el correo se haya ido a spam.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I think you're right",
+          "w": "I think you're right",
+          "es": "Creo que tienes razón.",
+          "pos": "phr",
+          "emoji": "👍",
+          "ex": "I think you're right; the parks here are amazing.",
+          "exEs": "Creo que tienes razón; los parques aquí son increíbles.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I'm with you",
+          "w": "I'm with you",
+          "es": "Estoy contigo. / Pienso igual.",
+          "pos": "phr",
+          "emoji": "🙌",
+          "ex": "I'm with you. The traffic is the worst part.",
+          "exEs": "Pienso igual. El tráfico es lo peor.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:That's true",
+          "w": "That's true",
+          "es": "Eso es cierto.",
+          "pos": "phr",
+          "emoji": "✔️",
+          "ex": "That's true. Rent is much cheaper outside the city.",
+          "exEs": "Eso es cierto. El arriendo es mucho más barato fuera de la ciudad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I think so, too",
+          "w": "I think so, too",
+          "es": "Yo también lo creo.",
+          "pos": "phr",
+          "emoji": "😊",
+          "ex": "“It's a great place for families.” “I think so, too.”",
+          "exEs": "“Es un gran lugar para familias.” “Yo también lo creo.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:I'm not sure I agree",
+          "w": "I'm not sure I agree",
+          "es": "No sé si estoy de acuerdo.",
+          "pos": "phr",
+          "emoji": "😕",
+          "ex": "I'm not sure I agree. The nightlife isn't that exciting.",
+          "exEs": "No sé si estoy de acuerdo. La vida nocturna no es tan emocionante.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:Maybe, but don't you think",
+          "w": "Maybe, but don't you think",
+          "es": "Puede ser, pero ¿no crees que…?",
+          "pos": "phr",
+          "emoji": "🤨",
+          "ex": "Maybe, but don't you think it's too expensive?",
+          "exEs": "Puede ser, pero ¿no crees que es demasiado caro?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-72:You have a point",
+          "w": "You have a point",
+          "es": "Tienes un punto.",
+          "pos": "phr",
+          "emoji": "☝️",
+          "ex": "You have a point; the weather really is better there.",
+          "exEs": "Tienes un punto; el clima allá sí es mejor.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 14,
+      "tip_es": "Para estar en desacuerdo sin sonar brusco, primero reconoce la idea del otro (I know what you mean, Well, maybe) y luego da tu opinión con but."
+    },
+    {
+      "id": "b2-vb-73",
+      "order": 73,
+      "cefr": "B2",
+      "title": {
+        "en": "City life and quality of life",
+        "es": "Vida urbana y calidad de vida"
+      },
+      "theme": "city-quality-of-life",
+      "unit": {
+        "level": "B2",
+        "n": 3
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-73:crime rate",
+          "w": "crime rate",
+          "es": "índice de criminalidad",
+          "pos": "n",
+          "emoji": "🚨",
+          "ex": "The crime rate in the city center has dropped.",
+          "exEs": "El índice de criminalidad en el centro ha bajado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:job market",
+          "w": "job market",
+          "es": "mercado laboral",
+          "pos": "n",
+          "emoji": "📊",
+          "ex": "The job market for engineers is very strong right now.",
+          "exEs": "El mercado laboral para ingenieros está muy fuerte en este momento.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:nightlife",
+          "w": "nightlife",
+          "es": "vida nocturna",
+          "pos": "n",
+          "emoji": "🌃",
+          "ex": "Cali is famous for its salsa clubs and nightlife.",
+          "exEs": "Cali es famosa por sus discotecas de salsa y su vida nocturna.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:transportation system",
+          "w": "transportation system",
+          "es": "sistema de transporte",
+          "pos": "n",
+          "emoji": "🚇",
+          "ex": "A good transportation system makes a city much easier to live in.",
+          "exEs": "Un buen sistema de transporte hace mucho más fácil vivir en una ciudad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:cuisine",
+          "w": "cuisine",
+          "es": "gastronomía, cocina",
+          "pos": "n",
+          "emoji": "🍛",
+          "ex": "Peruvian cuisine is famous all over the world.",
+          "exEs": "La gastronomía peruana es famosa en todo el mundo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:neighborhood",
+          "w": "neighborhood",
+          "es": "barrio",
+          "pos": "n",
+          "emoji": "🏘️",
+          "ex": "We live in a quiet neighborhood near the university.",
+          "exEs": "Vivimos en un barrio tranquilo cerca de la universidad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:affordable housing",
+          "w": "affordable housing",
+          "es": "vivienda asequible",
+          "pos": "n",
+          "emoji": "🏠",
+          "ex": "Young people need more affordable housing in the city.",
+          "exEs": "Los jóvenes necesitan más vivienda asequible en la ciudad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:first-class health care",
+          "w": "first-class health care",
+          "es": "atención médica de primera",
+          "pos": "n",
+          "emoji": "🏥",
+          "ex": "The city offers first-class health care at its public hospitals.",
+          "exEs": "La ciudad ofrece atención médica de primera en sus hospitales públicos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:historic neighborhood",
+          "w": "historic neighborhood",
+          "es": "barrio histórico",
+          "pos": "n",
+          "emoji": "🏛️",
+          "ex": "La Candelaria is Bogotá's best-known historic neighborhood.",
+          "exEs": "La Candelaria es el barrio histórico más conocido de Bogotá.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:wireless hot spot",
+          "w": "wireless hot spot",
+          "es": "punto de wifi",
+          "pos": "n",
+          "emoji": "📶",
+          "ex": "There's a free wireless hot spot in the main square.",
+          "exEs": "Hay un punto de wifi gratis en la plaza principal.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:convenient public transportation",
+          "w": "convenient public transportation",
+          "es": "transporte público práctico",
+          "pos": "n",
+          "emoji": "🚌",
+          "ex": "Convenient public transportation means I don't need a car.",
+          "exEs": "Con un transporte público práctico no necesito carro.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:varied retail shops",
+          "w": "varied retail shops",
+          "es": "comercio variado",
+          "pos": "n",
+          "emoji": "🛍️",
+          "ex": "The town center has varied retail shops and cafés.",
+          "exEs": "El centro del pueblo tiene comercio variado y cafés.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-73:pleasant weather",
+          "w": "pleasant weather",
+          "es": "clima agradable",
+          "pos": "n",
+          "emoji": "⛅",
+          "ex": "People move to Medellín for its pleasant weather.",
+          "exEs": "La gente se muda a Medellín por su clima agradable.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Úsalas para comparar ciudades: The crime rate is lower here, but the job market is bigger in Bogotá."
+    },
+    {
+      "id": "b2-vb-74",
+      "order": 74,
+      "cefr": "B2",
+      "title": {
+        "en": "Types of towns",
+        "es": "Tipos de pueblos y ciudades"
+      },
+      "theme": "types-of-towns",
+      "unit": {
+        "level": "B2",
+        "n": 3
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-74:border town",
+          "w": "border town",
+          "es": "pueblo fronterizo",
+          "pos": "n",
+          "emoji": "🛂",
+          "ex": "Cúcuta is a busy border town.",
+          "exEs": "Cúcuta es una ciudad fronteriza muy activa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:college town",
+          "w": "college town",
+          "es": "ciudad universitaria",
+          "pos": "n",
+          "emoji": "🎓",
+          "ex": "In a college town, the streets are empty during vacations.",
+          "exEs": "En una ciudad universitaria, las calles quedan vacías en vacaciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:mountain town",
+          "w": "mountain town",
+          "es": "pueblo de montaña",
+          "pos": "n",
+          "emoji": "⛰️",
+          "ex": "We spent the weekend in a cold mountain town.",
+          "exEs": "Pasamos el fin de semana en un pueblo frío de montaña.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:resort town",
+          "w": "resort town",
+          "es": "pueblo turístico de descanso",
+          "pos": "n",
+          "emoji": "🏝️",
+          "ex": "Prices double in every resort town during the holidays.",
+          "exEs": "Los precios se duplican en todos los pueblos de descanso durante las vacaciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:coastal town",
+          "w": "coastal town",
+          "es": "pueblo costero",
+          "pos": "n",
+          "emoji": "🌊",
+          "ex": "She grew up in a small coastal town near Santa Marta.",
+          "exEs": "Creció en un pequeño pueblo costero cerca de Santa Marta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:industrial town",
+          "w": "industrial town",
+          "es": "ciudad industrial",
+          "pos": "n",
+          "emoji": "🏭",
+          "ex": "The industrial town has many factories and few parks.",
+          "exEs": "La ciudad industrial tiene muchas fábricas y pocos parques.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:port town",
+          "w": "port town",
+          "es": "ciudad portuaria",
+          "pos": "n",
+          "emoji": "⚓",
+          "ex": "Buenaventura is the country's biggest port town on the Pacific.",
+          "exEs": "Buenaventura es la ciudad portuaria más grande del país en el Pacífico.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:rural town",
+          "w": "rural town",
+          "es": "pueblo rural",
+          "pos": "n",
+          "emoji": "🐄",
+          "ex": "Life in a rural town is slower and quieter.",
+          "exEs": "La vida en un pueblo rural es más lenta y tranquila.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:tourist town",
+          "w": "tourist town",
+          "es": "pueblo turístico",
+          "pos": "n",
+          "emoji": "📸",
+          "ex": "Villa de Leyva has become a popular tourist town.",
+          "exEs": "Villa de Leyva se ha vuelto un pueblo turístico muy popular.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:ghost town",
+          "w": "ghost town",
+          "es": "pueblo fantasma",
+          "pos": "n",
+          "emoji": "👻",
+          "ex": "After the mine closed, it became a ghost town.",
+          "exEs": "Después de que cerró la mina, se convirtió en un pueblo fantasma.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:market town",
+          "w": "market town",
+          "es": "pueblo de mercado",
+          "pos": "n",
+          "emoji": "🧺",
+          "ex": "On Sundays, farmers sell their vegetables in the market town.",
+          "exEs": "Los domingos, los campesinos venden sus verduras en el pueblo de mercado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-74:satellite town",
+          "w": "satellite town",
+          "es": "ciudad dormitorio",
+          "pos": "n",
+          "emoji": "🛰️",
+          "ex": "Many people live in a satellite town and commute to the capital.",
+          "exEs": "Mucha gente vive en una ciudad dormitorio y viaja a diario a la capital.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Muchos tipos de pueblo se forman con dos sustantivos: border town, port town. El primero funciona como adjetivo y no lleva plural: two border towns."
+    },
+    {
+      "id": "b2-vb-75",
+      "order": 75,
+      "cefr": "B2",
+      "title": {
+        "en": "Sleep, rest and body clocks",
+        "es": "Sueño, descanso y reloj biológico"
+      },
+      "theme": "sleep-body-clock",
+      "unit": {
+        "level": "B2",
+        "n": 4
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-75:morning person",
+          "w": "morning person",
+          "es": "persona madrugadora, mañanera",
+          "pos": "n",
+          "emoji": "🌅",
+          "ex": "I'm a morning person; I do my best work before nine.",
+          "exEs": "Soy mañanero; hago mi mejor trabajo antes de las nueve.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:late riser",
+          "w": "late riser",
+          "es": "persona que se levanta tarde",
+          "pos": "n",
+          "emoji": "🛌",
+          "ex": "My brother is a late riser; he never gets up before ten on weekends.",
+          "exEs": "Mi hermano se levanta tarde; nunca se para antes de las diez los fines de semana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:power napper",
+          "w": "power napper",
+          "es": "persona que hace siestas cortas",
+          "pos": "n",
+          "emoji": "⚡",
+          "ex": "As a power napper, she sleeps twenty minutes after lunch and feels great.",
+          "exEs": "Como hace siestas cortas, duerme veinte minutos después del almuerzo y se siente genial.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:fast asleep",
+          "w": "fast asleep",
+          "es": "estar profundamente dormido",
+          "pos": "phr",
+          "emoji": "😴",
+          "ex": "By the time we got home, the baby was fast asleep.",
+          "exEs": "Cuando llegamos a casa, el bebé estaba profundamente dormido.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:wide awake",
+          "w": "wide awake",
+          "es": "estar completamente despierto",
+          "pos": "phr",
+          "emoji": "👀",
+          "ex": "It's 2 a.m. and I'm still wide awake.",
+          "exEs": "Son las 2 de la mañana y todavía estoy completamente despierto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:drift off",
+          "w": "drift off",
+          "es": "quedarse dormido poco a poco",
+          "pos": "phr",
+          "emoji": "🌙",
+          "ex": "I drifted off while listening to the rain.",
+          "exEs": "Me fui quedando dormido mientras escuchaba la lluvia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:feel drowsy",
+          "w": "feel drowsy",
+          "es": "sentirse adormilado",
+          "pos": "phr",
+          "emoji": "🥱",
+          "ex": "This medicine may make you feel drowsy.",
+          "exEs": "Esta medicina puede hacerte sentir adormilado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:have a sleepless night",
+          "w": "have a sleepless night",
+          "es": "pasar la noche en vela",
+          "pos": "phr",
+          "emoji": "🌃",
+          "ex": "I always have a sleepless night before a big exam.",
+          "exEs": "Siempre paso la noche en vela antes de un examen importante.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:sleep like a log",
+          "w": "sleep like a log",
+          "es": "dormir como un tronco",
+          "pos": "phr",
+          "emoji": "🪵",
+          "ex": "After a long hike, I sleep like a log.",
+          "exEs": "Después de una caminata larga, duermo como un tronco.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:take a power nap",
+          "w": "take a power nap",
+          "es": "hacer una siesta corta",
+          "pos": "phr",
+          "emoji": "⏱️",
+          "ex": "I take a power nap before my evening class.",
+          "exEs": "Hago una siesta corta antes de mi clase de la noche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:toss and turn",
+          "w": "toss and turn",
+          "es": "dar vueltas en la cama",
+          "pos": "phr",
+          "emoji": "🔄",
+          "ex": "When it's hot, I toss and turn all night.",
+          "exEs": "Cuando hace calor, doy vueltas en la cama toda la noche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:perk up",
+          "w": "perk up",
+          "es": "animarse, reanimarse",
+          "pos": "v",
+          "emoji": "☕",
+          "ex": "I always perk up after my first coffee.",
+          "exEs": "Siempre me animo después de mi primer café.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:race off",
+          "w": "race off",
+          "es": "irse a toda prisa",
+          "pos": "v",
+          "emoji": "🏃",
+          "ex": "She raced off to catch the last train.",
+          "exEs": "Salió a toda prisa para alcanzar el último tren.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:light sleeper",
+          "w": "light sleeper",
+          "es": "persona de sueño ligero",
+          "pos": "n",
+          "emoji": "🪶",
+          "ex": "I'm a light sleeper, so the smallest noise wakes me up.",
+          "exEs": "Tengo el sueño ligero, así que el más mínimo ruido me despierta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:heavy sleeper",
+          "w": "heavy sleeper",
+          "es": "persona de sueño pesado",
+          "pos": "n",
+          "emoji": "🪨",
+          "ex": "My brother is a heavy sleeper; he can sleep through a storm.",
+          "exEs": "Mi hermano tiene el sueño pesado; puede dormir durante una tormenta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-75:catch up on sleep",
+          "w": "catch up on sleep",
+          "es": "recuperar el sueño",
+          "pos": "phr",
+          "emoji": "🔋",
+          "ex": "I'm going to catch up on sleep this weekend.",
+          "exEs": "Voy a recuperar el sueño este fin de semana.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 16,
+      "tip_es": "Fast asleep es profundamente dormido y wide awake, completamente despierto. Drift off es quedarse dormido poco a poco; perk up, reanimarse; race off, irse a toda prisa."
+    },
+    {
+      "id": "b2-vb-76",
+      "order": 76,
+      "cefr": "B2",
+      "title": {
+        "en": "Giving advice and interpreting meaning",
+        "es": "Dar consejos e interpretar significados"
+      },
+      "theme": "advice-interpreting",
+      "unit": {
+        "level": "B2",
+        "n": 4
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-76:Have you ever thought of",
+          "w": "Have you ever thought of",
+          "es": "¿Has pensado alguna vez en…?",
+          "pos": "phr",
+          "emoji": "💡",
+          "ex": "Have you ever thought of going to bed earlier?",
+          "exEs": "¿Has pensado alguna vez en acostarte más temprano?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:You might want to",
+          "w": "You might want to",
+          "es": "Quizá quieras… / Te convendría…",
+          "pos": "phr",
+          "emoji": "👉",
+          "ex": "You might want to turn off your phone at night.",
+          "exEs": "Te convendría apagar el celular en la noche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:It might not be a bad idea to",
+          "w": "It might not be a bad idea to",
+          "es": "No sería mala idea…",
+          "pos": "phr",
+          "emoji": "👌",
+          "ex": "It might not be a bad idea to cut down on coffee.",
+          "exEs": "No sería mala idea tomar menos café.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:The way I see it, you ought to",
+          "w": "The way I see it, you ought to",
+          "es": "Como yo lo veo, deberías…",
+          "pos": "phr",
+          "emoji": "🧭",
+          "ex": "The way I see it, you ought to see a doctor.",
+          "exEs": "Como yo lo veo, deberías ir al médico.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:I think that means",
+          "w": "I think that means",
+          "es": "Creo que eso significa…",
+          "pos": "phr",
+          "emoji": "🧩",
+          "ex": "You dreamed about falling? I think that means you're stressed.",
+          "exEs": "¿Soñaste que te caías? Creo que eso significa que estás estresado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:It sounds like",
+          "w": "It sounds like",
+          "es": "Suena a que… / Parece que…",
+          "pos": "phr",
+          "emoji": "👂",
+          "ex": "It sounds like you need a vacation.",
+          "exEs": "Suena a que necesitas unas vacaciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:It might symbolize",
+          "w": "It might symbolize",
+          "es": "Podría simbolizar…",
+          "pos": "phr",
+          "emoji": "🕊️",
+          "ex": "It might symbolize a new opportunity in your life.",
+          "exEs": "Podría simbolizar una nueva oportunidad en tu vida.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:probably stands for",
+          "w": "probably stands for",
+          "es": "…probablemente representa…",
+          "pos": "phr",
+          "emoji": "🎈",
+          "ex": "In your dream, the balloon probably stands for freedom.",
+          "exEs": "En tu sueño, el globo probablemente representa la libertad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:Here's an idea",
+          "w": "Here's an idea",
+          "es": "Tengo una idea…",
+          "pos": "phr",
+          "emoji": "💡",
+          "ex": "Here's an idea: why don't you join a club to meet people?",
+          "exEs": "Tengo una idea: ¿por qué no te unes a un club para conocer gente?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:If I were you, I'd",
+          "w": "If I were you, I'd",
+          "es": "Si yo fuera tú,…",
+          "pos": "phr",
+          "emoji": "🫵",
+          "ex": "If I were you, I'd talk to her directly.",
+          "exEs": "Si yo fuera tú, hablaría directamente con ella.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:I guess I could try that",
+          "w": "I guess I could try that",
+          "es": "Supongo que podría intentarlo.",
+          "pos": "phr",
+          "emoji": "🤔",
+          "ex": "Meditation? I guess I could try that.",
+          "exEs": "¿Meditación? Supongo que podría intentarlo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:I just might try that",
+          "w": "I just might try that",
+          "es": "Puede que lo intente.",
+          "pos": "phr",
+          "emoji": "😉",
+          "ex": "Taking a class? I just might try that.",
+          "exEs": "¿Tomar una clase? Puede que lo intente.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:Why don't you",
+          "w": "Why don't you",
+          "es": "¿Por qué no…?",
+          "pos": "phr",
+          "emoji": "❔",
+          "ex": "Why don't you ask your manager for a day off?",
+          "exEs": "¿Por qué no le pides a tu jefe un día libre?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-76:That's not a bad idea",
+          "w": "That's not a bad idea",
+          "es": "No es mala idea.",
+          "pos": "phr",
+          "emoji": "👌",
+          "ex": "Moving closer to work? That's not a bad idea.",
+          "exEs": "¿Mudarme más cerca del trabajo? No es mala idea.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 14,
+      "tip_es": "Para dar consejos suaves: You might want to…, If I were you, I'd… Para recibirlos: I guess I could try that. Para interpretar un sueño o un símbolo: It sounds like…, It might symbolize…"
+    },
+    {
+      "id": "b2-vb-77",
+      "order": 77,
+      "cefr": "B2",
+      "title": {
+        "en": "Conversation styles and behaviour",
+        "es": "Estilos de conversación y comportamiento"
+      },
+      "theme": "conversation-styles",
+      "unit": {
+        "level": "B2",
+        "n": 5
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-77:conversation starter",
+          "w": "conversation starter",
+          "es": "persona que rompe el hielo",
+          "pos": "n",
+          "emoji": "💬",
+          "ex": "Every party needs a good conversation starter.",
+          "exEs": "Toda fiesta necesita a alguien que rompa el hielo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:braggart",
+          "w": "braggart",
+          "es": "fanfarrón, presumido",
+          "pos": "n",
+          "emoji": "🦚",
+          "ex": "The braggart at the table talked only about his new car.",
+          "exEs": "El fanfarrón de la mesa solo habló de su carro nuevo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:complimenter",
+          "w": "complimenter",
+          "es": "persona que siempre halaga",
+          "pos": "n",
+          "emoji": "🌹",
+          "ex": "She's a natural complimenter; she always notices your new haircut.",
+          "exEs": "Es una persona que siempre halaga; siempre nota tu corte de pelo nuevo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:wandering mind",
+          "w": "wandering mind",
+          "es": "mente distraída (persona que se distrae)",
+          "pos": "n",
+          "emoji": "🎈",
+          "ex": "My wandering mind makes long meetings really hard.",
+          "exEs": "Mi mente distraída hace que las reuniones largas sean muy difíciles.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:interrupter",
+          "w": "interrupter",
+          "es": "persona que interrumpe",
+          "pos": "n",
+          "emoji": "✋",
+          "ex": "Don't be an interrupter; let her finish her sentence.",
+          "exEs": "No interrumpas; déjala terminar su frase.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:eavesdropper",
+          "w": "eavesdropper",
+          "es": "persona que escucha a escondidas",
+          "pos": "n",
+          "emoji": "👂",
+          "ex": "The eavesdropper at the next table heard everything we said.",
+          "exEs": "La persona que escuchaba a escondidas en la mesa de al lado oyó todo lo que dijimos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:inappropriate",
+          "w": "inappropriate",
+          "es": "inapropiado",
+          "pos": "adj",
+          "emoji": "🚫",
+          "ex": "His joke about her age was completely inappropriate.",
+          "exEs": "Su chiste sobre la edad de ella fue totalmente inapropiado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:bad form",
+          "w": "bad form",
+          "es": "de mal gusto, descortés",
+          "pos": "phr",
+          "emoji": "🙅",
+          "ex": "It's bad form to arrive at a dinner party empty-handed.",
+          "exEs": "Es de mal gusto llegar a una cena con las manos vacías.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:offensive",
+          "w": "offensive",
+          "es": "ofensivo",
+          "pos": "adj",
+          "emoji": "😤",
+          "ex": "Some people found the advertisement offensive.",
+          "exEs": "A algunas personas el anuncio les pareció ofensivo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:chatterbox",
+          "w": "chatterbox",
+          "es": "parlanchín, hablador",
+          "pos": "n",
+          "emoji": "🦜",
+          "ex": "My niece is a real chatterbox; she never stops talking.",
+          "exEs": "Mi sobrina es una parlanchina; nunca para de hablar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:good listener",
+          "w": "good listener",
+          "es": "persona que sabe escuchar",
+          "pos": "n",
+          "emoji": "🎧",
+          "ex": "People tell her their problems because she's a good listener.",
+          "exEs": "La gente le cuenta sus problemas porque sabe escuchar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:small talk",
+          "w": "small talk",
+          "es": "conversación trivial, charla ligera",
+          "pos": "n",
+          "emoji": "☕",
+          "ex": "I'm not very good at small talk with strangers.",
+          "exEs": "No soy muy bueno para la charla ligera con desconocidos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:name-dropper",
+          "w": "name-dropper",
+          "es": "persona que presume de conocer a famosos",
+          "pos": "n",
+          "emoji": "🌟",
+          "ex": "He's such a name-dropper; he mentions a celebrity in every story.",
+          "exEs": "Presume tanto de conocer a famosos que menciona a uno en cada historia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-77:oversharer",
+          "w": "oversharer",
+          "es": "persona que cuenta demasiado de su vida",
+          "pos": "n",
+          "emoji": "📢",
+          "ex": "The oversharer at the party told us all about his surgery.",
+          "exEs": "El que contaba demasiado en la fiesta nos habló de toda su cirugía.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 14,
+      "tip_es": "Tipos de conversadores (braggart presume, eavesdropper escucha a escondidas, chatterbox no para de hablar) y palabras para juzgar un comportamiento: inappropriate, offensive, bad form."
+    },
+    {
+      "id": "b2-vb-78",
+      "order": 78,
+      "cefr": "B2",
+      "title": {
+        "en": "Starting and ending conversations",
+        "es": "Empezar y terminar conversaciones"
+      },
+      "theme": "openers-closers",
+      "unit": {
+        "level": "B2",
+        "n": 5
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-78:How's it going",
+          "w": "How's it going",
+          "es": "¿Cómo va todo?",
+          "pos": "phr",
+          "emoji": "👋",
+          "ex": "Hey, Sam! How's it going?",
+          "exEs": "¡Hola, Sam! ¿Cómo va todo?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:Can you believe this weather",
+          "w": "Can you believe this weather",
+          "es": "¿Puedes creer este clima?",
+          "pos": "phr",
+          "emoji": "🌧️",
+          "ex": "Can you believe this weather? It's been raining all week!",
+          "exEs": "¿Puedes creer este clima? ¡Ha llovido toda la semana!",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:That's a great jacket",
+          "w": "That's a great jacket",
+          "es": "Qué buena chaqueta.",
+          "pos": "phr",
+          "emoji": "🧥",
+          "ex": "That's a great jacket. Where did you get it?",
+          "exEs": "Qué buena chaqueta. ¿Dónde la compraste?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:Do you know many people here",
+          "w": "Do you know many people here",
+          "es": "¿Conoces a mucha gente aquí?",
+          "pos": "phr",
+          "emoji": "🧑‍🤝‍🧑",
+          "ex": "Do you know many people here, or are you new too?",
+          "exEs": "¿Conoces a mucha gente aquí, o también eres nuevo?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:Sorry, I've got to run",
+          "w": "Sorry, I've got to run",
+          "es": "Lo siento, me tengo que ir corriendo.",
+          "pos": "phr",
+          "emoji": "🏃‍♀️",
+          "ex": "Sorry, I've got to run. Talk to you soon!",
+          "exEs": "Lo siento, me tengo que ir corriendo. ¡Hablamos pronto!",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:It was great to meet you",
+          "w": "It was great to meet you",
+          "es": "Fue un gusto conocerte.",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "It was great to meet you. Let's keep in touch.",
+          "exEs": "Fue un gusto conocerte. Sigamos en contacto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:I should get going",
+          "w": "I should get going",
+          "es": "Ya me debería ir.",
+          "pos": "phr",
+          "emoji": "🚪",
+          "ex": "It's getting late; I should get going.",
+          "exEs": "Se está haciendo tarde; ya me debería ir.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:Long time no see",
+          "w": "Long time no see",
+          "es": "¡Cuánto tiempo sin verte!",
+          "pos": "phr",
+          "emoji": "🤗",
+          "ex": "Hey, Juan! Long time no see!",
+          "exEs": "¡Hola, Juan! ¡Cuánto tiempo sin verte!",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:What brings you here",
+          "w": "What brings you here",
+          "es": "¿Qué te trae por aquí?",
+          "pos": "phr",
+          "emoji": "🧭",
+          "ex": "What brings you here? Are you a friend of the bride?",
+          "exEs": "¿Qué te trae por aquí? ¿Eres amigo de la novia?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:How do you know the host",
+          "w": "How do you know the host",
+          "es": "¿De dónde conoces al anfitrión?",
+          "pos": "phr",
+          "emoji": "🥂",
+          "ex": "So, how do you know the host?",
+          "exEs": "¿Y de dónde conoces al anfitrión?",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:I'll let you go",
+          "w": "I'll let you go",
+          "es": "Te dejo ir. / No te quito más tiempo.",
+          "pos": "phr",
+          "emoji": "📞",
+          "ex": "You look busy, so I'll let you go.",
+          "exEs": "Te ves ocupada, así que no te quito más tiempo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-78:Let's keep in touch",
+          "w": "Let's keep in touch",
+          "es": "Sigamos en contacto.",
+          "pos": "phr",
+          "emoji": "📱",
+          "ex": "Here's my number. Let's keep in touch!",
+          "exEs": "Aquí está mi número. ¡Sigamos en contacto!",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Para cerrar una conversación con cortesía, da una razón breve (I've got to run) y una despedida positiva (It was great to meet you)."
+    },
+    {
+      "id": "b2-vb-79",
+      "order": 79,
+      "cefr": "B2",
+      "title": {
+        "en": "In the news",
+        "es": "En las noticias"
+      },
+      "theme": "news-events",
+      "unit": {
+        "level": "B2",
+        "n": 6
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-79:hijacking",
+          "w": "hijacking",
+          "es": "secuestro (de un avión o vehículo)",
+          "pos": "n",
+          "emoji": "✈️",
+          "ex": "The hijacking ended when the plane landed safely.",
+          "exEs": "El secuestro terminó cuando el avión aterrizó sin problemas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:political crisis",
+          "w": "political crisis",
+          "es": "crisis política",
+          "pos": "n",
+          "emoji": "🏛️",
+          "ex": "The scandal led to a political crisis.",
+          "exEs": "El escándalo provocó una crisis política.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:rebellion",
+          "w": "rebellion",
+          "es": "rebelión",
+          "pos": "n",
+          "emoji": "✊",
+          "ex": "The rebellion began in the small towns of the south.",
+          "exEs": "La rebelión empezó en los pueblos pequeños del sur.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:power outage",
+          "w": "power outage",
+          "es": "apagón",
+          "pos": "n",
+          "emoji": "🔌",
+          "ex": "The power outage left the whole city in the dark.",
+          "exEs": "El apagón dejó a toda la ciudad a oscuras.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:heat wave",
+          "w": "heat wave",
+          "es": "ola de calor",
+          "pos": "n",
+          "emoji": "🥵",
+          "ex": "Hospitals were busy during the heat wave.",
+          "exEs": "Los hospitales estuvieron llenos durante la ola de calor.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:hostage",
+          "w": "hostage",
+          "es": "rehén",
+          "pos": "n",
+          "emoji": "🔒",
+          "ex": "The hostages were released after two days.",
+          "exEs": "Liberaron a los rehenes después de dos días.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:cover-up",
+          "w": "cover-up",
+          "es": "encubrimiento",
+          "pos": "n",
+          "emoji": "🙊",
+          "ex": "Journalists discovered a cover-up at the ministry.",
+          "exEs": "Los periodistas descubrieron un encubrimiento en el ministerio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:evacuation",
+          "w": "evacuation",
+          "es": "evacuación",
+          "pos": "n",
+          "emoji": "🚨",
+          "ex": "The evacuation of the town began at midnight.",
+          "exEs": "La evacuación del pueblo empezó a medianoche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:manhunt",
+          "w": "manhunt",
+          "es": "persecución, búsqueda (de un fugitivo)",
+          "pos": "n",
+          "emoji": "🔦",
+          "ex": "The manhunt for the escaped prisoner lasted a week.",
+          "exEs": "La búsqueda del preso fugado duró una semana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:uprising",
+          "w": "uprising",
+          "es": "levantamiento, revuelta",
+          "pos": "n",
+          "emoji": "🔥",
+          "ex": "The uprising started with a student protest.",
+          "exEs": "El levantamiento empezó con una protesta estudiantil.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:state of emergency",
+          "w": "state of emergency",
+          "es": "estado de emergencia",
+          "pos": "n",
+          "emoji": "🚧",
+          "ex": "The government declared a state of emergency after the floods.",
+          "exEs": "El gobierno declaró el estado de emergencia después de las inundaciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-79:refugee crisis",
+          "w": "refugee crisis",
+          "es": "crisis de refugiados",
+          "pos": "n",
+          "emoji": "⛺",
+          "ex": "The refugee crisis was on the front page for weeks.",
+          "exEs": "La crisis de refugiados estuvo en primera plana durante semanas.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Muchos sustantivos de noticias vienen de verbos: kidnap → kidnapping, rob → robbery, hijack → hijacking."
+    },
+    {
+      "id": "b2-vb-80",
+      "order": 80,
+      "cefr": "B2",
+      "title": {
+        "en": "Telling a story",
+        "es": "Contar una historia"
+      },
+      "theme": "storytelling-phrases",
+      "unit": {
+        "level": "B2",
+        "n": 6
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-80:I'll never forget the time",
+          "w": "I'll never forget the time",
+          "es": "Nunca olvidaré la vez que…",
+          "pos": "phr",
+          "emoji": "🕰️",
+          "ex": "I'll never forget the time we got lost in Cartagena.",
+          "exEs": "Nunca olvidaré la vez que nos perdimos en Cartagena.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:I've got to tell you about",
+          "w": "I've got to tell you about",
+          "es": "Tengo que contarte sobre…",
+          "pos": "phr",
+          "emoji": "🗣️",
+          "ex": "I've got to tell you about my trip to the coast.",
+          "exEs": "Tengo que contarte sobre mi viaje a la costa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:It all started when",
+          "w": "It all started when",
+          "es": "Todo empezó cuando…",
+          "pos": "phr",
+          "emoji": "🎬",
+          "ex": "It all started when my phone died at the airport.",
+          "exEs": "Todo empezó cuando se me descargó el celular en el aeropuerto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:The thing you have to know is",
+          "w": "The thing you have to know is",
+          "es": "Lo que tienes que saber es…",
+          "pos": "phr",
+          "emoji": "📍",
+          "ex": "The thing you have to know is that my aunt hates surprises.",
+          "exEs": "Lo que tienes que saber es que mi tía odia las sorpresas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:What happened was",
+          "w": "What happened was",
+          "es": "Lo que pasó fue que…",
+          "pos": "phr",
+          "emoji": "❗",
+          "ex": "What happened was the taxi took us to the wrong hotel.",
+          "exEs": "Lo que pasó fue que el taxi nos llevó al hotel equivocado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:I forgot to mention that",
+          "w": "I forgot to mention that",
+          "es": "Se me olvidó decir que…",
+          "pos": "phr",
+          "emoji": "🤭",
+          "ex": "I forgot to mention that it was raining the whole time.",
+          "exEs": "Se me olvidó decir que llovió todo el tiempo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:The next thing we knew",
+          "w": "The next thing we knew",
+          "es": "Cuando nos dimos cuenta,…",
+          "pos": "phr",
+          "emoji": "⚡",
+          "ex": "The next thing we knew, the bus had left without us.",
+          "exEs": "Cuando nos dimos cuenta, el bus se había ido sin nosotros.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:So later on",
+          "w": "So later on",
+          "es": "Entonces, más tarde,…",
+          "pos": "phr",
+          "emoji": "🕓",
+          "ex": "So later on, we found a little café that was still open.",
+          "exEs": "Entonces, más tarde, encontramos un cafecito que seguía abierto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:That reminds me of when",
+          "w": "That reminds me of when",
+          "es": "Eso me recuerda cuando…",
+          "pos": "phr",
+          "emoji": "💭",
+          "ex": "That reminds me of when I missed my own graduation.",
+          "exEs": "Eso me recuerda cuando me perdí mi propio grado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:To make a long story short",
+          "w": "To make a long story short",
+          "es": "Para no hacer el cuento largo,…",
+          "pos": "phr",
+          "emoji": "✂️",
+          "ex": "To make a long story short, we got home at five in the morning.",
+          "exEs": "Para no hacer el cuento largo, llegamos a la casa a las cinco de la mañana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:And in the end",
+          "w": "And in the end",
+          "es": "Y al final,…",
+          "pos": "phr",
+          "emoji": "🏁",
+          "ex": "And in the end, it was the best vacation of my life.",
+          "exEs": "Y al final, fueron las mejores vacaciones de mi vida.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-80:Believe it or not",
+          "w": "Believe it or not",
+          "es": "Aunque no lo creas",
+          "pos": "phr",
+          "emoji": "😯",
+          "ex": "Believe it or not, the dog found its way home after a week.",
+          "exEs": "Aunque no lo creas, el perro encontró el camino a casa después de una semana.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Estas frases organizan una anécdota: para empezar (It all started when…), para agregar algo (I forgot to mention that…), para avanzar (The next thing we knew…) y para terminar (To make a long story short…)."
+    },
+    {
+      "id": "b2-vb-81",
+      "order": 81,
+      "cefr": "B2",
+      "title": {
+        "en": "Tech, health and advertising",
+        "es": "Tecnología, salud y publicidad"
+      },
+      "theme": "tech-advertising",
+      "unit": {
+        "level": "B2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-81:spyware",
+          "w": "spyware",
+          "es": "software espía",
+          "pos": "n",
+          "emoji": "🕵️‍♀️",
+          "ex": "The antivirus found spyware on my laptop.",
+          "exEs": "El antivirus encontró software espía en mi portátil.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:cloud storage",
+          "w": "cloud storage",
+          "es": "la nube",
+          "pos": "n",
+          "emoji": "☁️",
+          "ex": "All my photos are saved in cloud storage.",
+          "exEs": "Todas mis fotos están guardadas en almacenamiento en la nube.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:texter's thumb",
+          "w": "texter's thumb",
+          "es": "dolor en el pulgar por escribir mensajes",
+          "pos": "n",
+          "emoji": "👍",
+          "ex": "Typing all day gave him texter's thumb.",
+          "exEs": "Escribir todo el día le causó dolor en el pulgar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:carpal tunnel syndrome",
+          "w": "carpal tunnel syndrome",
+          "es": "síndrome del túnel carpiano",
+          "pos": "n",
+          "emoji": "🖐️",
+          "ex": "Using a mouse for hours can lead to carpal tunnel syndrome.",
+          "exEs": "Usar el mouse por horas puede causar síndrome del túnel carpiano.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:gadget addiction",
+          "w": "gadget addiction",
+          "es": "adicción a los aparatos electrónicos",
+          "pos": "n",
+          "emoji": "📱",
+          "ex": "Gadget addiction is becoming common among teenagers.",
+          "exEs": "La adicción a los aparatos electrónicos se está volviendo común entre los adolescentes.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:go viral",
+          "w": "go viral",
+          "es": "volverse viral",
+          "pos": "phr",
+          "emoji": "🚀",
+          "ex": "A funny video can go viral overnight.",
+          "exEs": "Un video chistoso puede volverse viral de la noche a la mañana.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:banner ad",
+          "w": "banner ad",
+          "es": "anuncio de banner (en una página web)",
+          "pos": "n",
+          "emoji": "🖥️",
+          "ex": "I never click on a banner ad.",
+          "exEs": "Nunca hago clic en un anuncio de banner.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:pop-up ad",
+          "w": "pop-up ad",
+          "es": "anuncio emergente",
+          "pos": "n",
+          "emoji": "🪟",
+          "ex": "A pop-up ad covered the whole screen.",
+          "exEs": "Un anuncio emergente cubrió toda la pantalla.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:bumper sticker",
+          "w": "bumper sticker",
+          "es": "calcomanía para el parachoques",
+          "pos": "n",
+          "emoji": "🚗",
+          "ex": "His car has a funny bumper sticker about cats.",
+          "exEs": "Su carro tiene una calcomanía chistosa sobre gatos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:bus wrap",
+          "w": "bus wrap",
+          "es": "publicidad que cubre todo un bus",
+          "pos": "n",
+          "emoji": "🚌",
+          "ex": "The new movie is advertised with a colorful bus wrap.",
+          "exEs": "La película nueva se anuncia con publicidad de colores que cubre todo un bus.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:flier",
+          "w": "flier",
+          "es": "volante, folleto",
+          "pos": "n",
+          "emoji": "📄",
+          "ex": "Someone handed me a flier for a new gym.",
+          "exEs": "Alguien me entregó un volante de un gimnasio nuevo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:infomercial",
+          "w": "infomercial",
+          "es": "publirreportaje, infomercial",
+          "pos": "n",
+          "emoji": "📺",
+          "ex": "I bought this blender after watching an infomercial at midnight.",
+          "exEs": "Compré esta licuadora después de ver un infomercial a medianoche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-81:telemarketing",
+          "w": "telemarketing",
+          "es": "ventas por teléfono",
+          "pos": "n",
+          "emoji": "☎️",
+          "ex": "I hate telemarketing calls during dinner.",
+          "exEs": "Odio las llamadas de ventas por teléfono durante la cena.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Palabras del mundo digital y de la publicidad. Spam es correo basura; a crawl, el texto que corre en la pantalla; carpal tunnel syndrome, el síndrome del túnel carpiano."
+    },
+    {
+      "id": "b2-vb-82",
+      "order": 82,
+      "cefr": "B2",
+      "title": {
+        "en": "Opinions and reasons",
+        "es": "Opiniones y razones"
+      },
+      "theme": "opinions-reasons",
+      "unit": {
+        "level": "B2",
+        "n": 7
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-82:If you ask me",
+          "w": "If you ask me",
+          "es": "Si me preguntas,…",
+          "pos": "phr",
+          "emoji": "🙋",
+          "ex": "If you ask me, kids spend too much time online.",
+          "exEs": "Si me preguntas, los niños pasan demasiado tiempo en internet.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:The way I see it",
+          "w": "The way I see it",
+          "es": "Como yo lo veo,…",
+          "pos": "phr",
+          "emoji": "👓",
+          "ex": "The way I see it, privacy is more important than convenience.",
+          "exEs": "Como yo lo veo, la privacidad es más importante que la comodidad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:That may be true, but",
+          "w": "That may be true, but",
+          "es": "Puede que sea cierto, pero…",
+          "pos": "phr",
+          "emoji": "⚖️",
+          "ex": "That may be true, but most people never change their passwords.",
+          "exEs": "Puede que sea cierto, pero la mayoría de la gente nunca cambia sus contraseñas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:I see your point, but",
+          "w": "I see your point, but",
+          "es": "Entiendo tu punto, pero…",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "I see your point, but social media also helps families stay close.",
+          "exEs": "Entiendo tu punto, pero las redes sociales también ayudan a las familias a mantenerse unidas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:The reason for that is",
+          "w": "The reason for that is",
+          "es": "La razón de eso es…",
+          "pos": "phr",
+          "emoji": "🧠",
+          "ex": "The reason for that is that free apps make money from our data.",
+          "exEs": "La razón de eso es que las aplicaciones gratuitas ganan dinero con nuestros datos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:as a matter of fact",
+          "w": "as a matter of fact",
+          "es": "de hecho",
+          "pos": "phr",
+          "emoji": "📌",
+          "ex": "As a matter of fact, most users never read the terms and conditions.",
+          "exEs": "De hecho, la mayoría de los usuarios nunca lee los términos y condiciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:As far as I'm concerned",
+          "w": "As far as I'm concerned",
+          "es": "En lo que a mí respecta",
+          "pos": "phr",
+          "emoji": "🙋‍♂️",
+          "ex": "As far as I'm concerned, kids shouldn't have phones at school.",
+          "exEs": "En lo que a mí respecta, los niños no deberían tener celular en el colegio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:I'm convinced that",
+          "w": "I'm convinced that",
+          "es": "Estoy convencido de que",
+          "pos": "phr",
+          "emoji": "💪",
+          "ex": "I'm convinced that online classes can be just as good.",
+          "exEs": "Estoy convencido de que las clases virtuales pueden ser igual de buenas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:Let's face it",
+          "w": "Let's face it",
+          "es": "Seamos realistas",
+          "pos": "phr",
+          "emoji": "😐",
+          "ex": "Let's face it, nobody reads the terms and conditions.",
+          "exEs": "Seamos realistas, nadie lee los términos y condiciones.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:On top of that",
+          "w": "On top of that",
+          "es": "Además de eso, encima",
+          "pos": "phr",
+          "emoji": "🔝",
+          "ex": "The app is slow. On top of that, it's full of ads.",
+          "exEs": "La aplicación es lenta. Encima, está llena de anuncios.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:Not to mention",
+          "w": "Not to mention",
+          "es": "Sin mencionar, por no hablar de",
+          "pos": "phr",
+          "emoji": "🤐",
+          "ex": "Smartphones are expensive, not to mention the monthly plan.",
+          "exEs": "Los celulares son caros, por no hablar del plan mensual.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-82:That's beside the point",
+          "w": "That's beside the point",
+          "es": "Eso no viene al caso",
+          "pos": "phr",
+          "emoji": "🎯",
+          "ex": "Yes, it's cheaper, but that's beside the point.",
+          "exEs": "Sí, es más barato, pero eso no viene al caso.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Para sonar convincente, combina una opinión (If you ask me…, As far as I'm concerned…) con una razón (The reason for that is…). Para no estar de acuerdo, reconoce primero la idea del otro: I see your point, but…"
+    },
+    {
+      "id": "b2-vb-83",
+      "order": 83,
+      "cefr": "B2",
+      "title": {
+        "en": "Creative qualities",
+        "es": "Cualidades creativas"
+      },
+      "theme": "creative-qualities",
+      "unit": {
+        "level": "B2",
+        "n": 8
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-83:curiosity",
+          "w": "curiosity",
+          "es": "curiosidad",
+          "pos": "n",
+          "emoji": "🔭",
+          "ex": "Curiosity makes children ask hundreds of questions a day.",
+          "exEs": "La curiosidad hace que los niños hagan cientos de preguntas al día.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:decisiveness",
+          "w": "decisiveness",
+          "es": "capacidad de decisión",
+          "pos": "n",
+          "emoji": "🎯",
+          "ex": "A good leader needs decisiveness in a crisis.",
+          "exEs": "Un buen líder necesita capacidad de decisión en una crisis.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:determination",
+          "w": "determination",
+          "es": "determinación",
+          "pos": "n",
+          "emoji": "🧗",
+          "ex": "Her determination helped her finish the marathon.",
+          "exEs": "Su determinación la ayudó a terminar la maratón.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:discipline",
+          "w": "discipline",
+          "es": "disciplina",
+          "pos": "n",
+          "emoji": "📏",
+          "ex": "Learning an instrument takes years of discipline.",
+          "exEs": "Aprender a tocar un instrumento requiere años de disciplina.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:originality",
+          "w": "originality",
+          "es": "originalidad",
+          "pos": "n",
+          "emoji": "🎨",
+          "ex": "The judges loved the originality of her design.",
+          "exEs": "A los jueces les encantó la originalidad de su diseño.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:passion",
+          "w": "passion",
+          "es": "pasión",
+          "pos": "n",
+          "emoji": "❤️‍🔥",
+          "ex": "You can hear his passion for music when he talks.",
+          "exEs": "Se nota su pasión por la música cuando habla.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:resourcefulness",
+          "w": "resourcefulness",
+          "es": "ingenio, recursividad",
+          "pos": "n",
+          "emoji": "🧰",
+          "ex": "Her resourcefulness saved the trip when we lost our bags.",
+          "exEs": "Su recursividad salvó el viaje cuando perdimos las maletas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:knowledgeable",
+          "w": "knowledgeable",
+          "es": "bien informado, conocedor",
+          "pos": "adj",
+          "emoji": "📚",
+          "ex": "Our guide was very knowledgeable about local history.",
+          "exEs": "Nuestro guía era muy conocedor de la historia local.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:perceptive",
+          "w": "perceptive",
+          "es": "perspicaz, observador",
+          "pos": "adj",
+          "emoji": "🦉",
+          "ex": "She's very perceptive; she knew I was upset before I said anything.",
+          "exEs": "Es muy perspicaz; supo que estaba molesto antes de que dijera algo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:ingenuity",
+          "w": "ingenuity",
+          "es": "ingenio, inventiva",
+          "pos": "n",
+          "emoji": "⚙️",
+          "ex": "With a little ingenuity, they turned the garage into a studio.",
+          "exEs": "Con un poco de ingenio, convirtieron el garaje en un estudio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:persistence",
+          "w": "persistence",
+          "es": "persistencia, constancia",
+          "pos": "n",
+          "emoji": "🐢",
+          "ex": "Persistence matters more than talent when you learn a language.",
+          "exEs": "La constancia importa más que el talento cuando aprendes un idioma.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:self-discipline",
+          "w": "self-discipline",
+          "es": "autodisciplina",
+          "pos": "n",
+          "emoji": "⏰",
+          "ex": "Working from home requires a lot of self-discipline.",
+          "exEs": "Trabajar desde casa requiere mucha autodisciplina.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-83:open-mindedness",
+          "w": "open-mindedness",
+          "es": "apertura mental",
+          "pos": "n",
+          "emoji": "🌐",
+          "ex": "Open-mindedness helps teams accept new ideas.",
+          "exEs": "La apertura mental ayuda a los equipos a aceptar ideas nuevas.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Aprende cada cualidad con su adjetivo: curiosity → curious, determination → determined, resourcefulness → resourceful, perception → perceptive, knowledge → knowledgeable."
+    },
+    {
+      "id": "b2-vb-84",
+      "order": 84,
+      "cefr": "B2",
+      "title": {
+        "en": "Thinking it through: collocations",
+        "es": "Pensar a fondo: colocaciones"
+      },
+      "theme": "thinking-collocations",
+      "unit": {
+        "level": "B2",
+        "n": 8
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-84:analyze a situation",
+          "w": "analyze a situation",
+          "es": "analizar una situación",
+          "pos": "phr",
+          "emoji": "🧐",
+          "ex": "Take a minute to analyze a situation before you react.",
+          "exEs": "Tómate un minuto para analizar una situación antes de reaccionar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:explore possibilities",
+          "w": "explore possibilities",
+          "es": "explorar posibilidades",
+          "pos": "phr",
+          "emoji": "🗺️",
+          "ex": "We explored several possibilities before choosing a name.",
+          "exEs": "Exploramos varias posibilidades antes de escoger un nombre.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:find a solution",
+          "w": "find a solution",
+          "es": "encontrar una solución",
+          "pos": "phr",
+          "emoji": "🗝️",
+          "ex": "The engineers finally found a solution to the leak.",
+          "exEs": "Los ingenieros por fin encontraron una solución para la fuga.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:organize information",
+          "w": "organize information",
+          "es": "organizar la información",
+          "pos": "phr",
+          "emoji": "🗂️",
+          "ex": "A mind map helps you organize information.",
+          "exEs": "Un mapa mental te ayuda a organizar la información.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:weigh up alternatives",
+          "w": "weigh up alternatives",
+          "es": "sopesar alternativas",
+          "pos": "phr",
+          "emoji": "⚖️",
+          "ex": "Let's weigh up the alternatives before we sign anything.",
+          "exEs": "Sopesemos las alternativas antes de firmar cualquier cosa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:learn from a mistake",
+          "w": "learn from a mistake",
+          "es": "aprender de un error",
+          "pos": "phr",
+          "emoji": "📘",
+          "ex": "The important thing is to learn from a mistake and try again.",
+          "exEs": "Lo importante es aprender de un error y volver a intentarlo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:reach a decision",
+          "w": "reach a decision",
+          "es": "tomar una decisión (después de pensar)",
+          "pos": "phr",
+          "emoji": "🏁",
+          "ex": "After two hours, the committee reached a decision.",
+          "exEs": "Después de dos horas, el comité tomó una decisión.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:think outside the box",
+          "w": "think outside the box",
+          "es": "pensar de forma creativa, fuera de lo común",
+          "pos": "phr",
+          "emoji": "📦",
+          "ex": "To win the contest, you'll need to think outside the box.",
+          "exEs": "Para ganar el concurso, vas a tener que pensar de forma creativa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:come up with an idea",
+          "w": "come up with an idea",
+          "es": "ocurrírsele una idea",
+          "pos": "phr",
+          "emoji": "💭",
+          "ex": "She always comes up with an idea when we're stuck.",
+          "exEs": "Siempre se le ocurre una idea cuando estamos atascados.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:brainstorm ideas",
+          "w": "brainstorm ideas",
+          "es": "hacer una lluvia de ideas",
+          "pos": "phr",
+          "emoji": "🌧️",
+          "ex": "Let's brainstorm ideas for the school fair.",
+          "exEs": "Hagamos una lluvia de ideas para la feria del colegio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:test a theory",
+          "w": "test a theory",
+          "es": "poner a prueba una teoría",
+          "pos": "phr",
+          "emoji": "🧪",
+          "ex": "The students designed an experiment to test a theory.",
+          "exEs": "Los estudiantes diseñaron un experimento para poner a prueba una teoría.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-84:look at it from a different angle",
+          "w": "look at it from a different angle",
+          "es": "verlo desde otro ángulo",
+          "pos": "phr",
+          "emoji": "🔄",
+          "ex": "If you're stuck, look at it from a different angle.",
+          "exEs": "Si estás atascado, míralo desde otro ángulo.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Estas combinaciones son fijas: se dice make a decision (no do a decision), explore possibilities, weigh up alternatives."
+    },
+    {
+      "id": "b2-vb-85",
+      "order": 85,
+      "cefr": "B2",
+      "title": {
+        "en": "Fitting in or standing out",
+        "es": "Encajar o destacarse"
+      },
+      "theme": "fitting-in",
+      "unit": {
+        "level": "B2",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-85:amenable",
+          "w": "amenable",
+          "es": "dispuesto, receptivo",
+          "pos": "adj",
+          "emoji": "🙂",
+          "ex": "My parents are amenable to new ideas.",
+          "exEs": "Mis papás son receptivos a ideas nuevas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:conservative",
+          "w": "conservative",
+          "es": "conservador",
+          "pos": "adj",
+          "emoji": "👔",
+          "ex": "My grandfather has very conservative views about marriage.",
+          "exEs": "Mi abuelo tiene opiniones muy conservadoras sobre el matrimonio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:rebellious",
+          "w": "rebellious",
+          "es": "rebelde",
+          "pos": "adj",
+          "emoji": "🤘",
+          "ex": "She was a rebellious teenager who dyed her hair blue.",
+          "exEs": "Fue una adolescente rebelde que se tiñó el pelo de azul.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:unconventional",
+          "w": "unconventional",
+          "es": "poco convencional",
+          "pos": "adj",
+          "emoji": "🌈",
+          "ex": "They had an unconventional wedding on a mountain top.",
+          "exEs": "Tuvieron una boda poco convencional en la cima de una montaña.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:conform to",
+          "w": "conform to",
+          "es": "ajustarse a, acatar (normas)",
+          "pos": "v",
+          "emoji": "📐",
+          "ex": "Students must conform to the school's dress code.",
+          "exEs": "Los estudiantes deben acatar el código de vestimenta del colegio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:be your own person",
+          "w": "be your own person",
+          "es": "ser auténtico, tener criterio propio",
+          "pos": "phr",
+          "emoji": "🧑‍🎤",
+          "ex": "My mother always told me to be your own person, not a copy of your friends.",
+          "exEs": "Mi mamá siempre me decía que hay que tener criterio propio, no ser una copia de los amigos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:follow the crowd",
+          "w": "follow the crowd",
+          "es": "hacer lo que hacen todos",
+          "pos": "phr",
+          "emoji": "🐑",
+          "ex": "Don't just follow the crowd; think for yourself.",
+          "exEs": "No hagas solo lo que hacen todos; piensa por ti mismo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:make waves",
+          "w": "make waves",
+          "es": "causar revuelo, armar problemas",
+          "pos": "phr",
+          "emoji": "🌊",
+          "ex": "She's new, so she doesn't want to make waves yet.",
+          "exEs": "Es nueva, así que todavía no quiere causar revuelo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:blend in",
+          "w": "blend in",
+          "es": "pasar desapercibido, integrarse",
+          "pos": "v",
+          "emoji": "🦎",
+          "ex": "Tourists try to blend in by dressing like locals.",
+          "exEs": "Los turistas intentan pasar desapercibidos vistiéndose como la gente local.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:stick out like a sore thumb",
+          "w": "stick out like a sore thumb",
+          "es": "desentonar mucho",
+          "pos": "phr",
+          "emoji": "👍",
+          "ex": "In a suit, you will stick out like a sore thumb at the beach party.",
+          "exEs": "Con traje, vas a desentonar muchísimo en la fiesta de playa.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:nonconformist",
+          "w": "nonconformist",
+          "es": "inconformista",
+          "pos": "n",
+          "emoji": "🎸",
+          "ex": "My grandmother was a nonconformist who travelled alone in the 1960s.",
+          "exEs": "Mi abuela fue una inconformista que viajó sola en los años sesenta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-85:march to the beat of your own drum",
+          "w": "march to the beat of your own drum",
+          "es": "seguir su propio camino, hacer las cosas a su manera",
+          "pos": "phr",
+          "emoji": "🥁",
+          "ex": "My art teacher always said, “March to the beat of your own drum.”",
+          "exEs": "Mi profesor de arte siempre decía: “Sigue tu propio camino.”",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Make waves es causar revuelo al cambiar las cosas; follow the crowd, hacer lo que hacen todos; blend in, pasar desapercibido; stick out like a sore thumb, desentonar muchísimo."
+    },
+    {
+      "id": "b2-vb-86",
+      "order": 86,
+      "cefr": "B2",
+      "title": {
+        "en": "Keep, stay and solving problems",
+        "es": "Keep, stay y resolver problemas"
+      },
+      "theme": "keep-stay-solving",
+      "unit": {
+        "level": "B2",
+        "n": 9
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-86:keep expenses down",
+          "w": "keep expenses down",
+          "es": "mantener los gastos bajos",
+          "pos": "phr",
+          "emoji": "💵",
+          "ex": "We cook at home to keep expenses down.",
+          "exEs": "Cocinamos en casa para mantener los gastos bajos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:keep up with current events",
+          "w": "keep up with current events",
+          "es": "mantenerse al día con la actualidad",
+          "pos": "phr",
+          "emoji": "🗞️",
+          "ex": "I read the news every morning to keep up with current events.",
+          "exEs": "Leo las noticias todas las mañanas para estar al día con la actualidad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:stay connected",
+          "w": "stay connected",
+          "es": "seguir conectado",
+          "pos": "phr",
+          "emoji": "🔗",
+          "ex": "Video calls help us stay connected with family abroad.",
+          "exEs": "Las videollamadas nos ayudan a seguir conectados con la familia en el exterior.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:keep things in perspective",
+          "w": "keep things in perspective",
+          "es": "ver las cosas con perspectiva",
+          "pos": "phr",
+          "emoji": "🔭",
+          "ex": "When I'm stressed, I try to keep things in perspective.",
+          "exEs": "Cuando estoy estresado, trato de ver las cosas con perspectiva.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:stay awake",
+          "w": "stay awake",
+          "es": "mantenerse despierto",
+          "pos": "phr",
+          "emoji": "☕",
+          "ex": "I drank three coffees to stay awake during the drive.",
+          "exEs": "Me tomé tres cafés para mantenerme despierto durante el viaje.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:stay out of trouble",
+          "w": "stay out of trouble",
+          "es": "no meterse en problemas",
+          "pos": "phr",
+          "emoji": "😇",
+          "ex": "My mom always told me to stay out of trouble.",
+          "exEs": "Mi mamá siempre me decía que no me metiera en problemas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:assertive",
+          "w": "assertive",
+          "es": "asertivo",
+          "pos": "adj",
+          "emoji": "🗣️",
+          "ex": "Be assertive and tell your boss you need more time.",
+          "exEs": "Sé asertivo y dile a tu jefe que necesitas más tiempo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:meditative",
+          "w": "meditative",
+          "es": "reflexivo, meditativo",
+          "pos": "adj",
+          "emoji": "🧘",
+          "ex": "He takes a meditative approach and thinks for days before acting.",
+          "exEs": "Tiene un estilo reflexivo y piensa durante días antes de actuar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:talk it over",
+          "w": "talk it over",
+          "es": "hablarlo, discutirlo con calma",
+          "pos": "phr",
+          "emoji": "💬",
+          "ex": "Before you decide, let's talk it over.",
+          "exEs": "Antes de decidir, hablémoslo con calma.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:sleep on it",
+          "w": "sleep on it",
+          "es": "consultarlo con la almohada",
+          "pos": "phr",
+          "emoji": "🛌",
+          "ex": "It's a big decision, so I'll sleep on it.",
+          "exEs": "Es una decisión grande, así que lo voy a consultar con la almohada.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:keep a low profile",
+          "w": "keep a low profile",
+          "es": "pasar desapercibido, no llamar la atención",
+          "pos": "phr",
+          "emoji": "🤫",
+          "ex": "After the argument, he decided to keep a low profile at work.",
+          "exEs": "Después de la discusión, decidió no llamar la atención en el trabajo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:stay on track",
+          "w": "stay on track",
+          "es": "mantener el rumbo, no desviarse",
+          "pos": "phr",
+          "emoji": "🛤️",
+          "ex": "A weekly plan helps me stay on track with my studies.",
+          "exEs": "Un plan semanal me ayuda a no desviarme en mis estudios.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-86:keep your cool",
+          "w": "keep your cool",
+          "es": "mantener la calma",
+          "pos": "phr",
+          "emoji": "🧊",
+          "ex": "Try to keep your cool, even if the customer shouts.",
+          "exEs": "Trata de mantener la calma, aunque el cliente grite.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Keep y stay se usan con muchas expresiones fijas. Algunas aceptan ambos verbos (keep / stay in touch); otras solo uno (keep things in perspective, stay awake)."
+    },
+    {
+      "id": "b2-vb-87",
+      "order": 87,
+      "cefr": "B2",
+      "title": {
+        "en": "Annoyances and complaints",
+        "es": "Molestias y quejas"
+      },
+      "theme": "annoyances-complaints",
+      "unit": {
+        "level": "B2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-87:get on (someone's) nerves",
+          "w": "get on (someone's) nerves",
+          "es": "sacar a alguien de quicio, ponerle los nervios de punta",
+          "pos": "phr",
+          "emoji": "😬",
+          "ex": "Loud chewing really gets on my nerves.",
+          "exEs": "Masticar fuerte de verdad me saca de quicio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:drive (someone) crazy",
+          "w": "drive (someone) crazy",
+          "es": "volver loco a alguien",
+          "pos": "phr",
+          "emoji": "🌀",
+          "ex": "The car alarm next door is driving me crazy.",
+          "exEs": "La alarma del carro de al lado me está volviendo loco.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:drive (someone) up the wall",
+          "w": "drive (someone) up the wall",
+          "es": "sacar de sus casillas a alguien",
+          "pos": "phr",
+          "emoji": "🧗",
+          "ex": "Slow internet drives me up the wall.",
+          "exEs": "El internet lento me saca de mis casillas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:get (someone) down",
+          "w": "get (someone) down",
+          "es": "deprimir, desanimar a alguien",
+          "pos": "phr",
+          "emoji": "🌧️",
+          "ex": "Rainy weekends really get me down.",
+          "exEs": "Los fines de semana lluviosos de verdad me desaniman.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:make (someone's) blood boil",
+          "w": "make (someone's) blood boil",
+          "es": "hacer hervir la sangre a alguien",
+          "pos": "phr",
+          "emoji": "🌋",
+          "ex": "People who litter make my blood boil.",
+          "exEs": "La gente que bota basura en la calle me hace hervir la sangre.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:get under (someone's) skin",
+          "w": "get under (someone's) skin",
+          "es": "irritar, fastidiar mucho a alguien",
+          "pos": "phr",
+          "emoji": "🦟",
+          "ex": "His constant jokes started to get under my skin.",
+          "exEs": "Sus chistes constantes empezaron a fastidiarme mucho.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:make (someone) sick",
+          "w": "make (someone) sick",
+          "es": "dar asco, indignar a alguien",
+          "pos": "phr",
+          "emoji": "🤢",
+          "ex": "Animal cruelty makes me sick.",
+          "exEs": "El maltrato animal me indigna.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:irk",
+          "w": "irk",
+          "es": "fastidiar, molestar (formal)",
+          "pos": "v",
+          "emoji": "😒",
+          "ex": "It irks me when people don't say thank you.",
+          "exEs": "Me fastidia que la gente no dé las gracias.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:bug",
+          "w": "bug",
+          "es": "fastidiar, molestar (informal)",
+          "pos": "v",
+          "emoji": "🐛",
+          "ex": "What's bugging you? You look upset.",
+          "exEs": "¿Qué te está molestando? Te ves enojado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:silent sufferer",
+          "w": "silent sufferer",
+          "es": "persona que sufre en silencio",
+          "pos": "n",
+          "emoji": "🤐",
+          "ex": "As a silent sufferer, she never tells the waiter the food is cold.",
+          "exEs": "Como sufre en silencio, nunca le dice al mesero que la comida está fría.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:calm and collected type",
+          "w": "calm and collected type",
+          "es": "persona serena y controlada",
+          "pos": "n",
+          "emoji": "🧊",
+          "ex": "The calm and collected type explains the problem politely and waits.",
+          "exEs": "La persona serena y controlada explica el problema con educación y espera.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:activist",
+          "w": "activist",
+          "es": "activista",
+          "pos": "n",
+          "emoji": "📢",
+          "ex": "The activist started a petition to fix the park.",
+          "exEs": "La activista empezó una petición para arreglar el parque.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:whiner",
+          "w": "whiner",
+          "es": "quejumbroso, llorón",
+          "pos": "n",
+          "emoji": "😩",
+          "ex": "Don't be a whiner; just ask for a new one.",
+          "exEs": "No seas quejumbroso; solo pide uno nuevo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:file a complaint",
+          "w": "file a complaint",
+          "es": "presentar una queja formal",
+          "pos": "phr",
+          "emoji": "📝",
+          "ex": "I filed a complaint with the airline about my lost bag.",
+          "exEs": "Presenté una queja formal ante la aerolínea por mi maleta perdida.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-87:get a refund",
+          "w": "get a refund",
+          "es": "obtener un reembolso",
+          "pos": "phr",
+          "emoji": "💳",
+          "ex": "It took three emails, but I finally managed to get a refund.",
+          "exEs": "Me tomó tres correos, pero por fin logré que me reembolsaran.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 15,
+      "tip_es": "Con drive: drive someone crazy / up the wall. Con get: get on someone's nerves / under someone's skin. Con make: make someone's blood boil / mad / sick."
+    },
+    {
+      "id": "b2-vb-88",
+      "order": 88,
+      "cefr": "B2",
+      "title": {
+        "en": "Strong feelings: -ed adjectives",
+        "es": "Sentimientos fuertes: adjetivos en -ed"
+      },
+      "theme": "strong-ed-feelings",
+      "unit": {
+        "level": "B2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-88:baffled",
+          "w": "baffled",
+          "es": "desconcertado",
+          "pos": "adj",
+          "emoji": "❓",
+          "ex": "I was baffled by the instructions for the new printer.",
+          "exEs": "Las instrucciones de la impresora nueva me dejaron desconcertado.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:mystified",
+          "w": "mystified",
+          "es": "perplejo",
+          "pos": "adj",
+          "emoji": "🌫️",
+          "ex": "The police are mystified by the disappearance.",
+          "exEs": "La policía está perpleja por la desaparición.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:enraged",
+          "w": "enraged",
+          "es": "enfurecido",
+          "pos": "adj",
+          "emoji": "😡",
+          "ex": "Fans were enraged when the concert was cancelled.",
+          "exEs": "Los fans quedaron enfurecidos cuando cancelaron el concierto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:infuriated",
+          "w": "infuriated",
+          "es": "furioso, indignado",
+          "pos": "adj",
+          "emoji": "🔥",
+          "ex": "Customers were infuriated by the long wait.",
+          "exEs": "Los clientes estaban furiosos por la larga espera.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:insulted",
+          "w": "insulted",
+          "es": "ofendido",
+          "pos": "adj",
+          "emoji": "😠",
+          "ex": "I felt insulted when they offered me half the price.",
+          "exEs": "Me sentí ofendido cuando me ofrecieron la mitad del precio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:demoralized",
+          "w": "demoralized",
+          "es": "desmoralizado",
+          "pos": "adj",
+          "emoji": "😞",
+          "ex": "The team felt demoralized after losing five games.",
+          "exEs": "El equipo se sintió desmoralizado después de perder cinco partidos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:humiliated",
+          "w": "humiliated",
+          "es": "humillado",
+          "pos": "adj",
+          "emoji": "😖",
+          "ex": "He felt humiliated when his boss shouted at him in public.",
+          "exEs": "Se sintió humillado cuando su jefe le gritó en público.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:saddened",
+          "w": "saddened",
+          "es": "entristecido, apenado",
+          "pos": "adj",
+          "emoji": "😢",
+          "ex": "We were saddened to hear about your grandfather.",
+          "exEs": "Nos entristeció saber lo de tu abuelo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:stunned",
+          "w": "stunned",
+          "es": "atónito, en shock",
+          "pos": "adj",
+          "emoji": "😲",
+          "ex": "Everyone was stunned by the final score.",
+          "exEs": "Todo el mundo quedó atónito con el resultado final.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:exasperated",
+          "w": "exasperated",
+          "es": "exasperado",
+          "pos": "adj",
+          "emoji": "😤",
+          "ex": "She was exasperated after waiting two hours on the phone.",
+          "exEs": "Estaba exasperada después de esperar dos horas al teléfono.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:flabbergasted",
+          "w": "flabbergasted",
+          "es": "boquiabierto, pasmado",
+          "pos": "adj",
+          "emoji": "😮",
+          "ex": "I was flabbergasted when I saw the bill.",
+          "exEs": "Me quedé pasmado cuando vi la cuenta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:outraged",
+          "w": "outraged",
+          "es": "indignado",
+          "pos": "adj",
+          "emoji": "🤬",
+          "ex": "Neighbors were outraged by the new parking fees.",
+          "exEs": "Los vecinos estaban indignados por las nuevas tarifas de parqueo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-88:disheartened",
+          "w": "disheartened",
+          "es": "desalentado",
+          "pos": "adj",
+          "emoji": "🥀",
+          "ex": "He felt disheartened when nobody answered his complaint.",
+          "exEs": "Se sintió desalentado cuando nadie respondió su queja.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Agrúpalos: confusión (baffled, mystified), enojo (enraged, infuriated, insulted) y tristeza (demoralized, humiliated, saddened). Stunned es quedarse en shock."
+    },
+    {
+      "id": "b2-vb-89",
+      "order": 89,
+      "cefr": "B2",
+      "title": {
+        "en": "Complaining politely and showing sympathy",
+        "es": "Quejarse con cortesía y mostrar empatía"
+      },
+      "theme": "complaining-sympathy",
+      "unit": {
+        "level": "B2",
+        "n": 10
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-89:Excuse me, but",
+          "w": "Excuse me, but",
+          "es": "Disculpe, pero…",
+          "pos": "phr",
+          "emoji": "🙋",
+          "ex": "Excuse me, but I think I was here first.",
+          "exEs": "Disculpe, pero creo que yo llegué primero.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I'm sorry, but",
+          "w": "I'm sorry, but",
+          "es": "Lo siento, pero…",
+          "pos": "phr",
+          "emoji": "😔",
+          "ex": "I'm sorry, but this isn't what I ordered.",
+          "exEs": "Lo siento, pero esto no es lo que pedí.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I hate to mention this, but",
+          "w": "I hate to mention this, but",
+          "es": "Me da pena mencionarlo, pero…",
+          "pos": "phr",
+          "emoji": "😅",
+          "ex": "I hate to mention this, but your music is a little loud.",
+          "exEs": "Me da pena mencionarlo, pero tu música está un poco alta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I'm sorry to bring this up, but",
+          "w": "I'm sorry to bring this up, but",
+          "es": "Perdón por sacar el tema, pero…",
+          "pos": "phr",
+          "emoji": "🙏",
+          "ex": "I'm sorry to bring this up, but you still owe me for the tickets.",
+          "exEs": "Perdón por sacar el tema, pero todavía me debes las boletas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I know exactly what you mean",
+          "w": "I know exactly what you mean",
+          "es": "Sé exactamente a qué te refieres.",
+          "pos": "phr",
+          "emoji": "🤝",
+          "ex": "Noisy neighbors? I know exactly what you mean.",
+          "exEs": "¿Vecinos ruidosos? Sé exactamente a qué te refieres.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:You can say that again",
+          "w": "You can say that again",
+          "es": "Y que lo digas.",
+          "pos": "phr",
+          "emoji": "💯",
+          "ex": "“This traffic is terrible.” “You can say that again.”",
+          "exEs": "“Este tráfico es terrible.” “Y que lo digas.”",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:Oh, you're kidding",
+          "w": "Oh, you're kidding",
+          "es": "¡No me digas!",
+          "pos": "phr",
+          "emoji": "😮",
+          "ex": "They charged you twice? Oh, you're kidding.",
+          "exEs": "¿Te cobraron dos veces? ¡No me digas!",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:That's ridiculous",
+          "w": "That's ridiculous",
+          "es": "Eso es ridículo.",
+          "pos": "phr",
+          "emoji": "🙄",
+          "ex": "They want you to pay for the repair? That's ridiculous.",
+          "exEs": "¿Quieren que pagues el arreglo? Eso es ridículo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:What a pain",
+          "w": "What a pain",
+          "es": "Qué fastidio.",
+          "pos": "phr",
+          "emoji": "😩",
+          "ex": "You have to go back tomorrow? What a pain.",
+          "exEs": "¿Tienes que volver mañana? Qué fastidio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:That must be so annoying",
+          "w": "That must be so annoying",
+          "es": "Eso debe ser muy molesto.",
+          "pos": "phr",
+          "emoji": "😣",
+          "ex": "Your neighbor parks in your space every day? That must be so annoying.",
+          "exEs": "¿Tu vecino se parquea en tu puesto todos los días? Eso debe ser muy molesto.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I'd be furious too",
+          "w": "I'd be furious too",
+          "es": "Yo también estaría furioso.",
+          "pos": "phr",
+          "emoji": "😠",
+          "ex": "They lost your suitcase twice? I'd be furious too.",
+          "exEs": "¿Te perdieron la maleta dos veces? Yo también estaría furioso.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-89:I hate it when that happens",
+          "w": "I hate it when that happens",
+          "es": "Odio cuando pasa eso.",
+          "pos": "phr",
+          "emoji": "🙄",
+          "ex": "The bus didn't stop? I hate it when that happens.",
+          "exEs": "¿El bus no paró? Odio cuando pasa eso.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Con desconocidos, empieza con Excuse me, but… Con amigos o vecinos, suaviza más: I hate to mention this, but… Para mostrar empatía, usa What a pain o You can say that again."
+    },
+    {
+      "id": "b2-vb-90",
+      "order": 90,
+      "cefr": "B2",
+      "title": {
+        "en": "Right and wrong: prefixes",
+        "es": "Lo correcto y lo incorrecto: prefijos"
+      },
+      "theme": "ethics-prefixes",
+      "unit": {
+        "level": "B2",
+        "n": 11
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-90:unethical",
+          "w": "unethical",
+          "es": "poco ético",
+          "pos": "adj",
+          "emoji": "⚖️",
+          "ex": "Selling customers' data without permission is unethical.",
+          "exEs": "Vender los datos de los clientes sin permiso es poco ético.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:unscrupulous",
+          "w": "unscrupulous",
+          "es": "inescrupuloso",
+          "pos": "adj",
+          "emoji": "🦊",
+          "ex": "An unscrupulous landlord kept the whole deposit.",
+          "exEs": "Un arrendador inescrupuloso se quedó con todo el depósito.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:untrustworthy",
+          "w": "untrustworthy",
+          "es": "poco confiable",
+          "pos": "adj",
+          "emoji": "🐍",
+          "ex": "After he lied twice, everyone found him untrustworthy.",
+          "exEs": "Después de mentir dos veces, todos lo consideraron poco confiable.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:disapproving",
+          "w": "disapproving",
+          "es": "desaprobatorio, de desaprobación",
+          "pos": "adj",
+          "emoji": "😒",
+          "ex": "My aunt gave me a disapproving look when I arrived late.",
+          "exEs": "Mi tía me miró con desaprobación cuando llegué tarde.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:disagreeable",
+          "w": "disagreeable",
+          "es": "desagradable, antipático",
+          "pos": "adj",
+          "emoji": "😾",
+          "ex": "The receptionist was rude and disagreeable.",
+          "exEs": "La recepcionista fue grosera y antipática.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:illogical",
+          "w": "illogical",
+          "es": "ilógico",
+          "pos": "adj",
+          "emoji": "🔀",
+          "ex": "It's illogical to buy a car you can't afford to drive.",
+          "exEs": "Es ilógico comprar un carro que no puedes darte el lujo de manejar.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:irrational",
+          "w": "irrational",
+          "es": "irracional",
+          "pos": "adj",
+          "emoji": "🌪️",
+          "ex": "My fear of butterflies is completely irrational.",
+          "exEs": "Mi miedo a las mariposas es completamente irracional.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:unacceptable",
+          "w": "unacceptable",
+          "es": "inaceptable",
+          "pos": "adj",
+          "emoji": "⛔",
+          "ex": "This kind of behavior is unacceptable at school.",
+          "exEs": "Este tipo de comportamiento es inaceptable en el colegio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:immoral",
+          "w": "immoral",
+          "es": "inmoral",
+          "pos": "adj",
+          "emoji": "👿",
+          "ex": "Most people think it's immoral to lie to a sick person.",
+          "exEs": "La mayoría piensa que es inmoral mentirle a una persona enferma.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:disloyal",
+          "w": "disloyal",
+          "es": "desleal",
+          "pos": "adj",
+          "emoji": "🗡️",
+          "ex": "It would be disloyal to share my friend's secret.",
+          "exEs": "Sería desleal contar el secreto de mi amigo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:unjust",
+          "w": "unjust",
+          "es": "injusto",
+          "pos": "adj",
+          "emoji": "⚖️",
+          "ex": "The court said the law was unjust.",
+          "exEs": "El tribunal dijo que la ley era injusta.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-90:dishonorable",
+          "w": "dishonorable",
+          "es": "deshonroso",
+          "pos": "adj",
+          "emoji": "🏴",
+          "ex": "Breaking a promise to a friend is dishonorable.",
+          "exEs": "Romper una promesa a un amigo es deshonroso.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Los opuestos se forman con prefijos: dis- (disloyal, disagreeable), il- antes de l (illogical), ir- antes de r (irrational), im- antes de m (immoral) y un- (unethical, unjust, untrustworthy)."
+    },
+    {
+      "id": "b2-vb-91",
+      "order": 91,
+      "cefr": "B2",
+      "title": {
+        "en": "Personal values",
+        "es": "Valores personales"
+      },
+      "theme": "personal-values",
+      "unit": {
+        "level": "B2",
+        "n": 11
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-91:discretion",
+          "w": "discretion",
+          "es": "discreción",
+          "pos": "n",
+          "emoji": "🤫",
+          "ex": "This matter requires complete discretion.",
+          "exEs": "Este asunto requiere total discreción.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:discreet",
+          "w": "discreet",
+          "es": "discreto",
+          "pos": "adj",
+          "emoji": "🕶️",
+          "ex": "Don't worry, I'll be discreet and won't tell anyone.",
+          "exEs": "No te preocupes, seré discreto y no le diré a nadie.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:generosity",
+          "w": "generosity",
+          "es": "generosidad",
+          "pos": "n",
+          "emoji": "🎁",
+          "ex": "We were touched by the generosity of our neighbors.",
+          "exEs": "Nos conmovió la generosidad de nuestros vecinos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:indifference",
+          "w": "indifference",
+          "es": "indiferencia",
+          "pos": "n",
+          "emoji": "😶",
+          "ex": "His indifference to the problem made everyone angry.",
+          "exEs": "Su indiferencia ante el problema hizo enojar a todos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:selfishness",
+          "w": "selfishness",
+          "es": "egoísmo",
+          "pos": "n",
+          "emoji": "🙄",
+          "ex": "Her selfishness ruined the group project.",
+          "exEs": "Su egoísmo arruinó el proyecto de grupo.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:sensitivity",
+          "w": "sensitivity",
+          "es": "sensibilidad",
+          "pos": "n",
+          "emoji": "🌸",
+          "ex": "The topic needs to be handled with sensitivity.",
+          "exEs": "El tema hay que manejarlo con sensibilidad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:tenderness",
+          "w": "tenderness",
+          "es": "ternura",
+          "pos": "n",
+          "emoji": "🤗",
+          "ex": "She held the puppy with great tenderness.",
+          "exEs": "Cargó al cachorro con mucha ternura.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:tolerance",
+          "w": "tolerance",
+          "es": "tolerancia",
+          "pos": "n",
+          "emoji": "🕊️",
+          "ex": "Living in a big city teaches you tolerance.",
+          "exEs": "Vivir en una gran ciudad te enseña tolerancia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:modesty",
+          "w": "modesty",
+          "es": "modestia",
+          "pos": "n",
+          "emoji": "🙂",
+          "ex": "Despite winning the prize, she spoke with great modesty.",
+          "exEs": "A pesar de ganar el premio, habló con gran modestia.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:fairness",
+          "w": "fairness",
+          "es": "imparcialidad, justicia",
+          "pos": "n",
+          "emoji": "⚖️",
+          "ex": "Students respect the teacher for her fairness.",
+          "exEs": "Los estudiantes respetan a la profesora por su imparcialidad.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:decency",
+          "w": "decency",
+          "es": "decencia, honradez",
+          "pos": "n",
+          "emoji": "🤝",
+          "ex": "He had the decency to apologize in person.",
+          "exEs": "Tuvo la decencia de disculparse en persona.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:selflessness",
+          "w": "selflessness",
+          "es": "generosidad desinteresada, abnegación",
+          "pos": "n",
+          "emoji": "🫶",
+          "ex": "The nurses' selflessness during the crisis inspired everyone.",
+          "exEs": "La abnegación de las enfermeras durante la crisis inspiró a todos.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-91:trustworthiness",
+          "w": "trustworthiness",
+          "es": "confiabilidad",
+          "pos": "n",
+          "emoji": "🔐",
+          "ex": "Trustworthiness is the most important quality in a business partner.",
+          "exEs": "La confiabilidad es la cualidad más importante en un socio.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 13,
+      "tip_es": "Muchos valores tienen un adjetivo relacionado: discretion → discreet, generosity → generous, tolerance → tolerant, indifference → indifferent, modesty → modest."
+    },
+    {
+      "id": "b2-vb-92",
+      "order": 92,
+      "cefr": "B2",
+      "title": {
+        "en": "Living abroad",
+        "es": "Vivir en el extranjero"
+      },
+      "theme": "living-abroad",
+      "unit": {
+        "level": "B2",
+        "n": 12
+      },
+      "refs": [],
+      "words": [
+        {
+          "id": "b2-vb-92:adjust to",
+          "w": "adjust to",
+          "es": "adaptarse a",
+          "pos": "v",
+          "emoji": "🔧",
+          "ex": "It took me months to adjust to the cold weather.",
+          "exEs": "Me tomó meses adaptarme al clima frío.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:get accustomed to",
+          "w": "get accustomed to",
+          "es": "acostumbrarse a",
+          "pos": "phr",
+          "emoji": "🧳",
+          "ex": "It takes time to get accustomed to eating dinner at nine.",
+          "exEs": "Toma tiempo acostumbrarse a comer a las nueve de la noche.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:become aware of",
+          "w": "become aware of",
+          "es": "darse cuenta de, tomar conciencia de",
+          "pos": "phr",
+          "emoji": "💡",
+          "ex": "Abroad, you quickly become aware of your own accent.",
+          "exEs": "En el exterior, rápidamente tomas conciencia de tu propio acento.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:be familiar with",
+          "w": "be familiar with",
+          "es": "estar familiarizado con",
+          "pos": "phr",
+          "emoji": "🗺️",
+          "ex": "Before you travel, try to be familiar with the local customs.",
+          "exEs": "Antes de viajar, procura estar familiarizado con las costumbres locales.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:participate in",
+          "w": "participate in",
+          "es": "participar en",
+          "pos": "v",
+          "emoji": "🙋‍♀️",
+          "ex": "Exchange students can participate in many cultural activities.",
+          "exEs": "Los estudiantes de intercambio pueden participar en muchas actividades culturales.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:be scared of",
+          "w": "be scared of",
+          "es": "tener miedo de",
+          "pos": "phr",
+          "emoji": "😨",
+          "ex": "It's normal to be scared of speaking on the phone at first.",
+          "exEs": "Es normal tener miedo de hablar por teléfono al principio.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:be excited about",
+          "w": "be excited about",
+          "es": "estar emocionado por",
+          "pos": "phr",
+          "emoji": "🤩",
+          "ex": "It's natural to be excited about a semester abroad.",
+          "exEs": "Es natural estar emocionado por un semestre en el exterior.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:culturally aware",
+          "w": "culturally aware",
+          "es": "culturalmente consciente",
+          "pos": "adj",
+          "emoji": "🌍",
+          "ex": "A culturally aware traveller learns a few words of the local language.",
+          "exEs": "Un viajero culturalmente consciente aprende algunas palabras del idioma local.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:nonjudgmental",
+          "w": "nonjudgmental",
+          "es": "que no juzga",
+          "pos": "adj",
+          "emoji": "🫶",
+          "ex": "Try to be nonjudgmental about other people's food.",
+          "exEs": "Trata de no juzgar la comida de otras personas.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:self-assured",
+          "w": "self-assured",
+          "es": "seguro de sí mismo",
+          "pos": "adj",
+          "emoji": "😌",
+          "ex": "She came back from her year abroad confident and self-assured.",
+          "exEs": "Volvió de su año en el exterior segura de sí misma.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:self-aware",
+          "w": "self-aware",
+          "es": "consciente de sí mismo",
+          "pos": "adj",
+          "emoji": "🪞",
+          "ex": "Being self-aware helps you notice your own cultural habits.",
+          "exEs": "Ser consciente de ti mismo te ayuda a notar tus propias costumbres culturales.",
+          "level": "B2"
+        },
+        {
+          "id": "b2-vb-92:self-reliant",
+          "w": "self-reliant",
+          "es": "autosuficiente",
+          "pos": "adj",
+          "emoji": "🎒",
+          "ex": "Travelling alone teaches you to be self-reliant.",
+          "exEs": "Viajar solo te enseña a ser autosuficiente.",
+          "level": "B2"
+        }
+      ],
+      "activities": [
+        "listen",
+        "match",
+        "gap",
+        "sort",
+        "speak",
+        "quiz"
+      ],
+      "size": 12,
+      "tip_es": "Muchas expresiones terminan en preposición (adjust to, get accustomed to, participate in) y, si sigue un verbo, va en -ing: get accustomed to living alone. Self- forma adjetivos sobre uno mismo: self-aware, self-reliant."
     }
   ]
 }

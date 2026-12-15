@@ -2475,5 +2475,180 @@
     }
    ]
   }
+ ],
+ "B2-1-3": [
+  {
+   "kind": "choose",
+   "title": "¿Qué preposición lleva?",
+   "question": "¿Qué frase usas?",
+   "branches": [
+    {
+     "if": "Una ventaja o desventaja",
+     "use": "the upside / downside of + -ing",
+     "example": "The **downside of living** alone is the silence."
+    },
+    {
+     "if": "Lo mejor, lo peor, lo difícil",
+     "use": "the best / worst / hard part about + -ing",
+     "example": "The **hard part about moving** is packing."
+    },
+    {
+     "if": "El secreto para lograrlo",
+     "use": "the trick / secret / key to + -ing",
+     "example": "The **key to saving** money is planning."
+    },
+    {
+     "if": "Un problema concreto",
+     "use": "one problem / difficulty with + sustantivo o -ing",
+     "example": "**One problem with** big families is noise."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "To como preposición",
+   "items": [
+    {
+     "a": "The secret to staying calm is breathing.",
+     "b": "The secret to stay calm is breathing.",
+     "note": "La segunda está mal: después de the secret to va -ing."
+    },
+    {
+     "a": "The trick is to start early.",
+     "b": "The trick to starting early is a good alarm.",
+     "note": "Después de is puedes usar to + verbo; después de the trick to, -ing."
+    },
+    {
+     "a": "The downside of having pets is the cost.",
+     "b": "The downside of having pets are the cost.",
+     "note": "El verbo concuerda con the downside (singular): is."
+    }
+   ]
+  }
+ ],
+ "B2-5-2": [
+  {
+   "kind": "transform",
+   "title": "De las palabras exactas al reporte",
+   "steps": [
+    {
+     "label": "Directo",
+     "sentence": "“**I’m** starting a new job **tomorrow**.”"
+    },
+    {
+     "label": "Pronombre",
+     "sentence": "Ana said **she** was starting a new job tomorrow.",
+     "change": "I pasa a she: ahora cuentas tú, no Ana."
+    },
+    {
+     "label": "Tiempo verbal",
+     "sentence": "Ana said she **was starting** a new job tomorrow.",
+     "change": "El presente continuo retrocede a pasado continuo."
+    },
+    {
+     "label": "Palabra de tiempo",
+     "sentence": "Ana said she was starting a new job **the next day**.",
+     "change": "Tomorrow pasa a the next day si lo cuentas otro día."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Qué tipo de frase reportas?",
+   "question": "¿Qué dijo la persona?",
+   "branches": [
+    {
+     "if": "Una afirmación",
+     "use": "say / tell + persona + (that) + oración",
+     "example": "She **told me (that)** she was tired."
+    },
+    {
+     "if": "Una pregunta de sí o no",
+     "use": "ask + if / whether + orden normal",
+     "example": "He **asked if** I was coming."
+    },
+    {
+     "if": "Una pregunta con wh-",
+     "use": "ask + wh- + orden normal",
+     "example": "They **asked where** we lived."
+    },
+    {
+     "if": "Una orden o un pedido",
+     "use": "tell / ask + persona + (not) to + verbo",
+     "example": "She **told us not to** touch it."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Say o tell",
+   "items": [
+    {
+     "a": "She said that she was busy.",
+     "b": "She told me that she was busy.",
+     "note": "Say no lleva persona directa; tell siempre la lleva."
+    },
+    {
+     "a": "He said to me that he was sorry.",
+     "b": "He told me he was sorry.",
+     "note": "Si quieres poner la persona con say, usa to: said to me."
+    },
+    {
+     "a": "She told me to wait.",
+     "b": "She said me to wait.",
+     "note": "La segunda está mal: para órdenes usa tell / ask + persona + to."
+    }
+   ]
+  }
+ ],
+ "B2-11-2": [
+  {
+   "kind": "choose",
+   "title": "¿If so o if not?",
+   "question": "¿Qué respuesta imaginas?",
+   "branches": [
+    {
+     "if": "La persona dice que sí",
+     "use": "If so, + pregunta o instrucción",
+     "example": "Have you been robbed? **If so**, did you call the police?"
+    },
+    {
+     "if": "La persona dice que no",
+     "use": "If not, + pregunta o instrucción",
+     "example": "Is the bill right? **If not**, call the waiter."
+    },
+    {
+     "if": "Quieres algo más fuerte",
+     "use": "X, if not Y",
+     "example": "It took weeks, **if not** months."
+    },
+    {
+     "if": "Una condición general",
+     "use": "if possible / if necessary",
+     "example": "**If possible**, bring a copy."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Lo que no se dice",
+   "items": [
+    {
+     "a": "Do you agree? If so, why?",
+     "b": "Do you agree? If yes, why?",
+     "note": "En inglés no se usa if yes: la forma es if so."
+    },
+    {
+     "a": "Can you come? If not, tell me.",
+     "b": "Can you come? If no, tell me.",
+     "note": "Para la respuesta negativa usa if not."
+    },
+    {
+     "a": "It costs hundreds, if not thousands.",
+     "b": "It costs thousands, if not hundreds.",
+     "note": "Con “if not” la segunda idea debe ser más fuerte."
+    }
+   ]
+  }
  ]
 }

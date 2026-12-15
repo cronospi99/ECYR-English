@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — B2 GUIADO POR PASSAGES 1: GRAMÁTICA, VOCABULARIO Y ESCRITURA QUE FALTABAN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Gramática nueva (grammar-plus-b2.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 2 diálogos y 3 preguntas de test:
+  1. Unidad 1: Pros and cons (the downside of…, the trick to… + gerund).
+  2. Unidad 5: Reported speech (afirmaciones, preguntas y peticiones), el
+     tema central del libro que no estaba en el B2.
+  3. Unidad 11: Short conditionals (if so, if not).
+- Class Wars: 14 preguntas nuevas de esos tres temas (367 en total).
+- Banco de vocabulario: 25 lecciones nuevas (b2-vb-68 a b2-vb-92, 325
+  palabras y expresiones), todas ligadas a su unidad: personalidades,
+  tipos de familia, ciudades y calidad de vida, sueño, estilos de
+  conversación, noticias, tecnología, creatividad, encajar, quejas, valores,
+  vivir en el exterior, y expresiones útiles para especular, dar consejos,
+  empezar y terminar conversaciones, contar historias, opinar, quejarse con
+  cortesía, etc. Sin palabras repetidas con otras lecciones o niveles
+  (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: topic sentences, brainstorming, mind map, topic sentences
+  efectivas, outline, narración, reseña de producto, nuevos párrafos,
+  supporting statements, mensaje de queja, thesis statement y conclusiones
+  con conectores. Cada una con modelo original y criterios.
+
+======================================================================
 DICIEMBRE 2026 — B2 UNIDAD 10: OMISIÓN DE PRONOMBRES RELATIVOS Y DOS TEMAS NUEVOS
 ======================================================================
 
