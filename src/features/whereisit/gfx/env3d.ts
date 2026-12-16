@@ -16,6 +16,10 @@ export interface Look {
   sky: [number, number];
   fog?: { color: number; near: number; far: number };
   exposure: number;
+  /** colours of the light that bounces around the scene (top, horizon, ground): tints the reflections and the soft fill */
+  env: [number, number, number];
+  /** indoors: where the back wall stands and how far the side walls are, for the soft occlusion in the corners */
+  room?: { wallZ: number; side: number };
 }
 
 type RoomStyle = 'living' | 'kitchen' | 'classroom' | 'bathroom' | 'bedroom' | 'office';
@@ -189,6 +193,8 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
     sun: { dir: [-0.55, 1, 0.75], color: 0xfff0d8, intensity: 2.4 },
     hemi: { sky: 0xfff6e8, ground: 0x9a7a5a, intensity: 1.15 },
     sky: [0xf7e3bb, 0xf7e3bb], exposure: 1.0,
+    env: [0xfbf8f2, WALL[style].c, FLOOR[style].c],
+    room: { wallZ: z0, side: sideX(w) },
   };
 }
 
@@ -219,6 +225,7 @@ function street(b: Builder, w: World): Look {
     sun: { dir: [0.45, 1, 0.65], color: 0xfff2dc, intensity: 2.7 },
     hemi: { sky: 0xd5ebff, ground: 0x8c8a82, intensity: 1.2 },
     sky: [0x6fb8ee, 0xd9eefc], fog: { color: 0xd9eefc, near: 45, far: 130 }, exposure: 1.0,
+    env: [0x6fb8ee, 0xd9eefc, 0xa9a59c],
   };
 }
 
@@ -300,6 +307,7 @@ function park(b: Builder, w: World): Look {
     sun: { dir: [-0.45, 1, 0.6], color: 0xfff3d6, intensity: 2.8 },
     hemi: { sky: 0xd8efff, ground: 0x6d8f4d, intensity: 1.15 },
     sky: [0x6fbcef, 0xe3f3fd], fog: { color: 0xe3f3fd, near: 35, far: 120 }, exposure: 1.0,
+    env: [0x6fbcef, 0xe3f3fd, 0x6aa84c],
   };
 }
 
@@ -342,5 +350,6 @@ function yard(b: Builder, w: World): Look {
     sun: { dir: [-0.5, 1, 0.55], color: 0xfff1d0, intensity: 2.8 },
     hemi: { sky: 0xd8efff, ground: 0x6d8f4d, intensity: 1.15 },
     sky: [0x78c3f2, 0xe6f4fd], fog: { color: 0xe6f4fd, near: 30, far: 110 }, exposure: 1.0,
+    env: [0x78c3f2, 0xe6f4fd, 0x6aa84c],
   };
 }

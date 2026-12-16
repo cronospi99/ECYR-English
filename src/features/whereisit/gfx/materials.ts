@@ -6,8 +6,8 @@
  */
 import { BackSide, CustomBlending, DoubleSide, GreaterDepth, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, ZeroFactor, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
-  bumpMap, Fn, If, abs, attribute, clamp, dot, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
-  positionLocal, positionViewDirection, pow, sin, smoothstep, step, uniform, uv, vec3, max,
+  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
+  positionLocal, positionViewDirection, positionWorld, pow, sin, smoothstep, step, uniform, uv, vec3, max,
 } from 'three/tsl';
 
 type N = Node;
@@ -202,14 +202,32 @@ function patternHeight(scale: number) {
 }
 
 /**
+ * Soft occlusion where the room's planes meet: the floor darkens along the walls, the walls along the floor and in
+ * the corners, and the wall fades a little towards the ceiling (the light comes from the room, not from above).
+ * It is analytic (no extra pass), so phones get it too. `on` is 0 outdoors; set per scene by the engine.
+ */
+export const roomU = { wallZ: uniform(0), side: uniform(5), on: uniform(0) };
+function roomOcclusion() {
+  return Fn(() => {
+    const p = positionWorld as any;
+    const fall = (d: any) => exp(max(d, 0).div(0.42).negate());
+    const fy = fall(p.y), fz = fall(p.z.sub(roomU.wallZ)), fx = fall(roomU.side.sub(abs(p.x)));
+    const corner = fy.mul(fz).add(fy.mul(fx)).add(fz.mul(fx)).add(fx.mul(fy).mul(fz).mul(0.5));
+    const top = smoothstep(1.7, 3.8, p.y).mul(fz).mul(0.14);
+    return oneMinus(clamp(corner.mul(0.36).add(top), 0, 0.45).mul(roomU.on));
+  })();
+}
+
+/**
  * Opaque PBR material for merged geometry. `scale` converts local units to pattern units (1 for the static scene in
  * metres; objects are modelled 1 unit tall). `opacity` (uniform) is used by the fading container fronts.
  */
-export function uberMaterial(opts: { scale?: number; lite?: boolean; bump?: number; opacity?: UniformNode<'float', number> } = {}) {
+export function uberMaterial(opts: { scale?: number; lite?: boolean; bump?: number; room?: boolean; opacity?: UniformNode<'float', number> } = {}) {
   const m = new MeshStandardNodeMaterial();
   const sc = opts.scale ?? 1;
   if (opts.bump && !opts.lite) m.normalNode = bumpMap(patternHeight(sc)(), float(opts.bump));
-  m.colorNode = opts.lite ? col() : patternColor(sc)();
+  const base = opts.lite ? col() : patternColor(sc)();
+  m.colorNode = opts.room ? (base as any).mul(roomOcclusion()) : base;
   m.roughnessNode = clamp(opts.lite ? (pbr() as any).x : patternRough(sc)(), 0.04, 1);
   m.metalnessNode = (pbr() as any).y;
   if (opts.opacity) {

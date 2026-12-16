@@ -4,6 +4,10 @@
  */
 export const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 export const isIOS = () => typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+/** Debug / captures: `?wiifx=off` draws without the occlusion pass, `hq` keeps it even on a slow machine, `lite` uses the phone path. */
+export const fxParam = (): string | null => {
+  try { return typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('wiifx'); } catch { return null; }
+};
 export const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let can: boolean | null = null;
