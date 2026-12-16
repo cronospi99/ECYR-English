@@ -2,14 +2,14 @@ import { test } from '@playwright/test';
 import { open } from './helpers';
 
 // Solo para ramas de prueba (no va a main): foto de cada escena 3D de Where Is It, impresa en el registro. Nunca falla.
-const SCENES = ['living-room', 'bedroom', 'kitchen', 'bathroom', 'office', 'classroom', 'park', 'yard', 'street'];
+const SCENES = ['living-room', 'kitchen', 'bedroom', 'park'];
 for (const sc of SCENES) {
   test(`foto 3D ${sc}`, async ({ page }, info) => {
     test.setTimeout(150_000);
     const proj = info.project.name;
-    if (proj === 'desktop') await page.setViewportSize({ width: 960, height: 600 });
+    if (proj === 'desktop') await page.setViewportSize({ width: 640, height: 420 });
     const logs: string[] = [];
-    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.text().slice(0, 160)); });
+    page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning' || /wii3d/.test(m.text())) logs.push(m.text().slice(0, 160)); });
     try {
       await open(page, `/games/where-is-it?scene=${sc}${proj === 'desktop' ? '&wiifx=hq' : ''}`);
       await page.getByTestId('wii-start').click();
@@ -24,9 +24,9 @@ for (const sc of SCENES) {
       const n = Math.ceil(b64.length / 6000);
       for (let i = 0; i < n; i++) console.log(`SHOT ${proj} ${sc} ${i}/${n} ${b64.slice(i * 6000, (i + 1) * 6000)}`);
       const st = await page.evaluate(() => (window as unknown as { __wiiStats?: unknown }).__wiiStats ?? null);
-      console.log(`STATS ${proj} ${sc} ${JSON.stringify(st)} ${logs.slice(0, 5).join(' | ')}`);
+      console.log(`STATS ${proj} ${sc} ${JSON.stringify(st)} ${logs.filter((l) => !/Service Worker|requestFullscreen/.test(l)).slice(0, 8).join(' | ')}`);
     } catch (e) {
-      console.log(`SHOTERR ${proj} ${sc} ${String(e).slice(0, 200)} ${logs.slice(0, 5).join(' | ')}`);
+      console.log(`SHOTERR ${proj} ${sc} ${String(e).slice(0, 200)} ${logs.filter((l) => !/Service Worker|requestFullscreen/.test(l)).slice(0, 8).join(' | ')}`);
     }
   });
 }
