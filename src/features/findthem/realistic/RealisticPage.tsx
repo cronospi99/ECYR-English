@@ -105,6 +105,7 @@ function Stage({ onExit }: { onExit: () => void }) {
   const sceneRef = useRef<PlazaScene | null>(null);
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [errorDetail, setErrorDetail] = useState('');
   const [rounds, setRounds] = useState<Prompt[]>(makeRounds);
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState(0);
@@ -137,7 +138,11 @@ function Stage({ onExit }: { onExit: () => void }) {
         window.__ecyrRocketboxDebug = { counts: mod.engineCounts, cache: mod.cacheStats };
         setStatus('ready');
       } catch (e) {
-        if (alive) { console.warn('[rocketbox] no se pudo iniciar la escena 3D', e); setStatus('error'); }
+        if (alive) {
+          console.warn('[rocketbox] no se pudo iniciar la escena 3D', e);
+          setErrorDetail(e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+          setStatus('error');
+        }
       }
     })();
     return () => {
@@ -205,6 +210,7 @@ function Stage({ onExit }: { onExit: () => void }) {
           <div>
             <p className="text-[18px] font-black">{t('The 3D scene could not start on this device.', 'La escena 3D no pudo iniciar en este dispositivo.')}</p>
             <button type="button" onClick={onExit} className="mt-4 h-12 rounded-2xl bg-white px-6 font-black text-[#10204a]">{t('Back', 'Volver')}</button>
+            {showStats && errorDetail && <p className="mt-3 max-w-[520px] font-mono text-[12px] opacity-80" data-testid="rb-error-detail">{errorDetail}</p>}
           </div>
         </div>
       )}
