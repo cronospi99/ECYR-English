@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — REGISTRO DE ERRORES: PÁGINAS CAÍDAS TRAS PUBLICAR Y CON EL TRADUCTOR
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos ni audios).
+
+- Pestañas abiertas antes de publicar una versión ("Failed to fetch dynamically
+  imported module", "Importing a module script failed"): cada publicación
+  escribe /version.json; la app lo consulta al volver a la pestaña y cada 5
+  minutos, y al cambiar de página con una versión nueva publicada carga la
+  página completa. Si un archivo falta, se reintenta o se recarga sola sin
+  mostrar la página caída. Con conexión lenta el service worker ya no sirve
+  la copia vieja en esa recarga (era lo que dejaba el error a la vista).
+- "insertBefore" / "removeChild" en Perfil y YouDraw: el traductor del
+  navegador cambia el texto por debajo de React; src/lib/domGuard.ts evita
+  que eso tumbe la página. El registro marca "[translated]" cuando pasa.
+- Admin → Errores: los fallos de archivos se agrupan en uno solo, lo ya
+  corregido pasa a "Corregidos y resueltos" (vuelve arriba si se repite en
+  una versión nueva) y cada error se puede marcar como resuelto. Las fallas de
+  conexión y de pestañas viejas ya no se registran como errores de la app.
+
+
+======================================================================
 DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: LINGUASKILL Y GEP, Y TOEFL E iTEP AL NIVEL DEL IELTS SIMULATOR
 ======================================================================
 

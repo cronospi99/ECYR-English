@@ -18,10 +18,27 @@ function apiInDev(): Plugin {
   };
 }
 
+// Changes on every build: added to the game modules' address so a new deploy is never served from the browser cache.
+const BUILD_ID = Date.now().toString(36);
+
+/**
+ * Writes dist/version.json with this build's id. Open tabs read it to learn that a newer deploy is
+ * live and switch to it on their next page change (src/lib/versionWatch.ts) instead of asking for
+ * lazy files that no longer exist. vercel.json serves it uncached.
+ */
+function emitVersion(): Plugin {
+  return {
+    name: 'ecyr-emit-version',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ id: BUILD_ID }) });
+    },
+  };
+}
+
 export default defineConfig({
-  // Changes on every build: added to the game modules' address so a new deploy is never served from the browser cache.
-  define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
-  plugins: [react(), tailwindcss(), apiInDev()],
+  define: { __BUILD_ID__: JSON.stringify(BUILD_ID) },
+  plugins: [react(), tailwindcss(), apiInDev(), emitVersion()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

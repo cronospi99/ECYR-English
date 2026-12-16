@@ -3,9 +3,11 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { PageLoader } from './components/ui/Misc';
 import { RouteError } from './features/RouteError';
+import { retryImport } from './lib/chunks';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
-  const C = lazy(load);
+  // A file missing after a deploy reloads quietly instead of crashing the page (lib/chunks.ts).
+  const C = lazy(retryImport(load));
   return (
     <Suspense fallback={<PageLoader />}>
       <C />

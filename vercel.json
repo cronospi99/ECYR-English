@@ -11,7 +11,7 @@
   "cleanUrls": false,
   "rewrites": [
     {
-      "source": "/((?!api/|modules/|vendor/|covers/|grammar/|avatars/|assets/|audio/|visuals/|icon-|apple-touch-icon|favicon\\.svg|logo\\.svg|manifest\\.webmanifest|sw\\.js|robots\\.txt).*)",
+      "source": "/((?!api/|modules/|vendor/|covers/|grammar/|avatars/|assets/|audio/|visuals/|icon-|apple-touch-icon|favicon\\.svg|logo\\.svg|manifest\\.webmanifest|sw\\.js|version\\.json|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],
@@ -49,6 +49,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
         }
       ]
     },

@@ -9,10 +9,14 @@
  *
  * Design: never throws, never blocks the UI. Same error only once per page load, at most
  * MAX_PER_LOAD rows per page load, sent in one small batch. If the table is missing
- * (404/403) it stops for an hour. PRIVACY: message, stack, path without query/hash,
+ * (404/403) it stops for an hour. Not recorded, because nothing is broken: anything once the page
+ * has started reloading onto a new deploy (lib/chunks.ts), and a page file that fails while the
+ * device says it is offline. When the browser has translated the page (Chrome's translator edits
+ * the page behind React's back), the browser field says so. PRIVACY: message, stack, path without query/hash,
  * browser and build id only.
  */
 import { supabase, supabaseConfig } from './supabase';
+import { isChunkError, reloadPending } from './chunks';
 
 declare const __BUILD_ID__: string;
 
@@ -76,10 +80,23 @@ function describe(err: unknown): { message: string; stack: string | null } {
   }
 }
 
+/** Chrome/Edge's built-in translator marks the page it has translated. */
+function translated(): boolean {
+  try {
+    const c = document.documentElement.className;
+    return /\btranslated-(ltr|rtl)\b/.test(c) || !!document.querySelector('font[style*="vertical-align: inherit"]');
+  } catch {
+    return false;
+  }
+}
+
 /** Records one error. Safe to call anywhere, any time. */
 export function reportError(kind: Kind, err: unknown, where?: string): void {
   try {
     if (isOff()) return;
+    // The page is being replaced by the new deploy: whatever the old one hits now is not a bug.
+    if (reloadPending()) return;
+    if (isChunkError(err) && navigator.onLine === false) return;
     const { message: raw, stack } = describe(err);
     const message = (raw || 'Unknown error').replace(/\s+/g, ' ').trim().slice(0, 500);
     if (IGNORE.some((r) => r.test(message) || (stack ? r.test(stack.split('\n')[1] ?? '') : false))) return;
@@ -92,7 +109,7 @@ export function reportError(kind: Kind, err: unknown, where?: string): void {
       stack: stack ? stack.slice(0, 4000) : null,
       path: (where ?? location.pathname).split(/[?#]/)[0]!.slice(0, 300),
       release: String(__BUILD_ID__).slice(0, 40),
-      browser: navigator.userAgent.slice(0, 300),
+      browser: `${navigator.userAgent.slice(0, 286)}${translated() ? ' [translated]' : ''}`,
     });
     clearTimeout(timer);
     timer = setTimeout(flush, FLUSH_MS);
