@@ -2632,5 +2632,620 @@
       "why_es": "Si una duración llega hasta un momento pasado, usa had been + -ing."
     },
     "tip_es": "Los verbos de estado (know, believe, own) no van en continuo: I had known the editor for years."
+  },
+  "B2-10-2": {
+    "icon": "✂️",
+    "purpose_es": "Para unir ideas sin repetir el pronombre relativo cuando no hace falta, como hablan los nativos.",
+    "idea_es": "En una cláusula relativa de objeto, who / that / which son opcionales. Si el pronombre es el sujeto de la cláusula, es obligatorio.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sustantivo",
+        "en": "The refund"
+      },
+      {
+        "role": "connector",
+        "label_es": "(that) opcional",
+        "en": "(that)"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto de la cláusula",
+        "en": "they"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "promised"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo principal",
+        "en": "never arrived"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "The refund they promised never arrived.",
+      "es": "El reembolso que prometieron nunca llegó."
+    },
+    "formula2": {
+      "title_es": "Pronombre sujeto: obligatorio",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "have"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a roommate"
+        },
+        {
+          "role": "connector",
+          "label_es": "who (no se quita)",
+          "en": "who"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo de la cláusula",
+          "en": "never cleans"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "the kitchen"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "I have a roommate who never cleans the kitchen.",
+        "es": "Tengo un compañero de apartamento que nunca limpia la cocina."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "La persona con la que me quejé fue muy amable.",
+      "en": "The person I complained to was very kind.",
+      "note_es": "En español el “que” nunca se omite; en inglés, si es objeto, se puede quitar y la preposición pasa al final."
+    },
+    "mistake": {
+      "wrong": "I have a neighbour plays loud music at night.",
+      "right": "I have a neighbour who plays loud music at night.",
+      "why_es": "“Who” es el sujeto de “plays”: sin él, la cláusula no tiene sujeto."
+    },
+    "tip_es": "Mira lo que viene después del pronombre: si es un sujeto (I, they, the company), puedes quitarlo; si es un verbo, déjalo."
+  },
+  "B2-10-3": {
+    "icon": "😤",
+    "purpose_es": "Para quejarte de hábitos que se repiten demasiado y te molestan.",
+    "idea_es": "Be + always / constantly / forever + -ing no habla de algo que pasa ahora, sino de algo que pasa una y otra vez y te irrita.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My flatmate"
+      },
+      {
+        "role": "be",
+        "label_es": "be",
+        "en": "is"
+      },
+      {
+        "role": "time",
+        "label_es": "always / constantly",
+        "en": "always"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo -ing",
+        "en": "eating"
+      },
+      {
+        "role": "object",
+        "label_es": "objeto",
+        "en": "my food"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "!"
+      }
+    ],
+    "example": {
+      "en": "My flatmate is always eating my food!",
+      "es": "¡Mi compañero de apartamento siempre se está comiendo mi comida!"
+    },
+    "formula2": {
+      "title_es": "Pregunta de reclamo: Why are you always + -ing?",
+      "parts": [
+        {
+          "role": "question",
+          "label_es": "por qué",
+          "en": "Why"
+        },
+        {
+          "role": "be",
+          "label_es": "be",
+          "en": "are"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "you"
+        },
+        {
+          "role": "time",
+          "label_es": "always",
+          "en": "always"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo -ing",
+          "en": "interrupting"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "me"
+        },
+        {
+          "role": "end",
+          "label_es": "interrogación",
+          "en": "?"
+        }
+      ],
+      "example": {
+        "en": "Why are you always interrupting me?",
+        "es": "¿Por qué siempre me estás interrumpiendo?"
+      }
+    },
+    "timeline": {
+      "type": "habit",
+      "label_es": "Se repite una y otra vez (y molesta)"
+    },
+    "compare": {
+      "es": "Siempre me está llamando al trabajo.",
+      "en": "He’s always calling me at work.",
+      "note_es": "Igual que en español, “siempre + estar + gerundio” suena a queja; “siempre llama” es solo un dato."
+    },
+    "mistake": {
+      "wrong": "She always is losing her keys.",
+      "right": "She’s always losing her keys.",
+      "why_es": "Always va entre be y el verbo en -ing."
+    },
+    "tip_es": "Los verbos de estado (know, believe, own) no entran en este patrón: “He always knows the answer.”"
+  },
+  "B2-10-4": {
+    "icon": "🕊️",
+    "purpose_es": "Para presentar una queja con cortesía, como algo que notaste y no como una acusación.",
+    "idea_es": "Seem / appear + to-infinitivo suavizan el reclamo sin cambiar los hechos. Para algo que ya pasó, usa to have + participio.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "there",
+        "en": "There"
+      },
+      {
+        "role": "verb",
+        "label_es": "seems / appears",
+        "en": "seems"
+      },
+      {
+        "role": "be",
+        "label_es": "to be",
+        "en": "to be"
+      },
+      {
+        "role": "noun",
+        "label_es": "el problema",
+        "en": "a mistake"
+      },
+      {
+        "role": "place",
+        "label_es": "dónde",
+        "en": "on my bill"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "There seems to be a mistake on my bill.",
+      "es": "Parece que hay un error en mi factura."
+    },
+    "formula2": {
+      "title_es": "Algo que ya pasó: seem + to have + participio",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "My payment"
+        },
+        {
+          "role": "verb",
+          "label_es": "seems",
+          "en": "seems"
+        },
+        {
+          "role": "aux",
+          "label_es": "to have",
+          "en": "to have"
+        },
+        {
+          "role": "verb",
+          "label_es": "participio",
+          "en": "gone through"
+        },
+        {
+          "role": "time",
+          "label_es": "cuántas veces",
+          "en": "twice"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "My payment seems to have gone through twice.",
+        "es": "Parece que mi pago se cobró dos veces."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "Me temo que parece haber un error.",
+      "en": "I’m afraid there seems to be a mistake.",
+      "note_es": "“I’m afraid” aquí es “lamento decirle”, no miedo. Con “there”, siempre “there seems to be”."
+    },
+    "mistake": {
+      "wrong": "There seems to have a mistake on the bill.",
+      "right": "There seems to be a mistake on the bill.",
+      "why_es": "Con “there” el patrón es “there seems to be + sustantivo”."
+    },
+    "tip_es": "Suaviza la entrada y luego pide la solución con claridad: “Could you correct it by Friday?”"
+  },
+  "B2-1-3": {
+    "icon": "⚖️",
+    "purpose_es": "Para hablar de las ventajas, desventajas y secretos de una situación de forma organizada.",
+    "idea_es": "Frases fijas como the downside of, the hard part about o the trick to terminan en preposición, así que el verbo que sigue va en -ing.",
+    "formula": [
+      {
+        "role": "noun",
+        "label_es": "la frase fija",
+        "en": "The downside"
+      },
+      {
+        "role": "particle",
+        "label_es": "preposición",
+        "en": "of"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo en -ing",
+        "en": "working"
+      },
+      {
+        "role": "place",
+        "label_es": "detalle",
+        "en": "from home"
+      },
+      {
+        "role": "be",
+        "label_es": "is",
+        "en": "is"
+      },
+      {
+        "role": "complement",
+        "label_es": "tu opinión",
+        "en": "that you never switch off"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "The downside of working from home is that you never switch off.",
+      "es": "La desventaja de trabajar desde casa es que nunca te desconectas."
+    },
+    "formula2": {
+      "title_es": "El secreto: the trick to / the key to + -ing",
+      "parts": [
+        {
+          "role": "noun",
+          "label_es": "la frase fija",
+          "en": "The trick"
+        },
+        {
+          "role": "particle",
+          "label_es": "to (preposición)",
+          "en": "to"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo en -ing",
+          "en": "sharing"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "a flat"
+        },
+        {
+          "role": "be",
+          "label_es": "is",
+          "en": "is"
+        },
+        {
+          "role": "complement",
+          "label_es": "el consejo",
+          "en": "agreeing on the rules early"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The trick to sharing a flat is agreeing on the rules early.",
+        "es": "El truco para compartir apartamento es ponerse de acuerdo en las reglas desde el principio."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "El secreto para mantenerse joven es reírse mucho.",
+      "en": "The secret to staying young is laughing a lot.",
+      "note_es": "En español decimos “para + infinitivo”; en inglés “to” aquí es preposición y pide -ing."
+    },
+    "mistake": {
+      "wrong": "The trick to make friends is joining a club.",
+      "right": "The trick to making friends is joining a club.",
+      "why_es": "“To” pertenece a la frase (the trick to), igual que en look forward to: va seguido de -ing."
+    },
+    "tip_es": "Úsalas en pareja para comparar: “The upside of… is…, but the downside is…”."
+  },
+  "B2-5-2": {
+    "icon": "🗣️",
+    "purpose_es": "Para contar lo que otra persona dijo, preguntó o pidió, sin citar sus palabras exactas.",
+    "idea_es": "Con un verbo en pasado (said, told, asked) el tiempo retrocede un paso, cambian los pronombres y las palabras de tiempo, y las preguntas pierden el orden de pregunta.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "quién habló",
+        "en": "Carla"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo para reportar",
+        "en": "told"
+      },
+      {
+        "role": "object",
+        "label_es": "a quién",
+        "en": "me"
+      },
+      {
+        "role": "connector",
+        "label_es": "that (opcional)",
+        "en": "that"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "she"
+      },
+      {
+        "role": "verb",
+        "label_es": "un paso atrás",
+        "en": "was moving"
+      },
+      {
+        "role": "place",
+        "label_es": "dónde",
+        "en": "to Lisbon"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Carla told me that she was moving to Lisbon.",
+      "es": "Carla me dijo que se iba a vivir a Lisboa."
+    },
+    "formula2": {
+      "title_es": "Pregunta reportada: if / whether + orden de afirmación",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "He"
+        },
+        {
+          "role": "verb",
+          "label_es": "asked",
+          "en": "asked"
+        },
+        {
+          "role": "object",
+          "label_es": "a quién",
+          "en": "me"
+        },
+        {
+          "role": "connector",
+          "label_es": "if / whether",
+          "en": "if"
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "I"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo en pasado",
+          "en": "could help"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "him"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "He asked me if I could help him.",
+        "es": "Me preguntó si lo podía ayudar."
+      }
+    },
+    "timeline": {
+      "type": "past-point",
+      "label_es": "Lo que se dijo antes, contado ahora"
+    },
+    "compare": {
+      "es": "Me dijo que no me preocupara.",
+      "en": "She told me not to worry.",
+      "note_es": "Una orden o un consejo reportado va con tell / ask + persona + (not) to + verbo, no con “that”."
+    },
+    "mistake": {
+      "wrong": "He asked me where was the station.",
+      "right": "He asked me where the station was.",
+      "why_es": "La pregunta reportada ya no es pregunta: sujeto antes del verbo y sin signo de interrogación."
+    },
+    "tip_es": "Si lo que se dijo sigue siendo cierto, puedes dejar el tiempo igual: “She said the museum opens at nine.”"
+  },
+  "B2-11-2": {
+    "icon": "🔀",
+    "purpose_es": "Para seguir una pregunta sin repetir toda la condición: si la respuesta es sí, o si es no.",
+    "idea_es": "If so = si la respuesta es sí. If not = si la respuesta es no. Reemplazan una condición completa que ya mencionaste.",
+    "formula": [
+      {
+        "role": "question",
+        "label_es": "la pregunta",
+        "en": "Have you ever found a wallet?"
+      },
+      {
+        "role": "connector",
+        "label_es": "si la respuesta es sí",
+        "en": "If so,"
+      },
+      {
+        "role": "question",
+        "label_es": "palabra interrogativa",
+        "en": "what"
+      },
+      {
+        "role": "aux",
+        "label_es": "auxiliar",
+        "en": "did"
+      },
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "you"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "do"
+      },
+      {
+        "role": "end",
+        "label_es": "signo",
+        "en": "?"
+      }
+    ],
+    "example": {
+      "en": "Have you ever found a wallet? If so, what did you do?",
+      "es": "¿Alguna vez has encontrado una billetera? Si es así, ¿qué hiciste?"
+    },
+    "formula2": {
+      "title_es": "Si la respuesta es no: if not",
+      "parts": [
+        {
+          "role": "question",
+          "label_es": "la pregunta",
+          "en": "Can you come?"
+        },
+        {
+          "role": "connector",
+          "label_es": "si la respuesta es no",
+          "en": "If not,"
+        },
+        {
+          "role": "verb",
+          "label_es": "instrucción",
+          "en": "send"
+        },
+        {
+          "role": "object",
+          "label_es": "a quién",
+          "en": "someone"
+        },
+        {
+          "role": "complement",
+          "label_es": "en tu lugar",
+          "en": "in your place"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "Can you come? If not, send someone in your place.",
+        "es": "¿Puedes venir? Si no, manda a alguien en tu lugar."
+      }
+    },
+    "timeline": {
+      "type": "none",
+      "label_es": ""
+    },
+    "compare": {
+      "es": "¿Estás de acuerdo? Si es así, explica por qué.",
+      "en": "Do you agree? If so, explain why.",
+      "note_es": "No traduzcas “si sí” ni “si no” palabra por palabra: en inglés se dice if so / if not, nunca if yes / if no."
+    },
+    "mistake": {
+      "wrong": "Do you agree? If yes, explain why.",
+      "right": "Do you agree? If so, explain why.",
+      "why_es": "La forma correcta para la respuesta afirmativa es “if so”."
+    },
+    "tip_es": "Pon una coma después de If so / If not cuando abren la oración."
   }
 }

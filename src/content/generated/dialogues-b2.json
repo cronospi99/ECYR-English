@@ -3666,6 +3666,408 @@
    ]
   }
  ],
+ "B2-10-2": [
+  {
+   "title": "The sofa that never came",
+   "titleEs": "El sofá que nunca llegó",
+   "scene": "🛋️ En Bogotá: Daniela le cuenta a su amigo Rhys un problema con una tienda en línea.",
+   "cast": [
+    {
+     "name": "Daniela",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Rhys",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Daniela",
+     "line": "The sofa I ordered in March still hasn’t arrived.",
+     "es": "El sofá que pedí en marzo todavía no ha llegado."
+    },
+    {
+     "sp": "Rhys",
+     "line": "Did you call the company you bought it from?",
+     "es": "¿Llamaste a la empresa a la que se lo compraste?"
+    },
+    {
+     "sp": "Daniela",
+     "line": "Yes, but the agent I spoke to just read from a script.",
+     "es": "Sí, pero el agente con el que hablé solo leía un guion."
+    },
+    {
+     "sp": "Rhys",
+     "line": "Ask for someone who can actually make a decision.",
+     "es": "Pide hablar con alguien que de verdad pueda tomar una decisión."
+    },
+    {
+     "sp": "Daniela",
+     "line": "Good idea. All I want is my money back.",
+     "es": "Buena idea. Lo único que quiero es que me devuelvan la plata."
+    }
+   ]
+  },
+  {
+   "title": "A noisy neighbour",
+   "titleEs": "Un vecino ruidoso",
+   "scene": "🏢 En un edificio de Dublín: Aoife y Mateo hablan en el ascensor.",
+   "cast": [
+    {
+     "name": "Aoife",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Mateo",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Aoife",
+     "line": "Is it you who plays the drums at midnight?",
+     "es": "¿Eres tú el que toca la batería a medianoche?"
+    },
+    {
+     "sp": "Mateo",
+     "line": "No! It’s the guy who moved into 4B last month.",
+     "es": "¡No! Es el tipo que se mudó al 4B el mes pasado."
+    },
+    {
+     "sp": "Aoife",
+     "line": "The complaint I sent to the building manager got no answer.",
+     "es": "La queja que le mandé al administrador no tuvo respuesta."
+    },
+    {
+     "sp": "Mateo",
+     "line": "The manager we have now never answers anything.",
+     "es": "El administrador que tenemos ahora nunca responde nada."
+    },
+    {
+     "sp": "Aoife",
+     "line": "Then let’s write a letter that everyone on the floor signs.",
+     "es": "Entonces escribamos una carta que firmen todos los del piso."
+    }
+   ]
+  },
+  {
+   "title": "The hotel bill",
+   "titleEs": "La cuenta del hotel",
+   "scene": "🏨 En la recepción de un hotel en Cartagena: Laura, la huésped, habla con Sam, el recepcionista.",
+   "cast": [
+    {
+     "name": "Laura",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Sam",
+     "voice": "male",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Laura",
+     "line": "There’s a charge on this bill I don’t recognise.",
+     "es": "Hay un cobro en esta cuenta que no reconozco."
+    },
+    {
+     "sp": "Sam",
+     "line": "Let me see. It’s for the minibar in the room you stayed in.",
+     "es": "Déjeme ver. Es del minibar de la habitación en la que se quedó."
+    },
+    {
+     "sp": "Laura",
+     "line": "But the minibar we had was locked the whole time.",
+     "es": "Pero el minibar que teníamos estuvo cerrado todo el tiempo."
+    },
+    {
+     "sp": "Sam",
+     "line": "I’ll check with the colleague who cleaned the room.",
+     "es": "Voy a consultar con el compañero que limpió la habitación."
+    },
+    {
+     "sp": "Laura",
+     "line": "Thank you. The only thing we took was a bottle of water.",
+     "es": "Gracias. Lo único que tomamos fue una botella de agua."
+    }
+   ]
+  }
+ ],
+ "B2-10-3": [
+  {
+   "title": "Flatmate trouble",
+   "titleEs": "Problemas con el compañero de apartamento",
+   "scene": "🍳 En Medellín: Camila y Jonah comparten apartamento y están en la cocina.",
+   "cast": [
+    {
+     "name": "Camila",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Jonah",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Camila",
+     "line": "Jonah, you’re always leaving your dishes in the sink.",
+     "es": "Jonah, siempre estás dejando tus platos en el lavaplatos."
+    },
+    {
+     "sp": "Jonah",
+     "line": "Sorry! But you’re constantly using my coffee.",
+     "es": "¡Perdón! Pero tú todo el tiempo estás usando mi café."
+    },
+    {
+     "sp": "Camila",
+     "line": "Only because you’re forever finishing the milk.",
+     "es": "Solo porque tú siempre te estás acabando la leche."
+    },
+    {
+     "sp": "Jonah",
+     "line": "Fair enough. Why are we always arguing about the kitchen?",
+     "es": "Es justo. ¿Por qué siempre estamos peleando por la cocina?"
+    },
+    {
+     "sp": "Camila",
+     "line": "Let’s make a shopping list and share it.",
+     "es": "Hagamos una lista de compras y la compartimos."
+    }
+   ]
+  },
+  {
+   "title": "The office printer",
+   "titleEs": "La impresora de la oficina",
+   "scene": "🖨️ En una oficina de Toronto: Priya y Leo esperan frente a la impresora.",
+   "cast": [
+    {
+     "name": "Priya",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Leo",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Priya",
+     "line": "This printer is always jamming when I’m in a hurry.",
+     "es": "Esta impresora siempre se está trabando cuando tengo afán."
+    },
+    {
+     "sp": "Leo",
+     "line": "And IT is constantly promising to replace it.",
+     "es": "Y los de sistemas siempre están prometiendo cambiarla."
+    },
+    {
+     "sp": "Priya",
+     "line": "Last year they were always saying it was next month.",
+     "es": "El año pasado siempre decían que era para el otro mes."
+    },
+    {
+     "sp": "Leo",
+     "line": "Well, the printer kept breaking, so they bought paper instead.",
+     "es": "Pues la impresora siguió dañándose, así que compraron papel."
+    },
+    {
+     "sp": "Priya",
+     "line": "Typical. I’ll send my report by email.",
+     "es": "Típico. Voy a mandar mi informe por correo."
+    }
+   ]
+  },
+  {
+   "title": "A kind neighbour",
+   "titleEs": "Una vecina amable",
+   "scene": "🌻 En un barrio de Lisboa: Tom y Maria hablan de su vecina.",
+   "cast": [
+    {
+     "name": "Tom",
+     "voice": "male",
+     "accent": "uk"
+    },
+    {
+     "name": "Maria",
+     "voice": "female",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Tom",
+     "line": "Mrs Costa is always bringing us food from her garden.",
+     "es": "La señora Costa siempre nos está trayendo comida de su huerta."
+    },
+    {
+     "sp": "Maria",
+     "line": "I know! She’s forever helping someone on the street.",
+     "es": "¡Sí! Todo el tiempo está ayudando a alguien en la calle."
+    },
+    {
+     "sp": "Tom",
+     "line": "Her dog is always barking at night, though.",
+     "es": "Aunque su perro siempre está ladrando por la noche."
+    },
+    {
+     "sp": "Maria",
+     "line": "True, but she always apologises the next morning.",
+     "es": "Cierto, pero ella siempre pide disculpas a la mañana siguiente."
+    },
+    {
+     "sp": "Tom",
+     "line": "Then I can’t really complain, can I?",
+     "es": "Entonces no me puedo quejar mucho, ¿cierto?"
+    }
+   ]
+  }
+ ],
+ "B2-10-4": [
+  {
+   "title": "A double charge",
+   "titleEs": "Un cobro doble",
+   "scene": "📞 En una llamada a servicio al cliente: Andrés habla con Grace, de su banco.",
+   "cast": [
+    {
+     "name": "Andrés",
+     "voice": "male",
+     "accent": "us"
+    },
+    {
+     "name": "Grace",
+     "voice": "female",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Andrés",
+     "line": "Hello. I’m afraid there seems to be a problem with my card.",
+     "es": "Hola. Me temo que parece haber un problema con mi tarjeta."
+    },
+    {
+     "sp": "Grace",
+     "line": "I’m sorry to hear that. What seems to be wrong?",
+     "es": "Lamento oír eso. ¿Qué parece estar mal?"
+    },
+    {
+     "sp": "Andrés",
+     "line": "My last payment seems to have gone through twice.",
+     "es": "Parece que mi último pago se cobró dos veces."
+    },
+    {
+     "sp": "Grace",
+     "line": "Yes, it appears that the shop sent the charge twice.",
+     "es": "Sí, parece que la tienda envió el cobro dos veces."
+    },
+    {
+     "sp": "Andrés",
+     "line": "Could you refund the second payment, please?",
+     "es": "¿Me podría reembolsar el segundo pago, por favor?"
+    }
+   ]
+  },
+  {
+   "title": "The wrong room",
+   "titleEs": "La habitación equivocada",
+   "scene": "🛎️ En un hotel de Santa Marta: Sofía habla con Ben, el gerente de turno.",
+   "cast": [
+    {
+     "name": "Sofía",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Ben",
+     "voice": "male",
+     "accent": "au"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Sofía",
+     "line": "Excuse me, there seems to be a mistake with our room.",
+     "es": "Disculpe, parece que hay un error con nuestra habitación."
+    },
+    {
+     "sp": "Ben",
+     "line": "Oh dear. What appears to be the problem?",
+     "es": "Ay, qué pena. ¿Cuál parece ser el problema?"
+    },
+    {
+     "sp": "Sofía",
+     "line": "We booked a sea view, but this room doesn’t seem to face the sea.",
+     "es": "Reservamos con vista al mar, pero esta habitación no parece dar al mar."
+    },
+    {
+     "sp": "Ben",
+     "line": "You’re right. Your booking seems to have been changed by mistake.",
+     "es": "Tiene razón. Parece que cambiaron su reserva por error."
+    },
+    {
+     "sp": "Sofía",
+     "line": "Could we move to the right room this afternoon?",
+     "es": "¿Podríamos pasarnos a la habitación correcta esta tarde?"
+    }
+   ]
+  },
+  {
+   "title": "A formal email",
+   "titleEs": "Un correo formal",
+   "scene": "💻 En una oficina de Ciudad de México: Valeria le pide a su colega Oliver que revise un correo de queja.",
+   "cast": [
+    {
+     "name": "Valeria",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Oliver",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Valeria",
+     "line": "Does this sound too aggressive? “You sent us the wrong chairs.”",
+     "es": "¿Esto suena muy agresivo? “Ustedes nos mandaron las sillas equivocadas.”"
+    },
+    {
+     "sp": "Oliver",
+     "line": "A bit. Try: “We appear to have received the wrong chairs.”",
+     "es": "Un poco. Prueba: “Parece que recibimos las sillas equivocadas.”"
+    },
+    {
+     "sp": "Valeria",
+     "line": "And “The invoice is wrong” could be “There seems to be an error on the invoice.”",
+     "es": "Y “La factura está mal” podría ser “Parece que hay un error en la factura.”"
+    },
+    {
+     "sp": "Oliver",
+     "line": "Exactly. Then say clearly what you want them to do.",
+     "es": "Exacto. Y después di claramente qué quieres que hagan."
+    },
+    {
+     "sp": "Valeria",
+     "line": "“Could you collect them and send the correct ones by Friday?”",
+     "es": "“¿Podrían recogerlas y enviar las correctas antes del viernes?”"
+    }
+   ]
+  }
+ ],
  "B2-11-0": [
   {
    "title": "Honest people",
@@ -4298,6 +4700,296 @@
      "sp": "Ryan",
      "line": "If we had told him earlier, he might not be in so much trouble now.",
      "es": "Si le hubiéramos dicho antes, tal vez no estaría en tantos problemas ahora."
+    }
+   ]
+  }
+ ],
+ "B2-1-3": [
+  {
+   "title": "Big family, small house",
+   "titleEs": "Familia grande, casa pequeña",
+   "scene": "🏠 En la universidad: Camila le pregunta a Liam cómo es crecer con cinco hermanos.",
+   "cast": [
+    {
+     "name": "Camila",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Liam",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Camila",
+     "line": "Five brothers and sisters? What’s that like?",
+     "es": "¿Cinco hermanos? ¿Cómo es eso?"
+    },
+    {
+     "sp": "Liam",
+     "line": "Loud! But the upside of having a big family is that you’re never bored.",
+     "es": "¡Ruidoso! Pero lo bueno de tener una familia grande es que nunca te aburres."
+    },
+    {
+     "sp": "Camila",
+     "line": "And the downside?",
+     "es": "¿Y lo malo?"
+    },
+    {
+     "sp": "Liam",
+     "line": "The hard part about it is finding any privacy. I shared a room until I was eighteen.",
+     "es": "Lo difícil es encontrar algo de privacidad. Compartí habitación hasta los dieciocho."
+    },
+    {
+     "sp": "Camila",
+     "line": "How did you survive?",
+     "es": "¿Cómo sobreviviste?"
+    },
+    {
+     "sp": "Liam",
+     "line": "The trick to sharing a room is wearing good headphones.",
+     "es": "El truco para compartir habitación es usar buenos audífonos."
+    }
+   ]
+  },
+  {
+   "title": "Living with the in-laws",
+   "titleEs": "Viviendo con los suegros",
+   "scene": "🍽️ En una cena: Isabel le cuenta a su compañera Hannah cómo es vivir con sus suegros.",
+   "cast": [
+    {
+     "name": "Hannah",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Isabel",
+     "voice": "female",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Hannah",
+     "line": "I heard you moved in with your husband’s parents.",
+     "es": "Supe que te mudaste con los papás de tu esposo."
+    },
+    {
+     "sp": "Isabel",
+     "line": "Just for a year. The best part about living with them is the help with the baby.",
+     "es": "Solo por un año. Lo mejor de vivir con ellos es la ayuda con el bebé."
+    },
+    {
+     "sp": "Hannah",
+     "line": "Is it ever difficult?",
+     "es": "¿Alguna vez es difícil?"
+    },
+    {
+     "sp": "Isabel",
+     "line": "Sometimes. One problem with sharing a kitchen is that everyone has their own way of cooking.",
+     "es": "A veces. Un problema de compartir cocina es que cada uno tiene su manera de cocinar."
+    },
+    {
+     "sp": "Hannah",
+     "line": "So what’s the secret?",
+     "es": "¿Y cuál es el secreto?"
+    },
+    {
+     "sp": "Isabel",
+     "line": "The key to keeping the peace is not taking anything personally.",
+     "es": "La clave para mantener la paz es no tomarse nada a pecho."
+    }
+   ]
+  }
+ ],
+ "B2-5-2": [
+  {
+   "title": "The message from Grandma",
+   "titleEs": "El mensaje de la abuela",
+   "scene": "📱 En la cocina: Valentina le cuenta a su hermano Mateo lo que dijo la abuela por teléfono.",
+   "cast": [
+    {
+     "name": "Mateo",
+     "voice": "male",
+     "accent": "us"
+    },
+    {
+     "name": "Valentina",
+     "voice": "female",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Mateo",
+     "line": "Was that Grandma on the phone? What did she want?",
+     "es": "¿Era la abuela al teléfono? ¿Qué quería?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She said she was coming to stay with us next weekend.",
+     "es": "Dijo que venía a quedarse con nosotros el próximo fin de semana."
+    },
+    {
+     "sp": "Mateo",
+     "line": "Did she say how long she was staying?",
+     "es": "¿Dijo cuánto tiempo se iba a quedar?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She told me she hadn’t decided yet. She asked if you could pick her up at the bus station.",
+     "es": "Me dijo que todavía no lo había decidido. Preguntó si podías recogerla en la terminal."
+    },
+    {
+     "sp": "Mateo",
+     "line": "Sure. Anything else?",
+     "es": "Claro. ¿Algo más?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "She warned us not to buy any food. She’s bringing tamales.",
+     "es": "Nos advirtió que no compráramos comida. Va a traer tamales."
+    }
+   ]
+  },
+  {
+   "title": "What the interviewer asked",
+   "titleEs": "Lo que preguntó la entrevistadora",
+   "scene": "☕ En una cafetería: Daniel le cuenta a su amiga Rachel cómo le fue en una entrevista de trabajo.",
+   "cast": [
+    {
+     "name": "Rachel",
+     "voice": "female",
+     "accent": "uk"
+    },
+    {
+     "name": "Daniel",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Rachel",
+     "line": "So, how did the interview go?",
+     "es": "¿Y cómo te fue en la entrevista?"
+    },
+    {
+     "sp": "Daniel",
+     "line": "Pretty well. The manager asked me why I wanted to leave my current job.",
+     "es": "Bastante bien. La gerente me preguntó por qué quería dejar mi trabajo actual."
+    },
+    {
+     "sp": "Rachel",
+     "line": "What did you tell her?",
+     "es": "¿Y qué le dijiste?"
+    },
+    {
+     "sp": "Daniel",
+     "line": "I explained that I was looking for more responsibility. Then she wanted to know whether I could start in January.",
+     "es": "Le expliqué que buscaba más responsabilidad. Luego quiso saber si podía empezar en enero."
+    },
+    {
+     "sp": "Rachel",
+     "line": "That sounds promising!",
+     "es": "¡Suena prometedor!"
+    },
+    {
+     "sp": "Daniel",
+     "line": "I think so. She promised she would call me by Friday.",
+     "es": "Creo que sí. Me prometió que me llamaría antes del viernes."
+    }
+   ]
+  }
+ ],
+ "B2-11-2": [
+  {
+   "title": "The honesty survey",
+   "titleEs": "La encuesta de honestidad",
+   "scene": "📋 En clase: Sebastián y Olivia responden juntos una encuesta sobre valores.",
+   "cast": [
+    {
+     "name": "Olivia",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Sebastián",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Olivia",
+     "line": "Question one: Has a cashier ever given you too much change? If so, did you return it?",
+     "es": "Pregunta uno: ¿Alguna vez un cajero te dio vueltas de más? Si es así, ¿las devolviste?"
+    },
+    {
+     "sp": "Sebastián",
+     "line": "Yes, last month. And I gave it back right away.",
+     "es": "Sí, el mes pasado. Y las devolví de inmediato."
+    },
+    {
+     "sp": "Olivia",
+     "line": "Nice. Question two: Would you tell a friend that their business idea is bad? If not, why not?",
+     "es": "Bien. Pregunta dos: ¿Le dirías a un amigo que su idea de negocio es mala? Si no, ¿por qué no?"
+    },
+    {
+     "sp": "Sebastián",
+     "line": "Probably not. I wouldn’t want to hurt their feelings.",
+     "es": "Probablemente no. No querría herir sus sentimientos."
+    },
+    {
+     "sp": "Olivia",
+     "line": "But if you did, you might save them a lot of money!",
+     "es": "¡Pero si lo hicieras, podrías ahorrarle mucho dinero!"
+    }
+   ]
+  },
+  {
+   "title": "Instructions for the new volunteer",
+   "titleEs": "Instrucciones para la voluntaria nueva",
+   "scene": "🤝 En una fundación: Andrea le explica a Grace qué hacer en su primer turno.",
+   "cast": [
+    {
+     "name": "Andrea",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Grace",
+     "voice": "female",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Andrea",
+     "line": "First, check whether the donations box is full. If so, take it to the back room.",
+     "es": "Primero, mira si la caja de donaciones está llena. Si es así, llévala al cuarto del fondo."
+    },
+    {
+     "sp": "Grace",
+     "line": "And if not?",
+     "es": "¿Y si no?"
+    },
+    {
+     "sp": "Andrea",
+     "line": "If not, just leave it by the door.",
+     "es": "Si no, déjala junto a la puerta."
+    },
+    {
+     "sp": "Grace",
+     "line": "What if someone asks for food after six?",
+     "es": "¿Y si alguien pide comida después de las seis?"
+    },
+    {
+     "sp": "Andrea",
+     "line": "Call the coordinator and, if possible, give them a snack while they wait.",
+     "es": "Llama a la coordinadora y, si es posible, dale un refrigerio mientras espera."
     }
    ]
   }

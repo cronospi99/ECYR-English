@@ -257,5 +257,279 @@
         "items": [ { "t": "Take an umbrella in case it rains.", "ok": true }, { "t": "Take an umbrella in case it will rain.", "ok": false } ] }
     ],
     "note_es": "Provided that y as long as = solo si. Unless ya es negativo. In case = por precaución, no lleva will."
+  },
+  "C1-9-2": [
+    {
+      "kind": "transform",
+      "point": "Reduced clauses after whenever, wherever, when and where",
+      "tone": "green",
+      "title": "Deleting subject + be",
+      "from": {
+        "label_es": "Cláusula completa",
+        "tokens": [
+          {
+            "t": "Keep to the trails",
+            "role": "verb",
+            "id": "m"
+          },
+          {
+            "t": "whenever",
+            "role": "link",
+            "id": "w"
+          },
+          {
+            "t": "it",
+            "role": "subject",
+            "drop": true
+          },
+          {
+            "t": "is",
+            "role": "aux",
+            "drop": true
+          },
+          {
+            "t": "possible",
+            "role": "complement",
+            "id": "p"
+          }
+        ]
+      },
+      "to": {
+        "label_es": "Cláusula reducida",
+        "tokens": [
+          {
+            "t": "Keep to the trails",
+            "role": "verb",
+            "id": "m"
+          },
+          {
+            "t": "whenever",
+            "role": "link",
+            "id": "w"
+          },
+          {
+            "t": "possible",
+            "role": "complement",
+            "id": "p"
+          }
+        ]
+      },
+      "note_es": "Se borran juntos el sujeto y be; quedan la conjunción y el adjetivo. Nunca “whenever is possible”."
+    },
+    {
+      "kind": "transform",
+      "point": "Reduced clauses after whenever, wherever, when and where",
+      "tone": "green",
+      "title": "Reduced clause with -ing",
+      "from": {
+        "label_es": "Cláusula completa",
+        "tokens": [
+          {
+            "t": "When",
+            "role": "link",
+            "id": "w"
+          },
+          {
+            "t": "you",
+            "role": "subject",
+            "drop": true
+          },
+          {
+            "t": "are",
+            "role": "aux",
+            "drop": true
+          },
+          {
+            "t": "handling wild birds",
+            "role": "verb",
+            "id": "v"
+          },
+          {
+            "t": ", wear gloves",
+            "role": "other",
+            "id": "m"
+          }
+        ]
+      },
+      "to": {
+        "label_es": "Cláusula reducida",
+        "tokens": [
+          {
+            "t": "When",
+            "role": "link",
+            "id": "w"
+          },
+          {
+            "t": "handling wild birds",
+            "role": "verb",
+            "id": "v"
+          },
+          {
+            "t": ", wear gloves",
+            "role": "other",
+            "id": "m"
+          }
+        ]
+      },
+      "note_es": "Con -ing, el sujeto omitido tiene que ser el mismo de la oración principal (aquí, you)."
+    }
+  ],
+  "C1-10-2": [
+    {
+      "kind": "compare",
+      "point": "The get-passive and passives in short answers",
+      "tone": "purple",
+      "title": "Be-passive or get-passive?",
+      "columns": [
+        {
+          "head": "be + participle",
+          "head_es": "pasiva con be",
+          "use_es": "Neutral o formal; estados o eventos.",
+          "tone": "blue",
+          "items": [
+            {
+              "t": "My bike was stolen.",
+              "ok": true
+            },
+            {
+              "t": "The answer is known.",
+              "ok": true
+            },
+            {
+              "t": "Was it sent?",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "head": "get + participle",
+          "head_es": "pasiva con get",
+          "use_es": "Informal; solo cambios o eventos.",
+          "tone": "orange",
+          "items": [
+            {
+              "t": "My bike got stolen.",
+              "ok": true
+            },
+            {
+              "t": "The answer gets known.",
+              "ok": false
+            },
+            {
+              "t": "Did it get sent?",
+              "ok": true
+            }
+          ]
+        }
+      ],
+      "note_es": "Get + participio cuenta un suceso o un cambio, casi siempre en registro informal. Para estados (known, owned) solo sirve be."
+    },
+    {
+      "kind": "transform",
+      "point": "The get-passive and passives in short answers",
+      "tone": "purple",
+      "title": "Short passive answers",
+      "from": {
+        "label_es": "Respuesta completa",
+        "tokens": [
+          {
+            "t": "They",
+            "role": "subject",
+            "id": "s"
+          },
+          {
+            "t": "should have been",
+            "role": "aux",
+            "id": "a"
+          },
+          {
+            "t": "invited",
+            "role": "verb",
+            "drop": true
+          },
+          {
+            "t": "to the launch",
+            "role": "object",
+            "drop": true
+          }
+        ]
+      },
+      "to": {
+        "label_es": "Respuesta corta",
+        "tokens": [
+          {
+            "t": "They",
+            "role": "subject",
+            "id": "s"
+          },
+          {
+            "t": "should have been",
+            "role": "aux",
+            "id": "a"
+          }
+        ]
+      },
+      "note_es": "Se borran el participio y lo que sigue, pero been se queda porque la pregunta (Why weren’t they invited?) usaba otra forma de be."
+    }
+  ],
+  "C1-11-3": {
+    "kind": "compare",
+    "point": "Compound adjectives with a past participle: noun + participle and one-word forms",
+    "tone": "orange",
+    "title": "One word, hyphen or no hyphen?",
+    "columns": [
+      {
+        "head": "one word",
+        "head_es": "una palabra",
+        "use_es": "Sustantivo + participio muy frecuentes.",
+        "tone": "blue",
+        "items": [
+          {
+            "t": "a heartbroken fan"
+          },
+          {
+            "t": "homemade arequipe"
+          },
+          {
+            "t": "an awestruck crowd"
+          }
+        ]
+      },
+      {
+        "head": "hyphen",
+        "head_es": "con guion",
+        "use_es": "Otros sustantivo + participio; el guion se mantiene después del verbo.",
+        "tone": "green",
+        "items": [
+          {
+            "t": "a moth-eaten coat"
+          },
+          {
+            "t": "hand-picked coffee"
+          },
+          {
+            "t": "The coat is moth-eaten.",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "head": "-ly + participle",
+        "head_es": "sin guion",
+        "use_es": "Adverbio en -ly + participio.",
+        "tone": "orange",
+        "items": [
+          {
+            "t": "a newly built school",
+            "ok": true
+          },
+          {
+            "t": "a newly-built school",
+            "ok": false
+          }
+        ]
+      }
+    ],
+    "note_es": "Revisa el diccionario: heartbroken va junto, moth-eaten lleva guion y los adverbios en -ly nunca se unen con guion al participio."
   }
 }

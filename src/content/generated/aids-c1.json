@@ -2015,5 +2015,292 @@
     }
    ]
   }
+ ],
+ "C1-9-2": [
+  {
+   "kind": "transform",
+   "title": "De cláusula completa a reducida",
+   "steps": [
+    {
+     "label": "Completa",
+     "sentence": "Keep to the trails **whenever it is possible**."
+    },
+    {
+     "label": "Reducida",
+     "sentence": "Keep to the trails **whenever possible**.",
+     "change": "Se borran juntos el sujeto (it) y be (is)."
+    },
+    {
+     "label": "Con -ing",
+     "sentence": "**When you are hiking** alone… → **When hiking** alone, tell someone your route.",
+     "change": "Si el sujeto es el mismo de la oración principal, queda solo el -ing."
+    },
+    {
+     "label": "Con participio",
+     "sentence": "**Wherever they are found** → **Wherever found**, these plants must be removed.",
+     "change": "El participio conserva el sentido pasivo."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Puedo reducir la cláusula?",
+   "question": "¿Qué hay después de when / where (o whenever / wherever)?",
+   "branches": [
+    {
+     "if": "it + be + adjetivo (possible, necessary…)",
+     "use": "Sí: borra it + be",
+     "example": "Call the vet when necessary."
+    },
+    {
+     "if": "El mismo sujeto de la oración principal + be + -ing o participio",
+     "use": "Sí: deja solo el -ing o el participio",
+     "example": "When camping, take all your rubbish home."
+    },
+    {
+     "if": "Un sujeto distinto al de la oración principal",
+     "use": "No: deja la cláusula completa",
+     "example": "When she was a child, her family moved to Ibagué."
+    },
+    {
+     "if": "Un verbo que no es be (rains, floods, arrives)",
+     "use": "No: no hay nada que borrar",
+     "example": "Whenever it rains, the path floods."
+    }
+   ]
+  },
+  {
+   "kind": "scale",
+   "title": "Registro: de la conversación al reglamento",
+   "from": "Conversación",
+   "to": "Escrito formal",
+   "items": [
+    {
+     "word": "whenever you can",
+     "value": 15,
+     "example": "Try to walk to work whenever you can.",
+     "es": "siempre que puedas"
+    },
+    {
+     "word": "when you need to",
+     "value": 30,
+     "example": "Call the ranger when you need to.",
+     "es": "cuando lo necesites"
+    },
+    {
+     "word": "whenever it’s possible",
+     "value": 50,
+     "example": "We recycle whenever it’s possible.",
+     "es": "siempre que sea posible"
+    },
+    {
+     "word": "whenever possible",
+     "value": 75,
+     "example": "Use public transport whenever possible.",
+     "es": "siempre que sea posible"
+    },
+    {
+     "word": "where applicable",
+     "value": 92,
+     "example": "Attach the permit where applicable.",
+     "es": "cuando corresponda"
+    }
+   ]
+  }
+ ],
+ "C1-10-2": [
+  {
+   "kind": "transform",
+   "title": "De be-passive a get-passive (y respuesta corta)",
+   "steps": [
+    {
+     "label": "Be-passive (neutral)",
+     "sentence": "My phone **was stolen** on the bus."
+    },
+    {
+     "label": "Get-passive (informal)",
+     "sentence": "My phone **got stolen** on the bus.",
+     "change": "Get reemplaza a be: suena coloquial y resalta lo inesperado."
+    },
+    {
+     "label": "Pregunta",
+     "sentence": "**Did** your phone **get stolen**?",
+     "change": "Con get, las preguntas y negativas llevan do / did."
+    },
+    {
+     "label": "Respuesta corta",
+     "sentence": "Yes, it **did**. (Con be: Yes, it **was**.)",
+     "change": "Se repite el auxiliar y se quita el participio."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Qué auxiliar dejo en la respuesta corta?",
+   "question": "¿Cómo es la pregunta o la frase original?",
+   "branches": [
+    {
+     "if": "La respuesta usa el mismo auxiliar",
+     "use": "Solo ese auxiliar",
+     "example": "“Was it recorded?” “No, it wasn’t.”"
+    },
+    {
+     "if": "La respuesta cambia de modal o de tiempo",
+     "use": "Modal + be / been",
+     "example": "“Why wasn’t he told?” “He should have been.”"
+    },
+    {
+     "if": "La pregunta es continua (being)",
+     "use": "Solo el primer auxiliar, nunca being",
+     "example": "“Is it being fixed?” “Yes, it is.”"
+    },
+    {
+     "if": "Es una get-passive",
+     "use": "do / does / did",
+     "example": "“Did you get paid?” “Yes, I did.”"
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Get vs. be",
+   "items": [
+    {
+     "a": "They got engaged in June.",
+     "b": "They were engaged for three years.",
+     "note": "Get marca el cambio (el momento del compromiso); be describe el estado que duró."
+    },
+    {
+     "a": "The window got broken during the match.",
+     "b": "The window was broken when we arrived.",
+     "note": "La primera cuenta lo que pasó; la segunda puede describir cómo estaba la ventana."
+    },
+    {
+     "a": "Three samples were excluded from the study.",
+     "b": "Three samples got excluded from the study.",
+     "note": "En un informe formal se prefiere be; get suena coloquial."
+    }
+   ]
+  }
+ ],
+ "C1-11-3": [
+  {
+   "kind": "pictures",
+   "title": "Sustantivo + participio",
+   "items": [
+    {
+     "emoji": "💔",
+     "en": "heartbroken",
+     "es": "con el corazón destrozado"
+    },
+    {
+     "emoji": "🧶",
+     "en": "handmade",
+     "es": "hecho a mano"
+    },
+    {
+     "emoji": "🍞",
+     "en": "homemade",
+     "es": "casero, hecho en casa"
+    },
+    {
+     "emoji": "🤩",
+     "en": "awestruck",
+     "es": "maravillado, sobrecogido"
+    },
+    {
+     "emoji": "🌬️",
+     "en": "windswept",
+     "es": "azotado por el viento"
+    },
+    {
+     "emoji": "☀️",
+     "en": "sunburnt",
+     "es": "quemado por el sol"
+    },
+    {
+     "emoji": "🧥",
+     "en": "moth-eaten",
+     "es": "apolillado"
+    },
+    {
+     "emoji": "🍓",
+     "en": "hand-picked",
+     "es": "recogido a mano; escogido con cuidado"
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "¿-en / -ed o -ing?",
+   "items": [
+    {
+     "a": "The fans were heartbroken.",
+     "b": "The defeat was heartbreaking.",
+     "note": "Heartbroken: lo que siente la persona. Heartbreaking: lo que causa el sentimiento."
+    },
+    {
+     "a": "The audience was awestruck.",
+     "b": "Her voice was awe-inspiring.",
+     "note": "Awestruck describe al público; awe-inspiring, a la voz que lo provoca."
+    },
+    {
+     "a": "a more forward-thinking plan",
+     "b": "a more-forward-thinking plan",
+     "note": "More y less no llevan guion: la segunda forma es incorrecta."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Cómo lo comparo?",
+   "question": "¿Qué palabra va primero en el compuesto?",
+   "branches": [
+    {
+     "if": "Un sustantivo (heart, wind, grief)",
+     "use": "more / most + el compuesto",
+     "example": "the most windswept beach on the coast"
+    },
+    {
+     "if": "well / badly",
+     "use": "better / best, worse / worst",
+     "example": "a better-known writer"
+    },
+    {
+     "if": "Un adverbio en -ly",
+     "use": "more / most, sin guion",
+     "example": "a more highly qualified team"
+    },
+    {
+     "if": "Expresa un hecho de sí o no (handmade, homemade)",
+     "use": "Normalmente no se compara",
+     "example": "a handmade hammock (no “more handmade”)"
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "title": "De frase larga a compuesto",
+   "steps": [
+    {
+     "label": "Frase larga",
+     "sentence": "bread **that was made at home**"
+    },
+    {
+     "label": "Compuesto en una palabra",
+     "sentence": "**homemade** bread",
+     "change": "Sustantivo + participio delante del nombre."
+    },
+    {
+     "label": "Otra frase larga",
+     "sentence": "a coat **that moths have eaten**"
+    },
+    {
+     "label": "Compuesto con guion",
+     "sentence": "a **moth-eaten** coat",
+     "change": "Este lleva guion; ante la duda, revisa el diccionario."
+    }
+   ]
+  }
  ]
 }

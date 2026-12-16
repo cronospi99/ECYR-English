@@ -8,6 +8,98 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — C1 GUIADO POR PASSAGES 2: NÚMERO DE CLASE, GRAMÁTICA, VOCABULARIO Y ESCRITURA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Número de clase: cada unidad de C1 muestra sus clases como en A1–B2
+  (6 por unidad, clases 1 a 72: unidad 1 = clases 1–6 … unidad 12 = 67–72).
+  Se ven en la portada de la unidad, en el libro interactivo ("CLASSES") y
+  en el mezclador, que ahora busca por número de clase ("Class mixer").
+  Las páginas del libro se conservan en los datos.
+- Gramática nueva (grammar-plus-c1.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 3 diálogos y 3 preguntas de test:
+  1. Unidad 9: oraciones reducidas con whenever, wherever, when y where
+     (whenever possible, where applicable, when in doubt).
+  2. Unidad 10: get-passive y pasivas en respuestas cortas.
+  3. Unidad 11: adjetivos compuestos con participio (heartbroken,
+     homemade, hand-picked) y su comparativo.
+- Class Wars: 12 preguntas nuevas de esos tres temas (361 en total).
+- Banco de vocabulario: 36 lecciones nuevas (c1-vb-48 a c1-vb-83), tres por
+  unidad: los dos grupos de vocabulario de cada unidad del libro y una
+  lección de expresiones útiles para hablar (opinar, desconfiar, sugerir
+  mejoras, pedir consejo, etc.). Sin palabras repetidas con otras lecciones
+  o niveles (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: thesis statement, creencia personal con ejemplos, resumen,
+  reafirmar la tesis, reseña de película, comparar y contrastar, experiencia
+  personal, apoyar una opinión, ensayo de clasificación, texto persuasivo,
+  perfil biográfico y carta formal. Cada una con modelo original y criterios.
+  El enunciado de las tareas respeta los saltos de párrafo.
+
+======================================================================
+DICIEMBRE 2026 — B2 GUIADO POR PASSAGES 1: GRAMÁTICA, VOCABULARIO Y ESCRITURA QUE FALTABAN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Gramática nueva (grammar-plus-b2.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 2 diálogos y 3 preguntas de test:
+  1. Unidad 1: Pros and cons (the downside of…, the trick to… + gerund).
+  2. Unidad 5: Reported speech (afirmaciones, preguntas y peticiones), el
+     tema central del libro que no estaba en el B2.
+  3. Unidad 11: Short conditionals (if so, if not).
+- Class Wars: 14 preguntas nuevas de esos tres temas (367 en total).
+- Banco de vocabulario: 25 lecciones nuevas (b2-vb-68 a b2-vb-92, 325
+  palabras y expresiones), todas ligadas a su unidad: personalidades,
+  tipos de familia, ciudades y calidad de vida, sueño, estilos de
+  conversación, noticias, tecnología, creatividad, encajar, quejas, valores,
+  vivir en el exterior, y expresiones útiles para especular, dar consejos,
+  empezar y terminar conversaciones, contar historias, opinar, quejarse con
+  cortesía, etc. Sin palabras repetidas con otras lecciones o niveles
+  (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: topic sentences, brainstorming, mind map, topic sentences
+  efectivas, outline, narración, reseña de producto, nuevos párrafos,
+  supporting statements, mensaje de queja, thesis statement y conclusiones
+  con conectores. Cada una con modelo original y criterios.
+
+======================================================================
+DICIEMBRE 2026 — B2 UNIDAD 10: OMISIÓN DE PRONOMBRES RELATIVOS Y DOS TEMAS NUEVOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio de la unidad: todo lo nuevo va después de lo que ya había.
+
+- Unidad 10 de B2 ("The art of complaining") gana tres puntos de gramática,
+  agregados en public/modules/books/grammar-plus-b2.js:
+  1. Omitting relative pronouns: cuándo se puede quitar who/that/which
+     (cuando es objeto de la cláusula) y cuándo no (cuando es sujeto).
+  2. Present continuous with always for annoying habits ("He's always
+     leaving the lights on"): encaja con el tema de la unidad (molestias
+     del día a día) y no estaba en ningún nivel.
+  3. Softening a complaint: seem and appear ("There seems to be a
+     mistake"): la forma educada de quejarse, que tampoco estaba.
+- Cada punto trae explicación, ejemplos, errores típicos, ejercicio guiado
+  con respuestas, diálogo con voz, diagrama y apoyos visuales (archivos
+  aids/drills/explainers/diagrams/dialogues-b2.json).
+- Test de la unidad: 9 preguntas nuevas (de 5 a 14). Dinámicas de clase: 2
+  nuevas. Speaking: 1 tema nuevo. Class Wars: 12 preguntas nuevas de la
+  unidad 10.
+- grammar-plus-b2.js ahora también puede sumar dinámicas y temas de
+  speaking a una unidad, sin reemplazar los del libro.
+- Nota: el JSON generado de B2 tiene ajustes hechos a mano en la unidad 7
+  que no están en el libro fuente; solo se regeneró la unidad 10 para no
+  perderlos.
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT: ESPACIO DEBAJO DE LA CAMA Y HABITACIONES VIVIBLES
 ======================================================================
 

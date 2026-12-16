@@ -1899,6 +1899,242 @@
    ]
   }
  ],
+ "B2-10-2": [
+  {
+   "kind": "choose",
+   "title": "¿Puedo quitar el pronombre?",
+   "question": "¿Qué viene justo después del pronombre?",
+   "branches": [
+    {
+     "if": "Un sujeto (I, they, the company…): el pronombre es objeto",
+     "use": "se puede quitar",
+     "example": "the refund (that) **they** promised"
+    },
+    {
+     "if": "Un verbo: el pronombre es el sujeto de la cláusula",
+     "use": "hay que dejarlo",
+     "example": "a roommate **who never cleans** the kitchen"
+    },
+    {
+     "if": "La cláusula va entre comas o empieza con whose",
+     "use": "nunca se quita",
+     "example": "my landlord, **who** lives abroad,"
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "title": "Dos oraciones, una sola",
+   "steps": [
+    {
+     "label": "Dos oraciones",
+     "sentence": "My friend told our classmates a secret. I had told him **that secret**."
+    },
+    {
+     "label": "Con that",
+     "sentence": "My friend told our classmates a secret **that** I had told him.",
+     "change": "“That” reemplaza a “that secret”, el objeto."
+    },
+    {
+     "label": "Sin pronombre",
+     "sentence": "My friend told our classmates a secret **I had told him**.",
+     "change": "Después viene “I”: el pronombre era objeto y se puede omitir."
+    },
+    {
+     "label": "Sujeto",
+     "sentence": "I have a roommate. **She** never cleans. → I have a roommate **who** never cleans.",
+     "change": "“Who” es el sujeto de “cleans”: no se puede quitar."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Se queda o se va",
+   "items": [
+    {
+     "a": "The bill I paid was wrong.",
+     "b": "The bill arrived was wrong.",
+     "note": "En la primera, “I” es el sujeto y el pronombre era objeto. En la segunda falta el sujeto de “arrived”: debe ser “the bill that arrived”."
+    },
+    {
+     "a": "The shop I complained to refunded me.",
+     "b": "The shop I complained to it refunded me.",
+     "note": "Al quitar el pronombre, el hueco queda vacío: no agregues “it”."
+    },
+    {
+     "a": "My bank, which I trust, fixed it.",
+     "b": "My bank, I trust, fixed it.",
+     "note": "Con comas (non-defining) el pronombre nunca se omite."
+    }
+   ]
+  }
+ ],
+ "B2-10-3": [
+  {
+   "kind": "pairs",
+   "title": "¿Dato o queja?",
+   "items": [
+    {
+     "a": "He always calls on Sundays.",
+     "b": "He’s **always calling** me at work.",
+     "note": "Presente simple = rutina neutral. Presente continuo + always = algo que pasa demasiado y molesta."
+    },
+    {
+     "a": "She always helps her neighbours.",
+     "b": "She’s **always helping** her neighbours.",
+     "note": "Con un hábito positivo, el continuo muestra admiración, no queja."
+    },
+    {
+     "a": "She always knows the answer.",
+     "b": "She’s always knowing the answer.",
+     "note": "Know es un verbo de estado: no va en continuo."
+    }
+   ]
+  },
+  {
+   "kind": "scale",
+   "title": "¿Qué tan fuerte suena?",
+   "from": "Neutral",
+   "to": "Muy molesto",
+   "items": [
+    {
+     "word": "always + presente simple",
+     "value": 10,
+     "example": "He always calls at nine.",
+     "es": "siempre (rutina)"
+    },
+    {
+     "word": "be always + -ing",
+     "value": 55,
+     "example": "He’s always calling me.",
+     "es": "siempre (y me molesta)"
+    },
+    {
+     "word": "be constantly + -ing",
+     "value": 75,
+     "example": "He’s constantly calling me.",
+     "es": "a cada rato"
+    },
+    {
+     "word": "be forever + -ing",
+     "value": 90,
+     "example": "He’s forever calling me!",
+     "es": "todo el tiempo (informal)"
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "title": "De rutina a queja",
+   "steps": [
+    {
+     "label": "Rutina",
+     "sentence": "My flatmate **leaves** wet towels on the floor."
+    },
+    {
+     "label": "Queja",
+     "sentence": "My flatmate **is always leaving** wet towels on the floor.",
+     "change": "Be + always + -ing: always va entre be y el verbo."
+    },
+    {
+     "label": "Pregunta de incredulidad",
+     "sentence": "**Why are you always leaving** wet towels on the floor?",
+     "change": "Sirve para reclamar directamente."
+    },
+    {
+     "label": "En pasado",
+     "sentence": "My old flatmate **was always leaving** towels on the floor.",
+     "change": "Was / were + always + -ing para una molestia del pasado."
+    }
+   ]
+  }
+ ],
+ "B2-10-4": [
+  {
+   "kind": "scale",
+   "title": "De directo a diplomático",
+   "from": "Directo",
+   "to": "Muy diplomático",
+   "items": [
+    {
+     "word": "You made a mistake.",
+     "value": 10,
+     "example": "You made a mistake on my bill.",
+     "es": "usted se equivocó"
+    },
+    {
+     "word": "There’s a mistake.",
+     "value": 35,
+     "example": "There’s a mistake on my bill.",
+     "es": "hay un error"
+    },
+    {
+     "word": "There seems to be…",
+     "value": 65,
+     "example": "There seems to be a mistake on my bill.",
+     "es": "parece que hay"
+    },
+    {
+     "word": "I’m afraid there seems to be…",
+     "value": 90,
+     "example": "I’m afraid there seems to be a mistake.",
+     "es": "me temo que parece haber"
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Qué forma de seem uso?",
+   "question": "¿Qué quieres decir?",
+   "branches": [
+    {
+     "if": "Que existe un problema",
+     "use": "there seems to be + sustantivo",
+     "example": "**There seems to be** a leak in the bathroom."
+    },
+    {
+     "if": "Cómo está algo ahora",
+     "use": "seem + to be / to + verbo",
+     "example": "The heater **doesn’t seem to work**."
+    },
+    {
+     "if": "Algo que ya pasó",
+     "use": "seem + to have + participio",
+     "example": "My payment **seems to have gone** through twice."
+    },
+    {
+     "if": "Una situación completa",
+     "use": "it seems / appears that + oración",
+     "example": "**It appears that** my booking was cancelled."
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "title": "Suaviza la queja",
+   "steps": [
+    {
+     "label": "Directa",
+     "sentence": "**You charged** me twice."
+    },
+    {
+     "label": "Con seem",
+     "sentence": "I **seem to have been charged** twice.",
+     "change": "Lo presentas como algo que notaste, no como una acusación."
+    },
+    {
+     "label": "Más formal",
+     "sentence": "It **appears that** I was charged twice.",
+     "change": "Appear es un poco más formal que seem."
+    },
+    {
+     "label": "Con la solución",
+     "sentence": "I seem to have been charged twice. **Could you refund** the extra payment?",
+     "change": "Suaviza el tono, pero pide la solución con claridad."
+    }
+   ]
+  }
+ ],
  "B2-11-0": [
   {
    "kind": "choose",
@@ -2236,6 +2472,181 @@
      "a": "If we’d left earlier, we’d be there by now.",
      "b": "If we’d left earlier, we’ll be there by now.",
      "note": "En el resultado hipotético va “would”, no “will”."
+    }
+   ]
+  }
+ ],
+ "B2-1-3": [
+  {
+   "kind": "choose",
+   "title": "¿Qué preposición lleva?",
+   "question": "¿Qué frase usas?",
+   "branches": [
+    {
+     "if": "Una ventaja o desventaja",
+     "use": "the upside / downside of + -ing",
+     "example": "The **downside of living** alone is the silence."
+    },
+    {
+     "if": "Lo mejor, lo peor, lo difícil",
+     "use": "the best / worst / hard part about + -ing",
+     "example": "The **hard part about moving** is packing."
+    },
+    {
+     "if": "El secreto para lograrlo",
+     "use": "the trick / secret / key to + -ing",
+     "example": "The **key to saving** money is planning."
+    },
+    {
+     "if": "Un problema concreto",
+     "use": "one problem / difficulty with + sustantivo o -ing",
+     "example": "**One problem with** big families is noise."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "To como preposición",
+   "items": [
+    {
+     "a": "The secret to staying calm is breathing.",
+     "b": "The secret to stay calm is breathing.",
+     "note": "La segunda está mal: después de the secret to va -ing."
+    },
+    {
+     "a": "The trick is to start early.",
+     "b": "The trick to starting early is a good alarm.",
+     "note": "Después de is puedes usar to + verbo; después de the trick to, -ing."
+    },
+    {
+     "a": "The downside of having pets is the cost.",
+     "b": "The downside of having pets are the cost.",
+     "note": "El verbo concuerda con the downside (singular): is."
+    }
+   ]
+  }
+ ],
+ "B2-5-2": [
+  {
+   "kind": "transform",
+   "title": "De las palabras exactas al reporte",
+   "steps": [
+    {
+     "label": "Directo",
+     "sentence": "“**I’m** starting a new job **tomorrow**.”"
+    },
+    {
+     "label": "Pronombre",
+     "sentence": "Ana said **she** was starting a new job tomorrow.",
+     "change": "I pasa a she: ahora cuentas tú, no Ana."
+    },
+    {
+     "label": "Tiempo verbal",
+     "sentence": "Ana said she **was starting** a new job tomorrow.",
+     "change": "El presente continuo retrocede a pasado continuo."
+    },
+    {
+     "label": "Palabra de tiempo",
+     "sentence": "Ana said she was starting a new job **the next day**.",
+     "change": "Tomorrow pasa a the next day si lo cuentas otro día."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Qué tipo de frase reportas?",
+   "question": "¿Qué dijo la persona?",
+   "branches": [
+    {
+     "if": "Una afirmación",
+     "use": "say / tell + persona + (that) + oración",
+     "example": "She **told me (that)** she was tired."
+    },
+    {
+     "if": "Una pregunta de sí o no",
+     "use": "ask + if / whether + orden normal",
+     "example": "He **asked if** I was coming."
+    },
+    {
+     "if": "Una pregunta con wh-",
+     "use": "ask + wh- + orden normal",
+     "example": "They **asked where** we lived."
+    },
+    {
+     "if": "Una orden o un pedido",
+     "use": "tell / ask + persona + (not) to + verbo",
+     "example": "She **told us not to** touch it."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Say o tell",
+   "items": [
+    {
+     "a": "She said that she was busy.",
+     "b": "She told me that she was busy.",
+     "note": "Say no lleva persona directa; tell siempre la lleva."
+    },
+    {
+     "a": "He said to me that he was sorry.",
+     "b": "He told me he was sorry.",
+     "note": "Si quieres poner la persona con say, usa to: said to me."
+    },
+    {
+     "a": "She told me to wait.",
+     "b": "She said me to wait.",
+     "note": "La segunda está mal: para órdenes usa tell / ask + persona + to."
+    }
+   ]
+  }
+ ],
+ "B2-11-2": [
+  {
+   "kind": "choose",
+   "title": "¿If so o if not?",
+   "question": "¿Qué respuesta imaginas?",
+   "branches": [
+    {
+     "if": "La persona dice que sí",
+     "use": "If so, + pregunta o instrucción",
+     "example": "Have you been robbed? **If so**, did you call the police?"
+    },
+    {
+     "if": "La persona dice que no",
+     "use": "If not, + pregunta o instrucción",
+     "example": "Is the bill right? **If not**, call the waiter."
+    },
+    {
+     "if": "Quieres algo más fuerte",
+     "use": "X, if not Y",
+     "example": "It took weeks, **if not** months."
+    },
+    {
+     "if": "Una condición general",
+     "use": "if possible / if necessary",
+     "example": "**If possible**, bring a copy."
+    }
+   ]
+  },
+  {
+   "kind": "pairs",
+   "title": "Lo que no se dice",
+   "items": [
+    {
+     "a": "Do you agree? If so, why?",
+     "b": "Do you agree? If yes, why?",
+     "note": "En inglés no se usa if yes: la forma es if so."
+    },
+    {
+     "a": "Can you come? If not, tell me.",
+     "b": "Can you come? If no, tell me.",
+     "note": "Para la respuesta negativa usa if not."
+    },
+    {
+     "a": "It costs hundreds, if not thousands.",
+     "b": "It costs thousands, if not hundreds.",
+     "note": "Con “if not” la segunda idea debe ser más fuerte."
     }
    ]
   }

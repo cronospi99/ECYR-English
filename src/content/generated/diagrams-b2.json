@@ -221,5 +221,421 @@
         "items": [ { "t": "I wish he would stop talking." }, { "t": "I wish you wouldn’t interrupt." } ] }
     ],
     "note_es": "Wish + pasado = presente irreal; + past perfect = pesar del pasado; + would = queja o cambio deseado."
+  },
+  "B2-10-2": [
+    {
+      "kind": "slots",
+      "point": "Omitting relative pronouns",
+      "tone": "teal",
+      "title": "Object clause: the pronoun is optional",
+      "rows": [
+        {
+          "label_es": "Objeto: se puede quitar",
+          "slots": [
+            {
+              "t": "The refund",
+              "role": "subject"
+            },
+            {
+              "t": "(that)",
+              "role": "link",
+              "optional": true,
+              "label_es": "pronombre"
+            },
+            {
+              "t": "they promised",
+              "role": "extra",
+              "inserted": true,
+              "label_es": "cláusula"
+            },
+            {
+              "t": "never arrived",
+              "role": "verb"
+            }
+          ]
+        },
+        {
+          "label_es": "Sujeto: obligatorio",
+          "slots": [
+            {
+              "t": "I have a roommate",
+              "role": "subject"
+            },
+            {
+              "t": "who",
+              "role": "link",
+              "label_es": "obligatorio"
+            },
+            {
+              "t": "never cleans",
+              "role": "verb",
+              "label_es": "verbo"
+            },
+            {
+              "t": "the kitchen",
+              "role": "object"
+            }
+          ]
+        }
+      ],
+      "note_es": "Si después del pronombre viene un sujeto (they), el pronombre es objeto y puede omitirse. Si viene un verbo (never cleans), es el sujeto y debe quedarse."
+    },
+    {
+      "kind": "compare",
+      "point": "Omitting relative pronouns",
+      "tone": "teal",
+      "title": "Can you drop it?",
+      "columns": [
+        {
+          "head": "object",
+          "head_es": "se puede omitir",
+          "use_es": "Después viene un sujeto.",
+          "tone": "green",
+          "items": [
+            {
+              "t": "the bill I paid",
+              "ok": true
+            },
+            {
+              "t": "the shop I complained to",
+              "ok": true
+            },
+            {
+              "t": "the bill I paid it",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "head": "subject",
+          "head_es": "obligatorio",
+          "use_es": "Después viene un verbo.",
+          "tone": "red",
+          "items": [
+            {
+              "t": "the bill that arrived",
+              "ok": true
+            },
+            {
+              "t": "a neighbour who shouts",
+              "ok": true
+            },
+            {
+              "t": "a neighbour shouts",
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "note_es": "Con comas (non-defining) o con whose, el pronombre nunca se omite."
+    }
+  ],
+  "B2-10-3": {
+    "kind": "compare",
+    "point": "Present continuous with always for annoying habits",
+    "tone": "orange",
+    "title": "Neutral habit vs annoying habit",
+    "columns": [
+      {
+        "head": "always + simple",
+        "head_es": "rutina",
+        "use_es": "Solo informa.",
+        "tone": "blue",
+        "items": [
+          {
+            "t": "He always calls on Sundays.",
+            "ok": true
+          },
+          {
+            "t": "She always knows the answer.",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "head": "be always + -ing",
+        "head_es": "queja",
+        "use_es": "Pasa demasiado y molesta.",
+        "tone": "orange",
+        "items": [
+          {
+            "t": "He’s always calling me at work.",
+            "ok": true
+          },
+          {
+            "t": "She always is losing her keys.",
+            "ok": false
+          },
+          {
+            "t": "He’s always knowing the answer.",
+            "ok": false
+          }
+        ]
+      }
+    ],
+    "note_es": "Always va entre be y el verbo en -ing. Los verbos de estado (know, believe) se quedan en presente simple."
+  },
+  "B2-10-4": {
+    "kind": "transform",
+    "point": "Softening a complaint: seem and appear",
+    "tone": "purple",
+    "title": "Blunt to diplomatic",
+    "from": {
+      "label_es": "Directo",
+      "tokens": [
+        {
+          "t": "You",
+          "role": "subject",
+          "drop": true
+        },
+        {
+          "t": "charged me",
+          "role": "verb",
+          "id": "v"
+        },
+        {
+          "t": "twice.",
+          "role": "complement",
+          "id": "c"
+        }
+      ]
+    },
+    "to": {
+      "label_es": "Diplomático",
+      "tokens": [
+        {
+          "t": "I",
+          "role": "subject",
+          "add": true
+        },
+        {
+          "t": "seem to have been",
+          "role": "aux",
+          "add": true
+        },
+        {
+          "t": "charged",
+          "role": "verb",
+          "id": "v"
+        },
+        {
+          "t": "twice.",
+          "role": "complement",
+          "id": "c"
+        }
+      ]
+    },
+    "note_es": "Seem + to have been + participio describe lo que notaste sin acusar a nadie. Los hechos son los mismos; el tono cambia."
+  },
+  "B2-1-3": {
+    "kind": "slots",
+    "point": "Pros and cons: the downside of…, the trick to… + gerund",
+    "tone": "orange",
+    "title": "Frame + preposition + -ing",
+    "rows": [
+      {
+        "label_es": "Ventaja o desventaja",
+        "slots": [
+          {
+            "t": "The downside",
+            "role": "subject",
+            "label_es": "frase fija"
+          },
+          {
+            "t": "of",
+            "role": "link",
+            "label_es": "preposición"
+          },
+          {
+            "t": "living alone",
+            "role": "verb",
+            "label_es": "-ing",
+            "inserted": true
+          },
+          {
+            "t": "is the silence.",
+            "role": "complement",
+            "label_es": "opinión"
+          }
+        ]
+      },
+      {
+        "label_es": "El secreto",
+        "slots": [
+          {
+            "t": "The trick",
+            "role": "subject",
+            "label_es": "frase fija"
+          },
+          {
+            "t": "to",
+            "role": "link",
+            "label_es": "preposición"
+          },
+          {
+            "t": "making friends",
+            "role": "verb",
+            "label_es": "-ing",
+            "inserted": true
+          },
+          {
+            "t": "is joining a club.",
+            "role": "complement",
+            "label_es": "consejo"
+          }
+        ]
+      }
+    ],
+    "note_es": "La frase completa (hasta el -ing) es el sujeto de la oración, por eso el verbo es is."
+  },
+  "B2-5-2": [
+    {
+      "kind": "transform",
+      "point": "Reported speech: statements, questions and requests",
+      "tone": "indigo",
+      "title": "Statement to reported statement",
+      "from": {
+        "label_es": "Directo",
+        "tokens": [
+          {
+            "t": "I",
+            "role": "subject",
+            "drop": true
+          },
+          {
+            "t": "have lost",
+            "role": "verb",
+            "drop": true
+          },
+          {
+            "t": "my",
+            "role": "object",
+            "drop": true
+          },
+          {
+            "t": "keys",
+            "role": "object",
+            "id": "k"
+          }
+        ]
+      },
+      "to": {
+        "label_es": "Reportado",
+        "tokens": [
+          {
+            "t": "She said",
+            "role": "link",
+            "add": true
+          },
+          {
+            "t": "she",
+            "role": "subject",
+            "add": true
+          },
+          {
+            "t": "had lost",
+            "role": "verb",
+            "add": true
+          },
+          {
+            "t": "her",
+            "role": "object",
+            "add": true
+          },
+          {
+            "t": "keys",
+            "role": "object",
+            "id": "k"
+          }
+        ]
+      },
+      "note_es": "I pasa a she, my a her y el present perfect retrocede a past perfect."
+    },
+    {
+      "kind": "compare",
+      "point": "Reported speech: statements, questions and requests",
+      "tone": "indigo",
+      "title": "Reported questions: word order",
+      "columns": [
+        {
+          "head": "statement order",
+          "head_es": "correcto",
+          "use_es": "Sujeto antes del verbo, sin signo de pregunta.",
+          "tone": "green",
+          "items": [
+            {
+              "t": "She asked where I lived.",
+              "ok": true
+            },
+            {
+              "t": "He asked if I was ready.",
+              "ok": true
+            },
+            {
+              "t": "They asked what time it was.",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "head": "question order",
+          "head_es": "incorrecto",
+          "use_es": "No conserves el orden de la pregunta.",
+          "tone": "red",
+          "items": [
+            {
+              "t": "She asked where did I live.",
+              "ok": false
+            },
+            {
+              "t": "He asked was I ready.",
+              "ok": false
+            },
+            {
+              "t": "They asked what time was it.",
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "note_es": "En una pregunta reportada desaparecen do / does / did y la inversión. Para preguntas de sí o no, agrega if o whether."
+    }
+  ],
+  "B2-11-2": {
+    "kind": "transform",
+    "point": "Short conditionals: if so, if not",
+    "tone": "teal",
+    "title": "A whole condition in two words",
+    "from": {
+      "label_es": "Largo",
+      "tokens": [
+        {
+          "t": "If you have ever found one,",
+          "role": "extra",
+          "drop": true
+        },
+        {
+          "t": "what did you do?",
+          "role": "verb",
+          "id": "q"
+        }
+      ]
+    },
+    "to": {
+      "label_es": "Corto",
+      "tokens": [
+        {
+          "t": "If so,",
+          "role": "link",
+          "add": true
+        },
+        {
+          "t": "what did you do?",
+          "role": "verb",
+          "id": "q"
+        }
+      ]
+    },
+    "note_es": "If so reemplaza toda la condición afirmativa que ya dijiste en la pregunta anterior."
   }
 }
