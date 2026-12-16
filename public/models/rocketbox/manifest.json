@@ -1,0 +1,505 @@
+{
+  "characters": {
+    "female-adult-01": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_01",
+      "file": "female-adult-01.glb",
+      "liteFile": "female-adult-01.lite.glb",
+      "trianglesRaw": 8732,
+      "lod0": {
+        "triangles": 7780,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2435,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 Spine",
+        "Bip01 L Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 R Clavicle",
+        "Bip01 L Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 R Finger1",
+        "Bip01 R Finger0",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 R Calf",
+        "Bip01 L Calf",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Foot",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 703080,
+      "liteBytes": 239824,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 137684,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 349001,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 73003,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "male-adult-01": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_01",
+      "file": "male-adult-01.glb",
+      "liteFile": "male-adult-01.lite.glb",
+      "trianglesRaw": 7440,
+      "lod0": {
+        "triangles": 7440,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2436,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 L Thigh",
+        "Bip01 Spine",
+        "Bip01 R Thigh",
+        "Bip01 L Calf",
+        "Bip01 R Calf",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Foot",
+        "Bip01 R Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 652848,
+      "liteBytes": 228580,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 139769,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 298720,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 72989,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "medical-female-01": {
+      "label": "Doctor",
+      "role": "doctor",
+      "gender": "f",
+      "source": "Professions/Medical_Female_01",
+      "file": "medical-female-01.glb",
+      "liteFile": "medical-female-01.lite.glb",
+      "trianglesRaw": 8328,
+      "lod0": {
+        "triangles": 7776,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2436,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Neck",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 R Toe0",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 L Toe0",
+        "Bip01 Head"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 683744,
+      "liteBytes": 228940,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 134082,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 341299,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 67776,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "police-male-01": {
+      "label": "Police officer",
+      "role": "police",
+      "gender": "m",
+      "source": "Professions/Police_Male_01",
+      "file": "police-male-01.glb",
+      "liteFile": "police-male-01.lite.glb",
+      "trianglesRaw": 8687,
+      "lod0": {
+        "triangles": 7759,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2424,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Neck",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 Head",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Thigh",
+        "Bip01 L Calf",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Foot",
+        "Bip01 R Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 832292,
+      "liteBytes": 268476,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 131819,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 483524,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 76333,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    }
+  },
+  "source": {
+    "repo": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "generatedBy": "scripts/rocketbox/convert.mjs"
+  },
+  "generatedAt": "2026-12-16T18:23:15.953Z",
+  "animations": {
+    "file": "animations.glb",
+    "bytes": 636980,
+    "clips": {
+      "f_idle": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_walk": {
+        "duration": 1.2,
+        "speed": 1.2138,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.9167
+      },
+      "f_run": {
+        "duration": 0.767,
+        "speed": 2.7653,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.8709
+      },
+      "f_wave": {
+        "duration": 5.533,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_point": {
+        "duration": 6,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_talk": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_cheer": {
+        "duration": 5,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_sitDown": {
+        "duration": 4.9,
+        "speed": 0,
+        "loop": false,
+        "root": "xyz",
+        "rootY": 0.9194
+      },
+      "f_sit": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.6112
+      },
+      "f_lookAround": {
+        "duration": 4.467,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "m_idle": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_walk": {
+        "duration": 1.2,
+        "speed": 1.0117,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.8979
+      },
+      "m_run": {
+        "duration": 0.733,
+        "speed": 2.8797,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.8387
+      },
+      "m_wave": {
+        "duration": 2.833,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_point": {
+        "duration": 6,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_talk": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_cheer": {
+        "duration": 5,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_sitDown": {
+        "duration": 2.9,
+        "speed": 0,
+        "loop": false,
+        "root": "xyz",
+        "rootY": 0.8952
+      },
+      "m_sit": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.5911
+      },
+      "m_lookAround": {
+        "duration": 4.633,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.8952
+      }
+    },
+    "refHips": {
+      "f": 0.9194,
+      "m": 0.8952
+    }
+  }
+}

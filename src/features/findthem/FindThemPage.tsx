@@ -197,6 +197,7 @@ export default function FindThemPage() {
             {t('Play', 'Jugar')}
           </button>
           <Link to={`/games/find-them/live?${unit9 ? 'unit=a1-9&' : ''}stars=${stars}`} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
+          <Link to="/games/find-them/realistic" data-testid="ft-realistic" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="star" className="mr-2 text-[#2f7df0]" />{t('Realistic people (beta)', 'Personajes realistas (beta)')}</Link>
         </div>
       )}
 

@@ -1,0 +1,278 @@
+/**
+ * Un personaje animado: clon (SkeletonUtils.clone) de una plantilla glTF ya cargada, con LOD por distancia,
+ * su propio AnimationMixer, gestos con fundido (crossFadeTo), expresiones faciales por morph targets
+ * (parpadeo, sonrisa, sorpresa) y tinte opcional de la ropa (máscara en el canal R del ORM, nodos TSL).
+ *
+ * Coste: 2 draw calls por personaje (cuerpo + pelo/pestañas con alfa). Fuera de cámara no se actualiza
+ * el mixer ni se dibuja.
+ */
+import * as T from 'three/webgpu';
+import { float, mix, texture, uniform, vec3 } from 'three/tsl';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+
+export interface ClipMeta { duration: number; speed: number; loop: boolean; root: 'static' | 'xy' | 'xyz'; rootY: number }
+export type Expression = 'smile' | 'surprise';
+
+/** Lo que comparte un tipo de personaje (lo crea CharacterLibrary). */
+export interface CharacterTemplate {
+  id: string;
+  scene: T.Object3D;
+  gender: 'f' | 'm';
+  hipsY: number;
+  /** Solo LOD1 (versión .lite.glb). */
+  lite: boolean;
+  /** Clips del género del personaje, por nombre corto (idle, walk…), ya escalados a su altura de cadera. */
+  clips: Map<string, T.AnimationClip>;
+  meta: Map<string, ClipMeta>;
+  /** Proporción altura de cadera personaje / clips (la velocidad de los clips se escala igual). */
+  ratio: number;
+}
+
+const tmpV = new T.Vector3();
+const sphere = new T.Sphere();
+const LOD_FAR = 12, LOD_HYST = 1;
+
+export class Character {
+  readonly root = new T.Group();
+  readonly model: T.Object3D;
+  readonly mixer: T.AnimationMixer;
+  readonly id: string;
+  /** 0 = detalle, 1 = lejos / ligero. */
+  lod = 0;
+  /** Visible en la última actualización (dentro del frustum). */
+  onScreen = true;
+  private lod0: T.SkinnedMesh[] = [];
+  private lod1: T.SkinnedMesh[] = [];
+  private actions = new Map<string, T.AnimationAction>();
+  private current: T.AnimationAction | null = null;
+  private base = 'idle';
+  private oneShotEnd: (() => void) | null = null;
+  private blinkIn = 2 + Math.random() * 3;
+  private blinkT = -1;
+  private expr = { smile: 0, surprise: 0 };
+  private exprTarget = { smile: 0, surprise: 0 };
+  private morphMeshes: { mesh: T.SkinnedMesh; idx: Partial<Record<'blink' | Expression, number>> }[] = [];
+  private tint: { color: T.UniformNode<'color', T.Color>; amount: T.UniformNode<'float', number>; mats: T.Material[] } | null = null;
+  private disposed = false;
+
+  constructor(readonly template: CharacterTemplate, private opts: { lodDistance?: number; forceLod1?: boolean } = {}) {
+    this.id = template.id;
+    this.model = cloneSkinned(template.scene);
+    this.model.name = `${template.id}#model`;
+    this.root.name = template.id;
+    this.root.add(this.model);
+    this.model.traverse((o) => {
+      const m = o as T.SkinnedMesh;
+      if (!m.isSkinnedMesh) return;
+      m.frustumCulled = false; // el personaje se descarta entero con su esfera (ver update)
+      m.castShadow = !(m.material as T.Material).alphaTest && (m.material as T.Material).transparent !== true;
+      const isLod0 = /_LOD0/.test(m.name) || /_LOD0/.test(m.parent?.name ?? '');
+      (isLod0 ? this.lod0 : this.lod1).push(m);
+      if (isLod0 && m.morphTargetDictionary && m.morphTargetInfluences) {
+        const d = m.morphTargetDictionary;
+        this.morphMeshes.push({ mesh: m, idx: { blink: d.blink, smile: d.smile, surprise: d.surprise } });
+      }
+    });
+    if (template.lite || opts.forceLod1 || !this.lod0.length) this.setLod(1, true); else this.setLod(0, true);
+    this.mixer = new T.AnimationMixer(this.model);
+    this.mixer.addEventListener('finished', this.onFinished);
+    this.play('idle', { fade: 0 });
+    // fase aleatoria para que no se muevan todos a la vez
+    this.mixer.update(Math.random() * 3);
+  }
+
+  /** Velocidad (m/s) a la que avanza el clip de caminar/correr con este personaje (para que no patinen los pies). */
+  speedOf(clip: 'walk' | 'run'): number {
+    return (this.template.meta.get(clip)?.speed ?? 1) * this.template.ratio;
+  }
+
+  has(clip: string) { return this.template.clips.has(clip); }
+
+  private action(name: string): T.AnimationAction | null {
+    let a = this.actions.get(name);
+    if (!a) {
+      const clip = this.template.clips.get(name);
+      if (!clip) return null;
+      a = this.mixer.clipAction(clip);
+      this.actions.set(name, a);
+    }
+    return a;
+  }
+
+  /** Reproduce un clip con fundido. Los de bucle quedan como estado base; los de una vez vuelven a la base al terminar. */
+  play(name: string, o: { fade?: number; once?: boolean; timeScale?: number; onEnd?: () => void } = {}) {
+    const next = this.action(name);
+    if (!next) return;
+    const meta = this.template.meta.get(name);
+    const once = o.once ?? !(meta?.loop ?? true);
+    const fade = o.fade ?? 0.3;
+    if (!once) this.base = name;
+    this.oneShotEnd = once ? (o.onEnd ?? null) : null;
+    next.reset();
+    next.setLoop(once ? T.LoopOnce : T.LoopRepeat, Infinity);
+    next.clampWhenFinished = once;
+    next.setEffectiveTimeScale(o.timeScale ?? 1);
+    next.setEffectiveWeight(1);
+    if (this.current && this.current !== next && fade > 0) {
+      next.play();
+      this.current.crossFadeTo(next, fade, false);
+    } else {
+      if (this.current && this.current !== next) this.current.stop();
+      next.play();
+    }
+    this.current = next;
+  }
+
+  /** Gesto de una vez (saludar, señalar, celebrar…) y vuelta al estado base. */
+  gesture(name: string, onEnd?: () => void) { this.play(name, { once: true, onEnd }); }
+
+  /** Cambia el ritmo del clip actual (p. ej. caminar más lento sin patinar: mover a speedOf('walk') × escala). */
+  setTimeScale(s: number) { this.current?.setEffectiveTimeScale(s); }
+
+  get state() { return this.current?.getClip().name.replace(/^[fm]_/, '') ?? ''; }
+
+  /**
+   * Sentarse: "sitDown" desplaza la cadera hacia atrás hasta la silla; al terminar se pasa a "sit" (sin fundido,
+   * es la misma pose) y se mueve la raíz lo mismo, para que no salte.
+   */
+  sitDown(onSeated?: () => void) {
+    const clip = this.template.clips.get('sitDown');
+    if (!clip) { this.play('sit'); onSeated?.(); return; }
+    const track = clip.tracks.find((t) => t.name === 'Bip01.position');
+    const v = track?.values;
+    const dz = v ? v[v.length - 1] - v[2] : 0;
+    const dx = v ? v[v.length - 3] - v[0] : 0;
+    this.play('sitDown', {
+      once: true,
+      onEnd: () => {
+        tmpV.set(dx, 0, dz).applyQuaternion(this.root.quaternion);
+        this.root.position.add(tmpV);
+        this.play('sit', { fade: 0 });
+        onSeated?.();
+      },
+    });
+  }
+
+  private onFinished = (e: { action: T.AnimationAction }) => {
+    if (e.action !== this.current) return;
+    const cb = this.oneShotEnd;
+    this.oneShotEnd = null;
+    if (cb) cb(); else this.play(this.base, { fade: 0.35 });
+  };
+
+  /** Calidad adaptativa: fuerza el modelo ligero (LOD1) aunque esté cerca. */
+  setForceLod1(on: boolean) {
+    this.opts = { ...this.opts, forceLod1: on };
+    if (on) this.setLod(1);
+  }
+
+  /** Mallas visibles ahora (para métricas: cada una es un draw call). */
+  visibleMeshes(): T.SkinnedMesh[] {
+    if (!this.root.visible) return [];
+    return (this.lod === 0 ? this.lod0 : this.lod1.length ? this.lod1 : this.lod0).filter((m) => m.visible);
+  }
+
+  /** Expresión facial (0–1); se aproxima suavemente. Solo con LOD0. */
+  setExpression(e: Expression, amount: number) { this.exprTarget[e] = Math.min(1, Math.max(0, amount)); }
+
+  private setLod(l: number, force = false) {
+    if (l === this.lod && !force) return;
+    this.lod = l;
+    for (const m of this.lod0) m.visible = l === 0;
+    for (const m of this.lod1) m.visible = l === 1 || !this.lod0.length;
+  }
+
+  /**
+   * Por fotograma. Devuelve false si el personaje está fuera de cámara (no se animó ni se dibujará).
+   * @param frustum frustum de la cámara de este fotograma
+   */
+  update(dt: number, camera: T.Camera, frustum: T.Frustum): boolean {
+    if (this.disposed) return false;
+    this.root.getWorldPosition(tmpV);
+    sphere.center.set(tmpV.x, tmpV.y + 0.9, tmpV.z);
+    sphere.radius = 1.15;
+    this.onScreen = frustum.intersectsSphere(sphere);
+    this.root.visible = this.onScreen;
+    if (!this.onScreen) return false;
+    if (!(this.template.lite || this.opts.forceLod1) && this.lod0.length) {
+      const d = camera.getWorldPosition(tmpV).distanceTo(sphere.center);
+      const far = this.opts.lodDistance ?? LOD_FAR;
+      if (this.lod === 0 && d > far + LOD_HYST) this.setLod(1);
+      else if (this.lod === 1 && d < far - LOD_HYST) this.setLod(0);
+    }
+    this.mixer.update(dt);
+    if (this.lod === 0 && this.morphMeshes.length) this.updateFace(dt);
+    return true;
+  }
+
+  private updateFace(dt: number) {
+    let blink = 0;
+    if (this.blinkT >= 0) {
+      this.blinkT += dt;
+      const t = this.blinkT / 0.16;
+      blink = t < 0.5 ? t * 2 : Math.max(0, 2 - t * 2);
+      if (t >= 1) { this.blinkT = -1; this.blinkIn = 2 + Math.random() * 4; }
+    } else if ((this.blinkIn -= dt) <= 0) this.blinkT = 0;
+    const k = 1 - Math.exp(-dt * 8);
+    this.expr.smile += (this.exprTarget.smile - this.expr.smile) * k;
+    this.expr.surprise += (this.exprTarget.surprise - this.expr.surprise) * k;
+    for (const { mesh, idx } of this.morphMeshes) {
+      const inf = mesh.morphTargetInfluences!;
+      if (idx.blink !== undefined) inf[idx.blink] = Math.max(blink, this.expr.surprise > 0.5 ? 0 : blink);
+      if (idx.smile !== undefined) inf[idx.smile] = this.expr.smile;
+      if (idx.surprise !== undefined) inf[idx.surprise] = this.expr.surprise;
+    }
+  }
+
+  /**
+   * Tiñe la ropa (no la piel ni el pelo) usando la máscara del canal R del ORM. `null` quita el tinte.
+   * Crea un material propio para este personaje (mismos draw calls).
+   */
+  setOutfitTint(color: T.ColorRepresentation | null, amount = 0.85) {
+    if (color === null) { if (this.tint) this.tint.amount.value = 0; return; }
+    if (!this.tint) {
+      const tintColor = uniform(new T.Color(color));
+      const tintAmount = uniform(amount);
+      const mats: T.Material[] = [];
+      const swapped = new Map<T.Material, T.Material>();
+      for (const m of [...this.lod0, ...this.lod1]) {
+        const src = m.material as T.MeshStandardMaterial;
+        if (!src.metalnessMap || !src.map) continue; // solo el material opaco lleva máscara
+        let dst = swapped.get(src);
+        if (!dst) {
+          const n = new T.MeshStandardNodeMaterial();
+          n.name = `${src.name}#tint`;
+          n.map = src.map; n.normalMap = src.normalMap; n.normalScale.copy(src.normalScale);
+          n.roughnessMap = src.roughnessMap; n.metalnessMap = src.metalnessMap;
+          n.roughness = src.roughness; n.metalness = src.metalness; n.side = src.side;
+          const base = texture(src.map);
+          const lum = base.rgb.dot(vec3(0.299, 0.587, 0.114));
+          const dyed = tintColor.mul(lum.mul(2.1).min(float(1.15)));
+          const mask = texture(src.metalnessMap).r.mul(tintAmount);
+          n.colorNode = mix(base.rgb, dyed, mask);
+          swapped.set(src, n);
+          mats.push(n);
+          dst = n;
+        }
+        m.material = dst;
+      }
+      this.tint = { color: tintColor, amount: tintAmount, mats };
+    } else {
+      this.tint.color.value.set(color);
+      this.tint.amount.value = amount;
+    }
+  }
+
+  /** Libera lo propio de esta instancia (la geometría y las texturas son de la plantilla compartida). */
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.mixer.removeEventListener('finished', this.onFinished);
+    this.mixer.stopAllAction();
+    for (const a of this.actions.values()) this.mixer.uncacheAction(a.getClip(), this.model);
+    this.mixer.uncacheRoot(this.model);
+    this.tint?.mats.forEach((m) => m.dispose());
+    this.model.traverse((o) => { const m = o as T.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.dispose(); });
+    this.root.removeFromParent();
+  }
+}

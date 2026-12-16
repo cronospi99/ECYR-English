@@ -8,6 +8,20 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PERSONAJES REALISTAS (ROCKETBOX), PRUEBA EN FIND THEM!
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos ni audios) ni el Find Them! clásico.
+
+- Nuevo modo de prueba "Personajes realistas (beta)" en Find Them!
+  (/games/find-them/realistic): una plaza 3D con cuatro personas de Microsoft
+  Rocketbox (MIT) animadas; el estudiante escucha y toca a quien se describe.
+  No da XP.
+- Modelos en public/models/rocketbox/ (cada uno < 1 MB), generados con
+  npm run models:rocketbox. Módulo reutilizable en src/lib/characters/.
+- Detalle, cifras y cómo escalar a los 117 personajes: docs/rocketbox.md.
+
+======================================================================
 DICIEMBRE 2026 — REGISTRO DE ERRORES: PÁGINAS CAÍDAS TRAS PUBLICAR Y CON EL TRADUCTOR
 ======================================================================
 
