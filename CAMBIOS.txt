@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WHERE IS IT?: ACABADO VISUAL MÁS FINO (LUZ, SOMBRAS, BORDES)
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos, audios, ejercicios ni la
+lógica de las preposiciones); solo el render 3D (src/features/whereisit/gfx/).
+
+- Celular: ahora hay sombras reales de los muebles, árboles y juegos (antes
+  todo parecía flotar). El mapa de sombras se dibuja solo cuando cambia algo
+  (escena nueva, puertas que se abren), así que casi no cuesta por cuadro.
+  En Android los bordes salen suavizados (MSAA); en iPhone sigue igual.
+- Todos los equipos: sombra suave donde el piso se junta con las paredes y en
+  las esquinas, y la luz rebotada toma el color de cada lugar (pared, piso,
+  cielo), así las habitaciones se ven más reales y menos planas.
+- Computador: oclusión ambiental (GTAO) bajo los muebles y en los pliegues,
+  bordes con MSAA y una viñeta suave. Si el computador no aguanta (~25 fps
+  mientras algo se mueve), el efecto se apaga solo.
+- Para pruebas: ?wiifx=off (sin oclusión), ?wiifx=lite (modo celular en
+  computador), ?wiifx=hq (oclusión aunque el equipo sea lento).
+
+======================================================================
 DICIEMBRE 2026 — PERSONAJES REALISTAS (ROCKETBOX), PRUEBA EN FIND THEM!
 ======================================================================
 
