@@ -8,6 +8,37 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: LINGUASKILL Y GEP, Y TOEFL E iTEP AL NIVEL DEL IELTS SIMULATOR
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto ni audio de TOEFL
+ni de iTEP: allí solo cambió el código. Todo el contenido nuevo es original.
+
+- Linguaskill (/linguaskill): Reading y Listening adaptativos por testlets
+  (empiezan en B1 y suben o bajan según el desempeño), con puntaje en la
+  escala Cambridge (82–180+) y gráfica del recorrido de niveles. Práctica
+  por tipo de tarea (8 de Reading, 6 de Listening) en sets por nivel A1–C1.
+  Writing (email y ensayo, 55 min, 25/75) y Speaking (warm-up sin nota,
+  Presentation, Summary y discusión, Recommendation, Argument).
+- GEP (/gep): se eligió GEP English Exams de Global Language Training,
+  avalado por el Ministerio de Educación de Colombia (no el GEPT de Taiwán).
+  Niveles A1–C1. Examen estándar (Listening, Reading, Language Use, cada uno
+  de 0 a 100) y extendido (más Writing y Speaking), con bandas Distinction,
+  Merit, Pass y por debajo del nivel. El reparto de preguntas por sección es
+  diseño de ECYR y se dice así en la app.
+- Examinador IA por criterios (src/lib/examiner.ts), como el del IELTS
+  Simulator: banda 0–5 por criterio oficial, frases marcadas en el texto,
+  correcciones y una versión un nivel más alto. Lo usan Linguaskill, GEP,
+  TOEFL e iTEP. El docente ve el informe en el trabajo del estudiante.
+- TOEFL e iTEP: escritura, habla y el simulacro de iTEP pasan del corrector
+  anterior al examinador por criterios con el informe completo.
+- Historial y gráfica de progreso por examen (src/store/examHistory.ts),
+  sincronizado con la nube, en los cuatro centros de examen. La página de
+  Exámenes internacionales compara ahora IELTS, TOEFL, iTEP, Linguaskill y GEP.
+- Piezas compartidas nuevas en src/features/examkit/ (ObjectiveRun, ui,
+  blocks, CriteriaReport, ExamProgress).
+
+======================================================================
 DICIEMBRE 2026 — C1 GUIADO POR PASSAGES 2: NÚMERO DE CLASE, GRAMÁTICA, VOCABULARIO Y ESCRITURA
 ======================================================================
 
