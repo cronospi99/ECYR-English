@@ -9,7 +9,7 @@ import { Character, type CharacterTemplate, type ClipMeta } from './character';
 
 export const ROCKETBOX_BASE = '/models/rocketbox/';
 /** Súbelo al regenerar los modelos (npm run models:rocketbox): el service worker los guarda "cache first". */
-export const ROCKETBOX_VERSION = '1';
+export const ROCKETBOX_VERSION = '2';
 
 export interface LibraryOptions {
   /** Solo LOD1 con texturas a 512 (dispositivos lentos / calidad adaptativa baja). */
@@ -73,6 +73,9 @@ export class CharacterLibrary {
   }
 
   get ids() { return [...this.templates.keys()]; }
+
+  /** Plantilla cargada (sin animar: sirve para medir el cuerpo en la pose de unión). */
+  template(id: string): CharacterTemplate | undefined { return this.templates.get(id); }
 
   create(id: string, opts?: ConstructorParameters<typeof Character>[1]): Character {
     const t = this.templates.get(id);

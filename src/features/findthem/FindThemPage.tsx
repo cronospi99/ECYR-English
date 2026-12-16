@@ -76,6 +76,8 @@ export default function FindThemPage() {
   const [unit9, setUnit9] = useState(params.get('unit') === PRESET_ID || !params.get('level'));
   const [wearSeason, setWearSeason] = useState<Season | 'all'>(() => (SEASONS as readonly string[]).includes(params.get('season') ?? '') ? (params.get('season') as Season) : 'winter');
   const [mode, setMode] = useState<Mode>(['who', 'describe', 'guess', 'challenge', 'wear'].includes(params.get('mode') ?? '') && (params.get('unit') === PRESET_ID || params.get('mode') !== 'challenge') ? (params.get('mode') as Mode) : 'who');
+  // modos clásicos (lección de la unidad 9, describir, adivina quién…): abiertos si el enlace los pide
+  const [classic, setClassic] = useState(() => ['mode', 'unit', 'level', 'seed'].some((k) => params.has(k)));
   const [level, setLevel] = useState<Level>(params.get('unit') === PRESET_ID ? 'A1' : (params.get('level') as Level) || 'A1');
   const [warm, setWarm] = useState(0);
   const [stars, setStarsState] = useState<Stars>(() => loadStars());
@@ -111,6 +113,40 @@ export default function FindThemPage() {
     <Page title="Find Them!" subtitle={t('Describe people and find them in the crowd.', 'Describe personas y encuéntralas entre la multitud.')} actions={<GameLangToggle dark={false} />} wide>
       {phase === 'menu' && (
         <div className="mx-auto max-w-[760px] space-y-5" data-testid="ft-menu">
+          {/* 0) modo principal: gente realista en escenarios 3D; Wear Them! con personajes realistas */}
+          <section className="grid gap-3 sm:grid-cols-[1.35fr_1fr]" data-testid="ft-main">
+            <Link to="/games/find-them/realistic" data-testid="ft-realistic"
+              className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-card bg-[linear-gradient(160deg,#2f7df0_0%,#10204a_78%)] p-5 text-white shadow-card ring-4 ring-[#ffd23f]">
+              <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 grid h-40 w-40 place-items-center rounded-full bg-white/10 text-[#ffd23f]"><AppIcon name="search" size={72} /></span>
+              <span className="text-[12px] font-black uppercase tracking-wider text-[#ffd23f]">{t('Realistic people · 5 places', 'Personas realistas · 5 lugares')}</span>
+              <span className="mt-1 block text-[28px] font-black leading-tight">Find Them!</span>
+              <span className="mt-1 block text-[14px] font-semibold text-white/85">{t('Park, fair, amusement park, hospital and school. Listen, look around the crowd and find each person.', 'Parque, feria, parque de diversiones, hospital y colegio. Escucha, recorre la multitud y encuentra a cada persona.')}</span>
+              <span className="mt-4 inline-flex h-12 w-fit items-center rounded-2xl bg-[#ffd23f] px-6 text-[18px] font-black text-[#10204a] shadow-[0_4px_0_#c79a00] transition-transform group-active:translate-y-0.5">{t('Play', 'Jugar')}</span>
+            </Link>
+            <div className="flex flex-col rounded-card bg-white p-5 text-[#10204a] shadow-card" data-testid="ft-wear-main">
+              <span className="text-[12px] font-black uppercase tracking-wider text-[#2f7df0]">{t('Clothes', 'Ropa')}</span>
+              <span className="mt-1 flex items-center gap-2 text-[24px] font-black leading-tight"><AppIcon name="shoe" size={26} className="text-[#2f7df0]" />Wear Them!</span>
+              <span className="mt-1 text-[13px] font-semibold opacity-80">{t('Listen and dress a realistic person for each season.', 'Escucha y viste a una persona realista para cada estación.')}</span>
+              <div className="mb-4 mt-3 flex flex-wrap gap-1.5">
+                {([...SEASONS, 'all'] as const).map((s) => (
+                  <button key={s} type="button" data-testid={`wt-main-season-${s}`} onClick={() => setWearSeason(s)} aria-pressed={wearSeason === s}
+                    className={cn('h-9 rounded-xl px-3 text-[13px] font-black', wearSeason === s ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>
+                    {s === 'all' ? t('All', 'Todas') : t(SEASON_META[s].en, SEASON_META[s].es)}
+                  </button>
+                ))}
+              </div>
+              <button type="button" data-testid="wt-main-start" onClick={() => { setMode('wear'); start(); }}
+                className="mt-auto h-12 w-full rounded-2xl bg-[#10204a] text-[17px] font-black text-white shadow-[0_4px_0_#000c2a] active:translate-y-0.5">
+                {t('Dress them', 'Vestir')}
+              </button>
+            </div>
+          </section>
+          <button type="button" data-testid="ft-classic" onClick={() => setClassic((c) => !c)} aria-expanded={classic}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-black/6 text-[15px] font-black text-[#10204a]">
+            <AppIcon name="book" className="text-[#2f7df0]" />
+            {classic ? t('Hide classic modes', 'Ocultar modos clásicos') : t('Classic modes: lesson, describe, guess who, teams', 'Modos clásicos: lección, describir, adivina quién, equipos')}
+          </button>
+          {classic && (<>
           {/* 1) what to practise: the lesson (classes 37–38) or free practice by CEFR level */}
           <section className="space-y-3">
             {level === 'A1' && (
@@ -197,7 +233,7 @@ export default function FindThemPage() {
             {t('Play', 'Jugar')}
           </button>
           <Link to={`/games/find-them/live?${unit9 ? 'unit=a1-9&' : ''}stars=${stars}`} data-testid="ft-teams" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="phone" className="mr-2 text-[#2f7df0]" />Jugar por equipos (QR)</Link>
-          <Link to="/games/find-them/realistic" data-testid="ft-realistic" className="flex h-12 w-full items-center justify-center rounded-2xl bg-white text-[16px] font-black text-[#10204a] shadow-card"><AppIcon name="star" className="mr-2 text-[#2f7df0]" />{t('Realistic people (beta)', 'Personajes realistas (beta)')}</Link>
+          </>)}
         </div>
       )}
 

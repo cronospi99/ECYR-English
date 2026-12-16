@@ -9,6 +9,7 @@ import { speak } from '@/lib/speech';
 import { acquire, canRender3D, peekGarment, peekHero, release, requestGarment, requestHero } from '../gfx/engine';
 import type { Traits } from '../traits';
 import { Backdrop } from './Backdrop';
+import { RealHero, focusFor } from './real/RealHero';
 import {
   COLOR_ES, ITEMS, SEASON_META, SEASONS, choicesFor, iconTraits, label, makeOutfit, sentence,
   type Choice, type Outfit, type Season,
@@ -103,16 +104,20 @@ export default function WearThem({ season, onExit }: Props) {
   const choices = useMemo(() => (step ? choicesFor(step, outfit.season, outfit.who, seed + oi * 101 + si * 7) : []), [step, outfit, seed, oi, si]);
   const done = outfits.slice(0, oi).reduce((n, o) => n + o.steps.length, 0) + si;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // personaje 3D realista (Rocketbox + prendas 3D); si no se puede, queda la imagen de siempre
+  const [real, setReal] = useState<boolean | null>(null);
+  const [oops, setOops] = useState(0);
+  const focus = solved && step && phase === 'play' ? focusFor(step.item.key, step.item.slot) : 'full';
 
   useEffect(() => { acquire(); return () => { release(); if (timer.current) clearTimeout(timer.current); }; }, []);
   // precarga: el personaje ya vestido con la prenda de este paso, los iconos y el siguiente paso
   useEffect(() => {
     if (!can || !step) return;
-    requestHero(step.after, h).catch(() => {});
+    if (real !== true) requestHero(step.after, h).catch(() => {});
     for (const c of choices) requestGarment(iconTraits(c.item, c.color, outfit.who), c.item.layer, 256).catch(() => {});
     const nx = outfit.steps[si + 1] ?? outfits[oi + 1]?.steps[0];
-    if (nx) requestHero(nx.before, h).catch(() => {});
-  }, [can, step, choices, h, outfit, outfits, oi, si]);
+    if (nx && real !== true) requestHero(nx.before, h).catch(() => {});
+  }, [can, step, choices, h, outfit, outfits, oi, si, real]);
   useEffect(() => { if (phase === 'play' && prompt) say(prompt); }, [prompt, phase]);
 
   const next = useCallback(() => {
@@ -134,6 +139,7 @@ export default function WearThem({ season, onExit }: Props) {
     setTries(n);
     setWrong((w) => [...w, c.id]);
     setShake(c.id);
+    setOops((x) => x + 1);
     setTimeout(() => setShake(null), 450);
     setStats((s) => ({ ...s, streak: 0 }));
     if (n >= MAX_TRIES) {
@@ -199,7 +205,11 @@ export default function WearThem({ season, onExit }: Props) {
         <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-3 px-[max(10px,env(safe-area-inset-left))] pb-[calc(10px+env(safe-area-inset-bottom))] md:flex-row md:items-stretch md:gap-6 md:px-8">
           {/* personaje */}
           <div className="relative min-h-[34vh] flex-1 md:min-h-0 md:max-w-[48%]">
-            <Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />
+            {can && real !== false
+              ? <RealHero who={outfit.who} traits={wearing} focus={focus} seed={seed} cheer={solved && phase === 'play' ? `${oi}:${si}` : null} oops={oops}
+                  label={`${pron} · ${t(meta.en, meta.es)}`} onState={setReal}
+                  fallback={<Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />} />
+              : <Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />}
           </div>
           {/* frase y tarjetas */}
           <div className="flex min-h-0 flex-col gap-3 md:w-[52%] md:max-w-[680px] md:justify-center">

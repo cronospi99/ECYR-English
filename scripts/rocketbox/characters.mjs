@@ -11,6 +11,29 @@ export const CHARACTERS = [
   { id: 'male-adult-01', src: 'Adults/Male_Adult_01', gender: 'm', label: 'Man', role: 'adult' },
   { id: 'medical-female-01', src: 'Professions/Medical_Female_01', gender: 'f', label: 'Doctor', role: 'doctor' },
   { id: 'police-male-01', src: 'Professions/Police_Male_01', gender: 'm', label: 'Police officer', role: 'police' },
+  // segunda tanda: más variedad para multitudes (adultos, niños y profesiones con vocabulario útil)
+  { id: 'female-adult-03', src: 'Adults/Female_Adult_03', gender: 'f', label: 'Woman', role: 'adult' },
+  { id: 'female-adult-05', src: 'Adults/Female_Adult_05', gender: 'f', label: 'Woman', role: 'adult' },
+  { id: 'female-adult-08', src: 'Adults/Female_Adult_08', gender: 'f', label: 'Woman', role: 'adult' },
+  { id: 'female-adult-11', src: 'Adults/Female_Adult_11', gender: 'f', label: 'Woman', role: 'adult' },
+  { id: 'female-adult-14', src: 'Adults/Female_Adult_14', gender: 'f', label: 'Woman', role: 'adult' },
+  { id: 'male-adult-03', src: 'Adults/Male_Adult_03', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'male-adult-06', src: 'Adults/Male_Adult_06', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'male-adult-09', src: 'Adults/Male_Adult_09', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'male-adult-12', src: 'Adults/Male_Adult_12', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'male-adult-15', src: 'Adults/Male_Adult_15', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'male-adult-18', src: 'Adults/Male_Adult_18', gender: 'm', label: 'Man', role: 'adult' },
+  { id: 'female-child-01', src: 'Children/Female_Child_01', gender: 'f', label: 'Girl', role: 'child' },
+  { id: 'male-child-01', src: 'Children/Male_Child_01', gender: 'm', label: 'Boy', role: 'child' },
+  { id: 'chef-female-01', src: 'Professions/Chef_Female_01', gender: 'f', label: 'Chef', role: 'chef' },
+  { id: 'construction-male-01', src: 'Professions/Construction_Male_01', gender: 'm', label: 'Construction worker', role: 'construction' },
+  { id: 'fire-male-01', src: 'Professions/Fire_Male_01', gender: 'm', label: 'Firefighter', role: 'firefighter' },
+  { id: 'gardener-male-01', src: 'Professions/Gardener_Male_01', gender: 'm', label: 'Gardener', role: 'gardener' },
+  { id: 'business-female-01', src: 'Professions/Business_Female_01', gender: 'f', label: 'Businesswoman', role: 'business' },
+  { id: 'business-male-02', src: 'Professions/Business_Male_02', gender: 'm', label: 'Businessman', role: 'business' },
+  { id: 'sports-female-01', src: 'Professions/Sports_Female_01', gender: 'f', label: 'Runner', role: 'athlete' },
+  { id: 'pilot-male-01', src: 'Professions/Pilot_Male_01', gender: 'm', label: 'Pilot', role: 'pilot' },
+  { id: 'medical-male-01', src: 'Professions/Medical_Male_01', gender: 'm', label: 'Nurse', role: 'nurse' },
 ];
 
 /**
@@ -25,6 +48,9 @@ export const CELLS = {
   opacity: [0, 512, 512, 512],
   equipment: [512, 512, 512, 256],
   pistol: [512, 768, 256, 256],
+  // casco (bomberos, obreros) y herramientas usan las mismas celdas que el equipo y la pistola del policía
+  helmet: [512, 512, 512, 256],
+  tools: [512, 768, 256, 256],
 };
 export const ALPHA_PARTS = new Set(['opacity']);
 
@@ -60,4 +86,16 @@ export const CLIPS = [
   { name: 'sitDown', file: 'all_animations_max_motextr_xyz/{g}_sit_down_chair_01.max.fbx', root: 'xyz', loop: false, lift: SIT_LIFT },
   { name: 'sit', file: 'all_animations_max_motextr_static/{g}_sit_chair_idle_neutral_01.max.fbx', root: 'static', loop: true , maxDuration: 10, lift: SIT_LIFT },
   { name: 'lookAround', file: 'all_animations_max_motextr_static/{g}_idle_look_around_01.max.fbx', root: 'static', loop: false },
+  // más acciones para describir a la gente de la multitud ("Who is taking a photo?")
+  { name: 'stroll', file: 'all_animations_max_motextr_xy/{g}_walk_stroll_01.max.fbx', root: 'xy', loop: true },
+  { name: 'idle2', file: 'all_animations_max_motextr_static/{g}_idle_neutral_02.max.fbx', root: 'static', loop: true, maxDuration: 8 },
+  { name: 'wait', file: 'all_animations_max_motextr_static/{g}_idle_waiting_01.max.fbx', root: 'static', loop: true, maxDuration: 8 },
+  { name: 'phone', file: 'all_animations_max_motextr_static/{g}_cell_phone_textmessage.max.fbx', root: 'static', loop: true, maxDuration: 8 },
+  { name: 'photo', file: 'all_animations_max_motextr_static/{g}_take_picture.max.fbx', root: 'static', loop: true, maxDuration: 8 },
+  { name: 'clap', file: 'all_animations_max_motextr_static/{g}_claphands_01.max.fbx', root: 'static', loop: true, maxDuration: 6 },
+  { name: 'dance', file: 'all_animations_max_motextr_static/{g}_dancing_neutral.max.fbx', root: 'static', loop: true, maxDuration: 10 },
+  { name: 'stretch', file: 'all_animations_max_motextr_static/{g}_idle_stretch_arms_01.max.fbx', root: 'static', loop: false },
+  { name: 'laugh', file: 'all_animations_max_motextr_static/{g}_gestic_laugh_loud.max.fbx', root: 'static', loop: true, maxDuration: 6 },
+  { name: 'listen', file: 'all_animations_max_motextr_static/{g}_gestic_listen_neutral_01.max.fbx', root: 'static', loop: true, maxDuration: 8 },
+  { name: 'sitLook', file: 'all_animations_max_motextr_static/{g}_sit_chair_idle_look_around.max.fbx', root: 'static', loop: true, maxDuration: 10, lift: SIT_LIFT },
 ];

@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PERSONAJES REALISTAS, SEGUNDA ETAPA: FIND THEM! Y WEAR THEM!
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios): el Find Them!
+clásico sigue igual, ahora detrás del botón "Modo clásico".
+
+- Find Them! abre en el modo realista. Cinco lugares, cada uno con varias preguntas
+  antes de pasar al siguiente: parque, feria, parque de diversiones (rueda de la
+  fortuna), hospital y colegio. Multitud grande: 56 personas (34 en celulares y
+  equipos sencillos), así cuesta encontrar a la persona.
+- Las personas ya no se atraviesan entre sí ni atraviesan bancos, árboles o muros
+  (evitan obstáculos y se separan). Suelo con texturas de pasto, adoquín y baldosa.
+  Árboles nuevos (tronco, ramas y copas de hojas, no esferas).
+- 26 personajes Rocketbox (antes 4), con 21 animaciones (caminar, sentarse, hablar,
+  foto, teléfono, aplaudir…).
+- Wear Them!: el personaje es ahora un Rocketbox en 3D y la ropa son prendas 3D que se
+  ajustan a su cuerpo y se mueven con él (camiseta, jean, falda, abrigo, chaqueta de
+  plumas, impermeable, gorros, gafas, bufanda, guantes, botas, bolso, paraguas…), con
+  telas por material (punto, jean, lana, cuero, plumón, paja, metal). La prenda nueva
+  aparece tejiéndose; la cámara se acerca a esa parte del cuerpo y se puede girar al
+  personaje arrastrando. Si el dispositivo no puede con el 3D, se ve la imagen de antes.
+- Detalle técnico: docs/rocketbox.md.
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT?: ACABADO VISUAL MÁS FINO (LUZ, SOMBRAS, BORDES)
 ======================================================================
 

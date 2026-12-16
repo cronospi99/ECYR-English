@@ -19,7 +19,7 @@ function specToORM(spec, part) {
   for (let i = 0; i < width * height; i++) {
     const s = (data[i * 4] * 0.3 + data[i * 4 + 1] * 0.59 + data[i * 4 + 2] * 0.11) / 255;
     const rough = clamp(0.95 - 0.75 * Math.sqrt(s), 0.32, 0.95);
-    const metal = part === 'pistol' || part === 'equipment' ? (s > 0.55 ? 0.85 : 0) : 0;
+    const metal = part === 'pistol' || part === 'equipment' || part === 'tools' ? (s > 0.55 ? 0.85 : 0) : 0;
     out[i * 4] = 0;
     out[i * 4 + 1] = Math.round(rough * 255);
     out[i * 4 + 2] = Math.round(metal * 255);
@@ -55,8 +55,12 @@ async function toCell(img, w, h, kernel = 'lanczos3') {
 }
 
 function findTexture(dir, prefix, part, kind) {
-  const f = join(dir, `${prefix}_${part}_${kind}.tga`);
-  return existsSync(f) ? f : null;
+  // algunas fuentes traen variantes con sufijo (_a, _b): se usa la primera
+  for (const sfx of ['', '_a', '_b']) {
+    const f = join(dir, `${prefix}_${part}_${kind}${sfx}.tga`);
+    if (existsSync(f)) return f;
+  }
+  return null;
 }
 
 /**

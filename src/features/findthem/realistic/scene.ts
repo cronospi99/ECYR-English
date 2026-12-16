@@ -1,21 +1,22 @@
 /**
- * Find Them! · personajes realistas (prueba de concepto). Escena 3D en tiempo real: una plaza con 4 personajes
- * Microsoft Rocketbox animados (policía que camina alrededor de la fuente, doctora que habla, mujer que saluda,
- * hombre que se sienta en la banca). Se carga perezosamente (import()) al entrar al juego.
+ * Find Them! · mundo realista. Un solo renderer para todos los escenarios (parque, feria, parque de diversiones,
+ * hospital y colegio): al cambiar de mapa se suelta la geometría del anterior y se arma la multitud nueva con los
+ * 26 personajes Microsoft Rocketbox (repetidos con otro color de ropa cuando hacen falta más).
  *
  * Renderer: WebGPURenderer (three/webgpu) con caída automática a WebGL2. Calidad "lite" (móviles modestos o
- * calidad adaptativa): modelos LOD1 con texturas a 512, sin sombras dinámicas (sombra de contacto) y menos píxeles.
+ * calidad adaptativa): modelos LOD1 con texturas a 512, sin sombras dinámicas (sombra de contacto) y menos gente.
+ * Cámara: arrastrar para mover, pellizcar o rueda para acercar, tocar para elegir a alguien.
  */
 import * as T from 'three/webgpu';
-import { color, float, mix, positionLocal, smoothstep, uniform, vec3 } from 'three/tsl';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CharacterLibrary, cacheStats, type Character, type RocketboxId } from '@/lib/characters';
+import { float, mix, positionLocal, smoothstep, uniform } from 'three/tsl';
+import { CharacterLibrary, ROCKETBOX_CATALOG, ROCKETBOX_CHARACTERS, cacheStats, type Character, type CharacterInfo } from '@/lib/characters';
+import { ACTION_CLIP, Crowd, type Action, type Agent } from './crowd';
+import { Kit } from './world/kit';
+import { buildMap, type MapId } from './world/maps';
+import * as TX from './world/tex';
+import type { MapSpec } from './world/types';
 
-export type Who = RocketboxId;
-export const WHO: readonly Who[] = ['police-male-01', 'medical-female-01', 'female-adult-01', 'male-adult-01'];
-
-export interface PlazaOptions {
+export interface WorldOptions {
   lite: boolean;
   reducedMotion: boolean;
   forceWebGL?: boolean;
@@ -24,43 +25,66 @@ export interface PlazaOptions {
   onProgress?: (f: number) => void;
 }
 
-export interface PlazaStats {
+export interface WorldStats {
   backend: 'WebGPU' | 'WebGL2';
   lite: boolean;
   adaptiveLite: boolean;
+  map: string | null;
+  people: number;
   fps: number;
   drawCalls: number;
   triangles: number;
-  /** Mallas de personajes visibles × pasadas (color + sombra). */
   charDrawCalls: number;
   charTriangles: number;
-  lods: Record<string, number>;
-  onScreen: Record<string, boolean>;
+  lods: { lod0: number; lod1: number; offScreen: number };
   memory: { geometries: number; textures: number; texturesSize: number };
-  states: Record<string, string>;
+  penetration: { agents: number; obstacles: number };
 }
 
-const FOUNTAIN = new T.Vector3(0, 0, -4.2);
-const PATH = { rx: 6.2, rz: 3.4 };
-const BENCH = { pos: new T.Vector3(-3.6, 0, -0.9), rotY: 0.35 };
+/** Colores de ropa para repetir un personaje sin que parezca el mismo. */
+const TINTS = [0x2f5d8a, 0x8a2f3c, 0x3d7a4a, 0x6b4c8a, 0xb8862f, 0x2f7a7a, 0x8a5a2f, 0x4a4a52, 0xa0485e, 0x5a7a2f];
+
+const SKY = {
+  day: { top: 0x4f8fd0, mid: 0xa9cdea, horizon: 0xe9f1f6, fog: 0xd4e4ef, sun: 0xfff1dc, sunI: 2.5, sunPos: [9, 15, 10], hemiTop: 0xd8ecff, hemiBottom: 0x5d5040, hemiI: 0.95, exposure: 1.05 },
+  golden: { top: 0x3d5f9a, mid: 0xe8a76a, horizon: 0xffd6a0, fog: 0xf0cfa8, sun: 0xffc48a, sunI: 2.3, sunPos: [-13, 8, 7], hemiTop: 0xffd9b0, hemiBottom: 0x5a4030, hemiI: 0.85, exposure: 1.0 },
+} as const;
+
+const STAND_ACTIONS: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing'];
+
+function shuffle<X>(a: X[], R: () => number): X[] {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/** Color hex (sRGB) a vector lineal para un uniform. */
+const tmpC = new T.Color();
+function setRGB(v: T.Vector3, hex: number) { tmpC.set(hex); v.set(tmpC.r, tmpC.g, tmpC.b); }
 
 let created = 0, disposed = 0;
 export const engineCounts = () => ({ created, disposed });
 export { cacheStats };
 
-export class PlazaScene {
+interface Person { info: CharacterInfo; tint: number | null }
+
+export class FindWorld {
   readonly renderer: T.WebGPURenderer;
   readonly backend: 'WebGPU' | 'WebGL2';
   readonly scene = new T.Scene();
-  readonly camera = new T.PerspectiveCamera(40, 1, 0.1, 200);
+  readonly camera = new T.PerspectiveCamera(42, 1, 0.1, 400);
+  readonly kit: Kit;
   private lib: CharacterLibrary | null = null;
-  readonly chars = new Map<Who, Character>();
-  private env: T.Texture | null = null;
-  private owned: { geo: T.BufferGeometry[]; mat: T.Material[]; tex: T.Texture[] } = { geo: [], mat: [], tex: [] };
-  private sun = new T.DirectionalLight(0xfff1dc, 2.2);
+  map: MapSpec | null = null;
+  crowd: Crowd | null = null;
+  private chars: Character[] = [];
+  private envs = new Map<string, T.Texture>();
+  private sky!: T.Mesh;
+  private skyU = { top: uniform(new T.Vector3()), mid: uniform(new T.Vector3()), horizon: uniform(new T.Vector3()) };
+  private owned: { geo: T.BufferGeometry[]; mat: T.Material[] } = { geo: [], mat: [] };
+  private sun = new T.DirectionalLight(0xfff1dc, 2.4);
   private hemi = new T.HemisphereLight(0xd8ecff, 0x5d5040, 1.0);
   private ring!: T.Mesh;
   private ringPulse = uniform(0);
+  private ringColor = uniform(new T.Vector3(1, 0.82, 0.25));
   private blobs: T.InstancedMesh | null = null;
   private frustum = new T.Frustum();
   private projView = new T.Matrix4();
@@ -68,19 +92,21 @@ export class PlazaScene {
   private ro: ResizeObserver | null = null;
   private host: HTMLElement | null = null;
   private time = 0;
-  private walkT = 0;
-  private policeBusy = false;
-  private timers = new Map<Who, number>();
-  private highlight: { who: Who; until: number } | null = null;
+  private mark: { agent: Agent; until: number } | null = null;
   private frames = 0; private acc = 0; private fpsNow = 60;
   private slowWindows = 0;
   private adaptiveLite = false;
   private disposedFlag = false;
-  private camBase = new T.Vector3();
-  private camLook = new T.Vector3(0, 1.0, -2.2);
+  // cámara: mira al suelo con inclinación fija; x/z = punto mirado, d = distancia
+  private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, pitch: (52 * Math.PI) / 180, maxD: 20 };
+  private pointers = new Map<number, { x: number; y: number; sx: number; sy: number }>();
+  private dragged = false;
+  private pinch0 = 0;
+  /** Toque sin arrastrar: la página decide qué hacer. */
+  onTap: ((agent: Agent | null, x: number, y: number) => void) | null = null;
   lost = false;
 
-  private constructor(r: T.WebGPURenderer, readonly opts: PlazaOptions) {
+  private constructor(r: T.WebGPURenderer, readonly opts: WorldOptions) {
     this.renderer = r;
     created++;
     this.backend = (r.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
@@ -89,9 +115,11 @@ export class PlazaScene {
     r.shadowMap.enabled = !opts.lite;
     r.shadowMap.type = T.PCFSoftShadowMap;
     r.domElement.addEventListener('webglcontextlost', this.onLost, false);
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    this.kit = new Kit({ lite: opts.lite, tex: opts.lite ? 512 : coarse ? 768 : 1024, aniso: Math.min(opts.lite ? 4 : 8, r.getMaxAnisotropy?.() ?? 4), shadows: !opts.lite });
   }
 
-  static async create(o: PlazaOptions): Promise<PlazaScene> {
+  static async create(o: WorldOptions): Promise<FindWorld> {
     const r = new T.WebGPURenderer({ antialias: !o.lite, alpha: false, powerPreference: 'high-performance', forceWebGL: !!o.forceWebGL });
     try {
       await r.init();
@@ -100,334 +128,384 @@ export class PlazaScene {
       throw e;
     }
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.lite ? 1.25 : 2));
-    const s = new PlazaScene(r, o);
-    s.buildWorld();
+    const w = new FindWorld(r, o);
+    w.buildGlobal();
     try {
-      s.lib = await CharacterLibrary.load(r, [...WHO], { lite: o.lite, onProgress: o.onProgress });
+      w.lib = await CharacterLibrary.load(r, [...ROCKETBOX_CHARACTERS], { lite: o.lite, onProgress: o.onProgress });
     } catch (e) {
-      s.dispose();
+      w.dispose();
       throw e;
     }
-    if (s.disposedFlag) { s.lib.dispose(); throw new Error('cancelled'); }
-    s.placeCharacters();
-    return s;
+    if (w.disposedFlag) { w.lib.dispose(); throw new Error('cancelled'); }
+    return w;
   }
 
-  // ───────────────────────────── mundo ─────────────────────────────
+  // ───────────────────────────── lo que no cambia entre mapas ─────────────────────────────
   private keep<G extends T.BufferGeometry>(g: G): G { this.owned.geo.push(g); return g; }
   private keepM<M extends T.Material>(m: M): M { this.owned.mat.push(m); return m; }
 
-  private buildWorld() {
-    const { scene, renderer } = this;
-    scene.fog = new T.Fog(0xcfe0ee, 28, 70);
-    // cielo: degradado en nodos TSL (sin textura)
-    const skyMat = this.keepM(new T.MeshBasicNodeMaterial({ side: T.BackSide, depthWrite: false, fog: false }));
+  private skyMaterial() {
+    const m = new T.MeshBasicNodeMaterial({ side: T.BackSide, depthWrite: false, fog: false });
     const h = positionLocal.normalize().y;
-    skyMat.colorNode = mix(color(0xe9f1f6), mix(color(0xa9cdea), color(0x5b9bd6), smoothstep(0.15, 0.9, h)), smoothstep(-0.02, 0.2, h));
-    const sky = new T.Mesh(this.keep(new T.SphereGeometry(90, 32, 16)), skyMat);
-    sky.renderOrder = -1;
-    scene.add(sky);
-    // entorno para los reflejos PBR (se prefiltra una vez)
-    const pm = new T.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    this.env = pm.fromScene(room, 0.04).texture;
-    scene.environment = this.env;
-    scene.environmentIntensity = 0.55;
-    pm.dispose();
-    room.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
+    m.colorNode = mix(this.skyU.horizon, mix(this.skyU.mid, this.skyU.top, smoothstep(0.12, 0.85, h)), smoothstep(-0.02, 0.22, h));
+    return m;
+  }
 
-    scene.add(this.hemi);
-    this.sun.position.set(7, 13, 8);
-    this.sun.target.position.set(0, 0, -2);
-    scene.add(this.sun, this.sun.target);
+  private buildGlobal() {
+    const { scene } = this;
+    this.sky = new T.Mesh(this.keep(new T.SphereGeometry(300, 32, 16)), this.keepM(this.skyMaterial()));
+    this.sky.renderOrder = -1;
+    this.sky.frustumCulled = false;
+    scene.add(this.sky, this.hemi, this.sun, this.sun.target);
     if (!this.opts.lite) {
       this.sun.castShadow = true;
       const sz = matchMedia('(pointer: coarse)').matches ? 1024 : 2048;
       this.sun.shadow.mapSize.set(sz, sz);
-      const c = this.sun.shadow.camera;
-      c.left = -11; c.right = 11; c.top = 11; c.bottom = -11; c.near = 2; c.far = 40;
       this.sun.shadow.bias = -0.0004;
-      this.sun.shadow.normalBias = 0.025;
+      this.sun.shadow.normalBias = 0.03;
       this.sun.shadow.radius = 3;
     }
-
-    // suelo: césped + plaza de adoquines (texturas de canvas con mipmaps y anisotropía)
-    const aniso = Math.min(8, renderer.getMaxAnisotropy?.() ?? 4);
-    const grassTex = this.canvasTex(256, (g, n) => {
-      g.fillStyle = '#6c8a46'; g.fillRect(0, 0, n, n);
-      for (let i = 0; i < 2600; i++) {
-        const v = 70 + Math.random() * 60;
-        g.fillStyle = `rgba(${v * 0.62 | 0},${v | 0},${v * 0.42 | 0},0.35)`;
-        g.fillRect(Math.random() * n, Math.random() * n, 1.5, 3);
-      }
-    }, 14, aniso, true);
-    const grass = new T.Mesh(this.keep(new T.CircleGeometry(60, 48)), this.keepM(new T.MeshStandardMaterial({ map: grassTex, roughness: 0.95 })));
-    grass.rotation.x = -Math.PI / 2;
-    grass.receiveShadow = true;
-    scene.add(grass);
-    const paveTex = this.canvasTex(512, (g, n) => {
-      g.fillStyle = '#8d8478'; g.fillRect(0, 0, n, n);
-      const rows = 8, cols = 6, bh = n / rows, bw = n / cols;
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols + 1; c++) {
-        const x = c * bw - (r % 2) * bw / 2, y = r * bh;
-        const t = 0.82 + Math.random() * 0.22, warm = Math.random() * 14;
-        g.fillStyle = `rgb(${(196 + warm) * t | 0},${(184 + warm * 0.6) * t | 0},${168 * t | 0})`;
-        g.beginPath(); g.roundRect(x + 3, y + 3, bw - 6, bh - 6, 7); g.fill();
-        g.fillStyle = 'rgba(0,0,0,0.05)';
-        for (let k = 0; k < 18; k++) g.fillRect(x + 6 + Math.random() * (bw - 12), y + 6 + Math.random() * (bh - 12), 2, 2);
-      }
-    }, 7, aniso, true);
-    const plaza = new T.Mesh(this.keep(new T.CircleGeometry(11.5, 64)), this.keepM(new T.MeshStandardMaterial({ map: paveTex, roughness: 0.82 })));
-    plaza.rotation.x = -Math.PI / 2;
-    plaza.position.y = 0.005;
-    plaza.receiveShadow = true;
-    scene.add(plaza);
-
-    // fuente
-    const stone = this.keepM(new T.MeshStandardMaterial({ color: 0xd9d2c5, roughness: 0.7 }));
-    const rimGeo = this.keep(mergeGeometries([
-      new T.CylinderGeometry(1.9, 2.0, 0.55, 48, 1, true).translate(0, 0.275, 0),
-      new T.TorusGeometry(1.92, 0.12, 10, 48).rotateX(Math.PI / 2).translate(0, 0.56, 0),
-      new T.CylinderGeometry(0.22, 0.32, 1.5, 16).translate(0, 0.75, 0),
-      new T.CylinderGeometry(0.75, 0.6, 0.18, 32).translate(0, 1.5, 0),
-    ].map((g) => g.toNonIndexed())));
-    const rim = new T.Mesh(rimGeo, stone);
-    rim.position.copy(FOUNTAIN);
-    rim.castShadow = !this.opts.lite;
-    rim.receiveShadow = true;
-    const water = new T.Mesh(this.keep(new T.CircleGeometry(1.85, 48)), this.keepM(new T.MeshStandardMaterial({ color: 0x3f7fa8, roughness: 0.08, metalness: 0.1 })));
-    water.rotation.x = -Math.PI / 2;
-    water.position.copy(FOUNTAIN).setY(0.42);
-    scene.add(rim, water);
-
-    // banca (madera + hierro)
-    const wood = this.keepM(new T.MeshStandardMaterial({ color: 0x9a6a3f, roughness: 0.6 }));
-    const iron = this.keepM(new T.MeshStandardMaterial({ color: 0x2c3138, roughness: 0.45, metalness: 0.8 }));
-    const slats: T.BufferGeometry[] = [];
-    for (let i = 0; i < 4; i++) slats.push(new T.BoxGeometry(1.8, 0.04, 0.11).translate(0, 0.48, -0.2 + i * 0.13));
-    for (let i = 0; i < 3; i++) slats.push(new T.BoxGeometry(1.8, 0.11, 0.035).rotateX(-0.22).translate(0, 0.655 + i * 0.14, -0.3 - i * 0.03));
-    const legs: T.BufferGeometry[] = [];
-    for (const x of [-0.8, 0.8]) {
-      legs.push(new T.BoxGeometry(0.05, 0.48, 0.05).translate(x, 0.24, 0.15));
-      legs.push(new T.BoxGeometry(0.05, 0.95, 0.05).rotateX(-0.12).translate(x, 0.47, -0.28));
-      legs.push(new T.BoxGeometry(0.05, 0.04, 0.55).translate(x, 0.455, -0.05));
-    }
-    const bench = new T.Group();
-    const b1 = new T.Mesh(this.keep(mergeGeometries(slats)), wood);
-    const b2 = new T.Mesh(this.keep(mergeGeometries(legs)), iron);
-    for (const m of [b1, b2]) { m.castShadow = !this.opts.lite; m.receiveShadow = true; bench.add(m); }
-    bench.position.copy(BENCH.pos);
-    bench.rotation.y = BENCH.rotY;
-    scene.add(bench);
-    slats.forEach((g) => g.dispose()); legs.forEach((g) => g.dispose());
-
-    // árboles y farolas (instancias: 2 draw calls cada grupo)
-    const trees = [[-8.5, -6], [8.8, -5.5], [-10, 1.5], [10.5, 2], [-5.5, -10.5], [5.8, -10.8], [0.5, -13]];
-    const trunk = new T.InstancedMesh(this.keep(new T.CylinderGeometry(0.16, 0.24, 2.4, 10).translate(0, 1.2, 0)), this.keepM(new T.MeshStandardMaterial({ color: 0x6b4a30, roughness: 0.9 })), trees.length);
-    const crown = new T.InstancedMesh(this.keep(new T.IcosahedronGeometry(1.5, 2)), this.keepM(new T.MeshStandardMaterial({ color: 0x4f7d39, roughness: 0.85, flatShading: true })), trees.length);
-    const m4 = new T.Matrix4(), q = new T.Quaternion(), sc = new T.Vector3();
-    trees.forEach(([x, z], i) => {
-      const s = 0.85 + ((i * 37) % 10) / 25;
-      trunk.setMatrixAt(i, m4.compose(new T.Vector3(x, 0, z), q, sc.set(s, s, s)));
-      crown.setMatrixAt(i, m4.compose(new T.Vector3(x, 2.4 * s + 1.1 * s, z), q.setFromEuler(new T.Euler(0, i, 0)), sc.set(s * 1.1, s, s * 1.1)));
-      q.identity();
-    });
-    for (const m of [trunk, crown]) { m.castShadow = !this.opts.lite; m.receiveShadow = true; scene.add(m); }
-    const lamps = [[-6.8, 3.2], [6.8, 3.2], [-6.2, -9], [6.2, -9]];
-    const pole = new T.InstancedMesh(this.keep(new T.CylinderGeometry(0.05, 0.08, 3.4, 8).translate(0, 1.7, 0)), iron, lamps.length);
-    const bulb = new T.InstancedMesh(this.keep(new T.SphereGeometry(0.2, 12, 8).translate(0, 3.5, 0)), this.keepM(new T.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xffe9b0, emissiveIntensity: 0.6 })), lamps.length);
-    lamps.forEach(([x, z], i) => { m4.makeTranslation(x, 0, z); pole.setMatrixAt(i, m4); bulb.setMatrixAt(i, m4); });
-    scene.add(pole, bulb);
-
-    // anillo para marcar a quien encontraste
+    // anillo para marcar a alguien (acierto o pista)
     const ringMat = this.keepM(new T.MeshBasicNodeMaterial({ transparent: true, depthWrite: false }));
-    ringMat.colorNode = vec3(1.0, 0.82, 0.25);
+    ringMat.colorNode = this.ringColor;
     ringMat.opacityNode = float(0.35).add(this.ringPulse.mul(0.55));
-    this.ring = new T.Mesh(this.keep(new T.RingGeometry(0.5, 0.66, 48).rotateX(-Math.PI / 2)), ringMat);
-    this.ring.position.y = 0.02;
+    this.ring = new T.Mesh(this.keep(new T.RingGeometry(0.5, 0.68, 48).rotateX(-Math.PI / 2)), ringMat);
     this.ring.visible = false;
+    this.ring.renderOrder = 2;
     scene.add(this.ring);
+  }
 
-    // sombra de contacto (solo en "lite", donde no hay sombras dinámicas): 1 draw call para todos
-    if (this.opts.lite) {
-      const blobTex = this.canvasTex(64, (g, n) => {
-        const grd = g.createRadialGradient(n / 2, n / 2, 2, n / 2, n / 2, n / 2);
-        grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = grd; g.fillRect(0, 0, n, n);
-      }, 1, 1, false);
-      this.blobs = new T.InstancedMesh(this.keep(new T.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2)),
-        this.keepM(new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false })), WHO.length);
-      this.blobs.position.y = 0.012;
-      scene.add(this.blobs);
+  private applySky(kind: 'day' | 'golden') {
+    const s = SKY[kind];
+    setRGB(this.skyU.top.value, s.top); setRGB(this.skyU.mid.value, s.mid); setRGB(this.skyU.horizon.value, s.horizon);
+    this.scene.fog = new T.Fog(s.fog, 38, 150);
+    this.sun.color.set(s.sun); this.sun.intensity = s.sunI;
+    this.hemi.color.set(s.hemiTop); this.hemi.groundColor.set(s.hemiBottom); this.hemi.intensity = s.hemiI;
+    this.renderer.toneMappingExposure = s.exposure;
+    // reflejos: el mismo cielo prefiltrado (una vez por tipo de cielo)
+    let env = this.envs.get(kind);
+    if (!env) {
+      const pm = new T.PMREMGenerator(this.renderer);
+      const envScene = new T.Scene();
+      const geo = new T.SphereGeometry(50, 32, 16);
+      const mat = this.skyMaterial();
+      envScene.add(new T.Mesh(geo, mat));
+      // suelo oscuro para que la mitad de abajo no refleje cielo
+      const floorMat = new T.MeshBasicMaterial({ color: kind === 'golden' ? 0x5a4a3a : 0x4f5a48, side: T.DoubleSide });
+      const floorGeo = new T.CircleGeometry(49, 32).rotateX(-Math.PI / 2).translate(0, -1, 0);
+      envScene.add(new T.Mesh(floorGeo, floorMat));
+      env = pm.fromScene(envScene, 0.02).texture;
+      this.envs.set(kind, env);
+      pm.dispose(); geo.dispose(); mat.dispose(); floorGeo.dispose(); floorMat.dispose();
     }
+    this.scene.environment = env;
+    this.scene.environmentIntensity = 0.6;
   }
 
-  private canvasTex(n: number, draw: (g: CanvasRenderingContext2D, n: number) => void, repeat: number, aniso: number, srgb: boolean): T.CanvasTexture {
-    const c = document.createElement('canvas');
-    c.width = c.height = n;
-    draw(c.getContext('2d')!, n);
-    const t = new T.CanvasTexture(c);
-    t.wrapS = t.wrapT = T.RepeatWrapping;
-    t.repeat.set(repeat, repeat);
-    t.anisotropy = aniso;
-    if (srgb) t.colorSpace = T.SRGBColorSpace;
-    this.owned.tex.push(t);
-    return t;
+  // ───────────────────────────── mapas ─────────────────────────────
+  /** Arma un escenario y su multitud. `seed` decide quién está dónde. */
+  setMap(id: MapId, seed: number): MapSpec {
+    if (!this.lib) throw new Error('sin personajes');
+    this.clearMap();
+    const map = buildMap(id, this.kit);
+    this.map = map;
+    this.scene.add(map.root);
+    this.applySky(map.sky);
+    const s = SKY[map.sky];
+    const [x0, x1, z0, z1] = map.view.bounds;
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, half = Math.max(x1 - x0, z1 - z0) / 2 + 3;
+    this.sun.position.set(cx + s.sunPos[0], s.sunPos[1], cz + s.sunPos[2]);
+    this.sun.target.position.set(cx, 0, cz);
+    const sc = this.sun.shadow.camera;
+    sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 1; sc.far = 60;
+    sc.updateProjectionMatrix();
+    this.populate(map, seed);
+    this.resetCamera();
+    return map;
   }
 
-  // ───────────────────────────── personajes ─────────────────────────────
-  private placeCharacters() {
+  private clearMap() {
+    this.mark = null;
+    this.ring.visible = false;
+    for (const c of this.chars) c.dispose();
+    this.chars = [];
+    this.crowd = null;
+    if (this.blobs) { this.scene.remove(this.blobs); this.blobs.geometry.dispose(); (this.blobs.material as T.Material).dispose(); this.blobs = null; }
+    if (this.map) { this.scene.remove(this.map.root); this.map = null; }
+    this.kit.disposeExtra();
+  }
+
+  /** Reparte la gente: conversaciones, sentados, personas de pie con su acción y caminantes. */
+  private populate(map: MapSpec, seed: number) {
     const lib = this.lib!;
+    const R = TX.rng(seed);
+    const lite = this.opts.lite || this.adaptiveLite;
+    const total = lite ? 34 : 56;
     const rm = this.opts.reducedMotion;
-    for (const id of WHO) {
-      const c = lib.create(id);
-      this.chars.set(id, c);
+    const movers = rm ? 0 : lite ? 12 : 20;
+    const runners = rm ? 0 : lite ? 2 : 4;
+    // quién: los 26 una vez (barajados) y luego repeticiones con otro color de ropa (adultos sin oficio y algún niño),
+    // así cada oficio aparece una sola vez y "the chef" siempre es una persona
+    const order = shuffle([...ROCKETBOX_CATALOG] as CharacterInfo[], R).slice(0, total);
+    const generic = ROCKETBOX_CATALOG.filter((c) => !c.role && !c.child) as readonly CharacterInfo[];
+    const kids = ROCKETBOX_CATALOG.filter((c) => c.child) as readonly CharacterInfo[];
+    let tintI = Math.floor(R() * TINTS.length);
+    const people: Person[] = order.map((info) => ({ info, tint: null }));
+    for (let i = people.length; i < total; i++) {
+      const info = i % 6 === 0 ? kids[i % kids.length] : generic[Math.floor(R() * generic.length)];
+      people.push({ info, tint: TINTS[tintI++ % TINTS.length] });
+    }
+    shuffle(people, R);
+    const crowd = new Crowd(map.obstacles, map.area, R, rm);
+    this.crowd = crowd;
+    const make = (p: Person) => {
+      const c = lib.create(p.info.id, { lodDistance: lite ? 11 : 16, forceLod1: this.adaptiveLite });
+      if (p.tint !== null) c.setOutfitTint(p.tint);
+      this.chars.push(c);
       this.scene.add(c.root);
+      return c;
+    };
+    const queue = [...people];
+    const take = (pred: (i: CharacterInfo) => boolean = () => true) => {
+      const k = queue.findIndex((p) => pred(p.info));
+      return k < 0 ? null : queue.splice(k, 1)[0];
+    };
+    // 1. conversaciones (parejas de adultos)
+    for (const [a, b] of shuffle([...map.pairs], R).slice(0, lite ? 1 : 2)) {
+      if (!crowd.free(a.x, a.z, 0.3, 0) || !crowd.free(b.x, b.z, 0.3, -0.2)) continue;
+      const pa = take((i) => !i.child), pb = take((i) => !i.child);
+      if (!pa || !pb) break;
+      crowd.addStill(make(pa), pa.info, a.x, a.z, a.yaw, 'talking', a.place, pa.tint);
+      crowd.addStill(make(pb), pb.info, b.x, b.z, b.yaw, 'listening', b.place, pb.tint);
     }
-    const woman = this.chars.get('female-adult-01')!;
-    woman.root.position.set(2.7, 0, 0.6);
-    woman.root.rotation.y = -0.55;
-    this.timers.set('female-adult-01', rm ? 9 : 1.5);
-
-    const doctor = this.chars.get('medical-female-01')!;
-    doctor.root.position.set(4.3, 0, -1.6);
-    doctor.root.rotation.y = -1.25;
-    doctor.play('talk', { fade: 0 });
-    this.timers.set('medical-female-01', 7);
-
-    const man = this.chars.get('male-adult-01')!;
-    man.root.rotation.y = BENCH.rotY;
-    const seat = BENCH.pos.clone().add(new T.Vector3(0, 0, 0.05).applyAxisAngle(new T.Vector3(0, 1, 0), BENCH.rotY));
-    if (rm) {
-      man.root.position.copy(seat);
-      man.play('sit', { fade: 0 });
-    } else {
-      // empieza de pie delante de la banca y se sienta (sitDown lleva la cadera hacia atrás hasta el asiento)
-      const clip = man.template.clips.get('sitDown');
-      const v = clip?.tracks.find((t) => t.name === 'Bip01.position')?.values;
-      const back = v ? -(v[v.length - 1] - v[2]) : 0.45;
-      man.root.position.copy(seat).add(new T.Vector3(0, 0, back).applyAxisAngle(new T.Vector3(0, 1, 0), BENCH.rotY));
-      man.play('idle', { fade: 0 });
-      this.timers.set('male-adult-01', 1.2);
+    // 2. sentados
+    const seats = shuffle(map.spots.filter((s) => s.kind === 'seat'), R);
+    let sat = 0;
+    for (const s of seats) {
+      if (sat >= (lite ? 6 : 9)) break;
+      if (!crowd.free(s.x, s.z, 0.24, -0.05)) continue;
+      // la bata del médico atraviesa el banco al sentarse: él va de pie
+      const p = take((i) => i.id !== 'medical-male-01');
+      if (!p) break;
+      crowd.addStill(make(p), p.info, s.x, s.z, s.yaw, 'sitting', s.place, p.tint);
+      sat++;
     }
-
-    const police = this.chars.get('police-male-01')!;
-    this.walkT = 0.6;
-    this.placeOnPath(police, this.walkT);
-    if (rm) police.play('idle', { fade: 0 }); else police.play('walk', { fade: 0 });
-    this.timers.set('police-male-01', 12);
-    this.layoutCamera();
-  }
-
-  private placeOnPath(c: Character, t: number) {
-    const x = FOUNTAIN.x + Math.cos(t) * PATH.rx, z = FOUNTAIN.z + Math.sin(t) * PATH.rz;
-    const dx = -Math.sin(t) * PATH.rx, dz = Math.cos(t) * PATH.rz; // tangente (sentido de t creciente)
-    c.root.position.set(x, 0, z);
-    c.root.rotation.y = Math.atan2(dx, dz);
-  }
-
-  /** Comportamiento de cada personaje (gestos y paseo). */
-  private behave(dt: number) {
-    const rm = this.opts.reducedMotion;
-    const police = this.chars.get('police-male-01')!;
-    if (!rm && !this.policeBusy && police.state === 'walk') {
-      // avanza exactamente a la velocidad del clip: los pies no patinan
-      const v = police.speedOf('walk');
-      const t = this.walkT;
-      const dl = Math.hypot(Math.sin(t) * PATH.rx, Math.cos(t) * PATH.rz);
-      this.walkT += (v * dt) / dl;
-      this.placeOnPath(police, this.walkT);
+    // 3. de pie en sitios con lugar (lo que más sirve a las preguntas)
+    const stillLeft = total - movers - crowd.agents.length;
+    let placed = 0;
+    for (const s of shuffle(map.spots.filter((x) => x.kind === 'stand'), R)) {
+      if (placed >= stillLeft) break;
+      if (!crowd.free(s.x, s.z, 0.3, 0.02)) continue;
+      const p = take();
+      if (!p) break;
+      const acts = s.actions?.length ? s.actions : STAND_ACTIONS;
+      crowd.addStill(make(p), p.info, s.x, s.z, s.yaw, acts[Math.floor(R() * acts.length)], s.place, p.tint);
+      placed++;
     }
-    for (const [who, left] of this.timers) {
-      const next = left - dt;
-      if (next > 0) { this.timers.set(who, next); continue; }
-      const c = this.chars.get(who)!;
-      switch (who) {
-        case 'female-adult-01':
-          c.gesture(Math.random() < (rm ? 0 : 0.7) ? 'wave' : 'lookAround');
-          this.timers.set(who, rm ? 14 : 7 + Math.random() * 3);
-          break;
-        case 'medical-female-01':
-          if (!rm) c.gesture('point', () => c.play('talk'));
-          this.timers.set(who, 12 + Math.random() * 5);
-          break;
-        case 'male-adult-01':
-          if (c.state !== 'sit' && c.state !== 'sitDown') c.sitDown();
-          this.timers.delete(who);
-          break;
-        case 'police-male-01':
-          if (!rm && !this.policeBusy) {
-            this.policeBusy = true;
-            c.play('lookAround', { once: true, onEnd: () => { this.policeBusy = false; c.play('walk'); } });
-          }
-          this.timers.set(who, 14 + Math.random() * 6);
-          break;
+    // 4. de pie en cualquier parte (sin lugar con nombre)
+    let guard = 0;
+    while (placed < stillLeft && queue.length && guard++ < 300) {
+      const [x, z] = map.area.sample(R);
+      if (!crowd.free(x, z, 0.3, 0.35)) continue;
+      const p = take()!;
+      crowd.addStill(make(p), p.info, x, z, R() * Math.PI * 2, STAND_ACTIONS[Math.floor(R() * STAND_ACTIONS.length)], null, p.tint);
+      placed++;
+    }
+    // 5. caminantes y corredores (corren adultos; los niños solo caminan)
+    let run = runners;
+    while (queue.length) {
+      const p = take()!;
+      const running = run > 0 && !p.info.child;
+      const c = make(p);
+      if (!crowd.addMover(c, p.info, running, p.tint)) {
+        // no cupo (mapa lleno): se descarta
+        this.chars.pop();
+        c.dispose();
+        continue;
       }
+      if (running) run--;
     }
+    if (lite) this.makeBlobs(crowd.agents.length);
   }
 
-  /** Celebra un acierto: sonrisa y gesto, y un anillo bajo el personaje. */
-  celebrate(who: Who) {
-    const c = this.chars.get(who);
-    if (!c) return;
-    c.setExpression('smile', 1);
-    c.setExpression('surprise', 0);
-    window.setTimeout(() => c.setExpression('smile', 0), 2600);
-    this.highlight = { who, until: this.time + 2.6 };
-    if (this.opts.reducedMotion) return;
-    if (who === 'male-adult-01') return; // sentado: solo sonríe
-    if (who === 'police-male-01') {
-      this.policeBusy = true;
-      c.play('cheer', { once: true, onEnd: () => { this.policeBusy = false; c.play('walk'); } });
+  private makeBlobs(n: number) {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 64;
+    const g = cv.getContext('2d')!;
+    const grd = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    const tex = this.kit.ownTex(new T.CanvasTexture(cv));
+    this.blobs = new T.InstancedMesh(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }), Math.max(1, n));
+    this.blobs.position.y = 0.025;
+    this.blobs.frustumCulled = false;
+    this.scene.add(this.blobs);
+  }
+
+  get agents(): Agent[] { return this.crowd?.agents ?? []; }
+
+  // ───────────────────────────── cámara ─────────────────────────────
+  private overviewDistance(): number {
+    const R = this.map ? this.map.view.radius : 14;
+    const vf = (this.camera.fov * Math.PI) / 180;
+    const hf = 2 * Math.atan(Math.tan(vf / 2) * this.camera.aspect);
+    return Math.max(R / Math.tan(hf / 2), (R * 0.8) / Math.tan(vf / 2)) * 1.02;
+  }
+
+  resetCamera() {
+    const c = this.map?.view.center ?? [0, 0];
+    this.cam.maxD = this.overviewDistance();
+    this.cam.gx = this.cam.x = c[0];
+    this.cam.gz = this.cam.z = c[1] + 1.2;
+    this.cam.gd = this.cam.d = this.cam.maxD;
+    this.applyCamera();
+  }
+
+  /** Lleva la cámara hacia una persona (pista). */
+  focus(a: Agent, zoom = 0.55) {
+    this.cam.gx = a.x;
+    this.cam.gz = a.z;
+    this.cam.gd = Math.max(7, this.cam.maxD * zoom);
+    this.clampCamera();
+  }
+
+  private clampCamera() {
+    const b = this.map?.view.bounds ?? [-15, 15, -15, 15];
+    this.cam.gd = Math.min(this.cam.maxD * 1.08, Math.max(5.5, this.cam.gd));
+    this.cam.gx = Math.min(b[1], Math.max(b[0], this.cam.gx));
+    this.cam.gz = Math.min(b[3] + 1.5, Math.max(b[2] + 1.5, this.cam.gz));
+  }
+
+  private applyCamera() {
+    const { x, z, d, pitch } = this.cam;
+    const ty = 0.6;
+    this.camera.position.set(x, ty + Math.sin(pitch) * d, z + Math.cos(pitch) * d);
+    this.camera.lookAt(x, ty, z);
+    this.camera.updateMatrixWorld();
+  }
+
+  private worldPerPixel() {
+    const h = this.host?.clientHeight || 600;
+    return (2 * this.cam.d * Math.tan((this.camera.fov * Math.PI) / 360)) / h;
+  }
+
+  private onPointerDown = (e: PointerEvent) => {
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
+    if (this.pointers.size === 1) this.dragged = false;
+    if (this.pointers.size === 2) { this.pinch0 = this.pinchDist(); this.dragged = true; }
+  };
+
+  private pinchDist() {
+    const [a, b] = [...this.pointers.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+  }
+
+  private onPointerMove = (e: PointerEvent) => {
+    const p = this.pointers.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (this.pointers.size >= 2) {
+      const d = this.pinchDist();
+      this.cam.gd *= this.pinch0 / d;
+      this.pinch0 = d;
+      this.clampCamera();
       return;
     }
-    if (who === 'medical-female-01') { c.gesture('cheer', () => c.play('talk')); return; }
-    c.gesture('cheer');
-  }
+    if (!this.dragged && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 8) this.dragged = true;
+    if (this.dragged) {
+      const w = this.worldPerPixel();
+      this.cam.gx -= dx * w;
+      this.cam.gz -= (dy * w) / Math.sin(this.cam.pitch);
+      this.clampCamera();
+      this.renderer.domElement.style.cursor = 'grabbing';
+    }
+  };
 
-  /** Error: el personaje tocado se sorprende. */
-  surprise(who: Who) {
-    const c = this.chars.get(who);
-    if (!c) return;
-    c.setExpression('surprise', 0.9);
-    window.setTimeout(() => c.setExpression('surprise', 0), 1200);
-  }
+  private onPointerUp = (e: PointerEvent) => {
+    const p = this.pointers.get(e.pointerId);
+    this.pointers.delete(e.pointerId);
+    this.renderer.domElement.style.cursor = 'grab';
+    if (!p || this.pointers.size > 0) return;
+    if (!this.dragged && e.type === 'pointerup') this.onTap?.(this.pick(e.clientX, e.clientY), e.clientX, e.clientY);
+  };
 
-  /** ¿A quién tocaste? Rayo contra una cápsula vertical por personaje (barato, sin recorrer la malla animada). */
-  pick(clientX: number, clientY: number): Who | null {
+  private onWheel = (e: WheelEvent) => {
+    e.preventDefault();
+    this.cam.gd *= Math.exp(e.deltaY * 0.0012);
+    this.clampCamera();
+  };
+
+  /** Acercar o alejar con botones (accesible sin pellizcar). */
+  zoom(f: number) { this.cam.gd *= f; this.clampCamera(); }
+  /** Mover con flechas del teclado (metros). */
+  pan(dx: number, dz: number) { this.cam.gx += dx; this.cam.gz += dz; this.clampCamera(); }
+  overview() { this.cam.gd = this.cam.maxD; const c = this.map?.view.center ?? [0, 0]; this.cam.gx = c[0]; this.cam.gz = c[1] + 1.2; }
+
+  // ───────────────────────────── selección y reacciones ─────────────────────────────
+  /** ¿A quién tocaste? Rayo contra una cápsula vertical por persona (barato, sin recorrer la malla animada). */
+  pick(clientX: number, clientY: number): Agent | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const ndc = new T.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
     const ray = new T.Raycaster();
     ray.setFromCamera(ndc, this.camera);
-    let best: Who | null = null, bestT = Infinity;
+    let best: Agent | null = null, bestScore = Infinity;
     const a = new T.Vector3(), b = new T.Vector3(), pr = new T.Vector3(), ps = new T.Vector3();
-    for (const [who, c] of this.chars) {
-      if (!c.onScreen) continue;
-      const sitting = c.state === 'sit' || c.state === 'sitDown';
-      c.root.getWorldPosition(a);
+    // de lejos la gente se ve chica: el radio de toque crece con la distancia
+    const grow = Math.max(1, this.cam.d / 22);
+    for (const ag of this.agents) {
+      const sitting = ag.action === 'sitting';
+      const h = ag.info.child ? 0.72 : 1;
+      a.set(ag.c.root.position.x, 0, ag.c.root.position.z);
       b.copy(a);
-      a.y += sitting ? 0.35 : 0.15;
-      b.y += sitting ? 1.3 : 1.72;
+      a.y += (sitting ? 0.35 : 0.12) * h;
+      b.y += (sitting ? 1.3 : 1.72) * h;
       const d2 = ray.ray.distanceSqToSegment(a, b, pr, ps);
-      const r = sitting ? 0.5 : 0.42;
+      const r = (sitting ? 0.48 : 0.38) * grow * (ag.info.child ? 0.85 : 1);
       if (d2 < r * r) {
-        const t = pr.distanceTo(ray.ray.origin);
-        if (t < bestT) { bestT = t; best = who; }
+        // lo más centrado primero; a igualdad, lo más cercano a la cámara
+        const score = Math.sqrt(d2) / r + pr.distanceTo(ray.ray.origin) * 0.01;
+        if (score < bestScore) { bestScore = score; best = ag; }
       }
     }
     return best;
   }
 
-  /** Posición en pantalla (px, relativa al canvas) de la cabeza de un personaje: para pruebas y ayudas. */
-  screenPoint(who: Who): { x: number; y: number } | null {
-    const c = this.chars.get(who);
-    if (!c) return null;
-    const p = c.root.getWorldPosition(new T.Vector3());
-    const sitting = c.state === 'sit' || c.state === 'sitDown';
-    p.y += sitting ? 0.9 : 1.2;
+  /** Marca a alguien con el anillo: dorado al acertar, azul como pista. */
+  highlight(a: Agent, kind: 'found' | 'hint', seconds = 2.6) {
+    setRGB(this.ringColor.value, kind === 'found' ? 0xffd040 : 0x4fb3ff);
+    this.mark = { agent: a, until: this.time + seconds };
+  }
+
+  /** Celebra un acierto: sonrisa y, si está de pie y quieto, un gesto de alegría. */
+  celebrate(a: Agent) {
+    const c = a.c;
+    c.setExpression('smile', 1);
+    c.setExpression('surprise', 0);
+    window.setTimeout(() => { if (c.root.parent) c.setExpression('smile', 0); }, 2600);
+    this.highlight(a, 'found');
+    if (this.opts.reducedMotion || a.moving || a.action === 'sitting' || !c.has('cheer')) return;
+    const back = ACTION_CLIP[a.action];
+    c.gesture('cheer', () => { if (c.root.parent) c.play(back.repeat ? 'idle' : back.clip); });
+  }
+
+  /** Error: la persona tocada se sorprende. */
+  surprise(a: Agent) {
+    const c = a.c;
+    c.setExpression('surprise', 0.9);
+    window.setTimeout(() => { if (c.root.parent) c.setExpression('surprise', 0); }, 1200);
+  }
+
+  /** Posición en pantalla (px) de la cabeza de una persona: para pruebas y ayudas. */
+  screenPoint(idx: number): { x: number; y: number; visible: boolean } | null {
+    const a = this.agents[idx];
+    if (!a) return null;
+    const p = a.c.root.getWorldPosition(new T.Vector3());
+    p.y += (a.action === 'sitting' ? 0.9 : 1.2) * (a.info.child ? 0.72 : 1);
     p.project(this.camera);
     const rect = this.renderer.domElement.getBoundingClientRect();
-    return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+    return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height, visible: Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && p.z < 1 };
   }
 
   // ───────────────────────────── ciclo de vida ─────────────────────────────
@@ -437,28 +515,32 @@ export class PlazaScene {
     el.style.width = '100%';
     el.style.height = '100%';
     el.style.display = 'block';
-    el.style.touchAction = 'manipulation';
+    el.style.touchAction = 'none';
+    el.style.cursor = 'grab';
     host.appendChild(el);
-    this.ro = new ResizeObserver(() => this.layoutCamera());
+    el.addEventListener('pointerdown', this.onPointerDown);
+    el.addEventListener('pointermove', this.onPointerMove);
+    el.addEventListener('pointerup', this.onPointerUp);
+    el.addEventListener('pointercancel', this.onPointerUp);
+    el.addEventListener('wheel', this.onWheel, { passive: false });
+    this.ro = new ResizeObserver(() => this.layout());
     this.ro.observe(host);
-    this.layoutCamera();
+    this.layout();
     this.clock.connect(document);
     this.renderer.setAnimationLoop(this.tick);
   }
 
-  private layoutCamera() {
+  private layout() {
     const host = this.host;
     const w = host?.clientWidth || 800, h = host?.clientHeight || 600;
     this.renderer.setSize(w, h, false);
-    const aspect = w / h;
-    this.camera.aspect = aspect;
-    const portrait = aspect < 0.9;
-    this.camera.fov = portrait ? 56 : 40;
-    this.camBase.set(portrait ? 0.2 : 0, portrait ? 6.2 : 4.4, portrait ? 13.8 : 11.2);
-    this.camLook.set(portrait ? 0.2 : 0, portrait ? 0.7 : 1.0, -2.2);
-    this.camera.position.copy(this.camBase);
-    this.camera.lookAt(this.camLook);
+    this.camera.aspect = w / h;
+    this.camera.fov = w / h < 0.9 ? 50 : 40;
     this.camera.updateProjectionMatrix();
+    const atOverview = Math.abs(this.cam.gd - this.cam.maxD) < 0.01;
+    this.cam.maxD = this.overviewDistance();
+    if (atOverview) this.cam.gd = this.cam.maxD;
+    this.clampCamera();
   }
 
   private tick = () => {
@@ -466,28 +548,29 @@ export class PlazaScene {
     this.clock.update();
     const dt = Math.min(0.05, this.clock.getDelta());
     this.time += dt;
-    if (!this.opts.reducedMotion) {
-      // vaivén lento de la cámara (sin movimiento con "reducir movimiento")
-      this.camera.position.set(this.camBase.x + Math.sin(this.time * 0.12) * 0.6, this.camBase.y + Math.sin(this.time * 0.17) * 0.12, this.camBase.z);
-      this.camera.lookAt(this.camLook);
-    }
-    this.camera.updateMatrixWorld();
+    // cámara suave hacia la meta (inmediata con "reducir movimiento")
+    const k = this.opts.reducedMotion ? 1 : 1 - Math.exp(-dt * 9);
+    this.cam.x += (this.cam.gx - this.cam.x) * k;
+    this.cam.z += (this.cam.gz - this.cam.z) * k;
+    this.cam.d += (this.cam.gd - this.cam.d) * k;
+    this.applyCamera();
     this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.projView, this.camera.coordinateSystem);
-    this.behave(dt);
-    let i = 0;
+    if (this.map && !this.opts.reducedMotion) this.map.animate(dt, this.time);
+    this.crowd?.update(dt);
     const m4 = new T.Matrix4();
-    for (const c of this.chars.values()) {
-      c.update(dt, this.camera, this.frustum);
-      if (this.blobs) { m4.makeTranslation(c.root.position.x, 0, c.root.position.z); this.blobs.setMatrixAt(i++, m4); }
+    let i = 0;
+    for (const a of this.agents) {
+      a.c.update(dt, this.camera, this.frustum);
+      if (this.blobs) { const s = a.info.child ? 0.75 : 1; m4.makeScale(s, 1, s).setPosition(a.c.root.position.x, 0, a.c.root.position.z); this.blobs.setMatrixAt(i++, m4); }
     }
     if (this.blobs) this.blobs.instanceMatrix.needsUpdate = true;
-    if (this.highlight && this.time < this.highlight.until) {
-      const c = this.chars.get(this.highlight.who)!;
+    if (this.mark && this.time < this.mark.until) {
+      const p = this.mark.agent.c.root.position;
       this.ring.visible = true;
-      this.ring.position.set(c.root.position.x, 0.02, c.root.position.z);
+      this.ring.position.set(p.x, 0.03, p.z);
       this.ringPulse.value = 0.5 + 0.5 * Math.sin(this.time * 7);
-    } else { this.ring.visible = false; this.highlight = null; }
+    } else { this.ring.visible = false; this.mark = null; }
     this.renderer.render(this.scene, this.camera);
     this.measure(dt);
   };
@@ -496,46 +579,49 @@ export class PlazaScene {
     this.frames++; this.acc += dt;
     if (this.acc < 2) return;
     this.fpsNow = this.frames / this.acc;
-    // calidad adaptativa: dos ventanas seguidas por debajo de ~28 fps → modelos LOD1 y menos píxeles
+    // calidad adaptativa: dos ventanas seguidas por debajo de ~28 fps → modelos LOD1, menos píxeles, sombras más chicas
     if (this.opts.adaptive !== false && !this.opts.lite && !this.adaptiveLite) {
       this.slowWindows = this.fpsNow < 28 ? this.slowWindows + 1 : 0;
       if (this.slowWindows >= 2) {
         this.adaptiveLite = true;
-        for (const c of this.chars.values()) c.setForceLod1(true);
+        for (const a of this.agents) a.c.setForceLod1(true);
         this.renderer.setPixelRatio(1);
-        this.layoutCamera();
+        if (this.sun.castShadow) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
+        this.layout();
       }
     }
     this.frames = 0; this.acc = 0;
   }
 
-  stats(): PlazaStats {
+  stats(): WorldStats {
     const info = this.renderer.info;
     const passes = this.renderer.shadowMap.enabled && this.sun.castShadow ? 2 : 1;
-    let calls = 0, tris = 0;
-    const lods: Record<string, number> = {}, onScreen: Record<string, boolean> = {}, states: Record<string, string> = {};
-    for (const [who, c] of this.chars) {
+    let calls = 0, tris = 0, lod0 = 0, lod1 = 0, off = 0;
+    for (const a of this.agents) {
+      const c = a.c;
+      if (!c.onScreen) { off++; continue; }
+      if (c.lod === 0) lod0++; else lod1++;
       for (const m of c.visibleMeshes()) {
         const n = (m.geometry.index?.count ?? m.geometry.attributes.position.count) / 3;
         const p = m.castShadow ? passes : 1;
         calls += p; tris += n * p;
       }
-      lods[who] = c.lod; onScreen[who] = c.onScreen; states[who] = c.state;
     }
     return {
-      backend: this.backend, lite: this.opts.lite, adaptiveLite: this.adaptiveLite, fps: Math.round(this.fpsNow * 10) / 10,
+      backend: this.backend, lite: this.opts.lite, adaptiveLite: this.adaptiveLite, map: this.map?.id ?? null, people: this.agents.length,
+      fps: Math.round(this.fpsNow * 10) / 10,
       drawCalls: info.render.drawCalls, triangles: info.render.triangles,
-      charDrawCalls: calls, charTriangles: Math.round(tris),
-      lods, onScreen, states,
+      charDrawCalls: calls, charTriangles: Math.round(tris), lods: { lod0, lod1, offScreen: off },
       memory: { geometries: info.memory.geometries, textures: info.memory.textures, texturesSize: info.memory.texturesSize },
+      penetration: this.crowd?.maxPenetration() ?? { agents: 0, obstacles: 0 },
     };
   }
 
-  /** Para pruebas: dibuja un fotograma sin personajes y otro con ellos, y devuelve la diferencia real. */
+  /** Para pruebas: dibuja un fotograma sin personas y otro con ellas, y devuelve la diferencia real. */
   async measureCharacterCost(): Promise<{ drawCalls: number; triangles: number }> {
     this.renderer.setAnimationLoop(null);
     const frame = async (visible: boolean) => {
-      for (const c of this.chars.values()) { c.update(0, this.camera, this.frustum); c.root.visible = visible && c.onScreen; }
+      for (const a of this.agents) { a.c.update(0, this.camera, this.frustum); a.c.root.visible = visible && a.c.onScreen; }
       this.renderer.render(this.scene, this.camera);
       await new Promise((r) => requestAnimationFrame(r));
       return { d: this.renderer.info.render.drawCalls, t: this.renderer.info.render.triangles };
@@ -546,29 +632,17 @@ export class PlazaScene {
     return { drawCalls: on.d - off.d, triangles: on.t - off.t };
   }
 
-  /** Para pruebas: suelta y vuelve a cargar los personajes n veces con el mismo renderer; memoria tras cada vuelta. */
-  async cycleCharacters(n: number) {
-    const out: { geometries: number; textures: number; cache: ReturnType<typeof cacheStats> }[] = [];
-    for (let i = 0; i < n; i++) {
-      this.releaseCharacters();
-      this.renderer.render(this.scene, this.camera);
-      this.lib = await CharacterLibrary.load(this.renderer, [...WHO], { lite: this.opts.lite });
-      this.placeCharacters();
+  /** Para pruebas: recorre mapas y devuelve la memoria de la GPU tras cada uno (no debe crecer). */
+  async cycleMaps(ids: MapId[]) {
+    const out: { map: MapId; geometries: number; textures: number }[] = [];
+    for (const [i, id] of ids.entries()) {
+      this.setMap(id, 1000 + i);
       this.renderer.render(this.scene, this.camera);
       await new Promise((r) => requestAnimationFrame(r));
       const m = this.renderer.info.memory;
-      out.push({ geometries: m.geometries, textures: m.textures, cache: cacheStats() });
+      out.push({ map: id, geometries: m.geometries, textures: m.textures });
     }
     return out;
-  }
-
-  private releaseCharacters() {
-    for (const c of this.chars.values()) c.dispose();
-    this.chars.clear();
-    this.timers.clear();
-    this.policeBusy = false;
-    this.lib?.dispose();
-    this.lib = null;
   }
 
   private onLost = (e: Event) => { e.preventDefault(); this.lost = true; };
@@ -579,16 +653,24 @@ export class PlazaScene {
     this.renderer.setAnimationLoop(null);
     this.ro?.disconnect();
     this.clock.dispose();
-    this.releaseCharacters();
+    const el = this.renderer.domElement;
+    el.removeEventListener('pointerdown', this.onPointerDown);
+    el.removeEventListener('pointermove', this.onPointerMove);
+    el.removeEventListener('pointerup', this.onPointerUp);
+    el.removeEventListener('pointercancel', this.onPointerUp);
+    el.removeEventListener('wheel', this.onWheel);
+    this.clearMap();
+    this.lib?.dispose();
+    this.lib = null;
+    this.kit.dispose();
     this.owned.geo.forEach((g) => g.dispose());
     this.owned.mat.forEach((m) => m.dispose());
-    this.owned.tex.forEach((t) => t.dispose());
-    this.env?.dispose();
+    this.envs.forEach((t) => t.dispose());
     this.sun.shadow.map?.dispose();
     this.sun.dispose();
     this.hemi.dispose();
-    this.renderer.domElement.removeEventListener('webglcontextlost', this.onLost);
-    this.renderer.domElement.remove();
+    el.removeEventListener('webglcontextlost', this.onLost);
+    el.remove();
     this.renderer.dispose();
     disposed++;
   }

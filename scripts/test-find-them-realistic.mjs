@@ -5,10 +5,10 @@
  *   RB_URL=http://localhost:5393 node scripts/test-find-them-realistic.mjs
  *
  * Para cada backend (WebGPU y WebGL2 con ?webgl=1) y tamaño (1440×900 y 390×844):
- * 0 errores de consola; los 4 personajes en cámara; costo real de los personajes ≤ 12 draw calls y ≤ 40k
- * triángulos (fotograma con y sin ellos); tocar al correcto y a uno equivocado; capturas en
- * .cache/rocketbox/shots/. Además: 5 ciclos entrar/salir (motores creados = liberados, caché vacía),
- * 5 recargas de personajes con el mismo renderer (renderer.info.memory no crece) y prefers-reduced-motion.
+ * 0 errores de consola; multitud grande (≥ 34 personas, 56 en equipos normales) sin traspasarse ni atravesar objetos; costo de la
+ * multitud acotado (LOD); tocar al correcto y a uno equivocado; capturas en .cache/rocketbox/shots/.
+ * Además: recorrer los 5 mapas (memoria de la GPU estable), 5 ciclos entrar/salir (motores creados = liberados,
+ * caché vacía) y prefers-reduced-motion.
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -73,25 +73,28 @@ async function main() {
       await play(page);
       const st = await page.evaluate(() => window.__ecyrRocketbox.scene.stats());
       ok(backend.name === 'webgpu' ? /WebGPU/i.test(st.backend) : /WebGL/i.test(st.backend), `${tag}: backend ${st.backend}`);
-      const vis = Object.values(st.onScreen).filter(Boolean).length;
-      ok(vis === 4, `${tag}: 4 personajes en cámara (${vis})`);
+      ok(st.people >= 34, `${tag}: multitud de ${st.people} personas (≥ 34)`);
+      ok(st.penetration.agents < 0.08 && st.penetration.obstacles < 0.08, `${tag}: sin traspasar (personas ${st.penetration.agents.toFixed(3)} m, objetos ${st.penetration.obstacles.toFixed(3)} m)`);
       const cost = await page.evaluate(() => window.__ecyrRocketbox.scene.measureCharacterCost());
-      ok(cost.drawCalls <= 12, `${tag}: personajes ${cost.drawCalls} draw calls (≤ 12)`);
-      ok(cost.triangles <= 40000, `${tag}: personajes ${cost.triangles} triángulos (≤ 40k)`);
+      ok(cost.triangles <= 900000, `${tag}: multitud ${cost.drawCalls} draw calls, ${cost.triangles} triángulos (≤ 900k)`);
       await page.screenshot({ path: path.join(SHOTS, `${tag}.png`) });
       // tocar a uno equivocado y luego al correcto
-      const target = await page.getAttribute('[data-testid=rb-prompt]', 'data-target');
-      const pts = await page.evaluate(() => {
+      const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
+      const pts = await page.evaluate((tg) => {
         const s = window.__ecyrRocketbox.scene;
-        return ['police-male-01', 'medical-female-01', 'female-adult-01', 'male-adult-01'].map((w) => ({ w, p: s.screenPoint(w) }));
-      });
+        const out = [];
+        for (let i = 0; i < s.stats().people && out.length < 40; i++) { const p = s.screenPoint(i); if (p?.visible) out.push({ w: i, p }); }
+        const t = s.screenPoint(tg);
+        if (t?.visible) out.push({ w: tg, p: t });
+        return out;
+      }, target);
       const wrong = pts.find((x) => x.w !== target && x.p);
       const right = pts.find((x) => x.w === target && x.p);
       const tap = async (p) => (size.hasTouch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
       if (wrong) { await tap(wrong.p); await sleep(400); ok(/No|Try again/.test(await page.textContent('[data-testid=rb-msg]') ?? ''), `${tag}: toque equivocado → "Try again"`); }
       await sleep(1800);
       if (right) {
-        const p = await page.evaluate((w) => window.__ecyrRocketbox.scene.screenPoint(w), target);
+        const p = await page.evaluate((w) => window.__ecyrRocketbox.scene.screenPoint(w), target) ?? right.p;
         await tap(p); await sleep(400);
         ok(/Yes/.test(await page.textContent('[data-testid=rb-msg]') ?? ''), `${tag}: toque correcto → "Yes!"`);
         await sleep(600);
@@ -99,9 +102,9 @@ async function main() {
       }
       ok(errors.length === 0, `${tag}: 0 errores de consola${errors.length ? ' → ' + errors.slice(0, 3).join(' | ') : ''}`);
       if (backend.name === 'webgpu' && size.name === 'desktop') {
-        const cycles = await page.evaluate(() => window.__ecyrRocketbox.scene.cycleCharacters(5));
-        const g = cycles.map((c) => c.geometries), t = cycles.map((c) => c.textures);
-        ok(Math.max(...g) === Math.min(...g) && Math.max(...t) === Math.min(...t), `recargas: memoria estable (geometrías ${g.join(',')}, texturas ${t.join(',')})`);
+        const cycles = await page.evaluate(() => window.__ecyrRocketbox.scene.cycleMaps(['park', 'fair', 'amusement', 'hospital', 'school', 'park', 'fair']));
+        const g = cycles.slice(5).map((c) => c.geometries).concat(cycles.slice(0, 2).map((c) => c.geometries));
+        ok(Math.max(...g) - Math.min(...g) <= 4, `mapas: memoria estable al repetir (${cycles.map((c) => `${c.map}:${c.geometries}`).join(', ')})`);
         // 5 veces entrar y salir
         for (let i = 0; i < 5; i++) {
           await page.click('[data-testid=rb-exit]');

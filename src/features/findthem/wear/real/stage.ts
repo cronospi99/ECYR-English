@@ -1,0 +1,486 @@
+/**
+ * Escenario 3D de Wear Them! realista: un personaje Rocketbox animado, iluminado como en un estudio de fotos,
+ * con fondo transparente (se ve el paisaje de la estación detrás) y las prendas 3D de outfit3d.ts.
+ *
+ * - Las prendas nuevas aparecen "tejiéndose" (máscara de ruido) y las que se quitan se destejen en el mismo
+ *   sitio al revés, así nunca se ven dos capas a la vez donde cambian.
+ * - La cámara se acerca a la parte del cuerpo de la pregunta (cabeza, pies, manos…) y vuelve al cuerpo entero.
+ * - Arrastrar gira a la persona; al soltar vuelve sola a tres cuartos.
+ */
+import * as T from 'three/webgpu';
+import { float, smoothstep, uv, vec3 } from 'three/tsl';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CharacterLibrary, type Character } from '@/lib/characters';
+import { indexBody, section, type BodyIndex } from '@/lib/characters/garments';
+import type { Traits } from '../../traits';
+import { disposeBody, outfit, type Garment } from './outfit3d';
+import { makeFabric, type FabricMaterial } from './fabrics';
+
+export type Who = 'man' | 'woman';
+/** Zona a la que mira la cámara. */
+export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc';
+
+/** Personajes de ropa ajustada (sin vestido largo, túnica ni capucha puesta) que sirven de base para vestir. */
+export const WEAR_CAST: Record<Who, string[]> = {
+  woman: ['female-adult-01', 'female-adult-03', 'female-adult-05', 'female-adult-08', 'female-adult-14'],
+  man: ['male-adult-01', 'male-adult-03', 'male-adult-06', 'male-adult-09', 'male-adult-12'],
+};
+export function castFor(who: Who, seed: number): string {
+  const list = WEAR_CAST[who];
+  return list[Math.abs(Math.imul(seed | 0, 2654435761) >>> 7) % list.length]!;
+}
+
+export interface StageOptions {
+  container: HTMLElement;
+  /** Personaje para cada género de esta partida. */
+  cast: Record<Who, string>;
+  lite?: boolean;
+  forceWebGL?: boolean;
+  reducedMotion?: boolean;
+  onProgress?: (f: number) => void;
+}
+
+interface Worn {
+  key: string;
+  slot: string;
+  meshes: (T.Mesh | T.SkinnedMesh)[];
+  mats: FabricMaterial[];
+  hang: boolean[];
+  /** 1 = entrando, −1 = saliendo, 0 = quieta. */
+  dir: number;
+  t: number;
+}
+
+interface Person {
+  who: Who;
+  ch: Character;
+  body: T.SkinnedMesh;
+  index: BodyIndex;
+  marks: { frontZ: number; hipY: number; neckY: number; waistY: number };
+  skin: { map: T.Texture; uvs: [number, number][] } | null;
+  hand: T.Bone | null;
+  finger: T.Bone | null;
+  worn: Map<string, Worn>;
+}
+
+const FADE_IN = 0.75, FADE_OUT = 0.55;
+const tmp = new T.Vector3(), tmp2 = new T.Vector3();
+const UP = new T.Vector3(0, 1, 0);
+
+export class WearStage {
+  readonly renderer: T.WebGPURenderer;
+  readonly backend: 'WebGPU' | 'WebGL2';
+  private scene = new T.Scene();
+  private camera = new T.PerspectiveCamera(24, 1, 0.05, 30);
+  private frustum = new T.Frustum();
+  private projView = new T.Matrix4();
+  private lib!: CharacterLibrary;
+  private people = new Map<Who, Person>();
+  private current: Person | null = null;
+  private clock = new T.Timer();
+  private ro: ResizeObserver | null = null;
+  private disposed = false;
+  private env: T.Texture | null = null;
+  private owned: { dispose(): void }[] = [];
+  private focus: Focus = 'full';
+  private cam = { y: 1, d: 5, gy: 1, gd: 5, ty: 1, gty: 1 };
+  private yaw = 0.32;
+  private yawV = 0;
+  private yawRest = 0.32;
+  private idleT = 0;
+  private dragging: { id: number; x: number; t: number } | null = null;
+  private nextLook = 9;
+  private visible = true;
+  /** Fotogramas dibujados (pruebas). */
+  frames = 0;
+  onLost: (() => void) | null = null;
+
+  private constructor(r: T.WebGPURenderer, private o: StageOptions) {
+    this.renderer = r;
+    this.backend = (r.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
+  }
+
+  static async create(o: StageOptions): Promise<WearStage> {
+    const r = new T.WebGPURenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', forceWebGL: !!o.forceWebGL });
+    try { await r.init(); } catch (e) { r.dispose(); throw e; }
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.lite ? 1.5 : 2));
+    r.setClearColor(0x000000, 0);
+    r.toneMapping = T.NeutralToneMapping;
+    r.toneMappingExposure = 1.08;
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = T.PCFSoftShadowMap;
+    const s = new WearStage(r, o);
+    s.build();
+    try {
+      s.lib = await CharacterLibrary.load(r, [...new Set([o.cast.man, o.cast.woman])], { onProgress: o.onProgress });
+    } catch (e) {
+      s.dispose();
+      throw e;
+    }
+    if (s.disposed) { s.lib.dispose(); throw new Error('cancelled'); }
+    for (const who of ['woman', 'man'] as const) s.people.set(who, s.makePerson(who, o.cast[who]));
+    return s;
+  }
+
+  // ───────────────────────────── escena ─────────────────────────────
+  private build() {
+    const { scene, renderer: r, o } = this;
+    o.container.appendChild(r.domElement);
+    Object.assign(r.domElement.style, { width: '100%', height: '100%', display: 'block', touchAction: 'pan-y', cursor: 'grab' });
+    r.domElement.dataset.testid = 'wt-canvas';
+    // reflejos de estudio (caja de luz) prefiltrados
+    const pm = new T.PMREMGenerator(r);
+    const room = new RoomEnvironment();
+    this.env = pm.fromScene(room, 0.035).texture;
+    room.traverse((x) => { const m = x as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
+    pm.dispose();
+    scene.environment = this.env;
+    scene.environmentIntensity = 0.5;
+
+    // luz principal (cálida, arriba a la izquierda del personaje), relleno frío y contraluz para separar del fondo
+    const key = new T.DirectionalLight(0xfff0dc, 2.3);
+    key.position.set(1.7, 3.3, 2.6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(o.lite ? 1024 : 2048, o.lite ? 1024 : 2048);
+    Object.assign(key.shadow.camera, { left: -1.1, right: 1.1, top: 2.2, bottom: -0.3, near: 0.5, far: 8 });
+    key.shadow.bias = -0.0002;
+    key.shadow.normalBias = 0.012;
+    key.shadow.radius = 4;
+    const fill = new T.DirectionalLight(0xdbe6ff, 0.55);
+    fill.position.set(-2.4, 1.4, 1.8);
+    const rim = new T.DirectionalLight(0xffffff, 1.7);
+    rim.position.set(-1.2, 2.6, -2.8);
+    const rim2 = new T.DirectionalLight(0xfff4e6, 0.9);
+    rim2.position.set(1.8, 1.8, -2.2);
+    const hemi = new T.HemisphereLight(0xeef3ff, 0x8a7a68, 0.35);
+    scene.add(key, key.target, fill, rim, rim2, hemi);
+
+    // suelo invisible que solo recibe la sombra, y una sombra de contacto suave bajo los pies
+    const catcherGeo = new T.PlaneGeometry(6, 6).rotateX(-Math.PI / 2);
+    const catcherMat = new T.ShadowNodeMaterial();
+    catcherMat.opacity = 0.32;
+    const catcher = new T.Mesh(catcherGeo, catcherMat);
+    catcher.receiveShadow = true;
+    const blobGeo = new T.CircleGeometry(0.62, 48).rotateX(-Math.PI / 2).translate(0, 0.002, 0);
+    const blobMat = new T.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
+    const r0 = uv().sub(0.5).length().mul(2);
+    blobMat.colorNode = vec3(0.05, 0.06, 0.1);
+    blobMat.opacityNode = float(1).sub(smoothstep(float(0.15), float(1), r0)).pow(1.6).mul(0.42);
+    const blob = new T.Mesh(blobGeo, blobMat);
+    blob.scale.set(1, 1, 0.75);
+    blob.renderOrder = -1;
+    scene.add(catcher, blob);
+    this.owned.push(catcherGeo, catcherMat, blobGeo, blobMat);
+
+    this.resize();
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(o.container);
+    const el = r.domElement;
+    el.addEventListener('pointerdown', this.onDown);
+    el.addEventListener('pointermove', this.onMove);
+    el.addEventListener('pointerup', this.onUp);
+    el.addEventListener('pointercancel', this.onUp);
+    el.addEventListener('webglcontextlost', this.onContextLost, false);
+    document.addEventListener('visibilitychange', this.onVis);
+    r.setAnimationLoop(this.tick);
+  }
+
+  private makePerson(who: Who, id: string): Person {
+    const tpl = this.lib.template(id)!;
+    const find = (root: T.Object3D, part: 'body' | 'hair') => {
+      let out: T.SkinnedMesh | null = null;
+      root.traverse((x) => {
+        const m = x as T.SkinnedMesh;
+        if (!out && m.isSkinnedMesh && /_LOD0/.test(m.name + (m.parent?.name ?? '')) && new RegExp(part).test((m.material as T.Material).name)) out = m;
+      });
+      return out as T.SkinnedMesh | null;
+    };
+    const tBody = find(tpl.scene, 'body')!;
+    const index = indexBody(id, tBody, find(tpl.scene, 'hair'));
+    const ch = this.lib.create(id, { lodDistance: 1e4 });
+    ch.root.visible = false;
+    this.scene.add(ch.root);
+    const body = find(ch.model, 'body')!;
+    ch.model.traverse((x) => { const m = x as T.SkinnedMesh; if (m.isSkinnedMesh) m.receiveShadow = true; });
+    const m = index.marks;
+    const chest = section(index, m.chestY, 0.03, false);
+    const map = (body.material as T.MeshStandardMaterial).map;
+    const bone = (short: string) => body.skeleton.bones.find((b) => b.name === `Bip01_${short}` || b.name === `Bip01 ${short.replace(/_/g, ' ')}`) ?? null;
+    return {
+      who, ch, body, index,
+      marks: { frontZ: chest.cz, hipY: m.hipY, neckY: m.neckY, waistY: m.waistY },
+      skin: map && index.skinUV.length ? { map, uvs: index.skinUV } : null,
+      hand: bone('R_Hand'), finger: bone('R_Finger2'),
+      worn: new Map(),
+    };
+  }
+
+  // ───────────────────────────── vestir ─────────────────────────────
+  /**
+   * Viste a la persona con estos rasgos. Con `animate`, lo nuevo se teje y lo que sobra se desteje; sin él,
+   * cambia al instante (al empezar una persona). Cambiar de persona la muestra en su sitio.
+   */
+  dress(who: Who, traits: Traits, o: { animate?: boolean } = {}) {
+    const p = this.people.get(who);
+    if (!p) return;
+    if (this.current !== p) {
+      if (this.current) { this.current.ch.root.visible = false; this.clearWorn(this.current); }
+      this.current = p;
+      p.ch.root.visible = true;
+      p.ch.play('idle', { fade: 0 });
+      this.yaw = this.yawRest; this.yawV = 0;
+      this.snapCamera();
+    }
+    const animate = !!o.animate && !this.o.reducedMotion;
+    const want = outfit(p.index, traits);
+    const keys = new Set(want.map((g) => wornKey(g)));
+    for (const [k, w] of p.worn) {
+      if (keys.has(k)) continue;
+      if (!animate) { this.drop(p, w); continue; }
+      if (w.dir !== -1) { w.t = 1 - visibleOf(w); w.dir = -1; }
+    }
+    for (const g of want) {
+      const k = wornKey(g);
+      const have = p.worn.get(k);
+      if (have) { if (have.dir === -1) { have.t = visibleOf(have); have.dir = 1; } continue; }
+      p.worn.set(k, this.wear(p, g, k, animate));
+    }
+  }
+
+  private wear(p: Person, g: Garment, key: string, animate: boolean): Worn {
+    const w: Worn = { key, slot: g.slot, meshes: [], mats: [], hang: [], dir: animate ? 1 : 0, t: animate ? 0 : 1 };
+    for (const part of g.parts) {
+      const fm = makeFabric({ fabric: part.fabric, color: part.color, detail: part.detail, hang: part.hang, body: p.marks, skin: part.fabric === 'skin' ? p.skin : null });
+      fm.progress.value = animate ? 0 : 1;
+      let mesh: T.Mesh | T.SkinnedMesh;
+      if (part.hang) {
+        mesh = new T.Mesh(part.geo, fm.material);
+        this.scene.add(mesh);
+      } else {
+        const sm = new T.SkinnedMesh(part.geo, fm.material);
+        const b = p.body;
+        sm.position.copy(b.position); sm.quaternion.copy(b.quaternion); sm.scale.copy(b.scale);
+        b.parent!.add(sm);
+        sm.bind(b.skeleton, b.bindMatrix);
+        mesh = sm;
+      }
+      mesh.frustumCulled = false;
+      mesh.castShadow = part.fabric !== 'glass' && part.fabric !== 'lens';
+      mesh.receiveShadow = true;
+      mesh.renderOrder = part.order ?? 0;
+      w.meshes.push(mesh); w.mats.push(fm); w.hang.push(!!part.hang);
+    }
+    return w;
+  }
+
+  private drop(p: Person, w: Worn) {
+    for (const m of w.meshes) m.removeFromParent();
+    for (const m of w.mats) m.material.dispose();
+    p.worn.delete(w.key);
+  }
+
+  private clearWorn(p: Person) { for (const w of [...p.worn.values()]) this.drop(p, w); }
+
+  /**
+   * Primer vestido: viste y compila los sombreadores antes de mostrarse (sin tirón en el primer fotograma).
+   * Si la GPU rechaza algún sombreador, lanza un error y el juego sigue con la imagen de siempre.
+   */
+  async prepare(who: Who, traits: Traits) {
+    this.dress(who, traits);
+    this.frameCamera(true);
+    const dev = (this.renderer.backend as unknown as { device?: { pushErrorScope(f: string): void; popErrorScope(): Promise<{ message: string } | null> } }).device;
+    dev?.pushErrorScope('validation');
+    await this.renderer.compileAsync(this.scene, this.camera);
+    const err = dev ? await dev.popErrorScope() : null;
+    if (err) throw new Error(`GPU: ${err.message}`);
+  }
+
+  /** Gesto de alegría (acierto) y sonrisa. */
+  celebrate() {
+    const c = this.current?.ch;
+    if (!c) return;
+    c.setExpression('smile', 1);
+    c.gesture(Math.random() < 0.4 && c.has('clap') ? 'clap' : 'cheer', () => { c.play('idle', { fade: 0.4 }); c.setExpression('smile', 0.25); });
+    this.idleT = 0;
+  }
+
+  /** Gesto pequeño al fallar. */
+  shrug() {
+    const c = this.current?.ch;
+    if (!c) return;
+    c.setExpression('surprise', 0.6);
+    setTimeout(() => c.setExpression('surprise', 0), 700);
+  }
+
+  setFocus(f: Focus) {
+    this.focus = f;
+    this.frameCamera(false);
+  }
+
+  // ───────────────────────────── cámara ─────────────────────────────
+  private frameCamera(snap: boolean) {
+    const p = this.current;
+    if (!p) return;
+    const m = p.index.marks;
+    const H = m.height;
+    const fov = (this.camera.fov * Math.PI) / 180;
+    const aspect = Math.max(0.35, this.camera.aspect);
+    // alto visible que queremos (m) y centro
+    const zones: Record<Focus, [number, number]> = {
+      full: [H * 0.52, H * 1.14],
+      head: [m.headTop - 0.13, 0.52], eyes: [m.eyeY, 0.42], ears: [m.earY + 0.02, 0.5],
+      neck: [m.neckY - 0.03, 0.7], top: [(m.neckY + m.waistY) / 2, 1.0], outer: [(m.neckY + m.hipY) / 2 - 0.05, 1.25],
+      bottoms: [m.hipY - 0.28, 1.25], feet: [0.2, 0.75], hands: [m.hipY - 0.04, 0.8], carry: [m.hipY - 0.22, 1.35],
+      acc: [H * 0.52, H * 1.14],
+    };
+    const [cy, h] = zones[this.focus];
+    // en pantallas estrechas también hay que caber a lo ancho (brazos)
+    const w = this.focus === 'full' ? 1.0 : h * 0.8;
+    const dH = (h / 2) / Math.tan(fov / 2);
+    const dW = (w / 2) / (Math.tan(fov / 2) * aspect);
+    this.cam.gd = Math.max(dH, dW) + 0.2;
+    this.cam.gy = cy + this.cam.gd * 0.06;
+    this.cam.gty = cy;
+    if (snap) { this.cam.d = this.cam.gd; this.cam.y = this.cam.gy; this.cam.ty = this.cam.gty; }
+  }
+
+  private snapCamera() { this.frameCamera(true); }
+
+  private resize = () => {
+    const { container } = this.o;
+    const w = Math.max(1, container.clientWidth), h = Math.max(1, container.clientHeight);
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.frameCamera(false);
+  };
+
+  // ───────────────────────────── arrastrar para girar ─────────────────────────────
+  private onDown = (e: PointerEvent) => {
+    if (this.dragging) return;
+    this.dragging = { id: e.pointerId, x: e.clientX, t: performance.now() };
+    this.yawV = 0;
+    this.renderer.domElement.style.cursor = 'grabbing';
+  };
+  private onMove = (e: PointerEvent) => {
+    const d = this.dragging;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 2 && !this.renderer.domElement.hasPointerCapture(e.pointerId)) {
+      try { this.renderer.domElement.setPointerCapture(e.pointerId); } catch { /* sin captura */ }
+    }
+    const now = performance.now();
+    const a = (dx / Math.max(200, this.o.container.clientWidth)) * Math.PI * 1.6;
+    this.yaw += a;
+    this.yawV = a / Math.max(0.008, (now - d.t) / 1000);
+    d.x = e.clientX; d.t = now;
+    this.idleT = 0;
+  };
+  private onUp = (e: PointerEvent) => {
+    if (!this.dragging || this.dragging.id !== e.pointerId) return;
+    this.dragging = null;
+    this.renderer.domElement.style.cursor = 'grab';
+  };
+
+  // ───────────────────────────── bucle ─────────────────────────────
+  private tick = () => {
+    if (this.disposed || !this.visible) return;
+    this.clock.update();
+    const dt = Math.min(0.05, this.clock.getDelta());
+    const p = this.current;
+    if (p) {
+      // giro: inercia, y vuelta suave a tres cuartos tras un rato sin tocar
+      this.idleT += dt;
+      if (!this.dragging) {
+        this.yaw += this.yawV * dt;
+        this.yawV *= Math.exp(-dt * 4);
+        if (this.idleT > 2.5) {
+          const diff = ((this.yawRest - this.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+          this.yaw += diff * (1 - Math.exp(-dt * 1.6));
+        }
+      }
+      p.ch.root.rotation.y = this.yaw;
+      // de vez en cuando mira alrededor
+      if ((this.nextLook -= dt) <= 0) {
+        this.nextLook = 10 + Math.random() * 8;
+        if (p.ch.state === 'idle' && p.ch.has('lookAround') && !this.o.reducedMotion) p.ch.gesture('lookAround');
+      }
+      // prendas que entran o salen
+      for (const w of [...p.worn.values()]) {
+        if (w.dir === 0) continue;
+        w.t = Math.min(1, w.t + dt / (w.dir > 0 ? FADE_IN : FADE_OUT));
+        const v = w.dir > 0 ? w.t : 1 - w.t;
+        for (const m of w.mats) m.progress.value = easeInOut(v);
+        if (w.t >= 1) { if (w.dir < 0) this.drop(p, w); else w.dir = 0; }
+      }
+    }
+    const k = 1 - Math.exp(-dt * 5);
+    this.cam.d += (this.cam.gd - this.cam.d) * k;
+    this.cam.y += (this.cam.gy - this.cam.y) * k;
+    this.cam.ty += (this.cam.gty - this.cam.ty) * k;
+    this.camera.position.set(0, this.cam.y, this.cam.d);
+    this.camera.lookAt(0, this.cam.ty, 0);
+    this.camera.updateMatrixWorld();
+    this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
+    this.frustum.setFromProjectionMatrix(this.projView);
+    if (p) {
+      p.ch.update(dt, this.camera, this.frustum);
+      p.ch.root.visible = true;
+      p.ch.root.updateMatrixWorld(true);
+      this.placeHanging(p);
+    }
+    this.renderer.render(this.scene, this.camera);
+    this.frames++;
+  };
+
+  /** Bolso y paraguas: en la palma de la mano derecha, colgando en vertical. */
+  private placeHanging(p: Person) {
+    if (!p.hand) return;
+    p.hand.getWorldPosition(tmp);
+    if (p.finger) { p.finger.getWorldPosition(tmp2); tmp.lerp(tmp2, 0.55); }
+    for (const w of p.worn.values()) w.meshes.forEach((m, i) => {
+      if (!w.hang[i]) return;
+      m.position.copy(tmp);
+      m.quaternion.setFromAxisAngle(UP, this.yaw + Math.PI / 2);
+    });
+  }
+
+  private onVis = () => {
+    this.visible = document.visibilityState !== 'hidden';
+    if (this.visible) this.clock.reset?.();
+  };
+  private onContextLost = (e: Event) => { e.preventDefault(); this.onLost?.(); };
+
+  stats() {
+    const p = this.current;
+    let parts = 0, tris = 0;
+    if (p) for (const w of p.worn.values()) for (const m of w.meshes) { parts++; const g = m.geometry; tris += (g.index ? g.index.count : g.attributes.position!.count) / 3; }
+    return { backend: this.backend, who: p?.who ?? null, id: p?.ch.id ?? null, garments: p ? [...p.worn.values()].map((w) => w.key) : [], parts, tris: Math.round(tris), frames: this.frames, focus: this.focus };
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    this.renderer.setAnimationLoop(null);
+    this.ro?.disconnect();
+    document.removeEventListener('visibilitychange', this.onVis);
+    const el = this.renderer.domElement;
+    el.removeEventListener('pointerdown', this.onDown);
+    el.removeEventListener('pointermove', this.onMove);
+    el.removeEventListener('pointerup', this.onUp);
+    el.removeEventListener('pointercancel', this.onUp);
+    el.removeEventListener('webglcontextlost', this.onContextLost);
+    for (const p of this.people.values()) { this.clearWorn(p); disposeBody(p.index); }
+    this.people.clear();
+    this.lib?.dispose();
+    for (const x of this.owned) x.dispose();
+    this.env?.dispose();
+    this.renderer.dispose();
+    el.remove();
+  }
+}
+
+const wornKey = (g: Garment) => `${g.key}|${g.color}`;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+/** Fracción tejida de una prenda (0–1) según si entra, sale o está quieta. */
+const visibleOf = (w: Worn) => (w.dir > 0 ? w.t : w.dir < 0 ? 1 - w.t : 1);

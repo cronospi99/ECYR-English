@@ -80,3 +80,28 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
 - En escena, más de ~6 personajes en LOD0 en un celular de gama media pide instanciar los lejanos (LOD1 con
   animación por texturas o impostores) en vez de un mixer por personaje.
 - Revisar uno a uno lo que traen de origen (logos, banderas, accesorios) antes de usarlos en clase.
+
+
+## Segunda etapa (dic 2026)
+
+### Find Them! realista
+- `src/features/findthem/realistic/world/`: mapas (`maps.ts`, `MAP_ORDER = park, fair, amusement, hospital, school`),
+  kit de piezas, árboles, utilería y texturas procedurales del suelo.
+- `crowd.ts`: multitud con separación entre personas y obstáculos (círculos/cajas de cada mapa). `maxPenetration()`
+  lo mide en las pruebas.
+- `questions.ts`: varias preguntas por mapa a partir de lo que hace y lleva cada persona.
+- El médico (`medical-male-01`) no se sienta: la bata atraviesa el banco.
+
+### Wear Them! realista (`src/features/findthem/wear/real/`)
+- `src/lib/characters/garments.ts`: índice del cuerpo (`indexBody`: posiciones de reposo, pesos densos, marcas
+  como cintura, cuello, ojos, orejas, muñecas) y constructores de prendas que siguen la superficie del cuerpo
+  (`shell`, `skirt`, `ring`, `collar`, `rigid`…). Cada prenda sale con piel (skinIndex/skinWeight) copiada del
+  cuerpo, más `bind` (posición de reposo) y `edge` (distancia al dobladillo) para el material.
+  Ojo: no llamar `skeleton.pose()` en estos GLB; el reposo se calcula con la matriz de la pelvis.
+- `outfit3d.ts`: de los rasgos de vestir (`Traits` de wearData) a prendas con clave estable y color.
+- `fabrics.ts`: materiales TSL por tela (punto, jean, lana, plumón acolchado, cuero, paja, metal, lentes…) con
+  detalles dibujados (canalé, pespunte, botonera, cremallera, bolsillo) y el efecto de tejer/destejer.
+- `stage.ts` (WearStage): renderer con fondo transparente sobre el paisaje de la estación, luces de estudio,
+  sombra, cámara que enfoca la zona de la prenda, giro arrastrando. `prepare()` compila los sombreadores antes
+  de mostrarse; si la GPU rechaza alguno, `RealHero.tsx` deja la imagen 2D de siempre.
+- Personajes base (ropa ajustada): mujeres female-adult-01/03/05/08/14, hombres male-adult-01/03/06/09/12.

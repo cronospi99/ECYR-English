@@ -1,10 +1,11 @@
 /**
- * Find Them! · Realistic people (beta). Prueba de concepto con personajes Microsoft Rocketbox animados en una
- * plaza 3D en tiempo real. El motor (three/webgpu + modelos) se descarga solo al entrar a jugar.
- * No da XP todavía: es una prueba de los personajes, no un modo nuevo del plan.
+ * Find Them! · personas realistas. Cinco escenarios 3D en tiempo real (parque, feria, parque de diversiones,
+ * hospital y colegio) llenos de personajes Microsoft Rocketbox que caminan, corren, se sientan, conversan,
+ * toman fotos, bailan… Cada mapa trae varias preguntas ("Find the woman who is taking a photo near the
+ * fountain") y luego pasa al siguiente. El motor (three/webgpu + modelos) se descarga solo al entrar a jugar.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Volume2, X } from 'lucide-react';
+import { Lightbulb, Maximize2, Minus, Plus, Volume2, X } from 'lucide-react';
 import { GameStage, FullscreenButton, glass } from '@/components/game/GameStage';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -12,38 +13,23 @@ import { cn } from '@/lib/cn';
 import { t, useGameLang } from '@/lib/gameLang';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { can3D, isMobile, reducedMotion } from '@/features/whereisit/gfx/support';
-import type { PlazaScene, Who } from './scene';
+import type { FindWorld } from './scene';
+import type { Agent } from './crowd';
+import { feedback, makeQuestions, type Question } from './questions';
+import { MAP_ORDER, type MapId } from './world/maps';
 
-interface Prompt { who: Who; en: string; es: string }
-const PROMPTS: Prompt[] = [
-  { who: 'police-male-01', en: 'Find the police officer.', es: 'Encuentra al policía.' },
-  { who: 'police-male-01', en: 'Who is walking around the fountain?', es: '¿Quién camina alrededor de la fuente?' },
-  { who: 'medical-female-01', en: 'Find the doctor.', es: 'Encuentra a la doctora.' },
-  { who: 'medical-female-01', en: 'Who is talking?', es: '¿Quién está hablando?' },
-  { who: 'female-adult-01', en: 'Find the woman who is waving.', es: 'Encuentra a la mujer que saluda.' },
-  { who: 'male-adult-01', en: 'Find the man who is sitting on the bench.', es: 'Encuentra al hombre sentado en la banca.' },
-  { who: 'male-adult-01', en: 'Who is sitting down?', es: '¿Quién está sentado?' },
-];
-const NAME: Record<Who, string> = {
-  'police-male-01': 'the police officer',
-  'medical-female-01': 'the doctor',
-  'female-adult-01': 'the woman',
-  'male-adult-01': 'the man',
+const PER_MAP = 4;
+const MAP_INFO: Record<MapId, { en: string; es: string; emoji: string; color: string; words: string }> = {
+  park: { en: 'The park', es: 'El parque', emoji: '⛲', color: '#2f9e5b', words: 'fountain · bench · flowers · ice cream' },
+  fair: { en: 'The fair', es: 'La feria', emoji: '🎪', color: '#e0703a', words: 'stand · balloons · tent · picnic table' },
+  amusement: { en: 'The amusement park', es: 'El parque de diversiones', emoji: '🎡', color: '#7d4cc0', words: 'Ferris wheel · carousel · line · tickets' },
+  hospital: { en: 'The hospital', es: 'El hospital', emoji: '🏥', color: '#2f7df0', words: 'entrance · ambulance · bus stop · garden' },
+  school: { en: 'The school', es: 'El colegio', emoji: '🏫', color: '#c8862b', words: 'slide · swings · court · school bus' },
 };
-const ROUNDS = 6;
-
-function makeRounds(): Prompt[] {
-  // cada personaje al menos una vez, el resto al azar, sin repetir frase
-  const pool = [...PROMPTS].sort(() => Math.random() - 0.5);
-  const firsts = new Map<Who, Prompt>();
-  for (const p of pool) if (!firsts.has(p.who)) firsts.set(p.who, p);
-  const rest = pool.filter((p) => ![...firsts.values()].includes(p));
-  return [...firsts.values(), ...rest].slice(0, ROUNDS).sort(() => Math.random() - 0.5);
-}
 
 const params = () => new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
 
-/** Móvil modesto (o ?lite=1): modelos LOD1 con texturas a 512, sin sombras dinámicas. */
+/** Móvil modesto (o ?lite=1): modelos LOD1 con texturas a 512, sin sombras dinámicas y menos gente. */
 function wantLite(): boolean {
   const q = params();
   if (q.get('lite') === '1') return true;
@@ -56,7 +42,7 @@ const say = (s: string) => { try { speak(s, { rate: 0.9 }); } catch { /* sin voz
 
 declare global {
   interface Window {
-    __ecyrRocketbox?: { scene: PlazaScene };
+    __ecyrRocketbox?: { scene: FindWorld; questions: () => Question[]; current: () => Question | null };
     /** Para pruebas: motores creados/liberados y estado de la caché de modelos (sigue disponible tras salir). */
     __ecyrRocketboxDebug?: { counts: () => { created: number; disposed: number }; cache: () => { entries: number; refs: number; ktx2: boolean } };
   }
@@ -64,28 +50,38 @@ declare global {
 
 export default function RealisticPage() {
   useGameLang();
-  const [playing, setPlaying] = useState(false);
+  const [start, setStart] = useState<MapId | null>(null);
   const ok3D = can3D();
   return (
     <Page title="Find Them! · Realistic people" actions={<GameLangToggle dark={false} />}>
       <div className="mx-auto flex max-w-[720px] flex-col gap-4 pb-10" data-testid="rb-menu">
         <section className="rounded-card bg-[#10204a] p-5 text-white shadow-card">
-          <p className="text-[13px] font-black uppercase tracking-wider text-[#ffd23f]">Beta</p>
-          <h1 className="text-[26px] font-black leading-tight">{t('Realistic people', 'Personajes realistas')}</h1>
+          <h1 className="text-[26px] font-black leading-tight">{t('Find the people', 'Encuentra a las personas')}</h1>
           <p className="mt-1 text-[15px] opacity-85">
-            {t('Listen, look at the people in the square and tap the right person.', 'Escucha, mira a las personas de la plaza y toca a la correcta.')}
+            {t('Listen, look carefully at the crowd and tap the right person. Drag to move and pinch to zoom.',
+              'Escucha, mira con cuidado a la multitud y toca a la persona correcta. Arrastra para moverte y pellizca para acercar.')}
           </p>
-          <ul className="mt-3 grid grid-cols-2 gap-2 text-[14px]">
-            {['police officer', 'doctor', 'waving', 'sitting on the bench'].map((w) => (
-              <li key={w} className="rounded-xl bg-white/10 px-3 py-2 font-bold">{w}</li>
-            ))}
-          </ul>
+          <p className="mt-2 text-[13px] opacity-75">
+            {t(`${MAP_ORDER.length} places · ${PER_MAP} questions in each place`, `${MAP_ORDER.length} lugares · ${PER_MAP} preguntas en cada lugar`)}
+          </p>
         </section>
         {ok3D ? (
-          <button type="button" data-testid="rb-start" onClick={() => setPlaying(true)}
-            className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
-            {t('Play', 'Jugar')}
-          </button>
+          <>
+            <button type="button" data-testid="rb-start" onClick={() => setStart(MAP_ORDER[0])}
+              className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
+              {t('Play', 'Jugar')}
+            </button>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-testid="rb-maps">
+              {MAP_ORDER.map((id) => (
+                <button key={id} type="button" onClick={() => setStart(id)} data-testid={`rb-map-${id}`}
+                  className="flex flex-col items-start rounded-2xl bg-[var(--card)] p-3 text-left shadow-card active:scale-[0.98]">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl text-[22px]" style={{ background: `${MAP_INFO[id].color}22` }} aria-hidden>{MAP_INFO[id].emoji}</span>
+                  <span className="mt-2 text-[16px] font-black text-[var(--label)]">{t(MAP_INFO[id].en, MAP_INFO[id].es)}</span>
+                  <span className="text-[12px] text-[var(--label-secondary,#6b7280)]">{MAP_INFO[id].words}</span>
+                </button>
+              ))}
+            </div>
+          </>
         ) : (
           <p className="rounded-card bg-[var(--card)] p-4 text-[15px] text-[var(--label)]">
             {t('This device cannot show 3D scenes. Try the classic Find Them! modes.', 'Este dispositivo no puede mostrar escenas 3D. Prueba los modos clásicos de Find Them!.')}
@@ -95,48 +91,78 @@ export default function RealisticPage() {
           {t('3D people: Microsoft Rocketbox (MIT licence).', 'Personas 3D: Microsoft Rocketbox (licencia MIT).')}
         </p>
       </div>
-      {playing && <Stage onExit={() => setPlaying(false)} />}
+      {start && <Stage first={start} onExit={() => setStart(null)} />}
     </Page>
   );
 }
 
-function Stage({ onExit }: { onExit: () => void }) {
+type Status = 'loading' | 'building' | 'ready' | 'between' | 'done' | 'error';
+
+function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
   const host = useRef<HTMLDivElement>(null);
-  const sceneRef = useRef<PlazaScene | null>(null);
+  const worldRef = useRef<FindWorld | null>(null);
+  // orden de mapas: desde el elegido y luego los demás en orden
+  const order = useRef<MapId[]>([...MAP_ORDER.slice(MAP_ORDER.indexOf(first)), ...MAP_ORDER.slice(0, MAP_ORDER.indexOf(first))]);
   const [progress, setProgress] = useState(0);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [status, setStatus] = useState<Status>('loading');
   const [errorDetail, setErrorDetail] = useState('');
-  const [rounds, setRounds] = useState<Prompt[]>(makeRounds);
-  const [idx, setIdx] = useState(0);
+  const [mapIdx, setMapIdx] = useState(0);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [qIdx, setQIdx] = useState(0);
   const [score, setScore] = useState(0);
-  const [missed, setMissed] = useState(false);
-  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [stats, setStats] = useState<string>('');
+  const [mapScore, setMapScore] = useState(0);
+  const [misses, setMisses] = useState(0);
+  const [hinted, setHinted] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string; sub?: string } | null>(null);
+  const [stats, setStats] = useState('');
   const showStats = params().get('stats') === '1';
-  const done = idx >= rounds.length;
-  const prompt = rounds[Math.min(idx, rounds.length - 1)];
   const busy = useRef(false);
+  const seedBase = useRef(Math.floor(Math.random() * 1e6));
+  const q = questions[qIdx] ?? null;
+  const mapId = order.current[mapIdx];
+  const totalQ = order.current.length * PER_MAP;
+
+  const buildMap = useCallback((i: number) => {
+    const w = worldRef.current;
+    if (!w) return;
+    setStatus('building');
+    // deja pintar el aviso antes de armar el escenario (texturas y geometría se hacen en este hilo)
+    window.setTimeout(() => {
+      if (worldRef.current !== w) return;
+      try {
+        w.setMap(order.current[i], seedBase.current + i * 7919);
+        const qs = makeQuestions(w.agents, w.map!.places, PER_MAP, mulberry(seedBase.current + i * 31));
+        setQuestions(qs);
+        setQIdx(0); setMapScore(0); setMisses(0); setHinted(false); setMsg(null);
+        busy.current = false;
+        setStatus('ready');
+      } catch (e) {
+        console.warn('[rocketbox] no se pudo armar el escenario', e);
+        setErrorDetail(e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+        setStatus('error');
+      }
+    }, 60);
+  }, []);
 
   useEffect(() => {
     let alive = true;
-    let s: PlazaScene | null = null;
+    let w: FindWorld | null = null;
     (async () => {
       try {
         const mod = await import('./scene');
-        const q = params();
-        s = await mod.PlazaScene.create({
+        const p = params();
+        w = await mod.FindWorld.create({
           lite: wantLite(),
           reducedMotion: reducedMotion(),
-          forceWebGL: q.get('webgl') === '1',
-          adaptive: q.get('adaptive') !== '0',
+          forceWebGL: p.get('webgl') === '1',
+          adaptive: p.get('adaptive') !== '0',
           onProgress: (f) => alive && setProgress(f),
         });
-        if (!alive) { s.dispose(); return; }
-        sceneRef.current = s;
-        if (host.current) s.attach(host.current);
-        window.__ecyrRocketbox = { scene: s };
+        if (!alive) { w.dispose(); return; }
+        worldRef.current = w;
+        if (host.current) w.attach(host.current);
         window.__ecyrRocketboxDebug = { counts: mod.engineCounts, cache: mod.cacheStats };
-        setStatus('ready');
+        buildMap(0);
       } catch (e) {
         if (alive) {
           console.warn('[rocketbox] no se pudo iniciar la escena 3D', e);
@@ -148,60 +174,101 @@ function Stage({ onExit }: { onExit: () => void }) {
     return () => {
       alive = false;
       stopSpeaking();
-      sceneRef.current = null;
-      s?.dispose();
+      worldRef.current = null;
+      w?.dispose();
       delete window.__ecyrRocketbox;
     };
-  }, []);
+  }, [buildMap]);
+
+  // para las pruebas automáticas
+  const qRef = useRef<{ qs: Question[]; q: Question | null }>({ qs: [], q: null });
+  qRef.current = { qs: questions, q: status === 'ready' ? q : null };
+  useEffect(() => {
+    const w = worldRef.current;
+    if (w && status === 'ready') window.__ecyrRocketbox = { scene: w, questions: () => qRef.current.qs, current: () => qRef.current.q };
+  }, [status]);
 
   useEffect(() => {
-    if (!showStats || status !== 'ready') return;
+    if (!showStats || (status !== 'ready' && status !== 'between')) return;
     const id = window.setInterval(() => {
-      const st = sceneRef.current?.stats();
-      if (st) setStats(`${st.backend}${st.lite ? ' lite' : ''}${st.adaptiveLite ? ' →LOD1' : ''} · ${st.fps} fps · ${st.drawCalls} draws · ${st.triangles} tris · chars ${st.charDrawCalls}/${st.charTriangles}`);
+      const st = worldRef.current?.stats();
+      if (st) setStats(`${st.backend}${st.lite ? ' lite' : ''}${st.adaptiveLite ? ' →LOD1' : ''} · ${st.map} · ${st.people} people · ${st.fps} fps · ${st.drawCalls} draws · ${st.triangles} tris · chars ${st.charDrawCalls}/${st.charTriangles} · lod ${st.lods.lod0}/${st.lods.lod1} · pen ${st.penetration.agents.toFixed(2)}/${st.penetration.obstacles.toFixed(2)}`);
     }, 1000);
     return () => window.clearInterval(id);
   }, [showStats, status]);
 
   useEffect(() => {
-    if (status === 'ready' && !done) say(prompt.en);
-  }, [status, idx, done, prompt]);
+    if (status === 'ready' && q) say(q.en);
+  }, [status, q]);
 
-  const onTap = useCallback((e: React.PointerEvent) => {
-    const s = sceneRef.current;
-    if (!s || done || busy.current) return;
-    const who = s.pick(e.clientX, e.clientY);
-    if (!who) return;
-    if (who === prompt.who) {
+  const nextQuestion = useCallback(() => {
+    busy.current = false;
+    setMsg(null); setMisses(0); setHinted(false);
+    if (qIdx + 1 < questions.length) { setQIdx((i) => i + 1); return; }
+    worldRef.current?.overview();
+    setStatus(mapIdx + 1 < order.current.length ? 'between' : 'done');
+  }, [qIdx, questions.length, mapIdx]);
+
+  const onTap = useCallback((a: Agent | null) => {
+    const w = worldRef.current;
+    if (!w || !q || busy.current || status !== 'ready' || !a) return;
+    if (a.idx === q.target) {
       busy.current = true;
-      s.celebrate(who);
-      if (!missed) setScore((n) => n + 1);
-      const text = `Yes! That's ${NAME[who]}.`;
+      w.celebrate(a);
+      if (misses === 0 && !hinted) { setScore((n) => n + 1); setMapScore((n) => n + 1); }
+      const text = `Yes! That's ${q.enShort}.`;
       setMsg({ ok: true, text });
       say(text);
-      window.setTimeout(() => { busy.current = false; setMsg(null); setMissed(false); setIdx((i) => i + 1); }, 2300);
+      window.setTimeout(nextQuestion, 2400);
     } else {
-      s.surprise(who);
-      setMissed(true);
-      const text = `No, that's ${NAME[who]}. Try again.`;
-      setMsg({ ok: false, text });
-      say(text);
+      w.surprise(a);
+      setMisses((n) => n + 1);
+      const f = feedback(a, w.map!.places);
+      setMsg({ ok: false, text: `${f.en} Try again.`, sub: f.es });
+      say(`${f.en} Try again.`);
     }
-  }, [done, missed, prompt]);
+  }, [q, misses, hinted, status, nextQuestion]);
 
-  const again = () => { setRounds(makeRounds()); setIdx(0); setScore(0); setMissed(false); setMsg(null); };
+  useEffect(() => {
+    const w = worldRef.current;
+    if (w) w.onTap = onTap;
+  }, [onTap, status]);
+
+  const hint = () => {
+    const w = worldRef.current;
+    if (!w || !q) return;
+    const a = w.agents[q.target];
+    if (!a) return;
+    setHinted(true);
+    w.focus(a);
+    w.highlight(a, 'hint', 3.5);
+  };
+
+  const nextMap = () => { const i = mapIdx + 1; setMapIdx(i); buildMap(i); };
+  const again = () => { seedBase.current = Math.floor(Math.random() * 1e6); setScore(0); setMapIdx(0); buildMap(0); };
+  const nextId = order.current[mapIdx + 1];
 
   return (
     <GameStage className="bg-[#0b1736]" testId="rb-stage">
-      <div ref={host} className="absolute inset-0" onPointerDown={onTap} data-testid="rb-canvas" />
-      {status === 'loading' && (
+      <div ref={host} className="absolute inset-0" data-testid="rb-canvas" />
+      {(status === 'loading' || status === 'building') && (
         <div className="absolute inset-0 grid place-items-center bg-[#0b1736]" data-testid="rb-loading">
           <div className="w-[min(320px,80vw)] text-center">
-            <p className="text-[18px] font-black">{t('Getting the people ready…', 'Preparando a las personas…')}</p>
-            <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-              <div className="h-full rounded-full bg-[#ffd23f] transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
-            </div>
-            <p className="mt-2 text-[13px] opacity-75">{Math.round(progress * 100)}%</p>
+            {status === 'loading' ? (
+              <>
+                <p className="text-[18px] font-black">{t('Getting the people ready…', 'Preparando a las personas…')}</p>
+                <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+                  <div className="h-full rounded-full bg-[#ffd23f] transition-[width]" style={{ width: `${Math.round(progress * 100)}%` }} />
+                </div>
+                <p className="mt-2 text-[13px] opacity-75">{Math.round(progress * 100)}%</p>
+              </>
+            ) : (
+              <>
+                <p className="text-[40px]" aria-hidden>{MAP_INFO[mapId].emoji}</p>
+                <p className="text-[20px] font-black">{t(MAP_INFO[mapId].en, MAP_INFO[mapId].es)}</p>
+                <p className="mt-1 text-[13px] opacity-75">{t('Building the place…', 'Armando el lugar…')}</p>
+              </>
+            )}
           </div>
         </div>
       )}
@@ -216,31 +283,62 @@ function Stage({ onExit }: { onExit: () => void }) {
       )}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3" style={{ paddingTop: 'max(12px, env(safe-area-inset-top))' }}>
         <button type="button" onClick={onExit} aria-label={t('Exit', 'Salir')} data-testid="rb-exit"
-          className={cn('pointer-events-auto grid h-10 w-10 place-items-center rounded-full', glass)}><X size={20} /></button>
-        {status === 'ready' && !done && (
-          <div className={cn('pointer-events-auto flex max-w-[min(640px,calc(100%-120px))] items-center gap-2 rounded-2xl px-3 py-2', glass)} data-testid="rb-prompt" data-target={prompt.who}>
-            <button type="button" onClick={() => say(prompt.en)} aria-label={t('Listen again', 'Escuchar otra vez')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15"><Volume2 size={18} /></button>
-            <div>
-              <p className="text-[17px] font-black leading-tight sm:text-[19px]">{prompt.en}</p>
-              <p className="text-[12px] opacity-75">{t(`${idx + 1} of ${rounds.length}`, `${prompt.es} · ${idx + 1} de ${rounds.length}`)}</p>
+          className={cn('pointer-events-auto grid h-10 w-10 shrink-0 place-items-center rounded-full', glass)}><X size={20} /></button>
+        {status === 'ready' && q && (
+          <div className={cn('pointer-events-auto flex max-w-[min(680px,calc(100%-120px))] items-center gap-2 rounded-2xl px-3 py-2', glass)} data-testid="rb-prompt" data-target={q.target}>
+            <button type="button" onClick={() => say(q.en)} aria-label={t('Listen again', 'Escuchar otra vez')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15"><Volume2 size={18} /></button>
+            <div className="min-w-0">
+              <p className="text-[16px] font-black leading-tight sm:text-[19px]">{q.en}</p>
+              <p className="text-[12px] opacity-80">
+                {t(`${MAP_INFO[mapId].en} · ${qIdx + 1} of ${questions.length}`, `${q.es} · ${qIdx + 1} de ${questions.length}`)}
+              </p>
             </div>
           </div>
         )}
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
           <span className={cn('rounded-full px-3 py-2 text-[15px] font-black', glass)} data-testid="rb-score">★ {score}</span>
           <FullscreenButton />
         </div>
       </div>
-      {msg && (
-        <div aria-live="polite" data-testid="rb-msg" className={cn('pointer-events-none absolute inset-x-0 bottom-0 mx-auto mb-6 w-fit rounded-2xl px-5 py-3 text-[18px] font-black shadow-lg', msg.ok ? 'bg-[#2fbf71] text-white' : 'bg-white text-[#10204a]')}
-          style={{ marginBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
-          {msg.text}
+      {status === 'ready' && (
+        <div className="pointer-events-none absolute bottom-0 right-0 flex flex-col items-end gap-2 p-3" style={{ paddingBottom: 'max(12px, env(safe-area-inset-bottom))' }}>
+          {misses >= 2 && !hinted && (
+            <button type="button" onClick={hint} data-testid="rb-hint" className="pointer-events-auto flex h-11 items-center gap-2 rounded-full bg-[#4fb3ff] px-4 font-black text-[#0b1736] shadow-lg">
+              <Lightbulb size={18} /> {t('Show me', 'Muéstrame')}
+            </button>
+          )}
+          <div className={cn('pointer-events-auto flex flex-col overflow-hidden rounded-2xl', glass)}>
+            <button type="button" onClick={() => worldRef.current?.zoom(0.75)} aria-label={t('Zoom in', 'Acercar')} className="grid h-11 w-11 place-items-center"><Plus size={20} /></button>
+            <button type="button" onClick={() => worldRef.current?.zoom(1.33)} aria-label={t('Zoom out', 'Alejar')} className="grid h-11 w-11 place-items-center border-t border-white/15"><Minus size={20} /></button>
+            <button type="button" onClick={() => worldRef.current?.overview()} aria-label={t('See everything', 'Ver todo')} className="grid h-11 w-11 place-items-center border-t border-white/15"><Maximize2 size={18} /></button>
+          </div>
         </div>
       )}
-      {status === 'ready' && done && (
+      {msg && (
+        <div aria-live="polite" data-testid="rb-msg" className={cn('pointer-events-none absolute inset-x-0 bottom-0 mx-auto mb-6 w-fit max-w-[min(560px,calc(100%-90px))] rounded-2xl px-5 py-3 text-center shadow-lg', msg.ok ? 'bg-[#2fbf71] text-white' : 'bg-white text-[#10204a]')}
+          style={{ marginBottom: 'max(24px, env(safe-area-inset-bottom))' }}>
+          <p className="text-[17px] font-black leading-snug">{msg.text}</p>
+          {msg.sub && t('', msg.sub) && <p className="text-[13px] opacity-75">{t('', msg.sub)}</p>}
+        </div>
+      )}
+      {status === 'between' && nextId && (
+        <div className="absolute inset-0 grid place-items-center bg-black/35 p-6" data-testid="rb-between">
+          <div className="w-[min(380px,92vw)] rounded-[26px] bg-white p-6 text-center text-[#10204a] shadow-2xl">
+            <p className="text-[15px] font-black uppercase tracking-wide opacity-60">{t(MAP_INFO[mapId].en, MAP_INFO[mapId].es)}</p>
+            <p className="mt-1 text-[24px] font-black">{t(`You found ${mapScore} of ${questions.length} on the first try!`, `¡Encontraste ${mapScore} de ${questions.length} al primer intento!`)}</p>
+            <p className="mt-3 text-[15px]">{t('Next place:', 'Siguiente lugar:')} <b>{MAP_INFO[nextId].emoji} {t(MAP_INFO[nextId].en, MAP_INFO[nextId].es)}</b></p>
+            <div className="mt-4 flex flex-col gap-2">
+              <button type="button" onClick={nextMap} data-testid="rb-next" className="h-12 rounded-2xl bg-[#ffd23f] font-black shadow-[0_4px_0_#c79a00]">{t('Next place', 'Siguiente lugar')}</button>
+              <button type="button" onClick={onExit} className="h-12 rounded-2xl bg-black/8 font-black">{t('Exit', 'Salir')}</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {status === 'done' && (
         <div className="absolute inset-0 grid place-items-center bg-black/40 p-6" data-testid="rb-done">
-          <div className="w-[min(360px,90vw)] rounded-[26px] bg-white p-6 text-center text-[#10204a] shadow-2xl">
-            <p className="text-[24px] font-black">{t(`You found ${score} of ${rounds.length}!`, `¡Encontraste ${score} de ${rounds.length}!`)}</p>
+          <div className="w-[min(380px,92vw)] rounded-[26px] bg-white p-6 text-center text-[#10204a] shadow-2xl">
+            <p className="text-[24px] font-black">{t(`You found ${score} of ${totalQ} on the first try!`, `¡Encontraste ${score} de ${totalQ} al primer intento!`)}</p>
+            <p className="mt-1 text-[14px] opacity-70">{t(`${order.current.length} places visited`, `${order.current.length} lugares recorridos`)}</p>
             <div className="mt-4 flex flex-col gap-2">
               <button type="button" onClick={again} className="h-12 rounded-2xl bg-[#ffd23f] font-black shadow-[0_4px_0_#c79a00]">{t('Play again', 'Jugar otra vez')}</button>
               <button type="button" onClick={onExit} className="h-12 rounded-2xl bg-black/8 font-black">{t('Back', 'Volver')}</button>
@@ -249,8 +347,20 @@ function Stage({ onExit }: { onExit: () => void }) {
         </div>
       )}
       {showStats && stats && (
-        <div className="pointer-events-none absolute bottom-2 left-2 rounded-lg bg-black/60 px-2 py-1 font-mono text-[11px]" data-testid="rb-stats">{stats}</div>
+        <div className="pointer-events-none absolute bottom-2 left-2 max-w-[70%] rounded-lg bg-black/60 px-2 py-1 font-mono text-[11px]" data-testid="rb-stats">{stats}</div>
       )}
     </GameStage>
   );
+}
+
+/** Azar reproducible (para que la misma partida dé las mismas preguntas en las pruebas). */
+function mulberry(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let x = a;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
 }

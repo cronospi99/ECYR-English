@@ -54,6 +54,8 @@ export class Character {
   private morphMeshes: { mesh: T.SkinnedMesh; idx: Partial<Record<'blink' | Expression, number>> }[] = [];
   private tint: { color: T.UniformNode<'color', T.Color>; amount: T.UniformNode<'float', number>; mats: T.Material[] } | null = null;
   private disposed = false;
+  private skip = 0;
+  private skipDt = 0;
 
   constructor(readonly template: CharacterTemplate, private opts: { lodDistance?: number; forceLod1?: boolean } = {}) {
     this.id = template.id;
@@ -82,7 +84,7 @@ export class Character {
   }
 
   /** Velocidad (m/s) a la que avanza el clip de caminar/correr con este personaje (para que no patinen los pies). */
-  speedOf(clip: 'walk' | 'run'): number {
+  speedOf(clip: string): number {
     return (this.template.meta.get(clip)?.speed ?? 1) * this.template.ratio;
   }
 
@@ -100,7 +102,7 @@ export class Character {
   }
 
   /** Reproduce un clip con fundido. Los de bucle quedan como estado base; los de una vez vuelven a la base al terminar. */
-  play(name: string, o: { fade?: number; once?: boolean; timeScale?: number; onEnd?: () => void } = {}) {
+  play(name: string, o: { fade?: number; once?: boolean; timeScale?: number; onEnd?: () => void; phase?: number } = {}) {
     const next = this.action(name);
     if (!next) return;
     const meta = this.template.meta.get(name);
@@ -113,6 +115,7 @@ export class Character {
     next.clampWhenFinished = once;
     next.setEffectiveTimeScale(o.timeScale ?? 1);
     next.setEffectiveWeight(1);
+    if (o.phase !== undefined) next.time = (o.phase % next.getClip().duration + next.getClip().duration) % next.getClip().duration;
     if (this.current && this.current !== next && fade > 0) {
       next.play();
       this.current.crossFadeTo(next, fade, false);
@@ -200,6 +203,13 @@ export class Character {
       if (this.lod === 0 && d > far + LOD_HYST) this.setLod(1);
       else if (this.lod === 1 && d < far - LOD_HYST) this.setLod(0);
     }
+    // lejos (LOD1) basta animar a medio ritmo: ahorra CPU con multitudes grandes
+    if (this.lod === 1 && !this.template.lite) {
+      this.skipDt += dt;
+      if ((this.skip = (this.skip + 1) % 2) !== 0) return true;
+      dt = this.skipDt;
+    }
+    this.skipDt = 0;
     this.mixer.update(dt);
     if (this.lod === 0 && this.morphMeshes.length) this.updateFace(dt);
     return true;

@@ -148,7 +148,7 @@ for (const c of chars) {
 
   // atlas
   const prims = mesh.listPrimitives();
-  const partOf = (p) => (p.getMaterial()?.getName() ?? '').replace(/^[a-z]\d+_/, '');
+  const partOf = (p) => (p.getMaterial()?.getName() ?? '').replace(/^[a-z]+\d+_(?:[A-Z]_)?/, '');
   const prefix = (prims[0].getMaterial()?.getName() ?? '').split('_')[0];
   const parts = prims.map(partOf);
   const atlas = await buildAtlas(join(dir, 'Textures'), prefix, parts);

@@ -343,6 +343,1900 @@
       "textureGpuBytes": 3495253,
       "liteTextureGpuBytes": 873813,
       "hipsY": 0.8952
+    },
+    "female-adult-03": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_03",
+      "file": "female-adult-03.glb",
+      "liteFile": "female-adult-03.lite.glb",
+      "trianglesRaw": 9208,
+      "lod0": {
+        "triangles": 7788,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2439,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 Spine1",
+        "Bip01 R Finger1",
+        "Bip01 R Finger2",
+        "Bip01 R Hand",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Clavicle",
+        "Bip01 L Hand",
+        "Bip01 L Finger1",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 Head",
+        "Bip01 Neck",
+        "Bip01 Spine",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 735100,
+      "liteBytes": 245804,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 142348,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 361879,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 72259,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "female-adult-05": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_05",
+      "file": "female-adult-05.glb",
+      "liteFile": "female-adult-05.lite.glb",
+      "trianglesRaw": 8288,
+      "lod0": {
+        "triangles": 7786,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2443,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Neck",
+        "Bip01 R Thigh",
+        "Bip01 R Hand",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 Head",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 689152,
+      "liteBytes": 236316,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 146739,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 317740,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 71255,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "female-adult-08": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_08",
+      "file": "female-adult-08.glb",
+      "liteFile": "female-adult-08.lite.glb",
+      "trianglesRaw": 8276,
+      "lod0": {
+        "triangles": 7782,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2435,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Pelvis",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Foot",
+        "Bip01 L Calf",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 Head",
+        "Bip01 Neck"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 742168,
+      "liteBytes": 237280,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 137286,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 380741,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 75165,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "female-adult-11": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_11",
+      "file": "female-adult-11.glb",
+      "liteFile": "female-adult-11.lite.glb",
+      "trianglesRaw": 8896,
+      "lod0": {
+        "triangles": 7776,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2436,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Calf",
+        "Bip01 R Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 R Finger0",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 725420,
+      "liteBytes": 241164,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 134872,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 353996,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 80977,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "female-adult-14": {
+      "label": "Woman",
+      "role": "adult",
+      "gender": "f",
+      "source": "Adults/Female_Adult_14",
+      "file": "female-adult-14.glb",
+      "liteFile": "female-adult-14.lite.glb",
+      "trianglesRaw": 8724,
+      "lod0": {
+        "triangles": 7784,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2438,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 R Calf",
+        "Bip01 L Calf",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Foot",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 744544,
+      "liteBytes": 242136,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 141354,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 383186,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 71070,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "male-adult-03": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_03",
+      "file": "male-adult-03.glb",
+      "liteFile": "male-adult-03.lite.glb",
+      "trianglesRaw": 7200,
+      "lod0": {
+        "triangles": 7200,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2431,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 R Thigh",
+        "Bip01 R UpperArm",
+        "Bip01 R Clavicle",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Thigh",
+        "Bip01 L UpperArm",
+        "Bip01 L Clavicle",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 R Finger1",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger1",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 650632,
+      "liteBytes": 218612,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 136461,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 323463,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 62287,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "male-adult-06": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_06",
+      "file": "male-adult-06.glb",
+      "liteFile": "male-adult-06.lite.glb",
+      "trianglesRaw": 7456,
+      "lod0": {
+        "triangles": 7456,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2436,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 Spine",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 R Forearm",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 Neck",
+        "Bip01 Head"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 673168,
+      "liteBytes": 226284,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 142291,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 330404,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 63462,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "male-adult-09": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_09",
+      "file": "male-adult-09.glb",
+      "liteFile": "male-adult-09.lite.glb",
+      "trianglesRaw": 7428,
+      "lod0": {
+        "triangles": 7428,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2433,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 R Foot",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 Spine",
+        "Bip01 L Thigh",
+        "Bip01 L Foot",
+        "Bip01 L Calf",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Neck",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 R Forearm",
+        "Bip01 Head",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 679904,
+      "liteBytes": 233328,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 138038,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 335451,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 76334,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "male-adult-12": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_12",
+      "file": "male-adult-12.glb",
+      "liteFile": "male-adult-12.lite.glb",
+      "trianglesRaw": 6722,
+      "lod0": {
+        "triangles": 6722,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2423,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 R Foot",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 L Thigh",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 643484,
+      "liteBytes": 215176,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 111099,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 344092,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 70490,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "male-adult-15": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_15",
+      "file": "male-adult-15.glb",
+      "liteFile": "male-adult-15.lite.glb",
+      "trianglesRaw": 7292,
+      "lod0": {
+        "triangles": 7292,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2424,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Hand",
+        "Bip01 R Forearm",
+        "Bip01 R Finger0",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Hand",
+        "Bip01 L Forearm",
+        "Bip01 L Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 615004,
+      "liteBytes": 207304,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 105363,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 316519,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 66181,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "male-adult-18": {
+      "label": "Man",
+      "role": "adult",
+      "gender": "m",
+      "source": "Adults/Male_Adult_18",
+      "file": "male-adult-18.glb",
+      "liteFile": "male-adult-18.lite.glb",
+      "trianglesRaw": 6434,
+      "lod0": {
+        "triangles": 6434,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2424,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Head",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 L Clavicle",
+        "Bip01 Pelvis",
+        "Bip01 L UpperArm",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 R Clavicle",
+        "Bip01 Neck",
+        "Bip01 R UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 R Finger0",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 555520,
+      "liteBytes": 190996,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 85435,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 289024,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 62902,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "female-child-01": {
+      "label": "Girl",
+      "role": "child",
+      "gender": "f",
+      "source": "Children/Female_Child_01",
+      "file": "female-child-01.glb",
+      "liteFile": "female-child-01.lite.glb",
+      "trianglesRaw": 7102,
+      "lod0": {
+        "triangles": 7102,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2425,
+        "drawCalls": 1
+      },
+      "joints": 33,
+      "jointNames": [
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 634856,
+      "liteBytes": 211048,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 107632,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 349447,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 58890,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.7573
+    },
+    "male-child-01": {
+      "label": "Boy",
+      "role": "child",
+      "gender": "m",
+      "source": "Children/Male_Child_01",
+      "file": "male-child-01.glb",
+      "liteFile": "male-child-01.lite.glb",
+      "trianglesRaw": 6660,
+      "lod0": {
+        "triangles": 6660,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2425,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 Spine",
+        "Bip01 L Clavicle",
+        "Bip01 Neck",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 R Foot",
+        "Bip01 R Calf",
+        "Bip01 L Foot",
+        "Bip01 L Calf",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 R Finger0",
+        "Bip01 Head",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 603628,
+      "liteBytes": 202300,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 103394,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 330397,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 55134,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.7072
+    },
+    "chef-female-01": {
+      "label": "Chef",
+      "role": "chef",
+      "gender": "f",
+      "source": "Professions/Chef_Female_01",
+      "file": "chef-female-01.glb",
+      "liteFile": "chef-female-01.lite.glb",
+      "trianglesRaw": 7460,
+      "lod0": {
+        "triangles": 7460,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2424,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 L Calf",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Clavicle",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 R Foot",
+        "Bip01 L UpperArm",
+        "Bip01 L Foot",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 641040,
+      "liteBytes": 213956,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 99805,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 357242,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 49765,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "construction-male-01": {
+      "label": "Construction worker",
+      "role": "construction",
+      "gender": "m",
+      "source": "Professions/Construction_Male_01",
+      "file": "construction-male-01.glb",
+      "liteFile": "construction-male-01.lite.glb",
+      "trianglesRaw": 10260,
+      "lod0": {
+        "triangles": 7762,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2428,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 Spine",
+        "Bip01 R UpperArm",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 Spine1",
+        "Bip01 Neck",
+        "Bip01 R Forearm",
+        "Bip01 Head",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 R Foot",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 L Thigh",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 1047932,
+      "liteBytes": 331780,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 187261,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 591284,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 108425,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "fire-male-01": {
+      "label": "Firefighter",
+      "role": "firefighter",
+      "gender": "m",
+      "source": "Professions/Fire_Male_01",
+      "file": "fire-male-01.glb",
+      "liteFile": "fire-male-01.lite.glb",
+      "trianglesRaw": 8551,
+      "lod0": {
+        "triangles": 7759,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2425,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 Pelvis",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 R Finger1",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Finger1",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 R Calf",
+        "Bip01 L Calf",
+        "Bip01 R Foot",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 Neck",
+        "Bip01 Head"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 771240,
+      "liteBytes": 259980,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 125867,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 429321,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 68272,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "gardener-male-01": {
+      "label": "Gardener",
+      "role": "gardener",
+      "gender": "m",
+      "source": "Professions/Gardener_Male_01",
+      "file": "gardener-male-01.glb",
+      "liteFile": "gardener-male-01.lite.glb",
+      "trianglesRaw": 7470,
+      "lod0": {
+        "triangles": 7470,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2435,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 L Thigh",
+        "Bip01 Spine",
+        "Bip01 Spine2",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Calf",
+        "Bip01 Spine1",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 L Foot",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 645940,
+      "liteBytes": 230240,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 135640,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 307754,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 70370,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "business-female-01": {
+      "label": "Businesswoman",
+      "role": "business",
+      "gender": "f",
+      "source": "Professions/Business_Female_01",
+      "file": "business-female-01.glb",
+      "liteFile": "business-female-01.lite.glb",
+      "trianglesRaw": 8966,
+      "lod0": {
+        "triangles": 7778,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2437,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0",
+        "Bip01 R Finger2",
+        "Bip01 R Finger1",
+        "Bip01 R Finger4",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger1",
+        "Bip01 L Finger4",
+        "Bip01 L Finger3"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 717140,
+      "liteBytes": 239888,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 132251,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 349986,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 77766,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "business-male-02": {
+      "label": "Businessman",
+      "role": "business",
+      "gender": "m",
+      "source": "Professions/Business_Male_02",
+      "file": "business-male-02.glb",
+      "liteFile": "business-male-02.lite.glb",
+      "trianglesRaw": 7448,
+      "lod0": {
+        "triangles": 7448,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2430,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 L Thigh",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 R Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 623044,
+      "liteBytes": 217820,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 118709,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 311884,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 57934,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "sports-female-01": {
+      "label": "Runner",
+      "role": "athlete",
+      "gender": "f",
+      "source": "Professions/Sports_Female_01",
+      "file": "sports-female-01.glb",
+      "liteFile": "sports-female-01.lite.glb",
+      "trianglesRaw": 8480,
+      "lod0": {
+        "triangles": 7760,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2424,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine2",
+        "Bip01 Neck",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 R UpperArm",
+        "Bip01 R Forearm",
+        "Bip01 R Clavicle",
+        "Bip01 Head",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 Pelvis",
+        "Bip01 L Thigh",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Clavicle",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 645724,
+      "liteBytes": 214600,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 108515,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 327268,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 79940,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.9233
+    },
+    "pilot-male-01": {
+      "label": "Pilot",
+      "role": "pilot",
+      "gender": "m",
+      "source": "Professions/Pilot_Male_01",
+      "file": "pilot-male-01.glb",
+      "liteFile": "pilot-male-01.lite.glb",
+      "trianglesRaw": 7664,
+      "lod0": {
+        "triangles": 7664,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2423,
+        "drawCalls": 1
+      },
+      "joints": 33,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Foot",
+        "Bip01 R Calf",
+        "Bip01 L Calf",
+        "Bip01 L Thigh",
+        "Bip01 R Toe0",
+        "Bip01 Spine",
+        "Bip01 L Foot",
+        "Bip01",
+        "Bip01 L Toe0",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 Neck",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 Head",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 558792,
+      "liteBytes": 185884,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 83321,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 284807,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 54942,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
+    },
+    "medical-male-01": {
+      "label": "Nurse",
+      "role": "nurse",
+      "gender": "m",
+      "source": "Professions/Medical_Male_01",
+      "file": "medical-male-01.glb",
+      "liteFile": "medical-male-01.lite.glb",
+      "trianglesRaw": 7581,
+      "lod0": {
+        "triangles": 7581,
+        "drawCalls": 2
+      },
+      "lod1": {
+        "triangles": 2436,
+        "drawCalls": 2
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 L Thigh",
+        "Bip01 Spine2",
+        "Bip01 Spine",
+        "Bip01 Spine1",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 R Clavicle",
+        "Bip01 R Hand",
+        "Bip01 R Finger0",
+        "Bip01 R Forearm",
+        "Bip01 R UpperArm",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 L Clavicle",
+        "Bip01 L Hand",
+        "Bip01 L Finger0",
+        "Bip01 L Forearm",
+        "Bip01 L UpperArm",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 R Toe0",
+        "Bip01 L Toe0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 689108,
+      "liteBytes": 231236,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 143428,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 340107,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 64396,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
     }
   },
   "source": {
@@ -351,10 +2245,10 @@
     "license": "MIT",
     "generatedBy": "scripts/rocketbox/convert.mjs"
   },
-  "generatedAt": "2026-12-16T18:23:15.953Z",
+  "generatedAt": "2026-12-16T19:32:40.108Z",
   "animations": {
     "file": "animations.glb",
-    "bytes": 636980,
+    "bytes": 1485204,
     "clips": {
       "f_idle": {
         "duration": 8,
@@ -426,6 +2320,83 @@
         "root": "static",
         "rootY": 0.9194
       },
+      "f_stroll": {
+        "duration": 1.4,
+        "speed": 0.9262,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.9208
+      },
+      "f_idle2": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_wait": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_phone": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_photo": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_clap": {
+        "duration": 6,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_dance": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_stretch": {
+        "duration": 7.3,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_laugh": {
+        "duration": 6,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_listen": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.9194
+      },
+      "f_sitLook": {
+        "duration": 7.167,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.6112
+      },
       "m_idle": {
         "duration": 8,
         "speed": 0,
@@ -495,6 +2466,83 @@
         "loop": false,
         "root": "static",
         "rootY": 0.8952
+      },
+      "m_stroll": {
+        "duration": 1.567,
+        "speed": 0.6932,
+        "loop": true,
+        "root": "xy",
+        "rootY": 0.8931
+      },
+      "m_idle2": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_wait": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_phone": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_photo": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_clap": {
+        "duration": 6,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_dance": {
+        "duration": 10,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_stretch": {
+        "duration": 6.633,
+        "speed": 0,
+        "loop": false,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_laugh": {
+        "duration": 6,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_listen": {
+        "duration": 8,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.8952
+      },
+      "m_sitLook": {
+        "duration": 8.667,
+        "speed": 0,
+        "loop": true,
+        "root": "static",
+        "rootY": 0.5911
       }
     },
     "refHips": {

@@ -2,5 +2,7 @@
 export { CharacterLibrary, ROCKETBOX_BASE, ROCKETBOX_VERSION, type LibraryOptions } from './library';
 export { Character, type Expression, type ClipMeta } from './character';
 export { loadGLTF, releaseGLTF, disposeObject, cacheStats, BASIS_PATH } from './loader';
-export const ROCKETBOX_CHARACTERS = ['female-adult-01', 'male-adult-01', 'medical-female-01', 'police-male-01'] as const;
-export type RocketboxId = (typeof ROCKETBOX_CHARACTERS)[number];
+export { ROCKETBOX_CATALOG, ROCKETBOX_INFO, type CharacterInfo, type CharacterRole } from './catalog';
+import { ROCKETBOX_CATALOG } from './catalog';
+export const ROCKETBOX_CHARACTERS = ROCKETBOX_CATALOG.map((c) => c.id);
+export type RocketboxId = (typeof ROCKETBOX_CATALOG)[number]['id'];
