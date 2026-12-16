@@ -170,11 +170,12 @@ function Runner({ module, plan, bank, color, title, onRestart }: { module: 'read
             <BlockList blocks={current.blocks.map((b) => ({ ...b, level: undefined }))} answers={answers} setAnswer={(b, i, a) => setAnswers((p) => p.map((row, k) => (k === b ? Object.assign([...row], { [i]: a }) : row)))} checked={false} color={color} plays={2} />
           </motion.div>
         )}
-        <div className="material sticky bottom-3 z-20 mt-5 flex items-center gap-3 rounded-[18px] px-4 py-3 shadow-card">
-          <span className="text-label-2 text-[14px] tabular-nums">
-            {answered} de {total} respondidas
+        <div className="material sticky bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-20 mt-5 flex min-w-0 items-center gap-2.5 rounded-[18px] py-2.5 pr-2.5 pl-3.5 shadow-card sm:gap-3 sm:px-4 sm:py-3 lg:bottom-4">
+          <span className="text-label-2 min-w-0 text-[14px] tabular-nums">
+            {answered}/{total}
+            <span className="hidden sm:inline"> respondidas</span>
           </span>
-          <Button className="ml-auto text-white" style={{ background: deep(color, 70) }} onClick={() => advance()}>
+          <Button className="ml-auto shrink-0 text-white" style={{ background: deep(color, 70) }} onClick={() => advance()}>
             {done.length + 1 >= plan.length ? 'Terminar' : 'Siguiente bloque'} <ArrowRight size={16} />
           </Button>
         </div>

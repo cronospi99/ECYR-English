@@ -56,10 +56,10 @@ function EmailCard({ input, color }: { input: NonNullable<LsWriting['input']>; c
       <div className="flex items-center gap-2.5 px-4 py-2.5" style={{ background: tint(color, 10) }}>
         <Mail size={16} style={{ color: ink(color) }} />
         <div className="min-w-0 text-[13.5px]">
-          <p className="truncate">
+          <p className="break-words">
             <span className="text-label-2">From:</span> <b>{input.from}</b>
           </p>
-          <p className="truncate">
+          <p className="break-words">
             <span className="text-label-2">Subject:</span> {input.subject}
           </p>
         </div>
@@ -215,9 +215,9 @@ function WritingTestRun({ email, essay, color }: { email: LsWriting; essay: LsWr
         <div hidden={tab !== '2'}>
           <WritingTask spec={s2} color={color} test value={t2} onChange={setT2} headline={headline} />
         </div>
-        <div className="material sticky bottom-3 z-20 mt-5 flex items-center gap-3 rounded-[18px] px-4 py-3 shadow-card">
-          <span className="text-label-2 text-[14px]">Revisa ambas partes antes de entregar.</span>
-          <Button className="ml-auto text-white" disabled={phase === 'marking' || (!t1.trim() && !t2.trim())} style={{ background: deep(color, 70) }} onClick={() => void submit()}>
+        <div className="material sticky bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-20 mt-5 flex min-w-0 items-center gap-2.5 rounded-[18px] py-2.5 pr-2.5 pl-3.5 shadow-card sm:gap-3 sm:px-4 sm:py-3 lg:bottom-4">
+          <span className="text-label-2 hidden min-w-0 text-[14px] sm:inline">Revisa ambas partes antes de entregar.</span>
+          <Button className="ml-auto shrink-0 text-white" disabled={phase === 'marking' || (!t1.trim() && !t2.trim())} style={{ background: deep(color, 70) }} onClick={() => void submit()}>
             {phase === 'marking' ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />} {phase === 'marking' ? 'El examinador está leyendo…' : 'Entregar el test'}
           </Button>
         </div>

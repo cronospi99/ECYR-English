@@ -211,9 +211,9 @@ function WritingStage({ test, texts, setTexts, steps, onDone, back }: { test: Ge
           <WritingTask spec={gepWritingSpec(test, w, true)} color={color} test value={texts[i]} onChange={(t) => setTexts(i === 0 ? [t, texts[1]] : [texts[0], t])} headline={gepHeadline} />
         </div>
       ))}
-      <div className="material sticky bottom-3 z-20 mt-5 flex items-center gap-3 rounded-[18px] px-4 py-3 shadow-card">
-        <span className="text-label-2 text-[14px]">Revisa las dos tareas antes de seguir.</span>
-        <Button className="ml-auto text-white" style={{ background: deep(color, 70) }} onClick={onDone}>
+      <div className="material sticky bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-20 mt-5 flex min-w-0 items-center gap-2.5 rounded-[18px] py-2.5 pr-2.5 pl-3.5 shadow-card sm:gap-3 sm:px-4 sm:py-3 lg:bottom-4">
+        <span className="text-label-2 hidden min-w-0 text-[14px] sm:inline">Revisa las dos tareas antes de seguir.</span>
+        <Button className="ml-auto shrink-0 text-white" style={{ background: deep(color, 70) }} onClick={onDone}>
           Entregar y seguir <ArrowRight size={16} />
         </Button>
       </div>

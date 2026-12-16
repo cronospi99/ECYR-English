@@ -81,7 +81,7 @@ function Hub() {
 
       <section className="mb-8">
         <SectionHead icon="🏁" title="Tests completos" sub="Como el día del examen, con reloj y resultado en la escala Cambridge" />
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
           {[
             { to: '/linguaskill/reading-test', m: LS_MODULES[0]!, text: 'Adaptativo · 10 bloques · 50 min', icon: <TrendingUp size={24} /> },
             { to: '/linguaskill/listening-test', m: LS_MODULES[1]!, text: 'Adaptativo · 8 bloques · 45 min', icon: <TrendingUp size={24} /> },

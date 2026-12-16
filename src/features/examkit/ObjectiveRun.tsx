@@ -81,12 +81,13 @@ export function ObjectiveRun({
       )}
       <BlockList blocks={blocks} answers={answers} setAnswer={setAnswer} checked={checked} color={color} plays={plays} />
       {!checked && (
-        <div className="material sticky bottom-3 z-20 mt-5 flex items-center gap-3 rounded-[18px] px-4 py-3 shadow-card">
+        <div className="material sticky bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-20 mt-5 flex min-w-0 items-center gap-2.5 rounded-[18px] py-2.5 pr-2.5 pl-3.5 shadow-card sm:gap-3 sm:px-4 sm:py-3 lg:bottom-4">
           {seconds ? <TimerPill left={left} total={seconds} color={color} /> : null}
-          <span className="text-label-2 text-[14px] tabular-nums">
-            {answered} de {total} respondidas
+          <span className="text-label-2 min-w-0 text-[14px] tabular-nums">
+            {answered}/{total}
+            <span className="hidden sm:inline"> respondidas</span>
           </span>
-          <Button className="ml-auto" variant="filled" onClick={submit} style={{ background: color }}>
+          <Button className="ml-auto shrink-0" variant="filled" onClick={submit} style={{ background: color }}>
             {submitLabel}
           </Button>
         </div>
