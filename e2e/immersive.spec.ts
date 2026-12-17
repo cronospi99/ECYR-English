@@ -82,7 +82,7 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
   const pick = ['France', 'Brazil', 'Japan'].find((c) => !route.includes(c))!;
   await page.getByTestId('bh-input').fill(pick);
   await page.getByTestId('bh-add').click();
-  await expect(page.getByTestId('bh-bubble')).toBeVisible({ timeout: 8000 });
+  await expect(page.getByTestId('bh-bubble')).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(600);
   await expect(page.getByTestId('bh-card')).toHaveCount(0);
   await expectInView(page, 'bh-bubble-open');

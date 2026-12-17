@@ -700,7 +700,27 @@ interface Pin { code: string; node: ReactNode }
 function GlobeView({ world, marks, newest, links, focus, pin }: { world: World; marks: ReadonlyMap<string, Mark>; newest: string | null; links: readonly GlobeLink[]; focus: string[]; pin: Pin | null }) {
   const host = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const pinEl = useRef<HTMLDivElement>(null);
+  const pinEl = useRef<HTMLDivElement | null>(null);
+  // last place seen for the current country, so the bubble can be placed again whenever it mounts or changes size
+  // (the planet only reports positions while it moves, and a still planet must not leave the bubble hidden)
+  const pinLast = useRef<{ code: string; p: PinPos | null } | null>(null);
+  const pinNow = useRef<string | null>(null);
+  pinNow.current = pin?.code ?? null;
+  const pinRO = useRef<ResizeObserver | null>(null);
+  const pinRef = useCallback((el: HTMLDivElement | null) => {
+    pinEl.current = el;
+    pinRO.current?.disconnect();
+    pinRO.current = null;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const again = () => {
+      const last = pinLast.current;
+      if (last && last.code === pinNow.current && box.current && pinEl.current) placePin(box.current, pinEl.current, last.p);
+    };
+    pinRO.current = new ResizeObserver(again);
+    pinRO.current.observe(el);
+    if (box.current) pinRO.current.observe(box.current);
+  }, []);
+  useEffect(() => () => pinRO.current?.disconnect(), []);
   const globe = useRef<Globe | null>(null);
   const flat = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReduced();
@@ -744,7 +764,10 @@ function GlobeView({ world, marks, newest, links, focus, pin }: { world: World; 
   const pinCode = pin?.code ?? null;
   useEffect(() => {
     if (!pinCode) return;
-    const place = (p: PinPos | null) => { if (box.current && pinEl.current) placePin(box.current, pinEl.current, p); };
+    const place = (p: PinPos | null) => {
+      pinLast.current = { code: pinCode, p };
+      if (box.current && pinEl.current) placePin(box.current, pinEl.current, p);
+    };
     if (mode === '3d' && globe.current) {
       const g = globe.current;
       g.track(pinCode, place);
@@ -801,7 +824,7 @@ function GlobeView({ world, marks, newest, links, focus, pin }: { world: World; 
           <span className="n" aria-hidden>N</span>
         </button>
       )}
-      {pin && <div ref={pinEl} className="bx-pin" data-at="dock">{pin.node}</div>}
+      {pin && <div ref={pinRef} className="bx-pin" data-at="dock">{pin.node}</div>}
     </div>
   );
 }
@@ -825,7 +848,14 @@ function safeBand(host: HTMLElement) {
 function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
   const w = host.clientWidth, h = host.clientHeight;
   const bw = el.offsetWidth, bh = el.offsetHeight;
-  if (!w || !h || !bw) return;
+  if (!w || !h || !bw) {
+    // not laid out yet: try again on the next frame instead of leaving the bubble hidden
+    if (el.isConnected && !el.dataset.retry) {
+      el.dataset.retry = '1';
+      requestAnimationFrame(() => { delete el.dataset.retry; if (el.isConnected && host.isConnected && el.offsetWidth) placePin(host, el, p); });
+    }
+    return;
+  }
   let { top0, bottom0 } = safeBand(host);
   if (bottom0 - top0 < bh) { top0 = 10; bottom0 = h - 10; }
   const gap = 16;
