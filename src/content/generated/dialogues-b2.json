@@ -4993,5 +4993,105 @@
     }
    ]
   }
+ ],
+ "B2-3-3": [
+  {
+   "title": "Booking a room in Salento",
+   "titleEs": "Reservando en Salento",
+   "scene": "🏡 Por teléfono: Laura reserva un hostal en Salento para un fin de semana.",
+   "cast": [
+    {
+     "name": "Laura",
+     "voice": "female",
+     "accent": "us"
+    },
+    {
+     "name": "Tom",
+     "voice": "male",
+     "accent": "uk"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Laura",
+     "line": "Hi, I saw your ad for a family-run hostel near the main square.",
+     "es": "Hola, vi su anuncio de un hostal familiar cerca de la plaza principal."
+    },
+    {
+     "sp": "Tom",
+     "line": "That’s us. We’re a two-minute walk from the square, on a quiet tree-lined street.",
+     "es": "Somos nosotros. Estamos a dos minutos a pie de la plaza, en una calle tranquila con árboles."
+    },
+    {
+     "sp": "Laura",
+     "line": "Great. Do you have a double room for a three-night stay?",
+     "es": "Genial. ¿Tienen una habitación doble para tres noches?"
+    },
+    {
+     "sp": "Tom",
+     "line": "Yes, a bright second-floor room with a hand-painted balcony.",
+     "es": "Sí, una habitación luminosa en el segundo piso, con un balcón pintado a mano."
+    },
+    {
+     "sp": "Laura",
+     "line": "Perfect. Is there a jeep to the valley? I’d love a full-day hike.",
+     "es": "Perfecto. ¿Hay un jeep al valle? Me encantaría una caminata de un día entero."
+    },
+    {
+     "sp": "Tom",
+     "line": "Sure. Jeeps leave every hour from the square, and it’s a twenty-minute ride.",
+     "es": "Claro. Los jeeps salen cada hora desde la plaza y el viaje dura veinte minutos."
+    }
+   ]
+  },
+  {
+   "title": "Two towns, one long weekend",
+   "titleEs": "Dos destinos, un puente festivo",
+   "scene": "🗺️ En una cafetería de Bogotá: Valentina y Owen eligen a dónde ir el puente festivo.",
+   "cast": [
+    {
+     "name": "Valentina",
+     "voice": "female",
+     "accent": "au"
+    },
+    {
+     "name": "Owen",
+     "voice": "male",
+     "accent": "us"
+    }
+   ],
+   "lines": [
+    {
+     "sp": "Valentina",
+     "line": "Cartagena has a world-famous walled city, and it’s only a ninety-minute flight.",
+     "es": "Cartagena tiene una ciudad amurallada famosa en todo el mundo, y es un vuelo de solo noventa minutos."
+    },
+    {
+     "sp": "Owen",
+     "line": "Flights are expensive, though. Villa de Leyva is about a four-hour bus ride.",
+     "es": "Pero los vuelos son caros. Villa de Leyva queda a unas cuatro horas en bus."
+    },
+    {
+     "sp": "Valentina",
+     "line": "True, and I love its huge stone-paved square and red-roofed houses.",
+     "es": "Es cierto, y me encantan su plaza enorme empedrada y sus casas de techo rojo."
+    },
+    {
+     "sp": "Owen",
+     "line": "Me too. Is the hotel you found well known?",
+     "es": "A mí también. ¿El hotel que encontraste es conocido?"
+    },
+    {
+     "sp": "Valentina",
+     "line": "Not really, but it’s a beautifully restored colonial house with five-star reviews.",
+     "es": "No mucho, pero es una casona colonial bellamente restaurada con reseñas de cinco estrellas."
+    },
+    {
+     "sp": "Owen",
+     "line": "Then let’s book it. A three-day trip there sounds perfect.",
+     "es": "Entonces reservémoslo. Un viaje de tres días allá suena perfecto."
+    }
+   ]
+  }
  ]
 }

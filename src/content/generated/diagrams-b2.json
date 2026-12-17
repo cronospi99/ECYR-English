@@ -637,5 +637,98 @@
       ]
     },
     "note_es": "If so reemplaza toda la condición afirmativa que ya dijiste en la pregunta anterior."
-  }
+  },
+  "B2-3-3": [
+    {
+      "kind": "transform",
+      "point": "Compound adjectives with hyphens",
+      "tone": "orange",
+      "title": "From a long phrase to one adjective",
+      "from": {
+        "label_es": "Frase larga",
+        "tokens": [
+          {
+            "t": "a walk",
+            "role": "subject",
+            "id": "n"
+          },
+          {
+            "t": "that takes",
+            "role": "extra",
+            "drop": true
+          },
+          {
+            "t": "ten minutes",
+            "role": "complement",
+            "id": "c"
+          }
+        ]
+      },
+      "to": {
+        "label_es": "Adjetivo compuesto",
+        "tokens": [
+          {
+            "t": "a ten-minute",
+            "role": "complement",
+            "id": "c"
+          },
+          {
+            "t": "walk",
+            "role": "subject",
+            "id": "n"
+          }
+        ]
+      },
+      "note_es": "La descripción pasa antes del sustantivo, se une con guion y minutes pierde la -s: a ten-minute walk."
+    },
+    {
+      "kind": "compare",
+      "point": "Compound adjectives with hyphens",
+      "tone": "blue",
+      "title": "Before the noun or after the verb",
+      "columns": [
+        {
+          "head": "before a noun",
+          "head_es": "antes del sustantivo",
+          "use_es": "Con guion; el sustantivo del compuesto va en singular.",
+          "tone": "blue",
+          "items": [
+            {
+              "t": "a ten-minute walk",
+              "ok": true
+            },
+            {
+              "t": "a well-known café",
+              "ok": true
+            },
+            {
+              "t": "a ten-minutes walk",
+              "ok": false
+            }
+          ]
+        },
+        {
+          "head": "after a verb",
+          "head_es": "después del verbo",
+          "use_es": "Casi siempre sin guion; los números vuelven al plural.",
+          "tone": "orange",
+          "items": [
+            {
+              "t": "The walk takes ten minutes.",
+              "ok": true
+            },
+            {
+              "t": "The café is well known.",
+              "ok": true
+            },
+            {
+              "t": "The walk is ten-minute.",
+              "ok": false
+            }
+          ]
+        }
+      ],
+      "note_es": "El guion es para cuando la descripción va antes del sustantivo. Después de be o take, separa las palabras."
+    }
+  ]
 }

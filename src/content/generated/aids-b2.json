@@ -2650,5 +2650,80 @@
     }
    ]
   }
+ ],
+ "B2-3-3": [
+  {
+   "kind": "pairs",
+   "title": "Un guion cambia el sentido",
+   "items": [
+    {
+     "a": "an **old-book** shop",
+     "b": "an **old** book shop",
+     "note": "A: una tienda de libros viejos. B: una librería que es vieja."
+    },
+    {
+     "a": "a **small-business** owner",
+     "b": "a **small** business owner",
+     "note": "A: el dueño de un negocio pequeño. B: se puede entender como un dueño de negocio bajito."
+    },
+    {
+     "a": "**twenty-odd** guests",
+     "b": "twenty **odd** guests",
+     "note": "A: unos veinte invitados, más o menos. B: veinte invitados raros."
+    }
+   ]
+  },
+  {
+   "kind": "transform",
+   "title": "De frase larga a un solo adjetivo",
+   "steps": [
+    {
+     "label": "Idea larga",
+     "sentence": "a walk that takes **ten minutes**"
+    },
+    {
+     "label": "Adjetivo compuesto",
+     "sentence": "a **ten-minute** walk",
+     "change": "La idea pasa antes del sustantivo, se une con guion y minute pierde la -s."
+    },
+    {
+     "label": "En plural",
+     "sentence": "two **ten-minute** walks",
+     "change": "El plural va en walks; minute sigue en singular."
+    },
+    {
+     "label": "Después del verbo",
+     "sentence": "The walk **takes ten minutes**.",
+     "change": "Sin sustantivo después, la idea vuelve a separarse y minutes recupera la -s."
+    }
+   ]
+  },
+  {
+   "kind": "choose",
+   "title": "¿Guion o no?",
+   "question": "¿Dónde está la descripción?",
+   "branches": [
+    {
+     "if": "Antes del sustantivo",
+     "use": "con guion",
+     "example": "a **well-known** square"
+    },
+    {
+     "if": "Después de be, take, last…",
+     "use": "normalmente sin guion",
+     "example": "The square is **well known**."
+    },
+    {
+     "if": "La primera palabra termina en -ly",
+     "use": "nunca lleva guion",
+     "example": "a **beautifully restored** church"
+    },
+    {
+     "if": "Una edad sin sustantivo después",
+     "use": "years old, sin guiones",
+     "example": "She is **six years old**."
+    }
+   ]
+  }
  ]
 }

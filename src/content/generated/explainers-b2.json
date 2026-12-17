@@ -3247,5 +3247,70 @@
       "why_es": "La forma correcta para la respuesta afirmativa es “if so”."
     },
     "tip_es": "Pon una coma después de If so / If not cuando abren la oración."
-  }
+  },
+ "B2-3-3": {
+  "icon": "🔗",
+  "purpose_es": "Para describir lugares y cosas con precisión, juntando varias palabras en un solo adjetivo antes del sustantivo.",
+  "idea_es": "Dos o más palabras unidas con guion funcionan como un solo adjetivo y van antes del sustantivo. Si una de ellas es un número, el sustantivo del compuesto va en singular.",
+  "formula": [
+   {
+    "role": "adjective",
+    "label_es": "número",
+    "en": "a ten"
+   },
+   {
+    "role": "adjective",
+    "label_es": "sustantivo sin -s",
+    "en": "-minute"
+   },
+   {
+    "role": "noun",
+    "label_es": "sustantivo",
+    "en": "walk"
+   }
+  ],
+  "example": {
+   "en": "The station is a ten-minute walk from here.",
+   "es": "La estación queda a diez minutos a pie de aquí."
+  },
+  "formula2": {
+   "title_es": "Otro patrón: sustantivo + participio",
+   "parts": [
+    {
+     "role": "adjective",
+     "label_es": "sustantivo",
+     "en": "a tree"
+    },
+    {
+     "role": "adjective",
+     "label_es": "participio",
+     "en": "-lined"
+    },
+    {
+     "role": "noun",
+     "label_es": "sustantivo",
+     "en": "avenue"
+    }
+   ],
+   "example": {
+    "en": "We walked down a tree-lined avenue.",
+    "es": "Caminamos por una avenida bordeada de árboles."
+   }
+  },
+  "timeline": {
+   "type": "none",
+   "label_es": ""
+  },
+  "compare": {
+   "es": "un hotel de cinco estrellas",
+   "en": "a five-star hotel",
+   "note_es": "En español la descripción va después, con “de”; en inglés va antes, con guion y con el sustantivo en singular."
+  },
+  "mistake": {
+   "wrong": "a five-stars hotel",
+   "right": "a five-star hotel",
+   "why_es": "Dentro del adjetivo compuesto el sustantivo no lleva plural."
+  },
+  "tip_es": "Antes del sustantivo, guion; después del verbo, casi siempre sin guion: a well-known café / the café is well known."
+ }
 }

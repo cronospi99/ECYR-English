@@ -8,6 +8,30 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — B2 UNIDAD 3: ADJETIVOS COMPUESTOS CON GUION
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio: todo lo nuevo va después de lo que ya había. El tema se tomó de una
+infografía que mandó Esteban, solo como referencia del tema; explicación,
+ejemplos, diálogos y ejercicios son originales.
+
+- Unidad 3 de B2 ("Exploring new cities") gana un punto de gramática nuevo,
+  "Compound adjectives with hyphens", después de "Order of modifiers"
+  (grammar-plus-b2.js): cómo el guion cambia el sentido (an old-book shop /
+  an old book shop), seis patrones para describir lugares (a ten-minute
+  walk, tree-lined, family-run, award-winning, world-famous, red-roofed),
+  sustantivo en singular (a five-year-old girl), sin guion después del
+  verbo (the square is well known) y nunca con adverbios en -ly.
+- Trae explicación, tabla, errores típicos, ejercicio guiado con
+  respuestas, 2 diálogos con voz, 2 diagramas y 3 apoyos visuales
+  (aids/drills/explainers/diagrams/dialogues-b2.json, clave B2-3-3).
+- Test de la unidad: 5 preguntas nuevas. Dinámicas: 1 nueva. Speaking: 1
+  tema nuevo. Class Wars: 6 preguntas nuevas de la unidad 3 (373 en total).
+- Solo se regeneró la unidad 3 en level-b2.json, para no perder los ajustes
+  a mano de la unidad 7.
+
+======================================================================
 DICIEMBRE 2026 — CLASS SCREEN: TEMPORIZADORES CON HISTORIA (BOMBA, HUEVO Y MÁS)
 ======================================================================
 

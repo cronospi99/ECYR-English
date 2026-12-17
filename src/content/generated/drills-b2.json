@@ -592,5 +592,25 @@
    "If so, how did your colleagues react?",
    "If so, when? / If not, why not?"
   ]
+ },
+ "B2-3-3": {
+  "name": "Pack it before the noun",
+  "prompt": "Convierte cada descripción larga en un adjetivo compuesto con guion antes del sustantivo.",
+  "items": [
+   "a walk that takes fifteen minutes",
+   "a hotel with four stars",
+   "a street with trees along both sides",
+   "a museum that has won awards",
+   "a girl who is seven years old",
+   "a pharmacy that is open 24 hours a day"
+  ],
+  "answers": [
+   "a fifteen-minute walk",
+   "a four-star hotel",
+   "a tree-lined street",
+   "an award-winning museum",
+   "a seven-year-old girl",
+   "a 24-hour pharmacy"
+  ]
  }
 }
