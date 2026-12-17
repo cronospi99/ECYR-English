@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { BellOff, ChevronDown, ChevronUp, Pause, Play, RotateCcw, Palette, Bell, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { audio, useNow, useSpace, type WidgetProps } from '../util';
-import { ALARM_SOUNDS, ALARM_VOLUMES, startAlarm, type AlarmSound, type AlarmVolume } from '../alarmSounds';
+import { ALARM_SOUNDS, ALARM_VOLUMES, isStorySound, startAlarm, type AlarmSound, type AlarmVolume } from '../alarmSounds';
 import { Act, Label, Panel, Pills } from './ui';
 import { TIMER_CSS, TIMER_STYLES, TimerFace, type TimerStyle } from './timerFaces';
 
@@ -31,6 +31,8 @@ const ADJUST: [number, string][] = [
   [300, '+5′'],
 ];
 const RING_MS = 45_000;
+/** Story timers come with their own sound; picking one switches the alarm to it. */
+const THEME_SOUND: Partial<Record<TimerStyle, AlarmSound>> = { bomb: 'nuke', egg: 'sizzle', rocket: 'launch', balloon: 'pop', popcorn: 'popcorn' };
 
 export default function Timer({ id, data, set, focused, editing, setEditing }: WidgetProps<D>) {
   const total = data.total ?? 300;
@@ -58,7 +60,11 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
   }, []);
   const ring = useCallback(() => {
     stopRef.current?.();
-    stopRef.current = startAlarm(sound, volume);
+    const stop = startAlarm(sound, volume, Infinity, () => {
+      if (stopRef.current === stop) stopRef.current = null;
+      setRinging(false);
+    });
+    stopRef.current = stop;
     setRinging(true);
     clearTimeout(ringTimer.current);
     ringTimer.current = setTimeout(() => setRinging(false), RING_MS);
@@ -131,9 +137,11 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
   const color = data.done ? 'var(--red)' : frac < 0.1 ? 'var(--red)' : frac < 0.25 ? 'var(--orange)' : 'var(--blue)';
   const warn = !data.done && (frac < 0.1 || left < 10_000);
   const styleLabel = TIMER_STYLES.find((t) => t.value === style)?.label ?? '';
+  /** New style; a story style brings its sound, and leaving one goes back to the bell. */
+  const pickStyle = (v: TimerStyle) => set({ style: v, sound: THEME_SOUND[v] ?? (isStorySound(sound) ? 'bell' : sound) });
   const cycleStyle = () => {
     const i = TIMER_STYLES.findIndex((t) => t.value === style);
-    set({ style: TIMER_STYLES[(i + 1) % TIMER_STYLES.length]!.value });
+    pickStyle(TIMER_STYLES[(i + 1) % TIMER_STYLES.length]!.value);
   };
 
   if (editing)
@@ -146,7 +154,7 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
             <button
               key={t.value}
               type="button"
-              onClick={() => set({ style: t.value })}
+              onClick={() => pickStyle(t.value)}
               aria-pressed={style === t.value}
               className={cn('bg-fill-2 hover:bg-fill flex flex-col items-center gap-1 rounded-[14px] p-2 transition-colors', style === t.value && 'ring-2 ring-[var(--blue)]')}
             >
@@ -166,7 +174,7 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
             color="var(--orange)"
             onClick={() => {
               silence();
-              stopRef.current = startAlarm(sound, volume, 2);
+              stopRef.current = startAlarm(sound, volume, isStorySound(sound) ? 1 : 2);
             }}
           >
             <Volume2 size={18} /> Test sound

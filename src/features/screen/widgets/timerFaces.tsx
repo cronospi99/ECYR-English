@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { fmt } from '../util';
+import { THEMED_CSS, THEMED_FACES } from './timerFacesThemed';
 
 /**
  * Timer designs for the Class Screen. Each face is an original, playful
  * retro-cartoon design (1950s–60s look), drawn in SVG/CSS so it scales to any
  * widget size and stays legible from the back of a classroom.
  */
-export type TimerStyle = 'ring' | 'pie' | 'retro' | 'atomic' | 'tv' | 'sand' | 'candy';
+export type TimerStyle = 'ring' | 'pie' | 'retro' | 'atomic' | 'tv' | 'sand' | 'candy' | 'bomb' | 'egg' | 'rocket' | 'balloon' | 'popcorn';
 
 export interface FaceProps {
   /** Fraction of time left, 0–1. */
@@ -32,6 +33,11 @@ export const TIMER_STYLES: { value: TimerStyle; label: string }[] = [
   { value: 'tv', label: 'Vintage TV' },
   { value: 'sand', label: 'Sand glass' },
   { value: 'candy', label: 'Candy' },
+  { value: 'bomb', label: 'Atomic bomb' },
+  { value: 'egg', label: 'Egg' },
+  { value: 'rocket', label: 'Rocket' },
+  { value: 'balloon', label: 'Balloon' },
+  { value: 'popcorn', label: 'Popcorn' },
 ];
 
 export const TIMER_CSS = `
@@ -53,7 +59,7 @@ export const TIMER_CSS = `
 @keyframes tf-fall { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -12 } }
 @keyframes tf-slide { from { transform: translateX(-39.6px) } to { transform: translateX(0) } }
 @keyframes tf-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-2.5%) } }
-`;
+${THEMED_CSS}`;
 
 const UP = 'Time’s up!';
 const label = (p: FaceProps) => (p.done ? UP : fmt(p.left + 999));
@@ -394,6 +400,7 @@ const FACES: Record<TimerStyle, (p: FaceProps) => ReactNode> = {
   tv: (p) => <Centered>{Tv(p)}</Centered>,
   sand: Sand,
   candy: (p) => <Centered>{Candy(p)}</Centered>,
+  ...THEMED_FACES,
 };
 
 function Centered({ children }: { children: ReactNode }) {

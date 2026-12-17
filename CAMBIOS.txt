@@ -8,6 +8,36 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CLASS SCREEN: TEMPORIZADORES CON HISTORIA (BOMBA, HUEVO Y MÁS)
+======================================================================
+
+Cinco estilos nuevos en el temporizador de Class Screen (engranaje del widget →
+Timer style, o el botón de paleta para pasar de un estilo al siguiente). Cada uno
+cambia mientras corre el tiempo y tiene un final propio al llegar a cero. Al elegir
+uno, el sonido de alarma cambia solo al suyo (se puede cambiar en Alarm sound);
+al volver a un estilo clásico, la alarma vuelve a la campana.
+
+- Atomic bomb: bomba con pantalla LED roja y mecha encendida que se consume con
+  el tiempo. Al final: destello, onda expansiva y hongo nuclear con "BOOM!".
+  Sonido "Nuclear blast": chasquido, estallido grave y retumbo largo (suena 2 veces).
+- Egg: huevo con cara sobre una sartén; el fuego crece, al huevo le salen grietas
+  y suda al final. Al acabar se rompe la cáscara y queda un huevo frito sonriente
+  con vapor. Sonido "Frying egg": crac, "ding" y chisporroteo (3 veces).
+- Rocket: cohete en la plataforma con luces de cuenta regresiva en la torre; en los
+  últimos segundos echa humo y al acabar despega. Sonido "Rocket launch" (2 veces).
+- Balloon: globo que se va inflando; al final explota con confeti y "POP!".
+  Sonido "Balloon pop" con corneta de fiesta (4 veces).
+- Popcorn: las palomitas van llenando la caja; al final se desborda. Sonido de
+  palomitas reventando y "ding" (4 veces).
+
+Los 7 estilos anteriores y sus sonidos (campana, sirena, pitido) siguen igual.
+Todo está dibujado en SVG y los sonidos se generan con Web Audio (sin archivos de
+audio ni licencias). Con "reducir movimiento" activado se ven los dibujos finales
+sin animación. Archivos: src/features/screen/widgets/timerFacesThemed.tsx (nuevo),
+timerFaces.tsx, Timer.tsx y alarmSounds.ts.
+
+
+======================================================================
 DICIEMBRE 2026 — MURO EN VIVO: MÁS TEXTO, FORMAS LIBRES E INVITADOS CON TODO
 ======================================================================
 
