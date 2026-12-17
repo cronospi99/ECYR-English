@@ -1,6 +1,6 @@
 /**
- * Personaje 3D de Wear Them! (Rocketbox con prendas 3D). Mientras carga, o si el dispositivo no puede, se ve la
- * imagen de siempre (`fallback`); cuando el 3D está listo lo reemplaza con un fundido.
+ * Personaje 3D de Wear Them! (Rocketbox con prendas 3D). Mientras carga, o si el dispositivo no puede, se ve
+ * `fallback`; cuando el 3D está listo aparece con un fundido suave.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Traits } from '../../traits';
@@ -19,11 +19,13 @@ interface Props {
   fallback: ReactNode;
   /** Avisa cuando el 3D está listo (true) o no se pudo (false). */
   onState?: (ok: boolean) => void;
+  /** Entrega el escenario cuando está listo (los iconos de las tarjetas usan sus mismos cuerpos). */
+  onStage?: (s: WearStage | null) => void;
 }
 
 type St = 'loading' | 'ready' | 'failed';
 
-export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallback, onState }: Props) {
+export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallback, onState, onStage }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const stage = useRef<WearStage | null>(null);
   const shown = useRef<Who | null>(null);
@@ -34,6 +36,8 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
   const seed0 = useRef(seed);
   const notify = useRef(onState);
   notify.current = onState;
+  const give = useRef(onStage);
+  give.current = onStage;
 
   // el escenario se crea una vez por partida (los dos personajes de la partida se descargan juntos)
   useEffect(() => {
@@ -62,6 +66,7 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
       if (typeof window !== 'undefined') (window as unknown as { __wearStage?: WearStage }).__wearStage = s;
       setSt('ready');
       notify.current?.(true);
+      give.current?.(s);
     }).catch((e) => {
       if (!live) return;
       console.warn('[wear] 3D no disponible', e);
@@ -70,6 +75,7 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
     });
     return () => {
       live = false;
+      if (stage.current) give.current?.(null);
       stage.current?.dispose();
       stage.current = null;
       shown.current = null;
@@ -107,8 +113,10 @@ export function focusFor(key: string, slot: string): Focus {
     case 'earmuffs': case 'earrings': return 'ears';
     case 'glasses': case 'sunglasses': return 'eyes';
     case 'necklace': case 'scarf': return 'neck';
-    case 'tie': return 'top';
-    case 'watch': return 'hands';
+    case 'tie': case 'bowTie': return key === 'bowTie' ? 'neck' : 'top';
+    case 'watch': case 'bracelet': return 'hands';
+    case 'headband': return 'head';
+    case 'backpack': return 'back';
     case 'handbag': case 'umbrella': return 'carry';
   }
   switch (slot) {

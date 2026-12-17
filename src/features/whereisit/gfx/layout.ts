@@ -128,7 +128,7 @@ export const TYPE: Record<AnchorType, TypeInfo> = {
   counter: { hug: true, solid: true, d: () => 0.65 },
   oven: { hug: true, solid: true, d: () => 0.65 },
   sink: { hug: true, solid: true, d: () => 0.65, shelves: [0.74] },
-  chair: { d: R(0.95, 0.45, 0.6), clear: 0.8, seat: 0.84 },
+  chair: { d: R(0.95, 0.45, 0.6), clear: 0.8, seat: 0.84, topZ: [0.14, 0.96] },
   desk: { d: R(0.55, 0.55, 0.8), clear: 0.82 },
   bin: { solid: true, d: (w) => w, shelves: [0.3], fade: true },
   building: { solid: true, d: (w) => Math.max(1.6, w * 0.42), fade: true },
@@ -138,7 +138,7 @@ export const TYPE: Record<AnchorType, TypeInfo> = {
   crosswalk: { flat: true, d: () => 0 },
   tree: { solid: true, d: (w) => w * 0.8, foot: 0.16 },
   kiosk: { solid: true, d: (w) => w * 0.8, shelves: [0.38], fade: true },
-  bench: { d: () => 0.6, clear: 0.7, seat: 0.82 },
+  bench: { d: () => 0.6, clear: 0.7, seat: 0.82, topZ: [0.24, 0.96] },
   flowerbed: { flat: true, d: () => 0, shelves: [0.1] },
   swings: { d: () => 1.6, clear: 0.95 },
   pond: { flat: true, d: () => 0, shelves: [0], water: true },
@@ -274,6 +274,18 @@ const hFrac = (o: Box, a: Box) => (o.w > 0 ? Math.max(0, Math.min(right(o), righ
 const vOverlap = (o: Box, a: Box) => Math.min(o.y + o.h, a.y + a.h) - Math.max(o.y, a.y);
 const clampN = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v)));
 
+/**
+ * X span of the surface where things placed "on" a frame really rest. Seats with arms (sofa, armchair, bench) only
+ * between the arms, on the cushion: a hat "on the armchair" never sinks into an armrest (same sizes as anchors3d.ts).
+ */
+export function restSpanX(f: Frame): [number, number] {
+  const W = f.x1 - f.x0;
+  if (f.type === 'sofa' || f.type === 'armchair') { const arm = Math.min(W * 0.14, 0.24); return [f.x0 + arm + 0.02, f.x1 - arm - 0.02]; }
+  if (f.type === 'bench') return [f.x0 + 0.21, f.x1 - 0.21];
+  if (f.type === 'chair') return [f.x0 + W * 0.08, f.x1 - W * 0.08];
+  return [f.x0 + 0.01, f.x1 - 0.01];
+}
+
 /** World height the object must have at `p` so it covers ~92 % of its 2D box (and never more than its width). */
 function sizeAt(w: World, o: Box, dims: Dims, p: V3): number {
   const depth = Math.max(0.5, depthOf(w.cam, p));
@@ -315,12 +327,16 @@ export function solve(w: World, o: Box, dims: Dims, hint?: Hint): Rest {
     const Y = f.top;
     let p = hitY(cam, cx, by, Y) ?? hitZ(cam, cx, by, (f.zf + f.zb) / 2);
     const [zb, zf] = f.topZ ?? [f.zb, f.zf];
+    const [sx0, sx1] = restSpanX(f);
+    // it has to fit on the surface (between a seat's arms, on its cushion), never hang over or sink into an edge
+    const fitS = Math.min((Math.max(0.05, sx1 - sx0) * 0.94) / Math.max(0.2, dims.w), f.topZ ? (Math.max(0.05, zf - zb) * 0.94) / Math.max(0.2, dims.d) : Infinity);
     for (let k = 0; k < 2; k++) {
-      const r = (sizeAt(w, o, dims, p) * dims.d) / 2;
+      const s = Math.min(fitS, sizeAt(w, o, dims, p));
+      const r = (s * dims.d) / 2, rx = (s * dims.w) / 2;
       const z = clampN(p[2], zb + Math.min(r, (zf - zb) / 2), zf - Math.min(r, (zf - zb) / 2));
-      p = [p[0], Y, z];
+      p = [clampN(p[0], sx0 + rx, sx1 - rx), Y, z];
     }
-    return fin(p, 'top', f.id);
+    return fin(p, 'top', f.id, fitS);
   }
 
   // 3) hinted relations that float: above / over something
@@ -391,9 +407,11 @@ function inside(w: World, o: Box, dims: Dims, f: Frame): Rest {
   const depth = f.zf - f.zb;
   const s0 = sizeAt(w, o, dims, [p[0], shelf, zm]);
   const fitH = f.water ? Infinity : f.type === 'bin' || f.type === 'box' || f.type === 'sink' || f.type === 'armchair' || f.type === 'flowerbed' || f.type === 'bathtub' || f.type === 'shower' ? (next - shelf) * 2.2 : (next - shelf) * 0.86;
-  const s = Math.min(s0, fitH, ((f.x1 - f.x0 - 2 * inset) * 0.9) / Math.max(0.2, dims.w), f.mount === 'flat' ? Infinity : ((depth * 0.85) / Math.max(0.2, dims.d)));
+  const span = f.type === 'armchair' || f.type === 'sofa' ? restSpanX(f) : [f.x0 + inset, f.x1 - inset];
+  const s = Math.min(s0, fitH, ((span[1] - span[0]) * 0.9) / Math.max(0.2, dims.w), f.mount === 'flat' ? Infinity : ((depth * 0.85) / Math.max(0.2, dims.d)));
   const r = (s * Math.max(dims.w, dims.d)) / 2;
-  const x = clampN(p[0], f.x0 + inset + r, f.x1 - inset - r);
+  const [sx0, sx1] = f.type === 'armchair' || f.type === 'sofa' ? restSpanX(f) : [f.x0 + inset, f.x1 - inset];
+  const x = clampN(p[0], sx0 + r, sx1 - r);
   // seats (armchair): on the front of the cushion, never sunk into the backrest
   const [zb0, zf0] = f.topZ ?? [f.zb, f.zf];
   const z = f.topZ ? clampN(p[2], zb0 + r, zf0 - r) : clampN(p[2], f.zb + r + depth * 0.06, f.zf - r - depth * 0.1);

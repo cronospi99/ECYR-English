@@ -4,11 +4,11 @@
  * Las prendas no tienen UV: el dibujo de la tela (punto de lana, sarga del jean, trama del sombrero de paja…)
  * se calcula con la posición de reposo de cada vértice (`bind`, metros), así no se estira al animar. El atributo
  * `edge` (metros hasta el dobladillo) da las costuras de remate y los puños de canalé. Cada material tiene su
- * propio color y un "progreso" para aparecer/desaparecer con un fundido de tela que se teje (máscara de ruido).
+ * propio color. La prenda aparece al instante (sin fundidos), como en un probador real.
  */
 import * as T from 'three/webgpu';
 import {
-  abs, attribute, bumpMap, clamp, float, fract, mix, mx_fractal_noise_float, mx_noise_float, positionLocal,
+  abs, atan, attribute, bumpMap, clamp, float, fract, mix, mx_fractal_noise_float, mx_noise_float, positionLocal,
   select, sin, smoothstep, step, texture, uniform, vec2, vec3,
 } from 'three/tsl';
 import type { Detail, Fabric } from './outfit3d';
@@ -99,6 +99,15 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
       break;
     }
     case 'knit': {
+      if (d.ribAll) {
+        // gorro de canalé: columnas verticales alrededor de la cabeza (por ángulo, iguales por todos los lados)
+        const ang = atan(p.x.sub(d.ribAll[0]), p.z.sub(d.ribAll[1])) as N;
+        const rib = sin(ang.mul(110)) as N;
+        const stitch = sin(p.y.mul(1100)).abs() as N;
+        height = rib.mul(0.9).add(stitch.mul(0.25)) as N;
+        base = base.mul(float(0.84).add(rib.mul(0.5).add(0.5).mul(0.18)).add(mottle.mul(0.04))) as V3;
+        break;
+      }
       // punto jersey: filas de "V" (cadenetas) en columnas
       const col = fract(around.mul(240)).sub(0.5).abs() as N;
       const row = sin(p.y.mul(950).add(col.mul(5.5))) as N;
@@ -207,7 +216,7 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
   }
 
   // ── detalles ──
-  if (d.rib) {
+  if (d.rib && !d.ribAll) {
     // puños, cintura y cuello de canalé: columnas en relieve cerca del borde
     const ribZone = ss(0.05, 0.035, e) as N;
     const ribs = sin(around.mul(1300)).abs() as N;
@@ -292,11 +301,5 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
   }
   if (o.fabric === 'straw' || o.fabric === 'canvas' || o.fabric === 'silk') m.side = T.DoubleSide;
 
-  // aparecer: la tela se "teje" desde un ruido; el borde que avanza brilla un poco
-  const n = mx_noise_float(p.mul(16)).mul(0.5).add(0.5) as N;
-  const prog = progU as unknown as N;
-  m.maskNode = n.lessThanEqual(prog.mul(1.08).sub(0.04));
-  const glow = ss(0.06, 0.0, prog.mul(1.08).sub(0.04).sub(n)).mul(step(prog, 0.999)) as N;
-  m.emissiveNode = vec3(1, 0.86, 0.45).mul(glow.mul(1.6));
   return { material: m, color: colorU as unknown as { value: T.Color }, progress: progU as unknown as { value: number } };
 }

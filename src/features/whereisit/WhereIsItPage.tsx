@@ -12,8 +12,9 @@ import {
   LEVELS, ROOMS, TIPS, anchorBox, anchorPhrase, anchorsForRelation, buildRound, instruction, newRound, nextItem, optionsFor, recordResult, sceneOf, sentence, stepsOf,
   type ItemDef, type Layer, type Mode, type ObjectDef, type RoundState, type SceneDef,
 } from './engine';
-import { ASPECT, ObjIcon, SceneView, useWidth, type DrawObject, type HeldDraw } from './Scene';
+import { ASPECT, ObjIcon, SceneView, sceneRect, useWidth, type DrawObject, type HeldDraw } from './Scene';
 import { AppIcon } from '@/components/icons';
+import { COVER_CSS, CoverHero } from '@/components/game/CoverHero';
 
 interface PlacedObj { x: number; y: number; layer: Layer }
 interface Feedback { ok: boolean; msg: string; tip?: string }
@@ -134,13 +135,18 @@ export default function WhereIsItPage() {
     <Page title="Where Is It?" subtitle={t('Prepositions of place: put things where they belong.', 'Preposiciones de lugar: pon cada cosa en su sitio.')} actions={<GameLangToggle dark={false} />} wide>
       <style>{CSS}</style>
       {phase === 'menu' && (
-        <div className="mx-auto max-w-[720px] space-y-6">
-          <section>
-            <h2 className="text-title-3 mb-2">{t('Level', 'Nivel')}</h2>
+        <div className="cv cv-room mx-auto max-w-[760px]" data-testid="wii-menu">
+          <style>{COVER_CSS}</style>
+          <CoverHero cover="/covers/where-is-it.webp?v=2" alt="Where Is It?" testId="wii-cover"
+            kicker={t('Prepositions of place', 'Preposiciones de lugar')}
+            line={t('Prepositions of place: put things where they belong.', 'Preposiciones de lugar: pon cada cosa en su sitio.')}>
+            <button type="button" data-testid="wii-start-cover" onClick={() => start()} className="cv-btn">{t('Play', 'Jugar')}<ChevronRight size={24} strokeWidth={3} /></button>
+          </CoverHero>
+          <section className="cv-panel">
+            <h2 className="cv-h">{t('Level', 'Nivel')}</h2>
             <div className="flex flex-wrap gap-2">
               {LEVELS.map((l) => (
-                <button key={l} type="button" data-testid={`lvl-${l}`} onClick={() => pickLevel(l)} aria-pressed={level === l}
-                  className={cn('h-11 min-w-16 rounded-2xl px-4 text-[16px] font-black transition-colors', level === l ? 'bg-[#2f7df0] text-white' : 'bg-black/8 text-[#10204a]')}>{l}</button>
+                <button key={l} type="button" data-testid={`lvl-${l}`} onClick={() => pickLevel(l)} aria-pressed={level === l} className="cv-pill">{l}</button>
               ))}
             </div>
           </section>
@@ -149,33 +155,31 @@ export default function WhereIsItPage() {
               ['follow', 'hand', 'Follow the instructions', 'Sigue las instrucciones', 'Read or listen, then drag the object to the right place.', 'Lee o escucha y arrastra el objeto al lugar correcto.'],
               ['describe', 'eye', 'Describe it', 'Descríbelo', 'Look at the pulsing object and choose the right sentence.', 'Mira el objeto que parpadea y elige la frase correcta.'],
             ] as const).map(([m, ico, en, es, den, des]) => (
-              <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m}
-                className={cn('rounded-card p-4 text-left shadow-card transition-all', mode === m ? 'bg-[#10204a] text-white ring-4 ring-[#ffd23f]' : 'bg-white text-[#10204a]')}>
-                <span className="text-[34px]"><AppIcon name={ico} size={34} className={mode === m ? 'text-[#ffd23f]' : 'text-[#2f7df0]'} /></span>
-                <span className="block text-[18px] font-black">{t(en, es)}</span>
-                <span className="block text-[14px] opacity-80">{t(den, des)}</span>
+              <button key={m} type="button" data-testid={`mode-${m}`} onClick={() => setMode(m)} aria-pressed={mode === m} className="cv-card">
+                <span className="cv-ico"><AppIcon name={ico} size={26} /></span>
+                <span className="cv-card-t">{t(en, es)}</span>
+                <span className="cv-card-d">{t(den, des)}</span>
               </button>
             ))}
           </section>
-          <section>
-            <h2 className="text-title-3 mb-1">{t('Rounds', 'Rondas')}</h2>
-            <p className="mb-2 text-[14px] font-semibold text-[#10204a]/70">{t('One room per round: place its 10 objects. Pass with 7 or more to unlock the path.', 'Una habitación por ronda: ubica sus 10 objetos. Con 7 o más pasas a la siguiente.')}</p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" role="radiogroup" aria-label={t('Room', 'Habitación')}>
+          <section className="cv-panel">
+            <h2 className="cv-h">{t('Rounds', 'Rondas')}</h2>
+            <p className="cv-sub">{t('One room per round: place its 10 objects. Pass with 7 or more to unlock the path.', 'Una habitación por ronda: ubica sus 10 objetos. Con 7 o más pasas a la siguiente.')}</p>
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5" role="radiogroup" aria-label={t('Room', 'Habitación')}>
               {ROOMS.map((r) => {
                 const best = progress[level]?.[r];
                 return (
-                  <button key={r} type="button" role="radio" data-testid={`room-${r}`} aria-checked={room === r} onClick={() => setRoom(r)}
-                    className={cn('relative rounded-2xl p-3 text-left shadow-card transition-all', room === r ? 'bg-[#10204a] text-white ring-4 ring-[#ffd23f]' : 'bg-white text-[#10204a]')}>
+                  <button key={r} type="button" role="radio" data-testid={`room-${r}`} aria-checked={room === r} onClick={() => setRoom(r)} className="cv-card !p-3">
                     <span className="block text-[12px] font-black opacity-70">{t('Round', 'Ronda')} {roomNo(r)}</span>
-                    <span className="block text-[26px] leading-tight" aria-hidden>{ROOM_ICON[r] ?? '📍'}</span>
-                    <span className="block text-[15px] font-black">{roomName(r)}</span>
-                    <span className="block text-[12px] font-bold opacity-70">{best === undefined ? t('Not played', 'Sin jugar') : `${best >= 7 ? '✓ ' : ''}${best} / 10`}</span>
+                    <span className="block text-[28px] leading-tight" aria-hidden>{ROOM_ICON[r] ?? '📍'}</span>
+                    <span className="cv-card-t !text-[16px]">{roomName(r)}</span>
+                    <span className={cn('mt-0.5 block text-[12px] font-black', best !== undefined && best >= 7 ? 'text-[#16924d]' : 'opacity-70')}>{best === undefined ? t('Not played', 'Sin jugar') : `${best >= 7 ? '✓ ' : ''}${best} / 10`}</span>
                   </button>
                 );
               })}
             </div>
           </section>
-          <button type="button" data-testid="wii-start" onClick={() => start()} className="btn btn-y h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">{t(`Play round ${roomNo(room)} · ${roomName(room)}`, `Jugar ronda ${roomNo(room)} · ${roomName(room)}`)}</button>
+          <button type="button" data-testid="wii-start" onClick={() => start()} className="cv-btn cv-btn-wide">{t(`Play round ${roomNo(room)} · ${roomName(room)}`, `Jugar ronda ${roomNo(room)} · ${roomName(room)}`)}</button>
         </div>
       )}
       {phase !== 'menu' && round && (
@@ -304,7 +308,7 @@ function Follow({ item, scene, settled, onSettle, done, feedback, onFeedback }: 
   const move = (id: string) => (e: RPE) => { if (drag?.id === id) setDrag({ ...drag, px: e.clientX, py: e.clientY }); };
   const end = (id: string) => (e: RPE) => {
     if (drag?.id !== id || !sceneRef.current) return;
-    const r = sceneRef.current.getBoundingClientRect(), d = objOf(id)!;
+    const { r, inside: within } = sceneRect(sceneRef.current), d = objOf(id)!;
     setDrag(null);
     const moved = downAt.current ? Math.hypot(e.clientX - downAt.current.x, e.clientY - downAt.current.y) : 99;
     if (moved < 6 && placed[id]) {
@@ -313,7 +317,7 @@ function Follow({ item, scene, settled, onSettle, done, feedback, onFeedback }: 
       if (prev && prev.id === id && Date.now() - prev.t < 400) { toggle(id); lastTap.current = null; } else lastTap.current = { id, t: Date.now() };
       return;
     }
-    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    const inside = within(e.clientX, e.clientY);
     if (!inside) { setPlaced((p) => { const n = { ...p }; delete n[id]; return n; }); return; }
     const x = Math.max(0, Math.min(1 - d.w, (e.clientX - r.left) / r.width - d.w / 2));
     const y = Math.max(0, Math.min(1 - d.h, (e.clientY - r.top) / r.height - d.h / 2));
@@ -368,8 +372,8 @@ function Follow({ item, scene, settled, onSettle, done, feedback, onFeedback }: 
   // where the dragged object would land (same maths as the drop), so the 3D view can hold it there
   let held: HeldDraw | null = null;
   if (drag && dragDef && sceneRef.current) {
-    const r = sceneRef.current.getBoundingClientRect();
-    const inside = drag.px >= r.left && drag.px <= r.right && drag.py >= r.top && drag.py <= r.bottom;
+    const { r, inside: within } = sceneRect(sceneRef.current);
+    const inside = within(drag.px, drag.py);
     const x = Math.max(0, Math.min(1 - dragDef.w, (drag.px - r.left) / r.width - dragDef.w / 2));
     const y = Math.max(0, Math.min(1 - dragDef.h, (drag.py - r.top) / r.height - dragDef.h / 2));
     const s = snapDrop({ x, y, w: dragDef.w, h: dragDef.h, z: 0 }, anchorPlaced);

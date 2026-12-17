@@ -50,7 +50,10 @@ const topPatch = (top: Traits['top'], sleeveless = false) => (t: Traits, c: Wear
   ...(top === 'dress' ? { bottoms: 'none' as const, bottomsColor: null } : t.top === 'dress' ? { bottoms: 'trousers' as const, bottomsColor: 'grey' as const } : {}),
 });
 
-/** Catálogo (todas las palabras existen ya en el banco de ropa de ECYR). */
+/**
+ * Catálogo. Las palabras del banco de ropa de ECYR enlazan su tarjeta; los accesorios añadidos para Wear Them!
+ * (pulsera, corbatín, diadema, mochila) usan el icono 3D de su prenda.
+ */
 export const ITEMS: Record<string, WearItem> = {
   coat: { key: 'coat', en: 'coat', es: 'abrigo', art: 'a', clothingId: 'winter-05', slot: 'outer', layer: 'outer', colors: ['brown', 'beige', 'black', 'navy', 'grey', 'red'], apply: (t, c) => ({ ...t, outer: 'coat', outerColor: c ?? 'beige' }) },
   downJacket: { key: 'downJacket', en: 'down jacket', uk: 'padded jacket', es: 'chaqueta de plumas', art: 'a', clothingId: 'winter-03', slot: 'outer', layer: 'outer', colors: ['red', 'blue', 'purple', 'black', 'green', 'yellow', 'navy'], apply: (t, c) => ({ ...t, outer: 'puffer', outerColor: c ?? 'red' }) },
@@ -83,8 +86,12 @@ export const ITEMS: Record<string, WearItem> = {
   glasses: { key: 'glasses', en: 'glasses', es: 'gafas', pl: true, slot: 'acc', layer: 'glasses', colors: [], apply: (t) => ({ ...t, glasses: t.gender === 'female' ? 'round' : 'square' }), fits: (t) => t.glasses === 'none' },
   necklace: { key: 'necklace', en: 'necklace', es: 'collar', art: 'a', slot: 'acc', layer: 'necklace', colors: [], apply: (t) => ({ ...t, necklace: t.gender === 'female' ? 'gold' : 'silver' }), fits: (t) => !t.necklace && !t.outer && !t.accessories.includes('scarf') },
   earrings: { key: 'earrings', en: 'earrings', es: 'aretes', pl: true, slot: 'acc', layer: 'earrings', colors: [], fem: true, apply: (t) => ({ ...t, earrings: true }), fits: (t) => !t.earrings && !t.earmuffs && t.hat !== 'beanie' },
-  tie: { key: 'tie', en: 'tie', es: 'corbata', art: 'a', slot: 'acc', layer: 'tie', colors: ['red', 'blue', 'green', 'purple', 'black'], apply: (t, c) => ({ ...t, tie: asCloth(c, 'red') }), fits: (t) => !t.tie && t.top === 'shirt' && !t.outer },
-  handbag: { key: 'handbag', en: 'handbag', es: 'bolso / cartera', art: 'a', slot: 'acc', layer: 'bag', colors: ['black', 'brown', 'red', 'beige', 'navy', 'pink'], carry: true, fem: true, apply: (t, c) => ({ ...t, handbag: c ?? 'black' }), fits: (t) => !t.handbag },
+  tie: { key: 'tie', en: 'tie', es: 'corbata', art: 'a', slot: 'acc', layer: 'tie', colors: ['red', 'blue', 'green', 'purple', 'black'], apply: (t, c) => ({ ...t, tie: asCloth(c, 'red') }), fits: (t) => !t.tie && !t.bowTie && t.top === 'shirt' && !t.outer },
+  handbag: { key: 'handbag', en: 'handbag', es: 'bolso / cartera', art: 'a', slot: 'acc', layer: 'bag', colors: ['black', 'brown', 'red', 'beige', 'navy', 'pink'], carry: true, fem: true, apply: (t, c) => ({ ...t, handbag: c ?? 'black' }), fits: (t) => !t.handbag && !t.backpack },
+  bracelet: { key: 'bracelet', en: 'bracelet', es: 'pulsera / manilla', art: 'a', slot: 'acc', layer: 'jewel', colors: [], apply: (t) => ({ ...t, bracelet: t.gender === 'female' ? 'gold' : 'silver' }), fits: (t) => !t.bracelet && !t.handwear },
+  bowTie: { key: 'bowTie', en: 'bow tie', es: 'corbatín / moño', art: 'a', slot: 'acc', layer: 'tie', colors: ['red', 'blue', 'black', 'purple', 'green'], apply: (t, c) => ({ ...t, bowTie: asCloth(c, 'red'), tie: undefined }), fits: (t) => !t.tie && !t.bowTie && t.top === 'shirt' && !t.outer },
+  headband: { key: 'headband', en: 'headband', es: 'diadema / balaca', art: 'a', slot: 'acc', layer: 'hat', colors: ['pink', 'red', 'blue', 'yellow', 'purple', 'black', 'white'], fem: true, apply: (t, c) => ({ ...t, headband: c ?? 'pink' }), fits: (t) => !t.headband && t.hat === 'none' && !t.earmuffs },
+  backpack: { key: 'backpack', en: 'backpack', uk: 'rucksack', es: 'mochila / morral', art: 'a', slot: 'acc', layer: 'backpack', colors: ['red', 'blue', 'green', 'black', 'yellow', 'purple', 'orange'], carry: true, apply: (t, c) => ({ ...t, backpack: asCloth(c, 'blue') }), fits: (t) => !t.backpack && !t.outer && !t.handbag },
   umbrella: { key: 'umbrella', en: 'umbrella', uk: 'brolly', es: 'paraguas / sombrilla', art: 'an', clothingId: 'autumn-25', slot: 'carry', layer: 'umbrella', colors: ['red', 'blue', 'green', 'yellow', 'purple', 'black', 'pink'], carry: true, apply: (t, c) => ({ ...t, accessories: [...t.accessories.filter((a) => a !== 'umbrella'), 'umbrella'], umbrellaColor: asCloth(c, 'blue') }) },
 };
 
@@ -108,8 +115,8 @@ export const PLAN: Record<Season, { slot: Slot; items: string[]; optional?: bool
     { slot: 'head', items: ['cap'], optional: true },
     { slot: 'eyes', items: ['sunglasses'], optional: true },
     { slot: 'carry', items: ['umbrella'] },
-    { slot: 'acc', items: ['watch', 'tie', 'necklace', 'glasses', 'earrings'] },
-    { slot: 'acc', items: ['watch', 'necklace', 'handbag', 'glasses'] },
+    { slot: 'acc', items: ['watch', 'tie', 'bowTie', 'necklace', 'glasses', 'earrings', 'headband'] },
+    { slot: 'acc', items: ['watch', 'necklace', 'handbag', 'glasses', 'bracelet', 'backpack'] },
   ],
   summer: [
     { slot: 'top', items: ['tshirt', 'tankTop', 'dress', 'shirt'] },
@@ -117,8 +124,8 @@ export const PLAN: Record<Season, { slot: Slot; items: string[]; optional?: bool
     { slot: 'feet', items: ['sandals'] },
     { slot: 'head', items: ['sunHat', 'cap'] },
     { slot: 'eyes', items: ['sunglasses'] },
-    { slot: 'acc', items: ['watch', 'necklace', 'earrings'] },
-    { slot: 'acc', items: ['handbag', 'watch', 'necklace', 'tie'] },
+    { slot: 'acc', items: ['watch', 'necklace', 'earrings', 'bracelet', 'headband'] },
+    { slot: 'acc', items: ['handbag', 'watch', 'necklace', 'tie', 'backpack', 'bowTie'] },
   ],
   autumn: [
     { slot: 'top', items: ['sweater', 'hoodie', 'shirt'] },
@@ -128,7 +135,7 @@ export const PLAN: Record<Season, { slot: Slot; items: string[]; optional?: bool
     { slot: 'neck', items: ['scarf'], optional: true },
     { slot: 'head', items: ['beanie', 'cap'], optional: true },
     { slot: 'carry', items: ['umbrella'] },
-    { slot: 'acc', items: ['watch', 'glasses', 'handbag'] },
+    { slot: 'acc', items: ['watch', 'glasses', 'handbag', 'bracelet'] },
   ],
 };
 
@@ -223,6 +230,6 @@ export function iconTraits(item: WearItem, color: WearColor | null, who: Who): T
   const base = baseTraits(who, 'winter', 7);
   const plain: Traits = { ...base, hairStyle: 'bald', hairColor: null, facialHair: 'none', beardColor: null, earrings: false };
   // la corbata solo se ve sobre camisa (el resto de la camisa no sale en el icono: se aísla la capa)
-  if (item.key === 'tie') plain.top = 'shirt';
+  if (item.key === 'tie' || item.key === 'bowTie') plain.top = 'shirt';
   return item.apply(plain, color);
 }

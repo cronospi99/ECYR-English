@@ -131,3 +131,16 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
   pasean despacio), seguir el paso de quien va delante, rodear grupos que conversan y miradas con la cabeza
   (`Character.lookYaw`, gira cuello y cabeza alrededor del eje vertical del mundo). Nadie cambia de acción,
   así las preguntas siguen siendo ciertas.
+
+## Cuarta etapa (dic 2026)
+
+- Wear Them! (`WearThem.tsx`) solo usa `RealHero` (Rocketbox). El render de personaje y prenda del
+  motor antiguo (`renderHero`, `renderGarment`) se quitó de `gfx/engine.ts`.
+- Iconos de prenda: `wear/real/icons.ts` rasteriza en CPU la misma `Garment` que se viste
+  (`iconView` fija el ángulo de cada prenda). Vista previa: `scripts/rocketbox/preview-icons.mjs <id>`.
+  Imágenes fijas de Wear Words: `scripts/rocketbox/make-word-icons.mjs` → `public/visuals/wear/`.
+- Accesorios nuevos en `outfit3d.ts`: diadema (rayos contra los triángulos del cráneo + pelo pegado),
+  mochila (correas como cinta con holgura frente a la nube de puntos de la ropa de debajo), corbatín
+  y pulsera rígidos. La corbata se recorta en V y se separa de la camisa con la misma nube de puntos.
+- `preview-wear.mjs --add=clave:color,…` agrega prendas del catálogo para revisarlas.
+

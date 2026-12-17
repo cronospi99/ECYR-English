@@ -8,6 +8,31 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WEAR THEM! SOLO ROCKETBOX, MÁS ACCESORIOS, PORTADAS Y ZOOM
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Wear Them! usa siempre la persona 3D Rocketbox con su ropa 3D (ya no hay botón beta).
+  Se quitaron los personajes y las prendas dibujados por código de este modo.
+- Vestir es instantáneo: la prenda aparece puesta, sin el fundido que se veía raro.
+- Ropa mejor modelada: sin huecos ni solapa en la espalda, bufanda más gruesa, botas
+  nuevas, gafas nuevas (montura, bisagras y patillas), corbata con punta en V que va
+  siempre por encima de la camisa y gorra con la visera cosida a la copa.
+- Tarjetas de opciones: cada tarjeta muestra la misma prenda 3D que se pone al personaje.
+  Las palabras del modo (Wear Words) usan esas mismas imágenes (public/visuals/wear/,
+  se regeneran con scripts/rocketbox/make-word-icons.mjs).
+- Accesorios nuevos: pulsera (bracelet), corbatín (bow tie), diadema (headband) y
+  mochila (backpack / UK rucksack). Con la mochila el personaje se da la vuelta para
+  mostrarla.
+- Portadas de Find Them! y Where is It! con el estilo de su tarjeta en el catálogo.
+- Where is It!: zoom con la rueda del ratón, pellizco y botones + y − (hasta 3x); con
+  zoom, se arrastra para moverse por la escena.
+- Where is It!: los objetos que caen sobre sillas y sillones quedan en el cojín y ya no
+  atraviesan los brazos del mueble (antes un sombrero salía "ON" metido en el brazo).
+
+
+======================================================================
 DICIEMBRE 2026 — B2 UNIDAD 3: ADJETIVOS COMPUESTOS CON GUION
 ======================================================================
 

@@ -93,6 +93,32 @@ console.log('1) proyección y física (Node)');
   }
 }
 
+// things put "on" a seat rest on its cushion: between the arms, at the cushion's height, never in an armrest
+{
+  const SEATS = new Set(['sofa', 'armchair', 'bench', 'chair']);
+  let n = 0, bad = 0;
+  for (const sc of E.DATA.scenes) {
+    const w = L.buildWorld(sc);
+    for (const f of w.frames) {
+      if (!SEATS.has(f.type) || f.mount !== 'floor') continue;
+      const [a, b] = L.restSpanX(f);
+      for (const def of sc.objects) for (let i = 0; i <= 20; i++) {
+        const cx = f.box.x + (f.box.w * i) / 20;
+        const box = { x: cx - def.w / 2, y: f.box.y - def.h, w: def.w, h: def.h, z: f.box.z + 0.01 };
+        const dims = { w: 0.9, d: 0.8 };
+        const r = L.solve(w, box, dims);
+        if (r.anchor !== f.id || (r.support !== 'top' && r.support !== 'in')) continue;
+        n++;
+        const hw = (r.s * dims.w) / 2;
+        const inside = r.x - hw >= a - 0.005 && r.x + hw <= b + 0.005 && Math.abs(r.y - (r.support === 'top' ? f.top : r.y)) < 1e-6;
+        if (!inside) { bad++; if (bad <= 5) console.log('  FAIL', `${sc.id}/${f.id}/${def.id}: fuera del cojín (x ${r.x.toFixed(2)})`); }
+      }
+    }
+  }
+  info(`objetos soltados sobre asientos que quedan en el cojín: ${n - bad}/${n}`);
+  ok(bad === 0, 'lo que va "on" un sofá, sillón, banca o silla queda sobre el cojín, sin meterse en los brazos');
+}
+
 // ------------------------------------------------------------------------------------------- 2. browser
 const procs = [];
 const portBusy = (port) => new Promise((res) => { const s = net.connect(port, '127.0.0.1', () => { s.end(); res(true); }); s.on('error', () => res(false)); });

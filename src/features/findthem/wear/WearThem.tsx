@@ -6,10 +6,13 @@ import { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/cn';
 import { t } from '@/lib/gameLang';
 import { speak } from '@/lib/speech';
-import { acquire, canRender3D, peekGarment, peekHero, release, requestGarment, requestHero } from '../gfx/engine';
+import { canRender3D } from '../gfx/engine';
 import type { Traits } from '../traits';
 import { Backdrop } from './Backdrop';
+import { iconView, peekIcon, requestIcon, slotForLayer } from './real/icons';
+import { outfit as dress3d } from './real/outfit3d';
 import { RealHero, focusFor } from './real/RealHero';
+import type { WearStage } from './real/stage';
 import {
   COLOR_ES, ITEMS, SEASON_META, SEASONS, choicesFor, iconTraits, label, makeOutfit, sentence,
   type Choice, type Outfit, type Season,
@@ -23,62 +26,41 @@ const MAX_TRIES = 3;
 const SEASON_ES_ART: Record<Season, string> = { winter: 'el invierno', spring: 'la primavera', summer: 'el verano', autumn: 'el otoño' };
 const POINTS = [100, 60, 30];
 
-/** Alto en px del personaje (render a la medida de la pantalla, con DPR; móvil más bajo). */
-function heroPx(): number {
-  if (typeof window === 'undefined') return 900;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const css = Math.min(window.innerHeight * 0.8, 980);
-  const mobile = Math.min(window.innerWidth, window.innerHeight) < 600;
-  return Math.round(Math.min(mobile ? 900 : 1400, Math.max(600, css * dpr)) / 50) * 50;
+/** Mientras llega el personaje 3D: silueta suave (sin la imagen vieja hecha por código). */
+function HeroWait() {
+  return <div className="absolute inset-x-[30%] bottom-[2%] top-[14%] animate-pulse rounded-[40%_40%_12%_12%] bg-white/30 motion-reduce:animate-none" aria-hidden />;
 }
 
-/** Personaje grande: mantiene la imagen anterior hasta que la nueva está lista y la funde encima. */
-function Hero({ traits, h, label: alt }: { traits: Traits; h: number; label: string }) {
-  const [shown, setShown] = useState<{ a?: string; b?: string; top: 'a' | 'b' }>(() => ({ a: peekHero(traits, h), top: 'a' }));
+/**
+ * Icono de la tarjeta: la misma prenda 3D que se pone el personaje Rocketbox (mismo cuerpo, misma tela y
+ * color), sola y con luz de estudio. Mientras el cuerpo no ha llegado, un marcador suave.
+ */
+function GarmentIcon({ c, who, stage }: { c: Choice; who: Outfit['who']; stage: WearStage | null }) {
+  const body = stage?.bodyOf(who) ?? null;
+  const key = body ? `${body.id}:${c.item.key}:${c.color ?? ''}` : '';
+  const [url, setUrl] = useState<string | undefined>(() => (key ? peekIcon(key) : undefined));
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     let live = true;
-    const hit = peekHero(traits, h);
-    const put = (u: string) => setShown((s) => {
-      const cur = s.top === 'a' ? s.a : s.b;
-      if (cur === u) return s;
-      return s.top === 'a' ? { a: s.a, b: u, top: 'b' } : { a: u, b: s.b, top: 'a' };
-    });
-    if (hit) put(hit);
-    else requestHero(traits, h).then((u) => live && put(u)).catch(() => {});
+    setFailed(false);
+    if (!body) { setUrl(undefined); return; }
+    const hit = peekIcon(key);
+    if (hit) { setUrl(hit); return; }
+    setUrl(undefined);
+    const slot = slotForLayer(c.item.layer);
+    requestIcon(key, body, () => dress3d(body, iconTraits(c.item, c.color, who)).find((g) => g.slot === slot) ?? null, iconView(c.item.key, c.item.slot, c.item.layer))
+      .then((u) => live && setUrl(u))
+      .catch((e) => { console.warn('[wear] icono', c.item.key, e); if (live) setFailed(true); });
     return () => { live = false; };
-  }, [traits, h]);
-  const img = (u: string | undefined, on: boolean) => u && (
-    <img src={u} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain object-bottom transition-opacity duration-300 motion-reduce:transition-none" style={{ opacity: on ? 1 : 0 }} />
-  );
-  const ready = !!(shown.top === 'a' ? shown.a : shown.b);
-  return (
-    <div className="relative h-full w-full" role="img" aria-label={alt} data-wt-hero={ready ? 'ready' : 'pending'}>
-      {img(shown.a, shown.top === 'a')}
-      {img(shown.b, shown.top === 'b')}
-      {!ready && <div className="absolute inset-x-[30%] bottom-[2%] top-[14%] animate-pulse rounded-[40%_40%_12%_12%] bg-white/30 motion-reduce:animate-none" />}
-    </div>
-  );
+  }, [key, body, c, who]);
+  if (url) return <img src={url} alt="" draggable={false} className="h-full w-full object-contain drop-shadow-[0_6px_8px_rgba(16,32,74,.22)]" />;
+  if (failed) return <span className="px-1 text-center text-[clamp(12px,1.4vw,16px)] font-black text-[#10204a]">{label(c.item, c.color)}</span>;
+  return <div className="h-[70%] w-[70%] animate-pulse rounded-2xl bg-[#10204a]/8 motion-reduce:animate-none" />;
 }
 
-/** Icono de prenda renderizado (maniquí invisible) para una tarjeta. */
-function GarmentIcon({ c, who }: { c: Choice; who: Outfit['who'] }) {
-  const tr = useMemo(() => iconTraits(c.item, c.color, who), [c, who]);
-  const [url, setUrl] = useState(() => peekGarment(tr, c.item.layer, 256));
-  useEffect(() => {
-    let live = true;
-    const hit = peekGarment(tr, c.item.layer, 256);
-    if (hit) setUrl(hit);
-    else { setUrl(undefined); requestGarment(tr, c.item.layer, 256).then((u) => live && setUrl(u)).catch(() => {}); }
-    return () => { live = false; };
-  }, [tr, c.item.layer]);
-  return url
-    ? <img src={url} alt="" draggable={false} className="h-full w-full object-contain drop-shadow-[0_6px_8px_rgba(16,32,74,.22)]" />
-    : <div className="h-[70%] w-[70%] animate-pulse rounded-2xl bg-[#10204a]/8 motion-reduce:animate-none" />;
-}
+interface Props { season: Season | 'all'; onExit: () => void }
 
-interface Props { season: Season | 'all'; onExit: () => void; /** Personaje Rocketbox con ropa 3D (prueba). */ real3d?: boolean }
-
-export default function WearThem({ season, onExit, real3d = false }: Props) {
+export default function WearThem({ season, onExit }: Props) {
   const can = useMemo(() => canRender3D(), []);
   const [seed, setSeed] = useState(() => (Math.random() * 1e9) | 0);
   const outfits = useMemo<Outfit[]>(() => {
@@ -96,7 +78,6 @@ export default function WearThem({ season, onExit, real3d = false }: Props) {
   const [phase, setPhase] = useState<'play' | 'dressed' | 'end'>('play');
   const [words, setWords] = useState(false);
   const [shake, setShake] = useState<string | null>(null);
-  const h = useMemo(heroPx, []);
   const outfit = outfits[oi] as Outfit;
   const step = outfit.steps[si];
   const wearing: Traits = solved || phase !== 'play' ? (step ? step.after : outfit.steps[outfit.steps.length - 1]?.after ?? outfit.start) : step?.before ?? outfit.start;
@@ -104,20 +85,14 @@ export default function WearThem({ season, onExit, real3d = false }: Props) {
   const choices = useMemo(() => (step ? choicesFor(step, outfit.season, outfit.who, seed + oi * 101 + si * 7) : []), [step, outfit, seed, oi, si]);
   const done = outfits.slice(0, oi).reduce((n, o) => n + o.steps.length, 0) + si;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // personaje 3D realista (Rocketbox + prendas 3D); si no se puede, queda la imagen de siempre
+  // personaje 3D realista (Rocketbox + prendas 3D); sus mismos cuerpos hacen los iconos de las tarjetas
   const [real, setReal] = useState<boolean | null>(null);
+  const [stage, setStage] = useState<WearStage | null>(null);
+  const [heroKey, setHeroKey] = useState(0);
   const [oops, setOops] = useState(0);
   const focus = solved && step && phase === 'play' ? focusFor(step.item.key, step.item.slot) : 'full';
 
-  useEffect(() => { acquire(); return () => { release(); if (timer.current) clearTimeout(timer.current); }; }, []);
-  // precarga: el personaje ya vestido con la prenda de este paso, los iconos y el siguiente paso
-  useEffect(() => {
-    if (!can || !step) return;
-    if (!real3d || real !== true) requestHero(step.after, h).catch(() => {});
-    for (const c of choices) requestGarment(iconTraits(c.item, c.color, outfit.who), c.item.layer, 256).catch(() => {});
-    const nx = outfit.steps[si + 1] ?? outfits[oi + 1]?.steps[0];
-    if (nx && (!real3d || real !== true)) requestHero(nx.before, h).catch(() => {});
-  }, [can, step, choices, h, outfit, outfits, oi, si, real, real3d]);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   useEffect(() => { if (phase === 'play' && prompt) say(prompt); }, [prompt, phase]);
 
   const next = useCallback(() => {
@@ -205,11 +180,16 @@ export default function WearThem({ season, onExit, real3d = false }: Props) {
         <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-3 px-[max(10px,env(safe-area-inset-left))] pb-[calc(10px+env(safe-area-inset-bottom))] md:flex-row md:items-stretch md:gap-6 md:px-8">
           {/* personaje */}
           <div className="relative min-h-[34vh] flex-1 md:min-h-0 md:max-w-[48%]">
-            {can && real3d && real !== false
-              ? <RealHero who={outfit.who} traits={wearing} focus={focus} seed={seed} cheer={solved && phase === 'play' ? `${oi}:${si}` : null} oops={oops}
-                  label={`${pron} · ${t(meta.en, meta.es)}`} onState={setReal}
-                  fallback={<Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />} />
-              : <Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />}
+            <RealHero key={heroKey} who={outfit.who} traits={wearing} focus={focus} seed={seed} cheer={solved && phase === 'play' ? `${oi}:${si}` : null} oops={oops}
+              label={`${pron} · ${t(meta.en, meta.es)}`} onState={setReal} onStage={setStage} fallback={<HeroWait />} />
+            {real === false && (
+              <div className="absolute inset-0 grid place-items-center p-4">
+                <div className={cn('max-w-[320px] rounded-[22px] p-4 text-center', glass)}>
+                  <p className="text-[15px] font-black">{t('The 3D person could not load.', 'No se pudo cargar la persona 3D.')}</p>
+                  <button type="button" onClick={() => { setReal(null); setHeroKey((k) => k + 1); }} className="mt-3 h-10 rounded-2xl bg-[#ffd23f] px-5 text-[15px] font-black text-[#10204a] shadow-[0_3px_0_#c79a00]">{t('Try again', 'Reintentar')}</button>
+                </div>
+              </div>
+            )}
           </div>
           {/* frase y tarjetas */}
           <div className="flex min-h-0 flex-col gap-3 md:w-[52%] md:max-w-[680px] md:justify-center">
@@ -246,7 +226,7 @@ export default function WearThem({ season, onExit, real3d = false }: Props) {
                         aria-label={label(c.item, c.color)}
                         className={cn('relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-[22px] bg-white p-2 shadow-[0_6px_0_rgb(16_32_74/0.18)] transition-transform duration-150 active:translate-y-0.5 motion-reduce:transition-none',
                           ok && 'ring-4 ring-[#2fbf71]', bad && 'opacity-45 grayscale', shake === c.id && 'wt-shake')}>
-                        <div className="grid min-h-0 w-full flex-1 place-items-center"><GarmentIcon c={c} who={outfit.who} /></div>
+                        <div className="grid min-h-0 w-full flex-1 place-items-center"><GarmentIcon c={c} who={outfit.who} stage={stage} /></div>
                         {reveal && <span className="mt-1 w-full truncate text-center text-[clamp(11px,1.25vw,15px)] font-black text-[#10204a]">{label(c.item, c.color)}</span>}
                         {ok && <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-[#2fbf71] text-white"><Check size={18} strokeWidth={3} /></span>}
                         {bad && <span className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-[#e5484d] text-white"><X size={18} strokeWidth={3} /></span>}

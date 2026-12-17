@@ -18,7 +18,7 @@ import { makeFabric, type FabricMaterial } from './fabrics';
 
 export type Who = 'man' | 'woman';
 /** Zona a la que mira la cámara. */
-export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc';
+export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc' | 'back';
 
 /**
  * Cuerpos base casi sin ropa (deportistas en traje de baño): las prendas 3D van sobre la piel y el cuerpo que
@@ -317,7 +317,8 @@ export class WearStage {
       this.yaw = this.yawRest; this.yawV = 0;
       this.snapCamera();
     }
-    const animate = !!o.animate && !this.o.reducedMotion;
+    // la prenda se pone al instante: nada de fundidos (se veía como si la ropa se derritiera)
+    const animate = false && !!o.animate;
     const want = outfit(p.index, traits);
     const keys = new Set(want.map((g) => wornKey(g)));
     for (const [k, w] of p.worn) {
@@ -386,6 +387,9 @@ export class WearStage {
     if (err) throw new Error(`GPU: ${err.message}`);
   }
 
+  /** Cuerpo de reposo de una persona (para los iconos de las tarjetas, hechos con su misma ropa). */
+  bodyOf(who: Who): BodyIndex | null { return this.people.get(who)?.index ?? null; }
+
   /** Gesto de alegría (acierto) y sonrisa. */
   celebrate() {
     const c = this.current?.ch;
@@ -404,6 +408,9 @@ export class WearStage {
   }
 
   setFocus(f: Focus) {
+    // la mochila se mira por detrás: el personaje se gira solo y luego vuelve a tres cuartos
+    const back = f === 'back';
+    if (back !== (this.focus === 'back')) { this.yawRest = back ? Math.PI * 0.8 : 0.32; this.idleT = 3; }
     this.focus = f;
     this.frameCamera(false);
   }
@@ -422,7 +429,7 @@ export class WearStage {
       head: [m.headTop - 0.13, 0.52], eyes: [m.eyeY, 0.42], ears: [m.earY + 0.02, 0.5],
       neck: [m.neckY - 0.03, 0.7], top: [(m.neckY + m.waistY) / 2, 1.0], outer: [(m.neckY + m.hipY) / 2 - 0.05, 1.25],
       bottoms: [m.hipY - 0.28, 1.25], feet: [0.2, 0.75], hands: [m.hipY - 0.04, 0.8], carry: [m.hipY - 0.22, 1.35],
-      acc: [H * 0.52, H * 1.14],
+      acc: [H * 0.52, H * 1.14], back: [(m.neckY + m.hipY) / 2, 1.05],
     };
     const [cy, h] = zones[this.focus];
     // en pantallas estrechas también hay que caber a lo ancho (brazos)

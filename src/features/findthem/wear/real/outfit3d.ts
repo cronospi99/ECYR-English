@@ -8,7 +8,7 @@
 import * as T from 'three';
 import type { Traits, WearColor } from '../../traits';
 import {
-  Z, clearOver, relaxEdge, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, rigid, ring, roundedBox, section, shell, skirt, tube,
+  Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, rigid, ring, roundedBox, section, shell, skirt, tube,
   type BodyIndex, type Constraint,
 } from '@/lib/characters/garments';
 
@@ -17,7 +17,7 @@ export type Fabric =
   | 'sneaker' | 'sole' | 'boot' | 'fur' | 'straw' | 'gold' | 'silver' | 'plastic' | 'lens' | 'glass' | 'skin' | 'silk' | 'canvas' | 'rubber';
 
 /** Detalles que el material dibuja (botonera, cremallera, acolchado, puños de canalé, costuras de jean…). */
-export interface Detail { placket?: boolean; zipper?: boolean; quilt?: boolean; rib?: boolean; pocket?: boolean; jeans?: boolean; buttons?: boolean; snaps?: boolean; furTop?: number; stripe?: boolean }
+export interface Detail { placket?: boolean; zipper?: boolean; quilt?: boolean; rib?: boolean; pocket?: boolean; jeans?: boolean; buttons?: boolean; snaps?: boolean; furTop?: number; stripe?: boolean; /** canalé por todo el gorro: centro (x, z) de la cabeza */ ribAll?: [number, number] }
 
 export interface Part {
   geo: T.BufferGeometry;
@@ -443,6 +443,231 @@ function rigidPair(body: BodyIndex, per: { sd: 'L' | 'R'; geo: T.BufferGeometry 
   return out;
 }
 
+// ───────────────────────────── botas de una pieza ─────────────────────────────
+
+interface BootRings { pos: number[]; tri: number[]; near: number[]; cover: number[]; top: { c: T.Vector3; t: T.Vector3; ring: T.Vector3[] } }
+const smooth01 = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/**
+ * Bota de una sola pieza: un barrido de anillos que baja por la pierna desde la caña, dobla en el tobillo y sigue
+ * por el empeine hasta la puntera. Cada anillo toma la silueta real de la pierna o del pie en ese corte, la
+ * suaviza (sin abolladuras) y le suma holgura, así la caña cae recta y la puntera es redonda, sin escalones.
+ */
+function bootRings(body: BodyIndex, sd: 'L' | 'R', o: { topS: number; off: number; ease: number; soleH: number; toeLift: number; wall: number }): BootRings {
+  const g0 = ground(body);
+  const leg = body.marks.leg[sd];
+  const last = footLast(body, sd);
+  const isL = sd === 'L';
+  const K = 64;
+  const P = (i: number) => new T.Vector3(body.pos[i * 3]!, body.pos[i * 3 + 1]!, body.pos[i * 3 + 2]!);
+  const knee = leg[1]!, ank = leg[2]!;
+  const topP = knee.clone().lerp(ank, o.topS - 1);
+  const yTop = topP.y;
+  const near: number[] = [];
+  for (let i = 0; i < body.n; i++) {
+    const s = body.legS[i]!;
+    if (s >= 1 && (body.pos[i * 3]! >= 0) === isL && body.pos[i * 3 + 1]! < yTop + 0.06) near.push(i);
+  }
+  // 1) camino: centro de la pierna de arriba al tobillo, luego centro del pie hasta la punta
+  const path: T.Vector3[] = [];
+  const shinSteps = Math.max(4, Math.round((yTop - ank.y) / 0.02));
+  for (let k = 0; k <= shinSteps; k++) {
+    const y = yTop + 0.012 - (k / shinSteps) * (yTop + 0.012 - ank.y);
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (const i of near) {
+      if (body.legS[i]! > 2.0 || Math.abs(body.pos[i * 3 + 1]! - y) > 0.009) continue;
+      const x = body.pos[i * 3]!, z = body.pos[i * 3 + 2]!;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+    }
+    const axis = knee.clone().lerp(ank, Math.min(1, Math.max(0, (knee.y - y) / (knee.y - ank.y))));
+    path.push(isFinite(x0) ? new T.Vector3((x0 + x1) / 2, y, (z0 + z1) / 2) : axis.setY(y));
+  }
+  const N = last.secs.length - 1;
+  for (let k = Math.round(N * 0.52); k <= N; k++) {
+    const s = last.secs[k]!, u = k / N;
+    const c = last.dir.clone().multiplyScalar(last.t0 + u * last.L).addScaledVector(last.lat, (s.lo + s.hi) / 2);
+    c.y = g0 + o.soleH * 0.5 + (s.top - g0 - o.soleH * 0.5) * 0.5;
+    path.push(c);
+  }
+  // remuestreo uniforme y curva suave en el tobillo
+  const cum = [0];
+  for (let i = 1; i < path.length; i++) cum.push(cum[i - 1]! + path[i]!.distanceTo(path[i - 1]!));
+  const total = cum[cum.length - 1]!, step = 0.0055, M = Math.max(8, Math.round(total / step));
+  let pts: T.Vector3[] = [];
+  for (let j = 0, s = 0; j <= M; j++) {
+    const d = (j / M) * total;
+    while (s < cum.length - 2 && cum[s + 1]! < d) s++;
+    const f = (d - cum[s]!) / Math.max(1e-6, cum[s + 1]! - cum[s]!);
+    pts.push(path[s]!.clone().lerp(path[s + 1]!, Math.min(1, Math.max(0, f))));
+  }
+  for (let it = 0; it < 220; it++) {
+    const cp = pts.map((p) => p.clone());
+    for (let i = 2; i < pts.length - 2; i++) pts[i] = cp[i - 1]!.clone().add(cp[i]!.clone().multiplyScalar(2)).add(cp[i + 1]!).multiplyScalar(0.25);
+  }
+  // 2) marcos que no giran sobre sí mismos (el "frente" de cada anillo apunta a la puntera)
+  const tan = pts.map((_, i) => pts[Math.min(pts.length - 1, i + 1)]!.clone().sub(pts[Math.max(0, i - 1)]!).normalize());
+  // los primeros puntos quedan fijos al suavizar: su dirección es la de la caña de debajo
+  for (let i = 0; i < 4; i++) tan[i] = tan[4]!.clone();
+  const nor: T.Vector3[] = [], bin: T.Vector3[] = [];
+  let nPrev = last.dir.clone();
+  for (let i = 0; i < pts.length; i++) {
+    const t = tan[i]!;
+    const nn = nPrev.clone().addScaledVector(t, -nPrev.dot(t)).normalize();
+    nor.push(nn); bin.push(t.clone().cross(nn).normalize()); nPrev = nn;
+  }
+  // 3) cada vértice del cuerpo va al anillo más cercano; cada anillo mide su silueta
+  const owner = new Map<number, number>();
+  for (const i of near) {
+    const p = P(i);
+    if (p.y > yTop + 0.02) continue;
+    let bi = -1, bdist = Infinity;
+    for (let j = 0; j < pts.length; j++) { const d = p.distanceToSquared(pts[j]!); if (d < bdist) { bdist = d; bi = j; } }
+    owner.set(i, bi);
+  }
+  const byRing: number[][] = pts.map(() => []);
+  for (const [i, j] of owner) for (let q = Math.max(0, j - 4); q <= Math.min(pts.length - 1, j + 4); q++) byRing[q]!.push(i);
+  const R: Float32Array[] = [];
+  for (let j = 0; j < pts.length; j++) {
+    const r = new Float32Array(K).fill(-1);
+    const c = pts[j]!, t = tan[j]!, nn = nor[j]!, bb = bin[j]!;
+    for (const i of byRing[j]!) {
+      const d = P(i).sub(c);
+      if (Math.abs(d.dot(t)) > 0.018) continue;
+      const a = d.dot(nn), b = d.dot(bb);
+      const k = ((Math.round((Math.atan2(b, a) / (Math.PI * 2)) * K) % K) + K) % K;
+      r[k] = Math.max(r[k]!, Math.hypot(a, b));
+    }
+    // huecos: interpola entre vecinos con dato
+    const have = [...r.keys()].filter((k) => r[k]! > 0);
+    if (!have.length) { R.push(j ? Float32Array.from(R[j - 1]!) : new Float32Array(K).fill(0.04)); continue; }
+    for (let k = 0; k < K; k++) {
+      if (r[k]! > 0) continue;
+      let a = k, b = k;
+      while (r[((a % K) + K) % K]! <= 0) a--;
+      while (r[b % K]! <= 0) b++;
+      const ra = r[((a % K) + K) % K]!, rb = r[b % K]!;
+      r[k] = ra + (rb - ra) * ((k - a) / (b - a));
+    }
+    // sin entrantes (una bota no se mete entre los dedos ni en los tendones) y borde suave
+    for (let it = 0; it < 10; it++) for (let k = 0; k < K; k++) r[k] = Math.max(r[k]!, (r[(k + K - 1) % K]! + r[(k + 1) % K]!) / 2);
+    for (let it = 0; it < 6; it++) { const cp = Float32Array.from(r); for (let k = 0; k < K; k++) r[k] = (cp[(k + K - 1) % K]! + 2 * cp[k]! + cp[(k + 1) % K]!) / 4; }
+    R.push(r);
+  }
+  // la caña no sigue los bultos de la pantorrilla: cada anillo es al menos tan ancho como los de debajo (cae
+  // recta desde el borde y se estrecha hacia el tobillo, como una bota de verdad)
+  const ankIdx0 = pts.reduce((bi, p, i) => (Math.abs(p.y - ank.y) < Math.abs(pts[bi]!.y - ank.y) ? i : bi), 0);
+  for (let j = ankIdx0 - 1; j >= 0; j--) for (let k = 0; k < K; k++) R[j]![k] = Math.max(R[j]![k]!, R[j + 1]![k]! * 0.995);
+  for (let it = 0; it < 24; it++) {
+    const cp = R.map((r) => Float32Array.from(r));
+    for (let j = 0; j < R.length - 1; j++) for (let k = 0; k < K; k++) R[j]![k] = (cp[Math.max(0, j - 1)]![k]! + 2 * cp[j]![k]! + cp[j + 1]![k]!) / 4;
+  }
+  // 4) holgura: la caña cae más recta y redonda que la pierna
+  const ankIdx = pts.reduce((bi, p, i) => (Math.abs(p.y - ank.y) < Math.abs(pts[bi]!.y - ank.y) ? i : bi), 0);
+  const groundAt = (p: T.Vector3) => {
+    const u = (p.dot(last.dir) - last.t0) / last.L;
+    return g0 + o.soleH * 0.55 + o.toeLift * Math.pow(Math.max(0, (u - 0.78) / 0.22), 2);
+  };
+  const ringPts = (j: number, extra = 0, scale = 1, along = 0) => {
+    const r = R[j]!, c = pts[j]!.clone().addScaledVector(tan[j]!, along);
+    const shaft = j < ankIdx ? smooth01(ankIdx, 0, j) : 0;
+    let mean = 0; for (let k = 0; k < K; k++) mean += r[k]!; mean /= K;
+    const out: T.Vector3[] = [];
+    for (let k = 0; k < K; k++) {
+      const a = (k / K) * Math.PI * 2;
+      const rr = ((r[k]! * (1 - 0.55 * shaft) + mean * 0.55 * shaft) + o.off + o.ease * shaft + extra) * scale;
+      const p = c.clone().addScaledVector(nor[j]!, Math.cos(a) * rr).addScaledVector(bin[j]!, Math.sin(a) * rr);
+      p.y = Math.max(p.y, groundAt(p));
+      out.push(p);
+    }
+    return out;
+  };
+  const rings: T.Vector3[][] = [];
+  // borde de arriba con grosor: cara interior, canto redondeado, cara exterior
+  const w = o.wall;
+  rings.push(ringPts(0, -w, 1, 0.035), ringPts(0, -w, 1, 0.004), ringPts(0, -w * 0.5, 1, -0.0025));
+  for (let j = 0; j < pts.length; j++) rings.push(ringPts(j));
+  // puntera redonda
+  const lastJ = pts.length - 1;
+  for (const f of [0.35, 0.62, 0.82, 0.94]) rings.push(ringPts(lastJ, 0, Math.sqrt(1 - f * f) * 0.98 + 0.02, (f * (R[lastJ]!.reduce((a, b) => a + b, 0) / K + o.off)) * 0.9));
+  // relaja la malla (quita pliegues donde los anillos se juntan, en el empeine) sin mover el borde de arriba
+  for (let it = 0; it < 8; it++) {
+    const cp = rings.map((r) => r.map((p) => p.clone()));
+    for (let j = 4; j < rings.length - 1; j++) for (let k = 0; k < K; k++) {
+      const p = cp[j - 1]![k]!.clone().add(cp[j + 1]![k]!).add(cp[j]![(k + 1) % K]!).add(cp[j]![(k + K - 1) % K]!).multiplyScalar(0.25);
+      const q = rings[j]![k]!.lerp(p, 0.5);
+      q.y = Math.max(q.y, groundAt(q));
+    }
+  }
+  const pos: number[] = [];
+  for (const r of rings) for (const p of r) pos.push(p.x, p.y, p.z);
+  const tri: number[] = [];
+  for (let j = 0; j < rings.length - 1; j++) for (let k = 0; k < K; k++) {
+    const a = j * K + k, b = j * K + ((k + 1) % K), c = a + K, d = b + K;
+    const ac = rings[j]![k]!.distanceToSquared(rings[j + 1]![(k + 1) % K]!), bd = rings[j]![(k + 1) % K]!.distanceToSquared(rings[j + 1]![k]!);
+    if (ac < bd) tri.push(a, c, d, a, d, b); else tri.push(a, c, b, b, c, d);
+  }
+  const tip = rings.length - 1;
+  let cx = 0, cy = 0, cz = 0;
+  for (const p of rings[tip]!) { cx += p.x; cy += p.y; cz += p.z; }
+  const ci = pos.length / 3;
+  pos.push(cx / K, cy / K, cz / K);
+  for (let k = 0; k < K; k++) tri.push(tip * K + k, ci, tip * K + ((k + 1) % K));
+  // por fuera: volumen positivo
+  let vol = 0;
+  const v = (i: number) => new T.Vector3(pos[i * 3]!, pos[i * 3 + 1]!, pos[i * 3 + 2]!);
+  for (let q = 0; q < tri.length; q += 3) vol += v(tri[q]!).dot(v(tri[q + 1]!).cross(v(tri[q + 2]!)));
+  if (vol < 0) for (let q = 0; q < tri.length; q += 3) { const t = tri[q]!; tri[q] = tri[q + 2]!; tri[q + 2] = t; }
+  // lo que queda dentro de la bota no se dibuja
+  const cover = near.filter((i) => body.pos[i * 3 + 1]! < yTop - 0.012);
+  return { pos, tri, near, cover, top: { c: pts[0]!.clone(), t: tan[0]!.clone(), ring: rings[3]! } };
+}
+
+/** Las dos botas (izquierda y derecha) en una geometría con piel, y el borde de arriba de cada una. */
+function bootPair(body: BodyIndex, o: Parameters<typeof bootRings>[2]) {
+  const both = (['L', 'R'] as const).map((sd) => bootRings(body, sd, o));
+  const pos: number[] = [], tri: number[] = [], near: number[] = [], cover: number[] = [];
+  for (const b of both) {
+    const base = pos.length / 3;
+    pos.push(...b.pos);
+    for (const t of b.tri) tri.push(t + base);
+    near.push(...b.near); cover.push(...b.cover);
+  }
+  const g = skinnedFromBody(body, pos, tri, near);
+  g.userData.cover = Uint32Array.from(cover);
+  return { g, tops: both.map((b) => b.top), near };
+}
+
+/** Puño de borrego enrollado sobre el borde de la caña: mechones cortos, sin pinchos. */
+function furCuff(body: BodyIndex, tops: ReturnType<typeof bootPair>['tops'], near: number[], r0: number) {
+  const pos: number[] = [], tri: number[] = [];
+  const Q = 12;
+  for (const top of tops) {
+    const K = top.ring.length, base = pos.length / 3;
+    let cx = 0, cz = 0; for (const p of top.ring) { cx += p.x; cz += p.z; } cx /= K; cz /= K;
+    for (let k = 0; k < K; k++) {
+      const p = top.ring[k]!;
+      const out = new T.Vector3(p.x - cx, 0, p.z - cz).normalize();
+      // grosor del rizo que varía un poco alrededor (lana natural)
+      const rr = r0 * (1 + 0.12 * Math.sin(k * 1.7) * Math.cos(k * 0.63) + 0.06 * Math.sin(k * 3.1));
+      const c = p.clone().addScaledVector(out, -rr * 0.2).addScaledVector(top.t, -rr * 0.45);
+      for (let q = 0; q < Q; q++) {
+        const a = (q / Q) * Math.PI * 2;
+        const lump = 1 + 0.08 * Math.sin(a * 3 + k * 0.9);
+        pos.push(...c.clone().addScaledVector(out, Math.cos(a) * rr * lump).addScaledVector(top.t, -Math.sin(a) * rr * 1.15 * lump).toArray());
+      }
+    }
+    for (let k = 0; k < K; k++) for (let q = 0; q < Q; q++) {
+      const a = base + k * Q + q, b = base + k * Q + ((q + 1) % Q), c = base + ((k + 1) % K) * Q + q, d = base + ((k + 1) % K) * Q + ((q + 1) % Q);
+      tri.push(a, b, c, b, d, c);
+    }
+  }
+  let vol = 0;
+  const v = (i: number) => new T.Vector3(pos[i * 3]!, pos[i * 3 + 1]!, pos[i * 3 + 2]!);
+  for (let q = 0; q < tri.length; q += 3) vol += v(tri[q]!).dot(v(tri[q + 1]!).cross(v(tri[q + 2]!)));
+  if (vol < 0) for (let q = 0; q < tri.length; q += 3) { const t = tri[q]!; tri[q] = tri[q + 2]!; tri[q + 2] = t; }
+  return skinnedFromBody(body, pos, tri, near);
+}
+
 function shoeParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.shoes === 'sneakers') {
@@ -460,17 +685,19 @@ function shoeParts(body: BodyIndex, t: Traits): Part[] {
     const winter = !!t.winterBoots;
     const c = hex(t.bootsColor, 0x6b4528);
     const s = shoe(body, winter ? 'winter-boots' : 'ankle-boots', { off: winter ? 0.012 : 0.009, soleH: winter ? 0.034 : 0.024, collar: 0.03, toeLift: 0.008 });
-    // caña: de la horma hacia arriba, ajustada a la pierna y lisa
-    const shaft = geo(body, winter ? 'winter-boots-shaft' : 'ankle-boots-shaft', () => shell(body, {
-      // la caña baja hasta el empeine (por dentro de la horma), así no queda piel entre la caña y el pie;
-      // solo el borde de arriba se abre (el forro de piel), el de abajo queda ceñido
-      keep: [Z.legFrom(winter ? 1.38 : 1.66), Z.legUpTo(winter ? 2.2 : 2.12)],
-      offset: (v, e) => (winter ? (v.leg < 1.75 ? 0.013 + 0.012 * Math.max(0, 1 - e / 0.06) : 0.0115) : (v.leg < 1.85 ? 0.0095 + 0.002 * Math.max(0, 1 - e / 0.02) : 0.0085)),
-      thick: winter ? 0.008 : 0.004, subdiv: true, smooth: 8, minGap: winter ? 0.011 : 0.008,
-    }));
+    // bota de una pieza (caña, tobillo y empeine sin costuras ni escalones) sobre la suela de siempre
+    const o = winter
+      ? { topS: 1.4, off: 0.011, ease: 0.012, soleH: 0.034, toeLift: 0.008, wall: 0.006 }
+      : { topS: 1.72, off: 0.0065, ease: 0.0015, soleH: 0.024, toeLift: 0.008, wall: 0.0035 };
+    let made: ReturnType<typeof bootPair> | null = null;
+    const key = winter ? 'winter-boots-v2' : 'ankle-boots-v2';
+    const boot = geo(body, key, () => (made = bootPair(body, o)).g);
     const fabric: Fabric = winter ? 'suede' : 'boot';
-    if (shaft) parts.push({ geo: shaft, fabric, color: c, detail: winter ? { furTop: 0.035 } : undefined });
-    if (s.upper) parts.push({ geo: s.upper, fabric, color: c });
+    if (boot) parts.push({ geo: boot, fabric, color: c });
+    if (winter) {
+      const cuff = geo(body, `${key}-fur`, () => { const m = made ?? bootPair(body, o); return furCuff(body, m.tops, m.near, 0.0115); });
+      if (cuff) parts.push({ geo: cuff, fabric: 'fur', color: 0xeee6d8 });
+    }
     if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: winter ? 0x2a2420 : 0x3a2a1e });
   }
   return parts;
@@ -519,24 +746,37 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
       if (made.hair) out.userData.hairSquash = made.hair;
       return out;
     });
-    if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
+    const ribAll: [number, number] = [hc.x, hc.z];
+    if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { ribAll } });
     const cf = geo(body, 'beanie-cuff', () => rigid(body, (made ?? mk()).cuff, [['Head', 1]]));
-    if (cf) parts.push({ geo: cf, fabric: 'knit', color: c, detail: { rib: true } });
+    if (cf) parts.push({ geo: cf, fabric: 'knit', color: c, detail: { ribAll } });
   } else if (t.hat === 'cap') {
     const c = hex(t.hatColor, 0x2c5fa8);
     const g = geo(body, 'cap', () => {
       const at = new T.Vector3(hc.x, m.eyeY + 0.05, hc.z - 0.006);
       const rx = hr.x * 1.03 + 0.004, rz = hr.z * 1.02 + 0.004, ry = m.headTop - at.y + 0.012;
       const crown = place(cap(rx, ry, rz, Math.PI / 2), at, -0.1);
+      // visera cosida al borde de la copa: su lado de dentro sigue la curva de la copa (sin hueco en las esquinas)
+      const bw = rx * 0.8, zin = (x: number) => rz * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
+      const z0 = zin(bw), reach = rz + 0.082;
       const sh = new T.Shape();
-      sh.absellipse(0, 0, rx * 0.82, 0.085, 0, Math.PI, false, 0);
-      const brim = new T.ExtrudeGeometry(sh, { depth: 0.004, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 24 });
-      brim.rotateX(Math.PI / 2); // la media elipse apunta a +z
-      // curva del ala
+      const K = 32;
+      for (let k = 0; k <= K; k++) {
+        const x = bw - (2 * bw * k) / K;
+        const y = z0 + (reach - z0) * Math.sqrt(Math.max(0, 1 - (x / bw) ** 2));
+        if (k === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
+      }
+      for (let k = 0; k <= K; k++) { const x = -bw + (2 * bw * k) / K; sh.lineTo(x, zin(x) - 0.008); }
+      const brim = new T.ExtrudeGeometry(sh, { depth: 0.0035, bevelEnabled: true, bevelThickness: 0.0014, bevelSize: 0.0014, bevelSegments: 2, curveSegments: 24 });
+      brim.rotateX(Math.PI / 2); // la forma queda tendida hacia +z
+      // la visera baja un poco hacia delante y se curva a los lados
       const bp = brim.attributes.position as T.BufferAttribute;
-      for (let i = 0; i < bp.count; i++) bp.setY(i, bp.getY(i) - 0.35 * bp.getX(i) * bp.getX(i));
+      for (let i = 0; i < bp.count; i++) {
+        const x = bp.getX(i), z = bp.getZ(i);
+        bp.setY(i, bp.getY(i) - 0.16 * Math.max(0, z - zin(x)) - 0.3 * x * x);
+      }
       brim.computeVertexNormals();
-      place(brim, new T.Vector3(at.x, at.y - 0.002, at.z + rz * 0.86), -0.18);
+      place(brim, new T.Vector3(at.x, at.y + 0.001, at.z), -0.1);
       const button = place(new T.SphereGeometry(0.0075, 12, 8), new T.Vector3(at.x, at.y + ry * 0.985, at.z - 0.004), -0.1);
       return rigid(body, merge([crown, brim, button]), [['Head', 1]]);
     });
@@ -587,45 +827,95 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
   if (t.glasses && t.glasses !== 'none') {
     const sun = t.glasses === 'sun';
     const round = t.glasses === 'round';
-    const g = geo(body, `glasses-${t.glasses}`, () => {
-      const ez = m.eyeZ + 0.014, ey = m.eyeY - 0.002, ex = m.eyeX;
-      const rw = sun ? 0.027 : 0.022, rh = sun ? 0.022 : round ? 0.022 : 0.017;
-      const rim = (s: number) => {
-        const pts: T.Vector3[] = [];
-        for (let k = 0; k < 24; k++) {
-          const a = (k / 24) * Math.PI * 2;
-          // forma: redonda o "cuadrada" redondeada (superelipse)
-          const p = round ? 2 : 4;
-          const cx = Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 2 / p), cy = Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 2 / p);
-          pts.push(new T.Vector3(s * ex + cx * rw, ey + cy * rh, ez - 0.004 * cx * cx));
+    const g = geo(body, `glasses-v2-${t.glasses}`, () => {
+      // gafas de verdad: montura de pasta con grosor y bisel (o de alambre en las redondas), puente, bisagras,
+      // patillas que bajan por detrás de la oreja y lentes curvas; el frente se curva con la cara
+      const ez = m.eyeZ + 0.015, ey = m.eyeY - 0.002;
+      const rw = sun ? 0.0265 : round ? 0.021 : 0.0225, rh = sun ? 0.021 : round ? 0.021 : 0.0165;
+      const fw = sun ? 0.0048 : round ? 0 : 0.0036, depth = sun ? 0.0042 : 0.0034;
+      const ex = Math.max(m.eyeX, rw + fw + (round ? 0.0075 : 0.0055));
+      const pw = round ? 2 : sun ? 3.4 : 4.2;
+      const curve = (x: number) => -2.6 * x * x;
+      const outline = (s: number, gw: number, gh: number, n = 48) => {
+        const pts: T.Vector2[] = [];
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * Math.PI * 2;
+          const cx = Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 2 / pw), cy = Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 2 / pw);
+          // las de sol, más anchas arriba (forma de "wayfarer"); las cuadradas, un poco caídas por fuera
+          const wide = sun ? 1 + 0.07 * cy : 1;
+          const drop = !round ? -0.08 * gh * Math.max(0, s * cx) * Math.max(0, -cy) : 0;
+          pts.push(new T.Vector2(s * ex + cx * gw * wide, ey + cy * gh + drop));
         }
-        return tube(pts, sun ? 0.0022 : 0.0016, 48, 6, true);
+        return pts;
       };
-      const bridge = tube([new T.Vector3(ex - rw, ey + 0.004, ez), new T.Vector3(0, ey + 0.008, ez + 0.002), new T.Vector3(-ex + rw, ey + 0.004, ez)], 0.0014, 12, 6);
-      const temple = (s: number) => tube([new T.Vector3(s * (ex + rw), ey + 0.003, ez - 0.002), new T.Vector3(s * (m.earX + 0.004), m.earY + 0.012, (ez + m.earZ) / 2), new T.Vector3(s * (m.earX - 0.004), m.earY + 0.004, m.earZ - 0.012)], 0.0014, 16, 6);
-      const lens = (s: number) => {
-        const shp = new T.Shape();
-        const p = round ? 2 : 4;
-        for (let k = 0; k <= 32; k++) {
-          const a = (k / 32) * Math.PI * 2;
-          const cx = Math.sign(Math.cos(a)) * Math.pow(Math.abs(Math.cos(a)), 2 / p), cy = Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 2 / p);
-          if (k === 0) shp.moveTo(cx * rw * 0.97, cy * rh * 0.97); else shp.lineTo(cx * rw * 0.97, cy * rh * 0.97);
+      const bend = (g: T.BufferGeometry, renorm = true) => {
+        const p = g.attributes.position as T.BufferAttribute;
+        for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + curve(p.getX(i)));
+        if (renorm) g.computeVertexNormals();
+        return g;
+      };
+      const front: T.BufferGeometry[] = [];
+      if (!round) {
+        for (const sd of [1, -1]) {
+          const outer = outline(sd, rw + fw, rh + fw * (sun ? 1.15 : 1));
+          const shp = new T.Shape(outer);
+          shp.holes.push(new T.Path(outline(sd, rw, rh).reverse()));
+          front.push(new T.ExtrudeGeometry(shp, { depth, bevelEnabled: true, bevelThickness: 0.0008, bevelSize: 0.0007, bevelSegments: 2, curveSegments: 6 }).translate(0, 0, ez - depth));
+          // bisagra y tope: el frente se prolonga hacia atrás en el canto exterior
+          front.push(new T.BoxGeometry(0.004, sun ? 0.007 : 0.0055, 0.011).translate(sd * (ex + rw + fw * 0.6), ey + rh * 0.45, ez - depth - 0.004));
         }
-        const lg = new T.ShapeGeometry(shp, 1);
+        // puente de pasta: un arco entre los dos aros
+        const hw = ex - rw - fw * 0.4, br: T.Vector2[] = [];
+        for (let k = 0; k <= 16; k++) { const x = -hw + (2 * hw * k) / 16, c = 1 - (x / hw) ** 2; br.push(new T.Vector2(x, ey + rh * 0.42 + 0.0045 * c)); }
+        for (let k = 16; k >= 0; k--) { const x = -hw + (2 * hw * k) / 16, c = 1 - (x / hw) ** 2; br.push(new T.Vector2(x, ey + rh * 0.42 - (sun ? 0.0075 : 0.006) + 0.0055 * c)); }
+        front.push(new T.ExtrudeGeometry(new T.Shape(br), { depth, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0005, bevelSegments: 1 }).translate(0, 0, ez - depth));
+      } else {
+        // redondas de alambre fino, con plaquetas en la nariz
+        for (const sd of [1, -1]) {
+          const pts = outline(sd, rw, rh, 40).map((v) => new T.Vector3(v.x, v.y, ez - 0.001));
+          front.push(tube(pts, 0.0012, 64, 6, true));
+          front.push(tube([new T.Vector3(sd * (ex + rw), ey + 0.004, ez - 0.001), new T.Vector3(sd * (ex + rw + 0.003), ey + 0.005, ez - 0.006)], 0.0011, 4, 6));
+          front.push(place(new T.SphereGeometry(0.0032, 10, 8).scale(0.55, 1, 0.4), new T.Vector3(sd * (ex - rw * 0.85), ey - 0.007, ez - 0.008)));
+        }
+        front.push(tube([new T.Vector3(ex - rw, ey + 0.003, ez - 0.001), new T.Vector3(0, ey + 0.009, ez + 0.0015), new T.Vector3(-ex + rw, ey + 0.003, ez - 0.001)], 0.0011, 16, 6));
+      }
+      const fr = bend(merge(front), false);
+      // patillas: rectas hasta la oreja y luego bajan por detrás de ella
+      const tw = round ? 0.0011 : sun ? 0.0021 : 0.0017;
+      const temple = (sd: number) => {
+        const x0 = sd * (ex + rw + fw * 0.6), z0 = ez - depth - 0.009 + curve(x0);
+        return tube([
+          new T.Vector3(x0, ey + rh * 0.45, z0),
+          new T.Vector3(sd * (m.earX + 0.0045), m.earY + 0.016, (z0 + m.earZ) / 2),
+          new T.Vector3(sd * (m.earX + 0.002), m.earY + 0.012, m.earZ - 0.006),
+          new T.Vector3(sd * (m.earX - 0.002), m.earY - 0.002, m.earZ - 0.017),
+          new T.Vector3(sd * (m.earX - 0.004), m.earY - 0.016, m.earZ - 0.019),
+        ], tw, 28, 8);
+      };
+      const lens = (sd: number) => {
+        const shp = new T.Shape(outline(sd, rw * (round ? 0.985 : 1.01), rh * (round ? 0.985 : 1.01), 40));
+        const lg = new T.ShapeGeometry(shp, 2);
         const lp = lg.attributes.position as T.BufferAttribute;
-        for (let i = 0; i < lp.count; i++) lp.setZ(i, -0.004 * Math.pow(lp.getX(i) / rw, 2));
-        lg.computeVertexNormals();
-        return lg.translate(s * ex, ey, ez);
+        // lente ligeramente abombada hacia fuera
+        for (let i = 0; i < lp.count; i++) {
+          const dx = (lp.getX(i) - sd * ex) / rw, dy = (lp.getY(i) - ey) / rh;
+          lp.setZ(i, ez - depth * 0.45 + 0.0012 * (1 - Math.min(1, dx * dx + dy * dy)));
+        }
+        return bend(lg);
       };
       return {
-        frame: rigid(body, merge([rim(1), rim(-1), bridge, temple(1), temple(-1)]), [['Head', 1]]),
+        frame: rigid(body, merge([fr, temple(1), temple(-1)]), [['Head', 1]]),
         lenses: rigid(body, merge([lens(1), lens(-1)]), [['Head', 1]]),
       } as unknown as T.BufferGeometry;
     }) as unknown as { frame: T.BufferGeometry; lenses: T.BufferGeometry } | null;
     if (g) {
-      parts.push({ geo: g.frame, fabric: 'plastic', color: sun ? 0x141416 : round ? 0x8a5a2b : 0x1d1e22 });
+      parts.push({ geo: g.frame, fabric: round ? 'gold' : 'plastic', color: sun ? 0x121214 : round ? 0xb88a4a : 0x1c1d21 });
       parts.push({ geo: g.lenses, fabric: sun ? 'lens' : 'glass', color: sun ? 0x1b2228 : 0xffffff, order: 2 });
     }
+  }
+  if (t.headband) {
+    const g = geo(body, 'headband', () => rigid(body, headbandGeo(body), [['Head', 1]]));
+    if (g) parts.push({ geo: g, fabric: 'silk', color: hex(t.headband, 0xe48aa6) });
   }
   if (t.earrings) {
     const g = geo(body, 'earrings', () => {
@@ -655,17 +945,84 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
   }
   if (t.tie && !t.outer) {
     const c = hex(t.tie, 0xb3262e);
-    const g = geo(body, 'tie', () => {
+    const g = geo(body, `tie:${t.top}:${t.bottoms}`, () => {
       const e = section(body, m.chestY, 0.03, false);
-      return shell(body, { keep: [Z.below(m.neckY - 0.055), Z.above(m.waistY + 0.01), Z.strip(m, 0.016, 0.038), Z.front(e.cz)], offset: 0.0125, thick: 0.003 });
+      // punta en V (como una corbata de verdad), no cortada en recto
+      const tipY = m.waistY - 0.004;
+      const point = (v: { p: T.Vector3 }) => tipY + Math.abs(v.p.x) * 0.95 - v.p.y;
+      // la camisa cae desde el pecho y queda por fuera del cuerpo: la corbata va siempre por encima de ella
+      const shirt = cloudOf(bindPts(under, (x, y, z) => Math.abs(x) < 0.09 && y < m.neckY && y > m.waistY - 0.06 && z > e.cz), 0.02);
+      const over = (p: T.Vector3) => {
+        let top = -Infinity;
+        around(shirt, p.x, p.y, p.z, 0.03, (qx, qy, qz) => { if (Math.hypot(qx - p.x, qy - p.y) < 0.024) top = Math.max(top, qz); });
+        if (top > p.z - 0.004) p.z = top + 0.004;
+      };
+      return shell(body, { keep: [Z.below(m.neckY - 0.055), point, Z.strip(m, 0.016, 0.038), Z.front(e.cz)], offset: 0.0125, thick: 0.003, subdiv: true, shape: over });
     });
     if (g) parts.push({ geo: g, fabric: 'silk', color: c, detail: { stripe: true } });
     const knot = geo(body, 'tie-knot', () => {
       const e = section(body, m.neckY - 0.04, 0.012, false);
-      const k = new T.SphereGeometry(0.016, 14, 10).scale(1, 1.15, 0.7);
+      // nudo de corbata: trapecio redondeado, más ancho arriba
+      const k = new T.CylinderGeometry(0.019, 0.0115, 0.032, 16, 3).scale(1, 1, 0.55);
+      const kp = k.attributes.position as T.BufferAttribute;
+      for (let i = 0; i < kp.count; i++) kp.setZ(i, kp.getZ(i) + 0.004 * (1 - (kp.getX(i) / 0.019) ** 2));
+      k.computeVertexNormals();
       return rigid(body, place(k, new T.Vector3(0, m.neckY - 0.042, e.cz + e.rz + 0.012)), [['Spine2', 0.5], ['Neck', 0.5]]);
     });
     if (knot) parts.push({ geo: knot, fabric: 'silk', color: c });
+  }
+  if (t.bowTie && !t.outer) {
+    const c = hex(t.bowTie, 0xb3262e);
+    const g = geo(body, 'bowtie', () => {
+      // dos alas fruncidas en el centro y un nudo, bajo el cuello de la camisa
+      const e = section(body, m.neckY - 0.04, 0.012, false);
+      const at = new T.Vector3(0, m.neckY - 0.038, e.cz + e.rz + 0.013);
+      const wing = (sd: number) => {
+        const w = new T.SphereGeometry(1, 28, 18);
+        const wp = w.attributes.position as T.BufferAttribute;
+        for (let i = 0; i < wp.count; i++) {
+          const x = wp.getX(i), y = wp.getY(i), z = wp.getZ(i);
+          const u = (x + 1) / 2; // 0 junto al nudo, 1 en la punta
+          const flare = 0.32 + 0.68 * Math.pow(Math.sin(Math.min(1, u * 1.15) * Math.PI / 2), 0.8);
+          const pleat = 1 + 0.06 * Math.cos(y * Math.PI * 3) * u;
+          wp.setXYZ(i, sd * (0.006 + u * 0.05), y * 0.023 * flare * pleat, z * 0.008 * (0.7 + 0.3 * u) - 0.004 * u * u);
+        }
+        w.computeVertexNormals();
+        if (sd < 0) { const ix = w.index!; for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, a); } w.computeVertexNormals(); }
+        return w;
+      };
+      const knot = new T.SphereGeometry(1, 18, 12).scale(0.0105, 0.0125, 0.0085);
+      return { wings: rigid(body, merge([wing(1), wing(-1)]).translate(at.x, at.y, at.z), [['Spine2', 0.5], ['Neck', 0.5]]), knot: rigid(body, knot.translate(at.x, at.y, at.z + 0.003), [['Spine2', 0.5], ['Neck', 0.5]]) } as unknown as T.BufferGeometry;
+    }) as unknown as { wings: T.BufferGeometry; knot: T.BufferGeometry } | null;
+    if (g) {
+      parts.push({ geo: g.wings, fabric: 'silk', color: c });
+      parts.push({ geo: g.knot, fabric: 'silk', color: c });
+    }
+  }
+  if (t.bracelet) {
+    const gold = t.bracelet === 'gold';
+    const g = geo(body, 'bracelet', () => {
+      // eslabones de cadena alrededor de la muñeca derecha, un poco sueltos
+      const a = m.arm.R[1]!, b = m.arm.R[2]!;
+      const axis = b.clone().sub(a).normalize();
+      const at = a.clone().lerp(b, 0.9);
+      const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), axis);
+      const r = m.wristRadius + 0.0045, L = 26;
+      const links: T.BufferGeometry[] = [];
+      for (let k = 0; k < L; k++) {
+        const ang = (k / L) * Math.PI * 2;
+        const l = new T.TorusGeometry(0.0034, 0.0011, 6, 14).scale(1.35, 1, 1);
+        if (k % 2) l.rotateX(Math.PI / 2);
+        l.rotateZ(ang + Math.PI / 2);
+        l.translate(Math.cos(ang) * r * 1.12, Math.sin(ang) * r * 0.92, 0);
+        links.push(l);
+      }
+      const charm = new T.SphereGeometry(0.003, 10, 8).translate(r * 1.12 + 0.002, 0, 0.004);
+      const g0 = merge([...links, charm]);
+      g0.applyQuaternion(q); g0.translate(at.x, at.y, at.z);
+      return rigid(body, g0, [['R_Forearm', 1]]);
+    });
+    if (g) parts.push({ geo: g, fabric: gold ? 'gold' : 'silver', color: gold ? 0xd9a74a : 0xc8ccd2 });
   }
   if (t.necklace) {
     const metal: Fabric = t.necklace === 'gold' ? 'gold' : 'silver';
@@ -743,6 +1100,237 @@ function carryParts(t: Traits): Part[] {
   return parts;
 }
 
+// ───────────────────────────── accesorios con cinta (diadema, mochila) ─────────────────────────────
+
+/** Nube de puntos en mundo (reposo): piel y prendas de debajo, en rejilla para buscar vecinos. */
+interface Cloud { p: Float32Array; n: number; grid: Map<number, number[]>; cell: number }
+const ck = (x: number, y: number, z: number) => ((x + 512) * 1024 + (y + 512)) * 1024 + (z + 512);
+function cloudOf(pts: number[], cell = 0.03): Cloud {
+  const p = Float32Array.from(pts), n = p.length / 3, grid = new Map<number, number[]>();
+  for (let i = 0; i < n; i++) {
+    const k = ck(Math.floor(p[i * 3]! / cell), Math.floor(p[i * 3 + 1]! / cell), Math.floor(p[i * 3 + 2]! / cell));
+    let l = grid.get(k);
+    if (!l) grid.set(k, (l = []));
+    l.push(i);
+  }
+  return { p, n, grid, cell };
+}
+function around(c: Cloud, x: number, y: number, z: number, r: number, f: (qx: number, qy: number, qz: number) => void) {
+  const s = c.cell, a = Math.floor((x - r) / s), b = Math.floor((x + r) / s);
+  const a2 = Math.floor((y - r) / s), b2 = Math.floor((y + r) / s), a3 = Math.floor((z - r) / s), b3 = Math.floor((z + r) / s);
+  for (let i = a; i <= b; i++) for (let j = a2; j <= b2; j++) for (let k = a3; k <= b3; k++) {
+    const l = c.grid.get(ck(i, j, k));
+    if (l) for (const q of l) f(c.p[q * 3]!, c.p[q * 3 + 1]!, c.p[q * 3 + 2]!);
+  }
+}
+/** Puntos de unión (mundo) de prendas ya hechas. */
+function bindPts(parts: Part[], keep: (x: number, y: number, z: number) => boolean = () => true): number[] {
+  const out: number[] = [];
+  for (const pt of parts) {
+    if (pt.hang) continue;
+    const a = (pt.geo.getAttribute('bind') ?? pt.geo.getAttribute('position')) as T.BufferAttribute | undefined;
+    if (a) for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i); if (keep(x, y, z)) out.push(x, y, z); }
+  }
+  return out;
+}
+
+/**
+ * Cinta de sección rectangular redondeada que sigue una curva (diadema, tiras de la mochila). `out` da la cara
+ * de fuera en cada punto; si hay `cloud`, cada tramo se separa lo justo de la piel o la ropa de debajo.
+ */
+function ribbon(path: T.Vector3[], out: (p: T.Vector3) => T.Vector3, w: number, th: number, o: { segs?: number; cloud?: Cloud; margin?: number; cap?: boolean } = {}): T.BufferGeometry {
+  const segs = o.segs ?? 64, R = 14;
+  const curve = new T.CatmullRomCurve3(path, false, 'centripetal');
+  const C: T.Vector3[] = [], N: T.Vector3[] = [], Tg: T.Vector3[] = [];
+  for (let i = 0; i <= segs; i++) {
+    const u = i / segs, c = curve.getPointAt(u), tg = curve.getTangentAt(u).normalize();
+    const n = out(c).clone();
+    n.addScaledVector(tg, -n.dot(tg)).normalize();
+    C.push(c); N.push(n); Tg.push(tg);
+  }
+  if (o.cloud) {
+    const cl = o.cloud, mg = o.margin ?? 0.003;
+    const push = C.map((c, i) => {
+      const n = N[i]!;
+      let need = 0;
+      around(cl, c.x, c.y, c.z, w / 2 + 0.03, (qx, qy, qz) => {
+        const dx = qx - c.x, dy = qy - c.y, dz = qz - c.z;
+        const along = dx * n.x + dy * n.y + dz * n.z;
+        const lx = dx - n.x * along, ly = dy - n.y * along, lz = dz - n.z * along;
+        if (lx * lx + ly * ly + lz * lz > (w / 2 + 0.006) ** 2 || along < -0.03) return;
+        need = Math.max(need, along + th / 2 + mg);
+      });
+      return need;
+    });
+    // ensancha y suaviza el empuje (sin escalones)
+    let pp = push.map((_, i) => Math.max(...push.slice(Math.max(0, i - 2), i + 3)));
+    for (let it = 0; it < 3; it++) pp = pp.map((v, i) => (pp[Math.max(0, i - 1)]! + v * 2 + pp[Math.min(pp.length - 1, i + 1)]!) / 4);
+    C.forEach((c, i) => c.addScaledVector(N[i]!, pp[i]!));
+  }
+  const pos: number[] = [], idx: number[] = [];
+  const sec: [number, number][] = [];
+  for (let k = 0; k < R; k++) {
+    const a = (k / R) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+    sec.push([Math.sign(ca) * Math.pow(Math.abs(ca), 0.35) * w / 2, Math.sign(sa) * Math.pow(Math.abs(sa), 0.35) * th / 2]);
+  }
+  const b = new T.Vector3();
+  for (let i = 0; i <= segs; i++) {
+    b.crossVectors(Tg[i]!, N[i]!).normalize();
+    for (const [sx, sy] of sec) {
+      const c = C[i]!, n = N[i]!;
+      pos.push(c.x + b.x * sx + n.x * sy, c.y + b.y * sx + n.y * sy, c.z + b.z * sx + n.z * sy);
+    }
+  }
+  for (let i = 0; i < segs; i++) for (let k = 0; k < R; k++) {
+    const a = i * R + k, bb = i * R + ((k + 1) % R), c = a + R, d = bb + R;
+    idx.push(a, c, bb, bb, c, d);
+  }
+  if (o.cap !== false) {
+    for (const [ring, flip] of [[0, true], [segs, false]] as const) {
+      const ci = pos.length / 3, c = C[ring]!;
+      pos.push(c.x, c.y, c.z);
+      for (let k = 0; k < R; k++) {
+        const a = ring * R + k, bb = ring * R + ((k + 1) % R);
+        if (flip) idx.push(ci, bb, a); else idx.push(ci, a, bb);
+      }
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Diadema: arco por encima del pelo, algo inclinado hacia la frente, de oreja a oreja. */
+function headbandGeo(body: BodyIndex): T.BufferGeometry {
+  const m = body.marks;
+  // centro del cráneo (headCenter incluye la coleta y queda atrás): detrás de los ojos y algo por encima
+  const hc = new T.Vector3(0, m.eyeY + 0.015, m.eyeZ - 0.088);
+  // triángulos de la cabeza (la malla es poco densa: se cortan rayos contra la superficie, no contra puntos)
+  const P = body.pos, I = body.index, tris: number[] = [];
+  const near = (v: number) => Math.hypot(P[v * 3]! - hc.x, P[v * 3 + 1]! - hc.y, P[v * 3 + 2]! - hc.z) < 0.2 && P[v * 3 + 1]! > m.neckY;
+  for (let i = 0; i + 2 < I.length; i += 3) if (near(I[i]!) && near(I[i + 1]!) && near(I[i + 2]!)) tris.push(I[i]!, I[i + 1]!, I[i + 2]!);
+  const ray = new T.Ray(), A = new T.Vector3(), B = new T.Vector3(), C = new T.Vector3(), hit = new T.Vector3();
+  const skull = (d: T.Vector3) => {
+    // desde fuera hacia el centro: el primer corte es la superficie de fuera
+    ray.set(hc.clone().addScaledVector(d, 0.3), d.clone().negate());
+    let best = 0;
+    for (let k = 0; k < tris.length; k += 3) {
+      A.fromArray(P, tris[k]! * 3); B.fromArray(P, tris[k + 1]! * 3); C.fromArray(P, tris[k + 2]! * 3);
+      // (algún triángulo suelto de la malla queda lejos: un cráneo no pasa de 13 cm)
+      if (ray.intersectTriangle(A, B, C, false, hit)) { const r = hit.distanceTo(hc); if (r < 0.135) best = Math.max(best, r); }
+    }
+    return best;
+  };
+  const hair = body.hair?.pos;
+  const tilt = 0.3, th = 0.0042, W = 0.013;
+  const dirs: T.Vector3[] = [], rad: number[] = [];
+  const AM = 1.4, S = 41;
+  for (let k = 0; k < S; k++) {
+    const a = -AM + (2 * AM * k) / (S - 1);
+    const d = new T.Vector3(Math.sin(a), Math.cos(a) * Math.cos(tilt), Math.cos(a) * Math.sin(tilt)).normalize();
+    const r0 = skull(d) || 0.09;
+    let r = r0;
+    // pelo pegado a la cabeza (no la coleta ni el moño, que quedan lejos de la superficie)
+    if (hair) for (let i = 0; i < hair.length; i += 3) {
+      const vx = hair[i]! - hc.x, vy = hair[i + 1]! - hc.y, vz = hair[i + 2]! - hc.z;
+      const sp = vx * d.x + vy * d.y + vz * d.z;
+      if (sp < r0 - 0.01 || sp > r0 + 0.03) continue;
+      const lx = vx - d.x * sp, ly = vy - d.y * sp, lz = vz - d.z * sp;
+      if (lx * lx + ly * ly + lz * lz < 0.012 * 0.012) r = Math.max(r, sp);
+    }
+    dirs.push(d); rad.push(r);
+  }
+  // quita picos sueltos (mediana de 5) y suaviza sin bajar del necesario
+  const med = rad.map((_, i) => rad.slice(Math.max(0, i - 2), i + 3).sort((x, y) => x - y)[Math.min(2, Math.floor((Math.min(S, i + 3) - Math.max(0, i - 2)) / 2))]!);
+  let rr = med.slice();
+  for (let it = 0; it < 6; it++) rr = rr.map((v, i) => Math.max(med[i]!, (rr[Math.max(0, i - 1)]! + v * 2 + rr[Math.min(S - 1, i + 1)]!) / 4));
+  const path = dirs.map((d, i) => hc.clone().addScaledVector(d, rr[i]! + th / 2 + 0.0025));
+  return ribbon(path, (p) => p.clone().sub(hc).normalize(), W, th, { segs: 80 });
+}
+
+/** Mochila a la espalda (sobre la prenda de arriba) con sus tiras por los hombros y bajo los brazos. */
+function backpackParts(body: BodyIndex, t: Traits, under: Part[]): Part[] {
+  const m = body.marks;
+  const c = hex(t.backpack, 0x2c5fa8);
+  const key = `backpack:${t.top}:${t.sleeveless ? 1 : 0}:${t.bottoms}:${t.tie ? 1 : 0}`;
+  const made = geo(body, key, () => {
+    const pts: number[] = [];
+    for (let i = 0; i < body.n; i++) if (body.armS[i]! < 0) pts.push(body.pos[i * 3]!, body.pos[i * 3 + 1]!, body.pos[i * 3 + 2]!);
+    pts.push(...bindPts(under, (x, y) => Math.abs(x) < 0.24 || y > m.shoulderY - 0.02));
+    const torsoCl = cloudOf(pts, 0.03);
+    const hairPts: number[] = [];
+    if (body.hair) for (let i = 0; i < body.hair.pos.length; i += 3) hairPts.push(body.hair.pos[i]!, body.hair.pos[i + 1]!, body.hair.pos[i + 2]!);
+    const strapCl = cloudOf([...pts, ...hairPts], 0.03);
+    const e = section(body, m.chestY, 0.03, false);
+    // espalda: el punto más atrás bajo la mochila, arriba y abajo (la mochila se inclina con la espalda)
+    const H = 0.4, W = 0.29, D = 0.12;
+    const top = m.shoulderY - 0.035, bot = top - H;
+    const backZ = (y0: number, y1: number) => {
+      let z = Infinity;
+      around(torsoCl, 0, (y0 + y1) / 2, e.cz - 0.12, Math.max(0.16, (y1 - y0) / 2 + 0.03), (qx, qy, qz) => { if (Math.abs(qx) < W / 2 - 0.02 && qy > y0 && qy < y1 && qz < e.cz) z = Math.min(z, qz); });
+      return Number.isFinite(z) ? z : e.cz - e.rz;
+    };
+    const zt = backZ(top - 0.14, top), zb = backZ(bot, bot + 0.14);
+    const tiltX = Math.atan2(zt - zb, top - bot - 0.07);
+    const bag = roundedBox(W, H, D, 0.045, 4);
+    // tapa redondeada arriba y algo de barriga atrás
+    const bp = bag.attributes.position as T.BufferAttribute;
+    for (let i = 0; i < bp.count; i++) {
+      const x = bp.getX(i), y = bp.getY(i), z = bp.getZ(i);
+      const u = x / (W / 2), v = (y + H / 2) / H;
+      const back = (D / 2 - z) / D; // 0 en la cara que toca la espalda, 1 fuera
+      bp.setZ(i, z - back * 0.025 * (1 - u * u) * Math.sin(Math.PI * Math.min(1, v * 1.05)));
+      if (v > 0.8) bp.setY(i, y - (1 - Math.cos(u * Math.PI / 2)) * 0.03 * ((v - 0.8) / 0.2));
+    }
+    bag.computeVertexNormals();
+    const pocket = roundedBox(W * 0.74, H * 0.4, 0.05, 0.022, 3).translate(0, -H * 0.24, -D / 2 - 0.012);
+    const handle = tube([new T.Vector3(-0.03, H / 2 - 0.035, D * 0.15), new T.Vector3(-0.024, H / 2 + 0.012, D * 0.15), new T.Vector3(0.024, H / 2 + 0.012, D * 0.15), new T.Vector3(0.03, H / 2 - 0.035, D * 0.15)], 0.006, 20, 8);
+    const pulls = merge([
+      new T.BoxGeometry(0.008, 0.024, 0.004).translate(W * 0.3, H * 0.33, -D / 2 - 0.003),
+      new T.BoxGeometry(0.008, 0.024, 0.004).translate(W * 0.22, -H * 0.1, -D / 2 - 0.04),
+    ]);
+    const at = new T.Vector3(0, (top + bot) / 2, (zt + zb) / 2 - D / 2 - 0.008);
+    const orient = (g: T.BufferGeometry) => { g.rotateX(tiltX); g.translate(at.x, at.y, at.z); return g; };
+    const bones: [string, number][] = [['Spine2', 0.75], ['Spine1', 0.25]];
+    // tiras: de lo alto de la mochila, por encima del hombro, bajan por el pecho y vuelven bajo el brazo
+    const frontZ = (x: number, y: number) => { let z = -Infinity; around(torsoCl, x, y, e.cz + e.rz, 0.06, (qx, qy, qz) => { if (Math.abs(qx - x) < 0.02 && Math.abs(qy - y) < 0.02 && qz > e.cz) z = Math.max(z, qz); }); return Number.isFinite(z) ? z : e.cz + e.rz; };
+    const topY = (x: number, z: number) => { let y = m.shoulderY; around(torsoCl, x, m.shoulderY, z, 0.08, (qx, qy, qz) => { if (Math.abs(qx - x) < 0.015 && Math.abs(qz - z) < 0.025 && qy < m.neckY) y = Math.max(y, qy); }); return y; };
+    const sideX = (y: number) => { let x = 0.12; around(torsoCl, 0.15, y, e.cz, 0.12, (qx, qy, qz) => { if (Math.abs(qy - y) < 0.02 && Math.abs(qz - e.cz) < 0.04 && qx > 0 && qx < 0.24) x = Math.max(x, qx); }); return x; };
+    const straps: T.BufferGeometry[] = [];
+    for (const sd of [1, -1]) {
+      const sx = 0.085, zMid = (m.neckZ + e.cz) / 2;
+      const yS = topY(sd * sx, zMid);
+      const yLow = m.chestY - 0.13;
+      const path = [
+        new T.Vector3(sd * 0.075, top - 0.03, zt - 0.02),
+        new T.Vector3(sd * 0.082, yS - 0.02, zMid - 0.05),
+        new T.Vector3(sd * sx, yS + 0.006, zMid),
+        new T.Vector3(sd * 0.095, m.chestY + 0.07, frontZ(sd * 0.095, m.chestY + 0.07) + 0.004),
+        new T.Vector3(sd * 0.11, m.chestY - 0.03, frontZ(sd * 0.11, m.chestY - 0.03) + 0.004),
+        new T.Vector3(sd * (sideX(yLow) - 0.01), yLow, e.cz + 0.01),
+        new T.Vector3(sd * (W / 2 - 0.03), bot + 0.05, zb - 0.02),
+      ];
+      const axis = (p: T.Vector3) => p.clone().sub(new T.Vector3(0, Math.min(p.y, m.shoulderY - 0.1), e.cz)).normalize();
+      straps.push(ribbon(path, axis, 0.04, 0.006, { segs: 90, cloud: strapCl, margin: 0.003 }));
+    }
+    return {
+      bag: rigid(body, orient(merge([bag, pocket])), bones),
+      handle: rigid(body, orient(handle), bones),
+      pulls: rigid(body, orient(pulls), bones),
+      straps: rigid(body, merge(straps), [['Spine2', 1]]),
+    } as unknown as T.BufferGeometry;
+  }) as unknown as { bag: T.BufferGeometry; handle: T.BufferGeometry; pulls: T.BufferGeometry; straps: T.BufferGeometry } | null;
+  if (!made) return [];
+  return [
+    { geo: made.bag, fabric: 'nylon', color: c },
+    { geo: made.handle, fabric: 'nylon', color: 0x26272b },
+    { geo: made.straps, fabric: 'nylon', color: 0x26272b },
+    { geo: made.pulls, fabric: 'silver', color: 0xbfc3c8 },
+  ];
+}
+
 // ───────────────────────────── conjunto ─────────────────────────────
 
 /** Todas las prendas que lleva el personaje con estos rasgos, por ranura. */
@@ -761,9 +1349,9 @@ export function outfit(body: BodyIndex, t: Traits): Garment[] {
   add('feet', `feet:${t.shoes}:${t.winterBoots ? 'w' : ''}`, String(t.bootsColor ?? ''), shoeP);
   add('outer', `outer:${t.outer ?? ''}:${t.outer ? `${t.top}-${t.bottoms}` : ''}`, String(t.outerColor ?? ''), outerP);
   add('hands', `hands:${t.handwear ?? ''}`, String(t.handwearColor ?? ''), handParts(body, t));
-  add('head', `head:${t.hat}:${t.earmuffs ? 'muffs' : ''}:${t.glasses}:${t.earrings ? 'e' : ''}`, `${t.hatColor}:${t.earmuffs ?? ''}`, headParts(body, t));
-  add('neck', `neck:${t.accessories.includes('scarf') ? 's' : ''}:${t.tie ?? ''}:${t.necklace ?? ''}:${t.watch ? 'w' + (t.watchColor ?? '') : ''}:${t.outer ? 'o' : ''}:${t.top}`, `${t.accessoryColor}:${t.tie ?? ''}`, neckParts(body, t, outerP.length ? outerP : topP));
-  add('carry', `carry:${t.handbag ?? ''}:${t.accessories.includes('umbrella') ? 'u' : ''}`, `${t.handbag ?? ''}:${t.umbrellaColor ?? t.accessoryColor}`, carryParts(t));
+  add('head', `head:${t.hat}:${t.earmuffs ? 'muffs' : ''}:${t.glasses}:${t.earrings ? 'e' : ''}:${t.headband ? 'hb' : ''}`, `${t.hatColor}:${t.earmuffs ?? ''}:${t.headband ?? ''}`, headParts(body, t));
+  add('neck', `neck:${t.accessories.includes('scarf') ? 's' : ''}:${t.tie ?? ''}:${t.necklace ?? ''}:${t.watch ? 'w' + (t.watchColor ?? '') : ''}:${t.outer ? 'o' : ''}:${t.top}:${t.bowTie ? 'bt' : ''}:${t.bracelet ?? ''}`, `${t.accessoryColor}:${t.tie ?? ''}:${t.bowTie ?? ''}`, neckParts(body, t, outerP.length ? outerP : topP));
+  add('carry', `carry:${t.handbag ?? ''}:${t.accessories.includes('umbrella') ? 'u' : ''}:${t.backpack ? `bp-${t.top}-${t.sleeveless ? 1 : 0}-${t.bottoms}` : ''}`, `${t.handbag ?? ''}:${t.umbrellaColor ?? t.accessoryColor}:${t.backpack ?? ''}`, [...carryParts(t), ...(t.backpack && !t.outer ? backpackParts(body, t, topP) : [])]);
   return out;
 }
 

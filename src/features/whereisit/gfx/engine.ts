@@ -275,6 +275,7 @@ export class Engine {
     if (this.canvas.parentElement) this.canvas.remove();
     this.host = null;
     this.resetOrbit();
+    this.camera.clearViewOffset();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
   }
@@ -710,6 +711,17 @@ export class Engine {
     this.invalidate();
   }
   get turned() { return this.orb.turned; }
+  // ------------------------------------------------------------------------------------------- zoom
+  /**
+   * Zoom (1 = whole scene): the visible window is the part of the picture from (x, y) to (x + 1/z, y + 1/z), as
+   * shares of the full frame. It crops the camera's picture (a view offset), so it renders sharp at every zoom and
+   * matches the DOM layers that Scene.tsx scales with the same window.
+   */
+  setZoom(z: number, x: number, y: number) {
+    if (z <= 1.0005) this.camera.clearViewOffset();
+    else this.camera.setViewOffset(1, 1, x, y, 1 / z, 1 / z);
+    this.invalidate();
+  }
   private stepOrbit(dt: number): boolean {
     const o = this.orb;
     if (o.drag || !this.world) return false;

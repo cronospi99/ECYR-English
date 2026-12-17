@@ -573,6 +573,21 @@ function drapeShell(out: T.Vector3[], verts: WV[], body: BodyIndex, o: NonNullab
         prev = e;
       }
     }
+    // huecos de la envolvente (ángulos sin ningún vértice por encima, como la costura de la espalda): se llenan
+    // con los ángulos vecinos de la misma altura; si no, el radio quedaba en −1 y la tela saltaba al otro lado
+    for (let j = 0; j < S; j++) {
+      const row = E.slice(j * A, j * A + A);
+      if (!row.some((r) => r > 0)) continue;
+      for (let k = 0; k < A; k++) {
+        if (row[k]! > 0) continue;
+        let a = 1, b = 1;
+        while (row[(k - a + A * 4) % A]! <= 0) a++;
+        while (row[(k + b) % A]! <= 0) b++;
+        E[j * A + k] = (row[(k - a + A * 4) % A]! * b + row[(k + b) % A]! * a) / (a + b);
+      }
+    }
+    for (let j = 1; j < S; j++) for (let k = 0; k < A; k++) if (E[j * A + k]! <= 0 && E[(j - 1) * A + k]! > 0) E[j * A + k] = E[(j - 1) * A + k]!;
+    for (let j = S - 2; j >= 0; j--) for (let k = 0; k < A; k++) if (E[j * A + k]! <= 0 && E[(j + 1) * A + k]! > 0) E[j * A + k] = E[(j + 1) * A + k]!;
     // suavizado circular y vertical de la envolvente (sin bajar de ella: la tela no entra en los huecos)
     for (let pass = 0; pass < 3; pass++) {
       for (let j = 0; j < S; j++) {
@@ -650,6 +665,7 @@ function drapeShell(out: T.Vector3[], verts: WV[], body: BodyIndex, o: NonNullab
           : null;
         if (!dir) continue;
         const E0 = eAt(t, f.s);
+        if (!(E0 > 0.02)) continue;
         p.copy(f.c).addScaledVector(dir, E0);
         // normal de la superficie de la tela (no de la malla): los nudos y pliegues de la malla original quedan
         // apretados en triángulos diminutos cuya normal calculada dibujaría una arruga
@@ -1394,6 +1410,40 @@ export function rigid(body: BodyIndex, geo: T.BufferGeometry, bones: [string, nu
   return out;
 }
 
+/**
+ * Malla modelada a mano (posiciones en mundo, pose de reposo) que se mueve como el cuerpo de debajo: cada vértice
+ * toma los pesos de los vértices del cuerpo más cercanos (entre `near`), así una bota se dobla con el tobillo.
+ */
+export function skinnedFromBody(body: BodyIndex, pos: ArrayLike<number>, tri: number[], near: number[], k = 6): T.BufferGeometry {
+  const n = pos.length / 3, J = body.J;
+  const verts: { p: T.Vector3; w: Float32Array }[] = [];
+  const best: number[] = [], bd: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const x = pos[i * 3]!, y = pos[i * 3 + 1]!, z = pos[i * 3 + 2]!;
+    best.length = 0; bd.length = 0;
+    for (const j of near) {
+      const dx = body.pos[j * 3]! - x, dy = body.pos[j * 3 + 1]! - y, dz = body.pos[j * 3 + 2]! - z;
+      const d = dx * dx + dy * dy + dz * dz;
+      if (best.length < k || d < bd[best.length - 1]!) {
+        let q = Math.min(best.length, k - 1);
+        if (best.length < k) { best.push(j); bd.push(d); }
+        while (q > 0 && bd[q - 1]! > d) { best[q] = best[q - 1]!; bd[q] = bd[q - 1]!; q--; }
+        best[q] = j; bd[q] = d;
+      }
+    }
+    const w = new Float32Array(J);
+    let tot = 0;
+    for (let q = 0; q < best.length; q++) {
+      const f = 1 / (Math.sqrt(bd[q]!) + 0.004);
+      tot += f;
+      for (let jj = 0; jj < J; jj++) w[jj] += body.w[best[q]! * J + jj]! * f;
+    }
+    if (tot > 0) for (let jj = 0; jj < J; jj++) w[jj] /= tot;
+    verts.push({ p: new T.Vector3(x, y, z), w });
+  }
+  return emit(body, verts, tri, new Float32Array(n).fill(1));
+}
+
 /** Une varias geometrías (sin índice o con él) en una sola, conservando posición y normal. */
 export function merge(geos: T.BufferGeometry[]): T.BufferGeometry {
   const parts = geos.map((g) => {
@@ -1758,7 +1808,8 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
     return (v00 * (1 - a) + v01 * a) * (1 - b) + (v10 * (1 - a) + v11 * a) * b;
   };
   const easeLow = o.outer ? 0.034 : 0.014, easeHigh = o.outer ? 0.016 : 0.006;
-  const tL = 0.012, tH = 0.011, hL = 0.033, hH = 0.031;
+  // tela de punto gruesa: vueltas con cuerpo (no una cinta plana)
+  const tL = 0.018, tH = 0.016, hL = 0.034, hH = 0.032;
   const lowR = new Float32Array(SEG);
   type Wrap = { y: number; h: number; t: number; drop: number; tilt: number; flare: number; tuck: (k: number) => number; r0: (k: number, th: number) => number; prof: typeof pLow; phase: number; w: Float32Array; rest?: boolean };
   const lift = new Float32Array(SEG);
@@ -1794,9 +1845,9 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
       const ctr = new T.Vector3(W.prof.cx, cy, W.prof.cz).addScaledVector(rad, r0);
       const tk = W.tuck(k);
       for (let q = 0; q < Q; q++) {
-        const [a, b] = softRect(q, Q);
+        const [a, b] = softRect(q, Q, 2.3);
         // canto de abajo hacia fuera (se apoya en la vuelta o el hombro), canto de arriba hacia el cuello
-        const out = a * W.t * (1 + 0.12 * wave) + W.flare * Math.max(0, -b) ** 1.5 - tk * Math.max(0, b) ** 1.5;
+        const out = a * W.t * (1 + 0.22 * wave) + W.flare * Math.max(0, -b) ** 1.5 - tk * Math.max(0, b) ** 1.5;
         verts.push({ p: ctr.clone().addScaledVector(rad, out).add(new T.Vector3(0, b * hh, 0)), w: W.w });
       }
     }
@@ -1912,9 +1963,9 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
       if (nrm.z < 0) nrm.negate();
       const w = hw * (0.82 + 0.18 * Math.min(1, s * 4)) * (1 + 0.05 * Math.sin(s * 9 + phase));
       for (let q = 0; q < RQ; q++) {
-        const [a, b] = softRect(q, RQ, 3.6);
-        // la cara de delante algo abombada (tela gruesa), la de atrás plana sobre el pecho
-        const bulge = a > 0 ? 1 + 0.35 * (1 - Math.abs(b) ** 2) : 1;
+        const [a, b] = softRect(q, RQ, 2.4);
+        // la cara de delante abombada (punto grueso), la de atrás casi plana sobre el pecho; pliegues a lo largo
+        const bulge = (a > 0 ? 1 + 0.55 * (1 - Math.abs(b) ** 2) : 0.8) * (1 + 0.18 * Math.sin(s * 17 + phase * 3) * Math.sin(b * 2.4 + s * 5));
         ev.push({ p: P[i]!.clone().addScaledVector(side, b * w).addScaledVector(nrm, a * ht * bulge), w: wE });
       }
     }
@@ -1952,8 +2003,8 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
   // las caídas salen de debajo de la vuelta de arriba (el arranque queda escondido dentro)
   zKnot -= 0.016;
   const x0 = 0.026;
-  ribbon(x0 + 0.03, m.neckY - 0.03, m.neckY - 0.3, -0.008, 0.031, 0.0085, 0.012, 1.3, true);
-  ribbon(x0, m.neckY - 0.025, m.neckY - 0.37, 0, 0.033, 0.009, 0.008, 0.2, true);
+  ribbon(x0 + 0.03, m.neckY - 0.03, m.neckY - 0.3, -0.008, 0.031, 0.0125, 0.012, 1.3, true);
+  ribbon(x0, m.neckY - 0.025, m.neckY - 0.37, 0, 0.033, 0.0135, 0.008, 0.2, true);
   const ends = emit(body, ev, et, new Float32Array(ev.length).fill(1));
   return { wraps, ends };
 }

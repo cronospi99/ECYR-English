@@ -98,8 +98,10 @@ if (index.skinUV.length) {
 
 // ── prendas ──
 const outf = W.makeOutfit(season, C.gender === 'f' ? 'woman' : 'man', seed);
-const traits = stepN === '' ? (outf.steps.at(-1)?.after ?? outf.start) : stepN === 'start' ? outf.start : outf.steps[Number(stepN)].after;
+let traits = stepN === '' ? (outf.steps.at(-1)?.after ?? outf.start) : stepN === 'start' ? outf.start : outf.steps[Number(stepN)].after;
 const only = flag('only', '');
+// --add=backpack:red,bowTie:blue  pone prendas extra sobre el conjunto (para revisar accesorios)
+for (const a of (flag('add', '') || '').split(',').filter(Boolean)) { const [k, c] = a.split(':'); traits = W.ITEMS[k].apply(traits, c ?? null); }
 const worn = (args.includes('--bare') ? [] : O.outfit(index, traits)).filter((g) => !only || only.split(',').some((k) => g.key.startsWith(k)));
 const meshes = [];
 // cuerpo tapado por la ropa (como en el juego: no se dibuja)
