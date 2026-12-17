@@ -292,6 +292,19 @@
   .bx-play .bx-stage .host { right: calc(min(42vw, 330px) + var(--frame) + 6px); top: 0; bottom: 0; }
   .bx-legend-bar { max-width: 92%; }
 }
+/* compass (3D planet only): back to the route with north up */
+.bx-stage .bx-compass { position: absolute; right: 14px; top: calc(100% - 82px); z-index: 3; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 4px solid var(--ink); border-radius: 50%;
+  background: var(--paper); color: var(--ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 0 var(--ink), 0 10px 24px rgba(0,0,0,.4); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.bx-compass svg { width: 46px; height: 46px; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.bx-compass .n { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); min-width: 24px; height: 24px; padding: 0 5px; border: 3px solid var(--ink); border-radius: 999px; background: var(--red); color: #fff; font: 400 13px/18px 'Chango', Impact, sans-serif; text-align: center; }
+.bx-compass:hover { background: var(--yellow); transform: translateY(-2px); box-shadow: 0 6px 0 var(--ink), 0 12px 26px rgba(0,0,0,.45); }
+.bx-compass:hover svg { transform: rotate(-12deg); }
+.bx-compass:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink), 0 4px 12px rgba(0,0,0,.35); }
+.bx-compass:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .bx-stage .bx-compass { width: 52px; height: 52px; right: 10px; border-width: 3px; box-shadow: 0 3px 0 var(--ink), 0 8px 18px rgba(0,0,0,.4); }
+  .bx-compass svg { width: 38px; height: 38px; }
+}
 /* ---- the waiting bubble: the country just landed; tapping it opens the fun fact and the challenge (the map stays visible) */
 .bx-stage .bx-pin { position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: min(340px, calc(100% - 16px)); will-change: transform; pointer-events: none; }
 .bx-pin:not([data-ready]) { visibility: hidden; }
@@ -334,6 +347,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bx-go .arrow, .bx-hop, .bx-mini .wh, .bx-place, .bx-wbox .hub, .bx-ov .rays, .bx-ov > .in, .bx-wside .win, .bx-card .cn, .bx-ribbon, .bx-opt.right, .bx-opt.wrong, .bx-plus, .bx-end h1, .bx-podium > div, .bx-chain span.c, .bx-sugg button, .bx-list li, .bx-who .nm, .bx-msg, .bx-board li.bump .pt, .bx-sec h2 .ic, .bx-free, .bx-pin-in, .bx-pin-b .halo { animation: none !important; }
+  .bx-compass svg, .bx-compass:hover svg { transition: none; transform: none; }
   .bx-pin-b .halo { display: none; }
   .bx-swap:hover { transform: none; }
 }

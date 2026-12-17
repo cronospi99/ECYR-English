@@ -28,6 +28,10 @@ Sin pasos en Supabase. No se borró ni cambió contenido (textos, audios ni preg
   país en el planeta, que lo sigue al girar. Tocarla (ratón o dedo) abre el dato curioso
   y el reto; "Siguiente turno" sigue sin abrirla. En celular no se abre el teclado
   mientras la burbuja espera, para no tapar el mapa.
+- El planeta queda siempre con el norte arriba: al arrastrarlo gira alrededor del eje de
+  la Tierra y sube o baja sin pasar de los polos, así que ya no se voltea de cabeza.
+  El zoom sigue igual. Nuevo botón de brújula (abajo a la derecha del planeta) que lo
+  vuelve a encuadrar en la ruta, con el norte arriba y a la distancia normal.
 
 ======================================================================
 DICIEMBRE 2026 — ROPA 3D EN WEAR THEM! (BETA), CÁMARA LIBRE Y GENTE MÁS NATURAL

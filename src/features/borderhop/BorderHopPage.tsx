@@ -763,21 +763,53 @@ function GlobeView({ world, marks, newest, links, focus, pin }: { world: World; 
     return () => window.removeEventListener('resize', f);
   }, [pinCode, mode, world]);
 
+  // compass: back to the route, north up and the normal distance; it sits in the lower right corner of the free planet area
+  const compass = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const el = compass.current, hostEl = box.current;
+    if (mode !== '3d' || !el || !hostEl) return;
+    const put = () => {
+      const { top0, bottom0 } = safeBand(hostEl);
+      el.style.top = `${Math.max(top0, bottom0 - el.offsetHeight)}px`;
+    };
+    put();
+    const ro = new ResizeObserver(put);
+    ro.observe(hostEl);
+    const play = hostEl.closest('.bx-play');
+    for (const sel of ['.bx-side', '.bx-legend-bar', '.bx-hud']) { const n = play?.querySelector(sel); if (n) ro.observe(n); }
+    return () => ro.disconnect();
+  }, [mode]);
+  const recenter = () => {
+    const codes = [...focus, ...[...marks].filter(([, m]) => m !== 'gray').map(([c]) => c)];
+    globe.current?.focus([...new Set(codes)]);
+  };
+
   return (
     <div className="host" data-testid="bh-globe" data-mode={mode} ref={box}>
       <div ref={host} style={{ position: 'absolute', inset: 0, display: mode === '2d' ? 'none' : undefined }} />
       {mode === '2d' && <canvas ref={flat} width={2048} height={1024} className="flat" aria-hidden />}
       {mode === 'loading' && <p className="loading">{t('Loading the planet…', 'Cargando el planeta…')}</p>}
+      {mode === '3d' && (
+        <button ref={compass} type="button" className="bx-compass" onClick={recenter} data-testid="bh-compass"
+          aria-label={t('Center the planet with north up', 'Centrar el planeta con el norte arriba')} title={t('Center the planet with north up', 'Centrar el planeta con el norte arriba')}>
+          <svg viewBox="0 0 48 48" aria-hidden>
+            <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" strokeWidth="2.5" strokeDasharray="2 4.4" opacity=".45" />
+            <path d="M24 7 L30 24 L18 24 Z" fill="var(--red)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M24 41 L18 24 L30 24 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="24" cy="24" r="3" fill="var(--ink)" />
+          </svg>
+          <span className="n" aria-hidden>N</span>
+        </button>
+      )}
       {pin && <div ref={pinEl} className="bx-pin" data-at="dock">{pin.node}</div>}
     </div>
   );
 }
 
 /** Pone la burbuja sobre su país (o debajo si no cabe arriba), sin taparse con el título, la leyenda ni el panel. */
-function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
-  const w = host.clientWidth, h = host.clientHeight;
-  const bw = el.offsetWidth, bh = el.offsetHeight;
-  if (!w || !h || !bw) return;
+/** Franja libre del planeta, en px del host: debajo del título y encima de la leyenda o del panel que lo tapen. */
+function safeBand(host: HTMLElement) {
+  const h = host.clientHeight;
   const hb = host.getBoundingClientRect();
   const rect = (sel: string) => host.closest('.bx-play')?.querySelector(sel)?.getBoundingClientRect();
   const hud = rect('.bx-hud'), legend = rect('.bx-legend-bar'), side = rect('.bx-side');
@@ -787,6 +819,14 @@ function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
     // only what really covers the planet's box (on a computer the panel sits beside it)
     if (r && r.height > 0 && r.top < hb.bottom && r.top > hb.top && r.left < hb.right - 20 && r.right > hb.left + 20) bottom0 = Math.min(bottom0, r.top - hb.top - 10);
   }
+  return { top0, bottom0 };
+}
+
+function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
+  const w = host.clientWidth, h = host.clientHeight;
+  const bw = el.offsetWidth, bh = el.offsetHeight;
+  if (!w || !h || !bw) return;
+  let { top0, bottom0 } = safeBand(host);
   if (bottom0 - top0 < bh) { top0 = 10; bottom0 = h - 10; }
   const gap = 16;
   let at: 'above' | 'below' | 'dock';
@@ -800,8 +840,17 @@ function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
     x = Math.min(Math.max(p.x - bw / 2, 8), w - bw - 8);
     y = at === 'above' ? p.y - gap - bh : p.y + gap;
     y = Math.min(Math.max(y, top0), bottom0 - bh);
-    el.style.setProperty('--tx', `${Math.min(Math.max(p.x - x, 22), bw - 22)}px`);
   }
+  // never on top of the compass button
+  const cp = host.querySelector<HTMLElement>('.bx-compass');
+  if (cp) {
+    const cx = cp.offsetLeft, cy = cp.offsetTop, cw = cp.offsetWidth, ch = cp.offsetHeight;
+    if (x < cx + cw + 8 && x + bw > cx - 8 && y < cy + ch + 8 && y + bh > cy - 8) {
+      if (at === 'dock' || cx - bw - 10 < 8) y = Math.max(top0, cy - bh - 12);
+      else x = cx - bw - 10;
+    }
+  }
+  if (p && at !== 'dock') el.style.setProperty('--tx', `${Math.min(Math.max(p.x - x, 22), bw - 22)}px`);
   if (el.dataset.at !== at) el.dataset.at = at;
   el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   el.dataset.ready = '1';

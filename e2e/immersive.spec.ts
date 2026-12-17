@@ -68,6 +68,12 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
   const vp = page.viewportSize()!;
   expect(globe!.height, 'el globo usa casi todo el alto').toBeGreaterThan(vp.height * 0.45);
   await shot(page, info, `${tag}-border-hop`);
+  // con el planeta 3D hay brújula para volver a encuadrar con el norte arriba
+  if ((await page.getByTestId('bh-globe').getAttribute('data-mode')) === '3d') {
+    await expectInView(page, 'bh-compass');
+    await page.getByTestId('bh-compass').click();
+    await page.waitForTimeout(400);
+  }
   await page.getByTestId('bh-input').fill('Fra');
   await page.waitForTimeout(300);
   await shot(page, info, `${tag}-border-hop-typing`);
