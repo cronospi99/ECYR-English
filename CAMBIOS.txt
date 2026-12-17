@@ -8,6 +8,18 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PHRASAL VERB ROULETTE: VUELVEN LOS EMOJIS
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- La ruleta de phrasal verbs vuelve a mostrar sus emojis originales (🏆 🎰 🧰 🎲 🎯
+  🔊 🎵 🇪🇸, medallas, botones de ayuda, etc.). El cambio de iconos SVG del 13 de
+  diciembre los había reemplazado por dibujos en este juego; solo se revirtió aquí,
+  el resto de la app conserva sus iconos.
+
+
+======================================================================
 DICIEMBRE 2026 — WEAR THEM! SOLO ROCKETBOX, MÁS ACCESORIOS, PORTADAS Y ZOOM
 ======================================================================
 
