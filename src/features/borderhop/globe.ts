@@ -250,6 +250,11 @@ function paintOcean(canvas: HTMLCanvasElement, coasts: Float32Array) {
 
 export interface GlobeOptions { lite: boolean; reduced: boolean }
 
+/** Dónde se ve un país en pantalla (px dentro del host). front = está en la cara visible del planeta. */
+export interface PinPos { x: number; y: number; front: boolean }
+/** Conexión dibujada entre dos países en juego; sea = se cruza por mar (arco más alto y azul claro). */
+export type GlobeLink = readonly [string, string, boolean?];
+
 type Lines = THREE.LineSegments | LineSegments2;
 
 export class Globe {
@@ -286,6 +291,7 @@ export class Globe {
   private ro: ResizeObserver;
   private off: (() => void)[] = [];
   private dead = false;
+  private pin: { code: string; cb: (p: PinPos | null) => void } | null = null;
 
   constructor(private host: HTMLElement, private world: World, private opts: GlobeOptions) {
     // MSAA on the default framebuffer (no half-float targets here), also on phones: the borders are vectors
@@ -372,7 +378,7 @@ export class Globe {
   }
 
   /** Pinta los países con los colores de la ruta y pone marcadores, contornos y arcos. */
-  setMarks(marks: ReadonlyMap<string, Mark>, newest: string | null, links: [string, string][]) {
+  setMarks(marks: ReadonlyMap<string, Mark>, newest: string | null, links: readonly GlobeLink[]) {
     if (this.dead) return;
     this.marks = new Map(marks);
     this.newestCode = newest;
@@ -394,19 +400,21 @@ export class Globe {
     }
 
     this.clearGroup(this.arcs);
-    for (const [x, y] of links) {
+    for (const [x, y, sea] of links) {
       const a = this.world.anchor.get(x), b = this.world.anchor.get(y);
       if (!a || !b) continue;
       const va = latLng(a[1], a[0], 1), vb = latLng(b[1], b[0], 1);
       const angle = va.angleTo(vb);
       const pts: THREE.Vector3[] = [];
+      // a sea crossing flies a little higher, so it reads as "over the water", not along a border
+      const lift = sea ? Math.min(0.2, 0.03 + angle * 0.3) : Math.min(0.12, angle * 0.18);
       for (let i = 0; i <= 24; i++) {
         const t = i / 24;
         const p = va.clone().lerp(vb, t).normalize();
-        pts.push(p.multiplyScalar(1.006 + Math.sin(Math.PI * t) * Math.min(0.12, angle * 0.18)));
+        pts.push(p.multiplyScalar(1.006 + Math.sin(Math.PI * t) * lift));
       }
-      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.0042, 6, false);
-      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, sea ? 0.0034 : 0.0042, 6, false);
+      const mat = new THREE.MeshBasicMaterial({ color: sea ? 0x7dd3fc : 0xffffff, transparent: true, opacity: sea ? 0.75 : 0.9 });
       this.arcs.add(new THREE.Mesh(geo, mat));
     }
     if (newest && !this.opts.reduced) this.pulseUntil = performance.now() + 2600;
@@ -432,9 +440,35 @@ export class Globe {
     this.kick();
   }
 
+  /**
+   * Sigue un país en pantalla: `cb` recibe dónde se ve cada vez que el planeta se dibuja (al girar, acercar o
+   * cambiar de tamaño), o null si el país no tiene marcador. Con `code` null deja de seguir.
+   */
+  track(code: string | null, cb?: (p: PinPos | null) => void) {
+    this.pin = code && cb ? { code, cb } : null;
+    this.emitPin();
+  }
+
+  private emitPin() {
+    const pin = this.pin;
+    if (!pin || this.dead) return;
+    const a = this.world.anchor.get(pin.code);
+    const w = this.host.clientWidth, h = this.host.clientHeight;
+    if (!a || !w || !h) { pin.cb(null); return; }
+    this.earth.updateMatrixWorld();
+    this.camera.updateMatrixWorld();
+    const p = latLng(a[1], a[0], 1.012).applyMatrix4(this.earth.matrixWorld);
+    const toCam = this.camera.position.clone().sub(p).normalize();
+    // a little margin: a country right on the rim is as good as hidden
+    const front = p.clone().normalize().dot(toCam) > 0.15;
+    const v = p.project(this.camera);
+    pin.cb({ x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, front });
+  }
+
   dispose() {
     if (this.dead) return;
     this.dead = true;
+    this.pin = null;
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     this.off.forEach((f) => f());
@@ -640,6 +674,7 @@ export class Globe {
       s.scale.setScalar(k);
     }
     this.renderer.render(this.scene, this.camera);
+    this.emitPin();
   }
 
   /** Arranca el bucle si no está corriendo; se detiene solo cuando nada se mueve. */

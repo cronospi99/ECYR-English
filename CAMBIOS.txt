@@ -8,6 +8,28 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — BORDER HOP: LA MEJOR RUTA VA POR TIERRA Y BURBUJA OPCIONAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos, audios ni preguntas).
+
+- La ruta óptima (verde) siempre va por tierra. Cruzar el mar o pasar por islas se
+  puede, pero queda en amarillo cuando existe un camino por tierra (ej.: de Canadá a
+  Dinamarca la mejor ruta baja por América y cruza por Brasil y la Guayana Francesa,
+  nunca por Groenlandia). Solo cuando no hay camino por tierra (islas como Cuba,
+  Japón o Nueva Zelanda) se cuentan los cruces de mar inevitables, los menos posibles.
+- Cuentan como tierra: todas las fronteras del mapa (Francia–Brasil por la Guayana,
+  Egipto–Israel...), España–Marruecos (Ceuta y Melilla), Reino Unido–Francia (Eurotúnel)
+  y Dinamarca–Suecia (puente de Øresund). Los niveles aleatorios solo dan rutas por
+  tierra; el modo libre deja elegir cualquier par.
+- Las pistas y la ruta que se muestra al final también van por tierra. En el planeta,
+  los cruces de mar se ven como arcos más altos, finos y azul claro.
+- Al elegir un país ya no se abre la tarjeta completa: aparece una burbuja junto al
+  país en el planeta, que lo sigue al girar. Tocarla (ratón o dedo) abre el dato curioso
+  y el reto; "Siguiente turno" sigue sin abrirla. En celular no se abre el teclado
+  mientras la burbuja espera, para no tapar el mapa.
+
+======================================================================
 DICIEMBRE 2026 — ROPA 3D EN WEAR THEM! (BETA), CÁMARA LIBRE Y GENTE MÁS NATURAL
 ======================================================================
 

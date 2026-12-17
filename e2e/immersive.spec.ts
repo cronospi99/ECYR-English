@@ -71,6 +71,20 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
   await page.getByTestId('bh-input').fill('Fra');
   await page.waitForTimeout(300);
   await shot(page, info, `${tag}-border-hop-typing`);
+  // un país deja una burbuja junto al mapa; la tarjeta solo se abre al tocarla
+  const route = await page.getByTestId('bh-route').innerText();
+  const pick = ['France', 'Brazil', 'Japan'].find((c) => !route.includes(c))!;
+  await page.getByTestId('bh-input').fill(pick);
+  await page.getByTestId('bh-add').click();
+  await expect(page.getByTestId('bh-bubble')).toBeVisible({ timeout: 8000 });
+  await page.waitForTimeout(600);
+  await expect(page.getByTestId('bh-card')).toHaveCount(0);
+  await expectInView(page, 'bh-bubble-open');
+  await shot(page, info, `${tag}-border-hop-bubble`);
+  await page.getByTestId('bh-bubble-open').click();
+  await expect(page.getByTestId('bh-card')).toBeVisible();
+  await expect(page.getByTestId('bh-bubble')).toHaveCount(0);
+  await shot(page, info, `${tag}-border-hop-card`);
   await expectHealthy(page, errors);
 }
 

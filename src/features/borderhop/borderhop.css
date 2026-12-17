@@ -292,7 +292,48 @@
   .bx-play .bx-stage .host { right: calc(min(42vw, 330px) + var(--frame) + 6px); top: 0; bottom: 0; }
   .bx-legend-bar { max-width: 92%; }
 }
+/* ---- the waiting bubble: the country just landed; tapping it opens the fun fact and the challenge (the map stays visible) */
+.bx-stage .bx-pin { position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: min(340px, calc(100% - 16px)); will-change: transform; pointer-events: none; }
+.bx-pin:not([data-ready]) { visibility: hidden; }
+.bx-pin-in { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; pointer-events: auto; animation: bx-pin-pop .45s cubic-bezier(.34,1.56,.64,1) both, bx-pin-bob 2.6s ease-in-out .8s infinite; transform-origin: var(--tx, 50%) 100%; }
+.bx-pin[data-at="below"] .bx-pin-in { transform-origin: var(--tx, 50%) 0; }
+.bx-pin-b { position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 6px 14px 6px 6px; border: 4px solid var(--ink); border-radius: 22px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 5px 0 var(--ink), 0 12px 28px rgba(0,0,0,.42); transition: transform .12s ease, box-shadow .12s ease; }
+.bx-pin-in:hover { animation-play-state: paused; }
+.bx-pin-b:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink), 0 14px 30px rgba(0,0,0,.45); }
+.bx-pin-b:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink), 0 6px 16px rgba(0,0,0,.35); }
+.bx-pin-b:focus-visible, .bx-pin-skip:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.bx-pin-b .ic { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; border: 3px solid var(--ink); border-radius: 50%; background: var(--ink); font-size: 28px; box-shadow: inset 0 0 0 3px var(--mk, var(--yellow)); }
+.bx-pin-b .halo { position: absolute; left: 6px; top: 50%; width: 50px; height: 50px; margin-top: -25px; border-radius: 50%; border: 3px solid var(--yellow); pointer-events: none; animation: bx-pin-ring 1.8s ease-out infinite; }
+.bx-pin-b .tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.1; }
+.bx-pin-b .tx b { font: 400 22px 'Chango', Impact, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-pin-b .tx small { margin-top: 3px; font: 600 15px 'Fredoka', sans-serif; color: #5b4a33; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bx-pin-b .go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: 4px; border: 3px solid var(--ink); border-radius: 50%; background: var(--yellow); font: 700 16px 'Fredoka', sans-serif; }
+.bx-pin-skip { align-self: center; min-height: 44px; padding: 0 18px; border: 3px solid var(--ink); border-radius: 999px; background: rgba(241,228,195,.94); color: var(--ink); font: 600 16px 'Fredoka', sans-serif; box-shadow: 0 3px 0 var(--ink); cursor: pointer; touch-action: manipulation; }
+.bx-pin-skip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+/* the tail points at the country (none while the bubble waits at the bottom because the country is on the far side) */
+.bx-pin-b::after { content: ''; position: absolute; left: calc(var(--tx, 50%) - 12px); width: 20px; height: 20px; background: var(--paper); border: 4px solid var(--ink); border-top: 0; border-left: 0; transform: rotate(45deg); }
+.bx-pin[data-at="above"] .bx-pin-in { flex-direction: column-reverse; }
+.bx-pin[data-at="above"] .bx-pin-b::after { bottom: -13px; }
+.bx-pin[data-at="below"] .bx-pin-b::after { top: -13px; transform: rotate(-135deg); }
+.bx-pin[data-at="dock"] .bx-pin-b::after { display: none; }
+@keyframes bx-pin-pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes bx-pin-bob { 50% { transform: translateY(-3px); } }
+@keyframes bx-pin-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 720px) {
+  .bx-stage .bx-pin { max-width: calc(100% - 12px); }
+  .bx-pin-b { min-height: 56px; gap: 8px; border-width: 3px; border-radius: 18px; padding: 4px 10px 4px 4px; box-shadow: 0 4px 0 var(--ink), 0 10px 22px rgba(0,0,0,.4); }
+  .bx-pin-b .ic, .bx-pin-b .halo { width: 44px; height: 44px; }
+  .bx-pin-b .halo { left: 4px; margin-top: -22px; }
+  .bx-pin-b .ic { font-size: 24px; }
+  .bx-pin-b .tx b { font-size: 18px; }
+  .bx-pin-b .tx small { font-size: 13px; }
+  .bx-pin-b::after { border-width: 3px; width: 16px; height: 16px; left: calc(var(--tx, 50%) - 10px); }
+  .bx-pin[data-at="above"] .bx-pin-b::after { bottom: -10px; }
+  .bx-pin[data-at="below"] .bx-pin-b::after { top: -10px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .bx-go .arrow, .bx-hop, .bx-mini .wh, .bx-place, .bx-wbox .hub, .bx-ov .rays, .bx-ov > .in, .bx-wside .win, .bx-card .cn, .bx-ribbon, .bx-opt.right, .bx-opt.wrong, .bx-plus, .bx-end h1, .bx-podium > div, .bx-chain span.c, .bx-sugg button, .bx-list li, .bx-who .nm, .bx-msg, .bx-board li.bump .pt, .bx-sec h2 .ic, .bx-free { animation: none !important; }
+  .bx-go .arrow, .bx-hop, .bx-mini .wh, .bx-place, .bx-wbox .hub, .bx-ov .rays, .bx-ov > .in, .bx-wside .win, .bx-card .cn, .bx-ribbon, .bx-opt.right, .bx-opt.wrong, .bx-plus, .bx-end h1, .bx-podium > div, .bx-chain span.c, .bx-sugg button, .bx-list li, .bx-who .nm, .bx-msg, .bx-board li.bump .pt, .bx-sec h2 .ic, .bx-free, .bx-pin-in, .bx-pin-b .halo { animation: none !important; }
+  .bx-pin-b .halo { display: none; }
   .bx-swap:hover { transform: none; }
 }

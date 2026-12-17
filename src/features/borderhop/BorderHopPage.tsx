@@ -1,11 +1,11 @@
 /**
  * Border Hop — juego de clase en vivo sobre un planeta 3D. El profe proyecta, una ruleta elige al estudiante,
- * el estudiante dice el siguiente país y el profe lo escribe. Cada país abre una tarjeta con un dato curioso y un
+ * el estudiante dice el siguiente país y el profe lo escribe. Cada país deja una burbuja que abre una tarjeta con un dato curioso y un
  * reto de inglés (can / should / must, clima, comida, intensifiers). Menú e interfaz en el estilo "rubber hose" de
  * los eventos (Bingo); el planeta sigue moderno.
  * Reglas en ./game.ts, conexiones en ./graph.ts + ./data/links.ts, planeta en ./globe.ts, inglés en ./language.ts.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeftRight, ChevronDown, ChevronUp, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
 import type { Topology } from 'topojson-specification';
@@ -22,11 +22,11 @@ import { stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import { Hoppy, WHEEL_COLS } from './art';
 import { CHALLENGE_POINTS, CountryCard, ROUTE_POINTS } from './CountryCard';
-import { buildWorld, BY_CODE, type World } from './graph';
+import { buildWorld, BY_CODE, isSeaLink, type World } from './graph';
 import { COUNTRIES } from './data/countries';
 import { LONG_FROM, PRESET_MIN_BETWEEN, PRESET_ROUTES, randomPreset } from './data/routes';
-import { bfs, evaluate, findCountry, hint, isFree, LEVEL_RULES, makePuzzle, NAME_MODE, newPuzzle, optimalRoute, result, suggest, type FixedLevel, type Level, type Mark, type Puzzle } from './game';
-import type { Globe } from './globe';
+import { bestBetween, evaluate, findCountry, hint, isFree, LEVEL_RULES, makePuzzle, NAME_MODE, newPuzzle, optimalRoute, result, suggest, type FixedLevel, type Level, type Mark, type Puzzle } from './game';
+import type { Globe, GlobeLink, PinPos } from './globe';
 import { AppIcon, UiIcon } from '@/components/icons';
 import { FOCI, FOCUS_ICON, FOCUS_LABEL, makeChallenge, type Challenge, type Focus } from './language';
 import { WheelOverlay, WheelSvg } from './Wheel';
@@ -44,6 +44,7 @@ function loadWorld() {
   return worldPromise;
 }
 
+const finePointer = () => typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches;
 const isMobile = () => typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 
 // ---------------------------------------------------------------- saved settings (this device only)
@@ -224,6 +225,7 @@ function Menu(p: MenuProps) {
             <li><span aria-hidden style={{ fontSize: 20 }}><AppIcon name="star" variant="toon" style={{ color: 'var(--yellow)' }} /></span>{t('Challenge right', 'Reto correcto')} <b>+{CHALLENGE_POINTS}</b></li>
           </ul>
           <p className="bx-small">{t('Big islands connect by sea. To change continents you need a country with land on the other side, like France or Spain.', 'Las islas grandes se conectan por mar. Para cambiar de continente se necesita un país con territorio al otro lado, como Francia o España.')}</p>
+          <p className="bx-small">{t('The best route always goes by land. You can cross the sea, but it only counts as the best route when there is no way by land.', 'La ruta óptima siempre va por tierra. Se puede cruzar el mar, pero solo cuenta como ruta óptima cuando no hay camino por tierra.')}</p>
         </section>
 
         <section className="bx-sec focus" aria-labelledby="bx-focus">
@@ -274,8 +276,7 @@ type FreeRoute = { start: string | null; end: string | null };
 /** Países en medio por la ruta óptima, o null si la ruta no sirve (falta un país, es el mismo o no se conectan). */
 function between(world: World, r: FreeRoute): number | null {
   if (!r.start || !r.end || r.start === r.end || !world.countries.has(r.start) || !world.countries.has(r.end)) return null;
-  const d = bfs(world.adj, r.start).get(r.end);
-  return d == null ? null : d - 1;
+  return bestBetween(world, r.start, r.end);
 }
 
 const ALL_NAMES = COUNTRIES.map((c) => c.name).sort((a, b) => a.localeCompare(b));
@@ -284,7 +285,7 @@ const cname = (c: string | null) => (c ? BY_CODE.get(c)?.name ?? '' : '');
 function FreePicker({ world, route, setRoute, between: n }: { world: World | null; route: FreeRoute; setRoute: (r: FreeRoute) => void; between: number | null }) {
   const dist = useMemo(() => {
     if (!world) return new Map<string, number>();
-    return new Map(PRESET_ROUTES.map((r) => [`${r.start}>${r.end}`, (bfs(world.adj, r.start).get(r.end) ?? 1) - 1]));
+    return new Map(PRESET_ROUTES.map((r) => [`${r.start}>${r.end}`, bestBetween(world, r.start, r.end) ?? 0]));
   }, [world]);
   const pick = (start: string, end: string) => { if (sfxEnabled()) sfx('pop'); setRoute({ start, end }); };
   const random = () => {
@@ -389,6 +390,8 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
   const [picked, setPicked] = useState<string[]>([]);
   const [wheel, setWheel] = useState(false);
   const [card, setCard] = useState<CardState | null>(null);
+  // the country that just landed waits in a bubble on the planet; its card opens only if the teacher taps it
+  const [pin, setPin] = useState<CardState | null>(null);
   const [pending, setPending] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
   const [text, setText] = useState('');
@@ -402,12 +405,13 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
   const best = useMemo(() => optimalRoute(world, puzzle), [world, puzzle]);
   const left = puzzle.maxGuesses - guesses.length;
   const over = board.won || left <= 0 || gaveUp;
-  const showEnd = over && !card && !pending;
+  const showEnd = over && !card && !pending && !pin;
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); stopSpeaking(); }, []);
   // first turn of each route: spin the wheel
   useEffect(() => { if (hasWheel) setWheel(true); }, [puzzle]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!wheel && !card && !pending && !over) inputRef.current?.focus(); }, [wheel, card, pending, over]);
+  // with a bubble waiting, phones keep the keyboard closed so the planet stays in view
+  useEffect(() => { if (!wheel && !card && !pending && !over && (!pin || finePointer())) inputRef.current?.focus(); }, [wheel, card, pending, over, pin]);
 
   // award once per route
   const awarded = useRef<Puzzle | null>(null);
@@ -448,6 +452,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     if (c === puzzle.start || c === puzzle.end) { setText(''); bad(t(`${name(c)} is already on the map. Find the countries in between.`, `${name(c)} ya está en el mapa. Busquen los países que hay en medio.`)); return; }
     if (guesses.includes(c)) { setText(''); bad(t(`${name(c)} is already on the map.`, `${name(c)} ya está en el mapa.`)); return; }
     setText('');
+    setPin(null);
     setMsg(a.fixed ? { tone: 'info', text: t(`Almost! It is spelled ${name(c)}.`, `¡Casi! Se escribe ${name(c)}.`) } : null);
     const ng = [...guesses, c];
     const mark = evaluate(world, puzzle, ng).marks.get(c) ?? 'gray';
@@ -460,15 +465,23 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     if (challenge) lastCh.current = challenge.id;
     setPending(true);
     if (sfxEnabled()) sfx('ball');
-    // let the planet turn to the new country before the card covers it
-    timer.current = setTimeout(() => { setPending(false); setCard({ code: c, mark, student: who, fact, challenge }); if (sfxEnabled()) sfx('whoosh'); }, reduced ? 300 : 1500);
+    // let the planet turn to the new country, then leave the bubble next to it (the card opens only on a tap)
+    timer.current = setTimeout(() => { setPending(false); setPin({ code: c, mark, student: who, fact, challenge }); if (sfxEnabled()) sfx('pop'); }, reduced ? 300 : 1500);
   };
 
-  const closeCard = () => {
-    setCard(null);
+  /** After a country (with or without its card): next student, or the result if the route is over. */
+  const nextTurn = () => {
     if (!over && hasWheel) setWheel(true);
     else if (over && board.won && sfxEnabled()) sfx('win');
   };
+  const closeCard = () => { setCard(null); nextTurn(); };
+  const openPin = () => {
+    if (!pin) return;
+    setCard(pin);
+    setPin(null);
+    if (sfxEnabled()) sfx('whoosh');
+  };
+  const skipPin = () => { setPin(null); nextTurn(); };
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); if (text.trim()) submit(text); };
   const askHint = () => {
@@ -483,14 +496,17 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     // modo libre: el profe elige la siguiente ruta en el menú
     if (free) { onMenu(); return; }
     setPuzzle(newPuzzle(world, level === 'free' ? 'hard' : level));
-    setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setStudent(null); lastCh.current = undefined;
+    setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setPin(null); setStudent(null); lastCh.current = undefined;
   };
   const sugg = over || pending || card ? [] : suggest(world, text).filter((c) => !guesses.includes(c));
 
   const links = useMemo(() => {
     const on = [...board.marks].filter(([, m]) => m !== 'gray').map(([c]) => c);
-    const out: [string, string][] = [];
-    for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) if (world.adj.get(on[i]!)?.has(on[j]!)) out.push([on[i]!, on[j]!]);
+    const out: GlobeLink[] = [];
+    for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) {
+      const a = on[i]!, b = on[j]!;
+      if (world.adj.get(a)?.has(b)) out.push([a, b, isSeaLink(world, a, b)]);
+    }
     return out;
   }, [board, world]);
   const newest = guesses[guesses.length - 1] ?? null;
@@ -506,7 +522,8 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     <div className="bx-play" data-testid="bh-play">
       {/* the globe fills the whole screen; everything else floats on top of it */}
       <div className="bx-stage">
-        <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]} />
+        <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]}
+          pin={pin && !card ? { code: pin.code, node: <PinBubble key={pin.code} name={name(pin.code)} mark={pin.mark} student={pin.student} challenge={!!pin.challenge} over={over} onOpen={openPin} onSkip={skipPin} /> } : null} />
       </div>
 
       <div className="bx-ui">
@@ -568,7 +585,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
             </div>
           )}
           <div aria-live="polite">{msg && <p data-testid="bh-msg" className={cn('bx-msg', msg.tone)}>{msg.text}</p>}</div>
-          {hasWheel && !over && <button type="button" className="ev-btn blue bx-spin" onClick={() => setWheel(true)} disabled={pending || !!card} data-testid="bh-open-wheel"><Shuffle size={22} aria-hidden style={{ marginRight: 8 }} />{student ? t('Next student', 'Otro estudiante') : t('Spin', 'Girar')}</button>}
+          {hasWheel && !over && <button type="button" className="ev-btn blue bx-spin" onClick={() => { setPin(null); setWheel(true); }} disabled={pending || !!card} data-testid="bh-open-wheel"><Shuffle size={22} aria-hidden style={{ marginRight: 8 }} />{student ? t('Next student', 'Otro estudiante') : t('Spin', 'Girar')}</button>}
         </div>
 
         {!over && (
@@ -678,8 +695,12 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
 
 // =============================================================================================== globe
 
-function GlobeView({ world, marks, newest, links, focus }: { world: World; marks: ReadonlyMap<string, Mark>; newest: string | null; links: [string, string][]; focus: string[] }) {
+interface Pin { code: string; node: ReactNode }
+
+function GlobeView({ world, marks, newest, links, focus, pin }: { world: World; marks: ReadonlyMap<string, Mark>; newest: string | null; links: readonly GlobeLink[]; focus: string[]; pin: Pin | null }) {
   const host = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const pinEl = useRef<HTMLDivElement>(null);
   const globe = useRef<Globe | null>(null);
   const flat = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReduced();
@@ -719,11 +740,92 @@ function GlobeView({ world, marks, newest, links, focus }: { world: World; marks
     if (mode === '2d' && flat.current) import('./globe').then(({ paintMap }) => flat.current && paintMap(flat.current, world, marks, newest));
   }, [mode, marks, newest, links]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // the bubble follows its country while the planet turns; on the far side it waits at the bottom of the view
+  const pinCode = pin?.code ?? null;
+  useEffect(() => {
+    if (!pinCode) return;
+    const place = (p: PinPos | null) => { if (box.current && pinEl.current) placePin(box.current, pinEl.current, p); };
+    if (mode === '3d' && globe.current) {
+      const g = globe.current;
+      g.track(pinCode, place);
+      return () => g.track(null);
+    }
+    // flat map (no WebGL): same projection as paintMap, drawn with object-fit: contain
+    const flatPos = (): PinPos | null => {
+      const a = world.anchor.get(pinCode), el = box.current;
+      if (mode !== '2d' || !a || !el) return null;
+      const w = el.clientWidth, h = el.clientHeight, dw = Math.min(w, h * 2), dh = dw / 2;
+      return { x: (w - dw) / 2 + ((a[0] + 180) / 360) * dw, y: (h - dh) / 2 + ((90 - a[1]) / 180) * dh, front: true };
+    };
+    const f = () => place(flatPos());
+    f();
+    window.addEventListener('resize', f);
+    return () => window.removeEventListener('resize', f);
+  }, [pinCode, mode, world]);
+
   return (
-    <div className="host" data-testid="bh-globe" data-mode={mode}>
+    <div className="host" data-testid="bh-globe" data-mode={mode} ref={box}>
       <div ref={host} style={{ position: 'absolute', inset: 0, display: mode === '2d' ? 'none' : undefined }} />
       {mode === '2d' && <canvas ref={flat} width={2048} height={1024} className="flat" aria-hidden />}
       {mode === 'loading' && <p className="loading">{t('Loading the planet…', 'Cargando el planeta…')}</p>}
+      {pin && <div ref={pinEl} className="bx-pin" data-at="dock">{pin.node}</div>}
+    </div>
+  );
+}
+
+/** Pone la burbuja sobre su país (o debajo si no cabe arriba), sin taparse con el título, la leyenda ni el panel. */
+function placePin(host: HTMLElement, el: HTMLElement, p: PinPos | null) {
+  const w = host.clientWidth, h = host.clientHeight;
+  const bw = el.offsetWidth, bh = el.offsetHeight;
+  if (!w || !h || !bw) return;
+  const hb = host.getBoundingClientRect();
+  const rect = (sel: string) => host.closest('.bx-play')?.querySelector(sel)?.getBoundingClientRect();
+  const hud = rect('.bx-hud'), legend = rect('.bx-legend-bar'), side = rect('.bx-side');
+  let top0 = 10, bottom0 = h - 10;
+  if (hud && hud.bottom > hb.top) top0 = Math.max(top0, hud.bottom - hb.top + 10);
+  for (const r of [legend, side]) {
+    // only what really covers the planet's box (on a computer the panel sits beside it)
+    if (r && r.height > 0 && r.top < hb.bottom && r.top > hb.top && r.left < hb.right - 20 && r.right > hb.left + 20) bottom0 = Math.min(bottom0, r.top - hb.top - 10);
+  }
+  if (bottom0 - top0 < bh) { top0 = 10; bottom0 = h - 10; }
+  const gap = 16;
+  let at: 'above' | 'below' | 'dock';
+  let x: number, y: number;
+  if (!p || !p.front) {
+    at = 'dock';
+    x = (w - bw) / 2;
+    y = bottom0 - bh;
+  } else {
+    at = p.y - gap - bh >= top0 ? 'above' : 'below';
+    x = Math.min(Math.max(p.x - bw / 2, 8), w - bw - 8);
+    y = at === 'above' ? p.y - gap - bh : p.y + gap;
+    y = Math.min(Math.max(y, top0), bottom0 - bh);
+    el.style.setProperty('--tx', `${Math.min(Math.max(p.x - x, 22), bw - 22)}px`);
+  }
+  if (el.dataset.at !== at) el.dataset.at = at;
+  el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+  el.dataset.ready = '1';
+}
+
+/** La burbuja del país que acaba de caer: tocarla abre la tarjeta; "Siguiente turno" sigue sin abrirla. */
+function PinBubble({ name, mark, student, challenge, over, onOpen, onSkip }: {
+  name: string; mark: Mark; student: string | null; challenge: boolean; over: boolean; onOpen: () => void; onSkip: () => void;
+}) {
+  return (
+    <div className="bx-pin-in" data-testid="bh-bubble" data-mark={mark}>
+      <button type="button" className="bx-pin-b" onClick={onOpen} data-testid="bh-bubble-open"
+        aria-label={challenge ? t(`${name}: open the fun fact and the challenge`, `${name}: abrir el dato curioso y el reto`) : t(`${name}: open the fun fact`, `${name}: abrir el dato curioso`)}>
+        <span className="halo" aria-hidden />
+        <span className="ic" aria-hidden style={{ '--mk': MARK_COLOR[mark] } as CSSProperties}><AppIcon name="bulb" variant="toon" style={{ color: 'var(--yellow)' }} /></span>
+        <span className="tx">
+          <b>{name}</b>
+          <small>{challenge ? t('Fun fact + challenge', 'Dato curioso + reto') : t('Fun fact', 'Dato curioso')}{student ? ` · ${student}` : ''}</small>
+        </span>
+        <span className="go" aria-hidden>➜</span>
+      </button>
+      <button type="button" className="bx-pin-skip" onClick={onSkip} data-testid="bh-bubble-skip">
+        {over ? t('See the result', 'Ver el resultado') : t('Next turn', 'Siguiente turno')}
+      </button>
     </div>
   );
 }
