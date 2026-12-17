@@ -94,6 +94,8 @@ export const router = createBrowserRouter([
   ).map(([from, to]) => ({ path: `play/${from}`, element: <Navigate to={`/learn/grammar/${to}`} replace /> })),
   // Full-screen players (no chrome)
   { path: 'board/:id', element: page(() => import('./features/boards/BoardPage')), errorElement: <RouteError /> },
+  // Live board for guests (QR without an account): runs over the live-game relay.
+  { path: 'board-guest/:code', element: page(() => import('./features/boards/GuestBoardPage')), errorElement: <RouteError /> },
   { path: 'teacher/screen', element: page(() => import('./features/screen/ClassroomScreenPage')), errorElement: <RouteError /> },
   // Team games' host screens are shown on the projector: no sidebar or tab bar.
   // Where Is It? no longer has a team (QR) mode: old links go back to the game.

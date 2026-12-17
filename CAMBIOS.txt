@@ -8,6 +8,29 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MURO EN VIVO: SEGUNDO QR PARA INVITADOS (SIN CUENTA)
+======================================================================
+
+Sin pasos en Supabase (no hay migración). No se borró ni cambió contenido.
+
+- En la barra de arriba del muro, el docente tiene dos botones de QR: "Registered"
+  (estudiantes con cuenta, igual que antes) y "Guests" (invitados sin cuenta). El QR
+  de invitados lleva a /board-guest/<código>. La ventana del QR tiene un selector para
+  cambiar de un modo al otro, cuenta los invitados conectados y un botón "Turn off".
+- Usa el mismo servidor en tiempo real de los juegos en vivo (English Racers, Class
+  Wars): la pantalla del docente es el anfitrión de la sala y guarda las tarjetas de
+  los invitados con su propia sesión, marcadas con el nombre del invitado (marca
+  invisible al inicio del texto). Todos ven la tarjeta como del invitado.
+- El invitado escribe un nombre y entra. Al entrar ve una invitación a crear cuenta
+  gratis (opcional, "Maybe later"), y un chip "Guest" arriba para volver a verla.
+  El enlace de registro abre /profile en modo "crear cuenta" y vuelve al muro.
+- Límites del invitado: solo texto (sin dibujos), sin likes, flechas ni cambiar
+  tamaño; 20 tarjetas por sesión, una cada 2,5 s; hasta 60 invitados; solo puede
+  editar o borrar sus tarjetas; funciona solo mientras el muro del docente está
+  abierto; su progreso y XP no se guardan. Si el muro oculta nombres, los nombres de
+  invitados también se ocultan.
+
+======================================================================
 DICIEMBRE 2026 — BORDER HOP: LA MEJOR RUTA VA POR TIERRA Y BURBUJA OPCIONAL
 ======================================================================
 

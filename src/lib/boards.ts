@@ -187,6 +187,10 @@ export interface LiveCard {
   rev: string;
   /** Client only: written here, not yet confirmed by the server. */
   pending?: boolean;
+  /** A guest (QR without an account) wrote it: their nickname. The teacher posts it for them. */
+  guest?: string | null;
+  /** Short id of that guest (lets the guest's phone know which cards are theirs). */
+  guest_tag?: string | null;
 }
 
 export interface BoardBundle {
@@ -293,13 +297,63 @@ function normColor(c: unknown): CardColor {
   return (CARD_COLORS as readonly string[]).includes(String(c)) ? (c as CardColor) : 'yellow';
 }
 
+// ---------------------------------------------------------------- guests ----
+/*
+ * Guest cards (QR without an account, see features/boards/guestHost.ts): the teacher's browser
+ * posts them, so on the server they belong to the teacher. The guest's nickname and short id
+ * travel at the start of the text between invisible separators (U+2063), so no migration is
+ * needed: every client strips the mark and shows the card as the guest's.
+ */
+const GUEST_SEP = '\u2063';
+const GUEST_RE = /^\u2063g:([a-z0-9]{6}):([^\u2063:]{1,24})\u2063/;
+/** Room the mark can take (so a guest's text still fits in MAX_TEXT). */
+export const GUEST_MARK_MAX = 34;
+export const MAX_GUEST_TEXT = MAX_TEXT - GUEST_MARK_MAX;
+
+/** Nickname as a guest may type it (no separators, colons or extra spaces). */
+export const cleanGuestName = (s: unknown) =>
+  String(s ?? '')
+    .replace(/[\u2063\u2064:\u0000-\u001f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+
+/** Card text with the guest's mark in front. */
+export function guestText(tag: string, name: string, text: string): string {
+  const n = cleanGuestName(name) || 'Guest';
+  const body = String(text ?? '').replace(/\u2063/g, '').trim().slice(0, MAX_GUEST_TEXT);
+  return `${GUEST_SEP}g:${tag}:${n}${GUEST_SEP}${body}`;
+}
+
+/** Splits the mark off a card text. */
+export function parseGuest(text: string): { text: string; guest: string | null; tag: string | null } {
+  const m = GUEST_RE.exec(text ?? '');
+  if (!m) return { text: text ?? '', guest: null, tag: null };
+  return { text: text.slice(m[0].length), guest: m[2]!, tag: m[1]! };
+}
+
+/** A card as the app shows it: a guest card loses the mark and becomes the guest's. */
+export function withGuest<T extends LiveCard>(c: T): T {
+  const g = parseGuest(c.text);
+  // No mark: keep what is there (a local patch of a guest card carries the text already stripped).
+  if (!g.guest) return c;
+  return { ...c, text: g.text, guest: g.guest, guest_tag: g.tag, by_teacher: false, mine: false, author_name: g.guest };
+}
+
+/** Short stable id of a guest from their device id (6 chars, a–z 0–9). */
+export function guestTag(peer: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < peer.length; i++) h = Math.imul(h ^ peer.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36).padStart(6, '0').slice(-6);
+}
+
 const num = (v: unknown): number | null => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 
 export async function getBoard(id: string): Promise<BoardBundle> {
   const raw = await rpc<(Omit<BoardBundle, 'links' | 'v2'> & { links?: LiveLink[] }) | null>('get_live_board', { p_board: id });
   if (!raw?.board) throw new BoardError('not_found', 'This board doesn’t exist or isn’t for your class.');
   const b = raw.board;
-  const cards = (Array.isArray(raw.cards) ? raw.cards : []).map((c) => ({
+  const cards = (Array.isArray(raw.cards) ? raw.cards : []).map((c) => withGuest({
       ...c,
       text: c.text ?? '',
       color: normColor(c.color),

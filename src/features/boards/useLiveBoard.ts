@@ -8,6 +8,7 @@ import {
   addLink,
   deleteLink,
   updateLink,
+  withGuest,
   closeBoard,
   deleteCard,
   getBoard,
@@ -198,7 +199,7 @@ export function useLiveBoard(id: string) {
           ...b,
           cards: [
             ...b.cards,
-            {
+            withGuest({
               id: temp,
               text: d.text.trim(),
               color: d.color,
@@ -219,7 +220,7 @@ export function useLiveBoard(id: string) {
               created_at: now,
               rev: now,
               pending: true,
-            },
+            }),
           ],
         }),
         () => addCard(id, d),
@@ -241,7 +242,7 @@ export function useLiveBoard(id: string) {
     (cardId: string, p: CardPatch) => {
       if (p.image) setImages((prev) => ({ ...prev, [cardId]: { rev: '', url: p.image! } }));
       return write(
-        mapCard(cardId, (c) => ({ ...c, ...p, has_image: p.image !== undefined ? !!p.image : c.has_image })),
+        mapCard(cardId, (c) => withGuest({ ...c, ...p, has_image: p.image !== undefined ? !!p.image : c.has_image })),
         () => updateCard(cardId, p),
       );
     },

@@ -25,6 +25,7 @@ import {
   RotateCcw,
   Archive,
   Trash2,
+  UserPlus,
   WifiOff,
   X,
 } from 'lucide-react';
@@ -47,6 +48,8 @@ import {
   exportRows,
   ordered,
   between,
+  guestText,
+  MAX_GUEST_TEXT,
   type BoardBundle,
   type CardDraft,
   type CardPatch,
@@ -59,6 +62,8 @@ import { StickyCard, LikeButton, authorLabel } from './StickyCard';
 import { cardHtml } from './RichText';
 import { ColumnsView, JamCanvas, StoryView } from './layouts';
 import { AccessSheet, PrivateBadge } from './AccessPicker';
+import { useGuestHost, QrModeSwitch, type QrMode } from './GuestQr';
+import { GuestBadge, GuestInvite, signUpPath } from './GuestInvite';
 
 type ComposerState = { mode: 'new'; col?: number } | { mode: 'edit'; card: LiveCard } | null;
 
@@ -100,9 +105,16 @@ export default function BoardPage() {
 }
 
 // ------------------------------------------------------------- the board ----
-function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: BoardBundle }) {
+/** A guest's view (QR without an account): what changes on the board. */
+export interface GuestView {
+  name: string;
+  boardId: string;
+  classCode: string | null;
+}
+
+export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBoard>; bundle: BoardBundle; guest?: GuestView }) {
   const { board } = bundle;
-  const isTeacher = bundle.role === 'teacher';
+  const isTeacher = !guest && bundle.role === 'teacher';
   const closed = !!board.closed_at;
   const [presenting, setPresenting] = useState(false);
   const [composer, setComposer] = useState<ComposerState>(null);
@@ -112,7 +124,36 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
   const [qrOpen, setQrOpen] = useState(false);
   const [qrCorner, setQrCorner] = useState(true);
   const myClass = useAuth((s) => s.profile?.class_code ?? null);
-  const joinUrl = boardJoinUrl(board.id, isTeacher ? myClass : null);
+  const classUrl = boardJoinUrl(board.id, isTeacher ? myClass : null);
+  // Teacher: the second QR (guests without an account) runs a room on the live-game relay.
+  const guests = useGuestHost({
+    enabled: isTeacher,
+    boardId: board.id,
+    bundle,
+    images: api.images,
+    classCode: myClass,
+    write: {
+      add: (g, d) => {
+        const size = { shape: bundle.v2 ? d.shape : undefined, w: null, h: null };
+        const box = cardBox({ shape: size.shape ?? 'note', w: null, h: null });
+        const xy = board.layout === 'jam' ? (spotRef.current?.(box.w, box.h ?? 160) ?? { x: 700, y: 400 }) : { x: 0, y: 0 };
+        return api.add({ ...d, ...size, ...xy, text: guestText(g.tag, g.name, d.text) });
+      },
+      patch: (cardId, g, p) => api.patch(cardId, p.text !== undefined ? { ...p, text: guestText(g.tag, g.name, p.text) } : p),
+      remove: (cardId) => api.remove(cardId),
+    },
+  });
+  const [qrMode, setQrMode] = useState<QrMode>(() => (guests.on ? 'guest' : 'class'));
+  const joinUrl = qrMode === 'guest' && guests.url ? guests.url : classUrl;
+  const openQr = (mode: QrMode) => {
+    if (mode === 'guest' && (!guests.available || closed)) {
+      api.say(closed ? 'Reopen the board to let guests in' : 'Guest mode needs the live-game server, which isn’t set up here');
+      return;
+    }
+    setQrMode(mode);
+    if (mode === 'guest') guests.setOn(true);
+    setQrOpen(true);
+  };
   const spotRef = useRef<((w?: number, h?: number) => { x: number; y: number }) | null>(null);
   const selectRef = useRef<((id: string) => void) | null>(null);
 
@@ -120,9 +161,10 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
   const names = presenting ? board.show_names : isTeacher || board.show_names;
   const canAdd = !closed && (isTeacher || !board.locked) && !presenting;
   const canEdit = useCallback((c: LiveCard) => !c.pending && (isTeacher || (c.mine && !board.locked && !closed)), [isTeacher, board.locked, closed]);
-  // v2 (migration 18): resize / reshape, arrows.
-  const canResize = useCallback((c: LiveCard) => bundle.v2 && !presenting && canEdit(c), [bundle.v2, presenting, canEdit]);
-  const canLink = bundle.v2 && !closed && !presenting && (isTeacher || !board.locked);
+  // v2 (migration 18): resize / reshape, arrows. Guests: no account, no sizes or arrows.
+  const canResize = useCallback((c: LiveCard) => !guest && bundle.v2 && !presenting && canEdit(c), [guest, bundle.v2, presenting, canEdit]);
+  const canLink = !guest && bundle.v2 && !closed && !presenting && (isTeacher || !board.locked);
+  const [inviteOpen, setInviteOpen] = useState(() => !!guest);
   const canEditLink = useCallback((l: LiveLink) => !l.pending && (isTeacher || (l.mine && !board.locked && !closed)), [isTeacher, board.locked, closed]);
   const cards = useMemo(() => ordered(bundle.cards), [bundle.cards]);
   const openCard = cards.find((c) => c.id === openId) ?? null;
@@ -154,7 +196,9 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
   const submit = async ({ central, ...d }: CardDraft & { central?: boolean }): Promise<boolean> => {
     if (composer?.mode === 'edit') {
       const c = composer.card;
-      const patch: CardPatch = { text: d.text, color: d.color };
+      // A guest's card keeps its author when the teacher edits it.
+      const text = isTeacher && c.guest && c.guest_tag ? guestText(c.guest_tag, c.guest, d.text) : d.text;
+      const patch: CardPatch = { text, color: d.color };
       const before = api.images[c.id]?.url ?? null;
       if ((d.image ?? null) !== before) patch.image = d.image ?? null;
       if (board.layout === 'columns' && d.col !== c.col) patch.col = d.col;
@@ -209,7 +253,11 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
         onLock={() => void api.setBoard({ locked: !board.locked })}
         onClose={(c) => void api.close(c)}
         onAccess={() => setAccessOpen(true)}
-        onQr={() => setQrOpen(true)}
+        onQr={openQr}
+        guestsOn={guests.on}
+        guestCount={guests.count}
+        guest={guest}
+        onInvite={() => setInviteOpen(true)}
         say={api.say}
         images={api.images}
       />
@@ -306,6 +354,8 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
             : { col: composer?.col ?? 0 }
         }
         shapes={bundle.v2}
+        draw={!guest}
+        maxText={guest ? MAX_GUEST_TEXT : undefined}
         layout={board.layout}
         columns={board.columns}
         storyBefore={composer?.mode === 'new' ? lastStory : null}
@@ -373,11 +423,16 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
         <div className="bg-card shadow-float fixed bottom-4 left-4 z-[60] flex items-center gap-3 rounded-[22px] p-2.5 pr-4">
           {qrCorner ? (
             <>
-              <JoinQr url={joinUrl} code={myClass ?? undefined} title={board.title} size={128} label="Show the QR full screen" />
-              <div className="flex max-w-[150px] flex-col gap-1">
+              <JoinQr url={joinUrl} code={qrMode === 'guest' ? undefined : (myClass ?? undefined)} title={board.title} size={128} label="Show the QR full screen" />
+              <div className="flex max-w-[160px] flex-col gap-1">
                 <span className="text-[17px] leading-tight font-black">Scan to join</span>
-                <span className="text-label-2 text-[13px] leading-snug">Escanea con la cámara del celular</span>
-                {myClass && <span className="font-mono text-[18px] font-black tracking-[0.12em]">{myClass}</span>}
+                <span className="text-label-2 text-[13px] leading-snug">{qrMode === 'guest' ? 'Guests · no account needed' : 'Registered students'}</span>
+                {qrMode !== 'guest' && myClass && <span className="font-mono text-[18px] font-black tracking-[0.12em]">{myClass}</span>}
+                {guests.on && (
+                  <button type="button" onClick={() => setQrMode(qrMode === 'guest' ? 'class' : 'guest')} className="text-ink-blue mt-0.5 self-start text-[12px] font-bold">
+                    {qrMode === 'guest' ? 'Show the class QR' : 'Show the guest QR'}
+                  </button>
+                )}
                 <button type="button" onClick={() => setQrCorner(false)} className="text-label-2 hover:text-label mt-1 self-start text-[12px] font-semibold underline">
                   Hide
                 </button>
@@ -391,7 +446,42 @@ function Board({ api, bundle }: { api: ReturnType<typeof useLiveBoard>; bundle: 
         </div>
       )}
 
-      {qrOpen && <QrOverlay url={joinUrl} caption={isTeacher ? (myClass ?? undefined) : undefined} title={board.title} onClose={() => setQrOpen(false)} />}
+      {qrOpen && (
+        <>
+          <QrOverlay
+            url={joinUrl}
+            caption={isTeacher && qrMode === 'class' ? (myClass ?? undefined) : undefined}
+            title={qrMode === 'guest' ? `${board.title} · Guests` : board.title}
+            onClose={() => setQrOpen(false)}
+          />
+          {isTeacher && (
+            <QrModeSwitch
+              mode={qrMode}
+              guestsOn={guests.on}
+              guestCount={guests.count}
+              ready={!!guests.url}
+              onMode={(m) => {
+                setQrMode(m);
+                if (m === 'guest') guests.setOn(true);
+              }}
+              onGuestsOff={() => {
+                guests.setOn(false);
+                setQrMode('class');
+                api.say('Guest access is off');
+              }}
+            />
+          )}
+        </>
+      )}
+
+      {guest && (
+        <GuestInvite
+          open={inviteOpen}
+          name={guest.name}
+          href={signUpPath(guest.boardId, guest.classCode)}
+          onClose={() => setInviteOpen(false)}
+        />
+      )}
 
       {isTeacher && bundle.v2 && (
         <AccessSheet
@@ -463,6 +553,10 @@ function TopBar({
   onClose,
   onAccess,
   onQr,
+  guestsOn,
+  guestCount,
+  guest,
+  onInvite,
   say,
   images,
 }: {
@@ -477,7 +571,11 @@ function TopBar({
   onLock: () => void;
   onClose: (closed: boolean) => void;
   onAccess: () => void;
-  onQr: () => void;
+  onQr: (mode: QrMode) => void;
+  guestsOn: boolean;
+  guestCount: number;
+  guest?: GuestView;
+  onInvite: () => void;
   say: (m: string) => void;
   images: Record<string, { url: string }>;
 }) {
@@ -493,7 +591,7 @@ function TopBar({
         <button type="button" onClick={() => onPresent(false)} className="hover:bg-fill-2 flex h-10 items-center gap-1 rounded-full pr-3 pl-2 text-[15px] font-semibold">
           <X size={20} /> Exit
         </button>
-      ) : (
+      ) : guest ? null : (
         <Link to="/boards" aria-label="Back to boards" className="text-ink-blue hover:bg-fill-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
           <ChevronLeft size={26} strokeWidth={2.4} />
         </Link>
@@ -523,6 +621,11 @@ function TopBar({
           <span className="hidden sm:inline">{status.t} ·</span>
           <span className="inline-flex items-center gap-1 tabular-nums"><AppIcon name="note" />{bundle.cards.length}</span>
           <span className="inline-flex items-center gap-1 tabular-nums">· <AppIcon name="team" />{people}</span>
+          {isTeacher && guestsOn && (
+            <span className="inline-flex items-center gap-1 font-semibold tabular-nums" style={{ color: 'color-mix(in srgb, var(--teal) 70%, var(--label))' }} title="Guests connected (no account)">
+              · <UserPlus size={13} strokeWidth={2.6} />{guestCount}
+            </span>
+          )}
           {board.member_count !== null && (
             <button type="button" onClick={onAccess} disabled={!isTeacher || presenting || !bundle.v2} aria-label={`Privado · ${board.member_count}`} className="ml-0.5 sm:hidden">
               <PrivateBadge count={board.member_count} short className="py-0 text-[11px]" />
@@ -531,13 +634,23 @@ function TopBar({
         </div>
       </div>
 
+      {guest && <GuestBadge name={guest.name} onClick={onInvite} />}
+
       {isTeacher && (
         <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <IconBtn label={board.show_names ? 'Hide names' : 'Show names'} onClick={onNames} active={!board.show_names} tone="var(--indigo)" wideLabel={board.show_names ? 'Names' : 'Anonymous'}>
             {board.show_names ? <Eye size={20} /> : <EyeOff size={20} />}
           </IconBtn>
-          <IconBtn label="Join QR" onClick={onQr} wideLabel="QR">
+          <IconBtn label="QR for registered students" onClick={() => onQr('class')} wideLabel="Registered">
             <QrCode size={20} />
+          </IconBtn>
+          <IconBtn label="QR for guests (no account)" onClick={() => onQr('guest')} active={guestsOn} tone="var(--teal)" wideLabel="Guests">
+            <span className="relative flex">
+              <QrCode size={20} />
+              <span className="bg-card absolute -right-1.5 -bottom-1 flex h-[13px] w-[13px] items-center justify-center rounded-full">
+                <UserPlus size={10} strokeWidth={3} />
+              </span>
+            </span>
           </IconBtn>
           {!presenting && (
             <>

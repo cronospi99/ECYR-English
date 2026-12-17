@@ -241,7 +241,9 @@ function Account() {
 
 function AuthCard() {
   const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<'in' | 'up'>('in');
+  const [params] = useSearchParams();
+  // ?signup=1 — the invitation of a guest on a live board opens on "Sign up".
+  const [mode, setMode] = useState<'in' | 'up'>(() => (params.get('signup') === '1' ? 'up' : 'in'));
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
