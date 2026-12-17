@@ -81,7 +81,8 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
   await expect(page.getByTestId('bh-card')).toHaveCount(0);
   await expectInView(page, 'bh-bubble-open');
   await shot(page, info, `${tag}-border-hop-bubble`);
-  await page.getByTestId('bh-bubble-open').click();
+  // la burbuja flota y sigue al planeta, así que nunca queda "quieta" para Playwright
+  await page.getByTestId('bh-bubble-open').click({ force: true });
   await expect(page.getByTestId('bh-card')).toBeVisible();
   await expect(page.getByTestId('bh-bubble')).toHaveCount(0);
   await shot(page, info, `${tag}-border-hop-card`);
