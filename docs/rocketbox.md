@@ -105,3 +105,29 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
   sombra, cámara que enfoca la zona de la prenda, giro arrastrando. `prepare()` compila los sombreadores antes
   de mostrarse; si la GPU rechaza alguno, `RealHero.tsx` deja la imagen 2D de siempre.
 - Personajes base (ropa ajustada): mujeres female-adult-01/03/05/08/14, hombres male-adult-01/03/06/09/12.
+
+## Tercera etapa (dic 2026)
+
+### Wear Them! con ropa 3D (beta)
+- El Wear Them! de siempre (2D) sigue siendo el principal. La ropa 3D se abre con "Probar ropa 3D (beta)"
+  (`data-testid="wt-main-start-3d"`) o con `?wear3d=1`.
+- Personajes: `sports-female-01` y `sports-male-01` (LOD0 a 24 000 triángulos). Su traje de baño viene en la
+  malla del cuerpo: `stage.ts` lo oculta bajo la ropa y lo recolorea a piel donde podría asomar.
+- Capas sin atravesarse (`garments.ts`): `clearOver` separa una prenda de las de debajo (abrigos sobre
+  suéter/camiseta, pantalón sobre botas), `relaxEdge` alisa el bajo, `trimHidden` no dibuja lo que el abrigo
+  tapa del todo (evita manchas en axilas al animar). Faldas: `under` (prendas que no deben asomar) y
+  `overOutside` (la falda del abrigo arranca por fuera del cuerpo del abrigo y lo solapa 8 cm).
+- Gorro, bufanda de dos vueltas con flecos, mitones con pulgar, botas de invierno con caña hasta el empeine.
+- Vista previa sin navegador: `node scripts/rocketbox/preview-wear.mjs <id> <estación> <semilla> [--zoom=full|head|top|chest|feet|hands] [--only=…] [--tint] [--nohide]`
+  (deja PNG en `.cache/wear-preview/`).
+
+### Find Them!: cámara y gente
+- Cámara orbital (`scene.ts`): giro (`yaw`) e inclinación (`pitch`, 12°–85°) además de mover y acercar.
+  Botón "Arrastrar: mover / girar" (con "girar", un dedo o el clic izquierdo giran en cualquier dirección),
+  dos dedos (girar = rotar, deslizar juntos arriba/abajo = inclinar, pellizcar = acercar), clic derecho o
+  central, Shift + rueda, teclas Q/E (girar), R/F (inclinar), flechas/WASD (mover), N (norte). Botones de
+  girar, vista desde el suelo y brújula.
+- `crowd.ts`: metas con propósito (lejos y hacia adelante), giros con inercia, ritmos distintos (algunos
+  pasean despacio), seguir el paso de quien va delante, rodear grupos que conversan y miradas con la cabeza
+  (`Character.lookYaw`, gira cuello y cabeza alrededor del eje vertical del mundo). Nadie cambia de acción,
+  así las preguntas siguen siendo ciertas.

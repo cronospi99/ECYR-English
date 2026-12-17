@@ -1988,11 +1988,11 @@
       "liteFile": "sports-female-01.lite.glb",
       "trianglesRaw": 8480,
       "lod0": {
-        "triangles": 7760,
+        "triangles": 8480,
         "drawCalls": 1
       },
       "lod1": {
-        "triangles": 2424,
+        "triangles": 2425,
         "drawCalls": 1
       },
       "joints": 32,
@@ -2035,8 +2035,8 @@
         "smile",
         "surprise"
       ],
-      "bytes": 645724,
-      "liteBytes": 214600,
+      "bytes": 651384,
+      "liteBytes": 214552,
       "withinBudget": true,
       "textures": [
         {
@@ -2237,6 +2237,92 @@
       "textureGpuBytes": 3495253,
       "liteTextureGpuBytes": 873813,
       "hipsY": 0.8952
+    },
+    "sports-male-01": {
+      "label": "Swimmer",
+      "role": "athlete",
+      "gender": "m",
+      "source": "Professions/Sports_Male_01",
+      "file": "sports-male-01.glb",
+      "liteFile": "sports-male-01.lite.glb",
+      "trianglesRaw": 7358,
+      "lod0": {
+        "triangles": 7358,
+        "drawCalls": 1
+      },
+      "lod1": {
+        "triangles": 2425,
+        "drawCalls": 1
+      },
+      "joints": 32,
+      "jointNames": [
+        "Bip01 Spine1",
+        "Bip01 Spine2",
+        "Bip01 R Clavicle",
+        "Bip01 Neck",
+        "Bip01 Head",
+        "Bip01 Spine",
+        "Bip01 R UpperArm",
+        "Bip01 Pelvis",
+        "Bip01 R Thigh",
+        "Bip01 R Calf",
+        "Bip01 R Foot",
+        "Bip01 R Toe0",
+        "Bip01 R Forearm",
+        "Bip01 R Hand",
+        "Bip01 R Finger2",
+        "Bip01 R Finger4",
+        "Bip01 R Finger1",
+        "Bip01 R Finger3",
+        "Bip01 R Finger0",
+        "Bip01 L Thigh",
+        "Bip01 L Clavicle",
+        "Bip01 L UpperArm",
+        "Bip01 L Calf",
+        "Bip01 L Foot",
+        "Bip01 L Toe0",
+        "Bip01 L Forearm",
+        "Bip01 L Hand",
+        "Bip01 L Finger2",
+        "Bip01 L Finger4",
+        "Bip01 L Finger1",
+        "Bip01 L Finger3",
+        "Bip01 L Finger0"
+      ],
+      "morphs": [
+        "blink",
+        "smile",
+        "surprise"
+      ],
+      "bytes": 628268,
+      "liteBytes": 207260,
+      "withinBudget": true,
+      "textures": [
+        {
+          "role": "color",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 104244,
+          "gpu": 1398101
+        },
+        {
+          "role": "normal",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 333346,
+          "gpu": 1398101
+        },
+        {
+          "role": "orm",
+          "w": 1024,
+          "h": 1024,
+          "bytes": 70562,
+          "gpu": 699051
+        }
+      ],
+      "textureGpuBytes": 3495253,
+      "liteTextureGpuBytes": 873813,
+      "hipsY": 0.8952
     }
   },
   "source": {
@@ -2245,7 +2331,7 @@
     "license": "MIT",
     "generatedBy": "scripts/rocketbox/convert.mjs"
   },
-  "generatedAt": "2026-12-16T19:32:40.108Z",
+  "generatedAt": "2026-12-16T23:51:21.963Z",
   "animations": {
     "file": "animations.glb",
     "bytes": 1485204,

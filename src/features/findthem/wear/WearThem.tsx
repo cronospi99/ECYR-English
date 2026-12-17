@@ -76,9 +76,9 @@ function GarmentIcon({ c, who }: { c: Choice; who: Outfit['who'] }) {
     : <div className="h-[70%] w-[70%] animate-pulse rounded-2xl bg-[#10204a]/8 motion-reduce:animate-none" />;
 }
 
-interface Props { season: Season | 'all'; onExit: () => void }
+interface Props { season: Season | 'all'; onExit: () => void; /** Personaje Rocketbox con ropa 3D (prueba). */ real3d?: boolean }
 
-export default function WearThem({ season, onExit }: Props) {
+export default function WearThem({ season, onExit, real3d = false }: Props) {
   const can = useMemo(() => canRender3D(), []);
   const [seed, setSeed] = useState(() => (Math.random() * 1e9) | 0);
   const outfits = useMemo<Outfit[]>(() => {
@@ -113,11 +113,11 @@ export default function WearThem({ season, onExit }: Props) {
   // precarga: el personaje ya vestido con la prenda de este paso, los iconos y el siguiente paso
   useEffect(() => {
     if (!can || !step) return;
-    if (real !== true) requestHero(step.after, h).catch(() => {});
+    if (!real3d || real !== true) requestHero(step.after, h).catch(() => {});
     for (const c of choices) requestGarment(iconTraits(c.item, c.color, outfit.who), c.item.layer, 256).catch(() => {});
     const nx = outfit.steps[si + 1] ?? outfits[oi + 1]?.steps[0];
-    if (nx && real !== true) requestHero(nx.before, h).catch(() => {});
-  }, [can, step, choices, h, outfit, outfits, oi, si, real]);
+    if (nx && (!real3d || real !== true)) requestHero(nx.before, h).catch(() => {});
+  }, [can, step, choices, h, outfit, outfits, oi, si, real, real3d]);
   useEffect(() => { if (phase === 'play' && prompt) say(prompt); }, [prompt, phase]);
 
   const next = useCallback(() => {
@@ -205,7 +205,7 @@ export default function WearThem({ season, onExit }: Props) {
         <div className="relative z-10 flex min-h-0 flex-1 flex-col gap-3 px-[max(10px,env(safe-area-inset-left))] pb-[calc(10px+env(safe-area-inset-bottom))] md:flex-row md:items-stretch md:gap-6 md:px-8">
           {/* personaje */}
           <div className="relative min-h-[34vh] flex-1 md:min-h-0 md:max-w-[48%]">
-            {can && real !== false
+            {can && real3d && real !== false
               ? <RealHero who={outfit.who} traits={wearing} focus={focus} seed={seed} cheer={solved && phase === 'play' ? `${oi}:${si}` : null} oops={oops}
                   label={`${pron} · ${t(meta.en, meta.es)}`} onState={setReal}
                   fallback={<Hero traits={wearing} h={h} label={`${pron} · ${t(meta.en, meta.es)}`} />} />

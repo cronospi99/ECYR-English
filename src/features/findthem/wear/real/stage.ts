@@ -8,7 +8,7 @@
  * - Arrastrar gira a la persona; al soltar vuelve sola a tres cuartos.
  */
 import * as T from 'three/webgpu';
-import { float, smoothstep, uv, vec3 } from 'three/tsl';
+import { attribute, float, mix, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CharacterLibrary, type Character } from '@/lib/characters';
 import { indexBody, section, type BodyIndex } from '@/lib/characters/garments';
@@ -20,10 +20,13 @@ export type Who = 'man' | 'woman';
 /** Zona a la que mira la cámara. */
 export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc';
 
-/** Personajes de ropa ajustada (sin vestido largo, túnica ni capucha puesta) que sirven de base para vestir. */
+/**
+ * Cuerpos base casi sin ropa (deportistas en traje de baño): las prendas 3D van sobre la piel y el cuerpo que
+ * tapan se oculta, así nunca asoma la ropa propia del personaje. Fuera de este juego no se usan.
+ */
 export const WEAR_CAST: Record<Who, string[]> = {
-  woman: ['female-adult-01', 'female-adult-03', 'female-adult-05', 'female-adult-08', 'female-adult-14'],
-  man: ['male-adult-01', 'male-adult-03', 'male-adult-06', 'male-adult-09', 'male-adult-12'],
+  woman: ['sports-female-01'],
+  man: ['sports-male-01'],
 };
 export function castFor(who: Who, seed: number): string {
   const list = WEAR_CAST[who];
@@ -46,6 +49,10 @@ interface Worn {
   meshes: (T.Mesh | T.SkinnedMesh)[];
   mats: FabricMaterial[];
   hang: boolean[];
+  /** Vértices del cuerpo que tapa cada pieza. */
+  covers: Uint32Array[];
+  /** Pelo que la prenda recoge dentro (un gorro): posiciones nuevas de esos vértices. */
+  squash: { idx: Uint32Array; raw: Float32Array }[];
   /** 1 = entrando, −1 = saliendo, 0 = quieta. */
   dir: number;
   t: number;
@@ -61,6 +68,10 @@ interface Person {
   hand: T.Bone | null;
   finger: T.Bone | null;
   worn: Map<string, Worn>;
+  /** 1 = vértice del cuerpo tapado por una prenda ya puesta (no se dibuja). */
+  hide: T.BufferAttribute | null;
+  /** Pelo propio de esta persona (posiciones originales para deshacer lo que recoge un gorro). */
+  hair: { attr: T.BufferAttribute; orig: Float32Array } | null;
 }
 
 const FADE_IN = 0.75, FADE_OUT = 0.55;
@@ -206,13 +217,88 @@ export class WearStage {
     const chest = section(index, m.chestY, 0.03, false);
     const map = (body.material as T.MeshStandardMaterial).map;
     const bone = (short: string) => body.skeleton.bones.find((b) => b.name === `Bip01_${short}` || b.name === `Bip01 ${short.replace(/_/g, ' ')}`) ?? null;
+    const hide = this.ownBody(body, index);
+    const hairMesh = find(ch.model, 'hair');
+    let hair: Person['hair'] = null;
+    if (hairMesh) {
+      const hg = hairMesh.geometry.clone();
+      hairMesh.geometry = hg;
+      this.owned.push(hg);
+      const attr = hg.attributes.position as T.BufferAttribute;
+      hair = { attr, orig: Float32Array.from(attr.array as Float32Array) };
+    }
     return {
       who, ch, body, index,
       marks: { frontZ: chest.cz, hipY: m.hipY, neckY: m.neckY, waistY: m.waistY },
       skin: map && index.skinUV.length ? { map, uvs: index.skinUV } : null,
       hand: bone('R_Hand'), finger: bone('R_Finger2'),
       worn: new Map(),
+      hide,
+      hair,
     };
+  }
+
+  /**
+   * Cuerpo propio de esta persona: copia de la geometría con un atributo `wearHide` (lo que tapan las prendas
+   * no se dibuja: ni asoma por la tela ni se ve el traje de baño) y un material que pinta de piel lo poco del
+   * traje de baño que queda a la vista (el tirante al cuello), según la máscara de ropa del ORM.
+   */
+  private ownBody(body: T.SkinnedMesh, index: BodyIndex): T.BufferAttribute | null {
+    const src = body.material as T.MeshStandardMaterial;
+    if (!src.map) return null;
+    const g = body.geometry.clone();
+    const hide = new T.BufferAttribute(new Float32Array(g.attributes.position!.count), 1);
+    g.setAttribute('wearHide', hide);
+    body.geometry = g;
+    this.owned.push(g);
+    const n = new T.MeshStandardNodeMaterial();
+    n.name = `${src.name}#wear`;
+    n.map = src.map; n.normalMap = src.normalMap; n.normalScale.copy(src.normalScale);
+    n.roughnessMap = src.roughnessMap; n.metalnessMap = src.metalnessMap;
+    n.roughness = src.roughness; n.metalness = src.metalness; n.side = src.side;
+    const base = texture(src.map);
+    if (src.metalnessMap && index.skinUV.length) {
+      let skin = vec3(0, 0, 0);
+      for (const [u, v] of index.skinUV) skin = skin.add(texture(src.map, vec2(u, v)).level(float(4)).rgb) as typeof skin;
+      skin = skin.div(index.skinUV.length) as typeof skin;
+      const cloth = smoothstep(float(0.35), float(0.65), texture(src.metalnessMap).r);
+      n.colorNode = mix(base.rgb, skin, cloth);
+      n.metalnessNode = float(0);
+    }
+    n.maskNode = attribute('wearHide', 'float').lessThan(0.5);
+    body.material = n;
+    this.owned.push(n);
+    return hide;
+  }
+
+  /** Oculta el cuerpo bajo las prendas que ya están puestas (no las que entran ni las que salen). */
+  private syncHide(p: Person) {
+    const h = p.hair;
+    if (h) {
+      const hp = h.attr.array as Float32Array;
+      hp.set(h.orig);
+      for (const w of p.worn.values()) {
+        if (w.dir !== 0) continue;
+        for (const s of w.squash) for (let i = 0; i < s.idx.length; i++) {
+          const j = s.idx[i]! * 3;
+          hp[j] = s.raw[i * 3]!; hp[j + 1] = s.raw[i * 3 + 1]!; hp[j + 2] = s.raw[i * 3 + 2]!;
+        }
+      }
+      h.attr.needsUpdate = true;
+    }
+    // una bufanda puesta tapa el cuello alzado del abrigo
+    let noCollar = false;
+    for (const w of p.worn.values()) if (w.dir === 0 && w.meshes.some((m) => m.geometry.userData.hidesCollar)) noCollar = true;
+    for (const w of p.worn.values()) for (const m of w.meshes) if (m.geometry.userData.collar) m.visible = !noCollar;
+    const a = p.hide;
+    if (!a) return;
+    const arr = a.array as Float32Array;
+    arr.fill(0);
+    for (const w of p.worn.values()) {
+      if (w.dir !== 0) continue;
+      for (const c of w.covers) for (let i = 0; i < c.length; i++) arr[c[i]!] = 1;
+    }
+    a.needsUpdate = true;
   }
 
   // ───────────────────────────── vestir ─────────────────────────────
@@ -245,10 +331,11 @@ export class WearStage {
       if (have) { if (have.dir === -1) { have.t = visibleOf(have); have.dir = 1; } continue; }
       p.worn.set(k, this.wear(p, g, k, animate));
     }
+    this.syncHide(p);
   }
 
   private wear(p: Person, g: Garment, key: string, animate: boolean): Worn {
-    const w: Worn = { key, slot: g.slot, meshes: [], mats: [], hang: [], dir: animate ? 1 : 0, t: animate ? 0 : 1 };
+    const w: Worn = { key, slot: g.slot, meshes: [], mats: [], hang: [], covers: [], squash: [], dir: animate ? 1 : 0, t: animate ? 0 : 1 };
     for (const part of g.parts) {
       const fm = makeFabric({ fabric: part.fabric, color: part.color, detail: part.detail, hang: part.hang, body: p.marks, skin: part.fabric === 'skin' ? p.skin : null });
       fm.progress.value = animate ? 0 : 1;
@@ -269,6 +356,10 @@ export class WearStage {
       mesh.receiveShadow = true;
       mesh.renderOrder = part.order ?? 0;
       w.meshes.push(mesh); w.mats.push(fm); w.hang.push(!!part.hang);
+      const cover = part.geo.userData.cover as Uint32Array | undefined;
+      if (cover?.length) w.covers.push(cover);
+      const sq = part.geo.userData.hairSquash as Worn['squash'][number] | undefined;
+      if (sq?.idx.length) w.squash.push(sq);
     }
     return w;
   }
@@ -411,7 +502,7 @@ export class WearStage {
         w.t = Math.min(1, w.t + dt / (w.dir > 0 ? FADE_IN : FADE_OUT));
         const v = w.dir > 0 ? w.t : 1 - w.t;
         for (const m of w.mats) m.progress.value = easeInOut(v);
-        if (w.t >= 1) { if (w.dir < 0) this.drop(p, w); else w.dir = 0; }
+        if (w.t >= 1) { if (w.dir < 0) this.drop(p, w); else w.dir = 0; this.syncHide(p); }
       }
     }
     const k = 1 - Math.exp(-dt * 5);

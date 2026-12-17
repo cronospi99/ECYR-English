@@ -16,7 +16,7 @@ export const ROCKETBOX_CATALOG = [
   c('female-child-01', 'f', null, true), c('male-child-01', 'm', null, true),
   c('medical-female-01', 'f', 'doctor'), c('police-male-01', 'm', 'police'), c('chef-female-01', 'f', 'chef'),
   c('construction-male-01', 'm', 'construction'), c('fire-male-01', 'm', 'firefighter'), c('gardener-male-01', 'm', 'gardener'),
-  c('business-female-01', 'f', 'business'), c('business-male-02', 'm', 'business'), c('sports-female-01', 'f', 'athlete'),
+  c('business-female-01', 'f', 'business'), c('business-male-02', 'm', 'business'),
   c('pilot-male-01', 'm', 'pilot'), c('medical-male-01', 'm', 'nurse'),
 ] as const satisfies readonly CharacterInfo[];
 

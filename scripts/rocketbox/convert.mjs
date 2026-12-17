@@ -181,7 +181,7 @@ for (const c of chars) {
     if (n <= target) return;
     simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: (target / n) * 0.97, error: 0.02, lockBorder: false });
   };
-  fit(op0, LOD0_MAX - (al0 ? triangles([al0]) : 0));
+  fit(op0, (c.lod0 ?? LOD0_MAX) - (al0 ? triangles([al0]) : 0));
   const lod1 = doc.createMesh(`${c.id}_LOD1`);
   const op1 = deepClonePrimitive(doc, op0);
   lod1.addPrimitive(op1);
@@ -195,7 +195,7 @@ for (const c of chars) {
   const lod1Node = doc.createNode(`${c.id}_LOD1`).setMesh(lod1).setSkin(skin);
   (meshNode.getParentNode() ?? root.listScenes()[0]).addChild(lod1Node);
   const tris0 = triangles(mesh.listPrimitives()), tris1 = triangles(lod1.listPrimitives());
-  if (tris0 > LOD0_MAX || tris1 > LOD1_MAX) throw new Error(`Presupuesto de triángulos superado: LOD0 ${tris0}, LOD1 ${tris1}`);
+  if (tris0 > (c.lod0 ?? LOD0_MAX) || tris1 > LOD1_MAX) throw new Error(`Presupuesto de triángulos superado: LOD0 ${tris0}, LOD1 ${tris1}`);
 
   root.listScenes()[0].setExtras({
     rocketbox: { id: c.id, source: `${c.src} (${name}_facial.fbx)`, gender: c.gender, role: c.role, label: c.label, hipsY: Number(hipsY.toFixed(4)), joints: kept.length, morphs: mesh.getExtras().targetNames },
@@ -216,7 +216,7 @@ for (const c of chars) {
     file: `${c.id}.glb`, liteFile: `${c.id}.lite.glb`,
     trianglesRaw: rawTris, lod0: { triangles: tris0, drawCalls: mesh.listPrimitives().length }, lod1: { triangles: tris1, drawCalls: lod1.listPrimitives().length },
     joints: kept.length, jointNames: kept, morphs: mesh.getExtras().targetNames,
-    bytes, liteBytes, withinBudget: bytes <= BUDGET,
+    bytes, liteBytes, withinBudget: bytes <= (c.lod0 ? BUDGET * 2.5 : BUDGET),
     textures: texMem, textureGpuBytes: texMem.reduce((s, t) => s + t.gpu, 0), liteTextureGpuBytes: liteMem.reduce((s, t) => s + t.gpu, 0),
     hipsY: Number(hipsY.toFixed(4)),
   };

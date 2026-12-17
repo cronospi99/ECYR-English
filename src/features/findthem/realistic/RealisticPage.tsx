@@ -5,7 +5,7 @@
  * fountain") y luego pasa al siguiente. El motor (three/webgpu + modelos) se descarga solo al entrar a jugar.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Lightbulb, Maximize2, Minus, Plus, Volume2, X } from 'lucide-react';
+import { Eye, Hand, Lightbulb, Map as MapIcon, Maximize2, Minus, Navigation2, Orbit, Plus, RotateCcw, RotateCw, Volume2, X } from 'lucide-react';
 import { GameStage, FullscreenButton, glass } from '@/components/game/GameStage';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -61,6 +61,10 @@ export default function RealisticPage() {
             {t('Listen, look carefully at the crowd and tap the right person. Drag to move and pinch to zoom.',
               'Escucha, mira con cuidado a la multitud y toca a la persona correcta. Arrastra para moverte y pellizca para acercar.')}
           </p>
+          <p className="mt-1 text-[13px] opacity-75">
+            {t('To look from any side, tap "Drag: move" so it says "Drag: turn", then drag in any direction: left and right turn around, up and down tilt the view. You can also twist two fingers, or right-click and drag on a computer.',
+              'Para mirar desde cualquier lado, toca "Arrastrar: mover" para que diga "Arrastrar: girar" y arrastra en cualquier dirección: a los lados das la vuelta y hacia arriba o abajo inclinas la vista. También puedes girar dos dedos, o en computador arrastrar con clic derecho.')}
+          </p>
           <p className="mt-2 text-[13px] opacity-75">
             {t(`${MAP_ORDER.length} places · ${PER_MAP} questions in each place`, `${MAP_ORDER.length} lugares · ${PER_MAP} preguntas en cada lugar`)}
           </p>
@@ -115,6 +119,10 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
   const [hinted, setHinted] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string; sub?: string } | null>(null);
   const [stats, setStats] = useState('');
+  const [yaw, setYaw] = useState(0);
+  const [low, setLow] = useState(false);
+  const [orbit, setOrbit] = useState(false);
+  const toggleOrbit = () => setOrbit((o) => { const n = !o; if (worldRef.current) worldRef.current.dragMode = n ? 'orbit' : 'pan'; return n; });
   const showStats = params().get('stats') === '1';
   const busy = useRef(false);
   const seedBase = useRef(Math.floor(Math.random() * 1e6));
@@ -160,6 +168,7 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
         });
         if (!alive) { w.dispose(); return; }
         worldRef.current = w;
+        w.onView = (y, p) => { setYaw(Math.round(y / 3) * 3); setLow(p < 38); };
         if (host.current) w.attach(host.current);
         window.__ecyrRocketboxDebug = { counts: mod.engineCounts, cache: mod.cacheStats };
         buildMap(0);
@@ -233,6 +242,33 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
     const w = worldRef.current;
     if (w) w.onTap = onTap;
   }, [onTap, status]);
+
+  // teclado: flechas o WASD mueven, Q/E giran, R/F inclinan, +/- acercan, N mira al norte
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const onKey = (e: KeyboardEvent) => {
+      const w = worldRef.current;
+      const el = e.target as HTMLElement | null;
+      if (!w || e.metaKey || e.ctrlKey || e.altKey || (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))) return;
+      const step = 1.6, turn = Math.PI / 12, k = e.key.toLowerCase();
+      let used = true;
+      if (k === 'arrowleft' || k === 'a') w.pan(-step, 0);
+      else if (k === 'arrowright' || k === 'd') w.pan(step, 0);
+      else if (k === 'arrowup' || k === 'w') w.pan(0, step);
+      else if (k === 'arrowdown' || k === 's') w.pan(0, -step);
+      else if (k === 'q') w.rotate(-turn);
+      else if (k === 'e') w.rotate(turn);
+      else if (k === 'r') w.tilt(Math.PI / 30);
+      else if (k === 'f') w.tilt(-Math.PI / 30);
+      else if (k === '+' || k === '=') w.zoom(0.8);
+      else if (k === '-' || k === '_') w.zoom(1.25);
+      else if (k === 'n') w.north();
+      else used = false;
+      if (used) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [status]);
 
   const hint = () => {
     const w = worldRef.current;
@@ -311,6 +347,22 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
             <button type="button" onClick={() => worldRef.current?.zoom(0.75)} aria-label={t('Zoom in', 'Acercar')} className="grid h-11 w-11 place-items-center"><Plus size={20} /></button>
             <button type="button" onClick={() => worldRef.current?.zoom(1.33)} aria-label={t('Zoom out', 'Alejar')} className="grid h-11 w-11 place-items-center border-t border-white/15"><Minus size={20} /></button>
             <button type="button" onClick={() => worldRef.current?.overview()} aria-label={t('See everything', 'Ver todo')} className="grid h-11 w-11 place-items-center border-t border-white/15"><Maximize2 size={18} /></button>
+          </div>
+          <button type="button" onClick={toggleOrbit} aria-pressed={orbit} data-testid="rb-drag-mode"
+            className={cn('pointer-events-auto flex h-11 items-center gap-2 rounded-full px-4 text-[14px] font-black shadow-lg', orbit ? 'bg-[#ffd23f] text-[#10204a]' : glass)}>
+            {orbit ? <Orbit size={18} /> : <Hand size={18} />}
+            {orbit ? t('Drag: turn', 'Arrastrar: girar') : t('Drag: move', 'Arrastrar: mover')}
+          </button>
+          <div className={cn('pointer-events-auto flex flex-col overflow-hidden rounded-2xl', glass)} data-testid="rb-view">
+            <button type="button" onClick={() => worldRef.current?.rotate(-Math.PI / 4)} aria-label={t('Turn left', 'Girar a la izquierda')} data-testid="rb-turn-left" className="grid h-11 w-11 place-items-center"><RotateCcw size={18} /></button>
+            <button type="button" onClick={() => worldRef.current?.rotate(Math.PI / 4)} aria-label={t('Turn right', 'Girar a la derecha')} data-testid="rb-turn-right" className="grid h-11 w-11 place-items-center border-t border-white/15"><RotateCw size={18} /></button>
+            <button type="button" onClick={() => worldRef.current?.toggleLowView()} aria-pressed={low} data-testid="rb-tilt"
+              aria-label={low ? t('View from above', 'Ver desde arriba') : t('View from the ground', 'Ver desde el suelo')}
+              className={cn('grid h-11 w-11 place-items-center border-t border-white/15', low && 'bg-white/20')}>{low ? <MapIcon size={18} /> : <Eye size={18} />}</button>
+            <button type="button" onClick={() => worldRef.current?.north()} aria-label={t('Face north', 'Mirar al norte')} data-testid="rb-north"
+              className="grid h-11 w-11 place-items-center border-t border-white/15">
+              <Navigation2 size={18} style={{ transform: `rotate(${-yaw}deg)`, transition: 'transform 120ms linear' }} className={cn(Math.abs(yaw) < 2 && 'opacity-60')} />
+            </button>
           </div>
         </div>
       )}

@@ -66,6 +66,13 @@ export { cacheStats };
 
 interface Person { info: CharacterInfo; tint: number | null }
 
+const DEG = Math.PI / 180;
+/** Inclinación por defecto (vista de tres cuartos) y límites: de casi cenital a casi a pie de calle. */
+const PITCH_DEF = 52 * DEG, PITCH_MIN = 12 * DEG, PITCH_MAX = 85 * DEG;
+/** Vista baja: se ve la gente casi de frente y el horizonte. */
+export const PITCH_LOW = 24 * DEG;
+const wrapPi = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+
 export class FindWorld {
   readonly renderer: T.WebGPURenderer;
   readonly backend: 'WebGPU' | 'WebGL2';
@@ -97,11 +104,21 @@ export class FindWorld {
   private slowWindows = 0;
   private adaptiveLite = false;
   private disposedFlag = false;
-  // cámara: mira al suelo con inclinación fija; x/z = punto mirado, d = distancia
-  private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, pitch: (52 * Math.PI) / 180, maxD: 20 };
+  // cámara orbital: x/z = punto mirado en el suelo, d = distancia, yaw = giro alrededor del punto,
+  // pitch = inclinación (alta = vista aérea, baja = casi a la altura de la gente). g* = metas suavizadas.
+  private cam = { x: 0, z: 0, d: 20, gx: 0, gz: 0, gd: 20, yaw: 0, gyaw: 0, pitch: PITCH_DEF, gpitch: PITCH_DEF, maxD: 20 };
   private pointers = new Map<number, { x: number; y: number; sx: number; sy: number }>();
   private dragged = false;
-  private pinch0 = 0;
+  /** Arrastre con botón derecho o central, Ctrl, Shift o Alt (o en modo girar): gira e inclina en vez de mover. */
+  private orbitDrag = false;
+  private downButton = 0;
+  /** Qué hace arrastrar con un dedo o el botón izquierdo: mover el lugar o girarlo en cualquier dirección. */
+  dragMode: 'pan' | 'orbit' = 'pan';
+  // gesto de dos dedos: distancia, ángulo y punto medio anteriores; modo decidido tras unos píxeles
+  private two = { d: 0, a: 0, mx: 0, my: 0, mode: 'none' as 'none' | 'pinch' | 'tilt', twist: 0, spread: 0, rise: 0, side: 0, rotating: false };
+  /** Avisa a la página cuando cambia el giro (para la brújula). */
+  onView: ((yawDeg: number, pitchDeg: number) => void) | null = null;
+  private lastView = '';
   /** Toque sin arrastrar: la página decide qué hacer. */
   onTap: ((agent: Agent | null, x: number, y: number) => void) | null = null;
   lost = false;
@@ -358,6 +375,8 @@ export class FindWorld {
     this.cam.gx = this.cam.x = c[0];
     this.cam.gz = this.cam.z = c[1] + 1.2;
     this.cam.gd = this.cam.d = this.cam.maxD;
+    this.cam.gyaw = this.cam.yaw = 0;
+    this.cam.gpitch = this.cam.pitch = PITCH_DEF;
     this.applyCamera();
   }
 
@@ -371,17 +390,42 @@ export class FindWorld {
 
   private clampCamera() {
     const b = this.map?.view.bounds ?? [-15, 15, -15, 15];
-    this.cam.gd = Math.min(this.cam.maxD * 1.08, Math.max(5.5, this.cam.gd));
-    this.cam.gx = Math.min(b[1], Math.max(b[0], this.cam.gx));
-    this.cam.gz = Math.min(b[3] + 1.5, Math.max(b[2] + 1.5, this.cam.gz));
+    const c = this.cam;
+    c.gpitch = Math.min(PITCH_MAX, Math.max(PITCH_MIN, c.gpitch));
+    // mirando bajo, alejarse tanto solo mostraría horizonte: el tope baja con la inclinación
+    const low = 1 - (PITCH_DEF - Math.min(PITCH_DEF, c.gpitch)) / (PITCH_DEF - PITCH_MIN);
+    c.gd = Math.min(c.maxD * (0.55 + 0.53 * low), Math.max(5, c.gd));
+    // el punto mirado no sale del lugar (en vista baja puede acercarse más al borde que mira)
+    c.gx = Math.min(b[1], Math.max(b[0], c.gx));
+    c.gz = Math.min(b[3] + 1.5, Math.max(b[2], c.gz));
   }
 
+  /** Altura del punto al que se mira: en vista baja sube a la altura del pecho para ver caras. */
+  private targetY() { return 0.6 + 0.5 * Math.max(0, (PITCH_DEF - this.cam.pitch) / (PITCH_DEF - PITCH_MIN)); }
+
   private applyCamera() {
-    const { x, z, d, pitch } = this.cam;
-    const ty = 0.6;
-    this.camera.position.set(x, ty + Math.sin(pitch) * d, z + Math.cos(pitch) * d);
+    const { x, z, d, pitch, yaw } = this.cam;
+    const ty = this.targetY();
+    const h = Math.cos(pitch) * d;
+    // nunca por debajo de ~1,9 m (no atraviesa el suelo ni queda dentro de la gente)
+    const y = Math.max(1.9, ty + Math.sin(pitch) * d);
+    this.camera.position.set(x + Math.sin(yaw) * h, y, z + Math.cos(yaw) * h);
     this.camera.lookAt(x, ty, z);
     this.camera.updateMatrixWorld();
+    const key = `${Math.round(yaw / DEG)}|${Math.round(pitch / DEG)}`;
+    if (key !== this.lastView) { this.lastView = key; this.onView?.(wrapPi(yaw) / DEG, pitch / DEG); }
+  }
+
+  /** Mueve el punto mirado según un arrastre en pantalla (px), relativo al giro actual. */
+  private dragPan(dx: number, dy: number) {
+    const w = this.worldPerPixel();
+    const { gyaw } = this.cam;
+    // derecha de la pantalla y "hacia adentro" sobre el suelo
+    const rx = Math.cos(gyaw), rz = -Math.sin(gyaw), fx = -Math.sin(gyaw), fz = -Math.cos(gyaw);
+    const depth = 1 / Math.max(0.42, Math.sin(this.cam.pitch));
+    this.cam.gx += -rx * dx * w + fx * dy * w * depth;
+    this.cam.gz += -rz * dx * w + fz * dy * w * depth;
+    this.clampCamera();
   }
 
   private worldPerPixel() {
@@ -392,13 +436,47 @@ export class FindWorld {
   private onPointerDown = (e: PointerEvent) => {
     (e.target as Element).setPointerCapture?.(e.pointerId);
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY });
-    if (this.pointers.size === 1) this.dragged = false;
-    if (this.pointers.size === 2) { this.pinch0 = this.pinchDist(); this.dragged = true; }
+    if (this.pointers.size === 1) {
+      this.dragged = false;
+      this.downButton = e.button;
+      const keys = e.pointerType === 'mouse' && (e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
+      const other = e.pointerType === 'mouse' && (e.button === 1 || e.button === 2);
+      // en modo girar, Ctrl/Shift con el botón izquierdo hacen lo contrario (mover), para tener los dos a mano
+      this.orbitDrag = other || (this.dragMode === 'orbit' ? !keys : keys);
+    }
+    if (this.pointers.size === 2) {
+      const g = this.twoInfo();
+      Object.assign(this.two, { d: g.d, a: g.a, mx: g.mx, my: g.my, mode: 'none', twist: 0, spread: 0, rise: 0, side: 0, rotating: false });
+      this.dragged = true;
+    }
   };
 
-  private pinchDist() {
+  private twoInfo() {
     const [a, b] = [...this.pointers.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, horiz: Math.abs(b.x - a.x) > Math.abs(b.y - a.y) * 0.8 };
+  }
+
+  /** Dos dedos: pellizcar acerca, girarlos rota la escena, deslizarlos juntos arriba/abajo inclina, y arrastrar mueve. */
+  private onTwoFingers() {
+    const g = this.twoInfo(), t = this.two;
+    const da = wrapPi(g.a - t.a), dmx = g.mx - t.mx, dmy = g.my - t.my, ratio = t.d / g.d;
+    t.a = g.a; t.mx = g.mx; t.my = g.my;
+    t.twist += da; t.spread += Math.log(ratio); t.rise += dmy; t.side += dmx;
+    if (t.mode === 'none') {
+      // decide el gesto con un poco de recorrido para no mezclar inclinar con pellizcar o girar
+      if (Math.abs(t.rise) > 22 && Math.abs(t.spread) < 0.08 && Math.abs(t.twist) < 0.12 && g.horiz) t.mode = 'tilt';
+      else if (Math.abs(t.spread) > 0.06 || Math.abs(t.twist) > 0.12 || Math.hypot(t.side, t.rise) > 34) t.mode = 'pinch';
+    }
+    if (t.mode === 'tilt') {
+      this.cam.gpitch += dmy * 0.0045;
+    } else if (t.mode === 'pinch') {
+      this.cam.gd *= ratio;
+      if (!t.rotating && Math.abs(t.twist) > 0.12) t.rotating = true;
+      if (t.rotating) this.cam.gyaw += da;
+      this.dragPan(dmx, dmy);
+    }
+    t.d = g.d;
+    this.clampCamera();
   }
 
   private onPointerMove = (e: PointerEvent) => {
@@ -406,19 +484,17 @@ export class FindWorld {
     if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
-    if (this.pointers.size >= 2) {
-      const d = this.pinchDist();
-      this.cam.gd *= this.pinch0 / d;
-      this.pinch0 = d;
-      this.clampCamera();
-      return;
-    }
+    if (this.pointers.size >= 2) { this.onTwoFingers(); return; }
     if (!this.dragged && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 8) this.dragged = true;
     if (this.dragged) {
-      const w = this.worldPerPixel();
-      this.cam.gx -= dx * w;
-      this.cam.gz -= (dy * w) / Math.sin(this.cam.pitch);
-      this.clampCamera();
+      if (this.orbitDrag) {
+        // girar con el ratón: horizontal rota, vertical inclina
+        // media pantalla de arrastre ≈ media vuelta, también fácil con un dedo
+        const sens = Math.PI / Math.max(320, this.host?.clientWidth ?? 800);
+        this.cam.gyaw -= dx * sens * 1.6;
+        this.cam.gpitch += dy * sens * 1.1;
+        this.clampCamera();
+      } else this.dragPan(dx, dy);
       this.renderer.domElement.style.cursor = 'grabbing';
     }
   };
@@ -428,20 +504,50 @@ export class FindWorld {
     this.pointers.delete(e.pointerId);
     this.renderer.domElement.style.cursor = 'grab';
     if (!p || this.pointers.size > 0) return;
-    if (!this.dragged && e.type === 'pointerup') this.onTap?.(this.pick(e.clientX, e.clientY), e.clientX, e.clientY);
+    if (!this.dragged && this.downButton === 0 && e.type === 'pointerup') this.onTap?.(this.pick(e.clientX, e.clientY), e.clientX, e.clientY);
+    this.orbitDrag = false;
   };
+
+  private onContextMenu = (e: Event) => e.preventDefault();
 
   private onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    this.cam.gd *= Math.exp(e.deltaY * 0.0012);
+    if (e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) this.cam.gyaw += e.deltaY * 0.003; // Shift + rueda gira
+    else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5) this.cam.gyaw += e.deltaX * 0.003; // desplazamiento lateral del trackpad gira
+    else this.cam.gd *= Math.exp(e.deltaY * (e.ctrlKey ? 0.006 : 0.0012)); // pellizco del trackpad llega con ctrl
     this.clampCamera();
   };
 
   /** Acercar o alejar con botones (accesible sin pellizcar). */
   zoom(f: number) { this.cam.gd *= f; this.clampCamera(); }
-  /** Mover con flechas del teclado (metros). */
-  pan(dx: number, dz: number) { this.cam.gx += dx; this.cam.gz += dz; this.clampCamera(); }
-  overview() { this.cam.gd = this.cam.maxD; const c = this.map?.view.center ?? [0, 0]; this.cam.gx = c[0]; this.cam.gz = c[1] + 1.2; }
+  /** Mover con flechas del teclado (metros, relativo a hacia dónde mira la cámara: derecha y adelante). */
+  pan(right: number, forward: number) {
+    const y = this.cam.gyaw;
+    this.cam.gx += Math.cos(y) * right - Math.sin(y) * forward;
+    this.cam.gz += -Math.sin(y) * right - Math.cos(y) * forward;
+    this.clampCamera();
+  }
+  /** Girar la escena (radianes; positivo = la cámara rodea hacia la derecha). */
+  rotate(da: number) { this.cam.gyaw += da; }
+  /** Inclinar (radianes; positivo = más aérea). */
+  tilt(dp: number) { this.cam.gpitch += dp; this.clampCamera(); }
+  /** Alterna entre la vista aérea y la vista baja (casi a la altura de la gente). */
+  toggleLowView(): boolean {
+    const low = this.cam.gpitch > (PITCH_DEF + PITCH_LOW) / 2;
+    this.cam.gpitch = low ? PITCH_LOW : PITCH_DEF;
+    if (low) this.cam.gd = Math.min(this.cam.gd, Math.max(9, this.cam.maxD * 0.5));
+    this.clampCamera();
+    return low;
+  }
+  /** Vuelve a mirar hacia el norte (giro 0) por el camino corto. */
+  north() { this.cam.gyaw = this.cam.yaw - wrapPi(this.cam.yaw); }
+  get isLowView() { return this.cam.gpitch < (PITCH_DEF + PITCH_LOW) / 2; }
+  overview() {
+    this.cam.gpitch = PITCH_DEF;
+    this.cam.gd = this.cam.maxD; const c = this.map?.view.center ?? [0, 0];
+    // el centro se corre un poco hacia la cámara, en la dirección del giro actual
+    this.cam.gx = c[0] + Math.sin(this.cam.gyaw) * 1.2; this.cam.gz = c[1] + Math.cos(this.cam.gyaw) * 1.2;
+  }
 
   // ───────────────────────────── selección y reacciones ─────────────────────────────
   /** ¿A quién tocaste? Rayo contra una cápsula vertical por persona (barato, sin recorrer la malla animada). */
@@ -523,6 +629,7 @@ export class FindWorld {
     el.addEventListener('pointerup', this.onPointerUp);
     el.addEventListener('pointercancel', this.onPointerUp);
     el.addEventListener('wheel', this.onWheel, { passive: false });
+    el.addEventListener('contextmenu', this.onContextMenu);
     this.ro = new ResizeObserver(() => this.layout());
     this.ro.observe(host);
     this.layout();
@@ -553,6 +660,8 @@ export class FindWorld {
     this.cam.x += (this.cam.gx - this.cam.x) * k;
     this.cam.z += (this.cam.gz - this.cam.z) * k;
     this.cam.d += (this.cam.gd - this.cam.d) * k;
+    this.cam.yaw += (this.cam.gyaw - this.cam.yaw) * k;
+    this.cam.pitch += (this.cam.gpitch - this.cam.pitch) * k;
     this.applyCamera();
     this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.projView, this.camera.coordinateSystem);
@@ -659,6 +768,7 @@ export class FindWorld {
     el.removeEventListener('pointerup', this.onPointerUp);
     el.removeEventListener('pointercancel', this.onPointerUp);
     el.removeEventListener('wheel', this.onWheel);
+    el.removeEventListener('contextmenu', this.onContextMenu);
     this.clearMap();
     this.lib?.dispose();
     this.lib = null;

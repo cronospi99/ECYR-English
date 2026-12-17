@@ -8,6 +8,10 @@
  * - Después de mover a todos se corrigen las penetraciones (empujar fuera de obstáculos y separar parejas): es la
  *   garantía dura de que nunca se ven "fantasmas", aunque la evasión falle.
  * - La animación de caminar se acelera o frena con la velocidad real (pies pegados al suelo).
+ * - Comportamiento: metas con propósito (lejos y sin vueltas en U), giros con inercia (sin tirones), cada quien con
+ *   su ritmo, seguir detrás de alguien más lento en vez de chocar, rodear a los grupos que conversan sin pasar
+ *   entre ellos, y miradas: quien camina voltea a ver a la gente que pasa cerca y quien está quieto sigue con la
+ *   cabeza a los que caminan junto a él. Nadie cambia lo que hace (las preguntas siguen siendo ciertas).
  */
 import type { Character, CharacterInfo } from '@/lib/characters';
 import type { Obstacle } from './world/kit';
@@ -46,6 +50,10 @@ export interface Agent {
   cruise: number;
   /** Para la retroalimentación: color de ropa aplicado, si lo hay. */
   tint: number | null;
+  /** Dirección deseada suavizada y velocidad de giro (rad/s): giros con inercia. */
+  dx: number; dz: number; turnV: number;
+  /** A quién mira con la cabeza y hasta cuándo; próxima vez que puede mirar a alguien. */
+  look: Agent | null; lookUntil: number; lookNext: number;
 }
 
 const TAU = Math.PI * 2;
@@ -75,10 +83,15 @@ function obstacleDist(o: Obstacle, x: number, z: number, out: { d: number; nx: n
 }
 
 const tmp = { d: 0, nx: 0, nz: 0 };
+/** Acciones de pie o sentadas en las que la persona puede voltear la cabeza (no con el celular ni la cámara en la mano). */
+const CAN_LOOK = new Set<Action>(['waiting', 'sitting', 'listening', 'talking', 'waving', 'clapping', 'laughing']);
+/** Zona de un grupo que conversa: los caminantes la rodean en vez de pasar entre las personas. */
+interface Zone { x: number; z: number; r: number }
 
 export class Crowd {
   readonly agents: Agent[] = [];
   private time = 0;
+  private zones: Zone[] | null = null;
 
   constructor(private obstacles: Obstacle[], private area: Area, private rand: () => number, private reducedMotion: boolean) {}
 
@@ -88,6 +101,44 @@ export class Crowd {
     for (const o of this.obstacles) if (obstacleDist(o, x, z, tmp).d < r + margin) return false;
     for (const a of this.agents) if (Math.hypot(a.x - x, a.z - z) < a.r + r + margin) return false;
     return true;
+  }
+
+  /**
+   * Próxima meta de un caminante: entre varias candidatas libres prefiere las que quedan lejos (recorridos largos,
+   * como quien va a algún lado) y más o menos hacia adelante (sin dar media vuelta de golpe).
+   */
+  private nextGoal(a: Agent): [number, number] {
+    const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw);
+    const ideal = a.action === 'running' ? 11 : 7.5;
+    let best: [number, number] | null = null, bestS = -Infinity;
+    for (let i = 0; i < 10; i++) {
+      const p = this.freeSample(a.r, 12);
+      if (!p) continue;
+      const px = p[0] - a.x, pz = p[1] - a.z, d = Math.hypot(px, pz);
+      if (d < 2.5) continue;
+      const fwd = (px * fx + pz * fz) / d; // 1 adelante, -1 atrás
+      const s = -Math.abs(d - ideal) / ideal + fwd * 0.9 + this.rand() * 0.35;
+      if (s > bestS) { bestS = s; best = p; }
+    }
+    return best ?? this.freeSample(a.r) ?? a.goal;
+  }
+
+  /** Zonas de conversación (las personas que hablan no se mueven: se calculan una vez). */
+  private groupZones(): Zone[] {
+    if (this.zones) return this.zones;
+    const talk = this.agents.filter((a) => !a.moving && (a.action === 'talking' || a.action === 'listening'));
+    const zones: Zone[] = [];
+    const used = new Set<Agent>();
+    for (const a of talk) {
+      if (used.has(a)) continue;
+      const g = talk.filter((b) => !used.has(b) && Math.hypot(b.x - a.x, b.z - a.z) < 2.4);
+      if (g.length < 2) continue;
+      g.forEach((b) => used.add(b));
+      const cx = g.reduce((s, b) => s + b.x, 0) / g.length, cz = g.reduce((s, b) => s + b.z, 0) / g.length;
+      const r = Math.max(...g.map((b) => Math.hypot(b.x - cx, b.z - cz))) + 0.35;
+      zones.push({ x: cx, z: cz, r });
+    }
+    return (this.zones = zones);
   }
 
   private freeSample(r: number, tries = 60): [number, number] | null {
@@ -110,10 +161,14 @@ export class Crowd {
     const a: Agent = {
       idx: this.agents.length, c, info, action: running ? 'running' : 'walking', place: null,
       x: p[0], z: p[1], yaw: this.rand() * TAU, v: 0, r, moving: !this.reducedMotion, goal: p, stuck: 0, gestureAt: 0,
-      cruise: (running ? c.speedOf('run') : c.speedOf('walk')) * (0.92 + this.rand() * 0.14), tint,
+      // cada quien con su ritmo: unos pasean despacio, otros van con prisa
+      cruise: (running ? c.speedOf('run') * (0.9 + this.rand() * 0.15) : c.speedOf('walk') * (this.rand() < 0.22 ? 0.74 + this.rand() * 0.1 : 0.9 + this.rand() * 0.22)), tint,
+      dx: 0, dz: 1, turnV: 0, look: null, lookUntil: 0, lookNext: 1 + this.rand() * 3,
     };
-    a.goal = this.freeSample(r) ?? p;
+    a.goal = this.nextGoal(a);
     a.yaw = Math.atan2(a.goal[0] - a.x, a.goal[1] - a.z);
+    a.dx = Math.sin(a.yaw); a.dz = Math.cos(a.yaw);
+    this.zones = null;
     this.agents.push(a);
     this.place(c, a.x, a.z, a.yaw);
     if (this.reducedMotion) c.play('idle', { fade: 0, phase: this.rand() * 4 });
@@ -126,7 +181,9 @@ export class Crowd {
     const a: Agent = {
       idx: this.agents.length, c, info, action, place, x, z, yaw, v: 0, r: info.child ? 0.24 : 0.3,
       moving: false, goal: [x, z], stuck: 0, gestureAt: this.rand() * 2, cruise: 0, tint,
+      dx: Math.sin(yaw), dz: Math.cos(yaw), turnV: 0, look: null, lookUntil: 0, lookNext: this.rand() * 4,
     };
+    this.zones = null;
     this.agents.push(a);
     this.place(c, x, z, yaw);
     const spec = ACTION_CLIP[action];
@@ -152,7 +209,8 @@ export class Crowd {
       if (!a.moving) continue;
       let gx = a.goal[0] - a.x, gz = a.goal[1] - a.z;
       const gd = Math.hypot(gx, gz);
-      if (gd < 0.9) { a.goal = this.freeSample(a.r) ?? a.goal; continue; }
+      // la meta siguiente se elige un poco antes de llegar: la curva sale suave, sin frenar
+      if (gd < 1.6) { a.goal = this.nextGoal(a); continue; }
       gx /= gd; gz /= gd;
       let dx = gx, dz = gz;
       const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw);
@@ -169,14 +227,32 @@ export class Crowd {
         dx += (tmp.nx * 0.7 + tx) * w;
         dz += (tmp.nz * 0.7 + tz) * w;
       }
+      // grupos que conversan: rodearlos por fuera (suave, no es un obstáculo duro)
+      for (const zn of this.groupZones()) {
+        const px = a.x - zn.x, pz = a.z - zn.z, d = Math.hypot(px, pz) || 1e-6;
+        const gap = d - zn.r - a.r;
+        if (gap > 1.4) continue;
+        const nx = px / d, nz = pz / d;
+        const ahead = -(nx * fx + nz * fz);
+        const w = Math.pow(1 - Math.max(0, gap) / 1.4, 2) * (0.5 + Math.max(0, ahead) * 1.4);
+        let tx = -nz, tz = nx;
+        if (tx * gx + tz * gz < 0) { tx = -tx; tz = -tz; }
+        dx += (nx * 0.6 + tx) * w; dz += (nz * 0.6 + tz) * w;
+      }
       // personas: anticipar el choque (tiempo hasta el acercamiento máximo)
       const vx = fx * a.v, vz = fz * a.v;
+      let follow = Infinity; // velocidad de alguien más lento justo delante, en la misma dirección
       for (const b of A) {
         if (b === a) continue;
         const px = b.x - a.x, pz = b.z - a.z;
         const dist = Math.hypot(px, pz);
         if (dist > 4) continue;
         const rs = a.r + b.r + 0.18;
+        if (b.moving && dist < 2.2) {
+          const along = (px * fx + pz * fz) / (dist || 1), same = Math.sin(b.yaw) * fx + Math.cos(b.yaw) * fz;
+          // va delante, casi en la misma línea y en la misma dirección: mejor seguirle el paso que esquivar a cada rato
+          if (along > 0.82 && same > 0.75 && b.v < a.v) follow = Math.min(follow, b.v * (0.75 + 0.25 * Math.min(1, (dist - rs) / 1.2)));
+        }
         const bvx = b.moving ? Math.sin(b.yaw) * b.v : 0, bvz = b.moving ? Math.cos(b.yaw) * b.v : 0;
         const rvx = bvx - vx, rvz = bvz - vz;
         const rv2 = rvx * rvx + rvz * rvz;
@@ -194,19 +270,27 @@ export class Crowd {
           dx -= (px / (dist || 1)) * w; dz -= (pz / (dist || 1)) * w;
         }
       }
-      const want = Math.atan2(dx, dz);
+      // la dirección deseada se suaviza (las fuerzas de evasión cambian de un fotograma a otro: sin esto, tiembla)
+      const dl = Math.hypot(dx, dz) || 1;
+      const ks = 1 - Math.exp(-dt * 6);
+      a.dx += (dx / dl - a.dx) * ks; a.dz += (dz / dl - a.dz) * ks;
+      const want = Math.atan2(a.dx, a.dz);
       const diff = wrap(want - a.yaw);
-      const turn = (a.action === 'running' ? 3.2 : 2.6) * dt;
-      a.yaw = wrap(a.yaw + Math.max(-turn, Math.min(turn, diff)));
+      // giro con inercia: la velocidad de giro se acelera y frena como un cuerpo real
+      const maxTurn = a.action === 'running' ? 2.6 : 2.2;
+      const wantV = Math.max(-maxTurn, Math.min(maxTurn, diff * 3.2));
+      a.turnV += (wantV - a.turnV) * (1 - Math.exp(-dt * 7));
+      a.yaw = wrap(a.yaw + a.turnV * dt);
       const align = Math.max(0, Math.cos(diff));
-      const target = a.cruise * (0.25 + 0.75 * align * align);
-      a.v += (target - a.v) * Math.min(1, dt * 3);
+      let target = a.cruise * (0.3 + 0.7 * align * align);
+      if (follow < target) target = Math.max(a.cruise * 0.45, follow);
+      a.v += (target - a.v) * Math.min(1, dt * 2.4);
     }
     // avance
     for (const a of A) {
       if (!a.moving) continue;
       const nx = a.x + Math.sin(a.yaw) * a.v * dt, nz = a.z + Math.cos(a.yaw) * a.v * dt;
-      if (this.area.inside(nx, nz)) { a.x = nx; a.z = nz; } else { a.goal = this.freeSample(a.r) ?? a.goal; a.v *= 0.5; }
+      if (this.area.inside(nx, nz)) { a.x = nx; a.z = nz; } else { a.goal = this.nextGoal(a); a.v *= 0.5; }
     }
     // restricciones duras (dos pasadas)
     for (let it = 0; it < 2; it++) {
@@ -235,11 +319,45 @@ export class Crowd {
       if (!a.moving) continue;
       const moved = Math.hypot(a.x - a.c.root.position.x, a.z - a.c.root.position.z);
       a.stuck = moved < a.cruise * dt * 0.25 ? a.stuck + dt : Math.max(0, a.stuck - dt * 2);
-      if (a.stuck > 3.5) { a.goal = this.freeSample(a.r) ?? a.goal; a.stuck = 0; }
+      if (a.stuck > 3.5) { a.goal = this.nextGoal(a); a.stuck = 0; }
       const real = dt > 0 ? moved / dt : 0;
       const base = a.c.speedOf(a.action === 'running' ? 'run' : 'walk');
       a.c.setTimeScale(Math.max(0.35, Math.min(1.3, real / base)));
       this.place(a.c, a.x, a.z, a.yaw);
+    }
+    if (!this.reducedMotion) this.updateLooks();
+  }
+
+  /**
+   * Miradas: quien camina voltea un momento hacia alguien que pasa cerca; quien está quieto sigue con la cabeza a
+   * un caminante cercano (o a su compañero de conversación). Solo la cabeza y el cuello: la acción no cambia.
+   */
+  private updateLooks() {
+    const A = this.agents, now = this.time;
+    for (const a of A) {
+      const still = !a.moving;
+      if (still && !CAN_LOOK.has(a.action)) { a.c.lookYaw(0); continue; }
+      if (a.look && (now > a.lookUntil || Math.hypot(a.look.x - a.x, a.look.z - a.z) > 5)) {
+        a.look = null; a.lookNext = now + (still ? 1.5 : 2.5) + this.rand() * 4;
+      }
+      if (!a.look && now >= a.lookNext) {
+        // la persona más cercana que se pueda mirar sin torcer el cuello (y, si estamos quietos, que se mueva)
+        let best: Agent | null = null, bestD = still ? 4.2 : 3.2;
+        for (const b of A) {
+          if (b === a || (still && !b.moving && a.action !== 'talking' && a.action !== 'listening')) continue;
+          const d = Math.hypot(b.x - a.x, b.z - a.z);
+          if (d >= bestD) continue;
+          const rel = Math.abs(wrap(Math.atan2(b.x - a.x, b.z - a.z) - a.yaw));
+          if (rel > (still ? 1.9 : 1.6) || (!still && rel < 0.35)) continue; // caminando no mira lo que tiene justo delante
+          best = b; bestD = d;
+        }
+        if (best) { a.look = best; a.lookUntil = now + (still ? 2 + this.rand() * 3 : 0.8 + this.rand() * 1.2); }
+        else a.lookNext = now + 0.6 + this.rand();
+      }
+      if (a.look) {
+        const rel = wrap(Math.atan2(a.look.x - a.x, a.look.z - a.z) - a.yaw);
+        a.c.lookYaw(Math.abs(rel) > 2.1 ? 0 : rel * 0.85);
+      } else a.c.lookYaw(0);
     }
   }
 

@@ -9,7 +9,7 @@ import { Character, type CharacterTemplate, type ClipMeta } from './character';
 
 export const ROCKETBOX_BASE = '/models/rocketbox/';
 /** Súbelo al regenerar los modelos (npm run models:rocketbox): el service worker los guarda "cache first". */
-export const ROCKETBOX_VERSION = '2';
+export const ROCKETBOX_VERSION = '3';
 
 export interface LibraryOptions {
   /** Solo LOD1 con texturas a 512 (dispositivos lentos / calidad adaptativa baja). */

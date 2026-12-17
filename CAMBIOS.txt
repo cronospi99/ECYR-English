@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — ROPA 3D EN WEAR THEM! (BETA), CÁMARA LIBRE Y GENTE MÁS NATURAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Wear Them! sigue igual que antes (2D). La ropa 3D sobre personajes Rocketbox se prueba
+  con el botón "Probar ropa 3D (beta)".
+- Ropa 3D: no se ve la ropa original del personaje; las capas no se atraviesan (abrigo
+  sobre suéter, falda bajo el impermeable, botas bajo el pantalón); costura limpia en la
+  cadera del abrigo; gorro, bufanda con flecos, mitones con pulgar y botas de invierno.
+- Find Them!: la cámara gira en cualquier dirección. Botón "Arrastrar: mover / girar":
+  con "girar", un dedo (o el ratón) da la vuelta al lugar y lo inclina. También dos dedos
+  (girar e inclinar), clic derecho, teclas Q/E y R/F, botones de girar, vista desde el
+  suelo y brújula para volver al norte.
+- Find Them!: la gente camina con recorridos largos y curvas suaves, cada uno a su ritmo,
+  sigue a quien va delante en vez de chocar, rodea a quienes conversan y voltea la cabeza
+  para mirar a quien pasa.
+
+======================================================================
 DICIEMBRE 2026 — PERSONAJES REALISTAS, SEGUNDA ETAPA: FIND THEM! Y WEAR THEM!
 ======================================================================
 

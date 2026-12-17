@@ -31,7 +31,10 @@ export const CHARACTERS = [
   { id: 'gardener-male-01', src: 'Professions/Gardener_Male_01', gender: 'm', label: 'Gardener', role: 'gardener' },
   { id: 'business-female-01', src: 'Professions/Business_Female_01', gender: 'f', label: 'Businesswoman', role: 'business' },
   { id: 'business-male-02', src: 'Professions/Business_Male_02', gender: 'm', label: 'Businessman', role: 'business' },
-  { id: 'sports-female-01', src: 'Professions/Sports_Female_01', gender: 'f', label: 'Runner', role: 'athlete' },
+  // cuerpos casi sin ropa: solo para Wear Them! 3D (las prendas van sobre la piel); no salen en las multitudes.
+  // `lod0`: más triángulos que en la multitud, porque se ven de cerca y las prendas se hacen con su malla.
+  { id: 'sports-female-01', src: 'Professions/Sports_Female_01', gender: 'f', label: 'Runner', role: 'athlete', lod0: 24000 },
+  { id: 'sports-male-01', src: 'Professions/Sports_Male_01', gender: 'm', label: 'Swimmer', role: 'athlete', lod0: 24000 },
   { id: 'pilot-male-01', src: 'Professions/Pilot_Male_01', gender: 'm', label: 'Pilot', role: 'pilot' },
   { id: 'medical-male-01', src: 'Professions/Medical_Male_01', gender: 'm', label: 'Nurse', role: 'nurse' },
 ];

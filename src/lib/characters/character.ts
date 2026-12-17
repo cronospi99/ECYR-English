@@ -30,6 +30,8 @@ export interface CharacterTemplate {
 
 const tmpV = new T.Vector3();
 const sphere = new T.Sphere();
+const UP = new T.Vector3(0, 1, 0);
+const qa = new T.Quaternion(), qb = new T.Quaternion(), qy = new T.Quaternion();
 const LOD_FAR = 12, LOD_HYST = 1;
 
 export class Character {
@@ -56,6 +58,12 @@ export class Character {
   private disposed = false;
   private skip = 0;
   private skipDt = 0;
+  // mirar con la cabeza: giro extra (radianes, respecto al cuerpo) repartido entre cuello y cabeza
+  private neck: T.Object3D | null = null;
+  private head: T.Object3D | null = null;
+  private lookCur = 0;
+  private lookGoal = 0;
+  private lookSaved: [T.Quaternion, T.Quaternion] | null = null;
 
   constructor(readonly template: CharacterTemplate, private opts: { lodDistance?: number; forceLod1?: boolean } = {}) {
     this.id = template.id;
@@ -74,6 +82,10 @@ export class Character {
         const d = m.morphTargetDictionary;
         this.morphMeshes.push({ mesh: m, idx: { blink: d.blink, smile: d.smile, surprise: d.surprise } });
       }
+    });
+    this.model.traverse((o) => {
+      if (/Neck$/i.test(o.name) && !this.neck) this.neck = o;
+      else if (/Bip01[ _]?Head$/i.test(o.name) && !this.head) this.head = o;
     });
     if (template.lite || opts.forceLod1 || !this.lod0.length) this.setLod(1, true); else this.setLod(0, true);
     this.mixer = new T.AnimationMixer(this.model);
@@ -175,6 +187,31 @@ export class Character {
     return (this.lod === 0 ? this.lod0 : this.lod1.length ? this.lod1 : this.lod0).filter((m) => m.visible);
   }
 
+  /**
+   * Gira la cabeza hacia un lado (radianes respecto a hacia dónde mira el cuerpo; + = a su izquierda),
+   * con el cuello acompañando. Se aproxima suavemente; 0 vuelve al frente. Tope ±70°.
+   */
+  lookYaw(rad: number) { this.lookGoal = Math.max(-1.22, Math.min(1.22, rad)); }
+
+  private applyLook(dt: number) {
+    const neck = this.neck, head = this.head;
+    this.lookCur += (this.lookGoal - this.lookCur) * (1 - Math.exp(-dt * 3.5));
+    if (!neck || !head || !neck.parent || Math.abs(this.lookCur) < 0.004) { this.lookSaved = null; return; }
+    if (!this.lookSaved) this.lookSaved = [new T.Quaternion(), new T.Quaternion()];
+    this.lookSaved[0].copy(neck.quaternion); this.lookSaved[1].copy(head.quaternion);
+    // rotación alrededor del eje vertical del mundo, llevada al espacio local de cada hueso (vale para cualquier esqueleto)
+    neck.parent.updateWorldMatrix(true, false);
+    neck.parent.getWorldQuaternion(qa);
+    const turn = (bone: T.Object3D, parentQ: T.Quaternion, angle: number) => {
+      qy.setFromAxisAngle(UP, angle);
+      qb.copy(parentQ).invert().multiply(qy).multiply(parentQ);
+      bone.quaternion.premultiply(qb);
+    };
+    turn(neck, qa, this.lookCur * 0.4);
+    qa.multiply(neck.quaternion);
+    turn(head, qa, this.lookCur * 0.6);
+  }
+
   /** Expresión facial (0–1); se aproxima suavemente. Solo con LOD0. */
   setExpression(e: Expression, amount: number) { this.exprTarget[e] = Math.min(1, Math.max(0, amount)); }
 
@@ -210,7 +247,10 @@ export class Character {
       dt = this.skipDt;
     }
     this.skipDt = 0;
+    // deshace el giro de cabeza del fotograma anterior antes de que el mezclador ponga la pose nueva
+    if (this.lookSaved && this.neck && this.head) { this.neck.quaternion.copy(this.lookSaved[0]); this.head.quaternion.copy(this.lookSaved[1]); }
     this.mixer.update(dt);
+    this.applyLook(dt);
     if (this.lod === 0 && this.morphMeshes.length) this.updateFace(dt);
     return true;
   }

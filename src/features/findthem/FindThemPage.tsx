@@ -74,6 +74,8 @@ export default function FindThemPage() {
   const [phase, setPhase] = useState<'menu' | 'play' | 'end'>('menu');
   // the lesson preset (classes 37–38) is the default way in; ?level=… opens free practice by CEFR level
   const [unit9, setUnit9] = useState(params.get('unit') === PRESET_ID || !params.get('level'));
+  // ropa 3D sobre personajes Rocketbox: en prueba, solo con su botón (o ?wear3d=1)
+  const [wear3d, setWear3d] = useState(() => params.get('wear3d') === '1');
   const [wearSeason, setWearSeason] = useState<Season | 'all'>(() => (SEASONS as readonly string[]).includes(params.get('season') ?? '') ? (params.get('season') as Season) : 'winter');
   const [mode, setMode] = useState<Mode>(['who', 'describe', 'guess', 'challenge', 'wear'].includes(params.get('mode') ?? '') && (params.get('unit') === PRESET_ID || params.get('mode') !== 'challenge') ? (params.get('mode') as Mode) : 'who');
   // modos clásicos (lección de la unidad 9, describir, adivina quién…): abiertos si el enlace los pide
@@ -126,7 +128,7 @@ export default function FindThemPage() {
             <div className="flex flex-col rounded-card bg-white p-5 text-[#10204a] shadow-card" data-testid="ft-wear-main">
               <span className="text-[12px] font-black uppercase tracking-wider text-[#2f7df0]">{t('Clothes', 'Ropa')}</span>
               <span className="mt-1 flex items-center gap-2 text-[24px] font-black leading-tight"><AppIcon name="shoe" size={26} className="text-[#2f7df0]" />Wear Them!</span>
-              <span className="mt-1 text-[13px] font-semibold opacity-80">{t('Listen and dress a realistic person for each season.', 'Escucha y viste a una persona realista para cada estación.')}</span>
+              <span className="mt-1 text-[13px] font-semibold opacity-80">{t('Listen and dress a person for each season.', 'Escucha y viste a una persona para cada estación.')}</span>
               <div className="mb-4 mt-3 flex flex-wrap gap-1.5">
                 {([...SEASONS, 'all'] as const).map((s) => (
                   <button key={s} type="button" data-testid={`wt-main-season-${s}`} onClick={() => setWearSeason(s)} aria-pressed={wearSeason === s}
@@ -135,9 +137,13 @@ export default function FindThemPage() {
                   </button>
                 ))}
               </div>
-              <button type="button" data-testid="wt-main-start" onClick={() => { setMode('wear'); start(); }}
+              <button type="button" data-testid="wt-main-start" onClick={() => { setWear3d(false); setMode('wear'); start(); }}
                 className="mt-auto h-12 w-full rounded-2xl bg-[#10204a] text-[17px] font-black text-white shadow-[0_4px_0_#000c2a] active:translate-y-0.5">
                 {t('Dress them', 'Vestir')}
+              </button>
+              <button type="button" data-testid="wt-main-start-3d" onClick={() => { setWear3d(true); setMode('wear'); start(); }}
+                className="mt-2 h-10 w-full rounded-2xl bg-black/6 text-[14px] font-black text-[#10204a] active:translate-y-0.5">
+                {t('Try 3D clothes (beta)', 'Probar ropa 3D (beta)')}
               </button>
             </div>
           </section>
@@ -248,7 +254,7 @@ export default function FindThemPage() {
             </Panel>
           )}
 
-          {phase === 'play' && mode === 'wear' && <WearThem season={wearSeason} onExit={() => setPhase('menu')} />}
+          {phase === 'play' && mode === 'wear' && <WearThem season={wearSeason} real3d={wear3d} onExit={() => setPhase('menu')} />}
 
           {phase === 'play' && mode !== 'guess' && mode !== 'wear' && (
             <RoundView

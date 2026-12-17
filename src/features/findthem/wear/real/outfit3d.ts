@@ -8,7 +8,7 @@
 import * as T from 'three';
 import type { Traits, WearColor } from '../../traits';
 import {
-  Z, cap, collar, lathe, merge, rigid, ring, roundedBox, section, shell, skirt, tube,
+  Z, clearOver, relaxEdge, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, rigid, ring, roundedBox, section, shell, skirt, tube,
   type BodyIndex, type Constraint,
 } from '@/lib/characters/garments';
 
@@ -47,6 +47,9 @@ function geo(body: BodyIndex, key: string, make: () => T.BufferGeometry | null):
   if (!c.has(key)) c.set(key, make());
   return c.get(key) ?? null;
 }
+const gids = new WeakMap<T.BufferGeometry, number>();
+let gidN = 0;
+const gid = (g: T.BufferGeometry) => { let k = gids.get(g); if (k === undefined) gids.set(g, (k = ++gidN)); return k; };
 /** Libera las geometrías de un personaje (al cerrar el juego). */
 export function disposeBody(body: BodyIndex) {
   const c = caches.get(body);
@@ -59,8 +62,40 @@ const edgeFlare = (base: number, flare: number, width: number) => (_: unknown, e
 
 // ───────────────────────────── prendas ─────────────────────────────
 
-function torso(body: BodyIndex, key: string, keep: Constraint[], offset: number | ((v: Parameters<Constraint>[0], e: number) => number), thick: number) {
-  return geo(body, key, () => shell(body, { keep, offset, thick }));
+/** Bajo de las prendas de arriba: a la altura de la cadera, nunca por debajo de la entrepierna (si no, se mete entre las piernas). */
+const hem = (m: BodyIndex['marks'], dy = 0) => m.hipY + 0.012 + dy;
+type Off = number | ((v: Parameters<Constraint>[0], e: number) => number);
+/**
+ * Tronco de una prenda: malla subdividida, la tela cae recta desde el pecho (no se mete en la cintura) y se
+ * suaviza (no marca pectorales ni ombligo). `fit`: cuánto se estrecha hacia abajo (0 = cae recta).
+ */
+function torso(body: BodyIndex, key: string, keep: Constraint[], offset: Off, thick: number, o: { fit?: number; smooth?: number; gap?: number; layer?: number } = {}) {
+  const m = body.marks;
+  // por fuera del pantalón: bajo la cintura la prenda se separa un poco más (va suelta, no metida)
+  const layer = o.layer ?? 0.01;
+  const off: Off = (v, e) => {
+    const b = typeof offset === 'number' ? offset : offset(v, e);
+    const k = Math.min(1, Math.max(0, (m.waistY + 0.04 - v.p.y) / 0.07));
+    return b + layer * k * k * (3 - 2 * k);
+  };
+  return geo(body, key, () => shell(body, {
+    keep, offset: off, thick, subdiv: true, smooth: o.smooth ?? 12, minGap: o.gap ?? 0.004,
+    // pecho y espalda sin los relieves del bañador; brazos, caderas y nalgas se quedan como son
+    base: {
+      passes: 25,
+      where: (v) => Math.min((-v.arm - 0.5) * 2, v.n.z < -0.2 ? (m.chestY + 0.03 - v.p.y) / 0.03 : 1),
+      hold: (v) => (v.p.y < m.waistY + 0.04 ? 0.004 : Infinity),
+    },
+    drape: { kind: 'torso', from: Math.min(m.arm.L[0]!.y, m.arm.R[0]!.y) - 0.05, slope: o.fit ?? 0.1, fromFront: m.neckY - 0.07 },
+  }));
+}
+/** Pantalón: perneras que caen rectas desde la rodilla. */
+function legs(body: BodyIndex, key: string, keep: Constraint[], offset: Off, thick: number, o: { fit?: number; smooth?: number } = {}) {
+  const m = body.marks;
+  return geo(body, key, () => shell(body, {
+    keep, offset, thick, subdiv: true, smooth: o.smooth ?? 5, minGap: 0.003,
+    drape: { kind: 'legs', from: m.kneeY + 0.06, slope: o.fit ?? 0.04 },
+  }));
 }
 
 function topParts(body: BodyIndex, t: Traits): Part[] {
@@ -70,38 +105,38 @@ function topParts(body: BodyIndex, t: Traits): Part[] {
   switch (t.top) {
     case 'tshirt': {
       if (t.sleeveless) {
-        const g = torso(body, 'tank', [Z.neckline(m, 0.02, 0.07, 0.09), Z.above(m.hipY - 0.02), Z.armUpTo(-0.62)], 0.0075, 0.003);
+        const g = torso(body, 'tank', [Z.neckline(m, 0.02, 0.07, 0.09), Z.above(hem(m)), Z.armUpTo(-0.62)], 0.0075, 0.003);
         if (g) parts.push({ geo: g, fabric: 'cotton', color: c, detail: { rib: true } });
       } else {
-        const g = torso(body, 'tshirt', [Z.neckline(m, 0.012, 0.045), Z.above(m.hipY - 0.02), Z.armUpTo(0.42)], edgeFlare(0.0075, 0.0025, 0.03), 0.0035);
+        const g = torso(body, 'tshirt', [Z.neckline(m, 0.012, 0.045), Z.above(hem(m)), Z.armUpTo(0.42)], edgeFlare(0.0075, 0.0025, 0.03), 0.0035);
         if (g) parts.push({ geo: g, fabric: 'cotton', color: c });
-        const nb = geo(body, 'tshirt-neck', () => ring(body, { y: m.neckY - 0.016, tube: 0.0035, ease: 0.006, frontDrop: 0.04, neck: 0.1, bones: [['Spine2', 0.7], ['Neck', 0.3]] }));
+        const nb = g && geo(body, 'tshirt-neck', () => edgeRib(body, g, { pick: 'top', tube: 0.0042 }));
         if (nb) parts.push({ geo: nb, fabric: 'cotton', color: c, detail: { rib: true } });
       }
       break;
     }
     case 'shirt': {
-      const g = torso(body, 'shirt', [Z.neckline(m, 0.006, 0.02), Z.above(m.hipY - 0.04), Z.armUpTo(1.96)], edgeFlare(0.0085, 0.002, 0.04), 0.003);
+      const g = torso(body, 'shirt', [Z.neckline(m, 0.006, 0.02), Z.above(hem(m, -0.01)), Z.armUpTo(1.96)], edgeFlare(0.0085, 0.002, 0.04), 0.003);
       if (g) parts.push({ geo: g, fabric: 'cotton', color: c, detail: { placket: true, buttons: true } });
       const cl = geo(body, 'shirt-collar', () => collar(body, { y: m.neckY - 0.02, height: 0.045, ease: 0.011, open: 0.38, flare: 0.25, bones: [['Spine2', 0.45], ['Neck', 0.55]] }));
       if (cl) parts.push({ geo: cl, fabric: 'cotton', color: c });
       break;
     }
     case 'sweater': {
-      const g = torso(body, 'sweater', [Z.neckline(m, 0.01, 0.03), Z.above(m.hipY - 0.03), Z.armUpTo(1.95)], (_, e) => (e < 0.045 ? 0.0095 : 0.0125), 0.004);
+      const g = torso(body, 'sweater', [Z.neckline(m, 0.01, 0.03), Z.above(hem(m, 0.005)), Z.armUpTo(1.95)], (_, e) => (e < 0.045 ? 0.0095 : 0.0125), 0.004);
       if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
       const nb = geo(body, 'sweater-neck', () => ring(body, { y: m.neckY - 0.012, tube: 0.007, ease: 0.009, frontDrop: 0.025, neck: 0.1, bones: [['Spine2', 0.6], ['Neck', 0.4]] }));
       if (nb) parts.push({ geo: nb, fabric: 'knit', color: c, detail: { rib: true } });
       break;
     }
     case 'hoodie': {
-      const g = torso(body, 'hoodie', [Z.neckline(m, 0.012, 0.04), Z.above(m.hipY - 0.05), Z.armUpTo(1.95)], (_, e) => (e < 0.05 ? 0.011 : 0.0145), 0.0045);
+      const g = torso(body, 'hoodie', [Z.neckline(m, 0.012, 0.04), Z.above(hem(m)), Z.armUpTo(1.95)], (_, e) => (e < 0.05 ? 0.011 : 0.0145), 0.0045);
       if (g) parts.push({ geo: g, fabric: 'cotton', color: c, detail: { rib: true, pocket: true } });
       parts.push(...hoodParts(body, 'hoodie', c, 'cotton'));
       break;
     }
     case 'jacket': {
-      const g = torso(body, 'jacket', [Z.neckline(m, 0.0, 0.012), Z.above(m.hipY - 0.05), Z.armUpTo(1.96)], edgeFlare(0.015, 0.003, 0.03), 0.005);
+      const g = torso(body, 'jacket', [Z.neckline(m, 0.0, 0.012), Z.above(hem(m, 0.01)), Z.armUpTo(1.96)], edgeFlare(0.015, 0.003, 0.03), 0.005);
       if (g) parts.push({ geo: g, fabric: 'twill', color: c, detail: { zipper: true } });
       const cl = geo(body, 'jacket-collar', () => collar(body, { y: m.neckY - 0.022, height: 0.05, ease: 0.018, open: 0.3, flare: 0.3, bones: [['Spine2', 0.5], ['Neck', 0.5]] }));
       if (cl) parts.push({ geo: cl, fabric: 'twill', color: c });
@@ -135,15 +170,36 @@ function hoodParts(body: BodyIndex, key: string, c: number, fabric: Fabric): Par
   return out;
 }
 
-function outerParts(body: BodyIndex, t: Traits): Part[] {
+/** Arranque de la falda de un abrigo: `up` por encima del bajo del cuerpo del abrigo (por fuera, tapándolo). */
+function hemTop(g: T.BufferGeometry, fallback: number, up = 0.03) {
+  const loops = g.userData.loops as { p: T.Vector3[] }[] | undefined;
+  if (!loops?.length) return fallback;
+  return Math.min(...loops.map((l) => l.p.reduce((a, p) => a + p.y, 0) / l.p.length)) + up;
+}
+
+function outerParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
+  const ug = under.filter((p) => !p.hang).map((p) => p.geo);
+  const uk = `${t.top}-${t.bottoms}`;
+  // con falda debajo, el abrigo se separa más bajo la cintura (la falda tiene vuelo y pliegues)
+  const sk0 = t.bottoms === 'skirt', sl = sk0 ? '-s' : '';
+  // lo de debajo nunca asoma: donde se acerca a menos de 7 mm, la prenda se separa lo justo (una vez por geometría)
+  const clear = (g: T.BufferGeometry | null, thick: number, hemSkirt = true) => {
+    if (g && !g.userData.cleared) {
+      // el bajo queda bajo la falda del abrigo: se alisa (sin arrugas que asomen por encima de la costura)
+      if (hemSkirt) relaxEdge(body, g, { maxY: body.marks.hipY + 0.02, edge: 0.07 });
+      clearOver(body, g, ug, { margin: 0.011, lateral: 0.02, thick, max: 0.045, edgeFade: 0.05, fadeAbove: hemSkirt ? body.marks.hipY + 0.08 : undefined });
+      g.userData.cleared = true;
+    }
+    return g;
+  };
   const m = body.marks;
   if (!t.outer) return [];
   const c = hex(t.outerColor, 0xcdb894);
   const parts: Part[] = [];
   if (t.outer === 'coat') {
-    const g = torso(body, 'coat', [Z.neckline(m, 0.0, 0.03, 0.06), Z.above(m.hipY - 0.04), Z.armUpTo(1.94)], edgeFlare(0.021, 0.004, 0.035), 0.006);
+    const g = clear(torso(body, `coat${sl}-${uk}`, [Z.neckline(m, 0.0, 0.03, 0.06), Z.above(m.hipY - 0.04), Z.armUpTo(1.94)], edgeFlare(0.021, 0.004, 0.035), 0.006, { gap: 0.019, layer: sk0 ? 0.02 : 0.01 }), 0.006);
     if (g) parts.push({ geo: g, fabric: 'wool', color: c, detail: { buttons: true, placket: true } });
-    const sk = geo(body, 'coat-skirt', () => skirt(body, { top: m.hipY + 0.02, bottom: m.kneeY - 0.03, ease: 0.03, flare: 0.14, folds: 0.018, foldCount: 7, thick: 0.006 }));
+    const sk = g && geo(body, `coat-skirt-${uk}`, () => skirt(body, { top: hemTop(g, m.hipY + 0.02, 0.08), bottom: m.kneeY - 0.03, ease: 0.03, flare: 0.14, folds: 0.018, foldCount: 7, thick: 0.006, over: g, overOutside: true, under: ug }));
     if (sk) parts.push({ geo: sk, fabric: 'wool', color: c, detail: { buttons: true, placket: true } });
     const cl = geo(body, 'coat-collar', () => collar(body, { y: m.neckY - 0.04, height: 0.08, ease: 0.03, open: 0.7, flare: 0.55, bones: [['Spine2', 0.6], ['Neck', 0.4]] }));
     if (cl) parts.push({ geo: cl, fabric: 'wool', color: c });
@@ -154,51 +210,52 @@ function outerParts(body: BodyIndex, t: Traits): Part[] {
       const q = Math.pow(Math.abs(Math.sin(Math.PI * u)), 0.55);
       return (e < 0.035 ? 0.02 : 0.026) + 0.011 * q * Math.min(1, e / 0.03);
     };
-    const g = torso(body, 'puffer', [Z.neckline(m, 0.0, 0.012), Z.above(m.hipY - 0.03), Z.armUpTo(1.93)], quilt, 0.008);
+    const g = clear(torso(body, `puffer-${uk}`, [Z.neckline(m, 0.0, 0.012), Z.above(m.hipY - 0.03), Z.armUpTo(1.93)], quilt, 0.008, { gap: 0.019 }), 0.008, false);
     if (g) parts.push({ geo: g, fabric: 'nylon', color: c, detail: { quilt: true, zipper: true } });
     const cl = geo(body, 'puffer-collar', () => collar(body, { y: m.neckY - 0.03, height: 0.075, ease: 0.032, open: 0.22, flare: 0.08, bones: [['Spine2', 0.5], ['Neck', 0.5]] }));
     if (cl) parts.push({ geo: cl, fabric: 'nylon', color: c, detail: { quilt: true } });
   } else {
-    const g = torso(body, 'raincoat', [Z.neckline(m, 0.0, 0.015), Z.above(m.hipY - 0.04), Z.armUpTo(1.94)], edgeFlare(0.017, 0.004, 0.035), 0.004);
+    const g = clear(torso(body, `raincoat${sl}-${uk}`, [Z.neckline(m, 0.0, 0.015), Z.above(m.hipY - 0.04), Z.armUpTo(1.94)], edgeFlare(0.017, 0.004, 0.035), 0.004, { gap: 0.019, layer: sk0 ? 0.014 : 0.012 }), 0.004);
     if (g) parts.push({ geo: g, fabric: 'rain', color: c, detail: { snaps: true, placket: true } });
-    const sk = geo(body, 'raincoat-skirt', () => skirt(body, { top: m.hipY + 0.02, bottom: m.crotchY - 0.2, ease: 0.026, flare: 0.16, folds: 0.02, foldCount: 6, thick: 0.004 }));
+    const sk = g && geo(body, `raincoat-skirt-${uk}`, () => skirt(body, { top: hemTop(g, m.hipY + 0.02, 0.055), bottom: m.crotchY - 0.2, ease: 0.026, flare: 0.16, folds: 0.02, foldCount: 6, thick: 0.004, over: g, overOutside: true, under: ug }));
     if (sk) parts.push({ geo: sk, fabric: 'rain', color: c, detail: { snaps: true, placket: true } });
     parts.push(...hoodParts(body, 'raincoat', c, 'rain').slice(0, 1));
   }
   return parts;
 }
 
-function bottomParts(body: BodyIndex, t: Traits): Part[] {
+function bottomParts(body: BodyIndex, t: Traits, shoes: Part[] = []): Part[] {
   const m = body.marks;
   const c = hex(t.bottomsColor, 0x85898e);
   const parts: Part[] = [];
-  const band = (key: string, fabric: Fabric) => {
-    const g = geo(body, `${key}-band`, () => ring(body, { y: m.waistY - 0.005, tube: 0.0075, ease: 0.0035, bones: [['Pelvis', 1]] }));
-    if (g) parts.push({ geo: g, fabric, color: c });
+  // con botas de invierno el pantalón va metido en la caña (si no, la atraviesa)
+  const foot = t.winterBoots && t.shoes !== 'sneakers' && t.shoes !== 'sandals' ? 1.44 : 1.995;
+  // suelto sobre el zapato: la pernera cae por fuera de la caña y del empeine, sin que estos la atraviesen
+  const sg = foot > 1.9 && t.shoes !== 'sandals' ? shoes.filter((p) => !p.hang).map((p) => p.geo) : [];
+  const sk = `-${t.shoes}${t.winterBoots ? 'w' : ''}`;
+  const over = (g: T.BufferGeometry | null) => {
+    if (g && sg.length && !g.userData.cleared) { clearOver(body, g, sg, { margin: 0.005, thick: 0.003, max: 0.025 }); g.userData.cleared = true; }
+    return g;
   };
   switch (t.bottoms) {
     case 'jeans': {
-      const g = geo(body, 'jeans', () => shell(body, { keep: [Z.below(m.waistY), Z.noArms(), Z.legUpTo(1.97)], offset: edgeFlare(0.0055, 0.0025, 0.05), thick: 0.003 }));
+      const g = over(legs(body, foot < 1.9 ? 'jeans-tuck' : `jeans${sk}`, [Z.below(m.waistY), Z.noArms(), Z.legUpTo(foot)], edgeFlare(0.0065, 0.002, 0.05), 0.003, { fit: 0.07 }));
       if (g) parts.push({ geo: g, fabric: 'denim', color: c, detail: { jeans: true } });
-      band('jeans', 'denim');
       break;
     }
     case 'trousers': {
-      const g = geo(body, 'pants', () => shell(body, { keep: [Z.below(m.waistY), Z.noArms(), Z.legUpTo(1.97)], offset: edgeFlare(0.006, 0.004, 0.06), thick: 0.003 }));
+      const g = over(legs(body, foot < 1.9 ? 'pants-tuck' : `pants${sk}`, [Z.below(m.waistY), Z.noArms(), Z.legUpTo(foot)], edgeFlare(0.008, 0.003, 0.06), 0.003, { fit: 0.02 }));
       if (g) parts.push({ geo: g, fabric: 'twill', color: c, detail: { stripe: true } });
-      band('pants', 'twill');
       break;
     }
     case 'shorts': {
-      const g = geo(body, 'shorts', () => shell(body, { keep: [Z.below(m.waistY), Z.noArms(), Z.legUpTo(0.62)], offset: edgeFlare(0.0065, 0.009, 0.06), thick: 0.003 }));
+      const g = legs(body, 'shorts', [Z.below(m.waistY), Z.noArms(), Z.legUpTo(0.62)], edgeFlare(0.008, 0.008, 0.06), 0.003);
       if (g) parts.push({ geo: g, fabric: 'twill', color: c });
-      band('shorts', 'twill');
       break;
     }
     case 'skirt': {
       const g = geo(body, 'skirt', () => skirt(body, { top: m.waistY, bottom: m.kneeY + 0.07, ease: 0.01, flare: 0.3, folds: 0.05, foldCount: 12, thick: 0.004 }));
       if (g) parts.push({ geo: g, fabric: 'twill', color: c });
-      band('skirt', 'twill');
       break;
     }
     default: break;
@@ -206,48 +263,215 @@ function bottomParts(body: BodyIndex, t: Traits): Part[] {
   return parts;
 }
 
-function skinParts(body: BodyIndex, t: Traits): Part[] {
-  const parts: Part[] = [];
-  // brazos al aire
-  const armFrom = t.outer || t.handwear && t.top !== 'tshirt' ? null
-    : t.top === 'tshirt' ? (t.sleeveless ? -0.62 : 0.38)
-    : t.top === 'dress' ? 0.26 : null;
-  if (armFrom !== null) {
-    const g = geo(body, `skin-arm-${armFrom}`, () => shell(body, { keep: [Z.armFrom(armFrom), Z.armUpTo(2.04)], offset: 0.0018 }));
-    if (g) parts.push({ geo: g, fabric: 'skin', color: 0 });
+/** Suelo del personaje (planta del pie). */
+function ground(body: BodyIndex) {
+  let y = Infinity;
+  for (let i = 0; i < body.n; i++) if (body.legS[i]! > 1.8) y = Math.min(y, body.pos[i * 3 + 1]!);
+  return y;
+}
+
+interface Last { dir: T.Vector3; lat: T.Vector3; t0: number; L: number; secs: { lo: number; hi: number; top: number }[]; feet: number[] }
+const lasts = new WeakMap<BodyIndex, Record<'L' | 'R', Last>>();
+/** Horma de cada pie: anchura y altura del pie a lo largo de su eje, del talón a la punta. */
+function footLast(body: BodyIndex, side: 'L' | 'R'): Last {
+  let c = lasts.get(body);
+  if (!c) {
+    const make = (sd: 'L' | 'R'): Last => {
+      const leg = body.marks.leg[sd];
+      const feet: number[] = [];
+      for (let i = 0; i < body.n; i++) if (body.legS[i]! >= 1.96 && (body.pos[i * 3]! >= 0) === (sd === 'L')) feet.push(i);
+      const dir = leg[3]!.clone().sub(leg[2]!).setY(0).normalize();
+      const lat = new T.Vector3(dir.z, 0, -dir.x);
+      let t0 = Infinity, t1 = -Infinity;
+      const P = (i: number) => new T.Vector3(body.pos[i * 3]!, body.pos[i * 3 + 1]!, body.pos[i * 3 + 2]!);
+      for (const i of feet) { const t = P(i).dot(dir); t0 = Math.min(t0, t); t1 = Math.max(t1, t); }
+      const L = t1 - t0, N = 22;
+      const secs = Array.from({ length: N + 1 }, () => ({ lo: Infinity, hi: -Infinity, top: -Infinity }));
+      for (const i of feet) {
+        const p = P(i), t = (p.dot(dir) - t0) / L;
+        const k0 = Math.max(0, Math.floor(t * N - 0.8)), k1 = Math.min(N, Math.ceil(t * N + 0.8));
+        for (let k = k0; k <= k1; k++) {
+          const sc = secs[k]!, l = p.dot(lat);
+          sc.lo = Math.min(sc.lo, l); sc.hi = Math.max(sc.hi, l); sc.top = Math.max(sc.top, p.y);
+        }
+      }
+      // rellena huecos y suaviza a lo largo del pie
+      for (let k = 0; k <= N; k++) if (!isFinite(secs[k]!.lo)) secs[k] = { ...secs[Math.max(0, k - 1)]! };
+      for (let pass = 0; pass < 3; pass++) {
+        const cp = secs.map((x) => ({ ...x }));
+        for (let k = 1; k < N; k++) for (const f of ['lo', 'hi', 'top'] as const) secs[k]![f] = (cp[k - 1]![f] + 2 * cp[k]![f] + cp[k + 1]![f]) / 4;
+      }
+      return { dir, lat, t0, L, secs, feet };
+    };
+    c = { L: make('L'), R: make('R') };
+    lasts.set(body, c);
   }
-  // piernas al aire (pantalón corto, falda, vestido) y pies con sandalias
-  const bare = t.bottoms === 'shorts' || t.bottoms === 'skirt' || t.bottoms === 'none' || t.top === 'dress';
-  const sandals = t.shoes === 'sandals';
-  if (bare || sandals) {
-    const from = bare ? (t.bottoms === 'shorts' ? 0.56 : 0.04) : 1.8;
-    const to = sandals ? 3.2 : 1.99;
-    const g = geo(body, `skin-leg-${from}-${to}`, () => shell(body, { keep: [Z.legFrom(from), Z.legUpTo(to)], offset: 0.0018 }));
-    if (g) parts.push({ geo: g, fabric: 'skin', color: 0 });
+  return c[side];
+}
+
+const spow = (x: number, e: number) => Math.sign(x) * Math.pow(Math.abs(x), e);
+
+/**
+ * Sólido hecho de secciones a lo largo de la horma (zapato, suela). `sec` da, para cada sección (0 talón … 1
+ * punta), la anchura, la base y la altura; los extremos se cierran redondeados.
+ */
+function loft(last: Last, sec: (u: number, s: Last['secs'][number]) => { lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number }, ext: { heel: number; toe: number }) {
+  const K = 40, N = last.secs.length - 1;
+  const rows: { t: number; lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number }[] = [];
+  for (let k = 0; k <= N; k++) rows.push({ t: last.t0 + (k / N) * last.L, ...sec(k / N, last.secs[k]!) });
+  // extremos redondeados: talón y puntera
+  const shrink = (r: (typeof rows)[number], t: number, kw: number, kh: number) => {
+    const c = (r.lo + r.hi) / 2, w = (r.hi - r.lo) / 2 * kw, yb = r.y0, h = (r.y1 - r.y0) * kh;
+    return { ...r, t, lo: c - w, hi: c + w, y0: yb, y1: yb + h };
+  };
+  const f = rows[0]!, l = rows[rows.length - 1]!;
+  rows.unshift(shrink(f, f.t - ext.heel * 0.7, 0.86, 0.94), shrink(f, f.t - ext.heel, 0.55, 0.8));
+  rows.unshift(rows.splice(1, 1)[0]!); // orden: más atrás primero
+  rows.push(shrink(l, l.t + ext.toe * 0.6, 0.86, 0.94), shrink(l, l.t + ext.toe, 0.5, 0.78));
+  const pos: number[] = [];
+  for (const r of rows) {
+    const cx = (r.lo + r.hi) / 2, hw = (r.hi - r.lo) / 2, ym = (r.y0 + r.y1) / 2, hh = (r.y1 - r.y0) / 2;
+    for (let k = 0; k < K; k++) {
+      const a = (k / K) * Math.PI * 2, s = Math.sin(a), co = Math.cos(a);
+      const e = s >= 0 ? 2 / r.pTop : 2 / r.pBot;
+      const lx = cx + hw * spow(co, e), y = ym + hh * spow(s, e);
+      const P = last.dir.clone().multiplyScalar(r.t).addScaledVector(last.lat, lx);
+      pos.push(P.x, y, P.z);
+    }
   }
-  return parts;
+  const idx: number[] = [];
+  for (let j = 0; j < rows.length - 1; j++) for (let k = 0; k < K; k++) {
+    const a = j * K + k, b = j * K + ((k + 1) % K), c = a + K, d = b + K;
+    idx.push(a, c, b, b, c, d);
+  }
+  // tapas
+  for (const [j, flip] of [[0, true], [rows.length - 1, false]] as const) {
+    let x = 0, y = 0, z = 0;
+    for (let k = 0; k < K; k++) { x += pos[(j * K + k) * 3]!; y += pos[(j * K + k) * 3 + 1]!; z += pos[(j * K + k) * 3 + 2]!; }
+    const ci = pos.length / 3;
+    pos.push(x / K, y / K, z / K);
+    for (let k = 0; k < K; k++) {
+      const a = j * K + k, b = j * K + ((k + 1) % K);
+      if (flip) idx.push(ci, a, b); else idx.push(ci, b, a);
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  // orientación hacia fuera (volumen positivo)
+  let vol = 0;
+  for (let q = 0; q < idx.length; q += 3) {
+    const A = new T.Vector3().fromArray(pos, idx[q]! * 3), B = new T.Vector3().fromArray(pos, idx[q + 1]! * 3), C = new T.Vector3().fromArray(pos, idx[q + 2]! * 3);
+    vol += A.dot(B.cross(C));
+  }
+  if (vol < 0) { for (let q = 0; q < idx.length; q += 3) { const t = idx[q]!; idx[q] = idx[q + 2]!; idx[q + 2] = t; } g.setIndex(idx); }
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Cordones cruzados sobre el empeine. */
+function laces(last: Last, top: (u: number, s: Last['secs'][number]) => number) {
+  const N = last.secs.length - 1;
+  const bars: T.BufferGeometry[] = [];
+  const at = (u: number, side: number) => {
+    const k = Math.round(u * N), s = last.secs[k]!;
+    const cx = (s.lo + s.hi) / 2, hw = (s.hi - s.lo) / 2;
+    const P = last.dir.clone().multiplyScalar(last.t0 + u * last.L).addScaledVector(last.lat, cx + side * hw * 0.32);
+    return new T.Vector3(P.x, top(u, s) - 0.002 - 0.006 * Math.abs(side), P.z);
+  };
+  const us = [0.42, 0.5, 0.58, 0.66];
+  for (let i = 0; i < us.length - 1; i++) {
+    bars.push(tube([at(us[i]!, -1), at((us[i]! + us[i + 1]!) / 2, 0).add(new T.Vector3(0, 0.002, 0)), at(us[i + 1]!, 1)], 0.0018, 8, 5));
+    bars.push(tube([at(us[i]!, 1), at((us[i]! + us[i + 1]!) / 2, 0).add(new T.Vector3(0, 0.0025, 0)), at(us[i + 1]!, -1)], 0.0018, 8, 5));
+  }
+  return merge(bars);
+}
+
+/** Calzado de horma: puntera redonda, planta plana, sin dedos; suela aparte. Tapa el pie del cuerpo. */
+function shoe(body: BodyIndex, key: string, o: { off: number; soleH: number; collar: number; toeLift?: number; lace?: boolean }) {
+  const g0 = ground(body);
+  const ankle = (sd: 'L' | 'R') => body.marks.leg[sd][2]!.y;
+  const make = (part: 'upper' | 'sole' | 'laces') => {
+    const per = (['L', 'R'] as const).map((sd) => {
+      const last = footLast(body, sd);
+      const lift = (u: number) => (o.toeLift ?? 0.012) * Math.pow(Math.max(0, (u - 0.78) / 0.22), 2);
+      const topOf = (u: number, s: Last['secs'][number]) => Math.max(g0 + o.soleH + 0.03 + lift(u), Math.min(s.top, u < 0.5 ? ankle(sd) + o.collar : Infinity)) + o.off;
+      return {
+        sd,
+        geo: part === 'laces' ? laces(last, topOf)
+          : part === 'upper'
+            ? loft(last, (u, s) => ({ lo: s.lo - o.off, hi: s.hi + o.off, y0: g0 + o.soleH * 0.55 + lift(u), y1: topOf(u, s), pTop: 2.3, pBot: 7 }), { heel: o.off + 0.004, toe: o.off + 0.016 })
+            : loft(last, (u, s) => ({ lo: s.lo - o.off - 0.003, hi: s.hi + o.off + 0.003, y0: g0 - 0.001 + lift(u), y1: g0 + o.soleH + lift(u) * 0.6, pTop: 8, pBot: 8 }), { heel: o.off + 0.006, toe: o.off + 0.018 }),
+      };
+    });
+    return rigidPair(body, per);
+  };
+  const upper = geo(body, `${key}-upper`, () => {
+    const g = make('upper');
+    const cover: number[] = [];
+    for (const sd of ['L', 'R'] as const) cover.push(...footLast(body, sd).feet);
+    g.userData.cover = Uint32Array.from(cover);
+    return g;
+  });
+  const sole = geo(body, `${key}-sole`, () => make('sole'));
+  const lace = o.lace ? geo(body, `${key}-laces`, () => make('laces')) : null;
+  return { upper, sole, lace };
+}
+
+/** Dos piezas rígidas (pie izquierdo y derecho), cada una pegada a su hueso, en una sola geometría. */
+function rigidPair(body: BodyIndex, per: { sd: 'L' | 'R'; geo: T.BufferGeometry }[]) {
+  const gs = per.map((x) => rigid(body, x.geo, [[`${x.sd}_Foot`, 1]]));
+  const keys = Object.keys(gs[0]!.attributes);
+  const out = new T.BufferGeometry();
+  const idx: number[] = [];
+  let base = 0;
+  for (const g of gs) {
+    const ix = g.index!;
+    for (let i = 0; i < ix.count; i++) idx.push(ix.getX(i) + base);
+    base += g.attributes.position!.count;
+  }
+  for (const k of keys) {
+    const a0 = gs[0]!.attributes[k] as T.BufferAttribute;
+    const Arr = a0.array.constructor as new (n: number) => T.TypedArray;
+    const arr = new Arr(base * a0.itemSize);
+    let off = 0;
+    for (const g of gs) { const a = g.attributes[k] as T.BufferAttribute; arr.set(a.array as ArrayLike<number>, off); off += a.array.length; }
+    out.setAttribute(k, new T.BufferAttribute(arr, a0.itemSize, a0.normalized));
+  }
+  out.setIndex(idx);
+  for (const g of gs) g.dispose();
+  return out;
 }
 
 function shoeParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.shoes === 'sneakers') {
-    const g = geo(body, 'sneakers', () => shell(body, { keep: [Z.legFrom(1.9)], offset: (_, e) => 0.008 + 0.003 * Math.max(0, 1 - e / 0.02), thick: 0.004 }));
-    if (g) parts.push({ geo: g, fabric: 'sneaker', color: 0xf4f4f2 });
+    const s = shoe(body, 'sneakers', { off: 0.008, soleH: 0.024, collar: 0.03, lace: true });
+    if (s.upper) parts.push({ geo: s.upper, fabric: 'sneaker', color: 0xf4f4f2 });
+    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0xe6e2da });
+    if (s.lace) parts.push({ geo: s.lace, fabric: 'cotton', color: 0xfafaf8 });
   } else if (t.shoes === 'sandals') {
-    const sole = geo(body, 'sandal-sole', () => shell(body, { keep: [Z.legFrom(1.98), Z.below(0.022)], offset: 0.007, thick: 0.012 }));
-    if (sole) parts.push({ geo: sole, fabric: 'sole', color: 0x5a3b26 });
-    const straps = geo(body, 'sandal-straps', () => shell(body, { keep: [Z.legFrom(2.0), Z.below(0.09), Z.legBands([[2.42, 0.045], [2.74, 0.035]])], offset: 0.0045, thick: 0.002 }));
+    const g0 = ground(body);
+    const s = shoe(body, 'sandals', { off: 0.004, soleH: 0.016, collar: 0, toeLift: 0.004 });
+    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0x5a3b26 });
+    const straps = geo(body, 'sandal-straps', () => shell(body, { keep: [Z.legFrom(2.0), Z.below(g0 + 0.09), Z.legBands([[2.42, 0.045], [2.74, 0.035]])], offset: 0.0045, thick: 0.002, subdiv: true, smooth: 4, minGap: 0.004 }));
     if (straps) parts.push({ geo: straps, fabric: 'leather', color: 0x7a4a2a });
   } else {
     const winter = !!t.winterBoots;
     const c = hex(t.bootsColor, 0x6b4528);
-    const from = winter ? 1.36 : 1.62;
-    const g = geo(body, winter ? 'winter-boots' : 'ankle-boots', () => shell(body, {
-      keep: [Z.legFrom(from)],
-      offset: (_, e) => (winter ? 0.012 + 0.008 * Math.max(0, 1 - e / 0.035) : 0.009 + 0.002 * Math.max(0, 1 - e / 0.02)),
-      thick: winter ? 0.008 : 0.004,
+    const s = shoe(body, winter ? 'winter-boots' : 'ankle-boots', { off: winter ? 0.012 : 0.009, soleH: winter ? 0.034 : 0.024, collar: 0.03, toeLift: 0.008 });
+    // caña: de la horma hacia arriba, ajustada a la pierna y lisa
+    const shaft = geo(body, winter ? 'winter-boots-shaft' : 'ankle-boots-shaft', () => shell(body, {
+      // la caña baja hasta el empeine (por dentro de la horma), así no queda piel entre la caña y el pie;
+      // solo el borde de arriba se abre (el forro de piel), el de abajo queda ceñido
+      keep: [Z.legFrom(winter ? 1.38 : 1.66), Z.legUpTo(winter ? 2.2 : 2.12)],
+      offset: (v, e) => (winter ? (v.leg < 1.75 ? 0.013 + 0.012 * Math.max(0, 1 - e / 0.06) : 0.0115) : (v.leg < 1.85 ? 0.0095 + 0.002 * Math.max(0, 1 - e / 0.02) : 0.0085)),
+      thick: winter ? 0.008 : 0.004, subdiv: true, smooth: 8, minGap: winter ? 0.011 : 0.008,
     }));
-    if (g) parts.push({ geo: g, fabric: winter ? 'suede' : 'boot', color: c, detail: winter ? { furTop: 0.035 } : undefined });
+    const fabric: Fabric = winter ? 'suede' : 'boot';
+    if (shaft) parts.push({ geo: shaft, fabric, color: c, detail: winter ? { furTop: 0.035 } : undefined });
+    if (s.upper) parts.push({ geo: s.upper, fabric, color: c });
+    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: winter ? 0x2a2420 : 0x3a2a1e });
   }
   return parts;
 }
@@ -255,6 +479,15 @@ function shoeParts(body: BodyIndex, t: Traits): Part[] {
 function handParts(body: BodyIndex, t: Traits): Part[] {
   if (!t.handwear) return [];
   const mitt = t.handwear === 'mittens';
+  if (mitt) {
+    const c = hex(t.handwearColor, 0x1d1e22);
+    const out: Part[] = [];
+    for (const s of ['L', 'R'] as const) {
+      const g = geo(body, `mitten-${s}`, () => mitten(body, s, { off: 0.0075, cuffLen: 0.06 }));
+      if (g) out.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
+    }
+    return out;
+  }
   const g = geo(body, mitt ? 'mittens' : 'gloves', () => shell(body, { keep: [Z.armFrom(1.9)], offset: mitt ? (_, e) => 0.006 + 0.006 * Math.min(1, e / 0.04) : 0.0035, thick: mitt ? 0.004 : 0.002 }));
   return g ? [{ geo: g, fabric: mitt ? 'knit' : 'leather', color: hex(t.handwearColor, 0x1d1e22), detail: mitt ? { rib: true } : undefined }] : [];
 }
@@ -275,16 +508,20 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.hat === 'beanie') {
     const c = hex(t.hatColor, 0xb3262e);
+    // a la medida del cráneo (sin marcar moños), borde más alto en la frente que en la nuca y por encima de las
+    // orejas, algo de volumen de punto arriba y la vuelta doblada; el pelo de dentro queda recogido
+    const mk = () => beanie(body, { front: 0.03, back: -0.012, earLift: 0.012, off: 0.011, top: 0.012, cuffH: 0.045, cuffOff: 0.019 });
+    let made: ReturnType<typeof mk> | null = null;
     const g = geo(body, 'beanie', () => {
-      const at = new T.Vector3(hc.x, m.eyeY + 0.032, hc.z - 0.004);
-      const rx = hr.x * 1.06 + 0.008, rz = hr.z * 1.04 + 0.008, ry = m.headTop - at.y + 0.022;
-      const crown = place(cap(rx, ry, rz, Math.PI / 2 + 0.1), at, -0.16);
-      const cuff = new T.TorusGeometry(1, 0.11, 10, 56).rotateX(Math.PI / 2).scale(rx * 1.015, rx * 1.5, rz * 1.015);
-      cuff.translate(0, -Math.sin(0.1) * ry + 0.004, 0);
-      place(cuff, at, -0.16);
-      return rigid(body, merge([crown, cuff]), [['Head', 1]]);
+      made = mk();
+      const out = rigid(body, made.crown, [['Head', 1]]);
+      out.userData.cover = made.cover;
+      if (made.hair) out.userData.hairSquash = made.hair;
+      return out;
     });
     if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
+    const cf = geo(body, 'beanie-cuff', () => rigid(body, (made ?? mk()).cuff, [['Head', 1]]));
+    if (cf) parts.push({ geo: cf, fabric: 'knit', color: c, detail: { rib: true } });
   } else if (t.hat === 'cap') {
     const c = hex(t.hatColor, 0x2c5fa8);
     const g = geo(body, 'cap', () => {
@@ -402,29 +639,19 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
 
 // ───────────────────────────── cuello, muñeca, manos ─────────────────────────────
 
-function neckParts(body: BodyIndex, t: Traits): Part[] {
+function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
   const m = body.marks;
   const parts: Part[] = [];
   if (t.accessories.includes('scarf')) {
     const c = hex(t.accessoryColor, 0xb3262e);
-    const g = geo(body, 'scarf', () => {
-      const low = ring(body, { y: m.neckY - 0.045, tube: 0.026, ease: t.outer ? 0.03 : 0.012, frontDrop: 0.012, neck: 0.12, bones: [['Spine2', 0.6], ['Neck', 0.4]] });
-      const high = ring(body, { y: m.neckY - 0.004, tube: 0.022, ease: t.outer ? 0.02 : 0.008, frontDrop: 0.006, tilt: 0.006, neck: 0.12, bones: [['Spine2', 0.3], ['Neck', 0.7]] });
-      return [low, high] as unknown as T.BufferGeometry;
-    }) as unknown as T.BufferGeometry[] | null;
-    const tail = geo(body, `scarf-tail-${t.outer ? 1 : 0}`, () => {
-      const e = section(body, m.neckY - 0.1, 0.02, false);
-      const z = e.cz + e.rz + (t.outer ? 0.05 : 0.03);
-      const pts = [new T.Vector3(0.03, m.neckY - 0.05, z - 0.01), new T.Vector3(0.045, m.neckY - 0.14, z + 0.005), new T.Vector3(0.05, m.neckY - 0.25, z + 0.008), new T.Vector3(0.048, m.neckY - 0.33, z + 0.004)];
-      const g2 = tube(pts, 0.024, 24, 10);
-      // aplanada: tira de tela, no cuerda
-      const p = g2.attributes.position as T.BufferAttribute;
-      for (let i = 0; i < p.count; i++) p.setZ(i, z + (p.getZ(i) - z) * 0.38);
-      g2.computeVertexNormals();
-      return rigid(body, g2, [['Spine2', 1]]);
-    });
-    if (g) for (const x of g) parts.push({ geo: x, fabric: 'knit', color: c, detail: { rib: true } });
-    if (tail) parts.push({ geo: tail, fabric: 'knit', color: c, detail: { rib: true } });
+    const k = `${t.outer ?? ''}-${t.top}`;
+    const ug = under.filter((p) => !p.hang && !p.geo.userData.collar).map((p) => p.geo);
+    let made: ReturnType<typeof scarf> | null = null;
+    const get = () => (made ??= scarf(body, { outer: !!t.outer, under: ug }));
+    const g = geo(body, `scarf-${k}`, () => get().wraps);
+    const ends = geo(body, `scarf-ends-${k}`, () => get().ends);
+    if (g) parts.push({ geo: g, fabric: 'knit', color: c });
+    if (ends) parts.push({ geo: ends, fabric: 'knit', color: c });
   }
   if (t.tie && !t.outer) {
     const c = hex(t.tie, 0xb3262e);
@@ -522,14 +749,20 @@ function carryParts(t: Traits): Part[] {
 export function outfit(body: BodyIndex, t: Traits): Garment[] {
   const out: Garment[] = [];
   const add = (slot: string, key: string, color: string, parts: Part[]) => { if (parts.length) out.push({ key, slot, color, parts }); };
-  add('skin', `skin:${t.top}:${t.sleeveless ? 1 : 0}:${t.bottoms}:${t.shoes}:${t.outer ?? ''}:${t.handwear ?? ''}`, 'skin', skinParts(body, t));
-  add('top', `top:${t.top}:${t.sleeveless ? 'tank' : ''}`, t.topColor, topParts(body, t));
-  add('bottoms', `bottoms:${t.bottoms}`, String(t.bottomsColor), bottomParts(body, t));
-  add('feet', `feet:${t.shoes}:${t.winterBoots ? 'w' : ''}`, String(t.bootsColor ?? ''), shoeParts(body, t));
-  add('outer', `outer:${t.outer ?? ''}`, String(t.outerColor ?? ''), outerParts(body, t));
+  const shoeP = shoeParts(body, t);
+  const topFull = topParts(body, t), botP = bottomParts(body, t, shoeP), outerP = outerParts(body, t, [...topFull, ...botP]);
+  // bajo un abrigo, lo que este tapa de la prenda de arriba no se dibuja (no puede asomar al mover los brazos)
+  const og = outerP.filter((p) => !p.hang).map((p) => p.geo);
+  const topP = og.length
+    ? topFull.map((p) => (p.hang ? p : { ...p, geo: geo(body, `trim:${gid(p.geo)}:${t.outer}:${t.bottoms}`, () => trimHidden(body, p.geo, og)) ?? p.geo }))
+    : topFull;
+  add('top', `top:${t.top}:${t.sleeveless ? 'tank' : ''}:${t.outer ? `${t.outer}-${t.bottoms}` : ''}`, t.topColor, topP);
+  add('bottoms', `bottoms:${t.bottoms}:${t.bottoms === 'jeans' || t.bottoms === 'trousers' ? `${t.shoes}${t.winterBoots ? 'w' : ''}` : ''}`, String(t.bottomsColor), botP);
+  add('feet', `feet:${t.shoes}:${t.winterBoots ? 'w' : ''}`, String(t.bootsColor ?? ''), shoeP);
+  add('outer', `outer:${t.outer ?? ''}:${t.outer ? `${t.top}-${t.bottoms}` : ''}`, String(t.outerColor ?? ''), outerP);
   add('hands', `hands:${t.handwear ?? ''}`, String(t.handwearColor ?? ''), handParts(body, t));
   add('head', `head:${t.hat}:${t.earmuffs ? 'muffs' : ''}:${t.glasses}:${t.earrings ? 'e' : ''}`, `${t.hatColor}:${t.earmuffs ?? ''}`, headParts(body, t));
-  add('neck', `neck:${t.accessories.includes('scarf') ? 's' : ''}:${t.tie ?? ''}:${t.necklace ?? ''}:${t.watch ? 'w' + (t.watchColor ?? '') : ''}:${t.outer ? 'o' : ''}:${t.top}`, `${t.accessoryColor}:${t.tie ?? ''}`, neckParts(body, t));
+  add('neck', `neck:${t.accessories.includes('scarf') ? 's' : ''}:${t.tie ?? ''}:${t.necklace ?? ''}:${t.watch ? 'w' + (t.watchColor ?? '') : ''}:${t.outer ? 'o' : ''}:${t.top}`, `${t.accessoryColor}:${t.tie ?? ''}`, neckParts(body, t, outerP.length ? outerP : topP));
   add('carry', `carry:${t.handbag ?? ''}:${t.accessories.includes('umbrella') ? 'u' : ''}`, `${t.handbag ?? ''}:${t.umbrellaColor ?? t.accessoryColor}`, carryParts(t));
   return out;
 }
