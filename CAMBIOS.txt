@@ -55,6 +55,15 @@ ejemplos, diálogos y ejercicios son originales.
   tema nuevo. Class Wars: 6 preguntas nuevas de la unidad 3 (373 en total).
 - Solo se regeneró la unidad 3 en level-b2.json, para no perder los ajustes
   a mano de la unidad 7.
+- Segunda entrega (mismo día): el tema pasa de 6 a 9 patrones (se separan
+  adjetivo + sustantivo, adjetivo + -ing, sustantivo + -ing, adverbio +
+  participio y adjetivo + participio) en las fórmulas y en la tabla.
+- Tablero visual nuevo "Build a compound adjective" en el paso Understand
+  (src/features/learn/unit/boards/): cada clase de palabra con su color,
+  fórmula A + B en bloques, los 9 patrones agrupados por la última pieza,
+  ejemplos propios que se oyen al tocarlos y 3 reglas clave. El registro
+  boards/index.tsx sirve para darle tablero a otros puntos.
+- Class Wars: 3 preguntas más de la unidad 3 (376 en total).
 
 ======================================================================
 DICIEMBRE 2026 — CLASS SCREEN: TEMPORIZADORES CON HISTORIA (BOMBA, HUEVO Y MÁS)
