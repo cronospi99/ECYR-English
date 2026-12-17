@@ -149,12 +149,13 @@ async function findThem(page: Page, info: TestInfo, tag: string) {
 }
 
 test.describe('pantalla completa', () => {
+  // el planeta 3D se dibuja por software en CI (sin GPU): en computador la prueba ronda los 90 s
   test('Border Hop: el globo ocupa todo y los menús van encima', async ({ page }, info) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     await borderHop(page, info, 'up');
   });
   test('Border Hop: celular acostado', async ({ page }, info) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     await page.setViewportSize(LANDSCAPE);
     await borderHop(page, info, 'side');
   });
