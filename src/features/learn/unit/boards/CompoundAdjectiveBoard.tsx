@@ -220,8 +220,7 @@ function RecipeRow({ r, index }: { r: Recipe; index: number }) {
   return (
     <motion.li
       initial={reduce ? false : { opacity: 0, y: 8 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-20px' }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, delay: Math.min(index, 6) * 0.04, ease: [0.2, 0.8, 0.2, 1] }}
       className="bg-card rounded-[16px] p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_0_0_0.5px_var(--separator)] sm:grid sm:grid-cols-[minmax(0,44%)_minmax(0,1fr)] sm:items-center sm:gap-4"
     >
