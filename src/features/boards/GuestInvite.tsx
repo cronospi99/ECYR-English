@@ -31,7 +31,7 @@ export function GuestBadge({ name, onClick }: { name: string; onClick: () => voi
 
 const PERKS = [
   { icon: <TrendingUp size={18} />, tone: 'var(--blue)', title: 'Save your progress', sub: 'XP, streak and your ideas, on every device' },
-  { icon: <Heart size={18} />, tone: 'var(--pink)', title: 'Like and draw', sub: 'Hearts, drawings, shapes and arrows on the board' },
+  { icon: <Heart size={18} />, tone: 'var(--pink)', title: 'Keep your cards', sub: 'Your cards stay yours on every board, even after class' },
   { icon: <Palette size={18} />, tone: 'var(--purple)', title: 'Lessons, games and exams', sub: 'Everything in ECYR English, free' },
 ];
 

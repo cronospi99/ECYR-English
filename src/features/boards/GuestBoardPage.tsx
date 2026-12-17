@@ -154,7 +154,7 @@ function NameStep({ boardId, onJoin }: { boardId: string; onJoin: (name: string)
               </>
             ) : (
               <>
-                <p className="text-label-2 text-[13.5px]">With a free account your progress is saved and you can like and draw.</p>
+                <p className="text-label-2 text-[13.5px]">With a free account your progress and your cards are saved.</p>
                 <Link to={signUpPath(boardId, null)} className="text-ink-blue inline-flex items-center justify-center gap-1.5 text-[15px] font-bold">
                   <UserPlus size={17} /> Create free account
                 </Link>

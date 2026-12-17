@@ -15,6 +15,7 @@ import {
   getCardImages,
   joinBoardChannel,
   likeCard,
+  likeCardGuest,
   updateBoard,
   updateCard,
   type BoardBundle,
@@ -281,6 +282,20 @@ export function useLiveBoard(id: string) {
     [write],
   );
 
+  /** Teacher's board only: a guest's like (QR without an account), kept by their tag. */
+  const likeAsGuest = useCallback(
+    (cardId: string, tag: string) =>
+      write(
+        mapCard(cardId, (c) => {
+          const had = (c.guest_likers ?? []).includes(tag);
+          const guest_likers = had ? (c.guest_likers ?? []).filter((t) => t !== tag) : [...(c.guest_likers ?? []), tag];
+          return { ...c, guest_likers, likes: Math.max(0, c.likes + (had ? -1 : 1)) };
+        }),
+        () => likeCardGuest(cardId, tag),
+      ),
+    [write],
+  );
+
   // Arrows ------------------------------------------------------------------
   const link = useCallback(
     async (d: LinkDraft) => {
@@ -357,6 +372,7 @@ export function useLiveBoard(id: string) {
     patchLink,
     unlink,
     like,
+    likeAsGuest,
     setBoard,
     close,
   };

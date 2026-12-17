@@ -311,7 +311,7 @@ export function Composer({
                   void submit();
                 }
               }}
-              className="[&_.text-label-3]:text-black/35"
+              className="max-h-[42vh] overflow-y-auto overscroll-contain [&_.text-label-3]:text-black/35"
             >
               <RichNoteEditor
                 key={session}

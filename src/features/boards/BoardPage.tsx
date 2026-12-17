@@ -49,7 +49,8 @@ import {
   ordered,
   between,
   guestText,
-  MAX_GUEST_TEXT,
+  maxGuestTextFor,
+  maxTextFor,
   type BoardBundle,
   type CardDraft,
   type CardPatch,
@@ -134,13 +135,23 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
     classCode: myClass,
     write: {
       add: (g, d) => {
-        const size = { shape: bundle.v2 ? d.shape : undefined, w: null, h: null };
-        const box = cardBox({ shape: size.shape ?? 'note', w: null, h: null });
-        const xy = board.layout === 'jam' ? (spotRef.current?.(box.w, box.h ?? 160) ?? { x: 700, y: 400 }) : { x: 0, y: 0 };
+        const size = { shape: bundle.v2 ? d.shape : undefined, w: bundle.v2 ? (d.w ?? null) : null, h: bundle.v2 ? (d.h ?? null) : null };
+        const box = cardBox({ shape: size.shape ?? 'note', w: size.w, h: size.h });
+        // The guest's phone picks a free spot on its own screen; the teacher's screen picks one otherwise.
+        const xy =
+          board.layout !== 'jam'
+            ? { x: 0, y: 0 }
+            : d.x !== undefined && d.y !== undefined
+              ? { x: d.x, y: d.y }
+              : (spotRef.current?.(box.w, box.h ?? 160) ?? { x: 700, y: 400 });
         return api.add({ ...d, ...size, ...xy, text: guestText(g.tag, g.name, d.text) });
       },
       patch: (cardId, g, p) => api.patch(cardId, p.text !== undefined ? { ...p, text: guestText(g.tag, g.name, p.text) } : p),
       remove: (cardId) => api.remove(cardId),
+      link: (_g, d) => api.link(d),
+      patchLink: (linkId, p) => api.patchLink(linkId, p),
+      unlink: (linkId) => api.unlink(linkId),
+      like: (cardId, g) => api.likeAsGuest(cardId, g.tag),
     },
   });
   const [qrMode, setQrMode] = useState<QrMode>(() => (guests.on ? 'guest' : 'class'));
@@ -161,9 +172,9 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
   const names = presenting ? board.show_names : isTeacher || board.show_names;
   const canAdd = !closed && (isTeacher || !board.locked) && !presenting;
   const canEdit = useCallback((c: LiveCard) => !c.pending && (isTeacher || (c.mine && !board.locked && !closed)), [isTeacher, board.locked, closed]);
-  // v2 (migration 18): resize / reshape, arrows. Guests: no account, no sizes or arrows.
-  const canResize = useCallback((c: LiveCard) => !guest && bundle.v2 && !presenting && canEdit(c), [guest, bundle.v2, presenting, canEdit]);
-  const canLink = !guest && bundle.v2 && !closed && !presenting && (isTeacher || !board.locked);
+  // v2 (migration 18): resize / reshape, arrows. Guests (QR without an account) have the same freedoms.
+  const canResize = useCallback((c: LiveCard) => bundle.v2 && !presenting && canEdit(c), [bundle.v2, presenting, canEdit]);
+  const canLink = bundle.v2 && !closed && !presenting && (isTeacher || !board.locked);
   const [inviteOpen, setInviteOpen] = useState(() => !!guest);
   const canEditLink = useCallback((l: LiveLink) => !l.pending && (isTeacher || (l.mine && !board.locked && !closed)), [isTeacher, board.locked, closed]);
   const cards = useMemo(() => ordered(bundle.cards), [bundle.cards]);
@@ -354,8 +365,7 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
             : { col: composer?.col ?? 0 }
         }
         shapes={bundle.v2}
-        draw={!guest}
-        maxText={guest ? MAX_GUEST_TEXT : undefined}
+        maxText={guest ? maxGuestTextFor(bundle) : maxTextFor(bundle)}
         layout={board.layout}
         columns={board.columns}
         storyBefore={composer?.mode === 'new' ? lastStory : null}

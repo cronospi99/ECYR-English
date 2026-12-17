@@ -7,12 +7,9 @@ import {
   CANVAS_W,
   CARD_W,
   LINK_INK,
-  MAX_H,
   MAX_LINK_LABEL,
-  MAX_W,
-  MIN_H,
-  MIN_W,
   cardBox,
+  sizeLimitsFor,
   ordered,
   tilt,
   type LinkColor,
@@ -35,8 +32,10 @@ const KIND_ICON: Record<LinkKind, { icon: ReactNode; label: string }> = {
   double: { icon: <ArrowLeftRight size={18} strokeWidth={2.4} />, label: 'Double arrow' },
 };
 
+type ResizeAxis = 'both' | 'x' | 'y';
 const f1 = (n: number) => n.toFixed(1);
-const snap = (v: number) => Math.round(v / 10) * 10;
+/** Fine 5 px steps keep sizes tidy without feeling stiff. */
+const snap = (v: number) => Math.round(v / 5) * 5;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 export interface JamProps extends ViewProps {
@@ -98,7 +97,8 @@ export function JamCanvas({
   const [kind, setKind] = useState<LinkKind>('arrow');
   const [color, setColor] = useState<LinkColor>('ink');
   const st = useRef<{ id: string; px: number; py: number; x: number; y: number; w: number; moved: boolean; can: boolean } | null>(null);
-  const rs = useRef<{ id: string; px: number; py: number; w: number; h: number; x: number; y: number; square: boolean } | null>(null);
+  const rs = useRef<{ id: string; px: number; py: number; w: number; h: number; x: number; y: number; square: boolean; axis: ResizeAxis } | null>(null);
+  const lim = sizeLimitsFor(bundle);
 
   useLayoutEffect(() => {
     const el = scroller.current;
@@ -299,21 +299,23 @@ export function JamCanvas({
   };
 
   // -------------------------------------------------------- card resize ----
-  const onResizeDown = (e: React.PointerEvent, c: LiveCard) => {
+  const onResizeDown = (e: React.PointerEvent, c: LiveCard, axis: ResizeAxis = 'both') => {
     e.stopPropagation();
     e.preventDefault();
     if (e.button !== 0) return;
     const g = geom(c);
-    rs.current = { id: c.id, px: e.clientX, py: e.clientY, w: g.w, h: g.h, x: c.x, y: c.y, square: c.shape === 'circle' || c.shape === 'diamond' };
+    rs.current = { id: c.id, px: e.clientX, py: e.clientY, w: g.w, h: g.h, x: c.x, y: c.y, square: c.shape === 'circle' || c.shape === 'diamond', axis };
     dragging.current = c.id;
     setResizeId(c.id);
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   };
   const resizeTo = (s: NonNullable<typeof rs.current>, clientX: number, clientY: number) => {
-    let w = snap(clamp(s.w + (clientX - s.px) / scale, MIN_W, Math.min(MAX_W, CANVAS_W - s.x)));
-    let h = snap(clamp(s.h + (clientY - s.py) / scale, MIN_H, Math.min(MAX_H, CANVAS_H - s.y)));
-    // Circles and diamonds click into a perfect shape when nearly square.
-    if (s.square && Math.abs(w - h) <= 20) h = w = Math.min(Math.max(w, h), MAX_H, CANVAS_H - s.y);
+    const maxW = Math.max(lim.minW, Math.min(lim.maxW, CANVAS_W - s.x));
+    const maxH = Math.max(lim.minH, Math.min(lim.maxH, CANVAS_H - s.y));
+    let w = s.axis === 'y' ? Math.round(s.w) : snap(clamp(s.w + (clientX - s.px) / scale, lim.minW, maxW));
+    let h = s.axis === 'x' ? Math.round(s.h) : snap(clamp(s.h + (clientY - s.py) / scale, lim.minH, maxH));
+    // Circles and diamonds click into a perfect shape only when very nearly square, from the corner.
+    if (s.square && s.axis === 'both' && Math.abs(w - h) <= 8) h = w = Math.min(Math.max(w, h), maxW, maxH);
     return { w, h };
   };
   const onResizeMove = (e: React.PointerEvent) => {
@@ -334,12 +336,13 @@ export function JamCanvas({
     if (w !== Math.round(s.w) || h !== Math.round(s.h)) commitResize(s.id, w, h);
   };
   const onResizeKey = (e: React.KeyboardEvent, c: LiveCard) => {
-    const step = { ArrowRight: [10, 0], ArrowLeft: [-10, 0], ArrowDown: [0, 10], ArrowUp: [0, -10] }[e.key];
+    const d = e.shiftKey ? 20 : 5;
+    const step = { ArrowRight: [d, 0], ArrowLeft: [-d, 0], ArrowDown: [0, d], ArrowUp: [0, -d] }[e.key];
     if (!step) return;
     e.preventDefault();
     e.stopPropagation();
     const g = geom(c);
-    commitResize(c.id, snap(clamp(g.w + step[0]!, MIN_W, MAX_W)), snap(clamp(g.h + step[1]!, MIN_H, MAX_H)));
+    commitResize(c.id, snap(clamp(g.w + step[0]!, lim.minW, lim.maxW)), snap(clamp(g.h + step[1]!, lim.minH, lim.maxH)));
   };
 
   // -------------------------------------------------------------- links ----
@@ -529,6 +532,38 @@ export function JamCanvas({
                         transition={from === c.id ? { duration: 1.1, repeat: Infinity } : { duration: 0.15 }}
                       />
                     )}
+                    {resizable &&
+                      (['x', 'y'] as const).map((axis) => (
+                        <span
+                          key={axis}
+                          aria-hidden
+                          title={axis === 'x' ? 'Drag to change the width' : 'Drag to change the height'}
+                          className={cn(
+                            'absolute z-[2] flex touch-none items-center justify-center transition-opacity duration-150',
+                            axis === 'x' ? 'cursor-ew-resize' : 'cursor-ns-resize',
+                            showHandle ? 'opacity-100' : 'pointer-events-none opacity-0 group-hover:pointer-events-auto group-hover:opacity-100',
+                          )}
+                          style={
+                            axis === 'x'
+                              ? { top: '50%', right: -S * 0.5, width: S, height: S * 1.6, transform: 'translateY(-50%)' }
+                              : { left: '50%', bottom: -S * 0.5, width: S * 1.6, height: S, transform: 'translateX(-50%)' }
+                          }
+                          onPointerDown={(e) => onResizeDown(e, c, axis)}
+                          onPointerMove={onResizeMove}
+                          onPointerUp={onResizeUp}
+                          onPointerCancel={onResizeUp}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span
+                            className="block rounded-full bg-white"
+                            style={{
+                              width: axis === 'x' ? 7 / scale : 26 / scale,
+                              height: axis === 'x' ? 26 / scale : 7 / scale,
+                              boxShadow: `0 0 0 ${1.5 / scale}px var(--blue), 0 ${1 / scale}px ${5 / scale}px rgb(0 0 0 / 0.3)`,
+                            }}
+                          />
+                        </span>
+                      ))}
                     {resizable && (
                       <button
                         type="button"

@@ -6,7 +6,7 @@ import { QrCode, UserPlus, Power } from 'lucide-react';
 import { useClient } from '@/components/ui/LiveKit';
 import { relayConfigured } from '@/lib/relay';
 import { cn } from '@/lib/cn';
-import type { BoardBundle, CardDraft, CardPatch } from '@/lib/boards';
+import type { BoardBundle, CardDraft, CardPatch, LinkDraft, LinkPatch } from '@/lib/boards';
 import { GuestHost, guestJoinUrl, guestModeSaved, guestRoomCode, saveGuestMode, type GuestInfo } from './guestHost';
 
 export type QrMode = 'class' | 'guest';
@@ -15,6 +15,10 @@ export interface GuestWrites {
   add: (g: GuestInfo, d: CardDraft) => Promise<string | undefined>;
   patch: (cardId: string, g: GuestInfo, p: CardPatch) => Promise<unknown>;
   remove: (cardId: string) => Promise<unknown>;
+  link: (g: GuestInfo, d: LinkDraft) => Promise<string | undefined>;
+  patchLink: (linkId: string, p: LinkPatch) => Promise<unknown>;
+  unlink: (linkId: string) => Promise<unknown>;
+  like: (cardId: string, g: GuestInfo) => Promise<unknown>;
 }
 
 export function useGuestHost({
@@ -49,7 +53,11 @@ export function useGuestHost({
       add: (g, d) => latest.current.write.add(g, d),
       patch: (id, g, p) => latest.current.write.patch(id, g, p),
       remove: (id) => latest.current.write.remove(id),
-    });
+      link: (g, d) => latest.current.write.link(g, d),
+      patchLink: (id, p) => latest.current.write.patchLink(id, p),
+      unlink: (id) => latest.current.write.unlink(id),
+      like: (id, g) => latest.current.write.like(id, g),
+    }, boardId);
     setHost(h);
     return () => {
       // Leaving the page (or a reload) is not "turning it off": the phones wait for the board.

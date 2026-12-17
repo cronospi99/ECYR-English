@@ -44,6 +44,7 @@ Incluye todas las migraciones en orden y se puede re-ejecutar sin perder datos.
 | `25_class_usage.sql` | **Tiempo de uso de la clase** (pestaña Insights del docente y exportación a Excel): función `class_usage(p_days)` que devuelve, solo para los estudiantes del docente que la llama, minutos de los últimos 7 días, minutos y días activos del periodo y último uso. No cambia tablas ni datos. |
 | `26_client_errors.sql` | **Registro de errores** (solo la dueña/dueño): `client_errors` guarda los errores que le salen a la gente en el navegador (la app solo inserta; nadie lee) y `client_errors_summary` los agrupa para `/admin/stats` → Errores. Sin correos ni textos de alumnos. |
 | `27_function_hardening.sql` | **Permisos de funciones**: los visitantes sin sesión ya no pueden llamar funciones que requieren sesión, ni los ayudantes internos o de triggers. No toca datos ni políticas. Pruebas: `npm run test:rls`. |
+| `28_live_board_freedom.sql` | **Muro en vivo más libre**: tarjetas de hasta 1000 caracteres, tamaños de 60–1200 × 40–1000 en el lienzo y "me gusta" de invitados (`guest_likers`, solo los registra el muro abierto del docente con `like_live_card_guest`). No borra tarjetas. |
 
 `setup.sql` se genera con `npm run db:bundle`; edita siempre `migrations/*`.
 

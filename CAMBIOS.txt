@@ -8,6 +8,33 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MURO EN VIVO: MÁS TEXTO, FORMAS LIBRES E INVITADOS CON TODO
+======================================================================
+
+PASO EN SUPABASE: pegar supabase/migrations/28_live_board_freedom.sql en
+Supabase → SQL Editor → Run (también está dentro de supabase/setup.sql). Es
+re-ejecutable y no borra ni cambia tarjetas existentes: solo amplía límites y
+agrega la columna guest_likers. Mientras no se aplique, la app sigue funcionando
+con los límites de antes (280 caracteres, tamaños 120–600 × 80–600) y los likes
+de invitados responden "turn on once the teacher updates the board".
+
+- Tarjetas hasta 1000 caracteres (antes 280). El editor hace scroll si el texto es
+  largo.
+- Tamaños más libres: ancho 60–1200 y alto 40–1000 (antes 120–600 × 80–600).
+  Además de la esquina, cada tarjeta seleccionada tiene una barra en el borde
+  derecho (solo ancho) y otra abajo (solo alto). Pasos finos de 5 px (antes 10);
+  con el teclado, flechas = 5 px y Shift + flechas = 20 px. Los círculos y rombos
+  solo se vuelven perfectos si están casi cuadrados (8 px, antes 20).
+- Invitados (QR sin cuenta) con las mismas libertades que los registrados: dibujar
+  (el dibujo viaja en partes por el servidor en vivo), cambiar forma y tamaño de sus
+  tarjetas, flechas propias (crear, editar, borrar), likes (con la migración 28) y
+  elegir el lugar de la tarjeta. 40 tarjetas y 60 flechas por invitado, una
+  publicación por segundo. Siguen sin poder tocar lo de otros. El docente borra los
+  tableros a mano cuando quiera.
+- Las flechas de invitados quedan guardadas como del docente en la base; el
+  navegador del docente recuerda de qué invitado es cada una.
+
+======================================================================
 DICIEMBRE 2026 — MURO EN VIVO: SEGUNDO QR PARA INVITADOS (SIN CUENTA)
 ======================================================================
 

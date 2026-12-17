@@ -8,11 +8,14 @@
  *
  *   teacher → guests  the board (a sanitized copy, in chunks: the relay drops messages > 64 KB),
  *                     small copies of the drawings, answers to the guests' posts
- *   guests → teacher  hello (nickname), new card, edit / move / delete one of their own cards
+ *   guests → teacher  hello (nickname), new card (text or drawing, sent in chunks), edit / move /
+ *                     resize / reshape / delete one of their own cards, arrows (their own),
+ *                     likes (migration 28: kept by the guest's tag)
  *
  * The teacher's browser writes the guests' cards to Supabase with its own session (see
  * `guestText` in lib/boards: the nickname rides in front of the text), so guests never touch the
- * database. That means guest mode works only while the teacher has the board open.
+ * database. That means guest mode works only while the teacher has the board open. Guests have
+ * the same freedoms as registered students; the teacher deletes the board when the class is over.
  */
 import { Relay, makeCode, type Envelope, type NetStatus } from '@/lib/relay';
 import {
@@ -20,15 +23,25 @@ import {
   CARD_SHAPES,
   CANVAS_H,
   CANVAS_W,
-  MAX_GUEST_TEXT,
+  LINK_COLORS,
+  LINK_KINDS,
+  MAX_IMAGE,
+  MAX_LINK_LABEL,
   cleanGuestName,
   guestTag,
+  maxGuestTextFor,
+  sizeLimitsFor,
   type BoardBundle,
   type CardColor,
   type CardDraft,
   type CardPatch,
   type CardShape,
+  type LinkColor,
+  type LinkDraft,
+  type LinkKind,
+  type LinkPatch,
   type LiveCard,
+  type LiveLink,
 } from '@/lib/boards';
 
 /** What a guest's phone receives: the board as a student with names as the board allows. */
@@ -41,10 +54,17 @@ export interface GuestSnap {
 }
 
 export const MAX_GUESTS = 60;
-/** Cards one guest may post in a session. */
-export const GUEST_CARDS = 20;
-/** Seconds between two posts of one guest. */
-const POST_GAP_MS = 2500;
+/** Cards one guest may post in a session (a registered student may post 40 on a board). */
+export const GUEST_CARDS = 40;
+/** Arrows one guest may draw (a registered student may draw 60). */
+export const GUEST_LINKS = 60;
+/** Time between two posts of one guest. */
+const POST_GAP_MS = 1000;
+/** Requests one guest may send in 10 seconds (moves, likes, edits…), against floods. */
+const HITS_PER_10S = 60;
+/** A drawing goes up in pieces of this size (the relay drops messages over 64 KB). */
+export const UP_CHUNK = 40_000;
+const UP_PARTS = Math.ceil(MAX_IMAGE / UP_CHUNK);
 const CHUNK = 40_000;
 /** Drawings are sent smaller (the relay's limit is 64 KB a message). */
 const IMG_MAX = 56_000;
@@ -55,6 +75,24 @@ type Wire = { k: string; [x: string]: unknown };
 
 /* --------------------------------------------------------- room code ---- */
 const codeKey = (boardId: string) => `ecyr-board-guest:${boardId}`;
+const linksKey = (boardId: string) => `ecyr-board-guest:${boardId}:links`;
+
+/** Arrows drawn by guests (arrow id → guest tag): the database keeps them as the teacher's. */
+function loadLinkOwners(boardId: string): Map<string, string> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(linksKey(boardId)) ?? '{}') as Record<string, unknown>;
+    return new Map(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === 'string'));
+  } catch {
+    return new Map();
+  }
+}
+function saveLinkOwners(boardId: string, m: Map<string, string>) {
+  try {
+    localStorage.setItem(linksKey(boardId), JSON.stringify(Object.fromEntries(m)));
+  } catch {
+    /* private mode: the arrows stay, only their owner is forgotten */
+  }
+}
 
 /** The guest room of a board: the same code after a reload, so phones reconnect by themselves. */
 export function guestRoomCode(boardId: string): string {
@@ -92,11 +130,12 @@ export function guestJoinUrl(code: string, boardId: string) {
 
 /* -------------------------------------------------------- sanitizing ---- */
 /** The board as a guest may see it: no ids, no likes of the teacher, names only when shown. */
-export function guestView(bundle: BoardBundle): BoardBundle {
+export function guestView(bundle: BoardBundle, linkOwners: Map<string, string> = new Map()): BoardBundle {
   const names = bundle.board.show_names;
   return {
     role: 'student',
     v2: bundle.v2,
+    v3: bundle.v3,
     authors: bundle.authors,
     board: { ...bundle.board, members: null, member_count: null },
     cards: bundle.cards
@@ -111,9 +150,10 @@ export function guestView(bundle: BoardBundle): BoardBundle {
           author_name: c.by_teacher ? null : names ? c.author_name : null,
           guest: names ? (c.guest ?? null) : null,
           guest_tag: c.guest_tag ?? null,
+          guest_likers: c.guest_likers ?? [],
         }),
       ),
-    links: bundle.links.map((l) => ({ ...l, mine: false, pending: undefined })),
+    links: bundle.links.filter((l) => !l.pending).map((l): LiveLink => ({ ...l, mine: false, pending: undefined, guest_tag: linkOwners.get(l.id) ?? null })),
   };
 }
 
@@ -123,10 +163,17 @@ const clampNum = (v: unknown, lo: number, hi: number) => {
   const n = Number(v);
   return Number.isFinite(n) ? Math.max(lo, Math.min(hi, Math.round(n))) : null;
 };
-const cleanText = (t: unknown) =>
+const isKind = (k: unknown): k is LinkKind => (LINK_KINDS as readonly string[]).includes(String(k));
+const isLinkColor = (c: unknown): c is LinkColor => (LINK_COLORS as readonly string[]).includes(String(c));
+const cleanText = (t: unknown, b: BoardBundle) =>
   String(t ?? '')
     .replace(/[\u2063\u2064]/g, '')
-    .slice(0, MAX_GUEST_TEXT);
+    .slice(0, maxGuestTextFor(b));
+const cleanLabel = (t: unknown) => {
+  const s = String(t ?? '').replace(/[\u2063\u2064\n\r]/g, ' ').trim().slice(0, MAX_LINK_LABEL);
+  return s || null;
+};
+const IMG_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
 
 /** Re-encodes a drawing small enough for one relay message (null = could not). */
 async function shrink(url: string): Promise<string | null> {
@@ -171,6 +218,9 @@ export interface GuestInfo {
   online: boolean;
   posts: number;
   lastPost: number;
+  /** Requests in the current 10-second window. */
+  hits: number;
+  hitsAt: number;
 }
 
 export interface GuestHostHooks {
@@ -182,6 +232,10 @@ export interface GuestHostHooks {
   add: (guest: GuestInfo, d: CardDraft) => Promise<string | undefined>;
   patch: (cardId: string, guest: GuestInfo, p: CardPatch) => Promise<unknown>;
   remove: (cardId: string) => Promise<unknown>;
+  link: (guest: GuestInfo, d: LinkDraft) => Promise<string | undefined>;
+  patchLink: (linkId: string, p: LinkPatch) => Promise<unknown>;
+  unlink: (linkId: string) => Promise<unknown>;
+  like: (cardId: string, guest: GuestInfo) => Promise<unknown>;
 }
 
 type Out = { key?: string; to?: string; d: Wire };
@@ -202,10 +256,17 @@ export class GuestHost {
   private shrinking = new Set<string>();
   private listeners = new Set<() => void>();
   private offs: (() => void)[] = [];
+  /** Arrow id → the guest tag that drew it. */
+  private linkOwners: Map<string, string>;
+  /** Drawings on their way up: peer → pieces. */
+  private uploads = new Map<string, { u: string; n: number; got: Map<number, string> }>();
+  private boardId: string;
 
-  constructor(code: string, hooks: GuestHostHooks) {
+  constructor(code: string, hooks: GuestHostHooks, boardId = '') {
     this.code = code;
     this.hooks = hooks;
+    this.boardId = boardId;
+    this.linkOwners = boardId ? loadLinkOwners(boardId) : new Map();
     this.relay = new Relay(code, 'host-' + code, 'host');
     this.offs.push(this.relay.on((e) => this.onMsg(e)));
     this.offs.push(
@@ -278,7 +339,8 @@ export class GuestHost {
     const b = this.hooks.bundle();
     if (!b) return;
     this.lastSnap = Date.now();
-    const snap: GuestSnap = { bundle: guestView(b), classCode: this.hooks.classCode(), guests: this.online };
+    this.forgetGoneLinks(b);
+    const snap: GuestSnap = { bundle: guestView(b, this.linkOwners), classCode: this.hooks.classCode(), guests: this.online };
     const json = JSON.stringify(snap);
     const v = ++this.snapVer;
     const n = Math.max(1, Math.ceil(json.length / CHUNK));
@@ -311,6 +373,29 @@ export class GuestHost {
     }
   }
 
+  /** Arrows deleted from the board no longer need an owner. */
+  private forgetGoneLinks(b: BoardBundle) {
+    if (!this.linkOwners.size) return;
+    const ids = new Set(b.links.map((l) => l.id));
+    let changed = false;
+    for (const id of [...this.linkOwners.keys()])
+      if (!ids.has(id)) {
+        this.linkOwners.delete(id);
+        changed = true;
+      }
+    if (changed && this.boardId) saveLinkOwners(this.boardId, this.linkOwners);
+  }
+
+  /** A finished drawing upload of this guest (consumed), or null. */
+  private takeUpload(peer: string, u: unknown): string | null {
+    const up = this.uploads.get(peer);
+    if (!up || up.u !== String(u ?? '') || up.got.size < up.n) return null;
+    this.uploads.delete(peer);
+    let url = '';
+    for (let k = 0; k < up.n; k++) url += up.got.get(k) ?? '';
+    return url.length <= MAX_IMAGE && IMG_RE.test(url) ? url : null;
+  }
+
   private reply(peer: string, d: Wire) {
     this.enqueue({ to: peer, d });
   }
@@ -340,7 +425,7 @@ export class GuestHost {
         this.reply(peer, { k: 'full' });
         return;
       }
-      this.guests.set(peer, { peer, tag: guestTag(peer), name, online: true, posts: g?.posts ?? 0, lastPost: g?.lastPost ?? 0 });
+      this.guests.set(peer, { peer, tag: guestTag(peer), name, online: true, posts: g?.posts ?? 0, lastPost: g?.lastPost ?? 0, hits: 0, hitsAt: 0 });
       this.bump();
       this.sendSnap(peer);
       this.update();
@@ -352,6 +437,25 @@ export class GuestHost {
       return;
     }
     g.online = true;
+
+    // A piece of a drawing (no answer: the add or edit that uses it answers).
+    if (d.k === 'up') {
+      const u = String(d.u ?? '').slice(0, 20), i = Number(d.i), n = Number(d.n), part = String(d.p ?? '');
+      if (!u || !Number.isInteger(n) || n < 1 || n > UP_PARTS || !Number.isInteger(i) || i < 0 || i >= n || part.length > UP_CHUNK) return;
+      let up = this.uploads.get(peer);
+      if (!up || up.u !== u) {
+        up = { u, n, got: new Map() };
+        this.uploads.set(peer, up);
+      }
+      if (up.n === n) up.got.set(i, part);
+      return;
+    }
+    const now = Date.now();
+    if (now - g.hitsAt > 10_000) {
+      g.hitsAt = now;
+      g.hits = 0;
+    }
+    if (++g.hits > HITS_PER_10S) return;
     const nonce = String(d.nonce ?? '').slice(0, 20);
     const b = this.hooks.bundle();
     const fail = (msg: string) => this.reply(peer, { k: 'res', nonce, ok: false, msg });
@@ -361,19 +465,27 @@ export class GuestHost {
 
     if (d.k === 'add') {
       const raw = (d.d ?? {}) as Record<string, unknown>;
-      const text = cleanText(raw.text);
-      if (!text.trim()) return fail('Write something first.');
-      if (g.posts >= GUEST_CARDS) return fail(`Guests can post up to ${GUEST_CARDS} cards. Create a free account to post more.`);
+      const text = cleanText(raw.text, b);
+      const image = raw.img ? this.takeUpload(peer, raw.img) : null;
+      if (raw.img && !image) return fail('The drawing did not arrive. Try again.');
+      if (!text.trim() && !image) return fail('Write something first.');
+      if (g.posts >= GUEST_CARDS) return fail(`You posted ${GUEST_CARDS} cards, the most for one person on a board.`);
       if (Date.now() - g.lastPost < POST_GAP_MS) return fail('Wait a moment before posting again.');
       if (b.cards.length >= 400) return fail('The board is full (400 cards).');
       g.posts++;
       g.lastPost = Date.now();
       const col = clampNum(raw.col, 0, Math.max(0, b.board.columns.length - 1)) ?? 0;
+      const lim = sizeLimitsFor(b);
+      const x = clampNum(raw.x, 0, CANVAS_W), y = clampNum(raw.y, 0, CANVAS_H);
+      const w = raw.w ? clampNum(raw.w, lim.minW, lim.maxW) : null, h = raw.h ? clampNum(raw.h, lim.minH, lim.maxH) : null;
       const draft: CardDraft = {
         text,
         color: isColor(raw.color) ? raw.color : 'yellow',
         col: b.board.layout === 'columns' ? col : 0,
         shape: b.v2 && isShape(raw.shape) ? raw.shape : undefined,
+        ...(image ? { image } : {}),
+        ...(x !== null && y !== null ? { x, y } : {}),
+        ...(b.v2 && (w || h) ? { w, h } : {}),
       };
       void this.hooks.add(g, draft).then((id) => {
         if (id) this.reply(peer, { k: 'res', nonce, ok: true, id });
@@ -396,9 +508,23 @@ export class GuestHost {
       const raw = (d.p ?? {}) as Record<string, unknown>;
       const p: CardPatch = {};
       if ('text' in raw) {
-        const text = cleanText(raw.text);
-        if (!text.trim()) return fail('Write something first.');
+        const text = cleanText(raw.text, b);
+        if (!text.trim() && !card.has_image && !raw.img) return fail('Write something first.');
         p.text = text;
+      }
+      if ('img' in raw) {
+        if (raw.img === null) p.image = null;
+        else {
+          const image = this.takeUpload(peer, raw.img);
+          if (!image) return fail('The drawing did not arrive. Try again.');
+          p.image = image;
+        }
+      }
+      if (b.v2) {
+        const lim = sizeLimitsFor(b);
+        if (isShape(raw.shape)) p.shape = raw.shape;
+        if ('w' in raw) p.w = raw.w === null ? null : clampNum(raw.w, lim.minW, lim.maxW);
+        if ('h' in raw) p.h = raw.h === null ? null : clampNum(raw.h, lim.minH, lim.maxH);
       }
       if (isColor(raw.color)) p.color = raw.color;
       if ('x' in raw && 'y' in raw) {
@@ -411,6 +537,57 @@ export class GuestHost {
       }
       if (!Object.keys(p).length) return;
       void this.hooks.patch(card.id, g, p).then(() => this.reply(peer, { k: 'res', nonce, ok: true }));
+      return;
+    }
+
+    if (d.k === 'like') {
+      const card = b.cards.find((c) => c.id === String(d.card ?? '') && !c.pending);
+      if (!card) return fail('That card is gone.');
+      if (!b.v3) return fail('Likes for guests turn on once the teacher updates the board.');
+      void this.hooks.like(card.id, g).then(() => this.reply(peer, { k: 'res', nonce, ok: true }));
+      return;
+    }
+
+    if (!b.v2 && (d.k === 'link' || d.k === 'plink' || d.k === 'unlink')) return fail('Arrows are not on for this board.');
+    if (d.k === 'link') {
+      const raw = (d.d ?? {}) as Record<string, unknown>;
+      const from = String(raw.from ?? ''), to = String(raw.to ?? '');
+      const has = (id: string) => b.cards.some((c) => c.id === id && !c.pending);
+      if (from === to || !has(from) || !has(to)) return fail('Pick two cards.');
+      if (b.links.some((l) => (l.from === from && l.to === to) || (l.from === to && l.to === from))) return fail('Those cards are already joined.');
+      if ([...this.linkOwners.values()].filter((t) => t === g.tag).length >= GUEST_LINKS) return fail(`You drew ${GUEST_LINKS} arrows, the most for one person.`);
+      if (b.links.length >= 300) return fail('The board has too many arrows (300).');
+      const draft: LinkDraft = {
+        from,
+        to,
+        kind: isKind(raw.kind) ? raw.kind : 'arrow',
+        color: isLinkColor(raw.color) ? raw.color : 'ink',
+        label: cleanLabel(raw.label),
+      };
+      void this.hooks.link(g, draft).then((id) => {
+        if (!id) return fail('Could not draw the arrow. Try again.');
+        this.linkOwners.set(id, g.tag);
+        if (this.boardId) saveLinkOwners(this.boardId, this.linkOwners);
+        this.reply(peer, { k: 'res', nonce, ok: true, id });
+        this.update();
+      });
+      return;
+    }
+    if (d.k === 'plink' || d.k === 'unlink') {
+      const link = b.links.find((l) => l.id === String(d.link ?? ''));
+      if (!link || this.linkOwners.get(link.id) !== g.tag) return fail('You can only change your own arrows.');
+      if (d.k === 'unlink') {
+        void this.hooks.unlink(link.id).then(() => this.reply(peer, { k: 'res', nonce, ok: true }));
+        return;
+      }
+      const raw = (d.p ?? {}) as Record<string, unknown>;
+      const p: LinkPatch = {};
+      if (isKind(raw.kind)) p.kind = raw.kind;
+      if (isLinkColor(raw.color)) p.color = raw.color;
+      if ('label' in raw) p.label = cleanLabel(raw.label);
+      if (raw.flip === true) p.flip = true;
+      if (!Object.keys(p).length) return;
+      void this.hooks.patchLink(link.id, p).then(() => this.reply(peer, { k: 'res', nonce, ok: true }));
     }
   }
 }
@@ -529,16 +706,54 @@ export class GuestClient {
     });
   }
 
-  add(d: CardDraft) {
-    return this.ask({ k: 'add', d: { text: d.text, color: d.color, col: d.col ?? 0, shape: d.shape } });
+  /** Sends a drawing to the teacher's board in pieces; returns its upload id. */
+  private upload(url: string): string {
+    const u = `u${Date.now().toString(36)}${(this.seq++).toString(36)}`;
+    const n = Math.max(1, Math.ceil(url.length / UP_CHUNK));
+    for (let i = 0; i < n; i++) this.relay.send({ k: 'up', u, i, n, p: url.slice(i * UP_CHUNK, (i + 1) * UP_CHUNK) }, 'host');
+    return u;
   }
-  edit(card: string, p: CardPatch) {
+
+  async add(d: CardDraft) {
+    if (this.status !== 'on') return { ok: false, msg: 'The board is not connected.' };
+    const img = d.image ? this.upload(d.image) : undefined;
+    const r = await this.ask({
+      k: 'add',
+      d: { text: d.text, color: d.color, col: d.col ?? 0, shape: d.shape, x: d.x, y: d.y, w: d.w ?? null, h: d.h ?? null, img },
+    });
+    // Show the drawing right away (the board's smaller copy replaces it).
+    if (r.ok && r.id && d.image) this.setImage(r.id, d.image);
+    return r;
+  }
+  async edit(card: string, p: CardPatch) {
     const keep: Record<string, unknown> = {};
-    for (const k of ['text', 'color', 'x', 'y', 'col'] as const) if (p[k] !== undefined) keep[k] = p[k];
-    return this.ask({ k: 'edit', card, p: keep });
+    for (const k of ['text', 'color', 'x', 'y', 'col', 'shape', 'w', 'h'] as const) if (p[k] !== undefined) keep[k] = p[k];
+    if (p.image !== undefined) {
+      if (this.status !== 'on') return { ok: false, msg: 'The board is not connected.' };
+      keep.img = p.image ? this.upload(p.image) : null;
+    }
+    const r = await this.ask({ k: 'edit', card, p: keep });
+    if (r.ok && p.image) this.setImage(card, p.image);
+    return r;
   }
   remove(card: string) {
     return this.ask({ k: 'del', card });
+  }
+  like(card: string) {
+    return this.ask({ k: 'like', card });
+  }
+  link(d: LinkDraft) {
+    return this.ask({ k: 'link', d: { from: d.from, to: d.to, kind: d.kind, color: d.color, label: d.label ?? null } });
+  }
+  patchLink(link: string, p: LinkPatch) {
+    return this.ask({ k: 'plink', link, p });
+  }
+  unlink(link: string) {
+    return this.ask({ k: 'unlink', link });
+  }
+  private setImage(id: string, url: string) {
+    this.images = { ...this.images, [id]: { rev: 'local', url } };
+    this.bump();
   }
 
   private onMsg(e: Envelope) {
@@ -573,7 +788,13 @@ export class GuestClient {
         try {
           const snap = JSON.parse(json) as GuestSnap;
           if (!snap?.bundle?.board) return;
-          snap.bundle.cards = snap.bundle.cards.map((c) => ({ ...c, mine: !!c.guest_tag && c.guest_tag === this.tag }));
+          snap.bundle.cards = snap.bundle.cards.map((c) => ({
+            ...c,
+            mine: !!c.guest_tag && c.guest_tag === this.tag,
+            liked: (c.guest_likers ?? []).includes(this.tag),
+            guest_likers: undefined,
+          }));
+          snap.bundle.links = (snap.bundle.links ?? []).map((l) => ({ ...l, mine: !!l.guest_tag && l.guest_tag === this.tag }));
           this.snap = snap;
           this.status = 'on';
           this.bump();
