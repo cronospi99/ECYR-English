@@ -92,7 +92,8 @@ export class Engine {
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
   /** phones: the patterned (procedural PBR) static material, made only when a scene asks for detail (the yard) */
-  private detailMat: T.Material | null = null;
+  /** Materials made for one scene's own set of patterns (the yard), keyed by that set. */
+  private detailMats = new Map<string, T.Material>();
   private envIntensity = 0.6;
   private envKey = '';
   /** computers: the frame goes through ambient occlusion (GTAO) and a soft vignette; phones draw straight */
@@ -292,6 +293,27 @@ export class Engine {
   }
 
   // ------------------------------------------------------------------------------------------- scene
+  /**
+   * A static material carrying only the patterns this scene's geometry uses (the yard's own lawn, stone, hedge…), so
+   * its shader stays small. Phones get the patterns too here (colour and roughness, without the relief).
+   */
+  private detailMaterial(geos: [string, T.BufferGeometry][]): T.Material {
+    const used = new Set<number>([0]);
+    for (const [k, g] of geos) {
+      const a = g.getAttribute('pbr');
+      if (!a || k === 'glow' || k === 'glass') continue;
+      for (let i = 0; i < a.count; i++) used.add(Math.round(a.getZ(i)));
+    }
+    const ids = [...used].sort((x, y) => x - y);
+    const key = ids.join(',');
+    let m = this.detailMats.get(key);
+    if (!m) {
+      m = uberMaterial({ scale: 1, bump: this.lite ? 0 : 1, room: true, ids });
+      this.detailMats.set(key, m);
+    }
+    return m;
+  }
+
   setScene(sc: SceneDef) {
     const key = `${sc.id}|${sc.anchors.length}`;
     if (key === this.sceneKey) return;
@@ -302,17 +324,19 @@ export class Engine {
     this.world = w;
     const b = new Builder();
     const look = buildBackdrop(b, w, sc.id);
-    // phones draw flat colours, except where the scene asks for its surfaces (lawn, stone, leaves) without the relief
-    const stat = this.lite && look.detail ? (this.detailMat ??= uberMaterial({ scale: 1 })) : this.mats.stat;
     sc.anchors.forEach((a, i) => {
       const f = w.frames[i]!;
       b.push({ x: (f.x0 + f.x1) / 2, y: f.y0, z: f.zf });
       buildAnchor(b, f, w.kind, a.word);
       b.pop();
     });
+    const geos: [string, T.BufferGeometry][] = [];
     for (const k of b.keys()) {
       const g = b.geometry(k);
-      if (!g) continue;
+      if (g) geos.push([k, g]);
+    }
+    const stat = look.detail ? this.detailMaterial(geos) : this.mats.stat;
+    for (const [k, g] of geos) {
       if (k.startsWith('door:')) {
         const meta = b.doors.get(k.slice(5));
         if (!meta) { g.dispose(); continue; }
@@ -877,8 +901,8 @@ export class Engine {
     this.onLost = null;
     this.renderer.onDeviceLost = () => undefined;
     Object.values(this.mats).forEach((m) => m.dispose());
-    this.detailMat?.dispose();
-    this.detailMat = null;
+    for (const m of this.detailMats.values()) m.dispose();
+    this.detailMats.clear();
     this.pipe?.dispose();
     this.pipe = null;
     this.halo.geometry = new T.BufferGeometry();
