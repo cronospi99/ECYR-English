@@ -94,6 +94,7 @@ export const router = createBrowserRouter([
     ] as const
   ).map(([from, to]) => ({ path: `play/${from}`, element: <Navigate to={`/learn/grammar/${to}`} replace /> })),
   // Full-screen players (no chrome)
+  { path: '__harness', element: page(() => import('./features/boards/__Harness')) },
   { path: 'board/:id', element: page(() => import('./features/boards/BoardPage')), errorElement: <RouteError /> },
   // Live board for guests (QR without an account): runs over the live-game relay.
   { path: 'board-guest/:code', element: page(() => import('./features/boards/GuestBoardPage')), errorElement: <RouteError /> },
