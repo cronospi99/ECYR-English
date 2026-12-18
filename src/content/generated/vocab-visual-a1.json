@@ -1376,6 +1376,246 @@
      "group": "Couples",
      "form": "pet",
      "img": "/visuals/vocab/family/pet.webp"
+    },
+    {
+     "id": "mother-in-law",
+     "en": "mother-in-law",
+     "es": "suegra",
+     "ex": "My mother-in-law visits us every Sunday.",
+     "emoji": "👵",
+     "group": "In-laws",
+     "form": "mother-in-law",
+     "note": "In-law = familia por matrimonio: la familia de tu esposo o esposa."
+    },
+    {
+     "id": "father-in-law",
+     "en": "father-in-law",
+     "es": "suegro",
+     "ex": "Her father-in-law is a doctor.",
+     "emoji": "👴",
+     "group": "In-laws",
+     "form": "father-in-law"
+    },
+    {
+     "id": "in-laws",
+     "en": "in-laws",
+     "es": "suegros, familia política",
+     "ex": "We spend Christmas with my in-laws.",
+     "emoji": "👫",
+     "group": "In-laws",
+     "form": "in-laws"
+    },
+    {
+     "id": "son-in-law",
+     "en": "son-in-law",
+     "es": "yerno",
+     "ex": "Their son-in-law is from Cali.",
+     "emoji": "🤵",
+     "group": "In-laws",
+     "form": "son-in-law"
+    },
+    {
+     "id": "daughter-in-law",
+     "en": "daughter-in-law",
+     "es": "nuera",
+     "ex": "Her daughter-in-law is a lawyer.",
+     "emoji": "👰",
+     "group": "In-laws",
+     "form": "daughter-in-law"
+    },
+    {
+     "id": "brother-in-law",
+     "en": "brother-in-law",
+     "es": "cuñado",
+     "ex": "My brother-in-law plays football with me.",
+     "emoji": "🧔",
+     "group": "In-laws",
+     "form": "brother-in-law"
+    },
+    {
+     "id": "sister-in-law",
+     "en": "sister-in-law",
+     "es": "cuñada",
+     "ex": "My sister-in-law is my husband’s sister.",
+     "emoji": "👩",
+     "group": "In-laws",
+     "form": "sister-in-law"
+    },
+    {
+     "id": "stepmother",
+     "en": "stepmother",
+     "es": "madrastra",
+     "ex": "My stepmother is very kind to me.",
+     "emoji": "👩",
+     "group": "Step & half families",
+     "form": "stepmother",
+     "note": "Step = familia por un nuevo matrimonio de tu papá o tu mamá."
+    },
+    {
+     "id": "stepfather",
+     "en": "stepfather",
+     "es": "padrastro",
+     "ex": "Her stepfather drives her to school.",
+     "emoji": "👨",
+     "group": "Step & half families",
+     "form": "stepfather"
+    },
+    {
+     "id": "stepson",
+     "en": "stepson",
+     "es": "hijastro",
+     "ex": "His stepson is ten years old.",
+     "emoji": "👦",
+     "group": "Step & half families",
+     "form": "stepson"
+    },
+    {
+     "id": "stepdaughter",
+     "en": "stepdaughter",
+     "es": "hijastra",
+     "ex": "Her stepdaughter loves painting.",
+     "emoji": "👧",
+     "group": "Step & half families",
+     "form": "stepdaughter"
+    },
+    {
+     "id": "stepbrother",
+     "en": "stepbrother",
+     "es": "hermanastro",
+     "ex": "My stepbrother and I share a room.",
+     "emoji": "🧑",
+     "group": "Step & half families",
+     "form": "stepbrother",
+     "note": "Stepbrother: no tienen ni papá ni mamá en común. Half-brother: tienen uno en común."
+    },
+    {
+     "id": "stepsister",
+     "en": "stepsister",
+     "es": "hermanastra",
+     "ex": "My stepsister studies in Bogotá.",
+     "emoji": "👩‍🦱",
+     "group": "Step & half families",
+     "form": "stepsister"
+    },
+    {
+     "id": "half-brother",
+     "en": "half-brother",
+     "es": "medio hermano",
+     "ex": "My half-brother has the same father as me.",
+     "emoji": "🧑",
+     "group": "Step & half families",
+     "form": "half-brother"
+    },
+    {
+     "id": "half-sister",
+     "en": "half-sister",
+     "es": "media hermana",
+     "ex": "My half-sister has the same mother as me.",
+     "emoji": "👧",
+     "group": "Step & half families",
+     "form": "half-sister"
+    },
+    {
+     "id": "partner",
+     "en": "partner",
+     "es": "pareja",
+     "ex": "Her partner works in a hospital.",
+     "emoji": "💑",
+     "group": "Partners & exes",
+     "form": "partner",
+     "note": "Partner sirve para la pareja, casados o no."
+    },
+    {
+     "id": "fiance",
+     "en": "fiancé",
+     "es": "prometido",
+     "ex": "My fiancé and I are getting married in June.",
+     "emoji": "💍",
+     "group": "Partners & exes",
+     "form": "fiancé"
+    },
+    {
+     "id": "fiancee",
+     "en": "fiancée",
+     "es": "prometida",
+     "ex": "His fiancée is from Spain.",
+     "emoji": "💍",
+     "group": "Partners & exes",
+     "form": "fiancée"
+    },
+    {
+     "id": "ex-husband",
+     "en": "ex-husband",
+     "es": "exesposo",
+     "ex": "Her ex-husband lives in Miami.",
+     "emoji": "🙍‍♂️",
+     "group": "Partners & exes",
+     "form": "ex-husband"
+    },
+    {
+     "id": "ex-wife",
+     "en": "ex-wife",
+     "es": "exesposa",
+     "ex": "His ex-wife is a pilot.",
+     "emoji": "🙍‍♀️",
+     "group": "Partners & exes",
+     "form": "ex-wife"
+    },
+    {
+     "id": "divorced",
+     "en": "divorced",
+     "es": "divorciado, divorciada",
+     "ex": "My parents are divorced.",
+     "emoji": "💔",
+     "group": "Partners & exes",
+     "form": "divorced"
+    },
+    {
+     "id": "widow",
+     "en": "widow",
+     "es": "viuda",
+     "ex": "Queen Elizabeth II was a widow after 2021.",
+     "emoji": "🖤",
+     "group": "Partners & exes",
+     "form": "widow"
+    },
+    {
+     "id": "widower",
+     "en": "widower",
+     "es": "viudo",
+     "ex": "My grandfather is a widower.",
+     "emoji": "🖤",
+     "group": "Partners & exes",
+     "form": "widower"
+    },
+    {
+     "id": "affair",
+     "en": "affair",
+     "es": "aventura, relación a escondidas",
+     "ex": "Their affair was a secret for many years.",
+     "emoji": "🤫",
+     "group": "Partners & exes",
+     "form": "affair",
+     "note": "Affair = relación amorosa secreta, por lo general fuera del matrimonio."
+    },
+    {
+     "id": "lover",
+     "en": "lover",
+     "es": "amante",
+     "ex": "In the story, the king had a secret lover.",
+     "emoji": "💘",
+     "group": "Partners & exes",
+     "form": "lover"
+    },
+    {
+     "id": "mistress",
+     "en": "mistress",
+     "es": "amante (mujer), la “moza”",
+     "ex": "The newspapers wrote about the prince’s mistress.",
+     "emoji": "💋",
+     "group": "Partners & exes",
+     "form": "mistress",
+     "note": "Mistress = la amante de un hombre casado. Es una palabra seria, de noticias e historia."
     }
    ]
   },

@@ -1,34 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronLeft,
-  Copy,
-  Database,
-  Download,
-  Ellipsis,
-  Eye,
-  EyeOff,
-  Focus,
-  Lock,
-  LockOpen,
-  LogIn,
-  MonitorPlay,
-  MoveDiagonal2,
-  UserRound,
-  Pencil,
-  Plus,
-  Printer,
-  QrCode,
-  RotateCcw,
-  Archive,
-  Trash2,
-  UserPlus,
-  WifiOff,
-  X,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, Copy, Database, Download, Ellipsis, Eye, EyeOff, Focus, Lock, LockOpen, LogIn, MonitorPlay, MoveDiagonal2, UserRound, Pencil, Plus, Printer, QrCode, RotateCcw, Archive, Trash2, UserPlus, WifiOff, X, SpellCheck } from 'lucide-react';
 import { AppIcon, UiIcon } from '@/components/icons';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Misc';
@@ -49,6 +22,7 @@ import {
   ordered,
   between,
   guestText,
+  GUEST_MARK_MAX,
   maxGuestTextFor,
   maxTextFor,
   type BoardBundle,
@@ -59,7 +33,12 @@ import {
 } from '@/lib/boards';
 import { useLiveBoard } from './useLiveBoard';
 import { Composer } from './Composer';
+import { BoardTools } from './BoardTools';
+import { ClassroomDock, ClassroomPanels, StudentRoom, boardNames, NO_TOOLS, type OpenTools } from './Classroom';
+import { useGuestRoom, useRoomClient, useRoomHost } from './useClassroom';
+import type { RoomState } from './classroom';
 import { StickyCard, LikeButton, authorLabel } from './StickyCard';
+import { CorrectPanel, ListenButton } from './CardCorrect';
 import { cardHtml } from './RichText';
 import { ColumnsView, JamCanvas, StoryView } from './layouts';
 import { AccessSheet, PrivateBadge } from './AccessPicker';
@@ -113,10 +92,29 @@ export interface GuestView {
   classCode: string | null;
 }
 
-export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBoard>; bundle: BoardBundle; guest?: GuestView }) {
+export function Board({
+  api,
+  bundle,
+  guest,
+  room,
+}: {
+  api: ReturnType<typeof useLiveBoard>;
+  bundle: BoardBundle;
+  guest?: GuestView;
+  /** Guests: the teacher's poll, timer and wheel pick, through the guest room. */
+  room?: { state: RoomState | null; vote: (pollId: string, choice: number) => void };
+}) {
   const { board } = bundle;
   const isTeacher = !guest && bundle.role === 'teacher';
   const closed = !!board.closed_at;
+  // Classroom tools: the teacher runs them, students and guests see the timer, the poll and the wheel's pick.
+  const uid = useAuth((s) => s.session?.user.id ?? null);
+  const myName = useAuth((s) => s.profile?.full_name ?? null);
+  const roomHost = useRoomHost(board.id, isTeacher);
+  const studentRoom = useRoomClient(board.id, !isTeacher && !guest, uid);
+  const guestRoom = useGuestRoom(board.id, room);
+  const roomLink = guest ? guestRoom : studentRoom;
+  const [tools, setTools] = useState<OpenTools>(NO_TOOLS);
   const [presenting, setPresenting] = useState(false);
   const [composer, setComposer] = useState<ComposerState>(null);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -133,6 +131,7 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
     bundle,
     images: api.images,
     classCode: myClass,
+    room: isTeacher ? roomHost.room : undefined,
     write: {
       add: (g, d) => {
         const size = { shape: bundle.v2 ? d.shape : undefined, w: bundle.v2 ? (d.w ?? null) : null, h: bundle.v2 ? (d.h ?? null) : null };
@@ -152,6 +151,7 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
       patchLink: (linkId, p) => api.patchLink(linkId, p),
       unlink: (linkId) => api.unlink(linkId),
       like: (cardId, g) => api.likeAsGuest(cardId, g.tag),
+      vote: (g, pollId, choice) => roomHost.vote(`g:${g.tag}`, pollId, choice),
     },
   });
   const [qrMode, setQrMode] = useState<QrMode>(() => (guests.on ? 'guest' : 'class'));
@@ -290,7 +290,8 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
         </div>
       ) : null}
 
-      <main className="relative min-h-0 flex-1">
+      {/* Columns and story leave a gutter on the right for the board tools (the jam canvas pans under them). */}
+      <main className={cn('relative min-h-0 flex-1', board.layout !== 'jam' && 'pr-12 sm:pr-14')}>
         {board.layout === 'jam' && (
           <JamCanvas
             {...viewProps}
@@ -355,6 +356,22 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
         </motion.button>
       )}
 
+      <BoardTools
+        presenting={presenting}
+        extra={
+          isTeacher ? (
+            <ClassroomDock
+              open={tools}
+              toggle={(k) => setTools((t) => ({ ...t, [k]: !t[k] }))}
+              presenting={presenting}
+              live={{ poll: !!roomHost.poll?.open, timer: !!roomHost.room.timer?.running }}
+            />
+          ) : undefined
+        }
+      />
+      {isTeacher && <ClassroomPanels host={roomHost} open={tools} setOpen={(k, v) => setTools((t) => ({ ...t, [k]: v }))} names={boardNames(bundle)} />}
+      {!isTeacher && roomLink && <StudentRoom link={roomLink} me={guest?.name ?? myName} />}
+
       <Composer
         open={composer !== null}
         onClose={() => setComposer(null)}
@@ -396,6 +413,8 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
           setOpenId(null);
           void api.remove(c.id);
         }}
+        maxText={maxTextFor(bundle)}
+        onCorrect={(c, text) => void api.patch(c.id, { text: c.guest && c.guest_tag ? guestText(c.guest_tag, c.guest, text) : text })}
         onSpotlight={(c) => {
           setOpenId(null);
           setDismissedSpot(null);
@@ -797,6 +816,8 @@ function CardSheet({
   onSpotlight,
   onMoveCol,
   onReorder,
+  maxText,
+  onCorrect,
 }: {
   card: LiveCard | null;
   index: number;
@@ -815,12 +836,18 @@ function CardSheet({
   onSpotlight: (c: LiveCard) => void;
   onMoveCol: (c: LiveCard, col: number) => void;
   onReorder: (c: LiveCard, position: number) => void;
+  maxText: number;
+  onCorrect: (c: LiveCard, text: string) => void;
 }) {
   const [confirm, setConfirm] = useState(false);
+  const [correcting, setCorrecting] = useState(false);
   const last = useRef<LiveCard | null>(null);
   if (card) last.current = card;
   const c = card ?? last.current;
-  useEffect(() => setConfirm(false), [card?.id]);
+  useEffect(() => {
+    setConfirm(false);
+    setCorrecting(false);
+  }, [card?.id]);
   const { board } = bundle;
   const title = board.layout === 'story' ? `Parte ${index + 1}` : board.layout === 'columns' && c ? (board.columns[c.col] ?? 'Card') : 'Card';
   const who = c ? authorLabel(c, names) : null;
@@ -837,8 +864,25 @@ function CardSheet({
             {!who && !names && <span className="inline-flex items-center gap-1"><AppIcon name="mask" />Anonymous</span>}
             <span>{new Date(c.created_at).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}</span>
           </div>
+          {correcting && isTeacher ? (
+            <CorrectPanel
+              text={c.text}
+              max={maxText - (c.guest ? GUEST_MARK_MAX : 0)}
+              onCancel={() => setCorrecting(false)}
+              onSave={(t) => {
+                onCorrect(c, t);
+                setCorrecting(false);
+              }}
+            />
+          ) : (
           <div className="flex flex-wrap items-center justify-center gap-2">
             <LikeButton card={c} onLike={() => onLike(c)} big />
+            <ListenButton text={c.text} active={!!card} />
+            {isTeacher && (
+              <Button variant="gray" onClick={() => setCorrecting(true)}>
+                <SpellCheck size={18} /> Correct
+              </Button>
+            )}
             {canEdit && (
               <Button variant="gray" onClick={() => onEdit(c)}>
                 <Pencil size={18} /> Edit
@@ -865,6 +909,7 @@ function CardSheet({
                 </Button>
               ))}
           </div>
+          )}
           {canEdit && board.layout === 'columns' && board.columns.length > 1 && (
             <div className="flex flex-col items-center gap-2">
               <span className="text-label-2 text-[13px] font-semibold">Mover a</span>
@@ -966,6 +1011,7 @@ function Spotlight({
               <ArrowLeft size={22} />
             </button>
           )}
+          <ListenButton key={card.id} text={card.text} tone="spot" />
           <button type="button" onClick={onClose} className="flex h-12 items-center gap-2 rounded-full bg-white px-5 text-[16px] font-bold text-black">
             <X size={20} /> {isTeacher ? 'Remove focus' : 'Close'}
           </button>

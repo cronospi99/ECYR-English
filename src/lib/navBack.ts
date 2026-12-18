@@ -22,10 +22,11 @@ const LABELS: Record<string, string> = {
   '/practice': 'Practice',
   '/practice/workshops': 'Workshops',
   '/ielts': 'IELTS',
-  '/toefl': 'TOEFL',
-  '/itep': 'iTEP',
-  '/linguaskill': 'Linguaskill',
-  '/gep': 'GEP',
+  '/toefl': 'Simulador TOEFL',
+  '/itep': 'Simulador iTEP',
+  '/linguaskill': 'Simulador Linguaskill',
+  '/gep': 'Simulador GEP',
+  '/aptis': 'Simulador APTIS',
   '/international': 'International Exams',
   '/games': 'Games',
   '/profile': 'Profile',
@@ -41,6 +42,7 @@ const SPECIAL: Record<string, BackTarget> = {
   '/itep': { to: '/international', label: 'International Exams' },
   '/linguaskill': { to: '/international', label: 'International Exams' },
   '/gep': { to: '/international', label: 'International Exams' },
+  '/aptis': { to: '/international', label: 'International Exams' },
 };
 
 const LEVEL = /^\/learn\/(a1|a2|b1|b2|c1|c2)$/i;

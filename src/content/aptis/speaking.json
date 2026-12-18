@@ -1,0 +1,531 @@
+[
+  {
+    "id": "sp-001",
+    "theme": "Getting around the city",
+    "part1": {
+      "questions": [
+        "Please tell me how you usually get to work or school.",
+        "Please tell me about your morning routine.",
+        "What is your favourite way to travel?"
+      ],
+      "models": [
+        "I usually take the bus to work, and the journey takes about forty minutes. In the mornings it’s quite crowded, so I listen to podcasts to make the trip more pleasant. When the weather is good, I sometimes cycle instead.",
+        "I get up at about half past six and have a quick shower. Then I have breakfast with my family, usually coffee, eggs and bread. Before I leave the house, I check my messages and walk the dog round the block.",
+        "My favourite way to travel is by train, because I can relax, read and look out of the window. It’s also more comfortable than a long bus journey. Unfortunately, there aren’t many passenger trains in my country."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/city-art/bus-stop.webp",
+      "alt": "People waiting at a bus stop as a blue bus arrives",
+      "questions": [
+        "Describe this picture.",
+        "How do people in your town usually travel to work or school?",
+        "Do you think public transport in your city is good? Why or why not?"
+      ],
+      "model": "In this picture I can see a bus stop on a sunny day. On the left there is a glass shelter, and a young man is sitting on the bench, looking at his phone. He has a backpack, so he might be a student. Next to him, a woman with long hair is standing and holding a brown bag, and behind her a man in a cap is waiting too. On the right, a blue bus is arriving, so I think they are about to get on.\n\nIn my town, most people travel by bus or by motorbike, because cars are expensive and parking is difficult.\n\nIn my opinion, public transport in my city is cheap but not very reliable. Buses are often late and extremely crowded at rush hour, so I think the city should invest in more routes and clearer timetables."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/city-problems/traffic-jam.webp",
+          "alt": "A long traffic jam of cars and a bus on a city road"
+        },
+        {
+          "image": "/visuals/vocab/city-problems/bike-lane.webp",
+          "alt": "Two cyclists riding along a blue bike lane in a green street"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these ways of travelling would you prefer for your daily journey? Why?",
+        "What could cities do to reduce traffic?"
+      ],
+      "model": "The first picture shows a traffic jam in a big city. The road is packed with cars and a yellow bus, and nobody seems to be moving. In contrast, the second picture shows two people riding bicycles along a blue bike lane in a leafy street. They are wearing helmets, and they look relaxed and happy.\n\nPersonally, I would prefer to cycle, as long as the distance isn’t too long. It’s healthier and cheaper, and in heavy traffic it’s often faster than driving. The only disadvantage is that you might arrive sweaty, or get wet when it rains.\n\nTo reduce traffic, I think cities should build more safe bike lanes like the one in the second picture and improve public transport, so that people don’t feel they need a car. Some cities also charge drivers to enter the centre at busy times, and that seems to work quite well."
+    },
+    "part4": {
+      "image": "/visuals/vocab/city-problems/rush-hour.webp",
+      "alt": "A crowded underground platform at rush hour",
+      "questions": [
+        "Tell me about a time when you were late for something important.",
+        "How did you feel?",
+        "Why do you think so many cities have problems with traffic and crowded transport?"
+      ],
+      "model": "I remember once, about two years ago, I had a job interview at nine o’clock in the morning on the other side of the city. I left home an hour early, which I thought was more than enough. Unfortunately, there had been an accident on the main road, and my bus was stuck in traffic for almost forty minutes. To make matters worse, my phone battery was nearly dead, so I could only send a short message to the company to explain.\n\nI felt incredibly stressed and frustrated, because I had prepared for that interview for weeks. When I finally arrived, twenty minutes late, I was sweating and out of breath. Luckily, the manager was very understanding and still saw me, and in the end I got the job. Looking back, it taught me to always have a plan B and to carry a charger.\n\nAs for why so many cities have these problems, I think there are several reasons. Firstly, cities are growing very fast, because people move there to find work, but roads and transport systems don’t grow at the same speed. Secondly, in many places public transport is not good enough, so people prefer to use their own cars or motorbikes. Finally, most people start and finish work at the same time, which creates huge rush hours. More flexible working hours and working from home could definitely help."
+    },
+    "useful": [
+      "In this picture I can see…",
+      "On the left… / On the right…",
+      "He might be a student. / They seem to be…",
+      "The first picture shows… In contrast, the second…",
+      "Personally, I would prefer… as long as…",
+      "The only disadvantage is that…",
+      "I remember once,…",
+      "To make matters worse,…",
+      "Looking back,…",
+      "Firstly,… Secondly,… Finally,…"
+    ]
+  },
+  {
+    "id": "sp-002",
+    "theme": "Food and eating out",
+    "part1": {
+      "questions": [
+        "Please tell me about your favourite meal of the day.",
+        "What kind of food do you dislike?",
+        "Please tell me about a special celebration in your family."
+      ],
+      "models": [
+        "My favourite meal is breakfast, especially at the weekend. I usually have arepas with cheese, scrambled eggs and a big cup of hot chocolate. It’s the only time of the week when the whole family eats together without hurrying.",
+        "I don’t really like very spicy food, because it hurts my stomach. I also dislike liver, which my grandmother used to cook every Sunday. Apart from that, I’m happy to try almost anything.",
+        "Every December my family has a big party on Christmas Eve. My aunts cook traditional dishes, the children play outside, and we all stay awake until midnight to open presents. It’s noisy, but I love it."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/city-art/restaurant.webp",
+      "alt": "A waiter serving a couple at a restaurant table",
+      "questions": [
+        "Describe this picture.",
+        "How often do you eat out?",
+        "What kinds of restaurants are popular in your country?"
+      ],
+      "model": "This picture shows two people having a meal in a restaurant. A young man in a red T-shirt and a woman with sunglasses on her head are sitting at a small table with a red and white checked tablecloth. There are two glasses and a vase of yellow flowers on the table. A smiling waiter in a black waistcoat and bow tie is bringing them a dish under a silver cover. The place looks warm and cosy, with lamps and plants, so maybe they are on a date or celebrating something.\n\nI don’t eat out very often, maybe twice a month, usually for a birthday.\n\nIn my country, family restaurants that serve traditional food at lunchtime are very popular because they are cheap. Fast-food places and pizzerias are popular with young people too."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/city-art/supermarket.webp",
+          "alt": "An empty trolley in a supermarket aisle full of products"
+        },
+        {
+          "image": "/visuals/vocab/shops/greengrocer.webp",
+          "alt": "A smiling greengrocer at her stall of fresh fruit and vegetables"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these places would you prefer to buy food in? Why?",
+        "Why do you think small shops are disappearing in some cities?"
+      ],
+      "model": "Both pictures show places where people buy food. The first one is a large supermarket aisle with an empty trolley and long shelves full of packets, bottles and fruit. The second one is a small greengrocer’s, where a smiling woman in an apron is standing next to wooden boxes of tomatoes, oranges, carrots and bananas.\n\nI think I would prefer the greengrocer’s for fruit and vegetables, because the products look fresher and you can talk to the person who sells them. She can probably tell you what is in season. On the other hand, the supermarket is more convenient when you need lots of different things at once, and it often has longer opening hours.\n\nSmall shops are disappearing in some cities because big supermarkets can offer lower prices and special offers. Also, many people are busy and prefer to do all their shopping in one place, or even online."
+    },
+    "part4": {
+      "image": "/visuals/vocab/jobs/cook.webp",
+      "alt": "A cheerful chef tossing vegetables in a frying pan",
+      "questions": [
+        "Tell me about a time when you cooked a meal for other people.",
+        "How did you feel?",
+        "Why do you think cooking programmes are so popular on television and online?"
+      ],
+      "model": "The first time I cooked a proper meal for other people was for my parents’ wedding anniversary last year. I wanted to surprise them, so I decided to make a Colombian dish called sancocho, which is a thick soup with chicken, potatoes, plantain and corn. I watched several videos, wrote a shopping list and spent the whole afternoon in the kitchen while they were out.\n\nTo be honest, I was quite nervous, because I had never cooked for more than two people and I was afraid the soup would be too salty. At one point I nearly burnt the rice, which made me panic a little. However, when my parents came home and tasted it, they were really impressed, and my dad even asked for a second bowl. I felt incredibly proud, and since then I have cooked for the family quite often.\n\nI think cooking programmes are popular for several reasons. First of all, food is something that everyone can relate to, whatever their age or background. Watching someone cook is also relaxing, almost like therapy after a long day. In addition, many shows include competitions, which create drama and excitement. Finally, online videos are short and practical, so people can learn a new recipe in five minutes and try it the same evening. That is exactly how I learnt to make sancocho."
+    },
+    "useful": [
+      "This picture shows…",
+      "It looks warm and cosy, so maybe…",
+      "Both pictures show…",
+      "The first one is… The second one is…",
+      "I think I would prefer… because…",
+      "On the other hand,…",
+      "To be honest, I was quite nervous.",
+      "At one point,…",
+      "I felt incredibly proud.",
+      "First of all,… In addition,… Finally,…"
+    ]
+  },
+  {
+    "id": "sp-003",
+    "theme": "Reading and studying",
+    "part1": {
+      "questions": [
+        "Please tell me about what you are studying or learning at the moment.",
+        "Where do you like to study?",
+        "Please tell me about a book or a series you have enjoyed recently."
+      ],
+      "models": [
+        "At the moment I’m studying English because I want to apply for a master’s degree abroad. I have classes three evenings a week. I’m also learning to play the guitar with online videos.",
+        "I like studying at home in my bedroom, because it’s quiet and I have everything I need. I turn off my phone notifications so I can concentrate. Before exams, though, I sometimes go to the university library.",
+        "Recently I really enjoyed a crime series set in Scandinavia. The story was dark but very intelligent, and every episode ended with a surprise. I watched it with English subtitles, which was good practice too."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/city-art/bookstore.webp",
+      "alt": "A young man reading a book in a bookshop",
+      "questions": [
+        "Describe this picture.",
+        "Do you prefer reading on paper or on a screen? Why?",
+        "What kind of books did you read when you were a child?"
+      ],
+      "model": "In this picture there is a young man in a bookshop. He has curly hair and glasses, and he is wearing a blue hoodie and a backpack, so he is probably a student. He is holding a red book and reading it with a smile, so he seems to be enjoying it. Behind him there are tall shelves full of colourful books, and there are some piles of books on a table in the foreground. The lights are warm, and there are green leaves at the top, so the shop looks very welcoming.\n\nI prefer reading on paper, because my eyes get tired on a screen and I like turning the pages.\n\nWhen I was a child, I mostly read comics and adventure stories about pirates and explorers. My mother also read me fairy tales before bed."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/city-art/coffee-shop.webp",
+          "alt": "Two friends chatting over coffee at a café table"
+        },
+        {
+          "image": "/visuals/vocab/city-art/library.webp",
+          "alt": "People reading quietly in a library"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these places would be better for studying? Why?",
+        "Why do you think many people like to work or study in cafés nowadays?"
+      ],
+      "model": "In the first picture, two friends are sitting at a small round table in a coffee shop. They are drinking coffee and chatting, and they both look cheerful. The second picture shows a library with tall bookshelves. A young man is reading a red book at a desk, and in the background a woman is studying quietly at another table.\n\nFor serious studying, I would definitely choose the library. It’s silent, there are fewer distractions, and you can find the books you need. A coffee shop is great for meeting friends, but the music and conversations would make it hard for me to concentrate.\n\nHowever, I understand why many people like to work in cafés nowadays. Lots of people work from home, and after a few days they feel lonely, so a café gives them a change of scene. Some people also find that a little background noise actually helps them focus."
+    },
+    "part4": {
+      "image": "/visuals/vocab/city-art/school.webp",
+      "alt": "Students with backpacks walking into a school building",
+      "questions": [
+        "Tell me about a teacher who had a big influence on you.",
+        "How did that teacher make you feel?",
+        "Why do you think some teachers are remembered for a lifetime?"
+      ],
+      "model": "The teacher who influenced me most was my secondary school English teacher, Mrs Rojas. Before I was in her class, I thought English was boring and impossible, and I usually got bad marks. She completely changed that. Instead of making us copy grammar rules, she brought songs, short films and games to every lesson, and she organised a pen-pal project with a school in Canada. For the first time, I realised that English was a real language that I could use to communicate with real people.\n\nShe made me feel capable and confident. I was quite a shy student, but she always encouraged me to speak, even when I made mistakes, and she never laughed at anyone. Once she asked me to present a project in front of the whole school, and although I was terrified, I felt amazing afterwards.\n\nIn my opinion, some teachers are remembered for a lifetime because they see more in their students than the students see in themselves. Good teachers don’t just pass on information; they inspire curiosity and help young people discover what they are good at. Also, school years are a very important stage of life, so a person who believes in you at that age can change your whole future, including your choice of career. In fact, she is one of the reasons why I decided to study languages."
+    },
+    "useful": [
+      "In this picture there is…",
+      "He is probably a student. / He seems to be enjoying it.",
+      "In the foreground… / In the background…",
+      "For serious studying, I would definitely choose…",
+      "There are fewer distractions.",
+      "However, I understand why…",
+      "The teacher who influenced me most was…",
+      "For the first time, I realised that…",
+      "Although I was terrified,…",
+      "In my opinion,… because…"
+    ]
+  },
+  {
+    "id": "sp-004",
+    "theme": "Weather and climate",
+    "part1": {
+      "questions": [
+        "Please tell me about the weather where you live.",
+        "What do you like to do on a rainy day?",
+        "Please tell me about your favourite time of the year."
+      ],
+      "models": [
+        "Where I live, it’s warm most of the year, usually around twenty-eight degrees. We don’t have four seasons, just a rainy season and a dry season. In the rainy months, there are heavy storms almost every afternoon.",
+        "On a rainy day I like to stay at home with a hot drink and watch films. Sometimes I cook something special, like soup or pancakes. If I have work to do, rainy days are also good for concentrating.",
+        "My favourite time of the year is December, because the weather is usually dry and sunny. Everyone is on holiday, the streets are decorated with lights, and there are lots of family gatherings. We usually spend a few days at the coast as well."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/extreme-weather/flood.webp",
+      "alt": "A flooded street with cars half under water",
+      "questions": [
+        "Describe this picture.",
+        "Has your town ever had problems because of heavy rain?",
+        "How can extreme weather affect people’s daily lives?"
+      ],
+      "model": "This picture shows a street after a flood. The water is very high, and there is a red car in the middle that is almost completely under water. Further back, there is a blue car in the same situation. On the left there is a yellow house with the water up to its door, and in the background I can see some tall buildings. The sky is dark and cloudy, so it looks as if it has been raining heavily for hours. Luckily, I can’t see any people, so I hope everyone is safe.\n\nYes, a few years ago a river near my town flooded after a week of storms, and some families lost their furniture.\n\nExtreme weather can affect daily life in many ways. Roads close, people can’t get to work, schools shut, and sometimes there is no electricity or clean water."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/extreme-weather/heatwave.webp",
+          "alt": "Two people suffering in a heatwave in the city"
+        },
+        {
+          "image": "/visuals/vocab/extreme-weather/blizzard.webp",
+          "alt": "A snowy house and pine trees in a blizzard"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which kind of weather would you find more difficult to live with? Why?",
+        "How do you think climate change is affecting the weather around the world?"
+      ],
+      "model": "Both pictures show extreme weather, but they are completely opposite. In the first one, there is a heatwave in a city. A young woman is fanning herself and sweating, and a young man with a backpack is touching his head, so they both look exhausted. In the second one, there is a blizzard. A small house and some pine trees are covered in thick snow, and the wind is blowing snowflakes everywhere, although there is a warm light in the windows.\n\nFor me, the cold would be much more difficult to live with, because I grew up in a hot country and I’ve never experienced real winter. I think I would hate wearing heavy clothes all the time and having so few hours of daylight.\n\nAs for climate change, scientists say that it is making extreme weather more frequent and more intense. Heatwaves are becoming longer, storms are stronger, and some regions are suffering serious droughts."
+    },
+    "part4": {
+      "image": "/visuals/vocab/extreme-weather/thunderstorm.webp",
+      "alt": "Lightning and heavy rain over a city at night",
+      "questions": [
+        "Tell me about a time when the weather changed your plans.",
+        "How did you feel?",
+        "Why do you think people talk about the weather so much?"
+      ],
+      "model": "Last year my friends and I planned a camping trip to a national park for a long weekend. We had booked the campsite weeks in advance, bought new sleeping bags and prepared all the food. However, on the morning we were leaving, the weather forecast warned about a severe thunderstorm in the area, with a risk of landslides on the mountain roads. After a long discussion, we decided that it was too dangerous to go, so we cancelled the whole trip.\n\nAt first I felt really disappointed and a bit annoyed, because we had been looking forward to it for so long. But later that evening, when I saw the lightning and heard how heavy the rain was, I felt relieved that we had stayed at home. In the end, we had a camping night in my friend’s living room, with a tent made of blankets, which was actually great fun.\n\nI think people talk about the weather so much because it is a safe and neutral topic. It’s an easy way to start a conversation with a stranger, a neighbour or a colleague, without talking about anything too personal. Besides, the weather affects everyone directly: what we wear, how we travel and what we can do at the weekend. Nowadays, with climate change, it has also become a more serious topic of conversation."
+    },
+    "useful": [
+      "It looks as if it has been raining for hours.",
+      "Further back,…",
+      "Both pictures show…, but they are completely opposite.",
+      "They both look exhausted.",
+      "For me, … would be much more difficult to live with.",
+      "As for climate change,…",
+      "We had been looking forward to it for so long.",
+      "At first I felt…, but later…",
+      "In the end,…",
+      "Besides,…"
+    ]
+  },
+  {
+    "id": "sp-005",
+    "theme": "Health and well-being",
+    "part1": {
+      "questions": [
+        "Please tell me what you do to relax.",
+        "How many hours do you usually sleep?",
+        "Please tell me about a sport or physical activity you enjoy."
+      ],
+      "models": [
+        "To relax, I usually go for a walk with my dog in the park near my house. I also like listening to music with my headphones on. At weekends, I sometimes do a yoga class with my sister.",
+        "On weekdays I only sleep about six hours, because I start work early and go to bed late. At the weekend I try to catch up and sleep eight or nine. I know I should have a more regular routine.",
+        "I really enjoy swimming. I go to the local pool twice a week before work, and I usually swim for about forty minutes. It’s good for my back, and it clears my mind for the rest of the day."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/health-art/doctor.webp",
+      "alt": "A doctor listening to a young man’s chest with a stethoscope",
+      "questions": [
+        "Describe this picture.",
+        "How often do you go to the doctor?",
+        "What do people in your country do to stay healthy?"
+      ],
+      "model": "In this picture, a doctor is examining a patient. The doctor is a young woman with her hair in a ponytail, and she is wearing a white coat. She is listening to the patient’s chest with a stethoscope. The patient is a young man with curly hair, in a red T-shirt and jeans, and he is sitting on an examination bed. He looks calm and relaxed, so it is probably just a routine check-up rather than anything serious.\n\nPersonally, I only go to the doctor once or twice a year, usually when I have a bad cold or need a certificate for work.\n\nIn my country, more and more people go running or cycling, especially on Sundays, when some main roads close to cars. Many people are also trying to eat less fried food and more fruit."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/shops/gym.webp",
+          "alt": "A man lifting weights and a woman running on a treadmill in a gym"
+        },
+        {
+          "image": "/visuals/vocab/health-art/rest.webp",
+          "alt": "A young man resting in bed with a cup of tea"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which do you think is more important for good health, exercise or rest? Why?",
+        "Why do some people find it hard to make time for exercise?"
+      ],
+      "model": "The two pictures show very different ways of looking after your health. In the first one, two people are working out in a modern gym. A man with a beard is lifting a dumbbell, and behind him a woman is running on a treadmill. In the second picture, a young man is resting in bed with his eyes closed and a cup of tea in his hands. Perhaps he is ill, or just very tired.\n\nIn my view, both are equally important, but people often forget about rest. If you exercise a lot without sleeping well, your body can’t recover and you may get injured. On the other hand, too much rest makes you weak, so the key is balance.\n\nMany people find it hard to make time for exercise because they work long hours and spend a lot of time commuting. When they get home, they are exhausted, and gyms can also be expensive."
+    },
+    "part4": {
+      "image": "/visuals/vocab/health-art/stay-hydrated.webp",
+      "alt": "A young man drinking from a bottle of water",
+      "questions": [
+        "Tell me about a time when you decided to change a habit to be healthier.",
+        "How did you feel about it at first?",
+        "Why do you think it is so difficult for people to change their habits?"
+      ],
+      "model": "About a year ago I realised that I was drinking four or five fizzy drinks a day. I used to buy them at work because they gave me energy in the afternoon, but I was getting headaches and I had put on some weight. After a check-up, my doctor told me that my sugar levels were too high, and that was a real wake-up call. So I decided to replace fizzy drinks with water and to carry a bottle with me everywhere.\n\nAt first, it was much harder than I expected. For the first two weeks I felt tired and irritable, and every time I walked past the vending machine I was tempted. To help myself, I added slices of lemon or cucumber to my water and set reminders on my phone. Gradually, I stopped missing the sugar, and after about two months I had more energy, my headaches had disappeared and I had lost three kilos. Now I feel proud that I managed it.\n\nI think changing habits is difficult because habits are automatic; we do them without thinking, often in response to stress or boredom. Also, unhealthy options are usually cheaper, quicker and more available than healthy ones. Finally, people want to see results immediately, and when they don’t, they give up. Making small changes, one at a time, is probably the most realistic approach."
+    },
+    "useful": [
+      "In this picture, a doctor is examining a patient.",
+      "It is probably… rather than…",
+      "The two pictures show very different ways of…",
+      "Perhaps he is ill, or just very tired.",
+      "In my view, both are equally important, but…",
+      "The key is balance.",
+      "That was a real wake-up call.",
+      "It was much harder than I expected.",
+      "Gradually,…",
+      "I think… is difficult because…"
+    ]
+  },
+  {
+    "id": "sp-006",
+    "theme": "Work and jobs",
+    "part1": {
+      "questions": [
+        "Please tell me about your job or your studies.",
+        "What did you want to be when you were a child?",
+        "Please tell me about your perfect day off."
+      ],
+      "models": [
+        "I work as an administrative assistant in a small logistics company. I organise meetings, answer emails and prepare reports. It isn’t my dream job, but my colleagues are friendly and I’m learning a lot.",
+        "When I was a child, I wanted to be a vet because I loved animals. I used to take care of all the stray cats in my street. Later I realised I was afraid of blood, so I changed my mind!",
+        "My perfect day off would start with a late breakfast in the garden. Then I’d go to the countryside with friends, have lunch by a river and come back home in the evening to watch a good film. I wouldn’t check my work emails at all!"
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/jobs/teacher.webp",
+      "alt": "A teacher holding a book next to a blackboard",
+      "questions": [
+        "Describe this picture.",
+        "Would you like to be a teacher? Why or why not?",
+        "What makes a good teacher?"
+      ],
+      "model": "This picture shows a teacher in front of a blackboard. He is a man with dark curly hair, a beard and glasses, and he is wearing a dark jumper, a white shirt and light trousers. He is holding an open red book in one hand and pointing to the board with the other. On the board there are simple chalk drawings of a sun, a cloud and some mountains, so maybe he is teaching young children about the weather or geography. He looks friendly and enthusiastic.\n\nI think I would like to be a teacher, because I enjoy explaining things and I like working with people. However, it can be stressful and badly paid.\n\nIn my opinion, a good teacher is patient, well organised and passionate about the subject, and makes every student feel included."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/jobs/programmer.webp",
+          "alt": "A programmer with headphones working on a laptop"
+        },
+        {
+          "image": "/visuals/vocab/jobs/farmer.webp",
+          "alt": "A smiling farmer holding a fork and a basket of vegetables"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these jobs would you rather do? Why?",
+        "Which of these jobs do you think will change more in the future, and how?"
+      ],
+      "model": "The two pictures show people doing very different jobs. In the first one, a programmer is sitting at a desk, working on a laptop. He is wearing headphones and glasses, and there is a cup of coffee and a small plant next to him. In the second picture, there is a farmer outdoors. He is wearing a straw hat and dungarees, and he is holding a garden fork and a basket full of fresh vegetables.\n\nI would rather be a programmer, mainly because the salary is usually better and you can often work from home. Having said that, I think the farmer probably has a healthier life, because he works in the fresh air and does physical work instead of sitting all day.\n\nI think farming will change more in the future. Farmers are already using drones, sensors and apps to control water and fertiliser, and robots may do a lot of the heavy work."
+    },
+    "part4": {
+      "image": "/visuals/vocab/jobs/waiter.webp",
+      "alt": "A waiter carrying a tray with a glass of juice and a coffee",
+      "questions": [
+        "Tell me about your first job or the first time you earned your own money.",
+        "How did you feel about it?",
+        "Why do you think many young people work while they are studying?"
+      ],
+      "model": "My first job was in a small café near my university, when I was nineteen. I worked there as a waiter on Saturdays and Sundays for about a year. My main tasks were taking orders, serving coffee and snacks, and cleaning the tables at the end of the day. On busy mornings it was quite chaotic, because the café was full of students and tourists, and sometimes I mixed up the orders.\n\nAt the beginning I felt very nervous, especially when I had to carry a tray full of drinks. I was sure I was going to drop everything! But after a few weeks I became more confident and started to enjoy chatting with the regular customers. I remember feeling incredibly proud when I received my first payment, because it was the first money I had earned myself. I used it to buy my parents a nice dinner.\n\nNowadays, many young people work while they are studying, mostly for financial reasons. University fees, rent and transport are expensive, and not all families can pay for everything. However, I think there are other benefits too. A part-time job teaches you responsibility, time management and how to deal with different kinds of people. It also looks good on your CV, because employers value practical experience. The only risk is that working too many hours can affect your studies."
+    },
+    "useful": [
+      "This picture shows…",
+      "He is holding… in one hand and… with the other.",
+      "The two pictures show people doing very different jobs.",
+      "I would rather…, mainly because…",
+      "Having said that,…",
+      "My first job was…",
+      "At the beginning I felt very nervous.",
+      "After a few weeks I became more confident.",
+      "mostly for financial reasons",
+      "However, I think there are other benefits too.",
+      "The only risk is that…"
+    ]
+  },
+  {
+    "id": "sp-007",
+    "theme": "Travel and holidays",
+    "part1": {
+      "questions": [
+        "Please tell me about a place you would really like to visit.",
+        "What do you usually do on holiday?",
+        "Please tell me about your favourite season of the year."
+      ],
+      "models": [
+        "I’d really love to visit Japan, especially Kyoto. I’m fascinated by its temples, gardens and food. I’ve heard that the trains are amazing too, so I’d like to travel around the whole country by train.",
+        "On holiday I usually visit my grandparents in a small town near the coast. I spend most of my time at the beach, reading and swimming. In the evenings, we eat fresh fish and chat for hours.",
+        "My favourite season is spring, because the days get longer and everything turns green. It’s not too hot or too cold, so it’s perfect for being outdoors. I also love seeing the flowers in the parks."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/city-art/train-station.webp",
+      "alt": "Travellers with backpacks on a station platform next to a train",
+      "questions": [
+        "Describe this picture.",
+        "When was the last time you travelled by train or long-distance bus?",
+        "What do you like to do on long journeys?"
+      ],
+      "model": "This picture shows a busy train station. On the left there is a modern white and red train waiting at the platform. In the foreground, a young man with a black backpack is standing with his back to us, looking at the train. A little further ahead, a woman with a purple backpack is walking along the platform, and there are a few other passengers in the distance. The station has a high metal roof with glass panels and hanging lamps, so it looks quite modern. Maybe they are students going home for the weekend.\n\nThe last time I travelled by long-distance bus was in July, when I went to visit my cousins. The journey took about eight hours.\n\nOn long journeys, I usually listen to music, download a series or simply sleep."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/travel/beach.webp",
+          "alt": "A sunny beach with a parasol, a deckchair and a palm tree"
+        },
+        {
+          "image": "/visuals/vocab/travel/mountain.webp",
+          "alt": "Snowy mountains with pine trees and green fields"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these places would you choose for a holiday? Why?",
+        "Why do you think beach holidays are so popular?"
+      ],
+      "model": "Both pictures show popular holiday destinations, but they are very different. The first one is a tropical beach on a sunny day, with a red and white parasol, a striped deckchair and a palm tree next to the sea. The second one shows high mountains with snow on the top, surrounded by pine trees and green fields under a bright blue sky.\n\nIf I had to choose, I would go to the mountains. I love hiking and fresh air, and I find it more interesting to explore than to lie on the sand all day. Beaches can also get very crowded in the holiday season. That said, a few days at the beach would be perfect for relaxing after a stressful year.\n\nI think beach holidays are popular because they are easy and relaxing. You don’t need special equipment or a lot of planning, and there are activities for all ages, from swimming to sunbathing."
+    },
+    "part4": {
+      "image": "/visuals/vocab/city-art/airport.webp",
+      "alt": "A plane taking off over a modern airport terminal",
+      "questions": [
+        "Tell me about the most memorable trip you have ever taken.",
+        "How did you feel during the trip?",
+        "Why do you think travelling is so important for some people?"
+      ],
+      "model": "The most memorable trip I have ever taken was to Peru with two friends, right after we finished university. It was my first time travelling abroad and my first time on a plane, so everything felt like an adventure. We spent three weeks there, visiting Lima, Cusco and, of course, Machu Picchu. We stayed in cheap hostels, tried amazing food like ceviche, and met travellers from all over the world.\n\nI felt a mix of emotions during the trip. At the beginning I was a bit anxious, because I was worried about getting lost or losing my passport. In Cusco I also suffered from altitude sickness for a couple of days, which was quite unpleasant. But when we finally reached Machu Picchu early in the morning and saw the ruins appear through the clouds, I felt completely amazed. It’s a moment I will never forget.\n\nI think travelling is important for some people because it opens their minds. When you visit another country, you discover different ways of living and thinking, and you realise that your own habits are not the only normal ones. Travelling also makes you more independent, because you have to solve problems on your own. Finally, for many people it’s a way of escaping routine and creating memories, which they value more than buying things. Personally, I would rather spend my money on a trip than on new clothes."
+    },
+    "useful": [
+      "In the foreground… / In the distance…",
+      "with his back to us",
+      "Both pictures show…, but they are very different.",
+      "If I had to choose, I would…",
+      "That said,…",
+      "The most memorable trip I have ever taken was…",
+      "I felt a mix of emotions.",
+      "It’s a moment I will never forget.",
+      "It opens their minds.",
+      "Travelling also makes you more independent."
+    ]
+  },
+  {
+    "id": "sp-008",
+    "theme": "City life and the environment",
+    "part1": {
+      "questions": [
+        "Please tell me about your neighbourhood.",
+        "What do you like doing outdoors?",
+        "Please tell me about the best place to spend a Sunday in your town."
+      ],
+      "models": [
+        "I live in a residential neighbourhood on the north side of the city. It’s quite safe and friendly, and there are lots of small shops and bakeries. The only problem is the noise from a busy road nearby.",
+        "I love walking and cycling, especially early in the morning when it’s still cool. I also enjoy having picnics with my friends in the park. In the holidays, I like going hiking in the countryside.",
+        "The best place to spend a Sunday is the big park in the centre. Families have picnics there, there are street musicians, and you can hire bikes. In the afternoon there’s usually a small food market too."
+      ]
+    },
+    "part2": {
+      "image": "/visuals/vocab/city-problems/pedestrian-zone.webp",
+      "alt": "People walking and chatting in a tree-lined pedestrian street",
+      "questions": [
+        "Describe this picture.",
+        "Are there any pedestrian streets in your town?",
+        "Do you prefer shopping in the city centre or in a shopping centre? Why?"
+      ],
+      "model": "This picture shows a pedestrian street in a city on a sunny day. In the foreground, a girl in a yellow hoodie and a boy in a red jacket are walking together and chatting happily. Behind them there are lots of other people walking in both directions, and there are no cars at all. The street is lined with trees and plants, and on both sides there are shops and cafés with colourful awnings. It looks lively but relaxed.\n\nYes, in my town the main street in the historic centre became pedestrian a few years ago, and now it’s full of street sellers and musicians.\n\nI prefer shopping in the city centre, because it feels more alive and you support small local businesses. Shopping centres are comfortable, but they all look the same."
+    },
+    "part3": {
+      "pictures": [
+        {
+          "image": "/visuals/vocab/city-problems/green-spaces.webp",
+          "alt": "People relaxing, having a picnic and jogging in a city park"
+        },
+        {
+          "image": "/visuals/vocab/city-problems/air-pollution.webp",
+          "alt": "Factory chimneys sending smoke over a grey city"
+        }
+      ],
+      "questions": [
+        "Tell me what you see in the two pictures.",
+        "Which of these places would you prefer to live near? Why?",
+        "What can ordinary people do to make their cities greener and cleaner?"
+      ],
+      "model": "The two pictures show two very different sides of city life. In the first one, people are enjoying a green park. A young man is relaxing on a bench with his hands behind his head, two people are having a picnic on the grass, and someone is jogging by a lake. In contrast, the second picture shows a grey, polluted city. Several factory chimneys are sending thick smoke into the sky, and the buildings are almost hidden by smog.\n\nObviously, I would prefer to live near the park. Clean air and green spaces are good for both physical and mental health, and you can exercise or relax there for free. Living near factories might be convenient for work, but the pollution could cause breathing problems.\n\nOrdinary people can help in several ways. They can use public transport or bicycles, recycle properly, plant trees, and support local campaigns for more parks."
+    },
+    "part4": {
+      "image": "/visuals/vocab/city-problems/recycling.webp",
+      "alt": "Green, yellow and blue recycling bins on a city pavement",
+      "questions": [
+        "Tell me about something you do to help the environment.",
+        "How do you feel when you see people who don’t care about the environment?",
+        "Why do you think some people still don’t recycle?"
+      ],
+      "model": "One thing I do to help the environment is separate my rubbish at home. A couple of years ago, I put three different bins in my kitchen: one for plastic and metal, one for paper and cardboard, and one for food waste. I also wash the containers before I throw them away, so they can actually be recycled. Apart from that, I always carry a reusable bag and a water bottle, and I try to buy fruit and vegetables without plastic packaging.\n\nTo be honest, when I see people throwing rubbish in the street or leaving the lights on all day, I feel frustrated and sometimes a little angry. It seems so easy to make small changes. However, I try not to judge them too quickly, because I know that some people simply haven’t had much information about the problem. When it’s a friend or a family member, I prefer to explain things in a friendly way rather than criticise them.\n\nThere are several reasons why some people still don’t recycle. Firstly, in many neighbourhoods there are no recycling bins nearby, so it isn’t convenient. Secondly, some people believe that everything ends up in the same place anyway, so they think recycling is pointless. Finally, there is often a lack of education, especially among older generations. I think governments should make recycling easier and explain clearly what happens to our waste."
+    },
+    "useful": [
+      "In the foreground,… Behind them…",
+      "It looks lively but relaxed.",
+      "The two pictures show two very different sides of…",
+      "In contrast, the second picture shows…",
+      "Obviously, I would prefer…",
+      "…might be convenient, but…",
+      "One thing I do to help the environment is…",
+      "Apart from that,…",
+      "To be honest, I feel frustrated when…",
+      "There are several reasons why…"
+    ]
+  }
+]

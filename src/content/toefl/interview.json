@@ -158,5 +158,37 @@
       "Para predecir qué trabajos seguirán existiendo usa “Jobs that require… are less likely to be automated because…”.",
       "Evita “I want to work in a company of technology”; suena más natural “I want to work for a tech company” o “at a technology company”."
     ]
+  },
+  {
+    "id": "iv-11",
+    "title": "Cooking and Eating Habits",
+    "intro": "Thanks for agreeing to talk with me. We're doing a study about how young people cook and eat, so I'll ask you a few questions about your own habits.",
+    "questions": [
+      "How often do you cook your own meals, and what is a dish you know how to make well?",
+      "Tell me about a meal that is special in your family or your region. When do people usually eat it?",
+      "Some people say that food delivery apps have made people cook less at home. Do you think that is a good or a bad change?",
+      "Should schools and universities teach students basic cooking skills? Explain why or why not."
+    ],
+    "ideas_es": [
+      "Para describir un plato usa verbos de secuencia: \"First, I fry the onions, then I add...\". Así suenas organizado y natural.",
+      "Si hablas de un plato típico de tu región (por ejemplo, el tamal tolimense), explica cuándo se come y por qué es importante: eso le da contenido a tus 45 segundos.",
+      "Evita \"I cook very often the dinner\"; el adverbio de frecuencia va antes del verbo y sin artículo: \"I often cook dinner\"."
+    ]
+  },
+  {
+    "id": "iv-12",
+    "title": "Travel and New Places",
+    "intro": "Hello, and thank you for joining our study about travel and tourism. I'd like to start with some questions about your own experiences.",
+    "questions": [
+      "What is a place you have visited that you would recommend to a friend, and what makes it worth visiting?",
+      "When you travel, do you prefer to plan everything in advance or decide things as you go? Why?",
+      "Some popular destinations now limit the number of visitors each day. What do you think about this idea?",
+      "Many people say that traveling teaches you things you cannot learn in a classroom. Do you agree? Give an example."
+    ],
+    "ideas_es": [
+      "En la primera pregunta da detalles sensoriales y concretos (qué se ve, qué se come, qué se puede hacer): convencen más que adjetivos generales como \"beautiful\".",
+      "Para opinar sobre límites de visitantes, presenta un beneficio y un problema con \"While it helps..., it may also...\", y termina con tu postura.",
+      "No digas \"I knew Cartagena last year\" para hablar de un lugar visitado; en inglés es \"I visited Cartagena\" o \"I went to Cartagena\"."
+    ]
   }
 ]

@@ -1,0 +1,1975 @@
+{
+  "level": "C1",
+  "title": "GEP C1 · Practice test 2",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "You will hear ten short recordings. For each one, choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-c1-t2-l1-01",
+          "context": "You will hear two editors talking about a magazine cover.",
+          "lines": [
+            {
+              "speaker": "Rebeca",
+              "voice": "female",
+              "text": "I'm having second thoughts about the cover photo. It's striking, no question, but I wonder whether it says anything about the actual story."
+            },
+            {
+              "speaker": "Gabriel",
+              "voice": "male",
+              "text": "Isn't that the point, though? It makes people pick the magazine up."
+            },
+            {
+              "speaker": "Rebeca",
+              "voice": "female",
+              "text": "For a week, maybe. But if readers feel they've been sold something the article doesn't deliver, we lose them for good."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-01-1",
+              "q": "What is Rebeca concerned about?",
+              "options": [
+                "The image may mislead readers about the content.",
+                "Readers dislike photos on covers.",
+                "The magazine will not be ready in time.",
+                "The photo is not eye-catching enough."
+              ],
+              "answer": 0,
+              "explain_es": "Rebeca duda de que la foto \"says anything about the actual story\" y teme que los lectores se sientan engañados por algo que el artículo no ofrece.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-02",
+          "context": "You will hear an announcement in a theatre.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "Ladies and gentlemen, we regret to announce that, owing to illness, the role of the Duchess will be played this evening by Mariana Duarte, who normally appears in the chorus. Ms Duarte has understudied the part throughout the run. Those who would prefer to attend another performance may exchange their tickets at the box office before curtain up, though we're confident you'll be in for a treat."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-02-1",
+              "q": "What does the announcer imply about Mariana Duarte?",
+              "options": [
+                "She has never performed on stage before.",
+                "She will only appear in the first half.",
+                "She is replacing a member of the chorus.",
+                "She is well prepared for the role."
+              ],
+              "answer": 3,
+              "explain_es": "Dice que \"has understudied the part throughout the run\" y que el público \"will be in for a treat\": está bien preparada.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-03",
+          "context": "You will hear two friends talking about an exhibition.",
+          "lines": [
+            {
+              "speaker": "Lina",
+              "voice": "female",
+              "text": "So, what did you make of the retrospective? You've been very quiet about it."
+            },
+            {
+              "speaker": "Óscar",
+              "voice": "male",
+              "text": "I suppose I expected to be bowled over, given all the reviews. The early work is genuinely astonishing. But the later rooms felt like someone repeating a formula they knew would sell."
+            },
+            {
+              "speaker": "Lina",
+              "voice": "female",
+              "text": "That's harsh."
+            },
+            {
+              "speaker": "Óscar",
+              "voice": "male",
+              "text": "Maybe. I'd still recommend it, just not the last half."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-03-1",
+              "q": "What is Óscar's opinion of the exhibition?",
+              "options": [
+                "He would not recommend it to anyone.",
+                "The artist's later work is disappointing.",
+                "The early work is the weakest part.",
+                "It fully deserves its excellent reviews."
+              ],
+              "answer": 1,
+              "explain_es": "Óscar dice que la obra temprana es \"astonishing\", pero las últimas salas parecían alguien \"repeating a formula\". Aun así la recomienda.",
+              "focus": "opinion"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-04",
+          "context": "You will hear a research student talking to her supervisor.",
+          "lines": [
+            {
+              "speaker": "Ana",
+              "voice": "female",
+              "text": "I've run the analysis three times, and the results still don't support my hypothesis. I'm starting to think the whole project's a write-off."
+            },
+            {
+              "speaker": "Prof. Lowe",
+              "voice": "male",
+              "text": "I wouldn't go that far. A clear negative result is still a result, and it's publishable if your method is sound. What you need to do now is rethink how you frame the introduction, rather than the data."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-04-1",
+              "q": "What does the supervisor advise Ana to do?",
+              "options": [
+                "Abandon the project",
+                "Change her research method",
+                "Present her findings in a different way",
+                "Collect new data"
+              ],
+              "answer": 2,
+              "explain_es": "El profesor dice que el resultado negativo es publicable y que debe \"rethink how you frame the introduction, rather than the data\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-05",
+          "context": "You will hear two colleagues talking about changes at work.",
+          "lines": [
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "Have you heard the rumours about the restructuring? Apparently our department's going to be merged with marketing."
+            },
+            {
+              "speaker": "Natalia",
+              "voice": "female",
+              "text": "I've heard about five different versions this week. Until management actually says something, I'm not going to lose sleep over it."
+            },
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "You're very calm about it."
+            },
+            {
+              "speaker": "Natalia",
+              "voice": "female",
+              "text": "Well, worrying won't change what they decide, will it?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-05-1",
+              "q": "What is Natalia's attitude towards the rumours?",
+              "options": [
+                "She is anxious about losing her job.",
+                "She is convinced they are true.",
+                "She refuses to worry until there is official news.",
+                "She plans to ask management directly."
+              ],
+              "answer": 2,
+              "explain_es": "Natalia dice que hasta que la dirección diga algo \"I'm not going to lose sleep over it\".",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-06",
+          "context": "You will hear a customer talking to a shop assistant.",
+          "lines": [
+            {
+              "speaker": "Customer",
+              "voice": "male",
+              "text": "This blender stopped working after two weeks. I'd like a refund, please."
+            },
+            {
+              "speaker": "Assistant",
+              "voice": "female",
+              "text": "I'm sorry about that. Since it's within thirty days, I can offer you a replacement straight away, or a refund to your card, which takes three to five working days."
+            },
+            {
+              "speaker": "Customer",
+              "voice": "male",
+              "text": "To be honest, I've lost faith in the brand, so I'll take the money and look elsewhere."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-06-1",
+              "q": "Why does the customer choose a refund?",
+              "options": [
+                "A replacement is not available.",
+                "The blender is outside its guarantee.",
+                "The refund will be immediate.",
+                "He no longer trusts the product."
+              ],
+              "answer": 3,
+              "explain_es": "Dice \"I've lost faith in the brand\", así que prefiere el dinero. El reembolso tarda de tres a cinco días.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-07",
+          "context": "You will hear part of a radio interview with an architect.",
+          "lines": [
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "So you're against demolishing the old textile factory?"
+            },
+            {
+              "speaker": "Architect",
+              "voice": "male",
+              "text": "I'm against demolishing it thoughtlessly. People talk about heritage as if it were purely sentimental, but there's a hard-headed environmental argument too. Most of the carbon in a building is released when it's constructed. Knocking down a perfectly sound structure and starting again can wipe out decades of energy savings from a so-called green replacement."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-07-1",
+              "q": "What argument does the architect emphasise?",
+              "options": [
+                "Green buildings save less energy than claimed.",
+                "Reusing old buildings can be better for the environment.",
+                "Old buildings are more attractive than new ones.",
+                "People should value the past more."
+              ],
+              "answer": 1,
+              "explain_es": "Destaca un argumento ambiental: la mayor parte del carbono se libera al construir, así que demoler puede anular décadas de ahorro.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-08",
+          "context": "You will hear two friends talking about flats.",
+          "lines": [
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "I've narrowed it down to two. The one in Chapinero is gorgeous, but it's on a really noisy street. The other one's further out and a bit dull, but it's quiet and has a proper office."
+            },
+            {
+              "speaker": "Iván",
+              "voice": "male",
+              "text": "You work from home three days a week, don't you?"
+            },
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "Yes, and I'm terrible at concentrating when there's noise."
+            },
+            {
+              "speaker": "Iván",
+              "voice": "male",
+              "text": "Then I think you've already answered your own question."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-08-1",
+              "q": "What does Iván suggest?",
+              "options": [
+                "Paula should choose the quieter flat.",
+                "Paula should choose the flat in Chapinero.",
+                "Paula should stop working from home.",
+                "Paula should look at more flats."
+              ],
+              "answer": 0,
+              "explain_es": "Como Paula trabaja desde casa y no se concentra con ruido, Iván dice que ella misma ya respondió: el apartamento tranquilo.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-09",
+          "context": "You will hear an announcement at a ferry terminal.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Passengers travelling on the eleven o'clock ferry to Providencia are advised that, due to strong winds, the departure has been delayed until further notice. The decision will be reviewed at one p.m. In the meantime, passengers are asked to remain in the terminal building. Vouchers for refreshments can be collected from the information desk on presentation of a valid ticket."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-09-1",
+              "q": "What will happen at one o'clock?",
+              "options": [
+                "Passengers must collect their vouchers.",
+                "The ferry will definitely leave.",
+                "The terminal building will close.",
+                "A decision will be made about the ferry."
+              ],
+              "answer": 3,
+              "explain_es": "El anuncio dice que la salida está retrasada y \"The decision will be reviewed at one p.m.\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l1-10",
+          "context": "You will hear two members of a festival team talking about ticket sales.",
+          "lines": [
+            {
+              "speaker": "Carlos",
+              "voice": "male",
+              "text": "Sales for the opening night are well down on last year. Should we cut prices?"
+            },
+            {
+              "speaker": "Mónica",
+              "voice": "female",
+              "text": "I'm wary of that. People who've already paid full price will be furious, and it sends the message that the event isn't worth it. I'd rather add something to the ticket, like a free drink or an artist talk, so it feels like better value."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l1-10-1",
+              "q": "What does Mónica propose?",
+              "options": [
+                "Offering extra benefits instead of reducing prices",
+                "Cancelling the opening night",
+                "Cutting prices for the opening night",
+                "Refunding people who paid full price"
+              ],
+              "answer": 0,
+              "explain_es": "Mónica rechaza bajar precios y prefiere \"add something to the ticket, like a free drink or an artist talk\".",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "You will hear three longer recordings. For each question, choose the correct answer. The questions follow the order of the recording. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-c1-t2-l2-a",
+          "context": "You will hear part of a university lecture about endangered languages.",
+          "lines": [
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "Of the roughly seven thousand languages spoken in the world today, linguists estimate that around forty percent are endangered, and that one disappears, on average, every few months. When we hear figures like these, it's tempting to imagine languages dying out the way species do, through some natural process of competition. But that metaphor is misleading, and I want to explain why."
+            },
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "Languages don't simply fade away. Communities stop passing them on, usually because speaking them has come to be associated with poverty, backwardness or even danger. In many parts of the Americas, for instance, children were punished for speaking indigenous languages at school well into the twentieth century. Parents who had been through that understandably chose not to put their own children through the same experience. So the decisive moment in a language's decline isn't when the last speaker dies; it's decades earlier, when a generation decides not to teach it to their children."
+            },
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "Colombia offers a vivid illustration of both the problem and its scale. Besides Spanish, around sixty-five indigenous languages are spoken in the country, along with two creole languages, one on the islands of San Andrés and Providencia and one in San Basilio de Palenque. Some, like Wayuunaiki, have hundreds of thousands of speakers. Others are known fluently by only a few dozen elderly people, and their survival depends on whether younger relatives are willing, and able, to learn them in time."
+            },
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "Why should this matter to anyone who doesn't speak the language? The usual answer is that each language encodes a unique way of seeing the world, and there's some truth in that. Many indigenous languages contain extraordinarily detailed knowledge about local plants, animals and ecosystems, much of which has never been written down. But I'd argue the more compelling reason is a human one. For the communities concerned, losing a language often means losing a connection with elders, with oral history, with a sense of who they are."
+            },
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "The encouraging news is that decline isn't irreversible. The best-known example is Hebrew, which went from being used mainly in religious texts to becoming the everyday language of millions. More modest successes include Welsh and Māori, where so-called \"language nests\", pre-schools in which young children are surrounded by fluent elderly speakers, have produced a new generation of native speakers."
+            },
+            {
+              "speaker": "Lecturer",
+              "voice": "female",
+              "text": "What these cases have in common is that revitalisation was driven by the communities themselves, with outside institutions playing a supporting role. Projects imposed from above, however well intentioned, tend to produce dictionaries and recordings that end up in archives rather than in people's mouths. A language survives only if people actually want to speak it, and that, ultimately, is a question of pride rather than policy."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l2-a-1",
+              "q": "Why does the lecturer reject the comparison with species?",
+              "options": [
+                "Species can be saved but languages cannot.",
+                "It suggests that language loss happens naturally.",
+                "Languages disappear much faster than species.",
+                "Fewer languages than species are endangered."
+              ],
+              "answer": 1,
+              "explain_es": "Dice que la metáfora es engañosa porque sugiere \"some natural process of competition\", cuando en realidad las comunidades dejan de transmitir la lengua.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-t2-l2-a-2",
+              "q": "According to the lecturer, when does a language really start to die?",
+              "options": [
+                "When it is no longer taught at school",
+                "When it stops being written down",
+                "When parents stop teaching it to their children",
+                "When the last speaker dies"
+              ],
+              "answer": 2,
+              "explain_es": "Afirma que el momento decisivo es \"when a generation decides not to teach it to their children\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-a-3",
+              "q": "What does the lecturer consider the strongest reason for protecting languages?",
+              "options": [
+                "The scientific knowledge they contain",
+                "Their importance to the identity of the communities that speak them",
+                "Their value to linguists",
+                "The unique view of the world they express"
+              ],
+              "answer": 1,
+              "explain_es": "Reconoce el valor del conocimiento ecológico, pero dice que \"the more compelling reason is a human one\": la conexión con los mayores y la identidad.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-t2-l2-a-4",
+              "q": "What is a \"language nest\"?",
+              "options": [
+                "A pre-school where children learn from older fluent speakers",
+                "An archive of recordings",
+                "A dictionary project",
+                "A university course for adults"
+              ],
+              "answer": 0,
+              "explain_es": "Lo define como \"pre-schools in which young children are surrounded by fluent elderly speakers\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-a-5",
+              "q": "What is the lecturer's view of projects imposed from outside?",
+              "options": [
+                "They should be replaced by school programmes.",
+                "They are the most effective approach.",
+                "They rarely lead to people actually using the language.",
+                "They are too expensive to continue."
+              ],
+              "answer": 2,
+              "explain_es": "Dice que suelen producir diccionarios y grabaciones \"that end up in archives rather than in people's mouths\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l2-b",
+          "context": "You will hear a radio interview with Dr Felipe Arango, a glaciologist who studies Colombia's glaciers.",
+          "lines": [
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Dr Arango, many listeners will be surprised to learn that Colombia has glaciers at all."
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "Yes, people tend to associate glaciers with the poles or the Alps. But we have them on six mountains, all above roughly four thousand eight hundred metres. The sad truth is that we've lost more than ninety percent of their surface since the mid-nineteenth century, and several have disappeared completely within my own lifetime."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "What's driving that?"
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "Rising temperatures, overwhelmingly. Tropical glaciers are especially sensitive because there's no cold season in which they can recover. A glacier in the Alps loses ice in summer and partly rebuilds it in winter. Ours are effectively in summer all year round."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "What does your fieldwork actually involve?"
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "A lot of walking uphill with heavy equipment! We install stakes in the ice and measure how much of them is exposed each month, and we use drones and satellite images to map the edges of the glaciers. It's physically demanding, and at that altitude even simple tasks take twice as long. But there's no substitute for being there; the satellites tell you the area, but not the thickness."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Does it matter, beyond the loss of a beautiful landscape?"
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "It does, though perhaps not in the way people expect. Contrary to popular belief, glaciers contribute relatively little to the water supply of most Colombian cities. The real water towers are the páramos, the high wetlands below the glaciers, which act like giant sponges. But glaciers are an extremely visible indicator. When people see photographs of a mountain that was white thirty years ago and is now bare rock, the abstract idea of climate change suddenly becomes concrete."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Is there anything that can be done to save them?"
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "Honestly, for most of them, no. Even if global emissions fell dramatically tomorrow, the warming already built into the system means that the majority will be gone within a few decades. I know that sounds bleak, but I think it's important not to offer false hope."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "So what is the point of your research, if the outcome is already decided?"
+            },
+            {
+              "speaker": "Dr Arango",
+              "voice": "male",
+              "text": "Two things. First, by documenting exactly how fast they're shrinking, we improve the climate models that help us protect the páramos, which can still be saved. Second, there's an obligation to record what's happening for future generations. When my grandchildren ask what these mountains looked like, I want there to be a precise scientific record, not just a few holiday photos."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l2-b-1",
+              "q": "Why are tropical glaciers especially vulnerable?",
+              "options": [
+                "They receive less snow than polar glaciers.",
+                "They are located at lower altitudes.",
+                "They are much smaller than glaciers elsewhere.",
+                "They have no season in which to rebuild their ice."
+              ],
+              "answer": 3,
+              "explain_es": "Explica que \"there's no cold season in which they can recover\": están en verano todo el año.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-b-2",
+              "q": "What misconception does Dr Arango correct?",
+              "options": [
+                "That Colombia has no glaciers",
+                "That glaciers are only found at the poles",
+                "That páramos are disappearing faster than glaciers",
+                "That glaciers are the main source of water for cities"
+              ],
+              "answer": 3,
+              "explain_es": "Dice \"Contrary to popular belief, glaciers contribute relatively little to the water supply\"; las verdaderas fuentes son los páramos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-b-3",
+              "q": "Why does he describe glaciers as an \"indicator\"?",
+              "options": [
+                "They measure the amount of water in the páramos.",
+                "Their disappearance makes climate change easy for people to see.",
+                "They are used to predict the weather.",
+                "They show where the temperature is lowest."
+              ],
+              "answer": 1,
+              "explain_es": "Dice que ver una montaña antes blanca y ahora roca desnuda hace que el cambio climático \"suddenly becomes concrete\".",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-t2-l2-b-4",
+              "q": "What is his attitude towards the future of most glaciers?",
+              "options": [
+                "He is realistic that they cannot be saved.",
+                "He thinks cutting emissions will save them.",
+                "He believes the figures are exaggerated.",
+                "He is optimistic about new technology."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"for most of them, no\" y que es importante \"not to offer false hope\".",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-t2-l2-b-5",
+              "q": "Which is one purpose of his research?",
+              "options": [
+                "To find ways to rebuild the glaciers",
+                "To encourage tourism in the mountains",
+                "To help protect ecosystems that can still be saved",
+                "To prove that climate change is real"
+              ],
+              "answer": 2,
+              "explain_es": "Documentar su retroceso mejora los modelos climáticos \"that help us protect the páramos, which can still be saved\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-l2-c",
+          "context": "You will hear three colleagues at a small publishing company discussing whether to produce audiobooks.",
+          "lines": [
+            {
+              "speaker": "Daniela",
+              "voice": "female",
+              "text": "So, the board wants a recommendation by the end of the month on whether we launch an audiobook list. I've looked at the figures, and audio is the only part of the market that's growing every year."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Growing, yes, but who's actually making money from it? The big platforms take an enormous cut, and production isn't cheap. A professional narrator and a studio for a three-hundred-page novel could easily cost us more than the advance we paid the author."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "That's assuming we use professional actors for everything. Some of our authors read beautifully. For non-fiction especially, listeners often prefer to hear the author's own voice."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Some authors, perhaps. Others would be a disaster. And we'd be the ones dealing with the complaints."
+            },
+            {
+              "speaker": "Daniela",
+              "voice": "female",
+              "text": "What about synthetic voices? The quality's improved enormously, and the cost is a fraction of a human narrator."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "I'd be very cautious there. Our readers choose us because we're seen as a careful, literary publisher. If we put out books read by a machine, we risk undermining exactly what makes us different. Besides, several of our authors have contracts that require their approval for any audio version."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "That's a fair point. I didn't realise the contracts were that specific."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "And it's not only our authors. Narrators' organisations are campaigning hard against synthetic voices, and some literary prizes have started asking how audiobooks were produced. It's the kind of controversy we really don't need."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Then the question becomes how much we're willing to invest, because doing it properly means doing it with people."
+            },
+            {
+              "speaker": "Daniela",
+              "voice": "female",
+              "text": "So perhaps the answer isn't yes or no, but a pilot. We choose five titles from the backlist that already sell well, record them properly, and see whether they cover their costs within a year."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "I could live with that, as long as we agree in advance what counts as success. Otherwise, a pilot just becomes a permanent project that nobody dares to stop."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "Agreed. And I'd include at least one book read by its author, so we can compare how listeners respond."
+            },
+            {
+              "speaker": "Daniela",
+              "voice": "female",
+              "text": "Good. I'll draft the proposal with those conditions and circulate it on Friday."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-c1-t2-l2-c-1",
+              "q": "What is Andrés's main concern about audiobooks?",
+              "options": [
+                "The market for them is shrinking.",
+                "They may not be profitable for a small publisher.",
+                "Authors do not want them.",
+                "Listeners prefer synthetic voices."
+              ],
+              "answer": 1,
+              "explain_es": "Andrés pregunta quién gana dinero, menciona la comisión de las plataformas y el costo de producción.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-c-2",
+              "q": "Why does Sofía suggest using authors as narrators?",
+              "options": [
+                "It is required by their contracts.",
+                "Authors are always better than actors.",
+                "It would make the books shorter.",
+                "Listeners of non-fiction often like hearing the writer."
+              ],
+              "answer": 3,
+              "explain_es": "Sofía dice \"For non-fiction especially, listeners often prefer to hear the author's own voice\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-c-3",
+              "q": "Why is Sofía against synthetic voices?",
+              "options": [
+                "They could damage the company's reputation.",
+                "The technology is still very poor.",
+                "They are more expensive than people.",
+                "Listeners cannot understand them."
+              ],
+              "answer": 0,
+              "explain_es": "Teme socavar lo que los distingue como editorial \"careful, literary\"; además, algunos contratos exigen aprobación del autor.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-c-4",
+              "q": "What condition does Andrés set for the pilot?",
+              "options": [
+                "Professional actors must read every book.",
+                "Only new titles should be included.",
+                "Clear criteria for success must be agreed beforehand.",
+                "It must last more than a year."
+              ],
+              "answer": 2,
+              "explain_es": "Andrés acepta \"as long as we agree in advance what counts as success\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-l2-c-5",
+              "q": "What will happen on Friday?",
+              "options": [
+                "Recording of the first titles will start.",
+                "The team will meet the authors.",
+                "A written proposal will be shared.",
+                "The board will make its decision."
+              ],
+              "answer": 2,
+              "explain_es": "Daniela dice \"I'll draft the proposal with those conditions and circulate it on Friday\".",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the seven short texts. For each text, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-c1-t2-r1-1",
+          "title": "Building access",
+          "genre": "notice",
+          "text": "ACCESS CARDS\nFollowing a review of security procedures, all staff and contractors will be issued with new photo access cards during the week of 9 June. Existing cards will cease to function at midnight on 13 June. Anyone unable to attend a collection session should contact Facilities in advance, as temporary passes will not be issued retrospectively.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-1-q",
+              "q": "What does the notice warn staff about?",
+              "options": [
+                "Temporary passes will be available after 13 June.",
+                "They must arrange an alternative in advance if they cannot collect their card.",
+                "Their old cards will continue to work for a month.",
+                "Contractors do not need new cards."
+              ],
+              "answer": 1,
+              "explain_es": "Avisa que quien no pueda asistir debe contactar a Facilities \"in advance, as temporary passes will not be issued retrospectively\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-2",
+          "title": "Message from a conference organiser",
+          "genre": "email",
+          "text": "Dear speakers,\nPlease note that the session timings have been revised to accommodate an additional keynote. Each presentation is now limited to fifteen minutes, followed by five minutes of questions. Chairs have been asked to enforce this strictly, so we would encourage you to rehearse with a timer. Updated slides should reach us no later than Wednesday.\nRegards,\nPilar Restrepo",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-2-q",
+              "q": "What is the main purpose of the email?",
+              "options": [
+                "To inform speakers that they have less time and should prepare accordingly",
+                "To invite speakers to give a keynote",
+                "To cancel the question sessions",
+                "To ask chairs to time the presentations"
+              ],
+              "answer": 0,
+              "explain_es": "El correo explica que ahora cada presentación dura 15 minutos y se controlará estrictamente, por lo que recomienda ensayar.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-3",
+          "title": "Job advertisement",
+          "genre": "advertisement",
+          "text": "SENIOR EDITOR, NON-FICTION\nWe seek an experienced editor to build a list of ambitious, research-led titles for a general readership. The successful candidate will combine a strong commercial instinct with meticulous attention to detail, and will be equally comfortable negotiating with agents and working line by line on a manuscript. A background in journalism would be an advantage but is not essential.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-3-q",
+              "q": "What does the advertisement say about the role?",
+              "options": [
+                "It focuses mainly on academic publications.",
+                "The editor will not deal with agents.",
+                "Only former journalists will be considered.",
+                "It requires both business sense and close editing skills."
+              ],
+              "answer": 3,
+              "explain_es": "Pide combinar \"a strong commercial instinct with meticulous attention to detail\". El periodismo es una ventaja, no un requisito.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-4",
+          "title": "Book cover",
+          "genre": "book blurb",
+          "text": "Why do we spend a third of our lives unconscious? In this lively and often surprising book, neuroscientist Inés Palacio overturns the idea that sleep is wasted time. Drawing on the latest research, she shows how the sleeping brain sorts memories, repairs itself and solves problems we could not crack while awake, and she offers practical, evidence-based advice for anyone who lies awake at night.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-4-q",
+              "q": "What does the book argue?",
+              "options": [
+                "Dreams have no scientific explanation.",
+                "Most people sleep more than they need.",
+                "Sleep problems cannot be solved.",
+                "Sleep plays an active and valuable role."
+              ],
+              "answer": 3,
+              "explain_es": "La reseña dice que la autora \"overturns the idea that sleep is wasted time\" y muestra que el cerebro dormido ordena recuerdos y resuelve problemas.",
+              "focus": "main idea"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-5",
+          "title": "Museum post",
+          "genre": "social media post",
+          "text": "We're thrilled to announce that the pre-Columbian gold collection will return to the main gallery next month after two years of conservation work. Visitors will notice that some pieces look less shiny than before: this is deliberate. Our team has removed modern polishing that was hiding original surface details. Join our free talks to find out more.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-5-q",
+              "q": "Why do some pieces now look less shiny?",
+              "options": [
+                "The museum has replaced them with copies.",
+                "The lighting in the gallery has changed.",
+                "Later treatments that hid original features have been removed.",
+                "The gold has been damaged during transport."
+              ],
+              "answer": 2,
+              "explain_es": "El museo explica que retiraron \"modern polishing that was hiding original surface details\", y que el cambio es deliberado.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-6",
+          "title": "Gym membership terms",
+          "genre": "terms",
+          "text": "MEMBERSHIP FREEZE\nMembers may freeze their membership for a minimum of one and a maximum of three months per calendar year, provided that the request is made at least seven days in advance. A medical certificate is required for freezes of longer than one month. No fees will be charged during the freeze period, but the end date of the contract will be extended accordingly.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-6-q",
+              "q": "What happens if a member freezes their membership?",
+              "options": [
+                "Their contract will finish later than originally planned.",
+                "They must always provide a medical certificate.",
+                "They can freeze it for any length of time.",
+                "They must still pay a reduced fee."
+              ],
+              "answer": 0,
+              "explain_es": "Las condiciones dicen que \"the end date of the contract will be extended accordingly\". El certificado solo se exige para más de un mes.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r1-7",
+          "title": "Email from a director of studies",
+          "genre": "email",
+          "text": "Dear all,\nA number of you have asked whether the deadline for the research proposal can be moved. I'm afraid it can't, as the ethics committee meets only once this term. That said, I'm happy to read draft outlines submitted before Friday and return brief comments, which should help you avoid having to make major revisions later.\nBest,\nDr Salcedo",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r1-7-q",
+              "q": "What is Dr Salcedo offering?",
+              "options": [
+                "A meeting with the ethics committee",
+                "Early feedback on students' plans",
+                "Extra classes on research methods",
+                "A later deadline for the proposal"
+              ],
+              "answer": 1,
+              "explain_es": "No puede mover la fecha, pero ofrece leer borradores antes del viernes y \"return brief comments\".",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the two texts and answer the questions. Choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-c1-t2-r2-a",
+          "title": "The open-plan illusion",
+          "genre": "magazine article",
+          "text": "When companies began tearing down office walls in the late twentieth century, the justification sounded irresistible. Without partitions and private offices, information would flow freely, hierarchies would flatten and colleagues who might never have spoken would bump into each other and spark new ideas. That the change also allowed firms to fit far more people into far less space was mentioned, if at all, as a happy side effect. The idea itself was not new. In the 1950s, German consultants had promoted the \"office landscape\", in which desks were arranged in organic clusters separated by plants and screens. What spread around the world decades later, however, was a cheaper version: long rows of identical desks, with the plants and screens quietly removed.\n\nDecades later, the evidence suggests that the reality has been rather different. One widely cited study tracked employees at two large companies before and after they moved into open-plan offices. Contrary to expectations, face-to-face interaction fell by around seventy percent, while email and messaging increased sharply. Faced with constant visibility and noise, it seems, people withdrew. Many wore headphones as a signal that they did not wish to be disturbed, effectively building invisible walls to replace the physical ones that had been removed.\n\nThe cost is not only social. Psychologists have long known that interruptions are surprisingly expensive: after being distracted, it can take more than twenty minutes to return fully to a complex task. In an open space, interruptions are not occasional events but the background condition of the working day. Unsurprisingly, surveys repeatedly find that lack of privacy and noise are among employees' most common complaints. Some researchers have also linked open offices to higher rates of minor illness, since colds spread easily among people sharing the same air and surfaces, although the evidence here is less conclusive. Introverts, who make up a substantial proportion of the workforce, appear to find the constant exposure particularly draining.\n\nNone of this means that a return to rows of closed offices is the answer. Some tasks genuinely benefit from proximity, and a team working intensively on a shared project may thrive in a single room. The problem with the open-plan model was its assumption that one type of space could suit every type of work. The more promising approach, adopted by a growing number of organisations, is to offer a variety of environments: quiet rooms for concentration, informal areas for conversation and bookable spaces for meetings, with employees free to move between them depending on what they are doing.\n\nIronically, the rise of hybrid working may finally force this rethink. If people can concentrate perfectly well at home, the office must justify itself as a place for the things that are difficult to do remotely: collaboration, mentoring and the kind of unplanned conversation that open-plan offices promised but rarely delivered.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r2-a-1",
+              "q": "What does the writer suggest about the original reasons for open-plan offices?",
+              "options": [
+                "Saving money was a more important motive than was admitted.",
+                "Employees had asked for them.",
+                "They were based on reliable research.",
+                "They were mainly intended to improve health."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que meter más gente en menos espacio se mencionó \"if at all, as a happy side effect\", insinuando que era un motivo importante poco reconocido.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-t2-r2-a-2",
+              "q": "What did the study of two companies find?",
+              "options": [
+                "Productivity increased significantly.",
+                "Workers sent fewer emails after the move.",
+                "Workers preferred the new offices.",
+                "Workers communicated less in person after the move."
+              ],
+              "answer": 3,
+              "explain_es": "La interacción cara a cara cayó un 70% y aumentaron el correo y la mensajería.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r2-a-3",
+              "q": "What does the writer mean by \"invisible walls\"?",
+              "options": [
+                "Rules preventing conversation",
+                "Ways employees found to avoid contact",
+                "Glass partitions between desks",
+                "Barriers between departments"
+              ],
+              "answer": 1,
+              "explain_es": "Se refiere a los audífonos usados como señal de no querer ser molestados, reemplazando las paredes físicas.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-c1-t2-r2-a-4",
+              "q": "According to the writer, what was the main flaw in the open-plan model?",
+              "options": [
+                "It did not allow enough team work.",
+                "It made managers less visible.",
+                "It assumed a single environment would suit all activities.",
+                "It was too expensive to build."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"The problem with the open-plan model was its assumption that one type of space could suit every type of work\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r2-a-5",
+              "q": "Why does the writer describe the effect of hybrid working as ironic?",
+              "options": [
+                "It may achieve what open-plan offices claimed to do.",
+                "It has reduced the need for any offices.",
+                "It was not planned by companies.",
+                "It has made offices even noisier."
+              ],
+              "answer": 0,
+              "explain_es": "El trabajo híbrido podría obligar a la oficina a centrarse en la conversación espontánea \"that open-plan offices promised but rarely delivered\".",
+              "focus": "author's purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-r2-b",
+          "title": "The humble tuber that changed the world",
+          "genre": "book review",
+          "text": "It takes a certain confidence to write four hundred pages about the potato, and Marcela Uribe has it in abundance. Her new book, The Root of Everything, sets out to prove that this unglamorous vegetable has shaped human history more profoundly than gold, spices or silk. It is an ambitious claim, and if she does not entirely succeed in proving it, the attempt makes for consistently absorbing reading.\n\nUribe begins, appropriately, in the Andes, where the potato was domesticated around eight thousand years ago. She is particularly good on the ingenuity of the farmers who developed thousands of varieties adapted to different altitudes, and who invented freeze-drying techniques that allowed potatoes to be stored for years. These chapters, based partly on her own fieldwork in Peru and southern Colombia, are the strongest in the book, combining scholarly detail with vivid description. A memorable passage describes an elderly farmer near Pasto who can identify more than a hundred varieties by touch alone, and who regards each one as a member of the family. Uribe resists the temptation to romanticise such figures, however; she is equally clear about the hardship of life at high altitude and the poverty that drives young people away from the land.\n\nThe narrative then follows the potato to Europe, where it was initially regarded with deep suspicion, partly because it grew underground and was not mentioned in the Bible. Uribe argues convincingly that its eventual adoption fuelled population growth and, indirectly, the industrial revolution, by providing cheap calories for workers. Her account of the Irish famine of the 1840s, when dependence on a single variety proved catastrophic, is handled with sensitivity and draws an explicit warning for today's agriculture, which relies on a dangerously narrow range of crops.\n\nThe book is less persuasive when it stretches its thesis too far. A chapter attributing the outcome of several European wars largely to potato supplies feels speculative, and some readers may tire of the author's habit of ending each chapter with a sweeping statement about the potato's importance. A firmer editor might also have trimmed a section on modern snack foods that adds little to the argument. The notes, by contrast, are excellent, and the maps and illustrations scattered throughout the text are genuinely helpful rather than decorative.\n\nThese are minor complaints, however. Uribe writes with wit and obvious affection for her subject, and she has a gift for the telling anecdote. Above all, she succeeds in making the familiar seem strange, which is perhaps the highest compliment one can pay a work of popular history. After reading it, you will never look at a plate of chips in quite the same way.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r2-b-1",
+              "q": "What is the reviewer's overall view of the book's central claim?",
+              "options": [
+                "It is completely convincing.",
+                "It is not fully proven, but the book is still very enjoyable.",
+                "It is too modest.",
+                "It makes the book boring to read."
+              ],
+              "answer": 1,
+              "explain_es": "Dice que si no logra probarla del todo, \"the attempt makes for consistently absorbing reading\".",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-c1-t2-r2-b-2",
+              "q": "Which part of the book does the reviewer praise most?",
+              "options": [
+                "The chapter on the industrial revolution",
+                "The section on modern snack foods",
+                "The chapter on European wars",
+                "The chapters on the potato's origins in the Andes"
+              ],
+              "answer": 3,
+              "explain_es": "Dice que los capítulos andinos \"are the strongest in the book\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r2-b-3",
+              "q": "Why was the potato initially distrusted in Europe, according to the book?",
+              "options": [
+                "Because it was too expensive",
+                "Because farmers could not store it",
+                "Partly because of where it grew and its absence from religious texts",
+                "Because it caused illness"
+              ],
+              "answer": 2,
+              "explain_es": "Fue visto con sospecha \"partly because it grew underground and was not mentioned in the Bible\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r2-b-4",
+              "q": "What lesson does Uribe draw from the Irish famine?",
+              "options": [
+                "Governments should control food prices.",
+                "Famines can no longer happen.",
+                "Potatoes should not be grown in Europe.",
+                "Relying on too few crops is risky."
+              ],
+              "answer": 3,
+              "explain_es": "Advierte que la agricultura actual \"relies on a dangerously narrow range of crops\".",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-t2-r2-b-5",
+              "q": "What criticism does the reviewer make?",
+              "options": [
+                "The writing is too dry.",
+                "The book lacks scholarly detail.",
+                "The author sometimes exaggerates the potato's influence.",
+                "The book is too short."
+              ],
+              "answer": 2,
+              "explain_es": "Dice que el libro es menos convincente \"when it stretches its thesis too far\", por ejemplo con las guerras.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the article and answer the questions. Choose the correct answer for each question.",
+      "texts": [
+        {
+          "id": "gep-c1-t2-r3",
+          "title": "An ark for the future",
+          "genre": "feature article",
+          "text": "Deep inside a mountain on the Norwegian island of Spitsbergen, some thirteen hundred kilometres from the North Pole, lies one of the most unusual storage facilities on Earth. Behind a series of heavy steel doors, at a constant temperature of minus eighteen degrees, more than a million packets of seeds sit on metal shelves, sealed in foil and arranged in boxes from almost every country in the world. The Svalbard Global Seed Vault, opened in 2008, is often described as a \"doomsday vault\", a backup copy of the world's agriculture in case of global catastrophe. The reality is both more mundane and, in some ways, more interesting.\n\nThe vault is in fact the final link in a chain of around seventeen hundred seed banks around the world, most of them run by national governments or research institutes. These banks store samples of crop varieties and their wild relatives, carefully dried and frozen so that they remain viable for decades or even centuries. Svalbard does not replace them; it holds duplicate copies, in the same way that a careful person might keep a copy of important documents in a safe at the bank. Each country retains ownership of the seeds it deposits, and only the depositor can withdraw them.\n\nWhy go to such lengths? The answer lies in a phenomenon that rarely makes headlines: the steady loss of agricultural diversity. For most of history, farmers saved seeds from their own harvests, gradually developing local varieties suited to particular soils, climates and tastes. Over the twentieth century, as agriculture industrialised, many of these were abandoned in favour of a small number of high-yielding commercial varieties. The Food and Agriculture Organization has estimated that around three-quarters of crop diversity was lost in that period. Today, a handful of crops supply the majority of the calories humans consume.\n\nThis narrowing matters because diversity is, in effect, an insurance policy. A traditional variety that seems commercially useless may carry a gene that allows it to tolerate drought, resist a particular disease or grow in salty soil. As the climate changes and new pests emerge, plant breeders will need precisely these traits. Once a variety disappears, however, its genes are gone forever. Seed banks exist to ensure that the raw material for future crops is not lost before anyone realises its value.\n\nThe value of this approach was demonstrated sooner than anyone expected. In 2015, a major research centre near Aleppo, in Syria, was forced to abandon its seed bank because of the conflict in the region. Fortunately, it had sent duplicates of most of its collection to Svalbard. Scientists withdrew them and used them to re-establish the collections in Lebanon and Morocco, then multiplied the seeds and eventually returned fresh samples to the vault. It remains the only withdrawal in the facility's history.\n\nNot everyone is entirely comfortable with the seed bank model, however. Critics point out that freezing seeds also freezes evolution. A variety stored for fifty years has not experienced fifty years of changing weather, pests and diseases, whereas the same variety grown continuously in farmers' fields would have been quietly adapting all along. For this reason, many researchers argue that seed banks should complement, rather than replace, the work of farmers who continue to grow traditional crops. In the Andes, for example, communities around Cusco maintain a \"potato park\" in which hundreds of local varieties are cultivated, exchanged and studied in the environment where they evolved.\n\nThere are also questions of fairness. Much of the world's crop diversity originates in Latin America, Africa and Asia, yet the companies best placed to profit from new varieties are often based elsewhere. International agreements now attempt to ensure that the communities who developed and protected traditional varieties share in any benefits, but putting these principles into practice has proved difficult.\n\nEven so, few would argue that the vault is not worth having. Its construction cost less than many city office buildings, and its running costs are modest. Perhaps its greatest contribution, though, is symbolic. In an age that tends to focus on the next quarter or the next election, it represents an unusual commitment to the distant future, a recognition that the decisions we make about what to preserve today may determine what our descendants are able to eat.",
+          "questions": [
+            {
+              "id": "gep-c1-t2-r3-1",
+              "q": "What does the writer suggest about the description \"doomsday vault\"?",
+              "options": [
+                "It accurately describes the vault's main purpose.",
+                "It gives a misleading impression of the vault's everyday role.",
+                "It was invented by the vault's critics.",
+                "It is the official name of the facility."
+              ],
+              "answer": 1,
+              "explain_es": "Tras citar el apodo, dice que \"The reality is both more mundane and, in some ways, more interesting\": la etiqueta no refleja su función cotidiana.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-t2-r3-2",
+              "q": "How does the Svalbard vault relate to other seed banks?",
+              "options": [
+                "It stores backup copies of their collections.",
+                "It decides which seeds they can keep.",
+                "It replaces them in case of catastrophe.",
+                "It owns the seeds they send."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que Svalbard \"does not replace them; it holds duplicate copies\" y que cada país conserva la propiedad.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r3-3",
+              "q": "What caused the loss of agricultural diversity in the twentieth century?",
+              "options": [
+                "Governments banned traditional farming.",
+                "Seed banks failed to store old varieties.",
+                "Farmers switched to a few productive commercial varieties.",
+                "Climate change destroyed many crops."
+              ],
+              "answer": 2,
+              "explain_es": "Explica que muchas variedades locales \"were abandoned in favour of a small number of high-yielding commercial varieties\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r3-4",
+              "q": "Why does the writer describe diversity as \"an insurance policy\"?",
+              "options": [
+                "Old varieties may contain traits needed in the future.",
+                "It guarantees larger harvests.",
+                "It is paid for by insurance companies.",
+                "It protects farmers against falling prices."
+              ],
+              "answer": 0,
+              "explain_es": "Una variedad tradicional puede tener genes para tolerar la sequía o resistir enfermedades, rasgos que los fitomejoradores necesitarán.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-t2-r3-5",
+              "q": "What does the example from Syria demonstrate?",
+              "options": [
+                "Svalbard frequently returns seeds to countries.",
+                "Seed banks should not be built in conflict zones.",
+                "The Syrian collection was permanently lost.",
+                "The duplicate system worked when it was needed."
+              ],
+              "answer": 3,
+              "explain_es": "El centro de Alepo recuperó sus semillas gracias a los duplicados en Svalbard: el sistema funcionó.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-c1-t2-r3-6",
+              "q": "What is the main criticism of seed banks mentioned in paragraph 6?",
+              "options": [
+                "Frozen seeds lose their ability to grow.",
+                "Stored seeds do not adapt to changing conditions.",
+                "They store too few varieties.",
+                "They are too expensive to run."
+              ],
+              "answer": 1,
+              "explain_es": "Los críticos dicen que \"freezing seeds also freezes evolution\": las semillas almacenadas no se adaptan como las cultivadas.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-c1-t2-r3-7",
+              "q": "Why does the writer mention the \"potato park\" near Cusco?",
+              "options": [
+                "As a tourist attraction in the Andes",
+                "As an example of conserving crops by growing them",
+                "As a rival to the Svalbard vault",
+                "As a place where new commercial varieties are developed"
+              ],
+              "answer": 1,
+              "explain_es": "Lo presenta como ejemplo de comunidades que mantienen variedades cultivándolas en su entorno, complementando los bancos de semillas.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-c1-t2-r3-8",
+              "q": "What is the writer's overall view of the vault?",
+              "options": [
+                "It is an expensive project with little real use.",
+                "It should replace traditional farming.",
+                "Despite some limitations, it is valuable, especially as a symbol of long-term thinking.",
+                "It has solved the problem of crop diversity."
+              ],
+              "answer": 2,
+              "explain_es": "Reconoce críticas y problemas de equidad, pero concluye que pocos dirían que no vale la pena y destaca su valor simbólico.",
+              "focus": "attitude"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "instructions": "Choose the word or phrase that best completes each sentence.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-c1-t2-lu1-01",
+          "q": "Hardly ___ the meeting started when the fire alarm went off.",
+          "options": [
+            "had",
+            "did",
+            "has",
+            "was"
+          ],
+          "answer": 0,
+          "explain_es": "Con \"Hardly\" al inicio hay inversión con past perfect: \"Hardly had the meeting started when...\".",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-t2-lu1-02",
+          "q": "Little ___ that her decision would change the company's future.",
+          "options": [
+            "she did know",
+            "she knew",
+            "knew she",
+            "did she know"
+          ],
+          "answer": 3,
+          "explain_es": "Con \"Little\" al inicio se invierte con el auxiliar: \"Little did she know\".",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-t2-lu1-03",
+          "q": "Under no circumstances ___ to leave the building during the exam.",
+          "options": [
+            "are candidates allowed",
+            "candidates are allowed",
+            "allowed are candidates",
+            "candidates allowed"
+          ],
+          "answer": 0,
+          "explain_es": "Las expresiones negativas al inicio (\"Under no circumstances\") exigen inversión: auxiliar + sujeto.",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-t2-lu1-04",
+          "q": "___ I find most frustrating is the lack of communication between departments.",
+          "options": [
+            "It",
+            "What",
+            "That",
+            "Which"
+          ],
+          "answer": 1,
+          "explain_es": "Cleft sentence con \"What\": \"What I find most frustrating is...\".",
+          "focus": "cleft sentence"
+        },
+        {
+          "id": "gep-c1-t2-lu1-05",
+          "q": "If she had taken the medicine as prescribed, she ___ so ill now.",
+          "options": [
+            "wouldn't have been",
+            "hadn't been",
+            "won't be",
+            "wouldn't be"
+          ],
+          "answer": 3,
+          "explain_es": "Condicional mixto: condición pasada, consecuencia presente (\"now\"): would + verbo base.",
+          "focus": "mixed conditional"
+        },
+        {
+          "id": "gep-c1-t2-lu1-06",
+          "q": "The board insisted that every employee ___ the new safety training.",
+          "options": [
+            "will complete",
+            "completes",
+            "complete",
+            "completed"
+          ],
+          "answer": 2,
+          "explain_es": "Después de \"insist that\" en registro formal se usa el subjuntivo: verbo base sin -s.",
+          "focus": "subjunctive"
+        },
+        {
+          "id": "gep-c1-t2-lu1-07",
+          "q": "It's high time the government ___ something about housing costs.",
+          "options": [
+            "will do",
+            "did",
+            "has done",
+            "does"
+          ],
+          "answer": 1,
+          "explain_es": "\"It's high time\" + sujeto va seguido de pasado simple con sentido presente.",
+          "focus": "unreal past"
+        },
+        {
+          "id": "gep-c1-t2-lu1-08",
+          "q": "___ it not for your help, I would never have finished the project.",
+          "options": [
+            "Should",
+            "Had",
+            "Was",
+            "Were"
+          ],
+          "answer": 3,
+          "explain_es": "\"Were it not for\" es la forma invertida y formal de \"If it were not for\".",
+          "focus": "inverted conditional"
+        },
+        {
+          "id": "gep-c1-t2-lu1-09",
+          "q": "___ you require any further information, please contact our office.",
+          "options": [
+            "Should",
+            "Would",
+            "Could",
+            "Had"
+          ],
+          "answer": 0,
+          "explain_es": "\"Should you require\" es la inversión formal de \"If you should require\".",
+          "focus": "inverted conditional"
+        },
+        {
+          "id": "gep-c1-t2-lu1-10",
+          "q": "The ancient city is thought ___ by an earthquake in the fourth century.",
+          "options": [
+            "to be destroyed",
+            "having been destroyed",
+            "to have been destroyed",
+            "to destroy"
+          ],
+          "answer": 2,
+          "explain_es": "Pasiva de reporte con referencia al pasado: \"is thought to have been destroyed\".",
+          "focus": "passive reporting"
+        },
+        {
+          "id": "gep-c1-t2-lu1-11",
+          "q": "She looks exhausted. She ___ all night.",
+          "options": [
+            "should have worked",
+            "must have been working",
+            "can have been working",
+            "must work"
+          ],
+          "answer": 1,
+          "explain_es": "\"Must have been + -ing\" expresa una deducción sobre una acción prolongada en el pasado.",
+          "focus": "modal perfect"
+        },
+        {
+          "id": "gep-c1-t2-lu1-12",
+          "q": "A: I hope the weather improves for the wedding.  B: ___",
+          "options": [
+            "I hope it.",
+            "So I do.",
+            "Neither do I.",
+            "So do I."
+          ],
+          "answer": 3,
+          "explain_es": "Para mostrar acuerdo con una afirmación en presente usamos \"So do I\". \"I hope it\" es incorrecto; sería \"I hope so\".",
+          "focus": "ellipsis"
+        },
+        {
+          "id": "gep-c1-t2-lu1-13",
+          "q": "He talks about the project as if he ___ in charge of it, but he isn't.",
+          "options": [
+            "were",
+            "is",
+            "has been",
+            "would be"
+          ],
+          "answer": 0,
+          "explain_es": "Después de \"as if\" para una situación irreal en el presente usamos el pasado: \"as if he were\".",
+          "focus": "unreal past"
+        },
+        {
+          "id": "gep-c1-t2-lu1-14",
+          "q": "The longer you leave the problem, ___ it will be to solve.",
+          "options": [
+            "more hard",
+            "harder",
+            "the harder",
+            "the hardest"
+          ],
+          "answer": 2,
+          "explain_es": "Estructura comparativa doble: \"The longer..., the harder...\".",
+          "focus": "comparative structure"
+        },
+        {
+          "id": "gep-c1-t2-lu1-15",
+          "q": "All visitors ___ report to reception on arrival.",
+          "options": [
+            "are going",
+            "will to",
+            "have",
+            "are to"
+          ],
+          "answer": 3,
+          "explain_es": "\"Be to + verbo\" expresa una instrucción u obligación formal.",
+          "focus": "be to"
+        },
+        {
+          "id": "gep-c1-t2-lu1-16",
+          "q": "___ hard she tried, she couldn't open the jar.",
+          "options": [
+            "Even though",
+            "Whatever",
+            "No matter how",
+            "However much"
+          ],
+          "answer": 2,
+          "explain_es": "\"No matter how + adjetivo/adverbio\" significa \"por mucho que\". \"However much hard\" sería incorrecto, y \"Whatever\" no va con adjetivos.",
+          "focus": "concession"
+        },
+        {
+          "id": "gep-c1-t2-lu1-17",
+          "q": "The company introduced a scheme ___ employees can buy shares at a discount.",
+          "options": [
+            "whereby",
+            "what",
+            "which",
+            "whereas"
+          ],
+          "answer": 0,
+          "explain_es": "\"Whereby\" significa \"por medio del cual\". \"Which\" necesitaría \"through which\".",
+          "focus": "relative clause"
+        },
+        {
+          "id": "gep-c1-t2-lu1-18",
+          "q": "Not only ___ the deadline, but they also went over budget.",
+          "options": [
+            "they did miss",
+            "did they miss",
+            "missed they",
+            "they missed"
+          ],
+          "answer": 1,
+          "explain_es": "Con \"Not only\" al inicio hay inversión: \"Not only did they miss...\".",
+          "focus": "inversion"
+        },
+        {
+          "id": "gep-c1-t2-lu1-19",
+          "q": "I'd sooner ___ at home tonight than go to another party.",
+          "options": [
+            "stay",
+            "stayed",
+            "staying",
+            "to stay"
+          ],
+          "answer": 0,
+          "explain_es": "\"Would sooner\" (como \"would rather\") va seguido del verbo base cuando el sujeto es el mismo.",
+          "focus": "would rather"
+        },
+        {
+          "id": "gep-c1-t2-lu1-20",
+          "q": "___ in 1890, the bridge is the oldest in the region.",
+          "options": [
+            "Building",
+            "Built",
+            "To build",
+            "Having built"
+          ],
+          "answer": 1,
+          "explain_es": "Cláusula de participio pasado con sentido pasivo: el puente fue construido.",
+          "focus": "participle clause"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "instructions": "Choose the word or phrase that best completes each sentence or mini-dialogue.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-c1-t2-lu2-01",
+          "q": "The new policy has come in for a great deal of ___ from teachers' unions.",
+          "options": [
+            "critique",
+            "critic",
+            "criticism",
+            "criticising"
+          ],
+          "answer": 2,
+          "explain_es": "La colocación es \"come in for criticism\" (recibir críticas).",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-02",
+          "q": "The minister refused to ___ any responsibility for the delays.",
+          "options": [
+            "agree",
+            "carry",
+            "receive",
+            "accept"
+          ],
+          "answer": 3,
+          "explain_es": "La colocación habitual es \"accept responsibility for\". \"Agree\" necesitaría \"to\" y no se combina con \"responsibility\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-03",
+          "q": "After months of negotiation, the two sides finally ___ an agreement.",
+          "options": [
+            "achieved to",
+            "reached",
+            "arrived",
+            "got to make"
+          ],
+          "answer": 1,
+          "explain_es": "La colocación es \"reach an agreement\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-04",
+          "q": "I know you're disappointed, but try not to take it out ___ your colleagues.",
+          "options": [
+            "on",
+            "at",
+            "over",
+            "with"
+          ],
+          "answer": 0,
+          "explain_es": "\"Take it out on someone\" significa desquitarse con alguien.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-c1-t2-lu2-05",
+          "q": "The factory was forced to ___ down production after the floods.",
+          "options": [
+            "drop",
+            "put",
+            "scale",
+            "cut"
+          ],
+          "answer": 2,
+          "explain_es": "\"Scale down\" significa reducir la escala o el nivel de algo.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-c1-t2-lu2-06",
+          "q": "The plan sounded good on paper, but in practice it was completely ___.",
+          "options": [
+            "disworkable",
+            "unworking",
+            "inworkable",
+            "unworkable"
+          ],
+          "answer": 3,
+          "explain_es": "El prefijo correcto es \"un-\": \"unworkable\" (inviable).",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-07",
+          "q": "There is growing ___ that the treatment may have serious side effects.",
+          "options": [
+            "evident",
+            "evidential",
+            "evidently",
+            "evidence"
+          ],
+          "answer": 3,
+          "explain_es": "Después de \"growing\" se necesita un sustantivo incontable: \"evidence\".",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-08",
+          "q": "Her ___ to detail makes her an excellent editor.",
+          "options": [
+            "attending",
+            "attention",
+            "attentive",
+            "attendance"
+          ],
+          "answer": 1,
+          "explain_es": "La colocación es \"attention to detail\".",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-09",
+          "q": "The proposal was rejected, ___ the overwhelming support it received from staff.",
+          "options": [
+            "notwithstanding",
+            "however",
+            "nevertheless",
+            "whereas"
+          ],
+          "answer": 0,
+          "explain_es": "\"Notwithstanding\" es una preposición formal que significa \"a pesar de\" y va seguida de un sustantivo. \"Nevertheless\" y \"however\" son adverbios y \"whereas\" necesita una oración.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-c1-t2-lu2-10",
+          "q": "The research was underfunded and poorly designed; ___, its conclusions should be treated with caution.",
+          "options": [
+            "meanwhile",
+            "nonetheless",
+            "consequently",
+            "conversely"
+          ],
+          "answer": 2,
+          "explain_es": "\"Consequently\" introduce una consecuencia lógica de lo anterior.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-c1-t2-lu2-11",
+          "q": "A: Shall we ask Laura to lead the project?  B: ___ She's far too inexperienced.",
+          "options": [
+            "I'm all for it.",
+            "That goes without saying.",
+            "I have my reservations about that.",
+            "By all means."
+          ],
+          "answer": 2,
+          "explain_es": "\"I have my reservations\" expresa dudas de forma educada, y la siguiente oración lo justifica.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-c1-t2-lu2-12",
+          "q": "A: Do you think the plan will work?  B: ___ It depends on so many factors.",
+          "options": [
+            "You can say that again.",
+            "It's a done deal.",
+            "No doubt about it.",
+            "It's hard to say."
+          ],
+          "answer": 3,
+          "explain_es": "\"It's hard to say\" expresa incertidumbre, coherente con \"It depends on so many factors\".",
+          "focus": "function"
+        },
+        {
+          "id": "gep-c1-t2-lu2-13",
+          "q": "The company's profits have taken a ___ this year because of rising costs.",
+          "options": [
+            "knock off",
+            "hit",
+            "blow up",
+            "strike"
+          ],
+          "answer": 1,
+          "explain_es": "\"Take a hit\" significa sufrir un golpe o una pérdida.",
+          "focus": "idiom"
+        },
+        {
+          "id": "gep-c1-t2-lu2-14",
+          "q": "Her latest novel received ___ reviews from critics across the country.",
+          "options": [
+            "glowing",
+            "shining",
+            "burning",
+            "bright"
+          ],
+          "answer": 0,
+          "explain_es": "\"Glowing reviews\" es la colocación para críticas muy positivas.",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-c1-t2-lu2-15",
+          "q": "The two reports are ___ different that it's hard to believe they describe the same event.",
+          "options": [
+            "too",
+            "so",
+            "such",
+            "very"
+          ],
+          "answer": 1,
+          "explain_es": "Estructura \"so + adjetivo + that\".",
+          "focus": "collocation"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "instructions": "Read the three texts. Choose the word or phrase that best fills each gap.",
+      "kind": "cloze",
+      "texts": [
+        {
+          "id": "gep-c1-t2-lu3-c1",
+          "title": "Report summary",
+          "text": "This report examines the impact of the pilot flexible working scheme introduced in the customer services department last year. Data were {1} from staff surveys, sick-leave records and customer satisfaction scores over a twelve-month period.\n\nOverall, the findings are encouraging. Staff reported significantly higher levels of job satisfaction, and absence due to sickness fell by eighteen percent. {2}, customer satisfaction remained stable, which suggests that the changes did not have a negative effect on the quality of service.\n\nHowever, the scheme was not without its difficulties. Some managers found it harder to coordinate team meetings, and a minority of employees felt that colleagues working from home were less {3} when urgent issues arose.\n\nIn {4} of these findings, it is recommended that the scheme be extended to other departments, subject to two conditions: that each team agree core hours during which all members are available, and that the impact on service be {5} reviewed every six months.",
+          "gaps": [
+            {
+              "id": "gep-c1-t2-lu3-c1-g1",
+              "options": [
+                "held",
+                "taken up",
+                "gathered",
+                "made"
+              ],
+              "answer": 2,
+              "explain_es": "\"Gather data\" significa recopilar datos. \"Take up\" significa empezar una actividad, no recopilar."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c1-g2",
+              "options": [
+                "Importantly",
+                "Conversely",
+                "Otherwise",
+                "Instead"
+              ],
+              "answer": 0,
+              "explain_es": "Se añade un dato positivo relevante. \"Conversely\" indicaría lo contrario y no hay contraste."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c1-g3",
+              "options": [
+                "accessibly",
+                "accessed",
+                "access",
+                "accessible"
+              ],
+              "answer": 3,
+              "explain_es": "Después de \"were less\" se necesita un adjetivo: \"accessible\" (localizables, disponibles)."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c1-g4",
+              "options": [
+                "place",
+                "light",
+                "sight",
+                "spite"
+              ],
+              "answer": 1,
+              "explain_es": "\"In light of\" significa \"a la luz de\". \"In spite of\" contradice el sentido (los resultados son positivos), y \"in place of\" e \"in sight of\" no encajan."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c1-g5",
+              "options": [
+                "formal",
+                "formality",
+                "formally",
+                "form"
+              ],
+              "answer": 2,
+              "explain_es": "Para modificar el verbo \"reviewed\" se necesita un adverbio: \"formally\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-lu3-c2",
+          "title": "In defence of handwriting",
+          "text": "When my daughter's school announced that it would stop teaching joined-up handwriting, I was initially inclined to shrug. Who, after all, writes letters any more? Yet the more I read about the decision, the more uneasy I became.\n\nThere is a growing {1} of research suggesting that writing by hand engages the brain in ways that typing does not. Students who take notes with a pen, for instance, tend to remember material better than those who type, apparently because they cannot record everything word for word and are {2} to summarise and process ideas as they go.\n\nNone of this is to say that keyboards should be banned from classrooms; that would be both absurd and impractical. But it does suggest that we should be wary of abandoning a skill simply because it seems old-fashioned. Efficiency is not the only {3} by which learning should be judged.\n\nPerhaps the answer lies in balance: teaching children to type fluently, while ensuring that they also write by hand often enough for it to {4} second nature. It would be a pity if, in our rush to embrace the new, we threw away something of genuine value {5} realising it.",
+          "gaps": [
+            {
+              "id": "gep-c1-t2-lu3-c2-g1",
+              "options": [
+                "mass",
+                "pile",
+                "heap",
+                "body"
+              ],
+              "answer": 3,
+              "explain_es": "\"A growing body of research\" es la colocación para un conjunto creciente de investigaciones."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c2-g2",
+              "options": [
+                "forced",
+                "let",
+                "got",
+                "had"
+              ],
+              "answer": 0,
+              "explain_es": "\"Be forced to\" + verbo significa verse obligado a. \"Let\", \"have\" y \"get\" no se usan en pasiva seguidos de \"to\" con este sentido."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c2-g3",
+              "options": [
+                "criteria",
+                "critic",
+                "criterion",
+                "critical"
+              ],
+              "answer": 2,
+              "explain_es": "Con \"the only\" se necesita el singular: \"criterion\". \"Criteria\" es plural."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c2-g4",
+              "options": [
+                "make",
+                "turn",
+                "get",
+                "become"
+              ],
+              "answer": 3,
+              "explain_es": "\"Become second nature\" significa volverse algo automático. \"Turn\" necesitaría \"into\"."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c2-g5",
+              "options": [
+                "before",
+                "without",
+                "unless",
+                "despite"
+              ],
+              "answer": 1,
+              "explain_es": "\"Without realising it\" significa sin darse cuenta."
+            }
+          ]
+        },
+        {
+          "id": "gep-c1-t2-lu3-c3",
+          "title": "Encyclopedia entry",
+          "text": "The Tatacoa Desert is a dry region of around 330 square kilometres located in the department of Huila, in southern Colombia. {1} its name, it is not technically a desert but a tropical dry forest, which receives more rainfall than true deserts but loses much of it through evaporation.\n\nThe area is known for its striking landscape of eroded hills and gullies, which {2} in colour from ochre in the northern sector to grey in the west. These formations were created over millions of years by the action of wind and water on layers of clay and sand.\n\nThe Tatacoa is also of considerable scientific importance. Its rocks contain an exceptionally rich {3} of fossils, including the remains of giant sloths, armadillos and primates that lived in the region some thirteen million years ago. In {4}, its clear skies and lack of light pollution have made it one of the country's leading destinations for astronomy, with an observatory open to the public.\n\nIn recent years, the growth of tourism has raised concerns about erosion and waste, {5} has led local authorities to introduce measures to regulate visitor numbers in sensitive areas.",
+          "gaps": [
+            {
+              "id": "gep-c1-t2-lu3-c3-g1",
+              "options": [
+                "Despite",
+                "However",
+                "Because of",
+                "Although"
+              ],
+              "answer": 0,
+              "explain_es": "\"Despite\" va seguido de un sustantivo (\"its name\"). \"Although\" necesita una oración; \"Because of\" no tiene sentido aquí."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c3-g2",
+              "options": [
+                "range",
+                "change from",
+                "extend",
+                "vary from"
+              ],
+              "answer": 0,
+              "explain_es": "\"Range in colour from... to...\" significa ir de un extremo a otro. \"Vary from\" y \"change from\" duplicarían \"from\", y \"extend\" no se usa con colores."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c3-g3",
+              "options": [
+                "account",
+                "record",
+                "register",
+                "list"
+              ],
+              "answer": 1,
+              "explain_es": "\"The fossil record\" es el término científico para el conjunto de fósiles conservados."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c3-g4",
+              "options": [
+                "additionally",
+                "add",
+                "addition",
+                "additional"
+              ],
+              "answer": 2,
+              "explain_es": "La expresión es \"In addition\" (además)."
+            },
+            {
+              "id": "gep-c1-t2-lu3-c3-g5",
+              "options": [
+                "what",
+                "that",
+                "it",
+                "which"
+              ],
+              "answer": 3,
+              "explain_es": "Relativo explicativo después de coma que se refiere a toda la idea anterior: \"which\". \"That\" no se usa después de coma."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-c1-t2-w1",
+      "task": 1,
+      "title": "Proposal for a mentoring scheme",
+      "genre": "proposal",
+      "prompt": "Your company has noticed that many new employees leave within their first year. The Human Resources Director has invited staff to submit proposals for improving the experience of new employees. Write a proposal recommending a mentoring scheme.",
+      "points": [
+        "outline the problems new employees face",
+        "describe how the mentoring scheme would work",
+        "explain the benefits and how the scheme's success could be evaluated"
+      ],
+      "minWords": 150,
+      "maxWords": 200,
+      "minutes": 15,
+      "tips_es": [
+        "Usa un registro formal e impersonal y organiza la propuesta con subtítulos breves.",
+        "Abre con el propósito de la propuesta y cierra con una recomendación clara.",
+        "Incluye estructuras de C1: pasiva, nominalización (\"the introduction of\"), subjuntivo (\"I recommend that each new employee be assigned...\").",
+        "Respeta el rango de palabras: entre 150 y 200."
+      ],
+      "useful": [
+        "The purpose of this proposal is to...",
+        "Feedback from recent recruits suggests that...",
+        "Under the proposed scheme,...",
+        "It is recommended that...",
+        "Its effectiveness could be measured by..."
+      ],
+      "model": "Introduction\nThe purpose of this proposal is to recommend a mentoring scheme to help new employees settle into the company and reduce staff turnover.\n\nCurrent situation\nFeedback from recent recruits suggests that many feel isolated during their first months. Induction currently lasts only two days, after which new staff are often unsure whom to approach with questions about procedures or workplace culture.\n\nProposed scheme\nUnder the proposed scheme, each new employee would be paired with an experienced colleague from a different team for six months. Pairs would meet informally at least once a fortnight. Mentors, who would volunteer and receive brief training, would be given an hour a week of protected time for this role.\n\nBenefits and evaluation\nThe scheme should help new staff build networks and gain confidence more quickly, while also recognising the expertise of longer-serving employees. Its effectiveness could be measured by comparing retention rates before and after its introduction, together with short surveys at three and six months.\n\nRecommendation\nIt is recommended that the scheme be piloted in two departments from January."
+    },
+    {
+      "id": "gep-c1-t2-w2",
+      "task": 2,
+      "title": "Essay: tourism and local communities",
+      "genre": "essay",
+      "prompt": "Your class has been discussing the following statement: \"Mass tourism does more harm than good to the communities that receive it.\" Write an argumentative essay giving your opinion on this statement.",
+      "points": [
+        "the economic effects on local people",
+        "the impact on the environment and local culture",
+        "your own view, with a recommendation"
+      ],
+      "minWords": 220,
+      "maxWords": 280,
+      "minutes": 25,
+      "tips_es": [
+        "Presenta el tema y tu postura en la introducción; dedica un párrafo a cada argumento.",
+        "Reconoce el argumento contrario antes de refutarlo (\"Admittedly..., yet...\").",
+        "Usa inversión, cleft sentences y conectores avanzados (\"Not only..., but...\", \"What is often overlooked is...\").",
+        "Escribe entre 220 y 280 palabras y cierra sin repetir literalmente la introducción."
+      ],
+      "useful": [
+        "It is frequently claimed that...",
+        "Admittedly,... ; yet...",
+        "What is often overlooked is...",
+        "Not only does..., but it also...",
+        "On balance, I would argue that..."
+      ],
+      "model": "Few industries have grown as dramatically as tourism. Destinations that were once visited by a handful of travellers now receive millions each year, and it is frequently claimed that the communities living there pay too high a price. While I recognise the damage that mass tourism can cause, I would argue that the problem lies less in tourism itself than in the way it is managed.\n\nAdmittedly, the economic benefits are often unevenly shared. Large international hotel chains and tour operators capture much of the profit, while local workers may be confined to low-paid, seasonal jobs. Moreover, in popular cities, short-term rentals have driven up housing costs, forcing some residents out of their own neighbourhoods.\n\nThe environmental and cultural consequences can be equally serious. Not only do large numbers of visitors place pressure on water supplies and fragile ecosystems, but traditions may also be reduced to performances staged for cameras.\n\nWhat is often overlooked, however, is that for many regions tourism offers one of very few routes out of poverty. In parts of Colombia, for instance, community-run tourism has provided income for rural families and given young people a reason to stay. Visitors can also generate funding for conservation and encourage communities to value their heritage.\n\nOn balance, I would argue that mass tourism does harm when it is left unregulated, but that this is not inevitable. Governments should limit visitor numbers in vulnerable areas, regulate short-term rentals and ensure that local people have a genuine say in how tourism develops. Managed in this way, tourism can benefit hosts as much as guests."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-c1-t2-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hará cinco preguntas sobre ti, tus estudios o trabajo y tus opiniones. Responde con detalle (unos 30 segundos por pregunta).",
+      "questions": [
+        "What aspect of your studies or work do you find most challenging, and why?",
+        "How do you decide which news or information to trust online?",
+        "Is there a tradition in your family that you would like to keep alive?",
+        "How have your priorities in life changed over the last five years?",
+        "If you could master any skill instantly, what would it be and why?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "Desarrolla cada respuesta con una razón y un ejemplo; evita respuestas de una sola frase.",
+        "Muestra rango: usa estructuras como \"What I find most...\" o \"If I had to choose...\".",
+        "Gana tiempo con naturalidad: \"That's an interesting question; let me think...\"."
+      ],
+      "useful": [
+        "What I find most challenging is...",
+        "I tend to cross-check...",
+        "It's something I'd hate to lose because...",
+        "Looking back,...",
+        "If I had to choose,..."
+      ],
+      "model": "What I find most challenging is managing my time. I'm doing a master's while working part-time, so I constantly have to decide what can wait, and I don't always get it right.\n\nI tend to cross-check anything important with at least two reliable sources, and I'm very wary of headlines that seem designed to make me angry. If something seems too shocking to be true, it usually is.\n\nEvery December my family makes tamales together, following my great-grandmother's recipe. It takes a whole day, but it's the one time we're all in the same kitchen, so it's something I'd hate to lose.\n\nLooking back, five years ago I cared a lot about what other people thought of me. Now I'm much more focused on my health and on spending time with people who actually matter to me.\n\nIf I had to choose, I'd love to play the piano brilliantly. I started lessons as a child and gave up, and I've regretted it ever since."
+    },
+    {
+      "id": "gep-c1-t2-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Tendrás un minuto para preparar y luego hablarás durante dos minutos sobre un lugar que haya influido en ti, cubriendo los tres puntos. Puedes tomar notas.",
+      "topic": "Talk about a place that has had a significant influence on you.",
+      "bullets": [
+        "where the place is and how you came to know it",
+        "what made it special or memorable",
+        "how it has influenced the person you are today"
+      ],
+      "prep": 60,
+      "talk": 120,
+      "tips_es": [
+        "Organiza la respuesta en tres partes claras y usa conectores para pasar de una a otra.",
+        "Muestra vocabulario descriptivo preciso y combina tiempos (pasado, present perfect, condicionales).",
+        "Cierra con una reflexión sobre lo que ese lugar significa para ti hoy."
+      ],
+      "useful": [
+        "The place that springs to mind is...",
+        "I first went there when...",
+        "What struck me most was...",
+        "It's had a lasting impact on...",
+        "If it hadn't been for that place, I might never have..."
+      ],
+      "model": "The place that springs to mind is a small fishing village called Bahía Solano, on the Pacific coast of Colombia. I first went there when I was nineteen, as a volunteer on a project monitoring sea turtles, and I ended up staying for almost three months.\n\nWhat struck me most was the contrast with the city where I grew up. There were no roads connecting it to the rest of the country, so everything arrived by plane or boat, and the pace of life was completely different. People knew each other's names, children played on the beach until it got dark, and the rainforest came right down to the sea. At night, we patrolled the beach looking for turtles laying their eggs, which was one of the most moving things I've ever seen.\n\nIt's had a lasting impact on me in several ways. First, it made me far more aware of how fragile the natural world is, and that's one of the reasons I decided to study environmental science. Second, it taught me to appreciate a simpler way of living. I used to think I needed lots of things to be happy, but I was never happier than in that village, with almost nothing.\n\nIf it hadn't been for that place, I might never have found a career that I genuinely care about. I still try to go back every couple of years."
+    },
+    {
+      "id": "gep-c1-t2-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hará tres preguntas más abstractas relacionadas con el tema de la parte 2. Desarrolla tus ideas y justifica tu opinión (alrededor de un minuto por pregunta).",
+      "questions": [
+        "To what extent does the place where we grow up shape our personality?",
+        "Some people say that cities around the world are becoming increasingly similar. Is this a problem?",
+        "Should governments do more to encourage people to live in rural areas? How?"
+      ],
+      "prep": 0,
+      "talk": 60,
+      "tips_es": [
+        "Matiza tus opiniones (\"to a large extent\", \"up to a point\") en lugar de responder sí o no.",
+        "Considera varios puntos de vista antes de llegar a una conclusión.",
+        "Apoya tus ideas con ejemplos de Colombia u otros países."
+      ],
+      "useful": [
+        "To a large extent,...",
+        "Up to a point, but...",
+        "It could be argued that...",
+        "A case in point is...",
+        "Ultimately,..."
+      ],
+      "model": "To a large extent, I think it does, although it's only one factor among many. Growing up in a big city, for example, often makes people more independent and used to diversity, while people from small towns may have a stronger sense of community. That said, personality also depends on family, education and individual temperament, so it would be too simplistic to say that place determines who we become.\n\nUp to a point, yes. When every city centre has the same coffee chains and clothes shops, travelling becomes less interesting, and local businesses struggle to survive. A case in point is the historic centre of some Colombian cities, where traditional shops have been replaced by international brands. On the other hand, globalisation has also made cities more open and connected, and many local cultures remain remarkably resilient.\n\nI think they should, but not by simply offering money to people who move. What really keeps people in rural areas is good infrastructure: reliable internet, decent schools and access to healthcare. If those were in place, many young people, especially those who can work remotely, might choose to stay rather than migrate to the cities. Ultimately, rural areas need opportunities, not just incentives."
+    }
+  ]
+}

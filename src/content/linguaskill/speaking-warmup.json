@@ -38,5 +38,45 @@
       "What's your favourite kind of food?",
       "Where would you like to travel in the future?"
     ]
+  },
+  {
+    "id": "ls-sw-06",
+    "questions": [
+      "What's your name, and where do you live?",
+      "How long have you lived there?",
+      "What do you usually do in the evenings?"
+    ]
+  },
+  {
+    "id": "ls-sw-07",
+    "questions": [
+      "Can you describe the town or city where you grew up?",
+      "What do you like doing on holiday?",
+      "Do you prefer spending time indoors or outdoors? Why?"
+    ]
+  },
+  {
+    "id": "ls-sw-08",
+    "questions": [
+      "What do you do, or what are you studying?",
+      "What do you find most interesting about it?",
+      "How do you usually relax after a busy day?"
+    ]
+  },
+  {
+    "id": "ls-sw-09",
+    "questions": [
+      "Who do you spend most of your free time with?",
+      "What kind of films or series do you enjoy?",
+      "Is there a sport or activity you would like to try? Why?"
+    ]
+  },
+  {
+    "id": "ls-sw-10",
+    "questions": [
+      "How do you use English in your daily life?",
+      "What's the best way you've found to learn new words?",
+      "What are your plans for the next few years?"
+    ]
   }
 ]

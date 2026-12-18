@@ -18,6 +18,7 @@
  * the same freedoms as registered students; the teacher deletes the board when the class is over.
  */
 import { Relay, makeCode, type Envelope, type NetStatus } from '@/lib/relay';
+import { cleanRoom, POLL_MAX_OPTIONS, type RoomState } from './classroom';
 import {
   CARD_COLORS,
   CARD_SHAPES,
@@ -236,6 +237,8 @@ export interface GuestHostHooks {
   patchLink: (linkId: string, p: LinkPatch) => Promise<unknown>;
   unlink: (linkId: string) => Promise<unknown>;
   like: (cardId: string, guest: GuestInfo) => Promise<unknown>;
+  /** A guest's vote in the teacher's quick poll (see classroom.ts). */
+  vote?: (guest: GuestInfo, pollId: string, choice: number) => void;
 }
 
 type Out = { key?: string; to?: string; d: Wire };
@@ -261,6 +264,8 @@ export class GuestHost {
   /** Drawings on their way up: peer → pieces. */
   private uploads = new Map<string, { u: string; n: number; got: Map<number, string> }>();
   private boardId: string;
+  /** The teacher's poll, timer and wheel pick (classroom.ts), for the guests' phones. */
+  private room: RoomState | null = null;
 
   constructor(code: string, hooks: GuestHostHooks, boardId = '') {
     this.code = code;
@@ -305,6 +310,12 @@ export class GuestHost {
     this.offs.forEach((f) => f());
     // Give the last message a moment to leave before the socket closes.
     setTimeout(() => this.relay.close(), tellGuests ? 250 : 0);
+  }
+
+  /** The classroom tools changed: tell the guests. */
+  setRoom(s: RoomState | null) {
+    this.room = s;
+    this.enqueue({ key: 'room', d: { k: 'room', s } });
   }
 
   /** The board changed: send it to the guests (throttled). */
@@ -428,6 +439,7 @@ export class GuestHost {
       this.guests.set(peer, { peer, tag: guestTag(peer), name, online: true, posts: g?.posts ?? 0, lastPost: g?.lastPost ?? 0, hits: 0, hitsAt: 0 });
       this.bump();
       this.sendSnap(peer);
+      if (this.room) this.enqueue({ key: `room:${peer}`, to: peer, d: { k: 'room', s: this.room } });
       this.update();
       return;
     }
@@ -456,6 +468,12 @@ export class GuestHost {
       g.hits = 0;
     }
     if (++g.hits > HITS_PER_10S) return;
+    // A vote in the quick poll: no answer (the totals come back with the room state), and it works on a locked board.
+    if (d.k === 'vote') {
+      const c = Number(d.c);
+      if (Number.isInteger(c) && c >= 0 && c < POLL_MAX_OPTIONS) this.hooks.vote?.(g, String(d.p ?? '').slice(0, 24), c);
+      return;
+    }
     const nonce = String(d.nonce ?? '').slice(0, 20);
     const b = this.hooks.bundle();
     const fail = (msg: string) => this.reply(peer, { k: 'res', nonce, ok: false, msg });
@@ -636,6 +654,8 @@ export class GuestClient {
   net: NetStatus = 'connecting';
   status: GuestStatus = 'joining';
   snap: GuestSnap | null = null;
+  /** The teacher's poll, timer and wheel pick. */
+  room: RoomState | null = null;
   images: Record<string, { rev: string; url: string }> = {};
   private parts = new Map<number, { n: number; got: Map<number, string> }>();
   private pending = new Map<string, (r: { ok: boolean; id?: string; msg?: string }) => void>();
@@ -751,6 +771,10 @@ export class GuestClient {
   unlink(link: string) {
     return this.ask({ k: 'unlink', link });
   }
+  /** A vote in the teacher's quick poll (the totals come back with the room state). */
+  vote(pollId: string, choice: number) {
+    if (this.status === 'on') this.relay.send({ k: 'vote', p: pollId, c: choice }, 'host');
+  }
   private setImage(id: string, url: string) {
     this.images = { ...this.images, [id]: { rev: 'local', url } };
     this.bump();
@@ -818,6 +842,10 @@ export class GuestClient {
         }
         break;
       }
+      case 'room':
+        this.room = d.s ? cleanRoom(d.s) : null;
+        this.bump();
+        break;
       case 'off':
         this.status = 'off';
         this.bump();

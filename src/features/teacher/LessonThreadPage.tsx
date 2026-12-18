@@ -9,10 +9,12 @@ import { useClass } from './useClass';
 
 const ThreadApp = lazy(() => import('./thread/ThreadApp'));
 const ClassicThread = lazy(() => import('./thread/ClassicThread'));
+const CentralApp = lazy(() => import('./thread/central/CentralApp'));
 
 /**
- * Hilo de la clase (solo docentes). v2 por defecto: contexto puente + plan PPP editable
- * (docs/hilo-clase-v2.md). `?v=1` abre el modo clásico (un texto central y un capítulo por punto).
+ * Hilo de la clase (solo docentes). Por defecto, la clase mezclada con tema central
+ * (docs/hilo-central.md): cada estudiante con su tema y su nivel, todos en la misma historia.
+ * `?modo=ppp` abre el plan por etapas v2 (docs/hilo-clase-v2.md) y `?v=1` el modo clásico.
  */
 export default function LessonThreadPage() {
   const { isTeacher } = useClass();
@@ -29,5 +31,5 @@ export default function LessonThreadPage() {
         </Card>
       </Page>
     );
-  return <Suspense fallback={<PageLoader />}>{sp.get('v') === '1' ? <ClassicThread /> : <ThreadApp />}</Suspense>;
+  return <Suspense fallback={<PageLoader />}>{sp.get('v') === '1' ? <ClassicThread /> : sp.get('modo') === 'ppp' ? <ThreadApp /> : <CentralApp />}</Suspense>;
 }

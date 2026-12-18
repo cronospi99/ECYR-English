@@ -5,15 +5,42 @@
  * there are enough items for every full practice test, multiple-choice keys
  * are valid and balanced, error-identification sentences have exactly four
  * underlined parts and fill-in-the-blank sentences exactly one blank.
+ * Full practice tests cut every bank by position (test n = set n of each
+ * part), so the items that already existed must never change: the start of
+ * every bank is checked against a frozen fingerprint, and so are the items of
+ * Practice Tests 1–4 (their refs and history depend on them).
  * npm run test:itep
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src/content/itep');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(DIR, `${f}.json`), 'utf8'));
-const MOCKS = Number(/ITEP_MOCKS = (\d+)/.exec(fs.readFileSync(path.join(DIR, 'index.ts'), 'utf8'))?.[1] ?? 0);
+const INDEX = fs.readFileSync(path.join(DIR, 'index.ts'), 'utf8');
+const MOCKS = Number(/ITEP_MOCKS = (\d+)/.exec(INDEX)?.[1] ?? 0);
+const EXPECTED_MOCKS = 6;
+const TASKS = ['fill-blank', 'error-id', 'short-talks', 'conversation', 'lecture', 'reading-1', 'reading-2', 'writing-1', 'writing-2', 'speaking-1', 'speaking-2'];
+/** Same cut as itepSets() in index.ts: flat banks by the real part size, the rest one item per set. */
+const SET_SIZE = { 'fill-blank': 13, 'error-id': 12, 'short-talks': 4 };
+const hash = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+/** Items that existed before Practice Tests 5 and 6: [how many, fingerprint of that prefix]. Never edit these. */
+const FROZEN = {
+  'fill-blank': [52, '78246f60cb9f80ae'],
+  'error-id': [48, '999033063af5e006'],
+  'short-talks': [24, 'b29ca61f2bfa26ff'],
+  conversation: [6, '48807d54e0511b39'],
+  lecture: [6, 'bdb11971a73aac15'],
+  'reading-1': [6, 'e7cc2bea793511e7'],
+  'reading-2': [6, '307563e0ce842dca'],
+  'writing-1': [8, '7c4b86077d4026b3'],
+  'writing-2': [8, 'c3f94478be523a72'],
+  'speaking-1': [12, '5f2cae9c02ecbdcd'],
+  'speaking-2': [8, '4a69e224b30f37ea'],
+};
+/** Item ids of Practice Tests 1–4, part by part (refs itep:mock:test-1…4). */
+const FROZEN_MOCKS = { 1: '45cca4e849ea171c', 2: '04d06c20f27500f1', 3: 'b3049a75dbdea403', 4: 'c2c129ada09bfdc1' };
 let errors = 0;
 const fail = (m) => (errors++, console.error(`✗ ${m}`));
 const ids = new Set();
@@ -46,6 +73,33 @@ const lines = (where, ls) => {
 };
 
 if (MOCKS < 1) fail('index.ts: no se encontró ITEP_MOCKS');
+if (MOCKS !== EXPECTED_MOCKS) fail(`index.ts: ITEP_MOCKS = ${MOCKS}, se esperan ${EXPECTED_MOCKS} simulacros`);
+const sizes = /ITEP_SET_SIZE[^=]*=\s*\{([^}]*)\}/.exec(INDEX)?.[1] ?? '';
+for (const [t, n] of Object.entries(SET_SIZE)) if (!new RegExp(`'${t}':\\s*${n}\\b`).test(sizes)) fail(`index.ts: ITEP_SET_SIZE de ${t} debe seguir siendo ${n}`);
+
+// Existing items unchanged and every full practice test complete
+{
+  const banks = Object.fromEntries(TASKS.map((t) => [t, load(t)]));
+  for (const t of TASKS) {
+    const [n, h] = FROZEN[t];
+    if (banks[t].length < n) fail(`${t}: tiene ${banks[t].length} ítems, antes tenía ${n} (no se pueden borrar)`);
+    else if (hash(banks[t].slice(0, n)) !== h) fail(`${t}: cambió alguno de los primeros ${n} ítems (solo se puede agregar al final)`);
+  }
+  const used = new Map();
+  for (let test = 1; test <= MOCKS; test++) {
+    const parts = TASKS.map((t) => {
+      const size = SET_SIZE[t] ?? 1;
+      const items = banks[t].slice((test - 1) * size, test * size);
+      if (items.length !== size) fail(`Practice Test ${test}: a ${t} le faltan ítems (${items.length} de ${size})`);
+      return items.map((x) => x.id);
+    });
+    for (const i of parts.flat()) {
+      if (used.has(i)) fail(`Practice Test ${test}: ${i} ya está en el Practice Test ${used.get(i)}`);
+      used.set(i, test);
+    }
+    if (FROZEN_MOCKS[test] && hash(parts) !== FROZEN_MOCKS[test]) fail(`Practice Test ${test}: cambiaron sus ítems (su historial dejaría de corresponder)`);
+  }
+}
 
 // Grammar
 {
@@ -145,3 +199,4 @@ if (errors) {
   process.exit(1);
 }
 console.log(`iTEP: ${ids.size} ítems, ${MOCKS} simulacros completos, todo en orden`);
+console.log(`  ${TASKS.map((t) => `${t} ${load(t).length}`).join(' · ')}`);

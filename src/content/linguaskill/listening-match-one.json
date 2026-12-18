@@ -353,5 +353,481 @@
       "Pese al costo económico, eso \"never made me wonder whether I'd done the right thing\" (descarta la opción del dinero); le frustra haberse quedado una década más: desearía haber cambiado antes.",
       "Lo inesperado fue la libertad: \"I decide which assignments to accept and when\", algo impensable en la redacción. Tiene más control sobre su tiempo."
     ]
+  },
+  {
+    "id": "ls-lm-06",
+    "level": "A2",
+    "title": "A new hobby",
+    "context": "You will hear five people talking about a hobby they started recently.",
+    "question": "Why did each speaker start their hobby?",
+    "speakers": [
+      [
+        {
+          "speaker": "Lina",
+          "voice": "female",
+          "text": "I started painting last year. My doctor didn't tell me to do it or anything like that. My best friend gave me some paints for my birthday, and I didn't want to waste her present. Now I paint every Sunday afternoon."
+        }
+      ],
+      [
+        {
+          "speaker": "Diego",
+          "voice": "male",
+          "text": "I sit at a computer all day at work, and I was getting really tired of it. I wanted to do something with my body, so I joined a climbing club near my flat. It's hard, but I love it."
+        }
+      ],
+      [
+        {
+          "speaker": "Valeria",
+          "voice": "female",
+          "text": "I moved to Pereira for my job, and I didn't know anybody here. So I joined a choir. I can't sing very well, but the people are really friendly, and now I have lots of new friends."
+        }
+      ],
+      [
+        {
+          "speaker": "Tomás",
+          "voice": "male",
+          "text": "I began growing vegetables on my balcony because tomatoes and peppers were so expensive at the supermarket. I don't save very much money, really, but they taste much better."
+        }
+      ],
+      [
+        {
+          "speaker": "Sara",
+          "voice": "female",
+          "text": "My grandmother made beautiful bags and scarves, and before she died she taught me to knit. I do it now because it helps me remember her. I'm slow, but I've made two scarves already."
+        }
+      ]
+    ],
+    "options": [
+      "to meet new people",
+      "to save money on food",
+      "to get some exercise",
+      "to use a gift",
+      "to win a competition",
+      "to remember a family member",
+      "to help them sleep better",
+      "because a doctor suggested it"
+    ],
+    "answers": [
+      3,
+      2,
+      0,
+      1,
+      5
+    ],
+    "explain_es": [
+      "Su amiga le regaló pinturas \"and I didn't want to waste her present\": usar un regalo. Dice claramente que el médico no se lo pidió.",
+      "Pasa el día frente al computador y \"I wanted to do something with my body\": hacer ejercicio.",
+      "Se mudó y no conocía a nadie, así que entró a un coro; ahora tiene \"lots of new friends\".",
+      "Empezó porque los tomates y pimientos \"were so expensive at the supermarket\": quería ahorrar en comida, aunque admite que no ahorra mucho.",
+      "Su abuela le enseñó a tejer y \"it helps me remember her\": recordar a un familiar."
+    ]
+  },
+  {
+    "id": "ls-lm-07",
+    "level": "A2",
+    "title": "A new home",
+    "context": "You will hear five people talking about the place they moved to.",
+    "question": "What does each speaker like most about their new home?",
+    "speakers": [
+      [
+        {
+          "speaker": "Andrea",
+          "voice": "female",
+          "text": "Our old flat was very dark, and we always had the lights on. In the new one, there are big windows in every room, so it's bright all day. It's a bit smaller, but I don't mind."
+        }
+      ],
+      [
+        {
+          "speaker": "Julián",
+          "voice": "male",
+          "text": "The house isn't very modern, and the kitchen is old. But it's only five minutes from my office on foot. Before, I spent an hour on the bus every morning. Now I have more time to sleep!"
+        }
+      ],
+      [
+        {
+          "speaker": "Mónica",
+          "voice": "female",
+          "text": "What I love is the garden. It's not very big, but my children can play outside and our dog has space to run. In the old flat, we had to go to the park every day."
+        }
+      ],
+      [
+        {
+          "speaker": "Ricardo",
+          "voice": "male",
+          "text": "The building is on a busy street, so it isn't very quiet. But my neighbours are fantastic. On my first day, the lady next door brought me a cake, and now we often have coffee together."
+        }
+      ],
+      [
+        {
+          "speaker": "Paola",
+          "voice": "female",
+          "text": "From my balcony I can see the mountains. In the morning, I drink my coffee there and look at them. It's beautiful. The flat is a bit far from the city centre, but that view is worth it."
+        }
+      ]
+    ],
+    "options": [
+      "the view",
+      "the neighbours",
+      "the low rent",
+      "the natural light",
+      "the quiet street",
+      "the outdoor space",
+      "the modern kitchen",
+      "the short journey to work"
+    ],
+    "answers": [
+      3,
+      7,
+      5,
+      1,
+      0
+    ],
+    "explain_es": [
+      "Antes el apartamento era oscuro; ahora hay ventanas grandes \"so it's bright all day\": la luz natural.",
+      "La cocina es vieja, pero queda \"only five minutes from my office on foot\": el trayecto corto al trabajo.",
+      "\"What I love is the garden\": los niños y el perro pueden estar afuera.",
+      "La calle es ruidosa (\"it isn't very quiet\"), pero \"my neighbours are fantastic\".",
+      "Desde el balcón ve las montañas y \"that view is worth it\"."
+    ]
+  },
+  {
+    "id": "ls-lm-08",
+    "level": "B1",
+    "title": "Starting university",
+    "context": "You will hear five students giving advice to people who are about to start university.",
+    "question": "What advice does each speaker give?",
+    "speakers": [
+      [
+        {
+          "speaker": "Camilo",
+          "voice": "male",
+          "text": "In my first term I said yes to every party and every club, and by November I was exhausted and behind with my work. You don't have to do everything at once. Pick two or three things you really care about and do them properly."
+        }
+      ],
+      [
+        {
+          "speaker": "Isabel",
+          "voice": "female",
+          "text": "Lots of people are too shy to speak to their lecturers, but they have office hours for a reason. When I was stuck on my first essay, I went to see my tutor, and twenty minutes with her saved me days of stress. Don't be afraid to ask."
+        }
+      ],
+      [
+        {
+          "speaker": "Kevin",
+          "voice": "male",
+          "text": "Nobody tells you how expensive everything is. Books, transport, photocopies, lunch every day, it all adds up. I'd say, sit down in the first week and work out exactly how much you can spend each month. Then stick to it."
+        }
+      ],
+      [
+        {
+          "speaker": "Natalia",
+          "voice": "female",
+          "text": "I chose my course because my parents thought it was a good idea, and I was miserable for a year. If you realise early on that it's not right for you, talk to someone and change. It's much easier in the first year than later."
+        }
+      ],
+      [
+        {
+          "speaker": "Hugo",
+          "voice": "male",
+          "text": "Everyone says take good notes in lectures, but honestly, the most useful thing I did was join a study group. Explaining things to other people is the best way to check you really understand them, and it makes revision far less lonely."
+        }
+      ]
+    ],
+    "options": [
+      "Don't try to do too many activities.",
+      "Make a budget.",
+      "Study with other students.",
+      "Ask teaching staff for help.",
+      "Live near the university.",
+      "Change course if you need to.",
+      "Get a part-time job.",
+      "Take detailed notes in class."
+    ],
+    "answers": [
+      0,
+      3,
+      1,
+      5,
+      2
+    ],
+    "explain_es": [
+      "Camilo dice que no hay que hacerlo todo a la vez: \"Pick two or three things you really care about\".",
+      "Isabel recomienda ir a las horas de atención: \"Don't be afraid to ask\" a los profesores.",
+      "Kevin aconseja calcular \"exactly how much you can spend each month\": hacer un presupuesto. No habla de trabajar.",
+      "Natalia: si la carrera no es para ti, \"talk to someone and change\".",
+      "Hugo menciona tomar apuntes, pero dice que lo más útil fue \"join a study group\". Tomar apuntes es la trampa."
+    ]
+  },
+  {
+    "id": "ls-lm-09",
+    "level": "B2",
+    "title": "Changing careers",
+    "context": "You will hear five people talking about why they left one career for another.",
+    "question": "What was the main reason each speaker changed career?",
+    "speakers": [
+      [
+        {
+          "speaker": "Gloria",
+          "voice": "female",
+          "text": "I was a lawyer for twelve years, and the salary was excellent, so people thought I was mad to leave. But I'd reached a point where I could predict every day of the next twenty years. Retraining as a primary teacher meant starting from scratch, and that was exactly what I needed. Every day is different now."
+        }
+      ],
+      [
+        {
+          "speaker": "Martín",
+          "voice": "male",
+          "text": "I loved working as a chef, I really did. The problem was that restaurants are busiest when everyone else is free, evenings, weekends, holidays. When my daughter was born, I realised I'd miss most of her childhood, so I moved into teaching cookery at a college, with normal hours."
+        }
+      ],
+      [
+        {
+          "speaker": "Yolanda",
+          "voice": "female",
+          "text": "I worked in marketing for an oil company and, to be fair, the people were great. But I found it harder and harder to promote something I didn't believe in. Now I do the same kind of work for an environmental charity. I earn less, but I sleep better."
+        }
+      ],
+      [
+        {
+          "speaker": "Esteban",
+          "voice": "male",
+          "text": "Journalism was my dream job, but the newspaper I worked for was closing departments every year. After the third round of redundancies, I could see where it was going. I took a course in data analysis and found a job before mine disappeared. Ironically, I still write, just reports instead of articles."
+        }
+      ],
+      [
+        {
+          "speaker": "Carmen",
+          "voice": "female",
+          "text": "I'd been an engineer for years, and I was good at it. But I'd always spent my free time making furniture, and friends kept asking me to make things for them. Eventually the orders were coming in faster than I could deal with at weekends, so I took the risk and turned my hobby into a business."
+        }
+      ]
+    ],
+    "options": [
+      "They felt their industry had no future.",
+      "They wanted to earn more money.",
+      "Their values didn't match their employer's work.",
+      "They wanted more time with their family.",
+      "They were bored by a predictable routine.",
+      "They were offered a job abroad.",
+      "A hobby became too successful to ignore.",
+      "They had problems with their manager."
+    ],
+    "answers": [
+      4,
+      3,
+      2,
+      0,
+      6
+    ],
+    "explain_es": [
+      "Gloria podía \"predict every day of the next twenty years\" y quería empezar de cero: estaba aburrida de la rutina. El buen salario es lo que dejó, no la razón.",
+      "Los restaurantes trabajan cuando los demás descansan y, al nacer su hija, \"I'd miss most of her childhood\": quería tiempo con su familia.",
+      "Le costaba \"promote something I didn't believe in\": sus valores no coincidían con los de la empresa. Dice que la gente era genial, así que no hubo problemas con jefes.",
+      "El periódico cerraba departamentos cada año y \"I could see where it was going\": veía que su sector no tenía futuro.",
+      "Los pedidos de muebles llegaban \"faster than I could deal with at weekends\": su pasatiempo tuvo demasiado éxito."
+    ]
+  },
+  {
+    "id": "ls-lm-10",
+    "level": "B2",
+    "title": "Volunteering abroad",
+    "context": "You will hear five people talking about a period of volunteering in another country.",
+    "question": "What surprised each speaker most?",
+    "speakers": [
+      [
+        {
+          "speaker": "Laura",
+          "voice": "female",
+          "text": "I went to Kenya to help build a school, imagining I'd be doing heavy physical work all day. In fact, the local builders did most of that far better than we could. What we were really useful for was teaching English to the children in the afternoons, which nobody had mentioned before we arrived."
+        }
+      ],
+      [
+        {
+          "speaker": "Ignacio",
+          "voice": "male",
+          "text": "I spent three months on a turtle conservation project in Costa Rica. I'd expected to feel homesick, but I was too busy. What genuinely shocked me was how much rubbish washed up on the beach every single morning. We'd clean it all, and the next day it was back."
+        }
+      ],
+      [
+        {
+          "speaker": "Mei",
+          "voice": "female",
+          "text": "Before going to Peru, I took intensive Spanish classes, so I assumed communicating would be easy. It wasn't, because in the village most people spoke Quechua as their first language. I ended up learning more Quechua phrases than I used Spanish."
+        }
+      ],
+      [
+        {
+          "speaker": "Owen",
+          "voice": "male",
+          "text": "Everyone warned me that volunteering in Nepal would be tough, with basic food and no hot water. That was all true, and I didn't mind. What I wasn't prepared for was how hard it would be to come home. For weeks afterwards, my old life felt strangely empty."
+        }
+      ],
+      [
+        {
+          "speaker": "Patricia",
+          "voice": "female",
+          "text": "I volunteered at a hospital in Ghana, and I'd assumed the staff would be short of skills. Quite the opposite. The nurses were incredibly experienced and resourceful. What they were short of was basic equipment. I learned far more from them than they learned from me."
+        }
+      ]
+    ],
+    "options": [
+      "the amount of pollution they saw",
+      "the language people actually spoke",
+      "the type of work they ended up doing",
+      "feeling lonely during the trip",
+      "the difficulty of returning home",
+      "the skill of the local professionals",
+      "the cost of the programme",
+      "the quality of the food"
+    ],
+    "answers": [
+      2,
+      0,
+      1,
+      4,
+      5
+    ],
+    "explain_es": [
+      "Esperaba trabajo físico pesado, pero lo útil fue \"teaching English to the children\": le sorprendió el tipo de trabajo.",
+      "Esperaba extrañar su casa (no pasó); lo que \"genuinely shocked me\" fue la basura en la playa cada mañana: la contaminación.",
+      "Estudió español, pero en el pueblo \"most people spoke Quechua\": el idioma que realmente hablaban.",
+      "Las condiciones duras no le molestaron; no estaba preparado para \"how hard it would be to come home\".",
+      "Creía que al personal le faltaban habilidades, pero \"the nurses were incredibly experienced\": le sorprendió la habilidad de los profesionales locales. Lo que faltaba era equipo."
+    ]
+  },
+  {
+    "id": "ls-lm-11",
+    "level": "C1",
+    "title": "Working remotely",
+    "context": "You will hear five people talking about how working remotely has affected them.",
+    "question": "What point does each speaker make about remote work?",
+    "speakers": [
+      [
+        {
+          "speaker": "Beatriz",
+          "voice": "female",
+          "text": "The assumption was that I'd be less productive at home, and my manager clearly expected to catch me out. In fact my output went up. What nobody anticipated was that I'd find it almost impossible to stop. With the laptop on the kitchen table, the working day just never seemed to end."
+        }
+      ],
+      [
+        {
+          "speaker": "Rafael",
+          "voice": "male",
+          "text": "For me the change has been about where I live rather than how I work. I moved back to my hometown in Boyacá, where rent is a fraction of what I was paying in Bogotá. The work itself is much the same, but my quality of life is incomparable."
+        }
+      ],
+      [
+        {
+          "speaker": "Sophie",
+          "voice": "female",
+          "text": "I'd been told for years that I wasn't ready for promotion, and I suspect working from home has made that worse. When you're not physically in the office, decisions get made in corridor conversations you're simply not part of. My work is visible, but I'm not."
+        }
+      ],
+      [
+        {
+          "speaker": "Alejandro",
+          "voice": "male",
+          "text": "People talk about loneliness, but that's not been my experience. I've joined a running club, I see neighbours I never used to meet, and I have lunch with my partner. If anything, my social life is richer now than it was when I was commuting two hours a day."
+        }
+      ],
+      [
+        {
+          "speaker": "Teresa",
+          "voice": "female",
+          "text": "I manage a team of eight, and the hardest part has been training new staff. Experienced people adapt fine, but a graduate who joins remotely misses out on all the little things you pick up by overhearing colleagues. I've had to be much more deliberate about mentoring."
+        }
+      ]
+    ],
+    "options": [
+      "It has made it harder to separate work from home life.",
+      "It has improved their social life.",
+      "It has allowed them to live somewhere cheaper.",
+      "It has made them less productive.",
+      "It may have harmed their career progress.",
+      "It has made learning on the job more difficult for newcomers.",
+      "It has reduced the cost of equipment for their company.",
+      "It has made communication with clients easier."
+    ],
+    "answers": [
+      0,
+      2,
+      4,
+      1,
+      5
+    ],
+    "explain_es": [
+      "Su productividad subió (no bajó, que es la trampa), pero \"the working day just never seemed to end\": le cuesta separar trabajo y vida personal.",
+      "Volvió a su pueblo en Boyacá, \"where rent is a fraction of what I was paying\": vivir en un lugar más barato.",
+      "Las decisiones se toman en conversaciones de pasillo y \"My work is visible, but I'm not\": puede haber afectado su ascenso.",
+      "Niega la soledad: \"my social life is richer now\".",
+      "Lo más difícil es formar a los nuevos, que se pierden lo que se aprende \"by overhearing colleagues\"."
+    ]
+  },
+  {
+    "id": "ls-lm-12",
+    "level": "C1",
+    "title": "The role of museums",
+    "context": "You will hear five people giving their views on museums today.",
+    "question": "What does each speaker think museums should do?",
+    "speakers": [
+      [
+        {
+          "speaker": "Gabriel",
+          "voice": "male",
+          "text": "Museums have got obsessed with screens and touch panels, as if visitors can't concentrate for more than thirty seconds. I'd rather they trusted the objects. Put fewer things on display, light them beautifully and give people the space to simply look. The interactive stuff dates terribly anyway."
+        }
+      ],
+      [
+        {
+          "speaker": "Ana María",
+          "voice": "female",
+          "text": "A huge proportion of what museums own is sitting in storerooms that the public will never see. I'd like to see far more of it lent to schools, libraries and town halls in smaller places. Not everyone can travel to a capital city to see their own heritage."
+        }
+      ],
+      [
+        {
+          "speaker": "Peter",
+          "voice": "male",
+          "text": "There's a lot of debate about returning objects that were taken from other countries in colonial times, and I think the argument for doing so is overwhelming in many cases. Museums that refuse are clinging to a version of history that simply doesn't hold up any more."
+        }
+      ],
+      [
+        {
+          "speaker": "Luisa",
+          "voice": "female",
+          "text": "Ticket prices are the elephant in the room. You can have the most inclusive exhibitions imaginable, but if a family of four has to pay a day's wages to get in, they won't come. Free entry, at least one day a week, should be the minimum."
+        }
+      ],
+      [
+        {
+          "speaker": "Javier",
+          "voice": "male",
+          "text": "What I'd like is for museums to stop presenting history as settled. Labels tend to tell you what to think about an object in a single authoritative voice. I'd much prefer to read several perspectives, including from the communities the objects came from, and decide for myself."
+        }
+      ]
+    ],
+    "options": [
+      "show more varied interpretations of their collections",
+      "rely less on digital technology",
+      "make their collections available outside their buildings",
+      "return objects to their countries of origin",
+      "reduce the cost of visiting",
+      "open for longer hours",
+      "focus on attracting tourists",
+      "employ more specialist staff"
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    "explain_es": [
+      "Critica las pantallas y paneles táctiles y prefiere \"trusted the objects\": depender menos de la tecnología digital.",
+      "Gran parte de las colecciones está en bodegas; quiere que se presten a colegios y bibliotecas de lugares pequeños: llevarlas fuera de sus edificios.",
+      "Dice que el argumento para devolver objetos tomados en la época colonial \"is overwhelming\".",
+      "\"Ticket prices are the elephant in the room\": pide entrada gratis al menos un día a la semana, es decir, bajar el costo.",
+      "Quiere varias perspectivas en lugar de \"a single authoritative voice\": interpretaciones más variadas."
+    ]
   }
 ]

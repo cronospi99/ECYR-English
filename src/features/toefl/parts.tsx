@@ -40,7 +40,7 @@ export function Mcq({
         <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full px-1.5 text-[12.5px] font-bold text-white" style={{ background: deep(color) }}>
           {n}
         </span>
-        <span>{q.q}</span>
+        <span className="whitespace-pre-line">{q.q}</span>
       </legend>
       <div className="grid gap-2">
         {q.options.map((o, i) => {
@@ -101,6 +101,7 @@ export function ListenPlayer({
   label = 'Escuchar',
   onPlayed,
   compact = false,
+  exhausted = 'En el examen real se escucha una sola vez.',
 }: {
   lines: ListeningLine[];
   color: string;
@@ -108,6 +109,8 @@ export function ListenPlayer({
   label?: string;
   onPlayed?: () => void;
   compact?: boolean;
+  /** Shown when the plays are used up. */
+  exhausted?: string;
 }) {
   const [plays, setPlays] = useState(0);
   const [line, setLine] = useState(-1);
@@ -160,7 +163,7 @@ export function ListenPlayer({
         </div>
         <p className="text-label-2 mt-1 text-[12.5px]">
           <Headphones size={12} className="mr-1 inline align-[-1px]" />
-          {left > 0 ? `${left} ${left === 1 ? 'escucha disponible' : 'escuchas disponibles'}` : 'En el examen real se escucha una sola vez.'}
+          {left > 0 ? `${left} ${left === 1 ? 'escucha disponible' : 'escuchas disponibles'}` : exhausted}
         </p>
       </div>
     </div>

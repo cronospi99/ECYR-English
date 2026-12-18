@@ -1,5 +1,6 @@
 /* Registry of bingo packs: every src/content/event-bingo/<slug>.json (normalised, tolerant of both shapes). */
 import { themeFrom, type BItem, type BLang, type BPack, type BTheme, type Bi } from './types';
+import { preloadPackImages } from './images';
 
 const loaders = import.meta.glob('/src/content/event-bingo/*.json', { import: 'default' });
 const cache = new Map<string, Promise<BPack | null>>();
@@ -38,6 +39,7 @@ export function loadBingoPack(slug: string): Promise<BPack | null> {
   const key = Object.keys(loaders).find((k) => k.endsWith(`/${slug}.json`));
   if (!key) return Promise.resolve(null);
   let p = cache.get(slug);
-  if (!p) { p = (loaders[key] as () => Promise<unknown>)().then((raw) => normalizePack(slug, raw)); cache.set(slug, p); }
+  // The pack resolves once its pictures are loaded (or after a few seconds), so no card appears without its picture.
+  if (!p) { p = (loaders[key] as () => Promise<unknown>)().then((raw) => normalizePack(slug, raw)).then(async (pk) => { if (pk) await preloadPackImages(pk); return pk; }); cache.set(slug, p); }
   return p;
 }

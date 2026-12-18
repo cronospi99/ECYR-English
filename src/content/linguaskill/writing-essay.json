@@ -206,5 +206,109 @@
       "Ultimately, the problem is not … itself but …"
     ],
     "model": "It is hard to imagine the life of a teenager today without social media. Platforms like Instagram and TikTok shape how young people spend their free time, see themselves and communicate with others. While their effects are not entirely negative, I believe that, as they are currently designed, they do more harm than good.\n\nThere is growing evidence that heavy use of social media is linked to anxiety, poor sleep and low self-esteem. Young users constantly compare their ordinary lives with carefully edited images of others, and algorithms are designed to keep them scrolling for as long as possible. Cyberbullying adds to the problem, since insults and humiliation no longer stop at the school gate but follow victims into their bedrooms.\n\nTo be fair, social media also helps young people stay in touch with friends and family, including relatives who have emigrated to other countries. For teenagers who feel isolated, for example because of their identity or interests, online communities can offer understanding and support. Nevertheless, many experts warn that online contact is replacing, rather than complementing, face-to-face friendships.\n\nPerhaps the most overlooked benefit is educational. Countless channels explain science, history or languages in an engaging way, and some young people have launched businesses or found work by showing their talents online. However, these opportunities tend to benefit those who already have strong self-discipline, while many others simply consume entertainment without limits.\n\nUltimately, the problem is not the technology itself but the way it is designed and used. Unless platforms take greater responsibility for protecting young users, and schools and families teach digital literacy from an early age, the harm will continue to outweigh the good. With better regulation and education, however, the balance could easily shift."
+  },
+  {
+    "id": "ls-ws-09",
+    "part": 2,
+    "title": "Languages and translation apps",
+    "prompt": "Your class has been discussing technology and education. Your teacher has asked you to write an essay giving your opinion on the following statement: 'Now that translation apps are so advanced, learning a foreign language is no longer necessary.' Write at least 250 words.",
+    "points": [
+      "the quality of translation technology",
+      "communication and relationships with people",
+      "the benefits of language learning for the brain and for careers"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Deja clara tu postura desde la introducción (de acuerdo, en desacuerdo o parcialmente) y mantenla hasta la conclusión.",
+      "Dedica un párrafo a cada punto guía y menciónalo de forma explícita para que el evaluador lo vea.",
+      "Reconoce el argumento contrario (las apps son útiles) antes de refutarlo: eso muestra un nivel alto de argumentación.",
+      "Usa vocabulario preciso: 'nuance', 'misinterpret', 'rapport', 'cognitive', en lugar de palabras generales."
+    ],
+    "useful": [
+      "It is undeniable that …",
+      "Nevertheless, …",
+      "Even the most sophisticated …",
+      "What is more, …",
+      "For these reasons, I firmly believe that …"
+    ],
+    "model": "It is undeniable that translation technology has improved dramatically in recent years. With a smartphone, a traveller can now read a menu, ask for directions or even hold a basic conversation in dozens of languages. Some people conclude that learning a foreign language has become a waste of time. In my view, however, this conclusion is mistaken.\n\nFirstly, although translation apps are impressive, they remain far from perfect. They often struggle with humour, idioms and cultural references, and they can produce translations that are grammatically correct but sound unnatural or even rude. In situations where precision matters, such as a business negotiation or a medical appointment, relying entirely on an app can lead to serious misunderstandings.\n\nMore importantly, language is not only a tool for exchanging information. It is also a way of building relationships. Speaking to someone in their own language, even imperfectly, shows respect and creates a connection that no device can replicate. Conversations through an app tend to be slow and impersonal, and much of the warmth of real communication is lost.\n\nWhat is more, learning a language brings benefits that go far beyond communication. Research suggests that it improves memory and concentration, and it offers a deeper understanding of other cultures. In professional terms, employers continue to value candidates who can work in more than one language, precisely because these skills cannot be fully automated.\n\nNevertheless, translation apps clearly have a place. For a short holiday or an emergency, they are extremely useful, and they can even support language learners.\n\nFor these reasons, I firmly believe that learning foreign languages remains as valuable as ever. Technology can help us communicate, but it cannot replace the understanding that comes from truly knowing another language."
+  },
+  {
+    "id": "ls-ws-10",
+    "part": 2,
+    "title": "Fast fashion and the environment",
+    "prompt": "Your class has been discussing consumer habits. Your teacher has asked you to write an essay giving your opinion on the following statement: 'Clothing companies, not consumers, should be responsible for reducing the environmental damage caused by cheap fashion.' Write at least 250 words.",
+    "points": [
+      "the role of companies in producing cheap clothes",
+      "the choices and responsibilities of consumers",
+      "the role of governments"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "La afirmación contrapone empresas y consumidores: decide si la responsabilidad es de unos, de otros o compartida, y dilo desde el principio.",
+      "Trata los tres puntos guía en párrafos distintos, con un ejemplo concreto en cada uno.",
+      "Usa lenguaje de causa y efecto: 'This leads to…', 'As a consequence…', 'is largely due to…'.",
+      "En la conclusión, no repitas palabra por palabra la introducción: resume y matiza tu postura."
+    ],
+    "useful": [
+      "In recent years, …",
+      "There is no doubt that …",
+      "This is largely due to …",
+      "That said, consumers are not entirely blameless.",
+      "Ultimately, …"
+    ],
+    "model": "In recent years, cheap fashion has become a global phenomenon. Clothes are produced quickly, sold at very low prices and often thrown away after only a few uses. As a result, the fashion industry has become a major source of pollution and waste. While I agree that clothing companies bear the greatest responsibility for this problem, I believe that consumers and governments also have an important role to play.\n\nThere is no doubt that companies are at the centre of the problem. Their business model depends on producing enormous quantities of clothing as cheaply as possible, often using synthetic materials and processes that consume vast amounts of water. Since they design the products and control how they are made, they are in the best position to change things, for instance by using recycled fabrics or offering repair services.\n\nThat said, consumers are not entirely blameless. Many people buy far more clothes than they need, attracted by constant offers and new collections. By choosing fewer, better-quality items, buying second-hand or simply wearing clothes for longer, shoppers can reduce demand. However, it would be unfair to expect individuals to solve the problem alone, especially when cheaper options are often the only ones families can afford.\n\nThis is why governments must also intervene. Laws could require companies to report the environmental impact of their products, take back old clothes for recycling or pay a fee for the waste they create. Such measures would ensure that responsibility is shared fairly rather than left to individual choices.\n\nUltimately, the damage caused by cheap fashion is too large for any single group to solve. Companies should lead the change, but real progress will only come when businesses, consumers and governments act together."
+  },
+  {
+    "id": "ls-ws-11",
+    "part": 2,
+    "title": "Starting a career: big or small company?",
+    "prompt": "Your class has been discussing work and careers. Your teacher has asked you to write an essay giving your opinion on the following statement: 'Young people should start their careers in small companies rather than large ones.' Write at least 250 words.",
+    "points": [
+      "opportunities to learn new skills",
+      "salary and job security",
+      "future career prospects"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Presenta las ventajas de ambos tipos de empresa antes de concluir; un ensayo equilibrado es más convincente.",
+      "Usa un párrafo por punto guía y compara directamente: 'whereas', 'while', 'in contrast'.",
+      "Apoya tus ideas con ejemplos realistas (un amigo, un sector concreto, tu país).",
+      "Tu conclusión puede ser condicional ('it depends on…'), pero debe dar una respuesta clara."
+    ],
+    "useful": [
+      "Choosing where to begin a career is …",
+      "One clear advantage of … is that …",
+      "In contrast, …",
+      "On the other hand, it is worth remembering that …",
+      "In conclusion, I would argue that …"
+    ],
+    "model": "Choosing where to begin a career is one of the most important decisions a young person makes. Some argue that small companies provide the best start, while others prefer the stability of large organisations. In my opinion, both have advantages, but for most young people a small company offers a more valuable first experience.\n\nOne clear advantage of small companies is the opportunity to learn a wide range of skills. With fewer employees, new staff are often given real responsibility from the beginning and may be involved in everything from dealing with clients to planning projects. In contrast, graduates in large companies are frequently limited to a narrow role, at least in their first years.\n\nOn the other hand, it is worth remembering that large companies usually offer higher salaries, better benefits and greater job security. For young people with financial responsibilities, such as supporting their families or paying back student loans, this stability can be a decisive factor. Small businesses, by contrast, may be more vulnerable to economic difficulties.\n\nAs for future prospects, a well-known company name can certainly look impressive on a CV, and large organisations often have formal training programmes and clear paths to promotion. However, employers increasingly value practical experience and initiative, which are precisely the qualities that working in a small company tends to develop. Furthermore, people who start in small firms often build close relationships with managers who later recommend them.\n\nIn conclusion, I would argue that a small company is generally the better place to start, as it allows young people to learn quickly and discover their strengths. Nevertheless, the right choice ultimately depends on each person's circumstances and priorities."
+  },
+  {
+    "id": "ls-ws-12",
+    "part": 2,
+    "title": "Physical education at school",
+    "prompt": "Your class has been discussing the school curriculum. Your teacher has asked you to write an essay giving your opinion on the following statement: 'Physical education should have as much time in the school timetable as maths and languages.' Write at least 250 words.",
+    "points": [
+      "students' health and wellbeing",
+      "academic results",
+      "the limited time in the school day"
+    ],
+    "minWords": 250,
+    "tips_es": [
+      "Aclara qué significa 'as much time as': no es lo mismo pedir más educación física que igualarla a matemáticas e idiomas.",
+      "Trata cada punto guía en un párrafo y usa ejemplos concretos (horarios, edades, actividades).",
+      "Incluye una idea contraria y respóndela: muestra que consideraste ambos lados.",
+      "Usa estructuras variadas: condicionales ('If schools…, students would…'), pasivas y oraciones relativas."
+    ],
+    "useful": [
+      "The question of how school time should be divided …",
+      "It is widely accepted that …",
+      "Some might argue that …, but …",
+      "A more realistic approach would be …",
+      "To sum up, …"
+    ],
+    "model": "The question of how school time should be divided is a difficult one, as every subject seems important. Physical education is often given only one or two hours a week, far less than maths or languages. While I believe it deserves more time than it currently receives, I do not think it should be given exactly the same amount.\n\nIt is widely accepted that regular physical activity is essential for young people's health. Many children now spend hours in front of screens and rarely exercise outside school. Physical education classes can help them stay fit, develop coordination and learn to work as part of a team. For some students, school sport may be the only exercise they get.\n\nSome might argue that time spent on sport takes away from academic learning, but research suggests the opposite. Students who are physically active often concentrate better in class and show improved behaviour. A short period of exercise can make the rest of the school day more productive, so more physical education could actually support academic results.\n\nHowever, the school day is limited, and maths and languages are fundamental skills that students need in almost every area of life. Giving physical education the same number of hours would mean reducing the time for these subjects considerably, which could leave students less prepared for further study and work.\n\nA more realistic approach would be to increase physical education moderately, perhaps to three hours a week, and to encourage activity in other ways, such as active breaks between lessons and after-school sports clubs.\n\nTo sum up, physical education is clearly undervalued, but making it equal to maths and languages would go too far. A balanced timetable should give it more space without sacrificing core subjects."
   }
 ]

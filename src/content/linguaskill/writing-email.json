@@ -239,5 +239,129 @@
       "Let me know what you think."
     ],
     "model": "Hi Andrés,\nWhat a great idea! It would be fun to have a dance workshop where students teach each other a traditional dance from their country. People would actually take part instead of just watching, and it's a great way to make new friends.\nI'd be happy to help on the day. I could set up the food stalls in the morning, or teach a short salsa class, since I've been dancing for years.\nFor the closing party, how about calling it 'One World, One Night'? It shows that we're all celebrating together, wherever we come from.\nLet me know what you think!\nValeria"
+  },
+  {
+    "id": "ls-we-09",
+    "part": 1,
+    "title": "Reply to a friend about a visit",
+    "input": {
+      "from": "Sam Wilson",
+      "subject": "Coming to Colombia!",
+      "text": "Hi!\nGreat news: I've finally booked my flights, and I'll be in Colombia for two weeks in July! I'd love to spend a few days with you. What's the best city or area to visit near where you live? I'm also not sure what kind of clothes to pack, because I've heard the weather can be very different from one place to another. And is there anything you'd like me to bring you from home?\nSee you soon,\nSam"
+    },
+    "prompt": "Read the email from your friend Sam. Write an email to Sam. Write at least 50 words.",
+    "points": [
+      "Recommend a place to visit near where you live and say why.",
+      "Give Sam advice about what clothes to pack.",
+      "Say what you would like Sam to bring you, or say that you don't need anything."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Es un amigo, así que usa un tono informal: 'Hi Sam', contracciones y una despedida como 'Can't wait to see you!'.",
+      "Responde los tres puntos en el orden del enunciado, con una razón concreta en cada uno.",
+      "Usa lenguaje de recomendación y consejo: 'You should…', 'I'd recommend…', 'Make sure you…'.",
+      "Unas 100 palabras son suficientes; no hace falta más para la Parte 1."
+    ],
+    "useful": [
+      "That's fantastic news!",
+      "You should definitely visit …",
+      "Make sure you pack …",
+      "It would be great if you could bring …",
+      "Can't wait to see you!"
+    ],
+    "model": "Hi Sam,\nThat's fantastic news! You should definitely visit Salento. It's about an hour from my city, and it has colourful streets, coffee farms and the Cocora Valley, with its amazingly tall palm trees.\nAs for clothes, make sure you pack a warm jacket and a raincoat, because it can be cold and rainy in the mountains. But bring some T-shirts and shorts too, in case we go somewhere hotter.\nYou don't need to bring me anything, but if you can find some of that chocolate you sent me last year, I'd love it!\nCan't wait to see you!\nCamila"
+  },
+  {
+    "id": "ls-we-10",
+    "part": 1,
+    "title": "Reply to a hotel about a booking",
+    "input": {
+      "from": "Reservations Team, Hotel Mirador del Río",
+      "subject": "Your booking: 14–17 March",
+      "text": "Dear Guest,\nThank you for booking a double room with us from 14 to 17 March. To help us prepare for your stay, could you let us know your expected arrival time? Our restaurant also offers a special dinner for guests on Saturday evening, so please tell us if you would like to reserve a table. Finally, if you have any special requests for your room, we will do our best to help.\nKind regards,\nReservations Team"
+    },
+    "prompt": "Read the email from the hotel. Write an email to the hotel. Write at least 50 words.",
+    "points": [
+      "Say what time you expect to arrive and how you are travelling.",
+      "Say whether you would like to reserve a table for the Saturday dinner.",
+      "Make a special request for your room and explain why."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "El hotel escribe de forma formal: responde con 'Dear Reservations Team' y cierra con 'Kind regards' o 'Best regards'.",
+      "Sé claro y concreto: hora, número de personas, fecha de la cena.",
+      "Para pedir algo con cortesía usa 'Would it be possible to…?' o 'I would be grateful if…'.",
+      "No uses contracciones ni expresiones demasiado coloquiales."
+    ],
+    "useful": [
+      "Thank you for your email.",
+      "We expect to arrive at around …",
+      "We would like to reserve a table for …",
+      "Would it be possible to …?",
+      "I would be grateful if you could …"
+    ],
+    "model": "Dear Reservations Team,\nThank you for your email. We are driving from Bogotá and expect to arrive at around 4 pm on 14 March, although this may depend on the traffic.\nWe would be delighted to reserve a table for two for the special dinner on Saturday evening, if possible at around 8 pm.\nAs for a special request, would it be possible to have a quiet room away from the street? My husband is a very light sleeper, and we are hoping to rest during this trip.\nThank you in advance for your help.\nKind regards,\nAndrea Martínez"
+  },
+  {
+    "id": "ls-we-11",
+    "part": 1,
+    "title": "Reply to a colleague about a leaving party",
+    "input": {
+      "from": "Diego Restrepo, Accounts Department",
+      "subject": "Leaving party for Mónica",
+      "text": "Hi,\nAs you probably know, Mónica is leaving at the end of the month after fifteen years with the company. A few of us want to organise something to say goodbye. Would you prefer a lunch at a restaurant or something in the office after work? We're also collecting money for a present, so do you have any ideas about what we could get her? And would you be able to help with anything on the day?\nThanks,\nDiego"
+    },
+    "prompt": "Read the email from your colleague Diego. Write an email to Diego. Write at least 50 words.",
+    "points": [
+      "Say which type of event you prefer and why.",
+      "Suggest a present for Mónica.",
+      "Offer to help with something on the day."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Es un compañero de trabajo: tono semiformal y amable ('Hi Diego', 'Best wishes').",
+      "Da una razón para cada preferencia o sugerencia, relacionada con Mónica o con el equipo.",
+      "Para ofrecer ayuda usa 'I'd be happy to…', 'I could…', 'Let me know if…'.",
+      "Revisa que hayas cubierto los tres puntos antes de terminar."
+    ],
+    "useful": [
+      "Thanks for organising this.",
+      "I think … would be better, because …",
+      "How about …?",
+      "I'd be happy to …",
+      "Let me know if there's anything else I can do."
+    ],
+    "model": "Hi Diego,\nThanks for organising this. I think a lunch at a restaurant would be better, because more people could come, including colleagues from other departments who have worked with Mónica over the years.\nAs for a present, how about a nice plant for her garden and a photo album with messages from all of us? She's always talking about gardening, and I'm sure she'd love something personal.\nI'd be happy to collect the messages for the album and order the cake on the day.\nLet me know if there's anything else I can do.\nBest wishes,\nLaura"
+  },
+  {
+    "id": "ls-we-12",
+    "part": 1,
+    "title": "Reply to a course organiser",
+    "input": {
+      "from": "Clara Benítez, Community Education Centre",
+      "subject": "New evening courses",
+      "text": "Dear Student,\nWe are planning our programme of evening courses for next term, and we would value your opinion. Which course from this term did you find most useful, and why? We are also thinking of adding some new subjects. Is there a course you would like us to offer? Finally, our classes currently start at 6 pm. Would a different time suit you better?\nThank you for your help.\nClara Benítez"
+    },
+    "prompt": "Read the email from Clara, the course organiser. Write an email to Clara. Write at least 50 words.",
+    "points": [
+      "Say which course you found most useful and why.",
+      "Suggest a new course the centre could offer.",
+      "Say whether a different start time would suit you, and why."
+    ],
+    "minWords": 50,
+    "tips_es": [
+      "Clara escribe de forma formal: responde con 'Dear Clara' o 'Dear Ms Benítez' y una despedida formal.",
+      "Da ejemplos concretos de por qué el curso fue útil (qué aprendiste, cómo lo usas).",
+      "Justifica la sugerencia de curso nuevo: quién se beneficiaría.",
+      "Para la hora, explica tu situación (trabajo, transporte) en una o dos frases."
+    ],
+    "useful": [
+      "Thank you for asking for my opinion.",
+      "The course I found most useful was …",
+      "It would be great if the centre offered …",
+      "A later/earlier start would suit me better because …",
+      "I hope this is helpful."
+    ],
+    "model": "Dear Clara,\nThank you for asking for my opinion. The course I found most useful was Basic Accounting for Small Businesses. I run a small online shop, and I now feel much more confident managing my costs and preparing my tax documents.\nIt would be great if the centre offered a course on digital marketing, especially using social media to find customers. I think many people in the neighbourhood with small businesses would be interested.\nAs for the time, a start at 6.30 pm would suit me better, because I finish work at 6 and it takes me about twenty minutes to get to the centre.\nI hope this is helpful.\nBest regards,\nJorge Muñoz"
   }
 ]

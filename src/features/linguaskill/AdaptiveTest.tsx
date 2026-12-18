@@ -51,7 +51,7 @@ export function AdaptiveTest({ module }: { module: 'reading' | 'listening' }) {
   const keys = useMemo(() => [...new Set(plan)], [plan]);
   const { data: bank, error } = useAsync(() => loadLsMany(keys as (keyof LsBank)[]), [keys]);
   const mod = lsModule(module);
-  const back = { to: '/linguaskill', label: 'Linguaskill' };
+  const back = { to: '/linguaskill', label: 'Simulador Linguaskill' };
   const [run, setRun] = useState(0);
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!bank) return <Page back={back}><PageLoader /></Page>;
@@ -117,7 +117,7 @@ function Runner({ module, plan, bank, color, title, onRestart }: { module: 'read
 
   if (phase === 'intro')
     return (
-      <Page eyebrow="Linguaskill · test adaptativo" title={`${title} test`} back={{ to: '/linguaskill', label: 'Linguaskill' }}>
+      <Page eyebrow="Simulador Linguaskill · test adaptativo" title={`${title} test`} back={{ to: '/linguaskill', label: 'Simulador Linguaskill' }}>
         <Card className="relative overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full opacity-30 blur-3xl" style={{ background: color }} aria-hidden />
           <div className="relative">
@@ -156,7 +156,7 @@ function Runner({ module, plan, bank, color, title, onRestart }: { module: 'read
   const total = current ? current.blocks.reduce((a, b) => a + pointsOf(b), 0) : 0;
   const answered = answers.reduce((a, b) => a + answeredIn(b), 0);
   return (
-    <Page eyebrow={`Linguaskill · ${title}`} title={`Bloque ${done.length + 1} de ${plan.length}`} back={{ to: '/linguaskill', label: 'Salir' }} wide>
+    <Page eyebrow={`Simulador Linguaskill · ${title}`} title={`Bloque ${done.length + 1} de ${plan.length}`} back={{ to: '/linguaskill', label: 'Salir' }} wide>
       <div ref={top} className="scroll-mt-24">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <TimerPill left={left} total={seconds} color={color} />
@@ -201,7 +201,7 @@ function Report({ module, title, color, done, onRestart }: { module: 'reading' |
   const reduce = useReducedMotion();
 
   return (
-    <Page eyebrow="Linguaskill · resultado" title={`${title} test`} back={{ to: '/linguaskill', label: 'Linguaskill' }} wide>
+    <Page eyebrow="Simulador Linguaskill · resultado" title={`${title} test`} back={{ to: '/linguaskill', label: 'Simulador Linguaskill' }} wide>
       <Card className="relative mb-5 overflow-hidden p-5 sm:p-7">
         <div className="pointer-events-none absolute -top-20 -left-16 h-60 w-60 rounded-full opacity-30 blur-3xl" style={{ background: color }} aria-hidden />
         <div className="relative flex flex-wrap items-center gap-6">

@@ -70,5 +70,29 @@
     "title": "Why Iron Rusts",
     "topic": "chemistry",
     "text": "Rust forms when iron reacts with oxygen and water, producing a reddish compound that slowly weakens the metal. Unlike the thin layer that protects some other metals, rust is loose and allows moisture to reach the surface below. Salt speeds up the reaction, which is why cars in coastal areas often corrode faster. People protect iron objects by covering them with paint, oil, or a thin coat of zinc. These barriers keep air and water away and can extend the life of tools and structures for many years."
+  },
+  {
+    "id": "cw-13",
+    "title": "How Hail Forms",
+    "topic": "meteorology",
+    "text": "Hail forms inside tall storm clouds where strong winds carry raindrops high into the freezing upper air. There the drops turn into small pellets of ice that begin to fall toward the ground. Powerful currents of rising air often push these pellets back up, and each trip adds another layer of frozen water. When the stones finally become too heavy for the wind to support, they drop out of the cloud. Large hailstones can damage crops, cars, and roofs in just a few minutes, so forecasters watch these storms very carefully."
+  },
+  {
+    "id": "cw-14",
+    "title": "Coffee in the Mountains",
+    "topic": "agriculture",
+    "text": "Coffee plants grow best in mild mountain climates, which is one reason Colombia produces so much of it. At higher altitudes, cool nights slow the ripening of the red coffee cherries. This longer growing period gives the beans more time to develop sugars and complex flavors. Many farms in the Andes are small family businesses where workers pick the ripe cherries by hand. The steep slopes make machines difficult to use, but careful picking also improves quality because only the ripest fruit is selected."
+  },
+  {
+    "id": "cw-15",
+    "title": "Why Ships Float",
+    "topic": "physics",
+    "text": "A steel ship can float even though steel is much denser than water. The secret lies in the shape of the hull, which encloses a large volume of air. When a ship sits in the sea, it pushes aside a certain amount of water. The water pushes back with an upward force equal to the weight of the water that was moved. As long as this force matches the weight of the whole ship, the vessel stays on the surface, which is why engineers calculate loads so carefully."
+  },
+  {
+    "id": "cw-16",
+    "title": "The Language of Maps",
+    "topic": "geography",
+    "text": "Every flat map distorts the curved surface of the Earth in some way. Mapmakers must decide which features they want to keep accurate and which they are willing to change. Some maps preserve the true shapes of coastlines but greatly enlarge the countries near the poles. Others keep the correct size of each area but stretch the outlines of continents. Because no single map is perfect, students should always ask what purpose a particular map was designed to serve before they draw conclusions from it."
   }
 ]

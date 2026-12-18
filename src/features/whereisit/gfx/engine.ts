@@ -139,6 +139,9 @@ export class Engine {
   private sun = new T.DirectionalLight(0xffffff, 2.5);
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
+  /** Materials made for one scene's own set of patterns (the yard), keyed by that set (rebuilt with the shading grade). */
+  private detailMats = new Map<string, T.Material>();
+  private envIntensity = 0.6;
   private envKey = '';
   private envColors: [number, number, number] = [0xf4f6fa, 0xdedad2, 0x8a7d6c];
   /** high / ultra: the frame goes through ambient occlusion (GTAO) and a soft vignette; lower tiers draw straight */
@@ -257,9 +260,17 @@ export class Engine {
     this.mats.obj = uberMaterial({ scale: 6, bump: bump ? 0.6 : 0, cheap });
     this.shading = shading;
     if (old.stat === this.mats.stat) return false;
+    // the scenes' own pattern sets (the yard) follow the same grade
+    const oldDetail = new Map<T.Material, T.Material>();
+    for (const [key, m] of this.detailMats) {
+      const next = this.detailUber(key.split(',').map(Number));
+      oldDetail.set(m, next);
+      this.detailMats.set(key, next);
+    }
     const swap = (m: T.Mesh) => {
       if (m.material === old.stat) m.material = this.mats.stat;
       else if (m.material === old.obj) m.material = this.mats.obj;
+      else { const d = oldDetail.get(m.material as T.Material); if (d) m.material = d; }
     };
     this.root.traverse((o) => { if ((o as T.Mesh).isMesh) swap(o as T.Mesh); });
     for (const f of this.fronts.values()) {
@@ -268,6 +279,7 @@ export class Engine {
       prev.dispose();
     }
     old.stat.dispose(); old.obj.dispose();
+    for (const m of oldDetail.keys()) m.dispose();
     return true;
   }
 
@@ -298,6 +310,7 @@ export class Engine {
     // the prefiltered environment: none on 'low' (the hemisphere light fills in), 128 or 256 px faces above
     if (p.envSize > 0) this.makeEnvironment(this.envColors);
     else if (this.envTex) { this.envTex.dispose(); this.envTex = null; this.envKey = ''; this.scene.environment = null; }
+    this.scene.environmentIntensity = this.envBoost();
     this.hemi.intensity = this.hemiBase * (p.envSize === 0 ? 1.4 : p.envSize < 256 ? 1.15 : 1);
     // occlusion pass
     const want = p.ao && fxParam() !== 'off' ? `${p.ao.scale}/${p.ao.samples}` : '';
@@ -348,6 +361,11 @@ export class Engine {
     this.onLost?.();
   };
 
+  /** The scene's environment strength (its look's `envIntensity`), a touch richer on 'ultra'. */
+  private envBoost() {
+    return this.envIntensity * (this.prof.tier === 'ultra' ? 1.13 : 1);
+  }
+
   /**
    * The light that bounces around the scene, prefiltered with PMREM for the PBR reflections and the soft fill: a dome
    * coloured like the place (ceiling/sky above, walls/horizon around, floor/grass below) and two soft light panels
@@ -378,7 +396,7 @@ export class Engine {
       this.envTex = rt.texture;
       this.envKey = key;
       this.scene.environment = this.envTex;
-      this.scene.environmentIntensity = this.prof.tier === 'ultra' ? 0.68 : 0.6;
+      this.scene.environmentIntensity = this.envBoost();
       pm.dispose();
       env.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
     } catch (e) {
@@ -462,6 +480,32 @@ export class Engine {
   }
 
   // ------------------------------------------------------------------------------------------- scene
+  /**
+   * A static material carrying only the patterns this scene's geometry uses (the yard's own lawn, stone, hedge…), so
+   * its shader stays small. It follows the shading grade like the shared static material (relief only on high / ultra).
+   */
+  private detailMaterial(geos: [string, T.BufferGeometry][]): T.Material {
+    const used = new Set<number>([0]);
+    for (const [k, g] of geos) {
+      const a = g.getAttribute('pbr');
+      if (!a || k === 'glow' || k === 'glass') continue;
+      for (let i = 0; i < a.count; i++) used.add(Math.round(a.getZ(i)));
+    }
+    const ids = [...used].sort((x, y) => x - y);
+    const key = ids.join(',');
+    let m = this.detailMats.get(key);
+    if (!m) {
+      m = this.detailUber(ids);
+      this.detailMats.set(key, m);
+    }
+    return m;
+  }
+  /** The static material for a pattern set, at the current shading grade (cheap on 'low', relief on high / ultra). */
+  private detailUber(ids: number[]) {
+    const sh = Math.max(0, this.shading);
+    return uberMaterial({ scale: 1, bump: sh === 2 ? 1 : 0, room: true, cheap: sh === 0, ids });
+  }
+
   setScene(sc: SceneDef) {
     const key = `${sc.id}|${sc.anchors.length}`;
     if (key === this.sceneKey) return;
@@ -478,14 +522,18 @@ export class Engine {
       buildAnchor(b, f, w.kind, a.word);
       b.pop();
     });
+    const geos: [string, T.BufferGeometry][] = [];
     for (const k of b.keys()) {
       const g = b.geometry(k);
-      if (!g) continue;
+      if (g) geos.push([k, g]);
+    }
+    const stat = look.detail ? this.detailMaterial(geos) : this.mats.stat;
+    for (const [k, g] of geos) {
       if (k.startsWith('door:')) {
         const meta = b.doors.get(k.slice(5));
         if (!meta) { g.dispose(); continue; }
         g.translate(-meta.pivot[0], -meta.pivot[1], -meta.pivot[2]);
-        const m = new T.Mesh(g, this.mats.stat);
+        const m = new T.Mesh(g, stat);
         m.position.set(...meta.pivot);
         m.castShadow = true; m.receiveShadow = true;
         const d = this.doors.get(meta.anchor) ?? { parts: [], cur: 0 };
@@ -503,7 +551,7 @@ export class Engine {
         this.root.add(m);
         continue;
       }
-      const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.stat;
+      const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : stat;
       const m = new T.Mesh(g, mat);
       m.castShadow = k === 'solid';
       m.receiveShadow = k === 'solid' || k === 'shell';
@@ -551,6 +599,8 @@ export class Engine {
     this.hemiBase = look.hemi.intensity;
     this.hemi.intensity = look.hemi.intensity * (this.prof.envSize === 0 ? 1.4 : this.prof.envSize < 256 ? 1.15 : 1);
     this.renderer.toneMappingExposure = look.exposure;
+    this.envIntensity = look.envIntensity ?? 0.6;
+    this.scene.environmentIntensity = this.envBoost();
     this.makeEnvironment(look.env);
     this.roomOn = !!look.room;
     roomU.on.value = look.room ? (this.pipe ? 0.75 : 1) : 0;
@@ -1081,6 +1131,8 @@ export class Engine {
     this.onLost = null;
     this.renderer.onDeviceLost = () => undefined;
     Object.values(this.mats).forEach((m) => m.dispose());
+    for (const m of this.detailMats.values()) m.dispose();
+    this.detailMats.clear();
     this.pipe?.dispose();
     this.pipe = null;
     this.halo.geometry = new T.BufferGeometry();

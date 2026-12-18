@@ -166,5 +166,117 @@
       "To my mind, …"
     ],
     "model": "Many people feel that professional athletes earn far too much, and it's easy to see why. It's hard to justify a footballer earning millions a year when doctors, nurses and teachers, who do essential work for society, earn only a small fraction of that. Some fans also complain that these huge salaries push up ticket prices and the cost of TV subscriptions. In addition, part of that money could be invested in grassroots sport, giving more children the chance to train and play. That said, there are some strong arguments on the other side. A professional career is very short, often over by the age of thirty-five, and athletes risk serious injuries that can affect them for life. We shouldn't forget that top players generate enormous amounts of money for their clubs, sponsors and broadcasters, so in a way they're simply receiving a share of what they produce. It's also worth remembering that only a tiny minority become rich; most professional athletes earn quite ordinary salaries. To my mind, the problem isn't athletes' pay itself but the huge gap between the elite and everyone else, so more money should go to grassroots and women's sport."
+  },
+  {
+    "id": "ls-sa-07",
+    "statement": "Children should learn to code at primary school.",
+    "for": [
+      "Digital skills are needed in almost every job today.",
+      "Coding teaches logical thinking and problem-solving.",
+      "Starting young makes it feel natural rather than difficult."
+    ],
+    "against": [
+      "The school day is already full, and other subjects would lose time.",
+      "Many schools lack computers and trained teachers.",
+      "Technology changes so fast that specific coding skills may soon be out of date."
+    ],
+    "tips_es": [
+      "Estructura en tres partes: argumentos a favor, argumentos en contra y conclusión con tu opinión.",
+      "No leas las ideas de la pantalla tal cual: desarrolla cada una con una explicación o un ejemplo (de tu país o tu experiencia).",
+      "Usa conectores para pasar de un lado al otro: 'On the other hand', 'That said', 'Taking everything into account'.",
+      "Una conclusión matizada está bien (por ejemplo, enseñar pensamiento lógico sin lenguajes concretos), pero debe ser clara."
+    ],
+    "useful": [
+      "One of the main arguments in favour is that …",
+      "It's often said that …",
+      "That said, there are some serious drawbacks.",
+      "Another problem is that …",
+      "Taking everything into account, I think …"
+    ],
+    "model": "One of the main arguments in favour of teaching coding at primary school is that digital skills are now needed in almost every job, not just in technology. Even jobs in farming or healthcare involve working with software. It's also often said that coding teaches children to think logically and break a problem into small steps, which is useful in maths and in everyday life. And if children start young, it feels like a game rather than something difficult and technical. That said, there are some serious drawbacks. The school day is already very full, so adding coding would mean less time for reading, sport or art, which are just as important at that age. Another problem is resources. In many schools, especially in rural areas, there aren't enough computers, and teachers haven't been trained to teach coding. Finally, technology changes so quickly that a programming language a child learns at eight might be out of date by the time they finish school. Taking everything into account, I think children should learn the basic ideas behind coding, like logical thinking and following instructions, but this can be done through games and activities without computers. Teaching specific programming languages can wait until secondary school."
+  },
+  {
+    "id": "ls-sa-08",
+    "statement": "Tourists should pay an extra tax when they visit popular destinations.",
+    "for": [
+      "The money can repair damage caused by large numbers of visitors.",
+      "It may reduce overcrowding in the busiest places.",
+      "Local residents should not pay alone for services tourists use."
+    ],
+    "against": [
+      "It makes travel more expensive, especially for families on low incomes.",
+      "Visitors might choose other destinations, which would hurt local businesses.",
+      "There is no guarantee the money will actually be spent on the destination."
+    ],
+    "tips_es": [
+      "Presenta primero los argumentos a favor y luego los en contra; termina con tu postura.",
+      "Usa ejemplos concretos: un destino turístico de tu país o uno que hayas visitado hace el argumento más convincente.",
+      "Varía el vocabulario: no repitas 'tax' todo el tiempo; usa 'charge', 'fee', 'levy'.",
+      "En la conclusión puedes proponer una condición (por ejemplo, que el dinero se use de forma transparente)."
+    ],
+    "useful": [
+      "Supporters of this idea argue that …",
+      "This would help to …",
+      "However, there are also good reasons to oppose it.",
+      "There's a risk that …",
+      "On balance, I'd say …"
+    ],
+    "model": "Supporters of a tourist tax argue that the money could be used to repair the damage caused by large numbers of visitors. In places like Cartagena or the Tayrona park, thousands of people every day put pressure on beaches, roads and rubbish collection, and a small charge could pay for cleaning and maintenance. Another argument is that a tax might reduce overcrowding, because some people would choose to visit at quieter times of the year. And it seems fair that tourists contribute to services they use, instead of local residents paying for everything through their own taxes. However, there are also good reasons to oppose it. An extra charge makes travel more expensive, and for families on low incomes, even a small fee can make a difference. There's also a risk that visitors would simply go somewhere cheaper, which would hurt local hotels, restaurants and guides who depend on tourism. Finally, many people don't trust that the money would actually be spent on the destination rather than disappearing into a general budget. On balance, I'd say a tourist tax is a good idea, but only if it's small, and only if the authorities publish exactly how the money is spent, so that visitors can see the benefits for themselves."
+  },
+  {
+    "id": "ls-sa-09",
+    "statement": "Supermarkets should be banned from throwing away food that is still safe to eat.",
+    "for": [
+      "Huge amounts of food are wasted while many people struggle to afford meals.",
+      "Food waste contributes to environmental problems.",
+      "Supermarkets could donate the food to charities and food banks."
+    ],
+    "against": [
+      "Supermarkets may face extra costs for storing and transporting donations.",
+      "There could be legal problems if donated food makes someone ill.",
+      "It would be better to reduce waste earlier, at farms and in homes."
+    ],
+    "tips_es": [
+      "Organiza tus ideas: introducción breve, a favor, en contra y conclusión.",
+      "Explica las consecuencias de cada argumento ('This means that…', 'As a result…').",
+      "Si conoces un dato o un ejemplo de tu ciudad, inclúyelo: hace la argumentación más sólida.",
+      "Cierra con una postura clara; puedes combinar ideas de ambos lados en una propuesta."
+    ],
+    "useful": [
+      "To begin with, …",
+      "This means that …",
+      "On the other hand, opponents point out that …",
+      "Another concern is …",
+      "In conclusion, I believe …"
+    ],
+    "model": "To begin with, there are strong arguments in favour of a ban. Every day, supermarkets throw away large amounts of food that is perfectly safe to eat, such as bread from the day before or fruit with small marks on it, while many families find it hard to afford enough food. This means that a simple change in the law could help a lot of people. Food waste is also an environmental problem, because producing and transporting food uses water and energy, and food that rots in landfill releases gases that contribute to climate change. Instead of throwing it away, supermarkets could donate it to food banks and charities. On the other hand, opponents point out that donating food isn't free. Supermarkets would need extra staff, storage and transport, and smaller shops might find this difficult. Another concern is legal responsibility: if someone became ill after eating donated food, who would be responsible? Some people also argue that most waste actually happens earlier, on farms, or later, in people's homes, so focusing on supermarkets doesn't solve the main problem. In conclusion, I believe a ban is a good idea, but the government should support it, for example by helping to organise collections and by protecting supermarkets from legal problems when they donate food in good faith."
+  },
+  {
+    "id": "ls-sa-10",
+    "statement": "Everyone should spend a year doing community service after finishing school.",
+    "for": [
+      "Young people would gain practical experience and new skills.",
+      "Communities would benefit from extra help in schools, hospitals and parks.",
+      "It would bring together young people from different backgrounds."
+    ],
+    "against": [
+      "It would delay the start of university or work by a year.",
+      "Forcing people to volunteer may make them less enthusiastic.",
+      "Organising it for every young person would be very expensive."
+    ],
+    "tips_es": [
+      "Desarrolla cada argumento con una razón y, si puedes, un ejemplo concreto.",
+      "Distingue bien entre 'voluntario' y 'obligatorio': la palabra 'should' y 'everyone' son clave en la afirmación.",
+      "Usa conectores de adición y contraste: 'What's more', 'Even so', 'Nevertheless'.",
+      "En la conclusión, di claramente si estás de acuerdo, en desacuerdo o de acuerdo con condiciones."
+    ],
+    "useful": [
+      "The first argument in favour is that …",
+      "What's more, …",
+      "Even so, there are serious objections.",
+      "Critics also argue that …",
+      "All things considered, …"
+    ],
+    "model": "The first argument in favour of a year of community service is that young people would gain practical experience before starting university or work. They would learn to work in a team, take responsibility and deal with real problems, which are skills that are hard to learn in a classroom. What's more, communities would benefit enormously. Schools, hospitals, parks and care homes always need extra help, and thousands of young volunteers could make a real difference. It could also bring together young people from different backgrounds who would never normally meet, which might help to build a more united society. Even so, there are serious objections. A compulsory year would delay the start of university or work, and for students who already know what they want to do, or who need to start earning money to help their families, that could be a real problem. Critics also argue that forcing people to volunteer is a contradiction, and that people who don't want to be there won't do the job well. Finally, organising placements, supervision and transport for every school leaver would be extremely expensive. All things considered, I don't think community service should be compulsory for everyone. However, I think the government should strongly encourage it, for example by offering university credits or a small salary, so that young people choose to do it because they see the benefits."
   }
 ]

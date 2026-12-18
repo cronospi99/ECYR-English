@@ -388,5 +388,265 @@
     ],
     "answer": 0,
     "explain_es": "Ante la noticia de que el plazo se amplió, «Good, I needed a few more days» reacciona con alivio. «I extended my visit» repite «extended» pero habla de otra cosa."
+  },
+  {
+    "id": "cr-31",
+    "prompt": "Are you coming to the study session tonight or not?",
+    "voice": "female",
+    "options": [
+      "The session was really helpful last time.",
+      "I'll be there, but a little late.",
+      "Tonight is the last episode of the series.",
+      "I studied in the library all session."
+    ],
+    "answer": 1,
+    "explain_es": "Te preguntan si vas a ir esta noche; «I'll be there, but a little late» responde que sí, con un detalle. «The session was really helpful last time» repite «session», pero habla del pasado y no contesta."
+  },
+  {
+    "id": "cr-32",
+    "prompt": "Do you happen to know where the lost and found is?",
+    "voice": "male",
+    "options": [
+      "I found the exam really easy.",
+      "No, I didn't lose anything.",
+      "It happened last week, I think.",
+      "I think it's at the front desk of the student center."
+    ],
+    "answer": 3,
+    "explain_es": "Es una pregunta indirecta por un lugar, y la respuesta da la ubicación. «No, I didn't lose anything» juega con «lost», pero nadie preguntó si perdiste algo."
+  },
+  {
+    "id": "cr-33",
+    "prompt": "I'm not sure whether to take statistics this semester or next.",
+    "voice": "female",
+    "options": [
+      "If you take it now, you'll be done before your thesis.",
+      "The semester starts in early September.",
+      "I'm sure it was next to the computer lab.",
+      "Statistics show that most students pass."
+    ],
+    "answer": 0,
+    "explain_es": "La persona duda cuándo tomar la materia, y la respuesta le da una razón para tomarla ya. «Statistics show…» repite la palabra «statistics» con otro sentido."
+  },
+  {
+    "id": "cr-34",
+    "prompt": "Could you save me a seat at the front?",
+    "voice": "male",
+    "options": [
+      "I saved my file twice, just in case.",
+      "The front door is locked after nine.",
+      "Sure, I'll put my bag on the one next to me.",
+      "It's on the front page of the newspaper."
+    ],
+    "answer": 2,
+    "explain_es": "Es una petición, y «Sure, I'll put my bag on the one next to me» la acepta mostrando cómo guardará el puesto. «I saved my file» usa «save» con el sentido de guardar un archivo."
+  },
+  {
+    "id": "cr-35",
+    "prompt": "Our group presentation got moved up to Tuesday.",
+    "voice": "female",
+    "options": [
+      "I'll move to a new apartment next month.",
+      "Tuesday was the best day of the trip.",
+      "Then we'd better meet this weekend to practice.",
+      "The group was presented with an award."
+    ],
+    "answer": 2,
+    "explain_es": "«Moved up» significa que la fecha se adelantó, así que lo lógico es proponer practicar antes. «I'll move to a new apartment» repite «move» con otro significado."
+  },
+  {
+    "id": "cr-36",
+    "prompt": "Have you tried the new food truck by the gym?",
+    "voice": "male",
+    "options": [
+      "Not yet. Is it any good?",
+      "I usually try to go to the gym in the morning.",
+      "The truck was stuck in traffic for an hour.",
+      "Yes, I'm trying a new workout this week."
+    ],
+    "answer": 0,
+    "explain_es": "«Not yet. Is it any good?» responde la pregunta y sigue la conversación con naturalidad. Las demás repiten «try», «gym» o «truck» sin contestar si probaste la comida."
+  },
+  {
+    "id": "cr-37",
+    "prompt": "Would you rather present first or last?",
+    "voice": "female",
+    "options": [
+      "The present was a book about birds.",
+      "I lasted until the end of the movie.",
+      "First, open the presentation file.",
+      "Last, if that's okay. I need more time to practice."
+    ],
+    "answer": 3,
+    "explain_es": "Te ofrecen dos opciones, y la respuesta elige una y da la razón. «The present was a book» confunde el verbo «present» con el sustantivo «regalo»."
+  },
+  {
+    "id": "cr-38",
+    "prompt": "I think I left my charger in the lab.",
+    "voice": "male",
+    "options": [
+      "The lab report is due on Friday.",
+      "You can borrow mine until you get it back.",
+      "I'll charge you five dollars for it.",
+      "It was left of the window."
+    ],
+    "answer": 1,
+    "explain_es": "Ante el problema, ofrecer el propio cargador es la respuesta natural. «I'll charge you five dollars» y «left of the window» son trampas de sonido con «charger» y «left»."
+  },
+  {
+    "id": "cr-39",
+    "prompt": "Didn't the professor say the quiz was optional?",
+    "voice": "female",
+    "options": [
+      "Optional courses fill up very fast.",
+      "The professor's office is upstairs.",
+      "Yes, I said that yesterday.",
+      "She did, but it still counts as extra credit."
+    ],
+    "answer": 3,
+    "explain_es": "La pregunta negativa pide confirmar algo, y «She did, but…» lo confirma y añade información. «Yes, I said that yesterday» no encaja: fue la profesora quien lo dijo, no tú."
+  },
+  {
+    "id": "cr-40",
+    "prompt": "How long does it take to get to the airport from here?",
+    "voice": "male",
+    "options": [
+      "It was a very long flight.",
+      "About forty minutes if there's no traffic.",
+      "I'll take a taxi to the train station.",
+      "Here's my boarding pass."
+    ],
+    "answer": 1,
+    "explain_es": "«How long» pregunta por tiempo, y «About forty minutes» lo da. «It was a very long flight» repite «long», pero habla del vuelo, no del trayecto al aeropuerto."
+  },
+  {
+    "id": "cr-41",
+    "prompt": "I'm afraid the meeting room is double-booked.",
+    "voice": "female",
+    "options": [
+      "I booked two tickets for the concert.",
+      "Don't be afraid; it's just a meeting.",
+      "Let's see if the lounge downstairs is free.",
+      "The room has double windows."
+    ],
+    "answer": 2,
+    "explain_es": "Si la sala está reservada dos veces, lo lógico es buscar otro lugar. «I'm afraid» aquí es una forma cortés de dar una mala noticia, no expresa miedo; por eso «Don't be afraid» es una trampa."
+  },
+  {
+    "id": "cr-42",
+    "prompt": "Why don't you join us for the hike on Saturday?",
+    "voice": "male",
+    "options": [
+      "I'd love to. What time are you leaving?",
+      "Because I joined the club last year.",
+      "The hike was harder than I thought.",
+      "On Saturdays the library opens at ten."
+    ],
+    "answer": 0,
+    "explain_es": "«Why don't you…?» es una invitación, no una pregunta por una razón; por eso se acepta con «I'd love to». «Because I joined the club» responde como si fuera un «why» real."
+  },
+  {
+    "id": "cr-43",
+    "prompt": "This form needs your advisor's signature.",
+    "voice": "female",
+    "options": [
+      "Oh, I'll stop by her office this afternoon.",
+      "I signed up for the advising session.",
+      "The form was a little too long.",
+      "My advisor's name is on the list."
+    ],
+    "answer": 0,
+    "explain_es": "Te indican lo que falta, y la respuesta dice cómo lo vas a conseguir. «I signed up» suena parecido a «signature», pero significa inscribirse."
+  },
+  {
+    "id": "cr-44",
+    "prompt": "Is the bookstore still selling used textbooks?",
+    "voice": "male",
+    "options": [
+      "I already used that book last term.",
+      "The store sells coffee too.",
+      "Only for some courses, so check the website first.",
+      "Yes, the textbook is still on my desk."
+    ],
+    "answer": 2,
+    "explain_es": "La respuesta contesta si todavía venden libros usados y da un consejo. «I already used that book» repite «used» con el sentido de haber usado algo."
+  },
+  {
+    "id": "cr-45",
+    "prompt": "I can't decide which elective to take.",
+    "voice": "female",
+    "options": [
+      "I decided yesterday, finally.",
+      "What are you interested in? That might help.",
+      "The elections are next month.",
+      "Take the bus to the main campus."
+    ],
+    "answer": 1,
+    "explain_es": "Ante la indecisión, una pregunta que ayuda a decidir es la reacción natural. «The elections» suena parecido a «elective», pero no tiene relación."
+  },
+  {
+    "id": "cr-46",
+    "prompt": "You didn't happen to record the lecture, did you?",
+    "voice": "male",
+    "options": [
+      "The lecture hall was completely full.",
+      "I happened to see her yesterday.",
+      "No, the record store closed last year.",
+      "I did, actually. I'll send you the file."
+    ],
+    "answer": 3,
+    "explain_es": "Con la «tag question» la persona pregunta si grabaste la clase; «I did, actually» lo confirma y ofrece el archivo. «The record store» usa «record» como sustantivo (disco)."
+  },
+  {
+    "id": "cr-47",
+    "prompt": "The bus is running about fifteen minutes behind.",
+    "voice": "female",
+    "options": [
+      "I ran fifteen kilometers yesterday.",
+      "Then we'll probably miss the start of the movie.",
+      "The bus stop is behind the bank.",
+      "I'm fifteen minutes from here."
+    ],
+    "answer": 1,
+    "explain_es": "«Running behind» significa que va retrasado, así que la consecuencia lógica es llegar tarde a la película. «The bus stop is behind the bank» repite «behind» con sentido de lugar."
+  },
+  {
+    "id": "cr-48",
+    "prompt": "Would it be all right if I borrowed your notes from Monday?",
+    "voice": "male",
+    "options": [
+      "Of course. I'll bring them tomorrow.",
+      "I wrote them all right, thanks.",
+      "Monday is my busiest day.",
+      "It's all right, I already have a notebook."
+    ],
+    "answer": 0,
+    "explain_es": "Es una petición cortés, y «Of course. I'll bring them tomorrow» la acepta. «It's all right, I already have a notebook» repite la expresión, pero responde a otra cosa."
+  },
+  {
+    "id": "cr-49",
+    "prompt": "Shouldn't we have heard from the scholarship committee by now?",
+    "voice": "female",
+    "options": [
+      "I heard the committee meets in the main hall.",
+      "The scholarship covers tuition only.",
+      "Now is a good time to apply.",
+      "They said decisions might take another week."
+    ],
+    "answer": 3,
+    "explain_es": "La persona se extraña de no tener respuesta, y la opción correcta explica la demora. «I heard the committee meets…» repite «heard» y «committee» sin contestar."
+  },
+  {
+    "id": "cr-50",
+    "prompt": "I'm thinking of getting a part-time job at the campus café.",
+    "voice": "male",
+    "options": [
+      "I'm thinking about it too much.",
+      "The café's coffee is part of the meal price.",
+      "That sounds great, as long as it doesn't affect your grades.",
+      "My part of the project is finished."
+    ],
+    "answer": 2,
+    "explain_es": "Te cuentan un plan, y la respuesta lo apoya con una condición razonable. «My part of the project» y «part of the meal price» repiten «part» sin relación con el trabajo."
   }
 ]

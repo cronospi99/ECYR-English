@@ -161,7 +161,12 @@ export default function ThreadApp() {
       title="Hilo de la clase"
       subtitle="Elige las anclas (frases, temas o puntos de distintas unidades): el hilo crea un contexto puente y un plan PPP que puedes editar, guardar y proyectar."
       wide
-      actions={<Link to="?v=1" className="text-ink-blue text-[14px] font-semibold underline">Modo clásico</Link>}
+      actions={
+        <span className="flex flex-wrap gap-x-4 gap-y-1 text-[14px] font-semibold">
+          <Link to="?" className="text-ink-blue underline">Clase mezclada (tema central)</Link>
+          <Link to="?v=1" className="text-ink-blue underline">Modo clásico</Link>
+        </span>
+      }
     >
       <div role="status" aria-live="polite" className="no-print">
         {notice && (

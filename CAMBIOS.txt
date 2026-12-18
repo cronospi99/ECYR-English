@@ -100,6 +100,241 @@ Sin pasos en Supabase.
     «larguísimas» (12 o más países en medio). La más larga es
     Lesotho → Nueva Zelanda, con 17 países en medio. Hay rutas desde los
     seis continentes.
+DICIEMBRE 2026 — CLASS SCREEN: 6 ESTILOS NUEVOS PARA LA RULETA (WHEEL)
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- La ruleta de la Class Screen ahora tiene estilos. La de siempre queda igual
+  como "Classic" y sigue siendo la que sale por defecto.
+- Estilos nuevos, todos de diseño original en SVG/CSS:
+  · Casino: tazón de madera, casillas rojas y negras (verde si sobra una), trastes
+    dorados, torreta central y una bola de marfil que gira al revés, rebota y cae
+    en la casilla ganadora. Sonido de bola y campanita.
+  · Game show: marco morado con bombillos que corren (más rápido al girar),
+    clavijas doradas y una lengüeta roja que patea en cada tic.
+  · Neon: tubos de neón sobre fondo nocturno, aro que late y gira al girar.
+  · Pizza: cada nombre es una porción, con pepperoni, aceitunas y albahaca.
+  · Pirate helm: timón de barco con radios, aro de bronce y remaches; suena la
+    campana del barco al terminar.
+  · Slot machine: los nombres van en un rodillo 3D, con palanca que se baja,
+    letrero con bombillos y línea de premio. Suena a monedas al ganar.
+- Cada estilo tiene su propio tic y sonido de ganador (sintetizados, sin
+  archivos). Se eligen en el engranaje (Wheel style, con vista previa) o con el
+  botón de paleta junto a Spin. El modo de números no cambió.
+- Archivos: src/features/screen/widgets/wheelSkins.tsx,
+  src/features/screen/wheelSounds.ts y src/features/screen/widgets/Random.tsx.
+
+======================================================================
+DICIEMBRE 2026 — MÁS CONTENIDO EN LOS SIMULADORES TOEFL, iTEP, LINGUASKILL Y GEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios): todo lo
+nuevo va al final de cada banco y los tests comprueban que lo anterior sigue igual.
+
+- GEP: Examen 2 de práctica completo por nivel (A1 a C1), 100 preguntas objetivas más
+  Writing y Speaking cada uno. Selector Examen 1 / Examen 2 y progreso separado
+  (?test=2 en las rutas). Test nuevo: npm run test:gep.
+- Linguaskill: banco de 208 a 301 ítems; las partes que tenían 5 o 6 pasan a 12 y todas
+  cubren A2 a C1 para el test adaptativo. Test nuevo: npm run test:linguaskill.
+- iTEP: Practice Tests 5 y 6 (50 preguntas nuevas de gramática).
+- TOEFL: de 3 a 5 simulacros completos, con ítems nuevos en los 12 bancos.
+
+
+======================================================================
+DICIEMBRE 2026 — TABLERO EN VIVO: TEMPORIZADOR, RULETA, VOTACIÓN, CORRECCIÓN Y VOZ
+======================================================================
+
+Sin pasos en Supabase ni en el relay (todo viaja en vivo por el canal del tablero
+y por la sala de invitados que ya existe).
+
+- Debajo del traductor y el Verb Lab, el docente tiene una segunda barra con tres
+  herramientas que se abren en paneles flotantes (se arrastran, se cambian de
+  tamaño, se pliegan y recuerdan su lugar):
+  - Temporizador: el mismo del modo Pantalla de clase. Mientras corre, los
+    estudiantes y los invitados ven la cuenta arriba en su celular.
+  - Ruleta de nombres: la misma de Pantalla de clase, con la lista del curso o con
+    los nombres de quienes escribieron en el tablero. El nombre elegido aparece en
+    los celulares ("It's your turn!" para la persona elegida).
+  - Votación rápida: pregunta con 2 a 6 respuestas (atajos Yes/No, True/False,
+    A B C D…). Los estudiantes votan desde el celular (un voto por persona, se
+    puede cambiar) y el docente ve las barras en vivo; puede mostrar u ocultar los
+    resultados a la clase, cerrar o reabrir la votación y empezar otra.
+- Corrección del docente: en la tarjeta abierta, botón "Correct". Se tocan las
+  palabras con el error y se escribe la versión correcta. Lo del estudiante NO se
+  borra: queda tachado en rojo y la corrección va al lado en verde. "Remove
+  corrections" devuelve el texto original tal cual.
+- Escuchar: botón "Listen" en la tarjeta abierta y botón de parlante en la tarjeta
+  proyectada; lee la tarjeta con las voces de la app (salta lo tachado, así una
+  tarjeta corregida se lee bien).
+- No se cambió ni borró ningún texto ni audio existente.
+
+======================================================================
+DICIEMBRE 2026 — FAST MATCH: PORTADA, TIEMPO A ELEGIR Y PRECARGA DE IMÁGENES
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Portada nueva en el catálogo de juegos (public/covers/fast-match.webp, 960×600).
+- Tiempo a elegir en "Opciones": 60, 90 o 120 segundos (se recuerda en el
+  dispositivo). El récord se guarda por tema y por tiempo; el de 60 s conserva los
+  récords que ya existían. Las metas de estrellas crecen con el tiempo (25 y 15
+  aciertos por cada 60 s).
+- Precarga: al abrir el juego o cambiar de tema se descargan en segundo plano
+  todas las imágenes del tema. Si das "¡A jugar!" antes de que terminen, el botón
+  muestra "Cargando imágenes… %" y la cuenta regresiva empieza sola cuando están
+  todas. Una imagen que falla se reintenta una vez; si aun así falla, se muestra
+  su emoji en lugar de un cuadro vacío. No se cambió ninguna palabra ni imagen.
+
+======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, TERCERA VUELTA (ÁTOMO Y VOLT DE CARICATURA)
+=================================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Portada definitiva en el catálogo de juegos (public/covers/two-truths-portada.webp,
+  la imagen que entregó Esteban). Se quitó la portada provisional.
+- La esfera ahora es un átomo: cuatro órbitas de colores con su electrón y estela
+  giran alrededor. Al cargar giran más rápido y brillan; cuando revienta la esfera
+  también estallan las órbitas con una onda de choque, y ahí salen las 3 oraciones.
+- Volt redibujado como caricatura impresa de los años 50 (todo original): trazo de
+  tinta grueso, paleta limitada, sombras con trama de puntos, brazos de manguera que
+  se doblan, cara de tinta en la pantalla con cejas. Animaciones nuevas por momento:
+  saluda, piensa con la mano en el mentón, se asusta y tiembla, se frota las manos al
+  votar, pulgar arriba y celebra saltando. Respeta "reducir movimiento".
+- El tiempo de votación no cambia (lo sigue eligiendo el docente).
+
+======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, SEGUNDA VUELTA (ESTILO RETRO ATÓMICO)
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Nuevo estilo visual retro-futurista de los años 50 (era atómica): placas de metal
+  con remaches, pantallas verdes tipo monitor antiguo, letras de cartel. Es un
+  estilo propio, sin personajes, nombres ni logos de otros juegos.
+- Tipografías nuevas instaladas en el proyecto (Bungee para títulos y VT323 para
+  números y pantallas), sin depender de servicios externos.
+- Personaje original: Volt, un robot de lata con cara de pantalla. Saluda en la
+  sala, piensa mientras escriben, se asombra con la esfera, pone cara pícara en la
+  votación y celebra en el podio. También aparece en los celulares.
+- Menos brillo en la esfera: ahora se ve el color de cada pieza mientras se arma.
+  La forma y las animaciones de la esfera siguen iguales.
+- Más legible: nombres, título, código y QR van sobre placas oscuras y opacas.
+- Agregar jugadores con la partida empezada: botón "Agregar jugadores" con QR y
+  código en grande, y aviso en pantalla cuando alguien entra. Su ronda se suma al
+  final; si entra en plena votación, esa ronda no le resta.
+- La pantalla de inicio de /truths muestra la esfera 3D real (versión liviana en
+  celulares).
+- Portada provisional nueva con el estilo retro.
+
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, NUEVO Y EN VIVO (LA ESFERA)
+======================================================================
+
+Sin pasos en Supabase. El juego usa el mismo servidor en vivo de English Racers
+(relay), así que tampoco hay que volver a publicar el relay.
+
+- Juego nuevo en /truths. El docente abre la partida en la pantalla grande y los
+  estudiantes entran con el código o el QR desde el celular.
+- El docente elige cuántas verdades (2 a 6) y cuántas mentiras (1 a 3) escribe cada
+  estudiante, y el tiempo de votación (20, 30, 45 o 60 s).
+- En el celular, los campos de las verdades son verdes y los de las mentiras rojos.
+  Se puede corregir antes de que empiece la ronda.
+- Cada oración enviada agrega piezas de color a una esfera 3D en la pantalla grande.
+  Cuando todos envían, la esfera se ilumina, brilla, gira unos 6 segundos, se rompe
+  en pedazos y aparecen 3 oraciones de un estudiante (A, B, C).
+- La clase vota en el celular cuál es la mentira. Quien acierta gana +100; quien
+  falla o no vota, −50. El autor de las oraciones no suma ni resta en su ronda.
+- Revelado con sellos LIE / TRUE, barras de votos con nombres, tabla de puntos y
+  podio final con confeti. Se puede pausar, saltar ronda y volver a jugar.
+- Los estudiantes que llegan tarde pueden entrar en cualquier momento, escribir sus
+  oraciones y su ronda se agrega al final.
+- Sonidos nuevos (piezas, encendido, explosión, votos, aciertos, podio) y se conserva
+  la música de fondo de siempre. Botones para apagar música y efectos.
+- Si el equipo no soporta 3D, se muestra una esfera animada de respaldo.
+- Ya no tiene nada de Colombia ni de "World". El juego anterior no se borró: quedó
+  guardado en content-src/two-truths-legacy/ (no se publica) y su dirección vieja
+  lleva al juego nuevo.
+- Portada provisional nueva (public/covers/two-truths-live.webp). La portada vieja
+  sigue en el repo sin usarse.
+
+======================================================================
+DICIEMBRE 2026 — WHERE IS IT 3D: EL PATIO SE VE MUCHO MEJOR
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos, audios, ejercicios
+ni posiciones de las preposiciones siguen iguales).
+
+- Césped de verdad: miles de briznas con degradado de la raíz a la punta, franjas de
+  podado, zonas más secas y más verdes, y algunas margaritas.
+- Camino de losas de piedra irregulares con vetas y líquenes, sobre su tierra.
+- Seto podado detrás de la cerca y casas vecinas con tablilla, tejado, chimenea,
+  ventanas con marco, postigos y puertas; árboles al fondo y luz de tarde.
+- En celular el patio también muestra los patrones (antes eran colores planos).
+- Eficiente: todo va en la misma geometría unida (celular 14 llamadas de dibujo,
+  antes 13; computador 28, antes 26). El césped no proyecta sombra, y el patio usa
+  un sombreador propio con solo sus patrones, para que compile rápido también en
+  equipos débiles. Las demás escenas quedan igual.
+
+======================================================================
+DICIEMBRE 2026 — SIMULADOR APTIS Y SIMULADORES TOEFL, iTEP, LINGUASKILL Y GEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Nuevo Simulador APTIS (British Council, formato General) en /aptis: 6 simulacros
+  completos (Grammar & Vocabulary, Reading, Listening, Writing y Speaking, cada uno con
+  su reloj) y práctica por parte. Banco original: 150 preguntas de gramática, 30 grupos
+  de vocabulario, 48 tareas de Reading, 116 de Listening, 8 de Writing y 8 de Speaking.
+  Puntaje de 0 a 50 por componente con un MCER estimado (los cortes son aproximados).
+  Las fotos del Speaking son ilustraciones de la app. Sin afiliación con el British Council.
+- TOEFL, iTEP, Linguaskill y GEP pasan a llamarse "Simulador …" y comparten el mismo
+  diseño de simulador: pestañas Simulacros, Práctica, Progreso y Escala.
+- TOEFL: 3 simulacros completos nuevos (~91 min, formato 2026) en /toefl/mock-1..3, con
+  bandas de 1 a 6 y opción de hacer una sola sección.
+- iTEP y GEP: los exámenes completos corren en el mismo motor de examen (navegador de
+  preguntas, marcar, reloj). Linguaskill conserva su test adaptativo.
+- Componentes nuevos en examkit: ExamRunner, SimulatorHub y bloques "order" y "build".
+
+
+======================================================================
+DICIEMBRE 2026 — HILO DE LA CLASE: CLASE MEZCLADA CON TEMA CENTRAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- El Hilo de la clase abre ahora la «clase mezclada»: cada estudiante con su nombre, su
+  nivel (A1–C2) y su tema (del libro de su nivel o escrito a mano). Se crea un tema central
+  (una historia, una frase y una pregunta) que conecta todos los temas.
+- La clase trae: gancho con la respuesta de cada estudiante, historia por escenas (cada tema
+  entra en el momento de la trama que le toca, con versión fácil y pregunta para todos),
+  rutas de 4 pasos por estudiante, cadena de preguntas entre ellos, misión conjunta, cierre
+  y flujo con minutos.
+- 8 historias y 38 tipos de tema reconocidos. Los temas que no encajan entran con los
+  ejemplos del libro y se pueden afinar con «Mejorar con IA».
+- Copiar, imprimir, guardar, proyectar a pantalla completa y «Otro tema central».
+- El plan por etapas de un nivel sigue en «Plan por etapas» (?modo=ppp) y el modo clásico
+  en ?v=1. Detalle en docs/hilo-central.md; prueba: node scripts/validate-central.mjs.
+
+======================================================================
+DICIEMBRE 2026 — TABLERO EN VIVO: TRADUCTOR Y VERB LAB A LA MANO
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Dentro del tablero en vivo (docente, estudiantes e invitados del QR) aparece una
+  barrita vertical en el borde derecho con solo dos botones: Traductor y Verb Lab.
+  Notas y los demás botones de la barra de la app no están, porque el tablero ya es
+  el lugar donde se escribe.
+- Atajos: Alt+T abre el traductor y Alt+V el Verb Lab (no se activan mientras se
+  escribe una tarjeta). Si hay una palabra seleccionada, el traductor la toma.
+- En el Verb Lab rápido, "Abrir Verb Lab completo" se abre en otra pestaña para no
+  salir del tablero.
+- En las vistas de columnas e historia queda un margen a la derecha para que la
+  barrita no tape tarjetas. En modo proyector los botones se ven más grandes.
+
+
+======================================================================
 DICIEMBRE 2026 — PHRASAL VERB ROULETTE: VUELVEN LOS EMOJIS
 ======================================================================
 

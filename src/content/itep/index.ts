@@ -180,7 +180,7 @@ export function itepSets(id: ItepTaskId, bank: unknown[]): ItepSetRef[] {
 }
 
 /** Full practice tests: one set of every part. */
-export const ITEP_MOCKS = 4;
+export const ITEP_MOCKS = 6;
 
 /** Percentage correct → iTEP-style score from 0.0 to 6.0 (an estimate for practice). */
 export const itepScore = (pct: number) => Math.round(Math.max(0, Math.min(100, pct)) * 0.6) / 10;

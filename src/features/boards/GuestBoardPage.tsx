@@ -21,7 +21,7 @@ export default function GuestBoardPage() {
   const boardId = (params.get('b') ?? '').trim();
   const validBoard = /^[0-9a-f-]{36}$/i.test(boardId) ? boardId : '';
   const [name, setName] = useState<string | null>(null);
-  const { api, status, classCode } = useGuestBoard(/^[A-Z0-9]{3,8}$/.test(code) ? code : '', name);
+  const { api, status, classCode, room } = useGuestBoard(/^[A-Z0-9]{3,8}$/.test(code) ? code : '', name);
 
   useEffect(() => {
     requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready')));
@@ -68,7 +68,7 @@ export default function GuestBoardPage() {
     );
   return (
     <>
-      <Board api={api} bundle={api.bundle} guest={{ name, boardId: validBoard || api.bundle.board.id, classCode }} />
+      <Board api={api} bundle={api.bundle} guest={{ name, boardId: validBoard || api.bundle.board.id, classCode }} room={room} />
       <AnimatePresence>
         {status === 'waiting' && (
           <motion.div

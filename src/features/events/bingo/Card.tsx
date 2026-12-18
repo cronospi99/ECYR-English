@@ -1,11 +1,44 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { BItem, BPack } from '@/lib/eventBingo/types';
 import { colsOf, rowsOf } from '@/lib/eventBingo/types';
+import { hasRoyalPhoto, royalPhoto } from '@/lib/eventBingo/images';
 
-export const royalPhoto = (id: string) => `/modules/events/royal/${id}.webp`;
+export { royalPhoto };
 
+/** Royal portrait. People without a cut portrait (or whose file fails) get a drawn cameo instead of an empty frame. */
 export function Portrait({ item, className }: { item: BItem; className?: string }) {
-  return <img src={royalPhoto(item.id)} alt="" className={`bc-photo ${className ?? ''}`} draggable={false} loading="lazy" />;
+  const [broken, setBroken] = useState(false);
+  if (!hasRoyalPhoto(item.id) || broken) return <Cameo item={item} className={className} />;
+  return <img src={royalPhoto(item.id)} alt="" className={`bc-photo ${className ?? ''}`} draggable={false} decoding="async" onError={() => setBroken(true)} />;
+}
+
+const initialsOf = (it: BItem) => {
+  const words = shortName(it).replace(/^(Queen|King|Prince|Princess|Lady|Sir|Captain|The)\s+/g, '').replace(/^(Queen|King|Prince|Princess|Lady|Sir|Captain|The)\s+/g, '').split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !/^[IVX]+$/.test(w));
+  return words.slice(0, 2).map((w) => w[0]).join('');
+};
+/** Regency silhouette cameo: navy oval, ivory profile bust, gold rim and the person's initials. */
+export function Cameo({ item, className }: { item: BItem; className?: string }) {
+  const crown = /^(Queen|King|Elizabeth I$|Henry VIII$)/.test(item.name.en);
+  return (
+    <svg viewBox="0 0 120 150" preserveAspectRatio="xMidYMid slice" className={`bc-photo bc-cameo ${className ?? ''}`} role="img" aria-label={item.name.en}>
+      <defs>
+        <radialGradient id="cm-bg" cx="50%" cy="38%" r="70%"><stop offset="0" stopColor="#2A3A63" /><stop offset="1" stopColor="#0E1830" /></radialGradient>
+        <linearGradient id="cm-bust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFDF7" /><stop offset="1" stopColor="#E9DFC6" /></linearGradient>
+        <linearGradient id="cm-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F1DC97" /><stop offset=".5" stopColor="#C9A54A" /><stop offset="1" stopColor="#8E6D24" /></linearGradient>
+      </defs>
+      <rect width="120" height="150" fill="#F6EFDD" />
+      <ellipse cx="60" cy="72" rx="50" ry="64" fill="url(#cm-gold)" />
+      <ellipse cx="60" cy="72" rx="45" ry="59" fill="url(#cm-bg)" />
+      <ellipse cx="60" cy="72" rx="41" ry="55" fill="none" stroke="#C9A54A" strokeWidth=".8" strokeDasharray="1.5 2.5" opacity=".7" />
+      <clipPath id="cm-clip"><ellipse cx="60" cy="72" rx="45" ry="59" /></clipPath>
+      <g clipPath="url(#cm-clip)">
+        <path fill="url(#cm-bust)" d="M46,96 C40,84 35,66 39,52 C43,38 55,31 66,33 C76,35 82,43 82,52 L83,57 C84,60 86,63 89,67 C88,69 86,70 84,70 C85,72 85,74 83,75 C84,77 83,78 82,79 C82,82 80,85 76,86 C72,87 70,88 69,90 L70,96 C82,100 96,106 102,120 L104,140 L16,140 L18,120 C24,106 36,100 46,96Z" />
+        <path d="M30,118 C44,111 76,111 90,118" stroke="#C9A54A" strokeWidth="1" fill="none" opacity=".55" />
+      </g>
+      {crown && <path d="M48,34 L50,21 L56,28 L62,17 L68,28 L74,21 L76,34Z" fill="url(#cm-gold)" stroke="#8E6D24" strokeWidth=".8" strokeLinejoin="round" />}
+      <text x="60" y="113" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="15" fontWeight="700" letterSpacing="1.5" fill="#8C1D2F">{initialsOf(item)}</text>
+    </svg>
+  );
 }
 
 /** Wax seal: irregular burgundy disc with an engraved crown. */

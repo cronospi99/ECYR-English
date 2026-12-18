@@ -1,0 +1,872 @@
+[
+  {
+    "id": "lo-001",
+    "level": "B1",
+    "topic": "Getting a dog",
+    "context": "Listen to two flatmates discussing whether to get a dog. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "So, have you thought any more about getting a dog? I saw a lovely one at the rescue centre yesterday."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "I have, and honestly, I'm not sure. We're both out at work all day. It doesn't seem fair to leave a dog alone for nine hours."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Well, my sister pays someone to walk hers at lunchtime. It's not that expensive."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Maybe, but it all adds up. Food, vet bills, insurance... I looked it up, and it's a lot more than I expected."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "True, but think how much healthier we'd be. We'd have to go for a walk every single day, rain or shine."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Ha, that's a good point. I could definitely do with more exercise. I've been saying I'll start running for about two years."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Exactly! And I think a dog would make the flat feel more like a home. It's so quiet when you're away."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Hmm. What about the landlord, though? Our contract says no pets."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Oh. I'd completely forgotten about that. I suppose we'd have to ask him first."
+      },
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Let's do that, then. If he says yes, I'm happy to go to the rescue centre with you at the weekend and have a look."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Leaving a dog alone all day would be unkind.",
+        "answer": 0,
+        "explain_es": "Daniel dice 'It doesn't seem fair to leave a dog alone for nine hours'. Laura propone pagar a alguien que lo pasee, no está de acuerdo con que sea un problema."
+      },
+      {
+        "text": "Having a dog would encourage them to be more active.",
+        "answer": 2,
+        "explain_es": "Laura dice que tendrían que caminar todos los días y Daniel responde 'that's a good point' y admite que necesita más ejercicio."
+      },
+      {
+        "text": "A dog would make their home more welcoming.",
+        "answer": 1,
+        "explain_es": "Es idea de Laura: 'a dog would make the flat feel more like a home'. Daniel no comenta esto."
+      },
+      {
+        "text": "The cost of keeping a dog is surprisingly high.",
+        "answer": 0,
+        "explain_es": "Daniel investigó y dice que cuesta 'a lot more than I expected'. Laura, en cambio, dice que el paseador 'is not that expensive'."
+      }
+    ]
+  },
+  {
+    "id": "lo-002",
+    "level": "B2",
+    "topic": "A new office layout",
+    "context": "Listen to two colleagues discussing a new office layout. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "Have you seen the plans for the new office? They're getting rid of all the individual desks."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "I have. Hot-desking, they call it. Apparently we'll just grab whichever desk is free when we arrive."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "I can see why management likes it. Half the desks are empty most days because people work from home."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "Sure, it saves space, and space is money. But I like having my own little corner, my photos, my plant. It sounds silly, but it makes me feel settled, and I think I'd be less happy at work without it."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "Hmm, I've never been that attached to my desk, to be honest. My bigger worry is noise. If everyone's moving around and taking calls in the same open area, I'll never get anything done."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "They're adding those little booths for phone calls, aren't they?"
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "Four booths for eighty people? There's no way that'll be enough."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "Mind you, there's one thing I do like. We'll probably end up sitting next to people from other departments. I hardly know anyone in marketing, and we work on the same projects. It could really help us work together."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "Maybe, though I'm not convinced people will actually talk to each other. They'll just put their headphones on."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "You could be right. Anyway, they should have asked us about all this months ago, if you ask me."
+      },
+      {
+        "speaker": "Olivia",
+        "voice": "female",
+        "text": "Well, let's at least raise it at Thursday's meeting before anything's finalised."
+      }
+    ],
+    "statements": [
+      {
+        "text": "The change makes financial sense for the company.",
+        "answer": 2,
+        "explain_es": "Olivia dice que entiende por qué le gusta a la gerencia y Martin agrega 'it saves space, and space is money'. Ambos lo aceptan."
+      },
+      {
+        "text": "Having a personal workspace affects how content people feel at work.",
+        "answer": 0,
+        "explain_es": "Martin dice que su rincón personal lo hace sentir tranquilo y feliz. Olivia responde que nunca se ha apegado a su escritorio."
+      },
+      {
+        "text": "The planned spaces for phone calls will be insufficient.",
+        "answer": 1,
+        "explain_es": "Olivia dice que cuatro cabinas para ochenta personas no serán suficientes: 'There's no way that'll be enough'."
+      },
+      {
+        "text": "The new layout could improve cooperation between departments.",
+        "answer": 0,
+        "explain_es": "Martin cree que sentarse con otros departamentos ayudará a trabajar juntos. Olivia duda: cree que la gente se pondrá audífonos."
+      }
+    ]
+  },
+  {
+    "id": "lo-003",
+    "level": "C1",
+    "topic": "Art made with artificial intelligence",
+    "context": "Listen to two friends discussing art created with artificial intelligence. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "Did you read about that AI-generated painting that sold for over a million dollars? I find the whole thing a bit absurd."
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "Absurd how? Someone obviously thought it was worth the money."
+      },
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "That's my point. Price has never been a good measure of artistic value. People pay fortunes for things simply because they're fashionable."
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "Well, I'll grant you that. The art market's always been a bit of a circus. But I don't see why a work can't be art just because software was involved. Photographers use cameras, after all."
+      },
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "A camera doesn't decide what to photograph, though. With these programs you type a sentence and the machine makes almost every choice. Where's the human intention in that?"
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "I'd argue the intention lies in the selection. Some artists generate hundreds of images and spend weeks refining a single one. That's a creative process, even if it looks different from painting."
+      },
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "Maybe. What really bothers me is that these systems were trained on millions of images by real artists, mostly without permission or payment."
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "Now that I can't argue with. It's a genuine injustice, and the law hasn't caught up at all."
+      },
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "So we agree on something!"
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "We do. But I still think that in twenty years we'll look back on this debate the way people once argued about whether photography was art."
+      },
+      {
+        "speaker": "Amara",
+        "voice": "female",
+        "text": "Perhaps. Though I suspect we'll be far less comfortable with it than you imagine."
+      }
+    ],
+    "statements": [
+      {
+        "text": "What a work sells for reveals little about its artistic merit.",
+        "answer": 2,
+        "explain_es": "Amara dice que el precio nunca ha medido el valor artístico y Rafael responde 'I'll grant you that', es decir, lo concede."
+      },
+      {
+        "text": "Choosing among machine-generated images can be a creative act.",
+        "answer": 0,
+        "explain_es": "Rafael dice que la intención está en la selección y que es un proceso creativo. Amara solo responde 'Maybe', sin aceptarlo."
+      },
+      {
+        "text": "The way these tools were developed is unfair to artists.",
+        "answer": 2,
+        "explain_es": "Amara critica que se entrenaron con obras sin permiso ni pago, y Rafael dice 'that I can't argue with' y lo llama una injusticia."
+      },
+      {
+        "text": "People are likely to remain uneasy about this kind of art.",
+        "answer": 1,
+        "explain_es": "Amara cree que seremos 'far less comfortable with it than you imagine'. Rafael piensa lo contrario: que se aceptará como la fotografía."
+      }
+    ]
+  },
+  {
+    "id": "lo-004",
+    "level": "B2",
+    "topic": "Buying an electric car",
+    "context": "Listen to two friends discussing whether to buy an electric car. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "So, are you still thinking of replacing your car with an electric one?"
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "I am, but the price is putting me off. Even the smaller models cost thousands more than a petrol car."
+      },
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "They do cost more upfront, but you save a fortune on fuel. My brother says he spends about a quarter of what he used to."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "That depends on where you charge it, though. If you have to use public chargers all the time, it's really not that cheap."
+      },
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "Have you got anywhere to charge at home?"
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "No, that's the problem. I live in a flat with street parking, so I'd be relying on the chargers at the supermarket, and half of them are usually out of order."
+      },
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "Really? The ones near me always seem to work fine. And there are twice as many chargers in the city as there were two years ago."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Mm. What about long journeys? I visit my parents in the north every month. That's five hours."
+      },
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "Most new models can do that with one short stop. Honestly, I think people worry far too much about range."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "We'll see. I do like the idea of not polluting the air every time I drive to work, though."
+      },
+      {
+        "speaker": "Rebecca",
+        "voice": "female",
+        "text": "Exactly. That's the main reason I'd do it, more than the money."
+      },
+      {
+        "speaker": "Kenji",
+        "voice": "male",
+        "text": "Me too, if I'm honest. Let me look into home charging first."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Electric cars are much cheaper to run than petrol cars.",
+        "answer": 1,
+        "explain_es": "Rebecca dice que se ahorra muchísimo en combustible. Kenji responde que con cargadores públicos 'it's really not that cheap'."
+      },
+      {
+        "text": "Unreliable public chargers are a serious drawback.",
+        "answer": 0,
+        "explain_es": "Kenji dice que la mitad de los cargadores suelen estar dañados. Rebecca dice que los suyos siempre funcionan."
+      },
+      {
+        "text": "Concerns about how far electric cars can travel are exaggerated.",
+        "answer": 1,
+        "explain_es": "Rebecca piensa que la gente se preocupa demasiado por la autonomía. Kenji solo dice 'We'll see', sin estar de acuerdo."
+      },
+      {
+        "text": "Protecting the environment is the best reason to switch.",
+        "answer": 2,
+        "explain_es": "Rebecca dice que es su razón principal, más que el dinero, y Kenji responde 'Me too'."
+      }
+    ]
+  },
+  {
+    "id": "lo-005",
+    "level": "B1",
+    "topic": "School uniforms",
+    "context": "Listen to two parents discussing a plan to introduce school uniforms. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Did you get the letter from school? They want to introduce a uniform next year."
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Yes, I read it last night. I think it's a great idea, actually."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Really? Why?"
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Well, every morning my daughter takes twenty minutes to choose what to wear. With a uniform there's no argument. She just puts it on and we leave on time."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Ha, I know what you mean. But I worry about the cost. The school jacket alone is sixty euros, and children grow so fast. Some families just can't pay that."
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Maybe, but you'd spend less on normal clothes, wouldn't you? It probably comes to the same in the end."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "I'm not so sure. And another thing. I think children should be able to show their personality through their clothes."
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "They can do that at weekends. At school, I'd rather they focused on learning."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Hmm. I suppose a uniform might stop some of the competition about expensive brands."
+      },
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Exactly. Some kids feel bad because they can't afford the latest trainers."
+      },
+      {
+        "speaker": "Carmen",
+        "voice": "female",
+        "text": "Yes, I've seen that with my son's friends. OK, maybe it's not such a bad idea after all."
+      }
+    ],
+    "statements": [
+      {
+        "text": "A uniform would make mornings at home easier.",
+        "answer": 0,
+        "explain_es": "Ahmed dice que su hija tarda veinte minutos eligiendo ropa y que con uniforme salen a tiempo. Carmen no da su opinión sobre esto."
+      },
+      {
+        "text": "Uniforms can be too expensive for some families.",
+        "answer": 1,
+        "explain_es": "Carmen se preocupa por el costo. Ahmed responde que al final se gasta lo mismo, así que no está de acuerdo."
+      },
+      {
+        "text": "Clothes are a way for children to show who they are.",
+        "answer": 1,
+        "explain_es": "Carmen dice que los niños deben mostrar su personalidad con la ropa. Ahmed cree que en el colegio deben concentrarse en aprender."
+      },
+      {
+        "text": "A uniform could reduce pressure to wear fashionable brands.",
+        "answer": 2,
+        "explain_es": "Carmen lo sugiere y Ahmed responde 'Exactly'. Los dos están de acuerdo."
+      }
+    ]
+  },
+  {
+    "id": "lo-006",
+    "level": "B2",
+    "topic": "Tourism in the city",
+    "context": "Listen to two friends discussing the effects of tourism on their city. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Did you see the queue outside the cathedral this morning? It went right round the square."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "I know. Every summer it gets worse. I had to cycle a different way to work just to avoid the crowds."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "It's annoying, but I don't think we can complain too much. Without tourists, half the restaurants and shops in the old town would close."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "Would they, though? Most of the money goes to big hotel chains and tour companies, not to local people."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "I'm not sure that's true. My cousin runs a small café near the river, and she says tourists are most of her customers."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "One café doesn't prove much. Anyway, what really worries me is housing. So many flats in the centre have become holiday rentals that young people can't afford to live there anymore."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Oh, I completely agree with you on that. My friend had to move out last year because her landlord wanted to rent to tourists instead."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "So the city needs to limit those rentals."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Definitely. And maybe introduce a tourist tax, like some other European cities, to pay for cleaning and public transport."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "I doubt a tax would keep anyone away, to be honest. If someone's flown across the world, a few extra euros a night won't stop them."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "It's not about keeping them away. It's about making visitors pay towards the services they use."
+      },
+      {
+        "speaker": "Luca",
+        "voice": "male",
+        "text": "Hmm, maybe. I'd need to see the numbers before I made up my mind."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Tourism mainly benefits large companies.",
+        "answer": 0,
+        "explain_es": "Luca dice que la mayor parte del dinero va a cadenas hoteleras y agencias. Isabel lo duda y da el ejemplo del café de su prima."
+      },
+      {
+        "text": "Short-term holiday rentals are pushing residents out of the centre.",
+        "answer": 2,
+        "explain_es": "Luca lo plantea e Isabel responde 'I completely agree with you on that', con el ejemplo de su amiga."
+      },
+      {
+        "text": "Visitors should help to pay for public services.",
+        "answer": 1,
+        "explain_es": "Isabel propone un impuesto turístico para que los visitantes paguen los servicios. Luca dice 'maybe' y que necesita ver cifras, así que no lo apoya."
+      },
+      {
+        "text": "Many local businesses rely on tourists to survive.",
+        "answer": 1,
+        "explain_es": "Isabel dice que sin turistas cerrarían la mitad de los negocios. Luca lo cuestiona: 'Would they, though?' y 'One café doesn't prove much'."
+      }
+    ]
+  },
+  {
+    "id": "lo-007",
+    "level": "C1",
+    "topic": "A four-day working week",
+    "context": "Listen to two colleagues discussing a possible trial of a four-day working week. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "Have you heard our department's considering a trial of the four-day week? Same pay, one day less."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "I saw the email. I have to say I'm sceptical. The work doesn't disappear just because we have Fridays off."
+      },
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "No, but the research is quite persuasive. Most companies that have tried it report that people get the same amount done, sometimes more. When you know you've only got four days, you stop wasting time in pointless meetings."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "I don't doubt that's true for some roles. But in customer support, someone has to answer the phone on Fridays. You can't just squeeze that into fewer days."
+      },
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "So it would need to work differently for different teams. Staggered days off, perhaps."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "Which sounds like a scheduling nightmare, frankly. Nobody would ever know who was in."
+      },
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "Not necessarily. Hospitals manage rotating rotas all the time. But think about what we'd gain in recruitment. Younger candidates increasingly ask about flexibility before they ask about salary."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "Well, I can't argue with that. We lost two excellent applicants last year to a firm offering exactly this."
+      },
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "There you go."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "My real concern is that people will end up cramming five days of stress into four. Longer days, more pressure, and we'd call it progress."
+      },
+      {
+        "speaker": "Nkechi",
+        "voice": "female",
+        "text": "I'd take that over five days of slow burnout any day. Still, workloads would obviously need monitoring."
+      },
+      {
+        "speaker": "Tobias",
+        "voice": "male",
+        "text": "If they do that properly, I'd be willing to give it a go. Cautiously."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Working fewer days does not usually reduce productivity.",
+        "answer": 1,
+        "explain_es": "Nkechi cita estudios donde la gente hace lo mismo o más. Tobias se muestra escéptico: 'The work doesn't disappear'."
+      },
+      {
+        "text": "Giving staff different days off would be hard to organise.",
+        "answer": 0,
+        "explain_es": "Tobias lo llama 'a scheduling nightmare'. Nkechi responde 'Not necessarily' y da el ejemplo de los hospitales."
+      },
+      {
+        "text": "The scheme would make the organisation more attractive to job seekers.",
+        "answer": 2,
+        "explain_es": "Nkechi habla de los beneficios para contratar y Tobias dice 'I can't argue with that', con el ejemplo de los dos candidatos perdidos."
+      },
+      {
+        "text": "A compressed week could end up being more stressful than the current one.",
+        "answer": 0,
+        "explain_es": "Tobias teme que se meta el estrés de cinco días en cuatro. Nkechi prefiere eso al agotamiento de cinco días, así que no comparte la idea."
+      }
+    ]
+  },
+  {
+    "id": "lo-008",
+    "level": "B1",
+    "topic": "Choosing a summer holiday",
+    "context": "Listen to two friends planning a summer holiday. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "So, where shall we go in July? I really fancy a beach holiday this year."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "A beach? I get bored after two days of lying in the sun. I'd much prefer a city break. Lisbon, maybe, or Prague."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "But I'm so tired after this year at work. I just want to relax and not plan anything at all."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "I understand. But cities can be relaxing too. You can sit in a café for hours and just watch people go by."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "With thousands of tourists around you? And cities are so expensive in summer."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "Not always. Prague's actually quite cheap. And hotels by the sea in July cost a fortune."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "That's true, actually. I looked at some beach hotels last night and I was shocked by the prices."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "So what about a compromise? A city near the sea. Then we can do a bit of both."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "Ooh, that's a great idea. Somewhere like Barcelona? Although it'll be really hot."
+      },
+      {
+        "speaker": "Pedro",
+        "voice": "male",
+        "text": "Lisbon's a bit cooler, and the beaches are only half an hour away by train."
+      },
+      {
+        "speaker": "Emma",
+        "voice": "female",
+        "text": "Perfect. Let's look at flights tonight, before the prices go up even more."
+      }
+    ],
+    "statements": [
+      {
+        "text": "A holiday should be a chance to rest without making plans.",
+        "answer": 1,
+        "explain_es": "Emma dice que está cansada y quiere 'relax and not plan anything at all'. Pedro prefiere visitar ciudades."
+      },
+      {
+        "text": "Beach holidays soon become boring.",
+        "answer": 0,
+        "explain_es": "Pedro dice que se aburre después de dos días en la playa. Emma quiere justamente ir a la playa."
+      },
+      {
+        "text": "Seaside hotels are very expensive in summer.",
+        "answer": 2,
+        "explain_es": "Pedro dice que los hoteles junto al mar cuestan una fortuna y Emma responde 'That's true', porque vio los precios."
+      },
+      {
+        "text": "A city on the coast would be a good solution.",
+        "answer": 2,
+        "explain_es": "Pedro propone una ciudad cerca del mar y Emma dice 'that's a great idea'. Ambos están de acuerdo."
+      }
+    ]
+  },
+  {
+    "id": "lo-009",
+    "level": "B2",
+    "topic": "E-books and printed books",
+    "context": "Listen to two friends discussing reading on screens and reading printed books. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "Are you still reading on that tablet? I thought you said it was giving you headaches."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Only at night, when I forget to turn the brightness down. Otherwise I love it. I can carry two hundred books in my bag."
+      },
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "I can see that's handy for travelling. But I just don't remember what I read on a screen as well. With a paper book, I can picture where a passage was on the page."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Really? I've never noticed any difference. I think that's more about how tired you are than the format."
+      },
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "Maybe. There's something about the feel of a real book, though. The smell, turning the pages..."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "That's pure nostalgia, if you ask me. People just like what they grew up with."
+      },
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "Perhaps, but nostalgia's part of the pleasure. Anyway, what about the price? E-books are hardly cheaper than paperbacks these days."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Yes, that annoys me too. Publishers should really bring the prices down, given they don't have to print anything."
+      },
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "Exactly. And you can't lend an e-book to a friend, or give it away when you've finished."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Well, some apps let you lend them for a couple of weeks."
+      },
+      {
+        "speaker": "Hana",
+        "voice": "female",
+        "text": "Two weeks! That's not the same as passing a book around your whole family."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Well, it suits me. I've never lent anyone a book in my life!"
+      }
+    ],
+    "statements": [
+      {
+        "text": "People remember less when they read on a screen.",
+        "answer": 1,
+        "explain_es": "Hana dice que no recuerda tan bien lo que lee en pantalla. Felipe nunca ha notado diferencia."
+      },
+      {
+        "text": "The appeal of printed books is mostly sentimental.",
+        "answer": 0,
+        "explain_es": "Felipe dice 'That's pure nostalgia'. Hana defiende que la sensación del libro es parte del placer."
+      },
+      {
+        "text": "Digital books cost too much.",
+        "answer": 2,
+        "explain_es": "Hana dice que no son más baratos que los de papel y Felipe responde 'that annoys me too'. Ambos coinciden."
+      },
+      {
+        "text": "The options for sharing e-books are too limited.",
+        "answer": 1,
+        "explain_es": "Hana critica que no se pueden prestar bien. Felipe dice que algunas apps lo permiten y que a él no le importa."
+      }
+    ]
+  },
+  {
+    "id": "lo-010",
+    "level": "C1",
+    "topic": "Banning cars from the city centre",
+    "context": "Listen to two neighbours discussing a plan to close the city centre to private cars. Read the opinions below and decide whose opinion matches the statements: the man, the woman, or both.",
+    "lines": [
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "So the council has finally voted to close the city centre to private cars from next spring. I think it's long overdue."
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "I'm not so sure. I'm all for cleaner air, obviously, but I think they've rushed it. Half the bus routes still don't run after ten at night."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "That'll change once there's demand. Transport companies respond to passenger numbers."
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "That's rather optimistic. In the meantime, people who work late shifts, nurses, cleaners, will be the ones who suffer. It's always the lowest paid who end up paying for these grand schemes."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Well, I agree the night service needs sorting out before the ban starts, not after. Otherwise it'll lose public support straight away."
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "Exactly. And what about the shops? Retailers in the centre are already struggling. If customers can't drive in, they'll just go to the out-of-town shopping centres."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "Actually, the evidence points the other way. When cities pedestrianise streets, the number of shoppers usually goes up. People linger and spend more when they're not dodging traffic."
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "In the long run, maybe. But plenty of small businesses won't survive the first couple of years to see it."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "I accept there'll be a period of adjustment. That's why the council's offering grants."
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "Grants that are, frankly, far too small to make any real difference."
+      },
+      {
+        "speaker": "Valeria",
+        "voice": "female",
+        "text": "You're determined to be gloomy about this, aren't you?"
+      },
+      {
+        "speaker": "Henrik",
+        "voice": "male",
+        "text": "Not gloomy, just realistic. I want it to work. I'm just not convinced the planning's been thorough enough."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Public transport must improve before the restriction comes into force.",
+        "answer": 2,
+        "explain_es": "Henrik se queja de los buses nocturnos y Valeria dice que hay que arreglarlo 'before the ban starts, not after'. Ambos coinciden."
+      },
+      {
+        "text": "Lower-paid workers will bear the cost of the policy.",
+        "answer": 0,
+        "explain_es": "Henrik dice que enfermeras y personal de aseo serán los que sufran. Valeria no lo menciona."
+      },
+      {
+        "text": "Removing cars tends to benefit businesses in the city centre.",
+        "answer": 1,
+        "explain_es": "Valeria dice que la evidencia muestra más compradores en calles peatonales. Henrik teme que los negocios cierren antes."
+      },
+      {
+        "text": "The financial support offered to businesses is inadequate.",
+        "answer": 0,
+        "explain_es": "Henrik dice que las ayudas son 'far too small'. Valeria las presenta como una solución."
+      }
+    ]
+  }
+]

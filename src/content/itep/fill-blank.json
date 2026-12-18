@@ -674,5 +674,343 @@
     "answer": 1,
     "explain_es": "Con \"Little\" al inicio, con sentido negativo, se invierte el auxiliar y el sujeto (did they know).",
     "level": "C2"
+  },
+  {
+    "id": "fb-53",
+    "sentence": "We usually ___ dinner together at my grandparents' house on Sundays.",
+    "options": [
+      "have",
+      "has",
+      "having",
+      "to have"
+    ],
+    "answer": 0,
+    "explain_es": "Presente simple para una rutina (usually, on Sundays). Con el sujeto \"we\" el verbo va en forma base, sin -s.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-54",
+    "sentence": "There isn't ___ milk in the fridge, so I'll buy some on my way home.",
+    "options": [
+      "many",
+      "a",
+      "any",
+      "few"
+    ],
+    "answer": 2,
+    "explain_es": "\"Milk\" es incontable y la oración es negativa (isn't), así que se usa \"any\". \"Many\" y \"few\" van con sustantivos contables en plural, y \"a\" con contables en singular.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-55",
+    "sentence": "Andrea ___ in Medellín since she was ten years old.",
+    "options": [
+      "lives",
+      "lived",
+      "is living",
+      "has lived"
+    ],
+    "answer": 3,
+    "explain_es": "\"Since\" + un punto de inicio indica una situación que empezó en el pasado y sigue hoy: se usa el presente perfecto (has lived).",
+    "level": "B1"
+  },
+  {
+    "id": "fb-56",
+    "sentence": "The museum was closed for repairs, ___ we visited the botanical garden instead.",
+    "options": [
+      "because",
+      "so",
+      "although",
+      "unless"
+    ],
+    "answer": 1,
+    "explain_es": "\"So\" introduce la consecuencia: el museo estaba cerrado y por eso fueron al jardín botánico. \"Because\" daría la causa, al revés.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-57",
+    "sentence": "I ___ my keys yesterday, so I had to wait outside until my roommate came home.",
+    "options": [
+      "lose",
+      "have lost",
+      "lost",
+      "was losing"
+    ],
+    "answer": 2,
+    "explain_es": "Con un tiempo pasado terminado (yesterday) se usa el pasado simple (lost). El presente perfecto no se combina con \"yesterday\".",
+    "level": "B1"
+  },
+  {
+    "id": "fb-58",
+    "sentence": "The volunteers ___ arrive at 7 a.m., but most of them came almost an hour late.",
+    "options": [
+      "supposed to",
+      "were supposed to",
+      "are supposing to",
+      "had supposed to"
+    ],
+    "answer": 1,
+    "explain_es": "\"Be supposed to\" expresa lo que estaba previsto o era obligatorio. Necesita el verbo \"be\" (were) y el contraste con \"came late\" pide pasado.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-59",
+    "sentence": "The final report needs ___ before we send it to the director.",
+    "options": [
+      "revise",
+      "to revise",
+      "revising",
+      "revised"
+    ],
+    "answer": 2,
+    "explain_es": "\"Need\" + -ing tiene sentido pasivo: \"needs revising\" = \"needs to be revised\". \"To revise\" significaría que el informe revisa algo.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-60",
+    "sentence": "She suggested ___ the meeting until everyone had read the proposal.",
+    "options": [
+      "to postpone",
+      "postponing",
+      "postpone",
+      "to postponing"
+    ],
+    "answer": 1,
+    "explain_es": "El verbo \"suggest\" va seguido de -ing (suggest doing) o de una cláusula con \"that\"; nunca de infinitivo con \"to\".",
+    "level": "B2"
+  },
+  {
+    "id": "fb-61",
+    "sentence": "I'm not sure ___ the train to Santa Marta leaves at nine or at ten.",
+    "options": [
+      "that",
+      "what",
+      "which",
+      "whether"
+    ],
+    "answer": 3,
+    "explain_es": "Para una pregunta indirecta de dos alternativas (at nine or at ten) se usa \"whether ... or\". \"That\" no expresa duda.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-62",
+    "sentence": "By the end of this year, Laura ___ at the company for a decade.",
+    "options": [
+      "will have been working",
+      "will be working",
+      "has worked",
+      "is working"
+    ],
+    "answer": 0,
+    "explain_es": "\"By + un momento futuro\" y \"for + duración\" piden el futuro perfecto (continuo): la acción habrá durado diez años al llegar a ese momento.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-63",
+    "sentence": "Only after the experiment had been repeated three times ___ confident in the results.",
+    "options": [
+      "the scientists felt",
+      "felt the scientists",
+      "the scientists did feel",
+      "did the scientists feel"
+    ],
+    "answer": 3,
+    "explain_es": "Cuando la oración empieza con \"Only after...\", la cláusula principal lleva inversión con auxiliar, como en una pregunta: \"did the scientists feel\".",
+    "level": "C1"
+  },
+  {
+    "id": "fb-64",
+    "sentence": "I'd rather you ___ anyone about the surprise party until Saturday.",
+    "options": [
+      "didn't tell",
+      "don't tell",
+      "won't tell",
+      "not to tell"
+    ],
+    "answer": 0,
+    "explain_es": "\"Would rather\" + otro sujeto (you) va seguido del pasado simple, aunque se refiera al presente o al futuro: \"I'd rather you didn't tell\".",
+    "level": "C1"
+  },
+  {
+    "id": "fb-65",
+    "sentence": "___ though it may seem, the tiny hummingbird can migrate thousands of kilometers every year.",
+    "options": [
+      "Surprisingly",
+      "However",
+      "Surprising",
+      "Despite surprising"
+    ],
+    "answer": 2,
+    "explain_es": "Estructura concesiva enfática: adjetivo + \"though/as\" + sujeto + verbo (\"Surprising though it may seem\" = aunque parezca sorprendente). Va el adjetivo, no el adverbio.",
+    "level": "C2"
+  },
+  {
+    "id": "fb-66",
+    "sentence": "Can you help me? I can't find ___ glasses anywhere.",
+    "options": [
+      "me",
+      "my",
+      "mine",
+      "I"
+    ],
+    "answer": 1,
+    "explain_es": "Delante de un sustantivo (glasses) va el adjetivo posesivo \"my\". \"Mine\" se usa solo, sin sustantivo después.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-67",
+    "sentence": "Diego was born ___ 2010 in a small town near Pereira.",
+    "options": [
+      "on",
+      "at",
+      "to",
+      "in"
+    ],
+    "answer": 3,
+    "explain_es": "Con años, meses y estaciones se usa \"in\" (in 2010). \"On\" va con días y fechas, y \"at\" con horas.",
+    "level": "A2"
+  },
+  {
+    "id": "fb-68",
+    "sentence": "You ___ wear a uniform at our school; students can wear whatever they like.",
+    "options": [
+      "don't have to",
+      "mustn't",
+      "have to",
+      "must"
+    ],
+    "answer": 0,
+    "explain_es": "\"Don't have to\" indica que algo no es necesario. \"Mustn't\" significa que está prohibido, lo que contradice la segunda parte de la oración.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-69",
+    "sentence": "The birthday cake ___ by my aunt for the party last night.",
+    "options": [
+      "made",
+      "makes",
+      "was made",
+      "has made"
+    ],
+    "answer": 2,
+    "explain_es": "El pastel no hace la acción, la recibe (\"by my aunt\"): se necesita la voz pasiva. \"Last night\" pide el pasado: was made.",
+    "level": "B1"
+  },
+  {
+    "id": "fb-70",
+    "sentence": "If you leave ice in the sun, it ___ quickly.",
+    "options": [
+      "would melt",
+      "melted",
+      "will be melting",
+      "melts"
+    ],
+    "answer": 3,
+    "explain_es": "Para hechos generales que siempre se cumplen se usa el condicional cero: if + presente simple, presente simple (it melts).",
+    "level": "B1"
+  },
+  {
+    "id": "fb-71",
+    "sentence": "The workshop was canceled because not ___ people had signed up.",
+    "options": [
+      "enough",
+      "too",
+      "so",
+      "such"
+    ],
+    "answer": 0,
+    "explain_es": "\"Enough\" va delante del sustantivo para decir que la cantidad es suficiente; \"not enough people\" = no había suficientes personas.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-72",
+    "sentence": "The librarian told us that the reading room ___ closed for cleaning the following day.",
+    "options": [
+      "is",
+      "would be",
+      "will be",
+      "has been"
+    ],
+    "answer": 1,
+    "explain_es": "En estilo indirecto con un verbo introductor en pasado (told), \"will\" pasa a \"would\". \"The following day\" confirma el cambio de perspectiva.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-73",
+    "sentence": "She has been studying Portuguese ___ she can talk to her clients in Brazil.",
+    "options": [
+      "in order to",
+      "so as",
+      "because of",
+      "so that"
+    ],
+    "answer": 3,
+    "explain_es": "Para expresar propósito delante de una cláusula con sujeto y verbo (she can talk) se usa \"so that\". \"In order to\" y \"so as to\" van con infinitivo.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-74",
+    "sentence": "Years ago, most farmers in the region ___ their coffee to cooperatives, but now many of them export it directly.",
+    "options": [
+      "are used to sell",
+      "use to sell",
+      "used to sell",
+      "were using to sell"
+    ],
+    "answer": 2,
+    "explain_es": "\"Used to\" + verbo base describe un hábito del pasado que ya no ocurre. En oraciones afirmativas se escribe \"used\", con -d.",
+    "level": "B2"
+  },
+  {
+    "id": "fb-75",
+    "sentence": "The museum is thought ___ the largest collection of orchids in South America.",
+    "options": [
+      "having",
+      "to have",
+      "that it has",
+      "it has"
+    ],
+    "answer": 1,
+    "explain_es": "Pasiva impersonal con verbos de opinión: sujeto + is thought/said/believed + infinitivo con \"to\" (is thought to have).",
+    "level": "C1"
+  },
+  {
+    "id": "fb-76",
+    "sentence": "The volunteers, ___ were university students, stayed for the whole weekend.",
+    "options": [
+      "many of whom",
+      "many of them",
+      "many of who",
+      "many of which"
+    ],
+    "answer": 0,
+    "explain_es": "En una cláusula relativa no especificativa con cuantificador se usa \"many of whom\" para personas. \"Many of them\" crearía dos oraciones sin conector, y después de preposición va \"whom\", no \"who\".",
+    "level": "C1"
+  },
+  {
+    "id": "fb-77",
+    "sentence": "He talks about the city as if he ___ there all his life, but he only moved here last year.",
+    "options": [
+      "lives",
+      "has lived",
+      "had lived",
+      "will live"
+    ],
+    "answer": 2,
+    "explain_es": "Después de \"as if\" se retrocede un tiempo cuando la situación es irreal (en realidad llegó el año pasado). Con \"all his life\" se necesita el pasado perfecto: had lived.",
+    "level": "C1"
+  },
+  {
+    "id": "fb-78",
+    "sentence": "Such ___ the demand for tickets that the festival added a second night.",
+    "options": [
+      "is",
+      "has",
+      "it was",
+      "was"
+    ],
+    "answer": 3,
+    "explain_es": "Inversión enfática con \"such\": Such + be + sujeto + that... (\"Such was the demand that...\" = la demanda fue tan grande que...). El relato está en pasado (added).",
+    "level": "C2"
   }
 ]

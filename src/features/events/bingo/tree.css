@@ -1,0 +1,95 @@
+/* Royal family tree (/bingo/royal-family-tree): same palette as the royal bingo. */
+.bg.rt { display: flex; flex-direction: column; }
+.rt-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 14px 18px 6px; }
+.rt-title { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rt-title h1 { font-size: clamp(22px, 3.2vw, 44px); color: #F1DC97; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.rt-title p { margin: 0; font: italic 15px/1.3 'Libre Baskerville', Georgia, serif; color: var(--on-bg-muted); }
+.bg .rt-back { min-height: 44px; padding: 0 16px; text-decoration: none; font-size: 15px; }
+.rt-zoom { display: flex; gap: 6px; }
+.bg .rt-zoom .bg-btn { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 18px; }
+.bg .rt-zoom .bg-btn[aria-pressed='true'] { background: var(--accent); color: #14213D; }
+.rt-key { list-style: none; margin: 4px auto 0; padding: 0 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font: 13px/1.2 'Libre Baskerville', Georgia, serif; color: var(--on-bg-muted); }
+.rt-key li { display: flex; align-items: center; gap: 8px; }
+.rt-scroll { flex: 1 1 auto; overflow: auto; padding: 8px 4px 40px; -webkit-overflow-scrolling: touch; }
+.rt-stage { position: relative; margin: 0 auto; }
+.rt-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.rt-lines { position: absolute; inset: 0; overflow: visible; }
+.rt-wed { stroke: #E5C878; stroke-width: 3; }
+.rt-wed.div { stroke-dasharray: 7 6; stroke-width: 2.4; opacity: .85; }
+.rt-rings circle { fill: none; stroke: #F1DC97; stroke-width: 2; }
+.rt-kin { fill: none; stroke: #C9A54A; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: .9; }
+.rt-kin.skip { stroke-dasharray: 2 6; }
+.rt-note { fill: #c9bd9b; font: italic 13px 'Libre Baskerville', Georgia, serif; }
+.rt-gen { position: absolute; left: 6px; width: 26px; display: flex; align-items: center; justify-content: center; border-left: 2px solid rgba(201,165,74,.45); }
+.rt-gen span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font: 700 11px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(241,220,151,.7); }
+.rt-tudor { position: absolute; border: 2px dashed rgba(201,165,74,.55); border-radius: 10px; background: rgba(255,253,247,.04); }
+.rt-tudor span { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 0 8px; background: #17284a; font: 700 11px/20px 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: #E5C878; white-space: nowrap; }
+.bg .rt-card { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 6px 5px; background: #FFFDF7; color: #1D2433; border: 2px solid #C9A54A; border-radius: 6px;
+  box-shadow: 0 3px 0 #9C7A2B, 0 10px 22px rgba(0,0,0,.35), inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(201,165,74,.55); transition: transform .15s, box-shadow .15s; }
+.bg .rt-card:hover { transform: translateY(-3px); box-shadow: 0 6px 0 #9C7A2B, 0 16px 28px rgba(0,0,0,.4), inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(201,165,74,.55); }
+.bg .rt-card:active { transform: translateY(1px) scale(.98); }
+.bg .rt-card.star { border-color: #F1DC97; box-shadow: 0 0 0 4px rgba(241,220,151,.35), 0 3px 0 #9C7A2B, 0 10px 26px rgba(241,220,151,.35), inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(201,165,74,.55); }
+.rt-card > * { pointer-events: none; }
+.rt-frame { position: relative; display: block; width: 100%; height: 124px; flex: none; border-radius: 4px; padding: 3px; background: linear-gradient(135deg, #E5C878, #C9A54A 50%, #9C7A2B); overflow: hidden; }
+.rt-frame .bc-photo { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 2px; }
+.rt-name { font: 700 10.5px/1.08 'Cinzel', serif; text-transform: uppercase; text-align: center; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rt-years { font: 11px/1 'Libre Baskerville', Georgia, serif; color: #6B5A35; }
+
+.rt-sheet-bg { position: fixed; inset: 0; z-index: 30; background: rgba(8,14,30,.6); display: flex; justify-content: flex-end; animation: rt-fade .18s ease-out; }
+.rt-sheet { position: relative; width: min(560px, 100%); height: 100%; overflow: auto; background: #FFFDF7; color: #1D2433; padding: 28px 26px 32px; display: flex; flex-direction: column; gap: 18px;
+  border-left: 6px solid #C9A54A; box-shadow: -20px 0 50px rgba(0,0,0,.45); animation: rt-in .24s cubic-bezier(.2,.9,.3,1); }
+.rt-x { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #C9A54A; background: #FFFDF7; color: #14213D !important; font: 700 26px/1 system-ui; }
+.rt-big { position: relative; width: min(260px, 70%); aspect-ratio: 240 / 260; align-self: center; border-radius: 6px; padding: 5px; background: linear-gradient(135deg, #F1DC97, #C9A54A 50%, #8E6D24); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.rt-big .bc-photo { position: absolute; left: 5px; top: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 3px; }
+.rt-info { display: flex; flex-direction: column; gap: 8px; }
+.rt-info h2 { font: 700 26px/1.15 'Cinzel', serif; color: #14213D; text-transform: none !important; letter-spacing: .01em !important; text-align: center; }
+.rt-yr { margin: 0; text-align: center; font: 16px 'Libre Baskerville', Georgia, serif; color: #6B5A35; }
+.rt-rel { margin: 0; text-align: center; font: italic 15px 'Libre Baskerville', Georgia, serif; color: #8C1D2F; }
+.bg .rt-say { align-self: center; min-height: 44px; font-size: 15px; margin: 4px 0 6px; }
+.rt-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rt-facts li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(201,165,74,.55); border-radius: 8px; background: #fff; font: 15px/1.4 'Libre Baskerville', Georgia, serif; }
+.rt-play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #14213D; color: #F1DC97 !important; font-size: 14px; }
+.rt-facts em { font: 700 11px/1 'Cinzel', serif; font-style: normal; color: #8C1D2F; border: 1px solid #C9A54A; border-radius: 999px; padding: 4px 7px; }
+@keyframes rt-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rt-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 700px) {
+  .rt-head { grid-template-columns: 1fr auto; } .rt-title { grid-column: 1 / -1; order: -1; }
+  .rt-sheet-bg { align-items: flex-end; } .rt-sheet { height: auto; max-height: 88vh; border-left: 0; border-top: 6px solid #C9A54A; border-radius: 16px 16px 0 0; animation-name: rt-up; }
+}
+@keyframes rt-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rt-sheet, .rt-sheet-bg, .bg .rt-card { animation: none !important; transition: none !important; } }
+
+/* Queen Elizabeth II at the centre, and each person's family word */
+.bg .rt-card.star { z-index: 2; }
+.rt-crown { position: absolute; top: -27px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.rt-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(241,220,151,.28), rgba(241,220,151,.08) 45%, transparent 70%); pointer-events: none; }
+.rt-tag { margin-top: auto; max-width: 100%; padding: 3px 7px 2px; border-radius: 10px; background: #14213D; color: #F1DC97; font: 700 9.5px/1.15 'Libre Baskerville', Georgia, serif; text-align: center; overflow-wrap: break-word; }
+.rt-tag.q { background: #8C1D2F; color: #FFF3D1; font-family: 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
+.rt-gen.q { border-left-color: #F1DC97; }
+.rt-gen.q span { color: #F1DC97; }
+.rt-gen span { letter-spacing: .08em; }
+.bg .rt-find { gap: 6px; font-size: 14px !important; }
+.rt-words { display: flex; gap: 6px; overflow-x: auto; padding: 6px 14px 4px; scrollbar-width: none; align-items: center; }
+.rt-words::-webkit-scrollbar { display: none; }
+.rt-words-lbl { flex: none; font: 700 11px/1 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--on-bg-muted); margin-right: 2px; }
+.bg .rt-word { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1.5px solid rgba(201,165,74,.7); background: rgba(255,253,247,.06); color: var(--on-bg); font: 14px/1 'Libre Baskerville', Georgia, serif; white-space: nowrap; transition: background .15s, color .15s; }
+.bg .rt-word b { font: 700 11px/1 system-ui; min-width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 9px; background: rgba(201,165,74,.35); }
+.bg .rt-word[aria-pressed='true'] { background: #F1DC97; color: #14213D; border-color: #F1DC97; }
+.bg .rt-word[aria-pressed='true'] b { background: #14213D; color: #F1DC97; }
+.bg .rt-card.dim { opacity: .28; filter: grayscale(.6); }
+.bg .rt-card.hl:not(.star) { box-shadow: 0 0 0 4px #F1DC97, 0 3px 0 #9C7A2B, 0 12px 28px rgba(241,220,151,.4), inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(201,165,74,.55); }
+.bg .rt-card { transition: transform .15s, box-shadow .15s, opacity .2s, filter .2s; }
+.rt-model { margin: 2px 0 4px; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #14213D; color: #F5ECD6; font: 15.5px/1.4 'Libre Baskerville', Georgia, serif; }
+.rt-model .rt-play { background: #F1DC97; color: #14213D !important; }
+
+/* Inside the Family vocabulary lesson */
+.bg.rt-embed { position: relative; inset: auto; z-index: 0; height: min(720px, 78vh); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.bg.rt-embed .rt-head { padding: 10px 12px 2px; }
+.bg.rt-embed .rt-title h2 { font-size: clamp(18px, 2.4vw, 28px); color: #F1DC97; }
+.bg.rt-embed .rt-title p { font-size: 13px; }
+.bg.rt-embed .rt-scroll { padding-bottom: 16px; }
+.bg.rt-embed .rt-zoom { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 700px) { .bg.rt-embed { height: 80vh; } .rt-zoom { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .bg .rt-card, .bg .rt-word { transition: none !important; } }
+.bg.rt-portal { position: static; inset: auto; background: none; overflow: visible; }
+.rt-portal .rt-sheet-bg { z-index: 1000; }

@@ -26,7 +26,7 @@ export interface DoorMeta { anchor: string; pivot: [number, number, number]; axi
 /** c: color sRGB · r: rugosidad · m: metalicidad · p: patrón (ver materials.ts) · b: cubo */
 export interface Mat { c: number; r?: number; m?: number; p?: number; b?: Bucket }
 
-export const P = { plain: 0, wood: 1, planks: 2, fabric: 3, grass: 4, asphalt: 5, brick: 6, tiles: 7, pavers: 8, checker: 9, leaves: 10, water: 11, stripes: 12, metal: 13, soil: 14, fur: 15, subway: 16, porcelain: 17 } as const;
+export const P = { plain: 0, wood: 1, planks: 2, fabric: 3, grass: 4, asphalt: 5, brick: 6, tiles: 7, pavers: 8, checker: 9, leaves: 10, water: 11, stripes: 12, metal: 13, soil: 14, fur: 15, subway: 16, porcelain: 17, lawn: 18, stone: 19, hedge: 20, siding: 21, bark: 22 } as const;
 
 class Buf { pos: number[] = []; nor: number[] = []; col: number[] = []; pbr: number[] = []; idx: number[] = []; }
 
@@ -158,6 +158,43 @@ export class Builder {
     g.setAttribute('normal', new BufferAttribute(new Float32Array([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     this.add(g, mat, at);
+  }
+
+  /**
+   * Grass blades straight into a bucket (no temporary geometry: thousands of them stay cheap to build). The lawn puts
+   * them in 'shell', which takes shadows but casts none, so the shadow pass does not redraw every blade.
+   * Each blade is a tapered, bent strip of `seg` segments; its colour runs from `root` (shaded, at the ground) to `tip`
+   * (sunlit), and its normals lean up so the blade is lit like the lawn it grows from, from either side.
+   */
+  blade(x: number, z: number, h: number, w: number, yaw: number, bend: number, root: number, tip: number, rough = 0.85, seg = 2, key = 'solid') {
+    let b = this.bufs.get(key);
+    if (!b) { b = new Buf(); this.bufs.set(key, b); }
+    const base = b.pos.length / 3;
+    const cr = new Color(root), ct = new Color(tip);
+    const dx = Math.cos(yaw), dz = -Math.sin(yaw);
+    // the blade's facing direction (perpendicular to its width), where it bends to
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg;
+      const hw = i === seg ? 0 : (w / 2) * (1 - t * 0.85);
+      const off = bend * t * t * h, y = h * t * (1 - 0.25 * bend * t);
+      const cx = x + fx * off, cz = z + fz * off;
+      const c = cr.clone().lerp(ct, Math.pow(t, 0.8));
+      const ny = 0.82, nf = 0.57;
+      const reps = i === seg ? 1 : 2;
+      for (let k = 0; k < reps; k++) {
+        const s = reps === 1 ? 0 : k === 0 ? -1 : 1;
+        b.pos.push(cx + dx * hw * s, y, cz + dz * hw * s);
+        b.nor.push(fx * nf, ny, fz * nf);
+        b.col.push(c.r, c.g, c.b);
+        b.pbr.push(rough, 0, 0);
+      }
+    }
+    for (let i = 0; i < seg; i++) {
+      const a = base + i * 2, n = a + 2;
+      if (i === seg - 1) { b.idx.push(a, a + 1, n); this.tris += 1; }
+      else { b.idx.push(a, a + 1, n + 1, a, n + 1, n); this.tris += 2; }
+    }
   }
 
   keys(): string[] { return [...this.bufs.keys()]; }

@@ -342,5 +342,177 @@
         "explain_es": "Escuchas «Space on the shuttle is limited to forty people, so please sign up… by Wednesday». Los certificados se mencionan, pero no son la razón del plazo."
       }
     ]
+  },
+  {
+    "id": "an-09",
+    "title": "Textbook Buyback Week",
+    "context_es": "Un aviso de la librería del campus para los estudiantes.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Attention, students. The campus bookstore's end-of-semester buyback starts next Monday and runs through Friday. Bring the textbooks you no longer need to the counter on the second floor, and we'll pay you up to half of the original price in cash. Books must be current editions and in good condition, which means no missing pages or water damage. Highlighting is fine. This semester, for the first time, you can also check prices before you come. Just type the book's title into the search bar on our website. Please note that we can't buy back books that came with a single-use online access code. And remember, the earlier you come, the better. Once we have all the copies we need for next semester, prices drop." }
+    ],
+    "questions": [
+      {
+        "q": "What is the announcement mainly about?",
+        "options": [
+          "A program for selling used textbooks to the bookstore",
+          "A sale on new textbooks for next semester",
+          "A change in the bookstore's opening hours",
+          "A new online store for course materials"
+        ],
+        "answer": 0,
+        "explain_es": "El anuncio presenta «the end-of-semester buyback»: la librería compra los libros que los estudiantes ya no necesitan. No se trata de una venta de libros nuevos."
+      },
+      {
+        "q": "What is new this semester?",
+        "options": [
+          "Students can be paid in cash",
+          "Highlighted books are now accepted",
+          "Students can check prices online in advance",
+          "Books with access codes can be returned"
+        ],
+        "answer": 2,
+        "explain_es": "La hablante dice «This semester, for the first time, you can also check prices before you come» en la página web. Los libros con código de acceso, al contrario, no se compran."
+      },
+      {
+        "q": "Why does the speaker encourage students to come early in the week?",
+        "options": [
+          "The counter will move to another floor",
+          "Only a few students can be served each day",
+          "Students need time to fill out a form",
+          "Prices may go down later in the week"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «the earlier you come, the better», porque cuando la librería tenga suficientes copias «prices drop». No se menciona ningún formulario."
+      }
+    ]
+  },
+  {
+    "id": "an-10",
+    "title": "A New Final Project",
+    "context_es": "Un profesor habla al final de una clase de economía.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "Before you go, a quick update about the final project. Several of you told me that the twenty-page report was difficult to fit in with your other exams, so I've made a change. Instead of a long report, each group will give a ten-minute presentation during the last week of classes, followed by a short written summary of no more than five pages. The topics you've already chosen stay the same. You can sign up for a presentation time on the course website starting tomorrow at noon. Times are first come, first served, so if your group has a strong preference, don't wait. Oh, and one more thing. Every member of the group must speak during the presentation, because I'll be grading each of you individually." }
+    ],
+    "questions": [
+      {
+        "q": "Why did the professor change the final project?",
+        "options": [
+          "The topics students chose were too broad",
+          "Students said the report was hard to manage with other exams",
+          "The class needed more practice giving presentations",
+          "The course website was not working properly"
+        ],
+        "answer": 1,
+        "explain_es": "Él explica que «the twenty-page report was difficult to fit in with your other exams», y por eso hizo el cambio. Los temas, de hecho, siguen siendo los mismos."
+      },
+      {
+        "q": "What will students be able to do starting tomorrow?",
+        "options": [
+          "Choose new topics for their projects",
+          "Submit their written summaries",
+          "Form new groups",
+          "Choose a time for their presentation"
+        ],
+        "answer": 3,
+        "explain_es": "Escuchas «You can sign up for a presentation time on the course website starting tomorrow at noon». El resumen escrito se entrega después de la presentación."
+      },
+      {
+        "q": "What does the professor say about grading?",
+        "options": [
+          "Each student will receive an individual grade",
+          "The written summary counts more than the presentation",
+          "Groups will grade each other's presentations",
+          "Students who present early will get extra points"
+        ],
+        "answer": 0,
+        "explain_es": "Él dice que todos deben hablar «because I'll be grading each of you individually». No compara el peso del resumen y de la presentación."
+      }
+    ]
+  },
+  {
+    "id": "an-11",
+    "title": "Welcome to the Coffee Farm",
+    "context_es": "Una guía habla a un grupo de turistas en una finca cafetera.",
+    "lines": [
+      { "speaker": "", "voice": "female", "text": "Good morning, everyone, and welcome to La Esperanza coffee farm. My name is Camila, and I'll be your guide today. We'll begin by walking through the coffee fields, where you'll see plants at every stage, from small seedlings to bushes full of ripe red cherries. The path is steep and can be slippery after the rain, so please watch your step and stay behind me. After that, we'll visit the processing area to see how the beans are washed and then dried in our drying house. The tour ends in our tasting room, where you'll try three different coffees grown right here on the farm. Photos are welcome everywhere except inside the drying house, where the flash can distract the workers. Any questions before we start?" }
+    ],
+    "questions": [
+      {
+        "q": "Where does the tour begin?",
+        "options": [
+          "In the tasting room",
+          "In the processing area",
+          "In the coffee fields",
+          "In the drying house"
+        ],
+        "answer": 2,
+        "explain_es": "Camila dice «We'll begin by walking through the coffee fields». La sala de degustación es el final del recorrido."
+      },
+      {
+        "q": "Why does the guide tell visitors to watch their step?",
+        "options": [
+          "The path may be slippery",
+          "The coffee plants are very small",
+          "Workers are carrying heavy bags",
+          "The path is not marked clearly"
+        ],
+        "answer": 0,
+        "explain_es": "Ella advierte que el camino «is steep and can be slippery after the rain». No habla de señalización."
+      },
+      {
+        "q": "Where are visitors asked not to take photos?",
+        "options": [
+          "In the coffee fields",
+          "Inside the drying house",
+          "In the tasting room",
+          "Near the processing area"
+        ],
+        "answer": 1,
+        "explain_es": "Escuchas «Photos are welcome everywhere except inside the drying house», porque el flash puede distraer a los trabajadores."
+      }
+    ]
+  },
+  {
+    "id": "an-12",
+    "title": "Reusable Containers on Campus",
+    "context_es": "Un aviso de los servicios de alimentación de la universidad.",
+    "lines": [
+      { "speaker": "", "voice": "male", "text": "Hello, everyone. This is a message from Campus Dining. Starting October first, campus cafés will stop offering disposable plastic containers for take-out meals. Instead, we're launching a reusable container program. The first time you order food to go, you'll pay a deposit of three dollars and receive a sturdy green container. When you're finished, simply drop it in any of the return boxes around campus, and you'll get a token that you can exchange for a clean container next time. Of course, you can also bring your own clean container from home. If you prefer to eat in, nothing changes. To celebrate the launch, the first two hundred students to sign up on the dining website will get their first container free." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the announcement?",
+        "options": [
+          "To announce that campus cafés will close early",
+          "To ask students to recycle plastic bottles",
+          "To advertise a new green café on campus",
+          "To explain a new system for take-out meals"
+        ],
+        "answer": 3,
+        "explain_es": "El anuncio presenta «a reusable container program» que reemplaza los empaques desechables para llevar. «Green» describe el color del recipiente, no un café nuevo."
+      },
+      {
+        "q": "What do students receive when they return a container?",
+        "options": [
+          "A refund of three dollars in cash",
+          "Something they can exchange for a clean container",
+          "A discount on their next meal",
+          "A new container made of plastic"
+        ],
+        "answer": 1,
+        "explain_es": "Al devolverlo reciben «a token that you can exchange for a clean container next time». El anuncio no habla de devolver el dinero."
+      },
+      {
+        "q": "How can students get their first container for free?",
+        "options": [
+          "By bringing a container from home",
+          "By eating in the café instead of taking food out",
+          "By being among the first to register online",
+          "By returning three containers in one week"
+        ],
+        "answer": 2,
+        "explain_es": "Escuchas «the first two hundred students to sign up on the dining website will get their first container free»."
+      }
+    ]
   }
 ]

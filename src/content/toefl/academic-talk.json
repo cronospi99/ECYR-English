@@ -474,5 +474,241 @@
         "explain_es": "Él dice que los estudiantes juzgan esas técnicas «as less effective, even when they lead to better results» y añade «don't trust that feeling of ease». Por eso no son precisos."
       }
     ]
+  },
+  {
+    "id": "at-09",
+    "title": "How Octopuses Change Color",
+    "context_es": "Parte de una clase de biología marina.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Last time we talked about camouflage in insects, which mostly depends on colors that are fixed from birth. Today I want to look at an animal that can change its appearance in less than a second: the octopus." },
+      { "speaker": "Professor", "voice": "female", "text": "An octopus's skin contains thousands of tiny sacs of pigment called chromatophores. Each sac is surrounded by muscles that are connected directly to the nervous system. When the muscles pull, the sac stretches open, and its color spreads across a larger area of skin. When they relax, the sac shrinks to a dot that's almost invisible. Because the system is controlled by nerves rather than by hormones, the change happens almost instantly." },
+      { "speaker": "Professor", "voice": "female", "text": "Beneath the chromatophores are other cells that reflect light, producing shimmering blues and greens, and white patches that help the animal match its background. Many octopuses can also change the texture of their skin, raising small bumps so that they look like rock or seaweed." },
+      { "speaker": "Jordan", "voice": "male", "text": "Wait, but I read that octopuses are color-blind. How can they match colors they can't see?" },
+      { "speaker": "Professor", "voice": "female", "text": "That's exactly the puzzle researchers are working on. Most octopuses have only one type of light receptor in their eyes, so in theory, they shouldn't distinguish colors the way we do. One hypothesis is that the skin itself can detect light. Scientists have found light-sensitive proteins in octopus skin, the same kind that are found in eyes. But nobody has shown yet how much this actually contributes to camouflage." },
+      { "speaker": "Professor", "voice": "female", "text": "It's also worth remembering that color change isn't only for hiding. Octopuses flash dark colors when they feel threatened, and they display striking patterns when they meet other octopuses. So the same system allows them both to disappear and to send a message." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "Why insects cannot change their colors",
+          "How octopuses hunt for food",
+          "How octopuses change their appearance",
+          "How scientists test animals for color blindness"
+        ],
+        "answer": 2,
+        "explain_es": "La profesora anuncia «an animal that can change its appearance in less than a second: the octopus» y explica cómo lo hace. Los insectos solo sirven de contraste al principio."
+      },
+      {
+        "q": "According to the professor, why can an octopus change color so quickly?",
+        "options": [
+          "The change is controlled directly by nerves",
+          "Its pigments are produced by hormones",
+          "Its skin has very few chromatophores",
+          "It copies the colors of nearby animals"
+        ],
+        "answer": 0,
+        "explain_es": "Ella dice «Because the system is controlled by nerves rather than by hormones, the change happens almost instantly». Las hormonas son justamente lo que no lo controla."
+      },
+      {
+        "q": "Why does the professor mention light-sensitive proteins in the skin?",
+        "options": [
+          "To prove that octopuses can see colors with their eyes",
+          "To explain how chromatophores open and close",
+          "To show how octopuses change the texture of their skin",
+          "To describe a possible answer to an unsolved question"
+        ],
+        "answer": 3,
+        "explain_es": "Responde a la pregunta del estudiante: si los pulpos no distinguen colores, quizá la piel detecte la luz. Pero aclara que «nobody has shown yet how much this actually contributes», así que es una hipótesis."
+      },
+      {
+        "q": "What does the professor say about color change, apart from camouflage?",
+        "options": [
+          "It helps octopuses keep warm",
+          "Octopuses also use it to communicate",
+          "It is used mainly at night",
+          "It becomes slower as octopuses age"
+        ],
+        "answer": 1,
+        "explain_es": "Al final dice que cambian de color cuando se sienten amenazados y al encontrarse con otros pulpos: el sistema sirve «both to disappear and to send a message»."
+      }
+    ]
+  },
+  {
+    "id": "at-10",
+    "title": "Hot Cities",
+    "context_es": "Parte de una clase de ciencias ambientales.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Today's topic is something many of you have felt without knowing its name. On a summer evening, the center of a big city can be several degrees warmer than the countryside just a few kilometers away. This is called the urban heat island effect." },
+      { "speaker": "Professor", "voice": "male", "text": "So why does it happen? The first reason is surfaces. Asphalt, concrete, and dark roofs absorb a large share of the sunlight that hits them. They heat up during the day and then release that heat slowly after sunset. That's why the difference between the city and the countryside is usually greatest at night, not in the afternoon." },
+      { "speaker": "Professor", "voice": "male", "text": "The second reason is the lack of vegetation. Plants release water vapor through their leaves, and as that water evaporates, it cools the air around them, a little like sweat cools your skin. In a city where most of the ground is paved, there's much less of this natural cooling." },
+      { "speaker": "Professor", "voice": "male", "text": "Third, cities produce heat themselves. Cars, factories, and air conditioners all release heat into the streets. And there's an irony here. On hot days, people run more air conditioners, which pump even more heat outside and make the streets hotter." },
+      { "speaker": "Professor", "voice": "male", "text": "Now, cities are experimenting with solutions. Some are painting roofs white or light gray so they reflect sunlight instead of absorbing it. Others are planting trees along streets or creating green roofs covered with plants. Medellín, in Colombia, for example, turned busy roads and streams into green corridors full of trees, and the city reported noticeably lower temperatures in those areas." },
+      { "speaker": "Professor", "voice": "male", "text": "For next week, I'd like you to find one more city that has tried to reduce its heat island and evaluate how well its strategy worked." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main topic of the lecture?",
+        "options": [
+          "Why cities are warmer than nearby rural areas",
+          "How air conditioners were invented",
+          "Why summers are getting longer around the world",
+          "How plants survive in very hot climates"
+        ],
+        "answer": 0,
+        "explain_es": "El profesor presenta «the urban heat island effect», explica sus causas y algunas soluciones. No habla de la invención del aire acondicionado."
+      },
+      {
+        "q": "According to the professor, when is the temperature difference between a city and the countryside usually greatest?",
+        "options": [
+          "In the early morning",
+          "In the middle of the afternoon",
+          "During the winter",
+          "At night"
+        ],
+        "answer": 3,
+        "explain_es": "Las superficies liberan el calor lentamente después del atardecer, por eso la diferencia «is usually greatest at night, not in the afternoon»."
+      },
+      {
+        "q": "Why does the professor compare plants to sweat?",
+        "options": [
+          "To show that plants need a lot of water in cities",
+          "To explain how evaporation cools the air",
+          "To describe how heat damages leaves",
+          "To suggest that people should drink more water"
+        ],
+        "answer": 1,
+        "explain_es": "Compara el vapor que liberan las hojas con el sudor que refresca la piel: en ambos casos la evaporación enfría. No dice que las plantas necesiten mucha agua."
+      },
+      {
+        "q": "What irony does the professor point out about air conditioners?",
+        "options": [
+          "They are used most when electricity is cheapest",
+          "They work poorly in very hot weather",
+          "They cool buildings but make the streets hotter",
+          "They are more common in the countryside than in cities"
+        ],
+        "answer": 2,
+        "explain_es": "En días calurosos se usan más aparatos, «which pump even more heat outside and make the streets hotter»: enfrían por dentro y calientan por fuera."
+      }
+    ]
+  },
+  {
+    "id": "at-11",
+    "title": "Trains and Time",
+    "context_es": "Parte de una clase de historia.",
+    "lines": [
+      { "speaker": "Professor", "voice": "female", "text": "Today, we take it for granted that every clock in a city shows the same time. But for most of history, that wasn't the case. Each town set its clocks by the sun, so noon was the moment when the sun was highest in that particular place." },
+      { "speaker": "Professor", "voice": "female", "text": "This system, called local solar time, worked fine when people traveled by horse. Towns a short distance apart might differ by several minutes, but if you rode from one to the next, those few minutes didn't matter. Nobody really noticed." },
+      { "speaker": "Professor", "voice": "female", "text": "Railways changed all that. Trains moved fast enough that those small differences added up, and railway companies had to publish schedules. Imagine a timetable listing dozens of stations, each with its own local time. In the United States in the mid eighteen hundreds, railroads reportedly used more than fifty different times. Passengers missed connections, and, more seriously, scheduling errors increased the risk of accidents." },
+      { "speaker": "Luis", "voice": "male", "text": "So was it the government that fixed the problem?" },
+      { "speaker": "Professor", "voice": "female", "text": "Interestingly, not at first. In Britain, railway companies adopted a single national time in the eighteen forties, decades before it became law. And in North America, the railroads themselves introduced standard time zones in eighteen eighty-three. On that day, many cities had to move their clocks forward or back by a few minutes. The federal government didn't make the time zones official for another thirty-five years." },
+      { "speaker": "Professor", "voice": "female", "text": "Not everyone was happy. Some people complained that the railroads were stealing time from them, and a few towns refused to change for years. But eventually, convenience won out. So the next time you check your phone, remember that the time it shows was shaped by the needs of trains." }
+    ],
+    "questions": [
+      {
+        "q": "What is the lecture mainly about?",
+        "options": [
+          "How early clocks were designed",
+          "How railways led to the use of standard time",
+          "Why train travel was dangerous in the past",
+          "How people traveled before the railway"
+        ],
+        "answer": 1,
+        "explain_es": "La profesora explica que cada pueblo tenía su hora y que «Railways changed all that», hasta llegar a las zonas horarias. Los accidentes son solo una de las consecuencias."
+      },
+      {
+        "q": "According to the professor, why did local solar time become a problem?",
+        "options": [
+          "Clocks of that period were not very accurate",
+          "Horses could not travel at night",
+          "Train schedules had to deal with many different local times",
+          "The sun was not visible in many towns"
+        ],
+        "answer": 2,
+        "explain_es": "Los trenes iban lo bastante rápido para que las pequeñas diferencias se acumularan, y los horarios tenían que listar estaciones «each with its own local time»."
+      },
+      {
+        "q": "What does the professor say about the role of the government?",
+        "options": [
+          "It made the time zones official long after the railroads adopted them",
+          "It forced the railroads to create time zones",
+          "It refused to accept standard time",
+          "It paid cities to change their clocks"
+        ],
+        "answer": 0,
+        "explain_es": "Ante la pregunta de Luis, responde «not at first»: los ferrocarriles crearon las zonas en eighteen eighty-three y el gobierno las oficializó «another thirty-five years» después."
+      },
+      {
+        "q": "Why does the professor mention people who said the railroads were stealing time?",
+        "options": [
+          "To explain why trains were often late",
+          "To give an example of a scheduling error",
+          "To describe how clocks were moved forward",
+          "To show that the change met some resistance"
+        ],
+        "answer": 3,
+        "explain_es": "Lo introduce con «Not everyone was happy» y añade que algunos pueblos se negaron a cambiar durante años: hubo resistencia, aunque al final ganó la comodidad."
+      }
+    ]
+  },
+  {
+    "id": "at-12",
+    "title": "When Bridges Sway",
+    "context_es": "Parte de una clase de ingeniería.",
+    "lines": [
+      { "speaker": "Professor", "voice": "male", "text": "Let's start with a familiar example. When you push a child on a swing, you don't push randomly. You push at just the right moment in each swing, and with small pushes, the swing goes higher and higher. What you're doing is matching the swing's natural frequency, the rate at which it tends to move back and forth on its own." },
+      { "speaker": "Professor", "voice": "male", "text": "Every structure has natural frequencies, including buildings and bridges. When a repeated force pushes a structure at one of those frequencies, the movements grow larger with each cycle. This is called resonance, and for engineers, it can be a serious problem." },
+      { "speaker": "Professor", "voice": "male", "text": "A famous case happened in London in the year two thousand, when a new footbridge opened over the river. As crowds crossed it, the bridge began to sway from side to side. What engineers discovered was surprising. When a bridge moves slightly sideways, people adjust their steps to keep their balance, and they all start walking in rhythm with the bridge. That synchronized walking pushed the bridge at its natural frequency and made the swaying worse." },
+      { "speaker": "Ana", "voice": "female", "text": "So did they have to rebuild the bridge?" },
+      { "speaker": "Professor", "voice": "male", "text": "No, and that's the encouraging part. The bridge was closed for about two years while engineers installed dampers, devices that absorb energy, a bit like the shock absorbers in a car. Once the energy of each movement was absorbed, the swaying couldn't build up, and the bridge reopened." },
+      { "speaker": "Professor", "voice": "male", "text": "The lesson for designers is that it's not enough to make a structure strong. You also have to think about how it will move, including how people's behavior might interact with that movement. In your next lab, you'll measure the natural frequency of a model bridge and see how adding a damper changes the results." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main topic of the lecture?",
+        "options": [
+          "How to design playground equipment",
+          "The history of bridges in London",
+          "Why walking is good exercise",
+          "How resonance can affect structures"
+        ],
+        "answer": 3,
+        "explain_es": "El profesor define la resonancia y la ilustra con un puente que se balanceaba. El columpio y Londres son ejemplos dentro de ese tema."
+      },
+      {
+        "q": "Why does the professor mention pushing a child on a swing?",
+        "options": [
+          "To warn students about a common accident",
+          "To introduce the idea of natural frequency",
+          "To explain how dampers are made",
+          "To describe the next lab activity"
+        ],
+        "answer": 1,
+        "explain_es": "Usa el columpio para explicar «the swing's natural frequency» antes de hablar de estructuras. No es una advertencia de seguridad."
+      },
+      {
+        "q": "According to the professor, what made the London footbridge sway more and more?",
+        "options": [
+          "Strong winds blowing along the river",
+          "A design error in the bridge's supports",
+          "People walking in rhythm with the bridge's movement",
+          "Heavy vehicles crossing the bridge"
+        ],
+        "answer": 2,
+        "explain_es": "Las personas ajustaban el paso para no perder el equilibrio y empezaban «walking in rhythm with the bridge», lo que empujaba el puente a su frecuencia natural."
+      },
+      {
+        "q": "How was the problem with the bridge solved?",
+        "options": [
+          "Devices that absorb energy were added",
+          "The bridge was completely rebuilt",
+          "The number of people allowed on it was limited",
+          "Its supports were made much stronger"
+        ],
+        "answer": 0,
+        "explain_es": "Instalaron «dampers, devices that absorb energy». Ante la pregunta de Ana, aclara que no tuvieron que reconstruirlo."
+      }
+    ]
   }
 ]

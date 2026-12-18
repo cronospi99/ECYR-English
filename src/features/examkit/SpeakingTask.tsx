@@ -49,6 +49,8 @@ export interface SpeakingSpec {
   criteria: Criterion[];
   scale: 'cefr' | { level: string };
   workTask: string;
+  /** Overrides the "{n} partes" count on the intro ("4 partes · 10 preguntas"). */
+  stepsLabel?: string;
 }
 
 export interface Take {
@@ -315,7 +317,7 @@ export function SpeakingTask({
             {phase === 'intro' ? (
               <>
                 <p className="text-[12.5px] font-bold tracking-wide uppercase" style={{ color: ink(color) }}>
-                  {spec.title} · {spec.steps.length} {spec.steps.length === 1 ? 'parte' : 'partes'}
+                  {spec.title} · {spec.stepsLabel ?? `${spec.steps.length} ${spec.steps.length === 1 ? 'parte' : 'partes'}`}
                 </p>
                 <p className="mt-2 text-[16px] leading-relaxed">
                   Como en el examen en computador: el examinador lee cada pregunta, tienes un tiempo para preparar y luego hablas mientras se graba. Usa audífonos y un lugar silencioso.

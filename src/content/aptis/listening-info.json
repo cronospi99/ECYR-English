@@ -1,0 +1,1857 @@
+[
+  {
+    "id": "li-001",
+    "level": "A1",
+    "context": "Listen to a woman calling a friend. What time will they meet?",
+    "lines": [
+      {
+        "speaker": "Ana",
+        "voice": "female",
+        "text": "Hi Tom, it's Ana. The film starts at eight, so let's meet at half past seven at the cinema. Not seven, OK? I finish work late today. See you!"
+      }
+    ],
+    "q": "What time will they meet?",
+    "options": [
+      "7:30",
+      "8:00",
+      "7:00"
+    ],
+    "answer": 0,
+    "explain_es": "Ana dice 'let's meet at half past seven', es decir, a las 7:30. Las 8:00 es la hora de la película y las 7:00 es la hora que ella descarta con 'Not seven'."
+  },
+  {
+    "id": "li-002",
+    "level": "A2",
+    "context": "Listen to an announcement in a shop. How much is a winter coat today?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "Good afternoon, shoppers. Today only, all our winter coats are on sale. They were sixty pounds, and now they're just forty-five pounds. Scarves are ten pounds each. Don't miss it!"
+      }
+    ],
+    "q": "How much is a winter coat today?",
+    "options": [
+      "£60",
+      "£10",
+      "£45"
+    ],
+    "answer": 2,
+    "explain_es": "Hoy los abrigos cuestan 'forty-five pounds'. £60 era el precio anterior ('They were sixty pounds') y £10 es el precio de las bufandas."
+  },
+  {
+    "id": "li-003",
+    "level": "A2",
+    "context": "Listen to a message from a dentist's office. What day is the new appointment?",
+    "lines": [
+      {
+        "speaker": "Receptionist",
+        "voice": "female",
+        "text": "Hello, this is Riverside Dental calling for Mr Okafor. I'm afraid we need to change your appointment on Tuesday. We're fully booked on Wednesday, so we've moved it to Thursday, at the same time, ten fifteen. Please call us if that's a problem."
+      }
+    ],
+    "q": "What day is the new appointment?",
+    "options": [
+      "Tuesday",
+      "Thursday",
+      "Wednesday"
+    ],
+    "answer": 1,
+    "explain_es": "La cita se movió 'to Thursday'. El martes era la cita original y el miércoles está completamente reservado ('fully booked')."
+  },
+  {
+    "id": "li-004",
+    "level": "A2",
+    "context": "Listen to a woman at a lost property office. What colour is the woman's bag?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Excuse me, I left my bag on the bus this morning."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "OK. What colour is it? We've got a black one and a brown one here."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Neither, I'm afraid. Mine's dark green, with a small red pocket on the front."
+      }
+    ],
+    "q": "What colour is the woman's bag?",
+    "options": [
+      "Black",
+      "Red",
+      "Dark green"
+    ],
+    "answer": 2,
+    "explain_es": "Ella dice 'Mine's dark green'. El rojo es solo el color del bolsillo pequeño, y el negro es uno de los bolsos que tiene el hombre, no el de ella."
+  },
+  {
+    "id": "li-005",
+    "level": "B1",
+    "context": "Listen to an announcement at a train station. Which platform does the Manchester train leave from?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "male",
+        "text": "Attention, please. The ten forty train to Manchester will now leave from platform six, not platform four as shown on the screens. Passengers for Leeds should stay on platform four. The Liverpool train is on time and leaves from platform nine."
+      }
+    ],
+    "q": "Which platform does the Manchester train leave from?",
+    "options": [
+      "Platform 4",
+      "Platform 6",
+      "Platform 9"
+    ],
+    "answer": 1,
+    "explain_es": "El tren a Manchester sale ahora 'from platform six'. La plataforma 4 es la que aparece por error en las pantallas y la que usa el tren a Leeds, y la 9 es para Liverpool."
+  },
+  {
+    "id": "li-006",
+    "level": "B1",
+    "context": "Listen to two colleagues talking. What does Rafael have to do?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Rafael, could you print the reports for this afternoon's meeting?"
+      },
+      {
+        "speaker": "Rafael",
+        "voice": "male",
+        "text": "Sure. Shall I book the meeting room as well?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "No, I've already done that. But could you order some coffee? Oh, actually, forget the printing. Kenji's doing it."
+      }
+    ],
+    "q": "What does Rafael have to do?",
+    "options": [
+      "Order some coffee",
+      "Print the reports",
+      "Book the meeting room"
+    ],
+    "answer": 0,
+    "explain_es": "Al final la mujer le pide 'could you order some coffee?'. La impresión la cancela con 'forget the printing' porque la hace Kenji, y la sala ya está reservada."
+  },
+  {
+    "id": "li-007",
+    "level": "B1",
+    "context": "Listen to a woman leaving a message about a dinner. How many people will go to the dinner?",
+    "lines": [
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Hi, it's Lucía. About Saturday's dinner: I booked a table for six, but Marco and his sister can't come now, so it's just four of us. Oh, but my cousin wants to join, so let's make that five."
+      }
+    ],
+    "q": "How many people will go to the dinner?",
+    "options": [
+      "6",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explain_es": "La información final es 'let's make that five'. Seis era la reserva original y cuatro era el número antes de que se sumara el primo."
+  },
+  {
+    "id": "li-008",
+    "level": "B1",
+    "context": "Listen to an announcement at a school. Where will the parents' meeting be?",
+    "lines": [
+      {
+        "speaker": "Head teacher",
+        "voice": "female",
+        "text": "Good morning, everyone. Today's parents' meeting won't be in the main hall, because it's being painted. We'll meet in the library instead, which is next to the canteen. Please don't go to the gym either. It's being used for the basketball match."
+      }
+    ],
+    "q": "Where will the parents' meeting be?",
+    "options": [
+      "In the library",
+      "In the main hall",
+      "In the gym"
+    ],
+    "answer": 0,
+    "explain_es": "La reunión será 'in the library instead'. El salón principal lo están pintando y el gimnasio está ocupado con el partido de baloncesto."
+  },
+  {
+    "id": "li-009",
+    "level": "B2",
+    "context": "Listen to a man calling a colleague. Why will the man be late?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Hi, sorry, I'm going to be about twenty minutes late. No, the traffic's fine, actually, and the car's OK. It's just that a client called as I was leaving, and I couldn't exactly hang up on her."
+      }
+    ],
+    "q": "Why will the man be late?",
+    "options": [
+      "There is heavy traffic.",
+      "He had a phone call with a client.",
+      "His car has a problem."
+    ],
+    "answer": 1,
+    "explain_es": "Llega tarde porque 'a client called as I was leaving' y no podía colgarle. Él mismo descarta el tráfico ('the traffic's fine') y el carro ('the car's OK')."
+  },
+  {
+    "id": "li-010",
+    "level": "B2",
+    "context": "Listen to an announcement at an airport. What time will boarding begin?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "Passengers on flight BA two-four-seven to Lisbon, please note that, due to the late arrival of the incoming aircraft, boarding will now begin at fourteen twenty rather than thirteen fifty. Departure is expected at fourteen fifty. Please remain in the lounge until your group is called."
+      }
+    ],
+    "q": "What time will boarding begin?",
+    "options": [
+      "13:50",
+      "14:20",
+      "14:50"
+    ],
+    "answer": 1,
+    "explain_es": "El abordaje empieza ahora 'at fourteen twenty'. Las 13:50 era la hora anterior ('rather than') y las 14:50 es la hora prevista de salida del vuelo, no del abordaje."
+  },
+  {
+    "id": "li-011",
+    "level": "B2",
+    "context": "Listen to a brother and sister talking about a present. What will they buy for their dad?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Shall we get Dad some headphones for his birthday?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "He's already got a decent pair. What about a smartwatch?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "He'd never wear it. He's been talking about learning to cook, though."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Right, a cookbook it is, then. Much cheaper than a watch, too."
+      }
+    ],
+    "q": "What will they buy for their dad?",
+    "options": [
+      "Headphones",
+      "A smartwatch",
+      "A cookbook"
+    ],
+    "answer": 2,
+    "explain_es": "Deciden 'a cookbook it is' porque el papá quiere aprender a cocinar. Descartan los audífonos porque ya tiene unos y el reloj porque nunca lo usaría."
+  },
+  {
+    "id": "li-012",
+    "level": "C1",
+    "context": "Listen to a woman leaving a message for a classmate. What does Priya want Jun to do?",
+    "lines": [
+      {
+        "speaker": "Priya",
+        "voice": "female",
+        "text": "Hi Jun, it's Priya. I know I said I'd send the draft over tonight, but I'd rather you didn't wait for it. Could you go ahead and start the introduction based on our notes? I'll slot my sections in tomorrow, and we can sort out the conclusion together on Friday."
+      }
+    ],
+    "q": "What does Priya want Jun to do?",
+    "options": [
+      "Start writing the introduction",
+      "Wait for her draft tonight",
+      "Finish the conclusion"
+    ],
+    "answer": 0,
+    "explain_es": "Priya le pide 'go ahead and start the introduction'. Con 'I'd rather you didn't wait for it' le dice que no espere el borrador, y la conclusión la harán juntos el viernes."
+  },
+  {
+    "id": "li-013",
+    "level": "C1",
+    "context": "Listen to two people talking about a flat. How much will the man pay each month for rent and internet?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "The flat's eight hundred and fifty pounds a month, which seemed steep until the agent mentioned that bills were included."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "All of them?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Well, everything except the internet, which is another thirty. Still, compared with the nine hundred we're paying now, plus bills, it's a bargain."
+      }
+    ],
+    "q": "How much will the man pay each month for rent and internet?",
+    "options": [
+      "£850",
+      "£880",
+      "£900"
+    ],
+    "answer": 1,
+    "explain_es": "El arriendo es de 850 con servicios incluidos, pero el internet cuesta 'another thirty', así que el total es 880. Los 900 son lo que paga ahora en su apartamento actual."
+  },
+  {
+    "id": "li-014",
+    "level": "A1",
+    "context": "Listen to a boy talking about birthdays. When is Leo's birthday?",
+    "lines": [
+      {
+        "speaker": "Leo",
+        "voice": "male",
+        "text": "Hi, I'm Leo. My birthday is on the twelfth of March. My sister's birthday is on the twentieth of March. We have one big party together on the fifteenth."
+      }
+    ],
+    "q": "When is Leo's birthday?",
+    "options": [
+      "12 March",
+      "20 March",
+      "15 March"
+    ],
+    "answer": 0,
+    "explain_es": "Leo dice 'My birthday is on the twelfth of March'. El 20 es el cumpleaños de su hermana y el 15 es el día de la fiesta."
+  },
+  {
+    "id": "li-015",
+    "level": "A2",
+    "context": "Listen to a man ordering in a café. What does the man order for himself?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Can I have a coffee, please? Oh, wait. It's late. A tea, please."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "With milk?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "No, with lemon, please. And an orange juice for my son."
+      }
+    ],
+    "q": "What does the man order for himself?",
+    "options": [
+      "A coffee",
+      "An orange juice",
+      "A tea with lemon"
+    ],
+    "answer": 2,
+    "explain_es": "Cambia de idea y pide 'A tea, please', con limón. El café lo descarta porque es tarde y el jugo de naranja es para su hijo."
+  },
+  {
+    "id": "li-016",
+    "level": "A2",
+    "context": "Listen to an announcement in a library. What time does the library close today?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "Hello, library users. Today the library closes at six o'clock, not eight o'clock, because of a staff meeting. Tomorrow we open again at nine, as usual. Thank you."
+      }
+    ],
+    "q": "What time does the library close today?",
+    "options": [
+      "6:00",
+      "8:00",
+      "9:00"
+    ],
+    "answer": 0,
+    "explain_es": "Hoy cierra 'at six o'clock, not eight o'clock'. Las 8:00 es el horario normal de cierre y las 9:00 es la hora de apertura de mañana."
+  },
+  {
+    "id": "li-017",
+    "level": "A2",
+    "context": "Listen to a woman calling a friend. Where will they meet?",
+    "lines": [
+      {
+        "speaker": "Mei",
+        "voice": "female",
+        "text": "Hi Sam, it's Mei. Let's meet at the station, not the park. It's going to rain. Wait for me near the ticket office, not in the café, OK? See you at four."
+      }
+    ],
+    "q": "Where will they meet?",
+    "options": [
+      "In the park",
+      "In the café",
+      "Near the ticket office"
+    ],
+    "answer": 2,
+    "explain_es": "Mei dice 'Wait for me near the ticket office' en la estación. El parque lo descarta por la lluvia y la cafetería con 'not in the café'."
+  },
+  {
+    "id": "li-018",
+    "level": "B1",
+    "context": "Listen to a man asking about a yoga class. On which day will the man go to yoga?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Hi. Is the yoga class still on Mondays?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "It used to be, but it moved to Wednesdays. And from next month, there'll be a class on Fridays as well."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Great. I can only make it at the end of the week, so that's perfect."
+      }
+    ],
+    "q": "On which day will the man go to yoga?",
+    "options": [
+      "Monday",
+      "Friday",
+      "Wednesday"
+    ],
+    "answer": 1,
+    "explain_es": "El hombre solo puede ir 'at the end of the week', así que irá el viernes. El lunes era el día anterior y el miércoles no le sirve."
+  },
+  {
+    "id": "li-019",
+    "level": "B1",
+    "context": "Listen to a weather forecast. What will the weather be like tomorrow afternoon?",
+    "lines": [
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Tomorrow morning will start cloudy, with a chance of light showers in the north. By the afternoon, though, the clouds will clear, and most of the country will enjoy some sunshine. Strong winds return on Thursday."
+      }
+    ],
+    "q": "What will the weather be like tomorrow afternoon?",
+    "options": [
+      "Cloudy with showers",
+      "Windy",
+      "Sunny"
+    ],
+    "answer": 2,
+    "explain_es": "En la tarde 'the clouds will clear' y habrá sol ('sunshine'). Las nubes y lluvias son de la mañana y el viento fuerte llega el jueves."
+  },
+  {
+    "id": "li-020",
+    "level": "B1",
+    "context": "Listen to a man leaving a message about a picnic. What should Daniela bring?",
+    "lines": [
+      {
+        "speaker": "Omar",
+        "voice": "male",
+        "text": "Hi Daniela, it's Omar. For the picnic on Sunday, don't worry about drinks. Kate's bringing those. And I've already got plates. Could you bring a big blanket? Ours is too small for everyone."
+      }
+    ],
+    "q": "What should Daniela bring?",
+    "options": [
+      "Some drinks",
+      "A blanket",
+      "Some plates"
+    ],
+    "answer": 1,
+    "explain_es": "Omar le pide 'Could you bring a big blanket?'. Las bebidas las lleva Kate y los platos ya los tiene Omar."
+  },
+  {
+    "id": "li-021",
+    "level": "B1",
+    "context": "Listen to an announcement at a museum. How much does a student pay to enter the museum?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "Welcome to the City Museum. Adult tickets cost twelve pounds. Students with a valid card pay eight pounds, and children under twelve go free. The special dinosaur exhibition costs an extra three pounds."
+      }
+    ],
+    "q": "How much does a student pay to enter the museum?",
+    "options": [
+      "£8",
+      "£12",
+      "£3"
+    ],
+    "answer": 0,
+    "explain_es": "Los estudiantes con carné pagan 'eight pounds'. £12 es la entrada de adultos y £3 es el costo adicional de la exposición de dinosaurios."
+  },
+  {
+    "id": "li-022",
+    "level": "B2",
+    "context": "Listen to a woman talking to a friend about her new job. Why is the woman changing jobs?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Everyone assumes I'm leaving for the money, but the salary's almost the same."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Is it the commute, then?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "It's actually longer. No, it's that I'll finally be leading my own team. I've been waiting years for that."
+      }
+    ],
+    "q": "Why is the woman changing jobs?",
+    "options": [
+      "She will lead a team.",
+      "She will earn more money.",
+      "The journey to work is shorter."
+    ],
+    "answer": 0,
+    "explain_es": "La razón es 'I'll finally be leading my own team'. Ella dice que el salario es casi igual y que el trayecto es incluso más largo."
+  },
+  {
+    "id": "li-023",
+    "level": "B2",
+    "context": "Listen to a hotel receptionist talking to a guest. Which room will the guest stay in?",
+    "lines": [
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "Your room is three-one-four, on the third floor. Oh, sorry, I've just seen the note. Three-one-four has a problem with the shower, so we've moved you to four-one-three, one floor up. It's right next to four-one-two, where your colleague is staying."
+      }
+    ],
+    "q": "Which room will the guest stay in?",
+    "options": [
+      "314",
+      "413",
+      "412"
+    ],
+    "answer": 1,
+    "explain_es": "El huésped fue cambiado 'to four-one-three'. La 314 tiene un problema con la ducha y la 412 es la habitación de su colega."
+  },
+  {
+    "id": "li-024",
+    "level": "B2",
+    "context": "Listen to an announcement at a conference. Where will Professor Adeyemi's talk take place?",
+    "lines": [
+      {
+        "speaker": "Organiser",
+        "voice": "female",
+        "text": "Just a quick change to this afternoon's programme. Professor Adeyemi's talk on urban farming, which was listed for Room B, has been moved to the main auditorium because of demand. The workshop originally in the auditorium will now take place in Room B, and lunch is still being served in the atrium."
+      }
+    ],
+    "q": "Where will Professor Adeyemi's talk take place?",
+    "options": [
+      "In Room B",
+      "In the atrium",
+      "In the main auditorium"
+    ],
+    "answer": 2,
+    "explain_es": "La charla 'has been moved to the main auditorium'. El salón B era el lugar original y ahora es para el taller, y en el atrio se sirve el almuerzo."
+  },
+  {
+    "id": "li-025",
+    "level": "C1",
+    "context": "Listen to a man calling a furniture shop. What is the problem with the man's order?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Hi, I'm calling about order seven-four-two. The sofa arrived on time, and the colour's spot on, so no complaints there. It's just that you've sent the three-seater, and we'd specifically ordered the two-seater because of the size of the room."
+      }
+    ],
+    "q": "What is the problem with the man's order?",
+    "options": [
+      "It arrived late.",
+      "It is the wrong colour.",
+      "It is the wrong size."
+    ],
+    "answer": 2,
+    "explain_es": "Le enviaron el sofá de tres puestos y él pidió el de dos, así que el problema es el tamaño. Llegó a tiempo ('on time') y el color es perfecto ('spot on')."
+  },
+  {
+    "id": "li-026",
+    "level": "C1",
+    "context": "Listen to a woman leaving a message about a wedding venue. Which venue is Ingrid trying to book?",
+    "lines": [
+      {
+        "speaker": "Ingrid",
+        "voice": "female",
+        "text": "Hi Mateo, it's Ingrid. I've had a look at both venues. The riverside one's gorgeous, I'll give you that, but for a hundred and twenty guests it'd be a squeeze, and the hotel's frankly soulless. So I've gone ahead and asked the gallery if they're free, as you suggested last week."
+      }
+    ],
+    "q": "Which venue is Ingrid trying to book?",
+    "options": [
+      "The gallery",
+      "The riverside venue",
+      "The hotel"
+    ],
+    "answer": 0,
+    "explain_es": "Ingrid dice 'I've gone ahead and asked the gallery if they're free'. El lugar junto al río sería muy estrecho para 120 invitados ('a squeeze') y el hotel le parece sin encanto ('soulless')."
+  },
+  {
+    "id": "li-027",
+    "level": "A1",
+    "context": "Listen to a woman buying fruit. How much does the woman pay?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "How much are the apples?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "They're two pounds a kilo. The bananas are one pound fifty."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Two kilos of apples, please."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "OK. That's four pounds, please."
+      }
+    ],
+    "q": "How much does the woman pay?",
+    "options": [
+      "£2",
+      "£4",
+      "£1.50"
+    ],
+    "answer": 1,
+    "explain_es": "Compra dos kilos de manzanas y el vendedor dice 'That's four pounds'. £2 es el precio de un kilo y £1.50 es el precio de los bananos."
+  },
+  {
+    "id": "li-028",
+    "level": "A2",
+    "context": "Listen to a man asking about a bus. When is the next bus to the airport?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Excuse me, when's the next bus to the airport?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "The quarter past nine bus is cancelled today, so the next one is at ten o'clock. It takes about forty minutes to get there."
+      }
+    ],
+    "q": "When is the next bus to the airport?",
+    "options": [
+      "9:15",
+      "10:40",
+      "10:00"
+    ],
+    "answer": 2,
+    "explain_es": "El próximo bus sale 'at ten o'clock'. El de las 9:15 está cancelado y las 10:40 sería más o menos la hora de llegada, porque el viaje dura cuarenta minutos."
+  },
+  {
+    "id": "li-029",
+    "level": "A2",
+    "context": "Listen to a teacher talking to her class. When must the students give her their homework?",
+    "lines": [
+      {
+        "speaker": "Teacher",
+        "voice": "female",
+        "text": "OK, class, listen, please. Your homework is to write about your family. Please give it to me on Thursday. Not tomorrow, Wednesday, because we have the school trip. And Friday is too late."
+      }
+    ],
+    "q": "When must the students give her their homework?",
+    "options": [
+      "On Thursday",
+      "On Wednesday",
+      "On Friday"
+    ],
+    "answer": 0,
+    "explain_es": "La profesora dice 'give it to me on Thursday'. El miércoles hay paseo escolar y el viernes es demasiado tarde ('too late')."
+  },
+  {
+    "id": "li-030",
+    "level": "A2",
+    "context": "Listen to a man leaving a message for his wife. Who will collect Sofia from school?",
+    "lines": [
+      {
+        "speaker": "Ahmed",
+        "voice": "male",
+        "text": "Hi Rosa, it's Ahmed. I can't get Sofia from school today. I've got a meeting. My mum can't drive at the moment, but my brother Karim says he can do it. He'll be there at three."
+      }
+    ],
+    "q": "Who will collect Sofia from school?",
+    "options": [
+      "Ahmed",
+      "Ahmed's brother",
+      "Ahmed's mother"
+    ],
+    "answer": 1,
+    "explain_es": "Karim, el hermano de Ahmed, dice que puede hacerlo ('he can do it'). Ahmed tiene una reunión y su mamá no puede manejar en este momento."
+  },
+  {
+    "id": "li-031",
+    "level": "B1",
+    "context": "Listen to two friends planning a trip. How will they travel to the festival?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Shall we drive to the festival?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Parking's a nightmare there. What about the train?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "There are engineering works this weekend, so there aren't any trains. The coach, then? It's cheap, and it drops you right at the gate."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Fine by me."
+      }
+    ],
+    "q": "How will they travel to the festival?",
+    "options": [
+      "By car",
+      "By train",
+      "By coach"
+    ],
+    "answer": 2,
+    "explain_es": "Al final eligen 'The coach' y el hombre acepta con 'Fine by me'. El carro lo descartan por el parqueo y el tren porque hay obras ese fin de semana."
+  },
+  {
+    "id": "li-032",
+    "level": "B1",
+    "context": "Listen to an announcement in a department store. Where is the electronics department now?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "male",
+        "text": "Attention, shoppers. While we renovate, our electronics department has moved from the ground floor to the second floor. Toys are now on the first floor, and the café remains on the top floor, as usual."
+      }
+    ],
+    "q": "Where is the electronics department now?",
+    "options": [
+      "On the second floor",
+      "On the ground floor",
+      "On the first floor"
+    ],
+    "answer": 0,
+    "explain_es": "Electrónica se trasladó 'to the second floor'. La planta baja era su ubicación anterior y en el primer piso ahora están los juguetes."
+  },
+  {
+    "id": "li-033",
+    "level": "B1",
+    "context": "Listen to a man leaving a message about a party. What is the new date of the party?",
+    "lines": [
+      {
+        "speaker": "Gabriel",
+        "voice": "male",
+        "text": "Hi, it's Gabriel. I know we said the eighth for the house-warming party, but half the people can't come that weekend. So we're thinking the fifteenth instead. The twenty-second is too close to my exams."
+      }
+    ],
+    "q": "What is the new date of the party?",
+    "options": [
+      "The 8th",
+      "The 15th",
+      "The 22nd"
+    ],
+    "answer": 1,
+    "explain_es": "La nueva fecha es 'the fifteenth instead'. El 8 era la fecha original y el 22 está muy cerca de sus exámenes."
+  },
+  {
+    "id": "li-034",
+    "level": "B1",
+    "context": "Listen to a receptionist talking to a patient. What does Mr Lindqvist have to do?",
+    "lines": [
+      {
+        "speaker": "Receptionist",
+        "voice": "female",
+        "text": "Your test results are ready, Mr Lindqvist. You don't need to see the doctor again, but she'd like you to come in for a blood test next week."
+      },
+      {
+        "speaker": "Mr Lindqvist",
+        "voice": "male",
+        "text": "Do I need to stop eating the night before?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "female",
+        "text": "No, that's not necessary for this one."
+      }
+    ],
+    "q": "What does Mr Lindqvist have to do?",
+    "options": [
+      "See the doctor again",
+      "Have a blood test",
+      "Stop eating before the test"
+    ],
+    "answer": 1,
+    "explain_es": "La doctora quiere que venga 'for a blood test next week'. No necesita ver a la doctora otra vez y tampoco debe dejar de comer, porque 'that's not necessary'."
+  },
+  {
+    "id": "li-035",
+    "level": "B2",
+    "context": "Listen to a traffic report on the radio. Which road should drivers avoid?",
+    "lines": [
+      {
+        "speaker": "Presenter",
+        "voice": "female",
+        "text": "And now the traffic. There's been an accident on the A twelve near Colchester, and police have closed the northbound lanes, so avoid that if you can. The M twenty-five is moving slowly but steadily, and the earlier problems on the A thirteen have now cleared."
+      }
+    ],
+    "q": "Which road should drivers avoid?",
+    "options": [
+      "The A12",
+      "The M25",
+      "The A13"
+    ],
+    "answer": 0,
+    "explain_es": "Hay un accidente en la A12 y la locutora dice 'avoid that if you can'. En la M25 el tráfico avanza aunque lento y los problemas de la A13 ya se resolvieron ('have now cleared')."
+  },
+  {
+    "id": "li-036",
+    "level": "B2",
+    "context": "Listen to two friends talking about a holiday. How much did the package cost after the discount?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "So how much was the trip to Cartagena in the end?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "The package was advertised at nine hundred dollars, but we got ten per cent off for booking early."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "So, eight hundred and ten?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Exactly. Although with all the extra excursions, it came to nearly a thousand."
+      }
+    ],
+    "q": "How much did the package cost after the discount?",
+    "options": [
+      "$900",
+      "$1,000",
+      "$810"
+    ],
+    "answer": 2,
+    "explain_es": "Con el diez por ciento de descuento el paquete quedó en 'eight hundred and ten', y ella lo confirma con 'Exactly'. $900 era el precio anunciado y casi $1,000 fue el total con las excursiones adicionales."
+  },
+  {
+    "id": "li-037",
+    "level": "B2",
+    "context": "Listen to a landlord leaving a message for a tenant. When will the electrician come?",
+    "lines": [
+      {
+        "speaker": "Graham",
+        "voice": "male",
+        "text": "Hello Ms Tanaka, it's Graham, your landlord. The electrician was going to come round on Monday morning, but he's had an emergency. He's offered either Tuesday at four or Wednesday at nine. I've gone for Wednesday, since you mentioned you work late on Tuesdays."
+      }
+    ],
+    "q": "When will the electrician come?",
+    "options": [
+      "Wednesday at 9:00",
+      "Monday morning",
+      "Tuesday at 4:00"
+    ],
+    "answer": 0,
+    "explain_es": "El arrendador dice 'I've gone for Wednesday', es decir, el miércoles a las 9. El lunes se canceló por una emergencia y el martes no le sirve a la inquilina porque trabaja hasta tarde."
+  },
+  {
+    "id": "li-038",
+    "level": "C1",
+    "context": "Listen to a speaker talking about a city project. According to the speaker, why did the bike-sharing scheme fail?",
+    "lines": [
+      {
+        "speaker": "Speaker",
+        "voice": "male",
+        "text": "People often assume the bike-sharing scheme failed because of vandalism. In fact, damage was surprisingly rare. Nor was cost the issue; the fees were among the lowest in Europe. What really sank it was that the docking stations were all in the centre, while most commuters lived on the outskirts."
+      }
+    ],
+    "q": "According to the speaker, why did the bike-sharing scheme fail?",
+    "options": [
+      "The bikes were often damaged.",
+      "The stations were in the wrong places.",
+      "It was too expensive."
+    ],
+    "answer": 1,
+    "explain_es": "Con 'What really sank it' el hablante da la causa real: las estaciones estaban en el centro y la gente vivía en las afueras. El daño era 'surprisingly rare' y las tarifas estaban entre las más bajas de Europa."
+  },
+  {
+    "id": "li-039",
+    "level": "C1",
+    "context": "Listen to two friends talking about a job offer. What has the woman decided to do?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "So, did you end up taking the job in Toronto?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "I was this close to signing. Then they told me the role would be mostly remote, which rather defeats the point of moving. So I've turned it down, and I'm staying put, at least until something in Vancouver comes up."
+      }
+    ],
+    "q": "What has the woman decided to do?",
+    "options": [
+      "Move to Toronto",
+      "Move to Vancouver",
+      "Stay where she is"
+    ],
+    "answer": 2,
+    "explain_es": "Rechazó el trabajo ('I've turned it down') y dice 'I'm staying put', que significa quedarse donde está. Vancouver es solo una posibilidad futura, no una decisión."
+  },
+  {
+    "id": "li-040",
+    "level": "A1",
+    "context": "Listen to a mother talking to her son. Where are Jake's keys?",
+    "lines": [
+      {
+        "speaker": "Mum",
+        "voice": "female",
+        "text": "Jake, your keys aren't on the table. Are they in your bag? No, they aren't. Oh, look, they're in your coat pocket. Here you are!"
+      }
+    ],
+    "q": "Where are Jake's keys?",
+    "options": [
+      "On the table",
+      "In his bag",
+      "In his coat pocket"
+    ],
+    "answer": 2,
+    "explain_es": "La mamá las encuentra 'in your coat pocket'. Ella dice que no están en la mesa ('aren't on the table') ni en el bolso ('No, they aren't')."
+  },
+  {
+    "id": "li-041",
+    "level": "A2",
+    "context": "Listen to an announcement at a cinema. Which screen is showing 'The Long Road'?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "male",
+        "text": "Welcome to Star Cinema. Tonight's film, 'The Long Road', is showing in screen three, not screen five. Screen five is closed this evening. The children's film is in screen one. Enjoy the show!"
+      }
+    ],
+    "q": "Which screen is showing 'The Long Road'?",
+    "options": [
+      "Screen 5",
+      "Screen 3",
+      "Screen 1"
+    ],
+    "answer": 1,
+    "explain_es": "La película se presenta 'in screen three, not screen five'. La sala 5 está cerrada esta noche y en la sala 1 está la película infantil."
+  },
+  {
+    "id": "li-042",
+    "level": "A2",
+    "context": "Listen to two people meeting at a party. What is Diego's job?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "So, what do you do, Diego?"
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Well, I studied to be a teacher, and my dad wants me to be a lawyer, but actually I'm a nurse. I work at the city hospital."
+      }
+    ],
+    "q": "What is Diego's job?",
+    "options": [
+      "A nurse",
+      "A teacher",
+      "A lawyer"
+    ],
+    "answer": 0,
+    "explain_es": "Diego dice 'actually I'm a nurse'. Estudió para ser profesor y su papá quiere que sea abogado, pero ninguno de los dos es su trabajo actual."
+  },
+  {
+    "id": "li-043",
+    "level": "A2",
+    "context": "Listen to a woman leaving a message for her husband. What will Chloe cook tonight?",
+    "lines": [
+      {
+        "speaker": "Chloe",
+        "voice": "female",
+        "text": "Hi Ben, it's me. I wanted to make pasta tonight, but there aren't any tomatoes. And we had fish yesterday. So let's have chicken and rice. Can you buy the chicken on your way home? Thanks!"
+      }
+    ],
+    "q": "What will Chloe cook tonight?",
+    "options": [
+      "Pasta",
+      "Chicken and rice",
+      "Fish"
+    ],
+    "answer": 1,
+    "explain_es": "Chloe dice 'let's have chicken and rice'. La pasta no es posible porque no hay tomates y el pescado ya lo comieron ayer."
+  },
+  {
+    "id": "li-044",
+    "level": "B1",
+    "context": "Listen to an announcement on a ferry. How late will the ferry arrive?",
+    "lines": [
+      {
+        "speaker": "Captain",
+        "voice": "male",
+        "text": "Ladies and gentlemen, this is your captain speaking. Because of strong winds, we'll be arriving in Santander about forty-five minutes late. We expected an hour's delay, but the wind is dropping now. Our new arrival time is twenty past six."
+      }
+    ],
+    "q": "How late will the ferry arrive?",
+    "options": [
+      "An hour late",
+      "20 minutes late",
+      "45 minutes late"
+    ],
+    "answer": 2,
+    "explain_es": "El capitán dice 'about forty-five minutes late'. Una hora era el retraso que esperaban antes, y 'twenty past six' es la nueva hora de llegada, no los minutos de retraso."
+  },
+  {
+    "id": "li-045",
+    "level": "B1",
+    "context": "Listen to a woman in a clothes shop. Which size does the woman buy?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Do you have this jacket in a medium?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Sorry, we've only got small and large."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Hmm, the small was too tight when I tried it on. I'll take the large. I can always wear a jumper under it."
+      }
+    ],
+    "q": "Which size does the woman buy?",
+    "options": [
+      "Large",
+      "Medium",
+      "Small"
+    ],
+    "answer": 0,
+    "explain_es": "Ella decide 'I'll take the large'. La talla mediana no la tienen y la pequeña le quedó muy apretada ('too tight')."
+  },
+  {
+    "id": "li-046",
+    "level": "B1",
+    "context": "Listen to a message for students on a photography course. Where will students meet next week if the weather is good?",
+    "lines": [
+      {
+        "speaker": "Teacher",
+        "voice": "female",
+        "text": "Hello, this is a message for everyone on the Tuesday photography course. Next week's class won't be in Room twelve as usual. We'll meet outside the main gate of the Botanical Gardens to practise taking photos in natural light. If it rains, we'll use the art studio instead."
+      }
+    ],
+    "q": "Where will students meet next week if the weather is good?",
+    "options": [
+      "In Room 12",
+      "In the art studio",
+      "At the Botanical Gardens"
+    ],
+    "answer": 2,
+    "explain_es": "Se reunirán 'outside the main gate of the Botanical Gardens'. El salón 12 es el lugar habitual y el estudio de arte solo se usará si llueve."
+  },
+  {
+    "id": "li-047",
+    "level": "B1",
+    "context": "Listen to two friends talking about a party. Why didn't the man go to the party?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "We missed you on Saturday! Were you ill?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "No, I felt fine. And I didn't forget, either. My flight back from Lima was cancelled, so I was stuck at the airport all night."
+      }
+    ],
+    "q": "Why didn't the man go to the party?",
+    "options": [
+      "His flight was cancelled.",
+      "He was ill.",
+      "He forgot about it."
+    ],
+    "answer": 0,
+    "explain_es": "No fue porque 'My flight back from Lima was cancelled'. Él niega estar enfermo ('I felt fine') y haberlo olvidado ('I didn't forget, either')."
+  },
+  {
+    "id": "li-048",
+    "level": "B2",
+    "context": "Listen to a woman talking about the company she works for. How many people work at the company now?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "When I joined, there were about forty of us. We grew to nearly seventy last year, which was exciting, but after the restructuring in the spring, we're down to fifty-five."
+      }
+    ],
+    "q": "How many people work at the company now?",
+    "options": [
+      "40",
+      "55",
+      "70"
+    ],
+    "answer": 1,
+    "explain_es": "Después de la reestructuración 'we're down to fifty-five'. Cuarenta eran cuando ella entró y casi setenta fue el máximo del año pasado."
+  },
+  {
+    "id": "li-049",
+    "level": "B2",
+    "context": "Listen to an announcement on a train. Which coach is the quiet coach today?",
+    "lines": [
+      {
+        "speaker": "Train manager",
+        "voice": "male",
+        "text": "Good morning, and welcome aboard this service to Edinburgh. Please note that coach C, normally our quiet coach, is out of use today, so the quiet coach is now coach E. The café bar is in coach D, and first class is at the front of the train, in coach A."
+      }
+    ],
+    "q": "Which coach is the quiet coach today?",
+    "options": [
+      "Coach C",
+      "Coach D",
+      "Coach E"
+    ],
+    "answer": 2,
+    "explain_es": "Hoy 'the quiet coach is now coach E'. El vagón C es el habitual pero está fuera de servicio, y en el D está la cafetería."
+  },
+  {
+    "id": "li-050",
+    "level": "B2",
+    "context": "Listen to two colleagues talking about a presentation. What does the woman suggest changing?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "The slides look great, honestly. The charts are really clear, and the length is fine."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "But?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "But the opening's a bit slow. I'd cut the history of the company and jump straight to the results."
+      }
+    ],
+    "q": "What does the woman suggest changing?",
+    "options": [
+      "The beginning",
+      "The charts",
+      "The length"
+    ],
+    "answer": 0,
+    "explain_es": "Ella dice 'the opening's a bit slow', o sea que el inicio es lento y propone ir directo a los resultados. Los gráficos le parecen claros y la duración está bien ('the length is fine')."
+  },
+  {
+    "id": "li-051",
+    "level": "C1",
+    "context": "Listen to a tutor talking to a student. When is the essay deadline for most students now?",
+    "lines": [
+      {
+        "speaker": "Tutor",
+        "voice": "male",
+        "text": "The official deadline's still the third, but given that the library was closed for a week, the department's agreed to extend it by seven days for everyone. If you need longer than that, you'd have to apply for special consideration, which can push it back to the seventeenth."
+      }
+    ],
+    "q": "When is the essay deadline for most students now?",
+    "options": [
+      "The 3rd",
+      "The 10th",
+      "The 17th"
+    ],
+    "answer": 1,
+    "explain_es": "La fecha oficial era el 3, pero la extendieron 'by seven days for everyone', así que queda el 10. El 17 solo aplica a quien solicite una consideración especial."
+  },
+  {
+    "id": "li-052",
+    "level": "C1",
+    "context": "Listen to a woman talking about a proposal at work. What is the woman's opinion of the four-day week?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "On paper, a four-day week sounds wonderful, and I'm not against it in principle. My worry is that we'll end up cramming five days' work into four and burning out. I'd want to see a proper trial before anyone signs anything."
+      }
+    ],
+    "q": "What is the woman's opinion of the four-day week?",
+    "options": [
+      "It is a wonderful idea.",
+      "She is completely against it.",
+      "It should be tested first."
+    ],
+    "answer": 2,
+    "explain_es": "Ella dice 'I'd want to see a proper trial before anyone signs anything', es decir, quiere una prueba primero. 'Sounds wonderful' es solo 'on paper' y aclara que no está en contra 'in principle'."
+  },
+  {
+    "id": "li-053",
+    "level": "A1",
+    "context": "Listen to a girl talking about pets. What pet does Fatima have?",
+    "lines": [
+      {
+        "speaker": "Fatima",
+        "voice": "female",
+        "text": "Hi, I'm Fatima. I don't have a dog. I have a cat. Her name is Luna, and she's black and white. My friend Hana has a rabbit."
+      }
+    ],
+    "q": "What pet does Fatima have?",
+    "options": [
+      "A cat",
+      "A dog",
+      "A rabbit"
+    ],
+    "answer": 0,
+    "explain_es": "Fatima dice 'I have a cat'. Ella no tiene perro ('I don't have a dog') y el conejo es de su amiga Hana."
+  },
+  {
+    "id": "li-054",
+    "level": "A2",
+    "context": "Listen to a father and daughter talking. When is the football match?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Is your football match on Saturday?"
+      },
+      {
+        "speaker": "Girl",
+        "voice": "female",
+        "text": "No, it's on Sunday this week. Saturday is the school concert."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "And training on Friday?"
+      },
+      {
+        "speaker": "Girl",
+        "voice": "female",
+        "text": "Yes, as usual."
+      }
+    ],
+    "q": "When is the football match?",
+    "options": [
+      "On Saturday",
+      "On Sunday",
+      "On Friday"
+    ],
+    "answer": 1,
+    "explain_es": "La niña dice 'it's on Sunday this week'. El sábado es el concierto del colegio y el viernes es el entrenamiento."
+  },
+  {
+    "id": "li-055",
+    "level": "A2",
+    "context": "Listen to a bus driver. Where should passengers get off for the hospital?",
+    "lines": [
+      {
+        "speaker": "Driver",
+        "voice": "male",
+        "text": "Next stop, Market Street. For the hospital, please get off at the stop after that, Park Road. For the university, stay on until the end of the line."
+      }
+    ],
+    "q": "Where should passengers get off for the hospital?",
+    "options": [
+      "Market Street",
+      "The end of the line",
+      "Park Road"
+    ],
+    "answer": 2,
+    "explain_es": "Para el hospital hay que bajarse en 'the stop after that, Park Road'. Market Street es la próxima parada, pero no la del hospital, y el final de la ruta es para la universidad."
+  },
+  {
+    "id": "li-056",
+    "level": "B1",
+    "context": "Listen to a woman leaving a message for a friend. Why can't Nadia send the photos tonight?",
+    "lines": [
+      {
+        "speaker": "Nadia",
+        "voice": "female",
+        "text": "Hi, it's Nadia. Bad news, I'm afraid. I can't send you the photos tonight. I've got them all, and my laptop's working fine, but I left the charger at the office, and the battery's dead. I'll send them first thing tomorrow."
+      }
+    ],
+    "q": "Why can't Nadia send the photos tonight?",
+    "options": [
+      "She doesn't have the photos.",
+      "She doesn't have her charger.",
+      "Her laptop isn't working."
+    ],
+    "answer": 1,
+    "explain_es": "El problema es que 'I left the charger at the office' y la batería se agotó. Ella aclara que tiene todas las fotos y que su portátil funciona bien."
+  },
+  {
+    "id": "li-057",
+    "level": "B1",
+    "context": "Listen to a man ordering in a restaurant. What will the man eat?",
+    "lines": [
+      {
+        "speaker": "Waitress",
+        "voice": "female",
+        "text": "Are you ready to order?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Yes, I'd like the steak, please."
+      },
+      {
+        "speaker": "Waitress",
+        "voice": "female",
+        "text": "I'm sorry, we've just run out. The salmon is very good today."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "I'm not keen on fish. I'll have the mushroom risotto, then."
+      }
+    ],
+    "q": "What will the man eat?",
+    "options": [
+      "The mushroom risotto",
+      "The steak",
+      "The salmon"
+    ],
+    "answer": 0,
+    "explain_es": "Al final pide 'the mushroom risotto'. El filete se acabó ('we've just run out') y el salmón no le gusta porque 'I'm not keen on fish'."
+  },
+  {
+    "id": "li-058",
+    "level": "B1",
+    "context": "Listen to an announcement at a sports centre. What time does the swimming pool close today?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "Attention, please. The swimming pool will close at four o'clock this afternoon for cleaning, two hours earlier than normal. It'll open again tomorrow at seven a.m. The gym will stay open until ten tonight."
+      }
+    ],
+    "q": "What time does the swimming pool close today?",
+    "options": [
+      "4:00 p.m.",
+      "6:00 p.m.",
+      "10:00 p.m."
+    ],
+    "answer": 0,
+    "explain_es": "Hoy la piscina cierra 'at four o'clock this afternoon'. Las 6 sería el cierre normal, dos horas más tarde, y las 10 es el cierre del gimnasio."
+  },
+  {
+    "id": "li-059",
+    "level": "B1",
+    "context": "Listen to a man talking about flats he visited. Which flat did the man choose?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "We saw three flats. The one near the beach was lovely but far too expensive. The one in the centre was cheap, but really noisy. So we chose the one near the park. It's a bit far from work, but it's nice and quiet."
+      }
+    ],
+    "q": "Which flat did the man choose?",
+    "options": [
+      "The one near the beach",
+      "The one in the centre",
+      "The one near the park"
+    ],
+    "answer": 2,
+    "explain_es": "Él dice 'we chose the one near the park' porque es tranquilo. El de la playa era muy caro y el del centro muy ruidoso."
+  },
+  {
+    "id": "li-060",
+    "level": "B2",
+    "context": "Listen to two colleagues talking about working from home. How many days a week does the woman work from home now?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Are you still working from home every day?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Not any more. For a while it was three days a week, but now the company wants us in the office four days, so I'm only at home on Fridays."
+      }
+    ],
+    "q": "How many days a week does the woman work from home now?",
+    "options": [
+      "Three",
+      "One",
+      "Four"
+    ],
+    "answer": 1,
+    "explain_es": "Ahora solo trabaja en casa 'on Fridays', es decir, un día. Tres días era el arreglo anterior y cuatro son los días que debe ir a la oficina."
+  },
+  {
+    "id": "li-061",
+    "level": "B2",
+    "context": "Listen to an announcement at airport security. What must passengers still do?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "male",
+        "text": "Thanks to our new scanners, passengers no longer need to remove laptops or liquids from their bags. However, all coats, jackets and belts must still go through the scanner separately. Shoes can be kept on."
+      }
+    ],
+    "q": "What must passengers still do?",
+    "options": [
+      "Take laptops out of their bags",
+      "Take off their shoes",
+      "Put coats and belts through the scanner"
+    ],
+    "answer": 2,
+    "explain_es": "Los abrigos y cinturones 'must still go through the scanner separately'. Ya no hay que sacar los portátiles ('no longer need to') y los zapatos se pueden dejar puestos ('can be kept on')."
+  },
+  {
+    "id": "li-062",
+    "level": "B2",
+    "context": "Listen to a woman leaving a message about a restaurant booking. What time is the booking now?",
+    "lines": [
+      {
+        "speaker": "Sophie",
+        "voice": "female",
+        "text": "Hi Andrés, it's Sophie. The restaurant called. They can't do eight o'clock after all because of a private party, so I've moved us to seven fifteen. They offered nine, but that's far too late with work the next day. See you there."
+      }
+    ],
+    "q": "What time is the booking now?",
+    "options": [
+      "7:15",
+      "8:00",
+      "9:00"
+    ],
+    "answer": 0,
+    "explain_es": "Sophie dice 'I've moved us to seven fifteen'. Las 8 era la reserva original, cancelada por una fiesta privada, y las 9 le pareció demasiado tarde."
+  },
+  {
+    "id": "li-063",
+    "level": "B2",
+    "context": "Listen to a tour guide talking to a group. Where will the group meet after lunch?",
+    "lines": [
+      {
+        "speaker": "Guide",
+        "voice": "female",
+        "text": "Right, everyone, we'll stop here for lunch. You've got an hour and a quarter, so please be back by half past two. We won't meet at the fountain where we started this morning; instead, come to the steps of the cathedral, just across the square. Don't wait by the coach, because it'll be parked elsewhere."
+      }
+    ],
+    "q": "Where will the group meet after lunch?",
+    "options": [
+      "At the fountain",
+      "On the cathedral steps",
+      "By the coach"
+    ],
+    "answer": 1,
+    "explain_es": "La guía dice 'come to the steps of the cathedral'. La fuente fue el punto de encuentro de la mañana y el bus estará parqueado en otro lugar."
+  },
+  {
+    "id": "li-064",
+    "level": "C1",
+    "context": "Listen to a man calling his phone company. What is the man complaining about?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "I'm not disputing the charge itself. I did use the extra data, and the rate's what it says in the contract. What I object to is that I wasn't sent a single warning before I went over my limit, which, as I understand it, you're obliged to do."
+      }
+    ],
+    "q": "What is the man complaining about?",
+    "options": [
+      "The charge was incorrect.",
+      "The rate was too high.",
+      "He did not receive a warning."
+    ],
+    "answer": 2,
+    "explain_es": "Su queja está en 'What I object to': no recibió ninguna advertencia antes de pasarse del límite. Él acepta el cobro ('I'm not disputing the charge') y la tarifa es la del contrato."
+  },
+  {
+    "id": "li-065",
+    "level": "C1",
+    "context": "Listen to two colleagues talking about a product launch. When do they plan to launch the product?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "So, are we still aiming for the first of June?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Marketing were pushing for mid-May, but frankly, the testing won't be done by then. The first of June's realistic, though I wouldn't put money on it if the supplier lets us down again."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Let's go with June, then, and keep the fifteenth as a fallback."
+      }
+    ],
+    "q": "When do they plan to launch the product?",
+    "options": [
+      "In mid-May",
+      "On 1 June",
+      "On 15 June"
+    ],
+    "answer": 1,
+    "explain_es": "Deciden 'go with June', el primero de junio. Mediados de mayo era lo que pedía mercadeo, pero no alcanzan las pruebas, y el 15 es solo un plan de respaldo ('fallback')."
+  },
+  {
+    "id": "li-066",
+    "level": "A1",
+    "context": "Listen to a boy talking about bikes. What colour is Carlos's new bike?",
+    "lines": [
+      {
+        "speaker": "Carlos",
+        "voice": "male",
+        "text": "Look, this is my new bike. It's blue. My old bike was red, and it was very small. My sister's bike is white."
+      }
+    ],
+    "q": "What colour is Carlos's new bike?",
+    "options": [
+      "Blue",
+      "Red",
+      "White"
+    ],
+    "answer": 0,
+    "explain_es": "Carlos dice que su bicicleta nueva 'It's blue'. La roja era la vieja y la blanca es la de su hermana."
+  },
+  {
+    "id": "li-067",
+    "level": "A2",
+    "context": "Listen to two friends talking about a class. What time does the man's English class start now?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "What time's your English class?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "It used to be at six, but now it's at half past five. It finishes at seven."
+      }
+    ],
+    "q": "What time does the man's English class start now?",
+    "options": [
+      "5:30",
+      "6:00",
+      "7:00"
+    ],
+    "answer": 0,
+    "explain_es": "Ahora la clase es 'at half past five', o sea a las 5:30. Las 6:00 era el horario anterior ('It used to be') y las 7:00 es la hora en que termina."
+  },
+  {
+    "id": "li-068",
+    "level": "A2",
+    "context": "Listen to a woman leaving a message. What should Kofi buy?",
+    "lines": [
+      {
+        "speaker": "Grace",
+        "voice": "female",
+        "text": "Hi Kofi, it's Grace. Can you get some milk on your way home? We've got lots of eggs, so don't buy any. And we need bread too. No, wait, I bought bread this morning. So just the milk, then."
+      }
+    ],
+    "q": "What should Kofi buy?",
+    "options": [
+      "Eggs",
+      "Milk",
+      "Bread"
+    ],
+    "answer": 1,
+    "explain_es": "Grace termina con 'just the milk', solo la leche. Hay muchos huevos y el pan ya lo compró ella en la mañana."
+  },
+  {
+    "id": "li-069",
+    "level": "B1",
+    "context": "Listen to an announcement at a university. What time does the library close at weekends during the exams?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "During the exam period, the university library will be open twenty-four hours a day from Monday to Friday. At weekends, it'll open from eight in the morning until midnight. Normal opening hours return on the third of June."
+      }
+    ],
+    "q": "What time does the library close at weekends during the exams?",
+    "options": [
+      "At 8 a.m.",
+      "It doesn't close.",
+      "At midnight"
+    ],
+    "answer": 2,
+    "explain_es": "Los fines de semana abre 'from eight in the morning until midnight', así que cierra a medianoche. Las 8 es la hora de apertura y solo de lunes a viernes está abierta las 24 horas."
+  },
+  {
+    "id": "li-070",
+    "level": "B1",
+    "context": "Listen to two friends talking about a holiday. Where did the woman go on holiday?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Did you go to Peru in the end?"
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "No, the flights were too expensive. We thought about Chile, but we went to Ecuador instead. My cousin lives in Quito, so we stayed with her."
+      }
+    ],
+    "q": "Where did the woman go on holiday?",
+    "options": [
+      "Ecuador",
+      "Peru",
+      "Chile"
+    ],
+    "answer": 0,
+    "explain_es": "Ella dice 'we went to Ecuador instead' y se quedaron con su prima en Quito. Perú lo descartaron por los vuelos caros y Chile solo lo pensaron ('We thought about')."
+  },
+  {
+    "id": "li-071",
+    "level": "B1",
+    "context": "Listen to a man calling a customer about a phone repair. How much does Ms Ruiz have to pay?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Hello, Ms Ruiz? Your phone's ready. We quoted you eighty dollars for a new screen and battery, but the battery was fine, so you only pay for the screen, which is fifty. You've saved thirty dollars!"
+      }
+    ],
+    "q": "How much does Ms Ruiz have to pay?",
+    "options": [
+      "$80",
+      "$50",
+      "$30"
+    ],
+    "answer": 1,
+    "explain_es": "Solo paga la pantalla, 'which is fifty'. $80 era la cotización con batería incluida y $30 es lo que se ahorró."
+  },
+  {
+    "id": "li-072",
+    "level": "B1",
+    "context": "Listen to a radio presenter talking about a competition. What is this week's prize?",
+    "lines": [
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Call us now to win this week's prize! It's not a car this time, and it isn't cinema tickets, either. One lucky listener will win a weekend for two at a spa hotel in the mountains."
+      }
+    ],
+    "q": "What is this week's prize?",
+    "options": [
+      "A car",
+      "Cinema tickets",
+      "A weekend at a hotel"
+    ],
+    "answer": 2,
+    "explain_es": "El premio es 'a weekend for two at a spa hotel'. El locutor aclara que no es un carro ('not a car this time') ni boletas de cine."
+  },
+  {
+    "id": "li-073",
+    "level": "B2",
+    "context": "Listen to a couple getting ready for a trip. What has the man forgotten?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Have you got everything? Passport? Tickets?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Passport's in my bag, and the tickets are on my phone."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "And the plug adapter?"
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "Oh no. I knew there was something. I left it charging by the bed."
+      }
+    ],
+    "q": "What has the man forgotten?",
+    "options": [
+      "His passport",
+      "The tickets",
+      "The plug adapter"
+    ],
+    "answer": 2,
+    "explain_es": "El hombre olvidó el adaptador y dice 'I left it charging by the bed'. El pasaporte está en su bolso y los tiquetes en su celular."
+  },
+  {
+    "id": "li-074",
+    "level": "B2",
+    "context": "Listen to an announcement about a concert. What can ticket holders do?",
+    "lines": [
+      {
+        "speaker": "Announcer",
+        "voice": "female",
+        "text": "We regret to announce that tonight's outdoor concert in Victoria Park has been cancelled due to the storm warning. Ticket holders can either get a full refund or exchange their tickets for next Saturday's performance at the Town Hall. The firework display has been postponed until further notice."
+      }
+    ],
+    "q": "What can ticket holders do?",
+    "options": [
+      "Exchange their tickets for a concert at the Town Hall",
+      "Watch the fireworks instead",
+      "Go to a concert in Victoria Park next Saturday"
+    ],
+    "answer": 0,
+    "explain_es": "Pueden cambiar las boletas 'for next Saturday's performance at the Town Hall'. Los fuegos artificiales se aplazaron y el concierto del próximo sábado no es en el parque sino en el Town Hall."
+  },
+  {
+    "id": "li-075",
+    "level": "B2",
+    "context": "Listen to a man returning a call about a job interview. When would Tariq most like to have the interview?",
+    "lines": [
+      {
+        "speaker": "Tariq",
+        "voice": "male",
+        "text": "Hello, Ms Haddad, it's Tariq Mansour returning your call about the interview. Unfortunately, I'm away on Monday, and on Tuesday morning I've got a hospital appointment. Tuesday afternoon would be ideal, but Wednesday also works if that's easier for you."
+      }
+    ],
+    "q": "When would Tariq most like to have the interview?",
+    "options": [
+      "On Monday",
+      "On Tuesday afternoon",
+      "On Wednesday"
+    ],
+    "answer": 1,
+    "explain_es": "Tariq dice 'Tuesday afternoon would be ideal', su opción preferida. El lunes está de viaje y el miércoles es posible, pero solo como alternativa."
+  },
+  {
+    "id": "li-076",
+    "level": "B2",
+    "context": "Listen to a woman giving advice to visitors. What does the speaker say visitors shouldn't miss?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "If you're visiting Bogotá for the first time, a lot of guides will tell you to head straight up Monserrate by cable car. It's worth doing, but go early or the queues are awful. Personally, though, the thing I'd never miss is a Sunday morning on the Ciclovía, when the main roads close to cars."
+      }
+    ],
+    "q": "What does the speaker say visitors shouldn't miss?",
+    "options": [
+      "The cable car up Monserrate",
+      "The Ciclovía on a Sunday morning",
+      "A guided tour of the city"
+    ],
+    "answer": 1,
+    "explain_es": "Ella dice 'the thing I'd never miss is a Sunday morning on the Ciclovía'. Monserrate es lo que recomiendan las guías, y ella lo valora, pero no es lo que considera imperdible."
+  },
+  {
+    "id": "li-077",
+    "level": "C1",
+    "context": "Listen to a woman talking about learning a language. What surprised the speaker most about learning Japanese?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "I expected the hardest part of learning Japanese to be the writing system, and it was tough, don't get me wrong. The grammar, oddly, came quite naturally. What genuinely caught me off guard was how much the language changes depending on who you're speaking to. That took years."
+      }
+    ],
+    "q": "What surprised the speaker most about learning Japanese?",
+    "options": [
+      "The writing system",
+      "The grammar",
+      "How speech changes depending on the listener"
+    ],
+    "answer": 2,
+    "explain_es": "'What genuinely caught me off guard' introduce la sorpresa: el idioma cambia según la persona con quien hablas. La escritura fue difícil pero era algo que ella esperaba, y la gramática le resultó natural."
+  },
+  {
+    "id": "li-078",
+    "level": "C1",
+    "context": "Listen to a couple talking about a new kitchen. How much will they probably spend on the kitchen?",
+    "lines": [
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "The quote for the kitchen came in at twelve thousand pounds."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "That's way over what we'd budgeted."
+      },
+      {
+        "speaker": "Man",
+        "voice": "male",
+        "text": "I know. But if we keep the existing cupboards and just replace the doors, they reckon it drops to eight and a half."
+      },
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "Still more than the seven we wanted, but I can live with that."
+      }
+    ],
+    "q": "How much will they probably spend on the kitchen?",
+    "options": [
+      "£8,500",
+      "£12,000",
+      "£7,000"
+    ],
+    "answer": 0,
+    "explain_es": "Con 'I can live with that' la mujer acepta la opción de 'eight and a half', es decir, £8,500. £12,000 era la primera cotización y £7,000 era su presupuesto inicial."
+  },
+  {
+    "id": "li-079",
+    "level": "A1",
+    "context": "Listen to a man talking about where he lives. What number is Tom's house?",
+    "lines": [
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Hi, I'm Tom. I live at number fourteen, King Street. Not forty. Fourteen. My friend Ali lives at number four."
+      }
+    ],
+    "q": "What number is Tom's house?",
+    "options": [
+      "40",
+      "14",
+      "4"
+    ],
+    "answer": 1,
+    "explain_es": "Tom dice 'number fourteen' y lo repite para no confundir con 'forty'. El número 4 es la casa de su amigo Ali."
+  },
+  {
+    "id": "li-080",
+    "level": "A1",
+    "context": "Listen to a woman talking about her week. When is the woman's dance class?",
+    "lines": [
+      {
+        "speaker": "Woman",
+        "voice": "female",
+        "text": "My dance class is on Tuesday. My piano lesson is on Thursday. And on Saturday, I play tennis with my brother."
+      }
+    ],
+    "q": "When is the woman's dance class?",
+    "options": [
+      "On Thursday",
+      "On Saturday",
+      "On Tuesday"
+    ],
+    "answer": 2,
+    "explain_es": "Ella dice 'My dance class is on Tuesday'. El jueves tiene piano y el sábado juega tenis."
+  }
+]

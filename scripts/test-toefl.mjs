@@ -2,9 +2,13 @@
 /**
  * TOEFL practice bank (src/content/toefl): every task file parses, ids are
  * unique, multiple-choice keys are valid and balanced, Complete the Words
- * paragraphs leave room for ten blanks, Build a Sentence items are well formed.
+ * paragraphs leave room for ten blanks, Build a Sentence items are well formed,
+ * every full practice test (TOEFL_MOCKS in mock.tsx) has its whole slice, and
+ * the items that existed before are unchanged (the tests cut the bank by
+ * position, so new items may only be appended).
  * npm run test:toefl
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +37,40 @@ function id(file, x) {
   ids.add(x.id);
 }
 
-const MIN = { 'complete-words': 10, 'daily-life': 10, 'academic-passage': 6, 'choose-response': 20, conversation: 6, announcement: 6, 'academic-talk': 6, 'build-sentence': 20, email: 6, discussion: 6, 'listen-repeat': 6, interview: 6 };
+const MIN = { 'complete-words': 16, 'daily-life': 17, 'academic-passage': 12, 'choose-response': 50, conversation: 12, announcement: 12, 'academic-talk': 12, 'build-sentence': 60, email: 10, discussion: 10, 'listen-repeat': 10, interview: 12 };
+
+/**
+ * Fingerprint of the items each bank had before the December 2026 expansion
+ * (count, first 16 hex of sha256 of JSON.stringify of those items). Mocks 1–3
+ * and saved progress refs depend on them, so they must never change.
+ */
+const FROZEN = {
+  'academic-passage': [8, 'd10c99a0faa38370'],
+  'academic-talk': [8, 'd581ef53f5d89d8a'],
+  announcement: [8, '9e3a5af15349af63'],
+  'build-sentence': [30, 'dc64830fb02cdf8a'],
+  'choose-response': [30, 'af9ec020a710341b'],
+  'complete-words': [12, '6e55490f7841a509'],
+  conversation: [8, 'deb49e8b5cbcdc09'],
+  'daily-life': [14, '65e1e49e7703a064'],
+  discussion: [8, 'c335697b4d7778be'],
+  email: [8, 'e8c8d6cc6ac7d146'],
+  interview: [10, 'dcfd15d573706da3'],
+  'listen-repeat': [8, 'b57167d7f3c4eec4'],
+};
+for (const [file, [n, hash]] of Object.entries(FROZEN)) {
+  const got = crypto.createHash('sha256').update(JSON.stringify(load(file).slice(0, n))).digest('hex').slice(0, 16);
+  if (got !== hash) fail(`${file}: cambió alguno de los ${n} ítems originales (solo se puede agregar al final)`);
+}
+
+/** Every full test must find its whole slice: PER and TOEFL_MOCKS are read from mock.tsx. */
+const MOCK_SRC = fs.readFileSync(path.resolve(DIR, '../../features/toefl/mock.tsx'), 'utf8');
+const MOCKS = Number(MOCK_SRC.match(/export const TOEFL_MOCKS = (\d+);/)?.[1]);
+const PER = Object.fromEntries([...(MOCK_SRC.match(/const PER[^{]*\{([^}]*)\}/)?.[1] ?? '').matchAll(/'?([\w-]+)'?:\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]));
+if (!MOCKS || Object.keys(PER).length !== 12) fail('no se pudieron leer TOEFL_MOCKS y PER de mock.tsx');
+for (let n = 0; n < MOCKS; n++)
+  for (const [file, per] of Object.entries(PER)) if (load(file).length < (n + 1) * per) fail(`simulacro ${n + 1}: faltan ítems de ${file} (necesita ${(n + 1) * per})`);
+console.log(`simulacros completos: ${MOCKS}`);
 for (const [file, min] of Object.entries(MIN)) {
   const d = load(file);
   if (!Array.isArray(d) || d.length < min) fail(`${file}: se esperaban al menos ${min} elementos`);

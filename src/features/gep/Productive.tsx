@@ -4,7 +4,7 @@
  */
 import { Page } from '@/components/ui/Page';
 import { useProgress } from '@/store/progress';
-import { gepBand, gepRef, type GepTest, type GepWriting } from '@/content/gep';
+import { gepBand, gepName, gepPath, gepRef, type GepTest, type GepTestNo, type GepWriting } from '@/content/gep';
 import { SPEAKING_GEP, WRITING_GEP, type CriteriaMark } from '@/lib/examiner';
 import { WritingTask, type WritingSpec } from '@/features/examkit/WritingTask';
 import { SpeakingTask, type SpeakingSpec } from '@/features/examkit/SpeakingTask';
@@ -30,7 +30,7 @@ export const gepHeadline = (m: CriteriaMark) => {
   );
 };
 
-export function gepWritingSpec(test: GepTest, w: GepWriting, test2 = false): WritingSpec {
+export function gepWritingSpec(test: GepTest, w: GepWriting, inExam = false, n: GepTestNo = 1): WritingSpec {
   return {
     exam: `GEP ${test.level} Writing`,
     eyebrow: `Writing · tarea ${w.task} · ${w.genre}`,
@@ -39,18 +39,18 @@ export function gepWritingSpec(test: GepTest, w: GepWriting, test2 = false): Wri
     points: w.points,
     minWords: w.minWords,
     maxWords: w.maxWords,
-    seconds: test2 ? 0 : w.minutes * 60,
+    seconds: inExam ? 0 : w.minutes * 60,
     tips: w.tips_es,
     useful: w.useful,
     model: w.model,
     criteria: WRITING_GEP,
     scale: { level: test.level },
     taskText: writingTaskText(w),
-    workTask: `gep:${test.level.toLowerCase()}:writing-${w.task}`,
+    workTask: gepRef(test.level, `writing-${w.task}`, n),
   };
 }
 
-export function gepSpeakingSpec(test: GepTest): SpeakingSpec {
+export function gepSpeakingSpec(test: GepTest, n: GepTestNo = 1): SpeakingSpec {
   const steps = speakingSteps(test.speaking).map((s) => ({
     id: s.id,
     label: s.label,
@@ -80,44 +80,44 @@ export function gepSpeakingSpec(test: GepTest): SpeakingSpec {
     model: test.speaking.map((p) => `Part ${p.part} · ${p.title}\n${p.model}`).join('\n\n'),
     criteria: SPEAKING_GEP,
     scale: { level: test.level },
-    workTask: `gep:${test.level.toLowerCase()}:speaking`,
+    workTask: gepRef(test.level, 'speaking', n),
   };
 }
 
-export function GepWritingPart({ test, task }: { test: GepTest; task: 0 | 1 }) {
+export function GepWritingPart({ test, task, n = 1 }: { test: GepTest; task: 0 | 1; n?: GepTestNo }) {
   const w = test.writing[task]!;
   const l = test.level;
   const part = `writing-${task + 1}`;
   return (
-    <Page eyebrow={`GEP ${l} · Writing`} title={`Tarea ${task + 1} · ${w.title}`} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
+    <Page eyebrow={`Simulador GEP ${l} · Examen ${n} · Writing`} title={`Tarea ${task + 1} · ${w.title}`} back={{ to: gepPath(l, n), label: gepName(l, n) }} wide>
       <WritingTask
-        spec={gepWritingSpec(test, w)}
+        spec={gepWritingSpec(test, w, false, n)}
         color="var(--orange)"
         headline={gepHeadline}
         scaleNote={SCALE_NOTE}
-        onSubmitted={(_, words) => useProgress.getState().award({ kind: 'exam', title: `GEP ${l} · Writing ${task + 1}`, skill: 'writing', xp: words >= w.minWords ? 12 : 8, ref: gepRef(l, part) })}
+        onSubmitted={(_, words) => useProgress.getState().award({ kind: 'exam', title: `${gepName(l, n)} · Writing ${task + 1}`, skill: 'writing', xp: words >= w.minWords ? 12 : 8, ref: gepRef(l, part, n) })}
         onMarked={(m) => {
           const pct = gepScore(m);
-          recordAttempt({ entry: { exam: 'gep', kind: 'writing', skill: 'writing', title: `GEP ${l} · Writing ${task + 1}`, pct, score: `${pct}/100`, cefr: pct >= 70 ? l : undefined }, xp: 0, skill: 'writing', ref: gepRef(l, part), level: asCefr(l) });
+          recordAttempt({ entry: { exam: 'gep', kind: 'writing', skill: 'writing', title: `${gepName(l, n)} · Writing ${task + 1}`, pct, score: `${pct}/100`, cefr: pct >= 70 ? l : undefined }, xp: 0, skill: 'writing', ref: gepRef(l, part, n), level: asCefr(l) });
         }}
       />
     </Page>
   );
 }
 
-export function GepSpeaking({ test }: { test: GepTest }) {
+export function GepSpeaking({ test, n = 1 }: { test: GepTest; n?: GepTestNo }) {
   const l = test.level;
   return (
-    <Page eyebrow={`GEP ${l} · Speaking`} title="Speaking · tres partes" subtitle={test.speaking.map((p) => `${p.part}. ${p.title}: ${p.instructions_es}`).join(' ')} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
+    <Page eyebrow={`Simulador GEP ${l} · Examen ${n} · Speaking`} title="Speaking · tres partes" subtitle={test.speaking.map((p) => `${p.part}. ${p.title}: ${p.instructions_es}`).join(' ')} back={{ to: gepPath(l, n), label: gepName(l, n) }} wide>
       <SpeakingTask
-        spec={gepSpeakingSpec(test)}
+        spec={gepSpeakingSpec(test, n)}
         color="var(--pink)"
         headline={gepHeadline}
         scaleNote={SCALE_NOTE}
-        onFinished={() => useProgress.getState().award({ kind: 'exam', title: `GEP ${l} · Speaking`, skill: 'speaking', xp: 12, ref: gepRef(l, 'speaking') })}
+        onFinished={() => useProgress.getState().award({ kind: 'exam', title: `${gepName(l, n)} · Speaking`, skill: 'speaking', xp: 12, ref: gepRef(l, 'speaking', n) })}
         onMarked={(m) => {
           const pct = gepScore(m);
-          recordAttempt({ entry: { exam: 'gep', kind: 'speaking', skill: 'speaking', title: `GEP ${l} · Speaking`, pct, score: `${pct}/100`, cefr: pct >= 70 ? l : undefined }, xp: 0, skill: 'speaking', ref: gepRef(l, 'speaking'), level: asCefr(l) });
+          recordAttempt({ entry: { exam: 'gep', kind: 'speaking', skill: 'speaking', title: `${gepName(l, n)} · Speaking`, pct, score: `${pct}/100`, cefr: pct >= 70 ? l : undefined }, xp: 0, skill: 'speaking', ref: gepRef(l, 'speaking', n), level: asCefr(l) });
         }}
       />
     </Page>

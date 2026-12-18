@@ -25,6 +25,7 @@ const WearingVerbs = lazy(() => import('@/features/learn/inserts/Themes').then((
 const SpellingDictation = lazy(() => import('@/features/learn/inserts/Themes').then((m) => ({ default: m.SpellingDictation })));
 const WeatherForecast = lazy(() => import('@/features/learn/inserts/Themes').then((m) => ({ default: m.WeatherForecast })));
 const TemperatureScale = lazy(() => import('@/features/learn/inserts/Themes').then((m) => ({ default: m.TemperatureScale })));
+const RoyalTreeView = lazy(() => import('@/features/events/bingo/RoyalTree').then((m) => ({ default: m.RoyalTreeView })));
 
 export function shuffle<T>(a: T[]) {
   const b = [...a];
@@ -483,6 +484,16 @@ export function VisualLesson({ topic, header = true }: { topic: VisualTopic; hea
       {topic.credit && <VisualCredit className="px-1" />}
 
       <Figures topic={topic} />
+
+      {topic.id === 'family' && (
+        <section className="space-y-2" aria-label="A real family tree">
+          <h3 className="text-title-3 px-1">A real family: the British Royal Family</h3>
+          <p className="text-label-2 px-1 text-[14px]">Queen Elizabeth II is in the centre. Tap a family word to find those people, or tap a face to hear a sentence about them.</p>
+          <Suspense fallback={<div className="bg-card h-[70vh] max-h-[720px] animate-pulse rounded-[20px]" />}>
+            <RoyalTreeView embedded />
+          </Suspense>
+        </section>
+      )}
 
       {topic.extra && (
         <Suspense fallback={null}>

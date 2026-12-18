@@ -223,5 +223,229 @@
       "\"This balance\" se refiere al equilibrio entre retener y eliminar recién mencionado; el trauma muestra el desequilibrio contrario, que lleva a \"new possibilities for treatment\".",
       "\"For the rest of us\" contrasta con los pacientes del párrafo anterior y cierra con la idea central del texto. El párrafo de los programas comerciales contradice la tesis de que olvidar es útil."
     ]
+  },
+  {
+    "id": "ls-rx-07",
+    "level": "A2",
+    "kind": "sentence",
+    "title": "Never Too Late to Swim",
+    "paragraphs": [
+      "Last year, when I was thirty, I finally decided to learn to swim. {1} My parents were always busy, and there was no swimming pool near our house.",
+      "I was very nervous before my first lesson. {2} But the teacher, Óscar, was very kind. He said, 'Many adults start late. Don't worry.'",
+      "For the first three weeks, I didn't swim at all. {3} Then, little by little, I started to float on my back.",
+      "The most difficult thing was breathing. {4} Óscar told me to practise at home with a bowl of water, and it really helped.",
+      "Now I can swim two hundred metres without stopping. {5} Next summer, I want to swim in the sea for the first time."
+    ],
+    "options": [
+      "I always opened my mouth at the wrong moment and drank water!",
+      "My parents took me to swimming lessons every Saturday.",
+      "As a child, I never had the chance to learn.",
+      "We just practised putting our faces in the water and moving our legs.",
+      "The teacher was angry because I was late.",
+      "I thought everyone in the class would laugh at me.",
+      "I go to the pool three times a week before work.",
+      "After the first lesson, I could swim across the pool."
+    ],
+    "answers": [
+      2,
+      5,
+      3,
+      0,
+      6
+    ],
+    "explain_es": [
+      "Explica por qué no aprendió antes; la oración siguiente (padres ocupados, sin piscina) da las razones. La opción de las clases cada sábado contradice esa idea.",
+      "\"Nervous\" se explica con el miedo a que se rieran; \"But the teacher… was very kind\" contrasta con ese miedo. El profesor no estaba enojado.",
+      "Si no nadó en tres semanas, solo practicaron meter la cara y mover las piernas. Nadar de un lado a otro tras la primera clase lo contradice.",
+      "\"The most difficult thing was breathing\" y abría la boca en el momento equivocado; luego viene el consejo del recipiente con agua.",
+      "Ahora nada 200 metros y va a la piscina tres veces por semana; después habla de sus planes para el verano."
+    ]
+  },
+  {
+    "id": "ls-rx-08",
+    "level": "A2",
+    "kind": "sentence",
+    "title": "The Library Bus",
+    "paragraphs": [
+      "Every Tuesday, a big green bus arrives in the small village of San Pedro, in Tolima. It isn't a normal bus. {1}",
+      "The bus has more than two thousand books, for children and adults. There are also some computers. {2} Many people in the village don't have internet at home, so this is very important.",
+      "The driver, Martha, is also the librarian. She started the project five years ago. {3} So she asked the town council for an old bus, and some friends helped her paint it.",
+      "Children love the bus. {4} On these days, the bus stays until seven o'clock in the evening.",
+      "Martha has big plans. {5} She hopes to visit three more villages next year."
+    ],
+    "options": [
+      "Adults are not allowed to borrow books.",
+      "Twice a month, Martha reads stories to them in the afternoon.",
+      "It's a library on wheels.",
+      "She wants to buy a second bus.",
+      "But the town council said no, so she bought the bus herself.",
+      "People can use them to send emails or look for jobs.",
+      "It takes people to the city every morning.",
+      "She saw that children in the villages had very few books."
+    ],
+    "answers": [
+      2,
+      5,
+      7,
+      1,
+      3
+    ],
+    "explain_es": [
+      "\"It isn't a normal bus\" se explica con \"It's a library on wheels\". La opción del bus que lleva gente a la ciudad describe un bus normal.",
+      "\"Them\" se refiere a los computadores, y \"this is very important\" retoma el uso de internet.",
+      "Explica por qué empezó el proyecto; \"So she asked the town council\" es la consecuencia. La opción de que el concejo dijo que no contradice que le pidieron el bus.",
+      "\"On these days\" necesita días antes: las dos veces al mes que Martha lee cuentos.",
+      "\"Big plans\" se explica con comprar un segundo bus, que permitiría visitar más pueblos."
+    ]
+  },
+  {
+    "id": "ls-rx-09",
+    "level": "A2",
+    "kind": "sentence",
+    "title": "Sunday on the Ciclovía",
+    "paragraphs": [
+      "Every Sunday, from seven in the morning until two in the afternoon, many big streets in Bogotá close to cars. {1} People call it the Ciclovía.",
+      "I go with my brother almost every week. {2} We usually ride about twenty kilometres, from the north of the city to the centre.",
+      "There are people of all ages. {3} Some people walk their dogs, and others go roller skating.",
+      "Along the way, there are small stalls that sell fruit juice and snacks. {4} I always have a glass of fresh orange juice.",
+      "If your bike has a problem, don't worry. {5} It's usually cheap, and they work very fast."
+    ],
+    "options": [
+      "I often see grandparents cycling next to small children.",
+      "Cars can use the streets all day.",
+      "There are mechanics at the side of the road who can fix it.",
+      "Then they are only for bikes, runners and walkers.",
+      "The juice stalls are very expensive, so I bring my own water.",
+      "They're perfect when you're thirsty after a long ride.",
+      "We leave home at eight, before it gets too hot.",
+      "My brother doesn't like cycling, so I always go alone."
+    ],
+    "answers": [
+      3,
+      6,
+      0,
+      5,
+      2
+    ],
+    "explain_es": [
+      "Las calles se cierran a los carros y \"Then they are only for bikes, runners and walkers\". Que los carros usen las calles todo el día lo contradice.",
+      "Va con su hermano y salen a las ocho; luego dice cuánto recorren. La opción de que va solo contradice \"I go with my brother\".",
+      "\"People of all ages\" se ilustra con abuelos y niños pequeños.",
+      "\"They\" son los puestos de jugos, ideales cuando tienes sed. La opción de que son caros contradice \"I always have a glass of fresh orange juice\".",
+      "Si la bici falla, hay mecánicos en la vía; \"they work very fast\" se refiere a ellos."
+    ]
+  },
+  {
+    "id": "ls-rx-10",
+    "level": "B1",
+    "kind": "sentence",
+    "title": "My First Half Marathon",
+    "paragraphs": [
+      "A year ago, I could barely run to the bus stop without stopping for breath. Last month, I finished my first half marathon in Medellín. {1}",
+      "It all started with a bet. {2} I accepted without thinking, and the next morning I realised I had five months to prepare.",
+      "I downloaded a training plan for beginners, which started with just twenty minutes of running and walking, three times a week. {3} Slowly, though, the walking parts got shorter and the running parts longer.",
+      "The hardest moment came about two months before the race, when I hurt my knee. {4} Instead of running, I swam and cycled to keep fit until I felt better.",
+      "On the day itself, the atmosphere was incredible. People lined the streets, cheering and handing out water. {5} I crossed the line in two hours and twelve minutes, and I've never felt prouder."
+    ],
+    "options": [
+      "The plan was far too easy, so I started running every day instead.",
+      "Even that felt hard at first, and my legs ached for days.",
+      "Around the eighteenth kilometre, when I was ready to give up, a stranger shouted my name, which was printed on my shirt, and somehow I kept going.",
+      "A colleague said I'd never be able to run twenty-one kilometres, and offered to buy me dinner if I did.",
+      "I decided to stop training completely and try again the following year.",
+      "If I can do it, I honestly believe almost anyone can.",
+      "Unfortunately, it rained so heavily that most people stayed at home.",
+      "My doctor told me to rest for three weeks, which was incredibly frustrating."
+    ],
+    "answers": [
+      5,
+      3,
+      1,
+      7,
+      2
+    ],
+    "explain_es": [
+      "Contrasta el antes (no podía correr hasta el bus) y el después: \"If I can do it… almost anyone can\" cierra el párrafo.",
+      "\"A bet\" se explica con el reto del compañero, y \"I accepted\" responde a esa oferta.",
+      "\"Even that\" retoma los veinte minutos del plan, y \"Slowly, though\" contrasta con la dificultad inicial. La opción de que el plan era muy fácil no encaja con \"though\".",
+      "Tras la lesión, el médico le pidió reposo; \"Instead of running, I swam\" explica qué hizo mientras tanto. Dejar de entrenar por completo contradice que siguió nadando y pedaleando.",
+      "Sigue con el ambiente del día de la carrera: un desconocido gritó su nombre y siguió corriendo. La lluvia que dejó a la gente en casa contradice \"People lined the streets\"."
+    ]
+  },
+  {
+    "id": "ls-rx-11",
+    "level": "B2",
+    "kind": "paragraph",
+    "title": "Listening to the Forest",
+    "paragraphs": [
+      "Deep in the rainforest of the Chocó region, dozens of small grey boxes are strapped to tree trunks. They look unremarkable, but each one contains a microphone that records the sounds of the forest for a few minutes every hour, day and night. For ecologist Juliana Moreno, they have transformed the way she studies wildlife.",
+      "{1}",
+      "The recorders, by contrast, never get tired and never miss a night. Over a single year, one network can collect tens of thousands of hours of audio. The problem, of course, is what to do with it all. No team of people could ever listen to that much sound.",
+      "{2}",
+      "{3}",
+      "The effort is beginning to pay off. Last year, the recorders picked up the call of a frog that had not been reported in the area for more than two decades. Researchers had assumed it had disappeared from the region entirely.",
+      "{4}",
+      "{5}"
+    ],
+    "options": [
+      "Discoveries like this make headlines, but Moreno insists the real value of the project lies in something less dramatic. By recording the same places year after year, her team can detect gradual changes, such as species becoming quieter or arriving earlier in the season, long before they would be noticed by human observers.",
+      "Since the recorders only work during daylight hours, the team still relies on human observers to survey the forest at night. Moreno admits this is the weakest part of the method, and one she hopes to improve.",
+      "Traditionally, counting birds and frogs in a forest meant sending trained observers to walk set routes at dawn, writing down everything they saw or heard. The method works, but it is slow and expensive, and it depends heavily on the skill of individual observers. It also only captures a few hours of a single morning.",
+      "Looking ahead, she hopes the approach will be adopted far beyond the Chocó. The recorders cost less than a mid-range mobile phone, and the software her team has developed is free to use. 'In ten years,' she says, 'I'd like every protected area in the country to be listening.'",
+      "Building those programs, however, has been far from straightforward. Many rainforest species have never been properly recorded, so there was nothing to teach the software with. Moreno has spent years working with local guides, whose knowledge of birdsong is extraordinary, to identify and label thousands of calls by hand.",
+      "This is where artificial intelligence comes in. Moreno's team trains computer programs to recognise the calls of individual species, in much the same way that phone apps can identify a song playing in a café. Once trained, the software can scan a month of recordings in a few hours and produce a list of which species were present and when."
+    ],
+    "answers": [
+      2,
+      5,
+      4,
+      0,
+      3
+    ],
+    "explain_es": [
+      "El párrafo siguiente empieza con \"by contrast\" y dice que las grabadoras \"never get tired\": antes tiene que describirse el método tradicional con observadores humanos, lento y limitado a unas horas.",
+      "El párrafo anterior plantea el problema (nadie puede escuchar tanto audio); \"This is where artificial intelligence comes in\" da la solución.",
+      "\"Those programs\" retoma los programas de IA del párrafo anterior y \"however\" introduce la dificultad de entrenarlos.",
+      "\"Discoveries like this\" se refiere a la rana redescubierta del párrafo anterior.",
+      "\"Looking ahead\" cierra el texto con los planes a futuro. El párrafo de que las grabadoras solo funcionan de día contradice \"day and night\" y \"never miss a night\"."
+    ]
+  },
+  {
+    "id": "ls-rx-12",
+    "level": "C1",
+    "kind": "paragraph",
+    "title": "Bringing Rivers Back to the Surface",
+    "paragraphs": [
+      "For much of the twentieth century, city engineers regarded urban rivers as a problem to be solved. Prone to flooding and often heavily polluted, they were straightened, lined with concrete or buried altogether beneath roads and car parks. Out of sight, they were largely out of mind.",
+      "{1}",
+      "The appeal goes well beyond the aesthetic. Open water and the vegetation that grows along it can lower temperatures in surrounding streets by several degrees during heatwaves, a benefit that is becoming more valuable as summers grow hotter.",
+      "{2}",
+      "{3}",
+      "There is also an uncomfortable social dimension. In several cities, the restored riverbanks have become so desirable that property values nearby have soared, and long-standing residents and small businesses have found themselves unable to afford to stay.",
+      "{4}",
+      "{5}"
+    ],
+    "options": [
+      "None of this comes cheaply, however. Demolishing roads, relocating pipes and cables and cleaning up decades of contamination can cost hundreds of millions of dollars, and the disruption during construction can last years. Critics argue that such sums would be better spent on less glamorous infrastructure, such as drainage or public transport.",
+      "Whatever the difficulties, the shift in thinking seems unlikely to be reversed. A generation of urban residents has discovered that a river is not merely a drainage channel but a public space, and once a city has rediscovered its water, it is hard to imagine anyone campaigning to bury it again.",
+      "Engineers have therefore concluded that rivers in densely populated areas should remain covered, since the risk of flooding where people live is simply too great to justify opening them up.",
+      "That attitude is now being reversed in cities across the world, in a process planners call 'daylighting'. The most celebrated example is in Seoul, where an elevated motorway was demolished in the early 2000s to uncover a stream that had been hidden for decades. Today the restored waterway is lined with footpaths and attracts tens of thousands of visitors a day.",
+      "Planners have begun to respond to this criticism. Some recent projects have been accompanied by rent controls, requirements for social housing or support for existing shopkeepers, in an attempt to ensure that the people who lived alongside the neglected river are not the ones excluded from its revival.",
+      "Perhaps counter-intuitively, uncovering rivers can also reduce flooding. A river confined to a narrow concrete channel has nowhere to go when heavy rain arrives, so the water rises quickly and spills into the streets. Giving it back a wider, more natural bed, with banks that can absorb water, allows floods to spread out and slow down."
+    ],
+    "answers": [
+      3,
+      5,
+      0,
+      4,
+      1
+    ],
+    "explain_es": [
+      "\"That attitude\" retoma la visión de los ríos como un problema, e introduce el caso de Seúl, que el párrafo siguiente desarrolla (\"The appeal…\").",
+      "Tras el beneficio del clima, \"also\" añade otro beneficio: reducir las inundaciones. El párrafo que dice que los ríos deben seguir cubiertos contradice esa idea y todo el texto.",
+      "\"None of this comes cheaply, however\" introduce el primer problema (el costo) después de enumerar los beneficios.",
+      "\"This criticism\" se refiere al problema social del párrafo anterior: la subida de precios que expulsa a los residentes. Las medidas (control de arriendos, vivienda social) responden a eso.",
+      "\"Whatever the difficulties\" resume los problemas mencionados y cierra el texto con una conclusión general."
+    ]
   }
 ]

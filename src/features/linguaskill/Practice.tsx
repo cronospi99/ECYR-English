@@ -29,7 +29,7 @@ export function PracticeTask({ task }: { task: LsTask }) {
   const [level, setLevel] = useState<LsLevel | 'all'>('all');
   const [round, setRound] = useState(0);
 
-  const back = { to: '/linguaskill', label: 'Linguaskill' };
+  const back = { to: '/linguaskill?tab=practica', label: 'Simulador Linguaskill' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!bank) return <Page back={back}><PageLoader /></Page>;
 
@@ -39,7 +39,7 @@ export function PracticeTask({ task }: { task: LsTask }) {
     const idx = sets.indexOf(set);
     const next = sets[idx + 1];
     return (
-      <Page eyebrow={`Linguaskill · ${mod.title} · ${set.level}`} title={task.title} subtitle={task.what_es} back={{ to: `/linguaskill/${key}`, label: task.title }} wide>
+      <Page eyebrow={`Simulador Linguaskill · ${mod.title} · ${set.level}`} title={task.title} subtitle={task.what_es} back={{ to: `/linguaskill/${key}`, label: task.title }} wide>
         <HowTo task={task} color={mod.color} />
         <ObjectiveRun
           key={`${set.id}-${round}`}
@@ -93,7 +93,7 @@ export function PracticeTask({ task }: { task: LsTask }) {
 
   const shown = sets.filter((s) => level === 'all' || s.level === level);
   return (
-    <Page eyebrow={`Linguaskill · ${mod.title}`} title={task.title} subtitle={task.what_es} back={back} wide>
+    <Page eyebrow={`Simulador Linguaskill · ${mod.title}`} title={task.title} subtitle={task.what_es} back={back} wide>
       <HowTo task={task} color={mod.color} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <LevelPicker levels={LS_LEVELS} value={level} onChange={setLevel} color={mod.color} all />

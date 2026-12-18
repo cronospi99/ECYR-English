@@ -344,5 +344,494 @@
         "explain_es": "\"What is ultimately required is a shift in how the scientific community defines a valuable contribution\". Los medios y los comités son ejemplos de la presión, no la conclusión."
       }
     ]
+  },
+  {
+    "id": "ls-rl-06",
+    "level": "A1",
+    "title": "Ana's Favourite Café",
+    "paragraphs": [
+      "My name is Ana, and I am a student in Manizales. Near my university, there is a small café called El Rincón. It is my favourite place in the city.",
+      "The café opens at seven o'clock in the morning. I go there every day before my first class at eight. I always have a coffee with milk and a cheese bread. It costs five thousand pesos.",
+      "The owner of the café is a woman called Doña Rosa. She is very friendly. She knows the names of all the students, and she always asks about our exams.",
+      "The café is small, but it has a big window. From my table, I can see the mountains. On Fridays, I meet my friends there in the afternoon, and we study together.",
+      "I don't like big cafés with loud music. El Rincón is quiet, and the coffee is very good. That's why I love it."
+    ],
+    "questions": [
+      {
+        "q": "Where is the café?",
+        "options": [
+          "near Ana's university",
+          "near Ana's house",
+          "in the city centre",
+          "next to a park"
+        ],
+        "answer": 0,
+        "explain_es": "\"Near my university, there is a small café called El Rincón.\""
+      },
+      {
+        "q": "When does Ana go to the café every day?",
+        "options": [
+          "before her first class",
+          "at seven o'clock",
+          "after her classes",
+          "at lunchtime"
+        ],
+        "answer": 0,
+        "explain_es": "\"I go there every day before my first class at eight.\" Las siete es la hora en que abre."
+      },
+      {
+        "q": "What does Ana say about Doña Rosa?",
+        "options": [
+          "She is a student.",
+          "She knows the students' names.",
+          "She doesn't talk very much.",
+          "She makes the bread at home."
+        ],
+        "answer": 1,
+        "explain_es": "\"She knows the names of all the students.\""
+      },
+      {
+        "q": "What does Ana do at the café on Fridays?",
+        "options": [
+          "She works there.",
+          "She studies with her friends.",
+          "She has lunch with her family.",
+          "She watches the mountains all afternoon."
+        ],
+        "answer": 1,
+        "explain_es": "\"On Fridays, I meet my friends there in the afternoon, and we study together.\""
+      },
+      {
+        "q": "Why does Ana love the café?",
+        "options": [
+          "It is big and modern.",
+          "It is quiet and the coffee is good.",
+          "It has loud music.",
+          "It is cheap and open all night."
+        ],
+        "answer": 1,
+        "explain_es": "\"El Rincón is quiet, and the coffee is very good. That's why I love it.\" A ella no le gustan los cafés grandes con música fuerte."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-07",
+    "level": "A2",
+    "title": "Two Days in the Tatacoa Desert",
+    "paragraphs": [
+      "Last month, my friend Camilo and I spent two days in the Tatacoa Desert, in the department of Huila. It isn't really a desert, because it rains there sometimes, but it is very dry and very hot. Most of the year, the temperature is over thirty degrees.",
+      "We travelled by bus from Bogotá to Neiva, which took about six hours. In Neiva, we took a small car to the town of Villavieja. From there, a man with a motorbike taxi took us into the desert. The roads aren't very good, so it was a bumpy ride!",
+      "The desert has two parts with different colours. One part is red and orange, and the other part is grey. We walked in the red part early in the morning, before it got too hot. The rocks have strange shapes, and it felt like being on another planet.",
+      "In the afternoon, it was too hot to walk, so we stayed at our hotel and swam in the pool. The hotel was simple, but the food was excellent. We ate goat meat, which is a typical dish in the area.",
+      "The best part of the trip was the night. There are no big cities near the desert, so the sky is very dark, and you can see thousands of stars. There's a small observatory where a guide showed us planets through a telescope. I saw Saturn and its rings for the first time.",
+      "If you go, take a hat, sun cream and lots of water. And don't wear black clothes. Camilo did, and he was very hot!"
+    ],
+    "questions": [
+      {
+        "q": "Why does the writer say the Tatacoa 'isn't really a desert'?",
+        "options": [
+          "It is not very hot.",
+          "It sometimes rains there.",
+          "There are lots of trees.",
+          "It is near a big city."
+        ],
+        "answer": 1,
+        "explain_es": "\"It isn't really a desert, because it rains there sometimes.\" Sí hace mucho calor."
+      },
+      {
+        "q": "How did they get into the desert from Villavieja?",
+        "options": [
+          "by bus",
+          "by motorbike taxi",
+          "by car",
+          "on foot"
+        ],
+        "answer": 1,
+        "explain_es": "\"From there, a man with a motorbike taxi took us into the desert.\" El bus y el carro los usaron antes."
+      },
+      {
+        "q": "Why did they walk in the red part early in the morning?",
+        "options": [
+          "The guide only worked in the morning.",
+          "The grey part was closed.",
+          "They wanted to see the sunrise.",
+          "The afternoon was too hot."
+        ],
+        "answer": 3,
+        "explain_es": "Caminaron temprano \"before it got too hot\", y en la tarde \"it was too hot to walk\"."
+      },
+      {
+        "q": "What does the writer say about the hotel?",
+        "options": [
+          "It was expensive.",
+          "It didn't have a pool.",
+          "The food was very good.",
+          "It was in the town centre."
+        ],
+        "answer": 2,
+        "explain_es": "\"The hotel was simple, but the food was excellent.\" Sí tenía piscina."
+      },
+      {
+        "q": "What was the best part of the trip for the writer?",
+        "options": [
+          "eating goat meat",
+          "swimming in the pool",
+          "walking on the rocks",
+          "looking at the night sky"
+        ],
+        "answer": 3,
+        "explain_es": "\"The best part of the trip was the night\": vio miles de estrellas y Saturno por un telescopio."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-08",
+    "level": "B1",
+    "title": "The Teenager Who Teaches Grandparents to Code",
+    "paragraphs": [
+      "Every Wednesday afternoon, the community centre in a quiet neighbourhood of Pereira fills with an unusual group of students. Most of them are over sixty-five, and their teacher is just seventeen. Sebastián Ríos has been running free computer classes for older people for almost two years, and the waiting list for his course is now longer than the course itself.",
+      "It started at home. During the pandemic, Sebastián's grandmother wanted to video-call her sister in Spain but couldn't work out how to use the app. 'I showed her three or four times, and every time I did everything for her,' he remembers. 'Then I realised that wasn't helping. She needed to do it herself, slowly, and make mistakes.' Within a month, she was sending him photos and voice messages every day.",
+      "When some of his grandmother's friends asked for help too, Sebastián decided to organise proper classes. The community centre lent him a room and five old computers, and a local business donated tablets. At first, the lessons covered the basics: sending emails, using online banking safely and recognising fake messages. But last year, one of his students asked a question he hadn't expected: could she learn to make a simple website?",
+      "Now, the course includes a short introduction to coding. Students build a basic web page about a topic they love. One retired mechanic made a page about classic cars; another student created a family recipe collection with photos. 'People think older adults can't learn this stuff,' says Sebastián. 'They're slower at the start, but they're incredibly patient, and they never copy answers.'",
+      "His students are equally enthusiastic about their teacher. Gloria, who is seventy-two, says she was afraid of computers for years. 'My children always said, give it to me, I'll do it. Sebastián never takes the mouse from my hand. He waits.'",
+      "Sebastián plans to study education at university next year, and he is already training two classmates to continue the classes when he leaves. 'The course shouldn't depend on one person,' he says. 'If it stops when I go, I haven't really done my job.'"
+    ],
+    "questions": [
+      {
+        "q": "What does the first paragraph say about Sebastián's course?",
+        "options": [
+          "It is only for people over seventy.",
+          "More people want to join than there are places.",
+          "It is held in a university.",
+          "Students pay a small fee to attend."
+        ],
+        "answer": 1,
+        "explain_es": "\"The waiting list for his course is now longer than the course itself\": hay más interesados que cupos. Las clases son gratis."
+      },
+      {
+        "q": "What did Sebastián learn from helping his grandmother?",
+        "options": [
+          "that he should let her do things herself",
+          "that video calls were too difficult for her",
+          "that she preferred voice messages",
+          "that she needed a new phone"
+        ],
+        "answer": 0,
+        "explain_es": "Se dio cuenta de que hacerlo por ella no ayudaba: \"She needed to do it herself, slowly, and make mistakes.\""
+      },
+      {
+        "q": "Why was a student's question important?",
+        "options": [
+          "It made him add coding to the course.",
+          "It showed that the course was too difficult.",
+          "It helped him get more computers.",
+          "It made him start teaching online."
+        ],
+        "answer": 0,
+        "explain_es": "La pregunta sobre hacer una página web llevó a que \"Now, the course includes a short introduction to coding\"."
+      },
+      {
+        "q": "What does Gloria value most about Sebastián's teaching?",
+        "options": [
+          "He lets her work at her own pace.",
+          "He explains things very quickly.",
+          "He gives her homework every week.",
+          "He knows a lot about cars."
+        ],
+        "answer": 0,
+        "explain_es": "\"Sebastián never takes the mouse from my hand. He waits.\" A diferencia de sus hijos, la deja hacerlo a su ritmo."
+      },
+      {
+        "q": "Why is Sebastián training two classmates?",
+        "options": [
+          "so that the course can continue without him",
+          "because the classes are getting too big",
+          "because he wants to stop teaching",
+          "so that they can teach in other cities"
+        ],
+        "answer": 0,
+        "explain_es": "\"The course shouldn't depend on one person.\" Quiere que siga cuando él se vaya a la universidad."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-09",
+    "level": "B2",
+    "title": "When a Language Falls Silent",
+    "paragraphs": [
+      "Of the roughly seven thousand languages spoken in the world today, linguists estimate that around half may no longer be spoken by the end of this century. The figure is often repeated, but it is easy to forget what lies behind it: not just words, but entire ways of describing the world, from systems for naming plants to ways of expressing time that have no equivalent in English or Spanish.",
+      "Languages rarely disappear overnight. More often, the process is gradual and almost invisible. Parents who speak a minority language at home begin to use the dominant language with their children, usually for understandable reasons. They want their children to do well at school and find good jobs, and they see the majority language as the key to that. Within a couple of generations, the original language may be spoken only by grandparents.",
+      "Colombia is a striking example of linguistic diversity. Alongside Spanish, around sixty-five Indigenous languages are spoken in the country, as well as two Creole languages: one in San Basilio de Palenque, near Cartagena, and another on the islands of San Andrés and Providencia. Some of these languages have tens of thousands of speakers; others have fewer than a hundred.",
+      "Not all the news is bad, however. In recent decades, communities around the world have found ways to revive languages that seemed close to disappearing. In Palenque, the local Creole, once seen by some as a broken form of Spanish and discouraged in schools, is now taught in classrooms and celebrated in music. Young people who once avoided speaking it in public now use it with pride on social media.",
+      "Technology is playing a growing role. Recording projects capture the voices of elderly speakers, and some communities have developed dictionary apps and keyboards for their languages. Yet experts are cautious about seeing technology as a solution in itself. A language preserved in an archive, they point out, is not the same as a language that children hear and speak every day.",
+      "Ultimately, the survival of a language depends less on governments or linguists than on whether its speakers believe it has value. When a language is associated with pride rather than embarrassment, families are far more likely to pass it on. That shift in attitude, more than any dictionary, may be what decides which languages are still spoken in a hundred years."
+    ],
+    "questions": [
+      {
+        "q": "What point does the writer make in the first paragraph?",
+        "options": [
+          "Most languages will disappear within a few years.",
+          "Statistics about language loss can hide what is really lost.",
+          "English and Spanish are replacing most other languages.",
+          "Linguists disagree about how many languages exist."
+        ],
+        "answer": 1,
+        "explain_es": "La cifra se repite, \"but it is easy to forget what lies behind it\": formas enteras de describir el mundo."
+      },
+      {
+        "q": "According to the writer, why do some parents stop using a minority language with their children?",
+        "options": [
+          "They no longer remember it well.",
+          "Schools do not allow it.",
+          "They believe the majority language will offer more opportunities.",
+          "Their children refuse to learn it."
+        ],
+        "answer": 2,
+        "explain_es": "Quieren que sus hijos \"do well at school and find good jobs\" y ven la lengua mayoritaria como la clave."
+      },
+      {
+        "q": "What does the example of Palenque show?",
+        "options": [
+          "A language's status can change for the better.",
+          "Creole languages are easier to learn than others.",
+          "Schools are the main cause of language loss.",
+          "Young people prefer to speak Spanish."
+        ],
+        "answer": 0,
+        "explain_es": "La lengua, antes desalentada en las escuelas, \"is now taught in classrooms\" y los jóvenes la usan con orgullo: su estatus mejoró."
+      },
+      {
+        "q": "What is the experts' view of technology?",
+        "options": [
+          "It is the most effective way to save languages.",
+          "It cannot replace the everyday use of a language.",
+          "It is too expensive for most communities.",
+          "It has made elderly speakers less important."
+        ],
+        "answer": 1,
+        "explain_es": "\"A language preserved in an archive… is not the same as a language that children hear and speak every day.\""
+      },
+      {
+        "q": "What is the writer's main conclusion?",
+        "options": [
+          "Governments must do more to protect minority languages.",
+          "Linguists should record as many languages as possible.",
+          "Most endangered languages cannot be saved.",
+          "Speakers' attitudes are the key to a language's survival."
+        ],
+        "answer": 3,
+        "explain_es": "La supervivencia depende de si los hablantes \"believe it has value\": el orgullo frente a la vergüenza."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-10",
+    "level": "B2",
+    "title": "The Hidden Science of Waiting in Line",
+    "paragraphs": [
+      "Nobody enjoys queuing. Whether it is at the bank, the airport or a popular bakery on a Sunday morning, waiting in line is widely regarded as wasted time. Yet a surprising amount of research has gone into the experience of queuing, and its findings suggest that how long we wait matters less than how that wait feels.",
+      "One of the best-known examples comes from an airport that received a constant stream of complaints about the time passengers spent waiting for their luggage. The management hired more baggage handlers, which reduced the average wait to eight minutes, but the complaints continued. Then someone noticed that passengers walked only one minute from the plane to the baggage hall and spent the remaining seven standing around. The solution was to move arrivals to gates further from the hall. Passengers now walked for six minutes and waited for two. Complaints almost disappeared, even though the total time hadn't changed.",
+      "The lesson, according to researchers, is that unoccupied time feels longer than occupied time. This is why many buildings place mirrors next to lifts, and why some theme parks entertain people in their queues with videos and decorations. When our attention is engaged, we are far less aware of the minutes passing.",
+      "Uncertainty is another major factor. A wait of unknown length is far more stressful than one we can predict, which explains the popularity of screens that tell customers how many people are ahead of them. Interestingly, some organisations deliberately overestimate waiting times. When the wait turns out to be shorter than promised, customers leave feeling pleasantly surprised rather than frustrated.",
+      "Perhaps most important of all is the sense of fairness. Studies show that people are more upset by someone pushing in ahead of them than by a long wait itself. This is one reason why many supermarkets and banks have replaced several separate lines with a single line that feeds multiple counters. It is not necessarily faster, but nobody has to watch the neighbouring queue move more quickly than their own.",
+      "None of this means that organisations should stop trying to reduce waiting times. But it does suggest that, in many cases, small and inexpensive changes to the experience of waiting can do more to improve customer satisfaction than costly efforts to shorten it."
+    ],
+    "questions": [
+      {
+        "q": "What is the main idea of the first paragraph?",
+        "options": [
+          "Queues are becoming longer in most places.",
+          "Research on queuing has produced few useful results.",
+          "People enjoy queuing more than they admit.",
+          "The experience of waiting is more important than its length."
+        ],
+        "answer": 3,
+        "explain_es": "Las investigaciones sugieren que \"how long we wait matters less than how that wait feels\"."
+      },
+      {
+        "q": "Why did complaints at the airport stop?",
+        "options": [
+          "Passengers spent less of their time standing still.",
+          "Passengers' luggage arrived much faster.",
+          "More baggage handlers were employed.",
+          "The airport opened a new baggage hall."
+        ],
+        "answer": 0,
+        "explain_es": "Caminaban seis minutos y esperaban dos, aunque el tiempo total era el mismo: pasaban menos tiempo quietos. Contratar más personal no acabó con las quejas."
+      },
+      {
+        "q": "Why do some organisations overestimate waiting times?",
+        "options": [
+          "because they cannot calculate them accurately",
+          "so that fewer people join the queue",
+          "so that customers feel better when the wait is shorter",
+          "because customers prefer long waits"
+        ],
+        "answer": 2,
+        "explain_es": "Cuando la espera resulta más corta de lo prometido, los clientes salen \"pleasantly surprised rather than frustrated\"."
+      },
+      {
+        "q": "What does the writer say about single lines that feed several counters?",
+        "options": [
+          "They are always faster than separate lines.",
+          "They are more expensive to organise.",
+          "They are unpopular with most customers.",
+          "They remove the feeling that others are being treated better."
+        ],
+        "answer": 3,
+        "explain_es": "\"It is not necessarily faster, but nobody has to watch the neighbouring queue move more quickly\": se trata de la sensación de justicia."
+      },
+      {
+        "q": "What does the writer conclude?",
+        "options": [
+          "Reducing waiting times is no longer necessary.",
+          "Customers will always complain about queues.",
+          "Organisations should spend more money on staff.",
+          "Simple changes to the waiting experience can be very effective."
+        ],
+        "answer": 3,
+        "explain_es": "\"Small and inexpensive changes to the experience of waiting can do more… than costly efforts to shorten it.\" Aclara que no hay que dejar de reducir los tiempos."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-11",
+    "level": "C1",
+    "title": "In Praise of Slow Travel",
+    "paragraphs": [
+      "There is a particular kind of exhaustion that comes from a modern holiday. You know the one: five cities in ten days, a blur of airports and hotel check-ins, and a phone full of photographs of places you can barely remember standing in. You return home needing another holiday to recover from the first. It is partly in reaction to this that a growing number of travellers have begun to embrace what has come to be called 'slow travel'.",
+      "The term resists precise definition, which is perhaps fitting for a movement that prides itself on not being in a hurry. At its heart, though, is a simple principle: spending longer in fewer places, and treating the journey itself as part of the experience rather than an inconvenience to be endured. In practice, this might mean a month in a single Andean town instead of a whirlwind tour of the continent, or taking a series of buses and boats where one might once have flown.",
+      "Advocates argue that the benefits are considerable. Staying in one place long enough to have a favourite café, to be greeted by name at the market or to pick up a few phrases of the local language allows a depth of understanding that is simply unavailable to the visitor passing through. Several travellers I spoke to described the moment when a place stopped feeling like a destination and started feeling, however briefly, like a home.",
+      "The environmental case is frequently made too, and it has some force. Fewer flights mean lower emissions, and longer stays tend to channel money towards small local businesses rather than international chains. Yet it would be naïve to present slow travel as an unambiguous good. Long stays by relatively wealthy foreigners can push up rents and change the character of neighbourhoods, a pattern that residents of several popular Latin American cities have already begun to resent.",
+      "There is also the awkward question of who can actually afford to travel slowly. A month away requires not only money but time, and for most workers, generous holidays and flexible employers remain a distant dream. Critics have a point when they suggest that slow travel, for all its ethical language, can become another marker of privilege, a way for those with the most freedom to feel virtuous about how they use it.",
+      "None of this, I think, invalidates the underlying idea. Even within the limits of a two-week holiday, it is possible to resist the urge to see everything, to choose depth over breadth, and to leave some days entirely unplanned. The essence of slow travel may lie less in the length of the trip than in a willingness to pay attention: to notice, to linger, and to accept that missing a famous sight is a small price for genuinely experiencing an ordinary afternoon somewhere new."
+    ],
+    "questions": [
+      {
+        "q": "What is the writer's purpose in the first paragraph?",
+        "options": [
+          "to criticise people who take photographs on holiday",
+          "to argue that people should travel less often",
+          "to recommend visiting more cities on each trip",
+          "to describe a problem that slow travel responds to"
+        ],
+        "answer": 3,
+        "explain_es": "Describe el cansancio de las vacaciones modernas y dice que \"It is partly in reaction to this\" que surgió el slow travel."
+      },
+      {
+        "q": "What does the writer suggest about the term 'slow travel'?",
+        "options": [
+          "Its vagueness suits the philosophy behind it.",
+          "It was invented by the tourism industry.",
+          "It refers only to travelling by land or sea.",
+          "It is used differently in Latin America."
+        ],
+        "answer": 0,
+        "explain_es": "\"The term resists precise definition, which is perhaps fitting\" para un movimiento que no tiene prisa: la falta de definición encaja con su filosofía."
+      },
+      {
+        "q": "According to the third paragraph, what can longer stays offer?",
+        "options": [
+          "a deeper connection with a place",
+          "the chance to save money on accommodation",
+          "the opportunity to find work abroad",
+          "more time to visit famous sights"
+        ],
+        "answer": 0,
+        "explain_es": "Permiten \"a depth of understanding\" y que un lugar se sienta \"like a home\": una conexión más profunda."
+      },
+      {
+        "q": "What reservation does the writer express in the fourth paragraph?",
+        "options": [
+          "The environmental benefits have been exaggerated by airlines.",
+          "Slow travel may have negative effects on local residents.",
+          "Small businesses rarely benefit from tourism.",
+          "Long stays are becoming too expensive for travellers."
+        ],
+        "answer": 1,
+        "explain_es": "Las estadías largas de extranjeros con dinero \"can push up rents and change the character of neighbourhoods\". Reconoce que el argumento ambiental \"has some force\"."
+      },
+      {
+        "q": "What does the writer conclude about slow travel?",
+        "options": [
+          "It is only possible for people with plenty of free time.",
+          "Its main value lies in an attitude rather than the length of a trip.",
+          "It should replace traditional holidays completely.",
+          "Its critics have shown that it is fundamentally flawed."
+        ],
+        "answer": 1,
+        "explain_es": "\"The essence of slow travel may lie less in the length of the trip than in a willingness to pay attention.\" Dice que las críticas no invalidan la idea."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-12",
+    "level": "C1",
+    "title": "Who Owns a Recipe?",
+    "paragraphs": [
+      "When a celebrated restaurant in Lima was accused a few years ago of copying a dessert created by a small family bakery, the dispute played out mainly on social media. The bakery's owners posted side-by-side photographs; the restaurant insisted the resemblance was coincidental. What neither side could do was take the matter to court with any realistic hope of success. In most countries, a recipe, as such, cannot be owned.",
+      "This surprises many people, but the legal reasoning is fairly straightforward. Copyright protects creative expression, such as the wording of a cookbook or the photographs in it, but not the underlying idea or method. A list of ingredients and a set of instructions are treated as functional information, much like a technique for fixing a bicycle. Anyone who reproduces a dish, even exactly, is generally free to do so, provided they don't copy the author's text word for word.",
+      "Defenders of this arrangement argue that it has served cooking well. Culinary traditions, they point out, have always developed through imitation and adaptation. Practically every dish we think of as traditional is the product of centuries of borrowing, from Spanish, African and Indigenous influences combining in Colombian cuisine to the endless regional variations of a single soup. Had each innovation been protected, the argument goes, this creative exchange would have been stifled.",
+      "Chefs who invest years in developing original dishes are not all persuaded. At the highest level of the profession, a signature creation can define a restaurant's reputation and justify its prices. When a competitor reproduces that dish within months, the original chef bears the cost of experimentation while others enjoy the benefit. Some have resorted to other strategies instead: keeping key techniques secret, requiring staff to sign confidentiality agreements, or relying on the sheer difficulty of reproducing a dish without the right equipment.",
+      "Interestingly, the profession appears to have developed its own informal rules. Research based on interviews with chefs found widespread agreement that copying a colleague's dish exactly, without acknowledgement, is unacceptable, and that a chef who does so risks losing the respect of peers and, crucially, the willingness of others to share information. In a world where reputation travels fast, these unwritten norms may be more effective than any law.",
+      "Perhaps the more pressing question concerns not individual chefs but entire communities. When a multinational company markets a traditional dish or ingredient, often with little reference to its origins, the people whose ancestors developed it typically receive neither credit nor payment. Legal tools such as protected designations of origin offer partial remedies, but they were designed with products like cheese and wine in mind and fit awkwardly around living, evolving food traditions. Finding a fairer balance between openness and recognition may prove to be one of the more delicate challenges facing the food world."
+    ],
+    "questions": [
+      {
+        "q": "Why does the writer mention the dispute in Lima?",
+        "options": [
+          "to show that restaurants often copy bakeries",
+          "to criticise the use of social media in disputes",
+          "to explain how a famous dessert was invented",
+          "to illustrate the limited legal protection for recipes"
+        ],
+        "answer": 3,
+        "explain_es": "Ninguna de las partes podía ir a juicio con posibilidades de ganar porque \"a recipe, as such, cannot be owned\"."
+      },
+      {
+        "q": "According to the second paragraph, what can copyright protect?",
+        "options": [
+          "the method used to prepare a dish",
+          "a new combination of ingredients",
+          "the name of a restaurant's dish",
+          "the written text of a recipe"
+        ],
+        "answer": 3,
+        "explain_es": "Protege \"the wording of a cookbook or the photographs\", no la idea ni el método."
+      },
+      {
+        "q": "What is the main argument of those who defend the current situation?",
+        "options": [
+          "Cooking has always progressed through borrowing.",
+          "Most chefs do not want their recipes protected.",
+          "Legal disputes about food are too expensive.",
+          "Traditional dishes rarely change over time."
+        ],
+        "answer": 0,
+        "explain_es": "\"Culinary traditions… have always developed through imitation and adaptation\"; proteger cada innovación habría frenado ese intercambio."
+      },
+      {
+        "q": "What does the writer suggest about the chefs' informal rules?",
+        "options": [
+          "They are rarely respected in practice.",
+          "They apply only to the most famous restaurants.",
+          "They may work better than legal protection.",
+          "They prevent chefs from sharing information."
+        ],
+        "answer": 2,
+        "explain_es": "\"These unwritten norms may be more effective than any law.\""
+      },
+      {
+        "q": "What concern does the writer raise in the final paragraph?",
+        "options": [
+          "Protected designations of origin are too strict.",
+          "Multinational companies are reducing the quality of traditional food.",
+          "Food traditions should stop evolving.",
+          "Communities rarely benefit when their traditional food is commercialised."
+        ],
+        "answer": 3,
+        "explain_es": "Cuando una multinacional comercializa un plato tradicional, la comunidad que lo creó \"receive neither credit nor payment\"."
+      }
+    ]
   }
 ]

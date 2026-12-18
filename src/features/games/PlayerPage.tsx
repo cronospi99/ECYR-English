@@ -8,7 +8,7 @@ import { TRACKED_GAMES } from '@/store/games';
 import NotFound from '../NotFound';
 
 /** Team games that can also be played by one learner (they report 'solo' then). */
-const SOLO_CAPABLE = new Set(['two-truths-colombia', 'too-good-to-be-true']);
+const SOLO_CAPABLE = new Set(['too-good-to-be-true']);
 /** Drawn as a fixed 16:9 stage: on an upright phone the frame turns sideways instead of shrinking to a strip. */
 const LANDSCAPE = new Set(['jeopardy', 'would-you-rather', 'interchange-a1', 'interchange-a2', 'interchange-b1', 'passages-1-b2', 'passages-2-c1']);
 

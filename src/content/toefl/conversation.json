@@ -522,5 +522,269 @@
         "explain_es": "Al oír la fecha límite, «only three weeks» muestra que le preocupa tener poco tiempo; por eso ella le dice que pida la carta ya. No habla de la duración del programa."
       }
     ]
+  },
+  {
+    "id": "cv-09",
+    "title": "A Problem with the Meal Plan",
+    "context_es": "Una estudiante habla con un empleado de la oficina de alimentación del campus.",
+    "lines": [
+      { "speaker": "Valentina", "voice": "female", "text": "Hi, I'd like to change my meal plan, if that's possible. I'm on the unlimited plan right now." },
+      { "speaker": "Mark", "voice": "male", "text": "Sure, I can look into it. What's the reason for the change?" },
+      { "speaker": "Valentina", "voice": "female", "text": "Well, I started an internship at a design company downtown. I'm there every afternoon until six, so I almost never eat dinner in the dining hall. I'm paying for meals I don't use." },
+      { "speaker": "Mark", "voice": "male", "text": "I see. The problem is that the deadline for switching plans was the end of the second week of classes. We're already in week five." },
+      { "speaker": "Valentina", "voice": "female", "text": "Oh no. I didn't know there was a deadline. When I signed up, I didn't have the internship yet." },
+      { "speaker": "Mark", "voice": "male", "text": "Hmm, hold on a second. There is an exception for students whose schedules change because of work or an internship. You'd need to bring a letter from your supervisor confirming your hours." },
+      { "speaker": "Valentina", "voice": "female", "text": "That shouldn't be a problem. My supervisor is really helpful." },
+      { "speaker": "Mark", "voice": "male", "text": "Good. If the exception is approved, you could move to the ten-meal plan, or to the flex plan, which gives you money to spend at any campus café instead of fixed meals." },
+      { "speaker": "Valentina", "voice": "female", "text": "The flex plan sounds better. There's a café right next to the bus stop, so I could grab something before I leave for work." },
+      { "speaker": "Mark", "voice": "male", "text": "A lot of students with jobs choose it. And the money you've already paid would be credited to the new plan, minus the meals you've used so far." },
+      { "speaker": "Valentina", "voice": "female", "text": "Great. So I just need the letter?" },
+      { "speaker": "Mark", "voice": "male", "text": "The letter and this form. Bring them both back, and we can usually process the change in two or three days." },
+      { "speaker": "Valentina", "voice": "female", "text": "Perfect. I'll email my supervisor today." }
+    ],
+    "questions": [
+      {
+        "q": "What is the main purpose of the conversation?",
+        "options": [
+          "To complain about the quality of the food",
+          "To ask about a job at a campus café",
+          "To change her meal plan",
+          "To get a letter for her internship"
+        ],
+        "answer": 2,
+        "explain_es": "Valentina dice desde el principio «I'd like to change my meal plan». La carta es solo un requisito para el cambio, no el motivo de la visita."
+      },
+      {
+        "q": "Why does the woman rarely eat dinner in the dining hall?",
+        "options": [
+          "She is at her internship until the evening",
+          "The dining hall closes early on weekdays",
+          "She prefers to cook in her apartment",
+          "The dining hall is far from her classes"
+        ],
+        "answer": 0,
+        "explain_es": "Ella explica que está en la pasantía «every afternoon until six», por eso casi nunca cena allí. No dice nada del horario del comedor."
+      },
+      {
+        "q": "What does the man say about the deadline for switching plans?",
+        "options": [
+          "It was extended until the fifth week",
+          "It applies only to first-year students",
+          "It will be announced next week",
+          "It has passed, but some students can get an exception"
+        ],
+        "answer": 3,
+        "explain_es": "Mark dice que el plazo era la segunda semana y ya están en la quinta, pero luego recuerda «There is an exception for students whose schedules change because of work»."
+      },
+      {
+        "q": "What will the woman most likely do next?",
+        "options": [
+          "Buy lunch at the café near the bus stop",
+          "Contact her supervisor",
+          "Sign up for the ten-meal plan",
+          "Return to the office in two days"
+        ],
+        "answer": 1,
+        "explain_es": "Para la excepción necesita una carta, y ella cierra con «I'll email my supervisor today». Prefiere el plan flex, no el de diez comidas."
+      }
+    ]
+  },
+  {
+    "id": "cv-10",
+    "title": "Booking the Observatory",
+    "context_es": "Dos compañeros de un curso de astronomía planean las observaciones para su proyecto.",
+    "lines": [
+      { "speaker": "Andrés", "voice": "male", "text": "Hey, Kim. Have you had a chance to look at the schedule for the observatory? We need to observe Jupiter's moons for the project." },
+      { "speaker": "Kim", "voice": "female", "text": "I did, and it's not good news. Thursday night, the night we wanted, is reserved for the intro astronomy class. They have the whole building." },
+      { "speaker": "Andrés", "voice": "male", "text": "The whole building? Even the small telescope on the roof?" },
+      { "speaker": "Kim", "voice": "female", "text": "Everything, from seven to eleven. Friday is open, but the forecast says it'll be cloudy all weekend." },
+      { "speaker": "Andrés", "voice": "male", "text": "Great. The report is due a week from Monday. If we wait until next week, we'll barely have time to write it up." },
+      { "speaker": "Kim", "voice": "female", "text": "Actually, I was reading the course page, and the department has access to a robotic telescope in Chile. You submit a request online, and it takes the images for you when the sky is clear." },
+      { "speaker": "Andrés", "voice": "male", "text": "Seriously? I didn't even know that was an option." },
+      { "speaker": "Kim", "voice": "female", "text": "Neither did I until yesterday. The skies there are clear most nights, so we'd probably get our images within two or three days." },
+      { "speaker": "Andrés", "voice": "male", "text": "But the assignment says we're supposed to record our own observations. Does that count?" },
+      { "speaker": "Kim", "voice": "female", "text": "That's the thing. I'm not sure. We'd still choose the targets and the timing and analyze the images ourselves. But it's not the same as looking through the eyepiece." },
+      { "speaker": "Andrés", "voice": "male", "text": "Right. We should check with the teaching assistant before we submit anything." },
+      { "speaker": "Kim", "voice": "female", "text": "Agreed. I'll email her tonight and ask. If she says yes, we can send the request tomorrow." },
+      { "speaker": "Andrés", "voice": "male", "text": "And if she says no, we'll take our chances with Friday's clouds." }
+    ],
+    "questions": [
+      {
+        "q": "What are the students mainly discussing?",
+        "options": [
+          "Which planet to choose for their report",
+          "How to complete the observations for a project",
+          "Why their report received a low grade",
+          "Whether to take a trip to Chile"
+        ],
+        "answer": 1,
+        "explain_es": "Hablan de cómo observar las lunas de Júpiter para el proyecto: el observatorio está ocupado y buscan alternativas. Chile se menciona por el telescopio robótico, no por un viaje."
+      },
+      {
+        "q": "Why can't the students use the observatory on Thursday?",
+        "options": [
+          "The telescope on the roof is broken",
+          "The weather will be cloudy that night",
+          "The building closes early on Thursdays",
+          "Another class has reserved it"
+        ],
+        "answer": 3,
+        "explain_es": "Kim dice que el jueves «is reserved for the intro astronomy class». Las nubes se pronostican para el viernes y el fin de semana."
+      },
+      {
+        "q": "What does the woman suggest?",
+        "options": [
+          "Using a telescope that can be controlled online",
+          "Asking for an extension on the report",
+          "Observing from the roof on Friday",
+          "Joining the introductory astronomy class"
+        ],
+        "answer": 0,
+        "explain_es": "Ella propone el «robotic telescope in Chile», al que se envía una solicitud en línea. No menciona pedir más plazo."
+      },
+      {
+        "q": "Why does the man say, \"Seriously? I didn't even know that was an option\"?",
+        "options": [
+          "To complain that the course page is confusing",
+          "To reject the woman's idea",
+          "To show surprise at a possibility he had not heard of",
+          "To suggest that the telescope is too expensive"
+        ],
+        "answer": 2,
+        "explain_es": "Con «Seriously?» expresa sorpresa al oír de una alternativa que no conocía. No la rechaza: después pregunta si cuenta para la tarea."
+      }
+    ]
+  },
+  {
+    "id": "cv-11",
+    "title": "A First Research Conference",
+    "context_es": "Un estudiante visita a su profesora durante las horas de atención.",
+    "lines": [
+      { "speaker": "Mateo", "voice": "male", "text": "Hi, Professor Ellis. Do you have a few minutes? It's about the research conference you mentioned in class." },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "Of course, Mateo. Come in. Are you thinking of submitting something?" },
+      { "speaker": "Mateo", "voice": "male", "text": "Maybe. I was wondering if my project on bilingual signs in Bogotá would be good enough. I took photos of about three hundred signs in different neighborhoods." },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "Three hundred? That's a solid set of data. What did you find?" },
+      { "speaker": "Mateo", "voice": "male", "text": "Mostly that English appears much more often in shopping areas than in residential ones, even when the businesses are small and local." },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "That's a really interesting pattern. I think it would work well. Have you decided whether you'd prefer to give a talk or present a poster?" },
+      { "speaker": "Mateo", "voice": "male", "text": "Honestly, the idea of a talk makes me a little nervous. What's the difference, exactly?" },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "A talk is fifteen minutes in front of an audience, followed by questions. A poster session is more relaxed. You stand next to your poster and chat with people as they walk by. For a first conference, many students prefer the poster." },
+      { "speaker": "Mateo", "voice": "male", "text": "That sounds more like me." },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "One suggestion, though. Don't try to present everything. Focus on the comparison between shopping and residential areas. That's your strongest finding." },
+      { "speaker": "Mateo", "voice": "male", "text": "Okay. And what do I need to submit?" },
+      { "speaker": "Professor Ellis", "voice": "female", "text": "Just a short abstract, about two hundred words, by the end of the month. Why don't you write a draft and send it to me by Friday? I'll give you feedback before you submit it." },
+      { "speaker": "Mateo", "voice": "male", "text": "That would be great. Thank you so much." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the student go to see the professor?",
+        "options": [
+          "To ask for an extension on a paper",
+          "To discuss the grade on a recent project",
+          "To ask her to look at some photos he took",
+          "To get advice about presenting his research"
+        ],
+        "answer": 3,
+        "explain_es": "Mateo viene por «the research conference» y pregunta si su proyecto sirve y cómo presentarlo. Menciona las fotos como parte de sus datos, no para que ella las revise."
+      },
+      {
+        "q": "What did the student's research find?",
+        "options": [
+          "Small businesses rarely use English on their signs",
+          "Most signs in Bogotá are written only in English",
+          "English is more common in shopping areas than in residential ones",
+          "Residential neighborhoods have more signs than shopping areas"
+        ],
+        "answer": 2,
+        "explain_es": "Él dice que el inglés «appears much more often in shopping areas than in residential ones», incluso en negocios pequeños. Eso contradice la primera opción."
+      },
+      {
+        "q": "What does the professor imply about poster sessions?",
+        "options": [
+          "They require more preparation than talks",
+          "They suit students with little conference experience",
+          "They are open only to first-year students",
+          "They are less likely to be accepted than talks"
+        ],
+        "answer": 1,
+        "explain_es": "Ella dice que son «more relaxed» y que «For a first conference, many students prefer the poster». No habla de cuál se acepta con más facilidad."
+      },
+      {
+        "q": "What will the student most likely do by Friday?",
+        "options": [
+          "Send the professor a draft of his abstract",
+          "Submit his abstract to the conference",
+          "Take photos in more neighborhoods",
+          "Practice a fifteen-minute talk"
+        ],
+        "answer": 0,
+        "explain_es": "La profesora le pide «write a draft and send it to me by Friday». El resumen se envía a la conferencia a fin de mes, después de sus comentarios."
+      }
+    ]
+  },
+  {
+    "id": "cv-12",
+    "title": "Fixing a Bike",
+    "context_es": "Una estudiante entra al taller cooperativo de bicicletas del campus.",
+    "lines": [
+      { "speaker": "Lucía", "voice": "female", "text": "Hi. Is this where I can get my bike repaired? The brakes make a terrible noise, and the gears keep slipping when I go uphill." },
+      { "speaker": "Ethan", "voice": "male", "text": "You're in the right place, but we work a little differently from a regular shop. We don't fix bikes for you. We show you how to fix them yourself." },
+      { "speaker": "Lucía", "voice": "female", "text": "Oh. I don't really know anything about bikes, though." },
+      { "speaker": "Ethan", "voice": "male", "text": "Most people who come in don't. That's why there's always a volunteer mechanic here to guide you. We provide the tools and the workspace, and you do the work." },
+      { "speaker": "Lucía", "voice": "female", "text": "Is it expensive?" },
+      { "speaker": "Ethan", "voice": "male", "text": "Membership is twenty dollars for the whole semester, and that includes unlimited use of the tools. You'd only pay for parts, and we sell used parts at very low prices." },
+      { "speaker": "Lucía", "voice": "female", "text": "That's a lot cheaper than the shop downtown. They wanted sixty dollars just to look at it." },
+      { "speaker": "Ethan", "voice": "male", "text": "That's the beauty of it. And once you learn how to adjust your brakes, you'll never have to pay anyone to do it again." },
+      { "speaker": "Lucía", "voice": "female", "text": "Okay, I'm convinced. Can I start now?" },
+      { "speaker": "Ethan", "voice": "male", "text": "Unfortunately, the volunteer who knows gears best just left. But let me take a quick look. Yeah, your brake pads are completely worn down. You'll need new ones." },
+      { "speaker": "Lucía", "voice": "female", "text": "Do you have them here?" },
+      { "speaker": "Ethan", "voice": "male", "text": "We do. And this Saturday morning there's a free beginner class on brakes and gears. It would cover both of your problems." },
+      { "speaker": "Lucía", "voice": "female", "text": "Perfect. Sign me up, and I'll bring the bike on Saturday." }
+    ],
+    "questions": [
+      {
+        "q": "Why does the woman go to the bike co-op?",
+        "options": [
+          "To get help with problems on her bicycle",
+          "To apply for a job as a mechanic",
+          "To sell some used bicycle parts",
+          "To rent a bicycle for the semester"
+        ],
+        "answer": 0,
+        "explain_es": "Lucía llega diciendo que los frenos hacen ruido y los cambios se resbalan, y pregunta «Is this where I can get my bike repaired?»."
+      },
+      {
+        "q": "What is different about the co-op compared with a regular shop?",
+        "options": [
+          "It repairs bikes for free",
+          "Members repair their own bikes with a volunteer's help",
+          "It only sells new parts",
+          "It is open only on Saturdays"
+        ],
+        "answer": 1,
+        "explain_es": "Ethan explica «We don't fix bikes for you. We show you how to fix them yourself», con un voluntario que guía. La membresía cuesta veinte dólares, así que no es gratis."
+      },
+      {
+        "q": "Why does the man say, \"That's the beauty of it\"?",
+        "options": [
+          "To compliment the woman's bicycle",
+          "To suggest the woman try the shop downtown",
+          "To point out an advantage of the co-op",
+          "To explain why membership costs twenty dollars"
+        ],
+        "answer": 2,
+        "explain_es": "Ella acaba de notar que es mucho más barato que el taller del centro, y él lo confirma como una ventaja; luego añade que ya no tendrá que pagarle a nadie."
+      },
+      {
+        "q": "What will the woman probably do on Saturday?",
+        "options": [
+          "Buy new gears at the shop downtown",
+          "Volunteer as a mechanic at the co-op",
+          "Pay a mechanic to replace her brakes",
+          "Take a free repair class at the co-op"
+        ],
+        "answer": 3,
+        "explain_es": "Ethan menciona «a free beginner class on brakes and gears» el sábado, y ella responde «Sign me up, and I'll bring the bike on Saturday»."
+      }
+    ]
   }
 ]
