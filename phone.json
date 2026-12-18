@@ -1,0 +1,8 @@
+{
+  "backend": "WebGL2",
+  "lite": true,
+  "drawCalls": 14,
+  "triangles": 122541,
+  "cpuMsMedian": 1.2000000000116415,
+  "fps": 0.15
+}
