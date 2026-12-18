@@ -8,6 +8,23 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — FAST MATCH: PORTADA, TIEMPO A ELEGIR Y PRECARGA DE IMÁGENES
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Portada nueva en el catálogo de juegos (public/covers/fast-match.webp, 960×600).
+- Tiempo a elegir en "Opciones": 60, 90 o 120 segundos (se recuerda en el
+  dispositivo). El récord se guarda por tema y por tiempo; el de 60 s conserva los
+  récords que ya existían. Las metas de estrellas crecen con el tiempo (25 y 15
+  aciertos por cada 60 s).
+- Precarga: al abrir el juego o cambiar de tema se descargan en segundo plano
+  todas las imágenes del tema. Si das "¡A jugar!" antes de que terminen, el botón
+  muestra "Cargando imágenes… %" y la cuenta regresiva empieza sola cuando están
+  todas. Una imagen que falla se reintenta una vez; si aun así falla, se muestra
+  su emoji en lugar de un cuadro vacío. No se cambió ninguna palabra ni imagen.
+
+======================================================================
 DICIEMBRE 2026 — TWO TRUTHS & A LIE, SEGUNDA VUELTA (ESTILO RETRO ATÓMICO)
 ======================================================================
 
