@@ -1,0 +1,393 @@
+/* Two Truths & a Lie — the sphere on the big screen.
+   A ball of ~1400 glass hex tiles (three.js, one InstancedMesh). Every sentence a student sends claims
+   a patch of tiles in their colour, which flies in and lands with a pulse. When the class is done the
+   rest fills in, the sphere lights up (bloom), spins faster for ~6 s, wobbles, and breaks into a halo
+   of shards behind the three sentences. Each round it pulls itself back together. */
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export type SphereMode = 'idle' | 'form' | 'spin' | 'halo' | 'show';
+
+const R = 1.6;
+const GHOST = new THREE.Color('#1a2150');
+const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const easeOutCubic = (x: number) => 1 - (1 - x) ** 3;
+const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+const easeOutBack = (x: number) => { const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+const now = () => performance.now() / 1000;
+
+function glowTexture(inner: string, outer: string) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d')!, gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, inner); gr.addColorStop(0.35, outer); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+export class Sphere {
+  ok = false;
+  /** Called once if drawing fails later (the screen then shows the CSS sphere). */
+  onFail: (() => void) | null = null;
+  private renderer!: THREE.WebGLRenderer;
+  private composer: EffectComposer | null = null;
+  private bloom: UnrealBloomPass | null = null;
+  private scene = new THREE.Scene();
+  private camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  private ball = new THREE.Group();
+  private mesh!: THREE.InstancedMesh;
+  private mat!: THREE.MeshStandardMaterial;
+  private glowU = { value: 0.2 };
+  private core!: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
+  private halo!: THREE.Sprite;
+  private flash!: THREE.Sprite;
+  private rings: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>[] = [];
+  private stars!: THREE.Points;
+  private nebulas: THREE.Sprite[] = [];
+  private raf = 0;
+  private ro: ResizeObserver | null = null;
+  private disposed = false;
+  private reduced: boolean;
+
+  // tiles
+  private N: number;
+  private home: Float32Array;
+  private baseQ: THREE.Quaternion[] = [];
+  private col: THREE.Color[] = [];
+  private claimed: Uint8Array;
+  private landAt: Float64Array;
+  private from: Float32Array;
+  private fillAt: Float64Array;
+  private shard: Float32Array;
+  private axis: THREE.Vector3[] = [];
+  private stagger: Float32Array;
+  private used: string[] = [];
+  private expected = 12;
+  private nextSeed = 0;
+
+  // motion
+  private m: SphereMode = 'idle';
+  private t0 = now();
+  private spinMs = 6000;
+  private angle = 0;
+  private speed = 0.15;
+  private explodedAt = 0;   // >0 while in pieces
+  private reformAt = 0;     // >0 while pulling back together
+  private last = now();
+
+  constructor(private host: HTMLElement, opts: { reduced?: boolean; low?: boolean } = {}) {
+    this.reduced = !!opts.reduced;
+    this.N = opts.low ? 760 : 1400;
+    const N = this.N;
+    this.home = new Float32Array(N * 3); this.from = new Float32Array(N * 3); this.shard = new Float32Array(N * 3);
+    this.claimed = new Uint8Array(N); this.landAt = new Float64Array(N); this.fillAt = new Float64Array(N); this.stagger = new Float32Array(N);
+    try {
+      this.renderer = new THREE.WebGLRenderer({ antialias: !opts.low, powerPreference: 'high-performance', alpha: false });
+    } catch { return; }
+    this.ok = true;
+    this.renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; this.dispose(); this.onFail?.(); });
+    const r = this.renderer;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.low ? 1.25 : 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    r.setClearColor('#05061a');
+    r.domElement.style.display = 'block'; r.domElement.style.width = '100%'; r.domElement.style.height = '100%';
+    host.appendChild(r.domElement);
+    const pmrem = new THREE.PMREMGenerator(r);
+    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.scene.fog = new THREE.FogExp2('#05061a', 0.02);
+    this.camera.position.set(0, 0, 7.2);
+
+    try {
+      this.buildTiles();
+      this.buildScene();
+      this.setupPost();
+      this.resize();
+    } catch (e) { console.error('[truths] sphere setup failed', e); this.ok = false; this.renderer.dispose(); this.renderer.domElement.remove(); return; }
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host);
+    const loop = () => {
+      if (this.disposed) return;
+      this.raf = requestAnimationFrame(loop);
+      try { this.frame(); } catch (e) { console.error('[truths] sphere stopped', e); this.ok = false; this.dispose(); this.onFail?.(); }
+    };
+    loop();
+  }
+
+  private buildTiles() {
+    const N = this.N, golden = Math.PI * (3 - Math.sqrt(5)), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3();
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), th = golden * i;
+      v.set(Math.cos(th) * rad, y, Math.sin(th) * rad).normalize();
+      this.home.set([v.x, v.y, v.z], i * 3);
+      this.baseQ.push(new THREE.Quaternion().setFromUnitVectors(up, v).multiply(new THREE.Quaternion().setFromAxisAngle(up, Math.random() * Math.PI)));
+      this.col.push(GHOST.clone());
+      this.axis.push(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize());
+      this.stagger[i] = Math.random();
+      this.rollShard(i);
+    }
+    const s = Math.sqrt((4 * Math.PI * R * R) / N / 2.598) * 0.9;
+    const geo = new THREE.CylinderGeometry(s, s * 0.86, s * 0.42, 6, 1);
+    geo.translate(0, s * 0.21, 0);
+    this.mat = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.35, roughness: 0.22, envMapIntensity: 1.1 });
+    const glow = this.glowU;
+    this.mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uGlow = glow;
+      sh.fragmentShader = 'uniform float uGlow;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\n#if defined( USE_COLOR ) || defined( USE_INSTANCING_COLOR )\n totalEmissiveRadiance += vColor.rgb * uGlow;\n#endif');
+    };
+    this.mesh = new THREE.InstancedMesh(geo, this.mat, N);
+    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3).setUsage(THREE.DynamicDrawUsage);
+    this.mesh.frustumCulled = false;
+    this.ball.add(this.mesh);
+  }
+  private rollShard(i: number) {
+    const h = this.home, d = 1.75 + Math.random() * 1.9;
+    const x = h[i * 3]! + (Math.random() - 0.5) * 0.5, y = h[i * 3 + 1]! + (Math.random() - 0.5) * 0.5, z = h[i * 3 + 2]! + (Math.random() - 0.5) * 0.5;
+    const l = Math.hypot(x, y, z) || 1;
+    this.shard.set([(x / l) * R * d, (y / l) * R * d * 0.78, (z / l) * R * d - 1.2], i * 3);
+  }
+
+  private buildScene() {
+    const s = this.scene;
+    s.add(new THREE.AmbientLight('#8fa0ff', 0.35));
+    const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(3, 4, 5); s.add(key);
+    const rim = new THREE.PointLight('#c77dff', 30, 20); rim.position.set(-4, -2, -3); s.add(rim);
+    const rim2 = new THREE.PointLight('#4cc9ff', 26, 20); rim2.position.set(4, 1, -2); s.add(rim2);
+    this.ball.rotation.x = 0.35;
+    s.add(this.ball);
+    this.core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.955, 48, 32), new THREE.MeshBasicMaterial({ color: '#070a24' }));
+    this.ball.add(this.core);
+    this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(170,120,255,.45)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.25 }));
+    this.halo.scale.setScalar(R * 5.2); this.halo.position.z = -0.6; s.add(this.halo);
+    this.flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(255,240,220,.6)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+    this.flash.position.z = 0.4; s.add(this.flash);
+    const ringCols = ['#4cc9ff', '#ff5ec4', '#f9f871'];
+    ringCols.forEach((c, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(R * (1.32 + i * 0.16), 0.012 + i * 0.004, 8, 180), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      ring.rotation.set(Math.PI / 2 + (i - 1) * 0.5, i * 0.7, 0); s.add(ring); this.rings.push(ring);
+    });
+    // stars
+    const n = 1800, p = new Float32Array(n * 3), c = new Float32Array(n * 3), tint = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      const r = 14 + Math.random() * 30, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+      p.set([r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), -Math.abs(r * Math.cos(ph)) - 4], i * 3);
+      tint.setHSL(0.55 + Math.random() * 0.35, 0.6, 0.6 + Math.random() * 0.4); c.set([tint.r, tint.g, tint.b], i * 3);
+    }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3)); sg.setAttribute('color', new THREE.BufferAttribute(c, 3));
+    this.stars = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.09, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true }));
+    s.add(this.stars);
+    [['rgba(120,60,255,.55)', 'rgba(80,30,200,.18)', -6, 2.5, 16], ['rgba(0,180,255,.45)', 'rgba(0,90,200,.14)', 7, -3, 14], ['rgba(255,60,160,.38)', 'rgba(150,20,120,.12)', 4, 4.5, 11]].forEach(([a, b, x, y, sc]) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(a as string, b as string), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 }));
+      sp.position.set(x as number, y as number, -12); sp.scale.setScalar(sc as number); s.add(sp); this.nebulas.push(sp);
+    });
+  }
+
+  private setupPost() {
+    try {
+      const c = new EffectComposer(this.renderer);
+      c.addPass(new RenderPass(this.scene, this.camera));
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.55, 0.55);
+      c.addPass(this.bloom);
+      c.addPass(new OutputPass());
+      this.composer = c;
+    } catch { this.composer = null; this.bloom = null; }
+  }
+  private resize() {
+    const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
+    this.renderer.setSize(w, h, false);
+    this.composer?.setSize(w, h);
+    this.bloom?.resolution.set(w / 2, h / 2);
+    this.camera.aspect = w / h;
+    // keep the sphere a good size on tall and wide screens
+    this.camera.position.z = w / h < 1 ? 7.2 / Math.max(0.55, w / h) : 7.2;
+    this.camera.updateProjectionMatrix();
+  }
+
+  /* ---------------------------------------------------------------- API */
+  /** How many sentences the class should send, to size each patch. */
+  setExpected(n: number) { this.expected = Math.max(1, n); }
+
+  /** A sentence came in: a patch of tiles in this colour flies onto the sphere. */
+  addPiece(hex: string, instant = false) {
+    const color = new THREE.Color(hex);
+    this.used.push(hex);
+    const N = this.N, size = Math.max(5, Math.min(140, Math.round((N * 0.86) / Math.max(this.expected, this.used.length))));
+    const free: number[] = [];
+    for (let i = 0; i < N; i++) if (!this.claimed[i]) free.push(i);
+    const pool = free.length >= size ? free : [...Array(N).keys()];
+    // the seed walks around the ball so patches spread out
+    const golden = 0.6180339887;
+    this.nextSeed = (this.nextSeed + golden) % 1;
+    const target = Math.floor(this.nextSeed * N);
+    let seed = pool[0]!, best = Infinity;
+    for (const i of pool) { const d = Math.abs(i - target); if (d < best) { best = d; seed = i; } }
+    const h = this.home, sx = h[seed * 3]!, sy = h[seed * 3 + 1]!, sz = h[seed * 3 + 2]!;
+    const pick = pool.map((i) => ({ i, d: -(h[i * 3]! * sx + h[i * 3 + 1]! * sy + h[i * 3 + 2]! * sz) })).sort((a, b) => a.d - b.d).slice(0, size);
+    const t = now();
+    pick.forEach(({ i }, k) => {
+      this.claimed[i] = 1; this.col[i]!.copy(color);
+      if (instant) { this.landAt[i] = 0; return; }
+      this.landAt[i] = t + k * 0.012 + Math.random() * 0.08;
+      const dir = new THREE.Vector3(h[i * 3]!, h[i * 3 + 1]!, h[i * 3 + 2]!).multiplyScalar(R * (3.5 + Math.random() * 2.5)).add(new THREE.Vector3((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 3 + Math.random() * 3));
+      this.from.set([dir.x, dir.y, dir.z], i * 3);
+    });
+  }
+  /** Rebuild the sphere at once from colours (a game opened again). */
+  seed(colors: string[]) { this.clear(); colors.forEach((c) => this.addPiece(c, true)); }
+  /** Back to an empty lattice (a new game with the same class). */
+  clear() { for (let i = 0; i < this.N; i++) { this.claimed[i] = 0; this.landAt[i] = 0; this.fillAt[i] = 0; this.col[i]!.copy(GHOST); } this.used = []; this.explodedAt = 0; this.reformAt = 0; }
+
+  mode(m: SphereMode, ms = 6000) {
+    if (m === this.m && m !== 'spin') return;
+    const t = now();
+    if (this.explodedAt && m !== 'halo') { this.explodedAt = 0; this.reformAt = t; }
+    if (m === 'spin' || m === 'show') this.fillRest(t + (this.reformAt ? 0.6 : 0));
+    if (m === 'halo' && !this.explodedAt) { this.explodedAt = t; this.reformAt = 0; for (let i = 0; i < this.N; i++) this.rollShard(i); }
+    if (m === 'spin') this.spinMs = Math.max(1500, ms);
+    this.m = m; this.t0 = t;
+  }
+
+  private fillRest(start: number) {
+    const N = this.N, h = this.home, src = this.used.length ? this.used : ['#a66bff', '#4cc9ff', '#ff4d8d', '#3ddc97', '#ffb020'];
+    // a wave that sweeps from the top of the sphere
+    for (let i = 0; i < N; i++) {
+      if (this.claimed[i]) continue;
+      this.claimed[i] = 1;
+      this.col[i]!.set(src[Math.floor(Math.random() * src.length)]!).multiplyScalar(0.85);
+      this.fillAt[i] = start + (1 - h[i * 3 + 1]!) * 0.55 + Math.random() * 0.15;
+    }
+  }
+
+  dispose() {
+    if (this.disposed) return;
+    this.disposed = true;
+    cancelAnimationFrame(this.raf);
+    this.ro?.disconnect();
+    if (!this.renderer) return;
+    this.scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      mesh.geometry?.dispose?.();
+      const mm = mesh.material as THREE.Material | THREE.Material[] | undefined;
+      (Array.isArray(mm) ? mm : mm ? [mm] : []).forEach((x) => { (x as THREE.SpriteMaterial).map?.dispose(); x.dispose(); });
+    });
+    this.scene.environment?.dispose();
+    this.composer?.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+
+  /* ---------------------------------------------------------------- frame */
+  private mtx = new THREE.Matrix4();
+  private pos = new THREE.Vector3();
+  private q = new THREE.Quaternion();
+  private q2 = new THREE.Quaternion();
+  private scl = new THREE.Vector3();
+  private tmpC = new THREE.Color();
+
+  private frame() {
+    const t = now(), dt = Math.min(0.05, t - this.last); this.last = t;
+    const el = t - this.t0, red = this.reduced;
+    let glow = 0.28, bloom = 0.7, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0, shake = 0, haloOp = 0.22;
+
+    if (this.m === 'idle') { glow = 0.22; bloom = 0.6; }
+    else if (this.m === 'form') { glow = 0.42; bloom = 0.8; targetSpeed = 0.22; }
+    else if (this.m === 'spin') {
+      const p = clamp01(el / (this.spinMs / 1000));
+      const e = p ** 2.2;
+      glow = 0.5 + e * 2.4; bloom = 0.85 + e * 1.35; coreK = easeInOut(clamp01(p * 1.15)); ringK = clamp01((p - 0.1) * 1.6);
+      targetSpeed = 0.3 + e * (red ? 2.2 : 9.5);
+      wob = p > 0.78 ? ((p - 0.78) / 0.22) ** 1.5 * (red ? 0.05 : 0.2) : 0;
+      shake = !red && p > 0.82 ? (p - 0.82) * 0.25 : 0;
+      haloOp = 0.25 + e * 0.55;
+    } else if (this.m === 'halo') {
+      const k = clamp01(el / 1.2);
+      glow = 3.2 - easeOutCubic(k) * 2.55; bloom = 2.4 - easeOutCubic(k) * 1.55; targetSpeed = 0.08; haloOp = 0.6 - k * 0.4;
+    } else if (this.m === 'show') { glow = 1.05; bloom = 1.15; targetSpeed = 0.55; coreK = 0.55; ringK = 0.7; haloOp = 0.5; }
+
+    // smooth the spin speed (the burst brakes hard)
+    const sp = this.m === 'halo' ? 0.6 : 2.2;
+    this.speed += (targetSpeed - this.speed) * Math.min(1, dt * sp);
+    this.angle += this.speed * dt;
+    this.ball.rotation.y = this.angle;
+    this.ball.rotation.z = Math.sin(t * 0.21) * 0.05;
+    this.glowU.value = glow;
+    if (this.bloom) { this.bloom.strength = bloom; }
+    // core: dark glass that heats up white before the burst
+    this.tmpC.setRGB(0.027, 0.04, 0.14).lerp(this.tmpC.clone().setRGB(2.2, 1.9, 2.6), coreK);
+    this.core.material.color.copy(this.tmpC);
+    const coreScale = this.explodedAt ? Math.max(0.001, 1 - clamp01((t - this.explodedAt) / 0.35)) : this.reformAt ? clamp01((t - this.reformAt) / 0.6) : 1;
+    this.core.scale.setScalar(coreScale);
+    (this.halo.material as THREE.SpriteMaterial).opacity = haloOp;
+    this.halo.scale.setScalar(R * (5 + Math.sin(t * 1.3) * 0.15));
+    this.rings.forEach((r, i) => { r.material.opacity = ringK * (0.55 - i * 0.12); r.rotation.z += dt * (1.2 + i * 0.9) * (0.4 + ringK * 4); r.scale.setScalar(1 + (1 - ringK) * 0.25); });
+    // burst flash
+    const fk = this.explodedAt ? clamp01((t - this.explodedAt) / 0.8) : 1;
+    (this.flash.material as THREE.SpriteMaterial).opacity = fk < 1 ? (1 - fk) ** 1.6 : 0;
+    this.flash.scale.setScalar(1 + easeOutCubic(fk) * 13);
+    // camera breathing + shake
+    this.camera.position.x = Math.sin(t * 0.17) * 0.18 + (shake ? (Math.random() - 0.5) * shake : 0);
+    this.camera.position.y = Math.cos(t * 0.13) * 0.12 + (shake ? (Math.random() - 0.5) * shake : 0);
+    this.camera.lookAt(0, 0, 0);
+    this.stars.rotation.y += dt * 0.006;
+    this.nebulas.forEach((n, i) => { (n.material as THREE.SpriteMaterial).opacity = 0.75 + Math.sin(t * 0.3 + i * 2) * 0.15; });
+
+    // tiles
+    const N = this.N, h = this.home, fr = this.from, sh = this.shard, colors = this.mesh.instanceColor!.array as Float32Array;
+    const exT = this.explodedAt ? t - this.explodedAt : -1, reT = this.reformAt ? t - this.reformAt : -1;
+    if (reT > 1.6) this.reformAt = 0;
+    for (let i = 0; i < N; i++) {
+      const hx = h[i * 3]!, hy = h[i * 3 + 1]!, hz = h[i * 3 + 2]!;
+      let rr = R, s = 1, pulse = 1;
+      if (wob) rr *= 1 + wob * Math.sin(hx * 5.1 + t * 7) * Math.cos(hy * 4.3 - t * 5.3) + wob * 0.4 * Math.sin(hz * 9 + t * 11);
+      this.pos.set(hx * rr, hy * rr, hz * rr);
+      this.q.copy(this.baseQ[i]!);
+      // landing from far away
+      const la = this.landAt[i]!;
+      if (la) {
+        const k = (t - la) / 0.75;
+        if (k < 0) { s = 0; }
+        else if (k < 1) { const e = easeOutBack(k); this.pos.lerpVectors(this.pos.clone().set(fr[i * 3]!, fr[i * 3 + 1]!, fr[i * 3 + 2]!), this.pos, Math.min(1, e)); this.pos.multiplyScalar(e > 1 ? 1 + (e - 1) * 0.15 : 1); s = 0.4 + 0.6 * Math.min(1, k * 1.6); pulse = 2.4; }
+        else if (k < 2) { pulse = 1 + (2 - k) * 1.6; }
+        else this.landAt[i] = 0;
+      }
+      // fill wave when the sphere lights up
+      const fa = this.fillAt[i]!;
+      if (fa) { const k = (t - fa) / 0.45; if (k < 0) { s = 0.82; pulse = -1; } else if (k < 1) { s = 0.82 + 0.18 * easeOutBack(k); pulse = 1 + (1 - k) * 2.5; } else this.fillAt[i] = 0; }
+      // shatter and pull back together
+      let e = 0;
+      if (exT >= 0) e = easeOutCubic(clamp01((exT - this.stagger[i]! * 0.18) / 1.0));
+      else if (reT >= 0) e = 1 - easeInOut(clamp01((reT - this.stagger[i]! * 0.35) / 0.9));
+      if (e > 0) {
+        const drift = exT >= 0 ? Math.sin(t * 0.6 + i) * 0.08 : 0;
+        // the shards live in world space: undo the ball's turn so they float, not spin
+        this.pos.lerp(this.tmpV(sh[i * 3]! + drift, sh[i * 3 + 1]! + drift, sh[i * 3 + 2]!).applyAxisAngle(this.yAxis, -this.angle), e);
+        this.q2.setFromAxisAngle(this.axis[i]!, e * (2 + this.stagger[i]! * 4) + (exT >= 0 ? t * (0.2 + this.stagger[i]! * 0.6) : 0));
+        this.q.multiply(this.q2);
+        s *= 1 - e * 0.35;
+      }
+      this.scl.setScalar(this.claimed[i] ? s : s * 0.82);
+      this.mtx.compose(this.pos, this.q, this.scl);
+      this.mesh.setMatrixAt(i, this.mtx);
+      const c = this.col[i]!;
+      const m = pulse < 0 ? 0 : pulse; // a tile waiting for the wave stays a ghost
+      if (pulse < 0) { colors[i * 3] = GHOST.r; colors[i * 3 + 1] = GHOST.g; colors[i * 3 + 2] = GHOST.b; }
+      else { colors[i * 3] = c.r * m; colors[i * 3 + 1] = c.g * m; colors[i * 3 + 2] = c.b * m; }
+    }
+    this.mesh.instanceMatrix.needsUpdate = true;
+    this.mesh.instanceColor!.needsUpdate = true;
+    if (this.composer) this.composer.render(dt); else this.renderer.render(this.scene, this.camera);
+  }
+  private yAxis = new THREE.Vector3(0, 1, 0);
+  private tv = new THREE.Vector3();
+  private tmpV(x: number, y: number, z: number) { return this.tv.set(x, y, z); }
+}
+
+/** Can this device draw the sphere well? (small screens and few cores get the lighter one) */
+export function lowEnd() {
+  const n = navigator.hardwareConcurrency || 4;
+  return n <= 4 || Math.min(screen.width, screen.height) < 500;
+}

@@ -80,6 +80,7 @@ const APP_FEATURES: FeatureDef[] = [
   f('youdraw', 'You Draw', 'juegos'),
   f('run', 'Run', 'juegos'),
   f('racers', 'Racers', 'juegos'),
+  f('truths', 'Two Truths & a Lie (en vivo)', 'juegos'),
   f('hunt', 'Diwali Hunt (clue hunts)', 'juegos'),
   f('events', 'Bingo & Clue Hunt (menú)', 'juegos'),
   f('bingo', 'Bingo por QR', 'juegos'),
@@ -171,6 +172,7 @@ export function featureForLocation(pathname: string, search = ''): string | null
     case 'youdraw':
     case 'run':
     case 'racers':
+    case 'truths':
     case 'toons3d':
       return a;
     default:

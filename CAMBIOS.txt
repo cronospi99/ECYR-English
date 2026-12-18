@@ -8,6 +8,37 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, NUEVO Y EN VIVO (LA ESFERA)
+======================================================================
+
+Sin pasos en Supabase. El juego usa el mismo servidor en vivo de English Racers
+(relay), así que tampoco hay que volver a publicar el relay.
+
+- Juego nuevo en /truths. El docente abre la partida en la pantalla grande y los
+  estudiantes entran con el código o el QR desde el celular.
+- El docente elige cuántas verdades (2 a 6) y cuántas mentiras (1 a 3) escribe cada
+  estudiante, y el tiempo de votación (20, 30, 45 o 60 s).
+- En el celular, los campos de las verdades son verdes y los de las mentiras rojos.
+  Se puede corregir antes de que empiece la ronda.
+- Cada oración enviada agrega piezas de color a una esfera 3D en la pantalla grande.
+  Cuando todos envían, la esfera se ilumina, brilla, gira unos 6 segundos, se rompe
+  en pedazos y aparecen 3 oraciones de un estudiante (A, B, C).
+- La clase vota en el celular cuál es la mentira. Quien acierta gana +100; quien
+  falla o no vota, −50. El autor de las oraciones no suma ni resta en su ronda.
+- Revelado con sellos LIE / TRUE, barras de votos con nombres, tabla de puntos y
+  podio final con confeti. Se puede pausar, saltar ronda y volver a jugar.
+- Los estudiantes que llegan tarde pueden entrar en cualquier momento, escribir sus
+  oraciones y su ronda se agrega al final.
+- Sonidos nuevos (piezas, encendido, explosión, votos, aciertos, podio) y se conserva
+  la música de fondo de siempre. Botones para apagar música y efectos.
+- Si el equipo no soporta 3D, se muestra una esfera animada de respaldo.
+- Ya no tiene nada de Colombia ni de "World". El juego anterior no se borró: quedó
+  guardado en content-src/two-truths-legacy/ (no se publica) y su dirección vieja
+  lleva al juego nuevo.
+- Portada provisional nueva (public/covers/two-truths-live.webp). La portada vieja
+  sigue en el repo sin usarse.
+
+======================================================================
 DICIEMBRE 2026 — WHERE IS IT 3D: EL PATIO SE VE MUCHO MEJOR
 ======================================================================
 
