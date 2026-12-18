@@ -58,6 +58,18 @@
   .flash-ok { animation: flashok .35s; }
   @keyframes flashok { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 50%, transparent), var(--shadow); } }
   @media (max-width: 380px) { .opt { font-size: 18px; } }
+  .opt-label { margin: 16px 2px 8px; font-size: 13px; font-weight: 700; color: var(--label-2); text-transform: uppercase; letter-spacing: .06em; }
+  .seg-time button { font-variant-numeric: tabular-nums; }
+  /* Start button doubles as the image loader: a soft fill grows behind the label while pictures download. */
+  .start-btn { position: relative; overflow: hidden; isolation: isolate; }
+  .start-btn .start-txt { position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
+  .start-btn .load-fill { position: absolute; inset: 0 auto 0 0; width: 0; z-index: 0; background: rgba(255,255,255,.28); transition: width .25s ease-out, opacity .4s; }
+  .start-btn.ready .load-fill { opacity: 0; }
+  .start-btn.waiting { cursor: progress; }
+  .start-btn.waiting .start-txt::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -2px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; animation: fm-spin .8s linear infinite; }
+  @keyframes fm-spin { to { transform: rotate(360deg); } }
+  .load-note { min-height: 1.3em; margin-top: -4px; font-size: 13px; color: var(--label-2); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .start-btn .load-fill { transition: none; } .start-btn.waiting .start-txt::before { animation: none; } }
 </style>
 </head>
 <body>
@@ -74,7 +86,7 @@
     <div class="hero">
       <div class="hero-icon">⚡</div>
       <h1>Fast Match</h1>
-      <p>60 segundos. Une cada palabra en inglés con su imagen o su traducción.</p>
+      <p>60, 90 o 120 segundos. Une cada palabra en inglés con su imagen o su traducción.</p>
     </div>
     <div class="card">
       <h2>Cómo se juega</h2>
@@ -92,8 +104,11 @@
     <div class="card">
       <h2>Opciones</h2>
       <div class="seg" id="modeSeg"></div>
+      <div class="opt-label" id="timeLbl">Tiempo</div>
+      <div class="seg seg-time" id="timeSeg" aria-labelledby="timeLbl"></div>
     </div>
-    <button class="btn btn-primary btn-block" id="startBtn">¡A jugar! ⚡</button>
+    <button class="btn btn-primary btn-block start-btn" id="startBtn"><i class="load-fill" id="loadFill" aria-hidden="true"></i><span class="start-txt" id="startTxt">¡A jugar! ⚡</span></button>
+    <div class="load-note" id="loadNote" role="status" aria-live="polite"></div>
     <div class="best" id="bestNote"></div>
   </section>
 

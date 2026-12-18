@@ -1,9 +1,13 @@
-/* Fast Match — 60-second rush: English word → picture or Spanish. */
+/* Fast Match — 60, 90 or 120-second rush: English word → picture or Spanish.
+ * Every picture of the chosen topic is downloaded (and checked) before the countdown starts;
+ * a picture that still fails falls back to its emoji, so an option is never blank. */
 (function () {
   'use strict';
   var A = window.Arcade;
   var $ = A.$;
-  var SECONDS = 60;
+  var TIMES = [60, 90, 120];
+  var SECONDS = A.load('fm:secs', 60);
+  if (TIMES.indexOf(SECONDS) < 0) SECONDS = 60;
   var OK_DELAY = 420;
   var BAD_DELAY = 950;
 
@@ -34,11 +38,16 @@
   var packId = A.load('fm:pack', 'animals');
   var mode = A.load('fm:mode', 'mixed');
 
+  // 60 s keeps the original record key so earlier records stay; 90 and 120 s keep their own.
+  function bestKey(pid, secs) {
+    return 'fm:best:' + pid + (secs === 60 ? '' : ':' + secs);
+  }
+
   // -------------------------------------------------------------- start ----
   A.bindMute($('#muteBtn'));
   function paintBest() {
-    var b = A.load('fm:best:' + packId, 0);
-    $('#bestNote').textContent = b ? 'Tu récord en ' + packById(packId).name + ': ' + b + ' puntos' : '';
+    var b = A.load(bestKey(packId, SECONDS), 0);
+    $('#bestNote').textContent = b ? 'Tu récord en ' + packById(packId).name + ' (' + SECONDS + ' s): ' + b + ' puntos' : '';
   }
   var chips = $('#packs');
   ALL.forEach(function (p) {
@@ -56,6 +65,7 @@
       });
       A.sfx('tap');
       paintBest();
+      warm();
     });
     chips.appendChild(b);
   });
@@ -71,7 +81,161 @@
       A.save('fm:mode', m);
     },
   });
+  A.segmented($('#timeSeg'), {
+    items: TIMES.map(function (t) {
+      return { id: String(t), label: '⏱ ' + t + ' s' };
+    }),
+    value: String(SECONDS),
+    onChange: function (t) {
+      SECONDS = parseInt(t, 10);
+      A.save('fm:secs', SECONDS);
+      paintBest();
+    },
+  });
   paintBest();
+
+  // ------------------------------------------------------------ preload ----
+  // url -> { state: 'loading' | 'ok' | 'fail', src, img, p }. The Image objects stay referenced so the
+  // browser keeps the files in memory for the whole round.
+  var IMG = {};
+  var LOAD_TIMEOUT = 15000;
+  function fetchImg(url, src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      var done = false;
+      var t = setTimeout(function () {
+        finish(false);
+      }, LOAD_TIMEOUT);
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        clearTimeout(t);
+        img.onload = img.onerror = null;
+        resolve(ok ? img : null);
+      }
+      img.decoding = 'async';
+      img.onload = function () {
+        if (!img.naturalWidth) return finish(false);
+        // decode() makes the first paint instant; a browser without it (or a refusal) still has the file.
+        if (img.decode)
+          img.decode().then(
+            function () {
+              finish(true);
+            },
+            function () {
+              finish(true);
+            },
+          );
+        else finish(true);
+      };
+      img.onerror = function () {
+        finish(false);
+      };
+      img.src = src;
+    });
+  }
+  function loadImg(url) {
+    var e = IMG[url];
+    if (e) return e.p;
+    e = IMG[url] = { state: 'loading', src: url, img: null, p: null };
+    e.p = fetchImg(url, url)
+      .then(function (img) {
+        // One retry with a fresh address, in case a half-downloaded copy was kept.
+        return img || fetchImg(url, url + (url.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now());
+      })
+      .then(function (img) {
+        if (img) {
+          e.state = 'ok';
+          e.img = img;
+          e.src = img.src;
+        } else e.state = 'fail';
+      });
+    return e.p;
+  }
+  function packUrls(pack) {
+    var seen = {};
+    var out = [];
+    pack.items.forEach(function (x) {
+      var u = artUrl(x);
+      if (u && !seen[u]) {
+        seen[u] = 1;
+        out.push(u);
+      }
+    });
+    return out;
+  }
+  function settled(urls) {
+    return urls.filter(function (u) {
+      return IMG[u] && IMG[u].state !== 'loading';
+    }).length;
+  }
+  // Downloads a list with a few files in flight at a time; resolves when every one has loaded or failed.
+  var queues = {};
+  function preload(urls, key) {
+    if (queues[key]) return queues[key];
+    var i = 0;
+    var LANES = 6;
+    function lane() {
+      if (i >= urls.length) return Promise.resolve();
+      var u = urls[i++];
+      return loadImg(u).then(lane);
+    }
+    var lanes = [];
+    for (var k = 0; k < LANES; k++) lanes.push(lane());
+    queues[key] = Promise.all(lanes);
+    return queues[key];
+  }
+
+  var startBtn = $('#startBtn');
+  var waiting = false;
+  function paintLoad() {
+    var urls = packUrls(packById(packId));
+    var n = settled(urls);
+    var ready = n === urls.length;
+    var pct = urls.length ? Math.round((n / urls.length) * 100) : 100;
+    $('#loadFill').style.width = (ready ? 100 : pct) + '%';
+    startBtn.classList.toggle('ready', ready);
+    startBtn.classList.toggle('waiting', waiting && !ready);
+    $('#startTxt').textContent = waiting && !ready ? 'Cargando imágenes… ' + pct + '%' : '¡A jugar! ⚡';
+    $('#loadNote').textContent = ready ? '' : 'Preparando ' + urls.length + ' imágenes · ' + n + ' de ' + urls.length;
+    return ready;
+  }
+  var paintT = 0;
+  function warm() {
+    var pack = packById(packId);
+    var urls = packUrls(pack);
+    paintLoad();
+    clearInterval(paintT);
+    if (settled(urls) === urls.length) return Promise.resolve();
+    paintT = setInterval(paintLoad, 120);
+    return preload(urls, pack.id).then(function () {
+      if (packById(packId) === pack) {
+        clearInterval(paintT);
+        paintLoad();
+      }
+    });
+  }
+
+  // The play button waits for every picture of the topic before the countdown.
+  function play() {
+    if (waiting) return;
+    var pack = packById(packId);
+    if (settled(packUrls(pack)) === packUrls(pack).length) return startRound();
+    waiting = true;
+    A.sfx('tap');
+    A.$$('#packs .chip, #modeSeg button, #timeSeg button').forEach(function (b) {
+      b.disabled = true;
+    });
+    paintLoad();
+    warm().then(function () {
+      waiting = false;
+      A.$$('#packs .chip, #modeSeg button, #timeSeg button').forEach(function (b) {
+        b.disabled = false;
+      });
+      paintLoad();
+      if (!$('#start').hidden) startRound();
+    });
+  }
 
   // -------------------------------------------------------------- round ----
   var st = null;
@@ -87,6 +251,7 @@
       score: 0,
       streak: 0,
       best: 0,
+      secs: SECONDS,
       left: SECONDS * 1000,
       last: 0,
       running: false,
@@ -101,7 +266,7 @@
     $('#word').textContent = '—';
     $('#opts').innerHTML = '';
     countdown(function () {
-      A.startRound({ meta: { game: 'fast-match', pack: pack.id, mode: mode } });
+      A.startRound({ meta: { game: 'fast-match', pack: pack.id, mode: mode, seconds: SECONDS } });
       st.running = true;
       st.last = performance.now();
       nextQuestion();
@@ -138,7 +303,7 @@
     t.textContent = '⏱ ' + secs;
     t.classList.toggle('low', secs <= 10);
     $('#timebar').classList.toggle('low', secs <= 10);
-    $('#timefill').style.width = (st.left / (SECONDS * 1000)) * 100 + '%';
+    $('#timefill').style.width = (st.left / (st.secs * 1000)) * 100 + '%';
     var m = mult();
     var mb = $('#mult');
     mb.textContent = '×' + m;
@@ -192,7 +357,9 @@
   }
   function art(x) {
     var u = artUrl(x);
-    return u ? '<img class="art" src="' + u + '" alt="" draggable="false">' : A.esc(x.emoji);
+    var e = u && IMG[u];
+    // Only a picture that is already downloaded is shown; anything else shows its emoji, never a blank box.
+    return e && e.state === 'ok' ? '<img class="art" src="' + A.esc(e.src) + '" alt="" draggable="false">' : A.esc(x.emoji);
   }
 
   function nextQuestion() {
@@ -321,6 +488,7 @@
             $('#pauseBtn').hidden = true;
             A.show('start');
             paintBest();
+            warm();
           },
         },
       ],
@@ -339,11 +507,17 @@
     var correct = r ? r.correct : 0;
     var asked = r ? r.asked : 0;
     var pct = A.pct(r);
-    var stars = !correct ? 0 : correct >= 25 && pct >= 85 ? 3 : correct >= 15 && pct >= 70 ? 2 : 1;
-    A.endRound({ won: stars >= 2, stars: stars, meta: { game: 'fast-match', pack: st.pack.id, mode: mode, points: st.score, bestStreak: st.best } });
-    var prev = A.load('fm:best:' + st.pack.id, 0);
+    // Star goals grow with the clock: 25 / 15 right answers per 60 seconds.
+    var f = st.secs / 60;
+    var stars = !correct ? 0 : correct >= Math.round(25 * f) && pct >= 85 ? 3 : correct >= Math.round(15 * f) && pct >= 70 ? 2 : 1;
+    A.endRound({
+      won: stars >= 2,
+      stars: stars,
+      meta: { game: 'fast-match', pack: st.pack.id, mode: mode, seconds: st.secs, points: st.score, bestStreak: st.best },
+    });
+    var prev = A.load(bestKey(st.pack.id, st.secs), 0);
     var record = st.score > prev;
-    if (record) A.save('fm:best:' + st.pack.id, st.score);
+    if (record) A.save(bestKey(st.pack.id, st.secs), st.score);
     A.sfx(stars >= 2 ? 'win' : 'lose');
     var seen = {};
     var misses = st.misses.filter(function (x) {
@@ -352,7 +526,7 @@
     A.renderEnd($('#endBody'), {
       emoji: '⏰',
       title: record && st.score > 0 ? '¡Nuevo récord!' : '¡Tiempo!',
-      text: st.pack.icon + ' ' + st.pack.name + ' · ' + correct + ' aciertos de ' + asked + ' · mejor racha ' + st.best,
+      text: st.pack.icon + ' ' + st.pack.name + ' · ' + st.secs + ' s · ' + correct + ' aciertos de ' + asked + ' · mejor racha ' + st.best,
       stars: stars,
       stats: [
         [st.score, 'Puntos'],
@@ -375,13 +549,15 @@
   }
 
   // ------------------------------------------------------------- wiring ----
-  $('#startBtn').addEventListener('click', startRound);
+  startBtn.addEventListener('click', play);
   $('#againBtn').addEventListener('click', startRound);
   $('#menuEndBtn').addEventListener('click', function () {
     A.show('start');
     paintBest();
+    warm();
   });
   $('#pauseBtn').addEventListener('click', pause);
+  warm();
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) pause();
   });

@@ -279,11 +279,12 @@ export const MODULES: ModuleEntry[] = [
   {
     slug: 'fast-match',
     title: 'Fast Match',
-    subtitle: '60 seconds · Match word and picture',
+    subtitle: '60, 90 or 120 seconds · Match word and picture',
     description:
-      'A 60-second race against the clock: an English word appears and you pick its picture or its translation from four. Streaks raise the multiplier up to ×4. 10 topics: animals, food, jobs, the house, clothes, emotions, verbs, adjectives, travel and the body.',
+      'A race against the clock (60, 90 or 120 seconds): an English word appears and you pick its picture or its translation from four. Streaks raise the multiplier up to ×4. 10 topics: animals, food, jobs, the house, clothes, emotions, verbs, adjectives, travel and the body.',
     kind: 'game',
     src: '/modules/fast-match/index.html',
+    cover: '/covers/fast-match.webp?v=1',
     levels: ['A1', 'A2'],
     skills: ['vocabulary'],
     topics: ['Animals', 'Food', 'Jobs', 'The house', 'Clothes', 'Emotions', 'Verbs', 'Adjectives', 'Travel', 'The body'],
