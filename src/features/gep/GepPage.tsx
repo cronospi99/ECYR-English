@@ -3,22 +3,25 @@
  * Colombia's Ministry of Education). /gep is the hub, /gep/<level> a
  * level's practice test by section, /gep/<level>/<section> plays a section,
  * /gep/<level>/exam the standard exam and /gep/<level>/extended the extended
- * one. Every text and recording is original to ECYR English.
+ * one. Each level has two practice tests: Examen 1 (the default, routes as
+ * they always were) and Examen 2 (?test=2 on any of those routes). Every text
+ * and recording is original to ECYR English.
  */
 import { useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Award, CheckCircle2, Clock } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { Segmented } from '@/components/ui/Segmented';
 import { LoadError, PageLoader } from '@/components/ui/Misc';
 import { useAsync } from '@/hooks/useAsync';
-import { GEP_BANDS, GEP_LEVELS, GEP_SECTIONS, gepBand, gepRef, gepSection, isGepLevel, loadGep, type GepLevel, type GepTest } from '@/content/gep';
+import { GEP_BANDS, GEP_LEVELS, GEP_SECTIONS, GEP_TESTS, gepBand, gepName, gepPath, gepRef, gepSection, isGepLevel, loadGep, parseGepTest, type GepLevel, type GepTest, type GepTestNo } from '@/content/gep';
 import { useExamHistory } from '@/store/examHistory';
 import { SimulatorHub } from '@/features/examkit/SimulatorHub';
 import { ObjectiveRun } from '@/features/examkit/ObjectiveRun';
 import { LevelPicker, Rise, ScoreRing, SectionHead, Stat, TileLink, asCefr, recordAttempt, useBest } from '@/features/examkit/ui';
-import { deep, ink } from '@/lib/color';
+import { deep, ink, tint } from '@/lib/color';
 import NotFound from '../NotFound';
 import { sectionBlocks } from './convert';
 import { GepSpeaking, GepWritingPart } from './Productive';
@@ -28,24 +31,98 @@ export const BRAND = 'var(--green)';
 
 export default function GepPage() {
   const { level: lv, part } = useParams();
+  const [params] = useSearchParams();
+  const n = parseGepTest(params.get('test'));
   if (!lv) return <Hub />;
   if (!isGepLevel(lv)) return <NotFound />;
   const level = lv.toUpperCase() as GepLevel;
-  return <LevelLoader key={level} level={level} part={part} />;
+  return <LevelLoader key={`${level}-${n}`} level={level} n={n} part={part} />;
 }
 
-function LevelLoader({ level, part }: { level: GepLevel; part?: string }) {
-  const { data: test, error } = useAsync(() => loadGep(level), [level]);
+function LevelLoader({ level, n, part }: { level: GepLevel; n: GepTestNo; part?: string }) {
+  const { data: test, error } = useAsync(() => loadGep(level, n), [level, n]);
   const back = { to: '/gep', label: 'Simulador GEP' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!test) return <Page back={back}><PageLoader /></Page>;
-  if (!part) return <LevelHub test={test} />;
-  if (part === 'exam' || part === 'extended') return <GepExam key={part} test={test} extended={part === 'extended'} />;
-  if (part === 'writing-1' || part === 'writing-2') return <GepWritingPart key={part} test={test} task={part === 'writing-1' ? 0 : 1} />;
-  if (part === 'speaking') return <GepSpeaking test={test} />;
+  if (!part) return <LevelHub test={test} n={n} />;
+  if (part === 'exam' || part === 'extended') return <GepExam key={part} test={test} n={n} extended={part === 'extended'} />;
+  if (part === 'writing-1' || part === 'writing-2') return <GepWritingPart key={part} test={test} n={n} task={part === 'writing-1' ? 0 : 1} />;
+  if (part === 'speaking') return <GepSpeaking test={test} n={n} />;
   const sec = gepSection(part);
   if (!sec || !sec.standard) return <NotFound />;
-  return <SectionRun key={part} test={test} section={sec.id as 'listening' | 'reading' | 'language'} />;
+  return <SectionRun key={part} test={test} n={n} section={sec.id as 'listening' | 'reading' | 'language'} />;
+}
+
+/** Refs of one practice test at one level (Examen 1's refs have no "t1:", so Examen 2's are left out by hand). */
+const refsOf = (keys: Iterable<string>, l: GepLevel, n: GepTestNo) => {
+  const pre = gepRef(l, '', n);
+  const t2 = gepRef(l, '', 2);
+  return [...keys].filter((r) => r.startsWith(pre) && (n !== 1 || !r.startsWith(t2)));
+};
+
+/** Examen 1 and Examen 2 of one level: the standard and extended full tests, each with its best score. */
+function MockTiles({ level, n, best, i0 = 0 }: { level: GepLevel; n: GepTestNo; best: Map<string, number | null>; i0?: number }) {
+  const b = (part: string) => best.get(gepRef(level, part, n));
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Rise i={i0}>
+        <TileLink
+          big
+          to={gepPath(level, n, 'exam')}
+          icon={<Award size={26} />}
+          eyebrow={`Examen ${n} · versión estándar`}
+          title={`GEP ${level} · Listening, Reading y Language Use`}
+          text="100 preguntas · 100 minutos · puntaje de 0 a 100 por sección"
+          color={BRAND}
+          done={b('exam') !== undefined}
+          foot={
+            b('exam') != null ? (
+              <span className="text-ink-green">Mejor: {b('exam')}/100 · {gepBand(b('exam')!).es}</span>
+            ) : (
+              <span className="inline-flex items-center gap-1">
+                <Clock size={12} /> 100 min
+              </span>
+            )
+          }
+        />
+      </Rise>
+      <Rise i={i0 + 1}>
+        <TileLink
+          big
+          to={gepPath(level, n, 'extended')}
+          icon={<Award size={26} />}
+          eyebrow={`Examen ${n} · versión extendida`}
+          title={`GEP ${level} · las cinco habilidades`}
+          text="Lo anterior más Writing (2 tareas) y Speaking (3 partes) con examinador IA"
+          color="var(--teal)"
+          done={b('extended') !== undefined}
+          foot={
+            b('extended') != null ? (
+              <span className="text-ink-green">Mejor: {b('extended')}/100 · {gepBand(b('extended')!).es}</span>
+            ) : (
+              <span className="inline-flex items-center gap-1">
+                <Clock size={12} /> ≈ 150 min
+              </span>
+            )
+          }
+        />
+      </Rise>
+    </div>
+  );
+}
+
+/** "Examen 2" header over its tiles, with how far the learner has got in it. */
+function TestHead({ level, n, best }: { level: GepLevel; n: GepTestNo; best: Map<string, number | null> }) {
+  const done = refsOf(best.keys(), level, n).length;
+  return (
+    <div className="mb-2 flex items-center gap-2 px-1">
+      <span className="flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-[13px] font-bold text-white" style={{ background: `linear-gradient(145deg, ${BRAND}, ${deep(BRAND, 55)})` }}>
+        {n}
+      </span>
+      <p className="text-[16px] font-semibold">Examen {n}</p>
+      <p className="text-label-2 text-[13px]">{done ? `${done} actividad${done === 1 ? '' : 'es'} hecha${done === 1 ? '' : 's'}` : 'Sin intentos'}</p>
+    </div>
+  );
 }
 
 // ------------------------------------------------------------------ hub --
@@ -57,7 +134,6 @@ function Hub() {
   const best = useBest('gep:');
   const lastMock = mine.find((e) => e.kind === 'mock');
   const [pick, setPick] = useState<GepLevel>(() => GEP_LEVELS.find((l) => lastMock?.title.startsWith(`GEP ${l} `)) ?? 'B1');
-  const b = (part: string) => best.get(gepRef(pick, part));
   const lastBy = (id: string) => {
     const e = mine.find((x) => x.sections?.[id] !== undefined);
     return e ? `Último: ${e.sections![id]}/100` : undefined;
@@ -65,64 +141,28 @@ function Hub() {
 
   const mocks = (
     <section className="mb-8">
-      <SectionHead icon="🏁" title="Examen completo" sub="Con reloj por sección y resultado al final" />
+      <SectionHead icon="🏁" title="Examen completo" sub="Dos exámenes de práctica por nivel, con reloj por sección y resultado al final" />
       <div className="mb-4">
         <LevelPicker levels={GEP_LEVELS} value={pick} onChange={(v) => v !== 'all' && setPick(v)} color={BRAND} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Rise i={0}>
-          <TileLink
-            big
-            to={`/gep/${pick.toLowerCase()}/exam`}
-            icon={<Award size={26} />}
-            eyebrow="Versión estándar"
-            title={`GEP ${pick} · Listening, Reading y Language Use`}
-            text="100 preguntas · 100 minutos · puntaje de 0 a 100 por sección"
-            color={BRAND}
-            done={b('exam') !== undefined}
-            foot={
-              b('exam') != null ? (
-                <span className="text-ink-green">Mejor: {b('exam')}/100</span>
-              ) : (
-                <span className="inline-flex items-center gap-1">
-                  <Clock size={12} /> 100 min
-                </span>
-              )
-            }
-          />
-        </Rise>
-        <Rise i={1}>
-          <TileLink
-            big
-            to={`/gep/${pick.toLowerCase()}/extended`}
-            icon={<Award size={26} />}
-            eyebrow="Versión extendida"
-            title={`GEP ${pick} · las cinco habilidades`}
-            text="Lo anterior más Writing (2 tareas) y Speaking (3 partes) con examinador IA"
-            color="var(--teal)"
-            done={b('extended') !== undefined}
-            foot={
-              b('extended') != null ? (
-                <span className="text-ink-green">Mejor: {b('extended')}/100</span>
-              ) : (
-                <span className="inline-flex items-center gap-1">
-                  <Clock size={12} /> ≈ 150 min
-                </span>
-              )
-            }
-          />
-        </Rise>
+      <div className="space-y-5">
+        {GEP_TESTS.map((n, k) => (
+          <div key={n}>
+            <TestHead level={pick} n={n} best={best} />
+            <MockTiles level={pick} n={n} best={best} i0={k * 2} />
+          </div>
+        ))}
       </div>
     </section>
   );
 
   const practice = (
     <section className="mb-8">
-      <SectionHead icon="🎯" title="Elige tu nivel" sub="Cada nivel tiene un examen de práctica completo" />
+      <SectionHead icon="🎯" title="Elige tu nivel" sub="Cada nivel tiene dos exámenes de práctica completos" />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {GEP_LEVELS.map((l, i) => {
           const last = mine.find((e) => e.title.startsWith(`GEP ${l} `) && e.kind === 'mock');
-          const done = [...best.keys()].filter((r) => r.startsWith(`gep:${l.toLowerCase()}:`)).length;
+          const done = GEP_TESTS.map((n) => refsOf(best.keys(), l, n).length);
           return (
             <Rise key={l} i={i}>
               <button type="button" onClick={() => nav(`/gep/${l.toLowerCase()}`)} className="block h-full w-full text-left">
@@ -132,7 +172,14 @@ function Hub() {
                     {l}
                   </span>
                   <p className="relative mt-2.5 text-[16px] font-semibold">GEP {l}</p>
-                  <p className="text-label-2 relative text-[13px]">{last ? `Último: ${last.score} · ${gepBand(last.pct).es}` : done ? `${done} sección${done === 1 ? '' : 'es'} hecha${done === 1 ? '' : 's'}` : 'Sin intentos'}</p>
+                  <p className="text-label-2 relative text-[13px]">{last ? `Último: ${last.score} · ${gepBand(last.pct).es}` : 'Sin intentos'}</p>
+                  <div className="relative mt-2 flex gap-1.5">
+                    {GEP_TESTS.map((n, k) => (
+                      <span key={n} className="rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular-nums" style={{ background: done[k] ? tint(BRAND, 16) : tint('var(--gray)', 14), color: done[k] ? ink(BRAND) : undefined }}>
+                        Ex. {n}{done[k] ? ` · ${done[k]}` : ''}
+                      </span>
+                    ))}
+                  </div>
                 </Card>
               </button>
             </Rise>
@@ -191,46 +238,45 @@ function Bands() {
 
 // ------------------------------------------------------------- level hub --
 
-function LevelHub({ test }: { test: GepTest }) {
+function LevelHub({ test, n }: { test: GepTest; n: GepTestNo }) {
   const l = test.level;
   const nav = useNavigate();
   const best = useBest(`gep:${l.toLowerCase()}:`);
-  const b = (part: string) => best.get(gepRef(l, part));
+  const b = (part: string) => best.get(gepRef(l, part, n));
   return (
     <Page eyebrow="Simulador GEP" title={`GEP ${l}`} subtitle={`${test.title}. Practica cada sección por separado o haz el examen completo con reloj.`} back={{ to: '/gep', label: 'Simulador GEP' }} wide>
-      <div className="mb-5">
-        <LevelPicker levels={GEP_LEVELS} value={l} onChange={(v) => v !== 'all' && nav(`/gep/${v.toLowerCase()}`)} color={BRAND} />
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <LevelPicker levels={GEP_LEVELS} value={l} onChange={(v) => v !== 'all' && nav(gepPath(v, n))} color={BRAND} />
+        <Segmented
+          className="w-full max-w-[280px] sm:ml-auto"
+          value={String(n) as '1' | '2'}
+          onChange={(v) => nav(gepPath(l, parseGepTest(v)), { replace: true })}
+          options={GEP_TESTS.map((t) => ({ value: String(t) as '1' | '2', label: `Examen ${t}${refsOf(best.keys(), l, t).length ? ' ✓' : ''}` }))}
+        />
       </div>
       <section className="mb-8">
-        <SectionHead icon="🏁" title="Examen completo" sub="Con reloj por sección y resultado al final" />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Rise i={0}>
-            <TileLink big to={`/gep/${l.toLowerCase()}/exam`} icon={<Award size={26} />} eyebrow="Versión estándar" title={`GEP ${l} · Listening, Reading y Language Use`} text="100 preguntas · 100 minutos · puntaje de 0 a 100 por sección" color={BRAND} done={b('exam') !== undefined} foot={b('exam') != null ? <span className="text-ink-green">Mejor: {b('exam')}/100</span> : <span className="inline-flex items-center gap-1"><Clock size={12} /> 100 min</span>} />
-          </Rise>
-          <Rise i={1}>
-            <TileLink big to={`/gep/${l.toLowerCase()}/extended`} icon={<Award size={26} />} eyebrow="Versión extendida" title={`GEP ${l} · las cinco habilidades`} text="Lo anterior más Writing (2 tareas) y Speaking (3 partes) con examinador IA" color="var(--teal)" done={b('extended') !== undefined} foot={b('extended') != null ? <span className="text-ink-green">Mejor: {b('extended')}/100</span> : <span className="inline-flex items-center gap-1"><Clock size={12} /> ≈ 150 min</span>} />
-          </Rise>
-        </div>
+        <SectionHead icon="🏁" title="Examen completo" sub={`Examen ${n} de ${GEP_TESTS.length} · con reloj por sección y resultado al final`} />
+        <MockTiles level={l} n={n} best={best} />
       </section>
 
       <section>
-        <SectionHead icon="🧭" title="Práctica por sección" sub="Cada una con su reloj y explicaciones al final" />
+        <SectionHead icon="🧭" title="Práctica por sección" sub={`Examen ${n} · cada sección con su reloj y explicaciones al final`} />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {GEP_SECTIONS.filter((s) => s.standard).map((s, i) => {
             const v = b(s.id);
             return (
               <Rise key={s.id} i={i + 2}>
-                <TileLink to={`/gep/${l.toLowerCase()}/${s.id}`} icon={s.icon} eyebrow={s.es} title={s.title} text={`${s.items} · ${s.minutes} min`} color={s.color} done={v !== undefined} foot={v != null ? <span className="text-ink-green inline-flex items-center gap-1"><CheckCircle2 size={12} /> Mejor: {v}/100 · {gepBand(v).es}</span> : 'Sin hacer'} />
+                <TileLink to={gepPath(l, n, s.id)} icon={s.icon} eyebrow={s.es} title={s.title} text={`${s.items} · ${s.minutes} min`} color={s.color} done={v !== undefined} foot={v != null ? <span className="text-ink-green inline-flex items-center gap-1"><CheckCircle2 size={12} /> Mejor: {v}/100 · {gepBand(v).es}</span> : 'Sin hacer'} />
               </Rise>
             );
           })}
           {test.writing.map((w, i) => (
             <Rise key={w.id} i={i + 5}>
-              <TileLink to={`/gep/${l.toLowerCase()}/writing-${i + 1}`} icon="✍️" eyebrow={`Writing · tarea ${i + 1}`} title={w.title} text={`${w.genre} · ${w.minWords}–${w.maxWords} palabras · ${w.minutes} min`} color="var(--orange)" done={b(`writing-${i + 1}`) !== undefined} foot="Con examinador IA" />
+              <TileLink to={gepPath(l, n, `writing-${i + 1}`)} icon="✍️" eyebrow={`Writing · tarea ${i + 1}`} title={w.title} text={`${w.genre} · ${w.minWords}–${w.maxWords} palabras · ${w.minutes} min`} color="var(--orange)" done={b(`writing-${i + 1}`) !== undefined} foot="Con examinador IA" />
             </Rise>
           ))}
           <Rise i={7}>
-            <TileLink to={`/gep/${l.toLowerCase()}/speaking`} icon="🎙️" eyebrow="Speaking" title="Las tres partes" text={test.speaking.map((p) => p.title).join(' · ')} color="var(--pink)" done={b('speaking') !== undefined} foot="Grabado · con examinador IA" />
+            <TileLink to={gepPath(l, n, 'speaking')} icon="🎙️" eyebrow="Speaking" title="Las tres partes" text={test.speaking.map((p) => p.title).join(' · ')} color="var(--pink)" done={b('speaking') !== undefined} foot="Grabado · con examinador IA" />
           </Rise>
         </div>
       </section>
@@ -240,18 +286,18 @@ function LevelHub({ test }: { test: GepTest }) {
 
 // ------------------------------------------------------------- section --
 
-function SectionRun({ test, section }: { test: GepTest; section: 'listening' | 'reading' | 'language' }) {
+function SectionRun({ test, n, section }: { test: GepTest; n: GepTestNo; section: 'listening' | 'reading' | 'language' }) {
   const sec = gepSection(section)!;
   const blocks = useMemo(() => sectionBlocks(test, section), [test, section]);
   const [round, setRound] = useState(0);
   const [timed, setTimed] = useState(true);
   const [started, setStarted] = useState(false);
   const l = test.level;
-  const back = { to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` };
+  const back = { to: gepPath(l, n), label: gepName(l, n) };
 
   if (!started)
     return (
-      <Page eyebrow={`Simulador GEP ${l} · ${sec.es}`} title={sec.title} back={back}>
+      <Page eyebrow={`Simulador GEP ${l} · Examen ${n} · ${sec.es}`} title={sec.title} back={back}>
         <Card className="relative overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full opacity-30 blur-3xl" style={{ background: sec.color }} aria-hidden />
           <div className="relative space-y-3 text-[15.5px] leading-relaxed">
@@ -271,7 +317,7 @@ function SectionRun({ test, section }: { test: GepTest; section: 'listening' | '
     );
 
   return (
-    <Page eyebrow={`Simulador GEP ${l} · ${sec.es}`} title={sec.title} back={back} wide>
+    <Page eyebrow={`Simulador GEP ${l} · Examen ${n} · ${sec.es}`} title={sec.title} back={back} wide>
       <ObjectiveRun
         key={round}
         blocks={blocks}
@@ -281,10 +327,10 @@ function SectionRun({ test, section }: { test: GepTest; section: 'listening' | '
         onDone={(r) => {
           const score = Math.round(r.pct * 100);
           recordAttempt({
-            entry: { exam: 'gep', kind: 'section', skill: section, title: `GEP ${l} · ${sec.title}`, pct: score, score: `${score}/100`, cefr: score >= 70 ? l : undefined, sections: { [section]: score } },
+            entry: { exam: 'gep', kind: 'section', skill: section, title: `${gepName(l, n)} · ${sec.title}`, pct: score, score: `${score}/100`, cefr: score >= 70 ? l : undefined, sections: { [section]: score } },
             xp: 10 + Math.round(r.correct / 2),
             skill: section === 'listening' ? 'listening' : section === 'reading' ? 'reading' : 'grammar',
-            ref: gepRef(l, section),
+            ref: gepRef(l, section, n),
             level: asCefr(l),
           });
         }}

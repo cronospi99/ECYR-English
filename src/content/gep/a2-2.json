@@ -1,0 +1,1861 @@
+{
+  "level": "A2",
+  "title": "GEP A2 · Practice test 2",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "You will hear ten short recordings. For each one, choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-a2-t2-l1-01",
+          "context": "You will hear a man returning some shoes to a shop.",
+          "lines": [
+            {
+              "speaker": "Assistant",
+              "voice": "female",
+              "text": "Good morning. How can I help you?"
+            },
+            {
+              "speaker": "Hernán",
+              "voice": "male",
+              "text": "I bought these shoes here last Saturday, but they're too small. Can I change them for a bigger size?"
+            },
+            {
+              "speaker": "Assistant",
+              "voice": "female",
+              "text": "I'm sorry, we don't have a bigger size in black. Would you like them in brown?"
+            },
+            {
+              "speaker": "Hernán",
+              "voice": "male",
+              "text": "No, thanks. Can I have my money back, please?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-01-1",
+              "q": "What does the man want in the end?",
+              "options": [
+                "His money back",
+                "A smaller size",
+                "Brown shoes"
+              ],
+              "answer": 0,
+              "explain_es": "Al final dice \"Can I have my money back, please?\". Rechaza los zapatos cafés (\"No, thanks\") y los que tiene ya le quedan pequeños.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-02",
+          "context": "You will hear a woman phoning a restaurant.",
+          "lines": [
+            {
+              "speaker": "Waiter",
+              "voice": "male",
+              "text": "Good evening, La Fogata restaurant."
+            },
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "Hi. I'd like to book a table for six people on Friday at eight o'clock."
+            },
+            {
+              "speaker": "Waiter",
+              "voice": "male",
+              "text": "I'm afraid we're full at eight. We have a table at seven or at nine thirty."
+            },
+            {
+              "speaker": "Paula",
+              "voice": "female",
+              "text": "Seven is a bit early for us. Nine thirty, then. The name is Paula Méndez."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-02-1",
+              "q": "What time is Paula's table?",
+              "options": [
+                "At eight o'clock",
+                "At half past nine",
+                "At seven o'clock"
+              ],
+              "answer": 1,
+              "explain_es": "A las ocho está lleno y las siete le parece temprano, así que elige \"Nine thirty\" (9:30, \"half past nine\").",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-03",
+          "context": "You will hear two friends talking about a film.",
+          "lines": [
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Did you see the new space film last night?"
+            },
+            {
+              "speaker": "Carolina",
+              "voice": "female",
+              "text": "Yes, I went with my cousin. The story was a bit slow, but the music was fantastic."
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Really? I want to see it this weekend."
+            },
+            {
+              "speaker": "Carolina",
+              "voice": "female",
+              "text": "You should. The special effects are amazing, too."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-03-1",
+              "q": "What did Carolina think of the film?",
+              "options": [
+                "She didn't like anything about it.",
+                "She thought the story was very exciting.",
+                "She liked the music and the special effects."
+              ],
+              "answer": 2,
+              "explain_es": "Carolina dice que la música era \"fantastic\" y los efectos \"amazing\". De la historia dice que era \"a bit slow\".",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-04",
+          "context": "You will hear an announcement in a shopping centre.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Good afternoon, shoppers. We are sorry, but the lifts near the main entrance are not working today. Please use the lifts next to the food court or the stairs near the cinema. Thank you for your patience."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-04-1",
+              "q": "Which lifts can shoppers use today?",
+              "options": [
+                "The ones next to the food court",
+                "The ones near the cinema",
+                "The ones near the main entrance"
+              ],
+              "answer": 0,
+              "explain_es": "El anuncio pide usar \"the lifts next to the food court\". Los de la entrada principal no funcionan y cerca del cine hay escaleras, no ascensores.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-05",
+          "context": "You will hear two colleagues talking about a meeting.",
+          "lines": [
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "Gloria, is the meeting with the new clients still on Tuesday?"
+            },
+            {
+              "speaker": "Gloria",
+              "voice": "female",
+              "text": "No, they called this morning. They can't come on Tuesday, so it's on Thursday now."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "At the same time?"
+            },
+            {
+              "speaker": "Gloria",
+              "voice": "female",
+              "text": "No, it's at eleven, not at ten. And it's in room four."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-05-1",
+              "q": "When is the meeting now?",
+              "options": [
+                "On Tuesday at ten",
+                "On Thursday at eleven",
+                "On Thursday at ten"
+              ],
+              "answer": 1,
+              "explain_es": "Gloria explica que ahora es el jueves (\"it's on Thursday now\") y \"it's at eleven, not at ten\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-06",
+          "context": "You will hear an advertisement on the radio.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "Do you love Colombian music? Come to the Parque Central Music Festival this Saturday and Sunday! There are more than twenty bands, food from all over the country and games for children. Tickets are only fifteen thousand pesos, and children under twelve go in free."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-06-1",
+              "q": "Who doesn't have to pay for the festival?",
+              "options": [
+                "Students",
+                "People who bring food",
+                "Children under twelve"
+              ],
+              "answer": 2,
+              "explain_es": "El anuncio dice \"children under twelve go in free\". Las entradas para los demás cuestan 15.000 pesos.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-07",
+          "context": "You will hear a teacher talking to her class.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "OK, everyone, before you go. Remember that the English test isn't on Monday. It's on Wednesday because Monday is a holiday. For homework, please read the story on page forty-two and answer the questions on page forty-three. See you on Tuesday!"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-07-1",
+              "q": "When is the English test?",
+              "options": [
+                "On Wednesday",
+                "On Tuesday",
+                "On Monday"
+              ],
+              "answer": 0,
+              "explain_es": "La profesora dice que el examen \"isn't on Monday. It's on Wednesday\" porque el lunes es festivo. El martes es la próxima clase.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-08",
+          "context": "You will hear two friends talking about how they get to work.",
+          "lines": [
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "How do you get to work, Laura? By bus?"
+            },
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "I used to take the bus, but it was always late. Now I ride my bike."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Isn't that dangerous?"
+            },
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Not really. There's a bike lane all the way to the office, and it only takes twenty minutes."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-08-1",
+              "q": "How does Laura go to work now?",
+              "options": [
+                "On foot",
+                "By bike",
+                "By bus"
+              ],
+              "answer": 1,
+              "explain_es": "Laura dice \"I used to take the bus... Now I ride my bike\". \"Used to\" indica que el bus era antes.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-09",
+          "context": "You will hear a telephone message.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "male",
+              "text": "Hello, this is a message for Mrs. Torres from Rápido Deliveries. We tried to deliver your parcel today, but there was nobody at home. We can bring it again tomorrow between two and five in the afternoon, or you can collect it from our office on Calle 10. Thank you."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-09-1",
+              "q": "Why is the man calling?",
+              "options": [
+                "Mrs. Torres forgot to pay.",
+                "The office on Calle 10 is closed.",
+                "He couldn't deliver a parcel."
+              ],
+              "answer": 2,
+              "explain_es": "El mensaje dice \"We tried to deliver your parcel today, but there was nobody at home\".",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l1-10",
+          "context": "You will hear a woman asking for directions.",
+          "lines": [
+            {
+              "speaker": "Tourist",
+              "voice": "female",
+              "text": "Excuse me, is there a bank near here?"
+            },
+            {
+              "speaker": "Man",
+              "voice": "male",
+              "text": "Yes, there's one on Carrera Quinta. Go straight on and take the second street on the left."
+            },
+            {
+              "speaker": "Tourist",
+              "voice": "female",
+              "text": "The second on the left. Is it far?"
+            },
+            {
+              "speaker": "Man",
+              "voice": "male",
+              "text": "No, about five minutes. It's opposite the post office."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l1-10-1",
+              "q": "Where is the bank?",
+              "options": [
+                "On the first street on the left",
+                "Next to the post office",
+                "Opposite the post office"
+              ],
+              "answer": 2,
+              "explain_es": "El hombre dice \"It's opposite the post office\" (enfrente) y que hay que tomar la segunda calle a la izquierda.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "You will hear three longer recordings. For each question, choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-a2-t2-l2-a",
+          "context": "You will hear a librarian talking to new students on a visit to the city library.",
+          "lines": [
+            {
+              "speaker": "Librarian",
+              "voice": "female",
+              "text": "Welcome to the City Library, everyone. My name's Clara, and I'm going to tell you how the library works."
+            },
+            {
+              "speaker": "Librarian",
+              "voice": "female",
+              "text": "We're open from eight in the morning to seven in the evening, Monday to Saturday. On Sundays, we're closed."
+            },
+            {
+              "speaker": "Librarian",
+              "voice": "female",
+              "text": "With your library card, you can borrow five books for two weeks. If you need a book for longer, you can renew it online. Please don't bring books back late, because you have to pay five hundred pesos a day."
+            },
+            {
+              "speaker": "Librarian",
+              "voice": "female",
+              "text": "On the first floor, there are books for children and teenagers. The second floor is for adults, and there's also a quiet study room there. You mustn't talk in that room, and you can't eat anywhere in the library."
+            },
+            {
+              "speaker": "Librarian",
+              "voice": "female",
+              "text": "There are twenty computers on the ground floor. You can use them for one hour a day. Oh, and every Friday afternoon we have a film club. This week we're watching a famous Colombian film. Everyone is welcome!"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l2-a-1",
+              "q": "When is the library closed?",
+              "options": [
+                "On Sundays",
+                "On Saturdays",
+                "On Mondays"
+              ],
+              "answer": 0,
+              "explain_es": "Clara dice \"On Sundays, we're closed\". Abre de lunes a sábado.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-a-2",
+              "q": "How many books can students borrow?",
+              "options": [
+                "Two",
+                "Five",
+                "Twenty"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"you can borrow five books for two weeks\". Dos son las semanas y veinte los computadores.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-a-3",
+              "q": "What happens if you return a book late?",
+              "options": [
+                "You have to pay some money.",
+                "You can't borrow books again.",
+                "You have to renew it online."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"you have to pay five hundred pesos a day\". Renovar en línea es para no devolverlo tarde.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-a-4",
+              "q": "Where is the quiet study room?",
+              "options": [
+                "On the first floor",
+                "On the ground floor",
+                "On the second floor"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"The second floor is for adults, and there's also a quiet study room there\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-a-5",
+              "q": "What happens every Friday afternoon?",
+              "options": [
+                "Students can use the computers for free.",
+                "People can watch a film.",
+                "The library closes early."
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"every Friday afternoon we have a film club\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l2-b",
+          "context": "You will hear a radio interview with Miguel, a young cook who has a food truck.",
+          "lines": [
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Today I'm talking to Miguel, who has a very popular food truck in Pereira. Miguel, how did you start?"
+            },
+            {
+              "speaker": "Miguel",
+              "voice": "male",
+              "text": "Well, I studied to be an engineer, but I didn't enjoy it. I always loved cooking, so two years ago I bought an old truck and started selling food."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "What do you sell?"
+            },
+            {
+              "speaker": "Miguel",
+              "voice": "male",
+              "text": "Arepas, but with different things inside: chicken and avocado, beans and cheese, and even fish. The most popular one is the chicken and avocado arepa."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Where can people find you?"
+            },
+            {
+              "speaker": "Miguel",
+              "voice": "male",
+              "text": "From Monday to Thursday I'm outside the university. At the weekend I go to the park near the stadium, because there are lots of families there."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "Is it a difficult job?"
+            },
+            {
+              "speaker": "Miguel",
+              "voice": "male",
+              "text": "Yes! I get up at four thirty to buy fresh food at the market, and I finish at nine at night. But I'm happier now than when I was an engineering student."
+            },
+            {
+              "speaker": "Presenter",
+              "voice": "female",
+              "text": "What are your plans for the future?"
+            },
+            {
+              "speaker": "Miguel",
+              "voice": "male",
+              "text": "I'm going to buy a second truck next year. My sister wants to work with me."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l2-b-1",
+              "q": "What did Miguel do before he had the food truck?",
+              "options": [
+                "He worked in a restaurant.",
+                "He sold cars.",
+                "He studied engineering."
+              ],
+              "answer": 2,
+              "explain_es": "Miguel dice \"I studied to be an engineer, but I didn't enjoy it\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-b-2",
+              "q": "Which arepa do people buy most?",
+              "options": [
+                "Fish",
+                "Chicken and avocado",
+                "Beans and cheese"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"The most popular one is the chicken and avocado arepa\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-b-3",
+              "q": "Why does Miguel go to the park at the weekend?",
+              "options": [
+                "Many families go there.",
+                "It is near his house.",
+                "The university is closed."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que va al parque \"because there are lots of families there\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-b-4",
+              "q": "How does Miguel feel about his job?",
+              "options": [
+                "He wants to go back to university.",
+                "It's hard, but he's happy.",
+                "It's easy and relaxing."
+              ],
+              "answer": 1,
+              "explain_es": "Dice que es difícil (\"Yes!\") porque trabaja muchas horas, \"But I'm happier now than when I was an engineering student\".",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-a2-t2-l2-b-5",
+              "q": "What is Miguel going to do next year?",
+              "options": [
+                "Move to another city",
+                "Open a restaurant",
+                "Buy another truck"
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"I'm going to buy a second truck next year\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-l2-c",
+          "context": "You will hear a family planning a weekend trip.",
+          "lines": [
+            {
+              "speaker": "Dad",
+              "voice": "male",
+              "text": "So, where shall we go this weekend? What about Guatapé?"
+            },
+            {
+              "speaker": "Juliana",
+              "voice": "female",
+              "text": "Yes! I want to climb the big rock. There are more than seven hundred steps."
+            },
+            {
+              "speaker": "Mum",
+              "voice": "female",
+              "text": "That sounds tiring, but OK. How are we going to get there? By car?"
+            },
+            {
+              "speaker": "Dad",
+              "voice": "male",
+              "text": "The car is at the garage until Monday, so let's take the bus. It leaves from the North Station."
+            },
+            {
+              "speaker": "Juliana",
+              "voice": "female",
+              "text": "What time?"
+            },
+            {
+              "speaker": "Dad",
+              "voice": "male",
+              "text": "There's a bus every hour. Let's take the eight o'clock one, because it gets hot in the afternoon."
+            },
+            {
+              "speaker": "Mum",
+              "voice": "female",
+              "text": "Good idea. And should we stay for the night?"
+            },
+            {
+              "speaker": "Dad",
+              "voice": "male",
+              "text": "No, hotels are expensive at the weekend. We can come back on the six o'clock bus."
+            },
+            {
+              "speaker": "Juliana",
+              "voice": "female",
+              "text": "Can we have lunch by the lake? I love fried fish."
+            },
+            {
+              "speaker": "Mum",
+              "voice": "female",
+              "text": "Of course. I'll bring sun cream and hats for everyone. Don't forget your camera, Juliana!"
+            },
+            {
+              "speaker": "Juliana",
+              "voice": "female",
+              "text": "I won't!"
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-a2-t2-l2-c-1",
+              "q": "What does Juliana want to do in Guatapé?",
+              "options": [
+                "Climb a big rock",
+                "Swim in the lake",
+                "Visit a museum"
+              ],
+              "answer": 0,
+              "explain_es": "Juliana dice \"I want to climb the big rock\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-c-2",
+              "q": "Why aren't they going by car?",
+              "options": [
+                "It is too small for the family.",
+                "The roads are closed.",
+                "It is at the garage."
+              ],
+              "answer": 2,
+              "explain_es": "El papá dice \"The car is at the garage until Monday, so let's take the bus\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-c-3",
+              "q": "Why do they take the eight o'clock bus?",
+              "options": [
+                "It is hot later in the day.",
+                "It is cheaper.",
+                "It is the only bus."
+              ],
+              "answer": 0,
+              "explain_es": "El papá dice \"Let's take the eight o'clock one, because it gets hot in the afternoon\". Hay un bus cada hora.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-l2-c-4",
+              "q": "Where are they going to sleep on Saturday night?",
+              "options": [
+                "At a friend's house",
+                "At home",
+                "In a hotel in Guatapé"
+              ],
+              "answer": 1,
+              "explain_es": "El papá dice que los hoteles son caros y \"We can come back on the six o'clock bus\": vuelven a casa el mismo día.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-a2-t2-l2-c-5",
+              "q": "What is Mum going to take?",
+              "options": [
+                "Sun cream and hats",
+                "A camera",
+                "Food for lunch"
+              ],
+              "answer": 0,
+              "explain_es": "La mamá dice \"I'll bring sun cream and hats for everyone\". La cámara es de Juliana.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the seven short texts. For each one, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-a2-t2-r1-1",
+          "title": "Gym notice",
+          "genre": "notice",
+          "text": "ACTIVA GYM\nFrom 1st March, the gym will open at 5 a.m. instead of 6 a.m. from Monday to Friday. Weekend times are the same. Please remember to bring a towel. You can't use the machines without one.",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-1-q",
+              "q": "What is changing at the gym?",
+              "options": [
+                "It will sell towels at reception.",
+                "It will close earlier at the weekend.",
+                "It will open earlier on weekdays."
+              ],
+              "answer": 2,
+              "explain_es": "El aviso dice que abrirá \"at 5 a.m. instead of 6 a.m. from Monday to Friday\". Los horarios del fin de semana no cambian.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-2",
+          "title": "Message to a brother",
+          "genre": "text message",
+          "text": "Hi Nico, I'm still at the dentist and there are three people before me. Can you pick up Lola from her dance class at 5? It finishes at 5 and she gets worried if nobody is there. Thanks! Vale",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-2-q",
+              "q": "What does Vale ask Nico to do?",
+              "options": [
+                "Take Lola to the dentist.",
+                "Collect Lola from her class.",
+                "Wait for Vale at the dentist."
+              ],
+              "answer": 1,
+              "explain_es": "Vale pregunta \"Can you pick up Lola from her dance class at 5?\". \"Pick up\" significa recoger.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-3",
+          "title": "Sun cream",
+          "genre": "label",
+          "text": "SUN CREAM SPF 50\nPut on 15 minutes before you go out in the sun. Use again after swimming and every two hours. Not for babies under 6 months. Keep in a cool place.",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-3-q",
+              "q": "What does the label say?",
+              "options": [
+                "You should put it on after you go out.",
+                "You need to use it again after you swim.",
+                "It is good for very young babies."
+              ],
+              "answer": 1,
+              "explain_es": "La etiqueta dice \"Use again after swimming and every two hours\". Se aplica 15 minutos antes de salir y no es para bebés menores de 6 meses.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-4",
+          "title": "Guitar lessons",
+          "genre": "advertisement",
+          "text": "GUITAR LESSONS\nLearn to play your favourite songs! Lessons for beginners of all ages. I can come to your house or you can come to my studio in the city centre. The first lesson is half price. Call Mauricio: 315 222 4810",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-4-q",
+              "q": "What is true about the lessons?",
+              "options": [
+                "You pay less for the first lesson.",
+                "They are only for children.",
+                "They only happen at the teacher's studio."
+              ],
+              "answer": 0,
+              "explain_es": "El anuncio dice \"The first lesson is half price\". Son para todas las edades y el profesor también va a las casas.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-5",
+          "title": "Concert post",
+          "genre": "social media post",
+          "text": "What a night! The concert at the stadium was amazing, but we waited two hours to get in because the doors opened late. Next time I'm going to buy a VIP ticket. They had a different entrance and no queue!",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-5-q",
+              "q": "What problem did the writer have?",
+              "options": [
+                "He couldn't buy a ticket.",
+                "The concert finished early.",
+                "He had to wait a long time to go in."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"we waited two hours to get in because the doors opened late\". El concierto le pareció increíble.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-6",
+          "title": "Note to a neighbour",
+          "genre": "note",
+          "text": "Dear Mrs. Peña,\nWe are going away for the weekend. Could you please water our plants on Saturday? The key is under the green pot by the door. We'll be back on Sunday evening.\nThank you!\nThe Moreno family (Flat 302)",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-6-q",
+              "q": "Why did the Morenos write the note?",
+              "options": [
+                "To say that they lost their key.",
+                "To invite Mrs. Peña for the weekend.",
+                "To ask for help with their plants."
+              ],
+              "answer": 2,
+              "explain_es": "La nota pide \"Could you please water our plants on Saturday?\" y explica dónde está la llave.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r1-7",
+          "title": "Park sign",
+          "genre": "sign",
+          "text": "LA FLORIDA PARK\nDogs are welcome, but they must be on a lead.\nPlease put rubbish in the bins.\nBicycles only on the cycle path.\nThe park closes at 6 p.m.",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r1-7-q",
+              "q": "What does the sign say about dogs?",
+              "options": [
+                "They are not allowed in the park.",
+                "People must keep them on a lead.",
+                "They can run anywhere."
+              ],
+              "answer": 1,
+              "explain_es": "El letrero dice \"Dogs are welcome, but they must be on a lead\" (con correa).",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the two texts and answer the questions. For each question, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-a2-t2-r2-a",
+          "title": "Never too old to learn",
+          "genre": "magazine article",
+          "text": "Gloria Patiño is forty-three, and last year she did something new: she learned to ride a bike. \"When I was a child, my family didn't have much money, so I never had a bicycle,\" she says. \"My friends rode their bikes in the street, and I watched them.\"\n\nLast January, Gloria's daughter Sara gave her a bicycle for her birthday. At first, Gloria was nervous. \"I fell three times in the first week, and I wanted to stop,\" she says. But Sara helped her every Sunday in the park, when there aren't many cars.\n\nAfter two months, Gloria could ride without help. Now she rides to work three days a week. \"It's faster than the bus, and I don't spend money on tickets,\" she explains. She also feels healthier. \"I have more energy and I sleep better.\"\n\nHer next plan? \"In December, I'm going to ride from Bogotá to La Calera with Sara. It's twenty kilometres, and there are a lot of hills!\"",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r2-a-1",
+              "q": "Why didn't Gloria have a bike when she was a child?",
+              "options": [
+                "Her family didn't have much money.",
+                "Her parents thought it was dangerous.",
+                "She didn't want one."
+              ],
+              "answer": 0,
+              "explain_es": "Gloria dice \"my family didn't have much money, so I never had a bicycle\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-a-2",
+              "q": "How did Gloria feel at the beginning?",
+              "options": [
+                "Nervous",
+                "Excited",
+                "Bored"
+              ],
+              "answer": 0,
+              "explain_es": "El texto dice \"At first, Gloria was nervous\" y que se cayó tres veces.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-a2-t2-r2-a-3",
+              "q": "Why did Gloria and Sara practise on Sundays?",
+              "options": [
+                "The bike shop was closed.",
+                "There was less traffic in the park.",
+                "Gloria didn't work on Sundays."
+              ],
+              "answer": 1,
+              "explain_es": "Practicaban el domingo en el parque, \"when there aren't many cars\".",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-a2-t2-r2-a-4",
+              "q": "Which is NOT a reason Gloria gives for riding to work?",
+              "options": [
+                "It is quicker than the bus.",
+                "It saves money.",
+                "It is safer than the bus."
+              ],
+              "answer": 2,
+              "explain_es": "Gloria dice que es más rápido (\"faster than the bus\") y que no gasta en pasajes. Nunca dice que sea más seguro.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-a-5",
+              "q": "What is Gloria planning to do in December?",
+              "options": [
+                "Buy a new bike for Sara",
+                "Go on a long ride with her daughter",
+                "Teach other adults to ride"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"In December, I'm going to ride from Bogotá to La Calera with Sara\".",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-r2-b",
+          "title": "My new job",
+          "genre": "email",
+          "text": "Hi Daniela,\n\nSorry I didn't write last week. I started my new job at the hotel on Monday, and I was very busy! I work at the reception desk, so I answer the phone, give people their room keys and help tourists with information about the city.\n\nMy boss, Mr. Salas, is strict, but he's fair. The other receptionists are really friendly. On my first day, one of them, Kelly, showed me everything and helped me with the computer system.\n\nThe only problem is the hours. This month I'm working from two in the afternoon to ten at night, so I can't go to my salsa classes. Next month I'm going to work in the mornings, so I can start again.\n\nI'm using my English every day, which is great. Yesterday I helped a family from Canada find a good restaurant!\n\nWrite soon,\nMarcela",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r2-b-1",
+              "q": "Where does Marcela work?",
+              "options": [
+                "In a hotel",
+                "In a travel agency",
+                "In a restaurant"
+              ],
+              "answer": 0,
+              "explain_es": "Marcela escribe \"I started my new job at the hotel on Monday\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-b-2",
+              "q": "What does Marcela say about Mr. Salas?",
+              "options": [
+                "He showed her the computer system.",
+                "He is very friendly.",
+                "He is strict but fair."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"My boss, Mr. Salas, is strict, but he's fair\". Quien le enseñó el sistema fue Kelly.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-b-3",
+              "q": "Why can't Marcela go to her salsa classes this month?",
+              "options": [
+                "The classes are too expensive.",
+                "She works in the evenings.",
+                "She is too tired after work."
+              ],
+              "answer": 1,
+              "explain_es": "Trabaja \"from two in the afternoon to ten at night\", a la hora de las clases.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-b-4",
+              "q": "What will change next month?",
+              "options": [
+                "She will work in the mornings.",
+                "She will get a new boss.",
+                "She will stop working at reception."
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"Next month I'm going to work in the mornings, so I can start again\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r2-b-5",
+              "q": "How does Marcela feel about her new job?",
+              "options": [
+                "Bored",
+                "Very unhappy",
+                "Mostly positive"
+              ],
+              "answer": 2,
+              "explain_es": "Sus compañeros son amables, usa el inglés (\"which is great\") y solo menciona un problema, el horario.",
+              "focus": "attitude"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the article and answer the questions. For each question, choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-a2-t2-r3",
+          "title": "The library on wheels",
+          "genre": "article",
+          "text": "Every Saturday morning, children in the small villages near Garzón, in Huila, wait by the road for a very special bus. It isn't a normal bus. It doesn't carry passengers. It carries more than two thousand books.\n\nThe \"library bus\" started five years ago. Its driver, Wilson Cárdenas, was a teacher for twenty years. \"Many of my students never read at home because there were no books in their houses,\" he says. \"The nearest library was more than an hour away.\" So when he stopped teaching, he bought an old school bus, took out the seats and put in shelves.\n\nNow the bus visits six villages every month. When it arrives, the children choose books to take home for four weeks. Wilson also reads stories aloud under a tree, and older children help the younger ones. There are books for adults, too: about farming, cooking and health.\n\nAt first, Wilson paid for everything himself. Now people from all over the country send him books, and a local company pays for the petrol. \"Last year, a girl from one village sent me a letter,\" he says. \"She wrote that she wanted to be a writer. That was the best day of my life.\"\n\nThe bus is getting old, and last month it broke down twice. Wilson is now trying to get money for a new one. \"I'm sixty-two,\" he says, \"but I'm not going to stop. The children are waiting.\"",
+          "questions": [
+            {
+              "id": "gep-a2-t2-r3-1",
+              "q": "What is special about the bus?",
+              "options": [
+                "It carries books, not passengers.",
+                "It takes children to school.",
+                "It is the oldest bus in Huila."
+              ],
+              "answer": 0,
+              "explain_es": "El texto dice \"It doesn't carry passengers. It carries more than two thousand books\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r3-2",
+              "q": "What was Wilson's job before?",
+              "options": [
+                "He was a bus driver.",
+                "He worked in a library.",
+                "He was a teacher."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"Its driver, Wilson Cárdenas, was a teacher for twenty years\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r3-3",
+              "q": "Why did Wilson start the library bus?",
+              "options": [
+                "He wanted to sell books in the villages.",
+                "Children in the area didn't have books at home.",
+                "The school bus was too old for students."
+              ],
+              "answer": 1,
+              "explain_es": "Wilson explica que sus estudiantes no leían en casa \"because there were no books in their houses\" y la biblioteca más cercana estaba lejos.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-a2-t2-r3-4",
+              "q": "How long can children keep the books?",
+              "options": [
+                "One week",
+                "Four weeks",
+                "Six weeks"
+              ],
+              "answer": 1,
+              "explain_es": "Dice \"the children choose books to take home for four weeks\". Seis es el número de pueblos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r3-5",
+              "q": "In paragraph 3, what does \"aloud\" mean?",
+              "options": [
+                "in a quiet place",
+                "very quickly",
+                "so that other people can hear"
+              ],
+              "answer": 2,
+              "explain_es": "\"Read aloud\" es leer en voz alta, para que otros escuchen.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-a2-t2-r3-6",
+              "q": "Who pays for the petrol now?",
+              "options": [
+                "A local company",
+                "Wilson",
+                "The villages"
+              ],
+              "answer": 0,
+              "explain_es": "Dice \"a local company pays for the petrol\". Al principio Wilson lo pagaba todo.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-a2-t2-r3-7",
+              "q": "Why was the girl's letter so important to Wilson?",
+              "options": [
+                "It showed that the bus changed her life.",
+                "She wanted to drive the bus one day.",
+                "She sent him money for a new bus."
+              ],
+              "answer": 0,
+              "explain_es": "La niña escribió que quería ser escritora: para Wilson fue la prueba de que su trabajo cambia vidas, \"the best day of my life\".",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-a2-t2-r3-8",
+              "q": "What problem does Wilson have now?",
+              "options": [
+                "He is too old to drive.",
+                "Nobody sends him books.",
+                "He needs a new bus."
+              ],
+              "answer": 2,
+              "explain_es": "El bus se dañó dos veces el mes pasado y \"Wilson is now trying to get money for a new one\". Dice que no va a parar por su edad.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "instructions": "Choose the word or words that best complete each sentence.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-a2-t2-lu1-01",
+          "q": "We ___ a great time at the party last Saturday.",
+          "options": [
+            "haved",
+            "had",
+            "have"
+          ],
+          "answer": 1,
+          "explain_es": "\"Last Saturday\" pide pasado simple, y el pasado irregular de \"have\" es \"had\".",
+          "focus": "grammar: past simple"
+        },
+        {
+          "id": "gep-a2-t2-lu1-02",
+          "q": "The tickets ___ very expensive, so we didn't go to the concert.",
+          "options": [
+            "are",
+            "were",
+            "was"
+          ],
+          "answer": 1,
+          "explain_es": "\"The tickets\" es plural y la acción es pasada (\"didn't go\"): \"were\".",
+          "focus": "grammar: was / were"
+        },
+        {
+          "id": "gep-a2-t2-lu1-03",
+          "q": "I've bought some paint. I ___ paint my bedroom this weekend.",
+          "options": [
+            "am going",
+            "go to",
+            "am going to"
+          ],
+          "answer": 2,
+          "explain_es": "Para un plan ya decidido usamos \"be going to\" + verbo: \"I am going to paint\".",
+          "focus": "grammar: going to"
+        },
+        {
+          "id": "gep-a2-t2-lu1-04",
+          "q": "Your English is ___ than mine.",
+          "options": [
+            "better",
+            "gooder",
+            "more good"
+          ],
+          "answer": 0,
+          "explain_es": "El comparativo irregular de \"good\" es \"better\".",
+          "focus": "grammar: comparatives"
+        },
+        {
+          "id": "gep-a2-t2-lu1-05",
+          "q": "That was ___ meal I've ever eaten!",
+          "options": [
+            "the better",
+            "the goodest",
+            "the best"
+          ],
+          "answer": 2,
+          "explain_es": "El superlativo de \"good\" es \"the best\".",
+          "focus": "grammar: superlatives"
+        },
+        {
+          "id": "gep-a2-t2-lu1-06",
+          "q": "I can't come on Friday. I ___ my aunt in Cali.",
+          "options": [
+            "visits",
+            "am visiting",
+            "visit"
+          ],
+          "answer": 1,
+          "explain_es": "Para planes fijos en el futuro cercano usamos el presente continuo: \"I am visiting my aunt\".",
+          "focus": "grammar: present continuous for future"
+        },
+        {
+          "id": "gep-a2-t2-lu1-07",
+          "q": "This coffee is too hot. I can't drink ___.",
+          "options": [
+            "it",
+            "its",
+            "them"
+          ],
+          "answer": 0,
+          "explain_es": "\"Coffee\" es singular: el pronombre objeto es \"it\".",
+          "focus": "grammar: object pronouns"
+        },
+        {
+          "id": "gep-a2-t2-lu1-08",
+          "q": "We only have ___ milk. Can you buy some more?",
+          "options": [
+            "a little",
+            "many",
+            "a few"
+          ],
+          "answer": 0,
+          "explain_es": "\"Milk\" es incontable, así que usamos \"a little\". \"A few\" y \"many\" van con contables.",
+          "focus": "grammar: a little / a few"
+        },
+        {
+          "id": "gep-a2-t2-lu1-09",
+          "q": "I'm not tall ___ to reach the top shelf.",
+          "options": [
+            "too",
+            "very",
+            "enough"
+          ],
+          "answer": 2,
+          "explain_es": "\"Enough\" va después del adjetivo: \"tall enough\" (lo bastante alto).",
+          "focus": "grammar: enough"
+        },
+        {
+          "id": "gep-a2-t2-lu1-10",
+          "q": "The cat is hiding ___ the sofa.",
+          "options": [
+            "between",
+            "behind",
+            "opposite"
+          ],
+          "answer": 1,
+          "explain_es": "El gato se esconde detrás del sofá: \"behind\". \"Between\" necesita dos cosas.",
+          "focus": "grammar: prepositions of place"
+        },
+        {
+          "id": "gep-a2-t2-lu1-11",
+          "q": "While I ___ dinner, the lights went out.",
+          "options": [
+            "am cooking",
+            "was cooking",
+            "cooked"
+          ],
+          "answer": 1,
+          "explain_es": "Para una acción larga interrumpida por otra en el pasado usamos el pasado continuo: \"was cooking\".",
+          "focus": "grammar: past continuous"
+        },
+        {
+          "id": "gep-a2-t2-lu1-12",
+          "q": "You ___ use your phone during the exam. It's not allowed.",
+          "options": [
+            "shouldn't to",
+            "don't have to",
+            "mustn't"
+          ],
+          "answer": 2,
+          "explain_es": "\"Mustn't\" expresa una prohibición. \"Don't have to\" significa que no es necesario.",
+          "focus": "grammar: mustn't"
+        },
+        {
+          "id": "gep-a2-t2-lu1-13",
+          "q": "I've never ___ sushi. Is it good?",
+          "options": [
+            "eaten",
+            "eat",
+            "ate"
+          ],
+          "answer": 0,
+          "explain_es": "El present perfect se forma con have + participio: \"eaten\".",
+          "focus": "grammar: present perfect"
+        },
+        {
+          "id": "gep-a2-t2-lu1-14",
+          "q": "Don't worry about the dishes. I've ___ washed them.",
+          "options": [
+            "ever",
+            "already",
+            "yet"
+          ],
+          "answer": 1,
+          "explain_es": "\"Already\" va entre \"have\" y el participio para decir que algo ya se hizo. \"Yet\" va al final y en negativas o preguntas.",
+          "focus": "grammar: present perfect with already"
+        },
+        {
+          "id": "gep-a2-t2-lu1-15",
+          "q": "That isn't your umbrella. Yours is blue. This one is ___.",
+          "options": [
+            "mine",
+            "my",
+            "me"
+          ],
+          "answer": 0,
+          "explain_es": "Sin sustantivo después usamos el pronombre posesivo: \"mine\".",
+          "focus": "grammar: possessive pronouns"
+        },
+        {
+          "id": "gep-a2-t2-lu1-16",
+          "q": "I have a friend ___ lives in Canada.",
+          "options": [
+            "which",
+            "where",
+            "who"
+          ],
+          "answer": 2,
+          "explain_es": "Para referirnos a una persona usamos el relativo \"who\".",
+          "focus": "grammar: relative pronouns"
+        },
+        {
+          "id": "gep-a2-t2-lu1-17",
+          "q": "Take an umbrella. I think it ___ rain later.",
+          "options": [
+            "is",
+            "does",
+            "will"
+          ],
+          "answer": 2,
+          "explain_es": "Para una predicción basada en lo que pensamos (\"I think\") usamos \"will\" + verbo.",
+          "focus": "grammar: will (predictions)"
+        },
+        {
+          "id": "gep-a2-t2-lu1-18",
+          "q": "My grandfather drives very ___.",
+          "options": [
+            "slow",
+            "slowly",
+            "slower"
+          ],
+          "answer": 1,
+          "explain_es": "Para describir cómo se hace una acción usamos un adverbio: \"slowly\".",
+          "focus": "grammar: adverbs of manner"
+        },
+        {
+          "id": "gep-a2-t2-lu1-19",
+          "q": "When I was a child, I ___ play in the street with my friends.",
+          "options": [
+            "used to",
+            "use to",
+            "was used"
+          ],
+          "answer": 0,
+          "explain_es": "\"Used to\" + verbo expresa hábitos del pasado que ya no ocurren.",
+          "focus": "grammar: used to"
+        },
+        {
+          "id": "gep-a2-t2-lu1-20",
+          "q": "If it rains tomorrow, we ___ stay at home.",
+          "options": [
+            "are",
+            "would",
+            "will"
+          ],
+          "answer": 2,
+          "explain_es": "Primer condicional: If + presente, will + verbo.",
+          "focus": "grammar: first conditional"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "instructions": "Choose the best word or phrase to complete each sentence or dialogue.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-a2-t2-lu2-01",
+          "q": "Can you ___ me a favour? I need help with this box.",
+          "options": [
+            "do",
+            "make",
+            "give"
+          ],
+          "answer": 0,
+          "explain_es": "La colocación es \"do someone a favour\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-a2-t2-lu2-02",
+          "q": "We usually ___ dinner at about seven thirty.",
+          "options": [
+            "make",
+            "have",
+            "take"
+          ],
+          "answer": 1,
+          "explain_es": "Para comer o cenar decimos \"have dinner\". \"Make dinner\" sería prepararla.",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-a2-t2-lu2-03",
+          "q": "Please ___ the lights when you leave the room.",
+          "options": [
+            "turn up",
+            "take off",
+            "turn off"
+          ],
+          "answer": 2,
+          "explain_es": "\"Turn off\" es apagar. \"Take off\" es quitarse ropa o despegar un avión.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-a2-t2-lu2-04",
+          "q": "I lost my glasses. Can you help me ___ them?",
+          "options": [
+            "look at",
+            "look for",
+            "look after"
+          ],
+          "answer": 1,
+          "explain_es": "\"Look for\" significa buscar. \"Look after\" es cuidar.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-a2-t2-lu2-05",
+          "q": "I was very ___ when I heard the news. I couldn't believe it!",
+          "options": [
+            "surprised",
+            "surprise",
+            "surprising"
+          ],
+          "answer": 0,
+          "explain_es": "Para cómo se siente una persona usamos el adjetivo en -ed: \"surprised\".",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-a2-t2-lu2-06",
+          "q": "We ___ for the bus for forty minutes. It was really late!",
+          "options": [
+            "hoped",
+            "expected",
+            "waited"
+          ],
+          "answer": 2,
+          "explain_es": "\"Wait for\" es esperar a que algo llegue. \"Expect\" es esperar en el sentido de creer que algo pasará y \"hope\" es tener la esperanza.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a2-t2-lu2-07",
+          "q": "It was a lovely day, ___ we went for a walk.",
+          "options": [
+            "so",
+            "because",
+            "but"
+          ],
+          "answer": 0,
+          "explain_es": "\"So\" introduce una consecuencia: hacía buen día, así que salimos a caminar.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-a2-t2-lu2-08",
+          "q": "I didn't go to school ___ I had a temperature.",
+          "options": [
+            "so",
+            "because",
+            "although"
+          ],
+          "answer": 1,
+          "explain_es": "\"Because\" introduce la razón.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-a2-t2-lu2-09",
+          "q": "A: Shall we go to the cinema tonight?  B: ___",
+          "options": [
+            "That's a good idea.",
+            "Yes, we shall go.",
+            "I'm going there yesterday."
+          ],
+          "answer": 0,
+          "explain_es": "Para aceptar una sugerencia decimos \"That's a good idea\" o \"Sure, why not?\".",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a2-t2-lu2-10",
+          "q": "A: Can I speak to Mr. Ortiz, please?  B: ___",
+          "options": [
+            "Yes, you can speaking.",
+            "Just a moment, please.",
+            "I'm Mr. Ortiz's."
+          ],
+          "answer": 1,
+          "explain_es": "Por teléfono, para pedir que esperen decimos \"Just a moment, please\" o \"Hold on\".",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a2-t2-lu2-11",
+          "q": "A: I passed my exam!  B: ___",
+          "options": [
+            "What a pity!",
+            "Never mind.",
+            "Well done!"
+          ],
+          "answer": 2,
+          "explain_es": "Para felicitar decimos \"Well done!\" o \"Congratulations!\". \"Never mind\" y \"What a pity\" son para malas noticias.",
+          "focus": "function"
+        },
+        {
+          "id": "gep-a2-t2-lu2-12",
+          "q": "We arrived at the station late, so we ___ the train and waited for the next one.",
+          "options": [
+            "lost",
+            "missed",
+            "left"
+          ],
+          "answer": 1,
+          "explain_es": "\"Miss the train\" es perder el tren por llegar tarde. En español decimos \"perder\", pero \"lose\" se usa para objetos que no encuentras.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a2-t2-lu2-13",
+          "q": "My brother is very ___. He never shares his things.",
+          "options": [
+            "generous",
+            "kind",
+            "selfish"
+          ],
+          "answer": 2,
+          "explain_es": "Alguien que nunca comparte es \"selfish\" (egoísta). \"Generous\" es lo contrario.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a2-t2-lu2-14",
+          "q": "Could you ___ me some money? I'll pay you back tomorrow.",
+          "options": [
+            "lend",
+            "pay",
+            "borrow"
+          ],
+          "answer": 0,
+          "explain_es": "\"Lend\" es prestar (dar). \"Borrow\" es pedir prestado (recibir).",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-a2-t2-lu2-15",
+          "q": "A: How often do you go swimming?  B: ___",
+          "options": [
+            "Twice a week.",
+            "At the sports centre.",
+            "For two hours."
+          ],
+          "answer": 0,
+          "explain_es": "\"How often\" pregunta con qué frecuencia: \"Twice a week\" (dos veces por semana).",
+          "focus": "function"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "instructions": "Read the three texts. Choose the best word or phrase for each gap.",
+      "kind": "cloze",
+      "texts": [
+        {
+          "id": "gep-a2-t2-lu3-c1",
+          "title": "A thank-you email",
+          "text": "Dear Aunt Rosa,\n\nThank you so much for the beautiful watch. I {1} it every day! It was the best present I got for my birthday.\n\nWe had a small party at home. My mum made a cake, and my friends came {2} seven o'clock. We played games and danced until late. I'm sorry you couldn't {3}, but I know Cartagena is very far.\n\nAre you {4} to visit us in December? I hope so! Mum says you can stay in my room, and I can sleep on the sofa.\n\nLots of love {5} hugs,\nCamila",
+          "gaps": [
+            {
+              "id": "gep-a2-t2-lu3-c1-g1",
+              "options": [
+                "put",
+                "dress",
+                "wear"
+              ],
+              "answer": 2,
+              "explain_es": "Para relojes, ropa o joyas que se llevan puestos usamos \"wear\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c1-g2",
+              "options": [
+                "in",
+                "at",
+                "on"
+              ],
+              "answer": 1,
+              "explain_es": "Con la hora usamos \"at\": \"at seven o'clock\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c1-g3",
+              "options": [
+                "came",
+                "come",
+                "coming"
+              ],
+              "answer": 1,
+              "explain_es": "Después de \"couldn't\" va el verbo en forma base: \"couldn't come\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c1-g4",
+              "options": [
+                "going",
+                "will",
+                "go"
+              ],
+              "answer": 0,
+              "explain_es": "La estructura \"be going to\" expresa un plan: \"Are you going to visit us?\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c1-g5",
+              "options": [
+                "but",
+                "or",
+                "and"
+              ],
+              "answer": 2,
+              "explain_es": "La despedida habitual es \"Lots of love and hugs\": se suman dos cosas, así que va \"and\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-lu3-c2",
+          "title": "My first day as a waiter",
+          "text": "Last summer I got a job as a waiter in a busy restaurant near the beach. My first day was a disaster! In the morning, I {1} up late because my alarm didn't ring. When I arrived, the manager was angry. Then, at lunchtime, I was carrying four plates of fish {2} I fell over a chair. All the food went on the floor! I felt terrible, but the customers were very {3}. They laughed and said \"Don't worry!\" In the afternoon, things got {4}. I didn't drop anything, and a family gave me a big tip. Now I'm much more confident, and I {5} working there.",
+          "gaps": [
+            {
+              "id": "gep-a2-t2-lu3-c2-g1",
+              "options": [
+                "woke",
+                "wake",
+                "waked"
+              ],
+              "answer": 0,
+              "explain_es": "El pasado irregular de \"wake\" es \"woke\": \"I woke up late\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c2-g2",
+              "options": [
+                "during",
+                "when",
+                "while"
+              ],
+              "answer": 1,
+              "explain_es": "Una acción larga en pasado continuo es interrumpida por otra corta: \"I was carrying... when I fell\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c2-g3",
+              "options": [
+                "boring",
+                "angry",
+                "kind"
+              ],
+              "answer": 2,
+              "explain_es": "Los clientes se rieron y dijeron \"Don't worry!\": fueron amables (\"kind\")."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c2-g4",
+              "options": [
+                "worse",
+                "best",
+                "better"
+              ],
+              "answer": 2,
+              "explain_es": "Después no dejó caer nada y recibió propina: las cosas mejoraron, \"got better\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c2-g5",
+              "options": [
+                "enjoy",
+                "am enjoy",
+                "enjoys"
+              ],
+              "answer": 0,
+              "explain_es": "Con \"I\" el presente simple va en forma base: \"I enjoy working there\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-a2-t2-lu3-c3",
+          "title": "Join our book club!",
+          "text": "Do you love reading? Do you want to meet new people? Then our book club is perfect for {1}!\n\nWe meet on the first Tuesday of {2} month at the café in Plaza Mayor. Every month we read one book, and then we talk about it {3} a cup of coffee. The books are in English and Spanish.\n\nYou don't need to buy the books. You can {4} them from the city library for free.\n\nThe club is free, but there are only twenty places, so write to us soon. We're waiting {5} you!",
+          "gaps": [
+            {
+              "id": "gep-a2-t2-lu3-c3-g1",
+              "options": [
+                "your",
+                "you",
+                "yours"
+              ],
+              "answer": 1,
+              "explain_es": "Después de la preposición \"for\" va el pronombre objeto: \"for you\"."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c3-g2",
+              "options": [
+                "all",
+                "some",
+                "every"
+              ],
+              "answer": 2,
+              "explain_es": "\"Every\" va con un sustantivo singular: \"every month\" (cada mes)."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c3-g3",
+              "options": [
+                "under",
+                "over",
+                "between"
+              ],
+              "answer": 1,
+              "explain_es": "\"Over a cup of coffee\" significa mientras toman un café."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c3-g4",
+              "options": [
+                "borrow",
+                "lend",
+                "rent"
+              ],
+              "answer": 0,
+              "explain_es": "La biblioteca te los presta; tú los pides prestados: \"borrow\". \"Rent\" implica pagar, y es gratis."
+            },
+            {
+              "id": "gep-a2-t2-lu3-c3-g5",
+              "options": [
+                "to",
+                "at",
+                "for"
+              ],
+              "answer": 2,
+              "explain_es": "El verbo \"wait\" va con la preposición \"for\": \"wait for you\"."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-a2-t2-w1",
+      "task": 1,
+      "title": "An email to a friend",
+      "genre": "email",
+      "prompt": "Your English-speaking friend Chris has invited you to a party next Saturday, but you can't go. Write an email to Chris.",
+      "points": [
+        "thank Chris for the invitation",
+        "explain why you can't go",
+        "suggest another day to meet"
+      ],
+      "minWords": 50,
+      "maxWords": 70,
+      "minutes": 15,
+      "tips_es": [
+        "Empieza con \"Hi Chris,\" y despídete con \"See you soon,\" o \"Best wishes,\".",
+        "Responde los tres puntos; cada uno puede ser una o dos oraciones.",
+        "Para explicar un plan usa el presente continuo o \"going to\" (I'm visiting..., I'm going to...).",
+        "Para sugerir usa \"Why don't we...?\" o \"How about...?\". Cuenta las palabras: entre 50 y 70."
+      ],
+      "useful": [
+        "Thanks a lot for inviting me to...",
+        "I'm really sorry, but I can't go because...",
+        "I'm visiting / I'm going to...",
+        "How about meeting on...?",
+        "Have a great time!"
+      ],
+      "model": "Hi Chris,\n\nThanks a lot for inviting me to your party on Saturday. I'm really sorry, but I can't go because I'm going to my cousin's wedding in Bucaramanga that weekend. My whole family is going.\n\nHow about meeting next Wednesday after class? We could have a pizza and you can tell me about the party.\n\nHave a great time!\nSantiago"
+    },
+    {
+      "id": "gep-a2-t2-w2",
+      "task": 2,
+      "title": "A short story",
+      "genre": "story",
+      "prompt": "Your English teacher wants you to write a short story. Your story must begin with this sentence: \"It was a quiet Sunday afternoon when the phone rang.\"",
+      "points": [
+        "say who called and why",
+        "say what you did next",
+        "say how the story ended"
+      ],
+      "minWords": 70,
+      "maxWords": 90,
+      "minutes": 15,
+      "tips_es": [
+        "Cuenta la historia en pasado simple y usa el pasado continuo para el contexto (I was reading...).",
+        "Ordena los hechos con conectores: First, Then, After that, In the end.",
+        "Añade cómo te sentías (surprised, nervous, happy) para hacerla más interesante.",
+        "Escribe entre 70 y 90 palabras y revisa los pasados irregulares."
+      ],
+      "useful": [
+        "I was ... when...",
+        "It was my...",
+        "At first, I...",
+        "After that,...",
+        "In the end,..."
+      ],
+      "model": "It was a quiet Sunday afternoon when the phone rang. I was reading on the sofa. It was my neighbour, Don Alberto. \"Your dog is in my garden!\" he said. I looked outside, but Toby wasn't there. I ran next door. Toby was sitting under a tree with three small puppies! He wasn't a lost dog. He was a dad! In the end, Don Alberto kept one puppy, and I took Toby home. We were both very happy."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-a2-t2-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hace cinco preguntas personales. Responde cada una en unos 20 segundos con dos o tres oraciones completas.",
+      "questions": [
+        "Who do you live with?",
+        "How do you usually get to school or work?",
+        "What did you do on your last birthday?",
+        "What kind of music do you like? Why?",
+        "What are you going to do next weekend?"
+      ],
+      "prep": 0,
+      "talk": 20,
+      "tips_es": [
+        "Escucha el tiempo verbal de la pregunta: \"did\" pide pasado y \"are you going to\" pide futuro.",
+        "Añade una razón o un detalle a cada respuesta.",
+        "Si no entiendes, di \"Sorry, could you repeat that, please?\"."
+      ],
+      "useful": [
+        "I live with...",
+        "I usually go by...",
+        "On my last birthday, I...",
+        "I really like... because...",
+        "Next weekend, I'm going to..."
+      ],
+      "model": "I live with my parents and my two younger brothers. We also have a cat called Pelusa.\n\nI usually go to school by bus. It takes about thirty minutes, so I listen to music on the way.\n\nOn my last birthday, I went to a pizza restaurant with my family and my best friends. My mum bought me a chocolate cake.\n\nI really like reggaeton and pop because I love dancing. I listen to music every day.\n\nNext weekend, I'm going to visit my grandparents in Honda. We're going to swim in the river."
+    },
+    {
+      "id": "gep-a2-t2-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Tienes 30 segundos para prepararte y luego hablas unos 45 segundos sobre una celebración especial, cubriendo los tres puntos.",
+      "topic": "Talk about a special celebration you went to.",
+      "bullets": [
+        "what the celebration was and where it was",
+        "who was there and what you did",
+        "why it was special for you"
+      ],
+      "prep": 30,
+      "talk": 45,
+      "tips_es": [
+        "Durante la preparación anota solo palabras clave para cada punto.",
+        "Usa el pasado simple y revisa los verbos irregulares (went, ate, saw).",
+        "Usa conectores para ordenar: First, Then, After that.",
+        "Termina diciendo por qué fue especial o cómo te sentiste."
+      ],
+      "useful": [
+        "I'd like to talk about...",
+        "It was in...",
+        "There were a lot of...",
+        "First, we... Then, we...",
+        "It was special because..."
+      ],
+      "model": "I'd like to talk about my grandmother's eightieth birthday. It was last year, at her farm near Fusagasugá. All my family was there: my aunts, my uncles and about fifteen cousins. First, we had a big lunch with sancocho and chicken. Then my cousins and I played music and everybody danced. After that, we gave my grandma a photo album with old family pictures, and she cried because she was so happy. It was special because the whole family was together for the first time in many years."
+    },
+    {
+      "id": "gep-a2-t2-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hace tres preguntas sobre las celebraciones. Responde cada una en unos 30 segundos y da razones.",
+      "questions": [
+        "What is the most important celebration in your country? Why?",
+        "Do you prefer big parties or small parties? Why?",
+        "Do you think birthday presents are important? Why or why not?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "Da tu opinión con \"I think...\" o \"In my opinion...\" y explica con \"because\".",
+        "Puedes comparar dos cosas: \"Big parties are more fun, but small parties are...\".",
+        "Usa ejemplos de tu familia o de tu ciudad."
+      ],
+      "useful": [
+        "I think the most important... is...",
+        "In my opinion,...",
+        "I prefer... because...",
+        "... are more... than...",
+        "For example,..."
+      ],
+      "model": "I think the most important celebration in Colombia is Christmas. Families get together, eat special food like buñuelos and natilla, and give presents.\n\nI prefer small parties because I can talk to everybody. Big parties are fun, but they're very noisy and expensive.\n\nI don't think presents are very important. For me, it's more important to spend time with the people you love. But a small present is a nice thing to do."
+    }
+  ]
+}
