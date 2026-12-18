@@ -6,7 +6,7 @@
  */
 import { BackSide, CustomBlending, DoubleSide, GreaterDepth, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, ZeroFactor, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
-  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, mx_worley_noise_float, normalLocal, normalView, oneMinus,
+  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
   positionLocal, positionViewDirection, positionWorld, pow, sin, smoothstep, step, uniform, uv, vec3, max,
 } from 'three/tsl';
 
@@ -132,11 +132,12 @@ function patternColor(scale: number) {
       base.assign(mix(mix(base.mul(tone), base.mul(0.62), sp.mul(0.5)), vec3(0.55, 0.6, 0.42), lichen.mul(0.25)));
     }).ElseIf(id.lessThan(20.5), () => {
       // clipped hedge: clumps of small leaves (cells) with deep dark gaps between them and sunlit yellow-green tips
-      const c = mx_worley_noise_float(p.mul(9.0));
-      const c2 = mx_worley_noise_float(p.mul(23.0));
+      // ridged value noise: its zero lines are the dark crevices between clumps (far cheaper than cellular noise)
+      const c = abs(mx_noise_float(p.mul(9.0)));
+      const c2 = abs(mx_noise_float(p.mul(23.0)));
       const n = mx_noise_float(p.mul(1.4));
-      const gap = smoothstep(0.25, 0.95, c.mul(0.7).add(c2.mul(0.45)));
-      const tip = smoothstep(0.35, 0.0, c2);
+      const gap = smoothstep(0.16, 0.0, c.mul(0.75).add(c2.mul(0.35)));
+      const tip = smoothstep(0.3, 0.6, c2);
       base.assign(mix(base.mul(vec3(1.12, 1.15, 0.9)).mul(float(0.92).add(n.mul(0.12))), base.mul(0.32), gap).add(vec3(0.05, 0.07, 0.0).mul(tip)));
     }).ElseIf(id.lessThan(21.5), () => {
       // painted clapboard siding (x-y): 18 cm boards, each with a shadow line under its lap
@@ -245,7 +246,7 @@ function patternHeight(scale: number) {
       const v = abs(mx_noise_float(p.mul(vec3(1.2, 6.0, 4.0)).add(n.mul(0.6))));
       h.assign(smoothstep(0.0, 0.14, v).mul(0.6).add(mx_noise_float(p.mul(22.0)).mul(0.2)).add(n.mul(0.2)));
     }).ElseIf(id.lessThan(20.5), () => {
-      h.assign(oneMinus(mx_worley_noise_float(p.mul(9.0)).mul(0.7).add(mx_worley_noise_float(p.mul(23.0)).mul(0.45))));
+      h.assign(smoothstep(0.0, 0.35, abs(mx_noise_float(p.mul(9.0)))).mul(0.7).add(abs(mx_noise_float(p.mul(23.0))).mul(0.6)));
     }).ElseIf(id.lessThan(21.5), () => {
       h.assign(smoothstep(0.0, 0.14, fract(p.y.div(0.18))).mul(fract(p.y.div(0.18)).mul(0.3).add(0.7)));
     }).Else(() => {

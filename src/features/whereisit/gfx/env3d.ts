@@ -443,10 +443,10 @@ function yard(b: Builder, w: World): Look {
   }
   const r = rng('yard');
   const stones: [number, number, number][] = [];
-  const stoneTones = [0xc2b7a3, 0xb3a893, 0xcbbfa9, 0xa9a08f];
+  const stoneTones = [0xa89d8a, 0x9a8f7c, 0xb2a690, 0x8f8778];
   for (const [x0, z] of pts) {
     if (w.frames.some((f) => x0 > f.x0 - 0.3 && x0 < f.x1 + 0.3 && z < f.zf + 0.3 && z > f.zb - 0.3)) continue;
-    const x = x0 + (r() - 0.5) * 0.2, rad = 0.3 + r() * 0.08, ry = (r() - 0.5) * 0.8;
+    const x = x0 + (r() - 0.5) * 0.2, rad = 0.38 + r() * 0.08, ry = (r() - 0.5) * 0.8;
     stones.push([x, z, rad]);
     b.cyl(rad * 1.18, rad * 1.22, 0.004, { x, y: 0.002, z, sz: 0.82, ry }, { c: 0x5b4630, r: 1, p: P.soil }, 14);
     b.extrude(stoneOutline(r, rad), 0.03, { x, y: 0.012, z, rx: -Math.PI / 2, rz: ry }, { c: stoneTones[Math.floor(r() * stoneTones.length)] as number, r: 0.78, p: P.stone }, 0.012);
