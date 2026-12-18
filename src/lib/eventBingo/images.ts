@@ -1,7 +1,7 @@
 /* Pictures of the bingo packs: which royal portraits exist, and preloading so no card shows up empty. */
 import type { BPack } from './types';
 
-/** Portraits cut from the royal family tree (scripts/crop-royal-portraits.py) and the second sheet
+/** Illustrated portraits cut from three 3x3 sheets (scripts/crop-royal-sheets.py) and the 4x3 sheet
  *  (scripts/crop-royal-extra.py). Anyone else, or a picture that fails to load, gets a drawn cameo. */
 export const ROYAL_PHOTOS: ReadonlySet<string> = new Set([
   'andrew', 'anne', 'beatrice', 'catherine', 'charles-iii', 'diana', 'edward-viii', 'edward', 'elizabeth-ii', 'eugenie',
