@@ -29,6 +29,8 @@ const OUT = arg('out', path.resolve('tmp-wear-shots'));
 const TAG = arg('tag', 'after');
 const CYCLES = Number(arg('cycles', '5'));
 const WEBGPU = has('webgpu');
+/** Fases del recorrido (por defecto todas): items,seasons,feet,acc,leaks,mem */
+const PHASES = new Set(arg('phases', 'items,seasons,feet,acc,leaks,mem').split(','));
 fs.mkdirSync(OUT, { recursive: true });
 
 const GL_ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
@@ -107,6 +109,10 @@ const FOCUS = { earmuffs: 'ears', earrings: 'ears', glasses: 'eyes', sunglasses:
 const SLOT_FOCUS = { head: 'head', eyes: 'eyes', neck: 'neck', top: 'top', outer: 'outer', bottoms: 'bottoms', feet: 'feet', hands: 'hands', carry: 'carry' };
 /** Píxeles mínimos (sobre 360 px de ancho, en primer plano) para dar una prenda por visible. */
 const MIN_PX = { watch: 40, earrings: 6, necklace: 30, bracelet: 25 };
+/** Píxeles (sobre 360 px de ancho, cuerpo entero) de una capa interior atravesando la exterior que se toleran (bordes). */
+const LEAK_MAX = 25;
+/** Igual, contra el calzado: la boca de la bota/tenis es una abertura y su borde da más ruido de profundidad. */
+const LEAK_MAX_RIM = 45;
 /** Tamaño (m) máximo razonable del lado mayor de la caja. */
 const MAX_SIZE = { watch: 0.12, bracelet: 0.12, earrings: 0.2, necklace: 0.3, glasses: 0.25, sunglasses: 0.25, earmuffs: 0.3, tie: 0.62, bowTie: 0.16, headband: 0.3 };
 
@@ -143,6 +149,7 @@ async function tour(browser) {
 
   // 2) cada prenda y accesorio, uno a uno
   await fresh();
+  if (PHASES.has('items')) {
   const items = await page.evaluate(() => Object.values(window.__wear.ITEMS).map((it) => ({ key: it.key, slot: it.slot, layer: it.layer, fem: !!it.fem, colors: it.colors })));
   for (const it of items) {
     for (const who of it.fem ? ['woman'] : ['woman', 'man']) {
@@ -162,6 +169,10 @@ async function tour(browser) {
       const slot = STAGE_SLOT[it.layer];
       const pr = await page.evaluate((slot) => window.__wearStage.probeSlot(slot), slot);
       const file = await shot(page, `item-${it.key}-${who}`);
+      // de lado
+      await page.evaluate(({ focus, yaw }) => { const s = window.__wearStage; s.freeze(true, { focus, yaw }); }, { focus, yaw: yaw + (it.key === 'backpack' ? -1.1 : 1.35) });
+      await frames(page, 2);
+      await shot(page, `item-${it.key}-${who}-side`);
       const min = MIN_PX[it.key] ?? 60;
       const maxS = MAX_SIZE[it.key] ?? 2.2;
       ok(pr && pr.px >= min, `${it.key} (${who}) apenas se ve: ${pr ? pr.px : 'sin piezas'} px (mín. ${min})`);
@@ -170,8 +181,10 @@ async function tour(browser) {
     }
   }
   log('  prendas:', results.map((r) => `${r.key}/${r.who[0]}=${r.px}px`).join(' '));
+  }
 
   // 3a) cuerpo entero por estación (conjunto completo)
+  if (PHASES.has('seasons')) {
   await fresh();
   for (const season of ['winter', 'spring', 'summer', 'autumn']) {
     for (const who of ['woman', 'man']) {
@@ -190,7 +203,10 @@ async function tour(browser) {
     }
   }
 
+  }
+
   // 3b) pies: tenis, sandalias, botas de invierno y botines, con pantalón y con shorts/falda
+  if (PHASES.has('feet')) {
   await fresh();
   const feet = [['sneakers', 'jeans'], ['sandals', 'shorts'], ['winterBoots', 'jeans'], ['ankleBoots', 'skirt'], ['sneakers', 'shorts'], ['sandals', 'skirt']];
   for (const [shoe, bottoms] of feet) {
@@ -208,7 +224,10 @@ async function tour(browser) {
     }
   }
 
+  }
+
   // 3c) accesorios juntos en primer plano
+  if (PHASES.has('acc')) {
   await fresh();
   const accs = [
     ['woman', ['glasses', 'earrings', 'necklace'], 'head', 0.5],
@@ -227,7 +246,60 @@ async function tour(browser) {
     await shot(page, `acc-${keys.join('-')}`);
   }
 
+  }
+
+  // 3d) auditoría de capas: en cada paso de cada conjunto (las cuatro estaciones, hombre y mujer), de frente, de
+  // lado, de espaldas y en mitad del gesto de alegría, ninguna capa de dentro (piel, camiseta, pantalón) puede
+  // salir por encima de la de fuera. probeLeak cuenta los píxeles de la capa de dentro que se ven con la de fuera
+  // justo detrás (a menos de 2 cm): eso es tela (o piel) atravesando tela.
+  const leaks = [];
+  let checks = 0;
+  const worst = {};
+  if (PHASES.has('leaks')) {
+  await fresh();
+  for (const season of ['winter', 'spring', 'summer', 'autumn']) for (const who of ['woman', 'man']) for (const seed of [3, 8]) {
+    const steps = await page.evaluate(({ season, who, seed }) => window.__wear.makeOutfit(season, who, seed).steps.map((s) => s.after), { season, who, seed });
+    for (let k = 0; k < steps.length; k++) {
+      const t = steps[k];
+      const last = k === steps.length - 1;
+      const views = last ? [['front', 0.32], ['side', 1.45], ['back', Math.PI * 0.9], ['pose', 0.6]] : [['front', 0.32], ['side', -1.45]];
+      for (const [view, yaw] of views) {
+        await dress(who, t, 'full', yaw);
+        if (view === 'pose') {
+          await page.evaluate(() => { const s = window.__wearStage; s.freeze(false, { yaw: 0.6 }); s.celebrate(); });
+          await page.waitForTimeout(550);
+          await page.evaluate(() => window.__wearStage.freeze(true));
+          await frames(page, 2);
+        }
+        const r = await page.evaluate(async (t) => {
+          const s = window.__wearStage, out = {};
+          const pairs = [
+            ['body', ['top', 'bottoms', 'outer', 'neck', 'head']],
+            ['top', ['outer', 'neck']],
+            ['bottoms', ['top', 'outer']],
+            ...(t.shoes === 'sandals' ? [] : [['body@feet', ['feet']]]),
+            ...(t.winterBoots && t.shoes !== 'sneakers' && t.shoes !== 'sandals' ? [['bottoms@feet', ['feet']]] : []),
+          ];
+          for (const [key, outers] of pairs) { const q = await s.probeLeak(key.split('@')[0], outers); if (q) out[key] = q.px; }
+          return out;
+        }, t);
+        checks++;
+        const over = Object.entries(r).filter(([inner, px]) => px > (inner.includes('@') ? LEAK_MAX_RIM : LEAK_MAX));
+        for (const [inner, px] of over) leaks.push({ season, who, seed, step: k, view, inner, px, garments: Object.keys(t).length });
+        for (const [inner, px] of Object.entries(r)) worst[inner] = Math.max(worst[inner] ?? 0, px);
+        if (over.length) await shot(page, `leak-${season}-${who}-${seed}-${k}-${view}`);
+      }
+    }
+  }
+  log(`  auditoría de capas: ${checks} vistas, ${leaks.length} con capas atravesadas (> ${LEAK_MAX} px; calzado > ${LEAK_MAX_RIM} px)`);
+  log(`  peor caso por capa (px): ${JSON.stringify(worst)}`);
+  for (const l of leaks.slice(0, 12)) log(`    ${l.season}/${l.who}/${l.seed} paso ${l.step} ${l.view}: ${l.inner} ${l.px} px`);
+  ok(leaks.length === 0, `capas que atraviesan: ${leaks.length}`);
+  }
+
   // 4) memoria: vestir todas las estaciones dos veces; la segunda vuelta no sube
+  let m1 = null, m2 = null;
+  if (PHASES.has('mem')) {
   await fresh();
   const memRound = async () => {
     for (const season of ['winter', 'spring', 'summer', 'autumn']) for (const who of ['woman', 'man']) for (const seed of [1, 2, 3]) {
@@ -236,10 +308,11 @@ async function tour(browser) {
     }
     return page.evaluate(() => ({ ...window.__wearStage.renderer.info.memory }));
   };
-  const m1 = await memRound();
-  const m2 = await memRound();
+  m1 = await memRound();
+  m2 = await memRound();
   log(`  memoria tras vuelta 1: geo=${m1.geometries} tex=${m1.textures} · vuelta 2: geo=${m2.geometries} tex=${m2.textures}`);
   ok(m2.geometries <= m1.geometries && m2.textures <= m1.textures, `memoria crece al repetir conjuntos: ${JSON.stringify(m1)} → ${JSON.stringify(m2)}`);
+  }
 
   // salida limpia
   await quit(page);
@@ -247,7 +320,7 @@ async function tour(browser) {
   await page.close();
   ok(allErrs.length === 0, `errores de consola en el recorrido: ${allErrs.length}\n    ${allErrs.slice(0, 8).join('\n    ')}`);
   log(`  errores de consola (recorrido): ${allErrs.length}`);
-  return { results, mem: [m1, m2], errors: allErrs.length };
+  return { results, leaks, checks, mem: [m1, m2], errors: allErrs.length };
 }
 
 async function screens(browser) {

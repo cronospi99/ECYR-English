@@ -8,7 +8,7 @@
  * - Arrastrar gira a la persona; al soltar vuelve sola a tres cuartos.
  */
 import * as T from 'three/webgpu';
-import { attribute, float, mix, normalMap, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
+import { attribute, float, floor, fract, mix, normalMap, positionView, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CharacterLibrary, type Character } from '@/lib/characters';
 import { indexBody, section, type BodyIndex } from '@/lib/characters/garments';
@@ -67,6 +67,8 @@ interface Person {
   skin: { map: T.Texture; uvs: [number, number][] } | null;
   hand: T.Bone | null;
   finger: T.Bone | null;
+  /** Dedos de la mano derecha (0 = pulgar) y su giro de reposo, para cerrar la mano sobre un asa. */
+  fingers: { b: T.Bone; rest: T.Quaternion }[];
   worn: Map<string, Worn>;
   /** 1 = vértice del cuerpo tapado por una prenda ya puesta (no se dibuja). */
   hide: T.BufferAttribute | null;
@@ -76,6 +78,9 @@ interface Person {
 
 const FADE_IN = 0.75, FADE_OUT = 0.55;
 const tmp = new T.Vector3(), tmp2 = new T.Vector3();
+const gq = new T.Quaternion(), gv = new T.Vector3();
+/** Agarre: eje (local del dedo) y ángulo con que se cierran los dedos y el pulgar. */
+const GRIP = { ax: [0, 0, 1], a: 1.3, tax: [0, 0, 1], ta: 0.4, reach: 0.016 };
 const UP = new T.Vector3(0, 1, 0);
 
 export class WearStage {
@@ -105,6 +110,7 @@ export class WearStage {
   /** Fotogramas dibujados (pruebas). */
   frames = 0;
   onLost: (() => void) | null = null;
+  private gripped = new WeakSet<Person>();
 
   private constructor(r: T.WebGPURenderer, private o: StageOptions) {
     this.renderer = r;
@@ -233,6 +239,7 @@ export class WearStage {
       marks: { frontZ: chest.cz, hipY: m.hipY, neckY: m.neckY, waistY: m.waistY, toeZ: Math.max(m.leg.L[3]!.z, m.leg.R[3]!.z), heelZ: heelZ(index) },
       skin: map && index.skinUV.length ? { map, uvs: index.skinUV } : null,
       hand: bone('R_Hand'), finger: bone('R_Finger2'),
+      fingers: [0, 1, 2, 3, 4].map((k) => bone(`R_Finger${k}`)).filter((b): b is T.Bone => !!b).map((b) => ({ b, rest: b.quaternion.clone() })),
       worn: new Map(),
       hide,
       hair,
@@ -539,6 +546,7 @@ export class WearStage {
     if (p) {
       p.ch.update(dt, this.camera, this.frustum);
       p.ch.root.visible = true;
+      this.grip(p);
       p.ch.root.updateMatrixWorld(true);
       this.placeHanging(p);
     }
@@ -546,15 +554,47 @@ export class WearStage {
     this.frames++;
   };
 
+  /**
+   * Con bolso o paraguas la mano derecha se cierra en gancho sobre el asa (cada dedo de Rocketbox es un solo hueso:
+   * gira entero hacia la palma; el pulgar se cierra menos). Sin nada en la mano, vuelve a su giro de reposo.
+   */
+  private grip(p: Person) {
+    let holding = false;
+    for (const w of p.worn.values()) if (w.dir >= 0 && w.hang.some(Boolean)) holding = true;
+    if (!holding) {
+      // solo al soltar (si no, taparía los dedos que muevan las animaciones)
+      if (this.gripped.delete(p)) for (const { b, rest } of p.fingers) b.quaternion.copy(rest);
+      return;
+    }
+    this.gripped.add(p);
+    const G = (globalThis as { __wearGrip?: { ax: number[]; a: number; ta: number; tax: number[] } }).__wearGrip ?? GRIP;
+    p.fingers.forEach(({ b, rest }, k) => {
+      const ax = k === 0 ? G.tax : G.ax;
+      gq.setFromAxisAngle(gv.set(ax[0]!, ax[1]!, ax[2]!).normalize(), k === 0 ? G.ta : G.a * (1 + 0.06 * (k - 1)));
+      b.quaternion.copy(rest).multiply(gq);
+    });
+  }
+
   /** Bolso y paraguas: en la palma de la mano derecha, colgando en vertical. */
   private placeHanging(p: Person) {
     if (!p.hand) return;
     p.hand.getWorldPosition(tmp);
-    if (p.finger) { p.finger.getWorldPosition(tmp2); tmp.lerp(tmp2, 0.55); }
+    let yaw = this.yaw + Math.PI / 2;
+    if (p.finger) {
+      p.finger.getWorldPosition(tmp2);
+      if (this.gripped.has(p)) {
+        // el asa pasa por dentro del puño: junto a los nudillos, hacia donde se cierran los dedos, y a lo largo
+        // del eje sobre el que se cierran
+        p.finger.getWorldQuaternion(gq);
+        tmp.copy(tmp2).addScaledVector(gv.set(1, 0, 0).applyQuaternion(gq), GRIP.reach);
+        gv.set(0, 0, 1).applyQuaternion(gq);
+        if (Math.hypot(gv.x, gv.z) > 0.3) yaw = Math.atan2(gv.x, gv.z);
+      } else tmp.lerp(tmp2, 0.55);
+    }
     for (const w of p.worn.values()) w.meshes.forEach((m, i) => {
       if (!w.hang[i]) return;
       m.position.copy(tmp);
-      m.quaternion.setFromAxisAngle(UP, this.yaw + Math.PI / 2);
+      m.quaternion.setFromAxisAngle(UP, yaw);
     });
   }
 
@@ -624,6 +664,103 @@ export class WearStage {
     }
     const s = box.getSize(new T.Vector3()), ce = box.getCenter(new T.Vector3());
     return { px, total, size: s.toArray().map((x) => +x.toFixed(3)), center: ce.toArray().map((x) => +x.toFixed(3)) };
+  }
+
+  private depthMat: T.MeshBasicNodeMaterial | null = null;
+
+  /**
+   * Pruebas: píxeles donde una capa de dentro atraviesa a otra de fuera. Cuenta los píxeles en los que la capa de
+   * dentro (`inner`: una ranura o 'body' para la piel) se ve en la imagen y, en ese mismo píxel, la capa de fuera
+   * está justo detrás (a menos de `gap` m): la de dentro ha salido por encima de la tela. Las aberturas (escote,
+   * puños) no cuentan: ahí lo que hay detrás de lo de dentro es el forro, lejos.
+   */
+  async probeLeak(inner: string, outers: string[], gap = 0.02): Promise<{ px: number; visible: number; box: number[] | null } | null> {
+    const p = this.current;
+    if (!p) return null;
+    await this.renderer.compileAsync(this.scene, this.camera);
+    if (this.current !== p || this.disposed) return null;
+    const isInner = (o: T.Object3D) => (inner === 'body' ? o === p.body : [...p.worn.values()].some((w) => w.slot === inner && w.meshes.includes(o as T.Mesh)));
+    const outerMeshes = [...p.worn.values()].filter((w) => outers.includes(w.slot)).flatMap((w) => w.meshes);
+    const innerMeshes: T.Object3D[] = [];
+    p.ch.root.traverse((o) => { if ((o as T.Mesh).isMesh && isInner(o)) innerMeshes.push(o); });
+    if (!outerMeshes.length || !innerMeshes.length) return null;
+    const el = this.renderer.domElement;
+    const W = 360, H = Math.max(1, Math.round((el.height / Math.max(1, el.width)) * W));
+    const c = (this.probeCanvas ??= document.createElement('canvas'));
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently: true })!;
+    p.ch.root.updateMatrixWorld(true);
+    this.placeHanging(p);
+    const grab = () => { this.renderer.render(this.scene, this.camera); ctx.clearRect(0, 0, W, H); ctx.drawImage(el, 0, 0, W, H); return ctx.getImageData(0, 0, W, H).data; };
+    // visibilidad de la capa de dentro: con y sin ella
+    const a = grab();
+    for (const m of innerMeshes) m.visible = false;
+    const b = grab();
+    for (const m of innerMeshes) m.visible = true;
+    // profundidad (vista, metros) de cada capa por separado, codificada en color sin tono ni gamma
+    const dm = (this.depthMat ??= (() => {
+      const m = new T.MeshBasicNodeMaterial();
+      const d = positionView.z.negate().mul(50);
+      m.colorNode = vec3(floor(d).div(255), fract(d), 1);
+      m.toneMapped = false;
+      m.side = T.DoubleSide;
+      return m;
+    })());
+    const vis = new Map<T.Object3D, boolean>();
+    this.scene.traverse((o) => vis.set(o, o.visible));
+    const only = (keep: T.Object3D[]) => {
+      const ks = new Set(keep);
+      this.scene.traverse((o) => { if ((o as T.Mesh).isMesh || (o as T.Points).isPoints || (o as T.Sprite).isSprite) o.visible = ks.has(o); });
+    };
+    const bg = this.scene.background, tm = this.renderer.toneMapping, cs = this.renderer.outputColorSpace;
+    this.scene.background = null; this.scene.overrideMaterial = dm;
+    this.renderer.toneMapping = T.NoToneMapping; this.renderer.outputColorSpace = T.LinearSRGBColorSpace;
+    let dIn: Uint8ClampedArray, dOut: Uint8ClampedArray;
+    try {
+      only(innerMeshes); dIn = grab();
+      only(outerMeshes); dOut = grab();
+    } finally {
+      this.scene.overrideMaterial = null; this.scene.background = bg;
+      this.renderer.toneMapping = tm; this.renderer.outputColorSpace = cs;
+      for (const [o, v] of vis) o.visible = v;
+      this.syncHide(p);
+    }
+    const depth = (d: Uint8ClampedArray, i: number) => (d[i + 3]! > 250 ? (d[i]! + d[i + 1]! / 255) / 50 : NaN);
+    // la piel de las manos no va debajo de nada (cuelgan por delante del abrigo): fuera de la cuenta
+    const zones: [number, number, number][] = [];
+    if (inner === 'body') {
+      const sk = p.body.skeleton;
+      for (const n of ['L_Hand', 'R_Hand', 'L_Finger2', 'R_Finger2']) {
+        const bn = sk.bones.find((x) => x.name === `Bip01_${n}`);
+        if (!bn) continue;
+        const w = bn.getWorldPosition(new T.Vector3()), e = w.clone().add(new T.Vector3(0.075, 0, 0));
+        w.project(this.camera); e.project(this.camera);
+        zones.push([(w.x * 0.5 + 0.5) * W, (0.5 - w.y * 0.5) * H, Math.abs(e.x - w.x) * 0.5 * W]);
+      }
+    }
+    const leak = new Uint8Array(W * H);
+    let visible = 0;
+    for (let k = 0; k < W * H; k++) {
+      const i = k * 4;
+      const x = k % W, y = (k - x) / W;
+      if (zones.some(([zx, zy, r]) => (x - zx) ** 2 + (y - zy) ** 2 < r * r)) continue;
+      if (Math.abs(a[i]! - b[i]!) + Math.abs(a[i + 1]! - b[i + 1]!) + Math.abs(a[i + 2]! - b[i + 2]!) <= 24) continue;
+      visible++;
+      const di = depth(dIn, i), dO = depth(dOut, i);
+      if (dO - di > -0.002 && dO - di < gap) leak[k] = 1;
+    }
+    let px = 0;
+    const box = [W, H, 0, 0];
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const k = y * W + x;
+      // erosión: las líneas de 1–2 px (bordes de bocas y costuras, donde el forro queda cerca) no cuentan
+      if (leak[k] && leak[k - 1]! + leak[k + 1]! + leak[k - W]! + leak[k + W]! >= 4) {
+        px++;
+        box[0] = Math.min(box[0]!, x); box[1] = Math.min(box[1]!, y); box[2] = Math.max(box[2]!, x); box[3] = Math.max(box[3]!, y);
+      }
+    }
+    // caja de lo atravesado en fracciones de la imagen (para localizarlo)
+    return { px, visible, box: px ? [box[0]! / W, box[1]! / H, box[2]! / W, box[3]! / H].map((v) => +v.toFixed(2)) : null };
   }
 
   stats() {

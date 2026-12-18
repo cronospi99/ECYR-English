@@ -8,6 +8,27 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WEAR THEM!: SEGUNDA PASADA DE ROPA Y ACCESORIOS
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Tenis más realistas: horma que sigue el pie, suela de goma con canto,
+    paneles, cordones cruzados con lazada, lengüeta y cuello acolchado.
+  • Sandalias rehechas: suela fina con arco, tiras en dedos, empeine,
+    tobillo y talón con hebilla; ninguna tira flota ni se mete en el pie.
+  • Gorro de lana natural: deja ver la frente y queda sobre las cejas.
+    Gorra con 6 paneles y visera curva; sombrero de sol ajustado a la
+    cabeza; diadema y orejeras pegadas al cráneo.
+  • El bolso queda dentro de la mano cerrada; sin arruga en la axila del
+    abrigo; bufanda y mitones más proporcionados; el bajo del jean ya no
+    muestra el punteado amarillo.
+  • Nueva revisión automática que busca ropa atravesada en 270 vistas
+    (frente, lado, espalda y en movimiento): 0 casos.
+  • Detalles pendientes: la bufanda se abre un poco sobre los hombros y
+    con el impermeable del hombre asoma una manchita de la sudadera.
+
+======================================================================
 DICIEMBRE 2026 — HOJA DE RUTA EN EL PANEL DE ADMINISTRACIÓN
 ======================================================================
 

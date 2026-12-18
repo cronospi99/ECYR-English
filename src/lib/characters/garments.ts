@@ -1716,7 +1716,7 @@ function faceOut(verts: { p: T.Vector3 }[], tri: number[], from: number, ctr: T.
  * Bufanda de punto enrollada: dos vueltas planas y blandas (la de arriba monta sobre la de abajo y se ciñe al
  * cuello), un nudo delante a un lado y dos caídas de distinto largo que bajan pegadas al pecho, con flecos.
  */
-export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeometry[]; inside?: T.BufferGeometry[] }): { wraps: T.BufferGeometry; ends: T.BufferGeometry } {
+export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeometry[]; inside?: T.BufferGeometry[]; /** grosor del punto (1 = el de siempre) */ bulk?: number }): { wraps: T.BufferGeometry; ends: T.BufferGeometry } {
   const m = body.marks;
   // superficie de lo que va debajo (abrigo, jersey): radio máximo por ángulo y altura, alrededor del cuello
   const UB = 72, UY0 = m.neckY - 0.42, UY1 = m.neckY + 0.04, UYS = 0.006, UNY = Math.ceil((UY1 - UY0) / UYS) + 1;
@@ -1809,7 +1809,8 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
   };
   const easeLow = o.outer ? 0.034 : 0.014, easeHigh = o.outer ? 0.016 : 0.006;
   // tela de punto gruesa: vueltas con cuerpo (no una cinta plana)
-  const tL = 0.018, tH = 0.016, hL = 0.034, hH = 0.032;
+  const bk = o.bulk ?? 1;
+  const tL = 0.018 * bk, tH = 0.016 * bk, hL = 0.034 * (0.6 + 0.4 * bk), hH = 0.032 * (0.6 + 0.4 * bk);
   const lowR = new Float32Array(SEG);
   type Wrap = { y: number; h: number; t: number; drop: number; tilt: number; flare: number; tuck: (k: number) => number; r0: (k: number, th: number) => number; prof: typeof pLow; phase: number; w: Float32Array; rest?: boolean };
   const lift = new Float32Array(SEG);
@@ -2003,8 +2004,8 @@ export function scarf(body: BodyIndex, o: { outer: boolean; under?: T.BufferGeom
   // las caídas salen de debajo de la vuelta de arriba (el arranque queda escondido dentro)
   zKnot -= 0.016;
   const x0 = 0.026;
-  ribbon(x0 + 0.03, m.neckY - 0.03, m.neckY - 0.3, -0.008, 0.031, 0.0125, 0.012, 1.3, true);
-  ribbon(x0, m.neckY - 0.025, m.neckY - 0.37, 0, 0.033, 0.0135, 0.008, 0.2, true);
+  ribbon(x0 + 0.03, m.neckY - 0.03, m.neckY - 0.3, -0.008, 0.031, 0.0125 * bk, 0.012, 1.3, true);
+  ribbon(x0, m.neckY - 0.025, m.neckY - 0.37, 0, 0.033, 0.0135 * bk, 0.008, 0.2, true);
   const ends = emit(body, ev, et, new Float32Array(ev.length).fill(1));
   return { wraps, ends };
 }

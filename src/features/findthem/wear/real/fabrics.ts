@@ -165,26 +165,11 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
       break;
     }
     case 'sneaker': {
-      // suela de goma (borde inferior), puntera y malla del empeine
-      const sole = ss(0.034, 0.028, p.y) as N;
+      // malla técnica del empeine (los refuerzos, franjas y suela son piezas aparte)
       const mesh = sin(p.x.mul(900)).mul(sin(p.z.mul(900))).abs() as N;
-      const stripe = ss(0.004, 0.002, abs(p.y.sub(0.05).sub(p.z.mul(0.25)))) as N;
-      base = mix(mix(base, base.mul(0.82), mesh.mul(0.25)), vec3(0.86, 0.85, 0.82), sole) as V3;
-      base = mix(base, vec3(0.06, 0.18, 0.42), stripe.mul(float(1).sub(sole))) as V3;
-      height = mesh.mul(0.5).sub(sole.mul(0.3)) as N;
-      if (o.body.toeZ !== undefined && o.body.heelZ !== undefined) {
-        // puntera de piel lisa (gris claro) y contrafuerte del talón (azul marino), con su pespunte
-        const tz = o.body.toeZ - 0.055, hz = o.body.heelZ + 0.06;
-        const toe = ss(tz - 0.003, tz + 0.003, p.z).mul(float(1).sub(sole)) as N;
-        const heel = ss(hz + 0.003, hz - 0.003, p.z).mul(float(1).sub(sole)) as N;
-        const seam = ss(0.0014, 0.0005, abs(p.z.sub(tz - 0.004))).add(ss(0.0014, 0.0005, abs(p.z.sub(hz + 0.004)))).mul(float(1).sub(sole)) as N;
-        base = mix(base, vec3(0.8, 0.8, 0.79), toe) as V3;
-        base = mix(base, vec3(0.08, 0.13, 0.27), heel) as V3;
-        base = base.mul(float(1).sub(seam.mul(0.35))) as V3;
-        height = mix(height, float(0.1), toe.add(heel).min(1)).sub(seam.mul(0.6)) as N;
-        rough = mix(rough, float(0.45), toe.add(heel).min(1)) as N;
-      }
-      rough = mix(rough, float(0.85), sole) as N;
+      const fine = sin(p.y.mul(1500).add(p.x.mul(700))).abs() as N;
+      base = mix(base, base.mul(0.84), mesh.mul(0.22).add(fine.mul(0.05))) as V3;
+      height = mesh.mul(0.5).add(fine.mul(0.15)) as N;
       break;
     }
     case 'sole': case 'rubber': {
@@ -245,7 +230,9 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
     const stitchLine = ss(0.0018, 0.0006, abs(e.sub(0.011))) as N;
     const dash = step(0.45, fract(p.x.add(p.y).add(p.z).mul(220))) as N;
     const thread = d.jeans ? vec3(0.75, 0.48, 0.16) : base.mul(0.72);
-    base = mix(base, thread as V3, stitchLine.mul(dash).mul(0.9)) as V3;
+    // en el bajo del jean el pespunte va en tono (el naranja a rayas sobre el tenis parecía un borde punteado)
+    const loud = d.jeans ? step(hipY - 0.2, p.y) : float(1);
+    base = mix(base, mix(base.mul(0.8), thread as V3, loud) as V3, stitchLine.mul(dash).mul(0.9)) as V3;
     height = height.sub(stitchLine.mul(0.6)) as N;
     // doblez del dobladillo: banda algo más clara y abultada
     const hem = ss(0.02, 0.012, e) as N;
@@ -316,7 +303,8 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
     m.opacity = o.fabric === 'lens' ? 0.88 : 0.14;
     m.side = T.DoubleSide;
   }
-  if (o.fabric === 'straw' || o.fabric === 'canvas' || o.fabric === 'silk') m.side = T.DoubleSide;
+  // el tenis está abierto por la boca: por dentro se ve su forro
+  if (o.fabric === 'straw' || o.fabric === 'canvas' || o.fabric === 'silk' || o.fabric === 'sneaker') m.side = T.DoubleSide;
 
   return { material: m, color: colorU as unknown as { value: T.Color }, progress: progU as unknown as { value: number } };
 }

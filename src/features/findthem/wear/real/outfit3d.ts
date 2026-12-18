@@ -8,7 +8,7 @@
 import * as T from 'three';
 import type { Traits, WearColor } from '../../traits';
 import {
-  Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, radialProfile, rigid, ring, roundedBox, section, shell, skirt, tube,
+  Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, mitten, scarf, collar, edgeRib, lathe, merge, radialProfile, rigid, ring, roundedBox, section, shell, skirt, tube,
   type BodyIndex, type Constraint,
 } from '@/lib/characters/garments';
 
@@ -236,7 +236,7 @@ function alongOwnNormal(body: BodyIndex, g: T.BufferGeometry, before: Float32Arr
     const sg = along >= 0 ? 1 : -1;
     d[i * 3] = nx * s * sg; d[i * 3 + 1] = ny * s * sg; d[i * 3 + 2] = nz * s * sg;
   }
-  for (let pass = 0; pass < 2; pass++) {
+  for (let pass = 0; pass < 8; pass++) {
     const o = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       const L = nb[i]!;
@@ -252,6 +252,14 @@ function alongOwnNormal(body: BodyIndex, g: T.BufferGeometry, before: Float32Arr
     d = o;
   }
   const v = new T.Vector3();
+  // en la axila no se separa (ahí la tela del abrigo se plegaba en una arruga; lo de debajo ya va metido con tuck)
+  const pits = (['L', 'R'] as const).map((sd) => body.marks.arm[sd][0]!.clone().add(new T.Vector3(0, -0.075, 0)));
+  for (let i = 0; i < n; i++) {
+    let near = Infinity;
+    for (const q of pits) near = Math.min(near, Math.hypot(before[i * 3]! - q.x, before[i * 3 + 1]! - q.y, (before[i * 3 + 2]! - q.z) * 0.7));
+    const k = smooth01(0.035, 0.1, near);
+    d[i * 3] *= k; d[i * 3 + 1] *= k; d[i * 3 + 2] *= k;
+  }
   for (let i = 0; i < n; i++) {
     v.set(before[i * 3]! + d[i * 3]!, before[i * 3 + 1]! + d[i * 3 + 1]!, before[i * 3 + 2]! + d[i * 3 + 2]!);
     bind.setXYZ(i, v.x, v.y, v.z);
@@ -323,7 +331,7 @@ function bottomParts(body: BodyIndex, t: Traits, shoes: Part[] = []): Part[] {
   const sk = `-${t.shoes}${t.winterBoots ? 'w' : ''}`;
   // bajo recto: un corte horizontal sobre el tobillo (la isolínea de la pierna baja hasta el talón y dejaba el bajo
   // mellado); dentro de la bota, el corte de siempre
-  const hemCut = (foot: number): Constraint[] => (foot < 1.9 ? [Z.legUpTo(foot)] : [Z.legUpTo(t.shoes === 'sandals' ? 2.12 : 2.35), Z.above(ground(body) + (t.shoes === 'sandals' ? 0.055 : 0.048))]);
+  const hemCut = (foot: number): Constraint[] => (foot < 1.9 ? [Z.legUpTo(foot)] : [Z.legUpTo(2.35), Z.above(ground(body) + (t.shoes === 'sandals' ? 0.108 : 0.048))]);
   const over = (g: T.BufferGeometry | null) => {
     if (g && sg.length && !g.userData.cleared) { clearOver(body, g, sg, { margin: 0.005, thick: 0.003, max: 0.025 }); g.userData.cleared = true; }
     return g;
@@ -642,37 +650,6 @@ function shoe(body: BodyIndex, key: string, o: { off: number; soleH: number; col
   return { upper, sole, lace, rim };
 }
 
-/**
- * Tiras de sandalia sobre la horma del pie: una ancha sobre los dedos y otra sobre el empeine. Cada tira es una cinta de sección redondeada que sigue el pie por fuera
- * (a 3 mm de la piel) de un canto de la suela al otro. El pie queda a la vista (los dedos, entre las tiras).
- */
-function sandalStraps(body: BodyIndex, sd: 'L' | 'R', soleTop: number): T.BufferGeometry {
-  const last = footLast(body, sd), sh = lastShape(body, sd);
-  const feet = last.feet.map((i) => ({ u: (body.pos[i * 3]! * last.dir.x + body.pos[i * 3 + 2]! * last.dir.z - last.t0) / last.L, l: body.pos[i * 3]! * last.lat.x + body.pos[i * 3 + 2]! * last.lat.z, y: body.pos[i * 3 + 1]! }));
-  const P = (u: number, l: number, y: number) => last.dir.clone().multiplyScalar(last.t0 + u * last.L).addScaledVector(last.lat, l).setY(y);
-  const across = (u0: number, w: number) => {
-    const cx = atU(sh.cx, u0), hw = atU(sh.hw, u0);
-    const S = 13, pts: T.Vector3[] = [];
-    const prof: number[] = [];
-    for (let k = 0; k <= S; k++) {
-      const l = cx - hw + (2 * hw * k) / S;
-      let y = -Infinity;
-      // (sin subir por el tobillo: solo el pie, por debajo de 5,5 cm sobre la suela)
-      for (const f of feet) if (Math.abs(f.u - u0) < 0.035 && Math.abs(f.l - l) < hw / S + 0.004 && f.y < soleTop + 0.055) y = Math.max(y, f.y);
-      prof.push(y);
-    }
-    // huecos y suavizado (sin bajar de la piel)
-    for (let k = 0; k <= S; k++) if (!isFinite(prof[k]!)) prof[k] = soleTop + 0.01;
-    for (let it = 0; it < 3; it++) { const q = prof.slice(); for (let k = 1; k < S; k++) prof[k] = Math.max(q[k]!, (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4); }
-    pts.push(P(u0, cx - hw - 0.004, soleTop - 0.002));
-    for (let k = 1; k < S; k++) pts.push(P(u0, cx - hw + (2 * hw * k) / S, prof[k]! + 0.0032));
-    pts.push(P(u0, cx + hw + 0.004, soleTop - 0.002));
-    const c = P(u0, cx, soleTop);
-    return ribbon(pts, (p) => p.clone().sub(c).normalize(), w, 0.0032, { segs: 36 });
-  };
-  return merge([across(0.73, 0.026), across(0.56, 0.022)]);
-}
-
 /** Dos piezas rígidas (pie izquierdo y derecho), cada una pegada a su hueso, en una sola geometría. */
 function rigidPair(body: BodyIndex, per: { sd: 'L' | 'R'; geo: T.BufferGeometry }[]) {
   const gs = per.map((x) => rigid(body, x.geo, [[`${x.sd}_Foot`, 1]]));
@@ -961,22 +938,412 @@ function furCuff(body: BodyIndex, tops: ReturnType<typeof bootPair>['tops'], nea
   return skinnedFromBody(body, pos, tri, near);
 }
 
+// ───────────────────────────── tenis ─────────────────────────────
+
+/**
+ * Tenis paramétrico sobre la horma de cada pie. Las secciones van del talón (u = 0) a la punta (u = 1), con el
+ * talón y la puntera redondeados por fuera de ese rango, y su contorno es una superelipse. La boca y la ranura de
+ * los cordones son cortes de esas secciones (ángulo `ac`): por encima de la línea del cuello en el talón y dentro
+ * de la ranura en el empeine. Todas las piezas salen de esa superficie: empeine, refuerzos (puntera, talón,
+ * ojaleras), franjas laterales, cuello acolchado, lengüeta, ojales y cordones cruzados.
+ */
+const SNK = { U0: 0.4, U1: 0.66, OFF: 0.0055, EB: 2 / 6, TAPER: 0.16 };
+
+function sneakerModel(body: BodyIndex, sd: 'L' | 'R') {
+  const last = footLast(body, sd), sh = lastShape(body, sd), g0 = ground(body);
+  const { U0, U1, OFF, EB, TAPER } = SNK;
+  // sección más redonda hacia la puntera (en el talón, paredes rectas)
+  const et = (u: number) => 2 / (2.6 - 0.55 * smooth01(0.6, 1, u));
+  const L = last.L, uh = 0.011 / L, ut = 0.02 / L;
+  const medial = sd === 'L' ? -1 : 1;
+  const uc = (u: number) => Math.min(1, Math.max(0, u));
+  /** Lados de la sección (más estrecha en el arco, por dentro; talón y puntera redondeados). */
+  const span = (u: number, extra: number): [number, number] => {
+    const cx = atU(sh.cx, uc(u)), hw0 = atU(sh.hw, uc(u)), hw = hw0 + extra;
+    let lo = cx - hw, hi = cx + hw;
+    const arch = 0.2 * hw0 * Math.exp(-(((u - 0.42) / 0.13) ** 2));
+    if (medial < 0) lo += arch; else hi -= arch;
+    // la puntera se afina hacia la punta (en planta) y acaba redonda
+    let k = 1 - 0.13 * smooth01(0.7, 1, u);
+    if (u < 0) k = Math.sqrt(Math.max(0, 1 - (u / uh) ** 2));
+    else if (u > 1) k *= Math.pow(Math.max(0, 1 - ((u - 1) / ut) ** 2), 0.4);
+    const m = (lo + hi) / 2, h = ((hi - lo) / 2) * k;
+    return [m - h, m + h];
+  };
+  // suela: más gruesa en el talón, con la puntera levantada
+  const spring = (u: number) => 0.012 * smooth01(0.7, 1 + ut, u) ** 2;
+  const soleTop = (u: number) => g0 + 0.021 + 0.009 * (1 - smooth01(0.2, 0.55, u)) + spring(u);
+  const soleBot = (u: number) => g0 - 0.0008 + spring(u) * 0.92;
+  // empeine: sigue el pie hasta la bola y baja a una puntera fina
+  const ft = (u: number) => atU(sh.top, uc(u)) + 0.006;
+  const box = (u: number) => soleTop(u) + 0.025 - 0.006 * smooth01(0.78, 1, u);
+  const vamp = (u: number) => { const k = smooth01(0.5, 0.8, u); return Math.max(box(u), ft(u) * (1 - k) + box(u) * k); };
+  // línea del cuello: más alta en la pestaña del talón, baja bajo el tobillo y sube hacia la lengüeta
+  const collarLine = (u: number) => g0 + 0.067 + 0.006 * (1 - smooth01(-uh, 0.1, u)) - 0.012 * Math.exp(-(((u - 0.24) / 0.09) ** 2));
+  const topRaw = (u: number) => { const k = smooth01(U0 - 0.1, U0 + 0.02, u); return Math.max(ft(u), collarLine(u) + 0.05) * (1 - k) + vamp(u) * k; };
+  const y0 = (u: number) => soleTop(u) - 0.006;
+  const yTop = (u: number) => {
+    if (u <= 1) return topRaw(u);
+    const c = Math.sqrt(Math.max(0, 1 - ((u - 1) / ut) ** 2));
+    return y0(u) + (topRaw(1) - y0(1)) * (0.12 + 0.88 * Math.pow(c, 0.6));
+  };
+  const yc = (u: number) => { const k = smooth01(U0 - 0.1, U0, u); return collarLine(u) * (1 - k) + (yTop(u) + 0.02) * k; };
+  const gap = (u: number) => {
+    if (u > U1) return 0;
+    const e0 = U1 - 0.045;
+    return 0.0105 * (u > e0 ? Math.sqrt(Math.max(0, 1 - ((u - e0) / 0.045) ** 2)) : 1);
+  };
+  const sec = (u: number) => {
+    const [lo, hi] = span(u, OFF), a = y0(u), b = yTop(u);
+    return { cx: (lo + hi) / 2, hw: (hi - lo) / 2, ym: (a + b) / 2, hh: Math.max(1e-4, (b - a) / 2) };
+  };
+  const aH = (u: number) => {
+    const { ym, hh } = sec(u), yv = yc(u);
+    return yv >= ym + hh ? Math.PI / 2 : Math.asin(Math.pow(Math.max(0, (yv - ym) / hh), 1 / et(u)));
+  };
+  const aG = (u: number) => {
+    const g = gap(u), { hw } = sec(u);
+    return g > 0 && hw > 1e-4 ? Math.acos(Math.min(1, Math.pow(g / (hw * (1 - TAPER)), 1 / et(u)))) : Math.PI / 2;
+  };
+  /** Medio ángulo que queda de la sección (π/2 = cerrada). */
+  const ac = (u: number) => Math.min(aH(u), aG(u));
+  const at = (u: number, a: number, off = 0) => {
+    const { cx, hw, ym, hh } = sec(u);
+    const s = Math.sin(a), co = Math.cos(a), e = s >= 0 ? et(u) : EB;
+    const tp = s > 0 ? 1 - TAPER * s * s : 1;
+    let l = cx + hw * spow(co, e) * tp, y = ym + hh * spow(s, e);
+    if (off) { const nx = co * hh, ny = s * hw, n = Math.hypot(nx, ny) || 1; l += (nx / n) * off; y += (ny / n) * off; }
+    return last.dir.clone().multiplyScalar(last.t0 + u * L).addScaledVector(last.lat, l).setY(y);
+  };
+  /** Ángulo del costado `side` (+1 = lado +lat) a la altura y. */
+  const aAtY = (u: number, y: number, side: number) => {
+    const { ym, hh } = sec(u), s = (y - ym) / hh;
+    const a = s >= 0 ? Math.asin(Math.pow(Math.min(1, s), 1 / et(u))) : -Math.asin(Math.pow(Math.min(1, -s), 1 / EB));
+    return side > 0 ? a : Math.PI - a;
+  };
+  /** Ángulo de la parte de arriba a `l` del centro, en el costado `side`. */
+  const aAtL = (u: number, l: number, side: number) => {
+    const { hw } = sec(u);
+    const a = Math.acos(Math.min(1, Math.pow(Math.max(0, l) / Math.max(1e-4, hw * (1 - TAPER)), 1 / et(u))));
+    return side > 0 ? a : Math.PI - a;
+  };
+  // garganta: donde la ranura de los cordones toma el relevo a la boca
+  let uS = U0;
+  for (let u = U0 - 0.15; u <= U0 + 0.05; u += 0.0025) if (aH(u) < aG(u)) uS = u;
+  return { sd, last, sh, g0, L, uh, ut, uS, span, soleTop, soleBot, yTop, yc, gap, sec, ac, at, aAtY, aAtL };
+}
+type SneakerModel = ReturnType<typeof sneakerModel>;
+
+/** Malla de rejilla sobre la superficie del tenis; `f(i, j)` da (u, ángulo) de cada nudo. Normales hacia fuera. */
+function snkPatch(m: SneakerModel, R: number, C: number, f: (i: number, j: number) => [number, number], off: number) {
+  const pos: number[] = [];
+  for (let j = 0; j <= R; j++) for (let i = 0; i <= C; i++) { const [u, a] = f(i / C, j / R); const p = m.at(u, a, off); pos.push(p.x, p.y, p.z); }
+  const idx: number[] = [];
+  for (let j = 0; j < R; j++) for (let i = 0; i < C; i++) {
+    const a = j * (C + 1) + i, b = a + 1, c = a + C + 1, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  // hacia fuera: el nudo central comparado con el eje de su sección
+  const [um, am] = f(0.5, 0.5), s = m.sec(um);
+  const ctr = m.last.dir.clone().multiplyScalar(m.last.t0 + um * m.L).addScaledVector(m.last.lat, s.cx).setY(s.ym);
+  const mid = Math.floor(R / 2) * (C + 1) + Math.floor(C / 2);
+  const p = new T.Vector3().fromArray(pos, mid * 3), n = new T.Vector3().fromBufferAttribute(g.attributes.normal as T.BufferAttribute, mid);
+  const out = m.at(um, am, 0.01).sub(m.at(um, am, 0));
+  if (n.dot(out.lengthSq() > 1e-10 ? out : p.sub(ctr)) < 0) {
+    for (let q = 0; q < idx.length; q += 3) { const t = idx[q]!; idx[q] = idx[q + 2]!; idx[q + 2] = t; }
+    g.setIndex(idx);
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
+function sneakerPieces(body: BodyIndex, sd: 'L' | 'R') {
+  const m = sneakerModel(body, sd);
+  const { U0, U1 } = SNK;
+  const { last, L, uh, ut, uS } = m;
+  const cosU = (t: number) => -uh + (1 + ut + uh) * (0.5 - 0.5 * Math.cos(Math.PI * t));
+  // empeine (malla), abierto en la boca y en la ranura de los cordones
+  const shell = snkPatch(m, 72, 60, (i, j) => { const u = cosU(j), a = m.ac(u); return [u, Math.PI - a + i * (Math.PI + 2 * a)]; }, 0);
+
+  // refuerzos: puntera, contrafuerte del talón (un lado y otro) y ojaleras
+  const trim: T.BufferGeometry[] = [];
+  const utc = (a: number) => 0.7 + 0.07 * Math.max(0, Math.sin(a)) ** 2;
+  trim.push(snkPatch(m, 18, 44, (i, j) => { const a = -0.55 + i * (Math.PI + 1.1), u0 = utc(a); return [u0 + (1 + ut - u0) * Math.sin((j * Math.PI) / 2), a]; }, 0.0012));
+  for (const s of [1, -1]) {
+    trim.push(snkPatch(m, 22, 10, (i, j) => {
+      const u = -uh + j * (0.15 + 0.09 * (1 - i) + uh);
+      const yb = m.soleTop(u) - 0.004, yt = m.yc(u) - 0.0075;
+      return [u, m.aAtY(u, yb + i * (yt - yb), s)];
+    }, 0.0012));
+    trim.push(snkPatch(m, 30, 4, (i, j) => { const u = uS + j * (U1 + 0.014 - uS); return [u, m.aAtL(u, m.gap(u) + 0.0012 + i * 0.012, s)]; }, 0.0016));
+  }
+
+  // franjas laterales (dos bandas paralelas, sin marca) y ojales
+  const accent: T.BufferGeometry[] = [];
+  for (const s of [1, -1]) for (const b of [0, 1]) {
+    accent.push(snkPatch(m, 36, 3, (i, j) => {
+      const u = 0.3 + j * 0.32;
+      const yc0 = m.soleTop(u) + 0.008 + 0.006 * (1 - smooth01(0.2, 0.55, u)) + b * 0.0075;
+      return [u, m.aAtY(u, yc0 + (i * 2 - 1) * 0.0025, s)];
+    }, 0.0024));
+  }
+  const holes = [0.43, 0.48, 0.53, 0.58, 0.63];
+  const eye = (u: number, s: number) => m.at(u, m.aAtL(u, m.gap(u) + 0.0048, s), 0.0026);
+  const normalAt = (u: number, a: number) => m.at(u, a, 0.01).sub(m.at(u, a, 0)).normalize();
+  for (const u of holes) for (const s of [1, -1]) {
+    const a = m.aAtL(u, m.gap(u) + 0.0048, s);
+    const t = new T.TorusGeometry(0.0023, 0.0008, 6, 12);
+    t.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), normalAt(u, a)));
+    const p = eye(u, s);
+    t.translate(p.x, p.y, p.z);
+    accent.push(t);
+  }
+
+  // cordones cruzados entre ojales, con un tramo recto abajo y un lazo arriba
+  const lace: T.BufferGeometry[] = [];
+  const up = (u: number, h: number) => m.at(u, Math.PI / 2, h);
+  for (let k = 0; k + 1 < holes.length; k++) {
+    const ua = holes[k]!, ub = holes[k + 1]!, um = (ua + ub) / 2;
+    lace.push(tube([eye(ua, -1), up(um, 0.0042), eye(ub, 1)], 0.0015, 14, 6));
+    lace.push(tube([eye(ua, 1), up(um, 0.0052), eye(ub, -1)], 0.0015, 14, 6));
+  }
+  const uz = holes[holes.length - 1]!;
+  lace.push(tube([eye(uz, -1), up(uz, 0.0036), eye(uz, 1)], 0.0015, 10, 6));
+  {
+    const u0 = holes[0]! - 0.006, k0 = up(u0, 0.0055);
+    const fw = last.dir, lat = last.lat;
+    const loop = (s: number) => {
+      const pts: T.Vector3[] = [];
+      for (let q = 0; q <= 10; q++) {
+        const th = (q / 10) * Math.PI * 2;
+        pts.push(k0.clone().addScaledVector(lat, s * (0.009 + 0.008 * Math.cos(th + Math.PI))).addScaledVector(fw, 0.0045 * Math.sin(th)).add(new T.Vector3(0, 0.002 * (1 - Math.cos(th)), 0)));
+      }
+      return tube(pts, 0.0016, 24, 6, true);
+    };
+    lace.push(loop(1), loop(-1));
+    for (const s of [1, -1]) lace.push(tube([k0, k0.clone().addScaledVector(lat, s * 0.007).addScaledVector(fw, 0.006).add(new T.Vector3(0, -0.002, 0)), k0.clone().addScaledVector(lat, s * 0.012).addScaledVector(fw, 0.014).add(new T.Vector3(0, -0.009, 0))], 0.0015, 12, 6));
+    lace.push(new T.SphereGeometry(0.0032, 10, 8).scale(1.3, 0.8, 1).translate(k0.x, k0.y + 0.001, k0.z));
+  }
+
+  // cuello acolchado: tubo por el borde de la boca, de la garganta al talón y vuelta
+  const rows: number[] = [];
+  for (let q = 0; q <= 40; q++) rows.push(uS - q * ((uS + uh) / 40));
+  const edge = (u: number, s: number) => { const a = m.ac(u); return m.at(u, s > 0 ? a : Math.PI - a, -0.0022); };
+  const ring: T.Vector3[] = [...rows.map((u) => edge(u, 1)), ...rows.slice().reverse().slice(1).map((u) => edge(u, -1))];
+  const pts = ring.filter((p, i) => i === 0 || p.distanceTo(ring[i - 1]!) > 0.0015);
+  const collarG = tube(pts, 0.0056, 96, 10);
+
+  // lengüeta: bajo los cordones y, por la garganta, subiendo por delante del tobillo
+  const f0 = last.t0, cxS = m.sec(uS).cx, fw = last.dir, lat = last.lat;
+  const P = (f: number, l: number, y: number) => fw.clone().multiplyScalar(f).addScaledVector(lat, l).setY(y);
+  const tPath: T.Vector3[] = [
+    P(f0 + (U1 - 0.035) * L, m.sec(U1 - 0.035).cx, m.yTop(U1 - 0.035) - 0.004),
+    P(f0 + (U0 + 0.08) * L, m.sec(U0 + 0.08).cx, m.yTop(U0 + 0.08) - 0.0035),
+    P(f0 + uS * L, cxS, m.yTop(uS) - 0.001),
+  ];
+  const yS = m.yTop(uS);
+  let fPrev = f0 + uS * L;
+  for (let y = yS + 0.006; y <= Math.max(m.g0 + 0.118, yS + 0.026); y += 0.005) {
+    let f = -Infinity;
+    for (let i = 0; i < body.n; i++) {
+      if ((body.pos[i * 3]! >= 0) !== (sd === 'L') || body.legS[i]! < 1.5 || body.legS[i]! > 2.35) continue;
+      const x = body.pos[i * 3]!, z = body.pos[i * 3 + 2]!, yy = body.pos[i * 3 + 1]!;
+      if (Math.abs(yy - y) > 0.013 || Math.abs(x * lat.x + z * lat.z - cxS) > 0.022) continue;
+      const fi = x * fw.x + z * fw.z;
+      if (fi < f0 + (uS + 0.05) * L) f = Math.max(f, fi);
+    }
+    if (!isFinite(f)) continue;
+    fPrev = Math.min(fPrev, f + 0.0065);
+    tPath.push(P(fPrev, cxS, y));
+  }
+  const tongue = ribbon(tPath, (p) => {
+    const k = smooth01(yS - 0.006, yS + 0.02, p.y);
+    return new T.Vector3(0, 1, 0).multiplyScalar(1 - k).addScaledVector(fw, k).normalize();
+  }, 0.036, 0.005, { segs: 48, cap: true });
+
+  // suela: canto de goma algo más ancho que el empeine
+  const sole = loft(last, (u) => {
+    const [lo, hi] = m.span(u, SNK.OFF + 0.0032);
+    return { lo, hi, y0: m.soleBot(u), y1: m.soleTop(u) + 0.0008, pTop: 8, pBot: 14, taper: 0.04 };
+  }, { heel: uh * L + 0.003, toe: ut * L + 0.003, round: true });
+
+  // dentro del tenis no se dibuja el pie (ni los dedos, ni el talón bajo el cuello)
+  const cover: number[] = [];
+  for (let i = 0; i < body.n; i++) {
+    if (body.legS[i]! < 1.4 || (body.pos[i * 3]! >= 0) !== (sd === 'L')) continue;
+    const x = body.pos[i * 3]!, z = body.pos[i * 3 + 2]!, y = body.pos[i * 3 + 1]!;
+    const u = (x * fw.x + z * fw.z - f0) / L;
+    if (body.legS[i]! > 2.25 || (u >= uS ? y < m.yTop(Math.min(1, u)) - 0.002 : y < m.yc(Math.max(-uh, u)) - 0.012)) cover.push(i);
+  }
+  return { sd, cover, upper: merge([shell, tongue]), sole, trim: merge(trim), accent: merge(accent), collar: collarG, laces: merge(lace) };
+}
+
+/** Tenis de los dos pies (piezas por material), en caché por personaje. */
+function sneakers(body: BodyIndex) {
+  return geo(body, 'sneakers-v5', () => {
+    const per = (['L', 'R'] as const).map((sd) => sneakerPieces(body, sd));
+    const pair = (k: 'upper' | 'sole' | 'trim' | 'accent' | 'collar' | 'laces') => rigidPair(body, per.map((p) => ({ sd: p.sd, geo: p[k] })));
+    const upper = pair('upper');
+    upper.userData.cover = Uint32Array.from(per.flatMap((p) => p.cover));
+    return { upper, sole: pair('sole'), trim: pair('trim'), accent: pair('accent'), collar: pair('collar'), laces: pair('laces') };
+  });
+}
+
+/** Puntos de un anillo alrededor del tobillo a la altura y, a `clear` de la piel (solo el tobillo, no el empeine). */
+function ankleRing(body: BodyIndex, sd: 'L' | 'R', y: number, clear: number, K = 40, uMax = 0.4): T.Vector3[] {
+  const pts: [number, number][] = [];
+  const last = footLast(body, sd);
+  for (let band = 0.008; pts.length < 12 && band < 0.04; band += 0.008) {
+    pts.length = 0;
+    for (let i = 0; i < body.n; i++) {
+      if (body.legS[i]! < 1.4 || (body.pos[i * 3]! >= 0) !== (sd === 'L') || Math.abs(body.pos[i * 3 + 1]! - y) > band) continue;
+      const u = (body.pos[i * 3]! * last.dir.x + body.pos[i * 3 + 2]! * last.dir.z - last.t0) / last.L;
+      if (u > uMax) continue;
+      pts.push([body.pos[i * 3]!, body.pos[i * 3 + 2]!]);
+    }
+  }
+  let cx = 0, cz = 0;
+  for (const [x, z] of pts) { cx += x; cz += z; }
+  cx /= Math.max(1, pts.length); cz /= Math.max(1, pts.length);
+  const R = new Float32Array(K).fill(-1);
+  for (const [x, z] of pts) {
+    const k = ((Math.round((Math.atan2(z - cz, x - cx) / (Math.PI * 2)) * K) % K) + K) % K;
+    R[k] = Math.max(R[k]!, Math.hypot(x - cx, z - cz));
+  }
+  const mean = R.reduce((a, b) => a + Math.max(0, b), 0) / Math.max(1, R.filter((x) => x > 0).length) || 0.04;
+  for (let k = 0; k < K; k++) if (R[k]! <= 0) R[k] = mean;
+  // contorno convexo (sin entrantes: una tira tensa no se mete en los huecos) y suavizado
+  {
+    const P2 = Array.from(R, (r, k) => [cx + Math.cos((k / K) * Math.PI * 2) * r, cz + Math.sin((k / K) * Math.PI * 2) * r] as [number, number]);
+    const pts2 = P2.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o: number[], a: number[], b: number[]) => (a[0]! - o[0]!) * (b[1]! - o[1]!) - (a[1]! - o[1]!) * (b[0]! - o[0]!);
+    const lo: [number, number][] = [], up: [number, number][] = [];
+    for (const p of pts2) { while (lo.length >= 2 && cr(lo[lo.length - 2]!, lo[lo.length - 1]!, p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of pts2.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2]!, up[up.length - 1]!, p) <= 0) up.pop(); up.push(p); }
+    const hull = [...lo.slice(0, -1), ...up.slice(0, -1)];
+    for (let k = 0; k < K; k++) {
+      const a = (k / K) * Math.PI * 2, dx = Math.cos(a), dz = Math.sin(a);
+      let best = R[k]!;
+      for (let h = 0; h < hull.length; h++) {
+        const p = hull[h]!, q = hull[(h + 1) % hull.length]!;
+        const ex = q[0] - p[0], ez = q[1] - p[1], den = dx * ez - dz * ex;
+        if (Math.abs(den) < 1e-9) continue;
+        const t = ((p[0] - cx) * ez - (p[1] - cz) * ex) / den, s = ((p[0] - cx) * dz - (p[1] - cz) * dx) / den;
+        if (t > 0 && s >= -1e-6 && s <= 1 + 1e-6) best = Math.max(best, t);
+      }
+      R[k] = best;
+    }
+  }
+  for (let it = 0; it < 6; it++) { const q = R.slice(); for (let k = 0; k < K; k++) R[k] = Math.max(q[k]!, (q[(k + K - 1) % K]! + 2 * q[k]! + q[(k + 1) % K]!) / 4); }
+  const out: T.Vector3[] = [];
+  for (let k = 0; k < K; k++) { const a = (k / K) * Math.PI * 2; out.push(new T.Vector3(cx + Math.cos(a) * (R[k]! + clear), y, cz + Math.sin(a) * (R[k]! + clear))); }
+  return out;
+}
+
+/**
+ * Sandalia: plantilla fina con la forma del pie (dedos anchos, arco marcado, sin que el pie sobresalga), una tira
+ * ancha sobre los dedos, otra sobre el empeine, tira al tobillo con hebilla y talonera que la une a la suela.
+ * Cada tira es un arco limpio y simétrico que pasa justo por fuera del punto más alto del pie en esa sección.
+ */
+function sandalPieces(body: BodyIndex, sd: 'L' | 'R') {
+  const last = footLast(body, sd), sh = lastShape(body, sd), g0 = ground(body), L = last.L;
+  const medial = sd === 'L' ? -1 : 1, fw = last.dir, lat = last.lat;
+  const uc = (u: number) => Math.min(1, Math.max(0, u));
+  const span = (u: number, extra: number): [number, number] => {
+    const cx = atU(sh.cx, uc(u)), hw0 = atU(sh.hw, uc(u)), hw = hw0 + extra;
+    let lo = cx - hw, hi = cx + hw;
+    const arch = 0.16 * hw0 * Math.exp(-(((u - 0.42) / 0.12) ** 2));
+    if (medial < 0) lo += arch; else hi -= arch;
+    return [lo, hi];
+  };
+  const soleTop = (u: number) => g0 + 0.009 + 0.006 * (1 - smooth01(0.15, 0.5, u)) + 0.003 * smooth01(0.8, 1, u) ** 2;
+  const sole = loft(last, (u) => {
+    const [lo, hi] = span(u, 0.0062);
+    return { lo, hi, y0: g0 - 0.0008 + 0.003 * smooth01(0.8, 1, u) ** 2, y1: soleTop(u), pTop: 10, pBot: 14, taper: 0.02 };
+  }, { heel: 0.009, toe: 0.013, round: true });
+  const P = (u: number, l: number, y: number) => fw.clone().multiplyScalar(last.t0 + u * L).addScaledVector(lat, l).setY(y);
+  const feet = last.feet.map((i) => ({ u: (body.pos[i * 3]! * fw.x + body.pos[i * 3 + 2]! * fw.z - last.t0) / L, l: body.pos[i * 3]! * lat.x + body.pos[i * 3 + 2]! * lat.z, y: body.pos[i * 3 + 1]! }));
+  // tira de lado a lado: superelipse por fuera de todo el pie cercano (4 mm de holgura)
+  const across = (u0: number, w: number) => {
+    const [lo, hi] = span(u0, 0.0045), cx = (lo + hi) / 2, hw = (hi - lo) / 2, base = soleTop(u0) - 0.001, pe = 2.6;
+    let H = 0.012;
+    for (const f of feet) {
+      if (Math.abs(f.u - u0) > (w / L) * 0.5 + 0.012) continue;
+      const t = Math.min(0.94, Math.abs(f.l - cx) / hw);
+      H = Math.max(H, (f.y + 0.0028 - base) / Math.pow(1 - Math.pow(t, pe), 1 / pe));
+    }
+    const pts: T.Vector3[] = [];
+    for (let k = 0; k <= 24; k++) {
+      const a = Math.PI * (k / 24), c = Math.cos(a), s = Math.sin(a);
+      pts.push(P(u0, cx + hw * Math.sign(c) * Math.pow(Math.abs(c), 2 / pe), base + H * Math.pow(s, 2 / pe)));
+    }
+    const ctr = P(u0, cx, base);
+    return ribbon(pts, (p) => p.clone().sub(ctr).normalize(), w, 0.0032, { segs: 40 });
+  };
+  // tira al tobillo y talonera
+  const ya = g0 + 0.088;
+  const ring = ankleRing(body, sd, ya, 0.0035, 48, 1);
+  const rc = ring.reduce((a, p) => a.add(p), new T.Vector3()).divideScalar(ring.length);
+  const ankle = ribbon([...ring, ring[0]!, ring[1]!], (p) => p.clone().sub(rc).setY(0).normalize(), 0.011, 0.003, { segs: 80 });
+  let back = ring[0]!, lateralPt = ring[0]!;
+  for (const p of ring) {
+    if (p.dot(fw) < back.dot(fw)) back = p;
+    if (p.dot(lat) * -medial > lateralPt.dot(lat) * -medial) lateralPt = p;
+  }
+  const hp: T.Vector3[] = [];
+  const cxB = atU(sh.cx, 0.02);
+  for (const y of [soleTop(0) + 0.002, g0 + 0.03, g0 + 0.05]) {
+    let f = Infinity;
+    for (let i = 0; i < body.n; i++) {
+      if ((body.pos[i * 3]! >= 0) !== (sd === 'L') || body.legS[i]! < 1.4 || Math.abs(body.pos[i * 3 + 1]! - y) > 0.012) continue;
+      const l = body.pos[i * 3]! * lat.x + body.pos[i * 3 + 2]! * lat.z;
+      if (Math.abs(l - cxB) > 0.02) continue;
+      f = Math.min(f, body.pos[i * 3]! * fw.x + body.pos[i * 3 + 2]! * fw.z);
+    }
+    if (isFinite(f)) hp.push(fw.clone().multiplyScalar(f - 0.0035).addScaledVector(lat, cxB).setY(y));
+  }
+  hp.push(back.clone());
+  const heelStrap = ribbon(hp, () => fw.clone().negate(), 0.013, 0.003, { segs: 24 });
+  const buckleDir = lateralPt.clone().sub(rc).setY(0).normalize();
+  const buckle = new T.BoxGeometry(0.013, 0.011, 0.0025);
+  buckle.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), buckleDir));
+  const bp = lateralPt.clone().addScaledVector(buckleDir, 0.0028);
+  buckle.translate(bp.x, bp.y, bp.z);
+  return { sd, sole, straps: merge([across(0.74, 0.02), across(0.53, 0.017), ankle, heelStrap]), buckle };
+}
+
+function sandals(body: BodyIndex) {
+  return geo(body, 'sandals-v7', () => {
+    const per = (['L', 'R'] as const).map((sd) => sandalPieces(body, sd));
+    const pair = (k: 'sole' | 'straps' | 'buckle') => rigidPair(body, per.map((p) => ({ sd: p.sd, geo: p[k] })));
+    return { sole: pair('sole'), straps: pair('straps'), buckle: pair('buckle') };
+  });
+}
+
 function shoeParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.shoes === 'sneakers') {
     // tenis blancos: empeine de malla con franjas, puntera alta, suela gruesa con canto de goma, cordones y boca acolchada
-    const s = shoe(body, 'sneakers', { off: 0.007, soleH: 0.026, collar: 0, toeBox: 0.034, lace: true, rim: 0.0062 });
-    if (s.upper) parts.push({ geo: s.upper, fabric: 'sneaker', color: 0xf4f4f2 });
-    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0xf1eee6 });
-    if (s.lace) parts.push({ geo: s.lace, fabric: 'cotton', color: 0xfafaf8 });
-    if (s.rim) parts.push({ geo: s.rim, fabric: 'sneaker', color: 0x2c3a5c });
+    const s = sneakers(body);
+    if (s) {
+      parts.push({ geo: s.upper, fabric: 'sneaker', color: 0xf4f4f2 });
+      parts.push({ geo: s.sole, fabric: 'sole', color: 0xf1eee6 });
+      parts.push({ geo: s.trim, fabric: 'leather', color: 0xdcdfe5 });
+      parts.push({ geo: s.accent, fabric: 'leather', color: 0x1f2d55 });
+      parts.push({ geo: s.collar, fabric: 'sneaker', color: 0x1f2d55 });
+      parts.push({ geo: s.laces, fabric: 'cotton', color: 0xfafaf8 });
+    }
   } else if (t.shoes === 'sandals') {
-    const g0 = ground(body);
-    const s = shoe(body, 'sandals', { off: 0.004, soleH: 0.018, collar: 0, toeLift: 0.004 });
-    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0x5a3b26 });
-    // tiras anchas: sobre los dedos, sobre el empeine y por detrás del tobillo
-    const straps = geo(body, 'sandal-straps-v4', () => rigidPair(body, (['L', 'R'] as const).map((sd) => ({ sd, geo: sandalStraps(body, sd, g0 + 0.018) }))));
-    if (straps) parts.push({ geo: straps, fabric: 'leather', color: 0x7a4a2a });
+    const s = sandals(body);
+    if (s) {
+      parts.push({ geo: s.sole, fabric: 'sole', color: 0x6b4a30 });
+      parts.push({ geo: s.straps, fabric: 'leather', color: 0x7a4a2a });
+      parts.push({ geo: s.buckle, fabric: 'gold', color: 0xd9a74a });
+    }
   } else {
     const winter = !!t.winterBoots;
     const c = hex(t.bootsColor, 0x6b4528);
@@ -1006,7 +1373,7 @@ function handParts(body: BodyIndex, t: Traits): Part[] {
     const c = hex(t.handwearColor, 0x1d1e22);
     const out: Part[] = [];
     for (const s of ['L', 'R'] as const) {
-      const g = geo(body, `mitten-${s}`, () => mitten(body, s, { off: 0.0075, cuffLen: 0.06 }));
+      const g = geo(body, `mitten-v2-${s}`, () => mitten(body, s, { off: 0.0048, cuffLen: 0.05 }));
       if (g) out.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
     }
     return out;
@@ -1025,6 +1392,38 @@ const place = (g: T.BufferGeometry, at: T.Vector3, tiltX = 0, rotY = 0) => {
   return g;
 };
 
+/**
+ * Copa de gorra de 6 paneles (unidad: rx, ry, rz): costuras hundidas cada 60° (una en el centro de la frente), los
+ * paneles algo abombados entre ellas y el frente más alto y recto que la nuca (gorra estructurada).
+ */
+function capCrown(rx: number, ry: number, rz: number) {
+  const A = 96, P = 22, pos: number[] = [], idx: number[] = [];
+  const seg = Math.PI / 3;
+  for (let p = 0; p <= P; p++) {
+    const el = (p / P) * (Math.PI / 2), ce = Math.cos(el), se = Math.sin(el);
+    for (let a = 0; a <= A; a++) {
+      const th = (a / A) * Math.PI * 2;
+      const d = Math.abs(((th + seg / 2) % seg) - seg / 2);
+      const arc = d * ce * (rx + rz) / 2;
+      const groove = 0.0018 * Math.exp(-((arc / 0.0035) ** 2));
+      const puff = 0.0025 * (1 - Math.exp(-((arc / 0.014) ** 2))) * Math.sin(Math.PI * Math.min(1, el / (Math.PI / 2))) ;
+      const front = 1 + 0.07 * Math.max(0, Math.cos(th)) * ce;
+      const nx = Math.sin(th) * ce, ny = se, nz = Math.cos(th) * ce;
+      const k = (puff - groove) * (1 - (p / P) ** 6);
+      pos.push(nx * rx + nx * k, ny * ry * front + ny * k, nz * rz + nz * k);
+    }
+  }
+  for (let p = 0; p < P; p++) for (let a = 0; a < A; a++) {
+    const i0 = p * (A + 1) + a, i1 = i0 + 1, i2 = i0 + A + 1, i3 = i2 + 1;
+    idx.push(i0, i1, i2, i1, i3, i2);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
 function headParts(body: BodyIndex, t: Traits): Part[] {
   const m = body.marks;
   const hc = m.headCenter, hr = m.headRadius;
@@ -1033,9 +1432,9 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
     const c = hex(t.hatColor, 0xb3262e);
     // a la medida del cráneo (sin marcar moños), borde más alto en la frente que en la nuca y por encima de las
     // orejas, algo de volumen de punto arriba y la vuelta doblada; el pelo de dentro queda recogido
-    const mk = () => beanie(body, { front: 0.03, back: -0.012, earLift: 0.012, off: 0.011, top: 0.012, cuffH: 0.045, cuffOff: 0.019 });
+    const mk = () => beanie(body, { front: 0.048, back: -0.008, earLift: 0.03, off: 0.0085, top: 0.016, cuffH: 0.036, cuffOff: 0.0145 });
     let made: ReturnType<typeof mk> | null = null;
-    const g = geo(body, 'beanie', () => {
+    const g = geo(body, 'beanie-v2', () => {
       made = mk();
       const out = rigid(body, made.crown, [['Head', 1]]);
       out.userData.cover = made.cover;
@@ -1044,14 +1443,14 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
     });
     const ribAll: [number, number] = [hc.x, hc.z];
     if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { ribAll } });
-    const cf = geo(body, 'beanie-cuff', () => rigid(body, (made ?? mk()).cuff, [['Head', 1]]));
+    const cf = geo(body, 'beanie-cuff-v2', () => rigid(body, (made ?? mk()).cuff, [['Head', 1]]));
     if (cf) parts.push({ geo: cf, fabric: 'knit', color: c, detail: { ribAll } });
   } else if (t.hat === 'cap') {
     const c = hex(t.hatColor, 0x2c5fa8);
-    const g = geo(body, 'cap', () => {
-      const at = new T.Vector3(hc.x, m.eyeY + 0.05, hc.z - 0.006);
-      const rx = hr.x * 1.03 + 0.004, rz = hr.z * 1.02 + 0.004, ry = m.headTop - at.y + 0.012;
-      const crown = place(cap(rx, ry, rz, Math.PI / 2), at, -0.1);
+    const g = geo(body, 'cap-v2', () => {
+      const at = new T.Vector3(hc.x, m.eyeY + 0.04, hc.z - 0.006);
+      const rx = hr.x * 1.03 + 0.004, rz = hr.z * 1.02 + 0.004, ry = m.headTop - at.y + 0.014;
+      const crown = place(capCrown(rx, ry, rz), at, -0.1);
       // visera cosida al borde de la copa: su lado de dentro sigue la curva de la copa (sin hueco en las esquinas)
       const bw = rx * 0.8, zin = (x: number) => rz * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2));
       const z0 = zin(bw), reach = rz + 0.082;
@@ -1069,27 +1468,29 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
       const bp = brim.attributes.position as T.BufferAttribute;
       for (let i = 0; i < bp.count; i++) {
         const x = bp.getX(i), z = bp.getZ(i);
-        bp.setY(i, bp.getY(i) - 0.16 * Math.max(0, z - zin(x)) - 0.3 * x * x);
+        // visera curva: cae hacia los lados (más cuanto más lejos de la copa) y un poco hacia delante
+        const out = Math.max(0, z - zin(x));
+        bp.setY(i, bp.getY(i) - 0.14 * out - 2.6 * x * x * smooth01(0, 0.05, out));
       }
       brim.computeVertexNormals();
       place(brim, new T.Vector3(at.x, at.y + 0.001, at.z), -0.1);
-      const button = place(new T.SphereGeometry(0.0075, 12, 8), new T.Vector3(at.x, at.y + ry * 0.985, at.z - 0.004), -0.1);
+      const button = place(new T.SphereGeometry(0.0072, 14, 8).scale(1, 0.45, 1), new T.Vector3(at.x, at.y + ry * 1.005, at.z - 0.004), -0.1);
       return rigid(body, merge([crown, brim, button]), [['Head', 1]]);
     });
     if (g) parts.push({ geo: g, fabric: 'canvas', color: c, detail: { stripe: true } });
   } else if (t.hat === 'sunhat') {
     const c = hex(t.hatColor, 0xe8b51f);
-    const g = geo(body, 'sunhat', () => {
-      const at = new T.Vector3(hc.x, m.eyeY + 0.045, hc.z - 0.006);
-      const rx = hr.x * 1.06 + 0.01, rz = hr.z * 1.04 + 0.01, ry = m.headTop - at.y + 0.03;
+    const g = geo(body, 'sunhat-v2', () => {
+      const at = new T.Vector3(hc.x, m.eyeY + 0.052, hc.z - 0.006);
+      const rx = hr.x * 1.04 + 0.008, rz = hr.z * 1.03 + 0.008, ry = m.headTop - at.y + 0.022;
       const crown = lathe([[1, 0], [1.0, 0.45], [0.94, 0.8], [0.7, 0.98], [0.0, 1.02]], 48).scale(rx, ry, rz);
-      const inner = 1, outer = 1 + 0.17 / rx;
+      const inner = 1, outer = 1 + 0.125 / rx;
       const brim = new T.RingGeometry(inner, outer, 64, 4).rotateX(-Math.PI / 2);
       const bp = brim.attributes.position as T.BufferAttribute;
       for (let i = 0; i < bp.count; i++) {
         const r = Math.hypot(bp.getX(i), bp.getZ(i));
         const k = (r - inner) / (outer - inner);
-        bp.setY(i, -0.028 / rx * k * k + 0.01 * Math.sin(Math.atan2(bp.getZ(i), bp.getX(i)) * 3) * k);
+        bp.setY(i, -0.034 / rx * k * k + 0.008 * Math.sin(Math.atan2(bp.getZ(i), bp.getX(i)) * 3) * k);
       }
       brim.scale(rx, rx, rz);
       const back = brim.clone(); // ala por las dos caras
@@ -1109,9 +1510,14 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
   }
   if (t.earmuffs) {
     const c = hex(t.earmuffs, 0xe48aa6);
-    const g = geo(body, 'earmuffs-v2', () => {
+    const g = geo(body, 'earmuffs-v4', () => {
       const ex = m.earX + 0.012, ey = m.earY, ez = m.earZ;
-      const band = tube([new T.Vector3(ex, ey + 0.02, ez), new T.Vector3(ex * 0.85, m.headTop - 0.03, ez), new T.Vector3(0, m.headTop + 0.008, ez), new T.Vector3(-ex * 0.85, m.headTop - 0.03, ez), new T.Vector3(-ex, ey + 0.02, ez)], 0.0045, 40, 8);
+      // diadema pegada al pelo, de una orejera a la otra por encima de la cabeza
+      const hc = new T.Vector3(0, m.eyeY + 0.01, ez);
+      const arc = headArc(body, hc, 0, 1.38, 0.005).path.filter((_, i) => i % 2 === 0);
+      // las puntas bajan por fuera hasta lo alto de cada almohadilla
+      const end = (s: number) => new T.Vector3(s * (ex + 0.011), ey + 0.034, ez);
+      const band = tube([end(arc[0]!.x > 0 ? 1 : -1), ...arc.slice(1, -1), end(arc[0]!.x > 0 ? -1 : 1)], 0.0042, 64, 8);
       // orejeras de peluche: almohadillas abombadas (no discos planos), algo más altas que anchas
       const cup = (s: number) => place(new T.SphereGeometry(1, 32, 20).scale(0.017, 0.04, 0.034), new T.Vector3(s * (ex + 0.009), ey, ez));
       return { band: rigid(body, band, [['Head', 1]]), cups: rigid(body, merge([cup(1), cup(-1)]), [['Head', 1]]) };
@@ -1211,7 +1617,7 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
     }
   }
   if (t.headband) {
-    const g = geo(body, 'headband', () => rigid(body, headbandGeo(body), [['Head', 1]]));
+    const g = geo(body, 'headband-v2', () => rigid(body, headbandGeo(body), [['Head', 1]]));
     if (g) parts.push({ geo: g, fabric: 'silk', color: hex(t.headband, 0xe48aa6) });
   }
   if (t.earrings) {
@@ -1234,9 +1640,9 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
     const k = `${t.outer ?? ''}-${t.top}`;
     const ug = under.filter((p) => !p.hang && !p.geo.userData.collar).map((p) => p.geo);
     let made: ReturnType<typeof scarf> | null = null;
-    const get = () => (made ??= scarf(body, { outer: !!t.outer, under: ug }));
-    const g = geo(body, `scarf-${k}`, () => get().wraps);
-    const ends = geo(body, `scarf-ends-${k}`, () => get().ends);
+    const get = () => (made ??= scarf(body, { outer: !!t.outer, under: ug, bulk: 0.72 }));
+    const g = geo(body, `scarf-v2-${k}`, () => get().wraps);
+    const ends = geo(body, `scarf-ends-v2-${k}`, () => get().ends);
     if (g) parts.push({ geo: g, fabric: 'knit', color: c });
     if (ends) parts.push({ geo: ends, fabric: 'knit', color: c });
   }
@@ -1648,6 +2054,14 @@ function headbandGeo(body: BodyIndex): T.BufferGeometry {
   const m = body.marks;
   // centro del cráneo (headCenter incluye la coleta y queda atrás): detrás de los ojos y algo por encima
   const hc = new T.Vector3(0, m.eyeY + 0.015, m.eyeZ - 0.088);
+  // de oreja a oreja por encima de ellas (no baja hasta donde la cabeza se estrecha: ahí se separaba)
+  const { path } = headArc(body, hc, 0.3, 1.2, 0.0042 / 2 + 0.0022);
+  return ribbon(path, (p) => p.clone().sub(hc).normalize(), 0.013, 0.0042, { segs: 80 });
+}
+
+/** Arco sobre el cráneo (y el pelo pegado) alrededor de `hc`, inclinado `tilt` hacia delante, de −am a am rad. */
+function headArc(body: BodyIndex, hc: T.Vector3, tilt: number, AM: number, lift: number): { path: T.Vector3[] } {
+  const m = body.marks;
   // triángulos de la cabeza (la malla es poco densa: se cortan rayos contra la superficie, no contra puntos)
   const P = body.pos, I = body.index, tris: number[] = [];
   const near = (v: number) => Math.hypot(P[v * 3]! - hc.x, P[v * 3 + 1]! - hc.y, P[v * 3 + 2]! - hc.z) < 0.2 && P[v * 3 + 1]! > m.neckY;
@@ -1665,9 +2079,8 @@ function headbandGeo(body: BodyIndex): T.BufferGeometry {
     return best;
   };
   const hair = body.hair?.pos;
-  const tilt = 0.3, th = 0.0042, W = 0.013;
   const dirs: T.Vector3[] = [], rad: number[] = [];
-  const AM = 1.4, S = 41;
+  const S = 41;
   for (let k = 0; k < S; k++) {
     const a = -AM + (2 * AM * k) / (S - 1);
     const d = new T.Vector3(Math.sin(a), Math.cos(a) * Math.cos(tilt), Math.cos(a) * Math.sin(tilt)).normalize();
@@ -1686,9 +2099,9 @@ function headbandGeo(body: BodyIndex): T.BufferGeometry {
   // quita picos sueltos (mediana de 5) y suaviza sin bajar del necesario
   const med = rad.map((_, i) => rad.slice(Math.max(0, i - 2), i + 3).sort((x, y) => x - y)[Math.min(2, Math.floor((Math.min(S, i + 3) - Math.max(0, i - 2)) / 2))]!);
   let rr = med.slice();
-  for (let it = 0; it < 6; it++) rr = rr.map((v, i) => Math.max(med[i]!, (rr[Math.max(0, i - 1)]! + v * 2 + rr[Math.min(S - 1, i + 1)]!) / 4));
-  const path = dirs.map((d, i) => hc.clone().addScaledVector(d, rr[i]! + th / 2 + 0.0025));
-  return ribbon(path, (p) => p.clone().sub(hc).normalize(), W, th, { segs: 80 });
+  for (let it = 0; it < 14; it++) rr = rr.map((v, i) => Math.max(med[i]!, (rr[Math.max(0, i - 1)]! + v * 2 + rr[Math.min(S - 1, i + 1)]!) / 4));
+  void m;
+  return { path: dirs.map((d, i) => hc.clone().addScaledVector(d, rr[i]! + lift)) };
 }
 
 /** Mochila a la espalda (sobre la prenda de arriba) con sus tiras por los hombros y bajo los brazos. */
