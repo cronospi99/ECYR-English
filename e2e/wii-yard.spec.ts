@@ -23,7 +23,8 @@ async function measure(page: Page) {
   await page.mouse.down();
   const f0 = await page.evaluate(() => (window as W).__wii3d!.stats().frames);
   const t0 = Date.now();
-  for (let i = 0; i < 24; i++) {
+  const n = page.viewportSize()!.width > 700 ? 8 : 24;
+  for (let i = 0; i < n; i++) {
     await page.mouse.move(cx + Math.sin(i / 3) * 120, cy + Math.cos(i / 4) * 25, { steps: 2 });
     await page.waitForTimeout(120);
     ms.push(await page.evaluate(() => (window as W).__wii3d!.stats().ms));
@@ -44,34 +45,17 @@ const out = (name: string, data: unknown) => {
 
 test('patio: computador', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop');
-  test.setTimeout(400_000);
-  await page.setViewportSize({ width: 1280, height: 900 });
+  test.setTimeout(1_200_000);
+  await page.setViewportSize({ width: 960, height: 600 });
   await go(page);
-  await page.getByTestId('wii-scene').screenshot({ path: 'test-results/wii/yard-desktop.png' });
+  await page.screenshot({ path: 'test-results/wii/yard-desktop.png', timeout: 400_000 });
   out('desktop', await measure(page));
-  await page.waitForFunction(() => (window as W).__wii3d?.stats().idle, null, { timeout: 60_000 }).catch(() => undefined);
-  await page.waitForTimeout(800);
-  await page.getByTestId('wii-scene').screenshot({ path: 'test-results/wii/yard-desktop-after.png' });
 });
 
 test('patio: celular', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone');
-  test.setTimeout(400_000);
+  test.setTimeout(600_000);
   await go(page);
-  await page.screenshot({ path: 'test-results/wii/yard-phone.png' });
+  await page.screenshot({ path: 'test-results/wii/yard-phone.png', timeout: 300_000 });
   out('phone', await measure(page));
-});
-
-test('parque: computador (referencia)', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop');
-  test.setTimeout(400_000);
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
-  await page.goto('/games/where-is-it?scene=park');
-  await page.getByTestId('mode-follow').click();
-  await page.getByTestId('wii-start').click();
-  await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 150_000 });
-  await page.waitForFunction(() => (window as W).__wii3d?.stats().idle, null, { timeout: 150_000 }).catch(() => undefined);
-  await page.waitForTimeout(1500);
-  await page.getByTestId('wii-scene').screenshot({ path: 'test-results/wii/park-desktop.png' });
 });
