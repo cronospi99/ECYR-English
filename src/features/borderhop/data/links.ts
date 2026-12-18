@@ -9,6 +9,9 @@
  * - Entre continentes solo se salta por un territorio de ese país en el otro continente.
  * - Las islas grandes se conectan por mar con sus vecinos más cercanos del mismo continente.
  * - Las islas pequeñas y los territorios sin país no se juegan (se ven en el globo, pero no cuentan).
+ * - La ruta óptima va siempre por tierra (vía continental). Los cruces por mar (islas, Groenlandia, Puerto Rico)
+ *   se pueden usar, pero solo entran en la ruta óptima cuando no hay otro camino, y entonces los menos posibles.
+ *   Cuentan como tierra las fronteras del mapa (también Guayana Francesa) y las de LAND_EXTRA.
  */
 
 /** Conexiones que el mapa no trae como frontera terrestre: [código, código, por qué]. */
@@ -44,6 +47,19 @@ export const EXTRA_LINKS: readonly (readonly [string, string, string])[] = [
   ['036', '360', 'Australia – Indonesia: Timor and Arafura Seas'],
   ['036', '554', 'Australia – New Zealand: Tasman Sea'],
 ];
+
+/**
+ * Conexiones de EXTRA_LINKS que se cruzan por tierra (frontera real, puente o túnel). Todas las demás son por mar.
+ * Clave: los dos códigos ordenados y unidos con "-" (ver linkKey).
+ */
+export const LAND_EXTRA: ReadonlySet<string> = new Set([
+  linkKey('724', '504'), // Spain – Morocco: Ceuta and Melilla have a land border with Morocco
+  linkKey('826', '250'), // United Kingdom – France: Channel Tunnel (train and cars)
+  linkKey('208', '752'), // Denmark – Sweden: Øresund Bridge (road and train)
+]);
+
+/** Clave de un par de países, igual en los dos sentidos. */
+export function linkKey(a: string, b: string) { return a < b ? `${a}-${b}` : `${b}-${a}`; }
 
 /** Formas del mapa que se ven pero no se juegan (islas pequeñas, territorios sin país, Antártida). */
 export const NOT_PLAYABLE = new Set([

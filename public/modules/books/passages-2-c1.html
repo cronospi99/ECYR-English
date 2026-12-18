@@ -98,11 +98,11 @@ button{font-family:inherit}
 <sc-if value="{{ mixPanel }}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;left:16px;bottom:14px;z-index:41;width:322px;display:flex;flex-direction:column;gap:10px;padding:15px 17px;background:#fff8ec;border:3px solid #23160b;border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.28);">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-<div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:2px;color:#8a6a34;text-transform:uppercase">Page / unit mixer</div>
+<div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:2px;color:#8a6a34;text-transform:uppercase">Class mixer</div>
 <button onClick="{{ mixHide }}" style="cursor:pointer;padding:4px 9px;border:3px solid #23160b;border-radius:8px;background:#f3e7c8;color:#8a6a34;font-family:'Alfa Slab One',serif;font-size:11px">X</button>
 </div>
 <div style="display:flex;gap:8px;align-items:stretch">
-<input value="{{ mixInput }}" onChange="{{ mixOnChange }}" onKeyDown="{{ mixOnKey }}" placeholder="e.g. page 15 or unit 3" style="flex:1;min-width:0;font-family:'Nunito Sans',sans-serif;font-size:17px;padding:9px 11px;border:3px solid #23160b;border-radius:8px;background:#f3e7c8;color:#2f2314;outline:none" />
+<input value="{{ mixInput }}" onChange="{{ mixOnChange }}" onKeyDown="{{ mixOnKey }}" placeholder="e.g. 15, 13-24 or unit 3" style="flex:1;min-width:0;font-family:'Nunito Sans',sans-serif;font-size:17px;padding:9px 11px;border:3px solid #23160b;border-radius:8px;background:#f3e7c8;color:#2f2314;outline:none" />
 <button onClick="{{ mixGo }}" style="cursor:pointer;flex:none;font-family:'Alfa Slab One',serif;font-size:13px;letter-spacing:1.2px;padding:0 16px;border:3px solid #23160b;border-radius:8px;background:#c0392b;color:#fff8e7;box-shadow:0 3px 0 rgba(0,0,0,.3)">MIX</button>
 </div>
 <div style="font-family:'Nunito Sans',sans-serif;font-size:14px;line-height:1.35;color:#8a6a34;text-wrap:pretty">{{ mixMsg }}</div>
@@ -254,7 +254,7 @@ button{font-family:inherit}
 <div style="display:flex;align-items:center;gap:20px;padding:22px 70px 22px 26px;background:{{ accent }};border-bottom:6px solid #23160b;color:#fff8e7">
 <div style="width:72px;height:72px;flex:none;border-radius:50%;background:#fff8ec;color:#23160b;border:5px solid #23160b;display:grid;place-items:center;font-family:'Alfa Slab One',serif;font-size:32px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)">{{ unit.n }}</div>
 <div style="flex:1;min-width:0">
-<div style="font-family:'Special Elite',monospace;font-size:12px;letter-spacing:3px;opacity:.9">UNIT {{ unit.n }} &middot; PAGES {{ unit.pages }}</div>
+<div style="font-family:'Special Elite',monospace;font-size:12px;letter-spacing:3px;opacity:.9">UNIT {{ unit.n }} &middot; CLASSES {{ unit.classes || unit.pages }}</div>
 <div style="font-family:'Alfa Slab One',serif;font-size:29px;line-height:1.05;text-shadow:2px 2px 0 rgba(0,0,0,.22)">{{ unit.title }}</div>
 <div style="font-family:'Nunito Sans',sans-serif;font-size:15px;opacity:.95;margin-top:2px">{{ unit.theme }}</div>
 </div>

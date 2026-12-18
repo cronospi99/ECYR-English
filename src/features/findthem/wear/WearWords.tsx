@@ -1,23 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
 import { AppIcon } from '@/components/icons';
 import { t } from '@/lib/gameLang';
-import { acquire, canRender3D, peekGarment, release, requestGarment } from '../gfx/engine';
-import { SEASONS, SEASON_META, iconTraits, seasonItems, type Season, type WearItem } from './wearData';
+import { SEASONS, SEASON_META, seasonItems, type Season, type WearItem } from './wearData';
 
-/** Accesorios sin tarjeta fotográfica (reloj, collar, corbata…): su modelo 3D, como en las tarjetas del juego. */
+/**
+ * Accesorios sin tarjeta fotográfica (reloj, collar, corbata…): la misma prenda 3D Rocketbox del juego,
+ * en imagen fija (scripts/rocketbox/make-word-icons.mjs).
+ */
 function ItemRender({ it }: { it: WearItem }) {
-  const tr = useMemo(() => iconTraits(it, it.colors[0] ?? null, it.fem ? 'woman' : 'man'), [it]);
-  const [url, setUrl] = useState(() => peekGarment(tr, it.layer, 256));
-  useEffect(() => {
-    if (url || !canRender3D()) return;
-    let live = true;
-    acquire();
-    requestGarment(tr, it.layer, 256).then((u) => live && setUrl(u)).catch(() => {});
-    return () => { live = false; release(); };
-  }, [tr, it.layer, url]);
   return (
-    <span className="grid aspect-square w-full place-items-center rounded-[12px] bg-white text-[#2f7df0]">
-      {url ? <img src={url} alt="" draggable={false} className="h-[86%] w-[86%] object-contain" /> : <AppIcon name="shoe" size={30} />}
+    <span className="grid aspect-square w-full place-items-center rounded-[12px] bg-white">
+      <img src={`/visuals/wear/${it.key}.webp`} alt="" loading="lazy" decoding="async" draggable={false} className="h-[86%] w-[86%] object-contain" />
     </span>
   );
 }

@@ -72,6 +72,10 @@ function latLng(lat: number, lng: number, r: number) {
   return new THREE.Vector3(-(r * Math.sin(phi) * Math.cos(theta)), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
 }
 
+/** Hasta dónde se inclina la vista hacia un polo (más allá el mapa se vería de cabeza). */
+const MAX_LAT = 78;
+const wrapLng = (l: number) => ((((l + 180) % 360) + 360) % 360) - 180;
+
 /** Giro del planeta que pone (lat, lng) de frente a la cámara con el norte arriba. */
 function facing(lat: number, lng: number) {
   const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (-(lng + 90) * Math.PI) / 180);
@@ -250,6 +254,11 @@ function paintOcean(canvas: HTMLCanvasElement, coasts: Float32Array) {
 
 export interface GlobeOptions { lite: boolean; reduced: boolean }
 
+/** Dónde se ve un país en pantalla (px dentro del host). front = está en la cara visible del planeta. */
+export interface PinPos { x: number; y: number; front: boolean }
+/** Conexión dibujada entre dos países en juego; sea = se cruza por mar (arco más alto y azul claro). */
+export type GlobeLink = readonly [string, string, boolean?];
+
 type Lines = THREE.LineSegments | LineSegments2;
 
 export class Globe {
@@ -278,7 +287,10 @@ export class Globe {
   private disposables: { dispose(): void }[] = [];
   private raf = 0;
   private last = 0;
-  private target: THREE.Quaternion | null = null;
+  // the view is a longitude and a latitude, so north always stays up (like Google Earth): no tumbling upside down
+  private lat = 10;
+  private lng = -40;
+  private aim: { lat: number; lng: number } | null = null;
   private zoomTarget: number | null = null;
   private vel = { x: 0, y: 0 };
   private pulseUntil = 0;
@@ -286,6 +298,7 @@ export class Globe {
   private ro: ResizeObserver;
   private off: (() => void)[] = [];
   private dead = false;
+  private pin: { code: string; cb: (p: PinPos | null) => void } | null = null;
 
   constructor(private host: HTMLElement, private world: World, private opts: GlobeOptions) {
     // MSAA on the default framebuffer (no half-float targets here), also on phones: the borders are vectors
@@ -360,7 +373,7 @@ export class Globe {
     this.glowTex = new THREE.CanvasTexture(gc);
 
     this.disposables.push(this.sea, seaGeo, seaMat, gridGeo, gridMat, this.landMat, ...this.lineMats, ...(this.coastMat instanceof LineMaterial ? [] : [this.coastMat]), haloGeo, haloMat, starGeo, starMat, this.glowTex);
-    this.earth.quaternion.copy(facing(10, -40));
+    this.applyView();
 
     this.setPlanet(lowRes(world));
     loadHiRes().then((p) => { if (!this.dead) { this.setPlanet(p); this.kick(); } }).catch(() => { /* keep the 110m map */ });
@@ -372,7 +385,7 @@ export class Globe {
   }
 
   /** Pinta los países con los colores de la ruta y pone marcadores, contornos y arcos. */
-  setMarks(marks: ReadonlyMap<string, Mark>, newest: string | null, links: [string, string][]) {
+  setMarks(marks: ReadonlyMap<string, Mark>, newest: string | null, links: readonly GlobeLink[]) {
     if (this.dead) return;
     this.marks = new Map(marks);
     this.newestCode = newest;
@@ -394,19 +407,21 @@ export class Globe {
     }
 
     this.clearGroup(this.arcs);
-    for (const [x, y] of links) {
+    for (const [x, y, sea] of links) {
       const a = this.world.anchor.get(x), b = this.world.anchor.get(y);
       if (!a || !b) continue;
       const va = latLng(a[1], a[0], 1), vb = latLng(b[1], b[0], 1);
       const angle = va.angleTo(vb);
       const pts: THREE.Vector3[] = [];
+      // a sea crossing flies a little higher, so it reads as "over the water", not along a border
+      const lift = sea ? Math.min(0.2, 0.03 + angle * 0.3) : Math.min(0.12, angle * 0.18);
       for (let i = 0; i <= 24; i++) {
         const t = i / 24;
         const p = va.clone().lerp(vb, t).normalize();
-        pts.push(p.multiplyScalar(1.006 + Math.sin(Math.PI * t) * Math.min(0.12, angle * 0.18)));
+        pts.push(p.multiplyScalar(1.006 + Math.sin(Math.PI * t) * lift));
       }
-      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.0042, 6, false);
-      const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
+      const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, sea ? 0.0034 : 0.0042, 6, false);
+      const mat = new THREE.MeshBasicMaterial({ color: sea ? 0x7dd3fc : 0xffffff, transparent: true, opacity: sea ? 0.75 : 0.9 });
       this.arcs.add(new THREE.Mesh(geo, mat));
     }
     if (newest && !this.opts.reduced) this.pulseUntil = performance.now() + 2600;
@@ -424,17 +439,43 @@ export class Globe {
     const lat = 90 - (Math.acos(THREE.MathUtils.clamp(mid.y, -1, 1)) * 180) / Math.PI;
     let lng = (Math.atan2(mid.z, -mid.x) * 180) / Math.PI - 180;
     if (lng < -180) lng += 360;
-    const q = facing(lat, lng);
+    const aim = { lat: THREE.MathUtils.clamp(lat, -MAX_LAT, MAX_LAT), lng };
     const z = THREE.MathUtils.clamp(2 + spread * 1.8, 2.1, 3.6);
     this.vel.x = this.vel.y = 0;
-    if (this.opts.reduced) { this.earth.quaternion.copy(q); this.camera.position.z = z; this.target = null; this.zoomTarget = null; }
-    else { this.target = q; this.zoomTarget = z; }
+    if (this.opts.reduced) { this.lat = aim.lat; this.lng = aim.lng; this.applyView(); this.camera.position.z = z; this.aim = null; this.zoomTarget = null; }
+    else { this.aim = aim; this.zoomTarget = z; }
     this.kick();
+  }
+
+  /**
+   * Sigue un país en pantalla: `cb` recibe dónde se ve cada vez que el planeta se dibuja (al girar, acercar o
+   * cambiar de tamaño), o null si el país no tiene marcador. Con `code` null deja de seguir.
+   */
+  track(code: string | null, cb?: (p: PinPos | null) => void) {
+    this.pin = code && cb ? { code, cb } : null;
+    this.emitPin();
+  }
+
+  private emitPin() {
+    const pin = this.pin;
+    if (!pin || this.dead) return;
+    const a = this.world.anchor.get(pin.code);
+    const w = this.host.clientWidth, h = this.host.clientHeight;
+    if (!a || !w || !h) { pin.cb(null); return; }
+    this.earth.updateMatrixWorld();
+    this.camera.updateMatrixWorld();
+    const p = latLng(a[1], a[0], 1.012).applyMatrix4(this.earth.matrixWorld);
+    const toCam = this.camera.position.clone().sub(p).normalize();
+    // a little margin: a country right on the rim is as good as hidden
+    const front = p.clone().normalize().dot(toCam) > 0.15;
+    const v = p.project(this.camera);
+    pin.cb({ x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, front });
   }
 
   dispose() {
     if (this.dead) return;
     this.dead = true;
+    this.pin = null;
     cancelAnimationFrame(this.raf);
     this.ro.disconnect();
     this.off.forEach((f) => f());
@@ -563,10 +604,15 @@ export class Globe {
     this.kick();
   }
 
-  private rotate(ry: number, rx: number) {
-    const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry);
-    const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), rx);
-    this.earth.quaternion.premultiply(qx).premultiply(qy);
+  /** Mueve la vista en grados: dLng gira alrededor del eje de la Tierra, dLat sube o baja sin pasar de los polos. */
+  private rotate(dLng: number, dLat: number) {
+    this.lng = wrapLng(this.lng + dLng);
+    this.lat = THREE.MathUtils.clamp(this.lat + dLat, -MAX_LAT, MAX_LAT);
+    this.applyView();
+  }
+
+  private applyView() {
+    this.earth.quaternion.copy(facing(this.lat, this.lng));
   }
 
   private bindInput(el: HTMLCanvasElement) {
@@ -579,7 +625,7 @@ export class Globe {
     on('pointerdown', (e) => {
       el.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      this.target = null; this.zoomTarget = null; this.vel.x = this.vel.y = 0; last = performance.now();
+      this.aim = null; this.zoomTarget = null; this.vel.x = this.vel.y = 0; last = performance.now();
       el.style.cursor = 'grabbing';
       if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
     });
@@ -597,10 +643,11 @@ export class Globe {
       const dx = e.clientX - p.x, dy = e.clientY - p.y;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       // slower when close to the surface, so a small country does not fly away
-      const s = 0.0045 * ((this.camera.position.z - 1) / 2);
-      this.rotate(dx * s, dy * s);
+      const s = THREE.MathUtils.radToDeg(0.0045 * ((this.camera.position.z - 1) / 2));
+      // dragging right brings the west into view; dragging down brings the north
+      this.rotate(-dx * s, dy * s);
       const now = performance.now(), dt = Math.max(16, now - last);
-      this.vel.x = dx * s * (16 / dt); this.vel.y = dy * s * (16 / dt);
+      this.vel.x = -dx * s * (16 / dt); this.vel.y = dy * s * (16 / dt);
       last = now;
       this.render();
     });
@@ -640,6 +687,7 @@ export class Globe {
       s.scale.setScalar(k);
     }
     this.renderer.render(this.scene, this.camera);
+    this.emitPin();
   }
 
   /** Arranca el bucle si no está corriendo; se detiene solo cuando nada se mueve. */
@@ -654,10 +702,12 @@ export class Globe {
       // frame-rate independent easing (same feel as 0.08 per frame at 60 fps)
       const ease = 1 - Math.exp(-dt * 5);
       let moving = false;
-      if (this.target) {
-        this.earth.quaternion.slerp(this.target, ease);
-        if (this.earth.quaternion.angleTo(this.target) < 0.002) { this.earth.quaternion.copy(this.target); this.target = null; } else moving = true;
-      } else if (Math.abs(this.vel.x) > 0.0002 || Math.abs(this.vel.y) > 0.0002) {
+      if (this.aim) {
+        // shortest way round in longitude, so it never spins the long way
+        const dLng = wrapLng(this.aim.lng - this.lng), dLat = this.aim.lat - this.lat;
+        if (Math.abs(dLng) < 0.05 && Math.abs(dLat) < 0.05) { this.lat = this.aim.lat; this.lng = this.aim.lng; this.applyView(); this.aim = null; }
+        else { this.rotate(dLng * ease, dLat * ease); moving = true; }
+      } else if (Math.abs(this.vel.x) > 0.01 || Math.abs(this.vel.y) > 0.01) {
         this.rotate(this.vel.x, this.vel.y);
         this.vel.x *= 0.94; this.vel.y *= 0.94;
         moving = true;

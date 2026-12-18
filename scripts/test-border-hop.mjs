@@ -7,7 +7,7 @@ import { createJiti } from 'jiti';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
-const { buildWorld } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
+const { buildWorld, isSeaLink } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
 const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
 const { COUNTRIES } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countries.ts'));
 const LG = await jiti.import(path.join(ROOT, 'src/features/borderhop/language.ts'));
@@ -81,6 +81,37 @@ for (const lv of ['easy', 'normal', 'hard']) for (let i = 0; i < 40; i++) {
   const p = G.newPuzzle(world, lv);
   const r = G.LEVEL_RULES[lv];
   ok(p.optimal >= r.min && p.optimal <= r.max && p.start !== p.end, `${lv} puzzle size ${p.optimal}`);
+  ok(p.seaHops === 0, `${lv} puzzle goes by land (${p.start} → ${p.end})`);
+}
+
+// --- the best route goes by land (vía continental); sea crossings are optional
+{
+  const sea = (a, b) => isSeaLink(world, code(a), code(b));
+  ok(sea('Canada', 'Greenland') && sea('Denmark', 'Greenland') && sea('Cuba', 'United States') && sea('Japan', 'South Korea'), 'sea links are marked');
+  ok(!sea('Spain', 'Morocco') && !sea('France', 'Brazil') && !sea('United Kingdom', 'France') && !sea('Denmark', 'Sweden') && !sea('Colombia', 'Panama'), 'land borders, bridges and tunnels are land');
+  const landOnly = (route) => route.every((c, i) => i === 0 || !isSeaLink(world, route[i - 1], c));
+  const CD = G.makePuzzle(world, code('Canada'), code('Denmark'), 'free');
+  const cdRoute = G.optimalRoute(world, CD);
+  console.log('  Canada → Denmark best:', cdRoute.map((c) => world.countries.get(c).name).join(' → '));
+  ok(CD.seaHops === 0 && landOnly(cdRoute) && !cdRoute.includes(code('Greenland')), 'Canada → Denmark: best route by land, never through Greenland');
+  let bd = G.evaluate(world, CD, [code('Greenland')]);
+  ok(bd.won && bd.marks.get(code('Greenland')) === 'yellow', 'Greenland still connects Canada and Denmark, but as a longer (yellow) way');
+  bd = G.evaluate(world, CD, [code('United States')]);
+  ok(bd.marks.get(code('United States')) === 'green', 'United States is on the land route → green');
+  ok(G.hint(world, CD, []) === code('United States'), 'hint follows the land route');
+  const UN = G.makePuzzle(world, code('United Kingdom'), code('Norway'), 'free');
+  ok(UN.seaHops === 0 && !G.optimalRoute(world, UN).includes(code('Iceland')), 'United Kingdom → Norway: by land, not through Iceland');
+  ok(!G.isOptimal(UN, code('Iceland')), 'Iceland is not on a best route to Norway');
+  // islands: the sea crossings that cannot be avoided, and only those
+  const MJ = G.makePuzzle(world, code('Mexico'), code('Jamaica'), 'free');
+  ok(MJ.seaHops === 2 && G.isOptimal(MJ, code('Cuba')), 'Mexico → Jamaica: 2 sea crossings through Cuba');
+  const CG = G.makePuzzle(world, code('Canada'), code('Greenland'), 'free');
+  ok(CG.seaHops === 1 && CG.optimal === 0, 'Canada → Greenland: one sea crossing');
+  for (const pr of RT.PRESET_ROUTES) {
+    const p = G.makePuzzle(world, pr.start, pr.end, 'free');
+    const r = G.optimalRoute(world, p);
+    ok(r.filter((c, i) => i > 0 && isSeaLink(world, r[i - 1], c)).length === p.seaHops, `${pr.start} → ${pr.end}: route uses exactly the unavoidable sea crossings`);
+  }
 }
 
 // --- answers
@@ -148,9 +179,8 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
   let maxBetween = 0, maxLabel = '';
   for (const pr of RT.PRESET_ROUTES) {
     const label = `${world.countries.get(pr.start)?.name} → ${world.countries.get(pr.end)?.name}`;
-    const d = G.bfs(world.adj, pr.start).get(pr.end);
-    ok(pr.start !== pr.end && d != null, `${label}: connected`);
-    const between = d - 1;
+    const between = G.bestBetween(world, pr.start, pr.end);
+    ok(pr.start !== pr.end && between != null, `${label}: connected`);
     ok(between >= RT.PRESET_MIN_BETWEEN, `${label}: not short (${between} between)`);
     const want = between >= RT.XLONG_FROM ? 'xlong' : between >= RT.LONG_FROM ? 'long' : 'medium';
     ok(pr.size === want, `${label}: labeled ${pr.size} with ${between} between (should be ${want})`);

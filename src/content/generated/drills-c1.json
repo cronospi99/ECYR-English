@@ -478,5 +478,65 @@
    "Unless you book now, there won’t be any seats.",
    "Write down my number in case you get lost."
   ]
+ },
+ "C1-9-2": {
+  "name": "Shorten the rules",
+  "prompt": "Reduce la cláusula después de when, whenever, where o wherever cuando sea posible. Si no se puede, deja la frase igual.",
+  "items": [
+   "Visitors should use the bins whenever it is possible. → ______",
+   "Where it is appropriate, the park will plant native species. → ______",
+   "When you are walking near the lagoon, keep to the path. → ______",
+   "Wherever they are found, invasive plants must be removed. → ______",
+   "Whenever the river floods, the road is closed. → ______",
+   "When she was a teenager, her family moved to Ibagué. → ______"
+  ],
+  "answers": [
+   "Visitors should use the bins whenever possible.",
+   "Where appropriate, the park will plant native species.",
+   "When walking near the lagoon, keep to the path.",
+   "Wherever found, invasive plants must be removed.",
+   "Whenever the river floods, the road is closed. (No change: there is no be to delete.)",
+   "When she was a teenager, her family moved to Ibagué. (No change: the subjects are different.)"
+  ]
+ },
+ "C1-10-2": {
+  "name": "Get it and keep it short",
+  "prompt": "Reescribe con la pasiva con get o responde con una respuesta corta en pasiva, según se indique.",
+  "items": [
+   "Someone stole my wallet on the bus. (get-passive) → My wallet ______",
+   "The company promoted Laura last month. (get-passive) → Laura ______",
+   "“Was the interview recorded?” (no) → ______",
+   "“Why wasn’t the error corrected?” (should) → ______",
+   "“Is the app being updated?” (yes) → ______",
+   "“Did you get paid for the subtitles?” (yes) → ______"
+  ],
+  "answers": [
+   "My wallet got stolen on the bus.",
+   "Laura got promoted last month.",
+   "No, it wasn’t.",
+   "It should have been.",
+   "Yes, it is.",
+   "Yes, I did."
+  ]
+ },
+ "C1-11-3": {
+  "name": "Compound it",
+  "prompt": "Reescribe cada frase con un adjetivo compuesto (sustantivo + participio) o con su comparativo.",
+  "items": [
+   "a note that was written by hand → a ______ note",
+   "bread that was made at home → ______ bread",
+   "a coast that is swept by strong winds → a ______ coast",
+   "a jumper that moths have eaten → a ______ jumper",
+   "Nobody was as heartbroken as the goalkeeper. → The goalkeeper was ______",
+   "a forward-thinking plan (comparative) → a ______ plan"
+  ],
+  "answers": [
+   "a handwritten note",
+   "homemade bread",
+   "a windswept coast",
+   "a moth-eaten jumper",
+   "The goalkeeper was more heartbroken than anyone else.",
+   "a more forward-thinking plan"
+  ]
  }
 }

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "ls-l1-01",
+    "level": "A1",
+    "context": "You hear a woman and a man in a shop.",
+    "lines": [
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "Hi. How much is this blue bag?"
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "It's twenty dollars. The black bag is fifteen."
+      },
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "OK. I'd like the blue one, please."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Here you are."
+      }
+    ],
+    "q": {
+      "q": "Which bag does the woman buy?",
+      "options": [
+        "The black one for fifteen dollars.",
+        "The blue one for twenty dollars.",
+        "The blue one for fifteen dollars."
+      ],
+      "answer": 1,
+      "explain_es": "Sara pregunta por la bolsa azul, el vendedor dice que cuesta veinte dólares y ella dice \"I'd like the blue one\". Los quince dólares son el precio de la bolsa negra."
+    }
+  },
+  {
+    "id": "ls-l1-02",
+    "level": "A1",
+    "context": "You hear a man leaving a voicemail.",
+    "lines": [
+      {
+        "speaker": "Daniel",
+        "voice": "male",
+        "text": "Hi Laura, it's Daniel. I'm at the bus station. The bus is late, so I can't come at six. I can come at seven. See you soon!"
+      }
+    ],
+    "q": {
+      "q": "When can Daniel come?",
+      "options": [
+        "At seven.",
+        "At six.",
+        "At half past six."
+      ],
+      "answer": 0,
+      "explain_es": "Daniel dice \"I can't come at six. I can come at seven\". Las seis es la hora que ya no puede."
+    }
+  },
+  {
+    "id": "ls-l1-03",
+    "level": "A1",
+    "context": "You hear two students in a classroom.",
+    "lines": [
+      {
+        "speaker": "Ana",
+        "voice": "female",
+        "text": "Where's my English book? It's not in my bag."
+      },
+      {
+        "speaker": "Luis",
+        "voice": "male",
+        "text": "Is it on your desk?"
+      },
+      {
+        "speaker": "Ana",
+        "voice": "female",
+        "text": "No, I looked there."
+      },
+      {
+        "speaker": "Luis",
+        "voice": "male",
+        "text": "Look, it's under your chair!"
+      }
+    ],
+    "q": {
+      "q": "Where is the book?",
+      "options": [
+        "In her bag.",
+        "On her desk.",
+        "Under her chair."
+      ],
+      "answer": 2,
+      "explain_es": "Al final Luis dice \"it's under your chair\". Ana ya dijo que no está en la mochila ni en el escritorio."
+    }
+  },
+  {
+    "id": "ls-l1-04",
+    "level": "A1",
+    "context": "You hear an announcement in a supermarket.",
+    "lines": [
+      {
+        "speaker": "",
+        "voice": "male",
+        "text": "Hello, shoppers. Today, apples and bananas are half price. Bread is two for one. The shop closes at nine tonight. Thank you."
+      }
+    ],
+    "q": {
+      "q": "What is half price today?",
+      "options": [
+        "Bread and apples.",
+        "Apples and bananas.",
+        "Bananas and bread."
+      ],
+      "answer": 1,
+      "explain_es": "El anuncio dice \"apples and bananas are half price\". El pan tiene otra oferta: \"two for one\"."
+    }
+  },
+  {
+    "id": "ls-l1-05",
+    "level": "A1",
+    "context": "You hear a girl talking about her family.",
+    "lines": [
+      {
+        "speaker": "Camila",
+        "voice": "female",
+        "text": "Hi, I'm Camila. I live in Medellín with my mum, my dad, my brother and my sister. My brother is ten and my sister is fourteen. I'm twelve. We have a cat called Luna."
+      }
+    ],
+    "q": {
+      "q": "How old is Camila?",
+      "options": [
+        "Ten.",
+        "Fourteen.",
+        "Twelve."
+      ],
+      "answer": 2,
+      "explain_es": "Camila dice \"I'm twelve\". Diez años tiene su hermano y catorce su hermana."
+    }
+  },
+  {
+    "id": "ls-l1-06",
+    "level": "A1",
+    "context": "You hear two friends talking about their weekends.",
+    "lines": [
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "What do you do on Saturdays?"
+      },
+      {
+        "speaker": "Julia",
+        "voice": "female",
+        "text": "I play tennis in the morning. In the afternoon, I go swimming."
+      },
+      {
+        "speaker": "Mateo",
+        "voice": "male",
+        "text": "Do you play football?"
+      },
+      {
+        "speaker": "Julia",
+        "voice": "female",
+        "text": "No, I don't. My brother does."
+      }
+    ],
+    "q": {
+      "q": "What does Julia do on Saturday mornings?",
+      "options": [
+        "She plays tennis.",
+        "She goes swimming.",
+        "She plays football."
+      ],
+      "answer": 0,
+      "explain_es": "Julia dice \"I play tennis in the morning\". Nada es por la tarde, y el fútbol lo juega su hermano."
+    }
+  },
+  {
+    "id": "ls-l1-07",
+    "level": "A2",
+    "context": "You hear a woman calling a restaurant.",
+    "lines": [
+      {
+        "speaker": "Elena",
+        "voice": "female",
+        "text": "Hello, I'd like to book a table for Friday evening, please. For four people."
+      },
+      {
+        "speaker": "Marco",
+        "voice": "male",
+        "text": "Friday's very busy, I'm afraid. We only have a table at nine o'clock, or there's space on Saturday at eight."
+      },
+      {
+        "speaker": "Elena",
+        "voice": "female",
+        "text": "Nine is a bit late for us. Saturday at eight is fine."
+      },
+      {
+        "speaker": "Marco",
+        "voice": "male",
+        "text": "Great. Can I have your name, please?"
+      }
+    ],
+    "q": {
+      "q": "When will the woman eat at the restaurant?",
+      "options": [
+        "On Friday at eight.",
+        "On Friday at nine.",
+        "On Saturday at eight."
+      ],
+      "answer": 2,
+      "explain_es": "Elena rechaza el viernes a las nueve (\"a bit late\") y acepta \"Saturday at eight is fine\"."
+    }
+  },
+  {
+    "id": "ls-l1-08",
+    "level": "A2",
+    "context": "You hear a teacher talking to his class.",
+    "lines": [
+      {
+        "speaker": "Mr Ortiz",
+        "voice": "male",
+        "text": "OK, everyone, listen. Tomorrow we're going to the science museum. The bus leaves at eight fifteen, so please be here at eight. Bring a packed lunch, because the museum café is closed. And don't forget your notebooks."
+      }
+    ],
+    "q": {
+      "q": "Why must the students bring lunch?",
+      "options": [
+        "Because the bus leaves early.",
+        "Because the museum café is closed.",
+        "Because they need their notebooks."
+      ],
+      "answer": 1,
+      "explain_es": "El profesor dice \"Bring a packed lunch, because the museum café is closed\". La hora del bus y los cuadernos son otras instrucciones."
+    }
+  },
+  {
+    "id": "ls-l1-09",
+    "level": "A2",
+    "context": "You hear two friends talking about a film.",
+    "lines": [
+      {
+        "speaker": "Sofía",
+        "voice": "female",
+        "text": "Did you like the film last night?"
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "The story was great, but it was too long. Nearly three hours!"
+      },
+      {
+        "speaker": "Sofía",
+        "voice": "female",
+        "text": "I know. And the cinema was so cold."
+      },
+      {
+        "speaker": "Ben",
+        "voice": "male",
+        "text": "Yes, but the actors were really good."
+      }
+    ],
+    "q": {
+      "q": "What do they both think about the film?",
+      "options": [
+        "It was too long.",
+        "The story was boring.",
+        "The actors were bad."
+      ],
+      "answer": 0,
+      "explain_es": "Ben dice que fue demasiado larga y Sofía responde \"I know\", es decir, está de acuerdo. Ben dice que la historia y los actores fueron buenos."
+    }
+  },
+  {
+    "id": "ls-l1-10",
+    "level": "A2",
+    "context": "You hear a man leaving a message for a friend.",
+    "lines": [
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "Hi Kate, it's Andrés. About Sunday, I can't go cycling with you, because I have to help my parents move house. But are you free next weekend? Maybe we can go on Saturday instead. Call me back when you can. Bye!"
+      }
+    ],
+    "q": {
+      "q": "Why is Andrés calling?",
+      "options": [
+        "To change their plans.",
+        "To invite Kate to his new house.",
+        "To ask Kate to help his parents."
+      ],
+      "answer": 0,
+      "explain_es": "Andrés no puede ir en bicicleta el domingo y propone ir el sábado siguiente: cambia los planes. Son sus padres quienes se mudan y él no le pide ayuda a Kate."
+    }
+  },
+  {
+    "id": "ls-l1-11",
+    "level": "A2",
+    "context": "You hear an announcement at a train station.",
+    "lines": [
+      {
+        "speaker": "",
+        "voice": "female",
+        "text": "Attention, please. The ten forty train to Bogotá is now leaving from platform six, not platform three. We're sorry, but this train will arrive twenty minutes late. Food and drinks are available in carriage C."
+      }
+    ],
+    "q": {
+      "q": "Which platform should passengers go to?",
+      "options": [
+        "Platform three.",
+        "Platform ten.",
+        "Platform six."
+      ],
+      "answer": 2,
+      "explain_es": "El anuncio dice \"now leaving from platform six, not platform three\". \"Ten\" es parte de la hora del tren (ten forty)."
+    }
+  },
+  {
+    "id": "ls-l1-12",
+    "level": "A2",
+    "context": "You hear a man in a shoe shop.",
+    "lines": [
+      {
+        "speaker": "Nico",
+        "voice": "male",
+        "text": "Hi, I bought these shoes here last week, but they're too small."
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "female",
+        "text": "Do you want a bigger size or your money back?"
+      },
+      {
+        "speaker": "Nico",
+        "voice": "male",
+        "text": "Do you have them in a forty-three?"
+      },
+      {
+        "speaker": "Rosa",
+        "voice": "female",
+        "text": "Sorry, not in black. We've got them in brown."
+      },
+      {
+        "speaker": "Nico",
+        "voice": "male",
+        "text": "Hmm, I don't really like brown. I'll take my money back, then."
+      }
+    ],
+    "q": {
+      "q": "What does the man decide to do?",
+      "options": [
+        "Buy brown shoes.",
+        "Get his money back.",
+        "Change to a smaller size."
+      ],
+      "answer": 1,
+      "explain_es": "Al final Nico dice \"I'll take my money back\". No le gustan los zapatos cafés y necesitaba una talla más grande, no más pequeña."
+    }
+  },
+  {
+    "id": "ls-l1-13",
+    "level": "B1",
+    "context": "You hear two colleagues talking about a meeting.",
+    "lines": [
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Are you going to the team meeting this afternoon?"
+      },
+      {
+        "speaker": "Javier",
+        "voice": "male",
+        "text": "I was planning to, but it's been moved to Thursday. Didn't you get the email?"
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Oh no, I've been out all morning. Thursday's no good for me. I'm visiting a client in Cali."
+      },
+      {
+        "speaker": "Javier",
+        "voice": "male",
+        "text": "Then you should tell Martina. She might be able to record it for you."
+      }
+    ],
+    "q": {
+      "q": "What problem does the woman have?",
+      "options": [
+        "She can't attend the meeting on its new day.",
+        "She didn't send an important email.",
+        "She has to visit Martina in Cali."
+      ],
+      "answer": 0,
+      "explain_es": "La reunión pasó al jueves y Laura dice \"Thursday's no good for me\", porque visita a un cliente en Cali. Ella no envió el correo, solo no lo vio."
+    }
+  },
+  {
+    "id": "ls-l1-14",
+    "level": "B1",
+    "context": "You hear a presenter on a local radio station.",
+    "lines": [
+      {
+        "speaker": "",
+        "voice": "male",
+        "text": "And finally, don't miss this year's Book Fair in the main square, which starts on Saturday. There'll be more than fifty publishers, talks by local writers and activities for children. Entry used to cost five thousand pesos, but this year it's completely free. The organisers just ask visitors to bring a used book to donate to the city's school libraries."
+      }
+    ],
+    "q": {
+      "q": "What is different about the fair this year?",
+      "options": [
+        "It's taking place in the main square.",
+        "Children can join in activities.",
+        "Visitors don't have to pay to get in."
+      ],
+      "answer": 2,
+      "explain_es": "El locutor dice \"Entry used to cost five thousand pesos, but this year it's completely free\". Lo de la plaza y las actividades se menciona, pero no como un cambio."
+    }
+  },
+  {
+    "id": "ls-l1-15",
+    "level": "B1",
+    "context": "You hear a woman leaving a voicemail for a plumbing company.",
+    "lines": [
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "Hello, this is Diana Morales from flat 4B on Calle 10. I called yesterday about the leak in my kitchen. Your colleague said someone would come this morning, but nobody's arrived, and the water's getting worse. I'm at home until two, but after that I have to go to work. Could you please let me know if someone's coming today?"
+      }
+    ],
+    "q": {
+      "q": "Why is Diana calling?",
+      "options": [
+        "To report a new leak in her kitchen.",
+        "To check whether the plumber will come today.",
+        "To change the time of her appointment."
+      ],
+      "answer": 1,
+      "explain_es": "Diana ya había reportado la fuga ayer; ahora pregunta \"let me know if someone's coming today\". No es una fuga nueva ni pide cambiar la cita."
+    }
+  },
+  {
+    "id": "ls-l1-16",
+    "level": "B1",
+    "context": "You hear two friends talking about a gym.",
+    "lines": [
+      {
+        "speaker": "Kevin",
+        "voice": "male",
+        "text": "So, have you joined the new gym on Seventh Avenue?"
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "I went for a free trial. The equipment's brilliant and it's not expensive at all."
+      },
+      {
+        "speaker": "Kevin",
+        "voice": "male",
+        "text": "So what's stopping you?"
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "It's always packed after work, which is the only time I can go. I waited twenty minutes for a running machine."
+      },
+      {
+        "speaker": "Kevin",
+        "voice": "male",
+        "text": "Maybe try the one near the university. It's quieter."
+      }
+    ],
+    "q": {
+      "q": "Why hasn't Paula joined the gym?",
+      "options": [
+        "The monthly price is too high.",
+        "The equipment is old.",
+        "It's too crowded when she's free."
+      ],
+      "answer": 2,
+      "explain_es": "Paula dice \"It's always packed after work, which is the only time I can go\". Del precio y de las máquinas habla bien."
+    }
+  },
+  {
+    "id": "ls-l1-17",
+    "level": "B1",
+    "context": "You hear a tour guide speaking to a group of visitors.",
+    "lines": [
+      {
+        "speaker": "Valentina",
+        "voice": "female",
+        "text": "Right, everyone, welcome to the coffee farm. In a minute we'll walk up to the fields, so please stay on the path, because the ground can be slippery after the rain. You can take as many photos as you like outside, but please don't take any in the factory, as it disturbs the workers. At the end, there's a tasting in the café."
+      }
+    ],
+    "q": {
+      "q": "What does the guide say about photos?",
+      "options": [
+        "They're not allowed in the fields.",
+        "They're not allowed inside the factory.",
+        "They can only be taken in the café."
+      ],
+      "answer": 1,
+      "explain_es": "La guía dice \"please don't take any in the factory\". Afuera, incluidos los campos, se pueden tomar todas las fotos que quieran."
+    }
+  },
+  {
+    "id": "ls-l1-18",
+    "level": "B1",
+    "context": "You hear a student talking to a librarian.",
+    "lines": [
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Hi, I'd like to borrow these three books, but the system says I can't."
+      },
+      {
+        "speaker": "Grace",
+        "voice": "female",
+        "text": "Let me check. Ah, you've still got two books from last month. They're overdue, so you can't take any more until you return them."
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Oh, I thought I'd returned them. Can I renew them online instead?"
+      },
+      {
+        "speaker": "Grace",
+        "voice": "female",
+        "text": "Not once they're late, I'm afraid. Just bring them in and you can take these."
+      }
+    ],
+    "q": {
+      "q": "Why can't Tomás borrow the books?",
+      "options": [
+        "He hasn't returned some other books.",
+        "He has already borrowed three books.",
+        "He didn't renew his library card online."
+      ],
+      "answer": 0,
+      "explain_es": "La bibliotecaria dice que aún tiene dos libros vencidos y no puede sacar más \"until you return them\". Los tres libros son los que quiere sacar ahora."
+    }
+  },
+  {
+    "id": "ls-l1-19",
+    "level": "B2",
+    "context": "You hear a manager presenting the results of a staff survey.",
+    "lines": [
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "So, looking at the results of the staff survey, the good news is that most people are happy with the new flexible hours. What came up again and again, though, wasn't pay or holidays. It was communication. Several people said they often hear about decisions only after they've been made. So rather than adding more meetings, which nobody wants, we're going to try a short weekly update by email, and we'll review whether it's working in three months."
+      }
+    ],
+    "q": {
+      "q": "What is the main problem the survey revealed?",
+      "options": [
+        "Staff are unhappy with the flexible hours.",
+        "Employees aren't informed about decisions in time.",
+        "There are too many meetings."
+      ],
+      "answer": 1,
+      "explain_es": "Natalia dice que el tema repetido fue la comunicación: \"they often hear about decisions only after they've been made\". El horario flexible gusta, y no dice que haya demasiadas reuniones, sino que nadie quiere más."
+    }
+  },
+  {
+    "id": "ls-l1-20",
+    "level": "B2",
+    "context": "You hear two friends discussing a documentary.",
+    "lines": [
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Did you watch that documentary about plastic in the ocean? I found it quite depressing, to be honest."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "I did. It was hard to watch, but I thought the last part, about communities cleaning up their beaches, was actually really encouraging."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "That's true, I'd forgotten that bit. Though I felt it went on a bit. They could've cut half an hour."
+      },
+      {
+        "speaker": "Isabel",
+        "voice": "female",
+        "text": "Really? I didn't think so. I was hooked the whole time. And the camera work was stunning."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Oh, absolutely. No argument there."
+      }
+    ],
+    "q": {
+      "q": "What do the two friends agree about?",
+      "options": [
+        "The filming was impressive.",
+        "The documentary was too long.",
+        "The ending was depressing."
+      ],
+      "answer": 0,
+      "explain_es": "Isabel elogia la cámara (\"stunning\") y Felipe responde \"absolutely, no argument there\". Sobre la duración no están de acuerdo, y el final les pareció alentador."
+    }
+  },
+  {
+    "id": "ls-l1-21",
+    "level": "B2",
+    "context": "You hear a woman leaving a message for a colleague.",
+    "lines": [
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "Hi Andrew, it's Carolina. I've just read through the draft of the proposal, and overall it's really solid. The budget section is clear and the timeline's realistic. My only concern is the introduction. I think it undersells what we're offering, and the client will probably skim the rest if the first page doesn't grab them. Could you have another go at it before Thursday? Happy to look at it again if that helps."
+      }
+    ],
+    "q": {
+      "q": "What does Carolina want Andrew to do?",
+      "options": [
+        "Make the budget section clearer.",
+        "Change the timeline of the project.",
+        "Rewrite the opening of the proposal."
+      ],
+      "answer": 2,
+      "explain_es": "Su única preocupación es \"the introduction\" y le pide \"have another go at it\". Del presupuesto y del cronograma dice que están bien."
+    }
+  },
+  {
+    "id": "ls-l1-22",
+    "level": "B2",
+    "context": "You hear a man talking on a radio programme about cycling in cities.",
+    "lines": [
+      {
+        "speaker": "Ricardo",
+        "voice": "male",
+        "text": "Bogotá's ciclovía, when major roads close to cars every Sunday, is often held up as a model for other cities, and the numbers are impressive. But what interests me more is what happens on the other six days. A city doesn't become cycle-friendly because people ride for fun once a week. It happens when ordinary commuters feel safe enough to cycle to work on a rainy Tuesday. That's the real test, and frankly, most cities, including ours, still have a long way to go."
+      }
+    ],
+    "q": {
+      "q": "What is the speaker's main point?",
+      "options": [
+        "The ciclovía should take place more often.",
+        "Everyday cycling matters more than weekend events.",
+        "Most commuters prefer cycling in good weather."
+      ],
+      "answer": 1,
+      "explain_es": "Ricardo dice que lo importante es \"what happens on the other six days\": que la gente vaya en bicicleta al trabajo a diario. No propone más ciclovías, y la lluvia es solo un ejemplo."
+    }
+  },
+  {
+    "id": "ls-l1-23",
+    "level": "B2",
+    "context": "You hear a manager and an employee discussing a new project.",
+    "lines": [
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "So, how do you feel about leading the app project?"
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Honestly, I'm excited about it. It's the kind of thing I've wanted to do for a while. I'm just a bit worried about the deadline. Six weeks is tight with the team we've got."
+      },
+      {
+        "speaker": "Helen",
+        "voice": "female",
+        "text": "I understand. What if I let you bring in someone from the design team?"
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "That would make a huge difference. Then I'm in."
+      }
+    ],
+    "q": {
+      "q": "How does Diego feel about leading the project?",
+      "options": [
+        "Keen, but concerned about the time available.",
+        "Unsure whether he has the right experience.",
+        "Disappointed that the team is so small."
+      ],
+      "answer": 0,
+      "explain_es": "Diego dice \"I'm excited\" pero \"a bit worried about the deadline. Six weeks is tight\". Menciona el equipo solo en relación con el plazo, no está decepcionado."
+    }
+  },
+  {
+    "id": "ls-l1-24",
+    "level": "B2",
+    "context": "You hear a man speaking at a neighbourhood meeting.",
+    "lines": [
+      {
+        "speaker": "Arturo",
+        "voice": "male",
+        "text": "I'd like to say something about the plan to turn the empty lot into a car park. I understand that parking's a problem, and I'm not against the idea in principle. But nobody has asked the people who actually live on this street. There's been no survey, no consultation, nothing. Before the council spends a single peso, I think residents deserve a proper say in what happens to that space."
+      }
+    ],
+    "q": {
+      "q": "What is the speaker's main complaint?",
+      "options": [
+        "There isn't enough parking in the area.",
+        "The car park will cost too much money.",
+        "Local people haven't been consulted."
+      ],
+      "answer": 2,
+      "explain_es": "Arturo dice \"nobody has asked the people who actually live on this street... no consultation\". Acepta que falta parqueadero y no se queja del costo."
+    }
+  },
+  {
+    "id": "ls-l1-25",
+    "level": "C1",
+    "context": "You hear a researcher talking on a science podcast.",
+    "lines": [
+      {
+        "speaker": "Dr Amaya",
+        "voice": "female",
+        "text": "People tend to assume that the hardest part of my job is the fieldwork: weeks in the Amazon, the heat, the insects. And yes, that's demanding. But what really keeps me up at night is something far less glamorous. Once we publish, our findings get picked up, simplified and occasionally twisted into headlines that say the exact opposite of what we found. You can't control that entirely, of course. What I've learned, though, is that if scientists don't explain their own work clearly and early, someone else will do it for them, and usually not as carefully."
+      }
+    ],
+    "q": {
+      "q": "What does the researcher find most challenging?",
+      "options": [
+        "Coping with the physical conditions in the Amazon.",
+        "Getting her findings published.",
+        "Preventing her work from being misrepresented."
+      ],
+      "answer": 2,
+      "explain_es": "Lo que \"really keeps me up at night\" es que sus hallazgos se simplifican y se distorsionan en titulares. El trabajo de campo es exigente, pero dice que no es lo más difícil."
+    }
+  },
+  {
+    "id": "ls-l1-26",
+    "level": "C1",
+    "context": "You hear two colleagues discussing a hybrid working trial.",
+    "lines": [
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "I've been reading the report on the hybrid trial. The productivity figures look pretty good, don't they?"
+      },
+      {
+        "speaker": "Clara",
+        "voice": "female",
+        "text": "On paper, yes. But I'm not sure output is the whole story. People are delivering, but the newer staff are telling me they feel disconnected, as if they're learning the job on their own."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "That's a fair point. Mentoring by video call isn't quite the same, is it?"
+      },
+      {
+        "speaker": "Clara",
+        "voice": "female",
+        "text": "Exactly. I'm not suggesting we scrap the hybrid model, just that we bring people in on the same days, so juniors actually get time with experienced colleagues."
+      },
+      {
+        "speaker": "Martin",
+        "voice": "male",
+        "text": "I could get behind that."
+      }
+    ],
+    "q": {
+      "q": "What does Clara suggest?",
+      "options": [
+        "Returning to full-time office work.",
+        "Coordinating office days to support new staff.",
+        "Measuring productivity in a different way."
+      ],
+      "answer": 1,
+      "explain_es": "Clara propone \"bring people in on the same days, so juniors actually get time with experienced colleagues\". Aclara que no quiere eliminar el modelo híbrido, y aunque duda de las cifras no propone otra medición."
+    }
+  },
+  {
+    "id": "ls-l1-27",
+    "level": "C1",
+    "context": "You hear a teacher giving a talk about language learning.",
+    "lines": [
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "When I started teaching, I corrected every single mistake my students made. I genuinely believed that was what a good teacher did. Over time, though, I noticed that the students I corrected most were the ones who spoke least. They weren't learning to be accurate; they were learning to keep quiet. These days I'm far more selective. I'll pick up on errors that get in the way of meaning, or ones a student keeps repeating, and let the rest go, at least in the moment. Accuracy still matters, but not at the expense of confidence."
+      }
+    ],
+    "q": {
+      "q": "What changed the speaker's approach to correcting mistakes?",
+      "options": [
+        "She saw that constant correction made students less willing to speak.",
+        "Her students told her they wanted fewer corrections.",
+        "She decided that accuracy wasn't important."
+      ],
+      "answer": 0,
+      "explain_es": "Lucía notó que los estudiantes más corregidos \"were the ones who spoke least... learning to keep quiet\". Dice explícitamente que \"accuracy still matters\", y nunca menciona que los estudiantes lo pidieran."
+    }
+  },
+  {
+    "id": "ls-l1-28",
+    "level": "C1",
+    "context": "You hear a critic reviewing a novel on the radio.",
+    "lines": [
+      {
+        "speaker": "Gabriel",
+        "voice": "male",
+        "text": "There's a lot to admire in this debut. The prose is controlled, the setting, a fishing village on the Pacific coast, is vividly drawn, and the opening chapters are genuinely gripping. My reservation is with the structure. The author jumps between three timelines, which is ambitious, but by the halfway point I found myself flicking back to work out where I was, and the emotional payoff at the end didn't quite land as a result. Still, it's a writer worth watching."
+      }
+    ],
+    "q": {
+      "q": "What is the critic's view of the novel?",
+      "options": [
+        "The setting lacks detail, but the plot is strong.",
+        "The opening is slow, but it improves later.",
+        "It's well written, but its structure is confusing."
+      ],
+      "answer": 2,
+      "explain_es": "Elogia la prosa y el escenario, y su reserva es \"the structure\": las tres líneas temporales lo obligan a devolverse para entender. El inicio le pareció \"genuinely gripping\", no lento."
+    }
+  },
+  {
+    "id": "ls-l1-29",
+    "level": "C1",
+    "context": "You hear two friends discussing a job offer.",
+    "lines": [
+      {
+        "speaker": "Renata",
+        "voice": "female",
+        "text": "So, did you accept the offer from the consultancy in Madrid?"
+      },
+      {
+        "speaker": "Alejo",
+        "voice": "male",
+        "text": "Not yet. On paper, it's a no-brainer: a better salary, a bigger title, the chance to live abroad."
+      },
+      {
+        "speaker": "Renata",
+        "voice": "female",
+        "text": "But?"
+      },
+      {
+        "speaker": "Alejo",
+        "voice": "male",
+        "text": "But I'd be managing people for the first time, in a culture I don't know, and I've just started my master's here. I keep telling myself I'm being cautious, but maybe I'm just scared."
+      },
+      {
+        "speaker": "Renata",
+        "voice": "female",
+        "text": "Or maybe both. Could you ask them to push the start date back until you've finished the degree?"
+      },
+      {
+        "speaker": "Alejo",
+        "voice": "male",
+        "text": "Actually, that hadn't occurred to me. It's worth a try."
+      }
+    ],
+    "q": {
+      "q": "What will Alejo probably do next?",
+      "options": [
+        "Ask the company if he can start later.",
+        "Turn down the job to focus on his master's.",
+        "Accept the offer and leave his studies."
+      ],
+      "answer": 0,
+      "explain_es": "Renata sugiere pedir que aplacen la fecha de inicio y Alejo responde \"It's worth a try\". Todavía no ha aceptado ni rechazado la oferta."
+    }
+  },
+  {
+    "id": "ls-l1-30",
+    "level": "C1",
+    "context": "You hear part of a talk at a business conference.",
+    "lines": [
+      {
+        "speaker": "Hernán",
+        "voice": "male",
+        "text": "Every company I visit tells me they want innovation. Then I look at how they actually operate. Every new idea has to be approved by four layers of management, every project needs a guaranteed return before it starts, and the person whose pilot fails quietly disappears from the promotion list. Now, I'm not saying risk should be rewarded for its own sake. But you can't punish every failure and then wonder why your people only propose safe, minor changes. Culture isn't what's written on the wall; it's what gets rewarded and what gets punished."
+      }
+    ],
+    "q": {
+      "q": "What is the speaker criticising?",
+      "options": [
+        "Companies that take too many unnecessary risks.",
+        "Organisations whose practices contradict their stated aims.",
+        "Managers who don't approve new projects quickly enough."
+      ],
+      "answer": 1,
+      "explain_es": "Las empresas dicen querer innovación, pero castigan el fracaso y exigen garantías: sus prácticas contradicen lo que dicen (\"Culture isn't what's written on the wall\"). Los cuatro niveles de aprobación son solo un ejemplo, no la crítica principal."
+    }
+  }
+]

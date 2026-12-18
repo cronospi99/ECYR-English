@@ -4,6 +4,7 @@
  * /itep/:task?set=<id> plays one and /itep/mock?test=<n> runs a full timed test.
  */
 import { useMemo } from 'react';
+import { ExamProgress } from '@/features/examkit/ExamProgress';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, ChevronRight, Clock, Timer } from 'lucide-react';
@@ -197,6 +198,10 @@ function Hub() {
       </div>
 
       <section className="mt-9">
+        <ExamProgress exam="itep" color="var(--orange)" note="Puntajes en la escala iTEP de 0 a 6. Las prácticas sueltas son una aproximación con una sola parte." />
+      </section>
+
+      <section className="mt-9">
         <h2 className="mb-2.5 px-1 text-[21px] font-bold">📊 Niveles iTEP y MCER</h2>
         <Card className="overflow-hidden">
           <table className="w-full text-left text-[14.5px]">
@@ -227,7 +232,7 @@ function Hub() {
       <p className="text-label-3 mt-8 px-1 text-[13px] leading-relaxed">
         iTEP es una marca de iTEP International. Esta sección no está afiliada a iTEP: los textos, audios y preguntas son originales y los puntajes son una estimación para practicar. Formato según el folleto oficial de iTEP Academic.{' '}
         <Link to="/international" className="text-ink-blue font-semibold">
-          Compara IELTS, TOEFL e iTEP
+          Compara IELTS, TOEFL, iTEP, Linguaskill y GEP
         </Link>
         .
       </p>

@@ -163,13 +163,15 @@ export function bed({ b, W, H, D, S, f }: Ctx) {
   const wm = wood(0xa47e58, 0.5), clear = f.clear;
   const legW = 0.07;
   for (const x of [-1, 1]) for (const z of [-1, 1]) b.boxB(legW, clear + 0.02, legW, { x: x * (W / 2 - legW / 2), z: -D / 2 + z * (D / 2 - legW / 2) }, wm);
-  b.boxB(W, 0.12, D, { y: clear, z: -D / 2 }, wm, 0.02);
-  const mt = S - (clear + 0.12);
-  b.boxB(W - 0.08, mt, D - 0.1, { y: clear + 0.12, z: -D / 2 - 0.02 }, fabric(0xf6efe2), 0.05);
+  // slim frame on four legs: the space underneath stays open so things can go under the bed
+  const fr = 0.07;
+  b.boxB(W, fr, D, { y: clear, z: -D / 2 }, wm, 0.02);
+  const mt = S - (clear + fr);
+  b.boxB(W - 0.08, mt, D - 0.1, { y: clear + fr, z: -D / 2 - 0.02 }, fabric(0xf6efe2), 0.05);
   // headboard (back) and footboard (front, low)
   b.boxB(W, H - 0.02, 0.07, { y: 0, z: -D + 0.035 }, wm, 0.025);
   for (const s of [-1, 1]) b.cylB(0.045, 0.045, H + 0.04, { x: s * (W / 2 - 0.02), z: -D + 0.035 }, wood(0x8f6c4a, 0.45), 12);
-  b.boxB(W, S + 0.05, 0.05, { y: 0, z: -0.025 }, wm, 0.02);
+  b.boxB(W, S + 0.05 - clear, 0.05, { y: clear, z: -0.025 }, wm, 0.02);
   // pillow and a duvet over the front two thirds
   // two pillows on a wide bed, one on a narrow one; crisp white bedding with a folded throw at the foot
   const np = W > 1.2 ? 2 : 1, pw = (W - 0.16) / np - 0.04;

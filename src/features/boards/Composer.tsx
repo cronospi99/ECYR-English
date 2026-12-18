@@ -194,6 +194,8 @@ export function Composer({
   storyBefore,
   onSubmit,
   shapes = false,
+  draw = true,
+  maxText = MAX_TEXT,
 }: {
   open: boolean;
   onClose: () => void;
@@ -206,6 +208,10 @@ export function Composer({
   onSubmit: (d: CardDraft & { central?: boolean }) => Promise<boolean>;
   /** Shapes are available (migration 18 ran). */
   shapes?: boolean;
+  /** Drawings allowed (guests without an account post text only). */
+  draw?: boolean;
+  /** Characters allowed (guests have a few less: their nickname rides with the text). */
+  maxText?: number;
 }) {
   const [text, setText] = useState('');
   const [color, setColor] = useState<CardColor>('yellow');
@@ -249,7 +255,7 @@ export function Composer({
   };
 
   const paper = COLOR_STYLE[color];
-  const left = MAX_TEXT - text.length;
+  const left = maxText - text.length;
   /** Room the formatting marks take (they count toward the limit but are invisible). */
   const marks = text.length - plain.length;
 
@@ -305,7 +311,7 @@ export function Composer({
                   void submit();
                 }
               }}
-              className="[&_.text-label-3]:text-black/35"
+              className="max-h-[42vh] overflow-y-auto overscroll-contain [&_.text-label-3]:text-black/35"
             >
               <RichNoteEditor
                 key={session}
@@ -313,7 +319,7 @@ export function Composer({
                 initial={initial?.text ?? ''}
                 onChange={setText}
                 onFormat={setFmt}
-                maxLength={MAX_TEXT}
+                maxLength={maxText}
                 placeholder={layout === 'story' ? 'And then…' : 'Type your idea…'}
                 className={cn('font-rounded w-full text-[20px] leading-[1.35] font-semibold break-words whitespace-pre-wrap', image ? 'min-h-[2.7em]' : 'min-h-[6.75em]')}
               />
@@ -356,9 +362,11 @@ export function Composer({
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" variant="tinted" onClick={() => setDrawing(true)} className="flex-1 sm:flex-none">
-              <Paintbrush size={18} /> {image ? 'Edit drawing' : 'Draw'}
-            </Button>
+            {draw && (
+              <Button type="button" variant="tinted" onClick={() => setDrawing(true)} className="flex-1 sm:flex-none">
+                <Paintbrush size={18} /> {image ? 'Edit drawing' : 'Draw'}
+              </Button>
+            )}
             <Button type="button" variant="brand" disabled={!can} onClick={() => void submit()} className="flex-1">
               {busy ? <Spinner className="h-5 w-5" /> : 'Post'}
             </Button>

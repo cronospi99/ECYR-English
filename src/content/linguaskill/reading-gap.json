@@ -1,0 +1,386 @@
+[
+  {
+    "id": "ls-rg-01",
+    "level": "A1",
+    "sentence": "My sister ___ a teacher at a primary school in Pereira.",
+    "options": [
+      "is",
+      "are",
+      "am"
+    ],
+    "answer": 0,
+    "explain_es": "Con un sujeto en tercera persona singular (\"My sister\") el verbo to be es \"is\". \"Are\" es para plural o you; \"am\" solo para I."
+  },
+  {
+    "id": "ls-rg-02",
+    "level": "A1",
+    "sentence": "I ___ to school by bus every day.",
+    "options": [
+      "take",
+      "go",
+      "catch"
+    ],
+    "answer": 1,
+    "explain_es": "Se dice \"go to school by bus\". \"Take\" y \"catch\" necesitan un objeto (take the bus, catch the bus), no \"to school\"."
+  },
+  {
+    "id": "ls-rg-03",
+    "level": "A1",
+    "sentence": "Can you ___ the window, please? It's very hot in here.",
+    "options": [
+      "close",
+      "turn",
+      "open"
+    ],
+    "answer": 2,
+    "explain_es": "Si hace calor, se pide abrir la ventana: \"open the window\". \"Close\" haría lo contrario y \"turn the window\" no tiene sentido."
+  },
+  {
+    "id": "ls-rg-04",
+    "level": "A1",
+    "sentence": "There ___ two big supermarkets near my house.",
+    "options": [
+      "is",
+      "are",
+      "has"
+    ],
+    "answer": 1,
+    "explain_es": "Con un sustantivo plural (\"two big supermarkets\") se usa \"there are\". \"There is\" es singular y \"there has\" no existe en este uso."
+  },
+  {
+    "id": "ls-rg-05",
+    "level": "A1",
+    "sentence": "We go to the beach ___ summer.",
+    "options": [
+      "at",
+      "on",
+      "in"
+    ],
+    "answer": 2,
+    "explain_es": "Con estaciones del año se usa \"in\": in summer, in winter. \"On\" es para días y \"at\" para horas."
+  },
+  {
+    "id": "ls-rg-06",
+    "level": "A1",
+    "sentence": "What time does the film ___?",
+    "options": [
+      "start",
+      "open",
+      "go"
+    ],
+    "answer": 0,
+    "explain_es": "Una película empieza: \"the film starts\". Lo que abre (\"open\") es un lugar, como el cine, no la película."
+  },
+  {
+    "id": "ls-rg-07",
+    "level": "A2",
+    "sentence": "Could you ___ me a favour and feed my cat this weekend?",
+    "options": [
+      "do",
+      "make",
+      "give",
+      "take"
+    ],
+    "answer": 0,
+    "explain_es": "La colocación es \"do someone a favour\" (hacer un favor). En español usamos \"hacer\", pero en inglés no es \"make\"."
+  },
+  {
+    "id": "ls-rg-08",
+    "level": "A2",
+    "sentence": "I'm really ___ in learning to cook Colombian food.",
+    "options": [
+      "interesting",
+      "keen",
+      "excited",
+      "interested"
+    ],
+    "answer": 3,
+    "explain_es": "\"Interested in\" describe lo que siente la persona. \"Interesting\" describe la cosa; \"keen\" va con \"on\" y \"excited\" con \"about\"."
+  },
+  {
+    "id": "ls-rg-09",
+    "level": "A2",
+    "sentence": "When I arrived at the station, the train ___ already left.",
+    "options": [
+      "has",
+      "had",
+      "was",
+      "did"
+    ],
+    "answer": 1,
+    "explain_es": "Es pasado perfecto (\"had left\"): el tren salió antes de que yo llegara, otra acción en pasado. \"Has\" no combina con \"When I arrived\"."
+  },
+  {
+    "id": "ls-rg-10",
+    "level": "A2",
+    "sentence": "Please ___ off your phones before the exam starts.",
+    "options": [
+      "turn",
+      "take",
+      "get",
+      "put"
+    ],
+    "answer": 0,
+    "explain_es": "\"Turn off\" significa apagar un aparato. \"Take off\" es quitarse ropa o despegar, y \"put off\" es aplazar."
+  },
+  {
+    "id": "ls-rg-11",
+    "level": "A2",
+    "sentence": "My brother is ___ than me, but I'm taller.",
+    "options": [
+      "more old",
+      "oldest",
+      "older",
+      "elder"
+    ],
+    "answer": 2,
+    "explain_es": "El comparativo de \"old\" con \"than\" es \"older than\". \"Elder\" no se usa con \"than\" y \"oldest\" es superlativo."
+  },
+  {
+    "id": "ls-rg-12",
+    "level": "A2",
+    "sentence": "If it rains tomorrow, we'll have to ___ the picnic until Sunday.",
+    "options": [
+      "put on",
+      "put out",
+      "put up",
+      "put off"
+    ],
+    "answer": 3,
+    "explain_es": "\"Put off\" significa aplazar, y encaja con \"until Sunday\". \"Put on\" es ponerse o montar un evento, \"put out\" es apagar un fuego."
+  },
+  {
+    "id": "ls-rg-13",
+    "level": "B1",
+    "sentence": "I'm afraid I can't ___ your invitation – I'm working that evening.",
+    "options": [
+      "agree",
+      "receive",
+      "accept",
+      "admit"
+    ],
+    "answer": 2,
+    "explain_es": "La colocación es \"accept an invitation\". \"Agree\" necesita \"to\" o \"with\", y \"receive\" es solo recibirla, lo cual no depende del trabajo."
+  },
+  {
+    "id": "ls-rg-14",
+    "level": "B1",
+    "sentence": "The company has ___ a new policy to reduce plastic waste in the office.",
+    "options": [
+      "introduced",
+      "opened",
+      "done",
+      "risen"
+    ],
+    "answer": 0,
+    "explain_es": "Se dice \"introduce a policy\" (implementar una política). \"Rise\" es intransitivo y no lleva objeto; \"do/open a policy\" no son colocaciones."
+  },
+  {
+    "id": "ls-rg-15",
+    "level": "B1",
+    "sentence": "We ran ___ of milk, so I had to go to the shop.",
+    "options": [
+      "off",
+      "out",
+      "away",
+      "over"
+    ],
+    "answer": 1,
+    "explain_es": "\"Run out of\" significa quedarse sin algo. Por eso hubo que ir a la tienda. \"Run off\" o \"run away\" significan huir."
+  },
+  {
+    "id": "ls-rg-16",
+    "level": "B1",
+    "sentence": "You ___ wear a suit to the interview, but it's a good idea to look smart.",
+    "options": [
+      "mustn't",
+      "don't have to",
+      "can't",
+      "needn't to"
+    ],
+    "answer": 1,
+    "explain_es": "\"Don't have to\" indica que no es obligatorio, y encaja con \"but it's a good idea\". \"Mustn't\" y \"can't\" lo prohíben, y \"needn't to\" es incorrecto (sería \"needn't wear\")."
+  },
+  {
+    "id": "ls-rg-17",
+    "level": "B1",
+    "sentence": "Mónica has been working here ___ 2021, so she knows the system very well.",
+    "options": [
+      "for",
+      "during",
+      "from",
+      "since"
+    ],
+    "answer": 3,
+    "explain_es": "Con el presente perfecto y un punto de inicio (2021) se usa \"since\". \"For\" va con duraciones, como \"for five years\"."
+  },
+  {
+    "id": "ls-rg-18",
+    "level": "B1",
+    "sentence": "Can you ___ an eye on my bag while I go to the bathroom?",
+    "options": [
+      "have",
+      "hold",
+      "keep",
+      "put"
+    ],
+    "answer": 2,
+    "explain_es": "\"Keep an eye on\" es una expresión fija que significa vigilar algo. Las otras combinaciones no existen con este sentido."
+  },
+  {
+    "id": "ls-rg-19",
+    "level": "B2",
+    "sentence": "The meeting has been ___ until next week because the director is ill.",
+    "options": [
+      "called off",
+      "put back",
+      "taken up",
+      "turned down"
+    ],
+    "answer": 1,
+    "explain_es": "\"Put back\" significa aplazar, y encaja con \"until next week\". \"Called off\" es cancelar, que no combina con una fecha nueva."
+  },
+  {
+    "id": "ls-rg-20",
+    "level": "B2",
+    "sentence": "Despite ___ hard all year, Camilo didn't get the grade he needed.",
+    "options": [
+      "he studied",
+      "to study",
+      "studied",
+      "studying"
+    ],
+    "answer": 3,
+    "explain_es": "Después de la preposición \"despite\" va un sustantivo o un gerundio: \"despite studying\". \"Despite he studied\" es un error frecuente; sería \"although he studied\"."
+  },
+  {
+    "id": "ls-rg-21",
+    "level": "B2",
+    "sentence": "The inspection report ___ a number of concerns about safety at the factory.",
+    "options": [
+      "raised",
+      "rose",
+      "arose",
+      "lifted"
+    ],
+    "answer": 0,
+    "explain_es": "\"Raise concerns\" es la colocación correcta, y \"raise\" es transitivo. \"Rose\" y \"arose\" son intransitivos y no pueden llevar objeto."
+  },
+  {
+    "id": "ls-rg-22",
+    "level": "B2",
+    "sentence": "It's ___ worth checking the contract carefully before you sign anything.",
+    "options": [
+      "very",
+      "well",
+      "much",
+      "highly"
+    ],
+    "answer": 1,
+    "explain_es": "\"Well worth\" es la combinación natural para intensificar \"worth\". \"Very worth\" es un error típico de hispanohablantes."
+  },
+  {
+    "id": "ls-rg-23",
+    "level": "B2",
+    "sentence": "I wish I ___ more attention in maths classes when I was at school.",
+    "options": [
+      "had paid",
+      "paid",
+      "would pay",
+      "have paid"
+    ],
+    "answer": 0,
+    "explain_es": "Para lamentar algo del pasado (\"when I was at school\") se usa \"wish + past perfect\": \"had paid\". \"Paid\" expresaría un deseo sobre el presente."
+  },
+  {
+    "id": "ls-rg-24",
+    "level": "B2",
+    "sentence": "Our team has a very ___ deadline, so we'll need to work late this week.",
+    "options": [
+      "narrow",
+      "thin",
+      "slim",
+      "tight"
+    ],
+    "answer": 3,
+    "explain_es": "La colocación es \"a tight deadline\" (un plazo muy ajustado). \"Narrow\", \"thin\" y \"slim\" describen tamaño o forma, no plazos."
+  },
+  {
+    "id": "ls-rg-25",
+    "level": "C1",
+    "sentence": "The minister's comments were widely seen as an attempt to ___ attention from the scandal.",
+    "options": [
+      "avert",
+      "divert",
+      "convert",
+      "invert"
+    ],
+    "answer": 1,
+    "explain_es": "\"Divert attention from\" significa desviar la atención de algo. \"Avert\" se usa con \"eyes\" o con evitar un peligro (avert a crisis), no con \"attention from\"."
+  },
+  {
+    "id": "ls-rg-26",
+    "level": "C1",
+    "sentence": "The results of the latest study ___ doubt on the effectiveness of the new treatment.",
+    "options": [
+      "drew",
+      "put",
+      "cast",
+      "laid"
+    ],
+    "answer": 2,
+    "explain_es": "\"Cast doubt on\" es la expresión fija para poner algo en duda. \"Put\", \"laid\" y \"drew\" no forman colocación con \"doubt on\"."
+  },
+  {
+    "id": "ls-rg-27",
+    "level": "C1",
+    "sentence": "Had we known about the strike, we ___ a different route to the airport.",
+    "options": [
+      "would take",
+      "had taken",
+      "will have taken",
+      "would have taken"
+    ],
+    "answer": 3,
+    "explain_es": "\"Had we known\" es un tercer condicional con inversión (= If we had known), así que el resultado es \"would have taken\". \"Would take\" corresponde al segundo condicional."
+  },
+  {
+    "id": "ls-rg-28",
+    "level": "C1",
+    "sentence": "Valentina's proposal was turned down, ___ it was by far the most detailed one submitted.",
+    "options": [
+      "despite",
+      "however",
+      "even though",
+      "whereas"
+    ],
+    "answer": 2,
+    "explain_es": "\"Even though\" introduce una oración completa con valor concesivo. \"Despite\" no puede ir seguido de sujeto y verbo, y \"however\" no une dos oraciones así."
+  },
+  {
+    "id": "ls-rg-29",
+    "level": "C1",
+    "sentence": "The negotiations reached a ___, with neither side willing to make any further concessions.",
+    "options": [
+      "breakthrough",
+      "stalemate",
+      "setback",
+      "bottleneck"
+    ],
+    "answer": 1,
+    "explain_es": "\"Stalemate\" es un punto muerto, cuando nadie cede, como dice \"neither side willing…\". \"Breakthrough\" sería un avance, lo contrario."
+  },
+  {
+    "id": "ls-rg-30",
+    "level": "C1",
+    "sentence": "The plan to build a new cultural centre was ___ indefinitely after the funding fell through.",
+    "options": [
+      "stocked",
+      "stacked",
+      "packed",
+      "shelved"
+    ],
+    "answer": 3,
+    "explain_es": "\"Shelve a plan\" significa archivarlo o posponerlo indefinidamente. Encaja porque la financiación fracasó (\"fell through\"); los otros verbos son literales."
+  }
+]

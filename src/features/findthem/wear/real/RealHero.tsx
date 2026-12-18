@@ -1,0 +1,134 @@
+/**
+ * Personaje 3D de Wear Them! (Rocketbox con prendas 3D). Mientras carga, o si el dispositivo no puede, se ve
+ * `fallback`; cuando el 3D está listo aparece con un fundido suave.
+ */
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { Traits } from '../../traits';
+import { castFor, WearStage, type Focus, type Who } from './stage';
+
+interface Props {
+  who: Who;
+  traits: Traits;
+  focus: Focus;
+  seed: number;
+  /** Cambia en cada acierto (dispara el gesto de alegría). */
+  cheer: string | null;
+  /** Cambia en cada error. */
+  oops: number;
+  label: string;
+  fallback: ReactNode;
+  /** Avisa cuando el 3D está listo (true) o no se pudo (false). */
+  onState?: (ok: boolean) => void;
+  /** Entrega el escenario cuando está listo (los iconos de las tarjetas usan sus mismos cuerpos). */
+  onStage?: (s: WearStage | null) => void;
+}
+
+type St = 'loading' | 'ready' | 'failed';
+
+export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallback, onState, onStage }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const stage = useRef<WearStage | null>(null);
+  const shown = useRef<Who | null>(null);
+  const [st, setSt] = useState<St>('loading');
+  const [pct, setPct] = useState(0);
+  const latest = useRef({ who, traits, focus });
+  latest.current = { who, traits, focus };
+  const seed0 = useRef(seed);
+  const notify = useRef(onState);
+  notify.current = onState;
+  const give = useRef(onStage);
+  give.current = onStage;
+
+  // el escenario se crea una vez por partida (los dos personajes de la partida se descargan juntos)
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let live = true;
+    const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
+    const s0 = seed0.current;
+    WearStage.create({
+      container: el,
+      cast: { man: castFor('man', s0), woman: castFor('woman', s0 + 1) },
+      lite: small,
+      reducedMotion: reduced,
+      onProgress: (f) => live && setPct(f),
+    }).then(async (s) => {
+      if (!live) { s.dispose(); return; }
+      try { await s.prepare(latest.current.who, latest.current.traits); } catch (e) { s.dispose(); throw e; }
+      if (!live) { s.dispose(); return; }
+      stage.current = s;
+      const l = latest.current;
+      s.dress(l.who, l.traits);
+      s.setFocus(l.focus);
+      shown.current = l.who;
+      s.onLost = () => { setSt('failed'); notify.current?.(false); };
+      if (typeof window !== 'undefined') (window as unknown as { __wearStage?: WearStage }).__wearStage = s;
+      setSt('ready');
+      notify.current?.(true);
+      give.current?.(s);
+    }).catch((e) => {
+      if (!live) return;
+      console.warn('[wear] 3D no disponible', e);
+      setSt('failed');
+      notify.current?.(false);
+    });
+    return () => {
+      live = false;
+      if (stage.current) give.current?.(null);
+      stage.current?.dispose();
+      stage.current = null;
+      shown.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const s = stage.current;
+    if (!s) return;
+    const same = shown.current === who;
+    s.dress(who, traits, { animate: same });
+    shown.current = who;
+  }, [who, traits, st]);
+
+  useEffect(() => { stage.current?.setFocus(focus); }, [focus, st]);
+  useEffect(() => { if (cheer) stage.current?.celebrate(); }, [cheer]);
+  useEffect(() => { if (oops) stage.current?.shrug(); }, [oops]);
+
+  return (
+    <div className="relative h-full w-full" role="img" aria-label={label} data-wt-hero={st === 'ready' ? 'ready' : 'pending'} data-wt-3d={st}>
+      {st !== 'ready' && <div className="absolute inset-0">{fallback}</div>}
+      <div ref={box} className="absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none" style={{ opacity: st === 'ready' ? 1 : 0, visibility: st === 'failed' ? 'hidden' : 'visible' }} />
+      {st === 'loading' && pct > 0 && pct < 1 && (
+        <div className="pointer-events-none absolute inset-x-[30%] bottom-2 h-1.5 overflow-hidden rounded-full bg-white/25" aria-hidden>
+          <div className="h-full rounded-full bg-white/80 transition-[width] duration-200" style={{ width: `${Math.round(pct * 100)}%` }} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Zona del cuerpo que mira la cámara para cada prenda. */
+export function focusFor(key: string, slot: string): Focus {
+  switch (key) {
+    case 'earmuffs': case 'earrings': return 'ears';
+    case 'glasses': case 'sunglasses': return 'eyes';
+    case 'necklace': case 'scarf': return 'neck';
+    case 'tie': case 'bowTie': return key === 'bowTie' ? 'neck' : 'top';
+    case 'watch': case 'bracelet': return 'hands';
+    case 'headband': return 'head';
+    case 'backpack': return 'back';
+    case 'handbag': case 'umbrella': return 'carry';
+  }
+  switch (slot) {
+    case 'head': return 'head';
+    case 'eyes': return 'eyes';
+    case 'neck': return 'neck';
+    case 'top': return 'top';
+    case 'outer': return 'outer';
+    case 'bottoms': return 'bottoms';
+    case 'feet': return 'feet';
+    case 'hands': return 'hands';
+    case 'carry': return 'carry';
+    default: return 'full';
+  }
+}

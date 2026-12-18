@@ -8,12 +8,14 @@ import {
   addLink,
   deleteLink,
   updateLink,
+  withGuest,
   closeBoard,
   deleteCard,
   getBoard,
   getCardImages,
   joinBoardChannel,
   likeCard,
+  likeCardGuest,
   updateBoard,
   updateCard,
   type BoardBundle,
@@ -198,7 +200,7 @@ export function useLiveBoard(id: string) {
           ...b,
           cards: [
             ...b.cards,
-            {
+            withGuest({
               id: temp,
               text: d.text.trim(),
               color: d.color,
@@ -219,7 +221,7 @@ export function useLiveBoard(id: string) {
               created_at: now,
               rev: now,
               pending: true,
-            },
+            }),
           ],
         }),
         () => addCard(id, d),
@@ -241,7 +243,7 @@ export function useLiveBoard(id: string) {
     (cardId: string, p: CardPatch) => {
       if (p.image) setImages((prev) => ({ ...prev, [cardId]: { rev: '', url: p.image! } }));
       return write(
-        mapCard(cardId, (c) => ({ ...c, ...p, has_image: p.image !== undefined ? !!p.image : c.has_image })),
+        mapCard(cardId, (c) => withGuest({ ...c, ...p, has_image: p.image !== undefined ? !!p.image : c.has_image })),
         () => updateCard(cardId, p),
       );
     },
@@ -276,6 +278,20 @@ export function useLiveBoard(id: string) {
       write(
         mapCard(cardId, (c) => ({ ...c, liked: !c.liked, likes: Math.max(0, c.likes + (c.liked ? -1 : 1)) })),
         () => likeCard(cardId),
+      ),
+    [write],
+  );
+
+  /** Teacher's board only: a guest's like (QR without an account), kept by their tag. */
+  const likeAsGuest = useCallback(
+    (cardId: string, tag: string) =>
+      write(
+        mapCard(cardId, (c) => {
+          const had = (c.guest_likers ?? []).includes(tag);
+          const guest_likers = had ? (c.guest_likers ?? []).filter((t) => t !== tag) : [...(c.guest_likers ?? []), tag];
+          return { ...c, guest_likers, likes: Math.max(0, c.likes + (had ? -1 : 1)) };
+        }),
+        () => likeCardGuest(cardId, tag),
       ),
     [write],
   );
@@ -356,6 +372,7 @@ export function useLiveBoard(id: string) {
     patchLink,
     unlink,
     like,
+    likeAsGuest,
     setBoard,
     close,
   };

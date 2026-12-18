@@ -1,0 +1,481 @@
+[
+  {
+    "id": "ls-su-01",
+    "title": "Marketing meeting: a new product launch",
+    "context": "You missed a marketing team meeting about the launch of a new reusable water bottle. Listen to the meeting and note the four key points. Then summarise them for your colleague, who was also absent.",
+    "lines": [
+      {
+        "speaker": "Claire",
+        "voice": "female",
+        "text": "Okay, let's get started. The main thing today is the launch of the new reusable water bottle. Andrés, can you give us an update on the date?"
+      },
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "Sure. Unfortunately, the factory's had a delay with the lids, so we can't launch in March as planned. The new launch date is the fifteenth of April."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "female",
+        "text": "That's a shame, but it does give us more time for the campaign. Actually, that brings me to the second point. We've decided to move most of the advertising budget online. The TV advert was just too expensive, so we'll focus on social media instead, especially short videos."
+      },
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "I think that makes sense. Our customers are mostly between eighteen and thirty-five, and they spend far more time on their phones than watching TV."
+      },
+      {
+        "speaker": "Claire",
+        "voice": "female",
+        "text": "Exactly. And we'd like to work with two or three local influencers who talk about sport and the environment. Not huge celebrities, just people with a loyal audience. Could you start contacting a few of them this week?"
+      },
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "No problem. I've already got a list of names. Is there anything else we need to sort out before the launch?"
+      },
+      {
+        "speaker": "Claire",
+        "voice": "female",
+        "text": "Yes, one last thing. Before we finalise the price, we want to run a short online survey with existing customers. The question is whether they'd pay a bit more for a bottle that keeps drinks cold for twenty-four hours. Everyone should send me their survey questions by Friday, please."
+      },
+      {
+        "speaker": "Andrés",
+        "voice": "male",
+        "text": "Got it. I'll pass that on to the rest of the team."
+      }
+    ],
+    "keyPoints": [
+      "The launch has been delayed from March to 15 April because of a problem with the lids.",
+      "Most of the advertising budget will go to social media instead of a TV advert.",
+      "The team will work with two or three local influencers who talk about sport and the environment.",
+      "There will be a customer survey about the price; everyone must send their questions to Claire by Friday."
+    ],
+    "questions": [
+      "Do you think moving the budget from TV to social media is a good decision? Why?",
+      "What kind of influencers would be best for a product like this?",
+      "How do you think customers will react to the delay?"
+    ],
+    "tips_es": [
+      "Mientras escuchas, anota solo palabras clave para cada punto (fecha, presupuesto, influencers, encuesta); no intentes escribirlo todo.",
+      "Empieza diciendo de qué trató la reunión y luego presenta los cuatro puntos en orden, con conectores como 'First', 'Also', 'Finally'.",
+      "Usa estilo indirecto para reportar: 'Claire said that…', 'They've decided to…'.",
+      "No añadas opiniones en el resumen: guárdalas para las preguntas de la discusión."
+    ],
+    "useful": [
+      "The meeting was mainly about …",
+      "First of all, …",
+      "They've also decided to …",
+      "Andrés is going to …",
+      "The last thing is that …",
+      "We need to … by Friday."
+    ],
+    "model": "Hi, here's a quick update. The meeting was mainly about the launch of the new water bottle. First of all, the launch has been delayed from March to the fifteenth of April, because the factory had a problem with the lids. Secondly, they've decided to spend most of the advertising budget on social media, especially short videos, because the TV advert was too expensive. They also want to work with two or three local influencers who talk about sport and the environment, and Andrés is contacting them this week. Finally, there'll be a customer survey about the price, and we need to send Claire our questions by Friday."
+  },
+  {
+    "id": "ls-su-02",
+    "title": "Tutorial: planning a research project",
+    "context": "You missed a group tutorial about your final-year research project. Listen to the tutorial and note the four key points. Then summarise them for a classmate who couldn't attend.",
+    "lines": [
+      {
+        "speaker": "Dr Price",
+        "voice": "male",
+        "text": "Thanks for coming, everyone. I've read your project proposals, and I'd like to go over a few general points that apply to most of you."
+      },
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "Great. Was there a common problem?"
+      },
+      {
+        "speaker": "Dr Price",
+        "voice": "male",
+        "text": "Well, the biggest one is that many of the topics are far too broad. If your title is something like 'Social media and young people', you'll never cover it properly in ten thousand words. You need to narrow it down, for example to one platform, one age group or one city."
+      },
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "That makes sense. Mine's about tourism in Colombia, so I could focus on just one region, maybe Cartagena."
+      },
+      {
+        "speaker": "Dr Price",
+        "voice": "male",
+        "text": "Exactly, that would work much better. Now, the second point is the literature review. I'd like a first draft of about two thousand words by the end of November. It doesn't need to be perfect, but it should show me which sources you're using."
+      },
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "And what about interviews? A few of us are planning to interview people."
+      },
+      {
+        "speaker": "Dr Price",
+        "voice": "male",
+        "text": "Good question. Anyone collecting data from people, whether it's interviews or questionnaires, must get ethics approval first. The form is on the university website, and it can take up to three weeks to be approved, so please don't leave it until the last minute."
+      },
+      {
+        "speaker": "Sara",
+        "voice": "female",
+        "text": "Three weeks? Okay, I'll fill it in this week. Is there anything else?"
+      },
+      {
+        "speaker": "Dr Price",
+        "voice": "male",
+        "text": "Just one more thing. The library is running a workshop on finding academic sources next Wednesday at ten. I strongly recommend it, especially if you're not sure how to use the online databases."
+      }
+    ],
+    "keyPoints": [
+      "Most project topics are too broad and need to be narrowed down, for example to one place, platform or age group.",
+      "A first draft of the literature review, of about 2,000 words, is due by the end of November.",
+      "Students who plan interviews or questionnaires must get ethics approval first, which can take up to three weeks.",
+      "There is a library workshop on finding academic sources next Wednesday at ten."
+    ],
+    "questions": [
+      "Do you think it's better to research a narrow topic or a broad one? Why?",
+      "What's the hardest part of writing a literature review, in your opinion?",
+      "Why do you think universities ask for ethics approval for interviews?"
+    ],
+    "tips_es": [
+      "En una tutoría suele haber fechas y requisitos: anota cifras y plazos exactos (2.000 palabras, fin de noviembre, tres semanas).",
+      "Habla directamente a tu compañero ('we need to…', 'you should…'): así suena como una conversación real.",
+      "Si no recuerdas un detalle, resume la idea general con seguridad en lugar de detenerte.",
+      "Practica decir los cuatro puntos en 40 segundos con un cronómetro."
+    ],
+    "useful": [
+      "The tutor gave us some general advice.",
+      "The main problem was that …",
+      "He wants us to …",
+      "Don't forget that …",
+      "He also recommended …"
+    ],
+    "model": "Hi! You missed a useful tutorial, so here are the main points. First, Dr Price said that most of our topics are too broad, so we need to narrow them down, for example to one city or one age group. Second, he wants a first draft of the literature review, about two thousand words, by the end of November. Third, if you're planning interviews or questionnaires, you have to get ethics approval first, and it can take up to three weeks, so apply soon. Finally, he recommended a library workshop on finding academic sources next Wednesday at ten."
+  },
+  {
+    "id": "ls-su-03",
+    "title": "Staff meeting: changes to hybrid working",
+    "context": "You missed a department meeting about changes to the company's hybrid working policy. Listen to the meeting and note the four key points. Then summarise them for a colleague who was on holiday.",
+    "lines": [
+      {
+        "speaker": "Mónica",
+        "voice": "female",
+        "text": "Morning, everyone. As you know, management has been reviewing our hybrid working arrangements, and I want to explain the changes that start next month."
+      },
+      {
+        "speaker": "James",
+        "voice": "male",
+        "text": "Are we still allowed to work from home?"
+      },
+      {
+        "speaker": "Mónica",
+        "voice": "female",
+        "text": "Yes, don't worry. The main change is that everyone will be in the office on the same two days, Tuesday and Thursday. Before, people chose their own days, and we often had meetings where half the team wasn't there."
+      },
+      {
+        "speaker": "Priya",
+        "voice": "female",
+        "text": "That's fine for me, but what about desks? There aren't enough for everyone on the same day."
+      },
+      {
+        "speaker": "Mónica",
+        "voice": "female",
+        "text": "Good point, Priya. We're introducing a desk booking app. You'll need to reserve a desk at least one day in advance. If you don't book, you might end up working in the café area."
+      },
+      {
+        "speaker": "James",
+        "voice": "male",
+        "text": "And will the company help with costs for working at home? My internet bill has gone up quite a lot."
+      },
+      {
+        "speaker": "Mónica",
+        "voice": "female",
+        "text": "Actually, yes. From next month, everyone will get a monthly allowance to help with internet and electricity costs. It'll be added to your salary automatically, so you don't need to apply for it."
+      },
+      {
+        "speaker": "Priya",
+        "voice": "female",
+        "text": "Oh, that's good news. Is there anything else we should know?"
+      },
+      {
+        "speaker": "Mónica",
+        "voice": "female",
+        "text": "Just one thing. HR will run a short online training session on staying healthy while working from home, things like setting up your chair and screen properly. It's compulsory, and you need to complete it by the end of the month."
+      },
+      {
+        "speaker": "James",
+        "voice": "male",
+        "text": "Okay, sounds reasonable. Thanks, Mónica."
+      }
+    ],
+    "keyPoints": [
+      "From next month, everyone will work in the office on the same two days: Tuesday and Thursday.",
+      "Staff must book a desk with a new app at least one day in advance.",
+      "Everyone will receive a monthly allowance for internet and electricity, added to their salary automatically.",
+      "A compulsory online training session on working healthily from home must be completed by the end of the month."
+    ],
+    "questions": [
+      "Do you think having the same office days for everyone is a good idea?",
+      "What problems might the desk booking app cause?",
+      "Would you prefer to work from home more often or less often than now? Why?"
+    ],
+    "tips_es": [
+      "Organiza el resumen por temas: días de oficina, reserva de escritorios, auxilio económico y capacitación.",
+      "Usa el futuro para informar de cambios ('we'll have to…', 'we're going to get…').",
+      "Menciona quién dio la información ('Mónica explained that…') al menos una vez: suena natural y preciso.",
+      "Evita repetir 'and then… and then…'; varía los conectores."
+    ],
+    "useful": [
+      "Mónica explained the new hybrid working policy.",
+      "The biggest change is that …",
+      "We'll have to …",
+      "The good news is that …",
+      "We need to complete it by …"
+    ],
+    "model": "Welcome back! You missed the meeting about hybrid working, so here's a quick summary. The biggest change is that, from next month, everyone will be in the office on the same two days, Tuesday and Thursday. Because there aren't enough desks, we'll have to book one with a new app at least a day in advance. The good news is that we'll all get a monthly allowance for internet and electricity, and it'll be added to our salary automatically. Finally, there's a compulsory online training session on working healthily from home, and we need to complete it by the end of the month."
+  },
+  {
+    "id": "ls-su-04",
+    "title": "Student society meeting: a charity run",
+    "context": "You missed a meeting of your university's volunteering society about a charity run. Listen to the meeting and note the four key points. Then summarise them for another member who wasn't there.",
+    "lines": [
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Right, thanks for coming. Today we need to make some final decisions about the charity run. Hannah, you've been talking to the university, haven't you?"
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "Yes. The good news is that they've agreed to let us use the campus sports ground. But they can't give it to us in October, so the run will now be on Saturday the ninth of November."
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "November's fine. It'll be cooler, too. Have we decided which charity the money will go to?"
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "We voted on it online last week. Most people chose a local organisation that provides free meals for children in low-income neighbourhoods. I think that's a great choice, because people can see exactly where the money goes."
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Agreed. Now, about registration. Last year we charged ten dollars, and some students said that was too much. What do you think?"
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "Well, I suggest we reduce it to five dollars for students and keep it at ten for staff and visitors. That way more students will join, and we'll probably raise more money overall."
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Good idea. Let's do that. The last thing is volunteers. We need at least twenty people on the day to give out water, help with registration and set up the finish line."
+      },
+      {
+        "speaker": "Hannah",
+        "voice": "female",
+        "text": "We've only got eight so far. Should I put a sign-up form on the society's Instagram page?"
+      },
+      {
+        "speaker": "Diego",
+        "voice": "male",
+        "text": "Yes, please. And everyone here, ask your friends too. We really need more hands."
+      }
+    ],
+    "keyPoints": [
+      "The run will take place on the campus sports ground on Saturday 9 November instead of in October.",
+      "The money will go to a local organisation that gives free meals to children in low-income neighbourhoods.",
+      "Registration will cost five dollars for students and ten dollars for staff and visitors.",
+      "They need at least twenty volunteers but only have eight, so Hannah will post a sign-up form on Instagram."
+    ],
+    "questions": [
+      "Why do you think people prefer to support local charities?",
+      "Do you agree with charging students less than other people?",
+      "What else could we do to find more volunteers?"
+    ],
+    "tips_es": [
+      "Incluye los datos concretos (fecha, precios, número de voluntarios): son lo que el evaluador espera oír.",
+      "Explica brevemente el motivo de cada decisión si te sobra tiempo ('because…', 'so that…').",
+      "Termina con una acción para tu compañero ('so maybe you could ask your friends'): da un cierre natural.",
+      "Habla con ritmo constante; 40 segundos pasan muy rápido."
+    ],
+    "useful": [
+      "Here's what we decided at the meeting.",
+      "The run has been moved to …",
+      "Most people voted for …",
+      "It'll cost … for students and … for …",
+      "We're still looking for …",
+      "Maybe you could …"
+    ],
+    "model": "Hi! Here's what we decided at the charity run meeting. First, the university has given us the campus sports ground, but the run has been moved to Saturday the ninth of November. Second, the money will go to a local organisation that provides free meals for children in low-income neighbourhoods, because that's what most people voted for. Third, registration will cost five dollars for students and ten for staff and visitors, so that more students take part. Finally, we need at least twenty volunteers on the day, but we've only got eight, so Hannah is posting a sign-up form on Instagram. Maybe you could ask your friends too."
+  },
+  {
+    "id": "ls-su-05",
+    "title": "Tutorial: feedback on a group presentation",
+    "context": "You missed a tutorial in which your tutor gave feedback on your group's practice presentation. Listen to the tutorial and note the four key points. Then summarise them for a group member who was ill.",
+    "lines": [
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "Thanks for staying behind, Tom. I wanted to give your group some feedback on the practice presentation before the final version next month."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Thanks. To be honest, I felt it didn't go very well."
+      },
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "Actually, there was a lot to like. Your research on renewable energy in La Guajira was really impressive, and the content was well organised. But there are a few things you need to work on."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Okay. What's the main thing?"
+      },
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "The first is timing. You're supposed to speak for fifteen minutes, and you took almost twenty-five. You'll need to cut some of the background information."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Yes, we noticed that. We kept adding things at the last minute."
+      },
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "That's very common. The second point is your slides. Some of them had whole paragraphs on them, and the audience ended up reading instead of listening. Try to use more images and charts, and no more than a few words per slide."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "Okay. What about the speaking itself?"
+      },
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "Well, that's my third point. At the moment, two of you are doing nearly all the talking. In the final presentation, every group member must speak for roughly the same amount of time, because each person gets an individual mark."
+      },
+      {
+        "speaker": "Tom",
+        "voice": "male",
+        "text": "I didn't know that. I'll tell the others. Is there anything else?"
+      },
+      {
+        "speaker": "Professor Ruiz",
+        "voice": "female",
+        "text": "Just one more thing. Be ready for questions. I'll ask each group at least two questions at the end, so practise answering some likely ones together."
+      }
+    ],
+    "keyPoints": [
+      "The presentation was too long, almost twenty-five minutes instead of fifteen, so some background information must be cut.",
+      "The slides had too much text; they should use more images and charts and only a few words per slide.",
+      "Every group member must speak for about the same time, because each person gets an individual mark.",
+      "The tutor will ask each group at least two questions at the end, so they should practise answering likely questions."
+    ],
+    "questions": [
+      "Which of these problems do you think will be the hardest to fix?",
+      "How could we decide which background information to cut?",
+      "Do you think individual marks are fair in a group presentation?"
+    ],
+    "tips_es": [
+      "Empieza con algo positivo si lo hubo ('She said our research was impressive'): muestra que entendiste todo el audio.",
+      "Usa verbos de obligación y consejo para reportar: 'we need to', 'we have to', 'she suggested…'.",
+      "No te detengas en detalles secundarios (como el tema exacto de la investigación) si te falta tiempo.",
+      "Cuida la pronunciación de los números (fifteen / fifty)."
+    ],
+    "useful": [
+      "Professor Ruiz gave us some feedback.",
+      "Overall, she was quite positive, but …",
+      "We need to …",
+      "She suggested that we …",
+      "We should also be ready to …"
+    ],
+    "model": "Hi, I hope you're feeling better. Professor Ruiz gave us feedback on the practice presentation. Overall, she liked our research, but there are four things to fix. First, we spoke for almost twenty-five minutes instead of fifteen, so we need to cut some background information. Second, our slides had too much text, so she suggested using more images and charts. Third, everyone must speak for about the same time, because we each get an individual mark. Finally, she'll ask every group at least two questions at the end, so we should practise answering some likely ones together."
+  },
+  {
+    "id": "ls-su-06",
+    "title": "Hotel team meeting: guest feedback and a new system",
+    "context": "You missed a team meeting at the hotel where you work. Listen to the meeting and note the four key points. Then summarise them for a colleague on the night shift who wasn't there.",
+    "lines": [
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Okay, everyone, let's begin. I've been looking at last month's guest reviews, and I want to share a few things with you."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Were they mostly positive?"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Generally, yes. Guests love the location and the breakfast. But the most common complaint by far was the wait at check-in, especially in the afternoon when several groups arrive at once. Some people waited over half an hour."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Yes, it gets really busy between three and five. Is there anything we can do about it?"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Well, that's the good news. From the first of next month, we're introducing online check-in. Guests will fill in their details on their phones before they arrive, and they'll just collect their key card at reception."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "That sounds great, but I've never used that kind of system. Will there be training?"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Definitely. There'll be two training sessions next week, one on Tuesday morning and one on Wednesday evening, so people on different shifts can attend. Everyone needs to go to one of them."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Okay. Was there anything else in the reviews?"
+      },
+      {
+        "speaker": "Mark",
+        "voice": "male",
+        "text": "Actually, yes. Several guests said the Wi-Fi password was hard to find. So from now on, please give every guest a small card with the password when they check in. The cards are already in the drawer behind reception."
+      },
+      {
+        "speaker": "Lucía",
+        "voice": "female",
+        "text": "Easy enough. I'll make sure the others on the night shift know too."
+      }
+    ],
+    "keyPoints": [
+      "Guest reviews were generally positive, but the most common complaint was long waits at check-in, especially in the afternoon.",
+      "Online check-in starts on the first of next month, so guests will only need to collect their key card at reception.",
+      "There will be two training sessions next week, Tuesday morning and Wednesday evening, and everyone must attend one.",
+      "Staff must give every guest a card with the Wi-Fi password at check-in; the cards are in the drawer behind reception."
+    ],
+    "questions": [
+      "Do you think online check-in will solve the problem completely?",
+      "Which training session would be better for you, and why?",
+      "What else could the hotel do to improve guest reviews?"
+    ],
+    "tips_es": [
+      "Tu colega trabaja de noche: destaca lo que le afecta directamente (la capacitación obligatoria y las tarjetas del wifi).",
+      "Relaciona problema y solución en una misma idea ('Because of the long waits, they're introducing…').",
+      "Usa la voz pasiva para cambios en la empresa ('online check-in is being introduced').",
+      "Si te sobra tiempo, menciona un detalle positivo de las reseñas; si te falta, omítelo."
+    ],
+    "useful": [
+      "Mark went through last month's reviews.",
+      "The main complaint was …",
+      "To solve this, …",
+      "Everyone has to attend …",
+      "From now on, we need to …"
+    ],
+    "model": "Hi, here's a quick update from today's meeting. Mark went through last month's reviews. They were mostly positive, but the main complaint was the long wait at check-in in the afternoons. To solve this, online check-in starts on the first of next month, so guests will just collect their key card at reception. There are two training sessions next week, on Tuesday morning and Wednesday evening, and everyone has to attend one. Also, from now on we need to give every guest a card with the Wi-Fi password when they check in. The cards are in the drawer behind reception."
+  }
+]

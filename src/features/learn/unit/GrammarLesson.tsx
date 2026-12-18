@@ -40,6 +40,7 @@ import { firstSentence, highlight, keySpec, noteParts, parsePair, type KeySpec, 
 import { FormulaBlock } from './FormulaBlock';
 import { ColorTable } from './ColorTable';
 import { Diagrams, hasDiagrams } from './Diagrams';
+import { PointBoard } from './boards';
 import { Aids } from './Aids';
 import { UseIt } from './UseIt';
 import { Disclosure, Hl, Kicker, QuoteText, ink, tint } from './ui';
@@ -235,6 +236,7 @@ export function GrammarLesson({
             />
           )}
           <ExplainerCard e={explainer} color={color} />
+          <PointBoard pointKey={unitKey ? `${unitKey}-${index}` : undefined} color={color} />
           {formN > 0 && (
             <Disclosure summary="All the structures" icon={Sigma} color={color} meta={`${formN} ${formN === 1 ? 'formula' : 'formulas'} from the book, in colour`}>
               <FormulaBlock form={g.form!} spec={spec} color={color} bare />
@@ -249,6 +251,7 @@ export function GrammarLesson({
             </p>
           )}
           {formN > 0 && <FormulaBlock form={g.form!} spec={spec} color={color} />}
+          <PointBoard pointKey={unitKey ? `${unitKey}-${index}` : undefined} color={color} />
         </>
       ),
     });

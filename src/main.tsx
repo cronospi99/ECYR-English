@@ -12,6 +12,7 @@ import { armReload } from './lib/chunks';
 import { initUsage } from './lib/usage';
 import { registerOfflineSupport } from './lib/sw-register';
 import { initErrorLog } from './lib/errorLog';
+import { startVersionWatch } from './lib/versionWatch';
 import './styles/index.css';
 
 /** Animations stay on unless the learner turns on "Reduce motion" in Profile (opt-in). */
@@ -33,6 +34,7 @@ initErrorLog();
 startGameBridge();
 armReload();
 initUsage(router);
+startVersionWatch(router);
 registerOfflineSupport();
 void useAuth.getState().init().then(startSync);
 

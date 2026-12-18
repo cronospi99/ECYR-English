@@ -15,14 +15,17 @@ export interface ViewHandle {
   tap(sx: number, sy: number): string | null;
   /** told when the view leaves / comes back to its resting pose */
   onOrbit(cb: (turned: boolean) => void): void;
+  /** zoom `z` (1 = whole scene) showing the window that starts at (x, y), as shares of the frame */
+  zoom(z: number, x: number, y: number): void;
 }
 
-interface View { orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
+interface View { zoom: [number, number, number]; orbit?: (t: boolean) => void; host: HTMLElement; scene: SceneDef | null; objs: ViewObj[]; held: HeldObj | null; onLost: () => void; onReady: () => void; ready: boolean }
 const stack: View[] = [];
 
 function show(e: Engine, v: View) {
   e.attach(v.host);
   e.onOrbit = (t) => v.orbit?.(t);
+  e.setZoom(...v.zoom);
   if (!v.scene) return;
   e.setScene(v.scene);
   e.sync(v.objs, v.held);
@@ -32,7 +35,7 @@ function show(e: Engine, v: View) {
 
 export async function mountView(host: HTMLElement, onReady: () => void, onLost: () => void): Promise<ViewHandle> {
   const e = await acquire();
-  const v: View = { host, scene: null, objs: [], held: null, onLost, onReady, ready: false };
+  const v: View = { zoom: [1, 0, 0], host, scene: null, objs: [], held: null, onLost, onReady, ready: false };
   stack.push(v);
   e.onLost = () => [...stack].forEach((x) => x.onLost());
   e.attach(host);
@@ -65,6 +68,7 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
       return id && e.toggleDoor(id) ? id : null;
     },
     onOrbit(cb) { orbitCb = cb; },
+    zoom(z, x, y) { v.zoom = [z, x, y]; if (live()) e.setZoom(z, x, y); },
     release() {
       if (gone) return;
       gone = true;

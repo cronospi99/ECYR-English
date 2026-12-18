@@ -413,6 +413,60 @@
    "I was wondering whether there is a refund policy."
   ]
  },
+ "B2-10-2": {
+  "name": "Join and trim",
+  "prompt": "Une cada par de oraciones con una cláusula relativa. Quita el pronombre si se puede; si no se puede, di por qué.",
+  "items": [
+   "The kettle leaks. I bought it last week.",
+   "I have a roommate. She never washes the dishes.",
+   "This is the assistant. I spoke to her yesterday.",
+   "The answer was useless. They gave me that answer.",
+   "I got an email. It said my order was cancelled."
+  ],
+  "answers": [
+   "The kettle I bought last week leaks. (Se quita: “I” viene después, así que el pronombre es objeto.)",
+   "I have a roommate who never washes the dishes. (Se queda: “who” es el sujeto de “washes”.)",
+   "This is the assistant I spoke to yesterday. (Se quita: es objeto de “to”.)",
+   "The answer they gave me was useless. (Se quita: “they” viene después.)",
+   "I got an email that said my order was cancelled. (Se queda: “that” es el sujeto de “said”.)"
+  ]
+ },
+ "B2-10-3": {
+  "name": "Moan about it",
+  "prompt": "Convierte cada hábito neutral en una queja con be + always, constantly o forever + -ing.",
+  "items": [
+   "My flatmate leaves wet towels on the floor.",
+   "The bus arrives late.",
+   "My boss changes the deadline.",
+   "The neighbours play loud music at night.",
+   "You check your phone during dinner."
+  ],
+  "answers": [
+   "My flatmate is always leaving wet towels on the floor.",
+   "The bus is constantly arriving late.",
+   "My boss is forever changing the deadline.",
+   "The neighbours are always playing loud music at night.",
+   "You’re always checking your phone during dinner!"
+  ]
+ },
+ "B2-10-4": {
+  "name": "Soften the blow",
+  "prompt": "Reescribe cada queja directa con seem o appear. Usa to have + participio para algo que ya pasó.",
+  "items": [
+   "You charged me twice.",
+   "This laptop is faulty.",
+   "You lost my booking.",
+   "There’s a mistake on the invoice.",
+   "The app doesn’t work."
+  ],
+  "answers": [
+   "I seem to have been charged twice. / It appears that I was charged twice.",
+   "This laptop seems to be faulty.",
+   "My booking appears to have been lost.",
+   "There seems to be a mistake on the invoice.",
+   "The app doesn’t seem to work."
+  ]
+ },
  "B2-11-0": {
   "name": "Would you, though",
   "prompt": "Responde cada dilema con un condicional completo y luego agrega una condición que cambiaría tu respuesta.",
@@ -483,6 +537,80 @@
    "If I hadn’t stopped studying French, I’d be fluent now. / If I were more disciplined, I wouldn’t have stopped.",
    "If I had accepted the offer, I’d be living in Canada now. / If I didn’t love my family so much, I would have accepted it.",
    "If I hadn’t lost touch with Camila, she’d still be my best friend. / If I were better at keeping in touch, I wouldn’t have lost her."
+  ]
+ },
+ "B2-1-3": {
+  "name": "Weigh it up",
+  "prompt": "Completa cada frase fija con un verbo en -ing y termínala con tu propia idea.",
+  "items": [
+   "The upside of ___ (live) with your parents is…",
+   "The downside of ___ (be) the youngest child is…",
+   "The trick to ___ (get) along with your in-laws is…",
+   "The hard part about ___ (not / have) a car is…",
+   "One difficulty with ___ (work) for a family business is…"
+  ],
+  "answers": [
+   "The upside of living with your parents is… (e.g. saving money on rent).",
+   "The downside of being the youngest child is… (e.g. that nobody takes you seriously).",
+   "The trick to getting along with your in-laws is… (e.g. listening more than you talk).",
+   "The hard part about not having a car is… (e.g. carrying the shopping home).",
+   "One difficulty with working for a family business is… (e.g. that work comes up at every dinner)."
+  ]
+ },
+ "B2-5-2": {
+  "name": "Pass the message on",
+  "prompt": "Reporta cada frase con el verbo entre paréntesis. Retrocede el tiempo verbal y cambia pronombres y palabras de tiempo.",
+  "items": [
+   "“I’m starting a new job tomorrow.” (Ana said)",
+   "“Have you finished the report?” (my boss asked me)",
+   "“Where did you buy that jacket?” (Tom wanted to know)",
+   "“Don’t open the window.” (she told us)",
+   "“I’ll send you the photos tonight.” (he promised)"
+  ],
+  "answers": [
+   "Ana said (that) she was starting a new job the next day.",
+   "My boss asked me if / whether I had finished the report.",
+   "Tom wanted to know where I had bought that jacket.",
+   "She told us not to open the window.",
+   "He promised he would send me the photos that night. / He promised to send me the photos that night."
+  ]
+ },
+ "B2-11-2": {
+  "name": "Ask the follow-up",
+  "prompt": "Escribe una pregunta de seguimiento para cada una, empezando con If so o If not.",
+  "items": [
+   "Have you ever found something valuable in the street?",
+   "Would you lie to get a job you really wanted?",
+   "Do you always keep the promises you make?",
+   "Have you ever reported a dishonest colleague?",
+   "Is it ever right to break the law?"
+  ],
+  "answers": [
+   "If so, what did you do with it?",
+   "If not, why not? / If so, what would you lie about?",
+   "If not, which promise did you break?",
+   "If so, how did your colleagues react?",
+   "If so, when? / If not, why not?"
+  ]
+ },
+ "B2-3-3": {
+  "name": "Pack it before the noun",
+  "prompt": "Convierte cada descripción larga en un adjetivo compuesto con guion antes del sustantivo.",
+  "items": [
+   "a walk that takes fifteen minutes",
+   "a hotel with four stars",
+   "a street with trees along both sides",
+   "a museum that has won awards",
+   "a girl who is seven years old",
+   "a pharmacy that is open 24 hours a day"
+  ],
+  "answers": [
+   "a fifteen-minute walk",
+   "a four-star hotel",
+   "a tree-lined street",
+   "an award-winning museum",
+   "a seven-year-old girl",
+   "a 24-hour pharmacy"
   ]
  }
 }

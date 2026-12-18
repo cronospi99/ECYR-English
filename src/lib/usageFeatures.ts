@@ -137,6 +137,7 @@ export function featureForLocation(pathname: string, search = ''): string | null
     case 'teacher':
       return b === 'thread' ? 'teacher-thread' : b === 'student' ? 'teacher-student' : b === 'screen' ? 'teacher-screen' : 'teacher';
     case 'board':
+    case 'board-guest':
       return 'board';
     case 'games':
       return b === 'cards' ? 'games-cards' : 'games';

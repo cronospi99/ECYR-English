@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ls-sp-01",
+    "topic": "Talk about a skill you would like to learn.",
+    "bullets": [
+      "what the skill is",
+      "why you would like to learn it",
+      "how you plan to learn it"
+    ],
+    "tips_es": [
+      "Tienes unos 40 segundos para prepararte: anota tres palabras clave, una por viñeta, no oraciones completas.",
+      "Sigue el orden de las viñetas y usa conectores para pasar de una a otra ('The main reason is…', 'As for how…').",
+      "Habla el minuto completo: si terminas antes, añade un ejemplo personal o un plan futuro."
+    ],
+    "useful": [
+      "I'd like to talk about …",
+      "I've always wanted to …",
+      "The main reason is that …",
+      "As for how I'm going to learn it, …",
+      "Hopefully, by this time next year, …"
+    ],
+    "model": "I'd like to talk about a skill I've wanted to learn for a long time, which is playing the guitar. My grandfather used to play traditional bambuco songs at family gatherings, and I've always loved the way music brings people together. The main reason I want to learn is that I spend most of my day in front of a computer, so I need a creative hobby that helps me relax and switch off from work. Also, I think it would be great to play at parties with my friends. As for how I'm going to learn it, I've already bought a second-hand guitar, and I'm planning to take a few lessons with a teacher to learn the basics properly. After that, I'll probably follow online tutorials and practise for about twenty minutes every evening. Hopefully, by this time next year, I'll be able to play a few complete songs."
+  },
+  {
+    "id": "ls-sp-02",
+    "topic": "Talk about a person who has influenced your studies or your career.",
+    "bullets": [
+      "who the person is",
+      "how you know them",
+      "how they have influenced you"
+    ],
+    "tips_es": [
+      "Elige a alguien sobre quien puedas dar detalles concretos; no hace falta que sea famoso.",
+      "Usa tiempos verbales variados: pasado simple para la historia y presente perfecto para el efecto actual ('has influenced').",
+      "Termina con una frase que resuma el impacto: da cierre natural a tu presentación."
+    ],
+    "useful": [
+      "The person I'd like to talk about is …",
+      "I first met her / him when …",
+      "What I admire most is …",
+      "Thanks to her / him, I …",
+      "To sum up, …"
+    ],
+    "model": "The person I'd like to talk about is my secondary school chemistry teacher, Mrs Patricia Rojas. I first met her when I was fifteen, and at that time I really didn't like science at all. I found it boring and difficult. However, she had a special way of making every lesson practical. Instead of just copying formulas from the board, we did experiments with things from the kitchen, and she always connected the topics to real problems, like water pollution in our town. What I admire most is that she never gave up on students who were struggling. She stayed after class to help me prepare for exams, and she encouraged me to enter a regional science competition, which I eventually won. Thanks to her, I decided to study environmental engineering at university. To sum up, she didn't just teach me chemistry; she showed me that I was capable of much more than I thought."
+  },
+  {
+    "id": "ls-sp-03",
+    "topic": "Talk about a place in your country that you would recommend to visitors.",
+    "bullets": [
+      "where the place is",
+      "what visitors can do there",
+      "why you recommend it"
+    ],
+    "tips_es": [
+      "Usa adjetivos precisos y variados (breathtaking, peaceful, lively) en lugar de 'nice' o 'beautiful' repetidos.",
+      "Incluye al menos un consejo práctico (mejor época, cómo llegar): suena auténtico y añade contenido.",
+      "Mantén un ritmo tranquilo; es mejor hablar claro que rápido."
+    ],
+    "useful": [
+      "One place I'd highly recommend is …",
+      "It's located …",
+      "Visitors can …",
+      "What makes it special is …",
+      "My advice would be to …"
+    ],
+    "model": "One place I'd highly recommend is the Cocora Valley, which is located in the department of Quindío, in Colombia's coffee region. It's about twenty minutes by jeep from the small town of Salento. Visitors can go hiking through the valley, which is famous for its wax palms, the national tree of Colombia. Some of them are more than fifty metres tall, so the views are absolutely breathtaking. You can also go horse riding, visit a hummingbird reserve or simply relax in one of the local restaurants and try fresh trout. What makes it special, in my opinion, is the combination of nature and culture. After the hike, you can visit a coffee farm and learn how the coffee is grown and processed. My advice would be to go early in the morning, because the clouds often come down in the afternoon. It's a peaceful, unforgettable place."
+  },
+  {
+    "id": "ls-sp-04",
+    "topic": "Talk about a piece of technology that you find very useful.",
+    "bullets": [
+      "what it is",
+      "how you use it",
+      "how your life would be different without it"
+    ],
+    "tips_es": [
+      "La tercera viñeta pide condicionales: 'If I didn't have it, I would…'. Es una buena ocasión para mostrar gramática B2–C1.",
+      "Da ejemplos de uso concretos de tu rutina diaria.",
+      "Evita elegir algo demasiado general ('internet'); un objeto o app concreta da más detalles."
+    ],
+    "useful": [
+      "A piece of technology I couldn't live without is …",
+      "I mainly use it to …",
+      "It's especially useful when …",
+      "If I didn't have it, I would …",
+      "All in all, …"
+    ],
+    "model": "A piece of technology I find incredibly useful is my e-reader. I bought it about two years ago, and now I take it with me almost everywhere. I mainly use it to read novels and articles in English, which helps me improve my vocabulary, because I can tap on any word and see its definition immediately. It's especially useful when I'm travelling or waiting for the bus, since it's light and the battery lasts for weeks. I can also borrow digital books from the public library for free, which saves me a lot of money. If I didn't have it, I would probably read much less. Printed books in English are quite expensive in Colombia, and carrying several of them around isn't very practical. I'd also spend more time scrolling on my phone instead. All in all, it's a small device, but it has had a big impact on my daily habits."
+  },
+  {
+    "id": "ls-sp-05",
+    "topic": "Talk about a challenge you have faced at work or in your studies.",
+    "bullets": [
+      "what the challenge was",
+      "how you dealt with it",
+      "what you learned from it"
+    ],
+    "tips_es": [
+      "Narra en orden cronológico con marcadores de tiempo (At first, After a while, In the end).",
+      "Usa pasado simple, pasado continuo y pasado perfecto para mostrar variedad gramatical.",
+      "La última viñeta es reflexiva: incluye una lección clara que puedas aplicar hoy."
+    ],
+    "useful": [
+      "I'm going to talk about a time when …",
+      "At first, I felt …",
+      "What I decided to do was …",
+      "In the end, …",
+      "Looking back, I realise that …"
+    ],
+    "model": "I'm going to talk about a time when I had to lead a project at work for the first time. About a year ago, my manager went on medical leave, and I was asked to coordinate the launch of a new customer service platform with only six weeks left before the deadline. At first, I felt completely overwhelmed, because I had never managed a team and some colleagues had much more experience than me. What I decided to do was organise a meeting with everyone to divide the tasks according to each person's strengths. I also set up short daily check-ins, so problems could be solved quickly instead of piling up. In the end, we launched the platform only two days late, and the client was very satisfied. Looking back, I realise that asking for help isn't a sign of weakness. Listening to the team was actually the key to our success."
+  },
+  {
+    "id": "ls-sp-06",
+    "topic": "Talk about your ideal job.",
+    "bullets": [
+      "what the job is",
+      "what skills it requires",
+      "why it would suit you"
+    ],
+    "tips_es": [
+      "Usa 'would' para hablar de algo hipotético ('It would involve…', 'I would be able to…').",
+      "Conecta las habilidades del trabajo con tus cualidades personales: responde a la tercera viñeta con evidencia.",
+      "No memorices un discurso; practica con palabras clave para sonar natural."
+    ],
+    "useful": [
+      "My ideal job would be …",
+      "It would involve …",
+      "You'd need to be …",
+      "I think it would suit me because …",
+      "Of course, it wouldn't always be easy, but …"
+    ],
+    "model": "My ideal job would be working as a game designer for an educational technology company. It would involve creating apps and games that help children and teenagers learn subjects like maths or languages in a fun and interactive way. To do this job well, you'd need to be creative, of course, but you'd also need some technical skills, such as basic programming, and a good understanding of how people learn. Teamwork would be essential too, because designers work closely with programmers, artists and teachers. I think it would suit me because I've always been interested in both education and technology. At the moment I teach English, and I often build small digital activities for my students, which I really enjoy. Seeing them learn while they're having fun is the best part of my day. Of course, it wouldn't always be easy, but I'd find the work genuinely meaningful."
+  },
+  {
+    "id": "ls-sp-07",
+    "topic": "Talk about a celebration or tradition in your country.",
+    "bullets": [
+      "what the celebration or tradition is",
+      "how people celebrate it",
+      "what it means to you"
+    ],
+    "tips_es": [
+      "Explica brevemente palabras locales (por ejemplo, 'velitas') para que un oyente extranjero entienda.",
+      "Usa el presente simple para costumbres y la voz pasiva cuando convenga ('it is celebrated on…').",
+      "La parte personal (qué significa para ti) hace tu presentación más rica y natural."
+    ],
+    "useful": [
+      "One tradition I really love is …",
+      "It takes place on …",
+      "Traditionally, people …",
+      "It's a time when …",
+      "For me personally, …"
+    ],
+    "model": "One tradition I really love is the Day of the Little Candles, or Día de las Velitas, which takes place in Colombia on the night of the seventh of December. It marks the unofficial start of the Christmas season. Traditionally, people place small candles and paper lanterns on their balconies, doorsteps and pavements, and whole streets are lit up with thousands of tiny lights. Families usually get together, and neighbours chat outside while children play. Many people also eat typical food like buñuelos, which are fried balls of cheese dough, and natilla, a sweet dessert. In some towns there are fireworks and live music too. For me personally, it's a very emotional night. When I was a child, my grandmother always lit one candle for each member of the family and made a wish for them. Now that she's gone, I do the same, so it reminds me of her and of the importance of family."
+  },
+  {
+    "id": "ls-sp-08",
+    "topic": "Talk about a book, film or series that made you think.",
+    "bullets": [
+      "what it was about",
+      "why it made you think",
+      "whether you would recommend it to others"
+    ],
+    "tips_es": [
+      "No cuentes toda la trama: resume en dos o tres oraciones y dedica más tiempo a tu reflexión.",
+      "Usa vocabulario de opinión matizada (thought-provoking, disturbing, it raised questions about…).",
+      "En la recomendación, indica para quién es adecuada y para quién no: muestra pensamiento crítico."
+    ],
+    "useful": [
+      "I'd like to talk about …",
+      "It tells the story of …",
+      "What really made me think was …",
+      "It raised questions about …",
+      "I'd definitely recommend it to …"
+    ],
+    "model": "I'd like to talk about a series I watched recently called Black Mirror. Each episode tells a different story about how technology could affect our lives in the near future, for example, an app that rates people after every social interaction. What really made me think was how realistic some of the stories seemed. In that particular episode, people are so worried about their scores that they stop being honest with each other, and it reminded me of how much we depend on likes and comments on social media. It raised questions about privacy, about how companies use our data and about whether we're really in control of the technology we use every day. I'd definitely recommend it to adults and older teenagers who enjoy science fiction and deep conversations. However, some episodes are quite dark and disturbing, so it's probably not the best choice if you just want to relax."
+  }
+]

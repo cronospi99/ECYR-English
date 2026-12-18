@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ls-rx-01",
+    "level": "B1",
+    "kind": "sentence",
+    "title": "The Garden on the Roof",
+    "paragraphs": [
+      "Three years ago, the roof of our apartment building in Cali was an empty grey space that nobody used. {1} Today it is covered in tomato plants, herbs, flowers and even a small lemon tree.",
+      "The idea came from Doña Elena, a retired teacher who lives on the fifth floor. {2} At first, only four families were interested. {3} To solve the problem, we asked an engineer to check the building before we started, and luckily it was strong enough.",
+      "We built the first beds from old wooden boxes that a local market was throwing away. {4} Now each family looks after its own section, but we share the watering during the hottest months.",
+      "The garden has changed more than the roof. Neighbours who used to pass each other in the lift without speaking now meet on Saturday mornings to plant and chat. {5} For many of us, those Saturdays have become the best part of the week."
+    ],
+    "options": [
+      "This cost us almost nothing, and the boxes have lasted much longer than we expected.",
+      "The only people who ever went up there were workers who came to repair the water tank.",
+      "That is why we decided to buy new plastic boxes from a garden shop.",
+      "She had grown vegetables on her family's farm as a child and missed having her hands in the soil.",
+      "Most of them moved to other buildings soon afterwards.",
+      "Some neighbours were worried that the weight of the soil and water would damage the roof.",
+      "Afterwards, someone usually cooks something with whatever is ready to pick, and we all eat together.",
+      "Unfortunately, the engineer said the roof was too weak, so we had to give up the idea."
+    ],
+    "answers": [
+      1,
+      3,
+      5,
+      0,
+      6
+    ],
+    "explain_es": [
+      "Describe cómo era el techo antes (\"nobody used\") y contrasta con \"Today\". Encaja la frase de que solo subían los técnicos del tanque.",
+      "\"She\" se refiere a Doña Elena y explica por qué tuvo la idea (creció en una finca y extrañaba la tierra).",
+      "\"To solve the problem\" necesita un problema antes: la preocupación por el peso sobre el techo. La frase del ingeniero que dice que el techo era débil contradice \"it was strong enough\".",
+      "\"This\" retoma construir los bancales con cajas viejas que botaba el mercado. La frase de comprar cajas plásticas nuevas contradice esa idea.",
+      "\"Afterwards\" sigue a las reuniones del sábado para sembrar, y \"those Saturdays\" cierra el párrafo. La frase de que los vecinos se mudaron contradice que ahora se reúnen."
+    ]
+  },
+  {
+    "id": "ls-rx-02",
+    "level": "B1",
+    "kind": "sentence",
+    "title": "A Week Without Social Media",
+    "paragraphs": [
+      "Last month, our English teacher gave our class an unusual challenge: to spend seven days without using social media. {1} Most of us laughed, but she was serious, and she asked us to keep a diary describing how we felt each day.",
+      "The first two days were the hardest. I kept picking up my phone without thinking, and several times I opened an app before I remembered the rules. {2} To make things easier, I deleted the apps and put my phone in a drawer while I studied.",
+      "By the middle of the week, something changed. {3} I started going to bed earlier because I wasn't watching videos until midnight, and in the mornings I felt much less tired. I even finished a novel that I had started months before.",
+      "Not everything was positive, though. {4} One evening I missed a message about a change to our football practice, and I arrived at an empty field.",
+      "When the week ended, our teacher asked who would continue. Only three students said yes. {5} Still, almost everyone agreed that they now use social media more carefully than before."
+    ],
+    "options": [
+      "Luckily, the coach had also sent an email, so I knew where to go.",
+      "I noticed that I wasn't reaching for my phone so often, and I suddenly had much more free time.",
+      "We were allowed to use our phones to call our families and do homework, but nothing more.",
+      "After that, my parents decided to take my phone away for a month.",
+      "Our football team uses a group on social media to organise everything.",
+      "Because of this, I spent even more hours watching videos than before.",
+      "I also felt worried that my friends were talking about things I didn't know about.",
+      "I wasn't one of them, but I have decided to keep my phone out of my bedroom at night."
+    ],
+    "answers": [
+      2,
+      6,
+      1,
+      4,
+      7
+    ],
+    "explain_es": [
+      "Explica las reglas del reto justo después de presentarlo; luego \"Most of us laughed\" reacciona al reto completo.",
+      "Sigue describiendo lo difícil de los primeros días (\"also\") antes de la solución \"To make things easier\". La frase de los padres quitándole el celular no cuadra con que él mismo lo guardara en un cajón.",
+      "\"Something changed\" se concreta: usaba menos el celular y tenía más tiempo, lo que explica que se acostara temprano. La frase de ver aún más videos contradice el párrafo.",
+      "Prepara la oración siguiente: como el equipo se organiza en redes, se perdió el mensaje. La frase del correo del entrenador contradice que llegó a un campo vacío.",
+      "\"One of them\" se refiere a los tres estudiantes que dijeron que sí; \"Still\" introduce el contraste final."
+    ]
+  },
+  {
+    "id": "ls-rx-03",
+    "level": "B2",
+    "kind": "sentence",
+    "title": "The Rise of Urban Beekeeping",
+    "paragraphs": [
+      "Not long ago, the idea of keeping bees in the middle of a city would have struck most people as eccentric, if not dangerous. {1} From the rooftops of hotels in Mexico City to community gardens in London, hives are appearing in places where few would expect to find them.",
+      "Part of the appeal is environmental. Wild bee populations have declined sharply in many regions, largely because of pesticide use and the loss of natural habitat. {2} Cities, perhaps surprisingly, can offer a refuge: parks, balconies and gardens often contain a wider variety of flowers than the vast single-crop farms that surround them.",
+      "{3} Some ecologists warn that adding large numbers of honeybees to a city can actually harm wild species, which must then compete for the same limited supply of nectar and pollen. In a few European cities, researchers have found that the number of hives has grown faster than the number of flowers available to feed them.",
+      "Beekeepers themselves tend to acknowledge these concerns. Many now argue that anyone who installs a hive should also plant bee-friendly flowers nearby. {4} Others have shifted their attention away from honeybees altogether, building 'bee hotels', simple wooden structures with small holes that provide nesting sites for solitary wild bees.",
+      "For newcomers, the practical challenges should not be underestimated. Bees need regular inspection, and a neglected hive can quickly become diseased. {5} Most experienced keepers therefore recommend taking a course and spending a season helping someone else before buying a colony of your own."
+    ],
+    "options": [
+      "These concerns have led most cities to ban beekeeping completely.",
+      "Since bees pollinate a large share of the crops we eat, this decline worries not only nature lovers but farmers and consumers too.",
+      "In this way, they hope to add to the food supply rather than simply drawing from it.",
+      "Today, however, urban beekeeping is one of the fastest-growing hobbies in cities around the world.",
+      "As a result, honey produced in cities is now cheaper than honey from the countryside.",
+      "Not everyone, though, is convinced that the trend is entirely positive.",
+      "For this reason, wild bees are now more common in cities than honeybees.",
+      "Beginners also tend to underestimate how much equipment is needed and how much time a single hive demands."
+    ],
+    "answers": [
+      3,
+      1,
+      5,
+      2,
+      7
+    ],
+    "explain_es": [
+      "\"Today, however\" contrasta con \"Not long ago\" y presenta la tendencia que ilustra la oración siguiente con ejemplos de ciudades.",
+      "\"This decline\" retoma la caída de las poblaciones de abejas silvestres y explica por qué importa antes de presentar las ciudades como refugio.",
+      "Introduce las dudas (\"Not everyone... is convinced\") que desarrollan los ecólogos. La frase de que la mayoría de ciudades prohibió la apicultura contradice la tendencia del texto.",
+      "\"In this way\" se refiere a sembrar flores cerca de la colmena: así aportan alimento en vez de solo consumirlo.",
+      "Añade otro reto práctico (\"also\") que justifica el consejo \"therefore recommend taking a course\"."
+    ]
+  },
+  {
+    "id": "ls-rx-04",
+    "level": "C1",
+    "kind": "sentence",
+    "title": "The Return of the Night Train",
+    "paragraphs": [
+      "For much of the late twentieth century, the overnight sleeper train seemed destined for the history books. Budget airlines could carry passengers across a continent in a couple of hours for a fraction of the price, and operators, faced with ageing carriages and dwindling demand, quietly withdrew one route after another. {1}",
+      "Over the past decade, however, the picture has changed considerably. {2} Rail companies in Austria, Sweden and France have reintroduced routes that had been abandoned for years, and new private operators have entered the market with ambitious plans for cross-border connections.",
+      "The environmental case is straightforward enough: a journey by electric train typically produces a fraction of the emissions of the equivalent flight. {3} Departing from a city centre in the evening and arriving in another the following morning, passengers avoid both the trip to a distant airport and the cost of a hotel room.",
+      "The economics, however, remain precarious. {4} Sleeper carriages carry far fewer passengers than seated ones, require staff throughout the night and spend most of the day standing idle in depots. Added to this are the track-access charges that operators must pay in each country they cross, which vary enormously and are rarely designed with international services in mind.",
+      "{5} Without some form of public support, whether through subsidies, reduced track charges or a tax on aviation fuel, many argue that night trains will remain a niche product, admired in principle but used by relatively few. Whether governments are willing to provide that support may well determine if the current revival proves lasting or merely another brief chapter in the history of the sleeper."
+    ],
+    "options": [
+      "Yet supporters are keen to stress that the appeal is not purely a matter of conscience.",
+      "This, in turn, has made flying the more environmentally responsible option for longer journeys.",
+      "Faced with such structural disadvantages, few operators can hope to make a profit on their own.",
+      "Growing concern about the carbon footprint of short-haul flights has prompted a significant number of travellers to reconsider how they cross borders.",
+      "Most of these new services, however, were withdrawn within a year owing to a lack of interest.",
+      "By the mid-2010s, many observers regarded the night train as little more than a nostalgic curiosity.",
+      "Consequently, ticket prices have fallen well below those of budget airlines on most routes.",
+      "Night trains are, for several reasons, inherently expensive to run."
+    ],
+    "answers": [
+      5,
+      3,
+      0,
+      7,
+      2
+    ],
+    "explain_es": [
+      "Cierra el párrafo sobre el declive: tras la retirada de rutas, el tren nocturno era visto como una simple curiosidad nostálgica.",
+      "Explica la causa del cambio (\"the picture has changed\"): la preocupación por las emisiones de los vuelos. La frase sobre servicios retirados por falta de interés contradice el resurgimiento descrito.",
+      "\"Yet\" matiza el argumento ambiental y anuncia las ventajas prácticas que siguen (salir del centro, ahorrar hotel). La frase de que volar es más ecológico contradice el párrafo.",
+      "Anuncia la lista de razones que sigue (\"for several reasons\"): los coches cama son caros de operar. La frase de que los billetes son más baratos que los de aerolíneas choca con \"precarious\".",
+      "\"Such structural disadvantages\" retoma los costos enumerados en el párrafo anterior y prepara la idea del apoyo público (\"Without some form of public support\")."
+    ]
+  },
+  {
+    "id": "ls-rx-05",
+    "level": "B2",
+    "kind": "paragraph",
+    "title": "From Hobby to Business: A Chocolate Maker's Story",
+    "paragraphs": [
+      "When Laura Méndez left her job as an accountant in Bogotá at the age of thirty-four, her colleagues assumed she had found a better-paid position at another firm. In fact, she was moving to a small town in Santander to make chocolate, something she had only ever done in her own kitchen at weekends.",
+      "{1}",
+      "Back in the city, she began experimenting. She bought beans directly from the farm, roasted them in her oven and ground them with a second-hand machine she found online. Her early attempts were, by her own admission, terrible: gritty, bitter and impossible to sell. But friends who tasted later batches started placing orders, and by the end of the first year she was spending every weekend filling them.",
+      "{2}",
+      "{3}",
+      "What kept her going was the relationship she had built with the growers. Rather than buying through intermediaries, Laura pays farmers directly, and well above the market price, in exchange for beans that are carefully fermented and dried. Several families who had been thinking of replacing their cacao trees with more profitable crops decided to keep them.",
+      "{4}",
+      "Five years on, her company employs eleven people, most of them from the town, and her chocolate is sold in shops in Bogotá, Medellín and, more recently, Madrid. She has won two international awards, though she insists that the recognition she values most comes from the farmers themselves.",
+      "{5}"
+    ],
+    "options": [
+      "The first months in Santander tested that decision severely. The building she rented flooded during the rainy season, ruining two weeks' worth of stock, and a large order from a hotel chain was cancelled at the last minute. There were nights, she admits, when she seriously considered returning to accounting.",
+      "Asked what advice she would give to others thinking of a similar change, she laughs. 'Don't romanticise it,' she says. 'Making chocolate is the easy part. Running a business, paying taxes, dealing with suppliers and fixing broken machines at midnight is what takes up most of your time. Ironically, my years as an accountant turned out to be the best preparation I could have had.'",
+      "Her interest had begun almost by accident. On a trip to visit relatives, she toured a cacao farm and was astonished to learn that most of the beans grown there were sold cheaply abroad, only to return to Colombia as expensive imported chocolate bars. 'It seemed absurd,' she recalls. 'We had some of the best cacao in the world, and we were hardly tasting it.'",
+      "Fortunately, the hotel chain soon changed its mind and doubled its original order, which paid for the repairs to the flooded building and allowed her to hire her first two employees.",
+      "This approach has also become her main selling point. Each bar now carries the name of the farm its beans come from, along with a short description of the family that grows them. Customers, Laura has found, are willing to pay more when they know exactly where their money goes.",
+      "It was at this point that she faced a difficult choice. Keeping her office job meant a stable income, but the chocolate business was growing too fast to manage in her spare time. After months of hesitation, and long conversations with her partner about their savings, she handed in her notice."
+    ],
+    "answers": [
+      2,
+      5,
+      0,
+      4,
+      1
+    ],
+    "explain_es": [
+      "Explica el origen de su interés (la visita a una finca de cacao). Después, \"Back in the city\" y \"the farm\" retoman ese viaje.",
+      "\"At this point\" se refiere al momento en que pasaba todos los fines de semana atendiendo pedidos; la decisión termina con su renuncia.",
+      "\"That decision\" retoma la renuncia, y las dificultades (inundación, pedido cancelado) explican el párrafo siguiente: \"What kept her going\".",
+      "\"This approach\" es pagarles directamente y bien a los agricultores, descrito justo antes. El distractor del hotel no encaja: lo que la sostuvo fue la relación con los cultivadores.",
+      "Cierra el artículo con su consejo y la ironía de su pasado como contadora, que conecta con la introducción. El párrafo del hotel que duplica el pedido no tiene lugar en ningún hueco."
+    ]
+  },
+  {
+    "id": "ls-rx-06",
+    "level": "C1",
+    "kind": "paragraph",
+    "title": "The Value of Forgetting",
+    "paragraphs": [
+      "For most of history, forgetting has been regarded as a failure, a leak in the vessel of memory that we should do everything possible to repair. Students cram to avoid it, older adults fear it, and an entire industry of apps and supplements promises to hold it at bay. Yet over the past two decades, a quiet shift has taken place in how neuroscientists understand the phenomenon.",
+      "{1}",
+      "Why would a system evolve to destroy its own contents? The answer, according to one influential line of thinking, is that the purpose of memory is not to preserve the past with perfect accuracy but to help us make good decisions in the future. A brain that retained every detail would be cluttered with information that was outdated, irrelevant or simply misleading.",
+      "{2}",
+      "{3}",
+      "None of this is to suggest that all forgetting is beneficial. Conditions such as Alzheimer's disease involve a devastating loss of memory that bears no resemblance to the selective pruning described here, and researchers are careful to distinguish between the two. The point is rather that a healthy memory system depends on a balance between retention and removal.",
+      "{4}",
+      "If this is correct, it opens up new possibilities for treatment. Rather than focusing exclusively on strengthening memory, future therapies might aim to support the brain's natural capacity to let go, a reversal of perspective that would have seemed counterintuitive only a generation ago.",
+      "{5}"
+    ],
+    "options": [
+      "Intriguingly, there is evidence that this balance can be disrupted in the opposite direction. People who have experienced trauma sometimes find that distressing memories intrude with a vividness that does not fade over time. Some researchers now suspect that, in such cases, the problem may lie partly in a failure of the mechanisms that would normally soften a memory's emotional charge.",
+      "Rather than viewing forgetting as the passive decay of stored information, many researchers now regard it as an active process, one that the brain carries out deliberately and, in many cases, to our considerable benefit. Studies in animals have identified specific mechanisms whose sole purpose appears to be the weakening or removal of existing memories.",
+      "Encouragingly, a number of commercial memory-training programmes have now been shown to prevent this kind of forgetting altogether, provided they are used daily for several months.",
+      "This editing also appears to support a capacity we tend to take for granted: the ability to generalise. If we remembered every individual dog we had ever seen in exhaustive detail, we might struggle to recognise a new one as belonging to the same category. Losing the specifics allows the brain to extract the pattern they share.",
+      "For the rest of us, the implications are perhaps more philosophical than practical. The anxiety many people feel about forgetting names, dates or the plot of a book they read last year may be somewhat misplaced. Such lapses are not necessarily signs of decline; they may simply reflect a mind doing exactly what it was designed to do, keeping what matters and quietly discarding the rest.",
+      "Consider someone who has moved house several times. Remembering every previous address with equal clarity would be of little use and might even cause confusion when filling in a form or giving directions. By allowing old addresses to fade, the brain makes the current one easier to retrieve. Forgetting, in this sense, is less a loss than a form of editing."
+    ],
+    "answers": [
+      1,
+      5,
+      3,
+      0,
+      4
+    ],
+    "explain_es": [
+      "Concreta el \"quiet shift\" de la introducción: el olvido se ve ahora como un proceso activo. Eso explica la pregunta siguiente: \"Why would a system evolve to destroy its own contents?\"",
+      "Ilustra con un ejemplo (las direcciones antiguas) la idea de un cerebro saturado de información desactualizada, y termina con \"a form of editing\".",
+      "\"This editing\" retoma la última palabra del párrafo anterior y añade otra ventaja: la capacidad de generalizar.",
+      "\"This balance\" se refiere al equilibrio entre retener y eliminar recién mencionado; el trauma muestra el desequilibrio contrario, que lleva a \"new possibilities for treatment\".",
+      "\"For the rest of us\" contrasta con los pacientes del párrafo anterior y cierra con la idea central del texto. El párrafo de los programas comerciales contradice la tesis de que olvidar es útil."
+    ]
+  }
+]

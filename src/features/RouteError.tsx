@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useRouteError } from 'react-router-dom';
-import { TriangleAlert } from 'lucide-react';
-import { reloadOnce } from '@/lib/chunks';
+import { TriangleAlert, WifiOff } from 'lucide-react';
+import { chunkFailureCause, isChunkError, reloadOnce, reloadPending } from '@/lib/chunks';
 import { reportError } from '@/lib/errorLog';
 
 /** Where the error happened, short enough to read from a photo of the screen. */
@@ -18,18 +18,47 @@ function whereOf(err: unknown): string[] {
 export function RouteError() {
   const err = useRouteError() as Error | undefined;
   const loc = useLocation();
-  const [reloading] = useState(() => reloadOnce(err));
+  // Checked on every render, not only the first: once a reload has started (here or anywhere
+  // else in the app) this screen stays blank and nothing is reported, even if React mounts it twice.
+  const [reloadStarted] = useState(() => reloadOnce(err));
+  const reloading = reloadStarted || reloadPending();
   const [open, setOpen] = useState(false);
   const where = whereOf(err);
+  // A page file that still cannot be loaded after a fresh reload: almost always the connection.
+  const fileMissing = isChunkError(err);
 
   useEffect(() => {
-    if (!reloading) {
-      console.error('[route error]', loc.pathname, err);
-      reportError('route', err);
-    }
-  }, [err, loc.pathname, reloading]);
+    if (reloading) return;
+    console.error('[route error]', loc.pathname, err);
+    if (!fileMissing) return reportError('route', err);
+    // A page file that did not load: logged only when it is the app's fault, not the connection's
+    // or an old tab's (lib/chunks.ts → chunkFailureCause).
+    let live = true;
+    void chunkFailureCause(err).then((cause) => {
+      if (live && (cause === 'missing' || cause === 'unknown')) reportError('route', err);
+    });
+    return () => {
+      live = false;
+    };
+  }, [err, loc.pathname, reloading, fileMissing]);
 
   if (reloading) return null;
+  if (fileMissing)
+    return (
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-8 text-center">
+        <WifiOff size={44} className="text-ink-orange" />
+        <h1 className="text-title-2">This page didn't load</h1>
+        <p className="text-label-2 max-w-md">Part of the app couldn't be downloaded. Check your connection and try again.</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onClick={() => window.location.reload()} className="bg-fill-2 rounded-full px-5 py-2.5 font-semibold">
+            Try again
+          </button>
+          <a href="/" className="text-ink-blue font-semibold">
+            Back to home
+          </a>
+        </div>
+      </div>
+    );
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-4 p-8 text-center">
       <TriangleAlert size={44} className="text-ink-orange" />

@@ -123,6 +123,14 @@ export interface Traits {
   tie?: ClothColor;
   /** Bolso de mano en la mano derecha de la imagen: su color. */
   handbag?: WearColor;
+  /** Pulsera de eslabones en la muñeca derecha (metal). */
+  bracelet?: 'gold' | 'silver';
+  /** Corbatín (moño) sobre camisa, sin prenda exterior: su color. */
+  bowTie?: ClothColor;
+  /** Diadema (balaca) sobre el pelo: su color. */
+  headband?: WearColor;
+  /** Mochila a la espalda (sin prenda exterior): su color. */
+  backpack?: ClothColor;
 }
 
 /** Wear Them!: prendas y colores extra (marrón, gris, azul marino y beige además de la paleta de tela). */

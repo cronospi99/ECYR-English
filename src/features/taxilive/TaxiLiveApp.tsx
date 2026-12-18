@@ -79,7 +79,7 @@ function ClassHome() {
             <GameLangToggle />
           </div>
           <div className="relative mt-2 w-full max-w-[760px] overflow-hidden rounded-[28px] shadow-[0_14px_40px_rgba(0,0,0,.45)]">
-            <img src="/covers/taxi-rush.webp" alt="" aria-hidden className="h-[190px] w-full object-cover sm:h-[260px]" draggable={false} />
+            <img src="/covers/taxi-rush.webp?v=2" alt="" aria-hidden className="h-[190px] w-full object-cover sm:h-[260px]" draggable={false} />
             <div className="absolute inset-0 grid place-items-center bg-gradient-to-t from-[#0b0b0c]/90 via-[#0b0b0c]/30 to-transparent pt-24"><Title size={46} /></div>
           </div>
           <p className="mt-4 max-w-[640px] text-center text-[16px] font-bold text-white/90">{t('The teacher opens a room on the projector, the students scan the QR and everybody drives their own taxi in the same city: rounds of 3 to 8 minutes, the money adds up round after round. Every fare and every traffic light is English.', 'El profe abre una sala en el proyector, los estudiantes escanean el QR y todos manejan su propio taxi en la misma ciudad: rondas de 3 a 8 minutos, con el dinero sumándose ronda tras ronda. Cada pasajero y cada semáforo es inglés.')}</p>

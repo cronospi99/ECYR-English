@@ -7,7 +7,7 @@ import { geoArea, geoCentroid } from 'd3-geo';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { Feature, Geometry, MultiPolygon, Polygon } from 'geojson';
 import { COUNTRIES, type CountryInfo } from './data/countries';
-import { EXTRA_LINKS, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
+import { EXTRA_LINKS, LAND_EXTRA, linkKey, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
 
 export interface Shape {
   /** Código del país jugable al que pertenece la forma, o null si no se juega. */
@@ -19,6 +19,8 @@ export interface World {
   countries: Map<string, CountryInfo>;
   /** Conexiones (simétricas) entre países jugables. */
   adj: Map<string, Set<string>>;
+  /** Las conexiones de `adj` que se cruzan por mar (claves de linkKey). Las demás son por tierra. */
+  sea: Set<string>;
   /** Todas las formas del mapa, jugables o no, para pintar el globo. */
   shapes: Shape[];
   /** Punto [lon, lat] donde va el marcador de cada país (centro de su parte más grande). */
@@ -52,7 +54,11 @@ export function buildWorld(topo: Topology): World {
     const a = codeOf[i];
     if (a) for (const j of list) { const b = codeOf[j]; if (b) link(a, b); }
   });
-  for (const [a, b] of EXTRA_LINKS) link(a, b);
+  const sea = new Set<string>();
+  for (const [a, b] of EXTRA_LINKS) {
+    link(a, b);
+    if (!LAND_EXTRA.has(linkKey(a, b))) sea.add(linkKey(a, b));
+  }
 
   const fc = feature(topo, coll);
   const shapes: Shape[] = fc.features.map((f, i) => ({ code: codeOf[i], feature: f as Feature<Geometry> }));
@@ -66,8 +72,11 @@ export function buildWorld(topo: Topology): World {
     anchor.set(s.code, largestPartCentroid(s.feature.geometry));
   });
 
-  return { countries: new Map(BY_CODE), adj, shapes, anchor };
+  return { countries: new Map(BY_CODE), adj, sea, shapes, anchor };
 }
+
+/** ¿Se cruza por mar la conexión entre estos dos países? */
+export const isSeaLink = (world: Pick<World, 'sea'>, a: string, b: string) => world.sea.has(linkKey(a, b));
 
 function largestPartCentroid(g: Geometry): [number, number] {
   if (g.type === 'Polygon') return geoCentroid(g);

@@ -2,9 +2,12 @@
  * connection. Nothing is downloaded ahead except the app's start page; every other file is kept
  * the first time it is used.
  *
- *  - Pages (navigations): network first (4 s), then the saved start page.
+ *  - Pages (navigations): network first (4 s), then the saved start page. A late answer still
+ *    refreshes the saved start page. Right after the app asks for a fresh start (a file of an old
+ *    deploy was missing, src/lib/chunks.ts) the next page load waits for the network instead.
  *  - /assets/ (hashed build files): saved forever once used (their names change every deploy).
  *  - Pictures, audio and 3D models: saved on first use, served from the device afterwards.
+ *  - Game covers (/covers/): the saved copy is shown and refreshed in the background.
  *  - /modules/ and /vendor/: network first, the saved copy only when the network fails.
  *  - Web fonts: served from the device, refreshed in the background.
  *  - Supabase, /api/ and anything else from other sites: never touched.
@@ -17,7 +20,7 @@ const PAGES = 'ecyr-pages-v1';
 const FONTS = 'ecyr-fonts-v1';
 const KEEP = [SHELL, ASSETS, MEDIA, PAGES, FONTS];
 const SHELL_URLS = ['/', '/manifest.webmanifest', '/favicon.svg', '/logo.svg', '/icon-192.png', '/icon-512.png'];
-const MEDIA_RE = /^\/(visuals|toons3d|defenders|audio|covers|grammar|avatars|racers|classwars|youdraw)\/.+\.(webp|png|jpe?g|svg|gif|glb|mp3|m4a|ogg|wav)$/i;
+const MEDIA_RE = /^\/(visuals|toons3d|defenders|audio|covers|grammar|avatars|racers|classwars|youdraw|models)\/.+\.(webp|png|jpe?g|svg|gif|glb|mp3|m4a|ogg|wav)$/i;
 const MAX_MEDIA = 500;
 const MAX_ASSETS = 700;
 const MAX_PAGES = 300;
@@ -41,8 +44,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+/** Until this time, page loads wait for the network: the saved start page may be an old deploy. */
+let freshUntil = 0;
+
 self.addEventListener('message', (event) => {
   if (event.data === 'ecyr:version') event.source?.postMessage({ type: 'ecyr:version', version: VERSION });
+  if (event.data === 'ecyr:fresh-nav') {
+    freshUntil = Date.now() + 20000;
+    event.ports?.[0]?.postMessage('ok');
+  }
 });
 
 const ok = (res) => res && res.ok && (res.type === 'basic' || res.type === 'cors' || res.type === 'default');
@@ -88,15 +98,18 @@ function timeout(ms) {
 
 async function navigation(event) {
   const req = event.request;
-  try {
-    const res = await Promise.race([fetch(req), timeout(4000)]);
-    // Every app route returns the same start page; files with an extension (a game page) do not.
-    const isAppRoute = !/\.[a-z0-9]+$/i.test(new URL(req.url).pathname);
-    if (ok(res) && isAppRoute) {
-      const copy = res.clone();
-      event.waitUntil(put(SHELL, '/', copy));
-    }
+  // Every app route returns the same start page; files with an extension (a game page) do not.
+  const isAppRoute = !/\.[a-z0-9]+$/i.test(new URL(req.url).pathname);
+  const network = fetch(req).then((res) => {
+    if (ok(res) && isAppRoute) return put(SHELL, '/', res.clone()).then(() => res);
     return res;
+  });
+  // Even if the answer comes after the timeout, it replaces the saved start page for next time.
+  event.waitUntil(network.catch(() => undefined));
+  const fresh = Date.now() < freshUntil;
+  if (fresh) freshUntil = 0;
+  try {
+    return await (fresh ? network : Promise.race([network, timeout(4000)]));
   } catch {
     return (await caches.match('/', { cacheName: SHELL })) || (await caches.match(req)) || Response.error();
   }
@@ -166,6 +179,11 @@ self.addEventListener('fetch', (event) => {
   }
   if (path.startsWith('/assets/')) {
     event.respondWith(cacheFirst(event, ASSETS, MAX_ASSETS));
+    return;
+  }
+  // Covers keep their file name when the art is redrawn: show the saved one, refresh it for next time.
+  if (path.startsWith('/covers/') && MEDIA_RE.test(path)) {
+    event.respondWith(staleWhileRevalidate(event, MEDIA));
     return;
   }
   if (MEDIA_RE.test(path)) {

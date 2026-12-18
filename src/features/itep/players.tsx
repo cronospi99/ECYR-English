@@ -6,12 +6,14 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, CheckCircle2, ChevronRight, Eye, Loader2, Mic, RotateCcw, Send, Sparkles, Square, Trophy, Volume2, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Eye, Loader2, Mic, RotateCcw, Send, Sparkles, Square, Trophy, Volume2, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { speakAs, stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
-import { markMarkdown, markSpeaking, markWriting, type ExamMark } from '@/lib/examAi';
+import { SPEAKING_ITEP, WRITING_ITEP, criteriaMarkdown, examine, markPct, type CriteriaMark } from '@/lib/examiner';
+import { CriteriaReport } from '@/features/examkit/CriteriaReport';
+import { useExamHistory } from '@/store/examHistory';
 import { saveWork } from '@/lib/work';
 import { ListenPlayer, Mcq, TimerPill, mcqScore, useCountdown } from '@/features/toefl/parts';
 import { useRecognizer } from '@/features/toefl/players';
@@ -75,7 +77,8 @@ export function ItepResult({
     if (given.current || !award) return;
     given.current = true;
     useProgress.getState().award({ kind: p.task.skill, title: `iTEP · ${p.task.title} · ${p.setTitle}`, skill: p.task.skill, xp, score: pct, level: cefr as CefrLevel, ref: itepRef(p.task.id, p.setId) });
-  }, [award, cefr, pct, p, xp]);
+    useExamHistory.getState().add({ exam: 'itep', kind: 'practice', skill: p.task.skill, title: `${p.task.title} · ${p.setTitle}`, pct, score: fmt(score), cefr });
+  }, [award, cefr, pct, p, xp, score]);
   const c = run.color;
   return (
     <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
@@ -502,6 +505,29 @@ export function ReadingPlayer({ data, run }: { data: ItepReading; run: ItepRun }
   );
 }
 
+// ------------------------------------------------------------ AI examiner --
+
+const SCALE_NOTE = 'Cada criterio va de 0 a 5. El puntaje iTEP sale del promedio: 5 de 5 equivale a 6.0 en la escala iTEP.';
+
+function ItepHeadline({ m }: { m: CriteriaMark }) {
+  const score = itepScore(markPct(m));
+  return (
+    <p className="text-[22px] font-bold tabular-nums">
+      iTEP ≈ {fmt(score)} <span className="text-label-2 text-[16px] font-semibold">de 6 · {itepCefr(score)}</span>
+    </p>
+  );
+}
+
+/** Saves an AI-marked iTEP answer in the exam history and the teacher's work view. */
+function logAiMark(run: ItepRun, m: CriteriaMark, skill: 'writing' | 'speaking', prompt: string, content: string) {
+  const p = run.practice;
+  if (!p) return;
+  const pct = markPct(m);
+  const score = itepScore(pct);
+  useExamHistory.getState().add({ exam: 'itep', kind: skill, skill, title: `${p.task.title} · ${p.setTitle}`, pct, score: fmt(score), cefr: itepCefr(score) });
+  void saveWork({ module: skill, task: `itep:${p.task.id}:${p.setId}`, prompt, content, report: { feedback: criteriaMarkdown(m, `iTEP ${fmt(score)} de 6`), score: pct } });
+}
+
 // ------------------------------------------------------------ writing --
 
 const WRITING = {
@@ -514,7 +540,7 @@ export function WritingPlayer({ data, task, run }: { data: ItepWriting; task: 1 
   const [started, setStarted] = useState(!!run.onDone);
   const [text, setText] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [mark, setMark] = useState<ExamMark | null>(null);
+  const [mark, setMark] = useState<CriteriaMark | null>(null);
   const [marking, setMarking] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [model, setModel] = useState(false);
@@ -544,9 +570,17 @@ export function WritingPlayer({ data, task, run }: { data: ItepWriting; task: 1 
     setErr(null);
     setMarking(true);
     try {
-      const m = await markWriting({ text, prompt: data.prompt, level: cfg.level, criteria, minWords: cfg.min, maxWords: cfg.max });
+      const m = await examine({
+        exam: `iTEP Academic Writing Task ${task}`,
+        skill: 'writing',
+        criteria: WRITING_ITEP,
+        scale: 'cefr',
+        text,
+        task: `${data.title}\n${data.prompt}\n(${cfg.seconds / 60} minutes, about ${cfg.target} words; ${cfg.min}–${cfg.max} expected)`,
+        expected: `a ${task === 1 ? 'short, direct answer of about 100 words (iTEP Writing Task 1, target B1)' : 'structured opinion essay of about 250 words (iTEP Writing Task 2, target C1)'}; checklist: ${criteria.join('; ')}`,
+      });
       setMark(m);
-      if (run.practice) void saveWork({ module: 'writing', task: `itep:${run.practice.task.id}:${run.practice.setId}`, prompt: data.prompt, content: text, report: { feedback: markMarkdown(m), score: m.score } });
+      logAiMark(run, m, 'writing', data.prompt, text);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudo corregir ahora. Intenta de nuevo en un momento.');
     } finally {
@@ -668,9 +702,10 @@ export function WritingPlayer({ data, task, run }: { data: ItepWriting; task: 1 
             </AnimatePresence>
           </Card>
           {mark && (
-            <ItepResult run={run} pct={Math.round(mark.score)} detail="según la IA" onRetry={reset} award={false}>
-              <AiNotes mark={mark} />
-            </ItepResult>
+            <>
+              <ItepResult run={run} pct={markPct(mark)} detail="según el examinador IA" onRetry={reset} award={false} />
+              <CriteriaReport mark={mark} answer={text} color={c} headline={<ItepHeadline m={mark} />} scaleNote={SCALE_NOTE} />
+            </>
           )}
         </motion.div>
       )}
@@ -693,24 +728,6 @@ function WordMeter({ words, min, max, target, color }: { words: number; min: num
   );
 }
 
-function AiNotes({ mark }: { mark: ExamMark }) {
-  return (
-    <>
-      <p className="text-[15px] leading-relaxed">{mark.summary}</p>
-      {mark.corrections.length > 0 && (
-        <ul className="mt-3 space-y-2">
-          {mark.corrections.map((x, i) => (
-            <li key={i} className="bg-fill rounded-[12px] p-3 text-[14.5px]">
-              <span className="text-ink-red line-through">{x.original}</span> <ChevronRight size={14} className="inline" /> <span className="text-ink-green font-semibold">{x.correction}</span>
-              <span className="text-label-2 mt-0.5 block">{x.why}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
-  );
-}
-
 // ------------------------------------------------------------ speaking --
 
 const SPEAKING = {
@@ -725,7 +742,7 @@ export function SpeakingPlayer({ data, part, run }: { data: ItepSpeaking; part: 
   const { supported, start, stop } = useRecognizer();
   const [phase, setPhase] = useState<SpeakPhase>('intro');
   const [said, setSaid] = useState('');
-  const [mark, setMark] = useState<ExamMark | null>(null);
+  const [mark, setMark] = useState<CriteriaMark | null>(null);
   const [marking, setMarking] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [model, setModel] = useState(false);
@@ -778,7 +795,17 @@ export function SpeakingPlayer({ data, part, run }: { data: ItepSpeaking; part: 
     setErr(null);
     setMarking(true);
     try {
-      setMark(await markSpeaking({ transcript: said, prompt: data.prompt, level: cfg.level, seconds: cfg.talk }));
+      const m = await examine({
+        exam: `iTEP Academic Speaking Part ${part}`,
+        skill: 'speaking',
+        criteria: SPEAKING_ITEP,
+        scale: 'cefr',
+        text: said,
+        task: `${data.prompt}\n(${cfg.prep} s to prepare, ${cfg.talk} s to speak)`,
+        expected: `about ${cfg.expect} words in ${cfg.talk} seconds (iTEP Speaking Part ${part}, target ${cfg.level})`,
+      });
+      setMark(m);
+      logAiMark(run, m, 'speaking', data.prompt, said);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudo corregir ahora.');
     } finally {
@@ -890,9 +917,10 @@ export function SpeakingPlayer({ data, part, run }: { data: ItepSpeaking; part: 
             </AnimatePresence>
           </Card>
           {mark && (
-            <ItepResult run={run} pct={Math.round(mark.score)} detail="según la IA" onRetry={reset} award={false}>
-              <AiNotes mark={mark} />
-            </ItepResult>
+            <>
+              <ItepResult run={run} pct={markPct(mark)} detail="según el examinador IA" onRetry={reset} award={false} />
+              <CriteriaReport mark={mark} answer={said} color={c} headline={<ItepHeadline m={mark} />} scaleNote={SCALE_NOTE} />
+            </>
           )}
         </motion.div>
       )}

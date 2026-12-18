@@ -1,5 +1,5 @@
 window.P2_UNITS = [
-{ n:1, title:"RELATIONSHIPS", pages:"1\u201312", level:"The Phrasal-Verb Frontier", color:"#c0392b", theme:"Friendship, opinions and disagreeing politely",
+{ n:1, title:"RELATIONSHIPS", pages:"1\u201312", classes:"1\u20136", level:"The Phrasal-Verb Frontier", color:"#c0392b", theme:"Friendship, opinions and disagreeing politely",
   overview:{
     intro:"This unit is about the people around you \u2014 how friendships start, how they break, and how they get repaired. At C1 level the challenge is no longer describing people, but talking about relationships with nuance: hedging, softening, and disagreeing without causing offence.",
     goals:["Describe how relationships begin, change and end using phrasal verbs naturally.","Choose correctly between gerund and infinitive after common verbs.","Disagree politely and hold your position in a discussion."],
@@ -53,7 +53,7 @@ window.P2_UNITS = [
     "Common slip: with a pronoun, separable phrasal verbs MUST split \u2013 say \u2018turn it off\u2019, never \u2018turn off it\u2019."],
   quiz:{q:"My sister and I ___ over money last year, but we\u2019re fine now.", options:["fell out","fell in","fell off"], answer:0, explain:"\u2018Fall out (with someone)\u2019 means to argue and stop being friendly."} },
 
-{ n:2, title:"CLOTHES & APPEARANCE", pages:"13\u201324", level:"The Cleft-Sentence Catwalk", color:"#1f8a7a", theme:"Fashion, style and first impressions",
+{ n:2, title:"CLOTHES & APPEARANCE", pages:"13\u201324", classes:"7\u201312", level:"The Cleft-Sentence Catwalk", color:"#1f8a7a", theme:"Fashion, style and first impressions",
   overview:{
     intro:"Appearance is a socially delicate topic, so this unit trains you to comment on how people look without sounding rude, and to emphasise what matters to you. Cleft sentences are the key tool: they let you spotlight one idea inside a longer sentence.",
     goals:["Talk about clothes, style and impressions with precise, non-judgemental vocabulary.","Control verb patterns with object + infinitive / object + -ing.","Emphasise a key point using \u2018What\u2026 is / was\u2026\u2019 structures."],
@@ -107,7 +107,7 @@ window.P2_UNITS = [
     "Common slip: it\u2019s \u2018judge a book BY its cover\u2019, not \u2018for its cover\u2019."],
   quiz:{q:"___ really caught my eye was the bright red coat.", options:["What","Which","That"], answer:0, explain:"Cleft sentences for emphasis begin with \u2018What + clause + be\u2019."} },
 
-{ n:3, title:"SCIENCE & TECHNOLOGY", pages:"25\u201336", level:"The Article Laboratory", color:"#d99413", theme:"Scientific advances and attitudes toward technology",
+{ n:3, title:"SCIENCE & TECHNOLOGY", pages:"25\u201336", classes:"13\u201318", level:"The Article Laboratory", color:"#d99413", theme:"Scientific advances and attitudes toward technology",
   overview:{
     intro:"Talking about science means talking in generalisations \u2014 and that is exactly where articles go wrong. This unit fixes a/an, the and zero article, then adds -ing clauses so your writing sounds concise and academic instead of a chain of short sentences.",
     goals:["Discuss innovations, benefits and drawbacks with precise vocabulary.","Use a / an / the / no article correctly with general and specific nouns.","Combine ideas economically with -ing clauses."],
@@ -161,7 +161,7 @@ window.P2_UNITS = [
     "Common slip: don\u2019t add \u2018the\u2019 to a general uncountable \u2013 \u2018Water is essential\u2019, not \u2018The water is essential\u2019 (in general)."],
   quiz:{q:"___ internet has completely changed the way we study.", options:["The","A","(no article)"], answer:0, explain:"\u2018The internet\u2019 is a unique thing, so it takes the definite article \u2018the\u2019."} },
 
-{ n:4, title:"SUPERSTITIONS & BELIEFS", pages:"37\u201349", level:"The Reported-Speech S\u00e9ance", color:"#7d4b6b", theme:"Personal beliefs, luck and hoaxes",
+{ n:4, title:"SUPERSTITIONS & BELIEFS", pages:"37\u201349", classes:"19\u201324", level:"The Reported-Speech S\u00e9ance", color:"#7d4b6b", theme:"Personal beliefs, luck and hoaxes",
   overview:{
     intro:"Beliefs are usually somebody else\u2019s claims, so this unit is built on reporting: what people say, what is said in general, and how much distance you keep from the claim. Impersonal passive reporting is the C1 skill that makes you sound objective.",
     goals:["Describe superstitions, hoaxes and levels of belief accurately.","Report speech with correct tense, pronoun and time-word shifts.","Use impersonal passive reporting (\u2018It is said that\u2026\u2019) to stay neutral."],
@@ -215,7 +215,7 @@ window.P2_UNITS = [
     "Common slip: after \u2018say\u2019 you don\u2019t need an object (He said that\u2026); after \u2018tell\u2019 you do (He told me that\u2026)."],
   quiz:{q:"In impersonal reports we say: It ___ that walking under a ladder is unlucky.", options:["is said","says","is saying"], answer:0, explain:"The passive reporting structure is \u2018It is said that\u2026\u2019."} },
 
-{ n:5, title:"MOVIES & TELEVISION", pages:"50\u201362", level:"The Sentence-Adverb Studios", color:"#d1592e", theme:"Movie and TV trends, genres and reviews",
+{ n:5, title:"MOVIES & TELEVISION", pages:"50\u201362", classes:"25\u201330", level:"The Sentence-Adverb Studios", color:"#d1592e", theme:"Movie and TV trends, genres and reviews",
   overview:{
     intro:"Reviewing is an opinion genre, so this unit gives you tools for attitude and intensity: sentence adverbs that comment on the whole statement, and so/such structures that push an adjective to its consequence.",
     goals:["Review films and series with genre-specific vocabulary.","Comment on a whole statement using sentence adverbs.","Express cause and result with so\u2026that / such\u2026that."],
@@ -269,7 +269,7 @@ window.P2_UNITS = [
     "Common slip: avoid \u2018so much + countable\u2019 \u2013 say \u2018so many twists\u2019, not \u2018so much twists\u2019."],
   quiz:{q:"The film was ___ boring that half the audience left.", options:["so","such","very"], answer:0, explain:"Before an adjective on its own we use \u2018so\u2026that\u2019; \u2018such\u2019 needs a noun."} },
 
-{ n:6, title:"MUSICIANS & MUSIC", pages:"63\u201374", level:"The Double-Comparative Concert", color:"#2b7a8c", theme:"Musical tastes, artists and defining success",
+{ n:6, title:"MUSICIANS & MUSIC", pages:"63\u201374", classes:"31\u201336", level:"The Double-Comparative Concert", color:"#2b7a8c", theme:"Musical tastes, artists and defining success",
   overview:{
     intro:"Music is about change over time \u2014 tastes, careers, technology. The grammar matches: double comparatives express two things changing together, and will/would describe habits then and now.",
     goals:["Talk about taste, talent and success in the music industry.","Link two changing variables with \u2018the more\u2026, the more\u2026\u2019.","Describe present and past habits with will and would."],
@@ -323,7 +323,7 @@ window.P2_UNITS = [
     "Common slip: \u2018lyrics\u2019 is normally plural \u2013 \u2018the lyrics are\u2026\u2019, not \u2018the lyrics is\u2026\u2019."],
   quiz:{q:"___ you practise, the better you become.", options:["The more","More","The most"], answer:0, explain:"Double comparatives use \u2018the + comparative\u2019 in both halves: \u2018The more\u2026, the better\u2026\u2019."} },
 
-{ n:7, title:"CHANGING TIMES", pages:"75\u201386", level:"The Relative-Pronoun Crossroads", color:"#b8862b", theme:"Lifestyle change and generational attitudes",
+{ n:7, title:"CHANGING TIMES", pages:"75\u201386", classes:"37\u201342", level:"The Relative-Pronoun Crossroads", color:"#b8862b", theme:"Lifestyle change and generational attitudes",
   overview:{
     intro:"This unit compares generations, which means defining people and things precisely \u2014 the job of relative clauses \u2014 and comparing how things are done, the job of as if / the way. Together they let you describe change without vagueness.",
     goals:["Discuss generational change, upbringing and milestones.","Decide when a relative pronoun can be omitted.","Compare real and imagined manner with as if / as though / the way."],
@@ -377,7 +377,7 @@ window.P2_UNITS = [
     "Common slip: in careful English, use \u2018as if\u2019 rather than \u2018like\u2019 before a clause."],
   quiz:{q:"She spends money ___ she were a millionaire.", options:["as if","like of","so that"], answer:0, explain:"\u2018As if\u2019 (+ past tense) describes an unreal or imagined situation."} },
 
-{ n:8, title:"CONSUMER CULTURE", pages:"87\u201398", level:"The Subjunctive Marketplace", color:"#a53a4e", theme:"Shopping habits, marketing and advertising",
+{ n:8, title:"CONSUMER CULTURE", pages:"87\u201398", classes:"43\u201348", level:"The Subjunctive Marketplace", color:"#a53a4e", theme:"Shopping habits, marketing and advertising",
   overview:{
     intro:"Shopping and complaining are transactional situations where word order and formality matter. This unit covers how to arrange two objects around a verb, and the subjunctive you need for firm, formal requests and recommendations.",
     goals:["Discuss consumer habits, marketing and value with precise vocabulary.","Order direct and indirect objects naturally.","Use the subjunctive after insist, recommend, demand and \u2018it is essential that\u2026\u2019."],
@@ -431,7 +431,7 @@ window.P2_UNITS = [
     "Common slip: after \u2018suggest\u2019 use \u2018that + subjunctive\u2019 or \u2018-ing\u2019 \u2013 \u2018suggest that he apply\u2019 / \u2018suggest applying\u2019, never \u2018suggest to apply\u2019."],
   quiz:{q:"It is essential that every employee ___ present at the meeting.", options:["be","is","was"], answer:0, explain:"After \u2018it is essential that\u2026\u2019 we use the base form (subjunctive): \u2018be\u2019."} },
 
-{ n:9, title:"NATURE", pages:"99\u2013110", level:"The Wherever Wilds", color:"#2b7a8c", theme:"Animals, ethics and the natural world",
+{ n:9, title:"NATURE", pages:"99\u2013110", classes:"49\u201354", level:"The Wherever Wilds", color:"#2b7a8c", theme:"Animals, ethics and the natural world",
   overview:{
     intro:"Environmental discussion needs generalisation: any place, any time, anyone. The \u2018-ever\u2019 words do exactly that, and they also build noun clauses that can act as subject or object \u2014 a compact, advanced structure.",
     goals:["Talk about wildlife, conservation and ethics accurately.","Distinguish when/where from whenever/wherever.","Build noun clauses with whoever, whatever, whichever."],
@@ -485,7 +485,7 @@ window.P2_UNITS = [
     "Common slip: Colombia is one of the most biodiverse countries \u2013 use \u2018biodiversity\u2019 (uncountable), never \u2018biodiversities\u2019."],
   quiz:{q:"Take ___ you need from the supply box.", options:["whatever","however","whoever"], answer:0, explain:"\u2018Whatever\u2019 = any thing that; it introduces a noun clause as the object of \u2018take\u2019."} },
 
-{ n:10, title:"LANGUAGE", pages:"111\u2013122", level:"The Passive-Voice Peaks", color:"#6b5ba8", theme:"Effective communication and attitudes toward language",
+{ n:10, title:"LANGUAGE", pages:"111\u2013122", classes:"55\u201360", level:"The Passive-Voice Peaks", color:"#6b5ba8", theme:"Effective communication and attitudes toward language",
   overview:{
     intro:"When you write about language, the doer is often unknown or irrelevant \u2014 which is what the passive is for. This unit systematises the passive across tenses and then tackles the agreement problems quantifiers create.",
     goals:["Talk about fluency, dialect, register and communication strategies.","Form and choose the passive across tenses, including \u2018have something done\u2019.","Make verbs agree correctly after quantifiers like none of, a number of, each of."],
@@ -539,7 +539,7 @@ window.P2_UNITS = [
     "Common slip: \u2018none of\u2019 can take a singular OR plural verb \u2013 both \u2018none of it is\u2019 and \u2018none of them are\u2019 are accepted."],
   quiz:{q:"A number of students ___ absent from class today.", options:["were","was","is"], answer:0, explain:"\u2018A number of\u2019 + plural noun takes a plural verb: \u2018were\u2019."} },
 
-{ n:11, title:"EXCEPTIONAL PEOPLE", pages:"123\u2013133", level:"The Compound-Adjective Summit", color:"#c0662b", theme:"Role models, values and high achievers",
+{ n:11, title:"EXCEPTIONAL PEOPLE", pages:"123\u2013133", classes:"61\u201366", level:"The Compound-Adjective Summit", color:"#c0662b", theme:"Role models, values and high achievers",
   overview:{
     intro:"Describing remarkable people economically is the goal here. Compound adjectives pack a whole description into one hyphenated word, and their superlatives let you rank people precisely instead of repeating \u2018very\u2019.",
     goals:["Describe character, achievement and resilience with strong vocabulary.","Build compound adjectives and hyphenate them correctly.","Form superlatives of compound adjectives."],
@@ -593,7 +593,7 @@ window.P2_UNITS = [
     "Common slip: keep the first number singular \u2013 \u2018a five-year plan\u2019, not \u2018a five-years plan\u2019."],
   quiz:{q:"Gabriel Garc\u00eda M\u00e1rquez is the ___ writer Colombia has produced.", options:["best-known","most well-known","well-knownest"], answer:0, explain:"The standard superlative compound adjective is \u2018best-known\u2019."} },
 
-{ n:12, title:"BUSINESS MATTERS", pages:"134\u2013145", level:"The Inversion Boardroom", color:"#2f6d3a", theme:"Entrepreneurship, negotiation and the ideal job",
+{ n:12, title:"BUSINESS MATTERS", pages:"134\u2013145", classes:"67\u201372", level:"The Inversion Boardroom", color:"#2f6d3a", theme:"Entrepreneurship, negotiation and the ideal job",
   overview:{
     intro:"The final unit is about professional register. Conditional inversion (\u2018Should you need\u2026\u2019) is the single fastest way to sound formal in emails and interviews, and adverb clauses of condition let you set precise terms in a negotiation.",
     goals:["Discuss startups, negotiation and career priorities with business vocabulary.","Replace \u2018if\u2019 with inversion in formal conditionals.","Set conditions with provided that, as long as, unless and in case."],

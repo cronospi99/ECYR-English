@@ -3,9 +3,11 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { PageLoader } from './components/ui/Misc';
 import { RouteError } from './features/RouteError';
+import { retryImport } from './lib/chunks';
 
 function page(load: () => Promise<{ default: ComponentType }>) {
-  const C = lazy(load);
+  // A file missing after a deploy reloads quietly instead of crashing the page (lib/chunks.ts).
+  const C = lazy(retryImport(load));
   return (
     <Suspense fallback={<PageLoader />}>
       <C />
@@ -69,9 +71,12 @@ export const router = createBrowserRouter([
       { path: 'games/cards', element: page(() => import('./features/cards/CardsPage')) },
       { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')) },
       { path: 'games/find-them/gallery', element: page(() => import('./features/findthem/Gallery')) },
+      { path: 'games/find-them/realistic', element: page(() => import('./features/findthem/realistic/RealisticPage')) },
       { path: 'ielts/:mod?', element: page(() => import('./features/ielts/IeltsPage')) },
       { path: 'toefl/:task?', element: page(() => import('./features/toefl/ToeflPage')) },
       { path: 'itep/:task?', element: page(() => import('./features/itep/ItepPage')) },
+      { path: 'linguaskill/:task?', element: page(() => import('./features/linguaskill/LinguaskillPage')) },
+      { path: 'gep/:level?/:part?', element: page(() => import('./features/gep/GepPage')) },
       { path: 'international', element: page(() => import('./features/international/InternationalExamsPage')) },
       { path: 'legal', element: page(() => import('./features/legal/LegalPage')) },
       { path: 'progress', element: page(() => import('./features/progress/ProgressPage')) },
@@ -89,6 +94,8 @@ export const router = createBrowserRouter([
   ).map(([from, to]) => ({ path: `play/${from}`, element: <Navigate to={`/learn/grammar/${to}`} replace /> })),
   // Full-screen players (no chrome)
   { path: 'board/:id', element: page(() => import('./features/boards/BoardPage')), errorElement: <RouteError /> },
+  // Live board for guests (QR without an account): runs over the live-game relay.
+  { path: 'board-guest/:code', element: page(() => import('./features/boards/GuestBoardPage')), errorElement: <RouteError /> },
   { path: 'teacher/screen', element: page(() => import('./features/screen/ClassroomScreenPage')), errorElement: <RouteError /> },
   // Team games' host screens are shown on the projector: no sidebar or tab bar.
   // Where Is It? no longer has a team (QR) mode: old links go back to the game.

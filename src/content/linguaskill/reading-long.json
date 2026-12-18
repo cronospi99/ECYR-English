@@ -1,0 +1,348 @@
+[
+  {
+    "id": "ls-rl-01",
+    "level": "A1",
+    "title": "Saturday at the Market",
+    "paragraphs": [
+      "My name is Daniel and I live in Bogotá with my parents and my little sister, Sara. Every Saturday morning, we go to a big market near our house. It opens at seven o'clock, but we usually arrive at eight.",
+      "My mother buys fruit and vegetables there. She likes mangoes, bananas and small yellow potatoes. My father always buys fresh bread and cheese. Sara wants sweets, but she can only have one on Saturdays.",
+      "I like the market because there are lots of colours and people. I don't like it when it rains, because the floor is wet and it is very busy inside. Everybody goes in at the same time!",
+      "After the market, we have breakfast at a small café. I usually have hot chocolate and an arepa. Then we go home and help my mother in the kitchen. Saturday is my favourite day of the week."
+    ],
+    "questions": [
+      {
+        "q": "What time does the family usually get to the market?",
+        "options": [
+          "at seven o'clock",
+          "at eight o'clock",
+          "at nine o'clock",
+          "in the afternoon"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice \"we usually arrive at eight\". Las siete es la hora en que abre el mercado, no la hora en que llega la familia."
+      },
+      {
+        "q": "What does Daniel's father buy?",
+        "options": [
+          "fruit and vegetables",
+          "sweets for Sara",
+          "hot chocolate",
+          "bread and cheese"
+        ],
+        "answer": 3,
+        "explain_es": "\"My father always buys fresh bread and cheese.\" Las frutas y verduras las compra la mamá."
+      },
+      {
+        "q": "Why doesn't Daniel like the market when it rains?",
+        "options": [
+          "It closes early.",
+          "The family can't go.",
+          "It is wet and full of people.",
+          "There are no colours."
+        ],
+        "answer": 2,
+        "explain_es": "Daniel dice que cuando llueve \"the floor is wet and it is very busy inside\": el piso está mojado y hay mucha gente."
+      },
+      {
+        "q": "In paragraph 3, what does \"busy\" mean?",
+        "options": [
+          "full of people",
+          "very quiet",
+          "very cold",
+          "closed"
+        ],
+        "answer": 0,
+        "explain_es": "La oración siguiente lo aclara: \"Everybody goes in at the same time!\". \"Busy\" aquí significa lleno de gente."
+      },
+      {
+        "q": "What is the text mainly about?",
+        "options": [
+          "Daniel's favourite food",
+          "what Daniel's family does on Saturdays",
+          "how to cook arepas",
+          "a new café in Bogotá"
+        ],
+        "answer": 1,
+        "explain_es": "Todo el texto describe la rutina familiar del sábado (mercado, desayuno, cocina) y termina con \"Saturday is my favourite day\". La comida es solo un detalle."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-02",
+    "level": "A2",
+    "title": "Learning Something New at 30",
+    "paragraphs": [
+      "Last year, on my thirtieth birthday, I made a decision: I wanted to learn to swim. When I was a child, my family lived far from the sea and there was no swimming pool in our town, so I never had lessons. As an adult, I always felt a bit embarrassed when my friends went to the beach.",
+      "In January, I found a class for adults at a sports centre near my office. The lessons were on Tuesday and Thursday evenings, and they weren't expensive. On the first day I was very nervous. There were eight people in the group, and most of them were older than me. That made me feel better!",
+      "Our teacher, Marta, was patient and funny. For the first two weeks we didn't swim at all. We only practised breathing and floating in the shallow end of the pool. I thought this was boring at the time, but now I understand why it was important.",
+      "By April I could swim one length of the pool without stopping. It wasn't beautiful, but I did it. Last month I went on holiday to Santa Marta and swam in the sea for the first time. I was so proud of myself.",
+      "If you want to learn something new, don't worry about your age. It's never too late to start."
+    ],
+    "questions": [
+      {
+        "q": "Why didn't the writer learn to swim as a child?",
+        "options": [
+          "The lessons were too expensive.",
+          "There was nowhere to learn near home.",
+          "The writer was afraid of water.",
+          "The writer's friends didn't swim."
+        ],
+        "answer": 1,
+        "explain_es": "La familia vivía lejos del mar y \"there was no swimming pool in our town\": no había dónde aprender. El precio se menciona solo para las clases de adulto."
+      },
+      {
+        "q": "How did the writer feel about the other people in the class?",
+        "options": [
+          "worried because they swam better",
+          "surprised that the group was so big",
+          "annoyed because they talked a lot",
+          "happy that they weren't all young"
+        ],
+        "answer": 3,
+        "explain_es": "Casi todos eran mayores y el autor dice \"That made me feel better!\", es decir, se sintió aliviado y contento."
+      },
+      {
+        "q": "What does the writer say about the first two weeks of lessons?",
+        "options": [
+          "They were useful, although they didn't seem so then.",
+          "Marta made them too difficult.",
+          "The students swam many lengths.",
+          "The writer almost stopped going."
+        ],
+        "answer": 0,
+        "explain_es": "\"I thought this was boring at the time, but now I understand why it was important\": en ese momento parecían aburridas, pero fueron útiles."
+      },
+      {
+        "q": "In paragraph 4, what does \"it\" refer to in \"It wasn't beautiful, but I did it\"?",
+        "options": [
+          "the holiday",
+          "swimming one length without stopping",
+          "the sports centre",
+          "the lesson with Marta"
+        ],
+        "answer": 1,
+        "explain_es": "\"It\" retoma la oración anterior: \"swim one length of the pool without stopping\". Lo que no fue bonito fue su manera de nadar ese largo."
+      },
+      {
+        "q": "What is the writer's main message?",
+        "options": [
+          "Swimming in the sea is better than in a pool.",
+          "Adults should take lessons in the evenings.",
+          "Age shouldn't stop you from learning.",
+          "Good teachers are always funny."
+        ],
+        "answer": 2,
+        "explain_es": "El último párrafo resume el mensaje: \"don't worry about your age. It's never too late to start\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-03",
+    "level": "B1",
+    "title": "Don't Throw It Away — Fix It!",
+    "paragraphs": [
+      "On the first Saturday of every month, a community hall in Medellín fills with people carrying broken toasters, lamps, torn jackets and bicycles with flat tyres. They are not there to buy anything. They have come to a repair café, where volunteers help them fix the things they would normally throw away.",
+      "The idea first appeared in Europe more than fifteen years ago and has since spread to towns all over the world. The Medellín café was opened three years ago by Valentina Ríos, an engineering student who was shocked by the amount of electronic waste she saw in her neighbourhood. 'People told me it was cheaper to buy a new kettle than to repair an old one,' she says. 'Sometimes that's true, but often nobody had even tried.'",
+      "Today the café has about twenty regular volunteers. Some are retired electricians or tailors; others are university students who simply enjoy taking things apart. Visitors don't pay, although many leave a small donation for tools and coffee. The most important rule is that visitors must stay and watch while their item is repaired. 'We don't want to be a free repair shop,' Valentina explains. 'We want people to learn, so next time they can do it themselves.'",
+      "Not every repair is successful. Around one in four items cannot be fixed, usually because spare parts are impossible to find or because the product was designed so that only the manufacturer can open it. Valentina finds this frustrating. 'Some companies glue everything together. You can't change a battery without breaking the whole phone.'",
+      "Still, the café's results are impressive. Last year volunteers repaired more than 900 objects, which Valentina calculates kept around two tonnes of rubbish out of the city's landfill. Perhaps more importantly, the café has become a place where neighbours of different ages meet and talk. Don Jorge, a 74-year-old volunteer, says that teaching teenagers how to use a soldering iron is the best part of his month."
+    ],
+    "questions": [
+      {
+        "q": "What happens at the repair café?",
+        "options": [
+          "People buy second-hand electrical goods.",
+          "People get help to repair their own things.",
+          "People sell things they don't need any more.",
+          "People learn to build new machines."
+        ],
+        "answer": 1,
+        "explain_es": "El primer párrafo dice que los visitantes \"are not there to buy anything\" y que los voluntarios \"help them fix the things they would normally throw away\"."
+      },
+      {
+        "q": "Why did Valentina open the café?",
+        "options": [
+          "She wanted to earn money while she was studying.",
+          "She had visited a similar café in Europe.",
+          "She was worried about the waste she saw near her home.",
+          "Her neighbours asked her to fix their kettles."
+        ],
+        "answer": 2,
+        "explain_es": "Ella estaba \"shocked by the amount of electronic waste she saw in her neighbourhood\". Europa se menciona como origen de la idea, no como un viaje suyo."
+      },
+      {
+        "q": "Why must visitors stay and watch the repair?",
+        "options": [
+          "so that they can learn to do it later",
+          "because the volunteers need their help",
+          "because there is no space to store items",
+          "so that they can decide how much to pay"
+        ],
+        "answer": 0,
+        "explain_es": "Valentina explica el propósito de la regla: \"We want people to learn, so next time they can do it themselves.\""
+      },
+      {
+        "q": "How does Valentina feel about some manufacturers?",
+        "options": [
+          "grateful for their spare parts",
+          "surprised that their products are cheap",
+          "worried that they will close the café",
+          "annoyed by the way they design products"
+        ],
+        "answer": 3,
+        "explain_es": "Dice que le parece \"frustrating\" que algunas empresas \"glue everything together\": le molesta cómo diseñan los productos."
+      },
+      {
+        "q": "What does the writer suggest in the last paragraph?",
+        "options": [
+          "The café's social role may matter as much as the repairs.",
+          "Most teenagers are not interested in repairs.",
+          "The café should start charging visitors.",
+          "Don Jorge is the café's most skilled volunteer."
+        ],
+        "answer": 0,
+        "explain_es": "\"Perhaps more importantly, the café has become a place where neighbours of different ages meet and talk\": el autor valora el papel social tanto como las reparaciones."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-04",
+    "level": "B2",
+    "title": "The Return of the 'Dumb' Phone",
+    "paragraphs": [
+      "When Camila Herrera, a 22-year-old design student in Bogotá, swapped her smartphone for a basic handset that can only make calls and send texts, her friends assumed it was a joke. 'They kept asking when I was going to get my real phone back,' she laughs. Eight months later, she has no intention of going back, and she is far from alone.",
+      "Across Europe, North America and, increasingly, Latin America, a small but growing number of young people are choosing so-called 'dumb phones'. Manufacturers of simple handsets report rising sales among under-25s, a group that only a decade ago would have considered such devices hopelessly old-fashioned. Online forums are full of young users comparing models and sharing tips on how to survive without maps or messaging apps.",
+      "The reasons they give are remarkably consistent. Many describe feeling exhausted by the constant flow of notifications, or anxious about how much time they lose scrolling. Camila says she used to spend more than six hours a day on her screen without noticing. 'I'd pick up my phone to check the time and look up forty minutes later, having read nothing I could remember.' Since switching, she says, she has read more books than in the previous three years combined.",
+      "Not everyone is convinced that the trend is as significant as its supporters claim. Dr Andrés Molina, who researches technology use at a university in Cali, points out that most 'dumb phone' users keep a laptop or tablet at home. 'In many cases they haven't left the digital world at all,' he argues. 'They've simply moved it to a different room. That may well be healthy, but it's a change in habits rather than a rejection of technology.'",
+      "There are also practical obstacles. Banking, public transport and even some university courses increasingly assume that everyone carries a smartphone. Camila admits she has occasionally had to borrow a friend's phone to show a digital ticket or confirm a payment, which she finds 'slightly embarrassing'. Others mention feeling left out when friends organise plans in group chats they can no longer see.",
+      "Even so, Molina believes the movement could have a wider influence. 'When young people deliberately choose less, it sends a message to the industry,' he says. Some technology companies have already begun adding features designed to reduce screen time, such as grey-scale modes and daily limits. Whether these changes are a genuine response or simply clever marketing remains to be seen."
+    ],
+    "questions": [
+      {
+        "q": "How did Camila's friends react to her decision at first?",
+        "options": [
+          "They didn't believe she was serious.",
+          "They decided to buy basic phones too.",
+          "They were worried they couldn't contact her.",
+          "They were annoyed that she stopped replying."
+        ],
+        "answer": 0,
+        "explain_es": "Sus amigos \"assumed it was a joke\" y le preguntaban cuándo volvería a su \"real phone\": no la tomaron en serio."
+      },
+      {
+        "q": "What point does the writer make in paragraph 2?",
+        "options": [
+          "Basic phones are now cheaper than smartphones.",
+          "Young people's interest in basic phones would once have seemed unlikely.",
+          "Most young people in Latin America now use basic phones.",
+          "Online forums encourage people to give up phones completely."
+        ],
+        "answer": 1,
+        "explain_es": "Hace una década los menores de 25 \"would have considered such devices hopelessly old-fashioned\", así que su interés actual habría sido sorprendente. El texto habla de un número \"small but growing\", no de la mayoría."
+      },
+      {
+        "q": "What does Camila's example about checking the time show?",
+        "options": [
+          "why she started reading more books",
+          "how hard it was to find a basic phone",
+          "how easily time disappeared when she used her smartphone",
+          "why she prefers a laptop to a phone"
+        ],
+        "answer": 2,
+        "explain_es": "Tomaba el celular para ver la hora y \"look up forty minutes later\": el ejemplo ilustra cuánto tiempo perdía sin darse cuenta. Los libros son una consecuencia posterior."
+      },
+      {
+        "q": "What is Dr Molina's view of 'dumb phone' users?",
+        "options": [
+          "He thinks they have rejected technology completely.",
+          "He doubts they have really left digital life behind.",
+          "He believes their new habits are unhealthy.",
+          "He thinks they are simply following a fashion."
+        ],
+        "answer": 1,
+        "explain_es": "Molina dice \"they haven't left the digital world at all... They've simply moved it to a different room\". Además admite que el cambio \"may well be healthy\", así que la opción C es falsa."
+      },
+      {
+        "q": "What does the writer suggest about the new features added by technology companies?",
+        "options": [
+          "They prove that companies care about users' health.",
+          "They were requested by 'dumb phone' users.",
+          "They have already reduced screen time.",
+          "Their real purpose is not yet clear."
+        ],
+        "answer": 3,
+        "explain_es": "La última oración dice que si son \"a genuine response or simply clever marketing remains to be seen\": todavía no se sabe su verdadera intención."
+      }
+    ]
+  },
+  {
+    "id": "ls-rl-05",
+    "level": "C1",
+    "title": "The Problem with Only Publishing Success",
+    "paragraphs": [
+      "Every year, thousands of carefully designed scientific studies end in what researchers politely call 'null results': the drug made no difference, the teaching method produced no improvement, the suspected link between two variables simply wasn't there. And every year, the overwhelming majority of these studies quietly disappear. They are not retracted or disproved; they are simply never published, left to gather dust in what scientists have come to call the 'file drawer'.",
+      "At first glance, this might seem harmless, even sensible. Journals have limited space, and readers are understandably more excited by discoveries than by dead ends. Yet the cumulative effect is deeply distorting. If only positive findings reach print, the published record becomes a highlight reel rather than an honest account. A treatment that worked in one study and failed in nine others may appear, to anyone reading the literature, to be reliably effective.",
+      "The consequences are far from merely academic. Doctors base prescribing decisions on reviews of published trials; governments fund education programmes on the strength of evaluations that may represent only the most flattering fraction of the evidence. Meanwhile, other research teams, unaware that a question has already been investigated, spend years and considerable public money repeating experiments whose outcome was, in effect, already known. There is a subtler cost, too. Meta-analyses, which combine the results of many studies in order to estimate the true size of an effect, are only as reliable as the studies they are able to find. Feed them a biased sample and they will produce a confident, precise and entirely misleading figure, an error made all the more dangerous by the apparent rigour of the method.",
+      "Why, then, does the problem persist? Part of the answer lies in incentives. Researchers' careers depend heavily on publications, particularly in prestigious journals, and the editors of those journals have traditionally favoured striking, novel claims. Writing up a null result takes almost as much effort as writing up a breakthrough, but offers a fraction of the reward. Some also fear, not without reason, that a null result will be read as evidence of a poorly run study rather than of a hypothesis that simply turned out to be wrong, and few early-career researchers are willing to take that risk with their reputation. Faced with limited time, many scientists conclude that their energy is better spent elsewhere. It would be unfair, in other words, to blame individuals for behaving rationally within a system that punishes candour.",
+      "Several reforms have attempted to change this. Some journals now offer 'registered reports', in which a study's design is peer-reviewed and accepted before any data are collected, so that publication no longer hinges on the result. Others have launched sections dedicated to negative findings, and funding bodies in a number of countries increasingly require trial results to be made public regardless of outcome. The early evidence is encouraging: registered reports appear to contain a far higher proportion of null results than conventional articles, which suggests that the scarcity of such results in journals was never an accurate reflection of how research actually turns out.",
+      "Nonetheless, it would be naive to imagine that new formats alone can resolve what is, at heart, a cultural problem. As long as hiring committees count high-profile papers rather than reading them, and as long as the media reward surprising headlines, the pressure to produce 'exciting' science will remain. What is ultimately required is a shift in how the scientific community defines a valuable contribution, one that recognises a well-conducted study which finds nothing as genuinely informative rather than as a failure to be hidden away."
+    ],
+    "questions": [
+      {
+        "q": "According to paragraph 1, what usually happens to studies with null results?",
+        "options": [
+          "They are withdrawn after other scientists challenge them.",
+          "They are never made available to other researchers.",
+          "They are published in less prestigious journals.",
+          "They are repeated until a positive result appears."
+        ],
+        "answer": 1,
+        "explain_es": "\"They are not retracted or disproved; they are simply never published\": nunca se publican. La opción A es la trampa, porque el texto niega explícitamente que se retiren (\"retracted\")."
+      },
+      {
+        "q": "What does the writer mean by describing the published record as \"a highlight reel\"?",
+        "options": [
+          "It gives a selective and misleadingly positive picture.",
+          "It is entertaining for non-specialist readers.",
+          "It records only the most recent discoveries.",
+          "It is too short to include every study."
+        ],
+        "answer": 0,
+        "explain_es": "Se opone a \"an honest account\" y se ilustra con el tratamiento que funcionó una vez y falló nueve: el registro muestra solo los éxitos y engaña."
+      },
+      {
+        "q": "In paragraph 4, what is the writer's attitude towards researchers who do not publish null results?",
+        "options": [
+          "critical of their lack of honesty",
+          "puzzled by their unwillingness to cooperate",
+          "doubtful about their scientific ability",
+          "sympathetic to the pressures they face"
+        ],
+        "answer": 3,
+        "explain_es": "El autor dice que sería \"unfair... to blame individuals for behaving rationally within a system that punishes candour\": entiende la presión que sufren."
+      },
+      {
+        "q": "What does the evidence on registered reports suggest?",
+        "options": [
+          "Researchers who use them design weaker studies.",
+          "They have replaced conventional articles in most journals.",
+          "The earlier shortage of null results was caused by publication practices.",
+          "Null results are less common than scientists believed."
+        ],
+        "answer": 2,
+        "explain_es": "Como en los registered reports aparecen muchos más resultados nulos, la escasez anterior \"was never an accurate reflection of how research actually turns out\": la causaba la forma de publicar."
+      },
+      {
+        "q": "What is the writer's main argument in the final paragraph?",
+        "options": [
+          "Registered reports should be compulsory in all journals.",
+          "The media are mainly responsible for the problem.",
+          "Lasting change depends on altering what scientists value.",
+          "Hiring committees should ignore publications altogether."
+        ],
+        "answer": 2,
+        "explain_es": "\"What is ultimately required is a shift in how the scientific community defines a valuable contribution\". Los medios y los comités son ejemplos de la presión, no la conclusión."
+      }
+    ]
+  }
+]

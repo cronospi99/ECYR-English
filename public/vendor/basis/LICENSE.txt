@@ -1,0 +1,2 @@
+Basis Universal transcoder (Binomial LLC), Apache License 2.0 — copiado de three/examples/jsm/libs/basis.
+https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE

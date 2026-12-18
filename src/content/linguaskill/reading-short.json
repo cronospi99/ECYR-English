@@ -1,0 +1,318 @@
+[
+  {
+    "id": "ls-rs-01",
+    "level": "A1",
+    "title": "A Message from Lucía",
+    "paragraphs": [
+      "Hi Tom,",
+      "I'm at the library now. I'm sorry, but I can't come to your house at four o'clock today. My English class finishes at five. Can we meet at six? We can go to the park with your dog, Max, and then have dinner at my house. My mum is making pizza!",
+      "Please call me or send me a message.",
+      "See you later,\nLucía"
+    ],
+    "questions": [
+      {
+        "q": "What time does Lucía want to meet Tom?",
+        "options": [
+          "at four o'clock",
+          "at six o'clock",
+          "at five o'clock"
+        ],
+        "answer": 1,
+        "explain_es": "Lucía pregunta \"Can we meet at six?\". A las cuatro no puede ir y a las cinco termina su clase de inglés."
+      },
+      {
+        "q": "What will Lucía and Tom do first?",
+        "options": [
+          "have pizza at Lucía's house",
+          "study at the library",
+          "go to the park with Max"
+        ],
+        "answer": 2,
+        "explain_es": "Primero van al parque con el perro: \"We can go to the park with your dog, Max, and then have dinner\". La cena (pizza) viene después."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-02",
+    "level": "A1",
+    "title": "My New Flat",
+    "paragraphs": [
+      "Hello! I'm Ken and I'm from Japan. Now I live in Cartagena. I have a new flat near the beach. It's small, but it's very nice. There is one bedroom, a kitchen and a little balcony. From the balcony, I can see the sea.",
+      "I work in a hotel, so I walk to work every day. It takes ten minutes. On Sundays, I swim in the sea in the morning."
+    ],
+    "questions": [
+      {
+        "q": "What does Ken say about his flat?",
+        "options": [
+          "He can see the sea from it.",
+          "It is very big.",
+          "It has two bedrooms."
+        ],
+        "answer": 0,
+        "explain_es": "Ken dice \"From the balcony, I can see the sea\". El apartamento es pequeño (\"It's small\") y tiene un solo dormitorio."
+      },
+      {
+        "q": "How does Ken go to work?",
+        "options": [
+          "He goes by bus.",
+          "He swims.",
+          "He walks."
+        ],
+        "answer": 2,
+        "explain_es": "\"I walk to work every day\". Nadar es lo que hace los domingos, no su forma de ir al trabajo."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-03",
+    "level": "A2",
+    "title": "Volunteers Wanted: Park Clean-Up",
+    "paragraphs": [
+      "The Green Park Clean-Up needs you! On Saturday 14 March, we are cleaning Simón Bolívar Park, and we need 50 volunteers. Meet at the main entrance at 8.30 a.m. We will finish at 12.30, and then there will be a free lunch for all helpers.",
+      "Please wear old clothes and comfortable shoes. We will give you gloves and bags, but bring your own water bottle. We want this to be a plastic-free day! Children under 14 are welcome, but they must come with an adult.",
+      "To join, write your name on the list at the library or sign up on our website before Thursday."
+    ],
+    "questions": [
+      {
+        "q": "What do volunteers need to bring?",
+        "options": [
+          "gloves and bags",
+          "a water bottle",
+          "their own lunch"
+        ],
+        "answer": 1,
+        "explain_es": "El aviso pide \"bring your own water bottle\". Los guantes y las bolsas los entregan los organizadores, y el almuerzo es gratis."
+      },
+      {
+        "q": "Who can help at the clean-up?",
+        "options": [
+          "children under 14 who come with an adult",
+          "only people over 14",
+          "children under 14 on their own"
+        ],
+        "answer": 0,
+        "explain_es": "\"Children under 14 are welcome, but they must come with an adult\": pueden ir, pero acompañados de un adulto."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-04",
+    "level": "A2",
+    "title": "A Cooking Class in Lima",
+    "paragraphs": [
+      "Last weekend, my sister and I took a Peruvian cooking class in Lima. I wanted to learn how to make ceviche, my favourite dish. The teacher, Rosa, was friendly and explained everything slowly, so it was easy to follow.",
+      "First, we went to a market to buy fresh fish and limes. Then we cooked in Rosa's kitchen. The ceviche was delicious, but the dessert was a bit too sweet for me.",
+      "The class was three hours long and cost 40 dollars each. I think that's a good price, because we ate a big lunch too. I'd recommend it to anyone who visits the city."
+    ],
+    "questions": [
+      {
+        "q": "What didn't the writer like?",
+        "options": [
+          "the teacher",
+          "the ceviche",
+          "the dessert"
+        ],
+        "answer": 2,
+        "explain_es": "El autor dice que \"the dessert was a bit too sweet for me\". El ceviche le pareció delicioso y la profesora, amable."
+      },
+      {
+        "q": "Why does the writer think the class was a good price?",
+        "options": [
+          "Lunch was included.",
+          "It was very short.",
+          "Rosa gave them a discount."
+        ],
+        "answer": 0,
+        "explain_es": "\"I think that's a good price, because we ate a big lunch too\": el precio incluía un almuerzo grande. No se habla de descuentos."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-05",
+    "level": "B1",
+    "title": "Change to Friday's Training",
+    "paragraphs": [
+      "Hi everyone,",
+      "Just a quick update about the customer service training on Friday. Because the meeting room on the third floor is being painted, the session will now take place in the training centre across the street. The start time hasn't changed, so we'll begin at 9.00, but we'll finish an hour later than planned, at 2.00, as the trainer wants to add a practical section.",
+      "Lunch will be provided, so you don't need to bring anything, and you won't need your laptops this time. If you have a meeting with a client that afternoon, please let me know by Wednesday so I can try to arrange a different date for you.",
+      "Thanks,\nNatalia"
+    ],
+    "questions": [
+      {
+        "q": "What has changed about the training?",
+        "options": [
+          "the date and the trainer",
+          "the place and the finishing time",
+          "the start time and the lunch arrangements"
+        ],
+        "answer": 1,
+        "explain_es": "La sesión pasa al \"training centre across the street\" y terminará \"an hour later than planned\". La hora de inicio \"hasn't changed\"."
+      },
+      {
+        "q": "Why might some people need to contact Natalia?",
+        "options": [
+          "They want to order a special lunch.",
+          "They may need to attend on another day.",
+          "They need to borrow a laptop."
+        ],
+        "answer": 1,
+        "explain_es": "Quien tenga reunión con un cliente esa tarde debe avisar \"so I can try to arrange a different date for you\". Los portátiles no se necesitan."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-06",
+    "level": "B1",
+    "title": "Ciclovía: A City on Two Wheels",
+    "paragraphs": [
+      "Every Sunday and public holiday, more than 120 kilometres of main roads in Bogotá close to cars from 7 a.m. to 2 p.m. Instead, they fill with cyclists, runners, skaters and families walking their dogs. The Ciclovía started in 1974 with just a few streets, and today around a million people use it each week. Many say it's the only time they feel safe cycling in the city.",
+      "Along the route, you can find stalls selling fresh fruit juice and people offering free exercise classes. The idea has been copied by cities from Mexico to the United States, although few of them have managed to organise it as often as Bogotá. For many residents, Sunday wouldn't feel the same without it."
+    ],
+    "questions": [
+      {
+        "q": "What does the text say about the history of the Ciclovía?",
+        "options": [
+          "It began on a much smaller scale.",
+          "It has always used 120 kilometres of road.",
+          "It was first organised in the United States."
+        ],
+        "answer": 0,
+        "explain_es": "\"The Ciclovía started in 1974 with just a few streets\": empezó siendo mucho más pequeña. Estados Unidos aparece entre las ciudades que copiaron la idea."
+      },
+      {
+        "q": "What does the writer say about other cities?",
+        "options": [
+          "They have organised the idea more successfully.",
+          "They charge people to take part.",
+          "Most of them hold their events less often."
+        ],
+        "answer": 2,
+        "explain_es": "\"Few of them have managed to organise it as often as Bogotá\": en la mayoría se hace con menos frecuencia."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-07",
+    "level": "B2",
+    "title": "Our Four-Day Week: Six Months On",
+    "paragraphs": [
+      "When our design agency in Medellín agreed to trial a four-day week last year, I'll admit I was sceptical. We had tight deadlines and demanding clients, and I couldn't see how we'd fit five days of work into four. Six months on, the results have surprised even our most doubtful partners. Productivity, measured by projects delivered on time, has held steady, and sick days have fallen by almost a third.",
+      "That said, the transition wasn't painless. We had to cut internal meetings drastically and be far stricter about protecting time for focused work. A couple of clients initially complained about not being able to reach us on Fridays, so we now keep a small rota of staff on call. It isn't a model that would suit every business, but for us, going back to five days is no longer up for discussion."
+    ],
+    "questions": [
+      {
+        "q": "What does the writer say about the results of the trial?",
+        "options": [
+          "They were better than some partners had expected.",
+          "Productivity rose dramatically.",
+          "Staff took more sick days at first."
+        ],
+        "answer": 0,
+        "explain_es": "\"The results have surprised even our most doubtful partners\". La productividad \"has held steady\" (se mantuvo), no subió mucho, y las incapacidades bajaron."
+      },
+      {
+        "q": "How did the agency respond to clients' complaints?",
+        "options": [
+          "It went back to a five-day week.",
+          "It arranged for some staff to be available on Fridays.",
+          "It stopped working with those clients."
+        ],
+        "answer": 1,
+        "explain_es": "\"We now keep a small rota of staff on call\" los viernes. Volver a cinco días \"is no longer up for discussion\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-08",
+    "level": "B2",
+    "title": "Why Your Coffee May Cost More",
+    "paragraphs": [
+      "Coffee drinkers around the world may soon have to get used to paying more for their morning cup. In Colombia, one of the largest producers of high-quality arabica beans, farmers report that rising temperatures and increasingly unpredictable rainfall are reducing harvests and encouraging the spread of plant diseases.",
+      "Arabica plants are particularly sensitive: they grow best within a narrow temperature range, and as the climate warms, the land suitable for them is gradually moving further up the mountains. Some growers have responded by planting at higher altitudes, but this is only a partial solution, since there is a limit to how high they can go. Others are experimenting with more resistant varieties developed by national research centres. These plants cope better with heat and disease, although some buyers argue that they lack the complex flavour that makes Colombian coffee so valued."
+    ],
+    "questions": [
+      {
+        "q": "Why are some farmers planting coffee higher up the mountains?",
+        "options": [
+          "Land at higher altitudes is cheaper.",
+          "Research centres have told them to.",
+          "Lower land is becoming less suitable for arabica."
+        ],
+        "answer": 2,
+        "explain_es": "Con el calentamiento, \"the land suitable for them is gradually moving further up the mountains\": las zonas bajas ya no son adecuadas. Los centros de investigación se mencionan por las variedades resistentes."
+      },
+      {
+        "q": "What concern do some buyers have about the new varieties?",
+        "options": [
+          "They are more expensive to grow.",
+          "They are not resistant enough to disease.",
+          "They may not taste as good."
+        ],
+        "answer": 2,
+        "explain_es": "Algunos compradores dicen que \"they lack the complex flavour\": les preocupa el sabor. El texto dice que sí resisten mejor las enfermedades."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-09",
+    "level": "C1",
+    "title": "In Praise of Boredom",
+    "paragraphs": [
+      "We have become remarkably efficient at eliminating boredom. Every queue, commute and spare minute can now be filled with a podcast, a game or an endless stream of short videos, and most of us reach for our phones almost before we notice we have nothing to do. It is tempting to see this as an unambiguous gain: who, after all, wants to be bored?",
+      "Yet a growing body of psychological research suggests that we may be sacrificing something of value. Boredom, it seems, is less an empty state than a signal, an uncomfortable nudge that prompts the mind to wander, make unexpected connections and reconsider what it actually wants to be doing. In several studies, participants who were first given a tedious task went on to produce more original ideas than those who had been kept entertained. None of this means we should seek out tedium for its own sake. But the next time a few idle minutes present themselves, the more productive choice might be to leave them unfilled."
+    ],
+    "questions": [
+      {
+        "q": "According to the writer, what is the main function of boredom?",
+        "options": [
+          "It warns us that we are working too hard.",
+          "It pushes the mind to explore new directions.",
+          "It helps us concentrate on repetitive tasks."
+        ],
+        "answer": 1,
+        "explain_es": "El aburrimiento es \"a signal... that prompts the mind to wander, make unexpected connections\": impulsa a la mente a explorar. No se habla de exceso de trabajo."
+      },
+      {
+        "q": "What is the writer's conclusion?",
+        "options": [
+          "It may sometimes be worth resisting the urge to keep busy.",
+          "People should deliberately make their lives more tedious.",
+          "Technology has made boredom impossible to experience."
+        ],
+        "answer": 0,
+        "explain_es": "Propone dejar los minutos libres \"unfilled\". La opción de buscar el tedio es la trampa: el autor dice \"None of this means we should seek out tedium for its own sake\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-10",
+    "level": "C1",
+    "title": "Do We Still Need to Learn Languages?",
+    "paragraphs": [
+      "With real-time translation now available on any smartphone, it has become fashionable to ask whether learning a foreign language is still worth the considerable effort. The argument has a certain logic: if a device can render a menu, a contract or a conversation into your own language within seconds, why spend years mastering irregular verbs?",
+      "The flaw in this reasoning lies in a narrow conception of what language is for. Translation tools are undeniably useful for transactions such as booking a room or asking for directions, but relationships are not built on transactions. Humour, irony and the countless unspoken assumptions that shape how people express agreement or politeness rarely survive automatic translation intact. Moreover, the process of learning a language, with all its frustrations, tends to cultivate precisely the patience and curiosity about other perspectives that no app can supply. Machines may well make basic communication easier for everyone; what they are unlikely to replace is the understanding that comes from having struggled to see the world through someone else's words."
+    ],
+    "questions": [
+      {
+        "q": "What weakness does the writer identify in the argument against learning languages?",
+        "options": [
+          "It underestimates how accurate translation apps have become.",
+          "It treats language mainly as a tool for practical exchanges.",
+          "It ignores how expensive translation technology is."
+        ],
+        "answer": 1,
+        "explain_es": "La falla está en \"a narrow conception of what language is for\": reduce el idioma a transacciones, cuando las relaciones \"are not built on transactions\"."
+      },
+      {
+        "q": "What does the writer suggest about the process of learning a language?",
+        "options": [
+          "It is too frustrating for most adults to complete.",
+          "It matters less than the level a learner finally reaches.",
+          "It develops qualities that translation tools cannot provide."
+        ],
+        "answer": 2,
+        "explain_es": "Aprender un idioma \"tends to cultivate precisely the patience and curiosity... that no app can supply\". Las frustraciones se mencionan, pero no como obstáculo insalvable."
+      }
+    ]
+  }
+]

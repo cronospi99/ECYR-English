@@ -28,7 +28,10 @@ export type BoardRole = 'teacher' | 'student';
 export const CANVAS_W = 1600;
 export const CANVAS_H = 1000;
 export const CARD_W = 210;
-export const MAX_TEXT = 280;
+/** Characters per card: 1000 once migration 28 has run (`BoardBundle.v3`), 280 before. */
+export const MAX_TEXT = 1000;
+export const MAX_TEXT_V2 = 280;
+export const maxTextFor = (b: Pick<BoardBundle, 'v3'> | null | undefined) => (b?.v3 ? MAX_TEXT : MAX_TEXT_V2);
 /** Image data URLs are capped at 400 000 characters on the server. */
 export const MAX_IMAGE = 400_000;
 
@@ -51,11 +54,16 @@ export const COLOR_STYLE: Record<CardColor, { paper: string; edge: string; label
 export const CARD_SHAPES = ['note', 'round', 'circle', 'bubble', 'cloud', 'hexagon', 'diamond'] as const;
 export type CardShape = (typeof CARD_SHAPES)[number];
 
-/** Resize limits on the Jam canvas (the server clamps to 100–640 × 60–640). */
-export const MIN_W = 120;
-export const MAX_W = 600;
-export const MIN_H = 80;
-export const MAX_H = 600;
+/** Resize limits on the Jam canvas. Migration 28 (v3): 60–1200 × 40–1000; before: 100–640 × 60–640. */
+export interface SizeLimits {
+  minW: number;
+  maxW: number;
+  minH: number;
+  maxH: number;
+}
+export const SIZE_V3: SizeLimits = { minW: 60, maxW: 1200, minH: 40, maxH: 1000 };
+export const SIZE_V2: SizeLimits = { minW: 120, maxW: 600, minH: 80, maxH: 600 };
+export const sizeLimitsFor = (b: Pick<BoardBundle, 'v3'> | null | undefined) => (b?.v3 ? SIZE_V3 : SIZE_V2);
 
 export interface ShapeInfo {
   label: string;
@@ -117,6 +125,8 @@ export interface LiveLink {
   label: string | null;
   /** I drew it (no other author data ever reaches the browser). */
   mine: boolean;
+  /** A guest drew it through the teacher's board (the teacher's browser remembers which guest). */
+  guest_tag?: string | null;
   pending?: boolean;
 }
 
@@ -187,6 +197,12 @@ export interface LiveCard {
   rev: string;
   /** Client only: written here, not yet confirmed by the server. */
   pending?: boolean;
+  /** A guest (QR without an account) wrote it: their nickname. The teacher posts it for them. */
+  guest?: string | null;
+  /** Short id of that guest (lets the guest's phone know which cards are theirs). */
+  guest_tag?: string | null;
+  /** v3, teacher only: tags of the guests who liked it (counted in `likes`). */
+  guest_likers?: string[] | null;
 }
 
 export interface BoardBundle {
@@ -198,6 +214,8 @@ export interface BoardBundle {
   authors: number;
   /** Migration 18 has run (shapes, arrows, private walls are available). */
   v2: boolean;
+  /** Migration 28 has run (1000 characters, freer sizes, guest likes). */
+  v3?: boolean;
 }
 
 export type BoardErrorKind = 'offline' | 'missing' | 'not_found' | 'closed' | 'locked' | 'denied' | 'network' | 'other';
@@ -231,7 +249,7 @@ function friendly(e: unknown): BoardError {
   if (/LINK_NOT_FOUND/.test(msg)) return new BoardError('not_found', 'That arrow no longer exists.');
   if (/LINK_CARDS/.test(msg)) return new BoardError('other', 'Pick two different cards.');
   if (/BOARD_LIMIT/.test(msg)) return new BoardError('other', 'Tienes 50 muros abiertos: cierra alguno primero.');
-  if (/text_len/.test(msg)) return new BoardError('other', `Maximum ${MAX_TEXT} characters.`);
+  if (/text_len/.test(msg)) return new BoardError('other', 'That text is too long for this board.');
   if (/has_content/.test(msg)) return new BoardError('other', 'Write something or make a drawing.');
   if (/cards_image/.test(msg)) return new BoardError('other', 'The drawing is too big.');
   if (/title_len/.test(msg)) return new BoardError('other', 'Give it a title (max. 120).');
@@ -293,13 +311,63 @@ function normColor(c: unknown): CardColor {
   return (CARD_COLORS as readonly string[]).includes(String(c)) ? (c as CardColor) : 'yellow';
 }
 
+// ---------------------------------------------------------------- guests ----
+/*
+ * Guest cards (QR without an account, see features/boards/guestHost.ts): the teacher's browser
+ * posts them, so on the server they belong to the teacher. The guest's nickname and short id
+ * travel at the start of the text between invisible separators (U+2063), so no migration is
+ * needed: every client strips the mark and shows the card as the guest's.
+ */
+const GUEST_SEP = '\u2063';
+const GUEST_RE = /^\u2063g:([a-z0-9]{6}):([^\u2063:]{1,24})\u2063/;
+/** Room the mark can take (so a guest's text still fits in the board's limit). */
+export const GUEST_MARK_MAX = 34;
+export const maxGuestTextFor = (b: Pick<BoardBundle, 'v3'> | null | undefined) => maxTextFor(b) - GUEST_MARK_MAX;
+
+/** Nickname as a guest may type it (no separators, colons or extra spaces). */
+export const cleanGuestName = (s: unknown) =>
+  String(s ?? '')
+    .replace(/[\u2063\u2064:\u0000-\u001f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 18);
+
+/** Card text with the guest's mark in front. */
+export function guestText(tag: string, name: string, text: string): string {
+  const n = cleanGuestName(name) || 'Guest';
+  const body = String(text ?? '').replace(/\u2063/g, '').trim().slice(0, MAX_TEXT - GUEST_MARK_MAX);
+  return `${GUEST_SEP}g:${tag}:${n}${GUEST_SEP}${body}`;
+}
+
+/** Splits the mark off a card text. */
+export function parseGuest(text: string): { text: string; guest: string | null; tag: string | null } {
+  const m = GUEST_RE.exec(text ?? '');
+  if (!m) return { text: text ?? '', guest: null, tag: null };
+  return { text: text.slice(m[0].length), guest: m[2]!, tag: m[1]! };
+}
+
+/** A card as the app shows it: a guest card loses the mark and becomes the guest's. */
+export function withGuest<T extends LiveCard>(c: T): T {
+  const g = parseGuest(c.text);
+  // No mark: keep what is there (a local patch of a guest card carries the text already stripped).
+  if (!g.guest) return c;
+  return { ...c, text: g.text, guest: g.guest, guest_tag: g.tag, by_teacher: false, mine: false, author_name: g.guest };
+}
+
+/** Short stable id of a guest from their device id (6 chars, a–z 0–9). */
+export function guestTag(peer: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < peer.length; i++) h = Math.imul(h ^ peer.charCodeAt(i), 16777619);
+  return (h >>> 0).toString(36).padStart(6, '0').slice(-6);
+}
+
 const num = (v: unknown): number | null => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 
 export async function getBoard(id: string): Promise<BoardBundle> {
-  const raw = await rpc<(Omit<BoardBundle, 'links' | 'v2'> & { links?: LiveLink[] }) | null>('get_live_board', { p_board: id });
+  const raw = await rpc<(Omit<BoardBundle, 'links' | 'v2' | 'v3'> & { links?: LiveLink[]; v3?: unknown }) | null>('get_live_board', { p_board: id });
   if (!raw?.board) throw new BoardError('not_found', 'This board doesn’t exist or isn’t for your class.');
   const b = raw.board;
-  const cards = (Array.isArray(raw.cards) ? raw.cards : []).map((c) => ({
+  const cards = (Array.isArray(raw.cards) ? raw.cards : []).map((c) => withGuest({
       ...c,
       text: c.text ?? '',
       color: normColor(c.color),
@@ -311,12 +379,14 @@ export async function getBoard(id: string): Promise<BoardBundle> {
       col: Number(c.col) || 0,
       position: Number(c.position) || 0,
       likes: Number(c.likes) || 0,
+      guest_likers: Array.isArray(c.guest_likers) ? c.guest_likers.filter((t): t is string => typeof t === 'string') : null,
     }));
   const ids = new Set(cards.map((c) => c.id));
   return {
     role: raw.role === 'teacher' ? 'teacher' : 'student',
     authors: Number(raw.authors) || 0,
     v2: Array.isArray(raw.links),
+    v3: raw.v3 === true,
     board: {
       ...b,
       layout: (['jam', 'columns', 'story'] as const).includes(b.layout) ? b.layout : 'jam',
@@ -390,6 +460,8 @@ export type CardPatch = Partial<{
 export const updateCard = (id: string, patch: CardPatch) => rpc<void>('update_live_card', { p_card: id, p_patch: patch });
 export const deleteCard = (id: string) => rpc<void>('delete_live_card', { p_card: id });
 export const likeCard = (id: string) => rpc<{ likes: number; liked: boolean }>('like_live_card', { p_card: id });
+/** v3: the teacher's board records a guest's like (QR without an account). */
+export const likeCardGuest = (id: string, tag: string) => rpc<{ likes: number; liked: boolean }>('like_live_card_guest', { p_card: id, p_tag: tag });
 
 // ----------------------------------------------------------------- links ----
 export interface LinkDraft {

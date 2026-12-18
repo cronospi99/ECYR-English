@@ -8,7 +8,8 @@
  * Pérdida del dispositivo / contexto: las vistas vuelven a la escena 2D y se reintenta al montar de nuevo.
  */
 import * as T from 'three/webgpu';
-import { color, float, mix, normalLocal, screenUV, smoothstep, uniform, vec3 } from 'three/tsl';
+import { builtinAOContext, color, float, length, mix, mrt, normalLocal, normalView, pass, screenUV, smoothstep, uniform, vec2, vec3, vec4 } from 'three/tsl';
+import { ao } from 'three/addons/tsl/display/GTAONode.js';
 import type { ObjectDef, SceneDef } from '../engine';
 import type { Box } from '../relations';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -18,8 +19,8 @@ import { anchorShadow, buildAnchor } from './anchors3d';
 import { buildBackdrop, type Look } from './env3d';
 import { DIMS, FLOATS, SIDEWAYS, buildObject, objType, type ObjType } from './objects3d';
 import { arcTo, drop, hold, newBody, step, type Body } from './physics';
-import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, uberMaterial } from './materials';
-import { isIOS, isMobile, putThumb, reducedMotion, thumbKey } from './support';
+import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, roomU, uberMaterial } from './materials';
+import { fxParam, isIOS, isMobile, putThumb, reducedMotion, thumbKey } from './support';
 
 export interface ViewObj { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; selected?: boolean; glide?: boolean; flip?: boolean; hint?: Hint }
 /** The object being dragged: its drop box (already snapped) and whether the pointer is over the scene. */
@@ -75,7 +76,7 @@ export class Engine {
   readonly canvas: HTMLCanvasElement;
   readonly scene = new T.Scene();
   readonly camera = new T.PerspectiveCamera(24, 1.6, 0.3, 500);
-  readonly lite = isMobile();
+  readonly lite = isMobile() || fxParam() === 'lite';
   reduced = reducedMotion();
   backend = 'WebGPU';
   lost = false;
@@ -90,6 +91,13 @@ export class Engine {
   private sun = new T.DirectionalLight(0xffffff, 2.5);
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
+  private envKey = '';
+  /** computers: the frame goes through ambient occlusion (GTAO) and a soft vignette; phones draw straight */
+  private pipe: T.RenderPipeline | null = null;
+  /** frame pacing while something moves: a computer that cannot keep up drops the occlusion pass */
+  private pace = { n: 0, sum: 0, skip: 90 };
+  /** phones: the shadow map is drawn only when the furniture changes (doors settle, new scene) */
+  private doorsMoving = false;
   private root = new T.Group();
   private statics: T.Mesh[] = [];
   private fronts = new Map<string, Front>();
@@ -125,14 +133,16 @@ export class Engine {
     this.backend = (r.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     r.toneMapping = T.NeutralToneMapping;
     r.toneMappingExposure = 1;
-    r.shadowMap.enabled = !this.lite;
+    // shadows on every device; on phones the map is static (redrawn only when the furniture changes) and the loose
+    // objects keep their soft contact shadow, so the cost per frame is just the lookup
+    r.shadowMap.enabled = true;
     r.shadowMap.type = T.PCFShadowMap;
     this.mats = {
-      stat: uberMaterial({ scale: 1, bump: this.lite ? 0 : 1 }),
+      stat: uberMaterial({ scale: 1, bump: this.lite ? 0 : 1, room: true }),
       obj: uberMaterial({ scale: 6, bump: this.lite ? 0 : 0.6 }),
       glow: glowMaterial(),
       glass: glassMaterial(),
-      blob: blobMaterial(this.lite ? 0.55 : 0.4),
+      blob: blobMaterial(this.lite ? 0.45 : 0.4),
       ghost: ghostMaterial(this.ghostU as never),
       halo: haloMaterial(this.haloU.color as never, this.haloU.width, this.haloU.alpha),
     };
@@ -140,10 +150,11 @@ export class Engine {
     this.halo.visible = false;
     this.halo.renderOrder = 2;
     this.scene.add(this.root, this.sun, this.sun.target, this.hemi);
-    this.sun.castShadow = !this.lite;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(this.lite ? 1024 : 2048, this.lite ? 1024 : 2048);
     this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.radius = 4;
+    this.sun.shadow.radius = this.lite ? 3 : 4;
+    this.sun.shadow.autoUpdate = !this.lite;
     const canvas = this.canvas;
     canvas.addEventListener('webglcontextlost', this.handleLost, false);
     r.onDeviceLost = () => this.handleLost();
@@ -151,9 +162,10 @@ export class Engine {
   }
 
   static async create(): Promise<Engine> {
-    const lite = isMobile();
-    // iOS: no MSAA on the half-float frame buffer (safe mode); phones render fewer pixels instead.
-    const r = new T.WebGPURenderer({ antialias: !lite && !isIOS(), alpha: false, powerPreference: 'high-performance' });
+    const lite = isMobile() || fxParam() === 'lite';
+    // iOS: no MSAA on the half-float frame buffer (safe mode). Android phones keep MSAA: their tiled GPUs resolve it
+    // almost for free and it removes the jagged edges; phones still render fewer pixels.
+    const r = new T.WebGPURenderer({ antialias: !isIOS(), alpha: false, powerPreference: 'high-performance' });
     try {
       await r.init();
     } catch (e) {
@@ -162,7 +174,8 @@ export class Engine {
     }
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
     const e = new Engine(r);
-    e.makeEnvironment();
+    e.makeEnvironment([0xf4f6fa, 0xdedad2, 0x8a7d6c]);
+    if (!lite && fxParam() !== 'off') e.makePipeline();
     return e;
   }
 
@@ -174,12 +187,20 @@ export class Engine {
     this.onLost?.();
   };
 
-  /** A soft studio environment (sky dome + two light panels) prefiltered once with PMREM for PBR reflections. */
-  private makeEnvironment() {
+  /**
+   * The light that bounces around the scene, prefiltered with PMREM for the PBR reflections and the soft fill: a dome
+   * coloured like the place (ceiling/sky above, walls/horizon around, floor/grass below) and two soft light panels
+   * (window / sky). Rebuilt when the scene's colours change, so a warm living room gets warm bounce light.
+   */
+  private makeEnvironment(c: [number, number, number]) {
+    const key = c.join(',');
+    if (key === this.envKey) return;
     try {
+      const lin = (h: number) => { const k = new T.Color(h); return vec3(k.r, k.g, k.b); };
       const env = new T.Scene();
       const dome = new T.MeshBasicNodeMaterial({ side: T.BackSide });
-      dome.colorNode = mix(vec3(0.45, 0.4, 0.35), vec3(0.95, 0.97, 1.0), smoothstep(-0.3, 0.6, normalLocal.y));
+      const y = normalLocal.y;
+      dome.colorNode = mix(mix(lin(c[2]).mul(0.55), lin(c[1]).mul(0.9), smoothstep(-0.45, 0.05, y)), lin(c[0]), smoothstep(0.1, 0.75, y));
       env.add(new T.Mesh(new T.SphereGeometry(20, 24, 12), dome));
       const panel = new T.MeshBasicNodeMaterial();
       panel.colorNode = vec3(3, 3, 2.8);
@@ -189,14 +210,53 @@ export class Engine {
       env.add(p1, p2);
       const pm = new T.PMREMGenerator(this.renderer);
       const rt = pm.fromScene(env, 0.04);
+      this.envTex?.dispose();
       this.envTex = rt.texture;
+      this.envKey = key;
       this.scene.environment = this.envTex;
-      this.scene.environmentIntensity = 0.55;
+      this.scene.environmentIntensity = 0.6;
       pm.dispose();
       env.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
     } catch (e) {
       console.warn('[wii3d] sin mapa de entorno', e);
     }
+  }
+
+  /**
+   * Computers: ambient occlusion (GTAO at half resolution, from a depth + normal pre-pass of the opaque scene) darkens
+   * only the bounce light in creases, under furniture and where things touch; the colour pass keeps MSAA; a very soft
+   * vignette frames the room. Phones skip it (they get the analytic corner occlusion and the static shadow map).
+   */
+  private makePipeline() {
+    try {
+      const pre = pass(this.scene, this.camera);
+      pre.transparent = false;
+      pre.setMRT(mrt({ output: normalView }));
+      const occ = ao(pre.getTextureNode('depth'), pre.getTextureNode(), this.camera);
+      occ.resolutionScale = 0.5;
+      occ.radius.value = 0.32;
+      occ.thickness.value = 0.6;
+      occ.samples.value = 12;
+      const sp = pass(this.scene, this.camera, { samples: 4 });
+      sp.contextNode = builtinAOContext(occ.getTextureNode().sample(screenUV).r);
+      const d = length(screenUV.sub(0.5).mul(vec2(1.1, 1.0)).mul(2.0));
+      const vig = mix(float(1), float(0.88), smoothstep(0.6, 1.45, d));
+      const p = new T.RenderPipeline(this.renderer);
+      p.outputNode = vec4(sp.rgb.mul(vig), sp.a);
+      this.pipe = p;
+    } catch (e) {
+      console.warn('[wii3d] sin oclusión ambiental', e);
+      this.pipe = null;
+    }
+  }
+  /** Drops the occlusion pass (slow computer or an error): frames go straight to the screen from then on. */
+  private dropPipeline(why: string) {
+    if (!this.pipe) return;
+    console.warn('[wii3d] oclusión ambiental desactivada:', why);
+    this.pipe.dispose();
+    this.pipe = null;
+    if (roomU.on.value > 0) roomU.on.value = 1;
+    this.invalidate();
   }
 
   // ------------------------------------------------------------------------------------------- host
@@ -215,6 +275,7 @@ export class Engine {
     if (this.canvas.parentElement) this.canvas.remove();
     this.host = null;
     this.resetOrbit();
+    this.camera.clearViewOffset();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
   }
@@ -233,6 +294,7 @@ export class Engine {
     if (key === this.sceneKey) return;
     this.clearScene();
     this.sceneKey = key;
+    this.pace = { n: 0, sum: 0, skip: 90 };
     const w = buildWorld(sc);
     this.world = w;
     const b = new Builder();
@@ -252,7 +314,7 @@ export class Engine {
         g.translate(-meta.pivot[0], -meta.pivot[1], -meta.pivot[2]);
         const m = new T.Mesh(g, this.mats.stat);
         m.position.set(...meta.pivot);
-        m.castShadow = !this.lite; m.receiveShadow = !this.lite;
+        m.castShadow = true; m.receiveShadow = true;
         const d = this.doors.get(meta.anchor) ?? { parts: [], cur: 0 };
         d.parts.push({ mesh: m, axis: meta.axis, angle: meta.angle, base: meta.pivot[2], band: meta.band, cur: 0 });
         this.doors.set(meta.anchor, d);
@@ -262,7 +324,7 @@ export class Engine {
       if (k.startsWith('front:')) {
         const u = uniform(1);
         const m = new T.Mesh(g, uberMaterial({ scale: 1, opacity: u }));
-        m.castShadow = false; m.receiveShadow = !this.lite;
+        m.castShadow = false; m.receiveShadow = true;
         m.renderOrder = 1;
         this.fronts.set(k.slice(6), { mesh: m, u, cur: 1 });
         this.root.add(m);
@@ -270,8 +332,8 @@ export class Engine {
       }
       const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.stat;
       const m = new T.Mesh(g, mat);
-      m.castShadow = k === 'solid' && !this.lite;
-      m.receiveShadow = (k === 'solid' || k === 'shell') && !this.lite;
+      m.castShadow = k === 'solid';
+      m.receiveShadow = k === 'solid' || k === 'shell';
       if (k === 'glass') m.renderOrder = 1;
       this.statics.push(m);
       this.root.add(m);
@@ -310,6 +372,9 @@ export class Engine {
     this.hemi.groundColor.setHex(look.hemi.ground);
     this.hemi.intensity = look.hemi.intensity * (this.lite ? 1.15 : 1);
     this.renderer.toneMappingExposure = look.exposure;
+    this.makeEnvironment(look.env);
+    roomU.on.value = look.room ? (this.pipe ? 0.75 : 1) : 0;
+    if (look.room) { roomU.wallZ.value = look.room.wallZ; roomU.side.value = look.room.side; }
     // shadow camera fitted to the playable area
     const xs = w.frames.flatMap((f) => [f.x0, f.x1]), zs = w.frames.flatMap((f) => [f.zf, f.zb]);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs, w.nearZ) + Math.max(...zs, w.nearZ)) / 2;
@@ -362,7 +427,7 @@ export class Engine {
       geos.push(g);
       const m = new T.Mesh(g, k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.obj);
       m.castShadow = k === 'solid' && !this.lite;
-      m.receiveShadow = (k === 'solid' || k === 'shell') && !this.lite;
+      m.receiveShadow = k === 'solid' || k === 'shell';
       m.renderOrder = 2;
       if (k === 'solid') solid = g;
       meshes.push(m);
@@ -523,6 +588,7 @@ export class Engine {
       f.u.value = f.cur;
     }
     // doors open while something is (or is about to go) inside, or after a tap; they close again when it leaves
+    let doorsMoved = false;
     for (const [id, d] of this.doors) {
       const busy = inside.has(id) || hover.has(id), tapped = this.opened.has(id);
       const ys = heights.get(id) ?? [];
@@ -532,7 +598,7 @@ export class Engine {
       let sum = 0;
       for (const p of d.parts) {
         const want = tapped || (busy && (!p.band || anyBand ? inBand(p) : true)) ? 1 : 0;
-        if (Math.abs(p.cur - want) > 0.002) { p.cur = this.reduced ? want : p.cur + Math.sign(want - p.cur) * Math.min(Math.abs(want - p.cur), dt * 2.6); moving = true; }
+        if (Math.abs(p.cur - want) > 0.002) { p.cur = this.reduced ? want : p.cur + Math.sign(want - p.cur) * Math.min(Math.abs(want - p.cur), dt * 2.6); moving = true; doorsMoved = true; }
         else p.cur = want;
         const k = ease(p.cur);
         if (p.axis === 'y') p.mesh.rotation.y = p.angle * k;
@@ -542,10 +608,23 @@ export class Engine {
       }
       d.cur = d.parts.length ? sum / d.parts.length : 0;
     }
+    // phones: static shadow map, redrawn once the doors have settled (and every few frames while they swing)
+    if (this.lite && (doorsMoved ? this.stats.frames % 6 === 0 : this.doorsMoving)) this.sun.shadow.needsUpdate = true;
+    this.doorsMoving = doorsMoved;
     if (this.stepOrbit(dt)) moving = true;
+    // pacing: when a computer cannot hold ~25 fps with the occlusion pass while things move, drop the pass
+    if (this.pipe && moving && dt > 0 && this.timeScale > 0 && fxParam() !== 'hq' && this.pace.skip-- <= 0) {
+      this.pace.n++; this.pace.sum += dt / this.timeScale;
+      if (this.pace.n >= 40) {
+        if (this.pace.sum / this.pace.n > 0.04) this.dropPipeline(`${Math.round((1000 * this.pace.sum) / this.pace.n)} ms por cuadro`);
+        this.pace.n = 0; this.pace.sum = 0;
+      }
+    }
     const t0 = performance.now();
     this.renderer.info.reset();
-    this.renderer.render(this.scene, this.camera);
+    if (this.pipe) {
+      try { this.pipe.render(); } catch (e) { this.dropPipeline(String(e)); this.renderer.render(this.scene, this.camera); }
+    } else this.renderer.render(this.scene, this.camera);
     this.stats.ms = performance.now() - t0;
     this.stats.drawCalls = this.renderer.info.render.drawCalls;
     this.stats.triangles = this.renderer.info.render.triangles;
@@ -632,6 +711,17 @@ export class Engine {
     this.invalidate();
   }
   get turned() { return this.orb.turned; }
+  // ------------------------------------------------------------------------------------------- zoom
+  /**
+   * Zoom (1 = whole scene): the visible window is the part of the picture from (x, y) to (x + 1/z, y + 1/z), as
+   * shares of the full frame. It crops the camera's picture (a view offset), so it renders sharp at every zoom and
+   * matches the DOM layers that Scene.tsx scales with the same window.
+   */
+  setZoom(z: number, x: number, y: number) {
+    if (z <= 1.0005) this.camera.clearViewOffset();
+    else this.camera.setViewOffset(1, 1, x, y, 1 / z, 1 / z);
+    this.invalidate();
+  }
   private stepOrbit(dt: number): boolean {
     const o = this.orb;
     if (o.drag || !this.world) return false;
@@ -780,6 +870,8 @@ export class Engine {
     this.onLost = null;
     this.renderer.onDeviceLost = () => undefined;
     Object.values(this.mats).forEach((m) => m.dispose());
+    this.pipe?.dispose();
+    this.pipe = null;
     this.halo.geometry = new T.BufferGeometry();
     this.halo.geometry.dispose();
     this.envTex?.dispose();

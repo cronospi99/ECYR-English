@@ -8,14 +8,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronDown, Loader2, Play, RotateCcw, Sparkles } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { LoadError, PageLoader } from '@/components/ui/Misc';
 import { useAsync } from '@/hooks/useAsync';
 import { useProgress } from '@/store/progress';
-import { markSpeaking, markWriting } from '@/lib/examAi';
+import { SPEAKING_ITEP, WRITING_ITEP, criteriaMarkdown, examine, markPct, type CriteriaMark } from '@/lib/examiner';
+import { CriteriaReport } from '@/features/examkit/CriteriaReport';
+import { useExamHistory } from '@/store/examHistory';
 import { saveWork } from '@/lib/work';
 import { stopSpeaking } from '@/lib/speech';
 import { TimerPill } from '@/features/toefl/parts';
@@ -242,11 +244,15 @@ function SectionIntro({ sec, steps, onStart }: { sec: number; steps: Step[]; onS
 // ------------------------------------------------------------------ report --
 
 type Ai = { writing?: number; speaking?: number };
+type Open = 'writing-1' | 'writing-2' | 'speaking-1' | 'speaking-2';
+const OPEN_IDS: Open[] = ['writing-1', 'writing-2', 'speaking-1', 'speaking-2'];
 
 function Report({ test, steps, results, onRestart }: { test: number; steps: Map<ItepSection, Step[]>; results: Partial<Record<ItepTaskId, ItepOutcome>>; onRestart: () => void }) {
   const [ai, setAi] = useState<Ai>({});
   const [grading, setGrading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [marks, setMarks] = useState<Partial<Record<Open, CriteriaMark>>>({});
+  const [open, setOpen] = useState<Open | null>(null);
 
   const objective = (id: ItepSection) => {
     const st = steps.get(id)!;
@@ -283,6 +289,16 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
     given.current = true;
     const pct = Math.round(overallPct);
     useProgress.getState().award({ kind: 'exam', title: `iTEP · Practice Test ${test}`, skill: 'reading', xp: 30, score: pct, level: itepCefr(itepScore(pct)) as CefrLevel, ref: itepRef('mock', `test-${test}`) });
+    useExamHistory.getState().add({
+      exam: 'itep',
+      kind: 'mock',
+      skill: 'overall',
+      title: `Practice Test ${test}`,
+      pct,
+      score: overall.toFixed(1),
+      cefr: itepCefr(overall),
+      sections: { grammar: itepScore(g.pct), listening: itepScore(l.pct), reading: itepScore(r.pct) },
+    });
     for (const id of ['writing-1', 'writing-2'] as const) if (text(id)) void saveWork({ module: 'writing', task: `itep:mock:test-${test}:${id}`, prompt: item(id).prompt, content: text(id) });
     for (const id of ['speaking-1', 'speaking-2'] as const) if (text(id)) void saveWork({ module: 'speaking', task: `itep:mock:test-${test}:${id}`, prompt: item(id).prompt, content: text(id) });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -291,20 +307,35 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
     setErr(null);
     setGrading(true);
     try {
-      const w = async (id: 'writing-1' | 'writing-2', min: number, max: number, level: string) => {
+      const w = async (id: 'writing-1' | 'writing-2', n: 1 | 2): Promise<[Open, CriteriaMark] | null> => {
         const t = text(id);
-        if (!t) return 0;
+        if (!t) return null;
         const p: ItepWriting = item(id);
-        return (await markWriting({ text: t, prompt: p.prompt, level, criteria: ['Answers the prompt', 'Organization', 'Grammar and vocabulary range'], minWords: min, maxWords: max })).score;
+        const exp = n === 1 ? 'a short, direct answer of about 100 words (target B1), 5 minutes' : 'a structured opinion essay of about 250 words (target C1), 20 minutes';
+        return [id, await examine({ exam: `iTEP Academic Writing Task ${n}`, skill: 'writing', criteria: WRITING_ITEP, scale: 'cefr', text: t, task: p.prompt, expected: exp })];
       };
-      const s = async (id: 'speaking-1' | 'speaking-2', seconds: number, level: string) => {
+      const s = async (id: 'speaking-1' | 'speaking-2', n: 1 | 2): Promise<[Open, CriteriaMark] | null> => {
         const t = text(id);
-        if (!t) return 0;
+        if (!t) return null;
         const p: ItepSpeaking = item(id);
-        return (await markSpeaking({ transcript: t, prompt: p.prompt, level, seconds })).score;
+        const exp = n === 1 ? 'a 45-second answer of about 60–110 words (target B1)' : 'a 60-second answer of about 90–150 words (target C1)';
+        return [id, await examine({ exam: `iTEP Academic Speaking Part ${n}`, skill: 'speaking', criteria: SPEAKING_ITEP, scale: 'cefr', text: t, task: p.prompt, expected: exp })];
       };
-      const [w1, w2, s1, s2] = await Promise.all([w('writing-1', 80, 140, 'B1'), w('writing-2', 220, 330, 'C1'), s('speaking-1', 45, 'B1'), s('speaking-2', 60, 'C1')]);
-      setAi({ writing: Math.round((w1 + 2 * w2) / 3), speaking: Math.round((s1 + s2) / 2) });
+      const got = (await Promise.all([w('writing-1', 1), w('writing-2', 2), s('speaking-1', 1), s('speaking-2', 2)])).filter((x): x is [Open, CriteriaMark] => !!x);
+      const m: Partial<Record<Open, CriteriaMark>> = Object.fromEntries(got);
+      const pc = (id: Open) => (m[id] ? markPct(m[id]!) : 0);
+      const next = { writing: Math.round((pc('writing-1') + 2 * pc('writing-2')) / 3), speaking: Math.round((pc('speaking-1') + pc('speaking-2')) / 2) };
+      setMarks(m);
+      setAi(next);
+      setOpen(got[0]?.[0] ?? null);
+      for (const [id, mk] of got) {
+        const sk = id.startsWith('writing') ? 'writing' : 'speaking';
+        void saveWork({ module: sk, task: `itep:mock:test-${test}:${id}`, prompt: item(id).prompt, content: text(id), report: { feedback: criteriaMarkdown(mk, `iTEP ${itepScore(markPct(mk)).toFixed(1)} de 6`), score: markPct(mk) } });
+      }
+      for (const sk of ['writing', 'speaking'] as const) {
+        const sc = itepScore(next[sk]);
+        useExamHistory.getState().add({ exam: 'itep', kind: sk, skill: sk, title: `Practice Test ${test} · ${sk === 'writing' ? 'Writing' : 'Speaking'}`, pct: next[sk], score: sc.toFixed(1), cefr: itepCefr(sc) });
+      }
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudo calificar ahora. Intenta de nuevo en un momento.');
     } finally {
@@ -391,6 +422,55 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
           );
         })}
       </div>
+
+      {Object.keys(marks).length > 0 && (
+        <section className="mt-6 space-y-3">
+          <h2 className="text-[19px] font-bold">Informes del examinador IA</h2>
+          {OPEN_IDS.filter((id) => marks[id]).map((id) => {
+            const t = ITEP_TASKS.find((x) => x.id === id)!;
+            const sec = ITEP_SECTIONS.find((x) => x.id === t.section)!;
+            const mk = marks[id]!;
+            const sc = itepScore(markPct(mk));
+            const isOpen = open === id;
+            return (
+              <div key={id}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : id)}
+                  aria-expanded={isOpen}
+                  className="shadow-card bg-card flex w-full items-center gap-3 rounded-[18px] px-4 py-3.5 text-left"
+                >
+                  <span className="h-9 w-1.5 rounded-full" style={{ background: sec.color }} aria-hidden />
+                  <span className="flex-1">
+                    <span className="block text-[15.5px] font-semibold">
+                      {sec.title} · {t.part}
+                    </span>
+                    <span className="text-label-2 text-[13.5px] tabular-nums">
+                      {sc.toFixed(1)} de 6 · {itepCefr(sc)} · banda {mk.band.toFixed(1)} de 5
+                    </span>
+                  </span>
+                  <ChevronDown size={18} className={cn('text-label-3 transition-transform', isOpen && 'rotate-180')} />
+                </button>
+                {isOpen && (
+                  <div className="mt-3">
+                    <CriteriaReport
+                      mark={mk}
+                      answer={text(id)}
+                      color={sec.color}
+                      headline={
+                        <p className="text-[22px] font-bold tabular-nums">
+                          iTEP ≈ {sc.toFixed(1)} <span className="text-label-2 text-[16px] font-semibold">de 6 · {itepCefr(sc)}</span>
+                        </p>
+                      }
+                      scaleNote="Cada criterio va de 0 a 5. El puntaje iTEP sale del promedio: 5 de 5 equivale a 6.0 en la escala iTEP."
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       <div className="mt-6 flex flex-wrap gap-2.5">
         <Button variant="gray" onClick={onRestart}>

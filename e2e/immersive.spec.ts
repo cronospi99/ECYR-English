@@ -68,9 +68,30 @@ async function borderHop(page: Page, info: TestInfo, tag: string) {
   const vp = page.viewportSize()!;
   expect(globe!.height, 'el globo usa casi todo el alto').toBeGreaterThan(vp.height * 0.45);
   await shot(page, info, `${tag}-border-hop`);
+  // con el planeta 3D hay brújula para volver a encuadrar con el norte arriba
+  if ((await page.getByTestId('bh-globe').getAttribute('data-mode')) === '3d') {
+    await expectInView(page, 'bh-compass');
+    await page.getByTestId('bh-compass').click();
+    await page.waitForTimeout(400);
+  }
   await page.getByTestId('bh-input').fill('Fra');
   await page.waitForTimeout(300);
   await shot(page, info, `${tag}-border-hop-typing`);
+  // un país deja una burbuja junto al mapa; la tarjeta solo se abre al tocarla
+  const route = await page.getByTestId('bh-route').innerText();
+  const pick = ['France', 'Brazil', 'Japan'].find((c) => !route.includes(c))!;
+  await page.getByTestId('bh-input').fill(pick);
+  await page.getByTestId('bh-add').click();
+  await expect(page.getByTestId('bh-bubble')).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(600);
+  await expect(page.getByTestId('bh-card')).toHaveCount(0);
+  await expectInView(page, 'bh-bubble-open');
+  await shot(page, info, `${tag}-border-hop-bubble`);
+  // la burbuja flota y sigue al planeta, así que nunca queda "quieta" para Playwright
+  await page.getByTestId('bh-bubble-open').click({ force: true });
+  await expect(page.getByTestId('bh-card')).toBeVisible();
+  await expect(page.getByTestId('bh-bubble')).toHaveCount(0);
+  await shot(page, info, `${tag}-border-hop-card`);
   await expectHealthy(page, errors);
 }
 
@@ -128,12 +149,13 @@ async function findThem(page: Page, info: TestInfo, tag: string) {
 }
 
 test.describe('pantalla completa', () => {
+  // el planeta 3D se dibuja por software en CI (sin GPU): en computador la prueba ronda los 90 s
   test('Border Hop: el globo ocupa todo y los menús van encima', async ({ page }, info) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     await borderHop(page, info, 'up');
   });
   test('Border Hop: celular acostado', async ({ page }, info) => {
-    test.setTimeout(90_000);
+    test.setTimeout(180_000);
     await page.setViewportSize(LANDSCAPE);
     await borderHop(page, info, 'side');
   });

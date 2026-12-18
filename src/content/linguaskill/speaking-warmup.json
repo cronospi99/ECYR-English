@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ls-sw-01",
+    "questions": [
+      "Where are you from?",
+      "Do you work or are you a student?",
+      "What do you enjoy doing in your free time?"
+    ]
+  },
+  {
+    "id": "ls-sw-02",
+    "questions": [
+      "Where do you live at the moment?",
+      "What do you like most about the area where you live?",
+      "How do you usually travel to work or to your place of study?"
+    ]
+  },
+  {
+    "id": "ls-sw-03",
+    "questions": [
+      "What do you do?",
+      "Why are you learning English?",
+      "What kind of music do you like listening to?"
+    ]
+  },
+  {
+    "id": "ls-sw-04",
+    "questions": [
+      "Can you tell me a little about your family?",
+      "What do you usually do at the weekend?",
+      "Do you prefer mornings or evenings? Why?"
+    ]
+  },
+  {
+    "id": "ls-sw-05",
+    "questions": [
+      "What are you studying, or what is your job?",
+      "What's your favourite kind of food?",
+      "Where would you like to travel in the future?"
+    ]
+  }
+]

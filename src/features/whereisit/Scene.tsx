@@ -1,10 +1,10 @@
 import { forwardRef, useEffect, useRef, useState, type PointerEvent as RPE, type PointerEventHandler, type RefObject } from 'react';
-import { Move3d, LocateFixed } from 'lucide-react';
+import { Move3d, LocateFixed, ZoomIn, ZoomOut } from 'lucide-react';
 import { t, useGameLang } from '@/lib/gameLang';
 import { vocabArt } from '@/content/vocabArt';
 import type { AnchorDef, ObjectDef, SceneDef } from './engine';
 import { coverage } from './relations';
-import { can3D, disable3D, getThumb, is3DWarm, isMobile, onThumbs, set3DWarm } from './gfx/support';
+import { can3D, disable3D, getThumb, is3DWarm, isMobile, onThumbs, reducedMotion, set3DWarm } from './gfx/support';
 import type { ViewHandle, ViewObj, HeldObj } from './gfx/view';
 
 export const ASPECT = 16 / 10;
@@ -173,6 +173,110 @@ function use3D(host: RefObject<HTMLDivElement | null>, scene: SceneDef, objects:
   return { on, turned, view: handle };
 }
 
+/** Zoom window: z (1 = whole scene, up to ZMAX) and the top-left corner (x, y) of what is visible, as shares of the frame. */
+export interface Zoom { z: number; x: number; y: number }
+const ZMAX = 3;
+const clampZoom = ({ z, x, y }: Zoom): Zoom => {
+  const zz = Math.max(1, Math.min(ZMAX, z)), m = 1 - 1 / zz;
+  return zz <= 1.001 ? { z: 1, x: 0, y: 0 } : { z: zz, x: Math.max(0, Math.min(m, x)), y: Math.max(0, Math.min(m, y)) };
+};
+/** Zoom about a point (fx, fy) of the visible frame (0…1): the spot under it stays put. */
+const zoomAbout = (q: Zoom, z: number, fx: number, fy: number): Zoom => {
+  const px = q.x + fx / q.z, py = q.y + fy / q.z, zz = Math.max(1, Math.min(ZMAX, z));
+  return clampZoom({ z: zz, x: px - fx / zz, y: py - fy / zz });
+};
+
+/**
+ * Where a pointer falls on the scene: `r` is the box of the whole (maybe zoomed) scene, for the 0…1 maths of a drop;
+ * `inside` says whether the point is in the visible frame (dropping on the tray under a zoomed scene puts it back).
+ */
+export function sceneRect(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  const f = (el.closest('[data-testid="wii-scene"]') as HTMLElement | null ?? el).getBoundingClientRect();
+  return { r, inside: (x: number, y: number) => x >= f.left && x <= f.right && y >= f.top && y <= f.bottom && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom };
+}
+
+/**
+ * Zoom on the scene: wheel (about the cursor), two-finger pinch (about the fingers, and they pan too) and + / −
+ * buttons. It never zooms out past the whole scene nor in past ZMAX, and the window never leaves the picture.
+ */
+function useZoom(frame: RefObject<HTMLDivElement | null>, view: RefObject<ViewHandle | null>, key: string) {
+  const [zoom, setZoomS] = useState<Zoom>({ z: 1, x: 0, y: 0 });
+  const cur = useRef(zoom);
+  const anim = useRef(0);
+  const set = (q: Zoom) => { cur.current = q; setZoomS(q); view.current?.zoom(q.z, q.x, q.y); };
+  const glide = (to: Zoom) => {
+    cancelAnimationFrame(anim.current);
+    if (reducedMotion()) { set(to); return; }
+    const from = cur.current, t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 180), e = 1 - (1 - k) ** 3;
+      set({ z: from.z + (to.z - from.z) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e });
+      if (k < 1) anim.current = requestAnimationFrame(step);
+    };
+    anim.current = requestAnimationFrame(step);
+  };
+  // a new scene starts with the whole picture in view
+  useEffect(() => { cancelAnimationFrame(anim.current); set({ z: 1, x: 0, y: 0 }); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => cancelAnimationFrame(anim.current), []);
+  // wheel: a non-passive listener so the page does not scroll while zooming the scene
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      const q = cur.current;
+      const k = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018));
+      if ((k < 1 && q.z <= 1.001) || (k > 1 && q.z >= ZMAX - 0.001)) return; // at a limit: let the page scroll
+      e.preventDefault();
+      cancelAnimationFrame(anim.current);
+      const r = el.getBoundingClientRect();
+      set(zoomAbout(q, q.z * k, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [frame]); // eslint-disable-line react-hooks/exhaustive-deps
+  // pinch with two fingers (not on an object being dragged)
+  const pts = useRef(new Map<number, [number, number]>());
+  const pinch = useRef<{ d: number; mx: number; my: number } | null>(null);
+  const two = () => { const [a, b] = [...pts.current.values()]; return { d: Math.hypot(a![0] - b![0], a![1] - b![1]), mx: (a![0] + b![0]) / 2, my: (a![1] + b![1]) / 2 }; };
+  return {
+    zoom,
+    zoomed: zoom.z > 1.001,
+    pinching: () => !!pinch.current,
+    by(f: number) {
+      const q = cur.current;
+      glide(f > 1 && q.z * f > ZMAX - 0.05 ? zoomAbout(q, ZMAX, 0.5, 0.5) : zoomAbout(q, q.z * f, 0.5, 0.5));
+    },
+    reset() { glide({ z: 1, x: 0, y: 0 }); },
+    /** pan by a drag of (dx, dy) pixels of the frame */
+    panBy(dx: number, dy: number) {
+      const el = frame.current, q = cur.current;
+      if (!el || q.z <= 1.001) return;
+      set(clampZoom({ z: q.z, x: q.x - dx / (el.clientWidth * q.z), y: q.y - dy / (el.clientHeight * q.z) }));
+    },
+    down(e: RPE) {
+      if ((e.target as Element).closest('[data-grab],button,a,input')) return;
+      pts.current.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.current.size === 2) { cancelAnimationFrame(anim.current); pinch.current = two(); }
+    },
+    move(e: RPE) {
+      if (!pts.current.has(e.pointerId)) return;
+      pts.current.set(e.pointerId, [e.clientX, e.clientY]);
+      const p = pinch.current, el = frame.current;
+      if (!p || pts.current.size < 2 || !el) return;
+      const n = two(), r = el.getBoundingClientRect(), q = cur.current;
+      let z = zoomAbout(q, q.z * (n.d / Math.max(1, p.d)), (n.mx - r.left) / r.width, (n.my - r.top) / r.height);
+      z = clampZoom({ z: z.z, x: z.x - (n.mx - p.mx) / (r.width * z.z), y: z.y - (n.my - p.my) / (r.height * z.z) });
+      set(z);
+      pinch.current = n;
+    },
+    up(e: RPE) {
+      pts.current.delete(e.pointerId);
+      if (pts.current.size < 2) pinch.current = null;
+    },
+  };
+}
+
 const HINT_KEY = 'wii:orbit-hint:v1';
 
 /**
@@ -180,14 +284,15 @@ const HINT_KEY = 'wii:orbit-hint:v1';
  * the finger lifts and springs back from the edges. A tap without moving opens or shuts what is under it (fridge,
  * drawers, doors...) from any angle.
  */
-function useOrbit(view: RefObject<ViewHandle | null>, enabled: boolean) {
+function useOrbit(view: RefObject<ViewHandle | null>, is3D: boolean, zoom: { zoomed: boolean; pinching: () => boolean; panBy: (dx: number, dy: number) => void }) {
+  const enabled = is3D || zoom.zoomed;
   const g = useRef<{ id: number; x: number; y: number; lx: number; ly: number; moved: boolean; samples: [number, number, number][] } | null>(null);
   const [hint, setHint] = useState(() => { try { return !localStorage.getItem(HINT_KEY); } catch { return false; } });
   const seen = () => { if (!hint) return; setHint(false); try { localStorage.setItem(HINT_KEY, '1'); } catch { /* ignore */ } };
   useEffect(() => { if (!hint || !enabled) return; const id = setTimeout(seen, 7000); return () => clearTimeout(id); }); // eslint-disable-line react-hooks/exhaustive-deps
-  const skip = (e: RPE) => !enabled || !view.current || e.button > 0 || !!(e.target as Element).closest('[data-grab],button,a,input');
+  const skip = (e: RPE) => !enabled || (is3D && !view.current) || e.button > 0 || !!(e.target as Element).closest('[data-grab],button,a,input');
   return {
-    hint: hint && enabled,
+    hint: hint && is3D,
     onPointerDown(e: RPE<HTMLDivElement>) {
       if (skip(e) || g.current) return;
       g.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, samples: [[e.clientX, e.clientY, e.timeStamp]] };
@@ -201,7 +306,10 @@ function useOrbit(view: RefObject<ViewHandle | null>, enabled: boolean) {
         seen();
       }
       if (!s.moved) return;
-      view.current?.orbitBy(e.clientX - s.lx, e.clientY - s.ly);
+      // two fingers zoom (useZoom); one finger pans a zoomed-in scene, or turns the room when it shows all of it
+      if (zoom.pinching()) { s.lx = e.clientX; s.ly = e.clientY; s.samples = []; return; }
+      if (zoom.zoomed) zoom.panBy(e.clientX - s.lx, e.clientY - s.ly);
+      else view.current?.orbitBy(e.clientX - s.lx, e.clientY - s.ly);
       s.lx = e.clientX; s.ly = e.clientY;
       s.samples.push([e.clientX, e.clientY, e.timeStamp]);
       if (s.samples.length > 6) s.samples.shift();
@@ -211,13 +319,14 @@ function useOrbit(view: RefObject<ViewHandle | null>, enabled: boolean) {
       if (!s || s.id !== e.pointerId) return;
       g.current = null;
       if (s.moved) {
+        if (zoom.zoomed || s.samples.length < 2) { view.current?.orbitRelease(0, 0); return; }
         const a = s.samples[0]!, b = s.samples[s.samples.length - 1]!;
         const dt = (b[2] - a[2]) / 1000;
         const recent = e.timeStamp - b[2] < 80 && dt > 0.01;
         view.current?.orbitRelease(recent ? (b[0] - a[0]) / dt : 0, recent ? (b[1] - a[1]) / dt : 0);
         return;
       }
-      if (e.type !== 'pointerup') return;
+      if (e.type !== 'pointerup' || !is3D) return;
       const r = e.currentTarget.getBoundingClientRect();
       view.current?.tap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
     },
@@ -231,9 +340,12 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
   const H = width / ASPECT;
   const kind = kindOf(scene);
   const host = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   useGameLang();
   const { on: is3D, turned, view } = use3D(host, scene, objects, held);
-  const orbit = useOrbit(view, is3D);
+  const zoom = useZoom(frame, view, scene.id);
+  const orbit = useOrbit(view, is3D, zoom);
+  const { z, x: zx, y: zy } = zoom.zoom;
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
   const opens = (a: AnchorDef) => is3D && OPENS_RE.test(a.word);
@@ -250,10 +362,13 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
     }
   }
   return (
-    <div ref={ref} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} data-turned={turned ? '1' : '0'}
-      onPointerDown={orbit.onPointerDown} onPointerMove={orbit.onPointerMove} onPointerUp={orbit.onPointerUp} onPointerCancel={orbit.onPointerUp}
-      className={`relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none ${is3D ? 'cursor-move' : ''}`} style={{ aspectRatio: `${ASPECT}`, background: is3D ? '#cfd8e3' : undefined }}>
+    <div ref={frame} data-testid="wii-scene" data-3d={is3D ? '1' : '0'} data-turned={turned ? '1' : '0'} data-zoom={z.toFixed(2)}
+      onPointerDown={(e) => { zoom.down(e); orbit.onPointerDown(e); }} onPointerMove={(e) => { zoom.move(e); orbit.onPointerMove(e); }}
+      onPointerUp={(e) => { zoom.up(e); orbit.onPointerUp(e); }} onPointerCancel={(e) => { zoom.up(e); orbit.onPointerUp(e); }}
+      className={`relative w-full touch-none overflow-hidden rounded-[22px] border-4 border-white shadow-card select-none ${is3D || zoom.zoomed ? 'cursor-move' : ''}`} style={{ aspectRatio: `${ASPECT}`, background: is3D ? '#cfd8e3' : undefined }}>
       <div ref={host} className="absolute inset-0" aria-hidden />
+      {/* the 2D layers zoom with the same window as the 3D camera (Engine.setZoom), so drops and labels stay on target */}
+      <div ref={ref} data-testid="wii-stage" className="absolute inset-0 origin-top-left" style={z > 1.001 ? { transform: `translate(${-zx * z * 100}%, ${-zy * z * 100}%) scale(${z})` } : undefined}>
       {!is3D && <Backdrop kind={kind} scene={scene.id} />}
       {scene.anchors.map((a: AnchorDef) => (
         <div key={a.id} data-anchor={a.id} className={`absolute transition-opacity duration-200 ${opens(a) ? 'cursor-pointer' : ''} ${turned ? 'opacity-0' : ''}`}
@@ -275,8 +390,16 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
               : <Pic word={o.def.word} art={o.def.art} emoji={o.def.emoji} crop={o.def.crop} pw={o.def.w * width} ph={o.def.h * H} />}
         </div>
       ))}
-      {is3D && turned && (
-        <button type="button" data-testid="wii-recenter" onClick={() => view.current?.home()}
+      </div>
+      <div className="absolute right-2 bottom-2 z-[400] flex flex-col overflow-hidden rounded-2xl bg-white/95 shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
+        <button type="button" data-testid="wii-zoom-in" aria-label={t('Zoom in', 'Acercar')} title={t('Zoom in', 'Acercar')} disabled={z >= ZMAX - 0.01} onClick={() => zoom.by(1.45)}
+          className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomIn size={20} /></button>
+        <span className="mx-2 h-px bg-[#10204a]/15" aria-hidden />
+        <button type="button" data-testid="wii-zoom-out" aria-label={t('Zoom out', 'Alejar')} title={t('Zoom out', 'Alejar')} disabled={!zoom.zoomed} onClick={() => zoom.by(1 / 1.45)}
+          className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomOut size={20} /></button>
+      </div>
+      {((is3D && turned) || zoom.zoomed) && (
+        <button type="button" data-testid="wii-recenter" onClick={() => { view.current?.home(); zoom.reset(); }}
           className="absolute top-2 right-2 z-[400] inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[14px] font-black text-[#10204a] shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
           <LocateFixed size={18} />{t('Centre view', 'Centrar vista')}
         </button>

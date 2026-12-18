@@ -2460,5 +2460,248 @@
       "why_es": "Con never al inicio hay que invertir: el auxiliar va antes del sujeto."
     },
     "tip_es": "Si no hay auxiliar, agrega do / does / did como en una pregunta: Rarely does she…, Only then did he…"
+  },
+  "C1-9-2": {
+    "icon": "🌿",
+    "purpose_es": "Para dar instrucciones y normas de forma breve y formal: whenever possible, where applicable.",
+    "idea_es": "Después de when, whenever, where o wherever se pueden borrar juntos el sujeto y be si sigue un adjetivo, un participio, un -ing o una frase preposicional. Es típico de reglamentos, etiquetas y textos académicos.",
+    "formula": [
+      {
+        "role": "verb",
+        "label_es": "instrucción",
+        "en": "Keep to the trails"
+      },
+      {
+        "role": "connector",
+        "label_es": "conjunción",
+        "en": "wherever"
+      },
+      {
+        "role": "adjective",
+        "label_es": "adjetivo",
+        "en": "possible"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "Keep to the trails wherever possible.",
+      "es": "Permanezca en los senderos siempre que sea posible."
+    },
+    "formula2": {
+      "title_es": "Con -ing (mismo sujeto)",
+      "parts": [
+        {
+          "role": "connector",
+          "label_es": "conjunción",
+          "en": "When"
+        },
+        {
+          "role": "verb",
+          "label_es": "-ing",
+          "en": "handling wild birds"
+        },
+        {
+          "role": "end",
+          "label_es": "coma",
+          "en": ","
+        },
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "rangers"
+        },
+        {
+          "role": "verb",
+          "label_es": "verbo",
+          "en": "wear"
+        },
+        {
+          "role": "object",
+          "label_es": "objeto",
+          "en": "gloves"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "When handling wild birds, rangers wear gloves.",
+        "es": "Al manipular aves silvestres, los guardaparques usan guantes."
+      }
+    },
+    "compare": {
+      "es": "Llame al veterinario cuando sea necesario.",
+      "en": "Call the vet when necessary.",
+      "note_es": "En “cuando sea necesario” no hay sujeto visible; en inglés se borran juntos sujeto y be: when necessary (o when it is necessary), nunca when is necessary."
+    },
+    "mistake": {
+      "wrong": "Ask for help when is necessary.",
+      "right": "Ask for help when necessary.",
+      "why_es": "Si borras el sujeto, borra también be. La otra opción es la frase completa: when it is necessary."
+    },
+    "tip_es": "Prueba rápida: si puedes reponer “it is” o el mismo sujeto + be sin cambiar el sentido, la reducción funciona."
+  },
+  "C1-10-2": {
+    "icon": "🔄",
+    "purpose_es": "Para contar en tono informal cambios o sucesos inesperados, y para responder en pasiva sin repetir toda la frase.",
+    "idea_es": "Get + participio es una pasiva coloquial de cambio o suceso (got stolen, got promoted). En las respuestas cortas se deja el auxiliar y se quita el participio; si cambia el modal o el tiempo, se conserva be / been.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "My phone"
+      },
+      {
+        "role": "aux",
+        "label_es": "get (auxiliar)",
+        "en": "got"
+      },
+      {
+        "role": "verb",
+        "label_es": "participio",
+        "en": "stolen"
+      },
+      {
+        "role": "place",
+        "label_es": "lugar",
+        "en": "on the bus"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "My phone got stolen on the bus.",
+      "es": "Me robaron el celular en el bus."
+    },
+    "formula2": {
+      "title_es": "Respuesta corta con otro modal",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "It"
+        },
+        {
+          "role": "modal",
+          "label_es": "modal",
+          "en": "should"
+        },
+        {
+          "role": "aux",
+          "label_es": "have + been",
+          "en": "have been"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "“Why wasn’t the error corrected?” “It should have been.”",
+        "es": "—¿Por qué no se corrigió el error? —Debería haberse corregido."
+      }
+    },
+    "compare": {
+      "es": "Me robaron el celular.",
+      "en": "My phone got stolen.",
+      "note_es": "El español usa un sujeto impersonal (“me robaron”); el inglés coloquial convierte lo robado en sujeto con get + participio."
+    },
+    "mistake": {
+      "wrong": "“Is it being repaired?” “Yes, it is being.”",
+      "right": "“Is it being repaired?” “Yes, it is.”",
+      "why_es": "Una respuesta corta nunca termina en being: basta el primer auxiliar."
+    },
+    "tip_es": "Con get, preguntas y negativas llevan do: Did it get fixed? — No, it didn’t. Con be, no: Was it fixed? — No, it wasn’t."
+  },
+  "C1-11-3": {
+    "icon": "🧵",
+    "purpose_es": "Para describir de forma compacta cómo se hizo algo o cómo se siente alguien: handmade, heartbroken.",
+    "idea_es": "Sustantivo + participio tiene sentido pasivo (handmade = hecho a mano). Unos se escriben en una palabra y otros con guion; como el primer elemento es un sustantivo, se comparan con more / most.",
+    "formula": [
+      {
+        "role": "subject",
+        "label_es": "sujeto",
+        "en": "She"
+      },
+      {
+        "role": "verb",
+        "label_es": "verbo",
+        "en": "sells"
+      },
+      {
+        "role": "adjective",
+        "label_es": "sustantivo + participio",
+        "en": "handmade"
+      },
+      {
+        "role": "noun",
+        "label_es": "sustantivo",
+        "en": "jugs"
+      },
+      {
+        "role": "end",
+        "label_es": "punto",
+        "en": "."
+      }
+    ],
+    "example": {
+      "en": "She sells handmade jugs.",
+      "es": "Vende jarras hechas a mano."
+    },
+    "formula2": {
+      "title_es": "Comparativo con more",
+      "parts": [
+        {
+          "role": "subject",
+          "label_es": "sujeto",
+          "en": "The goalkeeper"
+        },
+        {
+          "role": "be",
+          "label_es": "be",
+          "en": "was"
+        },
+        {
+          "role": "adjective",
+          "label_es": "more + compuesto",
+          "en": "more heartbroken"
+        },
+        {
+          "role": "connector",
+          "label_es": "than + comparación",
+          "en": "than the fans"
+        },
+        {
+          "role": "end",
+          "label_es": "punto",
+          "en": "."
+        }
+      ],
+      "example": {
+        "en": "The goalkeeper was more heartbroken than the fans.",
+        "es": "El arquero estaba más desconsolado que los hinchas."
+      }
+    },
+    "compare": {
+      "es": "pan hecho en casa",
+      "en": "homemade bread",
+      "note_es": "El español pone la descripción después del sustantivo; el inglés la condensa en un compuesto que va delante: homemade bread."
+    },
+    "mistake": {
+      "wrong": "He looked heartbrokener than ever.",
+      "right": "He looked more heartbroken than ever.",
+      "why_es": "El primer elemento es un sustantivo (heart), así que no admite -er: usa more."
+    },
+    "tip_es": "¿Junto o con guion? Heartbroken, homemade y awestruck van juntos; moth-eaten y hand-picked llevan guion. Ante la duda, consulta el diccionario."
   }
 }

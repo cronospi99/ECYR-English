@@ -1,0 +1,1997 @@
+{
+  "level": "B2",
+  "title": "GEP B2 · Practice test 1",
+  "listening": [
+    {
+      "id": "l1",
+      "title": "Short conversations",
+      "instructions": "You will hear ten short recordings. For each one, read the question and choose the correct answer. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-b2-l1-01",
+          "context": "You will hear two colleagues talking about a report.",
+          "lines": [
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Did you manage to send the quarterly report to the board, or is it still stuck with the finance team?"
+            },
+            {
+              "speaker": "Andrés",
+              "voice": "male",
+              "text": "Well, it should have gone out on Friday, but someone must have forgotten to attach the sales figures. The board rang this morning asking for them."
+            },
+            {
+              "speaker": "Laura",
+              "voice": "female",
+              "text": "Typical. If they'd used the shared folder like we suggested, this wouldn't have happened."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-01-q1",
+              "q": "What does the woman think caused the problem?",
+              "options": [
+                "The board asked for the report too early.",
+                "The team ignored a suggestion about how to share documents.",
+                "The sales figures were calculated incorrectly.",
+                "The man forgot to send the report on Friday."
+              ],
+              "answer": 1,
+              "explain_es": "Laura dice \"If they'd used the shared folder like we suggested, this wouldn't have happened\": culpa a que no siguieron su sugerencia. Nadie dice que las cifras estuvieran mal; solo faltaba adjuntarlas.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-02",
+          "context": "You will hear a news item on a radio station.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "And now some cultural news. The Gold Museum's new exhibition on pre-Columbian textiles, which had been due to open this Saturday, has been postponed until the twentieth of next month. According to the curators, several pieces on loan from Peru are being restored after minor damage was discovered during transport. Tickets already purchased will be valid for the new date, or can be refunded online."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-02-q1",
+              "q": "Why has the exhibition been postponed?",
+              "options": [
+                "Some of the objects need repair work.",
+                "The pieces from Peru haven't arrived yet.",
+                "Ticket sales were lower than expected.",
+                "The curators have decided to change the theme."
+              ],
+              "answer": 0,
+              "explain_es": "La locutora dice que varias piezas \"are being restored after minor damage was discovered during transport\": necesitan reparación. Las piezas sí llegaron; el daño se descubrió durante el transporte.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-03",
+          "context": "You will hear a man phoning an airline.",
+          "lines": [
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "Good morning, customer service. How can I help?"
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Hi. My flight to Lima was cancelled last week, and I was told I'd be refunded within five working days. It's been nearly two weeks now."
+            },
+            {
+              "speaker": "Sofía",
+              "voice": "female",
+              "text": "I'm sorry about that. I can see the refund was approved, but it seems it was sent to a card that's no longer active."
+            },
+            {
+              "speaker": "Daniel",
+              "voice": "male",
+              "text": "Ah. I did cancel that card recently. I wish I'd updated my details."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-03-q1",
+              "q": "Why hasn't the man received his money?",
+              "options": [
+                "The airline hasn't approved the refund yet.",
+                "The payment went to a card he no longer uses.",
+                "Refunds normally take two weeks to process.",
+                "He gave the airline the wrong card number."
+              ],
+              "answer": 1,
+              "explain_es": "La agente explica que el reembolso fue aprobado pero se envió a \"a card that's no longer active\", y él confirma que canceló esa tarjeta. El reembolso sí fue aprobado.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-04",
+          "context": "You will hear two students talking about a talk they attended.",
+          "lines": [
+            {
+              "speaker": "Mateo",
+              "voice": "male",
+              "text": "So, what did you make of Professor Ríos's talk on artificial intelligence in schools?"
+            },
+            {
+              "speaker": "Camila",
+              "voice": "female",
+              "text": "Honestly, I expected one of those talks that just warn you about cheating, but she made some pretty convincing points. I'm not sure I agree with all of them, though. Banning phones completely seems a bit extreme to me."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-04-q1",
+              "q": "What is the woman's attitude to the talk?",
+              "options": [
+                "She was more impressed than she had expected, despite some doubts.",
+                "She found it predictable because it focused on cheating.",
+                "She agrees with all of the speaker's proposals.",
+                "She thinks phones should be banned in schools."
+              ],
+              "answer": 0,
+              "explain_es": "Camila esperaba una charla sobre trampa (\"I expected…\"), pero dice que tuvo \"pretty convincing points\"; aun así no está de acuerdo con todo (\"Banning phones… seems a bit extreme\").",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-05",
+          "context": "You will hear a customer talking to a shop assistant.",
+          "lines": [
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "Hi, I bought this rain jacket here last month, and the zip broke the second time I wore it."
+            },
+            {
+              "speaker": "Rosa",
+              "voice": "female",
+              "text": "Oh, that's frustrating. Do you have the receipt?"
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "I'm afraid I can't find it anywhere. I paid by card, though, if that helps."
+            },
+            {
+              "speaker": "Rosa",
+              "voice": "female",
+              "text": "It does. Once I've checked the transaction, I can either exchange it for a new one or have it repaired free of charge, which takes about a week."
+            },
+            {
+              "speaker": "Felipe",
+              "voice": "male",
+              "text": "I'll take a new one, then. I'm going hiking on Saturday."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-05-q1",
+              "q": "What will the man most likely get?",
+              "options": [
+                "A full refund to his card.",
+                "His jacket repaired within a week.",
+                "A replacement jacket.",
+                "A discount on a more expensive jacket."
+              ],
+              "answer": 2,
+              "explain_es": "Rosa ofrece cambiarla o repararla; Felipe elige \"I'll take a new one\" porque se va de excursión el sábado y la reparación tarda una semana. Pagó con tarjeta, pero nadie ofrece reembolso.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-06",
+          "context": "You will hear a voicemail message.",
+          "lines": [
+            {
+              "speaker": "Jorge",
+              "voice": "male",
+              "text": "Hi Natalia, it's Jorge from HR. I'm calling about the hybrid working request you submitted. It's been approved in principle, but before it's finalised, we need your line manager to confirm which two days you'll be in the office. Could you have a word with her and get back to me by Thursday? Otherwise, it'll have to wait until next month's review. Thanks."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-06-q1",
+              "q": "Why is Jorge calling?",
+              "options": [
+                "To ask Natalia for missing information about her schedule.",
+                "To tell Natalia that her request has been rejected.",
+                "To arrange a meeting with her line manager on Thursday.",
+                "To explain changes to the company's hybrid working policy."
+              ],
+              "answer": 0,
+              "explain_es": "Jorge dice que la solicitud está aprobada \"in principle\" pero necesitan confirmar \"which two days you'll be in the office\" antes del jueves. No fue rechazada ni pide una reunión.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-07",
+          "context": "You will hear two friends talking about a lake.",
+          "lines": [
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "Have you seen that the lake behind the university has turned completely green?"
+            },
+            {
+              "speaker": "Tomás",
+              "voice": "male",
+              "text": "Yeah, it's an algae bloom. The heatwave must have made it worse, but the real cause is probably the fertiliser from the farms further up the river."
+            },
+            {
+              "speaker": "Andrea",
+              "voice": "female",
+              "text": "So it's not just the weather, then?"
+            },
+            {
+              "speaker": "Tomás",
+              "voice": "male",
+              "text": "No. Warm water helps algae grow, but without all those nutrients running into the lake, it wouldn't have spread so fast."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-07-q1",
+              "q": "According to the man, what is the main cause of the problem?",
+              "options": [
+                "The unusually hot weather.",
+                "Waste water from the university.",
+                "Substances washed into the water from agricultural land.",
+                "A lack of rain over the summer."
+              ],
+              "answer": 2,
+              "explain_es": "Tomás dice que el calor lo empeoró, pero \"the real cause is probably the fertiliser from the farms\": sustancias agrícolas. El calor es el distractor: solo ayudó.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-08",
+          "context": "You will hear part of a job interview.",
+          "lines": [
+            {
+              "speaker": "Interviewer",
+              "voice": "female",
+              "text": "Your CV says you spent two years in Medellín working for a start-up. Why did you decide to leave?"
+            },
+            {
+              "speaker": "Sebastián",
+              "voice": "male",
+              "text": "To be honest, it was a fantastic learning experience. But the company was growing so fast that there wasn't really any structure, and I'd like to be somewhere I can develop my management skills with proper support."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-08-q1",
+              "q": "What does the man suggest about the start-up?",
+              "options": [
+                "It closed because it expanded too quickly.",
+                "It lacked the organisation he needs to grow professionally.",
+                "He was dismissed because of poor management.",
+                "He didn't learn anything useful there."
+              ],
+              "answer": 1,
+              "explain_es": "Sebastián dice que \"there wasn't really any structure\" y quiere desarrollar habilidades \"with proper support\". Dice que fue \"a fantastic learning experience\", así que sí aprendió.",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-09",
+          "context": "You will hear an announcement at an airport.",
+          "lines": [
+            {
+              "speaker": "",
+              "voice": "female",
+              "text": "Good afternoon. This is an announcement for passengers on flight four eight two to Cartagena. Boarding will now take place from gate fourteen rather than gate nine. As the flight is completely full, passengers whose hand luggage exceeds the size limit are kindly asked to check it in at the gate before boarding begins, free of charge. Boarding is expected to start in approximately twenty minutes."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-09-q1",
+              "q": "What are some passengers asked to do?",
+              "options": [
+                "Hand over larger bags at the gate.",
+                "Pay an extra fee for their hand luggage.",
+                "Go to gate nine for a security check.",
+                "Wait twenty minutes before checking in."
+              ],
+              "answer": 0,
+              "explain_es": "Se pide a quienes llevan equipaje de mano que excede el tamaño que lo entreguen \"at the gate… free of charge\". No hay cargo extra y la puerta cambió de la 9 a la 14.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l1-10",
+          "context": "You will hear two friends talking about a novel.",
+          "lines": [
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "Have you finished that novel by the Chilean writer yet? The one everyone's talking about?"
+            },
+            {
+              "speaker": "Mariana",
+              "voice": "female",
+              "text": "I finished it last night. Actually, I wish I hadn't read the reviews first. Everyone kept saying the ending was a huge shock, so I spent the whole book waiting for it."
+            },
+            {
+              "speaker": "Julián",
+              "voice": "male",
+              "text": "And was it a shock?"
+            },
+            {
+              "speaker": "Mariana",
+              "voice": "female",
+              "text": "Not really. It was beautifully written, but by then I'd already guessed what would happen."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l1-10-q1",
+              "q": "Why was the woman disappointed?",
+              "options": [
+                "Knowing there was a twist spoilt the surprise for her.",
+                "The book wasn't as well written as people had said.",
+                "The reviews revealed exactly how the story ended.",
+                "She couldn't finish the book in time."
+              ],
+              "answer": 0,
+              "explain_es": "Las reseñas solo decían que el final era impactante, así que lo esperó todo el libro y lo adivinó. No revelaron el final, y ella dice que estaba \"beautifully written\".",
+              "focus": "inference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "title": "Longer recordings",
+      "instructions": "You will hear three longer recordings. For each one, answer five questions. The questions follow the order of the recording. You will hear each recording twice.",
+      "items": [
+        {
+          "id": "gep-b2-l2-a",
+          "context": "You will hear a researcher giving a public talk about a four-day working week trial.",
+          "lines": [
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "Good evening, everyone, and thanks for coming. Tonight I want to talk about something that, just ten years ago, most managers would have dismissed as a fantasy: the four-day working week."
+            },
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "Let me start with the results of the trial I was involved in. Sixty-one companies, ranging from a small bakery to a large software firm, agreed to reduce working hours by twenty percent for six months, with no reduction in pay. At the end of the trial, fifty-six of them chose to continue, and eighteen made the change permanent straight away. Revenue, on average, stayed roughly the same, which surprised quite a few finance directors."
+            },
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "Now, the figure I personally find most striking isn't about money at all. It's that the number of staff leaving their jobs fell by more than half. Recruiting and training new people is enormously expensive, so that alone may justify the experiment for many businesses."
+            },
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "That said, I'd be misleading you if I claimed it worked equally well everywhere. Companies that simply squeezed five days of meetings into four found that their employees were more stressed, not less. The ones that succeeded were those that rethought how work was organised: fewer meetings, shorter emails, clearer priorities."
+            },
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "And there are sectors where it's genuinely harder. A hospital can't just close on Fridays. Some of the care homes in the trial had to hire additional staff to cover the gaps, which wiped out much of the benefit."
+            },
+            {
+              "speaker": "Dr Helen Carter",
+              "voice": "female",
+              "text": "So, is the four-day week the future? I'd say it's more accurate to call it a tool rather than a solution. If I'd been asked to design the trial again, I'd have spent far more time preparing managers before it started, because that's where most of the problems came from. Anyway, I'll stop there and take some of your questions."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l2-a-1",
+              "q": "What happened at the end of the trial?",
+              "options": [
+                "Most of the companies reported a large rise in revenue.",
+                "Most of the companies decided to keep the shorter week.",
+                "Only eighteen companies wanted to continue.",
+                "The finance directors brought the trial to an end."
+              ],
+              "answer": 1,
+              "explain_es": "56 de las 61 empresas \"chose to continue\". 18 es el número que lo hizo permanente de inmediato, no las que continuaron; los ingresos \"stayed roughly the same\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-a-2",
+              "q": "Which result does the speaker consider most significant?",
+              "options": [
+                "The fact that salaries were not reduced.",
+                "The money saved on recruiting managers.",
+                "The stable revenue reported by the firms.",
+                "The fall in the number of employees resigning."
+              ],
+              "answer": 3,
+              "explain_es": "Dice \"the figure I personally find most striking… the number of staff leaving their jobs fell by more than half\". Aclara que no se trata de dinero.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-b2-l2-a-3",
+              "q": "According to the speaker, why did some companies struggle?",
+              "options": [
+                "Their employees refused to attend so many meetings.",
+                "They reduced working hours by too much.",
+                "They didn't hold enough meetings to set priorities.",
+                "They kept the same way of working but fitted it into fewer days."
+              ],
+              "answer": 3,
+              "explain_es": "Las que fracasaron \"simply squeezed five days of meetings into four\": no cambiaron su forma de trabajar. Las exitosas, al contrario, tuvieron menos reuniones.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-a-4",
+              "q": "What does the speaker say about the care homes?",
+              "options": [
+                "Hiring extra staff cancelled out many of the advantages.",
+                "They were not allowed to take part in the trial.",
+                "They decided to close on Fridays.",
+                "Their staff became less stressed than in other sectors."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que \"had to hire additional staff… which wiped out much of the benefit\": contratar personal anuló gran parte de la ventaja. Lo de cerrar los viernes se refiere a que un hospital NO puede hacerlo.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-a-5",
+              "q": "What does the speaker imply when she talks about designing the trial again?",
+              "options": [
+                "The trial should never have been carried out.",
+                "Poor preparation of managers caused many of the difficulties.",
+                "Employees were not consulted before the trial began.",
+                "More companies should have been included in the trial."
+              ],
+              "answer": 1,
+              "explain_es": "Con un condicional 3 dice que habría preparado más a los gerentes \"because that's where most of the problems came from\". No rechaza el experimento: lo llama \"a tool\".",
+              "focus": "inference"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l2-b",
+          "context": "You will hear a radio interview with a marine biologist who works in San Andrés, Colombia.",
+          "lines": [
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "Today I'm joined by Dr Lucía Mendoza, a marine biologist who's spent the last eight years restoring coral reefs off the coast of San Andrés. Lucía, welcome."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Thanks, Ricardo. It's a pleasure to be here."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "So, how did you end up working with coral? I believe you originally trained as a vet?"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "That's right. I'd planned to work with farm animals, actually. But in my final year I volunteered on a diving project, and the moment I saw a reef that had been bleached, I knew I couldn't go back to cows and horses."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "What exactly does restoration involve?"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Basically, we collect small fragments of healthy coral, often pieces that have been broken off by storms, and grow them on underwater structures that look a bit like trees. After about a year, they're big enough to be attached to the damaged reef."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "And does it actually work? Some critics say it's like putting a plaster on a broken leg."
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Well, they have a point, and I don't take it personally. Restoration on its own won't save reefs if the ocean keeps getting warmer. But it buys us time, and it helps us find out which types of coral cope best with heat. That information is incredibly valuable."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "How involved are local people in the project?"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Much more than when we started. At first, some fishermen were suspicious. They assumed we'd try to stop them fishing. Now several of them work with us as divers, and their knowledge of the currents is better than anything you'll find in a textbook."
+            },
+            {
+              "speaker": "Ricardo",
+              "voice": "male",
+              "text": "Finally, if you could change one thing, what would it be?"
+            },
+            {
+              "speaker": "Lucía",
+              "voice": "female",
+              "text": "Honestly, I wish more funding went into long-term monitoring. It's easy to get money for planting coral, because it makes great photos, but much harder to pay someone to check on it five years later."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l2-b-1",
+              "q": "Why did Lucía change her career plans?",
+              "options": [
+                "She found it hard to get work as a vet.",
+                "An experience as a volunteer affected her deeply.",
+                "She had always wanted to work with marine animals.",
+                "Her university offered her a place on a diving course."
+              ],
+              "answer": 1,
+              "explain_es": "Pensaba trabajar con animales de granja, pero al ver un arrecife blanqueado como voluntaria \"I knew I couldn't go back to cows and horses\". No siempre quiso trabajar en el mar.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-b-2",
+              "q": "What does Lucía say about the coral fragments the team uses?",
+              "options": [
+                "Many of them have been broken off by bad weather.",
+                "They are grown in a laboratory on land.",
+                "They are attached to the reef after a few weeks.",
+                "They are brought from reefs in other countries."
+              ],
+              "answer": 0,
+              "explain_es": "Dice que recogen fragmentos \"often pieces that have been broken off by storms\". Crecen bajo el agua y se fijan al arrecife después de un año, no de semanas.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-b-3",
+              "q": "How does Lucía respond to the critics?",
+              "options": [
+                "She feels personally offended by them.",
+                "She thinks they misunderstand climate science.",
+                "She rejects their criticism completely.",
+                "She partly accepts their argument."
+              ],
+              "answer": 3,
+              "explain_es": "\"They have a point, and I don't take it personally\": admite que la restauración sola no basta, pero defiende que \"buys us time\". Acepta la crítica solo en parte.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-b2-l2-b-4",
+              "q": "What has changed about the local fishermen?",
+              "options": [
+                "They have been prevented from fishing near the reef.",
+                "They are still suspicious of the project.",
+                "Some of them now contribute their expertise to the project.",
+                "They have learnt about currents from the scientists."
+              ],
+              "answer": 2,
+              "explain_es": "Al principio desconfiaban, pero \"now several of them work with us as divers\" y su conocimiento de las corrientes es mejor que el de los libros: aportan su experiencia.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-b-5",
+              "q": "What is Lucía's main frustration?",
+              "options": [
+                "Journalists are only interested in photos of coral.",
+                "It is hard to find money for checking results over time.",
+                "There are not enough volunteers to plant coral.",
+                "The reefs are monitored too often."
+              ],
+              "answer": 1,
+              "explain_es": "Desea \"more funding went into long-term monitoring\": es fácil conseguir dinero para plantar, pero no para revisar el coral años después. Las fotos se mencionan solo como razón.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-l2-c",
+          "context": "You will hear three university students planning a group presentation.",
+          "lines": [
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Okay, so we've got to choose an angle for the sustainability presentation by Friday. Any ideas?"
+            },
+            {
+              "speaker": "Nicolás",
+              "voice": "male",
+              "text": "I still think fast fashion is the best option. There's loads of data, and everyone can relate to it."
+            },
+            {
+              "speaker": "Grace",
+              "voice": "female",
+              "text": "Loads of data, sure, but that's the problem. Every group did fast fashion last semester. The lecturer must have heard the same statistics about water and cotton twenty times."
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Fair point. What if we kept the topic but focused on something people haven't really looked at, like the second-hand market here in Colombia?"
+            },
+            {
+              "speaker": "Nicolás",
+              "voice": "male",
+              "text": "Hmm. You mean places like the flea markets in Bogotá, or the apps where people resell clothes?"
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Both, really. We could interview some of the sellers, and maybe a few buyers too, to find out why they choose second-hand."
+            },
+            {
+              "speaker": "Grace",
+              "voice": "female",
+              "text": "I love that. Back home in Canada, thrift shops have become really trendy, but prices have gone up so much that people on low incomes can't afford them anymore. It'd be interesting to see if the same thing's happening here."
+            },
+            {
+              "speaker": "Nicolás",
+              "voice": "male",
+              "text": "Okay, I'm convinced. Although interviewing people takes ages. We'd need to start this weekend."
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "I can't on Saturday, I'm working. Sunday works for me, though."
+            },
+            {
+              "speaker": "Grace",
+              "voice": "female",
+              "text": "Sunday's perfect. The market in Usaquén is on, isn't it?"
+            },
+            {
+              "speaker": "Nicolás",
+              "voice": "male",
+              "text": "It is. Right, so who does what? I'm happy to deal with the slides, since I'm the only one who actually enjoys designing them."
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Ha, true. Then Grace and I can write the interview questions. And we mustn't forget the reference list this time."
+            },
+            {
+              "speaker": "Grace",
+              "voice": "female",
+              "text": "Definitely. Losing marks for that again would be so annoying, considering how much research we did last time."
+            },
+            {
+              "speaker": "Nicolás",
+              "voice": "male",
+              "text": "Agreed. Let's meet on Thursday to rehearse, then."
+            },
+            {
+              "speaker": "Isabel",
+              "voice": "female",
+              "text": "Thursday afternoon's fine. Remember the lecturer said it has to be under fifteen minutes, so we'll need to time ourselves."
+            },
+            {
+              "speaker": "Grace",
+              "voice": "female",
+              "text": "Good idea. I'll bring my laptop and we can do a full run-through."
+            }
+          ],
+          "questions": [
+            {
+              "id": "gep-b2-l2-c-1",
+              "q": "Why does Grace object to Nicolás's idea at first?",
+              "options": [
+                "She thinks the topic has been chosen too often.",
+                "She believes there isn't enough data on it.",
+                "She doesn't think students can relate to it.",
+                "She knows the lecturer dislikes the topic."
+              ],
+              "answer": 0,
+              "explain_es": "Grace dice que \"every group did fast fashion last semester\" y que el profesor ya habrá oído las mismas cifras muchas veces. Hay muchos datos (\"Loads of data, sure\"), ese no es el problema.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-b2-l2-c-2",
+              "q": "What does Isabel suggest?",
+              "options": [
+                "Changing to a completely different topic.",
+                "Comparing fashion in Colombia and Canada.",
+                "Looking at a less-studied aspect of the same subject.",
+                "Collecting new statistics about water use."
+              ],
+              "answer": 2,
+              "explain_es": "Propone \"kept the topic but focused on something people haven't really looked at\": el mercado de segunda mano. Mantiene el tema, no lo cambia.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-c-3",
+              "q": "What does Grace say about second-hand shops in Canada?",
+              "options": [
+                "They are becoming less popular.",
+                "They have become too expensive for some people.",
+                "They mostly sell their clothes online.",
+                "They are cheaper than those in Colombia."
+              ],
+              "answer": 1,
+              "explain_es": "Dice que se pusieron de moda y \"prices have gone up so much that people on low incomes can't afford them\". Son más populares, no menos.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-l2-c-4",
+              "q": "What is Nicolás's attitude to doing interviews?",
+              "options": [
+                "He accepts the idea but expects it to take a lot of time.",
+                "He thinks interviews are a waste of time.",
+                "He is worried that the sellers won't want to talk.",
+                "He would prefer the others to do all of them."
+              ],
+              "answer": 0,
+              "explain_es": "\"Okay, I'm convinced. Although interviewing people takes ages\": acepta, pero advierte que lleva tiempo. No dice que sea inútil.",
+              "focus": "attitude"
+            },
+            {
+              "id": "gep-b2-l2-c-5",
+              "q": "What can we infer about the group's previous project?",
+              "options": [
+                "They lost marks because of problems with their references.",
+                "They didn't do enough research for it.",
+                "Nicolás designed the slides badly.",
+                "They didn't have time to rehearse it."
+              ],
+              "answer": 0,
+              "explain_es": "Isabel dice \"we mustn't forget the reference list this time\" y Grace añade \"Losing marks for that again\": perdieron puntos por las referencias. Grace dice que investigaron mucho.",
+              "focus": "inference"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "id": "r1",
+      "title": "Short texts",
+      "instructions": "Read the seven short texts and choose the correct answer for each one.",
+      "texts": [
+        {
+          "id": "gep-b2-r1-01",
+          "title": "Quiet zone",
+          "genre": "notice",
+          "text": "QUIET ZONE – PLEASE READ\nFollowing several complaints, phone calls are no longer permitted anywhere on the second floor, including the kitchen area. Video meetings may be held in the soundproof booths, which must be booked through the app at least an hour in advance. Members who repeatedly ignore this policy may have their access to the floor suspended.",
+          "questions": [
+            {
+              "id": "gep-b2-r1-01-q1",
+              "q": "What does the notice say?",
+              "options": [
+                "Phone calls are still allowed in the kitchen area.",
+                "Booths can be used without booking for short calls.",
+                "Anyone who breaks the rule once will lose their membership.",
+                "Members can still hold video calls if they reserve a booth beforehand."
+              ],
+              "answer": 3,
+              "explain_es": "Las reuniones de video se permiten en las cabinas \"which must be booked… at least an hour in advance\". La suspensión es para quienes lo ignoran \"repeatedly\" y es del piso, no de la membresía.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-02",
+          "title": "Team update",
+          "genre": "email",
+          "text": "Hi team – quick update. The client has asked for the launch to be brought forward by a week, so the product photos will need to have been approved by Tuesday rather than the following Monday. I realise this is tight. If anyone feels their workload makes this unrealistic, let me know today so we can redistribute tasks.\nCarolina",
+          "questions": [
+            {
+              "id": "gep-b2-r1-02-q1",
+              "q": "What is Carolina asking her team to do?",
+              "options": [
+                "Take all the product photos by Tuesday.",
+                "Ask the client to delay the launch.",
+                "Tell her today if they can't meet the new deadline.",
+                "Work extra hours over the weekend."
+              ],
+              "answer": 2,
+              "explain_es": "Pide \"If anyone feels their workload makes this unrealistic, let me know today\" para redistribuir tareas. Las fotos deben estar aprobadas, no tomadas, para el martes.",
+              "focus": "purpose"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-03",
+          "title": "Coffee bag",
+          "genre": "product label",
+          "text": "Single-origin coffee – Huila, Colombia\nGrown at 1,700 metres by a cooperative of 40 family farms. Beans are roasted within 48 hours of being ordered, so delivery may take slightly longer than for our other blends. Best consumed within six weeks of the roast date printed on the bag, not the date of purchase.",
+          "questions": [
+            {
+              "id": "gep-b2-r1-03-q1",
+              "q": "What does the label suggest?",
+              "options": [
+                "This coffee arrives faster than the company's other blends.",
+                "The coffee should be drunk within six weeks of buying it.",
+                "The six-week period starts from when the coffee was roasted.",
+                "The coffee is produced by one large farm."
+              ],
+              "answer": 2,
+              "explain_es": "Dice \"within six weeks of the roast date… not the date of purchase\". La entrega puede tardar más, no menos, y viene de 40 fincas familiares.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-04",
+          "title": "Exhibition review",
+          "genre": "social media post",
+          "text": "Went to the much-hyped immersive Van Gogh show last night. Visually, it's undeniably impressive – the projections are stunning. But for a ticket costing more than a concert, I'd hoped to learn something about the man himself. Instead, there were barely any information panels. Worth seeing once, I suppose, if you're not too bothered about context.",
+          "questions": [
+            {
+              "id": "gep-b2-r1-04-q1",
+              "q": "What is the writer's opinion of the show?",
+              "options": [
+                "It was too expensive to be worth seeing at all.",
+                "Its information panels were too long and detailed.",
+                "It was more enjoyable than going to a concert.",
+                "It looked great but offered little substance for the price."
+              ],
+              "answer": 3,
+              "explain_es": "Elogia lo visual (\"undeniably impressive\") pero esperaba aprender más por ese precio y casi no había paneles. Dice \"Worth seeing once\", así que no lo descarta del todo.",
+              "focus": "attitude"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-05",
+          "title": "Job advertisement",
+          "genre": "advertisement",
+          "text": "Bilingual Customer Success Associate (remote, Colombia-based)\nWe're a fast-growing fintech looking for someone who enjoys solving problems rather than just following scripts. Fluency in Spanish and English is essential; experience in banking is a plus but not a requirement, as full training will be provided. Applications without a short video introduction will not be considered.",
+          "questions": [
+            {
+              "id": "gep-b2-r1-05-q1",
+              "q": "Which statement is true according to the advertisement?",
+              "options": [
+                "Candidates with no banking experience may still be successful.",
+                "Applicants must have worked in a bank before.",
+                "The job mainly involves following scripts with customers.",
+                "Sending a video introduction is optional."
+              ],
+              "answer": 0,
+              "explain_es": "La experiencia bancaria es \"a plus but not a requirement\" porque darán formación. El video es obligatorio: sin él, la solicitud no se considera.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-06",
+          "title": "Library opening hours",
+          "genre": "notice",
+          "text": "LIBRARY NOTICE\nFrom 1 March, the main library will remain open 24 hours a day during the exam period only. Outside this period, normal hours apply. Please note that, for security reasons, students entering after 10 p.m. will be required to show their university ID card, and guests will not be admitted.",
+          "questions": [
+            {
+              "id": "gep-b2-r1-06-q1",
+              "q": "What does the notice say?",
+              "options": [
+                "The library will be open 24 hours a day from 1 March onwards.",
+                "People who are not students cannot enter after 10 p.m.",
+                "Students must show their ID card whenever they enter.",
+                "Guests may enter late at night if a student accompanies them."
+              ],
+              "answer": 1,
+              "explain_es": "Después de las 10 p.m. se pide el carné y \"guests will not be admitted\". Las 24 horas son solo \"during the exam period\", no desde el 1 de marzo en adelante.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r1-07",
+          "title": "Message to a friend",
+          "genre": "text message",
+          "text": "Hey! Sorry I didn't reply sooner – I was stuck in a meeting that should've finished at five and went on till seven. Still up for dinner? If so, could we make it 8:30 instead of 8? I'd rather not turn up late again after last time!",
+          "questions": [
+            {
+              "id": "gep-b2-r1-07-q1",
+              "q": "What can we infer about the writer?",
+              "options": [
+                "They want to cancel their dinner plans.",
+                "Their meeting finished at five o'clock.",
+                "They will arrive at eight as originally planned.",
+                "They arrived late the last time they met this friend."
+              ],
+              "answer": 3,
+              "explain_es": "\"I'd rather not turn up late again after last time\" implica que la vez anterior llegó tarde. La reunión debía terminar a las cinco pero acabó a las siete.",
+              "focus": "inference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "Reading for detail",
+      "instructions": "Read the two texts and answer the questions. Choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-b2-r2-a",
+          "title": "The real reason we put things off",
+          "genre": "magazine article",
+          "text": "For decades, procrastination was treated as a time-management problem. If only people learnt to plan their days better, the argument went, they would stop leaving important tasks until the last minute. Yet anyone who has ever reorganised an entire wardrobe rather than start an essay knows that the issue is rarely a lack of planning.\n\nOver the last fifteen years, psychologists have increasingly come to see procrastination as an emotional problem rather than a practical one. According to this view, we delay tasks not because we are lazy but because they trigger unpleasant feelings such as boredom, anxiety or self-doubt. Putting the task off provides instant relief, and it is this short-term reward that makes the habit so difficult to break.\n\nResearch supports this idea. In one well-known study, students who were encouraged to forgive themselves for procrastinating before a first exam were significantly less likely to delay revising for the next one. Being harsh with themselves, it seems, simply made the task feel more threatening, which in turn made avoiding it more attractive.\n\nThis does not mean that practical strategies are useless. Breaking a large project into smaller steps can make it feel less overwhelming, and committing to work on something for just ten minutes often helps people get started. However, such techniques tend to work best when combined with an understanding of why the task feels uncomfortable in the first place.\n\nInterestingly, not all delay is harmful. Some researchers distinguish between procrastination and what they call 'active waiting', in which a person deliberately postpones a decision in order to gather more information. A manager who waits a week before hiring someone, for example, may end up making a better choice. The key difference is that active waiting is a conscious decision, whereas procrastination usually leaves people feeling guilty and stressed.\n\nSo the next time you find yourself cleaning the kitchen instead of writing that report, it may be worth asking not 'Why am I so disorganised?' but 'What exactly am I trying to avoid feeling?' The answer might be more useful than any new planner or productivity app.",
+          "questions": [
+            {
+              "id": "gep-b2-r2-a-1",
+              "q": "What point does the writer make with the example of the wardrobe in paragraph 1?",
+              "options": [
+                "Tidying up is a useful way to prepare for studying.",
+                "Procrastination is not usually caused by poor organisation.",
+                "People who procrastinate tend to be untidy.",
+                "Planning is the main cause of stress for students."
+              ],
+              "answer": 1,
+              "explain_es": "Quien ordena un armario en vez de escribir un ensayo sabe que \"the issue is rarely a lack of planning\": el problema no es la organización.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-b2-r2-a-2",
+              "q": "According to paragraph 2, why is procrastination hard to stop?",
+              "options": [
+                "Most tasks are genuinely boring.",
+                "Lazy people find it difficult to change.",
+                "Avoiding a task makes people feel better straight away.",
+                "Anxiety makes people forget what they have to do."
+              ],
+              "answer": 2,
+              "explain_es": "\"Putting the task off provides instant relief, and it is this short-term reward that makes the habit so difficult to break.\" El texto niega que sea por pereza.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-a-3",
+              "q": "What did the study find?",
+              "options": [
+                "Students who forgave themselves got higher marks.",
+                "Students who were less hard on themselves delayed less later on.",
+                "Students who were strict with themselves started revising earlier.",
+                "Students procrastinated less before their first exam."
+              ],
+              "answer": 1,
+              "explain_es": "Los que se perdonaron \"were significantly less likely to delay revising for the next one\". El estudio no habla de notas, y ser duro consigo mismo empeoraba la situación.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-a-4",
+              "q": "What does the writer say about practical strategies?",
+              "options": [
+                "They are of no real value.",
+                "They work better when people also understand their feelings.",
+                "Ten minutes of work is enough to finish most tasks.",
+                "They are only effective for large projects."
+              ],
+              "answer": 1,
+              "explain_es": "\"Such techniques tend to work best when combined with an understanding of why the task feels uncomfortable\". El texto dice explícitamente que no son inútiles.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-a-5",
+              "q": "How is 'active waiting' different from procrastination?",
+              "options": [
+                "It always leads to better decisions.",
+                "It is mainly used by managers.",
+                "It makes people feel guilty afterwards.",
+                "It is the result of a conscious choice."
+              ],
+              "answer": 3,
+              "explain_es": "\"Active waiting is a conscious decision, whereas procrastination usually leaves people feeling guilty\". El texto dice que \"may\" llevar a una mejor decisión, no que siempre lo haga.",
+              "focus": "detail"
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-r2-b",
+          "title": "From waste to wrapping",
+          "genre": "news feature",
+          "text": "When Daniela Restrepo first suggested making packaging out of banana plants, her business school classmates assumed she was joking. Five years later, her company, Fibra Viva, supplies biodegradable trays and boxes to more than thirty food businesses across Colombia, and it has just secured investment to open a second factory.\n\nThe idea came from Restrepo's childhood in Urabá, one of the country's main banana-growing regions. Each banana plant produces fruit only once, after which its trunk-like stem is cut down and usually left to rot in the fields. 'I grew up surrounded by tonnes of material that nobody valued,' she says. 'It seemed absurd that we were importing plastic packaging while all that fibre was going to waste.'\n\nTurning the idea into a product, however, proved far harder than she had anticipated. The first prototypes absorbed moisture so quickly that they fell apart within hours, which made them useless for fresh food. It took almost two years of experiments with engineers from a local university before the company developed a natural coating that keeps the trays firm for up to three weeks.\n\nPrice has been another obstacle. Fibra Viva's trays still cost around 30 per cent more than their plastic equivalents, and Restrepo admits that many potential customers lose interest once they see the figures. Her strategy has been to target restaurants and supermarkets whose customers are willing to pay slightly more for sustainable products, while she waits for production costs to fall as the company grows.\n\nRecent changes in the law may also work in her favour. Colombia has begun phasing out a range of single-use plastics, and businesses that previously had little reason to look for alternatives are now being forced to do so. 'Five years ago, I had to explain why plastic was a problem,' Restrepo says. 'Now people call me.'\n\nNot everyone is convinced that the model can be scaled up. Some economists point out that banana stems are heavy and bulky, which makes transporting them over long distances expensive. Restrepo acknowledges the challenge but believes the answer lies in building small factories close to the plantations rather than one large central plant.",
+          "questions": [
+            {
+              "id": "gep-b2-r2-b-1",
+              "q": "Where did the idea for the business come from?",
+              "options": [
+                "A course she took at business school.",
+                "A shortage of plastic packaging in Colombia.",
+                "Seeing a useful material being wasted where she grew up.",
+                "Farmers who asked her to find a use for their fruit."
+              ],
+              "answer": 2,
+              "explain_es": "Viene de su infancia en Urabá, donde los tallos se dejaban pudrir: \"tonnes of material that nobody valued\". Sus compañeros de la escuela de negocios pensaron que bromeaba.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-b-2",
+              "q": "What was the main technical problem with the first prototypes?",
+              "options": [
+                "Their coating was too expensive to produce.",
+                "They only lasted for three weeks.",
+                "They were too heavy to transport.",
+                "They couldn't cope with moisture."
+              ],
+              "answer": 3,
+              "explain_es": "Los primeros prototipos \"absorbed moisture so quickly that they fell apart within hours\". Las tres semanas son lo que logra el recubrimiento final, una mejora.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-b-3",
+              "q": "What does the text say about Fibra Viva's prices?",
+              "options": [
+                "They discourage a number of possible clients.",
+                "They are now lower than those of plastic trays.",
+                "They have fallen by 30 per cent.",
+                "Supermarkets refuse to pay them."
+              ],
+              "answer": 0,
+              "explain_es": "Cuestan un 30 % más que el plástico y \"many potential customers lose interest once they see the figures\". Los supermercados con clientes dispuestos a pagar más son justamente su objetivo.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r2-b-4",
+              "q": "What does Restrepo mean when she says 'Now people call me'?",
+              "options": [
+                "She no longer needs to advertise her products.",
+                "Customers often call to complain about plastic.",
+                "Businesses are now contacting her because of new regulations.",
+                "Journalists want to interview her about her success."
+              ],
+              "answer": 2,
+              "explain_es": "La frase sigue a la explicación de que la ley elimina plásticos de un solo uso y obliga a las empresas a buscar alternativas: ahora ellas la buscan a ella.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-b2-r2-b-5",
+              "q": "How does Restrepo respond to the economists' concern?",
+              "options": [
+                "She denies that transport costs are high.",
+                "She plans to build one large central factory.",
+                "She intends to use lighter materials instead of stems.",
+                "She suggests producing near the source of the raw material."
+              ],
+              "answer": 3,
+              "explain_es": "Reconoce el problema y propone \"small factories close to the plantations rather than one large central plant\". No niega el costo del transporte.",
+              "focus": "detail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Extended reading",
+      "instructions": "Read the text and answer the eight questions. Choose the correct answer.",
+      "texts": [
+        {
+          "id": "gep-b2-r3-a",
+          "title": "Lost in the age of GPS",
+          "genre": "feature article",
+          "text": "A few months ago, my phone died halfway through a walk across an unfamiliar part of Mexico City. What followed was an hour of mild panic, several wrong turns and, eventually, a conversation with a street vendor who drew me a map on the back of a receipt. It was, I later realised, the first time in years that I had had to find my way anywhere without a screen telling me where to go. It was also one of the most memorable afternoons of the entire trip.\n\nSatellite navigation has undoubtedly made our lives easier. Delivery drivers, tourists and anyone who has ever tried to find a friend's flat in a maze of identical buildings have good reason to be grateful for it. Yet a growing body of research suggests that this convenience may come at a cost, and one that we rarely notice because, by definition, we are no longer paying attention.\n\nThe most frequently cited evidence comes from studies of London taxi drivers, who must memorise roughly 25,000 streets before being granted a licence, a process that typically takes three to four years. Brain scans have shown that, by the end of their training, the hippocampus, the part of the brain associated with spatial memory, is noticeably larger than in comparable adults. In contrast, experiments in which volunteers navigated using turn-by-turn instructions found that this region was barely active at all. The device, in effect, was doing the thinking for them.\n\nIt would be a mistake, however, to conclude that GPS is making us stupid. The brain is remarkably adaptable, and skills that are not used tend to weaken but rarely vanish altogether. What concerns some neuroscientists is not a single trip with a phone but decades of uninterrupted reliance on one, particularly since the hippocampus is also one of the first areas to be affected by conditions such as Alzheimer's disease. Whether regularly exercising our sense of direction offers any protection remains unclear, but it is a question researchers are now taking seriously.\n\nThere is also a cultural side to the debate. For centuries, communities have passed down detailed knowledge of their surroundings. Navigators in the Pacific crossed thousands of kilometres of open ocean by reading the stars, the waves and the flight paths of birds, while in many rural areas of Latin America directions are still given in terms of landmarks rather than street names: 'turn left after the big mango tree'. When such knowledge stops being used, it is not simply individuals who lose a skill; a whole way of relating to place can quietly disappear.\n\nNone of this means we should throw away our phones. Rather, it suggests that we could use them more thoughtfully. Some researchers recommend studying the route before setting off, or switching to a map that shows where you are without giving instructions, so that you still have to make decisions. Others simply suggest walking familiar routes without any device at all.\n\nAs for me, I have started leaving my phone in my pocket on short journeys around my own city. I get lost more often than I used to. But I also notice things I had walked past for years: a bakery, a mural, a street whose name I had never bothered to read. Getting lost, it turns out, is not always a waste of time.",
+          "questions": [
+            {
+              "id": "gep-b2-r3-a-1",
+              "q": "Why does the writer describe the experience in Mexico City?",
+              "options": [
+                "To introduce the idea that finding your way without technology can be rewarding.",
+                "To warn readers about travelling with a phone that has a low battery.",
+                "To show how helpful street vendors are in Mexico City.",
+                "To complain about the unreliability of mobile phones."
+              ],
+              "answer": 0,
+              "explain_es": "La anécdota termina en \"one of the most memorable afternoons of the entire trip\" y prepara el tema del artículo: orientarse sin pantalla puede ser valioso.",
+              "focus": "purpose"
+            },
+            {
+              "id": "gep-b2-r3-a-2",
+              "q": "What does the writer suggest about the cost of satellite navigation in paragraph 2?",
+              "options": [
+                "It is easy to miss because the technology makes us less attentive.",
+                "It is mainly a financial cost.",
+                "It affects delivery drivers more than other people.",
+                "It has been exaggerated by researchers."
+              ],
+              "answer": 0,
+              "explain_es": "El costo pasa desapercibido \"because, by definition, we are no longer paying attention\": la misma tecnología reduce nuestra atención.",
+              "focus": "inference"
+            },
+            {
+              "id": "gep-b2-r3-a-3",
+              "q": "What did the brain scans of taxi drivers show?",
+              "options": [
+                "Taxi drivers are born with a larger hippocampus.",
+                "Using GPS made the hippocampus shrink in volunteers.",
+                "The hippocampus was very active when people followed instructions.",
+                "Learning a city's streets was linked to growth in one part of the brain."
+              ],
+              "answer": 3,
+              "explain_es": "\"By the end of their training\", el hipocampo era más grande: se relaciona con el aprendizaje. Con instrucciones paso a paso estaba \"barely active\", pero no se dice que se encogiera.",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r3-a-4",
+              "q": "In paragraph 3, the phrase 'in effect' is closest in meaning to",
+              "options": [
+                "by mistake.",
+                "temporarily.",
+                "essentially.",
+                "deliberately."
+              ],
+              "answer": 2,
+              "explain_es": "\"In effect\" significa \"en la práctica / en esencia\": el aparato, en esencia, pensaba por ellos.",
+              "focus": "vocabulary"
+            },
+            {
+              "id": "gep-b2-r3-a-5",
+              "q": "What is the main point of paragraph 4?",
+              "options": [
+                "The real concern is long-term dependence rather than occasional use.",
+                "GPS has been proven to cause Alzheimer's disease.",
+                "Skills that are not used disappear completely.",
+                "Practising navigation is known to protect the brain from disease."
+              ],
+              "answer": 0,
+              "explain_es": "Preocupa \"not a single trip with a phone but decades of uninterrupted reliance\". La protección \"remains unclear\" y las habilidades \"rarely vanish altogether\".",
+              "focus": "gist"
+            },
+            {
+              "id": "gep-b2-r3-a-6",
+              "q": "In paragraph 5, what does 'such knowledge' refer to?",
+              "options": [
+                "Knowledge of street names in Latin American cities.",
+                "Scientific research into how the brain works.",
+                "The information that GPS devices provide.",
+                "Traditional understanding of how to find one's way in a place."
+              ],
+              "answer": 3,
+              "explain_es": "Se refiere al conocimiento transmitido por comunidades: navegar con estrellas y olas, o dar direcciones con puntos de referencia. Justamente no usan nombres de calles.",
+              "focus": "reference"
+            },
+            {
+              "id": "gep-b2-r3-a-7",
+              "q": "What do researchers recommend in paragraph 6?",
+              "options": [
+                "Never taking a phone when travelling.",
+                "Using only maps with step-by-step instructions.",
+                "Using navigation tools in ways that still require some decision-making.",
+                "Walking only on routes you already know."
+              ],
+              "answer": 2,
+              "explain_es": "Recomiendan estudiar la ruta o usar un mapa sin instrucciones \"so that you still have to make decisions\". El texto dice \"None of this means we should throw away our phones\".",
+              "focus": "detail"
+            },
+            {
+              "id": "gep-b2-r3-a-8",
+              "q": "What is the writer's main purpose in the article?",
+              "options": [
+                "To persuade readers to stop using GPS altogether.",
+                "To explain how London taxi drivers are trained.",
+                "To argue for a more mindful use of navigation technology.",
+                "To criticise scientists for exaggerating the risks of GPS."
+              ],
+              "answer": 2,
+              "explain_es": "El autor reconoce las ventajas del GPS pero propone usarlo \"more thoughtfully\"; no pide abandonarlo. Los taxistas son solo un ejemplo.",
+              "focus": "purpose"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "languageUse": [
+    {
+      "id": "lu1",
+      "title": "Grammar",
+      "instructions": "Choose the word or phrase that best completes each sentence.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-b2-lu1-01",
+          "q": "If we ___ the tickets earlier, we wouldn't have had to sit at the back.",
+          "options": [
+            "had booked",
+            "booked",
+            "would have booked",
+            "have booked"
+          ],
+          "answer": 0,
+          "explain_es": "Condicional 3 (situación pasada irreal): if + past perfect, would have + participio. \"Had booked\" es la única forma correcta en la cláusula con if.",
+          "focus": "grammar: third conditional"
+        },
+        {
+          "id": "gep-b2-lu1-02",
+          "q": "The streets are completely wet, so it ___ during the night.",
+          "options": [
+            "must have rained",
+            "can't have rained",
+            "should rain",
+            "must rain"
+          ],
+          "answer": 0,
+          "explain_es": "Deducción segura sobre el pasado: must have + participio. Las calles mojadas son la evidencia; \"can't have\" diría lo contrario.",
+          "focus": "grammar: past deduction"
+        },
+        {
+          "id": "gep-b2-lu1-03",
+          "q": "Mateo ___ the email; he was on a flight with no internet all day.",
+          "options": [
+            "mustn't have sent",
+            "shouldn't send",
+            "didn't have to send",
+            "can't have sent"
+          ],
+          "answer": 3,
+          "explain_es": "Deducción negativa sobre el pasado: can't have + participio (\"es imposible que lo haya enviado\"). \"Mustn't have\" no se usa para deducción en inglés.",
+          "focus": "grammar: past deduction"
+        },
+        {
+          "id": "gep-b2-lu1-04",
+          "q": "The bridge ___ years ago, but the project was delayed by legal disputes.",
+          "options": [
+            "should have completed",
+            "should have been completed",
+            "should be completed",
+            "should complete"
+          ],
+          "answer": 1,
+          "explain_es": "Pasiva con modal perfecto: should have been + participio (algo que debía haber ocurrido y no ocurrió). El puente no completa nada: recibe la acción.",
+          "focus": "grammar: passive with modals"
+        },
+        {
+          "id": "gep-b2-lu1-05",
+          "q": "The painting ___ to be worth more than two million dollars.",
+          "options": [
+            "believes",
+            "is believed",
+            "is believing",
+            "has believed"
+          ],
+          "answer": 1,
+          "explain_es": "Pasiva impersonal: subject + is believed + to-infinitive (\"se cree que vale…\"). La pintura no cree nada.",
+          "focus": "grammar: impersonal passive"
+        },
+        {
+          "id": "gep-b2-lu1-06",
+          "q": "I wish I ___ so much money on that course; it was a complete waste.",
+          "options": [
+            "didn't spend",
+            "wouldn't spend",
+            "hadn't spent",
+            "haven't spent"
+          ],
+          "answer": 2,
+          "explain_es": "Arrepentimiento sobre el pasado: wish + past perfect. \"It was a complete waste\" confirma que es pasado.",
+          "focus": "grammar: wish"
+        },
+        {
+          "id": "gep-b2-lu1-07",
+          "q": "I wish my neighbours ___ their music so loud late at night. It drives me crazy.",
+          "options": [
+            "don't play",
+            "won't play",
+            "hadn't played",
+            "wouldn't play"
+          ],
+          "answer": 3,
+          "explain_es": "Wish + would expresa molestia por un hábito de otra persona que quisiéramos que cambiara. \"Hadn't played\" sería un arrepentimiento sobre algo ya terminado.",
+          "focus": "grammar: wish + would"
+        },
+        {
+          "id": "gep-b2-lu1-08",
+          "q": "The committee has suggested ___ the meeting until all the data is available.",
+          "options": [
+            "to postpone",
+            "postponing",
+            "postpone",
+            "to postponing"
+          ],
+          "answer": 1,
+          "explain_es": "\"Suggest\" va seguido de gerundio (-ing) o de una cláusula con that, nunca de to-infinitive.",
+          "focus": "grammar: gerund/infinitive"
+        },
+        {
+          "id": "gep-b2-lu1-09",
+          "q": "On the way to Medellín, we stopped ___ lunch at a roadside restaurant.",
+          "options": [
+            "having",
+            "have",
+            "to have",
+            "to having"
+          ],
+          "answer": 2,
+          "explain_es": "\"Stop + to-infinitive\" indica propósito (paramos para almorzar). \"Stop + -ing\" significaría dejar de almorzar.",
+          "focus": "grammar: gerund/infinitive"
+        },
+        {
+          "id": "gep-b2-lu1-10",
+          "q": "I clearly remember ___ the door, so someone else must have left it open.",
+          "options": [
+            "to lock",
+            "lock",
+            "locking",
+            "to have locked"
+          ],
+          "answer": 2,
+          "explain_es": "\"Remember + -ing\" = recordar algo que ya hiciste. \"Remember to + infinitivo\" sería acordarse de hacer algo pendiente.",
+          "focus": "grammar: gerund/infinitive"
+        },
+        {
+          "id": "gep-b2-lu1-11",
+          "q": "___ the heavy rain, thousands of people attended the outdoor concert.",
+          "options": [
+            "Although",
+            "Despite",
+            "However",
+            "Even though"
+          ],
+          "answer": 1,
+          "explain_es": "\"Despite\" va seguido de un sustantivo (\"the heavy rain\"). \"Although\" y \"even though\" necesitan una cláusula con verbo.",
+          "focus": "grammar: contrast connectors"
+        },
+        {
+          "id": "gep-b2-lu1-12",
+          "q": "___ she had prepared thoroughly, the interview didn't go as well as she'd hoped.",
+          "options": [
+            "Despite",
+            "In spite of",
+            "Nevertheless",
+            "Even though"
+          ],
+          "answer": 3,
+          "explain_es": "Después viene una cláusula completa (she had prepared), así que se necesita una conjunción: \"Even though\". \"Despite / In spite of\" van con sustantivo o -ing.",
+          "focus": "grammar: contrast connectors"
+        },
+        {
+          "id": "gep-b2-lu1-13",
+          "q": "My sister loves living in a big city, ___ I'd much rather live somewhere quiet.",
+          "options": [
+            "despite",
+            "however",
+            "unless",
+            "whereas"
+          ],
+          "answer": 3,
+          "explain_es": "\"Whereas\" une dos cláusulas que contrastan dentro de la misma oración. \"However\" necesitaría punto o punto y coma antes.",
+          "focus": "grammar: contrast connectors"
+        },
+        {
+          "id": "gep-b2-lu1-14",
+          "q": "We're ___ our kitchen renovated next month, so we'll be eating out a lot.",
+          "options": [
+            "having",
+            "making",
+            "letting",
+            "doing"
+          ],
+          "answer": 0,
+          "explain_es": "Causativa: have + objeto + participio (otra persona hace el trabajo por nosotros). \"Make/let\" llevan infinitivo, no participio.",
+          "focus": "grammar: causative"
+        },
+        {
+          "id": "gep-b2-lu1-15",
+          "q": "After two years in Bogotá, Emma has finally got used to ___ up early on cold mornings.",
+          "options": [
+            "getting",
+            "get",
+            "got",
+            "have got"
+          ],
+          "answer": 0,
+          "explain_es": "En \"get used to\", \"to\" es preposición y va seguida de -ing: \"got used to getting up\".",
+          "focus": "grammar: be/get used to"
+        },
+        {
+          "id": "gep-b2-lu1-16",
+          "q": "The manager asked us whether we ___ the new software yet.",
+          "options": [
+            "had tried",
+            "have tried",
+            "did try",
+            "would try"
+          ],
+          "answer": 0,
+          "explain_es": "En estilo indirecto con verbo introductor en pasado, el present perfect (\"Have you tried…?\") retrocede a past perfect: \"had tried\".",
+          "focus": "grammar: reported speech"
+        },
+        {
+          "id": "gep-b2-lu1-17",
+          "q": "The new metro line, ___ construction began in 2020, will open next year.",
+          "options": [
+            "which",
+            "whose",
+            "that",
+            "where"
+          ],
+          "answer": 1,
+          "explain_es": "\"Whose\" indica posesión: la construcción de la línea. \"That\" no se usa en cláusulas no especificativas (entre comas).",
+          "focus": "grammar: relative clauses"
+        },
+        {
+          "id": "gep-b2-lu1-18",
+          "q": "By the time you get this message, I ___ for Cartagena.",
+          "options": [
+            "will leave",
+            "am leaving",
+            "have left",
+            "will have left"
+          ],
+          "answer": 3,
+          "explain_es": "Futuro perfecto: una acción que estará terminada antes de otro momento futuro (\"By the time you get this message\").",
+          "focus": "grammar: future perfect"
+        },
+        {
+          "id": "gep-b2-lu1-19",
+          "q": "The results of the survey ___ by the research team at the moment.",
+          "options": [
+            "are analysing",
+            "have analysed",
+            "are analysed",
+            "are being analysed"
+          ],
+          "answer": 3,
+          "explain_es": "Pasiva en presente continuo (is/are being + participio) por \"at the moment\". Los resultados no analizan: son analizados.",
+          "focus": "grammar: passive continuous"
+        },
+        {
+          "id": "gep-b2-lu1-20",
+          "q": "You won't be allowed into the exam ___ you bring a valid ID.",
+          "options": [
+            "if",
+            "provided",
+            "as long as",
+            "unless"
+          ],
+          "answer": 3,
+          "explain_es": "\"Unless\" = \"a menos que / si no\". Con \"if\", \"provided\" o \"as long as\" el sentido sería ilógico: no te dejarían entrar si traes el documento.",
+          "focus": "grammar: conditionals (unless)"
+        }
+      ]
+    },
+    {
+      "id": "lu2",
+      "title": "Vocabulary",
+      "instructions": "Choose the word, phrase or response that best completes each sentence or mini-dialogue.",
+      "kind": "sentences",
+      "items": [
+        {
+          "id": "gep-b2-lu2-01",
+          "q": "The government has decided to ___ urgent measures to reduce air pollution in the capital.",
+          "options": [
+            "make",
+            "take",
+            "do",
+            "put"
+          ],
+          "answer": 1,
+          "explain_es": "La colocación correcta es \"take measures\" (tomar medidas).",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b2-lu2-02",
+          "q": "The company had to ___ the launch of its new app because of security problems.",
+          "options": [
+            "put up",
+            "take over",
+            "give in",
+            "put off"
+          ],
+          "answer": 3,
+          "explain_es": "\"Put off\" = posponer. Tiene sentido por los problemas de seguridad.",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-b2-lu2-03",
+          "q": "The police are ___ the causes of the accident, but no report has been published yet.",
+          "options": [
+            "looking up",
+            "looking after",
+            "looking into",
+            "looking forward to"
+          ],
+          "answer": 2,
+          "explain_es": "\"Look into\" = investigar. \"Look after\" es cuidar y \"look up\" es buscar (p. ej., en un diccionario).",
+          "focus": "phrasal verb"
+        },
+        {
+          "id": "gep-b2-lu2-04",
+          "q": "Several experts have questioned the ___ of the new policy.",
+          "options": [
+            "effective",
+            "effectively",
+            "effectiveness",
+            "effection"
+          ],
+          "answer": 2,
+          "explain_es": "Después de \"the\" y antes de \"of\" se necesita un sustantivo: \"effectiveness\". \"Effection\" no existe.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b2-lu2-05",
+          "q": "It was extremely ___ of the company to ignore the safety warnings.",
+          "options": [
+            "irresponsible",
+            "unresponsible",
+            "disresponsible",
+            "inresponsible"
+          ],
+          "answer": 0,
+          "explain_es": "El prefijo negativo de \"responsible\" es \"ir-\" (ante r): \"irresponsible\". Las otras formas no existen.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b2-lu2-06",
+          "q": "Rising temperatures are ___ a serious threat to coffee production in Colombia.",
+          "options": [
+            "making",
+            "doing",
+            "posing",
+            "giving"
+          ],
+          "answer": 2,
+          "explain_es": "La colocación es \"pose a threat\" (representar una amenaza).",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b2-lu2-07",
+          "q": "The laptop is reasonably priced. ___, it comes with a three-year guarantee.",
+          "options": [
+            "Nevertheless",
+            "Otherwise",
+            "Whereas",
+            "Moreover"
+          ],
+          "answer": 3,
+          "explain_es": "La segunda idea añade otra ventaja, así que se necesita un conector de adición: \"Moreover\". \"Nevertheless\" introduciría un contraste.",
+          "focus": "connector"
+        },
+        {
+          "id": "gep-b2-lu2-08",
+          "q": "A: I think we should cancel the trip because of the weather forecast.\nB: ___ It might clear up by Saturday.",
+          "options": [
+            "I see your point, but I'm not so sure.",
+            "I couldn't agree more.",
+            "Not at all, go ahead.",
+            "That's a deal."
+          ],
+          "answer": 0,
+          "explain_es": "B da a continuación un argumento en contra (\"It might clear up\"), así que debe estar en desacuerdo de forma cortés. \"I couldn't agree more\" significa estar totalmente de acuerdo.",
+          "focus": "function: disagreeing politely"
+        },
+        {
+          "id": "gep-b2-lu2-09",
+          "q": "A: Would you mind if I opened the window?\nB: ___ It's really stuffy in here.",
+          "options": [
+            "Yes, I'd mind it.",
+            "I'm afraid you would.",
+            "Not at all, go ahead.",
+            "Never mind."
+          ],
+          "answer": 2,
+          "explain_es": "A \"Would you mind…?\" se responde \"Not at all\" para dar permiso; B quiere que abra porque hace calor y está cargado.",
+          "focus": "function: giving permission"
+        },
+        {
+          "id": "gep-b2-lu2-10",
+          "q": "She ___ a lot of effort into preparing for the IELTS exam, and it paid off.",
+          "options": [
+            "made",
+            "put",
+            "gave",
+            "did"
+          ],
+          "answer": 1,
+          "explain_es": "Colocación: \"put effort into something\". \"Make an effort\" existe, pero sin \"into\".",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b2-lu2-11",
+          "q": "The minister's answer was deliberately ___, so nobody was sure what she actually planned to do.",
+          "options": [
+            "vague",
+            "precise",
+            "vivid",
+            "brief"
+          ],
+          "answer": 0,
+          "explain_es": "\"Vague\" = poco claro, impreciso; explica por qué nadie entendía su plan. \"Precise\" sería lo contrario.",
+          "focus": "vocabulary"
+        },
+        {
+          "id": "gep-b2-lu2-12",
+          "q": "After months of negotiations, the two companies finally ___ an agreement.",
+          "options": [
+            "arrived",
+            "reached",
+            "came",
+            "met"
+          ],
+          "answer": 1,
+          "explain_es": "Colocación: \"reach an agreement\". \"Arrive\" y \"come\" necesitarían preposición (\"arrive at\", \"come to\").",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b2-lu2-13",
+          "q": "Employers value ___ more than ever, as jobs are changing so quickly.",
+          "options": [
+            "adaptable",
+            "adaptably",
+            "adaptability",
+            "adaptness"
+          ],
+          "answer": 2,
+          "explain_es": "Se necesita un sustantivo como objeto de \"value\": \"adaptability\" (capacidad de adaptarse). \"Adaptness\" no existe.",
+          "focus": "word formation"
+        },
+        {
+          "id": "gep-b2-lu2-14",
+          "q": "I know you're upset, but try to see the situation from her point of ___.",
+          "options": [
+            "view",
+            "sight",
+            "look",
+            "vision"
+          ],
+          "answer": 0,
+          "explain_es": "La expresión fija es \"from someone's point of view\" (desde su punto de vista).",
+          "focus": "collocation"
+        },
+        {
+          "id": "gep-b2-lu2-15",
+          "q": "Online courses offer students great flexibility. ___, many learners find it hard to stay motivated without face-to-face contact.",
+          "options": [
+            "As a result",
+            "In addition",
+            "For instance",
+            "On the other hand"
+          ],
+          "answer": 3,
+          "explain_es": "La segunda oración presenta una desventaja que contrasta con la primera: \"On the other hand\". \"As a result\" indicaría consecuencia.",
+          "focus": "connector"
+        }
+      ]
+    },
+    {
+      "id": "lu3",
+      "title": "Text completion",
+      "instructions": "Read the three texts. For each gap, choose the word or phrase that best fits.",
+      "kind": "cloze",
+      "texts": [
+        {
+          "id": "gep-b2-lu3-c1",
+          "title": "Why I swapped hostels for a homestay",
+          "text": "When I planned my trip to Colombia's coffee region, I {1} to stay in a backpackers' hostel, like I always do. A friend persuaded me to try a homestay instead, and I'm so glad I did. My hosts, Doña Rosa and her husband Ernesto, run a small coffee farm just outside Salento. Every morning, I woke up to the smell of freshly roasted beans and a breakfast that could easily have {2} three people.\n\n{3} I'd been worried about my Spanish, Ernesto patiently explained every stage of the coffee process, from picking the cherries to drying the beans in the sun. By the end of the week, I could {4} the difference between a good harvest and a poor one just by looking at the colour of the fruit.\n\nIf I had stayed in a hostel, I would probably have met lots of other travellers, but I would never have {5} such a real sense of everyday life in the region.",
+          "gaps": [
+            {
+              "id": "gep-b2-lu3-c1-g1",
+              "options": [
+                "suggested",
+                "avoided",
+                "denied",
+                "intended"
+              ],
+              "answer": 3,
+              "explain_es": "\"Intend to + infinitivo\" = tener la intención de. \"Suggest\", \"avoid\" y \"deny\" no van con to-infinitive."
+            },
+            {
+              "id": "gep-b2-lu3-c1-g2",
+              "options": [
+                "eaten",
+                "fed",
+                "ate",
+                "feeding"
+              ],
+              "answer": 1,
+              "explain_es": "\"Could have + participio\": el desayuno podría haber alimentado (fed) a tres personas. El desayuno no \"come\"."
+            },
+            {
+              "id": "gep-b2-lu3-c1-g3",
+              "options": [
+                "Despite",
+                "However",
+                "In spite",
+                "Although"
+              ],
+              "answer": 3,
+              "explain_es": "Sigue una cláusula completa (\"I'd been worried…\"), así que se necesita la conjunción \"Although\". \"Despite\" va con sustantivo."
+            },
+            {
+              "id": "gep-b2-lu3-c1-g4",
+              "options": [
+                "say",
+                "tell",
+                "speak",
+                "talk"
+              ],
+              "answer": 1,
+              "explain_es": "Colocación fija: \"tell the difference\" (distinguir)."
+            },
+            {
+              "id": "gep-b2-lu3-c1-g5",
+              "options": [
+                "won",
+                "earned",
+                "reached",
+                "gained"
+              ],
+              "answer": 3,
+              "explain_es": "\"Gain a sense of something\" = llegar a tener una idea o percepción de algo. Además completa el condicional 3 (would never have gained)."
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-lu3-c2",
+          "title": "Email to a course provider",
+          "text": "Dear Ms Ortega,\n\nI am writing {1} regard to the online project management course I completed in May. While I found the content extremely useful, I was disappointed to discover that my certificate, which {2} have been issued within ten working days, has still not arrived.\n\nI have contacted your support team on three occasions, but each time I was told that the matter was {3} investigated and that I would hear back shortly. Since then, I have received no further information.\n\nAs I need the certificate to apply for a promotion at work, I would be grateful if you could deal with this as a matter of {4}. I would also appreciate an explanation of why my previous enquiries were not answered.\n\nI look forward to {5} from you.\n\nYours sincerely,\nAndrés Gómez",
+          "gaps": [
+            {
+              "id": "gep-b2-lu3-c2-g1",
+              "options": [
+                "for",
+                "with",
+                "on",
+                "at"
+              ],
+              "answer": 1,
+              "explain_es": "Expresión formal fija: \"with regard to\" (en relación con)."
+            },
+            {
+              "id": "gep-b2-lu3-c2-g2",
+              "options": [
+                "must",
+                "can",
+                "should",
+                "will"
+              ],
+              "answer": 2,
+              "explain_es": "\"Should have been issued\" = debería haberse emitido (y no se hizo). \"Must have been\" sería una deducción, contradictoria con \"has still not arrived\"."
+            },
+            {
+              "id": "gep-b2-lu3-c2-g3",
+              "options": [
+                "been",
+                "being",
+                "be",
+                "having"
+              ],
+              "answer": 1,
+              "explain_es": "Pasiva en pasado continuo: \"was being investigated\" (estaba siendo investigado)."
+            },
+            {
+              "id": "gep-b2-lu3-c2-g4",
+              "options": [
+                "emergency",
+                "importance",
+                "urgency",
+                "hurry"
+              ],
+              "answer": 2,
+              "explain_es": "Expresión fija formal: \"as a matter of urgency\" (con carácter urgente)."
+            },
+            {
+              "id": "gep-b2-lu3-c2-g5",
+              "options": [
+                "hear",
+                "heard",
+                "hearing",
+                "be hearing"
+              ],
+              "answer": 2,
+              "explain_es": "En \"look forward to\", \"to\" es preposición y va seguida de -ing: \"hearing\"."
+            }
+          ]
+        },
+        {
+          "id": "gep-b2-lu3-c3",
+          "title": "Cooling cities with trees",
+          "text": "Cities are often several degrees warmer than the surrounding countryside, a phenomenon {1} as the 'urban heat island' effect. Concrete and asphalt absorb heat during the day and release it slowly at night, which means that temperatures in some neighbourhoods barely fall after sunset.\n\nOne of the most effective ways of tackling the problem is surprisingly simple: planting trees. Studies in Medellín, {2} a network of 'green corridors' was created along roads and streams, have reported reductions of up to two degrees in some areas. Trees not only provide shade but also cool the air as water evaporates from their leaves.\n\nHowever, experts warn that planting trees {3} is not enough. Young trees need regular watering and care, and many projects fail because nobody is made {4} for looking after them once the cameras have gone. If more cities had planned for long-term maintenance, far more of the trees planted in recent decades would {5}.",
+          "gaps": [
+            {
+              "id": "gep-b2-lu3-c3-g1",
+              "options": [
+                "called",
+                "named",
+                "referred",
+                "known"
+              ],
+              "answer": 3,
+              "explain_es": "\"Known as\" = conocido como. \"Called\" y \"named\" no llevan \"as\", y \"referred\" necesitaría \"to as\"."
+            },
+            {
+              "id": "gep-b2-lu3-c3-g2",
+              "options": [
+                "which",
+                "where",
+                "that",
+                "when"
+              ],
+              "answer": 1,
+              "explain_es": "\"Where\" introduce una cláusula relativa de lugar (en Medellín se creó la red). \"Which\" necesitaría preposición (\"in which\")."
+            },
+            {
+              "id": "gep-b2-lu3-c3-g3",
+              "options": [
+                "alone",
+                "lonely",
+                "single",
+                "sole"
+              ],
+              "answer": 0,
+              "explain_es": "\"Planting trees alone\" = plantar árboles por sí solo. \"Lonely\" significa solitario (emoción), y \"single\" o \"sole\" no pueden ir después del sustantivo."
+            },
+            {
+              "id": "gep-b2-lu3-c3-g4",
+              "options": [
+                "response",
+                "responsibility",
+                "responsible",
+                "responsibly"
+              ],
+              "answer": 2,
+              "explain_es": "\"Make someone responsible for\" = hacer a alguien responsable de. Se necesita un adjetivo después de \"made\"."
+            },
+            {
+              "id": "gep-b2-lu3-c3-g5",
+              "options": [
+                "survived",
+                "had survived",
+                "have survived",
+                "be survived"
+              ],
+              "answer": 2,
+              "explain_es": "Condicional 3: if + had planned, would have + participio: \"would have survived\"."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "gep-b2-w1",
+      "task": 1,
+      "title": "A formal email of complaint",
+      "genre": "email",
+      "prompt": "You recently attended a weekend food festival in Bogotá organised by a company called Sabores Events. The festival was advertised as having 'more than 80 food stalls and live music all day', but your experience was very different. Write an email to the organisers to complain.",
+      "points": [
+        "Explain how the festival was different from the advertisement.",
+        "Describe how this affected your day.",
+        "Say what you would like the company to do."
+      ],
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 15,
+      "tips_es": [
+        "Usa registro formal: sin contracciones, con \"Dear Sir or Madam\" y \"Yours faithfully\".",
+        "Organiza el email en párrafos: motivo, problemas, consecuencias y lo que solicitas.",
+        "Muestra nivel B2: incluye un condicional 3 (Had we known…, we would not have…) y conectores como However o As a result.",
+        "Sé firme pero cortés y pide una acción concreta (reembolso, explicación)."
+      ],
+      "useful": [
+        "I am writing to complain about…",
+        "Contrary to what was advertised, …",
+        "As a result, …",
+        "I would therefore like to request…",
+        "I look forward to your prompt reply."
+      ],
+      "model": "Dear Sir or Madam,\n\nI am writing to complain about the Sabores Food Festival, which I attended in Bogotá last Saturday.\n\nYour advertisement promised more than 80 food stalls and live music all day. However, there were fewer than 30 stalls, and the band did not appear until after 7 p.m. Moreover, several stalls had run out of food by mid-afternoon.\n\nAs a result, my friends and I spent most of the day queuing, and we left without trying most of the dishes we had come for. Had we known the event would be so small, we would not have paid 60,000 pesos each for our tickets.\n\nI would therefore like a partial refund and an explanation of why the festival differed so much from its description.\n\nI look forward to your prompt reply.\n\nYours faithfully,\nLaura Martínez"
+    },
+    {
+      "id": "gep-b2-w2",
+      "task": 2,
+      "title": "An opinion essay",
+      "genre": "essay",
+      "prompt": "You have seen this question in an online student magazine: 'University education should be free for everyone. Do you agree?' Write an opinion essay for the magazine.",
+      "points": [
+        "the benefits for society",
+        "who should pay for it",
+        "your own opinion, with reasons"
+      ],
+      "minWords": 180,
+      "maxWords": 220,
+      "minutes": 25,
+      "tips_es": [
+        "Escribe una introducción que presente el tema y deje clara tu postura.",
+        "Dedica un párrafo a cada lado del argumento, con ejemplos concretos.",
+        "Usa conectores de contraste y adición (While…, On the other hand, Furthermore).",
+        "Cierra con una conclusión que resuma tu opinión sin introducir ideas nuevas."
+      ],
+      "useful": [
+        "While I strongly support…, I believe that…",
+        "On the one hand, … On the other hand, …",
+        "It could be argued that…",
+        "A fairer approach would be to…",
+        "In conclusion, …"
+      ],
+      "model": "In many countries, including Colombia, the cost of higher education prevents talented young people from continuing their studies. For this reason, some argue that university should be free for everyone. While I strongly support wider access, I believe that making it completely free for all is not the best solution.\n\nOn the one hand, free tuition would clearly benefit society. Graduates tend to earn more, pay more taxes and bring new ideas to the economy. If more students from low-income families had been able to study in the past, inequality would probably be lower today.\n\nOn the other hand, someone has to pay. Universities need money for teachers, laboratories and research, and if the state covered every student, it might have to cut spending on schools or hospitals. Furthermore, students from wealthy families would receive the same support as those in real need.\n\nIn my view, a fairer approach would be to offer free education to students who cannot afford it, combined with scholarships and low-interest loans for everyone else. In this way, nobody would be excluded because of money, and public funds would go where they are needed most.\n\nIn conclusion, access to university should depend on talent and effort, not on income."
+    }
+  ],
+  "speaking": [
+    {
+      "id": "gep-b2-s1",
+      "part": 1,
+      "title": "Interview",
+      "kind": "interview",
+      "instructions_es": "El examinador te hará cinco preguntas personales. Responde cada una en unos 30 segundos, con detalles y ejemplos.",
+      "questions": [
+        "What do you do, and what do you enjoy most about it?",
+        "How has the place where you live changed in recent years?",
+        "What's something you wish you had learnt earlier in life?",
+        "How do you usually keep up with the news?",
+        "If you could live in another country for a year, where would you go and why?"
+      ],
+      "prep": 0,
+      "talk": 30,
+      "tips_es": [
+        "Amplía cada respuesta: contesta y añade una razón o un ejemplo.",
+        "Varía los tiempos verbales: presente perfecto, condicionales y wish.",
+        "Evita respuestas memorizadas; suena natural con expresiones como \"Well,\" o \"Actually,\"."
+      ],
+      "useful": [
+        "To be honest, …",
+        "It's changed quite a lot, actually.",
+        "I wish I had…",
+        "If I had the chance, I'd…",
+        "What I enjoy most is…"
+      ],
+      "model": "I work as a sales coordinator for a small tech company in Bogotá. What I enjoy most is probably the variety. One day I'm meeting clients, and the next I'm analysing data or training new staff, so I rarely get bored.\n\nIt's changed quite a lot, actually. When I was a kid, my neighbourhood was really quiet, but over the last few years lots of new apartment buildings have been built. There are more cafés and shops now, which is convenient, although the traffic has become much worse.\n\nI wish I had learnt to manage money earlier. When I started working, I spent most of my salary without thinking, and I didn't save anything for about two years. If someone had taught me how to budget at school, I'd have avoided a lot of stress.\n\nMostly through podcasts and news apps. I usually listen to a news podcast while I'm commuting. I don't really watch the news on TV anymore because I find it a bit repetitive, but I do check a couple of international websites to get a broader view.\n\nI'd love to spend a year in Japan. I've always been fascinated by the way traditional culture and modern technology exist side by side there. Also, it would be a real challenge to learn a language that's so different from Spanish and English."
+    },
+    {
+      "id": "gep-b2-s2",
+      "part": 2,
+      "title": "Long turn",
+      "kind": "longTurn",
+      "instructions_es": "Tienes 1 minuto para preparar y 2 minutos para hablar sobre el tema. Cubre los tres puntos.",
+      "topic": "Describe a decision you made that turned out differently from what you had expected.",
+      "bullets": [
+        "what the decision was and why you made it",
+        "what happened as a result",
+        "what you would do differently now, and why"
+      ],
+      "prep": 60,
+      "talk": 120,
+      "tips_es": [
+        "Usa el minuto de preparación para anotar palabras clave, no oraciones completas.",
+        "Sigue el orden de los puntos para estructurar tu respuesta.",
+        "Incluye una reflexión con condicional 3 o modales en pasado (I should have…, I would have…).",
+        "Si te sobra tiempo, cuenta cómo te sientes hoy sobre esa decisión."
+      ],
+      "useful": [
+        "I'd like to talk about…",
+        "At the time, I expected…",
+        "It turned out that…",
+        "Looking back, …",
+        "If I'd known…, I would have…"
+      ],
+      "model": "I'd like to talk about the time I decided to leave my job at a big bank to join a small start-up. It was about three years ago. At the bank, I had a stable salary and good benefits, but I felt I wasn't learning anything new, and to be honest, I was quite bored. A friend of mine had just founded a company that develops apps for farmers, and when she offered me a position, I accepted almost immediately.\n\nI'd expected the new job to be exciting but also fairly relaxed, because the team was so small. Well, I couldn't have been more wrong. In the first six months, I worked longer hours than ever, and since there was no clear structure, I had to do everything from customer service to accounting. There were times when I wondered whether I'd made a terrible mistake.\n\nIn the long run, though, it turned out to be the best decision I've ever made. I developed skills I would never have learnt at the bank, and I discovered that I really enjoy solving problems under pressure.\n\nLooking back, if I could do it again, I'd still take the job, but I'd ask far more questions first. I should have found out exactly what my responsibilities would be, and I'd probably have negotiated a more realistic schedule. That way, the first few months would have been much less stressful."
+    },
+    {
+      "id": "gep-b2-s3",
+      "part": 3,
+      "title": "Discussion",
+      "kind": "discussion",
+      "instructions_es": "El examinador te hará tres preguntas más abstractas relacionadas con el tema. Responde cada una en alrededor de un minuto, dando tu opinión y justificándola.",
+      "questions": [
+        "Why do you think some people find it so difficult to make important decisions?",
+        "Should young people be allowed to make their own decisions about their education, even if their parents disagree?",
+        "Does technology help us make better decisions, or does it make us too dependent?"
+      ],
+      "prep": 0,
+      "talk": 60,
+      "tips_es": [
+        "Da una opinión clara y justifícala con razones y ejemplos.",
+        "Considera ambos lados antes de concluir.",
+        "Usa expresiones naturales para ganar tiempo (That's a tricky one…).",
+        "Generaliza: habla de la sociedad, no solo de tu experiencia personal."
+      ],
+      "useful": [
+        "That's a tricky one.",
+        "On the one hand, …",
+        "I'd say that…",
+        "It depends on…",
+        "Ultimately, …"
+      ],
+      "model": "I think fear plays a big part. When a decision is important, like choosing a career or moving abroad, people are afraid of getting it wrong and regretting it later. Also, nowadays we have so many options and so much information that it can be overwhelming. You keep thinking there might be a better alternative, so you put the decision off. Personally, I think it helps to accept that no decision is perfect and that most mistakes can be corrected.\n\nThat's a tricky one. On the one hand, young people are the ones who'll have to live with the consequences, so they should have the final say. If someone is forced to study medicine when they really want to study music, they're unlikely to be happy or successful. On the other hand, parents often have more experience and may see risks that teenagers don't. So I'd say the ideal situation is an open conversation, where parents give advice but ultimately respect their children's choice.\n\nI think it does both. On the positive side, we can compare prices, read reviews and check data before deciding, which often leads to better choices. However, I've noticed that many people, including me, rely on apps for things we used to decide ourselves, like which route to take or even what to eat. If we always follow recommendations, we might lose confidence in our own judgement. So technology is useful, but only if we treat it as a tool rather than letting it decide for us."
+    }
+  ]
+}

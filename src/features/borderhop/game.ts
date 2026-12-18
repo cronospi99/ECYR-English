@@ -7,8 +7,12 @@
  * - Gris: todavía no se une a la ruta (ni por el lado de la salida ni por el de la llegada).
  *   Si más adelante otro país lo une, pasa a verde o amarillo.
  * Se gana cuando la salida y la llegada quedan unidas. Hay un número máximo de intentos.
+ *
+ * Ruta óptima = vía continental: primero la que cruza el mar menos veces (cero si hay camino por tierra) y,
+ * entre esas, la de menos países. Los cruces por mar (islas, Groenlandia…) se pueden usar para conectar,
+ * pero un país al que solo se llega con un atajo por mar queda amarillo, no verde.
  */
-import type { World } from './graph';
+import { isSeaLink, type World } from './graph';
 
 export type Mark = 'start' | 'end' | 'green' | 'yellow' | 'gray';
 /** 'free' = modo libre: el profesor elige la salida y la llegada, y no hay límite de intentos. */
@@ -30,10 +34,60 @@ export interface Puzzle {
   dist: number;
   /** Países intermedios de la ruta óptima (= dist − 1). */
   optimal: number;
+  /** Cruces por mar que la ruta óptima no puede evitar (0 si se llega por tierra). */
+  seaHops: number;
   /** Infinity en modo libre: la partida termina solo al llegar o al rendirse. */
   maxGuesses: number;
-  dStart: Map<string, number>;
-  dEnd: Map<string, number>;
+  /** Costo de la ruta óptima (ver routeCosts): cruces por mar × SEA_COST + pasos. */
+  cost: number;
+  cStart: Map<string, number>;
+  cEnd: Map<string, number>;
+}
+
+/** Un cruce por mar pesa más que cualquier rodeo por tierra (el mapa tiene menos de 200 países). */
+export const SEA_COST = 1000;
+const stepCost = (world: World, a: string, b: string) => (isSeaLink(world, a, b) ? SEA_COST + 1 : 1);
+
+/**
+ * Costo de la mejor ruta (vía continental) desde `from` a cada país: cruces por mar × SEA_COST + pasos.
+ * Con `allowed`, solo pasa por esos países. Dijkstra simple: son menos de 200 países.
+ */
+export function routeCosts(world: World, from: string | Iterable<string>, allowed?: Set<string>): Map<string, number> {
+  return dijkstra(world, from, allowed).cost;
+}
+
+function dijkstra(world: World, from: string | Iterable<string>, allowed?: Set<string>, to?: string) {
+  const cost = new Map<string, number>();
+  const prev = new Map<string, string | null>();
+  const done = new Set<string>();
+  for (const s of typeof from === 'string' ? [from] : from) { cost.set(s, 0); prev.set(s, null); }
+  for (;;) {
+    let x: string | null = null, cx = Infinity;
+    for (const [c, v] of cost) if (!done.has(c) && v < cx) { cx = v; x = c; }
+    if (x === null || x === to) break;
+    done.add(x);
+    for (const y of world.adj.get(x) ?? []) {
+      if (done.has(y) || (allowed && !allowed.has(y))) continue;
+      const cy = cx + stepCost(world, x, y);
+      if (cy < (cost.get(y) ?? Infinity)) { cost.set(y, cy); prev.set(y, x); }
+    }
+  }
+  return { cost, prev };
+}
+
+/** La mejor ruta (vía continental) de `from` (uno o varios países) a `to`, o null. Con `allowed`, solo por esos países. */
+export function bestPath(world: World, from: string | Iterable<string>, to: string, allowed?: Set<string>): string[] | null {
+  const { cost, prev } = dijkstra(world, from, allowed, to);
+  if (!cost.has(to)) return null;
+  const path: string[] = [];
+  for (let c: string | null = to; c !== null; c = prev.get(c) ?? null) path.unshift(c);
+  return path;
+}
+
+/** Países en medio por la ruta óptima entre dos países, o null si no se conectan. */
+export function bestBetween(world: World, a: string, b: string): number | null {
+  const c = routeCosts(world, a).get(b);
+  return c == null ? null : Math.max(0, (c % SEA_COST) - 1);
 }
 
 export function bfs(adj: Map<string, Set<string>>, from: string | Iterable<string>, allowed?: Set<string>): Map<string, number> {
@@ -72,13 +126,14 @@ export function shortestPath(adj: Map<string, Set<string>>, from: string | Itera
 }
 
 export function makePuzzle(world: World, start: string, end: string, level: Level = 'normal'): Puzzle {
-  const dStart = bfs(world.adj, start), dEnd = bfs(world.adj, end);
-  const dist = dStart.get(end);
-  if (dist == null) throw new Error(`Border Hop: ${start} and ${end} are not connected`);
-  const optimal = Math.max(0, dist - 1);
+  const cStart = routeCosts(world, start), cEnd = routeCosts(world, end);
+  const cost = cStart.get(end);
+  if (cost == null) throw new Error(`Border Hop: ${start} and ${end} are not connected`);
   if (start === end) throw new Error('Border Hop: start and end are the same country');
+  const dist = cost % SEA_COST, seaHops = Math.floor(cost / SEA_COST);
+  const optimal = Math.max(0, dist - 1);
   const maxGuesses = level === 'free' ? Infinity : optimal + LEVEL_RULES[level].extra;
-  return { start, end, level, dist, optimal, maxGuesses, dStart, dEnd };
+  return { start, end, level, dist, optimal, seaHops, maxGuesses, cost, cStart, cEnd };
 }
 
 /** Partida del modo libre (sin límite de intentos). */
@@ -89,8 +144,9 @@ export function newPuzzle(world: World, level: FixedLevel, rnd: () => number = M
   const codes = [...world.countries.keys()];
   for (let tries = 0; tries < 400; tries++) {
     const start = codes[Math.floor(rnd() * codes.length)];
-    const d = bfs(world.adj, start);
-    const ends = [...d].filter(([, n]) => n - 1 >= min && n - 1 <= max).map(([c]) => c);
+    // routes of the fixed levels go all the way by land: no sea crossing at all
+    const d = routeCosts(world, start);
+    const ends = [...d].filter(([, n]) => n < SEA_COST && n - 1 >= min && n - 1 <= max).map(([c]) => c);
     if (ends.length) return makePuzzle(world, start, ends[Math.floor(rnd() * ends.length)], level);
   }
   throw new Error('Border Hop: no puzzle found');
@@ -113,23 +169,23 @@ export function evaluate(world: World, p: Puzzle, guesses: readonly string[]): B
     else marks.set(g, isOptimal(p, g) ? 'green' : 'yellow');
   }
   const won = fromStart.has(p.end);
-  return { marks, won, route: won ? shortestPath(world.adj, p.start, p.end, S) : null };
+  return { marks, won, route: won ? bestPath(world, p.start, p.end, S) : null };
 }
 
 /** ¿Está el país en alguna ruta óptima entre la salida y la llegada? */
-export const isOptimal = (p: Puzzle, code: string) => (p.dStart.get(code) ?? Infinity) + (p.dEnd.get(code) ?? Infinity) === p.dist;
+export const isOptimal = (p: Puzzle, code: string) => (p.cStart.get(code) ?? Infinity) + (p.cEnd.get(code) ?? Infinity) === p.cost;
 
 /** Una ruta óptima completa (para mostrarla al final). */
-export const optimalRoute = (world: World, p: Puzzle) => shortestPath(world.adj, p.start, p.end) ?? [p.start, p.end];
+export const optimalRoute = (world: World, p: Puzzle) => bestPath(world, p.start, p.end) ?? [p.start, p.end];
 
 /**
- * Pista: el siguiente país de una ruta más corta desde lo que ya está unido a la salida hasta la llegada,
+ * Pista: el siguiente país de la mejor ruta (vía continental) desde lo que ya está unido a la salida hasta la llegada,
  * sin contar los que el estudiante ya dijo.
  */
 export function hint(world: World, p: Puzzle, guesses: readonly string[]): string | null {
   const S = new Set([p.start, p.end, ...guesses]);
   const joined = [...bfs(world.adj, p.start, S).keys()];
-  const path = shortestPath(world.adj, joined, p.end);
+  const path = bestPath(world, joined, p.end);
   return path?.find((c) => !S.has(c)) ?? null;
 }
 

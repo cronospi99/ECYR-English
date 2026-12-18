@@ -1,0 +1,433 @@
+[
+  {
+    "id": "ls-ls-01",
+    "level": "A2",
+    "title": "A coffee farm tour",
+    "context": "You hear a guide talking to visitors at the start of a tour of a coffee farm.",
+    "lines": [
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "Good morning, everyone, and welcome to La Esperanza coffee farm. My name's Carolina, and I'm going to be your guide today."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "The tour takes about two hours. First, we're going to walk through the coffee plants. Please stay on the path, because the ground is quite wet after the rain last night."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "The farm belongs to my family. My great-grandfather bought this land in nineteen twenty-eight, and today we have about forty thousand coffee plants. The weather here is perfect for coffee, with lots of sun in the morning and rain in the afternoon. We sell our coffee to shops in Colombia, the United States and Japan."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "Here in the mountains, we pick the coffee by hand, not with machines. We only pick the red fruit, because the green ones aren't ready yet. A good picker can collect around one hundred kilos in a day."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "After the walk, we're going to visit the drying area. Then, at the end of the tour, you can taste three different kinds of coffee in our small café."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "Oh, and one more thing. If you want to buy some coffee to take home, you can pay by card or in cash at the shop next to the car park."
+      },
+      {
+        "speaker": "Carolina",
+        "voice": "female",
+        "text": "Okay, has everyone got a bottle of water? Great. Let's go!"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "The tour lasts about ___.",
+        "answers": [
+          "two hours",
+          "2 hours"
+        ],
+        "explain_es": "Carolina dice \"The tour takes about two hours\"."
+      },
+      {
+        "text": "Visitors must stay on the path because the ground is ___.",
+        "answers": [
+          "wet",
+          "quite wet"
+        ],
+        "explain_es": "Pide quedarse en el camino \"because the ground is quite wet after the rain last night\"."
+      },
+      {
+        "text": "Carolina's great-grandfather bought the land in ___.",
+        "answers": [
+          "nineteen twenty-eight",
+          "1928",
+          "nineteen twenty eight"
+        ],
+        "explain_es": "Dice \"My great-grandfather bought this land in nineteen twenty-eight\" (1928)."
+      },
+      {
+        "text": "The pickers only collect the ___ fruit.",
+        "answers": [
+          "red"
+        ],
+        "explain_es": "\"We only pick the red fruit, because the green ones aren't ready yet.\" Green es la trampa: esas no están listas."
+      },
+      {
+        "text": "The shop is next to the ___.",
+        "answers": [
+          "car park",
+          "carpark"
+        ],
+        "explain_es": "Se puede comprar café \"at the shop next to the car park\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-02",
+    "level": "B1",
+    "title": "Volunteering with sea turtles",
+    "context": "You hear a student called Felipe talking about his time as a volunteer on a sea turtle project.",
+    "lines": [
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Hi, everyone. I'm Felipe, and last summer I spent six weeks volunteering at a sea turtle project on the Pacific coast of Costa Rica. I want to tell you a bit about it, because some of you might want to apply next year."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "The project protects the nests of two kinds of turtle. Every night, volunteers walk along the beach in small groups, looking for female turtles that come out of the sea to lay their eggs. We had to walk in complete darkness, because white light confuses the turtles. We could only use torches with a red light."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "When we found a nest, we carefully moved the eggs to a hatchery. That's a protected area of the beach with a fence around it. We did that because people used to steal the eggs and sell them at local markets."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "The days were much more relaxed. We usually slept until lunchtime, and in the afternoons we cleaned the beach or taught English to children in the village. Honestly, that was one of my favourite parts."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "The accommodation was very basic. We slept in wooden cabins with no air conditioning, and there was hot water for only an hour a day. So if you need your comforts, this might not be the project for you!"
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "The best moment for me came in my fifth week, when the first baby turtles came out of their eggs. We watched about eighty of them run down to the sea. I'll never forget it."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "If you're interested, the project's website has all the details. The most important thing is to apply before the end of March."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Felipe worked on the project for ___.",
+        "answers": [
+          "six weeks",
+          "6 weeks"
+        ],
+        "explain_es": "Al inicio dice \"I spent six weeks volunteering\"."
+      },
+      {
+        "text": "At night, volunteers could only use torches with ___.",
+        "answers": [
+          "a red light",
+          "red light",
+          "red lights"
+        ],
+        "explain_es": "La luz blanca confunde a las tortugas, por eso \"We could only use torches with a red light\"."
+      },
+      {
+        "text": "The volunteers moved the eggs to a ___ to protect them from thieves.",
+        "answers": [
+          "hatchery"
+        ],
+        "explain_es": "\"We carefully moved the eggs to a hatchery\", una zona protegida con cerca, porque la gente robaba los huevos."
+      },
+      {
+        "text": "There was hot water for only ___ a day.",
+        "answers": [
+          "an hour",
+          "one hour",
+          "1 hour"
+        ],
+        "explain_es": "Dice \"there was hot water for only an hour a day\"."
+      },
+      {
+        "text": "The first baby turtles appeared in Felipe's ___.",
+        "answers": [
+          "fifth week",
+          "5th week"
+        ],
+        "explain_es": "\"The best moment for me came in my fifth week, when the first baby turtles came out of their eggs.\" Ochenta (eighty) es el número de tortuguitas, no la semana."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-03",
+    "level": "B1",
+    "title": "Finding a part-time job",
+    "context": "You hear a careers adviser giving a talk to university students about part-time work.",
+    "lines": [
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Good afternoon, and thanks for coming to this session on finding part-time work while you study. I'm Rachel, from the careers office."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Let's start with the question I hear most often: how many hours can you work without your studies suffering? Our advice is no more than fifteen hours a week during term time. Students who work more than that often find their marks start to drop."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "So where should you look? A lot of students only think of cafés and shops, but the university itself is actually one of the biggest employers in town. There are jobs in the library, the sports centre and the student union, and they're usually happy to work around your timetable."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "When you apply, remember that your CV should be no longer than one page. Employers spend just a few seconds looking at each one, so put your most relevant experience at the top."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Another tip: don't ignore volunteering. Even unpaid work shows employers that you're reliable, and it's a great way to build confidence before you apply for paid jobs."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Now, a word about money. Before you accept a job, check exactly how and when you'll be paid. Some places pay every two weeks, others once a month, and that makes a big difference when you're planning your budget."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Finally, if you'd like help with your CV, you can book a free appointment with one of our advisers. The easiest way is through the student app. Our office is in the main building, on the ground floor, opposite the bookshop."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Right, are there any questions?"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "During term time, Rachel recommends working no more than ___ a week.",
+        "answers": [
+          "fifteen hours",
+          "15 hours"
+        ],
+        "explain_es": "\"Our advice is no more than fifteen hours a week during term time.\""
+      },
+      {
+        "text": "According to Rachel, one of the biggest employers in town is ___.",
+        "answers": [
+          "the university",
+          "university"
+        ],
+        "explain_es": "Dice \"the university itself is actually one of the biggest employers in town\". Los cafés y tiendas son la trampa: es donde los estudiantes suelen buscar."
+      },
+      {
+        "text": "A CV should be no longer than ___.",
+        "answers": [
+          "one page",
+          "1 page"
+        ],
+        "explain_es": "\"Your CV should be no longer than one page.\""
+      },
+      {
+        "text": "Volunteering is a good way to build ___ before applying for paid jobs.",
+        "answers": [
+          "confidence"
+        ],
+        "explain_es": "Dice que el voluntariado \"is a great way to build confidence before you apply for paid jobs\"."
+      },
+      {
+        "text": "The easiest way to book an appointment with an adviser is through ___.",
+        "answers": [
+          "the student app",
+          "student app"
+        ],
+        "explain_es": "\"The easiest way is through the student app.\" El edificio principal es la ubicación de la oficina, no la forma de reservar."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-04",
+    "level": "B2",
+    "title": "Why cities get so hot",
+    "context": "You hear part of a university lecture about heat in cities.",
+    "lines": [
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "Good morning. Today I want to look at something most of you have experienced without necessarily having a name for it: the urban heat island effect."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "Put simply, cities tend to be noticeably warmer than the countryside around them. On a calm summer night, the difference can be as much as seven degrees. Interestingly, the effect is often stronger at night than during the day, because the buildings and roads that absorbed heat in the afternoon slowly release it after sunset."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "So what causes it? Three factors stand out. The first is the materials we build with."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "Asphalt and concrete store far more heat than soil or grass. The second is the lack of vegetation. Trees cool the air around them, partly by providing shade and partly through a process called evapotranspiration, which is essentially the plant equivalent of sweating."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "And the third factor is waste heat from human activity. Air conditioners, vehicles and factories all pump warmth directly into the streets."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "Why does this matter? Well, beyond simple discomfort, heat is a serious health risk. During heatwaves, hospital admissions rise sharply, and the people most affected tend to be elderly residents and those living in poorly ventilated housing. There's also an energy cost, because hotter cities use more air conditioning, which, ironically, makes the problem worse."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "The good news is that cities can do quite a lot about it. Medellín is a frequently cited example. A few years ago, the city created a network of what it calls green corridors, planting trees and gardens along roads and streams. Studies suggest temperatures in some of those areas have dropped by around two degrees."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "Other cities have experimented with cool roofs. These are simply roofs painted white or covered with reflective material, so that they bounce sunlight back instead of absorbing it."
+      },
+      {
+        "speaker": "Dr. Ruiz",
+        "voice": "male",
+        "text": "For next week, I'd like you to read the case study on your reading list and come prepared to discuss which of these solutions would work best in a city you know well."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "On a calm summer night, a city can be up to ___ warmer than the countryside around it.",
+        "answers": [
+          "seven degrees",
+          "7 degrees"
+        ],
+        "explain_es": "\"On a calm summer night, the difference can be as much as seven degrees.\" Los dos grados corresponden a la reducción lograda en Medellín."
+      },
+      {
+        "text": "Besides providing shade, trees cool the air through a process called ___.",
+        "answers": [
+          "evapotranspiration"
+        ],
+        "explain_es": "\"partly through a process called evapotranspiration\", que compara con el sudor de las plantas."
+      },
+      {
+        "text": "Air conditioners, vehicles and factories produce ___, the third cause of the effect.",
+        "answers": [
+          "waste heat"
+        ],
+        "explain_es": "\"the third factor is waste heat from human activity. Air conditioners, vehicles and factories...\""
+      },
+      {
+        "text": "Medellín has created a network of ___ by planting trees and gardens along roads and streams.",
+        "answers": [
+          "green corridors"
+        ],
+        "explain_es": "\"the city created a network of what it calls green corridors, planting trees and gardens along roads and streams\"."
+      },
+      {
+        "text": "Cool roofs are painted white or covered with ___.",
+        "answers": [
+          "reflective material"
+        ],
+        "explain_es": "\"roofs painted white or covered with reflective material\", para que reflejen la luz del sol."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-05",
+    "level": "C1",
+    "title": "Returning museum objects",
+    "context": "You hear a museum curator giving a talk about returning objects to their countries of origin.",
+    "lines": [
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Thank you all for coming. When I started working as a curator, the question of returning objects to their countries of origin was something museums discussed, if at all, behind closed doors. Today it's on the front pages, and frankly, I think that shift is overdue."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Let me begin with a distinction that often gets lost in public debate. There's a difference between objects acquired through outright theft or military force and those that changed hands through trade, however unequal that trade may have been. Both raise ethical questions, but the legal frameworks that apply to them are quite different, and conflating the two tends to make the conversation more heated without making it any clearer."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Now, the traditional argument against returning objects has been that large museums act as universal museums, places where anyone can see the art of the whole world side by side. I don't dismiss that idea entirely. But it rests on an assumption that's increasingly hard to defend, namely that the people whose heritage is on display are able to travel to London or Paris to see it. For many of them, visa restrictions alone make that virtually impossible."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "What's encouraging is that the practical objections have largely fallen away. Ten years ago, we'd often hear that the receiving country lacked suitable facilities. In a number of recent cases, the new museums built to house returned collections are technically more advanced than the institutions the objects came from."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "That said, returning an object isn't simply a matter of putting it in a crate. The most successful returns I've been involved in began with what I'd call shared research: curators from both institutions studying the objects together, often for several years, before any decision was made. That process builds trust, and it often reveals that our own records were incomplete or simply wrong."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "There's also the question of what we, as curators, owe the public in the meantime. My view is that, at the very least, labels should state plainly how an object entered the collection. Visitors are perfectly capable of handling an uncomfortable history. What undermines trust is the sense that something's being hidden."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "I'll stop there and take your questions."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "The speaker thinks that the public attention now given to this issue is ___.",
+        "answers": [
+          "overdue"
+        ],
+        "explain_es": "Dice que antes se hablaba a puerta cerrada y que hoy está en primera plana: \"I think that shift is overdue\"."
+      },
+      {
+        "text": "She says that conflating theft and unequal trade makes the debate more ___ but no clearer.",
+        "answers": [
+          "heated"
+        ],
+        "explain_es": "\"conflating the two tends to make the conversation more heated without making it any clearer\"."
+      },
+      {
+        "text": "For many people, ___ make it virtually impossible to visit museums in London or Paris.",
+        "answers": [
+          "visa restrictions"
+        ],
+        "explain_es": "\"For many of them, visa restrictions alone make that virtually impossible.\""
+      },
+      {
+        "text": "The most successful returns began with a process she calls ___.",
+        "answers": [
+          "shared research"
+        ],
+        "explain_es": "\"began with what I'd call shared research\": curadores de ambas instituciones estudiando juntos los objetos."
+      },
+      {
+        "text": "In her view, labels should state plainly how each object ___.",
+        "answers": [
+          "entered the collection"
+        ],
+        "explain_es": "\"labels should state plainly how an object entered the collection\"."
+      }
+    ]
+  }
+]

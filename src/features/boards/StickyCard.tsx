@@ -13,6 +13,7 @@ export const PAPER_INK = '#1f1f24';
 export function authorLabel(c: LiveCard, names: boolean): string | null {
   if (c.by_teacher) return 'Teacher';
   if (c.mine) return 'You';
+  if (c.guest) return names ? `${c.guest} · guest` : null;
   return names ? c.author_name || 'Student' : null;
 }
 

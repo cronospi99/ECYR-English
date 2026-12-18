@@ -36,6 +36,461 @@ Sin pasos en Supabase.
     «larguísimas» (12 o más países en medio). La más larga es
     Lesotho → Nueva Zelanda, con 17 países en medio. Hay rutas desde los
     seis continentes.
+DICIEMBRE 2026 — PHRASAL VERB ROULETTE: VUELVEN LOS EMOJIS
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- La ruleta de phrasal verbs vuelve a mostrar sus emojis originales (🏆 🎰 🧰 🎲 🎯
+  🔊 🎵 🇪🇸, medallas, botones de ayuda, etc.). El cambio de iconos SVG del 13 de
+  diciembre los había reemplazado por dibujos en este juego; solo se revirtió aquí,
+  el resto de la app conserva sus iconos.
+
+
+======================================================================
+DICIEMBRE 2026 — WEAR THEM! SOLO ROCKETBOX, MÁS ACCESORIOS, PORTADAS Y ZOOM
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Wear Them! usa siempre la persona 3D Rocketbox con su ropa 3D (ya no hay botón beta).
+  Se quitaron los personajes y las prendas dibujados por código de este modo.
+- Vestir es instantáneo: la prenda aparece puesta, sin el fundido que se veía raro.
+- Ropa mejor modelada: sin huecos ni solapa en la espalda, bufanda más gruesa, botas
+  nuevas, gafas nuevas (montura, bisagras y patillas), corbata con punta en V que va
+  siempre por encima de la camisa y gorra con la visera cosida a la copa.
+- Tarjetas de opciones: cada tarjeta muestra la misma prenda 3D que se pone al personaje.
+  Las palabras del modo (Wear Words) usan esas mismas imágenes (public/visuals/wear/,
+  se regeneran con scripts/rocketbox/make-word-icons.mjs).
+- Accesorios nuevos: pulsera (bracelet), corbatín (bow tie), diadema (headband) y
+  mochila (backpack / UK rucksack). Con la mochila el personaje se da la vuelta para
+  mostrarla.
+- Portadas de Find Them! y Where is It! con el estilo de su tarjeta en el catálogo.
+- Where is It!: zoom con la rueda del ratón, pellizco y botones + y − (hasta 3x); con
+  zoom, se arrastra para moverse por la escena.
+- Where is It!: los objetos que caen sobre sillas y sillones quedan en el cojín y ya no
+  atraviesan los brazos del mueble (antes un sombrero salía "ON" metido en el brazo).
+
+
+======================================================================
+DICIEMBRE 2026 — B2 UNIDAD 3: ADJETIVOS COMPUESTOS CON GUION
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio: todo lo nuevo va después de lo que ya había. El tema se tomó de una
+infografía que mandó Esteban, solo como referencia del tema; explicación,
+ejemplos, diálogos y ejercicios son originales.
+
+- Unidad 3 de B2 ("Exploring new cities") gana un punto de gramática nuevo,
+  "Compound adjectives with hyphens", después de "Order of modifiers"
+  (grammar-plus-b2.js): cómo el guion cambia el sentido (an old-book shop /
+  an old book shop), seis patrones para describir lugares (a ten-minute
+  walk, tree-lined, family-run, award-winning, world-famous, red-roofed),
+  sustantivo en singular (a five-year-old girl), sin guion después del
+  verbo (the square is well known) y nunca con adverbios en -ly.
+- Trae explicación, tabla, errores típicos, ejercicio guiado con
+  respuestas, 2 diálogos con voz, 2 diagramas y 3 apoyos visuales
+  (aids/drills/explainers/diagrams/dialogues-b2.json, clave B2-3-3).
+- Test de la unidad: 5 preguntas nuevas. Dinámicas: 1 nueva. Speaking: 1
+  tema nuevo. Class Wars: 6 preguntas nuevas de la unidad 3 (373 en total).
+- Solo se regeneró la unidad 3 en level-b2.json, para no perder los ajustes
+  a mano de la unidad 7.
+- Segunda entrega (mismo día): el tema pasa de 6 a 9 patrones (se separan
+  adjetivo + sustantivo, adjetivo + -ing, sustantivo + -ing, adverbio +
+  participio y adjetivo + participio) en las fórmulas y en la tabla.
+- Tablero visual nuevo "Build a compound adjective" en el paso Understand
+  (src/features/learn/unit/boards/): cada clase de palabra con su color,
+  fórmula A + B en bloques, los 9 patrones agrupados por la última pieza,
+  ejemplos propios que se oyen al tocarlos y 3 reglas clave. El registro
+  boards/index.tsx sirve para darle tablero a otros puntos.
+- Class Wars: 3 preguntas más de la unidad 3 (376 en total).
+
+======================================================================
+DICIEMBRE 2026 — CLASS SCREEN: TEMPORIZADORES CON HISTORIA (BOMBA, HUEVO Y MÁS)
+======================================================================
+
+Cinco estilos nuevos en el temporizador de Class Screen (engranaje del widget →
+Timer style, o el botón de paleta para pasar de un estilo al siguiente). Cada uno
+cambia mientras corre el tiempo y tiene un final propio al llegar a cero. Al elegir
+uno, el sonido de alarma cambia solo al suyo (se puede cambiar en Alarm sound);
+al volver a un estilo clásico, la alarma vuelve a la campana.
+
+- Atomic bomb: bomba con pantalla LED roja y mecha encendida que se consume con
+  el tiempo. Al final: destello, onda expansiva y hongo nuclear con "BOOM!".
+  Sonido "Nuclear blast": chasquido, estallido grave y retumbo largo (suena 2 veces).
+- Egg: huevo con cara sobre una sartén; el fuego crece, al huevo le salen grietas
+  y suda al final. Al acabar se rompe la cáscara y queda un huevo frito sonriente
+  con vapor. Sonido "Frying egg": crac, "ding" y chisporroteo (3 veces).
+- Rocket: cohete en la plataforma con luces de cuenta regresiva en la torre; en los
+  últimos segundos echa humo y al acabar despega. Sonido "Rocket launch" (2 veces).
+- Balloon: globo que se va inflando; al final explota con confeti y "POP!".
+  Sonido "Balloon pop" con corneta de fiesta (4 veces).
+- Popcorn: las palomitas van llenando la caja; al final se desborda. Sonido de
+  palomitas reventando y "ding" (4 veces).
+
+Los 7 estilos anteriores y sus sonidos (campana, sirena, pitido) siguen igual.
+Todo está dibujado en SVG y los sonidos se generan con Web Audio (sin archivos de
+audio ni licencias). Con "reducir movimiento" activado se ven los dibujos finales
+sin animación. Archivos: src/features/screen/widgets/timerFacesThemed.tsx (nuevo),
+timerFaces.tsx, Timer.tsx y alarmSounds.ts.
+
+
+======================================================================
+DICIEMBRE 2026 — MURO EN VIVO: MÁS TEXTO, FORMAS LIBRES E INVITADOS CON TODO
+======================================================================
+
+PASO EN SUPABASE: pegar supabase/migrations/28_live_board_freedom.sql en
+Supabase → SQL Editor → Run (también está dentro de supabase/setup.sql). Es
+re-ejecutable y no borra ni cambia tarjetas existentes: solo amplía límites y
+agrega la columna guest_likers. Mientras no se aplique, la app sigue funcionando
+con los límites de antes (280 caracteres, tamaños 120–600 × 80–600) y los likes
+de invitados responden "turn on once the teacher updates the board".
+
+- Tarjetas hasta 1000 caracteres (antes 280). El editor hace scroll si el texto es
+  largo.
+- Tamaños más libres: ancho 60–1200 y alto 40–1000 (antes 120–600 × 80–600).
+  Además de la esquina, cada tarjeta seleccionada tiene una barra en el borde
+  derecho (solo ancho) y otra abajo (solo alto). Pasos finos de 5 px (antes 10);
+  con el teclado, flechas = 5 px y Shift + flechas = 20 px. Los círculos y rombos
+  solo se vuelven perfectos si están casi cuadrados (8 px, antes 20).
+- Invitados (QR sin cuenta) con las mismas libertades que los registrados: dibujar
+  (el dibujo viaja en partes por el servidor en vivo), cambiar forma y tamaño de sus
+  tarjetas, flechas propias (crear, editar, borrar), likes (con la migración 28) y
+  elegir el lugar de la tarjeta. 40 tarjetas y 60 flechas por invitado, una
+  publicación por segundo. Siguen sin poder tocar lo de otros. El docente borra los
+  tableros a mano cuando quiera.
+- Las flechas de invitados quedan guardadas como del docente en la base; el
+  navegador del docente recuerda de qué invitado es cada una.
+
+======================================================================
+DICIEMBRE 2026 — MURO EN VIVO: SEGUNDO QR PARA INVITADOS (SIN CUENTA)
+======================================================================
+
+Sin pasos en Supabase (no hay migración). No se borró ni cambió contenido.
+
+- En la barra de arriba del muro, el docente tiene dos botones de QR: "Registered"
+  (estudiantes con cuenta, igual que antes) y "Guests" (invitados sin cuenta). El QR
+  de invitados lleva a /board-guest/<código>. La ventana del QR tiene un selector para
+  cambiar de un modo al otro, cuenta los invitados conectados y un botón "Turn off".
+- Usa el mismo servidor en tiempo real de los juegos en vivo (English Racers, Class
+  Wars): la pantalla del docente es el anfitrión de la sala y guarda las tarjetas de
+  los invitados con su propia sesión, marcadas con el nombre del invitado (marca
+  invisible al inicio del texto). Todos ven la tarjeta como del invitado.
+- El invitado escribe un nombre y entra. Al entrar ve una invitación a crear cuenta
+  gratis (opcional, "Maybe later"), y un chip "Guest" arriba para volver a verla.
+  El enlace de registro abre /profile en modo "crear cuenta" y vuelve al muro.
+- Límites del invitado: solo texto (sin dibujos), sin likes, flechas ni cambiar
+  tamaño; 20 tarjetas por sesión, una cada 2,5 s; hasta 60 invitados; solo puede
+  editar o borrar sus tarjetas; funciona solo mientras el muro del docente está
+  abierto; su progreso y XP no se guardan. Si el muro oculta nombres, los nombres de
+  invitados también se ocultan.
+
+======================================================================
+DICIEMBRE 2026 — BORDER HOP: LA MEJOR RUTA VA POR TIERRA Y BURBUJA OPCIONAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos, audios ni preguntas).
+
+- La ruta óptima (verde) siempre va por tierra. Cruzar el mar o pasar por islas se
+  puede, pero queda en amarillo cuando existe un camino por tierra (ej.: de Canadá a
+  Dinamarca la mejor ruta baja por América y cruza por Brasil y la Guayana Francesa,
+  nunca por Groenlandia). Solo cuando no hay camino por tierra (islas como Cuba,
+  Japón o Nueva Zelanda) se cuentan los cruces de mar inevitables, los menos posibles.
+- Cuentan como tierra: todas las fronteras del mapa (Francia–Brasil por la Guayana,
+  Egipto–Israel...), España–Marruecos (Ceuta y Melilla), Reino Unido–Francia (Eurotúnel)
+  y Dinamarca–Suecia (puente de Øresund). Los niveles aleatorios solo dan rutas por
+  tierra; el modo libre deja elegir cualquier par.
+- Las pistas y la ruta que se muestra al final también van por tierra. En el planeta,
+  los cruces de mar se ven como arcos más altos, finos y azul claro.
+- Al elegir un país ya no se abre la tarjeta completa: aparece una burbuja junto al
+  país en el planeta, que lo sigue al girar. Tocarla (ratón o dedo) abre el dato curioso
+  y el reto; "Siguiente turno" sigue sin abrirla. En celular no se abre el teclado
+  mientras la burbuja espera, para no tapar el mapa.
+- El planeta queda siempre con el norte arriba: al arrastrarlo gira alrededor del eje de
+  la Tierra y sube o baja sin pasar de los polos, así que ya no se voltea de cabeza.
+  El zoom sigue igual. Nuevo botón de brújula (abajo a la derecha del planeta) que lo
+  vuelve a encuadrar en la ruta, con el norte arriba y a la distancia normal.
+
+======================================================================
+DICIEMBRE 2026 — ROPA 3D EN WEAR THEM! (BETA), CÁMARA LIBRE Y GENTE MÁS NATURAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Wear Them! sigue igual que antes (2D). La ropa 3D sobre personajes Rocketbox se prueba
+  con el botón "Probar ropa 3D (beta)".
+- Ropa 3D: no se ve la ropa original del personaje; las capas no se atraviesan (abrigo
+  sobre suéter, falda bajo el impermeable, botas bajo el pantalón); costura limpia en la
+  cadera del abrigo; gorro, bufanda con flecos, mitones con pulgar y botas de invierno.
+- Find Them!: la cámara gira en cualquier dirección. Botón "Arrastrar: mover / girar":
+  con "girar", un dedo (o el ratón) da la vuelta al lugar y lo inclina. También dos dedos
+  (girar e inclinar), clic derecho, teclas Q/E y R/F, botones de girar, vista desde el
+  suelo y brújula para volver al norte.
+- Find Them!: la gente camina con recorridos largos y curvas suaves, cada uno a su ritmo,
+  sigue a quien va delante en vez de chocar, rodea a quienes conversan y voltea la cabeza
+  para mirar a quien pasa.
+
+======================================================================
+DICIEMBRE 2026 — PERSONAJES REALISTAS, SEGUNDA ETAPA: FIND THEM! Y WEAR THEM!
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios): el Find Them!
+clásico sigue igual, ahora detrás del botón "Modo clásico".
+
+- Find Them! abre en el modo realista. Cinco lugares, cada uno con varias preguntas
+  antes de pasar al siguiente: parque, feria, parque de diversiones (rueda de la
+  fortuna), hospital y colegio. Multitud grande: 56 personas (34 en celulares y
+  equipos sencillos), así cuesta encontrar a la persona.
+- Las personas ya no se atraviesan entre sí ni atraviesan bancos, árboles o muros
+  (evitan obstáculos y se separan). Suelo con texturas de pasto, adoquín y baldosa.
+  Árboles nuevos (tronco, ramas y copas de hojas, no esferas).
+- 26 personajes Rocketbox (antes 4), con 21 animaciones (caminar, sentarse, hablar,
+  foto, teléfono, aplaudir…).
+- Wear Them!: el personaje es ahora un Rocketbox en 3D y la ropa son prendas 3D que se
+  ajustan a su cuerpo y se mueven con él (camiseta, jean, falda, abrigo, chaqueta de
+  plumas, impermeable, gorros, gafas, bufanda, guantes, botas, bolso, paraguas…), con
+  telas por material (punto, jean, lana, cuero, plumón, paja, metal). La prenda nueva
+  aparece tejiéndose; la cámara se acerca a esa parte del cuerpo y se puede girar al
+  personaje arrastrando. Si el dispositivo no puede con el 3D, se ve la imagen de antes.
+- Detalle técnico: docs/rocketbox.md.
+
+======================================================================
+DICIEMBRE 2026 — WHERE IS IT?: ACABADO VISUAL MÁS FINO (LUZ, SOMBRAS, BORDES)
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos, audios, ejercicios ni la
+lógica de las preposiciones); solo el render 3D (src/features/whereisit/gfx/).
+
+- Celular: ahora hay sombras reales de los muebles, árboles y juegos (antes
+  todo parecía flotar). El mapa de sombras se dibuja solo cuando cambia algo
+  (escena nueva, puertas que se abren), así que casi no cuesta por cuadro.
+  En Android los bordes salen suavizados (MSAA); en iPhone sigue igual.
+- Todos los equipos: sombra suave donde el piso se junta con las paredes y en
+  las esquinas, y la luz rebotada toma el color de cada lugar (pared, piso,
+  cielo), así las habitaciones se ven más reales y menos planas.
+- Computador: oclusión ambiental (GTAO) bajo los muebles y en los pliegues,
+  bordes con MSAA y una viñeta suave. Si el computador no aguanta (~25 fps
+  mientras algo se mueve), el efecto se apaga solo.
+- Para pruebas: ?wiifx=off (sin oclusión), ?wiifx=lite (modo celular en
+  computador), ?wiifx=hq (oclusión aunque el equipo sea lento).
+
+======================================================================
+DICIEMBRE 2026 — PERSONAJES REALISTAS (ROCKETBOX), PRUEBA EN FIND THEM!
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos ni audios) ni el Find Them! clásico.
+
+- Nuevo modo de prueba "Personajes realistas (beta)" en Find Them!
+  (/games/find-them/realistic): una plaza 3D con cuatro personas de Microsoft
+  Rocketbox (MIT) animadas; el estudiante escucha y toca a quien se describe.
+  No da XP.
+- Modelos en public/models/rocketbox/ (cada uno < 1 MB), generados con
+  npm run models:rocketbox. Módulo reutilizable en src/lib/characters/.
+- Detalle, cifras y cómo escalar a los 117 personajes: docs/rocketbox.md.
+
+======================================================================
+DICIEMBRE 2026 — REGISTRO DE ERRORES: PÁGINAS CAÍDAS TRAS PUBLICAR Y CON EL TRADUCTOR
+======================================================================
+
+Sin pasos en Supabase. No se tocó contenido (textos ni audios).
+
+- Pestañas abiertas antes de publicar una versión ("Failed to fetch dynamically
+  imported module", "Importing a module script failed"): cada publicación
+  escribe /version.json; la app lo consulta al volver a la pestaña y cada 5
+  minutos, y al cambiar de página con una versión nueva publicada carga la
+  página completa. Si un archivo falta, se reintenta o se recarga sola sin
+  mostrar la página caída. Con conexión lenta el service worker ya no sirve
+  la copia vieja en esa recarga (era lo que dejaba el error a la vista).
+- "insertBefore" / "removeChild" en Perfil y YouDraw: el traductor del
+  navegador cambia el texto por debajo de React; src/lib/domGuard.ts evita
+  que eso tumbe la página. El registro marca "[translated]" cuando pasa.
+- Admin → Errores: los fallos de archivos se agrupan en uno solo, lo ya
+  corregido pasa a "Corregidos y resueltos" (vuelve arriba si se repite en
+  una versión nueva) y cada error se puede marcar como resuelto. Las fallas de
+  conexión y de pestañas viejas ya no se registran como errores de la app.
+
+
+======================================================================
+DICIEMBRE 2026 — EXÁMENES INTERNACIONALES: LINGUASKILL Y GEP, Y TOEFL E iTEP AL NIVEL DEL IELTS SIMULATOR
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto ni audio de TOEFL
+ni de iTEP: allí solo cambió el código. Todo el contenido nuevo es original.
+
+- Linguaskill (/linguaskill): Reading y Listening adaptativos por testlets
+  (empiezan en B1 y suben o bajan según el desempeño), con puntaje en la
+  escala Cambridge (82–180+) y gráfica del recorrido de niveles. Práctica
+  por tipo de tarea (8 de Reading, 6 de Listening) en sets por nivel A1–C1.
+  Writing (email y ensayo, 55 min, 25/75) y Speaking (warm-up sin nota,
+  Presentation, Summary y discusión, Recommendation, Argument).
+- GEP (/gep): se eligió GEP English Exams de Global Language Training,
+  avalado por el Ministerio de Educación de Colombia (no el GEPT de Taiwán).
+  Niveles A1–C1. Examen estándar (Listening, Reading, Language Use, cada uno
+  de 0 a 100) y extendido (más Writing y Speaking), con bandas Distinction,
+  Merit, Pass y por debajo del nivel. El reparto de preguntas por sección es
+  diseño de ECYR y se dice así en la app.
+- Examinador IA por criterios (src/lib/examiner.ts), como el del IELTS
+  Simulator: banda 0–5 por criterio oficial, frases marcadas en el texto,
+  correcciones y una versión un nivel más alto. Lo usan Linguaskill, GEP,
+  TOEFL e iTEP. El docente ve el informe en el trabajo del estudiante.
+- TOEFL e iTEP: escritura, habla y el simulacro de iTEP pasan del corrector
+  anterior al examinador por criterios con el informe completo.
+- Historial y gráfica de progreso por examen (src/store/examHistory.ts),
+  sincronizado con la nube, en los cuatro centros de examen. La página de
+  Exámenes internacionales compara ahora IELTS, TOEFL, iTEP, Linguaskill y GEP.
+- Piezas compartidas nuevas en src/features/examkit/ (ObjectiveRun, ui,
+  blocks, CriteriaReport, ExamProgress).
+
+======================================================================
+DICIEMBRE 2026 — C1 GUIADO POR PASSAGES 2: NÚMERO DE CLASE, GRAMÁTICA, VOCABULARIO Y ESCRITURA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Número de clase: cada unidad de C1 muestra sus clases como en A1–B2
+  (6 por unidad, clases 1 a 72: unidad 1 = clases 1–6 … unidad 12 = 67–72).
+  Se ven en la portada de la unidad, en el libro interactivo ("CLASSES") y
+  en el mezclador, que ahora busca por número de clase ("Class mixer").
+  Las páginas del libro se conservan en los datos.
+- Gramática nueva (grammar-plus-c1.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 3 diálogos y 3 preguntas de test:
+  1. Unidad 9: oraciones reducidas con whenever, wherever, when y where
+     (whenever possible, where applicable, when in doubt).
+  2. Unidad 10: get-passive y pasivas en respuestas cortas.
+  3. Unidad 11: adjetivos compuestos con participio (heartbroken,
+     homemade, hand-picked) y su comparativo.
+- Class Wars: 12 preguntas nuevas de esos tres temas (361 en total).
+- Banco de vocabulario: 36 lecciones nuevas (c1-vb-48 a c1-vb-83), tres por
+  unidad: los dos grupos de vocabulario de cada unidad del libro y una
+  lección de expresiones útiles para hablar (opinar, desconfiar, sugerir
+  mejoras, pedir consejo, etc.). Sin palabras repetidas con otras lecciones
+  o niveles (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: thesis statement, creencia personal con ejemplos, resumen,
+  reafirmar la tesis, reseña de película, comparar y contrastar, experiencia
+  personal, apoyar una opinión, ensayo de clasificación, texto persuasivo,
+  perfil biográfico y carta formal. Cada una con modelo original y criterios.
+  El enunciado de las tareas respeta los saltos de párrafo.
+
+======================================================================
+DICIEMBRE 2026 — B2 GUIADO POR PASSAGES 1: GRAMÁTICA, VOCABULARIO Y ESCRITURA QUE FALTABAN
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio existente: todo lo nuevo va después de lo que ya había. El libro se
+usó solo como guía de temario; explicaciones, ejemplos, diálogos, lecturas
+modelo y ejercicios son originales.
+
+- Gramática nueva (grammar-plus-b2.js), cada punto con explicación, apoyos
+  visuales, diagrama, ejercicio guiado, 2 diálogos y 3 preguntas de test:
+  1. Unidad 1: Pros and cons (the downside of…, the trick to… + gerund).
+  2. Unidad 5: Reported speech (afirmaciones, preguntas y peticiones), el
+     tema central del libro que no estaba en el B2.
+  3. Unidad 11: Short conditionals (if so, if not).
+- Class Wars: 14 preguntas nuevas de esos tres temas (367 en total).
+- Banco de vocabulario: 25 lecciones nuevas (b2-vb-68 a b2-vb-92, 325
+  palabras y expresiones), todas ligadas a su unidad: personalidades,
+  tipos de familia, ciudades y calidad de vida, sueño, estilos de
+  conversación, noticias, tecnología, creatividad, encajar, quejas, valores,
+  vivir en el exterior, y expresiones útiles para especular, dar consejos,
+  empezar y terminar conversaciones, contar historias, opinar, quejarse con
+  cortesía, etc. Sin palabras repetidas con otras lecciones o niveles
+  (audit:vocab-bank sin errores).
+- Escritura: 12 tareas nuevas, una por unidad, con la destreza de escritura
+  del libro: topic sentences, brainstorming, mind map, topic sentences
+  efectivas, outline, narración, reseña de producto, nuevos párrafos,
+  supporting statements, mensaje de queja, thesis statement y conclusiones
+  con conectores. Cada una con modelo original y criterios.
+
+======================================================================
+DICIEMBRE 2026 — B2 UNIDAD 10: OMISIÓN DE PRONOMBRES RELATIVOS Y DOS TEMAS NUEVOS
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún texto, ejercicio ni
+audio de la unidad: todo lo nuevo va después de lo que ya había.
+
+- Unidad 10 de B2 ("The art of complaining") gana tres puntos de gramática,
+  agregados en public/modules/books/grammar-plus-b2.js:
+  1. Omitting relative pronouns: cuándo se puede quitar who/that/which
+     (cuando es objeto de la cláusula) y cuándo no (cuando es sujeto).
+  2. Present continuous with always for annoying habits ("He's always
+     leaving the lights on"): encaja con el tema de la unidad (molestias
+     del día a día) y no estaba en ningún nivel.
+  3. Softening a complaint: seem and appear ("There seems to be a
+     mistake"): la forma educada de quejarse, que tampoco estaba.
+- Cada punto trae explicación, ejemplos, errores típicos, ejercicio guiado
+  con respuestas, diálogo con voz, diagrama y apoyos visuales (archivos
+  aids/drills/explainers/diagrams/dialogues-b2.json).
+- Test de la unidad: 9 preguntas nuevas (de 5 a 14). Dinámicas de clase: 2
+  nuevas. Speaking: 1 tema nuevo. Class Wars: 12 preguntas nuevas de la
+  unidad 10.
+- grammar-plus-b2.js ahora también puede sumar dinámicas y temas de
+  speaking a una unidad, sin reemplazar los del libro.
+- Nota: el JSON generado de B2 tiene ajustes hechos a mano en la unidad 7
+  que no están en el libro fuente; solo se regeneró la unidad 10 para no
+  perderlos.
+
+======================================================================
+DICIEMBRE 2026 — WHERE IS IT: ESPACIO DEBAJO DE LA CAMA Y HABITACIONES VIVIBLES
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró ningún ejercicio, texto ni
+audio: solo se movieron muebles dentro de cada habitación.
+
+- La cama ahora va sobre patas, con el espacio de abajo abierto (antes un
+  panel llegaba hasta el piso): lo que se pone "under the bed" cabe y se ve.
+- Sala: el sillón queda junto al sofá, el cuadro encima del sofá, la mesa de
+  centro delante y la caja de juguetes en la esquina.
+- Cuarto: cama centrada bajo la ventana con la lámpara y la mesa de noche a
+  los lados, cómoda junto al clóset y escritorio contra la pared.
+- Baño: el inodoro va contra la pared, entre la bañera y el lavamanos, con el
+  gabinete encima.
+- Oficina: el escritorio va contra la pared bajo el tablero, con la caneca al
+  lado.
+- Cocina: la caneca va entre el lavaplatos y la nevera.
+
+======================================================================
+DICIEMBRE 2026 — BORDER HOP: HOPPY IGUAL A LA PORTADA
+======================================================================
+
+Sin pasos en Supabase. Solo cambia el dibujo de la mascota del menú
+(src/features/borderhop/art.tsx); textos, audios y reglas siguen iguales.
+
+  • Hoppy se redibujó siguiendo la portada del juego: sombrero de paja
+    (canotier) inclinado con cinta roja y ala tejida, ojos altos con
+    pupila «pie-cut», cejas, boca abierta con lengua, brazos y piernas
+    negros de manguera con guantes blancos y la mano abierta saludando.
+  • El planeta muestra las Américas a la izquierda de la cara y África al
+    borde, con luz arriba a la izquierda y sombra abajo a la derecha.
+  • Lleva la maleta roja de la portada (esquinas de cuero, correas, sticker
+    de avión y dos postales) y camina con zapatos rojos grandes de suela
+    crema; el pie de atrás muestra la suela.
+  • Sigue siendo SVG puro (sin imágenes), con el mismo tamaño en el menú,
+    el temblor de línea a 12 fps, el saludo y el parpadeo.
+
+======================================================================
+DICIEMBRE 2026 — TOO GOOD TO BE TRUE: AGREGAR JUGADORES CON LA PARTIDA EMPEZADA
+======================================================================
+
+Sin pasos en Supabase. No se cambió ni borró contenido: las palabras del
+juego siguen iguales.
+
+  • En partidas por equipos hay un botón nuevo «Add players» arriba del
+    tablero (y en la pantalla entre tableros). Abre una ventana para
+    escribir uno o varios nombres separados por comas y elegir el equipo.
+  • Los que llegan tarde entran al final del orden de turnos de su equipo:
+    nadie pierde su turno en la ronda en curso y los puntos no cambian.
+  • También se puede crear un equipo nuevo (hasta 4). Empieza con el
+    puntaje más bajo del momento (nunca menos de 0) y juega después del
+    último equipo.
+  • El temporizador se pausa mientras la ventana está abierta. Al
+    agregarlos aparece un aviso y los nombres nuevos se resaltan.
+  • «Play again» conserva a los jugadores agregados.
+  • En modo «Whole class» y en el modo individual el botón no aparece,
+    porque ahí no hay equipos con nombres.
 
 ======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: TÍTULO DEL MENÚ COMO EL DE LA PORTADA

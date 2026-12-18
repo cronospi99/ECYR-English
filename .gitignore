@@ -17,3 +17,6 @@ test-results/
 
 # Registros locales del servidor de desarrollo
 dev*.log
+
+# Fuentes de Microsoft Rocketbox (scripts/rocketbox/convert.mjs)
+.cache/
