@@ -8,6 +8,35 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WEAR THEM!, FIND THEM!, WHERE IS IT? Y BORDER HOP (REGLAS DE VIAJE)
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Wear Them!: ya no aparece «Something went wrong · dispose is not a
+    function» al salir del juego (venía del registro de errores). La ropa
+    no atraviesa el cuerpo ni deja asomar capas de debajo; el reloj, el
+    collar y la pulsera se ven; sandalias, botas y tenis con mejor forma.
+  • Find Them! (personajes realistas): la gente camina con rumbo y rodea
+    bancas, postes y a otras personas sin atravesarlos; hay gente sentada
+    de verdad en las bancas. Quien «is taking a photo» sostiene una cámara,
+    y hay celular, café, helado, paraguas, libro y globos en las manos
+    (5 frases nuevas). Si el navegador no puede dibujar 3D, sale un aviso
+    con enlace al Find Them! clásico en lugar de un error.
+  • Where Is It?: calidad automática en cuatro niveles (Baja, Media, Alta,
+    Ultra) según el equipo, que se ajusta sola durante el juego y se puede
+    elegir a mano. Gráficos más pulidos (juntas sin parpadeo, sombras
+    suaves, techos con detalle) y más liviano en celulares. Las etiquetas
+    ya no quedan tapadas por los botones ni por el aviso de girar.
+  • Border Hop: Earth Modals Explorer ahora es el modo «Reglas de viaje»
+    (Travel rules) dentro de Border Hop: los 32 países se iluminan en el
+    planeta y cada uno abre su tarjeta con can, should y must (960 frases
+    en inglés y español) y un reto rápido. La portada aparte se retiró y
+    los enlaces viejos llevan al modo nuevo.
+  • Border Hop: al pasar el cursor por un país se ve su nombre, solo si ya
+    está revelado (en celular, manteniendo el dedo).
+
+======================================================================
 DICIEMBRE 2026 — BINGO: 4 TEMAS NUEVOS (A1–C2) · BORDER HOP: CONTINENTE PRIMERO Y RUTAS LARGUÍSIMAS
 ======================================================================
 
