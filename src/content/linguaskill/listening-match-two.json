@@ -393,5 +393,593 @@
       "Propone que \"workers ought to have a say in what flexibility looks like for them\", en lugar de un solo modelo impuesto.",
       "Empezaría \"by cutting the pointless meetings\" y solo después pensaría en quitar un día entero."
     ]
+  },
+  {
+    "id": "ls-lt-06",
+    "level": "A2",
+    "title": "A weekend away",
+    "context": "You will hear three people talking about a weekend trip they took.",
+    "speakers": [
+      [
+        {
+          "speaker": "Daniel",
+          "voice": "male",
+          "text": "Last month I went to Villa de Leyva with my girlfriend. We chose it because her friend told us it was beautiful, and she was right. The old town square is enormous!"
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "male",
+          "text": "The only bad thing was the hotel. Our room was next to the kitchen, and it was very noisy in the morning. We didn't sleep well."
+        }
+      ],
+      [
+        {
+          "speaker": "Carolina",
+          "voice": "female",
+          "text": "I went to Santa Marta for a weekend. I found really cheap plane tickets on the internet, so I didn't think about it very much. I just bought them!"
+        },
+        {
+          "speaker": "Carolina",
+          "voice": "female",
+          "text": "It was lovely, but it was so hot. I forgot my sun cream on the first day, and my face and arms were red for the rest of the trip."
+        }
+      ],
+      [
+        {
+          "speaker": "Felipe",
+          "voice": "male",
+          "text": "My grandparents live in a small town near Manizales, and I don't see them very often, so I went to visit them. My grandmother cooked my favourite food all weekend."
+        },
+        {
+          "speaker": "Felipe",
+          "voice": "male",
+          "text": "Going there was fine, but coming back was terrible. There was an accident on the road, and the bus was four hours late."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "Why did each speaker choose the place?",
+        "options": [
+          "The tickets were cheap.",
+          "A friend recommended it.",
+          "They wanted to see family.",
+          "They wanted to go hiking.",
+          "They won a prize."
+        ],
+        "answers": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "question": "What problem did each speaker have?",
+        "options": [
+          "They got sunburnt.",
+          "They lost their bag.",
+          "Their room was noisy.",
+          "The weather was bad.",
+          "Their journey home was slow."
+        ],
+        "answers": [
+          2,
+          0,
+          4
+        ]
+      }
+    ],
+    "explain_es": [
+      "Fueron porque \"her friend told us it was beautiful\": una amiga se lo recomendó.",
+      "Encontró \"really cheap plane tickets\": los pasajes eran baratos.",
+      "Sus abuelos viven allí y casi no los ve: quería visitar a su familia.",
+      "La habitación estaba junto a la cocina \"and it was very noisy in the morning\".",
+      "Olvidó el protector solar y quedó con la cara y los brazos rojos: se quemó con el sol. No dice que hiciera mal tiempo; hacía mucho calor.",
+      "El bus de regreso llegó \"four hours late\" por un accidente: el viaje a casa fue lento."
+    ]
+  },
+  {
+    "id": "ls-lt-07",
+    "level": "A2",
+    "title": "Learning to cook",
+    "context": "You will hear three people talking about how they learned to cook.",
+    "speakers": [
+      [
+        {
+          "speaker": "Marcela",
+          "voice": "female",
+          "text": "My dad taught me to cook when I was about twelve. Every Saturday we made lunch together for the whole family. He was very patient with me, even when I burnt the rice!"
+        },
+        {
+          "speaker": "Marcela",
+          "voice": "female",
+          "text": "Now I cook almost every day. My favourite thing to make is soup, because it's easy and you can put any vegetables in it."
+        }
+      ],
+      [
+        {
+          "speaker": "Jorge",
+          "voice": "male",
+          "text": "I couldn't cook at all when I started university. I lived alone, so I watched videos online and tried the recipes. Some were good, and some were a disaster."
+        },
+        {
+          "speaker": "Jorge",
+          "voice": "male",
+          "text": "I'm much better now. My friends say my pasta is the best, so I make it when they come for dinner. I make a different sauce every time."
+        }
+      ],
+      [
+        {
+          "speaker": "Lucía",
+          "voice": "female",
+          "text": "I did a cooking course at a school in the city centre. It was ten weeks long, one evening a week, and my teacher was a real chef from a famous restaurant."
+        },
+        {
+          "speaker": "Lucía",
+          "voice": "female",
+          "text": "I learned lots of things, but what I really love making now is bread. I make it every Sunday morning, and the whole flat smells wonderful."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "How did each speaker learn to cook?",
+        "options": [
+          "from a family member",
+          "from a book",
+          "from videos on the internet",
+          "at a cooking class",
+          "from a friend"
+        ],
+        "answers": [
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "question": "What does each speaker enjoy making most now?",
+        "options": [
+          "cakes",
+          "bread",
+          "soup",
+          "rice dishes",
+          "pasta"
+        ],
+        "answers": [
+          2,
+          4,
+          1
+        ]
+      }
+    ],
+    "explain_es": [
+      "\"My dad taught me to cook\": aprendió de un familiar.",
+      "Vivía solo y \"watched videos online and tried the recipes\".",
+      "Hizo \"a cooking course at a school\" con un chef: una clase de cocina.",
+      "Su plato favorito es la sopa \"because it's easy\". El arroz es el que se le quemaba de niña.",
+      "Sus amigos dicen que su pasta es la mejor y la prepara cuando lo visitan.",
+      "\"What I really love making now is bread\", cada domingo."
+    ]
+  },
+  {
+    "id": "ls-lt-08",
+    "level": "B1",
+    "title": "Cycling to work",
+    "context": "You will hear three people talking about starting to cycle to work.",
+    "speakers": [
+      [
+        {
+          "speaker": "Alejandra",
+          "voice": "female",
+          "text": "I started cycling to work after my company moved offices. The new building is across the city, and the bus took over an hour because of the traffic. By bike it's about thirty-five minutes, so it actually saves me time."
+        },
+        {
+          "speaker": "Alejandra",
+          "voice": "female",
+          "text": "The difficult part is arriving at work hot and sweaty. There aren't any showers in our building, so I have to bring a change of clothes and use the toilets."
+        }
+      ],
+      [
+        {
+          "speaker": "Mauricio",
+          "voice": "male",
+          "text": "I'd put on quite a lot of weight, and I never had time for the gym. Cycling to work seemed like a way of getting exercise without having to find extra time for it."
+        },
+        {
+          "speaker": "Mauricio",
+          "voice": "male",
+          "text": "What I don't like is that drivers in my city don't respect cyclists at all. There are some cycle lanes, but cars often park in them, so I have to ride in the road."
+        }
+      ],
+      [
+        {
+          "speaker": "Gina",
+          "voice": "female",
+          "text": "For me it was mainly about money. Petrol got so expensive last year, and parking near my office costs a fortune. Now I've sold my car and I spend almost nothing on transport."
+        },
+        {
+          "speaker": "Gina",
+          "voice": "female",
+          "text": "I love it, but on rainy days it's a real challenge. I bought good waterproof clothes, but I still arrive at work wet when there's a big storm."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "Why did each speaker start cycling to work?",
+        "options": [
+          "to save money",
+          "to get fitter",
+          "to reduce pollution",
+          "to make their journey shorter",
+          "because a friend persuaded them"
+        ],
+        "answers": [
+          3,
+          1,
+          0
+        ]
+      },
+      {
+        "question": "What problem does each speaker mention?",
+        "options": [
+          "the bad weather",
+          "the cost of a good bike",
+          "dangerous behaviour by drivers",
+          "having nowhere to wash at work",
+          "finding somewhere to leave the bike"
+        ],
+        "answers": [
+          3,
+          2,
+          0
+        ]
+      }
+    ],
+    "explain_es": [
+      "El bus tardaba más de una hora y en bici son 35 minutos: \"it actually saves me time\".",
+      "Había subido de peso y no tenía tiempo para el gimnasio: quería ponerse en forma.",
+      "\"For me it was mainly about money\": la gasolina y el parqueadero eran caros.",
+      "No hay duchas en su edificio, así que se cambia en los baños: no tiene dónde asearse.",
+      "\"Drivers in my city don't respect cyclists\" y parquean en las ciclorrutas.",
+      "En días de lluvia \"I still arrive at work wet\": el mal tiempo."
+    ]
+  },
+  {
+    "id": "ls-lt-09",
+    "level": "B2",
+    "title": "A gap year",
+    "context": "You will hear three people talking about the year they took off between school and university.",
+    "speakers": [
+      [
+        {
+          "speaker": "Santiago",
+          "voice": "male",
+          "text": "Honestly, I took a gap year because I had no idea what to study. All my friends seemed so certain, and I was terrified of choosing the wrong degree and wasting five years. I thought some time away from the classroom might help me work it out."
+        },
+        {
+          "speaker": "Santiago",
+          "voice": "male",
+          "text": "I spent most of it working in a hotel in Cartagena, and dealing with guests from all over the world gave me a confidence I'd never had. I used to dread speaking in public. Now presentations don't bother me at all."
+        }
+      ],
+      [
+        {
+          "speaker": "Emily",
+          "voice": "female",
+          "text": "I'd been offered a place at university, but I needed to save up first. My parents couldn't help much, and I didn't want to start my degree with huge debts. So I worked in two jobs for a year and put almost everything in the bank."
+        },
+        {
+          "speaker": "Emily",
+          "voice": "female",
+          "text": "The surprising thing was what it did to my attitude to studying. After a year of stacking shelves at five in the morning, I appreciated being at university so much more than people who'd come straight from school."
+        }
+      ],
+      [
+        {
+          "speaker": "Andrés",
+          "voice": "male",
+          "text": "I'd been studying non-stop since I was a child, and by the end of school I was completely burnt out. I just needed a break before starting a demanding engineering course. My parents weren't keen, but they came round to it."
+        },
+        {
+          "speaker": "Andrés",
+          "voice": "male",
+          "text": "I travelled around South America on a tight budget, and it taught me to be far more independent. I'd never even cooked for myself before. By the end I was organising transport and accommodation in three countries on my own."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "Why did each speaker take a gap year?",
+        "options": [
+          "to rest after years of studying",
+          "to earn money for university",
+          "to decide what to study",
+          "to learn a foreign language",
+          "because they failed an exam"
+        ],
+        "answers": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "question": "How did the gap year change each speaker?",
+        "options": [
+          "They became more motivated to study.",
+          "They decided to change their career plans.",
+          "They became more self-confident.",
+          "They learned to manage on their own.",
+          "They made friends in other countries."
+        ],
+        "answers": [
+          2,
+          0,
+          3
+        ]
+      }
+    ],
+    "explain_es": [
+      "\"I had no idea what to study\" y temía elegir mal: quería decidir qué estudiar.",
+      "Necesitaba ahorrar para no empezar con deudas: ganar dinero para la universidad.",
+      "Estaba \"completely burnt out\" tras años de estudio: necesitaba descansar.",
+      "Antes le aterraba hablar en público; ahora las presentaciones \"don't bother me at all\": ganó confianza.",
+      "Valoró mucho más la universidad que los que llegaron directo del colegio: más motivación para estudiar.",
+      "Aprendió \"to be far more independent\" y organizaba solo sus viajes: aprendió a valerse por sí mismo."
+    ]
+  },
+  {
+    "id": "ls-lt-10",
+    "level": "B2",
+    "title": "Sharing a flat",
+    "context": "You will hear three people talking about living in a shared flat.",
+    "speakers": [
+      [
+        {
+          "speaker": "Valentina",
+          "voice": "female",
+          "text": "I could easily afford a studio of my own, so it wasn't about money. When I moved to Medellín for work, I didn't know a soul, and I thought sharing would be the quickest way to build a social life. It worked, too. My flatmates introduced me to all their friends."
+        },
+        {
+          "speaker": "Valentina",
+          "voice": "female",
+          "text": "The one thing that drives me mad is the kitchen. Nobody ever does the washing-up straight away, and I often come home to a sink full of dirty plates. We've tried a rota, but nobody sticks to it."
+        }
+      ],
+      [
+        {
+          "speaker": "Nicolás",
+          "voice": "male",
+          "text": "Rents in Bogotá are ridiculous, and on a trainee's salary a flat of my own was out of the question. Sharing a three-bedroom place, I pay less than half what a one-bedroom would cost. That's what made the decision for me."
+        },
+        {
+          "speaker": "Nicolás",
+          "voice": "male",
+          "text": "The hardest thing is getting any peace. I work from home two days a week, and one of my flatmates is a musician who practises the saxophone in the afternoons. I've had to take calls from a café."
+        }
+      ],
+      [
+        {
+          "speaker": "Rosa",
+          "voice": "female",
+          "text": "I came to the city for a one-year master's programme, so signing a long contract on an empty flat and buying furniture made no sense. A furnished room in a shared flat meant I could just arrive with a suitcase and leave just as easily."
+        },
+        {
+          "speaker": "Rosa",
+          "voice": "female",
+          "text": "What I find awkward is the bills. Whenever the electricity bill arrives, there's an argument about who's been using the heater or leaving the lights on. I'd rather pay a bit more than have that discussion every month."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "Why did each speaker choose to share a flat?",
+        "options": [
+          "to make friends in a new city",
+          "to live closer to work",
+          "because they were only staying for a short time",
+          "because it was much cheaper",
+          "because a friend needed a flatmate"
+        ],
+        "answers": [
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "question": "What problem does each speaker mention?",
+        "options": [
+          "disagreements about money",
+          "a flatmate who is often unfriendly",
+          "noise when they need to work",
+          "flatmates who don't clean up",
+          "a landlord who doesn't fix things"
+        ],
+        "answers": [
+          3,
+          2,
+          0
+        ]
+      }
+    ],
+    "explain_es": [
+      "Podía pagar un estudio, pero no conocía a nadie: quería hacer amigos en una ciudad nueva.",
+      "Con su sueldo de practicante, compartir le cuesta \"less than half\": era mucho más barato.",
+      "Vino por un máster de un año y no tenía sentido un contrato largo: se quedaba poco tiempo.",
+      "Nadie lava los platos y encuentra \"a sink full of dirty plates\": los compañeros no limpian.",
+      "Trabaja desde casa y un compañero practica saxofón: ruido cuando necesita trabajar.",
+      "Cada mes discuten por la factura de la luz: desacuerdos por dinero."
+    ]
+  },
+  {
+    "id": "ls-lt-11",
+    "level": "C1",
+    "title": "Learning an instrument as an adult",
+    "context": "You will hear three adults talking about learning a musical instrument later in life.",
+    "speakers": [
+      [
+        {
+          "speaker": "Catalina",
+          "voice": "female",
+          "text": "I'd always felt slightly envious of people who could sit down at a piano at a party and just play. But what finally pushed me was turning forty and realising that if I kept waiting for the right moment, it would simply never arrive. So I booked a teacher the following week."
+        },
+        {
+          "speaker": "Catalina",
+          "voice": "female",
+          "text": "Physically it's been fine, but I wasn't prepared for how exposed I'd feel. As an adult you're used to being competent, and suddenly you're stumbling through children's pieces. Playing in front of my teacher still makes my hands shake, which is absurd at my age."
+        }
+      ],
+      [
+        {
+          "speaker": "Héctor",
+          "voice": "male",
+          "text": "My son started the violin at school, and he was getting frustrated and wanting to give up. I thought if I learned alongside him, we could practise together and he'd see that everyone struggles at first. It's become something we share, which I never expected."
+        },
+        {
+          "speaker": "Héctor",
+          "voice": "male",
+          "text": "For me the real challenge is simply finding the time. Between work and the house, the twenty minutes of practice I promise myself every evening often shrinks to five, and progress on the violin is painfully slow if you don't practise regularly."
+        }
+      ],
+      [
+        {
+          "speaker": "Diana",
+          "voice": "female",
+          "text": "I'd read a fair amount about how learning music keeps the brain active as you get older, and with my mother's memory starting to fail, that struck a chord, if you'll excuse the pun. Choosing the guitar was almost incidental. It was the instrument I happened to have at home."
+        },
+        {
+          "speaker": "Diana",
+          "voice": "female",
+          "text": "I'd assumed reading music would be the hard part, but I picked that up quickly. What I can't seem to master is coordination. My left hand knows what to do and my right hand knows what to do, but getting them to cooperate is another matter."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "What motivated each speaker to start?",
+        "options": [
+          "a wish to keep their mind healthy",
+          "a desire to stop postponing something",
+          "a recommendation from a teacher",
+          "wanting to support a family member",
+          "the chance to join a band"
+        ],
+        "answers": [
+          1,
+          3,
+          0
+        ]
+      },
+      {
+        "question": "What has each speaker found most difficult?",
+        "options": [
+          "the cost of lessons",
+          "making their hands work together",
+          "feeling self-conscious",
+          "practising regularly",
+          "understanding written music"
+        ],
+        "answers": [
+          2,
+          3,
+          1
+        ]
+      }
+    ],
+    "explain_es": [
+      "Al cumplir cuarenta entendió que si esperaba \"the right moment, it would simply never arrive\": dejar de aplazarlo.",
+      "Aprendió con su hijo para que no se rindiera: apoyar a un familiar.",
+      "Leyó que la música mantiene el cerebro activo y le preocupaba la memoria de su madre: mantener la mente sana.",
+      "Se siente \"exposed\" y le tiemblan las manos al tocar frente al profesor: se siente cohibida.",
+      "Los 20 minutos diarios se reducen a cinco: le cuesta practicar con regularidad.",
+      "Leer música fue fácil (trampa); lo difícil es que sus dos manos \"cooperate\": la coordinación."
+    ]
+  },
+  {
+    "id": "ls-lt-12",
+    "level": "C1",
+    "title": "Starting a small business",
+    "context": "You will hear three people talking about setting up their own small business.",
+    "speakers": [
+      [
+        {
+          "speaker": "Mateo",
+          "voice": "male",
+          "text": "The business grew out of sheer frustration. I'd been trying to buy decent bike parts in Ibagué for years and always ended up ordering from abroad and waiting weeks. Eventually I thought, if I'm this annoyed, there must be others like me. Turns out there were plenty."
+        },
+        {
+          "speaker": "Mateo",
+          "voice": "male",
+          "text": "If I've learned one thing, it's that cash flow matters more than profit. On paper we were doing well in the first year, but customers paid late and suppliers wanted paying upfront. We nearly went under while technically being profitable."
+        }
+      ],
+      [
+        {
+          "speaker": "Silvia",
+          "voice": "female",
+          "text": "I'd been working as a translator for an agency, and more and more clients were contacting me directly because they liked my work. When it reached the point where the agency was taking a large cut for very little, going independent was the obvious next step."
+        },
+        {
+          "speaker": "Silvia",
+          "voice": "female",
+          "text": "The biggest lesson for me was learning to say no. In the beginning I accepted every job, however badly paid, because I was afraid of the quiet periods. I ended up exhausted and earning less per hour than at the agency."
+        }
+      ],
+      [
+        {
+          "speaker": "Germán",
+          "voice": "male",
+          "text": "My grandmother's arequipe recipe had been famous in the family for decades. When I lost my office job, my wife suggested we try selling it at a weekend market, more as an experiment than anything. Within six months we couldn't keep up with orders."
+        },
+        {
+          "speaker": "Germán",
+          "voice": "male",
+          "text": "What I underestimated was how much I'd have to let go. I wanted to control every jar personally, but the business only really took off once I trusted other people to do things their way, and frankly they often did them better."
+        }
+      ]
+    ],
+    "tasks": [
+      {
+        "question": "Where did the idea for each business come from?",
+        "options": [
+          "a gap they noticed in the local market",
+          "advice from a business course",
+          "a family tradition",
+          "their existing customers' loyalty",
+          "a government grant"
+        ],
+        "answers": [
+          0,
+          3,
+          2
+        ]
+      },
+      {
+        "question": "What is the most important lesson each speaker learned?",
+        "options": [
+          "the importance of marketing",
+          "the need to manage money coming in and going out",
+          "the value of delegating",
+          "the danger of accepting too much work",
+          "the risk of borrowing money"
+        ],
+        "answers": [
+          1,
+          3,
+          2
+        ]
+      }
+    ],
+    "explain_es": [
+      "No encontraba repuestos de bicicleta en Ibagué y pensó que otros tendrían el mismo problema: un vacío en el mercado local.",
+      "Los clientes la buscaban directamente \"because they liked my work\": la lealtad de sus clientes.",
+      "La receta de arequipe de su abuela, famosa en la familia: una tradición familiar.",
+      "\"Cash flow matters more than profit\": casi quiebra por pagos atrasados aunque tenía ganancias. Es manejar el dinero que entra y sale.",
+      "Aceptaba todos los trabajos por miedo y terminó agotada: el peligro de aceptar demasiado trabajo.",
+      "El negocio despegó cuando \"I trusted other people to do things their way\": delegar."
+    ]
   }
 ]

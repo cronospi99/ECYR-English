@@ -397,5 +397,248 @@
         "explain_es": "\"May once have been (profitable)\" = puede que alguna vez haya sido rentable; se necesita el participio de \"be\"."
       }
     ]
+  },
+  {
+    "id": "ls-ro-11",
+    "level": "A1",
+    "title": "My Best Friend",
+    "text": "My best friend's name {1} Camila. She is twenty years old, and she lives in Cali with {2} parents and her brother. She is a student at the university, and she studies music. Camila plays the guitar very well. She practises {3} day, usually in the evening. We meet every Saturday. We go to the cinema or we have lunch {4} a small restaurant near her house. Camila is very funny, and I always laugh a lot when I'm {5} her.",
+    "gaps": [
+      {
+        "answers": [
+          "is"
+        ],
+        "explain_es": "\"My best friend's name is Camila\": con un sustantivo singular se usa \"is\"."
+      },
+      {
+        "answers": [
+          "her"
+        ],
+        "explain_es": "Adjetivo posesivo para \"she\": \"her parents\" (sus padres)."
+      },
+      {
+        "answers": [
+          "every",
+          "each"
+        ],
+        "explain_es": "\"Every day\" = todos los días. También se acepta \"each day\". Van con el sustantivo en singular."
+      },
+      {
+        "answers": [
+          "at",
+          "in"
+        ],
+        "explain_es": "\"Have lunch at/in a restaurant\": las dos preposiciones son correctas para un lugar."
+      },
+      {
+        "answers": [
+          "with"
+        ],
+        "explain_es": "\"When I'm with her\" = cuando estoy con ella."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-12",
+    "level": "A2",
+    "title": "A Message from Your Host Family",
+    "text": "Hi Lucas,\nWe're very happy that you're coming to stay with us next month! I'm writing to tell you a few things about our house. We live in a quiet street about twenty minutes {1} the city centre by bus. Your room is on the second floor, and it has a big window and a desk, so you can study there. We have {2} dog called Lola. She's very friendly, but please tell us if you're afraid {3} dogs. We usually have dinner at seven o'clock. If you {4} eat meat or there's any food you don't like, just let me know. When you arrive at the airport, my husband will be there to meet you. He'll be holding a sign {5} your name on it.\nSee you soon!\nPatricia",
+    "gaps": [
+      {
+        "answers": [
+          "from",
+          "to"
+        ],
+        "explain_es": "\"Twenty minutes from the city centre\" = a veinte minutos del centro. También se acepta \"to the city centre\"."
+      },
+      {
+        "answers": [
+          "a",
+          "one"
+        ],
+        "explain_es": "Primera mención de un sustantivo contable singular: \"a dog\" (también \"one dog\")."
+      },
+      {
+        "answers": [
+          "of"
+        ],
+        "explain_es": "\"Be afraid of something\" = tenerle miedo a algo."
+      },
+      {
+        "answers": [
+          "don't",
+          "dont",
+          "can't",
+          "cant"
+        ],
+        "explain_es": "Negativo con \"you\": \"If you don't eat meat\". También se acepta \"can't\"."
+      },
+      {
+        "answers": [
+          "with"
+        ],
+        "explain_es": "\"A sign with your name on it\" = un letrero con tu nombre."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-13",
+    "level": "B1",
+    "title": "Why I Started Running at Night",
+    "text": "I've never been a morning person, so when I decided to take up running last year, I knew getting up early {1} going to be a problem. Instead, I joined a night running group in my neighbourhood. We meet three times a week at eight o'clock, and we run for about an hour. At first I was worried about safety, but we always run together and {2} one ever gets left behind. The streets are much quieter at night, and the air feels cooler, {3} makes running much more pleasant. Another advantage is that I sleep better on the nights I run. I've also made some good friends in the group, and we sometimes go out for a juice afterwards. If you've been thinking {4} starting to run but can't find the time, I'd definitely recommend trying it in the evening. You might be surprised at how much you enjoy {5}.",
+    "gaps": [
+      {
+        "answers": [
+          "was"
+        ],
+        "explain_es": "Estilo indirecto en pasado: \"I knew getting up early was going to be a problem\"."
+      },
+      {
+        "answers": [
+          "no"
+        ],
+        "explain_es": "\"No one ever gets left behind\" = nadie se queda atrás. \"No one\" va con verbo afirmativo."
+      },
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "Después de coma, \"which\" se refiere a toda la idea anterior (calles tranquilas y aire fresco). \"That\" no se usa después de coma."
+      },
+      {
+        "answers": [
+          "about",
+          "of"
+        ],
+        "explain_es": "\"Think about/of doing something\" = pensar en hacer algo."
+      },
+      {
+        "answers": [
+          "it",
+          "yourself",
+          "running"
+        ],
+        "explain_es": "\"Enjoy\" necesita un objeto: \"how much you enjoy it\" (correr de noche). También se aceptan \"yourself\" y \"running\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-14",
+    "level": "B2",
+    "title": "The Problem with Multitasking",
+    "text": "Many of us like to think that we can do several things at once: answer emails during a meeting, check our phones while studying, or listen to a podcast while writing a report. Research suggests, {1}, that what we call multitasking is usually something rather different. Rather {2} doing two tasks at the same time, the brain switches rapidly between them, and each switch comes at a cost. Studies have found that people who multitask regularly tend to make more mistakes and take longer to finish their work than {3} who focus on one thing at a time. The effect is especially strong for tasks that require careful thought. This does not mean that we should never combine activities. Walking while talking on the phone, for example, causes few problems, because one of the tasks is so familiar that it requires very {4} attention. But for anything demanding, it may be worth closing other windows and putting the phone in another room, {5} only for an hour.",
+    "gaps": [
+      {
+        "answers": [
+          "however",
+          "though"
+        ],
+        "explain_es": "\"However\" entre comas introduce un contraste con la creencia del primer párrafo. También se acepta \"though\"."
+      },
+      {
+        "answers": [
+          "than"
+        ],
+        "explain_es": "\"Rather than doing…\" = en lugar de hacer…"
+      },
+      {
+        "answers": [
+          "those",
+          "people",
+          "others"
+        ],
+        "explain_es": "\"Those who focus\" = aquellos que se concentran. También se aceptan \"people\" y \"others\"."
+      },
+      {
+        "answers": [
+          "little"
+        ],
+        "explain_es": "\"Very little attention\" = muy poca atención. \"Attention\" es incontable, por eso no se usa \"few\"."
+      },
+      {
+        "answers": [
+          "if"
+        ],
+        "explain_es": "Expresión fija: \"if only for an hour\" = aunque sea solo una hora."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-15",
+    "level": "C1",
+    "title": "The Hidden Life of Old Buildings",
+    "text": "When an old building is demolished to make way for something new, the decision is usually justified on practical grounds. The existing structure, we are told, is inefficient, outdated or simply too expensive to repair. What is rarely considered is the energy that went into constructing it {1} the first place. Every brick, beam and pane of glass represents a quantity of energy and emissions that is lost the moment the building comes down. Architects refer to this as 'embodied carbon', and once it is taken {2} account, the case for demolition often looks considerably weaker. Studies suggest that it can take decades {3} a new, highly efficient building to make up for the emissions produced during its construction. {4} this reason, a growing number of architects now argue that the most sustainable building is usually the one that already exists. Renovating and adapting old structures is not always straightforward, but it is increasingly seen as a priority rather than {5} afterthought.",
+    "gaps": [
+      {
+        "answers": [
+          "in"
+        ],
+        "explain_es": "Expresión fija: \"in the first place\" = en primer lugar, desde el principio."
+      },
+      {
+        "answers": [
+          "into"
+        ],
+        "explain_es": "\"Take something into account\" = tener algo en cuenta."
+      },
+      {
+        "answers": [
+          "for"
+        ],
+        "explain_es": "Estructura \"it takes time for someone/something to do something\": \"it can take decades for a new building to…\"."
+      },
+      {
+        "answers": [
+          "for"
+        ],
+        "explain_es": "\"For this reason\" = por esta razón."
+      },
+      {
+        "answers": [
+          "an"
+        ],
+        "explain_es": "\"An afterthought\" = algo que se piensa después, de último. Va \"an\" porque la palabra empieza con sonido vocálico."
+      }
+    ]
+  },
+  {
+    "id": "ls-ro-16",
+    "level": "C1",
+    "title": "Learning from Mistakes at Work",
+    "text": "In many organisations, mistakes are treated as something to be hidden. Employees who get something wrong may fear criticism, or {1} worse, damage to their careers, so they keep quiet and hope nobody notices. The trouble with this approach is that errors that go unreported cannot be learned from, and the same problems tend to happen again and again. Some industries have long recognised this. In aviation, {2} instance, pilots and crew are encouraged to report errors and near misses without fear of punishment, on the understanding that every incident is an opportunity to make flying safer. {3} recently, however, has this way of thinking begun to spread to offices, schools and hospitals. Creating such a culture is easier said than done. It requires managers to respond to bad news with curiosity rather than blame, and to admit their own mistakes openly. Only when employees see this happening are they likely to believe that honesty will not be held {4} them. The organisations that manage this shift tend to find that problems are spotted earlier and dealt with more effectively, {5} benefits everyone.",
+    "gaps": [
+      {
+        "answers": [
+          "even",
+          "much",
+          "still"
+        ],
+        "explain_es": "\"Or even worse\" = o, peor aún. \"Even\" intensifica la comparación; también se aceptan \"much\" y \"still\"."
+      },
+      {
+        "answers": [
+          "for"
+        ],
+        "explain_es": "\"For instance\" = por ejemplo."
+      },
+      {
+        "answers": [
+          "only"
+        ],
+        "explain_es": "\"Only recently has this way of thinking begun…\": inversión después de \"only\" al inicio de la oración."
+      },
+      {
+        "answers": [
+          "against"
+        ],
+        "explain_es": "\"Hold something against someone\" = guardarle rencor o usar algo en su contra."
+      },
+      {
+        "answers": [
+          "which"
+        ],
+        "explain_es": "\"Which\" después de coma se refiere a toda la idea anterior: que los problemas se detecten antes beneficia a todos."
+      }
+    ]
   }
 ]

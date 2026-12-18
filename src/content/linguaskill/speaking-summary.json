@@ -477,5 +477,282 @@
       "From now on, we need to …"
     ],
     "model": "Hi, here's a quick update from today's meeting. Mark went through last month's reviews. They were mostly positive, but the main complaint was the long wait at check-in in the afternoons. To solve this, online check-in starts on the first of next month, so guests will just collect their key card at reception. There are two training sessions next week, on Tuesday morning and Wednesday evening, and everyone has to attend one. Also, from now on we need to give every guest a card with the Wi-Fi password when they check in. The cards are in the drawer behind reception."
+  },
+  {
+    "id": "ls-su-07",
+    "title": "Team meeting: moving to a new office",
+    "context": "You missed a team meeting about the company's move to a new office. Listen to the meeting and note the four key points. Then summarise them for your colleague, who was also absent.",
+    "lines": [
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Right, thanks for coming. As you all know, we're moving to the new office in the Chapinero building. The good news is that the date is confirmed: we'll move on the weekend of the twelfth of May, so the first working day there will be Monday the fourteenth."
+      },
+      {
+        "speaker": "Hernán",
+        "voice": "male",
+        "text": "That's earlier than we thought. What do we need to do before then?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Everyone needs to pack their own desk. The removal company will bring boxes on the eighth, and please label each box with your name and team. Anything you don't need, like old documents, should be recycled before the move, not taken with us."
+      },
+      {
+        "speaker": "Hernán",
+        "voice": "male",
+        "text": "OK. And is it true that we won't have our own desks any more?"
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "Yes, that's the biggest change. The new office has hot desking, so you'll book a desk through an app the day before. Each team will have a zone, so you'll still sit near your colleagues. You'll get a personal locker for your things."
+      },
+      {
+        "speaker": "Hernán",
+        "voice": "male",
+        "text": "I think some people are going to find that hard. What about parking? The new building's in a busy area."
+      },
+      {
+        "speaker": "Patricia",
+        "voice": "female",
+        "text": "There are only twenty parking spaces, so they'll go to people who need them most, for example staff with disabilities or who live far from public transport. Everyone else is encouraged to use the metro, which is two minutes away. The company will also pay half the cost of a monthly transport card."
+      },
+      {
+        "speaker": "Hernán",
+        "voice": "male",
+        "text": "That's a good deal. I'll let the others know."
+      }
+    ],
+    "keyPoints": [
+      "The move will take place on the weekend of 12 May, and the first working day in the new office will be Monday 14 May.",
+      "Everyone must pack and label their own desk; boxes arrive on 8 May, and old documents should be recycled.",
+      "The new office uses hot desking: staff book desks through an app, each team has a zone and everyone gets a locker.",
+      "There are only twenty parking spaces for those who need them most; the company will pay half of a monthly transport card."
+    ],
+    "questions": [
+      "How do you feel about hot desking? Would you like it or not?",
+      "What are the advantages of encouraging staff to use public transport?",
+      "What can a company do to make an office move easier for its employees?"
+    ],
+    "tips_es": [
+      "Mientras escuchas, anota palabras clave para cada punto: fecha, cajas, hot desking, parqueadero.",
+      "Empieza diciendo de qué trató la reunión y presenta los cuatro puntos en orden con conectores ('First', 'Also', 'Another change', 'Finally').",
+      "Usa estilo indirecto y la voz pasiva para reportar: 'Patricia said that…', 'Boxes will be delivered on…'.",
+      "No des tu opinión en el resumen: guárdala para las preguntas."
+    ],
+    "useful": [
+      "The meeting was about …",
+      "The move is going to happen on …",
+      "We all have to …",
+      "The biggest change is that …",
+      "As for parking, …",
+      "The company will also …"
+    ],
+    "model": "Hi, I wanted to fill you in on the meeting. It was about the move to the new office in Chapinero. First of all, the date is confirmed: we're moving on the weekend of the twelfth of May, so our first day there will be Monday the fourteenth. Before that, we all have to pack our own desks. The boxes will arrive on the eighth, and we need to label them with our name and team. Old documents should be recycled, not moved. The biggest change is that the new office has hot desking, so we'll book a desk through an app the day before. Each team will have its own zone, and we'll all get a locker. Finally, there are only twenty parking spaces, and they'll go to the people who need them most. Everyone else should use the metro, and the company will pay half of a monthly transport card."
+  },
+  {
+    "id": "ls-su-08",
+    "title": "Tutorial: preparing for a field trip",
+    "context": "You missed a tutorial in which your tutor talked about a geography field trip. Listen and note the four key points. Then summarise them for a classmate who was also absent.",
+    "lines": [
+      {
+        "speaker": "Dr Salazar",
+        "voice": "male",
+        "text": "Good afternoon. Today I want to go through the arrangements for the field trip to the Chicamocha Canyon. It's three days, from Thursday the ninth to Saturday the eleventh of October, and we'll be staying in a hostel in the town of Pescadero."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "Is the trip compulsory?"
+      },
+      {
+        "speaker": "Dr Salazar",
+        "voice": "male",
+        "text": "Yes, it is, because your second assignment is based on the data you collect there. You'll work in groups of four, and each group will measure the soil and vegetation at three different heights in the canyon. I'll publish the groups on the online platform next Monday."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "And what should we take with us?"
+      },
+      {
+        "speaker": "Dr Salazar",
+        "voice": "male",
+        "text": "Strong walking boots are essential. The paths are steep and rocky, and trainers are not acceptable. Bring a hat and plenty of sun cream, because it's very hot in the bottom of the canyon, but also a warm jacket, because it gets cold at night up at the top."
+      },
+      {
+        "speaker": "Laura",
+        "voice": "female",
+        "text": "What about the cost?"
+      },
+      {
+        "speaker": "Dr Salazar",
+        "voice": "male",
+        "text": "The university pays for transport and accommodation, but you'll need to pay for your own meals, which should be about sixty thousand pesos a day. If that's a problem for anyone, come and talk to me privately, because the faculty has a small fund to help. And please hand in the signed permission form to the department office by Friday at the latest. Nobody can come without it."
+      }
+    ],
+    "keyPoints": [
+      "The compulsory field trip to the Chicamocha Canyon runs from 9 to 11 October, with accommodation in a hostel in Pescadero.",
+      "Students will work in groups of four, collecting soil and vegetation data for the second assignment; the groups will be published next Monday.",
+      "Students need strong walking boots (no trainers), sun protection and a warm jacket for the cold nights.",
+      "Transport and accommodation are paid by the university, but students pay for meals (about 60,000 pesos a day); the permission form is due on Friday."
+    ],
+    "questions": [
+      "Do you think field trips are a useful part of university courses? Why?",
+      "What are the advantages and disadvantages of working in groups for an assignment?",
+      "How should universities help students who can't afford trips like this?"
+    ],
+    "tips_es": [
+      "Anota solo palabras clave: fechas, grupos, equipo, costo y formulario.",
+      "Organiza el resumen: qué es el viaje, el trabajo académico, lo que hay que llevar y lo práctico (costo y formulario).",
+      "Usa 'we need to', 'we have to', 'we're supposed to' para transmitir instrucciones.",
+      "Habla con naturalidad, como si le contaras a un compañero; no leas los puntos tal cual."
+    ],
+    "useful": [
+      "The tutorial was mainly about …",
+      "It's compulsory because …",
+      "We'll be working in …",
+      "Don't forget to bring …",
+      "The university will pay for …, but we'll have to …",
+      "We need to hand in … by …"
+    ],
+    "model": "Hi! So, the tutorial was mainly about the field trip to the Chicamocha Canyon. It's from Thursday the ninth to Saturday the eleventh of October, and we're staying in a hostel in Pescadero. It's compulsory, because our second assignment is based on the data we collect there. We'll be working in groups of four, measuring the soil and the vegetation at three different heights, and Dr Salazar is putting the groups online next Monday. Don't forget to bring strong walking boots, because trainers aren't allowed, plus a hat and sun cream for the heat, and a warm jacket for the night. The university is paying for transport and the hostel, but we'll have to pay for our own meals, around sixty thousand pesos a day. There's a fund if anyone needs help. Oh, and we need to hand in the signed permission form to the department office by Friday, or we can't go."
+  },
+  {
+    "id": "ls-su-09",
+    "title": "Committee meeting: a neighbourhood festival",
+    "context": "You missed a meeting of your neighbourhood committee about a festival they are organising. Listen and note the four key points. Then summarise them for another committee member who was absent.",
+    "lines": [
+      {
+        "speaker": "Gloria",
+        "voice": "female",
+        "text": "Thanks for coming, everyone. Let's start with the festival. We've decided to hold it on Sunday the twenty-third of November, in the park next to the church. The council has given us permission to close the street from ten in the morning until six in the evening."
+      },
+      {
+        "speaker": "Mauricio",
+        "voice": "male",
+        "text": "Great. Have we decided what kind of festival it's going to be?"
+      },
+      {
+        "speaker": "Gloria",
+        "voice": "female",
+        "text": "Yes. The main idea is to celebrate the different regions people in the neighbourhood come from. So we'll have food stalls from the Pacific, the Caribbean, the Andes and the Llanos, and a stage for traditional music and dance groups."
+      },
+      {
+        "speaker": "Mauricio",
+        "voice": "male",
+        "text": "Sounds fantastic. How are we paying for it?"
+      },
+      {
+        "speaker": "Gloria",
+        "voice": "female",
+        "text": "Two local businesses have offered to sponsor it: the hardware shop and the bakery. That covers the stage and the sound system. The food stall owners will keep what they earn, but they'll each pay a small fee of fifty thousand pesos, which will go towards cleaning afterwards."
+      },
+      {
+        "speaker": "Mauricio",
+        "voice": "male",
+        "text": "And what do you need from the committee?"
+      },
+      {
+        "speaker": "Gloria",
+        "voice": "female",
+        "text": "We need volunteers for three things: setting up in the morning, running an information point, and cleaning up at the end. The cleaning is the hardest to fill, so we really need people for that. I'll send a sign-up sheet by email tomorrow, and please reply by the end of the week."
+      }
+    ],
+    "keyPoints": [
+      "The festival will be on Sunday 23 November in the park next to the church; the street will be closed from 10 am to 6 pm.",
+      "It will celebrate the regions that residents come from, with regional food stalls and traditional music and dance.",
+      "Two local businesses are sponsoring the stage and sound system, and stall owners will pay a 50,000-peso fee for cleaning.",
+      "Volunteers are needed for setting up, the information point and especially cleaning; a sign-up sheet will arrive by email, with replies due by the end of the week."
+    ],
+    "questions": [
+      "Why do you think festivals like this are important for a neighbourhood?",
+      "Would you prefer to help with setting up, the information point or cleaning? Why?",
+      "How could the committee encourage more people to volunteer?"
+    ],
+    "tips_es": [
+      "Anota palabras clave por punto: fecha y lugar, tema, dinero, voluntarios.",
+      "Empieza con una frase general ('The meeting was about the festival') y luego da los cuatro puntos.",
+      "Usa 'going to' y 'will' para hablar de planes ya decididos.",
+      "Sé conciso: el resumen dura poco, así que no añadas detalles que no son clave."
+    ],
+    "useful": [
+      "Just to update you on the meeting …",
+      "It's going to be held on …",
+      "The idea is to …",
+      "It's being paid for by …",
+      "They need volunteers for …",
+      "We should reply by …"
+    ],
+    "model": "Just to update you on the meeting: it was all about the neighbourhood festival. It's going to be held on Sunday the twenty-third of November in the park next to the church, and the council has agreed to close the street from ten until six. The idea is to celebrate the different regions people in the neighbourhood come from, so there'll be food stalls from the Pacific, the Caribbean, the Andes and the Llanos, plus a stage for traditional music and dance. The stage and the sound system are being paid for by two sponsors, the hardware shop and the bakery, and the stall owners will pay fifty thousand pesos each towards the cleaning. Finally, they need volunteers for setting up, the information point and cleaning, especially cleaning. Gloria's sending a sign-up sheet by email tomorrow, and we should reply by the end of the week."
+  },
+  {
+    "id": "ls-su-10",
+    "title": "Project meeting: launching a mobile app",
+    "context": "You missed a project meeting about the launch of your company's new mobile app. Listen and note the four key points. Then summarise them for your colleague, who was also absent.",
+    "lines": [
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "OK, let's get going. First, the timing. The testing phase showed more problems than we expected, especially with payments on older phones, so we're delaying the public launch by three weeks. The new date is the second of June."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "That's disappointing, but probably the right decision. Are we still doing the launch with all the features?"
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "No, and that's the second point. We've agreed to launch with a simpler version. The chat function will be removed for now and added in an update in August. It's better to launch something that works perfectly than something with lots of features that crashes."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "I agree. What about the marketing? The campaign was planned for May."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "We'll move it to match the new date. But before the public launch, we're going to invite two hundred existing customers to try the app for free. Their feedback will help us find any last problems, and we hope some of them will recommend it to friends."
+      },
+      {
+        "speaker": "Óscar",
+        "voice": "male",
+        "text": "Good idea. Who's choosing those customers?"
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "The customer service team. And that brings me to the last thing. Since we'll get a lot of questions in the first few weeks, every department needs to provide one person to help the support team during June. Please send me a name by Wednesday."
+      }
+    ],
+    "keyPoints": [
+      "The public launch has been delayed by three weeks, to 2 June, because testing found problems, especially with payments on older phones.",
+      "The app will launch in a simpler version; the chat function will be added in an August update.",
+      "The marketing campaign will move to match the new date, and 200 existing customers will try the app for free first.",
+      "Each department must provide one person to help the support team in June; names must be sent to Natalia by Wednesday."
+    ],
+    "questions": [
+      "Do you think it was right to delay the launch? Why or why not?",
+      "What are the advantages of launching a product with fewer features?",
+      "How can companies get useful feedback from customers before a launch?"
+    ],
+    "tips_es": [
+      "Escucha las razones además de las decisiones: el evaluador valora que expliques el porqué (por ejemplo, el retraso por los pagos).",
+      "Ordena los cuatro puntos con conectores: 'First', 'As a result', 'In addition', 'Lastly'.",
+      "Usa la voz pasiva cuando no importa quién lo hace: 'The launch has been delayed', 'The chat will be added'.",
+      "Guarda tus opiniones para las preguntas de discusión."
+    ],
+    "useful": [
+      "The meeting was about …",
+      "Because of …, the launch has been …",
+      "They've decided to …",
+      "In addition, …",
+      "Lastly, every department has to …",
+      "by Wednesday"
+    ],
+    "model": "Hi, here's what happened in the app meeting. First, the public launch has been delayed by three weeks, to the second of June, because testing found more problems than expected, especially with payments on older phones. As a result, they've decided to launch a simpler version. The chat function has been taken out for now and will be added in an update in August, because it's better to launch something that works perfectly. In addition, the marketing campaign will move to match the new date, and before the launch, two hundred existing customers will be invited to try the app for free, so we can get their feedback. Customer service is choosing them. Lastly, every department has to provide one person to help the support team in June, and Natalia needs a name by Wednesday."
   }
 ]

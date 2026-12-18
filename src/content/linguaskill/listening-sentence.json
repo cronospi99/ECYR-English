@@ -429,5 +429,556 @@
         "explain_es": "\"labels should state plainly how an object entered the collection\"."
       }
     ]
+  },
+  {
+    "id": "ls-ls-06",
+    "level": "A2",
+    "title": "A school trip",
+    "context": "You hear a teacher giving information to students about a school trip.",
+    "lines": [
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "OK, everyone, listen carefully, please. This is the information for our trip to the science museum next Wednesday."
+      },
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "The bus leaves from the front of the school at half past seven, so please be here by quarter past. We can't wait for anyone who's late."
+      },
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "The trip costs twenty-five thousand pesos. That includes the bus and the museum ticket. Please give the money to Mrs Pardo in the school office before Friday."
+      },
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "At the museum, we're going to see an exhibition about space, and in the afternoon there's a workshop where you can build a small robot. You'll work in groups of four."
+      },
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "There's a café at the museum, but it's quite expensive, so I think it's better to bring a packed lunch. And don't forget a jacket, because it's often cold inside."
+      },
+      {
+        "speaker": "Mr Ortega",
+        "voice": "male",
+        "text": "We'll be back at school at about four o'clock. Any questions? No? Great."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "The bus leaves from the front of the school at ___.",
+        "answers": [
+          "half past seven",
+          "7:30",
+          "seven thirty"
+        ],
+        "explain_es": "\"The bus leaves from the front of the school at half past seven\" (7:30). Los estudiantes deben llegar un cuarto de hora antes."
+      },
+      {
+        "text": "Students should give the money to Mrs Pardo before ___.",
+        "answers": [
+          "friday"
+        ],
+        "explain_es": "\"Please give the money to Mrs Pardo… before Friday.\" El paseo es el miércoles."
+      },
+      {
+        "text": "In the afternoon, students will build a small ___.",
+        "answers": [
+          "robot"
+        ],
+        "explain_es": "\"There's a workshop where you can build a small robot.\""
+      },
+      {
+        "text": "The teacher suggests bringing a packed lunch because the café is ___.",
+        "answers": [
+          "quite expensive",
+          "expensive"
+        ],
+        "explain_es": "El café del museo \"is quite expensive, so I think it's better to bring a packed lunch\"."
+      },
+      {
+        "text": "Students should bring a ___ because it is often cold.",
+        "answers": [
+          "jacket"
+        ],
+        "explain_es": "\"Don't forget a jacket, because it's often cold inside.\""
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-07",
+    "level": "A2",
+    "title": "A new café",
+    "context": "You hear the owner of a new café talking on local radio.",
+    "lines": [
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "Hi, I'm Diana, and last month I opened a small café called La Ventana, on Carrera Quinta, opposite the library."
+      },
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "Before this, I worked in a bank for ten years. I liked my colleagues, but I always dreamed of having my own café."
+      },
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "We open every day except Monday, from seven in the morning until eight in the evening. In the mornings, lots of students come in before their classes."
+      },
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "Our coffee comes from a farm in Huila that belongs to my uncle, so it's always fresh. And my mother makes all the cakes. Her carrot cake is the most popular thing on the menu."
+      },
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "On Thursday evenings we have live music. A different local musician plays every week, and entry is free."
+      },
+      {
+        "speaker": "Diana",
+        "voice": "female",
+        "text": "This month, if you bring a book to give to our little book exchange, you get a free coffee. So come and say hello!"
+      }
+    ],
+    "sentences": [
+      {
+        "text": "The café is opposite the ___.",
+        "answers": [
+          "library"
+        ],
+        "explain_es": "La Ventana está en la Carrera Quinta, \"opposite the library\"."
+      },
+      {
+        "text": "Diana worked in a ___ before she opened the café.",
+        "answers": [
+          "bank"
+        ],
+        "explain_es": "\"Before this, I worked in a bank for ten years.\""
+      },
+      {
+        "text": "The café is closed on ___.",
+        "answers": [
+          "monday",
+          "mondays"
+        ],
+        "explain_es": "Abren \"every day except Monday\"."
+      },
+      {
+        "text": "The most popular thing on the menu is the ___.",
+        "answers": [
+          "carrot cake"
+        ],
+        "explain_es": "\"Her carrot cake is the most popular thing on the menu.\""
+      },
+      {
+        "text": "Customers who bring a book get a free ___.",
+        "answers": [
+          "coffee"
+        ],
+        "explain_es": "Si traes un libro para el intercambio \"you get a free coffee\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-08",
+    "level": "B1",
+    "title": "A volunteer programme at a national park",
+    "context": "You hear a park ranger talking to people who want to volunteer at a national park.",
+    "lines": [
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "Good morning, and thank you all for coming. I'm Adriana, and I coordinate the volunteer programme here at the park."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "Most of our volunteers help in one of two areas. The first is maintaining the trails, which means clearing fallen branches and repairing steps. The second is our bird-counting project, which runs every morning from six to nine. You don't need to be an expert for that, because we'll train you to recognise the most common species."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "We ask volunteers to commit to at least two weekends a month for a period of three months. That's because training takes time, and it isn't worth it if people only come once or twice."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "Accommodation is provided in the volunteer cabin, which sleeps twelve people. Meals aren't included, but there's a fully equipped kitchen you can use."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "The weather up here changes very quickly, so the most important thing to bring is a waterproof jacket, even if it's sunny when you leave the city."
+      },
+      {
+        "speaker": "Ranger",
+        "voice": "female",
+        "text": "If you'd like to join, fill in the form on our website by the end of the month. We'll then invite you for a short interview, which you can do by video call."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Volunteers on the trails clear fallen branches and repair ___.",
+        "answers": [
+          "steps",
+          "the steps"
+        ],
+        "explain_es": "Mantener los senderos \"means clearing fallen branches and repairing steps\"."
+      },
+      {
+        "text": "Volunteers will learn to recognise the most common ___.",
+        "answers": [
+          "species",
+          "bird species",
+          "birds"
+        ],
+        "explain_es": "\"We'll train you to recognise the most common species\" (de aves)."
+      },
+      {
+        "text": "Volunteers must commit for a period of ___.",
+        "answers": [
+          "three months",
+          "3 months"
+        ],
+        "explain_es": "Al menos dos fines de semana al mes \"for a period of three months\"."
+      },
+      {
+        "text": "The volunteer cabin has a fully equipped ___.",
+        "answers": [
+          "kitchen"
+        ],
+        "explain_es": "Las comidas no están incluidas, \"but there's a fully equipped kitchen\"."
+      },
+      {
+        "text": "The interview can be done by ___.",
+        "answers": [
+          "video call",
+          "a video call",
+          "video"
+        ],
+        "explain_es": "\"A short interview, which you can do by video call.\""
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-09",
+    "level": "B2",
+    "title": "A talk on urban beekeeping",
+    "context": "You hear a beekeeper giving a talk about keeping bees in cities.",
+    "lines": [
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "Thanks for having me. When people hear that I keep bees on the roof of an office building in the middle of Bogotá, they usually assume I'm joking. But cities can actually be surprisingly good places for bees."
+      },
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "One reason is that urban parks and gardens offer a much greater variety of flowers than you find in the countryside, where huge areas are often planted with a single crop. That variety means the bees have food for more months of the year."
+      },
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "Another advantage is that cities generally use fewer pesticides than intensive farms. Pesticides are one of the main reasons bee populations have declined, so that makes a real difference."
+      },
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "That said, I'd urge anyone thinking of starting to be cautious. Too many hives in one area can mean there aren't enough flowers to go round, and that can actually harm wild bees, which are just as important for pollination. Before setting up a hive, it's worth speaking to your local environmental office."
+      },
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "As for neighbours, most people's biggest fear is being stung. In practice, honeybees are rarely aggressive unless the hive is disturbed. I always put my hives at least two metres above ground level, so the bees fly up and away from people."
+      },
+      {
+        "speaker": "Ramiro",
+        "voice": "male",
+        "text": "And the honey? Each hive produces around fifteen kilos a year, and the flavour changes with the seasons depending on what's in flower. My colleagues are, unsurprisingly, very happy about that."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Ramiro keeps his bees on the roof of an ___.",
+        "answers": [
+          "office building"
+        ],
+        "explain_es": "\"I keep bees on the roof of an office building in the middle of Bogotá.\""
+      },
+      {
+        "text": "In the countryside, large areas are often planted with a ___.",
+        "answers": [
+          "single crop"
+        ],
+        "explain_es": "En el campo \"huge areas are often planted with a single crop\", por eso hay menos variedad de flores."
+      },
+      {
+        "text": "Too many hives can harm ___, which also help with pollination.",
+        "answers": [
+          "wild bees"
+        ],
+        "explain_es": "Demasiadas colmenas pueden dañar \"wild bees, which are just as important for pollination\"."
+      },
+      {
+        "text": "Ramiro places his hives at least ___ above the ground.",
+        "answers": [
+          "two metres",
+          "2 metres",
+          "2 m",
+          "two meters",
+          "2 meters"
+        ],
+        "explain_es": "\"I always put my hives at least two metres above ground level.\""
+      },
+      {
+        "text": "Each hive produces about ___ of honey a year.",
+        "answers": [
+          "fifteen kilos",
+          "15 kilos",
+          "15 kg"
+        ],
+        "explain_es": "\"Each hive produces around fifteen kilos a year.\""
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-10",
+    "level": "B2",
+    "title": "Starting a new job: an induction talk",
+    "context": "You hear a human resources manager speaking to new employees on their first day at a company.",
+    "lines": [
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "Good morning, everyone, and welcome to Andina Logistics. I'm Marisol from Human Resources, and I'll be giving you a quick overview of your first few weeks."
+      },
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "For the first month, each of you will be paired with a mentor from your department. Your mentor isn't your manager. Think of them as someone you can go to with any question, however small, without feeling you're being judged."
+      },
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "Regarding working hours, we operate a flexible system. You can start any time between seven and nine-thirty, as long as you're in the office for the core hours, which are ten until three."
+      },
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "You'll receive your laptop this afternoon. Please don't install any software yourselves. If you need a particular program, send a request to the IT helpdesk, and they'll normally deal with it within twenty-four hours."
+      },
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "Something people often miss is our language programme. The company pays for English or Portuguese classes twice a week, during working hours, and it's open to everyone after their probation period."
+      },
+      {
+        "speaker": "Marisol",
+        "voice": "female",
+        "text": "Finally, at the end of your third month, you'll have a review meeting with your manager. It's a two-way conversation, so come prepared to give feedback as well as receive it."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Each new employee will have a mentor for the first ___.",
+        "answers": [
+          "month"
+        ],
+        "explain_es": "\"For the first month, each of you will be paired with a mentor.\""
+      },
+      {
+        "text": "Everyone must be in the office during the core hours, from ten until ___.",
+        "answers": [
+          "three",
+          "3",
+          "3 pm",
+          "three o'clock"
+        ],
+        "explain_es": "\"The core hours, which are ten until three.\""
+      },
+      {
+        "text": "Requests for software should go to the ___.",
+        "answers": [
+          "it helpdesk",
+          "helpdesk",
+          "the it helpdesk"
+        ],
+        "explain_es": "\"Send a request to the IT helpdesk.\" No deben instalar nada ellos mismos."
+      },
+      {
+        "text": "The language classes are available to staff after their ___.",
+        "answers": [
+          "probation period",
+          "probation"
+        ],
+        "explain_es": "Las clases están abiertas a todos \"after their probation period\"."
+      },
+      {
+        "text": "At the review meeting, new staff should be ready to give ___.",
+        "answers": [
+          "feedback"
+        ],
+        "explain_es": "\"Come prepared to give feedback as well as receive it.\""
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-11",
+    "level": "C1",
+    "title": "A lecture on the history of maps",
+    "context": "You hear part of a lecture about the history of maps.",
+    "lines": [
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "We tend to think of maps as neutral representations of the world, simply showing what's there. But throughout history, maps have been as much about power and persuasion as about geography."
+      },
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "Take the medieval European world maps. Many of them placed Jerusalem at the centre, not because of any geographical calculation, but because of its religious significance. These maps were essentially statements of belief, and travellers would have found them almost useless for actually getting anywhere."
+      },
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "The real turning point came with long-distance sea voyages. For sailors, an inaccurate chart could mean shipwreck, so there was enormous pressure for precision. Charts became closely guarded secrets, and in some countries revealing their contents was treated as a serious offence."
+      },
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "Even the most familiar map of all, the one many of us grew up with on classroom walls, involves choices. Because it's impossible to flatten a sphere without distortion, that particular projection exaggerates the size of countries far from the equator. Greenland appears roughly the same size as Africa, when in reality Africa is about fourteen times larger."
+      },
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "Today, of course, most of us rely on digital maps on our phones. They're remarkably accurate, but they raise a new question: who decides what appears on them? The businesses shown, the routes suggested, even the names of some places can depend on commercial agreements we never see."
+      },
+      {
+        "speaker": "Dr Ospina",
+        "voice": "female",
+        "text": "So for next week, I'd like you to choose one map, historical or modern, and write a short analysis of what it reveals about the priorities of the people who made it."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Many medieval European maps placed ___ at the centre.",
+        "answers": [
+          "jerusalem"
+        ],
+        "explain_es": "\"Many of them placed Jerusalem at the centre\" por su importancia religiosa."
+      },
+      {
+        "text": "These maps were essentially ___, rather than practical guides.",
+        "answers": [
+          "statements of belief"
+        ],
+        "explain_es": "\"These maps were essentially statements of belief\" y eran casi inútiles para viajar."
+      },
+      {
+        "text": "In some countries, revealing the contents of sea charts was considered a ___.",
+        "answers": [
+          "serious offence",
+          "offence",
+          "serious offense"
+        ],
+        "explain_es": "\"Revealing their contents was treated as a serious offence.\""
+      },
+      {
+        "text": "In reality, Africa is about ___ larger than Greenland.",
+        "answers": [
+          "fourteen times",
+          "14 times"
+        ],
+        "explain_es": "\"In reality Africa is about fourteen times larger.\""
+      },
+      {
+        "text": "What appears on digital maps may depend on ___ that users never see.",
+        "answers": [
+          "commercial agreements"
+        ],
+        "explain_es": "Lo que aparece puede depender de \"commercial agreements we never see\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-ls-12",
+    "level": "C1",
+    "title": "A talk on rewilding",
+    "context": "You hear an ecologist giving a public talk about rewilding.",
+    "lines": [
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "Rewilding is one of those terms that means different things to different people, so let me start with a working definition. Broadly, it's the idea of restoring natural processes and then stepping back, rather than managing every detail of a landscape ourselves."
+      },
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "Conventional conservation has often focused on protecting individual species, which is valuable, but rewilding looks at the system as a whole. The question isn't so much which animals we want, but which processes are missing, such as grazing, flooding or natural forest regeneration."
+      },
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "One of the most striking lessons is the role of so-called keystone species. These are animals whose influence on an ecosystem is far greater than their numbers would suggest. Beavers are a classic example: by building dams, they create wetlands that support hundreds of other species."
+      },
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "Not surprisingly, rewilding generates conflict, particularly with farmers, who worry about losing land or livestock. In my experience, projects that involve local landowners from the very beginning are far more likely to succeed than those designed by distant experts and then presented as a finished plan."
+      },
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "There's also a misconception that rewilding means abandoning land and doing nothing. In practice, the early stages are often very hands-on. You might need to remove invasive plants or take down old fences before nature can take over."
+      },
+      {
+        "speaker": "Dr Lindqvist",
+        "voice": "male",
+        "text": "Finally, I'd argue that the economic case is stronger than many people realise. In several regions, nature tourism linked to rewilding projects now brings in more income than the farming it partly replaced."
+      }
+    ],
+    "sentences": [
+      {
+        "text": "Rewilding involves restoring ___ and then stepping back.",
+        "answers": [
+          "natural processes"
+        ],
+        "explain_es": "\"It's the idea of restoring natural processes and then stepping back.\""
+      },
+      {
+        "text": "Unlike conventional conservation, rewilding looks at the ___ as a whole.",
+        "answers": [
+          "system"
+        ],
+        "explain_es": "\"Rewilding looks at the system as a whole\", no solo especies individuales."
+      },
+      {
+        "text": "By building dams, beavers create ___ that support many other species.",
+        "answers": [
+          "wetlands"
+        ],
+        "explain_es": "\"By building dams, they create wetlands that support hundreds of other species.\""
+      },
+      {
+        "text": "Projects are more successful when they involve ___ from the very beginning.",
+        "answers": [
+          "local landowners",
+          "landowners"
+        ],
+        "explain_es": "\"Projects that involve local landowners from the very beginning are far more likely to succeed.\""
+      },
+      {
+        "text": "In some regions, ___ now earns more than the farming it replaced.",
+        "answers": [
+          "nature tourism"
+        ],
+        "explain_es": "\"Nature tourism linked to rewilding projects now brings in more income than the farming it partly replaced.\""
+      }
+    ]
   }
 ]

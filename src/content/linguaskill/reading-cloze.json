@@ -578,5 +578,353 @@
         "explain_es": "\"Draw attention to\" = llamar la atención sobre algo. \"Pull\" y \"lift\" no se combinan con \"attention\" en este sentido."
       }
     ]
+  },
+  {
+    "id": "ls-rc-11",
+    "level": "A1",
+    "title": "My Morning",
+    "text": "I get up at six o'clock every day. First, I {1} a shower and get dressed. Then I have breakfast with my mother in the kitchen. I usually eat eggs and an arepa, and I {2} a big cup of hot chocolate. At seven, I {3} my house and walk to the bus stop. The bus is often very {4}, so sometimes I can't sit down. I get to work at eight. I like my mornings, but I don't like getting up {5} when it's cold.",
+    "gaps": [
+      {
+        "options": [
+          "do",
+          "make",
+          "go",
+          "take"
+        ],
+        "answer": 3,
+        "explain_es": "\"Take a shower\" = ducharse. \"Do\", \"make\" y \"go\" no se combinan con \"a shower\"."
+      },
+      {
+        "options": [
+          "eat",
+          "cook",
+          "drink",
+          "open"
+        ],
+        "answer": 2,
+        "explain_es": "\"Drink a cup of hot chocolate\" = tomar una taza de chocolate. Con bebidas se usa \"drink\"."
+      },
+      {
+        "options": [
+          "go",
+          "leave",
+          "exit",
+          "finish"
+        ],
+        "answer": 1,
+        "explain_es": "\"Leave my house\" = salir de mi casa. \"Go\" necesitaría \"out of\", y \"exit\" y \"finish\" no se usan así."
+      },
+      {
+        "options": [
+          "full",
+          "heavy",
+          "tall",
+          "long"
+        ],
+        "answer": 0,
+        "explain_es": "\"The bus is full\" = el bus está lleno, por eso no puede sentarse. \"Heavy\", \"tall\" y \"long\" no explican por qué no hay puesto."
+      },
+      {
+        "options": [
+          "early",
+          "soon",
+          "fast",
+          "first"
+        ],
+        "answer": 0,
+        "explain_es": "\"Get up early\" = levantarse temprano. \"Soon\" significa pronto (en el futuro) y \"fast\" significa rápido."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-12",
+    "level": "A2",
+    "title": "A Concert in the Park",
+    "text": "Last Saturday, my friends and I went to a free concert in Simón Bolívar Park. We {1} home at three o'clock because we wanted to get a good place near the stage. When we arrived, there were already thousands of people there. We sat on the grass and waited. The first band was a bit boring, but the second one was {2}. Everyone was dancing and singing. At about seven o'clock it started to rain, but nobody went home. We just put on our raincoats and {3} dancing. The best moment was at the end, when the main singer {4} a famous song by Shakira. I didn't get home until midnight, and I was very tired, but it was one of the best nights I've {5} had.",
+    "gaps": [
+      {
+        "options": [
+          "went",
+          "started",
+          "arrived",
+          "left"
+        ],
+        "answer": 3,
+        "explain_es": "\"Leave home\" = salir de casa. \"Went home\" sería volver a casa, y \"arrived home\" es llegar."
+      },
+      {
+        "options": [
+          "amazed",
+          "amazing",
+          "boring",
+          "bored"
+        ],
+        "answer": 1,
+        "explain_es": "Para describir algo se usa el adjetivo en -ing: \"amazing\" (increíble). \"Amazed\" describe cómo se siente una persona, y \"boring\" contradice \"but\"."
+      },
+      {
+        "options": [
+          "kept",
+          "stopped",
+          "finished",
+          "gave"
+        ],
+        "answer": 0,
+        "explain_es": "\"Keep dancing\" = seguir bailando. \"Stopped\" y \"finished\" contradicen que nadie se fue, y \"gave\" no tiene sentido."
+      },
+      {
+        "options": [
+          "sang",
+          "said",
+          "told",
+          "spoke"
+        ],
+        "answer": 0,
+        "explain_es": "\"Sang a song\" = cantó una canción. \"Said\", \"told\" y \"spoke\" no se usan con \"a song\"."
+      },
+      {
+        "options": [
+          "never",
+          "ever",
+          "already",
+          "yet"
+        ],
+        "answer": 1,
+        "explain_es": "\"One of the best nights I've ever had\" = una de las mejores noches que he tenido. Con superlativo y presente perfecto se usa \"ever\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-13",
+    "level": "B1",
+    "title": "The Benefits of Learning to Cook",
+    "text": "For many young people who move away from home, cooking is a skill they have never really needed. It is often easier to order food on an app or {1} up a sandwich on the way home. However, there are good reasons to spend some time learning to cook. The first is money. A home-cooked meal usually costs much less than a takeaway, and the savings soon {2} up. Cooking also gives you more control over what you eat, so it is easier to {3} a balanced diet. But perhaps the most surprising benefit is social. Inviting friends round for a meal you have prepared yourself is a great way to {4} friendships, and many people find that cooking together is more fun than eating out. If you are a complete beginner, don't worry. Start with a few simple dishes and gradually {5} your confidence.",
+    "gaps": [
+      {
+        "options": [
+          "take",
+          "catch",
+          "pick",
+          "bring"
+        ],
+        "answer": 2,
+        "explain_es": "\"Pick up a sandwich\" = comprar algo de paso. \"Take up\" significa empezar un pasatiempo, y \"catch up\" ponerse al día."
+      },
+      {
+        "options": [
+          "get",
+          "sum",
+          "add",
+          "put"
+        ],
+        "answer": 2,
+        "explain_es": "\"The savings add up\" = los ahorros se van acumulando. \"Sum up\" significa resumir."
+      },
+      {
+        "options": [
+          "hold",
+          "follow",
+          "carry",
+          "stay"
+        ],
+        "answer": 1,
+        "explain_es": "\"Follow a balanced diet\" = seguir una dieta equilibrada. \"Hold\" y \"carry\" no se combinan con \"diet\", y \"stay\" necesitaría \"on\"."
+      },
+      {
+        "options": [
+          "heighten",
+          "strengthen",
+          "enlarge",
+          "raise"
+        ],
+        "answer": 1,
+        "explain_es": "\"Strengthen friendships\" = fortalecer amistades. \"Heighten\" se usa con emociones o tensión, \"enlarge\" con tamaño y \"raise\" con niños o dinero."
+      },
+      {
+        "options": [
+          "do",
+          "rise",
+          "build",
+          "put"
+        ],
+        "answer": 2,
+        "explain_es": "\"Build your confidence\" = ganar confianza poco a poco. \"Rise\" no lleva objeto, y \"do\" y \"put\" no forman esa colocación."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-14",
+    "level": "B2",
+    "title": "The Rise of the Side Hustle",
+    "text": "In recent years, a growing number of people with full-time jobs have taken on a 'side hustle': a small business or freelance project they {1} in their spare time. For some, the motivation is purely financial, as rising living costs make it harder to {2} ends meet on a single salary. Others are driven less by money than by the desire to do something creative that their main job doesn't {3} them to do. Supporters point out that a side project can be an excellent way to test a business idea without taking the {4} of giving up a steady income. Critics, on the other hand, worry that the trend reflects a culture in which people feel they must be productive every waking hour. There is also a risk of burnout if the extra work begins to {5} into time that should be spent resting or with family.",
+    "gaps": [
+      {
+        "options": [
+          "drive",
+          "run",
+          "lead",
+          "conduct"
+        ],
+        "answer": 1,
+        "explain_es": "\"Run a business\" = manejar un negocio. \"Lead\" se usa con equipos, \"conduct\" con estudios o encuestas."
+      },
+      {
+        "options": [
+          "get",
+          "bring",
+          "make",
+          "meet"
+        ],
+        "answer": 2,
+        "explain_es": "La expresión fija es \"make ends meet\" = llegar a fin de mes."
+      },
+      {
+        "options": [
+          "allow",
+          "let",
+          "make",
+          "have"
+        ],
+        "answer": 0,
+        "explain_es": "\"Allow someone to do something\". \"Let\", \"make\" y \"have\" van sin \"to\" (let them do), así que no encajan con \"to do\"."
+      },
+      {
+        "options": [
+          "danger",
+          "threat",
+          "hazard",
+          "risk"
+        ],
+        "answer": 3,
+        "explain_es": "\"Take the risk of doing something\" = correr el riesgo. \"Danger\", \"threat\" y \"hazard\" no se combinan con \"take\"."
+      },
+      {
+        "options": [
+          "fall",
+          "break",
+          "bite",
+          "eat"
+        ],
+        "answer": 3,
+        "explain_es": "\"Eat into time\" = ir consumiendo tiempo poco a poco. \"Fall into\", \"break into\" y \"bite into\" tienen otros significados."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-15",
+    "level": "C1",
+    "title": "The Value of Getting Lost",
+    "text": "Satellite navigation has become so {1} in everyday life that many of us now struggle to find our way around without it. On the face of it, this is a small price to pay for the convenience of never taking a wrong turn. Yet some researchers argue that our growing dependence on turn-by-turn directions may be {2} a skill that humans have relied on for thousands of years. Studies suggest that people who navigate using a mental map, paying attention to landmarks and the relationships between places, {3} a far richer understanding of their surroundings than those who simply follow instructions. When we hand over this task to a device, we may {4} our sense of place along with it. None of this means we should abandon technology altogether. But there is a case for occasionally switching off the phone, studying a map beforehand and allowing ourselves the {5} of getting a little lost.",
+    "gaps": [
+      {
+        "options": [
+          "inserted",
+          "embedded",
+          "enclosed",
+          "implanted"
+        ],
+        "answer": 1,
+        "explain_es": "\"Embedded in everyday life\" = arraigado, integrado en la vida diaria. \"Inserted\" e \"implanted\" son literales, y \"enclosed\" significa encerrado."
+      },
+      {
+        "options": [
+          "wearing",
+          "breaking",
+          "melting",
+          "eroding"
+        ],
+        "answer": 3,
+        "explain_es": "\"Erode a skill\" = desgastar poco a poco una habilidad. \"Wear\" necesitaría \"down\" o \"away\", y \"melting\" es literal."
+      },
+      {
+        "options": [
+          "grow",
+          "develop",
+          "raise",
+          "rise"
+        ],
+        "answer": 1,
+        "explain_es": "\"Develop an understanding\" = desarrollar una comprensión. \"Grow\" no suele llevar este objeto, \"raise\" no encaja y \"rise\" es intransitivo."
+      },
+      {
+        "options": [
+          "resign",
+          "retreat",
+          "withdraw",
+          "surrender"
+        ],
+        "answer": 3,
+        "explain_es": "\"Surrender something\" = entregar, ceder algo (aquí, nuestro sentido del lugar). \"Resign\" es renunciar a un cargo, y \"retreat\" y \"withdraw\" no llevan este tipo de objeto con este sentido."
+      },
+      {
+        "options": [
+          "comfort",
+          "wealth",
+          "luxury",
+          "fortune"
+        ],
+        "answer": 2,
+        "explain_es": "\"Allow ourselves the luxury of…\" = darnos el lujo de. \"Comfort\", \"wealth\" y \"fortune\" no forman esta expresión."
+      }
+    ]
+  },
+  {
+    "id": "ls-rc-16",
+    "level": "C1",
+    "title": "Why Experts Disagree",
+    "text": "When experts publicly disagree, the reaction from many members of the public is frustration, or even suspicion. If the specialists cannot agree, the reasoning goes, why should anyone trust them at all? This view, however, {1} a fundamental feature of how knowledge advances. Disagreement is not a sign that a field has failed; it is often a sign that it is working {2} as it should. New evidence rarely arrives in a form that {3} only one interpretation, and it is through debate that weaker explanations are gradually discarded. The difficulty is that this process can be slow and messy, and it is at {4} with the demand for clear, immediate answers. Journalists, under pressure to produce simple stories, may present a minority view as if it carried equal weight, giving a {5} impression of how divided experts really are.",
+    "gaps": [
+      {
+        "options": [
+          "oversees",
+          "overlooks",
+          "overtakes",
+          "overcomes"
+        ],
+        "answer": 1,
+        "explain_es": "\"Overlooks\" = pasa por alto. \"Oversees\" es supervisar, \"overtakes\" adelantar y \"overcomes\" superar."
+      },
+      {
+        "options": [
+          "tightly",
+          "sharply",
+          "firmly",
+          "precisely"
+        ],
+        "answer": 3,
+        "explain_es": "\"Working precisely as it should\" = funcionando exactamente como debe. \"Tightly\", \"sharply\" y \"firmly\" no se combinan con \"as it should\"."
+      },
+      {
+        "options": [
+          "confesses",
+          "owns",
+          "declares",
+          "admits"
+        ],
+        "answer": 3,
+        "explain_es": "\"Admits only one interpretation\" = solo admite una interpretación. \"Confesses\" y \"declares\" se usan con personas que dicen algo, y \"owns\" significa poseer."
+      },
+      {
+        "options": [
+          "odds",
+          "ends",
+          "stake",
+          "risk"
+        ],
+        "answer": 0,
+        "explain_es": "La expresión es \"be at odds with\" = estar en contradicción con. \"At stake\" y \"at risk\" significan en juego o en riesgo, y no llevan \"with\"."
+      },
+      {
+        "options": [
+          "bent",
+          "crooked",
+          "curved",
+          "distorted"
+        ],
+        "answer": 3,
+        "explain_es": "\"A distorted impression\" = una impresión distorsionada. \"Bent\", \"crooked\" y \"curved\" describen formas físicas."
+      }
+    ]
   }
 ]

@@ -643,5 +643,845 @@
         "explain_es": "Lo llama \"a real gain, as long as nobody pretends it's the same thing as a careful translation\": lo valora, con la condición de reconocer sus límites."
       }
     ]
+  },
+  {
+    "id": "ls-l5-06",
+    "level": "A1",
+    "title": "Swimming lessons",
+    "context": "You hear a woman asking about swimming lessons at a sports centre.",
+    "lines": [
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "Good afternoon, Green Park Sports Centre. Can I help you?"
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "Hello. I'd like some information about swimming lessons for my son, please."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "Of course. How old is he?"
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "He's seven. He can't swim yet."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "OK. We have a beginners' class for children on Tuesdays and Thursdays at four o'clock. There's also a class on Saturday mornings at ten."
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "Saturday is better for us. On Tuesdays and Thursdays he has school until four."
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "No problem. The Saturday class is one hour long, and there are eight children in the group."
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "Great. How much is it?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "It's sixty thousand pesos a month. You can pay here at reception."
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "And what does he need to bring?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "A towel and a swimming cap, please. We have the glasses here, so he doesn't need to bring them."
+      },
+      {
+        "speaker": "Paula",
+        "voice": "female",
+        "text": "Perfect. Can he start this Saturday?"
+      },
+      {
+        "speaker": "Receptionist",
+        "voice": "male",
+        "text": "Yes, of course. Please come ten minutes early on the first day. The teacher's name is Carlos. He's very nice."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How old is Paula's son?",
+        "options": [
+          "six",
+          "seven",
+          "eight"
+        ],
+        "answer": 1,
+        "explain_es": "Paula dice \"He's seven\". Ocho es el número de niños en el grupo."
+      },
+      {
+        "q": "When will her son have his lessons?",
+        "options": [
+          "on Tuesdays",
+          "on Thursdays",
+          "on Saturdays"
+        ],
+        "answer": 2,
+        "explain_es": "Paula dice \"Saturday is better for us\" porque los martes y jueves su hijo está en el colegio hasta las cuatro."
+      },
+      {
+        "q": "How much do the lessons cost?",
+        "options": [
+          "60,000 pesos a month",
+          "16,000 pesos a lesson",
+          "80,000 pesos a month"
+        ],
+        "answer": 0,
+        "explain_es": "El recepcionista dice \"It's sixty thousand pesos a month\"."
+      },
+      {
+        "q": "What does her son NOT need to bring?",
+        "options": [
+          "a towel",
+          "a swimming cap",
+          "swimming glasses"
+        ],
+        "answer": 2,
+        "explain_es": "\"We have the glasses here, so he doesn't need to bring them.\" La toalla y el gorro sí debe llevarlos."
+      },
+      {
+        "q": "What must they do on the first day?",
+        "options": [
+          "pay the teacher",
+          "arrive a little early",
+          "bring a photo"
+        ],
+        "answer": 1,
+        "explain_es": "El recepcionista pide \"Please come ten minutes early on the first day\". El pago se hace en recepción, no al profesor."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-07",
+    "level": "A2",
+    "title": "A surprise picnic",
+    "context": "You hear two friends, Sergio and Natalia, planning a surprise picnic for their friend Juliana.",
+    "lines": [
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "Natalia, have you got a minute? It's about Juliana's birthday."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Yes! Are we still doing the surprise picnic?"
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "I hope so. Her birthday is on Friday, but most people work on Friday, so I think Sunday is better."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Sunday's good for me. Where do you want to have it? The park near her flat?"
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "That park is always full of people on Sundays. What about the botanical garden? It's quieter, and there are lots of trees, so we can sit in the shade."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Good idea. But how do we get her there without telling her about the surprise?"
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "Her sister's going to invite her for a walk. Then they'll just arrive and find us there."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "Ha, perfect. And the food? I can make some sandwiches and a fruit salad."
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "Great. Andrés said he'll buy the drinks, and I'm going to order the cake from the bakery on Calle Diez. Juliana loves their chocolate cake."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "What about a present? Are we all buying one thing together?"
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "Yes. She wants a new camera bag, so everyone's going to give twenty thousand pesos."
+      },
+      {
+        "speaker": "Natalia",
+        "voice": "female",
+        "text": "OK. What time should we meet?"
+      },
+      {
+        "speaker": "Sergio",
+        "voice": "male",
+        "text": "Let's meet at eleven at the main gate. They'll arrive at about twelve, so we have an hour to get everything ready."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why do they choose Sunday for the picnic?",
+        "options": [
+          "Juliana's birthday is on Sunday.",
+          "Many friends work on Friday.",
+          "The weather will be better."
+        ],
+        "answer": 1,
+        "explain_es": "Sergio dice que el cumpleaños es el viernes \"but most people work on Friday, so I think Sunday is better\"."
+      },
+      {
+        "q": "Why does Sergio prefer the botanical garden?",
+        "options": [
+          "It is closer to Juliana's flat.",
+          "It is free on Sundays.",
+          "It is less crowded than the park."
+        ],
+        "answer": 2,
+        "explain_es": "El parque \"is always full of people on Sundays\" y el jardín \"is quieter\". El parque es el que queda cerca del apartamento."
+      },
+      {
+        "q": "Who is going to bring Juliana to the picnic?",
+        "options": [
+          "her sister",
+          "Andrés",
+          "Natalia"
+        ],
+        "answer": 0,
+        "explain_es": "\"Her sister's going to invite her for a walk.\" Andrés compra las bebidas y Natalia hace la comida."
+      },
+      {
+        "q": "What is Sergio going to do?",
+        "options": [
+          "make sandwiches",
+          "buy the drinks",
+          "order a cake"
+        ],
+        "answer": 2,
+        "explain_es": "Sergio dice \"I'm going to order the cake from the bakery\". Los sándwiches son de Natalia y las bebidas de Andrés."
+      },
+      {
+        "q": "What time will the friends meet?",
+        "options": [
+          "at ten",
+          "at eleven",
+          "at twelve"
+        ],
+        "answer": 1,
+        "explain_es": "\"Let's meet at eleven at the main gate.\" Juliana llega hacia las doce."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-08",
+    "level": "B1",
+    "title": "A repair café",
+    "context": "You hear a radio interview with Daniela, who runs a repair café in her neighbourhood.",
+    "lines": [
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "My guest today is Daniela Ruiz, who started a repair café in her neighbourhood two years ago. Daniela, what exactly is a repair café?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "It's a free meeting where people bring things that are broken, like lamps, clothes, toasters or bikes, and volunteers help them fix them. We meet on the first Saturday of every month in the community hall."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Where did the idea come from?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "Well, my old radio stopped working, and the shop told me it was cheaper to buy a new one. That made me really angry, because it was only a small part that was broken. A friend who's an electrician fixed it in ten minutes, and I thought, other people must have the same problem."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "And who are the volunteers?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "All kinds of people. Some are retired engineers, but we also have a tailor, a couple of university students and a woman who's brilliant with bicycles. Nobody gets paid, but they love it."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Do people just leave their things with you?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "No, and that's the important part. The owners have to stay and help. The idea isn't just to fix things, it's to teach people how to do it themselves next time."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "What's the most popular thing people bring?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "I expected it to be phones, but actually it's clothes. Lots of people have trousers or jackets they love with a broken zip or a small hole, and our tailor is always busy."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "And what are your plans for the future?"
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "We'd like to meet every two weeks instead of once a month, because the hall is always full. But for that we need more volunteers, especially people who know about electronics. So if anyone's listening, please get in touch!"
+      }
+    ],
+    "questions": [
+      {
+        "q": "How often does the repair café meet now?",
+        "options": [
+          "every Saturday",
+          "once a month",
+          "every two weeks"
+        ],
+        "answer": 1,
+        "explain_es": "Se reúnen \"on the first Saturday of every month\". Cada dos semanas es lo que quieren hacer en el futuro."
+      },
+      {
+        "q": "Why did Daniela decide to start the café?",
+        "options": [
+          "A shop refused to repair something simple.",
+          "She lost her job as an electrician.",
+          "She wanted to sell second-hand radios."
+        ],
+        "answer": 0,
+        "explain_es": "La tienda le dijo que era más barato comprar un radio nuevo aunque solo fallaba una pieza pequeña, y eso la enojó. El electricista era un amigo, no ella."
+      },
+      {
+        "q": "What does Daniela say about the volunteers?",
+        "options": [
+          "Most of them are engineers.",
+          "They receive a small payment.",
+          "They have different skills."
+        ],
+        "answer": 2,
+        "explain_es": "Menciona ingenieros jubilados, un sastre, estudiantes y una experta en bicicletas: \"All kinds of people\". \"Nobody gets paid.\""
+      },
+      {
+        "q": "What must visitors do?",
+        "options": [
+          "pay for the parts",
+          "stay while their item is repaired",
+          "book a place in advance"
+        ],
+        "answer": 1,
+        "explain_es": "\"The owners have to stay and help\" para aprender a repararlo ellos mismos."
+      },
+      {
+        "q": "What does the café need most at the moment?",
+        "options": [
+          "a bigger hall",
+          "more money",
+          "volunteers who understand electronics"
+        ],
+        "answer": 2,
+        "explain_es": "Para reunirse más seguido \"we need more volunteers, especially people who know about electronics\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-09",
+    "level": "B2",
+    "title": "Restoring coral reefs",
+    "context": "You hear part of a podcast in which a marine biologist, Dr Mariana Archbold, talks about her work restoring coral reefs near San Andrés.",
+    "lines": [
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "Mariana, thanks for joining us. For listeners who don't know, what does coral restoration actually involve?"
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "Put simply, we grow coral in underwater nurseries and then plant it back onto damaged reefs. We take small fragments from healthy colonies, hang them on structures that look a bit like underwater trees, and after about nine months to a year they're big enough to move."
+      },
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "It sounds a bit like gardening."
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "People say that a lot, and it's not a bad comparison, but gardens don't usually have to deal with storms and rising water temperatures. Those warm periods are our biggest headache. When the water stays too warm for several weeks, the coral loses its colour and, if conditions don't improve, it dies. We lost almost a third of one nursery a few years ago."
+      },
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "That must have been discouraging."
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "It was, but it taught us something valuable. Some of the fragments survived perfectly well, so now we deliberately select coral from those colonies. The idea is to build reefs that can cope better with the conditions of the future, not just copy the reefs of the past."
+      },
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "Who does the actual work underwater?"
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "A team of scientists, but more and more it's local divers and fishermen. That's been the real turning point for the project. They know these waters better than anyone, and once they started working with us, people on the island began to see the reef as something that belonged to them rather than to a group of researchers from the mainland."
+      },
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "Some critics say restoration is a distraction, that it lets governments avoid tackling the real causes of reef damage. How do you respond?"
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "I understand the concern, and honestly, I share part of it. Restoration alone can't save reefs if we keep polluting the water and heating the planet. But I see it as buying time. If we can keep these ecosystems alive for the next few decades while the bigger problems are addressed, that's worth doing."
+      },
+      {
+        "speaker": "Host",
+        "voice": "male",
+        "text": "And finally, what can visitors to the island do to help?"
+      },
+      {
+        "speaker": "Mariana",
+        "voice": "female",
+        "text": "The simplest thing is to choose tour operators who follow good practice: small groups, no touching the coral, no anchors on the reef. And please use sun cream that's labelled reef-safe. It sounds minor, but in popular snorkelling spots it really does make a difference."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does Mariana say about the comparison with gardening?",
+        "options": [
+          "It is completely misleading.",
+          "It is fair but leaves out some difficulties.",
+          "It was first used by her own team."
+        ],
+        "answer": 1,
+        "explain_es": "Dice \"it's not a bad comparison, but gardens don't usually have to deal with storms and rising water temperatures\": es razonable pero omite dificultades."
+      },
+      {
+        "q": "What did the team learn from losing part of a nursery?",
+        "options": [
+          "to choose coral that resisted the warm water",
+          "to build nurseries in deeper water",
+          "to move the coral more quickly"
+        ],
+        "answer": 0,
+        "explain_es": "Algunos fragmentos sobrevivieron, \"so now we deliberately select coral from those colonies\" para que los arrecifes soporten condiciones futuras."
+      },
+      {
+        "q": "According to Mariana, why was involving local people so important?",
+        "options": [
+          "It reduced the cost of the project.",
+          "They could dive deeper than the scientists.",
+          "It changed how islanders felt about the reef."
+        ],
+        "answer": 2,
+        "explain_es": "Fue \"the real turning point\" porque la gente empezó a ver el arrecife \"as something that belonged to them\". El costo y la profundidad no se mencionan."
+      },
+      {
+        "q": "How does Mariana respond to the critics of restoration?",
+        "options": [
+          "She thinks they misunderstand the science.",
+          "She partly agrees but still sees value in it.",
+          "She believes restoration will solve the problem."
+        ],
+        "answer": 1,
+        "explain_es": "\"I share part of it\", pero lo ve como \"buying time\". Ella misma dice que la restauración sola no puede salvar los arrecifes."
+      },
+      {
+        "q": "What advice does Mariana give to visitors?",
+        "options": [
+          "avoid snorkelling in popular places",
+          "only visit the island in the cool season",
+          "use products that don't harm the reef"
+        ],
+        "answer": 2,
+        "explain_es": "Recomienda operadores responsables y \"sun cream that's labelled reef-safe\". Menciona los sitios populares, pero no dice que se eviten."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-10",
+    "level": "B2",
+    "title": "Moving to a coworking space",
+    "context": "You hear two colleagues, Felipe and Rachel, discussing a plan to move their small company into a coworking space.",
+    "lines": [
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "So, have you read the proposal about moving to the coworking space?"
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "I have. I have to say, I was against it when I first heard about it, but the numbers are hard to argue with. We'd be paying almost forty per cent less than we do for this office."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Mainly because we'd stop paying for space nobody uses. Half these desks are empty three days a week since people started working from home."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "True. What worries me is noise. We'd be sharing an open floor with other companies, and our design team needs to concentrate. They already complain when the sales team is on the phone."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "I asked about that. There are four quiet rooms we can book by the hour, and phone booths for calls. It's not perfect, but it's better than what we've got here, to be honest."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Fair enough. And there's the location, which is a real plus. It's two minutes from the metro, so the people who live in the south won't have that awful bus journey any more."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "Exactly. Personally, though, what interests me most is the people. There are about thirty other small businesses there: a translation agency, a couple of software start-ups, an architecture studio. That could bring us clients, or at least ideas."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Maybe. I'm not sure people really mix that much in those places. But I suppose it can't hurt."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "What about storage? That's the one thing nobody's mentioned."
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "Good point. We've got all those printed samples and the exhibition stands. We'd have to rent a separate storage unit, which would eat into the savings a bit."
+      },
+      {
+        "speaker": "Rachel",
+        "voice": "female",
+        "text": "So what do we tell the director?"
+      },
+      {
+        "speaker": "Felipe",
+        "voice": "male",
+        "text": "I think we say yes, but suggest a six-month trial before we give up this lease completely. If it doesn't work for the design team, we'll know quickly."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How did Felipe feel about the idea at first?",
+        "options": [
+          "He was opposed to it.",
+          "He was excited about it.",
+          "He was uninterested in it."
+        ],
+        "answer": 0,
+        "explain_es": "Felipe dice \"I was against it when I first heard about it\", aunque luego los números lo convencen."
+      },
+      {
+        "q": "According to Rachel, why would the company save money?",
+        "options": [
+          "The new space includes free equipment.",
+          "They would no longer pay for unused desks.",
+          "The company is going to hire fewer people."
+        ],
+        "answer": 1,
+        "explain_es": "\"We'd stop paying for space nobody uses\": la mitad de los escritorios están vacíos tres días a la semana."
+      },
+      {
+        "q": "What does Rachel say about the noise problem?",
+        "options": [
+          "The quiet rooms will solve it completely.",
+          "It will be worse than in the current office.",
+          "The new space offers some ways to deal with it."
+        ],
+        "answer": 2,
+        "explain_es": "Hay salas silenciosas y cabinas para llamadas: \"It's not perfect, but it's better than what we've got here\". No dice que lo resuelva del todo."
+      },
+      {
+        "q": "What is Felipe's opinion about meeting other businesses there?",
+        "options": [
+          "He doubts it will happen much.",
+          "He thinks it will bring many clients.",
+          "He is worried about competitors."
+        ],
+        "answer": 0,
+        "explain_es": "Felipe dice \"I'm not sure people really mix that much in those places\", aunque acepta que \"it can't hurt\"."
+      },
+      {
+        "q": "What will they recommend to the director?",
+        "options": [
+          "staying in the current office",
+          "moving immediately and ending the lease",
+          "trying the new space for a limited period"
+        ],
+        "answer": 2,
+        "explain_es": "Propone \"a six-month trial before we give up this lease completely\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-11",
+    "level": "C1",
+    "title": "The fifteen-minute city",
+    "context": "You hear an interview with an urban planner, Tomás Vélez, about the idea of the 'fifteen-minute city'.",
+    "lines": [
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "Tomás, the 'fifteen-minute city' has become something of a buzzword. What does it actually mean?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "At its core, it's the idea that most of what you need day to day, such as shops, schools, a clinic, parks and ideally your workplace, should be reachable within a fifteen-minute walk or bike ride. It's hardly a new concept, mind you. Most traditional neighbourhoods worked like this before cities were redesigned around the car."
+      },
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "So why the sudden interest?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "The pandemic played a part, obviously. Suddenly millions of people were spending all their time within a few blocks of home and noticing what was missing. But I'd argue the deeper driver is cost. Building ever-longer roads and transport lines to connect distant suburbs has become extraordinarily expensive, and cities are looking for ways to reduce the need to travel in the first place."
+      },
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "The idea has also attracted fierce opposition in some places. Why do you think that is?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Partly because it's been badly explained. Some people heard it as a plan to stop them leaving their neighbourhood, which was never the intention. Nobody is proposing to restrict where people can go. The aim is to give them the option not to travel, not to take away the option to do so. Planners, myself included, have been too quick to assume the benefits were self-evident."
+      },
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "Are there legitimate criticisms, though?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Certainly. The most serious one, in my view, concerns housing. When a neighbourhood suddenly gets a new park, better pavements and a lively high street, it becomes more desirable, and prices rise. You can end up pushing out exactly the residents the improvements were meant to help. Unless the plans include protections for affordable housing, the whole thing can backfire."
+      },
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "How does this apply to a city like Medellín or Bogotá, where many people live far from where they work?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "That's precisely where it's most relevant, but also hardest. You can't move thousands of jobs overnight. What you can do is stop making the problem worse, by approving new housing developments only where there's already transport and basic services, and by encouraging small businesses and offices to open in residential areas."
+      },
+      {
+        "speaker": "Interviewer",
+        "voice": "female",
+        "text": "If you had to pick one change for city leaders to make tomorrow?"
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Honestly? Look at the pavements. It sounds unglamorous, but if walking fifteen minutes means dodging parked cars and broken paving stones, people simply won't do it, however close the shops are."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What point does Tomás make about the history of the idea?",
+        "options": [
+          "It was invented by planners during the pandemic.",
+          "It reflects how many neighbourhoods used to function.",
+          "It was first tried in Latin American cities."
+        ],
+        "answer": 1,
+        "explain_es": "Dice \"It's hardly a new concept\": muchos barrios tradicionales funcionaban así antes de diseñar las ciudades para el carro."
+      },
+      {
+        "q": "According to Tomás, what is the main reason for the current interest?",
+        "options": [
+          "the high cost of connecting distant areas",
+          "people's experience during the pandemic",
+          "new technology for planning cities"
+        ],
+        "answer": 0,
+        "explain_es": "Reconoce el papel de la pandemia, pero \"I'd argue the deeper driver is cost\": construir vías y transporte hacia suburbios lejanos es carísimo."
+      },
+      {
+        "q": "What does Tomás admit about planners like himself?",
+        "options": [
+          "They intended to limit people's movements.",
+          "They ignored the views of local businesses.",
+          "They failed to explain the benefits clearly enough."
+        ],
+        "answer": 2,
+        "explain_es": "\"Planners, myself included, have been too quick to assume the benefits were self-evident\": no lo explicaron bien. Niega expresamente que quisieran restringir el movimiento."
+      },
+      {
+        "q": "What is his main concern about the idea?",
+        "options": [
+          "It may cause residents to be priced out.",
+          "It is too expensive for most cities.",
+          "It will increase traffic in residential areas."
+        ],
+        "answer": 0,
+        "explain_es": "Los barrios mejorados suben de precio y \"you can end up pushing out exactly the residents the improvements were meant to help\"."
+      },
+      {
+        "q": "Why does Tomás recommend improving pavements?",
+        "options": [
+          "It is the cheapest change a city can make.",
+          "It will make shops move closer to homes.",
+          "Without it, people will not choose to walk."
+        ],
+        "answer": 2,
+        "explain_es": "Si caminar implica esquivar carros y baldosas rotas \"people simply won't do it, however close the shops are\". No menciona el costo."
+      }
+    ]
+  },
+  {
+    "id": "ls-l5-12",
+    "level": "C1",
+    "title": "The future of fine cacao",
+    "context": "You hear part of a radio programme in which a food scientist, Dr Lorena Castaño, talks about Colombian cacao.",
+    "lines": [
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Lorena, Colombia isn't the biggest cacao producer in the world, far from it. So why are chocolate makers in Europe and Japan so interested in it?"
+      },
+      {
+        "speaker": "Lorena",
+        "voice": "female",
+        "text": "Volume isn't really the point. The big producers in West Africa grow most of the world's cacao, and it goes into ordinary chocolate bars. What makes Colombia stand out is that a very high proportion of what we grow is classified as 'fine flavour' cacao. The beans have floral or fruity notes that specialist makers will pay a considerable premium for."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "Where does that flavour come from? Is it the variety of tree?"
+      },
+      {
+        "speaker": "Lorena",
+        "voice": "female",
+        "text": "That's what most people assume, and genetics do matter. But in my research, what happens after the harvest turns out to be at least as important. The beans have to ferment for several days, and the way that's managed, how long, at what temperature, how often they're turned, can transform a perfectly ordinary bean into something remarkable, or ruin an excellent one."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "So the farmers' expertise is crucial."
+      },
+      {
+        "speaker": "Lorena",
+        "voice": "female",
+        "text": "Absolutely, and that's where things have changed most. Twenty years ago, many small farmers sold their beans wet, straight after harvesting, to intermediaries who did the fermenting. That meant the farmer captured very little of the final value. Now, more and more cooperatives ferment and dry their own beans, and some even make chocolate themselves. Their incomes have risen noticeably as a result."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "It sounds like a success story."
+      },
+      {
+        "speaker": "Lorena",
+        "voice": "female",
+        "text": "In many ways it is, but I'd be wary of painting too rosy a picture. Specialty markets are small and demanding. A cooperative can lose a contract because one batch didn't meet the buyer's standards, and there's very little security. I'd like to see much more investment in shared facilities, laboratories where farmers can test their beans before they sell, so they aren't taking such risks."
+      },
+      {
+        "speaker": "Presenter",
+        "voice": "male",
+        "text": "And climate change? Is that a threat?"
+      },
+      {
+        "speaker": "Lorena",
+        "voice": "female",
+        "text": "It's a serious concern. Cacao is quite sensitive to changes in rainfall. Interestingly, though, it grows best in the shade of taller trees, so farms that plant it alongside fruit and timber trees tend to cope better with extreme weather. In a sense, the traditional way of growing it is also the most resilient."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why are foreign chocolate makers interested in Colombian cacao?",
+        "options": [
+          "Colombia produces more cacao than most countries.",
+          "Much of it has a special flavour that is valued highly.",
+          "It is cheaper than cacao from West Africa."
+        ],
+        "answer": 1,
+        "explain_es": "\"Volume isn't really the point\": interesa porque gran parte es cacao \"fine flavour\" por el que pagan una prima considerable."
+      },
+      {
+        "q": "What has Lorena's research shown about flavour?",
+        "options": [
+          "Processing after the harvest strongly affects it.",
+          "It depends almost entirely on the type of tree.",
+          "Temperature during growing is the key factor."
+        ],
+        "answer": 0,
+        "explain_es": "La genética importa, pero \"what happens after the harvest turns out to be at least as important\", sobre todo la fermentación."
+      },
+      {
+        "q": "What change does Lorena describe among small farmers?",
+        "options": [
+          "They have stopped working with cooperatives.",
+          "They now sell their beans straight after harvesting.",
+          "They now carry out more of the processing themselves."
+        ],
+        "answer": 2,
+        "explain_es": "Antes vendían el grano húmedo a intermediarios; ahora las cooperativas fermentan y secan su propio grano, y algunas hacen chocolate."
+      },
+      {
+        "q": "Why does Lorena want laboratories for farmers?",
+        "options": [
+          "to help them develop new varieties",
+          "to reduce the risk of losing buyers",
+          "to train them to make chocolate"
+        ],
+        "answer": 1,
+        "explain_es": "Una cooperativa puede perder un contrato por un lote que no cumple; los laboratorios permitirían probar el grano antes de vender \"so they aren't taking such risks\"."
+      },
+      {
+        "q": "What does Lorena suggest about traditional growing methods?",
+        "options": [
+          "They need to be replaced because of climate change.",
+          "They produce lower yields than modern farms.",
+          "They may help farms survive extreme weather."
+        ],
+        "answer": 2,
+        "explain_es": "Las fincas que siembran cacao a la sombra de frutales y maderables \"tend to cope better with extreme weather\": lo tradicional es también lo más resistente."
+      }
+    ]
   }
 ]

@@ -278,5 +278,397 @@
         "explain_es": "La ilustradora ha visto cómo los encargos de portadas e ilustraciones \"shrink noticeably\"."
       }
     ]
+  },
+  {
+    "id": "ls-rm-06",
+    "level": "A2",
+    "title": "My Favourite Place to Eat",
+    "question": "Which person …?",
+    "texts": [
+      {
+        "title": "Mariana",
+        "text": "My favourite restaurant is a small Italian place near my office. I go there every Friday with my colleagues. The pizzas are big, so we always share. It's not very cheap, but the waiters are friendly, and they always remember what we like to drink."
+      },
+      {
+        "title": "Iván",
+        "text": "I love the food stalls in the main square of my town. Every evening, people sell empanadas, arepas and fruit juices there. Everything is cheap, and it's all made in front of you. There aren't any tables, so I usually eat standing up or sitting on a bench."
+      },
+      {
+        "title": "Kelly",
+        "text": "I don't go out much, because I prefer cooking. But once a month, I go to a vegetarian café with my sister. It has a beautiful garden with lots of plants, and you can sit outside. The menu changes every week, so there's always something new to try."
+      },
+      {
+        "title": "Rodrigo",
+        "text": "My grandmother's house is my favourite place to eat! Every Sunday, the whole family goes there for lunch. She makes sancocho in a very big pot. After lunch, my cousins and I play football in the street while the adults talk."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "eats somewhere with a different menu every week?",
+        "answer": 2,
+        "explain_es": "Kelly: \"The menu changes every week, so there's always something new to try.\""
+      },
+      {
+        "q": "often eats without a table?",
+        "answer": 1,
+        "explain_es": "Iván: \"There aren't any tables, so I usually eat standing up or sitting on a bench.\""
+      },
+      {
+        "q": "eats with people from work?",
+        "answer": 0,
+        "explain_es": "Mariana va todos los viernes \"with my colleagues\"."
+      },
+      {
+        "q": "plays a sport after the meal?",
+        "answer": 3,
+        "explain_es": "Rodrigo: \"After lunch, my cousins and I play football in the street.\""
+      },
+      {
+        "q": "can watch the food being prepared?",
+        "answer": 1,
+        "explain_es": "Iván dice que la comida \"is all made in front of you\"."
+      },
+      {
+        "q": "says the place is a bit expensive?",
+        "answer": 0,
+        "explain_es": "Mariana: \"It's not very cheap\". Iván, en cambio, dice que todo es barato."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-07",
+    "level": "A2",
+    "title": "Pets and Their Owners",
+    "question": "Which person …?",
+    "texts": [
+      {
+        "title": "Laura",
+        "text": "I have a cat called Mango. He's very lazy and sleeps for about sixteen hours a day, usually on my bed. He doesn't like other animals, so when my friend visited with her dog, Mango hid under the sofa all afternoon. He's easy to look after, though."
+      },
+      {
+        "title": "Andrés",
+        "text": "I got my dog, Bruno, from an animal shelter two years ago. He was very shy at first, but now he's the happiest dog in the world. We go running together in the park every morning before work. He's helped me get fit!"
+      },
+      {
+        "title": "Yuki",
+        "text": "I have two small fish in a tank in my living room. My flat is very small and I work long hours, so a dog or a cat wasn't possible. Watching them swim after a busy day is very relaxing. I clean the tank every two weeks."
+      },
+      {
+        "title": "Esteban",
+        "text": "My parrot, Paco, is older than me! He belonged to my grandfather, and he's about forty years old. He can say lots of words in Spanish and a few in English. He's very noisy in the mornings, and my neighbours sometimes complain."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "has a pet that came from a member of the family?",
+        "answer": 3,
+        "explain_es": "El loro de Esteban \"belonged to my grandfather\"."
+      },
+      {
+        "q": "chose a pet because of where they live and their job?",
+        "answer": 2,
+        "explain_es": "Yuki: su apartamento es pequeño y trabaja muchas horas, \"so a dog or a cat wasn't possible\"."
+      },
+      {
+        "q": "does exercise with their pet?",
+        "answer": 1,
+        "explain_es": "Andrés sale a correr con Bruno cada mañana: \"He's helped me get fit!\""
+      },
+      {
+        "q": "has a pet that sometimes annoys other people?",
+        "answer": 3,
+        "explain_es": "Paco es muy ruidoso \"and my neighbours sometimes complain\"."
+      },
+      {
+        "q": "has a pet that is afraid of other animals?",
+        "answer": 0,
+        "explain_es": "Mango no quiere a otros animales y se escondió debajo del sofá cuando llegó el perro de la amiga."
+      },
+      {
+        "q": "says their pet's personality has changed?",
+        "answer": 1,
+        "explain_es": "Bruno \"was very shy at first, but now he's the happiest dog in the world\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-08",
+    "level": "B1",
+    "title": "Learning a New Language",
+    "question": "Which learner …?",
+    "texts": [
+      {
+        "title": "Sofía",
+        "text": "I've been learning French for a year using an app on my phone. I do fifteen minutes every day on the bus to work, and I've never missed a day. The app is great for vocabulary, but I've realised I can't actually have a conversation. Next month I'm going to join a group that meets in a café to practise speaking."
+      },
+      {
+        "title": "Martín",
+        "text": "I'm learning Portuguese because my company has opened an office in São Paulo, and I'll probably have to travel there regularly. My company pays for private lessons twice a week. My teacher focuses on the language I'll need at work, like writing emails and taking part in meetings."
+      },
+      {
+        "title": "Grace",
+        "text": "I moved to Colombia from Canada three years ago, knowing almost no Spanish. I didn't take classes. Instead, I made Colombian friends, watched telenovelas and listened carefully to the people around me. My grammar isn't perfect, but people say my accent sounds very natural."
+      },
+      {
+        "title": "Daniel",
+        "text": "I started learning German at school and loved it, but I stopped when I went to university. Last year I started again with an evening course. I was surprised by how much I remembered. The hardest part now is finding time to do the homework, because I have two young children."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "is learning a language mainly for professional reasons?",
+        "answer": 1,
+        "explain_es": "Martín aprende portugués porque su empresa abrió una oficina en São Paulo y tendrá que viajar."
+      },
+      {
+        "q": "learned without studying in a classroom?",
+        "answer": 2,
+        "explain_es": "Grace: \"I didn't take classes\"; aprendió con amigos, telenovelas y escuchando."
+      },
+      {
+        "q": "has noticed a weakness in the way they are learning?",
+        "answer": 0,
+        "explain_es": "Sofía se dio cuenta de que con la app \"I can't actually have a conversation\"."
+      },
+      {
+        "q": "has returned to a language they studied before?",
+        "answer": 3,
+        "explain_es": "Daniel aprendió alemán en el colegio, lo dejó y \"Last year I started again\"."
+      },
+      {
+        "q": "has received a compliment on their pronunciation?",
+        "answer": 2,
+        "explain_es": "A Grace le dicen que \"my accent sounds very natural\"."
+      },
+      {
+        "q": "finds it difficult to fit studying around family life?",
+        "answer": 3,
+        "explain_es": "A Daniel le cuesta hacer las tareas \"because I have two young children\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-09",
+    "level": "B2",
+    "title": "Should Cities Ban Cars from the Centre?",
+    "question": "Which writer …?",
+    "texts": [
+      {
+        "title": "Alicia, shopkeeper",
+        "text": "As a shopkeeper in the old town, I was horrified when the council announced it would close the centre to cars. I was convinced my customers would go to the shopping centre on the motorway instead. Two years on, I have to admit I was wrong. People stroll rather than rush, they stop and look in windows, and my takings are higher than ever."
+      },
+      {
+        "title": "Jorge, Medellín",
+        "text": "Everyone talks about cleaner air and quieter streets, and of course those things matter. But what about people like my father, who has difficulty walking and relies on his car to get anywhere? Unless a ban comes with genuine alternatives, such as accessible minibuses and parking close to the edge of the zone, it simply shifts the burden onto those who are least able to bear it."
+      },
+      {
+        "title": "Natalia, Cali",
+        "text": "I'm in favour, but I think the debate is often framed the wrong way. The real question isn't whether to ban cars, but how quickly. Cities that have closed their centres overnight have faced a backlash that set the whole idea back years. A gradual approach, starting with weekends and a few streets, gives people time to adjust and see the benefits for themselves."
+      },
+      {
+        "title": "Felipe, cyclist",
+        "text": "I cycle to work through the centre every day, and the difference since cars were restricted is remarkable. I used to arrive stressed and covered in fumes; now the journey is the most pleasant part of my day. My only complaint is that delivery vans are still allowed in all morning, so the streets can feel just as dangerous until about eleven."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "changed their opinion after seeing the results of a ban?",
+        "answer": 0,
+        "explain_es": "El comerciante estaba horrorizado, pero \"I have to admit I was wrong\": sus ventas subieron."
+      },
+      {
+        "q": "warns that a ban could be unfair to some people?",
+        "answer": 1,
+        "explain_es": "Sin alternativas, la prohibición \"shifts the burden onto those who are least able to bear it\", como su padre con dificultades para caminar."
+      },
+      {
+        "q": "believes the speed of the change is crucial?",
+        "answer": 2,
+        "explain_es": "\"The real question isn't whether to ban cars, but how quickly\": defiende un enfoque gradual."
+      },
+      {
+        "q": "mentions a problem that still exists despite the restrictions?",
+        "answer": 3,
+        "explain_es": "Las camionetas de reparto entran toda la mañana y las calles siguen siendo peligrosas hasta las once."
+      },
+      {
+        "q": "describes a change in how people behave in the centre?",
+        "answer": 0,
+        "explain_es": "\"People stroll rather than rush, they stop and look in windows.\""
+      },
+      {
+        "q": "refers to negative reactions in other cities?",
+        "answer": 2,
+        "explain_es": "Las ciudades que cerraron el centro de un día para otro \"have faced a backlash\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-10",
+    "level": "B2",
+    "title": "Working in Tourism",
+    "question": "Which person …?",
+    "texts": [
+      {
+        "title": "Paula, hotel receptionist",
+        "text": "Most guests are lovely, but you have to be able to stay calm when things go wrong, because when they do, you're the first person people shout at. I've learned not to take it personally. The shifts are the hardest part: one week I work nights, the next week mornings, and my body never quite knows what time it is."
+      },
+      {
+        "title": "Hernán, mountain guide",
+        "text": "I lead groups on treks in the Sierra Nevada, and no two days are alike. The weather can change completely in an hour, so I'm constantly making decisions about safety. The pay isn't high and the work is seasonal, so I teach climbing in a gym during the quiet months. I wouldn't swap it for an office job, though."
+      },
+      {
+        "title": "Liliana, tour operator",
+        "text": "I started my company with one minibus and a phone. Now we employ twelve people. What I'm proudest of is that we work only with local families for accommodation and meals, so the money stays in the communities we visit. Competing with big international agencies on price is a constant struggle."
+      },
+      {
+        "title": "Oliver, museum guide",
+        "text": "I'd planned to be a history teacher, but I fell into this job while I was studying and never left. I give tours in three languages. What I love is the moment when a visitor who clearly arrived bored suddenly gets interested. The downside is repeating the same information several times a day, which can become tedious."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "has a second job at certain times of the year?",
+        "answer": 1,
+        "explain_es": "El guía de montaña enseña escalada en un gimnasio \"during the quiet months\"."
+      },
+      {
+        "q": "finds their working hours physically difficult?",
+        "answer": 0,
+        "explain_es": "La recepcionista alterna turnos de noche y de mañana, \"and my body never quite knows what time it is\"."
+      },
+      {
+        "q": "ended up in the job by chance?",
+        "answer": 3,
+        "explain_es": "\"I fell into this job while I was studying and never left\"; había planeado ser profesora."
+      },
+      {
+        "q": "is proud that their work benefits local people?",
+        "answer": 2,
+        "explain_es": "Trabajan solo con familias locales, \"so the money stays in the communities we visit\"."
+      },
+      {
+        "q": "sometimes finds the work repetitive?",
+        "answer": 3,
+        "explain_es": "\"Repeating the same information several times a day… can become tedious.\""
+      },
+      {
+        "q": "has to deal with unhappy customers?",
+        "answer": 0,
+        "explain_es": "Cuando algo sale mal \"you're the first person people shout at\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-11",
+    "level": "C1",
+    "title": "Is Homework Worth It?",
+    "question": "Which writer …?",
+    "texts": [
+      {
+        "title": "An education researcher",
+        "text": "The research on homework is more nuanced than either side of the debate tends to admit. For secondary students, moderate amounts appear to be associated with better results, but the benefits level off quickly, and beyond a certain point additional hours seem to achieve very little. For younger children, the evidence of any academic benefit is remarkably thin. What the data cannot tell us is whether it is the homework itself that helps, or simply that more motivated students tend to complete it."
+      },
+      {
+        "title": "A rural teacher",
+        "text": "As a teacher in a rural school, I find that discussions about homework often assume a particular kind of home: a quiet room, a desk, a reliable internet connection and a parent available to help. Many of my students have none of these. Some work on the family farm after school. Setting the same homework for everyone and grading it as though conditions were equal risks widening the gap we're supposed to be closing."
+      },
+      {
+        "title": "A head teacher",
+        "text": "I'd resist the idea that homework should be abolished. Some of the most valuable things a student learns, such as organising their time, working without supervision and persevering with a problem nobody is about to solve for them, can't really be taught in a classroom of thirty. The problem isn't homework as such but poorly designed tasks: worksheets set out of habit rather than for any clear purpose."
+      },
+      {
+        "title": "A parent",
+        "text": "When my daughter's school abolished homework for under-twelves, I expected her results to fall. They haven't, and the change at home has been striking. We have time to cook together, she reads for pleasure and the nightly arguments have disappeared. Whether this would work for older students I'm less sure, but for her age group, I'm now firmly convinced."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "points out that the evidence may not show cause and effect?",
+        "answer": 0,
+        "explain_es": "No se sabe si ayuda la tarea \"or simply that more motivated students tend to complete it\": la correlación no prueba causalidad."
+      },
+      {
+        "q": "argues that homework can develop skills that are hard to teach in class?",
+        "answer": 2,
+        "explain_es": "Organizar el tiempo y trabajar sin supervisión \"can't really be taught in a classroom of thirty\"."
+      },
+      {
+        "q": "describes the effects of a change on family life?",
+        "answer": 3,
+        "explain_es": "Sin tareas, cocinan juntas, su hija lee por placer y \"the nightly arguments have disappeared\"."
+      },
+      {
+        "q": "is concerned that homework may increase inequality?",
+        "answer": 1,
+        "explain_es": "Calificar igual en condiciones desiguales \"risks widening the gap we're supposed to be closing\"."
+      },
+      {
+        "q": "admits to uncertainty about whether their view applies to all ages?",
+        "answer": 3,
+        "explain_es": "\"Whether this would work for older students I'm less sure\", aunque está convencida para la edad de su hija."
+      },
+      {
+        "q": "criticises tasks that are set without a clear aim?",
+        "answer": 2,
+        "explain_es": "El problema son \"worksheets set out of habit rather than for any clear purpose\"."
+      }
+    ]
+  },
+  {
+    "id": "ls-rm-12",
+    "level": "C1",
+    "title": "Four Views on Space Exploration",
+    "question": "Which writer …?",
+    "texts": [
+      {
+        "title": "A science journalist",
+        "text": "It is often said that the money spent on space would be better spent solving problems on Earth, as though the two were in competition. In reality, space budgets are a tiny fraction of public spending, and much of what they fund, from weather satellites to the monitoring of deforestation, is aimed squarely at problems on Earth. The choice is not nearly as stark as critics make it sound."
+      },
+      {
+        "title": "A lawyer",
+        "text": "What troubles me is not exploration itself but who now controls it. For decades, space was largely the domain of national agencies accountable, at least in theory, to the public. Today, private companies launch most of the satellites in orbit, and the rules governing their activities are worryingly vague. Decisions with consequences for everyone are being made by a handful of corporations."
+      },
+      {
+        "title": "An engineer",
+        "text": "I grew up in a small town in Boyacá, and the night I watched a rocket launch on a neighbour's television was the moment I decided to become an engineer. I suspect I'm not alone. Whatever one thinks of the costs, the capacity of space exploration to inspire young people, particularly those who have never imagined a scientific career, is very hard to put a price on."
+      },
+      {
+        "title": "An astronomer",
+        "text": "Few people realise how crowded the space around our planet has become. Thousands of defunct satellites and fragments of old rockets now circle the Earth at enormous speeds, and each collision creates more debris. Unless we find a way to clean up what is already there, we may reach a point where certain orbits become too dangerous to use at all."
+      }
+    ],
+    "prompts": [
+      {
+        "q": "challenges the idea that space spending takes resources away from other needs?",
+        "answer": 0,
+        "explain_es": "Dice que la elección \"is not nearly as stark as critics make it sound\" y que el presupuesto espacial es mínimo y ayuda a la Tierra."
+      },
+      {
+        "q": "refers to a personal experience that shaped their career?",
+        "answer": 2,
+        "explain_es": "Ver un lanzamiento en el televisor de un vecino fue cuando decidió ser ingeniero."
+      },
+      {
+        "q": "is concerned about a lack of clear regulation?",
+        "answer": 1,
+        "explain_es": "Las reglas sobre las empresas privadas \"are worryingly vague\"."
+      },
+      {
+        "q": "warns of a problem that could get progressively worse?",
+        "answer": 3,
+        "explain_es": "Cada choque crea más basura espacial, y algunas órbitas podrían volverse \"too dangerous to use at all\"."
+      },
+      {
+        "q": "mentions practical benefits of satellites for the planet?",
+        "answer": 0,
+        "explain_es": "Menciona los satélites meteorológicos y el monitoreo de la deforestación."
+      },
+      {
+        "q": "highlights a benefit that is difficult to measure?",
+        "answer": 2,
+        "explain_es": "La capacidad de inspirar a los jóvenes \"is very hard to put a price on\"."
+      }
+    ]
   }
 ]

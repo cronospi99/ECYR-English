@@ -305,5 +305,209 @@
       "The downside of … is that …"
     ],
     "model": "Hi Andrés! I'd go for the Nova Air 14 without a doubt. First, it's powerful enough for most design programs, so you'll be able to use the software you need for your course. Second, it only weighs one point three kilos, which means it's light enough to carry in your backpack when you cycle to campus every day. On top of that, it costs eleven hundred dollars, so it's within your budget, and the battery lasts fourteen hours, so you won't need to look for a socket between classes. The ProBook Max is more powerful, but it weighs over three kilos and costs nineteen hundred dollars, which is way too much. The BasicNote, on the other hand, is cheap and light, but it's too slow for design software, so it would be a waste of money for you. So the Nova Air is the best balance of power, weight and price."
+  },
+  {
+    "id": "ls-sr-07",
+    "message": {
+      "from": "Carolina",
+      "text": "Hi! I want to buy a laptop for university, but I'm a bit lost. I need it mainly for writing essays and video calls, nothing too technical. I take the bus every day, so it has to be light. And my budget is really limited, about two million pesos maximum. Which one would you choose?"
+    },
+    "options": [
+      {
+        "name": "ProBook Ultra",
+        "details": [
+          "Very powerful, good for video editing",
+          "Weight: 2.4 kg",
+          "Price: 4.5 million pesos",
+          "Battery: 6 hours"
+        ]
+      },
+      {
+        "name": "AirLite 13",
+        "details": [
+          "Fine for documents, internet and video calls",
+          "Weight: 1.2 kg",
+          "Price: 1.9 million pesos",
+          "Battery: 10 hours"
+        ]
+      },
+      {
+        "name": "HomeStation 15",
+        "details": [
+          "Big screen, good for films",
+          "Weight: 2.8 kg",
+          "Price: 1.6 million pesos",
+          "Battery: 4 hours"
+        ]
+      }
+    ],
+    "task": "Your friend Carolina wants to buy a laptop. Read her message and look at the three options. Which option would you recommend to her, and why? You have one minute.",
+    "tips_es": [
+      "Relaciona cada necesidad del mensaje (uso, peso, presupuesto) con un detalle de las opciones antes de hablar.",
+      "Di claramente cuál recomiendas y justifícalo con al menos dos necesidades.",
+      "Explica brevemente por qué descartas las otras dos opciones.",
+      "Usa comparativos: 'lighter than', 'much more expensive', 'the cheapest'."
+    ],
+    "useful": [
+      "I've had a look at the three options, and …",
+      "I'd definitely recommend …",
+      "It's perfect for what you need because …",
+      "The … is cheaper, but …",
+      "So overall, …"
+    ],
+    "model": "Hi Carolina! I've had a look at the three options, and I'd definitely recommend the AirLite 13. It's perfect for what you need, because it's fine for writing essays, using the internet and doing video calls, and you don't need anything more powerful than that. It's also really light, only one point two kilos, so carrying it on the bus every day won't be a problem, and the battery lasts ten hours, so you won't need to charge it during the day. Best of all, it costs one point nine million, so it's just within your budget. The ProBook is very powerful, but you don't need video editing, and it costs more than twice your budget. The HomeStation is the cheapest, but it weighs almost three kilos and the battery only lasts four hours, so it's better for staying at home. So overall, I think the AirLite is the best choice for you."
+  },
+  {
+    "id": "ls-sr-08",
+    "message": {
+      "from": "Julián",
+      "text": "Hey! My parents' thirtieth wedding anniversary is next month, and my sister and I want to give them a weekend away. They love nature and walking, but they're in their sixties now, so nothing too physically hard. Also, they hate long journeys. They live in Bogotá. What do you think we should book?"
+    },
+    "options": [
+      {
+        "name": "Mountain Lodge, Sierra Nevada",
+        "details": [
+          "Spectacular views",
+          "Two-day trek to reach the lodge",
+          "Flight plus 4-hour drive from Bogotá",
+          "All meals included"
+        ]
+      },
+      {
+        "name": "Lake Cabin, Guatavita",
+        "details": [
+          "Quiet cabin next to a lake",
+          "Easy walking paths and birdwatching",
+          "1.5 hours by car from Bogotá",
+          "Breakfast included"
+        ]
+      },
+      {
+        "name": "Beach Hotel, San Andrés",
+        "details": [
+          "Pool, spa and nightlife",
+          "Snorkelling and boat trips",
+          "2-hour flight from Bogotá",
+          "All meals included"
+        ]
+      }
+    ],
+    "task": "Your friend Julián wants to give his parents a weekend away. Read his message and look at the three options. Which option would you recommend, and why? You have one minute.",
+    "tips_es": [
+      "Antes de hablar, identifica las tres necesidades: naturaleza, actividad suave y viaje corto.",
+      "Recomienda una opción y explica cómo cumple cada necesidad.",
+      "Menciona por qué las otras dos encajan menos, aunque tengan cosas buenas.",
+      "Usa lenguaje de sugerencia: 'I'd go for…', 'It sounds ideal because…', 'The only drawback is…'."
+    ],
+    "useful": [
+      "What a lovely idea!",
+      "I think the best option would be …",
+      "It sounds ideal because …",
+      "The … looks amazing, but …",
+      "The only drawback is …"
+    ],
+    "model": "What a lovely idea, Julián! I think the best option would be the lake cabin in Guatavita. It sounds ideal because your parents love nature, and there are walking paths and birdwatching, but the paths are easy, so it won't be too demanding for them. It's also only an hour and a half by car from Bogotá, so they won't have a long, tiring journey, and it's quiet, which is perfect for an anniversary. The only drawback is that only breakfast is included, but they could have a nice dinner in the town nearby. The mountain lodge looks amazing, but a two-day trek would be far too hard for them, and getting there takes a flight and a four-hour drive. The beach hotel in San Andrés has a lovely spa, but it's more about the beach and nightlife than nature, and it involves a flight. So, all things considered, I'd go for the cabin."
+  },
+  {
+    "id": "ls-sr-09",
+    "message": {
+      "from": "Valeria",
+      "text": "Hi! I've just started working from home three days a week, and I want to improve my English for meetings with clients. I'm free in the evenings after six, but my schedule changes from week to week. I learn best when I can speak a lot and get corrections. Any suggestions?"
+    },
+    "options": [
+      {
+        "name": "City Language Institute",
+        "details": [
+          "Group classes of 20 students",
+          "Monday and Wednesday, 7 to 9 pm",
+          "Focus on grammar and exams",
+          "Fixed timetable for six months"
+        ]
+      },
+      {
+        "name": "TalkNow Online Tutors",
+        "details": [
+          "One-to-one video lessons",
+          "Book any time, 6 am to 11 pm",
+          "Business English specialists",
+          "Pay per lesson"
+        ]
+      },
+      {
+        "name": "LinguaApp",
+        "details": [
+          "Self-study app with games",
+          "Use whenever you like",
+          "Vocabulary and listening practice",
+          "No speaking with a teacher"
+        ]
+      }
+    ],
+    "task": "Your friend Valeria wants to improve her English. Read her message and look at the three options. Which option would you recommend to her, and why? You have one minute.",
+    "tips_es": [
+      "Relaciona cada necesidad (horario variable, hablar mucho, correcciones, inglés de negocios) con los detalles de las opciones.",
+      "Da tu recomendación al principio y vuelve a ella al final.",
+      "Explica brevemente qué falla en las otras dos opciones.",
+      "Usa 'because', 'since' y 'which means' para unir razones y consecuencias."
+    ],
+    "useful": [
+      "Having read your message, I'd suggest …",
+      "The main reason is that …",
+      "Since your schedule changes, …",
+      "which means you could …",
+      "The other two options aren't as suitable because …"
+    ],
+    "model": "Hi Valeria! Having read your message, I'd suggest TalkNow Online Tutors. The main reason is that the lessons are one-to-one, which means you'd spend the whole lesson speaking and the tutor could correct you all the time, and you said that's how you learn best. Also, since your schedule changes from week to week, being able to book any time until eleven at night is perfect, because you could choose your lessons each week depending on your plans. And they specialise in business English, which is exactly what you need for meetings with clients. The other two options aren't as suitable. The institute has a fixed timetable for six months, which wouldn't work with your changing schedule, and with twenty students you wouldn't get many chances to speak. The app is flexible, but there's no speaking with a teacher, so you wouldn't get any corrections. So I really think TalkNow is the best choice for you."
+  },
+  {
+    "id": "ls-sr-10",
+    "message": {
+      "from": "Santiago",
+      "text": "Hi! Our team at work wants to do something together to celebrate finishing a big project. There are twelve of us, and we'd like something different from a normal dinner, something where we work as a team. A few people don't drink alcohol, and we have to be back by nine because some colleagues have young children. Ideas?"
+    },
+    "options": [
+      {
+        "name": "Escape Room Adventure",
+        "details": [
+          "Teams solve puzzles to escape in 60 minutes",
+          "Groups of up to 12",
+          "Sessions at 5 pm or 7 pm",
+          "Snacks and soft drinks available"
+        ]
+      },
+      {
+        "name": "Rooftop Cocktail Party",
+        "details": [
+          "Private terrace with city views",
+          "Cocktail-making class",
+          "Starts at 8 pm, ends at midnight",
+          "DJ included"
+        ]
+      },
+      {
+        "name": "Gourmet Restaurant",
+        "details": [
+          "Seven-course tasting menu",
+          "Private room for up to 15",
+          "Dinner from 7 to 10.30 pm",
+          "Wine pairing included"
+        ]
+      }
+    ],
+    "task": "Your friend Santiago is organising a team celebration. Read his message and look at the three options. Which option would you recommend, and why? You have one minute.",
+    "tips_es": [
+      "Identifica las cuatro condiciones del mensaje: trabajo en equipo, algo diferente, sin alcohol obligatorio y regresar antes de las nueve.",
+      "Recomienda una opción y conecta cada detalle con una condición.",
+      "Explica qué condiciones no cumplen las otras dos opciones.",
+      "Termina con una frase que resuma tu recomendación."
+    ],
+    "useful": [
+      "I've got the perfect idea for you.",
+      "It ticks all the boxes because …",
+      "It's also great that …",
+      "The problem with the … is that …",
+      "So, to sum up, …"
+    ],
+    "model": "Hi Santiago! I've got the perfect idea for you: the escape room. It ticks all the boxes, because the whole point is to work as a team and solve puzzles together, so it's definitely different from a normal dinner. Groups can have up to twelve people, which is exactly the size of your team. It's also great that there are sessions at five or seven, so even if you choose the later one, you'd finish at eight and everyone could be home by nine. And they have snacks and soft drinks, so colleagues who don't drink alcohol won't feel left out. The problem with the rooftop party is that it doesn't start until eight and goes on until midnight, and it's based on cocktails, so it wouldn't suit everyone. The restaurant sounds lovely, but it's basically a normal dinner, it finishes at half past ten, and the wine pairing is a big part of it. So, to sum up, I'd book the escape room at five o'clock."
   }
 ]

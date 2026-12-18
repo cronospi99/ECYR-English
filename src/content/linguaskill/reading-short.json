@@ -314,5 +314,190 @@
         "explain_es": "Aprender un idioma \"tends to cultivate precisely the patience and curiosity... that no app can supply\". Las frustraciones se mencionan, pero no como obstáculo insalvable."
       }
     ]
+  },
+  {
+    "id": "ls-rs-11",
+    "level": "A1",
+    "title": "A Note from Mum",
+    "paragraphs": [
+      "Hi Pedro,\nI'm at work until six today. There's chicken and rice in the fridge for lunch. Please don't eat the cake. It's for Grandma's birthday tonight!\nCan you take the dog for a walk after school? And please buy some bread at the shop on the corner. The money is on the kitchen table.\nLove,\nMum"
+    ],
+    "questions": [
+      {
+        "q": "What can Pedro eat for lunch?",
+        "options": [
+          "the cake",
+          "bread",
+          "chicken and rice"
+        ],
+        "answer": 2,
+        "explain_es": "\"There's chicken and rice in the fridge for lunch.\" El pastel es para el cumpleaños de la abuela."
+      },
+      {
+        "q": "What does Mum want Pedro to do?",
+        "options": [
+          "buy some bread",
+          "make a cake",
+          "go to Grandma's house"
+        ],
+        "answer": 0,
+        "explain_es": "\"Please buy some bread at the shop on the corner.\""
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-12",
+    "level": "A2",
+    "title": "New Opening Hours at the Gym",
+    "paragraphs": [
+      "From Monday 3 March, Active Life Gym will have new opening hours. During the week, we will open at 5.30 am, half an hour earlier than now, because many members want to exercise before work. We will still close at 10 pm.",
+      "At weekends, the gym will open from 7 am to 6 pm. Please note that the swimming pool will be closed on Sunday afternoons for cleaning. Yoga classes will move from Tuesday to Wednesday evenings. If you have any questions, please speak to the staff at reception."
+    ],
+    "questions": [
+      {
+        "q": "Why is the gym going to open earlier?",
+        "options": [
+          "The pool needs cleaning in the mornings.",
+          "Members want to train before going to work.",
+          "The gym will close earlier in the evening."
+        ],
+        "answer": 1,
+        "explain_es": "Abrirán más temprano \"because many members want to exercise before work\". La hora de cierre no cambia."
+      },
+      {
+        "q": "What will change for yoga classes?",
+        "options": [
+          "They will be on a different day.",
+          "They will be at weekends.",
+          "They will be in the swimming pool."
+        ],
+        "answer": 0,
+        "explain_es": "\"Yoga classes will move from Tuesday to Wednesday evenings\": cambian de día."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-13",
+    "level": "B1",
+    "title": "Book Swap Corner",
+    "paragraphs": [
+      "Last month, our office set up a 'book swap corner' in the staff kitchen. The idea is simple: you bring in a book you've finished, put it on the shelf and take another one home. There's no need to sign anything or bring the book back by a certain date.",
+      "I'll admit I didn't expect it to last. I thought the shelf would be empty within a week. In fact, it's now so full that we've had to add a second one. What I've enjoyed most, though, isn't the free books. It's the conversations. I've talked about novels with colleagues from other departments that I'd never spoken to before."
+    ],
+    "questions": [
+      {
+        "q": "What are the rules of the book swap corner?",
+        "options": [
+          "You must return books within a month.",
+          "You can take a book without returning it by a fixed date.",
+          "You need to write your name when you take a book."
+        ],
+        "answer": 1,
+        "explain_es": "\"There's no need to sign anything or bring the book back by a certain date.\""
+      },
+      {
+        "q": "What does the writer value most about the book swap?",
+        "options": [
+          "meeting colleagues through books",
+          "getting books without paying",
+          "having a second shelf in the kitchen"
+        ],
+        "answer": 0,
+        "explain_es": "Lo que más le ha gustado \"isn't the free books. It's the conversations\" con colegas de otros departamentos."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-14",
+    "level": "B2",
+    "title": "Review: The Lantern Theatre's New Season",
+    "paragraphs": [
+      "The Lantern Theatre opened its new season last night with an ambitious adaptation of a classic Colombian novel, and for the most part, the gamble pays off. The young cast is energetic and the staging is genuinely inventive: a single wooden structure is transformed, with remarkable speed, into a riverboat, a market and a family home.",
+      "Where the production falters is in its length. At just over three hours, it tests the patience of even the most dedicated audience, and several of the early scenes could easily be cut without losing anything essential. Still, the final act is so powerful that by the time the lights went down, few people seemed to regret having stayed."
+    ],
+    "questions": [
+      {
+        "q": "What does the reviewer praise about the production?",
+        "options": [
+          "the creative use of a simple set",
+          "the experience of the actors",
+          "the faithfulness to the original novel"
+        ],
+        "answer": 0,
+        "explain_es": "\"The staging is genuinely inventive\": una sola estructura de madera se convierte en barco, mercado y casa. Los actores son jóvenes, no experimentados."
+      },
+      {
+        "q": "What is the reviewer's main criticism?",
+        "options": [
+          "The final act is disappointing.",
+          "Some audience members left early.",
+          "The play is longer than it needs to be."
+        ],
+        "answer": 2,
+        "explain_es": "\"Where the production falters is in its length\": algunas escenas iniciales sobran. Al contrario, el acto final es muy potente."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-15",
+    "level": "C1",
+    "title": "A Letter to the Editor: The Case for Quiet Carriages",
+    "paragraphs": [
+      "Your recent article on the city's new metro line was right to celebrate its speed and reliability, but it overlooked a detail that, for many regular passengers, matters almost as much: noise. Phone conversations conducted at full volume, music leaking from headphones and videos played without any headphones at all have turned what should be a restful journey into an endurance test.",
+      "I am not suggesting that travellers be forbidden from making calls; that would be both unenforceable and unreasonable. What I would propose is a modest experiment already common elsewhere: designating one carriage on each train as a quiet zone. The cost would be negligible, and those who value silence would at least have somewhere to go. If the idea proves unpopular, it could quietly be dropped."
+    ],
+    "questions": [
+      {
+        "q": "What is the writer's view of the article about the metro line?",
+        "options": [
+          "It exaggerated the line's speed and reliability.",
+          "It was unfair to passengers who make phone calls.",
+          "It ignored an issue that many passengers care about."
+        ],
+        "answer": 2,
+        "explain_es": "El artículo tenía razón al celebrar la velocidad, \"but it overlooked a detail\" importante para muchos pasajeros: el ruido."
+      },
+      {
+        "q": "How does the writer present the proposal?",
+        "options": [
+          "as a strict rule that should apply to the whole train",
+          "as an expensive but necessary change",
+          "as a low-risk trial that could easily be reversed"
+        ],
+        "answer": 2,
+        "explain_es": "Es \"a modest experiment\", de costo \"negligible\", y si no funciona \"it could quietly be dropped\". Rechaza prohibir las llamadas."
+      }
+    ]
+  },
+  {
+    "id": "ls-rs-16",
+    "level": "C1",
+    "title": "From a Company Newsletter: Rethinking Meetings",
+    "paragraphs": [
+      "Following last quarter's staff survey, in which 'too many meetings' was by some distance the most common complaint, the leadership team has agreed to trial a number of changes from next month. Recurring meetings will be reviewed and, unless their organiser can justify them, cancelled. Any meeting longer than thirty minutes will require a written agenda circulated at least a day in advance.",
+      "We are conscious that changes of this kind can easily become box-ticking exercises, with agendas written for the sake of it and the same meetings simply renamed. The aim is not to eliminate discussion but to protect time for focused work. We will repeat the survey in six months and, if the results do not show a clear improvement, we will think again."
+    ],
+    "questions": [
+      {
+        "q": "Why is the company making these changes?",
+        "options": [
+          "A large number of employees complained about meetings.",
+          "Managers felt staff were not discussing problems enough.",
+          "Meetings were costing the company too much money."
+        ],
+        "answer": 0,
+        "explain_es": "En la encuesta, \"too many meetings\" fue \"by some distance the most common complaint\"."
+      },
+      {
+        "q": "What concern does the leadership team express?",
+        "options": [
+          "Staff may stop attending important meetings.",
+          "The changes may be followed only superficially.",
+          "The survey results may not be reliable."
+        ],
+        "answer": 1,
+        "explain_es": "Les preocupa que se vuelvan \"box-ticking exercises\": agendas escritas por cumplir y las mismas reuniones con otro nombre, es decir, un cumplimiento superficial."
+      }
+    ]
   }
 ]
