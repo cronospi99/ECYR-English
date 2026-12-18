@@ -1,0 +1,482 @@
+[
+  {
+    "id": "ls-001",
+    "level": "B1",
+    "topic": "Four people talk about learning to cook. Complete the sentences.",
+    "question": "What does each person say about learning to cook?",
+    "speakers": [
+      {
+        "name": "Lucía",
+        "voice": "female",
+        "text": "When I moved out to go to university, I couldn't even boil an egg properly. Eating out every night was costing me a fortune, so, honestly, that's what made me start. I bought a cheap pan and tried simple things like pasta and rice. Some of my friends learned from videos online, but I preferred an old recipe book my flatmate left behind. Now I spend about half what I used to on food."
+      },
+      {
+        "name": "Tom",
+        "voice": "male",
+        "text": "My grandad was a chef in a hotel for thirty years, and every Sunday when I was a kid he'd let me help him in the kitchen. At first I just washed vegetables, but slowly he showed me how to use a knife, how to make a proper sauce, that kind of thing. I've tried a few fancy recipes since then, but to be honest, the basics he taught me are what I use every single day."
+      },
+      {
+        "name": "Aisha",
+        "voice": "female",
+        "text": "Well, I'd always been a bit nervous in the kitchen, so last year I signed up for evening classes at a community centre near my office. There were about twelve of us, all complete beginners, and we cooked together in pairs. That made it much less scary. I still get a bit nervous when I have to cook for guests, but in class nobody cared if your bread didn't rise."
+      },
+      {
+        "name": "Diego",
+        "voice": "male",
+        "text": "I only learned because my wife and I agreed to take turns making dinner. I thought it would be a boring job, but I was wrong. What I love now is having friends round on a Saturday and seeing their faces when I bring out a big dish of something I've made. I sometimes look at recipes online, but the real pleasure for me is sharing the food with people."
+      }
+    ],
+    "options": [
+      "They learned mainly by watching videos online.",
+      "A family member taught them the basics.",
+      "They started because they wanted to save money.",
+      "They took a course with other people.",
+      "They still find it stressful to cook for guests.",
+      "They discovered they enjoy cooking for others."
+    ],
+    "answers": [
+      2,
+      1,
+      3,
+      5
+    ],
+    "explain_es": [
+      "Lucía dice que comer fuera le costaba *a fortune* y que eso la hizo empezar; ahora gasta la mitad. Menciona los videos de sus amigos, pero ella aprendió con un libro.",
+      "Tom aprendió lo básico con su abuelo, que era chef: 'the basics he taught me are what I use every single day'.",
+      "Aisha se inscribió en clases nocturnas con otros principiantes. Dice que aún se pone nerviosa con invitados, pero esa no es su idea principal.",
+      "Diego destaca el placer de invitar amigos y compartir la comida: 'the real pleasure for me is sharing the food'. Solo mira recetas en línea a veces."
+    ]
+  },
+  {
+    "id": "ls-002",
+    "level": "B2",
+    "topic": "Four people talk about working from home. Complete the sentences.",
+    "question": "What does each person say is the main effect of working from home on them?",
+    "speakers": [
+      {
+        "name": "Hannah",
+        "voice": "female",
+        "text": "When my company let us work remotely, I was thrilled at first. The trouble is, my laptop lives on the kitchen table, so I'm never really away from it. I'll be making dinner and think, oh, I'll just answer that one email, and suddenly it's ten o'clock. I do save a bit on train fares, which is nice, but I genuinely miss the feeling of leaving the office and switching off."
+      },
+      {
+        "name": "Kwame",
+        "voice": "male",
+        "text": "To be honest, I underestimated how much I'd miss the people. In the office there were always little chats by the coffee machine, and that's where you'd hear what was going on. Now everything happens on video calls, which are strictly business. My kids love having me around at lunchtime, of course, but some weeks I barely speak to anyone from my team outside meetings, and I feel quite isolated."
+      },
+      {
+        "name": "Valentina",
+        "voice": "female",
+        "text": "For me it changed everything. We were paying a ridiculous amount for a tiny flat in the city centre, just so I could get to the office quickly. Once I knew I'd only need to go in once a month, we packed up and moved to a small town by the coast. Our rent is about half what it was, and we've got a garden now. I can't imagine going back."
+      },
+      {
+        "name": "Ryo",
+        "voice": "male",
+        "text": "Well, I was worried I'd get distracted at home, but it's actually been the opposite. There are no interruptions, nobody tapping me on the shoulder, so I can focus for hours at a time. I'm getting through far more work than I did in the office, and my manager has noticed. The only downside is that my back hurts, because my chair isn't great."
+      }
+    ],
+    "options": [
+      "It has made it harder to separate work from free time.",
+      "It has improved their relationship with their family.",
+      "It has made them more productive than before.",
+      "It has left them feeling cut off from colleagues.",
+      "It has allowed them to move somewhere cheaper.",
+      "It has saved them a lot of money on transport."
+    ],
+    "answers": [
+      0,
+      3,
+      4,
+      2
+    ],
+    "explain_es": [
+      "Hannah nunca se desconecta del trabajo: responde correos mientras cocina y extraña 'switching off'. Ahorra solo *a bit* en tren, no mucho dinero.",
+      "Kwame se siente aislado porque casi no habla con su equipo: 'I feel quite isolated'. Que sus hijos lo disfruten es un comentario secundario.",
+      "Valentina se mudó a un pueblo en la costa donde paga la mitad de arriendo, así que la opción correcta es mudarse a un lugar más barato.",
+      "Ryo dice que ahora termina mucho más trabajo que en la oficina: 'far more work than I did in the office'."
+    ]
+  },
+  {
+    "id": "ls-003",
+    "level": "B1",
+    "topic": "Four people talk about a trip that didn't go as planned. Complete the sentences.",
+    "question": "What does each person say went wrong on their trip?",
+    "speakers": [
+      {
+        "name": "Priya",
+        "voice": "female",
+        "text": "We booked a hotel that looked amazing in the photos, with a pool and a view of the sea. When we arrived, the pool was empty because they were repairing it, and our room faced a car park. The sea was there, but you could only see it from the roof! We were also worried our flight home might be cancelled because of a strike, but luckily it wasn't."
+      },
+      {
+        "name": "Mateo",
+        "voice": "male",
+        "text": "I was travelling around Peru with two friends, and on the third day I realised my passport wasn't in my bag. I had no idea where I'd left it. We spent two whole days going to the police and then to the embassy in Lima instead of visiting Machu Picchu. The people there were really helpful, but it was a very stressful start to the trip."
+      },
+      {
+        "name": "Grace",
+        "voice": "female",
+        "text": "We'd planned a week of hiking in the mountains in Scotland, and I'd been looking forward to it for months. Unfortunately, it rained almost non-stop, and on most days the paths were too dangerous. We ended up playing cards in the cottage and visiting museums in the nearest town. My friend's suitcase went missing on the way there too, but it turned up the next day."
+      },
+      {
+        "name": "Omar",
+        "voice": "male",
+        "text": "Well, the place was beautiful, but I don't remember much of it! On the second night I ate some seafood at a little restaurant by the beach, and I was sick for the next three days. I stayed in bed while my brother went out exploring. By the time I felt better, it was nearly time to go home."
+      }
+    ],
+    "options": [
+      "The weather spoiled their plans.",
+      "They lost an important document.",
+      "They missed their transport home.",
+      "The accommodation was not what they expected.",
+      "They got ill during the holiday.",
+      "Their luggage didn't arrive."
+    ],
+    "answers": [
+      3,
+      1,
+      0,
+      4
+    ],
+    "explain_es": [
+      "Para Priya el problema fue el hotel: la piscina estaba vacía y la habitación daba a un parqueadero. El vuelo de regreso no se canceló.",
+      "Mateo perdió su pasaporte, un documento importante, y pasó dos días en la policía y la embajada.",
+      "Grace no pudo caminar por la lluvia casi constante. La maleta de su amiga sí llegó al día siguiente, así que esa opción es la trampa.",
+      "Omar se enfermó tres días por unos mariscos: 'I was sick for the next three days'."
+    ]
+  },
+  {
+    "id": "ls-004",
+    "level": "B2",
+    "topic": "Four people talk about social media. Complete the sentences.",
+    "question": "What does each person say about their use of social media?",
+    "speakers": [
+      {
+        "name": "Sofía",
+        "voice": "female",
+        "text": "I've noticed I can't read a book for more than ten minutes without reaching for my phone. I'll be halfway through a page and suddenly I'm scrolling through videos without even deciding to. It's a bit frightening, actually. I used to read for hours. People talk about the pressure to post perfect photos, but that doesn't bother me. It's my attention span I'm worried about."
+      },
+      {
+        "name": "Arjun",
+        "voice": "male",
+        "text": "Most of my family live in India and Canada, and I'm here in London, so for me it's a lifeline. My mum sends me photos of whatever she's cooking, my cousins share videos of their kids, and we've got a family group where we chat every day. Without it, I think I'd feel really far away from everyone. I know it has its problems, but I couldn't do without it."
+      },
+      {
+        "name": "Ingrid",
+        "voice": "female",
+        "text": "About two years ago I deleted all my accounts. I was spending hours comparing myself to other people and feeling worse every time. The first few weeks were strange, I kept picking up my phone out of habit, but now I honestly don't miss it. I find out what's on in town from posters and friends, and I've got much more time for things I actually enjoy."
+      },
+      {
+        "name": "Femi",
+        "voice": "male",
+        "text": "I used to post everything, what I ate, where I went, you name it. These days I don't share anything personal. The only platform I check is the one for my industry, where I post updates about projects and connect with potential clients. It's been brilliant for my career, actually. I got my current job through a message from a recruiter there."
+      }
+    ],
+    "options": [
+      "They use it to find out about local events.",
+      "They stopped using it completely and don't regret it.",
+      "They feel it puts pressure on them to look perfect.",
+      "They rely on it to keep in touch with relatives abroad.",
+      "They think it has made them less able to concentrate.",
+      "They now use it only for professional purposes."
+    ],
+    "answers": [
+      4,
+      3,
+      1,
+      5
+    ],
+    "explain_es": [
+      "Sofía se preocupa por su capacidad de atención: ya no puede leer diez minutos seguidos. Dice que la presión por fotos perfectas no le afecta.",
+      "Arjun usa las redes para mantenerse en contacto con su familia en India y Canadá: 'for me it's a lifeline'.",
+      "Ingrid borró todas sus cuentas y no las extraña. Se entera de los eventos por carteles y amigos, no por redes, así que la opción de eventos locales es la trampa.",
+      "Femi solo usa la plataforma de su sector para proyectos y clientes, es decir, con fines profesionales."
+    ]
+  },
+  {
+    "id": "ls-005",
+    "level": "B1",
+    "topic": "Four people talk about the area where they live. Complete the sentences.",
+    "question": "What does each person say about their neighbourhood?",
+    "speakers": [
+      {
+        "name": "Camila",
+        "voice": "female",
+        "text": "I live in an old building in the centre of Medellín, and what I love is how everyone knows each other. The woman downstairs looks after my plants when I'm away, and every December we organise a party in the street for all the neighbours. There isn't much green space nearby, it's true, but the people make up for it."
+      },
+      {
+        "name": "Ben",
+        "voice": "male",
+        "text": "My flat is right next to a main road, and the lorries start going past at about five in the morning. Even with the windows closed I can hear them. In the evening there are motorbikes and car horns until late. I chose it because it was close to work, but to be honest, I'm already looking for somewhere else to live."
+      },
+      {
+        "name": "Yuki",
+        "voice": "female",
+        "text": "When I was a child, this was a quiet, ordinary neighbourhood. Then a few trendy cafés opened, and now everyone wants to live here. My parents' rent has doubled in five years, and a lot of my old school friends have had to move out to the suburbs because they can't afford it. It's sad, really. It doesn't feel like the same place."
+      },
+      {
+        "name": "Carlos",
+        "voice": "male",
+        "text": "It's a pretty village and the views are lovely, but getting anywhere is a nightmare. There's only one bus an hour into town, and it stops running at eight in the evening. The nearest train station is twenty minutes away by car. Well, if you don't drive, you're basically stuck at home."
+      }
+    ],
+    "options": [
+      "It is very quiet, which they like.",
+      "There are not enough green spaces.",
+      "There is a strong sense of community.",
+      "Public transport is poor.",
+      "There is too much traffic and noise.",
+      "It has become too expensive for local people."
+    ],
+    "answers": [
+      2,
+      4,
+      5,
+      3
+    ],
+    "explain_es": [
+      "Camila destaca que todos los vecinos se conocen y se ayudan. Admite que faltan zonas verdes, pero dice que la gente lo compensa.",
+      "Ben se queja de los camiones, las motos y los pitos desde las cinco de la mañana: mucho tráfico y ruido.",
+      "Yuki explica que los arriendos se duplicaron y sus amigos tuvieron que irse porque no pueden pagarlos. Dice que antes era tranquilo, pero esa no es su idea principal.",
+      "Carlos dice que solo hay un bus por hora y deja de pasar a las ocho: el transporte público es malo."
+    ]
+  },
+  {
+    "id": "ls-006",
+    "level": "B2",
+    "topic": "Four people talk about changing career. Complete the sentences.",
+    "question": "What does each person say about their change of career?",
+    "speakers": [
+      {
+        "name": "Marta",
+        "voice": "female",
+        "text": "I spent ten years as an accountant before deciding to become a nurse. I assumed that, because I'd done well at university the first time round, going back would be easy. It wasn't. The science was really demanding, and juggling hospital placements with my old part-time job nearly finished me off. Luckily the salary's about the same as before, but I seriously underestimated the training."
+      },
+      {
+        "name": "Leo",
+        "voice": "male",
+        "text": "I was a sales manager, always on the road, eating badly, sleeping four or five hours a night. Then, at forty-two, I had a minor heart attack. Lying in hospital, I realised something had to change. Six months later I'd quit and started training as a carpenter. People ask if I ever have doubts, and honestly, I don't. I'm healthier and far happier."
+      },
+      {
+        "name": "Nadia",
+        "voice": "female",
+        "text": "I'd been unhappy as a lawyer for years, but I kept telling myself I'd leave next year, then the year after. When I finally opened my bakery at thirty-eight, I couldn't believe how good it felt. My only regret is all those years I wasted being miserable in an office. If I could go back, I'd tell my younger self to just do it."
+      },
+      {
+        "name": "Sam",
+        "voice": "male",
+        "text": "Honestly, I'd never have had the courage on my own. I was working in IT and always talked about teaching, but it was my partner who sat me down and said, 'Look, we'll manage, whatever happens.' She helped me with my application and kept me going during the training when I wanted to give up. I owe it all to her, really."
+      }
+    ],
+    "options": [
+      "They had to accept a much lower salary at first.",
+      "They were encouraged by someone close to them.",
+      "They wish they had made the change earlier.",
+      "They found retraining harder than they expected.",
+      "They took the decision after a health problem.",
+      "They still sometimes doubt it was the right choice."
+    ],
+    "answers": [
+      3,
+      4,
+      2,
+      1
+    ],
+    "explain_es": [
+      "Marta subestimó la formación: 'I seriously underestimated the training'. Su salario es casi igual, así que la opción del sueldo más bajo es falsa para ella.",
+      "Leo cambió de carrera después de un infarto. Menciona las dudas solo para decir que no las tiene.",
+      "Nadia lamenta los años perdidos y le diría a su yo más joven 'just do it', es decir, desearía haber cambiado antes.",
+      "Sam dice que nunca lo habría hecho solo y que su pareja lo animó y apoyó: 'I owe it all to her'."
+    ]
+  },
+  {
+    "id": "ls-007",
+    "level": "B1",
+    "topic": "Four people talk about learning a foreign language. Complete the sentences.",
+    "question": "What does each person say helped them most when learning a language?",
+    "speakers": [
+      {
+        "name": "Julia",
+        "voice": "female",
+        "text": "I'm from Poland, and when I started learning Spanish, I found a woman from Mexico online who wanted to practise Polish. We met on video every Tuesday, half an hour in Spanish and half an hour in Polish. She corrected my mistakes in a really friendly way, and I learned so many everyday expressions you never find in textbooks. We're still friends now."
+      },
+      {
+        "name": "Andrés",
+        "voice": "male",
+        "text": "My English teacher at school was very strict, and to be honest I was too scared to speak in class. What really helped was watching American series at home. First I watched them with Spanish subtitles, then with English ones, and finally with none at all. After a couple of years I could follow almost everything, and my listening improved enormously."
+      },
+      {
+        "name": "Mei",
+        "voice": "female",
+        "text": "I'm really busy with work, so I never had time for classes. Instead, I downloaded a language app and promised myself I'd do fifteen minutes every single day, on the bus or before bed. I've kept it up for over four hundred days now! It's not perfect, but doing a little bit every day has made a huge difference to my French."
+      },
+      {
+        "name": "Patrick",
+        "voice": "male",
+        "text": "I moved to Germany for work and shared a flat with three German students. At first I was completely lost at dinner, but they refused to speak English with me, which was annoying at the time. Every evening I had no choice but to listen and try. After six months I was dreaming in German! My friends told me to learn songs too, but I'm a terrible singer."
+      }
+    ],
+    "options": [
+      "Living with people who spoke the language",
+      "Watching TV series with subtitles",
+      "Having a strict and demanding teacher",
+      "Using a mobile app every day",
+      "Talking to a language exchange partner",
+      "Singing along to songs"
+    ],
+    "answers": [
+      4,
+      1,
+      3,
+      0
+    ],
+    "explain_es": [
+      "Julia practicaba cada semana con una mexicana que quería aprender polaco: un intercambio de idiomas.",
+      "Andrés mejoró viendo series con subtítulos. Su profesor estricto no lo ayudó, al contrario, le daba miedo hablar.",
+      "Mei usa una aplicación quince minutos todos los días y dice que eso marcó una gran diferencia.",
+      "Patrick vivía con tres estudiantes alemanes que no le hablaban en inglés. Las canciones se las recomendaron, pero no las usó."
+    ]
+  },
+  {
+    "id": "ls-008",
+    "level": "B2",
+    "topic": "Four people talk about doing voluntary work. Complete the sentences.",
+    "question": "What does each person say they have gained from volunteering?",
+    "speakers": [
+      {
+        "name": "Elena",
+        "voice": "female",
+        "text": "I volunteer at a food bank twice a month. Before I started, I honestly thought the people who came were mostly unemployed. But I've met nurses, delivery drivers, even a teacher, people with jobs who still can't afford to feed their families after paying the rent. It's completely changed how I see poverty in this city. Some volunteers do it to make friends, but for me it's been an eye-opener."
+      },
+      {
+        "name": "Jamal",
+        "voice": "male",
+        "text": "After university I couldn't find work anywhere, so I started helping a charity with their website and social media, just to keep busy. Within a year I'd built a portfolio, learned to manage a small budget and had a reference from the director. That's exactly what got me my current job at a digital agency. I'm still quite shy, that hasn't changed, but I help them out at weekends."
+      },
+      {
+        "name": "Rosa",
+        "voice": "female",
+        "text": "I read to elderly people in a care home near my flat. I'm twenty-four, and I didn't expect to have much in common with people in their eighties. But some of them have become genuine friends. There's one lady, Margaret, who I have lunch with every Sunday, and she gives me better advice than anyone my own age. I was offered a volunteering trip to Kenya last year, but I didn't want to leave them."
+      },
+      {
+        "name": "Hugo",
+        "voice": "male",
+        "text": "My job in finance is extremely intense, long hours, constant deadlines. On Saturday mornings I help to plant trees and clear rubbish in a nature reserve outside the city. Being outside, working with my hands, not checking my phone, well, it keeps me sane. I go back to work on Monday feeling calmer and able to cope again. It's the most important part of my week."
+      }
+    ],
+    "options": [
+      "Skills that helped them get a paid job",
+      "A better understanding of a social problem",
+      "The chance to travel abroad",
+      "More confidence when speaking to strangers",
+      "A sense of balance in a stressful life",
+      "New friendships with people of different ages"
+    ],
+    "answers": [
+      1,
+      0,
+      5,
+      4
+    ],
+    "explain_es": [
+      "Elena entendió que mucha gente con empleo también pasa hambre: cambió su forma de ver la pobreza. Hacer amigos es lo que buscan otros voluntarios, no ella.",
+      "Jamal ganó habilidades y una referencia que le consiguieron su trabajo actual. Dice que sigue siendo tímido, así que no ganó confianza.",
+      "Rosa hizo amistades reales con personas de ochenta años. Rechazó el viaje a Kenia, por eso esa opción es la trampa.",
+      "Hugo dice que el voluntariado lo mantiene cuerdo y le da calma frente a un trabajo muy estresante."
+    ]
+  },
+  {
+    "id": "ls-009",
+    "level": "B1",
+    "topic": "Four people talk about a sport or physical activity they do. Complete the sentences.",
+    "question": "Why does each person do their activity?",
+    "speakers": [
+      {
+        "name": "Fatima",
+        "voice": "female",
+        "text": "I go running five mornings a week, even in winter. In April I'm doing my first marathon in Paris, and I want to finish in under four hours. My coach has given me a really detailed plan, so every run has a purpose, long ones, fast ones, easy ones. Lots of people run to relax after work, but for me it's all about that race."
+      },
+      {
+        "name": "George",
+        "voice": "male",
+        "text": "Last year my blood pressure was quite high, and my doctor told me I needed to do some exercise, but nothing too hard on my knees. She suggested swimming, so now I go to the pool three times a week. I wasn't keen at first, I'll be honest, but my last check-up was much better, so I'm going to keep it up."
+      },
+      {
+        "name": "Lin",
+        "voice": "female",
+        "text": "I'd never ridden a bike as an adult, but my two sons were desperate to go cycling at weekends. So I bought one and learned with them! Now every Sunday we cycle along the river together and stop for ice cream. Some people at work cycle to the office to save money, but I'd be too scared in the traffic."
+      },
+      {
+        "name": "Javier",
+        "voice": "male",
+        "text": "When I moved to Toronto, I didn't know anyone at all. A colleague told me about a five-a-side football group that plays on Thursday evenings, so I went along. I'm not very good, to be honest, but that doesn't matter. Most of my friends here are people I met through football, and we often go for dinner after the game."
+      }
+    ],
+    "options": [
+      "to meet new people",
+      "to reduce stress after work",
+      "to prepare for a competition",
+      "because a doctor recommended it",
+      "to spend time with their children",
+      "to save money on transport"
+    ],
+    "answers": [
+      2,
+      3,
+      4,
+      0
+    ],
+    "explain_es": [
+      "Fatima entrena para su primera maratón en París. Correr para relajarse es lo que hacen otros, no ella.",
+      "George nada porque su médica se lo recomendó por la presión arterial alta.",
+      "Lin aprendió a montar en bicicleta para salir con sus hijos los domingos. Ahorrar en transporte lo mencionan sus compañeros de trabajo.",
+      "Javier empezó a jugar fútbol en Toronto porque no conocía a nadie, y allí hizo la mayoría de sus amigos."
+    ]
+  },
+  {
+    "id": "ls-010",
+    "level": "B2",
+    "topic": "Four people talk about technology in education. Complete the sentences.",
+    "question": "What does each person say about the use of technology in their classes?",
+    "speakers": [
+      {
+        "name": "Claire",
+        "voice": "female",
+        "text": "I teach maths at a secondary school, and the biggest change for me is the online homework platform. It checks the students' answers automatically and shows me which questions most of them got wrong. I used to spend every Sunday afternoon with a pile of exercise books, but now I hardly mark anything by hand. I've finally got my weekends back."
+      },
+      {
+        "name": "Tariq",
+        "voice": "male",
+        "text": "What I value most is that each student can work at their own level. In a class of thirty, some are flying ahead while others are struggling. With the reading software we use, the stronger ones get more challenging texts and the weaker ones get extra support, and I can see their progress in real time. Some colleagues say tablets are a distraction, but I haven't found that."
+      },
+      {
+        "name": "Ana",
+        "voice": "female",
+        "text": "During the pandemic all my university seminars were online, and I learned a lot from the recorded lectures. But the debates just didn't work on a screen. People were afraid to interrupt, half the cameras were off. Now we're back in the classroom, and I realise how much I'd missed arguing about ideas with people in the same room. No app can give you that."
+      },
+      {
+        "name": "Kofi",
+        "voice": "male",
+        "text": "Our school received fifty new laptops last year, which was fantastic, and they didn't cost us anything because a company donated them. The problem is our connection. Out here in the countryside, the internet goes down several times a day, and when it does, the lesson I've planned just collapses. I always have to prepare a paper version as a backup."
+      }
+    ],
+    "options": [
+      "It makes it easier to adapt lessons to individual students.",
+      "It distracts students more than it helps them.",
+      "It depends too much on a reliable internet connection.",
+      "It has reduced the amount of time spent marking.",
+      "It cannot replace face-to-face discussion.",
+      "It is too expensive for many schools."
+    ],
+    "answers": [
+      3,
+      0,
+      4,
+      2
+    ],
+    "explain_es": [
+      "Claire casi no califica a mano porque la plataforma corrige sola: recuperó sus fines de semana.",
+      "Tariq valora que cada estudiante trabaje a su nivel con el software de lectura. Dice que no ha visto que las tabletas distraigan.",
+      "Ana extrañaba debatir en persona: 'No app can give you that'. La tecnología no reemplaza la discusión cara a cara.",
+      "Kofi depende de un internet que se cae varias veces al día. Los portátiles fueron donados, así que el costo no es su problema."
+    ]
+  }
+]

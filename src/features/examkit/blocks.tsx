@@ -6,8 +6,8 @@
  * `gradeBlock`, and shows its key and Spanish explanations once `checked`.
  */
 import { Fragment, type ReactNode } from 'react';
-import { motion } from 'motion/react';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { Reorder, motion, useDragControls, useReducedMotion, type DragControls } from 'motion/react';
+import { ArrowDown, ArrowUp, CheckCircle2, GripVertical, XCircle } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { ListenPlayer, Mcq } from '@/features/toefl/parts';
 import type { ListeningLine } from '@/content/toefl/types';
@@ -68,6 +68,19 @@ export type Block =
       sources?: { label: string; title?: string; text: string }[];
       audio?: Audio;
       rows: { label: string; group?: string; options: string[]; answer: number; explain_es: string }[];
+    }
+  | {
+      /** Put sentences in order (APTIS Reading Part 2): the first stays, the rest are reordered. */
+      kind: 'order';
+      id: string;
+      level?: string;
+      title?: string;
+      first: string;
+      /** The other sentences as shown at the start (jumbled). */
+      options: string[];
+      /** For each position after the first, the index in options of the sentence that goes there. */
+      answers: number[];
+      explain_es: string;
     };
 
 export type Answer = number | string | undefined;
@@ -92,6 +105,8 @@ export function pointsOf(b: Block): number {
       return b.answers.length;
     case 'match':
       return b.rows.length;
+    case 'order':
+      return b.answers.length;
   }
 }
 
@@ -111,6 +126,8 @@ export function isRight(b: Block, i: number, a: Answer): boolean {
       return a === b.answers[i];
     case 'match':
       return a === b.rows[i]?.answer;
+    case 'order':
+      return a === b.answers[i];
   }
 }
 
@@ -119,10 +136,11 @@ export const answeredIn = (answers: Answer[]) => answers.filter((a) => a !== und
 
 // ------------------------------------------------------------------ view --
 
-export function BlockView({ block, answers, onChange, checked, color, plays = 2, n0 = 1 }: { block: Block; answers: Answer[]; onChange: (i: number, a: Answer) => void; checked: boolean; color: string; plays?: number; n0?: number }) {
+export function BlockView({ block, answers, onChange, checked, color, plays = 2, n0 = 1, playsNote, bare }: { block: Block; answers: Answer[]; onChange: (i: number, a: Answer) => void; checked: boolean; color: string; plays?: number; n0?: number; /** Shown when the plays are used up. */ playsNote?: string; /** No card around it (the exam runner draws its own). */ bare?: boolean }) {
   const audio = 'audio' in block ? block.audio : undefined;
+  const Wrap = bare ? 'div' : Card;
   return (
-    <Card className="p-4 sm:p-6">
+    <Wrap className={bare ? undefined : 'p-4 sm:p-6'}>
       {(block.title || block.level) && (
         <div className="mb-3 flex items-center gap-2">
           {block.title && <h3 className="min-w-0 flex-1 text-[17.5px] leading-snug font-bold">{block.title}</h3>}
@@ -136,7 +154,7 @@ export function BlockView({ block, answers, onChange, checked, color, plays = 2,
       {audio && (
         <div className="mb-4 space-y-2.5">
           {audio.context && <p className="text-label-2 text-[15px] leading-relaxed italic">{audio.context}</p>}
-          <ListenPlayer key={block.id} lines={audio.lines} color={color} maxPlays={plays} />
+          <ListenPlayer key={block.id} lines={audio.lines} color={color} maxPlays={plays} exhausted={playsNote} />
           {checked && <Transcript lines={audio.lines} color={color} />}
         </div>
       )}
@@ -144,7 +162,8 @@ export function BlockView({ block, answers, onChange, checked, color, plays = 2,
       {block.kind === 'cloze' && <ClozeBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
       {block.kind === 'gapped' && <GappedBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
       {block.kind === 'match' && <MatchBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
-    </Card>
+      {block.kind === 'order' && <OrderBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
+    </Wrap>
   );
 }
 
@@ -426,6 +445,97 @@ function MatchBlock({ block, answers, onChange, checked, color, n0 }: Props<'mat
       </ol>
       {checked && <Explanations color={color} items={block.rows.map((r, i) => ({ n: n0 + i, right: isRight(block, i, answers[i]), key: `${LETTERS[r.answer]}. ${r.options[r.answer]}`, why: r.explain_es }))} />}
     </div>
+  );
+}
+
+/** Current order of an order block: the learner's if complete, else as shown. */
+export function orderOf(block: Extract<Block, { kind: 'order' }>, answers: Answer[]): number[] {
+  const n = block.options.length;
+  const a = answers.slice(0, n);
+  const ok = a.length === n && a.every((x) => typeof x === 'number') && new Set(a).size === n;
+  return ok ? (a as number[]) : block.options.map((_, i) => i);
+}
+
+function OrderBlock({ block, answers, onChange, checked, color, n0 }: Props<'order'>) {
+  const reduce = useReducedMotion();
+  const order = orderOf(block, answers);
+  const set = (next: number[]) => next.forEach((v, i) => onChange(i, v));
+  const move = (from: number, to: number) => {
+    if (to < 0 || to >= order.length) return;
+    const next = [...order];
+    const [x] = next.splice(from, 1);
+    next.splice(to, 0, x!);
+    set(next);
+  };
+  const row = (i: number, k: number, right?: boolean, drag?: DragControls) => (
+    <div className="flex min-h-[56px] items-center gap-2.5 rounded-[14px] p-2.5 pl-3" style={{ background: checked ? tint(right ? 'var(--green)' : 'var(--red)', 12) : 'var(--card)', boxShadow: checked ? `inset 0 0 0 1.5px ${right ? 'var(--green)' : 'var(--red)'}` : 'inset 0 0 0 0.5px var(--separator), 0 6px 16px -12px rgb(0 0 0 / 0.4)' }}>
+      {!checked && (
+        <span className="text-label-3 -my-2 -ml-1 flex shrink-0 cursor-grab touch-none items-center self-stretch px-1 active:cursor-grabbing" onPointerDown={(e) => drag?.start(e)} aria-hidden>
+          <GripVertical size={18} />
+        </span>
+      )}
+      <span className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full text-[12.5px] font-bold text-white" style={{ background: deep(color) }}>
+        {n0 + k}
+      </span>
+      <span className="min-w-0 flex-1 text-[15.5px] leading-snug">{block.options[i]}</span>
+      {checked ? (
+        <GapMark right={!!right} checked />
+      ) : (
+        <span className="flex shrink-0 flex-col gap-1">
+          <button type="button" className="bg-fill text-label-2 flex h-7 w-8 items-center justify-center rounded-[8px] disabled:opacity-30" disabled={k === 0} onClick={() => move(k, k - 1)} aria-label={`Subir la oración ${n0 + k}`}>
+            <ArrowUp size={15} />
+          </button>
+          <button type="button" className="bg-fill text-label-2 flex h-7 w-8 items-center justify-center rounded-[8px] disabled:opacity-30" disabled={k === order.length - 1} onClick={() => move(k, k + 1)} aria-label={`Bajar la oración ${n0 + k}`}>
+            <ArrowDown size={15} />
+          </button>
+        </span>
+      )}
+    </div>
+  );
+  return (
+    <div className="space-y-2.5">
+      <p className="text-label-2 text-[14.5px]">{checked ? 'Tu orden. Abajo está el orden correcto.' : 'La primera oración está fija. Arrastra las demás o usa las flechas para ordenarlas.'}</p>
+      <div className="rounded-[14px] p-3 pl-3.5 text-[15.5px] leading-snug font-semibold" style={{ background: tint(color, 12), boxShadow: `inset 0 0 0 1.5px ${tint(color, 40)}` }}>
+        <span className="mr-2 text-[12px] font-bold tracking-wide uppercase" style={{ color: ink(color) }}>
+          Inicio
+        </span>
+        {block.first}
+      </div>
+      {checked ? (
+        <div className="space-y-2">{order.map((i, k) => <div key={i}>{row(i, k, isRight(block, k, answers[k]))}</div>)}</div>
+      ) : (
+        <Reorder.Group axis="y" values={order} onReorder={set} className="space-y-2">
+          {order.map((i, k) => (
+            <OrderItem key={i} value={i} reduce={!!reduce}>
+              {(drag) => row(i, k, undefined, drag)}
+            </OrderItem>
+          ))}
+        </Reorder.Group>
+      )}
+      {checked && (
+        <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-[14px] p-3.5" style={{ background: tint('var(--green)', 9) }}>
+          <p className="text-ink-green text-[13px] font-bold tracking-wide uppercase">Orden correcto</p>
+          <ol className="mt-1.5 space-y-1 text-[14.5px] leading-snug">
+            <li className="text-label-2">{block.first}</li>
+            {block.answers.map((k, j) => (
+              <li key={j}>
+                <b className="tabular-nums">{n0 + j}.</b> {block.options[k]}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2 text-[14px] leading-relaxed">{block.explain_es}</p>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+function OrderItem({ value, reduce, children }: { value: number; reduce: boolean; children: (drag: DragControls) => ReactNode }) {
+  const drag = useDragControls();
+  return (
+    <Reorder.Item value={value} dragListener={false} dragControls={drag} className="relative select-none" whileDrag={reduce ? undefined : { scale: 1.02, zIndex: 5 }}>
+      {children(drag)}
+    </Reorder.Item>
   );
 }
 

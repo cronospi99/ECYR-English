@@ -106,6 +106,22 @@ export const SPEAKING_ITEP: Criterion[] = [
   { key: 'pron', label: 'Pronunciación', desc: 'Pronunciation: intelligibility, sounds and stress.', audio: true },
 ];
 
+export const WRITING_APTIS: Criterion[] = [
+  { key: 'task', label: 'Cumplimiento y registro', desc: 'Task fulfilment and register (APTIS Writing): answers every question/point of each part with the right length, and uses an informal register with a friend and a formal one with the club or company.' },
+  { key: 'grammar', label: 'Gramática', desc: 'Grammatical range and accuracy: variety of structures (tenses, modals, conditionals, complex sentences) and how errors affect meaning.' },
+  { key: 'vocab', label: 'Vocabulario', desc: 'Vocabulary range and accuracy: precise, varied word choice and collocation for the topic and register.' },
+  { key: 'cohesion', label: 'Puntuación y cohesión', desc: 'Punctuation, spelling and cohesion: correct punctuation and spelling, paragraphs and linking devices that make the text easy to follow.' },
+];
+
+export const SPEAKING_APTIS: Criterion[] = [
+  { key: 'task', label: 'Cumplimiento de la tarea', desc: 'Task fulfilment (APTIS Speaking): answers each question fully and relevantly; describes, compares and gives opinions with reasons; in part 4 answers the three questions without just describing the picture.' },
+  { key: 'grammar', label: 'Gramática', desc: 'Grammatical range and accuracy.' },
+  { key: 'vocab', label: 'Vocabulario', desc: 'Vocabulary range and accuracy.' },
+  { key: 'pron', label: 'Pronunciación', desc: 'Pronunciation: sounds, word and sentence stress, intonation; intelligibility.', audio: true },
+  { key: 'fluency', label: 'Fluidez', desc: 'Fluency: speaks at length with natural pace and little hesitation for the time given.' },
+  { key: 'cohesion', label: 'Cohesión', desc: 'Cohesion: links ideas with a range of connectors and organises longer turns clearly.' },
+];
+
 // ------------------------------------------------------------ examiner --
 
 const SCALES = {

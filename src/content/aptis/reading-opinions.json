@@ -1,0 +1,612 @@
+[
+  {
+    "id": "rp-001",
+    "level": "B1",
+    "topic": "Working from home",
+    "question": "What do you think about working from home?",
+    "people": [
+      {
+        "name": "Laura",
+        "text": "I have worked from home three days a week since 2021, and for me it has been wonderful. I no longer spend two hours a day on crowded trains, so I have more time for exercise and for my children. Some people say that you work less at home, but I actually get more done because there are fewer interruptions. The only thing I miss is chatting with colleagues at lunchtime, but we meet in the office twice a week, so it is not a big problem."
+      },
+      {
+        "name": "Kwame",
+        "text": "Working from home sounds great, but it did not work for me. My flat is small, and I had to use the kitchen table as a desk, which was terrible for my back. I also found it really hard to stop working in the evening, because my laptop was always there in front of me. After a year, I asked my manager if I could go back to the office full-time. Now I leave work at work, and I feel much healthier."
+      },
+      {
+        "name": "Valentina",
+        "text": "As a manager, I have mixed feelings. My team is happier with flexible arrangements, and I can now hire talented people who live in other cities. However, training new staff online is a real challenge. Young employees learn so much by watching experienced colleagues, and that rarely happens on a video call. I think companies need to find a balance, perhaps by asking new people to spend their first few months in the office."
+      },
+      {
+        "name": "Hiroshi",
+        "text": "I run a small café in a business district, and for me remote work has been a disaster. Before, the area was full of office workers buying coffee and sandwiches every morning. Now many buildings are half empty, and I have lost almost forty percent of my customers. I understand that people enjoy staying at home, but I wish they thought about local businesses like mine. Cities need people in the streets to stay alive."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Not travelling to work every day gives me time for other things.",
+        "answer": 0,
+        "explain_es": "Laura dice que ya no pasa dos horas en trenes llenos y que ahora tiene más tiempo para hacer ejercicio y estar con sus hijos."
+      },
+      {
+        "text": "Other people working from home has reduced my income.",
+        "answer": 3,
+        "explain_es": "Hiroshi tiene un café y perdió casi el cuarenta por ciento de sus clientes porque los edificios de oficinas están medio vacíos."
+      },
+      {
+        "text": "At home, I couldn't keep my job separate from my free time.",
+        "answer": 1,
+        "explain_es": "Kwame explica que le costaba dejar de trabajar por la noche porque el portátil siempre estaba frente a él."
+      },
+      {
+        "text": "It is difficult for new employees to learn from a distance.",
+        "answer": 2,
+        "explain_es": "Valentina dice que formar personal nuevo en línea es un reto, porque los jóvenes aprenden observando a colegas con experiencia."
+      },
+      {
+        "text": "I am more productive at home than in the office.",
+        "answer": 0,
+        "explain_es": "Laura afirma que en casa hace más trabajo porque hay menos interrupciones. Kwame también habla de trabajar mucho, pero como un problema, no como productividad."
+      },
+      {
+        "text": "My home was not suitable for working and it affected my health.",
+        "answer": 1,
+        "explain_es": "Kwame usaba la mesa de la cocina como escritorio y eso le hacía daño a la espalda; su apartamento es pequeño."
+      },
+      {
+        "text": "Flexible working means I can recruit people who live far away.",
+        "answer": 2,
+        "explain_es": "Valentina, como jefa, dice que ahora puede contratar a personas talentosas que viven en otras ciudades."
+      }
+    ]
+  },
+  {
+    "id": "rp-002",
+    "level": "B2",
+    "topic": "Teenagers and social media",
+    "question": "Should children under sixteen be allowed to use social media?",
+    "people": [
+      {
+        "name": "Isabel",
+        "text": "As a secondary school teacher, I see the effects of social media in my classroom every day. Students arrive exhausted because they've been scrolling until midnight, and arguments that start online often carry on at school. That said, I don't believe a complete ban would work; teenagers are experts at getting around rules. What we really need is proper education about how these apps are designed to keep us hooked. If young people understand the tricks, they can make better choices for themselves."
+      },
+      {
+        "name": "Omar",
+        "text": "My daughter is fourteen and she has a phone, but we have clear rules at home: no devices at the dinner table or in her bedroom at night. Honestly, social media has some real benefits for her. She keeps in touch with her cousins abroad and has taught herself to edit videos, which might even become a career one day. I think parents, not governments, should decide what is right for their own children."
+      },
+      {
+        "name": "Mei Lin",
+        "text": "As a psychologist, I find the research increasingly difficult to ignore. Heavy use of image-based platforms is consistently linked to anxiety and low self-esteem, especially among girls. Some argue that the evidence only shows a correlation, and that's technically true, but we restrict alcohol and driving for young people without waiting for perfect proof. In my view, a legal minimum age of sixteen, properly enforced by the companies themselves, would be a sensible precaution."
+      },
+      {
+        "name": "Lucas",
+        "text": "Adults talk about social media as if it were only harmful, but for many of us it's where we find our community. When I was struggling at school, I discovered an online group of people who shared my interests, and they helped me get through a really difficult year. Of course there are risks, but a ban would mainly hurt teenagers who feel isolated where they live. And by the way, nobody ever asks us what we think."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Decisions about limits belong to families rather than the state.",
+        "answer": 1,
+        "explain_es": "Omar dice que los padres, no los gobiernos, deben decidir qué es lo correcto para sus hijos."
+      },
+      {
+        "text": "Young people are rarely consulted on this issue.",
+        "answer": 3,
+        "explain_es": "Lucas termina diciendo que nadie les pregunta a ellos qué piensan."
+      },
+      {
+        "text": "Teenagers would easily find ways to avoid a prohibition.",
+        "answer": 0,
+        "explain_es": "Isabel no cree en una prohibición total porque los adolescentes son expertos en saltarse las reglas."
+      },
+      {
+        "text": "We should act to protect young people even without complete proof.",
+        "answer": 2,
+        "explain_es": "Mei Lin compara con el alcohol y la conducción, que se restringen sin esperar pruebas perfectas."
+      },
+      {
+        "text": "Teaching young people how apps are designed would help them protect themselves.",
+        "answer": 0,
+        "explain_es": "Isabel propone educar sobre cómo las apps están diseñadas para engancharnos, para que los jóvenes tomen mejores decisiones."
+      },
+      {
+        "text": "Online communities can support teenagers who feel alone.",
+        "answer": 3,
+        "explain_es": "Lucas encontró un grupo en línea que lo ayudó en un año difícil y dice que una prohibición dañaría a los jóvenes aislados. Omar habla de mantener contacto con primos, no de apoyo emocional."
+      },
+      {
+        "text": "Technology companies should be responsible for checking users' ages.",
+        "answer": 2,
+        "explain_es": "Mei Lin pide una edad mínima legal de dieciséis años que las propias empresas hagan cumplir."
+      }
+    ]
+  },
+  {
+    "id": "rp-003",
+    "level": "B1",
+    "topic": "Learning a language",
+    "question": "What is the best way to learn a new language?",
+    "people": [
+      {
+        "name": "Chloé",
+        "text": "I learned Spanish by living in Mexico for a year. At first it was very difficult, because I couldn't understand anything, but I had no choice and had to speak every day. Books and apps are useful, but nothing is better than real conversations with native speakers. If you can't travel, try to find people from other countries in your own city. Many cities have language exchange evenings, and they are usually free."
+      },
+      {
+        "name": "Ravi",
+        "text": "I think grammar is the most important thing, especially at the beginning. Some people only want to speak, but then they make the same mistakes for years. When I was learning German, I spent the first six months studying the rules carefully with a textbook. It was boring sometimes, but now I can write formal emails without problems. Speaking came later, and it was much easier because I already understood how the language worked."
+      },
+      {
+        "name": "Gabriela",
+        "text": "For me, the secret is to do a little every day. I use a phone app for fifteen minutes on the bus, and in the evening I watch series in English with subtitles. I don't have time for classes because I work long hours, so short daily practice is perfect for me. People think you need lots of free time to learn a language, but I am the proof that you don't."
+      },
+      {
+        "name": "Ahmed",
+        "text": "I am a language teacher, and in my experience motivation matters more than method. Students who have a real reason, like a new job or a partner from another country, make progress with almost any method. Those who study only because they have to usually give up quickly. So before choosing a course or an app, ask yourself why you want to learn. A clear goal will keep you going on difficult days."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Having to communicate every day helped me improve.",
+        "answer": 0,
+        "explain_es": "Chloé dice que en México no tenía otra opción y debía hablar todos los días."
+      },
+      {
+        "text": "Learning the rules first made speaking easier later.",
+        "answer": 1,
+        "explain_es": "Ravi estudió gramática seis meses y después hablar le resultó más fácil porque ya entendía cómo funcionaba el idioma."
+      },
+      {
+        "text": "Busy people can still learn a language successfully.",
+        "answer": 2,
+        "explain_es": "Gabriela trabaja muchas horas y dice que ella es la prueba de que no se necesita mucho tiempo libre."
+      },
+      {
+        "text": "Knowing your reason for learning is more important than the method.",
+        "answer": 3,
+        "explain_es": "Ahmed afirma que la motivación importa más que el método y recomienda preguntarse por qué se quiere aprender."
+      },
+      {
+        "text": "You can practise with native speakers without going abroad.",
+        "answer": 0,
+        "explain_es": "Chloé sugiere buscar extranjeros en la propia ciudad, por ejemplo en intercambios de idiomas gratuitos."
+      },
+      {
+        "text": "Entertainment can be a useful way to learn.",
+        "answer": 2,
+        "explain_es": "Gabriela ve series en inglés con subtítulos por la noche como parte de su práctica."
+      },
+      {
+        "text": "Studying grammar is not always enjoyable.",
+        "answer": 1,
+        "explain_es": "Ravi reconoce que estudiar las reglas con el libro a veces era aburrido ('boring')."
+      }
+    ]
+  },
+  {
+    "id": "rp-004",
+    "level": "C1",
+    "topic": "Tourism in historic cities",
+    "question": "Should popular cities limit the number of tourists?",
+    "people": [
+      {
+        "name": "Giulia",
+        "text": "I was born in a city that has gradually turned into a theme park. Rents have soared because so many flats are now let to holidaymakers, and most of my childhood friends have had to move out. I don't hold individual visitors responsible; they're usually perfectly respectful. But the sheer volume is unsustainable. Daily caps, combined with a strict limit on short-term rentals, are the only way to keep the place a living city rather than an open-air museum."
+      },
+      {
+        "name": "Thomas",
+        "text": "Restricting visitor numbers sounds appealing until you consider who actually pays the price. Thousands of local jobs, from waiters to tour guides, depend on a steady stream of tourists. A cap would inevitably push prices up, turning these destinations into playgrounds for the wealthy. Rather than keeping people out, authorities should spread them out: promoting lesser-known neighbourhoods and encouraging travel outside the peak summer months would ease the pressure without damaging the economy."
+      },
+      {
+        "name": "Aisha",
+        "text": "As an urban planner, I'd argue that the debate is too often framed as tourists versus residents, when the real problem is poor management. Cities that now struggle with overcrowding typically allowed cruise ships, budget airlines and rental platforms to expand with almost no regulation. Entry fees and quotas can be useful tools, yet on their own they treat the symptom rather than the cause. What's needed is long-term planning that genuinely involves local people in decisions about how their city is shared."
+      },
+      {
+        "name": "Martín",
+        "text": "As someone who earns a living writing about travel, I'm hardly neutral, but I've come to accept that some limits are inevitable. I've watched much-loved places lose the very character that made them worth visiting in the first place. Still, I'd favour measures that encourage visitors to stay longer and spend locally, instead of day-trippers who arrive by coach, take a few photos and leave without contributing much. Quality, not quantity, should be the guiding principle."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Holiday rentals have made it harder for locals to find affordable homes.",
+        "answer": 0,
+        "explain_es": "Giulia dice que los alquileres se dispararon porque muchos apartamentos se alquilan a turistas y sus amigos tuvieron que irse."
+      },
+      {
+        "text": "Limiting numbers could make visiting these places a privilege of the rich.",
+        "answer": 1,
+        "explain_es": "Thomas advierte que un tope subiría los precios y convertiría estos destinos en lugares para ricos ('playgrounds for the wealthy')."
+      },
+      {
+        "text": "My professional interests make it difficult for me to be objective.",
+        "answer": 3,
+        "explain_es": "Martín admite que vive de escribir sobre viajes y por eso no es neutral ('hardly neutral')."
+      },
+      {
+        "text": "Residents should take part in deciding how tourism develops.",
+        "answer": 2,
+        "explain_es": "Aisha pide una planificación a largo plazo que involucre de verdad a la población local en las decisiones."
+      },
+      {
+        "text": "Encouraging people to travel at different times of year would reduce crowding.",
+        "answer": 1,
+        "explain_es": "Thomas propone promover viajes fuera de los meses de verano para aliviar la presión. Aisha y Giulia proponen otras medidas."
+      },
+      {
+        "text": "Visitors on short trips bring little benefit to the places they see.",
+        "answer": 3,
+        "explain_es": "Martín critica a quienes llegan en bus, toman fotos y se van sin aportar mucho, y prefiere estancias más largas."
+      },
+      {
+        "text": "Most tourists behave well when they visit.",
+        "answer": 0,
+        "explain_es": "Giulia no culpa a los visitantes individuales porque suelen ser muy respetuosos; el problema es la cantidad. Aisha critica la mala gestión, pero no habla del comportamiento de los turistas."
+      }
+    ]
+  },
+  {
+    "id": "rp-005",
+    "level": "B2",
+    "topic": "Electric cars",
+    "question": "Are electric cars the answer to pollution in cities?",
+    "people": [
+      {
+        "name": "Erik",
+        "text": "Where I live, most new cars are now electric, and you can really notice the difference in the air, especially in winter. Charging used to be a headache, but these days there are stations in almost every supermarket car park. People complain about the price, yet the running costs are so low that the car pays for itself within a few years. I honestly can't imagine going back to petrol."
+      },
+      {
+        "name": "Fatima",
+        "text": "Electric cars are cleaner at the exhaust pipe, but we shouldn't pretend they have no environmental cost. Mining the metals for their batteries causes serious damage, often in poorer countries far away from the drivers who benefit. And replacing every petrol car with an electric one would leave our streets just as congested as they are now. If we're serious about improving cities, we need fewer cars, not simply different ones."
+      },
+      {
+        "name": "Diego",
+        "text": "I've been repairing engines for twenty years, and I'll admit electric cars are impressive machines. The problem is that they're still far too expensive for ordinary families here. A second-hand petrol car costs a fraction of the price, and spare parts are easy to find. Until the government offers real financial help, electric vehicles will remain a luxury for the well-off, while everyone else keeps driving old, polluting cars."
+      },
+      {
+        "name": "Hannah",
+        "text": "I live in the city centre and haven't owned a car for ten years. Personally, I think the debate focuses too much on vehicles and too little on how we design our cities. Safe cycle lanes, frequent buses and pleasant pavements have transformed my neighbourhood. That said, electric cars do have a role, for example for taxis and delivery vans that are on the road all day. Those are the vehicles that should switch first."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Vehicles used for work should be the first to become electric.",
+        "answer": 3,
+        "explain_es": "Hannah dice que los taxis y las furgonetas de reparto, que circulan todo el día, deberían cambiar primero."
+      },
+      {
+        "text": "The money saved over time makes up for the high purchase price.",
+        "answer": 0,
+        "explain_es": "Erik explica que los costos de uso son tan bajos que el carro se paga solo en pocos años."
+      },
+      {
+        "text": "Electric cars would do nothing to reduce traffic.",
+        "answer": 1,
+        "explain_es": "Fatima dice que cambiar todos los carros de gasolina por eléctricos dejaría las calles igual de congestionadas."
+      },
+      {
+        "text": "Most people cannot currently afford an electric car.",
+        "answer": 2,
+        "explain_es": "Diego afirma que siguen siendo demasiado caros para las familias comunes y que un carro usado de gasolina cuesta mucho menos. Erik menciona quejas sobre el precio, pero él cree que se compensa."
+      },
+      {
+        "text": "Finding somewhere to charge is much easier than before.",
+        "answer": 0,
+        "explain_es": "Erik dice que cargar era un dolor de cabeza, pero ahora hay estaciones en casi todos los supermercados."
+      },
+      {
+        "text": "Public money is needed to help people make the change.",
+        "answer": 2,
+        "explain_es": "Diego dice que, hasta que el gobierno ofrezca ayuda económica real, los eléctricos seguirán siendo un lujo."
+      },
+      {
+        "text": "Producing electric cars harms communities in other parts of the world.",
+        "answer": 1,
+        "explain_es": "Fatima señala que la minería de metales para las baterías causa daños graves, a menudo en países pobres y lejanos."
+      }
+    ]
+  },
+  {
+    "id": "rp-006",
+    "level": "B1",
+    "topic": "Healthy eating",
+    "question": "Is it difficult to eat healthily nowadays?",
+    "people": [
+      {
+        "name": "Rosa",
+        "text": "Yes, I think it is harder than before. When I was a child, my mother cooked fresh food every day with vegetables from the market. Now everyone is busy, and it is easy to buy fast food or ready meals on the way home. Supermarkets also put sweets and snacks next to the checkout, so it is hard to say no. I try to cook at the weekend and freeze meals for the week, and that helps a lot."
+      },
+      {
+        "name": "Jamal",
+        "text": "I don't agree that it's difficult. There is more information about nutrition today than ever before, and you can find thousands of simple, healthy recipes online for free. The problem is not a lack of options but our habits. Many people know what they should eat, but they choose what is quick or tasty instead. It's a question of making small changes, like drinking water instead of fizzy drinks."
+      },
+      {
+        "name": "Ingrid",
+        "text": "I'm a nutritionist, and many of my clients are confused because they read different advice every week. One month eggs are bad for you, and the next month they're a superfood. My advice is simple: eat mostly plants, cook at home when you can, and don't follow extreme diets that you find on social media. Healthy eating should be enjoyable, not stressful."
+      },
+      {
+        "name": "Kofi",
+        "text": "For my family, the main problem is money. Fresh fish, fruit and vegetables are expensive, while burgers and crisps are cheap. I have three children, and I need to feed them on a small budget. I think the government should make healthy food cheaper, maybe by reducing taxes on fruit and vegetables. Then more families like mine could afford to eat well."
+      }
+    ],
+    "statements": [
+      {
+        "text": "It is easy to get information about healthy food.",
+        "answer": 1,
+        "explain_es": "Jamal dice que hoy hay más información sobre nutrición que nunca y miles de recetas sanas gratis en internet."
+      },
+      {
+        "text": "Shops make it tempting to buy unhealthy things.",
+        "answer": 0,
+        "explain_es": "Rosa explica que los supermercados ponen dulces junto a la caja, así que es difícil decir que no."
+      },
+      {
+        "text": "Healthy food is too expensive for some families.",
+        "answer": 3,
+        "explain_es": "Kofi dice que el pescado, la fruta y las verduras son caros y que debe alimentar a tres hijos con poco dinero."
+      },
+      {
+        "text": "Advice that keeps changing confuses people.",
+        "answer": 2,
+        "explain_es": "Ingrid cuenta que sus clientes están confundidos porque leen consejos distintos cada semana, como el ejemplo de los huevos."
+      },
+      {
+        "text": "People often know what is good for them but choose something else.",
+        "answer": 1,
+        "explain_es": "Jamal afirma que muchos saben qué deberían comer, pero eligen lo rápido o sabroso."
+      },
+      {
+        "text": "Cooking in advance makes the week easier.",
+        "answer": 0,
+        "explain_es": "Rosa cocina el fin de semana y congela comidas para la semana, y dice que eso ayuda mucho."
+      },
+      {
+        "text": "Changes to taxes could help people eat better.",
+        "answer": 3,
+        "explain_es": "Kofi propone reducir los impuestos a frutas y verduras para que más familias puedan comprarlas."
+      }
+    ]
+  },
+  {
+    "id": "rp-007",
+    "level": "B2",
+    "topic": "University education",
+    "question": "Is a university degree still worth it?",
+    "people": [
+      {
+        "name": "Sebastián",
+        "text": "For some careers, there's simply no alternative. Nobody wants to be treated by a doctor or cross a bridge designed by an engineer who learned from online videos. My engineering degree was demanding and expensive, but it opened doors that would otherwise have stayed closed, and I paid back my loan within six years. I do think, however, that universities should work more closely with employers, because some of my courses were already out of date by the time I graduated."
+      },
+      {
+        "name": "Nkechi",
+        "text": "I left university after one year because I realised I was only studying to please my parents. Instead, I did an apprenticeship with an electrical company, earning money while I learned. Five years later, I have no debt, a well-paid job and my own team. I'm not against degrees, but schools push every student towards university as if it were the only respectable path, and that simply isn't true."
+      },
+      {
+        "name": "Alan",
+        "text": "As a university lecturer, I think measuring the value of a degree purely in terms of salary misses the point. University teaches you to question evidence, write clearly and argue a case, skills that are useful in any job and in life as a citizen. That said, I understand why young people hesitate when tuition fees are so high. Society as a whole benefits from an educated population, so the state should cover more of the cost."
+      },
+      {
+        "name": "Yuki",
+        "text": "I graduated in history two years ago, and I'm still working in a shop. Many of my friends are in the same situation. Employers keep asking for experience that we couldn't get while we were studying full-time. Looking back, I don't regret what I learned, because I loved my subject, but I wish someone had told me how competitive the job market would be."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Certain professions cannot be learned without a degree.",
+        "answer": 0,
+        "explain_es": "Sebastián dice que para algunas carreras no hay alternativa y da el ejemplo de médicos e ingenieros."
+      },
+      {
+        "text": "Young people are pushed into going to university.",
+        "answer": 1,
+        "explain_es": "Nkechi critica que los colegios empujan a todos hacia la universidad como si fuera el único camino respetable."
+      },
+      {
+        "text": "I didn't expect finding a job to be so difficult.",
+        "answer": 3,
+        "explain_es": "Yuki sigue trabajando en una tienda y desearía que alguien le hubiera advertido lo competitivo que sería el mercado laboral."
+      },
+      {
+        "text": "Higher education develops ways of thinking that are valuable beyond work.",
+        "answer": 2,
+        "explain_es": "Alan dice que la universidad enseña a cuestionar la evidencia y argumentar, habilidades útiles en cualquier trabajo y como ciudadano. Yuki valora su carrera, pero porque le encantaba la materia."
+      },
+      {
+        "text": "Learning on the job while being paid is a good alternative.",
+        "answer": 1,
+        "explain_es": "Nkechi hizo un aprendizaje práctico ('apprenticeship') ganando dinero mientras aprendía, y hoy no tiene deudas."
+      },
+      {
+        "text": "What universities teach does not always match what employers need.",
+        "answer": 0,
+        "explain_es": "Sebastián pide más colaboración con los empleadores porque algunos cursos ya estaban desactualizados cuando se graduó. Yuki habla de experiencia, no del contenido de los cursos."
+      },
+      {
+        "text": "The government should pay a larger share of university costs.",
+        "answer": 2,
+        "explain_es": "Alan afirma que toda la sociedad se beneficia de una población educada, así que el Estado debería cubrir más del costo."
+      }
+    ]
+  },
+  {
+    "id": "rp-008",
+    "level": "C1",
+    "topic": "Artificial intelligence at work",
+    "question": "How will artificial intelligence change the workplace?",
+    "people": [
+      {
+        "name": "Priyanka",
+        "text": "As a software developer, I use AI tools every day, and they've genuinely transformed how I work. Tasks that used to take an afternoon, such as writing routine code or documentation, now take minutes. Far from making me redundant, this frees me to concentrate on the parts of the job that demand judgement and creativity. The real risk, as I see it, lies with junior developers: if machines handle all the simple tasks, how will beginners ever gain the experience they need?"
+      },
+      {
+        "name": "Gareth",
+        "text": "Every wave of automation has been sold to us as liberating, and every time ordinary workers have ended up bearing the cost. Some companies are already using AI to monitor staff in ways that would have been unthinkable a decade ago, tracking keystrokes and even analysing the tone of voice in customer calls. Without strong regulation, I fear these tools will be used less to help employees than to squeeze more work out of them for the same pay."
+      },
+      {
+        "name": "Camila",
+        "text": "In human resources, the shift is already well under way. We use AI to screen thousands of applications, which has dramatically reduced hiring times. I'll concede that early systems reproduced biases hidden in historical data, and we had to step in to correct them. Nevertheless, I'm convinced the technology will ultimately make recruitment fairer than human judgement alone, provided that people remain accountable for the final decisions."
+      },
+      {
+        "name": "Felix",
+        "text": "As an economist, I'd point out that predictions of mass unemployment have a poor track record. Historically, new technologies have destroyed some jobs while creating others that nobody could have foreseen. What concerns me is not the total number of jobs but the speed of the transition. Workers in their fifties whose roles disappear will not easily retrain as data scientists, so governments must invest heavily in adult education now, before the disruption peaks."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Employers may use AI to demand more from workers without rewarding them.",
+        "answer": 1,
+        "explain_es": "Gareth teme que estas herramientas se usen para sacar más trabajo a los empleados por el mismo salario."
+      },
+      {
+        "text": "Fears that AI will leave huge numbers of people jobless are probably exaggerated.",
+        "answer": 3,
+        "explain_es": "Felix recuerda que las predicciones de desempleo masivo han fallado y que la tecnología también crea empleos nuevos."
+      },
+      {
+        "text": "AI could make it harder for beginners to build up their skills.",
+        "answer": 0,
+        "explain_es": "Priyanka se pregunta cómo ganarán experiencia los desarrolladores junior si las máquinas hacen todas las tareas sencillas."
+      },
+      {
+        "text": "The first automated systems were unfair in some of their decisions.",
+        "answer": 2,
+        "explain_es": "Camila reconoce que los primeros sistemas reproducían sesgos ocultos en los datos históricos y tuvieron que corregirlos."
+      },
+      {
+        "text": "AI lets me spend more time on the demanding parts of my job.",
+        "answer": 0,
+        "explain_es": "Priyanka dice que la IA la libera para concentrarse en lo que exige criterio y creatividad."
+      },
+      {
+        "text": "Older employees will need help to learn new skills.",
+        "answer": 3,
+        "explain_es": "Felix advierte que los trabajadores de cincuenta años no se reconvertirán fácilmente y pide invertir en educación para adultos. Gareth pide regulación, no formación."
+      },
+      {
+        "text": "People must stay responsible for the most important choices.",
+        "answer": 2,
+        "explain_es": "Camila cree que la IA hará la selección más justa siempre que las personas sigan siendo responsables de las decisiones finales."
+      }
+    ]
+  },
+  {
+    "id": "rp-009",
+    "level": "B1",
+    "topic": "City or countryside",
+    "question": "Would you prefer to live in a city or in the countryside?",
+    "people": [
+      {
+        "name": "Andrés",
+        "text": "I grew up in a small village, but now I live in Bogotá and I love it. There is always something to do: concerts, museums, new restaurants. My job is here too, and in my village there are very few opportunities for young people. The traffic is terrible, of course, but I use my bike most days, so it doesn't affect me too much."
+      },
+      {
+        "name": "Emma",
+        "text": "Two years ago, my husband and I left London and moved to a farmhouse in Wales. Our house is much bigger, the air is clean and our children can play outside safely. The only disadvantage is that we need the car for everything, because the nearest shop is eight kilometres away. But we can both work online, so we don't have to travel to an office."
+      },
+      {
+        "name": "Li Wei",
+        "text": "I've lived in both, and honestly I prefer something in the middle. Big cities are too noisy and expensive for me, but in the countryside I felt lonely because I didn't know anyone. Now I live in a small town by the sea. I can walk to the shops and the cinema, and there's a train to the city if I need it."
+      },
+      {
+        "name": "Fatou",
+        "text": "I'm retired, and last year I moved from the countryside to the city to be closer to the hospital and to my grandchildren. Life in the village was beautiful, but as I get older, I need services nearby. Here I can take the bus everywhere, and I don't need to drive any more. I miss my garden, though, so I've started growing tomatoes on my balcony."
+      }
+    ],
+    "statements": [
+      {
+        "text": "There isn't much work for young people in rural areas.",
+        "answer": 0,
+        "explain_es": "Andrés dice que en su pueblo hay muy pocas oportunidades para los jóvenes, y por eso trabaja en Bogotá."
+      },
+      {
+        "text": "Being able to work from home makes country life possible for us.",
+        "answer": 1,
+        "explain_es": "Emma y su esposo trabajan en línea, así que no necesitan viajar a una oficina desde su casa en Gales."
+      },
+      {
+        "text": "I didn't have enough company when I lived in the countryside.",
+        "answer": 2,
+        "explain_es": "Li Wei se sentía sola en el campo porque no conocía a nadie."
+      },
+      {
+        "text": "Living near medical services is important to me now.",
+        "answer": 3,
+        "explain_es": "Fatou se mudó a la ciudad para estar más cerca del hospital, porque con la edad necesita servicios cerca."
+      },
+      {
+        "text": "My children have more freedom where we live now.",
+        "answer": 1,
+        "explain_es": "Emma dice que sus hijos pueden jugar afuera con seguridad en su nueva casa."
+      },
+      {
+        "text": "Cities cost too much for me.",
+        "answer": 2,
+        "explain_es": "Li Wei dice que las grandes ciudades son demasiado ruidosas y caras para ella."
+      },
+      {
+        "text": "I'm glad I no longer have to use a car.",
+        "answer": 3,
+        "explain_es": "Fatou puede tomar el bus a todas partes y ya no necesita manejar. Emma, en cambio, necesita el carro para todo, y Andrés usa la bicicleta pero no habla de dejar el carro."
+      }
+    ]
+  },
+  {
+    "id": "rp-010",
+    "level": "B2",
+    "topic": "Fast fashion",
+    "question": "Should we stop buying cheap fashion?",
+    "people": [
+      {
+        "name": "Natalia",
+        "text": "I'd love to buy only ethical clothes, but on a student budget it just isn't realistic. A sustainable T-shirt can cost five times more than one from a high-street chain. What I do instead is buy second-hand whenever I can, and I've found some amazing pieces in charity shops and on online marketplaces. It's cheaper, more original and better for the planet, so everybody wins."
+      },
+      {
+        "name": "Ben",
+        "text": "The industry I work in as a designer produces a staggering amount of waste; millions of garments end up in landfill every year, many of them barely worn. Blaming shoppers, though, lets the big brands off the hook. They're the ones choosing to release new collections every few weeks and to pay factory workers next to nothing. Real change will only come when companies are legally required to take responsibility for what they produce."
+      },
+      {
+        "name": "Aiyana",
+        "text": "I used to buy something new almost every weekend, mostly because I was bored. A year ago, I decided not to buy any clothes for twelve months, and it completely changed my relationship with shopping. I saved a lot of money and realised I already owned far more than I needed. I'm not saying everyone should go to that extreme, but it's worth asking yourself why you want something before you buy it."
+      },
+      {
+        "name": "Rahul",
+        "text": "As an economist, I'd say it's easy for consumers in rich countries to call for boycotts, but they rarely think through the consequences. Millions of people, most of them women, depend on garment factories for their income. If demand suddenly collapsed, many would lose their jobs with no alternative. Rather than simply stopping buying, we should push for better wages and safer conditions, and support brands that can prove they provide them."
+      }
+    ],
+    "statements": [
+      {
+        "text": "Ethical clothing is too expensive for many young people.",
+        "answer": 0,
+        "explain_es": "Natalia dice que con un presupuesto de estudiante no puede comprar ropa ética, porque una camiseta sostenible cuesta cinco veces más."
+      },
+      {
+        "text": "The law should force fashion brands to change.",
+        "answer": 1,
+        "explain_es": "Ben dice que el cambio real solo llegará cuando las empresas estén legalmente obligadas a responsabilizarse. Rahul pide mejores salarios, pero no habla de leyes."
+      },
+      {
+        "text": "People sometimes shop for emotional reasons rather than need.",
+        "answer": 2,
+        "explain_es": "Aiyana compraba ropa casi cada fin de semana porque estaba aburrida, no porque la necesitara."
+      },
+      {
+        "text": "Refusing to buy cheap clothes could hurt workers in poorer countries.",
+        "answer": 3,
+        "explain_es": "Rahul explica que millones de personas dependen de las fábricas y perderían su empleo si la demanda cayera de golpe."
+      },
+      {
+        "text": "Consumers should not get all the blame for the problem.",
+        "answer": 1,
+        "explain_es": "Ben afirma que culpar a los compradores deja libres a las grandes marcas, que son las que deciden producir tanto."
+      },
+      {
+        "text": "Buying used clothes is a good solution.",
+        "answer": 0,
+        "explain_es": "Natalia compra ropa de segunda mano y dice que es más barata, más original y mejor para el planeta."
+      },
+      {
+        "text": "Think carefully about your reasons before buying anything.",
+        "answer": 2,
+        "explain_es": "Aiyana recomienda preguntarse por qué se quiere algo antes de comprarlo."
+      }
+    ]
+  }
+]

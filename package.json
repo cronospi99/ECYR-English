@@ -9,7 +9,7 @@
     "build": "node scripts/sync-defenders-prea1.mjs && node scripts/build-search-index.mjs && tsc -b && vite build",
     "search:index": "node scripts/build-search-index.mjs",
     "preview": "vite preview",
-    "test": "npm run test:hunt && npm run test:whereisit && npm run test:borderhop && npm run test:findthem && npm run test:findthem-unit9 && npm run test:bingo && npm run test:teacher && npm run test:study && npm run test:animations && npm run test:toefl && npm run test:itep && npm run check:exams",
+    "test": "npm run test:hunt && npm run test:whereisit && npm run test:borderhop && npm run test:findthem && npm run test:findthem-unit9 && npm run test:bingo && npm run test:teacher && npm run test:study && npm run test:animations && npm run test:toefl && npm run test:itep && npm run check:exams && npm run test:aptis",
     "test:e2e": "playwright test",
     "typecheck": "tsc -b --noEmit",
     "content:validate": "node scripts/validate-content.mjs",
@@ -39,6 +39,7 @@
     "test:study": "node scripts/test-study-tools.mjs",
     "test:toefl": "node scripts/test-toefl.mjs",
     "test:itep": "node scripts/test-itep.mjs",
+    "test:aptis": "node scripts/check-aptis.mjs",
     "test:animations": "node scripts/test-grammar-animations.mjs"
   },
   "engines": {

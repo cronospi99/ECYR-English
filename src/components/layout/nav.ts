@@ -25,7 +25,7 @@ export const NAV: NavItem[] = [
   { to: '/learn', label: 'Learn', icon: GraduationCap, color: 'var(--green)', tab: true },
   { to: '/practice', label: 'Practice', icon: Dumbbell, color: 'var(--orange)', tab: true },
   { to: '/games', label: 'Games', icon: Gamepad2, color: 'var(--pink)', tab: true },
-  { to: '/international', label: 'International Exams', short: 'Exams', icon: Award, color: 'var(--indigo)', tab: true, also: ['/ielts', '/toefl', '/itep', '/linguaskill', '/gep'] },
+  { to: '/international', label: 'International Exams', short: 'Exams', icon: Award, color: 'var(--indigo)', tab: true, also: ['/ielts', '/toefl', '/itep', '/linguaskill', '/gep', '/aptis'] },
   { to: '/progress', label: 'Progress', icon: TrendingUp, color: 'var(--teal)' },
   { to: '/portfolio', label: 'My work', icon: FolderOpen, color: 'var(--mint)' },
   { to: '/notes', label: 'My notes', icon: NotebookPen, color: 'var(--yellow)' },

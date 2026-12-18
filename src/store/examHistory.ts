@@ -8,7 +8,7 @@ import { mergeSaved } from './safe';
  * speaking. It feeds each exam's progress chart and history, and syncs with the
  * learner's cloud state (src/lib/sync.ts).
  */
-export type HistoryExam = 'linguaskill' | 'gep' | 'toefl' | 'itep';
+export type HistoryExam = 'linguaskill' | 'gep' | 'toefl' | 'itep' | 'aptis';
 
 export interface HistoryEntry {
   id: string;
@@ -50,7 +50,7 @@ export const useExamHistory = create<HistoryStore>()(
   ),
 );
 
-const EXAMS: HistoryExam[] = ['linguaskill', 'gep', 'toefl', 'itep'];
+const EXAMS: HistoryExam[] = ['linguaskill', 'gep', 'toefl', 'itep', 'aptis'];
 
 export function cleanHistory(v: unknown): HistoryEntry[] | null {
   if (!Array.isArray(v)) return null;

@@ -1,0 +1,710 @@
+[
+  {
+    "id": "rs-001",
+    "level": "A1",
+    "title": "A message from your friend Lucía",
+    "greeting": "Hi Sam,",
+    "sentences": [
+      {
+        "text": "My birthday is ___ Saturday.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": 0,
+        "explain_es": "Con los días de la semana se usa 'on': 'on Saturday'."
+      },
+      {
+        "text": "I'm having a small party at my ___.",
+        "options": [
+          "bus",
+          "house",
+          "pen"
+        ],
+        "answer": 1,
+        "explain_es": "Una fiesta se hace en un lugar, y 'at my house' significa en mi casa."
+      },
+      {
+        "text": "Please come at seven ___ the evening.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": 1,
+        "explain_es": "Se dice 'in the evening' para hablar de la noche o la tarde. 'At' se usa con la hora exacta, como 'at seven'."
+      },
+      {
+        "text": "My brother can ___ you at the station.",
+        "options": [
+          "meet",
+          "eat",
+          "sleep"
+        ],
+        "answer": 0,
+        "explain_es": "'Meet you at the station' significa encontrarte o recogerte en la estación."
+      },
+      {
+        "text": "We're going to eat pizza and ___ cake.",
+        "options": [
+          "blue",
+          "happy",
+          "chocolate"
+        ],
+        "answer": 2,
+        "explain_es": "'Chocolate cake' es torta de chocolate. 'Blue' y 'happy' no describen el sabor de una torta."
+      }
+    ],
+    "signoff": "See you soon,\nLucía"
+  },
+  {
+    "id": "rs-002",
+    "level": "A2",
+    "title": "A note from your neighbour Mr Okafor",
+    "greeting": "Dear Ana,",
+    "sentences": [
+      {
+        "text": "I'm going to Lisbon ___ two weeks on Friday.",
+        "options": [
+          "for",
+          "since",
+          "during"
+        ],
+        "answer": 0,
+        "explain_es": "'For' indica cuánto dura algo: 'for two weeks'. 'Since' marca un punto de inicio y 'during' va con un sustantivo como 'during the holiday'."
+      },
+      {
+        "text": "Could you ___ my plants while I'm away?",
+        "options": [
+          "wash",
+          "water",
+          "drink"
+        ],
+        "answer": 1,
+        "explain_es": "A las plantas se les echa agua: 'water the plants'. 'Wash' es lavar."
+      },
+      {
+        "text": "I've left the key ___ your doormat.",
+        "options": [
+          "between",
+          "along",
+          "under"
+        ],
+        "answer": 2,
+        "explain_es": "'Under your doormat' significa debajo de tu tapete. 'Between' necesita dos cosas y 'along' indica un recorrido."
+      },
+      {
+        "text": "The cat food is in the cupboard next ___ the fridge.",
+        "options": [
+          "of",
+          "at",
+          "to"
+        ],
+        "answer": 2,
+        "explain_es": "La expresión correcta es 'next to', que significa al lado de."
+      },
+      {
+        "text": "I'll ___ you a present from Portugal.",
+        "options": [
+          "borrow",
+          "lend",
+          "bring"
+        ],
+        "answer": 2,
+        "explain_es": "'Bring you a present' es traerte un regalo. 'Borrow' es pedir prestado y 'lend' es prestar."
+      }
+    ],
+    "signoff": "Many thanks,\nChidi Okafor"
+  },
+  {
+    "id": "rs-003",
+    "level": "A1",
+    "title": "A text from your sister Valentina",
+    "greeting": "Hi Daniel,",
+    "sentences": [
+      {
+        "text": "I'm at the supermarket ___ now.",
+        "options": [
+          "left",
+          "right",
+          "last"
+        ],
+        "answer": 1,
+        "explain_es": "'Right now' significa ahora mismo."
+      },
+      {
+        "text": "Do we need any ___ for breakfast?",
+        "options": [
+          "eggs",
+          "shoes",
+          "trains"
+        ],
+        "answer": 0,
+        "explain_es": "En el desayuno se comen huevos, 'eggs'. Los zapatos y los trenes no se comen."
+      },
+      {
+        "text": "The milk in the fridge is very ___, so I'm buying more.",
+        "options": [
+          "tall",
+          "old",
+          "slow"
+        ],
+        "answer": 1,
+        "explain_es": "Si compra más leche es porque la que hay está vieja, 'old'. 'Tall' (alto) y 'slow' (lento) no describen la leche."
+      },
+      {
+        "text": "I ___ buy some bread too.",
+        "options": [
+          "am",
+          "have",
+          "can"
+        ],
+        "answer": 2,
+        "explain_es": "Después de 'can' va el verbo sin 'to': 'I can buy'. 'I am buy' y 'I have buy' no son correctos."
+      },
+      {
+        "text": "I'll be home ___ six o'clock.",
+        "options": [
+          "in",
+          "at",
+          "on"
+        ],
+        "answer": 1,
+        "explain_es": "Con una hora exacta se usa 'at': 'at six o'clock'."
+      }
+    ],
+    "signoff": "Love,\nVale"
+  },
+  {
+    "id": "rs-004",
+    "level": "A2",
+    "title": "An email from your colleague Hiroshi",
+    "greeting": "Hi Grace,",
+    "sentences": [
+      {
+        "text": "The team meeting is now ___ Thursday morning.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "answer": 0,
+        "explain_es": "Con un día concreto, aunque diga 'morning', se usa 'on': 'on Thursday morning'."
+      },
+      {
+        "text": "We're going to meet in Room 4 ___ of Room 2.",
+        "options": [
+          "because",
+          "instead",
+          "place"
+        ],
+        "answer": 1,
+        "explain_es": "'Instead of' significa en lugar de. 'Because of' indica una causa y no tiene sentido aquí."
+      },
+      {
+        "text": "Can you ___ the sales report with you?",
+        "options": [
+          "borrow",
+          "bring",
+          "lend"
+        ],
+        "answer": 1,
+        "explain_es": "'Bring the report with you' es traer el informe a la reunión. 'Borrow' y 'lend' hablan de prestar."
+      },
+      {
+        "text": "The manager wants to ___ about the new project.",
+        "options": [
+          "say",
+          "talk",
+          "tell"
+        ],
+        "answer": 1,
+        "explain_es": "'Talk about' significa hablar sobre un tema. 'Say' y 'tell' necesitan un objeto, como 'say something' o 'tell us'."
+      },
+      {
+        "text": "Let me know if you have any ___.",
+        "options": [
+          "questions",
+          "answers",
+          "tables"
+        ],
+        "answer": 0,
+        "explain_es": "'Let me know if you have any questions' es una frase típica al final de un correo: avísame si tienes preguntas."
+      }
+    ],
+    "signoff": "Thanks,\nHiroshi"
+  },
+  {
+    "id": "rs-005",
+    "level": "B1",
+    "title": "An email from your cousin Isabela",
+    "greeting": "Hi Marco,",
+    "sentences": [
+      {
+        "text": "I've finally ___ used to my new job in Medellín.",
+        "options": [
+          "made",
+          "got",
+          "done"
+        ],
+        "answer": 1,
+        "explain_es": "La expresión es 'get used to', acostumbrarse a algo. En presente perfecto queda 'I've got used to'."
+      },
+      {
+        "text": "My boss is really nice, ___ the hours are quite long.",
+        "options": [
+          "because",
+          "although",
+          "unless"
+        ],
+        "answer": 1,
+        "explain_es": "'Although' une dos ideas que contrastan: el jefe es amable, aunque el horario es largo. 'Because' indicaría una causa, que aquí no tiene sentido."
+      },
+      {
+        "text": "I've been ___ to work by metro, which is fast and cheap.",
+        "options": [
+          "travelling",
+          "visiting",
+          "driving"
+        ],
+        "answer": 0,
+        "explain_es": "'Travelling to work by metro' es ir al trabajo en metro. 'Driving' significa manejar un carro, y no encaja con 'by metro'."
+      },
+      {
+        "text": "If you come to visit, you're welcome ___ stay in my spare room.",
+        "options": [
+          "for",
+          "to",
+          "at"
+        ],
+        "answer": 1,
+        "explain_es": "La expresión es 'you're welcome to + verbo', que significa puedes hacerlo con gusto."
+      },
+      {
+        "text": "Let me know when you've ___ your flight.",
+        "options": [
+          "ordered",
+          "signed",
+          "booked"
+        ],
+        "answer": 2,
+        "explain_es": "Un vuelo se reserva: 'book a flight'. 'Order' se usa para pedir comida o productos."
+      }
+    ],
+    "signoff": "Big hugs,\nIsa"
+  },
+  {
+    "id": "rs-006",
+    "level": "A1",
+    "title": "A note from your mum",
+    "greeting": "Hi Leo,",
+    "sentences": [
+      {
+        "text": "I'm at work ___ five o'clock.",
+        "options": [
+          "since",
+          "until",
+          "ago"
+        ],
+        "answer": 1,
+        "explain_es": "'Until five o'clock' significa hasta las cinco. 'Ago' va después de un periodo, como 'two hours ago'."
+      },
+      {
+        "text": "There is some soup in the ___.",
+        "options": [
+          "bed",
+          "car",
+          "fridge"
+        ],
+        "answer": 2,
+        "explain_es": "La sopa se guarda en la nevera, 'fridge'."
+      },
+      {
+        "text": "Please ___ the dog at four.",
+        "options": [
+          "read",
+          "walk",
+          "write"
+        ],
+        "answer": 1,
+        "explain_es": "'Walk the dog' es sacar a pasear al perro."
+      },
+      {
+        "text": "Your football shirt is ___ the bathroom.",
+        "options": [
+          "at",
+          "to",
+          "in"
+        ],
+        "answer": 2,
+        "explain_es": "Para decir dentro de un cuarto se usa 'in': 'in the bathroom'."
+      },
+      {
+        "text": "Grandma is coming for dinner ___.",
+        "options": [
+          "yesterday",
+          "last week",
+          "tonight"
+        ],
+        "answer": 2,
+        "explain_es": "'Is coming' habla del futuro cercano, así que va 'tonight' (esta noche). 'Yesterday' y 'last week' son pasado."
+      }
+    ],
+    "signoff": "Love,\nMum"
+  },
+  {
+    "id": "rs-007",
+    "level": "A2",
+    "title": "A message from your friend Aisha",
+    "greeting": "Hi Paula,",
+    "sentences": [
+      {
+        "text": "Are you free on Saturday ___?",
+        "options": [
+          "morning",
+          "today",
+          "yesterday"
+        ],
+        "answer": 0,
+        "explain_es": "'Saturday morning' es el sábado por la mañana. 'Today' y 'yesterday' no pueden ir después de 'on Saturday'."
+      },
+      {
+        "text": "Some friends and I are going ___ in the mountains.",
+        "options": [
+          "hiking",
+          "swim",
+          "ski"
+        ],
+        "answer": 0,
+        "explain_es": "Después de 'go' para actividades se usa el verbo con -ing: 'go hiking'. 'Go swim' y 'go ski' no son correctos."
+      },
+      {
+        "text": "It isn't very difficult, but you need good ___.",
+        "options": [
+          "books",
+          "beds",
+          "boots"
+        ],
+        "answer": 2,
+        "explain_es": "Para caminar en la montaña se necesitan buenas botas, 'boots'. 'Books' se parece en la forma, pero son libros."
+      },
+      {
+        "text": "We're taking the 7.30 bus, so don't be ___.",
+        "options": [
+          "early",
+          "late",
+          "quick"
+        ],
+        "answer": 1,
+        "explain_es": "Como el bus sale a las 7.30, el consejo es no llegar tarde: 'don't be late'. Llegar temprano ('early') no sería un problema."
+      },
+      {
+        "text": "Text me if you ___ to come.",
+        "options": [
+          "like",
+          "enjoy",
+          "want"
+        ],
+        "answer": 2,
+        "explain_es": "'If you want to come' significa si quieres venir. 'Like to come' expresa un gusto general y 'enjoy' va con -ing."
+      }
+    ],
+    "signoff": "Cheers,\nAisha"
+  },
+  {
+    "id": "rs-008",
+    "level": "A1",
+    "title": "A text from your friend Kenji",
+    "greeting": "Hi Emma,",
+    "sentences": [
+      {
+        "text": "I have a new flat ___ the city centre.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": 0,
+        "explain_es": "Se dice 'in the city centre' para hablar de una zona de la ciudad."
+      },
+      {
+        "text": "It has two ___ and a big kitchen.",
+        "options": [
+          "bedrooms",
+          "books",
+          "eyes"
+        ],
+        "answer": 0,
+        "explain_es": "Un apartamento tiene habitaciones, 'bedrooms'."
+      },
+      {
+        "text": "My flat is ___ the fifth floor.",
+        "options": [
+          "on",
+          "in",
+          "at"
+        ],
+        "answer": 0,
+        "explain_es": "Con los pisos de un edificio se usa 'on': 'on the fifth floor'."
+      },
+      {
+        "text": "There ___ a park next to my building.",
+        "options": [
+          "is",
+          "are",
+          "am"
+        ],
+        "answer": 0,
+        "explain_es": "Con un solo parque, singular, se usa 'there is'. 'There are' es para plural."
+      },
+      {
+        "text": "Come and ___ it on Sunday!",
+        "options": [
+          "hear",
+          "wear",
+          "see"
+        ],
+        "answer": 2,
+        "explain_es": "'Come and see it' significa ven a verlo. Un apartamento se ve, no se escucha ni se pone."
+      }
+    ],
+    "signoff": "Bye for now,\nKenji"
+  },
+  {
+    "id": "rs-009",
+    "level": "A2",
+    "title": "An email from your English teacher Ms Novak",
+    "greeting": "Dear students,",
+    "sentences": [
+      {
+        "text": "There will be no class ___ Monday because it's a public holiday.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": 1,
+        "explain_es": "Con los días de la semana se usa 'on': 'on Monday'."
+      },
+      {
+        "text": "Please ___ chapter five of your book before Wednesday.",
+        "options": [
+          "say",
+          "read",
+          "tell"
+        ],
+        "answer": 1,
+        "explain_es": "Un capítulo de un libro se lee: 'read chapter five'."
+      },
+      {
+        "text": "We're going to have a short test ___ the end of the week.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": 2,
+        "explain_es": "La expresión es 'at the end of', que significa al final de."
+      },
+      {
+        "text": "Remember to bring a ___ dictionary if you have one.",
+        "options": [
+          "well",
+          "nicely",
+          "good"
+        ],
+        "answer": 2,
+        "explain_es": "Antes de un sustantivo va un adjetivo: 'a good dictionary'. 'Well' y 'nicely' son adverbios."
+      },
+      {
+        "text": "If you have any problems, you can ___ me an email.",
+        "options": [
+          "send",
+          "say",
+          "speak"
+        ],
+        "answer": 0,
+        "explain_es": "Un correo se envía: 'send me an email'."
+      }
+    ],
+    "signoff": "Best wishes,\nMs Novak"
+  },
+  {
+    "id": "rs-010",
+    "level": "B1",
+    "title": "A message from your flatmate Rodrigo",
+    "greeting": "Hey Chris,",
+    "sentences": [
+      {
+        "text": "The hot water isn't ___ again.",
+        "options": [
+          "doing",
+          "working",
+          "making"
+        ],
+        "answer": 1,
+        "explain_es": "Para algo que no funciona se dice 'it isn't working'."
+      },
+      {
+        "text": "I've called the landlord and he's ___ to send someone tomorrow.",
+        "options": [
+          "promised",
+          "suggested",
+          "admitted"
+        ],
+        "answer": 0,
+        "explain_es": "'Promise to do something' es prometer hacer algo. 'Suggest' y 'admit' no van seguidos de 'to' más verbo."
+      },
+      {
+        "text": "Could you be at home ___ the plumber arrives? He's coming between 9 and 12.",
+        "options": [
+          "unless",
+          "when",
+          "despite"
+        ],
+        "answer": 1,
+        "explain_es": "'When the plumber arrives' significa cuando llegue el plomero. 'Despite' no puede ir antes de una oración completa."
+      },
+      {
+        "text": "If not, I'll ___ my first class and wait for him myself.",
+        "options": [
+          "miss",
+          "lose",
+          "waste"
+        ],
+        "answer": 0,
+        "explain_es": "No asistir a una clase es 'miss a class'. 'Lose' es perder un objeto, un error típico por el verbo 'perder' en español."
+      },
+      {
+        "text": "Sorry for the ___ notice!",
+        "options": [
+          "short",
+          "small",
+          "little"
+        ],
+        "answer": 0,
+        "explain_es": "La expresión fija es 'short notice', aviso con poco tiempo de anticipación."
+      }
+    ],
+    "signoff": "Thanks a lot,\nRodrigo"
+  },
+  {
+    "id": "rs-011",
+    "level": "A1",
+    "title": "A postcard from your friend Amara",
+    "greeting": "Dear Ben,",
+    "sentences": [
+      {
+        "text": "I'm on holiday ___ Mexico with my family.",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "answer": 2,
+        "explain_es": "Con países y ciudades se usa 'in': 'in Mexico'."
+      },
+      {
+        "text": "The weather is hot and ___.",
+        "options": [
+          "hungry",
+          "angry",
+          "sunny"
+        ],
+        "answer": 2,
+        "explain_es": "El clima puede ser 'sunny' (soleado). 'Hungry' (con hambre) y 'angry' (enojado) describen personas."
+      },
+      {
+        "text": "Every day we ___ in the sea.",
+        "options": [
+          "sing",
+          "sleep",
+          "swim"
+        ],
+        "answer": 2,
+        "explain_es": "En el mar se nada: 'swim in the sea'."
+      },
+      {
+        "text": "The food here is ___ good!",
+        "options": [
+          "much",
+          "many",
+          "very"
+        ],
+        "answer": 2,
+        "explain_es": "Antes de un adjetivo como 'good' se usa 'very'. 'Much' y 'many' van con sustantivos."
+      },
+      {
+        "text": "I have a ___ for you!",
+        "options": [
+          "hungry",
+          "present",
+          "quickly"
+        ],
+        "answer": 1,
+        "explain_es": "Después de 'a' va un sustantivo: 'a present', un regalo. 'Hungry' es adjetivo y 'quickly' es adverbio."
+      }
+    ],
+    "signoff": "Love,\nAmara"
+  },
+  {
+    "id": "rs-012",
+    "level": "A2",
+    "title": "A message from your colleague Daniela",
+    "greeting": "Hi Mike,",
+    "sentences": [
+      {
+        "text": "I'm sorry, but I can't come to work today because I ___ a bad cold.",
+        "options": [
+          "am",
+          "do",
+          "have"
+        ],
+        "answer": 2,
+        "explain_es": "Para enfermedades se usa 'have': 'I have a cold'."
+      },
+      {
+        "text": "I went to the doctor ___ morning.",
+        "options": [
+          "this",
+          "today",
+          "tomorrow"
+        ],
+        "answer": 0,
+        "explain_es": "Se dice 'this morning' para esta mañana. 'Today morning' es un error común, y 'tomorrow' no va con el pasado 'went'."
+      },
+      {
+        "text": "She told me to stay in ___ for two days.",
+        "options": [
+          "chair",
+          "desk",
+          "bed"
+        ],
+        "answer": 2,
+        "explain_es": "'Stay in bed' significa quedarse en cama."
+      },
+      {
+        "text": "Could you ___ my 10 o'clock meeting with the clients?",
+        "options": [
+          "cancel",
+          "close",
+          "cut"
+        ],
+        "answer": 0,
+        "explain_es": "Una reunión se cancela: 'cancel a meeting'. 'Close' es cerrar una puerta o una tienda."
+      },
+      {
+        "text": "I'll check my emails ___ I feel better.",
+        "options": [
+          "when",
+          "why",
+          "what"
+        ],
+        "answer": 0,
+        "explain_es": "'When I feel better' significa cuando me sienta mejor."
+      }
+    ],
+    "signoff": "Thanks,\nDaniela"
+  }
+]

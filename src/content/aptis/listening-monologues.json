@@ -1,0 +1,626 @@
+[
+  {
+    "id": "lm-001",
+    "level": "B2",
+    "context": "Listen to a woman talking on a local radio programme about a community garden she started.",
+    "lines": [
+      {
+        "speaker": "Nadia",
+        "voice": "female",
+        "text": "When I started the community garden on our estate six years ago, I honestly thought it would be about vegetables. We had this empty piece of land behind the car park, full of rubbish, and I thought, well, why not grow some tomatoes? What I didn't expect was how much it would change the relationships between neighbours. People who'd lived on the same corridor for twenty years without saying a word to each other were suddenly arguing, in a friendly way, about the best time to plant potatoes. Older residents who'd grown up on farms became the experts, and teenagers who'd been labelled troublemakers turned out to be the hardest workers."
+      },
+      {
+        "speaker": "Nadia",
+        "voice": "female",
+        "text": "Now, I do get a bit frustrated when people from the council visit and only want to know how many kilos of food we produce. That's lovely, of course, but it misses the point entirely. The food is almost a side effect. If you want to measure our success, count the number of people who now know their neighbours' names. Count how many lonely pensioners have somewhere to go on a Tuesday morning. That's the real harvest, as far as I'm concerned."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What surprised the speaker most about the garden?",
+        "options": [
+          "How quickly the vegetables grew",
+          "The way it brought residents together",
+          "How much rubbish there was on the land"
+        ],
+        "answer": 1,
+        "explain_es": "Dice 'What I didn't expect was how much it would change the relationships between neighbours'. La basura la menciona, pero no como sorpresa."
+      },
+      {
+        "q": "What is the speaker's attitude towards the council visitors?",
+        "options": [
+          "She feels they focus on the wrong measure of success.",
+          "She is grateful for their practical advice.",
+          "She thinks they should give the garden more money."
+        ],
+        "answer": 0,
+        "explain_es": "Le frustra que solo pregunten por los kilos de comida: 'it misses the point entirely'. Para ella el éxito se mide en relaciones entre vecinos."
+      }
+    ]
+  },
+  {
+    "id": "lm-002",
+    "level": "C1",
+    "context": "Listen to part of a university lecture about consumer choice.",
+    "lines": [
+      {
+        "speaker": "Lecturer",
+        "voice": "male",
+        "text": "Now, a common assumption in economics, at least until fairly recently, was that more choice is always better. If a supermarket offers twenty kinds of jam instead of six, consumers are better off, because each of them is more likely to find exactly what they want. It's an elegant idea, and on paper it's hard to fault. The trouble is that people aren't spreadsheets. In a now rather famous series of experiments, shoppers who were shown a large display of jams were more likely to stop and look, but considerably less likely to actually buy anything than those shown a small selection. And those who did buy from the larger range reported being less satisfied with their choice."
+      },
+      {
+        "speaker": "Lecturer",
+        "voice": "male",
+        "text": "I'd urge some caution here, though. Later attempts to repeat these studies have produced mixed results, and the effect seems to depend heavily on context: how familiar people are with the product, how much time they have, whether they already know what they want. So I wouldn't leave today's lecture thinking that choice is bad. The more interesting lesson, I think, is that the way options are presented can matter as much as the number of options. Good design, grouping things sensibly, offering a recommended default, can make a large range feel perfectly manageable."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the lecturer say that 'people aren't spreadsheets'?",
+        "options": [
+          "To criticise the quality of early economic data",
+          "To suggest that human decisions are not purely rational",
+          "To explain why shoppers prefer simple products"
+        ],
+        "answer": 1,
+        "explain_es": "Con esa frase indica que las personas no deciden como una fórmula lógica, y luego muestra que más opciones pueden reducir las compras."
+      },
+      {
+        "q": "What is the lecturer's view of the jam experiments?",
+        "options": [
+          "They prove that offering fewer products increases sales.",
+          "They should be ignored because they could not be repeated.",
+          "Their findings are interesting but should not be overgeneralised."
+        ],
+        "answer": 2,
+        "explain_es": "Pide cautela porque los resultados dependen del contexto: 'I wouldn't leave today's lecture thinking that choice is bad'. No dice que haya que ignorarlos."
+      }
+    ]
+  },
+  {
+    "id": "lm-003",
+    "level": "B2",
+    "context": "Listen to a hotel manager talking to her reception staff at a morning meeting.",
+    "lines": [
+      {
+        "speaker": "Manager",
+        "voice": "female",
+        "text": "Right, thanks for coming in early, everyone. I know Monday mornings aren't anyone's favourite. As most of you have heard, we're switching to the new booking system from the first of next month. I'm not going to pretend the changeover will be painless. The old system has been with us for twelve years, and some of you know it better than the people who designed it. But it simply can't cope with the number of online bookings we're getting now. Last summer we had three double bookings in a single week, and one of those families wrote a review that I'm still trying to forget."
+      },
+      {
+        "speaker": "Manager",
+        "voice": "female",
+        "text": "So, here's the plan. Training sessions will run every afternoon next week, and I'd like everyone on reception to attend at least two. Please don't think of these as optional extras. I'd much rather you made your mistakes in a training room than in front of a guest at midnight. If you're worried about it, come and talk to me. Honestly, the people who ask lots of questions now tend to be the most confident later."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the manager mention the double bookings last summer?",
+        "options": [
+          "To show why the change of system is necessary",
+          "To criticise the reception team for their mistakes",
+          "To warn staff about the effects of bad reviews"
+        ],
+        "answer": 0,
+        "explain_es": "Las dobles reservas prueban que el sistema viejo 'simply can't cope'. No culpa al equipo, y la reseña es solo un detalle."
+      },
+      {
+        "q": "What is the manager's attitude to the training?",
+        "options": [
+          "Staff should attend only if they feel unsure.",
+          "It is essential preparation for everyone.",
+          "It will probably be too short to be useful."
+        ],
+        "answer": 1,
+        "explain_es": "Pide que todos asistan al menos a dos sesiones y dice 'don't think of these as optional extras'."
+      }
+    ]
+  },
+  {
+    "id": "lm-004",
+    "level": "C1",
+    "context": "Listen to a science journalist speaking on a podcast about so-called superfoods.",
+    "lines": [
+      {
+        "speaker": "Journalist",
+        "voice": "male",
+        "text": "Every few months a new superfood appears. One year it's a berry from the Andes, the next it's a seaweed, or a seed nobody had heard of until a celebrity mentioned it online. And each time, sales rocket. Now, I want to be clear: most of these foods are perfectly good for you. Quinoa is nutritious. Blueberries are full of useful compounds. My objection isn't to the foods themselves; it's to the story we're told about them. The word superfood implies that a single ingredient can do something remarkable, protect your heart, slow ageing, whatever, and the evidence for that usually comes from laboratory studies using concentrations you'd never get from a normal diet. You'd have to eat a bucket of berries a day."
+      },
+      {
+        "speaker": "Journalist",
+        "voice": "male",
+        "text": "What worries me more, though, is the effect on the places these foods come from. When global demand for a crop explodes, local prices can rise to the point where the people who've eaten it for generations can no longer afford it. That's a real cost, and it rarely appears on the colourful packaging. So by all means, eat well. Just be suspicious of any food that's being sold to you as a miracle."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the speaker's main criticism of superfoods?",
+        "options": [
+          "They are less nutritious than ordinary foods.",
+          "Their health benefits are exaggerated.",
+          "They are mostly promoted by celebrities."
+        ],
+        "answer": 1,
+        "explain_es": "Dice que los alimentos son buenos, pero que la idea de que un solo ingrediente hace algo extraordinario no tiene evidencia real. Las celebridades solo aparecen como ejemplo."
+      },
+      {
+        "q": "Why does the speaker mention the places where these foods are grown?",
+        "options": [
+          "To point out a negative consequence that is often ignored",
+          "To encourage listeners to buy local alternatives",
+          "To explain why the foods are so expensive abroad"
+        ],
+        "answer": 0,
+        "explain_es": "Explica que la demanda global sube los precios locales y la gente de esas regiones ya no puede comprarlos, un costo que 'rarely appears on the colourful packaging'."
+      }
+    ]
+  },
+  {
+    "id": "lm-005",
+    "level": "B2",
+    "context": "Listen to a businesswoman answering a question in an interview about her career.",
+    "lines": [
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "People always want to hear about my success, but the truth is my first business was a complete disaster. I was twenty-three, I'd just finished my degree in Bogotá, and I was convinced the world needed a subscription service for handmade cosmetics. I spent all my savings and a loan from my uncle on stock and a beautiful website. Six months later, I had forty customers and a garage full of soap. At the time I felt deeply ashamed. I avoided my friends because I didn't want to explain what had happened."
+      },
+      {
+        "speaker": "Daniela",
+        "voice": "female",
+        "text": "Looking back, though, I wouldn't change a thing. That failure taught me to talk to customers before spending a single peso, which is something no university course had managed to teach me. When I started my second company, I spent three months just asking people what they actually needed. It was slow and not very glamorous, but it's the reason we're still here eight years later. If I have one piece of advice for young people, it's this: don't be afraid of failing. Be afraid of failing without learning anything."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How does the speaker feel now about her first business?",
+        "options": [
+          "She regrets borrowing money from her family.",
+          "She is still embarrassed when she talks about it.",
+          "She sees it as a valuable experience."
+        ],
+        "answer": 2,
+        "explain_es": "Dice 'I wouldn't change a thing' porque aprendió una lección clave. La vergüenza la sintió en ese momento, no ahora."
+      },
+      {
+        "q": "What does the speaker suggest about her university education?",
+        "options": [
+          "It did not teach her an important practical lesson.",
+          "It gave her the confidence to start a business.",
+          "It was too theoretical to be of any use at all."
+        ],
+        "answer": 0,
+        "explain_es": "Dice que hablar con los clientes antes de gastar era algo 'no university course had managed to teach me'. No dice que la universidad fuera totalmente inútil."
+      }
+    ]
+  },
+  {
+    "id": "lm-006",
+    "level": "C1",
+    "context": "Listen to a child psychologist speaking on a radio programme about boredom.",
+    "lines": [
+      {
+        "speaker": "Psychologist",
+        "voice": "male",
+        "text": "Parents often tell me, almost apologetically, that their children are bored during the school holidays, as if boredom were some kind of failure on their part. I think we need to reconsider that. Over the last two decades, we've become extraordinarily good at filling every gap in a child's day: clubs, lessons, screens, organised activities from breakfast to bedtime. All with the best of intentions, of course. But boredom is uncomfortable for a reason. It's the mind's way of saying, find something to do, and when children have to answer that themselves, they tend to invent games, build things, daydream, and in doing so they develop exactly the kind of independence and creativity we say we value."
+      },
+      {
+        "speaker": "Psychologist",
+        "voice": "male",
+        "text": "Now, I'm not suggesting parents should leave their children in an empty room. Long periods with nothing at all to engage with can be genuinely harmful, and for some children, particularly those with attention difficulties, boredom can be distressing rather than productive. What I'm arguing for is a little more unstructured time, and a little less panic when a child says, I've got nothing to do. Often the best response is simply: I'm sure you'll think of something."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the speaker's attitude towards parents who fill their children's time with activities?",
+        "options": [
+          "He thinks they are mainly avoiding their own boredom.",
+          "He accepts that they mean well but may be overdoing it.",
+          "He believes they are damaging their children's education."
+        ],
+        "answer": 1,
+        "explain_es": "Reconoce que lo hacen 'with the best of intentions', pero cree que han llenado demasiado el tiempo de los niños."
+      },
+      {
+        "q": "Why does the speaker mention children with attention difficulties?",
+        "options": [
+          "To show that his argument has limits",
+          "To give an example of children who benefit most from boredom",
+          "To criticise schools for not supporting them"
+        ],
+        "answer": 0,
+        "explain_es": "Los menciona para matizar su idea: para algunos niños el aburrimiento puede ser angustiante, no productivo. Es decir, su argumento no aplica a todos."
+      }
+    ]
+  },
+  {
+    "id": "lm-007",
+    "level": "B2",
+    "context": "Listen to a travel writer talking on a podcast about the way she travels.",
+    "lines": [
+      {
+        "speaker": "Travel writer",
+        "voice": "female",
+        "text": "For years, my holidays looked like a race. Five cities in ten days, up at six to catch a train, a list of sights I had to tick off before I was allowed to relax. I'd come home with hundreds of photos and absolutely no memory of what anything felt like. A couple of years ago, I tried something different. I spent a whole month in one small town in southern Italy. I rented a room above a bakery, learned enough Italian to chat with the owner, and by the second week, people in the market were saving me the best peaches. Nothing particularly exciting happened, and that was the point."
+      },
+      {
+        "speaker": "Travel writer",
+        "voice": "female",
+        "text": "I won't pretend slow travel suits everyone. If you've only got one week of holiday a year, you might reasonably want to see as much as possible. And it's easier for someone like me, who can work from anywhere. But I do think a lot of us travel the way we work, rushing, measuring, achieving, and then wonder why we come back exhausted."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How does the speaker describe the way she used to travel?",
+        "options": [
+          "Stressful but memorable",
+          "Cheap but uncomfortable",
+          "Busy but ultimately unsatisfying"
+        ],
+        "answer": 2,
+        "explain_es": "Viajaba con prisa y volvía 'with absolutely no memory of what anything felt like'. Por eso no era memorable, era agitado e insatisfactorio."
+      },
+      {
+        "q": "What does the speaker admit about slow travel?",
+        "options": [
+          "It can be lonely for people who travel alone.",
+          "It is not a realistic option for everyone.",
+          "It is more expensive than a traditional holiday."
+        ],
+        "answer": 1,
+        "explain_es": "Reconoce que 'slow travel' no le sirve a todos, por ejemplo a quien solo tiene una semana de vacaciones o no puede trabajar a distancia."
+      }
+    ]
+  },
+  {
+    "id": "lm-008",
+    "level": "C1",
+    "context": "Listen to part of a psychology lecture about memory.",
+    "lines": [
+      {
+        "speaker": "Lecturer",
+        "voice": "male",
+        "text": "We tend to imagine memory as a kind of video recording: the event happens, it's stored somewhere in the brain, and when we remember, we simply press play. It's an intuitive picture, and it's almost entirely wrong. Every time we recall an event, we rebuild it, using fragments of the original experience, but also our expectations, things we've heard since, even the way a question is phrased. In one classic study, people who watched a film of a car accident were asked how fast the cars were going when they smashed into each other. They gave higher estimates than people asked how fast the cars were going when they hit each other, and a week later some of them even remembered seeing broken glass that wasn't in the film."
+      },
+      {
+        "speaker": "Lecturer",
+        "voice": "male",
+        "text": "Now, the point of telling you this isn't to suggest that memory is useless. For most everyday purposes it serves us perfectly well. But it should make us deeply uncomfortable about how much weight courts have traditionally given to a confident eyewitness. Confidence, it turns out, is a poor guide to accuracy. Some legal systems have begun to change the way witnesses are interviewed, and frankly, not before time."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the lecturer describe the car accident study?",
+        "options": [
+          "To show how the wording of a question can change what people remember",
+          "To demonstrate that people are poor at estimating speed",
+          "To argue that films are unreliable in psychological research"
+        ],
+        "answer": 0,
+        "explain_es": "El estudio muestra que cambiar 'smashed' por 'hit' cambia las respuestas y hasta crea recuerdos falsos, como el vidrio roto."
+      },
+      {
+        "q": "What is the lecturer's attitude to the recent changes in some legal systems?",
+        "options": [
+          "He doubts they will make much difference.",
+          "He thinks they go too far in distrusting witnesses.",
+          "He welcomes them but feels they are overdue."
+        ],
+        "answer": 2,
+        "explain_es": "La expresión 'not before time' significa que el cambio es bueno pero debió llegar antes."
+      }
+    ]
+  },
+  {
+    "id": "lm-009",
+    "level": "B2",
+    "context": "Listen to a chef talking on a radio programme about food waste in her restaurant.",
+    "lines": [
+      {
+        "speaker": "Aiko",
+        "voice": "female",
+        "text": "When I opened my restaurant, I was shocked by how much food we threw away. Not just leftovers from customers' plates, but perfectly good ingredients: the outer leaves of cabbages, bread from the day before, the bones and skin of fish. In a busy kitchen, it's simply quicker to bin things than to think about what else you could do with them. So we made a rule: before anything goes in the bin, someone has to ask whether it could become something else. Stale bread now goes into a dessert that's become one of our bestsellers. Vegetable peelings make stock."
+      },
+      {
+        "speaker": "Aiko",
+        "voice": "female",
+        "text": "It sounds simple, and in a way it is, but it took months to change habits. The younger cooks were actually the most enthusiastic; it was some of the experienced ones who found it hardest. What I'd say to other restaurant owners is that this isn't just about being green. We've cut our food costs by almost a fifth. When you look at it that way, it's surprising more places aren't doing it."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to the speaker, why do restaurant kitchens waste so much food?",
+        "options": [
+          "Customers order more than they can eat.",
+          "Throwing things away saves time.",
+          "Chefs are not trained to cook with leftovers."
+        ],
+        "answer": 1,
+        "explain_es": "Dice que en una cocina ocupada 'it's simply quicker to bin things'. Las sobras de los clientes las menciona, pero no como la causa principal."
+      },
+      {
+        "q": "Why does the speaker mention the reduction in food costs?",
+        "options": [
+          "To persuade other owners that the idea makes business sense",
+          "To explain how she was able to pay her staff more",
+          "To suggest that environmental reasons are less important"
+        ],
+        "answer": 0,
+        "explain_es": "Se dirige a otros dueños: 'this isn't just about being green', también ahorra dinero. No dice que lo ecológico importe menos."
+      }
+    ]
+  },
+  {
+    "id": "lm-010",
+    "level": "C1",
+    "context": "Listen to a linguist speaking on a podcast about endangered languages.",
+    "lines": [
+      {
+        "speaker": "Linguist",
+        "voice": "male",
+        "text": "Of the roughly seven thousand languages spoken today, linguists estimate that around half may disappear by the end of this century. Usually the explanation offered is globalisation, as if languages simply die of natural causes when a bigger one comes along. I find that explanation rather too comfortable. In a great many cases, languages didn't fade away; they were pushed. Children were punished for speaking them at school, families were told their language was a barrier to progress, and within two or three generations it stopped being passed on. That history matters, because it changes how we think about revival. When a community in New Zealand or Wales or the Andes works to bring a language back, it isn't indulging in nostalgia. It's repairing something that was deliberately damaged."
+      },
+      {
+        "speaker": "Linguist",
+        "voice": "male",
+        "text": "I'm often asked whether revival efforts are realistic, and the honest answer is that it varies enormously. Where there are still fluent speakers and some public support, the results can be remarkable. Where the last speaker has died, the task is far harder, though not always impossible. But I'd resist the idea that success should only be measured in numbers of speakers. For many communities, simply hearing the language in public again is a victory."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does the speaker think of the usual explanation for language loss?",
+        "options": [
+          "It ignores the role of deliberate pressure on speakers.",
+          "It underestimates how fast languages are disappearing.",
+          "It places too much blame on schools."
+        ],
+        "answer": 0,
+        "explain_es": "Le parece 'too comfortable' porque muchas lenguas 'were pushed': se castigaba a los niños y se presionaba a las familias."
+      },
+      {
+        "q": "What is the speaker's view of language revival projects?",
+        "options": [
+          "They usually fail unless there are many speakers.",
+          "They are driven largely by nostalgia.",
+          "Their value goes beyond the number of new speakers."
+        ],
+        "answer": 2,
+        "explain_es": "Rechaza medir el éxito solo por número de hablantes: oír la lengua en público ya es una victoria. Además dice explícitamente que no es nostalgia."
+      }
+    ]
+  },
+  {
+    "id": "lm-011",
+    "level": "B2",
+    "context": "Listen to an office manager giving his team an update at the start of a meeting.",
+    "lines": [
+      {
+        "speaker": "Manager",
+        "voice": "male",
+        "text": "OK, just a quick update before we start. From next month, the office is going paperless, or at least as close to paperless as we can get. I know some of you are already rolling your eyes, and I get it. We've had a few green initiatives over the years that didn't really go anywhere. Remember the recycling bins that nobody ever emptied? This one's different, mainly because it's coming from head office, and they'll be checking how many pages each team prints. In practice, it means contracts will be signed electronically, agendas will be shared on screen, and the big printer on the second floor is going. There'll still be one small printer for documents we legally have to keep on paper."
+      },
+      {
+        "speaker": "Manager",
+        "voice": "male",
+        "text": "Now, I'm not going to name names, but some teams are printing hundreds of pages a week, often just to read something once and throw it away. If that's you, this might feel strange for a while. Give it a month. Most offices that have done this say people stop noticing within a few weeks."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the speaker mention the recycling bins?",
+        "options": [
+          "To admit that earlier environmental projects were unsuccessful",
+          "To complain that staff never empty the bins",
+          "To explain where the old printer will be moved"
+        ],
+        "answer": 0,
+        "explain_es": "Los menciona como ejemplo de iniciativas verdes 'that didn't really go anywhere', para reconocer que antes fracasaron."
+      },
+      {
+        "q": "What does the speaker expect will happen?",
+        "options": [
+          "Many staff will refuse to accept the change.",
+          "Head office will soon cancel the plan.",
+          "Staff will get used to the change quickly."
+        ],
+        "answer": 2,
+        "explain_es": "Dice 'Give it a month' y que la gente deja de notarlo en pocas semanas."
+      }
+    ]
+  },
+  {
+    "id": "lm-012",
+    "level": "C1",
+    "context": "Listen to an architect talking on a radio programme about how buildings are designed.",
+    "lines": [
+      {
+        "speaker": "Architect",
+        "voice": "female",
+        "text": "There's a tendency in my profession to treat a building as a finished object, something you complete, photograph for a magazine, and then walk away from. I've become increasingly uneasy about that attitude. Buildings aren't finished on the day they open; that's the day their real life begins. Families grow, businesses change, a school becomes a community centre. And yet we keep designing as though the original use will last forever. Think of all the office blocks from the nineteen-seventies that were demolished after thirty years, not because they were falling down, but because they couldn't be adapted. The walls held up the floors, so nothing could be moved. Knocking a building like that down and starting again releases an enormous amount of carbon, far more than people realise."
+      },
+      {
+        "speaker": "Architect",
+        "voice": "female",
+        "text": "I'm not saying every structure should be endlessly flexible; that can lead to bland, characterless spaces nobody loves. But I'd like to see architects spend at least as much time thinking about a building's fortieth year as about its opening ceremony. That would be a far better measure of good design than any award."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What is the speaker critical of?",
+        "options": [
+          "Architects who care more about magazines than clients",
+          "A focus on the building at the moment it is completed",
+          "The poor construction of buildings from the 1970s"
+        ],
+        "answer": 1,
+        "explain_es": "Critica tratar el edificio como algo terminado el día de la inauguración, sin pensar en su vida futura. Los edificios de los setenta no eran de mala calidad, sino imposibles de adaptar."
+      },
+      {
+        "q": "Why does the speaker mention spaces that are endlessly flexible?",
+        "options": [
+          "To recommend them for all new public buildings",
+          "To explain why older offices had to be demolished",
+          "To acknowledge a possible drawback of her own idea"
+        ],
+        "answer": 2,
+        "explain_es": "Reconoce que exagerar la flexibilidad puede crear espacios sosos, así que matiza su propia propuesta."
+      }
+    ]
+  },
+  {
+    "id": "lm-013",
+    "level": "B2",
+    "context": "Listen to a nurse answering a question in an interview about working night shifts.",
+    "lines": [
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "People assume night shifts must be awful, and I won't lie, the first few months were really tough. My body didn't know when it was supposed to sleep, and I felt jet-lagged all the time. But after almost ten years, I actually prefer nights now. The hospital's calmer, there are fewer managers around, and the team becomes really close because there are only a handful of us. You rely on each other completely. The patients are different at night too. During the day they're surrounded by visitors and doctors and tests. At three in the morning, when someone can't sleep and they're frightened, that's often when they tell you what's really worrying them."
+      },
+      {
+        "speaker": "Tomás",
+        "voice": "male",
+        "text": "Some of the most meaningful conversations I've had in my career have happened in the middle of the night. The thing I find hardest isn't the job itself, it's my social life. When all your friends are meeting for dinner on a Friday, you're putting on your uniform. That's something I don't think I'll ever completely get used to."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the speaker prefer working at night?",
+        "options": [
+          "He earns more money than on day shifts.",
+          "He finds the work physically less demanding.",
+          "He has closer relationships with colleagues and patients."
+        ],
+        "answer": 2,
+        "explain_es": "Dice que el equipo se vuelve muy unido y que de noche tiene las conversaciones más significativas con los pacientes. No menciona el salario."
+      },
+      {
+        "q": "What does the speaker find hardest about working nights now?",
+        "options": [
+          "Missing social events with friends",
+          "Changing his sleeping pattern",
+          "Dealing with frightened patients"
+        ],
+        "answer": 0,
+        "explain_es": "Lo más difícil es su vida social: 'The thing I find hardest isn't the job itself, it's my social life'. El sueño fue difícil solo al principio."
+      }
+    ]
+  },
+  {
+    "id": "lm-014",
+    "level": "C1",
+    "context": "Listen to a historian speaking on a podcast about nostalgia.",
+    "lines": [
+      {
+        "speaker": "Historian",
+        "voice": "female",
+        "text": "Almost every generation seems convinced that things were better in the past. Young people were more polite, communities were closer, food tasted of something. As a historian, I find these claims fascinating, not because they're true, but because of what they tell us about the present. If you go back through newspapers and letters, you'll find people in the eighteen-nineties complaining about the decline of manners in exactly the same terms we use today. Every era has its golden age, and it's usually located about forty years earlier, roughly when the person complaining was a child. That's no coincidence. Childhood is when most of us were protected from the worries the adults around us were dealing with. So the past looks simpler because we experienced it simply."
+      },
+      {
+        "speaker": "Historian",
+        "voice": "female",
+        "text": "Now, I don't want to be dismissive. Some things genuinely have got worse, and nostalgia can point us towards things worth recovering, like public spaces where people from different backgrounds actually met. But we should be very wary of politicians who promise to take us back to a time that, frankly, never existed in the form we remember."
+      }
+    ],
+    "questions": [
+      {
+        "q": "According to the speaker, why do people tend to idealise a particular period?",
+        "options": [
+          "Because life really was less complicated then",
+          "Because historical records are often incomplete",
+          "Because it coincides with their own childhood"
+        ],
+        "answer": 2,
+        "explain_es": "La 'golden age' suele estar unos cuarenta años atrás, cuando la persona era niña y estaba protegida de las preocupaciones adultas."
+      },
+      {
+        "q": "What is the speaker's attitude towards nostalgia?",
+        "options": [
+          "It is entirely harmful and should be resisted.",
+          "It can be useful but can also be exploited.",
+          "It is mainly a problem among older people."
+        ],
+        "answer": 1,
+        "explain_es": "Dice que la nostalgia puede señalar cosas que vale la pena recuperar, pero advierte sobre políticos que la usan. Por eso no es 'entirely harmful'."
+      }
+    ]
+  },
+  {
+    "id": "lm-015",
+    "level": "B2",
+    "context": "Listen to a secondary school teacher talking on a radio programme about a ban on mobile phones.",
+    "lines": [
+      {
+        "speaker": "Teacher",
+        "voice": "male",
+        "text": "When our school banned mobile phones during the school day last year, I was one of the teachers who had doubts. I thought it would just create endless arguments and that students would find ways around it, which, to be fair, some of them did. But I have to say the change has been bigger than I expected. The most obvious difference is at break time. Before, you'd walk across the playground and see groups of kids standing together, each one staring at a screen. Now they're playing football, chatting, even, believe it or not, reading. Some of the quieter students have told me they actually feel relieved, because they don't have to keep up with every message during the day."
+      },
+      {
+        "speaker": "Teacher",
+        "voice": "male",
+        "text": "I don't think it's had a huge effect on exam results yet. It's too early to say, and anyone who tells you otherwise is guessing. Parents were the hardest group to convince, mainly because they wanted to be able to contact their children. We've set up a system through the school office, and it works fine."
+      }
+    ],
+    "questions": [
+      {
+        "q": "How did the speaker originally feel about the phone ban?",
+        "options": [
+          "He was strongly in favour of it.",
+          "He was not sure it would work.",
+          "He thought parents would refuse to accept it."
+        ],
+        "answer": 1,
+        "explain_es": "Dice 'I was one of the teachers who had doubts'. Los padres fueron difíciles de convencer, pero eso no era lo que él pensaba al principio."
+      },
+      {
+        "q": "What does the speaker say about the effect on exam results?",
+        "options": [
+          "Results have improved slightly.",
+          "The ban has made no difference.",
+          "It is too soon to judge."
+        ],
+        "answer": 2,
+        "explain_es": "Dice 'It's too early to say'. No afirma que no haya diferencia, solo que aún no se puede saber."
+      }
+    ]
+  },
+  {
+    "id": "lm-016",
+    "level": "C1",
+    "context": "Listen to a technology researcher speaking on a podcast about recommendation algorithms.",
+    "lines": [
+      {
+        "speaker": "Researcher",
+        "voice": "female",
+        "text": "When people talk about recommendation algorithms, the ones that decide what you see next on a video app or a news feed, the conversation usually focuses on whether they're accurate. Do they show me things I like? And by that standard, they're astonishingly successful. But I think that's the wrong question. An algorithm that's very good at predicting what will keep you watching isn't necessarily good for you, any more than a shop that puts sweets next to the checkout is looking after your health. These systems are optimised for engagement, because that's what generates advertising revenue, and the content that engages us most is often whatever makes us anxious or outraged."
+      },
+      {
+        "speaker": "Researcher",
+        "voice": "female",
+        "text": "I don't believe the engineers behind them set out to make anyone miserable. Most of them are thoughtful people. The problem is structural: if the business model rewards attention above everything else, that's what you'll get. Some platforms now let users switch to a simple chronological feed, which is a step in the right direction, but very few people ever change the default setting. So, realistically, if we want different outcomes, we need to change the incentives, and that probably means regulation."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does the speaker mention sweets next to the checkout?",
+        "options": [
+          "To illustrate the difference between what attracts us and what is good for us",
+          "To argue that shops and apps use the same technology",
+          "To suggest that advertising aimed at children should be banned"
+        ],
+        "answer": 0,
+        "explain_es": "Compara: así como los dulces en la caja no cuidan tu salud, un algoritmo que te mantiene mirando no necesariamente es bueno para ti."
+      },
+      {
+        "q": "What does the speaker believe is the main cause of the problem?",
+        "options": [
+          "Engineers who do not care about users",
+          "Users who never change their settings",
+          "A business model that rewards attention above all"
+        ],
+        "answer": 2,
+        "explain_es": "Dice 'The problem is structural': el modelo de negocio premia la atención. Defiende a los ingenieros, y lo de los usuarios es solo un detalle."
+      }
+    ]
+  }
+]

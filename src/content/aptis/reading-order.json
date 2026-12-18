@@ -1,0 +1,254 @@
+[
+  {
+    "id": "ro-001",
+    "level": "A1",
+    "title": "My new neighbour",
+    "sentences": [
+      "Last month, a young woman called Ana moved into the flat next to mine.",
+      "On her first day, she knocked on my door and said hello with a big smile.",
+      "At the door, she told me that she was from Peru and worked as a nurse.",
+      "After that, I invited her in for a cup of tea and some cake.",
+      "Inside, we talked for two hours about our families, our jobs and our favourite food.",
+      "Now we are good friends, and we go to the park together every Sunday."
+    ],
+    "explain_es": "La historia sigue el orden del tiempo: 'On her first day' va justo después de la llegada de Ana, y 'At the door' continúa la escena en la puerta. 'After that' marca la invitación a entrar, 'Inside' solo tiene sentido después de esa invitación y 'Now' cierra con el presente."
+  },
+  {
+    "id": "ro-002",
+    "level": "B1",
+    "title": "The wrong train",
+    "sentences": [
+      "Last summer, Tomasz decided to visit his cousin, who lives in a small town near Edinburgh.",
+      "He bought his ticket online and arrived at the station twenty minutes early.",
+      "Unfortunately, he was so busy reading a book on his phone that he got on the wrong train.",
+      "He only realised his mistake when the conductor checked his ticket and shook her head.",
+      "She kindly explained that he had to get off at the next stop and wait for a connection.",
+      "As a result, Tomasz reached his cousin's house three hours late, but with a funny story to tell."
+    ],
+    "explain_es": "'Unfortunately' introduce el problema después de un comienzo positivo (llegó temprano). 'His mistake' se refiere a tomar el tren equivocado, y 'She' en la quinta oración remite a 'the conductor'. 'As a result' presenta la consecuencia final: llegó tres horas tarde."
+  },
+  {
+    "id": "ro-003",
+    "level": "A2",
+    "title": "How to make an omelette",
+    "sentences": [
+      "Making an omelette is quick and easy, and you only need a few ingredients.",
+      "First, break three eggs into a bowl and add a little salt and pepper.",
+      "Then mix them well with a fork until the yellow and the white are completely combined.",
+      "Next, heat some butter in a frying pan, but be careful not to let it burn.",
+      "When the butter is hot, pour in the eggs and cook them for about two minutes.",
+      "Finally, fold the omelette in half, put it on a plate and eat it while it is hot."
+    ],
+    "explain_es": "Los conectores 'First', 'Then', 'Next' y 'Finally' marcan los pasos. Además, 'them' en la tercera oración se refiere a los huevos del paso anterior, y 'When the butter is hot' exige que antes se haya calentado la mantequilla."
+  },
+  {
+    "id": "ro-004",
+    "level": "B2",
+    "title": "From numbers to recipes",
+    "sentences": [
+      "Born in a small fishing village in Chile, Marcela Fuentes never imagined that she would one day run a famous restaurant.",
+      "As a teenager, she spent her weekends helping her grandmother prepare seafood for local festivals.",
+      "Despite this early passion, her parents persuaded her to study accounting, which she did for six years without much enthusiasm.",
+      "It was only after losing that job in an economic crisis that she finally enrolled in a cookery course in Santiago.",
+      "Her teachers quickly noticed her talent, and one of them offered her a position in his kitchen once she graduated.",
+      "Within a decade, she had opened her own restaurant, where many dishes are still based on her grandmother's recipes."
+    ],
+    "explain_es": "'This early passion' resume la afición a cocinar de la segunda oración, y 'that job' remite a la contabilidad. 'Her teachers' solo tiene sentido después de mencionar el curso de cocina, y 'Within a decade' cierra la biografía con el resultado final."
+  },
+  {
+    "id": "ro-005",
+    "level": "A2",
+    "title": "Getting fit",
+    "sentences": [
+      "In January, Priya decided that she wanted to get fit, so she joined a running club.",
+      "At the first meeting, she could only run for five minutes without stopping.",
+      "The coach told her not to worry and gave her a simple plan for the next two months.",
+      "She followed it carefully, running three times a week in the park near her office.",
+      "Slowly, she became stronger, and by March she could run for half an hour easily.",
+      "Next month, she is going to take part in her first ten-kilometre race in the city centre."
+    ],
+    "explain_es": "'The first meeting' sigue a la inscripción en el club, y el entrenador le dice 'not to worry' porque solo pudo correr cinco minutos. 'It' en la cuarta oración es 'a simple plan', y las fechas 'by March' y 'Next month' ordenan el final."
+  },
+  {
+    "id": "ro-006",
+    "level": "C1",
+    "title": "Bringing a river back to life",
+    "sentences": [
+      "For most of the last century, the city's river was little more than an open sewer hidden behind factories.",
+      "When the last of those factories closed in the 1990s, a small group of residents began campaigning for the water to be cleaned up.",
+      "Their proposal was initially dismissed by the council as an expensive fantasy that the city could not possibly afford.",
+      "Undeterred, the campaigners organised volunteer clean-ups, which attracted so much media attention that the authorities were eventually forced to reconsider.",
+      "The resulting restoration scheme took fifteen years and involved removing concrete banks, replanting wetlands and building new treatment plants.",
+      "Today, otters have returned to the river, and its banks have become one of the most popular public spaces in the region."
+    ],
+    "explain_es": "'Those factories' retoma las fábricas de la primera oración y 'Their proposal' se refiere al grupo de vecinos. 'Undeterred' (sin desanimarse) solo tiene sentido después del rechazo del concejo, 'The resulting restoration scheme' es la consecuencia de que las autoridades reconsideraran, y 'Today' cierra el proceso."
+  },
+  {
+    "id": "ro-007",
+    "level": "B1",
+    "title": "From tree to chocolate bar",
+    "sentences": [
+      "Chocolate begins its life as the seeds of the cacao tree, which grows in hot, rainy countries such as Ecuador and Ghana.",
+      "The seeds grow inside large pods, which farmers cut from the trees by hand when they are ripe.",
+      "Once the pods are opened, the seeds are covered with leaves and left to ferment for about a week.",
+      "After fermenting, they are spread out in the sun to dry, a process that can take several days.",
+      "The dried seeds, now called beans, are then sent to factories, where they are roasted and crushed.",
+      "Finally, the crushed beans are mixed with sugar and milk to create the chocolate that we buy in shops."
+    ],
+    "explain_es": "Cada oración retoma una palabra de la anterior: 'pods', 'After fermenting', 'The dried seeds' y 'the crushed beans'. Así el proceso solo puede seguir un orden: cosechar, fermentar, secar, tostar y triturar, y por último mezclar con azúcar ('Finally')."
+  },
+  {
+    "id": "ro-008",
+    "level": "B2",
+    "title": "A lucky delay",
+    "sentences": [
+      "When Daniel was invited to interview for a marketing job at a large technology firm, he spent a whole week preparing.",
+      "On the morning of the interview, however, a burst pipe flooded his kitchen and he had to wait for a plumber.",
+      "By the time the problem was fixed, he was already forty minutes late, so he rang the company to apologise.",
+      "To his surprise, the receptionist told him that the manager had also been delayed and was happy to start later.",
+      "The conversation that followed was so relaxed that Daniel forgot his nerves and spoke with real confidence.",
+      "A few days later, he received an email offering him the position, along with a note praising his calm attitude."
+    ],
+    "explain_es": "'However' contrasta la buena preparación con el problema de la tubería, y 'the problem' remite a esa inundación. La llamada a la empresa explica 'To his surprise, the receptionist told him', y 'The conversation that followed' es la entrevista que vino después. 'A few days later' cierra la historia."
+  },
+  {
+    "id": "ro-009",
+    "level": "A1",
+    "title": "The lost keys",
+    "sentences": [
+      "Yesterday evening, Kenji came home from work and could not find his keys.",
+      "He looked in all his pockets and in his bag, but they were not there.",
+      "Then he called his wife, but she was at a meeting and did not answer.",
+      "So he sat on the steps outside the door and waited for an hour.",
+      "When his wife finally arrived home, she opened the door and laughed loudly.",
+      "The keys were on the kitchen table, where Kenji had left them that morning."
+    ],
+    "explain_es": "Primero Kenji busca las llaves en sus bolsillos ('they' son las llaves) y 'Then' introduce la llamada a su esposa. 'So' explica que esperó porque ella no contestó, y 'finally' muestra que la esposa llega después de esa espera. La última oración explica por qué ella se ríe."
+  },
+  {
+    "id": "ro-010",
+    "level": "B1",
+    "title": "Bread that changed a career",
+    "sentences": [
+      "Nadia Haddad grew up in Beirut, where her father owned a small bakery near the old market.",
+      "When she was twenty, she moved to Montreal to study engineering at university.",
+      "During her studies, she often baked her father's bread for her classmates, who loved it.",
+      "One of them suggested that she should sell it at the weekend farmers' market.",
+      "She took his advice, and soon she was selling over two hundred loaves every Saturday.",
+      "Three years later, she left engineering and opened a bakery of her own in the city centre."
+    ],
+    "explain_es": "'During her studies' necesita que antes se mencione la universidad, y 'One of them' se refiere a 'her classmates'. 'His advice' remite a la sugerencia de ese compañero, y 'Three years later' marca el resultado final."
+  },
+  {
+    "id": "ro-011",
+    "level": "A2",
+    "title": "How to get a library card",
+    "sentences": [
+      "Getting a card for the city library is free, and it only takes a few minutes.",
+      "First, go to the front desk and tell the librarian that you want to become a member.",
+      "The librarian will then give you a short form to complete with your name, address and phone number.",
+      "When you have finished, give the form back together with a document that shows your address, such as a bill.",
+      "A few minutes later, you will receive your card, which has your name and a number on it.",
+      "With this card, you can borrow up to six books at a time for three weeks."
+    ],
+    "explain_es": "'First' abre los pasos y 'then' muestra que el formulario llega después de hablar con el bibliotecario. 'When you have finished' se refiere a llenar ese formulario, 'A few minutes later' trae el carné y 'With this card' solo puede ir al final."
+  },
+  {
+    "id": "ro-012",
+    "level": "C1",
+    "title": "Anatomy of a rumour",
+    "sentences": [
+      "Last spring, a short video claiming that a popular café chain was closing all its branches began circulating on social media.",
+      "Within hours, it had been shared tens of thousands of times, largely by customers lamenting the loss of their favourite coffee.",
+      "Curiously, nobody seemed to have checked the original source, which turned out to be an obscure account created only the day before.",
+      "By the time the company issued a statement denying the story, several news websites had already reported it as fact.",
+      "Embarrassed by their haste, a number of these outlets subsequently published corrections, though these attracted only a fraction of the attention.",
+      "The episode has since become a textbook example, cited in journalism courses as a warning about the speed at which misinformation travels."
+    ],
+    "explain_es": "'It had been shared' retoma el video, y 'Curiously, nobody seemed to have checked' comenta esa difusión masiva. 'These outlets' remite a 'several news websites', y 'their haste' (su prisa) explica por qué publicaron correcciones. 'The episode has since become' cierra con una reflexión posterior."
+  },
+  {
+    "id": "ro-013",
+    "level": "B1",
+    "title": "Planting a young tree",
+    "sentences": [
+      "Planting a young tree is not difficult, but doing it properly will help it grow strong and healthy.",
+      "To begin with, choose a sunny spot that is well away from buildings, walls and underground pipes.",
+      "Then dig a hole that is twice as wide as the tree's roots but no deeper than them.",
+      "Carefully place the tree in the hole, making sure that it is standing straight.",
+      "Once it is in position, fill the hole with soil and press it down gently with your feet.",
+      "Finally, water the tree generously and continue to do so every week during its first summer."
+    ],
+    "explain_es": "'To begin with' marca el primer paso y 'Then' el segundo. 'The hole' en la cuarta oración exige que antes se haya cavado el hueco, 'Once it is in position' sigue a colocar el árbol, y 'Finally' cierra con el riego."
+  },
+  {
+    "id": "ro-014",
+    "level": "B2",
+    "title": "Learning Japanese the unexpected way",
+    "sentences": [
+      "When Sofía Ramírez accepted a job in Osaka, she knew only a handful of Japanese words.",
+      "Determined not to depend on her colleagues for help, she began taking evening classes as soon as she arrived.",
+      "The first few months were exhausting, as she often struggled to follow even simple conversations at work.",
+      "Her breakthrough came when a neighbour invited her to join a local choir, where nobody spoke a word of English.",
+      "Singing every week with this group did more for her listening skills than any textbook had done.",
+      "By the end of her second year, she was confident enough to give presentations to clients entirely in Japanese."
+    ],
+    "explain_es": "'As soon as she arrived' sigue a la aceptación del trabajo, y 'The first few months' describe el inicio difícil. 'Her breakthrough' (su gran avance) contrasta con esas dificultades, 'this group' remite al coro y 'By the end of her second year' cierra la historia."
+  },
+  {
+    "id": "ro-015",
+    "level": "A2",
+    "title": "A surprise party",
+    "sentences": [
+      "Last Saturday was my grandmother's eightieth birthday, so my family planned a surprise party for her.",
+      "In the morning, my uncle took her to the cinema so that she was out of the house.",
+      "While they were away, the rest of us decorated the living room and prepared lots of food.",
+      "At six o'clock, we turned off all the lights and waited quietly behind the sofa.",
+      "When she opened the door, we all jumped up and shouted 'Happy birthday!'",
+      "She was so surprised that she started crying, but then she laughed and hugged everyone."
+    ],
+    "explain_es": "'While they were away' se refiere al tío y la abuela que fueron al cine, y las horas 'In the morning' y 'At six o'clock' ordenan el día. 'When she opened the door' requiere que todos estén ya escondidos, y la reacción de la abuela va al final."
+  },
+  {
+    "id": "ro-016",
+    "level": "C1",
+    "title": "The engineer who listened",
+    "sentences": [
+      "Throughout the 1970s, agricultural engineer Amara Okafor designed irrigation systems that looked impressive on paper but frequently failed in practice.",
+      "Frustrated by these repeated setbacks, she began spending weeks at a time living in the rural communities her projects were meant to serve.",
+      "What she learned there overturned many of her assumptions, notably that farmers needed sophisticated equipment rather than simple, repairable tools.",
+      "Armed with this insight, she redesigned her pumps around locally available materials, so that villagers could maintain them without outside help.",
+      "Although her approach was initially ridiculed by colleagues as unambitious, it soon proved far more durable than its expensive alternatives.",
+      "Her methods are now standard practice in development work, and her field notes are still studied by engineering students worldwide."
+    ],
+    "explain_es": "'These repeated setbacks' resume los fracasos de la primera oración, y 'there' se refiere a las comunidades rurales. 'This insight' retoma lo que aprendió allí, 'her approach' es el nuevo diseño de bombas, y 'now' cierra con su legado actual."
+  },
+  {
+    "id": "ro-017",
+    "level": "B1",
+    "title": "Caught in the rain",
+    "sentences": [
+      "Last October, Mateo and two friends set off early to hike up a mountain near Medellín.",
+      "The weather was perfect when they started, so they did not bother to pack their raincoats.",
+      "However, about halfway up, dark clouds appeared and it started to rain very heavily.",
+      "Soaked and cold, they looked for shelter and found a small farmhouse beside the path.",
+      "The family who lived there invited them inside and gave them hot chocolate and cheese.",
+      "When the rain finally stopped, the friends thanked their hosts and walked back down, promising to return."
+    ],
+    "explain_es": "'However' introduce la lluvia en contraste con el buen tiempo del inicio, y 'Soaked and cold' (empapados y con frío) es su consecuencia. 'The family who lived there' remite a la finca, y 'their hosts' solo tiene sentido después de que la familia los recibiera."
+  },
+  {
+    "id": "ro-018",
+    "level": "B2",
+    "title": "From bottle to T-shirt",
+    "sentences": [
+      "Every year, millions of plastic bottles are turned into clothing through a surprisingly complex industrial process.",
+      "First, the bottles are collected from recycling bins and taken to a sorting facility.",
+      "There, they are separated by colour and type, and any labels or caps are removed.",
+      "The clean bottles are then shredded into small flakes, which are melted down and pushed through tiny holes to form threads.",
+      "These threads are stretched and spun into a yarn that can be woven or knitted just like cotton.",
+      "The resulting fabric is commonly used for sportswear, as it is lightweight, strong and dries quickly."
+    ],
+    "explain_es": "'First' abre el proceso y 'There' remite a 'a sorting facility'. 'The clean bottles' solo existen después de quitarles etiquetas y tapas, 'These threads' retoma los hilos recién formados, y 'The resulting fabric' es el producto final."
+  }
+]

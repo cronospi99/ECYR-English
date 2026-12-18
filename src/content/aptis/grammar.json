@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "gr-001",
+    "level": "A1",
+    "sentence": "My sister ___ in a bank in Bogotá.",
+    "options": [
+      "works",
+      "work",
+      "working"
+    ],
+    "answer": 0,
+    "explain_es": "Con 'he/she/it' (aquí *my sister*) el presente simple añade -s al verbo: 'works'. 'Working' necesitaría el verbo 'is' antes."
+  },
+  {
+    "id": "gr-002",
+    "level": "A1",
+    "sentence": "There ___ two cafés near my flat.",
+    "options": [
+      "is",
+      "be",
+      "are"
+    ],
+    "answer": 2,
+    "explain_es": "'Two cafés' es plural, así que se usa 'there are'. 'There is' va con un solo elemento."
+  },
+  {
+    "id": "gr-003",
+    "level": "A1",
+    "sentence": "A: Where ___ you from?\nB: I'm from Peru.",
+    "options": [
+      "is",
+      "do",
+      "are"
+    ],
+    "answer": 2,
+    "explain_es": "La pregunta de origen se forma con el verbo *be*: 'Where are you from?'. Con 'you' el verbo es 'are', no 'is'."
+  },
+  {
+    "id": "gr-004",
+    "level": "A2",
+    "sentence": "Last summer we ___ a week in Cartagena.",
+    "options": [
+      "spent",
+      "spend",
+      "have spent"
+    ],
+    "answer": 0,
+    "explain_es": "'Last summer' es un tiempo pasado terminado, así que se usa el pasado simple 'spent'. El presente perfecto no se combina con expresiones como 'last summer'."
+  },
+  {
+    "id": "gr-005",
+    "level": "A2",
+    "sentence": "Lucía is ___ than her brother.",
+    "options": [
+      "taller",
+      "more tall",
+      "tallest"
+    ],
+    "answer": 0,
+    "explain_es": "Los adjetivos cortos como 'tall' forman el comparativo con -er: 'taller than'. 'More tall' es incorrecto y 'tallest' es superlativo."
+  },
+  {
+    "id": "gr-006",
+    "level": "A2",
+    "sentence": "I ___ TV when the phone rang.",
+    "options": [
+      "were watching",
+      "was watching",
+      "am watching"
+    ],
+    "answer": 1,
+    "explain_es": "Para una acción en progreso interrumpida por otra en el pasado se usa el pasado continuo. Con 'I' el auxiliar es 'was', no 'were'."
+  },
+  {
+    "id": "gr-007",
+    "level": "A2",
+    "sentence": "A: Have you ever been to Mexico?\nB: No, I ___.",
+    "options": [
+      "didn't",
+      "wasn't",
+      "haven't"
+    ],
+    "answer": 2,
+    "explain_es": "La respuesta corta repite el auxiliar de la pregunta. Si la pregunta usa 'have', la respuesta es 'No, I haven't'."
+  },
+  {
+    "id": "gr-008",
+    "level": "A2",
+    "sentence": "You ___ wear a seatbelt in the car. It's the law.",
+    "options": [
+      "can",
+      "must",
+      "might"
+    ],
+    "answer": 1,
+    "explain_es": "'It's the law' expresa obligación, por eso se usa 'must'. 'Can' expresa posibilidad o permiso y 'might' una posibilidad débil."
+  },
+  {
+    "id": "gr-009",
+    "level": "B1",
+    "sentence": "A: Would you like to travel more?\nB: Of course! If I ___ more money, I'd go around Asia.",
+    "options": [
+      "have",
+      "would have",
+      "had"
+    ],
+    "answer": 2,
+    "explain_es": "Es un segundo condicional (situación hipotética): 'if' + pasado simple y 'would' en la otra parte. Por eso 'If I had'."
+  },
+  {
+    "id": "gr-010",
+    "level": "B1",
+    "sentence": "The new bridge ___ by a Spanish company last year.",
+    "options": [
+      "built",
+      "has been built",
+      "was built"
+    ],
+    "answer": 2,
+    "explain_es": "El puente no construye, lo construyen, así que se necesita voz pasiva. 'Last year' exige pasado simple: 'was built'."
+  },
+  {
+    "id": "gr-011",
+    "level": "B1",
+    "sentence": "She asked me where I ___.",
+    "options": [
+      "lived",
+      "live",
+      "did I live"
+    ],
+    "answer": 0,
+    "explain_es": "En el estilo indirecto el verbo retrocede un tiempo y la pregunta pierde el orden interrogativo: 'where I lived', no 'where did I live'."
+  },
+  {
+    "id": "gr-012",
+    "level": "B1",
+    "sentence": "Could you tell me what time the museum ___?",
+    "options": [
+      "opens",
+      "does open",
+      "does it open"
+    ],
+    "answer": 0,
+    "explain_es": "En una pregunta indirecta ('Could you tell me...') se usa el orden de afirmación, sin el auxiliar 'does': 'what time the museum opens'."
+  },
+  {
+    "id": "gr-013",
+    "level": "B1",
+    "sentence": "That's the woman ___ son won the singing competition.",
+    "options": [
+      "who",
+      "whose",
+      "which"
+    ],
+    "answer": 1,
+    "explain_es": "'Whose' es el relativo posesivo: el hijo de esa mujer. 'Who' y 'which' no expresan posesión."
+  },
+  {
+    "id": "gr-014",
+    "level": "B1",
+    "sentence": "A: You're from Chile, ___?\nB: Yes, from Valparaíso.",
+    "options": [
+      "are you",
+      "don't you",
+      "aren't you"
+    ],
+    "answer": 2,
+    "explain_es": "Una frase afirmativa lleva una 'question tag' negativa con el mismo verbo: 'You're ... aren't you?'."
+  },
+  {
+    "id": "gr-015",
+    "level": "B1",
+    "sentence": "I'm not used to ___ up so early.",
+    "options": [
+      "get",
+      "got",
+      "getting"
+    ],
+    "answer": 2,
+    "explain_es": "En 'be used to', 'to' es una preposición, así que va seguido de -ing: 'used to getting up'. No hay que confundirlo con 'used to' + verbo base."
+  },
+  {
+    "id": "gr-016",
+    "level": "B2",
+    "sentence": "A: Why didn't you take a taxi?\nB: If I had known about the bus strike, I ___ one.",
+    "options": [
+      "would have taken",
+      "would take",
+      "had taken"
+    ],
+    "answer": 0,
+    "explain_es": "Es un tercer condicional (pasado irreal): 'if' + pasado perfecto y 'would have' + participio en la otra parte: 'would have taken'."
+  },
+  {
+    "id": "gr-017",
+    "level": "B2",
+    "sentence": "She ___ have been at the party; I was with her in Cali that night.",
+    "options": [
+      "mustn't",
+      "can't",
+      "shouldn't"
+    ],
+    "answer": 1,
+    "explain_es": "'Can't have' + participio expresa una deducción negativa segura sobre el pasado. 'Mustn't have' no se usa para deducir."
+  },
+  {
+    "id": "gr-018",
+    "level": "B2",
+    "sentence": "A: Are you free tomorrow morning?\nB: No, I'm getting my hair ___ at ten.",
+    "options": [
+      "cut",
+      "to cut",
+      "cutting"
+    ],
+    "answer": 0,
+    "explain_es": "Es la estructura causativa 'get/have something done': otra persona le corta el pelo. Por eso se usa el participio 'cut'."
+  },
+  {
+    "id": "gr-019",
+    "level": "B2",
+    "sentence": "The suspect denied ___ the money from the safe.",
+    "options": [
+      "taking",
+      "to take",
+      "take"
+    ],
+    "answer": 0,
+    "explain_es": "El verbo 'deny' va seguido de -ing: 'denied taking'."
+  },
+  {
+    "id": "gr-020",
+    "level": "B2",
+    "sentence": "By the time you arrive, we ___ dinner.",
+    "options": [
+      "will finish",
+      "will have finished",
+      "have finished"
+    ],
+    "answer": 1,
+    "explain_es": "'By the time' con sentido futuro pide el futuro perfecto: la cena ya estará terminada cuando llegues, 'will have finished'."
+  },
+  {
+    "id": "gr-021",
+    "level": "B2",
+    "sentence": "The report, ___ was published yesterday, criticises the government's housing policy.",
+    "options": [
+      "that",
+      "what",
+      "which"
+    ],
+    "answer": 2,
+    "explain_es": "En una oración relativa explicativa (entre comas) se usa 'which', nunca 'that'."
+  },
+  {
+    "id": "gr-022",
+    "level": "C1",
+    "sentence": "Not until I got home ___ that my wallet was missing.",
+    "options": [
+      "did I realise",
+      "I realised",
+      "I did realise"
+    ],
+    "answer": 0,
+    "explain_es": "Cuando la frase empieza con 'Not until', la oración principal lleva inversión (auxiliar + sujeto): 'did I realise'."
+  },
+  {
+    "id": "gr-023",
+    "level": "C1",
+    "sentence": "Had we left earlier, we ___ the traffic jam.",
+    "options": [
+      "would avoid",
+      "would have avoided",
+      "had avoided"
+    ],
+    "answer": 1,
+    "explain_es": "'Had we left' es un tercer condicional con inversión (= 'If we had left'), así que sigue 'would have' + participio."
+  },
+  {
+    "id": "gr-024",
+    "level": "C1",
+    "sentence": "If she had accepted the job in London, she ___ living there now.",
+    "options": [
+      "would have been",
+      "would be",
+      "will be"
+    ],
+    "answer": 1,
+    "explain_es": "Es un condicional mixto: condición pasada ('had accepted') con resultado presente ('now'), por eso 'would be'."
+  },
+  {
+    "id": "gr-025",
+    "level": "C1",
+    "sentence": "___ the circumstances, I think you made the right decision.",
+    "options": [
+      "Although",
+      "Given",
+      "Even"
+    ],
+    "answer": 1,
+    "explain_es": "'Given' significa teniendo en cuenta y va seguido de un sustantivo. 'Although' necesitaría una oración con verbo."
+  },
+  {
+    "id": "gr-026",
+    "level": "A1",
+    "sentence": "I usually get up ___ seven o'clock.",
+    "options": [
+      "on",
+      "in",
+      "at"
+    ],
+    "answer": 2,
+    "explain_es": "Con horas exactas se usa 'at': 'at seven o'clock'. 'On' va con días y 'in' con meses o partes del día."
+  },
+  {
+    "id": "gr-027",
+    "level": "A1",
+    "sentence": "This is Amira and that is ___ brother, Karim.",
+    "options": [
+      "her",
+      "she",
+      "hers"
+    ],
+    "answer": 0,
+    "explain_es": "Antes de un sustantivo (*brother*) va un adjetivo posesivo: 'her brother'. 'Hers' se usa solo, sin sustantivo después."
+  },
+  {
+    "id": "gr-028",
+    "level": "A2",
+    "sentence": "There isn't ___ sugar left in the jar.",
+    "options": [
+      "many",
+      "much",
+      "a few"
+    ],
+    "answer": 1,
+    "explain_es": "'Sugar' es incontable, y en frases negativas se usa 'much'. 'Many' y 'a few' van con sustantivos contables en plural."
+  },
+  {
+    "id": "gr-029",
+    "level": "A2",
+    "sentence": "We're ___ visit my grandparents this weekend.",
+    "options": [
+      "go to",
+      "going to",
+      "going"
+    ],
+    "answer": 1,
+    "explain_es": "Para planes ya decididos se usa 'be going to' + verbo: 'We're going to visit'. Sin 'to' la estructura queda incompleta."
+  },
+  {
+    "id": "gr-030",
+    "level": "A2",
+    "sentence": "This is the ___ restaurant in town.",
+    "options": [
+      "best",
+      "better",
+      "most good"
+    ],
+    "answer": 0,
+    "explain_es": "'In town' indica comparación con todos los restaurantes, así que se necesita el superlativo irregular de 'good': 'the best'."
+  },
+  {
+    "id": "gr-031",
+    "level": "A2",
+    "sentence": "A: What does Elena do at the weekend?\nB: She enjoys ___ in the mountains.",
+    "options": [
+      "to walk",
+      "walk",
+      "walking"
+    ],
+    "answer": 2,
+    "explain_es": "El verbo 'enjoy' va seguido de gerundio (-ing): 'enjoys walking'. Decir 'enjoy to walk' es un error típico."
+  },
+  {
+    "id": "gr-032",
+    "level": "A2",
+    "sentence": "A: Is this your umbrella?\nB: No, it isn't ___. It's Tom's.",
+    "options": [
+      "my",
+      "mine",
+      "me"
+    ],
+    "answer": 1,
+    "explain_es": "Sin sustantivo después se usa el pronombre posesivo 'mine'. 'My' necesita un sustantivo, como en 'my umbrella'."
+  },
+  {
+    "id": "gr-033",
+    "level": "B1",
+    "sentence": "It was ___ a beautiful day that we had lunch in the garden.",
+    "options": [
+      "so",
+      "very",
+      "such"
+    ],
+    "answer": 2,
+    "explain_es": "'Such' va antes de 'a' + adjetivo + sustantivo: 'such a beautiful day'. 'So' iría directamente con un adjetivo, sin sustantivo."
+  },
+  {
+    "id": "gr-034",
+    "level": "B1",
+    "sentence": "The talk was ___ interesting than I had expected, so I left early.",
+    "options": [
+      "fewer",
+      "little",
+      "less"
+    ],
+    "answer": 2,
+    "explain_es": "'Less' + adjetivo forma un comparativo de inferioridad. 'Fewer' se usa con sustantivos contables, no con adjetivos."
+  },
+  {
+    "id": "gr-035",
+    "level": "B1",
+    "sentence": "I've been waiting for the bus ___ twenty minutes.",
+    "options": [
+      "since",
+      "for",
+      "during"
+    ],
+    "answer": 1,
+    "explain_es": "'For' indica la duración ('twenty minutes'). 'Since' marca un punto de inicio y 'during' responde a 'cuándo', no a 'cuánto tiempo'."
+  },
+  {
+    "id": "gr-036",
+    "level": "B1",
+    "sentence": "He ___ for the company for ten years when it closed down.",
+    "options": [
+      "had worked",
+      "has worked",
+      "works"
+    ],
+    "answer": 0,
+    "explain_es": "El pasado perfecto ('had worked') indica una acción anterior a otro momento pasado: trabajó diez años antes de que la empresa cerrara."
+  },
+  {
+    "id": "gr-037",
+    "level": "B1",
+    "sentence": "A: Do I need to bring my passport?\nB: No, you ___ bring it. Your ID card is enough.",
+    "options": [
+      "mustn't",
+      "can't",
+      "don't have to"
+    ],
+    "answer": 2,
+    "explain_es": "'Don't have to' significa que no es necesario. 'Mustn't' sería una prohibición, y aquí el pasaporte simplemente no hace falta."
+  },
+  {
+    "id": "gr-038",
+    "level": "B1",
+    "sentence": "The water isn't warm ___ to swim in.",
+    "options": [
+      "too",
+      "very",
+      "enough"
+    ],
+    "answer": 2,
+    "explain_es": "'Enough' va después del adjetivo: 'warm enough'. 'Too' iría antes del adjetivo ('too cold') y no encaja con 'isn't ... to'."
+  },
+  {
+    "id": "gr-039",
+    "level": "B1",
+    "sentence": "I forgot ___ the door, so I had to go back home.",
+    "options": [
+      "to lock",
+      "locking",
+      "lock"
+    ],
+    "answer": 0,
+    "explain_es": "'Forget to + verbo' significa olvidar hacer algo. Como tuvo que volver, no cerró la puerta, así que es 'forgot to lock'."
+  },
+  {
+    "id": "gr-040",
+    "level": "B1",
+    "sentence": "A: Is that Mario's car?\nB: It ___ be his. He sold his car last month.",
+    "options": [
+      "can't",
+      "mustn't",
+      "shouldn't"
+    ],
+    "answer": 0,
+    "explain_es": "Para una deducción negativa segura se usa 'can't'. 'Mustn't' expresa prohibición, no deducción, aunque en afirmativo sí se use 'must'."
+  },
+  {
+    "id": "gr-041",
+    "level": "B2",
+    "sentence": "A: I failed my driving test again.\nB: Well, you ___ have practised more.",
+    "options": [
+      "must",
+      "should",
+      "would"
+    ],
+    "answer": 1,
+    "explain_es": "'Should have' + participio expresa una crítica o un consejo sobre el pasado. 'Must have' sería una deducción, no un consejo."
+  },
+  {
+    "id": "gr-042",
+    "level": "B2",
+    "sentence": "He told me that he ___ the film the week before.",
+    "options": [
+      "has seen",
+      "had seen",
+      "was seeing"
+    ],
+    "answer": 1,
+    "explain_es": "En estilo indirecto el pasado retrocede a pasado perfecto: 'I saw' pasa a 'he had seen'. 'The week before' confirma el cambio."
+  },
+  {
+    "id": "gr-043",
+    "level": "B2",
+    "sentence": "I'd rather you ___ smoke in the flat, if you don't mind.",
+    "options": [
+      "didn't",
+      "don't",
+      "won't"
+    ],
+    "answer": 0,
+    "explain_es": "Cuando 'would rather' va seguido de otro sujeto ('you'), el verbo va en pasado aunque se refiera al presente: 'I'd rather you didn't'."
+  },
+  {
+    "id": "gr-044",
+    "level": "B2",
+    "sentence": "Nobody called while I was out, ___?",
+    "options": [
+      "did they",
+      "didn't they",
+      "did he"
+    ],
+    "answer": 0,
+    "explain_es": "'Nobody' es negativo, así que la tag es afirmativa, y se usa 'they' como pronombre: 'did they?'."
+  },
+  {
+    "id": "gr-045",
+    "level": "B2",
+    "sentence": "It's getting late. It's time we ___ home.",
+    "options": [
+      "go",
+      "will go",
+      "went"
+    ],
+    "answer": 2,
+    "explain_es": "Después de 'It's time' + sujeto se usa el pasado con sentido presente: 'It's time we went'."
+  },
+  {
+    "id": "gr-046",
+    "level": "B2",
+    "sentence": "A: How are you feeling this morning?\nB: Awful. If only I ___ so much at the wedding!",
+    "options": [
+      "didn't eat",
+      "hadn't eaten",
+      "wouldn't eat"
+    ],
+    "answer": 1,
+    "explain_es": "Para lamentar algo del pasado se usa 'if only' + pasado perfecto: 'If only I hadn't eaten'."
+  },
+  {
+    "id": "gr-047",
+    "level": "C1",
+    "sentence": "Little ___ that the company was about to collapse.",
+    "options": [
+      "the staff knew",
+      "did the staff know",
+      "knew the staff"
+    ],
+    "answer": 1,
+    "explain_es": "Con 'Little' al inicio en sentido negativo se invierte el orden usando un auxiliar: 'Little did the staff know'."
+  },
+  {
+    "id": "gr-048",
+    "level": "C1",
+    "sentence": "The ambassador is thought ___ the country last week.",
+    "options": [
+      "to leave",
+      "having left",
+      "to have left"
+    ],
+    "answer": 2,
+    "explain_es": "Para una acción pasada después de 'is thought' se usa el infinitivo perfecto: 'to have left'. 'Last week' indica que ya ocurrió."
+  },
+  {
+    "id": "gr-049",
+    "level": "C1",
+    "sentence": "A: Did Pablo apologise in the end?\nB: No, and he never will. He's not one to admit ___ wrong.",
+    "options": [
+      "to be",
+      "being",
+      "be"
+    ],
+    "answer": 1,
+    "explain_es": "El verbo 'admit' va seguido de -ing: 'admit being wrong'."
+  },
+  {
+    "id": "gr-050",
+    "level": "C1",
+    "sentence": "So ___ the noise from the street that nobody could sleep.",
+    "options": [
+      "loud was",
+      "was loud",
+      "loud it was"
+    ],
+    "answer": 0,
+    "explain_es": "Cuando 'So + adjetivo' va al inicio para dar énfasis, se invierten verbo y sujeto: 'So loud was the noise'."
+  },
+  {
+    "id": "gr-051",
+    "level": "A1",
+    "sentence": "We ___ have any milk, so I'm going to the shop.",
+    "options": [
+      "doesn't",
+      "don't",
+      "aren't"
+    ],
+    "answer": 1,
+    "explain_es": "La negación del presente simple con 'we' es 'don't'. 'Doesn't' es para tercera persona singular y 'aren't' no se combina con el verbo 'have'."
+  },
+  {
+    "id": "gr-052",
+    "level": "A1",
+    "sentence": "A: ___ you like coffee?\nB: Yes, I love it.",
+    "options": [
+      "Are",
+      "Do",
+      "Does"
+    ],
+    "answer": 1,
+    "explain_es": "Las preguntas con verbos como 'like' en presente simple usan el auxiliar 'do' con 'you'. 'Does' es para he/she/it y 'are' no forma preguntas con 'like'."
+  },
+  {
+    "id": "gr-053",
+    "level": "A1",
+    "sentence": "Can I have ___ apple, please?",
+    "options": [
+      "an",
+      "a",
+      "some"
+    ],
+    "answer": 0,
+    "explain_es": "'Apple' empieza con sonido vocálico, por eso lleva 'an'. 'Some' no se usa con un sustantivo contable en singular."
+  },
+  {
+    "id": "gr-054",
+    "level": "A2",
+    "sentence": "I've lived in Medellín ___ 2019.",
+    "options": [
+      "for",
+      "from",
+      "since"
+    ],
+    "answer": 2,
+    "explain_es": "Con el presente perfecto, 'since' indica el punto de inicio (un año, una fecha). 'For' se usa con un período de tiempo, como 'for five years'."
+  },
+  {
+    "id": "gr-055",
+    "level": "A2",
+    "sentence": "He was very ___ after the long flight.",
+    "options": [
+      "tired",
+      "tiring",
+      "tire"
+    ],
+    "answer": 0,
+    "explain_es": "Los adjetivos en -ed describen cómo se siente una persona: 'tired'. Los terminados en -ing describen la causa, como 'a tiring flight'."
+  },
+  {
+    "id": "gr-056",
+    "level": "A2",
+    "sentence": "A: What are your plans if it rains tomorrow?\nB: We ___ at home and watch films.",
+    "options": [
+      "stayed",
+      "will stay",
+      "would stay"
+    ],
+    "answer": 1,
+    "explain_es": "Es un primer condicional: una situación real y posible en el futuro. Con 'if' + presente, la otra parte lleva 'will' + verbo."
+  },
+  {
+    "id": "gr-057",
+    "level": "A2",
+    "sentence": "Ana didn't come to class ___ she was ill.",
+    "options": [
+      "because",
+      "so",
+      "but"
+    ],
+    "answer": 0,
+    "explain_es": "'Because' introduce la causa: no vino porque estaba enferma. 'So' introduce un resultado y 'but' un contraste."
+  },
+  {
+    "id": "gr-058",
+    "level": "A2",
+    "sentence": "A: What ___ you do last night?\nB: I stayed in and read a book.",
+    "options": [
+      "do",
+      "were",
+      "did"
+    ],
+    "answer": 2,
+    "explain_es": "La pregunta está en pasado ('last night'), así que el auxiliar es 'did'. 'Were' no forma preguntas con el verbo 'do'."
+  },
+  {
+    "id": "gr-059",
+    "level": "B1",
+    "sentence": "Our teacher made us ___ the essay again.",
+    "options": [
+      "write",
+      "to write",
+      "writing"
+    ],
+    "answer": 0,
+    "explain_es": "Con 'make' + persona, el siguiente verbo va en forma base sin 'to': 'made us write'."
+  },
+  {
+    "id": "gr-060",
+    "level": "B1",
+    "sentence": "There's only ___ milk left, so I'll have my coffee black.",
+    "options": [
+      "a few",
+      "many",
+      "a little"
+    ],
+    "answer": 2,
+    "explain_es": "'Milk' es incontable, por eso se usa 'a little'. 'A few' y 'many' son para sustantivos contables en plural."
+  },
+  {
+    "id": "gr-061",
+    "level": "B1",
+    "sentence": "Despite ___ tired, Valentina finished the marathon.",
+    "options": [
+      "she was",
+      "be",
+      "being"
+    ],
+    "answer": 2,
+    "explain_es": "'Despite' es una preposición y va seguida de sustantivo o de -ing: 'despite being'. Para usar 'she was' se necesitaría 'although'."
+  },
+  {
+    "id": "gr-062",
+    "level": "B1",
+    "sentence": "A: It looks really cloudy.\nB: Take an umbrella ___ it rains.",
+    "options": [
+      "in case",
+      "unless",
+      "so that"
+    ],
+    "answer": 0,
+    "explain_es": "'In case' significa por si acaso: llevar el paraguas por si llueve. 'Unless' significa a menos que, lo cual no tiene sentido aquí."
+  },
+  {
+    "id": "gr-063",
+    "level": "B1",
+    "sentence": "A: Please call me when you get to the hotel.\nB: Don't worry, I'll call you as soon as I ___.",
+    "options": [
+      "will arrive",
+      "arrived",
+      "arrive"
+    ],
+    "answer": 2,
+    "explain_es": "Después de 'as soon as', 'when' o 'until' con sentido futuro se usa el presente simple, no 'will'."
+  },
+  {
+    "id": "gr-064",
+    "level": "B1",
+    "sentence": "The flight was cancelled, ___ we stayed another night in Lima.",
+    "options": [
+      "because",
+      "so",
+      "although"
+    ],
+    "answer": 1,
+    "explain_es": "'So' introduce la consecuencia: el vuelo se canceló y por eso se quedaron. 'Because' introduciría la causa."
+  },
+  {
+    "id": "gr-065",
+    "level": "B1",
+    "sentence": "Mei is the most talented musician I ___ met.",
+    "options": [
+      "have ever",
+      "ever have",
+      "have never"
+    ],
+    "answer": 0,
+    "explain_es": "Con un superlativo se usa el presente perfecto con 'ever' entre el auxiliar y el participio: 'the most talented ... I have ever met'."
+  },
+  {
+    "id": "gr-066",
+    "level": "B2",
+    "sentence": "The new manager is said ___ very strict.",
+    "options": [
+      "to be",
+      "being",
+      "be"
+    ],
+    "answer": 0,
+    "explain_es": "La pasiva impersonal 'is said' va seguida de infinitivo con 'to': 'is said to be'."
+  },
+  {
+    "id": "gr-067",
+    "level": "B2",
+    "sentence": "___ the heavy rain, the match went ahead as planned.",
+    "options": [
+      "Although",
+      "However",
+      "Despite"
+    ],
+    "answer": 2,
+    "explain_es": "'Despite' va seguido de un sustantivo ('the heavy rain'). 'Although' necesitaría una oración completa con verbo."
+  },
+  {
+    "id": "gr-068",
+    "level": "B2",
+    "sentence": "I'll lend you my car ___ you bring it back by Sunday.",
+    "options": [
+      "as long as",
+      "unless",
+      "even if"
+    ],
+    "answer": 0,
+    "explain_es": "'As long as' significa siempre que, con la condición de que. 'Unless' cambiaría el sentido a 'a menos que'."
+  },
+  {
+    "id": "gr-069",
+    "level": "B2",
+    "sentence": "A: Did you enjoy the concert?\nB: It was OK, but I ___ the band to be much better.",
+    "options": [
+      "am expecting",
+      "had expected",
+      "have expected"
+    ],
+    "answer": 1,
+    "explain_es": "La expectativa existía antes del concierto, que ya pasó, así que se usa el pasado perfecto: 'I had expected'."
+  },
+  {
+    "id": "gr-070",
+    "level": "B2",
+    "sentence": "Marta is a nurse, so she's used to ___ long hours.",
+    "options": [
+      "work",
+      "working",
+      "have worked"
+    ],
+    "answer": 1,
+    "explain_es": "'Be used to' (estar acostumbrado) va seguido de -ing: 'used to working'."
+  },
+  {
+    "id": "gr-071",
+    "level": "B2",
+    "sentence": "This is the first time I ___ sushi.",
+    "options": [
+      "try",
+      "am trying",
+      "have tried"
+    ],
+    "answer": 2,
+    "explain_es": "Después de 'This is the first time' se usa el presente perfecto: 'the first time I have tried'."
+  },
+  {
+    "id": "gr-072",
+    "level": "B2",
+    "sentence": "The more you practise, ___ you'll feel.",
+    "options": [
+      "more confident",
+      "the more confident",
+      "the most confident"
+    ],
+    "answer": 1,
+    "explain_es": "La estructura 'the + comparativo..., the + comparativo' expresa que dos cosas aumentan juntas: 'the more ..., the more confident'."
+  },
+  {
+    "id": "gr-073",
+    "level": "C1",
+    "sentence": "The project, ___ success depended on public funding, was eventually abandoned.",
+    "options": [
+      "which",
+      "its",
+      "whose"
+    ],
+    "answer": 2,
+    "explain_es": "'Whose' introduce una relativa posesiva: el éxito del proyecto. 'Its' no puede unir dos oraciones."
+  },
+  {
+    "id": "gr-074",
+    "level": "C1",
+    "sentence": "It's high time the council ___ something about the potholes on this road.",
+    "options": [
+      "does",
+      "did",
+      "will do"
+    ],
+    "answer": 1,
+    "explain_es": "'It's high time' + sujeto va seguido de pasado con sentido presente, para indicar que algo ya debería estar ocurriendo."
+  },
+  {
+    "id": "gr-075",
+    "level": "C1",
+    "sentence": "On no account ___ the door to strangers while we're away.",
+    "options": [
+      "you should open",
+      "you open",
+      "should you open"
+    ],
+    "answer": 2,
+    "explain_es": "Las expresiones negativas como 'On no account' al inicio de la frase exigen inversión: 'should you open'."
+  },
+  {
+    "id": "gr-076",
+    "level": "A1",
+    "sentence": "Look! The children ___ in the garden.",
+    "options": [
+      "play",
+      "are playing",
+      "plays"
+    ],
+    "answer": 1,
+    "explain_es": "'Look!' indica que la acción ocurre ahora mismo, así que se usa el presente continuo: 'are playing'."
+  },
+  {
+    "id": "gr-077",
+    "level": "A1",
+    "sentence": "My birthday is ___ March.",
+    "options": [
+      "on",
+      "in",
+      "at"
+    ],
+    "answer": 1,
+    "explain_es": "Con meses se usa 'in': 'in March'. 'On' sería para una fecha concreta, como 'on 5 March'."
+  },
+  {
+    "id": "gr-078",
+    "level": "A2",
+    "sentence": "There are very ___ people at the beach today, so we can choose a good spot.",
+    "options": [
+      "few",
+      "little",
+      "much"
+    ],
+    "answer": 0,
+    "explain_es": "'People' es contable y plural, por eso se usa 'few'. 'Little' y 'much' van con sustantivos incontables."
+  },
+  {
+    "id": "gr-079",
+    "level": "A2",
+    "sentence": "I ___ my homework yet, so I can't go out.",
+    "options": [
+      "don't finish",
+      "wasn't finishing",
+      "haven't finished"
+    ],
+    "answer": 2,
+    "explain_es": "'Yet' en frases negativas suele ir con el presente perfecto: 'I haven't finished yet'. Indica algo que todavía no ha ocurrido."
+  },
+  {
+    "id": "gr-080",
+    "level": "A2",
+    "sentence": "Water ___ at 100 degrees Celsius.",
+    "options": [
+      "boils",
+      "is boiling",
+      "boil"
+    ],
+    "answer": 0,
+    "explain_es": "Para hechos científicos y verdades generales se usa el presente simple. Con 'water' (tercera persona) va -s: 'boils'."
+  },
+  {
+    "id": "gr-081",
+    "level": "A2",
+    "sentence": "The pharmacy is ___ the bank and the post office.",
+    "options": [
+      "among",
+      "between",
+      "next"
+    ],
+    "answer": 1,
+    "explain_es": "'Between' se usa para algo situado en medio de dos cosas. 'Among' es para un grupo de más de dos y 'next' necesita 'to'."
+  },
+  {
+    "id": "gr-082",
+    "level": "A2",
+    "sentence": "When I was a child, I ___ play football every afternoon.",
+    "options": [
+      "use to",
+      "was used to",
+      "used to"
+    ],
+    "answer": 2,
+    "explain_es": "'Used to' + verbo expresa un hábito del pasado que ya no existe. 'Was used to' significa estar acostumbrado y va seguido de -ing."
+  },
+  {
+    "id": "gr-083",
+    "level": "B1",
+    "sentence": "A: What did the doctor say?\nB: She told me ___ more water.",
+    "options": [
+      "drink",
+      "drinking",
+      "to drink"
+    ],
+    "answer": 2,
+    "explain_es": "Para órdenes o consejos en estilo indirecto se usa 'tell' + persona + 'to' + verbo: 'told me to drink'."
+  },
+  {
+    "id": "gr-084",
+    "level": "B1",
+    "sentence": "I'd rather ___ at home tonight; I'm exhausted.",
+    "options": [
+      "to stay",
+      "stay",
+      "staying"
+    ],
+    "answer": 1,
+    "explain_es": "'Would rather' va seguido del verbo en forma base, sin 'to': 'I'd rather stay'."
+  },
+  {
+    "id": "gr-085",
+    "level": "B1",
+    "sentence": "Sorry, my laptop is being ___ at the moment.",
+    "options": [
+      "repair",
+      "repaired",
+      "repairing"
+    ],
+    "answer": 1,
+    "explain_es": "Es una pasiva en presente continuo ('is being' + participio): otra persona está reparando el portátil."
+  },
+  {
+    "id": "gr-086",
+    "level": "B1",
+    "sentence": "Each of the hotel rooms ___ its own balcony.",
+    "options": [
+      "have",
+      "having",
+      "has"
+    ],
+    "answer": 2,
+    "explain_es": "'Each of' + plural toma el verbo en singular: 'each of the rooms has'. Además, 'its' confirma que el sujeto es singular."
+  },
+  {
+    "id": "gr-087",
+    "level": "B1",
+    "sentence": "We need to look ___ a new flat before September.",
+    "options": [
+      "after",
+      "for",
+      "up"
+    ],
+    "answer": 1,
+    "explain_es": "'Look for' significa buscar. 'Look after' es cuidar y 'look up' es buscar información en un diccionario o en internet."
+  },
+  {
+    "id": "gr-088",
+    "level": "B1",
+    "sentence": "Unless you ___ harder, you won't pass the exam.",
+    "options": [
+      "study",
+      "don't study",
+      "will study"
+    ],
+    "answer": 0,
+    "explain_es": "'Unless' ya significa 'if not', así que va con verbo afirmativo en presente: 'unless you study'. 'Unless you don't' sería una doble negación."
+  },
+  {
+    "id": "gr-089",
+    "level": "B1",
+    "sentence": "He apologised ___ being late for the meeting.",
+    "options": [
+      "for",
+      "about",
+      "of"
+    ],
+    "answer": 0,
+    "explain_es": "El verbo 'apologise' va con la preposición 'for' cuando se dice el motivo: 'apologise for being late'."
+  },
+  {
+    "id": "gr-090",
+    "level": "B1",
+    "sentence": "When we got to the cinema, the film ___ already started.",
+    "options": [
+      "has",
+      "was",
+      "had"
+    ],
+    "answer": 2,
+    "explain_es": "La película empezó antes de que llegaran, por eso se usa el pasado perfecto: 'had already started'."
+  },
+  {
+    "id": "gr-091",
+    "level": "B2",
+    "sentence": "He's ___ good teacher that all his students pass the exam.",
+    "options": [
+      "so",
+      "so a",
+      "such a"
+    ],
+    "answer": 2,
+    "explain_es": "Antes de 'adjetivo + sustantivo singular' se usa 'such a': 'such a good teacher'."
+  },
+  {
+    "id": "gr-092",
+    "level": "B2",
+    "sentence": "We had the whole house ___ before we moved in.",
+    "options": [
+      "painted",
+      "paint",
+      "to paint"
+    ],
+    "answer": 0,
+    "explain_es": "Es la causativa 'have something done': otra persona pintó la casa. Por eso se usa el participio 'painted'."
+  },
+  {
+    "id": "gr-093",
+    "level": "B2",
+    "sentence": "___ of the two flats is ideal, so we'll have to compromise.",
+    "options": [
+      "Neither",
+      "None",
+      "Either"
+    ],
+    "answer": 0,
+    "explain_es": "'Neither' significa ninguno de los dos y explica por qué hay que ceder. 'None' se usa con más de dos elementos."
+  },
+  {
+    "id": "gr-094",
+    "level": "B2",
+    "sentence": "We regret ___ you that your application has been unsuccessful.",
+    "options": [
+      "informing",
+      "to inform",
+      "inform"
+    ],
+    "answer": 1,
+    "explain_es": "'Regret to + verbo' se usa para dar una mala noticia ahora. 'Regret + -ing' sería arrepentirse de algo ya hecho."
+  },
+  {
+    "id": "gr-095",
+    "level": "B2",
+    "sentence": "Rather than wait, Jorge suggested ___ a taxi.",
+    "options": [
+      "taking",
+      "to take",
+      "take"
+    ],
+    "answer": 0,
+    "explain_es": "El verbo 'suggest' va seguido de -ing (o de 'that' + oración), nunca de 'to': 'suggested taking'."
+  },
+  {
+    "id": "gr-096",
+    "level": "B2",
+    "sentence": "A: Sara hasn't replied to my message.\nB: She ___ seen it yet. She's been in meetings all day.",
+    "options": [
+      "mustn't have",
+      "shouldn't have",
+      "may not have"
+    ],
+    "answer": 2,
+    "explain_es": "'May not have' + participio expresa una posibilidad sobre el pasado: es posible que no lo haya visto. 'Mustn't have' no se usa para deducciones."
+  },
+  {
+    "id": "gr-097",
+    "level": "C1",
+    "sentence": "A: Should I tell the others about the merger?\nB: I'd sooner you ___ anyone about it yet.",
+    "options": [
+      "didn't tell",
+      "don't tell",
+      "won't tell"
+    ],
+    "answer": 0,
+    "explain_es": "'I'd sooner' (= 'I'd rather') seguido de otro sujeto va con pasado aunque hable del presente: 'I'd sooner you didn't tell'."
+  },
+  {
+    "id": "gr-098",
+    "level": "C1",
+    "sentence": "Were the government ___ taxes again, there would be mass protests.",
+    "options": [
+      "raising",
+      "to raise",
+      "raise"
+    ],
+    "answer": 1,
+    "explain_es": "'Were + sujeto + to + verbo' es una inversión formal de condicional hipotético (= 'If the government raised')."
+  },
+  {
+    "id": "gr-099",
+    "level": "C1",
+    "sentence": "The cyclist narrowly avoided ___ by a falling branch.",
+    "options": [
+      "to be hit",
+      "hitting",
+      "being hit"
+    ],
+    "answer": 2,
+    "explain_es": "'Avoid' va seguido de -ing, y como el ciclista recibe la acción se usa la forma pasiva: 'being hit'."
+  },
+  {
+    "id": "gr-100",
+    "level": "C1",
+    "sentence": "But for your help, I ___ the deadline.",
+    "options": [
+      "would have missed",
+      "had missed",
+      "will miss"
+    ],
+    "answer": 0,
+    "explain_es": "'But for' significa 'si no hubiera sido por' y aquí va con un resultado pasado irreal: 'would have missed'."
+  },
+  {
+    "id": "gr-101",
+    "level": "A1",
+    "sentence": "A: What did you do yesterday?\nB: I ___ to the cinema with my friends.",
+    "options": [
+      "went",
+      "go",
+      "goes"
+    ],
+    "answer": 0,
+    "explain_es": "'Yesterday' pide pasado simple, y el pasado de 'go' es irregular: 'went'."
+  },
+  {
+    "id": "gr-102",
+    "level": "A1",
+    "sentence": "Kenji can ___ three languages.",
+    "options": [
+      "speaks",
+      "speak",
+      "to speak"
+    ],
+    "answer": 1,
+    "explain_es": "Después de un modal como 'can' va el verbo en forma base, sin -s y sin 'to': 'can speak'."
+  },
+  {
+    "id": "gr-103",
+    "level": "A1",
+    "sentence": "A: How ___ brothers do you have?\nB: Two.",
+    "options": [
+      "much",
+      "many",
+      "often"
+    ],
+    "answer": 1,
+    "explain_es": "'Brothers' es contable y plural, por eso se pregunta 'How many'. 'How much' es para incontables y 'How often' pregunta por la frecuencia."
+  },
+  {
+    "id": "gr-104",
+    "level": "A2",
+    "sentence": "Paolo is very good ___ maths.",
+    "options": [
+      "at",
+      "in",
+      "on"
+    ],
+    "answer": 0,
+    "explain_es": "La expresión fija es 'good at' + algo. Decir 'good in' es un error frecuente por influencia del español."
+  },
+  {
+    "id": "gr-105",
+    "level": "A2",
+    "sentence": "A: It's really cold outside.\nB: Then you should ___ a jacket.",
+    "options": [
+      "to wear",
+      "wearing",
+      "wear"
+    ],
+    "answer": 2,
+    "explain_es": "Después del modal 'should' va el verbo en forma base, sin 'to': 'should wear'."
+  },
+  {
+    "id": "gr-106",
+    "level": "A2",
+    "sentence": "Please switch ___ your phones during the exam.",
+    "options": [
+      "off",
+      "up",
+      "over"
+    ],
+    "answer": 0,
+    "explain_es": "'Switch off' significa apagar un aparato, que es lo lógico durante un examen. 'Switch up' y 'switch over' no tienen ese significado."
+  },
+  {
+    "id": "gr-107",
+    "level": "A2",
+    "sentence": "This book is ___ interesting than the film.",
+    "options": [
+      "most",
+      "much",
+      "more"
+    ],
+    "answer": 2,
+    "explain_es": "Los adjetivos largos como 'interesting' forman el comparativo con 'more ... than'. 'Most' es para el superlativo."
+  },
+  {
+    "id": "gr-108",
+    "level": "A2",
+    "sentence": "We arrived late because there was ___ traffic.",
+    "options": [
+      "a lot of",
+      "many",
+      "a few"
+    ],
+    "answer": 0,
+    "explain_es": "'Traffic' es incontable, así que se usa 'a lot of'. 'Many' y 'a few' solo van con sustantivos contables en plural."
+  },
+  {
+    "id": "gr-109",
+    "level": "B1",
+    "sentence": "A: You look exhausted.\nB: I know. I ___ since six this morning.",
+    "options": [
+      "am working",
+      "was working",
+      "have been working"
+    ],
+    "answer": 2,
+    "explain_es": "Una acción que empezó en el pasado y continúa hasta ahora, con 'since', va en presente perfecto continuo: 'have been working'."
+  },
+  {
+    "id": "gr-110",
+    "level": "B1",
+    "sentence": "This is the town ___ I grew up.",
+    "options": [
+      "which",
+      "who",
+      "where"
+    ],
+    "answer": 2,
+    "explain_es": "'Where' se usa como relativo para lugares cuando no hay preposición al final. 'Which' necesitaría 'in': 'which I grew up in'."
+  },
+  {
+    "id": "gr-111",
+    "level": "B1",
+    "sentence": "I wish I ___ speak French; it would be so useful at work.",
+    "options": [
+      "can",
+      "could",
+      "will"
+    ],
+    "answer": 1,
+    "explain_es": "Para un deseo sobre el presente que no es real se usa 'wish' + pasado: 'I wish I could'."
+  },
+  {
+    "id": "gr-112",
+    "level": "B1",
+    "sentence": "The old town is definitely worth ___.",
+    "options": [
+      "to visit",
+      "visiting",
+      "visit"
+    ],
+    "answer": 1,
+    "explain_es": "La expresión 'be worth' va seguida de -ing: 'worth visiting'."
+  },
+  {
+    "id": "gr-113",
+    "level": "B1",
+    "sentence": "If you heat ice, it ___.",
+    "options": [
+      "melts",
+      "would melt",
+      "melted"
+    ],
+    "answer": 0,
+    "explain_es": "Es un condicional cero (verdad general): 'if' + presente y presente en la otra parte: 'it melts'."
+  },
+  {
+    "id": "gr-114",
+    "level": "B1",
+    "sentence": "They have ___ finished painting the kitchen, so it still smells of paint.",
+    "options": [
+      "just",
+      "yet",
+      "still"
+    ],
+    "answer": 0,
+    "explain_es": "'Just' significa hace muy poco y va entre 'have' y el participio. 'Yet' va al final de frases negativas o preguntas."
+  },
+  {
+    "id": "gr-115",
+    "level": "B1",
+    "sentence": "A: Excuse me, do you know ___?\nB: Yes, it's half past four.",
+    "options": [
+      "what time is it",
+      "what is the time",
+      "what time it is"
+    ],
+    "answer": 2,
+    "explain_es": "Dentro de una pregunta indirecta ('do you know...') se usa el orden de afirmación, sujeto + verbo: 'what time it is'."
+  },
+  {
+    "id": "gr-116",
+    "level": "B2",
+    "sentence": "He's the colleague to ___ I gave the spare keys.",
+    "options": [
+      "who",
+      "which",
+      "whom"
+    ],
+    "answer": 2,
+    "explain_es": "Después de una preposición ('to') se usa 'whom' para personas en registro formal. 'Who' no va tras preposición y 'which' es para cosas."
+  },
+  {
+    "id": "gr-117",
+    "level": "B2",
+    "sentence": "The outdoor concert has been called ___ because of the storm.",
+    "options": [
+      "out",
+      "off",
+      "up"
+    ],
+    "answer": 1,
+    "explain_es": "'Call off' significa cancelar. 'Call out' y 'call up' tienen otros significados, como llamar en voz alta o telefonear."
+  },
+  {
+    "id": "gr-118",
+    "level": "B2",
+    "sentence": "A: Has Diego really quit his job?\nB: Yes, and I'd love to know ___.",
+    "options": [
+      "why did he leave",
+      "why he left",
+      "why he did leave"
+    ],
+    "answer": 1,
+    "explain_es": "En una pregunta indirecta se usa el orden de afirmación, sin auxiliar: 'why he left'."
+  },
+  {
+    "id": "gr-119",
+    "level": "B2",
+    "sentence": "I just can't get used ___ on the left in London.",
+    "options": [
+      "to driving",
+      "to drive",
+      "driving"
+    ],
+    "answer": 0,
+    "explain_es": "'Get used to' significa acostumbrarse, y 'to' es preposición, así que sigue -ing: 'get used to driving'."
+  },
+  {
+    "id": "gr-120",
+    "level": "B2",
+    "sentence": "We'd better ___ now or we'll miss the last train.",
+    "options": [
+      "leave",
+      "to leave",
+      "leaving"
+    ],
+    "answer": 0,
+    "explain_es": "'Had better' ('d better) va seguido del verbo en forma base, sin 'to': 'we'd better leave'."
+  },
+  {
+    "id": "gr-121",
+    "level": "B2",
+    "sentence": "A: Can I borrow your notes from the lecture?\nB: Yes, ___ you give them back tomorrow.",
+    "options": [
+      "unless",
+      "provided",
+      "in case"
+    ],
+    "answer": 1,
+    "explain_es": "'Provided' significa siempre que, con la condición de que. 'Unless' y 'in case' no expresan esa condición."
+  },
+  {
+    "id": "gr-122",
+    "level": "C1",
+    "sentence": "A: The flight's been delayed by three hours.\nB: Typical. We ___ just as well have taken the train.",
+    "options": [
+      "would",
+      "should",
+      "might"
+    ],
+    "answer": 2,
+    "explain_es": "La expresión fija 'might (just) as well' indica que otra opción habría sido igual de buena o mejor."
+  },
+  {
+    "id": "gr-123",
+    "level": "C1",
+    "sentence": "Seldom ___ such a convincing performance from a young actor.",
+    "options": [
+      "I have seen",
+      "have I seen",
+      "I saw"
+    ],
+    "answer": 1,
+    "explain_es": "Los adverbios negativos como 'Seldom' al inicio de la frase exigen inversión: 'have I seen'."
+  },
+  {
+    "id": "gr-124",
+    "level": "C1",
+    "sentence": "The doctor insisted that her patient ___ admitted to hospital immediately.",
+    "options": [
+      "being",
+      "be",
+      "been"
+    ],
+    "answer": 1,
+    "explain_es": "Tras verbos como 'insist' o 'recommend' + 'that' se usa el subjuntivo, que es la forma base: 'that her patient be admitted'."
+  },
+  {
+    "id": "gr-125",
+    "level": "C1",
+    "sentence": "The minister refused to comment, ___ was hardly surprising.",
+    "options": [
+      "that",
+      "what",
+      "which"
+    ],
+    "answer": 2,
+    "explain_es": "'Which' puede referirse a toda la oración anterior (que se negara a comentar). 'That' y 'what' no cumplen esa función después de una coma."
+  },
+  {
+    "id": "gr-126",
+    "level": "A1",
+    "sentence": "The keys are ___ the table, next to your phone.",
+    "options": [
+      "in",
+      "at",
+      "on"
+    ],
+    "answer": 2,
+    "explain_es": "Para algo apoyado sobre una superficie se usa 'on': 'on the table'. 'In' indica dentro de algo."
+  },
+  {
+    "id": "gr-127",
+    "level": "A1",
+    "sentence": "A: These shoes are really nice. How much ___ they?\nB: Eighty dollars.",
+    "options": [
+      "are",
+      "is",
+      "do"
+    ],
+    "answer": 0,
+    "explain_es": "'They' (los zapatos) es plural, así que el verbo es 'are': 'How much are they?'. 'Is' sería para un solo objeto."
+  },
+  {
+    "id": "gr-128",
+    "level": "A2",
+    "sentence": "A: This box is really heavy.\nB: Don't worry, I ___ carry it for you.",
+    "options": [
+      "am",
+      "do",
+      "will"
+    ],
+    "answer": 2,
+    "explain_es": "Para un ofrecimiento o una decisión espontánea en el momento de hablar se usa 'will'. 'I am carry' y 'I do carry' no son correctos aquí."
+  },
+  {
+    "id": "gr-129",
+    "level": "A2",
+    "sentence": "Every student ___ a laptop for this course.",
+    "options": [
+      "needs",
+      "need",
+      "are needing"
+    ],
+    "answer": 0,
+    "explain_es": "'Every' va con un sustantivo singular y el verbo en singular: 'every student needs'."
+  },
+  {
+    "id": "gr-130",
+    "level": "A2",
+    "sentence": "Ravi has ___ his keys, so he can't get into the house.",
+    "options": [
+      "lost",
+      "lose",
+      "losing"
+    ],
+    "answer": 0,
+    "explain_es": "El presente perfecto se forma con 'has' + participio pasado. El participio de 'lose' es 'lost'."
+  },
+  {
+    "id": "gr-131",
+    "level": "A2",
+    "sentence": "A: How long does it take to get ___ the airport?\nB: About forty minutes by taxi.",
+    "options": [
+      "at",
+      "in",
+      "to"
+    ],
+    "answer": 2,
+    "explain_es": "Con verbos de movimiento como 'get' se usa 'to' para indicar el destino: 'get to the airport'. 'At' indica estar en un lugar, no ir hacia él."
+  },
+  {
+    "id": "gr-132",
+    "level": "A2",
+    "sentence": "My grandmother ___ born in 1948.",
+    "options": [
+      "is",
+      "was",
+      "were"
+    ],
+    "answer": 1,
+    "explain_es": "En inglés 'be born' es pasivo y se usa en pasado: 'was born'. Con 'my grandmother' (singular) es 'was', no 'were'."
+  },
+  {
+    "id": "gr-133",
+    "level": "B1",
+    "sentence": "A: See you next Friday, then!\nB: Great, I'm really looking forward ___ you.",
+    "options": [
+      "to see",
+      "seeing",
+      "to seeing"
+    ],
+    "answer": 2,
+    "explain_es": "En 'look forward to', 'to' es preposición, por lo que sigue un verbo en -ing: 'looking forward to seeing'."
+  },
+  {
+    "id": "gr-134",
+    "level": "B1",
+    "sentence": "My brother is ___ than me at tennis, but I'm faster.",
+    "options": [
+      "much better",
+      "more better",
+      "much good"
+    ],
+    "answer": 0,
+    "explain_es": "'Better' ya es comparativo, así que no lleva 'more'. Para intensificarlo se usa 'much': 'much better'."
+  },
+  {
+    "id": "gr-135",
+    "level": "B1",
+    "sentence": "The film was ___ long that half the audience left early.",
+    "options": [
+      "such",
+      "too",
+      "so"
+    ],
+    "answer": 2,
+    "explain_es": "'So' + adjetivo + 'that' expresa causa y consecuencia: 'so long that'. 'Too' no se combina con 'that' en esta estructura."
+  },
+  {
+    "id": "gr-136",
+    "level": "B1",
+    "sentence": "We ___ to the new office next month; the contract is already signed.",
+    "options": [
+      "moved",
+      "are moving",
+      "have moved"
+    ],
+    "answer": 1,
+    "explain_es": "El presente continuo expresa planes futuros ya organizados, como una mudanza con contrato firmado."
+  },
+  {
+    "id": "gr-137",
+    "level": "B1",
+    "sentence": "Let's go for a walk along the river, ___?",
+    "options": [
+      "will we",
+      "shall we",
+      "do we"
+    ],
+    "answer": 1,
+    "explain_es": "La 'question tag' de una frase que empieza con 'Let's' es siempre 'shall we?'."
+  },
+  {
+    "id": "gr-138",
+    "level": "B1",
+    "sentence": "Everybody ___ the news by now.",
+    "options": [
+      "has heard",
+      "have heard",
+      "hear"
+    ],
+    "answer": 0,
+    "explain_es": "'Everybody' toma el verbo en singular, y 'by now' pide presente perfecto: 'has heard'."
+  },
+  {
+    "id": "gr-139",
+    "level": "B1",
+    "sentence": "I need to buy ___ new furniture for my flat.",
+    "options": [
+      "a",
+      "many",
+      "some"
+    ],
+    "answer": 2,
+    "explain_es": "'Furniture' es incontable en inglés, así que no lleva 'a' ni 'many'; se usa 'some'."
+  },
+  {
+    "id": "gr-140",
+    "level": "B1",
+    "sentence": "A: Shall I bring anything to the barbecue?\nB: No, you ___. We've got everything we need.",
+    "options": [
+      "mustn't",
+      "needn't",
+      "can't"
+    ],
+    "answer": 1,
+    "explain_es": "'Needn't' indica que algo no es necesario. 'Mustn't' sería una prohibición y 'can't' una imposibilidad, que no encajan aquí."
+  },
+  {
+    "id": "gr-141",
+    "level": "B2",
+    "sentence": "All the documents need to be ___ before Friday.",
+    "options": [
+      "signing",
+      "sign",
+      "signed"
+    ],
+    "answer": 2,
+    "explain_es": "'Need to be' + participio es un infinitivo pasivo: los documentos tienen que ser firmados. Por eso 'signed'."
+  },
+  {
+    "id": "gr-142",
+    "level": "B2",
+    "sentence": "The exam was ___ easier than I'd expected.",
+    "options": [
+      "very",
+      "far",
+      "more"
+    ],
+    "answer": 1,
+    "explain_es": "Para intensificar un comparativo se usa 'far' o 'much': 'far easier'. 'Very' no modifica comparativos y 'more easier' es un doble comparativo."
+  },
+  {
+    "id": "gr-143",
+    "level": "B2",
+    "sentence": "Andrés was the last person ___ the building that night.",
+    "options": [
+      "leave",
+      "to leave",
+      "leaves"
+    ],
+    "answer": 1,
+    "explain_es": "Después de 'the first', 'the last' o 'the only' + sustantivo se suele usar el infinitivo con 'to': 'the last person to leave'."
+  },
+  {
+    "id": "gr-144",
+    "level": "B2",
+    "sentence": "I wish you ___ interrupting me all the time; it's really annoying.",
+    "options": [
+      "stop",
+      "will stop",
+      "would stop"
+    ],
+    "answer": 2,
+    "explain_es": "'Wish' + 'would' expresa una queja sobre el comportamiento de otra persona que quisiéramos que cambiara."
+  },
+  {
+    "id": "gr-145",
+    "level": "B2",
+    "sentence": "Supposing you ___ the lottery, what would you do first?",
+    "options": [
+      "win",
+      "would win",
+      "won"
+    ],
+    "answer": 2,
+    "explain_es": "'Supposing' funciona como 'if' en un segundo condicional, así que va con pasado: 'supposing you won'."
+  },
+  {
+    "id": "gr-146",
+    "level": "B2",
+    "sentence": "A: Why are you taking the stairs?\nB: The lift is ___ order again.",
+    "options": [
+      "out of",
+      "off",
+      "without"
+    ],
+    "answer": 0,
+    "explain_es": "La expresión fija 'out of order' significa averiado o fuera de servicio."
+  },
+  {
+    "id": "gr-147",
+    "level": "C1",
+    "sentence": "___ as it may seem, the plan actually worked.",
+    "options": [
+      "Strangely",
+      "Strange",
+      "So strange"
+    ],
+    "answer": 1,
+    "explain_es": "La estructura concesiva 'adjetivo + as + sujeto + verbo' significa 'por extraño que parezca': 'Strange as it may seem'."
+  },
+  {
+    "id": "gr-148",
+    "level": "C1",
+    "sentence": "A: Why did you turn down the offer?\nB: Frankly, the salary didn't make ___ for the long commute.",
+    "options": [
+      "out",
+      "up",
+      "over"
+    ],
+    "answer": 1,
+    "explain_es": "'Make up for' significa compensar: el salario no compensaba el largo trayecto."
+  },
+  {
+    "id": "gr-149",
+    "level": "C1",
+    "sentence": "Should you ___ any further assistance, please do not hesitate to contact us.",
+    "options": [
+      "require",
+      "required",
+      "requiring"
+    ],
+    "answer": 0,
+    "explain_es": "'Should you' es una inversión formal de 'If you should', y va seguida del verbo en forma base: 'Should you require'."
+  },
+  {
+    "id": "gr-150",
+    "level": "C1",
+    "sentence": "Despite ___ warned several times, he kept making the same mistake.",
+    "options": [
+      "having been",
+      "he had been",
+      "to have been"
+    ],
+    "answer": 0,
+    "explain_es": "'Despite' va con -ing, y como él recibió las advertencias antes se usa el gerundio perfecto pasivo: 'having been warned'."
+  }
+]

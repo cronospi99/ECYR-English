@@ -77,6 +77,7 @@ export const router = createBrowserRouter([
       { path: 'itep/:task?', element: page(() => import('./features/itep/ItepPage')) },
       { path: 'linguaskill/:task?', element: page(() => import('./features/linguaskill/LinguaskillPage')) },
       { path: 'gep/:level?/:part?', element: page(() => import('./features/gep/GepPage')) },
+      { path: 'aptis/:part?', element: page(() => import('./features/aptis/AptisPage')) },
       { path: 'international', element: page(() => import('./features/international/InternationalExamsPage')) },
       { path: 'legal', element: page(() => import('./features/legal/LegalPage')) },
       { path: 'progress', element: page(() => import('./features/progress/ProgressPage')) },

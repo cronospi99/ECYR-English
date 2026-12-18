@@ -1,0 +1,549 @@
+[
+  {
+    "id": "wr-001",
+    "club": "Hill Walkers Club",
+    "part1": {
+      "questions": [
+        "How often do you exercise?",
+        "What is your favourite season?",
+        "What do you usually take on a walk?",
+        "How do you travel to work?",
+        "What time do you get up at weekends?"
+      ],
+      "models": [
+        "Three times a week.",
+        "Autumn, because it’s cool.",
+        "Water, snacks and a map.",
+        "By bus, usually.",
+        "Around eight o’clock."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us why you want to join the Hill Walkers Club. Write in sentences. Use 20–30 words.",
+      "model": "I want to join because I love being outdoors. I usually walk alone, so I would like to meet new people and discover routes near the city."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Aiko",
+          "text": "Hi and welcome to the club! What is the most beautiful place you have ever walked in? What did you like about it?"
+        },
+        {
+          "from": "Tomás",
+          "text": "Do you prefer walking with a big group or with just one or two friends? Tell us why."
+        },
+        {
+          "from": "Grace",
+          "text": "What advice would you give to someone who has never been on a long walk before? Any tips are welcome!"
+        }
+      ],
+      "models": [
+        "Last year I hiked to a lake high in the Colombian mountains near my hometown. I loved it because the water was incredibly blue and the silence was amazing. It was hard work, but definitely worth it.",
+        "I prefer small groups of three or four people. It is easier to have real conversations, and we can stop whenever we want. However, a bigger group is safer on long or difficult routes.",
+        "I would tell them to start with short, flat routes and build up their fitness slowly. Comfortable boots are essential, and they should always carry enough water, some food and a warm jacket."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Hill Walkers Club. You have received this email from the club secretary:\n\nDear members,\nWe regret to inform you that next month’s weekend trip to Snowdonia has been cancelled because our transport company has closed. Instead, we will organise a one-day walk in the local hills. Unfortunately, the £40 deposit you paid cannot be returned, but it will be used for future club activities.\nBest wishes,\nHelen Price, Club Secretary",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a member of the club. Write about your feelings and what you are going to do. Write 40–50 words.",
+        "model": "Hi Sam,\nDid you see Helen’s email? I’m so disappointed that the Snowdonia trip is off. I’d been looking forward to it for months! And losing the £40 deposit is really annoying. I’m going to write to Helen about it. Fancy planning our own trip instead?\nLuis"
+      },
+      "formal": {
+        "prompt": "Write an email to the club secretary. Write about your feelings and what you think the club should do. Write 120–150 words.",
+        "model": "Dear Ms Price,\n\nI am writing about the cancellation of next month’s weekend trip to Snowdonia. I fully understand that the club could not prevent the closure of the transport company. However, I was very disappointed by the news, as many members had already booked time off work for this trip.\n\nWhat concerns me most is the decision to keep our £40 deposits. Some members may not be able to take part in future activities, so I believe they should be offered a refund. Alternatively, the money could be used to hire a minibus from another company, so that the trip can go ahead at a later date.\n\nI would also suggest informing members about changes more quickly in future. I hope you will consider these ideas, and I look forward to your reply.\n\nYours sincerely,\nLuis Ramírez"
+      }
+    },
+    "useful": [
+      "Hi Sam, / Dear Ms Price, (informal vs formal opening)",
+      "Did you see the email about…?",
+      "I’m so disappointed that…",
+      "Fancy (doing)… instead?",
+      "I am writing about…",
+      "I fully understand that… However,…",
+      "What concerns me most is…",
+      "I believe they should be offered a refund.",
+      "Alternatively,…",
+      "I look forward to your reply.",
+      "Yours sincerely, (when you know the person’s name)"
+    ]
+  },
+  {
+    "id": "wr-002",
+    "club": "Lens & Light Photography Club",
+    "part1": {
+      "questions": [
+        "What kind of photos do you like taking?",
+        "What do you use to take photos?",
+        "When are you usually free?",
+        "What is your favourite colour?",
+        "Where do you live?"
+      ],
+      "models": [
+        "Street and nature photos.",
+        "My phone and a camera.",
+        "Weekday evenings and Sundays.",
+        "Green.",
+        "In a flat downtown."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us about your experience of photography. Write in sentences. Use 20–30 words.",
+      "model": "I started taking photos with my phone two years ago. I mostly photograph people in markets, but I want to learn how to use a real camera properly."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Mei",
+          "text": "Welcome to the club! Which photo or photographer has inspired you the most? I’d love to know why."
+        },
+        {
+          "from": "Kwame",
+          "text": "Are phone cameras good enough these days, or is it still worth buying an expensive camera? What’s your view?"
+        },
+        {
+          "from": "Sofía",
+          "text": "We’re planning a group photo walk next month. Which part of the city should we go to, and why?"
+        }
+      ],
+      "models": [
+        "My grandfather’s old black-and-white photos of Bogotá inspired me most. He photographed street sellers, buses and families in the 1970s. Looking at them, I realised that ordinary moments become precious history after a few decades.",
+        "For most people, phone cameras are more than good enough, especially in daylight. However, if you want to photograph wildlife, sport or night scenes, a proper camera with interchangeable lenses still makes a huge difference.",
+        "I’d suggest the old market area early on a Saturday morning. The light is soft, the stalls are full of colourful fruit and flowers, and the traders are usually happy to be photographed if you ask politely."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Lens & Light Photography Club. You have received this email from the club secretary:\n\nDear members,\nFrom next month, our fortnightly meetings will move from the Central Library to the Oakfield Community Centre, on the edge of town. Meetings will now start at 8 pm instead of 6.30 pm, and there will be a room charge of £3 per member per session. We apologise for any inconvenience.\nKind regards,\nDaniel Osei, Club Secretary",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a member of the club. Write about your feelings and what you are going to do. Write 40–50 words.",
+        "model": "Hi Mei,\nHave you read Daniel’s email? The new venue is miles from my flat, and there aren’t any buses back after ten. Starting at eight is far too late for me as well! Could you give me a lift sometimes? I’d pay for petrol.\nAna"
+      },
+      "formal": {
+        "prompt": "Write an email to the club secretary. Write about your feelings and suggest what the club could do. Write 120–150 words.",
+        "model": "Dear Mr Osei,\n\nI am writing about the recent changes to our meetings. While I understand that the library may no longer be available, I am concerned that the new arrangements will make it difficult for many members to attend.\n\nFirstly, the Oakfield Community Centre is poorly served by public transport, especially late in the evening. Since meetings will now start at 8 pm, members without a car may have no safe way of getting home. Secondly, the new room charge may discourage students and retired members.\n\nI would like to suggest two alternatives. The club could ask local cafés or the university whether they have a free room, or we could organise car-sharing for those who need it.\n\nI would be grateful if you could raise these points at the next committee meeting.\n\nYours sincerely,\nAna Morales"
+      }
+    },
+    "useful": [
+      "Have you read…’s email?",
+      "The new venue is miles from my flat.",
+      "Could you give me a lift sometimes?",
+      "I am writing about the recent changes to…",
+      "While I understand that…, I am concerned that…",
+      "Firstly,… Secondly,…",
+      "…is poorly served by public transport.",
+      "I would like to suggest two alternatives.",
+      "I would be grateful if you could…",
+      "Kind regards, / Yours sincerely,"
+    ]
+  },
+  {
+    "id": "wr-003",
+    "club": "Riverside Book Club",
+    "part1": {
+      "questions": [
+        "How many books do you read a year?",
+        "What kind of books do you like?",
+        "Where do you usually read?",
+        "Do you prefer paper books or e-books?",
+        "What is your favourite day of the week?"
+      ],
+      "models": [
+        "About ten.",
+        "Crime novels and biographies.",
+        "On the bus.",
+        "Paper books, definitely.",
+        "Friday."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us about the last book you enjoyed. Write in sentences. Use 20–30 words.",
+      "model": "The last book I enjoyed was a detective novel set in Mexico City. The story was exciting, and I couldn’t stop reading until I finished it."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Daniel",
+          "text": "Hi there! Which book would you recommend for our club to read next, and why do you think we’d enjoy it?"
+        },
+        {
+          "from": "Fatima",
+          "text": "Is it better to read a book before watching the film version, or the other way round? Why do you think so?"
+        },
+        {
+          "from": "Lucía",
+          "text": "How do you find time to read when life is so busy? Do you have any tips for the rest of us?"
+        }
+      ],
+      "models": [
+        "I’d recommend ‘Love in the Time of Cholera’ by Gabriel García Márquez. It’s a long but beautiful love story, and it would give us plenty to discuss, from the characters’ choices to life in a Caribbean city.",
+        "I always try to read the book first. When I read, I create the characters and places in my own imagination. If I watch the film first, I can only picture the actors’ faces.",
+        "I read for twenty minutes every night before bed instead of looking at my phone. I also listen to audiobooks on the bus to work. Small habits like these add up to several books a month."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Riverside Book Club. You have received this email from the club secretary:\n\nDear members,\nFollowing last week’s committee meeting, two changes will come into effect in January. Firstly, the committee will choose all the books for the year, instead of members voting each month. Secondly, the annual membership fee will rise from £20 to £45, in order to pay for visits from professional authors.\nBest regards,\nRachel Kim, Club Secretary",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a member of the club. Write about your feelings and what you would like to do. Write 40–50 words.",
+        "model": "Hi Fatima,\nCan you believe the fee is more than doubling? Author visits sound nice, but I’d rather keep it cheap. And I’ll miss voting for the books. That was the best part! Shall we suggest a members’ meeting? Let me know what you think.\nCarlos"
+      },
+      "formal": {
+        "prompt": "Write an email to the club secretary. Give your opinion of the changes and make suggestions. Write 120–150 words.",
+        "model": "Dear Ms Kim,\n\nI am writing in response to your email about the changes planned for January. Although I appreciate the committee’s efforts to improve the club, I have serious doubts about both decisions.\n\nChoosing books together has always been one of the most enjoyable parts of our meetings. If members can no longer vote, I am afraid many will feel less involved. Perhaps the committee could prepare a shortlist and let members make the final choice.\n\nAs for the fee, more than doubling it seems excessive, particularly for students and pensioners. Instead, author visits could be funded through a small charge for those who attend, or with support from local bookshops.\n\nI would appreciate it if these suggestions could be discussed before the changes are introduced.\n\nYours sincerely,\nCarlos Mendoza"
+      }
+    },
+    "useful": [
+      "Can you believe…?",
+      "I’d rather… (+ infinitive without to)",
+      "Shall we suggest…?",
+      "Let me know what you think.",
+      "I am writing in response to your email about…",
+      "Although I appreciate…, I have serious doubts about…",
+      "I am afraid many members will…",
+      "Perhaps the committee could…",
+      "As for the fee,…",
+      "…seems excessive, particularly for…",
+      "I would appreciate it if…"
+    ]
+  },
+  {
+    "id": "wr-004",
+    "club": "Green Hands Volunteer Group",
+    "part1": {
+      "questions": [
+        "What do you do?",
+        "How much free time do you have?",
+        "Do you have a garden?",
+        "What is your favourite flower?",
+        "How did you hear about us?"
+      ],
+      "models": [
+        "I’m a nurse.",
+        "A few hours a week.",
+        "No, just a balcony.",
+        "Sunflowers.",
+        "From a friend."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us why you want to volunteer with Green Hands. Write in sentences. Use 20–30 words.",
+      "model": "I want to do something useful for my neighbourhood in my free time. I also enjoy working outside, and I would love to learn more about growing vegetables."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Priya",
+          "text": "Welcome! What environmental problem worries you most in our city, and what can ordinary people do about it?"
+        },
+        {
+          "from": "Mateo",
+          "text": "Have you ever done any volunteering before? Tell us a bit about what you did and how it went."
+        },
+        {
+          "from": "Hannah",
+          "text": "We’d love more young people to get involved. What do you think would attract them to a group like ours?"
+        }
+      ],
+      "models": [
+        "Plastic waste worries me most. You see bottles and bags everywhere, even in the river. Ordinary people can carry reusable bags and bottles, separate their rubbish properly and join clean-up days like ours.",
+        "Yes, when I was at university I taught basic English to children in a community centre every Saturday. It was tiring at times, but seeing the kids gain confidence was one of the best experiences of my life.",
+        "Young people spend a lot of time online, so we should share short videos of our projects on social media. We could also offer certificates for volunteering hours, which look great on a CV."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Green Hands Volunteer Group. You have received this email from the volunteer coordinator:\n\nDear volunteers,\nI am sorry to tell you that the city council has decided to use half of the Elm Street community garden to build a car park. Work will begin in March. As a result, there will be space for fewer vegetable beds, and our Saturday sessions will move to Wednesday mornings, when there is less traffic on site.\nBest wishes,\nGrace Mwangi, Volunteer Coordinator",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a volunteer. Write about your feelings and what you are going to do. Write 40–50 words.",
+        "model": "Hi Mateo,\nI’ve just read Grace’s email and I’m really upset. Losing half the garden for a car park is crazy! Also, I work on Wednesday mornings, so I won’t be able to come any more. Shall we start a petition? Call me tonight.\nSara"
+      },
+      "formal": {
+        "prompt": "Write an email to the volunteer coordinator. Write about your feelings and suggest what the group should do. Write 120–150 words.",
+        "model": "Dear Ms Mwangi,\n\nThank you for letting us know about the council’s decision. I was extremely disappointed to hear that half of the garden will be replaced by a car park, as it is one of the few green spaces left in our area.\n\nI believe the group should not simply accept this decision. We could collect signatures from local residents and invite a council representative to visit the garden, so that they can see how many families benefit from it.\n\nI am also concerned about moving our sessions to Wednesday mornings. Most volunteers work or study during the week, so attendance is likely to fall sharply. Would it be possible to keep at least one weekend session each month?\n\nI would be happy to help organise a petition if needed.\n\nYours sincerely,\nSara Lindqvist"
+      }
+    },
+    "useful": [
+      "I’ve just read… and I’m really upset.",
+      "…is crazy! (informal reaction)",
+      "Shall we start a petition?",
+      "Thank you for letting us know about…",
+      "I was extremely disappointed to hear that…",
+      "I believe the group should not simply accept…",
+      "…so that they can see…",
+      "Attendance is likely to fall sharply.",
+      "Would it be possible to…?",
+      "I would be happy to help…"
+    ]
+  },
+  {
+    "id": "wr-005",
+    "club": "Pedal Power Cycling Club",
+    "part1": {
+      "questions": [
+        "Do you have your own bike?",
+        "How far can you cycle?",
+        "What do you eat before exercise?",
+        "Which day suits you best?",
+        "What sport do you like watching?"
+      ],
+      "models": [
+        "Yes, a road bike.",
+        "About forty kilometres.",
+        "A banana and oats.",
+        "Sunday mornings.",
+        "Football and cycling."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us about your cycling experience and what you hope to achieve with the club. Write in sentences. Use 20–30 words.",
+      "model": "I have cycled to work every day for three years. Now I want to try longer rides at weekends and maybe take part in a charity race next summer."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Jonas",
+          "text": "What’s the best bike ride you have ever done? Tell us where it was and what made it so special."
+        },
+        {
+          "from": "Camila",
+          "text": "Lots of people say cycling in the city is too dangerous. Do you agree with them? Why or why not?"
+        },
+        {
+          "from": "Ravi",
+          "text": "How do you stay motivated to train when the weather is cold or rainy? I find it really hard!"
+        }
+      ],
+      "models": [
+        "My best ride was along the coast road near Santa Marta with my cousins. We started at sunrise, stopped for fresh juice in a fishing village and finished with a swim. The views were unforgettable.",
+        "Partly. Some busy roads are really dangerous, especially at rush hour. However, cycling becomes much safer when cities build separate bike lanes and cyclists wear helmets, use lights and follow the traffic rules.",
+        "I find it hard too! What helps me is arranging to ride with a friend, because then I can’t cancel easily. On really wet days, I do a short workout at home instead of skipping training completely."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Pedal Power Cycling Club. You have received this email from the club secretary:\n\nDear members,\nTo improve our image and safety, all riders will need to wear the official club jersey on group rides from 1 May. Jerseys can be bought from the club for £55. In addition, Sunday rides will start at 6.30 am instead of 8 am, to avoid heavy traffic.\nThanks for your understanding,\nMarco Bianchi, Club Secretary",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a member of the club. Write about your feelings and what you would like to do. Write 40–50 words.",
+        "model": "Hey Camila,\nDid you see Marco’s email? £55 for a jersey is a lot, especially when I already have good cycling clothes. And 6.30 on a Sunday? I’ll never make it! Do you think we could suggest a cheaper option? Let’s talk on Saturday.\nTom"
+      },
+      "formal": {
+        "prompt": "Write an email to the club secretary. Write about your feelings and suggest alternatives. Write 120–150 words.",
+        "model": "Dear Mr Bianchi,\n\nI am writing regarding the changes to our group rides announced in your recent email. I understand that the committee wants to improve safety, and I agree that this is important. However, I would like to raise two concerns.\n\nFirstly, £55 is a considerable amount for many members, particularly students and those who have only just joined. Bright reflective vests would make riders equally visible at a fraction of the cost. Alternatively, the club could look for a local sponsor to reduce the price of the jerseys.\n\nSecondly, starting at 6.30 am may be difficult for members with young children or long working weeks. Perhaps the club could offer two start times, one early and one at the usual time.\n\nI hope these suggestions will be helpful.\n\nYours sincerely,\nTom Fischer"
+      }
+    },
+    "useful": [
+      "Hey + name, (very informal opening)",
+      "…is a lot, especially when…",
+      "I’ll never make it!",
+      "Do you think we could suggest…?",
+      "I am writing regarding…",
+      "I agree that this is important. However,…",
+      "I would like to raise two concerns.",
+      "…a considerable amount for many members",
+      "…at a fraction of the cost",
+      "Perhaps the club could offer…",
+      "I hope these suggestions will be helpful."
+    ]
+  },
+  {
+    "id": "wr-006",
+    "club": "Talk Together Language Exchange",
+    "part1": {
+      "questions": [
+        "What is your first language?",
+        "Which language do you want to practise?",
+        "How long have you studied it?",
+        "What do you like doing at weekends?",
+        "What is your favourite English word?"
+      ],
+      "models": [
+        "Spanish.",
+        "English, and some French.",
+        "For about three years.",
+        "Going to the cinema.",
+        "Probably ‘cosy’."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us why you want to improve your language skills. Write in sentences. Use 20–30 words.",
+      "model": "I need English for my job because I often write emails to clients abroad. I also want to feel more confident when I travel and meet new people."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Yuki",
+          "text": "What’s the most difficult thing for you when you speak another language? How do you deal with it?"
+        },
+        {
+          "from": "Pierre",
+          "text": "Could you tell us about a typical dish from your country? I’d love to try something new this month!"
+        },
+        {
+          "from": "Amira",
+          "text": "Have you ever had a funny misunderstanding because of a language mistake? Please share the story. I need a laugh!"
+        }
+      ],
+      "models": [
+        "The hardest thing for me is understanding people who speak very fast. When that happens, I politely ask them to repeat or slow down. I also watch series with English subtitles to train my ear.",
+        "You should definitely try ajiaco, a chicken and potato soup from Bogotá. It’s flavoured with a herb called guascas and served with cream, capers, avocado and rice. It’s perfect on a cold, rainy day.",
+        "Yes! In Canada I told my host family I was ‘constipated’ when I meant I had a cold, because ‘constipado’ means that in Spanish. They looked worried and gave me some strange medicine! We still laugh about it."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Talk Together Language Exchange. You have received this email from the club organiser:\n\nDear members,\nBecause the Lemon Tree Café is closing for renovation, all our language exchange sessions will take place online by video call from next month. Partners will no longer choose each other. Instead, our new app will match members at random every week. Sessions will remain free.\nKind regards,\nJin-woo Park, Club Organiser",
+      "informal": {
+        "prompt": "Write an email to your language partner, who is also a member of the club. Write about your feelings and what you would like to do. Write 40–50 words.",
+        "model": "Hi Yuki,\nWhat a shame about the café! I really enjoyed our chats there over coffee. Online sessions aren’t the same, and I’m not sure about random partners either. I’d love to keep practising with you. Shall we meet in person anyway, maybe in the park?\nElena"
+      },
+      "formal": {
+        "prompt": "Write an email to the club organiser. Write about your feelings and make suggestions. Write 120–150 words.",
+        "model": "Dear Mr Park,\n\nThank you for informing us about the changes to our sessions. I appreciate that the closure of the café is beyond the club’s control, and I am glad that the sessions will remain free.\n\nHowever, I would like to share some concerns. Many members joined the club precisely to practise speaking face to face, which is very different from talking on a screen. In addition, older members may find video calls difficult to use.\n\nI also feel that random matching every week could be a problem. It takes time to feel comfortable with a partner, and regular pairs tend to make much more progress.\n\nMay I suggest that we look for a temporary venue, such as the public library, and allow members to keep their current partners if they wish?\n\nYours sincerely,\nElena Vargas"
+      }
+    },
+    "useful": [
+      "What a shame about…!",
+      "…aren’t the same.",
+      "I’m not sure about… either.",
+      "Shall we meet in person anyway?",
+      "Thank you for informing us about…",
+      "I appreciate that… is beyond the club’s control.",
+      "However, I would like to share some concerns.",
+      "In addition,…",
+      "I also feel that… could be a problem.",
+      "May I suggest that…?"
+    ]
+  },
+  {
+    "id": "wr-007",
+    "club": "Saturday Kitchen Cookery School",
+    "part1": {
+      "questions": [
+        "Can you cook?",
+        "What did you have for breakfast today?",
+        "Do you have any food allergies?",
+        "Who usually cooks in your home?",
+        "What is your favourite fruit?"
+      ],
+      "models": [
+        "Yes, simple dishes.",
+        "Eggs and arepas.",
+        "No, none.",
+        "My dad, mostly.",
+        "Mango."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us what you would like to learn in our cooking classes. Write in sentences. Use 20–30 words.",
+      "model": "I would like to learn how to cook healthy meals quickly after work. I am also interested in baking bread and making traditional dishes from other countries."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Giulia",
+          "text": "Which dish from your country would you like to teach the group? Can you tell us how it’s made?"
+        },
+        {
+          "from": "Ben",
+          "text": "Do you think cooking should be taught in schools? Why or why not? I’d be interested to hear your opinion."
+        },
+        {
+          "from": "Nadia",
+          "text": "What’s the worst cooking disaster you’ve ever had in the kitchen? Don’t worry, we’ve all had at least one!"
+        }
+      ],
+      "models": [
+        "I’d teach the group how to make arepas. You mix pre-cooked corn flour with warm water, salt and a little butter, then shape small round cakes and cook them on a hot pan until golden.",
+        "Absolutely. Many young people leave home without knowing how to prepare a simple meal, so they depend on fast food. Cooking lessons would teach them about nutrition and budgeting, which are useful skills for life.",
+        "For my mum’s birthday, I tried to bake a chocolate cake without a recipe. I forgot the baking powder, so it came out completely flat and hard. We ended up eating ice cream instead!"
+      ]
+    },
+    "part4": {
+      "situation": "You are a student at the Saturday Kitchen Cookery School. You have received this email from the course manager:\n\nDear students,\nDue to high demand, from next term each class will have 20 students instead of 10, and students will share cooking stations in pairs. Also, because food prices have risen, students will need to bring their own ingredients to every class. The course fee will stay the same.\nBest wishes,\nLaura Chen, Course Manager",
+      "informal": {
+        "prompt": "Write an email to your friend, who is in the same class. Write about your feelings and what you are going to do. Write 40–50 words.",
+        "model": "Hi Nadia,\nHave you seen Laura’s email? Twenty people in that small kitchen will be chaos! And buying our own ingredients means the course will cost much more. I’m thinking of asking for a discount. Do you want to write to her together?\nJavier"
+      },
+      "formal": {
+        "prompt": "Write an email to the course manager. Explain your concerns and suggest what the school could do. Write 120–150 words.",
+        "model": "Dear Ms Chen,\n\nI am writing to express my concern about the changes planned for next term. I have really enjoyed the course so far, mainly because of the personal attention we receive in small groups.\n\nWith twenty students in the kitchen, I am worried that the teacher will not have enough time to help each of us, and that sharing stations could be unsafe when people are working with knives and hot oil.\n\nMoreover, asking students to buy their own ingredients while keeping the fee the same seems unfair, since our total costs will rise considerably. I would suggest either reducing the fee or continuing to provide basic ingredients, such as oil, flour and spices.\n\nI would be grateful if you could reconsider these decisions.\n\nYours sincerely,\nJavier Ortiz"
+      }
+    },
+    "useful": [
+      "Have you seen…’s email?",
+      "…will be chaos!",
+      "I’m thinking of (+ -ing)…",
+      "Do you want to… together?",
+      "I am writing to express my concern about…",
+      "I am worried that…",
+      "Moreover,…",
+      "…seems unfair, since…",
+      "I would suggest either… or…",
+      "I would be grateful if you could reconsider…"
+    ]
+  },
+  {
+    "id": "wr-008",
+    "club": "Silver Screen Film Society",
+    "part1": {
+      "questions": [
+        "How often do you go to the cinema?",
+        "What kind of films do you like?",
+        "Who is your favourite actor?",
+        "Where do you usually watch films?",
+        "What is your favourite snack?"
+      ],
+      "models": [
+        "Twice a month.",
+        "Thrillers and documentaries.",
+        "Gael García Bernal.",
+        "At home, on my laptop.",
+        "Popcorn, of course."
+      ]
+    },
+    "part2": {
+      "prompt": "Please tell us about a film you love and explain why. Write in sentences. Use 20–30 words.",
+      "model": "I love ‘Coco’ because it shows Mexican traditions in a beautiful, colourful way. The music is fantastic, and the story about family always makes me cry."
+    },
+    "part3": {
+      "questions": [
+        {
+          "from": "Kenji",
+          "text": "Which film do you think everyone should see at least once in their life? What makes it so special?"
+        },
+        {
+          "from": "Valentina",
+          "text": "Do you think streaming services are killing cinemas? I’d love to know what you think about it."
+        },
+        {
+          "from": "Oscar",
+          "text": "This year we want to show films from different countries. Which country’s cinema should we start with, and why?"
+        }
+      ],
+      "models": [
+        "Everyone should see ‘Central Station’, a Brazilian film about a lonely woman who helps a young boy find his father. It’s simple and moving, and it shows how kindness can change two people’s lives.",
+        "Not completely. Streaming is convenient and cheap, so people go to the cinema less often. However, nothing compares with a big screen and great sound, so I think cinemas will survive by offering special experiences.",
+        "I’d start with South Korea. Korean directors make thrillers, comedies and family dramas that are surprising and very well made, and many of them deal with social issues that people everywhere can relate to."
+      ]
+    },
+    "part4": {
+      "situation": "You are a member of the Silver Screen Film Society. You have received this email from the society secretary:\n\nDear members,\nDue to cuts in our funding, we have had to cancel this year’s Short Film Festival. In addition, screenings will now take place once a month instead of every week, and the ticket price for members will increase from £4 to £7. We apologise for any disappointment.\nRegards,\nPeter Lund, Society Secretary",
+      "informal": {
+        "prompt": "Write an email to your friend, who is also a member of the society. Write about your feelings and what you would like to do. Write 40–50 words.",
+        "model": "Hi Oscar,\nI’m gutted about the festival! It was the highlight of my year. Only one film a month and £7 a ticket? That’s not much of a film society any more. Maybe we could organise our own small screenings at home. What do you reckon?\nMaya"
+      },
+      "formal": {
+        "prompt": "Write an email to the society secretary. Give your opinion and suggest some alternatives. Write 120–150 words.",
+        "model": "Dear Mr Lund,\n\nI am writing in response to your recent email about the society’s plans for this year. I fully understand that the funding cuts have created serious difficulties. Nevertheless, I am disappointed by the decisions, and I would like to suggest some alternatives.\n\nThe Short Film Festival is the society’s most popular event, and it gives young local filmmakers a valuable opportunity. Rather than cancelling it completely, we could hold a smaller one-day version and ask local businesses to sponsor it in exchange for advertising.\n\nRegarding screenings, I believe that reducing them to once a month while almost doubling the price may cause many members to leave. Perhaps volunteers could help run the screenings in order to reduce costs.\n\nI hope the committee will consider these ideas.\n\nYours sincerely,\nMaya Johansson"
+      }
+    },
+    "useful": [
+      "I’m gutted about… (very informal: very disappointed)",
+      "It was the highlight of my year.",
+      "What do you reckon? (informal: What do you think?)",
+      "I am writing in response to…",
+      "Nevertheless,…",
+      "Rather than (+ -ing)…, we could…",
+      "Regarding…,",
+      "…may cause many members to leave.",
+      "I hope the committee will consider these ideas.",
+      "Yours sincerely (name known) / Yours faithfully (Dear Sir or Madam)"
+    ]
+  }
+]

@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "vo-001",
+    "level": "A1",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "big",
+      "happy",
+      "start",
+      "fast",
+      "small"
+    ],
+    "options": [
+      "begin",
+      "finish",
+      "glad",
+      "heavy",
+      "large",
+      "late",
+      "little",
+      "quick",
+      "sad",
+      "slow"
+    ],
+    "answers": [
+      4,
+      2,
+      0,
+      7,
+      6
+    ],
+    "explain_es": [
+      "'Big' y 'large' significan grande. 'Large' es un poco más formal, pero el sentido es el mismo.",
+      "'Glad' significa contento o alegre, igual que 'happy'. 'Sad' es lo contrario.",
+      "'Begin' significa empezar, como 'start'. Cuidado con 'finish', que significa terminar.",
+      "'Quick' significa rápido, igual que 'fast'. 'Slow' es lo opuesto.",
+      "'Little' significa pequeño, como 'small'. 'Heavy' habla de peso, no de tamaño."
+    ]
+  },
+  {
+    "id": "vo-002",
+    "level": "A2",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A person whose job is to care for patients and help doctors is a ___.",
+      "The room in a house where you cook food is the ___.",
+      "A person who serves food and drinks in a restaurant is a ___.",
+      "The meal you eat in the middle of the day is ___.",
+      "A place where you can borrow books for free is a ___."
+    ],
+    "options": [
+      "bookshop",
+      "breakfast",
+      "chef",
+      "doctor",
+      "garden",
+      "kitchen",
+      "library",
+      "lunch",
+      "nurse",
+      "waiter"
+    ],
+    "answers": [
+      8,
+      5,
+      9,
+      7,
+      6
+    ],
+    "explain_es": [
+      "Una 'nurse' es una enfermera o enfermero: cuida pacientes y ayuda a los médicos. Por eso no es 'doctor'.",
+      "La 'kitchen' es la cocina, el cuarto donde se prepara la comida. Un 'garden' ni siquiera es un cuarto.",
+      "Un 'waiter' es un mesero. El 'chef' cocina la comida, pero no la sirve en las mesas.",
+      "'Lunch' es el almuerzo, la comida del mediodía. 'Breakfast' es el desayuno, en la mañana.",
+      "En una 'library' (biblioteca) se prestan libros gratis. En un 'bookshop' se compran, no se prestan."
+    ]
+  },
+  {
+    "id": "vo-003",
+    "level": "B1",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "heavy",
+      "fast",
+      "strong",
+      "public",
+      "common"
+    ],
+    "options": [
+      "coffee",
+      "food",
+      "luck",
+      "noise",
+      "rain",
+      "sense",
+      "speed",
+      "teacher",
+      "transport",
+      "window"
+    ],
+    "answers": [
+      4,
+      1,
+      0,
+      8,
+      5
+    ],
+    "explain_es": [
+      "Para lluvia fuerte se dice 'heavy rain'. 'Strong rain' no suena natural en inglés.",
+      "'Fast food' es la comida rápida. 'Fast speed' es un error típico; se dice 'high speed'.",
+      "Un café cargado es 'strong coffee'. 'Strong' no se combina con las otras palabras de la lista.",
+      "'Public transport' es el transporte público (buses, metro, trenes).",
+      "'Common sense' es el sentido común. Es una combinación fija y muy frecuente."
+    ]
+  },
+  {
+    "id": "vo-004",
+    "level": "B2",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "The meeting has been ___ until next Thursday because the director is ill.",
+      "Scientists are trying to ___ why the bees are disappearing.",
+      "If you don't ___ your password regularly, your account may be at risk.",
+      "The company plans to ___ 200 new staff next year to cope with demand.",
+      "She managed to ___ her fear of flying by taking a special course."
+    ],
+    "options": [
+      "cancelled",
+      "deter",
+      "determine",
+      "dismiss",
+      "overcome",
+      "overtake",
+      "postponed",
+      "recruit",
+      "update",
+      "upgrade"
+    ],
+    "answers": [
+      6,
+      2,
+      8,
+      7,
+      4
+    ],
+    "explain_es": [
+      "'Postpone' es aplazar para otra fecha, y encaja con 'until next Thursday'. 'Cancelled' significa que la reunión ya no se hará, así que no tiene sentido con 'until'.",
+      "'Determine why' significa averiguar o establecer por qué. 'Deter' significa disuadir, y no funciona aquí.",
+      "'Update your password' es actualizar o cambiar la contraseña. 'Upgrade' se usa para mejorar un plan o un equipo, no una contraseña.",
+      "'Recruit' es contratar o reclutar personal nuevo. 'Dismiss' significa despedir, lo contrario de lo que necesita la empresa.",
+      "'Overcome a fear' es superar un miedo. 'Overtake' significa adelantar a otro vehículo."
+    ]
+  },
+  {
+    "id": "vo-005",
+    "level": "C1",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "reluctant",
+      "thrive",
+      "meticulous",
+      "ambiguous",
+      "deteriorate"
+    ],
+    "options": [
+      "flourish",
+      "obvious",
+      "recover",
+      "thorough",
+      "thoughtful",
+      "unaware",
+      "unclear",
+      "unwilling",
+      "wither",
+      "worsen"
+    ],
+    "answers": [
+      7,
+      0,
+      3,
+      6,
+      9
+    ],
+    "explain_es": [
+      "'Reluctant' y 'unwilling' describen a alguien que no quiere hacer algo. 'Unaware' significa que no sabe algo, que es otra idea.",
+      "'Thrive' y 'flourish' significan prosperar o crecer con fuerza. 'Wither' es marchitarse, lo contrario.",
+      "'Meticulous' y 'thorough' describen a alguien muy minucioso y cuidadoso con los detalles. 'Thoughtful' significa considerado con los demás.",
+      "Algo 'ambiguous' tiene más de un sentido posible, es decir, no está claro ('unclear'). 'Obvious' es lo opuesto.",
+      "'Deteriorate' y 'worsen' significan empeorar. 'Recover' es recuperarse, la idea contraria."
+    ]
+  },
+  {
+    "id": "vo-006",
+    "level": "A1",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "I drink a cup of ___ every morning.",
+      "My sister ___ to school by bus.",
+      "It's very cold today. Wear your ___.",
+      "We eat dinner at seven o'clock in the ___.",
+      "Can you ___ the door, please? It's hot in here."
+    ],
+    "options": [
+      "bread",
+      "close",
+      "coat",
+      "coffee",
+      "evening",
+      "goes",
+      "morning",
+      "open",
+      "shorts",
+      "walks"
+    ],
+    "answers": [
+      3,
+      5,
+      2,
+      4,
+      7
+    ],
+    "explain_es": [
+      "Una taza se llena con una bebida, por eso 'a cup of coffee'. El pan ('bread') no se bebe.",
+      "'Goes to school by bus' significa que va al colegio en bus. 'Walks' significa caminar, y no encaja con 'by bus'.",
+      "Con frío se usa un abrigo ('coat'). 'Shorts' son pantalones cortos para el calor.",
+      "La cena ('dinner') es en la noche, así que 'in the evening'. 'In the morning' sería la mañana.",
+      "Si hace calor, se abre la puerta: 'open'. 'Close' es cerrar, lo contrario de lo que se necesita."
+    ]
+  },
+  {
+    "id": "vo-007",
+    "level": "A2",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "take",
+      "catch",
+      "brush",
+      "do",
+      "make"
+    ],
+    "options": [
+      "bus",
+      "garden",
+      "homework",
+      "mistake",
+      "party",
+      "pen",
+      "photo",
+      "story",
+      "teeth",
+      "window"
+    ],
+    "answers": [
+      6,
+      0,
+      8,
+      2,
+      3
+    ],
+    "explain_es": [
+      "En inglés se dice 'take a photo' para tomar una foto, no 'make a photo'.",
+      "'Catch the bus' significa alcanzar o tomar el bus a tiempo.",
+      "'Brush your teeth' es cepillarse los dientes.",
+      "Se dice 'do homework' para hacer la tarea. 'Make homework' es un error muy común.",
+      "Se dice 'make a mistake' para cometer un error. 'Do a mistake' no es correcto."
+    ]
+  },
+  {
+    "id": "vo-008",
+    "level": "B1",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A person who travels to work every day from one place to another is a ___.",
+      "Money that you pay to live in a house or flat that belongs to someone else is ___.",
+      "A document that shows you have finished a course successfully is a ___.",
+      "The money you earn every year from your job is your ___.",
+      "A short period of rest during work or school is a ___."
+    ],
+    "options": [
+      "bill",
+      "break",
+      "certificate",
+      "commuter",
+      "fee",
+      "holiday",
+      "passenger",
+      "receipt",
+      "rent",
+      "salary"
+    ],
+    "answers": [
+      3,
+      8,
+      2,
+      9,
+      1
+    ],
+    "explain_es": [
+      "Un 'commuter' viaja todos los días de su casa al trabajo. 'Passenger' es cualquier persona que va en un vehículo, sin la idea del trayecto diario.",
+      "'Rent' es el arriendo que se paga por vivir en la propiedad de otra persona. 'Bill' es una factura de servicios, como la luz.",
+      "Un 'certificate' demuestra que terminaste un curso. Un 'receipt' es el recibo de una compra.",
+      "El 'salary' es el sueldo que te pagan por tu trabajo. Un 'fee' es lo que pagas por un servicio, como la matrícula.",
+      "Un 'break' es una pausa corta durante el trabajo o la clase. 'Holiday' son vacaciones, un periodo largo sin trabajar."
+    ]
+  },
+  {
+    "id": "vo-009",
+    "level": "B2",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "vital",
+      "conceal",
+      "accurate",
+      "evident",
+      "diminish"
+    ],
+    "options": [
+      "careful",
+      "decrease",
+      "essential",
+      "eventual",
+      "hide",
+      "increase",
+      "obvious",
+      "precise",
+      "reveal",
+      "vivid"
+    ],
+    "answers": [
+      2,
+      4,
+      7,
+      6,
+      1
+    ],
+    "explain_es": [
+      "'Vital' y 'essential' significan absolutamente necesario. 'Vivid' significa vívido o intenso, otra idea.",
+      "'Conceal' es una forma más formal de decir 'hide', esconder u ocultar. 'Reveal' es lo contrario.",
+      "'Accurate' significa exacto o preciso, sin errores. 'Careful' significa cuidadoso: una persona cuidadosa puede igual cometer errores.",
+      "Algo 'evident' es claro y fácil de ver, igual que 'obvious'. 'Eventual' significa final, no ocasional ni evidente; es un falso amigo.",
+      "'Diminish' y 'decrease' significan disminuir. 'Increase' es aumentar."
+    ]
+  },
+  {
+    "id": "vo-010",
+    "level": "C1",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A sudden, unexpected increase in the number or amount of something is a ___.",
+      "A person who is legally responsible for a child who is not their own is the child's ___.",
+      "A formal statement saying that you do not accept responsibility for something is a ___.",
+      "An agreement in which both sides give up something they want is a ___.",
+      "A situation in which you have to choose between two difficult options is a ___."
+    ],
+    "options": [
+      "compromise",
+      "consensus",
+      "dilemma",
+      "disclaimer",
+      "godparent",
+      "guardian",
+      "setback",
+      "slump",
+      "surge",
+      "warranty"
+    ],
+    "answers": [
+      8,
+      5,
+      3,
+      0,
+      2
+    ],
+    "explain_es": [
+      "Un 'surge' es un aumento repentino, por ejemplo 'a surge in demand'. 'Slump' es una caída fuerte, lo opuesto.",
+      "Un 'guardian' es el tutor legal de un niño. Un 'godparent' (padrino o madrina) no tiene esa responsabilidad legal.",
+      "Un 'disclaimer' es una declaración de exención de responsabilidad. Una 'warranty' es una garantía, es decir, sí acepta responsabilidad.",
+      "Un 'compromise' es un acuerdo en el que cada parte cede algo. 'Consensus' es un acuerdo general, sin la idea de ceder.",
+      "Un 'dilemma' obliga a elegir entre dos opciones difíciles. Un 'setback' es un revés o retroceso."
+    ]
+  },
+  {
+    "id": "vo-011",
+    "level": "A1",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "The day after Monday is ___.",
+      "Your mother's brother is your ___.",
+      "You write with a ___.",
+      "The opposite of 'hot' is ___.",
+      "You sleep in a ___."
+    ],
+    "options": [
+      "aunt",
+      "bed",
+      "cold",
+      "pen",
+      "plate",
+      "Sunday",
+      "table",
+      "Tuesday",
+      "uncle",
+      "warm"
+    ],
+    "answers": [
+      7,
+      8,
+      3,
+      2,
+      1
+    ],
+    "explain_es": [
+      "Después del lunes ('Monday') viene el martes, 'Tuesday'. 'Sunday' es el domingo, el día anterior.",
+      "El hermano de tu mamá es tu tío, 'uncle'. 'Aunt' es la tía, una mujer.",
+      "Se escribe con un esfero o bolígrafo, 'pen'. Un 'plate' es un plato.",
+      "Lo contrario de 'hot' (caliente) es 'cold' (frío). 'Warm' es tibio, no es el opuesto.",
+      "Se duerme en una cama, 'bed'. En una mesa ('table') no se duerme."
+    ]
+  },
+  {
+    "id": "vo-012",
+    "level": "A2",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "ill",
+      "simple",
+      "shut",
+      "present",
+      "correct"
+    ],
+    "options": [
+      "close",
+      "difficult",
+      "easy",
+      "gift",
+      "open",
+      "party",
+      "right",
+      "sick",
+      "well",
+      "wrong"
+    ],
+    "answers": [
+      7,
+      2,
+      0,
+      3,
+      6
+    ],
+    "explain_es": [
+      "'Ill' y 'sick' significan enfermo. 'Well' significa sano, lo contrario.",
+      "'Simple' y 'easy' significan fácil o sencillo. 'Difficult' es difícil.",
+      "'Shut' y 'close' significan cerrar. 'Open' es abrir.",
+      "'Present' y 'gift' significan regalo. Una 'party' es una fiesta, donde a veces se dan regalos, pero no es lo mismo.",
+      "'Correct' y 'right' significan correcto. 'Wrong' es incorrecto."
+    ]
+  },
+  {
+    "id": "vo-013",
+    "level": "B1",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "I'm sorry I'm late. The train was ___ by twenty minutes.",
+      "Could you ___ me your dictionary? I left mine at home.",
+      "She's very ___; she always tells the truth even when it's difficult.",
+      "We need to ___ a table at the restaurant for Saturday night.",
+      "The hotel was ___ to the beach, so we walked there every morning."
+    ],
+    "options": [
+      "book",
+      "borrow",
+      "cancelled",
+      "close",
+      "delayed",
+      "far",
+      "honest",
+      "lend",
+      "order",
+      "polite"
+    ],
+    "answers": [
+      4,
+      7,
+      6,
+      0,
+      3
+    ],
+    "explain_es": [
+      "'Delayed by twenty minutes' significa retrasado veinte minutos. 'Cancelled' significa que el tren no salió, y no se combina con 'by twenty minutes'.",
+      "'Lend' es prestar algo a otra persona: 'lend me'. 'Borrow' es pedir prestado, y se diría 'Could I borrow your dictionary?'.",
+      "Una persona que siempre dice la verdad es 'honest' (honesta). 'Polite' significa educada o amable.",
+      "'Book a table' es reservar una mesa. 'Order' se usa para pedir la comida, no para reservar.",
+      "'Close to' significa cerca de, por eso caminaban a la playa. 'Far' significa lejos y se usa con 'from', no con 'to'."
+    ]
+  },
+  {
+    "id": "vo-014",
+    "level": "B2",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "reach",
+      "raise",
+      "meet",
+      "pay",
+      "run"
+    ],
+    "options": [
+      "agreement",
+      "awareness",
+      "business",
+      "compliment",
+      "deadline",
+      "effort",
+      "mistake",
+      "progress",
+      "research",
+      "speech"
+    ],
+    "answers": [
+      0,
+      1,
+      4,
+      3,
+      2
+    ],
+    "explain_es": [
+      "'Reach an agreement' es llegar a un acuerdo, una combinación muy frecuente.",
+      "'Raise awareness' es crear conciencia sobre un tema, por ejemplo en una campaña.",
+      "'Meet a deadline' es cumplir con una fecha límite.",
+      "'Pay someone a compliment' es hacerle un cumplido a alguien. Con 'effort' se usa 'make', no 'pay'.",
+      "'Run a business' es manejar o dirigir un negocio."
+    ]
+  },
+  {
+    "id": "vo-015",
+    "level": "C1",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "The new policy was introduced to ___ the impact of rising fuel prices on low-income families.",
+      "Despite the evidence, the minister refused to ___ that the project had failed.",
+      "Her explanation was so ___ that nobody in the room could follow it.",
+      "The two companies decided to ___ in order to compete with larger rivals.",
+      "His remarks were taken out of context and ___ as an attack on the government."
+    ],
+    "options": [
+      "concede",
+      "conceive",
+      "concise",
+      "convoluted",
+      "emerge",
+      "merge",
+      "militate",
+      "misconstrued",
+      "misplaced",
+      "mitigate"
+    ],
+    "answers": [
+      9,
+      0,
+      3,
+      5,
+      7
+    ],
+    "explain_es": [
+      "'Mitigate the impact' es mitigar o reducir el impacto. 'Militate' (influir en contra de algo) se confunde a menudo con 'mitigate', pero significa otra cosa.",
+      "'Concede that' es admitir algo a regañadientes. 'Conceive' significa concebir o imaginar una idea.",
+      "Algo 'convoluted' es enredado y difícil de seguir, por eso nadie lo entendió. 'Concise' significa breve y claro, lo contrario.",
+      "'Merge' es fusionarse dos empresas en una. 'Emerge' significa surgir o aparecer.",
+      "'Misconstrued as' significa malinterpretado como. 'Misplaced' significa perdido o fuera de lugar."
+    ]
+  },
+  {
+    "id": "vo-016",
+    "level": "A2",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "birthday",
+      "traffic",
+      "credit",
+      "swimming",
+      "fresh"
+    ],
+    "options": [
+      "air",
+      "bell",
+      "box",
+      "cake",
+      "card",
+      "chair",
+      "jam",
+      "pool",
+      "rain",
+      "table"
+    ],
+    "answers": [
+      3,
+      6,
+      4,
+      7,
+      0
+    ],
+    "explain_es": [
+      "'Birthday cake' es la torta de cumpleaños.",
+      "'Traffic jam' es un trancón o atasco de tráfico.",
+      "'Credit card' es la tarjeta de crédito.",
+      "'Swimming pool' es la piscina.",
+      "'Fresh air' es el aire fresco o aire libre, por ejemplo 'I need some fresh air'."
+    ]
+  },
+  {
+    "id": "vo-017",
+    "level": "B1",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "enormous",
+      "allow",
+      "repair",
+      "certain",
+      "nearly"
+    ],
+    "options": [
+      "almost",
+      "break",
+      "doubtful",
+      "fix",
+      "forbid",
+      "hardly",
+      "huge",
+      "let",
+      "sure",
+      "tiny"
+    ],
+    "answers": [
+      6,
+      7,
+      3,
+      8,
+      0
+    ],
+    "explain_es": [
+      "'Enormous' y 'huge' significan enorme. 'Tiny' significa diminuto, lo contrario.",
+      "'Allow' y 'let' significan permitir. 'Forbid' es prohibir.",
+      "'Repair' y 'fix' significan reparar o arreglar. 'Break' es romper.",
+      "'Certain' y 'sure' significan seguro, sin dudas. 'Doubtful' expresa duda.",
+      "'Nearly' y 'almost' significan casi. 'Hardly' significa apenas o casi nada, una idea muy diferente."
+    ]
+  },
+  {
+    "id": "vo-018",
+    "level": "B1",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A person who is staying in a hotel is a ___.",
+      "A plan of how you will spend your money is a ___.",
+      "The building at an airport where you check in before a flight is the ___.",
+      "A person who gives money to a charity is a ___.",
+      "A short journey to visit a place and come back, often on the same day, is a ___."
+    ],
+    "options": [
+      "budget",
+      "donor",
+      "guest",
+      "host",
+      "loan",
+      "platform",
+      "terminal",
+      "trip",
+      "volunteer",
+      "voyage"
+    ],
+    "answers": [
+      2,
+      0,
+      6,
+      1,
+      7
+    ],
+    "explain_es": [
+      "Un 'guest' es un huésped del hotel. El 'host' es quien recibe a los invitados.",
+      "Un 'budget' es un presupuesto. Un 'loan' es un préstamo de dinero.",
+      "La 'terminal' es el edificio del aeropuerto donde haces el check-in. La 'platform' es el andén de una estación de tren.",
+      "Un 'donor' es un donante que da dinero. Un 'volunteer' regala su tiempo y su trabajo, no necesariamente dinero.",
+      "Un 'trip' es un paseo o viaje corto. Un 'voyage' es un viaje largo, normalmente por mar."
+    ]
+  },
+  {
+    "id": "vo-019",
+    "level": "B2",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "Tickets for the concert were in such high ___ that they sold out within an hour.",
+      "Applicants must have at least two years of relevant work ___.",
+      "The government has introduced new ___ to reduce plastic waste.",
+      "After months of negotiation, the two sides finally reached a ___.",
+      "There has been a sharp ___ in the number of people working from home."
+    ],
+    "options": [
+      "contract",
+      "deal",
+      "demand",
+      "experience",
+      "experiment",
+      "measurements",
+      "measures",
+      "raise",
+      "request",
+      "rise"
+    ],
+    "answers": [
+      2,
+      3,
+      6,
+      1,
+      9
+    ],
+    "explain_es": [
+      "'In high demand' significa muy solicitado. 'Request' es una petición concreta y no forma esta expresión.",
+      "'Work experience' es experiencia laboral. 'Experiment' es un experimento, un falso amigo frecuente.",
+      "'Measures' son medidas en el sentido de acciones para lograr algo. 'Measurements' son medidas de tamaño o longitud.",
+      "'Reach a deal' es llegar a un acuerdo. Un 'contract' se firma ('sign a contract'), no se alcanza.",
+      "'A sharp rise in' significa un aumento fuerte de algo. 'Raise' es el verbo subir algo, o un aumento de sueldo, y no encaja aquí."
+    ]
+  },
+  {
+    "id": "vo-020",
+    "level": "C1",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "bear",
+      "wreak",
+      "foot",
+      "allay",
+      "stem"
+    ],
+    "options": [
+      "bill",
+      "fears",
+      "havoc",
+      "leeway",
+      "precedent",
+      "rapport",
+      "resemblance",
+      "tide",
+      "toll",
+      "verdict"
+    ],
+    "answers": [
+      6,
+      2,
+      0,
+      1,
+      7
+    ],
+    "explain_es": [
+      "'Bear a resemblance to' significa parecerse a algo o alguien.",
+      "'Wreak havoc' es causar estragos. 'Wreak' casi solo aparece con 'havoc'.",
+      "'Foot the bill' es pagar la cuenta, normalmente una cuenta cara.",
+      "'Allay fears' es calmar o disipar los temores de alguien.",
+      "'Stem the tide' es frenar o contener una tendencia, como una ola que crece."
+    ]
+  },
+  {
+    "id": "vo-021",
+    "level": "A2",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "I can't find my keys. Have you ___ them?",
+      "It's raining, so don't forget your ___.",
+      "The museum is ___ on Mondays, so let's go on Tuesday.",
+      "This jacket is too ___ for me. Do you have a bigger size?",
+      "We ___ a great time at the party last night."
+    ],
+    "options": [
+      "big",
+      "closed",
+      "had",
+      "made",
+      "open",
+      "seen",
+      "small",
+      "sunglasses",
+      "umbrella",
+      "watched"
+    ],
+    "answers": [
+      5,
+      8,
+      1,
+      6,
+      2
+    ],
+    "explain_es": [
+      "'Have you seen them?' significa ¿las has visto? 'Watch' es mirar algo con atención, como una película, no unas llaves.",
+      "Cuando llueve se lleva paraguas, 'umbrella'. Las gafas de sol ('sunglasses') son para el sol.",
+      "Si van el martes, es porque el lunes el museo está cerrado: 'closed'. 'Open' significa abierto.",
+      "Pide una talla más grande porque la chaqueta le queda pequeña: 'small'. 'Big' contradice la pregunta.",
+      "Se dice 'have a great time' para pasarla muy bien, en pasado 'had'. 'Made a great time' no es correcto."
+    ]
+  },
+  {
+    "id": "vo-022",
+    "level": "B1",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "purchase",
+      "assist",
+      "require",
+      "attempt",
+      "reply"
+    ],
+    "options": [
+      "answer",
+      "ask",
+      "buy",
+      "help",
+      "need",
+      "offer",
+      "prevent",
+      "sell",
+      "succeed",
+      "try"
+    ],
+    "answers": [
+      2,
+      3,
+      4,
+      9,
+      0
+    ],
+    "explain_es": [
+      "'Purchase' es una forma formal de decir 'buy', comprar. 'Sell' es vender.",
+      "'Assist' significa ayudar, como 'help'. No significa asistir a un evento; para eso se usa 'attend'. 'Prevent' es impedir.",
+      "'Require' y 'need' significan necesitar. 'Offer' es ofrecer.",
+      "'Attempt' y 'try' significan intentar. 'Succeed' es lograrlo, que es distinto de intentarlo.",
+      "'Reply' y 'answer' significan responder. 'Ask' es preguntar."
+    ]
+  },
+  {
+    "id": "vo-023",
+    "level": "B1",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "save",
+      "keep",
+      "tell",
+      "catch",
+      "break"
+    ],
+    "options": [
+      "cold",
+      "decision",
+      "diary",
+      "energy",
+      "exam",
+      "homework",
+      "ice",
+      "mistake",
+      "speech",
+      "truth"
+    ],
+    "answers": [
+      3,
+      2,
+      9,
+      0,
+      6
+    ],
+    "explain_es": [
+      "'Save energy' es ahorrar energía, por ejemplo apagando las luces.",
+      "'Keep a diary' es llevar un diario.",
+      "Se dice 'tell the truth' para decir la verdad. 'Say the truth' es un error común.",
+      "'Catch a cold' es resfriarse.",
+      "'Break the ice' es romper el hielo, empezar una conversación en una situación incómoda."
+    ]
+  },
+  {
+    "id": "vo-024",
+    "level": "B2",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A person who buys goods or services for their own use is a ___.",
+      "A sum of money that you have to pay as a punishment for breaking a rule is a ___.",
+      "A person you work with, especially in a profession, is a ___.",
+      "A formal written request, signed by many people, asking for something to change is a ___.",
+      "A reduction in the usual price of something is a ___."
+    ],
+    "options": [
+      "colleague",
+      "college",
+      "complaint",
+      "consumer",
+      "discount",
+      "fee",
+      "fine",
+      "petition",
+      "refund",
+      "supplier"
+    ],
+    "answers": [
+      3,
+      6,
+      0,
+      7,
+      4
+    ],
+    "explain_es": [
+      "Un 'consumer' es un consumidor. Un 'supplier' es un proveedor, quien vende o suministra.",
+      "Una 'fine' es una multa. Un 'fee' es lo que pagas por un servicio, no un castigo.",
+      "Un 'colleague' es un colega o compañero de trabajo. 'College' es una institución educativa, un falso amigo.",
+      "Una 'petition' es una petición firmada por muchas personas. Una 'complaint' es una queja, normalmente de una sola persona.",
+      "Un 'discount' es un descuento en el precio. Un 'refund' es la devolución del dinero después de comprar."
+    ]
+  },
+  {
+    "id": "vo-025",
+    "level": "C1",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "candid",
+      "mundane",
+      "plausible",
+      "deter",
+      "scrutinise"
+    ],
+    "options": [
+      "believable",
+      "discourage",
+      "encourage",
+      "evasive",
+      "examine",
+      "frank",
+      "ordinary",
+      "overlook",
+      "pleasant",
+      "worldly"
+    ],
+    "answers": [
+      5,
+      6,
+      0,
+      1,
+      4
+    ],
+    "explain_es": [
+      "'Candid' y 'frank' significan franco o sincero. 'Evasive' describe a quien evita responder, lo contrario.",
+      "'Mundane' significa ordinario o rutinario. No significa 'mundano'; por eso 'worldly' es la trampa.",
+      "'Plausible' significa creíble o razonable. 'Pleasant' (agradable) solo se le parece en el sonido.",
+      "'Deter' y 'discourage' significan disuadir. 'Encourage' es animar, lo contrario.",
+      "'Scrutinise' es examinar algo con mucho detalle. 'Overlook' es pasar algo por alto."
+    ]
+  },
+  {
+    "id": "vo-026",
+    "level": "A2",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "The person who flies a plane is the ___.",
+      "A shop where you can buy medicine is a ___.",
+      "You use a ___ to take photos.",
+      "A piece of paper that lets you travel on a train or bus is a ___.",
+      "The part of a station where you stand and wait for a train is the ___."
+    ],
+    "options": [
+      "bakery",
+      "camera",
+      "passenger",
+      "pharmacy",
+      "pilot",
+      "platform",
+      "radio",
+      "receipt",
+      "station",
+      "ticket"
+    ],
+    "answers": [
+      4,
+      3,
+      1,
+      9,
+      5
+    ],
+    "explain_es": [
+      "El 'pilot' es quien vuela el avión. El 'passenger' viaja en él, pero no lo maneja.",
+      "En una 'pharmacy' (farmacia) se compran medicamentos. En una 'bakery' se compra pan.",
+      "Las fotos se toman con una cámara, 'camera'. Un 'radio' sirve para escuchar.",
+      "El 'ticket' es el tiquete o pasaje que te permite viajar. Un 'receipt' es un recibo de compra.",
+      "La 'platform' es el andén, la parte de la estación donde esperas el tren. La pregunta pide una parte de la 'station', no la estación completa."
+    ]
+  },
+  {
+    "id": "vo-027",
+    "level": "B1",
+    "type": "usage",
+    "instruction": "Complete each sentence using a word from the list.",
+    "prompts": [
+      "I'd like to ___ for the job I saw advertised online.",
+      "My grandmother can't ___ how much the city has changed since she was young.",
+      "The doctor ___ me to drink more water and get more sleep.",
+      "Can you ___ me to call Marta tomorrow? I always forget.",
+      "She ___ her umbrella on the bus and never got it back."
+    ],
+    "options": [
+      "advised",
+      "apply",
+      "believe",
+      "forgot",
+      "left",
+      "postulate",
+      "remember",
+      "remind",
+      "suggested",
+      "trust"
+    ],
+    "answers": [
+      1,
+      2,
+      0,
+      7,
+      4
+    ],
+    "explain_es": [
+      "'Apply for a job' es postularse a un trabajo. 'Postulate' en inglés significa plantear una teoría, es un falso amigo.",
+      "'Can't believe how much' significa no poder creer cuánto ha cambiado algo. 'Trust' es confiar en alguien, y no encaja aquí.",
+      "Se dice 'advise someone to do something'. 'Suggested me to' es un error frecuente; con 'suggest' se diría 'suggested that I drink'.",
+      "'Remind someone to do something' es recordarle algo a otra persona. 'Remember' es recordar uno mismo.",
+      "Cuando se menciona el lugar, se usa 'leave': 'she left it on the bus'. Con 'forget' no se dice el lugar."
+    ]
+  },
+  {
+    "id": "vo-028",
+    "level": "B1",
+    "type": "collocation",
+    "instruction": "Select a word from the list that is most often used with the word on the left.",
+    "prompts": [
+      "rush",
+      "climate",
+      "side",
+      "fire",
+      "mother"
+    ],
+    "options": [
+      "alarm",
+      "change",
+      "effect",
+      "hour",
+      "mouth",
+      "noise",
+      "result",
+      "time",
+      "tongue",
+      "weather"
+    ],
+    "answers": [
+      3,
+      1,
+      2,
+      0,
+      8
+    ],
+    "explain_es": [
+      "'Rush hour' es la hora pico, cuando hay más tráfico. 'Rush time' no se usa.",
+      "'Climate change' es el cambio climático.",
+      "'Side effect' es un efecto secundario, por ejemplo de un medicamento. 'Side result' no se usa.",
+      "'Fire alarm' es la alarma de incendios.",
+      "'Mother tongue' es la lengua materna. Aquí 'tongue' significa idioma, no la parte de la boca."
+    ]
+  },
+  {
+    "id": "vo-029",
+    "level": "B2",
+    "type": "synonym",
+    "instruction": "Select a word from the list that has the most similar meaning to the word on the left.",
+    "prompts": [
+      "comprehensive",
+      "hazardous",
+      "notion",
+      "prior",
+      "ongoing"
+    ],
+    "options": [
+      "complete",
+      "continuing",
+      "dangerous",
+      "finished",
+      "harmless",
+      "idea",
+      "later",
+      "notice",
+      "previous",
+      "understanding"
+    ],
+    "answers": [
+      0,
+      2,
+      5,
+      8,
+      1
+    ],
+    "explain_es": [
+      "'Comprehensive' significa completo o exhaustivo. No significa 'comprensivo'; por eso 'understanding' es la trampa.",
+      "'Hazardous' y 'dangerous' significan peligroso. 'Harmless' significa inofensivo.",
+      "'Notion' y 'idea' significan idea o concepto. 'Notice' es un aviso o anuncio.",
+      "'Prior' y 'previous' significan anterior. 'Later' significa posterior.",
+      "Algo 'ongoing' sigue en curso, es decir, 'continuing'. 'Finished' significa terminado."
+    ]
+  },
+  {
+    "id": "vo-030",
+    "level": "B2",
+    "type": "definition",
+    "instruction": "Complete each definition using a word from the list.",
+    "prompts": [
+      "A person who has been chosen to speak or act officially for a group is a ___.",
+      "The money that a company makes after all its costs have been paid is ___.",
+      "A written description of your education and work experience, used when you apply for jobs, is a ___.",
+      "A period when the economy of a country is doing badly and many people lose their jobs is a ___.",
+      "The activity of buying and selling goods, especially between countries, is ___."
+    ],
+    "options": [
+      "candidate",
+      "certificate",
+      "customs",
+      "CV",
+      "inflation",
+      "profit",
+      "recession",
+      "representative",
+      "revenue",
+      "trade"
+    ],
+    "answers": [
+      7,
+      5,
+      3,
+      6,
+      9
+    ],
+    "explain_es": [
+      "Un 'representative' habla o actúa oficialmente por un grupo. Un 'candidate' todavía no ha sido elegido.",
+      "'Profit' es la ganancia después de pagar los costos. 'Revenue' son los ingresos totales, antes de restar los costos.",
+      "El 'CV' es la hoja de vida. Un 'certificate' solo demuestra que terminaste un curso.",
+      "Una 'recession' es una recesión económica. 'Inflation' es la subida general de los precios, que es otro fenómeno.",
+      "'Trade' es el comercio. 'Customs' es la aduana, donde se revisan los productos en la frontera."
+    ]
+  }
+]
