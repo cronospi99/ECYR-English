@@ -40,7 +40,8 @@ async function server() {
   return `http://localhost:${port}`;
 }
 
-const BACKENDS = [{ name: 'webgpu', q: '' }, { name: 'webgl2', q: '&webgl=1' }];
+// RB_BACKENDS=webgl2 para saltar WebGPU (en SwiftShader sin GPU el dispositivo WebGPU se pierde a ratos)
+const BACKENDS = [{ name: 'webgpu', q: '' }, { name: 'webgl2', q: '&webgl=1' }].filter((b) => !process.env.RB_BACKENDS || process.env.RB_BACKENDS.split(',').includes(b.name));
 const SIZES = [{ name: 'desktop', viewport: { width: 1440, height: 900 } }, { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }];
 
 async function open(browser, base, backend, size, extra = {}) {
@@ -64,7 +65,8 @@ async function play(page) {
 async function main() {
   const base = await server();
   mkdirSync(SHOTS, { recursive: true });
-  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'] });
+  // PW_CHROMIUM=/opt/pw-browsers/chromium si el Chromium de Playwright no está en su ruta por defecto
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader'] });
   try {
     for (const backend of BACKENDS) for (const size of SIZES) {
       const tag = `${backend.name}-${size.name}`;
@@ -75,6 +77,15 @@ async function main() {
       ok(backend.name === 'webgpu' ? /WebGPU/i.test(st.backend) : /WebGL/i.test(st.backend), `${tag}: backend ${st.backend}`);
       ok(st.people >= 34, `${tag}: multitud de ${st.people} personas (≥ 34)`);
       ok(st.penetration.agents < 0.08 && st.penetration.obstacles < 0.08, `${tag}: sin traspasar (personas ${st.penetration.agents.toFixed(3)} m, objetos ${st.penetration.obstacles.toFixed(3)} m)`);
+      // objetos en la mano: cada acción con objeto (cámara, celular, café, helado, paraguas, libro, globos) tiene el suyo
+      const pr = await page.evaluate(() => {
+        const s = window.__ecyrRocketbox.scene;
+        const need = s.agents.filter((a) => ['photo', 'phone', 'coffee', 'iceCream', 'umbrella', 'reading', 'balloons'].includes(a.action));
+        const have = new Set(s.props.rigs.map((r) => r.agent));
+        return { need: need.length, missing: need.filter((a) => !have.has(a)).map((a) => a.action), sitting: s.agents.filter((a) => a.action === 'sitting').length };
+      });
+      ok(pr.missing.length === 0, `${tag}: ${pr.need} personas con objeto en la mano, sin faltantes${pr.missing.length ? ' → ' + pr.missing.join(', ') : ''}`);
+      ok(pr.sitting > 0, `${tag}: hay gente sentada en las bancas (${pr.sitting})`);
       const cost = await page.evaluate(() => window.__ecyrRocketbox.scene.measureCharacterCost());
       ok(cost.triangles <= 900000, `${tag}: multitud ${cost.drawCalls} draw calls, ${cost.triangles} triángulos (≤ 900k)`);
       await page.screenshot({ path: path.join(SHOTS, `${tag}.png`) });
@@ -96,15 +107,16 @@ async function main() {
       if (right) {
         const p = await page.evaluate((w) => window.__ecyrRocketbox.scene.screenPoint(w), target) ?? right.p;
         await tap(p); await sleep(400);
-        ok(/Yes/.test(await page.textContent('[data-testid=rb-msg]') ?? ''), `${tag}: toque correcto → "Yes!"`);
+        { const m = await page.textContent('[data-testid=rb-msg]').catch(() => '') ?? ''; ok(/Yes/.test(m), `${tag}: toque correcto → "Yes!" (${m.slice(0, 60)})`); }
         await sleep(600);
         await page.screenshot({ path: path.join(SHOTS, `${tag}-celebrate.png`) });
       }
       ok(errors.length === 0, `${tag}: 0 errores de consola${errors.length ? ' → ' + errors.slice(0, 3).join(' | ') : ''}`);
-      if (backend.name === 'webgpu' && size.name === 'desktop') {
+      if (backend.name === BACKENDS[0].name && size.name === 'desktop') {
         const cycles = await page.evaluate(() => window.__ecyrRocketbox.scene.cycleMaps(['park', 'fair', 'amusement', 'hospital', 'school', 'park', 'fair']));
-        const g = cycles.slice(5).map((c) => c.geometries).concat(cycles.slice(0, 2).map((c) => c.geometries));
-        ok(Math.max(...g) - Math.min(...g) <= 4, `mapas: memoria estable al repetir (${cycles.map((c) => `${c.map}:${c.geometries}`).join(', ')})`);
+        // el mismo mapa por segunda vez no debe tener más geometrías (± las de objetos que se subieron por primera vez)
+        const grow = Math.max(cycles[5].geometries - cycles[0].geometries, cycles[6].geometries - cycles[1].geometries);
+        ok(grow <= 4, `mapas: memoria estable al repetir (${cycles.map((c) => `${c.map}:${c.geometries}`).join(', ')})`);
         // 5 veces entrar y salir
         for (let i = 0; i < 5; i++) {
           await page.click('[data-testid=rb-exit]');
@@ -120,11 +132,11 @@ async function main() {
       }
       await ctx.close();
     }
-    // movimiento reducido: el hombre ya aparece sentado y no hay vaivén de cámara
-    const { ctx, page, errors } = await open(browser, base, BACKENDS[1], SIZES[0], { reducedMotion: 'reduce' });
+    // movimiento reducido: nadie camina (todos quietos en su sitio)
+    const { ctx, page, errors } = await open(browser, base, BACKENDS[BACKENDS.length - 1], SIZES[0], { reducedMotion: 'reduce' });
     await play(page);
-    const st = await page.evaluate(() => window.__ecyrRocketbox.scene.stats());
-    ok(st.states['male-adult-01'] === 'sit', `movimiento reducido: el hombre está sentado (${st.states['male-adult-01']})`);
+    const still = await page.evaluate(() => window.__ecyrRocketbox.scene.agents.every((a) => !a.moving));
+    ok(still, 'movimiento reducido: nadie camina');
     ok(errors.length === 0, 'movimiento reducido: 0 errores');
     await page.screenshot({ path: path.join(SHOTS, 'reduced-motion.png') });
     await ctx.close();

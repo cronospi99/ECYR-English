@@ -9,8 +9,10 @@
  */
 import * as T from 'three/webgpu';
 import { float, mix, positionLocal, smoothstep, uniform } from 'three/tsl';
-import { CharacterLibrary, ROCKETBOX_CATALOG, ROCKETBOX_CHARACTERS, cacheStats, type Character, type CharacterInfo } from '@/lib/characters';
-import { ACTION_CLIP, Crowd, type Action, type Agent } from './crowd';
+import { CharacterLibrary, ROCKETBOX_CHARACTERS, cacheStats, type Character } from '@/lib/characters';
+import { ACTION_CLIP, type Agent, type Crowd } from './crowd';
+import { HandProps, IK_ACTIONS } from './handProps';
+import { populate } from './populate';
 import { Kit } from './world/kit';
 import { buildMap, type MapId } from './world/maps';
 import * as TX from './world/tex';
@@ -41,20 +43,10 @@ export interface WorldStats {
   penetration: { agents: number; obstacles: number };
 }
 
-/** Colores de ropa para repetir un personaje sin que parezca el mismo. */
-const TINTS = [0x2f5d8a, 0x8a2f3c, 0x3d7a4a, 0x6b4c8a, 0xb8862f, 0x2f7a7a, 0x8a5a2f, 0x4a4a52, 0xa0485e, 0x5a7a2f];
-
 const SKY = {
   day: { top: 0x4f8fd0, mid: 0xa9cdea, horizon: 0xe9f1f6, fog: 0xd4e4ef, sun: 0xfff1dc, sunI: 2.5, sunPos: [9, 15, 10], hemiTop: 0xd8ecff, hemiBottom: 0x5d5040, hemiI: 0.95, exposure: 1.05 },
   golden: { top: 0x3d5f9a, mid: 0xe8a76a, horizon: 0xffd6a0, fog: 0xf0cfa8, sun: 0xffc48a, sunI: 2.3, sunPos: [-13, 8, 7], hemiTop: 0xffd9b0, hemiBottom: 0x5a4030, hemiI: 0.85, exposure: 1.0 },
 } as const;
-
-const STAND_ACTIONS: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing'];
-
-function shuffle<X>(a: X[], R: () => number): X[] {
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
 
 /** Color hex (sRGB) a vector lineal para un uniform. */
 const tmpC = new T.Color();
@@ -63,8 +55,6 @@ function setRGB(v: T.Vector3, hex: number) { tmpC.set(hex); v.set(tmpC.r, tmpC.g
 let created = 0, disposed = 0;
 export const engineCounts = () => ({ created, disposed });
 export { cacheStats };
-
-interface Person { info: CharacterInfo; tint: number | null }
 
 const DEG = Math.PI / 180;
 /** Inclinación por defecto (vista de tres cuartos) y límites: de casi cenital a casi a pie de calle. */
@@ -93,6 +83,11 @@ export class FindWorld {
   private ringPulse = uniform(0);
   private ringColor = uniform(new T.Vector3(1, 0.82, 0.25));
   private blobs: T.InstancedMesh | null = null;
+  /** Objetos en la mano (cámara, celular, café, helado, paraguas, libro, globos). */
+  private props: HandProps;
+  /** Por persona: ¿su mezclador actualizó la pose en este fotograma? (para no reaplicar el IK sobre sí mismo) */
+  private animated = new Uint8Array(64);
+  private m4 = new T.Matrix4();
   private frustum = new T.Frustum();
   private projView = new T.Matrix4();
   private clock = new T.Timer();
@@ -134,6 +129,7 @@ export class FindWorld {
     r.domElement.addEventListener('webglcontextlost', this.onLost, false);
     const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
     this.kit = new Kit({ lite: opts.lite, tex: opts.lite ? 512 : coarse ? 768 : 1024, aniso: Math.min(opts.lite ? 4 : 8, r.getMaxAnisotropy?.() ?? 4), shadows: !opts.lite });
+    this.props = new HandProps(!opts.lite);
   }
 
   static async create(o: WorldOptions): Promise<FindWorld> {
@@ -141,7 +137,7 @@ export class FindWorld {
     try {
       await r.init();
     } catch (e) {
-      r.dispose();
+      // ojo: dispose() espera a init() y volvería a rechazar (promesa sin capturar); no queda nada que liberar
       throw e;
     }
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.lite ? 1.25 : 2));
@@ -244,6 +240,7 @@ export class FindWorld {
   private clearMap() {
     this.mark = null;
     this.ring.visible = false;
+    this.props.clear();
     for (const c of this.chars) c.dispose();
     this.chars = [];
     this.crowd = null;
@@ -252,96 +249,25 @@ export class FindWorld {
     this.kit.disposeExtra();
   }
 
-  /** Reparte la gente: conversaciones, sentados, personas de pie con su acción y caminantes. */
+  /** Reparte la gente (ver populate.ts) y le da a cada quien el objeto de su acción. */
   private populate(map: MapSpec, seed: number) {
     const lib = this.lib!;
-    const R = TX.rng(seed);
     const lite = this.opts.lite || this.adaptiveLite;
-    const total = lite ? 34 : 56;
-    const rm = this.opts.reducedMotion;
-    const movers = rm ? 0 : lite ? 12 : 20;
-    const runners = rm ? 0 : lite ? 2 : 4;
-    // quién: los 26 una vez (barajados) y luego repeticiones con otro color de ropa (adultos sin oficio y algún niño),
-    // así cada oficio aparece una sola vez y "the chef" siempre es una persona
-    const order = shuffle([...ROCKETBOX_CATALOG] as CharacterInfo[], R).slice(0, total);
-    const generic = ROCKETBOX_CATALOG.filter((c) => !c.role && !c.child) as readonly CharacterInfo[];
-    const kids = ROCKETBOX_CATALOG.filter((c) => c.child) as readonly CharacterInfo[];
-    let tintI = Math.floor(R() * TINTS.length);
-    const people: Person[] = order.map((info) => ({ info, tint: null }));
-    for (let i = people.length; i < total; i++) {
-      const info = i % 6 === 0 ? kids[i % kids.length] : generic[Math.floor(R() * generic.length)];
-      people.push({ info, tint: TINTS[tintI++ % TINTS.length] });
-    }
-    shuffle(people, R);
-    const crowd = new Crowd(map.obstacles, map.area, R, rm);
+    const crowd = populate(map, TX.rng(seed), {
+      lite,
+      reducedMotion: this.opts.reducedMotion,
+      make: (p) => {
+        const c = lib.create(p.info.id, { lodDistance: lite ? 11 : 16, forceLod1: this.adaptiveLite });
+        if (p.tint !== null) c.setOutfitTint(p.tint);
+        this.chars.push(c);
+        this.scene.add(c.root);
+        return c;
+      },
+      discard: (c) => { this.chars.splice(this.chars.indexOf(c), 1); c.dispose(); },
+    });
     this.crowd = crowd;
-    const make = (p: Person) => {
-      const c = lib.create(p.info.id, { lodDistance: lite ? 11 : 16, forceLod1: this.adaptiveLite });
-      if (p.tint !== null) c.setOutfitTint(p.tint);
-      this.chars.push(c);
-      this.scene.add(c.root);
-      return c;
-    };
-    const queue = [...people];
-    const take = (pred: (i: CharacterInfo) => boolean = () => true) => {
-      const k = queue.findIndex((p) => pred(p.info));
-      return k < 0 ? null : queue.splice(k, 1)[0];
-    };
-    // 1. conversaciones (parejas de adultos)
-    for (const [a, b] of shuffle([...map.pairs], R).slice(0, lite ? 1 : 2)) {
-      if (!crowd.free(a.x, a.z, 0.3, 0) || !crowd.free(b.x, b.z, 0.3, -0.2)) continue;
-      const pa = take((i) => !i.child), pb = take((i) => !i.child);
-      if (!pa || !pb) break;
-      crowd.addStill(make(pa), pa.info, a.x, a.z, a.yaw, 'talking', a.place, pa.tint);
-      crowd.addStill(make(pb), pb.info, b.x, b.z, b.yaw, 'listening', b.place, pb.tint);
-    }
-    // 2. sentados
-    const seats = shuffle(map.spots.filter((s) => s.kind === 'seat'), R);
-    let sat = 0;
-    for (const s of seats) {
-      if (sat >= (lite ? 6 : 9)) break;
-      if (!crowd.free(s.x, s.z, 0.24, -0.05)) continue;
-      // la bata del médico atraviesa el banco al sentarse: él va de pie
-      const p = take((i) => i.id !== 'medical-male-01');
-      if (!p) break;
-      crowd.addStill(make(p), p.info, s.x, s.z, s.yaw, 'sitting', s.place, p.tint);
-      sat++;
-    }
-    // 3. de pie en sitios con lugar (lo que más sirve a las preguntas)
-    const stillLeft = total - movers - crowd.agents.length;
-    let placed = 0;
-    for (const s of shuffle(map.spots.filter((x) => x.kind === 'stand'), R)) {
-      if (placed >= stillLeft) break;
-      if (!crowd.free(s.x, s.z, 0.3, 0.02)) continue;
-      const p = take();
-      if (!p) break;
-      const acts = s.actions?.length ? s.actions : STAND_ACTIONS;
-      crowd.addStill(make(p), p.info, s.x, s.z, s.yaw, acts[Math.floor(R() * acts.length)], s.place, p.tint);
-      placed++;
-    }
-    // 4. de pie en cualquier parte (sin lugar con nombre)
-    let guard = 0;
-    while (placed < stillLeft && queue.length && guard++ < 300) {
-      const [x, z] = map.area.sample(R);
-      if (!crowd.free(x, z, 0.3, 0.35)) continue;
-      const p = take()!;
-      crowd.addStill(make(p), p.info, x, z, R() * Math.PI * 2, STAND_ACTIONS[Math.floor(R() * STAND_ACTIONS.length)], null, p.tint);
-      placed++;
-    }
-    // 5. caminantes y corredores (corren adultos; los niños solo caminan)
-    let run = runners;
-    while (queue.length) {
-      const p = take()!;
-      const running = run > 0 && !p.info.child;
-      const c = make(p);
-      if (!crowd.addMover(c, p.info, running, p.tint)) {
-        // no cupo (mapa lleno): se descarta
-        this.chars.pop();
-        c.dispose();
-        continue;
-      }
-      if (running) run--;
-    }
+    for (const a of crowd.agents) this.props.attach(a);
+    if (this.animated.length < crowd.agents.length) this.animated = new Uint8Array(crowd.agents.length);
     if (lite) this.makeBlobs(crowd.agents.length);
   }
 
@@ -591,7 +517,8 @@ export class FindWorld {
     c.setExpression('surprise', 0);
     window.setTimeout(() => { if (c.root.parent) c.setExpression('smile', 0); }, 2600);
     this.highlight(a, 'found');
-    if (this.opts.reducedMotion || a.moving || a.action === 'sitting' || !c.has('cheer')) return;
+    // con el brazo puesto por IK (café, paraguas, libro…) el gesto de celebrar soltaría el objeto: solo sonríe
+    if (this.opts.reducedMotion || a.moving || a.action === 'sitting' || IK_ACTIONS.has(a.action) || !c.has('cheer')) return;
     const back = ACTION_CLIP[a.action];
     c.gesture('cheer', () => { if (c.root.parent) c.play(back.repeat ? 'idle' : back.clip); });
   }
@@ -667,13 +594,16 @@ export class FindWorld {
     this.frustum.setFromProjectionMatrix(this.projView, this.camera.coordinateSystem);
     if (this.map && !this.opts.reducedMotion) this.map.animate(dt, this.time);
     this.crowd?.update(dt);
-    const m4 = new T.Matrix4();
+    const m4 = this.m4;
     let i = 0;
     for (const a of this.agents) {
+      const t0 = a.c.mixer.time;
       a.c.update(dt, this.camera, this.frustum);
+      this.animated[a.idx] = a.c.mixer.time !== t0 || dt === 0 ? 1 : 0;
       if (this.blobs) { const s = a.info.child ? 0.75 : 1; m4.makeScale(s, 1, s).setPosition(a.c.root.position.x, 0, a.c.root.position.z); this.blobs.setMatrixAt(i++, m4); }
     }
     if (this.blobs) this.blobs.instanceMatrix.needsUpdate = true;
+    this.props.update(this.time, this.isAnimated);
     if (this.mark && this.time < this.mark.until) {
       const p = this.mark.agent.c.root.position;
       this.ring.visible = true;
@@ -754,6 +684,8 @@ export class FindWorld {
     return out;
   }
 
+  private isAnimated = (a: Agent) => this.animated[a.idx] === 1;
+
   private onLost = (e: Event) => { e.preventDefault(); this.lost = true; };
 
   dispose() {
@@ -773,6 +705,7 @@ export class FindWorld {
     this.lib?.dispose();
     this.lib = null;
     this.kit.dispose();
+    this.props.dispose();
     this.owned.geo.forEach((g) => g.dispose());
     this.owned.mat.forEach((m) => m.dispose());
     this.envs.forEach((t) => t.dispose());
@@ -781,7 +714,8 @@ export class FindWorld {
     this.hemi.dispose();
     el.removeEventListener('webglcontextlost', this.onLost);
     el.remove();
-    this.renderer.dispose();
+    // dispose() del renderer es asíncrono: un fallo al liberar no debe quedar como promesa sin capturar
+    void Promise.resolve().then(() => this.renderer.dispose()).catch((e) => console.warn('[rocketbox] dispose', e));
     disposed++;
   }
 }

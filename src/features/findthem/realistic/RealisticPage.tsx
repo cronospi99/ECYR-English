@@ -5,6 +5,7 @@
  * fountain") y luego pasa al siguiente. El motor (three/webgpu + modelos) se descarga solo al entrar a jugar.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Eye, Hand, Lightbulb, Map as MapIcon, Maximize2, Minus, Navigation2, Orbit, Plus, RotateCcw, RotateCw, Volume2, X } from 'lucide-react';
 import { GameStage, FullscreenButton, glass } from '@/components/game/GameStage';
 import { Page } from '@/components/ui/Page';
@@ -39,6 +40,27 @@ function wantLite(): boolean {
 }
 
 const say = (s: string) => { try { speak(s, { rate: 0.9 }); } catch { /* sin voz */ } };
+
+/**
+ * ¿Hay con qué dibujar? WebGPU con adaptador real, o WebGL2 para el respaldo. Sin esto el renderer cae a WebGL,
+ * no obtiene contexto y revienta dentro de three ("Cannot read properties of null (reading 'getSupportedExtensions')").
+ */
+async function gpuAvailable(forceWebGL: boolean): Promise<boolean> {
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2');
+    if (gl) {
+      (gl.getExtension('WEBGL_lose_context') as { loseContext(): void } | null)?.loseContext();
+      return true;
+    }
+  } catch { /* sin WebGL2 */ }
+  if (forceWebGL) return false;
+  try {
+    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown | null> } }).gpu;
+    if (gpu && (await gpu.requestAdapter())) return true;
+  } catch { /* sin WebGPU */ }
+  return false;
+}
 
 declare global {
   interface Window {
@@ -100,7 +122,7 @@ export default function RealisticPage() {
   );
 }
 
-type Status = 'loading' | 'building' | 'ready' | 'between' | 'done' | 'error';
+type Status = 'loading' | 'building' | 'ready' | 'between' | 'done' | 'error' | 'nogpu';
 
 function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
   const host = useRef<HTMLDivElement>(null);
@@ -157,8 +179,13 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
     let w: FindWorld | null = null;
     (async () => {
       try {
-        const mod = await import('./scene');
         const p = params();
+        if (!(await gpuAvailable(p.get('webgl') === '1'))) {
+          if (alive) setStatus('nogpu');
+          return;
+        }
+        const mod = await import('./scene');
+        if (!alive) return;
         w = await mod.FindWorld.create({
           lite: wantLite(),
           reducedMotion: reducedMotion(),
@@ -166,7 +193,7 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
           adaptive: p.get('adaptive') !== '0',
           onProgress: (f) => alive && setProgress(f),
         });
-        if (!alive) { w.dispose(); return; }
+        if (!alive) { w.dispose(); w = null; return; }
         worldRef.current = w;
         w.onView = (y, p) => { setYaw(Math.round(y / 3) * 3); setLow(p < 38); };
         if (host.current) w.attach(host.current);
@@ -184,7 +211,9 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
       alive = false;
       stopSpeaking();
       worldRef.current = null;
-      w?.dispose();
+      // la limpieza nunca debe romper la salida (p. ej. si el motor quedó a medio crear)
+      try { w?.dispose(); } catch (e) { console.warn('[rocketbox] no se pudo liberar la escena', e); }
+      w = null;
       delete window.__ecyrRocketbox;
     };
   }, [buildMap]);
@@ -308,11 +337,23 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
           </div>
         </div>
       )}
-      {status === 'error' && (
-        <div className="absolute inset-0 grid place-items-center p-6 text-center" data-testid="rb-error">
-          <div>
-            <p className="text-[18px] font-black">{t('The 3D scene could not start on this device.', 'La escena 3D no pudo iniciar en este dispositivo.')}</p>
-            <button type="button" onClick={onExit} className="mt-4 h-12 rounded-2xl bg-white px-6 font-black text-[#10204a]">{t('Back', 'Volver')}</button>
+      {(status === 'error' || status === 'nogpu') && (
+        <div className="absolute inset-0 grid place-items-center p-6 text-center" data-testid={status === 'nogpu' ? 'rb-nogpu' : 'rb-error'}>
+          <div className="max-w-[440px]">
+            <p className="text-[40px]" aria-hidden>🖥️</p>
+            <p className="text-[18px] font-black">
+              {status === 'nogpu'
+                ? t('This browser cannot draw 3D scenes right now.', 'Este navegador no puede dibujar escenas 3D en este momento.')
+                : t('The 3D scene could not start on this device.', 'La escena 3D no pudo iniciar en este dispositivo.')}
+            </p>
+            <p className="mt-2 text-[14px] opacity-80">
+              {t('Try turning on hardware acceleration in your browser settings, or play the classic Find Them! with drawings.',
+                'Prueba activando la aceleración por hardware en la configuración del navegador, o juega el Find Them! clásico con dibujos.')}
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <button type="button" onClick={onExit} className="h-12 rounded-2xl bg-white px-6 font-black text-[#10204a]">{t('Back', 'Volver')}</button>
+              <Link to="/games/find-them" className="grid h-12 place-items-center rounded-2xl bg-[#ffd23f] px-6 font-black text-[#10204a]">{t('Classic Find Them!', 'Find Them! clásico')}</Link>
+            </div>
             {showStats && errorDetail && <p className="mt-3 max-w-[520px] font-mono text-[12px] opacity-80" data-testid="rb-error-detail">{errorDetail}</p>}
           </div>
         </div>

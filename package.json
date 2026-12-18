@@ -30,6 +30,7 @@
     "check:exams": "node scripts/check-exams.mjs",
     "test:findthem3d": "node scripts/test-find-them-3d.mjs",
     "test:findthem-realistic": "node scripts/test-find-them-realistic.mjs",
+    "test:findthem-avoidance": "node scripts/test-findthem-avoidance.mjs",
     "models:rocketbox-check": "node scripts/rocketbox/check.mjs --uv",
     "test:taxi-live": "node scripts/test-taxi-live.mjs",
     "sync:defenders-prea1": "node scripts/sync-defenders-prea1.mjs",

@@ -16,10 +16,12 @@ export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school';
 export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school'];
 
 const circleArea = (cx: number, cz: number, r: number): Area => ({
+  bounds: [cx - r, cx + r, cz - r, cz + r],
   inside: (x, z) => Math.hypot(x - cx, z - cz) < r,
   sample: (R) => { const a = R() * Math.PI * 2, d = Math.sqrt(R()) * r * 0.95; return [cx + Math.cos(a) * d, cz + Math.sin(a) * d]; },
 });
 const rectArea = (x0: number, x1: number, z0: number, z1: number): Area => ({
+  bounds: [x0, x1, z0, z1],
   inside: (x, z) => x > x0 && x < x1 && z > z0 && z < z1,
   sample: (R) => [x0 + 0.5 + R() * (x1 - x0 - 1), z0 + 0.5 + R() * (z1 - z0 - 1)],
 });
@@ -139,17 +141,17 @@ function park(kit: Kit): MapSpec {
   // personas de pie
   c.spots.push(
     stand(2.6, 3.4, facing(2.6, 3.4, 0, -0.5), 'fountain', ['photo', 'phone', 'waving', 'lookingAround']),
-    stand(-3.4, 2.2, facing(-3.4, 2.2, 0, -0.5), 'fountain', ['photo', 'clapping', 'waiting', 'laughing']),
+    stand(-3.4, 2.2, facing(-3.4, 2.2, 0, -0.5), 'fountain', ['photo', 'clapping', 'reading', 'laughing']),
     stand(-2.6, -4.2, 0.5, 'fountain', ['phone', 'stretching', 'dancing']),
-    stand(4.1, 6.4, 2.2, 'iceCream', ['waiting', 'phone', 'laughing']),
-    stand(6.3, 6.0, -1.8, 'iceCream', ['waiting', 'clapping', 'lookingAround']),
+    stand(4.1, 6.4, 2.2, 'iceCream', ['iceCream', 'waiting', 'phone', 'iceCream']),
+    stand(6.3, 6.0, -1.8, 'iceCream', ['iceCream', 'coffee', 'lookingAround']),
     stand(6.0, -5.0, -0.6, 'flowers', ['photo', 'lookingAround', 'stretching']),
     stand(-6.0, -5.1, 0.6, 'flowers', ['photo', 'phone', 'waving']),
     stand(-6.6, 4.1, 2.6, 'flowers', ['dancing', 'stretching', 'waiting']),
     stand(10.5, 1.0, -1.7, null, ['phone', 'stretching', 'lookingAround']),
     stand(-10.8, 1.4, 1.6, null, ['waving', 'dancing', 'laughing']),
   );
-  c.pairs.push([stand(1.2, 8.2, 0, 'iceCream'), stand(1.2, 9.3, Math.PI, 'iceCream')], [stand(-8.6, -0.4, 0.7, null), stand(-7.8, 0.4, 0.7 + Math.PI, null)]);
+  c.pairs.push([stand(1.2, 8.05, 0, 'iceCream'), stand(1.2, 9.12, Math.PI, 'iceCream')], [stand(-8.6, -0.4, 0.7, null), stand(-7.8, 0.4, 0.7 + Math.PI, null)]);
   return finish(c, 'park', { en: 'The park', es: 'El parque' }, circleArea(0, 0, 14.2), [
     { id: 'fountain', en: 'near the fountain', es: 'cerca de la fuente' },
     { id: 'iceCream', en: 'next to the ice cream cart', es: 'junto al carrito de helados' },
@@ -256,9 +258,9 @@ function fair(kit: Kit): MapSpec {
   front(11.5, 0.5, -Math.PI / 2, 'games', ['clapping', 'laughing', 'waving']);
   front(11.5, 6.5, -Math.PI / 2, 'popcorn', ['waiting', 'lookingAround', 'phone']);
   c.spots.push(
-    stand(3.0, -2.2, -1.2, 'balloons', ['photo', 'waving', 'laughing']),
-    stand(5.4, -2.0, 2.4, 'balloons', ['clapping', 'phone', 'dancing']),
-    stand(-1.5, -7.6, Math.PI, 'tent', ['photo', 'waiting', 'lookingAround']),
+    stand(3.0, -2.2, -1.2, 'balloons', ['balloons', 'photo', 'waving', 'balloons']),
+    stand(5.4, -2.0, 2.4, 'balloons', ['balloons', 'phone', 'iceCream']),
+    stand(-1.5, -7.6, Math.PI, 'tent', ['photo', 'waiting', 'balloons']),
     stand(1.8, -7.7, Math.PI, 'tent', ['waving', 'dancing', 'phone']),
     stand(-1.0, 6.2, 0.4, null, ['dancing', 'clapping', 'stretching']),
     stand(1.3, 7.0, -0.6, null, ['dancing', 'laughing', 'photo']),
@@ -431,13 +433,13 @@ function amusement(kit: Kit): MapSpec {
     stand(1.4, -6.9, facing(1.4, -6.9, 0, -10), 'ferris', ['photo', 'phone', 'clapping']),
     stand(-4.4, -6.2, 0.4, 'ferris', ['waiting', 'laughing', 'phone']),
     stand(2.8, -5.8, Math.PI, 'line', ['waiting', 'phone']),
-    stand(2.8, -4.6, Math.PI, 'line', ['waiting', 'lookingAround']),
+    stand(2.8, -4.6, Math.PI, 'line', ['waiting', 'balloons', 'iceCream']),
     stand(2.8, -3.4, Math.PI, 'line', ['phone', 'waiting']),
     stand(-4.2, 3.0, facing(-4.2, 3, CX, CZ), 'carousel', ['waving', 'photo', 'clapping']),
     stand(-7.0, -2.4, facing(-7, -2.4, CX, CZ), 'carousel', ['photo', 'waving', 'laughing']),
     stand(8.4, 7.2, Math.PI, 'tickets', ['waiting', 'phone']),
     stand(7.4, -2.6, Math.PI / 2, 'tacos', ['waiting', 'phone', 'laughing']),
-    stand(7.5, -4.2, Math.PI / 2, 'tacos', ['lookingAround', 'waiting']),
+    stand(7.5, -4.2, Math.PI / 2, 'tacos', ['lookingAround', 'coffee']),
   );
   c.pairs.push([stand(-0.2, 3.4, 1.2, null), stand(0.7, 3.8, 1.2 + Math.PI, null)], [stand(4.8, 6.4, 0.2, 'tickets'), stand(5.0, 7.4, 0.2 + Math.PI, 'tickets')]);
   return finish(c, 'amusement', { en: 'The amusement park', es: 'El parque de diversiones' }, rectArea(-13, 13, -7.2, 11.5), [
@@ -534,13 +536,13 @@ function hospital(kit: Kit): MapSpec {
   add(c, P.building(b, kit, -16, 24, 12, 8, 3, Math.PI, fac2));
   add(c, P.building(b, kit, 14, 24, 14, 8, 5, Math.PI, fac));
   c.spots.push(
-    stand(-1.6, -5.2, 0.2, 'entrance', ['waiting', 'phone', 'lookingAround']),
+    stand(-1.6, -5.2, 0.2, 'entrance', ['waiting', 'phone', 'coffee']),
     stand(1.9, -5.0, -0.3, 'entrance', ['phone', 'waiting', 'waving']),
     stand(-3.4, -3.4, 2.6, 'entrance', ['stretching', 'phone', 'lookingAround']),
     stand(5.2, 2.0, Math.PI / 2, 'ambulance', ['phone', 'waiting', 'lookingAround']),
     stand(9.9, 6.6, Math.PI, 'ambulance', ['waving', 'phone', 'photo']),
-    stand(-10.8, 8.6, Math.PI, 'busStop', ['waiting', 'phone', 'lookingAround']),
-    stand(-6.5, 8.6, -Math.PI / 2, 'busStop', ['waiting', 'phone']),
+    stand(-10.8, 8.6, Math.PI, 'busStop', ['waiting', 'phone', 'reading', 'coffee']),
+    stand(-6.5, 8.6, -Math.PI / 2, 'busStop', ['waiting', 'phone', 'reading']),
     stand(-11.2, -1.0, 2.2, 'garden', ['stretching', 'photo', 'lookingAround']),
     stand(-6.9, -0.8, -2.0, 'garden', ['phone', 'laughing', 'stretching']),
     stand(13.5, -3.4, -1.0, null, ['phone', 'stretching', 'waving']),
@@ -650,16 +652,16 @@ function school(kit: Kit): MapSpec {
   c.spots.push(
     stand(-10.0, 3.0, -1.6, 'slide', ['waving', 'laughing', 'clapping']),
     stand(-12.8, 4.2, 0.5, 'slide', ['waiting', 'lookingAround', 'stretching']),
-    stand(-7.0, 7.0, Math.PI, 'swings', ['clapping', 'waving', 'photo']),
+    stand(-7.0, 7.0, Math.PI, 'swings', ['clapping', 'waving', 'photo', 'iceCream']),
     stand(-4.4, 4.2, -1.5, 'swings', ['phone', 'waiting', 'laughing']),
     stand(3.2, 4.4, 1.3, 'court', ['clapping', 'stretching', 'waving']),
     stand(9.0, 0.4, -0.3, 'court', ['dancing', 'stretching', 'laughing']),
     stand(11.6, 3.6, -1.6, 'court', ['clapping', 'stretching', 'waiting']),
     stand(-5.6, -6.2, facing(-5.6, -6.2, -7, -7.5), 'flag', ['photo', 'lookingAround', 'waving']),
-    stand(-8.4, -5.9, 2.5, 'flag', ['phone', 'waiting', 'stretching']),
+    stand(-8.4, -5.9, 2.5, 'flag', ['phone', 'reading', 'stretching']),
     stand(1.4, 10.0, Math.PI, 'bus', ['waving', 'waiting', 'phone']),
     stand(6.6, 10.1, Math.PI, 'bus', ['waiting', 'lookingAround', 'waving']),
-    stand(2.2, -6.8, 0.2, 'door', ['phone', 'waiting', 'laughing']),
+    stand(2.2, -6.8, 0.2, 'door', ['phone', 'reading', 'coffee']),
   );
   c.pairs.push([stand(-2.2, 1.2, 1.1, null), stand(-1.3, 1.7, 1.1 + Math.PI, null)], [stand(4.0, 7.8, -0.2, null), stand(3.8, 8.8, -0.2 + Math.PI, null)]);
   return finish(c, 'school', { en: 'The school', es: 'El colegio' }, rectArea(-16, 16, -8.4, 10.3), [
