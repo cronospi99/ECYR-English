@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { FlaskConical, Languages } from 'lucide-react';
 import { PageLoader } from '@/components/ui/Misc';
@@ -16,7 +16,7 @@ const QuickVerbLab = lazy(() => import('@/features/verblab/QuickVerbLab'));
  * A vertical pill on the right edge (the Add button and the zoom live at the bottom corners).
  * Alt+V opens the Verb Lab and Alt+T the translator, as long as no text box has the focus.
  */
-export function BoardTools({ presenting }: { presenting?: boolean }) {
+export function BoardTools({ presenting, extra }: { presenting?: boolean; /** The teacher's classroom tools, as a second pill under this one. */ extra?: ReactNode }) {
   const [verbs, setVerbs] = useState(false);
   const tOpen = useTranslator((s) => s.open);
   const toggleT = useTranslator((s) => s.toggle);
@@ -52,13 +52,14 @@ export function BoardTools({ presenting }: { presenting?: boolean }) {
 
   return (
     <>
+      <div className="fixed top-1/2 right-1.5 z-[25] flex -translate-y-1/2 flex-col items-center gap-2 sm:right-2.5">
       <motion.div
         initial={{ opacity: 0, x: 16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ type: 'spring', stiffness: 380, damping: 28 }}
         role="toolbar"
         aria-label="Board tools"
-        className="material-strong shadow-float border-separator fixed top-1/2 right-1.5 z-[25] flex -translate-y-1/2 flex-col gap-1 rounded-full border p-1 sm:right-2.5"
+        className="material-strong shadow-float border-separator flex flex-col gap-1 rounded-full border p-1"
       >
         <button
           type="button"
@@ -91,6 +92,8 @@ export function BoardTools({ presenting }: { presenting?: boolean }) {
           <FlaskConical size={icon} strokeWidth={2.1} />
         </button>
       </motion.div>
+      {extra}
+      </div>
 
       <TranslatorHost />
 

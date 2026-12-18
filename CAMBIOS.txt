@@ -8,6 +8,34 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TABLERO EN VIVO: TEMPORIZADOR, RULETA, VOTACIÓN, CORRECCIÓN Y VOZ
+======================================================================
+
+Sin pasos en Supabase ni en el relay (todo viaja en vivo por el canal del tablero
+y por la sala de invitados que ya existe).
+
+- Debajo del traductor y el Verb Lab, el docente tiene una segunda barra con tres
+  herramientas que se abren en paneles flotantes (se arrastran, se cambian de
+  tamaño, se pliegan y recuerdan su lugar):
+  - Temporizador: el mismo del modo Pantalla de clase. Mientras corre, los
+    estudiantes y los invitados ven la cuenta arriba en su celular.
+  - Ruleta de nombres: la misma de Pantalla de clase, con la lista del curso o con
+    los nombres de quienes escribieron en el tablero. El nombre elegido aparece en
+    los celulares ("It's your turn!" para la persona elegida).
+  - Votación rápida: pregunta con 2 a 6 respuestas (atajos Yes/No, True/False,
+    A B C D…). Los estudiantes votan desde el celular (un voto por persona, se
+    puede cambiar) y el docente ve las barras en vivo; puede mostrar u ocultar los
+    resultados a la clase, cerrar o reabrir la votación y empezar otra.
+- Corrección del docente: en la tarjeta abierta, botón "Correct". Se tocan las
+  palabras con el error y se escribe la versión correcta. Lo del estudiante NO se
+  borra: queda tachado en rojo y la corrección va al lado en verde. "Remove
+  corrections" devuelve el texto original tal cual.
+- Escuchar: botón "Listen" en la tarjeta abierta y botón de parlante en la tarjeta
+  proyectada; lee la tarjeta con las voces de la app (salta lo tachado, así una
+  tarjeta corregida se lee bien).
+- No se cambió ni borró ningún texto ni audio existente.
+
+======================================================================
 DICIEMBRE 2026 — FAST MATCH: PORTADA, TIEMPO A ELEGIR Y PRECARGA DE IMÁGENES
 ======================================================================
 

@@ -8,6 +8,7 @@ import { relayConfigured } from '@/lib/relay';
 import { cn } from '@/lib/cn';
 import type { BoardBundle, CardDraft, CardPatch, LinkDraft, LinkPatch } from '@/lib/boards';
 import { GuestHost, guestJoinUrl, guestModeSaved, guestRoomCode, saveGuestMode, type GuestInfo } from './guestHost';
+import type { RoomState } from './classroom';
 
 export type QrMode = 'class' | 'guest';
 
@@ -19,6 +20,7 @@ export interface GuestWrites {
   patchLink: (linkId: string, p: LinkPatch) => Promise<unknown>;
   unlink: (linkId: string) => Promise<unknown>;
   like: (cardId: string, g: GuestInfo) => Promise<unknown>;
+  vote?: (g: GuestInfo, pollId: string, choice: number) => void;
 }
 
 export function useGuestHost({
@@ -28,6 +30,7 @@ export function useGuestHost({
   images,
   classCode,
   write,
+  room,
 }: {
   enabled: boolean;
   boardId: string;
@@ -35,6 +38,8 @@ export function useGuestHost({
   images: Record<string, { rev: string; url: string }>;
   classCode: string | null;
   write: GuestWrites;
+  /** The classroom tools' state (poll, timer, wheel pick) for the guests. */
+  room?: RoomState | null;
 }) {
   const available = enabled && relayConfigured();
   const [on, setOnState] = useState(() => available && guestModeSaved(boardId));
@@ -57,6 +62,7 @@ export function useGuestHost({
       patchLink: (id, p) => latest.current.write.patchLink(id, p),
       unlink: (id) => latest.current.write.unlink(id),
       like: (id, g) => latest.current.write.like(id, g),
+      vote: (g, p, c) => latest.current.write.vote?.(g, p, c),
     }, boardId);
     setHost(h);
     return () => {
@@ -66,6 +72,11 @@ export function useGuestHost({
     };
   }, [available, on, closed, boardId]);
   useClient(host);
+
+  // The poll, timer and wheel pick go to the guests too.
+  useEffect(() => {
+    if (host && room !== undefined) host.setRoom(room);
+  }, [host, room]);
 
   // Every change of the board goes to the guests.
   useEffect(() => {

@@ -211,5 +211,7 @@ export function useGuestBoard(code: string, name: string | null) {
     setBoard: nothing as (p: BoardPatch) => Promise<undefined>,
     close: nothing as (closed: boolean) => Promise<undefined>,
   };
-  return { api, status, classCode: snap?.classCode ?? null, net: client?.net ?? 'connecting' };
+  const vote = useCallback((pollId: string, choice: number) => client?.vote(pollId, choice), [client]);
+  const room = { state: client?.room ?? null, vote, voter: client ? `g:${client.tag}` : null };
+  return { api, status, classCode: snap?.classCode ?? null, net: client?.net ?? 'connecting', room };
 }
