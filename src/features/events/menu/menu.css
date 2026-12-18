@@ -177,6 +177,9 @@
 .ev-mode.classic { background: var(--blue-d); color: var(--glove); }
 .ev-mode:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .ev-mode:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.ev-tree { justify-self: center; min-height: 44px; display: inline-flex; align-items: center; padding: 0 10px; font: 600 16px/1.1 'Fredoka', sans-serif; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.ev-tree:hover { color: var(--red); }
+.ev-tree:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
 .ev-mode:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 .ev-card.two .ev-mode, .ev-card.two .ev-mode:hover, .ev-card.two .ev-mode:visited { color: #fff; opacity: 1; text-shadow: none; }
 .ev-card.two .ev-mode small { color: #fff; opacity: 1; }

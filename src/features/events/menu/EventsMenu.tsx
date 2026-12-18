@@ -32,6 +32,7 @@ function BingoCard({ ev, go, level }: { ev: EventItem; go: (to: string) => void;
       <div className="ev-modes">
         <Link to={route} className="ev-mode phones" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(route); }}><span aria-hidden><AppIcon name="phone" variant="toon" style={{ color: 'var(--glove)' }} /></span> Phones + QR{fr && <small>Téléphones + QR</small>}</Link>
         <Link to={classic} className="ev-mode classic" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(classic); }}><span aria-hidden><AppIcon name="monitor" variant="toon" style={{ color: 'var(--glove)' }} /></span> Classic big screen{fr && <small>Grand écran classique</small>}</Link>
+        {ev.theme === 'british-royal' && <Link to="/bingo/royal-family-tree" className="ev-tree" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go('/bingo/royal-family-tree'); }}>See the family tree</Link>}
       </div>
     </div>
   );
