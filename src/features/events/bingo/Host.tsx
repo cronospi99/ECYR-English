@@ -32,7 +32,7 @@ export default function BingoHostRoute({ layout = 'phones' }: { layout?: 'phones
   const theme = pack?.theme ?? themeOfSlug(slug);
   if (pack === null) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>Bingo not found</h1><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
   if (pack && !relayConfigured()) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '30vh' }}><h1>The live server is not configured.</h1><p>Set VITE_RELAY_URL.</p><Link to="/events" className="bg-btn">Back to menu</Link></div></Themed>;
-  if (!pack || !host) return <Themed theme={theme}><div /></Themed>;
+  if (!pack || !host) return <Themed theme={theme}><div className="bp-center" style={{ paddingTop: '38vh', opacity: .75 }} role="status" aria-live="polite"><p>Loading pictures…</p></div></Themed>;
   return <Themed theme={pack.theme}><MotionConfig reducedMotion="user"><HostScreen host={host} pack={pack} layout={layout} /></MotionConfig></Themed>;
 }
 
