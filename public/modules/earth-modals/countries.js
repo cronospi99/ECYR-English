@@ -1,3 +1,4 @@
+// Legacy source of the Earth Modals Explorer data, kept only for scripts/extract-content.mjs (Reading travel guides). The game itself is now Border Hop → Travel rules: src/features/borderhop/data/modals.ts
 // 30 most-visited countries: conversational travel tips + official rules, EN/ES.
 window.EM_COUNTRIES = [
 { name:"France", nameEs:"Francia", capital:"Paris", capitalEs:"París", iso:"fr", visitors:"~90M", lat:46.6, lng:2.4, photo:"Eiffel Tower, Paris", photoEs:"Torre Eiffel, París",

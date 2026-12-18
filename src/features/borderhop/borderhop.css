@@ -127,7 +127,7 @@
 .bx-small { font: 500 15px 'Fredoka', sans-serif; color: #3b2d1a; }
 
 /* -------------------------------------------------------------- overlays */
-.bx-ov { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 3vh 3vw; overflow: auto; }
+.bx-ov { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-items: safe center; padding: 3vh 3vw; overflow: auto; }
 .bx-ov > .dim { position: fixed; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(91,124,153,.92), rgba(20,16,12,.96)); }
 .bx-ov .rays { position: fixed; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; opacity: .3; background: repeating-conic-gradient(from 0deg, rgba(232,185,60,.5) 0 6deg, transparent 6deg 18deg); animation: ev-spin 40s linear infinite; mask-image: radial-gradient(circle, #000 0, transparent 55%); pointer-events: none; }
 .bx-ov > .in { position: relative; z-index: 1; width: min(1250px, 100%); animation: bx-iris .6s cubic-bezier(.22,.9,.3,1) both; }
@@ -364,3 +364,31 @@
   .bx-pin-b .halo { display: none; }
   .bx-swap:hover { transform: none; }
 }
+
+/* -------------------------------------------------------------- country name on hover / long press (revealed countries only) */
+.bx-stage .bx-hover { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 16px)); display: flex; flex-direction: column; align-items: center; padding: 6px 16px 7px; border: 4px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--ink); pointer-events: none; white-space: nowrap; box-shadow: 0 4px 0 var(--ink), 0 10px 24px rgba(0,0,0,.4); animation: bx-hover-in .14s cubic-bezier(.34,1.56,.64,1) both; }
+.bx-hover b { font: 400 max(20px, calc(var(--k) * 1.6)) / 1.1 'Chango', Impact, sans-serif; }
+.bx-hover small { font: 600 14px 'Fredoka', sans-serif; color: #3b2d1a; }
+.bx-hover::after { content: ''; position: absolute; left: 50%; bottom: -12px; width: 16px; height: 16px; background: var(--paper); border: 4px solid var(--ink); border-top: 0; border-left: 0; transform: translateX(-50%) rotate(45deg); }
+@keyframes bx-hover-in { from { opacity: 0; transform: translate(-50%, calc(-100% - 6px)) scale(.8); } }
+
+/* -------------------------------------------------------------- travel rules mode */
+.bx-lv.travel { background: #F6E3A6; }
+.bx-lv.travel[aria-pressed='true'] { background: var(--teal, #2f8f83); color: var(--glove); }
+.bx-prog { position: relative; height: 34px; border: 4px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.bx-prog i { position: absolute; inset: 0 auto 0 0; background: #22c55e; transition: width .5s cubic-bezier(.22,.9,.3,1); }
+.bx-prog b { position: relative; display: grid; place-items: center; height: 100%; font: 400 17px 'Chango', Impact, sans-serif; color: var(--ink); }
+.bx-list button { display: inline-flex; align-items: center; gap: 6px; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+.bx-list li:has(button):hover { background: var(--yellow); }
+.bx-list li[data-mark='green'] { background: #dff5df; }
+.bx-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bx-rule { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 4px solid var(--ink); border-left-width: 14px; border-left-color: var(--mk, var(--yellow)); border-radius: 18px; background: #fff; animation: ev-pop .3s cubic-bezier(.34,1.56,.64,1) both; }
+.bx-rule .en { font: 700 max(17px, calc(var(--k) * 1.3)) / 1.3 'Fredoka', sans-serif; color: var(--ink); }
+.bx-rule .es { margin-top: 3px; font: 500 max(15px, calc(var(--k) * 1.05)) / 1.3 'Fredoka', sans-serif; font-style: italic; color: #5a4a30; }
+.bx-card.travel { padding: calc(var(--k) * 1.5); gap: calc(var(--k) * 1.3); }
+.bx-card.travel .cn { font-size: max(38px, calc(var(--k) * 4)); }
+.bx-card.travel .bx-ch { gap: 10px; }
+.bx-card.travel .bx-ch .pr { font-size: max(21px, calc(var(--k) * 1.75)); }
+.bx-card.travel .bx-opt { min-height: 58px; }
+.bx-card.travel .bx-rule { padding: 8px 12px; }
+.bx-card.travel .bx-rules { gap: 8px; }

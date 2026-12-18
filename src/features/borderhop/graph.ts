@@ -3,11 +3,11 @@
  * Puro: sin DOM ni three.js, para poder probarlo en Node (scripts/test-border-hop.mjs).
  */
 import { feature, neighbors } from 'topojson-client';
-import { geoArea, geoCentroid } from 'd3-geo';
+import { geoArea, geoCentroid, geoContains, geoDistance } from 'd3-geo';
 import type { GeometryCollection, Topology } from 'topojson-specification';
 import type { Feature, Geometry, MultiPolygon, Polygon } from 'geojson';
 import { COUNTRIES, type CountryInfo } from './data/countries';
-import { EXTRA_LINKS, LAND_EXTRA, linkKey, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
+import { EXTRA_LINKS, LAND_EXTRA, linkKey, MODAL_ONLY, NOT_PLAYABLE, SHAPE_CODE } from './data/links';
 
 export interface Shape {
   /** Código del país jugable al que pertenece la forma, o null si no se juega. */
@@ -35,6 +35,7 @@ export const BY_CODE: ReadonlyMap<string, CountryInfo> = new Map(COUNTRIES.map((
  */
 export function playableCode(name: string, id: unknown): string | null {
   const code = SHAPE_CODE[name] ?? (id == null ? null : String(id));
+  if (code && MODAL_ONLY[code]) return code;
   return code && BY_CODE.has(code) && !NOT_PLAYABLE.has(code) ? code : null;
 }
 
@@ -72,6 +73,8 @@ export function buildWorld(topo: Topology): World {
     anchor.set(s.code, largestPartCentroid(s.feature.geometry));
   });
 
+  for (const [c, at] of Object.entries(MODAL_ONLY)) if (!anchor.has(c)) anchor.set(c, at);
+
   return { countries: new Map(BY_CODE), adj, sea, shapes, anchor };
 }
 
@@ -91,4 +94,16 @@ function largestPartCentroid(g: Geometry): [number, number] {
     if (best) return geoCentroid(best);
   }
   return geoCentroid(g);
+}
+
+/**
+ * País jugable (o del modo "Travel rules") que está en un punto del planeta [lon, lat], o null si es mar o un
+ * país que no se juega. `tiny`: países sin forma en el mapa 110m (ciudades-estado como Singapur): cuentan si el punto
+ * cae a menos de ~1.1° de su marcador, antes que el país grande que los rodea.
+ */
+export function countryAt(world: Pick<World, 'shapes' | 'anchor'>, lng: number, lat: number, tiny?: Iterable<string>): string | null {
+  const pt: [number, number] = [lng, lat];
+  if (tiny) for (const c of tiny) { const a = world.anchor.get(c); if (a && geoDistance(a, pt) < 0.02) return c; }
+  for (const s of world.shapes) if (s.code && geoContains(s.feature, pt)) return s.code;
+  return null;
 }

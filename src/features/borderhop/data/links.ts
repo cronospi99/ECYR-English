@@ -80,3 +80,11 @@ export const SHAPE_CODE: Record<string, string> = {
   'N. Cyprus': '196',
   Somaliland: '706',
 };
+
+/**
+ * Países que solo aparecen en el modo "Travel rules" (no se juegan en las rutas): código ISO numérico → [lon, lat]
+ * del marcador. Singapur no está en el mapa 110m del grafo, pero sí en el 50m del planeta.
+ */
+export const MODAL_ONLY: Record<string, [number, number]> = {
+  '702': [103.82, 1.35], // Singapore
+};

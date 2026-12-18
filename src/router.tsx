@@ -67,6 +67,9 @@ export const router = createBrowserRouter([
       { path: 'plan', element: page(() => import('./features/plan/PlanPage')) },
       { path: 'games', element: page(() => import('./features/games/GamesPage')) },
       { path: 'games/border-hop', element: <Navigate to="/border-hop" replace /> },
+      // Earth Modals Explorer is now the "Travel rules" mode of Border Hop
+      { path: 'play/earth-modals', element: <Navigate to="/border-hop?mode=travel" replace /> },
+      { path: 'games/earth-modals', element: <Navigate to="/border-hop?mode=travel" replace /> },
       { path: 'games/where-is-it', element: page(() => import('./features/whereisit/WhereIsItPage')) },
       { path: 'games/cards', element: page(() => import('./features/cards/CardsPage')) },
       { path: 'games/find-them', element: page(() => import('./features/findthem/FindThemPage')) },

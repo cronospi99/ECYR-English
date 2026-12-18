@@ -7,7 +7,8 @@ import { createJiti } from 'jiti';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
-const { buildWorld, isSeaLink } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
+const G_BH = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
+const { buildWorld, isSeaLink } = G_BH;
 const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
 const { COUNTRIES } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countries.ts'));
 const LG = await jiti.import(path.join(ROOT, 'src/features/borderhop/language.ts'));
@@ -201,6 +202,48 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
     const nx = RT.randomPreset(cur, rnd);
     ok(nx.start !== cur.start || nx.end !== cur.end, 'random route changes');
   }
+}
+
+// --- Travel rules mode (ex Earth Modals Explorer): nothing lost against the original module's data
+{
+  const vm = await import('node:vm');
+  const win = {};
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'public/modules/earth-modals/countries.js'), 'utf8'), { window: win });
+  const old = win.EM_COUNTRIES;
+  const MD = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/modals.ts'));
+  const TM = MD;
+  const LK = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/links.ts'));
+  ok(old.length === 32 && MD.MODAL_COUNTRIES.length === old.length, `all ${old.length} countries migrated (got ${MD.MODAL_COUNTRIES.length})`);
+  let texts = 0, oldTexts = 0;
+  for (const o of old) {
+    const m = MD.MODAL_COUNTRIES.find((x) => x.name === o.name);
+    ok(!!m, `migrated: ${o.name}`);
+    if (!m) continue;
+    ok(m.nameEs === o.nameEs && m.capital === o.capital && m.capitalEs === o.capitalEs && m.iso === o.iso && m.visitors === o.visitors && m.photo === o.photo && m.photoEs === o.photoEs, `${o.name}: header fields identical`);
+    ok(world.countries.has(m.code) || LK.MODAL_ONLY[m.code], `${o.name}: code ${m.code} exists in Border Hop`);
+    ok(world.anchor.has(m.code), `${o.name}: has a marker on the planet`);
+    for (const [lang, key] of [['en', 'cans'], ['en', 'shoulds'], ['en', 'musts'], ['es', 'cans'], ['es', 'shoulds'], ['es', 'musts']]) {
+      const modal = key.slice(0, -1);
+      const a = o[lang][key], b = m.rules[modal][lang];
+      oldTexts += a.length; texts += b.length;
+      ok(a.length === 5 && JSON.stringify(a) === JSON.stringify(b), `${o.name} ${lang} ${modal}: 5 identical texts`);
+    }
+  }
+  ok(texts === oldTexts && texts === 960, `all ${oldTexts} texts migrated (got ${texts})`);
+  ok(new Set(MD.MODAL_COUNTRIES.map((c) => c.code)).size === 32, 'unique modal codes');
+  console.log(`  travel rules: ${MD.MODAL_COUNTRIES.length} countries, ${texts} texts (EN+ES)`);
+  // mini-challenge: the blank is the real modal and never a "must not" sentence
+  for (const c of MD.MODAL_COUNTRIES) for (let i = 0; i < 6; i++) {
+    const q = TM.makeModalQuestion(c, rnd);
+    ok(q.prompt.includes('___') && q.sentence.replace(/^You (can|should|must)/, 'You ___') === q.prompt && q.sentence.startsWith(`You ${q.modal}`) && !/^You \w+ not/.test(q.sentence), `question ok for ${c.name}`);
+    ok(c.rules[q.modal].en.includes(q.sentence), `question comes from the ${q.modal} list of ${c.name}`);
+  }
+  // picking a country from a point on the planet
+  const at = (name, lng, lat, tiny) => G_BH.countryAt(world, lng, lat, tiny);
+  ok(at('France', 2.3, 47) === code('France'), 'a point in France is France');
+  ok(at('sea', -30, 30) === null, 'open sea is nobody');
+  ok(at('Singapore', 103.82, 1.35, ['702']) === '702', 'Singapore is found by its marker');
+  ok(at('Malaysia', 102, 4, ['702']) === code('Malaysia'), 'a point in Malaysia is still Malaysia');
 }
 
 // --- the card's faded answers must not pick up the full-screen overlay style (bug: a "must" button covered the card)

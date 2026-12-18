@@ -56,6 +56,15 @@ export function paintMap(canvas: HTMLCanvasElement, world: World, marks: Readonl
   ctx.beginPath();
   for (const s of world.shapes) path(s.feature);
   ctx.strokeStyle = 'rgba(130,175,255,0.5)'; ctx.lineWidth = 0.9 * k; ctx.stroke();
+  // countries with no shape on this map (Singapore): a dot at their marker
+  for (const [code, m] of marks) {
+    if (world.shapes.some((s) => s.code === code)) continue;
+    const a = world.anchor.get(code);
+    if (!a) continue;
+    const [x, y] = proj(a)!;
+    ctx.beginPath(); ctx.arc(x, y, 6 * k, 0, Math.PI * 2);
+    ctx.fillStyle = MARK_COLOR[m]; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * k; ctx.stroke();
+  }
   // white outline on the countries in play, thicker on the newest one
   for (const s of world.shapes) {
     if (!s.code || !marks.has(s.code)) continue;
@@ -456,12 +465,11 @@ export class Globe {
     this.emitPin();
   }
 
-  private emitPin() {
-    const pin = this.pin;
-    if (!pin || this.dead) return;
-    const a = this.world.anchor.get(pin.code);
+  /** Dónde se ve un país ahora mismo (px dentro del host), o null si no tiene marcador. */
+  project(code: string): PinPos | null {
+    const a = this.world.anchor.get(code);
     const w = this.host.clientWidth, h = this.host.clientHeight;
-    if (!a || !w || !h) { pin.cb(null); return; }
+    if (!a || !w || !h || this.dead) return null;
     this.earth.updateMatrixWorld();
     this.camera.updateMatrixWorld();
     const p = latLng(a[1], a[0], 1.012).applyMatrix4(this.earth.matrixWorld);
@@ -469,7 +477,32 @@ export class Globe {
     // a little margin: a country right on the rim is as good as hidden
     const front = p.clone().normalize().dot(toCam) > 0.15;
     const v = p.project(this.camera);
-    pin.cb({ x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, front });
+    return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, front };
+  }
+
+  private emitPin() {
+    const pin = this.pin;
+    if (!pin || this.dead) return;
+    pin.cb(this.project(pin.code));
+  }
+
+  /** [lon, lat] del punto del planeta bajo el cursor (coordenadas de pantalla), o null si ahí se ve el espacio o el borde. */
+  lngLatAt(clientX: number, clientY: number): [number, number] | null {
+    if (this.dead) return null;
+    const r = this.renderer.domElement.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -(((clientY - r.top) / r.height) * 2 - 1));
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, this.camera);
+    this.earth.updateMatrixWorld();
+    const hit = ray.ray.intersectSphere(new THREE.Sphere(new THREE.Vector3(), 1), new THREE.Vector3());
+    if (!hit) return null;
+    // back to the planet's own frame (inverse of latLng)
+    const v = this.earth.worldToLocal(hit).normalize();
+    const lat = 90 - (Math.acos(THREE.MathUtils.clamp(v.y, -1, 1)) * 180) / Math.PI;
+    let lng = (Math.atan2(v.z, -v.x) * 180) / Math.PI - 180;
+    if (lng < -180) lng += 360;
+    return [lng, lat];
   }
 
   dispose() {

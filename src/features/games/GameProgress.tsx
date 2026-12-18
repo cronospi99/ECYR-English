@@ -15,6 +15,11 @@ const STATUS: Record<SessionStatus, { label: string; color: string; icon: typeof
   invalid: { label: 'Invalid', color: 'var(--red)', icon: CircleSlash },
 };
 
+/** Games that left the library: their old results stay visible, and "Play" goes to where they live now. */
+const RETIRED: Record<string, { title: string; to: string }> = {
+  'earth-modals': { title: 'Border Hop · Travel rules (was Earth Modals Explorer)', to: '/border-hop?mode=travel' },
+};
+
 type Defenders = { stars: Record<string, Record<string, number>>; asked: number; correct: number } | null;
 
 /**
@@ -22,7 +27,8 @@ type Defenders = { stars: Record<string, Record<string, number>>; asked: number;
  * their own store, a teacher passes a student's synced data.
  */
 export function GameProgressView({ sessions, defenders, compact = false }: { sessions: GameSession[]; defenders: Defenders; compact?: boolean }) {
-  const slugs = Object.keys(TRACKED_GAMES);
+  // retired games only show while the learner still has saved sessions of them
+  const slugs = Object.keys(TRACKED_GAMES).filter((s) => !RETIRED[s] || sessions.some((x) => x.slug === s));
   const all = slugs.map((s) => statsFor(s, sessions));
   const valid = sessions.filter((s) => s.status === 'valid');
   const xp = valid.reduce((n, s) => n + s.xp, 0);
@@ -75,12 +81,12 @@ function GameCard({ g, defenders }: { g: ReturnType<typeof statsFor>; defenders:
           aria-hidden
         />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[16px] font-semibold">{m?.title ?? g.slug}</div>
+          <div className="truncate text-[16px] font-semibold">{m?.title ?? RETIRED[g.slug]?.title ?? g.slug}</div>
           <div className="text-label-2 text-[12px]">
             {rules.graded ? 'With a score' : 'Participation'} · {g.lastAt ? `last ${relativeTime(g.lastAt)}` : 'sin partidas'}
           </div>
         </div>
-        <Link to={`/play/${g.slug}`} className="text-ink-blue shrink-0 text-[14px] font-semibold">
+        <Link to={RETIRED[g.slug]?.to ?? `/play/${g.slug}`} className="text-ink-blue shrink-0 text-[14px] font-semibold">
           Play
         </Link>
       </div>
