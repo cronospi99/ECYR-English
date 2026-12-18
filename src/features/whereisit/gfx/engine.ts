@@ -6,10 +6,15 @@
  * materiales, mapa de entorno, sombras, renderer). Cambiar de escena libera la anterior. Render bajo demanda:
  * el bucle solo corre mientras algo se mueve (caídas, arcos, arrastre, pulso, objetos flotando).
  * Pérdida del dispositivo / contexto: las vistas vuelven a la escena 2D y se reintenta al montar de nuevo.
+ *
+ * Calidad (quality.ts): low / medium / high / ultra fijan pixel ratio, MSAA, sombras, oclusión ambiental, sombreado
+ * de superficies, mapa de entorno, densidad de geometría y sub-pasos de física. Se detecta al crear el motor, se
+ * valida con una micro-prueba de ~1.5 s en la primera escena y un regulador la ajusta durante el juego (modo Auto).
  */
 import * as T from 'three/webgpu';
-import { builtinAOContext, color, float, length, mix, mrt, normalLocal, normalView, pass, screenUV, smoothstep, uniform, vec2, vec3, vec4 } from 'three/tsl';
+import { builtinAOContext, convertToTexture, color, float, length, mix, mrt, normalLocal, normalView, pass, screenUV, smoothstep, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
+import { denoise } from 'three/addons/tsl/display/DenoiseNode.js';
 import type { ObjectDef, SceneDef } from '../engine';
 import type { Box } from '../relations';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -19,8 +24,12 @@ import { anchorShadow, buildAnchor } from './anchors3d';
 import { buildBackdrop, type Look } from './env3d';
 import { DIMS, FLOATS, SIDEWAYS, buildObject, objType, type ObjType } from './objects3d';
 import { arcTo, drop, hold, newBody, step, type Body } from './physics';
-import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, roomU, uberMaterial } from './materials';
-import { fxParam, isIOS, isMobile, putThumb, reducedMotion, thumbKey } from './support';
+import { blobMaterial, ghostMaterial, glassMaterial, glowMaterial, haloMaterial, roomU, softShadowFilter, uberMaterial } from './materials';
+import { fxParam, putThumb, reducedMotion, thumbKey } from './support';
+import {
+  Governor, PROFILES, TIERS, detectTier, wantMsaa, deviceInfo, deviceKey, getQualityPref, loadAuto, onQualityPref, saveAuto, setGeo, urlTier,
+  type DeviceInfo, type Profile, type QualityPref, type Tier,
+} from './quality';
 
 export interface ViewObj { def: ObjectDef; x: number; y: number; z: number; hidden?: boolean; pulse?: boolean; selected?: boolean; glide?: boolean; flip?: boolean; hint?: Hint }
 /** The object being dragged: its drop box (already snapped) and whether the pointer is over the scene. */
@@ -53,6 +62,24 @@ function hullOf(g: T.BufferGeometry): T.BufferGeometry {
 
 const KILL_MS = 4000;
 let created = 0, disposed = 0;
+/** the frame-time micro-test runs once per page session (the result is saved per device) */
+let probed = false;
+
+/** The tier to start with: `?wiiq=` (tests), then the pupil's choice, then what this device reached before, then detection. */
+function startTier(d: DeviceInfo, pref: QualityPref): { tier: Tier; ceil: Tier; auto: boolean; why: string } {
+  const forced = urlTier();
+  if (forced) return { tier: forced, ceil: forced, auto: false, why: 'url' };
+  if (fxParam() === 'lite') return { tier: 'medium', ceil: 'medium', auto: false, why: 'wiifx=lite' };
+  if (pref !== 'auto') return { tier: pref, ceil: pref, auto: false, why: 'elegido' };
+  const det = detectTier(d);
+  const saved = loadAuto(deviceKey(d));
+  if (saved) {
+    const ceil = TIERS.indexOf(saved.ceil) > TIERS.indexOf(det.max) ? det.max : saved.ceil;
+    const tier = TIERS.indexOf(saved.tier) > TIERS.indexOf(ceil) ? ceil : saved.tier;
+    return { tier, ceil, auto: true, why: `guardado (${det.why})` };
+  }
+  return { tier: det.tier, ceil: det.max, auto: true, why: det.why };
+}
 
 function blobGeometry(items: [number, number, number, number, number][]): T.BufferGeometry {
   // x, z, width, depth, y
@@ -76,7 +103,18 @@ export class Engine {
   readonly canvas: HTMLCanvasElement;
   readonly scene = new T.Scene();
   readonly camera = new T.PerspectiveCamera(24, 1.6, 0.3, 500);
-  readonly lite = isMobile() || fxParam() === 'lite';
+  /** current quality profile and the regulator that moves it (auto mode) */
+  prof: Profile;
+  private gov: Governor;
+  private dev: DeviceInfo;
+  private why: string;
+  /** settings fixed when the renderer is created (MSAA, the soft-shadow filter): a manual change of them asks for a new renderer */
+  private born: { msaa: boolean; taps: number };
+  /** true when the pupil picked a tier whose creation-time settings differ: rebuilt the next time no view uses it */
+  stale = false;
+  private offPref: () => void;
+  /** phones and the cheaper tiers: kept for the stats / tests */
+  get lite() { return TIERS.indexOf(this.prof.tier) <= 1; }
   reduced = reducedMotion();
   backend = 'WebGPU';
   lost = false;
@@ -85,6 +123,16 @@ export class Engine {
   timeScale = 1;
 
   private mats: { stat: T.Material; obj: T.Material; glow: T.Material; glass: T.Material; blob: T.Material; ghost: T.Material; halo: T.Material };
+  /** shading grade the opaque materials were built with (see Profile.shading) */
+  private shading = -1;
+  /** strength of the soft shadows under the furniture (stronger when there is no shadow map) */
+  private anchorBlobU = uniform(0.4);
+  /** the scene's hemisphere intensity before the tier's correction */
+  private hemiBase = 1;
+  /** half size of the shadow camera (metres) */
+  private shadowR = 10;
+  /** normal bias follows the texel size: a bigger map keeps the contact tighter */
+  private fitBias() { this.sun.shadow.normalBias = this.shadowR * 0.0015 * Math.min(1, Math.max(0.6, 2048 / Math.max(512, this.sun.shadow.mapSize.x))); }
   private haloU = { color: uniform(new T.Color(0xffd23f)), width: uniform(0.04), alpha: uniform(0) };
   private ghostU = uniform(new T.Color(0xffffff));
   private halo: T.Mesh;
@@ -92,12 +140,18 @@ export class Engine {
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
   private envKey = '';
-  /** computers: the frame goes through ambient occlusion (GTAO) and a soft vignette; phones draw straight */
+  private envColors: [number, number, number] = [0xf4f6fa, 0xdedad2, 0x8a7d6c];
+  /** high / ultra: the frame goes through ambient occlusion (GTAO) and a soft vignette; lower tiers draw straight */
   private pipe: T.RenderPipeline | null = null;
-  /** frame pacing while something moves: a computer that cannot keep up drops the occlusion pass */
-  private pace = { n: 0, sum: 0, skip: 90 };
-  /** phones: the shadow map is drawn only when the furniture changes (doors settle, new scene) */
+  private pipeKey = '';
+  /** the scene is indoors (the analytic corner occlusion is on) */
+  private roomOn = false;
+  /** the shadow map is never redrawn every frame: only when the furniture or (on 'live') the loose objects move */
   private doorsMoving = false;
+  private objMovedLast = false;
+  /** frame pacing for the regulator: time of the previous frame and whether this frame follows it directly */
+  private prevFrame = 0;
+  private chained = false;
   private root = new T.Group();
   private statics: T.Mesh[] = [];
   private fronts = new Map<string, Front>();
@@ -124,8 +178,13 @@ export class Engine {
   /** Runs once after the next frame is on screen (the view swaps the 2D picture for the canvas then). */
   afterFrame(cb: () => void) { this.frameCbs.push(cb); this.invalidate(); }
 
-  private constructor(r: T.WebGPURenderer) {
+  private constructor(r: T.WebGPURenderer, dev: DeviceInfo, start: { tier: Tier; ceil: Tier; auto: boolean; why: string }) {
     this.renderer = r;
+    this.dev = dev;
+    this.why = start.why;
+    this.prof = PROFILES[start.tier];
+    this.gov = new Governor(start.tier, start.ceil, start.auto);
+    this.born = { msaa: r.samples > 0, taps: this.prof.shadowTaps };
     this.canvas = r.domElement;
     this.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';
     this.canvas.setAttribute('aria-hidden', 'true');
@@ -133,16 +192,16 @@ export class Engine {
     this.backend = (r.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     r.toneMapping = T.NeutralToneMapping;
     r.toneMappingExposure = 1;
-    // shadows on every device; on phones the map is static (redrawn only when the furniture changes) and the loose
-    // objects keep their soft contact shadow, so the cost per frame is just the lookup
+    // the shadow map is drawn only when something that casts moves (never just because the camera turns); 'low' has
+    // none and relies on the soft contact shadows under the furniture and the objects
     r.shadowMap.enabled = true;
     r.shadowMap.type = T.PCFShadowMap;
     this.mats = {
-      stat: uberMaterial({ scale: 1, bump: this.lite ? 0 : 1, room: true }),
-      obj: uberMaterial({ scale: 6, bump: this.lite ? 0 : 0.6 }),
+      stat: uberMaterial({ scale: 1, bump: 1, room: true }),
+      obj: uberMaterial({ scale: 6, bump: 0.6 }),
       glow: glowMaterial(),
       glass: glassMaterial(),
-      blob: blobMaterial(this.lite ? 0.45 : 0.4),
+      blob: blobMaterial(this.anchorBlobU),
       ghost: ghostMaterial(this.ghostU as never),
       halo: haloMaterial(this.haloU.color as never, this.haloU.width, this.haloU.alpha),
     };
@@ -150,34 +209,136 @@ export class Engine {
     this.halo.visible = false;
     this.halo.renderOrder = 2;
     this.scene.add(this.root, this.sun, this.sun.target, this.hemi);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(this.lite ? 1024 : 2048, this.lite ? 1024 : 2048);
     this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.radius = this.lite ? 3 : 4;
-    this.sun.shadow.autoUpdate = !this.lite;
+    this.sun.shadow.autoUpdate = false;
+    // soft penumbra on the tiers that start high (the filter is part of the compiled shaders: fixed per renderer)
+    if (this.prof.shadowTaps > 5) (this.sun.shadow as unknown as { filterNode: unknown }).filterNode = softShadowFilter(this.prof.shadowTaps);
     const canvas = this.canvas;
     canvas.addEventListener('webglcontextlost', this.handleLost, false);
     r.onDeviceLost = () => this.handleLost();
+    document.addEventListener('visibilitychange', this.onVisibility);
+    this.offPref = onQualityPref((p) => this.setPref(p));
+    this.applyProfile(this.prof, true);
     created++;
   }
 
   static async create(): Promise<Engine> {
-    const lite = isMobile() || fxParam() === 'lite';
-    // iOS: no MSAA on the half-float frame buffer (safe mode). Android phones keep MSAA: their tiled GPUs resolve it
-    // almost for free and it removes the jagged edges; phones still render fewer pixels.
-    const r = new T.WebGPURenderer({ antialias: !isIOS(), alpha: false, powerPreference: 'high-performance' });
+    const dev = deviceInfo();
+    const start = startTier(dev, getQualityPref());
+    // MSAA is decided here (part of the frame buffer). iOS: never MSAA on the half-float frame buffer (safe mode).
+    // Android phones keep it: their tiled GPUs resolve it almost for free. 'low' goes without.
+    const r = new T.WebGPURenderer({ antialias: wantMsaa(PROFILES[start.tier], dev), alpha: false, powerPreference: 'high-performance' });
     try {
       await r.init();
     } catch (e) {
       r.dispose();
       throw e;
     }
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
-    const e = new Engine(r);
-    e.makeEnvironment([0xf4f6fa, 0xdedad2, 0x8a7d6c]);
-    if (!lite && fxParam() !== 'off') e.makePipeline();
-    return e;
+    // WebGPU: the adapter tells the GPU's name and its texture limit; a device that cannot hold a 4096 texture is weak
+    const be = r.backend as unknown as { isWebGPUBackend?: boolean; device?: { adapterInfo?: { vendor?: string; architecture?: string; description?: string }; limits?: { maxTextureDimension2D?: number } } };
+    if (be.isWebGPUBackend && be.device) {
+      const ai = be.device.adapterInfo;
+      const name = [ai?.vendor, ai?.architecture, ai?.description].filter(Boolean).join(' ');
+      dev.backend = 'WebGPU';
+      dev.maxTex = be.device.limits?.maxTextureDimension2D ?? dev.maxTex;
+      if (!dev.gpu && name) dev.gpu = name;
+    } else dev.backend = 'WebGL2';
+    if (start.auto && dev.maxTex && dev.maxTex < 4096 && TIERS.indexOf(start.tier) > 1) { start.tier = 'medium'; start.ceil = 'medium'; start.why += ', textura máx. < 4096'; }
+    return new Engine(r, dev, start);
   }
+
+  // ------------------------------------------------------------------------------------------- quality
+  /** Opaque materials for a shading grade: 0 cheap patterns, 1 full patterns, 2 patterns + bump relief. */
+  private makeOpaque(shading: number) {
+    if (shading === this.shading) return false;
+    const old = { stat: this.mats.stat, obj: this.mats.obj };
+    const cheap = shading === 0, bump = shading === 2;
+    this.mats.stat = uberMaterial({ scale: 1, bump: bump ? 1 : 0, room: true, cheap });
+    this.mats.obj = uberMaterial({ scale: 6, bump: bump ? 0.6 : 0, cheap });
+    this.shading = shading;
+    if (old.stat === this.mats.stat) return false;
+    const swap = (m: T.Mesh) => {
+      if (m.material === old.stat) m.material = this.mats.stat;
+      else if (m.material === old.obj) m.material = this.mats.obj;
+    };
+    this.root.traverse((o) => { if ((o as T.Mesh).isMesh) swap(o as T.Mesh); });
+    for (const f of this.fronts.values()) {
+      const prev = f.mesh.material as T.Material;
+      f.mesh.material = uberMaterial({ scale: 1, opacity: f.u, cheap });
+      prev.dispose();
+    }
+    old.stat.dispose(); old.obj.dispose();
+    return true;
+  }
+
+  /** Pixel ratio for a canvas of w × h CSS pixels: the tier's cap, within its pixel budget, never under its floor. */
+  private dprFor(w: number, h: number) {
+    const p = this.prof, dev = window.devicePixelRatio || 1;
+    const budget = Math.sqrt((p.maxMP * 1e6) / Math.max(1, w * h));
+    return Math.max(Math.min(p.dprMin, dev), Math.min(p.dpr, dev, budget));
+  }
+
+  /** Applies a profile in place: everything but MSAA and the soft-shadow filter (fixed per renderer). */
+  private applyProfile(p: Profile, first = false) {
+    this.prof = p;
+    setGeo(p); // segments, grass and flowers: from the next scene built
+    const sh = this.sun.shadow;
+    const cast = p.shadow !== 'off';
+    let recompile = this.makeOpaque(p.shading);
+    if (this.sun.castShadow !== cast) { this.sun.castShadow = cast; recompile = true; }
+    if (cast) {
+      const size = Math.min(p.shadowSize, this.dev.maxTex ? this.dev.maxTex / 2 : p.shadowSize);
+      if (sh.mapSize.x !== size) sh.mapSize.set(size, size);
+      sh.radius = p.shadowRadius;
+      this.fitBias();
+      sh.needsUpdate = true;
+    } // (turned off: three's shadow node frees its map when the materials rebuild without it)
+    for (const o of this.objs.values()) for (const m of o.meshes) if (m.material === this.mats.obj) m.castShadow = p.objShadow && m.userData.solid === true;
+    this.anchorBlobU.value = p.shadow === 'off' ? 0.55 : p.shadow === 'static' ? 0.45 : 0.4;
+    // the prefiltered environment: none on 'low' (the hemisphere light fills in), 128 or 256 px faces above
+    if (p.envSize > 0) this.makeEnvironment(this.envColors);
+    else if (this.envTex) { this.envTex.dispose(); this.envTex = null; this.envKey = ''; this.scene.environment = null; }
+    this.hemi.intensity = this.hemiBase * (p.envSize === 0 ? 1.4 : p.envSize < 256 ? 1.15 : 1);
+    // occlusion pass
+    const want = p.ao && fxParam() !== 'off' ? `${p.ao.scale}/${p.ao.samples}` : '';
+    if (want !== this.pipeKey) {
+      if (this.pipe) { this.pipe.dispose(); this.pipe = null; }
+      this.pipeKey = '';
+      if (want && p.ao) this.makePipeline(p.ao.scale, p.ao.samples);
+    }
+    roomU.on.value = this.roomOn ? (this.pipe ? 0.75 : 1) : 0;
+    if (!first) {
+      this.resize();
+      if (recompile && this.world) {
+        this.compiling = true;
+        this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined).finally(() => { this.compiling = false; this.invalidate(); });
+      }
+      this.invalidate();
+    }
+  }
+
+  /** The pupil changed the quality in the menu. */
+  private setPref(pref: QualityPref) {
+    const start = startTier(this.dev, pref);
+    this.why = start.why;
+    this.gov = new Governor(start.tier, start.ceil, start.auto);
+    const p = PROFILES[start.tier];
+    if (wantMsaa(p, this.dev) !== this.born.msaa || (p.shadowTaps > 5 ? p.shadowTaps : 5) !== (this.born.taps > 5 ? this.born.taps : 5)) this.stale = true;
+    if (p !== this.prof) this.applyProfile(p);
+  }
+
+  /** The regulator moved the tier (auto mode). */
+  private retier(t: Tier) {
+    if (t === this.prof.tier) return;
+    saveAuto({ key: deviceKey(this.dev), tier: t, ceil: this.gov.ceil });
+    console.info(`[wii3d] calidad → ${t}`);
+    this.applyProfile(PROFILES[t]);
+  }
+
+  private onVisibility = () => {
+    if (document.hidden) { cancelAnimationFrame(this.raf); this.raf = 0; this.chained = false; }
+    else this.invalidate();
+  };
 
   private handleLost = (ev?: Event) => {
     ev?.preventDefault?.();
@@ -193,7 +354,10 @@ export class Engine {
    * (window / sky). Rebuilt when the scene's colours change, so a warm living room gets warm bounce light.
    */
   private makeEnvironment(c: [number, number, number]) {
-    const key = c.join(',');
+    this.envColors = c;
+    const size = this.prof.envSize;
+    if (size <= 0) return;
+    const key = `${c.join(',')}@${size}`;
     if (key === this.envKey) return;
     try {
       const lin = (h: number) => { const k = new T.Color(h); return vec3(k.r, k.g, k.b); };
@@ -209,12 +373,12 @@ export class Engine {
       const p2 = p1.clone(); p2.position.set(10, 8, -4); p2.lookAt(0, 0, 0);
       env.add(p1, p2);
       const pm = new T.PMREMGenerator(this.renderer);
-      const rt = pm.fromScene(env, 0.04);
+      const rt = pm.fromScene(env, 0.04, 0.1, 100, { size });
       this.envTex?.dispose();
       this.envTex = rt.texture;
       this.envKey = key;
       this.scene.environment = this.envTex;
-      this.scene.environmentIntensity = 0.6;
+      this.scene.environmentIntensity = this.prof.tier === 'ultra' ? 0.68 : 0.6;
       pm.dispose();
       env.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
     } catch (e) {
@@ -225,25 +389,31 @@ export class Engine {
   /**
    * Computers: ambient occlusion (GTAO at half resolution, from a depth + normal pre-pass of the opaque scene) darkens
    * only the bounce light in creases, under furniture and where things touch; the colour pass keeps MSAA; a very soft
-   * vignette frames the room. Phones skip it (they get the analytic corner occlusion and the static shadow map).
+   * vignette frames the room. Lower tiers skip it (they get the analytic corner occlusion and the static shadow map).
    */
-  private makePipeline() {
+  private makePipeline(scale: number, samples: number) {
     try {
       const pre = pass(this.scene, this.camera);
       pre.transparent = false;
       pre.setMRT(mrt({ output: normalView }));
       const occ = ao(pre.getTextureNode('depth'), pre.getTextureNode(), this.camera);
-      occ.resolutionScale = 0.5;
+      occ.resolutionScale = scale;
       occ.radius.value = 0.32;
       occ.thickness.value = 0.6;
-      occ.samples.value = 12;
-      const sp = pass(this.scene, this.camera, { samples: 4 });
-      sp.contextNode = builtinAOContext(occ.getTextureNode().sample(screenUV).r);
+      occ.samples.value = samples;
+      // GTAO's per-pixel rotation leaves a fine grain (worse once upscaled from half resolution): an edge-aware denoise
+      // (depth + normal), drawn once per frame at the AO's own resolution, smooths it without bleeding over silhouettes
+      const dn = denoise(occ.getTextureNode(), pre.getTextureNode('depth'), pre.getTextureNode(), this.camera);
+      dn.radius.value = 4;
+      const aoTex = convertToTexture(dn, null, null, { resolutionScale: scale });
+      const sp = pass(this.scene, this.camera, { samples: this.renderer.samples ? 4 : 0 });
+      sp.contextNode = builtinAOContext((aoTex as unknown as { sample: (u: unknown) => { r: unknown } }).sample(screenUV).r as never);
       const d = length(screenUV.sub(0.5).mul(vec2(1.1, 1.0)).mul(2.0));
       const vig = mix(float(1), float(0.88), smoothstep(0.6, 1.45, d));
       const p = new T.RenderPipeline(this.renderer);
       p.outputNode = vec4(sp.rgb.mul(vig), sp.a);
       this.pipe = p;
+      this.pipeKey = `${scale}/${samples}`;
     } catch (e) {
       console.warn('[wii3d] sin oclusión ambiental', e);
       this.pipe = null;
@@ -255,6 +425,7 @@ export class Engine {
     console.warn('[wii3d] oclusión ambiental desactivada:', why);
     this.pipe.dispose();
     this.pipe = null;
+    this.pipeKey = 'dropped';
     if (roomU.on.value > 0) roomU.on.value = 1;
     this.invalidate();
   }
@@ -282,6 +453,8 @@ export class Engine {
   private resize() {
     if (!this.host) return;
     const w = Math.max(1, this.host.clientWidth), h = Math.max(1, this.host.clientHeight);
+    const dpr = this.dprFor(w, h);
+    if (Math.abs(this.renderer.getPixelRatio() - dpr) > 1e-3) this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -294,7 +467,7 @@ export class Engine {
     if (key === this.sceneKey) return;
     this.clearScene();
     this.sceneKey = key;
-    this.pace = { n: 0, sum: 0, skip: 90 };
+    setGeo(this.prof);
     const w = buildWorld(sc);
     this.world = w;
     const b = new Builder();
@@ -323,7 +496,7 @@ export class Engine {
       }
       if (k.startsWith('front:')) {
         const u = uniform(1);
-        const m = new T.Mesh(g, uberMaterial({ scale: 1, opacity: u }));
+        const m = new T.Mesh(g, uberMaterial({ scale: 1, opacity: u, cheap: this.prof.shading === 0 }));
         m.castShadow = false; m.receiveShadow = true;
         m.renderOrder = 1;
         this.fronts.set(k.slice(6), { mesh: m, u, cur: 1 });
@@ -347,7 +520,12 @@ export class Engine {
     this.applyLook(look, w);
     // compile the pipelines off the main path (parallel shader compile when the browser has it)
     this.compiling = true;
-    this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined).finally(() => { this.compiling = false; this.invalidate(); });
+    this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined).finally(() => {
+      this.compiling = false;
+      // the first scene of the session: the frame-time micro-test (auto mode) while it settles
+      if (!probed && this.gov.auto) { probed = true; this.gov.settle(8); this.gov.startProbe(performance.now()); }
+      this.invalidate();
+    });
     this.invalidate();
   }
 
@@ -370,9 +548,11 @@ export class Engine {
     this.sun.intensity = look.sun.intensity;
     this.hemi.color.setHex(look.hemi.sky);
     this.hemi.groundColor.setHex(look.hemi.ground);
-    this.hemi.intensity = look.hemi.intensity * (this.lite ? 1.15 : 1);
+    this.hemiBase = look.hemi.intensity;
+    this.hemi.intensity = look.hemi.intensity * (this.prof.envSize === 0 ? 1.4 : this.prof.envSize < 256 ? 1.15 : 1);
     this.renderer.toneMappingExposure = look.exposure;
     this.makeEnvironment(look.env);
+    this.roomOn = !!look.room;
     roomU.on.value = look.room ? (this.pipe ? 0.75 : 1) : 0;
     if (look.room) { roomU.wallZ.value = look.room.wallZ; roomU.side.value = look.room.side; }
     // shadow camera fitted to the playable area
@@ -385,7 +565,8 @@ export class Engine {
     const sc = this.sun.shadow.camera as T.OrthographicCamera;
     sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = 0.1; sc.far = R * 5;
     sc.updateProjectionMatrix();
-    this.sun.shadow.normalBias = R * 0.0015;
+    this.shadowR = R;
+    this.fitBias();
     this.sun.target.updateMatrixWorld();
     this.sun.shadow.needsUpdate = true;
     if (w.kind === 'room') {
@@ -426,7 +607,8 @@ export class Engine {
       if (!g) continue;
       geos.push(g);
       const m = new T.Mesh(g, k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.obj);
-      m.castShadow = k === 'solid' && !this.lite;
+      m.userData.solid = k === 'solid';
+      m.castShadow = k === 'solid' && this.prof.objShadow;
       m.receiveShadow = k === 'solid' || k === 'shell';
       m.renderOrder = 2;
       if (k === 'solid') solid = g;
@@ -522,7 +704,8 @@ export class Engine {
 
   // ------------------------------------------------------------------------------------------- frame
   invalidate() {
-    if (!this.raf && this.host && !this.lost) {
+    if (!this.raf && this.host && !this.lost && !(typeof document !== 'undefined' && document.hidden)) {
+      this.chained = false;
       this.last = performance.now();
       this.raf = requestAnimationFrame(this.tick);
     }
@@ -540,15 +723,20 @@ export class Engine {
     const hover = new Set<string>();
     /** heights of the things that are (or are about to go) inside each container, to pick the right drawer */
     const heights = new Map<string, number[]>();
+    // physics sub-steps follow the tier (1/30 s on 'low' … 1/240 s on 'ultra'); the pose it settles on is the same
+    const subs = Math.max(1, Math.min(8, Math.ceil(dt / this.prof.physDt - 1e-6)));
+    let objMoving = false, bobbing = false;
     for (const o of this.objs.values()) {
-      if (step(o.body, dt, this.reduced)) moving = true;
+      let mv = false;
+      for (let i = 0; i < subs; i++) if (step(o.body, dt / subs, this.reduced)) mv = true;
+      if (mv) { moving = true; objMoving = true; }
       const b = o.body, tg = b.target, s = tg.s;
       if (tg.support === 'in' && tg.anchor && b.mode !== 'held') inside.add(tg.anchor);
       if (tg.support === 'in' && tg.anchor && b.mode === 'held' && o.visible) hover.add(tg.anchor);
       if (tg.support === 'in' && tg.anchor && (b.mode !== 'held' || o.visible)) (heights.get(tg.anchor) ?? heights.set(tg.anchor, []).get(tg.anchor)!).push(tg.y);
       let y = b.p[1];
       const floating = tg.support === 'air' || tg.support === 'water';
-      if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; }
+      if (floating && !this.reduced && b.mode !== 'held') { y += Math.sin(this.clock * 2.2 + o.phase) * s * (tg.support === 'water' ? 0.02 : 0.035); moving = true; bobbing = true; }
       let pul = 1;
       if (o.pulse && !this.reduced) { pul = 1 + Math.sin(this.clock * 7) * 0.05; moving = true; }
       o.group.visible = o.visible;
@@ -563,7 +751,7 @@ export class Engine {
       const h = Math.max(0, y - tg.y);
       o.blob.position.set(b.p[0], groundY, b.p[2]);
       o.blob.scale.set(s * Math.max(dims.w, 0.5) * 1.15, 1, s * Math.max(dims.d, 0.45) * 1.3);
-      o.blobU.value = (tg.support === 'air' ? 0.25 : 0.6) * Math.max(0.15, 1 - h / (s * 1.5)) * (this.lite ? 1 : 0.75);
+      o.blobU.value = (tg.support === 'air' ? 0.25 : 0.6) * Math.max(0.15, 1 - h / (s * 1.5)) * (this.prof.objShadow ? 0.75 : 1);
       if (o.pulse || o.selected) haloOn = o;
     }
     // halo (selection / pulse); hidden parts of a pulsing object glow yellow through the furniture
@@ -608,18 +796,26 @@ export class Engine {
       }
       d.cur = d.parts.length ? sum / d.parts.length : 0;
     }
-    // phones: static shadow map, redrawn once the doors have settled (and every few frames while they swing)
-    if (this.lite && (doorsMoved ? this.stats.frames % 6 === 0 : this.doorsMoving)) this.sun.shadow.needsUpdate = true;
+    // shadow map: 'static' redraws it once the doors have settled (and every few frames while they swing); 'live' also
+    // while a loose object that casts moves. Turning the view or zooming never redraws it.
+    if (this.sun.castShadow) {
+      const live = this.prof.shadow === 'live';
+      if (doorsMoved ? (live || this.stats.frames % 6 === 0) : this.doorsMoving) this.sun.shadow.needsUpdate = true;
+      // a kite or a duck just bobbing: its shadow barely moves, every 4th frame is enough
+      if (live && this.prof.objShadow && (objMoving || this.objMovedLast || (bobbing && this.stats.frames % 4 === 0))) this.sun.shadow.needsUpdate = true;
+    }
+    this.objMovedLast = objMoving;
     this.doorsMoving = doorsMoved;
     if (this.stepOrbit(dt)) moving = true;
-    // pacing: when a computer cannot hold ~25 fps with the occlusion pass while things move, drop the pass
-    if (this.pipe && moving && dt > 0 && this.timeScale > 0 && fxParam() !== 'hq' && this.pace.skip-- <= 0) {
-      this.pace.n++; this.pace.sum += dt / this.timeScale;
-      if (this.pace.n >= 40) {
-        if (this.pace.sum / this.pace.n > 0.04) this.dropPipeline(`${Math.round((1000 * this.pace.sum) / this.pace.n)} ms por cuadro`);
-        this.pace.n = 0; this.pace.sum = 0;
-      }
+    // quality regulator (auto): fed with the interval between consecutive frames of a continuous run
+    if (this.chained && this.timeScale === 1 && !document.hidden) {
+      const t = this.gov.frame(now - this.prevFrame, now);
+      if (t) this.retier(t);
+      else if (this.gov.measured) saveAuto({ key: deviceKey(this.dev), tier: this.prof.tier, ceil: this.gov.ceil });
+      this.gov.measured = false;
     }
+    if (this.gov.probing(now)) moving = true;
+    this.prevFrame = now;
     const t0 = performance.now();
     this.renderer.info.reset();
     if (this.pipe) {
@@ -630,12 +826,14 @@ export class Engine {
     this.stats.triangles = this.renderer.info.render.triangles;
     this.stats.frames++;
     if (this.frameCbs.length) this.frameCbs.splice(0).forEach((f) => f());
-    if (moving) this.raf = requestAnimationFrame(this.tick);
+    // a pipeline error or a tier change may have scheduled a frame already
+    if (moving && !this.raf) this.raf = requestAnimationFrame(this.tick);
+    this.chained = moving && !this.compiling;
   };
 
   /** Nothing left to settle (pulses and the gentle bob of floating things do not count). */
   get idle() {
-    return !this.compiling && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
+    return !this.compiling && !this.gov.probing(performance.now()) && !this.thumbJobs && !this.frameCbs.length && this.stats.frames > 0 && [...this.objs.values()].every((o) => {
       const b = o.body, t = b.target;
       return b.mode === 'rest' || (b.mode === 'hover' && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01) || (b.mode === 'fall' && o.pulse && Math.hypot(b.p[0] - t.x, b.p[1] - t.y, b.p[2] - t.z) < t.s * 0.01 && Math.abs(b.v[1]) < t.s * 0.05);
     }) && [...this.fronts.values()].every((f) => f.cur === 1 || f.cur === 0.2) && [...this.doors.values()].every((d) => d.parts.every((p) => p.cur === 0 || p.cur === 1)) && !this.orb.drag && !this.orb.vy && !this.orb.vp && !this.orb.home;
@@ -774,6 +972,17 @@ export class Engine {
     return best?.id ?? null;
   }
 
+  /** Debug / test: the quality in use and why. */
+  quality() {
+    const p = this.prof;
+    return {
+      tier: p.tier, auto: this.gov.auto, ceil: this.gov.ceil, why: this.why, gpu: this.dev.gpu, msaa: this.renderer.samples, shadow: this.sun.castShadow ? `${p.shadow} ${this.sun.shadow.mapSize.x}` : 'off',
+      ao: !!this.pipe, env: this.envTex ? p.envSize : 0, shading: this.shading, detail: p.detail, stale: this.stale,
+    };
+  }
+  /** Debug / test: force a tier as the regulator would (keeps auto mode). */
+  forceTier(t: Tier) { this.retier(t); }
+
   /** Debug / test: how open each container's doors are (0 … 1). */
   doorState(): Record<string, number> { return Object.fromEntries([...this.doors].map(([k, d]) => [k, +d.cur.toFixed(2)])); }
 
@@ -867,6 +1076,8 @@ export class Engine {
     this.detach();
     this.clearScene();
     this.canvas.removeEventListener('webglcontextlost', this.handleLost);
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.offPref();
     this.onLost = null;
     this.renderer.onDeviceLost = () => undefined;
     Object.values(this.mats).forEach((m) => m.dispose());
@@ -894,6 +1105,8 @@ let killTimer: ReturnType<typeof setTimeout> | null = null;
 export async function acquire(): Promise<Engine> {
   users++;
   if (killTimer) { clearTimeout(killTimer); killTimer = null; }
+  // a manual quality change that needs a new renderer (MSAA / shadow filter) is applied when no other view uses it
+  if (eng && eng.stale && users === 1 && !starting) { eng.dispose(); eng = null; }
   if (eng && !eng.lost) return eng;
   if (eng?.lost) { eng.dispose(); eng = null; }
   if (!starting) starting = Engine.create().then((e) => { eng = e; return e; }).finally(() => { starting = null; });
@@ -914,10 +1127,14 @@ export function release() {
   }
 }
 export function setTimeScale(v: number) { if (eng) eng.timeScale = v; }
+export function forceTier(t: Tier) { eng?.forceTier(t); }
 export function engineStats() {
   const r = eng?.renderer;
+  const q = eng?.quality();
   return {
     alive: !!eng, users, created, disposed, renderers: created - disposed, backend: eng?.backend ?? null, lite: eng?.lite ?? null,
+    quality: q?.tier ?? null, qualityInfo: q ?? null, dpr: r ? +r.getPixelRatio().toFixed(3) : null,
+    texMB: r ? +((r.info.memory.texturesSize ?? 0) / 1048576).toFixed(2) : 0,
     geometries: r?.info.memory.geometries ?? 0, textures: r?.info.memory.textures ?? 0,
     drawCalls: eng?.stats.drawCalls ?? 0, triangles: eng?.stats.triangles ?? 0, frames: eng?.stats.frames ?? 0, ms: eng?.stats.ms ?? 0,
     idle: eng ? eng.idle : true, objects: eng?.objects() ?? [], doors: eng?.doorState() ?? {},

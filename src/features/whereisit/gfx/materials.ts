@@ -6,21 +6,47 @@
  */
 import { BackSide, CustomBlending, DoubleSide, GreaterDepth, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, ZeroFactor, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
-  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
-  positionLocal, positionViewDirection, positionWorld, pow, sin, smoothstep, step, uniform, uv, vec3, max,
+  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, fwidth, hash, interleavedGradientNoise, length, mix, mx_noise_float, normalLocal,
+  normalView, oneMinus, positionLocal, positionViewDirection, positionWorld, pow, reference, screenCoordinate, sin, smoothstep, texture, uniform,
+  uv, vec2, vec3, vogelDiskSample, max, min,
 } from 'three/tsl';
 
 type N = Node;
+const nz = mx_noise_float;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const col = (): any => attribute('color', 'vec3');
 const pbr = () => attribute('pbr', 'vec3') as unknown as N;
 
-/** Procedural surface colour for the vertex's pattern id. */
-function patternColor(scale: number) {
+/**
+ * Procedural surface colour for the vertex's pattern id. `cheap` (quality 'low'): the same layouts (boards, tiles,
+ * bricks, pavers...) from hashes and filtered lines only, without the noise grain (the costly part), so a weak GPU
+ * still shows a legible, clean room.
+ * The fine detail fades out where it would be smaller than a pixel (`px`: pattern units per pixel, from screen
+ * derivatives taken before any branch), so distant floors and fabrics do not shimmer or moiré: a procedural stand-in
+ * for mipmaps + anisotropic filtering.
+ */
+function patternColor(scale: number, cheap = false) {
   return Fn(() => {
     const id = (pbr() as any).z;
     const p = (positionLocal as any).mul(scale);
     const base = (col() as any).toVar();
+    const fw: any = fwidth(p).toVar();
+    const px = length(fw).toVar();
+    /** 1 while a feature of `size` pattern units spans a few pixels, 0 once it is sub-pixel */
+    const keep = (size: number) => (cheap ? float(1) : clamp(float(size).div(px.mul(3.0).add(1e-5)).sub(1.0), 0, 1));
+    /**
+     * A filtered joint line (grout, seam, mortar) every `period` units along coordinate `c`, `w` wide; `f` is how many
+     * units one pixel covers along `c`. Wide enough: a crisp line with a 1-pixel soft edge. Thinner than a pixel: a
+     * 1-pixel line whose strength is its coverage, so it neither flickers nor vanishes with distance.
+     */
+    const line = (c: any, period: number, w: number, f: any) => {
+      const t = fract(c.div(period));
+      const d = min(t, oneMinus(t)).mul(period);
+      const ff = max(f, float(1e-5));
+      const W = max(float(w), ff).mul(0.5);
+      return clamp(float(w).div(ff), 0, 1).mul(oneMinus(smoothstep(W.sub(ff.mul(0.5)), W.add(ff.mul(0.5)), d)));
+    };
+    const mx_noise_float = (v: any) => (cheap ? float(0) : nz(v));
     If(id.lessThan(0.5), () => {
       // plain: a whisper of large-scale variation so flat colours do not look like plastic
       base.mulAssign(float(0.97).add(mx_noise_float(p.mul(1.3)).mul(0.03)));
@@ -28,22 +54,22 @@ function patternColor(scale: number) {
       // wood grain
       const n = mx_noise_float(p.mul(vec3(0.7, 5.0, 5.0)));
       const ring = sin(p.x.mul(3.0).add(n.mul(4.0)).mul(6.0)).mul(0.5).add(0.5);
-      base.mulAssign(mix(float(0.82), float(1.06), ring).mul(float(0.95).add(mx_noise_float(p.mul(vec3(0.4, 30, 30))).mul(0.05))));
+      base.mulAssign(mix(float(0.82), float(1.06), ring).mul(float(0.95).add(mx_noise_float(p.mul(vec3(0.4, 30, 30))).mul(keep(0.03).mul(0.05)))));
     }).ElseIf(id.lessThan(2.5), () => {
       // floor planks (x-z): narrow oak boards, each with its own tone, long grain and fine dark seams
       const row = floor(p.z.div(0.18));
       const off = hash(row).mul(5.0);
       const along = p.x.add(off).div(1.45);
       const board = hash(row.add(floor(along).mul(17.0)));
-      const seamZ = smoothstep(0.05, 0.0, fract(p.z.div(0.18)));
-      const seamX = smoothstep(0.012, 0.0, fract(along));
+      const seamZ = line(p.z, 0.18, 0.006, fw.z);
+      const seamX = line(p.x.add(off), 1.45, 0.008, fw.x);
       const tone = float(0.86).add(board.mul(0.2));
       const n = mx_noise_float(p.mul(vec3(0.5, 3, 9)).add(board.mul(7.0)));
-      const grain = sin(p.x.mul(14.0).add(n.mul(6.0))).mul(0.04).add(0.98).mul(float(0.97).add(mx_noise_float(p.mul(vec3(0.3, 40, 40))).mul(0.03)));
-      base.mulAssign(tone.mul(grain).mul(oneMinus(max(seamZ, seamX).mul(0.5))));
+      const grain = sin(p.x.mul(14.0).add(n.mul(6.0))).mul(keep(0.07).mul(0.04)).add(0.98).mul(float(0.97).add(mx_noise_float(p.mul(vec3(0.3, 40, 40))).mul(keep(0.025).mul(0.03))));
+      base.mulAssign(tone.mul(grain).mul(oneMinus(max(seamZ, seamX).mul(0.55))));
     }).ElseIf(id.lessThan(3.5), () => {
       // woven fabric
-      const w = sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160)));
+      const w = cheap ? float(0) : sin(p.x.mul(160)).mul(sin(p.y.add(p.z).mul(160))).mul(keep(0.02));
       base.mulAssign(float(0.94).add(w.mul(0.05)).add(mx_noise_float(p.mul(2.5)).mul(0.05)));
     }).ElseIf(id.lessThan(4.5), () => {
       // grass
@@ -59,17 +85,17 @@ function patternColor(scale: number) {
       // bricks on a facade (x-y)
       const row = floor(p.y.div(0.22));
       const bx = p.x.add(p.z).div(0.48).add(hash(row).mul(0.0).add(row.mod(2).mul(0.5)));
-      const mortar = max(step(fract(p.y.div(0.22)), 0.1), step(fract(bx), 0.05));
+      const mortar = max(line(p.y, 0.22, 0.022, fw.y), line(p.x.add(p.z).add(row.mod(2).mul(0.24)), 0.48, 0.024, fw.x.add(fw.z)));
       const tone = float(0.86).add(hash(floor(bx).add(row.mul(31))).mul(0.24));
       base.assign(mix(base.mul(tone), vec3(0.85, 0.83, 0.8), mortar.mul(0.8)));
     }).ElseIf(id.lessThan(7.5), () => {
       // wall tiles (x-y)
-      const g = max(step(fract(p.x.add(p.z).div(0.16)), 0.05), step(fract(p.y.div(0.16)), 0.05));
+      const g = max(line(p.x.add(p.z), 0.16, 0.008, fw.x.add(fw.z)), line(p.y, 0.16, 0.008, fw.y));
       base.assign(mix(base, base.mul(0.82), g));
     }).ElseIf(id.lessThan(8.5), () => {
       // pavers (x-z)
       const row = floor(p.z.div(0.6));
-      const g = max(step(fract(p.z.div(0.6)), 0.04), step(fract(p.x.div(0.6).add(row.mod(2).mul(0.5))), 0.04));
+      const g = max(line(p.z, 0.6, 0.024, fw.z), line(p.x.add(row.mod(2).mul(0.3)), 0.6, 0.024, fw.x));
       const tone = float(0.92).add(hash(floor(p.x.div(0.6)).add(row.mul(13))).mul(0.12));
       base.assign(mix(base.mul(tone), base.mul(0.7), g));
     }).ElseIf(id.lessThan(9.5), () => {
@@ -91,24 +117,24 @@ function patternColor(scale: number) {
       base.assign(mix(base, base.mul(0.9), s));
     }).ElseIf(id.lessThan(13.5), () => {
       // brushed metal
-      base.mulAssign(float(0.94).add(mx_noise_float(p.mul(vec3(2, 60, 60))).mul(0.06)));
+      base.mulAssign(float(0.94).add(mx_noise_float(p.mul(vec3(2, 60, 60))).mul(keep(0.02).mul(0.06))));
     }).ElseIf(id.lessThan(14.5), () => {
       // soil
       base.mulAssign(float(0.8).add(mx_noise_float(p.mul(10.0)).mul(0.25)));
     }).ElseIf(id.lessThan(15.5), () => {
       // fur
-      base.mulAssign(float(0.92).add(mx_noise_float(p.mul(vec3(18, 34, 18))).mul(0.1)));
+      base.mulAssign(float(0.92).add(mx_noise_float(p.mul(vec3(18, 34, 18))).mul(keep(0.03).mul(0.1))));
     }).ElseIf(id.lessThan(16.5), () => {
       // subway tiles on a wall (x-y): 20 x 10 cm, staggered rows, soft grey grout and a slight glaze variation
       const row = floor(p.y.div(0.1));
       const bx = p.x.add(p.z).div(0.2).add(row.mod(2).mul(0.5));
-      const g = max(step(fract(p.y.div(0.1)), 0.08), step(fract(bx), 0.04));
+      const g = max(line(p.y, 0.1, 0.008, fw.y), line(p.x.add(p.z).add(row.mod(2).mul(0.1)), 0.2, 0.008, fw.x.add(fw.z)));
       const tone = float(0.96).add(hash(floor(bx).add(row.mul(29))).mul(0.05));
       base.assign(mix(base.mul(tone), base.mul(vec3(0.76, 0.77, 0.78)), g));
     }).Else(() => {
       // large porcelain floor tiles (x-z): 60 cm squares, thin grout, soft stone veining
       const tx = floor(p.x.div(0.6)), tz = floor(p.z.div(0.6));
-      const g = max(step(fract(p.x.div(0.6)), 0.012), step(fract(p.z.div(0.6)), 0.012));
+      const g = max(line(p.x, 0.6, 0.007, fw.x), line(p.z, 0.6, 0.007, fw.z));
       const vein = mx_noise_float(p.mul(vec3(1.6, 1, 3.2)).add(hash(tx.add(tz.mul(7))).mul(9.0)));
       const tone = float(0.95).add(hash(tx.add(tz.mul(13))).mul(0.06)).add(vein.mul(0.035));
       base.assign(mix(base.mul(tone), base.mul(0.72), g));
@@ -149,6 +175,7 @@ function patternHeight(scale: number) {
   return Fn(() => {
     const id = (pbr() as any).z;
     const p = (positionLocal as any).mul(scale);
+    const px = length(fwidth(p)).toVar();
     const h = float(0.5).toVar();
     If(id.lessThan(0.5), () => {
       h.assign(0.5);
@@ -197,7 +224,10 @@ function patternHeight(scale: number) {
     }).Else(() => {
       h.assign(smoothstep(0.004, 0.014, fract(p.x.div(0.6))).mul(smoothstep(0.004, 0.014, fract(p.z.div(0.6)))));
     });
-    return h;
+    // sub-pixel relief (weave, brushed metal, fur, wood pores) would only sparkle: flatten it with distance
+    const fine = id.greaterThan(2.5).and(id.lessThan(3.5)).or(id.greaterThan(12.5).and(id.lessThan(13.5))).or(id.greaterThan(14.5).and(id.lessThan(15.5))).or(id.greaterThan(0.5).and(id.lessThan(1.5)));
+    const k = clamp(float(0.03).div(px.mul(3.0).add(1e-5)).sub(1.0), 0, 1);
+    return mix(float(0.5), h, (fine as any).select(k, float(1)));
   });
 }
 
@@ -222,20 +252,41 @@ function roomOcclusion() {
  * Opaque PBR material for merged geometry. `scale` converts local units to pattern units (1 for the static scene in
  * metres; objects are modelled 1 unit tall). `opacity` (uniform) is used by the fading container fronts.
  */
-export function uberMaterial(opts: { scale?: number; lite?: boolean; bump?: number; room?: boolean; opacity?: UniformNode<'float', number> } = {}) {
+export function uberMaterial(opts: { scale?: number; lite?: boolean; cheap?: boolean; bump?: number; room?: boolean; opacity?: UniformNode<'float', number> } = {}) {
   const m = new MeshStandardNodeMaterial();
   const sc = opts.scale ?? 1;
-  if (opts.bump && !opts.lite) m.normalNode = bumpMap(patternHeight(sc)(), float(opts.bump));
-  const base = opts.lite ? col() : patternColor(sc)();
+  if (opts.bump && !opts.lite && !opts.cheap) m.normalNode = bumpMap(patternHeight(sc)(), float(opts.bump));
+  const base = opts.lite ? col() : patternColor(sc, !!opts.cheap)();
   m.colorNode = opts.room ? (base as any).mul(roomOcclusion()) : base;
   m.roughnessNode = clamp(opts.lite ? (pbr() as any).x : patternRough(sc)(), 0.04, 1);
-  m.metalnessNode = (pbr() as any).y;
+  // 'low' has no environment map: a metal would only mirror black, so it reads as satin paint there
+  m.metalnessNode = opts.cheap ? (pbr() as any).y.mul(0.3) : (pbr() as any).y;
   if (opts.opacity) {
     m.transparent = true;
     m.opacityNode = opts.opacity;
     m.side = DoubleSide;
   }
   return m;
+}
+
+/**
+ * Soft sun shadows for the higher tiers: `taps` hardware-filtered (2x2 PCF each) depth comparisons on a Vogel disk,
+ * rotated per pixel by interleaved gradient noise, over `shadow.radius` texels. Twelve to sixteen taps give a smooth
+ * penumbra without the grain of the 5-tap default (used on 'medium').
+ */
+export function softShadowFilter(taps: number) {
+  return Fn(({ depthTexture, shadowCoord, shadow }: { depthTexture: any; shadowCoord: any; shadow: any }) => {
+    const size = reference('mapSize', 'vec2', shadow);
+    const radius = reference('radius', 'float', shadow);
+    const r = vec2(radius, radius).div(size);
+    const phi = interleavedGradientNoise(screenCoordinate.xy).mul(6.28318530718);
+    let sum: any = float(0);
+    for (let i = 0; i < taps; i++) {
+      const o = (vogelDiskSample(float(i) as any, float(taps) as any, phi) as any).mul(r);
+      sum = sum.add((texture(depthTexture, shadowCoord.xy.add(o)) as any).compare(shadowCoord.z));
+    }
+    return sum.mul(1 / taps);
+  });
 }
 
 /** Unlit vertex-coloured material (lamp bulbs, screens, the sky seen through windows). */

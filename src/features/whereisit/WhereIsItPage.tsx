@@ -15,6 +15,8 @@ import {
 import { ASPECT, ObjIcon, SceneView, sceneRect, useWidth, type DrawObject, type HeldDraw } from './Scene';
 import { AppIcon } from '@/components/icons';
 import { COVER_CSS, CoverHero } from '@/components/game/CoverHero';
+import { getQualityPref, setQualityPref, type QualityPref } from './gfx/quality';
+import { can3D } from './gfx/support';
 
 interface PlacedObj { x: number; y: number; layer: Layer }
 interface Feedback { ok: boolean; msg: string; tip?: string }
@@ -112,6 +114,8 @@ export default function WhereIsItPage() {
   const nextRoom = (lv: string, p = progress) => ROOMS.find((r) => (p[lv]?.[r] ?? 0) < 7) ?? ROOMS[0];
   const [room, setRoom] = useState<string>(() => urlRoom ?? nextRoom(level));
   const [settled, setSettled] = useState<SettledMap>({});
+  const [quality, setQuality] = useState<QualityPref>(getQualityPref);
+  const pickQuality = (q: QualityPref) => { setQuality(q); setQualityPref(q); };
 
   const start = (r = room) => {
     const items = buildRound(level, mode, undefined, r);
@@ -179,6 +183,19 @@ export default function WhereIsItPage() {
               })}
             </div>
           </section>
+          {can3D() && (
+            <section className="cv-panel" data-testid="wii-quality">
+              <h2 className="cv-h">{t('Graphics quality', 'Calidad gráfica')}</h2>
+              <p className="cv-sub">{quality === 'auto'
+                ? t('Auto picks the best quality your device can keep smooth, and adjusts it while you play.', 'Auto elige la mejor calidad que tu equipo mueve con fluidez y la ajusta mientras juegas.')
+                : t('Fixed quality. Choose Auto if the game feels slow.', 'Calidad fija. Elige Auto si el juego va lento.')}</p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t('Graphics quality', 'Calidad gráfica')}>
+                {([['auto', 'Auto', 'Auto'], ['low', 'Low', 'Baja'], ['medium', 'Medium', 'Media'], ['high', 'High', 'Alta'], ['ultra', 'Ultra', 'Ultra']] as const).map(([q, en, es]) => (
+                  <button key={q} type="button" role="radio" data-testid={`wii-q-${q}`} aria-checked={quality === q} onClick={() => pickQuality(q)} className="cv-pill">{t(en, es)}</button>
+                ))}
+              </div>
+            </section>
+          )}
           <button type="button" data-testid="wii-start" onClick={() => start()} className="cv-btn cv-btn-wide">{t(`Play round ${roomNo(room)} · ${roomName(room)}`, `Jugar ronda ${roomNo(room)} · ${roomName(room)}`)}</button>
         </div>
       )}

@@ -7,7 +7,7 @@ import { P } from './mesh';
 import { hitY, type World } from './layout';
 import { rng } from './anchors3d';
 import { roomDecor } from './decor3d';
-import { isMobile } from './support';
+import { GEO } from './quality';
 
 export interface Look {
   sun: { dir: [number, number, number]; color: number; intensity: number };
@@ -230,12 +230,14 @@ function street(b: Builder, w: World): Look {
 }
 
 /**
- * Grass tufts and a few wild flowers over the visible lawn (fewer on phones). They stay off the path and out of every
- * anchor's footprint, and are short enough never to hide an object the pupil places on the grass.
+ * Grass tufts and a few wild flowers over the visible lawn (how many depends on the quality tier; none on 'low', where
+ * the lawn's own pattern carries it). They stay off the path and out of every anchor's footprint, and are short
+ * enough never to hide an object the pupil places on the grass.
  */
 function meadow(b: Builder, w: World, path: [number, number][]) {
   const r = rng('meadow');
-  const n = isMobile() ? 160 : 650;
+  const n = GEO.meadow;
+  if (n <= 0) return;
   const greens = [0x5aa83f, 0x6bb84a, 0x4e9a38, 0x7cc455];
   const petals = [0xffffff, 0xffd23f, 0xff9ec4, 0xb59cff];
   const nearPath = (x: number, z: number) => path.some(([px, pz]) => Math.hypot(px - x, pz - z) < 0.95);
@@ -250,7 +252,7 @@ function meadow(b: Builder, w: World, path: [number, number][]) {
     const h = 0.07 + r() * 0.09, col = { c: greens[Math.floor(r() * greens.length)] as number, r: 0.9 };
     for (let k = 0; k < 3; k++) {
       const a = r() * Math.PI * 2, t = 0.15 + r() * 0.35;
-      b.cylB(0, 0.012, h * (0.7 + r() * 0.5), { x: x + Math.cos(a) * 0.03, z: z + Math.sin(a) * 0.03, rx: Math.sin(a) * t, rz: -Math.cos(a) * t }, col, 3);
+      b.cylB(0, 0.012, h * (0.7 + r() * 0.5), { x: x + Math.cos(a) * 0.03, z: z + Math.sin(a) * 0.03, rx: Math.sin(a) * t, rz: -Math.cos(a) * t }, col, 3, true);
     }
     if (r() < 0.14) {
       const fh = h * 1.3;

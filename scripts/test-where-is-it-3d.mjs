@@ -234,7 +234,9 @@ async function playFollow(page, sc, wrong) {
 }
 
 const base = await server();
-const browser = await chromium.launch({ args: ARGS });
+// the Chromium that ships with this Playwright version, or the preinstalled one when that build is not downloaded
+const EXE = [process.env.PW_CHROMIUM, '/opt/pw-browsers/chromium'].find((p) => p && fs.existsSync(p) && !fs.existsSync(chromium.executablePath()));
+const browser = await chromium.launch({ args: ARGS, ...(EXE ? { executablePath: EXE } : {}) });
 try {
   // warm-up: Vite pre-bundles three/webgpu on first use
   {
@@ -255,7 +257,7 @@ try {
     const st0 = await stats(page);
     ok(st0?.renderers === 1, `${id}: un solo renderer (${st0?.renderers})`);
     ok(st0 && st0.drawCalls > 0 && st0.drawCalls <= 250, `${id}: draw calls ≤ 250 (${st0?.drawCalls})`);
-    perScene[id] = { drawCalls: st0?.drawCalls, triangles: st0?.triangles, backend: st0?.backend };
+    perScene[id] = { drawCalls: st0?.drawCalls, triangles: st0?.triangles, backend: st0?.backend, quality: st0?.quality };
     // 3D thumbnails in the tray
     await page.waitForFunction(() => document.querySelectorAll('[data-tray] img[data-thumb3d]').length > 0, null, { timeout: 30000 }).catch(() => undefined);
     ok((await page.locator('[data-tray] img[data-thumb3d]').count()) > 0, `${id}: miniaturas 3D en la bandeja`);
@@ -396,7 +398,7 @@ try {
     await wait3D(p4);
     await waitIdle(p4);
     const sm = await stats(p4);
-    ok(sm?.lite === true, `móvil: versión ligera (${sm?.lite}, ${sm?.drawCalls} draw calls)`);
+    ok(sm?.lite === true, `móvil: versión ligera (${sm?.quality}, ${sm?.drawCalls} draw calls)`);
     perScene['park (móvil)'] = { drawCalls: sm?.drawCalls, triangles: sm?.triangles };
     await p4.screenshot({ path: path.join(SHOTS, 'mobile-park.png'), fullPage: false });
     await p4.context().close();

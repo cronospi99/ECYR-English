@@ -8,6 +8,12 @@ import {
   BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, Euler, LatheGeometry, Matrix3, Matrix4,
   Quaternion, SphereGeometry, TorusGeometry, Vector2, Vector3, IcosahedronGeometry, Shape, ExtrudeGeometry,
 } from 'three/webgpu';
+import { GEO } from './quality';
+
+/** Round parts follow the quality tier: segment counts scale with GEO.detail. Counts under 8 are a shape on purpose
+ *  (a triangle blade, a square post, a hexagonal pencil) and stay as they are. */
+const seg8 = (n: number) => (n < 8 ? n : Math.max(8, Math.round(n * GEO.detail)));
+const seg6 = (n: number) => (n < 6 ? n : Math.max(5, Math.round(n * GEO.detail)));
 
 /** solid: opaco con patrón · glow: sin luz (emisivo) · glass: vidrio · front: frente de contenedor que se desvanece ·
  * door: puerta (o tapa) que gira sobre su bisagra y se abre cuando algo entra (ver Builder.door) */
@@ -120,17 +126,17 @@ export class Builder {
   }
   /** Box whose base sits at y (centred in x/z). */
   boxB(w: number, h: number, d: number, at: Xf, mat: Mat, bev = 0) { this.box(w, h, d, { ...at, y: (at.y ?? 0) + h / 2 }, mat, bev); }
-  cyl(rt: number, rb: number, h: number, at: Xf, mat: Mat, seg = 16, open = false) { this.add(new CylinderGeometry(rt, rb, h, seg, 1, open), mat, at); }
-  /** Cylinder whose base sits at y. */
-  cylB(rt: number, rb: number, h: number, at: Xf, mat: Mat, seg = 16) { this.cyl(rt, rb, h, { ...at, y: (at.y ?? 0) + h / 2 }, mat, seg); }
-  sphere(r: number, at: Xf, mat: Mat, ws = 16, hs = 12) { this.add(new SphereGeometry(r, ws, hs), mat, at); }
+  cyl(rt: number, rb: number, h: number, at: Xf, mat: Mat, seg = 16, open = false) { this.add(new CylinderGeometry(rt, rb, h, seg8(seg), 1, open), mat, at); }
+  /** Cylinder whose base sits at y (`open`: no caps, e.g. a grass blade whose ends are never seen). */
+  cylB(rt: number, rb: number, h: number, at: Xf, mat: Mat, seg = 16, open = false) { this.cyl(rt, rb, h, { ...at, y: (at.y ?? 0) + h / 2 }, mat, seg, open); }
+  sphere(r: number, at: Xf, mat: Mat, ws = 16, hs = 12) { this.add(new SphereGeometry(r, seg8(ws), seg6(hs)), mat, at); }
   blob(r: number, at: Xf, mat: Mat, detail = 1) { this.add(new IcosahedronGeometry(r, detail), mat, at); }
-  torus(R: number, r: number, at: Xf, mat: Mat, arc = Math.PI * 2, rs = 8, ts = 24) { this.add(new TorusGeometry(R, r, rs, ts, arc), mat, at); }
-  lathe(pts: [number, number][], at: Xf, mat: Mat, seg = 20) { this.add(new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), seg), mat, at); }
+  torus(R: number, r: number, at: Xf, mat: Mat, arc = Math.PI * 2, rs = 8, ts = 24) { this.add(new TorusGeometry(R, r, seg6(rs), seg8(ts), arc), mat, at); }
+  lathe(pts: [number, number][], at: Xf, mat: Mat, seg = 20) { this.add(new LatheGeometry(pts.map(([x, y]) => new Vector2(x, y)), seg8(seg)), mat, at); }
   /** Extruded 2D outline (x,y points) of thickness `d`, centred in z. */
   extrude(pts: [number, number][], d: number, at: Xf, mat: Mat, bevel = 0) {
     const s = new Shape(pts.map(([x, y]) => new Vector2(x, y)));
-    const g = new ExtrudeGeometry(s, { depth: d, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 12 });
+    const g = new ExtrudeGeometry(s, { depth: d, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: seg8(12) });
     g.translate(0, 0, -d / 2);
     this.add(g, mat, at);
   }
@@ -139,7 +145,7 @@ export class Builder {
     const va = new Vector3(...a), vb = new Vector3(...b);
     const len = va.distanceTo(vb);
     if (len < 1e-5) return;
-    const g = new CylinderGeometry(r, r, len, seg, 1, false);
+    const g = new CylinderGeometry(r, r, len, seg8(seg), 1, false);
     const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), vb.clone().sub(va).normalize());
     const m = new Matrix4().compose(va.clone().add(vb).multiplyScalar(0.5), q, new Vector3(1, 1, 1));
     g.applyMatrix4(m);

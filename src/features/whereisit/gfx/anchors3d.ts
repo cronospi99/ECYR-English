@@ -7,6 +7,7 @@
 import type { Builder, Mat } from './mesh';
 import { P } from './mesh';
 import type { Frame, Kind } from './layout';
+import { GEO } from './quality';
 import { bathtub, bed, drawerChest, toyBox, fence, filing, kennel, mirror, nightstand, pool, printer, shed, shower, tent, toilet, washer } from './home3d';
 
 // --------------------------------------------------------------------------------------------- palette
@@ -422,8 +423,7 @@ function building({ b, W, H, D, f }: Ctx, word: string) {
   b.boxB(t, H, D, { x: -W / 2 + t / 2, z: -D / 2 }, wallM);
   b.boxB(t, H, D, { x: W / 2 - t / 2, z: -D / 2 }, wallM);
   b.boxB(W + 0.3, 0.3, D + 0.3, { y: H - 0.3, z: -D / 2 }, trimM, 0.04);
-  b.boxB(W - 0.2, 0.3, D - 0.3, { y: H, z: -D / 2 - 0.1 }, paint(0x7a7f87, 0.9));
-  b.boxB(W * 0.1, W * 0.06, D * 0.2, { x: W * 0.25, y: H + 0.3, z: -D * 0.6 }, metal(0x9aa1a8, 0.5));
+  roof(b, W, H, D, st);
   const floors = f.shelves.map((y) => y - f.y0);
   const fh = H / Math.max(1, floors.length);
   for (const y of floors) b.boxB(W - 2 * t, 0.08, D - t, { y: y - 0.08, z: -D / 2 - t / 2 }, wood(0xb98b5e, 0.6));
@@ -480,6 +480,42 @@ function building({ b, W, H, D, f }: Ctx, word: string) {
     b.cylB(0.04, 0.04, 2.2, { x: -W / 2 + 0.3, y: H, z: -0.3 }, metal(0xcccccc), 8);
     b.box(0.9, 0.55, 0.02, { x: -W / 2 + 0.78, y: H + 1.85, z: -0.3 }, fabric(0x2f7df0));
   }
+}
+
+/**
+ * A flat city roof as the high camera sees it (the front row is seen from above): a low parapet in the trim colour
+ * with a coping, a grey membrane with a drain, and the usual roof furniture — an air-conditioning unit with its fan
+ * grille, a skylight and a vent pipe — instead of a bare slab.
+ */
+function roof(b: Builder, W: number, H: number, D: number, st: BStyle) {
+  const pt = 0.14, ph = 0.32, z0 = -D / 2;
+  const deck: Mat = { c: 0x8e939a, r: 0.93, p: P.asphalt };
+  const cap = paint(st.trim === 0xffffff ? 0xe9e6df : st.trim, 0.5);
+  b.boxB(W + 0.1, 0.05, D + 0.1, { y: H, z: z0 }, deck);
+  // parapet + coping
+  for (const s of [-1, 1]) {
+    b.boxB(W + 0.3, ph, pt, { y: H, z: z0 + s * (D / 2 + 0.15 - pt / 2) }, cap);
+    b.boxB(pt, ph, D + 0.3, { x: s * (W / 2 + 0.15 - pt / 2), y: H, z: z0 }, cap);
+  }
+  b.boxB(W + 0.36, 0.05, pt + 0.06, { y: H + ph, z: 0.15 - pt / 2 }, paint(0xf2f0ea, 0.45));
+  // drain and a seam line on the membrane
+  b.cylB(0.07, 0.07, 0.012, { x: -W * 0.38, y: H + 0.05, z: z0 + D * 0.3 }, paint(0x3a3d42, 0.6), 10);
+  b.box(W * 0.9, 0.006, 0.03, { y: H + 0.053, z: z0 }, { c: 0x7c8087, r: 0.9 });
+  // air-conditioning unit: casing, fan grille, fan hub, two pipes into the roof
+  const ax = W * 0.22, az = z0 - D * 0.12, aw = Math.min(1.0, W * 0.24), ad = Math.min(0.8, D * 0.26);
+  b.boxB(aw, 0.5, ad, { x: ax, y: H + 0.05, z: az }, metal(0xd4d8dc, 0.45), 0.03);
+  b.cyl(ad * 0.36, ad * 0.36, 0.02, { x: ax, y: H + 0.56, z: az }, paint(0x30343a, 0.7), 16);
+  b.torus(ad * 0.36, 0.015, { x: ax, y: H + 0.57, z: az, rx: Math.PI / 2 }, metal(0xb8bec4, 0.4), Math.PI * 2, 6, 20);
+  for (let i = 0; i < 3; i++) b.box(ad * 0.7, 0.01, 0.012, { x: ax, y: H + 0.575, z: az, ry: (i * Math.PI) / 3 }, metal(0xb8bec4, 0.4));
+  b.cyl(0.05, 0.05, 0.03, { x: ax, y: H + 0.58, z: az }, metal(0x8a9096, 0.4), 10);
+  b.rod([ax - aw / 2, H + 0.12, az + ad * 0.2], [ax - aw / 2 - 0.25, H + 0.12, az + ad * 0.2], 0.025, metal(0x9aa1a8, 0.4));
+  // skylight: a raised frame with a pitched glass top
+  const sx = -W * 0.18, sz = z0 + D * 0.08, sw = Math.min(1.2, W * 0.26), sd = Math.min(0.9, D * 0.3);
+  b.boxB(sw, 0.16, sd, { x: sx, y: H + 0.05, z: sz }, cap, 0.02);
+  b.box(sw * 0.92, 0.03, sd * 0.92, { x: sx, y: H + 0.25, z: sz, rx: -0.12 }, glass(0xbfe0f5));
+  // vent pipe with a rain cap
+  b.cylB(0.06, 0.06, 0.45, { x: W * 0.38, y: H + 0.05, z: z0 + D * 0.25 }, metal(0xaab0b6, 0.35), 10);
+  b.cyl(0.1, 0.1, 0.03, { x: W * 0.38, y: H + 0.53, z: z0 + D * 0.25 }, metal(0xaab0b6, 0.35), 10);
 }
 
 function emblem(b: Builder, e: BStyle['emblem'], x: number, y: number, z: number, s: number) {
@@ -612,14 +648,21 @@ function flowerbed({ b, W, H, D, r }: Ctx) {
     const x = -W / 2 + 0.2 + (i + 0.5) * ((W - 0.4) / nx) + (r() - 0.5) * 0.08;
     const z = -0.15 - (k + 0.5) * ((D - 0.3) / nz);
     const sh = ph + (H - ph) * (0.55 + r() * 0.35);
-    b.cylB(0.012, 0.012, sh - ph * 0.9, { x, y: ph * 0.9, z }, { c: 0x3f9d4a, r: 0.8 }, 5);
-    b.blob(0.05, { x: x + 0.04, y: ph + (sh - ph) * 0.5, z, sx: 1.6, sy: 0.5 }, leaves(0x4cb056), 0);
+    b.cylB(0.012, 0.012, sh - ph * 0.9, { x, y: ph * 0.9, z }, { c: 0x3f9d4a, r: 0.8 }, 5, true);
     const c = cols[Math.floor(r() * cols.length)] as number;
-    for (let p = 0; p < 5; p++) {
-      const a = (p / 5) * Math.PI * 2;
-      b.sphere(0.045, { x: x + Math.cos(a) * 0.05, y: sh, z: z + Math.sin(a) * 0.05, sy: 0.45 }, { c, r: 0.7 }, 8, 6);
+    // the bed holds ~100 flowers: their heads follow the quality tier (5 petals · one rounded head · a single disc)
+    if (GEO.flowers > 0) b.blob(0.05, { x: x + 0.04, y: ph + (sh - ph) * 0.5, z, sx: 1.6, sy: 0.5 }, leaves(0x4cb056), 0);
+    if (GEO.flowers >= 2) {
+      const ws = GEO.detail > 1 ? 7 : 6, hs = GEO.detail > 1 ? 4 : 3;
+      for (let p = 0; p < 5; p++) {
+        const a = (p / 5) * Math.PI * 2;
+        b.sphere(0.045, { x: x + Math.cos(a) * 0.05, y: sh, z: z + Math.sin(a) * 0.05, sy: 0.45 }, { c, r: 0.7 }, ws, hs);
+      }
+      b.sphere(0.03, { x, y: sh + 0.01, z }, { c: 0xffe066, r: 0.6 }, ws, hs);
+    } else {
+      b.sphere(0.085, { x, y: sh, z, sy: 0.42 }, { c, r: 0.7 }, 6, 3);
+      if (GEO.flowers === 1) b.sphere(0.032, { x, y: sh + 0.02, z }, { c: 0xffe066, r: 0.6 }, 5, 3);
     }
-    b.sphere(0.03, { x, y: sh + 0.01, z }, { c: 0xffe066, r: 0.6 }, 8, 6);
   }
 }
 

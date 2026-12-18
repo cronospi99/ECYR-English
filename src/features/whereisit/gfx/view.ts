@@ -4,7 +4,7 @@
  * desmontarse, se lo devuelve a la anterior.
  */
 import type { SceneDef } from '../engine';
-import { acquire, engineStats, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
+import { acquire, engineStats, forceTier, release, setTimeScale, type Engine, type HeldObj, type ViewObj } from './engine';
 
 export type { HeldObj, ViewObj };
 export interface ViewHandle {
@@ -85,5 +85,5 @@ export async function mountView(host: HTMLElement, onReady: () => void, onLost: 
   };
 }
 
-declare global { interface Window { __wii3d?: { stats: typeof engineStats; slowmo: typeof setTimeScale } } }
-if (typeof window !== 'undefined') window.__wii3d = { stats: engineStats, slowmo: setTimeScale };
+declare global { interface Window { __wii3d?: { stats: typeof engineStats; slowmo: typeof setTimeScale; tier: typeof forceTier } } }
+if (typeof window !== 'undefined') window.__wii3d = { stats: engineStats, slowmo: setTimeScale, tier: forceTier };
