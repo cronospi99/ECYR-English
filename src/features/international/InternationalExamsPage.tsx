@@ -60,7 +60,7 @@ const EXAMS: Exam[] = [
     time: '≈ 1 h 30 min de preguntas',
     parts: 'Reading, Listening, Writing, Speaking',
     scale: 'Bandas de 1 a 6',
-    cta: 'Abrir el Simulador TOEFL',
+    cta: 'Abrir el simulador TOEFL',
   },
   {
     id: 'itep',
@@ -74,7 +74,7 @@ const EXAMS: Exam[] = [
     time: '≈ 80 min',
     parts: 'Grammar, Listening, Reading, Writing, Speaking',
     scale: 'De 0 a 6',
-    cta: 'Abrir el Simulador iTEP',
+    cta: 'Abrir el simulador iTEP',
   },
   {
     id: 'linguaskill',
@@ -88,7 +88,7 @@ const EXAMS: Exam[] = [
     time: '≈ 2 h 30 min en total',
     parts: 'Reading, Listening, Writing, Speaking',
     scale: 'Escala Cambridge, 82 a 180+',
-    cta: 'Abrir el Simulador Linguaskill',
+    cta: 'Abrir el simulador Linguaskill',
   },
   {
     id: 'gep',
@@ -102,7 +102,7 @@ const EXAMS: Exam[] = [
     time: '100 min (estándar)',
     parts: 'Listening, Reading, Language Use (+ Writing y Speaking)',
     scale: '0 a 100 por sección; se aprueba con 70',
-    cta: 'Abrir el Simulador GEP',
+    cta: 'Abrir el simulador GEP',
   },
   {
     id: 'aptis',
@@ -116,7 +116,7 @@ const EXAMS: Exam[] = [
     time: '≈ 2 h 40 min completo',
     parts: 'Core (Grammar y Vocabulary), Reading, Listening, Writing, Speaking',
     scale: '0 a 50 por habilidad + nivel MCER',
-    cta: 'Abrir el Simulador APTIS',
+    cta: 'Abrir el simulador APTIS',
   },
 ];
 

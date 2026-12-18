@@ -8,6 +8,27 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — SIMULADOR APTIS Y SIMULADORES TOEFL, iTEP, LINGUASKILL Y GEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Nuevo Simulador APTIS (British Council, formato General) en /aptis: 6 simulacros
+  completos (Grammar & Vocabulary, Reading, Listening, Writing y Speaking, cada uno con
+  su reloj) y práctica por parte. Banco original: 150 preguntas de gramática, 30 grupos
+  de vocabulario, 48 tareas de Reading, 116 de Listening, 8 de Writing y 8 de Speaking.
+  Puntaje de 0 a 50 por componente con un MCER estimado (los cortes son aproximados).
+  Las fotos del Speaking son ilustraciones de la app. Sin afiliación con el British Council.
+- TOEFL, iTEP, Linguaskill y GEP pasan a llamarse "Simulador …" y comparten el mismo
+  diseño de simulador: pestañas Simulacros, Práctica, Progreso y Escala.
+- TOEFL: 3 simulacros completos nuevos (~91 min, formato 2026) en /toefl/mock-1..3, con
+  bandas de 1 a 6 y opción de hacer una sola sección.
+- iTEP y GEP: los exámenes completos corren en el mismo motor de examen (navegador de
+  preguntas, marcar, reloj). Linguaskill conserva su test adaptativo.
+- Componentes nuevos en examkit: ExamRunner, SimulatorHub y bloques "order" y "build".
+
+
+======================================================================
 DICIEMBRE 2026 — HILO DE LA CLASE: CLASE MEZCLADA CON TEMA CENTRAL
 ======================================================================
 
