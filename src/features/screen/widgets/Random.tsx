@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Dices, RotateCcw, Shuffle, Users, X } from 'lucide-react';
+import { Dices, Palette, RotateCcw, Shuffle, Users, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Toggle } from '@/components/ui/Misc';
 import { fanfare, HEX, tick, useNames, useSpace, type NameSource, type WidgetProps } from '../util';
 import { Act, Empty, inputCls, Label, Panel, Pills } from './ui';
 import { AppIcon } from '@/components/icons';
+import { SkinWheel, TICK_TIMES, WHEEL_CSS, WHEEL_SKINS, type WheelSkin } from './wheelSkins';
+import { wheelTick, wheelWin } from '../wheelSounds';
 
 interface D {
   mode: 'name' | 'number';
@@ -16,6 +18,8 @@ interface D {
   min: number;
   max: number;
   last: string | null;
+  /** Look of the wheel; the classic wheel is the default. */
+  skin: WheelSkin;
 }
 
 const short = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
@@ -75,8 +79,21 @@ function Wheel({ names, rot, spinning }: { names: string[]; rot: number; spinnin
   );
 }
 
-export default function Random({ data, set, focused, editing, setEditing }: WidgetProps<D>) {
+/** Sample names for the style previews in the settings. */
+const PREVIEW = ['Ana', 'Luis', 'Sofía', 'Max', 'Eva', 'Tom'];
+
+/** The wheel in the chosen skin (classic = the original wheel above). */
+function AnyWheel({ skin, names, rot, spinning, pick, seq, uid }: { skin: WheelSkin; names: string[]; rot: number; spinning: boolean; pick: number | null; seq: number; uid: string }) {
+  if (skin === 'classic') return <Wheel names={names} rot={rot} spinning={spinning} />;
+  return <SkinWheel skin={skin} names={names} rot={rot} spinning={spinning} pick={pick} seq={seq} uid={uid} />;
+}
+
+export default function Random({ id, data, set, focused, editing, setEditing }: WidgetProps<D>) {
   const mode = data.mode ?? 'name';
+  const skin: WheelSkin = WHEEL_SKINS.some((s) => s.value === data.skin) ? data.skin! : 'classic';
+  const uid = `rw${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const [pick, setPick] = useState<number | null>(null);
+  const [seq, setSeq] = useState(0);
   const { names: all, src, rosterCount, loading } = useNames(data.source, data.custom);
   const removed = data.removed ?? [];
   const names = data.noRepeat ? all.filter((x) => !removed.includes(x)) : all;
@@ -124,14 +141,16 @@ export default function Random({ data, set, focused, editing, setEditing }: Widg
     if (next - rot < 360 * 4) next += 360;
     setSpinning(true);
     setRot(next);
-    // a few ticks that slow down
-    [0, 150, 320, 520, 760, 1050, 1400, 1850, 2400, 3050, 3700].forEach((t) => timers.current.push(setTimeout(tick, t)));
+    setPick(i);
+    setSeq((s) => s + 1);
+    // a few ticks that slow down (each skin has its own tick and win sound)
+    TICK_TIMES.forEach((t) => timers.current.push(setTimeout(() => wheelTick(skin), t)));
     timers.current.push(
       setTimeout(() => {
         const w = names[i]!;
         setSpinning(false);
         setWinner(w);
-        fanfare();
+        wheelWin(skin);
         set({ last: w, ...(data.noRepeat ? { removed: [...removed, w] } : {}) });
       }, 4300),
     );
@@ -155,6 +174,24 @@ export default function Random({ data, set, focused, editing, setEditing }: Widg
               ]}
             />
             {src === 'custom' && <textarea className={cn(inputCls, 'min-h-28 flex-1 resize-none')} placeholder={'One name per line\nAna\nLuis\nSofía'} value={data.custom ?? ''} onChange={(e) => set({ custom: e.target.value, removed: [] })} />}
+            <Label>Wheel style</Label>
+            <style>{WHEEL_CSS}</style>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(104px,1fr))] gap-2">
+              {WHEEL_SKINS.map((t) => (
+                <button
+                  key={t.value}
+                  type="button"
+                  onClick={() => set({ skin: t.value })}
+                  aria-pressed={skin === t.value}
+                  className={cn('bg-fill-2 hover:bg-fill flex flex-col items-center gap-1 rounded-[14px] p-2 transition-colors', skin === t.value && 'ring-2 ring-[var(--pink)]')}
+                >
+                  <div className="pointer-events-none flex h-20 w-full items-center justify-center" aria-hidden>
+                    <AnyWheel skin={t.value} names={PREVIEW} rot={0} spinning={false} pick={null} seq={0} uid={`${uid}pv${t.value}`} />
+                  </div>
+                  <span className="text-[13px] font-semibold">{t.label}</span>
+                </button>
+              ))}
+            </div>
             <label className="flex items-center justify-between gap-3 text-[15px] font-medium">
               No repetir (quitar elegido)
               <Toggle checked={!!data.noRepeat} onChange={(v) => set({ noRepeat: v, removed: [] })} label="No repeats" />
@@ -197,7 +234,8 @@ export default function Random({ data, set, focused, editing, setEditing }: Widg
       <div className="relative flex min-h-0 flex-1 items-center justify-center p-3">
         {names.length ? (
           <button type="button" onClick={spin} className="flex h-full max-w-full items-center justify-center" aria-label="Spin the wheel">
-            <Wheel names={names} rot={rot} spinning={spinning} />
+            <style>{WHEEL_CSS}</style>
+            <AnyWheel skin={skin} names={names} rot={rot} spinning={spinning} pick={pick} seq={seq} uid={uid} />
           </button>
         ) : (
           <Empty icon={<Users size={40} />} text={all.length ? 'Everyone has been picked!' : src === 'class' ? (loading ? 'Loading your class…' : 'Your class has no students. Type your own list.') : 'Type the names on your list.'}>
@@ -245,6 +283,18 @@ export default function Random({ data, set, focused, editing, setEditing }: Widg
             <RotateCcw size={18} /> {names.length}/{all.length}
           </Act>
         )}
+        <Act
+          color="var(--purple)"
+          onClick={() => {
+            const i = WHEEL_SKINS.findIndex((t) => t.value === skin);
+            set({ skin: WHEEL_SKINS[(i + 1) % WHEEL_SKINS.length]!.value });
+          }}
+          disabled={spinning}
+          aria-label={`Wheel style: ${WHEEL_SKINS.find((t) => t.value === skin)?.label}. Next style`}
+          title={`Style: ${WHEEL_SKINS.find((t) => t.value === skin)?.label}`}
+        >
+          <Palette size={18} />
+        </Act>
       </div>
     </div>
   );

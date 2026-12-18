@@ -8,6 +8,32 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CLASS SCREEN: 6 ESTILOS NUEVOS PARA LA RULETA (WHEEL)
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- La ruleta de la Class Screen ahora tiene estilos. La de siempre queda igual
+  como "Classic" y sigue siendo la que sale por defecto.
+- Estilos nuevos, todos de diseño original en SVG/CSS:
+  · Casino: tazón de madera, casillas rojas y negras (verde si sobra una), trastes
+    dorados, torreta central y una bola de marfil que gira al revés, rebota y cae
+    en la casilla ganadora. Sonido de bola y campanita.
+  · Game show: marco morado con bombillos que corren (más rápido al girar),
+    clavijas doradas y una lengüeta roja que patea en cada tic.
+  · Neon: tubos de neón sobre fondo nocturno, aro que late y gira al girar.
+  · Pizza: cada nombre es una porción, con pepperoni, aceitunas y albahaca.
+  · Pirate helm: timón de barco con radios, aro de bronce y remaches; suena la
+    campana del barco al terminar.
+  · Slot machine: los nombres van en un rodillo 3D, con palanca que se baja,
+    letrero con bombillos y línea de premio. Suena a monedas al ganar.
+- Cada estilo tiene su propio tic y sonido de ganador (sintetizados, sin
+  archivos). Se eligen en el engranaje (Wheel style, con vista previa) o con el
+  botón de paleta junto a Spin. El modo de números no cambió.
+- Archivos: src/features/screen/widgets/wheelSkins.tsx,
+  src/features/screen/wheelSounds.ts y src/features/screen/widgets/Random.tsx.
+
+======================================================================
 DICIEMBRE 2026 — FAST MATCH: PORTADA, TIEMPO A ELEGIR Y PRECARGA DE IMÁGENES
 ======================================================================
 
