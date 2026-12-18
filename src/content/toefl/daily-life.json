@@ -506,5 +506,117 @@
         "explain_es": "“Mats and weights are provided” quiere decir que el gimnasio los suministra; por eso solo hay que llevar toalla y agua. No se venden."
       }
     ]
+  },
+  {
+    "id": "dl-15",
+    "title": "Bike Share Station Moving",
+    "genre": "notice",
+    "text": "CITYCYCLE BIKE SHARE — STATION NOTICE\n\nThe bike station on Calle 9, in front of the public library, will close on Monday, March 3, while the sidewalk is widened. A temporary station with the same number of docks will open across the street, next to the bakery.\n\nDuring the work, the electric bikes at this station will be moved to the Parque Central station, two blocks north, because the temporary docks cannot charge batteries. Regular bikes will remain available at the temporary location.\n\nThe original station is expected to reopen on April 14. Riders who return a bike to the temporary station will not be charged the usual late fee if they are up to ten minutes late.\n\nQuestions? Use the Help button in the CityCycle app.",
+    "questions": [
+      {
+        "q": "Why will the station on Calle 9 close?",
+        "options": [
+          "The library is being renovated.",
+          "The sidewalk is being made wider.",
+          "Its docks are being replaced with electric ones.",
+          "A bakery is opening in its location."
+        ],
+        "answer": 1,
+        "explain_es": "El aviso dice que la estación cerrará “while the sidewalk is widened”, es decir, mientras amplían el andén. La panadería solo sirve para ubicar la estación temporal."
+      },
+      {
+        "q": "A rider wants an electric bike during the work. Where should the rider go?",
+        "options": [
+          "To the temporary station next to the bakery",
+          "To the front entrance of the public library",
+          "To the help desk inside the library",
+          "To the Parque Central station"
+        ],
+        "answer": 3,
+        "explain_es": "Las bicicletas eléctricas “will be moved to the Parque Central station” porque los puestos temporales no cargan baterías. En la estación temporal solo quedan las bicicletas normales."
+      },
+      {
+        "q": "What is true about returning bikes to the temporary station?",
+        "options": [
+          "Riders have a few extra minutes before paying a late fee.",
+          "Riders must return bikes before the station closes at night.",
+          "Riders receive a discount on their next trip.",
+          "Riders must report the return in the app."
+        ],
+        "answer": 0,
+        "explain_es": "El aviso dice que no se cobrará la multa “if they are up to ten minutes late”: hay unos minutos de tolerancia. La app se menciona solo para hacer preguntas."
+      }
+    ]
+  },
+  {
+    "id": "dl-16",
+    "title": "Your Language Exchange Partner",
+    "genre": "email",
+    "text": "From: Language Exchange Program <exchange@riverton.edu>\nTo: Sofia Herrera\nSubject: You have been matched!\n\nHi Sofia,\n\nGood news: we have found a partner for you. Tom Becker is a second-year biology student from Germany who wants to practice his Spanish. He is also happy to help you prepare for your English presentations.\n\nPartners usually meet once a week for one hour, spending half the time speaking each language. Your first meeting has been scheduled for Wednesday at 4:00 p.m. in the International Lounge (Room 210). After that, you and Tom can choose any time and place that works for both of you.\n\nIf you cannot attend the first meeting, please reply to this email by Monday so we can tell Tom.\n\nEnjoy the program!\nRachel Kim\nLanguage Exchange Coordinator",
+    "questions": [
+      {
+        "q": "What is the main purpose of the email?",
+        "options": [
+          "To invite Sofia to give a presentation in German",
+          "To ask Sofia to become a language tutor",
+          "To introduce Sofia to her new conversation partner",
+          "To remind Sofia about a biology class"
+        ],
+        "answer": 2,
+        "explain_es": "El asunto es “You have been matched!” y el correo presenta a Tom como su compañero de intercambio. Las presentaciones que se mencionan son en inglés, no en alemán."
+      },
+      {
+        "q": "According to the email, how do partners usually divide their meeting time?",
+        "options": [
+          "They use each language for about thirty minutes.",
+          "They speak only the language that is harder for them.",
+          "They study biology for half of each meeting.",
+          "They spend the full hour practicing English."
+        ],
+        "answer": 0,
+        "explain_es": "El texto dice “spending half the time speaking each language”, es decir, unos treinta minutos por idioma en una hora."
+      },
+      {
+        "q": "What can be inferred about meetings after the first one?",
+        "options": [
+          "They must take place in Room 210.",
+          "They will be scheduled by the coordinator.",
+          "They are limited to Wednesday afternoons.",
+          "Their time and place are flexible."
+        ],
+        "answer": 3,
+        "explain_es": "Después de la primera reunión, “you and Tom can choose any time and place that works for both of you”. Solo la primera está fijada en el salón 210 un miércoles."
+      }
+    ]
+  },
+  {
+    "id": "dl-17",
+    "title": "Moving Sale This Weekend",
+    "genre": "ad",
+    "text": "MOVING SALE — EVERYTHING MUST GO!\n\nI'm graduating and moving abroad, so I'm selling almost everything in my apartment.\n\n• Wooden desk with two drawers — $40\n• Office chair (like new) — $35\n• Small refrigerator, perfect for a dorm room — $60\n• Bookshelf — $25 (free if you buy the desk)\n• Kitchen set: pots, plates, and cups — $20\n\nSaturday and Sunday, 9:00 a.m.–1:00 p.m.\nOak Street Apartments, Building C, Apt. 4B\n\nCash or mobile payment only. You must carry large items yourself; I don't have a car. Items not sold by Sunday will be donated to the campus reuse center.\n\nText Daniel at the number below to reserve an item.",
+    "questions": [
+      {
+        "q": "How much would a buyer pay for the desk and the bookshelf together?",
+        "options": [
+          "$25",
+          "$40",
+          "$65",
+          "$75"
+        ],
+        "answer": 1,
+        "explain_es": "El estante cuesta $25, pero es “free if you buy the desk”. Así que el escritorio y el estante juntos cuestan solo $40. La cifra de $65 olvida esa condición."
+      },
+      {
+        "q": "What will happen to items that are not sold?",
+        "options": [
+          "They will be shipped abroad with the seller.",
+          "They will be offered again next weekend.",
+          "They will be given to a campus center.",
+          "They will be sold at a lower price online."
+        ],
+        "answer": 2,
+        "explain_es": "El anuncio dice que lo que no se venda “will be donated to the campus reuse center”. No habla de otra venta ni de enviar cosas al exterior."
+      }
+    ]
   }
 ]

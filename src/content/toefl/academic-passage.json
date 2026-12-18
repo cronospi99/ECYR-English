@@ -540,5 +540,277 @@
         "explain_es": "El autor dice “Imagine two neighbors” para explicar el costo de oportunidad con un caso sencillo y luego afirma que “The same reasoning applies to nations”. No compara el valor del pan con el de las reparaciones."
       }
     ]
+  },
+  {
+    "id": "ap-09",
+    "title": "How Migrating Birds Find Their Way",
+    "discipline": "ornithology",
+    "paragraphs": [
+      "Every year, billions of birds travel thousands of kilometers between their breeding grounds and their winter homes, often returning to the very same tree or field. For centuries, this precision puzzled observers. Research over the last several decades has shown that birds do not rely on a single method of navigation. Instead, they combine several sources of information, each useful under different conditions.",
+      "One important source is the sun. Birds that migrate during the day can use its position to determine direction, but only if they also account for the time of day, since the sun moves across the sky. Experiments in which birds were kept on shifted schedules showed that they misjudged direction in a predictable way, suggesting that they use an internal clock to correct for the sun's movement. Night migrants, by contrast, appear to learn the pattern of stars that rotate around the fixed point in the northern sky.",
+      "Birds can also sense the Earth's magnetic field. This ability is especially valuable when clouds hide both the sun and the stars. Scientists are still debating exactly how the magnetic sense works, but there is evidence that receptors in the eyes are involved, which would allow birds to perceive the field as a kind of visual pattern.",
+      "Finally, as birds approach their destination, familiar landmarks such as coastlines, rivers, and mountain ranges become increasingly important. Some species may even use smell to recognize particular places. Young birds on their first journey make more errors than adults, which indicates that experience refines these navigational skills over time."
+    ],
+    "questions": [
+      {
+        "q": "The word 'precision' in paragraph 1 is closest in meaning to",
+        "options": [
+          "speed",
+          "accuracy",
+          "distance",
+          "patience"
+        ],
+        "answer": 1,
+        "explain_es": "La “precision” se refiere a que las aves vuelven “to the very same tree or field”, es decir, a su exactitud. No tiene que ver con la velocidad ni con la distancia del viaje."
+      },
+      {
+        "q": "According to paragraph 2, what did experiments with shifted schedules suggest?",
+        "options": [
+          "Birds prefer to migrate during the night.",
+          "Birds cannot see the sun when it is low in the sky.",
+          "Birds learn star patterns from older birds.",
+          "Birds use an internal clock to adjust for the sun's movement."
+        ],
+        "answer": 3,
+        "explain_es": "Las aves con horarios cambiados se equivocaban de forma predecible, lo que sugiere “that they use an internal clock to correct for the sun's movement”. Las estrellas se mencionan para los migrantes nocturnos, no en ese experimento."
+      },
+      {
+        "q": "According to the passage, all of the following help birds navigate EXCEPT",
+        "options": [
+          "the direction of the wind",
+          "the position of the sun",
+          "the Earth's magnetic field",
+          "landmarks such as rivers"
+        ],
+        "answer": 0,
+        "explain_es": "El texto menciona el sol, las estrellas, el campo magnético, los puntos de referencia y quizá el olfato, pero nunca el viento. Por eso esa es la opción que no aparece."
+      },
+      {
+        "q": "What can be inferred from paragraph 3 about the magnetic sense?",
+        "options": [
+          "It is used only by birds that migrate during the day.",
+          "It was the first navigation method that scientists discovered.",
+          "It allows birds to keep navigating in cloudy weather.",
+          "It is fully understood by scientists today."
+        ],
+        "answer": 2,
+        "explain_es": "El párrafo dice que es “especially valuable when clouds hide both the sun and the stars”, así que les permite orientarse con cielo nublado. También dice que los científicos “are still debating” cómo funciona, por lo que no se entiende del todo."
+      },
+      {
+        "q": "Why does the author mention young birds in paragraph 4?",
+        "options": [
+          "To show that navigation improves with experience",
+          "To explain why some species use smell",
+          "To argue that young birds should not migrate alone",
+          "To describe the dangers of long journeys"
+        ],
+        "answer": 0,
+        "explain_es": "El autor señala que los jóvenes cometen más errores, lo cual “indicates that experience refines these navigational skills”. No habla de peligros ni de que deban viajar acompañados."
+      }
+    ]
+  },
+  {
+    "id": "ap-10",
+    "title": "Farming on Mountain Steps",
+    "discipline": "anthropology",
+    "paragraphs": [
+      "Long before modern machinery, farmers in the Andes faced a difficult problem: much of their land consisted of steep slopes where heavy rains could wash away the soil in a single season. Their solution was the agricultural terrace, a series of flat platforms built into the mountainside like giant steps. Terraces of this kind were constructed by several Andean societies over many centuries and were greatly expanded under the Inca.",
+      "A typical terrace was more complex than it appears. Behind a stone retaining wall, builders placed a layer of large rocks, then a layer of gravel, and finally a layer of fertile soil on top. This arrangement allowed excess water to drain slowly through the lower layers instead of collecting on the surface, which reduced erosion and kept roots from rotting. Channels carried water from one level to the next, so a single source could irrigate an entire hillside.",
+      "Terraces also modified the local climate. The stone walls absorbed heat from the sun during the day and released it at night, protecting crops from the frosts that are common at high altitudes. Because temperatures differed from the bottom of a slope to the top, farmers could grow different crops at different levels, from maize lower down to potatoes higher up.",
+      "Many terraces were abandoned after the sixteenth century, when the population declined and new farming practices were introduced. In recent decades, however, development projects have restored some of them. Supporters argue that terraces are well suited to small farms on difficult land and require no expensive equipment, although restoring them demands considerable labor."
+    ],
+    "questions": [
+      {
+        "q": "According to paragraph 1, what problem did terraces help farmers solve?",
+        "options": [
+          "A shortage of seeds for planting",
+          "A lack of workers during harvest",
+          "The loss of soil on steep slopes",
+          "The difficulty of transporting crops"
+        ],
+        "answer": 2,
+        "explain_es": "El problema era que en las laderas “heavy rains could wash away the soil”, y la terraza fue la solución. No se habla de semillas ni de transporte."
+      },
+      {
+        "q": "The word 'excess' in paragraph 2 is closest in meaning to",
+        "options": [
+          "clean",
+          "extra",
+          "cold",
+          "stored"
+        ],
+        "answer": 1,
+        "explain_es": "“Excess water” es el agua sobrante, la que no necesitan las plantas y por eso debe drenarse. Su sinónimo es “extra”."
+      },
+      {
+        "q": "According to the passage, all of the following are true of Andean terraces EXCEPT:",
+        "options": [
+          "They contained layers of rock, gravel, and soil.",
+          "They helped protect crops from frost.",
+          "They allowed different crops at different heights.",
+          "They were invented by the Inca in the sixteenth century."
+        ],
+        "answer": 3,
+        "explain_es": "El texto dice que varias sociedades las construyeron durante siglos y que los incas las “greatly expanded”, no que las inventaran; además, en el siglo XVI muchas fueron abandonadas. Las otras tres afirmaciones sí aparecen."
+      },
+      {
+        "q": "What can be inferred from paragraph 3 about the stone walls?",
+        "options": [
+          "They made nights warmer for the plants near them.",
+          "They were built mainly to mark property lines.",
+          "They blocked sunlight from the lower terraces.",
+          "They needed to be rebuilt after every frost."
+        ],
+        "answer": 0,
+        "explain_es": "Las paredes absorbían calor de día y lo “released it at night”, lo que protegía de las heladas: es decir, mantenían las noches más templadas para los cultivos. No se habla de linderos."
+      },
+      {
+        "q": "Why does the author mention development projects in paragraph 4?",
+        "options": [
+          "To criticize the use of modern machinery in farming",
+          "To explain why the population declined",
+          "To compare Andean terraces with terraces in other regions",
+          "To show that terraces are still considered useful today"
+        ],
+        "answer": 3,
+        "explain_es": "El autor dice que proyectos recientes “have restored some of them” y que sus defensores las consideran apropiadas para fincas pequeñas, o sea que siguen viéndose como útiles. No compara con otras regiones."
+      }
+    ]
+  },
+  {
+    "id": "ap-11",
+    "title": "When the Desert Blooms",
+    "discipline": "botany",
+    "paragraphs": [
+      "In most years, some deserts look almost lifeless. Yet after an unusually wet winter, the same ground can be covered with millions of flowers within a few weeks. This spectacle, often called a superbloom, depends on a group of plants known as desert annuals, which complete their entire life cycle, from seed to flower to seed, in a single short season.",
+      "The key to their survival is the seed. Desert annuals produce seeds with tough outer coats that can remain dormant in the soil for years, sometimes decades. Many of these seeds contain chemicals that prevent germination. Only a heavy rain, rather than a light shower, washes away enough of these chemicals for the seed to sprout. This mechanism protects the plants from a dangerous mistake: beginning to grow after a brief rain and then dying before they can reproduce.",
+      "Not all seeds respond to the same rain, however. Even in a good year, a portion of each plant's seeds stays dormant. Ecologists compare this strategy to an investor who never puts all of their money into a single opportunity. If a promising season suddenly turns dry and the young plants die, the seeds still waiting in the soil ensure that the species survives.",
+      "Once they germinate, desert annuals grow and flower rapidly, attracting bees, moths, and other pollinators that have also responded to the rain. Within weeks, the plants release new seeds and die, replenishing the supply in the soil. To a casual visitor, the desert may then appear empty again, but it holds a hidden reserve of life."
+    ],
+    "questions": [
+      {
+        "q": "According to paragraph 1, what is a characteristic of desert annuals?",
+        "options": [
+          "They complete their life cycle in one season.",
+          "They grow only in years with very little rain.",
+          "They live for many decades as large shrubs.",
+          "They depend on farmers to spread their seeds."
+        ],
+        "answer": 0,
+        "explain_es": "El texto define las plantas anuales del desierto como las que “complete their entire life cycle... in a single short season”. Lo que dura décadas son las semillas, no las plantas."
+      },
+      {
+        "q": "The word 'dormant' in paragraph 2 is closest in meaning to",
+        "options": [
+          "damaged",
+          "hidden",
+          "inactive",
+          "poisonous"
+        ],
+        "answer": 2,
+        "explain_es": "Una semilla “dormant” está inactiva, como dormida, hasta que llega una lluvia fuerte. Aunque está bajo tierra, la palabra no significa “hidden”, sino que no está creciendo."
+      },
+      {
+        "q": "According to paragraph 2, why is it useful that only heavy rain triggers germination?",
+        "options": [
+          "Heavy rain carries the seeds to new areas.",
+          "Plants avoid sprouting when there is too little water to survive.",
+          "Heavy rain softens the soil so roots can grow deeper.",
+          "Plants can grow before pollinators arrive."
+        ],
+        "answer": 1,
+        "explain_es": "El mecanismo evita “beginning to grow after a brief rain and then dying before they can reproduce”: no germinan si no hay agua suficiente para sobrevivir. El texto no dice que la lluvia transporte las semillas."
+      },
+      {
+        "q": "Why does the author mention an investor in paragraph 3?",
+        "options": [
+          "To show that desert plants have economic value",
+          "To argue that superblooms attract many tourists",
+          "To explain how scientists measure seed populations",
+          "To illustrate the idea of reducing risk by not using all seeds at once"
+        ],
+        "answer": 3,
+        "explain_es": "El inversionista que “never puts all of their money into a single opportunity” ilustra cómo la planta reduce el riesgo dejando parte de las semillas sin germinar. No se habla del valor económico de las plantas."
+      },
+      {
+        "q": "According to the passage, all of the following happen after desert annuals germinate EXCEPT:",
+        "options": [
+          "The plants flower quickly.",
+          "The plants store water for the next dry year.",
+          "Pollinators visit the flowers.",
+          "New seeds are added to the soil."
+        ],
+        "answer": 1,
+        "explain_es": "El último párrafo menciona que florecen rápido, atraen polinizadores y liberan semillas antes de morir. Nunca dice que almacenen agua; de hecho, mueren en pocas semanas."
+      }
+    ]
+  },
+  {
+    "id": "ap-12",
+    "title": "Designing for Sound",
+    "discipline": "architecture",
+    "paragraphs": [
+      "When people praise a concert hall, they often mention its acoustics, the way sound behaves inside the room. Good acoustics are not an accident. Architects and engineers carefully shape a hall so that music reaches every seat clearly and with a pleasing richness, a goal that has become far more precise since the scientific study of sound in buildings began around the year 1900.",
+      "One of the most important measurements is reverberation time, the length of time a sound continues to bounce around a room before fading away. If reverberation is too short, music sounds dry and thin. If it is too long, notes blur together, and fast passages become difficult to follow. Halls for orchestral music generally aim for about two seconds, while rooms for speech, such as lecture halls, need much less so that words remain distinct.",
+      "Shape matters as well. Many celebrated older halls are long, narrow rectangles, sometimes described as shoeboxes. In these rooms, sound reflects off the nearby side walls and reaches listeners from several directions, which creates a sense of being surrounded by the music. More recent designs place the orchestra in the center with seating on all sides. To give these rooms a similar quality, designers add angled panels and balconies that direct reflections toward the audience.",
+      "Materials complete the picture. Hard surfaces such as wood and plaster reflect sound, whereas soft materials such as curtains and carpets absorb it. Even the audience affects the result, since clothed bodies absorb sound. For this reason, seats are often padded so that an empty hall during rehearsal sounds much like a full one during a performance."
+    ],
+    "questions": [
+      {
+        "q": "According to paragraph 2, what happens when reverberation time is too long?",
+        "options": [
+          "The music sounds dry and thin.",
+          "The audience cannot hear the quiet notes.",
+          "The musicians play more slowly.",
+          "The notes run into one another."
+        ],
+        "answer": 3,
+        "explain_es": "Si la reverberación es muy larga, “notes blur together”, es decir, las notas se mezclan. Que suene seca y delgada es lo que pasa cuando es demasiado corta."
+      },
+      {
+        "q": "The word 'distinct' in paragraph 2 is closest in meaning to",
+        "options": [
+          "clear",
+          "loud",
+          "formal",
+          "short"
+        ],
+        "answer": 0,
+        "explain_es": "En las aulas se busca poca reverberación “so that words remain distinct”, es decir, que las palabras se entiendan con claridad. No se trata de que suenen más fuerte."
+      },
+      {
+        "q": "Why does the author mention angled panels and balconies in paragraph 3?",
+        "options": [
+          "To explain why older halls are shaped like shoeboxes",
+          "To show that modern halls are less expensive to build",
+          "To describe how newer halls recreate an effect of rectangular halls",
+          "To argue that the orchestra should not sit in the center"
+        ],
+        "answer": 2,
+        "explain_es": "Los paneles y balcones se añaden “to give these rooms a similar quality”, o sea, para que los salones modernos logren el efecto envolvente de los rectangulares. No se habla de costos."
+      },
+      {
+        "q": "According to the passage, all of the following affect the acoustics of a hall EXCEPT",
+        "options": [
+          "the materials of the walls",
+          "the color of the seats",
+          "the shape of the room",
+          "the presence of an audience"
+        ],
+        "answer": 1,
+        "explain_es": "El texto menciona la forma, los materiales y el público (“Even the audience affects the result”), pero nunca el color de las sillas; solo dice que suelen estar acolchadas."
+      },
+      {
+        "q": "What can be inferred about padded seats from paragraph 4?",
+        "options": [
+          "They make the hall sound louder during performances.",
+          "They were first used in shoebox-shaped halls.",
+          "They absorb sound in a way similar to audience members.",
+          "They are mainly intended to make listeners comfortable."
+        ],
+        "answer": 2,
+        "explain_es": "Como los cuerpos vestidos absorben sonido, los asientos acolchados hacen que la sala vacía suene “much like a full one”: absorben sonido como lo haría el público. El texto no habla de la comodidad."
+      }
+    ]
   }
 ]

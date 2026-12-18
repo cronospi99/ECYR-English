@@ -134,5 +134,39 @@
       "Varía la forma de preguntar: \"Could you tell me...?\", \"I would like to know whether...\", \"I would also like to ask...\".",
       "En preguntas indirectas no inviertas el orden: escribe \"whether there are activities\", no \"whether are there activities\"."
     ]
+  },
+  {
+    "id": "em-09",
+    "title": "Asking to change a work schedule",
+    "situation": "You work part-time at a bookstore near campus. Next month you have final exams, and two of your Saturday shifts are on the same days as your exams. Write an email to your manager, Ms. Torres.",
+    "to": "Ms. Torres",
+    "bullets": [
+      "Explain the problem with your schedule",
+      "Suggest a specific solution",
+      "Offer to help make the change easier for the store"
+    ],
+    "model": "Dear Ms. Torres,\nI am writing to ask whether it would be possible to change two of my shifts next month. I have just received my final exam schedule, and two of my exams fall on Saturday, May 10, and Saturday, May 17, when I am scheduled to work from nine to three.\nWould it be possible for me to work on the Thursday evenings before those exams instead? I am free after four o'clock on Thursdays, so I could cover the same number of hours.\nI have also spoken with Daniel, who works on weekdays, and he told me he would be happy to take my Saturday shifts if you agree. If it helps, I can update the shift calendar myself once you approve the change.\nThank you for your understanding, and I am sorry for the short notice.\nBest regards,\nAlex",
+    "tips_es": [
+      "Da datos concretos del problema (fechas y horas): así el jefe entiende de inmediato por qué pides el cambio.",
+      "Propón una solución clara con \"Would it be possible for me to...?\" en lugar de solo decir \"I can't work\".",
+      "Cuidado con \"I am free after four o'clock on Thursdays\": los días de la semana llevan mayúscula y la preposición es \"on\", no \"in\"."
+    ]
+  },
+  {
+    "id": "em-10",
+    "title": "Writing to a host family",
+    "situation": "You are going to study English in Canada for six weeks, and you will stay with the Wilson family. You will arrive at the airport late at night, and you have never lived with a host family before. Write an email to Mrs. Wilson.",
+    "to": "Mrs. Wilson",
+    "bullets": [
+      "Introduce yourself and describe some of your interests",
+      "Ask about getting from the airport to their home",
+      "Ask what you should know or bring before you arrive"
+    ],
+    "model": "Dear Mrs. Wilson,\nMy name is Alex, and I will be staying with your family during my six-week English program. I am twenty years old, and I study architecture at a university in Colombia. In my free time, I enjoy cooking, playing soccer, and taking photos of old buildings, so I am very excited to explore your city.\nMy flight arrives at 11:30 p.m. on June 2. Could you tell me the best way to get from the airport to your home at that time? I would be happy to take a taxi if that is easier for you.\nSince this will be my first time living with a host family, I would also like to know if there is anything I should bring, or any house rules I should be aware of.\nI am really looking forward to meeting you.\nBest wishes,\nAlex",
+    "tips_es": [
+      "Al presentarte, conecta tus intereses con la experiencia: \"so I am very excited to explore your city\" muestra entusiasmo y da cohesión.",
+      "Ofrece una alternativa al pedir ayuda (\"I would be happy to take a taxi if that is easier for you\"): suena considerado y natural.",
+      "Recuerda que \"I have twenty years\" es un error común; en inglés la edad se expresa con \"be\": \"I am twenty years old\"."
+    ]
   }
 ]

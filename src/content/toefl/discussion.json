@@ -166,5 +166,47 @@
       "Usa \"not only... but also...\" para mostrar variedad gramatical: \"A good critic not only says..., but also explains...\".",
       "Evita generalizar con \"all the people\"; en inglés es más natural \"most people\" o \"everyone\"."
     ]
+  },
+  {
+    "id": "ad-09",
+    "course": "Urban Planning",
+    "professor": "This week we have been studying how cities manage space in their downtown areas. Several cities around the world now close their central streets to cars on certain days or even permanently, turning them into spaces for walking, cycling, and outdoor activities. Supporters say this makes city centers more pleasant and attracts visitors, while critics worry about access for workers, deliveries, and older residents. What do you think? Should cities close their downtown streets to cars?",
+    "posts": [
+      {
+        "name": "Camila",
+        "text": "I think closing downtown streets to cars is a great idea. In Bogotá, the Sunday ciclovía shows how people use the streets when cars are gone. Families go out, small businesses sell more, and the air feels cleaner. If this works one day a week, it could work all the time in the city center."
+      },
+      {
+        "name": "Ryan",
+        "text": "I disagree. Not everyone can walk or cycle long distances. Older people, people carrying heavy shopping, and workers who start very early often depend on cars or taxis. Closing the center completely would make it harder for them to get to work or to reach services they need."
+      }
+    ],
+    "model": "I believe cities should close their downtown streets to private cars, but only if they improve public transportation at the same time. Ryan makes a fair point that some people cannot walk or cycle long distances. However, the solution is not to keep the streets full of cars, but to offer better alternatives. For example, a city could run small electric buses that circle the center every few minutes and stop close to shops, banks, and clinics. Deliveries could be allowed early in the morning, before most pedestrians arrive. In this way, the center becomes quieter and safer while remaining accessible to everyone. As Camila mentioned, events like the ciclovía show that people quickly fill car-free streets with life, so the benefits for local businesses could be significant.",
+    "tips_es": [
+      "Una postura con condición (\"but only if...\") muestra pensamiento crítico y te permite responder a los dos compañeros.",
+      "Reconoce la idea contraria antes de rebatirla: \"Ryan makes a fair point that... However, ...\".",
+      "Evita \"the people can't walk\"; para hablar de personas en general se omite el artículo: \"people can't walk\" o \"some people can't walk\"."
+    ]
+  },
+  {
+    "id": "ad-10",
+    "course": "Educational Technology",
+    "professor": "Today, people can learn almost any practical skill, such as cooking, drawing, or repairing a bicycle, from free online videos. At the same time, many people still pay for in-person classes with a teacher and other students. Think about the advantages and disadvantages of each option before you respond. In your opinion, is it better to learn a practical skill from online videos or from an in-person class?",
+    "posts": [
+      {
+        "name": "Hiro",
+        "text": "Online videos are better for most people. You can learn at your own pace, pause and repeat difficult steps, and choose from many teachers until you find one you like. They are also free, while in-person classes can be expensive and are only offered at fixed times."
+      },
+      {
+        "name": "Valeria",
+        "text": "I prefer in-person classes. When I tried to learn guitar from videos, I kept making the same mistakes without noticing them. In a class, a teacher can watch you and correct you right away. Also, studying with other people keeps me motivated, so I am less likely to give up."
+      }
+    ],
+    "model": "In my opinion, the best approach depends on the stage of learning, but in-person classes are more valuable at the beginning. Hiro is right that videos are flexible and free, and I use them a lot. However, beginners often do not know what they are doing wrong, as Valeria explained with her guitar example. I had a similar experience when I started learning to swim. I watched many videos about breathing, but I only improved after an instructor noticed that I was lifting my head too high. A few weeks of feedback helped me build good habits that would have been difficult to correct later. Once learners have a solid foundation, online videos become an excellent and inexpensive way to practice and learn new techniques on their own.",
+    "tips_es": [
+      "Una experiencia personal breve (como la de la natación) es un ejemplo concreto que hace tu argumento más convincente.",
+      "Puedes proponer una postura intermedia, pero déjala clara desde la primera oración: \"the best approach depends on..., but...\".",
+      "Cuidado con \"I learned to swim watching videos\" sin preposición; es más claro \"by watching videos\". Y recuerda: \"I had a similar experience\", no \"I lived a similar experience\"."
+    ]
   }
 ]

@@ -445,5 +445,465 @@
     ],
     "end": "?",
     "explain_es": "\"Would you mind if...\" se sigue normalmente de un verbo en pasado (\"if we moved\") para hacer una petición cortés sobre el presente."
+  },
+  {
+    "id": "bs-31",
+    "prompt": "Why are you leaving the party so early?",
+    "start": "I have to",
+    "answer": [
+      "finish",
+      "an essay",
+      "that",
+      "is due",
+      "first thing tomorrow"
+    ],
+    "end": ".",
+    "extra": "what",
+    "explain_es": "\"That\" introduce una oración de relativo que describe \"an essay\": \"an essay that is due first thing tomorrow\". Sobra \"what\", porque no puede ir justo después de un sustantivo."
+  },
+  {
+    "id": "bs-32",
+    "prompt": "Did you find the new café easily?",
+    "start": "Not really. It was",
+    "answer": [
+      "harder to find",
+      "than",
+      "I",
+      "had",
+      "expected"
+    ],
+    "end": ".",
+    "extra": "more",
+    "explain_es": "El comparativo de \"hard\" es \"harder\", así que \"more harder\" es incorrecto. Después de \"than\" va el pasado perfecto \"I had expected\", porque la expectativa fue anterior."
+  },
+  {
+    "id": "bs-33",
+    "prompt": "Have you made plans for the long weekend?",
+    "start": "We're",
+    "answer": [
+      "thinking about",
+      "visiting",
+      "the coffee region",
+      "with my cousins"
+    ],
+    "end": ".",
+    "extra": "to",
+    "explain_es": "Después de una preposición (\"about\") el verbo va en -ing: \"thinking about visiting\". Por eso sobra \"to\"."
+  },
+  {
+    "id": "bs-34",
+    "prompt": "Why is the hallway so crowded?",
+    "start": "Everyone wants",
+    "answer": [
+      "to find out",
+      "which students",
+      "were chosen",
+      "for",
+      "the exchange trip"
+    ],
+    "end": ".",
+    "extra": "did",
+    "explain_es": "\"Which students were chosen\" es una pregunta indirecta dentro de la oración, con orden de afirmación y voz pasiva. No lleva \"did\"."
+  },
+  {
+    "id": "bs-35",
+    "prompt": "What did your manager say about Sunday?",
+    "start": "She asked",
+    "answer": [
+      "whether",
+      "I",
+      "would be",
+      "able to",
+      "cover",
+      "her shift"
+    ],
+    "end": ".",
+    "explain_es": "En el estilo indirecto, \"whether\" introduce una pregunta de sí o no, y el orden es sujeto + verbo: \"whether I would be able to cover her shift\"."
+  },
+  {
+    "id": "bs-36",
+    "prompt": "Why didn't you take the earlier flight?",
+    "start": "It",
+    "answer": [
+      "was",
+      "fully booked",
+      "by the time",
+      "I",
+      "tried",
+      "to reserve a seat"
+    ],
+    "end": ".",
+    "explain_es": "\"By the time\" + pasado indica que algo ya había ocurrido cuando pasó otra cosa: el vuelo ya estaba lleno cuando intenté reservar."
+  },
+  {
+    "id": "bs-37",
+    "prompt": "Is the museum worth visiting?",
+    "start": "Definitely. It's",
+    "answer": [
+      "one of",
+      "the most",
+      "fascinating",
+      "places",
+      "I've ever",
+      "been to"
+    ],
+    "end": ".",
+    "extra": "more",
+    "explain_es": "\"One of the most + adjetivo + sustantivo plural\" es la estructura del superlativo, y \"I've ever been to\" usa el presente perfecto para la experiencia. Sobra \"more\", que es comparativo."
+  },
+  {
+    "id": "bs-38",
+    "prompt": "Why is Martín so happy today?",
+    "start": "He just found out",
+    "answer": [
+      "that",
+      "his application",
+      "has been",
+      "accepted",
+      "by",
+      "the university"
+    ],
+    "end": ".",
+    "explain_es": "\"Has been accepted\" es presente perfecto en voz pasiva: la solicitud fue aceptada por la universidad y el resultado importa ahora."
+  },
+  {
+    "id": "bs-39",
+    "prompt": "Do you want to go running tomorrow morning?",
+    "start": "I'd love to, but",
+    "answer": [
+      "I'm",
+      "not",
+      "used to",
+      "getting up",
+      "that early"
+    ],
+    "end": ".",
+    "extra": "get",
+    "explain_es": "\"Be used to\" significa estar acostumbrado y va seguido de -ing: \"I'm not used to getting up\". Por eso sobra \"get\"."
+  },
+  {
+    "id": "bs-40",
+    "prompt": "How did the interview go?",
+    "start": "Pretty well. They",
+    "answer": [
+      "told me",
+      "they",
+      "would",
+      "let me know",
+      "by",
+      "the end of the week"
+    ],
+    "end": ".",
+    "explain_es": "En el estilo indirecto, \"will\" pasa a \"would\": \"They told me they would let me know\". \"By the end of the week\" indica el plazo."
+  },
+  {
+    "id": "bs-41",
+    "prompt": "Why are the lights off in the lab?",
+    "start": "The technician",
+    "answer": [
+      "had",
+      "them",
+      "turned off",
+      "to save",
+      "energy"
+    ],
+    "end": ".",
+    "extra": "turn",
+    "explain_es": "La estructura causativa \"have + objeto + participio\" indica que alguien hizo que otra persona hiciera algo: \"had them turned off\". Sobra \"turn\", porque se necesita el participio."
+  },
+  {
+    "id": "bs-42",
+    "prompt": "I'm going to the post office later.",
+    "start": "Could you",
+    "answer": [
+      "tell me",
+      "how much",
+      "it",
+      "costs",
+      "to send",
+      "a package abroad"
+    ],
+    "end": "?",
+    "extra": "does",
+    "explain_es": "Dentro de \"Could you tell me...?\" la pregunta incrustada lleva orden de afirmación: \"how much it costs\", no \"how much does it cost\". Por eso sobra \"does\"."
+  },
+  {
+    "id": "bs-43",
+    "prompt": "Why did you choose this university?",
+    "start": "Mainly",
+    "answer": [
+      "because",
+      "of",
+      "its",
+      "excellent",
+      "engineering",
+      "program"
+    ],
+    "end": ".",
+    "explain_es": "\"Because of\" va seguido de un sustantivo. Los adjetivos van antes del sustantivo que funciona como adjetivo: \"excellent engineering program\"."
+  },
+  {
+    "id": "bs-44",
+    "prompt": "The concert was amazing, wasn't it?",
+    "start": "Yes! I",
+    "answer": [
+      "had",
+      "never",
+      "seen",
+      "so many",
+      "people",
+      "dancing",
+      "together"
+    ],
+    "end": ".",
+    "extra": "such",
+    "explain_es": "Con sustantivos contables en plural se usa \"so many\": \"so many people\". \"Such many\" es incorrecto, por eso sobra \"such\"."
+  },
+  {
+    "id": "bs-45",
+    "prompt": "Should I bring anything to the potluck dinner?",
+    "start": "You",
+    "answer": [
+      "don't",
+      "need to",
+      "bring",
+      "anything",
+      "except",
+      "a dessert"
+    ],
+    "end": ".",
+    "extra": "nothing",
+    "explain_es": "En inglés no se usan dos negaciones: con \"don't\" va \"anything\", no \"nothing\". \"Except a dessert\" indica la única excepción."
+  },
+  {
+    "id": "bs-46",
+    "prompt": "Why is the road to the town closed?",
+    "start": "A bridge",
+    "answer": [
+      "is",
+      "being",
+      "repaired",
+      "after",
+      "last week's",
+      "heavy rains"
+    ],
+    "end": ".",
+    "extra": "repairing",
+    "explain_es": "\"Is being repaired\" es el presente continuo en voz pasiva: el puente está siendo reparado ahora. Sobra \"repairing\", porque la pasiva usa el participio."
+  },
+  {
+    "id": "bs-47",
+    "prompt": "Did you hear about the new language exchange?",
+    "start": "Yes, I",
+    "answer": [
+      "signed up",
+      "as soon as",
+      "I",
+      "saw",
+      "the poster"
+    ],
+    "end": ".",
+    "explain_es": "\"As soon as\" une dos acciones seguidas en el pasado: me inscribí en cuanto vi el cartel."
+  },
+  {
+    "id": "bs-48",
+    "prompt": "Why haven't you replied to my message?",
+    "start": "Sorry, my phone",
+    "answer": [
+      "ran out of",
+      "battery",
+      "before",
+      "I",
+      "could",
+      "answer"
+    ],
+    "end": ".",
+    "explain_es": "\"Run out of\" significa quedarse sin algo. \"Before I could answer\" usa \"could\" para decir que no alcancé a responder."
+  },
+  {
+    "id": "bs-49",
+    "prompt": "What would you do with a free afternoon?",
+    "start": "If I",
+    "answer": [
+      "had",
+      "a free afternoon,",
+      "I",
+      "would",
+      "go",
+      "hiking"
+    ],
+    "end": ".",
+    "extra": "will",
+    "explain_es": "En el segundo condicional (situación hipotética) se usa \"If + pasado, would + verbo\". Sobra \"will\", que corresponde al primer condicional."
+  },
+  {
+    "id": "bs-50",
+    "prompt": "Are you still working on the group report?",
+    "start": "No, we",
+    "answer": [
+      "finished",
+      "it",
+      "two days",
+      "before",
+      "the deadline"
+    ],
+    "end": ".",
+    "explain_es": "La expresión de tiempo \"two days before the deadline\" va al final, después del verbo y su objeto: \"finished it two days before the deadline\"."
+  },
+  {
+    "id": "bs-51",
+    "prompt": "Why do you always sit in the front row?",
+    "start": "It",
+    "answer": [
+      "helps",
+      "me",
+      "concentrate",
+      "on",
+      "what",
+      "the professor",
+      "is saying"
+    ],
+    "end": ".",
+    "extra": "that",
+    "explain_es": "\"Help + objeto + verbo\" no necesita \"to\": \"helps me concentrate\". Después de \"on\" va \"what\" (lo que), no \"that\"."
+  },
+  {
+    "id": "bs-52",
+    "prompt": "Which jacket did you end up buying?",
+    "start": "The blue one,",
+    "answer": [
+      "which",
+      "was",
+      "on sale",
+      "for",
+      "half price"
+    ],
+    "end": ".",
+    "explain_es": "\"Which\" después de una coma añade información extra sobre \"the blue one\": estaba en oferta a mitad de precio."
+  },
+  {
+    "id": "bs-53",
+    "prompt": "How long have you lived in Ibagué?",
+    "start": "I've",
+    "answer": [
+      "been",
+      "living",
+      "here",
+      "since",
+      "I",
+      "started",
+      "university"
+    ],
+    "end": ".",
+    "extra": "for",
+    "explain_es": "El presente perfecto continuo (\"I've been living\") expresa algo que empezó en el pasado y sigue. Con un punto de partida se usa \"since\"; \"for\" es para duraciones, por eso sobra."
+  },
+  {
+    "id": "bs-54",
+    "prompt": "The professor wants to see us after class.",
+    "start": "Do you have",
+    "answer": [
+      "any idea",
+      "what",
+      "she",
+      "wants",
+      "to talk",
+      "about"
+    ],
+    "end": "?",
+    "extra": "does",
+    "explain_es": "\"Do you have any idea...?\" lleva una pregunta indirecta con orden de afirmación: \"what she wants to talk about\". La preposición \"about\" queda al final. Sobra \"does\"."
+  },
+  {
+    "id": "bs-55",
+    "prompt": "Why are you studying so hard for this test?",
+    "start": "I",
+    "answer": [
+      "can't afford",
+      "to fail",
+      "it",
+      "again"
+    ],
+    "end": ".",
+    "extra": "failing",
+    "explain_es": "\"Afford\" va seguido de infinitivo: \"can't afford to fail\". Por eso sobra \"failing\"."
+  },
+  {
+    "id": "bs-56",
+    "prompt": "What do you think of the new library?",
+    "start": "It's",
+    "answer": [
+      "a lot",
+      "more spacious",
+      "than",
+      "the one",
+      "we had",
+      "before"
+    ],
+    "end": ".",
+    "extra": "most",
+    "explain_es": "Para comparar dos cosas se usa el comparativo \"more spacious\" con \"than\", y \"a lot\" lo refuerza. \"The one we had before\" evita repetir \"library\". Sobra \"most\", que es superlativo."
+  },
+  {
+    "id": "bs-57",
+    "prompt": "Did Andrea call you back?",
+    "start": "No, and I'm starting",
+    "answer": [
+      "to wonder",
+      "if",
+      "she",
+      "got",
+      "my message"
+    ],
+    "end": ".",
+    "extra": "did",
+    "explain_es": "\"If she got my message\" es una pregunta indirecta: va en orden de afirmación y sin auxiliar. Por eso sobra \"did\"."
+  },
+  {
+    "id": "bs-58",
+    "prompt": "Why did they cancel the outdoor concert?",
+    "start": "The organizers",
+    "answer": [
+      "were",
+      "worried",
+      "that",
+      "it",
+      "might",
+      "rain"
+    ],
+    "end": ".",
+    "extra": "about",
+    "explain_es": "\"Worried that\" + oración expresa el temor: \"worried that it might rain\". \"About\" solo va antes de un sustantivo o un -ing, no antes de \"that\"."
+  },
+  {
+    "id": "bs-59",
+    "prompt": "Have you finished the book I lent you?",
+    "start": "Almost. There are",
+    "answer": [
+      "only",
+      "a few",
+      "chapters",
+      "left",
+      "for me",
+      "to read"
+    ],
+    "end": ".",
+    "explain_es": "\"There are only a few chapters left\" indica lo que queda, y \"for me to read\" dice quién tiene que hacerlo."
+  },
+  {
+    "id": "bs-60",
+    "prompt": "Why did you move to a different seat?",
+    "start": "The person",
+    "answer": [
+      "sitting",
+      "next to me",
+      "kept",
+      "talking",
+      "on",
+      "the phone"
+    ],
+    "end": ".",
+    "extra": "to",
+    "explain_es": "\"Sitting next to me\" describe a la persona, y \"keep\" va seguido de -ing: \"kept talking\". Por eso sobra \"to\"."
   }
 ]

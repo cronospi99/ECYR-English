@@ -110,5 +110,33 @@
       "The weather changes quickly in the mountains, so carry a jacket even when it looks sunny.",
       "If you spot an injured animal, keep your distance and report its location at the ranger station."
     ]
+  },
+  {
+    "id": "lr-09",
+    "title": "Botanical Garden Tour",
+    "context": "You are visiting a botanical garden. Listen to the guide and repeat what she says.",
+    "sentences": [
+      "Welcome to the botanical garden.",
+      "Please follow me to the greenhouse.",
+      "These orchids come from the cloud forests.",
+      "Some of these plants only flower once every few years.",
+      "Please do not touch the leaves, because some can irritate your skin.",
+      "The path ahead goes through the bamboo collection and ends at the small lake.",
+      "If you would like to learn more, our gift shop sells a guide with photos of every plant in the garden."
+    ]
+  },
+  {
+    "id": "lr-10",
+    "title": "Hotel Front Desk",
+    "context": "You just started working at the front desk of a hotel. Listen to your supervisor and repeat what he says.",
+    "sentences": [
+      "Always greet every guest warmly.",
+      "Ask each guest for an ID.",
+      "Breakfast is served in the restaurant until ten.",
+      "Explain to each guest how to connect to the wireless network.",
+      "If a room is not ready yet, offer to keep the guest's luggage behind the desk.",
+      "Write down any special requests, such as extra towels or a late checkout, in the booking system.",
+      "When a guest has a complaint, listen carefully, apologize, and tell them exactly what you are going to do about it."
+    ]
   }
 ]

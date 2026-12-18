@@ -2,7 +2,8 @@
  * TOEFL iBT full practice tests, assembled deterministically from the TOEFL
  * bank (the same items the practice uses, unchanged) in the January 2026
  * order: Reading, Listening, Writing, Speaking. Mock n takes its own slice of
- * each task type, so the three tests share no items with each other.
+ * each task type, so the tests share no items with each other. New items are
+ * only ever appended to the bank, so earlier tests keep exactly the same items.
  */
 import type { Block } from '@/features/examkit/blocks';
 import type { RunnerSection } from '@/features/examkit/ExamRunner';
@@ -12,7 +13,7 @@ import { bandOf, loadToefl, TOEFL_TASKS } from '@/content/toefl';
 import { buildCompleteWords } from '@/content/toefl/completeWords';
 import type { BuildSentenceItem, DiscussionTask, EmailTask, InterviewSet, ListenRepeatSet, ListeningSet, ToeflBank, ToeflTaskId } from '@/content/toefl/types';
 
-export const TOEFL_MOCKS = 3;
+export const TOEFL_MOCKS = 5;
 
 /** How many items of each task one test takes (and so how far apart the tests start). */
 const PER: Record<ToeflTaskId, number> = {
