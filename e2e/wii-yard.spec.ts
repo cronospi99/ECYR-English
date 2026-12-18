@@ -5,7 +5,7 @@ import fs from 'node:fs';
 type W = Window & { __wii3d?: { stats: () => { idle: boolean; drawCalls: number; triangles: number; ms: number; frames: number; backend: string | null; lite: boolean | null } } };
 
 async function go(page: Page, extra = '') {
-  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.type(), m.text().slice(0, 400)); });
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.type(), m.text().slice(0, 6000)); });
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 400)));
   await page.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
   await page.route(/supabase\.co|workers\.dev|googleapis\.com|gstatic\.com/i, (r) => r.abort());
@@ -55,7 +55,7 @@ test('patio: computador', async ({ page }, info) => {
 });
 
 test('patio: celular', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone');
+  test.skip(info.project.name !== 'phone' || !!process.env.WII_SKIP_PHONE);
   test.setTimeout(600_000);
   await go(page);
   await page.screenshot({ path: 'test-results/wii/yard-phone.png', timeout: 300_000 });

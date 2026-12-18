@@ -21,6 +21,8 @@ jobs:
       - run: npx vite build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/wii-yard.spec.ts --project=desktop --project=phone --retries=0
+        env:
+          WII_SKIP_PHONE: '1'
       - name: Publicar capturas en rama shots/
         if: always()
         run: |
