@@ -8,6 +8,24 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — WHERE IS IT 3D: EL PATIO SE VE MUCHO MEJOR
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos, audios, ejercicios
+ni posiciones de las preposiciones siguen iguales).
+
+- Césped de verdad: miles de briznas con degradado de la raíz a la punta, franjas de
+  podado, zonas más secas y más verdes, y algunas margaritas.
+- Camino de losas de piedra irregulares con vetas y líquenes, sobre su tierra.
+- Seto podado detrás de la cerca y casas vecinas con tablilla, tejado, chimenea,
+  ventanas con marco, postigos y puertas; árboles al fondo y luz de tarde.
+- En celular el patio también muestra los patrones (antes eran colores planos).
+- Eficiente: todo va en la misma geometría unida (celular 14 llamadas de dibujo,
+  antes 13; computador 28, antes 26). El césped no proyecta sombra, y el patio usa
+  un sombreador propio con solo sus patrones, para que compile rápido también en
+  equipos débiles. Las demás escenas quedan igual.
+
+======================================================================
 DICIEMBRE 2026 — SIMULADOR APTIS Y SIMULADORES TOEFL, iTEP, LINGUASKILL Y GEP
 ======================================================================
 
