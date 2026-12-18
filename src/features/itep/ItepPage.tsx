@@ -70,7 +70,7 @@ function Hub() {
   const mocks = (
     <section className="mb-8">
       <SectionHead icon="🏁" title="Full practice test" sub="Simulacro completo · 80 min · con reloj por sección" />
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: ITEP_MOCKS }, (_, i) => {
           const b = best.get(`itep:mock:test-${i + 1}`);
           return (

@@ -382,5 +382,197 @@
     "fix": "were the questions",
     "explain_es": "Inversión: cuando \"So + adjetivo\" va al inicio de la oración, se invierten el verbo y el sujeto (So difficult were the questions that...).",
     "level": "C2"
+  },
+  {
+    "id": "ei-49",
+    "sentence": "My parents [have] a small bakery, and they [opens] it [at] six o'clock [every] morning.",
+    "answer": 1,
+    "fix": "open",
+    "explain_es": "Concordancia sujeto-verbo: el sujeto \"they\" es plural, así que el verbo en presente simple no lleva -s.",
+    "level": "A2"
+  },
+  {
+    "id": "ei-50",
+    "sentence": "There [are] two [cats] and a dog [in] my [neighbor] house.",
+    "answer": 3,
+    "fix": "neighbor's",
+    "explain_es": "Para indicar posesión con una persona se agrega 's al sustantivo: la casa de mi vecino es \"my neighbor's house\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-51",
+    "sentence": "[Every students] in the class [has] to give [a] short presentation [before] the holidays.",
+    "answer": 0,
+    "fix": "Every student",
+    "explain_es": "\"Every\" siempre va con un sustantivo contable en singular, y por eso el verbo también va en singular (has).",
+    "level": "B1"
+  },
+  {
+    "id": "ei-52",
+    "sentence": "When we [arrived] at the station, [the] train had already [leave], so we [took] a taxi.",
+    "answer": 2,
+    "fix": "left",
+    "explain_es": "El pasado perfecto se forma con \"had\" + participio pasado. El participio de \"leave\" es \"left\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-53",
+    "sentence": "We [enjoyed] [to swim] in the lake [during] our trip to [the] mountains.",
+    "answer": 1,
+    "fix": "swimming",
+    "explain_es": "El verbo \"enjoy\" va seguido de la forma -ing, no del infinitivo: \"enjoy swimming\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-54",
+    "sentence": "[In spite] the long delay, the passengers [remained] calm and [waited] patiently [for] the next flight.",
+    "answer": 0,
+    "fix": "In spite of",
+    "explain_es": "La expresión completa es \"in spite of\" + sustantivo; sin \"of\" no funciona. Una alternativa es \"Despite\", que no lleva \"of\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-55",
+    "sentence": "The manager asked us [whether] we [had finished] the report and told us [to send] it to the client [immediate].",
+    "answer": 3,
+    "fix": "immediately",
+    "explain_es": "Para modificar un verbo (send) se necesita un adverbio: \"immediately\". \"Immediate\" es adjetivo y acompaña a sustantivos.",
+    "level": "B2"
+  },
+  {
+    "id": "ei-56",
+    "sentence": "If I [were] you, I [would] [not to sign] the contract [until] a lawyer has read it.",
+    "answer": 2,
+    "fix": "not sign",
+    "explain_es": "Después de un modal (would) va el verbo en forma base, sin \"to\". La negación queda \"would not sign\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-57",
+    "sentence": "She [would rather] stay at home [than] [going] [out] in this weather.",
+    "answer": 2,
+    "fix": "go",
+    "explain_es": "En \"would rather A than B\" los dos verbos van en forma base y en paralelo: \"would rather stay ... than go\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-58",
+    "sentence": "[Whatever] hard she tried, she [couldn't] [get] the old motorcycle [to start].",
+    "answer": 0,
+    "fix": "However",
+    "explain_es": "Delante de un adjetivo o adverbio (hard) se usa \"however\" con el sentido de \"por mucho que\". \"Whatever\" va con sustantivos o solo.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-59",
+    "sentence": "The more you practice speaking, [the] [more] confident you [become], and [the easiest] it gets.",
+    "answer": 3,
+    "fix": "the easier",
+    "explain_es": "La estructura \"the + comparativo..., the + comparativo\" usa comparativos, no superlativos: \"the easier it gets\".",
+    "level": "C1"
+  },
+  {
+    "id": "ei-60",
+    "sentence": "[Under no circumstances] [visitors are] allowed to [feed] the monkeys [living] in the park.",
+    "answer": 1,
+    "fix": "are visitors",
+    "explain_es": "Cuando una expresión negativa como \"Under no circumstances\" abre la oración, el auxiliar va antes del sujeto (inversión): \"are visitors allowed\".",
+    "level": "C2"
+  },
+  {
+    "id": "ei-61",
+    "sentence": "My grandmother [always] [tells] us interesting stories [about] [she] childhood.",
+    "answer": 3,
+    "fix": "her",
+    "explain_es": "Delante de un sustantivo (childhood) va el adjetivo posesivo \"her\", no el pronombre sujeto \"she\".",
+    "level": "A2"
+  },
+  {
+    "id": "ei-62",
+    "sentence": "[Do] your sister [speak] English [at] work [every] day?",
+    "answer": 0,
+    "fix": "Does",
+    "explain_es": "En preguntas de presente simple con tercera persona singular (your sister) el auxiliar es \"does\", y el verbo principal queda en forma base.",
+    "level": "A2"
+  },
+  {
+    "id": "ei-63",
+    "sentence": "If you [study] hard, you [will] [passed] the exam [easily].",
+    "answer": 2,
+    "fix": "pass",
+    "explain_es": "Primer condicional: if + presente, will + verbo en forma base. Después de \"will\" nunca va el pasado.",
+    "level": "B1"
+  },
+  {
+    "id": "ei-64",
+    "sentence": "The children [were] [boring] because the movie [was] long and [slow].",
+    "answer": 1,
+    "fix": "bored",
+    "explain_es": "Los adjetivos en -ed describen cómo se siente alguien (bored = aburrido); los terminados en -ing describen lo que causa ese sentimiento (the movie was boring).",
+    "level": "B1"
+  },
+  {
+    "id": "ei-65",
+    "sentence": "I [can't] afford [to buy] a new phone, [so] I'm going to [repairing] my old one.",
+    "answer": 3,
+    "fix": "repair",
+    "explain_es": "En \"be going to\" + verbo, \"to\" forma parte del infinitivo y el verbo va en forma base: \"going to repair\".",
+    "level": "B1"
+  },
+  {
+    "id": "ei-66",
+    "sentence": "The documents [were] signed [yesterday], but they [haven't sent] [to] the bank yet.",
+    "answer": 2,
+    "fix": "haven't been sent",
+    "explain_es": "Los documentos no envían, son enviados: hace falta la voz pasiva del presente perfecto, \"haven't been sent\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-67",
+    "sentence": "[Unless] you don't book early, you [might] not [get] a seat [on] the morning ferry.",
+    "answer": 0,
+    "fix": "If",
+    "explain_es": "\"Unless\" ya significa \"if not\", así que no se combina con otra negación. Con \"don't\" en la oración, lo correcto es \"If\".",
+    "level": "B2"
+  },
+  {
+    "id": "ei-68",
+    "sentence": "The festival [was] [so] a success that the organizers [are] planning [another] one for next year.",
+    "answer": 1,
+    "fix": "such",
+    "explain_es": "Delante de \"a/an\" + sustantivo se usa \"such\" (such a success). \"So\" va solo con adjetivos o adverbios (so successful).",
+    "level": "B2"
+  },
+  {
+    "id": "ei-69",
+    "sentence": "Had I known [about] the traffic, I [would leave] home [much] [earlier].",
+    "answer": 1,
+    "fix": "would have left",
+    "explain_es": "\"Had I known\" es un tercer condicional con inversión (= If I had known). La otra parte debe ser \"would have\" + participio, porque habla de un pasado irreal.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-70",
+    "sentence": "The rainforest is home [to] an [astonishing] variety of [species], many of [them] are endangered.",
+    "answer": 3,
+    "fix": "which",
+    "explain_es": "Para unir las dos cláusulas con una sola oración se necesita un relativo: \"many of which\". Con \"them\" quedan dos oraciones independientes unidas solo por una coma.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-71",
+    "sentence": "[Apart] a few minor errors, the translation [was] [remarkably] [accurate].",
+    "answer": 0,
+    "fix": "Apart from",
+    "explain_es": "La preposición compuesta es \"apart from\" (= excepto, aparte de); \"apart\" solo no puede ir delante de un sustantivo.",
+    "level": "C1"
+  },
+  {
+    "id": "ei-72",
+    "sentence": "[Were] the government [to raise] taxes again, small businesses [would have suffered] [considerably].",
+    "answer": 2,
+    "fix": "would suffer",
+    "explain_es": "\"Were + sujeto + to + verbo\" es un segundo condicional con inversión sobre una posibilidad futura; la otra parte va con \"would\" + verbo base, no con \"would have\" + participio.",
+    "level": "C2"
   }
 ]
