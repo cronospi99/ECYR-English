@@ -8,6 +8,22 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — MÁS CONTENIDO EN LOS SIMULADORES TOEFL, iTEP, LINGUASKILL Y GEP
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios): todo lo
+nuevo va al final de cada banco y los tests comprueban que lo anterior sigue igual.
+
+- GEP: Examen 2 de práctica completo por nivel (A1 a C1), 100 preguntas objetivas más
+  Writing y Speaking cada uno. Selector Examen 1 / Examen 2 y progreso separado
+  (?test=2 en las rutas). Test nuevo: npm run test:gep.
+- Linguaskill: banco de 208 a 301 ítems; las partes que tenían 5 o 6 pasan a 12 y todas
+  cubren A2 a C1 para el test adaptativo. Test nuevo: npm run test:linguaskill.
+- iTEP: Practice Tests 5 y 6 (50 preguntas nuevas de gramática).
+- TOEFL: de 3 a 5 simulacros completos, con ítems nuevos en los 12 bancos.
+
+
+======================================================================
 DICIEMBRE 2026 — TABLERO EN VIVO: TEMPORIZADOR, RULETA, VOTACIÓN, CORRECCIÓN Y VOZ
 ======================================================================
 
