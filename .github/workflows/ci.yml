@@ -8,7 +8,9 @@ jobs:
   e2e:
     name: Capturas patio Where Is It
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +21,15 @@ jobs:
       - run: npx vite build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test e2e/wii-yard.spec.ts --project=desktop --project=phone --retries=0
+      - name: Publicar capturas en rama shots/
+        if: always()
+        run: |
+          B="shots/${GITHUB_REF_NAME#e2e/}"
+          mkdir -p /tmp/out && cp -r test-results/wii/. /tmp/out/ 2>/dev/null || true
+          cd /tmp/out && git init -q && git checkout -q -b "$B"
+          git -c user.name=ci -c user.email=ci@example.com add -A
+          git -c user.name=ci -c user.email=ci@example.com commit -q -m shots --allow-empty
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$B"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

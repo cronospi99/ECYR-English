@@ -91,6 +91,9 @@ export class Engine {
   private sun = new T.DirectionalLight(0xffffff, 2.5);
   private hemi = new T.HemisphereLight(0xffffff, 0x888888, 1);
   private envTex: T.Texture | null = null;
+  /** phones: the patterned (procedural PBR) static material, made only when a scene asks for detail (the yard) */
+  private detailMat: T.Material | null = null;
+  private envIntensity = 0.6;
   private envKey = '';
   /** computers: the frame goes through ambient occlusion (GTAO) and a soft vignette; phones draw straight */
   private pipe: T.RenderPipeline | null = null;
@@ -214,7 +217,7 @@ export class Engine {
       this.envTex = rt.texture;
       this.envKey = key;
       this.scene.environment = this.envTex;
-      this.scene.environmentIntensity = 0.6;
+      this.scene.environmentIntensity = this.envIntensity;
       pm.dispose();
       env.traverse((o) => { const m = o as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
     } catch (e) {
@@ -299,6 +302,8 @@ export class Engine {
     this.world = w;
     const b = new Builder();
     const look = buildBackdrop(b, w, sc.id);
+    // phones draw flat colours, except where the scene asks for its surfaces (lawn, stone, leaves) without the relief
+    const stat = this.lite && look.detail ? (this.detailMat ??= uberMaterial({ scale: 1 })) : this.mats.stat;
     sc.anchors.forEach((a, i) => {
       const f = w.frames[i]!;
       b.push({ x: (f.x0 + f.x1) / 2, y: f.y0, z: f.zf });
@@ -312,7 +317,7 @@ export class Engine {
         const meta = b.doors.get(k.slice(5));
         if (!meta) { g.dispose(); continue; }
         g.translate(-meta.pivot[0], -meta.pivot[1], -meta.pivot[2]);
-        const m = new T.Mesh(g, this.mats.stat);
+        const m = new T.Mesh(g, stat);
         m.position.set(...meta.pivot);
         m.castShadow = true; m.receiveShadow = true;
         const d = this.doors.get(meta.anchor) ?? { parts: [], cur: 0 };
@@ -330,7 +335,7 @@ export class Engine {
         this.root.add(m);
         continue;
       }
-      const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : this.mats.stat;
+      const mat = k === 'glow' ? this.mats.glow : k === 'glass' ? this.mats.glass : stat;
       const m = new T.Mesh(g, mat);
       m.castShadow = k === 'solid';
       m.receiveShadow = k === 'solid' || k === 'shell';
@@ -372,6 +377,8 @@ export class Engine {
     this.hemi.groundColor.setHex(look.hemi.ground);
     this.hemi.intensity = look.hemi.intensity * (this.lite ? 1.15 : 1);
     this.renderer.toneMappingExposure = look.exposure;
+    this.envIntensity = look.envIntensity ?? 0.6;
+    this.scene.environmentIntensity = this.envIntensity;
     this.makeEnvironment(look.env);
     roomU.on.value = look.room ? (this.pipe ? 0.75 : 1) : 0;
     if (look.room) { roomU.wallZ.value = look.room.wallZ; roomU.side.value = look.room.side; }
@@ -870,6 +877,8 @@ export class Engine {
     this.onLost = null;
     this.renderer.onDeviceLost = () => undefined;
     Object.values(this.mats).forEach((m) => m.dispose());
+    this.detailMat?.dispose();
+    this.detailMat = null;
     this.pipe?.dispose();
     this.pipe = null;
     this.halo.geometry = new T.BufferGeometry();

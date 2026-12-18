@@ -20,6 +20,10 @@ export interface Look {
   env: [number, number, number];
   /** indoors: where the back wall stands and how far the side walls are, for the soft occlusion in the corners */
   room?: { wallZ: number; side: number };
+  /** how strongly the bounce light (environment) lights and reflects in the scene (default 0.6) */
+  envIntensity?: number;
+  /** phones too get the patterned surfaces (lawn, stone, leaves...) in this scene, not just flat colours */
+  detail?: boolean;
 }
 
 type RoomStyle = 'living' | 'kitchen' | 'classroom' | 'bathroom' | 'bedroom' | 'office';
@@ -311,45 +315,158 @@ function park(b: Builder, w: World): Look {
   };
 }
 
-/** The back yard: lawn, stepping stones and, behind the fence, the neighbours' houses and trees. */
+/** Irregular flagstone outline (x, y) around the origin, radius about `r`. */
+function stoneOutline(r: () => number, rad: number): [number, number][] {
+  const n = 9 + Math.floor(r() * 3), pts: [number, number][] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + (r() - 0.5) * 0.35;
+    const k = rad * (0.82 + r() * 0.3);
+    pts.push([Math.cos(a) * k * 1.12, Math.sin(a) * k * 0.86]);
+  }
+  return pts;
+}
+
+/**
+ * Real grass blades over the visible lawn, spread evenly on the SCREEN (so the far lawn is as dense as the near one
+ * and no blade is wasted where it would be a sub-pixel speck). Each clump is 2–4 tapered, bent blades shaded from a
+ * dark root to a sunlit tip; together with the lawn's own pattern and relief this reads as a real lawn. They stay out
+ * of every anchor's footprint and off the stones, and are short enough never to hide an object placed on the grass.
+ */
+function lawnBlades(b: Builder, w: World, avoid: (x: number, z: number) => boolean) {
+  const r = rng('blades');
+  const lite = isMobile();
+  const n = lite ? 2600 : 8500;
+  const roots = [0x2f5a1f, 0x355f22, 0x3b6a26, 0x2c5320];
+  const tips = [0x8cc456, 0x9ccc62, 0x7fb84c, 0xa8c866, 0x93c25a];
+  const inFoot = (x: number, z: number) => w.frames.some((f) => f.type !== 'fence' && x > f.x0 - 0.18 && x < f.x1 + 0.18 && z < Math.max(f.zf, f.zb) + 0.18 && z > Math.min(f.zf, f.zb) - 0.18);
+  let placed = 0;
+  for (let i = 0; i < n * 3 && placed < n; i++) {
+    const p = hitY(w.cam, -0.1 + r() * 1.2, 0.5 + r() * 0.58, 0);
+    if (!p) continue;
+    const [x, , z] = p;
+    if (z > w.nearZ + 1.2 || inFoot(x, z) || avoid(x, z)) continue;
+    placed++;
+    const k = lite ? 2 : 2 + Math.floor(r() * 3);
+    const dry = r() < 0.12;
+    for (let j = 0; j < k; j++) {
+      const a = r() * Math.PI * 2, d = r() * 0.035;
+      const h = 0.05 + r() * 0.08;
+      const tip = dry ? 0xb9b86a : tips[Math.floor(r() * tips.length)] as number;
+      b.blade(x + Math.cos(a) * d, z + Math.sin(a) * d, h, 0.011 + r() * 0.01, (r() - 0.5) * 2.0, (r() - 0.35) * 0.9, roots[Math.floor(r() * roots.length)] as number, tip, 0.8, lite ? 2 : 3);
+    }
+    // a few daisies and clover flowers
+    if (r() < 0.05) {
+      const fh = 0.1 + r() * 0.05;
+      b.cylB(0.003, 0.004, fh, { x, z }, { c: 0x4e8a32, r: 0.9 }, 4);
+      const yellow = r() < 0.3;
+      for (let q = 0; q < 6; q++) {
+        const qa = (q / 6) * Math.PI * 2;
+        b.box(0.016, 0.003, 0.007, { x: x + Math.cos(qa) * 0.011, y: fh, z: z + Math.sin(qa) * 0.011, ry: -qa }, { c: yellow ? 0xffd23f : 0xfbfaf4, r: 0.6 });
+      }
+      b.sphere(0.006, { x, y: fh + 0.002, z, sy: 0.6 }, { c: 0xf0b020, r: 0.6 }, 6, 4);
+    }
+  }
+}
+
+/** A clipped hedge from x0 to x1 along z: rounded blocks of leaves, slightly uneven, on a shaded base. */
+function hedgeRow(b: Builder, x0: number, x1: number, z: number, h: number, r: () => number) {
+  const leaf: Mat = { c: 0x3f7d33, r: 0.88, p: P.hedge };
+  for (let x = x0; x < x1;) {
+    const len = 2.2 + r() * 1.2, hh = h * (0.94 + r() * 0.1), d = 0.9 + r() * 0.15;
+    b.box(len + 0.3, hh, d, { x: x + len / 2, y: hh / 2, z: z + (r() - 0.5) * 0.08 }, leaf, 0.26);
+    x += len;
+  }
+}
+
+/** A neighbour's house: clapboard walls, a tiled roof with eaves, framed windows that reflect the sky, door, chimney. */
+function house(b: Builder, x: number, z: number, hw: number, hh: number, r: () => number) {
+  const wallC = [0xf2e6cf, 0xdfe6ec, 0xe9d2b8, 0xd8e3d2, 0xf1dada][Math.floor(r() * 5)] as number;
+  const roofC = [0x8c3d2c, 0x5b4636, 0x46505e][Math.floor(r() * 3)] as number;
+  const trim: Mat = { c: 0xf7f5ef, r: 0.5 };
+  const dd = 4.5;
+  b.boxB(hw + 0.1, 0.35, dd + 0.1, { x, z }, { c: 0x9b9890, r: 0.9, p: P.asphalt });
+  b.boxB(hw, hh, dd, { x, y: 0.3, z }, { c: wallC, r: 0.82, p: P.siding });
+  for (const s of [-1, 1]) b.box(0.12, hh, 0.12, { x: x + s * (hw / 2 - 0.02), y: 0.3 + hh / 2, z: z + dd / 2 - 0.02 }, trim);
+  b.box(hw + 0.1, 0.16, 0.14, { x, y: 0.3 + hh, z: z + dd / 2 }, trim);
+  // gable roof: two tiled slopes with eaves, gable faces filled with siding
+  const g = Math.min(hw * 0.32, 2.2), slope = Math.atan2(g, hw / 2), len = Math.hypot(hw / 2, g) + 0.45;
+  b.extrude([[-hw / 2, 0], [hw / 2, 0], [0, g]], dd, { x, y: 0.3 + hh, z }, { c: wallC, r: 0.82, p: P.siding });
+  for (const s of [-1, 1]) b.box(len, 0.12, dd + 0.6, { x: x + (s * hw) / 4 + s * 0.18, y: 0.3 + hh + g / 2 + 0.04, z, rz: -s * slope }, { c: roofC, r: 0.72, p: P.tiles });
+  b.box(0.3, 0.14, dd + 0.62, { x, y: 0.3 + hh + g + 0.04, z }, { c: roofC, r: 0.7 });
+  if (r() < 0.7) b.boxB(0.55, g + 0.8, 0.55, { x: x + hw * 0.22, y: 0.3 + hh + g * 0.3, z: z - 0.4 }, { c: 0xa0533c, r: 0.85, p: P.brick });
+  // windows (and a door on some): white frame, sill, sky-reflecting glass split by mullions
+  const glass: Mat = { c: 0x3a4b5c, r: 0.06, m: 0.15 };
+  const zf = z + dd / 2;
+  const nw = hw > 6 ? 3 : 2;
+  const door = r() < 0.6 ? Math.floor(r() * nw) : -1;
+  for (let i = 0; i < nw; i++) {
+    const wx = x - hw / 2 + (hw * (i + 0.5)) / nw;
+    if (i === door) {
+      b.box(1.05, 2.15, 0.08, { x: wx, y: 0.3 + 1.075, z: zf + 0.02 }, trim);
+      b.box(0.9, 2.05, 0.06, { x: wx, y: 0.3 + 1.03, z: zf + 0.05 }, { c: [0x2d4f6c, 0x7a2e2a, 0x35573f][Math.floor(r() * 3)] as number, r: 0.4 }, 0.01);
+      continue;
+    }
+    const wy = 0.3 + hh * 0.56, ww = 1.05, wh = 1.25;
+    b.box(ww + 0.14, wh + 0.14, 0.08, { x: wx, y: wy, z: zf + 0.02 }, trim);
+    b.box(ww, wh, 0.04, { x: wx, y: wy, z: zf + 0.05 }, glass);
+    b.box(0.05, wh, 0.03, { x: wx, y: wy, z: zf + 0.08 }, trim);
+    b.box(ww, 0.05, 0.03, { x: wx, y: wy + wh * 0.1, z: zf + 0.08 }, trim);
+    b.box(ww + 0.3, 0.06, 0.16, { x: wx, y: wy - wh / 2 - 0.08, z: zf + 0.07 }, trim);
+    for (const s of [-1, 1]) b.box(0.4, wh + 0.1, 0.04, { x: wx + s * (ww / 2 + 0.3), y: wy, z: zf + 0.04 }, { c: roofC, r: 0.6, p: P.wood });
+  }
+}
+
+/** A garden tree seen from afar: bark trunk and a crown of a few leafy masses, darker inside. */
+function farTree(b: Builder, x: number, z: number, h: number, r: () => number) {
+  b.cylB(0.18, 0.3, h * 0.45, { x, z }, { c: 0x5e4630, r: 0.95, p: P.bark }, 8);
+  const cr = h * 0.3;
+  const greens = [0x3c7a32, 0x4a8c3a, 0x356d2d, 0x56963f];
+  b.blob(cr * 1.05, { x, y: h * 0.62, z: z - 0.2, sy: 1.1, ry: r() * 3 }, { c: 0x2c5a26, r: 0.9, p: P.hedge }, 2);
+  for (let k = 0; k < 5; k++) {
+    const a = r() * Math.PI * 2;
+    b.blob(cr * (0.55 + r() * 0.25), { x: x + Math.cos(a) * cr * 0.6, y: h * (0.6 + r() * 0.25), z: z + Math.sin(a) * cr * 0.4 + 0.2, ry: r() * 3 }, { c: greens[Math.floor(r() * greens.length)] as number, r: 0.9, p: P.hedge }, 2);
+  }
+}
+
+/**
+ * The back yard: a mown lawn with real grass blades, a flagstone path to the shed, a clipped hedge behind the fence and
+ * the neighbours' houses and gardens beyond. Late-afternoon sun (warm, long soft shadows) and a clear sky.
+ */
 function yard(b: Builder, w: World): Look {
   const far = -90, near = 5;
-  b.quad(200, near - far, { y: 0, z: (far + near) / 2 }, { c: 0x74bd55, r: 0.95, p: P.grass });
-  // stepping stones from the front of the yard to the shed
+  b.quad(200, near - far, { y: 0, z: (far + near) / 2 }, { c: 0x5f9a3c, r: 0.9, p: P.lawn });
+  // flagstone path from the front of the yard to the shed, each stone set in a ring of bare soil
   const pts: [number, number][] = [];
   for (let i = 0; i <= 9; i++) {
     const p = hitY(w.cam, 0.5 - i * 0.04, 1.0 - i * 0.045, 0);
     if (p) pts.push([p[0], p[2]]);
   }
   const r = rng('yard');
-  for (const [x, z] of pts) {
-    if (w.frames.some((f) => x > f.x0 - 0.3 && x < f.x1 + 0.3 && z < f.zf + 0.3 && z > f.zb - 0.3)) continue;
-    b.cyl(0.32 + r() * 0.08, 0.34 + r() * 0.08, 0.04, { x: x + (r() - 0.5) * 0.2, y: 0, z, sz: 0.75 }, { c: 0xb8b2a6, r: 0.9, p: P.pavers }, 10);
+  const stones: [number, number, number][] = [];
+  const stoneTones = [0xc2b7a3, 0xb3a893, 0xcbbfa9, 0xa9a08f];
+  for (const [x0, z] of pts) {
+    if (w.frames.some((f) => x0 > f.x0 - 0.3 && x0 < f.x1 + 0.3 && z < f.zf + 0.3 && z > f.zb - 0.3)) continue;
+    const x = x0 + (r() - 0.5) * 0.2, rad = 0.3 + r() * 0.08, ry = (r() - 0.5) * 0.8;
+    stones.push([x, z, rad]);
+    b.cyl(rad * 1.18, rad * 1.22, 0.004, { x, y: 0.002, z, sz: 0.82, ry }, { c: 0x5b4630, r: 1, p: P.soil }, 14);
+    b.extrude(stoneOutline(r, rad), 0.03, { x, y: 0.012, z, rx: -Math.PI / 2, rz: ry }, { c: stoneTones[Math.floor(r() * stoneTones.length)] as number, r: 0.78, p: P.stone }, 0.012);
   }
-  meadow(b, w, pts);
-  // a low hedge along the back and houses with roofs beyond
-  const fz = (w.frames.find((f) => f.type === 'fence')?.zb ?? w.wallZ) - 0.6;
-  for (let x = -40; x < 40; x += 1.1 + r() * 0.4) b.blob(0.75 + r() * 0.2, { x, y: 0.6, z: fz - r() * 0.3, sy: 0.9 }, { c: [0x3f8f3c, 0x4fa64a][Math.floor(r() * 2)] as number, r: 0.9, p: P.leaves }, 1);
-  const hz = fz - 7;
+  lawnBlades(b, w, (x, z) => stones.some(([sx, sz, sr]) => Math.hypot((x - sx) / 1.12, (z - sz) / 0.9) < sr * 1.25));
+  // a clipped hedge along the back and the neighbours' houses beyond
+  const fz = (w.frames.find((f) => f.type === 'fence')?.zb ?? w.wallZ) - 0.75;
+  hedgeRow(b, -42, 42, fz, 1.55, r);
+  const hz = fz - 7.5;
   for (let x = -42; x < 42;) {
-    const hw = 5 + r() * 3, hh = 3 + r() * 2;
-    const wallC = [0xf4e1c1, 0xe8c3a0, 0xdfe7ef, 0xf6d6d6][Math.floor(r() * 4)] as number;
-    const z = hz - r() * 3;
-    b.boxB(hw, hh, 4, { x: x + hw / 2, z }, { c: wallC, r: 0.85 });
-    b.extrude([[-hw / 2 - 0.3, 0], [hw / 2 + 0.3, 0], [0, hh * 0.55]], 4.4, { x: x + hw / 2, y: hh, z: z + 2.2 }, { c: [0xa5442f, 0x6f4e37, 0x4f5d75][Math.floor(r() * 3)] as number, r: 0.75, p: P.tiles });
-    for (const k of [-1, 1]) b.box(0.8, 0.9, 0.05, { x: x + hw / 2 + k * hw * 0.25, y: hh * 0.6, z: z + 2.02 }, { c: 0x9fd0ff, b: 'glow' });
-    x += hw + 1.5 + r() * 2;
+    const hw = 5.5 + r() * 3, hh = 3 + r() * 1.6;
+    house(b, x + hw / 2, hz - r() * 3, hw, hh, r);
+    x += hw + 2 + r() * 2.5;
   }
-  const tz = hz - 12;
-  for (let x = -60; x < 60; x += 3 + r() * 2) {
-    const h = 4 + r() * 3;
-    b.cylB(0.2, 0.28, h * 0.4, { x, z: tz - r() * 6 }, { c: 0x6b4a2f, r: 0.9 }, 6);
-    b.blob(h * 0.4, { x, y: h * 0.62, z: tz - r() * 6, sy: 1.15 }, { c: [0x3f8f3c, 0x4fa64a, 0x367f34][Math.floor(r() * 3)] as number, r: 0.9, p: P.leaves }, 1);
-  }
+  // garden trees between and behind the houses
+  for (let x = -60; x < 60; x += 4 + r() * 3) farTree(b, x, hz - 6 - r() * 8, 5 + r() * 3.5, r);
   return {
-    sun: { dir: [-0.5, 1, 0.55], color: 0xfff1d0, intensity: 2.8 },
-    hemi: { sky: 0xd8efff, ground: 0x6d8f4d, intensity: 1.15 },
-    sky: [0x78c3f2, 0xe6f4fd], fog: { color: 0xe6f4fd, near: 30, far: 110 }, exposure: 1.0,
-    env: [0x78c3f2, 0xe6f4fd, 0x6aa84c],
+    sun: { dir: [-0.62, 0.78, 0.5], color: 0xffe4bd, intensity: 3.1 },
+    hemi: { sky: 0xcfe5ff, ground: 0x5a7a3c, intensity: 0.85 },
+    sky: [0x5ea9e8, 0xe4eff6], fog: { color: 0xdde9f1, near: 26, far: 105 }, exposure: 1.02,
+    env: [0x7fbcec, 0xe6eef2, 0x55823a], envIntensity: 0.8, detail: true,
   };
 }

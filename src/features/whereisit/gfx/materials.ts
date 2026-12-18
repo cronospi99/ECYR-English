@@ -6,7 +6,7 @@
  */
 import { BackSide, CustomBlending, DoubleSide, GreaterDepth, OneFactor, OneMinusSrcAlphaFactor, SrcAlphaFactor, ZeroFactor, MeshBasicNodeMaterial, MeshStandardNodeMaterial, type Node, type UniformNode } from 'three/webgpu';
 import {
-  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, normalLocal, normalView, oneMinus,
+  bumpMap, Fn, If, abs, attribute, clamp, dot, exp, float, floor, fract, hash, length, mix, mx_noise_float, mx_worley_noise_float, normalLocal, normalView, oneMinus,
   positionLocal, positionViewDirection, positionWorld, pow, sin, smoothstep, step, uniform, uv, vec3, max,
 } from 'three/tsl';
 
@@ -105,13 +105,49 @@ function patternColor(scale: number) {
       const g = max(step(fract(p.y.div(0.1)), 0.08), step(fract(bx), 0.04));
       const tone = float(0.96).add(hash(floor(bx).add(row.mul(29))).mul(0.05));
       base.assign(mix(base.mul(tone), base.mul(vec3(0.76, 0.77, 0.78)), g));
-    }).Else(() => {
+    }).ElseIf(id.lessThan(17.5), () => {
       // large porcelain floor tiles (x-z): 60 cm squares, thin grout, soft stone veining
       const tx = floor(p.x.div(0.6)), tz = floor(p.z.div(0.6));
       const g = max(step(fract(p.x.div(0.6)), 0.012), step(fract(p.z.div(0.6)), 0.012));
       const vein = mx_noise_float(p.mul(vec3(1.6, 1, 3.2)).add(hash(tx.add(tz.mul(7))).mul(9.0)));
       const tone = float(0.95).add(hash(tx.add(tz.mul(13))).mul(0.06)).add(vein.mul(0.035));
       base.assign(mix(base.mul(tone), base.mul(0.72), g));
+    }).ElseIf(id.lessThan(18.5), () => {
+      // well-kept lawn (x-z): mowing stripes, broad patches of fresher / drier grass, clover-dark spots and fine blades
+      const big = mx_noise_float(p.mul(vec3(0.16, 0.16, 0.16)));
+      const mid = mx_noise_float(p.mul(vec3(0.85, 0.85, 0.85)).add(3.7));
+      const fine = mx_noise_float(p.mul(vec3(7.0, 7.0, 14.0)));
+      const stripe = smoothstep(-0.35, 0.35, sin(p.x.mul(2.85)).add(big.mul(0.4)));
+      const dry = smoothstep(0.25, 0.85, big.add(mid.mul(0.35)));
+      const lush = smoothstep(0.2, 0.7, mid.negate());
+      const tint = mix(mix(vec3(1, 1, 1), vec3(1.16, 1.06, 0.62), dry.mul(0.55)), vec3(0.8, 0.9, 0.78), lush.mul(0.45));
+      base.assign(base.mul(tint).mul(mix(float(0.9), float(1.07), stripe)).mul(float(0.9).add(fine.mul(0.11))));
+    }).ElseIf(id.lessThan(19.5), () => {
+      // flagstone: weathered sandstone with darker veins, mineral speckles and a little lichen
+      const n = mx_noise_float(p.mul(2.6));
+      const v = abs(mx_noise_float(p.mul(vec3(1.2, 6.0, 4.0)).add(n.mul(0.6))));
+      const sp = smoothstep(0.89, 0.91, hash(dot(floor(p.mul(70.0)) as any, vec3(1, 57, 113)) as any));
+      const lichen = smoothstep(0.45, 0.8, mx_noise_float(p.mul(5.0).add(11.0)));
+      const tone = float(0.86).add(n.mul(0.1)).sub(smoothstep(0.12, 0.0, v).mul(0.16));
+      base.assign(mix(mix(base.mul(tone), base.mul(0.62), sp.mul(0.5)), vec3(0.55, 0.6, 0.42), lichen.mul(0.25)));
+    }).ElseIf(id.lessThan(20.5), () => {
+      // clipped hedge: clumps of small leaves (cells) with deep dark gaps between them and sunlit yellow-green tips
+      const c = mx_worley_noise_float(p.mul(9.0));
+      const c2 = mx_worley_noise_float(p.mul(23.0));
+      const n = mx_noise_float(p.mul(1.4));
+      const gap = smoothstep(0.25, 0.95, c.mul(0.7).add(c2.mul(0.45)));
+      const tip = smoothstep(0.35, 0.0, c2);
+      base.assign(mix(base.mul(vec3(1.12, 1.15, 0.9)).mul(float(0.92).add(n.mul(0.12))), base.mul(0.32), gap).add(vec3(0.05, 0.07, 0.0).mul(tip)));
+    }).ElseIf(id.lessThan(21.5), () => {
+      // painted clapboard siding (x-y): 18 cm boards, each with a shadow line under its lap
+      const f = fract(p.y.div(0.18));
+      const lap = smoothstep(0.0, 0.14, f);
+      base.assign(base.mul(mix(float(0.62), float(1.0), lap)).mul(float(0.97).add(mx_noise_float(p.mul(vec3(0.6, 30, 0.6))).mul(0.03))));
+    }).Else(() => {
+      // bark: vertical furrows and plates
+      const n = mx_noise_float(p.mul(vec3(9.0, 1.6, 9.0)));
+      const f = abs(sin(p.x.add(p.z).mul(26.0).add(n.mul(3.0))));
+      base.assign(base.mul(mix(float(0.55), float(1.08), smoothstep(0.0, 0.6, f))).mul(float(0.92).add(mx_noise_float(p.mul(14.0)).mul(0.08))));
     });
     return base;
   });
@@ -133,8 +169,13 @@ function patternRough(scale: number) {
       r.assign(0.08);
     }).ElseIf(id.greaterThan(15.5).and(id.lessThan(16.5)), () => {
       r.subAssign(0.25);
-    }).ElseIf(id.greaterThan(16.5), () => {
+    }).ElseIf(id.greaterThan(16.5).and(id.lessThan(17.5)), () => {
       r.subAssign(0.12);
+    }).ElseIf(id.greaterThan(17.5).and(id.lessThan(18.5)), () => {
+      // lawn: dew-fresh patches a little glossier than the dry ones
+      r.addAssign(mx_noise_float(p.mul(0.85).add(3.7)).mul(0.06));
+    }).ElseIf(id.greaterThan(18.5).and(id.lessThan(19.5)), () => {
+      r.addAssign(mx_noise_float(p.mul(2.6)).mul(0.08));
     });
     return r;
   });
@@ -194,8 +235,21 @@ function patternHeight(scale: number) {
       const row = floor(p.y.div(0.1));
       const bx = p.x.add(p.z).div(0.2).add(row.mod(2).mul(0.5));
       h.assign(smoothstep(0.05, 0.11, fract(p.y.div(0.1))).mul(smoothstep(0.025, 0.055, fract(bx))));
-    }).Else(() => {
+    }).ElseIf(id.lessThan(17.5), () => {
       h.assign(smoothstep(0.004, 0.014, fract(p.x.div(0.6))).mul(smoothstep(0.004, 0.014, fract(p.z.div(0.6)))));
+    }).ElseIf(id.lessThan(18.5), () => {
+      // lawn: thatch of blades lying the way the mower went, over a gentle unevenness
+      h.assign(mx_noise_float(p.mul(vec3(34, 10, 11))).mul(0.5).add(0.5).add(mx_noise_float(p.mul(0.9)).mul(0.3)));
+    }).ElseIf(id.lessThan(19.5), () => {
+      const n = mx_noise_float(p.mul(2.6));
+      const v = abs(mx_noise_float(p.mul(vec3(1.2, 6.0, 4.0)).add(n.mul(0.6))));
+      h.assign(smoothstep(0.0, 0.14, v).mul(0.6).add(mx_noise_float(p.mul(22.0)).mul(0.2)).add(n.mul(0.2)));
+    }).ElseIf(id.lessThan(20.5), () => {
+      h.assign(oneMinus(mx_worley_noise_float(p.mul(9.0)).mul(0.7).add(mx_worley_noise_float(p.mul(23.0)).mul(0.45))));
+    }).ElseIf(id.lessThan(21.5), () => {
+      h.assign(smoothstep(0.0, 0.14, fract(p.y.div(0.18))).mul(fract(p.y.div(0.18)).mul(0.3).add(0.7)));
+    }).Else(() => {
+      h.assign(smoothstep(0.0, 0.6, abs(sin(p.x.add(p.z).mul(26.0).add(mx_noise_float(p.mul(vec3(9.0, 1.6, 9.0))).mul(3.0))))));
     });
     return h;
   });
