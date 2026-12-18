@@ -63,7 +63,7 @@ interface Marks {
   err?: string;
 }
 
-const BACK = { to: '/aptis', label: 'APTIS' };
+const BACK = { to: '/aptis', label: 'Simulador APTIS' };
 
 export function AptisExam({ bank, n, only }: { bank: Partial<AptisBank>; n: number; only?: AptisComponent }) {
   const m = useMemo(() => aptisMock(bank, n), [bank, n]);

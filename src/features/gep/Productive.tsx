@@ -89,7 +89,7 @@ export function GepWritingPart({ test, task }: { test: GepTest; task: 0 | 1 }) {
   const l = test.level;
   const part = `writing-${task + 1}`;
   return (
-    <Page eyebrow={`GEP ${l} · Writing`} title={`Tarea ${task + 1} · ${w.title}`} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
+    <Page eyebrow={`Simulador GEP ${l} · Writing`} title={`Tarea ${task + 1} · ${w.title}`} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
       <WritingTask
         spec={gepWritingSpec(test, w)}
         color="var(--orange)"
@@ -108,7 +108,7 @@ export function GepWritingPart({ test, task }: { test: GepTest; task: 0 | 1 }) {
 export function GepSpeaking({ test }: { test: GepTest }) {
   const l = test.level;
   return (
-    <Page eyebrow={`GEP ${l} · Speaking`} title="Speaking · tres partes" subtitle={test.speaking.map((p) => `${p.part}. ${p.title}: ${p.instructions_es}`).join(' ')} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
+    <Page eyebrow={`Simulador GEP ${l} · Speaking`} title="Speaking · tres partes" subtitle={test.speaking.map((p) => `${p.part}. ${p.title}: ${p.instructions_es}`).join(' ')} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
       <SpeakingTask
         spec={gepSpeakingSpec(test)}
         color="var(--pink)"

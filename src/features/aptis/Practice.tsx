@@ -23,7 +23,7 @@ import { deep, ink, tint } from '@/lib/color';
 import { bankSize, partBlocks } from './convert';
 import { S_COLOR, SCALE_NOTE, ShortAnswers, W_COLOR, aptisHeadline, aptisScore, aptisSpeakingSpec, aptisWritingSpec } from './Productive';
 
-const BACK = { to: '/aptis?tab=practica', label: 'APTIS' };
+const BACK = { to: '/aptis?tab=practica', label: 'Simulador APTIS' };
 
 function useSet(count: number) {
   const [params, setParams] = useSearchParams();

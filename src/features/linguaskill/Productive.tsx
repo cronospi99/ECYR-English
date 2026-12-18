@@ -98,13 +98,13 @@ export function WritingPractice({ task }: { task: LsTask }) {
   const id = params.get('set');
   const { data: list, error } = useAsync(() => loadLs(key), [key]);
   const best = useBest(`linguaskill:${key}:`);
-  const back = { to: '/linguaskill', label: 'Linguaskill' };
+  const back = { to: '/linguaskill?tab=practica', label: 'Simulador Linguaskill' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!list) return <Page back={back}><PageLoader /></Page>;
   const w = id ? list.find((x) => x.id === id) : null;
   if (w)
     return (
-      <Page eyebrow="Linguaskill · Writing" title={task.title} back={{ to: `/linguaskill/${key}`, label: task.title }} wide>
+      <Page eyebrow="Simulador Linguaskill · Writing" title={task.title} back={{ to: `/linguaskill/${key}`, label: task.title }} wide>
         <WritingTask
           key={w.id}
           spec={writingSpec(w, color, key === 'email' ? 15 * 60 : 40 * 60)}
@@ -122,7 +122,7 @@ export function WritingPractice({ task }: { task: LsTask }) {
       </Page>
     );
   return (
-    <Page eyebrow="Linguaskill · Writing" title={task.title} subtitle={task.what_es} back={back} wide>
+    <Page eyebrow="Simulador Linguaskill · Writing" title={task.title} subtitle={task.what_es} back={back} wide>
       <HowTo task={task} color={color} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((x, i) => (
@@ -145,7 +145,7 @@ export function WritingTest() {
   const color = lsModule('writing').color;
   const { data, error } = useAsync(() => loadLsMany(['email', 'essay']), []);
   const pick = useMemo(() => (data ? { email: data.email[Math.floor(Math.random() * data.email.length)]!, essay: data.essay[Math.floor(Math.random() * data.essay.length)]! } : null), [data]);
-  const back = { to: '/linguaskill', label: 'Linguaskill' };
+  const back = { to: '/linguaskill', label: 'Simulador Linguaskill' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!pick) return <Page back={back}><PageLoader /></Page>;
   return <WritingTestRun email={pick.email} essay={pick.essay} color={color} />;
@@ -185,7 +185,7 @@ function WritingTestRun({ email, essay, color }: { email: LsWriting; essay: LsWr
 
   if (phase === 'intro')
     return (
-      <Page eyebrow="Linguaskill · Writing" title="Writing test completo" back={{ to: '/linguaskill', label: 'Linguaskill' }}>
+      <Page eyebrow="Simulador Linguaskill · Writing" title="Writing test completo" back={{ to: '/linguaskill', label: 'Simulador Linguaskill' }}>
         <Card className="relative overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full opacity-30 blur-3xl" style={{ background: color }} aria-hidden />
           <div className="relative space-y-3 text-[15.5px] leading-relaxed">
@@ -204,7 +204,7 @@ function WritingTestRun({ email, essay, color }: { email: LsWriting; essay: LsWr
 
   if (phase === 'write' || phase === 'marking')
     return (
-      <Page eyebrow="Linguaskill · Writing test" title={tab === '1' ? 'Part 1 · Email' : 'Part 2 · Essay'} back={{ to: '/linguaskill', label: 'Salir' }} wide>
+      <Page eyebrow="Simulador Linguaskill · Writing test" title={tab === '1' ? 'Part 1 · Email' : 'Part 2 · Essay'} back={{ to: '/linguaskill', label: 'Salir' }} wide>
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <TimerPill left={left} total={total} color={color} />
           <Segmented value={tab} onChange={setTab} options={[{ value: '1', label: `Email · ${countWords(t1)} pal.` }, { value: '2', label: `Essay · ${countWords(t2)} pal.` }]} />
@@ -228,7 +228,7 @@ function WritingTestRun({ email, essay, color }: { email: LsWriting; essay: LsWr
   const band = (m1?.band ?? 0) * 0.25 + (m2?.band ?? 0) * 0.75;
   const score = bandToCambridge(band);
   return (
-    <Page eyebrow="Linguaskill · resultado" title="Writing test completo" back={{ to: '/linguaskill', label: 'Linguaskill' }} wide>
+    <Page eyebrow="Simulador Linguaskill · resultado" title="Writing test completo" back={{ to: '/linguaskill', label: 'Simulador Linguaskill' }} wide>
       {(m1 || m2) && (
         <Card className="relative mb-5 overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-20 -left-16 h-60 w-60 rounded-full opacity-30 blur-3xl" style={{ background: color }} aria-hidden />
@@ -422,7 +422,7 @@ export function SpeakingPractice({ task }: { task: LsTask }) {
   const full = task.id === 'speaking-test';
   const { data, error } = useAsync(() => loadLsMany(['warmup', 'presentation', 'summary', 'recommendation', 'argument']), []);
   const best = useBest(`linguaskill:${task.id}:`);
-  const back = { to: '/linguaskill', label: 'Linguaskill' };
+  const back = { to: full ? '/linguaskill' : '/linguaskill?tab=practica', label: 'Simulador Linguaskill' };
   const pickFull = useMemo(() => {
     if (!data) return null;
     const r = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)]!;
@@ -458,7 +458,7 @@ export function SpeakingPractice({ task }: { task: LsTask }) {
   if (spec) {
     const ref = lsRef(task.id, full ? 'full' : id!);
     return (
-      <Page eyebrow="Linguaskill · Speaking" title={task.title} subtitle={full ? 'Las cinco partes seguidas. El examinador habla, tú preparas y respondes; todo se graba.' : undefined} back={{ to: full ? '/linguaskill' : `/linguaskill/${task.id}`, label: full ? 'Linguaskill' : task.title }} wide>
+      <Page eyebrow="Simulador Linguaskill · Speaking" title={task.title} subtitle={full ? 'Las cinco partes seguidas. El examinador habla, tú preparas y respondes; todo se graba.' : undefined} back={{ to: full ? '/linguaskill' : `/linguaskill/${task.id}`, label: full ? 'Simulador Linguaskill' : task.title }} wide>
         <SpeakingTask
           key={spec.workTask}
           spec={spec}
@@ -479,7 +479,7 @@ export function SpeakingPractice({ task }: { task: LsTask }) {
   const list = data[k] as (LsPresentation | LsSummary | LsRecommendation | LsArgument)[];
   const name = (x: (typeof list)[number]) => ('topic' in x ? x.topic : 'statement' in x ? x.statement : 'title' in x ? x.title : x.task);
   return (
-    <Page eyebrow="Linguaskill · Speaking" title={task.title} subtitle={task.what_es} back={back} wide>
+    <Page eyebrow="Simulador Linguaskill · Speaking" title={task.title} subtitle={task.what_es} back={back} wide>
       <HowTo task={task} color={color} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((x, i) => (

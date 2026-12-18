@@ -46,7 +46,8 @@ export type Block =
       /** Gaps {1}…{n}; "\n" breaks a line. */
       text: string;
       audio?: Audio;
-      gaps: { options?: string[]; answer?: number; answers?: string[]; explain_es: string }[];
+      /** prefix: letters shown before a typed gap ("Complete the Words": "accord" + ___). */
+      gaps: { options?: string[]; answer?: number; answers?: string[]; prefix?: string; explain_es: string }[];
     }
   | {
       kind: 'gapped';
@@ -81,6 +82,24 @@ export type Block =
       /** For each position after the first, the index in options of the sentence that goes there. */
       answers: number[];
       explain_es: string;
+    }
+  | {
+      /** Build a sentence from word blocks (TOEFL Writing): one point; the answer is the placed bank indices, "2,0,1". */
+      kind: 'build';
+      id: string;
+      level?: string;
+      title?: string;
+      /** What the other person says. */
+      prompt: string;
+      /** Fixed words before the blanks. */
+      start?: string;
+      /** The blocks as shown (may include one that does not belong). */
+      bank: string[];
+      /** The blocks in the right order. */
+      answer: string[];
+      /** Closing punctuation. */
+      end: string;
+      explain_es: string;
     };
 
 export type Answer = number | string | undefined;
@@ -107,6 +126,8 @@ export function pointsOf(b: Block): number {
       return b.rows.length;
     case 'order':
       return b.answers.length;
+    case 'build':
+      return 1;
   }
 }
 
@@ -128,8 +149,13 @@ export function isRight(b: Block, i: number, a: Answer): boolean {
       return a === b.rows[i]?.answer;
     case 'order':
       return a === b.answers[i];
+    case 'build':
+      return i === 0 && typeof a === 'string' && placedOf(a).map((k) => b.bank[k]).join(' ') === b.answer.join(' ');
   }
 }
+
+/** The bank indices placed in a build block's answer ("2,0,1" → [2, 0, 1]). */
+export const placedOf = (a: Answer): number[] => (typeof a === 'string' && a ? a.split(',').map(Number).filter((n) => Number.isInteger(n) && n >= 0) : []);
 
 export const gradeBlock = (b: Block, answers: Answer[]) => Array.from({ length: pointsOf(b) }, (_, i) => isRight(b, i, answers[i])).filter(Boolean).length;
 export const answeredIn = (answers: Answer[]) => answers.filter((a) => a !== undefined && a !== '').length;
@@ -163,6 +189,7 @@ export function BlockView({ block, answers, onChange, checked, color, plays = 2,
       {block.kind === 'gapped' && <GappedBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
       {block.kind === 'match' && <MatchBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
       {block.kind === 'order' && <OrderBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
+      {block.kind === 'build' && <BuildBlock block={block} answers={answers} onChange={onChange} checked={checked} color={color} n0={n0} />}
     </Wrap>
   );
 }
@@ -218,7 +245,7 @@ function McqBlock({ block, answers, onChange, checked, color, n0 }: Props<'mcq'>
   );
 }
 
-const NOTICE_ICON: Record<string, string> = { notice: '📌', label: '🏷️', message: '💬', email: '✉️', sign: '🪧', note: '📝' };
+const NOTICE_ICON: Record<string, string> = { notice: '📌', label: '🏷️', message: '💬', email: '✉️', sign: '🪧', note: '📝', ad: '📣', schedule: '🗓️', menu: '🍽️', web: '🌐', form: '🧾' };
 
 export function NoticeCard({ kind, text, color }: { kind: string; text: string; color: string }) {
   const email = kind === 'email' || kind === 'message';
@@ -293,6 +320,8 @@ function ClozeBlock({ block, answers, onChange, checked, color, n0 }: Props<'clo
                   ))}
                 </select>
               ) : (
+                <span className="inline-flex items-baseline">
+                {g.prefix && <span className="font-semibold">{g.prefix}</span>}
                 <input
                   value={typeof a === 'string' ? a : ''}
                   readOnly={checked}
@@ -301,16 +330,17 @@ function ClozeBlock({ block, answers, onChange, checked, color, n0 }: Props<'clo
                   autoCorrect="off"
                   spellCheck={false}
                   aria-label={`Hueco ${n0 + i}`}
-                  className="bg-card h-9 w-[132px] rounded-[10px] px-2.5 text-[15px] font-semibold outline-none"
+                  className={cn('bg-card h-9 rounded-[10px] px-2.5 text-[15px] font-semibold outline-none', g.prefix ? 'ml-0.5 w-[92px]' : 'w-[132px]')}
                   style={{ boxShadow: `inset 0 0 0 1.5px ${ring}` }}
                 />
+                </span>
               )}
               <GapMark right={right} checked={checked} />
             </span>
           );
         })}
       </div>
-      {checked && <Explanations color={color} items={block.gaps.map((g, i) => ({ n: n0 + i, right: isRight(block, i, answers[i]), key: g.options ? `${LETTERS[g.answer ?? 0]}. ${g.options[g.answer ?? 0]}` : (g.answers ?? [])[0] ?? '', why: g.explain_es }))} />}
+      {checked && <Explanations color={color} items={block.gaps.map((g, i) => ({ n: n0 + i, right: isRight(block, i, answers[i]), key: g.options ? `${LETTERS[g.answer ?? 0]}. ${g.options[g.answer ?? 0]}` : `${g.prefix ?? ''}${(g.answers ?? [])[0] ?? ''}`, why: g.explain_es }))} />}
     </>
   );
 }
@@ -524,6 +554,81 @@ function OrderBlock({ block, answers, onChange, checked, color, n0 }: Props<'ord
             ))}
           </ol>
           <p className="mt-2 text-[14px] leading-relaxed">{block.explain_es}</p>
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+function BuildBlock({ block, answers, onChange, checked, color }: Props<'build'>) {
+  const reduce = useReducedMotion();
+  const placed = placedOf(answers[0]);
+  const full = placed.length >= block.answer.length;
+  const right = isRight(block, 0, answers[0]);
+  const set = (next: number[]) => onChange(0, next.length ? next.join(',') : undefined);
+  const sentence = [block.start, block.answer.join(' ')].filter(Boolean).join(' ') + block.end;
+  return (
+    <div>
+      <div className="mb-4 flex items-start gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[18px]" style={{ background: tint(color, 15) }} aria-hidden>
+          🙂
+        </span>
+        <p className="bg-fill rounded-[18px] rounded-tl-[6px] px-4 py-2.5 text-[16px] leading-snug">{block.prompt}</p>
+      </div>
+      <div className="flex items-start justify-end gap-3">
+        <div className="min-h-[64px] flex-1 rounded-[18px] rounded-tr-[6px] p-3 text-[16px]" style={{ background: tint(color, 10), boxShadow: checked ? `inset 0 0 0 1.5px ${right ? 'var(--green)' : 'var(--red)'}` : undefined }}>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {block.start && <span className="px-1 font-medium">{block.start}</span>}
+            {placed.map((k, n) => (
+              <motion.button
+                layout={!reduce}
+                key={`p${k}`}
+                type="button"
+                disabled={checked}
+                onClick={() => set(placed.filter((_, x) => x !== n))}
+                className="bg-card rounded-[10px] px-2.5 py-1.5 font-medium shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_0_0_0.5px_var(--separator)]"
+                aria-label={`Quitar «${block.bank[k]}»`}
+              >
+                {block.bank[k]}
+              </motion.button>
+            ))}
+            {Array.from({ length: Math.max(0, block.answer.length - placed.length) }).map((_, n) => (
+              <span key={`e${n}`} className="h-8 w-12 rounded-[10px] border-2 border-dashed" style={{ borderColor: tint(color, 40) }} aria-hidden />
+            ))}
+            <span className="font-medium">{block.end}</span>
+          </div>
+        </div>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[18px]" style={{ background: tint('var(--blue)', 15) }} aria-hidden>
+          🧑‍🎓
+        </span>
+      </div>
+      {!checked && (
+        <>
+          <div className="mt-5 flex flex-wrap gap-2" aria-label="Bloques disponibles">
+            {block.bank.map((w, k) => {
+              const used = placed.includes(k);
+              return (
+                <motion.button
+                  layout={!reduce}
+                  key={k}
+                  type="button"
+                  disabled={used || full}
+                  onClick={() => set([...placed, k])}
+                  className={cn('rounded-[12px] px-3.5 py-2 text-[15.5px] font-semibold transition-opacity', used ? 'pointer-events-none opacity-0' : 'bg-fill active:scale-95 disabled:opacity-40')}
+                >
+                  {w}
+                </motion.button>
+              );
+            })}
+          </div>
+          <p className="text-label-2 mt-3 text-[13.5px]">Toca los bloques en orden; toca uno de la respuesta para quitarlo.{block.bank.length > block.answer.length ? ' Sobra un bloque.' : ''}</p>
+        </>
+      )}
+      {checked && (
+        <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="mt-4 rounded-[14px] p-3.5 text-[14.5px] leading-relaxed" style={{ background: tint(right ? 'var(--green)' : 'var(--orange)', 11) }}>
+          <p className="font-semibold">{right ? 'Correcto' : 'La respuesta es:'}</p>
+          {!right && <p className="mt-0.5 text-[16px] font-semibold">{sentence}</p>}
+          <p className="text-label-2 mt-1.5">{block.explain_es}</p>
         </motion.div>
       )}
     </div>

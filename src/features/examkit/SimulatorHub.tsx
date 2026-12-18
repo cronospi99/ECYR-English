@@ -58,7 +58,7 @@ export function SimulatorHub({
   practice: ReactNode;
   scale: ReactNode;
   progressNote?: string;
-  legal: string;
+  legal: ReactNode;
   back?: { to: string; label: string };
 }) {
   const [params, setParams] = useSearchParams();
@@ -78,7 +78,7 @@ export function SimulatorHub({
             </p>
             <div className="mt-1 text-[16px] leading-relaxed">{about}</div>
           </div>
-          {stats && <div className="flex gap-3">{stats}</div>}
+          {stats && <div className="flex flex-wrap gap-3">{stats}</div>}
         </div>
         <div className={`relative mt-5 grid grid-cols-2 gap-1.5 ${components.length === 5 ? 'sm:grid-cols-5' : components.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}>
           {components.map((m) => (
@@ -117,7 +117,7 @@ export function SimulatorHub({
       )}
       {tab === 'escala' && <section>{scale}</section>}
 
-      <p className="text-label-3 mt-9 px-1 text-[12.5px] leading-relaxed">{legal}</p>
+      <div className="text-label-3 mt-9 px-1 text-[12.5px] leading-relaxed">{legal}</div>
     </Page>
   );
 }

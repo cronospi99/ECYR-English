@@ -42,6 +42,12 @@ import { deep, ink, tint } from '@/lib/color';
 import NotFound from '../NotFound';
 import { ItepPlayer } from './ItepPlayer';
 import { ScoreBadge, type ItepOutcome } from './players';
+import { ExamRunner } from '@/features/examkit/ExamRunner';
+import { BlockList, gradeBlock, pointsOf, type Answer, type Block } from '@/features/examkit/blocks';
+import { itepRunner } from './runner';
+
+const OBJECTIVE = new Set<ItepSection>(['grammar', 'listening', 'reading']);
+type Review = Partial<Record<ItepSection, { blocks: Block[]; answers: Answer[][] }>>;
 
 type Bank = { [K in ItepTaskId]: ItepBank[K] };
 const IDS = ITEP_TASKS.map((t) => t.id);
@@ -88,11 +94,14 @@ function Runner({ test, bank }: { test: number; bank: Bank }) {
   const [deadline, setDeadline] = useState(false);
   const [results, setResults] = useState<Partial<Record<ItepTaskId, ItepOutcome>>>({});
   const handed = useRef(new Set<string>());
+  const [review, setReview] = useState<Review>({});
 
   const section = ITEP_SECTIONS[sec];
   const sectionSteps = section ? steps.get(section.id)! : [];
   const current = sectionSteps[step];
   const left = Math.max(0, Math.round((endAt - now) / 1000));
+  // Grammar, Listening and Reading run in the shared exam runner (its own clock and hand-in).
+  const runner = useMemo(() => (section && OBJECTIVE.has(section.id) ? itepRunner(section.id, sectionSteps) : null), [section, sectionSteps]);
 
   useEffect(() => {
     if (!running) return;
@@ -129,18 +138,37 @@ function Runner({ test, bank }: { test: number; bank: Bank }) {
     } else setStep((s) => s + 1);
   };
 
+  const onSectionDone = (blocks: Block[], answers: Answer[][]) => {
+    if (!section || !runner) return;
+    const res: Partial<Record<ItepTaskId, { correct: number; total: number }>> = {};
+    blocks.forEach((b, k) => {
+      const t = runner.owner.get(b.id);
+      if (!t) return;
+      const prev = res[t] ?? { correct: 0, total: 0 };
+      res[t] = { correct: prev.correct + gradeBlock(b, answers[k] ?? []), total: prev.total + pointsOf(b) };
+    });
+    setResults((m) => ({ ...m, ...res }));
+    setReview((m) => ({ ...m, [section.id]: { blocks, answers } }));
+    stopSpeaking();
+    setRunning(false);
+    setDeadline(false);
+    setSec((x) => x + 1);
+    window.scrollTo({ top: 0 });
+  };
+
   const restart = () => {
     handed.current.clear();
+    setReview({});
     setResults({});
     setSec(-1);
     setRunning(false);
     setStep(0);
   };
 
-  if (sec >= ITEP_SECTIONS.length) return <Report test={test} steps={steps} results={results} onRestart={restart} />;
+  if (sec >= ITEP_SECTIONS.length) return <Report test={test} steps={steps} results={results} review={review} onRestart={restart} />;
 
   return (
-    <Page back={{ to: '/itep', label: 'iTEP' }} eyebrow={`iTEP Academic · Practice Test ${test}`} title={sec < 0 ? 'Full practice test' : `${section!.icon} ${section!.title}`} wide>
+    <Page back={{ to: '/itep', label: 'Simulador iTEP' }} eyebrow={`Simulador iTEP · Practice Test ${test}`} title={sec < 0 ? 'Full practice test' : `${section!.icon} ${section!.title}`} wide>
       <SectionRail sec={sec} />
       {sec < 0 ? (
         <Card className="relative overflow-hidden p-5 sm:p-7">
@@ -160,6 +188,19 @@ function Runner({ test, bank }: { test: number; bank: Bank }) {
         </Card>
       ) : !running ? (
         <SectionIntro sec={sec} steps={sectionSteps} onStart={startSection} />
+      ) : runner ? (
+        <ExamRunner
+          key={sec}
+          exam="iTEP Academic"
+          component={section!.title}
+          color={section!.color}
+          sections={runner.sections}
+          seconds={section!.minutes * 60}
+          plays={1}
+          playsNote="En el iTEP cada audio se escucha una sola vez."
+          finishLabel="Entregar la sección"
+          onDone={(_, answers, blocks) => onSectionDone(blocks, answers)}
+        />
       ) : (
         <>
           <div className="material sticky top-12 z-20 -mx-4 mb-4 flex items-center gap-3 px-4 py-2.5 sm:-mx-6 sm:px-6 lg:top-0 lg:mx-0 lg:rounded-[16px] lg:px-4">
@@ -247,7 +288,8 @@ type Ai = { writing?: number; speaking?: number };
 type Open = 'writing-1' | 'writing-2' | 'speaking-1' | 'speaking-2';
 const OPEN_IDS: Open[] = ['writing-1', 'writing-2', 'speaking-1', 'speaking-2'];
 
-function Report({ test, steps, results, onRestart }: { test: number; steps: Map<ItepSection, Step[]>; results: Partial<Record<ItepTaskId, ItepOutcome>>; onRestart: () => void }) {
+function Report({ test, steps, results, review, onRestart }: { test: number; steps: Map<ItepSection, Step[]>; results: Partial<Record<ItepTaskId, ItepOutcome>>; review: Review; onRestart: () => void }) {
+  const [shown, setShown] = useState<ItepSection | null>(null);
   const [ai, setAi] = useState<Ai>({});
   const [grading, setGrading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -348,7 +390,7 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
   const anyText = ['writing-1', 'writing-2', 'speaking-1', 'speaking-2'].some((id) => text(id as ItepTaskId));
 
   return (
-    <Page back={{ to: '/itep', label: 'iTEP' }} eyebrow={`iTEP Academic · Practice Test ${test}`} title="Your score report" wide>
+    <Page back={{ to: '/itep', label: 'Simulador iTEP' }} eyebrow={`Simulador iTEP · Practice Test ${test}`} title="Your score report" wide>
       <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 24 }}>
         <Card className="relative overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-24 -left-12 h-72 w-72 rounded-full opacity-30 blur-3xl" style={{ background: 'var(--orange)' }} aria-hidden />
@@ -472,6 +514,34 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
         </section>
       )}
 
+      {Object.keys(review).length > 0 && (
+        <section className="mt-6 space-y-3">
+          <h2 className="text-[19px] font-bold">Revisión de respuestas</h2>
+          {ITEP_SECTIONS.filter((x) => review[x.id]).map((x) => {
+            const d = review[x.id]!;
+            const isOpen = shown === x.id;
+            const o = rows.find((row) => row.id === x.id)!;
+            return (
+              <Card key={x.id} className="p-0">
+                <button type="button" className="flex w-full items-center gap-3 px-4 py-3.5 text-left" onClick={() => setShown(isOpen ? null : x.id)} aria-expanded={isOpen}>
+                  <span className="text-[20px]" aria-hidden>
+                    {x.icon}
+                  </span>
+                  <span className="flex-1 text-[16px] font-semibold">{x.title}</span>
+                  <span className="text-label-2 text-[14px] tabular-nums">{o.detail}</span>
+                  <ChevronDown size={18} className={cn('text-label-3 transition-transform', isOpen && 'rotate-180')} />
+                </button>
+                {isOpen && (
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border-separator border-t p-3 sm:p-4">
+                    <BlockList blocks={d.blocks} answers={d.answers} setAnswer={() => undefined} checked color={x.color} plays={9} />
+                  </motion.div>
+                )}
+              </Card>
+            );
+          })}
+        </section>
+      )}
+
       <div className="mt-6 flex flex-wrap gap-2.5">
         <Button variant="gray" onClick={onRestart}>
           <RotateCcw size={17} /> Repetir este simulacro
@@ -482,11 +552,11 @@ function Report({ test, steps, results, onRestart }: { test: number; steps: Map<
           </ButtonLink>
         )}
         <ButtonLink to="/itep" variant="plain">
-          Volver a iTEP
+          Volver al Simulador iTEP
         </ButtonLink>
       </div>
       <p className="text-label-3 mt-6 text-[13px]">
-        ¿Quieres ver las respuestas? Cada parte tiene su práctica con la clave y las explicaciones en <Link to="/itep" className="text-ink-blue font-semibold">iTEP</Link>.
+        ¿Quieres ver las respuestas? Cada parte tiene su práctica con la clave y las explicaciones en <Link to="/itep?tab=practica" className="text-ink-blue font-semibold">el Simulador iTEP</Link>.
       </p>
     </Page>
   );

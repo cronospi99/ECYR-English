@@ -45,6 +45,7 @@ export function ExamRunner({
   plays = 2,
   playsNote = 'Ya usaste las dos escuchas de esta grabación.',
   finishLabel = 'Entregar',
+  hideLevel = true,
   onDone,
 }: {
   /** "APTIS", "TOEFL iBT"… */
@@ -58,6 +59,8 @@ export function ExamRunner({
   plays?: number;
   playsNote?: string;
   finishLabel?: string;
+  /** Hide each block's CEFR badge while the clock runs, as the real exams do (the corrected review shows it again). */
+  hideLevel?: boolean;
   onDone: (r: ObjectiveResult, answers: Answer[][], blocks: Block[]) => void;
 }) {
   const reduce = useReducedMotion();
@@ -186,7 +189,7 @@ export function ExamRunner({
                       <Flag size={14} fill={flags.has(s.k) ? 'currentColor' : 'none'} /> {flags.has(s.k) ? 'Marcada' : 'Marcar'}
                     </button>
                   </div>
-                  <BlockView block={s.block} answers={answers[s.k] ?? []} onChange={(i, a) => setAnswer(s.k, i, a)} checked={false} color={color} plays={plays} n0={s.n0} playsNote={playsNote} bare />
+                  <BlockView block={hideLevel && s.block.level ? { ...s.block, level: undefined } : s.block} answers={answers[s.k] ?? []} onChange={(i, a) => setAnswer(s.k, i, a)} checked={false} color={color} plays={plays} n0={s.n0} playsNote={playsNote} bare />
                 </Card>
               </div>
             ))

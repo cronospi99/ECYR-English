@@ -13,7 +13,8 @@ import { Segmented } from '@/components/ui/Segmented';
 import { GEP_SECTIONS, gepBand, gepRef, gepSection, type GepTest } from '@/content/gep';
 import { examine, type CriteriaMark } from '@/lib/examiner';
 import { BlockList, type Answer, type Block } from '@/features/examkit/blocks';
-import { ObjectiveRun, type ObjectiveResult } from '@/features/examkit/ObjectiveRun';
+import { type ObjectiveResult } from '@/features/examkit/ObjectiveRun';
+import { ExamRunner } from '@/features/examkit/ExamRunner';
 import { WritingTask, countWords } from '@/features/examkit/WritingTask';
 import { SpeakingTask, examineTakes, type Take } from '@/features/examkit/SpeakingTask';
 import { CriteriaReport } from '@/features/examkit/CriteriaReport';
@@ -83,7 +84,7 @@ export function GepExam({ test, extended }: { test: GepTest; extended: boolean }
 
   if (phase === 'intro')
     return (
-      <Page eyebrow={`GEP ${l}`} title={`Examen ${extended ? 'extendido' : 'estándar'}`} back={back}>
+      <Page eyebrow={`Simulador GEP ${l}`} title={`Examen ${extended ? 'extendido' : 'estándar'}`} back={back}>
         <Card className="relative overflow-hidden p-5 sm:p-7">
           <div className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full opacity-30 blur-3xl" style={{ background: color }} aria-hidden />
           <div className="relative">
@@ -123,7 +124,7 @@ export function GepExam({ test, extended }: { test: GepTest; extended: boolean }
   if (phase === 'between') {
     const sec = gepSection(stage)!;
     return (
-      <Page eyebrow={`GEP ${l} · examen`} title={`Sección ${k + 1} de ${stages.length}`} back={back}>
+      <Page eyebrow={`Simulador GEP ${l} · examen`} title={`Sección ${k + 1} de ${stages.length}`} back={back}>
         <Card className="p-6 text-center sm:p-8">
           <p className="text-[40px]" aria-hidden>
             {sec.icon}
@@ -143,7 +144,7 @@ export function GepExam({ test, extended }: { test: GepTest; extended: boolean }
 
   if (phase === 'marking')
     return (
-      <Page eyebrow={`GEP ${l} · examen`} title="Calificando" back={back}>
+      <Page eyebrow={`Simulador GEP ${l} · examen`} title="Calificando" back={back}>
         <Card className="flex flex-col items-center gap-3 p-8 text-center">
           <Loader2 size={30} className="animate-spin" style={{ color: ink(color) }} />
           <p className="text-[16px] font-semibold">El examinador está leyendo tu escritura y escuchando tus respuestas…</p>
@@ -166,21 +167,24 @@ export function GepExam({ test, extended }: { test: GepTest; extended: boolean }
   if (stage === 'writing') return <WritingStage test={test} texts={texts} setTexts={setTexts} steps={steps} onDone={next} back={back} />;
   if (stage === 'speaking')
     return (
-      <Page eyebrow={`GEP ${l} · examen`} title="Speaking" back={back} wide>
+      <Page eyebrow={`Simulador GEP ${l} · examen`} title="Speaking" back={back} wide>
         {steps}
         <SpeakingTask spec={gepSpeakingSpec(test)} color={sec.color} test headline={gepHeadline} onDone={(takes) => void markAll(takes)} />
       </Page>
     );
 
   return (
-    <Page eyebrow={`GEP ${l} · examen · ${sec.es}`} title={sec.title} back={back} wide>
+    <Page eyebrow={`Simulador GEP ${l} · examen · ${sec.es}`} title={sec.title} back={back} wide>
       {steps}
-      <ObjectiveRun
+      <ExamRunner
         key={stage}
-        blocks={blocks[stage]}
+        exam={`GEP ${l}`}
+        component={sec.title}
         color={sec.color}
+        sections={[{ label: `${sec.title} · ${sec.es}`, blocks: blocks[stage] }]}
         seconds={sec.minutes * 60}
-        submitLabel={k + 1 < stages.length ? 'Entregar y seguir' : 'Terminar el examen'}
+        plays={2}
+        finishLabel={k + 1 < stages.length ? 'Entregar y seguir' : 'Terminar el examen'}
         onDone={(r, answers) => {
           const o = { ...obj, [stage]: { blocks: blocks[stage], answers, r } };
           setObj(o);
@@ -200,7 +204,7 @@ function WritingStage({ test, texts, setTexts, steps, onDone, back }: { test: Ge
   const [left] = useCountdown(total, true, onDone);
   const color = 'var(--orange)';
   return (
-    <Page eyebrow={`GEP ${test.level} · examen`} title="Writing" back={back} wide>
+    <Page eyebrow={`Simulador GEP ${test.level} · examen`} title="Writing" back={back} wide>
       {steps}
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <TimerPill left={left} total={total} color={color} />
@@ -239,7 +243,7 @@ function Report({ test, extended, obj, marks, texts }: { test: GepTest; extended
   const [open, setOpen] = useState<string | null>(null);
   const shown = GEP_SECTIONS.filter((s) => extended || s.standard);
   return (
-    <Page eyebrow={`GEP ${l} · resultado`} title={`Examen ${extended ? 'extendido' : 'estándar'}`} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
+    <Page eyebrow={`Simulador GEP ${l} · resultado`} title={`Examen ${extended ? 'extendido' : 'estándar'}`} back={{ to: `/gep/${l.toLowerCase()}`, label: `GEP ${l}` }} wide>
       <Card className="relative mb-5 overflow-hidden p-5 sm:p-7">
         <div className="pointer-events-none absolute -top-20 -left-16 h-60 w-60 rounded-full opacity-30 blur-3xl" style={{ background: band.color }} aria-hidden />
         <div className="relative flex flex-wrap items-center gap-6">

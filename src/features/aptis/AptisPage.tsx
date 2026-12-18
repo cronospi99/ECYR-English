@@ -61,7 +61,7 @@ function ExamRoute({ n }: { n: number }) {
   const raw = params.get('only');
   const only = COMPS.includes(raw as AptisComponent) ? (raw as AptisComponent) : undefined;
   const { data, error } = useBank(ALL);
-  const back = { to: '/aptis', label: 'APTIS' };
+  const back = { to: '/aptis', label: 'Simulador APTIS' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!data) return <Page back={back}><PageLoader /></Page>;
   if (n >= Math.max(1, mocksAvailable(data)) && !(only === 'writing' && data.writing?.[n]) && !(only === 'speaking' && data.speaking?.[n]))
@@ -82,7 +82,7 @@ function ExamRoute({ n }: { n: number }) {
 function PracticeRoute({ id }: { id: string }) {
   const p = aptisPart(id)!;
   const { data, error } = useAsync(() => loadAptis(p.file).then((d) => ({ [p.file]: d }) as Partial<AptisBank>), [p.file]);
-  const back = { to: '/aptis?tab=practica', label: 'APTIS' };
+  const back = { to: '/aptis?tab=practica', label: 'Simulador APTIS' };
   if (error) return <Page back={back}><LoadError /></Page>;
   if (!data) return <Page back={back}><PageLoader /></Page>;
   if (p.component === 'writing') return <WritingPractice part={p} sets={data.writing ?? []} />;
