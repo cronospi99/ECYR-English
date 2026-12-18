@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BarChart3, Clock, Download, Layers, RefreshCw, ShieldCheck, Users, type LucideIcon } from 'lucide-react';
 import { Page } from '@/components/ui/Page';
 import { Card } from '@/components/ui/Card';
@@ -9,6 +9,8 @@ import { useAuth } from '@/store/auth';
 import { cn } from '@/lib/cn';
 import { StudentUsage } from './StudentUsage';
 import { ErrorLog } from './ErrorLog';
+
+const Roadmap = lazy(() => import('./Roadmap'));
 import { categoryOf, CATEGORIES } from '@/lib/usageFeatures';
 import {
   UsageMissingError,
@@ -63,7 +65,7 @@ export default function UsageStatsPage() {
 
 function Stats() {
   const [days, setDays] = useState<'7' | '30' | '90'>('30');
-  const [view, setView] = useState<'features' | 'students' | 'errors'>('features');
+  const [view, setView] = useState<'features' | 'students' | 'errors' | 'roadmap'>('features');
   const [metric, setMetric] = useState<Metric>('users');
   const [rows, setRows] = useState<FeatureRow[] | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -158,9 +160,9 @@ function Stats() {
       }
     >
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <Segmented value={view} onChange={setView} options={[{ value: 'features', label: 'Funcionalidades' }, { value: 'students', label: 'Por estudiante' }, { value: 'errors', label: 'Errores' }]} />
-        <Segmented value={days} onChange={setDays} options={[...RANGES]} />
-        <span className="text-label-2 text-[13px]">Excluye cuentas sin sesión. Los minutos cuentan solo con la pestaña visible.</span>
+        <Segmented value={view} onChange={setView} options={[{ value: 'features', label: 'Funcionalidades' }, { value: 'students', label: 'Por estudiante' }, { value: 'errors', label: 'Errores' }, { value: 'roadmap', label: 'Hoja de ruta' }]} />
+        {view !== 'roadmap' && <Segmented value={days} onChange={setDays} options={[...RANGES]} />}
+        {view !== 'roadmap' && <span className="text-label-2 text-[13px]">Excluye cuentas sin sesión. Los minutos cuentan solo con la pestaña visible.</span>}
       </div>
 
       {missing && view === 'features' && (
@@ -181,6 +183,11 @@ function Stats() {
 
       {view === 'students' && <StudentUsage days={n} refresh={tick} />}
       {view === 'errors' && <ErrorLog days={n} refresh={tick} />}
+      {view === 'roadmap' && (
+        <Suspense fallback={<Spinner className="mx-auto my-16 h-8 w-8" />}>
+          <Roadmap refresh={tick} />
+        </Suspense>
+      )}
 
       {view === 'features' && rows && overview && (
         <div className="space-y-5">

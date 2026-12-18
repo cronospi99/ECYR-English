@@ -99,6 +99,11 @@ try "S1 lee el registro de errores" $A $S1 "select count(*) from public.client_e
 try "S1 resumen de errores (no admin)" $A $S1 "select count(*) from public.client_errors_summary(7)"
 try "S1 reporta error a nombre de S2" $A $S1 "insert into public.client_errors(user_id,kind,message) values ('$S2','error','x')"
 try "anon lee el registro de errores" anon "" "select count(*) from public.client_errors"
+try "S1 lee la hoja de ruta (no admin)" $A $S1 "select count(*) from public.admin_roadmap_items"
+try "anon lee la hoja de ruta" anon "" "select count(*) from public.admin_roadmap_items"
+try "S1 edita la hoja de ruta (no admin)" $A $S1 "with u as (update public.admin_roadmap_items set done_at=current_date where id=1 returning 1) select count(*) from u"
+try "Dueña inserta en la hoja de ruta" $A $O "insert into public.admin_roadmap_items(id,phase,phase_name,position,title) values (99,9,'x',1,'x')"
+try "Dueña borra de la hoja de ruta" $A $O "delete from public.admin_roadmap_items where id=1"
 try "T1 revisa entrega de S2" $A $T1 "select public.review_submission((select id from public.submissions where student_id='$S2'),'x','[]',1,null,null,null,true)"
 try "T1 califica assignment de T2" $A $T1 "select public.review_assignment('00000000-0000-0000-0000-0000000000e2','$S2','x',100,false)"
 try "T1 borra tablero de T2" $A $T1 "select public.delete_live_board('00000000-0000-0000-0000-0000000000c2')"
@@ -147,6 +152,8 @@ ok "anon consulta progress (políticas sin error)" anon "" "select count(*) from
 ok "T2 ve el uso de su clase" $A $T2 "select count(*) from public.class_usage(30)"
 ok "anon reporta un error" anon "" "insert into public.client_errors(kind,message) values ('error','x')"
 ok "S1 reporta un error" $A $S1 "insert into public.client_errors(kind,message) values ('error','x')"
+ok "Dueña lee la hoja de ruta (42 filas)" $A $O "select 1/(case when count(*)=42 then 1 else 0 end) from public.admin_roadmap_items"
+ok "Dueña marca una función de la hoja de ruta" $A $O "update public.admin_roadmap_items set done_at=current_date where id=1 returning id"
 ok "Dueña lee el resumen de errores" $A $O "select count(*) from public.client_errors_summary(7)"
 
 echo

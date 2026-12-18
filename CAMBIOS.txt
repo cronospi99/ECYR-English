@@ -8,6 +8,20 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — HOJA DE RUTA EN EL PANEL DE ADMINISTRACIÓN
+======================================================================
+
+Paso en Supabase: migración 29_admin_roadmap.sql (ya aplicada).
+
+  • Nueva pestaña «Hoja de ruta» en el panel de administración (junto a
+    Funcionalidades, Por estudiante y Errores): las 42 funciones pendientes
+    en 6 fases, con casillas, fecha en que se marcó cada una, avance general
+    y por fase, y el orden recomendado para empezar.
+  • Solo la cuenta dueña la ve. Los textos viven en la base de datos, no en
+    el código de la app, y la base solo deja leerlos y marcarlos al
+    administrador; nadie puede agregar ni borrar filas.
+
+======================================================================
 DICIEMBRE 2026 — WEAR THEM!, FIND THEM!, WHERE IS IT? Y BORDER HOP (REGLAS DE VIAJE)
 ======================================================================
 
