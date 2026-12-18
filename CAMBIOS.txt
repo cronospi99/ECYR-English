@@ -8,6 +8,29 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, SEGUNDA VUELTA (ESTILO RETRO ATÓMICO)
+======================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Nuevo estilo visual retro-futurista de los años 50 (era atómica): placas de metal
+  con remaches, pantallas verdes tipo monitor antiguo, letras de cartel. Es un
+  estilo propio, sin personajes, nombres ni logos de otros juegos.
+- Tipografías nuevas instaladas en el proyecto (Bungee para títulos y VT323 para
+  números y pantallas), sin depender de servicios externos.
+- Personaje original: Volt, un robot de lata con cara de pantalla. Saluda en la
+  sala, piensa mientras escriben, se asombra con la esfera, pone cara pícara en la
+  votación y celebra en el podio. También aparece en los celulares.
+- Menos brillo en la esfera: ahora se ve el color de cada pieza mientras se arma.
+  La forma y las animaciones de la esfera siguen iguales.
+- Más legible: nombres, título, código y QR van sobre placas oscuras y opacas.
+- Agregar jugadores con la partida empezada: botón "Agregar jugadores" con QR y
+  código en grande, y aviso en pantalla cuando alguien entra. Su ronda se suma al
+  final; si entra en plena votación, esa ronda no le resta.
+- La pantalla de inicio de /truths muestra la esfera 3D real (versión liviana en
+  celulares).
+- Portada provisional nueva con el estilo retro.
+
 DICIEMBRE 2026 — TWO TRUTHS & A LIE, NUEVO Y EN VIVO (LA ESFERA)
 ======================================================================
 

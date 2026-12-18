@@ -14,6 +14,8 @@ import { HostScreen } from './Host';
 import { PhoneScreen } from './Phone';
 import { Btn, LIE, Logo, Shell, TRUTH } from './ui';
 import { unlock } from './audio';
+import { SphereView } from './SphereView';
+import { Mascot } from './Mascot';
 
 if (import.meta.env.DEV) (window as unknown as { __auth: unknown }).__auth = useAuth; // dev only: lets browser tests act as a teacher
 
@@ -52,22 +54,23 @@ function Home() {
     <Center>
       <div className="flex w-full max-w-[980px] flex-col items-center gap-10 md:flex-row md:justify-between">
         <div className="tt-in flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-          <Link to="/games" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-white/60 hover:text-white"><ArrowLeft size={16} /> {t('Games', 'Juegos')}</Link>
+          <Link to="/games" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#f4ead0]/82 hover:text-[#f4ead0]"><ArrowLeft size={16} /> {t('Games', 'Juegos')}</Link>
           <Logo size={58} />
-          <p className="max-w-[460px] text-[17px] leading-relaxed font-semibold text-white/75">
+          <p className="tt-glass max-w-[460px] px-5 py-4 text-[17px] leading-relaxed font-semibold text-[#f4ead0]">
             {t('Everybody writes ', 'Cada uno escribe ')}<b style={{ color: TRUTH }}>{t('truths', 'verdades')}</b>{t(' and ', ' y ')}<b style={{ color: LIE }}>{t('lies', 'mentiras')}</b>{t(' about themselves on their phone. The sentences build a sphere on the big screen, it lights up, spins… and the class votes: which one is the lie?', ' sobre sí mismo en el celular. Las frases arman una esfera en la pantalla grande, se enciende, gira… y la clase vota: ¿cuál es la mentira?')}
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/truths/join"><Btn className="h-14 px-7 text-[18px]"><Smartphone size={20} /> {t('Join with a code', 'Entrar con un código')}</Btn></Link>
             {role === 'teacher' && <Link to="/truths/host"><Btn tone="green" className="h-14 px-7 text-[18px]"><GraduationCap size={20} /> {t('Open a room', 'Abrir una sala')}</Btn></Link>}
           </div>
-          <div className="flex gap-4 text-[15px] font-black">
+          <div className="tt-mono flex gap-5 text-[24px]">
             <span style={{ color: TRUTH }}>+100 {t('find the lie', 'encuentra la mentira')}</span>
             <span style={{ color: LIE }}>−50 {t('miss it', 'si fallas')}</span>
           </div>
         </div>
-        <div className="tt-float relative hidden h-[340px] w-[340px] shrink-0 md:block" aria-hidden>
-          <div className="tt-orb absolute inset-6" />
+        <div className="relative h-[260px] w-[260px] shrink-0 md:h-[420px] md:w-[420px]">
+          <SphereView mode="show" lite={!matchMedia('(min-width: 768px)').matches} className="absolute inset-0" />
+          <Mascot mood="wave" size={92} say={t('Ready to spot the lie?', '¿Listo para cazar la mentira?')} className="absolute -bottom-2 left-0 md:left-2" />
         </div>
       </div>
     </Center>
@@ -81,14 +84,14 @@ function Teacher({ children }: { children: ReactNode }) {
   const [waited, setWaited] = useState(false);
   useEffect(() => { const id = setTimeout(() => setWaited(true), 5000); return () => clearTimeout(id); }, []);
   useEffect(ready, []);
-  if (!isReady || (session && !profile && !waited)) return <Center><div className="text-white/60">…</div></Center>;
+  if (!isReady || (session && !profile && !waited)) return <Center><div className="text-[#f4ead0]/82">…</div></Center>;
   if (profile?.role === 'teacher') return <>{children}</>;
   return (
     <Center>
       <div className="tt-glass tt-in w-full max-w-[440px] p-7 text-center">
-        <Lock size={44} className="mx-auto text-[#b388ff]" />
+        <Lock size={44} className="mx-auto text-[#ffb627]" />
         <h1 className="tt-title mt-3 text-[30px]">{t('Teachers only', 'Solo docentes')}</h1>
-        <p className="mt-2 text-[15px] font-semibold text-white/70">{session ? t('Opening a room needs an ECYR teacher account. Students join with the code on the big screen.', 'Abrir una sala requiere una cuenta docente de ECYR. Los estudiantes entran con el código de la pantalla grande.') : t('Sign in with your ECYR teacher account to open a room. Students join with the code on the big screen.', 'Inicia sesión con tu cuenta docente de ECYR para abrir una sala. Los estudiantes entran con el código de la pantalla grande.')}</p>
+        <p className="mt-2 text-[15px] font-semibold text-[#f4ead0]/90">{session ? t('Opening a room needs an ECYR teacher account. Students join with the code on the big screen.', 'Abrir una sala requiere una cuenta docente de ECYR. Los estudiantes entran con el código de la pantalla grande.') : t('Sign in with your ECYR teacher account to open a room. Students join with the code on the big screen.', 'Inicia sesión con tu cuenta docente de ECYR para abrir una sala. Los estudiantes entran con el código de la pantalla grande.')}</p>
         <div className="mt-5 grid gap-3">
           <Link to="/truths/join"><Btn className="w-full"><Smartphone size={18} /> {t('I have a code', 'Tengo un código')}</Btn></Link>
           {!session && <Link to="/profile"><Btn tone="ghost" className="w-full"><LogIn size={18} /> {t('Sign in', 'Iniciar sesión')}</Btn></Link>}
@@ -121,7 +124,7 @@ function HostRoute() {
         <div className="tt-glass tt-in w-full max-w-[460px] p-7 text-center">
           <Logo size={34} className="mx-auto w-fit" />
           <h1 className="tt-title mt-5 text-[26px]">{t('You have a game open', 'Tienes un juego abierto')}</h1>
-          <p className="mt-2 text-[15px] font-semibold text-white/70">{t(`Room ${saved.code} · ${n} students. Students who are still in can keep playing.`, `Sala ${saved.code} · ${n} estudiantes. Los que sigan conectados pueden seguir jugando.`)}</p>
+          <p className="mt-2 text-[15px] font-semibold text-[#f4ead0]/90">{t(`Room ${saved.code} · ${n} students. Students who are still in can keep playing.`, `Sala ${saved.code} · ${n} estudiantes. Los que sigan conectados pueden seguir jugando.`)}</p>
           <div className="mt-5 grid gap-3">
             <Btn onClick={() => { unlock(); setChoice('resume'); }}><Play size={18} /> {t('Continue that game', 'Seguir ese juego')}</Btn>
             <Btn tone="ghost" onClick={() => { unlock(); setChoice('new'); }}><RotateCcw size={18} /> {t('Start a new room', 'Abrir una sala nueva')}</Btn>
@@ -148,15 +151,15 @@ function Join() {
     <Center>
       <div className="tt-glass tt-in w-full max-w-[420px] p-6">
         <div className="mb-5 flex items-center gap-3">
-          <Link to="/truths" className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-white/10" aria-label={t('Back', 'Volver')}><ArrowLeft size={20} /></Link>
+          <Link to="/truths" className="grid h-10 w-10 shrink-0 place-items-center tt-btn tt-btn-ghost" aria-label={t('Back', 'Volver')}><ArrowLeft size={20} /></Link>
           <Logo size={26} />
         </div>
-        <label htmlFor="tt-code" className="text-[12px] font-extrabold tracking-[0.15em] text-white/55 uppercase">{t('Room code', 'Código de la sala')}</label>
+        <label htmlFor="tt-code" className="tt-label">{t('Room code', 'Código de la sala')}</label>
         <input id="tt-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8))} placeholder="ABCD" autoCapitalize="characters" autoComplete="off" inputMode="text" onKeyDown={(e) => e.key === 'Enter' && go()}
-          className="mt-1.5 h-16 w-full rounded-2xl border-2 border-white/15 bg-white/8 text-center text-[36px] font-black tracking-[0.25em] text-white outline-none placeholder:text-white/25 focus:border-[#b388ff] focus:shadow-[0_0_0_4px_rgba(179,136,255,.25)]" />
-        <label htmlFor="tt-name" className="mt-4 block text-[12px] font-extrabold tracking-[0.15em] text-white/55 uppercase">{t('Your name', 'Tu nombre')}</label>
+          className="mt-1.5 h-16 w-full rounded-2xl border-[3px] border-[#14120c] bg-[#0f140f] shadow-[inset_0_0_0_2px_rgba(78,242,139,.25)] text-center tt-mono text-[46px] tracking-[0.25em] text-[#b6ffc8] text-[#f4ead0] outline-none placeholder:text-[#f4ead0]/70 focus:shadow-[inset_0_0_0_2px_#4ef28b,0_0_0_4px_rgba(255,182,39,.35)]" />
+        <label htmlFor="tt-name" className="mt-4 block tt-label">{t('Your name', 'Tu nombre')}</label>
         <input id="tt-name" value={name} onChange={(e) => setName(e.target.value.slice(0, 18))} placeholder={t('Your name', 'Tu nombre')} autoFocus={!!param} autoComplete="given-name" onKeyDown={(e) => e.key === 'Enter' && go()}
-          className="mt-1.5 h-13 w-full rounded-2xl border-2 border-white/15 bg-white/8 px-4 py-3 text-[18px] font-bold text-white outline-none placeholder:text-white/30 focus:border-[#b388ff] focus:shadow-[0_0_0_4px_rgba(179,136,255,.25)]" />
+          className="mt-1.5 h-13 w-full rounded-2xl border-[3px] border-[#14120c] bg-[#0f140f] shadow-[inset_0_0_0_2px_rgba(78,242,139,.25)] px-4 py-3 text-[18px] font-bold text-[#f4ead0] outline-none placeholder:text-[#f4ead0]/70 focus:shadow-[inset_0_0_0_2px_#4ef28b,0_0_0_4px_rgba(255,182,39,.35)]" />
         <Btn className="mt-5 h-14 w-full text-[18px]" disabled={!ok} onClick={go}>{t('Join', 'Entrar')}</Btn>
       </div>
     </Center>

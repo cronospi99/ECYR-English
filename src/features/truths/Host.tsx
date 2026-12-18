@@ -3,7 +3,7 @@
    the reveal with points and the podium. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Hand, LogOut, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
+import { Check, Hand, LogOut, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -12,6 +12,7 @@ import { LIMITS, LOSE, VOTE_CHOICES, WIN, colorOf, type Phase, type TruthsHost }
 import { Sphere, lowEnd } from './sphere';
 import { duck, play, prefs, setMusic, setSfx, startMusic, stopMusic, unlock } from './audio';
 import { Avatar, Btn, Confetti, LIE, Logo, OPT, Ring, Shell, TRUTH, useTicker } from './ui';
+import { Mascot } from './Mascot';
 
 function useHost(h: TruthsHost) {
   const [, force] = useState(0);
@@ -26,6 +27,8 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   const [sphere, setSphere] = useState<Sphere | null>(null);
   const [noGl, setNoGl] = useState(false);
   const [, setSnd] = useState(0);
+  const [adding, setAdding] = useState(false);
+  const [toast, setToast] = useState<{ name: string; n: number } | null>(null);
   const ph = host.phase;
   const pub = host.pub();
 
@@ -56,7 +59,7 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   // sounds and the sphere's pieces
   useEffect(() => {
     host.onPiece = (c) => { sphere?.addPiece(colorOf(c)); play('piece'); };
-    host.onJoin = () => play('join');
+    host.onJoin = (name) => { play('join'); if (host.phase !== 'lobby') setToast((x) => ({ name, n: (x?.n ?? 0) + 1 })); };
     host.onSpin = () => { play('ignite'); duck(0.3, 0.8); };
     host.onVote = () => { play('burst'); setTimeout(() => play('cards'), 380); duck(0.55, 1); };
     host.onVoteIn = () => play('vote');
@@ -76,6 +79,7 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   const lastTick = useRef(0);
   useEffect(() => { if (ph === 'vote' && secs <= 5 && secs > 0 && secs !== lastTick.current) { lastTick.current = secs; play('tick'); } }, [ph, secs]);
   useEffect(() => { requestAnimationFrame(() => window.dispatchEvent(new Event('app:ready'))); }, []);
+  useEffect(() => { if (!toast) return; const id = setTimeout(() => setToast(null), 3600); return () => clearTimeout(id); }, [toast]);
 
   const end = () => {
     if (ph !== 'lobby' && ph !== 'podium' && !confirm(t('End the game for everybody?', '¿Terminar el juego para todos?'))) return;
@@ -87,9 +91,9 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
     <Shell>
       <div ref={box} className="absolute inset-0" aria-hidden />
       {noGl && <CssSphere filled={pub.filled} expected={pub.expected} phase={ph} />}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_45%,transparent_45%,rgba(3,3,16,.7)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_85%_at_50%_45%,transparent_38%,rgba(6,8,6,.88)_100%)]" />
       <div className="absolute inset-0 flex flex-col">
-        <TopBar host={host} onEnd={end} onSound={() => setSnd((n) => n + 1)} />
+        <TopBar host={host} onEnd={end} onSound={() => setSnd((n) => n + 1)} onAdd={() => setAdding(true)} />
         <div className="relative min-h-0 flex-1">
           {ph === 'lobby' && <Lobby host={host} />}
           {ph === 'write' && <Writing host={host} />}
@@ -98,37 +102,47 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
           {ph === 'podium' && <Podium host={host} onEnd={end} />}
         </div>
       </div>
+      {toast && (
+        <div key={toast.n} className="tt-glass pointer-events-none absolute top-24 left-1/2 z-40 flex items-center gap-2 py-2 pr-5 pl-3 text-[20px] font-black" style={{ animation: 'tt-toast 3.6s ease both' }} role="status">
+          <UserPlus size={22} style={{ color: TRUTH }} /> {t(`${toast.name} joined!`, `¡${toast.name} se unió!`)}
+          <span className="tt-mono text-[20px] text-[#d9c79a]">{t('round at the end', 'su ronda va al final')}</span>
+        </div>
+      )}
+      {adding && <AddPlayers code={host.code} onClose={() => setAdding(false)} />}
     </Shell>
   );
 }
 
 /* ------------------------------------------------------------------ top bar */
-function TopBar({ host, onEnd, onSound }: { host: TruthsHost; onEnd: () => void; onSound: () => void }) {
+function TopBar({ host, onEnd, onSound, onAdd }: { host: TruthsHost; onEnd: () => void; onSound: () => void; onAdd: () => void }) {
   const p = prefs();
   const online = host.online.length;
   return (
     <div className="relative z-10 flex items-center gap-3 px-5 pt-4 pb-2">
-      <Logo size={30} />
+      <div className="tt-glass px-5 pt-2.5 pb-2"><Logo size={26} /></div>
       <div className="flex-1" />
       {host.phase !== 'lobby' && (
-        <div className="tt-glass flex items-center gap-3 rounded-2xl py-1.5 pr-2 pl-4">
-          <div className="leading-tight">
-            <div className="text-[11px] font-bold tracking-wider text-white/55 uppercase">{t('Join at', 'Únete en')} {location.host}/truths</div>
-            <div className="text-[26px] font-black tracking-[0.18em] tabular-nums">{host.code}</div>
+        <>
+          <div className="tt-glass flex items-center gap-3 py-1.5 pr-2 pl-3">
+            <div className="leading-tight">
+              <div className="tt-label text-[15px]">{t('Join at', 'Únete en')} {location.host}/truths</div>
+              <div className="tt-crt tt-mono mt-0.5 px-2 text-[30px] leading-[1.05] tracking-[0.2em]">{host.code}</div>
+            </div>
+            <JoinQr path="/truths/join" code={host.code} size={56} label={t('Show the QR big', 'Mostrar el QR en grande')} />
           </div>
-          <JoinQr path="/truths/join" code={host.code} size={52} label={t('Show the QR big', 'Mostrar el QR en grande')} />
-        </div>
+          <Btn tone="green" className="h-12 px-4 text-[14px]" onClick={onAdd}><UserPlus size={18} /> {t('Add players', 'Agregar jugadores')}</Btn>
+        </>
       )}
-      <div className="tt-glass flex h-12 items-center gap-1.5 rounded-2xl px-3 text-[15px] font-extrabold" title={t('Students connected', 'Estudiantes conectados')}>
+      <div className="tt-glass flex h-12 items-center gap-1.5 px-3 text-[17px] font-black" title={t('Students connected', 'Estudiantes conectados')}>
         <Users size={18} className="opacity-70" /> {online}
-        {host.net === 'open' ? <Wifi size={16} className="ml-1 text-[#2ee59d]" /> : <WifiOff size={16} className="ml-1 text-[#ff4d6d]" />}
+        {host.net === 'open' ? <Wifi size={16} className="ml-1" style={{ color: TRUTH }} /> : <WifiOff size={16} className="ml-1" style={{ color: LIE }} />}
       </div>
       <button type="button" onClick={() => { setMusic(!p.music); onSound(); }} aria-pressed={p.music} title={t('Music', 'Música')} aria-label={t('Music', 'Música')}
-        className={cn('grid h-12 w-12 place-items-center rounded-2xl transition-colors', p.music ? 'bg-white text-[#14113a]' : 'tt-glass text-white/60')}><Music size={20} /></button>
+        className={cn('grid h-12 w-12 place-items-center rounded-xl transition-colors', p.music ? 'bg-[#ffb627] text-[#1d160a]' : 'tt-glass text-[#f4ead0]/82')}><Music size={20} /></button>
       <button type="button" onClick={() => { setSfx(!p.sfx); onSound(); }} aria-pressed={p.sfx} title={t('Sound effects', 'Efectos de sonido')} aria-label={t('Sound effects', 'Efectos de sonido')}
-        className={cn('grid h-12 w-12 place-items-center rounded-2xl transition-colors', p.sfx ? 'bg-white text-[#14113a]' : 'tt-glass text-white/60')}>{p.sfx ? <Volume2 size={20} /> : <VolumeX size={20} />}</button>
+        className={cn('grid h-12 w-12 place-items-center rounded-xl transition-colors', p.sfx ? 'bg-[#ffb627] text-[#1d160a]' : 'tt-glass text-[#f4ead0]/82')}>{p.sfx ? <Volume2 size={20} /> : <VolumeX size={20} />}</button>
       <GameLangToggle className="h-12" />
-      <button type="button" onClick={onEnd} title={t('End game', 'Terminar juego')} aria-label={t('End game', 'Terminar juego')} className="tt-glass grid h-12 w-12 place-items-center rounded-2xl text-white/80 hover:text-white"><LogOut size={20} /></button>
+      <button type="button" onClick={onEnd} title={t('End game', 'Terminar juego')} aria-label={t('End game', 'Terminar juego')} className="tt-glass grid h-12 w-12 place-items-center text-[#f4ead0]/90 hover:text-[#f4ead0]"><LogOut size={20} /></button>
     </div>
   );
 }
@@ -140,37 +154,43 @@ function Lobby({ host }: { host: TruthsHost }) {
   return (
     <div className="absolute inset-0 grid grid-cols-[minmax(300px,380px)_1fr_minmax(320px,400px)] gap-6 px-6 pb-6">
       <div className="tt-glass tt-in flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <div className="text-[15px] font-bold text-white/70">{t('Scan or go to', 'Escanea o entra a')} <b className="text-white">{location.host}/truths</b></div>
-        <JoinQr path="/truths/join" code={host.code} size={230} label={t('Show the QR big', 'Mostrar el QR en grande')} />
-        <div>
-          <div className="text-[12px] font-extrabold tracking-[0.2em] text-white/50 uppercase">{t('Room code', 'Código de la sala')}</div>
-          <div className="text-[64px] leading-none font-black tracking-[0.16em] tabular-nums" style={{ textShadow: '0 0 30px rgba(179,136,255,.6)' }}>{host.code}</div>
+        <div className="tt-title text-[22px] text-[#ffb627]">{t('Tune in!', '¡Sintoniza!')}</div>
+        <div className="-mt-2 text-[16px] font-bold text-[#f4ead0]">{t('Scan or go to', 'Escanea o entra a')} <b className="text-[#ffd36b]">{location.host}/truths</b></div>
+        <div className="rounded-2xl border-[3px] border-[#14120c] bg-[#f7e9c3] p-1.5 shadow-[4px_4px_0_#14120c]"><JoinQr path="/truths/join" code={host.code} size={220} label={t('Show the QR big', 'Mostrar el QR en grande')} /></div>
+        <div className="w-full">
+          <div className="tt-label mb-1.5">{t('Room code', 'Código de la sala')}</div>
+          <div className="tt-crt tt-mono w-full py-1 text-[72px] leading-none tracking-[0.18em]">{host.code}</div>
         </div>
       </div>
       <div className="flex flex-col items-center justify-end pb-4 text-center">
-        <div className="tt-in max-w-[560px] text-[clamp(18px,2.2vw,26px)] leading-snug font-bold text-white/85" style={{ textShadow: '0 2px 20px #000' }}>
-          {t('Everyone writes truths and lies about themselves. Each sentence builds the sphere. Then the class votes: which one is the lie?', 'Cada uno escribe verdades y mentiras sobre sí mismo. Cada frase arma la esfera. Luego la clase vota: ¿cuál es la mentira?')}
-        </div>
-        <div className="mt-3 flex items-center gap-4 text-[17px] font-black">
-          <span style={{ color: TRUTH }}>+{WIN} {t('right', 'acierto')}</span>
-          <span style={{ color: LIE }}>{LOSE} {t('wrong', 'fallo')}</span>
+        <div className="flex items-end gap-3">
+          <Mascot mood="wave" size={104} />
+          <div className="tt-glass tt-in max-w-[520px] px-6 py-4 text-left">
+            <div className="text-[clamp(17px,1.8vw,22px)] leading-snug font-bold text-[#f4ead0]">
+              {t('Everyone writes truths and lies about themselves. Each sentence builds the sphere. Then the class votes: which one is the lie?', 'Cada uno escribe verdades y mentiras sobre sí mismo. Cada frase arma la esfera. Luego la clase vota: ¿cuál es la mentira?')}
+            </div>
+            <div className="tt-mono mt-2 flex items-center gap-5 text-[26px]">
+              <span style={{ color: TRUTH }}>+{WIN} {t('right', 'acierto')}</span>
+              <span style={{ color: LIE }}>{LOSE} {t('wrong', 'fallo')}</span>
+            </div>
+          </div>
         </div>
         <Btn className="mt-6 h-16 px-10 text-[22px]" disabled={list.length === 0} onClick={() => host.openWriting()}>
           <Sparkles size={24} /> {t('Start writing', 'Empezar a escribir')}
         </Btn>
-        {list.length === 0 && <div className="mt-3 text-[14px] font-bold text-white/55">{t('Waiting for students to join…', 'Esperando que entren los estudiantes…')}</div>}
+        {list.length === 0 && <div className="tt-mono mt-3 text-[22px] text-[#d9c79a] tt-ink">{t('Waiting for students to join…', 'Esperando que entren los estudiantes…')}</div>}
       </div>
       <div className="flex min-h-0 flex-col gap-4">
         <div className="tt-glass tt-in p-5">
-          <div className="mb-3 text-[13px] font-extrabold tracking-wider text-white/55 uppercase">{t('Each student writes', 'Cada estudiante escribe')}</div>
+          <div className="mb-3 tt-label">{t('Each student writes', 'Cada estudiante escribe')}</div>
           <Counter label={t('Truths', 'Verdades')} color={TRUTH} value={s.truths} min={LIMITS.truths[0]} max={LIMITS.truths[1]} onChange={(v) => host.configure({ truths: v })} />
           <Counter label={t('Lies', 'Mentiras')} color={LIE} value={s.lies} min={LIMITS.lies[0]} max={LIMITS.lies[1]} onChange={(v) => host.configure({ lies: v })} />
-          <div className="mt-2 text-[13px] font-semibold text-white/55">{rounds(s.truths, s.lies)}</div>
-          <div className="mt-4 mb-2 text-[13px] font-extrabold tracking-wider text-white/55 uppercase">{t('Time to vote', 'Tiempo para votar')}</div>
-          <div className="flex gap-1.5 rounded-2xl bg-white/6 p-1">
+          <div className="mt-2 text-[13px] font-semibold text-[#f4ead0]/70">{rounds(s.truths, s.lies)}</div>
+          <div className="mt-4 mb-2 tt-label">{t('Time to vote', 'Tiempo para votar')}</div>
+          <div className="flex gap-1.5 rounded-xl border-2 border-[#0a0c09] bg-black/40 p-1">
             {VOTE_CHOICES.map((v) => (
               <button key={v} type="button" onClick={() => host.configure({ voteS: v })} aria-pressed={s.voteS === v}
-                className={cn('h-10 flex-1 rounded-xl text-[15px] font-black transition-colors', s.voteS === v ? 'bg-white text-[#14113a]' : 'text-white/70 hover:bg-white/10')}>{v}s</button>
+                className={cn('tt-mono h-10 flex-1 rounded-lg text-[24px] transition-colors', s.voteS === v ? 'bg-[#ffb627] text-[#1d160a]' : 'text-[#f4ead0]/90 hover:bg-white/10')}>{v}s</button>
             ))}
           </div>
         </div>
@@ -186,13 +206,13 @@ function rounds(truths: number, lies: number) {
     : t(`${per} rounds per student, 2 truths + 1 lie each.`, `${per} rondas por estudiante, 2 verdades + 1 mentira cada una.`);
 }
 function Counter({ label, color, value, min, max, onChange }: { label: string; color: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
-  const b = 'grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[22px] font-black hover:bg-white/18 disabled:opacity-25';
+  const b = 'tt-btn tt-btn-ghost grid h-10 w-10 place-items-center text-[20px] disabled:opacity-25';
   return (
     <div className="flex items-center gap-3 py-1.5">
       <span className="h-3.5 w-3.5 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
-      <span className="flex-1 text-[18px] font-extrabold">{label}</span>
+      <span className="flex-1 text-[19px] font-black">{label}</span>
       <button type="button" className={b} disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={`${label} −`}>−</button>
-      <span className="w-8 text-center text-[24px] font-black tabular-nums" aria-live="polite">{value}</span>
+      <span className="tt-crt tt-mono w-12 text-center text-[30px] leading-[1.15]" aria-live="polite">{value}</span>
       <button type="button" className={b} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`${label} +`}>+</button>
     </div>
   );
@@ -202,21 +222,21 @@ function Players({ host, className, showSent }: { host: TruthsHost; className?: 
   const list = host.list;
   return (
     <div className={cn('tt-glass flex flex-col p-4', className)}>
-      <div className="mb-2 flex items-center justify-between px-1 text-[13px] font-extrabold tracking-wider text-white/55 uppercase">
+      <div className="mb-2 flex items-center justify-between px-1 tt-label">
         <span>{t('Students', 'Estudiantes')}</span>
         <span className="tabular-nums">{showSent ? `${host.authors.length}/${list.length}` : list.length}</span>
       </div>
       <div className="tt-scroll -mr-2 min-h-0 flex-1 pr-2">
-        {list.length === 0 && <div className="py-6 text-center text-[14px] font-semibold text-white/45">{t('Nobody yet', 'Nadie todavía')}</div>}
+        {list.length === 0 && <div className="py-6 text-center text-[14px] font-semibold text-[#f4ead0]/70">{t('Nobody yet', 'Nadie todavía')}</div>}
         <ul className="grid gap-1">
           {list.map((p) => (
-            <li key={p.peer} className="group tt-pop flex items-center gap-2.5 rounded-2xl px-2 py-1.5 hover:bg-white/6">
+            <li key={p.peer} className="group tt-pop flex items-center gap-2.5 rounded-2xl px-2 py-1.5 hover:bg-black/30">
               <Avatar name={p.name} color={colorOf(p.color)} size={30} dim={!p.online} />
-              <span className={cn('min-w-0 flex-1 truncate text-[16px] font-bold', !p.online && 'text-white/40')}>{p.name}</span>
+              <span className={cn('min-w-0 flex-1 truncate text-[17px] font-extrabold text-[#f4ead0]', !p.online && 'text-[#f4ead0]/50 line-through decoration-2')}>{p.name}</span>
               {showSent && (p.sentAt
                 ? <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: TRUTH }} title={t('Sent', 'Enviado')}><Check size={15} strokeWidth={3.5} className="text-[#032217]" /></span>
                 : <span className="h-2 w-2 animate-pulse rounded-full bg-white/40" title={t('Writing…', 'Escribiendo…')} />)}
-              <button type="button" onClick={() => { if (confirm(t(`Remove ${p.name}?`, `¿Sacar a ${p.name}?`))) host.kick(p.peer); }} className="grid h-7 w-7 place-items-center rounded-lg text-white/0 group-hover:text-white/60 hover:bg-white/10 focus:text-white/60" aria-label={t(`Remove ${p.name}`, `Sacar a ${p.name}`)}><X size={15} /></button>
+              <button type="button" onClick={() => { if (confirm(t(`Remove ${p.name}?`, `¿Sacar a ${p.name}?`))) host.kick(p.peer); }} className="grid h-7 w-7 place-items-center rounded-lg text-[#f4ead0]/70 group-hover:text-[#f4ead0]/82 hover:bg-white/10 focus:text-[#f4ead0]/82" aria-label={t(`Remove ${p.name}`, `Sacar a ${p.name}`)}><X size={15} /></button>
             </li>
           ))}
         </ul>
@@ -235,33 +255,36 @@ function Writing({ host }: { host: TruthsHost }) {
     <div className="absolute inset-0 grid grid-cols-[minmax(280px,340px)_1fr_minmax(280px,340px)] gap-6 px-6 pb-6">
       <Players host={host} showSent className="tt-in min-h-0" />
       <div className="flex flex-col items-center justify-between pt-2 text-center">
-        <div className="tt-in rounded-full bg-black/35 px-6 py-2 text-[clamp(18px,2vw,24px)] font-extrabold backdrop-blur" style={{ textShadow: '0 2px 12px #000' }}>
+        <div className="tt-glass tt-in px-6 py-2.5 text-[clamp(18px,2vw,24px)] font-black">
           {t('Write on your phone:', 'Escribe en tu celular:')} <span style={{ color: TRUTH }}>{host.set.truths} {t(host.set.truths === 1 ? 'truth' : 'truths', host.set.truths === 1 ? 'verdad' : 'verdades')}</span> + <span style={{ color: LIE }}>{host.set.lies} {t(host.set.lies === 1 ? 'lie' : 'lies', host.set.lies === 1 ? 'mentira' : 'mentiras')}</span>
         </div>
         <div className="w-full max-w-[560px]">
-          <div className="mb-2 flex items-end justify-between text-[15px] font-extrabold">
-            <span className="text-white/70">{t('Sentences on the sphere', 'Frases en la esfera')}</span>
-            <span className="text-[30px] font-black tabular-nums">{filled}<span className="text-white/40">/{expected}</span></span>
+          <div className="tt-glass px-5 pt-3 pb-4">
+          <div className="mb-2 flex items-end justify-between">
+            <span className="tt-label">{t('Sentences on the sphere', 'Frases en la esfera')}</span>
+            <span className="tt-mono text-[40px] leading-none text-[#b6ffc8]">{filled}<span className="text-[#f4ead0]/60">/{expected}</span></span>
           </div>
-          <div className="h-3 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${k * 100}%`, background: 'linear-gradient(90deg,#4cc9ff,#b388ff,#ff5ec4,#ffb020)', boxShadow: '0 0 18px rgba(179,136,255,.7)' }} />
+          <div className="tt-crt h-5 p-[3px]">
+            <div className="h-full rounded-[5px] transition-[width] duration-700" style={{ width: `${k * 100}%`, background: 'repeating-linear-gradient(90deg,#4ef28b 0 14px,#2bb862 14px 16px)', boxShadow: '0 0 12px rgba(78,242,139,.6)' }} />
+          </div>
           </div>
           <div className="mt-5 flex flex-col items-center gap-2">
             {ig > 0
-              ? <div className="tt-pop text-[22px] font-black" style={{ color: '#f9f871' }}>{t('Everybody is in! Lighting up in', '¡Ya están todos! Se enciende en')} {Math.ceil(ig / 1000)}…</div>
+              ? <div className="tt-pop tt-title tt-grad text-[24px]">{t('Everybody is in! Lighting up in', '¡Ya están todos! Se enciende en')} {Math.ceil(ig / 1000)}…</div>
               : <Btn className="h-14 px-8 text-[19px]" disabled={authors === 0} onClick={() => host.ignite()}><Sparkles size={22} /> {t('Light up the sphere', 'Encender la esfera')}</Btn>}
-            <div className="text-[13.5px] font-semibold text-white/55">
+            <div className="tt-ink text-[15px] font-bold text-[#f4ead0]/90">
               {authors < total ? t(`${total - authors} still writing. Late sentences join at the end.`, `${total - authors} aún escriben. Las frases tardías entran al final.`) : t('It lights up by itself when everybody has sent.', 'Se enciende sola cuando todos envían.')}
             </div>
           </div>
         </div>
       </div>
-      <div className="flex flex-col justify-end">
+      <div className="flex flex-col justify-between">
+        <Mascot mood="think" size={92} say={t('Write your truths… and one sneaky lie!', 'Escribe tus verdades… ¡y una mentira bien escondida!')} />
         <div className="tt-glass tt-in p-5">
-          <div className="text-[13px] font-extrabold tracking-wider text-white/55 uppercase">{t('Join late?', '¿Llegaste tarde?')}</div>
+          <div className="tt-label">{t('Join late?', '¿Llegaste tarde?')}</div>
           <div className="mt-2 flex items-center gap-4">
-            <JoinQr path="/truths/join" code={host.code} size={110} label={t('Show the QR big', 'Mostrar el QR en grande')} />
-            <div className="text-[44px] font-black tracking-[0.14em] tabular-nums">{host.code}</div>
+            <div className="rounded-xl border-[3px] border-[#14120c] bg-[#f7e9c3] p-1"><JoinQr path="/truths/join" code={host.code} size={104} label={t('Show the QR big', 'Mostrar el QR en grande')} /></div>
+            <div className="tt-crt tt-mono flex-1 py-1 text-center text-[48px] leading-none tracking-[0.15em]">{host.code}</div>
           </div>
         </div>
       </div>
@@ -277,14 +300,14 @@ function Spinning({ host }: { host: TruthsHost }) {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-between pb-10">
       <div key={r.n} className="tt-pop flex flex-col items-center gap-3 pt-2">
-        <div className="rounded-full bg-black/40 px-4 py-1 text-[15px] font-extrabold tracking-[0.2em] text-white/75 uppercase backdrop-blur">{t('Round', 'Ronda')} {r.n} / {r.of}</div>
-        <div className="flex items-center gap-3 rounded-full px-5 py-2 backdrop-blur" style={{ background: `${c}26`, boxShadow: `0 0 0 2px ${c}88, 0 0 40px ${c}55` }}>
-          <Avatar name={r.authorName} color={c} size={44} />
-          <span className="text-[clamp(26px,3.2vw,40px)] font-black">{r.authorName}</span>
+        <div className="tt-crt tt-mono px-4 text-[26px] leading-[1.2] tracking-[0.15em] uppercase">{t('Round', 'Ronda')} {r.n} / {r.of}</div>
+        <div className="tt-glass flex items-center gap-3 py-2 pr-6 pl-3" style={{ borderColor: c }}>
+          <Avatar name={r.authorName} color={c} size={48} />
+          <span className="tt-title text-[clamp(24px,3vw,38px)]">{r.authorName}</span>
         </div>
       </div>
-      <div className="tt-in text-[clamp(20px,2.4vw,30px)] font-black tracking-tight text-white/90" style={{ textShadow: '0 2px 20px #000', animationDelay: '.4s' }}>
-        {t('Phones ready… find the lie!', 'Celulares listos… ¡encuentra la mentira!')}
+      <div className="tt-in flex items-end gap-2" style={{ animationDelay: '.4s' }}>
+        <Mascot mood="wow" size={100} say={t('Charging the atomic sphere… phones ready!', 'Cargando la esfera atómica… ¡celulares listos!')} />
       </div>
     </div>
   );
@@ -302,15 +325,16 @@ function Round({ host }: { host: TruthsHost }) {
   return (
     <div className="absolute inset-0 flex flex-col px-8 pb-6">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-3 rounded-full bg-black/35 py-1.5 pr-5 pl-1.5 backdrop-blur" style={{ boxShadow: `0 0 0 1.5px ${c}77` }}>
-          <Avatar name={r.authorName} color={c} size={40} />
+        <div className="tt-glass flex items-center gap-3 py-1.5 pr-5 pl-2" style={{ borderColor: c }}>
+          <Avatar name={r.authorName} color={c} size={42} />
           <div className="leading-tight">
-            <div className="text-[12px] font-extrabold tracking-[0.18em] text-white/55 uppercase">{t('Round', 'Ronda')} {r.n}/{r.of}</div>
-            <div className="text-[22px] font-black">{r.authorName}</div>
+            <div className="tt-label">{t('Round', 'Ronda')} {r.n}/{r.of}</div>
+            <div className="text-[23px] font-black text-[#f4ead0]">{r.authorName}</div>
           </div>
         </div>
-        <div className="flex-1 text-center">
-          <div key={host.phase} className="tt-pop tt-title text-[clamp(30px,4vw,56px)]" style={{ textShadow: '0 4px 30px rgba(0,0,0,.6)' }}>
+        <div className="flex flex-1 items-center justify-center gap-2">
+          <Mascot mood={revealing ? 'happy' : 'sly'} size={58} />
+          <div key={host.phase} className="tt-pop tt-title tt-grad text-[clamp(28px,3.6vw,52px)]">
             {revealing ? <span style={{ color: LIE }}>{t('This was the lie!', '¡Esta era la mentira!')}</span> : t('Which one is the lie?', '¿Cuál es la mentira?')}
           </div>
         </div>
@@ -334,9 +358,9 @@ function Round({ host }: { host: TruthsHost }) {
 }
 function VotedDots({ voted, voters }: { voted: number; voters: number }) {
   return (
-    <div className="tt-glass rounded-2xl px-4 py-2 text-center">
-      <div className="text-[30px] leading-none font-black tabular-nums">{voted}<span className="text-white/40">/{voters}</span></div>
-      <div className="mt-1 text-[11.5px] font-extrabold tracking-wider text-white/55 uppercase">{t('voted', 'votaron')}</div>
+    <div className="tt-glass px-3 py-2 text-center">
+      <div className="tt-crt tt-mono px-3 text-[40px] leading-[1.05]">{voted}<span className="opacity-60">/{voters}</span></div>
+      <div className="mt-1 tt-label">{t('voted', 'votaron')}</div>
     </div>
   );
 }
@@ -349,26 +373,27 @@ function Card({ i, text, reveal, lie, votes, who, totalVotes }: { i: number; tex
   return (
     <div className="tt-card tt-card-in flex h-full max-h-[460px] min-h-[260px] flex-col p-6" style={{
       animationDelay: `${0.12 + i * 0.22}s`,
-      background: `linear-gradient(165deg, ${col}2e, rgba(10,10,36,.82) 55%)`,
-      boxShadow: `0 0 0 2px ${col}${reveal && !lie ? '66' : 'cc'}, 0 24px 60px rgba(0,0,0,.45), 0 0 ${reveal && lie ? 80 : 40}px ${col}${reveal && lie ? '88' : '44'}`,
-      backdropFilter: 'blur(14px)', transform: reveal && lie ? 'scale(1.04)' : reveal ? 'scale(.97)' : undefined, opacity: reveal && !lie ? 0.88 : 1,
+      background: `linear-gradient(180deg, ${col}33 0, ${col}10 70px, #1d2019 70px, #151813 100%)`,
+      border: '3px solid #14120c',
+      boxShadow: `inset 0 0 0 2px ${col}${reveal && !lie ? '77' : 'dd'}, 6px 6px 0 #14120c, 0 24px 60px rgba(0,0,0,.5), 0 0 ${reveal && lie ? 70 : 0}px ${col}88`,
+      transform: reveal && lie ? 'scale(1.04)' : reveal ? 'scale(.97)' : undefined, opacity: reveal && !lie ? 0.88 : 1,
       transition: 'transform .6s cubic-bezier(.2,1.2,.4,1), box-shadow .6s, opacity .6s, background .6s',
     }}>
       <div className="flex items-center justify-between">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl text-[30px] font-black text-[#0b0b22]" style={{ background: o.c, boxShadow: `0 0 24px ${o.glow}` }}>{o.letter}</span>
-        {reveal && <span className="tt-stamp rounded-xl border-[3px] px-3 py-1 text-[22px] font-black tracking-[0.12em]" style={{ color: col, borderColor: col, textShadow: `0 0 16px ${col}` }}>{lie ? t('LIE', 'MENTIRA') : t('TRUE', 'VERDAD')}</span>}
+        <span className="tt-title grid h-14 w-14 place-items-center rounded-xl border-[3px] border-[#14120c] text-[30px] text-[#14120c]" style={{ background: o.c, boxShadow: `3px 3px 0 #14120c, 0 0 20px ${o.glow}` }}>{o.letter}</span>
+        {reveal && <span className="tt-stamp tt-title rounded-lg border-[4px] bg-black/40 px-3 py-1 text-[22px]" style={{ color: col, borderColor: col }}>{lie ? t('LIE', 'MENTIRA') : t('TRUE', 'VERDAD')}</span>}
       </div>
       <div className="flex flex-1 items-center py-4">
-        <p className="font-extrabold text-balance" style={{ fontSize: big, lineHeight: 1.18, textShadow: '0 2px 14px rgba(0,0,0,.5)' }}>{text}</p>
+        <p className="font-extrabold text-balance text-[#f7eed6]" style={{ fontSize: big, lineHeight: 1.18 }}>{text}</p>
       </div>
       {reveal && (
         <div className="tt-in" style={{ animationDelay: '.3s' }}>
           <div className="mb-1.5 flex items-center justify-between text-[15px] font-black">
             <span style={{ color: col }}>{votes} {t(votes === 1 ? 'vote' : 'votes', votes === 1 ? 'voto' : 'votos')}</span>
-            <span className="text-white/50 tabular-nums">{Math.round(pct * 100)}%</span>
+            <span className="text-[#f4ead0]/70 tabular-nums">{Math.round(pct * 100)}%</span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: col, boxShadow: `0 0 12px ${col}`, transition: 'width 1s cubic-bezier(.2,.8,.2,1) .4s' }} /></div>
-          {who.length > 0 && <div className="mt-2 line-clamp-2 text-[13.5px] font-bold text-white/70">{who.slice(0, 12).join(' · ')}{who.length > 12 ? ` +${who.length - 12}` : ''}</div>}
+          <div className="tt-crt h-3.5 p-[2px]"><div className="h-full rounded-full" style={{ width: `${pct * 100}%`, background: col, boxShadow: `0 0 12px ${col}`, transition: 'width 1s cubic-bezier(.2,.8,.2,1) .4s' }} /></div>
+          {who.length > 0 && <div className="mt-2 line-clamp-2 text-[15px] font-bold text-[#f4ead0]">{who.slice(0, 12).join(' · ')}{who.length > 12 ? ` +${who.length - 12}` : ''}</div>}
         </div>
       )}
     </div>
@@ -385,17 +410,17 @@ function RevealBar({ host }: { host: TruthsHost }) {
       <div className="tt-glass tt-in flex flex-1 items-center gap-2 overflow-hidden px-4 py-2.5">
         <Trophy size={20} className="shrink-0 text-[#ffd166]" />
         {top.map((p, i) => (
-          <div key={p.peer} className="flex min-w-0 items-center gap-1.5 rounded-xl bg-white/6 py-1 pr-3 pl-1">
-            <span className="w-5 text-center text-[13px] font-black text-white/50">{i + 1}</span>
+          <div key={p.peer} className="flex min-w-0 items-center gap-1.5 rounded-lg border border-[#0a0c09] bg-black/35 py-1 pr-3 pl-1">
+            <span className="w-5 text-center text-[13px] font-black text-[#f4ead0]/70">{i + 1}</span>
             <Avatar name={p.name} color={colorOf(p.color)} size={26} />
-            <span className="max-w-[110px] truncate text-[15px] font-extrabold">{p.name}</span>
-            <span className="text-[15px] font-black tabular-nums">{p.score}</span>
+            <span className="max-w-[120px] truncate text-[16px] font-black text-[#f4ead0]">{p.name}</span>
+            <span className="tt-mono text-[22px] leading-none text-[#b6ffc8]">{p.score}</span>
             {p.delta !== 0 && <span className="tt-pop text-[13px] font-black" style={{ color: p.delta > 0 ? TRUTH : LIE }}>{p.delta > 0 ? '+' : ''}{p.delta}</span>}
           </div>
         ))}
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <div className="mr-1 text-right text-[13px] leading-tight font-bold text-white/65">
+        <div className="tt-glass mr-1 px-3 py-1.5 text-right text-[14px] leading-tight font-bold text-[#f4ead0]">
           <div><span style={{ color: TRUTH }}>{winners}</span> {t('found it', 'acertaron')} · <span style={{ color: LIE }}>{losers}</span> {t('missed', 'fallaron')}</div>
           <div>{host.hold ? t('Paused', 'En pausa') : host.isLast ? t(`Podium in ${next}s`, `Podio en ${next}s`) : t(`Next round in ${next}s`, `Siguiente ronda en ${next}s`)}</div>
         </div>
@@ -417,6 +442,7 @@ function Podium({ host, onEnd }: { host: TruthsHost; onEnd: () => void }) {
     <div className="absolute inset-0 flex flex-col items-center px-8 pb-6">
       <Confetti />
       <div className="tt-pop tt-title tt-grad mt-1 text-[clamp(36px,4.6vw,64px)]">{t('Champions', 'Campeones')}</div>
+      <Mascot mood="party" size={110} say={t('Atomic champions!', '¡Campeones atómicos!')} className="absolute bottom-6 left-6" />
       <div className="flex flex-1 items-end justify-center gap-5 pb-4">
         {order.map((p, k) => {
           if (!p) return <div key={k} className="w-[220px]" />;
@@ -424,9 +450,9 @@ function Podium({ host, onEnd }: { host: TruthsHost; onEnd: () => void }) {
           return (
             <div key={p.peer} className="tt-card-in flex w-[220px] flex-col items-center" style={{ animationDelay: `${[0.5, 0.9, 0.2][k]}s` }}>
               <Avatar name={p.name} color={colorOf(p.color)} size={place === 1 ? 86 : 68} />
-              <div className="mt-2 max-w-full truncate text-[clamp(20px,2vw,28px)] font-black">{p.name}</div>
-              <div className="text-[22px] font-black tabular-nums" style={{ color: PC[k] }}>{p.score}</div>
-              <div className="mt-2 grid w-full place-items-start justify-center rounded-t-[22px] pt-3 text-[56px] font-black" style={{ height: H[k], background: `linear-gradient(180deg, ${PC[k]}55, ${PC[k]}14)`, boxShadow: `inset 0 0 0 2px ${PC[k]}88, 0 0 50px ${PC[k]}33`, color: PC[k] }}>{place}</div>
+              <div className="tt-glass mt-2 max-w-full truncate px-3 py-1 text-[clamp(19px,1.9vw,26px)] font-black">{p.name}</div>
+              <div className="tt-mono mt-1 text-[34px] leading-none tt-ink" style={{ color: PC[k] }}>{p.score}</div>
+              <div className="tt-title mt-2 grid w-full place-items-start justify-center rounded-t-[14px] border-[3px] border-b-0 border-[#14120c] pt-3 text-[56px]" style={{ height: H[k], background: `linear-gradient(180deg, ${PC[k]}, ${PC[k]}aa 40%, #2d3128)`, color: '#14120c' }}>{place}</div>
             </div>
           );
         })}
@@ -434,8 +460,8 @@ function Podium({ host, onEnd }: { host: TruthsHost; onEnd: () => void }) {
       {rank.length > 3 && (
         <div className="tt-glass tt-in mb-4 flex max-w-[1100px] flex-wrap justify-center gap-2 px-4 py-3" style={{ animationDelay: '1.2s' }}>
           {rank.slice(3, 23).map((p, i) => (
-            <span key={p.peer} className="flex items-center gap-1.5 rounded-xl bg-white/6 py-1 pr-3 pl-1 text-[14.5px] font-bold">
-              <span className="w-6 text-center text-white/45">{i + 4}</span><Avatar name={p.name} color={colorOf(p.color)} size={22} />{p.name} <b className="tabular-nums">{p.score}</b>
+            <span key={p.peer} className="flex items-center gap-1.5 rounded-lg bg-black/35 py-1 pr-3 pl-1 text-[15px] font-bold text-[#f4ead0]">
+              <span className="w-6 text-center text-[#f4ead0]/70">{i + 4}</span><Avatar name={p.name} color={colorOf(p.color)} size={22} />{p.name} <b className="tabular-nums">{p.score}</b>
             </span>
           ))}
         </div>
@@ -453,4 +479,24 @@ function CssSphere({ filled, expected, phase }: { filled: number; expected: numb
   const k = phase === 'write' ? Math.min(1, filled / Math.max(1, expected)) : phase === 'lobby' ? 0.12 : 1;
   const style = useMemo(() => ({ width: 'min(46vh,40vw)', height: 'min(46vh,40vw)', opacity: 0.25 + k * 0.75, animationDuration: phase === 'spin' ? '0.6s' : '8s', filter: `saturate(${0.3 + k}) brightness(${0.6 + k * 0.6})` }), [k, phase]);
   return <div className="pointer-events-none absolute inset-0 grid place-items-center"><div className="tt-orb relative" style={style} /></div>;
+}
+
+/* ------------------------------------------------------------------ add players mid-game */
+function AddPlayers({ code, onClose }: { code: string; onClose: () => void }) {
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [onClose]);
+  return (
+    <div className="absolute inset-0 z-50 grid place-items-center bg-black/75 p-6" onClick={onClose} role="dialog" aria-modal aria-label={t('Add players', 'Agregar jugadores')}>
+      <div className="tt-glass tt-pop flex items-center gap-8 p-8" onClick={(e) => e.stopPropagation()}>
+        <div className="rounded-2xl border-[3px] border-[#14120c] bg-[#f7e9c3] p-2 shadow-[6px_6px_0_#14120c]"><JoinQr path="/truths/join" code={code} size={340} label={t('Show the QR big', 'Mostrar el QR en grande')} /></div>
+        <div className="flex max-w-[420px] flex-col gap-4">
+          <div className="tt-title tt-grad text-[40px]">{t('Join the game!', '¡Únete al juego!')}</div>
+          <div className="text-[19px] font-bold text-[#f4ead0]">{t('Scan the QR or go to', 'Escanea el QR o entra a')} <b className="text-[#ffd36b]">{location.host}/truths</b></div>
+          <div className="tt-crt tt-mono py-1 text-center text-[88px] leading-none tracking-[0.18em]">{code}</div>
+          <div className="text-[16px] font-semibold text-[#f4ead0]/90">{t('New players write their sentences now. Their rounds are added at the end, and they vote in the rounds that are left.', 'Los nuevos escriben sus frases ya. Sus rondas se suman al final y votan en las rondas que faltan.')}</div>
+          <Mascot mood="wave" size={80} say={t('The more, the better!', '¡Entre más, mejor!')} />
+          <Btn className="self-start" onClick={onClose}><Check size={18} /> {t('Done', 'Listo')}</Btn>
+        </div>
+      </div>
+    </div>
+  );
 }

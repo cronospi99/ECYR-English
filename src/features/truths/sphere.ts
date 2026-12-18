@@ -78,9 +78,11 @@ export class Sphere {
   private reformAt = 0;     // >0 while pulling back together
   private last = now();
 
-  constructor(private host: HTMLElement, opts: { reduced?: boolean; low?: boolean } = {}) {
+  private lite: boolean;
+  constructor(private host: HTMLElement, opts: { reduced?: boolean; low?: boolean; lite?: boolean } = {}) {
     this.reduced = !!opts.reduced;
-    this.N = opts.low ? 760 : 1400;
+    this.lite = !!opts.lite;
+    this.N = opts.lite ? 520 : opts.low ? 760 : 1400;
     const N = this.N;
     this.home = new Float32Array(N * 3); this.from = new Float32Array(N * 3); this.shard = new Float32Array(N * 3);
     this.claimed = new Uint8Array(N); this.landAt = new Float64Array(N); this.fillAt = new Float64Array(N); this.stagger = new Float32Array(N);
@@ -90,21 +92,22 @@ export class Sphere {
     this.ok = true;
     this.renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; this.dispose(); this.onFail?.(); });
     const r = this.renderer;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.low ? 1.25 : 2));
-    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
-    r.setClearColor('#05061a');
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.low || opts.lite ? 1.5 : 2));
+    r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0; // keeps tile colours true (ACES washed them to white)
+    r.setClearColor('#0b0f0c');
     r.domElement.style.display = 'block'; r.domElement.style.width = '100%'; r.domElement.style.height = '100%';
     host.appendChild(r.domElement);
     const pmrem = new THREE.PMREMGenerator(r);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.scene.environmentIntensity = 0.5;
     pmrem.dispose();
-    this.scene.fog = new THREE.FogExp2('#05061a', 0.02);
+    this.scene.fog = new THREE.FogExp2('#0b0f0c', 0.02);
     this.camera.position.set(0, 0, 7.2);
 
     try {
       this.buildTiles();
       this.buildScene();
-      this.setupPost();
+      if (!this.lite) this.setupPost();
       this.resize();
     } catch (e) { console.error('[truths] sphere setup failed', e); this.ok = false; this.renderer.dispose(); this.renderer.domElement.remove(); return; }
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host);
@@ -131,7 +134,7 @@ export class Sphere {
     const s = Math.sqrt((4 * Math.PI * R * R) / N / 2.598) * 0.9;
     const geo = new THREE.CylinderGeometry(s, s * 0.86, s * 0.42, 6, 1);
     geo.translate(0, s * 0.21, 0);
-    this.mat = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.35, roughness: 0.22, envMapIntensity: 1.1 });
+    this.mat = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 0.08, roughness: 0.34, envMapIntensity: 0.6 });
     const glow = this.glowU;
     this.mat.onBeforeCompile = (sh) => {
       sh.uniforms.uGlow = glow;
@@ -153,15 +156,16 @@ export class Sphere {
 
   private buildScene() {
     const s = this.scene;
-    s.add(new THREE.AmbientLight('#8fa0ff', 0.35));
-    const key = new THREE.DirectionalLight('#ffffff', 1.6); key.position.set(3, 4, 5); s.add(key);
-    const rim = new THREE.PointLight('#c77dff', 30, 20); rim.position.set(-4, -2, -3); s.add(rim);
-    const rim2 = new THREE.PointLight('#4cc9ff', 26, 20); rim2.position.set(4, 1, -2); s.add(rim2);
+    s.add(new THREE.HemisphereLight('#dfe4ff', '#2a2050', 0.9));
+    const key = new THREE.DirectionalLight('#ffffff', 1.7); key.position.set(3, 4, 5); s.add(key);
+    const fill = new THREE.DirectionalLight('#ffffff', 0.45); fill.position.set(-4, -1, 3); s.add(fill);
+    const rim = new THREE.PointLight('#c77dff', 12, 20); rim.position.set(-4, -2, -3); s.add(rim);
+    const rim2 = new THREE.PointLight('#4cc9ff', 10, 20); rim2.position.set(4, 1, -2); s.add(rim2);
     this.ball.rotation.x = 0.35;
     s.add(this.ball);
     this.core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.955, 48, 32), new THREE.MeshBasicMaterial({ color: '#070a24' }));
     this.ball.add(this.core);
-    this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(170,120,255,.45)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.25 }));
+    this.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(170,120,255,.45)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.08 }));
     this.halo.scale.setScalar(R * 5.2); this.halo.position.z = -0.6; s.add(this.halo);
     this.flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(255,240,220,.6)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
     this.flash.position.z = 0.4; s.add(this.flash);
@@ -175,12 +179,12 @@ export class Sphere {
     for (let i = 0; i < n; i++) {
       const r = 14 + Math.random() * 30, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
       p.set([r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), -Math.abs(r * Math.cos(ph)) - 4], i * 3);
-      tint.setHSL(0.55 + Math.random() * 0.35, 0.6, 0.6 + Math.random() * 0.4); c.set([tint.r, tint.g, tint.b], i * 3);
+      tint.setHSL(0.08 + Math.random() * 0.1, 0.45, 0.65 + Math.random() * 0.3); c.set([tint.r, tint.g, tint.b], i * 3);
     }
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(p, 3)); sg.setAttribute('color', new THREE.BufferAttribute(c, 3));
     this.stars = new THREE.Points(sg, new THREE.PointsMaterial({ size: 0.09, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, sizeAttenuation: true }));
     s.add(this.stars);
-    [['rgba(120,60,255,.55)', 'rgba(80,30,200,.18)', -6, 2.5, 16], ['rgba(0,180,255,.45)', 'rgba(0,90,200,.14)', 7, -3, 14], ['rgba(255,60,160,.38)', 'rgba(150,20,120,.12)', 4, 4.5, 11]].forEach(([a, b, x, y, sc]) => {
+    [['rgba(255,170,60,.40)', 'rgba(200,110,30,.14)', -6, 2.5, 16], ['rgba(40,200,170,.36)', 'rgba(20,120,100,.12)', 7, -3, 14], ['rgba(255,90,58,.30)', 'rgba(150,40,20,.10)', 4, 4.5, 11]].forEach(([a, b, x, y, sc]) => {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(a as string, b as string), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.9 }));
       sp.position.set(x as number, y as number, -12); sp.scale.setScalar(sc as number); s.add(sp); this.nebulas.push(sp);
     });
@@ -190,7 +194,7 @@ export class Sphere {
     try {
       const c = new EffectComposer(this.renderer);
       c.addPass(new RenderPass(this.scene, this.camera));
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.55, 0.55);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.25, 0.4, 0.82); // only the brightest parts glow
       c.addPass(this.bloom);
       c.addPass(new OutputPass());
       this.composer = c;
@@ -257,7 +261,7 @@ export class Sphere {
     for (let i = 0; i < N; i++) {
       if (this.claimed[i]) continue;
       this.claimed[i] = 1;
-      this.col[i]!.set(src[Math.floor(Math.random() * src.length)]!).multiplyScalar(0.85);
+      this.col[i]!.set(src[Math.floor(Math.random() * src.length)]!);
       this.fillAt[i] = start + (1 - h[i * 3 + 1]!) * 0.55 + Math.random() * 0.15;
     }
   }
@@ -291,22 +295,22 @@ export class Sphere {
   private frame() {
     const t = now(), dt = Math.min(0.05, t - this.last); this.last = t;
     const el = t - this.t0, red = this.reduced;
-    let glow = 0.28, bloom = 0.7, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0, shake = 0, haloOp = 0.22;
+    let glow = 0.06, bloom = 0.22, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0, shake = 0, haloOp = 0.07;
 
-    if (this.m === 'idle') { glow = 0.22; bloom = 0.6; }
-    else if (this.m === 'form') { glow = 0.42; bloom = 0.8; targetSpeed = 0.22; }
+    if (this.m === 'idle') { glow = 0.05; bloom = 0.2; }
+    else if (this.m === 'form') { glow = 0.08; bloom = 0.25; targetSpeed = 0.22; }
     else if (this.m === 'spin') {
       const p = clamp01(el / (this.spinMs / 1000));
       const e = p ** 2.2;
-      glow = 0.5 + e * 2.4; bloom = 0.85 + e * 1.35; coreK = easeInOut(clamp01(p * 1.15)); ringK = clamp01((p - 0.1) * 1.6);
+      glow = 0.1 + e * 1.3; bloom = 0.28 + e * 1.05; coreK = easeInOut(clamp01(p * 1.15)); ringK = clamp01((p - 0.1) * 1.6);
       targetSpeed = 0.3 + e * (red ? 2.2 : 9.5);
       wob = p > 0.78 ? ((p - 0.78) / 0.22) ** 1.5 * (red ? 0.05 : 0.2) : 0;
       shake = !red && p > 0.82 ? (p - 0.82) * 0.25 : 0;
-      haloOp = 0.25 + e * 0.55;
+      haloOp = 0.08 + e * 0.4;
     } else if (this.m === 'halo') {
       const k = clamp01(el / 1.2);
-      glow = 3.2 - easeOutCubic(k) * 2.55; bloom = 2.4 - easeOutCubic(k) * 1.55; targetSpeed = 0.08; haloOp = 0.6 - k * 0.4;
-    } else if (this.m === 'show') { glow = 1.05; bloom = 1.15; targetSpeed = 0.55; coreK = 0.55; ringK = 0.7; haloOp = 0.5; }
+      glow = 1.5 - easeOutCubic(k) * 1.42; bloom = 1.35 - easeOutCubic(k) * 1.15; targetSpeed = 0.08; haloOp = 0.4 - k * 0.34;
+    } else if (this.m === 'show') { glow = 0.16; bloom = 0.4; targetSpeed = 0.45; coreK = 0; ringK = 0.55; haloOp = 0.12; }
 
     // smooth the spin speed (the burst brakes hard)
     const sp = this.m === 'halo' ? 0.6 : 2.2;
@@ -333,7 +337,7 @@ export class Sphere {
     this.camera.position.y = Math.cos(t * 0.13) * 0.12 + (shake ? (Math.random() - 0.5) * shake : 0);
     this.camera.lookAt(0, 0, 0);
     this.stars.rotation.y += dt * 0.006;
-    this.nebulas.forEach((n, i) => { (n.material as THREE.SpriteMaterial).opacity = 0.75 + Math.sin(t * 0.3 + i * 2) * 0.15; });
+    this.nebulas.forEach((n, i) => { (n.material as THREE.SpriteMaterial).opacity = 0.42 + Math.sin(t * 0.3 + i * 2) * 0.1; });
 
     // tiles
     const N = this.N, h = this.home, fr = this.from, sh = this.shard, colors = this.mesh.instanceColor!.array as Float32Array;
@@ -350,13 +354,13 @@ export class Sphere {
       if (la) {
         const k = (t - la) / 0.75;
         if (k < 0) { s = 0; }
-        else if (k < 1) { const e = easeOutBack(k); this.pos.lerpVectors(this.pos.clone().set(fr[i * 3]!, fr[i * 3 + 1]!, fr[i * 3 + 2]!), this.pos, Math.min(1, e)); this.pos.multiplyScalar(e > 1 ? 1 + (e - 1) * 0.15 : 1); s = 0.4 + 0.6 * Math.min(1, k * 1.6); pulse = 2.4; }
-        else if (k < 2) { pulse = 1 + (2 - k) * 1.6; }
+        else if (k < 1) { const e = easeOutBack(k); this.pos.lerpVectors(this.pos.clone().set(fr[i * 3]!, fr[i * 3 + 1]!, fr[i * 3 + 2]!), this.pos, Math.min(1, e)); this.pos.multiplyScalar(e > 1 ? 1 + (e - 1) * 0.15 : 1); s = 0.4 + 0.6 * Math.min(1, k * 1.6); pulse = 1.45; }
+        else if (k < 2) { pulse = 1 + (2 - k) * 0.45; }
         else this.landAt[i] = 0;
       }
       // fill wave when the sphere lights up
       const fa = this.fillAt[i]!;
-      if (fa) { const k = (t - fa) / 0.45; if (k < 0) { s = 0.82; pulse = -1; } else if (k < 1) { s = 0.82 + 0.18 * easeOutBack(k); pulse = 1 + (1 - k) * 2.5; } else this.fillAt[i] = 0; }
+      if (fa) { const k = (t - fa) / 0.45; if (k < 0) { s = 0.82; pulse = -1; } else if (k < 1) { s = 0.82 + 0.18 * easeOutBack(k); pulse = 1 + (1 - k) * 0.5; } else this.fillAt[i] = 0; }
       // shatter and pull back together
       let e = 0;
       if (exT >= 0) e = easeOutCubic(clamp01((exT - this.stagger[i]! * 0.18) / 1.0));

@@ -10,6 +10,7 @@ import { useCountPlay } from '@/features/games/useCountPlay';
 import { LOSE, SENT_MAX, WIN, colorOf, sentenceProblem, cleanSentence, type TruthsClient } from './live';
 import { buzz, play, unlock } from './audio';
 import { Avatar, Btn, Confetti, LIE, OPT, Shell, TRUTH, useTicker } from './ui';
+import { Mascot } from './Mascot';
 
 export function PhoneScreen({ client }: { client: TruthsClient }) {
   useGameLang();
@@ -52,10 +53,10 @@ export function PhoneScreen({ client }: { client: TruthsClient }) {
           <Avatar name={client.name} color={c} size={34} />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="truncate text-[16px] font-black">{client.name}</div>
-            <div className="text-[12px] font-bold text-white/55">{t('Room', 'Sala')} {client.code}</div>
+            <div className="text-[12px] font-bold text-[#f4ead0]/70">{t('Room', 'Sala')} {client.code}</div>
           </div>
-          {me && ph !== 'lobby' && ph !== 'write' && <div className="rounded-xl bg-white/10 px-3 py-1.5 text-[17px] font-black tabular-nums">{me.score}</div>}
-          {client.net === 'open' ? <Wifi size={17} className="text-[#2ee59d]" aria-label={t('Connected', 'Conectado')} /> : <WifiOff size={17} className="text-[#ff4d6d]" aria-label={t('Reconnecting', 'Reconectando')} />}
+          {me && ph !== 'lobby' && ph !== 'write' && <div className="tt-crt tt-mono px-2.5 text-[24px] leading-[1.25]">{me.score}</div>}
+          {client.net === 'open' ? <Wifi size={17} style={{ color: TRUTH }} aria-label={t('Connected', 'Conectado')} /> : <WifiOff size={17} style={{ color: LIE }} aria-label={t('Reconnecting', 'Reconectando')} />}
           <GameLangToggle className="h-10" />
         </header>
         <main className="tt-scroll relative min-h-0 flex-1 px-4 pb-5">{body}</main>
@@ -67,10 +68,13 @@ export function PhoneScreen({ client }: { client: TruthsClient }) {
 function Waiting({ title, text, color }: { title: string; text: string; color?: string }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-6 text-center">
-      <div className="tt-orb relative h-40 w-40" style={color ? { boxShadow: `0 0 60px ${color}aa, 0 0 140px ${color}55` } : undefined} />
-      <div className="tt-in">
-        <div className="tt-title text-[30px]">{title}</div>
-        <div className="mt-2 text-[16px] font-semibold text-white/70">{text}</div>
+      <div className="relative grid place-items-center">
+        <span className="absolute h-40 w-40 rounded-full" style={{ background: `radial-gradient(circle, ${color ?? '#ffb627'}55, transparent 68%)` }} />
+        <Mascot mood="happy" size={130} />
+      </div>
+      <div className="tt-glass tt-in w-full max-w-[420px] px-5 py-4">
+        <div className="tt-title tt-grad text-[28px]">{title}</div>
+        <div className="mt-2 text-[16px] font-semibold text-[#f4ead0]">{text}</div>
       </div>
     </div>
   );
@@ -120,7 +124,7 @@ function Write({ client }: { client: TruthsClient }) {
         </div>
         <div className="tt-in">
           <div className="tt-title text-[30px]">{t('On the sphere!', '¡En la esfera!')}</div>
-          <div className="mt-2 text-[16px] font-semibold text-white/70">{late ? t('Your round comes at the end. Vote in the others!', 'Tu ronda va al final. ¡Vota en las demás!') : t('Look at the big screen while the others finish.', 'Mira la pantalla grande mientras los demás terminan.')}</div>
+          <div className="mt-2 text-[16px] font-semibold text-[#f4ead0]/90">{late ? t('Your round comes at the end. Vote in the others!', 'Tu ronda va al final. ¡Vota en las demás!') : t('Look at the big screen while the others finish.', 'Mira la pantalla grande mientras los demás terminan.')}</div>
         </div>
         {!late && <Btn tone="ghost" onClick={() => setEditing(true)}><Pencil size={17} /> {t('Edit my sentences', 'Editar mis frases')}</Btn>}
       </div>
@@ -141,7 +145,7 @@ function Write({ client }: { client: TruthsClient }) {
       <div key={id} className="tt-in" style={{ animationDelay: `${idx * 0.06}s` }}>
         <label htmlFor={id} className="mb-1.5 flex items-center gap-2 text-[13px] font-black tracking-wider uppercase" style={{ color }}>
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />{label}
-          <span className="ml-auto text-[11.5px] font-bold text-white/40 normal-case tabular-nums">{val.length}/{SENT_MAX}</span>
+          <span className="ml-auto text-[11.5px] font-bold text-[#f4ead0]/70 normal-case tabular-nums">{val.length}/{SENT_MAX}</span>
         </label>
         <textarea id={id} rows={2} maxLength={SENT_MAX} value={val} placeholder={`${t('e.g.', 'ej.')} ${ph}`} enterKeyHint="next" autoCapitalize="sentences"
           onChange={(e) => { const v = e.target.value.replace(/\n/g, ' '); if (kind === 'truth') setTruths((a) => a.map((x, k) => (k === i ? v : x))); else setLies((a) => a.map((x, k) => (k === i ? v : x))); }}
@@ -154,16 +158,16 @@ function Write({ client }: { client: TruthsClient }) {
     <div className="mx-auto flex max-w-[520px] flex-col gap-4 pt-1">
       <div className="tt-in">
         <div className="tt-title text-[27px]">{t('About you, in English', 'Sobre ti, en inglés')}</div>
-        <div className="mt-1 text-[14.5px] font-semibold text-white/65">
+        <div className="mt-1 text-[14.5px] font-semibold text-[#f4ead0]/82">
           {t('Write', 'Escribe')} <b style={{ color: TRUTH }}>{set.truths} {t(set.truths === 1 ? 'true sentence' : 'true sentences', set.truths === 1 ? 'frase verdadera' : 'frases verdaderas')}</b> {t('and', 'y')} <b style={{ color: LIE }}>{set.lies} {t(set.lies === 1 ? 'lie' : 'lies', set.lies === 1 ? 'mentira' : 'mentiras')}</b>. {t('Make the lie believable!', '¡Haz que la mentira sea creíble!')}
         </div>
         {late && <div className="mt-2 rounded-xl bg-[#ffd166]/15 px-3 py-2 text-[13.5px] font-bold text-[#ffd166]">{t('The game has started: send yours and your round joins at the end.', 'El juego ya empezó: envía las tuyas y tu ronda entra al final.')}</div>}
       </div>
       {truths.map((_, i) => field('truth', i))}
       {lies.map((_, i) => field('lie', i))}
-      {err && <div className="rounded-xl bg-[#ff4d6d]/15 px-3 py-2 text-[14px] font-bold text-[#ff8fa3]">{err}</div>}
+      {err && <div className="rounded-xl border-2 border-[#ff5b3a] bg-[#ff5b3a]/15 px-3 py-2 text-[15px] font-bold text-[#ffb3a3]">{err}</div>}
       <Btn className="mt-1 h-14 text-[18px]" onClick={submit} disabled={busy}><Send size={19} /> {busy ? t('Sending…', 'Enviando…') : t('Send to the sphere', 'Enviar a la esfera')}</Btn>
-      <div className="text-center text-[12.5px] font-semibold text-white/45">{t('Nobody sees which ones are lies until the reveal.', 'Nadie ve cuáles son mentiras hasta el final.')}</div>
+      <div className="text-center text-[12.5px] font-semibold text-[#f4ead0]/70">{t('Nobody sees which ones are lies until the reveal.', 'Nadie ve cuáles son mentiras hasta el final.')}</div>
     </div>
   );
 }
@@ -174,18 +178,18 @@ function Spin({ client }: { client: TruthsClient }) {
   const mine = client.me.author;
   return (
     <div className="flex h-full flex-col items-center justify-center gap-6 text-center">
-      <div className="tt-orb relative h-44 w-44" style={{ animationDuration: '1.1s' }} />
-      <div className="tt-in">
+      <Mascot mood={mine ? 'sly' : 'wow'} size={140} />
+      <div className="tt-glass tt-in w-full max-w-[420px] px-5 py-4">
         {mine ? (
           <>
             <div className="tt-title text-[30px]">{t("It's your round!", '¡Es tu ronda!')}</div>
-            <div className="mt-2 text-[16px] font-semibold text-white/70">{t('Keep a poker face. Don’t give it away!', 'Pon cara de póker. ¡No lo reveles!')}</div>
+            <div className="mt-2 text-[16px] font-semibold text-[#f4ead0]/90">{t('Keep a poker face. Don’t give it away!', 'Pon cara de póker. ¡No lo reveles!')}</div>
           </>
         ) : (
           <>
-            <div className="flex items-center justify-center gap-2 text-[15px] font-extrabold text-white/60"><Eye size={18} /> {t('Look at the big screen', 'Mira la pantalla grande')}</div>
+            <div className="flex items-center justify-center gap-2 text-[15px] font-extrabold text-[#f4ead0]/82"><Eye size={18} /> {t('Look at the big screen', 'Mira la pantalla grande')}</div>
             <div className="tt-title mt-2 text-[30px]">{r?.authorName ?? ''}</div>
-            <div className="mt-1 text-[16px] font-semibold text-white/70">{t('Get ready to find the lie…', 'Prepárate para encontrar la mentira…')}</div>
+            <div className="mt-1 text-[16px] font-semibold text-[#f4ead0]/90">{t('Get ready to find the lie…', 'Prepárate para encontrar la mentira…')}</div>
           </>
         )}
       </div>
@@ -200,8 +204,8 @@ function Vote({ client }: { client: TruthsClient }) {
   if (!r) return null;
   const left = client.left(), total = pub.set.voteS * 1000;
   const bar = (
-    <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-      <div className="h-full rounded-full transition-[width] duration-200 ease-linear" style={{ width: `${(left / total) * 100}%`, background: left < 5500 ? LIE : 'linear-gradient(90deg,#4cc9ff,#b388ff)' }} />
+    <div className="tt-crt h-3 p-[2px]">
+      <div className="h-full rounded-full transition-[width] duration-200 ease-linear" style={{ width: `${(left / total) * 100}%`, background: left < 5500 ? LIE : TRUTH }} />
     </div>
   );
   if (me.author) {
@@ -211,7 +215,7 @@ function Vote({ client }: { client: TruthsClient }) {
         {bar}
         <div className="tt-in text-center">
           <div className="tt-title text-[26px]">{t('Your sentences', 'Tus frases')}</div>
-          <div className="mt-1 text-[14.5px] font-semibold text-white/65">{t('The class is voting. Only you can see the lie.', 'La clase está votando. Solo tú ves la mentira.')}</div>
+          <div className="mt-1 text-[14.5px] font-semibold text-[#f4ead0]/82">{t('The class is voting. Only you can see the lie.', 'La clase está votando. Solo tú ves la mentira.')}</div>
         </div>
         {r.sents.map((s, i) => {
           const lie = lies.has(s.toLowerCase());
@@ -223,7 +227,7 @@ function Vote({ client }: { client: TruthsClient }) {
             </div>
           );
         })}
-        <div className="text-center text-[14px] font-bold text-white/60">{pub.voted}/{pub.voters} {t('voted', 'votaron')}</div>
+        <div className="text-center text-[14px] font-bold text-[#f4ead0]/82">{pub.voted}/{pub.voters} {t('voted', 'votaron')}</div>
       </div>
     );
   }
@@ -243,12 +247,12 @@ function Vote({ client }: { client: TruthsClient }) {
               style={{ animationDelay: `${i * 0.1}s`, background: on ? `linear-gradient(150deg, ${o.c}55, ${o.c}1f)` : 'rgba(255,255,255,.06)', boxShadow: on ? `0 0 0 3px ${o.c}, 0 0 34px ${o.glow}` : `inset 0 0 0 2px ${o.c}66` }}>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-[24px] font-black text-[#0b0b22]" style={{ background: o.c }}>{o.letter}</span>
               <span className="flex-1 text-[17.5px] leading-snug font-bold">{s}</span>
-              {on && <span className="tt-pop grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white"><Check size={20} strokeWidth={3.5} className="text-[#14113a]" /></span>}
+              {on && <span className="tt-pop grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-[#14120c] bg-[#ffb627]"><Check size={20} strokeWidth={3.5} className="text-[#14120c]" /></span>}
             </button>
           );
         })}
       </div>
-      <div className="text-center text-[13px] font-semibold text-white/50">{me.vote >= 0 ? t('Vote saved. You can change it until time runs out.', 'Voto guardado. Puedes cambiarlo hasta que acabe el tiempo.') : t(`Right: +${WIN} · Wrong or no vote: ${LOSE}`, `Acierto: +${WIN} · Fallo o sin voto: ${LOSE}`)}</div>
+      <div className="text-center text-[13px] font-semibold text-[#f4ead0]/70">{me.vote >= 0 ? t('Vote saved. You can change it until time runs out.', 'Voto guardado. Puedes cambiarlo hasta que acabe el tiempo.') : t(`Right: +${WIN} · Wrong or no vote: ${LOSE}`, `Acierto: +${WIN} · Fallo o sin voto: ${LOSE}`)}</div>
     </div>
   );
 }
@@ -261,26 +265,26 @@ function Reveal({ client }: { client: TruthsClient }) {
   const found = r.lie >= 0 ? r.votes[r.lie] ?? 0 : 0, total = r.votes.reduce((a, b) => a + b, 0);
   const d = me.delta;
   const good = d > 0, bad = d < 0;
-  const col = me.author ? '#b388ff' : good ? TRUTH : bad ? LIE : '#9aa0c8';
+  const col = me.author ? '#ffb627' : good ? TRUTH : bad ? LIE : '#9aa0c8';
   return (
     <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
       {good && <Confetti n={40} />}
       <div className="tt-pop relative grid h-44 w-44 place-items-center">
         <span className="absolute inset-0 rounded-full" style={{ background: `radial-gradient(circle, ${col}66, transparent 65%)`, animation: 'tt-burst 1.8s ease-out infinite' }} />
-        <span className="text-[64px] font-black tabular-nums" style={{ color: col, textShadow: `0 0 30px ${col}` }}>{me.author ? '★' : d > 0 ? `+${d}` : d < 0 ? `${d}` : '0'}</span>
+        <span className="tt-title text-[60px]" style={{ color: col, textShadow: '4px 4px 0 #14120c' }}>{me.author ? '★' : d > 0 ? `+${d}` : d < 0 ? `${d}` : '0'}</span>
       </div>
       <div className="tt-in">
-        <div className="tt-title text-[30px]">
+        <div className="tt-title tt-grad text-[28px]">
           {me.author ? t(`${found} of ${total} found your lie`, `${found} de ${total} encontraron tu mentira`) : good ? t('You found the lie!', '¡Encontraste la mentira!') : me.vote < 0 ? t('No vote this time', 'No votaste esta vez') : t('That one was true!', '¡Esa era verdad!')}
         </div>
       </div>
       {lieText && (
-        <div className="tt-in w-full max-w-[480px] rounded-2xl p-4 text-left" style={{ background: `${LIE}1c`, boxShadow: `inset 0 0 0 2px ${LIE}88`, animationDelay: '.2s' }}>
-          <div className="mb-1 text-[12px] font-black tracking-[0.15em]" style={{ color: LIE }}>{t('THE LIE', 'LA MENTIRA')} · {OPT[r.lie]!.letter}</div>
-          <div className="text-[17px] font-bold">{lieText}</div>
+        <div className="tt-in w-full max-w-[480px] tt-glass p-4 text-left" style={{ borderColor: LIE, animationDelay: '.2s' }}>
+          <div className="tt-mono mb-1 text-[20px] tracking-[0.12em]" style={{ color: LIE }}>{t('THE LIE', 'LA MENTIRA')} · {OPT[r.lie]!.letter}</div>
+          <div className="text-[17px] font-bold text-[#f7eed6]">{lieText}</div>
         </div>
       )}
-      {mine && <div className="text-[16px] font-bold text-white/75"><Trophy size={17} className="mr-1 inline text-[#ffd166]" />{t('Score', 'Puntos')} <b className="tabular-nums text-white">{mine.score}</b> · #{client.rank()}</div>}
+      {mine && <div className="text-[16px] font-bold text-[#f4ead0]/90"><Trophy size={17} className="mr-1 inline text-[#ffd166]" />{t('Score', 'Puntos')} <b className="tabular-nums text-[#f4ead0]">{mine.score}</b> · #{client.rank()}</div>}
     </div>
   );
 }
@@ -292,10 +296,11 @@ function Final({ client }: { client: TruthsClient }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
       {rank > 0 && rank <= 3 && <Confetti />}
-      <div className="text-[15px] font-extrabold tracking-[0.2em] text-white/55 uppercase">{t('Final place', 'Puesto final')}</div>
-      <div className="tt-pop tt-title text-[110px] tabular-nums" style={{ color: medal ?? '#fff', textShadow: `0 0 50px ${medal ?? '#b388ff'}` }}>#{rank || '–'}</div>
-      <div className="text-[22px] font-black">{mine?.score ?? 0} {t('points', 'puntos')}</div>
-      <div className="flex items-center gap-2 text-[14px] font-semibold text-white/55"><Lock size={15} /> {t('Wait for the teacher to start again.', 'Espera a que el profe empiece otra vez.')}</div>
+      <Mascot mood={rank > 0 && rank <= 3 ? 'party' : 'happy'} size={110} />
+      <div className="tt-label">{t('Final place', 'Puesto final')}</div>
+      <div className="tt-pop tt-title text-[104px]" style={{ color: medal ?? '#f4ead0', textShadow: '6px 6px 0 #14120c, 0 0 40px rgba(255,182,39,.35)' }}>#{rank || '–'}</div>
+      <div className="tt-crt tt-mono px-4 text-[32px] leading-[1.2]">{mine?.score ?? 0} {t('points', 'puntos')}</div>
+      <div className="flex items-center gap-2 text-[14px] font-semibold text-[#f4ead0]/70"><Lock size={15} /> {t('Wait for the teacher to start again.', 'Espera a que el profe empiece otra vez.')}</div>
     </div>
   );
 }

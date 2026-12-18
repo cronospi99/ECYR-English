@@ -100,7 +100,7 @@ export class TruthsHost {
   onReveal: (() => void) | null = null;
   onPodium: (() => void) | null = null;
   onVoteIn: (() => void) | null = null;
-  onJoin: (() => void) | null = null;
+  onJoin: ((name: string) => void) | null = null;
 
   constructor(saved?: Saved | null) {
     this.code = saved?.code ?? makeCode();
@@ -335,7 +335,7 @@ export class TruthsHost {
         let p = this.players.get(peer);
         if (!p && this.players.size >= MAX_PLAYERS) { this.relay.send({ k: 'full' }, peer); return; }
         if (p) { p.name = name; p.online = true; }
-        else { p = { peer, name, color: this.freeColor(), online: true, joinedAt: Date.now(), score: 0, delta: 0, truths: [], lies: [], sentAt: 0 }; this.players.set(peer, p); this.onJoin?.(); }
+        else { p = { peer, name, color: this.freeColor(), online: true, joinedAt: Date.now(), score: 0, delta: 0, truths: [], lies: [], sentAt: 0 }; this.players.set(peer, p); this.onJoin?.(name); }
         this.relay.send({ k: 'pub', st: this.pub() }, peer);
         this.sendMe(peer);
         this.bump();
