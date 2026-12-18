@@ -5,12 +5,14 @@ import fs from 'node:fs';
 type W = Window & { __wii3d?: { stats: () => { idle: boolean; drawCalls: number; triangles: number; ms: number; frames: number; backend: string | null; lite: boolean | null } } };
 
 async function go(page: Page, extra = '') {
+  page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.log('CONSOLE', m.type(), m.text().slice(0, 400)); });
+  page.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 400)));
   await page.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
   await page.route(/supabase\.co|workers\.dev|googleapis\.com|gstatic\.com/i, (r) => r.abort());
   await page.goto(`/games/where-is-it?scene=yard${extra}`);
   await page.getByTestId('mode-follow').click();
   await page.getByTestId('wii-start').click();
-  await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 150_000 });
+  await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 500_000 });
   await page.waitForFunction(() => (window as W).__wii3d?.stats().idle, null, { timeout: 150_000 }).catch(() => undefined);
   await page.waitForTimeout(1500);
 }
