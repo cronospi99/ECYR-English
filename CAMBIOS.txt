@@ -8,6 +8,24 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TABLERO EN VIVO: TRADUCTOR Y VERB LAB A LA MANO
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- Dentro del tablero en vivo (docente, estudiantes e invitados del QR) aparece una
+  barrita vertical en el borde derecho con solo dos botones: Traductor y Verb Lab.
+  Notas y los demás botones de la barra de la app no están, porque el tablero ya es
+  el lugar donde se escribe.
+- Atajos: Alt+T abre el traductor y Alt+V el Verb Lab (no se activan mientras se
+  escribe una tarjeta). Si hay una palabra seleccionada, el traductor la toma.
+- En el Verb Lab rápido, "Abrir Verb Lab completo" se abre en otra pestaña para no
+  salir del tablero.
+- En las vistas de columnas e historia queda un margen a la derecha para que la
+  barrita no tape tarjetas. En modo proyector los botones se ven más grandes.
+
+
+======================================================================
 DICIEMBRE 2026 — PHRASAL VERB ROULETTE: VUELVEN LOS EMOJIS
 ======================================================================
 

@@ -39,7 +39,8 @@ const write = (key: string, v: unknown) => {
 
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-export default function QuickVerbLab({ onNavigate }: { onNavigate?: () => void }) {
+/** `newTab`: the full Verb Lab opens in a new tab (the live board uses it, so the board stays open). */
+export default function QuickVerbLab({ onNavigate, newTab }: { onNavigate?: () => void; newTab?: boolean }) {
   const [tab, setTab] = useState<Tab>(() => read<Tab>('ecyr:quickverblab:tab', 'conj'));
   useEffect(() => write('ecyr:quickverblab:tab', tab), [tab]);
   return (
@@ -60,6 +61,7 @@ export default function QuickVerbLab({ onNavigate }: { onNavigate?: () => void }
         <Link
           to={tab === 'phrasal' ? '/practice/verbs?tab=phrasal' : '/practice/verbs'}
           onClick={onNavigate}
+          {...(newTab ? { target: '_blank', rel: 'noopener' } : {})}
           className="text-ink-blue inline-flex items-center gap-1 text-[15px] font-medium hover:opacity-70"
         >
           Abrir Verb Lab completo <ArrowRight size={15} aria-hidden />

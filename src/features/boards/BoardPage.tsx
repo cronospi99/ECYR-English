@@ -59,6 +59,7 @@ import {
 } from '@/lib/boards';
 import { useLiveBoard } from './useLiveBoard';
 import { Composer } from './Composer';
+import { BoardTools } from './BoardTools';
 import { StickyCard, LikeButton, authorLabel } from './StickyCard';
 import { cardHtml } from './RichText';
 import { ColumnsView, JamCanvas, StoryView } from './layouts';
@@ -290,7 +291,8 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
         </div>
       ) : null}
 
-      <main className="relative min-h-0 flex-1">
+      {/* Columns and story leave a gutter on the right for the board tools (the jam canvas pans under them). */}
+      <main className={cn('relative min-h-0 flex-1', board.layout !== 'jam' && 'pr-12 sm:pr-14')}>
         {board.layout === 'jam' && (
           <JamCanvas
             {...viewProps}
@@ -354,6 +356,8 @@ export function Board({ api, bundle, guest }: { api: ReturnType<typeof useLiveBo
           <Plus size={30} strokeWidth={2.6} />
         </motion.button>
       )}
+
+      <BoardTools presenting={presenting} />
 
       <Composer
         open={composer !== null}
