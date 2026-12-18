@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — HILO DE LA CLASE: CLASE MEZCLADA CON TEMA CENTRAL
+======================================================================
+
+Sin pasos en Supabase. No se borró ni cambió contenido (textos ni audios).
+
+- El Hilo de la clase abre ahora la «clase mezclada»: cada estudiante con su nombre, su
+  nivel (A1–C2) y su tema (del libro de su nivel o escrito a mano). Se crea un tema central
+  (una historia, una frase y una pregunta) que conecta todos los temas.
+- La clase trae: gancho con la respuesta de cada estudiante, historia por escenas (cada tema
+  entra en el momento de la trama que le toca, con versión fácil y pregunta para todos),
+  rutas de 4 pasos por estudiante, cadena de preguntas entre ellos, misión conjunta, cierre
+  y flujo con minutos.
+- 8 historias y 38 tipos de tema reconocidos. Los temas que no encajan entran con los
+  ejemplos del libro y se pueden afinar con «Mejorar con IA».
+- Copiar, imprimir, guardar, proyectar a pantalla completa y «Otro tema central».
+- El plan por etapas de un nivel sigue en «Plan por etapas» (?modo=ppp) y el modo clásico
+  en ?v=1. Detalle en docs/hilo-central.md; prueba: node scripts/validate-central.mjs.
+
+======================================================================
 DICIEMBRE 2026 — TABLERO EN VIVO: TRADUCTOR Y VERB LAB A LA MANO
 ======================================================================
 
