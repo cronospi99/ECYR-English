@@ -68,6 +68,7 @@
   .start-btn.waiting { cursor: progress; }
   .start-btn.waiting .start-txt::before { content: ''; display: inline-block; width: 16px; height: 16px; margin-right: 10px; vertical-align: -2px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; animation: fm-spin .8s linear infinite; }
   @keyframes fm-spin { to { transform: rotate(360deg); } }
+  #start .chip:disabled, #start .seg button:disabled { opacity: .5; cursor: progress; }
   .load-note { min-height: 1.3em; margin-top: -4px; font-size: 13px; color: var(--label-2); text-align: center; }
   @media (prefers-reduced-motion: reduce) { .start-btn .load-fill { transition: none; } .start-btn.waiting .start-txt::before { animation: none; } }
 </style>
