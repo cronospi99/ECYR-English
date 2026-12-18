@@ -155,13 +155,14 @@ export class Builder {
   }
 
   /**
-   * Grass blades straight into the 'solid' bucket (no temporary geometry: thousands of them stay cheap to build).
+   * Grass blades straight into a bucket (no temporary geometry: thousands of them stay cheap to build). The lawn puts
+   * them in 'shell', which takes shadows but casts none, so the shadow pass does not redraw every blade.
    * Each blade is a tapered, bent strip of `seg` segments; its colour runs from `root` (shaded, at the ground) to `tip`
    * (sunlit), and its normals lean up so the blade is lit like the lawn it grows from, from either side.
    */
-  blade(x: number, z: number, h: number, w: number, yaw: number, bend: number, root: number, tip: number, rough = 0.85, seg = 2) {
-    let b = this.bufs.get('solid');
-    if (!b) { b = new Buf(); this.bufs.set('solid', b); }
+  blade(x: number, z: number, h: number, w: number, yaw: number, bend: number, root: number, tip: number, rough = 0.85, seg = 2, key = 'solid') {
+    let b = this.bufs.get(key);
+    if (!b) { b = new Buf(); this.bufs.set(key, b); }
     const base = b.pos.length / 3;
     const cr = new Color(root), ct = new Color(tip);
     const dx = Math.cos(yaw), dz = -Math.sin(yaw);

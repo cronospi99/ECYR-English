@@ -352,18 +352,16 @@ function lawnBlades(b: Builder, w: World, avoid: (x: number, z: number) => boole
       const a = r() * Math.PI * 2, d = r() * 0.035;
       const h = 0.05 + r() * 0.08;
       const tip = dry ? 0xb9b86a : tips[Math.floor(r() * tips.length)] as number;
-      b.blade(x + Math.cos(a) * d, z + Math.sin(a) * d, h, 0.011 + r() * 0.01, (r() - 0.5) * 2.0, (r() - 0.35) * 0.9, roots[Math.floor(r() * roots.length)] as number, tip, 0.8, lite ? 2 : 3);
+      b.blade(x + Math.cos(a) * d, z + Math.sin(a) * d, h, 0.011 + r() * 0.01, (r() - 0.5) * 2.0, (r() - 0.35) * 0.9, roots[Math.floor(r() * roots.length)] as number, tip, 0.8, lite ? 2 : 3, 'shell');
     }
     // a few daisies and clover flowers
     if (r() < 0.05) {
       const fh = 0.1 + r() * 0.05;
       b.cylB(0.003, 0.004, fh, { x, z }, { c: 0x4e8a32, r: 0.9 }, 4);
       const yellow = r() < 0.3;
-      for (let q = 0; q < 6; q++) {
-        const qa = (q / 6) * Math.PI * 2;
-        b.box(0.016, 0.003, 0.007, { x: x + Math.cos(qa) * 0.011, y: fh, z: z + Math.sin(qa) * 0.011, ry: -qa }, { c: yellow ? 0xffd23f : 0xfbfaf4, r: 0.6 });
-      }
-      b.sphere(0.006, { x, y: fh + 0.002, z, sy: 0.6 }, { c: 0xf0b020, r: 0.6 }, 6, 4);
+      // petals as one thin 8-sided disc and a domed heart: a few dozen triangles per flower
+      b.cyl(0.019, 0.017, 0.003, { x, y: fh, z }, { c: yellow ? 0xffd23f : 0xfbfaf4, r: 0.6 }, 8);
+      b.sphere(0.006, { x, y: fh + 0.003, z, sy: 0.6 }, { c: 0xf0b020, r: 0.6 }, 6, 3);
     }
   }
 }
