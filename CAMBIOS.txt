@@ -8,6 +8,23 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE, TERCERA VUELTA (ÁTOMO Y VOLT DE CARICATURA)
+=================================================================================
+
+Sin pasos en Supabase ni en el relay.
+
+- Portada definitiva en el catálogo de juegos (public/covers/two-truths-portada.webp,
+  la imagen que entregó Esteban). Se quitó la portada provisional.
+- La esfera ahora es un átomo: cuatro órbitas de colores con su electrón y estela
+  giran alrededor. Al cargar giran más rápido y brillan; cuando revienta la esfera
+  también estallan las órbitas con una onda de choque, y ahí salen las 3 oraciones.
+- Volt redibujado como caricatura impresa de los años 50 (todo original): trazo de
+  tinta grueso, paleta limitada, sombras con trama de puntos, brazos de manguera que
+  se doblan, cara de tinta en la pantalla con cejas. Animaciones nuevas por momento:
+  saluda, piensa con la mano en el mentón, se asusta y tiembla, se frota las manos al
+  votar, pulgar arriba y celebra saltando. Respeta "reducir movimiento".
+- El tiempo de votación no cambia (lo sigue eligiendo el docente).
+
 DICIEMBRE 2026 — TWO TRUTHS & A LIE, SEGUNDA VUELTA (ESTILO RETRO ATÓMICO)
 ======================================================================
 

@@ -65,13 +65,35 @@ export const CSS = `
 .tt-bubble{position:relative;background:#f7e9c3;color:#1a160d;border:2.5px solid #14120c;border-radius:14px;box-shadow:4px 4px 0 #14120c;font-weight:800;line-height:1.2}
 .tt-bubble::after{content:'';position:absolute;left:-12px;bottom:16px;border:7px solid transparent;border-right:9px solid #14120c}
 .tt-bubble::before{content:'';position:absolute;left:-7px;bottom:18px;border:5px solid transparent;border-right:7px solid #f7e9c3;z-index:1}
-.tt-bot{animation:tt-bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
-.tt-bot .eye{animation:tt-blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
-.tt-bot .bulb{animation:tt-bulb 1.6s ease-in-out infinite}
-.tt-bot .arm-wave{animation:tt-wave 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:85% 85%}
-.tt-bot .arm-up{animation:tt-cheer .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:85% 85%}
-.tt-bot .flame{animation:tt-flame .18s steps(2) infinite}
-.tt-bot.excited{animation:tt-shake .22s linear infinite}
+.tt-bot{overflow:visible}
+.tt-bot .v-body{animation:v-bounce 1.6s cubic-bezier(.45,0,.55,1) infinite;transform-box:view-box;transform-origin:60px 128px}
+.tt-bot .v-shadow{animation:v-shadow 1.6s cubic-bezier(.45,0,.55,1) infinite;transform-box:fill-box;transform-origin:center}
+.tt-bot .v-head{animation:v-tilt 3.2s ease-in-out infinite;transform-box:view-box;transform-origin:60px 74px}
+.tt-bot .v-antenna{animation:v-spring 1.6s ease-in-out infinite}
+.tt-bot .v-bulb{animation:v-bulb 1.2s steps(2) infinite}
+.tt-bot .v-eye{animation:v-blink 4.2s infinite;transform-box:view-box;transform-origin:60px 46px}
+.tt-bot .v-flame{animation:v-flame .16s steps(2) infinite;transform-box:fill-box;transform-origin:50% 0}
+.tt-bot .v-dial{animation:v-dial 2.4s ease-in-out infinite}
+.tt-bot .v-hand{animation:v-hand .55s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 90%}
+.tt-bot .v-thumb{animation:v-thumb .8s cubic-bezier(.3,1.6,.6,1) infinite alternate;transform-box:view-box;transform-origin:86px 90px}
+.tt-bot .v-tap{animation:v-tap .5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:34px 90px}
+.tt-bot .v-pump{animation:v-pump .42s ease-in-out infinite alternate;transform-box:view-box;transform-origin:34px 90px}
+.tt-bot .v-pump-b{transform-origin:86px 90px;animation-delay:.21s}
+.tt-bot .v-jitter{animation:v-jitter .12s steps(2) infinite}
+.tt-bot .v-rub-l{animation:v-rubl .5s ease-in-out infinite alternate}
+.tt-bot .v-rub-r{animation:v-rubr .5s ease-in-out infinite alternate}
+.tt-bot .v-look-up{animation:v-look 3s ease-in-out infinite}
+.tt-bot .v-side{animation:v-side 2.2s ease-in-out infinite}
+.tt-bot .v-pupils{animation:v-jitter .1s steps(2) infinite}
+.tt-bot .v-q{animation:v-q 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tt-bot .v-twinkle{animation:v-twinkle 1.2s ease-in-out infinite;transform-box:fill-box}
+.tt-bot .v-lines{animation:v-lines .3s steps(2) infinite}
+.tt-bot .v-drop{animation:v-drop 1.1s ease-in infinite}
+.tt-bot.v-wow .v-body{animation:v-shake .14s linear infinite}
+.tt-bot.v-party .v-body{animation:v-jump .84s cubic-bezier(.3,0,.5,1) infinite}
+.tt-bot.v-party .v-shadow{animation:v-shadow .84s cubic-bezier(.3,0,.5,1) infinite}
+.tt-bot.v-sly .v-head{animation:v-sneak 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tt-bot *{animation:none!important}}
 @keyframes tt-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes tt-pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
 @keyframes tt-card{0%{opacity:0;transform:perspective(900px) translateY(60px) rotateX(35deg) scale(.85)}100%{opacity:1;transform:none}}
@@ -82,13 +104,30 @@ export const CSS = `
 @keyframes tt-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.85}}
 @keyframes tt-fall{0%{transform:translate3d(0,-10vh,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
 @keyframes tt-burst{0%{transform:scale(.4);opacity:0}30%{opacity:1}100%{transform:scale(1.6);opacity:0}}
-@keyframes tt-bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
-@keyframes tt-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes tt-bulb{0%,100%{opacity:1}50%{opacity:.45}}
-@keyframes tt-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
-@keyframes tt-cheer{from{transform:rotate(-8deg)}to{transform:rotate(-32deg)}}
-@keyframes tt-flame{0%{opacity:1}50%{opacity:.55}}
-@keyframes tt-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-1.5px,1px)}75%{transform:translate(1.5px,-1px)}}
+@keyframes v-bounce{0%,100%{transform:translateY(0) scale(1.03,.96)}18%{transform:translateY(-2px) scale(.98,1.03)}50%{transform:translateY(-8px) scale(.99,1.02)}82%{transform:translateY(-1px) scale(1.01,.99)}}
+@keyframes v-jump{0%,100%{transform:translateY(0) scale(1.07,.92)}15%{transform:translateY(-4px) scale(.94,1.08)}50%{transform:translateY(-18px) scale(.98,1.03) rotate(-3deg)}85%{transform:translateY(-2px) scale(1.02,.98)}}
+@keyframes v-shadow{0%,100%{transform:scale(1);opacity:.34}50%{transform:scale(.78);opacity:.2}}
+@keyframes v-tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes v-sneak{0%,100%{transform:rotate(-6deg) translateX(-1px)}50%{transform:rotate(4deg) translateX(1px)}}
+@keyframes v-spring{0%,100%{transform:rotate(-7deg) scaleY(1)}25%{transform:rotate(9deg) scaleY(.9)}55%{transform:rotate(-4deg) scaleY(1.08)}80%{transform:rotate(3deg)}}
+@keyframes v-bulb{0%{opacity:1}50%{opacity:.55}}
+@keyframes v-blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes v-flame{0%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+@keyframes v-dial{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(60deg)}}
+@keyframes v-hand{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes v-thumb{from{transform:rotate(4deg)}to{transform:rotate(-10deg) translateY(-2px)}}
+@keyframes v-tap{from{transform:rotate(0)}to{transform:rotate(-6deg)}}
+@keyframes v-pump{from{transform:rotate(8deg)}to{transform:rotate(-10deg) translateY(-3px)}}
+@keyframes v-jitter{0%{transform:translate(-.8px,.4px)}50%{transform:translate(.8px,-.4px)}}
+@keyframes v-rubl{from{transform:translateX(-1.5px)}to{transform:translateX(2px)}}
+@keyframes v-rubr{from{transform:translateX(1.5px)}to{transform:translateX(-2px)}}
+@keyframes v-look{0%,40%,100%{transform:translate(0,0)}55%,85%{transform:translate(-3px,0)}}
+@keyframes v-side{0%,45%{transform:translateX(0)}55%,95%{transform:translateX(3.5px)}}
+@keyframes v-q{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-5px) rotate(8deg)}}
+@keyframes v-twinkle{0%,100%{transform:scale(.6) rotate(0)}50%{transform:scale(1.15) rotate(45deg)}}
+@keyframes v-lines{0%{opacity:1}50%{opacity:.35}}
+@keyframes v-drop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes v-shake{0%,100%{transform:translate(0,-3px)}25%{transform:translate(-1.6px,-2px) rotate(-1deg)}75%{transform:translate(1.6px,-4px) rotate(1deg)}}
 @keyframes tt-toast{0%{opacity:0;transform:translate(-50%,-20px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 @media (prefers-reduced-motion:reduce){.tt *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;

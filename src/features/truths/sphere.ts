@@ -44,7 +44,12 @@ export class Sphere {
   private core!: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>;
   private halo!: THREE.Sprite;
   private flash!: THREE.Sprite;
-  private rings: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>[] = [];
+  // atom: tilted electron orbits around the sphere (they spin up with it and blow apart at the burst)
+  private atom = new THREE.Group();
+  private orbits: { tilt: THREE.Group; plane: THREE.Group; ring: THREE.Mesh<THREE.TorusGeometry, THREE.MeshBasicMaterial>; dots: THREE.Sprite[]; e: THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>; r: number; ph: number; base: number }[] = [];
+  private shock!: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
+  private orbOp = 0.4;
+  private orbSpin = 0.25;
   private stars!: THREE.Points;
   private nebulas: THREE.Sprite[] = [];
   private raf = 0;
@@ -169,11 +174,27 @@ export class Sphere {
     this.halo.scale.setScalar(R * 5.2); this.halo.position.z = -0.6; s.add(this.halo);
     this.flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(255,240,220,.6)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
     this.flash.position.z = 0.4; s.add(this.flash);
-    const ringCols = ['#4cc9ff', '#ff5ec4', '#f9f871'];
-    ringCols.forEach((c, i) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(R * (1.32 + i * 0.16), 0.012 + i * 0.004, 8, 180), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-      ring.rotation.set(Math.PI / 2 + (i - 1) * 0.5, i * 0.7, 0); s.add(ring); this.rings.push(ring);
+    const orbCols = ['#ffb627', '#4ef28b', '#3fd6cf', '#ff7a4d'];
+    orbCols.forEach((c, i) => {
+      const tilt = new THREE.Group(); tilt.rotation.z = (i * Math.PI) / orbCols.length + 0.2;
+      const plane = new THREE.Group(); plane.rotation.x = 1.22; tilt.add(plane);
+      const r = R * (1.42 + i * 0.07);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.016, 8, 200), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      plane.add(ring);
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), transparent: true, toneMapped: false }));
+      plane.add(e);
+      const dots: THREE.Sprite[] = [];
+      const tex = glowTexture('rgba(255,255,255,1)', c);
+      for (let k = 0; k < 4; k++) { // the electron's glow and its short comet tail
+        const d = new THREE.Sprite(new THREE.SpriteMaterial({ map: k ? tex : tex.clone(), color: c, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+        d.scale.setScalar(k ? 0.32 - k * 0.06 : 0.55); plane.add(d); dots.push(d);
+      }
+      this.atom.add(tilt);
+      this.orbits.push({ tilt, plane, ring, dots, e, r, ph: i * 1.7, base: tilt.rotation.z });
     });
+    s.add(this.atom);
+    this.shock = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 96), new THREE.MeshBasicMaterial({ color: '#ffd36b', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    this.shock.position.z = 0.5; s.add(this.shock);
     // stars
     const n = 1800, p = new Float32Array(n * 3), c = new Float32Array(n * 3), tint = new THREE.Color();
     for (let i = 0; i < n; i++) {
@@ -295,22 +316,22 @@ export class Sphere {
   private frame() {
     const t = now(), dt = Math.min(0.05, t - this.last); this.last = t;
     const el = t - this.t0, red = this.reduced;
-    let glow = 0.06, bloom = 0.22, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0, shake = 0, haloOp = 0.07;
+    let glow = 0.06, bloom = 0.22, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0.35, shake = 0, haloOp = 0.07, orbV = 0.35;
 
     if (this.m === 'idle') { glow = 0.05; bloom = 0.2; }
-    else if (this.m === 'form') { glow = 0.08; bloom = 0.25; targetSpeed = 0.22; }
+    else if (this.m === 'form') { glow = 0.08; bloom = 0.25; targetSpeed = 0.22; ringK = 0.45; orbV = 0.5; }
     else if (this.m === 'spin') {
       const p = clamp01(el / (this.spinMs / 1000));
       const e = p ** 2.2;
-      glow = 0.1 + e * 1.3; bloom = 0.28 + e * 1.05; coreK = easeInOut(clamp01(p * 1.15)); ringK = clamp01((p - 0.1) * 1.6);
+      glow = 0.1 + e * 1.3; bloom = 0.28 + e * 1.05; coreK = easeInOut(clamp01(p * 1.15)); ringK = 0.45 + 0.55 * clamp01((p - 0.05) * 1.6); orbV = 0.6 + e * (red ? 2 : 9);
       targetSpeed = 0.3 + e * (red ? 2.2 : 9.5);
       wob = p > 0.78 ? ((p - 0.78) / 0.22) ** 1.5 * (red ? 0.05 : 0.2) : 0;
       shake = !red && p > 0.82 ? (p - 0.82) * 0.25 : 0;
       haloOp = 0.08 + e * 0.4;
     } else if (this.m === 'halo') {
       const k = clamp01(el / 1.2);
-      glow = 1.5 - easeOutCubic(k) * 1.42; bloom = 1.35 - easeOutCubic(k) * 1.15; targetSpeed = 0.08; haloOp = 0.4 - k * 0.34;
-    } else if (this.m === 'show') { glow = 0.16; bloom = 0.4; targetSpeed = 0.45; coreK = 0; ringK = 0.55; haloOp = 0.12; }
+      glow = 1.5 - easeOutCubic(k) * 1.42; bloom = 1.35 - easeOutCubic(k) * 1.15; targetSpeed = 0.08; haloOp = 0.4 - k * 0.34; ringK = 0; orbV = 0.3;
+    } else if (this.m === 'show') { glow = 0.16; bloom = 0.4; targetSpeed = 0.45; coreK = 0; ringK = 0.6; haloOp = 0.12; orbV = 0.7; }
 
     // smooth the spin speed (the burst brakes hard)
     const sp = this.m === 'halo' ? 0.6 : 2.2;
@@ -327,7 +348,27 @@ export class Sphere {
     this.core.scale.setScalar(coreScale);
     (this.halo.material as THREE.SpriteMaterial).opacity = haloOp;
     this.halo.scale.setScalar(R * (5 + Math.sin(t * 1.3) * 0.15));
-    this.rings.forEach((r, i) => { r.material.opacity = ringK * (0.55 - i * 0.12); r.rotation.z += dt * (1.2 + i * 0.9) * (0.4 + ringK * 4); r.scale.setScalar(1 + (1 - ringK) * 0.25); });
+    // atom orbits: ease toward the mode's brightness/speed; at the burst they fly outward and vanish
+    const ex = this.explodedAt ? t - this.explodedAt : -1;
+    this.orbOp += (ringK - this.orbOp) * Math.min(1, dt * (ringK > this.orbOp ? 1.6 : 6));
+    this.orbSpin += (orbV - this.orbSpin) * Math.min(1, dt * 2);
+    const blast = ex >= 0 ? easeOutCubic(clamp01(ex / 0.9)) : 0;
+    const op = ex >= 0 ? (1 - blast) * Math.max(this.orbOp, 0.9) : this.orbOp;
+    this.atom.rotation.z += dt * this.orbSpin * 0.35;
+    this.atom.scale.setScalar(1 + blast * 2.4);
+    this.orbits.forEach((o, i) => {
+      o.plane.rotation.x = 1.22 + Math.sin(t * 0.5 + i * 1.3) * 0.18;
+      o.plane.rotation.z += dt * this.orbSpin * (0.3 + i * 0.08);
+      o.ph += dt * this.orbSpin * (2.2 + i * 0.35);
+      o.ring.material.opacity = op * (0.62 - i * 0.06);
+      const place = (obj: THREE.Object3D, ph: number) => obj.position.set(Math.cos(ph) * o.r, Math.sin(ph) * o.r, 0);
+      place(o.e, o.ph); o.e.material.opacity = Math.min(1, op * 1.5);
+      o.dots.forEach((d, k) => { place(d, o.ph - k * (0.09 + this.orbSpin * 0.012)); (d.material as THREE.SpriteMaterial).opacity = op * (k ? 0.5 - k * 0.11 : 0.85); });
+    });
+    // shockwave ring at the burst
+    const sk = ex >= 0 ? clamp01(ex / 0.75) : 1;
+    this.shock.material.opacity = sk < 1 ? (1 - sk) ** 1.4 * 0.9 : 0;
+    this.shock.scale.setScalar(R * (1 + easeOutCubic(sk) * 4.5));
     // burst flash
     const fk = this.explodedAt ? clamp01((t - this.explodedAt) / 0.8) : 1;
     (this.flash.material as THREE.SpriteMaterial).opacity = fk < 1 ? (1 - fk) ** 1.6 : 0;

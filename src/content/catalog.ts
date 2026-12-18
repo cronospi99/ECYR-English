@@ -184,7 +184,7 @@ export const MODULES: ModuleEntry[] = [
       'Live class game on the phones. Every student writes truths (green) and lies (red) about themselves, and each sentence builds a glowing sphere on the big screen. It lights up, spins and breaks into three sentences: the class votes for the lie. +100 for finding it, −50 for missing it, podium at the end.',
     kind: 'game',
     src: '/truths',
-    cover: '/covers/two-truths-live.webp',
+    cover: '/covers/two-truths-portada.webp',
     levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
     skills: ['writing', 'reading', 'speaking'],
     topics: ['Culture', 'Opinions', 'Travel'],
