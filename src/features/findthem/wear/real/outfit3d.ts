@@ -8,7 +8,7 @@
 import * as T from 'three';
 import type { Traits, WearColor } from '../../traits';
 import {
-  Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, rigid, ring, roundedBox, section, shell, skirt, tube,
+  Z, clearOver, relaxEdge, skinnedFromBody, trimHidden, beanie, cap, mitten, scarf, collar, edgeRib, lathe, merge, radialProfile, rigid, ring, roundedBox, section, shell, skirt, tube,
   type BodyIndex, type Constraint,
 } from '@/lib/characters/garments';
 
@@ -38,24 +38,39 @@ export const FABRIC_HEX: Record<WearColor | 'khaki', number> = {
 };
 const hex = (c: string | null | undefined, d = 0x888888) => (c && c in FABRIC_HEX ? FABRIC_HEX[c as keyof typeof FABRIC_HEX] : d);
 
-type Cache = Map<string, T.BufferGeometry | null>;
-const caches = new WeakMap<BodyIndex, Cache>();
-/** Geometría guardada por personaje (clave sin color: el color va en el material). */
-function geo(body: BodyIndex, key: string, make: () => T.BufferGeometry | null): T.BufferGeometry | null {
+/**
+ * Caché de piezas por personaje. Cada entrada es una geometría o un grupo de ellas (objeto o lista: gafas =
+ * montura + lentes, collar = cadena + dije…): `disposeBody` recorre los grupos, no solo geometrías sueltas.
+ */
+type Cached = T.BufferGeometry | null | readonly Cached[] | { readonly [k: string]: Cached };
+const caches = new WeakMap<BodyIndex, Map<string, Cached>>();
+/** Pieza guardada por personaje (clave sin color: el color va en el material). */
+function geo<V extends Cached>(body: BodyIndex, key: string, make: () => V): V | null {
   let c = caches.get(body);
   if (!c) { c = new Map(); caches.set(body, c); }
   if (!c.has(key)) c.set(key, make());
-  return c.get(key) ?? null;
+  return (c.get(key) ?? null) as V | null;
 }
 const gids = new WeakMap<T.BufferGeometry, number>();
 let gidN = 0;
 const gid = (g: T.BufferGeometry) => { let k = gids.get(g); if (k === undefined) gids.set(g, (k = ++gidN)); return k; };
-/** Libera las geometrías de un personaje (al cerrar el juego). */
+/** Todas las geometrías de una entrada de la caché (sin repetir: una pieza recortada comparte atributos). */
+function collect(v: Cached | undefined, out: Set<T.BufferGeometry>) {
+  if (!v) return;
+  if ((v as T.BufferGeometry).isBufferGeometry) { out.add(v as T.BufferGeometry); return; }
+  if (Array.isArray(v)) { for (const x of v) collect(x, out); return; }
+  if (typeof v === 'object') for (const x of Object.values(v)) collect(x as Cached, out);
+}
+/** Libera las geometrías de un personaje (al cerrar el juego). Cada una una sola vez y sin lanzar. */
 export function disposeBody(body: BodyIndex) {
   const c = caches.get(body);
   if (!c) return;
-  for (const g of c.values()) g?.dispose();
   caches.delete(body);
+  const all = new Set<T.BufferGeometry>();
+  for (const v of c.values()) collect(v, all);
+  for (const g of all) {
+    try { g.dispose(); } catch (e) { console.warn('[wear] dispose', e); }
+  }
 }
 
 const edgeFlare = (base: number, flare: number, width: number) => (_: unknown, edge: number) => base + flare * Math.max(0, 1 - edge / width);
@@ -102,6 +117,8 @@ function topParts(body: BodyIndex, t: Traits): Part[] {
   const m = body.marks;
   const c = hex(t.topColor, 0xefede7);
   const parts: Part[] = [];
+  // bajo un abrigo la manga larga acaba antes que la del abrigo (si no, el puño asoma por la muñeca)
+  const cuff = (a: number) => (t.outer ? Math.min(a, 1.86) : a), uo = t.outer ? '-u' : '';
   switch (t.top) {
     case 'tshirt': {
       if (t.sleeveless) {
@@ -116,27 +133,27 @@ function topParts(body: BodyIndex, t: Traits): Part[] {
       break;
     }
     case 'shirt': {
-      const g = torso(body, 'shirt', [Z.neckline(m, 0.006, 0.02), Z.above(hem(m, -0.01)), Z.armUpTo(1.96)], edgeFlare(0.0085, 0.002, 0.04), 0.003);
+      const g = torso(body, `shirt${uo}`, [Z.neckline(m, 0.006, 0.02), Z.above(hem(m, -0.01)), Z.armUpTo(cuff(1.96))], edgeFlare(0.0085, 0.002, 0.04), 0.003);
       if (g) parts.push({ geo: g, fabric: 'cotton', color: c, detail: { placket: true, buttons: true } });
       const cl = geo(body, 'shirt-collar', () => collar(body, { y: m.neckY - 0.02, height: 0.045, ease: 0.011, open: 0.38, flare: 0.25, bones: [['Spine2', 0.45], ['Neck', 0.55]] }));
       if (cl) parts.push({ geo: cl, fabric: 'cotton', color: c });
       break;
     }
     case 'sweater': {
-      const g = torso(body, 'sweater', [Z.neckline(m, 0.01, 0.03), Z.above(hem(m, 0.005)), Z.armUpTo(1.95)], (_, e) => (e < 0.045 ? 0.0095 : 0.0125), 0.004);
+      const g = torso(body, `sweater${uo}`, [Z.neckline(m, 0.01, 0.03), Z.above(hem(m, 0.005)), Z.armUpTo(cuff(1.95))], (_, e) => (e < 0.045 ? 0.0095 : 0.0125), 0.004);
       if (g) parts.push({ geo: g, fabric: 'knit', color: c, detail: { rib: true } });
       const nb = geo(body, 'sweater-neck', () => ring(body, { y: m.neckY - 0.012, tube: 0.007, ease: 0.009, frontDrop: 0.025, neck: 0.1, bones: [['Spine2', 0.6], ['Neck', 0.4]] }));
       if (nb) parts.push({ geo: nb, fabric: 'knit', color: c, detail: { rib: true } });
       break;
     }
     case 'hoodie': {
-      const g = torso(body, 'hoodie', [Z.neckline(m, 0.012, 0.04), Z.above(hem(m)), Z.armUpTo(1.95)], (_, e) => (e < 0.05 ? 0.011 : 0.0145), 0.0045);
+      const g = torso(body, `hoodie${uo}`, [Z.neckline(m, 0.012, 0.04), Z.above(hem(m)), Z.armUpTo(cuff(1.95))], (_, e) => (e < 0.05 ? 0.011 : 0.0145), 0.0045);
       if (g) parts.push({ geo: g, fabric: 'cotton', color: c, detail: { rib: true, pocket: true } });
       parts.push(...hoodParts(body, 'hoodie', c, 'cotton'));
       break;
     }
     case 'jacket': {
-      const g = torso(body, 'jacket', [Z.neckline(m, 0.0, 0.012), Z.above(hem(m, 0.01)), Z.armUpTo(1.96)], edgeFlare(0.015, 0.003, 0.03), 0.005);
+      const g = torso(body, `jacket${uo}`, [Z.neckline(m, 0.0, 0.012), Z.above(hem(m, 0.01)), Z.armUpTo(cuff(1.96))], edgeFlare(0.015, 0.003, 0.03), 0.005);
       if (g) parts.push({ geo: g, fabric: 'twill', color: c, detail: { zipper: true } });
       const cl = geo(body, 'jacket-collar', () => collar(body, { y: m.neckY - 0.022, height: 0.05, ease: 0.018, open: 0.3, flare: 0.3, bones: [['Spine2', 0.5], ['Neck', 0.5]] }));
       if (cl) parts.push({ geo: cl, fabric: 'twill', color: c });
@@ -177,6 +194,75 @@ function hemTop(g: T.BufferGeometry, fallback: number, up = 0.03) {
   return Math.min(...loops.map((l) => l.p.reduce((a, p) => a + p.y, 0) / l.p.length)) + up;
 }
 
+/** Copia de las posiciones de reposo (`bind`) de una prenda. */
+function bindCopy(g: T.BufferGeometry): Float32Array | null {
+  const b = g.getAttribute('bind') as T.BufferAttribute | undefined;
+  return b ? new Float32Array(b.array as Float32Array) : null;
+}
+
+/**
+ * `clearOver` empuja cada vértice según la normal de la piel más cercana. En la axila esa piel es la del brazo y el
+ * empuje sale de lado: la tela se pliega sobre sí misma y asoma su cara interior (manchas claras y agujeros bajo el
+ * brazo). Aquí el desplazamiento se proyecta sobre la normal de la propia prenda (en reposo, antes del empuje) y se
+ * suaviza entre vecinos: la tela solo se separa hacia fuera, sin cizalla.
+ */
+function alongOwnNormal(body: BodyIndex, g: T.BufferGeometry, before: Float32Array) {
+  const bind = g.getAttribute('bind') as T.BufferAttribute;
+  const pos = g.getAttribute('position') as T.BufferAttribute;
+  const P = bind.array as Float32Array, n = bind.count;
+  const idx = g.getIndex();
+  const tc = idx ? idx.count / 3 : n / 3;
+  const I = (t: number) => (idx ? idx.getX(t) : t);
+  const vn = new Float32Array(n * 3);
+  const nb: number[][] = Array.from({ length: n }, () => []);
+  const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+  for (let t = 0; t < tc; t++) {
+    const i0 = I(t * 3), i1 = I(t * 3 + 1), i2 = I(t * 3 + 2);
+    a.fromArray(before, i0 * 3); b.fromArray(before, i1 * 3).sub(a); c.fromArray(before, i2 * 3).sub(a);
+    b.cross(c);
+    for (const k of [i0, i1, i2]) { vn[k * 3] += b.x; vn[k * 3 + 1] += b.y; vn[k * 3 + 2] += b.z; }
+    nb[i0]!.push(i1, i2); nb[i1]!.push(i0, i2); nb[i2]!.push(i0, i1);
+  }
+  // desplazamiento proyectado (con signo: hacia fuera de la cara del vértice, nunca hacia dentro de la prenda)
+  let d = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const dx = P[i * 3]! - before[i * 3]!, dy = P[i * 3 + 1]! - before[i * 3 + 1]!, dz = P[i * 3 + 2]! - before[i * 3 + 2]!;
+    if (dx * dx + dy * dy + dz * dz < 1e-12) continue;
+    const l = Math.hypot(vn[i * 3]!, vn[i * 3 + 1]!, vn[i * 3 + 2]!) || 1;
+    const nx = vn[i * 3]! / l, ny = vn[i * 3 + 1]! / l, nz = vn[i * 3 + 2]! / l;
+    const along = dx * nx + dy * ny + dz * nz;
+    // cara interior (normal hacia la piel): el empuje va en contra de su normal
+    const s = Math.abs(along);
+    const sg = along >= 0 ? 1 : -1;
+    d[i * 3] = nx * s * sg; d[i * 3 + 1] = ny * s * sg; d[i * 3 + 2] = nz * s * sg;
+  }
+  for (let pass = 0; pass < 2; pass++) {
+    const o = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const L = nb[i]!;
+      let sx = d[i * 3]!, sy = d[i * 3 + 1]!, sz = d[i * 3 + 2]!;
+      for (const j of L) { sx += d[j * 3]!; sy += d[j * 3 + 1]!; sz += d[j * 3 + 2]!; }
+      const k = 1 + L.length;
+      sx /= k; sy /= k; sz /= k;
+      // el suavizado nunca reduce la separación propia (si no, lo de debajo volvería a asomar)
+      const own = Math.hypot(d[i * 3]!, d[i * 3 + 1]!, d[i * 3 + 2]!), got = Math.hypot(sx, sy, sz);
+      const f = got > 1e-9 && got < own ? own / got : 1;
+      o[i * 3] = sx * f; o[i * 3 + 1] = sy * f; o[i * 3 + 2] = sz * f;
+    }
+    d = o;
+  }
+  const v = new T.Vector3();
+  for (let i = 0; i < n; i++) {
+    v.set(before[i * 3]! + d[i * 3]!, before[i * 3 + 1]! + d[i * 3 + 1]!, before[i * 3 + 2]! + d[i * 3 + 2]!);
+    bind.setXYZ(i, v.x, v.y, v.z);
+    v.applyMatrix4(body.toRaw);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  bind.needsUpdate = true; pos.needsUpdate = true;
+  g.computeVertexNormals();
+  g.computeBoundingSphere();
+}
+
 function outerParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
   const ug = under.filter((p) => !p.hang).map((p) => p.geo);
   const uk = `${t.top}-${t.bottoms}`;
@@ -187,7 +273,9 @@ function outerParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
     if (g && !g.userData.cleared) {
       // el bajo queda bajo la falda del abrigo: se alisa (sin arrugas que asomen por encima de la costura)
       if (hemSkirt) relaxEdge(body, g, { maxY: body.marks.hipY + 0.02, edge: 0.07 });
+      const before = bindCopy(g);
       clearOver(body, g, ug, { margin: 0.011, lateral: 0.02, thick, max: 0.045, edgeFade: 0.05, fadeAbove: hemSkirt ? body.marks.hipY + 0.08 : undefined });
+      if (before) alongOwnNormal(body, g, before);
       g.userData.cleared = true;
     }
     return g;
@@ -233,18 +321,21 @@ function bottomParts(body: BodyIndex, t: Traits, shoes: Part[] = []): Part[] {
   // suelto sobre el zapato: la pernera cae por fuera de la caña y del empeine, sin que estos la atraviesen
   const sg = foot > 1.9 && t.shoes !== 'sandals' ? shoes.filter((p) => !p.hang).map((p) => p.geo) : [];
   const sk = `-${t.shoes}${t.winterBoots ? 'w' : ''}`;
+  // bajo recto: un corte horizontal sobre el tobillo (la isolínea de la pierna baja hasta el talón y dejaba el bajo
+  // mellado); dentro de la bota, el corte de siempre
+  const hemCut = (foot: number): Constraint[] => (foot < 1.9 ? [Z.legUpTo(foot)] : [Z.legUpTo(t.shoes === 'sandals' ? 2.12 : 2.35), Z.above(ground(body) + (t.shoes === 'sandals' ? 0.055 : 0.048))]);
   const over = (g: T.BufferGeometry | null) => {
     if (g && sg.length && !g.userData.cleared) { clearOver(body, g, sg, { margin: 0.005, thick: 0.003, max: 0.025 }); g.userData.cleared = true; }
     return g;
   };
   switch (t.bottoms) {
     case 'jeans': {
-      const g = over(legs(body, foot < 1.9 ? 'jeans-tuck' : `jeans${sk}`, [Z.below(m.waistY), Z.noArms(), Z.legUpTo(foot)], edgeFlare(0.0065, 0.002, 0.05), 0.003, { fit: 0.07 }));
+      const g = over(legs(body, foot < 1.9 ? 'jeans-tuck' : `jeans${sk}`, [Z.below(m.waistY), Z.noArms(), ...hemCut(foot)], edgeFlare(0.0065, 0.002, 0.05), 0.003, { fit: 0.07 }));
       if (g) parts.push({ geo: g, fabric: 'denim', color: c, detail: { jeans: true } });
       break;
     }
     case 'trousers': {
-      const g = over(legs(body, foot < 1.9 ? 'pants-tuck' : `pants${sk}`, [Z.below(m.waistY), Z.noArms(), Z.legUpTo(foot)], edgeFlare(0.008, 0.003, 0.06), 0.003, { fit: 0.02 }));
+      const g = over(legs(body, foot < 1.9 ? 'pants-tuck' : `pants${sk}`, [Z.below(m.waistY), Z.noArms(), ...hemCut(foot)], edgeFlare(0.008, 0.003, 0.06), 0.003, { fit: 0.02 }));
       if (g) parts.push({ geo: g, fabric: 'twill', color: c, detail: { stripe: true } });
       break;
     }
@@ -315,9 +406,9 @@ const spow = (x: number, e: number) => Math.sign(x) * Math.pow(Math.abs(x), e);
  * Sólido hecho de secciones a lo largo de la horma (zapato, suela). `sec` da, para cada sección (0 talón … 1
  * punta), la anchura, la base y la altura; los extremos se cierran redondeados.
  */
-function loft(last: Last, sec: (u: number, s: Last['secs'][number]) => { lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number }, ext: { heel: number; toe: number }) {
+function loft(last: Last, sec: (u: number, s: Last['secs'][number]) => { lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number; taper?: number }, ext: { heel: number; toe: number; round?: boolean }) {
   const K = 40, N = last.secs.length - 1;
-  const rows: { t: number; lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number }[] = [];
+  const rows: { t: number; lo: number; hi: number; y0: number; y1: number; pTop: number; pBot: number; taper?: number }[] = [];
   for (let k = 0; k <= N; k++) rows.push({ t: last.t0 + (k / N) * last.L, ...sec(k / N, last.secs[k]!) });
   // extremos redondeados: talón y puntera
   const shrink = (r: (typeof rows)[number], t: number, kw: number, kh: number) => {
@@ -325,16 +416,25 @@ function loft(last: Last, sec: (u: number, s: Last['secs'][number]) => { lo: num
     return { ...r, t, lo: c - w, hi: c + w, y0: yb, y1: yb + h };
   };
   const f = rows[0]!, l = rows[rows.length - 1]!;
-  rows.unshift(shrink(f, f.t - ext.heel * 0.7, 0.86, 0.94), shrink(f, f.t - ext.heel, 0.55, 0.8));
-  rows.unshift(rows.splice(1, 1)[0]!); // orden: más atrás primero
-  rows.push(shrink(l, l.t + ext.toe * 0.6, 0.86, 0.94), shrink(l, l.t + ext.toe, 0.5, 0.78));
+  if (ext.round) {
+    // talón y puntera de perfil circular (más anillos: la puntera de un zapato, no la de un zueco)
+    const fs = [0.3, 0.55, 0.74, 0.87, 0.95, 1];
+    const at = (r: (typeof rows)[number], d: number, q: number) => { const c = Math.sqrt(Math.max(0, 1 - q * q)); return shrink(r, r.t + d * q, 0.12 + 0.88 * c, 0.42 + 0.58 * Math.sqrt(c)); };
+    rows.unshift(...fs.map((q) => at(f, -ext.heel, q)).reverse());
+    rows.push(...fs.map((q) => at(l, ext.toe, q)));
+  } else {
+    rows.unshift(shrink(f, f.t - ext.heel * 0.7, 0.86, 0.94), shrink(f, f.t - ext.heel, 0.55, 0.8));
+    rows.unshift(rows.splice(1, 1)[0]!); // orden: más atrás primero
+    rows.push(shrink(l, l.t + ext.toe * 0.6, 0.86, 0.94), shrink(l, l.t + ext.toe, 0.5, 0.78));
+  }
   const pos: number[] = [];
   for (const r of rows) {
     const cx = (r.lo + r.hi) / 2, hw = (r.hi - r.lo) / 2, ym = (r.y0 + r.y1) / 2, hh = (r.y1 - r.y0) / 2;
     for (let k = 0; k < K; k++) {
       const a = (k / K) * Math.PI * 2, s = Math.sin(a), co = Math.cos(a);
       const e = s >= 0 ? 2 / r.pTop : 2 / r.pBot;
-      const lx = cx + hw * spow(co, e), y = ym + hh * spow(s, e);
+      // las paredes se cierran un poco hacia arriba (un zapato es más estrecho arriba que en la suela)
+      const lx = cx + hw * spow(co, e) * (s > 0 ? 1 - (r.taper ?? 0) * s * s : 1), y = ym + hh * spow(s, e);
       const P = last.dir.clone().multiplyScalar(r.t).addScaledVector(last.lat, lx);
       pos.push(P.x, y, P.z);
     }
@@ -377,7 +477,7 @@ function laces(last: Last, top: (u: number, s: Last['secs'][number]) => number) 
     const k = Math.round(u * N), s = last.secs[k]!;
     const cx = (s.lo + s.hi) / 2, hw = (s.hi - s.lo) / 2;
     const P = last.dir.clone().multiplyScalar(last.t0 + u * last.L).addScaledVector(last.lat, cx + side * hw * 0.32);
-    return new T.Vector3(P.x, top(u, s) - 0.002 - 0.006 * Math.abs(side), P.z);
+    return new T.Vector3(P.x, top(u, s) + 0.0008 - 0.0022 * Math.abs(side), P.z);
   };
   const us = [0.42, 0.5, 0.58, 0.66];
   for (let i = 0; i < us.length - 1; i++) {
@@ -387,35 +487,190 @@ function laces(last: Last, top: (u: number, s: Last['secs'][number]) => number) 
   return merge(bars);
 }
 
-/** Calzado de horma: puntera redonda, planta plana, sin dedos; suela aparte. Tapa el pie del cuerpo. */
-function shoe(body: BodyIndex, key: string, o: { off: number; soleH: number; collar: number; toeLift?: number; lace?: boolean }) {
+/**
+ * Horma limpia de cada pie: centro lateral, media anchura y altura por sección, sin los bultos de los dedos ni el
+ * hueco entre el dedo gordo y el resto. La anchura es la envolvente cóncava (la silueta de un zapato no tiene
+ * entrantes) y la altura no sube hacia la puntera. Nunca queda por dentro del pie real.
+ */
+interface LastShape { cx: Float32Array; hw: Float32Array; top: Float32Array; N: number }
+const shapes = new WeakMap<BodyIndex, Record<'L' | 'R', LastShape>>();
+function lastShape(body: BodyIndex, sd: 'L' | 'R'): LastShape {
+  let c = shapes.get(body);
+  if (!c) {
+    const make = (side: 'L' | 'R'): LastShape => {
+      const last = footLast(body, side), N = last.secs.length - 1;
+      const cx = Float32Array.from(last.secs, (x) => (x.lo + x.hi) / 2);
+      const hw0 = Float32Array.from(last.secs, (x) => (x.hi - x.lo) / 2);
+      const top0 = Float32Array.from(last.secs, (x) => x.top);
+      for (let it = 0; it < 10; it++) { const q = cx.slice(); for (let k = 1; k < N; k++) cx[k] = (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4; }
+      // envolvente cóncava superior de la anchura (cadena monótona)
+      const hull: number[] = [];
+      for (let k = 0; k <= N; k++) {
+        while (hull.length >= 2) {
+          const i = hull[hull.length - 2]!, j = hull[hull.length - 1]!;
+          if ((j - i) * (hw0[k]! - hw0[i]!) - (hw0[j]! - hw0[i]!) * (k - i) >= 0) hull.pop(); else break;
+        }
+        hull.push(k);
+      }
+      const hw = new Float32Array(N + 1);
+      for (let h = 0; h + 1 < hull.length; h++) {
+        const i = hull[h]!, j = hull[h + 1]!;
+        for (let k = i; k <= j; k++) hw[k] = hw0[i]! + (hw0[j]! - hw0[i]!) * ((k - i) / Math.max(1, j - i));
+      }
+      // altura: desde el empeine hacia la puntera nunca sube; suavizada sin bajar del pie
+      const top = top0.slice();
+      const ball = Math.round(N * 0.5);
+      for (let k = N - 1; k >= ball; k--) top[k] = Math.max(top[k]!, top[k + 1]!);
+      for (let it = 0; it < 4; it++) { const q = top.slice(); for (let k = 1; k < N; k++) top[k] = Math.max(top0[k]!, (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4); }
+      for (let it = 0; it < 3; it++) { const q = hw.slice(); for (let k = 1; k < N; k++) hw[k] = Math.max(hw0[k]!, (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4); }
+      return { cx, hw, top, N };
+    };
+    c = { L: make('L'), R: make('R') };
+    shapes.set(body, c);
+  }
+  return c[sd];
+}
+/** Valor de un perfil de la horma en u (0 talón … 1 puntera), interpolado. */
+const atU = (a: Float32Array, u: number) => {
+  const N = a.length - 1, x = Math.min(N, Math.max(0, u * N)), k = Math.min(N - 1, Math.floor(x)), f = x - k;
+  return a[k]! + (a[k + 1]! - a[k]!) * f;
+};
+
+/**
+ * Ribete acolchado del cuello del zapato: un tubo cerrado alrededor del tobillo a la altura `y`, justo por fuera de
+ * la piel. Tapa el corte donde la pierna entra en el zapato (se ve como la boca de un tenis de verdad).
+ */
+function ankleCollar(body: BodyIndex, sd: 'L' | 'R', y: number, r: number, clear: number): T.BufferGeometry {
+  const pts: [number, number][] = [];
+  const last = footLast(body, sd);
+  for (let band = 0.008; pts.length < 12 && band < 0.04; band += 0.008) {
+    pts.length = 0;
+    for (let i = 0; i < body.n; i++) {
+      if (body.legS[i]! < 1.4 || (body.pos[i * 3]! >= 0) !== (sd === 'L') || Math.abs(body.pos[i * 3 + 1]! - y) > band) continue;
+      // solo el tobillo (no el empeine que sigue hacia delante a esa altura)
+      const u = (body.pos[i * 3]! * last.dir.x + body.pos[i * 3 + 2]! * last.dir.z - last.t0) / last.L;
+      if (u > 0.4) continue;
+      pts.push([body.pos[i * 3]!, body.pos[i * 3 + 2]!]);
+    }
+  }
+  let cx = 0, cz = 0;
+  for (const [x, z] of pts) { cx += x; cz += z; }
+  cx /= Math.max(1, pts.length); cz /= Math.max(1, pts.length);
+  const K = 40, R = new Float32Array(K).fill(-1);
+  for (const [x, z] of pts) {
+    const k = ((Math.round((Math.atan2(z - cz, x - cx) / (Math.PI * 2)) * K) % K) + K) % K;
+    R[k] = Math.max(R[k]!, Math.hypot(x - cx, z - cz));
+  }
+  const mean = R.reduce((a, b) => a + Math.max(0, b), 0) / Math.max(1, R.filter((x) => x > 0).length) || 0.04;
+  for (let k = 0; k < K; k++) if (R[k]! <= 0) R[k] = mean;
+  for (let it = 0; it < 6; it++) { const q = R.slice(); for (let k = 0; k < K; k++) R[k] = Math.max(q[k]!, (q[(k + K - 1) % K]! + 2 * q[k]! + q[(k + 1) % K]!) / 4); }
+  const ring: T.Vector3[] = [];
+  for (let k = 0; k < K; k++) {
+    const a = (k / K) * Math.PI * 2;
+    ring.push(new T.Vector3(cx + Math.cos(a) * (R[k]! + clear + r * 0.6), y, cz + Math.sin(a) * (R[k]! + clear + r * 0.6)));
+  }
+  return tube(ring, r, 64, 10, true);
+}
+
+/**
+ * Calzado de horma sobre la horma limpia (sin dedos ni bultos): empeine redondeado que sube hasta el cuello en el
+ * talón, puntera con su altura mínima, suela algo más ancha que el empeine, cordones y ribete acolchado en la boca.
+ * Tapa el pie y el tobillo que quedan dentro.
+ */
+function shoe(body: BodyIndex, key: string, o: { off: number; soleH: number; collar: number; toeLift?: number; lace?: boolean; toeBox?: number; rim?: number }) {
   const g0 = ground(body);
-  const ankle = (sd: 'L' | 'R') => body.marks.leg[sd][2]!.y;
-  const make = (part: 'upper' | 'sole' | 'laces') => {
+  const lift = (u: number) => (o.toeLift ?? 0.012) * Math.pow(Math.max(0, (u - 0.78) / 0.22), 2);
+  // altura de la boca: en el talón, justo bajo el tobillo (el hueso queda por fuera, como en un tenis bajo)
+  const mouth = (sd: 'L' | 'R') => Math.max(g0 + o.soleH + 0.035, Math.min(body.marks.leg[sd][2]!.y - 0.012, g0 + o.soleH + 0.05) + o.collar);
+  // altura del empeine: en el talón, la boca; en el empeine, el pie; hacia la puntera, una puntera de zapato (más
+  // baja que el pie de Rocketbox, que es grueso: lo que queda dentro no se dibuja)
+  const topOf = (sd: 'L' | 'R', u: number) => {
+    const sh = lastShape(body, sd);
+    const foot = atU(sh.top, u) + o.off;
+    const box = g0 + o.soleH + (o.toeBox ?? 0.032) + lift(u) - 0.01 * smooth01(0.8, 1, u);
+    const toe = Math.min(foot, Math.max(box, g0 + o.soleH + 0.045 - 0.012 * smooth01(0.6, 0.95, u)));
+    const mid = foot * (1 - smooth01(0.55, 0.78, u)) + Math.max(box, toe) * smooth01(0.55, 0.78, u);
+    const heel = 1 - smooth01(0.3, 0.46, u);
+    return mouth(sd) * heel + Math.max(mid, box) * (1 - heel);
+  };
+  /** Vértices del pie y del tobillo que quedan dentro del zapato. */
+  const inside = (sd: 'L' | 'R') => {
+    const last = footLast(body, sd), out: number[] = [];
+    for (let i = 0; i < body.n; i++) {
+      if (body.legS[i]! < 1.4 || (body.pos[i * 3]! >= 0) !== (sd === 'L')) continue;
+      const x = body.pos[i * 3]!, y = body.pos[i * 3 + 1]!, z = body.pos[i * 3 + 2]!;
+      const u = Math.min(1, Math.max(0, (x * last.dir.x + z * last.dir.z - last.t0) / last.L));
+      if (y < Math.max(topOf(sd, u), body.legS[i]! > 2.3 ? Infinity : 0) - 0.004 || (body.legS[i]! >= 1.96 && y < mouth(sd) + 0.01)) out.push(i);
+    }
+    return out;
+  };
+  const make = (part: 'upper' | 'sole' | 'laces' | 'rim') => {
     const per = (['L', 'R'] as const).map((sd) => {
-      const last = footLast(body, sd);
-      const lift = (u: number) => (o.toeLift ?? 0.012) * Math.pow(Math.max(0, (u - 0.78) / 0.22), 2);
-      const topOf = (u: number, s: Last['secs'][number]) => Math.max(g0 + o.soleH + 0.03 + lift(u), Math.min(s.top, u < 0.5 ? ankle(sd) + o.collar : Infinity)) + o.off;
-      return {
-        sd,
-        geo: part === 'laces' ? laces(last, topOf)
-          : part === 'upper'
-            ? loft(last, (u, s) => ({ lo: s.lo - o.off, hi: s.hi + o.off, y0: g0 + o.soleH * 0.55 + lift(u), y1: topOf(u, s), pTop: 2.3, pBot: 7 }), { heel: o.off + 0.004, toe: o.off + 0.016 })
-            : loft(last, (u, s) => ({ lo: s.lo - o.off - 0.003, hi: s.hi + o.off + 0.003, y0: g0 - 0.001 + lift(u), y1: g0 + o.soleH + lift(u) * 0.6, pTop: 8, pBot: 8 }), { heel: o.off + 0.006, toe: o.off + 0.018 }),
-      };
+      const last = footLast(body, sd), sh = lastShape(body, sd);
+      const sec = (k: number, extra: number) => ({ lo: sh.cx[k]! - sh.hw[k]! - extra, hi: sh.cx[k]! + sh.hw[k]! + extra });
+      let g: T.BufferGeometry;
+      if (part === 'laces') g = laces(last, (u) => topOf(sd, u));
+      else if (part === 'rim') g = ankleCollar(body, sd, mouth(sd) - 0.002, o.rim ?? 0.0055, 0.0025);
+      else if (part === 'upper') {
+        g = loft(last, (u) => {
+          const k = Math.round(u * sh.N);
+          return { ...sec(k, o.off), y0: g0 + o.soleH * 0.55 + lift(u), y1: topOf(sd, u), pTop: 2.2, pBot: 6, taper: 0.2 };
+        }, { heel: o.off + 0.008, toe: o.off + 0.026, round: true });
+      } else {
+        g = loft(last, (u) => {
+          const k = Math.round(u * sh.N);
+          // tacón algo más alto que la planta
+          const heel = 0.005 * (1 - smooth01(0.25, 0.45, u));
+          return { ...sec(k, o.off + 0.0045), y0: g0 - 0.001 + lift(u), y1: g0 + o.soleH + heel + lift(u) * 0.6, pTop: 9, pBot: 12 };
+        }, { heel: o.off + 0.011, toe: o.off + 0.029, round: true });
+      }
+      return { sd, geo: g };
     });
     return rigidPair(body, per);
   };
-  const upper = geo(body, `${key}-upper`, () => {
+  const upper = geo(body, `${key}-upper-v3`, () => {
     const g = make('upper');
+    // dentro del zapato no se dibuja el pie ni el tobillo (no pueden atravesar el empeine al moverse)
     const cover: number[] = [];
-    for (const sd of ['L', 'R'] as const) cover.push(...footLast(body, sd).feet);
+    for (const sd of ['L', 'R'] as const) cover.push(...inside(sd));
     g.userData.cover = Uint32Array.from(cover);
     return g;
   });
-  const sole = geo(body, `${key}-sole`, () => make('sole'));
-  const lace = o.lace ? geo(body, `${key}-laces`, () => make('laces')) : null;
-  return { upper, sole, lace };
+  const sole = geo(body, `${key}-sole-v3`, () => make('sole'));
+  const lace = o.lace ? geo(body, `${key}-laces-v3`, () => make('laces')) : null;
+  const rim = o.rim ? geo(body, `${key}-rim-v3`, () => make('rim')) : null;
+  return { upper, sole, lace, rim };
+}
+
+/**
+ * Tiras de sandalia sobre la horma del pie: una ancha sobre los dedos y otra sobre el empeine. Cada tira es una cinta de sección redondeada que sigue el pie por fuera
+ * (a 3 mm de la piel) de un canto de la suela al otro. El pie queda a la vista (los dedos, entre las tiras).
+ */
+function sandalStraps(body: BodyIndex, sd: 'L' | 'R', soleTop: number): T.BufferGeometry {
+  const last = footLast(body, sd), sh = lastShape(body, sd);
+  const feet = last.feet.map((i) => ({ u: (body.pos[i * 3]! * last.dir.x + body.pos[i * 3 + 2]! * last.dir.z - last.t0) / last.L, l: body.pos[i * 3]! * last.lat.x + body.pos[i * 3 + 2]! * last.lat.z, y: body.pos[i * 3 + 1]! }));
+  const P = (u: number, l: number, y: number) => last.dir.clone().multiplyScalar(last.t0 + u * last.L).addScaledVector(last.lat, l).setY(y);
+  const across = (u0: number, w: number) => {
+    const cx = atU(sh.cx, u0), hw = atU(sh.hw, u0);
+    const S = 13, pts: T.Vector3[] = [];
+    const prof: number[] = [];
+    for (let k = 0; k <= S; k++) {
+      const l = cx - hw + (2 * hw * k) / S;
+      let y = -Infinity;
+      // (sin subir por el tobillo: solo el pie, por debajo de 5,5 cm sobre la suela)
+      for (const f of feet) if (Math.abs(f.u - u0) < 0.035 && Math.abs(f.l - l) < hw / S + 0.004 && f.y < soleTop + 0.055) y = Math.max(y, f.y);
+      prof.push(y);
+    }
+    // huecos y suavizado (sin bajar de la piel)
+    for (let k = 0; k <= S; k++) if (!isFinite(prof[k]!)) prof[k] = soleTop + 0.01;
+    for (let it = 0; it < 3; it++) { const q = prof.slice(); for (let k = 1; k < S; k++) prof[k] = Math.max(q[k]!, (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4); }
+    pts.push(P(u0, cx - hw - 0.004, soleTop - 0.002));
+    for (let k = 1; k < S; k++) pts.push(P(u0, cx - hw + (2 * hw * k) / S, prof[k]! + 0.0032));
+    pts.push(P(u0, cx + hw + 0.004, soleTop - 0.002));
+    const c = P(u0, cx, soleTop);
+    return ribbon(pts, (p) => p.clone().sub(c).normalize(), w, 0.0032, { segs: 36 });
+  };
+  return merge([across(0.73, 0.026), across(0.56, 0.022)]);
 }
 
 /** Dos piezas rígidas (pie izquierdo y derecho), cada una pegada a su hueso, en una sola geometría. */
@@ -453,7 +708,7 @@ const smooth01 = (a: number, b: number, x: number) => { const t = Math.min(1, Ma
  * por el empeine hasta la puntera. Cada anillo toma la silueta real de la pierna o del pie en ese corte, la
  * suaviza (sin abolladuras) y le suma holgura, así la caña cae recta y la puntera es redonda, sin escalones.
  */
-function bootRings(body: BodyIndex, sd: 'L' | 'R', o: { topS: number; off: number; ease: number; soleH: number; toeLift: number; wall: number }): BootRings {
+function bootRings(body: BodyIndex, sd: 'L' | 'R', o: { topS: number; off: number; ease: number; soleH: number; toeLift: number; wall: number; straight?: boolean }): BootRings {
   const g0 = ground(body);
   const leg = body.marks.leg[sd];
   const last = footLast(body, sd);
@@ -557,9 +812,47 @@ function bootRings(body: BodyIndex, sd: 'L' | 'R', o: { topS: number; off: numbe
   // recta desde el borde y se estrecha hacia el tobillo, como una bota de verdad)
   const ankIdx0 = pts.reduce((bi, p, i) => (Math.abs(p.y - ank.y) < Math.abs(pts[bi]!.y - ank.y) ? i : bi), 0);
   for (let j = ankIdx0 - 1; j >= 0; j--) for (let k = 0; k < K; k++) R[j]![k] = Math.max(R[j]![k]!, R[j + 1]![k]! * 0.995);
+  // bota de nieve: caña de tubo (no dibuja la pantorrilla), que solo se estrecha al llegar al tobillo
+  if (o.straight) for (let k = 0; k < K; k++) {
+    let mx = 0;
+    for (let j = 0; j <= ankIdx0; j++) mx = Math.max(mx, R[j]![k]!);
+    for (let j = 0; j < ankIdx0; j++) { const f = smooth01(ankIdx0 - 1, ankIdx0 - 9, j); R[j]![k] = R[j]![k]! * (1 - f) + mx * f; }
+  }
   for (let it = 0; it < 24; it++) {
     const cp = R.map((r) => Float32Array.from(r));
     for (let j = 0; j < R.length - 1; j++) for (let k = 0; k < K; k++) R[j]![k] = (cp[Math.max(0, j - 1)]![k]! + 2 * cp[j]![k]! + cp[j + 1]![k]!) / 4;
+  }
+  // 3b) empeine y puntera: sección de horma limpia (sin dedos ni juanetes que se marquen), plana abajo y redonda
+  // arriba; se funde con la caña en el tobillo. El pie de dentro no se dibuja, así que la forma puede ser la ideal.
+  {
+    const sh = lastShape(body, sd);
+    const up = new T.Vector3(0, 1, 0), d = new T.Vector3();
+    for (let j = ankIdx0 + 1; j < pts.length; j++) {
+      const wf = smooth01(ankIdx0 + 1, ankIdx0 + 7, j);
+      if (wf <= 0) continue;
+      const c = pts[j]!, u = Math.min(1, Math.max(0, (c.dot(last.dir) - last.t0) / last.L));
+      const hw = atU(sh.hw, u) + 0.001;
+      const cLat = atU(sh.cx, u) - c.dot(last.lat);
+      // puntera de bota: más baja que el pie grueso de Rocketbox hacia la punta
+      const foot = atU(sh.top, u) + 0.004, tmpl = g0 + o.soleH + 0.05 - 0.016 * smooth01(0.6, 0.98, u);
+      const wt = smooth01(0.55, 0.8, u);
+      const top = Math.max(foot * (1 - wt) + Math.min(foot, tmpl) * wt, g0 + o.soleH + 0.03) - c.y;
+      const bot = Math.max(0.01, c.y - g0);
+      for (let k = 0; k < K; k++) {
+        const a = (k / K) * Math.PI * 2;
+        d.copy(nor[j]!).multiplyScalar(Math.cos(a)).addScaledVector(bin[j]!, Math.sin(a));
+        const dl = d.dot(last.lat), dy = d.dot(up);
+        // superelipse centrada en la horma (desplazada `cLat` del camino)
+        const hh = dy >= 0 ? Math.max(0.012, top) : bot, pw = dy >= 0 ? 2.6 : 5;
+        let lo = 0, hi = 0.2;
+        for (let it = 0; it < 18; it++) {
+          const m = (lo + hi) / 2, x = dl * m - cLat, yy = dy * m;
+          const w = dy >= 0 ? hw * (1 - 0.18 * Math.min(1, yy / hh) ** 2) : hw;
+          if (Math.pow(Math.abs(x) / w, pw) + Math.pow(Math.abs(yy) / hh, pw) < 1) lo = m; else hi = m;
+        }
+        R[j]![k] = R[j]![k]! * (1 - wf) + lo * wf;
+      }
+    }
   }
   // 4) holgura: la caña cae más recta y redonda que la pierna
   const ankIdx = pts.reduce((bi, p, i) => (Math.abs(p.y - ank.y) < Math.abs(pts[bi]!.y - ank.y) ? i : bi), 0);
@@ -671,26 +964,29 @@ function furCuff(body: BodyIndex, tops: ReturnType<typeof bootPair>['tops'], nea
 function shoeParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.shoes === 'sneakers') {
-    const s = shoe(body, 'sneakers', { off: 0.008, soleH: 0.024, collar: 0.03, lace: true });
+    // tenis blancos: empeine de malla con franjas, puntera alta, suela gruesa con canto de goma, cordones y boca acolchada
+    const s = shoe(body, 'sneakers', { off: 0.007, soleH: 0.026, collar: 0, toeBox: 0.034, lace: true, rim: 0.0062 });
     if (s.upper) parts.push({ geo: s.upper, fabric: 'sneaker', color: 0xf4f4f2 });
-    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0xe6e2da });
+    if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0xf1eee6 });
     if (s.lace) parts.push({ geo: s.lace, fabric: 'cotton', color: 0xfafaf8 });
+    if (s.rim) parts.push({ geo: s.rim, fabric: 'sneaker', color: 0x2c3a5c });
   } else if (t.shoes === 'sandals') {
     const g0 = ground(body);
-    const s = shoe(body, 'sandals', { off: 0.004, soleH: 0.016, collar: 0, toeLift: 0.004 });
+    const s = shoe(body, 'sandals', { off: 0.004, soleH: 0.018, collar: 0, toeLift: 0.004 });
     if (s.sole) parts.push({ geo: s.sole, fabric: 'sole', color: 0x5a3b26 });
-    const straps = geo(body, 'sandal-straps', () => shell(body, { keep: [Z.legFrom(2.0), Z.below(g0 + 0.09), Z.legBands([[2.42, 0.045], [2.74, 0.035]])], offset: 0.0045, thick: 0.002, subdiv: true, smooth: 4, minGap: 0.004 }));
+    // tiras anchas: sobre los dedos, sobre el empeine y por detrás del tobillo
+    const straps = geo(body, 'sandal-straps-v4', () => rigidPair(body, (['L', 'R'] as const).map((sd) => ({ sd, geo: sandalStraps(body, sd, g0 + 0.018) }))));
     if (straps) parts.push({ geo: straps, fabric: 'leather', color: 0x7a4a2a });
   } else {
     const winter = !!t.winterBoots;
     const c = hex(t.bootsColor, 0x6b4528);
-    const s = shoe(body, winter ? 'winter-boots' : 'ankle-boots', { off: winter ? 0.012 : 0.009, soleH: winter ? 0.034 : 0.024, collar: 0.03, toeLift: 0.008 });
+    const s = shoe(body, winter ? 'winter-boots' : 'ankle-boots', { off: winter ? 0.012 : 0.009, soleH: winter ? 0.034 : 0.026, collar: 0.03, toeLift: 0.008 });
     // bota de una pieza (caña, tobillo y empeine sin costuras ni escalones) sobre la suela de siempre
     const o = winter
-      ? { topS: 1.4, off: 0.011, ease: 0.012, soleH: 0.034, toeLift: 0.008, wall: 0.006 }
-      : { topS: 1.72, off: 0.0065, ease: 0.0015, soleH: 0.024, toeLift: 0.008, wall: 0.0035 };
+      ? { topS: 1.4, off: 0.011, ease: 0.014, soleH: 0.034, toeLift: 0.008, wall: 0.006, straight: true }
+      : { topS: 1.74, off: 0.0065, ease: 0.003, soleH: 0.026, toeLift: 0.008, wall: 0.0035 };
     let made: ReturnType<typeof bootPair> | null = null;
-    const key = winter ? 'winter-boots-v2' : 'ankle-boots-v2';
+    const key = winter ? 'winter-boots-v3' : 'ankle-boots-v3';
     const boot = geo(body, key, () => (made = bootPair(body, o)).g);
     const fabric: Fabric = winter ? 'suede' : 'boot';
     if (boot) parts.push({ geo: boot, fabric, color: c });
@@ -804,8 +1100,8 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
       const ribbon = new T.CylinderGeometry(1.004, 1.004, 0.018 / ry, 48, 1, true).scale(rx, ry, rz).translate(0, ry * 0.14, 0);
       const parts3 = [crown, brim, back].map((x) => place(x, at, -0.08));
       const rib = place(ribbon, at, -0.08);
-      return { hat: rigid(body, merge(parts3), [['Head', 1]]), ribbon: rigid(body, rib, [['Head', 1]]) } as unknown as T.BufferGeometry;
-    }) as unknown as { hat: T.BufferGeometry; ribbon: T.BufferGeometry } | null;
+      return { hat: rigid(body, merge(parts3), [['Head', 1]]), ribbon: rigid(body, rib, [['Head', 1]]) };
+    });
     if (g) {
       parts.push({ geo: g.hat, fabric: 'straw', color: c });
       parts.push({ geo: g.ribbon, fabric: 'silk', color: 0x1d1e22 });
@@ -813,12 +1109,13 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
   }
   if (t.earmuffs) {
     const c = hex(t.earmuffs, 0xe48aa6);
-    const g = geo(body, 'earmuffs', () => {
+    const g = geo(body, 'earmuffs-v2', () => {
       const ex = m.earX + 0.012, ey = m.earY, ez = m.earZ;
       const band = tube([new T.Vector3(ex, ey + 0.02, ez), new T.Vector3(ex * 0.85, m.headTop - 0.03, ez), new T.Vector3(0, m.headTop + 0.008, ez), new T.Vector3(-ex * 0.85, m.headTop - 0.03, ez), new T.Vector3(-ex, ey + 0.02, ez)], 0.0045, 40, 8);
-      const cup = (s: number) => place(new T.CylinderGeometry(0.036, 0.036, 0.026, 28, 1).rotateZ(Math.PI / 2), new T.Vector3(s * (ex + 0.006), ey, ez));
-      return { band: rigid(body, band, [['Head', 1]]), cups: rigid(body, merge([cup(1), cup(-1)]), [['Head', 1]]) } as unknown as T.BufferGeometry;
-    }) as unknown as { band: T.BufferGeometry; cups: T.BufferGeometry } | null;
+      // orejeras de peluche: almohadillas abombadas (no discos planos), algo más altas que anchas
+      const cup = (s: number) => place(new T.SphereGeometry(1, 32, 20).scale(0.017, 0.04, 0.034), new T.Vector3(s * (ex + 0.009), ey, ez));
+      return { band: rigid(body, band, [['Head', 1]]), cups: rigid(body, merge([cup(1), cup(-1)]), [['Head', 1]]) };
+    });
     if (g) {
       parts.push({ geo: g.band, fabric: 'plastic', color: 0xdedee2 });
       parts.push({ geo: g.cups, fabric: 'fur', color: c });
@@ -906,8 +1203,8 @@ function headParts(body: BodyIndex, t: Traits): Part[] {
       return {
         frame: rigid(body, merge([fr, temple(1), temple(-1)]), [['Head', 1]]),
         lenses: rigid(body, merge([lens(1), lens(-1)]), [['Head', 1]]),
-      } as unknown as T.BufferGeometry;
-    }) as unknown as { frame: T.BufferGeometry; lenses: T.BufferGeometry } | null;
+      };
+    });
     if (g) {
       parts.push({ geo: g.frame, fabric: round ? 'gold' : 'plastic', color: sun ? 0x121214 : round ? 0xb88a4a : 0x1c1d21 });
       parts.push({ geo: g.lenses, fabric: sun ? 'lens' : 'glass', color: sun ? 0x1b2228 : 0xffffff, order: 2 });
@@ -992,8 +1289,8 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
         return w;
       };
       const knot = new T.SphereGeometry(1, 18, 12).scale(0.0105, 0.0125, 0.0085);
-      return { wings: rigid(body, merge([wing(1), wing(-1)]).translate(at.x, at.y, at.z), [['Spine2', 0.5], ['Neck', 0.5]]), knot: rigid(body, knot.translate(at.x, at.y, at.z + 0.003), [['Spine2', 0.5], ['Neck', 0.5]]) } as unknown as T.BufferGeometry;
-    }) as unknown as { wings: T.BufferGeometry; knot: T.BufferGeometry } | null;
+      return { wings: rigid(body, merge([wing(1), wing(-1)]).translate(at.x, at.y, at.z), [['Spine2', 0.5], ['Neck', 0.5]]), knot: rigid(body, knot.translate(at.x, at.y, at.z + 0.003), [['Spine2', 0.5], ['Neck', 0.5]]) };
+    });
     if (g) {
       parts.push({ geo: g.wings, fabric: 'silk', color: c });
       parts.push({ geo: g.knot, fabric: 'silk', color: c });
@@ -1026,12 +1323,50 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
   }
   if (t.necklace) {
     const metal: Fabric = t.necklace === 'gold' ? 'gold' : 'silver';
-    const g = geo(body, `necklace-${t.outer ? 1 : 0}`, () => {
-      const chain = ring(body, { y: m.neckY - 0.03, tube: 0.0016, ease: 0.006 + (t.top === 'sweater' || t.top === 'hoodie' ? 0.012 : 0.007), frontDrop: 0.05, neck: 0.1, bones: [['Spine2', 0.75], ['Neck', 0.25]], segs: 64 });
-      const e = section(body, m.neckY - 0.08, 0.015, false);
-      const pendant = rigid(body, place(new T.SphereGeometry(0.0065, 14, 10).scale(1, 1.25, 0.6), new T.Vector3(0, m.neckY - 0.087, e.cz + e.rz + 0.012)), [['Spine2', 1]]);
-      return [chain, pendant] as unknown as T.BufferGeometry;
-    }) as unknown as T.BufferGeometry[] | null;
+    // cadena por encima de la ropa (antes iba a ras de piel y el escote de la camiseta la tapaba: solo se veía el dije)
+    const g = geo(body, `necklace-v4-${t.top}-${t.sleeveless ? 1 : 0}-${t.outer ?? ''}`, () => {
+      const y = m.neckY - 0.028;
+      const prof = radialProfile(body, y, 0.014, 0.1);
+      const near = (x: number, yy: number) => yy > m.neckY - 0.22 && yy < m.neckY + 0.04 && Math.abs(x) < 0.2;
+      const pts: number[] = [];
+      for (let i = 0; i < body.n; i++) if (body.armS[i]! < 0 && near(body.pos[i * 3]!, body.pos[i * 3 + 1]!)) pts.push(body.pos[i * 3]!, body.pos[i * 3 + 1]!, body.pos[i * 3 + 2]!);
+      pts.push(...bindPts(under, (x, yy) => near(x, yy)));
+      const cl = cloudOf(pts, 0.02);
+      const S = 72, path: T.Vector3[] = [];
+      const rr: number[] = [], ths: number[] = [], ys: number[] = [];
+      for (let k = 0; k <= S; k++) {
+        // empieza y acaba en la nuca (el cierre), cae en V suave por delante
+        const th = Math.PI + (k / S) * Math.PI * 2;
+        const front = Math.max(0, Math.cos(th));
+        const yy = y - 0.06 * front * front * (1 + 0.25 * front);
+        // por fuera de la piel y de la ropa en esa dirección (solo lo cercano al cuello: no se va a los hombros)
+        const base = prof.r(th), lim = base + 0.03 + 0.04 * front;
+        let r = base + 0.004;
+        const dx = Math.sin(th), dz = Math.cos(th);
+        around(cl, prof.cx + dx * base, yy, prof.cz + dz * base, 0.08, (qx, qy, qz) => {
+          if (Math.abs(qy - yy) > 0.009) return;
+          const vx = qx - prof.cx, vz = qz - prof.cz, along = vx * dx + vz * dz;
+          if (along <= 0 || along > lim || Math.abs(vx * dz - vz * dx) > 0.009) return;
+          r = Math.max(r, along + 0.0032);
+        });
+        rr.push(r); ths.push(th); ys.push(yy);
+      }
+      // suave a lo largo (sin quedar por dentro)
+      for (let it = 0; it < 14; it++) { const q = rr.slice(); for (let k = 1; k < S; k++) rr[k] = Math.max(q[k]!, (q[k - 1]! + 2 * q[k]! + q[k + 1]!) / 4); }
+      for (let k = 0; k <= S; k++) path.push(new T.Vector3(prof.cx + Math.sin(ths[k]!) * rr[k]!, ys[k]!, prof.cz + Math.cos(ths[k]!) * rr[k]!));
+      const axis = new T.Vector3(prof.cx, 0, prof.cz);
+      const chain = ribbon(path, (p) => p.clone().sub(axis.clone().setY(p.y)).normalize(), 0.0026, 0.0024, { segs: 140, cap: false });
+      // dije: bajo el punto más bajo de la cadena, apoyado por fuera de la ropa
+      const cp = chain.attributes.position as T.BufferAttribute;
+      let lo = 0;
+      for (let i = 1; i < cp.count; i++) if (cp.getY(i) < cp.getY(lo)) lo = i;
+      const at = new T.Vector3().fromBufferAttribute(cp, lo);
+      let zTop = at.z;
+      around(cl, at.x, at.y - 0.012, at.z, 0.03, (qx, qy, qz) => { if (Math.hypot(qx - at.x, qy - at.y + 0.012) < 0.012) zTop = Math.max(zTop, qz); });
+      const pendant = place(new T.SphereGeometry(0.0065, 14, 10).scale(1, 1.25, 0.6), new T.Vector3(at.x, at.y - 0.011, Math.max(at.z, zTop + 0.0045)));
+      const bones: [string, number][] = [['Spine2', 0.75], ['Neck', 0.25]];
+      return [rigid(body, chain, bones), rigid(body, pendant, [['Spine2', 1]])];
+    });
     if (g) for (const x of g) parts.push({ geo: x, fabric: metal, color: metal === 'gold' ? 0xd9a74a : 0xc8ccd2 });
   }
   if (t.watch) {
@@ -1053,8 +1388,8 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
       dial.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), out));
       const dp = fp.clone().addScaledVector(out, 0.0036);
       dial.translate(dp.x, dp.y, dp.z);
-      return { band: rigid(body, band, [['L_Forearm', 1]]), case: rigid(body, face, [['L_Forearm', 1]]), dial: rigid(body, dial, [['L_Forearm', 1]]) } as unknown as T.BufferGeometry;
-    }) as unknown as { band: T.BufferGeometry; case: T.BufferGeometry; dial: T.BufferGeometry } | null;
+      return { band: rigid(body, band, [['L_Forearm', 1]]), case: rigid(body, face, [['L_Forearm', 1]]), dial: rigid(body, dial, [['L_Forearm', 1]]) };
+    });
     if (g) {
       parts.push({ geo: g.band, fabric: gold ? 'gold' : 'leather', color: gold ? 0xd9a74a : 0x3a2618 });
       parts.push({ geo: g.case, fabric: gold ? 'gold' : 'silver', color: gold ? 0xd9a74a : 0xc8ccd2 });
@@ -1064,38 +1399,51 @@ function neckParts(body: BodyIndex, t: Traits, under: Part[] = []): Part[] {
   return parts;
 }
 
-/** Piezas que cuelgan de la mano derecha: modeladas con el agarre en el origen (Y arriba). */
-function carryParts(t: Traits): Part[] {
+/**
+ * Piezas que cuelgan de la mano derecha: modeladas con el agarre en el origen (Y arriba). Se guardan en la caché
+ * del personaje como el resto (antes se rehacían en cada vestido y sus geometrías nunca se liberaban).
+ */
+function carryParts(body: BodyIndex, t: Traits): Part[] {
   const parts: Part[] = [];
   if (t.handbag) {
     const c = hex(t.handbag, 0x1d1e22);
-    const body = roundedBox(0.085, 0.17, 0.25, 0.018).translate(0, -0.2, 0);
-    const handle = tube([new T.Vector3(0, -0.115, -0.07), new T.Vector3(0, -0.04, -0.045), new T.Vector3(0, 0.0, 0), new T.Vector3(0, -0.04, 0.045), new T.Vector3(0, -0.115, 0.07)], 0.0055, 24, 8);
-    const clasp = new T.BoxGeometry(0.008, 0.022, 0.03).translate(0.044, -0.15, 0);
-    parts.push({ geo: merge([body, handle]), fabric: 'leather', color: c, hang: true });
-    parts.push({ geo: clasp, fabric: 'gold', color: 0xd9a74a, hang: true });
+    const g = geo(body, 'handbag', () => {
+      const bag = roundedBox(0.085, 0.17, 0.25, 0.018).translate(0, -0.2, 0);
+      const handle = tube([new T.Vector3(0, -0.115, -0.07), new T.Vector3(0, -0.04, -0.045), new T.Vector3(0, 0.0, 0), new T.Vector3(0, -0.04, 0.045), new T.Vector3(0, -0.115, 0.07)], 0.0055, 24, 8);
+      const clasp = new T.BoxGeometry(0.008, 0.022, 0.03).translate(0.044, -0.15, 0);
+      return { bag: merge([bag, handle]), clasp };
+    });
+    if (g) {
+      parts.push({ geo: g.bag, fabric: 'leather', color: c, hang: true });
+      parts.push({ geo: g.clasp, fabric: 'gold', color: 0xd9a74a, hang: true });
+    }
   }
   if (t.accessories.includes('umbrella')) {
     const c = hex(t.umbrellaColor ?? t.accessoryColor, 0x2c5fa8);
-    const len = 0.8;
-    // tela plegada: torno con ocho pliegues
-    const prof: [number, number][] = [[0.004, -len + 0.06], [0.03, -len + 0.2], [0.042, -0.32], [0.036, -0.2], [0.012, -0.14], [0.006, -0.13]];
-    const canopy = lathe(prof, 64);
-    const cp = canopy.attributes.position as T.BufferAttribute;
-    for (let i = 0; i < cp.count; i++) {
-      const x = cp.getX(i), z = cp.getZ(i);
-      const a = Math.atan2(z, x);
-      const k = 0.78 + 0.22 * Math.abs(Math.cos(a * 4));
-      cp.setX(i, x * k); cp.setZ(i, z * k);
+    const g = geo(body, 'umbrella', () => {
+      const len = 0.8;
+      // tela plegada: torno con ocho pliegues
+      const prof: [number, number][] = [[0.004, -len + 0.06], [0.03, -len + 0.2], [0.042, -0.32], [0.036, -0.2], [0.012, -0.14], [0.006, -0.13]];
+      const canopy = lathe(prof, 64);
+      const cp = canopy.attributes.position as T.BufferAttribute;
+      for (let i = 0; i < cp.count; i++) {
+        const x = cp.getX(i), z = cp.getZ(i);
+        const a = Math.atan2(z, x);
+        const k = 0.78 + 0.22 * Math.abs(Math.cos(a * 4));
+        cp.setX(i, x * k); cp.setZ(i, z * k);
+      }
+      canopy.computeVertexNormals();
+      const strap = new T.TorusGeometry(0.036, 0.0045, 6, 32).rotateX(Math.PI / 2).translate(0, -0.42, 0);
+      const shaft = new T.CylinderGeometry(0.0045, 0.0045, len - 0.06, 10).translate(0, -(len - 0.06) / 2 - 0.05, 0);
+      const tip = new T.ConeGeometry(0.006, 0.05, 10).rotateX(Math.PI).translate(0, -len + 0.03, 0);
+      const handle = tube([new T.Vector3(0, -0.06, 0), new T.Vector3(0, 0.03, 0), new T.Vector3(0, 0.06, 0.03), new T.Vector3(0, 0.035, 0.065), new T.Vector3(0, 0.005, 0.06)], 0.009, 24, 10);
+      return { canopy: merge([canopy, strap]), shaft: merge([shaft, tip]), handle };
+    });
+    if (g) {
+      parts.push({ geo: g.canopy, fabric: 'canvas', color: c, hang: true });
+      parts.push({ geo: g.shaft, fabric: 'silver', color: 0xbfc3c8, hang: true });
+      parts.push({ geo: g.handle, fabric: 'leather', color: 0x3a2618, hang: true });
     }
-    canopy.computeVertexNormals();
-    const strap = new T.TorusGeometry(0.036, 0.0045, 6, 32).rotateX(Math.PI / 2).translate(0, -0.42, 0);
-    const shaft = new T.CylinderGeometry(0.0045, 0.0045, len - 0.06, 10).translate(0, -(len - 0.06) / 2 - 0.05, 0);
-    const tip = new T.ConeGeometry(0.006, 0.05, 10).rotateX(Math.PI).translate(0, -len + 0.03, 0);
-    const handle = tube([new T.Vector3(0, -0.06, 0), new T.Vector3(0, 0.03, 0), new T.Vector3(0, 0.06, 0.03), new T.Vector3(0, 0.035, 0.065), new T.Vector3(0, 0.005, 0.06)], 0.009, 24, 10);
-    parts.push({ geo: merge([canopy, strap]), fabric: 'canvas', color: c, hang: true });
-    parts.push({ geo: merge([shaft, tip]), fabric: 'silver', color: 0xbfc3c8, hang: true });
-    parts.push({ geo: handle, fabric: 'leather', color: 0x3a2618, hang: true });
   }
   return parts;
 }
@@ -1123,6 +1471,99 @@ function around(c: Cloud, x: number, y: number, z: number, r: number, f: (qx: nu
     if (l) for (const q of l) f(c.p[q * 3]!, c.p[q * 3 + 1]!, c.p[q * 3 + 2]!);
   }
 }
+/** Como `around`, pero entrega el índice del punto. */
+function aroundI(c: Cloud, x: number, y: number, z: number, r: number, f: (i: number) => void) {
+  const s = c.cell, a = Math.floor((x - r) / s), b = Math.floor((x + r) / s);
+  const a2 = Math.floor((y - r) / s), b2 = Math.floor((y + r) / s), a3 = Math.floor((z - r) / s), b3 = Math.floor((z + r) / s);
+  for (let i = a; i <= b; i++) for (let j = a2; j <= b2; j++) for (let k = a3; k <= b3; k++) {
+    const l = c.grid.get(ck(i, j, k));
+    if (l) for (const q of l) f(q);
+  }
+}
+const skinClouds = new WeakMap<BodyIndex, Cloud>();
+const skinCloud = (body: BodyIndex) => { let c = skinClouds.get(body); if (!c) skinClouds.set(body, (c = cloudOf(Array.from(body.pos), 0.025))); return c; };
+
+/**
+ * Capas sin traspasar: mete la prenda de dentro (`inner`) por debajo de las de encima (`outers`). En cada vértice
+ * se mira hacia fuera del cuerpo (normal de la piel más cercana); si hay tela de encima a menos de `gap` —o la de
+ * dentro ya asoma por fuera de ella (hasta `poke`)—, el vértice se hunde hacia la piel lo justo, sin bajar de
+ * `bodyGap` sobre ella. El hundimiento se reparte a los vecinos (sin escalones). Así la cintura del pantalón no
+ * asoma por la camiseta, ni la camiseta por el abrigo en cuello, puños y bajo, ni al moverse (queda holgura).
+ * Devuelve una geometría nueva (posición y `bind` propias; el resto de atributos se comparte).
+ */
+function tuck(body: BodyIndex, inner: T.BufferGeometry, outers: T.BufferGeometry[], o: { gap?: number; poke?: number; reach?: number; lateral?: number; bodyGap?: number } = {}): T.BufferGeometry {
+  const bind = inner.getAttribute('bind') as T.BufferAttribute | undefined;
+  const pos0 = inner.getAttribute('position') as T.BufferAttribute | undefined;
+  const idx = inner.getIndex();
+  if (!bind || !pos0 || !idx || !outers.length) return inner;
+  const gap = o.gap ?? 0.004, poke = o.poke ?? 0.03, reach = o.reach ?? 0.03, lat = o.lateral ?? 0.016, bodyGap = o.bodyGap ?? 0.0025;
+  const up: number[] = [];
+  for (const g of outers) {
+    const a = g.getAttribute('bind') as T.BufferAttribute | undefined;
+    if (a) for (let i = 0; i < a.count; i++) up.push(a.getX(i), a.getY(i), a.getZ(i));
+  }
+  if (!up.length) return inner;
+  const oc = cloudOf(up, 0.025), sc = skinCloud(body);
+  const n = bind.count, P = bind.array as Float32Array;
+  const dir = new Float32Array(n * 3), push = new Float32Array(n), cap = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = P[i * 3]!, y = P[i * 3 + 1]!, z = P[i * 3 + 2]!;
+    let bi = -1, bd = 0.06 * 0.06;
+    aroundI(sc, x, y, z, 0.05, (j) => { const d = (body.pos[j * 3]! - x) ** 2 + (body.pos[j * 3 + 1]! - y) ** 2 + (body.pos[j * 3 + 2]! - z) ** 2; if (d < bd) { bd = d; bi = j; } });
+    if (bi < 0) continue;
+    const nx = body.nrm[bi * 3]!, ny = body.nrm[bi * 3 + 1]!, nz = body.nrm[bi * 3 + 2]!;
+    dir[i * 3] = nx; dir[i * 3 + 1] = ny; dir[i * 3 + 2] = nz;
+    // altura sobre la piel: hasta ahí se puede hundir
+    const h = (x - body.pos[bi * 3]!) * nx + (y - body.pos[bi * 3 + 1]!) * ny + (z - body.pos[bi * 3 + 2]!) * nz;
+    cap[i] = Math.max(0, h - bodyGap);
+    let need = 0;
+    aroundI(oc, x, y, z, Math.max(lat, reach, poke), (j) => {
+      const dx = up[j * 3]! - x, dy = up[j * 3 + 1]! - y, dz = up[j * 3 + 2]! - z;
+      const along = dx * nx + dy * ny + dz * nz;
+      if (along < -poke || along > reach) return;
+      if (dx * dx + dy * dy + dz * dz - along * along > lat * lat) return;
+      need = Math.max(need, gap - along);
+    });
+    push[i] = Math.min(need, cap[i]!);
+  }
+  // reparto a los vecinos: nunca baja, nunca pasa del tope de cada vértice
+  const nb: number[][] = Array.from({ length: n }, () => []);
+  for (let t = 0; t < idx.count; t += 3) {
+    const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2);
+    nb[a]!.push(b, c); nb[b]!.push(a, c); nb[c]!.push(a, b);
+  }
+  for (let pass = 0; pass < 6; pass++) {
+    const c = push.slice();
+    for (let i = 0; i < n; i++) {
+      const l = nb[i]!;
+      if (!l.length) continue;
+      let s = 0;
+      for (const j of l) s += c[j]!;
+      push[i] = Math.min(cap[i]!, Math.max(c[i]!, 0.5 * c[i]! + 0.5 * (s / l.length)));
+    }
+  }
+  let moved = 0;
+  const nb3 = new Float32Array(P), np3 = new Float32Array(pos0.array as Float32Array);
+  const v = new T.Vector3();
+  for (let i = 0; i < n; i++) {
+    if (push[i]! < 1e-5) continue;
+    moved++;
+    v.set(P[i * 3]! - dir[i * 3]! * push[i]!, P[i * 3 + 1]! - dir[i * 3 + 1]! * push[i]!, P[i * 3 + 2]! - dir[i * 3 + 2]! * push[i]!);
+    nb3.set([v.x, v.y, v.z], i * 3);
+    v.applyMatrix4(body.toRaw);
+    np3.set([v.x, v.y, v.z], i * 3);
+  }
+  if (!moved) return inner;
+  const r = new T.BufferGeometry();
+  for (const [k, a] of Object.entries(inner.attributes)) r.setAttribute(k, a);
+  r.setAttribute('position', new T.BufferAttribute(np3, 3));
+  r.setAttribute('bind', new T.BufferAttribute(nb3, 3));
+  r.setIndex(idx);
+  r.userData = { ...inner.userData };
+  r.computeBoundingSphere();
+  return r;
+}
+
 /** Puntos de unión (mundo) de prendas ya hechas. */
 function bindPts(parts: Part[], keep: (x: number, y: number, z: number) => boolean = () => true): number[] {
   const out: number[] = [];
@@ -1320,8 +1761,8 @@ function backpackParts(body: BodyIndex, t: Traits, under: Part[]): Part[] {
       handle: rigid(body, orient(handle), bones),
       pulls: rigid(body, orient(pulls), bones),
       straps: rigid(body, merge(straps), [['Spine2', 1]]),
-    } as unknown as T.BufferGeometry;
-  }) as unknown as { bag: T.BufferGeometry; handle: T.BufferGeometry; pulls: T.BufferGeometry; straps: T.BufferGeometry } | null;
+    };
+  });
   if (!made) return [];
   return [
     { geo: made.bag, fabric: 'nylon', color: c },
@@ -1334,24 +1775,37 @@ function backpackParts(body: BodyIndex, t: Traits, under: Part[]): Part[] {
 // ───────────────────────────── conjunto ─────────────────────────────
 
 /** Todas las prendas que lleva el personaje con estos rasgos, por ranura. */
-export function outfit(body: BodyIndex, t: Traits): Garment[] {
+export function outfit(body: BodyIndex, t: Traits, o: { layered?: boolean } = {}): Garment[] {
   const out: Garment[] = [];
   const add = (slot: string, key: string, color: string, parts: Part[]) => { if (parts.length) out.push({ key, slot, color, parts }); };
+  // `layered: false` (iconos de las tarjetas): cada prenda entera, sin meterla bajo las demás
+  const layered = o.layered !== false;
   const shoeP = shoeParts(body, t);
-  const topFull = topParts(body, t), botP = bottomParts(body, t, shoeP), outerP = outerParts(body, t, [...topFull, ...botP]);
-  // bajo un abrigo, lo que este tapa de la prenda de arriba no se dibuja (no puede asomar al mover los brazos)
+  const topFull = topParts(body, t), botFull = bottomParts(body, t, shoeP), outerP = outerParts(body, t, [...topFull, ...botFull]);
   const og = outerP.filter((p) => !p.hang).map((p) => p.geo);
-  const topP = og.length
-    ? topFull.map((p) => (p.hang ? p : { ...p, geo: geo(body, `trim:${gid(p.geo)}:${t.outer}:${t.bottoms}`, () => trimHidden(body, p.geo, og)) ?? p.geo }))
+  const ids = (gs: T.BufferGeometry[]) => gs.map(gid).join(',');
+  // bajo un abrigo, lo que este tapa de la prenda de arriba no se dibuja (no puede asomar al mover los brazos) y lo
+  // que queda junto a sus bordes (cuello, puños, bajo) se mete por dentro
+  const topP = layered && og.length
+    ? topFull.map((p) => {
+      if (p.hang) return p;
+      const g = geo(body, `trim:${gid(p.geo)}:${t.outer}:${t.bottoms}`, () => trimHidden(body, p.geo, og)) ?? p.geo;
+      return { ...p, geo: geo(body, `tuck:${gid(g)}:${ids(og)}`, () => tuck(body, g, og)) ?? g };
+    })
     : topFull;
+  // la prenda de arriba va por fuera del pantalón o la falda (y el abrigo por fuera de todo): la cintura no asoma
+  const over = [...topP.filter((p) => !p.hang).map((p) => p.geo), ...og];
+  const botP = layered && over.length
+    ? botFull.map((p) => (p.hang ? p : { ...p, geo: geo(body, `tuck:${gid(p.geo)}:${ids(over)}`, () => tuck(body, p.geo, over)) ?? p.geo }))
+    : botFull;
   add('top', `top:${t.top}:${t.sleeveless ? 'tank' : ''}:${t.outer ? `${t.outer}-${t.bottoms}` : ''}`, t.topColor, topP);
-  add('bottoms', `bottoms:${t.bottoms}:${t.bottoms === 'jeans' || t.bottoms === 'trousers' ? `${t.shoes}${t.winterBoots ? 'w' : ''}` : ''}`, String(t.bottomsColor), botP);
+  add('bottoms', `bottoms:${t.bottoms}:${t.bottoms === 'jeans' || t.bottoms === 'trousers' ? `${t.shoes}${t.winterBoots ? 'w' : ''}` : ''}:${layered ? `${t.top}${t.sleeveless ? 't' : ''}-${t.outer ?? ''}` : ''}`, String(t.bottomsColor), botP);
   add('feet', `feet:${t.shoes}:${t.winterBoots ? 'w' : ''}`, String(t.bootsColor ?? ''), shoeP);
   add('outer', `outer:${t.outer ?? ''}:${t.outer ? `${t.top}-${t.bottoms}` : ''}`, String(t.outerColor ?? ''), outerP);
   add('hands', `hands:${t.handwear ?? ''}`, String(t.handwearColor ?? ''), handParts(body, t));
   add('head', `head:${t.hat}:${t.earmuffs ? 'muffs' : ''}:${t.glasses}:${t.earrings ? 'e' : ''}:${t.headband ? 'hb' : ''}`, `${t.hatColor}:${t.earmuffs ?? ''}:${t.headband ?? ''}`, headParts(body, t));
   add('neck', `neck:${t.accessories.includes('scarf') ? 's' : ''}:${t.tie ?? ''}:${t.necklace ?? ''}:${t.watch ? 'w' + (t.watchColor ?? '') : ''}:${t.outer ? 'o' : ''}:${t.top}:${t.bowTie ? 'bt' : ''}:${t.bracelet ?? ''}`, `${t.accessoryColor}:${t.tie ?? ''}:${t.bowTie ?? ''}`, neckParts(body, t, outerP.length ? outerP : topP));
-  add('carry', `carry:${t.handbag ?? ''}:${t.accessories.includes('umbrella') ? 'u' : ''}:${t.backpack ? `bp-${t.top}-${t.sleeveless ? 1 : 0}-${t.bottoms}` : ''}`, `${t.handbag ?? ''}:${t.umbrellaColor ?? t.accessoryColor}:${t.backpack ?? ''}`, [...carryParts(t), ...(t.backpack && !t.outer ? backpackParts(body, t, topP) : [])]);
+  add('carry', `carry:${t.handbag ?? ''}:${t.accessories.includes('umbrella') ? 'u' : ''}:${t.backpack ? `bp-${t.top}-${t.sleeveless ? 1 : 0}-${t.bottoms}` : ''}`, `${t.handbag ?? ''}:${t.umbrellaColor ?? t.accessoryColor}:${t.backpack ?? ''}`, [...carryParts(body, t), ...(t.backpack && !t.outer ? backpackParts(body, t, topP) : [])]);
   return out;
 }
 
@@ -1360,5 +1814,5 @@ export function outfit(body: BodyIndex, t: Traits): Garment[] {
  * (la prenda nueva), sin piel ni el resto de la ropa.
  */
 export function garmentOnly(body: BodyIndex, after: Traits, slot: string): Garment | null {
-  return outfit(body, after).find((g) => g.slot === slot) ?? null;
+  return outfit(body, after, { layered: false }).find((g) => g.slot === slot) ?? null;
 }

@@ -48,7 +48,7 @@ function GarmentIcon({ c, who, stage }: { c: Choice; who: Outfit['who']; stage: 
     if (hit) { setUrl(hit); return; }
     setUrl(undefined);
     const slot = slotForLayer(c.item.layer);
-    requestIcon(key, body, () => dress3d(body, iconTraits(c.item, c.color, who)).find((g) => g.slot === slot) ?? null, iconView(c.item.key, c.item.slot, c.item.layer))
+    requestIcon(key, body, () => dress3d(body, iconTraits(c.item, c.color, who), { layered: false }).find((g) => g.slot === slot) ?? null, iconView(c.item.key, c.item.slot, c.item.layer))
       .then((u) => live && setUrl(u))
       .catch((e) => { console.warn('[wear] icono', c.item.key, e); if (live) setFailed(true); });
     return () => { live = false; };

@@ -47,11 +47,14 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
     const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = Math.min(window.innerWidth, window.innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4;
     const s0 = seed0.current;
-    WearStage.create({
+    // WebGPU primero; si el dispositivo falla al crear la escena o se pierde (drivers de móvil inestables), se
+    // vuelve a montar una vez con WebGL2 antes de rendirse
+    const boot = (forceWebGL: boolean) => WearStage.create({
       container: el,
       cast: { man: castFor('man', s0), woman: castFor('woman', s0 + 1) },
       lite: small,
       reducedMotion: reduced,
+      forceWebGL,
       onProgress: (f) => live && setPct(f),
     }).then(async (s) => {
       if (!live) { s.dispose(); return; }
@@ -62,17 +65,33 @@ export function RealHero({ who, traits, focus, seed, cheer, oops, label, fallbac
       s.dress(l.who, l.traits);
       s.setFocus(l.focus);
       shown.current = l.who;
-      s.onLost = () => { setSt('failed'); notify.current?.(false); };
+      s.onLost = () => {
+        if (!live || s.backend !== 'WebGPU' || forceWebGL) { setSt('failed'); notify.current?.(false); return; }
+        console.warn('[wear] WebGPU perdido: se vuelve a montar con WebGL2');
+        give.current?.(null);
+        if (stage.current === s) stage.current = null;
+        s.dispose();
+        setSt('loading');
+        boot(true);
+      };
       if (typeof window !== 'undefined') (window as unknown as { __wearStage?: WearStage }).__wearStage = s;
       setSt('ready');
       notify.current?.(true);
       give.current?.(s);
     }).catch((e) => {
       if (!live) return;
+      if (!forceWebGL && typeof navigator !== 'undefined' && 'gpu' in navigator) {
+        console.warn('[wear] WebGPU no disponible, se intenta con WebGL2', e);
+        // el lienzo del intento fallido ya no sirve
+        el.querySelectorAll('canvas').forEach((c) => c.remove());
+        boot(true);
+        return;
+      }
       console.warn('[wear] 3D no disponible', e);
       setSt('failed');
       notify.current?.(false);
     });
+    boot(false);
     return () => {
       live = false;
       if (stage.current) give.current?.(null);
@@ -114,7 +133,8 @@ export function focusFor(key: string, slot: string): Focus {
     case 'glasses': case 'sunglasses': return 'eyes';
     case 'necklace': case 'scarf': return 'neck';
     case 'tie': case 'bowTie': return key === 'bowTie' ? 'neck' : 'top';
-    case 'watch': case 'bracelet': return 'hands';
+    case 'watch': return 'watch';
+    case 'bracelet': return 'bracelet';
     case 'headband': return 'head';
     case 'backpack': return 'back';
     case 'handbag': case 'umbrella': return 'carry';

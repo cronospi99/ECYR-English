@@ -25,7 +25,7 @@ export interface FabricOpts {
   /** Pieza sin piel (bolso, paraguas): usa la posición local en vez de `bind`. */
   hang?: boolean;
   /** Medidas del cuerpo para botonera y cremallera (z del pecho, altura de cadera y de cuello). */
-  body: { frontZ: number; hipY: number; neckY: number; waistY: number };
+  body: { frontZ: number; hipY: number; neckY: number; waistY: number; /** z de la puntera y del talón (paneles del tenis) */ toeZ?: number; heelZ?: number };
   /** Muestras de la textura del cuerpo para el tono de piel. */
   skin?: { map: T.Texture; uvs: [number, number][] } | null;
 }
@@ -52,8 +52,8 @@ const LOOK: Record<Fabric, { rough: number; sheen?: number; sheenRough?: number;
   nylon: { rough: 0.34, sheen: 0.2, sheenRough: 0.3, clear: 0.25, clearRough: 0.35, bump: 0.3 },
   rain: { rough: 0.22, clear: 0.9, clearRough: 0.12, bump: 0.2 },
   leather: { rough: 0.42, clear: 0.35, clearRough: 0.3, bump: 0.5 },
-  suede: { rough: 1, sheen: 0.8, sheenRough: 0.7, bump: 0.8 },
-  boot: { rough: 0.38, clear: 0.45, clearRough: 0.25, bump: 0.5 },
+  suede: { rough: 1, sheen: 0.35, sheenRough: 0.8, bump: 0.8 },
+  boot: { rough: 0.5, clear: 0.22, clearRough: 0.38, bump: 0.6 },
   sneaker: { rough: 0.6, sheen: 0.3, sheenRough: 0.5, bump: 0.6 },
   sole: { rough: 0.85, bump: 0.6 },
   rubber: { rough: 0.8, bump: 0.3 },
@@ -172,12 +172,29 @@ export function makeFabric(o: FabricOpts): FabricMaterial {
       base = mix(mix(base, base.mul(0.82), mesh.mul(0.25)), vec3(0.86, 0.85, 0.82), sole) as V3;
       base = mix(base, vec3(0.06, 0.18, 0.42), stripe.mul(float(1).sub(sole))) as V3;
       height = mesh.mul(0.5).sub(sole.mul(0.3)) as N;
+      if (o.body.toeZ !== undefined && o.body.heelZ !== undefined) {
+        // puntera de piel lisa (gris claro) y contrafuerte del talón (azul marino), con su pespunte
+        const tz = o.body.toeZ - 0.055, hz = o.body.heelZ + 0.06;
+        const toe = ss(tz - 0.003, tz + 0.003, p.z).mul(float(1).sub(sole)) as N;
+        const heel = ss(hz + 0.003, hz - 0.003, p.z).mul(float(1).sub(sole)) as N;
+        const seam = ss(0.0014, 0.0005, abs(p.z.sub(tz - 0.004))).add(ss(0.0014, 0.0005, abs(p.z.sub(hz + 0.004)))).mul(float(1).sub(sole)) as N;
+        base = mix(base, vec3(0.8, 0.8, 0.79), toe) as V3;
+        base = mix(base, vec3(0.08, 0.13, 0.27), heel) as V3;
+        base = base.mul(float(1).sub(seam.mul(0.35))) as V3;
+        height = mix(height, float(0.1), toe.add(heel).min(1)).sub(seam.mul(0.6)) as N;
+        rough = mix(rough, float(0.45), toe.add(heel).min(1)) as N;
+      }
       rough = mix(rough, float(0.85), sole) as N;
       break;
     }
     case 'sole': case 'rubber': {
-      const tread = sin(p.z.mul(500)).abs() as N;
-      height = tread.mul(0.6) as N;
+      // canto de goma más oscuro abajo (la suela que pisa), una ranura a media altura y dibujo en la pisada
+      const outsole = ss(0.009, 0.006, p.y) as N;
+      const groove = ss(0.0012, 0.0004, abs(p.y.sub(0.015))) as N;
+      const tread = sin(p.z.mul(500)).abs().mul(outsole) as N;
+      base = mix(base, base.mul(0.42).add(vec3(0.05, 0.045, 0.04)), outsole.mul(0.85)) as V3;
+      base = base.mul(float(1).sub(groove.mul(0.25))) as V3;
+      height = tread.mul(0.6).sub(groove.mul(0.8)) as N;
       break;
     }
     case 'fur': {

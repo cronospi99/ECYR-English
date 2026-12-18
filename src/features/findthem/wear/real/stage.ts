@@ -8,7 +8,7 @@
  * - Arrastrar gira a la persona; al soltar vuelve sola a tres cuartos.
  */
 import * as T from 'three/webgpu';
-import { attribute, float, mix, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
+import { attribute, float, mix, normalMap, smoothstep, texture, uv, vec2, vec3 } from 'three/tsl';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { CharacterLibrary, type Character } from '@/lib/characters';
 import { indexBody, section, type BodyIndex } from '@/lib/characters/garments';
@@ -18,7 +18,7 @@ import { makeFabric, type FabricMaterial } from './fabrics';
 
 export type Who = 'man' | 'woman';
 /** Zona a la que mira la cámara. */
-export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc' | 'back';
+export type Focus = 'full' | 'head' | 'eyes' | 'ears' | 'neck' | 'top' | 'outer' | 'bottoms' | 'feet' | 'hands' | 'carry' | 'acc' | 'back' | 'watch' | 'bracelet';
 
 /**
  * Cuerpos base casi sin ropa (deportistas en traje de baño): las prendas 3D van sobre la piel y el cuerpo que
@@ -63,7 +63,7 @@ interface Person {
   ch: Character;
   body: T.SkinnedMesh;
   index: BodyIndex;
-  marks: { frontZ: number; hipY: number; neckY: number; waistY: number };
+  marks: { frontZ: number; hipY: number; neckY: number; waistY: number; toeZ: number; heelZ: number };
   skin: { map: T.Texture; uvs: [number, number][] } | null;
   hand: T.Bone | null;
   finger: T.Bone | null;
@@ -91,7 +91,7 @@ export class WearStage {
   private clock = new T.Timer();
   private ro: ResizeObserver | null = null;
   private disposed = false;
-  private env: T.Texture | null = null;
+  private envRT: { texture: T.Texture; dispose(): void } | null = null;
   private owned: { dispose(): void }[] = [];
   private focus: Focus = 'full';
   private cam = { y: 1, d: 5, gy: 1, gd: 5, ty: 1, gty: 1 };
@@ -142,10 +142,11 @@ export class WearStage {
     // reflejos de estudio (caja de luz) prefiltrados
     const pm = new T.PMREMGenerator(r);
     const room = new RoomEnvironment();
-    this.env = pm.fromScene(room, 0.035).texture;
+    // se guarda el render target entero (no solo su textura): al salir se libera con su búfer
+    this.envRT = pm.fromScene(room, 0.035);
     room.traverse((x) => { const m = x as T.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as T.Material).dispose(); } });
     pm.dispose();
-    scene.environment = this.env;
+    scene.environment = this.envRT.texture;
     scene.environmentIntensity = 0.5;
 
     // luz principal (cálida, arriba a la izquierda del personaje), relleno frío y contraluz para separar del fondo
@@ -229,7 +230,7 @@ export class WearStage {
     }
     return {
       who, ch, body, index,
-      marks: { frontZ: chest.cz, hipY: m.hipY, neckY: m.neckY, waistY: m.waistY },
+      marks: { frontZ: chest.cz, hipY: m.hipY, neckY: m.neckY, waistY: m.waistY, toeZ: Math.max(m.leg.L[3]!.z, m.leg.R[3]!.z), heelZ: heelZ(index) },
       skin: map && index.skinUV.length ? { map, uvs: index.skinUV } : null,
       hand: bone('R_Hand'), finger: bone('R_Finger2'),
       worn: new Map(),
@@ -261,9 +262,21 @@ export class WearStage {
       let skin = vec3(0, 0, 0);
       for (const [u, v] of index.skinUV) skin = skin.add(texture(src.map, vec2(u, v)).level(float(4)).rgb) as typeof skin;
       skin = skin.div(index.skinUV.length) as typeof skin;
-      const cloth = smoothstep(float(0.35), float(0.65), texture(src.metalnessMap).r);
+      // máscara del traje de baño, algo ancha: el tirante del cuello no deja ni el borde
+      const cloth = smoothstep(float(0.12), float(0.45), texture(src.metalnessMap).r);
       n.colorNode = mix(base.rgb, skin, cloth);
       n.metalnessNode = float(0);
+      // donde había traje de baño, sin su relieve ni su brillo (si no, el tirante se seguía viendo como una raya)
+      if (src.normalMap) {
+        const nm = normalMap(texture(src.normalMap), vec2(src.normalScale.x, src.normalScale.y).mul(float(1).sub(cloth)));
+        nm.normalMapType = src.normalMapType;
+        // mapas de normales comprimidos de dos canales (KTX2 → EAC/RGTC): como hace three con `material.normalMap`
+        const f = src.normalMap.format as number;
+        if (f === T.RGFormat || f === T.RED_GREEN_RGTC2_Format || f === T.RG11_EAC_Format) nm.unpackNormalMode = T.NormalRGPacking;
+        n.normalMap = null;
+        n.normalNode = nm;
+      }
+      if (src.roughnessMap) n.roughnessNode = mix(texture(src.roughnessMap).g.mul(src.roughness), float(0.62), cloth);
     }
     n.maskNode = attribute('wearHide', 'float').lessThan(0.5);
     body.material = n;
@@ -409,8 +422,9 @@ export class WearStage {
 
   setFocus(f: Focus) {
     // la mochila se mira por detrás: el personaje se gira solo y luego vuelve a tres cuartos
-    const back = f === 'back';
-    if (back !== (this.focus === 'back')) { this.yawRest = back ? Math.PI * 0.8 : 0.32; this.idleT = 3; }
+    // el reloj va en la muñeca izquierda y la pulsera en la derecha: se gira para que la muñeca mire a la cámara
+    const rest = f === 'back' ? Math.PI * 0.8 : f === 'watch' ? -0.62 : f === 'bracelet' ? 0.72 : 0.32;
+    if (rest !== this.yawRest) { this.yawRest = rest; this.idleT = 3; }
     this.focus = f;
     this.frameCamera(false);
   }
@@ -429,6 +443,7 @@ export class WearStage {
       head: [m.headTop - 0.13, 0.52], eyes: [m.eyeY, 0.42], ears: [m.earY + 0.02, 0.5],
       neck: [m.neckY - 0.03, 0.7], top: [(m.neckY + m.waistY) / 2, 1.0], outer: [(m.neckY + m.hipY) / 2 - 0.05, 1.25],
       bottoms: [m.hipY - 0.28, 1.25], feet: [0.2, 0.75], hands: [m.hipY - 0.04, 0.8], carry: [m.hipY - 0.22, 1.35],
+      watch: [m.hipY - 0.02, 0.62], bracelet: [m.hipY - 0.02, 0.62],
       acc: [H * 0.52, H * 1.14], back: [(m.neckY + m.hipY) / 2, 1.05],
     };
     const [cy, h] = zones[this.focus];
@@ -484,7 +499,7 @@ export class WearStage {
   private tick = () => {
     if (this.disposed || !this.visible) return;
     this.clock.update();
-    const dt = Math.min(0.05, this.clock.getDelta());
+    const dt = this.frozen ? 0 : Math.min(0.05, this.clock.getDelta());
     const p = this.current;
     if (p) {
       // giro: inercia, y vuelta suave a tres cuartos tras un rato sin tocar
@@ -549,6 +564,68 @@ export class WearStage {
   };
   private onContextLost = (e: Event) => { e.preventDefault(); this.onLost?.(); };
 
+  // ───────────────────────────── pruebas (scripts/test-wear-them.mjs) ─────────────────────────────
+  private frozen = false;
+  private probeCanvas: HTMLCanvasElement | null = null;
+
+  /** Pruebas: congela la animación, el giro y la cámara (capturas comparables). */
+  freeze(on: boolean, o: { yaw?: number; focus?: Focus } = {}) {
+    this.frozen = on;
+    if (o.yaw !== undefined) { this.yaw = o.yaw; this.yawV = 0; this.idleT = 0; }
+    if (o.focus) { this.focus = o.focus; this.frameCamera(true); }
+  }
+
+  /** Pruebas: espera a que estén compilados los sombreadores de lo que hay en escena (capturas sin piezas a medias). */
+  async settle() {
+    await this.renderer.compileAsync(this.scene, this.camera);
+    await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  }
+
+  /**
+   * Pruebas: cuántos píxeles de la imagen aporta una ranura (se dibuja con y sin ella, en el mismo fotograma)
+   * y su caja en el mundo. 0 píxeles = la prenda no se ve (dentro del cuerpo o tapada).
+   */
+  async probeSlot(slot: string): Promise<{ px: number; total: number; size: number[]; center: number[] } | null> {
+    const p = this.current;
+    if (!p) return null;
+    // los sombreadores se compilan en paralelo: hasta que no están listos, la pieza no se dibuja
+    await this.renderer.compileAsync(this.scene, this.camera);
+    if (this.current !== p || this.disposed) return null;
+    const ws = [...p.worn.values()].filter((w) => w.slot === slot);
+    if (!ws.length) return null;
+    const el = this.renderer.domElement;
+    const W = 360, H = Math.max(1, Math.round((el.height / Math.max(1, el.width)) * W));
+    const c = (this.probeCanvas ??= document.createElement('canvas'));
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d', { willReadFrequently: true })!;
+    p.ch.root.updateMatrixWorld(true);
+    this.placeHanging(p);
+    const grab = () => {
+      this.renderer.render(this.scene, this.camera);
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(el, 0, 0, W, H);
+      return ctx.getImageData(0, 0, W, H).data;
+    };
+    const a = grab();
+    for (const w of ws) for (const m of w.meshes) m.visible = false;
+    const b = grab();
+    for (const w of ws) for (const m of w.meshes) m.visible = true;
+    this.syncHide(p);
+    let px = 0, total = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      if (a[i + 3]! > 20) total++;
+      if (Math.abs(a[i]! - b[i]!) + Math.abs(a[i + 1]! - b[i + 1]!) + Math.abs(a[i + 2]! - b[i + 2]!) + Math.abs(a[i + 3]! - b[i + 3]!) > 24) px++;
+    }
+    const box = new T.Box3();
+    for (const w of ws) for (const m of w.meshes) {
+      const sm = m as T.SkinnedMesh;
+      if (sm.isSkinnedMesh) { sm.computeBoundingBox(); box.union(sm.boundingBox!.clone().applyMatrix4(sm.matrixWorld)); }
+      else box.expandByObject(m, true);
+    }
+    const s = box.getSize(new T.Vector3()), ce = box.getCenter(new T.Vector3());
+    return { px, total, size: s.toArray().map((x) => +x.toFixed(3)), center: ce.toArray().map((x) => +x.toFixed(3)) };
+  }
+
   stats() {
     const p = this.current;
     let parts = 0, tris = 0;
@@ -556,28 +633,55 @@ export class WearStage {
     return { backend: this.backend, who: p?.who ?? null, id: p?.ch.id ?? null, garments: p ? [...p.worn.values()].map((w) => w.key) : [], parts, tris: Math.round(tris), frames: this.frames, focus: this.focus };
   }
 
+  /**
+   * Libera todo una sola vez. Cada paso va protegido: si uno falla (p. ej. el contexto ya se perdió), el resto se
+   * libera igual y la salida del juego nunca lanza (antes un fallo aquí tumbaba la página con "Something went wrong").
+   */
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
-    this.renderer.setAnimationLoop(null);
-    this.ro?.disconnect();
-    document.removeEventListener('visibilitychange', this.onVis);
+    const step = (what: string, f: () => void) => { try { f(); } catch (e) { console.warn(`[wear] dispose: ${what}`, e); } };
     const el = this.renderer.domElement;
-    el.removeEventListener('pointerdown', this.onDown);
-    el.removeEventListener('pointermove', this.onMove);
-    el.removeEventListener('pointerup', this.onUp);
-    el.removeEventListener('pointercancel', this.onUp);
-    el.removeEventListener('webglcontextlost', this.onContextLost);
-    for (const p of this.people.values()) { this.clearWorn(p); disposeBody(p.index); }
+    step('bucle', () => this.renderer.setAnimationLoop(null));
+    step('eventos', () => {
+      this.ro?.disconnect();
+      this.ro = null;
+      document.removeEventListener('visibilitychange', this.onVis);
+      el.removeEventListener('pointerdown', this.onDown);
+      el.removeEventListener('pointermove', this.onMove);
+      el.removeEventListener('pointerup', this.onUp);
+      el.removeEventListener('pointercancel', this.onUp);
+      el.removeEventListener('webglcontextlost', this.onContextLost);
+    });
+    this.onLost = null;
+    for (const p of this.people.values()) {
+      step('ropa', () => this.clearWorn(p));
+      step('geometrías de ropa', () => disposeBody(p.index));
+    }
     this.people.clear();
-    this.lib?.dispose();
-    for (const x of this.owned) x.dispose();
-    this.env?.dispose();
-    this.renderer.dispose();
+    this.current = null;
+    step('personajes', () => this.lib?.dispose());
+    for (const x of new Set(this.owned)) step('recursos', () => x.dispose());
+    this.owned.length = 0;
+    step('luces', () => this.scene.traverse((o) => { const l = o as T.DirectionalLight; if (l.isLight) l.dispose(); }));
+    this.scene.environment = null;
+    step('entorno', () => this.envRT?.dispose());
+    this.envRT = null;
+    this.probeCanvas = null;
+    // Renderer.dispose() es asíncrono en three r18x: su promesa también se vigila (sin rechazos sin atender)
+    step('renderer', () => { void Promise.resolve(this.renderer.dispose() as unknown).catch((e) => console.warn('[wear] dispose: renderer', e)); });
     el.remove();
+    const w = window as unknown as { __wearStage?: WearStage };
+    if (w.__wearStage === this) delete w.__wearStage;
   }
 }
 
+/** z del talón (lo más atrás del pie en reposo). */
+function heelZ(b: BodyIndex) {
+  let z = Infinity;
+  for (let i = 0; i < b.n; i++) if (b.legS[i]! >= 1.96 && b.pos[i * 3 + 1]! < 0.05) z = Math.min(z, b.pos[i * 3 + 2]!);
+  return Number.isFinite(z) ? z : -0.1;
+}
 const wornKey = (g: Garment) => `${g.key}|${g.color}`;
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 /** Fracción tejida de una prenda (0–1) según si entra, sale o está quieta. */
