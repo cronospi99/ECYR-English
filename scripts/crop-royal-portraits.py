@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Crops the royal family tree portraits into public/modules/events/royal/<id>.webp.
 Usage: python3 scripts/crop-royal-portraits.py /path/to/royal-tree.png   (1536x1024)
-Coordinates [x,y,w,h] of each portrait (no label). The 5 great-grandchildren have no photo in the tree:
-the app draws them in code. The PNG itself is NOT copied into the repo."""
+Coordinates [x,y,w,h] of each portrait (no label). People missing from this tree come from a second sheet:
+scripts/crop-royal-extra.py. The PNG itself is NOT copied into the repo."""
 import sys, os
 from PIL import Image
 

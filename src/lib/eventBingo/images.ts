@@ -1,11 +1,14 @@
 /* Pictures of the bingo packs: which royal portraits exist, and preloading so no card shows up empty. */
 import type { BPack } from './types';
 
-/** Portraits cut from the royal family tree (scripts/crop-royal-portraits.py). Anyone else gets a drawn cameo. */
+/** Portraits cut from the royal family tree (scripts/crop-royal-portraits.py) and the second sheet
+ *  (scripts/crop-royal-extra.py). Anyone else, or a picture that fails to load, gets a drawn cameo. */
 export const ROYAL_PHOTOS: ReadonlySet<string> = new Set([
   'andrew', 'anne', 'beatrice', 'catherine', 'charles-iii', 'diana', 'edward-viii', 'edward', 'elizabeth-ii', 'eugenie',
   'george-vi', 'harry', 'james', 'louise', 'margaret', 'mark-phillips', 'meghan', 'peter', 'philip', 'queen-mother',
   'sarah', 'sophie', 'wallis-simpson', 'william', 'zara',
+  'albert', 'camilla', 'elizabeth-i', 'george-v', 'henry-viii', 'prince-george', 'prince-louis', 'princess-charlotte',
+  'queen-mary', 'timothy-laurence', 'victoria',
 ]);
 export const royalPhoto = (id: string) => `/modules/events/royal/${id}.webp`;
 export const hasRoyalPhoto = (id: string) => ROYAL_PHOTOS.has(id);
