@@ -604,8 +604,9 @@ function Slot({ names, spinning, pick, seq }: SkinProps) {
                   className="font-rounded absolute inset-x-0 flex items-center justify-center overflow-hidden px-[4cqw] font-black whitespace-nowrap"
                   style={{
                     top: '50%',
-                    height: `${FACE}cqh`,
-                    marginTop: `${-FACE / 2}cqh`,
+                    // a hair taller than the facet so no seam opens between faces while the drum turns
+                    height: `${FACE * 1.03}cqh`,
+                    marginTop: `${(-FACE * 1.03) / 2}cqh`,
                     transform: `rotateX(${f * A}deg) translateZ(${radius * FACE}cqh)`,
                     backfaceVisibility: 'hidden',
                     background: 'linear-gradient(180deg,#fffdf4,#f3e7c7)',
