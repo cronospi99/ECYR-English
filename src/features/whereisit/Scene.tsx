@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState, type PointerEvent as RPE, type PointerEventHandler, type RefObject } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPE, type PointerEventHandler, type RefObject } from 'react';
 import { Move3d, LocateFixed, ZoomIn, ZoomOut } from 'lucide-react';
 import { t, useGameLang } from '@/lib/gameLang';
 import { vocabArt } from '@/content/vocabArt';
@@ -333,6 +333,41 @@ function useOrbit(view: RefObject<ViewHandle | null>, is3D: boolean, zoom: { zoo
   };
 }
 
+/**
+ * After layout: no anchor label may sit under the scene's own controls (zoom buttons, "Centre view", the turn hint).
+ * It measures the real boxes (so it holds for any font, language, phone width or zoom) and slides each covered label
+ * the shortest way out — up, left, right or down — staying inside the frame. The nudge is a CSS `transform` (Tailwind's centring uses the separate `translate` property), divided
+ * by the zoom so it is in screen pixels.
+ */
+function useLabelsClear(frame: RefObject<HTMLDivElement | null>, z: number) {
+  useLayoutEffect(() => {
+    const f = frame.current;
+    if (!f) return;
+    const labels = [...f.querySelectorAll<HTMLElement>('[data-wii-label]')];
+    labels.forEach((l) => { l.style.transform = ''; });
+    const box = f.getBoundingClientRect();
+    const avoid = [...f.querySelectorAll<HTMLElement>('[data-wii-avoid]')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+    if (!avoid.length) return;
+    const pad = 3;
+    const hits = (r: { left: number; right: number; top: number; bottom: number }) =>
+      avoid.some((a) => r.left < a.right + pad && r.right > a.left - pad && r.top < a.bottom + pad && r.bottom > a.top - pad);
+    for (const l of labels) {
+      const r = l.getBoundingClientRect();
+      if (!r.width || !hits(r)) continue;
+      const moves: [number, number][] = [];
+      for (const a of avoid) {
+        moves.push([0, a.top - pad - r.bottom], [a.left - pad - r.right, 0], [a.right + pad - r.left, 0], [0, a.bottom + pad - r.top]);
+      }
+      const fits = ([dx, dy]: [number, number]) => {
+        const m = { left: r.left + dx, right: r.right + dx, top: r.top + dy, bottom: r.bottom + dy };
+        return m.left >= box.left + 1 && m.right <= box.right - 1 && m.top >= box.top + 1 && m.bottom <= box.bottom - 1 && !hits(m);
+      };
+      const best = moves.filter(fits).sort((p, q) => Math.hypot(...p) - Math.hypot(...q))[0];
+      if (best) l.style.transform = `translate(${best[0] / z}px, ${best[1] / z}px)`;
+    }
+  });
+}
+
 /** Things with doors or drawers in 3D: a tap opens / shuts them (they also open by themselves when something goes in). */
 const OPENS_RE = /fridge|refrigerator|cupboard|cabinet|chest|drawers|nightstand|bedside|filing|wardrobe|washing|washer|shower|shed|tent|toy box/i;
 
@@ -346,6 +381,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
   const zoom = useZoom(frame, view, scene.id);
   const orbit = useOrbit(view, is3D, zoom);
   const { z, x: zx, y: zy } = zoom.zoom;
+  useLabelsClear(frame, z);
   useEffect(() => { on3D?.(is3D); }, [is3D, on3D]);
   const pad = isMobile() ? '-inset-3' : '-inset-1';
   const opens = (a: AnchorDef) => is3D && OPENS_RE.test(a.word);
@@ -383,7 +419,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
           title={opens(a) ? t(`Tap to open / close the ${a.word}`, `Toca para abrir o cerrar: ${a.word}`) : undefined}
           style={{ left: `${a.x * 100}%`, top: `${a.y * 100}%`, width: `${a.w * 100}%`, height: `${a.h * 100}%`, zIndex: zi(a.z) }}>
           {!is3D && <Pic word={a.word} art={a.art} emoji={a.emoji} prop={a.prop} crop={a.crop} pw={a.w * width} ph={a.h * H} />}
-          {labels && <span style={drop.get(a.id) || shift.get(a.id) ? { marginTop: drop.get(a.id) || undefined, marginLeft: shift.get(a.id) || undefined } : undefined} className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
+          {labels && <span data-wii-label={a.id} style={drop.get(a.id) || shift.get(a.id) ? { marginTop: drop.get(a.id) || undefined, marginLeft: shift.get(a.id) || undefined } : undefined} className={`pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-full px-1.5 text-[10px] leading-4 font-extrabold whitespace-nowrap text-[#10204a] ${is3D ? `${a.y < 0.03 ? 'top-0.5' : 'top-0 -translate-y-1/2'} bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.25)]` : 'top-full -mt-0.5 bg-white/80'}`}>{a.word}</span>}
         </div>
       ))}
       {objects.map((o) => (
@@ -399,7 +435,7 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
         </div>
       ))}
       </div>
-      <div className="absolute right-2 bottom-2 z-[400] flex flex-col overflow-hidden rounded-2xl bg-white/95 shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
+      <div data-wii-avoid="zoom" className="absolute right-2 bottom-2 z-[400] flex flex-col overflow-hidden rounded-2xl bg-white/95 shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
         <button type="button" data-testid="wii-zoom-in" aria-label={t('Zoom in', 'Acercar')} title={t('Zoom in', 'Acercar')} disabled={z >= ZMAX - 0.01} onClick={() => zoom.by(1.45)}
           className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomIn size={20} /></button>
         <span className="mx-2 h-px bg-[#10204a]/15" aria-hidden />
@@ -407,13 +443,13 @@ export const SceneView = forwardRef<HTMLDivElement, { scene: SceneDef; objects: 
           className="grid h-10 w-10 place-items-center text-[#10204a] disabled:opacity-35"><ZoomOut size={20} /></button>
       </div>
       {((is3D && turned) || zoom.zoomed) && (
-        <button type="button" data-testid="wii-recenter" onClick={() => { view.current?.home(); zoom.reset(); }}
+        <button type="button" data-testid="wii-recenter" data-wii-avoid="recenter" onClick={() => { view.current?.home(); zoom.reset(); }}
           className="absolute top-2 right-2 z-[400] inline-flex h-10 items-center gap-1.5 rounded-full bg-white/95 px-3.5 text-[14px] font-black text-[#10204a] shadow-[0_2px_6px_rgb(0_0_0/0.25)]">
           <LocateFixed size={18} />{t('Centre view', 'Centrar vista')}
         </button>
       )}
       {orbit.hint && !turned && (
-        <span className="pointer-events-none absolute bottom-2 left-2 z-[400] inline-flex items-center gap-1.5 rounded-full bg-[#10204a]/80 px-3 py-1.5 text-[12px] font-bold text-white">
+        <span data-wii-avoid="hint" data-testid="wii-orbit-hint" className="pointer-events-none absolute bottom-2 left-2 z-[400] inline-flex items-center gap-1.5 rounded-full bg-[#10204a]/80 px-3 py-1.5 text-[12px] font-bold text-white">
           <Move3d size={15} />{t('Drag the room to turn it', 'Arrastra la escena para girarla')}
         </span>
       )}

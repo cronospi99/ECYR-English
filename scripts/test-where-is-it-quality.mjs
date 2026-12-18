@@ -157,7 +157,44 @@ try {
     await ctx.close();
   }
 
-  console.log('3) selector del menú');
+  console.log('3) etiquetas libres de controles y aviso (celular 390x844 y 360x740)');
+  for (const [w, h] of [[390, 844], [360, 740]]) {
+    const ctx = await browser.newContext({ ...DEVICES.mobile, viewport: { width: w, height: h } });
+    // the turn hint shows on every load (as for a first-time player), so it is checked too
+    await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); localStorage.removeItem('wii:orbit-hint:v1'); } catch { /* */ } });
+    const page = await ctx.newPage();
+    page.on('console', (m) => { if (m.type() === 'error' && !IGNORE.test(m.text())) errors.push(`[labels ${w}] ${m.text()}`); });
+    page.on('pageerror', (e) => errors.push(`[labels ${w}] ${e.stack || e}`));
+    let withHint = 0;
+    for (const sc of SCENES) {
+      await page.goto(`${base}/games/where-is-it?scene=${sc}&wiiq=low`, { waitUntil: 'domcontentloaded' });
+      await page.getByTestId('mode-describe').click();
+      await page.getByTestId('wii-start').click();
+      await page.waitForFunction(() => document.querySelector('[data-testid=wii-scene]')?.getAttribute('data-3d') === '1', null, { timeout: 120000 }).catch(() => undefined);
+      await page.waitForTimeout(150);
+      const res = await page.evaluate(() => {
+        const f = document.querySelector('[data-testid=wii-scene]');
+        const box = f.getBoundingClientRect();
+        const avoid = [...f.querySelectorAll('[data-wii-avoid]')].map((e) => ({ k: e.getAttribute('data-wii-avoid'), r: e.getBoundingClientRect() })).filter((a) => a.r.width > 0);
+        const bad = [];
+        for (const l of f.querySelectorAll('[data-wii-label]')) {
+          const r = l.getBoundingClientRect();
+          // only labels on screen (inside the frame, not faded out)
+          if (!r.width || r.right <= box.left || r.left >= box.right || r.bottom <= box.top || r.top >= box.bottom) continue;
+          if (Number(getComputedStyle(l.parentElement).opacity) === 0) continue;
+          for (const a of avoid) if (r.left < a.r.right && r.right > a.r.left && r.top < a.r.bottom && r.bottom > a.r.top) bad.push(`${l.textContent} × ${a.k}`);
+        }
+        return { bad, hint: avoid.some((a) => a.k === 'hint'), n: f.querySelectorAll('[data-wii-label]').length };
+      });
+      if (res.hint) withHint++;
+      ok(res.bad.length === 0, `${w}x${h}/${sc}: ninguna etiqueta bajo los botones ni el aviso (${res.bad.join(', ') || `${res.n} etiquetas libres`})`);
+      if (SHOTS && sc === 'living-room' && w === 390) await page.getByTestId('wii-scene').screenshot({ path: path.join(SHOTS, 'mobile-living-room-low-fixed.png') });
+    }
+    ok(withHint > 0, `${w}x${h}: el aviso de girar estaba visible durante la comprobación (${withHint}/${SCENES.length})`);
+    await ctx.close();
+  }
+
+  console.log('4) selector del menú');
   {
     const ctx = await browser.newContext(DEVICES.desktop);
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
