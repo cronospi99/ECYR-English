@@ -13,6 +13,8 @@ import { CharacterLibrary, ROCKETBOX_CHARACTERS, cacheStats, type Character } fr
 import { ACTION_CLIP, type Agent, type Crowd } from './crowd';
 import { HandProps, IK_ACTIONS } from './handProps';
 import { populate } from './populate';
+import { LookWear } from './wear';
+import { classifyBody, fitScale } from './looks';
 import { Kit } from './world/kit';
 import { buildMap, type MapId } from './world/maps';
 import * as TX from './world/tex';
@@ -85,6 +87,10 @@ export class FindWorld {
   private blobs: T.InstancedMesh | null = null;
   /** Objetos en la mano (cámara, celular, café, helado, paraguas, libro, globos). */
   private props: HandProps;
+  /** Modo apariencia: gorros y gafas de Wear Them! (null en el modo de acciones). */
+  private wear: LookWear | null = null;
+  /** ¿El mapa actual es del modo apariencia? */
+  looks = false;
   /** Por persona: ¿su mezclador actualizó la pose en este fotograma? (para no reaplicar el IK sobre sí mismo) */
   private animated = new Uint8Array(64);
   private m4 = new T.Matrix4();
@@ -217,7 +223,8 @@ export class FindWorld {
 
   // ───────────────────────────── mapas ─────────────────────────────
   /** Arma un escenario y su multitud. `seed` decide quién está dónde. */
-  setMap(id: MapId, seed: number): MapSpec {
+  setMap(id: MapId, seed: number, o: { looks?: boolean } = {}): MapSpec {
+    this.looks = !!o.looks;
     if (!this.lib) throw new Error('sin personajes');
     this.clearMap();
     const map = buildMap(id, this.kit);
@@ -243,6 +250,7 @@ export class FindWorld {
     this.props.clear();
     for (const c of this.chars) c.dispose();
     this.chars = [];
+    this.wear?.clear();
     this.crowd = null;
     if (this.blobs) { this.scene.remove(this.blobs); this.blobs.geometry.dispose(); (this.blobs.material as T.Material).dispose(); this.blobs = null; }
     if (this.map) { this.scene.remove(this.map.root); this.map = null; }
@@ -259,11 +267,26 @@ export class FindWorld {
       make: (p) => {
         const c = lib.create(p.info.id, { lodDistance: lite ? 11 : 16, forceLod1: this.adaptiveLite });
         if (p.tint !== null) c.setOutfitTint(p.tint);
+        if (p.look) {
+          const wear = (this.wear ??= new LookWear(lib));
+          const look = p.look;
+          const base = wear.baseMeasure(c.id), med = wear.median(p.info.gender);
+          if (base && med && !p.info.child) {
+            if (look.height && look.build) {
+              // gente común: talla ajustada para que se vea alta, baja, delgada o robusta (o claramente media)
+              const f = fitScale(base, med, look);
+              c.setBodyScale(f.h, f.w);
+              look.heightScale = f.h; look.widthScale = f.w;
+            } else Object.assign(look, classifyBody(base, med)); // oficios: como son
+          }
+          wear.apply(c, look);
+        }
         this.chars.push(c);
         this.scene.add(c.root);
         return c;
       },
       discard: (c) => { this.chars.splice(this.chars.indexOf(c), 1); c.dispose(); },
+      looks: this.looks,
     });
     this.crowd = crowd;
     for (const a of crowd.agents) this.props.attach(a);
@@ -530,6 +553,9 @@ export class FindWorld {
     window.setTimeout(() => { if (c.root.parent) c.setExpression('surprise', 0); }, 1200);
   }
 
+  /** Piezas de Wear Them! puestas en este mapa (modo apariencia; pruebas). */
+  wearPieces(): number { return this.wear?.pieces ?? 0; }
+
   /** Posición en pantalla (px) de la cabeza de una persona: para pruebas y ayudas. */
   screenPoint(idx: number): { x: number; y: number; visible: boolean } | null {
     const a = this.agents[idx];
@@ -675,7 +701,7 @@ export class FindWorld {
   async cycleMaps(ids: MapId[]) {
     const out: { map: MapId; geometries: number; textures: number }[] = [];
     for (const [i, id] of ids.entries()) {
-      this.setMap(id, 1000 + i);
+      this.setMap(id, 1000 + i, { looks: this.looks });
       this.renderer.render(this.scene, this.camera);
       await new Promise((r) => requestAnimationFrame(r));
       const m = this.renderer.info.memory;
@@ -706,6 +732,8 @@ export class FindWorld {
     this.lib = null;
     this.kit.dispose();
     this.props.dispose();
+    this.wear?.dispose();
+    this.wear = null;
     this.owned.geo.forEach((g) => g.dispose());
     this.owned.mat.forEach((m) => m.dispose());
     this.envs.forEach((t) => t.dispose());

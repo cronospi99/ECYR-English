@@ -26,7 +26,7 @@ const rectArea = (x0: number, x1: number, z0: number, z1: number): Area => ({
   sample: (R) => [x0 + 0.5 + R() * (x1 - x0 - 1), z0 + 0.5 + R() * (z1 - z0 - 1)],
 });
 
-const STAND: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing'];
+const STAND: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing', 'pointing', 'cheering'];
 const facing = (x: number, z: number, tx: number, tz: number) => Math.atan2(tx - x, tz - z);
 const stand = (x: number, z: number, yaw: number, place: string | null, actions: Action[] = STAND): Spot => ({ x, z, yaw, kind: 'stand', place, actions });
 

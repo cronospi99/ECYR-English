@@ -118,8 +118,12 @@ export default function FindThemPage() {
           {/* 0) modo principal: gente realista en escenarios 3D; Wear Them! con personajes realistas */}
           <CoverHero cover="/covers/find-them.webp?v=2" alt="Find Them!" testId="ft-main"
             kicker={t('Realistic people · 5 places', 'Personas realistas · 5 lugares')}
-            line={t('Park, fair, amusement park, hospital and school. Listen, look around the crowd and find each person.', 'Parque, feria, parque de diversiones, hospital y colegio. Escucha, recorre la multitud y encuentra a cada persona.')}>
-            <Link to="/games/find-them/realistic" data-testid="ft-realistic" className="cv-btn">{t('Play', 'Jugar')}<AppIcon name="search" size={22} /></Link>
+            line={t('Park, fair, amusement park, hospital and school. Listen, look around the crowd and find each person by what they are doing or by what they look like.', 'Parque, feria, parque de diversiones, hospital y colegio. Escucha, recorre la multitud y encuentra a cada persona por lo que hace o por cómo es.')}>
+            <div className="flex flex-col items-stretch gap-2">
+              <Link to="/games/find-them/realistic" data-testid="ft-realistic" className="cv-btn">{t('Play', 'Jugar')}<AppIcon name="search" size={22} /></Link>
+              {/* modo apariencia física (pelo, barba, gafas, gorros, ropa) con las mismas palabras de Wear Them! */}
+              <Link to="/games/find-them/realistic?mode=look" data-testid="ft-realistic-look" className="cv-btn2">{t('What do they look like?', 'Por apariencia: ¿cómo son?')}</Link>
+            </div>
           </CoverHero>
           <section className="cv-panel flex flex-col gap-3 sm:flex-row sm:items-center" data-testid="ft-wear-main">
             <div className="min-w-0 flex-1">

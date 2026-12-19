@@ -6,7 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Hand, Lightbulb, Map as MapIcon, Maximize2, Minus, Navigation2, Orbit, Plus, RotateCcw, RotateCw, Volume2, X } from 'lucide-react';
+import { Eye, Glasses, Hand, Lightbulb, Map as MapIcon, Maximize2, Minus, Navigation2, Orbit, Plus, RotateCcw, RotateCw, Volume2, X } from 'lucide-react';
 import { GameStage, FullscreenButton, glass } from '@/components/game/GameStage';
 import { Page } from '@/components/ui/Page';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -17,9 +17,14 @@ import { can3D, isMobile, reducedMotion } from '@/features/whereisit/gfx/support
 import type { FindWorld } from './scene';
 import type { Agent } from './crowd';
 import { feedback, makeQuestions, type Question } from './questions';
+import { lookFeedback, makeLookQuestions, type LookQuestion } from './looks';
 import { MAP_ORDER, type MapId } from './world/maps';
 
 const PER_MAP = 4;
+
+/** Qué preguntan las pistas: qué hace / dónde está, o cómo es (apariencia física, como en Wear Them!). */
+export type ClueMode = 'do' | 'look';
+type Clue = Question | LookQuestion;
 const MAP_INFO: Record<MapId, { en: string; es: string; emoji: string; color: string; words: string }> = {
   park: { en: 'The park', es: 'El parque', emoji: '⛲', color: '#2f9e5b', words: 'fountain · bench · flowers · ice cream' },
   fair: { en: 'The fair', es: 'La feria', emoji: '🎪', color: '#e0703a', words: 'stand · balloons · tent · picnic table' },
@@ -27,6 +32,9 @@ const MAP_INFO: Record<MapId, { en: string; es: string; emoji: string; color: st
   hospital: { en: 'The hospital', es: 'El hospital', emoji: '🏥', color: '#2f7df0', words: 'entrance · ambulance · bus stop · garden' },
   school: { en: 'The school', es: 'El colegio', emoji: '🏫', color: '#c8862b', words: 'slide · swings · court · school bus' },
 };
+
+/** Palabras del modo apariencia (las de Wear Them! y "What do they look like?"). */
+const LOOK_WORDS = 'hair · beard · glasses · cap · beanie · sun hat · top';
 
 const params = () => new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
 
@@ -64,7 +72,7 @@ async function gpuAvailable(forceWebGL: boolean): Promise<boolean> {
 
 declare global {
   interface Window {
-    __ecyrRocketbox?: { scene: FindWorld; questions: () => Question[]; current: () => Question | null };
+    __ecyrRocketbox?: { scene: FindWorld; mode: ClueMode; questions: () => Clue[]; current: () => Clue | null };
     /** Para pruebas: motores creados/liberados y estado de la caché de modelos (sigue disponible tras salir). */
     __ecyrRocketboxDebug?: { counts: () => { created: number; disposed: number }; cache: () => { entries: number; refs: number; ktx2: boolean } };
   }
@@ -73,6 +81,14 @@ declare global {
 export default function RealisticPage() {
   useGameLang();
   const [start, setStart] = useState<MapId | null>(null);
+  const [mode, setModeState] = useState<ClueMode>(() => (params().get('mode') === 'look' ? 'look' : 'do'));
+  const setMode = (m: ClueMode) => {
+    setModeState(m);
+    // la dirección guarda el modo (?mode=look): se puede compartir o volver a él
+    const u = new URL(window.location.href);
+    if (m === 'look') u.searchParams.set('mode', 'look'); else u.searchParams.delete('mode');
+    window.history.replaceState(window.history.state, '', u.pathname + u.search + u.hash);
+  };
   const ok3D = can3D();
   return (
     <Page title="Find Them! · Realistic people" actions={<GameLangToggle dark={false} />}>
@@ -93,6 +109,24 @@ export default function RealisticPage() {
         </section>
         {ok3D ? (
           <>
+            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('What the clues ask', 'Qué preguntan las pistas')} data-testid="rb-modes">
+              {([
+                ['do', 'What are they doing?', '¿Qué están haciendo?', '"Find the woman who is taking a photo near the fountain."', 'Acciones y lugares: "Find the woman who is taking a photo near the fountain."'],
+                ['look', 'What do they look like?', '¿Cómo son?', '"Find the man with a beard who is wearing a cap." Hair, glasses, hats and clothes, like in Wear Them!', 'Apariencia física: pelo, barba, gafas, gorros y color de la ropa, como en Wear Them!: "Find the man with a beard who is wearing a cap."'],
+              ] as const).map(([m, en, es, den, des]) => (
+                <button key={m} type="button" role="radio" aria-checked={mode === m} data-testid={`rb-mode-${m}`} onClick={() => setMode(m)}
+                  className={cn('flex items-start gap-3 rounded-2xl p-3 text-left shadow-card ring-2 transition-colors active:scale-[0.99]',
+                    mode === m ? 'bg-[#fff3c4] text-[#10204a] ring-[#c79a00]' : 'bg-[var(--card)] text-[var(--label)] ring-transparent')}>
+                  <span className={cn('grid h-10 w-10 shrink-0 place-items-center rounded-xl', mode === m ? 'bg-[#10204a] text-[#ffd23f]' : 'bg-black/6 text-[#2f7df0]')} aria-hidden>
+                    {m === 'do' ? <Hand size={20} /> : <Glasses size={20} />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[16px] font-black leading-tight">{t(en, es)}</span>
+                    <span className="mt-0.5 block text-[12px] leading-snug opacity-75">{t(den, des)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
             <button type="button" data-testid="rb-start" onClick={() => setStart(MAP_ORDER[0])}
               className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
               {t('Play', 'Jugar')}
@@ -103,7 +137,7 @@ export default function RealisticPage() {
                   className="flex flex-col items-start rounded-2xl bg-[var(--card)] p-3 text-left shadow-card active:scale-[0.98]">
                   <span className="grid h-10 w-10 place-items-center rounded-xl text-[22px]" style={{ background: `${MAP_INFO[id].color}22` }} aria-hidden>{MAP_INFO[id].emoji}</span>
                   <span className="mt-2 text-[16px] font-black text-[var(--label)]">{t(MAP_INFO[id].en, MAP_INFO[id].es)}</span>
-                  <span className="text-[12px] text-[var(--label-secondary,#6b7280)]">{MAP_INFO[id].words}</span>
+                  <span className="text-[12px] text-[var(--label-secondary,#6b7280)]">{mode === 'look' ? LOOK_WORDS : MAP_INFO[id].words}</span>
                 </button>
               ))}
             </div>
@@ -117,14 +151,14 @@ export default function RealisticPage() {
           {t('3D people: Microsoft Rocketbox (MIT licence).', 'Personas 3D: Microsoft Rocketbox (licencia MIT).')}
         </p>
       </div>
-      {start && <Stage first={start} onExit={() => setStart(null)} />}
+      {start && <Stage first={start} mode={mode} onExit={() => setStart(null)} />}
     </Page>
   );
 }
 
 type Status = 'loading' | 'building' | 'ready' | 'between' | 'done' | 'error' | 'nogpu';
 
-function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
+function Stage({ first, mode, onExit }: { first: MapId; mode: ClueMode; onExit: () => void }) {
   const host = useRef<HTMLDivElement>(null);
   const worldRef = useRef<FindWorld | null>(null);
   // orden de mapas: desde el elegido y luego los demás en orden
@@ -133,7 +167,7 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
   const [status, setStatus] = useState<Status>('loading');
   const [errorDetail, setErrorDetail] = useState('');
   const [mapIdx, setMapIdx] = useState(0);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [questions, setQuestions] = useState<Clue[]>([]);
   const [qIdx, setQIdx] = useState(0);
   const [score, setScore] = useState(0);
   const [mapScore, setMapScore] = useState(0);
@@ -160,8 +194,9 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
     window.setTimeout(() => {
       if (worldRef.current !== w) return;
       try {
-        w.setMap(order.current[i], seedBase.current + i * 7919);
-        const qs = makeQuestions(w.agents, w.map!.places, PER_MAP, mulberry(seedBase.current + i * 31));
+        w.setMap(order.current[i], seedBase.current + i * 7919, { looks: mode === 'look' });
+        const rand = mulberry(seedBase.current + i * 31);
+        const qs: Clue[] = mode === 'look' ? makeLookQuestions(w.agents, PER_MAP, rand) : makeQuestions(w.agents, w.map!.places, PER_MAP, rand);
         setQuestions(qs);
         setQIdx(0); setMapScore(0); setMisses(0); setHinted(false); setMsg(null);
         busy.current = false;
@@ -172,7 +207,7 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
         setStatus('error');
       }
     }, 60);
-  }, []);
+  }, [mode]);
 
   useEffect(() => {
     let alive = true;
@@ -219,12 +254,12 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
   }, [buildMap]);
 
   // para las pruebas automáticas
-  const qRef = useRef<{ qs: Question[]; q: Question | null }>({ qs: [], q: null });
+  const qRef = useRef<{ qs: Clue[]; q: Clue | null }>({ qs: [], q: null });
   qRef.current = { qs: questions, q: status === 'ready' ? q : null };
   useEffect(() => {
     const w = worldRef.current;
-    if (w && status === 'ready') window.__ecyrRocketbox = { scene: w, questions: () => qRef.current.qs, current: () => qRef.current.q };
-  }, [status]);
+    if (w && status === 'ready') window.__ecyrRocketbox = { scene: w, mode, questions: () => qRef.current.qs, current: () => qRef.current.q };
+  }, [status, mode]);
 
   useEffect(() => {
     if (!showStats || (status !== 'ready' && status !== 'between')) return;
@@ -261,11 +296,11 @@ function Stage({ first, onExit }: { first: MapId; onExit: () => void }) {
     } else {
       w.surprise(a);
       setMisses((n) => n + 1);
-      const f = feedback(a, w.map!.places);
+      const f = mode === 'look' ? lookFeedback(a) : feedback(a, w.map!.places);
       setMsg({ ok: false, text: `${f.en} Try again.`, sub: f.es });
       say(`${f.en} Try again.`);
     }
-  }, [q, misses, hinted, status, nextQuestion]);
+  }, [q, misses, hinted, status, nextQuestion, mode]);
 
   useEffect(() => {
     const w = worldRef.current;

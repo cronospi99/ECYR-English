@@ -1,0 +1,25 @@
+# Temporal (solo en ramas e2e/**): capturas de Find Them! realista en Chromium con SwiftShader.
+name: rb-shots
+on:
+  push:
+    branches: ['e2e/**']
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/shots-find-them-looks.mjs
+        env:
+          RB_MAPS: ${{ vars.RB_MAPS || 'park' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rb-shots
+          path: .cache/rocketbox/looks

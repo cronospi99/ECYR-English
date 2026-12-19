@@ -50,6 +50,8 @@ const ACTION: Record<Action, { en: string; es: string; esF?: string }> = {
   umbrella: { en: 'is holding an umbrella', es: 'está sosteniendo un paraguas' },
   reading: { en: 'is reading a book', es: 'está leyendo un libro' },
   balloons: { en: 'is holding balloons', es: 'está sosteniendo globos' },
+  pointing: { en: 'is pointing', es: 'está señalando' },
+  cheering: { en: 'is cheering', es: 'está celebrando' },
 };
 /** Lugares donde "sentado" ya dice dónde: no se repite "en una banca". */
 const SEAT_PLACES = new Set(['bench', 'picnic']);

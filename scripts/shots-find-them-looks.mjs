@@ -1,0 +1,129 @@
+#!/usr/bin/env node
+/**
+ * Find Them! realista · capturas y comprobaciones en navegador del modo "What do they look like?" (y del modo de
+ * acciones, para ver que sigue igual). Playwright + Chromium con SwiftShader (WebGL2).
+ *   node scripts/shots-find-them-looks.mjs            (arranca Vite si hace falta)
+ *   RB_URL=http://localhost:5393 RB_MAPS=park,livingRoom node scripts/shots-find-them-looks.mjs
+ *
+ * Capturas en .cache/rocketbox/looks/: vista general, acercamiento a la persona de la pista, acierto.
+ */
+import { spawn } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SHOTS = path.join(ROOT, '.cache/rocketbox/looks');
+const { chromium } = require('playwright');
+let pass = 0, fail = 0;
+const log = [];
+const ok = (c, m) => { const line = `${c ? '  ok  ' : '  FAIL'} ${m}`; console.log(line); log.push(line); if (c) pass++; else fail++; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const portBusy = (port) => new Promise((res) => { const s = net.connect(port, '127.0.0.1', () => { s.end(); res(true); }); s.on('error', () => res(false)); });
+
+let vite = null;
+async function server() {
+  if (process.env.RB_URL) return process.env.RB_URL;
+  const port = 5393;
+  if (!(await portBusy(port))) {
+    vite = spawn('npx', ['vite', '--port', String(port), '--strictPort'], { cwd: ROOT, stdio: 'ignore' });
+    for (let i = 0; i < 120 && !(await portBusy(port)); i++) await sleep(500);
+  }
+  return `http://localhost:${port}`;
+}
+
+const SIZES = [{ name: 'desktop', viewport: { width: 1440, height: 900 } }, { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }];
+const MAPS = (process.env.RB_MAPS || 'park').split(',');
+
+async function main() {
+  const base = await server();
+  mkdirSync(SHOTS, { recursive: true });
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  try {
+    for (const mode of ['look', 'do']) for (const size of SIZES) for (const map of MAPS) {
+      if (mode === 'do' && size.name === 'phone') continue;
+      const tag = `${mode}-${map}-${size.name}`;
+      console.log(`\n${tag}`);
+      const ctx = await browser.newContext({ viewport: size.viewport, isMobile: size.isMobile, hasTouch: size.hasTouch, deviceScaleFactor: size.isMobile ? 2 : 1 });
+      await ctx.addInitScript(() => { try { sessionStorage.setItem('ecyr:intro-seen', '1'); } catch { /* */ } });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
+      page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+      await page.goto(`${base}/games/find-them/realistic?adaptive=0&stats=1&webgl=1${mode === 'look' ? '&mode=look' : ''}`);
+      await page.waitForSelector('[data-testid=rb-menu]');
+      if (size.name === 'desktop' && map === MAPS[0]) await page.screenshot({ path: path.join(SHOTS, `${mode}-menu.png`) });
+      const checked = await page.getAttribute(`[data-testid=rb-mode-${mode}]`, 'aria-checked');
+      ok(checked === 'true', `${tag}: el menú marca el modo ${mode}`);
+      await page.click(`[data-testid=rb-map-${map}]`);
+      await page.waitForFunction(() => !!window.__ecyrRocketbox || !!document.querySelector('[data-testid=rb-error]') || !!document.querySelector('[data-testid=rb-nogpu]'), null, { timeout: 240000 });
+      if (await page.$('[data-testid=rb-error], [data-testid=rb-nogpu]')) {
+        ok(false, `${tag}: la escena no arrancó (${await page.textContent('[data-testid=rb-error-detail]').catch(() => '')})`);
+        await page.screenshot({ path: path.join(SHOTS, `${tag}-error.png`) });
+        await ctx.close();
+        continue;
+      }
+      await page.waitForSelector('[data-testid=rb-prompt]', { timeout: 60000 });
+      await sleep(3000);
+      const info = await page.evaluate(() => {
+        const r = window.__ecyrRocketbox;
+        const s = r.scene;
+        const q = r.current();
+        const a = s.agents;
+        return {
+          mode: r.mode, map: s.stats().map, people: a.length, pieces: s.wearPieces(), q: q?.en, qs: r.questions().map((x) => x.en),
+          withLook: a.filter((x) => x.appearance).length,
+          hats: a.filter((x) => x.appearance?.hat && x.appearance.hat !== 'own').length,
+          glasses: a.filter((x) => x.appearance && x.appearance.glasses !== 'none').length,
+          tall: a.filter((x) => x.appearance?.height === 'tall').length, short: a.filter((x) => x.appearance?.height === 'short').length,
+          slim: a.filter((x) => x.appearance?.build === 'slim').length, heavy: a.filter((x) => x.appearance?.build === 'heavy').length,
+          actions: [...new Set(a.map((x) => x.action))].join(','), moving: a.filter((x) => x.moving).length,
+          st: s.stats(),
+        };
+      });
+      ok(info.mode === mode, `${tag}: modo ${info.mode}, ${info.people} personas, ${info.moving} en movimiento`);
+      console.log('    pistas:', info.qs.join(' | '));
+      console.log(`    ${info.st.backend} · ${info.st.drawCalls} draws · ${info.st.triangles} tris · fps ${info.st.fps} · acciones: ${info.actions}`);
+      if (mode === 'look') {
+        ok(info.withLook === info.people, `${tag}: todos con apariencia`);
+        ok(info.pieces > 0, `${tag}: piezas de Wear Them! puestas: ${info.pieces} (gorros ${info.hats}, gafas ${info.glasses})`);
+        ok(info.tall + info.short > 0 && info.slim + info.heavy > 0, `${tag}: altos ${info.tall}, bajos ${info.short}, delgados ${info.slim}, robustos ${info.heavy}`);
+        ok(info.qs.length === 4 && info.qs.every((x) => /^Find /.test(x)), `${tag}: 4 pistas de apariencia`);
+      } else {
+        ok(info.withLook === 0 && info.pieces === 0, `${tag}: modo acciones sin piezas ni apariencia`);
+      }
+      writeFileSync(path.join(SHOTS, `${tag}.json`), JSON.stringify(info, null, 2));
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-overview.png`) });
+      // vista baja girando: se ven caras, gorros y gafas
+      await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+      await sleep(1500);
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-low.png`) });
+      await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+      // acercamiento a la persona de la pista
+      const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
+      await page.evaluate((tg) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[tg], 0.28); }, target);
+      await sleep(2200);
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-target.png`) });
+      const p = await page.evaluate((tg) => window.__ecyrRocketbox.scene.screenPoint(tg), target);
+      if (p?.visible) {
+        await (size.hasTouch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
+        await sleep(500);
+        const m = (await page.textContent('[data-testid=rb-msg]').catch(() => '')) ?? '';
+        ok(/Yes/.test(m), `${tag}: tocar a la persona de la pista → "${m.slice(0, 90)}"`);
+        await page.screenshot({ path: path.join(SHOTS, `${tag}-yes.png`) });
+      } else ok(false, `${tag}: la persona de la pista no quedó en pantalla`);
+      ok(errors.length === 0, `${tag}: 0 errores de consola${errors.length ? ' → ' + errors.slice(0, 3).join(' | ') : ''}`);
+      await ctx.close();
+    }
+  } finally {
+    await browser.close();
+    vite?.kill();
+  }
+  writeFileSync(path.join(SHOTS, 'log.txt'), log.join('\n'));
+  console.log(`\n${pass} ok, ${fail} fallos — capturas en ${path.relative(ROOT, SHOTS)}/`);
+  process.exit(fail ? 1 : 0);
+}
+main().catch((e) => { console.error(e); vite?.kill(); process.exit(1); });

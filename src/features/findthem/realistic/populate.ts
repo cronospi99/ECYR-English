@@ -7,16 +7,17 @@
  */
 import type { Character } from '@/lib/characters';
 import { ROCKETBOX_CATALOG, type CharacterInfo } from '@/lib/characters/catalog';
-import { Crowd, type Action, type POI } from './crowd';
+import { Crowd, type Action, type Agent, type POI } from './crowd';
+import { BASE_LOOKS, LOOK_TINTS, baseLook, dressLook, type ColorWord, type Look } from './looks';
 import type { MapSpec } from './world/types';
 
 /** Colores de ropa para repetir un personaje sin que parezca el mismo. */
 export const TINTS = [0x2f5d8a, 0x8a2f3c, 0x3d7a4a, 0x6b4c8a, 0xb8862f, 0x2f7a7a, 0x8a5a2f, 0x4a4a52, 0xa0485e, 0x5a7a2f];
 
 /** Acciones de pie para sitios sin lista propia. */
-export const STAND_ACTIONS: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing', 'coffee', 'reading', 'umbrella'];
+export const STAND_ACTIONS: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing', 'coffee', 'reading', 'umbrella', 'pointing', 'cheering'];
 
-export interface Person { info: CharacterInfo; tint: number | null }
+export interface Person { info: CharacterInfo; tint: number | null; /** Modo apariencia: rasgos y lo que lleva puesto. */ look?: Look | null }
 
 export interface PopulateOptions {
   lite: boolean;
@@ -25,6 +26,8 @@ export interface PopulateOptions {
   make: (p: Person) => Character;
   /** Suelta un personaje que no cupo. */
   discard: (c: Character) => void;
+  /** Modo "What do they look like?": repeticiones teñidas con colores con nombre, gorros y gafas de Wear Them!. */
+  looks?: boolean;
 }
 
 export function shuffle<X>(a: X[], R: () => number): X[] {
@@ -54,8 +57,9 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
   const { lite } = o;
   const total = lite ? 34 : 56;
   const rm = o.reducedMotion;
-  const movers = rm ? 0 : lite ? 12 : 20;
-  const runners = rm ? 0 : lite ? 2 : 4;
+  // más gente en movimiento: la plaza se siente viva (antes 12/20 caminantes y 2/4 corredores)
+  const movers = rm ? 0 : lite ? 14 : 24;
+  const runners = rm ? 0 : lite ? 2 : 5;
   // quién: los 26 una vez (barajados) y luego repeticiones con otro color de ropa (adultos sin oficio y algún niño),
   // así cada oficio aparece una sola vez y "the chef" siempre es una persona
   const order = shuffle([...ROCKETBOX_CATALOG] as CharacterInfo[], R).slice(0, total);
@@ -63,11 +67,14 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
   const kids = ROCKETBOX_CATALOG.filter((c) => c.child) as readonly CharacterInfo[];
   let tintI = Math.floor(R() * TINTS.length);
   const people: Person[] = order.map((info) => ({ info, tint: null }));
-  for (let i = people.length; i < total; i++) {
+  if (o.looks) addLookRepeats(people, total, R, lite);
+  else for (let i = people.length; i < total; i++) {
     const info = i % 6 === 0 ? kids[i % kids.length] : generic[Math.floor(R() * generic.length)];
     people.push({ info, tint: TINTS[tintI++ % TINTS.length] });
   }
   shuffle(people, R);
+  /** Agrega la persona y le pasa su apariencia (modo apariencia). */
+  const keep = <A extends Agent | null>(a: A, p: Person): A => { if (a && p.look) a.appearance = p.look; return a; };
   const crowd = new Crowd(map.obstacles, map.area, R, rm);
   crowd.setPOIs(placePOIs(map));
   const queue = [...people];
@@ -80,8 +87,8 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
     if (!crowd.free(a.x, a.z, 0.3, 0) || !crowd.free(b.x, b.z, 0.3, 0)) continue;
     const pa = take((i) => !i.child), pb = take((i) => !i.child);
     if (!pa || !pb) break;
-    crowd.addStill(o.make(pa), pa.info, a.x, a.z, a.yaw, 'talking', a.place, pa.tint);
-    crowd.addStill(o.make(pb), pb.info, b.x, b.z, b.yaw, 'listening', b.place, pb.tint);
+    keep(crowd.addStill(o.make(pa), pa.info, a.x, a.z, a.yaw, 'talking', a.place, pa.tint), pa);
+    keep(crowd.addStill(o.make(pb), pb.info, b.x, b.z, b.yaw, 'listening', b.place, pb.tint), pb);
   }
   // 2. sentados: el asiento está dentro de la caja de su banca, así que solo se comprueba que no haya nadie
   const seats = shuffle(map.spots.filter((s) => s.kind === 'seat'), R);
@@ -92,7 +99,7 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
     // la bata del médico atraviesa el banco al sentarse: él va de pie
     const p = take((i) => i.id !== 'medical-male-01');
     if (!p) break;
-    crowd.addStill(o.make(p), p.info, s.x, s.z, s.yaw, 'sitting', s.place, p.tint);
+    keep(crowd.addStill(o.make(p), p.info, s.x, s.z, s.yaw, 'sitting', s.place, p.tint), p);
     sat++;
   }
   // 3. de pie en sitios con lugar (lo que más sirve a las preguntas)
@@ -104,7 +111,7 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
     const p = take();
     if (!p) break;
     const acts = s.actions?.length ? s.actions : STAND_ACTIONS;
-    crowd.addStill(o.make(p), p.info, s.x, s.z, s.yaw, acts[Math.floor(R() * acts.length)], s.place, p.tint);
+    keep(crowd.addStill(o.make(p), p.info, s.x, s.z, s.yaw, acts[Math.floor(R() * acts.length)], s.place, p.tint), p);
     placed++;
   }
   // 4. de pie en cualquier parte (sin lugar con nombre); el paraguas abierto necesita más sitio
@@ -115,7 +122,7 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
     let act = STAND_ACTIONS[Math.floor(R() * STAND_ACTIONS.length)];
     if (act === 'umbrella' && !crowd.free(x, z, 0.3, 0.6)) act = 'waiting';
     const p = take()!;
-    crowd.addStill(o.make(p), p.info, x, z, R() * Math.PI * 2, act, null, p.tint);
+    keep(crowd.addStill(o.make(p), p.info, x, z, R() * Math.PI * 2, act, null, p.tint), p);
     placed++;
   }
   // 5. caminantes y corredores (corren adultos; los niños solo caminan)
@@ -124,8 +131,33 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
     const p = take()!;
     const running = run > 0 && !p.info.child;
     const c = o.make(p);
-    if (!crowd.addMover(c, p.info, running, p.tint)) { o.discard(c); continue; } // no cupo (mapa lleno)
+    if (!keep(crowd.addMover(c, p.info, running, p.tint), p)) { o.discard(c); continue; } // no cupo (mapa lleno)
     if (running) run--;
   }
   return crowd;
+}
+
+/**
+ * Modo apariencia: las repeticiones son sobre todo de ropa clara (el tinte se lee con su nombre: "a green top"),
+ * sin repetir la misma pareja personaje + color, y cada persona puede llevar gorro o gafas (Wear Them!).
+ */
+function addLookRepeats(people: Person[], total: number, R: () => number, lite: boolean) {
+  const tints = Object.keys(LOOK_TINTS) as ColorWord[];
+  const generic = ROCKETBOX_CATALOG.filter((c) => !c.role && !c.child && !BASE_LOOKS[c.id]?.ownHat) as readonly CharacterInfo[];
+  const light = generic.filter((c) => BASE_LOOKS[c.id]?.light);
+  const kids = ROCKETBOX_CATALOG.filter((c) => c.child) as readonly CharacterInfo[];
+  const used = new Set<string>();
+  const tintWord = new Map<Person, ColorWord>();
+  for (let i = people.length, guard = 0; i < total && guard < 400; guard++) {
+    const pool = i % 6 === 0 ? kids : R() < 0.7 ? light : generic;
+    const info = pool[Math.floor(R() * pool.length)];
+    const c = tints[Math.floor(R() * tints.length)];
+    if (used.has(`${info.id}|${c}`) && guard < 300) continue;
+    used.add(`${info.id}|${c}`);
+    const p: Person = { info, tint: LOOK_TINTS[c]! };
+    tintWord.set(p, c);
+    people.push(p);
+    i++;
+  }
+  for (const p of people) p.look = dressLook(baseLook(p.info, tintWord.get(p) ?? null), p.info, R, lite);
 }

@@ -1424,7 +1424,15 @@ function capCrown(rx: number, ry: number, rz: number) {
   return g;
 }
 
-function headParts(body: BodyIndex, t: Traits): Part[] {
+/** Lo que usa headParts de los rasgos (Find Them! realista viste solo la cabeza con esto). */
+export type HeadTraits = Pick<Traits, 'hat' | 'hatColor' | 'glasses' | 'earmuffs' | 'headband' | 'earrings'>;
+
+/** Gorro y gafas sueltos sobre cualquier personaje Rocketbox (Find Them! · apariencia), con las mismas piezas de Wear Them!. */
+export function headWear(body: BodyIndex, w: Pick<Traits, 'hat' | 'hatColor' | 'glasses'>): Part[] {
+  return headParts(body, { ...w, earrings: false });
+}
+
+function headParts(body: BodyIndex, t: HeadTraits): Part[] {
   const m = body.marks;
   const hc = m.headCenter, hr = m.headRadius;
   const parts: Part[] = [];
