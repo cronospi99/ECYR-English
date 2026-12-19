@@ -21,8 +21,18 @@ const { chromium } = require('playwright');
 let pass = 0, fail = 0;
 const log = [];
 const ok = (c, m) => { const line = `${c ? '  ok  ' : '  FAIL'} ${m}`; console.log(line); log.push(line); if (c) pass++; else fail++; };
-/** Captura con margen: con SwiftShader cada fotograma 3D tarda (y la captura espera uno). */
-const shot = (page, file) => page.screenshot({ path: path.join(SHOTS, file), timeout: 240000 }).catch((e) => console.log('    (sin captura', file, e.message.split('\n')[0], ')'));
+/**
+ * Captura por CDP (Page.captureScreenshot): no espera a las fuentes ni a un fotograma "tranquilo", que con
+ * SwiftShader y una escena 3D animada puede no llegar nunca.
+ */
+async function shot(page, file) {
+  try {
+    const cdp = await page.context().newCDPSession(page);
+    const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' });
+    writeFileSync(path.join(SHOTS, file), Buffer.from(data, 'base64'));
+    await cdp.detach();
+  } catch (e) { console.log('    (sin captura', file, String(e.message).split('\n')[0], ')'); }
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const portBusy = (port) => new Promise((res) => { const s = net.connect(port, '127.0.0.1', () => { s.end(); res(true); }); s.on('error', () => res(false)); });
 
