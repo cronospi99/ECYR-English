@@ -35,7 +35,7 @@ const MAP_INFO: Record<MapId, { en: string; es: string; emoji: string; color: st
 };
 
 /** Palabras del modo apariencia (las de Wear Them! y "What do they look like?"). */
-const LOOK_WORDS = 'hair · beard · glasses · cap · beanie · sun hat · top';
+const LOOK_WORDS = 'tall · short · slim · heavy · hair · beard · glasses · cap · top · jeans';
 
 const params = () => new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
 
@@ -113,7 +113,7 @@ export default function RealisticPage() {
             <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label={t('What the clues ask', 'Qué preguntan las pistas')} data-testid="rb-modes">
               {([
                 ['do', 'What are they doing?', '¿Qué están haciendo?', '"Find the woman who is taking a photo near the fountain."', 'Acciones y lugares: "Find the woman who is taking a photo near the fountain."'],
-                ['look', 'What do they look like?', '¿Cómo son?', '"Find the man with a beard who is wearing a cap." Hair, glasses, hats and clothes, like in Wear Them!', 'Apariencia física: pelo, barba, gafas, gorros y color de la ropa, como en Wear Them!: "Find the man with a beard who is wearing a cap."'],
+                ['look', 'What do they look like?', '¿Cómo son?', '"Find the tall man with a beard who is wearing a cap." Height, build, hair, glasses, hats and clothes, like in Wear Them!', 'Apariencia física: altura, contextura, pelo, barba, gafas, gorros y ropa, como en Wear Them!: "Find the tall man with a beard who is wearing a cap."'],
               ] as const).map(([m, en, es, den, des]) => (
                 <button key={m} type="button" role="radio" aria-checked={mode === m} data-testid={`rb-mode-${m}`} onClick={() => setMode(m)}
                   className={cn('flex items-start gap-3 rounded-2xl p-3 text-left shadow-card ring-2 transition-colors active:scale-[0.99]',
@@ -128,7 +128,7 @@ export default function RealisticPage() {
                 </button>
               ))}
             </div>
-            <button type="button" data-testid="rb-start" onClick={() => setStart(MAP_ORDER[0])}
+            <button type="button" data-testid="rb-start" onClick={() => setStart(mode === 'look' ? 'livingRoom' : MAP_ORDER[0])}
               className="h-14 w-full rounded-2xl bg-[#ffd23f] text-[20px] font-black text-[#10204a] shadow-[0_5px_0_#c79a00] active:translate-y-0.5">
               {t('Play', 'Jugar')}
             </button>

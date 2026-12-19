@@ -181,12 +181,11 @@ export function livingRoom(kit: Kit): MapSpec {
   // ── exterior: jardín, cerca y árboles (se ve cuando las paredes bajan) ──
   b.add(groundRect(220, 220, -0.02), 'grass', [0, 0, 0], 0, 1, { shadow: false });
   b.add(groundRect(W + 3, D + 3, -0.01), 'paveWarm', [0, 0, 0], 0, 1, { shadow: false });
+  // árboles lejos de la casa: con la vista baja la cámara sale de la sala y no debe quedar metida en un árbol
   for (let i = 0; i < (kit.q.lite ? 18 : 30); i++) {
-    const a = (i / (kit.q.lite ? 18 : 30)) * Math.PI * 2, r = 12 + R() * 8;
-    trees.add(i % 3 ? 'oak' : 'tall', Math.cos(a) * r, Math.sin(a) * r * 0.85, 0.8 + R() * 0.4, R() * 6);
+    const a = (i / (kit.q.lite ? 18 : 30)) * Math.PI * 2, r = 26 + R() * 8;
+    trees.add(i % 3 ? 'oak' : 'tall', Math.cos(a) * r, Math.sin(a) * r, 0.9 + R() * 0.4, R() * 6);
   }
-  P.fence(b, -9, -8, 9, -8, 1.2, 'wood' as string);
-  P.fence(b, -9, 8, 9, 8, 1.2, 'wood' as string);
 
   // ── piso: madera clara con zócalo ──
   b.add(groundRect(W, D, 0.005), 'woodLight', [0, 0, 0], 0, 1, { shadow: false });
