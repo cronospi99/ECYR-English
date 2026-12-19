@@ -1,7 +1,7 @@
 /* Two Truths & a Lie (route /truths): a live class game on the English Racers LIVE server.
    Students write truths and lies about themselves on their phones; every sentence builds a glowing
-   sphere on the projector; the sphere lights up, spins and breaks into three sentences, and the class
-   votes for the lie (+100 right, −50 wrong). Teacher: /truths/host. Students: /truths/join. */
+   sphere on the projector; the sphere lights up, spins and breaks into all of one student's sentences,
+   and the class marks the lies (+100 for each lie found, −50 for each truth marked). Teacher: /truths/host. Students: /truths/join. */
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, GraduationCap, Lock, LogIn, Play, RotateCcw, Smartphone } from 'lucide-react';
@@ -16,6 +16,7 @@ import { Btn, LIE, Logo, Shell, TRUTH } from './ui';
 import { unlock } from './audio';
 import { SphereView } from './SphereView';
 import { Mascot } from './Mascot';
+import { enterFullscreen } from '@/components/game/GameStage';
 
 if (import.meta.env.DEV) (window as unknown as { __auth: unknown }).__auth = useAuth; // dev only: lets browser tests act as a teacher
 
@@ -61,7 +62,7 @@ function Home() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/truths/join"><Btn className="h-14 px-7 text-[18px]"><Smartphone size={20} /> {t('Join with a code', 'Entrar con un código')}</Btn></Link>
-            {role === 'teacher' && <Link to="/truths/host"><Btn tone="green" className="h-14 px-7 text-[18px]"><GraduationCap size={20} /> {t('Open a room', 'Abrir una sala')}</Btn></Link>}
+            {role === 'teacher' && <Link to="/truths/host" onClick={() => enterFullscreen()}><Btn tone="green" className="h-14 px-7 text-[18px]"><GraduationCap size={20} /> {t('Open a room', 'Abrir una sala')}</Btn></Link>}
           </div>
           <div className="tt-mono flex gap-5 text-[24px]">
             <span style={{ color: TRUTH }}>+100 {t('find the lie', 'encuentra la mentira')}</span>

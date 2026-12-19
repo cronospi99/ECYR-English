@@ -317,9 +317,10 @@ export class Sphere {
     const t = now(), dt = Math.min(0.05, t - this.last); this.last = t;
     const el = t - this.t0, red = this.reduced;
     let glow = 0.06, bloom = 0.22, targetSpeed = 0.16, wob = 0, coreK = 0, ringK = 0.35, shake = 0, haloOp = 0.07, orbV = 0.35;
+    let lift = 1; // tile brightness: ~15% more while the sphere fills up and charges
 
     if (this.m === 'idle') { glow = 0.05; bloom = 0.2; }
-    else if (this.m === 'form') { glow = 0.08; bloom = 0.25; targetSpeed = 0.22; ringK = 0.45; orbV = 0.5; }
+    else if (this.m === 'form') { glow = 0.1; bloom = 0.29; targetSpeed = 0.22; ringK = 0.52; orbV = 0.5; haloOp = 0.085; lift = 1.15; }
     else if (this.m === 'spin') {
       const p = clamp01(el / (this.spinMs / 1000));
       const e = p ** 2.2;
@@ -327,7 +328,8 @@ export class Sphere {
       targetSpeed = 0.3 + e * (red ? 2.2 : 9.5);
       wob = p > 0.78 ? ((p - 0.78) / 0.22) ** 1.5 * (red ? 0.05 : 0.2) : 0;
       shake = !red && p > 0.82 ? (p - 0.82) * 0.25 : 0;
-      haloOp = 0.08 + e * 0.4;
+      haloOp = 0.09 + e * 0.4;
+      lift = 1.15 - 0.15 * e; // the charge-up glow takes over near the burst
     } else if (this.m === 'halo') {
       const k = clamp01(el / 1.2);
       glow = 1.5 - easeOutCubic(k) * 1.42; bloom = 1.35 - easeOutCubic(k) * 1.15; targetSpeed = 0.08; haloOp = 0.4 - k * 0.34; ringK = 0; orbV = 0.3;
@@ -420,7 +422,7 @@ export class Sphere {
       const c = this.col[i]!;
       const m = pulse < 0 ? 0 : pulse; // a tile waiting for the wave stays a ghost
       if (pulse < 0) { colors[i * 3] = GHOST.r; colors[i * 3 + 1] = GHOST.g; colors[i * 3 + 2] = GHOST.b; }
-      else { colors[i * 3] = c.r * m; colors[i * 3 + 1] = c.g * m; colors[i * 3 + 2] = c.b * m; }
+      else { const b = m * (this.claimed[i] ? lift : 1); colors[i * 3] = c.r * b; colors[i * 3 + 1] = c.g * b; colors[i * 3 + 2] = c.b * b; }
     }
     this.mesh.instanceMatrix.needsUpdate = true;
     this.mesh.instanceColor!.needsUpdate = true;

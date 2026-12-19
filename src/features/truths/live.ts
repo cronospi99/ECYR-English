@@ -2,10 +2,11 @@
    TruthsHost (projector, authoritative) and TruthsClient (phone). Plain classes with subscribe(), no React.
 
    Flow: lobby → write (every phone writes N truths and M lies; each one sent becomes a piece of the
-   sphere) → for every round: spin (the sphere lights up, spins ~6 s and breaks apart) → vote (three
-   sentences of one student, two true and one lie; the class votes on their phones) → reveal
-   (+100 to everybody who found the lie, −50 to the rest) → … → podium.
-   The lie is only sent to the phones at the reveal. Late joiners can still write: their sentences
+   sphere) → for every round: spin (the sphere lights up, spins ~6 s and breaks apart) → vote (all the
+   sentences of one student, every truth and every lie the teacher asked for; the class marks as many
+   sentences as there are lies) → reveal (+100 for every lie found, −50 for every truth marked or for
+   not voting) → … → podium. One round per student.
+   The lies are only sent to the phones at the reveal. Late joiners can still write: their sentences
    join the sphere and add rounds at the end of the queue. */
 import { Relay, makeCode, type Envelope, type NetStatus } from '@/lib/relay';
 
@@ -31,10 +32,12 @@ export interface PubRound {
   /** 1-based number and how many rounds there are now (late joiners add more). */
   n: number; of: number;
   author: string; authorName: string; color: number;
-  /** The three sentences in the order shown (A, B, C); empty while the sphere spins. */
+  /** All the sentences of this student in the order shown (A, B, C, D…); empty while the sphere spins. */
   sents: string[];
-  /** Index of the lie, only at the reveal. */
-  lie: number;
+  /** How many of them are lies (how many each voter marks). */
+  need: number;
+  /** Indexes of the lies, only at the reveal. */
+  lies: number[];
   /** Votes per option, only at the reveal. */
   votes: number[];
   /** Who voted each option, only at the reveal. */
@@ -52,7 +55,7 @@ export interface Pub {
   hold: boolean;
 }
 /** What only one phone gets. */
-export interface Me { sent: boolean; vote: number; delta: number; author: boolean; truths: string[]; lies: string[]; err: string }
+export interface Me { sent: boolean; /** sentences this phone marked as lies */ vote: number[]; delta: number; author: boolean; truths: string[]; lies: string[]; err: string }
 
 type Wire = { k: string; [x: string]: unknown };
 export const cleanName = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 18);
@@ -69,8 +72,9 @@ const clampInt = (v: unknown, lo: number, hi: number, d: number) => { const n = 
 
 /* ------------------------------------------------------------------ teacher */
 interface Player { peer: string; name: string; color: number; online: boolean; joinedAt: number; score: number; delta: number; truths: string[]; lies: string[]; sentAt: number }
-interface Round { author: string; sents: string[]; lie: number; votes: Map<string, number>; eligible: Set<string>; done: boolean }
-interface Saved { code: string; at: number; set: Settings; phase: Phase; idx: number; players: Omit<Player, 'online'>[]; rounds: { author: string; sents: string[]; lie: number; done: boolean }[] }
+interface Round { author: string; sents: string[]; lies: number[]; votes: Map<string, number[]>; eligible: Set<string>; done: boolean }
+interface SavedRound { author: string; sents: string[]; lies?: number[]; /** older saves: one lie */ lie?: number; done: boolean }
+interface Saved { code: string; at: number; set: Settings; phase: Phase; idx: number; players: Omit<Player, 'online'>[]; rounds: SavedRound[] }
 const SAVE_KEY = 'truths:host';
 
 export class TruthsHost {
@@ -122,7 +126,7 @@ export class TruthsHost {
   private restore(s: Saved) {
     this.set = { truths: clampInt(s.set?.truths, 2, 6, 2), lies: clampInt(s.set?.lies, 1, 3, 1), voteS: clampInt(s.set?.voteS, 10, 90, 30) };
     for (const p of s.players) this.players.set(p.peer, { ...p, online: false });
-    this.rounds = s.rounds.map((r) => ({ ...r, votes: new Map(), eligible: new Set() }));
+    this.rounds = s.rounds.map((r) => ({ author: r.author, sents: r.sents, lies: Array.isArray(r.lies) ? r.lies : typeof r.lie === 'number' ? [r.lie] : [], done: r.done, votes: new Map(), eligible: new Set() }));
     this.idx = Math.min(s.idx, this.rounds.length - 1);
     this.pieces = [...this.players.values()].filter((p) => p.sentAt).sort((a, b) => a.sentAt - b.sentAt).flatMap((p) => Array.from({ length: p.truths.length + p.lies.length }, () => ({ peer: p.peer, color: p.color })));
     // A round cut in the middle starts again from the sphere; the reveal and the podium stay.
@@ -133,7 +137,7 @@ export class TruthsHost {
     const s: Saved = {
       code: this.code, at: Date.now(), set: this.set, phase: this.phase, idx: this.idx,
       players: this.list.map(({ online: _o, ...p }) => p),
-      rounds: this.rounds.map((r) => ({ author: r.author, sents: r.sents, lie: r.lie, done: r.done })),
+      rounds: this.rounds.map((r) => ({ author: r.author, sents: r.sents, lies: r.lies, done: r.done })),
     };
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch { /* ignore */ }
   }
@@ -158,9 +162,9 @@ export class TruthsHost {
   get isLast() { return this.idx >= this.rounds.length - 1; }
   /** Online students who can vote now (everybody but the author). */
   voters(r = this.cur) { return r ? this.online.filter((p) => p.peer !== r.author) : []; }
-  votedCount(r = this.cur) { if (!r) return 0; const v = this.voters(r); return v.filter((p) => r.votes.has(p.peer)).length; }
-  /** Rounds one author gives: pairs of truths with one lie each. */
-  private perAuthor() { return Math.max(1, Math.min(Math.floor(this.set.truths / 2), this.set.lies)); }
+  /** A voter is done when they marked as many sentences as there are lies. */
+  private complete(r: Round, peer: string) { return (r.votes.get(peer)?.length ?? 0) >= Math.max(1, r.lies.length); }
+  votedCount(r = this.cur) { if (!r) return 0; const v = this.voters(r); return v.filter((p) => this.complete(r, p.peer)).length; }
 
   pub(): Pub {
     const r = this.cur;
@@ -171,9 +175,9 @@ export class TruthsHost {
       players: this.list.map((p) => ({ peer: p.peer, name: p.name, color: p.color, online: p.online, score: p.score, sent: !!p.sentAt, delta: p.delta })),
       round: r && this.phase !== 'write' && this.phase !== 'lobby' ? {
         n: this.idx + 1, of: this.rounds.length, author: r.author, authorName: author?.name ?? '?', color: author?.color ?? 0,
-        sents: this.phase === 'spin' ? [] : r.sents, lie: revealing ? r.lie : -1,
-        votes: revealing ? [0, 1, 2].map((i) => [...r.votes.values()].filter((v) => v === i).length) : [],
-        who: revealing ? [0, 1, 2].map((i) => [...r.votes.entries()].filter(([, v]) => v === i).map(([peer]) => this.players.get(peer)?.name ?? '?')) : [],
+        sents: this.phase === 'spin' ? [] : r.sents, need: Math.max(1, r.lies.length), lies: revealing ? r.lies : [],
+        votes: revealing ? r.sents.map((_, i) => [...r.votes.values()].filter((v) => v.includes(i)).length) : [],
+        who: revealing ? r.sents.map((_, i) => [...r.votes.entries()].filter(([, v]) => v.includes(i)).map(([peer]) => this.players.get(peer)?.name ?? '?')) : [],
       } : null,
       left: this.left, voted: this.votedCount(), voters: this.voters().length, filled: this.filled, expected: this.expected,
     };
@@ -196,29 +200,20 @@ export class TruthsHost {
   ignite() {
     if (this.phase !== 'write' || this.authors.length === 0) return;
     this.autoIgnite = 0;
-    const per = this.perAuthor();
-    const decks = new Map(this.authors.map((p) => [p.peer, { t: shuffle([...p.truths]), l: shuffle([...p.lies]) }]));
-    const rounds: Round[] = [];
-    for (let lap = 0; lap < per; lap++) {
-      const order = shuffle(this.authors.map((p) => p.peer));
-      // no student twice in a row across laps
-      if (rounds.length && order.length > 1 && order[0] === rounds[rounds.length - 1]!.author) order.push(order.shift()!);
-      for (const peer of order) { const d = decks.get(peer)!; const r = this.makeRound(peer, d.t.slice(lap * 2, lap * 2 + 2), d.l[lap]); if (r) rounds.push(r); }
-    }
-    this.rounds = rounds;
+    // one round per student, with every sentence they wrote
+    this.rounds = shuffle([...this.authors]).map((p) => this.makeRound(p)).filter((r): r is Round => !!r);
     this.idx = -1;
     this.startRound(true);
   }
-  private makeRound(author: string, truths: string[], lie: string | undefined): Round | null {
-    if (truths.length < 2 || !lie) return null;
-    const sents = shuffle([truths[0]!, truths[1]!, lie]);
-    return { author, sents, lie: sents.indexOf(lie), votes: new Map(), eligible: new Set(), done: false };
+  /** All of a student's truths and lies, shuffled, in one round. */
+  private makeRound(p: Player): Round | null {
+    if (p.truths.length < 1 || p.lies.length < 1) return null;
+    const items = shuffle([...p.truths.map((s) => ({ s, lie: false })), ...p.lies.map((s) => ({ s, lie: true }))]);
+    const lies = items.flatMap((x, i) => (x.lie ? [i] : []));
+    return { author: p.peer, sents: items.map((x) => x.s), lies, votes: new Map(), eligible: new Set(), done: false };
   }
-  /** A late student's sentences: their rounds go to the end of the queue. */
-  private addRoundsFor(p: Player) {
-    const t = shuffle([...p.truths]), l = shuffle([...p.lies]);
-    for (let lap = 0; lap < this.perAuthor(); lap++) { const r = this.makeRound(p.peer, t.slice(lap * 2, lap * 2 + 2), l[lap]); if (r) this.rounds.push(r); }
-  }
+  /** A late student's sentences: their round goes to the end of the queue. */
+  private addRoundsFor(p: Player) { const r = this.makeRound(p); if (r) this.rounds.push(r); }
   private startRound(first = false) {
     this.idx++;
     if (this.idx >= this.rounds.length) { this.podium(); return; }
@@ -242,8 +237,9 @@ export class TruthsHost {
     const r = this.cur; if (!r || this.phase !== 'vote') return;
     for (const p of this.players.values()) {
       if (p.peer === r.author) { p.delta = 0; continue; }
-      const v = r.votes.get(p.peer);
-      p.delta = v === r.lie ? WIN : v !== undefined || (r.eligible.has(p.peer) && p.online) ? LOSE : 0;
+      const v = r.votes.get(p.peer) ?? [];
+      // +100 for every lie found, −50 for every truth marked; no vote at all is −50
+      p.delta = v.length ? v.reduce((a, i) => a + (r.lies.includes(i) ? WIN : LOSE), 0) : r.eligible.has(p.peer) && p.online ? LOSE : 0;
       p.score += p.delta;
     }
     r.done = true;
@@ -286,7 +282,7 @@ export class TruthsHost {
   private me(p: Player): Me {
     const r = this.cur;
     const active = r && (this.phase === 'vote' || this.phase === 'reveal' || this.phase === 'spin');
-    return { sent: !!p.sentAt, vote: active ? r!.votes.get(p.peer) ?? -1 : -1, delta: p.delta, author: !!active && r!.author === p.peer, truths: p.truths, lies: p.lies, err: '' };
+    return { sent: !!p.sentAt, vote: active ? [...(r!.votes.get(p.peer) ?? [])] : [], delta: p.delta, author: !!active && r!.author === p.peer, truths: p.truths, lies: p.lies, err: '' };
   }
   private sendMe(peer: string, err = '') { const p = this.players.get(peer); if (p) this.relay.send({ k: 'me', me: { ...this.me(p), err } }, peer); }
   private sendAllMe() { for (const p of this.players.values()) if (p.online) this.sendMe(p.peer); }
@@ -296,7 +292,7 @@ export class TruthsHost {
     if (this.phase === 'spin' && now >= this.endsAt) this.startVote();
     else if (this.phase === 'vote') {
       const v = this.voters();
-      const all = v.length > 0 && v.every((p) => this.cur!.votes.has(p.peer));
+      const all = v.length > 0 && v.every((p) => this.complete(this.cur!, p.peer));
       if (now >= this.endsAt) this.reveal();
       else if (all && this.endsAt - now > 1500) { this.endsAt = now + 1500; this.bump(); } // everybody voted: a short beat, then the reveal
     } else if (this.phase === 'reveal' && !this.hold && now >= this.endsAt) this.next();
@@ -363,11 +359,12 @@ export class TruthsHost {
       case 'vote': {
         const r = this.cur, p = this.players.get(peer);
         if (!r || !p || this.phase !== 'vote' || peer === r.author) return;
-        const v = clampInt(d.v, 0, 2, -1);
-        if (v < 0) return;
-        const first = !r.votes.has(peer);
-        r.votes.set(peer, v);
-        if (first) this.onVoteIn?.();
+        // the sentences this phone marks as lies (older phones send one number)
+        const raw = Array.isArray(d.v) ? d.v : [d.v];
+        const picks = [...new Set(raw.map((x) => clampInt(x, 0, r.sents.length - 1, -1)).filter((x) => x >= 0))].slice(0, Math.max(1, r.lies.length));
+        const was = this.complete(r, peer);
+        if (picks.length) r.votes.set(peer, picks); else r.votes.delete(peer);
+        if (!was && this.complete(r, peer)) this.onVoteIn?.();
         this.sendMe(peer);
         this.bump();
         break;
@@ -386,7 +383,7 @@ export class TruthsClient {
   net: NetStatus = 'connecting';
   status: ClientStatus = 'ok';
   pub: Pub | null = null;
-  me: Me = { sent: false, vote: -1, delta: 0, author: false, truths: [], lies: [], err: '' };
+  me: Me = { sent: false, vote: [], delta: 0, author: false, truths: [], lies: [], err: '' };
   private pubAt = 0;
   private listeners = new Set<() => void>();
   private offs: (() => void)[] = [];
@@ -413,7 +410,18 @@ export class TruthsClient {
   rank() { const ps = [...(this.pub?.players ?? [])].sort((a, b) => b.score - a.score); const i = ps.findIndex((p) => p.peer === this.peer); return i < 0 ? 0 : i + 1; }
 
   send(truths: string[], lies: string[]) { this.me = { ...this.me, err: '' }; this.relay.send({ k: 'send', truths: truths.map(cleanSentence), lies: lies.map(cleanSentence) }, 'host'); this.bump(); }
-  vote(i: number) { if (this.phase !== 'vote' || this.me.author) return; this.me = { ...this.me, vote: i }; this.relay.send({ k: 'vote', v: i }, 'host'); this.bump(); }
+  /** Tap a sentence: marks it as a lie, or unmarks it. With one lie a new tap replaces the old one;
+      with more, a tap when all the marks are used replaces the oldest mark. */
+  toggle(i: number) {
+    const r = this.pub?.round;
+    if (this.phase !== 'vote' || this.me.author || !r || !Number.isInteger(i) || i < 0 || i >= r.sents.length) return;
+    const need = Math.max(1, r.need ?? 1);
+    let v = this.me.vote.filter((x) => x !== i);
+    if (v.length === this.me.vote.length) { v = [...this.me.vote, i]; if (v.length > need) v = v.slice(v.length - need); }
+    this.me = { ...this.me, vote: v };
+    this.relay.send({ k: 'vote', v }, 'host');
+    this.bump();
+  }
 
   private onMsg(env: Envelope) {
     const d = env.d as Wire;
@@ -428,7 +436,7 @@ export class TruthsClient {
       }
       case 'me': {
         const m = d.me as Me;
-        if (m && typeof m === 'object') this.me = { sent: !!m.sent, vote: Number(m.vote ?? -1), delta: Number(m.delta ?? 0), author: !!m.author, truths: Array.isArray(m.truths) ? m.truths.map(String) : [], lies: Array.isArray(m.lies) ? m.lies.map(String) : [], err: String(m.err ?? '') };
+        if (m && typeof m === 'object') this.me = { sent: !!m.sent, vote: Array.isArray(m.vote) ? m.vote.map(Number).filter((x) => x >= 0) : Number.isFinite(Number(m.vote)) && Number(m.vote) >= 0 ? [Number(m.vote)] : [], delta: Number(m.delta ?? 0), author: !!m.author, truths: Array.isArray(m.truths) ? m.truths.map(String) : [], lies: Array.isArray(m.lies) ? m.lies.map(String) : [], err: String(m.err ?? '') };
         this.bump();
         break;
       }

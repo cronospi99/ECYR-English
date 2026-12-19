@@ -1,6 +1,8 @@
 /* Two Truths & a Lie — sound. The soundtrack is the game's existing loop ("sunny", from
-   public/modules/_arcade/loopmusic.js: same notes, tempo, waves and mix), now played inside the app;
-   the effects are new, all synthesized with Web Audio (no audio files). */
+   public/modules/_arcade/loopmusic.js: same notes, tempo, waves and mix), now played inside the app,
+   followed by three new parts written for it (same key, tempo and instruments) so the music flows
+   from one into the next: sunny ×2 → lift ×2 → drift → charge → back to sunny.
+   The effects are new, all synthesized with Web Audio (no audio files). */
 import { ctx as sharedCtx } from '@/features/events/audio';
 
 let C: AudioContext | null = null;
@@ -50,6 +52,34 @@ const TUNE = {
     'k - h - s - h - k - h k s - h - k - h - s - h - k h k h s - s s'),
   leadWave: 'square' as OscillatorType, bassWave: 'triangle' as OscillatorType,
 };
+type Part = { lead: string[]; bass: string[]; drums: string[] };
+/* New parts (4 bars each, 64 sixteenths, C major at the same 124 bpm). */
+const LIFT: Part = { // F G Em Am F G C C: the melody climbs, the drums fill at the end
+  lead: seq('A5 - C6 - A5 - F5 - G5 - B5 - D6 . B5 - G5 - E5 - G5 - B5 - C6 . . - A5 - E5 - ' +
+    'F5 - A5 - C6 - A5 - D6 - C6 - B5 - G5 - E5 - G5 - C6 . . . E6 . D6 - C6 - - -'),
+  bass: seq('F2 - - - F2 - C3 - G2 - - - G2 - D3 - E2 - - - E2 - B2 - A2 - - - A2 - E2 - ' +
+    'F2 - - - F2 - A2 - G2 - - - G2 - B2 - C3 - - - C3 - G2 - C3 - - - E3 - G2 -'),
+  drums: seq('k - h - s - h - k - h k s - h - k - h - s - h - k - h k s - h - ' +
+    'k - h - s - h - k - h k s - h - k - h - s - h - k - s - s s s s'),
+};
+const DRIFT: Part = { // Am F C G: a lighter half-time breather with long notes
+  lead: seq('E5 . . . C5 . . . A4 . . . C5 . E5 . F5 . . . A5 . . . C6 . . . A5 . F5 . ' +
+    'E5 . . . G5 . . . C6 . . . E6 . . . D6 . . . B5 . . . G5 . . . D5 - - -'),
+  bass: seq('A2 . . . - - A2 - A2 . . . - - E2 - F2 . . . - - F2 - F2 . . . - - C3 - ' +
+    'C3 . . . - - C3 - C3 . . . - - G2 - G2 . . . - - G2 - G2 . . . B2 - D3 -'),
+  drums: seq('k - - - h - - - s - - - h - - - k - - - h - - - s - - - h - - - ' +
+    'k - - - h - - - s - - - h - - - k - - - h - - - s - h - s s s s'),
+};
+const CHARGE: Part = { // Dm G C Am F G G G: builds up with a snare roll back into the main theme
+  lead: seq('D5 - F5 - A5 - F5 - G5 - B5 - D6 - B5 - C6 - G5 - E5 - G5 - A5 - C6 - E6 . . - ' +
+    'F5 - A5 - C6 - F6 - G5 - B5 - D6 - G5 - D6 . B5 . G5 . B5 . D6 . . . . . - -'),
+  bass: seq('D3 - - - D3 - A2 - G2 - - - G2 - D3 - C3 - - - C3 - G2 - A2 - - - A2 - E2 - ' +
+    'F2 - - - F2 - C3 - G2 - - - G2 - D3 - G2 - G2 - G2 - G2 - G2 G2 G2 G2 G2 G2 G2 G2'),
+  drums: seq('k - h - s - h - k - h k s - h - k - h - s - h - k - h k s - h - ' +
+    'k - h - s - h - k - h k s - h - s - s - s - s - s s s s s s s s'),
+};
+const SONG: Part[] = [TUNE, TUNE, LIFT, LIFT, DRIFT, CHARGE];
+if (import.meta.env?.DEV) for (const p of SONG) if (p.lead.length !== 64 || p.bass.length !== 64 || p.drums.length !== 64) console.warn('[truths] a music part is not 64 steps', p);
 let timer: ReturnType<typeof setInterval> | null = null, step = 0, nextAt = 0, wantMusic = false;
 function mNote(m: number, t: number, dur: number, wave: OscillatorType, vol: number) {
   const o = C!.createOscillator(), g = C!.createGain();
@@ -74,10 +104,10 @@ function schedule() {
   if (!C) return;
   const six = 60 / TUNE.bpm / 4;
   while (nextAt < C.currentTime + 0.12) {
-    const i = step % 64, t = nextAt;
-    const l = TUNE.lead[i], b = TUNE.bass[i], dr = TUNE.drums[i];
-    const lm = l && midi(l); if (lm) mNote(lm, t, six * len(TUNE.lead, i) * 0.95, TUNE.leadWave, 0.09);
-    const bm = b && midi(b); if (bm) mNote(bm, t, six * len(TUNE.bass, i) * 0.9, TUNE.bassWave, 0.22);
+    const i = step % 64, t = nextAt, part = SONG[Math.floor(step / 64) % SONG.length]!;
+    const l = part.lead[i], b = part.bass[i], dr = part.drums[i];
+    const lm = l && midi(l); if (lm) mNote(lm, t, six * len(part.lead, i) * 0.95, TUNE.leadWave, 0.09);
+    const bm = b && midi(b); if (bm) mNote(bm, t, six * len(part.bass, i) * 0.9, TUNE.bassWave, 0.22);
     if (dr === 'k') mKick(t); else if (dr === 's') mNoise(t, 0.14, 0.35, 1200); else if (dr === 'h') mNoise(t, 0.04, 0.12, 7000);
     nextAt += six; step++;
   }

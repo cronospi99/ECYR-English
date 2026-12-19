@@ -8,6 +8,29 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE: VOTACIÓN CON TODAS LAS FRASES
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Error corregido: cada ronda armaba siempre 2 verdades + 1 mentira, sin
+    importar cuántas pidiera el docente. Ahora hay una ronda por estudiante
+    con todas sus frases (de 3 a 9), en la pantalla grande y en el celular.
+  • Con varias mentiras, cada estudiante marca tantas frases como mentiras
+    haya: +100 por cada mentira encontrada, −50 por cada verdad marcada,
+    −50 si no vota. Con una sola mentira todo sigue igual que antes.
+  • Pantalla grande: hasta 4 tarjetas en una fila; de 5 a 9 en dos filas
+    centradas, con letras A–I.
+  • Volt y su burbuja quedan justo encima del QR mientras escriben.
+  • Música: después del tema de siempre suenan tres partes nuevas en el
+    mismo tono y tempo (lift, drift, charge), encadenadas en bucle.
+  • La esfera brilla ~15% más mientras se llena y empieza a cargar.
+  • Botón de pantalla completa en la barra del profe y en el celular
+    (donde el navegador lo permite); también se activa al abrir la sala y
+    al pulsar «Empezar a escribir».
+
+
+======================================================================
 DICIEMBRE 2026 — WEAR THEM!: SEGUNDA PASADA DE ROPA Y ACCESORIOS
 ======================================================================
 

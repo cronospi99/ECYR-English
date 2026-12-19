@@ -11,7 +11,15 @@ export const OPT = [
   { letter: 'A', c: '#3fd6cf', glow: 'rgba(63,214,207,.45)' },
   { letter: 'B', c: '#ffb627', glow: 'rgba(255,182,39,.45)' },
   { letter: 'C', c: '#a9b8ff', glow: 'rgba(169,184,255,.45)' },
+  { letter: 'D', c: '#ff8fc8', glow: 'rgba(255,143,200,.45)' },
+  { letter: 'E', c: '#c3e86a', glow: 'rgba(195,232,106,.45)' },
+  { letter: 'F', c: '#ff9b5e', glow: 'rgba(255,155,94,.45)' },
+  { letter: 'G', c: '#6fd0ff', glow: 'rgba(111,208,255,.45)' },
+  { letter: 'H', c: '#c79bff', glow: 'rgba(199,155,255,.45)' },
+  { letter: 'I', c: '#ffe27a', glow: 'rgba(255,226,122,.45)' },
 ];
+/** The option's letter and colour (A, B, C… up to the most sentences one student can write). */
+export const opt = (i: number) => OPT[i % OPT.length]!;
 
 /* Look: a 1950s "atomic age" broadcast. Riveted gunmetal plates, green phosphor CRT screens,
    cream poster lettering with a hard red shadow, chunky press buttons. High contrast on purpose:
