@@ -114,6 +114,58 @@ async function main() {
       await sleep(1500);
       await shot(page, `${tag}-low.png`);
       await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+      // sala: de cerca y de lado, la gente sentada en el sofá y el sillón (las piernas por fuera del asiento)
+      if (map === 'livingRoom' && size.name === 'desktop') {
+        const seated = await page.evaluate(() => window.__ecyrRocketbox.scene.agents.filter((a) => a.action === 'sitting').map((a) => ({ i: a.idx, place: a.place })));
+        console.log('    sentados:', JSON.stringify(seated));
+        // medida: qué tan adelante del sitio (en la dirección a la que mira) quedan rodilla, tobillo y punta del pie.
+        // El borde del asiento va 0,19 m delante del sitio; por debajo de 0,19 m la pierna estaría dentro del mueble.
+        await page.waitForFunction(() => window.__ecyrRocketbox.scene.seatFitInfo().every((f) => f.n >= 8), null, { timeout: 20000 }).catch(() => {});
+        const fits = await page.evaluate(() => window.__ecyrRocketbox.scene.seatFitInfo());
+        console.log('    acomodo en el asiento:', JSON.stringify(fits));
+        ok(fits.length > 0 && fits.every((f) => f.n >= 8), `${tag}: cada quien en el sofá o el sillón se acomodó (${fits.length})`);
+        const legs = await page.evaluate(() => {
+          const s = window.__ecyrRocketbox.scene;
+          return s.agents.filter((a) => a.action === 'sitting').map((a) => {
+            const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw);
+            const m = a.c.root; m.updateMatrixWorld(true);
+            const out = { place: a.place };
+            for (const side of ['L', 'R']) for (const [k, bone] of [['knee', 'Calf'], ['ankle', 'Foot'], ['toe', 'Toe0']]) {
+              const o = m.getObjectByName(`Bip01_${side}_${bone}`) ?? m.getObjectByName(`Bip01 ${side} ${bone}`);
+              if (!o) continue;
+              const v = o.getWorldPosition(o.position.clone());
+              out[`${k}${side}`] = [+(((v.x - a.x) * fx + (v.z - a.z) * fz)).toFixed(2), +v.y.toFixed(2)];
+            }
+            return out;
+          });
+        });
+        for (const l of legs) console.log('    piernas', JSON.stringify(l));
+        const SEAT = { sofa: { edge: 0.19, top: 0.48, base: 0.05 }, armchair: { edge: 0.15, top: 0.47, base: 0.05 } };
+        for (const l of legs) {
+          const st = SEAT[l.place]; if (!st) continue;
+          const kf = Math.min(l.kneeL?.[0] ?? 9, l.kneeR?.[0] ?? 9), ky = Math.min(l.kneeL?.[1] ?? 9, l.kneeR?.[1] ?? 9);
+          const af = Math.min(l.ankleL?.[0] ?? 9, l.ankleR?.[0] ?? 9);
+          ok(kf >= st.edge + 0.05 && ky >= st.top - 0.06 && af >= st.base, `${tag}: piernas por fuera del ${l.place} (rodilla ${kf.toFixed(2)} m adelante y ${ky.toFixed(2)} m de alto, tobillo ${af.toFixed(2)} m)`);
+        }
+        writeFileSync(path.join(SHOTS, `${tag}-legs.json`), JSON.stringify(legs, null, 2));
+        for (const [k, sd] of seated.slice(0, 3).entries()) {
+          const view = async (off, name) => {
+            await page.evaluate(([i, o]) => {
+              const s = window.__ecyrRocketbox.scene, a = s.agents[i], c = s.cam;
+              s.focus(a, 0.16); if (!s.isLowView) s.toggleLowView();
+              const want = a.yaw + o, d = Math.atan2(Math.sin(want - c.yaw), Math.cos(want - c.yaw));
+              c.gyaw = c.yaw + d;
+            }, [sd.i, off]);
+            await sleep(2200);
+            await shot(page, `${tag}-seat${k}-${sd.place}-${name}.png`);
+          };
+          await view(0, 'front');
+          await view(Math.PI / 2.6, 'side');
+        }
+        await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; if (s.isLowView) s.toggleLowView(); });
+        await page.evaluate(() => window.__ecyrRocketbox.scene.overview());
+        await sleep(1500);
+      }
       // acercamiento a la persona de la pista
       const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
       await page.evaluate((tg) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[tg], 0.28); }, target);

@@ -46,8 +46,9 @@ export interface WorldStats {
 }
 
 const SKY = {
-  day: { top: 0x4f8fd0, mid: 0xa9cdea, horizon: 0xe9f1f6, fog: 0xd4e4ef, sun: 0xfff1dc, sunI: 2.5, sunPos: [9, 15, 10], hemiTop: 0xd8ecff, hemiBottom: 0x5d5040, hemiI: 0.95, exposure: 1.05 },
-  golden: { top: 0x3d5f9a, mid: 0xe8a76a, horizon: 0xffd6a0, fog: 0xf0cfa8, sun: 0xffc48a, sunI: 2.3, sunPos: [-13, 8, 7], hemiTop: 0xffd9b0, hemiBottom: 0x5a4030, hemiI: 0.85, exposure: 1.0 },
+  // más luz de relleno (cielo) y exposición: se ven mejor caras, ropa y detalles de la gente
+  day: { top: 0x4f8fd0, mid: 0xa9cdea, horizon: 0xe9f1f6, fog: 0xd4e4ef, sun: 0xfff1dc, sunI: 2.7, sunPos: [9, 15, 10], hemiTop: 0xe4f1ff, hemiBottom: 0x8a7a66, hemiI: 1.3, exposure: 1.14 },
+  golden: { top: 0x3d5f9a, mid: 0xe8a76a, horizon: 0xffd6a0, fog: 0xf0cfa8, sun: 0xffc48a, sunI: 2.5, sunPos: [-13, 8, 7], hemiTop: 0xffe2c0, hemiBottom: 0x7a604a, hemiI: 1.15, exposure: 1.1 },
 } as const;
 
 /** Color hex (sRGB) a vector lineal para un uniform. */
@@ -74,6 +75,8 @@ export class FindWorld {
   private lib: CharacterLibrary | null = null;
   map: MapSpec | null = null;
   crowd: Crowd | null = null;
+  private seatFits: { a: Agent; edge: number; top: number; base: number; knees: T.Object3D[]; ankles: T.Object3D[]; df: number; dy: number; n: number; next: number }[] = [];
+  private v3 = new T.Vector3();
   private chars: Character[] = [];
   private envs = new Map<string, T.Texture>();
   private sky!: T.Mesh;
@@ -218,7 +221,7 @@ export class FindWorld {
       pm.dispose(); geo.dispose(); mat.dispose(); floorGeo.dispose(); floorMat.dispose();
     }
     this.scene.environment = env;
-    this.scene.environmentIntensity = 0.6;
+    this.scene.environmentIntensity = 0.85;
   }
 
   // ───────────────────────────── mapas ─────────────────────────────
@@ -231,10 +234,12 @@ export class FindWorld {
     this.map = map;
     this.scene.add(map.root);
     this.applySky(map.sky);
+    if (map.light?.hemi) this.hemi.intensity *= map.light.hemi;
     const s = SKY[map.sky];
     const [x0, x1, z0, z1] = map.view.bounds;
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, half = Math.max(x1 - x0, z1 - z0) / 2 + 3;
-    this.sun.position.set(cx + s.sunPos[0], s.sunPos[1], cz + s.sunPos[2]);
+    const sp = map.light?.sunPos ?? s.sunPos;
+    this.sun.position.set(cx + sp[0], sp[1], cz + sp[2]);
     this.sun.target.position.set(cx, 0, cz);
     const sc = this.sun.shadow.camera;
     sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 1; sc.far = 60;
@@ -252,6 +257,7 @@ export class FindWorld {
     this.chars = [];
     this.wear?.clear();
     this.crowd = null;
+    this.seatFits = [];
     if (this.blobs) { this.scene.remove(this.blobs); this.blobs.geometry.dispose(); (this.blobs.material as T.Material).dispose(); this.blobs = null; }
     if (this.map) { this.scene.remove(this.map.root); this.map = null; }
     this.kit.disposeExtra();
@@ -290,6 +296,16 @@ export class FindWorld {
     });
     this.crowd = crowd;
     for (const a of crowd.agents) this.props.attach(a);
+    // sofá y sillones: cada quien se acomoda a la altura y el borde del cojín (ver fitSeats)
+    this.seatFits = [];
+    for (const a of crowd.agents) {
+      const fit = a.action === 'sitting' && a.place ? map.seatFit?.[a.place] : undefined;
+      if (!fit) continue;
+      const bone = (side: string, name: string) => a.c.root.getObjectByName(`Bip01_${side}_${name}`) ?? a.c.root.getObjectByName(`Bip01 ${side} ${name}`);
+      const knees = [bone('L', 'Calf'), bone('R', 'Calf')].filter((o): o is T.Object3D => !!o);
+      const ankles = [bone('L', 'Foot'), bone('R', 'Foot')].filter((o): o is T.Object3D => !!o);
+      if (knees.length) this.seatFits.push({ a, ...fit, knees, ankles, df: 0, dy: 0, n: 0, next: 0 });
+    }
     if (this.animated.length < crowd.agents.length) this.animated = new Uint8Array(crowd.agents.length);
     if (lite) this.makeBlobs(crowd.agents.length);
   }
@@ -630,6 +646,7 @@ export class FindWorld {
       if (this.blobs) { const s = a.info.child ? 0.75 : 1; m4.makeScale(s, 1, s).setPosition(a.c.root.position.x, 0, a.c.root.position.z); this.blobs.setMatrixAt(i++, m4); }
     }
     if (this.blobs) this.blobs.instanceMatrix.needsUpdate = true;
+    if (this.seatFits.length) this.fitSeats();
     this.props.update(this.time, this.isAnimated);
     if (this.mark && this.time < this.mark.until) {
       const p = this.mark.agent.c.root.position;
@@ -640,6 +657,35 @@ export class FindWorld {
     this.renderer.render(this.scene, this.camera);
     this.measure(dt);
   };
+
+  /**
+   * En un sofá la base es gruesa (no como las tablas de una banca): con la pose de sentado de algunos personajes
+   * (niños, gente baja, o quien recoge los pies) los muslos quedaban bajo el cojín y los pies dentro del mueble.
+   * Durante los primeros segundos se mide la pose real (rodillas y tobillos) y la persona se corre hacia delante
+   * o sube lo justo: rodillas por fuera del borde y encima del cojín, tobillos delante de la base.
+   */
+  private fitSeats() {
+    for (const f of this.seatFits) {
+      if (f.n >= 24) continue;
+      const { a } = f;
+      if (this.time < f.next || a.c.mixer.time < 0.2 || !this.animated[a.idx]) continue;
+      f.next = this.time + 0.25;
+      f.n++;
+      const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw), v = this.v3;
+      let kneeF = Infinity, kneeY = Infinity, ankleF = Infinity;
+      for (const o of f.knees) { o.getWorldPosition(v); kneeF = Math.min(kneeF, (v.x - a.x) * fx + (v.z - a.z) * fz); kneeY = Math.min(kneeY, v.y); }
+      for (const o of f.ankles) { o.getWorldPosition(v); ankleF = Math.min(ankleF, (v.x - a.x) * fx + (v.z - a.z) * fz); }
+      const needF = Math.max(0, f.edge + 0.1 - kneeF, f.base + 0.05 - ankleF);
+      const needY = Math.max(0, f.top - 0.03 - kneeY);
+      if (needF < 0.005 && needY < 0.005) continue;
+      f.df = Math.min(0.2, f.df + needF);
+      f.dy = Math.min(0.16, f.dy + needY);
+      a.c.root.position.set(a.x + fx * f.df, f.dy, a.z + fz * f.df);
+    }
+  }
+
+  /** Cuánto se corrió y subió cada persona sentada en un asiento blando (para las pruebas). */
+  seatFitInfo() { return this.seatFits.map((f) => ({ idx: f.a.idx, place: f.a.place, df: +f.df.toFixed(3), dy: +f.dy.toFixed(3), n: f.n })); }
 
   private measure(dt: number) {
     this.frames++; this.acc += dt;

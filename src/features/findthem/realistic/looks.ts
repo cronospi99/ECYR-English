@@ -119,7 +119,8 @@ export function baseLook(info: CharacterInfo, tint: ColorWord | null): Look {
     hat: b.ownHat ? 'own' : null,
     hatColor: null,
     glasses: 'none',
-    jeans: b.jeans ?? null,
+    // teñidos, los jeans dejan de verse azules (rojos, verdes…): no se usan en las pistas
+    jeans: tint ? null : b.jeans ?? null,
     heightScale: 1, widthScale: 1,
     // la gente común la elige dressLook (y la escena ajusta la talla); los oficios se miden en la escena
     height: null, build: null,

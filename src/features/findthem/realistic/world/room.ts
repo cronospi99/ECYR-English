@@ -20,6 +20,8 @@ import type { MapSpec, Spot } from './types';
 
 const W = 11, D = 8.5, H = 2.7, TH = 0.16; // sala: ancho (x), fondo (z), alto y grosor de pared
 const X0 = -W / 2, X1 = W / 2, Z0 = -D / 2, Z1 = D / 2;
+/** Del borde del asiento al sitio de quien se sienta (igual que en las bancas: las piernas quedan por fuera). */
+const SEAT_EDGE = 0.19;
 
 const PARTY: Action[] = ['phone', 'laughing', 'clapping', 'dancing', 'photo', 'cheering', 'pointing', 'waving', 'coffee', 'balloons', 'lookingAround', 'waiting'];
 const stand = (x: number, z: number, yaw: number, place: string | null, actions: Action[] = PARTY): Spot => ({ x, z, yaw, kind: 'stand', place, actions });
@@ -277,9 +279,15 @@ export function livingRoom(kit: Kit): MapSpec {
     const tex = TX.signTexture('HAPPY BIRTHDAY!', { bg: '#ffd23f', fg: '#c2185b', w: 1400, h: 240, border: '#c2185b' });
     put(wallB(0), new T.PlaneGeometry(3.4, 0.58), kit.pictureMat(tex, { roughness: 0.6, side: T.DoubleSide }), -0.6, Z0 + 0.03, 0, 0, 2.18, 0, [0, 0, 0], { shadow: false });
   }
-  P.bunting(b, kit, [X0 + 0.2, 2.5, Z0 + 0.3], [X1 - 0.2, 2.5, Z1 - 0.3], 0.5);
-  P.bunting(b, kit, [X0 + 0.2, 2.45, Z1 - 0.3], [X1 - 0.2, 2.45, Z0 + 0.3], 0.5);
-  P.stringLights(b, [[X0 + 0.15, 2.55, Z0 + 0.15], [X1 - 0.15, 2.55, Z0 + 0.15], [X1 - 0.15, 2.55, Z1 - 0.15]], 0.18);
+  // banderines y luces pegados arriba de cada pared (no cruzan la sala: nada tapa a la gente); van con su pared,
+  // así que bajan con ella cuando la pared se baja
+  const BY = 2.66, IN = 0.1;
+  P.bunting(wallB(0), kit, [X0 + 0.3, BY, Z0 + IN], [X1 - 0.3, BY, Z0 + IN], 0.14);
+  P.bunting(wallB(1), kit, [X0 + 0.3, BY, Z1 - IN], [X1 - 0.3, BY, Z1 - IN], 0.14);
+  P.bunting(wallB(2), kit, [X0 + IN, BY, Z0 + 0.3], [X0 + IN, BY, Z1 - 0.3], 0.12);
+  P.bunting(wallB(3), kit, [X1 - IN, BY, Z0 + 0.3], [X1 - IN, BY, Z1 - 0.3], 0.12);
+  P.stringLights(wallB(0), [[X0 + 0.15, 2.5, Z0 + 0.06], [X1 - 0.15, 2.5, Z0 + 0.06]], 0.08);
+  P.stringLights(wallB(3), [[X1 - 0.06, 2.5, Z0 + 0.15], [X1 - 0.06, 2.5, Z1 - 0.15]], 0.08);
 
   // ── tapete ──
   b.add(groundRect(4.6, 3.4, 0.012), kit.pictureMat(rugTexture(), { roughness: 0.95 }), [-0.6, 0, -0.55], 0, 1, { shadow: false, keepUV: true });
@@ -290,37 +298,42 @@ export function livingRoom(kit: Kit): MapSpec {
   const pillow = [fabric(kit, 0xe9c46a, { weave: 200 }), fabric(kit, 0xe76f51, { weave: 200 }), fabric(kit, 0xf4f1de, { weave: 200 })];
   const sofa = (ox: number, oz: number, rot: number, seats: number, place: string) => {
     const len = seats * 0.72 + 0.36;
-    put(b, roundBox(len, 0.26, 0.92, 0.05, 3), sofaFab, ox, oz, rot, 0, 0.1, -0.02); // base
+    // asiento de 0,56 m de fondo con el borde a 0,32 m (el sitio va 0,19 m detrás del borde, como en una banca).
+    // La base va sobre patas de 0,2 m y retirada 0,14 m bajo el cojín: los pies que se recogen pasan por debajo
+    // en vez de meterse en el mueble (además, cada quien se ajusta al cojín: ver seatFit)
+    put(b, roundBox(len, 0.16, 0.66, 0.05, 3), sofaFab, ox, oz, rot, 0, 0.2, -0.15); // base
     put(b, roundBox(len, 0.52, 0.22, 0.08, 3), sofaFab, ox, oz, rot, 0, 0.32, -0.38, [-0.1, 0, 0]); // respaldo
-    for (const s of [-1, 1]) put(b, roundBox(0.2, 0.34, 0.9, 0.08, 3), sofaFab, ox, oz, rot, s * (len / 2 - 0.1), 0.26, -0.02); // brazos
+    for (const s of [-1, 1]) put(b, roundBox(0.2, 0.4, 0.8, 0.08, 3), sofaFab, ox, oz, rot, s * (len / 2 - 0.1), 0.2, -0.08); // brazos
     for (let i = 0; i < seats; i++) {
       const lx = -((seats - 1) * 0.72) / 2 + i * 0.72;
-      put(b, roundBox(0.7, 0.13, 0.66, 0.06, 3), cushionFab, ox, oz, rot, lx, 0.35, 0.06); // asiento
-      put(b, roundBox(0.68, 0.46, 0.16, 0.07, 3), cushionFab, ox, oz, rot, lx, 0.47, -0.25, [-0.16, 0, 0]); // cojín del respaldo
-      const [sx, sz] = local(ox, oz, rot, lx, 0.08);
+      put(b, roundBox(0.7, 0.13, 0.56, 0.06, 3), cushionFab, ox, oz, rot, lx, 0.35, 0.04); // asiento
+      put(b, roundBox(0.68, 0.46, 0.16, 0.07, 3), cushionFab, ox, oz, rot, lx, 0.47, -0.22, [-0.16, 0, 0]); // cojín del respaldo
+      const [sx, sz] = local(ox, oz, rot, lx, 0.32 - SEAT_EDGE);
       spots.push({ x: sx, z: sz, yaw: rot, kind: 'seat', place });
     }
     // cojines decorativos en las esquinas
-    put(b, roundBox(0.42, 0.42, 0.13, 0.08, 3), pillow[0], ox, oz, rot, -len / 2 + 0.42, 0.5, -0.12, [-0.25, 0.3, 0.12]);
-    put(b, roundBox(0.4, 0.4, 0.12, 0.08, 3), pillow[1], ox, oz, rot, len / 2 - 0.42, 0.5, -0.12, [-0.25, -0.3, -0.12]);
-    for (const [lx, lz] of [[-len / 2 + 0.08, 0.36], [len / 2 - 0.08, 0.36], [-len / 2 + 0.08, -0.4], [len / 2 - 0.08, -0.4]]) put(b, cyl(0.028, 0.02, 0.1, 10), legWood, ox, oz, rot, lx, 0, lz);
-    const [cx, cz] = local(ox, oz, rot, 0, -0.02);
-    obs.push(rect(cx, cz, len / 2, 0.45, rot));
+    // cojines decorativos apoyados en los brazos (de canto: no se meten en el puesto de nadie)
+    put(b, roundBox(0.4, 0.4, 0.12, 0.08, 3), pillow[0], ox, oz, rot, -len / 2 + 0.27, 0.46, -0.08, [0, Math.PI / 2 - 0.25, -0.12]);
+    put(b, roundBox(0.38, 0.38, 0.11, 0.08, 3), pillow[1], ox, oz, rot, len / 2 - 0.27, 0.46, -0.08, [0, -Math.PI / 2 + 0.25, 0.12]);
+    for (const [lx, lz] of [[-len / 2 + 0.08, 0.24], [len / 2 - 0.08, 0.24], [-len / 2 + 0.08, -0.43], [len / 2 - 0.08, -0.43]]) put(b, cyl(0.03, 0.018, 0.2, 10), legWood, ox, oz, rot, lx, 0, lz);
+    const [cx, cz] = local(ox, oz, rot, 0, -0.08);
+    obs.push(rect(cx, cz, len / 2, 0.41, rot));
   };
   sofa(-0.6, 1.05, Math.PI, 3, 'sofa');
 
   // ── sillones ──
   const chairFab = fabric(kit, 0xb5651d);
   const armchair = (ox: number, oz: number, rot: number) => {
-    put(b, roundBox(0.86, 0.26, 0.86, 0.06, 3), chairFab, ox, oz, rot, 0, 0.1, 0);
+    put(b, roundBox(0.86, 0.16, 0.62, 0.06, 3), chairFab, ox, oz, rot, 0, 0.2, -0.12); // base sobre patas, retirada bajo el cojín
     put(b, roundBox(0.86, 0.6, 0.2, 0.08, 3), chairFab, ox, oz, rot, 0, 0.3, -0.36, [-0.12, 0, 0]);
-    for (const s of [-1, 1]) put(b, roundBox(0.16, 0.3, 0.84, 0.07, 3), chairFab, ox, oz, rot, s * 0.36, 0.3, 0);
-    put(b, roundBox(0.58, 0.12, 0.6, 0.05, 3), fabric(kit, 0xc8762a), ox, oz, rot, 0, 0.35, 0.06);
+    for (const s of [-1, 1]) put(b, roundBox(0.16, 0.4, 0.74, 0.07, 3), chairFab, ox, oz, rot, s * 0.36, 0.2, -0.05);
+    put(b, roundBox(0.58, 0.12, 0.52, 0.05, 3), fabric(kit, 0xc8762a), ox, oz, rot, 0, 0.35, 0.03);
     put(b, roundBox(0.38, 0.38, 0.12, 0.08, 3), pillow[2], ox, oz, rot, 0, 0.5, -0.2, [-0.2, 0, 0]);
-    for (const [lx, lz] of [[-0.36, 0.36], [0.36, 0.36], [-0.36, -0.36], [0.36, -0.36]]) put(b, cyl(0.025, 0.018, 0.1, 10), legWood, ox, oz, rot, lx, 0, lz);
-    const [sx, sz] = local(ox, oz, rot, 0, 0.1);
+    for (const [lx, lz] of [[-0.36, 0.24], [0.36, 0.24], [-0.36, -0.38], [0.36, -0.38]]) put(b, cyl(0.027, 0.017, 0.2, 10), legWood, ox, oz, rot, lx, 0, lz);
+    const [sx, sz] = local(ox, oz, rot, 0, 0.33 - SEAT_EDGE);
     spots.push({ x: sx, z: sz, yaw: rot, kind: 'seat', place: 'armchair' });
-    obs.push(rect(ox, oz, 0.44, 0.44, rot));
+    const [cx, cz] = local(ox, oz, rot, 0, -0.05);
+    obs.push(rect(cx, cz, 0.44, 0.39, rot));
   };
   armchair(-3.15, -0.55, Math.PI / 2);
   armchair(1.55, 1.15, Math.PI + 0.35);
@@ -499,9 +512,11 @@ export function livingRoom(kit: Kit): MapSpec {
   obs.push({ kind: 'circle', x: -2.4, z: 2.7, r: 0.45 });
 
   // ── luz cálida de la sala: lámparas que alumbran de verdad (pocas, sin sombra) ──
+  // luz de relleno pareja (sin sombras ni brillos de más) para que la ropa y las caras se lean desde cualquier lado
+  root.add(new T.AmbientLight(0xfff6ea, kit.q.lite ? 0.55 : 0.35));
   if (!kit.q.lite) {
-    for (const [x, y, z, i] of [[X0 + 0.45, 1.55, 0.9, 2.4], [-0.6, 2.3, -0.4, 3.2], [X1 - 1.2, 2.2, 0.2, 2.2]] as const) {
-      const l = new T.PointLight(0xffd7a0, i, 7, 1.6);
+    for (const [x, y, z, i] of [[X0 + 0.45, 1.55, 0.9, 3], [-0.6, 2.45, -0.4, 6], [X1 - 1.4, 2.4, 0.2, 5], [1.6, 2.45, 2.4, 5], [-3.2, 2.45, 2.2, 4]] as const) {
+      const l = new T.PointLight(0xffe4c4, i, 8, 1.4);
       l.position.set(x, y, z);
       root.add(l);
     }
@@ -551,6 +566,8 @@ export function livingRoom(kit: Kit): MapSpec {
     sample: (r) => [X0 + 0.6 + r() * (W - 1.2), Z0 + 0.6 + r() * (D - 1.2)],
   };
   return {
+    // borde del cojín delante del sitio, altura del cojín y frente de la base (m): cada quien se acomoda al sentarse
+    seatFit: { sofa: { edge: 0.19, top: 0.48, base: 0.05 }, armchair: { edge: 0.15, top: 0.47, base: 0.05 } },
     id: 'livingRoom', name: { en: 'The birthday party', es: 'La fiesta de cumpleaños' }, root, obstacles: obs, area, spots, pairs,
     places: [
       { id: 'sofa', en: 'on the sofa', es: 'en el sofá' },
@@ -563,7 +580,9 @@ export function livingRoom(kit: Kit): MapSpec {
       { id: 'door', en: 'by the door', es: 'junto a la puerta' },
     ],
     view: { center: [0, 0], radius: 6.2, bounds: [X0, X1, Z0, Z1] },
-    sky: 'golden',
+    sky: 'day',
+    // sol casi encima (las paredes casi no dan sombra adentro) y más luz de relleno: se ven bien la ropa y las caras
+    light: { sunPos: [4, 22, 6], hemi: 1.3 },
     // huecos libres junto a la comida, la biblioteca, el sofá y la pista de baile (los sitios con gente están ocupados)
     pois: [{ x: 2.9, z: -0.2, r: 0.45 }, { x: -3.9, z: -1.9, r: 0.45 }, { x: -0.9, z: 2.3, r: 0.45 }, { x: 0.6, z: -2.6, r: 0.45 }],
     crowd: { full: 18, lite: 13, movers: [3, 2], runners: [0, 0], roles: ['business'] },

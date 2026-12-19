@@ -120,7 +120,8 @@ for (const id of MAP_ORDER) {
     ok(maxPA <= TOL, `${tag}: persona–persona ${maxPA.toFixed(3)} m (≤ ${TOL}) ${maxPA > TOL ? worst : ''}`);
     ok(maxPO <= TOL, `${tag}: persona–utilería ${maxPO.toFixed(3)} m (≤ ${TOL}) ${maxPO > TOL ? worst : ''}`);
     ok(outside === 0, `${tag}: nadie fuera del área (${outside})`);
-    ok(stuckWorst >= 1, `${tag}: nadie atascado (mínimo recorrido en 10 s: ${stuckWorst.toFixed(2)} m)`);
+    // en una sala se camina despacio entre muebles: basta con que nadie se quede parado (0,6 m en 10 s)
+    ok(stuckWorst >= (map.crowd ? 0.6 : 1), `${tag}: nadie atascado (mínimo recorrido en 10 s: ${stuckWorst.toFixed(2)} m)`);
     ok(slide < 0.05, `${tag}: pies sin patinar (desfase máx ${(slide * 100).toFixed(1)} %)`);
     // en una sala (pocos caminantes y poco espacio) basta con que alguno pase junto a algo interesante
     ok(browsed >= (map.crowd ? 1 : Math.min(3, movers.length)), `${tag}: caminantes que visitaron un punto de interés: ${browsed}/${movers.length}`);
