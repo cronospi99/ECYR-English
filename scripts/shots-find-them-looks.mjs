@@ -114,6 +114,24 @@ async function main() {
       await sleep(1500);
       await shot(page, `${tag}-low.png`);
       await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+      // sala: de cerca y de lado, la gente sentada en el sofá y el sillón (las piernas por fuera del asiento)
+      if (map === 'livingRoom' && size.name === 'desktop') {
+        const seated = await page.evaluate(() => window.__ecyrRocketbox.scene.agents.filter((a) => a.action === 'sitting').map((a) => ({ i: a.idx, place: a.place })));
+        console.log('    sentados:', JSON.stringify(seated));
+        for (const [k, sd] of seated.slice(0, 3).entries()) {
+          await page.evaluate((i) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[i], 0.16); }, sd.i);
+          await sleep(1800);
+          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); s.rotate(Math.PI / 2); });
+          await sleep(2000);
+          await shot(page, `${tag}-seat${k}-${sd.place}-side.png`);
+          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.rotate(-Math.PI / 2); });
+          await sleep(1800);
+          await shot(page, `${tag}-seat${k}-${sd.place}-front.png`);
+          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+        }
+        await page.evaluate(() => window.__ecyrRocketbox.scene.overview());
+        await sleep(1500);
+      }
       // acercamiento a la persona de la pista
       const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
       await page.evaluate((tg) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[tg], 0.28); }, target);

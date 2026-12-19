@@ -29,6 +29,8 @@ export interface MapSpec {
   animate(dt: number, t: number): void;
   /** Escenario chico (fiesta en una sala): cuánta gente cabe y qué oficios tienen sentido allí. */
   crowd?: { full: number; lite: number; movers: [number, number]; runners: [number, number]; roles: string[] };
+  /** Luz propia: sol más alto (menos sombra de las paredes dentro de una sala) y más luz de relleno. */
+  light?: { sunPos?: [number, number, number]; hemi?: number };
   /** Puntos de interés propios (en una sala, huecos libres junto a lo interesante); si no, salen de los lugares. */
   pois?: { x: number; z: number; r: number }[];
   /** Cada fotograma, con la posición de la cámara (paredes que se bajan para ver adentro). */
