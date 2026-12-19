@@ -27,4 +27,10 @@ export interface MapSpec {
   view: { center: [number, number]; radius: number; bounds: [number, number, number, number] };
   sky: 'day' | 'golden';
   animate(dt: number, t: number): void;
+  /** Escenario chico (fiesta en una sala): cuánta gente cabe y qué oficios tienen sentido allí. */
+  crowd?: { full: number; lite: number; movers: [number, number]; runners: [number, number]; roles: string[] };
+  /** Puntos de interés propios (en una sala, huecos libres junto a lo interesante); si no, salen de los lugares. */
+  pois?: { x: number; z: number; r: number }[];
+  /** Cada fotograma, con la posición de la cámara (paredes que se bajan para ver adentro). */
+  onView?(x: number, y: number, z: number): void;
 }

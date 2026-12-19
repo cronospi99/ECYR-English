@@ -144,3 +144,18 @@ el pipeline sube la raíz (`SIT_LIFT`) y la banca de la escena quedó a 50 cm.
   y pulsera rígidos. La corbata se recorta en V y se separa de la camisa con la misma nube de puntos.
 - `preview-wear.mjs --add=clave:color,…` agrega prendas del catálogo para revisarlas.
 
+
+## Find Them! realista: modos y escenarios (diciembre de 2026)
+
+- **What are they doing?** (por defecto): pistas por acción y lugar (`questions.ts`).
+- **What do they look like?** (`?mode=look`, `looks.ts`): pistas por altura (tall/short), contextura (slim/heavy),
+  pelo (color, rizado, calvo), barba, color de la camiseta (y de rayas), jeans, gorra / beanie / sun hat y gafas /
+  gafas de sol. Los gorros y gafas son las mismas piezas 3D de Wear Them! (`outfit3d.ts → headWear`, `wear.ts`).
+  La altura y la contextura se ajustan por copia (`Character.setBodyScale`) respecto a la mediana de los adultos
+  de su género, con una banda de "media" para que nadie quede en tierra de nadie. Los rasgos propios de cada
+  personaje (`BASE_LOOKS`) salen de sus atlas de color; lo dudoso queda en `null` y cuenta como "podría ser" al
+  comprobar que cada pista solo encaja con una persona (`npm run test:findthem-looks`).
+- **La fiesta de cumpleaños** (`world/room.ts`, mapa `livingRoom`): sala de 11 × 8,5 m con muebles detallados,
+  18 personas (13 en versión liviana), solo oficios que tienen sentido en una fiesta y paredes que se bajan cuando
+  quedan entre la cámara y la sala (`MapSpec.onView`).
+- Capturas en navegador: `npm run shots:findthem-looks` (RB_MAPS=park,livingRoom) → `.cache/rocketbox/looks/`.

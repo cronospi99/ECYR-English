@@ -50,9 +50,11 @@ const ACTION: Record<Action, { en: string; es: string; esF?: string }> = {
   umbrella: { en: 'is holding an umbrella', es: 'está sosteniendo un paraguas' },
   reading: { en: 'is reading a book', es: 'está leyendo un libro' },
   balloons: { en: 'is holding balloons', es: 'está sosteniendo globos' },
+  pointing: { en: 'is pointing', es: 'está señalando' },
+  cheering: { en: 'is cheering', es: 'está celebrando' },
 };
 /** Lugares donde "sentado" ya dice dónde: no se repite "en una banca". */
-const SEAT_PLACES = new Set(['bench', 'picnic']);
+const SEAT_PLACES = new Set(['bench', 'picnic', 'sofa', 'armchair']);
 
 export interface Description { noun: Noun; action: Action; place: string | null }
 export interface Question {
@@ -111,8 +113,10 @@ export function feedback(a: Agent, places: Place[]) {
 function candidates(a: Agent): Description[] {
   const nouns: Noun[] = a.info.role ? [a.info.role, baseNoun(a.info)] : [baseNoun(a.info)];
   const out: Description[] = [];
+  // sentado en un sofá o sillón: siempre se dice dónde (sin lugar, "sitting" se lee "on a bench")
+  const placeNeeded = a.action === 'sitting' && !!a.place && SEAT_PLACES.has(a.place) && a.place !== 'bench' && a.place !== 'picnic';
   for (const noun of nouns) {
-    out.push({ noun, action: a.action, place: null });
+    if (!placeNeeded) out.push({ noun, action: a.action, place: null });
     if (a.place) out.push({ noun, action: a.action, place: a.place });
   }
   return out;

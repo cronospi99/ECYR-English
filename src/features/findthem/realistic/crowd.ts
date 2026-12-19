@@ -23,18 +23,21 @@
 import type { Character, CharacterInfo } from '@/lib/characters';
 import type { Obstacle } from './world/kit';
 import { NavGrid } from './nav';
+import type { Look } from './looks';
 
 export type Action =
   | 'walking' | 'running' | 'sitting' | 'phone' | 'photo' | 'talking' | 'listening' | 'waving'
   | 'clapping' | 'dancing' | 'laughing' | 'stretching' | 'waiting' | 'lookingAround'
-  | 'coffee' | 'iceCream' | 'umbrella' | 'reading' | 'balloons';
+  | 'coffee' | 'iceCream' | 'umbrella' | 'reading' | 'balloons' | 'pointing' | 'cheering';
 
 /** Clip y modo de repetición de cada acción. Los gestos de una vez se repiten con pausas. */
 export const ACTION_CLIP: Record<Action, { clip: string; repeat?: [number, number] }> = {
   walking: { clip: 'walk' }, running: { clip: 'run' }, sitting: { clip: 'sit' }, phone: { clip: 'phone' },
-  photo: { clip: 'photo' }, talking: { clip: 'talk' }, listening: { clip: 'listen' }, waving: { clip: 'wave', repeat: [0.4, 1.6] },
-  clapping: { clip: 'clap' }, dancing: { clip: 'dance' }, laughing: { clip: 'laugh' }, stretching: { clip: 'stretch', repeat: [0.8, 2.2] },
-  waiting: { clip: 'wait' }, lookingAround: { clip: 'lookAround', repeat: [0.3, 1.2] },
+  photo: { clip: 'photo' }, talking: { clip: 'talk' }, listening: { clip: 'listen' }, waving: { clip: 'wave', repeat: [0.2, 0.8] },
+  clapping: { clip: 'clap' }, dancing: { clip: 'dance' }, laughing: { clip: 'laugh' }, stretching: { clip: 'stretch', repeat: [0.4, 1.2] },
+  waiting: { clip: 'wait' }, lookingAround: { clip: 'lookAround', repeat: [0.2, 0.8] },
+  // pausas cortas entre gesto y gesto: la pista ("is pointing", "is cheering") se ve casi todo el tiempo
+  pointing: { clip: 'point', repeat: [0.2, 0.7] }, cheering: { clip: 'cheer', repeat: [0.2, 0.7] },
   // con objeto en la mano: el brazo lo pone handProps.ts (IK) sobre la pose de reposo
   coffee: { clip: 'idle' }, iceCream: { clip: 'idle' }, umbrella: { clip: 'idle' }, reading: { clip: 'idle' }, balloons: { clip: 'idle' },
 };
@@ -103,6 +106,8 @@ export interface Agent {
   cruise: number;
   /** Para la retroalimentación: color de ropa aplicado, si lo hay. */
   tint: number | null;
+  /** Apariencia (modo "What do they look like?"); null en el modo de acciones. */
+  appearance: Look | null;
   /** Dirección deseada suavizada y velocidad de giro (rad/s): giros con inercia. */
   dx: number; dz: number; turnV: number;
   /** A quién mira con la cabeza y hasta cuándo; próxima vez que puede mirar a alguien. */
@@ -286,7 +291,7 @@ export class Crowd {
   private newAgent(c: Character, info: CharacterInfo, action: Action, x: number, z: number, yaw: number, place: string | null, tint: number | null): Agent {
     return {
       idx: this.agents.length, c, info, action, place, x, z, yaw, v: 0, r: info.child ? TUNING.radiusChild : TUNING.radiusAdult,
-      moving: false, goal: [x, z], stuck: 0, gestureAt: this.rand() * 2, cruise: 0, tint,
+      moving: false, goal: [x, z], stuck: 0, gestureAt: this.rand() * 2, cruise: 0, tint, appearance: null,
       dx: Math.sin(yaw), dz: Math.cos(yaw), turnV: 0, look: null, lookUntil: 0, lookNext: this.rand() * 4,
       poi: -1, browse: 0, lastPoi: -1, stuckN: 0, relocated: 0, spd: 0, px: x, pz: z, gait: '',
       path: [x, z], pathI: 0, seeNext: 0, blind: 0, sx: x, sz: z, chkT: TUNING.stuckWindow, chkX: x, chkZ: z,
@@ -316,6 +321,8 @@ export class Crowd {
 
   /** Persona quieta en un sitio dado (de pie o sentada en una banca). */
   addStill(c: Character, info: CharacterInfo, x: number, z: number, yaw: number, action: Action, place: string | null, tint: number | null): Agent {
+    // si el personaje no tiene el clip de la acción, la pista sería falsa: espera de pie
+    if (!c.has(ACTION_CLIP[action].clip)) action = 'waiting';
     const a = this.newAgent(c, info, action, x, z, yaw, place, tint);
     // el paraguas abierto ocupa más que la persona: los demás pasan sin meterse debajo
     if (action === 'umbrella') a.r = TUNING.radiusUmbrella;
@@ -325,6 +332,8 @@ export class Crowd {
     this.place(c, x, z, yaw);
     const spec = ACTION_CLIP[action];
     if (action === 'sitting' && this.rand() < 0.5 && c.has('sitLook')) c.play('sitLook', { fade: 0, phase: this.rand() * 8 });
+    // con objeto en la mano: dos reposos distintos (no todos se balancean igual)
+    else if (spec.clip === 'idle' && c.has('idle2') && this.rand() < 0.5) c.play('idle2', { fade: 0, phase: this.rand() * 8 });
     else if (!spec.repeat) c.play(spec.clip, { fade: 0, phase: this.rand() * 6 });
     else c.play('idle', { fade: 0, phase: this.rand() * 3 });
     return a;

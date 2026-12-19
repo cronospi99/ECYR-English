@@ -322,7 +322,8 @@ export class HandProps {
       mesh.quaternion.setFromAxisAngle(new T.Vector3(1, 0, 0), Math.PI / 2);
       R.hand.add(mesh);
     }
-    const k = Math.max(0.7, Math.min(1.1, c.template.hipsY / 0.91));
+    // talla: la del modelo y la de esta copia (modo apariencia: más alta o más baja)
+    const k = Math.max(0.7, Math.min(1.1, c.template.hipsY / 0.91)) * c.heightScale;
     this.rigs.push({ agent: a, kind, mesh, arms: { R, L }, neck: c.model.getObjectByName('Bip01_Neck') ?? null, head: c.model.getObjectByName('Bip01_Head') ?? null, k, grip, phase: Math.random() * 10 });
     return mesh;
   }

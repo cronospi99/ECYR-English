@@ -97,7 +97,20 @@ export class Character {
 
   /** Velocidad (m/s) a la que avanza el clip de caminar/correr con este personaje (para que no patinen los pies). */
   speedOf(clip: string): number {
-    return (this.template.meta.get(clip)?.speed ?? 1) * this.template.ratio;
+    return (this.template.meta.get(clip)?.speed ?? 1) * this.template.ratio * this.heightScale;
+  }
+
+  /** Talla de esta copia (1 = la del modelo): más alta o más baja, y más ancha o más delgada. */
+  heightScale = 1;
+  widthScale = 1;
+  /**
+   * Cambia la talla de esta persona sin tocar la plantilla: `height` escala todo (el paso se alarga igual, así
+   * que la velocidad de los clips también: los pies no patinan) y `width` ensancha o adelgaza el cuerpo (x, z).
+   */
+  setBodyScale(height: number, width = 1) {
+    this.heightScale = height;
+    this.widthScale = width;
+    this.model.scale.set(height * width, height, height * width);
   }
 
   has(clip: string) { return this.template.clips.has(clip); }
@@ -229,8 +242,8 @@ export class Character {
   update(dt: number, camera: T.Camera, frustum: T.Frustum): boolean {
     if (this.disposed) return false;
     this.root.getWorldPosition(tmpV);
-    sphere.center.set(tmpV.x, tmpV.y + 0.9, tmpV.z);
-    sphere.radius = 1.15;
+    sphere.center.set(tmpV.x, tmpV.y + 0.9 * this.heightScale, tmpV.z);
+    sphere.radius = 1.15 * Math.max(this.heightScale, this.widthScale);
     this.onScreen = frustum.intersectsSphere(sphere);
     this.root.visible = this.onScreen;
     if (!this.onScreen) return false;

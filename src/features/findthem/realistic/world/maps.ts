@@ -11,9 +11,10 @@ import * as P from './props';
 import { Trees, type TreeKind } from './trees';
 import * as TX from './tex';
 import type { MapSpec, Place, Spot } from './types';
+import { livingRoom } from './room';
 
-export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school';
-export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school'];
+export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school' | 'livingRoom';
+export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school', 'livingRoom'];
 
 const circleArea = (cx: number, cz: number, r: number): Area => ({
   bounds: [cx - r, cx + r, cz - r, cz + r],
@@ -26,7 +27,7 @@ const rectArea = (x0: number, x1: number, z0: number, z1: number): Area => ({
   sample: (R) => [x0 + 0.5 + R() * (x1 - x0 - 1), z0 + 0.5 + R() * (z1 - z0 - 1)],
 });
 
-const STAND: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing'];
+const STAND: Action[] = ['phone', 'waiting', 'waving', 'lookingAround', 'laughing', 'clapping', 'stretching', 'photo', 'dancing', 'pointing', 'cheering'];
 const facing = (x: number, z: number, tx: number, tz: number) => Math.atan2(tx - x, tz - z);
 const stand = (x: number, z: number, yaw: number, place: string | null, actions: Action[] = STAND): Spot => ({ x, z, yaw, kind: 'stand', place, actions });
 
@@ -699,6 +700,7 @@ export function buildMap(id: MapId, kit: Kit): MapSpec {
     case 'fair': return fair(kit);
     case 'amusement': return amusement(kit);
     case 'hospital': return hospital(kit);
+    case 'livingRoom': return livingRoom(kit);
     default: return school(kit);
   }
 }
