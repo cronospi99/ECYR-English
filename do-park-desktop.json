@@ -1,0 +1,48 @@
+{
+  "mode": "do",
+  "map": "park",
+  "people": 56,
+  "pieces": 0,
+  "q": "Find the gardener who is sitting on a bench.",
+  "qs": [
+    "Find the gardener who is sitting on a bench.",
+    "Find the construction worker who is walking.",
+    "Find the man who is holding an umbrella.",
+    "Find the man who is looking around next to the flowers."
+  ],
+  "withLook": 0,
+  "hats": 0,
+  "glasses": 0,
+  "tall": 0,
+  "short": 0,
+  "slim": 0,
+  "heavy": 0,
+  "actions": "talking,listening,sitting,laughing,lookingAround,phone,reading,photo,coffee,dancing,cheering,umbrella,running,walking",
+  "moving": 24,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "park",
+    "people": 56,
+    "fps": 60,
+    "drawCalls": 260,
+    "triangles": 543704,
+    "charDrawCalls": 149,
+    "charTriangles": 259533,
+    "lods": {
+      "lod0": 0,
+      "lod1": 56,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 99,
+      "textures": 106,
+      "texturesSize": 160949585
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

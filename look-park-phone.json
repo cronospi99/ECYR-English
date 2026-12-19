@@ -1,0 +1,48 @@
+{
+  "mode": "look",
+  "map": "park",
+  "people": 56,
+  "pieces": 57,
+  "q": "Find the boy who is wearing a beanie.",
+  "qs": [
+    "Find the boy who is wearing a beanie.",
+    "Find the woman who is wearing sunglasses and an orange top.",
+    "Find the tall, slim man.",
+    "Find the man with brown hair who is wearing sunglasses and an orange striped top."
+  ],
+  "withLook": 56,
+  "hats": 12,
+  "glasses": 19,
+  "tall": 9,
+  "short": 8,
+  "slim": 15,
+  "heavy": 9,
+  "actions": "talking,listening,sitting,phone,waiting,reading,iceCream,lookingAround,laughing,coffee,waving,clapping,cheering,running,walking",
+  "moving": 24,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "park",
+    "people": 56,
+    "fps": 60,
+    "drawCalls": 335,
+    "triangles": 670778,
+    "charDrawCalls": 151,
+    "charTriangles": 257083,
+    "lods": {
+      "lod0": 0,
+      "lod1": 56,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 144,
+      "textures": 106,
+      "texturesSize": 92002271
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

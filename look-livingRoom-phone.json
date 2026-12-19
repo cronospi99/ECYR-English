@@ -1,0 +1,48 @@
+{
+  "mode": "look",
+  "map": "livingRoom",
+  "people": 18,
+  "pieces": 11,
+  "q": "Find the girl who is wearing a cap.",
+  "qs": [
+    "Find the girl who is wearing a cap.",
+    "Find the man who is wearing glasses.",
+    "Find the bald man who is wearing a grey top.",
+    "Find the man who is wearing a black top and jeans."
+  ],
+  "withLook": 18,
+  "hats": 4,
+  "glasses": 2,
+  "tall": 1,
+  "short": 2,
+  "slim": 2,
+  "heavy": 5,
+  "actions": "talking,listening,sitting,waving,balloons,laughing,waiting,reading,clapping,walking",
+  "moving": 3,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "livingRoom",
+    "people": 18,
+    "fps": 60,
+    "drawCalls": 283,
+    "triangles": 319607,
+    "charDrawCalls": 49,
+    "charTriangles": 82714,
+    "lods": {
+      "lod0": 0,
+      "lod1": 18,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 84,
+      "texturesSize": 98052573
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

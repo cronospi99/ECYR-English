@@ -1,0 +1,42 @@
+  ok   look-park-desktop: el menú marca el modo look
+  ok   look-park-desktop: modo look, 56 personas, 24 en movimiento
+  ok   look-park-desktop: todos con apariencia
+  ok   look-park-desktop: piezas de Wear Them! puestas: 33 (gorros 13, gafas 6)
+  ok   look-park-desktop: altos 11, bajos 9, delgados 13, robustos 5
+  ok   look-park-desktop: 4 pistas de apariencia
+  ok   look-park-desktop: tocar a la persona de la pista → "Yes! That's the boy who is wearing a beanie."
+  ok   look-park-desktop: 0 errores de consola
+  ok   look-livingRoom-desktop: el menú marca el modo look
+  ok   look-livingRoom-desktop: modo look, 18 personas, 3 en movimiento
+  ok   look-livingRoom-desktop: todos con apariencia
+  ok   look-livingRoom-desktop: piezas de Wear Them! puestas: 18 (gorros 6, gafas 4)
+  ok   look-livingRoom-desktop: altos 2, bajos 3, delgados 5, robustos 6
+  ok   look-livingRoom-desktop: 4 pistas de apariencia
+  ok   look-livingRoom-desktop: tocar a la persona de la pista → "Yes! That's the girl with blond hair."
+  ok   look-livingRoom-desktop: 0 errores de consola
+  ok   look-park-phone: el menú marca el modo look
+  ok   look-park-phone: modo look, 56 personas, 24 en movimiento
+  ok   look-park-phone: todos con apariencia
+  ok   look-park-phone: piezas de Wear Them! puestas: 57 (gorros 12, gafas 19)
+  ok   look-park-phone: altos 9, bajos 8, delgados 15, robustos 9
+  ok   look-park-phone: 4 pistas de apariencia
+  ok   look-park-phone: tocar a la persona de la pista → "Yes! That's the boy who is wearing a beanie."
+  ok   look-park-phone: 0 errores de consola
+  ok   look-livingRoom-phone: el menú marca el modo look
+  ok   look-livingRoom-phone: modo look, 18 personas, 3 en movimiento
+  ok   look-livingRoom-phone: todos con apariencia
+  ok   look-livingRoom-phone: piezas de Wear Them! puestas: 11 (gorros 4, gafas 2)
+  ok   look-livingRoom-phone: altos 1, bajos 2, delgados 2, robustos 5
+  ok   look-livingRoom-phone: 4 pistas de apariencia
+  ok   look-livingRoom-phone: tocar a la persona de la pista → "Yes! That's the girl who is wearing a cap."
+  ok   look-livingRoom-phone: 0 errores de consola
+  ok   do-park-desktop: el menú marca el modo do
+  ok   do-park-desktop: modo do, 56 personas, 24 en movimiento
+  ok   do-park-desktop: modo acciones sin piezas ni apariencia
+  FAIL do-park-desktop: tocar a la persona de la pista → ""
+  ok   do-park-desktop: 0 errores de consola
+  ok   do-livingRoom-desktop: el menú marca el modo do
+  ok   do-livingRoom-desktop: modo do, 18 personas, 3 en movimiento
+  ok   do-livingRoom-desktop: modo acciones sin piezas ni apariencia
+  ok   do-livingRoom-desktop: tocar a la persona de la pista → "Yes! That's the businessperson who is sitting on a bench."
+  ok   do-livingRoom-desktop: 0 errores de consola
