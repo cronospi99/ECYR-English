@@ -54,7 +54,7 @@ const ACTION: Record<Action, { en: string; es: string; esF?: string }> = {
   cheering: { en: 'is cheering', es: 'está celebrando' },
 };
 /** Lugares donde "sentado" ya dice dónde: no se repite "en una banca". */
-const SEAT_PLACES = new Set(['bench', 'picnic']);
+const SEAT_PLACES = new Set(['bench', 'picnic', 'sofa', 'armchair']);
 
 export interface Description { noun: Noun; action: Action; place: string | null }
 export interface Question {

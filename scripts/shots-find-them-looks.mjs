@@ -21,6 +21,8 @@ const { chromium } = require('playwright');
 let pass = 0, fail = 0;
 const log = [];
 const ok = (c, m) => { const line = `${c ? '  ok  ' : '  FAIL'} ${m}`; console.log(line); log.push(line); if (c) pass++; else fail++; };
+/** Captura con margen: con SwiftShader cada fotograma 3D tarda (y la captura espera uno). */
+const shot = (page, file) => page.screenshot({ path: path.join(SHOTS, file), timeout: 240000 }).catch((e) => console.log('    (sin captura', file, e.message.split('\n')[0], ')'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const portBusy = (port) => new Promise((res) => { const s = net.connect(port, '127.0.0.1', () => { s.end(); res(true); }); s.on('error', () => res(false)); });
 
@@ -55,14 +57,14 @@ async function main() {
       page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
       await page.goto(`${base}/games/find-them/realistic?adaptive=0&stats=1&webgl=1${mode === 'look' ? '&mode=look' : ''}`);
       await page.waitForSelector('[data-testid=rb-menu]');
-      if (size.name === 'desktop' && map === MAPS[0]) await page.screenshot({ path: path.join(SHOTS, `${mode}-menu.png`) });
+      if (size.name === 'desktop' && map === MAPS[0]) await shot(page, `${mode}-menu.png`);
       const checked = await page.getAttribute(`[data-testid=rb-mode-${mode}]`, 'aria-checked');
       ok(checked === 'true', `${tag}: el menú marca el modo ${mode}`);
       await page.click(`[data-testid=rb-map-${map}]`);
       await page.waitForFunction(() => !!window.__ecyrRocketbox || !!document.querySelector('[data-testid=rb-error]') || !!document.querySelector('[data-testid=rb-nogpu]'), null, { timeout: 240000 });
       if (await page.$('[data-testid=rb-error], [data-testid=rb-nogpu]')) {
         ok(false, `${tag}: la escena no arrancó (${await page.textContent('[data-testid=rb-error-detail]').catch(() => '')})`);
-        await page.screenshot({ path: path.join(SHOTS, `${tag}-error.png`) });
+        await shot(page, `${tag}-error.png`);
         await ctx.close();
         continue;
       }
@@ -96,24 +98,24 @@ async function main() {
         ok(info.withLook === 0 && info.pieces === 0, `${tag}: modo acciones sin piezas ni apariencia`);
       }
       writeFileSync(path.join(SHOTS, `${tag}.json`), JSON.stringify(info, null, 2));
-      await page.screenshot({ path: path.join(SHOTS, `${tag}-overview.png`) });
+      await shot(page, `${tag}-overview.png`);
       // vista baja girando: se ven caras, gorros y gafas
       await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
       await sleep(1500);
-      await page.screenshot({ path: path.join(SHOTS, `${tag}-low.png`) });
+      await shot(page, `${tag}-low.png`);
       await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
       // acercamiento a la persona de la pista
       const target = Number(await page.getAttribute('[data-testid=rb-prompt]', 'data-target'));
       await page.evaluate((tg) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[tg], 0.28); }, target);
       await sleep(2200);
-      await page.screenshot({ path: path.join(SHOTS, `${tag}-target.png`) });
+      await shot(page, `${tag}-target.png`);
       const p = await page.evaluate((tg) => window.__ecyrRocketbox.scene.screenPoint(tg), target);
       if (p?.visible) {
         await (size.hasTouch ? page.touchscreen.tap(p.x, p.y) : page.mouse.click(p.x, p.y));
         await sleep(500);
         const m = (await page.textContent('[data-testid=rb-msg]').catch(() => '')) ?? '';
         ok(/Yes/.test(m), `${tag}: tocar a la persona de la pista → "${m.slice(0, 90)}"`);
-        await page.screenshot({ path: path.join(SHOTS, `${tag}-yes.png`) });
+        await shot(page, `${tag}-yes.png`);
       } else ok(false, `${tag}: la persona de la pista no quedó en pantalla`);
       ok(errors.length === 0, `${tag}: 0 errores de consola${errors.length ? ' → ' + errors.slice(0, 3).join(' | ') : ''}`);
       await ctx.close();

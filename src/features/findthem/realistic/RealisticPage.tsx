@@ -31,6 +31,7 @@ const MAP_INFO: Record<MapId, { en: string; es: string; emoji: string; color: st
   amusement: { en: 'The amusement park', es: 'El parque de diversiones', emoji: '🎡', color: '#7d4cc0', words: 'Ferris wheel · carousel · line · tickets' },
   hospital: { en: 'The hospital', es: 'El hospital', emoji: '🏥', color: '#2f7df0', words: 'entrance · ambulance · bus stop · garden' },
   school: { en: 'The school', es: 'El colegio', emoji: '🏫', color: '#c8862b', words: 'slide · swings · court · school bus' },
+  livingRoom: { en: 'The birthday party', es: 'La fiesta de cumpleaños', emoji: '🎂', color: '#d81b60', words: 'sofa · armchair · cake · TV · window' },
 };
 
 /** Palabras del modo apariencia (las de Wear Them! y "What do they look like?"). */

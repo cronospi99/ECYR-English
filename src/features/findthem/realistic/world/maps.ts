@@ -11,9 +11,10 @@ import * as P from './props';
 import { Trees, type TreeKind } from './trees';
 import * as TX from './tex';
 import type { MapSpec, Place, Spot } from './types';
+import { livingRoom } from './room';
 
-export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school';
-export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school'];
+export type MapId = 'park' | 'fair' | 'amusement' | 'hospital' | 'school' | 'livingRoom';
+export const MAP_ORDER: MapId[] = ['park', 'fair', 'amusement', 'hospital', 'school', 'livingRoom'];
 
 const circleArea = (cx: number, cz: number, r: number): Area => ({
   bounds: [cx - r, cx + r, cz - r, cz + r],
@@ -699,6 +700,7 @@ export function buildMap(id: MapId, kit: Kit): MapSpec {
     case 'fair': return fair(kit);
     case 'amusement': return amusement(kit);
     case 'hospital': return hospital(kit);
+    case 'livingRoom': return livingRoom(kit);
     default: return school(kit);
   }
 }

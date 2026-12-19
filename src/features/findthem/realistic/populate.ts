@@ -55,14 +55,17 @@ export function placePOIs(map: MapSpec): POI[] {
 
 export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Crowd {
   const { lite } = o;
-  const total = lite ? 34 : 56;
+  const cr = map.crowd;
+  const total = cr ? (lite ? cr.lite : cr.full) : lite ? 34 : 56;
   const rm = o.reducedMotion;
   // más gente en movimiento: la plaza se siente viva (antes 12/20 caminantes y 2/4 corredores)
-  const movers = rm ? 0 : lite ? 14 : 24;
-  const runners = rm ? 0 : lite ? 2 : 5;
+  const movers = rm ? 0 : cr ? cr.movers[lite ? 1 : 0] : lite ? 14 : 24;
+  const runners = rm ? 0 : cr ? cr.runners[lite ? 1 : 0] : lite ? 2 : 5;
   // quién: los 26 una vez (barajados) y luego repeticiones con otro color de ropa (adultos sin oficio y algún niño),
   // así cada oficio aparece una sola vez y "the chef" siempre es una persona
-  const order = shuffle([...ROCKETBOX_CATALOG] as CharacterInfo[], R).slice(0, total);
+  // en una sala solo los oficios que tienen sentido allí (gente de negocios en una fiesta sí; bomberos no)
+  const cast = (ROCKETBOX_CATALOG as readonly CharacterInfo[]).filter((c) => !cr || !c.role || cr.roles.includes(c.role));
+  const order = shuffle([...cast], R).slice(0, total);
   const generic = ROCKETBOX_CATALOG.filter((c) => !c.role && !c.child) as readonly CharacterInfo[];
   const kids = ROCKETBOX_CATALOG.filter((c) => c.child) as readonly CharacterInfo[];
   let tintI = Math.floor(R() * TINTS.length);
@@ -76,7 +79,7 @@ export function populate(map: MapSpec, R: () => number, o: PopulateOptions): Cro
   /** Agrega la persona y le pasa su apariencia (modo apariencia). */
   const keep = <A extends Agent | null>(a: A, p: Person): A => { if (a && p.look) a.appearance = p.look; return a; };
   const crowd = new Crowd(map.obstacles, map.area, R, rm);
-  crowd.setPOIs(placePOIs(map));
+  crowd.setPOIs(map.pois ?? placePOIs(map));
   const queue = [...people];
   const take = (pred: (i: CharacterInfo) => boolean = () => true) => {
     const k = queue.findIndex((p) => pred(p.info));

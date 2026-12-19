@@ -619,6 +619,7 @@ export class FindWorld {
     this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.projView, this.camera.coordinateSystem);
     if (this.map && !this.opts.reducedMotion) this.map.animate(dt, this.time);
+    if (this.map?.onView) { const p = this.camera.position; this.map.onView(p.x, p.y, p.z); }
     this.crowd?.update(dt);
     const m4 = this.m4;
     let i = 0;

@@ -1,12 +1,15 @@
 # Temporal (solo en ramas e2e/**): capturas de Find Them! realista en Chromium con SwiftShader.
+# Las capturas se suben a la rama huérfana e2e-shots/<rama> para revisarlas (no se fusiona a main).
 name: rb-shots
 on:
   push:
     branches: ['e2e/**']
+permissions:
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,10 +19,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: node scripts/shots-find-them-looks.mjs
+        continue-on-error: true
         env:
-          RB_MAPS: ${{ vars.RB_MAPS || 'park' }}
-      - uses: actions/upload-artifact@v4
+          RB_MAPS: park,livingRoom
+      - name: subir capturas
         if: always()
-        with:
-          name: rb-shots
-          path: .cache/rocketbox/looks
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp -r .cache/rocketbox/looks/. /tmp/out/ || true
+          cd /tmp/out
+          git init -q -b shots && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -q -m "capturas ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots:refs/heads/e2e-shots/find-them
