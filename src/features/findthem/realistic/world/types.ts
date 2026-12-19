@@ -33,6 +33,9 @@ export interface MapSpec {
   light?: { sunPos?: [number, number, number]; hemi?: number };
   /** Puntos de interés propios (en una sala, huecos libres junto a lo interesante); si no, salen de los lugares. */
   pois?: { x: number; z: number; r: number }[];
+  /** Asientos blandos por lugar: borde del cojín delante del sitio, altura del cojín y frente de la base (m).
+   *  Quien se sienta allí se corre hacia delante o sube lo justo para no meter muslos ni pies en el mueble. */
+  seatFit?: Record<string, { edge: number; top: number; base: number }>;
   /** Cada fotograma, con la posición de la cámara (paredes que se bajan para ver adentro). */
   onView?(x: number, y: number, z: number): void;
 }

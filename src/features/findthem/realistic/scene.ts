@@ -75,6 +75,8 @@ export class FindWorld {
   private lib: CharacterLibrary | null = null;
   map: MapSpec | null = null;
   crowd: Crowd | null = null;
+  private seatFits: { a: Agent; edge: number; top: number; base: number; knees: T.Object3D[]; ankles: T.Object3D[]; df: number; dy: number; n: number; next: number }[] = [];
+  private v3 = new T.Vector3();
   private chars: Character[] = [];
   private envs = new Map<string, T.Texture>();
   private sky!: T.Mesh;
@@ -255,6 +257,7 @@ export class FindWorld {
     this.chars = [];
     this.wear?.clear();
     this.crowd = null;
+    this.seatFits = [];
     if (this.blobs) { this.scene.remove(this.blobs); this.blobs.geometry.dispose(); (this.blobs.material as T.Material).dispose(); this.blobs = null; }
     if (this.map) { this.scene.remove(this.map.root); this.map = null; }
     this.kit.disposeExtra();
@@ -293,6 +296,16 @@ export class FindWorld {
     });
     this.crowd = crowd;
     for (const a of crowd.agents) this.props.attach(a);
+    // sofá y sillones: cada quien se acomoda a la altura y el borde del cojín (ver fitSeats)
+    this.seatFits = [];
+    for (const a of crowd.agents) {
+      const fit = a.action === 'sitting' && a.place ? map.seatFit?.[a.place] : undefined;
+      if (!fit) continue;
+      const bone = (side: string, name: string) => a.c.root.getObjectByName(`Bip01_${side}_${name}`) ?? a.c.root.getObjectByName(`Bip01 ${side} ${name}`);
+      const knees = [bone('L', 'Calf'), bone('R', 'Calf')].filter((o): o is T.Object3D => !!o);
+      const ankles = [bone('L', 'Foot'), bone('R', 'Foot')].filter((o): o is T.Object3D => !!o);
+      if (knees.length) this.seatFits.push({ a, ...fit, knees, ankles, df: 0, dy: 0, n: 0, next: 0 });
+    }
     if (this.animated.length < crowd.agents.length) this.animated = new Uint8Array(crowd.agents.length);
     if (lite) this.makeBlobs(crowd.agents.length);
   }
@@ -633,6 +646,7 @@ export class FindWorld {
       if (this.blobs) { const s = a.info.child ? 0.75 : 1; m4.makeScale(s, 1, s).setPosition(a.c.root.position.x, 0, a.c.root.position.z); this.blobs.setMatrixAt(i++, m4); }
     }
     if (this.blobs) this.blobs.instanceMatrix.needsUpdate = true;
+    if (this.seatFits.length) this.fitSeats();
     this.props.update(this.time, this.isAnimated);
     if (this.mark && this.time < this.mark.until) {
       const p = this.mark.agent.c.root.position;
@@ -643,6 +657,35 @@ export class FindWorld {
     this.renderer.render(this.scene, this.camera);
     this.measure(dt);
   };
+
+  /**
+   * En un sofá la base es gruesa (no como las tablas de una banca): con la pose de sentado de algunos personajes
+   * (niños, gente baja, o quien recoge los pies) los muslos quedaban bajo el cojín y los pies dentro del mueble.
+   * Durante los primeros segundos se mide la pose real (rodillas y tobillos) y la persona se corre hacia delante
+   * o sube lo justo: rodillas por fuera del borde y encima del cojín, tobillos delante de la base.
+   */
+  private fitSeats() {
+    for (const f of this.seatFits) {
+      if (f.n >= 24) continue;
+      const { a } = f;
+      if (this.time < f.next || a.c.mixer.time < 0.2 || !this.animated[a.idx]) continue;
+      f.next = this.time + 0.25;
+      f.n++;
+      const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw), v = this.v3;
+      let kneeF = Infinity, kneeY = Infinity, ankleF = Infinity;
+      for (const o of f.knees) { o.getWorldPosition(v); kneeF = Math.min(kneeF, (v.x - a.x) * fx + (v.z - a.z) * fz); kneeY = Math.min(kneeY, v.y); }
+      for (const o of f.ankles) { o.getWorldPosition(v); ankleF = Math.min(ankleF, (v.x - a.x) * fx + (v.z - a.z) * fz); }
+      const needF = Math.max(0, f.edge + 0.1 - kneeF, f.base + 0.05 - ankleF);
+      const needY = Math.max(0, f.top - 0.03 - kneeY);
+      if (needF < 0.005 && needY < 0.005) continue;
+      f.df = Math.min(0.2, f.df + needF);
+      f.dy = Math.min(0.16, f.dy + needY);
+      a.c.root.position.set(a.x + fx * f.df, f.dy, a.z + fz * f.df);
+    }
+  }
+
+  /** Cuánto se corrió y subió cada persona sentada en un asiento blando (para las pruebas). */
+  seatFitInfo() { return this.seatFits.map((f) => ({ idx: f.a.idx, place: f.a.place, df: +f.df.toFixed(3), dy: +f.dy.toFixed(3), n: f.n })); }
 
   private measure(dt: number) {
     this.frames++; this.acc += dt;

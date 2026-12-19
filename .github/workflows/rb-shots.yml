@@ -21,7 +21,7 @@ jobs:
       - run: node scripts/shots-find-them-looks.mjs
         continue-on-error: true
         env:
-          RB_MAPS: livingRoom,park
+          RB_MAPS: livingRoom
       - name: subir capturas
         if: always()
         run: |

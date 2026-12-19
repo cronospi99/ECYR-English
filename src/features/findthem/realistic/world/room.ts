@@ -298,11 +298,12 @@ export function livingRoom(kit: Kit): MapSpec {
   const pillow = [fabric(kit, 0xe9c46a, { weave: 200 }), fabric(kit, 0xe76f51, { weave: 200 }), fabric(kit, 0xf4f1de, { weave: 200 })];
   const sofa = (ox: number, oz: number, rot: number, seats: number, place: string) => {
     const len = seats * 0.72 + 0.36;
-    // asiento de 0,56 m de fondo con el borde a 0,32 m: quien se sienta queda con las piernas por fuera, como en
-    // las bancas (el sitio va 0,19 m detrás del borde del asiento, igual que en una banca del parque)
-    put(b, roundBox(len, 0.26, 0.8, 0.05, 3), sofaFab, ox, oz, rot, 0, 0.1, -0.08); // base
+    // asiento de 0,56 m de fondo con el borde a 0,32 m (el sitio va 0,19 m detrás del borde, como en una banca).
+    // La base va sobre patas de 0,2 m y retirada 0,14 m bajo el cojín: los pies que se recogen pasan por debajo
+    // en vez de meterse en el mueble (además, cada quien se ajusta al cojín: ver seatFit)
+    put(b, roundBox(len, 0.16, 0.66, 0.05, 3), sofaFab, ox, oz, rot, 0, 0.2, -0.15); // base
     put(b, roundBox(len, 0.52, 0.22, 0.08, 3), sofaFab, ox, oz, rot, 0, 0.32, -0.38, [-0.1, 0, 0]); // respaldo
-    for (const s of [-1, 1]) put(b, roundBox(0.2, 0.34, 0.8, 0.08, 3), sofaFab, ox, oz, rot, s * (len / 2 - 0.1), 0.26, -0.08); // brazos
+    for (const s of [-1, 1]) put(b, roundBox(0.2, 0.4, 0.8, 0.08, 3), sofaFab, ox, oz, rot, s * (len / 2 - 0.1), 0.2, -0.08); // brazos
     for (let i = 0; i < seats; i++) {
       const lx = -((seats - 1) * 0.72) / 2 + i * 0.72;
       put(b, roundBox(0.7, 0.13, 0.56, 0.06, 3), cushionFab, ox, oz, rot, lx, 0.35, 0.04); // asiento
@@ -314,7 +315,7 @@ export function livingRoom(kit: Kit): MapSpec {
     // cojines decorativos apoyados en los brazos (de canto: no se meten en el puesto de nadie)
     put(b, roundBox(0.4, 0.4, 0.12, 0.08, 3), pillow[0], ox, oz, rot, -len / 2 + 0.27, 0.46, -0.08, [0, Math.PI / 2 - 0.25, -0.12]);
     put(b, roundBox(0.38, 0.38, 0.11, 0.08, 3), pillow[1], ox, oz, rot, len / 2 - 0.27, 0.46, -0.08, [0, -Math.PI / 2 + 0.25, 0.12]);
-    for (const [lx, lz] of [[-len / 2 + 0.08, 0.27], [len / 2 - 0.08, 0.27], [-len / 2 + 0.08, -0.43], [len / 2 - 0.08, -0.43]]) put(b, cyl(0.028, 0.02, 0.1, 10), legWood, ox, oz, rot, lx, 0, lz);
+    for (const [lx, lz] of [[-len / 2 + 0.08, 0.24], [len / 2 - 0.08, 0.24], [-len / 2 + 0.08, -0.43], [len / 2 - 0.08, -0.43]]) put(b, cyl(0.03, 0.018, 0.2, 10), legWood, ox, oz, rot, lx, 0, lz);
     const [cx, cz] = local(ox, oz, rot, 0, -0.08);
     obs.push(rect(cx, cz, len / 2, 0.41, rot));
   };
@@ -323,12 +324,12 @@ export function livingRoom(kit: Kit): MapSpec {
   // ── sillones ──
   const chairFab = fabric(kit, 0xb5651d);
   const armchair = (ox: number, oz: number, rot: number) => {
-    put(b, roundBox(0.86, 0.26, 0.76, 0.06, 3), chairFab, ox, oz, rot, 0, 0.1, -0.05);
+    put(b, roundBox(0.86, 0.16, 0.62, 0.06, 3), chairFab, ox, oz, rot, 0, 0.2, -0.12); // base sobre patas, retirada bajo el cojín
     put(b, roundBox(0.86, 0.6, 0.2, 0.08, 3), chairFab, ox, oz, rot, 0, 0.3, -0.36, [-0.12, 0, 0]);
-    for (const s of [-1, 1]) put(b, roundBox(0.16, 0.3, 0.74, 0.07, 3), chairFab, ox, oz, rot, s * 0.36, 0.3, -0.05);
+    for (const s of [-1, 1]) put(b, roundBox(0.16, 0.4, 0.74, 0.07, 3), chairFab, ox, oz, rot, s * 0.36, 0.2, -0.05);
     put(b, roundBox(0.58, 0.12, 0.52, 0.05, 3), fabric(kit, 0xc8762a), ox, oz, rot, 0, 0.35, 0.03);
     put(b, roundBox(0.38, 0.38, 0.12, 0.08, 3), pillow[2], ox, oz, rot, 0, 0.5, -0.2, [-0.2, 0, 0]);
-    for (const [lx, lz] of [[-0.36, 0.28], [0.36, 0.28], [-0.36, -0.38], [0.36, -0.38]]) put(b, cyl(0.025, 0.018, 0.1, 10), legWood, ox, oz, rot, lx, 0, lz);
+    for (const [lx, lz] of [[-0.36, 0.24], [0.36, 0.24], [-0.36, -0.38], [0.36, -0.38]]) put(b, cyl(0.027, 0.017, 0.2, 10), legWood, ox, oz, rot, lx, 0, lz);
     const [sx, sz] = local(ox, oz, rot, 0, 0.33 - SEAT_EDGE);
     spots.push({ x: sx, z: sz, yaw: rot, kind: 'seat', place: 'armchair' });
     const [cx, cz] = local(ox, oz, rot, 0, -0.05);
@@ -565,6 +566,8 @@ export function livingRoom(kit: Kit): MapSpec {
     sample: (r) => [X0 + 0.6 + r() * (W - 1.2), Z0 + 0.6 + r() * (D - 1.2)],
   };
   return {
+    // borde del cojín delante del sitio, altura del cojín y frente de la base (m): cada quien se acomoda al sentarse
+    seatFit: { sofa: { edge: 0.19, top: 0.48, base: 0.05 }, armchair: { edge: 0.15, top: 0.47, base: 0.05 } },
     id: 'livingRoom', name: { en: 'The birthday party', es: 'La fiesta de cumpleaños' }, root, obstacles: obs, area, spots, pairs,
     places: [
       { id: 'sofa', en: 'on the sofa', es: 'en el sofá' },
