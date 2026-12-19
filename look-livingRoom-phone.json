@@ -1,0 +1,48 @@
+{
+  "mode": "look",
+  "map": "livingRoom",
+  "people": 18,
+  "pieces": 24,
+  "q": "Find the girl with blond hair.",
+  "qs": [
+    "Find the girl with blond hair.",
+    "Find the tall man.",
+    "Find the heavy man who is wearing sunglasses.",
+    "Find the slim woman who is wearing a grey top."
+  ],
+  "withLook": 18,
+  "hats": 5,
+  "glasses": 8,
+  "tall": 3,
+  "short": 3,
+  "slim": 5,
+  "heavy": 3,
+  "actions": "talking,listening,sitting,phone,lookingAround,pointing,dancing,clapping,walking",
+  "moving": 3,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "livingRoom",
+    "people": 18,
+    "fps": 60,
+    "drawCalls": 318,
+    "triangles": 346158,
+    "charDrawCalls": 49,
+    "charTriangles": 82488,
+    "lods": {
+      "lod0": 0,
+      "lod1": 18,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 217,
+      "textures": 84,
+      "texturesSize": 98052573
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

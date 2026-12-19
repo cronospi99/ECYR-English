@@ -1,0 +1,48 @@
+{
+  "mode": "do",
+  "map": "livingRoom",
+  "people": 18,
+  "pieces": 0,
+  "q": "Find the businessperson who is talking.",
+  "qs": [
+    "Find the businessperson who is talking.",
+    "Find the man who is clapping.",
+    "Find the woman who is sitting in the armchair.",
+    "Find the man who is listening."
+  ],
+  "withLook": 0,
+  "hats": 0,
+  "glasses": 0,
+  "tall": 0,
+  "short": 0,
+  "slim": 0,
+  "heavy": 0,
+  "actions": "talking,listening,sitting,clapping,waiting,coffee,photo,pointing,dancing,walking",
+  "moving": 3,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "livingRoom",
+    "people": 18,
+    "fps": 60,
+    "drawCalls": 287,
+    "triangles": 472322,
+    "charDrawCalls": 49,
+    "charTriangles": 258784,
+    "lods": {
+      "lod0": 18,
+      "lod1": 0,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 196,
+      "textures": 85,
+      "texturesSize": 167010927
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

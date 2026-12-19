@@ -1,0 +1,48 @@
+{
+  "mode": "look",
+  "map": "livingRoom",
+  "people": 18,
+  "pieces": 14,
+  "q": "Find the woman who is wearing a sun hat.",
+  "qs": [
+    "Find the woman who is wearing a sun hat.",
+    "Find the boy who is wearing a blue top.",
+    "Find the bald man who is wearing sunglasses.",
+    "Find the tall, heavy man."
+  ],
+  "withLook": 18,
+  "hats": 3,
+  "glasses": 4,
+  "tall": 4,
+  "short": 2,
+  "slim": 3,
+  "heavy": 4,
+  "actions": "talking,listening,sitting,waiting,coffee,laughing,clapping,photo,walking",
+  "moving": 3,
+  "st": {
+    "backend": "WebGL2",
+    "lite": false,
+    "adaptiveLite": false,
+    "map": "livingRoom",
+    "people": 18,
+    "fps": 60,
+    "drawCalls": 305,
+    "triangles": 497188,
+    "charDrawCalls": 49,
+    "charTriangles": 258590,
+    "lods": {
+      "lod0": 18,
+      "lod1": 0,
+      "offScreen": 0
+    },
+    "memory": {
+      "geometries": 210,
+      "textures": 85,
+      "texturesSize": 167025855
+    },
+    "penetration": {
+      "agents": 0,
+      "obstacles": 0
+    }
+  }
+}

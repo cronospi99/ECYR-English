@@ -1,0 +1,33 @@
+  ok   look-livingRoom-desktop: el menú marca el modo look
+  ok   look-livingRoom-desktop: modo look, 18 personas, 3 en movimiento
+  ok   look-livingRoom-desktop: todos con apariencia
+  ok   look-livingRoom-desktop: piezas de Wear Them! puestas: 14 (gorros 3, gafas 4)
+  ok   look-livingRoom-desktop: altos 4, bajos 2, delgados 3, robustos 4
+  ok   look-livingRoom-desktop: 4 pistas de apariencia
+  ok   look-livingRoom-desktop: cada quien en el sofá o el sillón se acomodó (5)
+  ok   look-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.31 m adelante y 0.52 m de alto, tobillo 0.16 m)
+  ok   look-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.33 m adelante y 0.48 m de alto, tobillo 0.10 m)
+  ok   look-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.38 m adelante y 0.56 m de alto, tobillo 0.32 m)
+  ok   look-livingRoom-desktop: piernas por fuera del armchair (rodilla 0.36 m adelante y 0.50 m de alto, tobillo 0.28 m)
+  ok   look-livingRoom-desktop: piernas por fuera del armchair (rodilla 0.32 m adelante y 0.52 m de alto, tobillo 0.16 m)
+  ok   look-livingRoom-desktop: tocar a la persona de la pista → "Yes! That's the woman who is wearing a sun hat."
+  ok   look-livingRoom-desktop: 0 errores de consola
+  ok   look-livingRoom-phone: el menú marca el modo look
+  ok   look-livingRoom-phone: modo look, 18 personas, 3 en movimiento
+  ok   look-livingRoom-phone: todos con apariencia
+  ok   look-livingRoom-phone: piezas de Wear Them! puestas: 24 (gorros 5, gafas 8)
+  ok   look-livingRoom-phone: altos 3, bajos 3, delgados 5, robustos 3
+  ok   look-livingRoom-phone: 4 pistas de apariencia
+  FAIL look-livingRoom-phone: tocar a la persona de la pista → ""
+  ok   look-livingRoom-phone: 0 errores de consola
+  ok   do-livingRoom-desktop: el menú marca el modo do
+  ok   do-livingRoom-desktop: modo do, 18 personas, 3 en movimiento
+  ok   do-livingRoom-desktop: modo acciones sin piezas ni apariencia
+  ok   do-livingRoom-desktop: cada quien en el sofá o el sillón se acomodó (5)
+  ok   do-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.36 m adelante y 0.46 m de alto, tobillo 0.11 m)
+  ok   do-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.35 m adelante y 0.45 m de alto, tobillo 0.11 m)
+  ok   do-livingRoom-desktop: piernas por fuera del sofa (rodilla 0.36 m adelante y 0.51 m de alto, tobillo 0.29 m)
+  ok   do-livingRoom-desktop: piernas por fuera del armchair (rodilla 0.33 m adelante y 0.44 m de alto, tobillo 0.10 m)
+  ok   do-livingRoom-desktop: piernas por fuera del armchair (rodilla 0.36 m adelante y 0.50 m de alto, tobillo 0.29 m)
+  ok   do-livingRoom-desktop: tocar a la persona de la pista → "Yes! That's the businessperson who is talking."
+  ok   do-livingRoom-desktop: 0 errores de consola
