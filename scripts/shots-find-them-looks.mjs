@@ -118,17 +118,44 @@ async function main() {
       if (map === 'livingRoom' && size.name === 'desktop') {
         const seated = await page.evaluate(() => window.__ecyrRocketbox.scene.agents.filter((a) => a.action === 'sitting').map((a) => ({ i: a.idx, place: a.place })));
         console.log('    sentados:', JSON.stringify(seated));
-        for (const [k, sd] of seated.slice(0, 3).entries()) {
-          await page.evaluate((i) => { const s = window.__ecyrRocketbox.scene; s.focus(s.agents[i], 0.16); }, sd.i);
-          await sleep(1800);
-          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); s.rotate(Math.PI / 2); });
-          await sleep(2000);
-          await shot(page, `${tag}-seat${k}-${sd.place}-side.png`);
-          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.rotate(-Math.PI / 2); });
-          await sleep(1800);
-          await shot(page, `${tag}-seat${k}-${sd.place}-front.png`);
-          await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; s.toggleLowView?.(); });
+        // medida: qué tan adelante del sitio (en la dirección a la que mira) quedan rodilla, tobillo y punta del pie.
+        // El borde del asiento va 0,19 m delante del sitio; por debajo de 0,19 m la pierna estaría dentro del mueble.
+        const legs = await page.evaluate(() => {
+          const s = window.__ecyrRocketbox.scene;
+          return s.agents.filter((a) => a.action === 'sitting').map((a) => {
+            const fx = Math.sin(a.yaw), fz = Math.cos(a.yaw);
+            const m = a.c.root; m.updateMatrixWorld(true);
+            const out = { place: a.place };
+            for (const side of ['L', 'R']) for (const [k, bone] of [['knee', 'Calf'], ['ankle', 'Foot'], ['toe', 'Toe0']]) {
+              const o = m.getObjectByName(`Bip01_${side}_${bone}`) ?? m.getObjectByName(`Bip01 ${side} ${bone}`);
+              if (!o) continue;
+              const v = o.getWorldPosition(o.position.clone());
+              out[`${k}${side}`] = [+(((v.x - a.x) * fx + (v.z - a.z) * fz)).toFixed(2), +v.y.toFixed(2)];
+            }
+            return out;
+          });
+        });
+        for (const l of legs) console.log('    piernas', JSON.stringify(l));
+        for (const l of legs) {
+          const f = ['ankleL', 'ankleR', 'kneeL', 'kneeR'].map((k) => l[k]?.[0]).filter((v) => v !== undefined);
+          ok(f.length > 0 && Math.min(...f) > 0.22, `${tag}: piernas por fuera del ${l.place} (mín. ${f.length ? Math.min(...f).toFixed(2) : '?'} m delante del sitio)`);
         }
+        writeFileSync(path.join(SHOTS, `${tag}-legs.json`), JSON.stringify(legs, null, 2));
+        for (const [k, sd] of seated.slice(0, 3).entries()) {
+          const view = async (off, name) => {
+            await page.evaluate(([i, o]) => {
+              const s = window.__ecyrRocketbox.scene, a = s.agents[i], c = s.cam;
+              s.focus(a, 0.16); if (!s.isLowView) s.toggleLowView();
+              const want = a.yaw + o, d = Math.atan2(Math.sin(want - c.yaw), Math.cos(want - c.yaw));
+              c.gyaw = c.yaw + d;
+            }, [sd.i, off]);
+            await sleep(2200);
+            await shot(page, `${tag}-seat${k}-${sd.place}-${name}.png`);
+          };
+          await view(0, 'front');
+          await view(Math.PI / 2.6, 'side');
+        }
+        await page.evaluate(() => { const s = window.__ecyrRocketbox.scene; if (s.isLowView) s.toggleLowView(); });
         await page.evaluate(() => window.__ecyrRocketbox.scene.overview());
         await sleep(1500);
       }
