@@ -30,6 +30,8 @@ import {
 } from '@/lib/boards';
 
 const POLL_MS = 4000;
+/** Cards deleted at once when the teacher clears the board. */
+const CLEAR_BATCH = 8;
 
 /**
  * One live board: loads it, keeps it fresh (broadcast "changed" + polling
@@ -273,6 +275,29 @@ export function useLiveBoard(id: string) {
     [write],
   );
 
+  /**
+   * Teacher: empties the board (every card, and with them their arrows) for everyone. The cards
+   * go one RPC each (the same check as a single delete), a few at a time; the board, its prompt,
+   * columns and settings stay. Resolves to how many cards were deleted.
+   */
+  const clear = useCallback(async () => {
+    const ids = (bundle?.cards ?? []).filter((c) => !c.pending).map((c) => c.id);
+    if (!ids.length) return 0;
+    const r = await write(
+      (b) => ({ ...b, cards: b.cards.filter((c) => c.pending), links: [], board: { ...b.board, spotlight: null } }),
+      async () => {
+        let failed = 0;
+        for (let i = 0; i < ids.length; i += CLEAR_BATCH) {
+          const got = await Promise.allSettled(ids.slice(i, i + CLEAR_BATCH).map((cid) => deleteCard(cid)));
+          failed += got.filter((g) => g.status === 'rejected').length;
+        }
+        if (failed) throw new Error(failed === ids.length ? 'Could not clear the board. Try again.' : `${failed} card${failed === 1 ? '' : 's'} could not be deleted. Try again.`);
+        return ids.length;
+      },
+    );
+    return r ?? 0;
+  }, [bundle?.cards, write]);
+
   const like = useCallback(
     (cardId: string) =>
       write(
@@ -368,6 +393,7 @@ export function useLiveBoard(id: string) {
     moveLocal,
     resizeLocal,
     remove,
+    clear,
     link,
     patchLink,
     unlink,

@@ -8,6 +8,25 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LIVE BOARD: BOTÓN CLEAR
+======================================================================
+
+Sin pasos en Supabase.
+
+  • En la barra de arriba del muro en vivo, el docente tiene un botón
+    «Clear» (también mientras proyecta) que borra todas las tarjetas y sus
+    flechas de una vez, para empezar de cero.
+  • Antes de borrar sale una confirmación con cuántas tarjetas y flechas
+    se van, y un atajo «Save a copy first (CSV)» por si se quieren guardar.
+  • El borrado llega a la pantalla grande, a los estudiantes y a los
+    invitados del QR. El título, la consigna, las columnas y los ajustes
+    del muro se quedan; no toca otros muros.
+  • Los invitados del QR vuelven a tener su cupo completo de tarjetas.
+  • El botón no aparece si el muro está cerrado, y se ve apagado si no hay
+    tarjetas.
+
+
+======================================================================
 DICIEMBRE 2026 — TWO TRUTHS & A LIE: DISCUSSION TIME
 ======================================================================
 

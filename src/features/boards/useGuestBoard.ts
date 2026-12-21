@@ -210,6 +210,8 @@ export function useGuestBoard(code: string, name: string | null) {
     likeAsGuest: nothing as (id: string, tag: string) => Promise<undefined>,
     setBoard: nothing as (p: BoardPatch) => Promise<undefined>,
     close: nothing as (closed: boolean) => Promise<undefined>,
+    // Only the teacher clears the board.
+    clear: async () => 0,
   };
   const vote = useCallback((pollId: string, choice: number) => client?.vote(pollId, choice), [client]);
   const room = { state: client?.room ?? null, vote, voter: client ? `g:${client.tag}` : null };

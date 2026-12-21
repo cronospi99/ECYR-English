@@ -98,6 +98,8 @@ export function useGuestHost({
     on: available && on && !closed,
     setOn,
     count: host?.online ?? 0,
+    /** After the teacher clears the board, the guests' card limit starts over. */
+    resetPosts: () => host?.resetPosts(),
     url: available && on ? guestJoinUrl(guestRoomCode(boardId), boardId) : null,
   };
 }

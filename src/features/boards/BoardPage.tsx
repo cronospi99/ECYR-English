@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, ChevronLeft, Copy, Database, Download, Ellipsis, Eye, EyeOff, Focus, Lock, LockOpen, LogIn, MonitorPlay, MoveDiagonal2, UserRound, Pencil, Plus, Printer, QrCode, RotateCcw, Archive, Trash2, UserPlus, WifiOff, X, SpellCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, Copy, Database, Download, Ellipsis, Eraser, Eye, EyeOff, Focus, Lock, LockOpen, LogIn, MonitorPlay, MoveDiagonal2, UserRound, Pencil, Plus, Printer, QrCode, RotateCcw, Archive, Trash2, UserPlus, WifiOff, X, SpellCheck } from 'lucide-react';
 import { AppIcon, UiIcon } from '@/components/icons';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Misc';
@@ -122,6 +122,7 @@ export function Board({
   const [accessOpen, setAccessOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [qrCorner, setQrCorner] = useState(true);
+  const [clearOpen, setClearOpen] = useState(false);
   const myClass = useAuth((s) => s.profile?.class_code ?? null);
   const classUrl = boardJoinUrl(board.id, isTeacher ? myClass : null);
   // Teacher: the second QR (guests without an account) runs a room on the live-game relay.
@@ -264,6 +265,7 @@ export function Board({
         onLock={() => void api.setBoard({ locked: !board.locked })}
         onClose={(c) => void api.close(c)}
         onAccess={() => setAccessOpen(true)}
+        onClear={() => setClearOpen(true)}
         onQr={openQr}
         guestsOn={guests.on}
         guestCount={guests.count}
@@ -525,6 +527,26 @@ export function Board({
         />
       )}
 
+      {isTeacher && (
+        <ClearDialog
+          open={clearOpen}
+          cards={bundle.cards.filter((c) => !c.pending).length}
+          links={bundle.links.filter((l) => !l.pending).length}
+          onCancel={() => setClearOpen(false)}
+          onSaveCopy={() => download(`${slug(board.title)}.csv`, boardToCSV(bundle, true), 'text/csv;charset=utf-8')}
+          onConfirm={async () => {
+            setOpenId(null);
+            setComposer(null);
+            const n = await api.clear();
+            setClearOpen(false);
+            if (n) {
+              guests.resetPosts();
+              api.say(`Board cleared · ${n} card${n === 1 ? '' : 's'}`);
+            }
+          }}
+        />
+      )}
+
       <AnimatePresence>
         {api.toast && (
           <motion.div
@@ -552,15 +574,16 @@ function Pill({ tone, children }: { tone: string; children: ReactNode }) {
 }
 
 // --------------------------------------------------------------- top bar ----
-function IconBtn({ label, onClick, active, tone = 'var(--blue)', children, wideLabel }: { label: string; onClick: () => void; active?: boolean; tone?: string; children: ReactNode; wideLabel?: string }) {
+function IconBtn({ label, onClick, active, tone = 'var(--blue)', children, wideLabel, disabled }: { label: string; onClick: () => void; active?: boolean; tone?: string; children: ReactNode; wideLabel?: string; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={cn('flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold transition-colors', wideLabel ? 'w-10 lg:w-auto lg:px-3.5' : 'w-10', !active && 'hover:bg-fill-2 text-label')}
+      className={cn('flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold transition-colors disabled:pointer-events-none disabled:opacity-35', wideLabel ? 'w-10 lg:w-auto lg:px-3.5' : 'w-10', !active && 'hover:bg-fill-2 text-label')}
       style={active ? { background: `color-mix(in srgb, ${tone} 18%, transparent)`, color: `color-mix(in srgb, ${tone} 62%, var(--label))` } : undefined}
     >
       {children}
@@ -581,6 +604,7 @@ function TopBar({
   onLock,
   onClose,
   onAccess,
+  onClear,
   onQr,
   guestsOn,
   guestCount,
@@ -600,6 +624,7 @@ function TopBar({
   onLock: () => void;
   onClose: (closed: boolean) => void;
   onAccess: () => void;
+  onClear: () => void;
   onQr: (mode: QrMode) => void;
   guestsOn: boolean;
   guestCount: number;
@@ -681,6 +706,11 @@ function TopBar({
               </span>
             </span>
           </IconBtn>
+          {!board.closed_at && (
+            <IconBtn label="Clear the board (delete every card)" onClick={onClear} disabled={bundle.cards.length === 0} wideLabel="Clear">
+              <Eraser size={19} />
+            </IconBtn>
+          )}
           {!presenting && (
             <>
               <IconBtn label={board.locked ? 'Unlock' : 'Lock'} onClick={onLock} active={board.locked} tone="var(--orange)" wideLabel={board.locked ? 'Locked' : 'Open'}>
@@ -785,6 +815,116 @@ function TopBar({
         </div>
       )}
     </header>
+  );
+}
+
+// ------------------------------------------------------------ clear all ----
+/** "Clear the board?" — an alert before every card (and arrow) goes, for everyone. */
+function ClearDialog({
+  open,
+  cards,
+  links,
+  onCancel,
+  onConfirm,
+  onSaveCopy,
+}: {
+  open: boolean;
+  cards: number;
+  links: number;
+  onCancel: () => void;
+  onConfirm: () => Promise<void>;
+  onSaveCopy: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (!open) setBusy(false);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !busy) {
+        e.stopPropagation();
+        onCancel();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [open, busy, onCancel]);
+
+  const what = `${cards} card${cards === 1 ? '' : 's'}${links ? ` and ${links} arrow${links === 1 ? '' : 's'}` : ''}`;
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="clear"
+          className="fixed inset-0 z-[140] flex items-center justify-center p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+        >
+          <div className="absolute inset-0 bg-black/35 backdrop-blur-[3px]" onClick={() => !busy && onCancel()} aria-hidden />
+          <motion.div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="clear-title"
+            aria-describedby="clear-desc"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 520, damping: 34 }}
+            className="bg-elevated shadow-float relative w-full max-w-[340px] overflow-hidden rounded-[24px] text-center"
+          >
+            <div className="flex flex-col items-center gap-2 px-6 pt-6 pb-5">
+              <span
+                className="mb-1 flex h-14 w-14 items-center justify-center rounded-full"
+                style={{ background: 'color-mix(in srgb, var(--red) 14%, transparent)', color: 'color-mix(in srgb, var(--red) 78%, var(--label))' }}
+              >
+                <Eraser size={26} strokeWidth={2.2} />
+              </span>
+              <h2 id="clear-title" className="text-[19px] leading-tight font-bold">
+                Clear the board?
+              </h2>
+              <p id="clear-desc" className="text-label-2 text-[15px] leading-snug">
+                <span className="text-label font-semibold">{what}</span> will be deleted for everyone, on the projector and on every phone. The title, prompt and
+                settings stay. This can’t be undone.
+              </p>
+              <button type="button" onClick={onSaveCopy} disabled={busy} className="text-ink-blue mt-1 inline-flex items-center gap-1.5 text-[14px] font-semibold disabled:opacity-40">
+                <Download size={15} strokeWidth={2.4} /> Save a copy first (CSV)
+              </button>
+            </div>
+            <div className="hairline-t grid grid-cols-2">
+              <button
+                type="button"
+                autoFocus
+                onClick={onCancel}
+                disabled={busy}
+                className="hover:bg-fill-2 h-[52px] text-[17px] font-medium transition-colors disabled:opacity-40"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setBusy(true);
+                  void onConfirm().finally(() => setBusy(false));
+                }}
+                disabled={busy}
+                className="text-ink-red hover:bg-fill-2 flex h-[52px] items-center justify-center gap-2 border-l border-[var(--separator)] text-[17px] font-bold transition-colors"
+              >
+                {busy ? (
+                  <>
+                    <Spinner className="h-4 w-4" /> Clearing…
+                  </>
+                ) : (
+                  'Clear all'
+                )}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 

@@ -312,6 +312,14 @@ export class GuestHost {
     setTimeout(() => this.relay.close(), tellGuests ? 250 : 0);
   }
 
+  /** The teacher cleared the board: every guest may post a full set of cards again. */
+  resetPosts() {
+    for (const g of this.guests.values()) {
+      g.posts = 0;
+      g.lastPost = 0;
+    }
+  }
+
   /** The classroom tools changed: tell the guests. */
   setRoom(s: RoomState | null) {
     this.room = s;
