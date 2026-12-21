@@ -8,6 +8,22 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE: DISCUSSION TIME
+======================================================================
+
+Sin pasos en Supabase.
+
+  • En los resultados de cada ronda hay un botón «Discussion Time»: el
+    juego se queda en los resultados sin límite de tiempo, con un reloj
+    que cuenta cuánto llevan hablando y la música más baja.
+  • Mientras dura, la pantalla grande muestra un letrero «al aire» y los
+    celulares avisan que es momento de comentar.
+  • «Continuar el juego» (o «Continuar al podio» en la última ronda)
+    termina la discusión y pasa a la siguiente ronda. «Siguiente» también
+    la termina.
+
+
+======================================================================
 DICIEMBRE 2026 — TWO TRUTHS & A LIE: VOTACIÓN CON TODAS LAS FRASES
 ======================================================================
 

@@ -3,7 +3,7 @@
    the reveal with points and the podium. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Hand, LogOut, Maximize, Minimize, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
+import { Check, Hand, LogOut, Maximize, MessagesSquare, Minimize, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -11,7 +11,7 @@ import { t, useGameLang } from '@/lib/gameLang';
 import { LIMITS, LOSE, VOTE_CHOICES, WIN, colorOf, type Phase, type TruthsHost } from './live';
 import { Sphere, lowEnd } from './sphere';
 import { duck, play, prefs, setMusic, setSfx, startMusic, stopMusic, unlock } from './audio';
-import { Avatar, Btn, Confetti, LIE, Logo, Ring, Shell, TRUTH, opt, useTicker } from './ui';
+import { Avatar, Btn, Confetti, LIE, Logo, Ring, Shell, TRUTH, clock, opt, useTicker } from './ui';
 import { enterFullscreen, exitFullscreen, fullscreenSupported, useFullscreenState } from '@/components/game/GameStage';
 import { Mascot } from './Mascot';
 
@@ -66,7 +66,8 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
     host.onVoteIn = () => play('vote');
     host.onReveal = () => { play('reveal'); duck(1, 1.5); };
     host.onPodium = () => { play('podium'); duck(1, 1); };
-    return () => { host.onPiece = host.onJoin = host.onSpin = host.onVote = host.onVoteIn = host.onReveal = host.onPodium = null; };
+    host.onDiscuss = (on) => { if (on) { play('discuss'); duck(0.3, 1.2); } else duck(1, 1); }; // quieter music while the class talks
+    return () => { host.onPiece = host.onJoin = host.onSpin = host.onVote = host.onVoteIn = host.onReveal = host.onPodium = host.onDiscuss = null; };
   }, [host, sphere]);
   // music starts on the first tap (browsers need one)
   useEffect(() => {
@@ -348,14 +349,14 @@ function Round({ host }: { host: TruthsHost }) {
             <div className="text-[23px] font-black text-[#f4ead0]">{r.authorName}</div>
           </div>
         </div>
-        <div className="flex flex-1 items-center justify-center gap-2">
+        {host.discussing ? <DiscussHead host={host} /> : <div className="flex flex-1 items-center justify-center gap-2">
           <Mascot mood={revealing ? 'happy' : 'sly'} size={58} />
           <div key={host.phase} className="tt-pop tt-title tt-grad text-[clamp(28px,3.6vw,52px)]">
             {revealing
               ? <span style={{ color: LIE }}>{r.need > 1 ? t('These were the lies!', '¡Estas eran las mentiras!') : t('This was the lie!', '¡Esta era la mentira!')}</span>
               : r.need > 1 ? t(`Find the ${r.need} lies!`, `¡Encuentra las ${r.need} mentiras!`) : t('Which one is the lie?', '¿Cuál es la mentira?')}
           </div>
-        </div>
+        </div>}
         {!revealing
           ? <div className="flex items-center gap-4"><VotedDots voted={pub.voted} voters={pub.voters} /><Ring ms={host.left} total={total} /></div>
           : <div className="w-[160px]" />}
@@ -436,6 +437,23 @@ function Card({ i, n, text, reveal, lie, votes, who, voters }: { i: number; n: n
   );
 }
 
+/** The header while the class discusses the results: an "on air" plate with a clock that counts up. */
+function DiscussHead({ host }: { host: TruthsHost }) {
+  return (
+    <div className="flex flex-1 items-center justify-center gap-3">
+      <Mascot mood="think" size={58} />
+      <div className="tt-glass tt-pop flex items-center gap-4 py-2 pr-3 pl-5" style={{ borderColor: '#3fd6cf', boxShadow: '0 0 0 2px #3fd6cf66, 6px 6px 0 #14120c, 0 0 40px rgba(63,214,207,.25)' }} role="status">
+        <span className="tt-onair text-[22px]" aria-hidden />
+        <div className="leading-none">
+          <div className="tt-title text-[clamp(26px,3vw,44px)] text-[#a8fff8]">Discussion Time</div>
+          <div className="tt-label mt-1.5">{t('Talk about the results. No time limit.', 'Comenten los resultados. Sin límite de tiempo.')}</div>
+        </div>
+        <div className="tt-crt tt-mono px-3 text-[36px] leading-[1.15] tabular-nums" aria-label={t('Time talking', 'Tiempo de discusión')}>{clock(host.discussMs)}</div>
+      </div>
+    </div>
+  );
+}
+
 function RevealBar({ host }: { host: TruthsHost }) {
   const pub = host.pub();
   const winners = pub.players.filter((p) => p.delta > 0).length, losers = pub.players.filter((p) => p.delta < 0).length;
@@ -458,10 +476,17 @@ function RevealBar({ host }: { host: TruthsHost }) {
       <div className="flex shrink-0 items-center gap-2">
         <div className="tt-glass mr-1 px-3 py-1.5 text-right text-[14px] leading-tight font-bold text-[#f4ead0]">
           <div><span style={{ color: TRUTH }}>{winners}</span> {t('found it', 'acertaron')} · <span style={{ color: LIE }}>{losers}</span> {t('missed', 'fallaron')}</div>
-          <div>{host.hold ? t('Paused', 'En pausa') : host.isLast ? t(`Podium in ${next}s`, `Podio en ${next}s`) : t(`Next round in ${next}s`, `Siguiente ronda en ${next}s`)}</div>
+          <div>{host.discussing ? t('The game waits for you', 'El juego te espera') : host.hold ? t('Paused', 'En pausa') : host.isLast ? t(`Podium in ${next}s`, `Podio en ${next}s`) : t(`Next round in ${next}s`, `Siguiente ronda en ${next}s`)}</div>
         </div>
-        <Btn tone="ghost" className="w-12 px-0" onClick={() => host.toggleHold()} title={host.hold ? t('Resume', 'Seguir') : t('Pause', 'Pausar')} aria-label={host.hold ? t('Resume', 'Seguir') : t('Pause', 'Pausar')}>{host.hold ? <Play size={18} /> : <Pause size={18} />}</Btn>
-        <Btn onClick={() => host.next()}>{host.isLast ? <><Trophy size={18} /> {t('Podium', 'Podio')}</> : <><SkipForward size={18} /> {t('Next', 'Siguiente')}</>}</Btn>
+        {host.discussing ? (
+          <Btn className="h-14 px-6 text-[18px]" onClick={() => host.endDiscussion()}><Play size={20} /> {host.isLast ? t('Continue to the podium', 'Continuar al podio') : t('Continue game', 'Continuar el juego')}</Btn>
+        ) : (
+          <>
+            <Btn tone="ghost" className="w-12 px-0" onClick={() => host.toggleHold()} title={host.hold ? t('Resume', 'Seguir') : t('Pause', 'Pausar')} aria-label={host.hold ? t('Resume', 'Seguir') : t('Pause', 'Pausar')}>{host.hold ? <Play size={18} /> : <Pause size={18} />}</Btn>
+            <Btn tone="talk" onClick={() => host.startDiscussion()} title={t('Stop here to talk about the results, as long as you need', 'Parar aquí para comentar los resultados, el tiempo que necesites')}><MessagesSquare size={18} /> Discussion Time</Btn>
+            <Btn onClick={() => host.next()}>{host.isLast ? <><Trophy size={18} /> {t('Podium', 'Podio')}</> : <><SkipForward size={18} /> {t('Next', 'Siguiente')}</>}</Btn>
+          </>
+        )}
       </div>
     </div>
   );

@@ -48,6 +48,13 @@ export const CSS = `
 .tt-btn-main:hover:not(:disabled){filter:brightness(1.06)}
 .tt-btn-green{color:#062211;background:linear-gradient(180deg,#9dffbd,#4ef28b 55%,#25c463);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 5px 0 #136b34,0 10px 22px rgba(0,0,0,.5)}
 .tt-btn-green:active:not(:disabled){box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 1px 0 #136b34}
+.tt-btn-talk{color:#04201f;background:linear-gradient(180deg,#a8fff8,#3fd6cf 55%,#1fa9a3);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 5px 0 #0d5e5a,0 10px 22px rgba(0,0,0,.5)}
+.tt-btn-talk:active:not(:disabled){box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 1px 0 #0d5e5a}
+.tt-btn-talk:hover:not(:disabled){filter:brightness(1.06)}
+.tt-onair{position:relative;display:inline-block;width:.62em;height:.62em;border-radius:999px;background:radial-gradient(circle at 35% 30%,#fff,#ff5b3a 55%,#a3220c);border:2px solid #14120c;box-shadow:0 0 14px #ff5b3a}
+.tt-onair::after{content:'';position:absolute;inset:-6px;border-radius:999px;border:2px solid #ff5b3a;animation:tt-onair 1.6s ease-out infinite}
+@keyframes tt-onair{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion: reduce){.tt-onair::after{animation:none;opacity:0}}
 .tt-btn-ghost{color:#f4ead0;background:linear-gradient(180deg,#4a4f42,#33372e);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #15170f,0 8px 18px rgba(0,0,0,.45)}
 .tt-btn-ghost:hover:not(:disabled){filter:brightness(1.12)}
 .tt-btn-ghost:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #15170f}
@@ -140,7 +147,7 @@ export const CSS = `
 @media (prefers-reduced-motion:reduce){.tt *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 `;
 
-export function Btn({ tone = 'main', className, children, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'main' | 'green' | 'ghost' }) {
+export function Btn({ tone = 'main', className, children, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: 'main' | 'green' | 'ghost' | 'talk' }) {
   return <button type="button" {...rest} className={cn('tt-btn h-12 px-5 text-[16px]', `tt-btn-${tone}`, className)}>{children}</button>;
 }
 
@@ -166,6 +173,9 @@ export function Avatar({ name, color, size = 34, dim }: { name: string; color: s
 }
 
 /** Seconds ring for the vote. */
+/** mm:ss for a clock that counts up (the discussion). */
+export const clock = (ms: number) => { const s = Math.floor(Math.max(0, ms) / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+
 export function Ring({ ms, total, size = 92, color = '#fff' }: { ms: number; total: number; size?: number; color?: string }) {
   const s = Math.ceil(ms / 1000), k = total > 0 ? Math.max(0, Math.min(1, ms / total)) : 0, r = size / 2 - 7, c = 2 * Math.PI * r;
   const late = s <= 5;

@@ -53,6 +53,10 @@ export interface Pub {
   filled: number; expected: number;
   /** The reveal's auto-next is on hold. */
   hold: boolean;
+  /** Discussion time: the teacher stopped on the results to talk, with no time limit. */
+  discuss: boolean;
+  /** How long the discussion has lasted when this was sent (ms). */
+  discussMs: number;
 }
 /** What only one phone gets. */
 export interface Me { sent: boolean; /** sentences this phone marked as lies */ vote: number[]; delta: number; author: boolean; truths: string[]; lies: string[]; err: string }
@@ -90,6 +94,9 @@ export class TruthsHost {
   /** When the current clock ends (ms epoch, 0 = none). */
   endsAt = 0;
   hold = false;
+  /** When the discussion started (ms epoch, 0 = none). */
+  discussAt = 0;
+  onDiscuss: ((on: boolean) => void) | null = null;
   /** Sentences in the order they were sent: the sphere's pieces. */
   pieces: { peer: string; color: number }[] = [];
   private dirty = true;
@@ -171,7 +178,7 @@ export class TruthsHost {
     const revealing = this.phase === 'reveal' && !!r;
     const author = r ? this.players.get(r.author) : undefined;
     return {
-      ph: this.phase, set: this.set, hold: this.hold,
+      ph: this.phase, set: this.set, hold: this.hold, discuss: this.discussing, discussMs: this.discussMs,
       players: this.list.map((p) => ({ peer: p.peer, name: p.name, color: p.color, online: p.online, score: p.score, sent: !!p.sentAt, delta: p.delta })),
       round: r && this.phase !== 'write' && this.phase !== 'lobby' ? {
         n: this.idx + 1, of: this.rounds.length, author: r.author, authorName: author?.name ?? '?', color: author?.color ?? 0,
@@ -217,7 +224,7 @@ export class TruthsHost {
   private startRound(first = false) {
     this.idx++;
     if (this.idx >= this.rounds.length) { this.podium(); return; }
-    this.phase = 'spin'; this.hold = false;
+    this.phase = 'spin'; this.hold = false; this.discussAt = 0;
     this.endsAt = Date.now() + SPIN_MS;
     this.players.forEach((p) => { p.delta = 0; });
     this.bump();
@@ -251,8 +258,22 @@ export class TruthsHost {
     this.onReveal?.();
   }
   /** Next round (or the podium after the last one). */
-  next() { if (this.phase !== 'reveal') return; if (this.isLast) this.podium(); else this.startRound(); }
-  toggleHold() { if (this.phase !== 'reveal') return; this.hold = !this.hold; if (!this.hold) this.endsAt = Date.now() + NEXT_S * 1000; this.bump(); }
+  next() {
+    if (this.phase !== 'reveal') return;
+    if (this.discussAt) { this.discussAt = 0; this.hold = false; this.onDiscuss?.(false); }
+    if (this.isLast) this.podium(); else this.startRound();
+  }
+  get discussing() { return this.phase === 'reveal' && this.discussAt > 0; }
+  get discussMs() { return this.discussing ? Date.now() - this.discussAt : 0; }
+  /** Discussion Time: stay on the results as long as the class talks (the auto-next stops). */
+  startDiscussion() {
+    if (this.phase !== 'reveal' || this.discussAt) return;
+    this.discussAt = Date.now(); this.hold = true;
+    this.bump(); this.onDiscuss?.(true);
+  }
+  /** The talk is over: the game goes on with the next round (or the podium). */
+  endDiscussion() { if (this.discussAt) this.next(); }
+  toggleHold() { if (this.phase !== 'reveal' || this.discussAt) return; this.hold = !this.hold; if (!this.hold) this.endsAt = Date.now() + NEXT_S * 1000; this.bump(); }
   /** Skip the current round without points (e.g. an unsuitable sentence). */
   skip() {
     const r = this.cur; if (!r || (this.phase !== 'vote' && this.phase !== 'spin')) return;
@@ -261,13 +282,13 @@ export class TruthsHost {
   }
   podium() {
     if (this.phase === 'podium' || this.phase === 'lobby' || this.phase === 'write') return;
-    this.phase = 'podium'; this.endsAt = 0; this.bump(); this.sendAllMe(); this.onPodium?.();
+    this.phase = 'podium'; this.endsAt = 0; this.discussAt = 0; this.bump(); this.sendAllMe(); this.onPodium?.();
   }
   /** Same students, new sentences, scores back to 0. */
   again() {
     this.players.forEach((p) => { p.score = 0; p.delta = 0; p.truths = []; p.lies = []; p.sentAt = 0; });
     for (const [k, p] of this.players) if (!p.online) this.players.delete(k);
-    this.rounds = []; this.idx = -1; this.pieces = []; this.endsAt = 0; this.hold = false;
+    this.rounds = []; this.idx = -1; this.pieces = []; this.endsAt = 0; this.hold = false; this.discussAt = 0;
     this.phase = 'write';
     this.bump(); this.sendAllMe();
   }
@@ -407,6 +428,8 @@ export class TruthsClient {
   get mine() { return this.pub?.players.find((p) => p.peer === this.peer) ?? null; }
   /** ms left now on the host's clock (counts down locally between messages). */
   left() { return this.pub ? Math.max(0, this.pub.left - (Date.now() - this.pubAt)) : 0; }
+  /** How long the discussion has lasted now (counts up locally between messages). */
+  discussMs() { return this.pub?.discuss ? (this.pub.discussMs ?? 0) + (Date.now() - this.pubAt) : 0; }
   rank() { const ps = [...(this.pub?.players ?? [])].sort((a, b) => b.score - a.score); const i = ps.findIndex((p) => p.peer === this.peer); return i < 0 ? 0 : i + 1; }
 
   send(truths: string[], lies: string[]) { this.me = { ...this.me, err: '' }; this.relay.send({ k: 'send', truths: truths.map(cleanSentence), lies: lies.map(cleanSentence) }, 'host'); this.bump(); }

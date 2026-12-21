@@ -1,7 +1,7 @@
 /* Two Truths & a Lie — the student's phone: write the truths (green) and lies (red), watch the big
    screen while the sphere spins, vote for the lie, see +100 / −50 and the final place. */
 import { useEffect, useRef, useState } from 'react';
-import { Check, Eye, Lock, Maximize, Minimize, Pencil, Send, Trophy, Wifi, WifiOff } from 'lucide-react';
+import { Check, Eye, Lock, Maximize, MessagesSquare, Minimize, Pencil, Send, Trophy, Wifi, WifiOff } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { t, useGameLang } from '@/lib/gameLang';
 import { useClient } from '@/components/ui/LiveKit';
@@ -9,7 +9,7 @@ import { GameLangToggle } from '@/components/GameLangToggle';
 import { useCountPlay } from '@/features/games/useCountPlay';
 import { LOSE, SENT_MAX, WIN, colorOf, sentenceProblem, cleanSentence, type TruthsClient } from './live';
 import { buzz, play, unlock } from './audio';
-import { Avatar, Btn, Confetti, LIE, Shell, TRUTH, opt, useTicker } from './ui';
+import { Avatar, Btn, Confetti, LIE, Shell, TRUTH, clock, opt, useTicker } from './ui';
 import { enterFullscreen, exitFullscreen, fullscreenSupported, useFullscreenState } from '@/components/game/GameStage';
 import { Mascot } from './Mascot';
 
@@ -320,7 +320,23 @@ function Reveal({ client }: { client: TruthsClient }) {
           </ul>
         </div>
       )}
+      {pub.discuss && <DiscussBanner client={client} />}
       {mine && <div className="text-[16px] font-bold text-[#f4ead0]/90"><Trophy size={17} className="mr-1 inline text-[#ffd166]" />{t('Score', 'Puntos')} <b className="tabular-nums text-[#f4ead0]">{mine.score}</b> · #{client.rank()}</div>}
+    </div>
+  );
+}
+
+/** While the teacher holds Discussion Time: the phone says so and keeps the results on screen. */
+function DiscussBanner({ client }: { client: TruthsClient }) {
+  useTicker(500);
+  return (
+    <div className="tt-pop w-full max-w-[480px] tt-glass flex items-center gap-3 p-3.5 text-left" style={{ borderColor: '#3fd6cf', boxShadow: '0 0 0 2px #3fd6cf55, 4px 4px 0 #14120c' }} role="status">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-[#14120c] bg-[#3fd6cf] text-[#04201f]"><MessagesSquare size={22} /></span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2"><span className="tt-onair text-[14px]" aria-hidden /><span className="tt-title text-[20px] text-[#a8fff8]">Discussion Time</span></div>
+        <div className="mt-0.5 text-[14px] font-semibold text-[#f4ead0]/90">{t('Talk with your class: why did you choose those answers?', 'Habla con tu clase: ¿por qué elegiste esas respuestas?')}</div>
+      </div>
+      <span className="tt-mono text-[22px] tabular-nums text-[#b6ffc8]">{clock(client.discussMs())}</span>
     </div>
   );
 }

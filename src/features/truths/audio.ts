@@ -148,7 +148,7 @@ function swoosh(t: number, dur: number, f0: number, f1: number, peak: number, q 
 const PENT = [0, 2, 4, 7, 9];
 let popN = 0;
 
-export type Sfx = 'piece' | 'join' | 'ignite' | 'burst' | 'cards' | 'vote' | 'tick' | 'reveal' | 'win' | 'lose' | 'podium' | 'tap' | 'sent';
+export type Sfx = 'piece' | 'join' | 'ignite' | 'burst' | 'cards' | 'vote' | 'tick' | 'reveal' | 'win' | 'lose' | 'podium' | 'tap' | 'sent' | 'discuss';
 export function play(kind: Sfx) {
   if (!sfxOn || !ac()) return;
   const t = C!.currentTime + 0.01;
@@ -159,6 +159,7 @@ export function play(kind: Sfx) {
       tone(t + 0.05, 'triangle', hz(m + 12), hz(m + 12), 0.35, 0.12, { wet: true, pan: Math.sin(n) * 0.5 });
       break;
     }
+    case 'discuss': [67, 74, 79].forEach((m, i) => tone(t + i * 0.16, 'sine', hz(m), hz(m), 1.4, 0.1, { wet: true })); break; // a soft "on air" chime
     case 'join': tone(t, 'sine', 660, 990, 0.12, 0.14, { wet: true }); tone(t + 0.08, 'sine', 990, 1320, 0.16, 0.1, { wet: true }); break;
     case 'ignite': { // shimmering riser for the 6 s spin
       swoosh(t, 5.6, 200, 5200, 0.35, 0.9);
