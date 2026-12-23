@@ -18,12 +18,10 @@ export default async ({ game, run }) => {
     await g.step(0.5); await g.shot('18-lasttile'); await g.p.click('.sgt-tile', { force: true }); await g.step(1.5); await g.wait(2200); await g.p.click('text=NO POINTS'); await g.step(0.5); await g.shot('18-fail'); await g.wait(1900); await g.step(1.8); await g.wait(1900); await g.step(2); await g.shot('20-finale');
     await g.p.click('text=PLAY AGAIN'); await g.step(1.6); await g.wait(400); await g.shot('21-again');
   });
-  await run('small', async () => {
-    for (const [n, w, h, q] of [['phone', 844, 390, 'gfx=low'], ['four3', 1024, 768, 'gfx=mid'], ['off', 1280, 720, 'gfx=off'], ['fullhd', 1920, 1080, 'gfx=mid']]) {
+  for (const [n, w, h, q] of [['phone', 844, 390, 'gfx=low'], ['four3', 1024, 768, 'gfx=mid'], ['off', 1280, 720, 'gfx=off'], ['fullhd', 1920, 1080, 'gfx=mid']]) await run(n, async () => {
       const g = await game(n, w, h, q + '&clock=manual', n === 'phone'); const st = async (s) => { if (n !== 'off') await g.step(s); };
       await g.enter(); await st(2.8); await g.wait(400); await g.shot('02-board'); await g.tile(false); await st(1.6); await g.wait(1900); await longest(g); await g.wait(300); await st(0.3); await g.shot('05-question');
       await g.p.click('.sgq-b.rev'); await g.wait(1700); await st(1.8); await g.wait(500); await g.shot('08-answer'); await g.p.click('.sgq-b.t1'); await st(0.9); await g.wait(300); await g.shot('09-win'); await st(3); await g.wait(2000);
-      if (n === 'fullhd') continue; await force(g); await st(0.3); await g.p.click('.sgt-tile', { force: true }); await st(1.5); await g.wait(1800); await g.p.click('.sgq-b.t2'); await st(1.2); await g.wait(1900); await st(3); await g.wait(1700); await g.shot('19-finale');
-    }
+      if (n === 'fullhd') return; await force(g); await st(0.3); await g.p.click('.sgt-tile', { force: true }); await st(1.5); await g.wait(1800); await g.p.click('.sgq-b.t2'); await st(1.2); await g.wait(1900); await st(3); await g.wait(1700); await g.shot('19-finale');
   });
 };
