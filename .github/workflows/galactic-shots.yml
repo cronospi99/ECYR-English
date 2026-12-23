@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save --prefix .shots playwright@1.66.0 && .shots/node_modules/.bin/playwright install --with-deps chromium-headless-shell
-      - run: node .shots/shots.mjs
+      - run: (ONLY=board PORT=4181 node .shots/shots.mjs & ONLY=trap PORT=4182 node .shots/shots.mjs & ONLY=small PORT=4183 node .shots/shots.mjs & wait)
         env: { OUT: /tmp/out }
       - if: always()
         run: |

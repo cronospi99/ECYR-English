@@ -134,8 +134,8 @@ a:hover { color:#8be9ff; }
 
 .sgq-ov { --u:min(1vw,1.7778vh); position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:calc(1.4*var(--u)); background:rgba(2,4,12,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:fadeIn .25s ease; font-family:'Rajdhani',system-ui,sans-serif; }
 .sgt3d .sgq-ov { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; animation:none; padding-bottom:calc(7.5*var(--u)); }
-.sgt3d .sgq-ov[data-spin="1"] .sgq-panel { opacity:0; pointer-events:none; }
-.sgq-panel { position:relative; width:min(95vw,max(66*var(--u),600px)); animation:sgqIn .42s cubic-bezier(.2,1.1,.3,1) both; transition:opacity .25s ease; transform-origin:50% 100%; }
+.sgt3d .sgq-ov { transition:opacity .22s ease; } .sgt3d .sgq-ov[data-spin="1"] { opacity:0; pointer-events:none; }
+.sgq-panel { position:relative; width:min(95vw,max(64*var(--u),600px)); animation:sgqIn .42s cubic-bezier(.2,1.1,.3,1) both; transition:opacity .25s ease; transform-origin:50% 100%; }
 .sgt3d .sgq-panel { animation:sgqIn .58s cubic-bezier(.18,1.12,.3,1) .62s both; }
 .sgq-panel::before, .sgq-panel::after { content:""; position:absolute; pointer-events:none; clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px); }
 .sgq-panel::before { inset:0; background:linear-gradient(115deg,#7fe9ff,#2f7bff 32%,#8d5bff 68%,#e2b0ff); }
@@ -179,7 +179,7 @@ a:hover { color:#8be9ff; }
 .sgq-a[data-s="charge"] .sgq-seal b { color:#ffe9a8; border-color:#ffd447; box-shadow:0 0 34px rgba(255,212,71,.95); }
 .sgq-beam { position:absolute; left:50%; top:0; bottom:0; width:46%; margin-left:-23%; opacity:0; pointer-events:none; background:radial-gradient(50% 90% at 50% 50%,rgba(255,226,130,.95),rgba(255,190,60,.35) 45%,transparent 75%); mix-blend-mode:screen; }
 .sgq-a[data-s="charge"] .sgq-beam { animation:sgqGlowUp 1.5s ease-in both; }
-.sgq-act { display:flex; flex-wrap:wrap; gap:calc(.5*var(--u) + 5px); justify-content:center; margin-top:calc(1.5*var(--u)); }
+.sgq-act { margin-top:calc(1.5*var(--u)); display:grid; gap:calc(.45*var(--u) + 4px); } .sgq-act > div { display:flex; flex-wrap:wrap; gap:calc(.5*var(--u) + 5px); justify-content:center; }
 .sgq-b { position:relative; appearance:none; border:0; cursor:pointer; min-height:46px; padding:calc(.7*var(--u) + 5px) calc(1.6*var(--u) + 14px); font:700 max(13px,calc(1.18*var(--u)))/1.1 'Orbitron',sans-serif; letter-spacing:.04em; color:#fff; background:linear-gradient(180deg,#4a5a86,#27325a); clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%); transition:transform .15s ease, filter .15s ease; }
 .sgq-b:hover { filter:brightness(1.18); transform:translateY(-2px); } .sgq-b:active { transform:scale(.96); }
 .sgq-b:focus-visible { filter:brightness(1.35); outline:none; box-shadow:inset 0 0 0 3px #fff; }
@@ -203,6 +203,7 @@ body:not(.sgt3d) .sgt-toast { align-items:center; padding:0; }
 body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,220,.55),rgba(3,5,20,.94) 65%); justify-content:center; }
 .sgf > * { animation:sgfIn .7s cubic-bezier(.2,1.2,.3,1) both; } .sgt3d .sgf > * { animation-delay:1.1s; } .sgt3d .sgf > :nth-child(2) { animation-delay:1.35s; } .sgt3d .sgf > :nth-child(3) { animation-delay:1.6s; }
 .sgf-w { font-weight:900; font-size:calc(5.6*var(--u)); line-height:1.05; letter-spacing:.03em; background:linear-gradient(180deg,#fffbe6,#ffd447 52%,#e08e00); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 0 rgba(60,24,0,.6)) drop-shadow(0 0 26px rgba(255,200,60,.55)); overflow-wrap:anywhere; }
+.sgf-w small { display:block; font-size:.34em; letter-spacing:.5em; margin:0 -.5em .2em 0; font-weight:700; }
 .sgf-s { display:flex; gap:calc(2.4*var(--u)); align-items:baseline; justify-content:center; flex-wrap:wrap; font-weight:700; font-size:max(15px,calc(1.9*var(--u))); color:#fff; } .sgf-s .a { color:#8fd0ff; } .sgf-s .b { color:#d7a6ff; }
 .sgf-b { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
 
@@ -430,15 +431,18 @@ body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,
           </div>
 
           <div class="sgq-act">
+            <div>
             <sc-if value="{{ canSwap }}" hint-placeholder-val="{{ false }}">
               <button class="sgq-b new" onClick="{{ swapQuestion }}">{{ swapLabel }}</button>
             </sc-if>
             <sc-if value="{{ showQuestionOnly }}" hint-placeholder-val="{{ true }}">
               <button class="sgq-b rev {{ revCls }}" onClick="{{ revealAnswer }}"><i class="fill"></i><span class="lb">REVEAL ANSWER</span></button>
             </sc-if>
+            </div><div>
             <button class="sgq-b t1 {{ a1Cls }}" onClick="{{ awardT1 }}">{{ awardT1Label }}</button>
             <button class="sgq-b t2 {{ a2Cls }}" onClick="{{ awardT2 }}">{{ awardT2Label }}</button>
             <button class="sgq-b" onClick="{{ noPoints }}">NO POINTS</button>
+            </div>
           </div>
         </sc-if>
 
@@ -521,7 +525,7 @@ body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,
   <!-- ===== END OF THE GAME ===== -->
   <sc-if value="{{ showFinale }}" hint-placeholder-val="{{ false }}">
     <div class="sgf" role="dialog" aria-label="Final score">
-      <div class="sgf-w">{{ finaleTitle }}</div>
+      <div class="sgf-w"><sc-if value="{{ hasWinner }}" hint-placeholder-val="{{ true }}"><small>WINNER</small></sc-if>{{ finaleTitle }}</div>
       <div class="sgf-s"><span class="a">{{ t1Name }} · {{ t1Score }}</span><span class="b">{{ t2Name }} · {{ t2Score }}</span></div>
       <div class="sgf-b">
         <button class="sgq-b rev" onClick="{{ reset }}">PLAY AGAIN</button>
@@ -1189,7 +1193,7 @@ class Component extends DCLogic {
       fating: !!s.fating, fateIdle: !s.fating, fateFlicker: s.fateFlicker,
       hasToast: !!s.toast, toastCls: s.toast ? "t" + s.toast.team : "", toastPts: s.toast ? s.toast.pts : "", toastName: s.toast ? s.toast.name : "",
       showFinale: !!s.finale, closeFinale: () => this.closeFinale(),
-      finaleTitle: s.t1.score === s.t2.score ? "IT'S A TIE!" : `${s.t1.score > s.t2.score ? s.t1.name : s.t2.name} WINS!`,
+      finaleTitle: s.t1.score === s.t2.score ? "IT'S A TIE!" : (s.t1.score > s.t2.score ? s.t1.name : s.t2.name), hasWinner: s.t1.score !== s.t2.score,
       isOpen: !!open,
       modalCat: open ? open.catName : "", modalValue: open ? open.value : "",
       modalPrompt: open ? open.prompt : "", modalAnswer: open ? open.answer : "",
