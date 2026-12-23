@@ -33,9 +33,10 @@
 
   function pickTier() {
     if (TIERS[FORCED]) return FORCED;
-    let saved = null;
-    try { saved = localStorage.getItem('sgt:gfx'); } catch (e) { /* ignore */ }
-    if (saved === 'off' || TIERS[saved]) return saved;
+    let saved = '';
+    try { saved = localStorage.getItem('sgt:gfx') || ''; } catch (e) { /* ignore */ }
+    const [name, when] = saved.split(':'), days = (Date.now() - Number(when || 0)) / 864e5; // a slow day is not held against the computer forever
+    if ((name === 'off' && days < 1) || (TIERS[name] && days < 7)) return name;
     const phone = Math.min(screen.width, screen.height) < 820 && navigator.maxTouchPoints > 0;
     return phone || (navigator.hardwareConcurrency || 8) <= 4 ? 'mid' : 'high';
   }
@@ -294,7 +295,7 @@
         float sh=num(L.xy-par*.16+vec2(-.03,.045),vS.x), m=num(L.xy-par*.05,vS.x);
         c*=1.-.65*sh*(1.-used);
         float gy=clamp(uv.y*1.25*.5+.5,0.,1.);
-        vec3 gold=mix(vec3(1.25,.50,.045),vec3(1.7,1.18,.42),smoothstep(.22,.62,gy)); gold=mix(gold,vec3(2.1,1.9,1.35),smoothstep(.70,.78,gy)*.6);
+        vec3 gold=mix(vec3(1.25,.50,.045),vec3(1.7,1.18,.42),smoothstep(.22,.62,gy)); gold=mix(gold,vec3(2.1,1.9,1.35),smoothstep(.70,.78,gy)*.32);
         float sw=smoothstep(.55,.0,abs(vW.x+vW.y*.55-uSweep)); 
         c=mix(c,gold*(1.+sw*.45+min(glow,1.)*.35),m*(1.-used));
         c+=line*sw*.16*(1.-used);
@@ -979,16 +980,19 @@
     }
 
     // ------------------------------------------------------------------ loop and quality
-    let raf = 0, last = 0, times = [], graceUntil = 0;
-    function lower() {
-      const i = ORDER.indexOf(tierName);
-      if (i < ORDER.length - 1) { tierName = ORDER[i + 1]; tier = TIERS[tierName]; api.tier = tierName; } else if (squeeze > 0.6) squeeze = 0.55; else { if (mode === 'board' && !away) stopAll('slow'); return; }
-      try { localStorage.setItem('sgt:gfx', tierName); } catch (e) { /* ignore */ }
-      resize(); graceUntil = performance.now() + 2500;
-    }
+    let raf = 0, last = 0, times = [], graceUntil = 0, before = 0, settled = false;
+    const remember = (n) => { try { localStorage.setItem('sgt:gfx', n + ':' + Date.now()); } catch (e) { /* ignore */ } };
+    function setTier(n) { tierName = n; tier = TIERS[n]; api.tier = n; resize(); graceUntil = performance.now() + 2500; }
     function measure(ms) {
-      if (FORCED || ms > 400 || performance.now() < graceUntil) return; times.push(ms); if (times.length < 50) return;
-      const m = times.slice().sort((a, b) => a - b)[25]; times = []; if (m > 25) lower();
+      if (FORCED || settled || ms > 400 || performance.now() < graceUntil) return; times.push(ms); if (times.length < 50) return;
+      const m = times.slice().sort((a, b) => a - b)[25]; times = []; if (m <= 25) return;
+      const i = ORDER.indexOf(tierName);
+      // Lowering did not help and frames come at a steady 30 a second: the browser is saving battery, not struggling.
+      if (before && m < 36 && m > before * 0.93) { settled = true; if (i > 0) setTier(ORDER[i - 1]); return; }
+      before = m;
+      if (i < ORDER.length - 1) { setTier(ORDER[i + 1]); remember(tierName); }
+      else if (squeeze > 0.6) { squeeze = 0.55; setTier(tierName); }
+      else if (m > 70 && mode === 'board' && !away) stopAll('slow');
     }
     function loop(t) {
       raf = requestAnimationFrame(loop); const ms = t - last; last = t; if (MANUAL) return;
@@ -998,7 +1002,7 @@
     function halt() { if (raf) cancelAnimationFrame(raf); raf = 0; }
     function stopAll(why) {
       active = false; api.on = false; api.why = why; halt(); document.body.classList.remove('sgt3d', 'sgt-away'); canvas.remove(); if (window.SGTBg) window.SGTBg.start();
-      if (why === 'slow') { try { localStorage.setItem('sgt:gfx', 'off'); } catch (e) { /* ignore */ } }
+      if (why === 'slow') remember('off');
       try { renderer.dispose(); } catch (e) { /* ignore */ }
     }
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stopAll('context lost'); });

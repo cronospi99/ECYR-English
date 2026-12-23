@@ -13,6 +13,7 @@ const state = (page: Page) => page.evaluate(() => { const s = window.__sgt.state
 const pick = async (page: Page, trap: boolean) => {
   const card = await page.evaluate((t) => window.__sgt.state.cards.find((c) => !c.used && c.isTrap === t)!, trap);
   await expect(page.locator('body.sgt-away')).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator('.ecyr-veil')).toHaveCount(0, { timeout: 30_000 });
   await page.locator(`[data-cell="${card.id}"] .sgt-tile`).click({ force: true });
   await expect(page.locator('.sgq-panel')).toBeVisible({ timeout: 30_000 });
   return card;

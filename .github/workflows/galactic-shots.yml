@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 12
     strategy:
       fail-fast: false
-      matrix: { part: [board, trap, phone, four3, off, fullhd, credit, fate] }
+      matrix: { part: [trap, phone, credit] }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "public/modules/jeopardy\npublic/modules/_bridge\npublic/vendor\n.shots" }

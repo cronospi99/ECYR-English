@@ -19,7 +19,7 @@ async function game(name, w, h, q, touch) {
     step: (s) => p.evaluate((s) => window.SGTStage.step(s), s),
     comp: (f, a) => p.evaluate(`(${f})(window.__sgt, ${JSON.stringify(a ?? null)})`),
     wait: (ms) => p.waitForTimeout(ms),
-    enter: async () => { await p.click('.sg-enter', { force: true }); await p.waitForFunction(() => !document.querySelector('.sg-front')); await p.waitForTimeout(900); await p.evaluate(() => clearInterval(window.__sgt._trapIv)); },
+    enter: async () => { await p.click('.sg-enter', { force: true }); await p.waitForFunction(() => !document.querySelector('.sg-front')); await p.waitForFunction(() => !document.querySelector('.ecyr-veil')); await p.evaluate(() => clearInterval(window.__sgt._trapIv)); },
     tile: async (trap) => { const id = await p.evaluate((trap) => { const c = window.__sgt.state.cards.find((c) => !c.used && c.isTrap === trap && (trap || c.value >= 300)); return c && c.id; }, trap); await p.click(`[data-cell="${id}"] .sgt-tile`, { force: true }); return id; }
   };
   return api;
