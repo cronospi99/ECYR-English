@@ -118,6 +118,9 @@ input.team { background: var(--card); border: 2px solid var(--line); color: var(
 .meta .pill.dif { border-color: var(--gold); color: var(--gold); }
 .hero .chip.wide { padding-inline: 13px; }
 .btn.play { margin-top: 20px; font-size: clamp(20px, 2vw, 26px); padding: 14px 34px 14px 26px; background: linear-gradient(180deg, #FF4F7B, #F0245C); box-shadow: 0 7px 0 #9C1340, 0 14px 30px rgba(240,36,92,.35); display: inline-flex; align-items: center; gap: 12px; }
+.hero .row.start { margin-top: 20px; gap: 16px; } .hero .row.start .btn.play { margin-top: 0; }
+.btn.tut { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .btn.tut:hover { border-color: var(--gold); }
+.btn.tut.big { font-size: 17px; padding: 13px 22px; min-height: 52px; }
 .btn.play:active { transform: translateY(4px); box-shadow: 0 3px 0 #9C1340; }
 .btn.play::before { content: ''; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
 .scene { position: relative; width: 100%; aspect-ratio: 1250 / 811; align-self: center; user-select: none; pointer-events: none;
@@ -329,6 +332,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
   <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.2-5.7 6.2-5.7s5.6 2.1 6.2 5.7M18.5 8.5v6M15.5 11.5h6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-tutorial" viewBox="0 0 24 24"><path d="M12 4.500 1.800 9.500 12 14.500l10.200-5L12 4.500z"/><path d="M6 11.600V16c1.700 1.800 3.700 2.600 6 2.600s4.300-.8 6-2.600v-4.400"/><path d="M22.200 9.500V15"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></symbol>
   <!-- Colour set (game palette) for big icons -->
   <symbol id="i-trophy-c" viewBox="0 0 48 48">
@@ -807,7 +811,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       '<div class="label">Level</div><div class="row">' + lv + '</div>' + diffView() + tn +
       '<div class="label">Impostors per board</div><div class="row">' + fk + '</div>' +
       '<div class="label">Boards in this game</div><div class="row">' + bd + '</div>' +
-      '<button class="btn play" data-act="start">Let’s play</button></div>' +
+      '<div class="row start"><button class="btn play" data-act="start">Let’s play</button>' + tutBtn('big') + '</div></div>' +
       '<div class="scene" id="scene" aria-hidden="true">' + SCENE + '</div></div>' +
       '<div class="wrap" style="padding-top:8px"><div class="how">' +
       '<div><b>1 · Spot an impostor</b>On your turn, tap the word you think is invented. Impostor: +' + HIT + ' points.</div>' +
@@ -815,6 +819,27 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       '<div><b>3 · The podium</b>A board ends when all its impostors are found; each board hides more look-alikes. After the last one, the winner goes up on the podium.</div>' +
       '</div></div>';
   }
+
+  // ---- Tutorial: the platform draws it over the game (src/features/tutorials/Tgtbt.tsx), only when this button is pressed. ----
+  // The game stays as it was underneath: its timer stops and its music waits until the tutorial closes.
+  var musicBack = false;
+  function tutBtn(cls) {
+    if (!(window.ECYRBridge && window.ECYRBridge.embedded)) return '';
+    return '<button class="btn ghost tut ' + cls + '" data-act="tutorial" title="A short animation that shows how to play">' + ic('i-tutorial') + ' Show tutorial</button>';
+  }
+  function showTutorial() {
+    var playing = st.phase !== 'setup';
+    var names = playing ? st.teams.map(function (t) { return t.name; }) : st.names.slice(0, st.nTeams);
+    if (playing && st.run) { st.run = false; render(); }
+    if (window.ArcadeMusic) { musicBack = window.ArcadeMusic.isOn(); window.ArcadeMusic.stop(); }
+    window.parent.postMessage({ source: 'ecyr-game', v: 1, type: 'tutorial', slug: 'too-good-to-be-true', teams: names.length > 1 ? names : [names[0] || 'Team A'], boards: st.boards, fakes: impFor(0), next: impFor(1), solo: SOLO }, location.origin);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.source !== 'ecyr-app' || e.data.type !== 'tutorial-closed') return;
+    if (musicBack && window.ArcadeMusic && window.ArcadeMusic.isOn()) window.ArcadeMusic.play();
+    musicBack = false;
+    var b = app.querySelector('[data-act="tutorial"]'); if (b) b.focus({ preventScroll: true });
+  });
 
   function teamPanel(t, i) {
     var on = i === st.turn && !st.pending, me = curMember(t);
@@ -856,7 +881,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
       '<span class="pill imp">' + impLeft() + ' of ' + nImp() + ' impostors left</span></div>' +
       '<div class="row">' + (many ? '' : '<div class="teams">' + st.teams.map(function (tm) { return '<div class="team-box"><div class="n">' + esc(tm.name) + '</div><div class="s">' + tm.score + '</div></div>'; }).join('') + '</div>') +
       (canAddPlayers() ? '<button class="btn ghost addp" data-np="open" title="Add students who arrive late">' + ic('i-user-plus') + ' Add players</button>' : '') +
-      '<button class="btn ghost" data-act="end">End game</button></div></div>' +
+      tutBtn('') + '<button class="btn ghost" data-act="end">End game</button></div></div>' +
       (many ? '<div class="arena"><div class="side l">' + left + '</div><div>' + center + '</div><div class="side r">' + right + '</div></div>'
         : '<div class="arena solo"><div>' + center + '</div></div>');
   }
@@ -981,6 +1006,7 @@ input.team.mem { width: 100%; font-weight: 600; font-size: 14px; margin-top: 6px
     else if (el.dataset.swap) swapCards(el.dataset.swap === 'all' ? 'all' : Number(el.dataset.swap));
     else switch (el.dataset.act) {
       case 'start': launch(); break;
+      case 'tutorial': showTutorial(); break;
       case 'again': start(); break;
       case 'finish': endGame(false); break;
       case 'setup': st.phase = 'setup'; render(); break;

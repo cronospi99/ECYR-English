@@ -8,6 +8,34 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TUTORIALES ANIMADOS (TWO TRUTHS Y TOO GOOD TO BE TRUE)
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Two Truths & a Lie y Too Good to Be True tienen un botón «Show
+    tutorial» («Mostrar tutorial»). Nunca arranca solo: se abre cuando el
+    docente lo toca, encima del juego, y al cerrarlo el juego sigue igual.
+  • En Two Truths está en la sala, junto a «Start writing», arriba
+    mientras los estudiantes escriben, y en la entrada del juego. En Too
+    Good to Be True está junto a «Let's play» y arriba durante la partida
+    (el reloj del turno y la música se pausan).
+  • Two Truths muestra: escribir las frases en los recuadros, enviarlas a
+    la esfera, la esfera que se abre, votar, los puntos, y las dos
+    salidas: con Discussion Time o directo a la siguiente ronda.
+  • Too Good to Be True muestra: el tablero, el turno con su reloj, tocar
+    una palabra, un impostor, una palabra real, el siguiente tablero y el
+    podio. Usa los equipos y tableros que estén configurados.
+  • Controles: pausa, reiniciar, y una barra por escenas para adelantar o
+    devolver; la voz y el dibujo se mueven juntos. En el teclado: espacio,
+    flechas (5 segundos), R para reiniciar y Esc para cerrar.
+  • La voz es Ava, la de Microsoft que la app usa por defecto. Si no hay
+    internet o sesión iniciada, el tutorial sigue con los subtítulos.
+  • Las reglas de los juegos no cambian. El reproductor
+    (src/features/tutorials) sirve para los tutoriales de otros juegos.
+
+
+======================================================================
 DICIEMBRE 2026 — LIVE BOARD: BOTÓN CLEAR
 ======================================================================
 

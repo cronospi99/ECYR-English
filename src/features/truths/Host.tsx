@@ -3,7 +3,7 @@
    the reveal with points and the podium. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Hand, LogOut, Maximize, MessagesSquare, Minimize, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
+import { Check, GraduationCap, Hand, LogOut, Maximize, MessagesSquare, Minimize, Music, Pause, Play, RotateCcw, SkipForward, Sparkles, Trophy, UserPlus, Users, Volume2, VolumeX, Wifi, WifiOff, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { JoinQr } from '@/components/ui/JoinQr';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -14,6 +14,7 @@ import { duck, play, prefs, setMusic, setSfx, startMusic, stopMusic, unlock } fr
 import { Avatar, Btn, Confetti, LIE, Logo, Ring, Shell, TRUTH, clock, opt, useTicker } from './ui';
 import { enterFullscreen, exitFullscreen, fullscreenSupported, useFullscreenState } from '@/components/game/GameStage';
 import { Mascot } from './Mascot';
+import { TruthsTutorial } from './TruthsTutorial';
 
 function useHost(h: TruthsHost) {
   const [, force] = useState(0);
@@ -29,6 +30,8 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
   const [noGl, setNoGl] = useState(false);
   const [, setSnd] = useState(0);
   const [adding, setAdding] = useState(false);
+  const [tutorial, setTutorial] = useState(false);
+  const quiet = useRef(false); // while the tutorial is open only its narrator is heard
   const [toast, setToast] = useState<{ name: string; n: number } | null>(null);
   const ph = host.phase;
   const pub = host.pub();
@@ -59,8 +62,8 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
 
   // sounds and the sphere's pieces
   useEffect(() => {
-    host.onPiece = (c) => { sphere?.addPiece(colorOf(c)); play('piece'); };
-    host.onJoin = (name) => { play('join'); if (host.phase !== 'lobby') setToast((x) => ({ name, n: (x?.n ?? 0) + 1 })); };
+    host.onPiece = (c) => { sphere?.addPiece(colorOf(c)); if (!quiet.current) play('piece'); };
+    host.onJoin = (name) => { if (!quiet.current) play('join'); if (host.phase !== 'lobby') setToast((x) => ({ name, n: (x?.n ?? 0) + 1 })); };
     host.onSpin = () => { play('ignite'); duck(0.3, 0.8); };
     host.onVote = () => { play('burst'); setTimeout(() => play('cards'), 380); duck(0.55, 1); };
     host.onVoteIn = () => play('vote');
@@ -76,6 +79,13 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
     window.addEventListener('keydown', go, { once: true });
     return () => { window.removeEventListener('pointerdown', go); window.removeEventListener('keydown', go); stopMusic(false); };
   }, []);
+  // the tutorial: the music stops for it, and the sphere doesn't light up behind it
+  useEffect(() => {
+    quiet.current = host.showing = tutorial;
+    if (!tutorial) return;
+    duck(0, 0.3);
+    return () => { quiet.current = host.showing = false; duck(1, 1); };
+  }, [tutorial, host]);
   // last five seconds of the vote tick
   const secs = Math.ceil(host.left / 1000);
   const lastTick = useRef(0);
@@ -95,9 +105,9 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
       {noGl && <CssSphere filled={pub.filled} expected={pub.expected} phase={ph} />}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_85%_at_50%_45%,transparent_38%,rgba(6,8,6,.88)_100%)]" />
       <div className="absolute inset-0 flex flex-col">
-        <TopBar host={host} onEnd={end} onSound={() => setSnd((n) => n + 1)} onAdd={() => setAdding(true)} />
+        <TopBar host={host} onEnd={end} onSound={() => setSnd((n) => n + 1)} onAdd={() => setAdding(true)} onTutorial={() => setTutorial(true)} />
         <div className="relative min-h-0 flex-1">
-          {ph === 'lobby' && <Lobby host={host} />}
+          {ph === 'lobby' && <Lobby host={host} onTutorial={() => setTutorial(true)} />}
           {ph === 'write' && <Writing host={host} />}
           {ph === 'spin' && <Spinning host={host} />}
           {(ph === 'vote' || ph === 'reveal') && <Round host={host} />}
@@ -111,12 +121,13 @@ export function HostScreen({ host, onExit }: { host: TruthsHost; onExit: () => v
         </div>
       )}
       {adding && <AddPlayers code={host.code} onClose={() => setAdding(false)} />}
+      {tutorial && <TruthsTutorial {...host.set} onClose={() => setTutorial(false)} />}
     </Shell>
   );
 }
 
 /* ------------------------------------------------------------------ top bar */
-function TopBar({ host, onEnd, onSound, onAdd }: { host: TruthsHost; onEnd: () => void; onSound: () => void; onAdd: () => void }) {
+function TopBar({ host, onEnd, onSound, onAdd, onTutorial }: { host: TruthsHost; onEnd: () => void; onSound: () => void; onAdd: () => void; onTutorial: () => void }) {
   const p = prefs();
   const online = host.online.length;
   return (
@@ -135,6 +146,7 @@ function TopBar({ host, onEnd, onSound, onAdd }: { host: TruthsHost; onEnd: () =
           <Btn tone="green" className="h-12 px-4 text-[14px]" onClick={onAdd}><UserPlus size={18} /> {t('Add players', 'Agregar jugadores')}</Btn>
         </>
       )}
+      {host.phase === 'write' && <Btn tone="talk" className="h-12 px-4 text-[14px]" onClick={onTutorial}><GraduationCap size={19} /> {t('Show tutorial', 'Mostrar tutorial')}</Btn>}
       <div className="tt-glass flex h-12 items-center gap-1.5 px-3 text-[17px] font-black" title={t('Students connected', 'Estudiantes conectados')}>
         <Users size={18} className="opacity-70" /> {online}
         {host.net === 'open' ? <Wifi size={16} className="ml-1" style={{ color: TRUTH }} /> : <WifiOff size={16} className="ml-1" style={{ color: LIE }} />}
@@ -165,7 +177,7 @@ function FullscreenToggle() {
 }
 
 /* ------------------------------------------------------------------ lobby */
-function Lobby({ host }: { host: TruthsHost }) {
+function Lobby({ host, onTutorial }: { host: TruthsHost; onTutorial: () => void }) {
   const s = host.set;
   const list = host.list;
   return (
@@ -192,9 +204,12 @@ function Lobby({ host }: { host: TruthsHost }) {
             </div>
           </div>
         </div>
-        <Btn className="mt-6 h-16 px-10 text-[22px]" disabled={list.length === 0} onClick={() => { enterFullscreen(); host.openWriting(); }}>
-          <Sparkles size={24} /> {t('Start writing', 'Empezar a escribir')}
-        </Btn>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <Btn className="h-16 px-10 text-[22px]" disabled={list.length === 0} onClick={() => { enterFullscreen(); host.openWriting(); }}>
+            <Sparkles size={24} /> {t('Start writing', 'Empezar a escribir')}
+          </Btn>
+          <Btn tone="talk" className="h-16 px-6 text-[17px]" onClick={onTutorial}><GraduationCap size={24} /> {t('Show tutorial', 'Mostrar tutorial')}</Btn>
+        </div>
         {list.length === 0 && <div className="tt-mono mt-3 text-[22px] text-[#d9c79a] tt-ink">{t('Waiting for students to join…', 'Esperando que entren los estudiantes…')}</div>}
       </div>
       <div className="flex min-h-0 flex-col gap-4">
