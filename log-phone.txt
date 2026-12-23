@@ -1,0 +1,8 @@
+phone warning The specified value "{{ wagerAmount }}" cannot be parsed, or is out of range.
+phone why: null
+phone 02-board 3436ms {"tier":"low","calls":26,"tris":78604,"w":844,"h":390,"shot":"home","mode":"board","now":2.801,"away":false}
+phone 05-question 2122ms {"tier":"low","calls":60,"tris":95486,"w":844,"h":390,"shot":"stage","mode":"stage","now":4.700999999999993,"away":true}
+phone 08-answer 2662ms {"tier":"low","calls":60,"tris":95486,"w":844,"h":390,"shot":"stage","mode":"stage","now":6.500999999999987,"away":true}
+phone 09-win 779ms {"tier":"low","calls":57,"tris":96118,"w":844,"h":390,"shot":"win0","mode":"show","now":7.400999999999984,"away":true}
+phone 19-finale 139ms {"tier":"low","calls":67,"tris":99178,"w":844,"h":390,"shot":"finale","mode":"finale","now":16.400999999999975,"away":true}
+phone took 29875

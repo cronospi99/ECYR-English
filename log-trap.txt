@@ -1,0 +1,12 @@
+trap warning The specified value "{{ wagerAmount }}" cannot be parsed, or is out of range.
+trap why: null
+trap 12-win2 14019ms {"tier":"high","calls":97,"tris":428048,"w":1600,"h":900,"shot":"win1","mode":"show","now":5.151000000000007,"away":true}
+trap 13-trap 4976ms {"tier":"high","calls":109,"tris":428922,"w":1600,"h":900,"shot":"stage","mode":"stage","now":9.550999999999991,"away":true}
+trap 14-bet 3363ms {"tier":"high","calls":109,"tris":428922,"w":1600,"h":900,"shot":"stage","mode":"stage","now":9.550999999999991,"away":true}
+trap 15-wheel 3942ms {"tier":"high","calls":106,"tris":442334,"w":1600,"h":900,"shot":"stage","mode":"stage","now":10.950999999999986,"away":true}
+trap 17-result 1181ms {"tier":"high","calls":109,"tris":428922,"w":1600,"h":900,"shot":"stage","mode":"stage","now":11.850999999999983,"away":true}
+trap 18-lasttile 1731ms {"tier":"high","calls":35,"tris":204892,"w":1600,"h":900,"shot":"home","mode":"board","now":14.350999999999974,"away":false}
+trap 18-fail 6514ms {"tier":"high","calls":109,"tris":428922,"w":1600,"h":900,"shot":"finale","mode":"finale","now":16.350999999999985,"away":true}
+trap 20-finale 966ms {"tier":"high","calls":126,"tris":441680,"w":1600,"h":900,"shot":"finale","mode":"finale","now":20.151000000000174,"away":true}
+trap 21-again 849ms {"tier":"high","calls":36,"tris":205412,"w":1600,"h":900,"shot":"home","mode":"board","now":21.751000000000253,"away":false}
+trap took 81257

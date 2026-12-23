@@ -1,0 +1,9 @@
+credit warning The specified value "{{ wagerAmount }}" cannot be parsed, or is out of range.
+credit why: null
+credit 00-cover 3755ms {"tier":"high","calls":35,"tris":204892,"w":1366,"h":768,"shot":"home","mode":"board","now":0.001,"away":false}
+credit 01-swap 11582ms {"tier":"high","calls":109,"tris":428922,"w":1366,"h":768,"shot":"stage","mode":"stage","now":4.700999999999993,"away":true}
+credit 02-hot 6418ms {"tier":"high","calls":107,"tris":428818,"w":1366,"h":768,"shot":"stage","mode":"stage","now":5.100999999999992,"away":true}
+credit 03-timeup 3238ms {"tier":"high","calls":107,"tris":428046,"w":1366,"h":768,"shot":"stage","mode":"stage","now":5.250999999999993,"away":true}
+credit 04-credit 2986ms {"tier":"high","calls":109,"tris":428822,"w":1366,"h":768,"shot":"stage","mode":"stage","now":5.7509999999999915,"away":true}
+credit 05-win 1077ms {"tier":"high","calls":98,"tris":428050,"w":1366,"h":768,"shot":"win0","mode":"show","now":6.650999999999988,"away":true}
+credit took 60452
