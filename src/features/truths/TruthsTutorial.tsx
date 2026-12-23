@@ -50,7 +50,7 @@ const fieldY = (i: number) => FORM_TOP + i * FIELD;
 function phoneState(c: Clock, set: TruthsSet) {
   const n = set.truths + set.lies;
   // which box is being written, and how much of it
-  const done = c.p('truths', 0.22, 0.98) * set.truths + c.p('lies', 0.12, 0.86) * set.lies;
+  const done = c.p('truths', 0.26, 0.99) * set.truths + c.p('lies', 0.24, 0.95) * set.lies;
   const send = fieldY(n) + 8;
   // the page scrolls smoothly to the box in use (only when they don't all fit)
   const max = Math.max(0, send + 96 - 770);
@@ -83,7 +83,7 @@ function PhoneForm({ c, set }: { c: Clock; set: TruthsSet }) {
         const lie = i >= set.truths, k = lie ? i - set.truths : i, col = lie ? LIE : TRUTH;
         const text = lie ? ANA_L[k]! : ANA_T[k]!, w = clamp01((done - i) / 0.86), now = done > i && done < i + 1 && w > 0;
         const enter = c.p('truths', 0.02 + i * 0.02, 0.16 + i * 0.02);
-        const glow = lie ? bump(c.p('lies', 0, 0.3)) : bump(c.p('truths', 0.08, 0.3));
+        const glow = lie ? bump(c.b('lies', 0, 0.3, 0.9)) : bump(c.b('truths', 1, -0.1, 0.5));
         return (
           <div key={i} className="absolute inset-x-5" style={{ top: fieldY(i), ...appear(enter, { y: 30 }) }}>
             <div className="mb-1.5 flex items-center gap-2 text-[14px] font-black tracking-wider uppercase" style={{ color: col }}>
@@ -131,7 +131,7 @@ function PhoneVote({ c, set }: { c: Clock; set: TruthsSet }) {
       <div className="tt-title mt-3.5 whitespace-nowrap" style={{ fontSize: 19 }}>{set.lies > 1 ? t(`Find the ${set.lies} lies`, `Encuentra las ${set.lies} mentiras`) : t('Which one is the lie?', '¿Cuál es la mentira?')}</div>
       <div className="absolute inset-x-5 grid gap-[10px]" style={{ top: VOTE_TOP }}>
         {list.map((x, i) => {
-          const o = opt(i), order = spots.indexOf(i), on = order >= 0 && c.p('vote', ...tapAt(order, set.lies)) >= 0.5;
+          const o = opt(i), order = spots.indexOf(i), on = order >= 0 && c.b('vote', 1, ...tapAt(order, set.lies)) >= 0.5;
           return (
             <div key={i} className="relative flex items-center gap-3 rounded-[20px] px-3.5" style={{ height: h, background: on ? `linear-gradient(150deg, ${o.c}66, ${o.c}26)` : 'rgba(255,255,255,.07)', boxShadow: on ? `0 0 0 4px ${o.c}, 0 0 34px ${o.glow}` : `inset 0 0 0 2px ${o.c}77`, ...appear(c.p('cards', 0.25 + i * 0.04, 0.5 + i * 0.04), { y: 40 }) }}>
               <span className={`grid shrink-0 place-items-center rounded-2xl font-black text-[#0b0b22] ${many ? 'h-10 w-10 text-[20px]' : 'h-13 w-13 text-[26px]'}`} style={{ background: o.c }}>{o.letter}</span>
@@ -144,12 +144,12 @@ function PhoneVote({ c, set }: { c: Clock; set: TruthsSet }) {
     </div>
   );
 }
-/** When Ana marks each lie, as a stretch of the "vote" step. */
-function tapAt(order: number, lies: number): [number, number] { const a = 0.14 + order * (0.3 / lies); return [a, a + 0.12]; }
+/** When Ana marks each lie, as a stretch of "Tap the lie on your phone!". */
+function tapAt(order: number, lies: number): [number, number] { const a = 0.1 + order * (0.75 / lies); return [a, a + 0.22]; }
 const voteTime = (c: Clock) => (c.p('cards', 0.5, 1) + c.p('vote') + c.p('mine')) / 3;
 
 function Phone({ c, set }: { c: Clock; set: TruthsSet }) {
-  const sent = c.p('send', 0.26, 0.5), look = c.p('spin', 0.35, 0.55), vote = c.p('cards', 0.18, 0.3), mine = c.p('mine', 0, 0.22) * (1 - c.p('mine', 0.9, 1));
+  const sent = c.p('send', 0.26, 0.5), look = c.b('spin', 1, 0, 0.35), vote = c.p('cards', 0.18, 0.3), mine = c.p('mine', 0, 0.22) * (1 - c.p('mine', 0.9, 1));
   const res = c.p('points', 0.08, 0.24), talk = c.p('talk', 0.02, 0.18) * (1 - c.p('next', 0, 0.05)), next = c.p('next', 0.18, 0.42), win = c.p('win', 0.06, 0.24);
   let screen: React.ReactNode;
   if (win > 0) screen = <PhoneNote k={win} title={t('You won!', '¡Ganaste!')} text={t('First place', 'Primer puesto')}><div className="tt-title text-[104px]" style={{ color: '#ffd166', textShadow: '6px 6px 0 #14120c' }}>#1</div></PhoneNote>;
@@ -191,16 +191,16 @@ function Screen({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numb
   const n = set.truths + set.lies, all = n * CLASS.length, tall = w < 800;
   const iw = w - 28, ih = h - 28;
   // the sphere: fills, lights up, breaks; in the next round it is whole again
-  const mineIn = easeInOut(c.p('send', 0.48, 0.96)) * n, rest = easeInOut(c.p('spin', 0, 0.38)) * (all - n);
-  const charge = c.p('spin', 0.36, 0.84), burst = c.p('spin', 0.84, 1), again = c.p('next', 0.22, 0.5);
-  const angle = c.t * 0.35 + easeInOut(c.p('spin', 0.36, 1)) * 13 + again * 8;
+  const mineIn = easeInOut(c.p('send', 0.48, 0.96)) * n, rest = easeInOut(c.b('spin', 0, -0.1, 1.15)) * (all - n);
+  const charge = c.b('spin', 1, 0, 1), burst = c.b('spin', 2, 0.1, 1), again = c.p('next', 0.22, 0.5);
+  const angle = c.t * 0.35 + charge * charge * 11 + burst * 3 + again * 8;
   const colors = useMemo(() => CLASS.flatMap((p) => Array.from({ length: n }, () => p.color)), [n]);
   const ball = Math.min(iw, ih) * (tall ? 1.02 : 1.1);
   const cards = c.p('cards', 0, 0.4);
   const showBall = burst < 1 || again > 0, filled = again > 0 ? all : mineIn + rest;
   const podium = c.p('win', 0, 0.3);
   const round = again > 0 ? 2 : 1, who = round === 2 ? SOFI : LUIS;
-  const roundK = again > 0 ? again : c.p('spin', 0.36, 0.5);
+  const roundK = again > 0 ? again : c.b('spin', 1, 0, 0.25);
   const cardsOut = again > 0 ? c.p('next', 0.12, 0.26) : 0;
 
   return (
@@ -214,11 +214,11 @@ function Screen({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numb
       <div className="absolute inset-0" style={{ background: 'radial-gradient(110% 85% at 50% 45%,transparent 45%,rgba(6,8,6,.8) 100%)' }} />
 
       {/* writing: who has sent, and how many sentences are in */}
-      <div className="absolute inset-0 p-5" style={{ opacity: 1 - c.p('spin', 0.34, 0.44) }}>
+      <div className="absolute inset-0 p-5" style={{ opacity: 1 - c.b('spin', 1, -0.08, 0.1) }}>
         <Logo size={tall ? 22 : 26} />
         <div className="absolute top-24 left-5 grid gap-2.5">
           {CLASS.map((p, i) => {
-            const k = i === 0 ? c.p('send', 0.88, 1) : c.p('spin', 0.06 + i * 0.07, 0.14 + i * 0.07);
+            const k = i === 0 ? c.p('send', 0.88, 1) : c.b('spin', 0, i * 0.28, 0.22 + i * 0.28);
             return (
               <div key={p.name} className="tt-glass flex items-center gap-2.5 py-1.5 pr-3 pl-2" style={{ borderColor: k > 0 ? TRUTH : undefined }}>
                 <Avatar name={p.name} color={p.color} size={30} /><span className="w-[52px] text-[19px] font-black">{p.name}</span>
@@ -260,7 +260,7 @@ function Round({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numbe
   const open = c.p('points', 0, 0.12) > 0.5, stamp = c.p('points', 0.06, 0.18), bars = easeOut(c.p('points', 0.14, 0.34));
   const talk = c.p('talk', 0, 0.14) * (1 - c.p('next', 0, 0.05)), choice = c.p('choice', 0.04, 0.2);
   const spots = lieSpots(set.truths, set.lies);
-  const voted = c.p('vote', 0.75, 1) >= 1 ? 3 : c.on('vote') ? (c.p('vote', 0, 0.55) >= 1 ? 2 : c.p('vote', 0, 0.3) >= 1 ? 1 : 0) : 0;
+  const voted = c.b('vote', 2, 0.9, 1) >= 1 ? 3 : c.b('vote', 2, 0.1, 0.3) >= 1 ? 2 : c.b('vote', 1, 0.9, 1) >= 1 ? 1 : 0;
   const line = tall, small = !tall && rows > 1; // tall screen: letter and sentence side by side
   const font = tall ? (cols === 1 ? 25 : 19) : rows > 1 ? (cols > 3 ? 23 : 28) : n >= 4 ? 30 : 38;
   return (
@@ -321,7 +321,7 @@ function Round({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numbe
           <>
             <Points name="Ana" color={ANA.color} v={WIN * set.lies} k={c.p('points', 0.2, 0.32)} />
             <Points name="Sofi" color={SOFI.color} v={WIN * set.lies} k={c.p('points', 0.26, 0.38)} />
-            <Points name="Juan" color={JUAN.color} v={LOSE * 1 + WIN * (set.lies - 1)} k={c.p('points', 0.52, 0.64)} />
+            <Points name="Juan" color={JUAN.color} v={LOSE * 1 + WIN * (set.lies - 1)} k={c.b('points', 1, 0.45, 0.7)} />
           </>
         ) : null}
       </div>
@@ -346,8 +346,8 @@ function Points({ name, color, v, k }: { name: string; color: string; v: number;
 
 /** The two buttons of the results: the hand rests on each one, then takes one path and later the other. */
 function Choice({ c, k, tall }: { c: Clock; k: number; tall: boolean }) {
-  const a = Math.max(bump(c.p('choice', 0.42, 0.64)), c.p('talk', 0, 0.08) * (1 - c.p('talk', 0.9, 1)));
-  const b = Math.max(bump(c.p('choice', 0.68, 0.94)), c.p('next', 0, 0.1));
+  const a = Math.max(bump(c.b('choice', 1, -0.05, 0.5)), c.p('talk', 0, 0.08) * (1 - c.p('talk', 0.9, 1)));
+  const b = Math.max(bump(c.b('choice', 1, 0.5, 1.15)), c.p('next', 0, 0.1));
   const btn = (tone: string, on: number, glow: string, children: React.ReactNode) => (
     <div className={`tt-btn ${tone}`} style={{ height: 66, padding: tall ? '0 18px' : '0 28px', fontSize: tall ? 18 : 23, transition: 'none', transform: `scale(${1 + 0.1 * on})`, filter: `brightness(${1 + 0.12 * on})`, outline: `${5 * on}px solid ${glow}`, outlineOffset: 5 }}>{children}</div>
   );
@@ -442,11 +442,11 @@ function makeScene(set: TruthsSet) {
     const rowH = voteRow(n), spots = lieSpots(set.truths, set.lies);
     let hand: { x: number; y: number; o: number; press: number } | null = null;
     if (c.on('send') && c.p('send', 0, 0.36) < 1) hand = { x: sendAt.x + lerp(150, 0, easeOut(c.p('send', 0, 0.12))), y: sendAt.y + lerp(190, 0, easeOut(c.p('send', 0, 0.12))), o: Math.min(c.p('send', 0, 0.05), 1 - c.p('send', 0.28, 0.36)), press: c.p('send', 0.13, 0.26) };
-    else if (c.on('vote') && c.p('vote', 0, 0.72) < 1) {
+    else if (c.on('vote') && c.b('vote', 1, 1.05, 1.3) < 1) {
       const at = spots.map((i) => inPhone(250, VOTE_TOP + i * (rowH + 10) + rowH * 0.55));
       let x = at[0]!.x + 120, y = at[0]!.y + 260, press = 0;
-      at.forEach((p, i) => { const [a, b] = tapAt(i, set.lies), m = easeInOut(c.p('vote', Math.max(0, a - 0.13), a)); x = lerp(x, p.x, m); y = lerp(y, p.y, m); const k = c.p('vote', a, b + 0.05); if (k > 0 && k < 1) press = k; });
-      hand = { x, y, press, o: Math.min(c.p('vote', 0, 0.05), 1 - c.p('vote', 0.62, 0.72)) };
+      at.forEach((p, i) => { const [a, b] = tapAt(i, set.lies), m = easeInOut(c.b('vote', i ? 1 : 0, i ? a - 0.2 : 0.2, i ? a : 1.15)); x = lerp(x, p.x, m); y = lerp(y, p.y, m); const k = c.b('vote', 1, a, b + 0.08); if (k > 0 && k < 1) press = k; });
+      hand = { x, y, press, o: Math.min(c.p('vote', 0, 0.05), 1 - c.b('vote', 1, 1.05, 1.3)) };
     }
     const mine = [...ANA_T.slice(0, set.truths).map((s) => ({ s, col: TRUTH })), ...ANA_L.slice(0, set.lies).map((s) => ({ s, col: LIE }))];
     return (

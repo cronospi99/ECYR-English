@@ -98,19 +98,20 @@ test('la barra mueve la voz al mismo punto que el dibujo', async ({ page }) => {
   });
   await open(page, '/truths/tutorial');
   const says = await page.locator('.tu-cap p').evaluateAll((e) => e.map((x) => x.textContent ?? ''));
-  const len = (i: number) => 2 + i * 0.5;
-  await page.evaluate(async (texts) => {
+  const VOICE = 1.2, PRE = 0.2, POST = 0.8; // como las de Microsoft: silencio, voz y un silencio largo al final
+  await page.evaluate(async ({ texts, voice, pre, post }) => {
     const cache = await caches.open('ecyr-tts-v1');
-    for (const [i, text] of texts.entries()) {
-      const rate = 8000, n = Math.round((2 + i * 0.5) * rate), b = new DataView(new ArrayBuffer(44 + n * 2));
+    for (const text of texts) for (const how of ['0', '5|8Hz', '2|5Hz', '-5|-6Hz']) {
+      const rate = 8000, n = Math.round((pre + voice + post) * rate), b = new DataView(new ArrayBuffer(44 + n * 2));
       const str = (o: number, s: string) => [...s].forEach((c, k) => b.setUint8(o + k, c.charCodeAt(0)));
       str(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
       b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, 'data'); b.setUint32(40, n * 2, true);
-      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`en-US-AvaMultilingualNeural|-10|${text}`));
+      for (let k = Math.round(pre * rate); k < (pre + voice) * rate; k++) b.setInt16(44 + k * 2, 6000 * Math.sin(k / 4), true);
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`en-US-AvaMultilingualNeural|${how}|${text}`));
       const hash = [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
       await cache.put(new Request(`${location.origin}/__tts-cache/${hash}.mp3`), new Response(new Blob([b.buffer])));
     }
-  }, says);
+  }, { texts: says, voice: VOICE, pre: PRE, post: POST });
 
   await page.reload();
   const tu = page.getByTestId('tutorial');
@@ -118,6 +119,7 @@ test('la barra mueve la voz al mismo punto que el dibujo', async ({ page }) => {
   if ((await tu.getAttribute('data-status')) !== 'playing') await page.getByTestId('tutorial-play').click(); // sin toque previo, el navegador espera uno
   await expect(tu).toHaveAttribute('data-status', 'playing');
   await page.getByTestId('tutorial-play').click();
+  await page.keyboard.press('Home');
   const starts = () => page.evaluate(() => { const w = window as unknown as { __starts: { when: number; now: number; offset: number; dur: number }[] }; const s = w.__starts; w.__starts = []; return s; });
   await starts();
   await page.getByTestId('tutorial-play').click();
@@ -130,13 +132,14 @@ test('la barra mueve la voz al mismo punto que el dibujo', async ({ page }) => {
   await expect(tu).toHaveAttribute('data-step', 'vote');
   await expect(tu).toHaveAttribute('data-status', 'playing');
   const after = await starts(), first = after[0]!;
-  expect(first.dur).toBeCloseTo(len(5), 1);
-  const stepLen = 0.25 + len(5) + 0.7; // silencio + grabación + pausa
-  expect(Math.abs(first.offset - (stepLen * 0.4 - 0.25)), 'la voz entra donde quedó la barra').toBeLessThan(0.25);
+  // el paso «vote»: 0,1 s + tres frases con 0,16 s entre ellas + 0,32 s; el 40 % cae en la segunda frase
+  const said = VOICE + 0.14, second = 0.1 + said + 0.16, stepLen = 0.1 + said * 3 + 0.16 * 2 + 0.32;
+  expect(Math.abs(first.offset - (PRE - 0.04 + stepLen * 0.4 - second)), 'la voz entra donde quedó la barra').toBeLessThan(0.2);
   expect(first.when - first.now).toBeLessThan(0.05);
-  expect(after.length, 'y siguen las demás').toBe(says.length - 5);
-  expect(after[1]!.when - first.when, 'la siguiente entra al terminar este paso').toBeCloseTo(first.dur - first.offset + 0.7 + 0.25, 1);
-  expect(total).toBeGreaterThan(60);
+  const heard = await page.locator('.tu-cap p').evaluateAll((e) => e.findIndex((x) => x.getAttribute('data-testid') === 'tutorial-caption'));
+  expect(after.length, 'y siguen las demás').toBe(says.length - heard);
+  expect(after[1]!.when - first.when, 'la siguiente entra al acabar la voz, sin el silencio de la grabación').toBeCloseTo(PRE - 0.04 + said - first.offset + 0.16, 1);
+  expect(total).toBeGreaterThan(30);
   // el reloj del dibujo es el de la voz
   const pos = async () => page.locator('.tu-knob').evaluate((e, b) => (e.getBoundingClientRect().x + 14 - b.x) / b.width, bar);
   const p0 = await pos(), c0 = await page.evaluate(() => performance.now());

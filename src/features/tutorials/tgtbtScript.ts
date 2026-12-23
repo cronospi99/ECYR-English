@@ -13,37 +13,50 @@ export function readSet(d: Record<string, unknown>): TgtbtSet {
   return { teams: names.length ? names : ['Team A', 'Team B'], boards: int(d.boards, 1, 5, 3), fakes: int(d.fakes, 3, 8, 3), next: int(d.next, 3, 8, 5), solo: d.solo === true };
 }
 
+/** Short phrases, one idea each, with the narrator's moods (timeline.ts). */
 export function tgtbtSteps({ teams, boards }: TgtbtSet): Step[] {
   const many = teams.length > 1, two = teams.length === 2;
   return [
-    { id: 'board', title: ['The board', 'El tablero'], min: 7,
-      say: 'Sixteen words appear on the board. Some of them are impostors: they look like English, but they are not real words.',
-      es: 'En el tablero salen dieciséis palabras. Algunas son impostoras: parecen inglés, pero no son palabras reales.' },
+    { id: 'board', title: ['The board', 'El tablero'], min: 6, beats: [
+      { mood: 'hype', say: 'Look! Sixteen words on the board.', es: '¡Mira! Dieciséis palabras en el tablero.' },
+      { mood: 'low', say: 'They all look like English…', es: 'Todas parecen inglés…' },
+      { say: 'but some are impostors! They are not real words.', es: '¡pero algunas son impostoras! No son palabras reales.' },
+    ] },
     many
-      ? { id: 'turn', title: ['Your turn', 'Tu turno'],
-          say: `The teams take turns. When the timer starts, you have fifteen seconds. If the time ends, ${two ? 'the other team plays' : 'the next team plays'}.`,
-          es: `Los equipos juegan por turnos. Cuando arranca el reloj, tienes quince segundos. Si se acaba el tiempo, juega ${two ? 'el otro equipo' : 'el siguiente equipo'}.` }
-      : { id: 'turn', title: ['The timer', 'El reloj'],
-          say: 'Press start timer, and you have fifteen seconds to choose a word.',
-          es: 'Toca «Start timer» y tienes quince segundos para elegir una palabra.' },
-    { id: 'pick', title: ['Tap a word', 'Toca una palabra'],
-      say: 'Read the words, and tap the one you think is an impostor.',
-      es: 'Lee las palabras y toca la que creas que es impostora.' },
-    { id: 'hit', title: ['An impostor!', '¡Una impostora!'], min: 5.5,
-      say: `You found an impostor! ${many ? 'Your team wins' : 'You win'} one hundred points. This one copies a real word.`,
-      es: `¡Encontraste una impostora! ${many ? 'Tu equipo gana' : 'Ganas'} cien puntos. Esta imita una palabra real.` },
-    { id: 'miss', title: ['A real word', 'Una palabra real'], min: 8,
-      say: 'Be careful! If the word is real, you lose fifty points. But you learn it: you see its meaning in Spanish and its synonyms.',
-      es: '¡Cuidado! Si la palabra es real, pierdes cincuenta puntos. Pero la aprendes: ves su significado en español y sus sinónimos.' },
+      ? { id: 'turn', title: ['Your turn', 'Tu turno'], beats: [
+          { say: 'The teams take turns.', es: 'Los equipos juegan por turnos.' },
+          { mood: 'hype', say: 'Start the timer: fifteen seconds!', es: '¡Arranca el reloj: quince segundos!' },
+          { mood: 'low', say: `Too slow? ${two ? 'The other team plays.' : 'The next team plays.'}`, es: `¿Muy lentos? Juega ${two ? 'el otro equipo' : 'el siguiente equipo'}.` },
+        ] }
+      : { id: 'turn', title: ['The timer', 'El reloj'], beats: [
+          { mood: 'hype', say: 'Start the timer!', es: '¡Arranca el reloj!' },
+          { say: 'You have fifteen seconds to choose a word.', es: 'Tienes quince segundos para elegir una palabra.' },
+        ] },
+    { id: 'pick', title: ['Tap a word', 'Toca una palabra'], pad: 0.12, beats: [
+      { mood: 'ask', say: 'Read the words. Which one looks strange?', es: 'Lee las palabras. ¿Cuál se ve rara?' },
+      { mood: 'hype', say: 'Tap it!', es: '¡Tócala!' },
+    ] },
+    { id: 'hit', title: ['An impostor!', '¡Una impostora!'], beats: [
+      { mood: 'hype', say: 'Yes! An impostor!', es: '¡Sí! ¡Una impostora!' },
+      { mood: 'hype', say: `One hundred points for ${many ? 'your team' : 'you'}!`, es: `¡Cien puntos para ${many ? 'tu equipo' : 'ti'}!` },
+      { say: 'This one copies a real word.', es: 'Esta imita una palabra real.' },
+    ] },
+    { id: 'miss', title: ['A real word', 'Una palabra real'], pad: 0.5, beats: [
+      { mood: 'low', say: 'But be careful!', es: '¡Pero cuidado!' },
+      { say: 'A real word? You lose fifty points.', es: '¿Una palabra real? Pierdes cincuenta puntos.' },
+      { mood: 'hype', say: 'But you learn it: in Spanish, and with synonyms!', es: '¡Pero la aprendes: en español y con sinónimos!' },
+    ] },
     boards > 1
-      ? { id: 'all', title: ['Next board', 'Siguiente tablero'], min: 8,
-          say: 'Find all the impostors to finish the board. On the next board, they look even more like real words.',
-          es: 'Encuentren todas las impostoras para terminar el tablero. En el siguiente, se parecen aún más a palabras reales.' }
-      : { id: 'all', title: ['Finish the board', 'Terminar el tablero'], min: 6,
-          say: 'Find all the impostors to finish the board.',
-          es: 'Encuentren todas las impostoras para terminar el tablero.' },
-    { id: 'win', title: ['The podium', 'El podio'], pad: 1.4,
-      say: `${many ? 'At the end, the team with the most points wins.' : 'At the end, you see your points on the podium.'} Are you ready? Let's play!`,
-      es: `${many ? 'Al final, gana el equipo con más puntos.' : 'Al final, ves tus puntos en el podio.'} ¿Listos? ¡A jugar!` },
+      ? { id: 'all', title: ['Next board', 'Siguiente tablero'], min: 5.6, beats: [
+          { say: 'Find all the impostors to finish the board.', es: 'Encuentren todas las impostoras para terminar el tablero.', gap: 0.3 },
+          { mood: 'low', say: 'On the next one, they look even more real!', es: 'En el siguiente, ¡parecen aún más reales!' },
+        ] }
+      : { id: 'all', title: ['Finish the board', 'Terminar el tablero'], min: 4.4, beats: [
+          { say: 'Find all the impostors, and you finish the board!', es: 'Encuentren todas las impostoras y ¡terminan el tablero!' },
+        ] },
+    { id: 'win', title: ['The podium', 'El podio'], min: 4.2, pad: 0.9, beats: [
+      { mood: 'hype', say: many ? 'The team with the most points wins!' : 'At the end, you see your points on the podium!', es: many ? '¡Gana el equipo con más puntos!' : '¡Al final, ves tus puntos en el podio!' },
+      { mood: 'hype', say: "Ready? Let's play!", es: '¿Listos? ¡A jugar!' },
+    ] },
   ];
 }

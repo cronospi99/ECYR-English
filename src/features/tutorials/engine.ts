@@ -4,14 +4,16 @@
 
    The voice is always the app's default one (Ava, Microsoft neural, through /api/tts), whatever voice each
    person picked in their profile. It never changes to the device's voice: if Ava is not available, the tutorial
-   goes on with its captions and says so. Recordings stay in this device's cache after the first time. */
+   goes on with its captions and says so. Recordings stay in this device's cache after the first time.
+
+   Each phrase is its own recording, said in its own mood, and the silence that the service leaves around it is
+   cut: the pauses are the script's, not the recording's. */
 import { fetchTtsBlob, presignTts } from '@/lib/tts/edge';
 import { defaultPersonaFor } from '@/lib/tts/voices';
-import { LEAD, layout, remap, type Layout, type Step } from './timeline';
+import { voiced } from './voiced';
+import { MOODS, layout, remap, type Beat, type Layout, type Step } from './timeline';
 
 export const NARRATOR = defaultPersonaFor(null, 'en-US');
-/** A little slower than normal: many students are beginners. */
-const RATE = -10;
 /** How long "Play" waits for the recordings before starting with what there is. */
 const PATIENCE_MS = 20_000;
 
@@ -27,11 +29,13 @@ export interface Snapshot {
 }
 
 type AC = typeof AudioContext;
+/** A recording and the part of it with voice. */
+interface Clip { buf: AudioBuffer; from: number; dur: number }
 
 export class TutorialEngine {
   private ctx: AudioContext | null = null;
   private out: GainNode | null = null;
-  private clips: (AudioBuffer | undefined)[];
+  private clips: (Clip | undefined)[][];
   private nodes: AudioBufferSourceNode[] = [];
   private fns = new Set<() => void>();
   private snap: Snapshot;
@@ -44,14 +48,15 @@ export class TutorialEngine {
   private resumeAfterScrub = false;
 
   constructor(readonly steps: readonly Step[]) {
-    this.clips = steps.map(() => undefined);
-    this.snap = { status: 'idle', layout: this.measure(), ready: 0, count: steps.length, silent: false };
+    this.clips = steps.map((s) => s.beats.map(() => undefined));
+    this.snap = { status: 'idle', layout: this.measure(), ready: 0, count: this.clips.flat().length, silent: false };
   }
 
   getSnapshot = () => this.snap;
   subscribe = (f: () => void) => { this.fns.add(f); return () => void this.fns.delete(f); };
   private set(p: Partial<Snapshot>) { this.snap = { ...this.snap, ...p }; this.fns.forEach((f) => f()); }
-  private measure() { return layout(this.steps, this.clips.map((c) => c?.duration), 1 + RATE / 100); }
+  private measure() { return layout(this.steps, this.clips.map((row) => row.map((c) => c?.dur))); }
+  private missing() { return this.clips.some((row) => row.some((c) => !c)); }
 
   // ------------------------------------------------------------- recordings
   private context(): AudioContext | null {
@@ -76,29 +81,31 @@ export class TutorialEngine {
     return this.pending;
   }
   private async fetchAll() {
-    const todo = this.steps.map((s, i) => ({ s, i })).filter(({ i }) => !this.clips[i]);
+    const todo = this.steps.flatMap((s, i) => s.beats.map((b, j) => ({ b, i, j }))).filter(({ i, j }) => !this.clips[i]![j]);
     if (!todo.length) return;
-    presignTts(todo.map(({ s }) => ({ text: s.say, voice: NARRATOR.edge, rate: RATE })));
-    const one = async ({ s, i }: (typeof todo)[number]) => {
+    const how = (b: Beat) => MOODS[b.mood ?? 'say'];
+    presignTts(todo.map(({ b }) => ({ text: b.say, voice: NARRATOR.edge, ...how(b) })));
+    const one = async ({ b, i, j }: (typeof todo)[number]) => {
       try {
-        const blob = await fetchTtsBlob(s.say, NARRATOR.edge, RATE);
+        const blob = await fetchTtsBlob(b.say, NARRATOR.edge, how(b).rate, how(b).pitch);
         const c = this.context();
         if (!c) return;
-        this.clips[i] = await c.decodeAudioData(await blob.arrayBuffer());
+        const buf = await c.decodeAudioData(await blob.arrayBuffer());
+        this.clips[i]![j] = { buf, ...voiced(buf.getChannelData(0), buf.sampleRate) };
         this.relayout();
       } catch { /* this sentence stays as a caption */ }
     };
-    // Four at a time, the first sentences first.
+    // Six at a time, the first phrases first.
     const queue = [...todo];
-    await Promise.all(Array.from({ length: 4 }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await one(x); }));
-    this.set({ silent: this.clips.some((c) => !c) });
+    await Promise.all(Array.from({ length: 6 }, async () => { for (let x = queue.shift(); x; x = queue.shift()) await one(x); }));
+    this.set({ silent: this.missing() });
   }
   /** A real length arrived: stay on the same moment of the same step. */
   private relayout() {
     const from = this.snap.layout, t = this.time(), to = this.measure();
     this.at = remap(from, to, t);
     const playing = this.snap.status === 'playing';
-    this.set({ layout: to, ready: this.clips.filter(Boolean).length });
+    this.set({ layout: to, ready: this.clips.flat().filter(Boolean).length });
     if (playing) this.start(this.at);
   }
 
@@ -132,16 +139,16 @@ export class TutorialEngine {
     this.at = t;
     this.mark = this.read();
     if (!c || !this.out || !this.audioClock) return;
-    this.clips.forEach((buf, i) => {
-      if (!buf) return;
-      const from = l.start[i]! + LEAD, skip = Math.max(0, t - from);
-      if (skip >= buf.duration) return;
+    this.clips.forEach((row, i) => row.forEach((clip, j) => {
+      if (!clip) return;
+      const { at } = l.beats[i]![j]!, skip = Math.max(0, t - at);
+      if (skip >= clip.dur) return;
       const n = c.createBufferSource();
-      n.buffer = buf;
+      n.buffer = clip.buf;
       n.connect(this.out!);
-      n.start(this.mark + Math.max(0, from - t), skip);
+      n.start(this.mark + Math.max(0, at - t), clip.from + skip, clip.dur - skip);
       this.nodes.push(n);
-    });
+    }));
   }
 
   // --------------------------------------------------------------- controls
@@ -153,12 +160,12 @@ export class TutorialEngine {
     const run = ++this.run;
     const c = this.context();
     const awake = c && c.state !== 'running' ? Promise.race([c.resume().catch(() => undefined), wait(600)]) : Promise.resolve();
-    const missing = this.clips.some((b) => !b);
+    const missing = this.missing();
     if (missing || (c && c.state !== 'running')) this.set({ status: 'loading' });
     void Promise.all([awake, missing ? Promise.race([this.load(), wait(PATIENCE_MS)]) : undefined]).then(() => {
       if (run !== this.run) return;
       // The browser still refuses sound (it did not count the tap): wait for the big Play button.
-      if (c && c.state !== 'running' && this.clips.some(Boolean)) return this.set({ status: 'paused' });
+      if (c && c.state !== 'running' && this.clips.flat().some(Boolean)) return this.set({ status: 'paused' });
       this.start(this.at);
       this.set({ status: 'playing' });
     });

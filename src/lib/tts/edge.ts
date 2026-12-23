@@ -112,7 +112,8 @@ const MEM_MAX = 240;
 const mem = new Map<string, string>();
 const inflight = new Map<string, Promise<string>>();
 const sigs = new Map<string, string>();
-const keyOf = (text: string, voice: string, rate: number) => `${voice}|${rate}|${text}`;
+/** The pitch only shows when there is one, so the clips saved before it existed keep their name. */
+const keyOf = (text: string, voice: string, rate: number, pitch = 0) => `${voice}|${rate}${pitch ? `|${pitch}Hz` : ''}|${text}`;
 
 function remember(key: string, url: string) {
   mem.delete(key);
@@ -157,7 +158,7 @@ async function toDisk(hash: string, blob: Blob) {
 
 interface Pending {
   key: string;
-  item: { t: string; v: string; r: number };
+  item: { t: string; v: string; r: number; p?: number };
   resolve: (s: string) => void;
   reject: (e: Error) => void;
 }
@@ -230,9 +231,9 @@ export function peekTts(text: string, voice: string, rate = 0): string | null {
   return mem.get(keyOf(normalizeText(text), voice, rate)) ?? null;
 }
 
-async function download(text: string, voice: string, rate: number, key: string): Promise<Blob> {
-  const s = await signature(key, { t: text, v: voice, r: rate });
-  const url = `${ENDPOINT}?${new URLSearchParams({ v: voice, r: String(rate), p: '0', t: text, s })}`;
+async function download(text: string, voice: string, rate: number, key: string, pitch = 0): Promise<Blob> {
+  const s = await signature(key, { t: text, v: voice, r: rate, p: pitch });
+  const url = `${ENDPOINT}?${new URLSearchParams({ v: voice, r: String(rate), p: String(pitch), t: text, s })}`;
   const r = await fetch(url).catch(() => null);
   if (!r || !r.ok) {
     const code = r ? await errorCode(r) : 'network';
@@ -247,11 +248,11 @@ async function download(text: string, voice: string, rate: number, key: string):
   return blob;
 }
 
-/** The audio of one chunk as a Blob: Cache Storage → /api/tts (CDN). For assembling longer recordings. */
-export async function fetchTtsBlob(rawText: string, voice: string, rate = 0): Promise<Blob> {
+/** The audio of one chunk as a Blob: Cache Storage → /api/tts (CDN). For assembling longer recordings. `pitch` in Hz (±20). */
+export async function fetchTtsBlob(rawText: string, voice: string, rate = 0, pitch = 0): Promise<Blob> {
   const text = normalizeText(rawText);
   if (!text || text.length > TTS_MAX_CHARS) throw new TtsUnavailable('too_long');
-  const key = keyOf(text, voice, rate);
+  const key = keyOf(text, voice, rate, pitch);
   const hash = await sha256Hex(key);
   const cached = hash ? await fromDisk(hash) : null;
   if (cached) return cached;
@@ -259,7 +260,7 @@ export async function fetchTtsBlob(rawText: string, voice: string, rate = 0): Pr
     logOnce(edgeIssue() ?? 'en pausa');
     throw new TtsUnavailable('unavailable');
   }
-  const blob = await download(text, voice, rate, key);
+  const blob = await download(text, voice, rate, key, pitch);
   if (hash) void toDisk(hash, blob);
   return blob;
 }
@@ -284,13 +285,13 @@ export function fetchTts(rawText: string, voice: string, rate = 0): Promise<stri
 }
 
 /** Signs, in one request, every chunk of a text that is not in memory yet (playback then needs no more round trips to sign). */
-export function presignTts(items: { text: string; voice: string; rate: number }[]): void {
+export function presignTts(items: { text: string; voice: string; rate: number; pitch?: number }[]): void {
   if (!edgeAvailable()) return;
   for (const it of items) {
     const text = normalizeText(it.text);
-    const key = keyOf(text, it.voice, it.rate);
+    const key = keyOf(text, it.voice, it.rate, it.pitch);
     if (!text || text.length > TTS_MAX_CHARS || mem.has(key) || sigs.has(key)) continue;
-    signature(key, { t: text, v: it.voice, r: it.rate }).catch(() => undefined);
+    signature(key, { t: text, v: it.voice, r: it.rate, p: it.pitch ?? 0 }).catch(() => undefined);
   }
 }
 

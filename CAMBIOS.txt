@@ -8,6 +8,26 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — TUTORIALES: RITMO MÁS ÁGIL Y AVA MÁS DINÁMICA
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Los dos tutoriales (Two Truths y Too Good to Be True) dicen lo mismo
+    con frases cortas: preguntas, avisos y celebraciones, en vez de leer
+    párrafos. Duran cerca de una cuarta parte menos.
+  • Ava sigue siendo la misma voz. Antes hablaba un 10 % más lento de lo
+    normal; ahora habla a su velocidad natural, y cada frase tiene su tono:
+    más viva al celebrar, más baja y pausada en el suspenso.
+  • Se recorta el silencio que traía cada grabación, así las frases se
+    enlazan como en una conversación.
+  • Cada acción cae en su frase: la esfera se rompe cuando Ava lo dice, el
+    dedo toca la palabra al decir «Tap it!», etc.
+  • Los subtítulos van frase por frase y cada palabra se ilumina al sonar.
+  • La barra, la pausa y el reinicio siguen llevando voz y dibujo juntos.
+
+
+======================================================================
 DICIEMBRE 2026 — TUTORIALES ANIMADOS (TWO TRUTHS Y TOO GOOD TO BE TRUE)
 ======================================================================
 
