@@ -3,19 +3,20 @@
    sphere on the projector; the sphere lights up, spins and breaks into all of one student's sentences,
    and the class marks the lies (+100 for each lie found, −50 for each truth marked). Teacher: /truths/host. Students: /truths/join. */
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, GraduationCap, Lock, LogIn, Play, RotateCcw, Smartphone } from 'lucide-react';
 import { useAuth } from '@/store/auth';
 import { makeId, relayConfigured } from '@/lib/relay';
 import { t, useGameLang } from '@/lib/gameLang';
 import { GameLangToggle } from '@/components/GameLangToggle';
-import { TruthsClient, TruthsHost, cleanName } from './live';
+import { LIMITS, TruthsClient, TruthsHost, cleanName } from './live';
 import { HostScreen } from './Host';
 import { PhoneScreen } from './Phone';
 import { Btn, LIE, Logo, Shell, TRUTH } from './ui';
 import { unlock } from './audio';
 import { SphereView } from './SphereView';
 import { Mascot } from './Mascot';
+import { TruthsTutorial } from './TruthsTutorial';
 import { enterFullscreen } from '@/components/game/GameStage';
 
 if (import.meta.env.DEV) (window as unknown as { __auth: unknown }).__auth = useAuth; // dev only: lets browser tests act as a teacher
@@ -29,6 +30,7 @@ export default function TruthsApp() {
     <Routes>
       <Route index element={<Home />} />
       <Route path="host" element={<Teacher><HostRoute /></Teacher>} />
+      <Route path="tutorial" element={<TutorialRoute />} />
       <Route path="join" element={<Join />} />
       <Route path="join/:code" element={<Join />} />
       <Route path="play/:code" element={<PlayRoute />} />
@@ -63,6 +65,7 @@ function Home() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link to="/truths/join"><Btn className="h-14 px-7 text-[18px]"><Smartphone size={20} /> {t('Join with a code', 'Entrar con un código')}</Btn></Link>
             {role === 'teacher' && <Link to="/truths/host" onClick={() => enterFullscreen()}><Btn tone="green" className="h-14 px-7 text-[18px]"><GraduationCap size={20} /> {t('Open a room', 'Abrir una sala')}</Btn></Link>}
+            {role === 'teacher' && <Link to="/truths/tutorial"><Btn tone="talk" className="h-14 px-6 text-[16px]"><Play size={19} /> {t('Show tutorial', 'Mostrar tutorial')}</Btn></Link>}
           </div>
           <div className="tt-mono flex gap-5 text-[24px]">
             <span style={{ color: TRUTH }}>+100 {t('find the lie', 'encuentra la mentira')}</span>
@@ -76,6 +79,16 @@ function Home() {
       </div>
     </Center>
   );
+}
+
+/* ------------------------------------------------------------------ tutorial on its own (no room open) */
+function TutorialRoute() {
+  const nav = useNavigate();
+  const [q] = useSearchParams();
+  useEffect(ready, []);
+  // ?truths=3&lies=2 shows it for other settings; in a room it always uses the room's
+  const num = (k: 'truths' | 'lies' | 'voteS', d: number) => { const n = Math.round(Number(q.get(k) ?? d)); return Number.isFinite(n) ? Math.max(LIMITS[k][0], Math.min(LIMITS[k][1], n)) : d; };
+  return <Shell><TruthsTutorial truths={num('truths', 2)} lies={num('lies', 1)} voteS={num('voteS', 30)} onClose={() => nav('/truths')} /></Shell>;
 }
 
 /* ------------------------------------------------------------------ teacher gate */

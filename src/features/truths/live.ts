@@ -94,6 +94,8 @@ export class TruthsHost {
   /** When the current clock ends (ms epoch, 0 = none). */
   endsAt = 0;
   hold = false;
+  /** The tutorial is on the big screen: the sphere waits for it to close before lighting up by itself. */
+  showing = false;
   /** When the discussion started (ms epoch, 0 = none). */
   discussAt = 0;
   onDiscuss: ((on: boolean) => void) | null = null;
@@ -320,7 +322,7 @@ export class TruthsHost {
     else if (this.phase === 'write' && this.autoIgnite && now >= this.autoIgnite) this.ignite();
     if (this.phase === 'write') {
       const on = this.online;
-      const ready = on.length >= 2 && on.every((p) => p.sentAt);
+      const ready = !this.showing && on.length >= 2 && on.every((p) => p.sentAt);
       if (ready && !this.autoIgnite) this.autoIgnite = now + 3500;
       if (!ready) this.autoIgnite = 0;
     }

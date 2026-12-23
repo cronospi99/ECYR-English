@@ -27,6 +27,7 @@ export function ModuleFrame({
   immersive = false,
   landscape = false,
   onGameMessage,
+  onTutorial,
   postRef,
 }: {
   src: string;
@@ -39,6 +40,8 @@ export function ModuleFrame({
   landscape?: boolean;
   /** Live class games (Taxi Rush LIVE): messages the game sends with `source: 'ecyr-taxi-live'` (same origin only). */
   onGameMessage?: (data: Record<string, unknown>) => void;
+  /** The game's "Show tutorial" button: what it sent, and what to call when the tutorial closes. */
+  onTutorial?: (data: Record<string, unknown>, closed: () => void) => void;
   /** Filled with a function that posts a message to the game (`{ source: 'ecyr-taxi-live', ... }`); null while unmounted. */
   postRef?: React.MutableRefObject<((msg: Record<string, unknown>) => void) | null>;
 }) {
@@ -82,6 +85,8 @@ export function ModuleFrame({
   // another page of the platform (`navigate`), or, in the live class games, talks to the page.
   const onGameMsg = useRef(onGameMessage);
   onGameMsg.current = onGameMessage;
+  const onTut = useRef(onTutorial);
+  onTut.current = onTutorial;
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.source !== frame.current?.contentWindow) return;
@@ -91,6 +96,13 @@ export function ModuleFrame({
       if (d.type === 'navigate' && typeof d.to === 'string' && /^\/[a-z0-9/_-]*$/i.test(d.to)) {
         if (document.fullscreenElement) void document.exitFullscreen();
         navigate(d.to);
+        return;
+      }
+      if (d.type === 'tutorial') {
+        onTut.current?.(d as Record<string, unknown>, () => {
+          frame.current?.focus();
+          frame.current?.contentWindow?.postMessage({ source: 'ecyr-app', type: 'tutorial-closed' }, window.location.origin);
+        });
         return;
       }
       if (d.type !== 'exit') return;

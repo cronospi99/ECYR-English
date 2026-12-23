@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { ModuleFrame } from '@/components/learning/ModuleFrame';
 import { moduleBySlug } from '@/content/catalog';
 import { useProgress } from '@/store/progress';
 import { useAuth } from '@/store/auth';
 import { TRACKED_GAMES } from '@/store/games';
+import { GameTutorial } from '@/features/tutorials/GameTutorial';
 import NotFound from '../NotFound';
 
 /** Team games that can also be played by one learner (they report 'solo' then). */
@@ -19,6 +20,7 @@ export default function PlayerPage() {
   const m = moduleBySlug(slug);
   const playGame = useProgress((s) => s.playGame);
   const role = useAuth((s) => s.profile?.role);
+  const [tutorial, setTutorial] = useState<{ data: Record<string, unknown>; closed: () => void } | null>(null);
 
   useEffect(() => {
     // Games that report results are counted by the bridge (src/lib/gameBridge.ts).
@@ -38,5 +40,10 @@ export default function PlayerPage() {
   // A join QR (e.g. Da World's class room) lands here as /play/<slug>#join=CODE: the code goes on to the game.
   const join = /^#join=[A-Za-z0-9]{4,8}$/.test(location.hash) ? location.hash : '';
   const src = `${m.src}?v=${__BUILD_ID__}${SOLO_CAPABLE.has(m.slug) && role !== 'teacher' ? '&mode=solo' : ''}${join}`;
-  return <ModuleFrame src={src} title={m.title} backTo={backTo} accent={m.accent} immersive={m.kind === 'game'} landscape={LANDSCAPE.has(m.slug)} />;
+  return (
+    <>
+      <ModuleFrame src={src} title={m.title} backTo={backTo} accent={m.accent} immersive={m.kind === 'game'} landscape={LANDSCAPE.has(m.slug)} onTutorial={(data, closed) => setTutorial({ data, closed })} />
+      {tutorial && <GameTutorial slug={m.slug} data={tutorial.data} onClose={() => { setTutorial(null); tutorial.closed(); }} />}
+    </>
+  );
 }
