@@ -10,7 +10,8 @@ import { Loader2, Pause, Play, RotateCcw, VolumeX, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { t as tr, tx, useGameLang } from '@/lib/gameLang';
 import { NARRATOR, TutorialEngine } from './engine';
-import { clockAt, locate, type Clock, type Layout, type Step } from './timeline';
+import { bump, clamp01, easeBack } from './kit';
+import { beatAt, clockAt, locate, type Clock, type Layout, type Step } from './timeline';
 
 export interface SceneProps {
   c: Clock;
@@ -81,6 +82,9 @@ export function Tutorial({ steps, Scene, theme, title, label, className, onClose
   const live = snap.status === 'playing' || snap.status === 'loading';
   const reduced = useMemo(() => matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const c = clockAt(steps, l, time, reduced);
+  // the phrase that sounds: its words light up as they are said, and the picture leans in on the exciting ones
+  const beat = beatAt(l, i, time), said = l.beats[i]![beat]!;
+  const punch = !reduced && step.beats[beat]!.mood === 'hype' ? bump((time - said.at) / 0.55) : 0;
 
   const onKey = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -108,12 +112,16 @@ export function Tutorial({ steps, Scene, theme, title, label, className, onClose
           <div className="min-w-0 flex-1">{title}</div>
           <button type="button" className="tu-btn" onClick={() => close.current()} data-testid="tutorial-close"><X size={20} strokeWidth={3} /> <span>{tr('Close', 'Cerrar')}</span></button>
         </header>
-        <Stage>{(size) => <Scene c={c} {...size} />}</Stage>
+        <Stage zoom={1 + 0.022 * punch}>{(size) => <Scene c={c} {...size} />}</Stage>
         <div className="shrink-0 px-3 pb-3 md:px-6 md:pb-5">
           <div className="mx-auto max-w-[1500px]">
-            {/* every caption shares one place: the longest one sets the height, so the drawing never jumps */}
+            {/* every phrase shares one place: the longest one sets the height, so the drawing never jumps */}
             <div className="tu-cap">
-              {steps.map((s) => <p key={s.id} aria-hidden={s !== step} className={s === step ? undefined : 'invisible'} data-testid={s === step ? 'tutorial-caption' : undefined}>{lang === 'es' ? s.es : s.say}</p>)}
+              {steps.map((s, si) => s.beats.map((b, bi) => {
+                const on = si === i && bi === beat, text = lang === 'es' ? b.es : b.say;
+                return on ? <Caption key={`${s.id}${bi}`} text={text} t={reduced ? 9 : time - said.at} dur={said.dur} />
+                  : <p key={`${s.id}${bi}`} aria-hidden className="invisible">{text}</p>;
+              }))}
             </div>
             <div className="tu-panel">
               <div className="flex shrink-0 items-center gap-2">
@@ -138,8 +146,23 @@ export function Tutorial({ steps, Scene, theme, title, label, className, onClose
   );
 }
 
-/** Scales the fixed-size drawing to the space there is, wide or tall. */
-function Stage({ children }: { children: (s: { wide: boolean; W: number; H: number }) => ReactNode }) {
+/** The phrase of the moment: it pops in, and each word lights up when the narrator gets to it (by its share of letters). */
+function Caption({ text, t, dur }: { text: string; t: number; dur: number }) {
+  const words = text.split(' '), full = text.length + 1, k = t / Math.max(0.3, dur * 0.94);
+  let before = 0;
+  return (
+    <p data-testid="tutorial-caption" style={{ transform: `scale(${0.9 + 0.1 * easeBack(clamp01(t / 0.24))})` }}>
+      {words.map((w, i) => {
+        const at = before / full;
+        before += w.length + 1;
+        return <span key={i} style={{ opacity: 0.5 + 0.5 * clamp01((k - at) * dur * 9 + 0.6) }}>{w}{i < words.length - 1 ? ' ' : ''}</span>;
+      })}
+    </p>
+  );
+}
+
+/** Scales the fixed-size drawing to the space there is, wide or tall. `zoom` is the camera's. */
+function Stage({ zoom, children }: { zoom: number; children: (s: { wide: boolean; W: number; H: number }) => ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
@@ -156,7 +179,7 @@ function Stage({ children }: { children: (s: { wide: boolean; W: number; H: numb
     <div ref={box} className="relative min-h-0 flex-1 overflow-hidden" data-testid="tutorial-stage">
       {size && k > 0 && (
         <div inert aria-hidden className="absolute top-0 left-0 origin-top-left overflow-hidden select-none" style={{ width: W, height: H, transform: `translate(${(size.w - W * k) / 2}px, ${(size.h - H * k) / 2}px) scale(${k})` }}>
-          {children({ wide, W, H })}
+          <div className="absolute inset-0" style={{ transform: zoom === 1 ? undefined : `scale(${zoom})` }}>{children({ wide, W, H })}</div>
         </div>
       )}
     </div>

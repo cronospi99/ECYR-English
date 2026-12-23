@@ -8,6 +8,7 @@ import { createJiti } from 'jiti';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { '@': path.join(ROOT, 'src') } });
 const T = await jiti.import(path.join(ROOT, 'src/features/tutorials/timeline.ts'));
+const EN = await jiti.import(path.join(ROOT, 'src/features/tutorials/voiced.ts'));
 const TR = await jiti.import(path.join(ROOT, 'src/features/truths/tutorialScript.ts'));
 const TG = await jiti.import(path.join(ROOT, 'src/features/tutorials/tgtbtScript.ts'));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -26,16 +27,21 @@ for (let truths = 2; truths <= 6; truths++) for (let lies = 1; lies <= 3; lies++
 for (const n of [1, 2, 3, 4]) for (const boards of [1, 3]) scripts.push([`tgtbt ${n} teams, ${boards} boards`, TG.tgtbtSteps({ teams: Array.from({ length: n }, (_, i) => `Team ${i}`), boards, fakes: 3, next: 5, solo: false })]);
 for (const [name, steps] of scripts) {
   ok(new Set(steps.map((s) => s.id)).size === steps.length, `${name}: step ids are unique`);
-  ok(steps.every((s) => s.say && s.es && s.title[0] && s.title[1] && s.say.length < 420 && !/undefined|NaN/.test(s.say + s.es)), `${name}: every step has voice, caption and title`);
+  const beats = steps.flatMap((s) => s.beats);
+  ok(steps.every((s) => s.title[0] && s.title[1] && s.beats.length) && beats.every((b) => b.say && b.es && !/undefined|NaN/.test(b.say + b.es)), `${name}: every step has voice, caption and title`);
+  ok(beats.every((b) => b.say.split(' ').length <= 12), `${name}: short phrases`);
+  ok(new Set(beats.map((b) => b.mood ?? 'say')).size >= 3, `${name}: the voice changes its mood`);
   const l = T.layout(steps, []);
-  ok(l.total > 35 && l.total < 130, `${name}: a mini tutorial (${l.total.toFixed(0)} s)`);
+  ok(l.total > 30 && l.total < 80, `${name}: a mini tutorial (${l.total.toFixed(0)} s)`);
 }
 
 // --- timeline: the bar can go anywhere and back
 const steps = TR.truthsSteps({ truths: 2, lies: 1, voteS: 30 });
-const est = T.layout(steps, []), clips = steps.map((_, i) => 2.5 + i * 0.7), real = T.layout(steps, clips);
+const est = T.layout(steps, []), clips = steps.map((s, i) => s.beats.map((_, j) => 1.5 + i * 0.3 + j * 0.2)), real = T.layout(steps, clips);
 ok(est.start.every((s, i) => i === 0 ? s === 0 : near(s, est.start[i - 1] + est.len[i - 1])), 'steps are back to back');
-ok(steps.every((_, i) => real.len[i] >= T.LEAD + clips[i]), 'a step never ends before its recording');
+ok(steps.every((_, i) => { const end = real.beats[i].at(-1); return real.start[i] + real.len[i] >= end.at + end.dur; }), 'a step never ends before its recordings');
+ok(real.beats.flat().every((b, i, all) => !i || b.at >= all[i - 1].at + all[i - 1].dur + 0.05), 'two phrases never sound at once');
+ok(Object.values(T.MOODS).every((m) => Math.abs(m.rate) <= 8 && Math.abs(m.pitch) <= 12), 'the moods never sound sped up nor like somebody else');
 for (let k = 0; k <= 200; k++) {
   const t = (est.total * k) / 200, a = T.locate(est, t), m = T.remap(est, real, t), b = T.locate(real, m);
   ok(near(m, real.start[a.i] + a.k * real.len[a.i], 1e-6) && (b.i === a.i || a.k > 0.999 || a.k < 0.001), `remap keeps the place at ${t.toFixed(1)}`);
@@ -44,7 +50,21 @@ ok(T.locate(est, -5).i === 0 && T.locate(est, 1e6).i === steps.length - 1, 'outs
 const at = (id, k) => { const i = steps.findIndex((s) => s.id === id); return T.clockAt(steps, est, est.start[i] + k * est.len[i]); };
 ok(near(at('vote', 0.5).p('vote'), 0.5) && at('vote', 0.5).p('send') === 1 && at('vote', 0.5).p('talk') === 0, 'progress before, during and after');
 ok(near(at('vote', 0.5).p('vote', 0.4, 0.6), 0.5) && at('vote', 0.1).on('vote') && !at('vote', 0.1).on('points'), 'progress of a stretch');
-ok(near(at('vote', 0.5).t, at('vote', 0.5).t) && T.clockAt(steps, est, 0).p('truths') === 0, 'start');
+{
+  const i = steps.findIndex((s) => s.id === 'vote'), b = est.beats[i][1], c = (k) => T.clockAt(steps, est, b.at + k * b.dur);
+  ok(near(c(0.5).b('vote', 1), 0.5) && c(-0.1).b('vote', 1) === 0 && near(c(1.1).b('vote', 1, 1, 1.2), 0.5) && c(0).b('vote', 9) === 0, 'progress of a phrase');
+  ok(T.beatAt(est, i, b.at + 0.1) === 1 && T.beatAt(est, i, est.start[i]) === 0, 'the phrase of the moment');
+}
+ok( T.clockAt(steps, est, 0).p('truths') === 0, 'start');
+
+// --- the silence around a recording is cut, never the voice
+{
+  const rate = 24000, d = new Float32Array(rate * 3); // 0.3 s of silence, 1.7 s of voice, 1 s of silence
+  for (let i = 0.3 * rate; i < 2 * rate; i++) d[i] = 0.3 * Math.sin(i / 9);
+  const v = EN.voiced(d, rate);
+  ok(v.from > 0.2 && v.from <= 0.3 && v.from + v.dur >= 2 && v.from + v.dur < 2.2, `voiced ${JSON.stringify(v)}`);
+  ok(EN.voiced(new Float32Array(rate), rate).dur === 1, 'a silent recording stays whole');
+}
 
 // --- what the tutorials say = what the games do
 const live = read('src/features/truths/live.ts'), host = read('src/features/truths/Host.tsx');

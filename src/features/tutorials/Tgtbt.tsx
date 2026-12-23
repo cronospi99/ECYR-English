@@ -42,8 +42,8 @@ function dealt(fakes: number): Card[] {
 /* ------------------------------------------------------------------ the scores as the tutorial goes */
 function scores(c: Clock, teams: number, fakes: number): number[] {
   const s = Array.from({ length: teams }, () => 0);
-  if (c.p('hit', 0.06, 0.12) >= 1) s[0]! += HIT;
-  if (c.p('miss', 0.14, 0.18) >= 1) s[1 % teams]! -= MISS;
+  if (c.b('hit', 1, 0, 0.1) >= 1) s[0]! += HIT;
+  if (c.b('miss', 1, 0.5, 0.6) >= 1) s[1 % teams]! -= MISS;
   for (let k = 1; k < fakes; k++) if (c.p('all', foundAt(k, fakes), foundAt(k, fakes) + 0.02) >= 1) s[(k + 1) % teams]! += HIT;
   return s;
 }
@@ -123,15 +123,15 @@ function makeScene(set: TgtbtSet) {
     const step = c.on('all') ? 1 + Array.from({ length: set.fakes - 1 }, (_, k) => c.p('all', foundAt(k + 1, set.fakes), foundAt(k + 1, set.fakes) + 0.03) >= 1).filter(Boolean).length : missOn && swap > 0.5 ? 1 : 0;
     const lit = (i: number) => (many && turnK > 0 ? (i === step % nt ? 1 : 0) * clamp01(turnK) : 0);
     // the clock: starts when the button is pressed
-    const press = c.p('turn', many ? 0.36 : 0.2, many ? 0.46 : 0.34), started = press > 0.5 && !c.on('hit');
-    const secs = c.on('hit') ? TURN_SECS : Math.max(1, Math.round(TURN_SECS - c.p('turn', many ? 0.42 : 0.28, 1) * 4 - c.p('pick') * 5));
+    const press = many ? c.b('turn', 1, 0, 0.3) : c.b('turn', 0, 0.3, 0.9), started = press > 0.5 && !c.on('hit');
+    const secs = c.on('hit') ? TURN_SECS : Math.max(1, Math.round(TURN_SECS - (many ? c.b('turn', 1, 0.3, 2) : c.b('turn', 1)) * 4 - c.p('pick') * 5));
     const left = set.fakes - (c.p('hit', 0, 0.05) >= 1 ? 1 : 0) - Array.from({ length: set.fakes - 1 }, (_, k) => c.p('all', foundAt(k + 1, set.fakes), foundAt(k + 1, set.fakes) + 0.02) >= 1).filter(Boolean).length;
     const win = c.p('win', 0, 0.16);
 
     const openOf = (i: number) => {
       const card = cards[i]!;
       if (i === hitI) return c.p('hit', 0, 0.1);
-      if (i === missI) return c.p('miss', 0.1, 0.2);
+      if (i === missI) return c.b('miss', 1, 0.05, 0.3);
       return card.fake ? c.p('all', foundAt(card.n, set.fakes) - 0.02, foundAt(card.n, set.fakes) + 0.05) : 0;
     };
     // the hand: the timer's button → reads a few words → the impostor; later the real word
@@ -139,17 +139,17 @@ function makeScene(set: TgtbtSet) {
     let hand: { x: number; y: number; o: number; press: number } | null = null;
     const path = [timerAt, centre(1), centre(4), centre(hitI)];
     if (c.on('turn') && c.p('hit', 0, 0.16) < 1) {
-      const go = c.p('pick', 0, 0.82) * (path.length - 1), k = Math.min(path.length - 2, Math.floor(go)), a = path[k]!, b = path[k + 1]!, m = easeInOut(ramp(go - k, 0.15, 0.85));
-      const inn = easeOut(c.p('turn', many ? 0.2 : 0.04, many ? 0.36 : 0.2));
-      hand = { x: lerp(a.x, b.x, m) + (1 - inn) * 160, y: lerp(a.y, b.y, m) + (1 - inn) * 160, o: Math.min(inn, 1 - c.p('hit', 0.06, 0.16)), press: c.on('pick') ? c.p('pick', 0.86, 1) : press };
-    } else if (missOn && c.p('miss', 0, 0.28) < 1) {
-      const m = easeOut(c.p('miss', 0, 0.09)), p = centre(missI);
-      hand = { x: p.x + (1 - m) * 200, y: p.y + (1 - m) * 200, o: Math.min(m * 2, 1 - c.p('miss', 0.2, 0.28), 1), press: c.p('miss', 0.08, 0.18) };
+      const go = c.b('pick', 0, 0, 1.05) * (path.length - 1), k = Math.min(path.length - 2, Math.floor(go)), a = path[k]!, b = path[k + 1]!, m = easeInOut(ramp(go - k, 0.15, 0.85));
+      const inn = easeOut(many ? c.b('turn', 0, 0.35, 1.1) : c.p('turn', 0.02, 0.14));
+      hand = { x: lerp(a.x, b.x, m) + (1 - inn) * 160, y: lerp(a.y, b.y, m) + (1 - inn) * 160, o: Math.min(inn, 1 - c.p('hit', 0.06, 0.16)), press: c.on('pick') ? c.b('pick', 1, 0, 0.8) : press };
+    } else if (missOn && c.b('miss', 1, 0.35, 0.6) < 1) {
+      const m = easeOut(c.b('miss', 0, 0, 0.7)), p = centre(missI);
+      hand = { x: p.x + (1 - m) * 200, y: p.y + (1 - m) * 200, o: Math.min(m * 2, 1 - c.b('miss', 1, 0.35, 0.6), 1), press: c.b('miss', 0, 0.75, 1.5) };
     }
     const hoverOf = (i: number) => { if (!hand || !c.on('pick') || c.on('hit')) return 0; const p = centre(i); return Math.abs(hand.x - p.x) < cw * 0.42 && Math.abs(hand.y - p.y) < ch * 0.42 ? 1 : 0; };
     // while the narrator explains impostors, a searchlight goes over the board
-    const scan = c.p('board', 0.42, 0.95);
-    const hitK = c.p('hit', 0.14, 0.28) * (1 - c.p('hit', 0.96, 1)), missK = c.p('miss', 0.24, 0.36) * (1 - c.p('miss', 0.97, 1));
+    const scan = c.p('board', 0.36, 0.97);
+    const hitK = c.p('hit', 0.1, 0.22) * (1 - c.p('hit', 0.96, 1)), missK = c.b('miss', 1, 0.45, 0.75) * (1 - c.p('miss', 0.97, 1));
     const doneK = c.p('all', 0.44, 0.52) * (1 - (set.boards > 1 ? c.p('all', 0.6, 0.66) : 0)) * (1 - win);
 
     // the result covers exactly the last row (wide) or the timer (tall): no half words behind it
@@ -161,7 +161,7 @@ function makeScene(set: TgtbtSet) {
           {/* the game's bar */}
           <div className="absolute flex items-center justify-center gap-3" style={{ left: 0, right: 0, top: wide ? 14 : 6, height: 50, fontWeight: 800, fontSize: wide ? 21 : 18, letterSpacing: '.06em', textTransform: 'uppercase', ...appear(c.p('board', 0, 0.1), { y: -30 }) }}>
             <span style={{ border: `2px solid ${C.line}`, background: C.card, borderRadius: 99, padding: '8px 18px' }}>Board {secondK > 0.5 ? 2 : 1} of {set.boards}</span>
-            <span style={{ background: C.red, borderRadius: 99, padding: '9px 20px', transform: `scale(${1 + 0.12 * bump(c.p('board', 0.36, 0.56))})`, boxShadow: `0 0 ${50 * bump(c.p('board', 0.36, 0.56))}px ${C.red}` }}>{secondK > 0.5 ? set.next : left} of {secondK > 0.5 ? set.next : set.fakes} impostors left</span>
+            <span style={{ background: C.red, borderRadius: 99, padding: '9px 20px', transform: `scale(${1 + 0.12 * bump(c.b('board', 2, 0, 0.5))})`, boxShadow: `0 0 ${50 * bump(c.b('board', 2, 0, 0.5))}px ${C.red}` }}>{secondK > 0.5 ? set.next : left} of {secondK > 0.5 ? set.next : set.fakes} impostors left</span>
           </div>
 
           {/* teams and timer */}
@@ -185,7 +185,7 @@ function makeScene(set: TgtbtSet) {
           <div className="absolute" style={{ left: bx, top: by, width: bw, height: bh, display: 'grid', gridTemplateColumns: `repeat(4, ${cw}px)`, gap }}>
             {cards.map((card, i) => {
               const s = secondK > 0 ? c.p('all', 0.62 + i * 0.008, 0.7 + i * 0.008) : 0;
-              const open = openOf(i), sel = i === hitI ? bump(c.p('pick', 0.86, 1)) + hitK : i === missI ? bump(c.p('miss', 0.08, 0.2)) + missK : 0;
+              const open = openOf(i), sel = i === hitI ? bump(c.b('pick', 1, 0, 1)) + hitK : i === missI ? bump(c.b('miss', 0, 0.75, 1.6)) + missK : 0;
               return (
                 <div key={i} style={{ transform: s > 0 && s < 1 ? `scaleX(${Math.max(0.02, Math.abs(Math.cos(s * Math.PI)))})` : undefined, position: 'relative', zIndex: sel > 0 ? 3 : 1 }}>
                   <BoardCard card={card} second={s > 0.5 ? { w: board2[i]! } : null} c={c} w={cw} h={ch} i={i} state={{ open, hover: hoverOf(i), sel: clamp01(sel) }} />
@@ -202,7 +202,7 @@ function makeScene(set: TgtbtSet) {
           {/* what each tap did */}
           {hitK > 0 && <Result k={hitK} good {...note} title={<><Siren size={42} color={C.red} strokeWidth={2.6} /> Impostor caught! <b style={{ color: C.green }}>+{HIT}</b></>}>“{FAKE1[0]!.w}” is not a real word: it imitates “<b style={{ color: C.gold }}>{FAKE1[0]!.like}</b>”.</Result>}
           {missK > 0 && <Result k={missK} good={false} {...note} title={<>“{REAL[0]!.w}” is a real word! <b style={{ color: '#ff8f9b' }}>−{MISS}</b></>}>
-            <span style={{ opacity: c.p('miss', 0.5, 0.6) }}>In Spanish: <b style={{ color: C.gold }}>{REAL[0]!.es}</b></span> <span style={{ opacity: c.p('miss', 0.72, 0.82) }}>· Synonyms: <b style={{ color: C.gold }}>{REAL[0]!.syn}</b></span>
+            <span style={{ opacity: c.b('miss', 2, 0.35, 0.5) }}>In Spanish: <b style={{ color: C.gold }}>{REAL[0]!.es}</b></span> <span style={{ opacity: c.b('miss', 2, 0.75, 0.9) }}>· Synonyms: <b style={{ color: C.gold }}>{REAL[0]!.syn}</b></span>
           </Result>}
           {doneK > 0 && <div className="absolute inset-0 grid place-items-center" style={{ zIndex: 20, background: `rgba(18,6,46,${0.6 * doneK})` }}><div style={{ textAlign: 'center', margin: '0 24px', padding: wide ? '44px 80px 48px' : '34px 34px 38px', borderRadius: 34, border: `4px solid ${C.gold}`, background: 'linear-gradient(160deg,#321a70,#1b0d40)', boxShadow: `0 30px 90px rgba(0,0,0,.7), 0 0 70px ${C.gold}33`, ...pop(doneK) }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: wide ? 76 : 54, lineHeight: 1.02 }}>All the impostors are out!</div><div style={{ marginTop: 14, fontWeight: 800, fontSize: 27, color: C.gold }}>{set.boards > 1 ? `Next board (2 of ${set.boards})` : 'See the winner'}</div></div></div>}
           {hand && <Hand {...hand} color={C.gold} />}
