@@ -130,6 +130,20 @@ a:hover { color:#8be9ff; }
 .sgt3d .sgt-tile > span, .sgt3d .sgt-used { opacity:0; animation:none; }
 .sgt3d .sgt-cat { color:transparent !important; background:none !important; border-color:transparent !important; box-shadow:none !important; }
 .sgt-page { transition:opacity .28s ease; }
+.sgt3d .sgt-page::before { content:""; position:fixed; z-index:-1; left:0; right:0; top:0; height:max(150px,20vh); background:linear-gradient(180deg,rgba(3,6,28,.86),rgba(3,6,28,.62) 62%,transparent); pointer-events:none; }
+/* phone on its side: one thin bar on top, so the cards are tall enough to read and tap */
+@media (max-height:480px) {
+  .sgt-page { padding:6px 10px 8px !important; gap:5px !important; }
+  .sgt-top { flex-wrap:nowrap !important; align-items:center !important; gap:8px !important; }
+  .sgt-top > div:first-child { gap:5px !important; } .sgt-top > div:first-child > div { display:none; }
+  .sgt-top button { padding:8px 8px !important; font-size:10px !important; letter-spacing:.4px !important; white-space:nowrap; }
+  .sgt-team1, .sgt-team2 { min-width:0 !important; padding:3px 10px !important; display:flex; align-items:center; gap:8px; white-space:nowrap; } .sgt-team1 > div:last-child, .sgt-team2 > div:last-child { font-size:18px !important; margin:0 !important; }
+  .sgt-ctl button, .sgt-ctl select { padding:5px 10px !important; } .sgt-cat { padding:3px 4px !important; font-size:9px !important; }
+  .sgq-in { padding:8px 16px 10px; max-height:94vh; max-height:94dvh; } .sgt3d .sgq-ov { padding-bottom:6px; } .sgq-panel { width:min(96vw,720px); }
+  .sgq-time { width:58px; } .sgq-num { font-size:24px; } .sgq-q { margin:3px 0 6px; min-height:0; } .sgq-a { min-height:58px; padding:5px 12px; } .sgq-al { margin-bottom:3px; }
+  .sgq-act { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:8px; } .sgq-b { min-height:40px; padding:6px 17px; font-size:11px; letter-spacing:0; }
+  .sgq-bolt { font-size:30px; }
+}
 .sgt-away .sgt-page { opacity:0; pointer-events:none; }
 
 .sgq-ov { --u:min(1vw,1.7778vh); position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:calc(1.4*var(--u)); background:rgba(2,4,12,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:fadeIn .25s ease; font-family:'Rajdhani',system-ui,sans-serif; }
@@ -194,8 +208,8 @@ a:hover { color:#8be9ff; }
 
 .sgt-toast { position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; text-align:center; animation:sgtToast 1.75s ease both; font-family:'Orbitron',sans-serif; font-weight:900; --c:#6fc0ff; }
 .sgt-toast.t2 { --c:#d7a6ff; }
-.sgt-toast b { font-size:min(17vw,26vh); line-height:1; background:linear-gradient(180deg,#fffbe6,#ffd447 52%,#e08e00); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 0 rgba(60,24,0,.55)) drop-shadow(0 0 34px rgba(255,200,60,.65)); }
-.sgt-toast span { margin-top:.35em; font-size:min(4.6vw,7vh); letter-spacing:.06em; color:#fff; text-shadow:0 0 22px var(--c), 0 0 48px var(--c), 0 3px 8px #000; }
+.sgt-toast > b { font-size:min(17vw,26vh); line-height:1; background:linear-gradient(180deg,#fffbe6,#ffd447 52%,#e08e00); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 0 rgba(60,24,0,.55)) drop-shadow(0 0 34px rgba(255,200,60,.65)); }
+.sgt-toast > span { margin-top:.35em; font-size:min(4.6vw,7vh); letter-spacing:.06em; color:#fff; text-shadow:0 0 22px var(--c), 0 0 48px var(--c), 0 3px 8px #000; }
 .sgt-toast.t1 { align-items:flex-end; padding-right:9vw; } .sgt-toast.t2 { align-items:flex-start; padding-left:9vw; }
 body:not(.sgt3d) .sgt-toast { align-items:center; padding:0; }
 
@@ -226,7 +240,7 @@ body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,
   <!-- ===== BOARD (always mounted) ===== -->
   <div class="sgt-page" style="position:relative; z-index:5; height:100%; max-width:1600px; margin:0 auto; padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px;">
 
-    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; flex:none;">
+    <div class="sgt-top" style="display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; flex:none;">
       <div style="display:flex; align-items:center; gap:9px;">
         <button onClick="{{ games }}" title="Back to the Games menu" style="font-family:'Orbitron'; font-size:11px; font-weight:700; letter-spacing:1px; color:#cfe4ff; background:linear-gradient(180deg,rgba(40,80,160,.7),rgba(10,24,60,.9)); border:1px solid rgba(120,180,255,.5); border-radius:10px; padding:10px 11px; cursor:pointer; box-shadow:0 4px 14px rgba(20,60,140,.35);" style-hover="filter:brightness(1.2); transform:translateY(-1px);">◀ GAMES</button>
         <button onClick="{{ menu }}" title="Back to the main menu" style="font-family:'Orbitron'; font-size:11px; font-weight:700; letter-spacing:1px; color:#cfe4ff; background:linear-gradient(180deg,rgba(40,80,160,.7),rgba(10,24,60,.9)); border:1px solid rgba(120,180,255,.5); border-radius:10px; padding:10px 11px; cursor:pointer; box-shadow:0 4px 14px rgba(20,60,140,.35);" style-hover="filter:brightness(1.2); transform:translateY(-1px);">☰ MENU</button>
@@ -258,7 +272,7 @@ body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,
       </div>
     </div>
 
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:none;">
+    <div class="sgt-ctl" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:none;">
       <span style="font-family:'Orbitron'; font-size:10px; font-weight:700; letter-spacing:1.5px; color:#7fb2ff;">CEFR LEVEL</span>
       <sc-for list="{{ levelBtns }}" as="lv" hint-placeholder-count="5">
         <button onClick="{{ lv.onClick }}" style="{{ lv.style }}">{{ lv.name }}</button>
@@ -846,7 +860,7 @@ class Component extends DCLogic {
   fitPanel() {
     const s = this.state, box = document.querySelector(".sgq-in"); if (!box || !s.open) { this._fit = null; return; }
     const card = s.cards.find(c => c.id === s.open);
-    const sig = [s.open, card && card.vi, s.phase === "question" || s.phase === "answer", innerWidth, innerHeight].join();
+    const sig = [s.open, card && card.prompt, s.phase === "question" || s.phase === "answer", innerWidth, innerHeight].join();
     if (sig === this._fit) return; this._fit = sig;
     let k = 1; box.style.setProperty("--k", k);
     while (k > .55 && box.scrollHeight > box.clientHeight + 1) { k -= .05; box.style.setProperty("--k", k.toFixed(2)); }

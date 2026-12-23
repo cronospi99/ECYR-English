@@ -282,26 +282,26 @@
           float c=mod(floor(idx+.5),2.), r=floor(floor(idx+.5)/2.); u=vec2((c+q.x)*.5,1.-(r+1.-q.y)*.25); }
         return texture2D(tMap,u).a; }
       void main(){
-        vec3 n=normalize(vNw), v=normalize(cameraPosition-vW); float front=smoothstep(.75,.98,vN.z);
-        float used=vS.y, glow=vS.z; float d=-sd(vL.xy,uHalf,uR); vec2 uv=vL.xy/uHalf;
+        vec3 n=normalize(vNw), v=normalize(cameraPosition-vW); float front=smoothstep(.75,.98,abs(vN.z)); float sg=vN.z<-.5?-1.:1.; vec3 L=vec3(vL.x*sg,vL.yz);
+        float used=vS.y, glow=vS.z; float d=-sd(L.xy,uHalf,uR); vec2 uv=L.xy/uHalf;
         vec3 deep=uHead>.5?vec3(.075,.028,.30):vec3(.012,.055,.36), dark=uHead>.5?vec3(.03,.012,.13):vec3(.010,.014,.12);
         vec3 line=uHead>.5?vec3(.85,.42,1.7):vec3(.22,.85,1.75);
         vec3 c=mix(dark,deep,smoothstep(-1.1,1.,uv.y+.35*uv.x));
         c+=line*.115*exp(-d*3.4);                                  // light held inside the glass
-        vec2 par=vV.xy/max(.35,vV.z);                              // seen through: layers slide against each other
-        vec2 hx=vL.xy*2.6-par*.55; float grid=smoothstep(.93,1.,max(abs(fract(hx.x)-.5),abs(fract(hx.y+.5*floor(hx.x))-.5))*2.);
+        vec2 par=vec2(vV.x*sg,vV.y)/max(.35,abs(vV.z));                              // seen through: layers slide against each other
+        vec2 hx=L.xy*2.6-par*.55; float grid=smoothstep(.93,1.,max(abs(fract(hx.x)-.5),abs(fract(hx.y+.5*floor(hx.x))-.5))*2.);
         c+=line*grid*.045;
-        float sh=num(vL.xy-par*.16+vec2(-.03,.045),vS.x), m=num(vL.xy-par*.05,vS.x);
+        float sh=num(L.xy-par*.16+vec2(-.03,.045),vS.x), m=num(L.xy-par*.05,vS.x);
         c*=1.-.65*sh*(1.-used);
         float gy=clamp(uv.y*1.25*.5+.5,0.,1.);
         vec3 gold=mix(vec3(1.25,.50,.045),vec3(1.7,1.18,.42),smoothstep(.22,.62,gy)); gold=mix(gold,vec3(2.1,1.9,1.35),smoothstep(.70,.78,gy)*.6);
         float sw=smoothstep(.55,.0,abs(vW.x+vW.y*.55-uSweep)); 
-        c=mix(c,gold*(1.+sw*1.1+glow*.7),m*(1.-used));
+        c=mix(c,gold*(1.+sw*.45+min(glow,1.)*.35),m*(1.-used));
         c+=line*sw*.16*(1.-used);
         float f=pow(1.-max(dot(n,v),0.),4.); vec3 rf=room(reflect(-v,n)); c+=rf*(.07+.75*f)*(1.-used*.8);
-        float edge=smoothstep(.030,.0,abs(d-.055))+.35*smoothstep(.12,.0,abs(d-.055));
-        c+=line*edge*(1.05+glow*2.2)*mix(1.,.10,used);
-        vec3 side=dark*1.6+line*(.32+glow*1.2)+rf*.55; c=mix(side,c,front);
+        float edge=smoothstep(.024,.0,abs(d-.050))+.30*smoothstep(.11,.0,abs(d-.050));
+        c+=line*edge*(1.0+min(glow,1.2)*1.3)*mix(1.,.10,used);
+        vec3 side=dark*1.6+line*(.24+min(glow,1.)*.6)+rf*.45; c=mix(side,c,front);
         c+=vec3(.55,1.05,1.7)*glow*.10;
         float a=mix(.93,1.,1.-front); if(used>.5){ c=c*.20+vec3(.004,.008,.028); c+=vec3(.10,.17,.34)*m*.42; a=.74; }
         c*=vS.w; gl_FragColor=vec4(c,a); }`;
@@ -423,7 +423,7 @@
 
     // ------------------------------------------------------------------ podiums
     const metal = new T.MeshStandardMaterial({ color: lin('#2b2a63'), metalness: 0.9, roughness: 0.32, envMapIntensity: 1.25, vertexColors: true });
-    const gold = new T.MeshStandardMaterial({ color: lin('#ffc23a'), metalness: 1, roughness: 0.2, envMapIntensity: 1.7, emissive: lin('#ff9a10', 0.12) });
+    const gold = new T.MeshStandardMaterial({ color: lin('#ffc23a'), metalness: 1, roughness: 0.2, envMapIntensity: 1.7, emissive: lin('#ff9a10', 0.3) });
     const glowMat = (hex, k) => new T.MeshBasicMaterial({ color: lin(hex, k) });
     function starShape(R, r) { const s = new T.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } s.closePath(); return s; }
     const starGeo = (R, d) => { const g = new T.ExtrudeGeometry(starShape(R, R * 0.46), { depth: d, bevelEnabled: true, bevelThickness: d * 0.6, bevelSize: R * 0.09, bevelSegments: 3 }); g.translate(0, 0, -d / 2); return g; };
@@ -548,13 +548,14 @@
     let crowd;
     {
       const g = merge([[new T.SphereGeometry(0.34, 12, 9), at(0, 0.92, 0, 0, 0, 0, 1.05, 0.92, 1)], [new T.SphereGeometry(0.36, 10, 8), at(0, 0.28, 0, 0, 0, 0, 1.15, 1.2, 0.8)],
-        [cyl(0.015, 0.02, 0.3, 4), at(-0.16, 1.34, 0, 0, 0, 0.35)], [cyl(0.015, 0.02, 0.3, 4), at(0.16, 1.34, 0, 0, 0, -0.35)], [new T.SphereGeometry(0.055, 6, 5), at(-0.215, 1.5, 0), [3, 3, 3]], [new T.SphereGeometry(0.055, 6, 5), at(0.215, 1.5, 0), [3, 3, 3]]]);
+        [cyl(0.015, 0.02, 0.3, 4), at(-0.16, 1.34, 0, 0, 0, 0.35)], [cyl(0.015, 0.02, 0.3, 4), at(0.16, 1.34, 0, 0, 0, -0.35)], [new T.SphereGeometry(0.055, 6, 5), at(-0.215, 1.5, 0), [3, 3, 3]], [new T.SphereGeometry(0.055, 6, 5), at(0.215, 1.5, 0), [3, 3, 3]],
+        ...[-0.13, 0.13].map((x) => [new T.SphereGeometry(0.062, 7, 6), at(x, 0.98, 0.29, 0, 0, 0, 1, 1.35, 0.6), [3, 3, 3]])]);
       const N = TIERS.high.crowd, seeds = new Float32Array(N * 4), m = new T.Matrix4();
       crowd = new T.InstancedMesh(g, new T.ShaderMaterial({ uniforms: crowdU, vertexColors: true,
         vertexShader: `attribute vec4 aR; uniform float uT,uJump,uHush; varying vec3 vN,vW,vC; varying vec4 vR; void main(){ vR=aR; vC=color; vec3 p=position; float a=sin(uT*(1.1+aR.x*1.4)+aR.y*6.28)*.05*(1.-uHush);
             float j=max(0.,sin(uT*(8.+aR.x*4.)+aR.y*6.28))*uJump*(.35+aR.z*.5); vec4 w=modelMatrix*instanceMatrix*vec4(p,1.); w.y+=a+j; w.x+=sin(uT*.9+aR.y*9.)*.04*p.y; vW=w.xyz; vN=normalize(mat3(instanceMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
         fragmentShader: `varying vec3 vN,vW,vC; varying vec4 vR; uniform vec3 uMood; uniform float uJump,uTeam; void main(){ vec3 v=normalize(cameraPosition-vW), n=normalize(vN); float f=pow(1.-max(dot(n,v),0.),3.);
-            vec3 rim=vR.w<.5?vec3(.12,.50,1.15):vec3(.50,.18,1.10); vec3 c=vec3(.006,.009,.034)+rim*f*(.30+uJump*.45)+uMood*f*.25; c+=rim*(max(0.,n.y)*.11+.025); vec3 st=normalize(vec3(-vW.x,2.5,-vW.z)); c+=(vec3(.10,.085,.09)+uMood*.10)*pow(max(dot(n,st),0.),2.); if(vC.r>1.5) c=rim*(1.1+uJump*1.2); gl_FragColor=vec4(c,1.); }` }), N);
+            vec3 rim=vR.w<.5?vec3(.12,.50,1.15):vec3(.50,.18,1.10); vec3 c=vec3(.006,.009,.034)+rim*f*(.30+uJump*.45)+uMood*f*.25; c+=rim*(max(0.,n.y)*.11+.025); vec3 st=normalize(vec3(-vW.x,2.5,-vW.z)); c+=(rim*.075+uMood*.06)*pow(max(dot(n,st),0.),2.); if(vC.r>1.5) c=rim*(1.1+uJump*1.2); gl_FragColor=vec4(c,1.); }` }), N);
       const spots = [];
       for (let i = 0; i < 4; i++) { const R = 15.6 + i * 3, n = Math.round(58 + i * 14); for (let j = 0; j < n; j++) spots.push([R + (rnd() - 0.5) * 0.9, -Math.PI / 2 * 0.94 + (j + rnd() * 0.5) / n * Math.PI * 0.94, 1.15 + i * 1.32]); }
       for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
@@ -769,18 +770,18 @@
       },
       pick(d) {
         drop(); const t = tiles.find((x) => x.id === d.id); if (!t) return; if (hero && hero !== t) endHero('back');
-        hero = t; t.over = false; t.fly = { t: 0, d: 1.15, how: 'pick', from: t.pos.clone(), q: t.q.clone(), s: 1 }; t.glow = 1.6; mode = 'stage';
+        hero = t; t.over = false; t.fly = { t: 0, d: 1.15, how: 'pick', from: t.pos.clone(), q: t.q.clone(), s: 1 }; t.glow = 1.2; mode = 'stage';
         setAway(true); go('stage', 1.1, E.io, 0); burst(t.home.clone().add(V(0, 0, 0.6)), d.trap ? RED : CYAN, d.trap ? GOLD : WHITE, { v: 5, g: 0, life: 0.9 });
         clock.n = d.total || clock.n; clock.shown = 0; clock.on = d.trap ? 0 : 1; clock.hot = 0; clock.left = 0; bot.to.set(-PODIUM_X * 1.06, 5.1, 0); bot.mood = d.trap ? 'alarm' : 'happy'; if (!d.trap) bot.wave = 1.6;
         push = 0; zoomTo = 0;
-        if (d.trap) { setMood('#ff2a1a', 0.9); lights({ k: 1.15, speed: 1.3, converge: 0.15, c1: lin('#ff3a20', 1.7), c2: lin('#ff1040', 1.6) }); shake = calm() ? 0 : 0.5; boom(RED, 0.35); later(0.9, () => { pulseFloor(RED); shake = calm() ? 0 : 0.35; }); }
+        if (d.trap) { setMood('#ff2a1a', 0.9); lights({ k: 1.15, speed: 1.3, converge: 0.15, c1: lin('#ff3a20', 1.7), c2: lin('#ff1040', 1.6) }); shake = calm() ? 0 : 0.5; boom(RED, 0.14); later(0.9, () => { pulseFloor(RED); shake = calm() ? 0 : 0.35; }); }
         else { setMood('#1a5cff', 0.35); lights({ k: 0.95, speed: 0.8, converge: 0.45, c1: lin('#35d6ff', 1.6), c2: lin('#5a6bff', 1.6) }); later(0.75, () => { pulseFloor(CYAN); shockwave(V(0, 3.4, 0.5), CYAN, 13, 0.9); }); }
       },
       clock(d) { clock.n = d.total; clock.left = d.total; clock.on = 1; clock.hot = 0; bot.mood = 'think'; lights({ k: 0.6, speed: 0.28, converge: 0.55, c1: lin('#2a7bff', 1.4), c2: lin('#7a3bff', 1.4) }); crowdU.uHush.value = 1; },
       swap() { clock.shown = 0; clock.hot = 0; push = 0; pulseFloor(col3('#34d17f', 1.4)); if (hero) hero.spinAt = now; bot.mood = 'happy'; bot.hop = 1; setMood('#1a5cff', 0.35); },
-      timeup() { clock.left = 0; clock.hot = 1; shake = calm() ? 0 : 0.55; boom(RED, 0.3); setMood('#ff2a1a', 0.8); pulseFloor(RED); shockwave(V(0, 3.4, 0.5), RED, 15, 0.8); bot.mood = 'wide'; lights({ k: 0.35, converge: 0.3, speed: 0.2, c1: lin('#ff3a20', 1.4), c2: lin('#ff3a20', 1.4) }); },
+      timeup() { clock.left = 0; clock.hot = 1; shake = calm() ? 0 : 0.55; boom(RED, 0.12); setMood('#ff2a1a', 0.8); pulseFloor(RED); shockwave(V(0, 3.4, 0.5), RED, 15, 0.8); bot.mood = 'wide'; lights({ k: 0.35, converge: 0.3, speed: 0.2, c1: lin('#ff3a20', 1.4), c2: lin('#ff3a20', 1.4) }); },
       suspense(d) { clock.hot = 0; clock.on = 0; setMood('#3a18ff', 0.5); bot.mood = 'wide'; lights({ k: 1.5, speed: 2.6, converge: 1, c1: lin('#7fd8ff', 1.6), c2: lin('#c79bff', 1.6) }); zoomTo = calm() ? 0 : 1; zoomT = d && d.s || 1.5; crowdU.uHush.value = 1; floorU.uPower.value = 0.35; },
-      reveal() { zoomTo = 0; zoom *= 0.2; floorU.uPower.value = 1; kick = calm() ? 0 : 1; boom(GOLD, 0.28); pulseFloor(GOLD); shockwave(V(0, 3, 1), GOLD, 17, 0.9); setMood('#ffb020', 0.35); bot.mood = 'happy'; bot.hop = 1; crowdU.uHush.value = 0; lights({ k: 0.9, speed: 0.6, converge: -0.7, c1: lin('#ffd070', 1.5), c2: lin('#35d6ff', 1.5) }); [-1, 1].forEach((s) => burst(V(s * 6.2, 2.4, -0.5), GOLD, WHITE, { v: 5, life: 1.2 })); },
+      reveal() { zoomTo = 0; zoom *= 0.2; floorU.uPower.value = 1; kick = calm() ? 0 : 1; boom(GOLD, 0.09); pulseFloor(GOLD); shockwave(V(0, 3, 1), GOLD, 17, 0.9); setMood('#ffb020', 0.35); bot.mood = 'happy'; bot.hop = 1; crowdU.uHush.value = 0; lights({ k: 0.7, speed: 0.6, converge: -0.7, c1: lin('#ffd070', 1.5), c2: lin('#35d6ff', 1.5) }); [-1, 1].forEach((s) => burst(V(s * 6.2, 2.4, -0.5), GOLD, WHITE, { v: 5, life: 1.2 })); },
       credit(d) { const k = d.team - 1; teams[k].boost = 1; setMood(TEAM_HEX[k], 0.45); lights({ k: 0.9, speed: 0.5, converge: 0.2, c1: lin(TEAM_HEX[k], 1.7), c2: lin('#ffd070', 1.4) }); bot.mood = 'happy'; clock.on = 0; zoomTo = 0; floorU.uPower.value = 1; },
       win(d) {
         drop(); const k = d.team - 1, t = teams[k]; mode = 'show'; clock.on = 0; zoomTo = 0; push = 0; floorU.uPower.value = 1; crowdU.uHush.value = 0;
@@ -891,7 +892,7 @@
           const f = t.fly; f.t += dt; const k = clamp(f.t / (still ? 0.01 : f.d), 0, 1);
           if (f.how === 'back') { const e = E.io(k); used = 0; t.pos.lerpVectors(f.from, tmp.w.copy(t.pos), e); t.pos.z += Math.sin(k * Math.PI) * 4; t.q.copy(f.q).slerp(tmp.q.identity(), e); t.s = mix(f.s, 1, e); if (k >= 1) t.fly = null; }
           else if (f.how === 'drop') { used = 0; t.pos.copy(f.from); t.pos.y -= 9 * k * k; tmp.e.set(k * 2.2, k * 1.1, k * 0.8); t.q.copy(f.q).multiply(tmp.q.setFromEuler(tmp.e)); t.s = f.s * (1 - k * 0.35); dim = 1 - k * 0.8; if (k >= 1) t.fly = null; }
-          else { used = 0; const g = heroGoal == null ? f.from : gemPos(heroGoal), e = E.in(k); t.pos.lerpVectors(f.from, g, e); t.pos.y += Math.sin(k * Math.PI) * 1.4; tmp.e.set(0, k * 9, 0); t.q.copy(f.q).multiply(tmp.q.setFromEuler(tmp.e)); t.s = f.s * (1 - e * 0.98); t.glow = 1 + k * 2; if (k >= 1) t.fly = null; }
+          else { used = 0; const g = heroGoal == null ? f.from : gemPos(heroGoal), e = E.in(k); t.pos.lerpVectors(f.from, g, e); t.pos.y += Math.sin(k * Math.PI) * 1.4; tmp.e.set(0, k * 9, 0); t.q.copy(f.q).multiply(tmp.q.setFromEuler(tmp.e)); t.s = f.s * (1 - e * 0.98); t.glow = 1 + k; if (k >= 1) t.fly = null; }
         }
         sx = Math.max(0.0001, t.s); tmp.m.compose(t.pos, t.q, tmp.w.set(sx, sx, sx)); if (tilesMesh) tilesMesh.setMatrixAt(t.i, tmp.m);
         arr[t.i * 4] = VALUES.indexOf(t.value); arr[t.i * 4 + 1] = used; arr[t.i * 4 + 2] = t.glow + t.hover * 0.75; arr[t.i * 4 + 3] = dim;
