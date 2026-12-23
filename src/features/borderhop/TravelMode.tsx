@@ -16,6 +16,7 @@ import { speak, stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import type { Mark } from './game';
 import { GlobeView } from './GlobeView';
+import { Flag, loadInfo, useCountryInfo } from './Info';
 import type { World } from './graph';
 import { makeModalQuestion, MODAL_BY_CODE, MODAL_COUNTRIES, MODALS, type Modal, type ModalCountry } from './data/modals';
 
@@ -45,6 +46,9 @@ function TravelCard({ country, seenBefore, onClose, onAnswer }: TravelCardProps)
   const [q, setQ] = useState(() => makeModalQuestion(country));
   const [picked, setPicked] = useState<Modal | null>(null);
   const [wins, setWins] = useState(0);
+  // same facts and flag as the cards of the route game (Singapore is only here: its flag, and the capital of modals.ts)
+  const info = useCountryInfo(country.code);
+  const iso = info?.iso ?? (country.code === '702' ? 'sg' : null);
   const close = useRef<HTMLButtonElement>(null);
   // the tap that opened the card ends with a "click" on whatever is under the finger: ignore the backdrop for a moment
   const born = useRef(performance.now());
@@ -73,9 +77,10 @@ function TravelCard({ country, seenBefore, onClose, onAnswer }: TravelCardProps)
       <div className="in">
         <div className="bx-card travel">
           <div className="head">
-            <div>
+            {iso && <Flag iso={iso} name={country.name} />}
+            <div className="who">
               <div className="cn" id="bx-cn" data-testid="bh-travel-name">{country.name}</div>
-              <div className="by">{t(`Capital: ${country.capital} · ${country.visitors} visitors a year`, `Capital: ${country.capitalEs} · ${country.visitors} visitantes al año`)}</div>
+              <div className="by">{t(`Capital: ${info?.capital ?? country.capital} · ${country.visitors} visitors a year`, `Capital: ${country.capitalEs} · ${country.visitors} visitantes al año`)}</div>
             </div>
             <span className={cn('bx-ribbon', seenBefore ? 'green' : 'yellow')}><span aria-hidden>{seenBefore ? '✓' : '★'}</span>{seenBefore ? t('Visited', 'Visitado') : t('New country!', '¡País nuevo!')}</span>
           </div>
@@ -153,6 +158,7 @@ interface TravelProps { world: World; onMenu: () => void; music: boolean; toggle
 
 export function TravelPlay({ world, onMenu, music, toggleMusic, sound, toggleSound }: TravelProps) {
   useGameFullscreen();
+  useEffect(() => { void loadInfo().catch(() => undefined); }, []);
   const [more, setMore] = useState(false);
   const [seen, setSeen] = useState<string[]>(loadSeen);
   const [open, setOpen] = useState<string | null>(null);

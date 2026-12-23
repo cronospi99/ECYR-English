@@ -5,9 +5,9 @@
  * los eventos (Bingo); el planeta sigue moderno.
  * Reglas en ./game.ts, conexiones en ./graph.ts + ./data/links.ts, planeta en ./globe.ts, inglés en ./language.ts.
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeftRight, ChevronDown, ChevronUp, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronUp, CircleHelp, Dices, Flag, Lightbulb, Music, Shuffle, Volume2, VolumeX, X } from 'lucide-react';
 import type { Topology } from 'topojson-specification';
 import { GameLangToggle } from '@/components/GameLangToggle';
 import { FullscreenButton, enterFullscreen, useGameFullscreen } from '@/components/game/GameStage';
@@ -21,7 +21,9 @@ import { t, useGameLang } from '@/lib/gameLang';
 import { stopSpeaking } from '@/lib/speech';
 import { useProgress } from '@/store/progress';
 import { Hoppy, WHEEL_COLS } from './art';
+import { ConsultCard } from './ConsultCard';
 import { CHALLENGE_POINTS, CountryCard, ROUTE_POINTS } from './CountryCard';
+import { loadInfo } from './Info';
 import { buildWorld, BY_CODE, isSeaLink, type World } from './graph';
 import { COUNTRIES, type Continent } from './data/countries';
 import { CONTINENTS, LONG_FROM, PRESET_MIN_BETWEEN, PRESET_ROUTES, randomPreset, XLONG_FROM } from './data/routes';
@@ -34,6 +36,8 @@ import { GlobeView } from './GlobeView';
 import { TravelPlay } from './TravelMode';
 import '@/features/events/menu/menu.css';
 import './borderhop.css';
+
+const BorderHopTutorial = lazy(() => import('./BorderHopTutorial'));
 
 const MARK_COLOR: Record<Mark, string> = { start: '#3b82f6', end: '#f43f5e', green: '#22c55e', yellow: '#facc15', gray: '#94a3b8' };
 
@@ -88,6 +92,11 @@ export default function BorderHopPage() {
   const [flick, setFlick] = useState(false);
   const [music, setMusic] = useState(false);
   const [sound, setSound] = useState(() => sfxEnabled());
+  const [tutorial, setTutorial] = useState(false);
+  // the narrator speaks alone: the music waits until the tutorial is closed
+  const resumeMusic = useRef(false);
+  const showTutorial = () => { resumeMusic.current = musicPlaying(); stopMusic(); setTutorial(true); };
+  const closeTutorial = () => { setTutorial(false); if (resumeMusic.current) startMusic(); };
   // old links (/play/earth-modals) arrive as /border-hop?mode=travel and open the travel rules straight away
   const [sp, setSp] = useSearchParams();
   useEffect(() => {
@@ -146,16 +155,17 @@ export default function BorderHopPage() {
         {!failed && !playing && (
           <Menu mode={mode} setMode={setMode} level={level} setLevel={setLevel} foci={foci} setFoci={setFoci} src={usedSrc} setSrc={setSrc} custom={custom} setCustom={setCustom}
             rosterCount={rosterCount} loading={loading} names={names} noRepeat={noRepeat} setNoRepeat={setNoRepeat} ready={!!world} canStart={canStart} onStart={start} onBack={back}
-            world={world} freeRoute={freeRoute} setFreeRoute={setFreeRoute} freeBetween={freeBetween} />
+            world={world} freeRoute={freeRoute} setFreeRoute={setFreeRoute} freeBetween={freeBetween} onTutorial={showTutorial} />
         )}
         {world && playing && mode === 'travel' && (
           <TravelPlay world={world} onMenu={() => setPlaying(false)} music={music} toggleMusic={toggleMusic} sound={sound} toggleSound={toggleSound} />
         )}
         {world && playing && mode !== 'travel' && (
           <Play world={world} level={level} route={level === 'free' && freeBetween != null ? (freeRoute as { start: string; end: string }) : null} foci={foci} names={names} noRepeat={noRepeat} onMenu={() => setPlaying(false)}
-            music={music} toggleMusic={toggleMusic} sound={sound} toggleSound={toggleSound} />
+            music={music} toggleMusic={toggleMusic} sound={sound} toggleSound={toggleSound} onTutorial={showTutorial} />
         )}
       </div>
+      {tutorial && <Suspense fallback={null}><BorderHopTutorial onClose={closeTutorial} /></Suspense>}
       <FilmFx onFlicker={setFlick} />
       {!playing && (
         <button type="button" className="ev-mute" aria-pressed={music} aria-label={music ? t('Turn the music off', 'Apagar la música') : t('Turn the music on', 'Encender la música')} onClick={toggleMusic}>
@@ -179,6 +189,7 @@ interface MenuProps {
   noRepeat: boolean; setNoRepeat: (v: boolean) => void;
   ready: boolean; canStart: boolean; onStart: () => void; onBack: () => void;
   world: World | null; freeRoute: FreeRoute; setFreeRoute: (r: FreeRoute) => void; freeBetween: number | null;
+  onTutorial: () => void;
 }
 
 function Menu(p: MenuProps) {
@@ -222,6 +233,7 @@ function Menu(p: MenuProps) {
         <button type="button" className="ev-btn red bx-go" disabled={!p.canStart} onClick={p.onStart} data-testid="bh-start">
           {!p.ready ? t('Loading the map…', 'Cargando el mapa…') : p.canStart ? <>{p.mode === 'travel' ? t('Explore', 'Explorar') : t('Play', 'Jugar')}<span className="arrow" aria-hidden>➜</span></> : t('Pick a route', 'Elige una ruta')}
         </button>
+        {p.mode === 'route' && <button type="button" className="ev-btn blue bx-tuto" onClick={p.onTutorial} data-testid="bh-tutorial"><CircleHelp size={22} aria-hidden />{t('Show tutorial', 'Ver tutorial')}</button>}
       </div>
 
       {p.mode === 'route' && p.level === 'free' && <FreePicker world={p.world} route={p.freeRoute} setRoute={p.setFreeRoute} between={p.freeBetween} />}
@@ -443,10 +455,10 @@ type Msg = { tone: 'ok' | 'warn' | 'info'; text: string } | null;
 
 interface PlayProps {
   world: World; level: Level; route: { start: string; end: string } | null; foci: Focus[]; names: string[]; noRepeat: boolean; onMenu: () => void;
-  music: boolean; toggleMusic: () => void; sound: boolean; toggleSound: () => void;
+  music: boolean; toggleMusic: () => void; sound: boolean; toggleSound: () => void; onTutorial: () => void;
 }
 
-function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggleMusic, sound, toggleSound }: PlayProps) {
+function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggleMusic, sound, toggleSound, onTutorial }: PlayProps) {
   const reduced = usePrefersReduced();
   useGameFullscreen();
   // on phones the points and countries panels fold away so the globe stays visible
@@ -466,6 +478,9 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
   // the country that just landed waits in a bubble on the planet; its card opens only if the teacher taps it
   const [pin, setPin] = useState<CardState | null>(null);
   const [pending, setPending] = useState(false);
+  // a country already on the map, opened again just to read it
+  const [consult, setConsult] = useState<string | null>(null);
+  useEffect(() => { void loadInfo().catch(() => undefined); }, []);
   const [msg, setMsg] = useState<Msg>(null);
   const [text, setText] = useState('');
   const lastCh = useRef<string | undefined>(undefined);
@@ -484,7 +499,10 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
   // first turn of each route: spin the wheel
   useEffect(() => { if (hasWheel) setWheel(true); }, [puzzle]); // eslint-disable-line react-hooks/exhaustive-deps
   // with a bubble waiting, phones keep the keyboard closed so the planet stays in view
-  useEffect(() => { if (!wheel && !card && !pending && !over && (!pin || finePointer())) inputRef.current?.focus(); }, [wheel, card, pending, over, pin]);
+  useEffect(() => { if (!wheel && !card && !consult && !pending && !over && (!pin || finePointer())) inputRef.current?.focus(); }, [wheel, card, pending, over, pin]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // the reading card closed: a tap on the planet left the focus nowhere, so it goes back to the answer box
+  useEffect(() => { if (!consult && !over && finePointer() && document.activeElement === document.body) inputRef.current?.focus(); }, [consult]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // award once per route
   const awarded = useRef<Puzzle | null>(null);
@@ -569,7 +587,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     // modo libre: el profe elige la siguiente ruta en el menú
     if (free) { onMenu(); return; }
     setPuzzle(newPuzzle(world, level === 'free' ? 'hard' : level));
-    setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setPin(null); setStudent(null); lastCh.current = undefined;
+    setGuesses([]); setHints(0); setGaveUp(false); setMsg(null); setCard(null); setPin(null); setConsult(null); setStudent(null); lastCh.current = undefined;
   };
   const sugg = over || pending || card ? [] : suggest(world, text).filter((c) => !guesses.includes(c));
 
@@ -590,14 +608,24 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
     return m;
   }, [board, over, best]);
   // only what the route has already shown (start, end, countries said, and the best route once it is over) shows its name on hover
-  const reveal = useMemo(() => new Set(shownMarks.keys()), [shownMarks]);
+  const reveal = useMemo(() => new Set([...shownMarks.keys(), ...(over ? best : [])]), [shownMarks, over, best]);
+  const order = useMemo(() => [...new Set([puzzle.start, ...guesses, puzzle.end, ...(over ? best : [])])], [puzzle, guesses, over, best]);
+  /** Names that may appear as neighbours in a card: all of them once the game is over. */
+  const known = over && !card && !pin && !pending ? 'all' : reveal;
+  const openConsult = (c: string) => {
+    if (card || wheel || !reveal.has(c)) return;
+    // the country that is still waiting for its challenge opens its turn card, not the reading one
+    if (pin?.code === c) { openPin(); return; }
+    if (pending && c === newest) return;
+    setConsult(c);
+  };
   const ranking = useMemo(() => names.map((n) => [n, scores[n] ?? 0] as const).sort((a, b) => b[1] - a[1]), [names, scores]);
 
   return (
     <div className="bx-play" data-testid="bh-play">
       {/* the globe fills the whole screen; everything else floats on top of it */}
       <div className="bx-stage">
-        <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]} reveal={reveal}
+        <GlobeView world={world} marks={shownMarks} newest={newest} links={links} focus={[puzzle.start, puzzle.end]} reveal={reveal} onPick={openConsult} unknown
           pin={pin && !card ? { code: pin.code, node: <PinBubble key={pin.code} name={name(pin.code)} mark={pin.mark} student={pin.student} challenge={!!pin.challenge} over={over} onOpen={openPin} onSkip={skipPin} /> } : null} />
       </div>
 
@@ -606,14 +634,15 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
         <div className="bx-top">
           <span className="bx-logo">BORDER HOP</span>
           <div className="bx-route" data-testid="bh-route">
-            <span className="bx-place"><Dot mark="start" />{name(puzzle.start)}</span>
+            <button type="button" className="bx-place" onClick={() => openConsult(puzzle.start)} data-testid="bh-place-start"><Dot mark="start" />{name(puzzle.start)}</button>
             <span className="bx-hop" aria-label={t('to', 'a')}>➜</span>
-            <span className="bx-place" style={{ animationDelay: '.15s' }}><Dot mark="end" />{name(puzzle.end)}</span>
+            <button type="button" className="bx-place" style={{ animationDelay: '.15s' }} onClick={() => openConsult(puzzle.end)} data-testid="bh-place-end"><Dot mark="end" />{name(puzzle.end)}</button>
           </div>
           <div className="bx-icons">
             <button type="button" className="bx-ib" aria-pressed={music} onClick={toggleMusic} aria-label={music ? t('Turn the music off', 'Apagar la música') : t('Turn the music on', 'Encender la música')}><Music size={22} aria-hidden /></button>
             <button type="button" className="bx-ib" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? t('Turn the sounds off', 'Apagar los sonidos') : t('Turn the sounds on', 'Encender los sonidos')}>{sound ? <Volume2 size={22} aria-hidden /> : <VolumeX size={22} aria-hidden />}</button>
             <FullscreenButton bare className="bx-ib bx-fs" size={22} />
+            <button type="button" className="bx-ib" onClick={onTutorial} data-testid="bh-tutorial" aria-label={t('Show tutorial', 'Ver tutorial')} title={t('Show tutorial', 'Ver tutorial')}><CircleHelp size={22} aria-hidden /></button>
             <button type="button" className="bx-ib" onClick={onMenu} data-testid="bh-menu"><X size={22} aria-hidden /><span className="bx-ib-t">{t('Menu', 'Menú')}</span></button>
           </div>
         </div>
@@ -660,6 +689,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
             </div>
           )}
           <div aria-live="polite">{msg && <p data-testid="bh-msg" className={cn('bx-msg', msg.tone)}>{msg.text}</p>}</div>
+          {guesses.length > 0 && !over && <p className="bx-tap" data-testid="bh-tap-hint">{t('Tap a country to see its card.', 'Toca un país para ver su ficha.')}</p>}
           {hasWheel && !over && <button type="button" className="ev-btn blue bx-spin" onClick={() => { setPin(null); setWheel(true); }} disabled={pending || !!card} data-testid="bh-open-wheel"><Shuffle size={22} aria-hidden style={{ marginRight: 8 }} />{student ? t('Next student', 'Otro estudiante') : t('Spin', 'Girar')}</button>}
         </div>
 
@@ -695,7 +725,7 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
           <div className="bx-panel bx-extra">
             <h3><span aria-hidden><AppIcon name="suitcase" variant="toon" style={{ color: 'var(--red)' }} /></span>{t('Countries said', 'Países dichos')}</h3>
             <ol className="bx-list" data-testid="bh-guesses">
-              {guesses.map((c) => { const m = board.marks.get(c) ?? 'gray'; return <li key={c} data-mark={m}><Dot mark={m} />{name(c)}</li>; })}
+              {guesses.map((c) => { const m = board.marks.get(c) ?? 'gray'; return <li key={c} data-mark={m}><button type="button" onClick={() => openConsult(c)} data-testid="bh-guess" data-code={c}><Dot mark={m} />{name(c)}</button></li>; })}
             </ol>
           </div>
         )}
@@ -704,19 +734,20 @@ function Play({ world, level, route, foci, names, noRepeat, onMenu, music, toggl
 
       {wheel && !card && !over && <WheelOverlay all={names} pool={pool} onPick={onPick} onClose={() => setWheel(false)} />}
       {card && (
-        <CountryCard key={card.code} code={card.code} name={name(card.code)} mark={card.mark} student={card.student} fact={card.fact} challenge={card.challenge} won={over}
+        <CountryCard key={card.code} world={world} known={reveal} code={card.code} name={name(card.code)} mark={card.mark} student={card.student} fact={card.fact} challenge={card.challenge} won={over}
           onChallenge={(ok) => { if (ok) addPoints(card.student, CHALLENGE_POINTS); }} onNext={closeCard} />
       )}
-      {showEnd && <EndOverlay key={guesses.join()} world={world} puzzle={puzzle} guesses={guesses} hints={hints} won={board.won} route={board.route} best={best} ranking={hasWheel ? ranking : []} onNew={newRoute} onMenu={onMenu} />}
+      {showEnd && <EndOverlay key={guesses.join()} world={world} puzzle={puzzle} guesses={guesses} hints={hints} won={board.won} route={board.route} best={best} ranking={hasWheel ? ranking : []} onNew={newRoute} onMenu={onMenu} onInfo={openConsult} />}
+      {consult && <ConsultCard world={world} code={consult} mark={shownMarks.get(consult) ?? 'green'} order={order} known={known} onGo={setConsult} onClose={() => setConsult(null)} />}
     </div>
   );
 }
 
 // =============================================================================================== end
 
-function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, onNew, onMenu }: {
+function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, onNew, onMenu, onInfo }: {
   world: World; puzzle: Puzzle; guesses: string[]; hints: number; won: boolean; route: string[] | null; best: string[];
-  ranking: readonly (readonly [string, number])[]; onNew: () => void; onMenu: () => void;
+  ranking: readonly (readonly [string, number])[]; onNew: () => void; onMenu: () => void; onInfo: (code: string) => void;
 }) {
   const [hidden, setHidden] = useState(false);
   const name = (c: string) => world.countries.get(c)?.name ?? c;
@@ -731,7 +762,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
     return <button type="button" className="ev-btn red" style={{ position: 'fixed', zIndex: 30, right: 'calc(var(--frame) + 20px)', bottom: 'calc(var(--frame) + 20px)' }} onClick={() => setHidden(false)} ref={again}>{t('Back to the results', 'Volver a los resultados')}</button>;
   }
   const chain = (list: string[]) => (
-    <div className="bx-chain">{list.map((c, i) => <span key={c} style={{ display: 'contents' }}>{i > 0 && <span className="a" aria-hidden>➜</span>}<span className="c" style={{ animationDelay: `${i * 90}ms` }}>{name(c)}</span></span>)}</div>
+    <div className="bx-chain">{list.map((c, i) => <span key={c} style={{ display: 'contents' }}>{i > 0 && <span className="a" aria-hidden>➜</span>}<button type="button" className="c" style={{ animationDelay: `${i * 90}ms` }} onClick={() => onInfo(c)} data-testid="bh-chain">{name(c)}</button></span>)}</div>
   );
   return (
     <div className="bx-ov" role="dialog" aria-modal="true" aria-labelledby="bx-end" data-testid="bh-end" data-won={won ? '1' : '0'}>
@@ -742,6 +773,7 @@ function EndOverlay({ world, puzzle, guesses, hints, won, route, best, ranking, 
         {won && route && <><p className="bx-chain-lbl">{t('Your route', 'Su ruta')}</p>{chain(route)}</>}
         <p className="bx-chain-lbl">{t(`A best route (${puzzle.optimal} countries between)`, `Una ruta óptima (${puzzle.optimal} países en medio)`)}</p>
         {chain(best)}
+        <p className="bx-tap light">{t('Tap a country to see its card.', 'Toca un país para ver su ficha.')}</p>
         {podium.length > 0 && (
           <div className="bx-podium" data-testid="bh-podium">
             {podium.map(([n, s]) => {

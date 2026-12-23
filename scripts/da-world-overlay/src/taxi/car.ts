@@ -14,6 +14,8 @@ import { Group, Vector3 } from 'three';
 import { Character, type CharacterColors } from '../city/character';
 import { buildSportCar, loadSportCar, onSportCar, type DriverSeat, type SportCar } from './sportcar';
 import { buildClassicCab, type ClassicCab } from './classiccab';
+import type { Emotion, Gesture } from '../people/person';
+import type { Cast, Who } from './reactions';
 
 export type Stripe = 'checker' | 'stripe' | 'flames' | 'none';
 export type Rims = 'chrome' | 'black' | 'gold';
@@ -87,7 +89,7 @@ interface Rider {
   wave: boolean;
 }
 
-export class TaxiModel {
+export class TaxiModel implements Cast {
   readonly group = new Group();
   private driver: Character;
   private classic: ClassicCab | null = null;
@@ -106,8 +108,10 @@ export class TaxiModel {
   private landT = 1;
   private landK = 0;
 
-  constructor(readonly look: TaxiLook) {
-    this.driver = new Character(look.driver, 1);
+  /** `detail`: 'lite' for the other players' cabs in a class (their driver is seen from afar). */
+  constructor(readonly look: TaxiLook, private readonly detail: 'full' | 'lite' = 'full') {
+    this.driver = new Character(look.driver, 1, { detail });
+    this.driver.setDriving(true);
     this.classic = buildClassicCab({ color: look.color, stripe: look.stripe, rims: look.rims, roof: look.roof, number: look.number ?? '07' });
     this.group.add(this.classic.root);
     this.seat(this.driver, this.classic.driver, this.classic.sprung);
@@ -152,7 +156,10 @@ export class TaxiModel {
     if (!cab) return;
     colors.slice(0, cab.rear.length).forEach((c, i) => {
       const seat = cab.rear[i], k = seat.scale;
-      const person = new Character(c, k);
+      const person = new Character(c, k, { detail: this.detail });
+      // to hold on: the roll along the top of the bench in front
+      const gx = seat.hips.x, gy = 1.12, gz = -0.4;
+      person.setGrip([new Vector3(gx + 0.17, gy, gz).divideScalar(k), new Vector3(gx - 0.17, gy, gz).divideScalar(k)]);
       const pose = {
         hips: seat.hips.clone().divideScalar(k),
         hands: [seat.hands[0].clone().divideScalar(k), seat.hands[1].clone().divideScalar(k)] as [Vector3, Vector3],
@@ -167,6 +174,39 @@ export class TaxiModel {
       this.riders.push(rider);
     });
   }
+
+  /**
+   * The passengers get out as they are: taken off the bench and handed to the caller, who puts
+   * them on the pavement (standing, still themselves) and disposes of them in the end.
+   */
+  takeRiders(): Character[] {
+    const out: Character[] = [];
+    for (const r of this.riders) {
+      if (r.leaving) { r.person.group.removeFromParent(); r.person.dispose(); continue; }
+      r.person.group.removeFromParent();
+      r.person.setSeated(false);
+      r.person.setSway(0, 0, 0);
+      r.person.setGrip(null);
+      out.push(r.person);
+    }
+    this.riders.length = 0;
+    return out;
+  }
+
+  /* ---- the people in the cab, for reactions.ts ---- */
+
+  get riderCount(): number { let n = 0; for (const r of this.riders) if (!r.leaving) n++; return n; }
+  private each(who: Who, fn: (c: Character, i: number) => void): void {
+    if (who === 'driver') fn(this.driver, 0); else this.riders.forEach((r, i) => fn(r.person, i));
+  }
+  setEmotion(who: Who, emotion: Emotion, intensity = 1, seconds = 2): void {
+    // two on the bench never move as one
+    this.each(who, (c, i) => c.setEmotion(emotion, intensity * (i ? 0.85 : 1), seconds + i * 0.25));
+  }
+  setTalking(who: Who, level: number): void { this.each(who, (c, i) => { if (!i) c.setTalking(level); }); }
+  chat(who: Who, seconds: number): void { this.each(who, (c, i) => { if (!i) c.chat(seconds); }); }
+  gesture(who: Who, g: Gesture): void { this.each(who, (c) => c.gesture(g)); }
+  lookAt(who: Who, yaw: number, pitch = 0, seconds = 0.6): void { this.each(who, (c) => c.lookAt(yaw, pitch, seconds)); }
 
   /** Passengers get out: a wave (0.6 s) when they arrived, then they pop out. */
   alight(wave = true): void {
@@ -213,14 +253,19 @@ export class TaxiModel {
           if (s <= 0) { r.person.group.removeFromParent(); r.person.dispose(); this.riders.splice(i, 1); continue; }
           this.place(r, s);
         }
-      } else if (r.t < APPEAR) {
+      } else if (r.t < APPEAR && r.person.ready) {
         r.t = Math.min(APPEAR, r.t + dt);
         const s = r.t / APPEAR;
         this.place(r, 1 - (1 - s) * (1 - s));
       }
+      r.person.setSway(this.sway.lat, this.sway.long, this.sway.lift);
       r.person.update(dt, 0);
     }
   }
+  /** What the ride does to the people in it, in shares of full (sideways, front to back, up). */
+  private readonly sway = { lat: 0, long: 0, lift: 0 };
+  private lastY = NaN;
+  private vy = 0;
 
   /**
    * Per frame: the body on its springs, wheels that roll and steer, brake lights, the
@@ -271,6 +316,18 @@ export class TaxiModel {
     } else if (this.classic) {
       this.classic.animate(speed, steer, dt, braking, night, this.roll, this.pitch + kick, this.heave + sink);
     }
+    // the people lean out of a corner, forward under braking, and float when the cab drops away
+    if (d > 0) {
+      const y = this.group.position.y, v = Number.isNaN(this.lastY) ? 0 : (y - this.lastY) / d;
+      const g = Math.abs(v) > 40 ? 0 : (v - this.vy) / d; // (put somewhere else: not a fall)
+      this.vy = Math.abs(v) > 40 ? 0 : v; this.lastY = y;
+      this.sway.lift += (Math.max(-1, Math.min(1, -g / 22)) - this.sway.lift) * Math.min(1, d * 9);
+    }
+    this.sway.lat = lat * (drifting ? 1.2 : 1);
+    this.sway.long = a < 0 ? Math.min(1, -a / 24) : -Math.min(0.7, a / 16);
+    this.driver.setSway(this.sway.lat, this.sway.long, this.sway.lift);
+    // the driver looks into the corner
+    if (Math.abs(steer) > 0.25 && Math.abs(speed) > 3) this.driver.lookAt(-steer * 0.45, 0, 0.15);
     this.driver.update(dt, 0);
     this.updateRiders(d);
   }

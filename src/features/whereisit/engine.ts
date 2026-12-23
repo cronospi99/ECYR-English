@@ -1,10 +1,15 @@
 import raw from '@/content/generated/where-is-it.json';
 import { check, isRelation, place, RELATIONS, ROOM, type Box, type Relation } from './relations';
 import { logical } from './logic';
+import type { World } from './gfx/layout';
 
 export interface AnchorDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; prop?: string; x: number; y: number; w: number; h: number; z: number; surface: boolean; container: boolean }
 export interface ObjectDef { id: string; word: string; art: string | null; emoji?: string; crop?: number[]; w: number; h: number }
-export interface SceneDef { id: string; title: string; title_es: string; levels: string[]; anchors: AnchorDef[]; objects: ObjectDef[] }
+export interface SceneDef {
+  id: string; title: string; title_es: string; levels: string[]; anchors: AnchorDef[]; objects: ObjectDef[];
+  /** people mode: the place in real metres (see people/scenes.ts) */
+  world?: () => World;
+}
 export interface Step { object: string; relation: string; anchors: string[] }
 export interface ItemDef extends Step {
   id: string; scene: string; level: string; mode: 'follow' | 'describe';

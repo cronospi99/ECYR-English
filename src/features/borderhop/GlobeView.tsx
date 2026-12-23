@@ -26,12 +26,14 @@ export type LocateFn = (code: string) => { x: number; y: number; front: boolean 
 
 export interface Pin { code: string; node: ReactNode }
 
-export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onPick }: {
+export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onPick, unknown }: {
   world: World; marks: ReadonlyMap<string, Mark>; newest: string | null; links: readonly GlobeLink[]; focus: string[]; pin: Pin | null;
   /** Países ya revelados: solo ellos muestran su nombre al pasar el cursor. */
   reveal: ReadonlySet<string>;
-  /** Clic o toque sobre un país revelado (modo "Travel rules": abre su tarjeta). */
+  /** Clic o toque sobre un país revelado: abre su ficha. */
   onPick?: (code: string) => void;
+  /** Un toque sobre un país todavía oculto responde "Not discovered yet" (sin decir cuál es). */
+  unknown?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -143,7 +145,8 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
   };
 
   // ---- name of a revealed country under the cursor (hover), or after a long press / tap on touch screens
-  const [tip, setTip] = useState<{ code: string; x: number; y: number } | null>(null);
+  /* code null = a country that has not been discovered */
+  const [tip, setTip] = useState<{ code: string | null; x: number; y: number } | null>(null);
   const latestPick = useRef({ reveal, onPick, mode });
   latestPick.current = { reveal, onPick, mode };
   const downAt = useRef<{ id: number; x: number; y: number; t: number; touch: boolean; held: boolean } | null>(null);
@@ -153,11 +156,11 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
   const clearTimers = () => { if (holdTimer.current) clearTimeout(holdTimer.current); holdTimer.current = null; };
   useEffect(() => () => { clearTimers(); if (tipTimer.current) clearTimeout(tipTimer.current); cancelAnimationFrame(moveRaf.current); }, []);
 
-  /** Revealed country under a screen point, or null (sea, hidden country, back of the planet). */
-  const revealedAt = useCallback((cx: number, cy: number): string | null => {
+  /** Country of the game under a screen point, revealed or not, or null (sea, back of the planet). */
+  const countryUnder = useCallback((cx: number, cy: number): string | null => {
     const el = box.current;
     const { reveal: rv, mode: md } = latestPick.current;
-    if (!el || !rv.size) return null;
+    if (!el) return null;
     let ll: [number, number] | null = null;
     const r = el.getBoundingClientRect();
     if (md === '3d') ll = globe.current?.lngLatAt(cx, cy) ?? null;
@@ -168,11 +171,15 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
       if (x >= 0 && y >= 0 && x <= dw && y <= dh) ll = [(x / dw) * 360 - 180, 90 - (y / dh) * 180];
     }
     if (!ll) return null;
-    const code = countryAt(world, ll[0], ll[1], Object.keys(MODAL_ONLY).filter((c) => rv.has(c)));
-    return code && rv.has(code) ? code : null;
+    return countryAt(world, ll[0], ll[1], Object.keys(MODAL_ONLY).filter((c) => rv.has(c)));
   }, [world]);
+  /** Revealed country under a screen point, or null (sea, hidden country, back of the planet). */
+  const revealedAt = useCallback((cx: number, cy: number): string | null => {
+    const code = countryUnder(cx, cy);
+    return code && latestPick.current.reveal.has(code) ? code : null;
+  }, [countryUnder]);
 
-  const showTip = (code: string, cx: number, cy: number, ms = 0) => {
+  const showTip = (code: string | null, cx: number, cy: number, ms = 0) => {
     const r = box.current?.getBoundingClientRect();
     if (!r) return;
     setTip({ code, x: Math.min(Math.max(cx - r.left, 70), r.width - 70), y: cy - r.top });
@@ -205,17 +212,23 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
     moveRaf.current = requestAnimationFrame(() => {
       const c = revealedAt(x, y);
       if (c) showTip(c, x, y); else setTip(null);
+      if (box.current) box.current.style.cursor = c && latestPick.current.onPick ? 'pointer' : '';
     });
   };
   const onUp = (e: ReactPointerEvent) => {
     clearTimers();
+    cancelAnimationFrame(moveRaf.current); // a hover still waiting for its frame must not erase the answer to this tap
     const d = downAt.current;
     downAt.current = null;
     if (!d || d.id !== e.pointerId || skip(e)) return;
     if (d.held) return;
     if (performance.now() - d.t > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
     const c = revealedAt(e.clientX, e.clientY);
-    if (!c) { if (d.touch) setTip(null); return; }
+    if (!c) {
+      if (unknown && countryUnder(e.clientX, e.clientY)) showTip(null, e.clientX, e.clientY, 1800);
+      else if (d.touch) setTip(null);
+      return;
+    }
     if (latestPick.current.onPick) { setTip(null); latestPick.current.onPick(c); }
     else if (d.touch) showTip(c, e.clientX, e.clientY, 2600);
   };
@@ -237,7 +250,7 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
       return { x: r.left + (w - dw) / 2 + ((a[0] + 180) / 360) * dw, y: r.top + (h - dh) / 2 + ((90 - a[1]) / 180) * dh, front: true };
     };
   }, [mode, world]);
-  const tipInfo = tip ? countryName(tip.code) : null;
+  const tipInfo = tip?.code ? countryName(tip.code) : null;
 
   return (
     <div className="host" data-testid="bh-globe" data-mode={mode} ref={box}
@@ -261,6 +274,9 @@ export function GlobeView({ world, marks, newest, links, focus, pin, reveal, onP
         <div className="bx-hover" role="tooltip" data-testid="bh-hover" data-code={tip.code} style={{ left: tip.x, top: tip.y }}>
           <b>{tipInfo.name}</b>{tipInfo.es !== tipInfo.name && <small>{tipInfo.es}</small>}
         </div>
+      )}
+      {tip && !tip.code && (
+        <div className="bx-hover none" role="status" data-testid="bh-unknown" style={{ left: tip.x, top: tip.y }}><small>{t('Not discovered yet', 'Aún sin descubrir')}</small></div>
       )}
       {pin && <div ref={pinRef} className="bx-pin" data-at="dock">{pin.node}</div>}
     </div>

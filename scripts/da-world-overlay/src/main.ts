@@ -5,6 +5,7 @@ import { Engine } from "./core/engine";
 import { Input, isTyping } from "./core/input";
 import { detectQuality, rememberQuality, QUALITY } from "./core/quality";
 import { setRealHumans } from "./city/humans";
+import { enableRocketbox } from "./people/rocketbox";
 import { loadCarPack } from "./city/carpack";
 import { loadSurfaces, setSurfaceAnisotropy } from "./city/surfaces";
 import { BUILDING_BY_ID, type Building } from "./city/buildings";
@@ -119,13 +120,16 @@ async function boot(): Promise<void> {
   setTextureAnisotropy(QUALITY[quality].anisotropy);
   // ECYR rebuild: realistic people, fetched in the background; until they land
   // (and always on the lowest tier) everybody is the procedural person.
-  setRealHumans(quality !== "low");
+  // Dec 2026: Microsoft Rocketbox people (people/rocketbox.ts) take their place; the older
+  // bodies are only downloaded if Rocketbox cannot be had.
+  setRealHumans(quality !== "low", false);
   // ECYR rebuild: real surface textures (asphalt, brick, paving…), streamed in.
   setSurfaceAnisotropy(QUALITY[quality].anisotropy);
   if (quality !== "low") loadSurfaces();
 
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
+  enableRocketbox(engine.renderer, quality === "low" ? "plain" : quality === "medium" ? "lite" : "full");
   const environment = createEnvironment(engine.scene, engine.renderer);
   environment.setShadowQuality(QUALITY[quality].shadowMap, QUALITY[quality].shadowRadius);
   environment.setReflections(QUALITY[quality].reflections);
@@ -434,6 +438,7 @@ async function boot(): Promise<void> {
   /** Rebuild the citizens for the current mode and case, keeping progress. */
   function rebuildCrowd(): void {
     engine.scene.remove(npcs.group);
+    npcs.dispose();
     npcs = new Npcs(mode, detective);
     npcs.applyProgress(state.helped);
     engine.scene.add(npcs.group);
@@ -496,6 +501,9 @@ async function boot(): Promise<void> {
         state.hintTargetId = null;
       }
       npcs.refreshMarker(npc.id);
+      const body = npcs.character(npc.id);
+      body?.setEmotion("happy", 1, 4);
+      body?.gesture(firstTry ? "cheer" : "agree");
 
       // A clue is the point of the answer, not a reward for it: getting the
       // adverb right is *how* you learn something about the person you are
@@ -571,6 +579,8 @@ async function boot(): Promise<void> {
   function talk(npc: Npc): void {
     hud.clearToast();
     dialog.show(npc);
+    npcs.character(npc.id)?.chat(3.2);
+    npcs.character(npc.id)?.gesture("talk");
     syncInput();
   }
 

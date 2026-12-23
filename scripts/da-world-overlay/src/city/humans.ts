@@ -166,10 +166,12 @@ export function humansReady(): boolean {
 }
 
 /** Off on the lowest graphics tier: the procedural people cost nothing. */
-export function setRealHumans(on: boolean): void {
+export function setRealHumans(on: boolean, load = on): void {
   enabled = on;
-  if (on) void loadHumans();
+  if (load) void loadHumans();
 }
+/** May these bodies be used at all (as the fallback for the Rocketbox people)? */
+export const humansAllowed = (): boolean => enabled;
 
 export function onHumansReady(fn: () => void): () => void {
   if (humansReady()) { fn(); return () => {}; }

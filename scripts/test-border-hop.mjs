@@ -254,5 +254,37 @@ ok(co.dish === 'ajiaco' && co.climate === 'TR', 'Colombia: ajiaco, tropical');
   ok(!/&& 'dim'\)/.test(card), 'answer buttons do not use the overlay class name');
 }
 
+// --- country cards: 166 entries, each with its flag; missing data only where listed here
+{
+  const { COUNTRY_INFO } = await jiti.import(path.join(ROOT, 'src/features/borderhop/data/countryInfo.ts'));
+  const TX = await jiti.import(path.join(ROOT, 'src/features/borderhop/infoText.ts'));
+  const NO_AREA = ['Morocco', 'Western Sahara']; // line of control, not an agreed border: the row is left out
+  ok(Object.keys(COUNTRY_INFO).length === 166, `166 country cards (${Object.keys(COUNTRY_INFO).length})`);
+  const flags = new Set();
+  for (const c of COUNTRIES) {
+    const i = COUNTRY_INFO[c.code];
+    ok(!!i, `card of ${c.name}`);
+    if (!i) continue;
+    flags.add(i.iso);
+    const file = path.join(ROOT, 'public/modules/borderhop/flags', `${i.iso}.svg`);
+    ok(fs.existsSync(file) && /^<svg[^>]*viewBox="0 0 640 480"/.test(fs.readFileSync(file, 'utf8')), `4:3 flag of ${c.name}`);
+    for (const k of ['capital', 'region', 'currency', 'population', 'nationality']) ok(typeof i[k] === 'string' && i[k].length > 2 && !/undefined|NaN/.test(i[k]), `${c.name}: ${k}`);
+    ok(i.languages?.length && i.languages.every(Boolean), `${c.name}: languages`);
+    ok(NO_AREA.includes(c.name) ? !i.area : /^about [\d.,]+( million)? km²$/.test(i.area), `${c.name}: size ${i.area}`);
+    ok(i.place?.length === 2 && i.place[0].length > 3 && i.place[1].length > 10 && i.place[1].length < 100, `${c.name}: famous place`);
+    ok(TX.modelSentence(c.name, i)?.startsWith('People from '), `${c.name}: sentence`);
+    const n = TX.neighboursOf(world, c.code);
+    ok(n.land.length + n.sea.length === world.adj.get(c.code).size, `${c.name}: neighbours come from the map`);
+  }
+  ok(flags.size === 166 && COUNTRY_INFO.XKX.iso === 'xk' && fs.existsSync(path.join(ROOT, 'public/modules/borderhop/flags/LICENSE')), 'one flag per country, Kosovo = xk, with its licence');
+  ok(TX.modelSentence('Peru', COUNTRY_INFO['604']) === 'People from Peru are Peruvian. They speak Spanish, Quechua and other languages.' && TX.modelSentence('United States', COUNTRY_INFO['840']) === 'People from the United States are American. They speak English.', `model sentences: ${TX.modelSentence('Peru', COUNTRY_INFO['604'])}`);
+  const cap = (n) => COUNTRY_INFO[code(n)].capital;
+  ok(/^Sucre .*La Paz/.test(cap('Bolivia')) && /Pretoria, Cape Town and Bloemfontein/.test(cap('South Africa')) && cap('Kazakhstan') === 'Astana' && /^Gitega/.test(cap('Burundi')) && cap('Kosovo') === 'Pristina' && cap('Taiwan') === 'Taipei' && cap('Greenland') === 'Nuuk' && cap('Myanmar') === 'Naypyidaw' && /^Mbabane/.test(cap('Eswatini')) && /^Yamoussoukro/.test(cap('Ivory Coast')), 'delicate capitals');
+  ok(COUNTRY_INFO[code('Croatia')].currency === 'Euro' && COUNTRY_INFO[code('Bulgaria')].currency === 'Euro', 'Croatia and Bulgaria use the euro');
+  // the flag only exists inside an open card: nothing on the planet, the lists, the hints or the tooltip draws one
+  const src = (f) => fs.readFileSync(path.join(ROOT, 'src/features/borderhop', f), 'utf8');
+  ok(['BorderHopPage.tsx', 'GlobeView.tsx', 'globe.ts', 'Wheel.tsx'].every((f) => !/flagUrl|<Flag iso|modules\/borderhop\/flags/.test(src(f))), 'no flags outside the cards');
+}
+
 console.log(`border-hop: ${pass} ok, ${fail} fail`);
 if (fail) process.exit(1);

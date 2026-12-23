@@ -58,6 +58,7 @@ const TRIM: Mat = { c: 0xf7f5f0, r: 0.45 };
 
 /** Where the floor meets the back wall at the screen's left / right edge (the side walls stand just outside). */
 function sideX(w: World): number {
+  if (w.side) return w.side;
   const p = hitY(w.cam, -0.02, w.backLine, 0);
   return p ? Math.abs(p[0]) + 0.05 : 5;
 }
@@ -75,7 +76,9 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
   for (const s of [-1, 1]) {
     b.quad(8, len, { x: s * sx, y: 4, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, shell);
     b.quad(0.13, len, { x: s * (sx - 0.02), y: 0.065, z: (z0 + zN) / 2, rz: s * Math.PI / 2 }, { ...TRIM, b: 'shell' });
-    // a framed print on each side so turning shows something: thin black frame, white mat, muted art
+    // a framed print on each side so turning shows something: thin black frame, white mat, muted art (not in people
+    // mode, where the side walls are in view and "the picture" must be one thing)
+    if (w.side) continue;
     const pz = z0 + len * 0.3;
     b.quad(0.9, 1.2, { x: s * (sx - 0.015), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0x26262a, r: 0.5, b: 'shell' });
     b.quad(0.84, 1.14, { x: s * (sx - 0.02), y: 2.1, z: pz, rz: s * Math.PI / 2 }, { c: 0xf6f4ee, r: 0.85, b: 'shell' });
@@ -135,7 +138,7 @@ function room(b: Builder, w: World, style: RoomStyle): Look {
   }
   if (style === 'classroom') {
     // a world map on the left side wall
-    const sxm = sideX(w), pz = z0 + (2 - z0) * 0.55;
+    const sxm = sideX(w), pz = w.side ? z0 + 2.2 : z0 + (2 - z0) * 0.55;
     b.quad(1.3, 2.0, { x: -(sxm - 0.012), y: 2.1, z: pz, rz: -Math.PI / 2 }, { c: 0x5dade2, r: 0.7, b: 'shell' });
     for (const [dy, dz, r] of [[0.2, -0.5, 0.25], [-0.1, 0.1, 0.32], [0.3, 0.55, 0.22], [-0.35, 0.6, 0.15]] as const) b.cyl(r, r, 0.01, { x: -(sxm - 0.02), y: 2.1 + dy, z: pz + dz, rz: -Math.PI / 2, sx: 1, sz: 1.4 }, { c: 0x58d68d, r: 0.8, b: 'shell' }, 10);
   }

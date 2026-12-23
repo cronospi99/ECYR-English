@@ -132,11 +132,10 @@ function sofa({ b, W, H, D, S, f }: Ctx, single = false) {
   b.boxB(W - arm * 0.8, bt - leg, back, { y: leg, z: -D + back / 2 }, fb2, 0.06);
   for (let i = 0; i < n; i++) b.box(cw - 0.03, (bt - S) * 0.95, back * 0.7, { x: -W / 2 + arm + cw * (i + 0.5), y: S + (bt - S) * 0.45, z: -D + back + 0.02, rx: -0.12 }, fb, 0.06);
   for (const s of [-1, 1]) b.boxB(arm, S + 0.08 - leg, D, { x: s * (W / 2 - arm / 2), y: leg, z: -D / 2 }, fb2, 0.07);
-  if (!single) {
+  if (!single && !f.human) {
     b.box(0.3, 0.3, 0.1, { x: -W / 2 + arm + 0.22, y: S + 0.13, z: -D + back + 0.1, rz: 0.25, rx: -0.2 }, fabric(0xe7dcc8), 0.04);
     b.box(0.28, 0.28, 0.1, { x: W / 2 - arm - 0.22, y: S + 0.12, z: -D + back + 0.1, rz: -0.2, rx: -0.2 }, fabric(0xb86b4b), 0.04);
   }
-  void f;
 }
 
 function table({ b, W, H, D }: Ctx) {
@@ -533,14 +532,15 @@ function emblem(b: Builder, e: BStyle['emblem'], x: number, y: number, z: number
   }
 }
 
-function busstop({ b, W, H, D }: Ctx) {
+function busstop({ b, W, H, D, f }: Ctx) {
+  const sh = f.human ? 0.4 : H * 0.3; // underside of its bench: people really sit on it in people mode
   const pm = metal(0x3b4b5c, 0.4);
   for (const x of [-1, 1]) for (const z of [0, 1]) b.cylB(0.06, 0.06, H * 0.9, { x: x * (W / 2 - 0.15), z: -0.15 - z * (D - 0.3) }, pm, 8);
   b.boxB(W, 0.1, D + 0.2, { y: H * 0.9, z: -D / 2 }, paint(0x2c3e50, 0.5), 0.03);
   b.boxB(W - 0.3, H * 0.65, 0.04, { y: H * 0.15, z: -D + 0.15 }, glass(0xd7ecf7));
   b.boxB(W * 0.12, H * 0.7, D * 0.8, { x: W / 2 - W * 0.06, y: 0.1, z: -D / 2 }, glow(0xfff0c8));
-  b.boxB(W * 0.6, 0.06, 0.4, { y: H * 0.3, z: -D + 0.45 }, wood(0xb07a45));
-  for (const x of [-1, 1]) b.boxB(0.05, H * 0.3, 0.3, { x: x * W * 0.25, z: -D + 0.45 }, pm);
+  b.boxB(W * 0.6, 0.06, 0.4, { y: sh, z: -D + 0.45 }, wood(0xb07a45));
+  for (const x of [-1, 1]) b.boxB(0.05, sh, 0.3, { x: x * W * 0.25, z: -D + 0.45 }, pm);
   b.cylB(0.05, 0.05, H * 1.05, { x: -W / 2 - 0.2, z: -0.1 }, pm, 8);
   b.cyl(0.32, 0.32, 0.06, { x: -W / 2 - 0.2, y: H * 1.05, z: -0.1, rx: Math.PI / 2 }, paint(0x2f7df0, 0.4), 20);
   b.box(0.3, 0.2, 0.07, { x: -W / 2 - 0.2, y: H * 1.05, z: -0.1 }, paint(WHITE, 0.4));

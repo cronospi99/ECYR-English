@@ -11,6 +11,7 @@ const T = await jiti.import(path.join(ROOT, 'src/features/tutorials/timeline.ts'
 const EN = await jiti.import(path.join(ROOT, 'src/features/tutorials/voiced.ts'));
 const TR = await jiti.import(path.join(ROOT, 'src/features/truths/tutorialScript.ts'));
 const TG = await jiti.import(path.join(ROOT, 'src/features/tutorials/tgtbtScript.ts'));
+const IM = await jiti.import(path.join(ROOT, 'src/features/impostor/tutorial/script.ts'));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 let pass = 0, fail = 0;
@@ -76,6 +77,34 @@ ok(new RegExp(`HIT = ${TG.HIT}, MISS = ${TG.MISS};`).test(html), 'TGTBT: +100 / 
 ok(new RegExp(`TURN_SECS = ${TG.TURN_SECS};`).test(html), 'TGTBT: 15 seconds per turn');
 ok(html.includes(`draw('real', ${TG.CARDS} - nImp)`), 'TGTBT: 16 cards');
 ok(html.includes("type: 'tutorial'") && html.includes('data-act="tutorial"') && html.includes("case 'tutorial': showTutorial()"), 'TGTBT: the button asks for the tutorial');
+
+// --- Impostor: two tutorials, one per mode
+for (const [name, steps] of [['impostor classic', IM.classicSteps()], ['impostor video', IM.videoSteps()]]) {
+  const total = T.layout(steps, []).total;
+  ok(steps.length >= 6 && steps.length <= 8 && total >= 45 && total <= 75, `${name}: 6-8 scenes, 45-75 s (${steps.length}, ${total.toFixed(0)} s)`);
+  ok(new Set(steps.map((s) => s.id)).size === steps.length && steps.flatMap((s) => s.beats).every((b) => b.say && b.es && b.say.split(' ').length <= 12), `${name}: ids, captions and short phrases`);
+}
+const classic = read('src/features/impostor/classic/ClassicGame.tsx'), engine = read('src/features/impostor/game/engine.ts');
+ok(classic.includes(`if (caught && !isImp) scores[i] += ${IM.CAUGHT};`) && classic.includes(`if (!caught && isImp) scores[i] += ${IM.ESCAPED};`) && classic.includes(`const d = p.guessed ? -${IM.GUESS} : ${IM.GUESS};`), 'Impostor classic: points');
+ok(/ids\.length < 3/.test(engine) && /imps >= crew/.test(engine) && /winReason = "alarm"/.test(engine), 'Impostor videogame: 3 players and how each side wins');
+
+// --- Border Hop: same example and same points as the game
+{
+  const BH = await jiti.import(path.join(ROOT, 'src/features/borderhop/tutorialScript.ts'));
+  const steps = BH.borderHopSteps(), total = T.layout(steps, []).total;
+  ok(steps.length >= 6 && steps.length <= 8 && total >= 45 && total <= 75, `border hop: 6-8 scenes, 45-75 s (${steps.length}, ${total.toFixed(0)} s)`);
+  ok(new Set(steps.map((s) => s.id)).size === steps.length && steps.flatMap((s) => s.beats).every((b) => b.say && b.es && b.say.split(' ').length <= 12), 'border hop: ids, captions and short phrases');
+  const G = await jiti.import(path.join(ROOT, 'src/features/borderhop/game.ts'));
+  const { buildWorld } = await jiti.import(path.join(ROOT, 'src/features/borderhop/graph.ts'));
+  const world = buildWorld(JSON.parse(read('public/vendor/countries-110m.json')));
+  const E = BH.EXAMPLE, P = G.makePuzzle(world, E.start, E.end, 'easy');
+  ok(P.maxGuesses === 5, `border hop: the Easy example has 5 tries (${P.maxGuesses})`);
+  const b1 = G.evaluate(world, P, [E.green, E.gray]), b2 = G.evaluate(world, P, [E.green, E.gray, E.yellow]), b3 = G.evaluate(world, P, [E.green, E.gray, E.yellow, E.last]);
+  ok(b1.marks.get(E.green) === 'green' && b1.marks.get(E.gray) === 'gray', 'border hop: Brazil green, Algeria gray');
+  ok(b2.marks.get(E.yellow) === 'yellow' && b2.marks.get(E.gray) === 'yellow' && !b2.won, 'border hop: Morocco yellow and Algeria turns yellow');
+  ok(G.hint(world, P, [E.green, E.gray, E.yellow]) === E.last && b3.won, 'border hop: the hint is France and France wins');
+  ok(/ROUTE_POINTS[^\n]*green: 3, yellow: 1, gray: 0/.test(read('src/features/borderhop/CountryCard.tsx')) && /CHALLENGE_POINTS = 2;/.test(read('src/features/borderhop/CountryCard.tsx')), 'border hop: points 3 / 1 / 0 and +2');
+}
 
 // --- messages from the game are cleaned
 const s = TG.readSet({ teams: ['  Tigers  ', '', 7, 'x'.repeat(60), 'extra'], boards: 99, fakes: '4', next: null, solo: 'yes' });

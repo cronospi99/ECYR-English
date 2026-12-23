@@ -17,7 +17,10 @@ import { CanvasTexture, CapsuleGeometry, Group, Mesh, MeshBasicMaterial, PlaneGe
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mat } from './palette';
 import type { Outfit } from './npcData';
-import { Human, figureFor, humansReady, onHumansReady, type Figure, type SeatPose } from './humans';
+import { Human, figureFor, humansAllowed, humansReady, loadHumans, onHumansReady, type Figure, type SeatPose } from './humans';
+import { acquirePerson, onRocketboxFail, releasePerson, rocketboxLite, rocketboxOK } from '../people/rocketbox';
+import { RbPerson, type Emotion, type Gesture } from '../people/person';
+import { bodyFor } from '../people/cast';
 
 export interface CharacterColors {
   shirt: string;
@@ -27,6 +30,18 @@ export interface CharacterColors {
   outfit?: Outfit;
   /** The player's chosen body ("human" is the man, "woman" the woman); citizens leave it out. */
   kind?: string;
+  /** ECYR: a Rocketbox character by name (people/rocketbox.ts) instead of one chosen by the colours. */
+  body?: string;
+  /** With `body`: wear the colours above over the character's own clothes (default: only without `body`). */
+  dyed?: boolean;
+}
+
+export interface CharacterOptions {
+  /** 'full' has a face that moves and sharper textures; 'lite' is for people seen from a few metres. */
+  detail?: 'full' | 'lite';
+  /** Do not load the body until `stream(distance)` says somebody is close enough to see it. */
+  stream?: boolean;
+  shadows?: boolean;
 }
 
 /**
@@ -135,15 +150,93 @@ export class Character {
   private chest = new Group();
   private head = new Group();
   private phase = 0;
-  /** The procedural rig, kept until the realistic body has loaded (and on the lowest tier). */
+  /**
+   * The procedural rig: only built when neither the Rocketbox people nor the older bodies can
+   * be had (ECYR Dec 2026: it used to stand in while they loaded; now nobody is shown as a
+   * toy for a second first).
+   */
   private readonly procedural = new Group();
+  private hasProcedural = false;
   private human: Human | null = null;
+  private person: RbPerson | null = null;
   private seated = false;
   private seatPose: SeatPose | null = null;
   private unsubscribe: (() => void) | null = null;
   private readonly colors: CharacterColors;
+  /** The Rocketbox reference this person holds. */
+  private held: { id: string; lite: boolean } | null = null;
+  private wanted = true;
+  private disposed = false;
+  private drives = false;
+  private gripPose: RbPerson['grip'] = null;
+  private readonly readyFns: (() => void)[] = [];
 
-  constructor(colors: CharacterColors, scale = 1) {
+  constructor(colors: CharacterColors, scale = 1, private readonly opts: CharacterOptions = {}) {
+    this.colors = { ...colors };
+    this.group.scale.setScalar(scale);
+    this.group.add(this.procedural);
+    if (rocketboxOK()) {
+      this.unsubscribe = onRocketboxFail(() => this.fallBack());
+      if (opts.stream) this.wanted = false; else this.fetchBody();
+    } else this.fallBack();
+  }
+
+  /** The body is on screen (whichever it is). */
+  get ready(): boolean { return !!(this.person || this.human || this.hasProcedural); }
+  /** Which Rocketbox character this is ('' for the older bodies). */
+  get bodyId(): string { return this.person?.id ?? ''; }
+  onReady(fn: () => void): void { if (this.ready) fn(); else this.readyFns.push(fn); }
+
+  private fetchBody(): void {
+    if (this.held || this.disposed) return;
+    const pick = bodyFor(this.colors), lite = rocketboxLite() || this.opts.detail === 'lite';
+    this.held = { id: pick.id, lite };
+    acquirePerson(pick.id, lite).then((tpl) => {
+      if (this.disposed || !this.wanted || this.person || this.held?.id !== pick.id) return;
+      const p = (this.person = new RbPerson(tpl, { dye: pick.dye, outfit: this.colors.outfit, shirt: this.colors.shirt, shadows: this.opts.shadows }));
+      p.driving = this.drives;
+      p.grip = this.gripPose;
+      p.setSeated(this.seated, this.seatPose);
+      this.group.add(p.root);
+      p.update(1 / 60, 0);
+      for (const fn of this.readyFns.splice(0)) fn();
+    }, () => { this.held = null; });
+  }
+
+  private dropBody(): void {
+    this.person?.dispose();
+    this.person = null;
+    if (this.held) releasePerson(this.held.id, this.held.lite);
+    this.held = null;
+  }
+
+  /**
+   * How far away the viewer is (world units): the body is loaded inside `near` and let go
+   * outside `far`, so a city of thirty-odd people only pays for the ones in sight.
+   */
+  stream(distance: number, near = 40, far = 52): void {
+    if (!rocketboxOK()) return;
+    if (!this.wanted && distance < near) { this.wanted = true; this.fetchBody(); }
+    else if (this.wanted && distance > far) { this.wanted = false; this.dropBody(); }
+    this.person?.setLod(distance < 9 ? 0 : 1);
+  }
+
+  /** No Rocketbox: the older realistic bodies, or the procedural rig until (or unless) they come. */
+  private fallBack(): void {
+    this.unsubscribe = null;
+    if (this.disposed || this.person) return;
+    this.held = null;
+    this.buildProcedural();
+    if (humansAllowed()) void loadHumans().catch(() => {});
+    if (humansReady()) this.becomeHuman();
+    else this.unsubscribe = onHumansReady(() => this.becomeHuman());
+    for (const fn of this.readyFns.splice(0)) fn();
+  }
+
+  private buildProcedural(): void {
+    if (this.hasProcedural) return;
+    this.hasProcedural = true;
+    const colors = this.colors;
     const shirt = mat(colors.shirt, { roughness: 0.86 });
     const pants = mat(colors.pants, { roughness: 0.8 });
     const skin = mat(colors.skin, { roughness: 0.52 });
@@ -161,7 +254,7 @@ export class Character {
       foot.position.set(0, -0.42, 0.045);
       limb.add(thigh, foot);
       limb.position.set(side * 0.13, 0.46, 0);
-      this.group.add(limb);
+      this.procedural.add(limb);
     }
 
     /* ---- torso ---- */
@@ -209,23 +302,15 @@ export class Character {
     this.addOutfit(colors, shirt);
 
     this.upper.add(hips, this.chest);
-    this.group.add(this.upper);
+    this.procedural.add(this.upper);
 
-    this.group.traverse((o) => {
+    this.procedural.traverse((o) => {
       if (o instanceof Mesh && o.material !== faceMaterial) {
         o.castShadow = true;
         o.receiveShadow = true;
       }
     });
-    this.group.scale.setScalar(scale);
-
-    // ECYR rebuild: everything above is the procedural person; move it into its
-    // own group so the realistic body can take its place once it has loaded.
-    this.colors = { ...colors };
-    for (const child of [...this.group.children]) this.procedural.add(child);
-    this.group.add(this.procedural);
-    if (humansReady()) this.becomeHuman();
-    else this.unsubscribe = onHumansReady(() => this.becomeHuman());
+    if (this.seated) this.setSeated(true, this.seatPose);
   }
 
   /** Which body a person gets: the player's choice, or one fixed by their colours. */
@@ -239,7 +324,7 @@ export class Character {
 
   private becomeHuman(): void {
     this.unsubscribe = null;
-    if (this.human || !humansReady()) return;
+    if (this.human || this.person || this.disposed || !humansReady()) return;
     const c = this.colors;
     const figure = this.figure();
     const seed = c.shirt + c.hair + c.skin;
@@ -272,6 +357,7 @@ export class Character {
     this.seated = on;
     this.seatPose = on ? pose : null;
     this.human?.setSeated(on, this.seatPose);
+    this.person?.setSeated(on, this.seatPose);
     // the procedural rig: hips (0.52 up) onto the seat, legs forward, arms to the wheel
     if (on && pose) {
       this.procedural.position.set(pose.hips.x, pose.hips.y - 0.52, pose.hips.z);
@@ -286,14 +372,41 @@ export class Character {
     }
   }
 
-  /** A nod (yes) or a shake of the head (no) — realistic bodies only. */
-  gesture(move: 'agree' | 'headShake'): void {
-    this.human?.play(move);
+  /** This one is at the wheel: the hands stay on it (the right one may leave for a gesture). */
+  setDriving(on: boolean): void { this.drives = on; if (this.person) this.person.driving = on; }
+  /** Where the hands go to hold on tight (left, right; this character's own units). */
+  setGrip(grip: RbPerson['grip']): void { this.gripPose = grip; if (this.person) this.person.grip = grip; }
+
+  /** A gesture. The older bodies only know how to nod and shake their head. */
+  gesture(move: Gesture): void {
+    if (this.person) this.person.play(move);
+    else this.human?.play(move === 'headShake' ? 'headShake' : 'agree');
   }
 
+  /**
+   * Feel something: the face and the body (see people/person.ts). `intensity` 0..1, `seconds`
+   * until they calm down. On the older bodies it becomes a nod or a shake of the head.
+   */
+  setEmotion(name: Emotion, intensity = 1, seconds = 2): void {
+    if (this.person) this.person.setEmotion(name, intensity, seconds);
+    else if (intensity > 0.3 && name !== 'neutral') this.human?.play(name === 'angry' || name === 'scared' ? 'headShake' : 'agree');
+  }
+  /** 0..1, every frame while a voice plays (0 when it stops). */
+  setTalking(level: number): void { this.person?.setTalking(level); }
+  /** Talk for a while with no voice to follow (a speech bubble is up). */
+  chat(seconds: number): void { this.person?.chat(seconds); }
+  /** What the car does to them, in shares of full: sideways, front to back, up. */
+  setSway(lat: number, long: number, lift: number): void { this.person?.setSway(lat, long, lift); }
+  /** Look somewhere (radians from straight ahead; + = to their left). */
+  lookAt(yaw: number, pitch = 0, seconds = 0.4): void { this.person?.lookAt(yaw, pitch, seconds); }
+  setLod(l: number): void { this.person?.setLod(l); }
+  get feeling(): Emotion { return this.person?.feeling ?? 'neutral'; }
+
   dispose(): void {
+    this.disposed = true;
     this.unsubscribe?.();
     this.human?.dispose();
+    this.dropBody();
   }
 
   /** The one accessory that says at a glance who this citizen is. */
@@ -351,6 +464,8 @@ export class Character {
 
   /** `speed01` is 0 when idle and 1 at full walking speed. */
   update(dt: number, speed01: number): void {
+    if (this.person) { this.person.update(dt, speed01); return; }
+    if (!this.hasProcedural) return;
     if (this.human) {
       this.human.update(dt, speed01);
       return;

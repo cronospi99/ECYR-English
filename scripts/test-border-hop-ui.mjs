@@ -272,6 +272,116 @@ for (const [name, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile', 
   }
 }
 
+// ============================================================ country cards: flag, consultation and tutorial
+for (const [name, vp] of [['desktop', { width: 1366, height: 768 }], ['mobile', { width: 390, height: 844 }]]) {
+  const touch = name === 'mobile', msg = `[cards ${name}]`;
+  const ctx = await browser.newContext({ viewport: vp, ...(touch ? { isMobile: true, hasTouch: true } : {}) });
+  const page = await ctx.newPage();
+  const errors = [], flags = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !/api\/tts/.test(m.text() + (m.location().url ?? ''))) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('request', (r) => { if (r.url().includes('/borderhop/flags/')) flags.push(r.url().split('/').pop()); });
+  const cdp = touch ? await ctx.newCDPSession(page) : null;
+  const tap = async (p) => {
+    if (!touch) return page.mouse.click(p.x, p.y);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: p.x, y: p.y }] });
+    await page.waitForTimeout(60);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const route = { start: codeOf('Colombia'), end: codeOf('Spain') };
+  await page.addInitScript((r) => { localStorage.setItem('borderhop:level', '"free"'); localStorage.setItem('borderhop:free', JSON.stringify(r)); localStorage.setItem('borderhop:mode', '"route"'); localStorage.setItem('ecyr:gameLang', 'en'); }, route);
+  await page.goto(`${BASE}/border-hop`);
+  await page.waitForSelector('[data-testid=bh-start]:not([disabled])', { timeout: 30000 });
+  await page.waitForTimeout(2200);
+  await page.click('[data-testid=bh-start]');
+  await waitGlobe(page);
+  const state = () => page.evaluate(() => [document.querySelector('[data-testid=bh-left]').textContent, document.querySelectorAll('[data-testid=bh-guess]').length, document.querySelector('[data-testid=bh-input]')?.disabled]);
+  const open = () => page.locator('[data-testid=bh-consult]');
+  ok(flags.length === 0 && await page.locator('[data-testid=bh-flag]').count() === 0, `${msg} no flag before a card is opened`);
+  ok(await page.locator('[data-testid=bh-tap-hint]').count() === 0, `${msg} no tap hint before the first country`);
+
+  // the turn card: flag, data and only discovered neighbours
+  await page.fill('[data-testid=bh-input]', 'Brazil'); await page.keyboard.press('Enter');
+  await page.waitForSelector('[data-testid=bh-bubble-open]', { timeout: 20000 });
+  ok(flags.length === 0, `${msg} no flag while the country waits in its bubble`);
+  await page.locator('[data-testid=bh-bubble-open]').click({ force: true });
+  const card = page.locator('[data-testid=bh-card]');
+  await card.locator('[data-testid=bh-data]').waitFor();
+  await page.waitForTimeout(900);
+  ok(await card.locator('[data-testid=bh-flag] img').evaluate((i) => i.complete && i.naturalWidth > 0 && i.src.endsWith('/flags/br.svg')), `${msg} the card shows the flag of Brazil`);
+  const data = await card.locator('[data-testid=bh-data]').innerText();
+  ok(/Brasília/.test(data) && /Portuguese/.test(data) && /Real/.test(data), `${msg} capital, language and money`);
+  const chips = await card.locator('[data-testid=bh-neighbours] .chip').allInnerTexts();
+  ok(chips.join() === 'Colombia,+9 more', `${msg} only discovered neighbours are named (${chips})`);
+  ok(await card.locator('[data-testid=bh-challenge]').count() === 1 && await card.locator('[data-testid=bh-sentence]').innerText().then((t) => t.includes('People from Brazil are Brazilian.')), `${msg} challenge and model sentence`);
+  if (!touch) ok(await card.evaluate((o) => o.scrollHeight <= o.clientHeight + 1), `${msg} the card fits without scrolling`);
+  await page.click('[data-testid=bh-next]');
+  await page.waitForTimeout(600);
+
+  // consultation from the planet
+  const before = await state();
+  ok(await page.locator('[data-testid=bh-tap-hint]').count() === 1, `${msg} hint: tap a country`);
+  const spot = await visibleSpot(page, [route.start, codeOf('Brazil')]);
+  const hidden = await visibleSpot(page, ['Venezuela', 'Algeria', 'Bolivia', 'Peru', 'Argentina', 'Mauritania'].map(codeOf));
+  ok(!!spot && !!hidden, `${msg} a discovered and a hidden country are in view`);
+  if (hidden) {
+    await tap(hidden);
+    await page.waitForTimeout(400);
+    ok(await open().count() === 0 && await page.locator('[data-testid=bh-unknown]').innerText().then((t) => t.trim() === 'Not discovered yet', () => false), `${msg} a hidden country says only "Not discovered yet"`);
+    await page.waitForTimeout(2000);
+  }
+  if (spot) {
+    // dragging to turn the planet must not open anything
+    if (touch) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: spot.x, y: spot.y }] });
+      for (let i = 1; i <= 5; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: spot.x + i * 9, y: spot.y }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else { await page.mouse.move(spot.x, spot.y); await page.mouse.down(); await page.mouse.move(spot.x + 60, spot.y, { steps: 6 }); await page.mouse.up(); }
+    await page.waitForTimeout(500);
+    ok(await open().count() === 0, `${msg} dragging does not open a card`);
+    await page.click('[data-testid=bh-compass]');
+    await page.waitForTimeout(3000);
+    const again = await visibleSpot(page, [route.start, codeOf('Brazil')]);
+    if (again) await tap(again);
+    await open().waitFor({ timeout: 5000 }).catch(() => {});
+    ok(await open().count() === 1 && await open().locator('[data-testid=bh-challenge]').count() === 0, `${msg} tapping a discovered country opens its card, without challenge`);
+    await page.waitForTimeout(600);
+    const first = await open().getAttribute('data-code');
+    await page.click('[data-testid=bh-nextc]');
+    ok(await open().getAttribute('data-code') !== first, `${msg} next goes to another discovered country`);
+    await page.click('[data-testid=bh-prev]');
+    ok(await open().getAttribute('data-code') === first, `${msg} previous comes back`);
+    ok(await open().locator('[data-testid=bh-fact]').count() === 3, `${msg} the three fun facts`);
+    await page.keyboard.press('Escape');
+    ok(await open().count() === 0, `${msg} Escape closes`);
+    if (!touch) ok(await page.evaluate(() => document.activeElement?.getAttribute('data-testid') === 'bh-input'), `${msg} focus goes back`);
+    ok(JSON.stringify(await state()) === JSON.stringify(before), `${msg} consulting does not move the turn (${await state()})`);
+  }
+  if (touch) await page.click('[data-testid=bh-more]');
+  await page.click('[data-testid=bh-guess]');
+  ok(await open().count() === 1, `${msg} the list of countries said opens the card too`);
+  await page.click('[data-testid=bh-consult-close]');
+  if (touch) await page.click('[data-testid=bh-more]');
+
+  // game over: all neighbours, and the chain opens cards
+  await page.click('[data-testid=bh-giveup]');
+  await page.waitForSelector('[data-testid=bh-end]');
+  await page.locator('[data-testid=bh-chain]').filter({ hasText: 'Brazil' }).first().click();
+  await open().locator('[data-testid=bh-neighbours]').waitFor();
+  ok(await open().locator('[data-testid=bh-more-neighbours]').count() === 0, `${msg} after the game every neighbour is named`);
+  await page.click('[data-testid=bh-consult-close]');
+  ok(await page.locator('[data-testid=bh-end]').count() === 1, `${msg} closing returns to the results`);
+
+  // tutorial button, in the game
+  await page.locator('[data-testid=bh-end] button', { hasText: 'Look at the planet' }).click();
+  await page.click('[data-testid=bh-tutorial]');
+  await page.waitForSelector('[data-testid=tutorial]', { timeout: 10000 });
+  await page.click('[data-testid=tutorial-close]');
+  ok(await page.locator('[data-testid=tutorial]').count() === 0, `${msg} the tutorial opens and closes`);
+  ok(errors.length === 0, `${msg} no console errors: ${errors.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+}
+
 // the standalone cover is gone from the library
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

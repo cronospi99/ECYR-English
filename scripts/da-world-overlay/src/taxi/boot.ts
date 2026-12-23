@@ -4,6 +4,7 @@ import { Engine } from "../core/engine";
 import { detectTaxiQuality, isIOS, QUALITY } from "../core/quality";
 import { loadCarPack } from "../city/carpack";
 import { setRealHumans } from "../city/humans";
+import { enableRocketbox } from "../people/rocketbox";
 import { loadSurfaces, setSurfaceAnisotropy } from "../city/surfaces";
 import { DayNight } from "../city/daynight";
 import { setTextureAnisotropy } from "../city/textures";
@@ -43,10 +44,13 @@ async function boot(): Promise<void> {
   if (quality !== "low") loadSurfaces();
   // Realistic people (driver + passengers): skinned man/woman bodies streamed in the
   // background. Until they land — and on the lowest tier — Character keeps the boxes.
-  setRealHumans(quality !== "low");
+  // Dec 2026: the people are Microsoft Rocketbox characters (people/rocketbox.ts), shared with
+  // the platform's Find Them! and Wear Them!; the older bodies are only the fallback.
+  setRealHumans(quality !== "low", false);
 
   const engine = new Engine(container!, quality);
   (window as unknown as Record<string, unknown>).__engine = engine;
+  enableRocketbox(engine.renderer, quality === "low" ? "plain" : "full");
   // iOS safe mode: no MSAA on the half-float composer target (WebKit drops or breaks it).
   if (isIOS()) engine.post.setSamples(0);
   // A lost GPU context (iOS does this to background tabs): stop drawing until it is back;

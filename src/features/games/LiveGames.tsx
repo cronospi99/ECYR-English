@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AppIcon } from '@/components/icons';
 import { MASCOT_CSS, Mascot } from '@/features/doodle/Mascot';
+import { Logo as DoodleLogo } from '@/features/doodle/ui/Logo';
 import { Logo } from '@/features/youdraw/Logo';
 import { EventsCardArt } from '@/features/events/menu/CardArt';
 import { GameLangToggle } from '@/components/GameLangToggle';
@@ -64,10 +65,10 @@ const LIVE: { to: string; name: string; cover?: string; art?: ReactNode; logo: R
     to: '/doodle',
     name: 'Pass the Doodle',
     art: <Mascot pose="draw" size={64} />,
-    logo: <span className={`${TITLE} text-[#ffe36b]`}>Pass the Doodle</span>,
+    logo: <DoodleLogo className="block h-auto w-[190px] max-w-full" />,
     sub: ['Write, draw, describe… and laugh', 'Escribe, dibuja, describe… y ríe'],
-    from: '#6a4cff',
-    to2: '#1fb4c9',
+    from: '#0b2a3f',
+    to2: '#2b7894',
   },
   {
     to: '/youdraw',

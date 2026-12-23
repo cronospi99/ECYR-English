@@ -1,0 +1,311 @@
+#!/usr/bin/env node
+/**
+ * Pass the Doodle — partidas reales en navegador (Playwright + Chromium preinstalado, SwiftShader).
+ *   node scripts/test-doodle.mjs                      (arranca Vite en 5404 y un relay propio en 8794)
+ *   DOODLE_URL=http://localhost:5404 node scripts/test-doodle.mjs   (usa un servidor ya arrancado)
+ *   DOODLE_SHOTS=/ruta node scripts/test-doodle.mjs   (guarda capturas de cada pantalla y transición)
+ *   DOODLE_FULL=1 …                                   (deja correr entero el reloj de 45 s)
+ *
+ * Casos, en paralelo:
+ *  1. Proyector 1920×1080 + 3 teléfonos 390×844: sala, lobby, cuenta atrás, escribir (editando la
+ *     respuesta), dibujar (con un teléfono que recarga a mitad), describir, revelación paso a paso,
+ *     comparación, álbum y jugar otra vez.
+ *  2. Portátil 1366×768 donde el anfitrión también juega + tableta 820×1180: tiempo agotado (se entrega
+ *     lo que haya), revelación en automático y final.
+ *  3. Movimiento reducido: sin efectos, fondo quieto y limpieza al salir.
+ * En todos: 0 errores de consola y nada de scroll horizontal.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const require = createRequire(import.meta.url);
+let { chromium } = require('playwright');
+async function launch() {
+  try { return await chromium.launch(); } catch (e) {
+    if (!/Executable doesn't exist/.test(String(e))) throw e;
+    ({ chromium } = require('/opt/node-tools/node_modules/playwright')); // el global de este entorno
+    return chromium.launch();
+  }
+}
+const SHOTS = process.env.DOODLE_SHOTS;
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+const RELAY = 8794, PORT = 5404, FULL = !!process.env.DOODLE_FULL;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.log('  FAIL', m); } };
+const busy = (p) => new Promise((res) => { const s = net.connect(p, '127.0.0.1', () => { s.end(); res(true); }); s.on('error', () => res(false)); });
+const procs = []; let server = null;
+const stop = async () => { for (const p of procs) p.kill(); await server?.close(); };
+
+async function start() {
+  if (process.env.DOODLE_URL) return process.env.DOODLE_URL;
+  if (!(await busy(RELAY))) {
+    procs.push(spawn(process.execPath, [path.join(ROOT, 'scripts/relay-dev.mjs')], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, PORT: String(RELAY) } }));
+    for (let i = 0; i < 40 && !(await busy(RELAY)); i++) await sleep(150);
+  }
+  if (!(await busy(PORT))) {
+    process.chdir(ROOT); process.env.VITE_RELAY_URL = `ws://localhost:${RELAY}`;
+    const { createServer } = await import('vite');
+    // caché propia: varios servidores a la vez no se pisan las dependencias optimizadas; sin HMR, para que editar archivos no recargue la partida
+    server = await createServer({ root: ROOT, cacheDir: path.join(os.tmpdir(), 'ecyr-vite-doodle'), logLevel: 'error', server: { port: PORT, strictPort: true, hmr: false, watch: null } });
+    await server.listen();
+  }
+  return `http://localhost:${PORT}`;
+}
+
+const errors = [];
+function watch(page, who) {
+  page.on('pageerror', (e) => errors.push(`${who}: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    const u = m.location().url || '';
+    if (/Failed to load resource/.test(m.text()) && !u.includes('localhost')) return; // fuentes de Google sin red
+    errors.push(`${who}: ${m.text().slice(0, 300)}`);
+  });
+}
+async function open(browser, base, who, w, h, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, ...opts });
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(45_000);
+  watch(page, who);
+  page.who = who;
+  page.go = async (u) => { await page.goto(base + u, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('.dd-root'); await page.waitForFunction(() => !document.querySelector('.intro')); };
+  return page;
+}
+const PHONE = { isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`) }).catch(() => {}); };
+/** Varias tomas seguidas de una transición. */
+const burst = async (p, name, n = 5, gap = 60) => { if (SHOTS) for (let i = 0; i < n; i++) { await shot(p, `${name}-t${i}`); await sleep(gap); } };
+async function noOverflow(p, where) {
+  const bad = await p.evaluate(() => {
+    const out = [];
+    if (document.documentElement.scrollWidth > innerWidth + 1) out.push('html ' + document.documentElement.scrollWidth);
+    for (const e of document.querySelectorAll('.dd-page')) if (e.scrollWidth > e.clientWidth + 1) out.push('page ' + e.scrollWidth + '>' + e.clientWidth);
+    for (const e of document.querySelectorAll('.dd-page button,.dd-page h1,.dd-page img,.dd-page textarea,[data-testid=dd-console]')) { const r = e.getBoundingClientRect(); if (r.width && !e.closest('.dd-tabs') && (r.left < -1 || r.right > innerWidth + 1)) out.push(`${e.tagName} ${(e.textContent || '').slice(0, 20)} ${r.left | 0}..${r.right | 0}`); }
+    return out;
+  });
+  ok(!bad.length, `${p.who} ${where}: sin scroll horizontal (${bad.join(', ')})`);
+}
+const task = (p) => p.evaluate(() => { const c = window.__ddc ?? window.__dd?.me; return { ph: c.phase, s: c.task?.s, kind: c.task?.kind, prompt: c.task?.prompt, done: c.task?.done, left: c.task ? c.task.endsAt - Date.now() : 0 }; });
+const waitStep = (p, s) => p.waitForFunction((k) => { const c = window.__ddc ?? window.__dd?.me; return c?.phase === 'play' && c.task?.s === k && !c.task.done; }, s);
+const done = (p) => p.getByRole('button', { name: 'Done!', exact: true });
+
+async function join(p, code, name) {
+  await p.go(`/doodle/join/${code}`);
+  await p.getByLabel('Your name').fill(name);
+  ok((await p.locator('#dd-code').inputValue()) === code, `${name}: el QR deja el código puesto`);
+  await p.getByRole('button', { name: 'Join!' }).click();
+  await p.waitForFunction(() => window.__ddc?.phase === 'lobby');
+}
+async function say(p, text) { await p.locator('textarea').fill(text); await done(p).click(); }
+/** Dibuja un gato (o un sol) con el ratón sobre el lienzo. */
+async function draw(p, k = 0) {
+  const b = await p.locator('canvas[aria-label="Drawing canvas"]').boundingBox();
+  const at = (x, y) => [b.x + b.width * x, b.y + b.height * y];
+  const line = async (pts) => { await p.mouse.move(...at(...pts[0])); await p.mouse.down(); for (const q of pts.slice(1)) await p.mouse.move(...at(...q), { steps: 3 }); await p.mouse.up(); };
+  const ring = (cx, cy, r, n = 18) => Array.from({ length: n + 1 }, (_, i) => [cx + Math.cos((i / n) * 6.283) * r * 0.75, cy + Math.sin((i / n) * 6.283) * r]);
+  const col = (n) => p.locator('.dd-board [aria-label="Colours"] button').nth(n).click();
+  const size = (n) => p.getByRole('button', { name: `Grosor ${n}`, exact: true }).click();
+  await size(10);
+  if (k % 2 === 0) {
+    await col(3); await line(ring(0.5, 0.42, 0.24)); await line([[0.36, 0.28], [0.35, 0.1], [0.45, 0.2]]); await line([[0.55, 0.2], [0.65, 0.1], [0.64, 0.28]]);
+    await col(0); await line(ring(0.44, 0.38, 0.02, 8)); await line(ring(0.56, 0.38, 0.02, 8)); await line([[0.46, 0.5], [0.5, 0.54], [0.54, 0.5]]);
+    await col(2); await line([[0.12, 0.86], [0.2, 0.72], [0.78, 0.72], [0.88, 0.86], [0.12, 0.86]]);
+  } else {
+    await col(4); await line(ring(0.75, 0.25, 0.13)); for (const a of [2, 2.8, 3.6, 4.4]) await line([[0.75 + Math.cos(a) * 0.13, 0.25 + Math.sin(a) * 0.17], [0.75 + Math.cos(a) * 0.2, 0.25 + Math.sin(a) * 0.26]]);
+    await col(6); await line([[0.05, 0.75], [0.25, 0.68], [0.45, 0.76], [0.65, 0.68], [0.95, 0.75]]);
+    await col(0); await line(ring(0.35, 0.4, 0.1)); await line([[0.35, 0.5], [0.35, 0.68]]); await line([[0.22, 0.56], [0.35, 0.54], [0.5, 0.46]]);
+  }
+}
+const newRoom = async (p, plays, name) => {
+  await p.go('/doodle/create');
+  if (plays) await p.getByLabel('Your name').fill(name); else await p.locator('label:has-text("I play too")').click();
+  await p.getByRole('button', { name: 'Create room' }).click();
+  await p.waitForFunction(() => window.__dd?.host.relay.status === 'open');
+  return p.evaluate(() => window.__dd.host.code);
+};
+
+/* ---------------------------------------------------------------- 1. partida completa */
+async function fullGame(browser, base) {
+  const host = await open(browser, base, 'proyector', 1920, 1080);
+  const ph = await Promise.all(['Ana', 'Beto', 'Carolina'].map((n) => open(browser, base, n, 390, 844, PHONE)));
+  if (SHOTS) { await host.go('/doodle'); await host.waitForSelector('.dd-home'); await sleep(3000); await noOverflow(host, 'inicio'); await shot(host, '01-inicio-proj'); await ph[0].go('/doodle'); await ph[0].waitForSelector('.dd-home'); await sleep(2500); await noOverflow(ph[0], 'inicio'); await shot(ph[0], '01-inicio-mob'); }
+  const code = await newRoom(host, false);
+  await burst(host, '02-apertura-proj');
+  await sleep(900); await shot(host, '03-lobby-vacio-proj');
+  await join(ph[0], code, 'Ana'); await join(ph[1], code, 'Beto'); await burst(host, '03-lobby-entra-proj', 3); await join(ph[2], code, 'Carolina');
+  await host.waitForFunction(() => window.__dd.host.lobby.size === 3);
+  ok((await host.locator('[data-peer]').count()) === 3, 'el proyector muestra a los 3');
+  await host.getByRole('button', { name: 'Fast' }).click();
+  if (SHOTS) await sleep(1200);
+  await noOverflow(host, 'lobby'); await noOverflow(ph[0], 'lobby');
+  await shot(host, '03-lobby-proj'); await shot(ph[0], '03-lobby-mob');
+
+  await host.getByRole('button', { name: /^Start/ }).click();
+  await host.getByTestId('dd-countdown').waitFor();
+  ok((await task(ph[0])).ph === 'lobby', 'la cuenta atrás corre antes de empezar: no gasta tiempo de juego');
+  await burst(host, '04-cuenta-proj', 4, 300);
+  await Promise.all(ph.map((p) => waitStep(p, 0)));
+  const ends = (p) => p.evaluate(() => (window.__ddc ? window.__ddc.task : window.__dd.host).endsAt);
+  const drift = Math.abs((await ends(ph[0])) - (await ends(host)));
+  ok(drift < 2500, `el reloj del teléfono coincide con el del anfitrión (${drift} ms)`);
+  await burst(ph[0], '05-apertura-mob', 5, 40);
+  await noOverflow(ph[0], 'escribir'); await noOverflow(host, 'turno');
+  await sleep(SHOTS ? 1200 : 200);
+  await shot(host, '06-turno-proj'); await shot(ph[0], '06-escribir-mob');
+
+  // escribir + editar
+  ok(await done(ph[0]).isDisabled(), 'pide al menos 3 palabras');
+  await ph[1].getByRole('button', { name: 'Give me an idea' }).click();
+  ok((await ph[1].locator('textarea').inputValue()).length > 10, 'dame una idea');
+  await say(ph[0], 'A dog is on the moon.');
+  await burst(ph[0], '07-entrega-mob', 9, 30);
+  await ph[0].getByTestId('dd-waiting').waitFor();
+  await host.waitForFunction(() => window.__dd.me.progress.length === 1);
+  await burst(host, '07-capsula-proj', 3, 120);
+  await sleep(SHOTS ? 1500 : 100); await noOverflow(ph[0], 'espera'); await shot(ph[0], '08-espera-mob');
+  await ph[0].getByRole('button', { name: 'Edit my answer' }).click();
+  await host.waitForFunction(() => window.__dd.me.progress.length === 0);
+  ok((await ph[0].locator('textarea').inputValue()) === 'A dog is on the moon.', 'editar conserva el texto');
+  await say(ph[0], 'An orange cat is eating a big red pizza.');
+  await done(ph[1]).click(); await say(ph[2], 'A girl is waving at the sun on the beach.');
+
+  // dibujar + recargar un teléfono
+  await Promise.all(ph.map((p) => waitStep(p, 1)));
+  const t1 = await Promise.all(ph.map(task));
+  ok(t1.some((t) => t.prompt === 'An orange cat is eating a big red pizza.') && t1.every((t) => t.kind === 'draw'), 'la frase editada es la que se dibuja');
+  await ph[2].reload({ waitUntil: 'domcontentloaded' });
+  await waitStep(ph[2], 1);
+  ok((await task(ph[2])).prompt === t1[2].prompt, 'al recargar vuelve el mismo turno');
+  await sleep(SHOTS ? 1000 : 0);
+  for (const p of ph) await p.locator('canvas[aria-label="Drawing canvas"]').waitFor();
+  await Promise.all(ph.map((p, i) => draw(p, /cat/.test(t1[i].prompt) ? 0 : 1)));
+  await noOverflow(ph[0], 'dibujar'); await shot(ph[0], '09-dibujar-mob'); await shot(host, '09-turno-proj');
+  const box = await ph[0].locator('canvas[aria-label="Drawing canvas"]').boundingBox();
+  ok(box.width >= 330, `lienzo grande en el teléfono (${box.width | 0}×${box.height | 0})`);
+  const frames = await ph[0].evaluate(async () => { const c = window.__ddfx.cosmos, a = c.frames; await new Promise((r) => setTimeout(r, 400)); return c.frames - a; });
+  ok(frames === 0, `el fondo no se redibuja mientras se dibuja (${frames})`);
+  await done(ph[0]).click(); await burst(ph[0], '10-entrega-dibujo-mob', 9, 30);
+  await done(ph[1]).click(); await done(ph[2]).click();
+
+  // describir
+  await Promise.all(ph.map((p) => waitStep(p, 2)));
+  for (const p of ph) ok(await p.getByAltText('Drawing to describe').isVisible(), `${p.who} ve el dibujo`);
+  await sleep(SHOTS ? 1100 : 0); await noOverflow(ph[0], 'describir'); await shot(ph[0], '11-describir-mob');
+  await say(ph[0], 'I think a tiger is driving a small red boat.'); await say(ph[1], 'A happy person says hello to the sun.'); await say(ph[2], 'Somebody is swimming with a yellow ball.');
+
+  // revelación
+  await host.getByTestId('dd-reveal').waitFor();
+  await burst(host, '12-revela-proj', 7, 60); await burst(ph[0], '12-revela-mob', 2, 60);
+  for (let c = 0; c < 3; c++) for (let i = 0; i < 3; i++) {
+    await host.waitForFunction(([a, b]) => { const l = window.__dd.me.album.at(-1); return l?.c === a && l.i === b; }, [c, i]);
+    if (c === 0) {
+      if (i === 1) await burst(host, '13-dibujo-proj', 8, 70);
+      if (SHOTS) await sleep(1300);
+      await noOverflow(host, `paso ${i}`); await noOverflow(ph[0], `paso ${i}`);
+      await shot(host, `13-paso${i}-proj`); await shot(ph[0], `13-paso${i}-mob`);
+      if (i === 2) {
+        await host.getByTestId('dd-compare').waitFor(); await burst(host, '14-compara-proj', 5, 90);
+        await sleep(SHOTS ? 1500 : 300); await noOverflow(host, 'comparación'); await noOverflow(ph[0], 'comparación');
+        await shot(host, '14-compara-proj'); await shot(ph[0], '14-compara-mob');
+      }
+    }
+    await host.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+  await host.getByTestId('dd-album').waitFor(); await ph[0].getByTestId('dd-album').waitFor();
+  await burst(host, '15-final-proj', 4, 120);
+  await sleep(SHOTS ? 1800 : 300); await noOverflow(host, 'álbum'); await noOverflow(ph[0], 'álbum');
+  await shot(host, '16-album-proj'); await shot(ph[0], '16-album-mob');
+  ok((await host.locator('[data-testid=dd-album] li').count()) === 3, 'el álbum tiene los 3 pasos');
+  await host.getByRole('button', { name: 'Next story' }).click();
+  ok(/Beto's story/.test(await host.getByTestId('dd-album').innerText()), 'el álbum se recorre');
+  // la recarga en el final no se queda colgada
+  await ph[1].reload({ waitUntil: 'domcontentloaded' });
+  await ph[1].getByText('Mission complete!').waitFor();
+  await host.getByRole('button', { name: 'Play again' }).click();
+  await Promise.all(ph.map((p) => p.waitForFunction(() => window.__ddc?.phase === 'lobby')));
+  ok((await host.evaluate(() => window.__dd.host.lobby.size)) === 3, 'otra vez en el lobby con los 3');
+  await host.getByRole('button', { name: /^Start/ }).click(); await host.getByTestId('dd-countdown').click();
+  await Promise.all(ph.map((p) => waitStep(p, 0)));
+  ok(true, 'segunda partida en marcha');
+  await Promise.all([host, ...ph].map((p) => p.context().close()));
+}
+
+/* ---------------------------------------------------------------- 2. tiempo agotado */
+async function timeOut(browser, base) {
+  const host = await open(browser, base, 'portátil', 1366, 768);
+  const tab = await open(browser, base, 'tableta', 820, 1180, { hasTouch: true });
+  if (SHOTS) for (const [p, k] of [[host, 'lap'], [tab, 'tab']]) { await p.go('/doodle'); await p.waitForSelector('.dd-home'); await sleep(2500); await noOverflow(p, 'inicio'); await shot(p, `01-inicio-${k}`); await p.go('/doodle/join/ABCD'); await sleep(1500); await shot(p, `02-unirse-${k}`); }
+  const code = await newRoom(host, true, 'Profe');
+  await join(tab, code, 'Diego');
+  await host.waitForFunction(() => window.__dd.host.lobby.size === 2);
+  await host.getByRole('button', { name: 'Fast' }).click();
+  await sleep(SHOTS ? 1200 : 0); await noOverflow(host, 'lobby'); await noOverflow(tab, 'lobby');
+  await shot(host, '03-lobby-lap'); await shot(tab, '03-lobby-tab');
+  await host.getByRole('button', { name: /^Start/ }).click(); await host.getByTestId('dd-countdown').click();
+  await waitStep(host, 0); await waitStep(tab, 0);
+  await host.locator('textarea').fill('A robot is dancing in the kitchen.');
+  await tab.locator('textarea').fill('My uncle has a purple horse and three hats.');
+  await sleep(SHOTS ? 1200 : 0); await noOverflow(host, 'escribir'); await noOverflow(tab, 'escribir');
+  await shot(host, '06-escribir-lap'); await shot(tab, '06-escribir-tab');
+  // nadie pulsa "Done": se acaba el tiempo y se entrega lo escrito (y luego lo dibujado)
+  const expire = async (p, s) => { if (FULL) await p.waitForTimeout(Math.max(0, (await task(p)).left - 7000)); else await p.evaluate(() => window.__dd.host.timeUp()); if (FULL && s === 0) await shot(tab, '06-ultimos-segundos-tab'); };
+  await expire(host, 0);
+  await waitStep(host, 1); await waitStep(tab, 1);
+  const a = await task(host), b = await task(tab);
+  ok(a.prompt === 'My uncle has a purple horse and three hats.' && b.prompt === 'A robot is dancing in the kitchen.', 'al agotarse el tiempo se entrega lo escrito');
+  await draw(host, 1); await sleep(SHOTS ? 900 : 0);
+  await noOverflow(host, 'dibujar'); await noOverflow(tab, 'dibujar'); await shot(host, '09-dibujar-lap'); await shot(tab, '09-dibujar-tab');
+  await expire(host, 1);
+  await host.getByTestId('dd-reveal').waitFor();
+  const v = await host.evaluate(() => window.__dd.host.chains.map((c) => (c.items[1].v ?? 'null').slice(0, 15)));
+  ok(v.some((x) => x.startsWith('data:image')) && v.includes('null'), `entrega el dibujo hecho y deja vacío el que no tiene trazos (${v})`);
+  await host.getByRole('button', { name: 'Auto' }).click();
+  await sleep(SHOTS ? 1800 : 300); await noOverflow(host, 'revelación'); await noOverflow(tab, 'revelación');
+  await shot(host, '13-paso0-lap'); await shot(tab, '13-paso0-tab');
+  await host.waitForFunction(() => window.__dd.me.album.length >= 2);
+  await sleep(1500); await shot(host, '13-paso1-lap'); await shot(tab, '13-paso1-tab');
+  await host.getByTestId('dd-compare').waitFor(); await sleep(900); await shot(host, '14-compara-lap'); await shot(tab, '14-compara-tab');
+  await host.waitForFunction(() => window.__dd.host.phase === 'end');
+  ok(true, 'la revelación automática llega al final');
+  await sleep(SHOTS ? 1800 : 200); await noOverflow(host, 'álbum'); await noOverflow(tab, 'álbum'); await shot(host, '16-album-lap'); await shot(tab, '16-album-tab');
+  await Promise.all([host, tab].map((p) => p.context().close()));
+}
+
+/* ---------------------------------------------------------------- 3. movimiento reducido y limpieza */
+async function calm(browser, base) {
+  const p = await open(browser, base, 'reducido', 390, 844, { ...PHONE, reducedMotion: 'reduce' });
+  await p.go('/doodle'); await p.waitForSelector('.dd-home');
+  const f = () => p.evaluate(() => window.__ddfx.cosmos.frames);
+  await sleep(500); const a = await f(); await sleep(700);
+  ok((await f()) === a, 'movimiento reducido: el cielo queda quieto');
+  await p.getByRole('button', { name: 'Join with a code' }).click();
+  ok(!(await p.evaluate(() => window.__ddfx.overlayBusy())), 'movimiento reducido: sin apertura');
+  await p.getByLabel('Room code').waitFor(); await noOverflow(p, 'unirse'); await shot(p, '02-unirse-mob');
+  await p.go('/doodle/create'); await p.getByLabel('Your name').waitFor(); await noOverflow(p, 'crear'); await shot(p, '02-crear-mob');
+  await p.getByRole('link', { name: 'Back' }).click(); await p.waitForSelector('.dd-home');
+  await p.getByRole('button', { name: 'ES', exact: true }).click(); await p.getByRole('button', { name: 'Crear sala' }).waitFor(); await noOverflow(p, 'inicio en español');
+  ok(true, 'cambia a español'); await p.getByRole('button', { name: 'EN', exact: true }).click();
+  await p.evaluate(() => { window.__sky = window.__ddfx.cosmos; });
+  await p.getByRole('link', { name: 'Back' }).click(); await p.waitForFunction(() => !document.querySelector('.dd-root'));
+  ok(await p.evaluate(() => window.__sky.raf === 0 && window.__sky.base.width === 0), 'al salir se libera el fondo');
+  await p.context().close();
+}
+
+const t = Date.now();
+const base = await start();
+const browser = await launch();
+try {
+  const r = await Promise.allSettled([fullGame(browser, base), timeOut(browser, base), calm(browser, base)]);
+  r.forEach((x, i) => { if (x.status === 'rejected') ok(false, `caso ${i + 1}: ${String(x.reason?.stack ?? x.reason).slice(0, 700)}`); });
+  ok(errors.length === 0, `0 errores de consola\n   ${errors.slice(0, 8).join('\n   ')}`);
+} finally { await browser.close(); await stop(); }
+console.log(`Pass the Doodle: ok ${pass}, fail ${fail} (${((Date.now() - t) / 1000).toFixed(0)} s)`);
+process.exit(fail ? 1 : 0);

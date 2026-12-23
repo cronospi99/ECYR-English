@@ -11,7 +11,11 @@
 import { coverage, type Box } from '../relations';
 
 export type Kind = 'room' | 'street' | 'garden';
-export interface SceneLike { id: string; title: string; anchors: AnchorLike[] }
+export interface SceneLike {
+  id: string; title: string; anchors: AnchorLike[];
+  /** a world written directly in metres (people mode, ../people/scenes.ts) instead of deduced from the 2D boxes */
+  world?: () => World;
+}
 export interface AnchorLike { id: string; word: string; art: string | null; prop?: string; x: number; y: number; w: number; h: number; z: number; surface: boolean; container: boolean }
 
 export const ASPECT = 16 / 10;
@@ -32,8 +36,8 @@ const CAMS: Record<Kind, { fov: number; pitch: number; h: number }> = {
   street: { fov: 28, pitch: 26, h: 16 },
   garden: { fov: 30, pitch: 13, h: 7 },
 };
-export function makeCam(kind: Kind): Cam {
-  const c = CAMS[kind];
+export const makeCam = (kind: Kind): Cam => makeCamera(CAMS[kind]);
+export function makeCamera(c: { fov: number; pitch: number; h: number }): Cam {
   const p = c.pitch * DEG, tanV = Math.tan((c.fov / 2) * DEG);
   return { ...c, tanV, tanH: tanV * ASPECT, fwd: [0, -Math.sin(p), -Math.cos(p)], up: [0, Math.cos(p), -Math.sin(p)] };
 }
@@ -173,11 +177,15 @@ export interface Frame {
   shelves: number[];
   /** z range (absolute) of its top surface when it is not the whole footprint */
   topZ?: [number, number];
+  /** real, human-size piece (people mode): seats at sitting height and free of cushions where somebody sits */
+  human?: boolean;
 }
 export interface World {
   kind: Kind; cam: Cam; wallZ: number; backLine: number; frames: Frame[]; nearZ: number;
   /** rugs on the floor (x0, z0, x1, z1, top y): things standing there rest on the pile, not sunk into it */
   rugs?: [number, number, number, number, number][];
+  /** rooms: x of the side walls (default: just outside the resting view) */
+  side?: number;
 }
 /** Floor height at (x, z): the top of a rug there, else 0. */
 export const floorAt = (w: World, x: number, z: number) => (w.rugs ?? []).reduce((y, [x0, z0, x1, z1, t]) => (x >= x0 && x <= x1 && z >= z0 && z <= z1 ? Math.max(y, t) : y), 0);
@@ -199,6 +207,7 @@ function backLineFor(kind: Kind, anchors: AnchorLike[], types: AnchorType[]): nu
 }
 
 export function buildWorld(scene: SceneLike): World {
+  if (scene.world) return scene.world();
   const kind = kindOf(scene);
   const cam = makeCam(kind);
   const types = scene.anchors.map((a) => anchorType(a, kind));
