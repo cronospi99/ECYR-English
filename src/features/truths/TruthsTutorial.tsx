@@ -227,9 +227,11 @@ function Screen({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numb
             );
           })}
         </div>
-        <div className="tt-glass absolute right-5 bottom-5 px-5 py-3 text-right">
-          <div className="tt-label">{t('Sentences', 'Frases')}</div>
-          <div className="tt-mono text-[50px] leading-none text-[#b6ffc8]">{Math.round(filled)}<span className="text-[#f4ead0]/60">/{all}</span></div>
+        <div className="absolute right-5 bottom-5">
+          <div className="tt-glass px-5 py-3 text-right">
+            <div className="tt-label">{t('Sentences', 'Frases')}</div>
+            <div className="tt-mono text-[50px] leading-none text-[#b6ffc8]">{Math.round(filled)}<span className="text-[#f4ead0]/60">/{all}</span></div>
+          </div>
         </div>
       </div>
 
@@ -253,14 +255,14 @@ function Screen({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: numb
 function Round({ c, set, w, h }: { c: Clock; set: TruthsSet; w: number; h: number }) {
   const list = mix(LUIS_T, LUIS_L, set), n = list.length, tall = w < 800;
   const cols = tall ? (n <= 4 ? 1 : 2) : n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5, rows = Math.ceil(n / cols), gap = tall ? 12 : 18;
-  const top = 96, bottom = 104, cw = (w - 40 - (cols - 1) * gap) / cols, room = h - top - bottom, ch = Math.min(tall ? 96 : 330, (room - (rows - 1) * gap) / rows);
+  const top = 96, bottom = 104, cw = (w - 40 - (cols - 1) * gap) / cols, room = h - top - bottom, ch = Math.min(tall ? 96 : 390, (room - (rows - 1) * gap) / rows);
   const y0 = top + (room - rows * ch - (rows - 1) * gap) / 2;
   const open = c.p('points', 0, 0.12) > 0.5, stamp = c.p('points', 0.06, 0.18), bars = easeOut(c.p('points', 0.14, 0.34));
   const talk = c.p('talk', 0, 0.14) * (1 - c.p('next', 0, 0.05)), choice = c.p('choice', 0.04, 0.2);
   const spots = lieSpots(set.truths, set.lies);
   const voted = c.p('vote', 0.75, 1) >= 1 ? 3 : c.on('vote') ? (c.p('vote', 0, 0.55) >= 1 ? 2 : c.p('vote', 0, 0.3) >= 1 ? 1 : 0) : 0;
   const line = tall, small = !tall && rows > 1; // tall screen: letter and sentence side by side
-  const font = tall ? (cols === 1 ? 25 : 19) : rows > 1 ? 22 : n >= 4 ? 28 : 34;
+  const font = tall ? (cols === 1 ? 25 : 19) : rows > 1 ? (cols > 3 ? 23 : 28) : n >= 4 ? 30 : 38;
   return (
     <>
       <div className="absolute inset-x-5 top-4 flex h-[72px] items-center gap-3">
@@ -423,13 +425,13 @@ function makeScene(set: TruthsSet) {
   return function TruthsScene({ c, wide }: SceneProps) {
     const f = focus(c), toScreen = clamp01(f), toPhone = clamp01(-f), n = set.truths + set.lies;
     // where the two devices are
-    const sw = wide ? 1040 : 696, sh = wide ? 660 : 640;
+    const sw = wide ? 1090 : 696, sh = wide ? 760 : 640;
     const up = clamp01((f + 1) / 1.2); // upright phone: one device at a time, the other one small or away
     const phone = wide
-      ? { x: lerp(70, 40, toScreen) + 90 * toPhone, y: 40, s: 1 + 0.05 * toPhone - 0.1 * toScreen, o: 1 - 0.35 * toScreen }
+      ? { x: lerp(38, 14, toScreen) + 82 * toPhone, y: 40, s: 1 + 0.06 * toPhone - 0.1 * toScreen, o: 1 - 0.3 * toScreen }
       : { x: 160, y: lerp(90, 418, up), s: lerp(1.16, 0.42, up), o: 1 };
     const screen = wide
-      ? { x: 520, y: 100, s: 0.97 - 0.1 * toPhone + 0.03 * toScreen, o: 1 - 0.45 * toPhone }
+      ? { x: lerp(490, 470, toScreen), y: 34, s: 0.96 - 0.1 * toPhone + 0.04 * toScreen, o: 1 - 0.45 * toPhone }
       : { x: 12, y: lerp(-660, 12, up), s: 1, o: 1 };
     // a point of the phone's screen → the scene
     const inPhone = (x: number, y: number) => ({ x: phone.x + PH.w / 2 + (x + 13 - PH.w / 2) * phone.s, y: phone.y + PH.h / 2 + (y + 13 - PH.h / 2) * phone.s });
@@ -450,9 +452,9 @@ function makeScene(set: TruthsSet) {
     return (
       <div className="tt absolute inset-0" style={{ background: 'transparent' }}>
         <At x={screen.x} y={screen.y} w={sw} h={sh} s={screen.s} o={screen.o} z={1}><Screen c={c} set={set} w={sw} h={sh} /></At>
-        {wide && <Tag x={screen.x + sw / 2} y={screen.y + sh + 26} o={screen.o} icon={<Tv size={24} />} text={t('Big screen', 'Pantalla grande')} />}
+        {wide && <Tag x={screen.x + sw / 2} y={screen.y + sh / 2 + (sh / 2) * screen.s + 18} o={screen.o} icon={<Tv size={24} />} text={t('Big screen', 'Pantalla grande')} />}
         <At x={phone.x} y={phone.y + lerp(60, 0, easeOut(c.p('truths', 0, 0.12)))} w={PH.w} h={PH.h} s={phone.s} o={phone.o * clamp01(c.p('truths', 0, 0.08) * 2)} z={2}><Phone c={c} set={set} /></At>
-        {wide && <Tag x={phone.x + PH.w + 86} y={phone.y - 2} o={toPhone * 0.9} icon={<Smartphone size={24} />} text={t('Your phone', 'Tu celular')} />}
+        {wide && <Tag x={phone.x + PH.w + 104} y={26} o={toPhone * 0.9} icon={<Smartphone size={24} />} text={t('Your phone', 'Tu celular')} />}
         {/* the sentences fly from the phone to the sphere, turning into tiles of Ana's colour */}
         {mine.map(({ s, col }, i) => {
           const a = 0.26 + (i / n) * 0.3, k = c.p('send', a, a + 0.34);
@@ -479,7 +481,7 @@ export function TruthsTutorial({ truths, lies, voteS, onClose }: TruthsSet & { o
     <>
       <style>{CSS}</style>
       <Tutorial steps={steps} Scene={Scene} theme={THEME} onClose={onClose} label={t('Tutorial: how to play Two Truths and a Lie', 'Tutorial: cómo jugar Two Truths and a Lie')}
-        title={<div className="tt flex items-center gap-4" style={{ background: 'transparent' }}><Logo size={24} /><span className="tt-label hidden md:inline">{t('How to play', 'Cómo se juega')}</span></div>} />
+        title={<div className="tt flex items-center gap-4" style={{ background: 'transparent' }}><div className="tt-title tt-grad text-[19px] whitespace-nowrap md:text-[30px]">Two Truths <span style={{ color: '#ffb627' }}>&amp;</span> a <span style={{ color: LIE }}>Lie</span></div><span className="tt-label hidden md:inline">{t('How to play', 'Cómo se juega')}</span></div>} />
     </>
   );
 }

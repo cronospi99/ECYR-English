@@ -56,7 +56,7 @@ function BoardCard({ card, second, c, w, h, i, state }: { card: Card; second: { 
   const { open, hover, sel } = state;
   const showFace = open > 0.5 && !second, col = card.fake ? C.red : C.green;
   const deal = c.p('board', 0.02 + i * 0.018, 0.16 + i * 0.018), flip = second ? 1 : open > 0 && open < 1 ? Math.abs(Math.cos(open * Math.PI)) : 1;
-  const word = second ? second.w : card.word.w, fs = Math.min(h * 0.27, (w - 24) / (word.length * 0.6));
+  const word = second ? second.w : card.word.w, fs = Math.min(h * 0.27, (w - 22) / (word.length * 0.7));
   return (
     <div style={{
       width: w, height: h, position: 'relative', borderRadius: 20, display: 'grid', placeItems: 'center', alignContent: 'center', textAlign: 'center', padding: '0 8px',
@@ -72,10 +72,10 @@ function BoardCard({ card, second, c, w, h, i, state }: { card: Card; second: { 
   );
 }
 
-function TeamPanel({ name, color, score, on, w, wide }: { name: string; color: string; score: number; on: number; w: number; wide: boolean }) {
+function TeamPanel({ name, color, score, on, w, wide, tag = true }: { name: string; color: string; score: number; on: number; w: number; wide: boolean; tag?: boolean }) {
   return (
     <div style={{ width: w, position: 'relative', borderRadius: 22, padding: wide ? '16px 18px' : '10px 14px', background: C.card, border: `4px solid ${on > 0.5 ? color : C.line}`, opacity: lerp(0.5, 1, on), transform: `scale(${1 + 0.05 * on})`, boxShadow: `0 0 0 ${6 * on}px ${color}44, 0 0 ${60 * on}px ${color}88` }}>
-      {on > 0.5 && <span style={{ position: 'absolute', top: -19, left: '50%', transform: 'translateX(-50%)', background: color, color: '#12062e', fontWeight: 800, fontSize: wide ? 17 : 14, letterSpacing: '.1em', padding: '4px 13px', borderRadius: 99, whiteSpace: 'nowrap' }}>YOUR TURN</span>}
+      {tag && on > 0.5 && <span style={{ position: 'absolute', top: -19, left: '50%', transform: 'translateX(-50%)', background: color, color: '#12062e', fontWeight: 800, fontSize: wide ? 17 : 14, letterSpacing: '.1em', padding: '4px 13px', borderRadius: 99, whiteSpace: 'nowrap' }}>YOUR TURN</span>}
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: wide ? 27 : 20, lineHeight: 1.05, color, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: wide ? 52 : 34, lineHeight: 1.05 }}>{score < 0 ? `−${-score}` : score}<span style={{ fontSize: wide ? 18 : 14, color: C.dim, marginLeft: 6 }}>pts</span></div>
     </div>
@@ -170,11 +170,11 @@ function makeScene(set: TgtbtSet) {
           {!wide && turnK > 0 && <div className="absolute flex justify-center" style={{ left: 0, right: 0, top: by + bh + 16, ...pop(clamp01(turnK * 1.2)) }}><TimerBox secs={secs} run={started} press={press} w={430} wide={false} /></div>}
           {!many && wide && (
             <>
-              <div className="absolute" style={{ left: 14, top: 170 }}><TeamPanel name={set.solo ? 'You' : 'The class'} color={C.blue} score={pts[0]!} on={0.4} w={146} wide={false} /></div>
+              <div className="absolute" style={{ left: 14, top: 170 }}><TeamPanel name={set.solo ? 'You' : 'The class'} color={C.blue} score={pts[0]!} on={0.8} tag={false} w={146} wide={false} /></div>
               {turnK > 0 && <div className="absolute" style={{ right: 10, top: 300, width: 150, ...pop(clamp01(turnK)) }}><SideTimer secs={secs} run={started} press={press} /></div>}
             </>
           )}
-          {!many && !wide && <div className="absolute flex justify-center" style={{ left: 0, right: 0, top: 62 }}><TeamPanel name={set.solo ? 'You' : 'The class'} color={C.blue} score={pts[0]!} on={0.4} w={230} wide={false} /></div>}
+          {!many && !wide && <div className="absolute flex justify-center" style={{ left: 0, right: 0, top: 62 }}><TeamPanel name={set.solo ? 'You' : 'The class'} color={C.blue} score={pts[0]!} on={0.8} tag={false} w={230} wide={false} /></div>}
 
           {/* the board */}
           <div className="absolute" style={{ left: bx, top: by, width: bw, height: bh, display: 'grid', gridTemplateColumns: `repeat(4, ${cw}px)`, gap }}>
@@ -188,7 +188,7 @@ function makeScene(set: TgtbtSet) {
               );
             })}
           </div>
-          {scan > 0 && scan < 1 && <div className="absolute" style={{ left: bx - 30, top: by - 20, width: bw + 60, height: bh + 40, overflow: 'hidden', borderRadius: 30, opacity: Math.min(1, scan * 8, (1 - scan) * 8) }}>
+          {scan > 0 && scan < 1 && <div className="absolute" style={{ zIndex: 10, left: bx - 30, top: by - 20, width: bw + 60, height: bh + 40, overflow: 'hidden', borderRadius: 30, opacity: Math.min(1, scan * 8, (1 - scan) * 8) }}>
             <div className="absolute rounded-full" style={{ width: 330, height: 330, left: lerp(-60, bw - 210, 0.5 - 0.5 * Math.cos(scan * Math.PI * 3)), top: lerp(-60, bh - 260, scan), border: `6px solid ${C.gold}`, background: 'radial-gradient(circle, rgba(255,200,61,.05) 40%, rgba(255,200,61,.24))', boxShadow: `0 0 60px ${C.gold}66, 0 0 0 1400px rgba(18,6,46,.5)` }}>
               <span className="absolute grid place-items-center" style={{ inset: 0, fontFamily: FONT, fontWeight: 800, fontSize: 120, color: C.gold, opacity: 0.32 }}>?</span>
             </div>

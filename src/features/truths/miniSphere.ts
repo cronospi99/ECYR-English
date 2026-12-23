@@ -15,13 +15,13 @@ export function buildTiles(patches: number): Tile[] {
   const spot = (i: number, n: number): [number, number, number] => { const y = 1 - ((i + 0.5) / n) * 2, r = Math.sqrt(1 - y * y), a = golden * i; return [Math.cos(a) * r, y, Math.sin(a) * r]; };
   // spread the areas around the ball, in an order that jumps from side to side
   const seeds = Array.from({ length: patches }, (_, i) => spot(i, patches)).map((s, i) => ({ s, r: rand(i + 5) })).sort((a, b) => a.r - b.r).map((x) => x.s);
-  const size = Math.sqrt((4 * Math.PI) / N) * 0.6;
+  const size = Math.sqrt((4 * Math.PI) / N) * 0.64;
   return Array.from({ length: N }, (_, i) => {
     const n = spot(i, N);
     let patch = 0, best = -2;
     seeds.forEach((s, k) => { const d = s[0] * n[0] + s[1] * n[1] + s[2] * n[2]; if (d > best) { best = d; patch = k; } });
     const u = norm(cross(Math.abs(n[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0], n)), w = cross(n, u);
-    const v = Array.from({ length: 6 }, (_, k) => { const a = (k / 6) * Math.PI * 2 + rand(i) * 0.5, c = Math.cos(a) * size, s = Math.sin(a) * size; return [n[0] + u[0] * c + w[0]! * s, n[1] + u[1] * c + w[1]! * s, n[2] + u[2] * c + w[2]! * s] as [number, number, number]; });
+    const v = Array.from({ length: 6 }, (_, k) => { const a = (k / 6) * Math.PI * 2 + 0.26, c = Math.cos(a) * size, s = Math.sin(a) * size; return [n[0] + u[0] * c + w[0]! * s, n[1] + u[1] * c + w[1]! * s, n[2] + u[2] * c + w[2]! * s] as [number, number, number]; });
     return { n, v, patch, order: clamp01((1 - best) * patches * 0.45), seed: rand(i + 900) };
   });
 }
@@ -56,7 +56,7 @@ export function drawSphere(g: CanvasRenderingContext2D, px: number, tiles: Tile[
 
   // light around it
   const halo = g.createRadialGradient(C, C, R * 0.5, C, C, R * 1.62);
-  halo.addColorStop(0, `rgba(255,214,130,${0.2 + 0.5 * o.glow})`); halo.addColorStop(0.55, `rgba(255,150,70,${0.07 + 0.24 * o.glow})`); halo.addColorStop(1, 'rgba(255,120,60,0)');
+  halo.addColorStop(0, `rgba(255,214,130,${0.2 + 0.3 * o.glow})`); halo.addColorStop(0.55, `rgba(255,150,70,${0.07 + 0.17 * o.glow})`); halo.addColorStop(1, 'rgba(255,120,60,0)');
   g.fillStyle = halo; g.fillRect(0, 0, px, px);
 
   // the two orbits: far half first, near half after the ball
@@ -95,8 +95,8 @@ export function drawSphere(g: CanvasRenderingContext2D, px: number, tiles: Tile[
     const col = land > 0 ? parse(o.colors[tile.patch % o.colors.length]!) : [38, 46, 58];
     const lit = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
     const spec = Math.pow(lit, 26) * 0.85, rim = Math.pow(1 - Math.abs(n[2]), 3) * 0.35;
-    const k = land > 0 ? 0.42 + 0.62 * lit + 0.5 * o.glow : 0.45 + 0.5 * lit;
-    const w = 255 * (land > 0 ? spec + rim * 0.5 + o.glow * 0.16 : spec * 0.3 + rim * 0.25);
+    const k = land > 0 ? 0.42 + 0.62 * lit + 0.2 * o.glow : 0.45 + 0.5 * lit;
+    const w = 255 * (land > 0 ? spec * (1 - 0.4 * o.glow) + rim * 0.4 + o.glow * 0.05 : spec * 0.3 + rim * 0.25);
     const fade = o.burst > 0 ? clamp01(1.5 - o.burst * 1.5) : 1;
     if (fade <= 0) continue;
     g.fillStyle = `rgba(${Math.min(255, col[0]! * k + w) | 0},${Math.min(255, col[1]! * k + w) | 0},${Math.min(255, col[2]! * k + w) | 0},${(land > 0 ? 0.35 + 0.65 * land : 0.9) * fade})`;
@@ -109,7 +109,8 @@ export function drawSphere(g: CanvasRenderingContext2D, px: number, tiles: Tile[
       if (i) g.lineTo(X, Y); else g.moveTo(X, Y);
     });
     g.closePath(); g.fill();
-    if (land > 0.5) { g.strokeStyle = `rgba(255,255,255,${0.16 * lit * fade})`; g.lineWidth = px * 0.0016; g.stroke(); }
+    // a dark joint between tiles keeps every colour readable, also when the sphere is lit
+    g.strokeStyle = `rgba(9,12,10,${0.75 * fade})`; g.lineWidth = px * 0.0024; g.stroke();
   }
   if (solid > 0.02) { orbit(0, true); orbit(1, true); }
 

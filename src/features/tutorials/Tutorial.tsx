@@ -111,7 +111,10 @@ export function Tutorial({ steps, Scene, theme, title, label, className, onClose
         <Stage>{(size) => <Scene c={c} {...size} />}</Stage>
         <div className="shrink-0 px-3 pb-3 md:px-6 md:pb-5">
           <div className="mx-auto max-w-[1500px]">
-            <p className="tu-cap" data-testid="tutorial-caption" aria-live="off">{lang === 'es' ? step.es : step.say}</p>
+            {/* every caption shares one place: the longest one sets the height, so the drawing never jumps */}
+            <div className="tu-cap">
+              {steps.map((s) => <p key={s.id} aria-hidden={s !== step} className={s === step ? undefined : 'invisible'} data-testid={s === step ? 'tutorial-caption' : undefined}>{lang === 'es' ? s.es : s.say}</p>)}
+            </div>
             <div className="tu-panel">
               <div className="flex shrink-0 items-center gap-2">
                 <button type="button" className="tu-btn" onClick={() => engine.restart()} data-testid="tutorial-restart"><RotateCcw size={20} strokeWidth={3} /> <span>{tr('Restart', 'Reiniciar')}</span></button>
@@ -207,7 +210,8 @@ const CSS = `
 .tu-play{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--tu-accent);color:var(--tu-on);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
 .tu-play:active{transform:scale(.94)}
 .tu-btn:focus-visible,.tu-play:focus-visible,.tu-bar:focus-visible{outline:3px solid var(--tu-accent);outline-offset:3px}
-.tu-cap{display:grid;place-items:center;min-height:2.6em;margin:0 auto 10px;max-width:1240px;text-align:center;text-wrap:balance;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(17px,2.1vw,36px);line-height:1.24;color:var(--tu-ink);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.tu-cap{display:grid;margin:0 auto 10px;max-width:1380px;text-align:center;text-wrap:balance;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(17px,2.1vw,36px);line-height:1.24;color:var(--tu-ink);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.tu-cap p{grid-area:1/1;align-self:center;margin:0}
 .tu-panel{display:flex;align-items:center;gap:20px;padding:12px 20px;border-radius:22px;border:2px solid var(--tu-line);background:var(--tu-panel)}
 .tu-time{flex:none;min-width:92px;text-align:right;font:700 18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tu-ink)}
 .tu-note{margin-top:8px;min-height:18px;text-align:center;font:600 13px/18px Inter,system-ui,sans-serif;color:var(--tu-dim)}
@@ -225,11 +229,11 @@ const CSS = `
 .tu-panel>div:first-child{flex:1}
 .tu-play{width:52px;height:52px}
 .tu-btn{height:44px;padding:0 14px;font-size:14px}
-.tu-cap{min-height:3.8em;margin-bottom:8px}
+.tu-cap{font-size:clamp(15px,4.2vw,20px);margin-bottom:8px}
 .tu-note{font-size:12px;line-height:16px;margin-top:6px}
 }
 @media (max-height:520px) and (min-width:761px){
-.tu-cap{font-size:16px;min-height:1.5em;margin-bottom:4px}
+.tu-cap{font-size:16px;margin-bottom:4px}
 .tu-panel{padding:2px 14px}.tu-play{width:44px;height:44px}.tu-btn{height:40px}.tu-note{display:none}
 }
 `;

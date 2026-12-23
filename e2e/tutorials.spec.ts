@@ -63,7 +63,8 @@ const truths = (q = '') => async ({ page }: { page: Page }, info: TestInfo) => {
   await expect(page).toHaveURL(/\/truths$/);
   await expectHealthy(page, errors);
 };
-const tgtbt = async ({ page }: { page: Page }, info: TestInfo) => {
+/** `teams`: lo que manda el juego cuando el docente juega con equipos (sin sesión el juego abre en modo individual). */
+const tgtbt = (teams?: string[]) => async ({ page }: { page: Page }, info: TestInfo) => {
   test.setTimeout(180_000);
   const errors = await guard(page);
   await open(page, '/play/too-good-to-be-true');
@@ -72,14 +73,87 @@ const tgtbt = async ({ page }: { page: Page }, info: TestInfo) => {
   await expect(btn).toBeVisible();
   await expect(page.getByTestId('tutorial'), 'no se abre solo').toHaveCount(0);
   await shot(page, info, 'tgtbt-button');
-  await btn.click();
-  await drive(page, info, 'tgtbt');
+  if (teams) await game.locator('body').evaluate((_, t) => window.parent.postMessage({ source: 'ecyr-game', v: 1, type: 'tutorial', slug: 'too-good-to-be-true', teams: t, boards: 3, fakes: 3, next: 5, solo: false }, location.origin), teams);
+  else await btn.click();
+  await drive(page, info, teams ? `tgtbt${teams.length}` : 'tgtbt');
   await expect(btn).toBeVisible();
   await expectHealthy(page, errors);
 };
 
+/**
+ * La voz y el dibujo van juntos. Se dejan grabaciones de duración conocida en la caché de voces del navegador
+ * (donde la app guarda las de Ava) y se mira en qué segundo de cada una arranca el sonido al mover la barra.
+ */
+test('la barra mueve la voz al mismo punto que el dibujo', async ({ page }) => {
+  test.setTimeout(90_000);
+  const errors = await guard(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __starts: { when: number; now: number; offset: number; dur: number }[] };
+    w.__starts = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (this: AudioBufferSourceNode, when = 0, offset = 0) {
+      w.__starts.push({ when, now: this.context.currentTime, offset, dur: this.buffer?.duration ?? 0 });
+      start.call(this, when, offset);
+    };
+  });
+  await open(page, '/truths/tutorial');
+  const says = await page.locator('.tu-cap p').evaluateAll((e) => e.map((x) => x.textContent ?? ''));
+  const len = (i: number) => 2 + i * 0.5;
+  await page.evaluate(async (texts) => {
+    const cache = await caches.open('ecyr-tts-v1');
+    for (const [i, text] of texts.entries()) {
+      const rate = 8000, n = Math.round((2 + i * 0.5) * rate), b = new DataView(new ArrayBuffer(44 + n * 2));
+      const str = (o: number, s: string) => [...s].forEach((c, k) => b.setUint8(o + k, c.charCodeAt(0)));
+      str(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); str(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+      b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); str(36, 'data'); b.setUint32(40, n * 2, true);
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`en-US-AvaMultilingualNeural|-10|${text}`));
+      const hash = [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
+      await cache.put(new Request(`${location.origin}/__tts-cache/${hash}.mp3`), new Response(new Blob([b.buffer])));
+    }
+  }, says);
+
+  await page.reload();
+  const tu = page.getByTestId('tutorial');
+  await expect(tu).toContainText('Voice: Ava (Microsoft)', { timeout: 20_000 });
+  if ((await tu.getAttribute('data-status')) !== 'playing') await page.getByTestId('tutorial-play').click(); // sin toque previo, el navegador espera uno
+  await expect(tu).toHaveAttribute('data-status', 'playing');
+  await page.getByTestId('tutorial-play').click();
+  const starts = () => page.evaluate(() => { const w = window as unknown as { __starts: { when: number; now: number; offset: number; dur: number }[] }; const s = w.__starts; w.__starts = []; return s; });
+  await starts();
+  await page.getByTestId('tutorial-play').click();
+  expect((await starts()).length, 'todas las frases quedan programadas').toBe(says.length);
+
+  // a mitad de un paso, mientras suena: la frase de ese paso arranca en el segundo que toca
+  const bar = (await page.locator('.tu-track').boundingBox())!, seg = (await page.locator('.tu-seg').nth(5).boundingBox())!;
+  const total = Number(await page.getByTestId('tutorial-bar').getAttribute('aria-valuemax'));
+  await page.mouse.click(seg.x + seg.width * 0.4, seg.y + seg.height / 2);
+  await expect(tu).toHaveAttribute('data-step', 'vote');
+  await expect(tu).toHaveAttribute('data-status', 'playing');
+  const after = await starts(), first = after[0]!;
+  expect(first.dur).toBeCloseTo(len(5), 1);
+  const stepLen = 0.25 + len(5) + 0.7; // silencio + grabación + pausa
+  expect(Math.abs(first.offset - (stepLen * 0.4 - 0.25)), 'la voz entra donde quedó la barra').toBeLessThan(0.25);
+  expect(first.when - first.now).toBeLessThan(0.05);
+  expect(after.length, 'y siguen las demás').toBe(says.length - 5);
+  expect(after[1]!.when - first.when, 'la siguiente entra al terminar este paso').toBeCloseTo(first.dur - first.offset + 0.7 + 0.25, 1);
+  expect(total).toBeGreaterThan(60);
+  // el reloj del dibujo es el de la voz
+  const pos = async () => page.locator('.tu-knob').evaluate((e, b) => (e.getBoundingClientRect().x + 14 - b.x) / b.width, bar);
+  const p0 = await pos(), c0 = await page.evaluate(() => performance.now());
+  await page.waitForTimeout(1500);
+  const p1 = await pos(), c1 = await page.evaluate(() => performance.now());
+  expect(Math.abs((p1 - p0) * total - (c1 - c0) / 1000), 'avanza a la velocidad de la voz').toBeLessThan(0.4);
+  await page.getByTestId('tutorial-play').click();
+  await expect(tu).toHaveAttribute('data-status', 'paused');
+  await page.getByTestId('tutorial-restart').click();
+  await expect(tu).toHaveAttribute('data-step', 'truths');
+  await expectHealthy(page, errors);
+});
+
 test('tutorial de Two Truths', truths());
 test('tutorial de Two Truths con 4 verdades y 2 mentiras', truths('?truths=4&lies=2'));
-test('tutorial de Too Good to Be True', tgtbt);
+test('tutorial de Too Good to Be True', tgtbt());
+test('tutorial de Too Good to Be True con equipos', tgtbt(['Tigers', 'Dragons']));
 test('tutorial de Two Truths en el proyector @projector', truths());
-test('tutorial de Too Good to Be True en el proyector @projector', tgtbt);
+test('tutorial de Two Truths con 6 verdades y 3 mentiras en el proyector @projector', truths('?truths=6&lies=3'));
+test('tutorial de Too Good to Be True en el proyector @projector', tgtbt(['Tigers', 'Dragons', 'Los Compadres']));
