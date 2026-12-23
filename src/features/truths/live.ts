@@ -59,7 +59,7 @@ export interface Pub {
   discussMs: number;
 }
 /** What only one phone gets. */
-export interface Me { sent: boolean; /** sentences this phone marked as lies */ vote: number[]; delta: number; author: boolean; truths: string[]; lies: string[]; err: string }
+export interface Me { /** the number of the phone's last send that the host handled (sent or refused) */ ack?: number; sent: boolean; /** sentences this phone marked as lies */ vote: number[]; delta: number; author: boolean; truths: string[]; lies: string[]; err: string }
 
 type Wire = { k: string; [x: string]: unknown };
 export const cleanName = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 18);
@@ -75,7 +75,7 @@ function shuffle<T>(a: T[]): T[] { for (let i = a.length - 1; i > 0; i--) { cons
 const clampInt = (v: unknown, lo: number, hi: number, d: number) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
 
 /* ------------------------------------------------------------------ teacher */
-interface Player { peer: string; name: string; color: number; online: boolean; joinedAt: number; score: number; delta: number; truths: string[]; lies: string[]; sentAt: number }
+interface Player { peer: string; name: string; color: number; online: boolean; joinedAt: number; score: number; delta: number; truths: string[]; lies: string[]; sentAt: number; /** the phone's last send number that was handled */ seq?: number }
 interface Round { author: string; sents: string[]; lies: number[]; votes: Map<string, number[]>; eligible: Set<string>; done: boolean }
 interface SavedRound { author: string; sents: string[]; lies?: number[]; /** older saves: one lie */ lie?: number; done: boolean }
 interface Saved { code: string; at: number; set: Settings; phase: Phase; idx: number; players: Omit<Player, 'online'>[]; rounds: SavedRound[] }
@@ -288,7 +288,7 @@ export class TruthsHost {
   }
   /** Same students, new sentences, scores back to 0. */
   again() {
-    this.players.forEach((p) => { p.score = 0; p.delta = 0; p.truths = []; p.lies = []; p.sentAt = 0; });
+    this.players.forEach((p) => { p.score = 0; p.delta = 0; p.truths = []; p.lies = []; p.sentAt = 0; p.seq = undefined; });
     for (const [k, p] of this.players) if (!p.online) this.players.delete(k);
     this.rounds = []; this.idx = -1; this.pieces = []; this.endsAt = 0; this.hold = false; this.discussAt = 0;
     this.phase = 'write';
@@ -307,7 +307,7 @@ export class TruthsHost {
     const active = r && (this.phase === 'vote' || this.phase === 'reveal' || this.phase === 'spin');
     return { sent: !!p.sentAt, vote: active ? [...(r!.votes.get(p.peer) ?? [])] : [], delta: p.delta, author: !!active && r!.author === p.peer, truths: p.truths, lies: p.lies, err: '' };
   }
-  private sendMe(peer: string, err = '') { const p = this.players.get(peer); if (p) this.relay.send({ k: 'me', me: { ...this.me(p), err } }, peer); }
+  private sendMe(peer: string, err = '', ack?: number) { const p = this.players.get(peer); if (p) this.relay.send({ k: 'me', me: { ...this.me(p), err, ...(ack !== undefined ? { ack } : {}) } }, peer); }
   private sendAllMe() { for (const p of this.players.values()) if (p.online) this.sendMe(p.peer); }
 
   private tick() {
@@ -362,20 +362,24 @@ export class TruthsHost {
       }
       case 'send': {
         const p = this.players.get(peer);
-        if (!p || this.phase === 'lobby' || this.phase === 'podium') return;
+        if (!p) return; // not in the room (yet): the phone says hi again and retries
+        // Every send carries a number; the answer echoes it so the phone always knows it was handled.
+        const seq = typeof d.seq === 'number' && Number.isFinite(d.seq) ? d.seq : undefined;
+        if (seq !== undefined && p.seq === seq) { this.sendMe(peer, '', seq); return; } // the same send again (a retry): already done
+        if (this.phase === 'lobby' || this.phase === 'podium') { this.sendMe(peer, 'locked', seq); return; }
         const after = this.phase !== 'write';
-        if (after && p.sentAt) { this.sendMe(peer, 'locked'); return; } // the game has started: no changes
+        if (after && p.sentAt) { this.sendMe(peer, 'locked', seq); return; } // the game has started: no changes
         const tr = Array.isArray(d.truths) ? d.truths.map(cleanSentence) : [], li = Array.isArray(d.lies) ? d.lies.map(cleanSentence) : [];
-        if (tr.length !== this.set.truths || li.length !== this.set.lies || [...tr, ...li].some((s) => sentenceProblem(s))) { this.sendMe(peer, 'invalid'); return; }
-        if (new Set([...tr, ...li].map((s) => s.toLowerCase())).size < tr.length + li.length) { this.sendMe(peer, 'repeat'); return; }
+        if (tr.length !== this.set.truths || li.length !== this.set.lies || [...tr, ...li].some((s) => sentenceProblem(s))) { this.sendMe(peer, 'invalid', seq); return; }
+        if (new Set([...tr, ...li].map((s) => s.toLowerCase())).size < tr.length + li.length) { this.sendMe(peer, 'repeat', seq); return; }
         const firstTime = !p.sentAt;
-        p.truths = tr; p.lies = li;
+        p.truths = tr; p.lies = li; p.seq = seq;
         if (firstTime) {
           p.sentAt = Date.now();
           for (let i = 0; i < tr.length + li.length; i++) { this.pieces.push({ peer, color: p.color }); setTimeout(() => this.onPiece?.(p!.color), i * 260); }
           if (after) this.addRoundsFor(p);
         }
-        this.sendMe(peer);
+        this.sendMe(peer, '', seq);
         this.bump();
         break;
       }
@@ -411,6 +415,13 @@ export class TruthsClient {
   private listeners = new Set<() => void>();
   private offs: (() => void)[] = [];
   private hiTimer: ReturnType<typeof setInterval> | null = null;
+  /** The send waiting for the host's answer (retried until it comes, then given up). */
+  private pending: { seq: number; truths: string[]; lies: string[]; at: number; tries: number } | null = null;
+  private seq = Math.floor(Math.random() * 1e6);
+  /** This host numbers its answers. */
+  private acks = false;
+  /** Goes up every time the host takes the sentences (first send or an edit). */
+  saved = 0;
   /** Fired when a new phase arrives (sounds, vibration). */
   onPhase: ((ph: Phase, prev: Phase | null) => void) | null = null;
 
@@ -418,9 +429,9 @@ export class TruthsClient {
     this.code = code; this.peer = peer; this.name = name;
     this.relay = new Relay(code, peer, 'player');
     this.offs.push(this.relay.on((e) => this.onMsg(e)));
-    this.offs.push(this.relay.onStatus((s) => { const was = this.net; this.net = s; if (s === 'open' && was !== 'open') this.hello(); this.bump(); }));
-    // Until the host answers (it may open after the phone), say hi again every 2 s.
-    this.hiTimer = setInterval(() => { if (!this.pub && this.net === 'open') this.hello(); }, 2000);
+    this.offs.push(this.relay.onStatus((s) => { const was = this.net; this.net = s; if (s === 'open' && was !== 'open') { this.hello(); if (this.pending) this.transmit(); } this.bump(); }));
+    // Until the host answers (it may open after the phone), say hi again every 2 s; retry a send with no answer.
+    this.hiTimer = setInterval(() => { if (!this.pub && this.net === 'open') this.hello(); this.retry(); }, 1000);
   }
   subscribe(f: () => void) { this.listeners.add(f); return () => { this.listeners.delete(f); }; }
   private bump() { this.listeners.forEach((f) => f()); }
@@ -434,7 +445,27 @@ export class TruthsClient {
   discussMs() { return this.pub?.discuss ? (this.pub.discussMs ?? 0) + (Date.now() - this.pubAt) : 0; }
   rank() { const ps = [...(this.pub?.players ?? [])].sort((a, b) => b.score - a.score); const i = ps.findIndex((p) => p.peer === this.peer); return i < 0 ? 0 : i + 1; }
 
-  send(truths: string[], lies: string[]) { this.me = { ...this.me, err: '' }; this.relay.send({ k: 'send', truths: truths.map(cleanSentence), lies: lies.map(cleanSentence) }, 'host'); this.bump(); }
+  /** True while a send waits for the host's answer (the button shows "Sending…"). */
+  get sending() { return !!this.pending; }
+  send(truths: string[], lies: string[]) {
+    this.seq++;
+    this.pending = { seq: this.seq, truths: truths.map(cleanSentence), lies: lies.map(cleanSentence), at: 0, tries: 0 };
+    this.me = { ...this.me, err: '' };
+    this.transmit();
+    this.bump();
+  }
+  private transmit() {
+    const p = this.pending; if (!p) return;
+    p.at = Date.now(); p.tries++;
+    this.relay.send({ k: 'send', truths: p.truths, lies: p.lies, seq: p.seq }, 'host');
+  }
+  /** No answer in 3 s: say hi (the host may have lost us) and send again; after ~12 s, give up with a message. */
+  private retry() {
+    const p = this.pending; if (!p) return;
+    const waited = Date.now() - p.at;
+    if (p.tries >= 4 && waited > 3000) { this.pending = null; this.me = { ...this.me, err: 'noanswer' }; this.bump(); return; }
+    if (waited > 3000 && this.net === 'open') { this.hello(); this.transmit(); }
+  }
   /** Tap a sentence: marks it as a lie, or unmarks it. With one lie a new tap replaces the old one;
       with more, a tap when all the marks are used replaces the oldest mark. */
   toggle(i: number) {
@@ -461,7 +492,17 @@ export class TruthsClient {
       }
       case 'me': {
         const m = d.me as Me;
-        if (m && typeof m === 'object') this.me = { sent: !!m.sent, vote: Array.isArray(m.vote) ? m.vote.map(Number).filter((x) => x >= 0) : Number.isFinite(Number(m.vote)) && Number(m.vote) >= 0 ? [Number(m.vote)] : [], delta: Number(m.delta ?? 0), author: !!m.author, truths: Array.isArray(m.truths) ? m.truths.map(String) : [], lies: Array.isArray(m.lies) ? m.lies.map(String) : [], err: String(m.err ?? '') };
+        if (m && typeof m === 'object') {
+          const ack = typeof m.ack === 'number' ? m.ack : undefined;
+          const p = this.pending;
+          if (ack !== undefined) this.acks = true;
+          // the answer to the waiting send (a host that never numbers its answers is an older one: any answer counts)
+          if (p && (ack === p.seq || (!this.acks && ack === undefined && (m.err || m.sent)))) {
+            this.pending = null;
+            if (!m.err) this.saved++;
+          }
+          this.me = { sent: !!m.sent, vote: Array.isArray(m.vote) ? m.vote.map(Number).filter((x) => x >= 0) : Number.isFinite(Number(m.vote)) && Number(m.vote) >= 0 ? [Number(m.vote)] : [], delta: Number(m.delta ?? 0), author: !!m.author, truths: Array.isArray(m.truths) ? m.truths.map(String) : [], lies: Array.isArray(m.lies) ? m.lies.map(String) : [], err: String(m.err ?? '') };
+        }
         this.bump();
         break;
       }

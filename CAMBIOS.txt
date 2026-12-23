@@ -75,6 +75,26 @@ Sin pasos en Supabase.
 
 
 ======================================================================
+DICIEMBRE 2026 — TWO TRUTHS & A LIE: EDITAR Y REENVIAR LAS FRASES
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Error corregido: al editar las frases y enviarlas otra vez, el celular
+    se quedaba en «Enviando…» y no volvía a «¡En la esfera!». Solo
+    reconocía el primer envío.
+  • Ahora cada envío lleva un número y la pantalla del profe responde a ese
+    número. Si la respuesta se pierde, el celular reintenta solo; si la
+    pantalla del profe no contesta en unos 12 s, avisa y deja enviar de nuevo.
+  • Un reintento nunca duplica piezas en la esfera ni se rechaza como
+    «frases fijas» en los que llegan tarde.
+  • Botón «Dejar mis frases como estaban» para salir de la edición sin
+    reenviar.
+  • Prueba nueva: npm run test:truths (partidas simuladas, reenvíos,
+    respuestas perdidas y pantalla del profe ausente).
+
+
+======================================================================
 DICIEMBRE 2026 — TWO TRUTHS & A LIE: DISCUSSION TIME
 ======================================================================
 

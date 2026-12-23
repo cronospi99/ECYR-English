@@ -17,6 +17,7 @@
     "db:bundle": "node scripts/bundle-sql.mjs",
     "relay": "node scripts/relay-dev.mjs",
     "test:hunt": "node scripts/test-clue-hunt.mjs",
+    "test:truths": "node scripts/test-truths-live.mjs",
     "test:whereisit": "node scripts/test-where-is-it.mjs",
     "test:whereisit3d": "node scripts/test-where-is-it-3d.mjs",
     "test:borderhop": "node scripts/test-border-hop.mjs",

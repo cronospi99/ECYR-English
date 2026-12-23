@@ -106,17 +106,18 @@ function Write({ client }: { client: TruthsClient }) {
   const [lies, setLies] = useState<string[]>(() => Array.from({ length: set.lies }, (_, i) => me.lies[i] ?? ''));
   const [editing, setEditing] = useState(!me.sent);
   const [tried, setTried] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const wasSent = useRef(me.sent);
+  // "Sending…" lasts exactly until the teacher's screen answers (the client retries and gives up by itself)
+  const busy = client.sending;
+  const saved = useRef(client.saved);
   // the teacher changed how many before anyone sent
   useEffect(() => { setTruths((a) => Array.from({ length: set.truths }, (_, i) => a[i] ?? '')); }, [set.truths]);
   useEffect(() => { setLies((a) => Array.from({ length: set.lies }, (_, i) => a[i] ?? '')); }, [set.lies]);
+  // every time the sentences are taken (the first send and every edit): sound and back to "On the sphere!"
   useEffect(() => {
-    if (me.sent && !wasSent.current) { play('sent'); buzz([30, 30, 60]); setEditing(false); }
-    if (me.sent || me.err) setBusy(false);
-    wasSent.current = me.sent;
-  }, [me.sent, me.err]);
-  useEffect(() => { if (me.err) setBusy(false); }, [me]);
+    if (client.saved === saved.current) return;
+    saved.current = client.saved;
+    play('sent'); buzz([30, 30, 60]); setEditing(false);
+  }, [client.saved]);
 
   const all = [...truths, ...lies].map(cleanSentence);
   const probs = all.map((s) => sentenceProblem(s));
@@ -126,8 +127,8 @@ function Write({ client }: { client: TruthsClient }) {
   const submit = () => {
     setTried(true);
     if (!ok) { buzz(80); return; }
-    setBusy(true); client.send(truths, lies);
-    setTimeout(() => setBusy(false), 4000);
+    if (busy) return;
+    client.send(truths, lies);
   };
 
   if (me.sent && !editing) {
@@ -147,7 +148,8 @@ function Write({ client }: { client: TruthsClient }) {
   }
   const err = me.err === 'locked' ? t('The game already started, so your sentences are locked.', 'El juego ya empezó, tus frases quedaron fijas.')
     : me.err === 'repeat' ? t('Each sentence has to be different.', 'Cada frase tiene que ser distinta.')
-    : me.err === 'invalid' ? t('Check your sentences and send again.', 'Revisa tus frases y envía otra vez.') : '';
+    : me.err === 'invalid' ? t('Check your sentences and send again.', 'Revisa tus frases y envía otra vez.')
+    : me.err === 'noanswer' ? t('The teacher’s screen didn’t answer. Check your connection and send again.', 'La pantalla del profe no respondió. Revisa tu conexión y envía otra vez.') : '';
   const field = (kind: 'truth' | 'lie', i: number) => {
     const val = kind === 'truth' ? truths[i]! : lies[i]!;
     const idx = kind === 'truth' ? i : set.truths + i;
@@ -182,6 +184,11 @@ function Write({ client }: { client: TruthsClient }) {
       {lies.map((_, i) => field('lie', i))}
       {err && <div className="rounded-xl border-2 border-[#ff5b3a] bg-[#ff5b3a]/15 px-3 py-2 text-[15px] font-bold text-[#ffb3a3]">{err}</div>}
       <Btn className="mt-1 h-14 text-[18px]" onClick={submit} disabled={busy}><Send size={19} /> {busy ? t('Sending…', 'Enviando…') : t('Send to the sphere', 'Enviar a la esfera')}</Btn>
+      {me.sent && !late && !busy && (
+        <Btn tone="ghost" onClick={() => { setTruths(Array.from({ length: set.truths }, (_, i) => me.truths[i] ?? '')); setLies(Array.from({ length: set.lies }, (_, i) => me.lies[i] ?? '')); setTried(false); setEditing(false); }}>
+          <Check size={17} /> {t('Keep my sentences as they were', 'Dejar mis frases como estaban')}
+        </Btn>
+      )}
       <div className="text-center text-[12.5px] font-semibold text-[#f4ead0]/70">{t('Nobody sees which ones are lies until the reveal.', 'Nadie ve cuáles son mentiras hasta el final.')}</div>
     </div>
   );
