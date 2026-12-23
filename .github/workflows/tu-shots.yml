@@ -1,0 +1,33 @@
+# Temporal (solo en la rama e2e/tutoriales): prueba los tutoriales en Chromium y deja las capturas en e2e-shots/tutoriales.
+name: tu-shots
+on:
+  push:
+    branches: ['e2e/tutoriales']
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:tutorials
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: mkdir -p /tmp/out && npx playwright test tutorials
+        env:
+          SHOTS_DIR: /tmp/out
+      - name: subir capturas
+        if: always()
+        run: |
+          set -e
+          cd /tmp/out
+          git init -q -b shots && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -q -m "capturas ${GITHUB_SHA}" || exit 0
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots:refs/heads/e2e-shots/tutoriales
