@@ -8,14 +8,14 @@ const only = (process.env.ONLY || '').split(',').filter(Boolean);
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function game(name, w, h, q, touch) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: !!touch });
-  const p = await ctx.newPage(); p.setDefaultTimeout(120000);
+  const p = await ctx.newPage(); p.setDefaultTimeout(25000);
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) say(name, m.type(), m.text().slice(0, 1500)); }); p.on('pageerror', (e) => say(name, 'PAGEERROR', e.message, (e.stack || '').slice(0, 500)));
   await p.goto(`http://localhost:${PORT}/modules/jeopardy/star-medic-jeopardy.html?${q}`); await p.waitForSelector('.sg-enter');
   if (!/gfx=off/.test(q)) await p.waitForFunction(() => document.body.classList.contains('sgt3d') || window.SGTStage.why, null, { timeout: 120000 }).catch(() => say(name, 'no arena'));
   say(name, 'why:', await p.evaluate(() => String(window.SGTStage.why)));
   const api = {
     p, name,
-    shot: async (n) => { const t = Date.now(); await p.screenshot({ path: `${OUT}/${name}-${n}.jpg`, type: 'jpeg', quality: 82, timeout: 120000 }); say(name, n, Date.now() - t + 'ms', JSON.stringify(await p.evaluate(() => window.SGTStage.info && window.SGTStage.info()))); },
+    shot: async (n) => { const t = Date.now(); await p.screenshot({ path: `${OUT}/${name}-${n}.jpg`, type: 'jpeg', quality: 82, timeout: 60000 }); say(name, n, Date.now() - t + 'ms', JSON.stringify(await p.evaluate(() => window.SGTStage.info && window.SGTStage.info()))); },
     step: (s) => p.evaluate((s) => window.SGTStage.step(s), s),
     comp: (f, a) => p.evaluate(`(${f})(window.__sgt, ${JSON.stringify(a ?? null)})`),
     wait: (ms) => p.waitForTimeout(ms),
