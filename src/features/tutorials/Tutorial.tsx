@@ -192,7 +192,7 @@ function Bar({ steps, l, time, index, onStart, onMove, onEnd }: { steps: readonl
       <div ref={track} className="tu-track">
         {steps.map((s, i) => {
           const k = Math.max(0, Math.min(1, (time - l.start[i]!) / l.len[i]!));
-          return <span key={s.id} className="tu-seg" style={{ flexGrow: l.len[i] }}><i style={{ transform: `scaleX(${k})` }} /></span>;
+          return <span key={s.id} className="tu-seg" style={{ width: pct(l.len[i]!) }}><i style={{ transform: `scaleX(${k})` }} /></span>;
         })}
       </div>
       <span className="tu-knob" style={{ left: pct(time) }} />
@@ -216,9 +216,10 @@ const CSS = `
 .tu-time{flex:none;min-width:92px;text-align:right;font:700 18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tu-ink)}
 .tu-note{margin-top:8px;min-height:18px;text-align:center;font:600 13px/18px Inter,system-ui,sans-serif;color:var(--tu-dim)}
 .tu-bar{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none;border-radius:12px;user-select:none;-webkit-user-select:none}
-.tu-track{display:flex;gap:4px;width:100%;height:12px}
-.tu-seg{position:relative;flex:1 1 0;min-width:0;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--tu-ink) 22%,transparent)}
-.tu-seg:first-child{border-radius:8px 4px 4px 8px}.tu-seg:last-child{border-radius:4px 8px 8px 4px}
+.tu-track{display:flex;width:100%;height:12px}
+/* the divider lives inside each segment: segment, knob and voice share one scale */
+.tu-seg{position:relative;flex:none;border-right:4px solid transparent;background-clip:padding-box !important;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--tu-ink) 22%,transparent)}
+.tu-seg:first-child{border-radius:8px 4px 4px 8px}.tu-seg:last-child{border-right-width:0;border-radius:4px 8px 8px 4px}
 .tu-seg i{position:absolute;inset:0;background:var(--tu-accent);transform-origin:0 50%}
 .tu-knob{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;border:5px solid var(--tu-accent);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .tu-bar.is-drag .tu-knob{transform:scale(1.2)}
