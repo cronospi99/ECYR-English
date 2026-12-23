@@ -118,7 +118,7 @@ export function drawSphere(g: CanvasRenderingContext2D, px: number, tiles: Tile[
   const flash = o.burst > 0 && o.burst < 0.5 ? Math.sin((o.burst / 0.5) * Math.PI) : 0;
   if (flash > 0) {
     const f = g.createRadialGradient(C, C, 0, C, C, C);
-    f.addColorStop(0, `rgba(255,250,232,${0.95 * flash})`); f.addColorStop(0.4, `rgba(255,214,130,${0.55 * flash})`); f.addColorStop(1, 'rgba(255,170,80,0)');
+    f.addColorStop(0, `rgba(255,250,232,${0.7 * flash})`); f.addColorStop(0.24, `rgba(255,214,130,${0.26 * flash})`); f.addColorStop(1, 'rgba(255,170,80,0)');
     g.fillStyle = f; g.fillRect(0, 0, px, px);
   }
 }

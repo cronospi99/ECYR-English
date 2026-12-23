@@ -50,13 +50,16 @@ function scores(c: Clock, teams: number, fakes: number): number[] {
 /** When the class finds each of the other impostors, as a fraction of the "all" step. */
 const foundAt = (k: number, fakes: number) => 0.06 + ((k - 1) / Math.max(1, fakes - 1)) * 0.34;
 
+/** How wide a word is, in letters of ordinary width: m and w take more room, i and l less. */
+const wide1 = (s: string) => [...s].reduce((n, ch) => n + (/[mwMW]/.test(ch) ? 1.5 : /[iljtfr]/.test(ch) ? 0.68 : 1), 0);
+
 const box = (w: number, h: number) => ({ width: w, height: h, borderRadius: 20, border: `3px solid ${C.line}`, background: C.card });
 
 function BoardCard({ card, second, c, w, h, i, state }: { card: Card; second: { w: string } | null; c: Clock; w: number; h: number; i: number; state: { open: number; hover: number; sel: number } }) {
   const { open, hover, sel } = state;
   const showFace = open > 0.5 && !second, col = card.fake ? C.red : C.green;
   const deal = c.p('board', 0.02 + i * 0.018, 0.16 + i * 0.018), flip = second ? 1 : open > 0 && open < 1 ? Math.abs(Math.cos(open * Math.PI)) : 1;
-  const word = second ? second.w : card.word.w, fs = Math.min(h * 0.27, (w - 22) / (word.length * 0.7));
+  const word = second ? second.w : card.word.w, fs = Math.min(h * 0.27, (w - 22) / (wide1(word) * 0.72));
   return (
     <div style={{
       width: w, height: h, position: 'relative', borderRadius: 20, display: 'grid', placeItems: 'center', alignContent: 'center', textAlign: 'center', padding: '0 8px',
@@ -92,9 +95,9 @@ function TimerBox({ secs, run, press, w, wide }: { secs: number; run: boolean; p
 }
 
 /** The result of a tap, as the game's panel says it. */
-function Result({ k, good, title, children, w }: { k: number; good: boolean; title: React.ReactNode; children: React.ReactNode; w: number }) {
+function Result({ k, good, title, children, w, h, bottom }: { k: number; good: boolean; title: React.ReactNode; children: React.ReactNode; w: number; h: number; bottom: number }) {
   return (
-    <div style={{ position: 'absolute', left: '50%', bottom: 14, width: w, marginLeft: -w / 2, zIndex: 20, borderRadius: 24, border: `4px solid ${good ? C.red : C.gold}`, background: '#1b0d40f5', padding: '16px 24px 18px', boxShadow: '0 26px 70px rgba(0,0,0,.65)', ...appear(k, { y: 90 }) }}>
+    <div style={{ position: 'absolute', left: '50%', bottom, width: w, minHeight: h, marginLeft: -w / 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', zIndex: 20, borderRadius: 24, border: `4px solid ${good ? C.red : C.gold}`, background: '#1b0d40', padding: '16px 24px 18px', boxShadow: '0 26px 70px rgba(0,0,0,.65)', ...appear(k, { y: 90 }) }}>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 36, lineHeight: 1.08, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 14 }}>{title}</div>
       <div style={{ marginTop: 8, fontSize: 25, lineHeight: 1.3, fontWeight: 600, color: '#dcd3f5' }}>{children}</div>
     </div>
@@ -149,6 +152,8 @@ function makeScene(set: TgtbtSet) {
     const hitK = c.p('hit', 0.14, 0.28) * (1 - c.p('hit', 0.96, 1)), missK = c.p('miss', 0.24, 0.36) * (1 - c.p('miss', 0.97, 1));
     const doneK = c.p('all', 0.44, 0.52) * (1 - (set.boards > 1 ? c.p('all', 0.6, 0.66) : 0)) * (1 - win);
 
+    // the result covers exactly the last row (wide) or the timer (tall): no half words behind it
+    const note = wide ? { w: bw + 12, h: ch + 10, bottom: H - by - bh - 5 } : { w: 688, h: H - by - bh - 16, bottom: 4 };
     const panel = (i: number, w: number) => <TeamPanel key={i} name={set.teams[i]!} color={TEAM[i]!} score={pts[i]!} on={lit(i)} w={w} wide={wide} />;
     return (
       <div className="absolute inset-0" style={{ color: C.ink, fontFamily: 'Inter,system-ui,sans-serif' }}>
@@ -195,11 +200,11 @@ function makeScene(set: TgtbtSet) {
           </div>}
 
           {/* what each tap did */}
-          {hitK > 0 && <Result k={hitK} good w={wide ? 860 : 680} title={<><Siren size={42} color={C.red} strokeWidth={2.6} /> Impostor caught! <b style={{ color: C.green }}>+{HIT}</b></>}>“{FAKE1[0]!.w}” is not a real word: it imitates “<b style={{ color: C.gold }}>{FAKE1[0]!.like}</b>”.</Result>}
-          {missK > 0 && <Result k={missK} good={false} w={wide ? 860 : 680} title={<>“{REAL[0]!.w}” is a real word! <b style={{ color: '#ff8f9b' }}>−{MISS}</b></>}>
+          {hitK > 0 && <Result k={hitK} good {...note} title={<><Siren size={42} color={C.red} strokeWidth={2.6} /> Impostor caught! <b style={{ color: C.green }}>+{HIT}</b></>}>“{FAKE1[0]!.w}” is not a real word: it imitates “<b style={{ color: C.gold }}>{FAKE1[0]!.like}</b>”.</Result>}
+          {missK > 0 && <Result k={missK} good={false} {...note} title={<>“{REAL[0]!.w}” is a real word! <b style={{ color: '#ff8f9b' }}>−{MISS}</b></>}>
             <span style={{ opacity: c.p('miss', 0.5, 0.6) }}>In Spanish: <b style={{ color: C.gold }}>{REAL[0]!.es}</b></span> <span style={{ opacity: c.p('miss', 0.72, 0.82) }}>· Synonyms: <b style={{ color: C.gold }}>{REAL[0]!.syn}</b></span>
           </Result>}
-          {doneK > 0 && <div className="absolute inset-0 grid place-items-center" style={{ zIndex: 20, background: `rgba(18,6,46,${0.62 * doneK})` }}><div style={{ textAlign: 'center', padding: '0 30px', ...pop(doneK) }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: wide ? 76 : 54, lineHeight: 1.02 }}>All the impostors are out!</div><div style={{ marginTop: 14, fontWeight: 800, fontSize: 27, color: C.gold }}>{set.boards > 1 ? `Next board (2 of ${set.boards})` : 'See the winner'}</div></div></div>}
+          {doneK > 0 && <div className="absolute inset-0 grid place-items-center" style={{ zIndex: 20, background: `rgba(18,6,46,${0.6 * doneK})` }}><div style={{ textAlign: 'center', margin: '0 24px', padding: wide ? '44px 80px 48px' : '34px 34px 38px', borderRadius: 34, border: `4px solid ${C.gold}`, background: 'linear-gradient(160deg,#321a70,#1b0d40)', boxShadow: `0 30px 90px rgba(0,0,0,.7), 0 0 70px ${C.gold}33`, ...pop(doneK) }}><div style={{ fontFamily: FONT, fontWeight: 800, fontSize: wide ? 76 : 54, lineHeight: 1.02 }}>All the impostors are out!</div><div style={{ marginTop: 14, fontWeight: 800, fontSize: 27, color: C.gold }}>{set.boards > 1 ? `Next board (2 of ${set.boards})` : 'See the winner'}</div></div></div>}
           {hand && <Hand {...hand} color={C.gold} />}
         </div>
         {win > 0 && <Podium c={c} set={set} k={win} wide={wide} H={H} />}
