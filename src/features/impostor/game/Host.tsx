@@ -15,6 +15,7 @@ import { ChatFeed, MeetingSplash, SoundToggle } from "./ui";
 import { sfx, startSiren, stopSiren, unlockAudio } from "./sfx";
 import { Hatch } from "../classic/ClassicGame";
 import { AppIcon } from '@/components/icons';
+import { TutorialButton } from "../tutorial/TutorialButton";
 
 const KEY = "impostor.host";
 
@@ -298,6 +299,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
 
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
               <button type="button" className="btn btn-y btn-big" disabled={!E.canStart(s)} onClick={() => { unlockAudio(); apply((d, n) => { const o = E.startGame(d, n); d.matchId = `${init.code}-${d.round}-${makeId()}`; if (import.meta.env.DEV && location.search.includes("bath=locked")) d.bathLocked = true; return o; }); }}>{T.start}</button>
+              <TutorialButton mode="video" />
               <SoundToggle T={T} />
               {!E.canStart(s) && <span className="lbl">{T.needThree}</span>}
             </div>

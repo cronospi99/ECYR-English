@@ -11,6 +11,7 @@ import { Relay, makeId, relayConfigured } from "@/lib/relay";
 import { JoinQr } from "@/components/ui/JoinQr";
 import { classicCode, type FromClassicHost, type PhoneView, type ToClassicHost } from "./net";
 import { AppIcon } from '@/components/icons';
+import { TutorialButton } from "../tutorial/TutorialButton";
 
 type Phase = "setup" | "deal" | "clue" | "discuss" | "vote" | "reveal" | "scores";
 type HistoryRow = { round: number; word: string; impostors: number[]; votes: number[]; accused: number | null; caught: boolean };
@@ -496,6 +497,7 @@ export function ClassicGame({ lang, setLang, onExit }: { lang: Lang; setLang: (l
             </div>}
             <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 14, paddingTop: 2 }}>
               <button type="button" className="btn btn-y btn-big" onClick={startRound}>{T.issue}</button>
+              <TutorialButton mode="classic" />
               <span style={mono(11, { letterSpacing: "0.1em", color: "rgba(242,239,230,0.45)" })}>{T.keys}</span>
             </div>
           </div>

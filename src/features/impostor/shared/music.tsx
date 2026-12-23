@@ -59,6 +59,7 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
 let timer: number | null = null;
+let hushed = false;
 let step = 0;
 let nextAt = 0;
 let current: Tune | null = null;
@@ -107,7 +108,7 @@ function schedule() {
 }
 
 function apply() {
-  const want = on ? users[users.length - 1] ?? null : null;
+  const want = on && !hushed ? users[users.length - 1] ?? null : null;
   if (!want) {
     if (timer != null) { clearInterval(timer); timer = null; }
     current = null;
@@ -147,6 +148,15 @@ export function useImpostorMusic(tune: Tune) {
       users.splice(users.lastIndexOf(tune), 1); apply(); subs.forEach((f) => f());
     };
   }, [tune]);
+}
+
+/** Keeps the tune quiet while something else has to be heard (the tutorial's narrator). */
+export function useImpostorMusicHush(quiet: boolean) {
+  useEffect(() => {
+    if (!quiet) return;
+    hushed = true; apply();
+    return () => { hushed = false; apply(); };
+  }, [quiet]);
 }
 
 /** ♪ on/off, shown in the header only on screens that have music. */

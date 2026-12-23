@@ -4,6 +4,7 @@ import type { Look } from "./game/types";
 import { sfx, unlockAudio } from "./game/sfx";
 import type { Lang } from "./shared/proximity";
 import { Fit } from "./shared/Fit";
+import { TutorialButton } from "./tutorial/TutorialButton";
 import { AppIcon, type GlyphName } from "@/components/icons";
 
 const S = {
@@ -123,15 +124,24 @@ export function Home({ lang, setLang, go, isTeacher }: { lang: Lang; setLang: (l
           </form>
         </div></Fit>
       ) : (
-        <Fit key="modes"><div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", padding: "64px 16px 16px", gap: 22 }}>
+        <Fit key="modes" style={{ marginTop: 62 }}><div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", padding: "8px 16px 16px", gap: 22 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14, width: "min(1300px,100%)" }}>
             <button type="button" className="btn btn-s btn-sm" onClick={() => setStep("hero")}>{T.back}</button>
             <h2 className="h2" style={{ margin: 0 }}>{T.choose}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 22, width: "min(1300px,100%)" }}>
-            <ModeCard title={T.classic} text={T.classicP} tag={isTeacher ? T.classicTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f5c518" looks={[CROWD[0], CROWD[1], CROWD[3]]} onClick={() => go("/classic")} icon="projector" />
-            <ModeCard title={T.video} text={T.videoP} tag={isTeacher ? T.videoTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f07a1a" looks={[CROWD[2], CROWD[4], CROWD[5]]} onClick={() => go("/host")} icon="gamepad" />
-            <ModeCard title={T.demo} text={T.demoP} tag={T.demoTag} color="#c9a2ff" looks={[CROWD[6], CROWD[7], CROWD[3]]} onClick={() => go("/demo")} icon="robot" />
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+              <ModeCard title={T.classic} text={T.classicP} tag={isTeacher ? T.classicTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f5c518" looks={[CROWD[0], CROWD[1], CROWD[3]]} onClick={() => go("/classic")} icon="projector" />
+              <TutorialButton mode="classic" label={(lang === "es" ? "Mostrar tutorial: " : "Show tutorial: ") + T.classic} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+              <ModeCard title={T.video} text={T.videoP} tag={isTeacher ? T.videoTag : <><AppIcon name="lock" /> {T.teachers}</>} color="#f07a1a" looks={[CROWD[2], CROWD[4], CROWD[5]]} onClick={() => go("/host")} icon="gamepad" />
+              <TutorialButton mode="video" label={(lang === "es" ? "Mostrar tutorial: " : "Show tutorial: ") + T.video} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
+              <ModeCard title={T.demo} text={T.demoP} tag={T.demoTag} color="#c9a2ff" looks={[CROWD[6], CROWD[7], CROWD[3]]} onClick={() => go("/demo")} icon="robot" />
+              <TutorialButton mode="video" label={(lang === "es" ? "Mostrar tutorial: " : "Show tutorial: ") + T.demo} />
+            </div>
           </div>
         </div></Fit>
       )}
@@ -143,7 +153,7 @@ export function Home({ lang, setLang, go, isTeacher }: { lang: Lang; setLang: (l
 function ModeCard({ title, text, tag, color, looks, onClick, icon }: { title: string; text: string; tag: ReactNode; color: string; looks: Look[]; onClick: () => void; icon: GlyphName }) {
   return (
     <button type="button" onClick={onClick} className="plate"
-      style={{ textAlign: "left", whiteSpace: "normal", minWidth: 0, color: "#f2efe6", cursor: "pointer", display: "flex", flexDirection: "column", gap: 12, padding: "22px 22px 24px", animation: "imp-popIn .35s", transition: "transform .12s" }}
+      style={{ textAlign: "left", whiteSpace: "normal", minWidth: 0, color: "#f2efe6", cursor: "pointer", display: "flex", flexDirection: "column", gap: 12, flex: 1, padding: "22px 22px 24px", animation: "imp-popIn .35s", transition: "transform .12s" }}
       onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-4px)")} onMouseLeave={(e) => (e.currentTarget.style.transform = "none")}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span className="tag" style={{ color }}>{tag}</span>
