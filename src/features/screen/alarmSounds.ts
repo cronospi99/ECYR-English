@@ -323,8 +323,17 @@ function story(c: AudioContext, out: AudioNode, sound: AlarmSound, t: number, os
  * `cycles` limits how many repetitions play (used for the preview button).
  */
 export function startAlarm(sound: AlarmSound = 'bell', volume: AlarmVolume = 'max', cycles = Infinity, onEnd?: () => void): () => void {
-  const c = audio();
-  if (!c) return () => {};
+  // A broken audio device must never break the timer: without sound, the alarm is silent.
+  try {
+    const c = audio();
+    if (c) return play(c, sound, volume, cycles, onEnd);
+  } catch {
+    /* no audio */
+  }
+  return () => {};
+}
+
+function play(c: AudioContext, sound: AlarmSound, volume: AlarmVolume, cycles: number, onEnd?: () => void): () => void {
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const live: AudioScheduledSourceNode[] = [];
@@ -360,7 +369,13 @@ export function startAlarm(sound: AlarmSound = 'bell', volume: AlarmVolume = 'ma
         }, Math.max(0, (next - c.currentTime) * 1000) + 100);
         return;
       }
-      timer = setTimeout(pump, (period * 1000) / 2);
+      timer = setTimeout(() => {
+        try {
+          pump();
+        } catch {
+          /* the audio device went away mid-alarm */
+        }
+      }, (period * 1000) / 2);
     };
     pump();
   } catch {
@@ -372,7 +387,7 @@ export function startAlarm(sound: AlarmSound = 'bell', volume: AlarmVolume = 'ma
     stopped = true;
     if (timer) clearTimeout(timer);
     try {
-      const t = c!.currentTime;
+      const t = c.currentTime;
       master.gain.cancelScheduledValues(t);
       master.gain.setValueAtTime(master.gain.value, t);
       master.gain.linearRampToValueAtTime(0, t + 0.05);

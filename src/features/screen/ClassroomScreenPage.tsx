@@ -10,6 +10,7 @@ import { useScreen, type WidgetKind } from './state';
 import { WIDGETS, widgetDef, type WidgetDef } from './registry';
 import { bgStyle, fileToDataUrl, GRADIENTS, PATTERNS, SOLIDS, type Bg } from './backgrounds';
 import { WidgetFrame, type Area } from './WidgetFrame';
+import { LATE_RING_MS } from './widgets/Timer';
 
 const DOCK = 92; // px reserved at the bottom on desktop
 const STACK_BELOW = 720; // narrower: widgets stack in one column
@@ -88,7 +89,32 @@ function TeachersOnly() {
   );
 }
 
+/**
+ * A minimised timer, or one on another screen, is not mounted and cannot ring: when it
+ * reaches zero, bring it into view (the widget then rings as usual).
+ */
+function useHiddenTimers() {
+  useEffect(() => {
+    const t = setInterval(() => {
+      const { scenes, cur, go, patch, focus } = useScreen.getState();
+      const now = Date.now();
+      for (const [i, sc] of scenes.entries())
+        for (const w of sc.widgets) {
+          const { endAt } = w.data;
+          if (w.kind !== 'timer' || (i === cur && !w.min) || typeof endAt !== 'number') continue;
+          if (endAt > now || now - endAt > LATE_RING_MS || endAt < performance.timeOrigin) continue;
+          go(i);
+          patch(w.id, { min: false });
+          focus(w.id);
+          return;
+        }
+    }, 500);
+    return () => clearInterval(t);
+  }, []);
+}
+
 function Screen() {
+  useHiddenTimers();
   const scenes = useScreen((s) => s.scenes);
   const cur = useScreen((s) => s.cur);
   const focused = useScreen((s) => s.focused);

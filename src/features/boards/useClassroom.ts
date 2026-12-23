@@ -23,17 +23,21 @@ function load(boardId: string): Saved {
 
 /** The timer widget's data as the students' phones need it (null while it is not started). */
 function timerOf(d: Data): TimerState | null {
-  const total = typeof d.total === 'number' ? d.total : 300;
-  const endAt = typeof d.endAt === 'number' ? d.endAt : null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const total = num(d.total) ?? 300;
+  const endAt = num(d.endAt);
   const running = endAt !== null;
-  const left = running ? Math.max(0, endAt - Date.now()) : typeof d.left === 'number' ? d.left : total * 1000;
+  const left = running ? Math.max(0, endAt - Date.now()) : (num(d.left) ?? total * 1000);
   const done = !!d.done;
-  const idle = !running && !done && left === total * 1000;
+  // `span` differs after adding or taking time: then it is in use even if `left` matches the start.
+  const idle = !running && !done && left === total * 1000 && (num(d.span) ?? total * 1000) === total * 1000;
   return idle ? null : { left, total, running, done };
 }
 
 const PICK_MS = 9000;
 const RESEND_MS = 10_000;
+/** After the tools are cleared, the empty state is repeated this many times, in case it got lost. */
+const EMPTY_REPEATS = 3;
 const THROTTLE_MS = 300;
 
 /**
@@ -68,7 +72,7 @@ export function useRoomHost(boardId: string, enabled: boolean) {
 
   const timerState = timerOn ? timerOf(timer) : null;
   // The timer's shape changes only on start / pause / adjust; the seconds are worked out on each phone.
-  const timerSig = timerState ? `${timerState.running}|${timerState.done}|${timerState.total}|${timer.endAt ?? ''}|${timer.left ?? ''}` : '';
+  const timerSig = timerState ? `${timerState.running}|${timerState.done}|${timerState.total}|${timer.endAt ?? ''}|${timer.left ?? ''}|${timer.span ?? ''}` : '';
   const room: RoomState = useMemo(
     () => ({ poll: poll ? { ...poll, counts } : null, timer: timerOn ? timerOf(timer) : null, pick }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -81,6 +85,7 @@ export function useRoomHost(boardId: string, enabled: boolean) {
   const lastSent = useRef(0);
   const sendTimer = useRef<number | undefined>(undefined);
   const sentEmpty = useRef(true);
+  const emptyRepeats = useRef(0);
   const send = useCallback(() => {
     window.clearTimeout(sendTimer.current);
     sendTimer.current = undefined;
@@ -89,6 +94,7 @@ export function useRoomHost(boardId: string, enabled: boolean) {
     const r = roomRef.current;
     chan.current?.publish(r.timer ? { ...r, timer: timerOf(timerRef.current) } : r);
     sentEmpty.current = roomEmpty(r);
+    if (!sentEmpty.current) emptyRepeats.current = EMPTY_REPEATS;
   }, []);
   const timerRef = useRef(timer);
   timerRef.current = timer;
@@ -124,6 +130,10 @@ export function useRoomHost(boardId: string, enabled: boolean) {
     if (!enabled) return;
     const t = window.setInterval(() => {
       if (!roomEmpty(roomRef.current)) send();
+      else if (emptyRepeats.current > 0) {
+        emptyRepeats.current--;
+        send();
+      }
     }, RESEND_MS);
     return () => window.clearInterval(t);
   }, [enabled, send]);

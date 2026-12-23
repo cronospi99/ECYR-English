@@ -118,6 +118,9 @@ function FloatPanel({
   children,
   minW = 280,
   minH = 220,
+  keepMounted,
+  reveal,
+  onFold,
 }: {
   kind: ToolKind;
   z: number;
@@ -127,12 +130,21 @@ function FloatPanel({
   children: ReactNode;
   minW?: number;
   minH?: number;
+  /** Folding only hides the tool, so it keeps working (a countdown still ends and rings). */
+  keepMounted?: boolean;
+  /** Unfolds the panel when it turns true. */
+  reveal?: boolean;
+  onFold?: (folded: boolean) => void;
 }) {
   const tool = TOOLS.find((t) => t.kind === kind)!;
   const [rect, setRect] = useState<Rect>(() => loadRect(kind));
   const [folded, setFolded] = useState(false);
   const drag = useRef<{ px: number; py: number; r: Rect; mode: 'move' | 'size' } | null>(null);
   const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    if (reveal) setFolded(false);
+  }, [reveal]);
+  useEffect(() => onFold?.(folded), [folded, onFold]);
 
   useEffect(() => {
     const onResize = () => setRect((r) => clamp(r, { w: minW, h: minH }));
@@ -201,8 +213,8 @@ function FloatPanel({
           <X size={18} />
         </button>
       </header>
-      {!folded && (
-        <div className="relative min-h-0 flex-1">
+      {(!folded || keepMounted) && (
+        <div className="relative min-h-0 flex-1" hidden={folded}>
           <Suspense
             fallback={
               <div className="grid h-full place-items-center">
@@ -272,6 +284,7 @@ export function ClassroomPanels({ host, open, setOpen, names }: { host: RoomHost
   }, []);
   const top = active;
   const [timerEdit, setTimerEdit] = useState(false);
+  const [timerFolded, setTimerFolded] = useState(false);
   const [wheelEdit, setWheelEdit] = useState(false);
 
   // The students' phones show the timer only while its panel is open.
@@ -288,13 +301,16 @@ export function ClassroomPanels({ host, open, setOpen, names }: { host: RoomHost
           onFront={() => front('timer')}
           onClose={() => setOpen('timer', false)}
           minH={260}
+          keepMounted
+          reveal={host.timer.done === true}
+          onFold={setTimerFolded}
           actions={
             <HeadBtn label="Timer settings" active={timerEdit} onClick={() => setTimerEdit((v) => !v)}>
               <Settings2 size={17} />
             </HeadBtn>
           }
         >
-          <TimerWidget id="board-timer" data={host.timer} set={host.setTimer} focused={top === 'timer' && !timerEdit} editing={timerEdit} setEditing={setTimerEdit} />
+          <TimerWidget id="board-timer" data={host.timer} set={host.setTimer} focused={top === 'timer' && !timerEdit && !timerFolded} editing={timerEdit} setEditing={setTimerEdit} />
         </FloatPanel>
       )}
       {open.wheel && (
@@ -518,7 +534,7 @@ export function StudentRoom({ link, me }: { link: RoomLink; me: string | null })
 
 function TimerPill({ t, at }: { t: NonNullable<RoomLink['state']>['timer'] & object; at: number }) {
   const now = useNow(t.running, 250);
-  const left = t.running ? Math.max(0, t.left - (now - at)) : t.left;
+  const left = t.running ? Math.max(0, t.left - Math.max(0, now - at)) : t.left;
   const over = t.done || (t.running && left <= 0);
   const frac = t.total ? left / (t.total * 1000) : 0;
   const tone = over || frac < 0.1 ? 'var(--red)' : frac < 0.25 ? 'var(--orange)' : 'var(--blue)';

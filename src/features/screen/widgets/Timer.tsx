@@ -31,21 +31,25 @@ const ADJUST: [number, string][] = [
   [300, '+5′'],
 ];
 const RING_MS = 45_000;
+/** A countdown that ended this recently still rings when the widget comes back (it was minimised or on another screen). */
+export const LATE_RING_MS = 90_000;
+const finite = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
 /** Story timers come with their own sound; picking one switches the alarm to it. */
 const THEME_SOUND: Partial<Record<TimerStyle, AlarmSound>> = { bomb: 'nuke', egg: 'sizzle', rocket: 'launch', balloon: 'pop', popcorn: 'popcorn' };
 
 export default function Timer({ id, data, set, focused, editing, setEditing }: WidgetProps<D>) {
-  const total = data.total ?? 300;
-  const endAt = data.endAt ?? null;
+  // Saved data may be damaged or from an older version: anything odd falls back to a usable value.
+  const total = Math.max(0, Math.min(MAX_MS / 1000, finite(data.total, 300)));
+  const endAt = typeof data.endAt === 'number' && Number.isFinite(data.endAt) ? data.endAt : null;
   const running = endAt !== null;
   const now = useNow(running, 100);
-  const left = running ? Math.max(0, endAt - now) : (data.left ?? total * 1000);
-  const span = Math.max(1, data.span ?? total * 1000);
+  const left = Math.max(0, Math.min(MAX_MS, running ? endAt - now : finite(data.left, total * 1000)));
+  const span = Math.max(1, finite(data.span, total * 1000));
   const idle = !running && !data.done && left === total * 1000 && span === total * 1000;
   const frac = total ? Math.min(1, left / span) : 0;
-  const style: TimerStyle = data.style ?? (data.visual ? 'pie' : 'ring');
-  const sound = data.sound ?? 'bell';
-  const volume = data.volume ?? 'max';
+  const style: TimerStyle = TIMER_STYLES.find((t) => t.value === data.style)?.value ?? (data.visual ? 'pie' : 'ring');
+  const sound = ALARM_SOUNDS.find((a) => a.value === data.sound)?.value ?? 'bell';
+  const volume = ALARM_VOLUMES.find((a) => a.value === data.volume)?.value ?? 'max';
   const uid = `tm${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   // ── Alarm ────────────────────────────────────────────────
@@ -75,24 +79,27 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
   }, [data.done, silence]);
 
   /* Rings only for a countdown that ended while this screen was open (not a stale one after a reload),
-     even if a background tab noticed the end late. */
+     even if a background tab noticed the end late, or the widget was not shown at that moment. */
   const mountedAt = useRef(Date.now());
   useEffect(() => {
     if (running && endAt <= now) {
       set({ endAt: null, left: 0, done: true });
-      if (endAt > mountedAt.current) ring();
+      if (endAt > mountedAt.current || (endAt > performance.timeOrigin && Date.now() - endAt < LATE_RING_MS)) {
+        setEditing(false); // the settings view has no Stop button
+        ring();
+      }
     }
-  }, [running, endAt, now, set, ring]);
+  }, [running, endAt, now, set, ring, setEditing]);
 
   const start = () => {
     audio(); // unlock sound during the tap (iOS/Safari keep audio muted otherwise)
     if (left <= 0) return;
-    set({ endAt: Date.now() + left, done: false });
+    set({ endAt: Date.now() + left, done: false, total, span });
   };
   const pause = () => set({ endAt: null, left });
   const reset = () => {
     silence();
-    set({ endAt: null, left: total * 1000, done: false, span: undefined });
+    set({ endAt: null, left: total * 1000, total, done: false, span: undefined });
   };
   const toggle = () => (ringing ? silence() : running ? pause() : data.done ? reset() : start());
   useSpace(focused, toggle);
@@ -245,7 +252,7 @@ export default function Timer({ id, data, set, focused, editing, setEditing }: W
             <span className="hidden sm:inline">Stop</span>
           </Act>
         ) : (
-          <Act solid color={running ? 'var(--orange)' : 'var(--green)'} onClick={toggle} aria-label={running ? 'Pause' : 'Start'} className="px-5">
+          <Act solid color={running ? 'var(--orange)' : 'var(--green)'} onClick={toggle} disabled={!running && !data.done && left <= 0} aria-label={running ? 'Pause' : 'Start'} className="px-5">
             {running ? <Pause size={20} fill="currentColor" /> : data.done ? <Bell size={20} /> : <Play size={20} fill="currentColor" />}
             <span className="hidden sm:inline">{running ? 'Pause' : data.done ? 'OK' : 'Start'}</span>
           </Act>

@@ -16,8 +16,8 @@ export interface WidgetProps<T = Record<string, unknown>> {
 let ctx: AudioContext | null = null;
 export function audio() {
   try {
-    ctx ??= new AudioContext();
-    if (ctx.state === 'suspended') void ctx.resume();
+    if (!ctx || ctx.state === 'closed') ctx = new AudioContext();
+    if (ctx.state !== 'running') void ctx.resume().catch(() => {});
     return ctx;
   } catch {
     return null;
@@ -69,6 +69,12 @@ export const parseNames = (s: string) =>
 /** A re-render every `ms` while `on`; returns Date.now(). */
 export function useNow(on = true, ms = 250) {
   const [now, setNow] = useState(() => Date.now());
+  // Switching on: refresh during this render, so nothing is computed from an old `now`.
+  const [was, setWas] = useState(on);
+  if (was !== on) {
+    setWas(on);
+    if (on) setNow(Date.now());
+  }
   useEffect(() => {
     if (!on) return;
     setNow(Date.now());
@@ -90,11 +96,15 @@ export function useSpace(focused: boolean, fn: () => void) {
     const onKey = (e: KeyboardEvent) => {
       if (e.code !== 'Space' && e.key !== ' ') return;
       if (editable(e.target)) return;
-      e.preventDefault();
-      ref.current();
+      e.preventDefault(); // also on keyup: Firefox would still "click" the focused button
+      if (e.type === 'keydown' && !e.repeat) ref.current();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKey);
+    };
   }, [focused]);
 }
 
