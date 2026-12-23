@@ -6,7 +6,8 @@
 <title>Star Galactic Trivia</title>
 <script src="../_bridge/ecyr-fx.js"></script>
 <script src="./support.js"></script>
-<script src="./sgt-audio.js?v=1"></script>
+<script src="./sgt-audio.js?v=2"></script>
+<script src="./sgt-stage3d.js?v=1"></script>
 </head>
 <body>
 <x-dc>
@@ -101,6 +102,138 @@ a:hover { color:#8be9ff; }
 .sgt-team1[data-active="1"]::after, .sgt-team2[data-active="1"]::after { animation:sgtPulse 2.4s ease-in-out infinite; }
 @keyframes sgtPulse { 0%,100%{opacity:0;} 50%{opacity:1; box-shadow:0 0 22px 3px rgba(255,212,71,.5), inset 0 0 14px rgba(255,212,71,.18);} }
 @media (prefers-reduced-motion: reduce) { .sgt-tile::after, .sgt-team1::after, .sgt-team2::after, .sgt-used, .sgt-used::before, .sgt-used::after { animation:none !important; } }
+
+/* ---- The show: question panel, answer gate, points, finale ---- */
+@keyframes sgqIn { 0%{visibility:hidden; opacity:0; transform:perspective(1500px) translateY(20%) rotateX(-62deg) scale(.55);} 1%{visibility:visible;} 60%{opacity:1;} 100%{visibility:visible; opacity:1; transform:none;} }
+@keyframes sgqFade { 0%{visibility:hidden; opacity:0;} 100%{visibility:visible; opacity:1;} }
+@keyframes sgqWordA { from{opacity:0; transform:translateY(.55em) rotateX(-70deg); filter:blur(4px);} to{opacity:1; transform:none; filter:none;} }
+@keyframes sgqWordB { from{opacity:0; transform:translateY(.55em) rotateX(-70deg); filter:blur(4px);} to{opacity:1; transform:none; filter:none;} }
+@keyframes sgqHotA { 0%{transform:scale(1.55);} 100%{transform:scale(1);} }
+@keyframes sgqHotB { 0%{transform:scale(1.55);} 100%{transform:scale(1);} }
+@keyframes sgqScan { 0%{transform:translateY(-110%);} 100%{transform:translateY(420%);} }
+@keyframes sgqLock { 0%,100%{opacity:.55;} 50%{opacity:1;} }
+@keyframes sgqRattle { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-1.5px);} 75%{transform:translateX(1.5px);} }
+@keyframes sgqCharge { from{transform:scaleX(0);} to{transform:scaleX(1);} }
+@keyframes sgqGlowUp { from{opacity:.25;} to{opacity:1;} }
+@keyframes sgqAns { 0%{opacity:0; transform:scale(.94);} 100%{opacity:1; transform:none;} }
+@keyframes sgqGold { 0%{box-shadow:0 0 0 0 rgba(255,212,71,.95), inset 0 0 60px rgba(255,212,71,.9);} 100%{box-shadow:0 0 0 26px rgba(255,212,71,0), inset 0 0 26px rgba(255,212,71,.22);} }
+@keyframes sgqQuake { 0%,100%{transform:none;} 15%{transform:translate(-9px,3px);} 30%{transform:translate(8px,-3px);} 45%{transform:translate(-6px,2px);} 60%{transform:translate(5px,-1px);} 80%{transform:translate(-2px,1px);} }
+@keyframes sgqFate { from{transform:translateY(-34%) scale(.86); opacity:.3;} to{transform:none; opacity:1;} }
+@keyframes sgtToast { 0%{opacity:0; transform:scale(.2) rotate(-7deg);} 16%{opacity:1; transform:scale(1.14) rotate(1deg);} 26%{transform:scale(1);} 78%{opacity:1; transform:scale(1);} 100%{opacity:0; transform:translateY(-34%) scale(.9);} }
+@keyframes sgfIn { 0%{opacity:0; transform:translateY(40px) scale(.9);} 100%{opacity:1; transform:none;} }
+
+#sgt-3d { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:2; display:none; pointer-events:none; }
+.sgt3d #sgt-3d { display:block; }
+/* with the arena running the slabs are drawn in 3D: the page keeps only the clickable cells */
+.sgt3d .sgt-tile { background:none !important; border-color:transparent !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; transform:none !important; filter:none !important; }
+.sgt3d .sgt-tile::before, .sgt3d .sgt-tile::after { display:none; }
+.sgt3d .sgt-tile > span, .sgt3d .sgt-used { opacity:0; animation:none; }
+.sgt3d .sgt-cat { color:transparent !important; background:none !important; border-color:transparent !important; box-shadow:none !important; }
+.sgt-page { transition:opacity .28s ease; }
+.sgt3d .sgt-page::before { content:""; position:fixed; z-index:-1; left:0; right:0; top:0; height:20vh; background:linear-gradient(180deg,rgba(3,6,28,.86),rgba(3,6,28,.62) 62%,transparent); pointer-events:none; }
+.sgq-ov { --u:min(1vw,1.7778vh); position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:calc(1.4*var(--u)); background:rgba(2,4,12,.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:fadeIn .25s ease; font-family:'Rajdhani',system-ui,sans-serif; }
+.sgt3d .sgq-ov { background:none; -webkit-backdrop-filter:none; backdrop-filter:none; animation:none; padding-bottom:calc(7.5*var(--u)); }
+.sgt3d .sgq-ov { transition:opacity .22s ease; } .sgt3d .sgq-ov[data-spin="1"] { opacity:0; pointer-events:none; }
+.sgq-panel { position:relative; width:min(95vw,max(64*var(--u),600px)); animation:sgqIn .42s cubic-bezier(.2,1.1,.3,1) both; transition:opacity .25s ease; transform-origin:50% 100%; }
+.sgt3d .sgq-panel { animation:sgqIn .58s cubic-bezier(.18,1.12,.3,1) .62s both; }
+.sgq-panel::before, .sgq-panel::after { content:""; position:absolute; pointer-events:none; clip-path:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px); }
+.sgq-panel::before { inset:0; background:linear-gradient(115deg,#7fe9ff,#2f7bff 32%,#8d5bff 68%,#e2b0ff); }
+.sgq-panel::after { inset:2.5px; background:radial-gradient(90% 70% at 50% 0%,rgba(38,92,214,.62),transparent 70%),linear-gradient(172deg,rgba(9,26,84,.95),rgba(5,9,34,.96)); }
+.sgq-panel[data-tone="trap"]::before { background:linear-gradient(115deg,#ffb08a,#ff3b3b 40%,#a3102c 75%,#ff7a4a); }
+.sgq-panel[data-tone="trap"]::after { background:radial-gradient(90% 70% at 50% 0%,rgba(190,24,30,.55),transparent 70%),linear-gradient(172deg,rgba(54,8,22,.96),rgba(14,4,16,.97)); }
+.sgq-halo { position:absolute; inset:14px; border-radius:26px; box-shadow:0 0 90px 10px rgba(60,150,255,.42); pointer-events:none; transition:box-shadow .4s ease; }
+.sgq-panel[data-tone="trap"] .sgq-halo { box-shadow:0 0 100px 14px rgba(255,50,40,.5); }
+.sgq-panel[data-hot="1"] .sgq-halo { box-shadow:0 0 110px 16px rgba(255,60,50,.55); }
+.sgq-panel[data-phase="answer"] .sgq-halo { box-shadow:0 0 120px 18px rgba(255,196,70,.45); }
+.sgq-scan { position:absolute; inset:3px; z-index:1; overflow:hidden; pointer-events:none; opacity:.5; }
+.sgq-scan::before { content:""; position:absolute; left:0; right:0; top:0; height:24%; background:linear-gradient(180deg,transparent,rgba(120,200,255,.12) 80%,rgba(170,230,255,.3) 99%,transparent); animation:sgqScan 5.5s linear infinite; }
+.sgq-in { position:relative; z-index:2; max-height:84vh; max-height:84dvh; overflow:auto; padding:calc(2*var(--u)) calc(3.2*var(--u)) calc(2*var(--u)); }
+.sgq-z { zoom:var(--z,1); }
+.sgq-panel[data-tone="win"]::before { background:linear-gradient(115deg,#fff2c2,#ffc23a 40%,#e07a00 75%,#ffe27a); }
+.sgq-panel[data-tone="win"]::after { background:radial-gradient(90% 70% at 50% 0%,rgba(214,132,20,.5),transparent 70%),linear-gradient(172deg,rgba(52,30,6,.96),rgba(18,10,10,.97)); }
+.sgq-panel[data-tone="win"] .sgq-halo { box-shadow:0 0 120px 18px rgba(255,196,70,.5); }
+.sgq-x { position:absolute; z-index:4; top:calc(1.1*var(--u) + 4px); right:calc(1.1*var(--u) + 4px); width:38px; height:38px; border-radius:10px; font-size:18px; color:#cfe4ff; background:rgba(255,255,255,.08); border:1px solid rgba(150,190,255,.35); cursor:pointer; }
+.sgq-x:hover { background:rgba(255,80,80,.35); }
+.sgq-head { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:calc(1.2*var(--u)); padding:0 44px; }
+.sgq-cat { justify-self:start; font:700 max(13px,calc(1.5*var(--u)))/1.15 'Orbitron',sans-serif; letter-spacing:.12em; color:#8fc0ff; text-transform:uppercase; }
+.sgq-val { justify-self:end; font:900 max(22px,calc(3.3*var(--u)))/1 'Orbitron',sans-serif; background:linear-gradient(180deg,#fff2c2,#ffd447 55%,#e39c12); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 12px rgba(255,200,60,.45)); }
+.sgq-time { position:relative; width:max(74px,calc(9.6*var(--u))); aspect-ratio:1; }
+.sgq-time svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.sgq-num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:900 max(30px,calc(4*var(--u)))/1 'Orbitron',sans-serif; text-shadow:0 0 18px currentColor; }
+.sgq-num.hota { animation:sgqHotA .5s cubic-bezier(.2,1.2,.3,1); } .sgq-num.hotb { animation:sgqHotB .5s cubic-bezier(.2,1.2,.3,1); }
+.sgq-panel[data-up="1"] .sgq-in { animation:sgqQuake .55s ease; }
+.sgq-q { margin:calc(1.2*var(--u)) 0 calc(1.7*var(--u)); min-height:2.5em; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:700; font-size:calc(var(--k,1)*max(19px,3.15*var(--u))); line-height:1.24; color:#f4f8ff; text-shadow:0 2px 10px rgba(0,0,0,.55); perspective:700px; }
+.sgq-q span { display:inline-block; white-space:pre-wrap; }
+.sgq-q.a .w { animation:sgqWordA .42s cubic-bezier(.2,1,.3,1) both; } .sgq-q.b .w { animation:sgqWordB .42s cubic-bezier(.2,1,.3,1) both; }
+.sgq-a { position:relative; overflow:hidden; border-radius:14px; border:2px solid rgba(90,170,255,.5); background:linear-gradient(180deg,rgba(10,34,98,.75),rgba(5,14,48,.85)); padding:calc(1*var(--u)) calc(1.8*var(--u)) calc(1.2*var(--u)); text-align:center; min-height:calc(7.4*var(--u)); display:flex; flex-direction:column; justify-content:center; }
+.sgq-al { font:700 max(10px,calc(.95*var(--u)))/1 'Orbitron',sans-serif; letter-spacing:.28em; color:#35d6ff; margin-bottom:.55em; }
+.sgq-at { font-weight:700; font-size:calc(var(--k,1)*max(17px,2.7*var(--u))); line-height:1.24; color:#fff3cf; }
+.sgq-a[data-s="shut"] .sgq-al, .sgq-a[data-s="shut"] .sgq-at, .sgq-a[data-s="charge"] .sgq-al, .sgq-a[data-s="charge"] .sgq-at { visibility:hidden; }
+.sgq-a[data-s="open"] { border-color:#ffd447; background:linear-gradient(180deg,rgba(92,62,8,.82),rgba(34,20,6,.9)); animation:sgqGold .9s ease-out both; }
+.sgq-a[data-s="open"] .sgq-al { color:#ffd447; } .sgq-a[data-s="open"] .sgq-at { animation:sgqAns .45s cubic-bezier(.2,1.3,.3,1) .08s both; }
+.sgq-gate { position:absolute; top:0; bottom:0; width:50.2%; background:repeating-linear-gradient(115deg,rgba(255,255,255,.028) 0 12px,transparent 12px 26px),linear-gradient(180deg,#17357f,#0a1748 48%,#0d205f); transition:transform .5s cubic-bezier(.6,0,.2,1); }
+.sgq-gate.l { left:0; border-right:2px solid #55c8ff; box-shadow:4px 0 26px rgba(70,190,255,.55); } .sgq-gate.r { right:0; border-left:2px solid #55c8ff; box-shadow:-4px 0 26px rgba(70,190,255,.55); }
+.sgq-a[data-s="open"] .sgq-gate.l { transform:translateX(-103%); } .sgq-a[data-s="open"] .sgq-gate.r { transform:translateX(103%); }
+.sgq-seal { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:.6em; font:700 max(12px,calc(1.35*var(--u)))/1 'Orbitron',sans-serif; letter-spacing:.3em; color:#a9dcff; transition:opacity .15s ease; }
+.sgq-seal b { padding:.75em 1.3em; border-radius:99px; background:#071238; border:2px solid #55c8ff; box-shadow:0 0 20px rgba(70,190,255,.6); animation:sgqLock 2.4s ease-in-out infinite; font-weight:700; }
+.sgq-seal b.up { color:#ff8a80; border-color:#ff4a44; box-shadow:0 0 26px rgba(255,70,60,.75); letter-spacing:.14em; font-size:1.35em; animation:trapGlow 1s ease-in-out infinite; }
+.sgq-a[data-s="open"] .sgq-seal { opacity:0; }
+.sgq-a[data-s="charge"] .sgq-gate, .sgq-a[data-s="charge"] .sgq-seal b { animation:sgqRattle .09s linear infinite; }
+.sgq-a[data-s="charge"] .sgq-seal b { color:#ffe9a8; border-color:#ffd447; box-shadow:0 0 34px rgba(255,212,71,.95); }
+.sgq-beam { position:absolute; left:50%; top:0; bottom:0; width:46%; margin-left:-23%; opacity:0; pointer-events:none; background:radial-gradient(50% 90% at 50% 50%,rgba(255,226,130,.95),rgba(255,190,60,.35) 45%,transparent 75%); mix-blend-mode:screen; }
+.sgq-a[data-s="charge"] .sgq-beam { animation:sgqGlowUp 1.5s ease-in both; }
+.sgq-act { margin-top:calc(1.5*var(--u)); display:grid; gap:calc(.45*var(--u) + 4px); } .sgq-act > div { display:flex; flex-wrap:wrap; gap:calc(.5*var(--u) + 5px); justify-content:center; }
+.sgq-b { position:relative; appearance:none; border:0; cursor:pointer; min-height:46px; padding:calc(.7*var(--u) + 5px) calc(1.6*var(--u) + 14px); font:700 max(13px,calc(1.18*var(--u)))/1.1 'Orbitron',sans-serif; letter-spacing:.04em; color:#fff; background:linear-gradient(180deg,#4a5a86,#27325a); clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%); transition:transform .15s ease, filter .15s ease; }
+.sgq-b:hover { filter:brightness(1.18); transform:translateY(-2px); } .sgq-b:active { transform:scale(.96); }
+.sgq-b:focus-visible { filter:brightness(1.35); outline:none; box-shadow:inset 0 0 0 3px #fff; }
+.sgq-b.new { color:#0d2317; background:linear-gradient(180deg,#9ff5c4,#34d17f); } .sgq-b.rev { color:#04121f; background:linear-gradient(180deg,#a9f1ff,#26c0ff); }
+.sgq-b.t1 { background:linear-gradient(180deg,#4b92ff,#134fbf); } .sgq-b.t2 { background:linear-gradient(180deg,#b86bff,#6a1fc0); }
+.sgq-b.act { box-shadow:inset 0 0 0 3px #ffd447; }
+.sgq-b .fill { position:absolute; inset:0; background:rgba(255,255,255,.55); transform:scaleX(0); transform-origin:0 50%; pointer-events:none; } .sgq-b.go .fill { animation:sgqCharge 1.5s linear both; }
+.sgq-b .lb { position:relative; }
+.sgq-bolt { font-size:64px; animation:trapShake 1.1s ease-in-out infinite; }
+.sgq-fate { display:inline-flex; align-items:center; justify-content:center; width:96px; height:78px; font:900 46px/1 'Orbitron',sans-serif; color:#ffe9a8; text-shadow:0 0 22px rgba(255,190,60,.95); animation:sgqFate .1s linear infinite; }
+.sgq-panel[data-fating="1"] button { pointer-events:none; opacity:.35; }
+
+.sgt-toast { position:fixed; inset:0; z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; text-align:center; animation:sgtToast 1.75s ease both; font-family:'Orbitron',sans-serif; font-weight:900; --c:#6fc0ff; }
+.sgt-toast.t2 { --c:#d7a6ff; }
+.sgt-toast > b { font-size:min(17vw,26vh); line-height:1; background:linear-gradient(180deg,#fffbe6,#ffd447 52%,#e08e00); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 0 rgba(60,24,0,.55)) drop-shadow(0 0 34px rgba(255,200,60,.65)); }
+.sgt-toast > span { margin-top:.35em; font-size:min(4.6vw,7vh); letter-spacing:.06em; color:#fff; text-shadow:0 0 22px var(--c), 0 0 48px var(--c), 0 3px 8px #000; }
+.sgt-toast.t1 { align-items:flex-end; padding-right:9vw; } .sgt-toast.t2 { align-items:flex-start; padding-left:9vw; }
+body:not(.sgt3d) .sgt-toast { align-items:center; padding:0; }
+
+.sgf { --u:min(1vw,1.7778vh); position:fixed; inset:0; z-index:110; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:calc(1.1*var(--u)); padding:0 16px calc(2.6*var(--u)); text-align:center; font-family:'Orbitron',sans-serif; background:linear-gradient(0deg,rgba(3,5,20,.86),rgba(3,5,20,.45) 20%,transparent 36%); }
+body:not(.sgt3d) .sgf { background:radial-gradient(circle at 50% 40%,rgba(60,90,220,.55),rgba(3,5,20,.94) 65%); justify-content:center; }
+.sgf > * { animation:sgfIn .7s cubic-bezier(.2,1.2,.3,1) both; } .sgt3d .sgf > * { animation-delay:1.1s; } .sgt3d .sgf > :nth-child(2) { animation-delay:1.35s; } .sgt3d .sgf > :nth-child(3) { animation-delay:1.6s; }
+.sgf-w { font-weight:900; font-size:calc(5.6*var(--u)); line-height:1.05; letter-spacing:.03em; background:linear-gradient(180deg,#fffbe6,#ffd447 52%,#e08e00); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 0 rgba(60,24,0,.6)) drop-shadow(0 0 26px rgba(255,200,60,.55)); overflow-wrap:anywhere; }
+.sgf-w small { display:block; font-size:.34em; letter-spacing:.5em; margin:0 -.5em .2em 0; font-weight:700; }
+.sgf-s { display:flex; gap:calc(2.4*var(--u)); align-items:baseline; justify-content:center; flex-wrap:wrap; font-weight:700; font-size:max(15px,calc(1.9*var(--u))); color:#fff; } .sgf-s .a { color:#8fd0ff; } .sgf-s .b { color:#d7a6ff; }
+.sgf-b { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+
+/* cover: the layers of the artwork at different depths */
+.sg-stage { --mx:0; --my:0; transform:perspective(1500px) rotateY(calc(var(--mx)*2.6deg)) rotateX(calc(var(--my)*-1.9deg)) scale(1.035); }
+.sg-stage > img[src*="robot"], .sg-face, .sg-holo { transform:translate3d(calc(var(--mx)*-1.15cqw),calc(var(--my)*-.55cqw),0); }
+.sg-stage > img[src*="ship"], .sg-thrust { transform:translate3d(calc(var(--mx)*.95cqw),calc(var(--my)*.6cqw),0); }
+.sg-galaxy { transform:translate3d(calc(var(--mx)*.5cqw),calc(var(--my)*.3cqw),0); }
+.sg-form { transform:translate3d(calc(var(--mx)*-.22cqw),calc(var(--my)*-.14cqw),0); }
+
+.sgt-calm .sgq-panel, .sgt-calm .sgq-panel *, .sgt-calm .sgt-toast, .sgt-calm .sgf > *, .sgt-calm .sg-stage *, .sgt-calm .sgt-tile::after { animation:none !important; }
+.sgt-calm .sgq-panel { animation:sgqFade .25s ease .15s both !important; } .sgt-calm .sg-stage { transform:none; } .sgt-calm .sgq-gate { transition:none; }
+
+/* phone on its side: one thin bar on top, so the cards are tall enough to read and tap */
+@media (max-height:480px) {
+  .sgt-page { padding:6px 10px 8px !important; gap:5px !important; }
+  .sgt-top { flex-wrap:nowrap !important; align-items:center !important; gap:8px !important; }
+  .sgt-top > div:first-child { gap:5px !important; } .sgt-top > div:first-child > div { display:none; }
+  .sgt-top button { padding:8px 8px !important; font-size:10px !important; letter-spacing:.4px !important; white-space:nowrap; }
+  .sgt-team1, .sgt-team2 { min-width:0 !important; padding:3px 10px !important; display:flex; align-items:center; gap:8px; white-space:nowrap; } .sgt-team1 > div:last-child, .sgt-team2 > div:last-child { font-size:18px !important; margin:0 !important; }
+  .sgt-ctl button, .sgt-ctl select { padding:5px 10px !important; } .sgt-cat { padding:3px 4px !important; font-size:9px !important; }
+  .sgq-in { padding:8px 16px 10px; max-height:94vh; max-height:94dvh; } .sgt3d .sgq-ov { padding-bottom:6px; } .sgq-panel { width:min(96vw,720px); }
+  .sgq-time { width:58px; } .sgq-num { font-size:24px; } .sgq-q { margin:3px 0 6px; min-height:0; } .sgq-a { min-height:58px; padding:5px 12px; } .sgq-al { margin-bottom:3px; }
+  .sgq-act { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:8px; } .sgq-b { min-height:40px; padding:6px 17px; font-size:11px; letter-spacing:0; }
+  .sgq-bolt { font-size:30px; }
+}
+.sgt-away .sgt-page { opacity:0; pointer-events:none; }
 </style>
 </helmet>
 
@@ -109,9 +242,9 @@ a:hover { color:#8be9ff; }
   
 
   <!-- ===== BOARD (always mounted) ===== -->
-  <div style="position:relative; z-index:5; height:100%; max-width:1600px; margin:0 auto; padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px;">
+  <div class="sgt-page" style="position:relative; z-index:5; height:100%; max-width:1600px; margin:0 auto; padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px;">
 
-    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; flex:none;">
+    <div class="sgt-top" style="display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; flex:none;">
       <div style="display:flex; align-items:center; gap:9px;">
         <button onClick="{{ games }}" title="Back to the Games menu" style="font-family:'Orbitron'; font-size:11px; font-weight:700; letter-spacing:1px; color:#cfe4ff; background:linear-gradient(180deg,rgba(40,80,160,.7),rgba(10,24,60,.9)); border:1px solid rgba(120,180,255,.5); border-radius:10px; padding:10px 11px; cursor:pointer; box-shadow:0 4px 14px rgba(20,60,140,.35);" style-hover="filter:brightness(1.2); transform:translateY(-1px);">◀ GAMES</button>
         <button onClick="{{ menu }}" title="Back to the main menu" style="font-family:'Orbitron'; font-size:11px; font-weight:700; letter-spacing:1px; color:#cfe4ff; background:linear-gradient(180deg,rgba(40,80,160,.7),rgba(10,24,60,.9)); border:1px solid rgba(120,180,255,.5); border-radius:10px; padding:10px 11px; cursor:pointer; box-shadow:0 4px 14px rgba(20,60,140,.35);" style-hover="filter:brightness(1.2); transform:translateY(-1px);">☰ MENU</button>
@@ -143,7 +276,7 @@ a:hover { color:#8be9ff; }
       </div>
     </div>
 
-    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:none;">
+    <div class="sgt-ctl" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:none;">
       <span style="font-family:'Orbitron'; font-size:10px; font-weight:700; letter-spacing:1.5px; color:#7fb2ff;">CEFR LEVEL</span>
       <sc-for list="{{ levelBtns }}" as="lv" hint-placeholder-count="5">
         <button onClick="{{ lv.onClick }}" style="{{ lv.style }}">{{ lv.name }}</button>
@@ -162,11 +295,11 @@ a:hover { color:#8be9ff; }
 
     <div style="flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:auto repeat(5,minmax(0,1fr)); gap:9px;">
       <sc-for list="{{ cats }}" as="cat" hint-placeholder-count="5">
-        <div style="min-height:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px 6px; border-radius:10px; background:linear-gradient(180deg,rgba(42,47,168,.66),rgba(20,26,102,.72)); border:1px solid rgba(190,130,255,.7); box-shadow:0 0 12px rgba(150,90,255,.4); font-family:'Orbitron'; font-weight:700; font-size:clamp(10px,1.15vw,15px); letter-spacing:1px; color:#ffd447; text-transform:uppercase;">{{ cat.name }}</div>
+        <div data-cat="1" class="sgt-cat" style="min-height:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:8px 6px; border-radius:10px; background:linear-gradient(180deg,rgba(42,47,168,.66),rgba(20,26,102,.72)); border:1px solid rgba(190,130,255,.7); box-shadow:0 0 12px rgba(150,90,255,.4); font-family:'Orbitron'; font-weight:700; font-size:clamp(10px,1.15vw,15px); letter-spacing:1px; color:#ffd447; text-transform:uppercase;">{{ cat.name }}</div>
       </sc-for>
 
       <sc-for list="{{ boardCards }}" as="card" hint-placeholder-count="25">
-        <div style="position:relative; min-height:0;">
+        <div data-cell="{{ card.id }}" style="position:relative; min-height:0;">
           <sc-if value="{{ card.avail }}" hint-placeholder-val="{{ true }}">
             <div class="sgt-tile" onClick="{{ card.onOpen }}" style="--sd:{{ card.sd }}; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:12px; background:linear-gradient(160deg,rgba(27,71,196,.58),rgba(16,31,120,.66) 70%,rgba(26,20,112,.7)); border:2px solid rgba(110,205,255,.8); box-shadow:0 8px 20px rgba(0,0,0,.5), 0 0 14px rgba(60,170,255,.45), inset 0 0 22px rgba(50,130,255,.5); transition:transform .18s, box-shadow .18s, filter .18s;" style-hover="transform:translateY(-4px) scale(1.035); box-shadow:0 14px 30px rgba(20,80,200,.6), inset 0 0 26px rgba(60,150,255,.6); filter:brightness(1.12);">
               <span style="font-family:'Orbitron'; font-weight:900; font-size:clamp(20px,2.9vw,40px); background:linear-gradient(180deg,#fff2c2,#ffd447 60%,#e39c12); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 0 rgba(0,0,0,.2);"><span style="opacity:.75;">$</span>{{ card.value }}</span>
@@ -278,57 +411,62 @@ a:hover { color:#8be9ff; }
 
   <!-- ===== CARD MODAL ===== -->
   <sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(2,4,12,.82); backdrop-filter:blur(6px); animation:fadeIn .25s ease;">
-      <div style="position:relative; width:min(780px,95vw); max-height:92vh; overflow:auto; border-radius:22px; padding:34px 36px 30px; background:linear-gradient(160deg,#0c2159,#0a1230); border:1px solid rgba(100,180,255,.42); box-shadow:0 0 70px rgba(40,140,255,.35), inset 0 0 46px rgba(20,60,140,.4); animation:modalIn .35s cubic-bezier(.2,1.2,.3,1);">
-        <button onClick="{{ close }}" style="position:absolute; top:16px; right:16px; width:38px; height:38px; border-radius:10px; font-size:18px; color:#cfe4ff; background:rgba(255,255,255,.06); border:1px solid rgba(150,190,255,.25); cursor:pointer;" style-hover="background:rgba(255,80,80,.25);">✕</button>
+    <div class="sgq-ov" data-spin="{{ spinFlag }}">
+      <div class="sgq-panel" data-tone="{{ tone }}" data-phase="{{ phaseName }}" data-hot="{{ hotFlag }}" data-up="{{ upFlag }}" data-fating="{{ fateFlag }}" onClick="{{ skipReveal }}">
+        <div class="sgq-halo"></div>
+        <div class="sgq-scan"></div>
+        <button class="sgq-x" onClick="{{ close }}" aria-label="Close">✕</button>
+        <div class="sgq-in">
 
         <!-- QUESTION / ANSWER -->
         <sc-if value="{{ qPhase }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
-            <span style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:2px; color:#7fb2ff; text-transform:uppercase;">{{ modalCat }}</span>
-            <span style="font-family:'Orbitron'; font-weight:900; font-size:20px; color:#ffd447;">${{ modalValue }}</span>
-          </div>
-
-          <div style="display:flex; gap:26px; align-items:center; flex-wrap:wrap; justify-content:center;">
-            <div style="position:relative; width:150px; height:150px; flex:none;">
-              <svg width="150" height="150" viewBox="0 0 160 160">
-                <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="11"></circle>
+          <div class="sgq-head">
+            <span class="sgq-cat">{{ modalCat }}</span>
+            <div class="sgq-time">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="70" fill="rgba(4,10,40,.75)" stroke="rgba(255,255,255,.12)" stroke-width="11"></circle>
                 <circle cx="80" cy="80" r="70" fill="none" stroke="{{ ringColor }}" stroke-width="11" stroke-linecap="round" stroke-dasharray="{{ ringCirc }}" stroke-dashoffset="{{ ringOffset }}" transform="rotate(-90 80 80)" style="transition:stroke-dashoffset 1s linear, stroke .3s;"></circle>
               </svg>
-              <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Orbitron'; font-weight:900; font-size:56px; color:{{ ringColor }};">{{ timerNum }}</div>
+              <div class="sgq-num {{ numCls }}" style="color:{{ ringColor }};">{{ timerNum }}</div>
             </div>
+            <span class="sgq-val">${{ modalValue }}</span>
+          </div>
 
-            <div style="flex:1; min-width:260px;">
-              <sc-if value="{{ timeUp }}" hint-placeholder-val="{{ false }}">
-                <div style="font-family:'Orbitron'; font-weight:900; font-size:22px; letter-spacing:2px; color:#ff5a5a; margin-bottom:10px; animation:trapGlow 1s ease-in-out infinite;">⏱ TIME'S UP!</div>
-              </sc-if>
-              <div style="font-family:'Rajdhani'; font-weight:600; font-size:clamp(19px,2.6vw,27px); line-height:1.35; color:#eef4ff; text-wrap:pretty;">{{ modalPrompt }}</div>
-
-              <sc-if value="{{ showAnswerText }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top:16px; padding:16px 18px; border-radius:12px; background:rgba(53,214,255,.1); border:1px solid rgba(53,214,255,.4);">
-                  <div style="font-family:'Orbitron'; font-size:10px; letter-spacing:2px; color:#35d6ff; margin-bottom:6px;">ANSWER</div>
-                  <div style="font-family:'Rajdhani'; font-weight:700; font-size:clamp(17px,2.2vw,22px); line-height:1.35; color:#dff3ff;">{{ modalAnswer }}</div>
-                </div>
-              </sc-if>
+          <div class="sgq-q {{ wordCls }}" aria-label="{{ modalPrompt }}">
+            <div>
+              <sc-for list="{{ modalWords }}" as="w" hint-placeholder-count="8"><span class="w" style="animation-delay:{{ w.d }};">{{ w.t }}</span></sc-for>
             </div>
           </div>
 
-          <div style="display:flex; gap:10px; margin-top:26px; flex-wrap:wrap; justify-content:center;">
+          <div class="sgq-a" data-s="{{ gate }}">
+            <div class="sgq-al">ANSWER</div>
+            <div class="sgq-at">{{ modalAnswer }}</div>
+            <i class="sgq-gate l"></i><i class="sgq-gate r"></i><i class="sgq-beam"></i>
+            <div class="sgq-seal">
+              <sc-if value="{{ sealIdle }}" hint-placeholder-val="{{ true }}"><b>ANSWER</b></sc-if>
+              <sc-if value="{{ sealUp }}" hint-placeholder-val="{{ false }}"><b class="up">⏱ TIME'S UP!</b></sc-if>
+            </div>
+          </div>
+
+          <div class="sgq-act">
+            <div>
             <sc-if value="{{ canSwap }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ swapQuestion }}" style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:1px; color:#0d2317; background:linear-gradient(180deg,#9ff5c4,#34d17f); border:none; border-radius:11px; padding:13px 20px; cursor:pointer;" style-hover="filter:brightness(1.1); transform:translateY(-1px);">{{ swapLabel }}</button>
+              <button class="sgq-b new" onClick="{{ swapQuestion }}">{{ swapLabel }}</button>
             </sc-if>
             <sc-if value="{{ showQuestionOnly }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ revealAnswer }}" style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:1px; color:#04121f; background:linear-gradient(180deg,#7fe9ff,#26c0ff); border:none; border-radius:11px; padding:13px 22px; cursor:pointer;" style-hover="filter:brightness(1.1);">REVEAL ANSWER</button>
+              <button class="sgq-b rev {{ revCls }}" onClick="{{ revealAnswer }}"><i class="fill"></i><span class="lb">REVEAL ANSWER</span></button>
             </sc-if>
-            <button onClick="{{ awardT1 }}" style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:.5px; color:#eaf6ff; background:linear-gradient(180deg,#2f7bff,#134fbf); border:1px solid rgba(120,180,255,.5); border-radius:11px; padding:13px 20px; cursor:pointer;" style-hover="filter:brightness(1.12); transform:translateY(-1px);">{{ awardT1Label }}</button>
-            <button onClick="{{ awardT2 }}" style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:.5px; color:#f6ecff; background:linear-gradient(180deg,#a24bff,#6a1fc0); border:1px solid rgba(190,120,255,.5); border-radius:11px; padding:13px 20px; cursor:pointer;" style-hover="filter:brightness(1.12); transform:translateY(-1px);">{{ awardT2Label }}</button>
-            <button onClick="{{ noPoints }}" style="font-family:'Orbitron'; font-weight:700; font-size:13px; letter-spacing:.5px; color:#c8d4e8; background:rgba(255,255,255,.06); border:1px solid rgba(150,180,220,.3); border-radius:11px; padding:13px 20px; cursor:pointer;" style-hover="background:rgba(255,255,255,.12);">NO POINTS</button>
+            </div><div>
+            <button class="sgq-b t1 {{ a1Cls }}" onClick="{{ awardT1 }}">{{ awardT1Label }}</button>
+            <button class="sgq-b t2 {{ a2Cls }}" onClick="{{ awardT2 }}">{{ awardT2Label }}</button>
+            <button class="sgq-b" onClick="{{ noPoints }}">NO POINTS</button>
+            </div>
           </div>
         </sc-if>
 
         <!-- CREDIT A STUDENT -->
         <sc-if value="{{ creditPhase }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center; padding:10px 0 6px;">
+          <div class="sgq-z" style="text-align:center; padding:10px 0 6px;">
             <div style="font-family:'Orbitron'; font-size:10px; letter-spacing:2px; color:#7fb2ff; margin-bottom:8px;">WHO ANSWERED?</div>
             <div style="font-family:'Orbitron'; font-weight:900; font-size:clamp(20px,3.2vw,28px); color:#ffd447; margin-bottom:20px;">{{ creditTeamName }} · +{{ creditValue }}</div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:22px;">
@@ -345,8 +483,9 @@ a:hover { color:#8be9ff; }
 
         <!-- TRAP REVEAL -->
         <sc-if value="{{ trapPhase }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center; padding:14px 0 6px;">
-            <div style="font-size:64px; animation:trapShake 1.1s ease-in-out infinite;">⚡</div>
+          <div class="sgq-z" style="text-align:center; padding:14px 0 6px;">
+            <sc-if value="{{ fateIdle }}" hint-placeholder-val="{{ true }}"><div class="sgq-bolt">⚡</div></sc-if>
+            <sc-if value="{{ fating }}" hint-placeholder-val="{{ false }}"><div class="sgq-fate" aria-hidden="true">{{ fateFlicker }}</div></sc-if>
             <div style="font-family:'Orbitron'; font-weight:900; font-size:clamp(30px,6vw,54px); letter-spacing:4px; color:#ff3b3b; margin:8px 0; animation:trapGlow 1.2s ease-in-out infinite;">SITH TRAP!</div>
 
             <sc-if value="{{ trapChoiceIdle }}" hint-placeholder-val="{{ true }}">
@@ -383,14 +522,32 @@ a:hover { color:#8be9ff; }
 
         <!-- TRAP RESULT -->
         <sc-if value="{{ trapResultPhase }}" hint-placeholder-val="{{ false }}">
-          <div style="text-align:center; padding:12px 0 6px;">
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:110px; height:110px; border-radius:50%; font-family:'Orbitron'; font-weight:900; font-size:40px; color:#fff; background:radial-gradient(circle at 40% 35%, #ffd447, #e05a00); box-shadow:0 0 40px rgba(255,150,40,.6); margin-bottom:18px; animation:badgePop .5s cubic-bezier(.2,1.4,.4,1) both;">{{ trapBadge }}</div>
+          <div class="sgq-z" style="text-align:center; padding:12px 0 6px;">
+            <div style="display:inline-flex; align-items:center; justify-content:center; width:110px; height:110px; border-radius:50%; font-family:'Orbitron'; font-weight:900; font-size:40px; color:#fff; background:radial-gradient(circle at 40% 35%, #ffd447, #e05a00); box-shadow:0 0 40px rgba(255,150,40,.6); margin-bottom:18px; animation:badgePop .6s cubic-bezier(.2,1.4,.4,1) both;">{{ trapBadge }}</div>
             <div style="font-family:'Orbitron'; font-weight:900; font-size:clamp(20px,3.4vw,30px); letter-spacing:1px; color:#ffd447; line-height:1.25; margin-bottom:6px;">{{ trapText }}</div>
             <p style="font-family:'Rajdhani'; font-weight:600; font-size:16px; color:#bcd2f5; margin:6px auto 24px;">The scores have been updated.</p>
             <button onClick="{{ close }}" style="font-family:'Orbitron'; font-weight:700; font-size:14px; letter-spacing:2px; color:#04121f; background:linear-gradient(180deg,#7fe9ff,#26c0ff); border:none; border-radius:12px; padding:14px 40px; cursor:pointer;" style-hover="filter:brightness(1.1);">CONTINUE</button>
           </div>
         </sc-if>
 
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== POINTS WON ===== -->
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div class="sgt-toast {{ toastCls }}" role="status"><b>{{ toastPts }}</b><span>{{ toastName }}</span></div>
+  </sc-if>
+
+  <!-- ===== END OF THE GAME ===== -->
+  <sc-if value="{{ showFinale }}" hint-placeholder-val="{{ false }}">
+    <div class="sgf" role="dialog" aria-label="Final score">
+      <div class="sgf-w"><sc-if value="{{ hasWinner }}" hint-placeholder-val="{{ true }}"><small>WINNER</small></sc-if>{{ finaleTitle }}</div>
+      <div class="sgf-s"><span class="a">{{ t1Name }} · {{ t1Score }}</span><span class="b">{{ t2Name }} · {{ t2Score }}</span></div>
+      <div class="sgf-b">
+        <button class="sgq-b rev" onClick="{{ reset }}">PLAY AGAIN</button>
+        <button class="sgq-b" onClick="{{ closeFinale }}">SEE THE BOARD</button>
       </div>
     </div>
   </sc-if>
@@ -654,7 +811,7 @@ class Component extends DCLogic {
       });
     }
     this.stars = stars;
-    this.state = { intro: true, topic: "medical", topicLoading: null, topicError: null, cards, cats, level: startLevel, t1: { name: "Team 1", score: 0 }, t2: { name: "Team 2", score: 0 }, students1: [], students2: [], newS1: "", newS2: "", creditTeam: null, active: 1, open: null, phase: null, timer: this.dur(), timeUp: false, trapText: null, trapKind: null, trapBetLabel: null, trapChoice: null, wagerAmount: 100, wagerSpinning: false, wagerFlicker: null };
+    this.state = { intro: true, topic: "medical", topicLoading: null, topicError: null, cards, cats, level: startLevel, t1: { name: "Team 1", score: 0 }, t2: { name: "Team 2", score: 0 }, students1: [], students2: [], newS1: "", newS2: "", creditTeam: null, active: 1, open: null, phase: null, timer: this.dur(), timeUp: false, trapText: null, trapKind: null, trapBetLabel: null, trapChoice: null, wagerAmount: 100, wagerSpinning: false, wagerFlicker: null, revealing: false, fating: false, fateFlicker: "×2", toast: null, finale: false };
   }
 
   buildCards(level) {
@@ -681,8 +838,44 @@ class Component extends DCLogic {
 
   componentDidMount() {
     window.ECYRFx && window.ECYRFx.nav({ pos: 'tl', theme: "--nav-bg:rgba(8,20,64,.78);--nav-fg:#dff3ff;--nav-bd:rgba(110,200,255,.8);--nav-radius:10px;--nav-shadow:0 0 14px rgba(60,170,255,.55);--nav-hover:rgba(40,110,220,.9);--nav-font:Orbitron,sans-serif;--nav-track:1.5px;font-size:12px" });
+    this._deal = 0; window.__sgt = this; this.pushStage();
+    if (this.calm()) document.body.classList.add("sgt-calm");
+    this._onResize = () => this.fitPanel(); window.addEventListener("resize", this._onResize);
     this._trapIv = setInterval(() => this.shuffleTrapPositions(), this.props.trapShuffleSeconds ? this.props.trapShuffleSeconds * 1000 : 18000);
   }
+  componentDidUpdate() { this.pushStage(); this.fitPanel(); }
+
+  // The 3D arena (./sgt-stage3d.js) only draws: it gets the state after every change and a cue for each moment of the show.
+  stage() { const g = window.SGTStage; return g && g.on ? g : null; }
+  cue(name, data) { const g = this.stage(); if (g) g.cue(name, data); }
+  calm() {
+    if (this._calm == null) {
+      this._calm = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+      try { if (window.parent !== window && window.parent.document.documentElement.classList.contains("reduce-motion")) this._calm = true; } catch (e) { /* other origin */ }
+    }
+    return this._calm;
+  }
+  pushStage() {
+    const g = window.SGTStage; if (!g) return;
+    const s = this.state;
+    g.sync({ intro: s.intro, cards: s.cards, cats: s.cats, deal: this._deal, t1: s.t1, t2: s.t2, active: s.active, open: s.open, phase: s.phase, timer: s.timer, total: this.dur(), running: !!this._iv, timeUp: s.timeUp, revealing: !!s.revealing });
+  }
+  // Long questions get smaller letters instead of a scroll bar.
+  fitPanel() {
+    document.documentElement.style.setProperty("--z", Math.max(.8, Math.min(2.2, Math.min(innerWidth, innerHeight * 1.7778) / 1100)).toFixed(2)); // small panels grow with a projector
+    const s = this.state, box = document.querySelector(".sgq-in"); if (!box || !s.open) { this._fit = null; return; }
+    const card = s.cards.find(c => c.id === s.open);
+    const sig = [s.open, card && card.prompt, s.phase === "question" || s.phase === "answer", innerWidth, innerHeight].join();
+    if (sig === this._fit) return; this._fit = sig;
+    let k = 1; box.style.setProperty("--k", k);
+    while (k > .55 && box.scrollHeight > box.clientHeight + 1) { k -= .05; box.style.setProperty("--k", k.toFixed(2)); }
+  }
+  // Drops every pending step of the show (entrance, suspense, wheel).
+  settle() {
+    ["_openT", "_openS", "_rv", "_ft", "_wt"].forEach(k => { if (this[k]) { clearTimeout(this[k]); this[k] = null; } });
+    ["_ffiv", "_wiv"].forEach(k => { if (this[k]) { clearInterval(this[k]); this[k] = null; } });
+  }
+  isLast(id) { return this.state.cards.every(c => c.used || c.id === id); }
   shuffleTrapPositions() {
     if (this.state.open != null) return;
     this.setState(s => {
@@ -699,7 +892,7 @@ class Component extends DCLogic {
       return { cards };
     });
   }
-  componentWillUnmount() { this.stop(); if (this._wiv) clearInterval(this._wiv); if (this._trapIv) clearInterval(this._trapIv); }
+  componentWillUnmount() { this.stop(); this.settle(); window.removeEventListener("resize", this._onResize); if (this._wiv) clearInterval(this._wiv); if (this._trapIv) clearInterval(this._trapIv); }
 
   normalisePack(raw) {
     const contentByLevel = {}, altsByLevel = {};
@@ -737,7 +930,7 @@ class Component extends DCLogic {
     if (!this.contentByLevel[level] || level === this.state.level) return;
     this._ended = false;
     this.fx("select");
-    this.stop();
+    this.stop(); this._deal++;
     this.setState({ level, cards: this.buildCards(level), open: null, phase: null, timeUp: false, showWager: false });
   }
 
@@ -772,32 +965,41 @@ class Component extends DCLogic {
   }
   spinTrapBet() {
     const id = this.state.open;
-    const key = this.state.active === 1 ? "t1" : "t2";
+    const team = this.state.active, key = team === 1 ? "t1" : "t2";
     const amount = this.state.wagerAmount;
     if (!amount || amount <= 0 || this.state.wagerSpinning) return;
     this.fx("wagerConfirm");
     const combos = this.wagerCombos(amount);
     const labels = combos.map(c => (c.sign > 0 ? "+×" : "−×") + c.mult);
+    const index = Math.floor(Math.random() * combos.length); // every result has the same chance; the wheel stops on this one
+    const land = () => {
+      const chosen = combos[index];
+      const delta = Math.round(amount * chosen.mult) * chosen.sign;
+      const label = labels[index];
+      this.fx(chosen.sign > 0 ? "wagerWin" : "wagerLose");
+      if (chosen.sign > 0) this.fx("applause");
+      this.cue("wheelDone", { good: chosen.sign > 0, team });
+      this.checkEnd();
+      this.setState(s => {
+        const t = { ...s[key], score: Math.max(0, s[key].score + delta) };
+        const cards = s.cards.map(c => c.id === id ? { ...c, used: true } : c);
+        const text = `${s[key].name} bet ${amount} and the wheel landed on ${label}!  ${delta >= 0 ? "+" : ""}${delta} points.`;
+        return { [key]: t, cards, wagerSpinning: false, wagerFlicker: null, phase: "trapResult", trapKind: "bet", trapBetLabel: label, trapText: text };
+      });
+    };
     this.setState({ wagerSpinning: true, wagerFlicker: labels[0] });
+    if (this.stage()) {
+      const s = this.calm() ? 2 : 4.2;
+      this.cue("wheel", { labels, index, s, tick: () => this.fx("spinTick") });
+      this._wt = setTimeout(() => { this._wt = null; land(); }, s * 1000);
+      return;
+    }
     let ticks = 0;
     this._wiv = setInterval(() => {
       ticks++;
       this.fx("spinTick");
       this.setState({ wagerFlicker: labels[Math.floor(Math.random() * labels.length)] });
-      if (ticks > 16) {
-        clearInterval(this._wiv); this._wiv = null;
-        const chosen = combos[Math.floor(Math.random() * combos.length)];
-        const delta = Math.round(amount * chosen.mult) * chosen.sign;
-        const label = (chosen.sign > 0 ? "+×" : "−×") + chosen.mult;
-        this.fx(chosen.sign > 0 ? "wagerWin" : "wagerLose");
-        this.checkEnd();
-        this.setState(s => {
-          const t = { ...s[key], score: Math.max(0, s[key].score + delta) };
-          const cards = s.cards.map(c => c.id === id ? { ...c, used: true } : c);
-          const text = `${s[key].name} bet ${amount} and the wheel landed on ${label}!  ${delta >= 0 ? "+" : ""}${delta} points.`;
-          return { [key]: t, cards, wagerSpinning: false, wagerFlicker: null, phase: "trapResult", trapKind: "bet", trapBetLabel: label, trapText: text };
-        });
-      }
+      if (ticks > 16) { clearInterval(this._wiv); this._wiv = null; land(); }
     }, 100);
   }
 
@@ -805,29 +1007,41 @@ class Component extends DCLogic {
   fx(name, arg) { if (this.soundOn() && window.SGTAudio) window.SGTAudio.sfx(name, arg); }
   tension(v) { if (window.SGTAudio) window.SGTAudio.tension(v && this.soundOn()); }
   sfxOpen() { this.fx("question"); }
-  sfxBuzz() { this.tension(false); this.fx("timeup"); }
+  sfxBuzz() { this.tension(false); this.fx("timeup"); this.cue("timeup"); }
   sfxTrap() { this.fx("trapHit"); }
-  sfxTick() { this.tension(true); this.fx("tick"); }
-  // Final fanfare once every card on the board has been played.
+  sfxTick() { this.tension(true); this.fx("tick"); this.fx("heart"); }
+  // End of the game: once every card has been played (and the last result is closed) the winners get their ceremony.
   checkEnd() {
-    setTimeout(() => {
-      const cs = this.state.cards;
-      if (cs.length && cs.every(c => c.used)) {
-        if (!this._ended) { this._ended = true; this.fx("victory"); }
-      } else this._ended = false;
+    clearTimeout(this._endT);
+    this._endT = setTimeout(() => {
+      const s = this.state, cs = s.cards;
+      if (!cs.length || !cs.every(c => c.used)) { this._ended = false; return; }
+      if (this._ended || s.open != null || s.intro) return; // close() checks again when the result card goes away
+      this._ended = true; this.fx("victory"); this.fx("applause");
+      this.setState({ finale: true });
+      this.cue("finale", { win: s.t1.score === s.t2.score ? 0 : s.t1.score > s.t2.score ? 1 : 2, s1: s.t1.score, s2: s.t2.score });
     }, 1400);
   }
+  closeFinale() { this.fx("close"); this.setState({ finale: false }); this.cue("finaleEnd"); }
 
   open(id) {
     const card = this.state.cards.find(c => c.id === id);
-    if (!card || card.used) return;
-    if (card.isTrap) { this.sfxTrap(); this.setState({ open: id, phase: "trap", timeUp: false, trapText: null, trapKind: null, trapBetLabel: null, trapChoice: null }); return; }
-    this.fx("pick"); setTimeout(() => this.sfxOpen(), 160);
-    this.setState({ open: id, phase: "question", timer: this.dur(), timeUp: false });
-    this.start();
+    if (!card || card.used || this.state.open != null || this.state.finale) return;
+    this.settle(); this._wn = 0;
+    this.cue("pick", { id, trap: card.isTrap, total: this.dur() });
+    if (card.isTrap) { this.sfxTrap(); this.setState({ open: id, phase: "trap", timeUp: false, trapText: null, trapKind: null, trapBetLabel: null, trapChoice: null, fating: false, wagerSpinning: false }); return; }
+    const show = !!this.stage() && !this.calm();
+    this.fx("pick"); if (show) this.fx("fly");
+    this._openS = setTimeout(() => this.sfxOpen(), show ? 640 : 160);
+    this.setState({ open: id, phase: "question", timer: this.dur(), timeUp: false, revealing: false });
+    // The clock waits for the question to be on screen, so the entrance never takes thinking time away.
+    this._openT = setTimeout(() => this.start(), show ? 1650 : 900);
   }
   start() {
     this.stop();
+    if (this.state.phase !== "question" || this.state.revealing) return;
+    this.cue("clock", { total: this.dur() });
+    if (window.SGTAudio && window.SGTAudio.bed) window.SGTAudio.bed(true);
     this._iv = setInterval(() => {
       this.setState(s => {
         const n = s.timer - 1;
@@ -836,22 +1050,38 @@ class Component extends DCLogic {
         return { timer: n };
       });
     }, 1000);
+    this.pushStage();
   }
-  stop() { if (this._iv) { clearInterval(this._iv); this._iv = null; } this.tension(false); }
+  stop() { if (this._iv) { clearInterval(this._iv); this._iv = null; } this.tension(false); if (window.SGTAudio && window.SGTAudio.bed) window.SGTAudio.bed(false); }
   swapQuestion() {
     const id = this.state.open;
+    this.stop(); this.settle(); this._wn = (this._wn || 0) + 1;
     this.setState(s => {
       const cards = s.cards.map(c => {
         if (c.id !== id || !c.variants || c.variants.length < 2) return c;
         const vi = (c.vi + 1) % c.variants.length;
         return { ...c, vi, prompt: c.variants[vi].p, answer: c.variants[vi].a };
       });
-      return { cards, phase: "question", timer: this.dur(), timeUp: false };
+      return { cards, phase: "question", timer: this.dur(), timeUp: false, revealing: false };
     });
-    this.fx("swap");
-    this.start();
+    this.fx("swap"); this.cue("swap");
+    this._openT = setTimeout(() => this.start(), this.calm() ? 0 : 750);
   }
-  revealAnswer() { this.stop(); this.fx("answer"); this.setState({ phase: "answer" }); }
+  // Suspense first (lights gather, the gate shakes), then the answer. A second click, on the button or on the panel, skips it.
+  revealAnswer() {
+    if (this.state.revealing) return this.showAnswer();
+    this.stop(); this.settle();
+    if (this.calm()) { this.setState({ revealing: true }); return this.showAnswer(); }
+    this.fx("drumroll"); this.cue("suspense", { s: 1.5 });
+    this.setState({ revealing: true });
+    this._rv = setTimeout(() => this.showAnswer(), 1500);
+  }
+  showAnswer() {
+    this.settle(); if (this.state.phase !== "question") return;
+    if (window.SGTAudio && window.SGTAudio.hush) window.SGTAudio.hush();
+    this.fx("answer"); this.fx("burst"); this.cue("reveal");
+    this.setState({ phase: "answer", revealing: false });
+  }
   addStudent(team) {
     const k = team === 1 ? "students1" : "students2";
     const nk = team === 1 ? "newS1" : "newS2";
@@ -867,14 +1097,18 @@ class Component extends DCLogic {
     this.setState(s => ({ [k]: s[k].filter(st => st.name !== name) }));
   }
   award(team) {
+    this.settle(); this.stop();
     this.fx("correct");
     const k = team === 1 ? "students1" : "students2";
-    if (this.state[k].length) { this.stop(); this.setState({ phase: "credit", creditTeam: team }); return; }
+    if (this.state[k].length) { this.cue("credit", { team }); this.setState({ phase: "credit", creditTeam: team, revealing: false }); return; }
     this.finishAward(team, null);
   }
   finishAward(team, name) {
-    const id = this.state.open;
-    this.stop();
+    const id = this.state.open, card0 = this.state.cards.find(c => c.id === id);
+    if (!card0) return;
+    this.stop(); this.settle();
+    this.cue("win", { team, points: card0.value, last: this.isLast(id) }); this.fx("applause");
+    clearTimeout(this._toastT); this._toastT = setTimeout(() => this.setState({ toast: null }), 1750);
     this.setState(s => {
       const card = s.cards.find(c => c.id === id);
       const key = team === 1 ? "t1" : "t2";
@@ -882,21 +1116,40 @@ class Component extends DCLogic {
       const t = { ...s[key], score: s[key].score + card.value };
       const roster = name ? s[sk].map(st => st.name === name ? { ...st, answers: st.answers + 1 } : st) : s[sk];
       const cards = s.cards.map(c => c.id === id ? { ...c, used: true } : c);
-      return { [key]: t, [sk]: roster, cards, open: null, phase: null, timeUp: false, creditTeam: null, active: team === 1 ? 2 : 1 };
+      return { [key]: t, [sk]: roster, cards, open: null, phase: null, timeUp: false, revealing: false, creditTeam: null, active: team === 1 ? 2 : 1, toast: { team, pts: "+" + card.value, name: name || t.name } };
     });
-    setTimeout(() => this.fx("turn"), 650); this.checkEnd();
+    setTimeout(() => this.fx("turn"), 1500); this.checkEnd();
   }
   noPoints() {
     const id = this.state.open;
-    this.stop(); this.fx("wrong"); setTimeout(() => this.fx("turn"), 750); this.checkEnd();
-    this.setState(s => ({ cards: s.cards.map(c => c.id === id ? { ...c, used: true } : c), open: null, phase: null, timeUp: false, active: s.active === 1 ? 2 : 1 }));
+    this.stop(); this.settle(); this.cue("fail", { last: this.isLast(id) });
+    this.fx("wrong"); setTimeout(() => this.fx("turn"), 1000); this.checkEnd();
+    this.setState(s => ({ cards: s.cards.map(c => c.id === id ? { ...c, used: true } : c), open: null, phase: null, timeUp: false, revealing: false, active: s.active === 1 ? 2 : 1 }));
   }
-  close() { this.stop(); this.fx("close"); if (this._wiv) { clearInterval(this._wiv); this._wiv = null; } this.setState({ open: null, phase: null, timeUp: false, trapChoice: null }); }
+  close() {
+    const played = this.state.phase === "trapResult";
+    this.stop(); this.settle(); this.fx("close");
+    if (played) this.cue("done", { last: this.state.cards.every(c => c.used) }); else this.cue("cancel");
+    this.setState({ open: null, phase: null, timeUp: false, trapChoice: null, revealing: false, fating: false, wagerSpinning: false, wagerFlicker: null });
+    if (played) this.checkEnd();
+  }
   revealFate() {
+    if (this.state.fating) return;
+    const faces = ["×2", "×3", "⇄"];
+    if (this.calm()) return this.settleFate();
+    this.fx("drumroll"); this.cue("fate", { s: 1.5 });
+    this.setState({ fating: true, fateFlicker: faces[0] });
+    let i = 0; this._ffiv = setInterval(() => { i++; this.setState({ fateFlicker: faces[i % 3] }); }, 110);
+    this._ft = setTimeout(() => this.settleFate(), 1500);
+  }
+  settleFate() {
+    this.settle(); if (this.state.phase !== "trap") return;
     const id = this.state.open;
     const kinds = ["x2", "x3", "steal"];
     const kind = kinds[Math.floor(Math.random() * kinds.length)];
-    this.fx(kind === "steal" ? "steal" : "double");
+    const rival = this.state.active === 1 ? this.state.t2 : this.state.t1;
+    this.fx(kind === "steal" ? "steal" : "double"); this.fx("burst");
+    this.cue("fateDone", { kind: kind === "steal" && rival.score <= 0 ? "x1" : kind, team: this.state.active });
     this.checkEnd();
     this.setState(s => {
       const aKey = s.active === 1 ? "t1" : "t2", oKey = s.active === 1 ? "t2" : "t1";
@@ -906,13 +1159,14 @@ class Component extends DCLogic {
       else if (kind === "x3") { const g = cardVal * 3; text = `${a.name} wins TRIPLE the card value: +${g} points.`; a.score += g; }
       else { const amt = Math.min(this.stealAmt(), o.score); if (amt <= 0) { const g = cardVal; text = `${o.name} has nothing to steal — ${a.name} takes +${g} points instead.`; a.score += g; } else { text = `${a.name} STEALS ${amt} points from ${o.name}!`; a.score += amt; o.score -= amt; } }
       const cards = s.cards.map(c => c.id === id ? { ...c, used: true } : c);
-      return { [aKey]: a, [oKey]: o, cards, phase: "trapResult", trapText: text, trapKind: kind };
+      return { [aKey]: a, [oKey]: o, cards, phase: "trapResult", trapText: text, trapKind: kind, fating: false };
     });
   }
   reset() {
-    this.stop(); this.fx("reset"); this._ended = false;
-    if (this._wiv) { clearInterval(this._wiv); this._wiv = null; }
-    this.setState(s => ({ cards: this.buildCards(s.level), t1: { ...s.t1, score: 0 }, t2: { ...s.t2, score: 0 }, students1: s.students1.map(st => ({ ...st, answers: 0 })), students2: s.students2.map(st => ({ ...st, answers: 0 })), creditTeam: null, active: 1, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, wagerFlicker: null }));
+    const ending = this.state.finale;
+    this.stop(); this.settle(); clearTimeout(this._endT); this.fx("reset"); this._ended = false; this._deal++;
+    if (ending) this.cue("finaleEnd"); else if (this.state.open != null) this.cue("cancel");
+    this.setState(s => ({ cards: this.buildCards(s.level), t1: { ...s.t1, score: 0 }, t2: { ...s.t2, score: 0 }, students1: s.students1.map(st => ({ ...st, answers: 0 })), students2: s.students2.map(st => ({ ...st, answers: 0 })), creditTeam: null, active: 1, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, wagerFlicker: null, revealing: false, fating: false, toast: null, finale: false }));
   }
   setActive(t) { if (t !== this.state.active) this.fx("turn"); this.setState({ active: t }); }
   begin() {
@@ -922,7 +1176,7 @@ class Component extends DCLogic {
   }
   openShare() { this.setState({ shareOpen: true }); }
   closeShare() { this.setState({ shareOpen: false }); }
-  menu() { this.stop(); window.ECYRFx && window.ECYRFx.show(true); this.setState({ intro: true, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false }); }
+  menu() { this.stop(); this.settle(); window.ECYRFx && window.ECYRFx.show(true); this.setState({ intro: true, open: null, phase: null, timeUp: false, trapChoice: null, wagerSpinning: false, revealing: false, fating: false, toast: null, finale: false }); }
   setName(t, v) { const k = t === 1 ? "t1" : "t2"; this.setState(s => ({ [k]: { ...s[k], name: v } })); }
 
   renderVals() {
@@ -946,6 +1200,19 @@ class Component extends DCLogic {
       begin: () => this.begin(), games: () => { this.stop(); window.ECYRFx ? window.ECYRFx.exit() : (location.href = '/games'); }, reset: () => this.reset(), menu: () => this.menu(),
       setT1: () => this.setActive(1), setT2: () => this.setActive(2),
       onName1: (e) => this.setName(1, e.target.value), onName2: (e) => this.setName(2, e.target.value),
+      spinFlag: s.wagerSpinning ? "1" : "0",
+      tone: s.phase === "trap" || (s.phase === "trapResult" && s.trapKind === "bet" && String(s.trapBetLabel)[0] !== "+") ? "trap" : s.phase === "trapResult" ? "win" : "q", phaseName: s.phase || "",
+      hotFlag: s.phase === "question" && s.timer <= 5 ? "1" : "0", upFlag: s.phase === "question" && s.timeUp ? "1" : "0", fateFlag: s.fating ? "1" : "0",
+      numCls: s.phase === "question" && s.timer <= 5 && s.timer > 0 ? (s.timer % 2 ? "hota" : "hotb") : "",
+      wordCls: (this._wn || 0) % 2 ? "b" : "a",
+      modalWords: (() => { if (!open) return []; const ws = String(open.prompt).split(" "), st = Math.min(.045, .6 / ws.length), base = this.stage() && !this._wn ? .95 : .12; return ws.map((t, i) => ({ t: t + " ", d: (base + i * st).toFixed(3) + "s" })); })(),
+      gate: s.phase === "answer" ? "open" : s.revealing ? "charge" : "shut",
+      sealIdle: !s.timeUp, sealUp: !!s.timeUp, revCls: s.revealing ? "go" : "",
+      skipReveal: (e) => { if (this.state.revealing && !(e.target.closest && e.target.closest("button"))) this.showAnswer(); },
+      fating: !!s.fating, fateIdle: !s.fating, fateFlicker: s.fateFlicker,
+      hasToast: !!s.toast, toastCls: s.toast ? "t" + s.toast.team : "", toastPts: s.toast ? s.toast.pts : "", toastName: s.toast ? s.toast.name : "",
+      showFinale: !!s.finale, closeFinale: () => this.closeFinale(),
+      finaleTitle: s.t1.score === s.t2.score ? "IT'S A TIE!" : (s.t1.score > s.t2.score ? s.t1.name : s.t2.name), hasWinner: s.t1.score !== s.t2.score,
       isOpen: !!open,
       modalCat: open ? open.catName : "", modalValue: open ? open.value : "",
       modalPrompt: open ? open.prompt : "", modalAnswer: open ? open.answer : "",
@@ -1003,6 +1270,7 @@ class Component extends DCLogic {
         });
       })(),
       awardT1: () => this.award(1), awardT2: () => this.award(2),
+      a1Cls: s.active === 1 ? "act" : "", a2Cls: s.active === 2 ? "act" : "",
       awardT1Label: `✓ ${s.t1.name}  +${open ? open.value : 0}`,
       awardT2Label: `✓ ${s.t2.name}  +${open ? open.value : 0}`,
       noPoints: () => this.noPoints(), close: () => this.close(), revealFate: () => this.revealFate(),
@@ -1136,7 +1404,9 @@ class Component extends DCLogic {
     g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,6,22,.04)'); g.addColorStop(.25, 'rgba(4,6,22,.12)'); g.addColorStop(1, 'rgba(4,6,22,.16)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
-  function start() { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  var off = false;
+  window.SGTBg = { stop: function () { off = true; cv.style.display = 'none'; stop(); }, start: function () { off = false; cv.style.display = ''; start(); } };
+  function start() { if (!raf && !off && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
   function init() {
     document.body.appendChild(cv); resize(); nextComet = 2 + R() * 3; nextShip = 8 + R() * 10; start();
@@ -1145,6 +1415,21 @@ class Component extends DCLogic {
     if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) { stop(); frame(performance.now()); stop(); } else start(); });
   }
   if (document.body) init(); else addEventListener('DOMContentLoaded', init);
+})();
+</script>
+<script>
+/* Cover in depth: the layers of the artwork slide against each other with the pointer and a slow drift. */
+(function () {
+  var x = 0, y = 0, sx = 0, sy = 0, last = 0;
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; x = e.clientX / innerWidth * 2 - 1; y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  function tick(t) {
+    requestAnimationFrame(tick);
+    if (t - last < 30 || document.hidden) return; last = t;
+    var st = document.querySelector('.sg-stage'); if (!st || document.body.classList.contains('sgt-calm')) return;
+    sx += (x * .75 + Math.sin(t / 2600) * .45 - sx) * .07; sy += (y * .75 + Math.cos(t / 3300) * .4 - sy) * .07;
+    st.style.setProperty('--mx', sx.toFixed(3)); st.style.setProperty('--my', sy.toFixed(3));
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

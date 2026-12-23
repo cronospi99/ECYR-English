@@ -1,7 +1,7 @@
 /* Star Galactic Trivia - procedural sci-fi soundtrack + effects (Web Audio, no audio files, original material).
    Same approach as the other class games (_arcade/loopmusic.js): a look-ahead step sequencer, a round music button,
    a persistent on/off choice and start-on-first-gesture. Adds: tension layer, ducking under effects, sfx bank.
-   API: SGTAudio.sfx(name, arg) | SGTAudio.tension(bool) | SGTAudio.play()/stop() | SGTAudio.isOn() | SGTAudio.log */
+   API: SGTAudio.sfx(name, arg) | SGTAudio.tension(bool) | SGTAudio.bed(bool) thinking music | SGTAudio.hush() cuts the drum roll | SGTAudio.play()/stop() | SGTAudio.isOn() | SGTAudio.log */
 (function () {
   'use strict';
   var KEY = 'sgt:music';
@@ -26,6 +26,11 @@
     'G5 . . . - - E5 . G5 . . . C6 . . . ' +
     'B5 . . . G5 . E5 . - - - - - - - -').split(' ');
 
+  // Thinking music: while a question is on the clock the melody steps back and a low pulse with a slow, rising line comes in.
+  var bedOn = false, bedBus = null, rollBus = null;
+  var BED = ['A2', 'A2', 'C3', 'A2', 'A2', 'A2', 'B2', 'G2', 'F2', 'F2', 'A2', 'F2', 'E2', 'E2', 'G#2', 'B2'];
+  var RISE = ['A4', 'B4', 'C5', 'D#5', 'E5', 'D#5', 'C5', 'B4'];
+
   function init() {
     if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -37,6 +42,7 @@
     musicBus = ctx.createGain(); musicBus.gain.value = 0.5; musicBus.connect(master);
     sfxBus = ctx.createGain(); sfxBus.gain.value = 0.9; sfxBus.connect(master);
     tensionBus = ctx.createGain(); tensionBus.gain.value = 0; tensionBus.connect(master);
+    bedBus = ctx.createGain(); bedBus.gain.value = bedOn ? 1 : 0; bedBus.connect(master);
     // slow space echo for the arpeggio
     var d = ctx.createDelay(1); d.delayTime.value = 60 / BPM * 0.75;
     var fb = ctx.createGain(); fb.gain.value = 0.35;
@@ -111,10 +117,15 @@
       // arpeggio on 8th notes, with space echo
       if (s16 % 2 === 0) {
         var an = chord[ARP[(s16 / 2) % 8]], hi = s16 % 8 === 6 ? 12 : 0;
-        tone(hz(midi(an) + 12 + hi), t, six * 1.8, 'square', 0.03, { bus: musicBus, lp: 2200, echo: 0.55 });
+        tone(hz(midi(an) + 12 + hi), t, six * 1.8, 'square', bedOn ? 0.012 : 0.03, { bus: musicBus, lp: 2200, echo: 0.55 });
+      }
+      if (bedOn) {
+        if (s16 % 2 === 0) tone(F(BED[(bar * 4 + s16 / 4 | 0) % 16]), t, six * 1.5, 'sawtooth', s16 % 4 ? 0.035 : 0.075, { bus: bedBus, lp: 380 });
+        if (s16 === 0) tone(F(RISE[(Math.floor(step / 16)) % 8]), t, six * 15, 'triangle', 0.045, { bus: bedBus, attack: 0.5, echo: 0.6 });
+        if (s16 === 0 || s16 === 3) kick(t, s16 ? 0.16 : 0.26, bedBus);
       }
       // lead
-      var l = LEAD[i];
+      var l = bedOn ? null : LEAD[i];
       if (l && l !== '-' && l !== '.') {
         var n = 1; while (LEAD[(i + n) % 64] === '.') n++;
         tone(F(l), t, six * n * 0.95, 'triangle', 0.075, { bus: musicBus, attack: 0.03, echo: 0.5 });
@@ -149,6 +160,14 @@
     var t = ctx.currentTime;
     tensionBus.gain.cancelScheduledValues(t); tensionBus.gain.setTargetAtTime(v ? 1 : 0, t, v ? 0.4 : 0.15);
   }
+
+  function setBed(v) {
+    v = !!v; if (v === bedOn) return;
+    bedOn = v; log.push({ name: v ? 'bedOn' : 'bedOff', at: Date.now() });
+    if (!ctx) return;
+    var t = ctx.currentTime; bedBus.gain.cancelScheduledValues(t); bedBus.gain.setTargetAtTime(v ? 1 : 0, t, v ? 0.5 : 0.12);
+  }
+  function hush() { if (ctx && rollBus) { var t = ctx.currentTime; rollBus.gain.cancelScheduledValues(t); rollBus.gain.setTargetAtTime(0, t, 0.03); rollBus = null; } }
 
   // Music goes down under effects and comes back after them.
   function duck(dur, depth) {
@@ -227,6 +246,32 @@
       arpUp(['E3', 'F3', 'E3', 'D#3'], t, 0.09, 'square', 0.07, 0.12, 0); noise(t + 0.3, 0.3, 0.1, { f: 4000, to: 500, type: 'bandpass' });
       tone(F('B4'), t + 0.4, 0.25, 'sawtooth', 0.07, { to: 160, lp: 1500 }); return 0.9;
     },
+    // ---- the show (Dec 2026): camera flight, heartbeat, drum roll, impact, applause
+    fly: function (t) { // the camera drops to the stage and the lamps of the clock light up one after another
+      noise(t, 0.95, 0.2, { f: 2600, to: 240, type: 'bandpass', q: 0.9, attack: 0.25 });
+      tone(420, t, 0.8, 'sine', 0.09, { to: 70 });
+      for (var i = 0; i < 12; i++) tone(F('A3') * Math.pow(2, i / 12), t + 0.62 + i * 0.07, 0.09, 'triangle', 0.028 + i * 0.002, { echo: 0.2 });
+      return 1.4;
+    },
+    heart: function (t) { [0, 0.17].forEach(function (d, i) { tone(62, t + d, 0.2, 'sine', i ? 0.26 : 0.38, { to: 38 }); }); return 0.4; },
+    drumroll: function (t) { // 1.5 s: toms that get closer and louder over a rising note
+      hush(); var b = rollBus = ctx.createGain(); b.gain.value = 1; b.connect(sfxBus);
+      var p = 0, k; while (p < 1.42) { k = p / 1.42; tone(110 + k * 45, t + p, 0.12, 'sine', 0.10 + k * 0.22, { to: 62, bus: b }); noise(t + p, 0.05, 0.03 + k * 0.08, { f: 900, type: 'bandpass', bus: b }); p += 0.115 - k * 0.068; }
+      tone(110, t, 1.5, 'sawtooth', 0.075, { to: 440, attack: 1.0, lp: 1300, bus: b }); tone(165, t, 1.5, 'sawtooth', 0.05, { to: 660, attack: 1.1, lp: 1600, bus: b });
+      noise(t, 1.5, 0.12, { f: 400, to: 7000, type: 'bandpass', attack: 1.35, bus: b });
+      return 1.5;
+    },
+    burst: function (t) { // the lights open
+      kick(t, 1, sfxBus); tone(52, t, 0.9, 'sine', 0.35, { to: 34 }); noise(t, 0.9, 0.16, { f: 5200, attack: 0.004 });
+      ['A4', 'C#5', 'E5', 'A5'].forEach(function (n, i) { tone(F(n), t + 0.02 * i, 1.2, 'triangle', 0.055, { echo: 0.5 }); });
+      return 1.0;
+    },
+    applause: function (t) { // a crowd: many short claps, a few whistles
+      for (var i = 0; i < 70; i++) { var q = Math.random(), d = Math.pow(q, 0.8) * 1.9; noise(t + d, 0.035 + Math.random() * 0.03, 0.05 * (1 - q * 0.75), { f: 900 + Math.random() * 1900, type: 'bandpass', q: 1.6 }); }
+      noise(t, 1.9, 0.035, { f: 1500, type: 'bandpass', attack: 0.25 });
+      [0.15, 0.62].forEach(function (d, i) { tone(1500 + i * 260, t + d, 0.32, 'sine', 0.018, { to: 2300 + i * 200, attack: 0.06 }); });
+      return 1.6;
+    },
     turn: function (t) { tone(F('E5'), t, 0.1, 'sine', 0.09); tone(F('A5'), t + 0.1, 0.22, 'sine', 0.09, { echo: 0.25 }); return 0.4; },
     close: function (t) { tone(600, t, 0.12, 'triangle', 0.07, { to: 300 }); return 0.2; },
     reset: function (t) { noise(t, 0.5, 0.15, { f: 6000, to: 300, type: 'bandpass' }); tone(600, t, 0.5, 'sawtooth', 0.06, { to: 90, lp: 1800 }); return 0.7; },
@@ -239,7 +284,7 @@
       return 3.0;
     }
   };
-  var DUCK = { start: 0.15, trapHit: 0.2, timeup: 0.25, victory: 0.12, correct: 0.4, wrong: 0.4, double: 0.3, question: 0.5, wagerWin: 0.4, wagerLose: 0.4, wagerConfirm: 0.5, steal: 0.45, wagerUp: 0.6, answer: 0.6, reset: 0.5, swap: 0.6, turn: 0.7 };
+  var DUCK = { start: 0.15, trapHit: 0.2, timeup: 0.25, victory: 0.12, correct: 0.4, wrong: 0.4, double: 0.3, question: 0.5, fly: 0.35, drumroll: 0.12, burst: 0.3, applause: 0.45, heart: 0.85, wagerWin: 0.4, wagerLose: 0.4, wagerConfirm: 0.5, steal: 0.45, wagerUp: 0.6, answer: 0.6, reset: 0.5, swap: 0.6, turn: 0.7 };
 
   function sfx(name, arg) {
     var fn = FX[name];
@@ -297,7 +342,7 @@
   });
 
   window.SGTAudio = {
-    play: play, stop: stop, isOn: function () { return on; }, sfx: sfx, tension: setTension,
+    play: play, stop: stop, isOn: function () { return on; }, sfx: sfx, tension: setTension, bed: setBed, hush: hush,
     log: log, names: Object.keys(FX)
   };
 })();
