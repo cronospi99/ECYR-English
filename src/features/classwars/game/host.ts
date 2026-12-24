@@ -3,14 +3,19 @@
    one broadcast snapshot every 100 ms (+ urgent events), question batches on demand. */
 import { Relay, type Envelope } from '@/lib/relay';
 import { awardGamePoints, type Award } from '@/features/cards/api';
-import { SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, portalCount, sideView, type Game } from './constants';
+import { ANSWER_ENERGY, SNAP_EVERY, TICK_MS, byteToAim, BASE_SPEED, boxCount, lerp, mapSize, portalCount, sideView, type Game } from './constants';
 import type { RenderSource, RP } from './client';
 import { CHAR_IDS, UPGRADES } from './defs';
-import { Sim, type Ev, type SimPlayer } from './sim';
+import { Sim, type Ev, type SimPlayer, type SimSettings } from './sim';
 import { botThink, BOT_NAMES } from './bots';
 import { VisualWorld } from './vis';
-import { curriculumQuestions, pickKey, shuffle, shuffleOptions, validPick, type Pick, type Q } from './questions';
+import { curriculumQuestions, pickKey, seeded, shuffle, shuffleOptions, validPick, type Pick, type Q } from './questions';
 import { resolve } from './map';
+import { climbFloors } from './climb';
+import { EXAM_GOAL, EXAM_MS } from './day';
+import { choose, hardness, loadPast, makeReport, mood, note, remember, savePast, type Past, type QStat, type Recent, type Report } from './learn';
+import { saveReport } from './reports';
+import { clearMatch, writeMatch, writeQuestions } from './save';
 
 export interface HostConfig {
   code: string;
@@ -18,6 +23,8 @@ export interface HostConfig {
   durationMin: number;
   /** Energy every player starts with. */
   startEnergy: number;
+  /** Energy every correct answer gives (before upgrades). */
+  answerEnergy?: number;
   goal: number;
   maxPlayers: number;
   questions: Q[];
@@ -28,6 +35,10 @@ export interface HostConfig {
   game?: Game;
   teams?: number;
   botLevel?: number;
+  /** School-day moments (recess, pop quiz, class change, final bell). On unless the teacher turns it off. */
+  day?: boolean;
+  /** The teacher's account (their unfinished match is kept in this browser). */
+  owner?: string;
   /** Course questions: each student answers only the level + unit they (or the teacher) chose. */
   perStudent?: boolean;
 }
@@ -37,6 +48,19 @@ export interface Result {
   idx: number; name: string; char: number; dia: number; correct: number; wrong: number; kos: number; deaths: number;
   boxes: number; streak: number; place: number; points: number; bot: boolean; guest: boolean; peer: string | null; team: number;
 }
+
+/** The pop quiz on the projector. */
+export interface HostExam { q: Q; until: number; ms: number; answers: Map<number, boolean>; bots: Map<number, number>; result: null | { right: number; total: number; prize: boolean; resumeAt: number } }
+interface Bag { order: number[]; pos: number; served: number[] }
+/** What a reload of the teacher's page needs to go on with the match. */
+export interface HostState {
+  seed: number; salt: number; settings: SimSettings; portals: number; size: number; sim: ReturnType<Sim['dump']>;
+  peers: [string, number][]; picks: [number, Pick][]; bags: [number, Bag][]; barred: string[]; stats: QStat[]; recent: [number, Recent][];
+}
+const SAVE_EVERY = 5000;
+
+/** How long the pop quiz's result stays before the match goes on. */
+const EXAM_SHOW_MS = 5000;
 
 const BATCH = 8;
 const salt = () => Math.floor(Math.random() * 1000);
@@ -67,6 +91,8 @@ export class HostSession {
   seed = Math.floor(Math.random() * 1e9);
   salt = salt();
   results: Result[] = [];
+  exam: HostExam | null = null;
+  private examUsed = new Set<Q>();
   winner = -1;
   version = 0;
   private listeners = new Set<() => void>();
@@ -75,6 +101,17 @@ export class HostSession {
   /** Question pools per level:unit (loaded on demand) and the pick of each player in the match. */
   private pools = new Map<string, Promise<Q[]>>();
   private picks = new Map<number, Pick>();
+  /** Phones the teacher sent out during the match. */
+  private barred = new Set<string>();
+  /** Bags of a match that was picked up again, until their questions are loaded. */
+  private oldBags = new Map<number, Bag>();
+  /** How the class is doing with every question, and each student's last answers. */
+  stats = new Map<string, QStat>();
+  private recent = new Map<number, Recent>();
+  private past: Past = {};
+  report: Report | null = null;
+  private savedAt = 0;
+  private onHide = () => this.save();
   private stopTick: (() => void) | null = null;
   private acc = 0;
   private last = 0;
@@ -89,10 +126,47 @@ export class HostSession {
     this.off = this.relay.on((e) => this.onMessage(e));
   }
 
+  /** Pick up a match saved by this browser. It comes back paused, and the phones join by themselves. */
+  static resume(cfg: HostConfig, st: HostState): HostSession {
+    const h = new HostSession(cfg);
+    h.seed = st.seed; h.salt = st.salt;
+    const sim = new Sim(st.seed, st.settings);
+    sim.restore(st.sim);
+    for (const p of sim.players) if (!p.bot) { p.connected = false; p.inQuiz = false; }
+    h.sim = sim;
+    h.peerIdx = new Map(st.peers);
+    h.picks = new Map(st.picks);
+    h.oldBags = new Map(st.bags);
+    h.barred = new Set(st.barred);
+    h.stats = new Map(st.stats.map((x) => [x.q, x]));
+    h.recent = new Map(st.recent);
+    h.begin();
+    h.phase = 'paused';
+    for (const peer of h.peerIdx.keys()) h.sendStart(peer);
+    return h;
+  }
+
+  /** The match as it is now, for `resume`. */
+  state(): HostState {
+    const sim = this.sim!;
+    const bags = new Map(this.oldBags);
+    for (const [i, b] of this.qBags) bags.set(i, { order: b.order, pos: b.pos, served: [...b.served] });
+    return { seed: this.seed, salt: this.salt, settings: sim.settings, portals: sim.map.burrows.length, size: sim.map.size, sim: sim.dump(), peers: [...this.peerIdx], picks: [...this.picks], bags: [...bags], barred: [...this.barred], stats: [...this.stats.values()], recent: [...this.recent] };
+  }
+  private save() {
+    if (this.cfg.demo || !this.cfg.owner || !this.sim || (this.phase !== 'playing' && this.phase !== 'paused')) return;
+    this.savedAt = performance.now();
+    const { questions: _, ...cfg } = this.cfg;
+    void _;
+    writeMatch({ v: 1, at: Date.now(), owner: this.cfg.owner, cfg, state: this.state() });
+  }
+
   subscribe(fn: () => void) { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; }
   private bump() { this.version++; this.listeners.forEach((f) => f()); }
 
   close() {
+    this.save();
+    if (typeof removeEventListener === 'function') removeEventListener('pagehide', this.onHide);
     this.stopTick?.();
     this.off();
     this.relay.close();
@@ -123,6 +197,22 @@ export class HostSession {
     this.lobbyChanged();
   }
 
+  /** Send a player out in the middle of the match; that phone (or account) stays out. */
+  expel(idx: number) {
+    const p = this.sim?.players[idx];
+    if (!p || p.bot || p.out) return;
+    this.sim!.expel(p);
+    for (const [peer, i] of this.peerIdx) if (i === idx) { this.barred.add(peer); this.relay.send({ k: 'kick' }, peer); }
+    this.bump();
+  }
+
+  /** Teacher's "+1 minute". */
+  addMinute() {
+    if (!this.sim || this.phase === 'ended') return;
+    this.sim.addTime(60000);
+    this.flush();
+  }
+
   private onMessage(env: Envelope) {
     const d = env.d;
     if (env.f === '_sys') {
@@ -141,6 +231,11 @@ export class HostSession {
     }
     if (!d || typeof d !== 'object') return;
     const peer = env.f;
+    // Any message proves the player is here (a late "left" notice from an old connection may have
+    // arrived after they came back).
+    const here = this.player(peer);
+    if (here?.out) return void (d.k === 'hello' && this.relay.send({ k: 'kick' }, peer));
+    if (here && !here.connected && d.k !== 'hello') { here.connected = true; this.bump(); }
     switch (d.k) {
       case 'hello': {
         const name = String(d.name ?? '').trim().slice(0, 24) || 'Jugador';
@@ -152,7 +247,8 @@ export class HostSession {
           this.lobbyChanged();
           this.relay.send({ k: 'lobby', players: [...this.lobby.values()].map((p) => [p.peer, p.name, p.char, p.guest ? 1 : 0]), max: this.cfg.maxPlayers, ps: this.cfg.perStudent ? 1 : 0 }, peer);
         } else if (this.sim) {
-          let idx = this.peerIdx.get(peer);
+          if (this.barred.has(peer) || (lp.uid && this.sim.players.some((p) => p.out && p.uid === lp.uid))) { this.relay.send({ k: 'kick' }, peer); return; }
+          let idx = this.peerIdx.get(peer) ?? this.comeback(peer, lp);
           if (idx === undefined) {
             if (this.sim.players.filter((p) => !p.bot).length >= this.cfg.maxPlayers) { this.relay.send({ k: 'full' }, peer); return; }
             const p = this.sim.addPlayer({ peer, name, char, uid: lp.uid, guest: lp.guest, bot: false });
@@ -181,6 +277,7 @@ export class HostSession {
         break;
       }
       case 'in': this.onInput(peer, d); break;
+      case 'here':
       case 'qz': { const p = this.player(peer); if (p && this.sim) this.sim.setQuiz(p, !!d.on); break; }
       case 'more': { const p = this.player(peer); if (p) this.sendQuestions(peer, p.idx); break; }
       case 'ans': {
@@ -189,9 +286,20 @@ export class HostSession {
         const bag = this.qBags.get(p.idx);
         const qid = Number(d.q) | 0;
         if (!bag || !bag.served.has(qid)) return;
-        bag.served.delete(qid);
         const q = bag.qs[qid];
-        if (q) this.sim.answer(p, Number(d.c) === q.a);
+        const ok = !!q && Number(d.c) === q.a;
+        if (!q || !this.sim.answer(p, ok)) return;
+        note(this.stats, q, Number(d.c) | 0, p.idx);
+        let last = this.recent.get(p.idx);
+        if (!last) this.recent.set(p.idx, (last = []));
+        remember(last, ok);
+        // a missed question stays open: the player gets it again a few questions later
+        if (ok) bag.served.delete(qid);
+        break;
+      }
+      case 'xa': {
+        const p = this.player(peer);
+        if (p && this.exam && !this.exam.result && !this.exam.answers.has(p.idx)) { this.exam.answers.set(p.idx, Number(d.c) === this.exam.q.a); note(this.stats, this.exam.q, Number(d.c) | 0, p.idx); this.bump(); }
         break;
       }
       case 'wb': {
@@ -207,15 +315,29 @@ export class HostSession {
     }
   }
 
+  /** Back from another tab or phone: the same account, or a guest with the same name who had left,
+      gets their character back with everything they had. */
+  private comeback(peer: string, lp: LobbyPlayer): number | undefined {
+    const same = (a: string) => a.trim().toLowerCase();
+    const p = this.sim!.players.find((q) => !q.bot && !q.connected && !q.out && (lp.uid ? q.uid === lp.uid : !q.uid && same(q.name) === same(lp.name)));
+    if (!p) return undefined;
+    if (p.peer) this.peerIdx.delete(p.peer);
+    p.peer = peer; p.connected = true;
+    this.peerIdx.set(peer, p.idx);
+    this.relay.send({ k: 'roster', r: this.roster() });
+    return p.idx;
+  }
+
   private player(peer: string): SimPlayer | null {
     const i = this.peerIdx.get(peer);
     return i === undefined || !this.sim ? null : this.sim.players[i];
   }
 
-  private onInput(peer: string, d: { x: number; y: number; a: number; ad: number; b: number; c: number; w: number; u: number; fv: number }) {
+  private onInput(peer: string, d: { x: number; y: number; a: number; ad: number; b: number; c: number; w: number; u: number; fv: number; j?: number }) {
     const p = this.player(peer);
     const sim = this.sim;
-    if (!p || !sim || this.phase !== 'playing') return;
+    if (!p || !sim || this.phase !== 'playing' || this.exam) return;
+    if (sim.map.tower && Number.isFinite(d.j)) sim.payJumps(p, Number(d.j) | 0);
     p.aim = byteToAim(Number(d.a) & 255);
     p.ad = Math.max(0, Math.min(600, Number(d.ad) || 0));
     p.attackHeld = !!d.b && !p.inQuiz;
@@ -227,7 +349,7 @@ export class HostSession {
       // Side view: the phone runs its own physics (falls and launches are fast); only reject teleports.
       const elapsed = Math.min(1200, sim.now - p.lastAcceptT);
       if (Math.hypot(d.x - p.x, d.y - p.y) > 3000 * (elapsed / 1000) + 160) { sim.teleport(p, p.x, p.y, 'fix'); return; }
-      p.tx = d.x; p.ty = d.y; p.hasT = true; p.lastAcceptT = sim.now;
+      p.tx = d.x; p.ty = d.y; p.hasT = true; p.lastAcceptT = sim.now; p.ghost = null;
       return;
     }
     if (sim.speedMul(p) === 0) return;
@@ -253,7 +375,7 @@ export class HostSession {
     const key = pickKey(pk);
     let pr = this.pools.get(key);
     if (!pr) {
-      pr = curriculumQuestions(pk.lv, pk.un ? [pk.un] : []).then((q) => (q.length ? shuffleOptions(q) : this.cfg.questions)).catch(() => this.cfg.questions);
+      pr = curriculumQuestions(pk.lv, pk.un ? [pk.un] : []).then((q) => (q.length ? shuffleOptions(q, seeded(this.seed)) : this.cfg.questions)).catch(() => this.cfg.questions);
       this.pools.set(key, pr);
     }
     return pr;
@@ -266,9 +388,15 @@ export class HostSession {
   private sendBatch(peer: string | null, idx: number, qs: Q[]) {
     if (!qs.length) return;
     let bag = this.qBags.get(idx);
-    if (!bag || bag.qs !== qs) { bag = { qs, order: shuffle(qs.map((_, i) => i)), pos: 0, served: new Set() }; this.qBags.set(idx, bag); }
-    if (bag.served.size > 24) bag.served.clear();
+    if (!bag || bag.qs !== qs) {
+      const old = this.oldBags.get(idx);
+      this.oldBags.delete(idx);
+      bag = old && old.order.length === qs.length ? { qs, order: old.order, pos: old.pos, served: new Set(old.served) } : { qs, order: shuffle(qs.map((_, i) => i)), pos: 0, served: new Set() };
+      this.qBags.set(idx, bag);
+    }
+    for (const old of bag.served) { if (bag.served.size <= 40) break; bag.served.delete(old); }
     const items: (string | number | string[])[][] = [];
+    choose(bag.order, bag.pos, BATCH, mood(this.recent.get(idx) ?? []), (i) => hardness(qs[i], this.stats, this.past));
     for (let i = 0; i < BATCH; i++) {
       if (bag.pos >= bag.order.length) { bag.order = shuffle(bag.order); bag.pos = 0; }
       const qid = bag.order[bag.pos++];
@@ -288,8 +416,8 @@ export class HostSession {
     if (!this.sim) return;
     const idx = this.peerIdx.get(peer) ?? -1;
     this.relay.send({
-      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, en0: this.cfg.startEnergy, salt: this.salt, dur: this.cfg.durationMin * 60000, goal: this.cfg.goal, roster: this.roster(), you: idx,
-      full: this.sim.full(), paused: this.phase === 'paused',
+      k: 'start', seed: this.seed, game: this.sim.game, teams: this.sim.teams, portals: this.sim.map.burrows.length, size: this.sim.map.size, en0: this.cfg.startEnergy, per: this.sim.per, salt: this.salt, dur: this.sim.settings.durationMs, goal: this.cfg.goal, roster: this.roster(), you: idx,
+      full: this.sim.full(), paused: this.phase === 'paused', exam: this.exam && !this.exam.result ? { q: this.exam.q.q, o: this.exam.q.o, e: encAnswer(this.exam.q.a, 0, this.salt), left: Math.max(0, Math.round(this.exam.until - performance.now())) } : null,
     }, peer);
     if (idx >= 0) {
       this.sendQuestions(peer, idx);
@@ -304,11 +432,13 @@ export class HostSession {
     const people = this.lobby.size + this.cfg.bots;
     const game = this.cfg.game ?? 'arena';
     const sim = new Sim(this.seed, {
-      durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy,
-      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel,
+      durationMs: this.cfg.durationMin * 60000, goal: game === 'arena' ? this.cfg.goal : 0, portals: portalCount(people), startEnergy: this.cfg.startEnergy, answerEnergy: this.cfg.answerEnergy ?? ANSWER_ENERGY,
+      game, teams: this.cfg.teams, botLevel: this.cfg.botLevel, size: game === 'climb' ? climbFloors(this.cfg.durationMin) : mapSize(people), day: this.cfg.day ?? true,
     });
     this.sim = sim;
-    for (const lp of this.lobby.values()) {
+    // teams: deal the players out by the level they chose, so every team gets a similar mix
+    const lv = (p: LobbyPlayer) => (sim.teams && p.pick ? p.pick.lv : '');
+    for (const lp of [...this.lobby.values()].sort((a, b) => lv(a).localeCompare(lv(b)))) {
       const p = sim.addPlayer({ peer: lp.peer, name: lp.name, char: lp.char, uid: lp.uid, guest: lp.guest, bot: false });
       this.peerIdx.set(lp.peer, p.idx);
       if (lp.pick) this.picks.set(p.idx, lp.pick);
@@ -319,15 +449,25 @@ export class HostSession {
     }
     // Fixed mystery boxes all over the map (more for bigger classes).
     sim.setupBoxes(boxCount(people));
+    this.begin();
+    for (const peer of this.peerIdx.keys()) this.sendStart(peer);
+    if (this.cfg.owner && !this.cfg.demo) writeQuestions(this.cfg.questions);
+    this.save();
+    this.bump();
+  }
+
+  /** The simulation is ready (new or picked up again): show it and start the clock. */
+  private begin() {
+    const sim = this.sim!;
     this.vis = new VisualWorld(sim.map);
     this.vis.nameOf = (i) => sim.players[i]?.name ?? '?';
-    this.vis.apply(sim.events);
-    this.phase = 'playing';
-    for (const peer of this.peerIdx.keys()) this.sendStart(peer);
+    this.vis.loadFull(sim.full());
     sim.events = [];
+    this.phase = 'playing';
     this.last = performance.now();
     this.stopTick = ticker(TICK_MS, () => this.tick());
-    this.bump();
+    this.past = this.cfg.demo ? {} : loadPast();
+    if (typeof addEventListener === 'function') addEventListener('pagehide', this.onHide);
   }
 
   setPaused(on: boolean) {
@@ -338,7 +478,7 @@ export class HostSession {
     this.bump();
   }
 
-  endNow() { if (this.sim) { this.sim.ended = true; this.tick(); } }
+  endNow() { if (this.sim) { this.exam = null; this.sim.ended = true; this.tick(); } }
 
   /** Interpolation factor between the previous and current tick (for the projector view). */
   get alpha() { return Math.min(1, this.acc / TICK_MS); }
@@ -349,6 +489,9 @@ export class HostSession {
     const now = performance.now();
     if (this.phase === 'paused') { this.last = now; return; }
     if (this.phase !== 'playing') return;
+    if (now - this.savedAt > SAVE_EVERY) this.save();
+    if (this.exam) { this.last = now; this.runExam(now); return; }
+    if (sim.examDue && !sim.ended) { this.startExam(now); return; }
     this.acc += Math.min(250, now - this.last);
     this.last = now;
     let steps = 0;
@@ -363,6 +506,41 @@ export class HostSession {
     }
     if (steps >= 8) this.acc = 0;
     if (sim.ended) this.finish();
+  }
+
+  /** Pop quiz: the match stops and everybody gets the same question, also on the projector. */
+  private startExam(now: number) {
+    const sim = this.sim!;
+    const fit = this.cfg.questions.filter((q) => q.q.length < 130 && q.o.every((o) => o.length < 60));
+    const fresh = fit.filter((q) => !this.examUsed.has(q));
+    const q = (fresh.length ? fresh : fit)[Math.floor(Math.random() * (fresh.length || fit.length))];
+    if (!q) { sim.examDue = false; return; }
+    this.examUsed.add(q);
+    this.flush();
+    const bots = new Map(sim.players.filter((p) => p.bot).map((p) => [p.idx, now + 3000 + Math.random() * 9000]));
+    this.exam = { q, until: now + EXAM_MS, ms: EXAM_MS, answers: new Map(), bots, result: null };
+    this.relay.send({ k: 'exam', q: q.q, o: q.o, e: encAnswer(q.a, 0, this.salt), left: EXAM_MS });
+    this.bump();
+  }
+  private runExam(now: number) {
+    const sim = this.sim!, x = this.exam!;
+    if (x.result) {
+      if (now < x.result.resumeAt) return;
+      this.exam = null;
+      this.acc = 0;
+      this.relay.send({ k: 'xe' });
+      this.flush();
+      return;
+    }
+    for (const [i, at] of x.bots) if (now >= at) { x.bots.delete(i); x.answers.set(i, Math.random() < (sim.players[i].brain?.acc ?? 0.6)); this.bump(); }
+    const here = sim.players.filter((p) => p.connected);
+    if (now < x.until + 600 && here.some((p) => !x.answers.has(p.idx))) return;
+    const right = here.filter((p) => x.answers.get(p.idx)).map((p) => p.idx);
+    const prize = here.length > 0 && right.length / here.length >= EXAM_GOAL;
+    sim.examDone(right, prize);
+    x.result = { right: right.length, total: here.length, prize, resumeAt: now + EXAM_SHOW_MS };
+    this.relay.send({ k: 'xr', right: right.length, total: here.length, prize: prize ? 1 : 0 });
+    this.bump();
   }
 
   private flush() {
@@ -383,11 +561,12 @@ export class HostSession {
     if (this.phase === 'ended') return;
     this.flush();
     this.phase = 'ended';
+    if (this.cfg.owner && !this.cfg.demo) clearMatch();
     this.stopTick?.();
     this.stopTick = null;
     // Color Clash: the winning team first, then by paint points.
-    const teamRank = (t: number) => (sim.teams ? [...sim.teamCells].sort((a, b) => b - a).indexOf(sim.teamCells[t]) : 0);
-    const ranked = [...sim.players].sort((a, b) => teamRank(a.team) - teamRank(b.team) || b.dia - a.dia || b.correct - a.correct || b.kos - a.kos);
+    const teamRank = (t: number) => (!sim.teams || t === sim.winnerTeam ? 0 : (sim.winnerTeam < 0 ? 0 : 1) + sim.teamCells.filter((c) => c > sim.teamCells[t]).length);
+    const ranked = sim.players.filter((p) => !p.out).sort((a, b) => teamRank(a.team) - teamRank(b.team) || sim.rank(a, b));
     this.winner = sim.winner >= 0 ? sim.winner : ranked[0]?.idx ?? -1;
     const placeBonus = [10, 7, 5];
     this.results = ranked.map((p, i) => {
@@ -398,7 +577,13 @@ export class HostSession {
         boxes: p.boxes, streak: p.bestStreak, place: i + 1, points: p.bot ? 0 : points + (sim.teams && teamRank(p.team) === 0 ? 3 : 0), bot: p.bot, guest: p.guest, peer: p.peer, team: p.team,
       };
     });
-    this.relay.send({ k: 'end', res: this.results, winner: this.winner, teams: sim.teamCells });
+    this.report = makeReport(ranked.filter((p) => !p.bot).map((p) => { const pk = this.picks.get(p.idx); return { idx: p.idx, name: p.name, correct: p.correct, wrong: p.wrong, unit: this.cfg.perStudent && pk ? `${pk.lv}${pk.un ? ` U${pk.un}` : ''}` : '' }; }), this.stats.values());
+    if (!this.cfg.demo && this.stats.size) savePast(this.past, this.stats.values());
+    if (this.cfg.owner && !this.cfg.demo && this.report.answers > 0) {
+      const rp = this.report, game = this.cfg.game ?? 'arena';
+      void saveReport(this.cfg.owner, { id: this.cfg.matchId, at: new Date().toISOString(), mode: game === 'arena' ? (this.cfg.goal ? 'race' : 'classic') : game, source: this.cfg.source, players: rp.players.length, answers: rp.answers, pct: rp.pct, report: rp });
+    }
+    this.relay.send({ k: 'end', res: this.results, winner: this.winner, teams: sim.teamCells, wt: sim.winnerTeam });
     this.bump();
     void this.saveAwards();
   }
@@ -423,7 +608,7 @@ export class HostSession {
   /** Stats for the projector (leaderboard etc.). */
   leaderboard() {
     if (!this.sim) return [];
-    return [...this.sim.players].filter((p) => p.connected || p.dia > 0).sort((a, b) => b.dia - a.dia).map((p) => ({ idx: p.idx, name: p.name, char: p.costume >= 0 ? p.costume : p.char, dia: p.dia, alive: p.alive, bot: p.bot, kos: p.kos, team: p.team }));
+    return [...this.sim.players].filter((p) => !p.out && (p.connected || p.dia > 0)).sort((a, b) => this.sim!.rank(a, b)).map((p) => ({ idx: p.idx, name: p.name, char: p.costume >= 0 ? p.costume : p.char, dia: p.dia, alive: p.alive, bot: p.bot, kos: p.kos, team: p.team }));
   }
 
   upgradeName(i: number) { return UPGRADES[i]?.name ?? ''; }
@@ -444,12 +629,13 @@ export function hostSource(h: HostSession): RenderSource {
         out.push({
           idx: p.idx, x: lerp(p.px, p.x, a), y: lerp(p.py, p.y, a), aim: p.aim, hp: Math.ceil(p.hp), sh: Math.ceil(p.sh), dia: p.dia, en: Math.ceil(p.en), flags: sim.flags(p),
           look: sim.lookChar(p), weapon: p.weapon, ammo: p.ammo, maxHp: sim.maxHp(p), borrowed: p.borrowed, charges: p.bCharges, name: p.name, me: false, bot: p.bot,
-          team: p.team, pct: Math.round(p.pct), lvl: p.lvl,
+          team: p.team, pct: Math.round(p.pct), lvl: p.lvl, keys: p.keys, fin: p.fin,
         });
       }
       return out;
     },
     remainingMs: () => sim.remainingMs,
-    paused: () => h.phase === 'paused',
+    paused: () => h.phase === 'paused' || !!h.exam,
+    clock: () => (h.phase === 'playing' && !h.exam ? sim.now + (h.alpha - 1) * TICK_MS : sim.now),
   };
 }

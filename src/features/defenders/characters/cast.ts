@@ -15,11 +15,9 @@ const INK = 0x1c1a22, WHITE = 0xffffff, CREAM = 0xf6ecd2, GOLD = 0xf2b632;
 
 /* ---------- small shared props ---------- */
 function phone(b: Builder, parent: string, p: V3, r: V3 = [0, 0, 0], k = 1) {
-  b.glow(parent, 'box', 0x6fe6ff, p, [0.082 * k, 0.142 * k, 0.012], r);
-  const s = b.parts[parent];
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.09 * k, 0.15 * k, 0.014), new THREE.MeshStandardMaterial({ color: 0x15161c, roughness: 0.4 }));
-  body.position.set(p[0], p[1], p[2] + 0.006); body.rotation.set(...r);
-  s.add(body);
+  const s = b.seg(parent).hard();
+  s.m('gloss').add('box', 0x15161c, [p[0], p[1], p[2] + 0.008], [0.1 * k, 0.166 * k, 0.018], r);
+  s.lit('box', 0x6fe6ff, p, [0.086 * k, 0.148 * k, 0.012], r, 1.5).m('auto');
 }
 const faceOn = (seg: ReturnType<Builder['part']>, y: number, z: number, k = 1, mood: 'happy' | 'calm' | 'wow' = 'happy') => {
   seg.m('gloss');
@@ -395,10 +393,13 @@ const profThesis: Make = (h) => {
 /** The Scroller — eyes on the screen, feet on autopilot. */
 const scroller: Make = (h) => {
   const b = new Builder();
-  const L = human(b, { skin: 0x5fb8b0, zombie: 0xffe9a0, shirt: 0x5b6b8c, pants: 0x2f3545, hair: 0x2a1a14, style: 'hood', hat: 0x5b6b8c, face: 'bored', shoes: 0xf4f4f8, armL: [-1.45, 0, 0.45], armR: [-1.45, 0, -0.45], hold: 'both', lean: 0.16 });
+  const L = human(b, { skin: 0x5fb8b0, zombie: 0xffe9a0, shirt: 0x6a55b0, pants: 0x33407a, hair: 0x2a1a24, style: 'hood', hat: 0x6a55b0, face: 'bored', shoes: 0xf4f4f8, armL: [-1.45, 0, 0.45], armR: [-1.45, 0, -0.45], hold: 'both', lean: 0.16 });
   L.torso.add('sph', 0xe5484d, [0, 0.14, -0.13], [0.12, 0.15, 0.08]);
   L.torso.add('box', 0xb8333a, [0, 0.1, -0.2], [0.14, 0.09, 0.03]);
-  L.torso.add('box', 0x4a5873, [0, 0.07, 0.12], [0.17, 0.07, 0.03]);
+  L.torso.add('box', 0x54408f, [0, 0.07, 0.12], [0.17, 0.07, 0.03]);
+  L.torso.m('cloth'); for (const s of [-1, 1]) L.torso.cap(0xf0ecff, [s * 0.035, 0.27, 0.11], [s * 0.045, 0.17, 0.125], 0.007);
+  L.torso.m('rubber'); for (const s of [-1, 1]) L.torso.cap(0x8a2a34, [s * 0.085, 0.3, 0.02], [s * 0.1, 0.12, 0.09], 0.016);   // backpack straps
+  L.torso.add('box', 0xb8333a, [0, 0.21, -0.2], [0.15, 0.03, 0.02]).m('metal').add('box', 0xc0c6d0, [0, 0.2, -0.212], [0.03, 0.02, 0.01]).m('auto');
   phone(b, 'torso', [0, 0.3, 0.26], [-0.5, 0, 0]);
   return b.finish(h, YAW_E, humanTick);
 };
@@ -410,7 +411,7 @@ const streamer: Make = (h) => {
   L.torso.add('box', 0xffd23f, [0, 0.19, 0.122], [0.1, 0.06, 0.01]);
   L.armR.m('metal').cap(0x8892a6, [0, -0.28, 0], [0, -0.56, 0.05], 0.012);
   L.armR.ring(0xd8dde6, 0.12, 0.014, [0, -0.66, 0.07], [0.3, 0, 0]);
-  b.glow('armR', new THREE.TorusGeometry(0.12, 0.016, 8, 24), 0xfff6c8, [0, -0.66, 0.076], 1, [0.3, 0, 0]);
+  L.armR.lit(new THREE.TorusGeometry(0.12, 0.018, 8, 24), 0xfff6c8, [0, -0.66, 0.076], 1, [0.3, 0, 0], 1.6);
   phone(b, 'armR', [0, -0.66, 0.07], [0.3, 0, 0], 0.85);
   L.armL.add('sph', 0xfff3b0, [0, -0.33, 0.02], [0.05, 0.05, 0.05]);
   return b.finish(h, YAW_E, humanTick);
@@ -421,14 +422,14 @@ const gamer: Make = (h) => {
   const b = new Builder();
   const L = human(b, { skin: 0x4fa3c4, zombie: 0x9dff6a, shirt: 0x1f2230, pants: 0x3a3f55, hair: 0x9b3fd8, style: 'quiff', face: 'focus', shoes: 0x7dff6a, armL: [-1.25, 0, 0.5], armR: [-1.25, 0, -0.5], hold: 'both', lean: 0.08 });
   L.head.m('plastic').ring(0x2b2b33, 0.212, 0.022, [0, 0.02, 0], [0, Math.PI / 2, 0], Math.PI);
-  for (const s of [-1, 1]) { L.head.add('cyl', 0x2b2b33, [s * 0.2, 0, 0], [0.075, 0.05, 0.075], [0, 0, 1.57]); b.glow('head', 'cyl', 0x7dff6a, [s * 0.228, 0, 0], [0.04, 0.008, 0.04], [0, 0, 1.57]); }
+  for (const s of [-1, 1]) { L.head.add('cyl', 0x2b2b33, [s * 0.2, 0, 0], [0.075, 0.05, 0.075], [0, 0, 1.57]); L.head.lit('cyl', 0x7dff6a, [s * 0.228, 0, 0], [0.046, 0.012, 0.046], [0, 0, 1.57], 1.6); }
   L.head.cap(0x2b2b33, [-0.2, -0.03, 0.02], [-0.12, -0.09, 0.17], 0.012);
   L.head.add('sph', 0x2b2b33, [-0.11, -0.09, 0.18], 0.022);
   L.torso.add('box', 0x7dff6a, [0, 0.18, 0.123], [0.11, 0.07, 0.01]);
   L.torso.m('plastic').add('box', 0x3a3f55, [0, 0.19, 0.25], [0.2, 0.06, 0.09]);
   for (const s of [-1, 1]) L.torso.add('sph', 0x3a3f55, [s * 0.1, 0.17, 0.25], [0.05, 0.07, 0.055]);
-  b.glow('torso', 'sph', 0xff4d5e, [0.06, 0.225, 0.26], 0.014);
-  b.glow('torso', 'sph', 0x5cf2ff, [-0.06, 0.225, 0.26], 0.014);
+  L.torso.lit('sph', 0xff4d5e, [0.06, 0.225, 0.26], 0.014, [0, 0, 0], 1.8).lit('sph', 0x5cf2ff, [-0.06, 0.225, 0.26], 0.014, [0, 0, 0], 1.8);
+  L.torso.lit('box', 0xc06aff, [0, 0.2, 0.297], [0.13, 0.008, 0.006], [0, 0, 0], 1.8);
   return b.finish(h, YAW_E, humanTick);
 };
 
@@ -436,7 +437,10 @@ const gamer: Make = (h) => {
 const angryDad: Make = (h) => {
   const b = new Builder();
   const L = human(b, { skin: 0x8f98b6, zombie: 0xffe9a0, shirt: 0xcfd8e6, pants: 0x4a4038, hair: 0x4a3a2a, style: 'bald', mustache: 0x3a2a1e, face: 'angry', bulk: 1.18, armR: [-1.7, 0, 0.1], hold: 'R', armL: [0, 0, -0.5] });
-  L.head.add('sph', 0x4a3a2a, [0, 0.02, -0.06], [0.2, 0.12, 0.17]);
+  L.head.m('hair').soft(0.02);
+  for (const s of [-1, 1]) { L.head.add('sph', 0x5a4636, [s * 0.165, 0.05, -0.05], [0.045, 0.075, 0.1], [0, s * 0.2, 0]); L.head.add('sph', 0x5a4636, [s * 0.1, 0.0, -0.165], [0.1, 0.075, 0.05]); }
+  for (let i = 0; i < 3; i++) L.head.add('sph', 0x5a4636, [-0.03 + i * 0.03, 0.2, -0.02 - i * 0.012], [0.008, 0.03, 0.04], [0.5, 0, 0]);
+  L.head.hard().m('auto');
   L.torso.add('box', 0xb8333a, [0.01, 0.15, 0.15], [0.04, 0.2, 0.02], [0, 0, -0.12]);
   L.torso.add('box', 0x2b2b33, [0, 0.03, 0.14], [0.26, 0.03, 0.03]);
   L.armR.add('box', WHITE, [0, -0.36, 0.03], [0.18, 0.23, 0.012], [0.2, 0, 0.1]);
@@ -510,9 +514,14 @@ const drifter: Make = (h) => {
   L.torso.ring(0xb8333a, 0.1, 0.028, [0, 0.3, 0.02], [1.45, 0, 0]);
   L.torso.m('wood').cap(0x8a6238, [0.21, 0.2, 0.2], [0.2, 0.5, -0.42], 0.016);
   L.torso.m('cloth');
-  L.torso.add('sph', 0xd9c7a0, [0.2, 0.46, -0.46], [0.17, 0.16, 0.17]);
-  L.torso.add('sph', 0xc9b48a, [0.2, 0.6, -0.44], [0.06, 0.05, 0.06]);
-  L.torso.add('box', 0xe5484d, [0.3, 0.44, -0.36], [0.09, 0.09, 0.012], [0, 0.9, 0.3]);
+  L.torso.soft(0.035);
+  L.torso.add('sph', 0xb2543f, [0.2, 0.44, -0.46], [0.165, 0.145, 0.165]);
+  L.torso.add('sph', 0xb2543f, [0.14, 0.38, -0.52], [0.1, 0.09, 0.1]);
+  for (const [a, b2] of [[0.5, 0.3], [-0.6, -0.2], [0.1, -0.7]]) L.torso.add('cone', 0xb2543f, [0.2 + a * 0.09, 0.625, -0.46 + b2 * 0.09], [0.045, 0.15, 0.045], [b2 * 0.9, 0, -a * 0.9]);   // the knot's ears
+  L.torso.add('sph', 0x8f3f30, [0.2, 0.575, -0.46], [0.055, 0.035, 0.055]);
+  for (const [x, y, z] of [[0.31, 0.5, -0.38], [0.12, 0.5, -0.33], [0.3, 0.36, -0.55], [0.06, 0.45, -0.52], [0.24, 0.54, -0.6], [0.34, 0.42, -0.47], [0.2, 0.32, -0.36]]) L.torso.paint('sph', 0xf2e2c0, [x, y, z], 0.03, [0, 0, 0], 0.006);   // polka dots
+  L.torso.hard();
+  L.torso.add('box', 0x3d7bd8, [0.335, 0.46, -0.41], [0.012, 0.09, 0.09], [0.4, 0.35, 0.2]);
   L.armL.add('cyl', 0xc0c6d0, [0, -0.33, 0.03], [0.045, 0.09, 0.045]);
   return b.finish(h, YAW_E, humanTick);
 };

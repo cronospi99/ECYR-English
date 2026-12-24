@@ -1,7 +1,8 @@
 /* Class Wars — the static ground layer (mowed-lawn stripes, paths, ponds, burrows, flat decor
    and baked prop shadows), rendered lazily in 256-px chunks at the current render scale. */
-import { WORLD_H, WORLD_W, rng } from '../game/constants';
-import { EDGE, type GameMap } from '../game/map';
+import { rng } from '../game/constants';
+import { EDGE, type GameMap, type Room } from '../game/map';
+import { floor, patternRug, type FloorKind } from '@/features/smartart/pieces';
 import { INK, PROP_SHADOW } from './sprites';
 
 export const CHUNK = 256;
@@ -92,7 +93,10 @@ export class Ground {
       line(p.w, '#e3bb82');
       line(p.w * 0.35, 'rgba(255,255,255,0.10)');
     }
-    // pebbles on paths
+    // the plaza around the central portal and the academy's rooms
+    const plaza = m.burrows[6];
+    if (plaza && near(plaza.x, plaza.y, 330)) plazaFloor(g, plaza.x, plaza.y);
+    for (const r of m.rooms) if (r.x < x1 + 20 && r.x + r.w > x0 - 20 && r.y < y1 + 20 && r.y + r.h > y0 - 20) roomFloor(g, r);
     // ponds
     for (const pd of m.ponds) {
       if (!near(pd.x, pd.y, Math.max(pd.rx, pd.ry) + 40)) continue;
@@ -141,8 +145,36 @@ export class Ground {
     // burrows
     for (const b of m.burrows) if (near(b.x, b.y, 120)) burrow(g, b.x, b.y);
     // hedge border
-    if (x0 < EDGE + 40 || y0 < EDGE + 40 || x1 > WORLD_W - EDGE - 40 || y1 > WORLD_H - EDGE - 40) hedge(g, x0, y0, x1, y1);
+    if (x0 < EDGE + 40 || y0 < EDGE + 40 || x1 > m.w - EDGE - 40 || y1 > m.h - EDGE - 40) hedge(g, x0, y0, x1, y1, m.w, m.h);
   }
+}
+
+/** A ring of patterned tiles around the central portal, on terrazzo. */
+function plazaFloor(g: CanvasRenderingContext2D, x: number, y: number) {
+  g.save();
+  g.beginPath(); g.ellipse(x, y + 16, 236, 178, 0, 0, 7); g.fillStyle = 'rgba(16,60,20,0.25)'; g.fill();
+  g.beginPath(); g.ellipse(x, y + 10, 230, 172, 0, 0, 7); g.fillStyle = '#a81f1c'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.ellipse(x, y + 10, 220, 162, 0, 0, 7); g.clip();
+  floor(g, 'terrazzo', x - 230, y - 170, 460, 360, 5);
+  g.beginPath(); g.ellipse(x, y + 10, 196, 142, 0, 0, 7); g.ellipse(x, y + 10, 118, 84, 0, 0, 7, true); g.clip();
+  patternRug(g, x - 200, y - 140, 400, 300, 11, 40);
+  g.restore();
+}
+
+const FLOOR_OF: Record<Room['k'], FloorKind> = { reception: 'terrazzo', classroom: 'tile', study: 'tile', cinema: 'dark', library: 'wood' };
+/** Floor of a room: a thin slab with a red steel edge, and a rug where the seats are. */
+function roomFloor(g: CanvasRenderingContext2D, r: Room) {
+  g.fillStyle = 'rgba(16,60,20,0.25)'; g.fillRect(r.x - 4, r.y + 4, r.w + 16, r.h + 14);
+  g.fillStyle = '#a81f1c'; g.fillRect(r.x - 8, r.y - 4, r.w + 16, r.h + 14);
+  g.fillStyle = '#e63a2e'; g.fillRect(r.x - 8, r.y - 4, r.w + 16, r.h + 8);
+  g.lineWidth = 4; g.strokeStyle = INK; g.strokeRect(r.x - 8, r.y - 4, r.w + 16, r.h + 14);
+  floor(g, FLOOR_OF[r.k], r.x, r.y, r.w, r.h, r.v * 97 + 13);
+  if (r.k === 'reception') { patternRug(g, r.x + 270, r.y + 170, 200, 120, r.v + 3); g.lineWidth = 3; g.strokeStyle = INK; g.strokeRect(r.x + 270, r.y + 170, 200, 120); }
+  else if (r.k === 'classroom') { g.fillStyle = 'rgba(230,58,46,0.16)'; g.fillRect(r.x + 250, r.y + 60, 120, 260); }
+  else if (r.k === 'library') { patternRug(g, r.x + 300, r.y + 186, 130, 90, r.v + 1, 32); g.lineWidth = 3; g.strokeStyle = INK; g.strokeRect(r.x + 300, r.y + 186, 130, 90); }
+  g.lineWidth = 2.5; g.strokeStyle = 'rgba(34,28,34,0.55)'; g.strokeRect(r.x, r.y, r.w, r.h);
+  // light falling from the doorway side
+  const sh = g.createLinearGradient(0, r.y, 0, r.y + 70); sh.addColorStop(0, 'rgba(30,20,24,0.30)'); sh.addColorStop(1, 'rgba(30,20,24,0)'); g.fillStyle = sh; g.fillRect(r.x, r.y, r.w, 70);
 }
 
 function clover(g: CanvasRenderingContext2D, x: number, y: number, s: number) {
@@ -193,9 +225,8 @@ export function burrow(g: CanvasRenderingContext2D, x: number, y: number) {
   });
   g.restore();
 }
-function hedge(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number) {
+function hedge(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, W: number, H: number) {
   g.fillStyle = '#2f8a3a';
-  const W = WORLD_W, H = WORLD_H;
   g.fillRect(0, 0, W, EDGE); g.fillRect(0, H - EDGE, W, EDGE); g.fillRect(0, 0, EDGE, H); g.fillRect(W - EDGE, 0, EDGE, H);
   g.lineWidth = 4; g.strokeStyle = INK;
   const bump = (x: number, y: number) => { g.beginPath(); g.arc(x, y, 18, 0, 7); g.fillStyle = '#3a9c43'; g.fill(); g.stroke(); g.fillStyle = 'rgba(255,255,255,0.14)'; g.beginPath(); g.arc(x - 5, y - 6, 7, 0, 7); g.fill(); };

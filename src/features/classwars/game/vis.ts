@@ -4,6 +4,7 @@
 import { BLASTER, PIXEL_PJ, WEAPONS, PJ_LOOK, isPixelPj } from './defs';
 import { BOX_COOLDOWN_MS, byteToAim } from './constants';
 import { t } from '../i18n';
+import type { Moment } from './day';
 import { hitsWall, paintCols, paintRows, type GameMap } from './map';
 import { unrle } from './sim';
 import type { Ev } from './sim';
@@ -21,6 +22,14 @@ export type Fxq =
   | { t: 'ko'; idx: number; killer: number; lost: number }
   | { t: 'box'; idx: number; x: number; y: number; eff: number; param: number; dia: number; out: number }
   | { t: 'tired'; idx: number }
+  | { t: 'nokey'; idx: number }
+  | { t: 'overtime'; ms: number }
+  | { t: 'day'; k: Moment; inMs: number; ms: number; place: boolean }
+  | { t: 'finish'; idx: number; n: number; left: number }
+  | { t: 'time'; ms: number }
+  | { t: 'bucket'; idx: number; n: number }
+  | { t: 'lock'; room: number; team: number }
+  | { t: 'boing'; x: number; y: number }
   | { t: 'gem'; idx: number; v: number; x: number; y: number }
   | { t: 'boom'; x: number; y: number; r: number; kind: string }
   | { t: 'hit'; x: number; y: number; kind: number }
@@ -39,6 +48,9 @@ export type Fxq =
   | { t: 'block'; idx: number }
   | { t: 'costume'; idx: number; ci: number }
   | { t: 'weapon'; idx: number; w: number };
+
+/** What is on (or about to start) in the school day; times are this device's clock. */
+export interface VDay { k: Moment; from: number; until: number; x: number; y: number; r: number }
 
 export class VisualWorld {
   map: GameMap;
@@ -59,6 +71,11 @@ export class VisualWorld {
   paintDirty: number[] = [];
   paintAll = true;
   teamCells: number[] = [];
+  day: VDay | null = null;
+  /** Splash Recess: locked classrooms. */
+  locks = new Map<number, { team: number; until: number }>();
+  /** Sky Detention: the wanted player. */
+  wanted = -1;
 
   constructor(map: GameMap) {
     this.map = map;
@@ -76,8 +93,12 @@ export class VisualWorld {
     if (this.feed.length > 6) this.feed.length = 6;
   }
 
-  loadFull(f: { boxes: number[][]; gems: number[][]; zones: number[][]; paint?: number[] | null; ts?: number[] }) {
+  loadFull(f: { boxes: number[][]; gems: number[][]; zones: number[][]; paint?: number[] | null; ts?: number[]; day?: (string | number)[] | null; locks?: (0 | number[])[]; wanted?: number }) {
     const now = performance.now();
+    this.day = f.day ? { k: f.day[0] as Moment, from: now, until: now + (f.day[1] as number), x: f.day[2] as number, y: f.day[3] as number, r: f.day[4] as number } : null;
+    this.locks.clear();
+    f.locks?.forEach((l, i) => { if (l) this.locks.set(i, { team: l[0], until: now + l[1] }); });
+    this.wanted = f.wanted ?? -1;
     if (this.paint && f.paint) { unrle(f.paint, this.paint); this.paintAll = true; }
     if (f.ts) this.teamCells = f.ts;
     this.boxes.clear();
@@ -175,6 +196,24 @@ export class VisualWorld {
           break;
         }
         case 'ne': this.fx.push({ t: 'tired', idx: n(1) }); break;
+        case 'nk': if (n(1) === this.myIdx) this.fx.push({ t: 'nokey', idx: n(1) }); break;
+        case 'ot': this.fx.push({ t: 'overtime', ms: n(1) }); this.pushFeed(t('Level! 30 seconds of overtime', '¡Empate! 30 segundos más'), '#ffd60a'); break;
+        case 'sd': {
+          const k = e[1] as Moment, from = now + n(2);
+          this.day = { k, from, until: from + n(3), x: n(4), y: n(5), r: n(6) };
+          this.fx.push({ t: 'day', k, inMs: n(2), ms: n(3), place: n(6) > 0 });
+          break;
+        }
+        case 'fi': {
+          const who = this.nameOf(n(1));
+          this.fx.push({ t: 'finish', idx: n(1), n: n(2), left: n(3) });
+          this.pushFeed(t(`${who} made it! (#${n(2)})`, `¡${who} llegó! (#${n(2)})`), '#ffd23f');
+          break;
+        }
+        case 'mt': this.fx.push({ t: 'time', ms: n(1) }); this.pushFeed(t('One more minute', 'Un minuto más'), '#7dff9a'); if (this.day?.k === 'bell') this.day = null; break;
+        case 'bk2': this.fx.push({ t: 'bucket', idx: n(1), n: n(2) }); break;
+        case 'lk': this.locks.set(n(1), { team: n(2), until: now + n(3) }); this.fx.push({ t: 'lock', room: n(1), team: n(2) }); break;
+        case 'wd': this.wanted = n(1); break;
         case 'zn': this.zones.push({ id: n(1), kind: n(2), x: n(3), y: n(4), r: n(5), born: now, until: now + n(6), owner: n(7) }); break;
         case 'st': { const s = this.st(n(1)); s.statusAt = now; s.status = e[2] as string; this.fx.push({ t: 'status', idx: n(1), s: e[2] as string }); break; }
         case 'rv': break;
@@ -211,6 +250,7 @@ export class VisualWorld {
     }
     for (const g of this.gems.values()) if (g.take && now - g.take.at > 380) this.gems.delete(g.id);
     if (this.zones.length) this.zones = this.zones.filter((z) => z.until > now);
+    if (this.day && now > this.day.until) this.day = null;
     if (this.teles.length) this.teles = this.teles.filter((t) => t.at > now - 50);
   }
 }

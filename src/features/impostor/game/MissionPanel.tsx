@@ -2,17 +2,100 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { pick, shuffle } from "../shared/random";
 import type { Lang } from "../shared/proximity";
 import { ACMSG, BOOK_TITLES, mcqBank, missionDefs, orderBank, sortBank, spotBank, tierFor, type MCQ } from "./missions";
-import { rooms, type Station } from "./map";
+import type { GameMap, Station } from "./map";
+import { readJob } from "./jobs";
+import { FORMATS, loadPack, makeChallenge, splitRef, type Challenge, type Format } from "./units";
+import { UnitTask } from "./UnitTasks";
 import { sfx } from "./sfx";
 import { Fit } from "../shared/Fit";
 import { vocabArt } from "@/content/vocabArt";
 import { AppIcon } from '@/components/icons';
 
-type Props = { station: Station; level: string; lang: Lang; fake: boolean; onDone: () => void; onClose: () => void };
+export type Results = [string, number, number][];
+type Props = { map: GameMap; station: Station; job?: string; level: string; lang: Lang; fake: boolean; onDone: (r?: Results) => void; onClose: () => void };
 
-export function MissionPanel({ station, level, lang, fake, onDone, onClose }: Props) {
-  const def = missionDefs[station.mission];
-  const room = rooms.find((r) => r.id === station.room)!;
+/* a unit challenge when the mission has one, the station's own mission otherwise */
+export function MissionPanel(props: Props) {
+  const job = readJob(props.job);
+  const [ch, setCh] = useState<Challenge | null>(() => (job ? makeChallenge(job.ref, job.kind as Format) : null));
+  const [wait, setWait] = useState(!!job && !ch);
+  useEffect(() => {
+    if (!wait || !job) return;
+    let on = true;
+    const give = () => { if (on) setWait(false); };
+    /* the questions are still on their way: give them a moment, then play the general mission instead */
+    const t = setTimeout(give, 4000);
+    loadPack(splitRef(job.ref).level).then(() => { if (on) { setCh(makeChallenge(job.ref, job.kind as Format)); setWait(false); } }).catch(give);
+    return () => { on = false; clearTimeout(t); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (wait) return <div data-ui style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(14,17,19,0.78)", display: "flex", alignItems: "center", justifyContent: "center" }}><div className="tag" style={{ color: "#f5c518" }}>…</div></div>;
+  return ch ? <UnitMission {...props} ch={ch} /> : <ClassicMission {...props} />;
+}
+
+function UnitMission({ map, station, lang, fake, onDone, onClose, ch }: Props & { ch: Challenge }) {
+  const f = FORMATS[ch.format], es = lang === "es", n = ch.rounds.length;
+  const [i, setI] = useState(0);
+  const [end, setEnd] = useState(false);
+  const score = useRef<Record<string, [number, number]>>({});
+  const next = (firstTry: boolean) => {
+    const k = `${ch.ref}:${ch.rounds[i].l}`, c = (score.current[k] ||= [0, 0]);
+    c[1]++; if (firstTry) c[0]++;
+    if (i + 1 < n) { setI(i + 1); sfx.step(); return; }
+    setEnd(true);
+    sfx.task();
+    onDone(Object.entries(score.current).map(([key, [ok, all]]) => [key, ok, all]));
+  };
+  return (
+    <Frame map={map} station={station} title={es ? f.es : f.en} how={es ? f.howEs : f.howEn} onClose={onClose} tag={`${ch.level} · ${es ? "Unidad" : "Unit"} ${splitRef(ch.ref).n} · ${ch.title}`} steps={n} at={end ? n : i}>
+      {end ? <Complete map={map} station={station} fake={fake} lang={lang} onClose={onClose} /> : <UnitTask key={i} round={ch.rounds[i]} chRef={ch.ref} es={es} onNext={next} />}
+    </Frame>
+  );
+}
+
+function Frame({ map, station, title, how, tag, steps, at, shake = 0, onClose, children }: { map: GameMap; station: Station; title: string; how: string; tag?: string; steps: number; at: number; shake?: number; onClose: () => void; children: React.ReactNode }) {
+  const room = map.place(station.room);
+  return (
+    <div data-ui style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(14,17,19,0.78)", display: "flex", flexDirection: "column", padding: 12 }}>
+      <Fit><div style={{ width: "min(560px,100%)", margin: "0 auto", border: "4px solid #0e1113", borderRadius: 8, background: "linear-gradient(#3b4349,#2b3236)", boxShadow: "0 8px 0 #0e1113", animation: shake ? (shake % 2 ? "imp-shake .25s 2" : "imp-shakeB .25s 2") : "imp-popIn .25s" }}>
+        <div style={{ height: 10, backgroundImage: `repeating-linear-gradient(45deg,${room.accent} 0 12px,#0e1113 12px 24px)` }} />
+        <div style={{ padding: "14px 16px 18px" }}>
+          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
+            <div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: room.accent }}>{room.en} · {room.es}</div>
+              <div style={{ font: "400 22px 'Archivo Black',sans-serif", textShadow: "2px 2px 0 #0e1113", marginTop: 4 }}>{title}</div>
+              <div style={{ fontSize: 14.5, color: "rgba(242,239,230,0.78)", marginTop: 4 }}>{how}</div>
+              {tag && <div style={{ display: "inline-block", marginTop: 8, padding: "3px 8px", borderRadius: 4, border: "2px solid #0e1113", background: "#f5c518", color: "#0e1113", fontSize: 12.5, fontWeight: 800 }}>{tag}</div>}
+            </div>
+            <button type="button" className="sq btn-s" style={{ flex: "none" }} onClick={onClose} aria-label="Close">✕</button>
+          </div>
+          <div style={{ display: "flex", gap: 6, margin: "12px 0 14px" }}>
+            {Array.from({ length: steps }, (_, i) => (
+              <span key={i} style={{ flex: 1, height: 10, border: "2px solid #0e1113", borderRadius: 3, background: i < at ? "#7bbf5a" : i === at ? "#f5c518" : "#1b2023" }} />
+            ))}
+          </div>
+          {children}
+        </div>
+      </div></Fit>
+    </div>
+  );
+}
+
+function Complete({ map, station, fake, lang, onClose }: { map: GameMap; station: Station; fake: boolean; lang: Lang; onClose: () => void }) {
+  const room = map.place(station.room);
+  return (
+    <div style={{ position: "relative", textAlign: "center", padding: "10px 0 4px", animation: "imp-popIn .3s" }}>
+      <Confetti />
+      <div style={{ font: "400 26px 'Archivo Black',sans-serif", color: fake ? "#f07a1a" : "#7bbf5a", textTransform: "uppercase" }}>{fake ? (lang === "es" ? "Misión fingida" : "Mission faked") : lang === "es" ? "¡Misión completa!" : "Mission complete!"}</div>
+      <div style={{ margin: "12px auto 16px", maxWidth: "36ch", fontSize: 16, lineHeight: 1.5 }}>
+        <b style={{ color: room.accent }}>{room.en}</b> — {room.about}
+      </div>
+      <button type="button" className="btn btn-y" onClick={onClose}>OK</button>
+    </div>
+  );
+}
+
+function ClassicMission({ map, station, level, lang, fake, onDone, onClose }: Props) {
+  const def = missionDefs[station.mission] || missionDefs.reply;
   const tiers = tierFor(level);
   const [round, setRound] = useState(0);
   const [complete, setComplete] = useState(false);
@@ -22,41 +105,16 @@ export function MissionPanel({ station, level, lang, fake, onDone, onClose }: Pr
     if (round + 1 >= def.rounds) {
       setComplete(true);
       sfx.task();
-      if (!fake) onDone();
+      onDone();
     } else { setRound((r) => r + 1); sfx.step(); }
   };
   const miss = () => { setShake((n) => n + 1); sfx.wrong(); };
 
   return (
-    <div style={{ position: "fixed", inset: 0, zIndex: 50, background: "rgba(14,17,19,0.78)", display: "flex", flexDirection: "column", padding: 12 }}>
-      <Fit><div style={{ width: "min(560px,100%)", margin: "0 auto", border: "4px solid #0e1113", borderRadius: 8, background: "linear-gradient(#3b4349,#2b3236)", boxShadow: "0 8px 0 #0e1113", animation: shake ? (shake % 2 ? "imp-shake .25s 2" : "imp-shakeB .25s 2") : "imp-popIn .25s" }}>
-        <div style={{ height: 10, backgroundImage: `repeating-linear-gradient(45deg,${room.accent} 0 12px,#0e1113 12px 24px)` }} />
-        <div style={{ padding: "14px 16px 18px" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10 }}>
-            <div>
-              <div className="lbl" style={{ color: room.accent }}>{room.en} · {room.es}</div>
-              <div style={{ font: "400 22px 'Archivo Black',sans-serif", textTransform: "uppercase", textShadow: "2px 2px 0 #0e1113", marginTop: 4 }}>{lang === "es" ? def.es : def.en}</div>
-              <div style={{ fontSize: 14, color: "rgba(242,239,230,0.7)", marginTop: 4 }}>{lang === "es" ? def.howEs : def.howEn}</div>
-            </div>
-            <button type="button" className="sq btn-s" style={{ flex: "none" }} onClick={onClose} aria-label="Close">✕</button>
-          </div>
-          <div style={{ display: "flex", gap: 6, margin: "12px 0 14px" }}>
-            {Array.from({ length: def.rounds }, (_, i) => (
-              <span key={i} style={{ flex: 1, height: 10, border: "2px solid #0e1113", borderRadius: 3, background: i < round || complete ? "#7bbf5a" : i === round ? "#f5c518" : "#1b2023" }} />
-            ))}
-          </div>
-
-          {complete ? (
-            <div style={{ position: "relative", textAlign: "center", padding: "10px 0 4px", animation: "imp-popIn .3s" }}>
-              <Confetti />
-              <div style={{ font: "400 26px 'Archivo Black',sans-serif", color: fake ? "#f07a1a" : "#7bbf5a", textTransform: "uppercase" }}>{fake ? (lang === "es" ? "Misión fingida" : "Mission faked") : lang === "es" ? "¡Misión completa!" : "Mission complete!"}</div>
-              <div style={{ margin: "12px auto 16px", maxWidth: "36ch", fontSize: 16, lineHeight: 1.5 }}>
-                <b style={{ color: room.accent }}>{room.en}</b> — {room.about}
-              </div>
-              <button type="button" className="btn btn-y" onClick={onClose}>OK</button>
-            </div>
-          ) : def.kind === "mcq" || (def.kind === "security" && round < def.rounds - 1) ? (
-            <McqTask key={round} id={station.mission} tiers={tiers} onWin={win} onMiss={miss} lang={lang} />
+    <Frame map={map} station={station} title={lang === "es" ? def.es : def.en} how={lang === "es" ? def.howEs : def.howEn} onClose={onClose} steps={def.rounds} at={complete ? def.rounds : round} shake={shake}>
+          {complete ? <Complete map={map} station={station} fake={fake} lang={lang} onClose={onClose} />
+          : def.kind === "mcq" || (def.kind === "security" && round < def.rounds - 1) ? (
+            <McqTask key={round} id={def.id} tiers={tiers} onWin={win} onMiss={miss} lang={lang} />
           ) : def.kind === "security" ? (
             <ScanTask onWin={win} lang={lang} />
           ) : def.kind === "ac" ? (
@@ -66,13 +124,11 @@ export function MissionPanel({ station, level, lang, fake, onDone, onClose }: Pr
           ) : def.kind === "sort" ? (
             <SortTask tiers={tiers} onWin={win} onMiss={miss} />
           ) : def.kind === "order" ? (
-            <OrderTask key={round} id={station.mission as "unscramble" | "levels"} tiers={tiers} onWin={win} onMiss={miss} />
+            <OrderTask key={round} id={def.id as "unscramble" | "levels"} tiers={tiers} onWin={win} onMiss={miss} />
           ) : (
             <SpotTask key={round} tiers={tiers} onWin={win} onMiss={miss} />
           )}
-        </div>
-      </div></Fit>
-    </div>
+    </Frame>
   );
 }
 
@@ -91,8 +147,19 @@ function speak(text: string) {
   }
 }
 
+/* the last questions asked, so the same one does not come back right away */
+const asked: string[] = [];
+function freshQ(id: string, tiers: ("easy" | "hard")[]): MCQ {
+  const all = tiers.flatMap((t) => mcqBank[id][t]), key = (q: MCQ) => id + q.q + (q.say || "") + q.options[q.a];
+  const left = all.filter((q) => !asked.includes(key(q)));
+  const q = pick(left.length ? left : all);
+  asked.push(key(q));
+  if (asked.length > 14) asked.shift();
+  return q;
+}
+
 function McqTask({ id, tiers, onWin, onMiss, lang }: TaskProps & { id: string; lang: Lang }) {
-  const [q, setQ] = useState<MCQ>(() => pick(tiers.flatMap((t) => mcqBank[id][t])));
+  const [q, setQ] = useState<MCQ>(() => freshQ(id, tiers));
   const opts = useMemo(() => shuffle(q.options.map((o, i) => ({ o, ok: i === q.a }))), [q]);
   const [wrong, setWrong] = useState<string[]>([]);
   const [heard, setHeard] = useState(false);
@@ -106,7 +173,7 @@ function McqTask({ id, tiers, onWin, onMiss, lang }: TaskProps & { id: string; l
     else {
       setWrong((w) => w.concat(o.o));
       onMiss();
-      if (wrong.length >= 1) { setQ(pick(tiers.flatMap((t) => mcqBank[id][t]))); setWrong([]); }
+      if (wrong.length >= 1) { setQ(freshQ(id, tiers)); setWrong([]); }
     }
   };
 

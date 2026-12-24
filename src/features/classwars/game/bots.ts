@@ -1,10 +1,11 @@
 /* Class Wars — simple bot brains (demo mode and optional class fillers). They run inside the
    host simulation and drive the same SimPlayer fields a human input would. */
 import { PAINT_CELL, PLAYER_R } from './constants';
+import { climbThink } from './climb';
 import { floorBelow } from './kb';
 import { paintCols, solidAt } from './map';
 import { TILE } from './constants';
-import { BLASTER, UPGRADES, WEAPONS } from './defs';
+import { BLASTER, WEAPONS, scaled, upCost, upgradesFor } from './defs';
 import type { Sim, SimPlayer } from './sim';
 
 export const BOT_NAMES = ['Valen', 'Mateo', 'Sofi', 'Tomás', 'Isa', 'Juanes', 'Majo', 'Santi', 'Dani', 'Luci', 'Nico', 'Pau', 'Emi', 'Sara'];
@@ -24,26 +25,39 @@ export function botThink(sim: Sim, p: SimPlayer) {
   if (p.inQuiz) {
     p.mx = p.my = 0;
     const threatened = now - p.lastCombatAt < 1500 && p.en > 0;
-    if ((now > b.quizUntil && p.en > 900) || threatened) { sim.setQuiz(p, false); return; }
+    if ((now > b.quizUntil && p.en > sim.per * 0.6 && p.keys > 0) || threatened) { sim.setQuiz(p, false); return; }
     if (now > b.nextAns) {
       sim.answer(p, R() < b.acc);
-      b.nextAns = now + 2200 + R() * 3500;
+      b.nextAns = Math.max(now, p.ansLock) + 2200 + R() * 3500;
       // Knockback: upgrade the pixel blaster when there is plenty of energy.
-      if (sim.game === 'kb') { const nx = BLASTER[p.lvl + 1]; if (nx && p.en > nx.cost + 1500) sim.upgradeBlaster(p); }
+      if (sim.game === 'kb') { const nx = BLASTER[p.lvl + 1]; if (nx && p.en > scaled(nx.cost, sim.per) + sim.per) sim.upgradeBlaster(p); }
       // Shop: the cheapest useful upgrade, keeping enough energy to keep playing.
-      for (const u of [...UPGRADES].sort((x, y) => x.costs[Math.min(p.ups[x.id] + 1, x.costs.length - 1)] - y.costs[Math.min(p.ups[y.id] + 1, y.costs.length - 1)])) {
+      for (const u of upgradesFor(sim.game).sort((x, y) => x.costs[Math.min(p.ups[x.id] + 1, x.costs.length - 1)] - y.costs[Math.min(p.ups[y.id] + 1, y.costs.length - 1)])) {
         const next = p.ups[u.id] + 1;
-        if (next < u.values.length && p.en > u.costs[next] + 1500) { sim.buy(p, u.id); break; }
+        if (next < u.values.length && p.en > upCost(u.id, next, sim.per) + sim.per) { sim.buy(p, u.id); break; }
       }
     }
     return;
   }
   // Out of energy (or nearly): go study.
-  if (p.en < 60 && now - p.lastCombatAt > 800) {
+  if (p.en < sim.per * 0.05 && !sim.onBreak(p) && !p.fin && now - p.lastCombatAt > 800) {
     sim.setQuiz(p, true);
     b.quizUntil = now + 5000 + R() * 6000;
     b.nextQuiz = b.quizUntil + 14000 + R() * 26000;
     b.nextAns = now + 1600;
+    return;
+  }
+
+  if (sim.map.tower) {
+    // the tower: climb, and stop to answer now and then
+    if (now > b.nextQuiz && p.body?.ground && !p.fin && !sim.onBreak(p)) {
+      sim.setQuiz(p, true);
+      b.quizUntil = now + 5000 + R() * 6000;
+      b.nextQuiz = b.quizUntil + 18000 + R() * 26000;
+      b.nextAns = now + 1800;
+      return;
+    }
+    climbThink(sim, p);
     return;
   }
 
@@ -82,7 +96,7 @@ export function botThink(sim: Sim, p: SimPlayer) {
         if (d < best && d < 650) { best = d; bx = g.x; by = g.y; }
       }
       for (const bo of sim.boxes.values()) {
-        if (bo.readyAt > now) continue;
+        if (bo.readyAt > now || p.keys <= 0) continue;
         const d = Math.hypot(bo.x - p.x, bo.y - p.y) - 60;
         if (d < best) { best = d; bx = bo.x; by = bo.y; }
       }
@@ -91,8 +105,8 @@ export function botThink(sim: Sim, p: SimPlayer) {
         b.tx = 200 + R() * (sim.map.w - 400); b.ty = 200 + R() * (sim.map.h - 400); b.goal = 3;
       }
     }
-    // Time to study?
-    if (now > b.nextQuiz && b.goal !== 1 && now - p.lastCombatAt > 4000) {
+    // Time to study? (sooner without keys: nothing to open until the next right answer)
+    if ((now > b.nextQuiz || (p.keys <= 0 && !sim.paint && R() < 0.3)) && b.goal !== 1 && now - p.lastCombatAt > 4000) {
       sim.setQuiz(p, true);
       b.quizUntil = now + 6000 + R() * 9000;
       b.nextQuiz = b.quizUntil + 14000 + R() * 26000;

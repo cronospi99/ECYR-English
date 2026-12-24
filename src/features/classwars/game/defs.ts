@@ -1,6 +1,7 @@
 /* Class Wars — game content: the 25 teacher powers, weapons, mystery-box effects and shop upgrades. */
 import { TEACHERS } from '@/features/cards/teachers';
 import type { IconKey } from './icons';
+import { ANSWER_ENERGY } from './constants';
 import type { Tx } from '../i18n';
 
 export const CHAR_IDS = TEACHERS.map((t) => t.id);
@@ -74,15 +75,15 @@ export interface WeaponDef {
 
 export const INF = 255;
 export const WEAPONS: WeaponDef[] = [
-  { id: 0, key: 'chalk', name: ['Chalk', 'Tiza'], ic: 'chalk', kind: 'proj', dmg: 11, cd: 340, speed: 720, range: 520, ammo: INF, kb: 70, radius: 7, color: '#ffffff', en: 5, desc: ['Your basic weapon: unlimited chalk.', 'Tu arma básica: lanza tizas sin límite.'] },
-  { id: 1, key: 'prickler', name: ['Hedgehog', 'Erizo'], ic: 'hedgehog', kind: 'melee', dmg: 26, cd: 520, speed: 0, range: 92, ammo: INF, kb: 560, radius: 0, color: '#4f8a2b', en: 6, desc: ['A close-range hit that pushes far so you can steal diamonds.', 'Golpea cuerpo a cuerpo y empuja lejos para robar diamantes.'], lasts: 60 },
-  { id: 2, key: 'bubble', name: ['Bubbler', 'Burbujeador'], ic: 'bubble', kind: 'proj', dmg: 15, cd: 210, speed: 650, range: 560, ammo: 24, kb: 90, radius: 9, color: '#7fdcff', en: 4, desc: ['A burst of fast bubbles.', 'Ráfaga de burbujas rápidas.'] },
-  { id: 3, key: 'eraser', name: ['Eraser Launcher', 'Lanzaborradores'], ic: 'eraser', kind: 'explosive', dmg: 30, cd: 760, speed: 560, range: 600, ammo: 6, kb: 400, radius: 78, color: '#ff7aa8', en: 12, desc: ['Erasers that explode in an area.', 'Borradores que explotan en área.'] },
-  { id: 4, key: 'highlighter', name: ['Highlighter Beam', 'Rayo resaltador'], ic: 'highlighter', kind: 'pierce', dmg: 22, cd: 460, speed: 1100, range: 780, ammo: 10, kb: 130, radius: 8, color: '#d7ff3a', en: 9, desc: ['Goes through every rival in line.', 'Atraviesa a todos los rivales en línea.'] },
-  { id: 5, key: 'clips', name: ['Clip Shooter', 'Clipadora'], ic: 'clip', kind: 'spread', dmg: 10, cd: 520, speed: 760, range: 430, ammo: 12, kb: 110, radius: 6, color: '#cfd8dc', en: 7, desc: ['Three paper clips in a fan per shot.', 'Tres clips en abanico de un disparo.'] },
-  { id: 6, key: 'glitter', name: ['Glitter Bomb', 'Bomba de purpurina'], ic: 'glitter', kind: 'grenade', dmg: 34, cd: 820, speed: 0, range: 420, ammo: 4, kb: 430, radius: 96, color: '#ff5ce1', en: 14, desc: ['Throw it where you aim: it explodes in glitter!', 'Lánzala donde apuntas: ¡explota en purpurina!'] },
+  { id: 0, key: 'chalk', name: ['Chalk', 'Tiza'], ic: 'chalk', kind: 'proj', dmg: 11, cd: 340, speed: 720, range: 520, ammo: INF, kb: 70, radius: 7, color: '#ffffff', en: 20, desc: ['Your basic weapon: unlimited chalk.', 'Tu arma básica: lanza tizas sin límite.'] },
+  { id: 1, key: 'prickler', name: ['Hedgehog', 'Erizo'], ic: 'hedgehog', kind: 'melee', dmg: 26, cd: 520, speed: 0, range: 92, ammo: INF, kb: 560, radius: 0, color: '#4f8a2b', en: 25, desc: ['A close-range hit that pushes far so you can steal diamonds.', 'Golpea cuerpo a cuerpo y empuja lejos para robar diamantes.'], lasts: 60 },
+  { id: 2, key: 'bubble', name: ['Bubbler', 'Burbujeador'], ic: 'bubble', kind: 'proj', dmg: 15, cd: 210, speed: 650, range: 560, ammo: 24, kb: 90, radius: 9, color: '#7fdcff', en: 16, desc: ['A burst of fast bubbles.', 'Ráfaga de burbujas rápidas.'] },
+  { id: 3, key: 'eraser', name: ['Eraser Launcher', 'Lanzaborradores'], ic: 'eraser', kind: 'explosive', dmg: 30, cd: 760, speed: 560, range: 600, ammo: 6, kb: 400, radius: 78, color: '#ff7aa8', en: 50, desc: ['Erasers that explode in an area.', 'Borradores que explotan en área.'] },
+  { id: 4, key: 'highlighter', name: ['Highlighter Beam', 'Rayo resaltador'], ic: 'highlighter', kind: 'pierce', dmg: 22, cd: 460, speed: 1100, range: 780, ammo: 10, kb: 130, radius: 8, color: '#d7ff3a', en: 36, desc: ['Goes through every rival in line.', 'Atraviesa a todos los rivales en línea.'] },
+  { id: 5, key: 'clips', name: ['Clip Shooter', 'Clipadora'], ic: 'clip', kind: 'spread', dmg: 10, cd: 520, speed: 760, range: 430, ammo: 12, kb: 110, radius: 6, color: '#cfd8dc', en: 28, desc: ['Three paper clips in a fan per shot.', 'Tres clips en abanico de un disparo.'] },
+  { id: 6, key: 'glitter', name: ['Glitter Bomb', 'Bomba de purpurina'], ic: 'glitter', kind: 'grenade', dmg: 34, cd: 820, speed: 0, range: 420, ammo: 4, kb: 430, radius: 96, color: '#ff5ce1', en: 56, desc: ['Throw it where you aim: it explodes in glitter!', 'Lánzala donde apuntas: ¡explota en purpurina!'] },
   // Knockback only: stats here are tier 1 (see BLASTER); the magazine reloads by itself.
-  { id: 7, key: 'pixel', name: ['Pixel Blaster', 'Bláster de píxeles'], ic: 'pixel', kind: 'proj', dmg: 10, cd: 230, speed: 980, range: 680, ammo: 24, kb: 120, radius: 8, color: '#7ff6ff', en: 4, desc: ['Fires fast pixel bolts. Every hit raises the rival\'s %, and the higher it is, the farther they fly.', 'Dispara ráfagas de píxeles. Cada impacto sube el % del rival, y cuanto más alto, más lejos vuela.'] },
+  { id: 7, key: 'pixel', name: ['Pixel Blaster', 'Bláster de píxeles'], ic: 'pixel', kind: 'proj', dmg: 10, cd: 230, speed: 980, range: 680, ammo: 24, kb: 120, radius: 8, color: '#7ff6ff', en: 16, desc: ['Fires fast pixel bolts. Every hit raises the rival\'s %, and the higher it is, the farther they fly.', 'Dispara ráfagas de píxeles. Cada impacto sube el % del rival, y cuanto más alto, más lejos vuela.'] },
 ];
 
 /** Projectile kinds besides weapons (powers). Index space shared with weapon ids. */
@@ -114,16 +115,17 @@ export const BOX_EFFECTS: { id: BoxEffect; w: number; title: Tx; ic: IconKey; co
   { id: 'happy', w: 6, title: ['HAPPY HOUR', 'HORA FELIZ'], ic: 'happy', color: '#ffd60a' },
 ];
 
-/** What a box does to your diamonds: add a flat amount, multiply them or cut them. */
+/** What a box does to your diamonds: add a flat amount, multiply them or cut them. No single box
+    moves more than BOX_CAP either way, so the match is won by answering and playing, not by luck. */
 export interface DiaOutcome { kind: 'add' | 'mul' | 'cut'; v: number; w: number }
 export const DIA_OUTCOMES: DiaOutcome[] = [
-  { kind: 'add', v: 5, w: 22 }, { kind: 'add', v: 10, w: 22 }, { kind: 'add', v: 50, w: 12 }, { kind: 'add', v: 100, w: 6 },
-  { kind: 'add', v: 500, w: 1.6 }, { kind: 'add', v: 1000, w: 0.6 },
-  { kind: 'mul', v: 1.5, w: 6 }, { kind: 'mul', v: 2, w: 3.5 }, { kind: 'mul', v: 3, w: 1.4 }, { kind: 'mul', v: 5, w: 0.5 },
-  { kind: 'cut', v: 25, w: 6 }, { kind: 'cut', v: 50, w: 3 }, { kind: 'cut', v: 75, w: 1.2 }, { kind: 'cut', v: 90, w: 0.5 },
+  { kind: 'add', v: 10, w: 18 }, { kind: 'add', v: 25, w: 24 }, { kind: 'add', v: 50, w: 18 }, { kind: 'add', v: 100, w: 8 },
+  { kind: 'add', v: 150, w: 3 },
+  { kind: 'mul', v: 1.5, w: 7 }, { kind: 'mul', v: 2, w: 4 }, { kind: 'mul', v: 3, w: 1.5 },
+  { kind: 'cut', v: 25, w: 6 }, { kind: 'cut', v: 50, w: 2.5 },
 ];
 export const outcomeLabel = (o: DiaOutcome) => (o.kind === 'add' ? `+${o.v}` : o.kind === 'mul' ? `×${o.v}` : `−${o.v}%`);
-export const outcomeColor = (o: DiaOutcome) => (o.kind === 'cut' ? '#ff5b5b' : o.kind === 'mul' || o.v >= 500 ? '#ffd23f' : '#7ef0ff');
+export const outcomeColor = (o: DiaOutcome) => (o.kind === 'cut' ? '#ff5b5b' : o.kind === 'mul' || o.v >= 100 ? '#ffd23f' : '#7ef0ff');
 
 export interface UpgradeDef {
   id: 'en' | 'streak' | 'box' | 'eff' | 'ins' | 'hp';
@@ -135,15 +137,18 @@ export interface UpgradeDef {
   desc: Tx;
 }
 
-/** Upgrades are paid with energy: spend it now to move and fight, or invest it to earn more. */
+/** Upgrades are paid with energy: spend it now to move and fight, or invest it to earn more.
+    Energy numbers here are for ANSWER_ENERGY per answer; `scaled` adapts them to the teacher's choice. */
 export const UPGRADES: UpgradeDef[] = [
-  { id: 'en', name: ['Energy per Answer', 'Energía por pregunta'], ic: 'bolt', values: [1200, 1500, 1850, 2300, 2850, 3500], costs: [0, 2400, 5000, 9000, 15000, 24000], fmt: (v) => `+${v}`, desc: ['The energy each correct answer gives you.', 'La energía que recargas con cada respuesta correcta.'] },
-  { id: 'streak', name: ['Streak Bonus', 'Bonus de racha'], ic: 'flame', values: [0, 60, 120, 200, 300, 450], costs: [0, 2000, 4500, 8000, 13000, 20000], fmt: (v) => `+${v}/streak`, desc: ['Extra energy for every correct answer in a row (up to 10).', 'Energía extra por cada acierto seguido (hasta 10).'] },
-  { id: 'box', name: ['Box Diamonds', 'Diamantes por caja'], ic: 'gem', values: [1, 1.25, 1.5, 2, 2.5, 3], costs: [0, 3000, 6500, 11000, 18000, 28000], fmt: (v) => `×${v}`, desc: ['Multiplies the diamonds you add from mystery boxes.', 'Multiplica los diamantes que sumas con cada caja sorpresa.'] },
-  { id: 'eff', name: ['Energy Saver', 'Ahorro de energía'], ic: 'battery', values: [1, 0.85, 0.7, 0.55, 0.4], costs: [0, 2500, 5500, 10000, 17000], fmt: (v) => `${Math.round(v * 100)} %`, desc: ['Every step and every shot costs less energy.', 'Cada paso y cada disparo gasta menos energía.'] },
-  { id: 'ins', name: ['Insurance', 'Seguro'], ic: 'vault', values: [0, 20, 40, 60, 75], costs: [0, 2000, 4500, 8500, 14000], fmt: (v) => `${v} %`, desc: ['Share of your diamonds you keep when knocked out (and on box cuts).', 'Parte de tus diamantes que NO pierdes si te noquean (ni en los recortes de las cajas).'] },
-  { id: 'hp', name: ['Max Health', 'Vida máxima'], ic: 'heart', values: [100, 120, 140, 160, 180], costs: [0, 1800, 4000, 7500, 12500], fmt: (v) => `${v}`, desc: ['More health to survive fights.', 'Más vida para aguantar los combates.'] },
+  { id: 'en', name: ['Energy per Answer', 'Energía por pregunta'], ic: 'bolt', values: [1500, 1850, 2300, 2850, 3500, 4300], costs: [0, 2500, 4500, 7500, 12000, 18000], fmt: (v) => `+${v}`, desc: ['The energy each correct answer gives you.', 'La energía que recargas con cada respuesta correcta.'] },
+  { id: 'streak', name: ['Streak Bonus', 'Bonus de racha'], ic: 'flame', values: [0, 75, 150, 250, 375, 550], costs: [0, 2000, 4000, 7000, 11000, 16000], fmt: (v) => `+${v}/streak`, desc: ['Extra energy for every correct answer in a row (up to 10).', 'Energía extra por cada acierto seguido (hasta 10).'] },
+  { id: 'box', name: ['Box Diamonds', 'Diamantes por caja'], ic: 'gem', values: [1, 1.2, 1.4, 1.6, 1.8, 2], costs: [0, 3000, 5500, 9000, 14000, 20000], fmt: (v) => `×${v}`, desc: ['Multiplies the diamonds you add from mystery boxes.', 'Multiplica los diamantes que sumas con cada caja sorpresa.'] },
+  { id: 'eff', name: ['Energy Saver', 'Ahorro de energía'], ic: 'battery', values: [1, 0.85, 0.7, 0.55, 0.4], costs: [0, 2500, 5000, 8500, 13000], fmt: (v) => `${Math.round(v * 100)} %`, desc: ['Every step and every shot costs less energy.', 'Cada paso y cada disparo gasta menos energía.'] },
+  { id: 'ins', name: ['Insurance', 'Seguro'], ic: 'vault', values: [0, 20, 40, 60, 75], costs: [0, 2000, 4000, 7000, 11000], fmt: (v) => `${v} %`, desc: ['Share of your diamonds you keep when knocked out (and on box cuts).', 'Parte de tus diamantes que NO pierdes si te noquean (ni en los recortes de las cajas).'] },
+  { id: 'hp', name: ['Max Health', 'Vida máxima'], ic: 'heart', values: [100, 120, 140, 160, 180], costs: [0, 1800, 3500, 6000, 10000], fmt: (v) => `${v}`, desc: ['More health to survive fights.', 'Más vida para aguantar los combates.'] },
 ];
+/** Upgrades that mean something in each mode (no diamonds or health in the side-view ones). */
+export const upgradesFor = (g: string) => UPGRADES.filter((u) => g === 'arena' || (u.id !== 'box' && u.id !== 'ins' && (u.id !== 'hp' || g !== 'climb')));
 export type UpKey = UpgradeDef['id'];
 export type Ups = Record<UpKey, number>;
 export const UP_KEYS: UpKey[] = UPGRADES.map((u) => u.id);
@@ -159,10 +164,21 @@ export const upsFromArr = (a: number[] | undefined): Ups => {
   return u;
 };
 
+/** An energy amount of this file (made for ANSWER_ENERGY) at the match's energy per answer. */
+export const scaled = (v: number, per: number) => Math.round((v * per) / ANSWER_ENERGY / 10) * 10;
+/** Energy to reach level `lvl` of an upgrade in this match. */
+export const upCost = (k: UpKey, lvl: number, per: number) => scaled(UPGRADES.find((x) => x.id === k)?.costs[lvl] ?? 0, per);
+/** The value of an upgrade as the shop shows it (energy ones follow the match's energy per answer). */
+export const upLabel = (k: UpKey, lvl: number, per: number) => {
+  const u = UPGRADES.find((x) => x.id === k)!;
+  const v = upValue(k, lvl);
+  return u.fmt(k === 'en' || k === 'streak' ? scaled(v, per) : v);
+};
+
 /** Energy for a correct answer with these upgrades and streak (before this answer). */
-export function answerGain(ups: Ups, streak: number, genius: boolean) {
+export function answerGain(ups: Ups, streak: number, genius: boolean, per: number = ANSWER_ENERGY) {
   const base = upValue('en', ups.en) + upValue('streak', ups.streak) * Math.min(streak, 10);
-  return Math.round(base * (genius ? 2 : 1));
+  return scaled(base * (genius ? 2 : 1), per);
 }
 
 /** Multiplier on what steps and shots cost (the efficiency upgrade). */

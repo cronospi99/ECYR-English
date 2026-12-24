@@ -8,6 +8,149 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — LANGUAGE DEFENDERS: ESCENARIOS NUEVOS Y PARTIDA MÁS FLUIDA
+======================================================================
+
+Sin pasos en Supabase. Las preguntas, los textos y los audios no cambian.
+
+  • Los cinco escenarios están modelados de nuevo: el colegio con su reloj
+    y el bus, el cementerio con capilla y mausoleos, la calle de neón con
+    letreros, la planta tóxica con tanques y tuberías, y las ruinas con
+    acueducto. Ladrillos, tablas, tejas, óxido y ventanas tienen relieve.
+  • Fuego, humo, niebla, brasas, murciélagos, cielo y luna con cráteres se
+    mueven solos. El portal es de piedra con líquido vivo por dentro.
+  • Los proyectiles son objetos en 3D (tizas, lápices, balones, libros,
+    marcadores...) y las ideas vuelan hasta el contador al recogerlas.
+  • Mejor respuesta al jugar: vista previa al ubicar, caída y rebote al
+    colocar, golpe al impactar, barra de vida solo cuando hace falta y
+    celebración al ganar.
+  • El tablero completo cabe en cualquier pantalla. En el celular vertical
+    antes se cortaba una columna.
+  • Más fluido: descarga unos 5 MB menos, prepara todo antes de empezar
+    (ya no hay tirones cuando sale algo nuevo) y cada cuadro dibuja 195
+    objetos en vez de 626, con un 30 % menos de geometría.
+  • Las miniaturas para elegir escenario son fotos reales del juego.
+  • Pruebas automáticas nuevas (e2e/defenders.spec.ts): ganar, perder, Book
+    Blitz, Boss Exam y un combate largo en los cinco escenarios.
+
+
+======================================================================
+DICIEMBRE 2026 — CLASS WARS: DÍA DE CLASES, MODO DE ESCALADA Y REPORTE
+======================================================================
+
+PASO EN SUPABASE (una vez): pega supabase/migrations/30_class_wars_reports.sql
+en el SQL Editor y ejecútala. Sin ese paso todo funciona igual, pero el
+historial de reportes se queda en el navegador donde se jugó.
+
+  • Día de clases (se puede apagar al crear la partida): entrada de 20
+    segundos sin ataques, recreo (30 segundos en que moverse no gasta y
+    acertar da el doble), examen sorpresa (la misma pregunta para toda la
+    clase, también en el proyector; si acierta el 60 % hay premio para
+    todos), cambio de salón y último timbre (acertar da el doble).
+  • Modo nuevo, Top of the Class: escalar la academia hasta el cielo de
+    repisa en repisa. Caminar y saltar gastan energía, cada piso es
+    terreno seguro y la partida termina cuando tres llegan a la cima.
+  • Carrera con cuatro estaciones que no se pierden, y 60 segundos para
+    que lleguen los demás cuando gana el primero.
+  • Splash Recess: salones que se cierran 20 segundos al pintarlos
+    completos y balde de pintura por tres aciertos seguidos.
+  • Sky Detention: cartel de «se busca» para quien va de primero, y las
+    plataformas más altas se mueven.
+  • Quien llega tarde recibe energía y las mejoras promedio del grupo.
+  • La partida ya no se pierde: si se recarga o se cierra el proyector,
+    al volver a Nueva partida aparece «Reanudar» (hasta 30 minutos). Un
+    estudiante que cambia de celular recupera su personaje.
+  • Durante la partida el docente puede sumar un minuto, ver quién está
+    respondiendo y sacar a alguien.
+  • Reporte de la clase al terminar: preguntas para repasar, el error más
+    común, quién la falló y quién necesita apoyo. Se copia o se baja para
+    Excel. Hay historial en Nueva partida.
+  • Preguntas según cada estudiante: a quien va muy bien le llegan antes
+    las que más falla la clase; a quien le cuesta, las que más aciertan.
+    Siempre de la unidad elegida, y ninguna se pierde.
+
+
+======================================================================
+DICIEMBRE 2026 — CLASS WARS: ESCENARIOS DE ACADEMIA Y MAPAS SEGÚN EL GRUPO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Los tres modos ahora pasan en una academia de idiomas: recepción,
+    salones con sillas de brazo rojo, murales, sala de lectura, cine y
+    terraza, dibujados a mano para el juego e inspirados en las sedes de
+    Smart. Siguen los portales, los árboles y las cajas.
+  • No se usa ninguna foto, ninguna persona real ni el logo.
+  • El mapa crece con el grupo: 6 personas ya no se pierden en un mapa
+    hecho para 40, y 40 ya no van apretadas.
+  • Sky Detention: nadie aparece sobre el vacío.
+
+
+======================================================================
+DICIEMBRE 2026 — CLASS WARS: REGLAS JUSTAS Y ENERGÍA QUE SE GANA RESPONDIENDO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Energía: solo se gana respondiendo bien. Cada acierto da 1.500 y el
+    docente lo cambia al crear la partida (de 500 a 5.000). Cada paso
+    gasta 10 y los disparos gastan más, así que correr sin parar agota un
+    acierto en unos 20 segundos.
+  • Llaves: cada caja sorpresa pide una llave. Se empieza con 3 y cada
+    acierto da 2 (máximo 8). Ninguna caja suma ni quita más de 150
+    diamantes (la mejora «Diamantes por caja» sube ese tope).
+  • Adivinar ya no conviene: al fallar se ve la respuesta correcta 3
+    segundos (7 si se tocó sin leer o van tres fallos seguidos) y la
+    pregunta vuelve a salir más tarde con las opciones en otro orden.
+  • Carrera: cada acierto suma 50 diamantes y las cajas y los noqueos solo
+    cubren la mitad de la meta. Nadie gana sin responder.
+  • Knockback ahora se llama Sky Detention: 100 puntos por cada rival que
+    sacas y 50 por cada acierto. Que te saquen no quita puntos. Sus cajas
+    dan herramientas, no diamantes.
+  • Color Clash ahora se llama Splash Recess: si los equipos quedan
+    empatados hay 30 segundos extra; si siguen igual, gana el que tenga
+    más respuestas correctas, y si no, se anuncia empate.
+  • Arreglado: un empate se anunciaba como victoria; quien se reconectaba
+    mientras respondía perdía el escudo; un celular bloqueado se quedaba
+    quieto en el aire al recibir un golpe.
+  • Prueba nueva con partidas simuladas: npm run test:classwars.
+
+
+DICIEMBRE 2026 — IMPOSTOR (VIDEOJUEGO): MAPAS NUEVOS Y MISIONES POR UNIDAD
+======================================================================
+
+Sin pasos en Supabase. El modo clásico no cambia y el relay tampoco.
+
+  • Tres mapas para elegir en la sala: el campus (23 lugares al aire libre
+    y en edificios, con jardín de setos y un canal con puentes), el
+    aeropuerto (16 lugares y bandas transportadoras que te llevan) y la
+    academia de siempre, un 30 % más amplia.
+  • El docente elige nivel (A1 a C2) y las unidades que quiere practicar.
+    Las misiones salen de esas lecciones: arreglar el error, armar la
+    frase, decidir si está bien, ordenar un diálogo, unir significados,
+    completar, deletrear, escuchar y la prueba de la unidad. También puede
+    mezclarlas con las misiones generales, que siguen todas.
+  • Entregas: se recoge un objeto y una pista en inglés dice a qué sala
+    llevarlo, sin nombrarla.
+  • Al final, «Para repasar en clase» muestra qué lecciones costaron más
+    en el primer intento.
+  • Juego: camino de puntos hasta la misión que sigues, plano que se toca,
+    palanca que acompaña el dedo, tablero de asistencia, lluvia de
+    notificaciones y cierre de salas para el adicto al celular, reuniones
+    que dicen dónde apareció el cuerpo, tu recorrido como coartada y
+    «Listo para votar». Quien entra en el primer minuto y medio juega.
+  • Rendimiento: el celular dibuja en un solo lienzo con el mapa ya
+    pintado por partes, y baja la calidad solo si el teléfono es lento.
+  • Arreglos: si alguien se desconecta, la clase igual puede ganar por
+    misiones; si gana la alarma, la pantalla final lo dice; las preguntas
+    ya no se repiten dentro de una misión; la pausa entre eliminaciones
+    se ajusta al número de jugadores.
+  • Las preguntas de unidad se generan del contenido de los libros con
+    npm run impostor:units (no cambia el contenido). Prueba nueva:
+    npm run test:impostor.
+
+
+======================================================================
 DICIEMBRE 2026 — TUTORIALES: RITMO MÁS ÁGIL Y AVA MÁS DINÁMICA
 ======================================================================
 

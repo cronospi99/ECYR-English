@@ -1,4 +1,5 @@
 /* Class Wars — shared UI pieces: chunky game buttons, panels, the animated teacher toon. */
+import type { Game } from '../game/constants';
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { TeacherToon } from '@/features/cards/TeacherToon';
 import { TEACHERS } from '@/features/cards/teachers';
@@ -85,6 +86,11 @@ export function GameIcon({ k, size = 24, className }: { k: IconKey; size?: numbe
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('rounded-[22px] border-2 border-white/10 bg-[#202a63]/85 shadow-[0_10px_30px_rgba(0,0,0,.35)] backdrop-blur', className)}>{children}</div>;
+}
+
+/** The unit of a player's number: diamonds, painted blocks, launches or metres. */
+export function ScoreIcon({ game, size }: { game: Game; size: number }) {
+  return game === 'paint' ? <GameIcon k="brush" size={size} /> : game === 'kb' ? <GameIcon k="launch" size={size} /> : game === 'climb' ? <span className="font-black opacity-80" style={{ fontSize: size * 0.9 }}>m</span> : <Diamond size={size} />;
 }
 
 export function Diamond({ size = 22, className }: { size?: number; className?: string }) {

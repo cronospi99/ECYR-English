@@ -154,6 +154,14 @@ ok "anon reporta un error" anon "" "insert into public.client_errors(kind,messag
 ok "S1 reporta un error" $A $S1 "insert into public.client_errors(kind,message) values ('error','x')"
 ok "Dueña lee la hoja de ruta (42 filas)" $A $O "select 1/(case when count(*)=42 then 1 else 0 end) from public.admin_roadmap_items"
 ok "Dueña marca una función de la hoja de ruta" $A $O "update public.admin_roadmap_items set done_at=current_date where id=1 returning id"
+R="'{\"players\":[]}'"
+F2=00000000-0000-0000-0000-0000000000f2
+ok "T1 guarda y relee su reporte de Class Wars" $A $T1 "select public.save_class_wars_report('00000000-0000-0000-0000-0000000000f1','climb','A2',3,9,67,$R); select 1/count(*) from public.class_wars_reports"
+ok "T1 no puede pisar el reporte de T2" $A $T1 "select public.save_class_wars_report('$F2','kb','A2',3,9,67,$R); set local role postgres; select 1/count(*) from public.class_wars_reports where id='$F2' and mode='classic'"
+ok "T1 no puede borrar el reporte de T2" $A $T1 "select public.delete_class_wars_report('$F2'); set local role postgres; select 1/count(*) from public.class_wars_reports where id='$F2'"
+try "S1 guarda un reporte de Class Wars" $A $S1 "select public.save_class_wars_report('00000000-0000-0000-0000-0000000000f1','climb','A2',3,9,67,$R)"
+try "S2 lee los reportes de Class Wars de su docente" $A $S2 "select count(*) from public.class_wars_reports"
+try "T1 escribe directo en la tabla de reportes" $A $T1 "insert into public.class_wars_reports(id,teacher_id,mode,report) values (gen_random_uuid(),'$T1','kb','{}')"
 ok "Dueña lee el resumen de errores" $A $O "select count(*) from public.client_errors_summary(7)"
 
 echo

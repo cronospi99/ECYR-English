@@ -6,11 +6,10 @@ import { Game, PLANTS, THEMES, PLANT_DESC, ZOMBIE_INFO, availablePlants, ROWS, C
          DIFFICULTIES, DEFAULT_DIFFICULTY, plantStats, zombieStats, EVOLVE,
          MAX_PLANT_LEVEL } from './game';
 import { preloadSprites, spriteURL } from './sprites';
-import { preloadModels } from './models3d';
 import { SFX, setMuted, isMuted, suspendAudio } from './audio';
 import { startMusic, stopMusic, disposeMusic, isMusicPlaying, getTracks, getTrackSelection, selectTrack } from './music';
 import { bridge } from '../bridge';
-import { isPainted, backdropThumb } from '../backdrops';
+import { hasSet } from '../stage/sets';
 import { ClassHost, ClassClient, joinURL, makeQR } from './net';
 
 const musicWanted = () => localStorage.getItem('ld:music') !== 'off';
@@ -63,11 +62,20 @@ function show(screenId) {
 function starStr(n) { return '⭐'.repeat(n) + '☆'.repeat(3 - n); }
 
 /* ================= HUD hooks ================= */
+const hudSeen = {};      // what the HUD shows now
+let streakTimer = 0;
 const hooks = {
-  onSun(v) { $('sun-amount').textContent = v; renderCards(); },
+  onSun(v) {
+    const el = $('sun-amount'), up = v > (parseInt(el.textContent, 10) || 0);
+    el.textContent = v;
+    if (up) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    renderCards();
+  },
+  // Called every frame in the quick games: the page is only touched when something changed.
   onWave(spawned, total, label) {
-    $('wave-bar').style.width = `${Math.round((spawned / Math.max(total, 1)) * 100)}%`;
-    $('wave-label').textContent = label;
+    const w = `${Math.round((spawned / Math.max(total, 1)) * 100)}%`, bar = $('wave-bar'), txt = $('wave-label');
+    if (hudSeen.bar !== bar || hudSeen.w !== w) { bar.style.width = w; hudSeen.bar = bar; hudSeen.w = w; }
+    if (hudSeen.txt !== txt || hudSeen.label !== label) { txt.textContent = label; hudSeen.txt = txt; hudSeen.label = label; }
   },
   onCards() { renderCards(); },
   onAmmo(n) { $('ammo-count').textContent = n; },
@@ -78,7 +86,8 @@ const hooks = {
     el.style.animation = 'none';
     void el.offsetWidth;
     el.style.animation = '';
-    setTimeout(() => el.classList.add('hidden'), 1700);
+    clearTimeout(streakTimer);   // or the previous message's timer would hide this one early
+    streakTimer = setTimeout(() => el.classList.add('hidden'), 2100);
   },
   onEnd(won, stats) {
     store.addGlobal(stats.asked, stats.correct);
@@ -137,17 +146,25 @@ function renderCards() {
       tray.appendChild(el);
     }
   }
+  // Runs every frame while a card recharges: each card remembers what it shows and only writes the
+  // difference; the recharge shade moves in forty steps with a short transition in between.
   for (const el of tray.children) {
     const card = game.cards.find(c => c.id === el.dataset.id);
     if (!card) continue;                 // carta huérfana: nunca tumbes el HUD por ella
-    const def = PLANTS[card.id];
-    el.classList.toggle('selected', game.selectedCard === card.id);
-    el.classList.toggle('unaffordable', game.sunAmount < def.cost);
-    el.querySelector('.card-cd').style.transform = `scaleY(${card.cd > 0 ? card.cd / def.cooldown : 0})`;
+    const def = PLANTS[card.id], was = el._ld || (el._ld = { cd: 0, el: el.querySelector('.card-cd') });
+    const sel = game.selectedCard === card.id, poor = game.sunAmount < def.cost, step = card.cd > 0 ? Math.ceil((card.cd / def.cooldown) * 40) / 40 : 0;
+    if (was.sel !== sel) el.classList.toggle('selected', was.sel = sel);
+    if (was.poor !== poor) el.classList.toggle('unaffordable', was.poor = poor);
+    if (was.cd !== step) {
+      was.el.style.transform = `scaleY(${step})`;
+      if (was.cd > 0 && step === 0) { el.classList.add('ready'); setTimeout(() => el.classList.remove('ready'), 700); }
+      was.cd = step;
+    }
   }
-  $('shovel').classList.toggle('selected', game.shovelMode);
+  const shovel = $('shovel'), dock = $('card-dock');
+  if (shovel._ld !== game.shovelMode) shovel.classList.toggle('selected', shovel._ld = game.shovelMode);
   // while a defender is picked the dock steps back so the board shows through
-  $('card-dock').classList.toggle('placing', !!game.selectedCard);
+  if (dock._ld !== !!game.selectedCard) dock.classList.toggle('placing', dock._ld = !!game.selectedCard);
 }
 
 /* ============ Tablero de selección de plantas (Improve / Shovel) ============ */
@@ -1446,12 +1463,12 @@ function openScenario() {
   grid.innerHTML = '';
   const cur = (game && game.themeId) || localStorage.getItem('ld:theme') || 'dusk';
   for (const [id, t] of Object.entries(THEMES)) {
-    if (!isPainted(id)) continue; // Language Defenders keeps only its own burnt-out city sets
+    if (!hasSet(id)) continue; // Language Defenders keeps only its own burnt-out city sets
     const b = document.createElement('button');
     b.className = 'scenario-btn' + (id === cur ? ' selected' : '');
-    // miniatura del fondo pintado real para que se vea qué escenario eliges
+    // una foto del escenario real, para que se vea cuál eliges
     b.innerHTML =
-      `<img class="sc-thumb" src="${isPainted(id) ? backdropThumb(id) : `/defenders/backgrounds/${id}.sd.webp`}" alt="" loading="lazy">` +
+      `<img class="sc-thumb" src="/defenders/scenes/${id}.webp" alt="" loading="lazy">` +
       `<span class="sc-label"><span class="sc-emoji">${t.emoji}</span> ${t.name}</span>`;
     b.addEventListener('click', () => {
       SFX.click();
@@ -1735,16 +1752,16 @@ export async function boot() {
       );
       return;
     }
-    // si la carga de sprites/modelos tarda demasiado, seguimos con respaldos
+    // si la carga de sprites tarda demasiado, seguimos con respaldos
     await Promise.race([
-      Promise.all([preloadSprites(), preloadModels()]),
+      preloadSprites(),
       new Promise(res => { loadTimer = setTimeout(res, 20000); }),
     ]);
     clearTimeout(loadTimer); loadTimer = 0;
     if (disposed) return;
     for (const img of document.querySelectorAll('#ld-app img[data-sprite]')) img.src = spriteURL(img.dataset.sprite);
     game = new Game($('game-canvas'), quiz, hooks);
-    if (import.meta.env.DEV) window.__game = game; // debug/tests
+    if (import.meta.env.DEV || navigator.webdriver) window.__game = game; // debug/tests
     bindUI();
     buildMenu();
     // Out of the loading art: fade to black, swap to the menu while it's dark, let the 3D scene
@@ -1754,7 +1771,7 @@ export async function boot() {
     await new Promise(r => setTimeout(r, 750));
     if (disposed) return;
     show('screen-menu');
-    try { game.renderer.compile(game.scene, game.camera); } catch { /* compiles on first draw */ }
+    try { game.warm(); } catch (e) { console.warn('warm-up skipped', e); }
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     await new Promise(r => setTimeout(r, 450));
     if (disposed) return;
@@ -1788,5 +1805,5 @@ export function dispose() {
   if (kickMusicRef) document.removeEventListener('pointerdown', kickMusicRef);
   try { quiz.hide?.(); } catch { /* no question open */ }
   if (game) { game.dispose(); game = null; }
-  if (import.meta.env.DEV && window.__game) window.__game = null;
+  if (window.__game) window.__game = null;
 }

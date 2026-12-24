@@ -3,10 +3,11 @@
 import { BOX_COOLDOWN_MS, FLAG, PED_MS, TEAM_COLORS, TEAM_DARK, TILE, WORLD_H, WORLD_W, clamp, lerp, sideView } from '../game/constants';
 import { onGround } from '../game/kb';
 import { PaintLayer, Stage, pedestal } from './stage';
-import { BLASTER, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
+import { TowerStage } from './tower';
+import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, PIXEL, POWERS, UPGRADES, WEAPONS, PJ_LOOK, blasterTier, isPixelPj, outcomeColor, outcomeLabel } from '../game/defs';
 import { num, t as tr, tx, type Tx } from '../i18n';
 import type { IconKey } from '../game/icons';
-import { inBush, PROP_INFO, type GameMap, type Prop } from '../game/map';
+import { inBush, paintRooms, PROP_INFO, type GameMap, type Prop } from '../game/map';
 import type { RenderSource, RP } from '../game/client';
 import type { Fxq } from '../game/vis';
 import { PROJ_LOOK } from '../game/vis';
@@ -41,6 +42,8 @@ export class Renderer {
   canvas: HTMLCanvasElement;
   g: CanvasRenderingContext2D;
   w = 0; h = 0; dpr = 1;
+  /** Thumb controls cover the bottom of the screen: the ground is shown above them. */
+  private touch = false;
   quality = 2;
   maxQuality = 2;
   baseZoom = 1;
@@ -48,7 +51,9 @@ export class Renderer {
   mode: CamMode = 'follow';
   trauma = 0;
   private ground: Ground | null = null;
-  private stage: Stage | null = null;
+  private stage: Stage | TowerStage | null = null;
+  /** Match clock of this frame (moving ledges). */
+  private clock = 0;
   private paintLayer: PaintLayer | null = null;
   private map: GameMap | null = null;
   private tall: Prop[] = [];
@@ -84,7 +89,7 @@ export class Renderer {
   setMap(map: GameMap) {
     this.map = map;
     this.ground = sideView(map.kind) ? null : new Ground(map);
-    this.stage = sideView(map.kind) ? new Stage(map) : null;
+    this.stage = map.tower ? new TowerStage(map) : sideView(map.kind) ? new Stage(map) : null;
     this.paintLayer = map.kind === 'paint' && !map.tiles ? new PaintLayer(map) : null;
     this.resize();
     this.tall = map.props.filter((p) => !PROP_INFO[p.k].flat).sort((a, b) => a.y - b.y);
@@ -94,11 +99,12 @@ export class Renderer {
     const r = this.canvas.getBoundingClientRect();
     this.w = Math.max(1, r.width);
     this.h = Math.max(1, r.height);
+    this.touch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 700;
     this.dpr = Math.min(window.devicePixelRatio || 1, QUAL[this.quality].dpr);
     this.canvas.width = Math.round(this.w * this.dpr);
     this.canvas.height = Math.round(this.h * this.dpr);
     // Close, readable camera on phones and laptops alike (characters big on screen).
-    this.baseZoom = clamp(Math.sqrt(this.w * this.h) / 700, 1.08, 1.6) * (this.map?.kind === 'kb' ? 0.82 : this.map?.kind === 'paint' ? 0.9 : 1);
+    this.baseZoom = clamp(Math.sqrt(this.w * this.h) / 700, 1.08, 1.6) * (this.map?.kind === 'kb' ? 0.82 : this.map?.kind === 'paint' || this.map?.tower ? 0.9 : 1);
   }
 
   get qualityLabel() { return QUAL[this.quality].label; }
@@ -118,6 +124,7 @@ export class Renderer {
     const now = t0;
     if (!this.map || this.map !== src.map) this.setMap(src.map);
     const players = src.players();
+    this.clock = src.clock();
     const byIdx = new Map<number, RP>();
     for (const p of players) byIdx.set(p.idx, p);
     const me = players.find((p) => p.me) ?? null;
@@ -143,7 +150,10 @@ export class Renderer {
     const vx0 = this.cam.x - this.w / 2 / z - 40, vy0 = this.cam.y - this.h / 2 / z - 40;
     const vx1 = this.cam.x + this.w / 2 / z + 40, vy1 = this.cam.y + this.h / 2 / z + 40;
     const S = this.S;
-    if (this.stage) { this.stage.draw(g, S, vx0, vx1, vy0, vy1); this.stage.paint(g, src.vis, vx0, vx1, vy0, vy1); }
+    if (this.stage) { this.stage.draw(g, S, vx0, vx1, vy0, vy1, this.clock); this.stage.paint(g, src.vis, vx0, vx1, vy0, vy1);
+      // Splash Recess: the ground goes on under the level (room for the buttons on screen)
+      if (src.map.tiles && vy1 > src.map.h) { g.fillStyle = '#cdc7e4'; g.fillRect(vx0, src.map.h - 1, vx1 - vx0, 260); g.fillStyle = '#1b2350'; g.fillRect(vx0, src.map.h - 1, vx1 - vx0, 4); }
+    }
     else this.drawGround(vx0, vy0, vx1, vy1, S);
     if (this.paintLayer) {
       this.paintLayer.sync(src.vis);
@@ -162,6 +172,8 @@ export class Renderer {
     if (!this.stage) for (const bu of src.map.burrows) if (bu.x > vx0 - 90 && bu.x < vx1 + 90 && bu.y > vy0 - 70 && bu.y < vy1 + 70) this.drawPortal(bu.x, bu.y, bu.id, now);
 
     const vis = src.vis;
+    if (vis.day?.r) this.drawRecess(vis.day, now);
+    if (vis.locks.size) this.drawLocks(vis.locks, src.map, now);
     // zones + telegraphs
     for (const zn of vis.zones) this.drawZone(zn.kind, zn.x, zn.y, zn.r, (now - zn.born) / 1000, (zn.until - now) / 1000);
     for (const tg of vis.teles) {
@@ -189,8 +201,8 @@ export class Renderer {
     type D = { y: number; k: 0 | 1 | 2; p?: Prop; b?: { x: number; y: number; born: number; id: number; readyAt: number }; r?: RP };
     const list: D[] = [];
     for (const p of this.tall) {
-      if (p.x < vx0 - 80 || p.x > vx1 + 80 || p.y < vy0 - 20 || p.y > vy1 + 180) continue;
-      list.push({ y: p.y, k: 0, p });
+      if (p.x < vx0 - 170 || p.x > vx1 + 170 || p.y < vy0 - 20 || p.y > vy1 + 180) continue;
+      list.push({ y: p.k === 'facade' ? -1e6 : p.y, k: 0, p });
     }
     for (const b of vis.boxes.values()) if (b.x > vx0 && b.x < vx1 && b.y > vy0 && b.y < vy1 + 80) list.push({ y: b.y, k: 1, b });
     for (const p of players) {
@@ -270,6 +282,7 @@ export class Renderer {
 
     // screen-space effects
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    if (vis.day?.r && me) this.drawPointer(vis.day.x, vis.day.y, vis.day.r, now);
     if (this.hurtFlash > 0) {
       const gr = g.createRadialGradient(this.w / 2, this.h / 2, Math.min(this.w, this.h) * 0.3, this.w / 2, this.h / 2, Math.max(this.w, this.h) * 0.75);
       gr.addColorStop(0, 'rgba(255,0,0,0)');
@@ -298,7 +311,14 @@ export class Renderer {
     const kb = !!this.map && sideView(this.map.kind);
     const open = this.map?.kind === 'kb';
     let tx = this.cam.x, ty = this.cam.y, tz = this.baseZoom;
-    if (this.mode === 'follow' && me) {
+    const tower = this.map?.tower;
+    if (this.mode === 'follow' && me && tower) {
+      tx = me.x; ty = me.y - 70; // a bit more of what is above
+    } else if (this.mode === 'auto' && tower && players.length) {
+      // the tower on the projector: whoever is highest
+      const top = players.filter((p) => !(p.flags & FLAG.away)).reduce((a, p) => (p.y < a.y ? p : a), players[0]);
+      tx = MW / 2; ty = top.y - 60; tz = clamp(this.w / (MW + 260), 0.5, this.baseZoom);
+    } else if (this.mode === 'follow' && me) {
       tx = me.x + Math.cos(me.aim) * 46;
       ty = me.y - (kb ? 90 : 30) + Math.sin(me.aim) * 34;
     } else if (this.mode === 'map' || (this.mode === 'follow' && !me)) {
@@ -331,7 +351,7 @@ export class Renderer {
     const m = open ? 260 : kb ? 0 : 60; // the knockback stage shows some sky around it
     if (hw * 2 < MW + m * 2) this.cam.x = clamp(this.cam.x, hw - m, MW - hw + m);
     else this.cam.x = MW / 2;
-    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : m));
+    if (hh * 2 < MH + m * 2) this.cam.y = clamp(this.cam.y, hh - m, MH - hh + (open ? 40 : this.map?.tower ? (this.touch ? 170 : 72) : this.map?.tiles ? (this.touch ? 90 : 64) : m));
     else this.cam.y = MH / 2;
   }
 
@@ -343,8 +363,8 @@ export class Renderer {
     gr.setScale(S);
     this.chunkBudget = 8;
     const g = this.g;
-    for (let cy = Math.max(0, Math.floor(y0 / CHUNK)); cy <= Math.min(Math.floor(WORLD_H / CHUNK), Math.floor(y1 / CHUNK)); cy++)
-      for (let cx = Math.max(0, Math.floor(x0 / CHUNK)); cx <= Math.min(Math.floor(WORLD_W / CHUNK), Math.floor(x1 / CHUNK)); cx++) {
+    for (let cy = Math.max(0, Math.floor(y0 / CHUNK)); cy <= Math.min(Math.ceil(this.map!.h / CHUNK) - 1, Math.floor(y1 / CHUNK)); cy++)
+      for (let cx = Math.max(0, Math.floor(x0 / CHUNK)); cx <= Math.min(Math.ceil(this.map!.w / CHUNK) - 1, Math.floor(x1 / CHUNK)); cx++) {
         const has = gr.has(cx, cy);
         if (!has && this.chunkBudget-- <= 0) { g.fillStyle = cx % 2 ? '#4fcd4c' : '#45c043'; g.fillRect(cx * CHUNK, cy * CHUNK, CHUNK + 1, CHUNK + 1); continue; }
         g.drawImage(gr.get(cx, cy), cx * CHUNK, cy * CHUNK, CHUNK + 0.6, CHUNK + 0.6);
@@ -434,6 +454,55 @@ export class Renderer {
     g.save(); g.translate(x, y - h); g.scale(sc * (0.85 + Math.abs(Math.sin(now / 400 + gm.id)) * 0.15), sc);
     g.drawImage(sp.c, -sp.ax, -sp.ay, sp.w, sp.h);
     g.restore();
+  }
+
+  /** Recess on the lawn: a ring of little flags around the place, dim until it starts. */
+  private drawRecess(d: { from: number; until: number; x: number; y: number; r: number }, now: number) {
+    const g = this.g, soon = now < d.from, a = Math.min(1, (d.until - now) / 500), ry = d.r;
+    if (a <= 0) return;
+    g.save(); g.globalAlpha = a;
+    const gr = g.createRadialGradient(d.x, d.y, d.r * 0.3, d.x, d.y, d.r);
+    gr.addColorStop(0, 'rgba(255,214,60,0.05)'); gr.addColorStop(1, soon ? 'rgba(255,214,60,0.16)' : 'rgba(255,214,60,0.34)');
+    g.fillStyle = gr; g.beginPath(); g.arc(d.x, d.y, ry, 0, 7); g.fill();
+    g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = '#fff3c4'; g.setLineDash(soon ? [18, 14] : []); g.stroke(); g.setLineDash([]);
+    const C = ['#e63a2e', '#ffffff', '#2f647f', '#f2b632', '#93a035'], n = Math.round((d.r * 6.28) / 52), turn = soon ? 0 : now / 9000;
+    for (let i = 0; i < n; i++) {
+      const an = (i / n) * Math.PI * 2 + turn;
+      g.save(); g.translate(d.x + Math.cos(an) * d.r, d.y + Math.sin(an) * d.r); g.rotate(an - Math.PI / 2); g.scale(1, 1 + Math.sin(now / 260 + i) * 0.12);
+      g.beginPath(); g.moveTo(-13, 0); g.lineTo(13, 0); g.lineTo(0, 27); g.closePath(); g.fillStyle = C[i % C.length]; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); g.restore();
+    }
+    this.label(d.x, d.y - d.r - 26, soon ? tr(`RECESS IN ${Math.ceil((d.from - now) / 1000)}`, `RECREO EN ${Math.ceil((d.from - now) / 1000)}`) : tr('RECESS ×2', 'RECREO ×2'), '#ffd23f', 34);
+    if (!soon && this.quality > 0 && Math.random() < 0.25) { const an = Math.random() * 6.3, q = Math.sqrt(Math.random()) * d.r; this.emit(d.x + Math.cos(an) * q, d.y + Math.sin(an) * q, 0, -50, 1, 6, C[Math.floor(Math.random() * 5)], P_CONF); }
+    g.restore();
+  }
+
+  /** An arrow at the edge of the screen toward a place that is out of sight. */
+  private drawPointer(x: number, y: number, r: number, now: number) {
+    const z = this.cam.z, sx = this.w / 2 + (x - this.cam.x) * z, sy = this.h / 2 + (y - this.cam.y) * z, m = 74;
+    if (Math.hypot(Math.max(0, m - sx, sx - this.w + m), Math.max(0, m - sy, sy - this.h + m)) < r * z * 0.8) return;
+    const a = Math.atan2(sy - this.h / 2, sx - this.w / 2), k = Math.min((this.w / 2 - m) / Math.abs(Math.cos(a) || 1e-6), (this.h / 2 - m) / Math.abs(Math.sin(a) || 1e-6));
+    const g = this.g, px = this.w / 2 + Math.cos(a) * k, py = this.h / 2 + Math.sin(a) * k;
+    g.save(); g.translate(px, py); g.scale(1 + Math.sin(now / 180) * 0.07, 1 + Math.sin(now / 180) * 0.07);
+    g.beginPath(); g.arc(0, 0, 25, 0, 7); g.fillStyle = '#ffd23f'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+    g.save(); g.rotate(a); g.beginPath(); g.moveTo(29, -11); g.lineTo(45, 0); g.lineTo(29, 11); g.closePath(); g.fill(); g.stroke(); g.restore();
+    this.icon('ball', 0, 0, 30);
+    g.restore();
+  }
+
+  /** Splash Recess: a classroom painted whole by a team, locked for a while. */
+  private drawLocks(locks: Map<number, { team: number; until: number }>, map: GameMap, now: number) {
+    if (!map.tiles) return;
+    const g = this.g, rooms = paintRooms(map);
+    for (const [k, l] of locks) {
+      if (l.until < now) { locks.delete(k); continue; }
+      const b = rooms.box(k), a = Math.min(1, (l.until - now) / 600);
+      g.save(); g.globalAlpha = a; roundRect(g, b.x + 7, b.y + 7, b.w - 14, b.h - 14, 22); g.fillStyle = TEAM_COLORS[l.team] + '26'; g.fill();
+      g.lineWidth = 10; g.strokeStyle = TEAM_DARK[l.team]; g.stroke(); g.lineWidth = 5; g.strokeStyle = TEAM_COLORS[l.team]; g.setLineDash([26, 12]); g.lineDashOffset = -now / 40; g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.arc(b.x + b.w / 2, b.y + 42, 30, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 5; g.strokeStyle = TEAM_DARK[l.team]; g.stroke();
+      this.icon('key', b.x + b.w / 2, b.y + 42, 34);
+      this.label(b.x + b.w / 2, b.y + 86, String(Math.ceil((l.until - now) / 1000)), '#ffffff', 22);
+      g.restore();
+    }
   }
 
   private drawZone(kind: number, x: number, y: number, r: number, age: number, left: number) {
@@ -540,7 +609,7 @@ export class Renderer {
     if (dt > 0 && d < 400) a.vy = lerp(a.vy, clamp((p.y - a.ly) / dt, -1600, 1600), 0.35);
     a.speed = lerp(a.speed, sp, 0.25);
     a.lx = p.x; a.ly = p.y; a.seen = now;
-    const air = side && !!this.map && !!(p.flags & FLAG.alive) && !onGround(this.map, p.x, p.y) && Math.abs(a.vy) > 30;
+    const air = side && !!this.map && !!(p.flags & FLAG.alive) && !onGround(this.map, p.x, p.y, this.clock) && Math.abs(a.vy) > 30;
     if (a.air && !air) a.landAt = now;
     a.air = air;
     const moving = a.speed > 30 && !air;
@@ -590,7 +659,7 @@ export class Renderer {
     // shadow
     g.globalAlpha = alpha;
     const shs = (1 - Math.min(0.5, lift / 220)) * scale;
-    if (!this.stage || onGround(this.map!, p.x, p.y)) {
+    if (!this.stage || onGround(this.map!, p.x, p.y, this.clock)) {
       g.fillStyle = 'rgba(16,50,20,0.28)';
       g.beginPath(); g.ellipse(p.x, p.y + 2, 24 * shs, 8 * shs, 0, 0, 7); g.fill();
     }
@@ -654,7 +723,7 @@ export class Renderer {
     g.restore();
 
     // weapon in hand
-    if (alive && !(p.flags & FLAG.quiz)) {
+    if (alive && !(p.flags & FLAG.quiz) && !this.map?.tower) {
       const w = p.weapon;
       const wsp = weaponSprite(w, S, p.lvl);
       let ang = p.aim;
@@ -736,6 +805,8 @@ export class Renderer {
       const col = `rgb(255,${Math.round(255 - k * 170)},${Math.round(255 - Math.min(1, k * 2) * 215)})`;
       const pulse = ps && now - ps.hurtAt < 250 ? 1.25 : 1;
       this.label(p.x, p.y + 44, `${p.pct}%`, col, Math.round(21 * pulse), true);
+    } else if (this.map?.tower) {
+      /* no health in the tower */
     } else if (hurt || p.hp < p.maxHp || p.sh < 100) {
       const w = 46, x = p.x - w / 2;
       g.fillStyle = 'rgba(15,25,20,0.75)'; roundRect(g, x - 2, top - 2, w + 4, 11, 4); g.fill();
@@ -745,6 +816,16 @@ export class Renderer {
     }
     // status icons
     const t = now / 1000;
+    if (src.vis.wanted === p.idx) {
+      // Sky Detention: the poster over whoever leads
+      const y = top - 34 + Math.sin(t * 3) * 3;
+      g.save(); g.translate(p.x, y); g.rotate(Math.sin(t * 1.7) * 0.05);
+      roundRect(g, -44, -21, 88, 40, 5); g.fillStyle = '#f3dcb0'; g.fill(); g.lineWidth = 3.5; g.strokeStyle = INK; g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#8c1f16'; g.font = '900 15px Inter, system-ui, sans-serif'; g.fillText(tr('WANTED', 'SE BUSCA'), 0, -8);
+      g.fillStyle = '#2a1d10'; g.font = '900 13px Inter, system-ui, sans-serif'; g.fillText(tr('pays ×2', 'paga ×2'), 0, 9);
+      g.fillStyle = '#e63a2e'; g.beginPath(); g.arc(0, -20, 4, 0, 7); g.fill(); g.stroke();
+      g.restore();
+    }
     if (p.flags & FLAG.stun) for (let i = 0; i < 3; i++) { const an = t * 5 + (i / 3) * Math.PI * 2; this.star(p.x + Math.cos(an) * 22, top - 10 + Math.sin(an) * 7, 6, '#ffd60a'); }
     if (p.flags & FLAG.confuse) this.label(p.x, top - 14 + Math.sin(t * 6) * 3, '?', '#64d2ff', 22);
     if (p.flags & FLAG.charm) this.icon('heart', p.x + Math.sin(t * 4) * 10, top - 14, 20);
@@ -911,6 +992,16 @@ export class Renderer {
         }
         case 'box': {
           const mine = !!me && f.idx === me.idx;
+          if (f.out === -2 || f.out === -3) {
+            // Sky Detention: a tool, no diamonds
+            const e = BOX_EFFECTS[f.eff];
+            if (!e) this.popup(-1, f.x, f.y - 74, tr('+1 JUMP', '+1 SALTO'), '#7dff9a', 20, 1300, 'arrowUp');
+            this.burst(f.x, f.y - 30, 22, [e?.color ?? '#ffd23f', '#ffffff', '#ffd23f'], P_CONF, 320, 1.0, 10, 380);
+            this.ring(f.x, f.y, 90, e?.color ?? '#ffd23f', 0.45);
+            if (e) this.popup(-1, f.x, f.y - 74, tx(e.title), e.color, 20, 1300, e.ic);
+            if (mine) sfx.box();
+            break;
+          }
           if (f.out < 0) {
             // Color Clash paint bomb
             const col = TEAM_COLORS[byIdx.get(f.idx)?.team ?? 0] ?? '#ffd23f';
@@ -929,7 +1020,7 @@ export class Renderer {
           if (f.dia) this.popup(f.idx, 0, 0, `${f.dia > 0 ? '+' : '−'}${num(Math.abs(f.dia))}`, f.dia > 0 ? '#7ef0ff' : '#ff5b5b', mine ? 24 : 17, 1300, 'gem');
           if (mine) {
             if (o.kind === 'cut') { sfx.trap(); this.shake(0.5); }
-            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 500) this.shake(0.35); }
+            else { sfx.box(); if (f.dia > 0) sfx.gem(Math.min(12, Math.round(Math.sqrt(f.dia)))); if (o.kind === 'mul' || o.v >= 100) this.shake(0.35); }
           } else if (near(f.x, f.y)) sfx.box();
           break;
         }
@@ -968,6 +1059,11 @@ export class Renderer {
             this.popup(f.idx, 0, 0, `+${f.gain}`, '#ffe14d', p.me ? 22 : 17, 1200, 'bolt');
             if (Math.random() < 0.6) this.burst(p.x, p.y - 60, 5, ['#ffe14d', '#ffffff'], P_SPARK, 120, 0.5, 5);
           }
+          break;
+        }
+        case 'nokey': {
+          const p = byIdx.get(f.idx);
+          if (p?.me) { this.popup(f.idx, 0, 0, tr('No keys: answer to get more', 'Sin llaves: responde para ganar más'), '#ffd23f', 19, 1500, 'key'); sfx.trap(); }
           break;
         }
         case 'tired': {
@@ -1077,11 +1173,19 @@ export class Renderer {
       const bg = b.getContext('2d')!;
       bg.fillStyle = map.kind === 'kb' ? '#8fd3ff' : '#3fae47'; bg.fillRect(0, 0, W, H);
       if (map.tiles) { bg.fillStyle = '#ffd3d9'; bg.fillRect(0, 0, W, H); }
-      for (const pl of map.plats) { bg.fillStyle = map.tiles ? '#ffffff' : pl.thin ? '#ef5a6f' : '#4cc24a'; bg.fillRect(pl.x * sx, pl.y * sy, Math.max(2, pl.w * sx), Math.max(2, pl.h * sy)); }
+      if (map.tower) {
+        // the tower: a colour per storey, the sky above and the cup at the top
+        const tw = map.tower, C: Record<string, string> = { reception: '#f5e6d8', study: '#ef6a5c', classroom: '#ffffff', library: '#dcb489', cinema: '#5a2329', terrace: '#ffb48e' };
+        const sky = bg.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#15154e'); sky.addColorStop(0.35, '#6a4fc0'); sky.addColorStop(0.6, '#ffb08a'); bg.fillStyle = sky; bg.fillRect(0, 0, W, H);
+        tw.kinds.forEach((k, i) => { if (C[k]) { const y = (tw.ground - (i + 1) * ((tw.ground - tw.summit) / tw.floors)) * sy; bg.fillStyle = C[k]; bg.fillRect(W * 0.03, y, W * 0.94, ((tw.ground - tw.summit) / tw.floors) * sy); } });
+        bg.fillStyle = '#ffd23f'; bg.beginPath(); bg.arc(W / 2, tw.summit * sy - 3, 4, 0, 7); bg.fill();
+      }
+      for (const pl of map.tower ? map.plats.filter((q) => q.floor) : map.plats) { bg.fillStyle = map.tiles ? '#ffffff' : map.tower ? 'rgba(168,31,28,0.7)' : pl.thin ? '#ef5a6f' : '#4cc24a'; bg.fillRect(pl.x * sx, pl.y * sy, Math.max(2, pl.w * sx), map.tower ? 1 : Math.max(2, pl.h * sy)); }
       for (const p of map.paths) { bg.beginPath(); p.pts.forEach(([x, y], i) => (i ? bg.lineTo(x * sx, y * sy) : bg.moveTo(x * sx, y * sy))); bg.lineWidth = Math.max(2, p.w * sx); bg.strokeStyle = '#e3bb82'; bg.lineCap = 'round'; bg.stroke(); }
+      for (const r of map.rooms) { bg.fillStyle = r.k === 'cinema' ? '#3b3438' : r.k === 'library' ? '#dcb489' : '#e9e4de'; bg.fillRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy); bg.strokeStyle = '#e63a2e'; bg.lineWidth = 1.6; bg.strokeRect(r.x * sx, r.y * sy, r.w * sx, r.h * sy); }
       for (const pd of map.ponds) { bg.beginPath(); bg.ellipse(pd.x * sx, pd.y * sy, pd.rx * sx, pd.ry * sy, 0, 0, 7); bg.fillStyle = '#3db3e8'; bg.fill(); }
       for (const p of map.props) if (p.k === 'tree' || p.k === 'pine') { bg.beginPath(); bg.arc(p.x * sx, p.y * sy, Math.max(1.5, 30 * sx), 0, 7); bg.fillStyle = '#2b7a32'; bg.fill(); }
-      if (map.kind !== 'kb') for (const bu of map.burrows) { bg.beginPath(); bg.arc(bu.x * sx, bu.y * sy, Math.max(3, 40 * sx), 0, 7); bg.fillStyle = '#9a5cff'; bg.fill(); bg.lineWidth = 1.5; bg.strokeStyle = '#ffffff'; bg.stroke(); }
+      if (map.kind !== 'kb' && !map.tower) for (const bu of map.burrows) { bg.beginPath(); bg.arc(bu.x * sx, bu.y * sy, Math.max(3, 40 * sx), 0, 7); bg.fillStyle = '#9a5cff'; bg.fill(); bg.lineWidth = 1.5; bg.strokeStyle = '#ffffff'; bg.stroke(); }
       bg.strokeStyle = '#1d2a1f'; bg.lineWidth = 3; bg.strokeRect(0, 0, W, H);
       this.miniBg = b;
     }
@@ -1090,7 +1194,9 @@ export class Renderer {
     const pg = src.vis.paint, tl = map.tiles;
     if (pg && tl) for (let i = 0; i < pg.length; i++) if (pg[i]) { g.fillStyle = TEAM_COLORS[pg[i] - 1]; g.fillRect((i % tl.cols) * TILE * sx, Math.floor(i / tl.cols) * TILE * sy, Math.max(1.5, TILE * sx), Math.max(1.5, TILE * sy)); }
     const tNow = performance.now();
-    for (const b of src.vis.boxes.values()) { g.fillStyle = b.readyAt > tNow ? 'rgba(200,204,214,0.55)' : '#ffd23f'; g.fillRect(b.x * sx - 2, b.y * sy - 2, 4, 4); }
+    const day = src.vis.day;
+    if (day?.r) { g.beginPath(); g.arc(day.x * sx, day.y * sy, day.r * sx, 0, 7); g.fillStyle = 'rgba(255,210,63,0.4)'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#ffd23f'; g.stroke(); }
+    if (!map.tower) for (const b of src.vis.boxes.values()) { g.fillStyle = b.readyAt > tNow ? 'rgba(200,204,214,0.55)' : '#ffd23f'; g.fillRect(b.x * sx - 2, b.y * sy - 2, 4, 4); }
     let me: RP | null = null;
     for (const p of src.players()) {
       if (p.me) { me = p; continue; }
