@@ -28,21 +28,30 @@ const en = {
   playAgain: "Back to lobby", score: "Score",
   late: "The game already started — you'll join the next one.", full: "The room is full.", bellCooldown: "The bell isn't ready yet.",
   home: "Home", noRelay: "Can't reach the game server.",
-  hostHelp: "Students scan the QR code with their phones. Everyone moves around the academy on their phone; this screen shows the shift.",
+  hostHelp: "Students scan the QR code with their phones. Everyone moves around the map on their phone; this screen shows the shift.",
   vent: "Vent", exitVent: "Exit", inVent: "Inside the vent — hop or exit", sabotage: "Sabotage", lightsOut: "Lights out", fireAlarm: "Fire alarm",
   fix: "Fix", hold: "Hold", holdHelp: "Hold here while someone holds the other alarm panel!",
-  lightsMsg: "Lights out! Fix the fuse box in the South hallway.", alarmMsg: "Fire alarm! Hold panels A (Library) and B (Director's Office) at the same time.",
+  lightsMsg: "Lights out! Fix the fuse box in {room}.", alarmMsg: "Fire alarm! Hold panels A ({a}) and B ({b}) at the same time.",
   fuseHelp: "Flip every switch up.", bellSabotage: "You can't ring the bell during a sabotage.", whyAlarm: "The fire alarm went off — the academy was evacuated.",
   chat: "Chat", accuse: "Say something", sendChat: "Send", chatPh: "Write a short message…", pickPlayer: "Choose a player", pickRoom: "Choose a room",
   emotes: "Emotes", teacherBadge: "Teacher", teacherPlays: "Teacher plays too", teacherPlaysHelp: "Scan this with your phone to join as a player (or open it in a new window).", openWindow: "Open in new window",
   sabotageOpt: "Sabotage", ventsOpt: "Vents", chatOpt: "Meeting chat", quickOnly: "Quick phrases", freeText: "Free text", on: "On", off: "Off",
-  bathLocked: "Bathrooms OUT OF ORDER today — it's been bad-pooped!", booksHint: "Find the missing books around the academy first (look for the blue books).",
+  bathLocked: "Bathrooms OUT OF ORDER today — it's been bad-pooped!", booksHint: "Find the missing books around the map first (look for the blue books).",
   demoMode: "Demo mode", demoTitle: "Play with bots", demoHelp: "Five bots have joined the shift. They walk around, do missions, eliminate, report bodies and vote. Press Start, then switch to your phone view with the button at the top.", projector: "Projector", phone: "Phone",
   badges: "My cards", trainCard: "Card you train", change: "Change", trainHelp: "This match's points rank up this card.", cardsSaved: "Saved to your ECYR account ✓", cardsLocal: "Saved on this device only", cardsDemo: "Demo game: points are not saved", cardsSaving: "Saving…", cardsFailed: "Not saved in your account (are you in this teacher's class?)", pointsGame: "Points this game", reasons: { mission: "Missions", vote: "Correct votes", report: "Bodies reported", fix: "Sabotage fixed", elimination: "Eliminations", survive: "Survived", win: "Victory" } as Record<string, string>,
   eliminatedBy: "You were eliminated by", deadBody: "Dead body reported!", emergency: "Emergency meeting!", mute: "Sound", votedFor: "voted for",
   moveHelp: "Drag anywhere to move · tap the buttons to act",
   missionsTitle: "Missions", onMap: "missions on the map", inRooms: "rooms", perStudent: "Each good student", classGoal: "Class goal",
-  missionsToday: "missions to complete together", yourMissions: "Your missions", ofOnMap: "of {n} on the map", youAreHere: "You are here", done: "done"
+  missionsToday: "missions to complete together", yourMissions: "Your missions", ofOnMap: "of {n} on the map", youAreHere: "You are here", done: "done",
+  // videogame mode: maps, lessons and the newer tools
+  mapOpt: "Map", mapFor: "{a}–{b} players", lesson: "Lesson to practise", wholeLevel: "Whole level", wholeLevelHelp: "Tick units to practise only those. With none ticked, challenges come from every unit of the level.",
+  contentOpt: "Missions", mix: "Unit + general", unitOnly: "Only the unit", general: "Only general", advanced: "More settings", unitsPicked: "units chosen", clearUnits: "Clear",
+  justInTime: "Just in time! You have your missions.", updatePhone: "This page is out of date. Reload it to join.", updateHost: "The projector has an older version of the game. Ask your teacher to reload that page.",
+  wifi: "Notification storm", wifiMsg: "Notification storm! The mission list and the map are down. Reach the Wi-Fi router in {room}.", wifiHelp: "Keep the messages that matter. Mute the distractions.", mute1: "Mute", keep: "Keep", noSignal: "No signal",
+  doors: "Lock a room", doorsHelp: "Nobody goes in or out for a few seconds.", locked: "is locked", attendance: "Attendance", attendanceHelp: "How many people are in each room right now.", nobody: "Nobody inside",
+  deliver: "Deliver", errandTake: "Take it", errandHow: "Read the clue and take it to the right room.", notHere: "Not here. Read the clue again.", clue: "Clue", itIs: "It's the {room}.", helpNow: "Follow the dots.",
+  foundIn: "Found in", yourRoute: "Your route", readyVote: "Ready to vote", readyCount: "ready to vote", tapTrack: "Tap a mission to follow it", toReview: "To review in class", toReviewHelp: "First-try answers of the whole class, hardest lesson first.", impLeftGame: "The phone addict left the game.",
+  room: "Room", outdoors: "Outdoors", unitWord: "Unit", yourLessons: "Today you practise", showNames: "Room names"
 };
 
 const es: typeof en = {
@@ -73,21 +82,30 @@ const es: typeof en = {
   playAgain: "Volver a la sala", score: "Puntos",
   late: "La partida ya empezó: entrarás en la siguiente.", full: "La sala está llena.", bellCooldown: "El timbre aún no está listo.",
   home: "Inicio", noRelay: "No se puede conectar con el servidor del juego.",
-  hostHelp: "Los estudiantes escanean el QR con el móvil. Cada uno se mueve por la academia en su móvil; esta pantalla muestra el turno.",
+  hostHelp: "Los estudiantes escanean el QR con el móvil. Cada uno se mueve por el mapa en su móvil; esta pantalla muestra el turno.",
   vent: "Conducto", exitVent: "Salir", inVent: "Dentro del conducto: salta o sal", sabotage: "Sabotaje", lightsOut: "Apagón", fireAlarm: "Alarma de incendio",
   fix: "Arreglar", hold: "Mantener", holdHelp: "¡Mantén aquí mientras alguien mantiene el otro panel!",
-  lightsMsg: "¡Apagón! Arregla los fusibles en el pasillo sur.", alarmMsg: "¡Alarma! Mantened los paneles A (Biblioteca) y B (Dirección) a la vez.",
+  lightsMsg: "¡Apagón! Arregla los fusibles en {room}.", alarmMsg: "¡Alarma! Mantengan los paneles A ({a}) y B ({b}) a la vez.",
   fuseHelp: "Sube todos los interruptores.", bellSabotage: "No puedes tocar el timbre durante un sabotaje.", whyAlarm: "Sonó la alarma de incendio: evacuaron la academia.",
   chat: "Chat", accuse: "Di algo", sendChat: "Enviar", chatPh: "Escribe un mensaje corto…", pickPlayer: "Elige un jugador", pickRoom: "Elige una sala",
   emotes: "Emociones", teacherBadge: "Profe", teacherPlays: "El profe también juega", teacherPlaysHelp: "Escanéalo con tu móvil para jugar (o ábrelo en otra ventana).", openWindow: "Abrir en ventana nueva",
   sabotageOpt: "Sabotaje", ventsOpt: "Conductos", chatOpt: "Chat de reunión", quickOnly: "Frases rápidas", freeText: "Texto libre", on: "Sí", off: "No",
-  bathLocked: "Baños FUERA DE SERVICIO hoy: ¡it's been bad-pooped!", booksHint: "Primero encuentra los libros perdidos por la academia (busca los libros azules).",
+  bathLocked: "Baños FUERA DE SERVICIO hoy: ¡it's been bad-pooped!", booksHint: "Primero encuentra los libros perdidos por el mapa (busca los libros azules).",
   demoMode: "Modo demo", demoTitle: "Juega con bots", demoHelp: "Cinco bots se unieron al turno. Caminan, hacen misiones, eliminan, avisan cuerpos y votan. Pulsa Empezar y cambia a la vista del móvil con el botón de arriba.", projector: "Proyector", phone: "Móvil",
   badges: "Mis cartas", trainCard: "Carta que entrenas", change: "Cambiar", trainHelp: "Los puntos de esta partida suben el rango de esta carta.", cardsSaved: "Guardado en tu cuenta ECYR ✓", cardsLocal: "Guardado solo en este dispositivo", cardsDemo: "Partida demo: los puntos no se guardan", cardsSaving: "Guardando…", cardsFailed: "No se guardó en tu cuenta (¿estás en la clase de este profe?)", pointsGame: "Puntos de esta partida", reasons: { mission: "Misiones", vote: "Votos correctos", report: "Cuerpos avisados", fix: "Sabotajes arreglados", elimination: "Eliminaciones", survive: "Sobreviviste", win: "Victoria" } as Record<string, string>,
   eliminatedBy: "Te eliminó", deadBody: "¡Cuerpo encontrado!", emergency: "¡Reunión de emergencia!", mute: "Sonido", votedFor: "votó a",
   moveHelp: "Arrastra para moverte · toca los botones para actuar",
   missionsTitle: "Misiones", onMap: "misiones en el mapa", inRooms: "salas", perStudent: "Cada buen estudiante", classGoal: "Meta de la clase",
-  missionsToday: "misiones para completar entre todos", yourMissions: "Tus misiones", ofOnMap: "de {n} en el mapa", youAreHere: "Estás aquí", done: "hechas"
+  missionsToday: "misiones para completar entre todos", yourMissions: "Tus misiones", ofOnMap: "de {n} en el mapa", youAreHere: "Estás aquí", done: "hechas",
+  // modo videojuego: mapas, lecciones y herramientas nuevas
+  mapOpt: "Mapa", mapFor: "{a} a {b} jugadores", lesson: "Lección para practicar", wholeLevel: "Todo el nivel", wholeLevelHelp: "Marca unidades para practicar solo esas. Si no marcas ninguna, los desafíos salen de todas las unidades del nivel.",
+  contentOpt: "Misiones", mix: "Unidad + generales", unitOnly: "Solo la unidad", general: "Solo generales", advanced: "Más ajustes", unitsPicked: "unidades elegidas", clearUnits: "Quitar",
+  justInTime: "¡Justo a tiempo! Ya tienes tus misiones.", updatePhone: "Esta página está desactualizada. Recárgala para entrar.", updateHost: "El proyector tiene una versión anterior del juego. Pídele a tu profe que recargue esa página.",
+  wifi: "Lluvia de notificaciones", wifiMsg: "¡Lluvia de notificaciones! La lista de misiones y el mapa no funcionan. Llega al router de {room}.", wifiHelp: "Conserva los mensajes importantes. Silencia las distracciones.", mute1: "Silenciar", keep: "Conservar", noSignal: "Sin señal",
+  doors: "Cerrar una sala", doorsHelp: "Nadie entra ni sale durante unos segundos.", locked: "está cerrada", attendance: "Asistencia", attendanceHelp: "Cuántas personas hay en cada sala en este momento.", nobody: "No hay nadie",
+  deliver: "Entregar", errandTake: "Llevarlo", errandHow: "Lee la pista y llévalo a la sala correcta.", notHere: "Aquí no es. Lee la pista otra vez.", clue: "Pista", itIs: "Es esta: {room}.", helpNow: "Sigue los puntos.",
+  foundIn: "Estaba en", yourRoute: "Tu recorrido", readyVote: "Listo para votar", readyCount: "listos para votar", tapTrack: "Toca una misión para seguirla", toReview: "Para repasar en clase", toReviewHelp: "Respuestas al primer intento de toda la clase, con la lección más difícil primero.", impLeftGame: "El adicto al celular salió de la partida.",
+  room: "Sala", outdoors: "Exterior", unitWord: "Unidad", yourLessons: "Hoy practicas", showNames: "Nombres de las salas"
 };
 
 export const G = { en, es };

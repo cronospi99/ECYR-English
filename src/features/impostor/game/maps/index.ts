@@ -13,3 +13,5 @@ export function mapOf(id?: string): GameMap {
   return m;
 }
 export const isMapId = (id: unknown): id is MapId => MAP_SPECS.some((m) => m.id === id);
+/* "{room}" in a message → the place's name on this map */
+export const placeName = (map: GameMap, id: string, es: boolean) => { const p = map.place(id); return es ? p.es : p.en; };
