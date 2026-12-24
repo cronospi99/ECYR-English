@@ -30,7 +30,7 @@ for (const mode of ['Classic', 'Splash Recess', 'Sky Detention']) {
 
     // preguntas: se responde hasta ver las dos caras (bien y mal)
     await quiz.click();
-    const right = page.getByText(/^Correct!/), wrong = page.getByText('Correct answer', { exact: false });
+    const right = page.getByText(/^Correct!/), wrong = page.getByText(/^Correct answer:/);
     let sawRight = false, sawWrong = false;
     for (let i = 0; i < 14 && !(sawRight && sawWrong); i++) {
       const option = page.locator('button:has(> span:text-is("1"))').first();
