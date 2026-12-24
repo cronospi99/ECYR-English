@@ -8,6 +8,22 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — CLASS WARS: ESCENARIOS DE ACADEMIA Y MAPAS SEGÚN EL GRUPO
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Los tres modos ahora pasan en una academia de idiomas: recepción,
+    salones con sillas de brazo rojo, murales, sala de lectura, cine y
+    terraza, dibujados a mano para el juego e inspirados en las sedes de
+    Smart. Siguen los portales, los árboles y las cajas.
+  • No se usa ninguna foto, ninguna persona real ni el logo.
+  • El mapa crece con el grupo: 6 personas ya no se pierden en un mapa
+    hecho para 40, y 40 ya no van apretadas.
+  • Sky Detention: nadie aparece sobre el vacío.
+
+
+======================================================================
 DICIEMBRE 2026 — CLASS WARS: REGLAS JUSTAS Y ENERGÍA QUE SE GANA RESPONDIENDO
 ======================================================================
 

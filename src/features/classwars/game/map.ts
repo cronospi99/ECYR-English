@@ -340,7 +340,7 @@ function generateStage(seed: number, size = 2): GameMap {
   // spawn points in the air above the floor, clear of platforms
   const free = (x: number, feet: number) => !map.plats.some((p) => x + 70 > p.x && x - 70 < p.x + p.w && p.y + p.h + 10 > feet - 150 && p.y < feet + 30);
   const spots: number[] = [];
-  for (const dx of [950, 600, 250, 0, 780, 420, 120]) for (const s of dx ? [-1, 1] : [1]) if (free(mid + s * dx, FLOOR - 170)) spots.push(mid + s * dx);
+  for (const dx of [950, 600, 250, 0, 780, 420, 120]) for (const s of dx ? [-1, 1] : [1]) if (dx < half - 70 && free(mid + s * dx, FLOOR - 170)) spots.push(mid + s * dx);
   const order = [...spots].sort((a, b) => a - b);
   const pick = (x: number | undefined) => { if (x === undefined) return; const i = spots.indexOf(x); if (i >= 0) spots.splice(i, 1); map.burrows.push({ id: map.burrows.length, x, y: FLOOR - 170 - 62 }); };
   pick(order[0]); pick(order[order.length - 1]); pick(order[1]); pick(order[order.length - 2]);
