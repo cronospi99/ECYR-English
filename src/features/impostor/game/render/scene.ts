@@ -50,7 +50,7 @@ export function overview(map: GameMap, scale: number, names = true): Overview {
 }
 
 /* ------------------------------------------------ sharp tiles around the camera */
-const TILE = 512;
+const TILE = 256;
 class Tiles {
   private tiles = new Map<string, { cv: HTMLCanvasElement; used: number }>();
   private k = 0;
@@ -78,7 +78,7 @@ class Tiles {
     }
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const t = this.tiles.get(`${x},${y}`); if (t) c.drawImage(t.cv, ox + x * TILE, oy + y * TILE); }
     /* nothing missing: get the tiles you are walking towards ready */
-    if (!baked && this.tick % 3 === 0) {
+    if (!baked && this.tick % 4 === 0) {
       const dx = Math.sign(Math.round(moving.x * 2)), dy = Math.sign(Math.round(moving.y * 2));
       out: for (let y = y0 - 1; y <= y1 + 1; y++) for (let x = x0 - 1; x <= x1 + 1; x++) {
         if (this.tiles.has(`${x},${y}`) || (x >= x0 && x <= x1 && y >= y0 && y <= y1)) continue;
