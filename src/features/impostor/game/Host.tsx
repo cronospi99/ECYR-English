@@ -60,10 +60,20 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
     outs.forEach((o) => relay.current?.send(o.msg, o.to));
   }, []);
 
+  /* the relay takes 30 messages per second from each screen: when a whole class acts at once
+     (votes, missions) the changes are grouped, at most ten public states per second */
+  const sent = useRef({ at: 0, phase: "", timer: 0 });
   const broadcast = useCallback((st: HostState) => {
-    const msg: FromHost = { k: "state", s: E.publicState(st, Date.now()) };
-    relay.current?.send(msg);
+    const o = sent.current, now = Date.now(), wait = o.at + 100 - now;
+    if (wait > 0 && o.phase === st.phase) {
+      if (!o.timer) o.timer = window.setTimeout(() => { o.timer = 0; broadcast(ref.current); }, wait);
+      return;
+    }
+    if (o.timer) { window.clearTimeout(o.timer); o.timer = 0; }
+    o.at = now; o.phase = st.phase;
+    relay.current?.send({ k: "state", s: E.publicState(st, now) } satisfies FromHost);
   }, []);
+  useEffect(() => { const o = sent.current; return () => { window.clearTimeout(o.timer); o.timer = 0; }; }, []);
 
   /* run a rule on a copy of the state, then publish */
   const apply = useCallback((fn: (d: HostState, now: number) => E.Out[] | void) => {
