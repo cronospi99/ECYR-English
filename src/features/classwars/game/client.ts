@@ -12,6 +12,7 @@ import { paintSpeed, type Ev } from './sim';
 import { kbStep, newBody, standOn, type Body } from './kb';
 import { savedPick, savePick, shuffle, type Pick } from './questions';
 import { VisualWorld } from './vis';
+import { dayGain } from './day';
 import { decAnswer, type Result } from './host';
 
 export interface RosterEntry { idx: number; peer: string; name: string; char: number; guest: boolean; bot: boolean; team: number }
@@ -21,13 +22,16 @@ export interface RP {
   weapon: number; ammo: number; maxHp: number; borrowed: number; charges: number; name: string; me: boolean; bot: boolean;
   /** Color Clash team (−1 none), Knockback damage % and pixel blaster tier. */
   team: number; pct: number; lvl: number;
-  /** Keys for mystery boxes. */
-  keys: number;
+  /** Keys for mystery boxes; order of arrival (race, tower), 0 = still going. */
+  keys: number; fin: number;
 }
 /** A question on the phone. `again`: missed before; `order`: its options were reshuffled for this try. */
 export interface ServedQ { id: number; q: string; o: string[]; a: number; again?: number; order?: number[] }
 /** The correction on screen after a wrong answer: it stays until `until`, even if the screen is closed. */
 export interface Review { q: ServedQ; choice: number; from: number; until: number; hasty: boolean }
+
+/** The class pop quiz on this phone: the question, what you chose and, at the end, how it went. */
+export interface Exam { q: string; o: string[]; a: number; from: number; until: number; choice: number; result: null | { right: number; total: number; prize: boolean } }
 
 type SnapRow = number[];
 interface Snap { t: number; p: Map<number, SnapRow>; r: number }
@@ -39,6 +43,8 @@ export interface RenderSource {
   players(): RP[];
   remainingMs(): number;
   paused(): boolean;
+  /** Match clock in ms (what moving ledges follow). */
+  clock(): number;
 }
 
 export class ClientSession implements RenderSource {
@@ -73,6 +79,8 @@ export class ClientSession implements RenderSource {
   /** Winning team at the end (−1 = draw or no teams). */
   winnerTeam = -1;
   isPaused = false;
+  /** Pop quiz for the whole class (the match stops meanwhile). */
+  exam: Exam | null = null;
   /** Host time when we received 'start' (0 = we were there from the beginning). */
   joinedAtMs = 0;
   results: Result[] = [];
@@ -167,6 +175,9 @@ export class ClientSession implements RenderSource {
         break;
       case 's': this.onSnap(d); break;
       case 'pause': this.isPaused = !!d.on; this.bump(); break;
+      case 'exam': this.setExam(d); this.bump(); break;
+      case 'xr': if (this.exam) { this.exam.result = { right: d.right, total: d.total, prize: !!d.prize }; this.bump(); } break;
+      case 'xe': this.exam = null; this.lastSnapLocal = performance.now(); this.bump(); break;
       case 'end':
         this.results = d.res;
         this.winner = d.winner;
@@ -174,17 +185,31 @@ export class ClientSession implements RenderSource {
         this.winnerTeam = d.wt ?? -1;
         this.quizOpen = false;
         this.review = null;
+        this.exam = null;
         this.phase = 'ended';
         this.bump();
         break;
     }
   }
 
+  private setExam(d: { q: string; o: string[]; e: number; left: number }) {
+    const now = performance.now();
+    this.exam = { q: d.q, o: d.o, a: decAnswer(d.e, 0, this.salt), from: now, until: now + d.left, choice: -1, result: null };
+    this.input.held = false;
+  }
+  /** Answer the class pop quiz (once). */
+  examAnswer(choice: number) {
+    if (!this.exam || this.exam.choice >= 0 || this.exam.result) return;
+    this.exam.choice = choice;
+    this.relay.send({ k: 'xa', c: choice }, 'host');
+    this.bump();
+  }
+
   private setRoster(r: (string | number)[][]) {
     for (const [idx, peer, name, char, guest, bot, team] of r as [number, string, string, number, number, number, number?][]) this.roster.set(idx, { idx, peer, name, char, guest: !!guest, bot: !!bot, team: team ?? -1 });
   }
 
-  private onStart(d: { seed: number; game?: Game; teams?: number; portals?: number; size?: number; en0?: number; per?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
+  private onStart(d: { seed: number; exam?: { q: string; o: string[]; e: number; left: number } | null; game?: Game; teams?: number; portals?: number; size?: number; en0?: number; per?: number; salt: number; dur: number; goal: number; roster: (string | number)[][]; you: number; full: { t: number; boxes: number[][]; gems: number[][]; zones: number[][]; ups: number[][]; streaks: number[]; cds: number[]; paint?: number[] | null; ts?: number[] }; paused: boolean }) {
     const game = d.game ?? 'arena';
     if (!this.map || this.map.seed !== d.seed || this.map.kind !== game || this.map.size !== (d.size ?? 2) || (game !== 'kb' && this.map.burrows.length !== (d.portals ?? 7))) {
       this.map = generateMap(d.seed, d.portals ?? 7, game, d.size ?? 2);
@@ -208,6 +233,8 @@ export class ClientSession implements RenderSource {
     if (u) this.ups = upsFromArr(u);
     this.streak = d.full.streaks[d.you] ?? 0;
     this.powerReadyAt = performance.now() + (d.full.cds[d.you] ?? 0);
+    this.exam = null;
+    if (d.exam) this.setExam(d.exam);
     this.snaps = [];
     this.offsetReady = false;
     this.me.fv = -1; // adopt the host position from the first snapshot
@@ -231,7 +258,7 @@ export class ClientSession implements RenderSource {
     if (this.snaps.length > 30) this.snaps.shift();
     const mine = p.get(this.myIdx);
     if (mine) {
-      if (this.me.fv === -1) { this.me.x = mine[1]; this.me.y = mine[2]; this.me.fv = 0; this.body = newBody(mine[1], mine[2]); }
+      if (this.me.fv === -1) { this.me.x = mine[1]; this.me.y = mine[2]; this.me.fv = 0; this.body = newBody(mine[1], mine[2]); if (this.game === 'kb') { standOn(this.body, PED_MS / 1000); Object.assign(this.vis.st(this.myIdx), { spawnAt: local, spawnX: mine[1], spawnY: mine[2] }); } }
       this.me.alive = !!(mine[7] & FLAG.alive);
     }
     this.handleOwnEvents(d.e);
@@ -275,12 +302,18 @@ export class ClientSession implements RenderSource {
 
   /* ---------------------------------------------------------- per frame */
   hostNow() { return performance.now() + this.offset; }
+  private frozen = 0;
+  clock() {
+    // stops while the match is stopped (pause, pop quiz)
+    if (!this.paused()) this.frozen = this.hostNow();
+    return this.frozen;
+  }
   remainingMs() {
     const last = this.snaps[this.snaps.length - 1];
     if (!last) return this.durMs;
-    return Math.max(0, last.r - (this.isPaused ? 0 : this.hostNow() - last.t));
+    return Math.max(0, last.r - (this.paused() ? 0 : this.hostNow() - last.t));
   }
-  paused() { return this.isPaused; }
+  paused() { return this.isPaused || !!this.exam; }
 
   myRow(): SnapRow | undefined { return this.snaps[this.snaps.length - 1]?.p.get(this.myIdx); }
 
@@ -295,7 +328,7 @@ export class ClientSession implements RenderSource {
       this.relay.send({ k: 'here', on: this.quizOpen ? 1 : 0 }, 'host');
     }
     const alive = !!(flags & FLAG.alive);
-    if (alive && !this.isPaused && this.me.fv !== -1 && sideView(this.game)) {
+    if (alive && !this.paused() && this.me.fv !== -1 && sideView(this.game)) {
       // Side view: walk left/right, jump (double jump in the air), down drops through ledges (not in
       // knockback: there you only get off a platform by walking off its edge).
       let mx = this.quizOpen ? 0 : this.input.mx;
@@ -305,9 +338,10 @@ export class ClientSession implements RenderSource {
       this.body.airMax = 1 + (row?.[17] ?? 0);
       const team = row?.[15] ?? -1;
       const mul = speedFromFlags(flags) * (this.vis.paint && team >= 0 ? paintSpeed(this.vis.paint, this.map, team, this.me.x, this.me.y) : 1);
-      kbStep(this.map, this.body, Math.abs(mx) > 0.2 ? Math.sign(mx) * Math.min(1, Math.abs(mx) * 1.4) : 0, jump, this.input.my > 0.6 && !this.quizOpen && this.game !== 'kb', mul, dt);
+      kbStep(this.map, this.body, Math.abs(mx) > 0.2 ? Math.sign(mx) * Math.min(1, Math.abs(mx) * 1.4) : 0, jump, this.input.my > 0.6 && !this.quizOpen && this.game !== 'kb', mul, dt, this.clock());
+      if (this.body.boing === this.body.t) this.vis.fx.push({ t: 'boing', x: this.body.x, y: this.body.y });
       this.me.x = this.body.x; this.me.y = this.body.y;
-    } else if (alive && !this.isPaused && this.me.fv !== -1) {
+    } else if (alive && !this.paused() && this.me.fv !== -1) {
       let mx = this.input.mx, my = this.input.my;
       if (this.input.target) {
         const dx = this.input.target.x - this.me.x, dy = this.input.target.y - this.me.y, d = Math.hypot(dx, dy);
@@ -347,6 +381,7 @@ export class ClientSession implements RenderSource {
     const m = {
       x: Math.round(this.me.x), y: Math.round(this.me.y), a: aimToByte(i.aim), ad: Math.round(i.ad / 4) * 4,
       b: i.held && !this.quizOpen ? 1 : 0, c: i.atkC, w: i.powC, u: i.bonC, fv: this.me.fv,
+      ...(this.map.tower ? { j: this.body.jumps } : {}),
     };
     const s = this.lastSent;
     if (m.x === s.x && m.y === s.y && m.a === s.a && m.ad === s.ad && m.b === s.b && m.c === s.c && m.w === s.w && m.u === s.u && m.fv === s.fv) return;
@@ -402,12 +437,15 @@ export class ClientSession implements RenderSource {
   /** The quiz screen calls this when a question appears (to tell reading from guessing). */
   showing(q: ServedQ) { if (this.shownQ !== q) { this.shownQ = q; this.shownAt = performance.now(); } }
 
+  /** What the moment going on multiplies a right answer by (recess, final bell). */
+  times() { return this.vis.day && this.vis.day.from <= performance.now() ? dayGain({ ...this.vis.day, at: 0, ms: 0 }, this.me.x, this.me.y) : 1; }
+
   answer(q: ServedQ, choice: number): { ok: boolean; gain: number } {
     const now = performance.now();
     if (this.review && now < this.review.until) return { ok: false, gain: 0 };
     const ok = choice === q.a;
     const row = this.myRow();
-    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius), this.per) : 0;
+    const gain = ok ? answerGain(this.ups, this.streak, !!(row && row[7] & FLAG.genius), this.per) * this.times() : 0;
     this.relay.send({ k: 'ans', q: q.id, c: q.order ? q.order[choice] : choice }, 'host');
     this.queue = this.queue.filter((x) => x !== q);
     if (ok) { this.streak++; this.misses = 0; this.review = null; }
@@ -452,7 +490,7 @@ export class ClientSession implements RenderSource {
         y: me ? this.me.y : tp ? rb[2] : lerp(ra[2], rb[2], t),
         aim: me ? this.input.aim : lerpAngle(byteToAim(ra[3]), byteToAim(rb[3]), t),
         hp: live[4], sh: live[5], dia: live[6], en: live[14] ?? 0, flags: live[7], look: live[8], weapon: live[9], ammo: live[10], maxHp: live[11], borrowed: live[12], charges: live[13],
-        name: r?.name ?? '?', me, bot: !!r?.bot, team: live[15] ?? -1, pct: live[16] ?? 0, lvl: live[18] ?? 0, keys: live[19] ?? 0,
+        name: r?.name ?? '?', me, bot: !!r?.bot, team: live[15] ?? -1, pct: live[16] ?? 0, lvl: live[18] ?? 0, keys: live[19] ?? 0, fin: live[20] ?? 0,
       });
     }
     return out;
@@ -463,8 +501,8 @@ export class ClientSession implements RenderSource {
     if (!last) return [];
     return [...last.p.values()]
       .filter((r) => !(r[7] & FLAG.away) || r[6] > 0)
-      .map((r) => ({ idx: r[0], name: this.roster.get(r[0])?.name ?? '?', char: r[8], dia: r[6], alive: !!(r[7] & FLAG.alive), bot: !!this.roster.get(r[0])?.bot, kos: 0, team: r[15] ?? -1 }))
-      .sort((x, y) => y.dia - x.dia);
+      .map((r) => ({ idx: r[0], name: this.roster.get(r[0])?.name ?? '?', char: r[8], dia: r[6], alive: !!(r[7] & FLAG.alive), bot: !!this.roster.get(r[0])?.bot, kos: 0, team: r[15] ?? -1, fin: r[20] ?? 0 }))
+      .sort((x, y) => (x.fin || 1e9) - (y.fin || 1e9) || y.dia - x.dia);
   }
 }
 

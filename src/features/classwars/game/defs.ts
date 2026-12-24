@@ -147,6 +147,8 @@ export const UPGRADES: UpgradeDef[] = [
   { id: 'ins', name: ['Insurance', 'Seguro'], ic: 'vault', values: [0, 20, 40, 60, 75], costs: [0, 2000, 4000, 7000, 11000], fmt: (v) => `${v} %`, desc: ['Share of your diamonds you keep when knocked out (and on box cuts).', 'Parte de tus diamantes que NO pierdes si te noquean (ni en los recortes de las cajas).'] },
   { id: 'hp', name: ['Max Health', 'Vida máxima'], ic: 'heart', values: [100, 120, 140, 160, 180], costs: [0, 1800, 3500, 6000, 10000], fmt: (v) => `${v}`, desc: ['More health to survive fights.', 'Más vida para aguantar los combates.'] },
 ];
+/** Upgrades that mean something in each mode (no diamonds or health in the side-view ones). */
+export const upgradesFor = (g: string) => UPGRADES.filter((u) => g === 'arena' || (u.id !== 'box' && u.id !== 'ins' && (u.id !== 'hp' || g !== 'climb')));
 export type UpKey = UpgradeDef['id'];
 export type Ups = Record<UpKey, number>;
 export const UP_KEYS: UpKey[] = UPGRADES.map((u) => u.id);

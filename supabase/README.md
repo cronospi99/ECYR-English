@@ -45,6 +45,7 @@ Incluye todas las migraciones en orden y se puede re-ejecutar sin perder datos.
 | `26_client_errors.sql` | **Registro de errores** (solo la dueña/dueño): `client_errors` guarda los errores que le salen a la gente en el navegador (la app solo inserta; nadie lee) y `client_errors_summary` los agrupa para `/admin/stats` → Errores. Sin correos ni textos de alumnos. |
 | `27_function_hardening.sql` | **Permisos de funciones**: los visitantes sin sesión ya no pueden llamar funciones que requieren sesión, ni los ayudantes internos o de triggers. No toca datos ni políticas. Pruebas: `npm run test:rls`. |
 | `28_live_board_freedom.sql` | **Muro en vivo más libre**: tarjetas de hasta 1000 caracteres, tamaños de 60–1200 × 40–1000 en el lienzo y "me gusta" de invitados (`guest_likers`, solo los registra el muro abierto del docente con `like_live_card_guest`). No borra tarjetas. |
+| `30_class_wars_reports.sql` | **Historial de reportes de Class Wars**: `class_wars_reports` guarda el reporte de cada partida (qué preguntas falló la clase y quién necesita apoyo). Solo lo ve el docente que la jugó; se conservan los 200 más recientes. No toca datos anteriores. |
 
 `setup.sql` se genera con `npm run db:bundle`; edita siempre `migrations/*`.
 

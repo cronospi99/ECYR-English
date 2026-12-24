@@ -1,7 +1,8 @@
 /* Class Wars — the lawn arena. Generated from a seed so every device builds the same map
    (only the seed travels over the network), plus collision helpers shared by the host
    simulation and the clients' movement prediction. */
-import { KB_H, KB_W, PAINT_CELL, PLAYER_R, SIZE_K, TILE, WORLD_H, WORLD_W, rng, sideView, type Game } from './constants';
+import { generateTower, type LedgeKind, type Tower } from './climb';
+import { KB_H, KB_W, PAINT_CELL, PLAYER_R, ROOM_COLS, ROOM_ROWS, SIZE_K, TILE, WORLD_H, WORLD_W, rng, sideView, type Game } from './constants';
 
 export type PropKind =
   | 'tree' | 'pine' | 'bush' | 'pot' | 'rock' | 'crate' | 'barrel' | 'bench' | 'fenceH' | 'fenceV'
@@ -22,7 +23,13 @@ export interface Path { pts: [number, number][]; w: number }
 export interface Burrow { id: number; x: number; y: number }
 
 /** Knockback platform: solid blocks stop you from every side; thin ones (`thin`) only from above. */
-export interface Plat { x: number; y: number; w: number; h: number; thin: boolean; v: number }
+export interface Plat {
+  x: number; y: number; w: number; h: number; thin: boolean; v: number;
+  /** Tower: what it is; `floor` cannot be dropped through; `bounce` throws you up at this speed. */
+  k?: LedgeKind; floor?: boolean; bounce?: number;
+  /** Moves back and forth around (x, y) with the match clock: reach in px, period in ms, phase. */
+  mv?: { dx: number; dy: number; T: number; ph: number };
+}
 
 export interface GameMap {
   seed: number;
@@ -36,6 +43,10 @@ export interface GameMap {
   /** Size step the map was built with (see mapSize). */
   size: number;
   rooms: Room[];
+  /** Some platform moves. */
+  moving?: boolean;
+  /** Top of the Class: the storeys. */
+  tower?: Tower;
   props: Prop[]; // drawn, y-sorted when tall
   colliders: Collider[];
   ponds: Pond[];
@@ -130,8 +141,11 @@ const ROOMS: Record<RoomKind, (v: number) => Item[]> = {
 };
 
 export function generateMap(seed: number, portals = 7, kind: Game = 'arena', size = 2): GameMap {
-  if (kind === 'kb') return generateStage(seed, size);
-  if (kind === 'paint') return generateBlocks(seed, size);
+  if (kind !== 'arena') {
+    const m = kind === 'kb' ? generateStage(seed, size) : kind === 'paint' ? generateBlocks(seed, size) : generateTower(seed, size);
+    m.moving = m.plats.some((p) => p.mv);
+    return m;
+  }
   const R = rng(seed);
   const K = SIZE_K[size] ?? 1, K2 = K * K; // side and area factors
   const W = Math.round((WORLD_W * K) / 64) * 64, H = Math.round((WORLD_H * K) / 64) * 64;
@@ -337,6 +351,8 @@ function generateStage(seed: number, size = 2): GameMap {
   pair(udx, uy, uw, 3);
   if (layout === 2) add(mid, uy - rr(220, 240), rr(560, 640), true, 72, 0); // a top base in the middle (6 in all)
   else pair(sdx + rr(-60, 60), FLOOR - rr(275, 300), rr(420, 480), 0); // high bases over the side ones (7 in all)
+  // the highest ones drift slowly from side to side
+  for (const p of map.plats.slice(layout === 2 ? -1 : -2)) p.mv = { dx: layout === 2 ? 170 : 70, dy: 0, T: layout === 2 ? 13000 : 9000, ph: R() * 6.28 };
   // spawn points in the air above the floor, clear of platforms
   const free = (x: number, feet: number) => !map.plats.some((p) => x + 70 > p.x && x - 70 < p.x + p.w && p.y + p.h + 10 > feet - 150 && p.y < feet + 30);
   const spots: number[] = [];
@@ -402,6 +418,18 @@ function generateBlocks(seed: number, size = 2): GameMap {
   map.burrows.push({ id: 3, x: (cols - tl - 0.5) * TILE, y: highTop(tl) * TILE - 2 });
   for (let c = 4; c < cols - 4; c += 7) map.burrows.push({ id: map.burrows.length, x: (c + 0.5) * TILE, y: top(c) * TILE - 2 });
   return map;
+}
+
+/** Splash Recess: how the level splits into classrooms (each about ROOM_COLS × ROOM_ROWS blocks). */
+export function paintRooms(map: GameMap) {
+  const cols = paintCols(map), rows = paintRows(map), across = Math.max(1, Math.round(cols / ROOM_COLS)), down = Math.max(1, Math.round(rows / ROOM_ROWS));
+  const c = (i: number) => Math.ceil((i * cols) / across - 0.5), r = (i: number) => Math.ceil((i * rows) / down - 0.5);
+  return {
+    count: across * down,
+    of: (i: number) => Math.min(down - 1, Math.floor(((Math.floor(i / cols) + 0.5) / rows) * down)) * across + Math.min(across - 1, Math.floor((((i % cols) + 0.5) / cols) * across)),
+    /** The room's box in px. */
+    box: (k: number) => { const a = k % across, d = Math.floor(k / across); return { x: c(a) * PAINT_CELL, y: r(d) * PAINT_CELL, w: (c(a + 1) - c(a)) * PAINT_CELL, h: (r(d + 1) - r(d)) * PAINT_CELL }; },
+  };
 }
 
 export const paintCols = (map: GameMap) => Math.ceil(map.w / PAINT_CELL);
@@ -488,6 +516,7 @@ export function moveCircle(map: GameMap, x: number, y: number, dx: number, dy: n
 /** Does a projectile at (x, y) hit something tall (or leave the arena)? */
 export function hitsWall(map: GameMap, x: number, y: number, r = 4): boolean {
   if (map.tiles) return solidAt(map, x, y);
+  if (map.kind === 'climb') return x < 0 || x > map.w;
   if (map.kind === 'kb') { if (x < -400 || x > map.w + 400 || y < -600 || y > map.h + 200) return true; }
   else if (x < EDGE || y < EDGE || x > map.w - EDGE || y > map.h - EDGE) return true;
   for (const i of near(map, x, y)) {

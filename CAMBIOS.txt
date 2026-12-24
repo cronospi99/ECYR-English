@@ -25,13 +25,49 @@ Sin pasos en Supabase. Las preguntas, los textos y los audios no cambian.
     colocar, golpe al impactar, barra de vida solo cuando hace falta y
     celebración al ganar.
   • El tablero completo cabe en cualquier pantalla. En el celular vertical
-    antes se cortaba una columna y el título quedaba tapado.
+    antes se cortaba una columna.
   • Más fluido: descarga unos 5 MB menos, prepara todo antes de empezar
     (ya no hay tirones cuando sale algo nuevo) y cada cuadro dibuja 195
     objetos en vez de 626, con un 30 % menos de geometría.
   • Las miniaturas para elegir escenario son fotos reales del juego.
   • Pruebas automáticas nuevas (e2e/defenders.spec.ts): ganar, perder, Book
     Blitz, Boss Exam y un combate largo en los cinco escenarios.
+
+
+======================================================================
+DICIEMBRE 2026 — CLASS WARS: DÍA DE CLASES, MODO DE ESCALADA Y REPORTE
+======================================================================
+
+PASO EN SUPABASE (una vez): pega supabase/migrations/30_class_wars_reports.sql
+en el SQL Editor y ejecútala. Sin ese paso todo funciona igual, pero el
+historial de reportes se queda en el navegador donde se jugó.
+
+  • Día de clases (se puede apagar al crear la partida): entrada de 20
+    segundos sin ataques, recreo (30 segundos en que moverse no gasta y
+    acertar da el doble), examen sorpresa (la misma pregunta para toda la
+    clase, también en el proyector; si acierta el 60 % hay premio para
+    todos), cambio de salón y último timbre (acertar da el doble).
+  • Modo nuevo, Top of the Class: escalar la academia hasta el cielo de
+    repisa en repisa. Caminar y saltar gastan energía, cada piso es
+    terreno seguro y la partida termina cuando tres llegan a la cima.
+  • Carrera con cuatro estaciones que no se pierden, y 60 segundos para
+    que lleguen los demás cuando gana el primero.
+  • Splash Recess: salones que se cierran 20 segundos al pintarlos
+    completos y balde de pintura por tres aciertos seguidos.
+  • Sky Detention: cartel de «se busca» para quien va de primero, y las
+    plataformas más altas se mueven.
+  • Quien llega tarde recibe energía y las mejoras promedio del grupo.
+  • La partida ya no se pierde: si se recarga o se cierra el proyector,
+    al volver a Nueva partida aparece «Reanudar» (hasta 30 minutos). Un
+    estudiante que cambia de celular recupera su personaje.
+  • Durante la partida el docente puede sumar un minuto, ver quién está
+    respondiendo y sacar a alguien.
+  • Reporte de la clase al terminar: preguntas para repasar, el error más
+    común, quién la falló y quién necesita apoyo. Se copia o se baja para
+    Excel. Hay historial en Nueva partida.
+  • Preguntas según cada estudiante: a quien va muy bien le llegan antes
+    las que más falla la clase; a quien le cuesta, las que más aciertan.
+    Siempre de la unidad elegida, y ninguna se pierde.
 
 
 ======================================================================

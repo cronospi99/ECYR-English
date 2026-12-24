@@ -4,25 +4,27 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import qrcode from 'qrcode-generator';
-import { ArrowLeft, Bot, Clock, Gamepad2, ListChecks, Play, Trophy, Users, X, Pencil, Eye, Swords, Zap } from 'lucide-react';
+import { ArrowLeft, BarChart3, Bot, Clock, Gamepad2, ListChecks, Play, Trophy, Users, X, Pencil, Eye, Swords, Zap } from 'lucide-react';
 import { ANSWER_ENERGY, ANSWER_RANGE, BOT_LEVELS, ENERGY_RANGE, STEP_ENERGY, START_ENERGY, TEAM_COLORS, BASE_SPEED, GAME_NAMES, stepCost, type Game } from '../game/constants';
 import { num, t } from '../i18n';
 import { useAuth } from '@/store/auth';
 import { makeCode, makeId, relayConfigured } from '@/lib/relay';
 import { cn } from '@/lib/cn';
 import { TEACHERS } from '@/features/cards/teachers';
-import { HostSession } from '../game/host';
+import { HostSession, type HostConfig } from '../game/host';
+import { clearMatch, savedMatch } from '../game/save';
 import { ClientSession } from '../game/client';
 import { LEVELS, curriculumQuestions, listSets, loadBank, shuffleOptions, type Level, type Pick as QPick, type QSet } from '../game/questions';
 import { POWERS } from '../game/defs';
 import { CharacterPicker } from './CharacterPicker';
 import { GameView } from './GameView';
 import { Podium } from './Podium';
-import { Btn, GameIcon, Loading, Panel, Toon, useSessionKey } from './kit';
+import { ReportHistory } from './Report';
+import { Btn, GameIcon, Loading, Panel, Toon, fmtTime, useSessionKey } from './kit';
 import type { IconKey } from '../game/icons';
 
-type Mode = 'classic' | 'race' | 'paint' | 'kb';
-const MODE_GAME: Record<Mode, Game> = { classic: 'arena', race: 'arena', paint: 'paint', kb: 'kb' };
+type Mode = 'classic' | 'race' | 'climb' | 'paint' | 'kb';
+const MODE_GAME: Record<Mode, Game> = { classic: 'arena', race: 'arena', climb: 'climb', paint: 'paint', kb: 'kb' };
 export const BOT_LEVEL_NAMES: [string, string][] = [['Easy', 'Fácil'], ['Normal', 'Normal'], ['Hard', 'Difícil']];
 
 interface Setup {
@@ -43,12 +45,14 @@ interface Setup {
   teacherPlays: boolean;
   teacherChar: number;
   bots: number;
+  /** School-day moments during the match. */
+  day: boolean;
 }
 
 /** Seconds of non-stop running an amount of energy pays for. */
 const runSecs = (en: number) => Math.round(en / (BASE_SPEED * stepCost(false)));
 
-const DEFAULT: Setup = { mode: 'classic', teams: 2, botLevel: 0, perStudent: true, minutes: 8, energy: START_ENERGY, answer: ANSWER_ENERGY, goal: 1000, source: 'curriculum', level: 'A2', units: [], setId: '', maxPlayers: 40, teacherPlays: false, teacherChar: 0, bots: 0 };
+const DEFAULT: Setup = { mode: 'classic', teams: 2, botLevel: 0, perStudent: true, minutes: 8, energy: START_ENERGY, answer: ANSWER_ENERGY, goal: 1000, source: 'curriculum', level: 'A2', units: [], setId: '', maxPlayers: 40, teacherPlays: false, teacherChar: 0, bots: 0, day: true };
 
 export function HostApp() {
   const profile = useAuth((s) => s.profile);
@@ -65,12 +69,23 @@ export function HostApp() {
 
   if (!ready || (session && !profile && !waited)) return <Center><Loading /></Center>;
   if (profile?.role !== 'teacher') return <TeachersOnly />;
-  if (!host || !cfg) return <SetupScreen onCreate={async (s, questions, label) => {
+  // an unfinished match of this teacher (the page was reloaded or closed): go on where it was
+  const resume = () => {
+    const m = savedMatch(profile.id);
+    if (!m) return;
+    const h = HostSession.resume(m.cfg, m.state);
+    const s = setupOf(m.cfg, m.state.sim.players.find((p) => !p.bot && p.uid === profile.id)?.char);
+    setHost(h);
+    setCfg(s);
+    if (import.meta.env.DEV) (window as unknown as { __cwHost: unknown }).__cwHost = h;
+    if (s.teacherPlays) setMe(new ClientSession(m.cfg.code, 'teacher-' + makeId().slice(0, 8), (profile.full_name ?? 'Profe').split(' ')[0], s.teacherChar, profile.id));
+  };
+  if (!host || !cfg) return <SetupScreen owner={profile.id} onResume={resume} onCreate={async (s, questions, label) => {
     const code = makeCode();
     const h = new HostSession({
       code, matchId: crypto.randomUUID?.() ?? makeId() + makeId(), durationMin: s.minutes, startEnergy: s.energy, answerEnergy: s.answer, goal: s.mode === 'race' ? s.goal : 0, maxPlayers: s.maxPlayers,
       questions, source: label, bots: s.bots, demo: false, hostName: profile.full_name ?? 'Profe',
-      game: MODE_GAME[s.mode], teams: s.teams, botLevel: s.botLevel, perStudent: s.source === 'curriculum' && s.perStudent,
+      game: MODE_GAME[s.mode], teams: s.teams, botLevel: s.botLevel, perStudent: s.source === 'curriculum' && s.perStudent, day: s.day, owner: profile.id,
     });
     setHost(h);
     setCfg(s);
@@ -87,6 +102,12 @@ export function HostApp() {
     if (import.meta.env.DEV) (window as unknown as { __cwHost: unknown }).__cwHost = h;
     if (me) setTimeout(() => me.hello(), 400);
   }} onExit={() => { host.close(); me?.close(); setHost(null); setMe(null); setCfg(null); }} />;
+}
+
+/** The screens around a resumed match only need these few choices back. */
+function setupOf(c: HostConfig, myChar?: number): Setup {
+  const mode: Mode = c.game === 'arena' || !c.game ? (c.goal ? 'race' : 'classic') : c.game;
+  return { ...DEFAULT, mode, teams: c.teams ?? 2, botLevel: c.botLevel ?? 0, perStudent: !!c.perStudent, minutes: c.durationMin, energy: c.startEnergy, answer: c.answerEnergy ?? ANSWER_ENERGY, goal: c.goal || DEFAULT.goal, maxPlayers: c.maxPlayers, bots: c.bots, day: c.day ?? true, teacherPlays: myChar !== undefined, teacherChar: myChar ?? 0 };
 }
 
 function Center({ children }: { children: React.ReactNode }) {
@@ -110,7 +131,7 @@ function TeachersOnly() {
 }
 
 /* ------------------------------------------------------------------ setup */
-function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: string[]; a: number }[], label: string) => Promise<void> }) {
+function SetupScreen({ onCreate, onResume, owner }: { owner: string; onResume: () => void; onCreate: (s: Setup, q: { q: string; o: string[]; a: number }[], label: string) => Promise<void> }) {
   const [s, set] = useState<Setup>(() => {
     try {
       const v: Setup = { ...DEFAULT, ...JSON.parse(localStorage.getItem('cw:setup') || '{}') };
@@ -133,6 +154,8 @@ function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: str
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
   const live = relayConfigured();
+  const [history, setHistory] = useState(false);
+  const [old, setOld] = useState(() => savedMatch(owner));
 
   useEffect(() => { try { localStorage.setItem('cw:setup', JSON.stringify(s)); } catch { /* ignore */ } }, [s]);
   useEffect(() => { void loadBank(s.level).then((b) => setUnits(b.units)); }, [s.level]);
@@ -166,14 +189,28 @@ function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: str
         <div className="mb-4 flex items-center gap-3">
           <Link to="/classwars" className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label={t('Back', 'Volver')}><ArrowLeft /></Link>
           <h1 className="cw-title text-[28px] sm:text-[34px]">{t('New game', 'Nueva partida')}</h1>
+          <button type="button" onClick={() => setHistory(true)} className="ml-auto flex h-10 items-center gap-2 rounded-xl bg-white/10 px-3 text-[14px] font-extrabold hover:bg-white/18"><BarChart3 size={17} /> {t('Past reports', 'Reportes anteriores')}</button>
+          {history && <ReportHistory owner={owner} onClose={() => setHistory(false)} />}
         </div>
         {!live && <RelayNotice />}
+        {old && live && (
+          <div className="mb-4 flex flex-wrap items-center gap-3 rounded-[22px] border-[3px] border-[#ffd23f]/70 bg-[#ffd23f]/12 p-4">
+            <GameIcon k="clock" size={34} />
+            <div className="min-w-[200px] flex-1">
+              <div className="text-[17px] font-black">{t('You have a match in progress', 'Tienes una partida sin terminar')}</div>
+              <div className="text-[13.5px] font-semibold text-white/75">{t(`Code ${old.cfg.code} · ${old.state.sim.players.filter((p) => !p.bot).length} students · ${fmtTime(old.state.sim.dur - old.state.sim.now)} left. It comes back paused, and their phones join by themselves.`, `Código ${old.cfg.code} · ${old.state.sim.players.filter((p) => !p.bot).length} estudiantes · quedan ${fmtTime(old.state.sim.dur - old.state.sim.now)}. Vuelve en pausa y los celulares entran solos.`)}</div>
+            </div>
+            <Btn tone="yellow" onClick={onResume}><Play size={17} fill="currentColor" /> {t('Resume', 'Reanudar')}</Btn>
+            <button type="button" onClick={() => { clearMatch(); setOld(null); }} className="rounded-xl px-3 py-2 text-[14px] font-extrabold text-white/70 hover:bg-white/10">{t('Discard', 'Descartar')}</button>
+          </div>
+        )}
         <div className="grid gap-4 md:grid-cols-2">
           <Panel className="p-4">
             <H icon={<Trophy size={18} />}>{t('Mode', 'Modo')}</H>
             <div className="grid grid-cols-2 gap-2">
               <Choice on={s.mode === 'classic'} onClick={() => up({ mode: 'classic' })} ic="gem" title={t('Classic', 'Clásico')} sub={t('Most diamonds at the end wins', 'Gana quien tenga más diamantes al final')} />
-              <Choice on={s.mode === 'race'} onClick={() => up({ mode: 'race' })} ic="flag" title={t('Race', 'Carrera')} sub={t('First to reach the goal: answers move you, boxes only half the way', 'Primero en llegar a la meta: avanzas respondiendo; las cajas solo dan la mitad')} />
+              <Choice on={s.mode === 'race'} onClick={() => up({ mode: 'race' })} ic="flag" title={t('Race', 'Carrera')} sub={t('First to reach the goal, in four stations: answers move you, boxes only half the way', 'Primero en llegar a la meta, en cuatro estaciones: avanzas respondiendo; las cajas solo dan la mitad')} />
+              <Choice on={s.mode === 'climb'} onClick={() => up({ mode: 'climb' })} ic="flag" title={t(...GAME_NAMES.climb)} sub={t('Climb the academy up to the sky: jump from ledge to ledge; three at the top end the match', 'Escala la academia hasta el cielo, de repisa en repisa; tres en la cima terminan la partida')} />
               <Choice on={s.mode === 'paint'} onClick={() => up({ mode: 'paint' })} ic="splat" title={t(...GAME_NAMES.paint)} sub={t('2D platforms: stand on blocks to paint them; most blocks wins', 'Plataformas 2D: párate en los bloques para pintarlos; gana quien más pinte')} />
               <Choice on={s.mode === 'kb'} onClick={() => up({ mode: 'kb' })} ic="launch" title={t(...GAME_NAMES.kb)} sub={t('Pixel blaster: raise their % and launch them off the stage', 'Bláster de píxeles: sube su % y sácalos del escenario')} />
             </div>
@@ -191,6 +228,10 @@ function SetupScreen({ onCreate }: { onCreate: (s: Setup, q: { q: string; o: str
             <Slider icon={<Users size={18} />} label={t('Max players', 'Máximo de jugadores')} value={s.maxPlayers} min={4} max={60} fmt={String} onChange={(maxPlayers) => up({ maxPlayers })} />
             <Slider icon={<Bot size={18} />} label={t('Bots', 'Bots')} value={s.bots} min={0} max={30} fmt={(v) => (v ? String(v) : t('None', 'Ninguno'))} onChange={(bots) => up({ bots })} />
             {s.bots > 0 && <div className="mt-2 flex flex-wrap gap-2">{BOT_LEVELS.map((_, i) => <Pill key={i} on={s.botLevel === i} onClick={() => up({ botLevel: i })}>{t(...BOT_LEVEL_NAMES[i])}</Pill>)}</div>}
+            <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl bg-white/5 p-3">
+              <input type="checkbox" checked={s.day} onChange={(e) => up({ day: e.target.checked })} className="h-5 w-5 accent-[#30d158]" />
+              <div className="flex-1"><div className="font-extrabold">{t('School day', 'Día de clases')}</div><div className="text-[12.5px] font-semibold text-white/60">{t('Moments that change the match: recess, a pop quiz for the whole class, class change and the final bell.', 'Momentos que cambian la partida: recreo, un examen sorpresa para toda la clase, cambio de salón y último timbre.')}</div></div>
+            </label>
             <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-2xl bg-white/5 p-3">
               <input type="checkbox" checked={s.teacherPlays} onChange={(e) => up({ teacherPlays: e.target.checked })} className="h-5 w-5 accent-[#30d158]" />
               <div className="flex-1"><div className="font-extrabold">{t('I play too', 'Yo también juego')}</div><div className="text-[12.5px] font-semibold text-white/60">{t('The projector shows your character (you can switch to the overview).', 'El proyector muestra tu personaje (puedes cambiar a vista general).')}</div></div>
@@ -290,7 +331,7 @@ function HostLive({ host, me, cfg, onRematch, onExit }: { host: HostSession; me:
   if (host.phase === 'lobby') return <Lobby host={host} url={url} cfg={cfg} onExit={() => { onExit(); nav('/classwars'); }} />;
   if (host.phase === 'ended') {
     const saved = host.saved === 'saved' ? t('Card points saved.', 'Puntos de carta guardados.') : host.saved === 'saving' ? t('Saving points…', 'Guardando puntos…') : host.saved === 'error' ? t('Could not save the card points.', 'No se pudieron guardar los puntos de carta.') : '';
-    return <Podium game={host.sim?.game} winnerTeam={host.sim?.winnerTeam} results={host.results} myIdx={me ? me.myIdx : -1} saved={saved} onAgain={onRematch} againLabel={t('Rematch (same code)', 'Revancha (mismo código)')} onExit={() => { onExit(); nav('/classwars'); }} />;
+    return <Podium game={host.sim?.game} winnerTeam={host.sim?.winnerTeam} results={host.results} myIdx={me ? me.myIdx : -1} saved={saved} report={host.report} source={host.cfg.source} onAgain={onRematch} againLabel={t('Rematch (same code)', 'Revancha (mismo código)')} onExit={() => { onExit(); nav('/classwars'); }} />;
   }
   const playing = me && me.phase === 'playing' && view === 'play';
   return (
@@ -307,8 +348,9 @@ function HostLive({ host, me, cfg, onRematch, onExit }: { host: HostSession; me:
 
 /** One line for the class before the match: what to do in this mode. */
 function lobbyTip(cfg: Setup): [string, string] {
-  const en = [`Walking and shooting cost energy; every correct answer recharges ${num(cfg.answer)} and gives 2 keys`, `Caminar y disparar gastan energía; cada respuesta correcta recarga ${num(cfg.answer)} y da 2 llaves`];
-  const rest: [string, string] = cfg.mode === 'paint' ? ['keys open boxes: paint bombs and an extra jump · the team with most blocks wins.', 'las llaves abren cajas: bombas de pintura y un salto extra · gana el equipo con más bloques.']
+  const en = cfg.mode === 'climb' ? [`Walking and jumping cost energy; every correct answer recharges ${num(cfg.answer)} and gives 2 keys`, `Caminar y saltar gastan energía; cada respuesta correcta recarga ${num(cfg.answer)} y da 2 llaves`] : [`Walking and shooting cost energy; every correct answer recharges ${num(cfg.answer)} and gives 2 keys`, `Caminar y disparar gastan energía; cada respuesta correcta recarga ${num(cfg.answer)} y da 2 llaves`];
+  const rest: [string, string] = cfg.mode === 'climb' ? ['jump from ledge to ledge up to the sky; every floor is safe ground · the first three at the top win.', 'salta de repisa en repisa hasta el cielo; cada piso es terreno seguro · ganan los tres primeros en la cima.']
+    : cfg.mode === 'paint' ? ['keys open boxes: paint bombs and an extra jump · the team with most blocks wins.', 'las llaves abren cajas: bombas de pintura y un salto extra · gana el equipo con más bloques.']
     : cfg.mode === 'kb' ? ['keys open boxes with tools · 100 points for every rival you launch, 50 for every right answer.', 'las llaves abren cajas con herramientas · 100 puntos por cada rival que saques, 50 por cada acierto.']
     : cfg.mode === 'race' ? ['every right answer moves you 50 diamonds · boxes (one key each) and knock-outs only cover half of the goal.', 'cada acierto te suma 50 diamantes · las cajas (una llave cada una) y los noqueos solo cubren la mitad de la meta.']
     : ['diamonds come from mystery boxes, one key each (they come back after 10 s) · knocking out a rival steals diamonds.', 'los diamantes salen de las cajas sorpresa, una llave cada una (se reactivan a los 10 s) · noquear a un rival le roba diamantes.'];
@@ -345,7 +387,7 @@ function Lobby({ host, url, cfg, onExit }: { host: HostSession; url: string; cfg
         <div className="flex flex-wrap justify-center gap-2 text-[13px] font-bold">
           <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1"><GameIcon k="clock" size={16} /> {cfg.minutes} min</span>
           <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1"><GameIcon k="bolt" size={16} /> +{num(cfg.answer)} {t('per correct answer', 'por acierto')}</span>
-          <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1">{cfg.mode === 'race' ? <><GameIcon k="flag" size={16} /> {t('Goal', 'Meta')} {cfg.goal} <GameIcon k="gem" size={15} /></> : cfg.mode === 'paint' ? <><GameIcon k="splat" size={16} /> {t(...GAME_NAMES.paint)} · {cfg.teams} {t('teams', 'equipos')}</> : cfg.mode === 'kb' ? <><GameIcon k="launch" size={16} /> {t(...GAME_NAMES.kb)}</> : <><GameIcon k="trophy" size={16} /> {t('Most diamonds wins', 'Más diamantes gana')}</>}</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1">{cfg.mode === 'race' ? <><GameIcon k="flag" size={16} /> {t('Goal', 'Meta')} {cfg.goal} <GameIcon k="gem" size={15} /></> : cfg.mode === 'climb' ? <><GameIcon k="flag" size={16} /> {t(...GAME_NAMES.climb)}</> : cfg.mode === 'paint' ? <><GameIcon k="splat" size={16} /> {t(...GAME_NAMES.paint)} · {cfg.teams} {t('teams', 'equipos')}</> : cfg.mode === 'kb' ? <><GameIcon k="launch" size={16} /> {t(...GAME_NAMES.kb)}</> : <><GameIcon k="trophy" size={16} /> {t('Most diamonds wins', 'Más diamantes gana')}</>}</span>
           {host.cfg.bots > 0 && <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1"><GameIcon k="robot" size={16} /> {host.cfg.bots} bots · {t(...BOT_LEVEL_NAMES[host.cfg.botLevel ?? 0])}</span>}
           {host.cfg.perStudent && <span className="flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1"><GameIcon k="book" size={16} /> {t('Each student picks a unit', 'Cada estudiante elige unidad')}</span>}
         </div>

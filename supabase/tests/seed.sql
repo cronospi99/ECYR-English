@@ -29,6 +29,7 @@ insert into public.portfolio_items(user_id,title) values (:S2,'pf s2');
 insert into public.student_notes(user_id,body) values (:S2,'note s2');
 insert into public.usage_events(user_id,feature,action) values (:S2,'game:x','open');
 insert into public.class_wars_sets(teacher_id,title,items) values (:T2,'cw t2','[{"q":"q","o":["a","b"],"a":0}]');
+insert into public.class_wars_reports(id,teacher_id,mode,report) values ('00000000-0000-0000-0000-0000000000f2',:T2,'classic','{"a":1}');
 insert into public.game_matches(game,match_id,teacher_id) values ('impostor','m-t2-1',:T2);
 insert into public.game_awards(game,match_id,user_id,card_id,points) values ('impostor','m-t2-1',:S2,'cards',5);
 insert into public.game_card_points(user_id,card_id,points) values (:S2,'cards',5);

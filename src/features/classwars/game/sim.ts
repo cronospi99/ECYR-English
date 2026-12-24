@@ -6,10 +6,13 @@ import {
   BASE_SPEED, BOX_COOLDOWN_MS, BURROW_COOLDOWN, COMBAT_LOCK_MS, FLAG, FX_FLAG, HEAL_ON_CORRECT, KO_LOSS, MAX_HP, MAX_SHIELD,
   KB_SPEED, PAINT_CELL, PAINT_R, PLAYER_R, SHIELD_REGEN, SHIELD_REGEN_DELAY, SPAWN_INVULN_MS, SPLAT_R, START_ENERGY, TICK_MS,
   ANSWER_ENERGY, BOX_CAP, KB_ANSWER, KB_LAUNCH, KEYS_MAX, KEYS_PER_ANSWER, KEYS_START, OVERTIME_MS, RACE_ANSWER, RACE_LOOT, stepCost, wrongPause,
+  BELL_DIA, BUCKET_STREAK, RACE_LAST_MS, RACE_STATIONS, ROOM_LOCK_MS, ROOM_REST_MS, WANTED_FROM, WANTED_X,
   BOT_LEVELS, MAX_EXTRA_JUMPS, PED_MS, TILE, aimToByte, respawnMs, sideView, type Fx, type Game,
 } from './constants';
 import { BLASTER, BOX_EFFECTS, CHAR_IDS, DIA_OUTCOMES, INF, PIXEL, PIXEL_PJ, PJ, blasterTier, POWERS, UPGRADES, WEAPONS, answerGain, energyMul, freshUps, scaled, upCost, upValue, upsToArr, type UpKey, type Ups } from './defs';
-import { freeSpot, generateMap, hitsWall, moveCircle, paintCols, paintMask, paintRows, resolve, type GameMap } from './map';
+import { freeSpot, generateMap, hitsWall, moveCircle, paintCols, paintMask, paintRooms, paintRows, resolve, type GameMap } from './map';
+import { CLIMB_MAX_JUMPS, JUMP_ENERGY, STOREY_H, SUMMIT_ENDS, metres, platAt, storeyOf, support } from './climb';
+import { RECESS_R, WARN, dayGain, inside, planDay, type DayEvent } from './day';
 import { kbStep, newBody, onGround, outOfStage, standOn, type Body } from './kb';
 
 export type Ev = (string | number)[];
@@ -62,6 +65,10 @@ export interface SimPlayer {
   qAt: number; misses: number; ansLock: number;
   /** Side view: a phone that went quiet in mid-air keeps falling here until it reports again. */
   ghost: Body | null; ghostAt: number; pedUntil: number;
+  /** Race and tower: order of arrival (0 = still on the way). Tower: jumps already paid for. */
+  fin: number; jumpN: number;
+  /** Sent out by the teacher during the match. */
+  out: boolean;
   /* bot brain scratch */
   brain?: Record<string, number>;
 }
@@ -83,7 +90,10 @@ export interface SimSettings {
   teams?: number;
   /** Bot difficulty: index into BOT_LEVELS. */
   botLevel?: number;
+  /** The school day: timetable of moments (see day.ts). */
+  day?: boolean;
 }
+interface RoomLock { cells: number[]; team: number; until: number; rest: number }
 
 /** Color Clash team bases: one portal per team, in opposite corners. */
 const TEAM_BASE = [0, 5, 2, 3];
@@ -121,6 +131,18 @@ export class Sim {
   overtime = false;
   /** Energy per correct answer in this match. */
   per: number;
+  /** The timetable, what is going on now, and a pop quiz waiting for the host to run it. */
+  agenda: DayEvent[] = [];
+  day: DayEvent | null = null;
+  examDue = false;
+  /** How many have arrived (race, tower), and when the race's last call ends. */
+  fins = 0;
+  private lastCall = false;
+  /** Sky Detention: who is wanted (−1 nobody). */
+  wanted = -1;
+  /** Splash Recess: classrooms. */
+  locks: RoomLock[] = [];
+  private roomOf: Int16Array | null = null;
 
   constructor(seed: number, settings: SimSettings) {
     this.game = settings.game ?? 'arena';
@@ -132,8 +154,22 @@ export class Sim {
       this.paintable = paintMask(this.map);
       this.paint = new Uint8Array(this.paintable.length);
       this.teamCells = Array(this.teams).fill(0);
-      // every team starts with a splash of colour around its base
+      this.buildRooms();
     }
+    if (settings.day) this.agenda = planDay(this.game, settings.durationMs);
+  }
+
+  /** Splash Recess: split the level into classrooms (their paintable cells). */
+  private buildRooms() {
+    const rooms = paintRooms(this.map);
+    this.locks = Array.from({ length: rooms.count }, () => ({ cells: [], team: -1, until: 0, rest: 0 }));
+    this.roomOf = new Int16Array(this.paintable!.length).fill(-1);
+    this.paintable!.forEach((ok, i) => {
+      if (!ok) return;
+      const r = rooms.of(i);
+      this.locks[r].cells.push(i);
+      this.roomOf![i] = r;
+    });
   }
 
   get side() { return sideView(this.game); }
@@ -154,13 +190,13 @@ export class Sim {
     let team = -1;
     if (this.teams) {
       const n = Array(this.teams).fill(0);
-      for (const q of this.players) if (q.team >= 0) n[q.team]++;
+      for (const q of this.players) if (q.team >= 0 && q.connected) n[q.team]++;
       team = n.indexOf(Math.min(...n));
     }
     const b = team >= 0 ? this.base(team) : this.map.burrows[idx % this.map.burrows.length];
     const p: SimPlayer = {
       idx, ...o, connected: true, team, pct: 0, body: null, jumpQ: false, downQ: false, lastHitAt: -1e9, jumps: 0, main: 0, lvl: 0, reloadAt: 0,
-      keys: KEYS_START, loot: 0, keyHintAt: -1e9, qAt: 0, misses: 0, ansLock: 0, ghost: null, ghostAt: 0, pedUntil: 0,
+      keys: KEYS_START, loot: 0, keyHintAt: -1e9, qAt: 0, misses: 0, ansLock: 0, ghost: null, ghostAt: 0, pedUntil: 0, fin: 0, jumpN: -1, out: false,
       x: b.x, y: b.y + 60, px: b.x, py: b.y + 60, wvx: 0, wvy: 0, vx: 0, vy: 0, tx: b.x, ty: b.y + 60, hasT: false, lastAcceptT: 0,
       mx: 0, my: 0, aim: Math.PI / 2, ad: 200,
       hp: MAX_HP, sh: MAX_SHIELD, dia: 0, en: this.settings.startEnergy ?? START_ENERGY, alive: true, respawnAt: 0,
@@ -174,10 +210,34 @@ export class Sim {
     if (this.side) {
       p.y = p.py = p.ty = b.y;
       if (o.bot || !o.peer) p.body = newBody(p.x, p.y);
+      // Sky Detention: everybody starts on a pedestal that vanishes, like after a launch
+      if (this.game === 'kb') { p.pedUntil = this.now + PED_MS + 500; if (p.body) standOn(p.body, PED_MS / 1000); }
     }
     this.players.push(p);
+    if (this.now > 45000) this.catchUp(p);
     return p;
   }
+
+  /** Somebody who arrives late gets the class's average upgrades and one answer's worth of energy
+      (never points); in the tower they start on the floor of the last climbers. */
+  private catchUp(p: SimPlayer) {
+    const rest = this.players.filter((q) => q !== p && q.connected && !q.bot);
+    p.en = Math.max(p.en, this.per);
+    if (!rest.length) return;
+    for (const u of UPGRADES) p.ups[u.id] = Math.floor(rest.reduce((s, q) => s + q.ups[u.id], 0) / rest.length);
+    p.hp = this.maxHp(p);
+    if (this.game === 'kb') p.lvl = Math.floor(rest.reduce((s, q) => s + q.lvl, 0) / rest.length);
+    const t = this.map.tower;
+    if (t) {
+      const s = Math.min(...rest.map((q) => storeyOf(t, q.y)));
+      p.y = p.py = p.ty = t.ground - Math.min(s, t.floors - 1) * STOREY_H - 2;
+      if (p.body) p.body.y = p.y;
+      p.dia = metres(t, p.y);
+    }
+  }
+
+  /** Order on the board: arrivals first, then points, then right answers. */
+  rank(a: SimPlayer, b: SimPlayer) { return (a.fin || 1e9) - (b.fin || 1e9) || b.dia - a.dia || b.correct - a.correct || b.kos - a.kos; }
 
   maxHp(p: SimPlayer) { return upValue('hp', p.ups.hp); }
   has(p: SimPlayer, f: Fx) { return (p.fx[f] ?? 0) > this.now; }
@@ -185,7 +245,7 @@ export class Sim {
   lookChar(p: SimPlayer) { return p.costume >= 0 ? p.costume : p.char; }
   tired(p: SimPlayer) { return p.en <= 0; }
   /** Can shoot and use powers (hacked players can still walk). */
-  canAct(p: SimPlayer) { return p.alive && !p.inQuiz && !this.tired(p) && !this.has(p, 'stun') && !this.has(p, 'hacked'); }
+  canAct(p: SimPlayer) { return this.game !== 'climb' && p.alive && !p.inQuiz && !this.tired(p) && !this.has(p, 'stun') && !this.has(p, 'hacked'); }
   speedMul(p: SimPlayer) {
     if (this.tired(p) || this.has(p, 'stun') || this.has(p, 'root')) return 0;
     let m = 1;
@@ -222,6 +282,7 @@ export class Sim {
     this.now += TICK_MS;
     this.tick++;
     const now = this.now;
+    this.runDay();
 
     for (const p of this.players) {
       p.px = p.x;
@@ -268,7 +329,7 @@ export class Sim {
       // Walking spends energy (knockback and jumps do not).
       const walked = Math.hypot(nx - p.x, ny - p.y);
       if (walked > 0.2) {
-        this.spend(p, walked * stepCost(false));
+        if (!this.onBreak(p)) this.spend(p, walked * stepCost(false));
         if (p.en <= 0) { nx = p.x; ny = p.y; } // ran dry: this step does not happen (the phone was pinned here)
       }
       if (Math.abs(p.vx) + Math.abs(p.vy) > 1) {
@@ -345,11 +406,119 @@ export class Sim {
     this.stepZones();
 
     if (this.settings.goal > 0) {
-      const w = this.players.find((p) => p.dia >= this.settings.goal);
-      if (w) { this.winner = w.idx; this.ended = true; }
+      for (const p of this.players) if (!p.fin && p.dia >= this.settings.goal) this.arrive(p);
+    }
+    if (this.fins) {
+      const racing = this.players.filter((p) => p.connected && !p.fin).length;
+      if (!racing || (this.map.tower && this.fins >= SUMMIT_ENDS)) this.ended = true;
+    }
+    if (this.game === 'kb' && this.tick % 30 === 0) {
+      const top = [...this.players].filter((p) => p.connected).sort((a, b) => b.dia - a.dia);
+      const w = top.length > 2 && top[0].dia >= WANTED_FROM && top[0].dia > top[1].dia ? top[0].idx : -1;
+      if (w !== this.wanted) { this.wanted = w; this.ev(['wd', w]); }
     }
     if (now >= this.settings.durationMs) this.timeUp();
     if (this.ended && this.teams) this.winnerTeam = this.leadingTeam();
+  }
+
+  /** Somebody reached the goal (race) or the summit (tower). */
+  private arrive(p: SimPlayer) {
+    p.fin = ++this.fins;
+    if (this.winner < 0) this.winner = p.idx;
+    if (this.settings.goal > 0) {
+      p.dia = this.settings.goal;
+      if (!this.lastCall) {
+        // the first one starts the last call for everybody else
+        this.lastCall = true;
+        this.settings.durationMs = Math.min(this.settings.durationMs, this.now + RACE_LAST_MS);
+      }
+    }
+    this.ev(['fi', p.idx, p.fin, this.settings.goal > 0 ? Math.round(this.settings.durationMs - this.now) : 0], true);
+  }
+
+  /** The timetable: announce what is coming, start it and end it. */
+  private runDay() {
+    if (this.day && this.now >= this.day.at + this.day.ms) this.day = null;
+    for (const e of this.agenda) {
+      if (!e.told && this.now >= e.at - WARN[e.k]) {
+        e.told = true;
+        if (e.k === 'recess' && this.game === 'arena') {
+          const spots = [...this.map.rooms.map((r) => [r.x + r.w / 2, r.y + r.h / 2]), ...this.map.burrows.map((b) => [b.x, b.y + 40])];
+          const near = this.map.rooms.length && this.rand() < 0.7 ? this.map.rooms.length : spots.length;
+          [e.x, e.y] = spots[Math.floor(this.rand() * near)].map(Math.round);
+          e.r = RECESS_R;
+        }
+        this.ev(['sd', e.k, Math.max(0, Math.round(e.at - this.now)), e.ms, e.x, e.y, e.r], true);
+      }
+      if (e.told && !e.begun && this.now >= e.at) {
+        e.begun = true;
+        this.day = e;
+        if (e.k === 'exam') this.examDue = true;
+        if (e.k === 'swap') this.classChange();
+      }
+    }
+  }
+
+  /** Class change: everybody moves to another place and the boxes fill up again. */
+  private classChange() {
+    const spots = [...this.map.burrows];
+    for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+    let k = 0;
+    for (const p of this.players) {
+      if (!p.alive || !p.connected) continue;
+      const b = spots[k++ % spots.length];
+      this.teleport(p, b.x + (this.rand() - 0.5) * 30, b.y + 62, 'spawn', b.id);
+      this.give(p, 'invuln', SPAWN_INVULN_MS);
+      p.burrowReadyAt = this.now + BURROW_COOLDOWN;
+    }
+    for (const b of this.boxes.values()) if (b.readyAt > this.now) { b.readyAt = 0; this.ev(['bx', b.id, Math.round(b.x), Math.round(b.y)]); }
+  }
+
+  /** Recess: walking is free (in its place on the lawn, everywhere in the side-view modes). */
+  onBreak(p: SimPlayer) { return this.day?.k === 'recess' && inside(this.day, p.x, p.y); }
+
+  /** Race: the last station you passed; you never go back behind it. */
+  station(p: SimPlayer) {
+    const step = this.settings.goal / RACE_STATIONS;
+    return this.settings.goal > 0 ? Math.floor(p.dia / step) * step : 0;
+  }
+
+  /** One minute more (the teacher's button). */
+  addTime(ms: number) {
+    this.settings.durationMs += ms;
+    for (const e of this.agenda) if (e.k === 'bell') { if (this.day === e) this.day = null; e.at += ms; e.told = e.begun = false; }
+    this.ev(['mt', ms], true);
+  }
+
+  /** The teacher sends somebody out: they leave the board and cannot come back in this match. */
+  expel(p: SimPlayer) {
+    p.out = true; p.connected = false; p.attackHeld = false; p.dia = 0; p.loot = 0; p.fin = 0;
+    this.setQuiz(p, false);
+  }
+
+  /** Everything a match needs to go on after the teacher's page reloads (plain JSON). The map is not
+      here: it comes out of the seed again. Shots in the air are dropped. */
+  dump() {
+    return {
+      now: this.now, tick: this.tick, nextId: this.nextId, dur: this.settings.durationMs, winnerTeam: this.winnerTeam, overtime: this.overtime,
+      players: this.players.map((p) => ({ ...p, body: null, ghost: null })),
+      gems: [...this.gems.values()], boxes: [...this.boxes.values()], zones: this.zones,
+      paint: this.paint ? rle(this.paint) : null, teamCells: this.teamCells,
+      agenda: this.agenda, day: this.day ? this.agenda.indexOf(this.day) : -1, examDue: this.examDue, fins: this.fins, lastCall: this.lastCall, wanted: this.wanted,
+      locks: this.locks.map((l) => [l.team, l.until, l.rest]),
+    };
+  }
+  /** Put a saved match into a simulation just made with the same seed and settings. */
+  restore(d: ReturnType<Sim['dump']>) {
+    this.now = d.now; this.tick = d.tick; this.nextId = d.nextId; this.settings.durationMs = d.dur; this.winnerTeam = d.winnerTeam; this.overtime = d.overtime;
+    this.players = d.players.map((p) => ({ ...p, body: this.side && (p.bot || !p.peer) ? newBody(p.x, p.y) : null, pendingShot: false, attackHeld: false }));
+    this.gems = new Map(d.gems.map((g) => [g.id, g]));
+    this.boxes = new Map(d.boxes.map((b) => [b.id, b]));
+    this.zones = d.zones;
+    if (this.paint && d.paint) unrle(d.paint, this.paint);
+    this.teamCells = d.teamCells;
+    this.agenda = d.agenda; this.day = d.agenda[d.day] ?? null; this.examDue = d.examDue; this.fins = d.fins; this.lastCall = d.lastCall; this.wanted = d.wanted;
+    d.locks.forEach(([team, until, rest], i) => { if (this.locks[i]) Object.assign(this.locks[i], { team, until, rest }); });
   }
 
   /** The clock ran out: level teams get one overtime, otherwise the match is over. */
@@ -384,8 +553,10 @@ export class Sim {
     return v;
   }
   loseDia(p: SimPlayer, v: number) {
+    v = Math.min(v, p.dia - this.station(p));
     p.dia -= v;
     p.loot = Math.max(0, p.loot - v);
+    return v;
   }
 
   /** Knockback movement: phones report their own physics, bots run it here. Off the stage = out. */
@@ -396,24 +567,44 @@ export class Sim {
       const jump = p.jumpQ, down = p.downQ && this.game !== 'kb'; // knockback: no dropping through ledges
       p.jumpQ = p.downQ = false;
       b.airMax = 1 + p.jumps;
-      kbStep(this.map, b, Math.max(-1, Math.min(1, p.mx)), jump, down, mul, dt);
+      kbStep(this.map, b, Math.max(-1, Math.min(1, p.mx)), jump, down, mul, dt, this.now);
+      if (this.map.tower) this.payJumps(p, b.jumps);
       p.x = b.x; p.y = b.y;
     } else {
       // A phone that was launched, or that went quiet in mid-air, and does not report back (locked
       // screen, lost signal): the host keeps its body falling until the phone answers again.
-      if (!p.ghost && p.hasT && this.now > p.pedUntil && this.now - p.lastAcceptT > 1500 && !onGround(this.map, p.x, p.y)) { p.ghost = newBody(p.x, p.y); p.ghostAt = 0; }
+      if (!this.map.tower && !p.ghost && p.hasT && this.now > p.pedUntil && this.now - p.lastAcceptT > 1500 && !onGround(this.map, p.x, p.y, this.now)) { p.ghost = newBody(p.x, p.y); p.ghostAt = 0; }
       if (p.ghost && this.now >= p.ghostAt) {
-        kbStep(this.map, p.ghost, 0, false, false, 1, dt);
+        kbStep(this.map, p.ghost, 0, false, false, 1, dt, this.now);
         p.x = p.tx = p.ghost.x; p.y = p.ty = p.ghost.y;
       } else if (p.hasT) { p.x = p.tx; p.y = p.ty; }
     }
     // walking spends energy (flying from a hit does not)
-    const walked = Math.min(Math.abs(p.x - ox), KB_SPEED * mul * dt * 1.2);
-    if (walked > 0.2 && !p.ghost) this.spend(p, walked * stepCost(true));
+    let dx = p.x - ox;
+    if (this.map.moving || this.map.tower) {
+      const on = support(this.map, p.x, p.y, this.now);
+      if (on?.mv) dx -= platAt(on, this.now).x - platAt(on, this.now - dt * 1000).x; // carried, not walked
+      if (on && this.map.tower) this.climbed(p);
+    }
+    const walked = Math.min(Math.abs(dx), KB_SPEED * mul * dt * 1.2);
+    if (walked > 0.2 && !p.ghost && !p.inQuiz && !this.onBreak(p)) this.spend(p, walked * stepCost(true));
     if (this.game === 'kb' ? outOfStage(this.map, p.x, p.y) : p.y > this.map.h + 200 || p.y < -400) {
       const by = this.now - p.lastHitAt < 7000 ? this.players[p.lastHitBy] : undefined;
       this.ko(p, by);
     }
+  }
+
+  /** Tower: jumps are counted by the phone's body (or the bot's) and paid here. */
+  payJumps(p: SimPlayer, n: number) {
+    const d = p.jumpN < 0 || n < p.jumpN ? 0 : Math.min(4, n - p.jumpN);
+    p.jumpN = n;
+    if (d > 0 && !this.onBreak(p)) this.spend(p, d * JUMP_ENERGY);
+  }
+  /** Tower: standing on something: your best height counts, and the summit is the end. */
+  private climbed(p: SimPlayer) {
+    const t = this.map.tower!, m = metres(t, p.y);
+    if (m > p.dia) p.dia = m;
+    if (!p.fin && p.y <= t.summit + 3) this.arrive(p);
   }
 
   /* ---------------------------------------------------------- Color Clash */
@@ -429,6 +620,8 @@ export class Sim {
       for (let cx = c0; cx <= c1; cx++) {
         const i = cy * cols + cx;
         if (!mask[i] || grid[i] === v) continue;
+        const rm = this.roomOf ? this.locks[this.roomOf[i]] : null;
+        if (rm && rm.until > this.now) continue; // a locked classroom keeps its colour
         const dx = (cx + 0.5) * PAINT_CELL - x, dy = (cy + 0.5) * PAINT_CELL - y;
         if (dx * dx + dy * dy > r * r) continue;
         if (grid[i]) this.teamCells[grid[i] - 1]--;
@@ -438,7 +631,20 @@ export class Sim {
         n++;
       }
     if (by) by.dia += n;
+    if (n && this.roomOf) this.checkRooms(team, c0, c1, r0, r1, cols);
     return n;
+  }
+
+  /** A classroom painted whole by one team locks for a while. */
+  private checkRooms(team: number, c0: number, c1: number, r0: number, r1: number, cols: number) {
+    const seen = new Set<number>();
+    for (let cy = r0; cy <= r1; cy++) for (let cx = c0; cx <= c1; cx++) { const r = this.roomOf![cy * cols + cx]; if (r >= 0) seen.add(r); }
+    for (const r of seen) {
+      const L = this.locks[r];
+      if (L.until > this.now || L.rest > this.now || L.cells.length < 4 || L.cells.some((i) => this.paint![i] !== team + 1)) continue;
+      L.team = team; L.until = this.now + ROOM_LOCK_MS; L.rest = L.until + ROOM_REST_MS;
+      this.ev(['lk', r, team, ROOM_LOCK_MS], true);
+    }
   }
 
   /** Paint changes since the last call, as events for the snapshot. */
@@ -659,6 +865,7 @@ export class Sim {
 
   /* -------------------------------------------------------------- damage */
   protectedNow(q: SimPlayer) {
+    if (this.day?.k === 'entry') return true;
     if (this.has(q, 'invuln') || this.has(q, 'barrier')) return true;
     if (q.inQuiz && this.now - q.lastCombatAt > COMBAT_LOCK_MS) return true;
     return false;
@@ -729,13 +936,17 @@ export class Sim {
     if (q.weapon !== q.main || q.main === PIXEL) { q.weapon = q.main; q.ammo = q.main === PIXEL ? blasterTier(q.lvl).mag : INF; q.weaponUntil = 0; q.reloadAt = 0; }
     const keep = upValue('ins', q.ups.ins) / 100;
     // Side-view modes: your number is what you painted or whom you launched, a KO does not take it.
-    const lost = this.side ? 0 : Math.floor(q.dia * KO_LOSS * (1 - keep));
-    if (lost) this.loseDia(q, lost);
+    let lost = this.side ? 0 : Math.floor(q.dia * KO_LOSS * (1 - keep));
+    if (lost) lost = this.loseDia(q, lost);
     q.ghost = null;
     if (killer && killer !== q) killer.kos++;
     this.ev(['ko', q.idx, killer ? killer.idx : -1, lost], true);
     if (lost > 0) this.burstGems(q.x, q.y, lost, q.idx, 900); // they spill as gems anyone can grab
-    if (this.game === 'kb' && killer && killer !== q) { killer.dia += KB_LAUNCH; this.ev(['gc', 0, killer.idx, KB_LAUNCH]); }
+    if (this.game === 'kb' && killer && killer !== q) {
+      const pay = KB_LAUNCH * (q.idx === this.wanted ? WANTED_X : 1);
+      killer.dia += pay;
+      this.ev(['gc', 0, killer.idx, pay]);
+    }
   }
 
   respawn(p: SimPlayer) {
@@ -794,6 +1005,7 @@ export class Sim {
   setupBoxes(count: number) {
     const spots = [...this.boxes.values()];
     if (this.game === 'kb') count = Math.min(count, Math.round(this.map.plats.length * 2.5));
+    if (this.map.tower) count = this.map.tower.floors * 3;
     if (this.map.tiles) count = Math.min(count, [10, 14, 18, 24][this.map.size] ?? 18);
     for (let tries = 0; this.boxes.size < count && tries < count * 40; tries++) {
       const [x, y] = this.side ? this.ledgeSpot() : freeSpot(this.map, this.rand, 110);
@@ -816,7 +1028,15 @@ export class Sim {
         if (grid[r * cols + c] && !grid[(r - 1) * cols + c] && !grid[(r - 2) * cols + c]) return [(c + 0.5) * TILE, r * TILE];
       }
     }
-    const pl = this.map.plats[Math.floor(this.rand() * this.map.plats.length)];
+    const t = this.map.tower;
+    if (t) {
+      // tower: spread over the storeys, on ledges that stay put
+      const s = this.boxes.size % t.floors, top = t.ground - s * STOREY_H - 40;
+      const all = this.map.plats.filter((q) => !q.mv && !q.bounce && !q.floor && q.y < top && q.y > top - STOREY_H + 60);
+      if (all.length) { const q = all[Math.floor(this.rand() * all.length)]; return [q.x + q.w * (0.3 + this.rand() * 0.4), q.y]; }
+    }
+    const still = this.map.plats.filter((q) => !q.mv);
+    const pl = still[Math.floor(this.rand() * still.length)];
     return [pl.x + 50 + this.rand() * Math.max(1, pl.w - 100), pl.y];
   }
 
@@ -833,16 +1053,25 @@ export class Sim {
       this.boxItem(p, b, -1, n);
       return;
     }
+    if (this.map.tower) {
+      // Tower: a spring (one more jump in the air), quick feet or double energy for a while
+      const r = this.rand(), spring = r < 0.45 && p.jumps < CLIMB_MAX_JUMPS;
+      if (spring) p.jumps++;
+      else if (r < 0.75) this.give(p, 'speed', 12000);
+      else this.give(p, 'genius', 30000);
+      this.ev(['bo', b.id, p.idx, spring ? -1 : BOX_EFFECTS.findIndex((e) => e.id === (r < 0.75 ? 'speed' : 'happy')), 0, 0, -3], true);
+      return;
+    }
     if (this.game === 'kb') { this.boxItem(p, b, -2, 0); return; } // Knockback: boxes are tools, points come from launches
     // 1) Diamonds: every box adds, multiplies or cuts them, up to BOX_CAP.
     const oi = this.pick(DIA_OUTCOMES);
     const o = DIA_OUTCOMES[oi];
     let dia: number;
-    const more = upValue('box', p.ups.box); // the "Box Diamonds" upgrade also raises the cap
+    const more = upValue('box', p.ups.box) * (this.onBreak(p) ? 2 : 1); // recess doubles; the "Box Diamonds" upgrade also raises the cap
     if (o.kind === 'add') dia = Math.round(o.v * more);
     else if (o.kind === 'mul') dia = Math.min(Math.round(BOX_CAP * more), Math.round(p.dia * (o.v - 1)));
     else dia = -Math.min(BOX_CAP, Math.floor(p.dia * (o.v / 100) * (1 - upValue('ins', p.ups.ins) / 100)));
-    if (dia >= 0) dia = this.addLoot(p, dia); else this.loseDia(p, -dia);
+    if (dia >= 0) dia = this.addLoot(p, dia); else dia = -this.loseDia(p, -dia);
     if (dia < 0) {
       // what you lose spills out as gems anyone can grab (you can pick them back after 1.5 s)
       this.burstGems(p.x, p.y, -dia, p.idx, 1500);
@@ -1109,14 +1338,23 @@ export class Sim {
     if (now < p.ansLock) return false;
     const took = now - p.qAt + 250; // network slack in the player's favour
     if (correct) {
-      const gain = answerGain(p.ups, p.streak, this.has(p, 'genius'), this.per);
+      const x2 = dayGain(this.day, p.x, p.y), bell = this.day?.k === 'bell';
+      const gain = answerGain(p.ups, p.streak, this.has(p, 'genius'), this.per) * x2;
       p.en += gain;
       p.misses = 0;
       p.qAt = now + 700;
       p.keys = Math.min(KEYS_MAX, p.keys + KEYS_PER_ANSWER);
-      if (this.settings.goal > 0) p.dia += RACE_ANSWER;
-      else if (this.game === 'kb') p.dia += KB_ANSWER;
+      if (this.settings.goal > 0) { if (!p.fin) p.dia += RACE_ANSWER * x2; }
+      else if (this.game === 'kb') p.dia += KB_ANSWER * (bell ? 2 : 1);
+      else if (this.game === 'arena' && bell) p.dia += BELL_DIA;
       p.streak++;
+      if (this.paint && p.alive && (p.streak % BUCKET_STREAK === 0 || bell)) {
+        // a run of right answers empties a bucket of paint around you
+        const big = p.streak % BUCKET_STREAK === 0;
+        const n = this.paintAt(p.x, p.y, TILE * (big ? 4.6 : 2.6), p.team, p);
+        this.ev(['ex', Math.round(p.x), Math.round(p.y), big ? 220 : 125, 'paint'], true);
+        if (big) this.ev(['bk2', p.idx, n]);
+      }
       p.bestStreak = Math.max(p.bestStreak, p.streak);
       p.correct++;
       if (p.alive) p.hp = Math.min(this.maxHp(p), p.hp + HEAL_ON_CORRECT);
@@ -1159,6 +1397,23 @@ export class Sim {
     return true;
   }
 
+  /** The class pop quiz is over: whoever got it right is paid like a normal answer, and if enough of
+      the class did, everybody gets an answer's worth of energy and two keys. */
+  examDone(right: number[], prize: boolean) {
+    this.examDue = false;
+    for (const p of this.players) {
+      if (!p.connected) continue;
+      const ok = right.includes(p.idx);
+      if (ok) {
+        p.correct++; p.streak++; p.bestStreak = Math.max(p.bestStreak, p.streak); p.misses = 0;
+        if (this.settings.goal > 0) { if (!p.fin) p.dia += RACE_ANSWER; } else if (this.game === 'kb') p.dia += KB_ANSWER; else if (this.game === 'arena') p.dia += BELL_DIA;
+      }
+      const n = (ok ? 1 : 0) + (prize ? 1 : 0);
+      p.en += this.per * n;
+      p.keys = Math.min(KEYS_MAX, p.keys + KEYS_PER_ANSWER * n);
+    }
+  }
+
   setQuiz(p: SimPlayer, on: boolean) {
     if (p.inQuiz === on) return;
     p.inQuiz = on;
@@ -1171,7 +1426,7 @@ export class Sim {
   snapshot() {
     const p = this.players.map((q) => [
       q.idx, Math.round(q.x), Math.round(q.y), aimToByte(q.aim), Math.ceil(q.hp), Math.ceil(q.sh), q.dia, this.flags(q),
-      this.lookChar(q), q.weapon, q.ammo, this.maxHp(q), q.borrowed, q.bCharges, Math.ceil(q.en), q.team, Math.round(q.pct), q.jumps, q.lvl, q.keys,
+      this.lookChar(q), q.weapon, q.ammo, this.maxHp(q), q.borrowed, q.bCharges, Math.ceil(q.en), q.team, Math.round(q.pct), q.jumps, q.lvl, q.keys, q.fin,
     ]);
     return { t: Math.round(this.now), p, r: Math.round(this.remainingMs) };
   }
@@ -1187,6 +1442,9 @@ export class Sim {
       cds: this.players.map((q) => Math.max(0, Math.round(q.powerReadyAt - this.now))),
       paint: this.paint ? rle(this.paint) : null,
       ts: this.teamCells,
+      day: this.day && this.day.k !== 'exam' ? [this.day.k, Math.max(0, Math.round(this.day.at + this.day.ms - this.now)), this.day.x, this.day.y, this.day.r] : null,
+      locks: this.locks.map((l) => (l.until > this.now ? [l.team, Math.round(l.until - this.now)] : 0)),
+      wanted: this.wanted,
     };
   }
 }

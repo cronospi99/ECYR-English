@@ -1,10 +1,11 @@
 /* Class Wars — simple bot brains (demo mode and optional class fillers). They run inside the
    host simulation and drive the same SimPlayer fields a human input would. */
 import { PAINT_CELL, PLAYER_R } from './constants';
+import { climbThink } from './climb';
 import { floorBelow } from './kb';
 import { paintCols, solidAt } from './map';
 import { TILE } from './constants';
-import { BLASTER, UPGRADES, WEAPONS, scaled, upCost } from './defs';
+import { BLASTER, WEAPONS, scaled, upCost, upgradesFor } from './defs';
 import type { Sim, SimPlayer } from './sim';
 
 export const BOT_NAMES = ['Valen', 'Mateo', 'Sofi', 'Tomás', 'Isa', 'Juanes', 'Majo', 'Santi', 'Dani', 'Luci', 'Nico', 'Pau', 'Emi', 'Sara'];
@@ -31,7 +32,7 @@ export function botThink(sim: Sim, p: SimPlayer) {
       // Knockback: upgrade the pixel blaster when there is plenty of energy.
       if (sim.game === 'kb') { const nx = BLASTER[p.lvl + 1]; if (nx && p.en > scaled(nx.cost, sim.per) + sim.per) sim.upgradeBlaster(p); }
       // Shop: the cheapest useful upgrade, keeping enough energy to keep playing.
-      for (const u of [...UPGRADES].sort((x, y) => x.costs[Math.min(p.ups[x.id] + 1, x.costs.length - 1)] - y.costs[Math.min(p.ups[y.id] + 1, y.costs.length - 1)])) {
+      for (const u of upgradesFor(sim.game).sort((x, y) => x.costs[Math.min(p.ups[x.id] + 1, x.costs.length - 1)] - y.costs[Math.min(p.ups[y.id] + 1, y.costs.length - 1)])) {
         const next = p.ups[u.id] + 1;
         if (next < u.values.length && p.en > upCost(u.id, next, sim.per) + sim.per) { sim.buy(p, u.id); break; }
       }
@@ -39,11 +40,24 @@ export function botThink(sim: Sim, p: SimPlayer) {
     return;
   }
   // Out of energy (or nearly): go study.
-  if (p.en < sim.per * 0.05 && now - p.lastCombatAt > 800) {
+  if (p.en < sim.per * 0.05 && !sim.onBreak(p) && !p.fin && now - p.lastCombatAt > 800) {
     sim.setQuiz(p, true);
     b.quizUntil = now + 5000 + R() * 6000;
     b.nextQuiz = b.quizUntil + 14000 + R() * 26000;
     b.nextAns = now + 1600;
+    return;
+  }
+
+  if (sim.map.tower) {
+    // the tower: climb, and stop to answer now and then
+    if (now > b.nextQuiz && p.body?.ground && !p.fin && !sim.onBreak(p)) {
+      sim.setQuiz(p, true);
+      b.quizUntil = now + 5000 + R() * 6000;
+      b.nextQuiz = b.quizUntil + 18000 + R() * 26000;
+      b.nextAns = now + 1800;
+      return;
+    }
+    climbThink(sim, p);
     return;
   }
 
