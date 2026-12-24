@@ -266,7 +266,7 @@ for (const [name, vp] of pick('travel', [['desktop', { width: 1440, height: 900 
       await page.keyboard.press('Enter');
       await page.waitForTimeout(2600);
       const again = await visibleSpot(page, [hidden.code]);
-      if (again) { if (touch) await page.waitForTimeout(3200); await go(touch ? { ...again, x: again.x - 45, y: again.y - 25 } : again); /* on a phone the bubble of the new country sits over its marker: press inside the country instead */ ok(await page.locator('[data-testid=bh-hover]').count() === 1, `${msg} route: after saying it, the country shows its name`); }
+      if (again) { if (touch) await page.waitForTimeout(3200); await go(touch ? { ...again, x: again.x - 40, y: again.y + 30 } : again); /* on a phone the bubble of the new country sits over its marker: press inside the country instead */ ok(await page.locator('[data-testid=bh-hover]').count() === 1, `${msg} route: after saying it, the country shows its name`); }
       else console.log(`  note ${msg}: said country moved out of view`);
     }
     ok(errors.length === 0, `${msg} no console errors (route): ${errors.slice(0, 3).join(' | ')}`);
