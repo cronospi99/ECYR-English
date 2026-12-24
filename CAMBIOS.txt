@@ -4061,3 +4061,22 @@ Contenido C2 ×3
 - Border Hop: el planeta ahora se dibuja con fronteras y costas detalladas (mapa 50m) como líneas que no se pixelan en proyector o TV 4K; países pequeños (Luxemburgo, Eswatini, Lesoto, Catar) visibles y resaltables; océano con profundidad, atmósfera, estrellas y zoom más cercano. El mapa detallado se carga en segundo plano sin frenar el juego.
 - Taxi Rush LIVE (en "En vivo con tu clase"): mismo modo QR que English Racers Live. El profe proyecta una pantalla con QR grande y código, ve entrar a los alumnos (nombre y color de taxi), elige duración (3/5/8 min), ritmo y rondas (1–5), y ve un marcador en vivo con reloj, resultados por ronda y podio final. Los alumnos escanean, escriben su nombre y conducen su taxi en el celular; si recargan, vuelven a la ronda. Hasta 30 alumnos. En producción necesita el servidor en vivo (VITE_RELAY_URL), igual que Racers.
 - Probado: typecheck, build, test de Border Hop (24268 ok), test nuevo de Taxi LIVE (28 ok: sala, QR, alumnos, rondas, reconexión, podio; Racers Live sigue funcionando; 0 errores de consola).
+
+== Star Galactic Trivia: escenario 3D con tensión de concurso ==
+- El tablero, el escenario y el público ahora son 3D (three.js local, todo hecho en código): fichas de cristal con grosor que
+  se inclinan al pasar el mouse, un estadio espacial con planeta, luces móviles, piso con reflejo y un podio por equipo con
+  su nombre y su puntaje. El robot de la portada es el presentador: saluda, piensa, se asusta, celebra y se entristece.
+- Cada pregunta tiene tres momentos. Entrada: la ficha sale volando, la cámara baja al escenario y se abre el panel; el reloj
+  arranca cuando la pregunta ya se puede leer, así la animación no quita tiempo. Suspenso: el anillo de luces del piso se apaga
+  segundo a segundo y se pone rojo en los últimos 5; REVEAL ANSWER junta las luces 1,5 s con redoble (otro clic lo salta).
+  Revelación: se abren las compuertas y aparece la respuesta.
+- Puntos: la cámara va al podio del equipo, con confeti y el puntaje subiendo. Sin puntos: la ficha cae y se apagan las luces.
+- Sith Trap: alarma roja y suspenso antes del destino. La apuesta gira una rueda 3D de verdad (mismas probabilidades de antes).
+- Final nuevo: al jugar la última ficha salen los podios, el trofeo, el ganador (o empate), PLAY AGAIN y SEE THE BOARD.
+- Portada con profundidad. En celular acostado las fichas son más altas y se leen. Sonidos nuevos: vuelo, latido, redoble,
+  impacto, aplausos y música de pensar. Los anteriores siguen iguales.
+- Preguntas, respuestas, puntos, turnos y trampas no cambiaron. Arreglado: cerrar la trampa en plena apuesta la dejaba trabada.
+- Equipos modestos: la calidad baja sola si va lento; sin WebGL queda el tablero plano. ?gfx=high|mid|low|off la fija a mano.
+  Con "menos movimiento" no hay vuelos, temblores ni confeti.
+- Archivos: public/modules/jeopardy/sgt-stage3d.js (escenario), sgt-audio.js (sonidos), star-medic-jeopardy.html (reglas y
+  paneles). Prueba nueva: e2e/galactic.spec.ts (partida completa con y sin 3D).
