@@ -22,6 +22,8 @@ export interface Human {
   zombie?: number;
   /** Which arm throws when the defender fires. */
   thrower?: 'L' | 'R' | 'both' | 'none';
+  /** How far the face turns towards the player (radians). */
+  look?: number;
   /** How it moves along the lane. */
   gait?: 'walk' | 'run' | 'shamble';
 }
@@ -127,9 +129,9 @@ export function human(b: Builder, o: Human): Limbs {
       head.m('dark').cut('sph', VOID, [x, 0.016, 0.172], [0.057, 0.061, 0.052], [0, 0, 0], 0.014);
       head.m(SK).cut('sph', shade(skin, 0.62, 0.3), [s * 0.122, -0.066, 0.1], [0.036, 0.05, 0.04], [0, 0, s * 0.3], 0.03);    // hollow cheek
       if (o.shades == null) {
-        b.glow('head', 'sph', o.zombie!, [x, 0.016, 0.143], [0.035, 0.037, 0.022], [0, 0, 0], 1.25);
-        b.glow('head', 'sph', 0xffffff, [x + 0.004, 0.02, 0.156], [0.019, 0.02, 0.012], [0, 0, 0], 2.3);
-        b.halo('head', o.zombie!, [x, 0.016, 0.2], 0.15, 0.3);
+        head.hard().lit('sph', o.zombie!, [x, 0.016, 0.15], [0.043, 0.045, 0.026], [0, 0, 0], 1.7);
+        head.lit('sph', 0xffffff, [x + 0.004, 0.02, 0.166], [0.021, 0.022, 0.014], [0, 0, 0], 2.4).soft(0.012);
+        if (s > 0) b.halo('head', o.zombie!, [0, 0.016, 0.21], 0.34, 0.26);
       }
       if (f === 'bored') head.hard().add('sph', shade(skin, 0.8, 0.2), [x, 0.05, 0.158], [0.06, 0.036, 0.04]).soft(0.012);   // heavy lid
       head.m('dark').cut('sph', VOID, [s * 0.014, -0.042, 0.19], [0.016, 0.028, 0.03], [0, 0, s * -0.36], 0.012);            // nasal cavity
@@ -201,7 +203,7 @@ export function human(b: Builder, o: Human): Limbs {
     head.m('gloss');
     for (const s of [-1, 1]) head.add('sph', o.shades, [s * 0.07, 0.02, 0.166], [0.058, 0.044, 0.034]);
     head.add('box', o.shades, [0, 0.032, 0.176], [0.31, 0.014, 0.016]);
-    if (Z) for (const s of [-1, 1]) b.glow('head', 'sph', o.zombie!, [s * 0.07, 0.02, 0.194], [0.03, 0.008, 0.008], [0, 0, 0], 2.2);
+    if (Z) for (const s of [-1, 1]) head.lit('sph', o.zombie!, [s * 0.07, 0.02, 0.194], [0.036, 0.01, 0.01], [0, 0, 0], 2.4);
   }
   head.m('hair').soft(0.014);
   if (o.mustache != null) { head.add('sph', o.mustache, [-0.03, -0.062, 0.176], [0.04, 0.02, 0.024], [0, 0, 0.25]); head.add('sph', o.mustache, [0.03, -0.062, 0.176], [0.04, 0.02, 0.024], [0, 0, -0.25]); }
@@ -243,8 +245,13 @@ export function human(b: Builder, o: Human): Limbs {
     head.m('hair').add('sph', hair, [0, -0.05, -0.1], [0.18, 0.1, 0.1]);
   }
   if (st === 'hood') {
-    head.m('cloth').add('sph', hat, [0, 0.022, -0.04], [R * 1.16, R * 1.14, R * 1.1]);
-    head.hard().ring(shade(hat, 0.82), 0.168, 0.022, [0, 0.01, 0.1], [0.12, 0, 0]);
+    head.m('cloth').soft(0.05).add('sph', hat, [0, 0.022, -0.05], [R * 1.17, R * 1.15, R * 1.06]);
+    head.add('cone', hat, [0, 0.16, -0.17], [0.13, 0.26, 0.12], [-1.05, 0, 0]);                       // the peak falls back
+    head.add('sph', hat, [0, 0.19, 0.06], [0.12, 0.06, 0.12]);
+    for (const s of [-1, 1]) { head.add('sph', hat, [s * 0.15, -0.1, 0.03], [0.07, 0.13, 0.1]); head.paint('sph', shade(hat, 0.7), [s * 0.2, 0.05, -0.08], [0.05, 0.17, 0.012], [0.3, 0, 0], 0.014); }
+    head.paint('box', shade(hat, 0.62), [0, 0.12, -0.1], [0.012, 0.3, 0.34], [0, 0, 0], 0.006);          // the seam over the top
+    head.soft(0.014).hard().ring(shade(hat, 0.78), 0.172, 0.026, [0, 0.008, 0.09], [0.12, 0, 0]);
+    head.ring(shade(hat, 1.25), 0.172, 0.006, [0, 0.008, 0.115], [0.12, 0, 0]);                        // stitched hem
     head.m('hair').soft(0.014).add('sph', hair, [0.02, 0.125, 0.115], [0.12, 0.05, 0.06], [0, 0, -0.2]);
     torso.soft(0.03).add('sph', hat, [0, 0.3, -0.07], [0.15, 0.08, 0.1]).hard();
   }
@@ -264,6 +271,8 @@ export function human(b: Builder, o: Human): Limbs {
   u.thrower = o.thrower ?? 'R';
   u.gait = o.gait ?? (Z ? 'shamble' : 'walk');
   u.undead = Z ? 1 : 0;
+  // bodies stay square to the lane; only the face turns a little towards the player
+  u.look = o.look ?? (Z ? 0.5 : 0.34);
   return { torso, head, armL, armR, legL, legR, shinL, shinR };
 }
 
@@ -332,5 +341,5 @@ export const humanTick: TickFn = (rig: Rig, t: number, mode: Mode, recoil: numbe
   T.rotation.x = lean; T.rotation.z = roll; T.rotation.y = twist;
   p.head.rotation.x = headX - lean * 0.6;
   p.head.rotation.z = headZ - roll;
-  p.head.rotation.y = -twist * 0.7;
+  p.head.rotation.y = -twist * 0.7 - Math.sign(p.turn.rotation.y || 1) * (u.look as number) * (mode === 'attack' ? 0.4 : 1);
 };

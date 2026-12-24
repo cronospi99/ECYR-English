@@ -1,12 +1,14 @@
 /* Language Defenders — 3D character kit.
    Characters are sculpted in code. Organic masses (heads, bodies, hair) are distance fields that
    melt into one smooth surface (see sdf.ts); hard props are bevelled primitives. Everything in a
-   limb is merged into one mesh carrying per-vertex colour, roughness, metalness, surface type and
-   baked ambient occlusion, drawn with a single physically based material per character. That keeps
-   a full board cheap to draw, and lets the engine tint or fade a character through one material.
+   character is merged into ONE mesh carrying per-vertex colour, roughness, metalness, surface type,
+   baked ambient occlusion and the limb each vertex belongs to; the limbs are posed on the GPU (one
+   matrix per limb). A character is one draw call plus one for its shadow, so a full board stays
+   cheap, and the engine tints it, makes it flash or dissolves it through one set of uniforms.
    Characters are built facing +Z in a unit-height space and then turned towards their lane. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { skipDarkLights } from '../look';
 import { Field, dist, prim, type Prim } from './sdf';
 
 export type V3 = [number, number, number];
@@ -17,7 +19,7 @@ export type Shape = 'sph' | 'box' | 'cyl' | 'cone' | 'dome';
 const SURF = {
   plastic: [0.4, 0, 0], skin: [0.52, 0, 1], zskin: [0.58, 0, 2], cloth: [0.92, 0, 3], hair: [0.48, 0, 4],
   metal: [0.3, 1, 5], gold: [0.24, 1, 5], paper: [0.86, 0, 6], rubber: [0.62, 0, 7], gloss: [0.07, 0, 8],
-  wood: [0.72, 0, 9], bone: [0.3, 0, 0], dark: [0.9, 0, 10],
+  wood: [0.72, 0, 9], bone: [0.3, 0, 0], dark: [0.9, 0, 10], lit: [1, 0, 11],
 } as const;
 export type Surf = keyof typeof SURF | 'auto';
 
@@ -32,6 +34,18 @@ export const LOOK = {
   rimK: { value: 0.55 },
   aoTint: { value: new THREE.Color(0x24103a) },
 };
+
+/** Limbs a character can have at most (the Drone Rider uses 13). */
+const MAX_BONES = 14;
+/** Per-character effects, read by the shader every frame. */
+export interface CharFx {
+  /** Hit flash, 0–1. */ hit: { value: number };
+  hitCol: { value: THREE.Color };
+  /** Dissolve, 0 (whole) – 1 (gone), from the feet up with a burning edge. */ dis: { value: number };
+  disCol: { value: THREE.Color };
+  /** See-through, 0 (solid) – 1 (invisible): placement preview, a mine arming. */ ghost: { value: number };
+  bones: { value: THREE.Matrix4[] };
+}
 /** Mesh density: 1 for close-ups (portraits, menu), higher numbers for the busy board. */
 export const QUALITY = { cell: 1 };
 
@@ -49,16 +63,50 @@ vec3 ldBump(vec3 pos, vec3 n, float h){
   return normalize(abs(det) * n - g);
 }`;
 
-function pbrMaterial(): THREE.MeshStandardMaterial {
+const BONE_PARS = `attribute float bone;\nuniform mat4 ldBones[${MAX_BONES}];`;
+const FADE_PARS = /* glsl */ `
+uniform float ldDis; uniform float ldGhost;
+varying vec3 vObj; varying float vTall;
+float fdH(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float fdN(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(fdH(i), fdH(i + vec3(1,0,0)), f.x), mix(fdH(i + vec3(0,1,0)), fdH(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(fdH(i + vec3(0,0,1)), fdH(i + vec3(1,0,1)), f.x), mix(fdH(i + vec3(0,1,1)), fdH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+/** How far this point is from the dissolving front: negative = already gone. */
+float ldFront(){ return vTall * 0.62 + fdN(vObj * 17.0) * 0.38 - ldDis * 1.04; }
+void ldCut(){
+  if (ldDis > 0.0 && ldFront() < 0.0) discard;
+  if (ldGhost > 0.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) < ldGhost) discard;
+}`;
+
+/** The shadow of a character follows its limbs (and its dissolve) too. */
+function depthMaterial(fx: CharFx): THREE.MeshDepthMaterial {
+  const m = new THREE.MeshDepthMaterial();
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.ldBones = fx.bones; sh.uniforms.ldDis = fx.dis; sh.uniforms.ldGhost = fx.ghost;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>\n${BONE_PARS}\nvarying vec3 vObj; varying float vTall;`)
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position; transformed = (ldBones[int(bone + 0.5)] * vec4(transformed, 1.0)).xyz; vTall = clamp(transformed.y / 1.7, 0.0, 1.0);');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>\n${FADE_PARS}`)
+      .replace('void main() {', 'void main() {\n  ldCut();');
+  };
+  m.customProgramCacheKey = () => 'ld-depth-1';
+  return m;
+}
+
+function pbrMaterial(fx: CharFx): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 1 });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.ldRim = LOOK.rim; sh.uniforms.ldRimK = LOOK.rimK; sh.uniforms.ldAo = LOOK.aoTint;
+    sh.uniforms.ldBones = fx.bones; sh.uniforms.ldDis = fx.dis; sh.uniforms.ldGhost = fx.ghost; sh.uniforms.ldDisCol = fx.disCol; sh.uniforms.ldHit = fx.hit; sh.uniforms.ldHitCol = fx.hitCol;
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute vec4 pbr;\nvarying vec4 vPbr;\nvarying vec3 vObj;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = pbr; vObj = position;');
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec4 vPbr;\nvarying vec3 vObj;\nuniform vec3 ldRim;\nuniform float ldRimK;\nuniform vec3 ldAo;\nfloat ldHeight = 0.0; float ldRough = 0.5;\n${NOISE}`)
+      .replace('#include <common>', `#include <common>\n${BONE_PARS}\nattribute vec4 pbr;\nvarying vec4 vPbr;\nvarying vec3 vObj; varying float vTall;`)
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nmat4 ldB = ldBones[int(bone + 0.5)];\nobjectNormal = mat3(ldB) * objectNormal;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPbr = pbr; vObj = position; transformed = (ldB * vec4(transformed, 1.0)).xyz; vTall = clamp(transformed.y / 1.7, 0.0, 1.0);');
+    sh.fragmentShader = skipDarkLights(sh.fragmentShader)
+      .replace('#include <common>', `#include <common>\n${FADE_PARS}\nvarying vec4 vPbr;\nuniform vec3 ldRim;\nuniform float ldRimK;\nuniform vec3 ldAo;\nuniform vec3 ldDisCol; uniform float ldHit; uniform vec3 ldHitCol;\nfloat ldHeight = 0.0; float ldRough = 0.5;\n${NOISE}`)
       .replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
+        ldCut();
         {
           int kind = int(floor(vPbr.z * 16.0 + 0.5));
           vec3 p = vObj;
@@ -106,7 +154,7 @@ function pbrMaterial(): THREE.MeshStandardMaterial {
           } else if (kind == 0) {     // plastic: faint handling marks
             ldRough += (ldF(p * 30.0) - 0.5) * 0.12;
           }
-          diffuseColor.rgb = alb * mix(ldAo, vec3(1.0), vPbr.w);
+          diffuseColor.rgb = kind == 11 ? vec3(0.0) : alb * mix(ldAo, vec3(1.0), vPbr.w);
         }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(ldRough, 0.045, 1.0);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = vPbr.y;')
@@ -117,10 +165,13 @@ function pbrMaterial(): THREE.MeshStandardMaterial {
           float fr = pow(1.0 - saturate(dot(normal, vd)), 2.6);
           float side = 0.3 + 0.7 * saturate(dot(normal, normalize(vec3(0.55, 0.62, -0.42))) + 0.35);
           totalEmissiveRadiance += ldRim * fr * side * ldRimK * (0.35 + 0.65 * vPbr.w);
+          if (int(floor(vPbr.z * 16.0 + 0.5)) == 11) totalEmissiveRadiance = vColor.rgb * vPbr.x * 4.0;   // self-lit: eyes, screens
+          totalEmissiveRadiance += ldHitCol * ldHit * (0.35 + fr * 1.4);
+          if (ldDis > 0.0) totalEmissiveRadiance += ldDisCol * (1.0 - smoothstep(0.0, 0.11, ldFront())) * 2.6;
         }`)
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse *= 0.55 + 0.45 * vPbr.w; reflectedLight.indirectSpecular *= vPbr.w * vPbr.w;');
   };
-  m.customProgramCacheKey = () => 'ld-pbr-2';
+  m.customProgramCacheKey = () => 'ld-pbr-4';
   return m;
 }
 
@@ -137,10 +188,58 @@ interface Item {
   surf: keyof typeof SURF;
   feather: number;
   extra: number[];                     // cap: [len, rad] · torus: [R, tube, arc]
+  gain: number;                        // self-lit pieces: brightness
 }
 
-/** Limb geometry is identical for every copy of a character: built once per character and part. */
+/** The sculpt is identical for every copy of a character: built once per character. */
 const geoCache = new Map<string, THREE.BufferGeometry>();
+
+/** Joins the limbs into one geometry; `bone` says which limb matrix moves each vertex. */
+function assemble(limbs: (THREE.BufferGeometry | null)[]): THREE.BufferGeometry {
+  let nv = 0, ni = 0;
+  for (const g of limbs) if (g) { nv += g.attributes.position.count; ni += g.index!.count; }
+  const P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), C = new Float32Array(nv * 3), B = new Float32Array(nv * 4), W = new Uint8Array(nv);
+  const I = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+  let v = 0, k = 0;
+  limbs.forEach((g, b) => {
+    if (!g) return;
+    const n = g.attributes.position.count, ix = g.index!.array;
+    P.set(g.attributes.position.array, v * 3); N.set(g.attributes.normal.array, v * 3); C.set(g.attributes.color.array, v * 3); B.set(g.attributes.pbr.array, v * 4);
+    W.fill(b, v, v + n);
+    for (let i = 0; i < ix.length; i++) I[k + i] = ix[i] + v;
+    v += n; k += ix.length;
+    g.dispose();
+  });
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  out.setAttribute('color', new THREE.BufferAttribute(C, 3)); out.setAttribute('pbr', new THREE.BufferAttribute(B, 4));
+  out.setAttribute('bone', new THREE.BufferAttribute(W, 1)); out.setIndex(new THREE.BufferAttribute(I, 1));
+  out.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.6, 0), 2);
+  return out;
+}
+
+/** Adds a coarse copy of the triangles at the end of the index: a soft shadow needs the outline, not the
+ *  eyelashes, so the shadow pass draws a few hundred triangles instead of ten thousand. */
+function addShadowMesh(g: THREE.BufferGeometry, size = 0.036): void {
+  const p = g.attributes.position, b = g.attributes.bone, ix = g.index!.array, first = new Map<number, number>(), rep = new Uint32Array(p.count), low: number[] = [];
+  const q = (v: number) => Math.floor(v / size) + 64;
+  for (let i = 0; i < p.count; i++) {
+    const key = ((b.getX(i) * 128 + q(p.getX(i))) * 128 + q(p.getY(i))) * 128 + q(p.getZ(i));
+    const r = first.get(key); if (r === undefined) first.set(key, i); rep[i] = r ?? i;
+  }
+  const seen = new Set<string>();
+  for (let i = 0; i < ix.length; i += 3) {
+    const a = rep[ix[i]], c = rep[ix[i + 1]], e = rep[ix[i + 2]];
+    if (a === c || c === e || a === e) continue;
+    const id = [a, c, e].sort((x, y) => x - y).join(); if (seen.has(id)) continue; seen.add(id);
+    low.push(a, c, e);
+  }
+  const I = p.count > 65535 ? new Uint32Array(ix.length + low.length) : new Uint16Array(ix.length + low.length);
+  I.set(ix); I.set(low, ix.length);
+  g.setIndex(new THREE.BufferAttribute(I, 1));
+  g.userData.full = ix.length; g.userData.low = low.length;
+  g.setDrawRange(0, ix.length);
+}
 
 const segs = (r: number) => Math.max(8, Math.min(28, Math.round(7 + r * 110)));
 const far = (q: Prim, x: number, y: number, z: number) => { const a = x - q.t[0], b = y - q.t[1], c = z - q.t[2]; return Math.sqrt(a * a + b * b + c * c) - q.br; };
@@ -189,6 +288,7 @@ export class Seg {
 
   /** Surface type for the pieces added from now on. */
   m(s: Surf): this { this.surf = s; return this; }
+  private gain = 0;
   private bk = 1;
   private bp: V3 = [0, 0, 0];
   /** Pieces added from now on are scaled by `k` about `pivot` (the hand): bigger props and weapons. `big()` resets. */
@@ -220,7 +320,7 @@ export class Seg {
     }
     const surf = this.surf === 'auto' ? autoSurf(color) : this.surf;
     if (sdf) sdf.pbr = [...SURF[surf]];
-    this.items.push({ op, soft: op !== 'add' || (k > 0 && shape !== 'geo'), sdf, geo, shape, color, p, s, r, surf, feather, extra });
+    this.items.push({ op, soft: this.gain ? false : op !== 'add' || (k > 0 && shape !== 'geo'), sdf, geo, shape, color, p, s, r, surf, feather, extra, gain: this.gain });
     return this;
   }
 
@@ -228,6 +328,15 @@ export class Seg {
   add(shape: Shape | THREE.BufferGeometry, color: number, p: V3 = [0, 0, 0], s: V3 | number = 1, r: V3 = [0, 0, 0]): this {
     const sc: V3 = typeof s === 'number' ? [s, s, s] : s;
     return typeof shape === 'string' ? this.push('add', shape, color, p, sc, r) : this.push('add', 'geo', color, p, sc, r, [], shape);
+  }
+
+  /** Self-lit piece baked into the body (it cannot be animated on its own): eyes, screens, buttons. */
+  lit(shape: Shape | THREE.BufferGeometry, color: number, p: V3, s: V3 | number = 1, r: V3 = [0, 0, 0], gain = 1.2): this {
+    const was = this.surf;
+    this.surf = 'lit'; this.gain = gain;
+    this.add(shape, color, p, s, r);
+    this.surf = was; this.gain = 0;
+    return this;
   }
 
   /** Capsule from `a` to `b` with radius `rad` — arms, legs, necks, handles. */
@@ -255,18 +364,12 @@ export class Seg {
     return this.push('paint', shape, color, p, typeof s === 'number' ? [s, s, s] : s, r, [], null, 0, feather);
   }
 
-  build(mat: THREE.Material, shadow: boolean, key: string): void {
-    if (!this.items.length) return;
-    let geo = key ? geoCache.get(key) : undefined;
-    if (!geo) {
-      geo = this.sculpt();
-      if (key) geoCache.set(key, geo);
-    }
+  /** The finished limb, in its own space (null when it has no pieces: a bare pivot). */
+  build(): THREE.BufferGeometry | null {
+    if (!this.items.length) return null;
+    const geo = this.sculpt();
     this.items = [];
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.castShadow = shadow;
-    mesh.receiveShadow = false;
-    this.group.add(mesh);
+    return geo;
   }
 
   private sculpt(): THREE.BufferGeometry {
@@ -278,7 +381,7 @@ export class Seg {
       else hard.push(it);
     }
     const P: number[] = [], N: number[] = [], C: number[] = [], B: number[] = [], I: number[] = [];
-    const hardSdf = hard.filter((h) => h.sdf).map((h) => h.sdf!);
+    const hardSdf = hard.filter((h) => h.sdf && !h.gain).map((h) => h.sdf!);
     /** Occlusion from everything in the limb except `self`. */
     const occlusion = (x: number, y: number, z: number, nx: number, ny: number, nz: number, self: Prim | null): number => {
       let occ = 0;
@@ -353,12 +456,12 @@ export class Seg {
     for (const it of hard) {
       const g = hardGeometry(it), pos = g.attributes.position, nor = g.attributes.normal, base = P.length / 3;
       _c.set(it.color);
-      const sf = SURF[it.surf], col = [0, 0, 0], pb = [0, 0, 0];
+      const sf = it.gain ? [it.gain / 4, 0, 11] : SURF[it.surf], col = [0, 0, 0], pb = [0, 0, 0];
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), nx = nor.getX(i), ny = nor.getY(i), nz = nor.getZ(i);
         col[0] = _c.r; col[1] = _c.g; col[2] = _c.b; pb[0] = sf[0]; pb[1] = sf[1]; pb[2] = sf[2];
         P.push(x, y, z); N.push(nx, ny, nz); C.push(col[0], col[1], col[2]);
-        B.push(pb[0], pb[1], pb[2] / 16, occlusion(x, y, z, nx, ny, nz, it.sdf));
+        B.push(pb[0], pb[1], pb[2] / 16, it.gain ? 1 : occlusion(x, y, z, nx, ny, nz, it.sdf));
       }
       if (g.index) for (let i = 0; i < g.index.count; i++) I.push(base + g.index.getX(i));
       else for (let i = 0; i < pos.count; i++) I.push(base + i);
@@ -404,6 +507,14 @@ function haloTexture(): THREE.CanvasTexture {
   return haloTex;
 }
 
+const haloMats = new Map<string, THREE.SpriteMaterial>();
+function haloMaterial(color: number, opacity: number): THREE.SpriteMaterial {
+  const k = `${color}:${opacity}`;
+  let m = haloMats.get(k);
+  if (!m) { m = new THREE.SpriteMaterial({ map: haloTexture(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); m.userData.shared = true; haloMats.set(k, m); }
+  return m;
+}
+
 export class Builder {
   /** Set by the cast entry point: names the geometry cache for the character being built. */
   static key = '';
@@ -411,8 +522,12 @@ export class Builder {
   /** The engine rocks this pivot in the screen plane (walk sway, falling over). */
   readonly plane = new THREE.Group();
   readonly turn = new THREE.Group();
-  readonly mat = pbrMaterial();
-  private segs: { seg: Seg; shadow: boolean; name: string }[] = [];
+  readonly fx: CharFx = {
+    hit: { value: 0 }, hitCol: { value: new THREE.Color(1, 1, 1) }, dis: { value: 0 }, disCol: { value: new THREE.Color(0x39e6ff) }, ghost: { value: 0 },
+    bones: { value: Array.from({ length: MAX_BONES }, () => new THREE.Matrix4()) },
+  };
+  readonly mat = pbrMaterial(this.fx);
+  private segs: { seg: Seg; parent: string; name: string }[] = [];
   readonly parts: Record<string, THREE.Group> = {};
   readonly glows: THREE.Mesh[] = [];
   private halos: THREE.Sprite[] = [];
@@ -425,14 +540,16 @@ export class Builder {
   }
 
   /** New limb pivoting at `pos` inside `parent` (another limb name, default the body). */
-  part(name: string, parent = 'turn', pos: V3 = [0, 0, 0], shadow = true): Seg {
+  part(name: string, parent = 'turn', pos: V3 = [0, 0, 0], _shadow = true): Seg {
     const seg = new Seg();
     seg.group.position.set(...pos);
     this.parts[parent].add(seg.group);
     this.parts[name] = seg.group;
-    this.segs.push({ seg, shadow, name });
+    this.segs.push({ seg, parent, name });
     return seg;
   }
+  /** A limb made earlier. */
+  seg(name: string): Seg { return this.segs.find((s) => s.name === name)!.seg; }
 
   /** Self-lit piece (screens, bulbs, lasers, undead eyes): brighter than white, so it blooms. */
   glow(parent: string, shape: Shape | THREE.BufferGeometry, color: number, p: V3, s: V3 | number = 1, r: V3 = [0, 0, 0], gain = 1.2): THREE.Mesh {
@@ -448,7 +565,7 @@ export class Builder {
 
   /** Soft additive flare around a light (always faces the camera). */
   halo(parent: string, color: number, p: V3, size: number, opacity = 0.75): THREE.Sprite {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTexture(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    const sp = new THREE.Sprite(haloMaterial(color, opacity));
     sp.position.set(...p);
     sp.scale.setScalar(size);
     this.parts[parent].add(sp);
@@ -458,11 +575,29 @@ export class Builder {
 
   /** Merges the limbs, scales to `height` world units and turns the body `yaw` radians. */
   finish(height: number, yaw: number, tick: TickFn | null): THREE.Group {
-    for (const { seg, shadow, name } of this.segs) seg.build(this.mat, shadow, this.key ? `${this.key}:${name}:${QUALITY.cell}` : '');
+    if (this.segs.length > MAX_BONES) throw new Error(`${this.key}: too many limbs`);
+    const key = this.key ? `${this.key}:${QUALITY.cell}` : '';
+    let geo = key ? geoCache.get(key) : undefined;
+    if (!geo) { geo = assemble(this.segs.map((s) => s.seg.build())); addShadowMesh(geo); if (key) geoCache.set(key, geo); }
+    const body = new THREE.Mesh(geo, this.mat);
+    body.customDepthMaterial = depthMaterial(this.fx);
+    body.castShadow = true; body.receiveShadow = false;
+    body.onBeforeShadow = () => { geo!.setDrawRange(geo!.userData.full, geo!.userData.low); };
+    body.onAfterShadow = () => { geo!.setDrawRange(0, geo!.userData.full); };
+    body.frustumCulled = false;            // posed on the GPU: its box is not where three.js thinks
+    this.root.add(body);
     this.plane.scale.setScalar(height);
     this.turn.rotation.y = yaw;
     const rig: Rig = { root: this.root, parts: this.parts, glows: this.glows, t: Math.random() * 6, data: {} };
-    const mat = this.mat, glows = this.glows, halos = this.halos;
+    const mat = this.mat, glows = this.glows, halos = this.halos, fx = this.fx, B = fx.bones.value, turn = new THREE.Matrix4();
+    // limb → matrix of its parent (-1: the turning pivot) and its own
+    const names = this.segs.map((s) => s.name);
+    const chain = this.segs.map((s) => ({ g: s.seg.group, p: names.indexOf(s.parent) }));
+    const pose = () => {
+      this.plane.updateMatrix(); this.turn.updateMatrix();
+      turn.multiplyMatrices(this.plane.matrix, this.turn.matrix);
+      for (let i = 0; i < chain.length; i++) { const c = chain[i]; c.g.updateMatrix(); B[i].multiplyMatrices(c.p < 0 ? turn : B[c.p], c.g.matrix); }
+    };
     const u = this.root.userData;
     u.plane = this.plane;       // engine contract (same as the old billboards)
     u.mat = mat;
@@ -472,10 +607,28 @@ export class Builder {
     u.tick = (dt: number, mode: Mode = 'idle', recoil = 0, act = 0) => {
       rig.t += dt;
       if (tick) tick(rig, rig.t, mode, recoil, act, dt);
-      // self-lit pieces cannot fade with the body: hide them once it is mostly gone
-      const vis = !mat.transparent || mat.opacity > 0.5;
+      pose();
+      // loose lights cannot dissolve with the body: hide them once it starts to go
+      const vis = fx.dis.value < 0.3 && fx.ghost.value < 0.4;
       for (const g of glows) g.visible = vis;
       for (const h of halos) h.visible = vis;
+    };
+    u.fx = fx;
+    /** Box of the posed body in the character's own space (portraits frame themselves with it). */
+    u.bounds = (box: THREE.Box3) => {
+      const pos = geo!.attributes.position, bn = geo!.attributes.bone, v = new THREE.Vector3();
+      box.makeEmpty();
+      for (let i = 0; i < pos.count; i += 3) box.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(B[bn.getX(i)]));
+      return box;
+    };
+    /** Back to how it was when new: characters are reused from wave to wave. */
+    u.reset = () => {
+      this.root.position.set(0, 0, 0); this.root.rotation.set(0, 0, 0); this.root.scale.setScalar(1); this.root.visible = true;
+      this.plane.rotation.set(0, 0, 0); this.plane.scale.setScalar(height); this.turn.rotation.y = yaw; this.turn.position.set(0, 0, 0);
+      mat.color.set(0xffffff); mat.emissive.set(0x000000);
+      fx.hit.value = fx.dis.value = fx.ghost.value = 0;
+      rig.t = Math.random() * 6; rig.data = {}; u.tall = false;
+      u.tick(0);
     };
     u.tick(0);
     return this.root;
@@ -489,6 +642,8 @@ const GLOW = {
 
 /* ---------- soft blob shadow shared by every character ---------- */
 let shadowTex: THREE.CanvasTexture | null = null;
+let shadowMat: THREE.MeshBasicMaterial | null = null;
+let shadowGeo: THREE.PlaneGeometry | null = null;
 export function blobShadow(w: number, d: number): THREE.Mesh {
   if (!shadowTex) {
     const c = document.createElement('canvas');
@@ -501,8 +656,11 @@ export function blobShadow(w: number, d: number): THREE.Mesh {
     ctx.fillRect(0, 0, 128, 128);
     shadowTex = new THREE.CanvasTexture(c);
   }
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
-    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+  shadowMat ??= new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+  shadowGeo ??= new THREE.PlaneGeometry(1, 1);
+  shadowMat.userData.shared = shadowGeo.userData.shared = true;
+  const m = new THREE.Mesh(shadowGeo, shadowMat);
+  m.scale.set(w, d, 1);
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.012;
   return m;

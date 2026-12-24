@@ -234,6 +234,33 @@ function getShadowTex() {
   return shadowTex;
 }
 
+/* ---------- Reuse ----------
+   Characters and flashes come and go all the time. Making one builds a material and uploads it, so
+   the ones that leave the board wait here and come back as new: nothing is created mid-battle. */
+const resting = new Map(); // key -> groups off the board
+let lives = 0;
+export function take(name, height, shadow = true) {
+  const key = `${name}|${height}|${shadow}`;
+  const g = resting.get(key)?.pop() || makeBillboard(name, height, { shadow });
+  g.userData.key = key;
+  g.userData.life = ++lives; // speech bubbles follow one life, not the reused model
+  if (g.userData.reset) g.userData.reset();
+  else { g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); g.visible = true; g.userData.plane.rotation.z = 0; g.userData.mat.opacity = 1; g.userData.mat.color.set(0xffffff); }
+  return g;
+}
+export function rest(g) {
+  g.parent?.remove(g);
+  const key = g.userData.key;
+  if (!key) return;
+  g.userData.key = null; // resting twice would hand the same model to two units
+  g.userData.life = 0;
+  let list = resting.get(key);
+  if (!list) resting.set(key, (list = []));
+  if (list.length < 16) { g.userData.key = null; list.push(g); }
+}
+/** Forget the spare models (their GPU side dies with the renderer). */
+export function clearResting() { resting.clear(); }
+
 // Billboard vertical (gira sólo en Y hacia la cámara). userData.plane para animaciones.
 // `crop` (0..1) muestra sólo la fracción superior de la textura (p. ej. 0.62 = de la
 // cabeza al torso), dejando ver debajo las piernas del cuerpo 3D. `crop = 1` = completo.
@@ -281,44 +308,17 @@ export function makeBillboard(name, height, { flip = false, shadow = true, emiss
   return g;
 }
 
-// Etiqueta flotante (píldora con texto) siempre de cara a la cámara.
-// Se usa para el nivel de evolución de cada planta (Lv1 / Lv2 ⬆ / MAX).
-function roundRect(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-export function makeLabelSprite() {
-  const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
-  const ctx = c.getContext('2d');
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
-  const spr = new THREE.Sprite(mat);
-  spr.scale.set(0.8, 0.4, 1);
-  spr.renderOrder = 20;
-  spr.userData = { canvas: c, ctx, tex };
-  return spr;
-}
-export function setLabel(spr, text, bg = '#2a1d0a', fg = '#ffe9a8') {
-  const { ctx, tex } = spr.userData;
-  ctx.clearRect(0, 0, 256, 128);
-  ctx.fillStyle = bg;
-  roundRect(ctx, 20, 34, 216, 60, 26); ctx.fill();
-  ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.stroke();
-  ctx.fillStyle = fg; ctx.font = '800 48px Nunito, Segoe UI, sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, 128, 66);
-  tex.needsUpdate = true;
-}
-
 // Sprite plano siempre de cara a la cámara (para brillos y efectos)
+const glowTex = new Map(); // one texture per colour, not one per bulb
 export function makeGlowSprite(color = 0xffd870, size = 2) {
+  let tex = glowTex.get(color);
+  if (!tex) { tex = glowTexture(color); tex.userData.shared = true; glowTex.set(color, tex); }
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const s = new THREE.Sprite(mat);
+  s.scale.setScalar(size);
+  return s;
+}
+function glowTexture(color) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
   const ctx = c.getContext('2d');
@@ -329,9 +329,5 @@ export function makeGlowSprite(color = 0xffd870, size = 2) {
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
-  const tex = new THREE.CanvasTexture(c);
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
-  const s = new THREE.Sprite(mat);
-  s.scale.setScalar(size);
-  return s;
+  return new THREE.CanvasTexture(c);
 }
