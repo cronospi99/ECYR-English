@@ -1,5 +1,11 @@
-import type { Level } from "../shared/words";
 import type { Lang } from "../shared/proximity";
+import type { MapId } from "./map";
+
+/* bumped when phones and projector stop understanding each other (new maps, new messages) */
+export const PROTOCOL = 2;
+export type GameLevel = "A1" | "A2" | "B1" | "B2" | "C1" | "C2" | "Mixed";
+/* what the missions practise: the chosen units, the general missions, or both */
+export type Content = "mix" | "unit" | "general";
 
 /* internal ids — shown to players as "Good student" and "Addicted to Phone student" */
 export type Role = "crew" | "impostor";
@@ -23,7 +29,11 @@ export interface Pos {
 
 export interface Settings {
   lang: Lang;
-  level: Level | "Mixed";
+  map: MapId;
+  level: GameLevel;
+  /* course units to practise, as "B1-3"; empty = the whole level */
+  units: string[];
+  content: Content;
   impostors: number;
   tasksPerPlayer: number;
   killCooldown: number; // seconds
@@ -38,7 +48,10 @@ export interface Settings {
 
 export const defaultSettings: Settings = {
   lang: "en",
+  map: "campus",
   level: "A2",
+  units: [],
+  content: "mix",
   impostors: 1,
   tasksPerPlayer: 4,
   killCooldown: 30,
@@ -59,6 +72,12 @@ export interface PlayerState {
   role: Role;
   tasks: string[]; // station ids
   done: string[];
+  /* what each mission is: "" the station's own mission, "fix@B1-3" a unit challenge, "errand@library" a delivery */
+  jobs: Record<string, string>;
+  /* first-try answers of unit challenges: "B1-3:0" (unit, lesson) → [right, total] */
+  answers: Record<string, [number, number]>;
+  /* when the connection dropped (host clock), 0 while connected */
+  goneAt?: number;
   emergencyLeft: number;
   killReadyAt: number; // host clock ms
   score: number;
@@ -82,6 +101,11 @@ export interface Meeting {
   caller: string;
   reason: "report" | "emergency" | "teacher";
   victim?: string;
+  /* where the body was (a place id of the map) */
+  room?: string;
+  startedAt: number;
+  /* who wants to stop talking and vote */
+  ready: string[];
   stage: "talk" | "vote" | "result";
   endsAt: number;
   votes: Record<string, string>; // voter -> target id | "skip"
@@ -90,11 +114,11 @@ export interface Meeting {
 
 export interface ChatLine { id: string; text: string; at: number }
 
-export type SabotageKind = "lights" | "alarm";
+export type SabotageKind = "lights" | "alarm" | "wifi";
 export interface Sabotage {
   kind: SabotageKind;
   startedAt: number;
-  endsAt: number; // alarm only; 0 for lights
+  endsAt: number; // alarm only; 0 for the others
   holds: Record<string, string[]>; // alarm panel id -> holders
 }
 
@@ -121,6 +145,10 @@ export interface HostState {
   log: string[];
   sabotage: Sabotage | null;
   sabotageReadyAt: number;
+  /* a room locked by an impostor for a few seconds */
+  doors: { room: string; endsAt: number } | null;
+  doorsReadyAt: number;
+  startedAt: number;
   /* ~20% of games: "it's been bad-pooped" */
   bathLocked: boolean;
   /* last kill, for the impact effect on phones */
@@ -147,6 +175,7 @@ export interface PublicPlayer {
 }
 
 export interface PublicState {
+  v: number;
   code: string;
   phase: Phase;
   settings: Settings;
@@ -154,14 +183,17 @@ export interface PublicState {
   bodies: Body[];
   tasksDone: number;
   tasksTotal: number;
-  meeting: (Omit<Meeting, "endsAt" | "votes"> & { msLeft: number; voted: string[]; votes?: Record<string, string> }) | null;
+  meeting: (Omit<Meeting, "endsAt" | "votes" | "startedAt"> & { msLeft: number; voted: string[]; votes?: Record<string, string> }) | null;
   eject: Eject | null;
   winner: Role | null;
   winReason: string;
   msLeft: number;
   round: number;
   sabotage: { kind: SabotageKind; msLeft: number; held: string[] } | null;
+  doors: { room: string; msLeft: number } | null;
   bathLocked: boolean;
+  /* end screen: lessons of the units with their first-try answers, weakest first */
+  review?: { k: string; ok: number; n: number }[];
   lastKill: { x: number; y: number; ago: number; victim: string } | null;
 }
 
@@ -171,18 +203,23 @@ export interface Secret {
   partners: string[];
   tasks: string[];
   done: string[];
+  jobs: Record<string, string>;
   killMsLeft: number;
   emergencyLeft: number;
   sabotageMsLeft: number;
+  doorsMsLeft: number;
 }
 
 export type ToHost =
-  | { k: "hello"; name: string; look: Look; teacher?: boolean; uid?: string; card?: string }
+  | { k: "hello"; name: string; look: Look; teacher?: boolean; uid?: string; card?: string; v?: number }
   | { k: "look"; name: string; look: Look; card?: string }
   | { k: "kill"; target: string }
   | { k: "report"; body: string }
   | { k: "emergency" }
-  | { k: "task"; station: string }
+  | { k: "task"; station: string; r?: [string, number, number][] }
+  | { k: "ready" }
+  | { k: "doors"; room: string }
+  | { k: "fixWifi" }
   | { k: "vote"; target: string }
   | { k: "chat"; text: string }
   | { k: "sabotage"; kind: SabotageKind }

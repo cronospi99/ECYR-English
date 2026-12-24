@@ -185,6 +185,8 @@ export class GameMap {
 
   /* move with sliding: along walls, and around the corner of a door frame you barely clip */
   move(x: number, y: number, dx: number, dy: number): Pt {
+    /* a door closed on you: step out to the closest free floor */
+    if (!this.walkable(x, y)) { const q = this.nearestFree({ x, y }); if (q) return q; }
     const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 8));
     const sx = dx / n, sy = dy / n;
     for (let i = 0; i < n; i++) {
