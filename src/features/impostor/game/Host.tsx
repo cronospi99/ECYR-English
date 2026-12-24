@@ -236,7 +236,7 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
         </div>
       )}
 
-      {s.phase !== "play" && <Fit>
+      {s.phase !== "play" && <Stage scroll={s.phase === "lobby"}>
 
       {s.phase === "lobby" && (
         <div className="lobby pad-sm" style={{ padding: "22px 28px" }}>
@@ -383,9 +383,16 @@ export function Host({ onExit, demo = false, onPhase }: { onExit: () => void; de
       {s.phase === "end" && (
         <EndScreen pub={pub} lang={s.settings.lang} note={demo ? undefined : cardsNote} onAgain={() => apply((d) => E.backToLobby(d))} />
       )}
-      </Fit>}
+      </Stage>}
     </div>
   );
+}
+
+/* everything fits the projector at a glance; on a phone the lobby scrolls instead of shrinking to nothing */
+function Stage({ scroll, children }: { scroll: boolean; children: React.ReactNode }) {
+  const [narrow, setNarrow] = useState(window.innerWidth < 720);
+  useEffect(() => { const f = () => setNarrow(window.innerWidth < 720); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  return scroll && narrow ? <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: "hidden" }}>{children}</div> : <Fit>{children}</Fit>;
 }
 
 function useNow(active: boolean) {

@@ -69,7 +69,7 @@ export function LessonPicker({ T, es, st, set }: { T: GStrings; es: boolean; st:
       {st.content !== "general" && (
         <>
           <div style={{ margin: "12px 0 8px", fontSize: 14, lineHeight: 1.4, color: "rgba(242,239,230,0.78)" }}>
-            {st.units.length ? <><b style={{ color: "#f5c518" }}>{st.units.length} {T.unitsPicked}</b> <button type="button" onClick={() => set("units", [])} style={{ border: 0, background: "transparent", color: "#f5c518", textDecoration: "underline", cursor: "pointer", fontSize: 14 }}>{T.clearUnits}</button></> : T.wholeLevelHelp}
+            {st.units.length ? <><b style={{ color: "#f5c518" }}>{T.unitsPicked}: {st.units.length}</b> <button type="button" onClick={() => set("units", [])} style={{ border: 0, background: "transparent", color: "#f5c518", textDecoration: "underline", cursor: "pointer", fontSize: 14 }}>{T.clearUnits}</button></> : T.wholeLevelHelp}
           </div>
           {lv && (
             <div data-scroll style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 6 }}>

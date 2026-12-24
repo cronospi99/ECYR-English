@@ -317,6 +317,8 @@ export function PlayView(props: Props) {
   }, [map, spec, mine, others, sendPos, ventFx, emotes, shake, route, me]);
 
   /* ---------------- HUD ---------------- */
+  /* on a phone the full list folds after a moment and leaves only the mission you follow */
+  useEffect(() => { if (window.innerWidth > 720 || K0.done.length || !K0.list) return; const t = setTimeout(() => setShowList(false), 9000); return () => clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!roomFlash) return; const t = setTimeout(() => setRoomFlash(null), 1700); return () => clearTimeout(t); }, [roomFlash]);
   useEffect(() => { if (!bathBanner) return; const t = setTimeout(() => setBathBanner(false), 7000); return () => clearTimeout(t); }, [bathBanner]);
   /* walking away lets go of the alarm panel */
@@ -399,7 +401,7 @@ export function PlayView(props: Props) {
   const arrow = (() => {
     if (!target) return null;
     const { w, h } = size, portrait = h >= w, vw = portrait ? 900 : Math.min(1700, 820 * (w / h)), vh = portrait ? Math.min(1750, 900 * (h / w)) : 820, k = Math.max(w / vw, h / vh);
-    const dx = (target.at.x - p.x) * k, dy = (target.at.y - 20 - (p.y - 40)) * k, mx = w / 2 - 28, my0 = h / 2 - 104, my1 = h / 2 - 150;
+    const dx = (target.at.x - p.x) * k, dy = (target.at.y - 20 - (p.y - 40)) * k, mx = w / 2 - 28, my0 = h / 2 - (pub.code === "DEMO" ? 160 : 104), my1 = h / 2 - 150;
     if (Math.abs(dx) < mx && dy > -my0 && dy < my1) return null;
     const f = Math.min(dx ? mx / Math.abs(dx) : 9, dy ? (dy > 0 ? my1 : my0) / Math.abs(dy) : 9);
     return { x: w / 2 + dx * f, y: h / 2 + dy * f, a: (Math.atan2(dy, dx) * 180) / Math.PI };
@@ -432,7 +434,7 @@ export function PlayView(props: Props) {
         </div>
       )}
 
-      <div style={{ position: "absolute", top: 8, left: 8, right: 8, display: "flex", flexDirection: "column", gap: 8, pointerEvents: "none" }}>
+      <div style={{ position: "absolute", top: pub.code === "DEMO" ? 66 : "max(8px, env(safe-area-inset-top))", left: 8, right: 8, display: "flex", flexDirection: "column", gap: 8, pointerEvents: "none" }}>
         <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
           <div style={{ flex: 1 }}><TaskBar label={T.taskBar} done={pub.tasksDone} total={pub.tasksTotal} /></div>
           <span className="tag" style={{ color: here?.accent || spec.hall.accent, background: "#1b2023ee", flex: "none" }}>{here ? here.en : spec.hall.en}</span>
@@ -444,8 +446,8 @@ export function PlayView(props: Props) {
           <button type="button" className="tag" onClick={() => setShowList((x) => !x)} style={{ color: imp ? "#ff6a6a" : "#f5c518", cursor: "pointer" }}>
             <AppIcon name={imp ? "phone" : "books"} /> {imp ? T.impostor : T.crew} {showList ? "▾" : "▸"}
           </button>
-          {showList && (storm ? <div style={{ marginTop: 4, padding: "8px 10px", border: "2px solid #0e1113", borderRadius: 5, background: "#1b2023ee", fontSize: 13 }}><AppIcon name="ban" /> {T.noSignal}</div>
-            : <MissionList T={T} es={es} map={map} tasks={myTasks} done={doneSet} jobs={jobs} tracked={target?.key} imp={imp} ghost={ghost} books={booksSt ? 3 - booksLeft.length : -1} onTrack={(id) => { setTrack(id); sfx.pop(); }} />)}
+          {(showList || (!!target && !storm && todo.some((x) => x.id === target.key))) && (storm ? <div style={{ marginTop: 4, padding: "8px 10px", border: "2px solid #0e1113", borderRadius: 5, background: "#1b2023ee", fontSize: 13 }}><AppIcon name="ban" /> {T.noSignal}</div>
+            : <MissionList T={T} es={es} map={map} tasks={showList ? myTasks : myTasks.filter((x) => x.id === target?.key)} short={!showList} done={doneSet} jobs={jobs} tracked={target?.key} imp={imp} ghost={ghost} books={booksSt ? 3 - booksLeft.length : -1} onTrack={(id) => { setTrack(id); sfx.pop(); }} />)}
         </div>
       </div>
 
@@ -569,12 +571,13 @@ function useNear(S: Live, map: GameMap, others: Ref<Record<string, Other>>, mine
   };
 }
 
-function MissionList({ T, es, map, tasks, done, jobs, tracked, imp, ghost, books, onTrack }: {
+function MissionList({ T, es, map, tasks, done, jobs, tracked, imp, ghost, books, onTrack, short }: {
+  short: boolean;
   T: GStrings; es: boolean; map: GameMap; tasks: Station[]; done: Set<string>; jobs: Record<string, string>; tracked?: string; imp: boolean; ghost: boolean; books: number; onTrack: (id: string) => void;
 }) {
   return (
     <div style={{ marginTop: 4, padding: "6px", border: "2px solid #0e1113", borderRadius: 5, background: "#1b2023e6", display: "flex", flexDirection: "column", gap: 3 }}>
-      <div style={{ padding: "0 4px", fontSize: 11.5, color: "rgba(242,239,230,0.65)" }}>{imp ? T.fakeMissions : T.tapTrack}</div>
+      {!short && <div style={{ padding: "0 4px", fontSize: 11.5, color: "rgba(242,239,230,0.65)" }}>{imp ? T.fakeMissions : T.tapTrack}</div>}
       {tasks.map((s) => {
         const ok = done.has(s.id), m = missionLabel(map, s, jobs[s.id], es), on = tracked === s.id;
         return (
@@ -585,7 +588,7 @@ function MissionList({ T, es, map, tasks, done, jobs, tracked, imp, ghost, books
           </button>
         );
       })}
-      {ghost && <div style={{ color: "#f5c518", fontSize: 12, padding: "2px 4px" }}>{T.ghost}</div>}
+      {ghost && !short && <div style={{ color: "#f5c518", fontSize: 12, padding: "2px 4px" }}>{T.ghost}</div>}
     </div>
   );
 }

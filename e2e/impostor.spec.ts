@@ -104,7 +104,7 @@ test('Impostor: partida con unidad, desafíos y mapa del campus', async ({ page 
   await expectHealthy(page, errors);
 });
 
-for (const [name, map] of [['airport', /airport|aeropuerto/i], ['academy', /the academy|la academia/i]] as const) {
+for (const [name, map] of [['airport', /airport|aeropuerto/i], ['academy', /^(the academy|la academia)/i]] as const) {
   test(`Impostor: mapa ${name}`, async ({ page }) => {
     test.setTimeout(180_000);
     const errors = await guard(page);
@@ -119,6 +119,16 @@ for (const [name, map] of [['airport', /airport|aeropuerto/i], ['academy', /the 
     await page.getByText(/teacher view|vista profesor/i).click();
     await page.waitForTimeout(3500);
     await shot(page, `${name}-host`);
+    if (name === 'academy' && (await phase(page)) === 'play') {
+      // reunión: discutir, estar listo para votar, y el final con lo que hay que repasar
+      await page.getByRole('button', { name: /call meeting|convocar reunión/i }).click();
+      await page.waitForTimeout(6000);
+      await shot(page, 'meeting-host');
+      await page.locator('button', { hasText: /^\s*(phone|móvil)\s*$/i }).click();
+      await shot(page, 'meeting-phone');
+      await page.locator('button', { hasText: /projector|proyector/i }).click();
+      await page.getByRole('button', { name: /home|inicio/i }).first().waitFor();
+    }
     await expectHealthy(page, errors);
   });
 }

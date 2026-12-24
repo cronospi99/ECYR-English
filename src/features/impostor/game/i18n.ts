@@ -46,7 +46,7 @@ const en = {
   // videogame mode: maps, lessons and the newer tools
   suggested: "Suggested for {n} players: {k}",
   mapOpt: "Map", mapFor: "{a}–{b} players", lesson: "Lesson to practise", wholeLevel: "Whole level", wholeLevelHelp: "Tick units to practise only those. With none ticked, challenges come from every unit of the level.",
-  contentOpt: "Missions", mix: "Unit + general", unitOnly: "Only the unit", general: "Only general", advanced: "More settings", unitsPicked: "units chosen", clearUnits: "Clear",
+  contentOpt: "Missions", mix: "Unit + general", unitOnly: "Only the unit", general: "Only general", advanced: "More settings", unitsPicked: "Units chosen", clearUnits: "Clear",
   justInTime: "Just in time! You have your missions.", updatePhone: "This page is out of date. Reload it to join.", updateHost: "The projector has an older version of the game. Ask your teacher to reload that page.",
   wifi: "Notification storm", wifiMsg: "Notification storm! The mission list and the map are down. Reach the Wi-Fi router in {room}.", wifiHelp: "Keep the messages that matter. Mute the distractions.", mute1: "Mute", keep: "Keep", noSignal: "No signal",
   doors: "Lock a room", doorsHelp: "Nobody goes in or out for a few seconds.", locked: "is locked", attendance: "Attendance", attendanceHelp: "How many people are in each room right now.", nobody: "Nobody inside",
@@ -101,7 +101,7 @@ const es: typeof en = {
   // modo videojuego: mapas, lecciones y herramientas nuevas
   suggested: "Sugerido para {n} jugadores: {k}",
   mapOpt: "Mapa", mapFor: "{a} a {b} jugadores", lesson: "Lección para practicar", wholeLevel: "Todo el nivel", wholeLevelHelp: "Marca unidades para practicar solo esas. Si no marcas ninguna, los desafíos salen de todas las unidades del nivel.",
-  contentOpt: "Misiones", mix: "Unidad + generales", unitOnly: "Solo la unidad", general: "Solo generales", advanced: "Más ajustes", unitsPicked: "unidades elegidas", clearUnits: "Quitar",
+  contentOpt: "Misiones", mix: "Unidad + generales", unitOnly: "Solo la unidad", general: "Solo generales", advanced: "Más ajustes", unitsPicked: "Unidades elegidas", clearUnits: "Quitar",
   justInTime: "¡Justo a tiempo! Ya tienes tus misiones.", updatePhone: "Esta página está desactualizada. Recárgala para entrar.", updateHost: "El proyector tiene una versión anterior del juego. Pídele a tu profe que recargue esa página.",
   wifi: "Lluvia de notificaciones", wifiMsg: "¡Lluvia de notificaciones! La lista de misiones y el mapa no funcionan. Llega al router de {room}.", wifiHelp: "Conserva los mensajes importantes. Silencia las distracciones.", mute1: "Silenciar", keep: "Conservar", noSignal: "Sin señal",
   doors: "Cerrar una sala", doorsHelp: "Nadie entra ni sale durante unos segundos.", locked: "está cerrada", attendance: "Asistencia", attendanceHelp: "Cuántas personas hay en cada sala en este momento.", nobody: "No hay nadie",
