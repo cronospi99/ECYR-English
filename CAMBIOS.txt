@@ -8,6 +8,31 @@ funcione en producción y algunos puntos para revisar.
 
 
 ======================================================================
+DICIEMBRE 2026 — PASS THE DOODLE NUEVO, BORDER HOP, VOCABULARY Y UNIDADES
+======================================================================
+
+Sin pasos en Supabase.
+
+  • Pass the Doodle tiene un diseño nuevo: laboratorio espacial de los
+    años 60, un loro astronauta de anfitrión, cápsulas que viajan por
+    tubos al entregar y la historia revelada en un televisor retro.
+    Las reglas y los códigos de sala siguen igual.
+  • Class Board: el temporizador ya no se queda pegado y siempre se
+    puede reiniciar.
+  • Impostor y Border Hop tienen tutorial.
+  • Border Hop: la ficha de cada país trae bandera, capital, idiomas,
+    moneda, población, lugares y frases modelo. Al tocar un país ya
+    visitado se vuelve a abrir su ficha.
+  • Vocabulary: pestañas nuevas de Prepositions e Idioms, conectores con
+    buscador y filtros, más adjetivos y adverbios, y Verb Lab con 2.026
+    verbos. Las escenas de las preposiciones son dibujos SVG.
+  • Reading y Listening se pueden recorrer por unidad, con el tema de
+    gramática que practica cada texto.
+  • Taxi Rush: grabadas las voces del conductor y los cinco pasajeros.
+    Todavía no suenan en el juego.
+
+
+======================================================================
 DICIEMBRE 2026 — LANGUAGE DEFENDERS: ESCENARIOS NUEVOS Y PARTIDA MÁS FLUIDA
 ======================================================================
 
