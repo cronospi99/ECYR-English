@@ -3,19 +3,33 @@
 // Lane tower-defense + minigames. Characters are billboard sprites from the teacher's atlas.
 import * as THREE from 'three';
 import { makeBoardTexture, makeDirtTexture, makeStoneTexture, makeSkyTexture, makeGradientSky } from './textures';
-import { makeBillboard, makeGlowSprite, makeLabelSprite, setLabel, spriteTex } from './sprites';
-import { modelsReady, makeBuilding } from './models3d';
+import { makeBillboard, makeGlowSprite, take, rest, clearResting } from './sprites';
 import { SFX } from './audio';
-import { isPainted, paintBackdrop } from '../backdrops';
+import { hasSet } from '../stage/sets';
+import { takeShot, dropShot, takeIdea, dropIdea, makeWingedBook, warmShots } from '../shots';
+import { Bars } from '../bars';
 import { Scenery, FAR_Z } from '../scenery';
 import { post } from '../look';
 import { Fx, SHOT_FX, LINES, COLD, EXCUSES, PARENT_LINES, pickLine } from '../fx';
 
 export const ROWS = 5, COLS = 9;
-// Borde norte del suelo = línea de la cerca. El fondo pintado arranca aquí.
+// Borde norte del suelo = línea de la cerca.
 const GROUND_EDGE_Z = -(5 / 2) - 1.0;
-// the painted sky stands far behind the fence: the ruined city in between (scenery.ts) gives depth
+// the sky stands far behind the fence: the buildings in between (stage/sets.ts) give depth
 const BACKDROP_Z = FAR_Z;
+// Length on the board (in tiles) of each thing that is thrown.
+const SHOT_SIZE = { fx_chalk: 0.4, fx_marker: 0.46, fx_hl: 0.36, fx_tack: 0.3, fx_plane: 0.52, fx_ball: 0.36, fx_shh: 0.52, fx_flask: 0.42, fx_beam: 0.8, fx_bolt: 0.6, fx_paper: 0.36, fx_arepa: 0.44, fx_binder: 0.48, fx_wave: 1.4 };
+const _v = new THREE.Vector3(), _tint = new THREE.Color(), _white = new THREE.Color(0xffffff);
+// overshoots a little past 1 and settles: things land with weight
+const backOut = (t) => { const u = t - 1; return 1 + 2.7 * u * u * u + 1.7 * u * u; };
+/** A rounded, softly filled tile outline. */
+function tileTexture(w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.strokeStyle = '#fff'; x.fillStyle = 'rgba(255,255,255,.22)';
+  x.beginPath(); x.roundRect(9, 9, w - 18, h - 18, 22); x.fill();
+  x.shadowColor = '#fff'; x.shadowBlur = 9; x.lineWidth = 6; x.stroke();
+  const t = new THREE.CanvasTexture(c); return t;
+}
 const colX = (c) => c - (COLS - 1) / 2;
 const rowZ = (r) => r - (ROWS - 1) / 2;
 
@@ -311,7 +325,6 @@ const PLANT_UNLOCK_ORDER = Object.entries(PLANTS)
 // Nº de unidades por nivel CEFR (A1–B1: 16, B2–C1: 12). Se usa para dosificar el
 // desbloqueo progresivo dentro de cada nivel.
 const UNITS_PER_LEVEL = [16, 16, 16, 12, 12];
-const LOGO_LIFT = 2.6, LOGO_K = 0.85; // title tuning for narrow portrait screens
 
 // Plantas concedidas a mano en niveles CEFR concretos, por encima de lo que diría su
 // prestigio. La Cherry Bomb es platino (B2), pero en A1 y A2 se entrega desde la
@@ -468,72 +481,33 @@ export class Game {
     // two tops sit at exactly the same height and the corner flickers (z-fighting)
     stonePiece(0.8, ROWS + 2.2, -(COLS / 2) - 0.4, 0, 0.009, 0.055); // marco oeste
 
+    for (const m of [board, ground, ...this.stones]) m.renderOrder = 2;   // the floor after the characters standing on it
+
     // ===== Escenografía =====
-    // Telón del escenario: el fondo pintado va sobre un plano vertical situado
-    // detrás de la cerca, de modo que el arte "sube" desde la línea de la cerca.
-    // Su tamaño se recalcula con la cámara (_fitBackdrop) para que siempre cubra
-    // desde el borde del suelo hasta el borde superior de la pantalla.
+    // The sky: an upright plane far behind the fence. It is resized with the camera (_fitBackdrop)
+    // so it always covers from the horizon to the top edge of the screen.
     const wall = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
       new THREE.MeshBasicMaterial({ fog: false, toneMapped: false })
     );
     wall.position.set(0, 0, BACKDROP_Z);
-    wall.renderOrder = -10;
-    wall.visible = false; // se muestra cuando llega la textura del escenario
+    wall.renderOrder = 4;   // painted last: only where nothing covers it
     this.scene.add(wall);
     this.bgWall = wall;
-
-    const prop = (name, h, x, z, opts = {}) => {
-      const b = makeBillboard(name, h, opts);
-      b.position.set(x, 0, z);
-      this._face(b);
-      this.scene.add(b);
-      return b;
-    };
-    // Cerca de madera a lo largo del fondo: es lo único que separa el jardín del
-    // fondo pintado. El resto de adornos (gnomo, cartel, macetas, globos, banco,
-    // cajas, barril, buzón, farolas, hidrante y la maleza suelta) se retiraron
-    // para dejar el jardín limpio.
-    // se extiende a lo ancho de todo el encuadre para que no asome el borde del suelo
-    this.fences = [];
-    for (let i = 0; i < 22; i++) this.fences.push(prop('prop_fence', 0.85, -12.2 + i * 1.22, -(ROWS / 2) - 0.85));
-
-    this.clouds = [];
-    const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.92 });
-    for (let i = 0; i < 5; i++) {
-      const cl = new THREE.Group();
-      for (let j = 0; j < 3; j++) {
-        const b = new THREE.Mesh(new THREE.SphereGeometry(0.6 + Math.random() * 0.5, 10, 8), cloudMat);
-        b.position.set(j * 0.8 - 0.8, Math.random() * 0.2, Math.random() * 0.4);
-        b.scale.y = 0.55;
-        cl.add(b);
-      }
-      cl.position.set(-14 + i * 7 + Math.random() * 3, 7.5 + Math.random() * 2.5, -9 - Math.random() * 5);
-      this.scene.add(cl);
-      this.clouds.push(cl);
-    }
 
     // resaltado de casilla
     const hl = new THREE.Mesh(
       new THREE.PlaneGeometry(0.96, 0.96),
-      new THREE.MeshBasicMaterial({ color: 0xfff2a0, transparent: true, opacity: 0.35 })
+      new THREE.MeshBasicMaterial({ map: tileTexture(128, 128), color: 0xfff2a0, transparent: true, opacity: 0.9, depthWrite: false, toneMapped: false })
     );
     hl.rotation.x = -Math.PI / 2;
-    hl.position.y = 0.02;
+    hl.position.y = 0.035;
     hl.visible = false;
     this.scene.add(hl);
     this.highlight = hl;
 
-    // resaltado de fila (bolos)
-    const rh = new THREE.Mesh(
-      new THREE.PlaneGeometry(COLS, 0.96),
-      new THREE.MeshBasicMaterial({ color: 0xfff2a0, transparent: true, opacity: 0.22 })
-    );
-    rh.rotation.x = -Math.PI / 2;
-    rh.position.y = 0.02;
-    rh.visible = false;
-    this.scene.add(rh);
-    this.rowHighlight = rh;
+    this.bars = new Bars();
+    this.scene.add(this.bars.mesh);
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
@@ -576,20 +550,16 @@ export class Game {
     this.canvas.addEventListener('webglcontextrestored', this._onCtxRestored);
     this._applySize(true);
 
-    // contenedor de la escenografía 3D (casa/castillo + kit de naturaleza), que se
-    // reconstruye al cambiar de escenario
-    this.decor3D = new THREE.Group();
-    this.scene.add(this.decor3D);
-
-    // the haunted set (code-made ground, fence, graves, gate, mist) and the bloom pass
+    // the haunted set (code-made ground, buildings, fence, graves, gate, mist) and the bloom pass
     this.scenery = new Scenery(this.scene, this.renderer, COLS, ROWS, {
-      ground: this.groundMesh, board: this.boardMesh, stones: this.stones, fences: this.fences, clouds: this.clouds,
-      hemi: this.hemi, sun: this.sunLight, wall: this.bgWall,
+      ground: this.groundMesh, board: this.boardMesh, stones: this.stones, hemi: this.hemi, sun: this.sunLight,
     });
+    this.bgWall.material.dispose();
+    this.bgWall.material = this.scenery.sky;
     this.fx = new Fx(this.scene);
     if (!this.safeGfx) try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
     if (localStorage.getItem('ld:gfx') === 'low' && this.post) this.post.enabled = false;
-    this._slow = 0;
+    
 
     // aplica el escenario guardado (fondo/luces/tablero)
     this.setTheme(localStorage.getItem('ld:theme') || 'dusk');
@@ -631,7 +601,7 @@ export class Game {
       try { this.post = post(this.renderer, this.scene, this.camera, 0.34, this.lightGPU); } catch { this.post = null; }
     }
     if (on && this.post) { this.post.dispose(); this.post = null; }
-    this._slow = 0;
+    
     this._applySize(true);
   }
 
@@ -646,42 +616,72 @@ export class Game {
 
   _draw() {
     if (this._ctxLost || this.renderer.getContext().isContextLost?.()) return;
+    // phones and slowed-down devices redraw the shadows every other frame: nobody can tell
+    const sm = this.renderer.shadowMap;
+    sm.autoUpdate = !(this.lightGPU || (this.quality || 0) >= 2);
+    if (!sm.autoUpdate && (this._shadowTick = !this._shadowTick)) sm.needsUpdate = true;
     if (this.post) this.post.render(); else this.renderer.render(this.scene, this.camera);
   }
 
-  // Encuadra el tablero según la proporción de pantalla: en móviles verticales
-  // se aleja y sube para que las 5 filas queden visibles sobre la bandeja de cartas.
+  /**
+   * Frames the board for any screen: the whole play field (the books on the left, the lane ends on
+   * the right) always fits across, its front row sits just above the dock, and what is left on top
+   * goes to the skyline and its moon. Tall phones look down more steeply so the rows stay apart.
+   */
   _fitCamera() {
-    const { w: vw, h: vh } = this._view();
-    const a = vw / Math.max(vh, 1);
-    if (a < 0.7)       { this.camera.position.set(0.4, 9.6, 13.6); this.camera.fov = 55; }
-    else if (a < 1.0)  { this.camera.position.set(0.5, 8.4, 11.8); this.camera.fov = 50; }
-    else if (a < 1.35) { this.camera.position.set(0.55, 7.3, 10.4); this.camera.fov = 46; }
-    else               { this.camera.position.set(0.55, 6.6, 9.3);  this.camera.fov = 43; }
-    // narrow portrait screens: lift the title and shrink it a little so it sits above the subtitle
-    this._logoLift = a < 0.7 ? LOGO_LIFT : 0;
-    this._logoK = a < 0.7 ? LOGO_K : 1;
-    this.camera.aspect = a;
-    this.camera.lookAt(0.4, 0.25, -0.55);
-    this.camera.updateProjectionMatrix();
-    this._camBase = this.camera.position.clone();
+    const { w: vw, h: vh } = this._view(), cam = this.camera;
+    const a = vw / Math.max(vh, 1), u = THREE.MathUtils.clamp((a - 0.5) / 1, 0, 1), k = u * u * (3 - 2 * u);
+    const pitch = THREE.MathUtils.lerp(0.82, 0.53, k), short = vh < 480;
+    cam.fov = THREE.MathUtils.lerp(46, 41, k); cam.aspect = a;
+    const xL = THREE.MathUtils.lerp(-5.55, -5.9, k), xR = THREE.MathUtils.lerp(4.95, 6.4, k);
+    const low = short ? -0.47 : THREE.MathUtils.lerp(-0.36, -0.55, k), span = short ? 0.62 : 0.585;   // where the front row goes, and how tall the board may be
+    const half = Math.tan(cam.fov * Math.PI / 360);
+    let d = 12, cx = 0.3, ty = 0.5;
+    for (let i = 0; i < 12; i++) {
+      cam.position.set(cx, ty + Math.sin(pitch) * d, -0.55 + Math.cos(pitch) * d);
+      cam.lookAt(cx, ty, -0.55); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const l = _v.set(xL, 0, 2).project(cam).x, r = _v.set(xR, 0, 2).project(cam).x;
+      const f = _v.set(cx, 0, 2.5).project(cam).y, b = _v.set(cx, 0, -2.5).project(cam).y;
+      d *= Math.max((r - l) / 1.93, (f - b) / -span);
+      cx += (l + r) / 2 * d * half * a * 0.9;
+      ty += (f - low) * d * half / Math.cos(pitch) * 0.9;
+    }
+    this._placeLogo(a);
+    this._camBase = cam.position.clone();
+    // pixels one world unit takes at distance 1, for everything drawn as points
+    const px = this.renderer.domElement.height / (2 * half);
+    if (this.fx) this.fx.pointScale.value = px;
+    if (this.scenery) this.scenery.px.value = px;
+    // collected ideas fly to the counter in the top left corner
+    const home = _v.set(-0.93, 0.92, 0.5).unproject(cam).sub(cam.position).normalize();
+    this._sunHome = cam.position.clone().addScaledVector(home, 7);
     this._fitBackdrop();
+  }
+
+  /** On tall screens the title floats in the sky, facing the player, above the level buttons. */
+  _placeLogo(a) {
+    const t = this.titleSky, cam = this.camera;
+    if (!t) return;
+    const tall = a < 0.85;
+    t.position.set(0, 0, 0); t.rotation.set(0, 0, 0); t.scale.setScalar(1);
+    if (tall) {
+      const D = 9, half = Math.tan(cam.fov * Math.PI / 360) * D;                  // half the screen height at that distance
+      const k = Math.min(0.88 * half * a * 2 / 5.2, 0.4 * half * 2 / 3.2);         // the title is about 5.2 × 3 units
+      t.quaternion.copy(cam.quaternion); t.scale.setScalar(k);
+      _v.set(0, 0.56 * half, -D).applyQuaternion(cam.quaternion).add(cam.position).sub(this.titleGroup.position);
+      t.position.copy(_v).sub(new THREE.Vector3(0, 2.75 * k, 0).applyQuaternion(t.quaternion));
+    }
   }
 
   // Cambia el escenario: recolorea cielo, tablero, suelo, niebla y luces.
   setTheme(id) {
-    if (!isPainted(id)) id = 'dusk'; // a set saved from the first version: use the game's own
+    if (!hasSet(id)) id = 'dusk'; // a set saved from the first version: use the game's own
     const t = THEMES[id] ? id : 'dusk';
     this.themeId = t;
     const th = THEMES[t];
     localStorage.setItem('ld:theme', t);
-    // poster scenarios: ink-dark fence and no fluffy white clouds
-    for (const f of this.fences || []) f.userData.mat.color.set(th.fence || 0xffffff);
-    for (const c of this.clouds || []) c.visible = !isPainted(t);
-
-    // el degradado del cielo queda de base; encima va el arte pintado del escenario
+    this.scene.background?.dispose?.();
     this.scene.background = makeGradientSky(th.sky);
-    this._loadThemeBackground(t);
     if (this.scene.fog) this.scene.fog.color.set(th.fog);
 
     // el tema day respeta la textura del usuario (board.png/dirt.png); el resto es procedural
@@ -700,156 +700,22 @@ export class Game {
     if (this.sunLight) { this.sunLight.color.set(th.sun); this.sunLight.intensity = th.sunI; }
     if (this.scene.fog) { this.scene.fog.near = 22; this.scene.fog.far = 45; }
     this.scenery?.apply(t);
-    // escenografía 3D acorde al escenario (casa/castillo + árboles y naturaleza)
-    this._buildDecor3D(t);
+    this._fitCamera();
   }
 
-  // Coloca los modelos 3D (GLB) del escenario: casa en Suburban, castillo en
-  // Jungle Temple y Ancient Ruins, y el kit de naturaleza (árboles, arbustos,
-  // rocas y flores) alrededor del tablero, con variantes según el tema.
-  _buildDecor3D(id) {
-    if (!this.decor3D) return;
-    // limpia la escenografía anterior liberando geometrías/materiales
-    for (const c of [...this.decor3D.children]) {
-      c.traverse((o) => { o.geometry?.dispose?.(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose?.()); });
-      this.decor3D.remove(c);
-    }
-    if (!modelsReady()) return;
-
-    // --- Edificio principal a la izquierda (la "casa" que defiende el jugador) ---
-    // La casa suburbana sale también en Beach y Snow, repintada para el escenario:
-    // blanca y fría en la nieve, tropical y cálida en la playa (el modelo trae un
-    // único material, así que el tono se aplica multiplicando su color base).
-    const buildKind = THEMES[id].building ? THEMES[id].building
-      : (id === 'jungle' || id === 'ruins') ? 'castle'
-      : (id === 'day' || id === 'night' || id === 'beach' || id === 'snow') ? 'house' : null;
-    if (buildKind) {
-      // El castillo tiene una huella MUCHO más grande que la casa: a igual altura se
-      // extiende ~8 u de fondo e invadía el tablero. Lo escalamos más bajo y lo
-      // empujamos al noroeste para que su borde frontal quede DETRÁS de la cerca norte
-      // (z ≈ -2.5) y su lado este no tape la columna de cortacéspedes (x ≈ -5.2).
-      const isCastle = buildKind === 'castle';
-      const b = makeBuilding(buildKind, isCastle ? 2.6 : 3.0, THEMES[id].tint || HOUSE_TINT[id]);
-      if (b) {
-        // Justo al oeste de la columna de "libros" cortacésped (x ≈ -5.2) y centrado
-        // sobre ellos (z ≈ 0): pegado al costado del jardín, como indicó el usuario.
-        b.position.set(isCastle ? -8.0 : -7.5, 0, -0.3);
-        b.rotation.y = Math.PI / 2; // mira al este, hacia los zombies
-        this.decor3D.add(b);
-        if (this.scenery?.active) this.scenery.haunt(b);
-      }
-    }
-
-    // Los árboles y la maleza 3D (arbustos, rocas y flores) se retiraron: el
-    // fondo pintado ya trae su propia vegetación y el jardín se ve más limpio.
-  }
-
-  // Carga el fondo pintado del escenario y lo aplica al telón (cacheado).
-  _loadThemeBackground(id) {
-    this._bgCache = this._bgCache || {};
-    const apply = (tex) => {
-      if (this.themeId !== id || !this.bgWall) return;
-      this.bgWall.material.map = tex;
-      this.bgWall.material.needsUpdate = true;
-      this.bgWall.visible = true;
-      this._fitBackdrop();
-    };
-    if (this._bgCache[id]) return apply(this._bgCache[id]);
-    if (isPainted(id)) {
-      const tex = new THREE.CanvasTexture(paintBackdrop(id));
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
-      this._bgCache[id] = tex;
-      return apply(tex);
-    }
-    // Se prueban por orden: WebP grande (4K) → WebP ligero → JPG de respaldo.
-    // Si el navegador no entiende WebP, la carga falla y se pasa al siguiente.
-    const files = this._bgSources(id);
-    const loader = new THREE.TextureLoader();
-    const tryNext = (i) => {
-      if (i >= files.length) { if (this.themeId === id && this.bgWall) this.bgWall.visible = false; return; }
-      loader.load(`/defenders/backgrounds/${files[i]}`, (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-        // el telón se ve en oblicuo: el filtrado anisotrópico le quita el emborronado
-        tex.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
-        this._bgCache[id] = tex;
-        apply(tex);
-      }, undefined, () => tryNext(i + 1));
-    };
-    tryNext(0);
-  }
-
-  // Qué versión del fondo pedir. El telón ocupa el ancho de la pantalla, así que la
-  // referencia es el ancho REAL del lienzo (píxeles de dibujo, con el mismo tope de
-  // devicePixelRatio que usa el renderer). Se pide la de 4K sólo cuando la ligera
-  // (1600 px) tendría que estirarse; en móvil se ahorra ancho de banda.
-  _bgSources(id) {
-    if (this.lightGPU) return [`${id}.sd.webp`, `${id}.webp`];   // phones/tablets: always the light one
-    const bufferW = this._view().w * Math.min(devicePixelRatio || 1, 2);
-    return bufferW >= 1600
-      ? [`${id}.webp`, `${id}.sd.webp`]
-      : [`${id}.sd.webp`, `${id}.webp`];
-  }
-
-  // Ajusta el telón para que cubra exactamente desde la línea de la cerca hasta
-  // el borde superior de la pantalla, sea cual sea el tamaño/relación del
-  // dispositivo. La textura se encaja en modo "cover": llena el hueco sin
-  // deformarse, recortando lo que sobra (como background-size:cover en CSS).
+  // Sizes the sky so it covers from the horizon to the top edge of the screen, and tells it which
+  // part of it is in view so the moon is always there.
   _fitBackdrop() {
-    const wall = this.bgWall;
-    if (!wall || !wall.material.map) return;
-    const cam = this.camera;
-    const cz = cam.position.z, cy = cam.position.y;
-
-    // Borde inferior: la visual que roza el borde del suelo (la cerca), llevada
-    // hasta el plano del telón.
-    const tB = (BACKDROP_Z - cz) / (GROUND_EDGE_Z - cz);
-    // the wasteland floor runs all the way back to the sky, so the art starts at the horizon
-    const yBottom = -0.6;
-
-    // Esquinas del frustum proyectadas sobre un plano z dado.
-    const cornerAt = (ndcX, ndcY, z) => {
-      const v = new THREE.Vector3(ndcX, ndcY, 0.5).unproject(cam).sub(cam.position);
-      return cam.position.clone().addScaledVector(v, (z - cz) / v.z);
-    };
-    const tl = cornerAt(-1, 1, BACKDROP_Z), tr = cornerAt(1, 1, BACKDROP_Z);
-    const yTop = Math.max(tl.y, tr.y);
-    // Las visuales rasantes que pasan por el borde del suelo se abren más que las
-    // esquinas altas: hay que medirlas también o el telón se queda corto a los lados.
-    const bl = cornerAt(-1, -1, GROUND_EDGE_Z), br = cornerAt(1, -1, GROUND_EDGE_Z);
-    const spread = (x) => cam.position.x + tB * (x - cam.position.x);
-    const halfW = Math.max(
-      Math.abs(tl.x), Math.abs(tr.x),
-      Math.abs(spread(bl.x)), Math.abs(spread(br.x)),
-    );
-
-    // margen extra: por abajo queda tapado por el suelo, así que nunca se ve el borde
-    const w = halfW * 2 * 1.08;
-    const h = Math.max(yTop - yBottom, 0.5) + 1.2;
-    const cyWall = (yTop + yBottom) / 2 - 0.35;
-    wall.scale.set(w, h, 1);
-    wall.position.set(0, cyWall, BACKDROP_Z);
-
-    // encaje "cover" de la imagen dentro del rectángulo visible
-    const img = wall.material.map.image;
-    if (img && img.width) {
-      const rect = w / h, art = img.width / img.height;
-      const tex = wall.material.map;
-      if (art > rect) {            // arte más panorámico: se recorta a los lados
-        tex.repeat.set(rect / art, 1);
-        tex.offset.set((1 - rect / art) / 2, 0);
-      } else {
-        // Arte más alto que el hueco: se recorta en vertical. Las panorámicas
-        // nuevas se anclan abajo, para que su suelo empalme con la cerca; el arte
-        // antiguo (4:3) se pensó para verse por arriba, así que se sube el encuadre.
-        // painted scenarios keep their sky and moon in view; their feet hide behind the fence
-        const legacy = art < 2.5;
-        tex.repeat.set(1, art / rect);
-        tex.offset.set(0, isPainted(this.themeId) ? (1 - art / rect) * 0.95 : legacy ? (1 - art / rect) * 0.72 : 0);
-      }
-      tex.needsUpdate = true;
-    }
+    const wall = this.bgWall, cam = this.camera;
+    if (!wall || !cam) return;
+    cam.updateMatrixWorld();
+    const at = (nx, ny, z) => { const v = new THREE.Vector3(nx, ny, 0.5).unproject(cam).sub(cam.position); return cam.position.clone().addScaledVector(v, (z - cam.position.z) / v.z); };
+    const tl = at(-1, 1, BACKDROP_Z), tr = at(1, 1, BACKDROP_Z), bl = at(-1, -1, GROUND_EDGE_Z), br = at(1, -1, GROUND_EDGE_Z);
+    const tB = (BACKDROP_Z - cam.position.z) / (GROUND_EDGE_Z - cam.position.z), spread = (x) => cam.position.x + tB * (x - cam.position.x);
+    const x0 = Math.min(tl.x, spread(bl.x)) - 1, x1 = Math.max(tr.x, spread(br.x)) + 1, y0 = -0.6, y1 = Math.max(tl.y, 1) + 0.8;
+    wall.scale.set(x1 - x0, y1 - y0, 1);
+    wall.position.set((x0 + x1) / 2, (y0 + y1) / 2, BACKDROP_Z);
+    this.scenery?.frameSky(tl.x, tr.x, Math.max(tl.y, 1), THREE.MathUtils.lerp(1.6, 1, THREE.MathUtils.clamp((cam.aspect - 0.5) / 0.8, 0, 1)));
   }
 
   // Leaving the game (the React screen unmounts): stop the loop and free the GPU.
@@ -878,6 +744,7 @@ export class Game {
         m.dispose?.();
       }
     });
+    clearResting();
     this.fx?.dispose();
     this.scenery?.dispose();
     this.post?.dispose();
@@ -903,7 +770,8 @@ export class Game {
     }
     logo.position.y = 1.7;
     logo.scale.setScalar(0.92);
-    t.add(logo);
+    const sky = this.titleSky = new THREE.Group();   // the title and its glow move together
+    t.add(sky); sky.add(logo);
     this.titleLogo = logo;
     this.titleLogo.userData.plane = logo.children[logo.children.length - 1];
 
@@ -912,7 +780,8 @@ export class Game {
     const glow2 = makeGlowSprite(0x6aff8a, 9.5);
     glow2.position.set(0, 2.8, -0.6);
     glow2.material.opacity = 0.35;
-    t.add(glow2, glow1);
+    sky.add(glow2, glow1);
+    glow1.renderOrder = glow2.renderOrder = 38; logo.children.forEach((p, i) => { p.renderOrder = 40 + i * 0.1; });   // nothing in the yard burns through it
     this.titleGlows = [glow1, glow2];
 
     // anillos de chispas doradas
@@ -928,7 +797,7 @@ export class Game {
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       const mat = new THREE.PointsMaterial({ color, size: 0.09, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
       const points = new THREE.Points(geo, mat);
-      t.add(points);
+      sky.add(points); points.renderOrder = 39;
       this.sparkles.push({ points, meta });
     }
     t.position.set(0.4, 0.55, 1.2);
@@ -938,7 +807,7 @@ export class Game {
     // The cast poses on the board behind the menu: defenders on the left, distractions arriving.
     this.cast = [];
     const stand = (sprite, h, x, z) => {
-      const m = makeBillboard(sprite, h);
+      const m = take(sprite, h);
       m.position.set(x - 0.4, -0.55, z - 1.2);   // titleGroup offset undone: board coordinates
       t.add(m);
       this.cast.push({ m, enemy: sprite[0] === 'e', x0: m.position.x, ph: Math.random() * 6 });
@@ -949,6 +818,7 @@ export class Game {
     [['e_scroller', 1.35, 2.2, -2], ['e_gamer', 1.38, 3.4, -1], ['e_mom', 1.42, 2.6, 0], ['e_nero', 1.4, 4.2, 0.9],
      ['e_dad', 1.45, 3.2, 2], ['e_streamer', 1.4, 4.3, -2], ['e_drifter', 1.5, 4.5, 2]]
       .forEach(([s, h, x, z]) => stand(s, h, x, z));
+    this._placeLogo(this.camera.aspect);
   }
 
   setTitleVisible(v) { this.titleGroup.visible = v; }
@@ -956,8 +826,7 @@ export class Game {
   _updateTitle(dt) {
     this.menuT += dt;
     const t = this.menuT;
-    this.titleLogo.position.y = 1.7 + (this._logoLift || 0) + Math.sin(t * 1.2) * 0.1;
-    this.titleLogo.scale.setScalar(0.92 * (this._logoK || 1));
+    this.titleLogo.position.y = 1.7 + Math.sin(t * 1.2) * 0.1;
     this.titleLogo.rotation.z = Math.sin(t * 0.8) * 0.03;
     // giro suave para lucir la profundidad de la extrusión
     this.titleLogo.rotation.y = Math.sin(t * 0.5) * 0.22;
@@ -988,11 +857,6 @@ export class Game {
     }
   }
 
-  // orienta un billboard hacia la cámara (sólo giro Y)
-  _face(g) {
-    g.rotation.y = Math.atan2(this.camera.position.x - g.position.x, this.camera.position.z - g.position.z) * 0.35;
-  }
-
   /* ============================ STAGE ============================ */
   startStage(cfg) {
     // cfg: { level, levelIdx, unit, stageIdx, mode: 'classic'|'blitz'|'boss' }
@@ -1007,7 +871,7 @@ export class Game {
     this.sunAmount = this.mode === 'classic' ? this.diff.sun : 0;
     this.grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
     this.plants = []; this.zombies = []; this.projectiles = []; this.suns = [];
-    this.particles = []; this.flashes = []; this.mowers = [];
+    this.mowers = []; this.leaving = [];
     this.selectedCard = null; this.shovelMode = false;
     this.time = 0;
     this.killed = 0;
@@ -1019,10 +883,8 @@ export class Game {
     // Libros voladores (última defensa). En Extreme no hay red de seguridad.
     if (this.diff.mowers && this.mode !== 'boss') {
       for (let r = 0; r < ROWS; r++) {
-        const m = makeBillboard('icon_book', 0.55);
+        const m = this._takeBook();
         m.position.set(-(COLS / 2) - 0.7, 0.05, rowZ(r));
-        this._face(m);
-        this.scene.add(m);
         this.mowers.push({ mesh: m, row: r, active: false, used: false });
       }
     }
@@ -1131,19 +993,64 @@ export class Game {
 
   _clearEntities() {
     if (!this.plants) return;
-    for (const arr of [this.plants, this.zombies, this.projectiles, this.suns])
-      for (const e of arr) this.scene.remove(e.mesh);
-    for (const p of this.particles) this.scene.remove(p.points);
-    for (const f of this.flashes) this.scene.remove(f.mesh);
-    for (const m of this.mowers) this.scene.remove(m.mesh);
+    for (const p of this.plants) this._restPlant(p);
+    for (const z of this.zombies) rest(z.mesh);
+    for (const l of this.leaving || []) rest(l.mesh);
+    for (const p of this.projectiles) dropShot(p.mesh);
+    for (const s of this.suns) dropIdea(s.mesh);
+    for (const m of this.mowers) this._dropBook(m.mesh);
+    this._setGhost(null);
+    this.bars.begin(); this.bars.end();
     this.fx?.clear();
+  }
+
+  // The glow of an improved defender belongs to it, not to the model that will be reused.
+  _restPlant(p) {
+    if (p.evolveGlow) { p.mesh.remove(p.evolveGlow); p.evolveGlow.material.dispose(); p.evolveGlow = null; }
+    rest(p.mesh);
+  }
+
+  _takeBook() {
+    const b = (this._books || (this._books = [])).pop() || makeWingedBook();
+    b.position.set(0, 0, 0); b.userData.plane.rotation.z = 0; b.userData.flap(0.25);
+    this.scene.add(b);
+    return b;
+  }
+  _dropBook(b) { if (b.parent) { b.parent.remove(b); (this._books || (this._books = [])).push(b); } }
+
+  /**
+   * Draws once everything a match can bring (the whole cast, every projectile and effect) while the
+   * screen is still dark: models and shaders are ready, and the first wave does not stutter.
+   */
+  warm() {
+    if (this._warm) return;
+    this._warm = true;
+    const at = new THREE.Vector3(0.3, 0.4, 0.5), g = new THREE.Group(), cast = [];
+    for (const d of [...Object.values(PLANTS), ...Object.values(ZOMBIE_TYPES)]) cast.push(take(d.sprite, d.h));
+    const shots = warmShots(), book = makeWingedBook(), glow = makeGlowSprite(0xffd860, 0.1);
+    for (const m of cast) { m.scale.setScalar(0.02); g.add(m); }
+    shots.scale.setScalar(0.05); book.scale.setScalar(0.05);
+    g.add(shots, book, glow); g.position.copy(at);
+    this.scene.add(g);
+    this.fx.warm(at, cast[0]);
+    this.bars.begin(); this.bars.put(at.x, at.y, at.z, 0.5, true, 0.05); this.bars.end();
+    this.highlight.visible = true;
+    this._draw();
+    this.highlight.visible = false;
+    this.fx.clear();
+    this.bars.begin(); this.bars.end();
+    this.scene.remove(g);
+    for (const m of cast) rest(m);
+    for (const m of [...shots.children]) (m.userData.idea ? dropIdea : dropShot)(m);
+    this._books = [book];
+    glow.material.dispose();
   }
 
   quitToMenu() {
     this.state = 'idle';
     this._clearEntities();
     this.plants = []; this.zombies = []; this.projectiles = []; this.suns = [];
-    this.particles = []; this.flashes = []; this.mowers = [];
+    this.mowers = []; this.leaving = [];
     this.setTitleVisible(true);
   }
 
@@ -1170,18 +1077,29 @@ export class Game {
   }
 
   _onMove(e) {
-    if (this.state !== 'playing') { this.highlight.visible = false; this.rowHighlight.visible = false; return; }
-    if (this.mode !== 'classic') { this.highlight.visible = false; this.rowHighlight.visible = false; return; }
-    if (!this.selectedCard && !this.shovelMode) { this.highlight.visible = false; return; }
+    if (this.state !== 'playing' || this.mode !== 'classic' || (!this.selectedCard && !this.shovelMode)) { this.highlight.visible = false; this._setGhost(null); return; }
     const cell = this._cellAt(e);
-    if (cell) {
-      this.highlight.visible = true;
-      this.highlight.position.set(colX(cell.c), 0.02, rowZ(cell.r));
-      const occupied = !!this.grid[cell.r][cell.c];
-      this.highlight.material.color.set(
-        this.shovelMode ? (occupied ? 0xff8866 : 0x888888) : (occupied ? 0xff8866 : 0xfff2a0)
-      );
-    } else this.highlight.visible = false;
+    this.highlight.visible = !!cell;
+    if (!cell) { this._setGhost(null); return; }
+    this.highlight.position.set(colX(cell.c), 0.035, rowZ(cell.r));
+    const occupied = !!this.grid[cell.r][cell.c];
+    this.highlight.material.color.set(this.shovelMode ? (occupied ? 0xff5a5a : 0x777788) : occupied ? 0xff5a5a : 0x7dffb0);
+    // the picked defender shows where it would stand (mouse only: a finger covers the tile)
+    if (!this.shovelMode && !occupied && e.pointerType === 'mouse') this._setGhost(this.selectedCard, cell); else this._setGhost(null);
+  }
+
+  _setGhost(id, cell) {
+    const g = this._ghost;
+    if (g && g.id !== id) { rest(g.mesh); this._ghost = null; }
+    if (!id) return;
+    if (!this._ghost) {
+      const def = PLANTS[id], mesh = take(def.sprite, def.h);
+      mesh.userData.fx.ghost.value = 0.55;
+      this.scene.add(mesh);
+      this._ghost = { id, mesh };
+    }
+    this._ghost.mesh.position.set(colX(cell.c), 0, rowZ(cell.r));
+    this._ghost.mesh.userData.tick(0, 'idle', 0, 0);
   }
 
   async _onClick(e) {
@@ -1257,7 +1175,8 @@ export class Game {
     const prev = this.state === 'improve' ? 'improve' : 'playing';
     this.state = 'quiz';
     this.highlight.visible = false;
-    this.rowHighlight.visible = false;
+    this._setGhost(null);
+   
     const res = await this.quiz.ask();
     this.state = prev;
     this._dt();
@@ -1280,9 +1199,8 @@ export class Game {
 
   /* ---------- quick-review games: Book Blitz and Boss Exam ---------- */
   _launchBook(row) {
-    const m = makeBillboard('icon_book', 0.55);
+    const m = this._takeBook();
     m.position.set(-(COLS / 2) - 0.4, 0.05, rowZ(row));
-    this.scene.add(m);
     this.mowers.push({ mesh: m, row, active: true, used: true, extra: true });
   }
 
@@ -1319,10 +1237,11 @@ export class Game {
         this.books++;
         this.hooks.onAmmo(this.books);
         // every teacher throws at once: a volley from all five lanes
-        for (const p of this.plants) { p.recoil = 1; this._flash(p.mesh.position.clone().add(new THREE.Vector3(0.5, 0.7, 0)), 'part_gold', 1.0); }
+        for (const p of this.plants) { p.recoil = 1; this.fx.pop(_v.copy(p.mesh.position).add({ x: 0.5, y: 0.7, z: 0 }), 0xffd860, 0.7); }
         const at = z.mesh.position.clone().add(new THREE.Vector3(0, 1.2, 0.2));
-        this._flash(at, 'fx_boom', 2.6);
-        this._burst(at, 0xffd860, 30);
+        this.fx.explosion(at, 1.1, 0xffd860);
+        this.fx.burst(at, 0xffd860, 30);
+        z.punch = 1;
         SFX.boom();
         z.mesh.position.x = Math.min(z.mesh.position.x + 0.35, COLS / 2 + 1.2);
         this._damageZombie(z, z.maxHp / this.bossNeed + 1);
@@ -1342,6 +1261,8 @@ export class Game {
     this.shovelMode = false;
     this.canvas.classList.toggle('planting', !!id);
     this.canvas.classList.remove('shoveling');
+    if (!id) this.highlight.visible = false;
+    if (this._ghost && this._ghost.id !== id) this._setGhost(null);
   }
 
   setShovel(on) {
@@ -1350,6 +1271,7 @@ export class Game {
     this.canvas.classList.toggle('shoveling', on);
     this.canvas.classList.remove('planting');
     if (!on) this.highlight.visible = false;
+    this._setGhost(null);
   }
 
   // Pop-up "Improve": pausa la partida mientras se eligen plantas a mejorar.
@@ -1358,6 +1280,7 @@ export class Game {
     this.state = 'improve';
     this.selectedCard = null; this.shovelMode = false;
     this.highlight.visible = false;
+    this._setGhost(null);
     this.canvas.classList.remove('planting', 'shoveling');
     return true;
   }
@@ -1380,6 +1303,7 @@ export class Game {
     this.state = 'improve';        // mismo estado de pausa que el pop-up de mejora
     this.selectedCard = null; this.shovelMode = false;
     this.highlight.visible = false;
+    this._setGhost(null);
     this.canvas.classList.remove('planting', 'shoveling');
     return true;
   }
@@ -1403,7 +1327,7 @@ export class Game {
   _placePlant(type, r, c) {
     if (this.grid[r][c]) return;
     const def = PLANTS[type];
-    const mesh = makeBillboard(def.sprite, def.h, { flip: def.flip });
+    const mesh = take(def.sprite, def.h);
     mesh.position.set(colX(c), 0, rowZ(r));
     mesh.scale.setScalar(0.01);
     this.scene.add(mesh);
@@ -1416,19 +1340,7 @@ export class Game {
     };
     this.grid[r][c] = plant;
     this.plants.push(plant);
-    // insignia de nivel flotante (sólo en modo clásico, donde se evoluciona)
-    if (this.mode === 'classic') {
-      const badge = makeLabelSprite();
-      badge.position.set(0, def.h + 0.5, 0);
-      badge.visible = false;   // las insignias de nivel se consultan en el pop-up "Improve"
-      mesh.add(badge);
-      plant.badge = badge;
-      plant._badgeText = '';
-      this._refreshBadge(plant);
-    }
     SFX.plant();
-    this._burst(mesh.position.clone().add(new THREE.Vector3(0, 0.5, 0)), 0x9adc60, 14);
-    this._flash(mesh.position.clone().add(new THREE.Vector3(0, 0.55, 0.1)), 'part_green', 1.1);
   }
 
   // Cambia el cactus entre su forma normal y la estirada (anti-globo) reusando el
@@ -1440,28 +1352,35 @@ export class Game {
     plant.act = 1;
   }
 
-  // Actualiza (sólo si cambió) la insignia de nivel/evolución de una planta.
-  _refreshBadge(plant) {
-    if (!plant.badge) return;
-    const lvl = plant.level;
-    const canEvo = lvl < 3 && this.sunAmount >= this.evolveCost(plant);
-    const text = lvl >= 3 ? 'MAX ⭐' : canEvo ? `Lv${lvl} ⬆` : `Lv${lvl}`;
-    if (text === plant._badgeText) return;
-    plant._badgeText = text;
-    const bg = lvl >= 3 ? '#12506a' : canEvo ? '#1d7a1d' : '#2a1d0a';
-    setLabel(plant.badge, text, bg);
-    // primera vez que el jugador puede evolucionar: pista clara
-    if (canEvo && !this._evoTipShown) {
-      this._evoTipShown = true;
-      this.hooks.onStreak('💡 Open Improve to level up a defender!');
-    }
+  // The first time a defender can be improved, say so once.
+  _evoTip() {
+    if (this._evoTipShown || this.mode !== 'classic') return;
+    if (!this.plants.some(p => p.level < 3 && this.sunAmount >= this.evolveCost(p))) return;
+    this._evoTipShown = true;
+    this.hooks.onStreak('💡 Open Improve to level up a defender!');
   }
 
-  _removePlant(plant) {
+  _removePlant(plant, now = false) {
     this.grid[plant.r][plant.c] = null;
     this.plants = this.plants.filter(p => p !== plant);
-    this.scene.remove(plant.mesh);
-    this._burst(plant.mesh.position.clone().add(new THREE.Vector3(0, 0.4, 0)), 0x8a5a2b, 10);
+    if (now) { this._restPlant(plant); return; }
+    // it does not vanish: it comes apart in light from the feet up
+    if (plant.evolveGlow) plant.evolveGlow.visible = false;
+    plant.mesh.userData.fx.ghost.value = 0;
+    plant.mesh.userData.fx.disCol.value.set(0xffd860);
+    this.fx.ashes(plant.mesh.position, plant.def.h, 0xffd860);
+    this.leaving.push(Object.assign(plant, { t: 0 }));
+  }
+
+  _updateLeaving(dt) {
+    let gone = false;
+    for (const l of this.leaving) {
+      l.t += dt;
+      l.mesh.userData.fx.dis.value = Math.min(1, l.t / 0.5);
+      l.mesh.scale.set(1 + l.t * 0.2, 1 - l.t * 0.35, 1 + l.t * 0.2);
+      if (l.t >= 0.5) { this._restPlant(l); l.gone = gone = true; }
+    }
+    if (gone) this.leaving = this.leaving.filter(l => !l.gone);
   }
 
   // Bombas de un solo uso: Chili (arrasa el carril) y Cherry Bomb (cruz de 9 casillas).
@@ -1489,9 +1408,8 @@ export class Game {
   // los zombies convertidos en siluetas negras.
   _chiliLane(r, _c, def) {
     SFX.boom();
-    const mesh = makeBillboard('fx_wave', 1.5, { shadow: false });
+    const mesh = takeShot('fx_wave', SHOT_SIZE.fx_wave);
     mesh.position.set(-(COLS / 2) - 0.8, 0.2, rowZ(r));
-    this._face(mesh);
     this.scene.add(mesh);
     this.projectiles.push({ mesh, kind: 'lanefire', row: r, vx: 12, dmg: def.bombDmg });
     this.hooks.onStreak('📣 EVERYBODY TO CLASS! The whole corridor clears!');
@@ -1517,7 +1435,7 @@ export class Game {
     plant.hp -= 60;                               // el ajo se gasta al usarse
     plant.act = 1;
     SFX.chomp();
-    this._burst(z.mesh.position.clone().add(new THREE.Vector3(0, 0.7, 0)), 0xd8f08a, 12);
+    this.fx.burst(_v.copy(z.mesh.position).setY(0.7), 0xd8f08a, 12);
     if (plant.hp <= 0) this._removePlant(plant);
     // vuelve a poder ser desviado un poco después, para que otro ajo lo empuje de nuevo
     setTimeout(() => { z.diverted = false; }, 900);
@@ -1570,11 +1488,13 @@ export class Game {
     plant.maxHp += heal; plant.hp += heal;        // más vida
     this._applyShine(plant);
     SFX.plant();
-    this._burst(plant.mesh.position.clone().add(new THREE.Vector3(0, 0.7, 0)), plant.level >= 3 ? 0x7ae0ff : 0xffd860, 22);
-    this._flash(plant.mesh.position.clone().add(new THREE.Vector3(0, 0.7, 0.1)), 'part_gold', 1.6);
+    const lit = plant.level >= 3 ? 0x7ae0ff : 0xffd860;
+    this.fx.sparkle(plant.mesh.position, lit);
+    this.fx.burst(_v.copy(plant.mesh.position).setY(0.7), lit, 26);
+    this.fx.land(plant.mesh.position, lit);
+    plant.act = 1;
     const tag = plant.level >= 3 ? 'MAX ⭐' : `LVL ${plant.level} ⬆️`;
     this.hooks.onStreak(`✨ ${plant.def.name} → ${tag}!`);
-    this._refreshBadge(plant);
   }
 
   /* ============================ ZOMBIES ============================ */
@@ -1585,11 +1505,7 @@ export class Game {
       ? Math.floor(Math.random() * (ROWS - 1))
       : Math.floor(Math.random() * ROWS));
     const r2 = def.lanes === 2 ? r + 1 : undefined;
-    // Zombi 3D: el cuerpo animado (modelo Kenney) es el personaje visible con sus
-    // PIERNAS moviéndose, y encima le montamos la CARA/torso del sprite original
-    // (recortado) para conservar la identidad de cada zombi (cono, cubo, casco…).
-    // Zombies como sprites planos 2D del atlas del profe (billboards que miran a cámara).
-    const mesh = makeBillboard(def.sprite, def.h);
+    const mesh = take(def.sprite, def.h);
     // a caballo entre las dos filas cuando ocupa dos carriles
     mesh.position.set(x ?? (COLS / 2 + 1.2 + Math.random() * 0.6), 0, r2 !== undefined ? rowZ(r) + 0.5 : rowZ(r));
     if (def.tint) mesh.userData.mat.color.set(def.tint);
@@ -1604,7 +1520,7 @@ export class Game {
       mesh.position.copy(gate.pos); mesh.scale.setScalar(0.05);
       this.fx.ooze(gate.pos, to, gate.color);
       this.scenery.pulseGate();
-    } else if (x === null) this._flash(new THREE.Vector3(COLS / 2 + 1.9, 0.9, rowZ(r) * 0.35), 'part_purple', 1.15);
+    } else if (x === null) this.fx.pop(_v.set(COLS / 2 + 1.9, 0.9, rowZ(r) * 0.35), 0xb48cff, 1);
     // Endurecimiento de oleadas centrales: pico (+40 %) en la oleada del medio.
     let midMul = 1;
     if (this.midWaveTough && this.totalWaves && isFinite(this.totalWaves) && this.totalWaves > 0) {
@@ -1616,7 +1532,7 @@ export class Game {
     const hp0 = Math.round(def.hp * (this.zHpMul || 1) * midMul * this.diff.hp);
     this.zombies.push({
       type, def, mesh, r, r2, hp: hp0, maxHp: hp0, flying: !!def.flying,
-      slowUntil: 0, dying: 0, phase: Math.random() * 6, flash: 0, emerge,
+      slowUntil: 0, dying: 0, phase: Math.random() * 6, flash: 0, punch: 0, emerge,
     });
     if (def.boss) this.hooks.onStreak('🔊 EL DURO — he blocks two lanes at once!');
     this.spawned++;
@@ -1624,48 +1540,20 @@ export class Game {
 
   /* ============================ SUNS ============================ */
   _spawnSun(x, z, fromSky, value = 25) {
-    const mesh = makeBillboard('fx_idea', 0.5, { shadow: false });
-    const glow = makeGlowSprite(0xffd850, 1.1);
-    glow.position.y = 0.25;
-    mesh.add(glow);
+    const mesh = takeIdea();
     mesh.position.set(x, fromSky ? 8 : 0.6, z);
-    this._face(mesh);
     this.scene.add(mesh);
     this.suns.push({ mesh, value, targetY: 0.35, fromSky, life: 12, collected: false, t: 0 });
   }
 
   _collectSun(sun) {
     if (sun.collected) return;
-    sun.collected = true;
+    sun.collected = true; sun.t = 0;
+    sun.from = sun.mesh.position.clone();
+    this.fx.burst(sun.from.clone().setY(sun.from.y + 0.3), 0xffd850, 10, 0.7);
     SFX.sun();
     this.sunAmount += sun.value;
     this.hooks.onSun(this.sunAmount);
-  }
-
-  /* ============================ FX ============================ */
-  _burst(pos, color, n = 12) {
-    const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(n * 3);
-    const vels = [];
-    for (let i = 0; i < n; i++) {
-      positions.set([pos.x, pos.y, pos.z], i * 3);
-      vels.push(new THREE.Vector3((Math.random() - .5) * 3, Math.random() * 3 + 1, (Math.random() - .5) * 3));
-    }
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const mat = new THREE.PointsMaterial({ color, size: 0.09, transparent: true, opacity: 1 });
-    const points = new THREE.Points(geo, mat);
-    this.scene.add(points);
-    this.particles.push({ points, vels, life: 0.7, maxLife: 0.7 });
-  }
-
-  _flash(pos, sprite = 'fx_boom', maxScale = 2) {
-    const mesh = makeBillboard(sprite, 1, { shadow: false });
-    mesh.position.copy(pos);
-    mesh.position.y = Math.max(pos.y - 0.4, 0);
-    this._face(mesh);
-    mesh.scale.setScalar(0.3);
-    this.scene.add(mesh);
-    this.flashes.push({ mesh, t: 0, maxScale });
   }
 
   /* ============================ LOOP ============================ */
@@ -1677,10 +1565,6 @@ export class Game {
     // safety net for size changes no event reported (iOS PWA rotation / full screen)
     this._inFrame = true;
     if ((this._sizeTick = (this._sizeTick || 0) + rawDt) > 0.5) { this._sizeTick = 0; this._applySize(); }
-    if (this.clouds) for (const c of this.clouds) {
-      c.position.x += rawDt * 0.25;
-      if (c.position.x > 18) c.position.x = -18;
-    }
     if (this.titleGroup.visible) this._updateTitle(rawDt);
     if (this.state === 'playing') {
       const dt = rawDt * this.speed;
@@ -1691,12 +1575,20 @@ export class Game {
       this._updateProjectiles(dt);
       this._updateSuns(dt);
       this._updateMowers(dt);
-      this._updateParticles(dt);
-      this._updateFlashes(dt);
+      this._updateLeaving(dt);
       this._updateCooldowns(dt);
-    } else if (this.state !== 'idle') {
-      this._updateParticles(rawDt);
-      this._updateFlashes(rawDt);
+      this._updateBars();
+      if ((this._tipT = (this._tipT || 0) - dt) <= 0) { this._tipT = 0.5; this._evoTip(); }
+    } else if (this.state === 'won') {
+      // the last ones finish leaving, and the class celebrates over the board
+      this._updateZombies(rawDt); this._updateProjectiles(rawDt); this._updateLeaving(rawDt); this._updateSuns(rawDt);
+      this.bars.begin(); this.bars.end();
+      if ((this._partyT = (this._partyT ?? 0) - rawDt) <= 0) {
+        this._partyT = 0.28;
+        const c = [0xffd23f, 0x39e6ff, 0xff3df0, 0x8dff4a][Math.floor(Math.random() * 4)];
+        _v.set((Math.random() - 0.5) * 9, 1.4 + Math.random() * 1.8, (Math.random() - 0.7) * 3);
+        this.fx.pop(_v, c, 1.2); this.fx.burst(_v, c, 26, 1.1);
+      }
     }
     this.scenery?.update(rawDt);
     if (this.fx) {
@@ -1732,22 +1624,31 @@ export class Game {
     g.acc = 0; g.n = 0; g.times.length = 0;
     this.fps = Math.round(fps);
     if (g.hold > 0) { g.hold -= 1000; return; }                    // let a change settle first
-    if (fps >= 56) { g.bad = 0; return; }
+    if (fps >= 56) {
+      g.bad = 0;
+      // half a minute without a dip: give one notch back (twice at most; if it dips again, it stays)
+      if (g.level > 0 && fps >= 58 && (g.good = (g.good || 0) + 1) >= 30 && (g.back || 0) < 2) { g.back = (g.back || 0) + 1; g.good = 0; g.hold = 2000; this._quality(--g.level); }
+      return;
+    }
+    g.good = 0;
     const capped = fps > 27 && fps < 33 && med > 30 && med < 36;  // even 30 fps = battery-saver cap
     if (capped && g.level >= 3) return;
     if (++g.bad < 2) return;
     g.bad = 0; g.hold = 2000;
     if (g.level >= 6) return;
-    g.level++;
-    const pr = (k) => this.renderer.setPixelRatio(Math.max(1, Math.min(devicePixelRatio, this.maxPR) * k));
-    switch (g.level) {
-      case 1: pr(0.85); break;
-      case 2: pr(0.72); this.fx.detail = 0.75; break;
-      case 3: if (this.post) this.post.enabled = false; pr(0.72); break;
-      case 4: this.fx.detail = 0.5; pr(0.6); break;
-      case 5: this.renderer.shadowMap.enabled = false; this._lowest = true;
-        this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); break;
-      case 6: this.renderer.setPixelRatio(Math.max(0.75, this.renderer.getPixelRatio() * 0.8)); this.fx.detail = 0.3; break;
+    this._quality(++g.level);
+  }
+
+  /** Graphics notch 0 (everything) to 6 (the least): resolution, particles, bloom, shadows. */
+  _quality(level) {
+    this.quality = level;
+    this.renderer.setPixelRatio(Math.max(level > 5 ? 0.75 : 1, Math.min(devicePixelRatio, this.maxPR) * [1, 0.85, 0.72, 0.72, 0.6, 0.6, 0.48][level]));
+    this.fx.detail = [1, 1, 0.75, 0.75, 0.5, 0.5, 0.3][level];
+    if (this.post) this.post.enabled = level < 3;
+    const shadows = level < 5;
+    if (this.renderer.shadowMap.enabled !== shadows) {
+      this.renderer.shadowMap.enabled = shadows;
+      this.scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
     }
     this._applySize(true);
   }
@@ -1872,22 +1773,22 @@ export class Game {
 
   _updatePlants(dt) {
     for (const p of this.plants) {
-      p.spawnAnim = Math.min(p.spawnAnim + dt * 4, 1);
+      if (p.spawnAnim < 1) {
+        // drops onto its tile and lands with a squash
+        p.spawnAnim = Math.min(p.spawnAnim + dt * 4.5, 1);
+        p.mesh.position.y = (1 - p.spawnAnim) * (1 - p.spawnAnim) * 1.1;
+        if (p.spawnAnim >= 1) { p.squash = 1; this.fx.land(p.mesh.position, 0x9adc60); }
+      }
+      p.squash = Math.max((p.squash || 0) - dt * 4.2, 0);
       p.recoil = Math.max(p.recoil - dt * 3, 0);
       p.act = Math.max(p.act - dt * 2.6, 0);
       // Las plantas se quedan quietas: sólo se mueven cuando hacen algo
       // (disparar → recoil, producir un sol → act). Sin balanceo de reposo.
       const pulse = Math.sin(p.act * Math.PI); // 0 → 1 → 0, suave
-      p.mesh.scale.setScalar(p.spawnAnim * (1 + pulse * 0.06));
+      const sq = Math.sin(p.squash * Math.PI * 1.5) * p.squash * -0.2, grow = (0.35 + 0.65 * p.spawnAnim) * (1 + pulse * 0.06);
+      p.mesh.scale.set(grow * (1 - sq * 0.6), grow * (1 + sq), grow * (1 - sq * 0.6));
       p.mesh.userData.plane.rotation.z = pulse * 0.05;
       p.mesh.userData.tick?.(dt, 'idle', p.recoil, p.act);
-
-      if (p.badge) {
-        this._refreshBadge(p);
-        // la insignia late cuando se puede evolucionar, para llamar la atención
-        const pulse = p._badgeText.includes('⬆') ? 1 + Math.sin(this.time * 6) * 0.14 : 1;
-        p.badge.scale.set(0.8 * pulse, 0.4 * pulse, 1);
-      }
 
       if (p.def.sun) {
         if (this.mode !== 'classic') continue;
@@ -1904,8 +1805,7 @@ export class Game {
       if (p.def.mine) {
         p.armed = (p.armed || 0) + dt;
         const ready = p.armed >= p.def.armTime;
-        p.mesh.userData.mat.opacity = ready ? 1 : 0.55;   // asomando mientras se arma
-        p.mesh.userData.mat.transparent = true;
+        p.mesh.userData.fx.ghost.value = ready ? 0 : 0.45;   // see-through while it gets ready
         if (!ready) continue;
         const touch = this.zombies.find(z => !z.dying && !z.flying && this._zInRow(z, p.r)
           && Math.abs(z.mesh.position.x - p.mesh.position.x) < 0.5);
@@ -1916,7 +1816,7 @@ export class Game {
             if (z.dying || z.flying) continue;
             if (z.mesh.position.distanceTo(p.mesh.position) < 0.95) this._damageZombie(z, p.def.mineDmg);
           }
-          this._removePlant(p);
+          this._removePlant(p, true);
         }
         continue;
       }
@@ -1929,18 +1829,24 @@ export class Game {
           && z.mesh.position.x > p.mesh.position.x - 0.2 && z.mesh.position.x < COLS / 2 + 2.2);
         this._setCactusForm(p, air);
       }
-      const wantFlying = !!(p.def.antiAir && p.tallForm);
-      const targets = this.zombies.filter(z => !z.dying && !z.emerge
-        && (p.def.lanes3 ? [p.r - 1, p.r, p.r + 1].some(rr => this._zInRow(z, rr)) : this._zInRow(z, p.r))
-        && (p.def.anyHeight || !!z.flying === wantFlying)
-        && z.mesh.position.x > p.mesh.position.x - 0.2 && z.mesh.position.x < COLS / 2 + 2.2);
-      if (!targets.length) continue;
+      const inReach = (z) => this._inReach(p, z);
+      if (!this.zombies.some(inReach)) continue;
       p.fireTimer -= dt;
       if (p.fireTimer <= 0) {
         p.fireTimer = p.def.fireRate * p.rateMul; // evolución dispara más rápido
-        this._fire(p, targets);
+        this._fire(p, this.zombies.filter(inReach));
       }
     }
+  }
+
+  // Can this defender's shot reach that distraction right now?
+  _inReach(p, z) {
+    if (z.dying || z.emerge) return false;
+    const x = z.mesh.position.x;
+    if (x <= p.mesh.position.x - 0.2 || x >= COLS / 2 + 2.2) return false;
+    if (!p.def.anyHeight && !!z.flying !== !!(p.def.antiAir && p.tallForm)) return false;
+    if (this._zInRow(z, p.r)) return true;
+    return !!p.def.lanes3 && (this._zInRow(z, p.r - 1) || this._zInRow(z, p.r + 1));
   }
 
   // Defenders that do something other than throw: heal, flash, drum, lightning.
@@ -1992,9 +1898,8 @@ export class Game {
     if (kind === 'lob') {
       // proyectil en arco (Cabbage-pult / Bloom Shroom / Winter Melon)
       const target = targets.reduce((a, b) => a.mesh.position.x < b.mesh.position.x ? a : b);
-      const mesh = makeBillboard(plant.def.lobSprite || 'fx_gas', 0.44, { shadow: false });
+      const lob = plant.def.lobSprite || 'fx_paper', mesh = takeShot(lob, SHOT_SIZE[lob]);
       mesh.position.copy(from);
-      this._face(mesh);
       this.scene.add(mesh);
       const to = target.mesh.position.clone().setY(0.4);
       to.x -= 0.2;
@@ -2007,8 +1912,7 @@ export class Game {
     // proyectil recto; el número de disparos por ráfaga sube con la evolución.
     // Sprites propios por tipo de disparo (guisante, hielo, fuego, pincho, maíz).
     const sprite = plant.def.shot || 'fx_chalk';
-    // proporción del proyectil respecto a la casilla: antes se veían enormes
-    const h = 1.3 * ({ fx_ball: 0.3, fx_shh: 0.42, fx_flask: 0.3, fx_beam: 0.34, fx_bolt: 0.26, fx_tack: 0.16, fx_plane: 0.3 }[sprite] || 0.24);
+    this.fx.burst(from, (SHOT_FX[sprite] || SHOT_FX.fx_chalk).color, 4, 0.45);
     // el cactus estirado es el único disparo que alcanza a los voladores
     const antiAir = !!(plant.def.antiAir && plant.tallForm);
     // the turret turns to the nearest target in its three lanes; the shot slides into that lane
@@ -2018,16 +1922,14 @@ export class Game {
       row = [plant.r, plant.r - 1, plant.r + 1].find(rr => this._zInRow(t, rr)) ?? plant.r;
     }
     for (let i = 0; i < plant.multi; i++) {
-      const mesh = makeBillboard(sprite, h, { shadow: false });
+      const mesh = takeShot(sprite, SHOT_SIZE[sprite] || 0.4);
       mesh.position.copy(from);
       if (antiAir) mesh.position.y = 0.95;   // sale a la altura del globo
-      mesh.position.x -= i * 0.42; // el tren de disparos sale espaciado
-      this._face(mesh);
+      mesh.position.x -= i * 0.6; // el tren de disparos sale espaciado
       this.scene.add(mesh);
       this.projectiles.push({
         mesh, kind, dmg, shot: sprite, slow: plant.def.slow, slowDur: plant.slowDur, row, vx: plant.def.lanes3 ? 10 : 7, antiAir, any: !!plant.def.anyHeight, toZ: row !== plant.r ? rowZ(row) : null,
         pierce: plant.def.pierce || 0, burn: plant.def.burn || 0, hitSet: plant.def.pierce ? new Set() : null,
-        spin: !plant.def.pierce && kind !== 'frost',
       });
     }
   }
@@ -2039,6 +1941,8 @@ export class Game {
         const t = Math.min(pr.arc.t, 1);
         pr.mesh.position.lerpVectors(pr.arc.from, pr.arc.to, t);
         pr.mesh.position.y += Math.sin(t * Math.PI) * 1.6;
+        pr.mesh.userData.spin(dt);
+        pr.mesh.rotation.z = Math.cos(t * Math.PI) * 0.95;   // the trail follows the arc
         if (t >= 1) { this._explode(pr); pr.dead = true; }
         continue;
       }
@@ -2054,13 +1958,13 @@ export class Game {
           if (z.dying || z.flying || !this._zInRow(z, pr.row)) continue;
           if (z.mesh.position.x <= pr.mesh.position.x + 0.4) { z.charred = true; this._damageZombie(z, pr.dmg); }
         }
-        if (pr.mesh.position.x > COLS / 2 + 3) { pr.dead = true; this.scene.remove(pr.mesh); }
+        if (pr.mesh.position.x > COLS / 2 + 3) { pr.dead = true; dropShot(pr.mesh); }
         continue;
       }
       pr.mesh.position.x += pr.vx * dt;
       if (pr.toZ !== null && pr.toZ !== undefined) { const dz = pr.toZ - pr.mesh.position.z; pr.mesh.position.z += Math.sign(dz) * Math.min(Math.abs(dz), dt * 9); }
-      if (pr.spin) pr.mesh.userData.plane.rotation.z -= dt * 7;
-      if (pr.mesh.position.x > COLS / 2 + 2.5) { pr.dead = true; this.scene.remove(pr.mesh); continue; }
+      pr.mesh.userData.spin(dt);
+      if (pr.mesh.position.x > COLS / 2 + 2.5) { pr.dead = true; dropShot(pr.mesh); continue; }
       for (const z of this.zombies) {
         if (z.dying || z.emerge || !this._zInRow(z, pr.row)) continue;
         // Sólo el cactus estirado alcanza a los voladores; el resto los atraviesa
@@ -2086,12 +1990,12 @@ export class Game {
             if (pr.pierce > 0) continue;
           }
           pr.dead = true;
-          this.scene.remove(pr.mesh);
+          dropShot(pr.mesh);
           break;
         }
       }
     }
-    this.projectiles = this.projectiles.filter(p => !p.dead);
+    if (this.projectiles.some(p => p.dead)) this.projectiles = this.projectiles.filter(p => !p.dead);
   }
 
   _explode(pr) {
@@ -2104,19 +2008,20 @@ export class Game {
         if (pr.slow) z.slowUntil = this.time + (pr.slowDur || 3); // Winter Melon congela el grupo
       }
     }
-    this.scene.remove(pr.mesh);
+    dropShot(pr.mesh);
   }
 
   _damageZombie(z, dmg) {
     if (this.mode === 'boss' && dmg < 500) dmg *= 0.25;
     z.hp -= dmg;
     z.flash = 0.1;
+    if (dmg > 4) z.punch = 1;   // a tack mat pricks every frame: that is not a blow
     if (z.hp <= 0 && !z.dying) {
       z.dying = 0.0001;
       this.killed++;
       SFX.zombieDie();
-      this._burst(z.mesh.position.clone().add(new THREE.Vector3(0, 0.8, 0)), 0xfff2a0, 18);
-      this._flash(z.mesh.position.clone().add(new THREE.Vector3(0, 0.7, 0.1)), 'part_purple', 1.2);
+      this.fx.burst(_v.copy(z.mesh.position).setY(z.mesh.position.y + 0.8), 0xfff2a0, 16);
+      this.fx.pop(_v.setY(_v.y - 0.1), 0xb48cff, 1);
       if (Math.random() < 0.45) this._say(z, 'bye', 1.5);
     }
   }
@@ -2131,26 +2036,30 @@ export class Game {
     for (const z of this.zombies) {
       const plane = z.mesh.userData.plane;
       const mat = z.mesh.userData.mat;
+      const ufx = z.mesh.userData.fx;
       if (z.dying) {
         z.dying += dt;
-        mat.transparent = true;
+        const color = this.scenery?.gateMouth()?.color ?? 0x39e6ff;
+        if (!z.ashes && z.dying > (z.charred ? 0.12 : 0.26)) { z.ashes = true; ufx.disCol.value.set(color); this.fx.ashes(z.mesh.position, z.def.h, color); }
+        ufx.hit.value = Math.max(0, 0.6 - z.dying * 3);
         if (z.charred) {
           // The Megaphone: blown back out of the corridor, tumbling
           z.mesh.position.x += dt * 7;
           z.mesh.position.y += dt * 1.2;
           plane.rotation.z -= dt * 9;
-          mat.opacity = Math.max(1 - z.dying * 1.2, 0);
-          if (z.dying > 0.85) { this.scene.remove(z.mesh); z.remove = true; }
-          continue;
+          ufx.dis.value = Math.min(1, Math.max(0, (z.dying - 0.12) / 0.7));
+        } else {
+          // gives up: a hop, half a turn towards the way out, and it goes in neon ash
+          const u = Math.min(1, z.dying / 0.26);
+          z.mesh.userData.tick?.(dt, 'idle', 0, 0);
+          plane.rotation.z = 0;
+          z.mesh.rotation.y = u * u * Math.PI * 0.9;
+          z.mesh.position.y = (z.flying ? 0.55 : 0) + Math.sin(u * Math.PI) * 0.34;
+          const sq = u < 1 ? Math.sin(u * Math.PI) * 0.1 : 0;
+          z.mesh.scale.set(1 - sq, 1 + sq, 1 - sq);
+          ufx.dis.value = Math.min(1, Math.max(0, (z.dying - 0.26) / 0.62));
         }
-        // gives up: turns round, hops and fades away
-        z.mesh.userData.tick?.(dt, 'idle', 0, 0);
-        plane.rotation.z = 0;
-        z.mesh.rotation.y += dt * 9;
-        z.mesh.position.y += dt * (0.9 - z.dying * 2);
-        z.mesh.scale.setScalar(Math.max(1 - z.dying * 0.7, 0.2));
-        mat.opacity = Math.max(1 - z.dying * 1.25, 0);
-        if (z.dying > 0.8) { this.scene.remove(z.mesh); z.remove = true; }
+        if (z.dying > 0.9) { rest(z.mesh); z.remove = true; }
         continue;
       }
       if (z.emerge) {
@@ -2160,7 +2069,7 @@ export class Game {
         z.mesh.position.lerpVectors(e.from, e.to, k);
         z.mesh.position.y = Math.sin(u * Math.PI) * 0.55;
         z.mesh.scale.setScalar(u < 0.7 ? 0.05 + (u / 0.7) * 1.1 : 1.15 - ((u - 0.7) / 0.3) * 0.15);
-        mat.color.set(e.color).lerp(new THREE.Color(z.def.tint || 0xffffff), k * k);
+        mat.color.set(e.color).lerp(_white, k * k);
         z.mesh.userData.tick?.(dt * 1.6, 'walk', 0, 0);
         if ((e.drip -= dt) <= 0) { e.drip = 0.07; this.fx.drip(z.mesh.position.clone().setY(z.mesh.position.y + z.def.h * 0.6 * u), e.color); }
         if (u >= 1) { z.emerge = null; z.dripUntil = this.time + 1.1; z.mesh.scale.setScalar(1); }
@@ -2171,7 +2080,11 @@ export class Game {
       const slowed = this.time < z.slowUntil;
       if (slowed && !z.wasSlow && Math.random() < 0.25) this.fx.say(z.mesh, z.def.h, pickLine(COLD), 2);
       z.wasSlow = slowed;
-      mat.color.set(z.flash > 0 ? 0xff9a8a : slowed ? 0x9ac8ff : (z.def.tint || 0xffffff));
+      ufx.hit.value = z.flash * 4.5;
+      mat.color.set(slowed ? 0x9ac8ff : 0xffffff);
+      z.punch = Math.max(z.punch - dt * 6, 0);
+      const pk = Math.sin(z.punch * Math.PI);
+      z.mesh.scale.set(1 + pk * 0.07, 1 - pk * 0.08, 1 + pk * 0.07);
 
       const stunned = z.stunUntil > this.time;
       if (stunned) mat.color.set(0xfff6c0);
@@ -2209,7 +2122,8 @@ export class Game {
           z.eatTimer = 0.55;
           SFX.chomp();
           if (Math.random() < 0.06) this._say(z, 'eat');
-          this._burst(eating.mesh.position.clone().add(new THREE.Vector3(0, 0.5, 0)), 0xffffff, 5);
+          this.fx.burst(_v.copy(eating.mesh.position).setY(0.5), 0xffffff, 5);
+          eating.squash = Math.max(eating.squash || 0, 0.55);
         }
         eating.hp -= z.def.dmg * dt;
         if (eating.hp <= 0) this._removePlant(eating);
@@ -2218,7 +2132,7 @@ export class Game {
       } else {
         z.mesh.position.x -= speed * dt;
         const t = this.time * 4.6 + z.phase;
-        plane.rotation.z = Math.sin(t) * 0.035;
+        plane.rotation.z = Math.sin(t) * 0.035 - pk * 0.12;
         z.mesh.userData.tick?.(dt * (0.55 + speed * 2.2), 'walk', 0, 0);
         // los voladores flotan más alto y con vaivén suave
         z.mesh.position.y = z.flying ? 0.55 + Math.sin(t * 0.5) * 0.12 : Math.abs(Math.sin(t)) * 0.035;
@@ -2235,7 +2149,7 @@ export class Game {
         }
       }
     }
-    this.zombies = this.zombies.filter(z => !z.remove);
+    if (this.zombies.some(z => z.remove)) this.zombies = this.zombies.filter(z => !z.remove);
     // every few seconds one of them says something
     this.talkTimer = (this.talkTimer ?? 2.5) - dt;
     if (this.talkTimer <= 0) {
@@ -2263,19 +2177,21 @@ export class Game {
       if (!m.active) {
         if (m.used) continue;
         m.mesh.position.y = 0.06 + Math.sin(this.time * 2 + m.row) * 0.045;
-        m.mesh.userData.plane.rotation.z = Math.sin(this.time * 1.5 + m.row) * 0.12;
+        m.mesh.userData.flap(0.28 + Math.sin(this.time * 2.4 + m.row) * 0.16);
         continue;
       }
       m.mesh.position.x += 7.5 * dt;
       m.mesh.position.y = 0.15 + Math.abs(Math.sin(this.time * 14)) * 0.12;
-      m.mesh.userData.plane.rotation.z -= dt * 4;
+      m.mesh.userData.flap(0.35 + Math.sin(this.time * 34) * 0.6);
+      m.mesh.userData.plane.rotation.z = -0.22;
+      if ((m.trail = (m.trail || 0) - dt) <= 0) { m.trail = 0.03; this.fx.burst(m.mesh.position, 0xb48cff, 3, 0.4); }
       for (const z of this.zombies) {
         if (!z.dying && z.r === m.row && Math.abs(z.mesh.position.x - m.mesh.position.x) < 0.5) {
           this._damageZombie(z, 9999);
         }
       }
       if (m.mesh.position.x > COLS / 2 + 3) {
-        this.scene.remove(m.mesh);
+        this._dropBook(m.mesh);
         m.active = false;
         if (m.extra) this.mowers = this.mowers.filter(x => x !== m);
       }
@@ -2283,53 +2199,39 @@ export class Game {
   }
 
   _updateSuns(dt) {
+    let gone = false;
     for (const s of this.suns) {
       s.t += dt;
+      const u = s.mesh.userData;
       if (s.collected) {
-        s.mesh.position.lerp(new THREE.Vector3(-7, 7.5, -2), dt * 6);
-        s.mesh.scale.multiplyScalar(1 - dt * 2.2);
-        if (s.mesh.scale.x < 0.1) { this.scene.remove(s.mesh); s.remove = true; }
+        // flies to the counter in a curve, quicker and smaller as it gets there
+        const k = Math.min(1, s.t / 0.5), e = k * k * (2 - k);
+        s.mesh.position.lerpVectors(s.from, this._sunHome, e);
+        s.mesh.position.y += Math.sin(k * Math.PI) * 0.6;
+        s.mesh.scale.setScalar(1.1 - e * 0.8);
+        if (k >= 1) { dropIdea(s.mesh); s.remove = gone = true; }
         continue;
       }
-      if (s.mesh.position.y > s.targetY) s.mesh.position.y -= dt * (s.fromSky ? 1.1 : 2.2);
-      s.mesh.userData.plane.rotation.z += dt * 1.2;
-      s.mesh.scale.setScalar(1 + Math.sin(s.t * 4) * 0.07);
+      if (s.mesh.position.y > s.targetY) s.mesh.position.y = Math.max(s.targetY, s.mesh.position.y - dt * (s.fromSky ? 1.5 : 2.2));
+      u.body.rotation.y += dt * 1.6;
+      u.body.rotation.z = Math.sin(s.t * 1.7) * 0.14;
+      u.halo.material.opacity = 0.8 + Math.sin(s.t * 4) * 0.2;
       s.life -= dt;
-      if (s.life <= 0) {
-        s.mesh.scale.multiplyScalar(1 - dt * 4);
-        if (s.mesh.scale.x < 0.1) { this.scene.remove(s.mesh); s.remove = true; }
-      }
+      // blinks before it goes out
+      if (s.life < 2.5 && s.life > 0) u.halo.material.opacity *= Math.sin(s.life * 14) > 0 ? 1 : 0.35;
+      s.mesh.scale.setScalar(s.life <= 0 ? Math.max(0.01, s.mesh.scale.x * (1 - dt * 6)) : Math.min(1, s.t * 5) * (1 + Math.sin(s.t * 4) * 0.05));
+      if (s.life <= 0 && s.mesh.scale.x < 0.1) { dropIdea(s.mesh); s.remove = gone = true; }
     }
-    this.suns = this.suns.filter(s => !s.remove);
+    if (gone) this.suns = this.suns.filter(s => !s.remove);
   }
 
-  _updateParticles(dt) {
-    for (const p of this.particles) {
-      p.life -= dt;
-      const pos = p.points.geometry.attributes.position;
-      for (let i = 0; i < p.vels.length; i++) {
-        p.vels[i].y -= dt * 6;
-        pos.array[i * 3] += p.vels[i].x * dt;
-        pos.array[i * 3 + 1] += p.vels[i].y * dt;
-        pos.array[i * 3 + 2] += p.vels[i].z * dt;
-      }
-      pos.needsUpdate = true;
-      p.points.material.opacity = Math.max(p.life / p.maxLife, 0);
-      if (p.life <= 0) { this.scene.remove(p.points); p.remove = true; }
-    }
-    this.particles = this.particles.filter(p => !p.remove);
-  }
-
-  _updateFlashes(dt) {
-    for (const f of this.flashes) {
-      f.t += dt * 2.6;
-      const s = 0.3 + (f.maxScale - 0.3) * Math.min(f.t, 1);
-      f.mesh.scale.setScalar(s);
-      f.mesh.userData.mat.opacity = Math.max(1 - f.t, 0);
-      f.mesh.userData.mat.transparent = true;
-      if (f.t >= 1) { this.scene.remove(f.mesh); f.remove = true; }
-    }
-    this.flashes = this.flashes.filter(f => !f.remove);
+  // Life bars only over those who have lost some: a clean board stays clean.
+  _updateBars() {
+    const b = this.bars;
+    b.begin();
+    for (const p of this.plants) if (p.hp < p.maxHp * 0.98) b.put(p.mesh.position.x, p.def.h + 0.16, p.mesh.position.z, p.hp / p.maxHp, false);
+    for (const z of this.zombies) if (!z.dying && !z.emerge && z.hp < z.maxHp * 0.98) b.put(z.mesh.position.x, z.mesh.position.y + z.def.h + 0.1, z.mesh.position.z, z.hp / z.maxHp, true, z.def.boss ? 1.3 : 0.62);
+    b.end();
   }
 
   _updateCooldowns(dt) {

@@ -8,7 +8,7 @@
    Everything is pooled and capped so a crowded lane costs the same as a quiet one. */
 import * as THREE from 'three';
 
-type Tick = (u: number, dt: number) => void;
+type Tick = (u: number, dt: number) => boolean | void;   // true: finished early
 interface Item { obj: THREE.Object3D; t: number; dur: number; tick: Tick; pool?: THREE.Object3D[]; parent: THREE.Object3D }
 
 const canvas = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -96,6 +96,55 @@ export const SHOT_FX: Record<string, { color: number; style: 'dust' | 'ice' | 'f
   fx_plane: { color: 0xffffff, style: 'dust' }, fx_spark: { color: 0xb48cff, style: 'bolt' },
 };
 
+/* ---------- loose particles: every burst of the match lives in one buffer, moved by the GPU ---------- */
+const MOTES = 1400;
+class Motes {
+  readonly points: THREE.Points;
+  private head = 0;
+  private time = { value: 0 };
+  private a: Record<'position' | 'vel' | 'col' | 'life', THREE.BufferAttribute>;
+  private c = new THREE.Color();
+  constructor(readonly scale: { value: number }) {
+    const g = new THREE.BufferGeometry(), at = (n: number) => { const b = new THREE.BufferAttribute(new Float32Array(MOTES * n), n); b.setUsage(THREE.DynamicDrawUsage); return b; };
+    this.a = { position: at(3), vel: at(3), col: at(3), life: at(4) };
+    for (const k in this.a) g.setAttribute(k, this.a[k as 'vel']);
+    this.points = new THREE.Points(g, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      uniforms: { t: this.time, k: this.scale },
+      vertexShader: `attribute vec3 vel, col; attribute vec4 life; uniform float t, k; varying vec3 c; varying float a;
+        void main(){                       // life: birth, duration, size, gravity
+          float s = t - life.x, u = s / max(life.y, 1e-3);
+          vec3 p = position + vel * s * (1.0 - 0.28 * u); p.y -= 0.5 * life.w * s * s;
+          if (p.y < 0.04) p.y = 0.04 + abs(p.y - 0.04) * 0.25;
+          a = (u < 0.0 || u > 1.0 || life.y <= 0.0) ? 0.0 : 1.0 - u * u;
+          c = col * a;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = a > 0.0 ? projectionMatrix * mv : vec4(2.0, 2.0, 2.0, 1.0);
+          gl_PointSize = life.z * (0.4 + 0.6 * a) * k / -mv.z;
+        }`,
+      fragmentShader: 'varying vec3 c; varying float a; void main(){ vec2 q = gl_PointCoord * 2.0 - 1.0; float r = dot(q, q); if (r > 1.0) discard; float g = 1.0 - r; gl_FragColor = vec4(c * g * g * 2.2, g * a); }',
+    }));
+    this.points.frustumCulled = false; this.points.renderOrder = 29;
+  }
+  emit(x: number, y: number, z: number, vx: number, vy: number, vz: number, color: number, gain: number, dur: number, size: number, grav: number) {
+    const i = this.head; this.head = (i + 1) % MOTES;
+    this.a.position.setXYZ(i, x, y, z); this.a.vel.setXYZ(i, vx, vy, vz);
+    this.c.set(color).multiplyScalar(gain); this.a.col.setXYZ(i, this.c.r, this.c.g, this.c.b);
+    this.a.life.setXYZW(i, this.time.value, dur, size, grav);
+    this.dirty(i);
+  }
+  private lo = MOTES; private hi = -1;
+  private dirty(i: number) { if (i < this.lo) this.lo = i; if (i > this.hi) this.hi = i; }
+  update(dt: number) {
+    this.time.value += dt;
+    if (this.hi < 0) return;
+    for (const k in this.a) { const b = this.a[k as 'vel']; b.clearUpdateRanges(); b.addUpdateRange(this.lo * b.itemSize, (this.hi - this.lo + 1) * b.itemSize); b.needsUpdate = true; }
+    this.lo = MOTES; this.hi = -1;
+  }
+  clear() { this.a.life.array.fill(0); this.lo = 0; this.hi = MOTES - 1; }
+  dispose() { this.points.geometry.dispose(); (this.points.material as THREE.Material).dispose(); }
+}
+
 const WORDS = ['BOOM!', 'BAM!', 'POW!', 'KA-BOOM!', 'WHAM!', 'CRASH!', 'BANG!'];
 const HOT = (c: number, k: number) => new THREE.Color(c).multiplyScalar(k);
 
@@ -112,12 +161,17 @@ export class Fx {
   private gooGeo = new THREE.SphereGeometry(1, 10, 8);
   private quad = new THREE.PlaneGeometry(1, 1);
   private sparks = 0;
+  private motes: Motes;
+  /** Pixels per world unit at distance 1 (the game sets it with the screen size). */
+  readonly pointScale = { value: 900 };
   /** Lower on slow devices: fewer particles per effect. */
   detail = 1;
 
   constructor(private scene: THREE.Scene) {
     textures();
     scene.add(this.group);
+    this.motes = new Motes(this.pointScale);
+    this.group.add(this.motes.points);
     // Two lights that are always in the scene (intensity 0): flashing them never recompiles a shader.
     for (let i = 0; i < 2; i++) {
       const l = new THREE.PointLight(0xffffff, 0, 7, 1.8);
@@ -235,7 +289,7 @@ export class Fx {
   /** A rolling fireball: white-hot core that cools to orange, then to soot, as it swells and rises. */
   private fireball(pos: THREE.Vector3, color: number, size: number, dur = 0.55) {
     const n = Math.max(3, Math.round(6 * this.detail));
-    const hot = new THREE.Color(0xfff6d8), mid = new THREE.Color(color), cold = new THREE.Color(0x2a1a22);
+    const hot = new THREE.Color(0xfff6d8), mid = new THREE.Color(color), cold = new THREE.Color(0x2a1a22), tmp = new THREE.Color();
     for (let i = 0; i < n; i++) {
       const s = this.sprite(TEX!.smoke, true, 'fire'), a = Math.random() * Math.PI * 2, r = Math.random() * size * 0.28;
       const ox = Math.cos(a) * r, oy = Math.random() * size * 0.2, oz = Math.sin(a) * r * 0.5, rot = Math.random() * 6, sp = (Math.random() - 0.5) * 2;
@@ -246,9 +300,9 @@ export class Fx {
         s.position.x += ox * dt * 1.6; s.position.z += oz * dt * 1.6;
         s.scale.setScalar(size * k * (0.35 + Math.sqrt(u) * 0.95));
         s.material.rotation = rot + sp * u;
-        const c = u < 0.35 ? hot.clone().lerp(mid, u / 0.35) : mid.clone().lerp(cold, (u - 0.35) / 0.65);
-        s.material.color.copy(c).multiplyScalar(u < 0.5 ? 1.5 : 0.8);
-        s.material.opacity = u < 0.1 ? u / 0.1 : (1 - u) * (1 - u);
+        const c = u < 0.35 ? tmp.copy(hot).lerp(mid, u / 0.35) : tmp.copy(mid).lerp(cold, (u - 0.35) / 0.65);
+        s.material.color.copy(c).multiplyScalar(u < 0.5 ? 0.85 : 0.6);
+        s.material.opacity = 0.8 * (u < 0.1 ? u / 0.1 : (1 - u) * (1 - u));
       }, 'fire');
     }
   }
@@ -292,6 +346,44 @@ export class Fx {
 
   /* ------------------------------------------------------------------ the effects */
 
+  /** A handful of glowing bits thrown from a point (planting, bites, someone giving up). */
+  burst(pos: THREE.Vector3, color: number, n = 12, speed = 1) {
+    n = Math.max(3, Math.round(n * (0.4 + 0.6 * this.detail)));
+    for (let i = 0; i < n; i++) this.motes.emit(pos.x, pos.y, pos.z, (Math.random() - 0.5) * 3.4 * speed, (Math.random() * 3 + 1) * speed, (Math.random() - 0.5) * 3.4 * speed, i % 4 ? color : 0xffffff, 1.5, 0.45 + Math.random() * 0.45, 0.05 + Math.random() * 0.07, 7);
+  }
+
+  /** A small pop of light: someone arrives, a volley leaves. */
+  pop(pos: THREE.Vector3, color: number, size = 1) {
+    this.flash(pos, color, 1.2 * size, 0.28, 1.6);
+    this.ring(pos, color, 1.3 * size, 0.34);
+  }
+
+  /** Runs every effect once, tiny and unseen, so nothing has to be built in the middle of a match. */
+  warm(at: THREE.Vector3, anchor: THREE.Object3D) {
+    const shake = this.shake;
+    for (const k of Object.keys(SHOT_FX)) this.impact(at, k, 0.05);
+    this.explosion(at, 1, 0xffa040); this.bellBlast(at, []); this.ooze(at, at, 0x39e6ff); this.land(at, 0xffffff); this.sparkle(at, 0xffffff);
+    this.wave(at, 0xffffff, 0.1); this.chain([at, at.clone().addScalar(0.1)], 0xffffff); this.say(anchor, 0.1, 'Hi!', 1);
+    this.update(0.02);
+    this.shake = shake;
+  }
+
+  /** Someone gives up: neon ash that peels off the body from the feet up and floats away. */
+  ashes(pos: THREE.Vector3, height: number, color: number) {
+    const n = Math.round(10 + 34 * this.detail);
+    for (let i = 0; i < n; i++) {
+      const u = Math.random(), a = Math.random() * 6.28, r = 0.1 + Math.random() * 0.2;
+      this.motes.emit(pos.x + Math.cos(a) * r, pos.y + u * height, pos.z + Math.sin(a) * r, 0.35 + (Math.random() - 0.5) * 0.9, 0.5 + Math.random() * 1.3, (Math.random() - 0.5) * 0.7, i % 5 ? color : 0xffffff, 1.7, 0.6 + u * 0.5 + Math.random() * 0.5, 0.045 + Math.random() * 0.06, -0.5);
+    }
+  }
+
+  /** A defender lands on its tile: a ring of dust on the floor. */
+  land(pos: THREE.Vector3, color: number) {
+    this.floorRing(pos, color, 1.7, 0.42);
+    this.puffs(pos.clone().setY(0.12), 0xcfc4e6, 4, 0.55, 0.6, 0.25, 0.4);
+    this.burst(pos.clone().setY(0.2), color, 14, 0.9);
+  }
+
   /** A projectile lands on someone. */
   impact(pos: THREE.Vector3, shot: string, power = 1) {
     const f = SHOT_FX[shot] ?? SHOT_FX.fx_chalk, c = f.color, p = pos.clone();
@@ -299,7 +391,7 @@ export class Fx {
     this.star(p, c, 0.62 * power);
     this.flash(p, c, 0.9 * power, 0.16);
     // the heavier hit: a white core, a crack of light across the impact and a small shock ring
-    this.flash(p, 0xffffff, 0.45 * power, 0.08, 2.6);
+    this.flash(p, 0xffffff, 0.4 * power, 0.08, 1.8);
     this.star(p, 0xffffff, 0.38 * power, 0.12);
     this.ring(p, c, 0.7 * power, 0.2);
     if (Math.random() < 0.5) this.floorRing(p, c, 0.9 * power, 0.32);
@@ -317,9 +409,9 @@ export class Fx {
   /** A blast: lobbed shots, the bell, the megaphone's lane, a pop quiz going off. */
   explosion(pos: THREE.Vector3, radius = 1, color = 0xffa040, word = true) {
     const p = pos.clone(); p.y = Math.max(p.y, 0.45);
-    this.flash(p, color, 2.6 * radius, 0.34, 3);
-    this.flash(p, 0xffffff, 1.3 * radius, 0.16, 3);
-    this.star(p, color, 1.7 * radius, 0.36);
+    this.flash(p, color, 2.1 * radius, 0.26, 1.5);
+    this.flash(p, 0xffffff, 0.95 * radius, 0.12, 1.8);
+    this.star(p, color, 1.5 * radius, 0.3);
     this.ring(p, color, 2.2 * radius, 0.42);
     this.floorRing(p, color, 3.4 * radius, 0.6);
     this.streaks(p, color, 16, 4.6, 0.65, TEX!.spark, 9, 0.3);
@@ -463,16 +555,19 @@ export class Fx {
     const b = this.bubbleFor(text);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: b.t, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false }));
     s.center.set(0.32, 0); s.renderOrder = 50;
-    const k = 0.0042, w = b.w * k, h = b.h * k, wp = new THREE.Vector3();
+    const k = 0.0042, w = b.w * k, h = b.h * k, wp = new THREE.Vector3(), life = anchor.userData.life;
     this.bubbles.set(anchor, s);
     // In the scene, not parented: the character may spin or shrink without dragging the bubble.
     this.add(s, dur, (u) => {
+      // the character left the board (its model may already be someone else's)
+      if (!anchor.parent || anchor.userData.life !== life) { if (this.bubbles.get(anchor) === s) this.bubbles.delete(anchor); s.material.dispose(); return true; }
       anchor.getWorldPosition(wp);
       s.position.set(wp.x + 0.05, wp.y + height + 0.08 + Math.sin(u * 9) * 0.015, wp.z + 0.05);
       const pop = u < 0.09 ? (u / 0.09) * 1.15 : u < 0.14 ? 1.15 - ((u - 0.09) / 0.05) * 0.15 : 1;
       s.scale.set(w * pop, h * pop, 1);
       s.material.opacity = u < 0.86 ? 1 : 1 - (u - 0.86) / 0.14;
-      if (u >= 1 || !anchor.parent) { this.bubbles.delete(anchor); s.material.dispose(); }
+      if (u >= 1) { this.bubbles.delete(anchor); s.material.dispose(); }
+      return false;
     });
     return true;
   }
@@ -549,29 +644,35 @@ export class Fx {
       l.l.intensity = l.peak * (u < 0.15 ? u / 0.15 : (1 - u) * (1 - u));
     }
     this.shake = this.shake < 0.002 ? 0 : this.shake * Math.exp(-dt * 9);
-    const keep: Item[] = [];
-    for (const it of this.items) {
+    this.motes.update(dt);
+    // effects may start others while they run: those are appended and get their turn next frame
+    const list = this.items, n = list.length;
+    let k = 0;
+    for (let i = 0; i < n; i++) {
+      const it = list[i]!;
       it.t += dt;
       const u = Math.min(1, it.t / it.dur);
-      it.tick(u, dt);
-      if (u >= 1) {
+      const over = it.tick(u, dt) === true;
+      if (u >= 1 || over) {
         it.parent.remove(it.obj);
         if (it.pool && it.pool.length < 90) { it.obj.visible = false; it.pool.push(it.obj); }
-      } else keep.push(it);
+      } else list[k++] = it;
     }
-    this.items = keep;
+    for (let i = n; i < list.length; i++) list[k++] = list[i]!;
+    list.length = k;
   }
 
   /** Everything off the stage (a new battle starts). */
   clear() {
     for (const it of this.items) it.parent.remove(it.obj);
-    this.items = []; this.bubbles.clear(); this.sparks = 0; this.shake = 0;
+    this.items = []; this.bubbles.clear(); this.sparks = 0; this.shake = 0; this.motes.clear();
     for (const l of this.lights) { l.t = l.dur; l.l.intensity = 0; }
   }
 
   dispose() {
     this.clear();
     this.scene.remove(this.group);
+    this.motes.dispose();
     for (const p of Object.values(this.pools)) for (const o of p) { const m = (o as THREE.Mesh).material as THREE.Material | undefined; m?.dispose(); }
     for (const b of this.bubbleTex.values()) b.t.dispose();
     for (const t of this.wordTex.values()) t.dispose();

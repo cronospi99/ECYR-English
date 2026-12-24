@@ -1,0 +1,64 @@
+# Temporal: capturas y medidas de Language Defenders. Nunca va a main.
+name: ld-shots
+on:
+  push:
+    branches: ['claude/ld-shots', 'claude/ld-shots-before', 'claude/ld-prof']
+permissions:
+  contents: write
+concurrency:
+  group: ld-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{n: p, g: prof, t: "", menu: ""}, {n: q, g: metrics, t: "", menu: ""}, {n: r, g: models, t: "", menu: ""}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node ld-shots.mjs
+        continue-on-error: true
+        env:
+          GROUP: ${{ matrix.g }}
+          THEMES: ${{ matrix.t }}
+          MENU: ${{ matrix.menu }}
+      - name: subir
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out
+          git init -q -b s && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -q -m "capturas ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" s:refs/heads/${{ github.ref_name }}-${{ matrix.n }}
+  check:
+    if: github.ref_name != 'claude/ld-prof'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node scripts/test-defenders-prea1.mjs
+        continue-on-error: true
+  play:
+    if: github.ref_name != 'claude/ld-prof'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/defenders.spec.ts --project=${{ matrix.p }} --retries=0 --reporter=line

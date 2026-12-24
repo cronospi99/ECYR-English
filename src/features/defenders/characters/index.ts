@@ -8,13 +8,15 @@ import { environment } from '../look';
 export const isCharacter = (name: string) => name in CAST;
 
 /** Character standing on the ground, `height` world units tall, with a soft contact shadow. */
-export function makeCharacter(name: string, height: number, shadow = true, cell = 1.3): THREE.Group {
+export function makeCharacter(name: string, height: number, shadow = true, cell = CELL): THREE.Group {
   const g = build(name, height, cell);
   if (shadow) g.add(blobShadow(height * 0.85, height * 0.5));
   return g;
 }
 
-/** `cell` scales the sculpt's mesh density: 1 for close-ups, 1.3 for the board. */
+/** `cell` scales the sculpt's mesh density. Portraits and board share one, so a character is sculpted
+ *  once, while the game loads, and never in the middle of a wave. */
+const CELL = 1.45;
 function build(name: string, height: number, cell: number): THREE.Group {
   Builder.key = name;
   QUALITY.cell = cell;
@@ -44,13 +46,14 @@ export function renderPortraits(size = 256): void {
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
   const box = new THREE.Box3(), c = new THREE.Vector3(), s = new THREE.Vector3();
   for (const name of Object.keys(CAST)) {
-    const g = build(name, 1, 1);
+    const g = build(name, 1, CELL);
     // portraits look at the viewer a little more than the board pose does
     const u = g.userData;
     (u.rig.parts.turn as THREE.Group).rotation.y = Math.sign(u.baseYaw as number) * 0.5;
     scene.add(g);
+    u.tick(0);
     g.updateMatrixWorld(true);
-    box.setFromObject(g); box.getCenter(c); box.getSize(s);
+    u.bounds(box); box.getCenter(c); box.getSize(s);
     const r = Math.max(s.x, s.y, s.z) * 0.42 + 0.04;
     const d = r / Math.tan((cam.fov * Math.PI) / 360);
     cam.position.set(c.x + d * 0.12, c.y + d * 0.2, c.z + d);
