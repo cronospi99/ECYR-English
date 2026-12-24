@@ -27,8 +27,9 @@ Sin pasos en Supabase.
     buscador y filtros, más adjetivos y adverbios, y Verb Lab con 2.026
     verbos. Las escenas de las preposiciones son dibujos SVG.
   • Reading y Listening se pueden recorrer por unidad, con el tema de
-    gramática que practica cada texto. Hay 110 textos nuevos (61 lecturas
-    y 49 audios): cada unidad tiene al menos 4 lecturas y 4 audios.
+    gramática que practica cada texto. Hay 127 textos nuevos (71 lecturas
+    y 56 audios): todos los temas de gramática del curso tienen al menos
+    una lectura y un audio.
   • Taxi Rush: grabadas las voces del conductor y los cinco pasajeros.
     Todavía no suenan en el juego.
 

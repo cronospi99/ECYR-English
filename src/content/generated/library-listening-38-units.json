@@ -1,0 +1,1032 @@
+[
+  {
+    "id": "l4-a1-a-lamp-for-my-desk",
+    "title": "A Lamp for My Room",
+    "level": "A1",
+    "kind": "shop conversation",
+    "topic": "Buying a lamp",
+    "focus": "Articles: a, an and the",
+    "emoji": "💡",
+    "unit": 3,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Shop assistant",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Hana",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Hello. Can I help you?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, please. I need a lamp and a chair for my room."
+      },
+      {
+        "s": 0,
+        "text": "We have a red lamp and a green lamp."
+      },
+      {
+        "s": 1,
+        "text": "How much is the red lamp?"
+      },
+      {
+        "s": 0,
+        "text": "It's twenty pounds. The green one is twelve."
+      },
+      {
+        "s": 1,
+        "text": "The green one is cheaper. And what's that? Is it an umbrella?"
+      },
+      {
+        "s": 0,
+        "text": "No, it isn't. It's a very old lamp!"
+      },
+      {
+        "s": 1,
+        "text": "Wow. OK, the green lamp, please. Now, a chair."
+      },
+      {
+        "s": 0,
+        "text": "There's a chair near the window. Try it."
+      },
+      {
+        "s": 1,
+        "text": "Oh, the chair is very comfortable. Is it expensive?"
+      },
+      {
+        "s": 0,
+        "text": "It's forty pounds."
+      },
+      {
+        "s": 1,
+        "text": "Hmm. Just the lamp today, thank you."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does Hana need for her room?",
+        "options": [
+          "A lamp and a table",
+          "A chair and a desk",
+          "A lamp and a chair",
+          "A bed and a lamp"
+        ],
+        "answer": 2,
+        "explain_es": "Hana dice: 'I need a lamp and a chair for my room'."
+      },
+      {
+        "type": "mc",
+        "q": "How much is the green lamp?",
+        "options": [
+          "Twelve pounds",
+          "Twenty pounds",
+          "Forty pounds",
+          "Two pounds"
+        ],
+        "answer": 0,
+        "explain_es": "El vendedor dice: 'The green one is twelve'."
+      },
+      {
+        "type": "mc",
+        "q": "Hana asks, 'How much is the red lamp?' Why does she say 'the'?",
+        "options": [
+          "The shop has no other lamps",
+          "They already know which lamp it is",
+          "The word 'lamp' always needs 'the'",
+          "She has that lamp at home"
+        ],
+        "answer": 1,
+        "explain_es": "Primero el vendedor menciona 'a red lamp'; después ya se sabe cuál es: 'the red lamp'."
+      },
+      {
+        "type": "tf",
+        "q": "Hana thinks the chair is comfortable.",
+        "answer": "T",
+        "explain_es": "Hana dice: 'the chair is very comfortable'."
+      },
+      {
+        "type": "tf",
+        "q": "Hana buys the chair today.",
+        "answer": "F",
+        "explain_es": "Falso: dice 'Just the lamp today'."
+      },
+      {
+        "type": "gap",
+        "q": "The chair is near the ____.",
+        "answer": "window",
+        "explain_es": "'There's a chair near the window.'"
+      }
+    ],
+    "dictation": [
+      "I need a lamp and a chair for my room.",
+      "How much is the red lamp?"
+    ],
+    "ev": [
+      "I need a lamp and a chair for my room.",
+      "How much is the red lamp?",
+      "Is it an umbrella?"
+    ]
+  },
+  {
+    "id": "l4-a1-who-is-singing-tonight",
+    "title": "Which One Is Your Sister?",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "At a choir concert",
+    "focus": "Identifying people with -ing phrases",
+    "emoji": "🎶",
+    "unit": 9,
+    "grammar": [
+      1
+    ],
+    "speakers": [
+      {
+        "name": "Leo",
+        "voice": "male",
+        "accent": "us"
+      },
+      {
+        "name": "Priya",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "There are a lot of people on the stage! Which one is your sister?"
+      },
+      {
+        "s": 1,
+        "text": "She's the girl holding the blue book."
+      },
+      {
+        "s": 0,
+        "text": "The tall girl with long black hair?"
+      },
+      {
+        "s": 1,
+        "text": "No, she's short. She's got curly hair."
+      },
+      {
+        "s": 0,
+        "text": "Oh, I see her. And who's the man sitting at the piano?"
+      },
+      {
+        "s": 1,
+        "text": "That's Mr Cole, our music teacher."
+      },
+      {
+        "s": 0,
+        "text": "What's he like?"
+      },
+      {
+        "s": 1,
+        "text": "He's very kind and very funny."
+      },
+      {
+        "s": 0,
+        "text": "And the woman wearing a yellow dress?"
+      },
+      {
+        "s": 1,
+        "text": "That's my mum! She helps with the concert."
+      },
+      {
+        "s": 0,
+        "text": "She looks like you."
+      },
+      {
+        "s": 1,
+        "text": "Everyone says that. Sh! They're starting."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Which girl is Priya's sister?",
+        "options": [
+          "The tall girl holding some flowers",
+          "The short girl holding a blue book",
+          "The short girl sitting at the piano",
+          "The tall girl wearing a yellow dress"
+        ],
+        "answer": 1,
+        "explain_es": "Priya dice: 'She's the girl holding the blue book' y 'she's short'."
+      },
+      {
+        "type": "tf",
+        "q": "Priya's sister has got curly hair.",
+        "answer": "T",
+        "explain_es": "Priya dice: 'She's got curly hair'."
+      },
+      {
+        "type": "mc",
+        "q": "Who is the man sitting at the piano?",
+        "options": [
+          "Priya's dad",
+          "Leo's uncle",
+          "A school cook",
+          "A music teacher"
+        ],
+        "answer": 3,
+        "explain_es": "'That's Mr Cole, our music teacher.'"
+      },
+      {
+        "type": "mc",
+        "q": "Leo asks, 'What's he like?' What does he want to know?",
+        "options": [
+          "What kind of person Mr Cole is",
+          "What food Mr Cole enjoys",
+          "Which person Mr Cole looks like",
+          "What Mr Cole is doing now"
+        ],
+        "answer": 0,
+        "explain_es": "'What's he like?' pregunta por la forma de ser; la respuesta es 'kind and funny'."
+      },
+      {
+        "type": "tf",
+        "q": "The woman in the yellow dress is Priya's teacher.",
+        "answer": "F",
+        "explain_es": "Falso: es su madre ('That's my mum!')."
+      },
+      {
+        "type": "gap",
+        "q": "Leo says the woman ____ like Priya.",
+        "answer": "looks",
+        "explain_es": "'She looks like you.'"
+      }
+    ],
+    "dictation": [
+      "She's the girl holding the blue book.",
+      "She looks like you."
+    ],
+    "ev": [
+      "She's the girl holding the blue book.",
+      "who's the man sitting at the piano?",
+      "And the woman wearing a yellow dress?"
+    ]
+  },
+  {
+    "id": "l4-a1-jobs-for-the-class-garden",
+    "title": "Jobs for the Class Garden",
+    "level": "A1",
+    "kind": "dialogue",
+    "topic": "Choosing garden jobs",
+    "focus": "Like, love, hate + -ing",
+    "emoji": "🌱",
+    "unit": 13,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Ms Reid",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Omar",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Omar, we need help in the class garden. Do you like digging?"
+      },
+      {
+        "s": 1,
+        "text": "Not really, Miss. I don't like getting dirty."
+      },
+      {
+        "s": 0,
+        "text": "OK. What about watering the plants?"
+      },
+      {
+        "s": 1,
+        "text": "I don't mind watering. But I hate carrying the big can."
+      },
+      {
+        "s": 0,
+        "text": "It is heavy. Well, what do you enjoy doing?"
+      },
+      {
+        "s": 1,
+        "text": "I love drawing. And I like writing names."
+      },
+      {
+        "s": 0,
+        "text": "Great! Could you make signs for the plants?"
+      },
+      {
+        "s": 1,
+        "text": "Of course! No problem. Can Mia help me? She loves painting."
+      },
+      {
+        "s": 0,
+        "text": "Actually, Mia likes digging too."
+      },
+      {
+        "s": 1,
+        "text": "Really? So she can dig and then paint!"
+      },
+      {
+        "s": 0,
+        "text": "Good idea. Can you ask her, please?"
+      },
+      {
+        "s": 1,
+        "text": "Yes, Miss."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Omar say no to digging?",
+        "options": [
+          "He has no time today",
+          "He doesn't like getting dirty",
+          "He hasn't got any boots",
+          "He did it all last week"
+        ],
+        "answer": 1,
+        "explain_es": "Omar dice: 'I don't like getting dirty'."
+      },
+      {
+        "type": "mc",
+        "q": "Omar says, 'I don't mind watering.' What does he mean?",
+        "options": [
+          "He loves it very much",
+          "He forgets to do it",
+          "It is OK for him",
+          "He never does it"
+        ],
+        "answer": 2,
+        "explain_es": "'I don't mind + -ing' significa que no le molesta."
+      },
+      {
+        "type": "tf",
+        "q": "Omar likes carrying the big watering can.",
+        "answer": "F",
+        "explain_es": "Falso: dice 'I hate carrying the big can'."
+      },
+      {
+        "type": "mc",
+        "q": "What job does Ms Reid give Omar?",
+        "options": [
+          "Making signs for the plants",
+          "Cleaning the garden tools",
+          "Buying seeds for the class",
+          "Watering the plants every day"
+        ],
+        "answer": 0,
+        "explain_es": "'Could you make signs for the plants?'"
+      },
+      {
+        "type": "tf",
+        "q": "Mia likes digging.",
+        "answer": "T",
+        "explain_es": "Ms Reid dice: 'Mia likes digging too'."
+      },
+      {
+        "type": "gap",
+        "q": "Omar says that Mia loves ____.",
+        "answer": "painting",
+        "explain_es": "'She loves painting.'"
+      }
+    ],
+    "dictation": [
+      "I don't like getting dirty.",
+      "What do you enjoy doing?"
+    ],
+    "ev": [
+      "I don't like getting dirty.",
+      "I don't mind watering. But I hate carrying the big can.",
+      "I love drawing. And I like writing names."
+    ]
+  },
+  {
+    "id": "l4-a2-in-the-pottery-room",
+    "title": "What the Kiln Does",
+    "level": "A2",
+    "kind": "dialogue",
+    "topic": "A first pottery class",
+    "focus": "Zero conditional",
+    "emoji": "🏺",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Mr Haddad",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Ella",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Before you start, Ella, let me tell you about clay. If you leave it in the open air, it gets hard."
+      },
+      {
+        "s": 1,
+        "text": "How quickly?"
+      },
+      {
+        "s": 0,
+        "text": "It depends. If the room is warm, a small cup dries in two days."
+      },
+      {
+        "s": 1,
+        "text": "And if I want to finish it next week?"
+      },
+      {
+        "s": 0,
+        "text": "Put it in a plastic bag. It stays soft if the air can't get in."
+      },
+      {
+        "s": 1,
+        "text": "OK. What's that big metal box?"
+      },
+      {
+        "s": 0,
+        "text": "That's the kiln. It's a very hot oven. When the red light is on, we don't touch the door."
+      },
+      {
+        "s": 1,
+        "text": "Never?"
+      },
+      {
+        "s": 0,
+        "text": "Never. And one more thing. If a pot has air inside the clay, it sometimes breaks in the kiln."
+      },
+      {
+        "s": 1,
+        "text": "Oh no! How do I stop that?"
+      },
+      {
+        "s": 0,
+        "text": "You press the clay hard on the table, again and again."
+      },
+      {
+        "s": 1,
+        "text": "Good. I've had a bad day, so I'm happy to hit something."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What happens to clay in the open air?",
+        "options": [
+          "It becomes softer",
+          "It changes colour",
+          "It becomes hard",
+          "It breaks at once"
+        ],
+        "answer": 2,
+        "explain_es": "'If you leave it in the open air, it gets hard.'"
+      },
+      {
+        "type": "mc",
+        "q": "How can Ella keep her cup soft until next week?",
+        "options": [
+          "By putting it in a plastic bag",
+          "By leaving it in a warm room",
+          "By putting it inside the kiln",
+          "By pressing it on the table"
+        ],
+        "answer": 0,
+        "explain_es": "'Put it in a plastic bag. It stays soft if the air can't get in.'"
+      },
+      {
+        "type": "tf",
+        "q": "'When the red light is on, we don't touch the door' is a rule for every time the light is on.",
+        "answer": "T",
+        "explain_es": "Verdadero: condicional cero con 'when', una regla que vale siempre."
+      },
+      {
+        "type": "tf",
+        "q": "A small cup needs about a week to dry in a warm room.",
+        "answer": "F",
+        "explain_es": "Falso: 'a small cup dries in two days'."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Mr Haddad tell Ella to press the clay again and again?",
+        "options": [
+          "To give the pot a nicer shape",
+          "To make the clay dry faster",
+          "To warm the clay with her hands",
+          "To stop the pot breaking later"
+        ],
+        "answer": 3,
+        "explain_es": "Así se saca el aire, que puede romper la pieza en el horno."
+      },
+      {
+        "type": "gap",
+        "q": "The big metal box is called a ____.",
+        "answer": "kiln",
+        "explain_es": "'That's the kiln. It's a very hot oven.'"
+      }
+    ],
+    "dictation": [
+      "If you leave it in the open air, it gets hard.",
+      "When the red light is on, we don't touch the door."
+    ],
+    "ev": [
+      "If you leave it in the open air, it gets hard.",
+      "If the room is warm, a small cup dries in two days.",
+      "If a pot has air inside the clay, it sometimes breaks in the kiln."
+    ]
+  },
+  {
+    "id": "l5-b2-the-cake-we-actually-ordered",
+    "title": "The Cake We Actually Ordered",
+    "level": "B2",
+    "kind": "phone-call",
+    "topic": "A wrong order from a bakery",
+    "focus": "Omitting relative pronouns",
+    "emoji": "🎂",
+    "unit": 10,
+    "grammar": [
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Baker",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Marisol",
+        "voice": "female",
+        "accent": "us"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Crumb and Co, good afternoon."
+      },
+      {
+        "s": 1,
+        "text": "Hi. I'm afraid I've got a bone to pick with you. The cake we collected this morning isn't ours."
+      },
+      {
+        "s": 0,
+        "text": "Oh dear. What does it look like?"
+      },
+      {
+        "s": 1,
+        "text": "It says 'Happy Retirement, Bernard'. The person we're celebrating is my daughter, and she's nine."
+      },
+      {
+        "s": 0,
+        "text": "Right. That is not ideal. Who did you speak to when you ordered?"
+      },
+      {
+        "s": 1,
+        "text": "A woman with glasses. The message I sent her said lemon, with a horse on top."
+      },
+      {
+        "s": 0,
+        "text": "I've found it. The form she filled in says lemon and a horse. So somebody has swapped the boxes."
+      },
+      {
+        "s": 1,
+        "text": "So Bernard has our horse?"
+      },
+      {
+        "s": 0,
+        "text": "I suspect he does. The driver who took his delivery left an hour ago."
+      },
+      {
+        "s": 1,
+        "text": "The party starts at four. I don't want to make a fuss, but I can't give her Bernard."
+      },
+      {
+        "s": 0,
+        "text": "Of course not. I'll bring the right one myself. And the money you paid us goes straight back."
+      },
+      {
+        "s": 1,
+        "text": "That's more than I expected. Thank you."
+      },
+      {
+        "s": 0,
+        "text": "It's the least we can do. Just don't let anyone cut into Bernard."
+      },
+      {
+        "s": 1,
+        "text": "Too late. That's the other thing I was going to mention."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How does Marisol know that she has the wrong cake?",
+        "options": [
+          "It tastes of chocolate instead of lemon",
+          "The words on it are meant for someone else",
+          "The box has another family's address on it",
+          "The horse on the top has been broken off"
+        ],
+        "answer": 1,
+        "explain_es": "Pone 'Happy Retirement, Bernard', y ellos celebran a una niña de nueve años."
+      },
+      {
+        "type": "mc",
+        "q": "How did the mistake apparently happen?",
+        "options": [
+          "The woman wrote the wrong flavour on the form",
+          "Marisol sent her message to a different shop",
+          "Two boxes were exchanged after the order was taken",
+          "The driver read the address on the form wrongly"
+        ],
+        "answer": 2,
+        "explain_es": "El formulario es correcto, así que alguien cambió las cajas."
+      },
+      {
+        "type": "mc",
+        "q": "In which of these phrases must we keep the word 'who' or 'that'?",
+        "options": [
+          "The cake that we collected this morning",
+          "The woman who I spoke to",
+          "The driver who took his delivery",
+          "The money that you paid us"
+        ],
+        "answer": 2,
+        "explain_es": "En 'the driver who took his delivery', 'who' es el sujeto de la relativa y no se puede omitir."
+      },
+      {
+        "type": "tf",
+        "q": "The baker offers to deliver the correct cake in person.",
+        "answer": "T",
+        "explain_es": "'I'll bring the right one myself.'"
+      },
+      {
+        "type": "tf",
+        "q": "Bernard's cake is still untouched.",
+        "answer": "F",
+        "explain_es": "Falso: cuando el panadero pide que no lo corten, Marisol dice 'Too late'."
+      },
+      {
+        "type": "mc",
+        "q": "How does Marisol complain?",
+        "options": [
+          "Firmly but without losing her temper",
+          "Angrily, threatening to write a review",
+          "So shyly that she never states the problem",
+          "Coldly, refusing every offer he makes"
+        ],
+        "answer": 0,
+        "explain_es": "Expone el problema con claridad, pero sin montar un escándalo, y agradece la solución."
+      }
+    ],
+    "dictation": [
+      "The cake we collected this morning isn't ours.",
+      "The money you paid us goes straight back."
+    ],
+    "ev": [
+      "The cake we collected this morning isn't ours.",
+      "The message I sent her said lemon, with a horse on top.",
+      "The form she filled in says lemon and a horse."
+    ]
+  },
+  {
+    "id": "l5-b2-a-slightly-chilly-night",
+    "title": "A Slightly Chilly Night",
+    "level": "B2",
+    "kind": "dialogue",
+    "topic": "Complaining politely at a guesthouse",
+    "focus": "Softening a complaint: seem and appear",
+    "emoji": "🧣",
+    "unit": 10,
+    "grammar": [
+      4
+    ],
+    "speakers": [
+      {
+        "name": "Mr Lindqvist",
+        "voice": "male",
+        "accent": "uk"
+      },
+      {
+        "name": "Mrs Doran",
+        "voice": "female",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Morning, Mrs Doran. Have you got a moment?"
+      },
+      {
+        "s": 1,
+        "text": "Of course. Did you sleep well?"
+      },
+      {
+        "s": 0,
+        "text": "Well, there seems to be a small problem with the heating in our room."
+      },
+      {
+        "s": 1,
+        "text": "Oh? How small?"
+      },
+      {
+        "s": 0,
+        "text": "My wife went to bed in her coat. The radiator doesn't appear to be working."
+      },
+      {
+        "s": 1,
+        "text": "Did you turn the little knob at the side?"
+      },
+      {
+        "s": 0,
+        "text": "We did. It seems to have come off."
+      },
+      {
+        "s": 1,
+        "text": "Ah. I'm so sorry. Why didn't you knock on my door?"
+      },
+      {
+        "s": 0,
+        "text": "It was one in the morning. We didn't want to make a fuss."
+      },
+      {
+        "s": 1,
+        "text": "My husband can look at it at ten. Or you could move to the room at the back."
+      },
+      {
+        "s": 0,
+        "text": "We'd prefer to move, if that's all right. There also appears to be a charge for heating on our bill."
+      },
+      {
+        "s": 1,
+        "text": "Does there? Well, that's coming straight off. And breakfast is on me."
+      },
+      {
+        "s": 0,
+        "text": "That's very kind. Could it be a hot one?"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Mr Lindqvist speak to Mrs Doran?",
+        "options": [
+          "To ask for an earlier breakfast",
+          "To report that their room was cold",
+          "To complain about noise in the night",
+          "To say that they are leaving early"
+        ],
+        "answer": 1,
+        "explain_es": "Habla del radiador, que no funcionaba."
+      },
+      {
+        "type": "mc",
+        "q": "Why does he say 'there seems to be a small problem'?",
+        "options": [
+          "He is not sure whether the room was cold",
+          "He thinks the problem is his wife's fault",
+          "He wants to sound polite rather than accusing",
+          "He heard about the problem from another guest"
+        ],
+        "answer": 2,
+        "explain_es": "Sabe perfectamente que hacía frío; 'seem' suaviza la queja."
+      },
+      {
+        "type": "tf",
+        "q": "The couple woke Mrs Doran in the night to tell her about the radiator.",
+        "answer": "F",
+        "explain_es": "Falso: era la una y no quisieron molestar."
+      },
+      {
+        "type": "mc",
+        "q": "What do the guests choose to do?",
+        "options": [
+          "Change to another room",
+          "Wait for the repair at ten",
+          "Find a different guesthouse",
+          "Borrow an electric heater"
+        ],
+        "answer": 0,
+        "explain_es": "'We'd prefer to move, if that's all right.'"
+      },
+      {
+        "type": "tf",
+        "q": "Mrs Doran agrees to remove the heating charge from the bill.",
+        "answer": "T",
+        "explain_es": "'That's coming straight off.'"
+      },
+      {
+        "type": "mc",
+        "q": "When Mrs Doran says 'breakfast is on me', she means that…",
+        "options": [
+          "she will carry it to their room",
+          "she will not charge them for it",
+          "she will eat it with them today",
+          "she will cook it later than usual"
+        ],
+        "answer": 1,
+        "explain_es": "'It's on me' significa invito yo, corre por mi cuenta."
+      }
+    ],
+    "dictation": [
+      "There seems to be a small problem with the heating in our room.",
+      "The radiator doesn't appear to be working."
+    ],
+    "ev": [
+      "there seems to be a small problem with the heating in our room.",
+      "The radiator doesn't appear to be working.",
+      "There also appears to be a charge for heating on our bill."
+    ]
+  },
+  {
+    "id": "l4-c2-rehearsing-the-toast",
+    "title": "Rehearsing the Toast",
+    "level": "C2",
+    "kind": "speech rehearsal",
+    "topic": "Polishing a farewell speech",
+    "focus": "Fronting and inversion for emphasis",
+    "emoji": "🥂",
+    "unit": 2,
+    "grammar": [
+      1,
+      2
+    ],
+    "speakers": [
+      {
+        "name": "Rosalind",
+        "voice": "female",
+        "accent": "uk"
+      },
+      {
+        "name": "Femi",
+        "voice": "male",
+        "accent": "uk"
+      }
+    ],
+    "lines": [
+      {
+        "s": 0,
+        "text": "Right, I'm your audience. Dr Amadi retires on Friday, you've had one glass of something, and off you go."
+      },
+      {
+        "s": 1,
+        "text": "'Never in the history of this surgery has a doctor been so beloved.'"
+      },
+      {
+        "s": 0,
+        "text": "Never in the history? It's been open since nineteen ninety-six, Femi."
+      },
+      {
+        "s": 1,
+        "text": "Fine. 'Rarely have we seen her like.'"
+      },
+      {
+        "s": 0,
+        "text": "Better, though it sounds as if she's already dead. What comes next?"
+      },
+      {
+        "s": 1,
+        "text": "'Gone are the days when a patient could expect ten unhurried minutes. Yet unhurried she remained.'"
+      },
+      {
+        "s": 0,
+        "text": "Now that I like. 'Unhurried she remained' earns its place, because you've set it up. People will actually hear it."
+      },
+      {
+        "s": 1,
+        "text": "I've got another five like that."
+      },
+      {
+        "s": 0,
+        "text": "Which is precisely the trouble. Turn every sentence back to front and nothing stands out. What's the story with the umbrella?"
+      },
+      {
+        "s": 1,
+        "text": "She once walked a confused old man home in a downpour, and left her own clinic waiting."
+      },
+      {
+        "s": 0,
+        "text": "Tell it exactly like that. Plain as you can. No trumpets."
+      },
+      {
+        "s": 1,
+        "text": "And after it? 'Such was her concern that she went back the next day.'"
+      },
+      {
+        "s": 0,
+        "text": "Did she?"
+      },
+      {
+        "s": 1,
+        "text": "To collect the umbrella."
+      },
+      {
+        "s": 0,
+        "text": "Then for heaven's sake say so. That's your laugh, and not once have you mentioned it."
+      },
+      {
+        "s": 1,
+        "text": "'Not only did she see him home, but she left her umbrella there as well.'"
+      },
+      {
+        "s": 0,
+        "text": "There you are. Dress it up any more and you'll lose her. On no account should a toast be better dressed than the person."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why does Rosalind object to the opening line?",
+        "options": [
+          "The claim is absurdly large for so young an institution",
+          "The surgery is older than Femi's wording would suggest",
+          "Dr Amadi was never especially popular with her patients",
+          "The sentence would be too quiet for a noisy room to hear"
+        ],
+        "answer": 0,
+        "explain_es": "Inferencia: 'en toda la historia' suena desmesurado para un consultorio abierto en 1996."
+      },
+      {
+        "type": "mc",
+        "q": "Why does she approve of 'Unhurried she remained'?",
+        "options": [
+          "It is the shortest sentence in the whole of the speech",
+          "Its unusual order stands out against what precedes it",
+          "It repeats a phrase that Dr Amadi often uses herself",
+          "It avoids any mention of how medicine has changed"
+        ],
+        "answer": 1,
+        "explain_es": "El adjetivo antepuesto retoma 'unhurried' y contrasta con la frase anterior, que lo prepara."
+      },
+      {
+        "type": "mc",
+        "q": "What is her general advice about inversion and fronting?",
+        "options": [
+          "They belong in written reports and never in speeches",
+          "They should open and close every paragraph of a toast",
+          "They lose their force if they are used all the time",
+          "They work only when the audience has had a drink"
+        ],
+        "answer": 2,
+        "explain_es": "'Turn every sentence back to front and nothing stands out.'"
+      },
+      {
+        "type": "tf",
+        "q": "Rosalind wants the umbrella story to be told in simple, unadorned language.",
+        "answer": "T",
+        "explain_es": "'Tell it exactly like that. Plain as you can. No trumpets.'"
+      },
+      {
+        "type": "tf",
+        "q": "Dr Amadi returned the next day chiefly to check on the old man.",
+        "answer": "F",
+        "explain_es": "Falso: volvió a recoger el paraguas, y ahí está la gracia."
+      },
+      {
+        "type": "mc",
+        "q": "What does 'On no account should a toast be better dressed than the person' mean?",
+        "options": [
+          "The speaker ought not to outshine the guest in clothing",
+          "A toast should never be read from a written page",
+          "The style must not be grander than its subject",
+          "Praise should be saved for a more formal occasion"
+        ],
+        "answer": 2,
+        "explain_es": "Metáfora: el lenguaje no debe ser más pomposo que la persona homenajeada."
+      }
+    ],
+    "dictation": [
+      "Gone are the days when a patient could expect ten unhurried minutes.",
+      "Not only did she see him home, but she left her umbrella there as well."
+    ],
+    "ev": [
+      "Gone are the days when a patient could expect ten unhurried minutes. Yet unhurried she remained.",
+      "Such was her concern that she went back the next day."
+    ]
+  }
+]

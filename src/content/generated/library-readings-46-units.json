@@ -1,0 +1,1316 @@
+[
+  {
+    "id": "r7-a2-how-our-school-hens-live",
+    "title": "Five Hens and Their Habits",
+    "level": "A2",
+    "genre": "school guide",
+    "topic": "Looking after the school hens",
+    "emoji": "🐔",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "words": 183,
+    "focus": "Zero conditional",
+    "paragraphs": [
+      "Our school has five hens, and Year 7 looks after them. They are funny birds, but they aren't difficult if you know their habits.",
+      "When the sun comes up, the hens wake up and start making noise. If you open the little door early, they run straight to the grass. They stay close to the fence when a big bird flies over, because they are careful.",
+      "Food is important. If hens eat green potato skins, they get ill, so we never give them any. In hot weather they don't eat much. If the water gets warm, they stop drinking it, so we change it at lunchtime.",
+      "How do you know that a hen is happy? When Pepper feels safe, she lies in the dust and shakes her wings. If she is scared, she makes a short, loud sound.",
+      "What about eggs? Hens usually lay fewer eggs when the days get shorter. Don't worry in winter unless a hen also looks tired or stops eating. In that case, tell Mr Banda.",
+      "One last rule: if you go in, close the gate behind you. Always!"
+    ],
+    "glossary": [
+      [
+        "habit",
+        "costumbre, hábito"
+      ],
+      [
+        "fence",
+        "cerca, valla"
+      ],
+      [
+        "skin",
+        "cáscara, piel"
+      ],
+      [
+        "dust",
+        "polvo, tierra seca"
+      ],
+      [
+        "lay",
+        "poner (huevos)"
+      ],
+      [
+        "gate",
+        "puerta (de una cerca), portón"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What do the hens do when a big bird flies over?",
+        "options": [
+          "They run out to the grass",
+          "They stay near the fence",
+          "They make a lot of noise",
+          "They lie down in the dust"
+        ],
+        "answer": 1,
+        "explain_es": "El texto dice: 'They stay close to the fence when a big bird flies over'."
+      },
+      {
+        "type": "tf",
+        "q": "The sentence 'If hens eat green potato skins, they get ill' is about something that happens every time.",
+        "answer": "T",
+        "explain_es": "Verdadero: es un condicional cero (if + presente, presente), que describe lo que pasa siempre."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Year 7 change the water at lunchtime?",
+        "options": [
+          "The hens drink it all in the morning",
+          "The hens put green skins in it",
+          "The hens do not drink it when it is warm",
+          "The hens like washing their wings in it"
+        ],
+        "answer": 2,
+        "explain_es": "'If the water gets warm, they stop drinking it, so we change it at lunchtime.'"
+      },
+      {
+        "type": "gap",
+        "q": "When Pepper feels safe, she lies in the ____ and shakes her wings.",
+        "answer": "dust",
+        "explain_es": "El texto dice: 'she lies in the dust and shakes her wings'."
+      },
+      {
+        "type": "tf",
+        "q": "If there are fewer eggs in winter and the hens look well, you must tell Mr Banda.",
+        "answer": "F",
+        "explain_es": "Falso: es normal. Solo hay que avisar si la gallina además parece cansada o deja de comer."
+      },
+      {
+        "type": "mc",
+        "q": "What is the best description of this text?",
+        "options": [
+          "A story about the day a hen got lost",
+          "A letter asking the school to buy hens",
+          "An advertisement for fresh school eggs",
+          "Advice for people who look after the hens"
+        ],
+        "answer": 3,
+        "explain_es": "Explica los hábitos de las gallinas y las normas para cuidarlas."
+      }
+    ],
+    "ev": [
+      "If you open the little door early, they run straight to the grass.",
+      "If hens eat green potato skins, they get ill, so we never give them any.",
+      "If the water gets warm, they stop drinking it"
+    ]
+  },
+  {
+    "id": "r7-a2-the-light-in-the-boathouse",
+    "title": "Someone Is in the Boathouse",
+    "level": "A2",
+    "genre": "short story",
+    "topic": "A mystery by the lake",
+    "emoji": "🏚️",
+    "unit": 14,
+    "grammar": [
+      0
+    ],
+    "words": 197,
+    "focus": "Modals of deduction: must, might, could, can't",
+    "paragraphs": [
+      "On Friday evening Bilal and his sister Hana saw a light in the old boathouse across the lake. Nobody used the building any more.",
+      "\"Someone must be inside,\" said Hana. \"Lamps don't switch themselves on.\"",
+      "\"It could be a fisherman,\" Bilal said.",
+      "\"It can't be a fisherman. There aren't any fish in this part of the lake.\"",
+      "They took Dad's binoculars. The light was moving slowly from one window to the other. Next to the door they could see a small green bicycle.",
+      "\"That must be a child's bike,\" said Bilal. \"It's tiny.\"",
+      "\"Or a folding bike,\" said Hana. \"Mrs Novak has one.\"",
+      "\"Mrs Novak is about eighty! She can't be out there at night.\"",
+      "\"She might be. She walks further than you do.\"",
+      "On Saturday they walked round the lake. The door was open. Inside they found a blanket, a flask and a box with holes in the lid. Something in the box was moving.",
+      "\"It might be a snake,\" Bilal whispered.",
+      "Then Mrs Novak came in, carrying a lamp. \"It's a young owl,\" she said. \"He hurt his wing. I feed him at night.\"",
+      "Hana smiled at her brother. She didn't need to say anything."
+    ],
+    "glossary": [
+      [
+        "boathouse",
+        "cobertizo para botes"
+      ],
+      [
+        "binoculars",
+        "binoculares, prismáticos"
+      ],
+      [
+        "folding bike",
+        "bicicleta plegable"
+      ],
+      [
+        "flask",
+        "termo"
+      ],
+      [
+        "lid",
+        "tapa"
+      ],
+      [
+        "owl",
+        "búho, lechuza"
+      ],
+      [
+        "wing",
+        "ala"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "Why is Hana sure that it isn't a fisherman?",
+        "options": [
+          "There are no fish in that part of the lake",
+          "Fishermen never go out on Friday evenings",
+          "She can see that the person has no boat",
+          "The door of the boathouse is always locked"
+        ],
+        "answer": 0,
+        "explain_es": "Hana dice: 'There aren't any fish in this part of the lake'."
+      },
+      {
+        "type": "mc",
+        "q": "When Hana says 'Someone must be inside', what does she mean?",
+        "options": [
+          "Someone has to go inside now",
+          "Someone is allowed to go inside",
+          "She is almost certain somebody is there",
+          "She thinks nobody is likely to be there"
+        ],
+        "answer": 2,
+        "explain_es": "Aquí 'must' no es obligación: es una deducción casi segura."
+      },
+      {
+        "type": "tf",
+        "q": "Bilal believes at first that Mrs Novak is probably in the boathouse.",
+        "answer": "F",
+        "explain_es": "Falso: dice 'She can't be out there at night', es decir, le parece imposible."
+      },
+      {
+        "type": "gap",
+        "q": "Next to the door there was a small green ____.",
+        "answer": "bicycle",
+        "accept": [
+          "bike"
+        ],
+        "explain_es": "'Next to the door they could see a small green bicycle.'"
+      },
+      {
+        "type": "tf",
+        "q": "Mrs Novak goes to the boathouse to feed an injured bird.",
+        "answer": "T",
+        "explain_es": "Verdadero: es un búho joven con el ala herida y lo alimenta por la noche."
+      },
+      {
+        "type": "mc",
+        "q": "Why does Hana smile at her brother at the end?",
+        "options": [
+          "He has been bitten by the animal",
+          "She was right about Mrs Novak",
+          "She wants to take the owl home",
+          "He has found their father's lamp"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: Bilal decía que no podía ser Mrs Novak y Hana decía que quizá sí. Hana tenía razón."
+      }
+    ],
+    "ev": [
+      "Someone must be inside",
+      "It can't be a fisherman. There aren't any fish in this part of the lake.",
+      "It might be a snake"
+    ]
+  },
+  {
+    "id": "r7-b1-racing-to-college-three-ways",
+    "title": "We Raced to College Three Ways",
+    "level": "B1",
+    "genre": "student magazine article",
+    "topic": "Comparing ways of getting to college",
+    "emoji": "🚲",
+    "unit": 2,
+    "grammar": [
+      2
+    ],
+    "words": 279,
+    "focus": "Both, either, neither, all and none",
+    "paragraphs": [
+      "Every morning the three of us argue about the best way to get to Fernside College, so last week we finally tested it. We all left the same square at quarter past eight. Priya took the bus, Tom cycled and I walked.",
+      "Tom arrived first, after sixteen minutes. Priya needed twenty-nine and I needed thirty-four. Before the test, Priya and I were sure that the bus was much faster than walking. Neither of us was right: it saved only five minutes.",
+      "Time isn't everything, though. Both Tom and I got to class wide awake, while Priya said she felt half asleep. On the other hand, she had read a whole chapter on the way. Neither Tom nor I could do that.",
+      "What about money? Walking and cycling are both free if you already own shoes and a bike. The bus costs nine pounds a week, which is by far the biggest drawback.",
+      "We also asked about rain. None of us enjoys arriving wet, but we don't all solve the problem in the same way. I carry an umbrella. Tom has a bright yellow jacket. Priya simply stays dry.",
+      "So which is best? It depends what you want. If you're in a hurry, cycle. If you have homework to finish, either the bus or a very early start will help. Tom thinks everyone should take up cycling, but the path along Mill Road is nowhere near safe enough for younger students.",
+      "All three of us agree on one thing: the test was worthwhile. None of us has changed the way we travel, but we have all stopped arguing about it. Well, nearly. Tom now wants to test the journey home."
+    ],
+    "glossary": [
+      [
+        "wide awake",
+        "completamente despierto"
+      ],
+      [
+        "drawback",
+        "desventaja, inconveniente"
+      ],
+      [
+        "take up",
+        "empezar a practicar (una actividad)"
+      ],
+      [
+        "path",
+        "sendero, carril"
+      ],
+      [
+        "worthwhile",
+        "que vale la pena"
+      ],
+      [
+        "journey",
+        "trayecto, viaje"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What did the test show about the bus and walking?",
+        "options": [
+          "The bus took about half as long as walking",
+          "Walking was a few minutes quicker than the bus",
+          "The bus was only slightly faster than walking",
+          "Both of them took exactly the same time"
+        ],
+        "answer": 2,
+        "explain_es": "29 minutos frente a 34: el autobús solo ahorró cinco minutos."
+      },
+      {
+        "type": "tf",
+        "q": "'Neither Tom nor I could do that' means that one of them read on the way, but the other didn't.",
+        "answer": "F",
+        "explain_es": "Falso: 'neither... nor' significa que ni Tom ni quien escribe pudieron leer."
+      },
+      {
+        "type": "mc",
+        "q": "Which option costs money every week?",
+        "options": [
+          "Taking the bus",
+          "Riding a bike",
+          "Going on foot",
+          "All three ways"
+        ],
+        "answer": 0,
+        "explain_es": "'Walking and cycling are both free... The bus costs nine pounds a week.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does the writer suggest about Priya when saying 'Priya simply stays dry'?",
+        "options": [
+          "She refuses to travel when it is raining",
+          "The bus protects her, so she needs nothing else",
+          "She has a better umbrella than the writer",
+          "Tom lends her his yellow jacket"
+        ],
+        "answer": 1,
+        "explain_es": "Inferencia: va en autobús, así que no se moja."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer disagree with Tom about cycling?",
+        "options": [
+          "Bikes cost too much for most students",
+          "Cycling leaves people tired in class",
+          "It takes longer than the other two ways",
+          "One route is not safe for younger students"
+        ],
+        "answer": 3,
+        "explain_es": "El camino de Mill Road está lejos de ser seguro para los más pequeños."
+      },
+      {
+        "type": "tf",
+        "q": "After the test, all three students still travel in the same way as before.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'None of us has changed the way we travel'."
+      },
+      {
+        "type": "vocab",
+        "q": "'By far the biggest drawback' means that this disadvantage is…",
+        "options": [
+          "a little bigger than the others",
+          "much bigger than any other",
+          "as big as the others",
+          "not really very big"
+        ],
+        "answer": 1,
+        "explain_es": "'By far' refuerza el superlativo: con mucha diferencia."
+      }
+    ],
+    "ev": [
+      "Neither of us was right: it saved only five minutes.",
+      "Both Tom and I got to class wide awake",
+      "None of us has changed the way we travel, but we have all stopped arguing about it."
+    ]
+  },
+  {
+    "id": "r7-c1-i-keep-cancelling-on-my-friends",
+    "title": "The Friend Who Always Cancels",
+    "level": "C1",
+    "genre": "advice column",
+    "topic": "Cancelling plans and repairing a friendship",
+    "emoji": "🥣",
+    "unit": 1,
+    "grammar": [
+      1
+    ],
+    "words": 429,
+    "focus": "Gerund and infinitive constructions",
+    "paragraphs": [
+      "## The problem",
+      "I keep cancelling on my friends. I agree to meet them, look forward to it for a week, and then on the day I can't face leaving the flat. I don't dislike any of them. Last month I even pretended to have a cold. Now Joana, who I've known since school, has stopped inviting me. I want to fix this, but I don't know how to begin. Homebody, Leeds",
+      "## The reply",
+      "Dear Homebody,",
+      "First, please stop calling yourself a bad friend. People who don't care rarely bother to write in. What you describe is common, and it usually has less to do with the friends than with the effort of getting from your sofa to their table.",
+      "Start by noticing when the dread arrives. You mention enjoying the idea for days, so the trouble seems to be the last two hours. Try making those hours smaller. Lay out your clothes in the morning. Arrange to meet somewhere ten minutes from home. If you still want to cancel, make a deal with yourself to go for half an hour and allow yourself to leave. I have yet to hear of anyone who regretted turning up.",
+      "Next, consider what you agree to. Some of us accept every invitation because refusing feels rude, and then resent having said yes. You are allowed to say that a crowded bar is not for you. Suggest walking, cooking or doing the weekly shop together. A friend who wants your company will not insist on the plan being glamorous.",
+      "Now, Joana. I would avoid sending a long apology full of explanations. It invites her to spend her evening reassuring you. A short, honest note works better: \"I'm sorry for letting you down. I miss seeing you. May I bring soup on Thursday?\" Then, and this is the part that matters, remember to buy the soup.",
+      "She may take a while to answer. Try not to read silence as a verdict. People who have been disappointed several times are entitled to wait and see. Being reliable is not something you can announce; it has to be observed, preferably more than once.",
+      "One caution. If you have stopped enjoying most things, not just evenings out, or if leaving home has become frightening for any reason, please talk to your doctor. There is no prize for managing alone, and needing help is nothing to be embarrassed about.",
+      "Finally, do tell me how the soup goes. I mean to take some round to a friend of my own, although I have been meaning to do so since February."
+    ],
+    "glossary": [
+      [
+        "dread",
+        "angustia, temor anticipado"
+      ],
+      [
+        "lay out",
+        "dejar preparado, extender"
+      ],
+      [
+        "resent",
+        "molestarse por, guardar rencor"
+      ],
+      [
+        "glamorous",
+        "sofisticado, vistoso"
+      ],
+      [
+        "reassure",
+        "tranquilizar"
+      ],
+      [
+        "entitled",
+        "con derecho (a)"
+      ],
+      [
+        "reliable",
+        "fiable, de confianza"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "According to the reply, what does Homebody's problem mainly lie in?",
+        "options": [
+          "A secret dislike of the friends who invite them",
+          "The effort of getting out when the time comes",
+          "A habit of accepting invitations too slowly",
+          "The distance between Homebody's flat and Joana's"
+        ],
+        "answer": 1,
+        "explain_es": "Idea principal: 'it usually has less to do with the friends than with the effort of getting from your sofa to their table'."
+      },
+      {
+        "type": "tf",
+        "q": "'Try making those hours smaller' suggests experimenting with a method, not struggling to do something difficult.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'try + -ing' es probar algo para ver si funciona; 'try to do' es esforzarse por lograrlo."
+      },
+      {
+        "type": "tf",
+        "q": "'Remember to buy the soup' asks Homebody to think back to a time when they bought it.",
+        "answer": "F",
+        "explain_es": "Falso: 'remember to do' es acordarse de hacer algo pendiente. 'Remember buying' sería recordar algo pasado."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer advise against a long apology?",
+        "options": [
+          "Joana would probably not finish reading it",
+          "It would sound as if someone else had written it",
+          "Joana would end up having to comfort Homebody",
+          "It would remind Joana of too many old quarrels"
+        ],
+        "answer": 2,
+        "explain_es": "'It invites her to spend her evening reassuring you.'"
+      },
+      {
+        "type": "mc",
+        "q": "What does the last paragraph reveal about the columnist?",
+        "options": [
+          "They have cooked the soup many times since February",
+          "They doubt that the suggestion will work at all",
+          "They expect Homebody to send them the recipe",
+          "They too put off things that they intend to do"
+        ],
+        "answer": 3,
+        "explain_es": "Inferencia con humor: 'I have been meaning to do so since February' indica que aún no lo ha hecho."
+      },
+      {
+        "type": "mc",
+        "q": "When does the writer recommend seeing a doctor?",
+        "options": [
+          "If most pleasures have faded or going out has become frightening",
+          "If Joana still has not replied after several weeks of waiting",
+          "If Homebody cancels again after agreeing to go for half an hour",
+          "If crowded bars and late evenings continue to feel unappealing"
+        ],
+        "answer": 0,
+        "explain_es": "El consejo de acudir al médico aparece si se ha dejado de disfrutar casi todo o si salir de casa da miedo."
+      },
+      {
+        "type": "vocab",
+        "q": "'I'm sorry for letting you down' is an apology for…",
+        "options": [
+          "making you feel inferior",
+          "speaking to you too quietly",
+          "disappointing you",
+          "leaving you a long way behind"
+        ],
+        "answer": 2,
+        "explain_es": "'Let someone down' significa decepcionar, fallarle a alguien."
+      }
+    ],
+    "ev": [
+      "I keep cancelling on my friends. I agree to meet them, look forward to it for a week",
+      "Try making those hours smaller.",
+      "remember to buy the soup."
+    ]
+  },
+  {
+    "id": "r7-c1-the-woman-with-the-tape",
+    "title": "The Washing Machine That Whined",
+    "level": "C1",
+    "genre": "science column",
+    "topic": "A small invention in a launderette",
+    "emoji": "🧺",
+    "unit": 3,
+    "grammar": [
+      0
+    ],
+    "words": 429,
+    "focus": "Indefinite, definite and zero article",
+    "paragraphs": [
+      "Most of us imagine that a breakthrough looks like a laboratory: white coats, cutting-edge equipment and a large grant. The one I want to describe began in the back room of a launderette in Galway, where a woman named Orla Feeney was tired of losing money.",
+      "Feeney had a problem that every owner of a launderette will recognise. Customers overfilled the machines, the machines shook, and sooner or later a bearing failed. An engineer charged a hundred and fifty euros to say so. One evening, waiting for the last wash to finish, she taped an old phone to the side of the noisiest machine and recorded it. Two months later she had a collection of rumbles, knocks and whines, and a suspicion that the whine always arrived about ten days before the failure.",
+      "The suspicion turned out to be correct. Her nephew, a student of engineering, wrote a simple program that listened for the sound and sent her a message. The program was not clever by the standards of the industry. What made it useful was the recordings, which nobody else had bothered to collect.",
+      "Here the story usually turns into a fairy tale, in which the inventor scales up, the giants of the industry tremble and the engineer is rendered obsolete. None of that happened. Feeney offered the idea to the owners of other launderettes, and about forty of them took it up. The engineer, far from disappearing, now gets the call before the damage is done, and says he prefers it.",
+      "There were drawbacks, naturally. The microphone could not tell the difference between a failing bearing and a pair of boots. Some customers disliked the idea of being recorded, and Feeney had to show them that the device stored the noise of the drum and not the conversation around it. Privacy is not a small matter, even in a room that smells of soap.",
+      "I think the lesson is less about technology than about attention. We are inclined to believe that progress comes from the top and is rolled out to the rest of us. Yet a great deal of useful knowledge sits with the people who stand next to a machine all day and know when it sounds wrong. Science needs the universities, of course. It also needs the woman with the tape.",
+      "Feeney is modest about the whole business. When I asked whether she considered herself an inventor, she laughed and pointed at the clock. The dryer in the corner, she said, had started to squeak, and she had an appointment to keep with it."
+    ],
+    "glossary": [
+      [
+        "launderette",
+        "lavandería de autoservicio"
+      ],
+      [
+        "bearing",
+        "rodamiento, cojinete"
+      ],
+      [
+        "whine",
+        "zumbido agudo, chirrido"
+      ],
+      [
+        "tremble",
+        "temblar"
+      ],
+      [
+        "drum",
+        "tambor (de la lavadora)"
+      ],
+      [
+        "inclined",
+        "propenso"
+      ],
+      [
+        "squeak",
+        "chirriar, rechinar"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What made Feeney's nephew's program useful?",
+        "options": [
+          "Its design was far more advanced than rival products",
+          "It was built from recordings no one else had gathered",
+          "It could repair a damaged bearing without an engineer",
+          "It ran on equipment borrowed from a university lab"
+        ],
+        "answer": 1,
+        "explain_es": "'What made it useful was the recordings, which nobody else had bothered to collect.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why does the writer say 'the suspicion' rather than 'a suspicion' at the start of the third paragraph?",
+        "options": [
+          "Suspicion is an abstract noun, which always takes 'the'",
+          "It refers to a doubt shared by all launderette owners",
+          "The writer is suggesting that only one idea was possible",
+          "It points back to the suspicion already introduced"
+        ],
+        "answer": 3,
+        "explain_es": "Primera mención: 'a suspicion'. Segunda mención, ya identificada: 'the suspicion'."
+      },
+      {
+        "type": "tf",
+        "q": "The new system meant that launderettes no longer needed the engineer.",
+        "answer": "F",
+        "explain_es": "Falso: el ingeniero sigue yendo, pero ahora le llaman antes de la avería."
+      },
+      {
+        "type": "tf",
+        "q": "In 'Privacy is not a small matter', the absence of an article shows that privacy is meant in a general sense.",
+        "answer": "T",
+        "explain_es": "Verdadero: los sustantivos abstractos o incontables usados en general van sin artículo."
+      },
+      {
+        "type": "mc",
+        "q": "Which limitation of the device does the writer mention?",
+        "options": [
+          "It confused a faulty part with other loud noises",
+          "It stopped working when the room became steamy",
+          "It recorded customers' conversations by mistake",
+          "It warned of failures only after they happened"
+        ],
+        "answer": 0,
+        "explain_es": "No distinguía entre un rodamiento que falla y un par de botas."
+      },
+      {
+        "type": "mc",
+        "q": "What is the writer's main argument?",
+        "options": [
+          "Universities have little to teach people in small businesses",
+          "New technology is usually rolled out too quickly to be safe",
+          "Close daily observation can be a valuable source of knowledge",
+          "Inventors should protect their ideas before sharing them"
+        ],
+        "answer": 2,
+        "explain_es": "Idea principal: la lección trata de la atención; mucho conocimiento está en quien observa la máquina a diario."
+      },
+      {
+        "type": "vocab",
+        "q": "If something is 'rendered obsolete', it…",
+        "options": [
+          "becomes too costly to run",
+          "is made out of date",
+          "is returned to the maker",
+          "gets copied by others"
+        ],
+        "answer": 1,
+        "explain_es": "'To render obsolete' es dejar anticuado o inservible."
+      }
+    ],
+    "ev": [
+      "she had a collection of rumbles, knocks and whines, and a suspicion that the whine always arrived about ten days before the failure.",
+      "The suspicion turned out to be correct.",
+      "Her nephew, a student of engineering, wrote a simple program"
+    ]
+  },
+  {
+    "id": "r7-c1-notes-for-the-night-toad-survey",
+    "title": "Counting Toads After Dark",
+    "level": "C1",
+    "genre": "volunteer handbook",
+    "topic": "A night survey of natterjack toads",
+    "emoji": "🐸",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "words": 406,
+    "focus": "Reduced clauses after whenever, wherever, when and where",
+    "paragraphs": [
+      "Welcome to the Ormsby Marsh night survey. You have volunteered to count natterjack toads, a species which, though not on the brink of extinction, has lost much of its habitat here. Please read these notes before your first evening, and keep them somewhere dry.",
+      "Arrive before dusk whenever possible. The paths are easy to follow in daylight and surprisingly easy to lose afterwards. Stay on the boardwalk where provided. Where there is none, walk in single file behind your team leader, placing your feet where hers have been. The ground that looks firmest is often the ground where young toads are resting.",
+      "Use a red torch. White light disturbs the animals and ruins your own night vision for twenty minutes. When not in use, torches should be pointed at the ground. Whenever tempted to take a photograph with a flash, don't.",
+      "You will hear the toads long before you see them. The male's call is a loud, rolling churr which carries for well over a kilometre. When counting by ear, stand still for a full five minutes. Beginners almost always report too many, because one enthusiastic male sounds like a committee. If in doubt, write down the lower figure and add a question mark. An honest \"I don't know\" is far more useful to us than a confident guess.",
+      "Handling is restricted to licensed team members. If a toad is on the path and in danger of being trodden on, call your leader rather than picking it up yourself. Insect repellent and sun cream can harm amphibian skin, which is another reason to keep your hands to yourself.",
+      "Remove all litter, including food scraps, which attract foxes and crows. Dogs are not permitted on survey nights, however well behaved.",
+      "Finally, a word about disappointment. There will be evenings when you stand in the cold for two hours and hear nothing but the road. Those results matter as much as the noisy ones. A nil return, where accurately recorded, tells us that a pool has dried up or that something has changed upstream, and it may be the first warning we get. Last spring a volunteer apologised for bringing back three empty forms in a row. Her forms led us to a blocked drain, and the water, and the toads, were back within a month.",
+      "Hot drinks are available at the field hut whenever required, which in April is usually at once. Please bring your own mug."
+    ],
+    "glossary": [
+      [
+        "boardwalk",
+        "pasarela de madera"
+      ],
+      [
+        "dusk",
+        "anochecer"
+      ],
+      [
+        "torch",
+        "linterna"
+      ],
+      [
+        "churr",
+        "canto vibrante y continuo"
+      ],
+      [
+        "trodden on",
+        "pisado"
+      ],
+      [
+        "scraps",
+        "restos, sobras"
+      ],
+      [
+        "drain",
+        "desagüe, zanja de drenaje"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does 'Stay on the boardwalk where provided' mean?",
+        "options": [
+          "Stay on the boardwalk because it has been provided",
+          "Stay on the boardwalk in places where there is one",
+          "Stay where your leader has provided you with a light",
+          "Stay on the boardwalk unless you are told to leave it"
+        ],
+        "answer": 1,
+        "explain_es": "Cláusula reducida: 'where (one is) provided', es decir, donde lo haya."
+      },
+      {
+        "type": "tf",
+        "q": "'When not in use, torches should be pointed at the ground' can be expanded to 'When they are not in use'.",
+        "answer": "T",
+        "explain_es": "Verdadero: se omiten el sujeto y el verbo 'be' (they are)."
+      },
+      {
+        "type": "mc",
+        "q": "Why do new volunteers tend to overestimate the number of toads?",
+        "options": [
+          "A single loud male can sound like several animals",
+          "Toads move quickly from one pool to another",
+          "The noise of the road is easily mistaken for calls",
+          "They count young toads as well as adult males"
+        ],
+        "answer": 0,
+        "explain_es": "'One enthusiastic male sounds like a committee.'"
+      },
+      {
+        "type": "tf",
+        "q": "A volunteer who sees a toad in danger on the path should move it out of the way.",
+        "answer": "F",
+        "explain_es": "Falso: debe llamar al líder; solo el personal autorizado puede manipularlas."
+      },
+      {
+        "type": "mc",
+        "q": "Why is the story about last spring included?",
+        "options": [
+          "To warn volunteers to fill in forms more quickly",
+          "To show that toads return to any pool in spring",
+          "To show that finding nothing can be valuable",
+          "To explain why some evenings are now cancelled"
+        ],
+        "answer": 2,
+        "explain_es": "Los formularios vacíos permitieron descubrir un desagüe bloqueado."
+      },
+      {
+        "type": "mc",
+        "q": "The remark that hot drinks are needed 'at once' suggests that April nights are…",
+        "options": [
+          "very busy",
+          "rather short",
+          "distinctly cold",
+          "unusually dry"
+        ],
+        "answer": 2,
+        "explain_es": "Inferencia humorística: hace tanto frío que la bebida se necesita enseguida."
+      },
+      {
+        "type": "vocab",
+        "q": "A species 'on the brink of extinction' is…",
+        "options": [
+          "slowly recovering its numbers",
+          "very close to dying out",
+          "found only in one country",
+          "protected by a new law"
+        ],
+        "answer": 1,
+        "explain_es": "'On the brink of' significa al borde de."
+      }
+    ],
+    "ev": [
+      "Arrive before dusk whenever possible.",
+      "When not in use, torches should be pointed at the ground.",
+      "Whenever tempted to take a photograph with a flash, don't."
+    ]
+  },
+  {
+    "id": "r7-c1-ginnel-or-snicket",
+    "title": "Ginnel, Snicket or Just an Alley?",
+    "level": "C1",
+    "genre": "news feature",
+    "topic": "A student survey of local words",
+    "emoji": "🗺️",
+    "unit": 10,
+    "grammar": [
+      1
+    ],
+    "words": 429,
+    "focus": "Subject-verb agreement with quantifiers",
+    "paragraphs": [
+      "What do you call the narrow passage that runs between two houses? In the market town of Elmsworth, the answer depends on whom you ask, and a group of sixth-form students has spent a term asking.",
+      "The team collected replies from just over six hundred residents. Most of the replies were short, although a number of people were keen to explain at length why their neighbours were wrong. In all, the students recorded eleven different words. The number of words was a surprise to their teacher, Mr Adeyemi, who had expected four or five.",
+      "\"Ginnel\" came first, but only just. Forty-one per cent of residents use it, while \"snicket\" is preferred by thirty-three per cent. The rest of the sample is divided among nine other terms, several of which were offered by a single household. One of the students, Freya, says that each of these rarities was checked twice. \"Some of them sounded invented,\" she admits. \"None of them was.\"",
+      "Age made a clear difference. The majority of residents over sixty use a local word without thinking about it. Among people under twenty-five, however, most of those questioned simply say \"alley\", which they regard as normal speech and not slang at all. A number of them did know \"ginnel\" but associated it with their grandparents.",
+      "It would be easy to conclude that the dialect is dying. The students are more cautious. Much of the evidence points to a change in where words are used rather than to their disappearance. Every one of the teenagers interviewed could name at least one local expression, and many said they used it at home but not at school. Half of the newcomers who have lived in the town for more than five years have picked up \"snicket\", some of them quite proudly.",
+      "There are limits to the study, as the team readily acknowledges. Most of the interviews were carried out near the market on Saturdays, so people who work at weekends are under-represented. A few of the older participants may also have given the word they thought the students wanted to hear. Neither of these problems is easy to solve with a clipboard.",
+      "The results will be displayed at the public library next month, with recordings. Visitors can add their own word to a large map on the wall. Mr Adeyemi expects arguments. \"A lot of people feel that theirs is the proper one,\" he says. \"None of us is completely neutral about the words we grew up with. I'm a ginnel man myself, and I've had to stay out of the counting.\""
+    ],
+    "glossary": [
+      [
+        "sixth-form",
+        "de los dos últimos cursos de bachillerato"
+      ],
+      [
+        "household",
+        "hogar, familia"
+      ],
+      [
+        "rarity",
+        "rareza"
+      ],
+      [
+        "newcomer",
+        "recién llegado"
+      ],
+      [
+        "acknowledge",
+        "reconocer, admitir"
+      ],
+      [
+        "clipboard",
+        "tabla con sujetapapeles"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What surprised Mr Adeyemi?",
+        "options": [
+          "How many residents agreed to take part",
+          "How long some people's answers were",
+          "How many different words were recorded",
+          "How few young people knew any local word"
+        ],
+        "answer": 2,
+        "explain_es": "'The number of words was a surprise to their teacher... who had expected four or five.'"
+      },
+      {
+        "type": "mc",
+        "q": "Why is it 'The number of words was' but 'a number of people were'?",
+        "options": [
+          "'The number' is one figure, while 'a number of' means several",
+          "'Words' is uncountable here, while 'people' is a plural noun",
+          "The first is about the past, while the second still continues",
+          "Things take a singular verb, while humans take a plural one"
+        ],
+        "answer": 0,
+        "explain_es": "'The number of' concuerda en singular (es la cifra); 'a number of' equivale a 'several' y va en plural."
+      },
+      {
+        "type": "tf",
+        "q": "More residents use 'snicket' than 'ginnel'.",
+        "answer": "F",
+        "explain_es": "Falso: 'ginnel' el 41 % y 'snicket' el 33 %."
+      },
+      {
+        "type": "mc",
+        "q": "What do the students conclude about the local dialect?",
+        "options": [
+          "It will probably have vanished within a generation",
+          "Its words may have shifted to more private settings",
+          "It is now stronger among teenagers than older people",
+          "It survives mainly among people who are new to town"
+        ],
+        "answer": 1,
+        "explain_es": "Las pruebas apuntan a un cambio en dónde se usan las palabras, no a su desaparición."
+      },
+      {
+        "type": "mc",
+        "q": "Why might the sample not represent the whole town?",
+        "options": [
+          "Only people over sixty were willing to be recorded",
+          "The students questioned their own families first",
+          "Newcomers were deliberately left out of the study",
+          "Interviews clashed with some people's working hours"
+        ],
+        "answer": 3,
+        "explain_es": "Se entrevistó sobre todo los sábados, así que quienes trabajan los fines de semana están poco representados."
+      },
+      {
+        "type": "tf",
+        "q": "Mr Adeyemi stayed out of the counting because he has a preference of his own.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'I'm a ginnel man myself, and I've had to stay out of the counting'."
+      },
+      {
+        "type": "vocab",
+        "q": "If you have 'picked up' a word, you have…",
+        "options": [
+          "learnt it without formal study",
+          "looked it up in a dictionary",
+          "stopped using it on purpose",
+          "corrected someone for using it"
+        ],
+        "answer": 0,
+        "explain_es": "'To pick up' una palabra o idioma es aprenderlo sobre la marcha."
+      }
+    ],
+    "ev": [
+      "Most of the replies were short, although a number of people were keen to explain at length why their neighbours were wrong.",
+      "The number of words was a surprise to their teacher",
+      "each of these rarities was checked twice."
+    ]
+  },
+  {
+    "id": "r7-c1-the-least-widely-known-name",
+    "title": "Three Names on a Shortlist",
+    "level": "C1",
+    "genre": "newspaper column",
+    "topic": "Choosing a town's Citizen of the Year",
+    "emoji": "🏅",
+    "unit": 11,
+    "grammar": [
+      1
+    ],
+    "words": 413,
+    "focus": "Superlative compound adjectives",
+    "paragraphs": [
+      "Each autumn the port town of Saltash Quay names its Citizen of the Year, and each autumn I am asked to write about the shortlist. This year there are three names, and the order in which I present them is, I promise, alphabetical.",
+      "Professor Helen Achterberg needs little introduction. She is probably the best-known marine biologist on this stretch of coast, and among the most highly regarded anywhere. Her research on eelgrass changed the way harbours are dredged. She is also, by her own cheerful admission, the worst-organised person in her department, and has twice left an award on a bus.",
+      "Then there is Samuel Boakye, the longest-serving volunteer at the lifeboat station. He joined at eighteen and is now sixty-two. Ask the crew who the hardest-working member is and they answer before you finish. Ask Boakye and he names somebody else. He has been called a role model so often that he now leaves the room when he sees the phrase coming.",
+      "The third candidate is the least widely known. Nadia Ferreira cleans offices from five in the morning and teaches adults to read from six in the evening. She is largely self-taught as a teacher; she left school at fifteen and returned to study in her thirties. Against all odds, her Monday class, which began with three people around a kitchen table, now fills the upstairs room of the library. Several former pupils have gone on to run classes of their own.",
+      "If prizes went to the most frequently photographed, Achterberg would win comfortably. If they went to the most deeply loved, I suspect it would be a close thing between the other two. But the rules ask for something harder to measure: the person whose work will leave the longest-lasting legacy.",
+      "I have changed my mind about this more than once. A scientific discovery can protect a harbour for a century. Forty-four years of going out in filthy weather have saved people who now have grandchildren. Yet I keep returning to the reading class. Its results are the slowest to appear and the most easily overlooked, and they multiply. A parent who learns to read at forty reads to a child, who never knows that it might have been otherwise.",
+      "The judges, who include some of the sharpest-tongued people in the town, meet on Friday. I do not envy them. Whoever wins, the other two will be in the front row clapping, and Boakye will be looking for the exit."
+    ],
+    "glossary": [
+      [
+        "shortlist",
+        "lista de finalistas"
+      ],
+      [
+        "eelgrass",
+        "hierba marina"
+      ],
+      [
+        "dredge",
+        "dragar"
+      ],
+      [
+        "lifeboat",
+        "bote salvavidas, lancha de rescate"
+      ],
+      [
+        "overlooked",
+        "pasado por alto"
+      ],
+      [
+        "filthy",
+        "(tiempo) horrible, pésimo"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "In what order does the columnist present the three candidates?",
+        "options": [
+          "From the most famous to the least famous",
+          "Alphabetically by their family names",
+          "According to their years of service",
+          "From the weakest case to the strongest"
+        ],
+        "answer": 1,
+        "explain_es": "'The order... is, I promise, alphabetical': Achterberg, Boakye, Ferreira."
+      },
+      {
+        "type": "tf",
+        "q": "'The most highly regarded' could correctly be replaced by 'the most high regarded'.",
+        "answer": "F",
+        "explain_es": "Falso: antes del participio va el adverbio 'highly'. Lo correcto es 'the most highly regarded' o 'the best-regarded'."
+      },
+      {
+        "type": "mc",
+        "q": "How does Boakye react to praise?",
+        "options": [
+          "He tries to avoid it or pass it to others",
+          "He accepts it politely but does not believe it",
+          "He complains that the crew exaggerate his age",
+          "He uses it to raise money for the lifeboat"
+        ],
+        "answer": 0,
+        "explain_es": "Nombra a otra persona y sale de la sala cuando ve venir el elogio."
+      },
+      {
+        "type": "mc",
+        "q": "What is remarkable about Ferreira's Monday class?",
+        "options": [
+          "It was set up by the library for office cleaners",
+          "Its pupils are mostly children whose parents work early",
+          "It has grown considerably from very modest beginnings",
+          "It is taught by several qualified former teachers"
+        ],
+        "answer": 2,
+        "explain_es": "Empezó con tres personas en una cocina y ahora llena una sala de la biblioteca."
+      },
+      {
+        "type": "mc",
+        "q": "Which candidate does the columnist seem to lean towards, and why?",
+        "options": [
+          "Achterberg, because science lasts for a century",
+          "Boakye, because saving lives comes before everything",
+          "None of them, because the rules are too vague",
+          "Ferreira, because the effects spread from person to person"
+        ],
+        "answer": 3,
+        "explain_es": "Inferencia: vuelve siempre a la clase de lectura, cuyos resultados 'multiply'."
+      },
+      {
+        "type": "tf",
+        "q": "Ferreira took up her studies again as an adult, years after leaving school.",
+        "answer": "T",
+        "explain_es": "Verdadero: dejó la escuela a los quince y volvió a estudiar pasados los treinta."
+      },
+      {
+        "type": "vocab",
+        "q": "To succeed 'against all odds' is to succeed…",
+        "options": [
+          "despite strange habits",
+          "although it seemed very unlikely",
+          "by breaking the usual rules",
+          "with help from many people"
+        ],
+        "answer": 1,
+        "explain_es": "'Against all odds' significa contra todo pronóstico."
+      }
+    ],
+    "ev": [
+      "She is probably the best-known marine biologist on this stretch of coast, and among the most highly regarded anywhere.",
+      "Samuel Boakye, the longest-serving volunteer at the lifeboat station.",
+      "Ask the crew who the hardest-working member is"
+    ]
+  },
+  {
+    "id": "r7-c1-before-you-say-yes",
+    "title": "Four Hundred Jars a Month",
+    "level": "C1",
+    "genre": "letter",
+    "topic": "Advice on a first business contract",
+    "emoji": "🫙",
+    "unit": 12,
+    "grammar": [
+      1
+    ],
+    "words": 412,
+    "focus": "Adverb clauses of condition",
+    "paragraphs": [
+      "Dear Meera,",
+      "Your mother tells me that a café chain wants to stock your chutney and that you are about to say yes before breakfast. I ran a small food business for nine years, so allow me to be the dull aunt for five minutes.",
+      "Congratulations first. It's a real achievement. Now read the offer again slowly, and imagine that everything which can go wrong will go wrong in the same week.",
+      "They want four hundred jars a month. You can accept that, provided that your kitchen can really produce them. I mean in August, with a cold, when the onions are late. If you can manage two hundred and fifty comfortably, say two hundred and fifty. A buyer will forgive a modest promise far sooner than a broken one.",
+      "Next, the money. They offer to pay sixty days after delivery. That is normal enough, and it can also sink you. As long as you have savings to buy sugar and jars in the meantime, you will survive it. If you don't, ask for thirty days, or for half in advance. They may refuse, but asking costs nothing as long as you stay polite.",
+      "I see that the contract requires you to sell to nobody else in the county. Do not sign that, unless they guarantee a minimum order for the whole year. Otherwise they could order twenty jars in January and leave you unable to sell the rest down the road.",
+      "Put a little aside in case a batch fails. One will. Keep the receipt for every ingredient in case there is ever a question about what went into a jar.",
+      "I would also agree to a trial period, on condition that either side can end it with a month's notice. It protects them, which makes them more willing, and it protects you if they turn out to be difficult.",
+      "You may think I am trying to put you off. Far from it. I'd be delighted to see your labels on their shelves. A startup can get off the ground on enthusiasm, but it only stays in the black if somebody reads the small print. Provided you do that, I see no reason why it shouldn't be you.",
+      "Ring me on Sunday, if you like. Don't ring before ten unless the kitchen is on fire. And bring two jars, in case I need to carry out some very thorough research on toast.",
+      "With love and only a little bossiness,",
+      "Aunt Devi"
+    ],
+    "glossary": [
+      [
+        "stock",
+        "vender, tener en existencias"
+      ],
+      [
+        "dull",
+        "aburrido, soso"
+      ],
+      [
+        "batch",
+        "tanda, lote"
+      ],
+      [
+        "receipt",
+        "recibo, factura"
+      ],
+      [
+        "trial period",
+        "periodo de prueba"
+      ],
+      [
+        "small print",
+        "letra pequeña (menuda)"
+      ],
+      [
+        "bossiness",
+        "tendencia a dar órdenes"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "What does Aunt Devi advise about the number of jars?",
+        "options": [
+          "Promise only what Meera is sure she can deliver",
+          "Accept the figure and hire help if it proves hard",
+          "Offer more jars in August, when ingredients are cheap",
+          "Refuse any order that is larger than the last one"
+        ],
+        "answer": 0,
+        "explain_es": "'A buyer will forgive a modest promise far sooner than a broken one.'"
+      },
+      {
+        "type": "mc",
+        "q": "According to the letter, when may Meera accept a ban on selling to other buyers?",
+        "options": [
+          "When the café chain pays within thirty days",
+          "When a minimum yearly order is guaranteed",
+          "When the trial period has come to an end",
+          "When her savings cover the cost of the jars"
+        ],
+        "answer": 1,
+        "explain_es": "'Do not sign that, unless they guarantee a minimum order for the whole year.'"
+      },
+      {
+        "type": "tf",
+        "q": "'Keep the receipt in case there is ever a question' means she should keep it only after someone has asked.",
+        "answer": "F",
+        "explain_es": "Falso: 'in case' indica precaución; se guarda antes, por si acaso."
+      },
+      {
+        "type": "tf",
+        "q": "The aunt believes that a trial period could benefit both Meera and the café chain.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'It protects them... and it protects you'."
+      },
+      {
+        "type": "mc",
+        "q": "What is the aunt's attitude to the offer as a whole?",
+        "options": [
+          "She thinks Meera is too inexperienced to accept it",
+          "She suspects the chain of trying to cheat her niece",
+          "She is in favour, as long as the details are sound",
+          "She is indifferent and is writing to please the family"
+        ],
+        "answer": 2,
+        "explain_es": "Actitud: se alegra, pero insiste en leer la letra pequeña."
+      },
+      {
+        "type": "mc",
+        "q": "Why does the aunt mention 'very thorough research on toast'?",
+        "options": [
+          "She means to test whether the chutney is safe",
+          "She plans to study the café's breakfast menu",
+          "She wants Meera to invent a second product",
+          "She is joking that she would like to eat some"
+        ],
+        "answer": 3,
+        "explain_es": "Humor: quiere comer chutney con tostadas."
+      },
+      {
+        "type": "vocab",
+        "q": "A business that 'stays in the black' is one that…",
+        "options": [
+          "keeps its plans secret",
+          "does not lose money",
+          "works mostly at night",
+          "owes money to a bank"
+        ],
+        "answer": 1,
+        "explain_es": "'In the black' es tener saldo positivo; 'in the red', números rojos."
+      }
+    ],
+    "ev": [
+      "You can accept that, provided that your kitchen can really produce them.",
+      "Do not sign that, unless they guarantee a minimum order for the whole year.",
+      "Put a little aside in case a batch fails."
+    ]
+  },
+  {
+    "id": "r8-c2-report-on-junior-training-loads",
+    "title": "Seven Sessions a Week",
+    "level": "C2",
+    "genre": "committee report",
+    "topic": "Training loads in a junior rowing squad",
+    "emoji": "🚣",
+    "unit": 9,
+    "grammar": [
+      2
+    ],
+    "words": 499,
+    "focus": "Prepositional and phrasal verbs in formal writing",
+    "paragraphs": [
+      "Report to the Committee of Harbourside Rowing Club on training loads among members aged fourteen to eighteen",
+      "## Background and method",
+      "In March the Committee asked the undersigned to look into a run of injuries and withdrawals in the junior squad, and to report on whether the winter programme had given rise to them. The review was carried out between April and June. It consisted of an examination of two seasons of attendance records, interviews with nineteen rowers and their families, and conversations with all four coaches. We have also drawn on published guidance for youth sport.",
+      "## Findings",
+      "Over the two seasons, the number of weekly sessions rose from four to seven. No single decision brought about this increase. Sessions were added one at a time, usually before a regatta, and none was subsequently removed. Several parents pointed out that rest days had disappeared without anyone proposing their abolition.",
+      "Of the eleven injuries recorded over the winter, eight were to the lower back or wrists. We cannot attribute all of them to training. Two resulted from falls unconnected with the club, and growth may account for some of the others. Nevertheless, the pattern is consistent with insufficient recovery, and we are unable to rule out the programme as a cause.",
+      "The interviews were more troubling than the figures. A majority of rowers described feeling obliged to attend optional sessions. Some had concealed pain for fear of losing their seat in a boat. Three spoke of exhaustion that had begun to take its toll on schoolwork and sleep. It should be stressed that none of them blamed an individual coach, and that all spoke of the club with affection.",
+      "## Points of disagreement",
+      "The head coach holds that ambitious young athletes must learn to cope with a demanding schedule, and that a risk-averse club will soon cease to compete. We do not dismiss this view. A calculated risk, however, presupposes that someone has calculated it. At present no record is kept of how much any rower does in a week, including sport outside the club, and the question therefore cannot be settled either way.",
+      "## Recommendations",
+      "We recommend that the junior programme be limited to five sessions, one of which should consist of light technical work. Each rower should keep a simple weekly log. Any report of pain should result in a conversation, never in the automatic loss of a place. Finally, we propose that these arrangements be reviewed after one season, so that the club may establish whether they have had the intended effect.",
+      "We are aware that some members would prefer to put off any change until after the summer championships. We advise against postponement. The conditions to which the juniors are currently exposed will not improve of their own accord, and the championships are precisely the occasion for which extra sessions have tended to be introduced.",
+      "We wish to thank the families who gave up their evenings to speak to us, and the coaches, who opened their records without hesitation."
+    ],
+    "glossary": [
+      [
+        "the undersigned",
+        "los abajo firmantes"
+      ],
+      [
+        "regatta",
+        "regata"
+      ],
+      [
+        "subsequently",
+        "posteriormente"
+      ],
+      [
+        "conceal",
+        "ocultar"
+      ],
+      [
+        "risk-averse",
+        "reacio al riesgo"
+      ],
+      [
+        "presuppose",
+        "presuponer"
+      ],
+      [
+        "log",
+        "registro, diario"
+      ],
+      [
+        "of their own accord",
+        "por sí solos"
+      ]
+    ],
+    "questions": [
+      {
+        "type": "mc",
+        "q": "How did the number of weekly sessions come to reach seven?",
+        "options": [
+          "The head coach introduced a new plan at the start of winter",
+          "Extra sessions accumulated gradually and were never withdrawn",
+          "Parents asked for more training before each major regatta",
+          "Rest days were formally abolished by a vote of the Committee"
+        ],
+        "answer": 1,
+        "explain_es": "'Sessions were added one at a time... and none was subsequently removed.'"
+      },
+      {
+        "type": "mc",
+        "q": "What do the authors conclude about the cause of the injuries?",
+        "options": [
+          "The programme is probably blameless, although proof is incomplete",
+          "Growth is likely to explain most of them, though not every one",
+          "The programme may well have contributed, though proof is lacking",
+          "Falls outside the club may perhaps account for the majority"
+        ],
+        "answer": 2,
+        "explain_es": "El patrón es compatible con falta de recuperación y no pueden descartar ('rule out') el programa."
+      },
+      {
+        "type": "mc",
+        "q": "In 'whether the winter programme had given rise to them', the phrase 'given rise to' could best be replaced by…",
+        "options": [
+          "caused",
+          "resulted from",
+          "increased with",
+          "coincided with"
+        ],
+        "answer": 0,
+        "explain_es": "'Give rise to' significa causar. 'Result from' invertiría la relación de causa y efecto."
+      },
+      {
+        "type": "tf",
+        "q": "'Two resulted from falls' means that the two injuries led to falls.",
+        "answer": "F",
+        "explain_es": "Falso: 'result from' señala la causa; las caídas provocaron las lesiones. 'Result in' indicaría la consecuencia."
+      },
+      {
+        "type": "mc",
+        "q": "What is the authors' reply to the head coach?",
+        "options": [
+          "Young athletes should never be exposed to any kind of risk",
+          "Competing successfully matters less than enjoying the sport",
+          "Other clubs manage to compete with a much lighter schedule",
+          "A risk cannot be called calculated if nothing is being measured"
+        ],
+        "answer": 3,
+        "explain_es": "'A calculated risk... presupposes that someone has calculated it', y no se registra la carga semanal."
+      },
+      {
+        "type": "mc",
+        "q": "Why do the authors reject waiting until after the championships?",
+        "options": [
+          "Such events are just when extra training has usually crept in",
+          "The coaches have already refused to delay any of the changes",
+          "Injuries are more common in summer than during the winter",
+          "The Committee will not be able to meet again before autumn"
+        ],
+        "answer": 0,
+        "explain_es": "Los campeonatos son precisamente la ocasión en que se han añadido sesiones."
+      },
+      {
+        "type": "tf",
+        "q": "The rowers who were interviewed expressed resentment towards their coaches.",
+        "answer": "F",
+        "explain_es": "Falso: ninguno culpó a un entrenador y todos hablaron del club con afecto."
+      },
+      {
+        "type": "tf",
+        "q": "The report would allow the new arrangements to be judged again after a season.",
+        "answer": "T",
+        "explain_es": "Verdadero: 'we propose that these arrangements be reviewed after one season'."
+      },
+      {
+        "type": "vocab",
+        "q": "If exhaustion 'takes its toll on' sleep, it…",
+        "options": [
+          "makes it unnecessary",
+          "has a damaging effect on it",
+          "is caused entirely by it",
+          "delays it by a fixed amount"
+        ],
+        "answer": 1,
+        "explain_es": "'To take its toll (on)' es pasar factura, causar daño."
+      }
+    ],
+    "ev": [
+      "The review was carried out between April and June. It consisted of an examination of two seasons of attendance records",
+      "Two resulted from falls unconnected with the club, and growth may account for some of the others.",
+      "we are unable to rule out the programme as a cause."
+    ]
+  }
+]
