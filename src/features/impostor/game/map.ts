@@ -1,10 +1,13 @@
-/* ECYR English — branch floor plan (world units).
-   Coordinates below are written in "plan units" and multiplied by MAP_SCALE at load time,
-   so rooms, halls and doors are roomier while characters keep their size. */
+/* ECYR English — the world of the videogame mode: what a map is and how you walk, see and find your way in it.
+   Every map is plain data (maps/*.ts, world units); this file turns it into a grid that movement, sight,
+   pathfinding and the painter share, so what you see is exactly what you can walk on. */
 
 export interface Rect { x: number; y: number; w: number; h: number }
+export interface Pt { x: number; y: number }
 
-export type Floor = "wood" | "tile" | "carpet" | "check" | "lab" | "marble" | "hall" | "rug";
+export type Floor =
+  | "wood" | "tile" | "carpet" | "check" | "lab" | "marble" | "hall" | "rug"
+  | "grass" | "path" | "plaza" | "parquet" | "court" | "terrazzo" | "concrete" | "soil" | "deck" | "steel";
 
 export interface Room {
   id: string;
@@ -12,313 +15,376 @@ export interface Room {
   es: string;
   /* one-line description used when a mission is completed in that room */
   about: string;
+  /* delivery clues, from easy (A1–A2) to hard (B2–C2): they describe the place without naming it */
+  clue: [string, string, string];
   r: Rect;
   floor: Floor;
   accent: string;
 }
+
+/* what the interface needs to name a spot */
+export interface Place { id: string; en: string; es: string; about: string; accent: string }
+
+/* a floor area that is not a room: corridors, lawns, paths, bridges */
+export interface Area extends Rect { floor: Floor; label?: string }
+export type Door = Rect & { v: boolean };
+/* furniture players walk around; `z` is how tall it stands (drawn above its footprint) */
+export type Furniture = Rect & { kind: string; label?: string; c?: string; z?: number };
+/* floor art nobody bumps into */
+export type Decal = Rect & { kind: string; label?: string; c?: string };
 
 export interface Station {
   id: string;
   room: string;
   x: number;
   y: number;
-  mission: string; // mission id
+  mission: string; // classic mission id (missions.ts)
+  /* unit challenges that make sense at this spot (units.ts) */
+  fits: string[];
   label: string;
 }
 
-export const MAP_SCALE = 1.3;
-export const WORLD = { w: 2780, h: 1900 };
-
-export const rooms: Room[] = [
-  { id: "kids", en: "Kids Classroom", es: "Aula Kids", about: "Where the youngest students learn with songs and games.", r: { x: 80, y: 60, w: 540, h: 440 }, floor: "rug", accent: "#7bbf5a" },
-  { id: "library", en: "Library", es: "Biblioteca", about: "A quiet room where you borrow books and graded readers.", r: { x: 720, y: 60, w: 520, h: 440 }, floor: "carpet", accent: "#b4441f" },
-  { id: "lab", en: "Language Lab", es: "Laboratorio", about: "Computers and headphones for listening practice.", r: { x: 1340, y: 60, w: 520, h: 440 }, floor: "lab", accent: "#3fa7d6" },
-  { id: "teens", en: "Teens Classroom", es: "Aula Teens", about: "The classroom for teenage groups.", r: { x: 1960, y: 60, w: 380, h: 440 }, floor: "wood", accent: "#f07a1a" },
-  { id: "cafe", en: "Cafeteria", es: "Cafetería", about: "Grab a coffee and a snack during the break.", r: { x: 80, y: 740, w: 540, h: 440 }, floor: "check", accent: "#e94f64" },
-  { id: "reception", en: "Reception", es: "Recepción", about: "The front desk: enrolment, information and the emergency bell.", r: { x: 720, y: 740, w: 980, h: 440 }, floor: "marble", accent: "#f5c518" },
-  { id: "adults", en: "Adults Classroom", es: "Aula Adultos", about: "Evening classes for adults and professionals.", r: { x: 1800, y: 740, w: 540, h: 440 }, floor: "wood", accent: "#9b6bd3" },
-  { id: "teachers", en: "Teachers' Room", es: "Sala de Profesores", about: "Teachers plan lessons and mark tests here.", r: { x: 80, y: 1420, w: 540, h: 420 }, floor: "tile", accent: "#4fb39a" },
-  { id: "exam", en: "Exam Room", es: "Sala de Exámenes", about: "Silence please! Official exams take place here.", r: { x: 720, y: 1420, w: 520, h: 420 }, floor: "tile", accent: "#d9d4c4" },
-  { id: "office", en: "Director's Office", es: "Dirección", about: "The director signs certificates and meets parents.", r: { x: 1340, y: 1420, w: 520, h: 420 }, floor: "carpet", accent: "#c9a227" },
-  { id: "speaking", en: "Speaking Corner", es: "Rincón de Conversación", about: "Sofas and plants: the place to practise conversation.", r: { x: 1960, y: 1420, w: 380, h: 420 }, floor: "rug", accent: "#e98fc0" },
-  { id: "bath", en: "Bathrooms", es: "Baños", about: "Wash your hands! (When the bathrooms are open…)", r: { x: 2440, y: 740, w: 260, h: 440 }, floor: "tile", accent: "#3fa7d6" }
-];
-
-/* four glass-walled sales offices around the reception lobby */
-export interface Office { id: string; en: string; es: string; r: Rect }
-export const offices: Office[] = [
-  { id: "sales1", en: "Sales Office 1", es: "Oficina de Ventas 1", r: { x: 720, y: 740, w: 190, h: 140 } },
-  { id: "sales2", en: "Sales Office 2", es: "Oficina de Ventas 2", r: { x: 1510, y: 740, w: 190, h: 140 } },
-  { id: "sales3", en: "Sales Office 3", es: "Oficina de Ventas 3", r: { x: 720, y: 1040, w: 190, h: 140 } },
-  { id: "sales4", en: "Sales Office 4", es: "Oficina de Ventas 4", r: { x: 1510, y: 1040, w: 190, h: 140 } }
-];
-/* glass walls between the offices and the lobby; each office has a wide door gap on its lobby side */
-export const glassWalls: Rect[] = offices.flatMap(({ r }) => {
-  const left = r.x < 1200, top = r.y < 960, G = 16, DOOR = 96;
-  const vx = left ? r.x + r.w : r.x - G;
-  const hy = top ? r.y + r.h : r.y - G;
-  const hx = left ? r.x : r.x - G;
-  /* door gap in the vertical wall, next to the lobby corridor */
-  const gapA = top ? r.y + r.h - DOOR : r.y, gapB = gapA + DOOR;
-  return [
-    { x: hx, y: hy, w: r.w + G, h: G },
-    top ? { x: vx, y: r.y, w: G, h: gapA - r.y } : { x: vx, y: gapB, w: G, h: r.y + r.h - gapB }
-  ];
-});
-
-export const halls: Rect[] = [
-  { x: 80, y: 560, w: 2620, h: 120 },
-  { x: 80, y: 1240, w: 2620, h: 120 }
-];
-
-export const BATH_DOOR: Rect & { v: boolean } = { x: 2490, y: 650, w: 160, h: 120, v: true };
-
-/* doors: v = vertical passage (connects top/bottom), h = horizontal passage */
-export const doors: (Rect & { v: boolean })[] = [
-  // top rooms → upper hall
-  { x: 270, y: 470, w: 160, h: 120, v: true },
-  { x: 900, y: 470, w: 160, h: 120, v: true },
-  { x: 1520, y: 470, w: 160, h: 120, v: true },
-  { x: 2070, y: 470, w: 160, h: 120, v: true },
-  // middle rooms ↔ halls
-  { x: 270, y: 650, w: 160, h: 120, v: true },
-  { x: 945, y: 650, w: 160, h: 120, v: true },
-  { x: 1325, y: 650, w: 160, h: 120, v: true },
-  { x: 1990, y: 650, w: 160, h: 120, v: true },
-  { x: 270, y: 1150, w: 160, h: 120, v: true },
-  { x: 1140, y: 1150, w: 160, h: 120, v: true },
-  { x: 1990, y: 1150, w: 160, h: 120, v: true },
-  // bottom rooms ← lower hall
-  { x: 270, y: 1330, w: 160, h: 120, v: true },
-  { x: 900, y: 1330, w: 160, h: 120, v: true },
-  { x: 1520, y: 1330, w: 160, h: 120, v: true },
-  { x: 2070, y: 1330, w: 160, h: 120, v: true },
-  // reception side doors
-  { x: 590, y: 880, w: 160, h: 160, v: false },
-  { x: 1670, y: 880, w: 160, h: 160, v: false },
-  BATH_DOOR
-];
-
-/* furniture players walk around: [rect, kind] */
-export type Furniture = Rect & { kind: string; label?: string };
-export const furniture: Furniture[] = [
-  // kids
-  { x: 150, y: 90, w: 300, h: 26, kind: "board", label: "red · blue · green" },
-  { x: 150, y: 220, w: 110, h: 70, kind: "kidtable" }, { x: 330, y: 220, w: 110, h: 70, kind: "kidtable" },
-  { x: 150, y: 360, w: 110, h: 70, kind: "kidtable" }, { x: 470, y: 330, w: 110, h: 110, kind: "toybox" },
-  // library
-  { x: 740, y: 90, w: 30, h: 360, kind: "shelf" }, { x: 1190, y: 90, w: 30, h: 360, kind: "shelf" },
-  { x: 860, y: 110, w: 240, h: 30, kind: "shelfH" }, { x: 880, y: 260, w: 200, h: 90, kind: "readtable" },
-  // lab
-  { x: 1380, y: 120, w: 440, h: 50, kind: "labdesk" }, { x: 1380, y: 260, w: 180, h: 50, kind: "labdesk" }, { x: 1640, y: 260, w: 180, h: 50, kind: "labdesk" },
-  // teens
-  { x: 2000, y: 90, w: 300, h: 26, kind: "board", label: "Present Perfect" },
-  { x: 2010, y: 200, w: 120, h: 60, kind: "desk" }, { x: 2180, y: 200, w: 120, h: 60, kind: "desk" },
-  { x: 2010, y: 330, w: 120, h: 60, kind: "desk" },
-  // cafe
-  { x: 100, y: 770, w: 300, h: 50, kind: "counter" },
-  { x: 160, y: 920, w: 90, h: 90, kind: "cafetable" }, { x: 380, y: 920, w: 90, h: 90, kind: "cafetable" }, { x: 270, y: 1060, w: 90, h: 90, kind: "cafetable" },
-  // reception
-  { x: 1125, y: 772, w: 180, h: 48, kind: "frontdesk" },
-  { x: 1110, y: 900, w: 140, h: 140, kind: "bell" },
-  // sales offices
-  { x: 736, y: 758, w: 100, h: 40, kind: "salesdesk", label: "1" }, { x: 1590, y: 758, w: 100, h: 40, kind: "salesdesk", label: "2" },
-  { x: 736, y: 1130, w: 100, h: 40, kind: "salesdesk", label: "3" }, { x: 1590, y: 1130, w: 100, h: 40, kind: "salesdesk", label: "4" },
-  // bathrooms
-  { x: 2620, y: 760, w: 70, h: 400, kind: "stalls" }, { x: 2452, y: 820, w: 34, h: 260, kind: "sinks" },
-  // AC unit on the adults' classroom wall
-  { x: 2190, y: 744, w: 130, h: 30, kind: "ac" },
-  // the watchman's post in the south hallway
-  { x: 1318, y: 1262, w: 44, h: 40, kind: "npc" },
-  // adults
-  { x: 1840, y: 770, w: 300, h: 26, kind: "board", label: "Phrasal verbs" },
-  { x: 1890, y: 880, w: 330, h: 70, kind: "meeting" }, { x: 1890, y: 1040, w: 330, h: 70, kind: "meeting" },
-  // teachers
-  { x: 100, y: 1450, w: 40, h: 300, kind: "lockers" },
-  { x: 240, y: 1560, w: 260, h: 120, kind: "bigtable" },
-  { x: 460, y: 1760, w: 140, h: 60, kind: "sofa" },
-  // exam
-  { x: 780, y: 1520, w: 70, h: 50, kind: "examdesk" }, { x: 940, y: 1520, w: 70, h: 50, kind: "examdesk" }, { x: 1100, y: 1520, w: 70, h: 50, kind: "examdesk" },
-  { x: 780, y: 1660, w: 70, h: 50, kind: "examdesk" }, { x: 940, y: 1660, w: 70, h: 50, kind: "examdesk" }, { x: 1100, y: 1660, w: 70, h: 50, kind: "examdesk" },
-  { x: 920, y: 1780, w: 110, h: 40, kind: "clock" },
-  // office
-  { x: 1480, y: 1560, w: 240, h: 80, kind: "bossdesk" }, { x: 1360, y: 1450, w: 30, h: 220, kind: "frames" },
-  { x: 1760, y: 1740, w: 80, h: 80, kind: "plant" },
-  // speaking corner
-  { x: 1990, y: 1460, w: 60, h: 160, kind: "sofaV" }, { x: 2250, y: 1460, w: 60, h: 160, kind: "sofaV" },
-  { x: 2100, y: 1660, w: 100, h: 60, kind: "coffeetable" }, { x: 2260, y: 1760, w: 60, h: 60, kind: "plant" }
-];
-
-export const stations: Station[] = [
-  { id: "s-kids", room: "kids", x: 520, y: 230, mission: "picture", label: "Picture cards" },
-  { id: "s-library", room: "library", x: 980, y: 400, mission: "sort", label: "Shelve the words" },
-  { id: "s-lab", room: "lab", x: 1600, y: 400, mission: "listen", label: "Listening booth" },
-  { id: "s-teens", room: "teens", x: 2250, y: 360, mission: "unscramble", label: "Sentence builder" },
-  { id: "s-cafe", room: "cafe", x: 470, y: 800, mission: "order", label: "Take the order" },
-  { id: "s-reception", room: "reception", x: 1215, y: 852, mission: "phone", label: "Answer the phone" },
-  { id: "s-ac", room: "adults", x: 2250, y: 830, mission: "ac", label: "Fix the AC" },
-  { id: "s-books", room: "library", x: 1130, y: 200, mission: "books", label: "Find the missing books" },
-  { id: "s-guard", room: "reception", x: 1300, y: 1305, mission: "security", label: "Security check" },
-  { id: "s-bath", room: "bath", x: 2540, y: 1000, mission: "sign", label: "Fix the bathroom sign" },
-  { id: "s-adults", room: "adults", x: 2080, y: 1150 - 30, mission: "grammar", label: "Fix the email" },
-  { id: "s-teachers", room: "teachers", x: 370, y: 1740, mission: "spot", label: "Mark the test" },
-  { id: "s-exam", room: "exam", x: 1180, y: 1460, mission: "gap", label: "Exam paper" },
-  { id: "s-office", room: "office", x: 1600, y: 1720, mission: "levels", label: "File certificates" },
-  { id: "s-speaking", room: "speaking", x: 2150, y: 1775, mission: "reply", label: "Small talk" }
-];
-
-export const BELL = { x: 1180, y: 970 };
-export const RANGE = { use: 110, kill: 130, report: 150, bell: 150, vent: 95, fix: 110 };
-export const VISION = { crew: 440, impostor: 560, lightsOut: 0.42 };
-
-/* impostor vents: linked vents form a network you can hop through */
+/* linked vents form a network an impostor can hop through */
 export interface Vent { id: string; x: number; y: number; room: string; links: string[] }
-export const vents: Vent[] = [
-  { id: "v-kids", x: 380, y: 462, room: "kids", links: ["v-cafe"] },
-  { id: "v-cafe", x: 530, y: 1120, room: "cafe", links: ["v-kids", "v-teachers"] },
-  { id: "v-teachers", x: 210, y: 1800, room: "teachers", links: ["v-cafe"] },
-  { id: "v-library", x: 1150, y: 445, room: "library", links: ["v-reception"] },
-  { id: "v-reception", x: 1600, y: 965, room: "reception", links: ["v-library", "v-exam"] },
-  { id: "v-exam", x: 1185, y: 1785, room: "exam", links: ["v-reception"] },
-  { id: "v-lab", x: 1410, y: 445, room: "lab", links: ["v-adults"] },
-  { id: "v-adults", x: 1860, y: 1140, room: "adults", links: ["v-lab", "v-office", "v-speaking"] },
-  { id: "v-office", x: 1410, y: 1790, room: "office", links: ["v-adults"] },
-  { id: "v-speaking", x: 2060, y: 1790, room: "speaking", links: ["v-adults"] }
-];
+/* moving walkway: carries whoever stands on it (units / second) */
+export interface Belt extends Rect { vx: number; vy: number }
+export interface Office { id: string; en: string; es: string; r: Rect }
 
-/* sabotage repair points */
-export const FUSE = { x: 1300, y: 1290, label: "Fuse box" };
-export const ALARM_PANELS: { id: "A" | "B"; x: number; y: number; room: string }[] = [
-  { id: "A", x: 820, y: 430, room: "library" },
-  { id: "B", x: 1790, y: 1500, room: "office" }
-];
+export type MapId = "academy" | "campus" | "airport";
 
-
-/* the watchman and his scanner arch */
-export const GUARD = { x: 1340, y: 1300 };
-export const SCANNER: Rect = { x: 1150, y: 1186, w: 140, h: 34 };
-
-/* spots where the missing student books can be hidden */
-export const BOOK_SPOTS = [
-  { x: 815, y: 845 }, { x: 1605, y: 845 }, { x: 815, y: 1080 }, { x: 1605, y: 1080 },
-  { x: 560, y: 120 }, { x: 160, y: 1130 }, { x: 1440, y: 1790 }, { x: 2600, y: 1300 },
-  { x: 160, y: 620 }, { x: 1810, y: 620 }, { x: 1010, y: 1790 }, { x: 2210, y: 1680 },
-  { x: 2300, y: 430 }, { x: 1800, y: 430 }, { x: 560, y: 1500 }
-];
-
-/* ---- apply MAP_SCALE once, to every coordinate above ---- */
-(function scaleMap() {
-  const k = MAP_SCALE, seen = new Set<object>();
-  const sc = (o: { x: number; y: number; w?: number; h?: number }) => {
-    if (seen.has(o)) return;
-    seen.add(o);
-    o.x = Math.round(o.x * k); o.y = Math.round(o.y * k);
-    if (o.w !== undefined) o.w = Math.round(o.w * k);
-    if (o.h !== undefined) o.h = Math.round(o.h * k);
-  };
-  WORLD.w = Math.round(WORLD.w * k); WORLD.h = Math.round(WORLD.h * k);
-  rooms.forEach((r) => sc(r.r)); offices.forEach((o) => sc(o.r));
-  [...glassWalls, ...halls, ...doors, ...furniture, ...stations, ...vents, ...ALARM_PANELS, ...BOOK_SPOTS].forEach(sc);
-  [BELL, FUSE, GUARD, SCANNER].forEach(sc);
-})();
-
-/* ---- line of sight: walls block vision (furniture doesn't) ---- */
-const CELL = 10;
-const GW = Math.ceil(WORLD.w / CELL), GH = Math.ceil(WORLD.h / CELL);
-let floorGrid: Uint8Array | null = null;
-function grid() {
-  if (floorGrid) return floorGrid;
-  const g = new Uint8Array(GW * GH);
-  const mark = (r: Rect) => {
-    for (let y = Math.floor(r.y / CELL); y < Math.ceil((r.y + r.h) / CELL); y++)
-      for (let x = Math.floor(r.x / CELL); x < Math.ceil((r.x + r.w) / CELL); x++)
-        if (x >= 0 && y >= 0 && x < GW && y < GH) g[y * GW + x] = 1;
-  };
-  rooms.forEach((r) => mark(r.r));
-  halls.forEach(mark);
-  doors.forEach(mark);
-  floorGrid = g;
-  return g;
-}
-export function isFloor(x: number, y: number) {
-  const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
-  if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) return false;
-  return grid()[cy * GW + cx] === 1;
+export interface MapSpec {
+  id: MapId;
+  en: string;
+  es: string;
+  blurbEn: string;
+  blurbEs: string;
+  /* recommended number of players */
+  size: [number, number];
+  w: number;
+  h: number;
+  theme: "academy" | "campus" | "airport";
+  /* painted in this order: areas, then solid blocks (buildings), then rooms and doors carved into them */
+  areas: Area[];
+  blocks?: Rect[];
+  /* you see across it but cannot walk on it */
+  water?: Rect[];
+  bridges?: Area[];
+  /* green walls: they stop your feet and your eyes */
+  hedges?: Rect[];
+  /* how anywhere outside the rooms is called */
+  hall: Place;
+  rooms: Room[];
+  doors: Door[];
+  offices?: Office[];
+  glass?: Rect[];
+  furniture: Furniture[];
+  decals?: Decal[];
+  stations: Station[];
+  vents: Vent[];
+  belts?: Belt[];
+  bell: Pt;
+  /* repair points of each sabotage */
+  fuse: Pt & { room: string };
+  panels: { id: "A" | "B"; x: number; y: number; room: string }[];
+  router: Pt & { room: string };
+  /* attendance board: how many people are in each room right now */
+  board?: Pt & { room: string };
+  /* the watchman and his scanner arch */
+  guard?: Pt;
+  scanner?: Rect;
+  /* closed in some games */
+  bathDoor?: Door;
+  bookSpots: Pt[];
+  lamps?: Pt[];
 }
 
-/* ray-marched visibility polygon around the eye: flat [x0, y0, x1, y1, …] */
-export function sightPoints(ex: number, ey: number, radius: number, rays = 160): Float32Array {
-  const pts = new Float32Array(rays * 2);
-  const step = 8;
-  for (let i = 0; i < rays; i++) {
-    const a = (i / rays) * Math.PI * 2;
-    const dx = Math.cos(a), dy = Math.sin(a);
-    let d = 0;
-    while (d < radius) {
-      d += step;
-      /* step a little into the wall so the wall itself stays lit */
-      if (!isFloor(ex + dx * d, ey + dy * d)) { d += 22; break; }
-    }
-    d = Math.min(d, radius);
-    pts[i * 2] = ex + dx * d;
-    pts[i * 2 + 1] = ey + dy * d;
-  }
-  return pts;
-}
-
-/* ghosts float through walls but stay inside the building */
-export function ghostMove(x: number, y: number, dx: number, dy: number) {
-  return { x: Math.max(60, Math.min(WORLD.w - 60, x + dx)), y: Math.max(60, Math.min(WORLD.h - 40, y + dy)) };
-}
+export const RANGE = { use: 110, kill: 130, report: 150, bell: 150, vent: 95, fix: 110, drop: 120 };
+export const VISION = { crew: 480, impostor: 600, lightsOut: 0.4 };
 export const SPEED = 390; // units / second
-export const RADIUS = 20;
+export const GHOST_SPEED = 1.35;
+/* feet: half-width and half-depth of the space a character needs */
+const RX = 18, RY = 12;
 
-export function spawnPoint(i: number, n: number) {
-  const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
-  return { x: Math.round(BELL.x + Math.cos(a) * 190), y: Math.round(BELL.y + Math.sin(a) * 150) };
-}
+export const CELL = 10;
+export const FLOOR = 1, SOLID = 2, CLEAR = 4, HEDGE = 8, WATER = 16; // CLEAR: does not block the view
+const NAV = 20;
+const INF = 0x3fffffff;
 
-const inside = (x: number, y: number, r: Rect, mx: number, my: number) =>
-  x >= r.x + mx && x <= r.x + r.w - mx && y >= r.y + my && y <= r.y + r.h - my;
+export class GameMap {
+  readonly spec: MapSpec;
+  readonly id: MapId;
+  readonly w: number;
+  readonly h: number;
+  readonly gw: number;
+  readonly gh: number;
+  readonly grid: Uint8Array;
+  readonly rooms: Room[];
+  readonly stations: Station[];
+  readonly vents: Vent[];
+  private readonly nw: number;
+  private readonly nh: number;
+  private nav: Uint8Array | null = null;
+  private flows = new Map<string, Int32Array>();
+  /* doors that are shut right now (bathrooms out of order, "doors" sabotage) */
+  closed: Rect[] = [];
+  private closedKey = "";
 
-/* doors that are locked this game (e.g. the bathrooms) */
-let blocked: Rect[] = [];
-export function setBlocked(r: Rect[]) { blocked = r; }
-
-export function walkable(x: number, y: number): boolean {
-  const m = RADIUS;
-  if (blocked.some((b) => x > b.x - 4 && x < b.x + b.w + 4 && y > b.y - 4 && y < b.y + b.h + 4)) return false;
-  if (glassWalls.some((w) => x > w.x - 14 && x < w.x + w.w + 14 && y > w.y - 14 && y < w.y + w.h + 16)) return false;
-  const onFloor =
-    rooms.some((rm) => inside(x, y, rm.r, m, m)) ||
-    halls.some((h) => inside(x, y, h, m, m)) ||
-    doors.some((d) => inside(x, y, d, d.v ? m : 0, d.v ? 0 : m));
-  if (!onFloor) return false;
-  return !furniture.some((f) => x > f.x - m * 0.7 && x < f.x + f.w + m * 0.7 && y > f.y - m * 0.5 && y < f.y + f.h + m * 0.9);
-}
-
-/* axis-separated move so players slide along walls */
-export function moveWithin(x: number, y: number, dx: number, dy: number) {
-  let nx = x, ny = y;
-  if (walkable(x + dx, y)) nx = x + dx;
-  if (walkable(nx, y + dy)) ny = y + dy;
-  return { x: nx, y: ny };
-}
-
-export function roomAt(x: number, y: number): Room | null {
-  const o = offices.find((of) => inside(x, y, of.r, 0, 0));
-  if (o) return { id: o.id, en: o.en, es: o.es, about: "", r: o.r, floor: "carpet", accent: "#f5c518" };
-  return rooms.find((rm) => inside(x, y, rm.r, 0, 0)) || null;
-}
-
-export const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
-
-/* true when nothing but floor lies between a and b */
-export function lineOfSight(a: { x: number; y: number }, b: { x: number; y: number }) {
-  const d = Math.hypot(b.x - a.x, b.y - a.y);
-  const n = Math.ceil(d / 9);
-  for (let i = 1; i < n; i++) {
-    if (!isFloor(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n)) return false;
+  constructor(spec: MapSpec) {
+    this.spec = spec;
+    this.id = spec.id;
+    this.w = spec.w; this.h = spec.h;
+    this.rooms = spec.rooms;
+    this.stations = spec.stations;
+    this.vents = spec.vents;
+    this.gw = Math.ceil(spec.w / CELL); this.gh = Math.ceil(spec.h / CELL);
+    this.nw = Math.ceil(spec.w / NAV); this.nh = Math.ceil(spec.h / NAV);
+    const g = new Uint8Array(this.gw * this.gh);
+    const paint = (r: Rect, fn: (v: number) => number) => {
+      const y1 = Math.min(this.gh, Math.round((r.y + r.h) / CELL)), x1 = Math.min(this.gw, Math.round((r.x + r.w) / CELL));
+      for (let y = Math.max(0, Math.round(r.y / CELL)); y < y1; y++) for (let x = Math.max(0, Math.round(r.x / CELL)); x < x1; x++) g[y * this.gw + x] = fn(g[y * this.gw + x]);
+    };
+    const open = () => FLOOR | CLEAR;
+    spec.areas.forEach((a) => paint(a, open));
+    spec.water?.forEach((r) => paint(r, () => CLEAR | WATER));
+    spec.bridges?.forEach((r) => paint(r, open));
+    spec.blocks?.forEach((r) => paint(r, () => 0));
+    spec.hedges?.forEach((r) => paint(r, () => HEDGE));
+    spec.rooms.forEach((r) => paint(r.r, open));
+    spec.doors.forEach((r) => paint(r, open));
+    spec.glass?.forEach((r) => paint(r, (v) => v | SOLID));
+    spec.furniture.forEach((r) => paint(r, (v) => v | SOLID));
+    this.grid = g;
   }
-  return true;
+
+  setClosed(r: Rect[]) {
+    const key = r.map((d) => `${d.x},${d.y}`).sort().join(";");
+    if (key === this.closedKey) return;
+    this.closedKey = key;
+    this.closed = r;
+    this.nav = null;
+    this.flows.clear();
+  }
+
+  private at(x: number, y: number) {
+    const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL);
+    return cx < 0 || cy < 0 || cx >= this.gw || cy >= this.gh ? 0 : this.grid[cy * this.gw + cx];
+  }
+  isFloor(x: number, y: number) { return (this.at(x, y) & FLOOR) !== 0; }
+  /* walls, hedges and shut doors stop the eye; furniture, glass and water do not */
+  seeThrough(x: number, y: number) {
+    if ((this.at(x, y) & CLEAR) === 0) return false;
+    for (const b of this.closed) if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) return false;
+    return true;
+  }
+
+  walkable(x: number, y: number): boolean {
+    for (const b of this.closed) if (x > b.x - RX && x < b.x + b.w + RX && y > b.y - RY && y < b.y + b.h + RY) return false;
+    const ok = (dx: number, dy: number) => (this.at(x + dx, y + dy) & (FLOOR | SOLID)) === FLOOR;
+    return ok(-RX, 0) && ok(RX, 0) && ok(0, -RY) && ok(0, RY) && ok(-13, -8) && ok(13, -8) && ok(-13, 8) && ok(13, 8) && ok(0, 0);
+  }
+
+  /* move with sliding: along walls, and around the corner of a door frame you barely clip */
+  move(x: number, y: number, dx: number, dy: number): Pt {
+    const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 8));
+    const sx = dx / n, sy = dy / n;
+    for (let i = 0; i < n; i++) {
+      const ox = x, oy = y;
+      if (sx && this.walkable(x + sx, y)) x += sx;
+      if (sy && this.walkable(x, y + sy)) y += sy;
+      if (x === ox && y === oy && (sx || sy)) {
+        /* stuck: look for an opening a small step to the side */
+        const along = Math.abs(sx) > Math.abs(sy);
+        const step = Math.hypot(sx, sy) * 0.8;
+        for (const o of [12, 24, 36]) {
+          let moved = false;
+          for (const s of [1, -1]) {
+            const px = along ? x : x + o * s, py = along ? y + o * s : y;
+            if (this.walkable(px, py) && this.walkable(px + (along ? sx : 0), py + (along ? 0 : sy))) {
+              const qx = along ? x : x + step * s, qy = along ? y + step * s : y;
+              if (this.walkable(qx, qy)) { x = qx; y = qy; moved = true; }
+              break;
+            }
+          }
+          if (moved) break;
+        }
+        break;
+      }
+    }
+    return { x, y };
+  }
+
+  /* ghosts float through walls but stay inside the map */
+  ghostMove(x: number, y: number, dx: number, dy: number): Pt {
+    return { x: Math.max(60, Math.min(this.w - 60, x + dx)), y: Math.max(60, Math.min(this.h - 40, y + dy)) };
+  }
+
+  beltAt(x: number, y: number): Belt | null {
+    return this.spec.belts?.find((b) => x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) || null;
+  }
+
+  /* ray-marched visibility polygon around the eye: flat [x0, y0, x1, y1, …] */
+  sight(ex: number, ey: number, radius: number, rays = 160): Float32Array {
+    const pts = new Float32Array(rays * 2);
+    const step = 10;
+    for (let i = 0; i < rays; i++) {
+      const a = (i / rays) * Math.PI * 2;
+      const dx = Math.cos(a), dy = Math.sin(a);
+      let d = 0;
+      while (d < radius) {
+        d += step;
+        /* step into the wall so the wall itself stays lit */
+        if (!this.seeThrough(ex + dx * d, ey + dy * d)) { d += dy < -0.25 ? 74 : 26; break; }
+      }
+      d = Math.min(d, radius);
+      pts[i * 2] = ex + dx * d;
+      pts[i * 2 + 1] = ey + dy * d;
+    }
+    return pts;
+  }
+
+  /* true when no wall lies between a and b */
+  lineOfSight(a: Pt, b: Pt) {
+    const n = Math.ceil(dist(a, b) / 10);
+    for (let i = 1; i < n; i++) if (!this.seeThrough(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n)) return false;
+    return true;
+  }
+
+  roomAt(x: number, y: number): Room | null {
+    const o = this.spec.offices?.find((of) => inside(x, y, of.r));
+    if (o) return { id: o.id, en: o.en, es: o.es, about: "", clue: ["", "", ""], r: o.r, floor: "carpet", accent: "#f5c518" };
+    return this.rooms.find((rm) => inside(x, y, rm.r)) || null;
+  }
+  room(id: string) { return this.rooms.find((r) => r.id === id); }
+  /* the name of a spot: its room, or the hallway / outdoors */
+  place(id: string): Place { return this.room(id) || this.spec.hall; }
+  placeAt(x: number, y: number): Place { return this.roomAt(x, y) || this.spec.hall; }
+  /* where a delivery is dropped in a room: a free spot near its middle */
+  dropPoint(id: string): Pt {
+    const r = this.room(id)?.r;
+    if (!r) return this.spec.bell;
+    const c = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+    return this.nearestFree(c) || c;
+  }
+  station(id: string) { return this.stations.find((s) => s.id === id); }
+
+  /* doors that belong to a room (the ones the "doors" sabotage shuts) */
+  roomDoors(id: string): Door[] {
+    const r = this.room(id)?.r;
+    if (!r) return [];
+    return this.spec.doors.filter((d) => d.x < r.x + r.w && d.x + d.w > r.x && d.y < r.y + r.h && d.y + d.h > r.y);
+  }
+
+  spawn(i: number, n: number): Pt {
+    const a = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 2;
+    const { bell } = this.spec;
+    const p = { x: Math.round(bell.x + Math.cos(a) * 200), y: Math.round(bell.y + Math.sin(a) * 160) };
+    return this.walkable(p.x, p.y) ? p : this.nearestFree(p) || p;
+  }
+
+  /* ---- pathfinding: one distance field per destination, shared by the guide line and the bots ---- */
+  private navGrid() {
+    if (this.nav) return this.nav;
+    const g = new Uint8Array(this.nw * this.nh);
+    for (let y = 0; y < this.nh; y++) for (let x = 0; x < this.nw; x++) g[y * this.nw + x] = this.walkable(x * NAV, y * NAV) ? 1 : 0;
+    this.nav = g;
+    return g;
+  }
+  nearestFree(p: Pt): Pt | null {
+    const g = this.navGrid();
+    const cx = Math.round(p.x / NAV), cy = Math.round(p.y / NAV);
+    let best: Pt | null = null, bd = Infinity;
+    for (let r = 0; r < 14 && !best; r++) for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const x = cx + dx, y = cy + dy;
+      if (x < 0 || y < 0 || x >= this.nw || y >= this.nh || !g[y * this.nw + x]) continue;
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = { x: x * NAV, y: y * NAV }; }
+    }
+    return best;
+  }
+  private flow(to: Pt): Int32Array | null {
+    const t = this.nearestFree(to);
+    if (!t) return null;
+    const start = (t.y / NAV) * this.nw + t.x / NAV;
+    const key = String(start);
+    const hit = this.flows.get(key);
+    if (hit) return hit;
+    const g = this.navGrid(), W = this.nw, H = this.nh;
+    const d = new Int32Array(W * H).fill(INF);
+    d[start] = 0;
+    /* bucket queue: straight steps cost 5, diagonals 7 */
+    let buckets: number[][] = [[start]];
+    for (let c = 0; c < buckets.length; c++) {
+      const b = buckets[c];
+      if (!b) continue;
+      for (const n of b) {
+        if (d[n] !== c) continue;
+        const x = n % W, y = (n - x) / W;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const m = ny * W + nx;
+          if (!g[m] || (dx && dy && (!g[y * W + nx] || !g[ny * W + x]))) continue;
+          const v = c + (dx && dy ? 7 : 5);
+          if (v < d[m]) { d[m] = v; (buckets[v] ||= []).push(m); }
+        }
+      }
+      buckets[c] = [];
+    }
+    buckets = [];
+    if (this.flows.size > 60) this.flows.clear();
+    this.flows.set(key, d);
+    return d;
+  }
+  /* walking distance in world units, or Infinity */
+  walkDist(from: Pt, to: Pt): number {
+    const d = this.flow(to), a = this.nearestFree(from);
+    if (!d || !a) return Infinity;
+    const v = d[(a.y / NAV) * this.nw + a.x / NAV];
+    return v === INF ? Infinity : (v / 5) * NAV;
+  }
+  private clearLine(a: Pt, b: Pt) {
+    const n = Math.ceil(dist(a, b) / 10);
+    for (let i = 1; i < n; i++) if (!this.walkable(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n)) return false;
+    return true;
+  }
+  /* waypoints from → to; null when there is no way (a shut door) */
+  path(from: Pt, to: Pt): Pt[] | null {
+    const d = this.flow(to), a = this.nearestFree(from);
+    if (!d || !a) return null;
+    const W = this.nw;
+    let c = (a.y / NAV) * W + a.x / NAV;
+    if (d[c] === INF) return null;
+    const cells: Pt[] = [a];
+    while (d[c] > 0) {
+      const x = c % W, y = (c - x) / W;
+      let best = c;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if ((!dx && !dy) || nx < 0 || ny < 0 || nx >= W || ny >= this.nh) continue;
+        const m = ny * W + nx;
+        if (d[m] >= d[best]) continue;
+        if (dx && dy && (d[y * W + nx] === INF || d[ny * W + x] === INF)) continue;
+        best = m;
+      }
+      if (best === c) break;
+      c = best;
+      cells.push({ x: (c % W) * NAV, y: Math.floor(c / W) * NAV });
+    }
+    /* pull the string tight */
+    const out: Pt[] = [];
+    let cur = from, i = 0;
+    while (i < cells.length) {
+      let j = i;
+      while (j + 1 < cells.length && j - i < 24 && this.clearLine(cur, cells[j + 1])) j++;
+      out.push(cells[j]);
+      cur = cells[j];
+      i = j + 1;
+    }
+    return out;
+  }
 }
+
+const inside = (x: number, y: number, r: Rect) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+export const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
