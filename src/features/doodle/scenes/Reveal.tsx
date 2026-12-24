@@ -34,7 +34,7 @@ export function Shot({ it, play }: { it: Shown; play: boolean }) {
 
 function Plate({ it, small }: { it: Shown; small?: boolean }) {
   return (
-    <div className={cn('dd-pop absolute left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#0b2a3f] py-1 pr-5 pl-1.5 font-bold whitespace-nowrap text-[#f4e9d3] shadow-[inset_0_0_0_2px_#d9a441,0_8px_18px_-6px_rgba(3,16,26,.8)]', small ? 'bottom-[-20px] text-[17px]' : 'bottom-[-26px] text-[clamp(18px,1.700vw,34px)]')} style={{ translate: '-50% 0', transform: 'none' }}>
+    <div className={cn('dd-pop absolute left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#0b2a3f] py-1 pr-5 pl-1.5 font-bold whitespace-nowrap text-[#f4e9d3] shadow-[inset_0_0_0_2px_#d9a441,0_8px_18px_-6px_rgba(3,16,26,.8)]', small ? 'bottom-[-29px] text-[17px]' : 'bottom-[-40px] text-[clamp(18px,1.700vw,34px)]')} style={{ translate: '-50% 0', transform: 'none' }}>
       <PetFace av={it.byAv} size={small ? 34 : 54} /><span className="max-w-[9em] truncate">{it.by}</span><span className="font-medium text-[#ffc18f]">{t(...KIND[it.kind].verb)}</span>
     </div>
   );
@@ -66,7 +66,7 @@ function Compare({ a, b, wide }: { a: Shown; b: Shown; wide: boolean }) {
     </motion.div>
   );
   return (
-    <div className={cn('relative flex min-h-0 flex-1 items-stretch pb-8', wide ? 'gap-[5vw]' : 'flex-col gap-7')} data-testid="dd-compare">
+    <div className={cn('relative flex min-h-0 flex-1 items-stretch overflow-x-clip pb-12', wide ? '-mx-[2.200vw] gap-[5vw] px-[2.200vw]' : '-mx-4 flex-col gap-9 px-4')} data-testid="dd-compare">
       {set(a, t('It started as…', 'Empezó así…'), -260, 0)}
       {wide && <motion.div className="absolute top-1/2 left-1/2 z-20 w-[clamp(90px,9.500vw,180px)]" style={{ x: '-50%', y: '-50%' }} initial={{ scale: 0, rotate: -160 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 13, delay: 0.35 }}><Atom /></motion.div>}
       {set(b, t('…and ended like this!', '…¡y terminó así!'), 260, 1)}
@@ -119,7 +119,7 @@ export function Reveal({ client }: { client: DoodleClient }) {
         {wide && <Rail items={items} of={last.of} />}
       </header>
       {comparing ? <Compare a={first} b={last} wide={wide} /> : wide ? (
-        <div className="flex min-h-0 flex-1 items-center justify-center pb-10">
+        <div className="flex min-h-0 flex-1 items-center justify-center pb-12">
           <AnimatePresence mode="popLayout" initial={false}>
             {prev && (
               <motion.div key={`p${id}`} className="relative h-[52%] w-[29%] shrink-0" initial={{ x: '70%', scale: 1.7, opacity: 0.4 }} animate={{ x: 0, scale: 1, opacity: 1 }} exit={{ x: '-60%', opacity: 0, transition: { duration: 0.18 } }} transition={{ type: 'spring', stiffness: 170, damping: 21 }}>
@@ -141,7 +141,7 @@ export function Reveal({ client }: { client: DoodleClient }) {
           <motion.div key={id} className="relative mx-auto aspect-[4/3.150] w-full max-w-[640px]" initial={{ scale: 0.88, y: 30 }} animate={{ scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 230, damping: 17 }}>
             <TvSet className="h-full"><Shot it={last} play /></TvSet><Plate it={last} small />
           </motion.div>
-          <div className="mx-auto mt-9 flex w-full max-w-[640px] flex-col">
+          <div className="mx-auto mt-12 flex w-full max-w-[640px] flex-col">
             {older.map((it) => (
               <motion.div key={`${it.c}-${it.i}`} layout initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}>
                 <span className="mx-auto block h-5 w-[14px] border-x-[3px] border-[#0b2a3f] bg-[#8fcbd8]" aria-hidden />

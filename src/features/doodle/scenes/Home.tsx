@@ -43,12 +43,13 @@ function MiniScreen({ kind }: { kind: 'write' | 'draw' | 'describe' }) {
 }
 
 const PATH_W = 'M1700 330C1530 330 1510 590 1290 612S1010 500 860 590S750 786 610 790H-80';
+const PATH_T = 'M900 40C690 40 770 250 540 258S260 120 -80 190';
 const PATH_M = 'M470 96C330 96 400 224 250 236S70 150 -60 190';
 
 export function Home() {
   const lang = useLang();
   const nav = useNavigate();
-  const calm = useCalm(), wide = useWide(), fine = useMedia('(pointer: fine)');
+  const calm = useCalm(), wide = useWide(), tab = useMedia('(min-width: 640px)'), fine = useMedia('(pointer: fine)');
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (calm || !fine) return;
@@ -104,10 +105,12 @@ export function Home() {
             <h1 className="m-0 w-full"><Logo className="mx-auto block h-auto w-[min(100%,calc(48vh*2.33))] max-w-[420px] min-[900px]:mx-0 min-[900px]:max-w-[860px]" /></h1>
             <p className="dd-rise m-0 max-w-[34ch] text-center font-semibold text-[clamp(18px,1.550vw,30px)] leading-snug min-[900px]:max-w-[40ch] min-[900px]:text-left" style={{ ['--i' as string]: 7, textShadow: '0 2px 14px rgba(6,28,44,.75)' }}>{t('Write a sentence in English, draw what you read, describe what you see… and laugh at how the story changes!', 'Escribe una frase en inglés, dibuja lo que lees, describe lo que ves… ¡y ríete de cómo cambia la historia!')}</p>
             {!wide && (
-              <div className="relative -mx-4 h-[228px] w-[calc(100%+32px)] overflow-x-clip">
-                <div className="absolute top-0 -right-6 h-[215px] w-[270px]"><Planet /></div>
-                <svg viewBox="0 0 390 290" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMid slice" aria-hidden><TubePath d={PATH_M} w={54} joints={[[374, 128, 122], [250, 236, 178]]}><Convoy d={PATH_M} n={3} dur={8} calm={calm} scale={0.74} /></TubePath></svg>
-                <div className="absolute inset-x-0 top-0 grid -translate-x-10 place-items-center"><Mascot pose="fly" size={186} /></div>
+              <div className="relative -mx-4 h-[228px] w-[calc(100%+32px)] overflow-x-clip sm:h-[300px]">
+                <div className="absolute top-0 -right-6 h-[215px] w-[270px] sm:right-[6%] sm:h-[250px] sm:w-[330px]"><Planet /></div>
+                <svg viewBox={tab ? '0 0 820 300' : '0 0 390 290'} className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMid slice" aria-hidden>
+                  <TubePath d={tab ? PATH_T : PATH_M} w={54} joints={tab ? [[752, 112, 118], [540, 258, 176]] : [[374, 128, 122], [250, 236, 178]]}><Convoy d={tab ? PATH_T : PATH_M} n={tab ? 5 : 3} dur={tab ? 13 : 8} calm={calm} scale={0.74} /></TubePath>
+                </svg>
+                <div className="absolute inset-x-0 top-0 grid -translate-x-10 place-items-center"><Mascot pose="fly" size={tab ? 262 : 186} /></div>
               </div>
             )}
             <div className="dd-rise flex w-full max-w-[560px] flex-col gap-4 sm:flex-row min-[900px]:max-w-none" style={{ ['--i' as string]: 9 }}>

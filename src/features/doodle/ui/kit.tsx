@@ -89,7 +89,7 @@ export function Teletype({ text, play, className, style }: { text: string; play:
   }, [text, play, calm]);
   return (
     <span className={className} style={style} aria-label={text} role="text">
-      <span aria-hidden>{text.slice(0, n)}{n < text.length && <span style={{ background: '#ee6c2b', color: 'transparent' }}>_</span>}<span style={{ opacity: 0 }}>{text.slice(n + 1)}</span></span>
+      <span aria-hidden>{text.slice(0, n)}{n < text.length && <span style={{ background: 'linear-gradient(#ee6c2b, #ee6c2b) 0 56% / 100% 58% no-repeat', color: 'transparent' }}>_</span>}<span style={{ opacity: 0 }}>{text.slice(n + 1)}</span></span>
     </span>
   );
 }

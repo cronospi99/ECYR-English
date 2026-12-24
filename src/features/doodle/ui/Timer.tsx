@@ -46,8 +46,8 @@ export function AtomTimer({ endsAt, kind, size = 76, className }: { endsAt: numb
         <circle r={R - 3} fill="none" stroke={hot ? '#c23b1c' : '#ee6c2b'} strokeWidth="6" strokeDasharray={LEN} strokeDashoffset={LEN - (k * LEN * (R - 3)) / R} transform="rotate(-90)" style={{ transition: 'stroke-dashoffset .3s linear' }} />
         {ORB.map((o, i) => <ellipse key={i} rx="34" ry="12" fill="none" stroke="#2f86a6" strokeWidth="1.800" opacity=".75" transform={`rotate(${(o * 180) / Math.PI})`} />)}
         {ORB.map((_, i) => <circle key={i} ref={(n) => { el.current[i] = n; }} r="4" fill={hot ? '#c23b1c' : '#11506b'} stroke="#fbf3e1" strokeWidth="1.500" />)}
-        <circle r="20.500" fill={hot ? '#c23b1c' : '#0b2a3f'} stroke="#fbf3e1" strokeWidth="2.500" />
-        <text y="8.500" textAnchor="middle" fontSize={left > 99 ? 20 : 25} fontWeight="800" fill="#fff8e8" fontFamily="'DD Jost',sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }}>{left}</text>
+        <circle r={left > 99 ? 24 : 20.5} fill={hot ? '#c23b1c' : '#0b2a3f'} stroke="#fbf3e1" strokeWidth="2.500" />
+        <text y={left > 99 ? 7 : 8.5} textAnchor="middle" fontSize={left > 99 ? 20 : 25} fontWeight="800" fill="#fff8e8" fontFamily="'DD Jost',sans-serif" style={{ fontVariantNumeric: 'tabular-nums' }}>{left}</text>
       </svg>
     </div>
   );

@@ -41,7 +41,7 @@ export function Album({ client }: { client: DoodleClient }) {
           <button type="button" disabled={at >= ids.length - 1} onClick={() => go(at + 1)} className="dd-round" aria-label={t('Next story', 'Historia siguiente')}><ChevronRight /></button>
         </nav>
       </header>
-      <ol key={c} className="m-0 grid min-h-0 flex-1 list-none gap-[clamp(18px,1.700vw,32px)] p-0" style={{ gridTemplateColumns: grid, gridAutoRows: wide ? 'minmax(232px,1fr)' : 'auto' }}>
+      <ol key={c} className="m-0 grid min-h-0 flex-1 list-none gap-[clamp(18px,1.700vw,32px)] p-0" style={{ gridTemplateColumns: grid, gridAutoRows: wide ? 'minmax(232px,1fr)' : 'auto', alignContent: wide ? undefined : 'start' }}>
         {items.map((it, i) => {
           const edge = i === 0 || i === n - 1;
           return (
@@ -51,10 +51,10 @@ export function Album({ client }: { client: DoodleClient }) {
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: KIND[it.kind].color }}><KindIcon kind={it.kind} size={20} /></span>
                   <PetFace av={it.byAv} size={36} /><span className="truncate py-1">{it.by}</span><span className="shrink-0 font-medium text-[#29465a]">{t(...KIND[it.kind].verb)}</span>
                 </div>
-                <div className={cn('relative min-h-0 flex-1 overflow-hidden rounded-[16px] bg-white', it.kind === 'draw' && !wide && 'aspect-[4/3]')} style={{ containerType: wide ? 'size' : 'inline-size' }}>
+                <div className={cn('relative min-h-0 flex-1 overflow-hidden rounded-[16px] bg-white', !wide && w >= 700 && 'min-h-[170px]', it.kind === 'draw' && !wide && 'aspect-[4/3]')} style={{ containerType: wide ? 'size' : 'inline-size' }}>
                   {it.kind === 'draw'
                     ? it.v ? <img src={it.v} alt={t(`Drawing by ${it.by}`, `Dibujo de ${it.by}`)} className="absolute inset-0 h-full w-full object-contain" /> : <div className="grid h-full place-items-center text-[20px] font-bold text-[#36525f]">{t('(no drawing)', '(sin dibujo)')}</div>
-                    : <div className="grid h-full place-items-center bg-[#fffbf2] p-[5%] text-center"><span className="dd-h [overflow-wrap:anywhere]" style={{ lineHeight: 1.12, fontSize: wide ? `clamp(18px,${(it.v ?? '').length > 70 ? 7 : 8.6}cqw,14cqh)` : 23 }}>{it.v ?? t('(no answer)', '(sin respuesta)')}</span></div>}
+                    : <div className="grid h-full place-items-center bg-[#fffbf2] p-[5%] text-center"><span className="dd-h [overflow-wrap:anywhere]" style={{ lineHeight: 1.12, fontSize: wide ? `clamp(18px,${(it.v ?? '').length > 70 ? 7 : 8.6}cqw,14cqh)` : w >= 700 ? 30 : 23 }}>{it.v ?? t('(no answer)', '(sin respuesta)')}</span></div>}
                 </div>
               </div>
               {i < n - 1 && <span aria-hidden className={cn('absolute z-10 grid h-9 w-9 place-items-center rounded-full bg-[#d9a441] text-[#0b2a3f] shadow-[0_0_0_4px_#0b2a3f]', cols > 1 && (i + 1) % cols ? 'top-1/2 -right-[calc(clamp(18px,1.700vw,32px)/2+18px)] -translate-y-1/2' : '-bottom-[calc(clamp(18px,1.700vw,32px)/2+18px)] left-1/2 -translate-x-1/2 rotate-90')}><ChevronRight size={22} strokeWidth={3} /></span>}

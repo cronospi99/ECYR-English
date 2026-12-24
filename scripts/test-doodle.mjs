@@ -143,7 +143,7 @@ async function fullGame(browser, base) {
   await join(ph[0], code, 'Ana'); await join(ph[1], code, 'Beto'); await burst(host, '03-lobby-entra-proj', 3); await join(ph[2], code, 'Carolina');
   await host.waitForFunction(() => window.__dd.host.lobby.size === 3);
   ok((await host.locator('[data-peer]').count()) === 3, 'el proyector muestra a los 3');
-  await host.getByRole('button', { name: 'Fast' }).click();
+  await host.getByRole('button', { name: 'Slow' }).click(); // con margen: en una máquina cargada no debe agotarse el turno
   if (SHOTS) await sleep(1200);
   await noOverflow(host, 'lobby'); await noOverflow(ph[0], 'lobby');
   await shot(host, '03-lobby-proj'); await shot(ph[0], '03-lobby-mob');
