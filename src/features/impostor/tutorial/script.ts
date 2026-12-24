@@ -60,7 +60,7 @@ export function videoSteps(): Step[] {
       { mood: 'hype', say: 'But some are addicted to their phones!', es: '¡Pero algunos son adictos al celular!' },
     ] },
     { id: 'walk', title: ['Missions', 'Misiones'], min: 8, beats: [
-      { say: 'Drag your finger to walk around the academy.', es: 'Arrastra el dedo para caminar por la academia.' },
+      { say: 'Drag your finger to walk around the map.', es: 'Arrastra el dedo para caminar por el mapa.' },
       { mood: 'hype', say: 'Good students do English missions.', es: 'Los buenos estudiantes hacen misiones de inglés.' },
       { mood: 'low', say: 'Phone addicts only pretend.', es: 'Los adictos al celular solo fingen.' },
     ] },
@@ -71,7 +71,7 @@ export function videoSteps(): Step[] {
     ] },
     { id: 'meet', title: ['Meeting', 'Reunión'], min: 7, beats: [
       { mood: 'hype', say: 'Found a body? Report it!', es: '¿Encontraste un cuerpo? ¡Avisa!' },
-      { say: 'Or ring the bell in Reception.', es: 'O toca el timbre en Recepción.' },
+      { say: 'Or ring the emergency bell.', es: 'O toca el timbre de emergencia.' },
       { say: 'Then talk. Who was near the body?', es: 'Luego hablen. ¿Quién estaba cerca del cuerpo?' },
     ] },
     { id: 'vote', title: ['Vote', 'Votar'], min: 8, beats: [

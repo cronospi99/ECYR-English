@@ -1,47 +1,33 @@
 /* The animated tutorial of Impostor's videogame mode (game/engine.ts): join, secret roles, missions on the
-   real academy map, the phone addicts' tricks, meetings, the vote, how each side wins and the points. */
-import { useMemo, type ReactNode } from 'react';
+   game's own map (MapShot.tsx), the phone addicts' tricks, meetings, the vote, how each side wins and the points. */
+import { useEffect, useMemo } from 'react';
 import { At, Hand, PhoneFrame, appear, bump, clamp01, easeInOut, easeOut, lerp, pop, ramp } from '@/features/tutorials/kit';
 import { COLORS, Lingo } from '../game/Character';
 import { POINTS } from '../game/engine';
-import { MAP_SCALE, vents } from '../game/map';
-import { MapDefs, MapStatic, VentArt } from '../game/MapView';
+import type { Pt } from '../game/map';
 import { qrDataUrl } from '../game/qr';
 import type { Look } from '../game/types';
 import { BLACK, BODY, Bubble, Button, C, Confetti, Head, Icon, K, Kicker, MONO, PEOPLE, Rays, Tag, Toon, Zap, hazard, plate } from './art';
+import { MAP, MapShot, OpenVent, releaseMapPictures } from './MapShot';
 import { ImpostorTutorial, sceneOf, type PartProps } from './Player';
 import { videoSteps } from './script';
 
 const [ANA, LEO, MIA, SAM, ZOE, MAX] = PEOPLE as [typeof PEOPLE[number], typeof PEOPLE[number], typeof PEOPLE[number], typeof PEOPLE[number], typeof PEOPLE[number], typeof PEOPLE[number]];
 const CODE = 'K7MP';
 
-/* ---------------------------------------------------------------- the real academy, through a camera */
-/** Coordinates of the floor plan (game/map.ts "plan units") to world units. */
-const P = (x: number, y: number) => ({ x: x * MAP_SCALE, y: y * MAP_SCALE });
+/* ---------------------------------------------------------------- places of the map, by id */
+const at = (p: Pt) => MAP.nearestFree(p) ?? p;
+const roomVent = MAP.vents.find((v) => v.room === 'library') ?? MAP.vents[0]!;
+const shelf = MAP.stations.find((s) => s.room === 'library' && s.mission === 'sort') ?? MAP.stations[0]!;
+/** Where the phone addict strikes: open floor beside the library's vent. */
+const VICTIM = at({ x: roomVent.x + 200, y: roomVent.y - 50 });
+/** The way to the mission: in through the library's south door. */
+const DOOR = MAP.roomDoors(shelf.room).filter((d) => d.v).sort((a, b) => b.y - a.y)[0];
+const SPOT = at({ x: shelf.x, y: shelf.y + 40 });
+const START = at(DOOR ? { x: DOOR.x + DOOR.w / 2, y: DOOR.y + DOOR.h + 40 } : { x: SPOT.x, y: SPOT.y + 400 });
+const ROUTE = [START, ...(MAP.path(START, SPOT) ?? [SPOT])];
+const MATE = at({ x: shelf.x + 210, y: shelf.y + 20 });
 
-function World({ x, y, w, h, cx, cy, vw, children, dark = 0, light }: { x: number; y: number; w: number; h: number; cx: number; cy: number; vw: number; children?: ReactNode; dark?: number; light?: { x: number; y: number } }) {
-  const vh = (vw * h) / w;
-  return (
-    <div className="absolute overflow-hidden" style={{ left: x, top: y, width: w, height: h, border: `5px solid ${K}`, borderRadius: 16, boxSizing: 'border-box', background: '#141a1d', boxShadow: `0 10px 0 ${K}` }}>
-      <svg viewBox={`${cx - vw / 2} ${cy - vh / 2} ${vw} ${vh}`} width="100%" height="100%" style={{ display: 'block' }}>
-        <MapDefs />
-        <MapStatic labels={false} />
-        {children}
-        {dark > 0 && light && (
-          <>
-            <defs>
-              <radialGradient id="tu-imp-lamp" gradientUnits="userSpaceOnUse" cx={light.x} cy={light.y} r={vw * 0.3}>
-                <stop offset="0.45" stopColor="#03060a" stopOpacity="0" />
-                <stop offset="1" stopColor="#03060a" stopOpacity="0.95" />
-              </radialGradient>
-            </defs>
-            <rect x={cx - vw} y={cy - vh} width={vw * 2} height={vh * 2} fill="url(#tu-imp-lamp)" opacity={dark} />
-          </>
-        )}
-      </svg>
-    </div>
-  );
-}
 function Walker({ at, look, t, name, moving, dir = 1, dead, ghost, scared, happy, red }: { at: { x: number; y: number }; look: Look; t: number; name?: string; moving?: boolean; dir?: number; dead?: boolean; ghost?: boolean; scared?: boolean; happy?: boolean; red?: boolean }) {
   return (
     <g transform={`translate(${at.x},${at.y})`}>
@@ -50,14 +36,17 @@ function Walker({ at, look, t, name, moving, dir = 1, dead, ghost, scared, happy
     </g>
   );
 }
-/** A point along a list of plan points, k from 0 to 1. */
-function along(pts: [number, number][], k: number) {
-  const len = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i]![0], p[1] - pts[i]![1]));
+/** A point along a route, k from 0 to 1, and where it is heading. */
+function along(pts: Pt[], k: number) {
+  const len = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i]!.x, p.y - pts[i]!.y));
   let d = clamp01(k) * len.reduce((a, b) => a + b, 0), i = 0;
   while (i < len.length - 1 && d > len[i]!) d -= len[i++]!;
-  const a = pts[i]!, b = pts[i + 1]!, f = len[i] ? clamp01(d / len[i]!) : 0;
-  return { ...P(lerp(a[0], b[0], f), lerp(a[1], b[1], f)), dir: b[0] < a[0] ? -1 : 1 };
+  const a = pts[i]!, b = pts[i + 1] ?? a, n = len[i] || 1, f = clamp01(d / n);
+  const ux = (b.x - a.x) / n, uy = (b.y - a.y) / n;
+  return { x: lerp(a.x, b.x, f), y: lerp(a.y, b.y, f), dir: ux < -0.2 ? -1 : 1, ux, uy };
 }
+/** The camera follows the walker, a little above the feet. */
+const follow = (p: Pt) => ({ x: p.x, y: p.y - 60 });
 
 /* ---------------------------------------------------------------- scenes */
 function Join({ c, wide, W, k }: PartProps) {
@@ -178,39 +167,51 @@ function Role({ c, wide, W, k }: PartProps) {
 const WORDS = [{ w: 'apple', shelf: 0 }, { w: 'dog', shelf: 1 }, { w: 'bread', shelf: 0 }, { w: 'cat', shelf: 1 }];
 function Walk({ c, wide, W, k }: PartProps) {
   const walk = c.p('walk', 0.06, 0.4), moving = walk > 0 && walk < 1;
-  const me = along([[640, 620], [980, 620], [980, 440]], walk);
+  const me = along(ROUTE, walk);
   const panel = c.b('walk', 1, 0.05, 0.3);
   const sorted = WORDS.map((_, i) => c.b('walk', 1, 0.3 + i * 0.16, 0.48 + i * 0.16));
   const done = sorted.every((v) => v >= 1);
   const fake = c.b('walk', 2, 0, 0.3);
   const view = wide ? { x: 60, y: 140, w: 940, h: 730 } : { x: 20, y: 112, w: 680, h: 500 };
-  const cam = { x: lerp(me.x, P(1010, 450).x, 0.35), y: lerp(me.y - 60, P(0, 500).y, 0.5) };
-  const vw = wide ? 760 : 660;
+  const vw = wide ? 760 : 660, vh = (vw * view.h) / view.w;
+  const cam = follow(me);
+  /* everything the camera will see on the way, painted once */
+  const region = useMemo(() => {
+    const cams = ROUTE.map(follow), xs = cams.map((p) => p.x), ys = cams.map((p) => p.y);
+    const x = Math.min(...xs) - vw / 2 - 10, y = Math.min(...ys) - vh / 2 - 10;
+    return { x, y, w: Math.max(...xs) + vw / 2 + 10 - x, h: Math.max(...ys) + vh / 2 + 10 - y };
+  }, [vw, vh]);
   const side = wide ? { x: 1050, w: 490 } : { x: 20, w: 680 };
   const joyK = c.b('walk', 0, 0, 0.3);
   return (
     <>
       <Head n={3} text="Walk and work" k={k} wide={wide} W={W} />
       <div style={appear(k, { y: 40 })}>
-        <World {...view} cx={cam.x} cy={cam.y} vw={vw}>
-          <Walker at={P(860, 600)} look={LEO.look} t={c.t} name="Leo" dir={1} />
-          <g transform={`translate(${P(980, 400).x},${P(980, 400).y - 46})`}>
-            <circle cy={46} r={34 + Math.sin(c.t * 5) * 4} fill="none" stroke={done ? C.green : C.yellow} strokeWidth={6} />
-            {!done && <text y={-86 + Math.sin(c.t * 4) * 5} textAnchor="middle" fontSize={56} fontFamily="'Archivo Black',sans-serif" fill={C.yellow} stroke={K} strokeWidth={7} paintOrder="stroke">!</text>}
+        <MapShot view={view} cx={cam.x} cy={cam.y} vw={vw} region={region}>
+          <Walker at={MATE} look={LEO.look} t={c.t} name="Leo" dir={-1} />
+          {/* the game's mission marker: a ring on the floor and a bouncing pin */}
+          <g transform={`translate(${SPOT.x},${SPOT.y})`}>
+            <ellipse rx={38 + Math.sin(c.t * 5) * 3} ry={24 + Math.sin(c.t * 5) * 2} fill={done ? C.green : C.yellow} fillOpacity={0.18} stroke={done ? C.green : C.yellow} strokeWidth={6} />
+            {!done && (
+              <g transform={`translate(0,${-150 + Math.sin(c.t * 4) * 5})`}>
+                <path d="M 0 20 C -6 8 -21 2 -21 -14 A 21 21 0 0 1 21 -14 C 21 2 6 8 0 20 Z" fill={C.yellow} stroke={K} strokeWidth={4} />
+                <text y={-4} textAnchor="middle" fontSize={28} fontFamily={BLACK} fill={K}>!</text>
+              </g>
+            )}
           </g>
           <Walker at={me} look={MIA.look} t={c.t} name="You" moving={moving} dir={me.dir} happy={done} />
           {fake > 0 && (
-            <g transform={`translate(${P(860, 600).x},${P(860, 600).y - 185}) scale(${easeOut(fake)})`}>
+            <g transform={`translate(${MATE.x},${MATE.y - 204}) scale(${easeOut(fake)})`}>
               <rect x={-105} y={-42} width={210} height={66} rx={20} fill={C.orange} stroke={K} strokeWidth={5} />
               <path d="M -10 24 L 0 42 L 10 24" fill={C.orange} stroke={K} strokeWidth={5} strokeLinejoin="round" />
               <text y={4} textAnchor="middle" fontSize={30} fontWeight={800} fontFamily="Archivo,sans-serif" fill={K}>Pretending…</text>
             </g>
           )}
-        </World>
+        </MapShot>
       </div>
       {/* the thumb that drives */}
       {(() => {
-        const jx = view.x + 130, jy = view.y + view.h - 120, dx = moving ? (me.y < P(0, 619).y ? 0 : 44) : 0, dy = moving && me.y < P(0, 619).y ? -44 : 0;
+        const jx = view.x + 130, jy = view.y + view.h - 120, dx = moving ? me.ux * 44 : 0, dy = moving ? me.uy * 44 : 0;
         const o = joyK * (1 - c.p('walk', 0.42, 0.48));
         if (o <= 0) return null;
         return (
@@ -250,15 +251,13 @@ function Walk({ c, wide, W, k }: PartProps) {
 function Danger({ c, wide, W, k }: PartProps) {
   const second = c.b('danger', 1, 0, 0.01) > 0, third = c.b('danger', 2, 0, 0.01) > 0;
   const view = wide ? { x: 180, y: 140, w: 1240, h: 730 } : { x: 20, y: 112, w: 680, h: 870 };
-  const vent = vents.find((v) => v.id === 'v-library')!;
-  const victim = P(990, 425);
+  const vent = roomVent, victim = VICTIM;
   const go = c.b('danger', 0, 0.15, 0.7), hit = c.b('danger', 0, 0.75, 1.5), dead = hit > 0.05;
   const hop = c.b('danger', 1, 0.05, 0.5), dark = c.b('danger', 1, 0.5, 0.8);
-  const start = P(800, 425), near = { x: victim.x - 80, y: victim.y };
-  const atVent = { x: vent.x, y: vent.y };
-  const leo = hop > 0 ? { x: lerp(near.x, atVent.x, hop), y: lerp(near.y, atVent.y, hop) - 80 * bump(hop) } : { x: lerp(start.x, near.x, go), y: start.y };
+  const start = { x: victim.x + 260, y: victim.y }, near = { x: victim.x + 85, y: victim.y };
+  const leo = hop > 0 ? { x: lerp(near.x, vent.x, hop), y: lerp(near.y, vent.y, hop) - 110 * bump(hop) } : { x: lerp(start.x, near.x, go), y: start.y };
   const vw = wide ? 940 : 560;
-  const cx = wide ? P(980, 0).x : P(1000, 0).x, cy = victim.y - (wide ? 40 : 20);
+  const cx = (vent.x + start.x) / 2, cy = victim.y - (wide ? 40 : 20);
   const holdA = c.b('danger', 2, 0.25, 0.5), holdB = c.b('danger', 2, 0.55, 0.8), fixed = c.b('danger', 2, 0.85, 1.05);
   const secs = 45 - Math.floor(c.b('danger', 2, 0, 1) * 12);
   return (
@@ -266,11 +265,11 @@ function Danger({ c, wide, W, k }: PartProps) {
       <Head n={4} text={third ? 'Fire alarm!' : second ? 'Lights out!' : 'Danger!'} k={k} wide={wide} W={W} color={C.red} />
       {!third ? (
         <div style={appear(k, { y: 40 })}>
-          <World {...view} cx={cx} cy={cy} vw={vw} dark={dark} light={{ x: victim.x - 60, y: victim.y - 50 }}>
+          <MapShot view={view} cx={cx} cy={cy} vw={vw} dark={dark} light={{ x: victim.x - 60, y: victim.y - 50 }}>
             <Walker at={victim} look={ANA.look} t={c.t} name="Ana" dead={dead} dir={1} />
-            <VentArt x={vent.x} y={vent.y} open={bump(c.b('danger', 1, 0.05, 0.75))} />
-            {hop < 0.95 && <Walker at={leo} look={LEO.look} t={c.t} name="Leo" red moving={(go > 0 && go < 1) || (hop > 0 && hop < 1)} happy={dead} />}
-          </World>
+            <OpenVent x={vent.x} y={vent.y} open={bump(c.b('danger', 1, 0.05, 0.75))} />
+            {hop < 0.95 && <Walker at={leo} look={LEO.look} t={c.t} name="Leo" red dir={-1} moving={(go > 0 && go < 1) || (hop > 0 && hop < 1)} happy={dead} />}
+          </MapShot>
           {hit > 0 && !second && <Zap x={view.x + view.w / 2 + (victim.x - cx) * (view.w / vw)} y={view.y + view.h / 2 + (victim.y - 50 - cy) * (view.w / vw)} k={hit * 0.9} text="ZAP!" size={wide ? 360 : 340} />}
         </div>
       ) : (
@@ -278,7 +277,8 @@ function Danger({ c, wide, W, k }: PartProps) {
           <At x={wide ? 620 : 210} y={wide ? 135 : 112} w={300} h={wide ? 130 : 110}>
             <div className="flex items-center justify-center" style={{ ...plate, height: '100%', background: C.rust, visibility: fixed > 0 ? 'hidden' : undefined, font: `400 ${wide ? 82 : 68}px ${BLACK}`, color: C.ink, ...pop(c.b('danger', 2, 0, 0.2)) }}>0:{String(secs).padStart(2, '0')}</div>
           </At>
-          {[{ id: 'A', room: 'Library', who: MIA, hold: holdA }, { id: 'B', room: "Director's Office", who: SAM, hold: holdB }].map((p, i) => {
+          {MAP.spec.panels.map((pn, i) => {
+            const p = { id: pn.id, room: MAP.place(pn.room).en, who: i ? SAM : MIA, hold: i ? holdB : holdA };
             const r = wide ? { x: 130 + i * 710, y: 310, w: 630, h: 560 } : { x: 30, y: 250 + i * 370, w: 660, h: 345 };
             const on = p.hold >= 1, col = on ? C.green : C.red;
             const bx = wide ? r.x + r.w - 210 : r.x + r.w - 190, by = wide ? r.y + 270 : r.y + 180;
@@ -320,7 +320,8 @@ function Splash({ text, icon, color, bg, k, t, wide, W, H, caller, body }: { tex
 function Meet({ c, wide, W, H, k }: PartProps) {
   const bell = c.b('meet', 1, 0, 0.01) > 0, talk = c.b('meet', 2, 0, 0.01) > 0;
   const view = wide ? { x: 180, y: 140, w: 1240, h: 730 } : { x: 20, y: 112, w: 680, h: 870 };
-  const body = P(990, 425);
+  const body = VICTIM, ring = MAP.spec.bell, sam = at({ x: ring.x - 150, y: ring.y + 40 });
+  const tap = c.b('meet', 1, 0.25, 0.55), alarm = c.b('meet', 1, 0.55, 0.95);
   const press = c.b('meet', 0, 0.3, 0.7), splash = c.b('meet', 0, 0.7, 1.2);
   const talkers = [
     { p: MIA, say: 'I saw Leo near the body.', at: c.b('meet', 2, 0.05, 0.3) },
@@ -333,10 +334,10 @@ function Meet({ c, wide, W, H, k }: PartProps) {
       {!bell && (
         <>
           <div style={appear(k, { y: 40 })}>
-            <World {...view} cx={body.x} cy={body.y - 10} vw={wide ? 940 : 560}>
+            <MapShot view={view} cx={body.x} cy={body.y - 10} vw={wide ? 940 : 560}>
               <Walker at={body} look={ANA.look} t={c.t} name="Ana" dead />
               <Walker at={{ x: body.x - 140 + 30 * easeOut(c.b('meet', 0, 0, 0.4)), y: body.y + 30 }} look={MIA.look} t={c.t} name="Mia" scared dir={1} moving={c.b('meet', 0, 0, 0.4) < 1} />
-            </World>
+            </MapShot>
           </div>
           <At x={wide ? 1000 : 190} y={wide ? 710 : 800} w={340}>
             <div className="flex justify-center" style={pop(c.b('meet', 0, 0, 0.3))}><Button press={press} bg={C.red} size={54} style={{ color: C.ink }}>Report</Button></div>
@@ -345,7 +346,19 @@ function Meet({ c, wide, W, H, k }: PartProps) {
           {splash > 0 && <Splash text="Dead body reported!" icon="megaphone" color="#ff8f6a" bg="#7d2f16" k={splash} t={c.t} wide={wide} W={W} H={H} caller={MIA.look} body={ANA.look} />}
         </>
       )}
-      {bell && !talk && <Splash text="Emergency meeting!" icon="bell" color={C.yellow} bg="#7a5a00" k={c.b('meet', 1, 0, 0.35)} t={c.t} wide={wide} W={W} H={H} caller={SAM.look} />}
+      {bell && !talk && (
+        <>
+          <MapShot view={view} cx={ring.x - 40} cy={ring.y - 40} vw={wide ? 940 : 560}>
+            <circle cx={ring.x} cy={ring.y} r={110 + Math.sin(c.t * 8) * 8} fill="none" stroke={C.yellow} strokeWidth={7} />
+            <Walker at={sam} look={SAM.look} t={c.t} name="Sam" />
+          </MapShot>
+          <At x={wide ? 1000 : 190} y={wide ? 710 : 800} w={340}>
+            <div className="flex justify-center"><Button press={tap} size={54}>Bell</Button></div>
+          </At>
+          {tap > 0 && tap < 1 && <Hand x={wide ? 1210 : 420} y={wide ? 755 : 850} press={tap} color={C.yellow} size={110} />}
+          {alarm > 0 && <Splash text="Emergency meeting!" icon="bell" color={C.yellow} bg="#7a5a00" k={alarm} t={c.t} wide={wide} W={W} H={H} caller={SAM.look} />}
+        </>
+      )}
       {talk && talkers.map(({ p, say, at }, i) => {
         if (wide) {
           const x = [290, 800, 1310][i]!;
@@ -510,6 +523,7 @@ function Points({ c, wide, W, H, k }: PartProps) {
 }
 
 export default function VideoTutorial({ onClose }: { onClose: () => void }) {
+  useEffect(() => releaseMapPictures, []);
   const { steps, Scene } = useMemo(() => {
     const steps = videoSteps();
     return { steps, Scene: sceneOf(steps, { join: Join, role: Role, walk: Walk, danger: Danger, meet: Meet, vote: Vote, win: Win, points: Points }) };
